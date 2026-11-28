@@ -247,6 +247,114 @@ def build_plasma_cutter_tool(mat: bpy.types.Material) -> bpy.types.Object:
     return _finalize_object("PlasmaCutterTool", bm, mat, bevel_width=0.015)
 
 
+def build_titan_head_mk1(mat: bpy.types.Material) -> bpy.types.Object:
+    bm = bmesh.new()
+    uv = bm.loops.layers.uv.verify()
+    _add_box(bm, uv, (2.6, 1.9, 2.2), (0, 1.0, 0), "rust")
+    _add_box(bm, uv, (2.8, 0.5, 0.7), (0, 1.8, 0.8), "hazard")
+    _add_box(bm, uv, (0.5, 0.35, 0.3), (-0.65, 1.1, 1.15), "neon_red")
+    _add_box(bm, uv, (0.5, 0.35, 0.3), (0.65, 1.1, 1.15), "neon_red")
+    return _finalize_object("TitanHead_MK1_Krake", bm, mat, bevel_width=0.035)
+
+
+def build_titan_head_mk2(mat: bpy.types.Material) -> bpy.types.Object:
+    bm = bmesh.new()
+    uv = bm.loops.layers.uv.verify()
+    _add_box(bm, uv, (2.2, 2.2, 2.0), (0, 1.1, 0), "ochre")
+    _add_cylinder(bm, 12, 1.6, 0.25, (0, 2.4, -0.4), "hazard", (math.pi * 0.5, 0, 0))
+    _add_box(bm, uv, (1.4, 0.35, 0.3), (0, 1.25, 1.05), "neon_cyan")
+    return _finalize_object("TitanHead_MK2_Engel", bm, mat, bevel_width=0.03)
+
+
+def build_titan_head_mk3(mat: bpy.types.Material) -> bpy.types.Object:
+    bm = bmesh.new()
+    uv = bm.loops.layers.uv.verify()
+    _add_cylinder(bm, 10, 1.35, 2.2, (0, 1.2, 0), "charcoal")
+    _add_box(bm, uv, (1.8, 0.45, 0.5), (0, 1.3, 1.15), "neon_abyssal")
+    _add_box(bm, uv, (0.4, 1.2, 0.4), (0, 2.6, -0.2), "neon_lime")
+    return _finalize_object("TitanHead_MK3_Abyssal", bm, mat, bevel_width=0.03)
+
+
+def build_dock_crane_boom(mat: bpy.types.Material) -> bpy.types.Object:
+    bm = bmesh.new()
+    uv = bm.loops.layers.uv.verify()
+    _add_box(bm, uv, (1.0, 6.0, 1.0), (0, 3.0, 0), "ochre")
+    _add_box(bm, uv, (0.8, 0.8, 5.5), (0, 5.8, -2.0), "hazard", (-0.25, 0, 0))
+    _add_box(bm, uv, (0.35, 1.6, 0.35), (0, 4.6, -4.4), "iron")
+    return _finalize_object("DockCraneBoom", bm, mat, bevel_width=0.025)
+
+
+def build_zipline_pylon(mat: bpy.types.Material) -> bpy.types.Object:
+    bm = bmesh.new()
+    uv = bm.loops.layers.uv.verify()
+    _add_box(bm, uv, (1.4, 0.6, 1.4), (0, 0.3, 0), "concrete")
+    _add_box(bm, uv, (0.7, 3.8, 0.7), (0, 2.2, 0), "hazard")
+    _add_box(bm, uv, (1.2, 0.45, 0.8), (0, 4.2, 0), "iron")
+    _add_box(bm, uv, (0.4, 0.4, 0.4), (0, 4.55, 0), "neon_cyan")
+    return _finalize_object("ZiplinePylon", bm, mat, bevel_width=0.025)
+
+
+def build_black_market_booth(mat: bpy.types.Material) -> bpy.types.Object:
+    bm = bmesh.new()
+    uv = bm.loops.layers.uv.verify()
+    _add_box(bm, uv, (4.2, 1.2, 2.2), (0, 0.6, 0), "slate")
+    _add_box(bm, uv, (0.3, 2.8, 0.3), (-1.9, 2.0, -0.9), "iron")
+    _add_box(bm, uv, (0.3, 2.8, 0.3), (1.9, 2.0, -0.9), "iron")
+    _add_box(bm, uv, (4.6, 0.3, 2.8), (0, 3.3, 0), "rust", (0.18, 0, 0))
+    _add_box(bm, uv, (2.6, 0.6, 0.2), (0, 3.8, 1.1), "neon_cyan")
+    return _finalize_object("BlackMarketBooth", bm, mat, bevel_width=0.025)
+
+
+def build_cutter_t1(mat: bpy.types.Material) -> bpy.types.Object:
+    bm = bmesh.new()
+    uv = bm.loops.layers.uv.verify()
+    _add_box(bm, uv, (0.25, 0.7, 0.3), (0, 0.35, 0.3), "charcoal", (0.2, 0, 0))
+    _add_box(bm, uv, (0.34, 0.4, 1.1), (0, 0.8, -0.1), "rust")
+    _add_cylinder(bm, 8, 0.16, 0.5, (0, 0.55, -0.2), "ochre")
+    _add_box(bm, uv, (0.16, 0.16, 0.4), (0, 0.8, -0.8), "neon_red")
+    return _finalize_object("Cutter_T1_RustTorch", bm, mat, bevel_width=0.015)
+
+
+def build_cutter_t3(mat: bpy.types.Material) -> bpy.types.Object:
+    bm = bmesh.new()
+    uv = bm.loops.layers.uv.verify()
+    _add_box(bm, uv, (0.28, 0.75, 0.32), (0, 0.38, 0.35), "charcoal", (0.25, 0, 0))
+    _add_box(bm, uv, (0.38, 0.44, 1.6), (0, 0.85, -0.25), "white_grey")
+    _add_box(bm, uv, (0.44, 0.18, 0.8), (0, 0.92, -0.4), "hazard")
+    _add_box(bm, uv, (0.14, 0.14, 0.6), (0, 0.85, -1.3), "neon_cyan")
+    return _finalize_object("Cutter_T3_LaserLance", bm, mat, bevel_width=0.015)
+
+
+def build_cutter_t5(mat: bpy.types.Material) -> bpy.types.Object:
+    bm = bmesh.new()
+    uv = bm.loops.layers.uv.verify()
+    _add_box(bm, uv, (0.3, 0.78, 0.34), (0, 0.38, 0.35), "charcoal", (0.25, 0, 0))
+    _add_box(bm, uv, (0.42, 0.5, 1.7), (0, 0.86, -0.25), "slate")
+    _add_box(bm, uv, (0.1, 0.24, 1.1), (-0.34, 0.86, -0.7), "neon_abyssal")
+    _add_box(bm, uv, (0.1, 0.24, 1.1), (0.34, 0.86, -0.7), "neon_abyssal")
+    _add_box(bm, uv, (0.22, 0.22, 0.35), (0, 0.86, -1.25), "neon_abyssal")
+    return _finalize_object("Cutter_T5_AbyssalReaper", bm, mat, bevel_width=0.015)
+
+
+def build_turret_stun_laser(mat: bpy.types.Material) -> bpy.types.Object:
+    bm = bmesh.new()
+    uv = bm.loops.layers.uv.verify()
+    _add_cylinder(bm, 8, 0.9, 1.2, (0, 0.6, 0), "iron")
+    _add_box(bm, uv, (1.1, 0.7, 1.2), (0, 1.45, 0), "slate")
+    _add_box(bm, uv, (0.22, 0.22, 1.1), (-0.3, 1.5, -0.9), "neon_cyan")
+    _add_box(bm, uv, (0.22, 0.22, 1.1), (0.3, 1.5, -0.9), "neon_cyan")
+    return _finalize_object("Turret_StunLaser", bm, mat, bevel_width=0.025)
+
+
+def build_turret_trip_laser(mat: bpy.types.Material) -> bpy.types.Object:
+    bm = bmesh.new()
+    uv = bm.loops.layers.uv.verify()
+    _add_box(bm, uv, (0.7, 0.3, 0.7), (0, 0.15, 0), "charcoal")
+    _add_box(bm, uv, (0.35, 1.8, 0.35), (0, 1.1, 0), "hazard")
+    _add_box(bm, uv, (0.45, 0.35, 0.45), (0, 1.9, 0.1), "neon_red")
+    return _finalize_object("Turret_TripLaserPylon", bm, mat, bevel_width=0.02)
+
+
 def export_fbx(obj: bpy.types.Object, filepath: str) -> None:
     bpy.ops.object.select_all(action="DESELECT")
     obj.select_set(True)
@@ -280,6 +388,17 @@ def main() -> None:
         ("CoreAbyssal", build_core_abyssal, (24, 0, 0)),
         ("PlayerDockPlatform", build_player_dock_platform, (-12, 0, 0)),
         ("PlasmaCutterTool", build_plasma_cutter_tool, (28, 0, 0)),
+        ("TitanHead_MK1_Krake", build_titan_head_mk1, (0, 8, 0)),
+        ("TitanHead_MK2_Engel", build_titan_head_mk2, (6, 8, 0)),
+        ("TitanHead_MK3_Abyssal", build_titan_head_mk3, (12, 8, 0)),
+        ("DockCraneBoom", build_dock_crane_boom, (-12, 8, 0)),
+        ("ZiplinePylon", build_zipline_pylon, (-18, 8, 0)),
+        ("BlackMarketBooth", build_black_market_booth, (-24, 8, 0)),
+        ("Cutter_T1_RustTorch", build_cutter_t1, (18, 8, 0)),
+        ("Cutter_T3_LaserLance", build_cutter_t3, (22, 8, 0)),
+        ("Cutter_T5_AbyssalReaper", build_cutter_t5, (26, 8, 0)),
+        ("Turret_StunLaser", build_turret_stun_laser, (30, 8, 0)),
+        ("Turret_TripLaserPylon", build_turret_trip_laser, (34, 8, 0)),
     ]
 
     for name, fn, loc in builders:
@@ -290,7 +409,7 @@ def main() -> None:
 
     bpy.ops.wm.save_as_mainfile(filepath=BLEND_PATH)
     print(f"[ScrapTitan/Blender] Saved master .blend -> {BLEND_PATH}")
-    print(f"[ScrapTitan/Blender] Exported 8 FBX assets -> {EXPORT_DIR}")
+    print(f"[ScrapTitan/Blender] Exported {len(builders)} FBX assets -> {EXPORT_DIR}")
 
 
 if __name__ == "__main__":

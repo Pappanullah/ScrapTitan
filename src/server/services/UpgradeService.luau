@@ -11,6 +11,7 @@ local AnalyticsService = require(script.Parent:WaitForChild("AnalyticsService"))
 local CarryService = require(script.Parent:WaitForChild("CarryService"))
 local PlayerDataService = require(script.Parent:WaitForChild("PlayerDataService"))
 local SecurityAudit = require(script.Parent:WaitForChild("SecurityAudit"))
+local ToolVisualService = require(script.Parent:WaitForChild("ToolVisualService"))
 
 local UpgradeService = {}
 local _limiter = SecurityAudit.createLimiter("BuyUpgrade", 5, 3)
@@ -46,6 +47,9 @@ function UpgradeService.init(): ()
 		local newLevel = currentLevel + 1
 		PlayerDataService.setUpgradeLevel(player, typedId, newLevel)
 		CarryService.recalculateWalkSpeed(player)
+		if typedId == "CutterPower" then
+			ToolVisualService.refreshTool(player)
+		end
 		AnalyticsService.logEconomySink(player, nextCost, "Upgrade", typedId)
 		AnalyticsService.logOnboardingStep(player, 4, "FirstUpgradeBought")
 		PlayerDataService.sync(player)

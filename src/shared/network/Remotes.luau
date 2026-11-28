@@ -86,6 +86,20 @@ export type ServerEventBannerPayload = {
 	remainingSeconds: number,
 }
 
+export type CutVfxPayload = {
+	cutterPlayer: Player,
+	targetPart: BasePart,
+	hitPos: Vector3,
+	hpRatio: number,
+	detached: boolean,
+	beamColor: Color3,
+}
+
+export type MagnetBeamPayload = {
+	attacker: Player,
+	victim: Player,
+}
+
 local REMOTE_NAMES: { string } = {
 	"CutBreakGroup",
 	"PickupScrap",
@@ -103,6 +117,8 @@ local REMOTE_NAMES: { string } = {
 	"CoreAlarmState",
 	"SabotageFeedback",
 	"CutFeedback",
+	"CutVfx",
+	"MagnetBeamVfx",
 	"SpinResult",
 	"ServerEventBanner",
 	"StarterPackOffer",

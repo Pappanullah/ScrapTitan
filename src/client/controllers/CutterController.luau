@@ -109,6 +109,10 @@ function CutterController.getCurrentTarget(): BasePart?
 	return _currentTarget
 end
 
+function CutterController.isCutting(): boolean
+	return (_keyCutting or _mobileCutting) and _currentTarget ~= nil
+end
+
 function CutterController.init(): ()
 	local cutRemote = Remotes.get("CutBreakGroup")
 

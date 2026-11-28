@@ -13,6 +13,7 @@ local AnalyticsService = require(script.Parent:WaitForChild("AnalyticsService"))
 local CarryService = require(script.Parent:WaitForChild("CarryService"))
 local PlayerDataService = require(script.Parent:WaitForChild("PlayerDataService"))
 local SecurityAudit = require(script.Parent:WaitForChild("SecurityAudit"))
+local ToolVisualService = require(script.Parent:WaitForChild("ToolVisualService"))
 
 local WorldBuilderService = {}
 
@@ -339,6 +340,7 @@ local function _buildBlackMarketHub(arena: Folder): ()
 			return
 		end
 		PlayerDataService.setUpgradeLevel(player, "CutterPower", lvl + 1)
+		ToolVisualService.refreshTool(player)
 		AnalyticsService.logEconomySink(player, cost, "HubUpgrade", "CutterPower")
 		PlayerDataService.sync(player)
 		PlayerDataService.sendToast(player, string.format("Schmiede: Cutter auf Lv.%d!", lvl + 1), Color3.fromRGB(110, 255, 145))

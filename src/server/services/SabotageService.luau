@@ -118,6 +118,10 @@ function SabotageService.init(): ()
 		end
 
 		PlayerDataService.sync(attacker)
+		Remotes.get("MagnetBeamVfx"):FireAllClients({
+			attacker = attacker,
+			victim = victim,
+		})
 		Remotes.get("SabotageFeedback"):FireClient(attacker, {
 			cooldownUntil = attackerSession.snatchCooldownUntil,
 		})

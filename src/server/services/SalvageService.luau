@@ -5,6 +5,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local TitanConfig = require(Shared:WaitForChild("config"):WaitForChild("TitanConfig"))
+local ToolTiers = require(Shared:WaitForChild("config"):WaitForChild("ToolTiers"))
 local Upgrades = require(Shared:WaitForChild("config"):WaitForChild("Upgrades"))
 local Remotes = require(Shared:WaitForChild("network"):WaitForChild("Remotes"))
 
@@ -40,11 +41,20 @@ function SalvageService.init(): ()
 
 		local cutterLevel = PlayerDataService.getUpgradeLevel(player, "CutterPower")
 		local damage = Upgrades.getValue("CutterPower", cutterLevel)
+		local tierDef = ToolTiers.getForLevel(cutterLevel)
 
-		local hitAccepted = TitanSpawnerService.damagePart(player, targetPart, damage)
+		local hitAccepted, detached, hpRatio = TitanSpawnerService.damagePart(player, targetPart, damage)
 		if hitAccepted then
 			AnalyticsService.logOnboardingStep(player, 2, "FirstCut")
 			Remotes.get("CutFeedback"):FireClient(player, targetPart)
+			Remotes.get("CutVfx"):FireAllClients({
+				cutterPlayer = player,
+				targetPart = targetPart,
+				hitPos = targetPart.Position,
+				hpRatio = hpRatio,
+				detached = detached,
+				beamColor = tierDef.beamColor,
+			})
 		end
 	end)
 

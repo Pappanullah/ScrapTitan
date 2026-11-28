@@ -1,0 +1,194 @@
+--!strict
+
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+
+local Shared = ReplicatedStorage:WaitForChild("Shared")
+local ToolTiers = require(Shared:WaitForChild("config"):WaitForChild("ToolTiers"))
+
+local PlayerDataService = require(script.Parent:WaitForChild("PlayerDataService"))
+
+local ToolVisualService = {}
+
+local function _addToolPart(
+	model: Model,
+	hand: BasePart,
+	name: string,
+	size: Vector3,
+	offset: CFrame,
+	color: Color3,
+	material: Enum.Material
+): BasePart
+	local p = Instance.new("Part")
+	p.Name = name
+	p.Size = size
+	p.Color = color
+	p.Material = material
+	p.CanCollide = false
+	p.CanQuery = false
+	p.Massless = true
+	p.CFrame = hand.CFrame * offset
+	p.Parent = model
+
+	local weld = Instance.new("WeldConstraint")
+	weld.Part0 = hand
+	weld.Part1 = p
+	weld.Parent = p
+	return p
+end
+
+function ToolVisualService.refreshTool(player: Player): ()
+	local character = player.Character
+	if not character then
+		return
+	end
+
+	local hand = character:FindFirstChild("RightHand") or character:FindFirstChild("Right Arm")
+	if not hand or not hand:IsA("BasePart") then
+		return
+	end
+
+	local existing = character:FindFirstChild("EquippedCutter")
+	if existing then
+		existing:Destroy()
+	end
+
+	local cutterLevel = PlayerDataService.getUpgradeLevel(player, "CutterPower")
+	local tierDef = ToolTiers.getForLevel(cutterLevel)
+
+	local model = Instance.new("Model")
+	model.Name = "EquippedCutter"
+	model:SetAttribute("ToolTier", tierDef.tier)
+	model:SetAttribute("ToolName", tierDef.name)
+	model.Parent = character
+
+	-- Basis-Ausrichtung: zeigt nach vorne (-Z relativ zur Hand)
+	local baseOffset = CFrame.new(0, -0.25, -0.45)
+
+	-- Griff
+	_addToolPart(
+		model,
+		hand,
+		"Grip",
+		Vector3.new(0.28, 0.75, 0.32),
+		baseOffset * CFrame.new(0, -0.1, 0.45),
+		Color3.fromRGB(32, 35, 42),
+		Enum.Material.SmoothPlastic
+	)
+
+	-- Haupt-Gehäuse
+	_addToolPart(
+		model,
+		hand,
+		"Chassis",
+		Vector3.new(0.42, 0.48, 1.3),
+		baseOffset * CFrame.new(0, 0.25, 0),
+		tierDef.bodyColor,
+		Enum.Material.Metal
+	)
+
+	-- Leuchtende Energiezelle
+	_addToolPart(
+		model,
+		hand,
+		"EnergyCell",
+		Vector3.new(0.46, 0.26, 0.65),
+		baseOffset * CFrame.new(0, 0.34, 0.1),
+		tierDef.accentColor,
+		Enum.Material.Neon
+	)
+
+	-- Lauf / Barrel
+	local barrelZ = -(0.65 + tierDef.barrelLength * 0.5)
+	_addToolPart(
+		model,
+		hand,
+		"Barrel",
+		Vector3.new(0.24, 0.24, tierDef.barrelLength),
+		baseOffset * CFrame.new(0, 0.24, barrelZ),
+		Color3.fromRGB(68, 74, 84),
+		Enum.Material.Metal
+	)
+
+	-- Optionale Kryo-Ringe (Tier 4+)
+	if tierDef.hasCryoRings then
+		for i = 1, 2 do
+			_addToolPart(
+				model,
+				hand,
+				"CryoRing_" .. tostring(i),
+				Vector3.new(0.36, 0.36, 0.14),
+				baseOffset * CFrame.new(0, 0.24, barrelZ + (i - 1.5) * 0.65),
+				tierDef.accentColor,
+				Enum.Material.Neon
+			)
+		end
+	end
+
+	-- Optionale schwebende Seitenklingen (Tier 5)
+	if tierDef.hasSideBlades then
+		for _, sx in ipairs({ -0.32, 0.32 }) do
+			_addToolPart(
+				model,
+				hand,
+				"SideBlade",
+				Vector3.new(0.08, 0.22, 1.25),
+				baseOffset * CFrame.new(sx, 0.24, barrelZ - 0.1),
+				tierDef.accentColor,
+				Enum.Material.Neon
+			)
+		end
+	end
+
+	-- Glühende Düsenspitze + NozzleAttachment für Plasma-Beam
+	local nozzleTip = _addToolPart(
+		model,
+		hand,
+		"NozzleTip",
+		Vector3.new(0.2, 0.2, 0.26),
+		baseOffset * CFrame.new(0, 0.24, -(0.65 + tierDef.barrelLength + 0.1)),
+		tierDef.beamColor,
+		Enum.Material.Neon
+	)
+
+	local att = Instance.new("Attachment")
+	att.Name = "NozzleAttachment"
+	att.Position = Vector3.new(0, 0, -0.14)
+	att.Parent = nozzleTip
+
+	local light = Instance.new("PointLight")
+	light.Color = tierDef.beamColor
+	light.Range = 8
+	light.Brightness = 1.2
+	light.Parent = nozzleTip
+end
+
+function ToolVisualService.init(): ()
+	Players.PlayerAdded:Connect(function(player: Player)
+		player.CharacterAdded:Connect(function()
+			task.defer(function()
+				ToolVisualService.refreshTool(player)
+			end)
+		end)
+		if player.Character then
+			task.defer(function()
+				ToolVisualService.refreshTool(player)
+			end)
+		end
+	end)
+
+	for _, player in ipairs(Players:GetPlayers()) do
+		player.CharacterAdded:Connect(function()
+			task.defer(function()
+				ToolVisualService.refreshTool(player)
+			end)
+		end)
+		if player.Character then
+			task.defer(function()
+				ToolVisualService.refreshTool(player)
+			end)
+		end
+	end
+end
+
+return ToolVisualService

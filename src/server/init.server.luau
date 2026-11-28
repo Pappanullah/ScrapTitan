@@ -21,6 +21,7 @@ local TitanSpawnerService = require(ServicesFolder:WaitForChild("TitanSpawnerSer
 local SalvageService = require(ServicesFolder:WaitForChild("SalvageService"))
 local UpgradeService = require(ServicesFolder:WaitForChild("UpgradeService"))
 local SabotageService = require(ServicesFolder:WaitForChild("SabotageService"))
+local ToolVisualService = require(ServicesFolder:WaitForChild("ToolVisualService"))
 
 Remotes.initServer()
 SecurityAudit.init()
@@ -49,5 +50,6 @@ TitanSpawnerService.init()
 SalvageService.init()
 UpgradeService.init()
 SabotageService.init()
+ToolVisualService.init()
 
-print(string.format("[ScrapTitan/Server] %s v%s — Overhaul 1 Welt & Titan-Vielfalt bereit.", GameInfo.NAME, GameInfo.VERSION))
+print(string.format("[ScrapTitan/Server] %s v%s — Overhaul 2 3D-Tools & VFX bereit.", GameInfo.NAME, GameInfo.VERSION))

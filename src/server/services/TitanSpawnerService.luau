@@ -328,9 +328,9 @@ function TitanSpawnerService.spawnTitan(): ()
 	_broadcastTitanState()
 end
 
-function TitanSpawnerService.damagePart(player: Player, part: BasePart, damage: number): boolean
+function TitanSpawnerService.damagePart(player: Player, part: BasePart, damage: number): (boolean, boolean, number)
 	if not _titanActive or not _activeTitanModel or not part:IsDescendantOf(_activeTitanModel) then
-		return false
+		return false, false, 1
 	end
 
 	if part:GetAttribute("IsBreakGroup") == true then
@@ -338,13 +338,15 @@ function TitanSpawnerService.damagePart(player: Player, part: BasePart, damage: 
 		local maxHp = (part:GetAttribute("MaxHp") :: number?) or 1
 		local newHp = math.max(0, hp - damage)
 		part:SetAttribute("Hp", newHp)
+		local hpRatio = math.clamp(newHp / maxHp, 0, 1)
 
 		local ui = _partUIs[part]
 		if ui then
-			ui.fill.Size = UDim2.fromScale(math.clamp(newHp / maxHp, 0, 1), 1)
+			ui.fill.Size = UDim2.fromScale(hpRatio, 1)
 		end
 
-		if newHp <= 0 then
+		local detached = newHp <= 0
+		if detached then
 			part:SetAttribute("IsBreakGroup", nil)
 			_partUIs[part] = nil
 			_detachedCount += 1
@@ -388,7 +390,7 @@ function TitanSpawnerService.damagePart(player: Player, part: BasePart, damage: 
 			end
 		end
 
-		return true
+		return true, detached, hpRatio
 	end
 
 	if part:GetAttribute("IsTitanCore") == true then
@@ -398,20 +400,22 @@ function TitanSpawnerService.damagePart(player: Player, part: BasePart, damage: 
 				"Kern noch versiegelt! Zuerst mehr Panzerung abtrennen.",
 				Color3.fromRGB(255, 195, 80)
 			)
-			return false
+			return false, false, 1
 		end
 
 		local hp = (part:GetAttribute("Hp") :: number?) or 0
 		local maxHp = (part:GetAttribute("MaxHp") :: number?) or 1
 		local newHp = math.max(0, hp - damage)
 		part:SetAttribute("Hp", newHp)
+		local hpRatio = math.clamp(newHp / maxHp, 0, 1)
 
 		local ui = _partUIs[part]
 		if ui then
-			ui.fill.Size = UDim2.fromScale(math.clamp(newHp / maxHp, 0, 1), 1)
+			ui.fill.Size = UDim2.fromScale(hpRatio, 1)
 		end
 
-		if newHp <= 0 then
+		local detached = newHp <= 0
+		if detached then
 			part:SetAttribute("IsTitanCore", nil)
 			_partUIs[part] = nil
 			_coreHarvested = true
@@ -453,10 +457,10 @@ function TitanSpawnerService.damagePart(player: Player, part: BasePart, damage: 
 			end)
 		end
 
-		return true
+		return true, detached, hpRatio
 	end
 
-	return false
+	return false, false, 1
 end
 
 function TitanSpawnerService.init(): ()
