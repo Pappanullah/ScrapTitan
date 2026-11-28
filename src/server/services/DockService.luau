@@ -13,6 +13,7 @@ local AnalyticsService = require(script.Parent:WaitForChild("AnalyticsService"))
 local PlayerDataService = require(script.Parent:WaitForChild("PlayerDataService"))
 local CarryService = require(script.Parent:WaitForChild("CarryService"))
 local CoreAlarmService = require(script.Parent:WaitForChild("CoreAlarmService"))
+local CrewService = require(script.Parent:WaitForChild("CrewService"))
 local QuestService = require(script.Parent:WaitForChild("QuestService"))
 local SecurityAudit = require(script.Parent:WaitForChild("SecurityAudit"))
 local WorldBuilderService = require(script.Parent:WaitForChild("WorldBuilderService"))
@@ -174,6 +175,10 @@ end
 local function _handleSocketPrompt(dock: DockSlot, socketIndex: number, player: Player): ()
 	if dock.owner ~= nil and dock.owner ~= player then
 		local owner = dock.owner :: Player
+		if CrewService.areCrewmates(owner, player) then
+			PlayerDataService.sendToast(player, "Crew-Mitglieder können nicht bestohlen werden!", Color3.fromRGB(110, 255, 145))
+			return
+		end
 		if PlayerDataService.isDockShieldActive(owner) then
 			PlayerDataService.sendToast(player, "Dock-Schild aktiv! Kein Diebstahl möglich.", Color3.fromRGB(255, 100, 100))
 			return
@@ -267,6 +272,7 @@ local function _handleSocketPrompt(dock: DockSlot, socketIndex: number, player: 
 			isDockAlarm = true,
 			alarmText = string.format("ALARM! %s hat deinen Kern von Sockel %d gestohlen!", player.DisplayName, socketIndex),
 		})
+		CrewService.notifyCrewDockAlarm(owner, player.DisplayName, socketIndex)
 		PlayerDataService.sendToast(
 			owner,
 			string.format("DIEBSTAHL! %s klaut deinen Kern!", player.DisplayName),

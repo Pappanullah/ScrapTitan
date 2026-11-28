@@ -16,6 +16,7 @@ local ShopModal = require(script.Parent:WaitForChild("ShopModal"))
 local CrateRouletteModal = require(script.Parent:WaitForChild("CrateRouletteModal"))
 local IndexModal = require(script.Parent:WaitForChild("IndexModal"))
 local QuestAndCodesModal = require(script.Parent:WaitForChild("QuestAndCodesModal"))
+local TradeModal = require(script.Parent:WaitForChild("TradeModal"))
 
 local MainHud = {}
 local _localPlayer = Players.LocalPlayer
@@ -56,12 +57,14 @@ function MainHud.init(
 	local crate = CrateRouletteModal.create(screenGui)
 	local indexModal = IndexModal.create(screenGui)
 	local questsModal = QuestAndCodesModal.create(screenGui)
+	local tradeModal = TradeModal.create(screenGui)
 
 	local function _openExclusive(target: string): ()
 		shop.shell.setVisible(false)
 		crate.shell.setVisible(false)
 		indexModal.shell.setVisible(false)
 		questsModal.shell.setVisible(false)
+		tradeModal.shell.setVisible(false)
 		if target == "Shop" then
 			shop.open()
 		elseif target == "Crate" then
@@ -70,6 +73,8 @@ function MainHud.init(
 			indexModal.open()
 		elseif target == "Quests" then
 			questsModal.open()
+		elseif target == "Social" then
+			tradeModal.open()
 		end
 	end
 
@@ -214,9 +219,9 @@ function MainHud.init(
 		Remotes.get("DropScrap"):FireServer()
 	end)
 
-	-- 3. Left Menu Rail (Shop, Crate, Index, Quests)
+	-- 3. Left Menu Rail (Shop, Crate, Index, Quests, Social)
 	local railFrame = Instance.new("Frame")
-	railFrame.Size = UDim2.fromOffset(116, 176)
+	railFrame.Size = UDim2.fromOffset(116, 224)
 	railFrame.Position = UDim2.fromOffset(14, 176)
 	railFrame.BackgroundTransparency = 1
 	railFrame.Parent = screenGui
@@ -231,6 +236,7 @@ function MainHud.init(
 		{ id = "Crate", label = "CRATE", color = UiTheme.COLORS.PURPLE },
 		{ id = "Index", label = "INDEX", color = UiTheme.COLORS.CYAN },
 		{ id = "Quests", label = "QUESTS", color = UiTheme.COLORS.GREEN },
+		{ id = "Social", label = "SOCIAL", color = Color3.fromRGB(115, 200, 255) },
 	}
 	for _, r in ipairs(railItems) do
 		local btn = Instance.new("TextButton")
@@ -286,6 +292,56 @@ function MainHud.init(
 	compassText.TextScaled = true
 	compassText.Font = Enum.Font.GothamBold
 	compassText.Parent = compassFrame
+
+	-- 4b. Live Schwarzmarkt-Auktion Banner (Top Right unter Kompass)
+	local auctionFrame = Instance.new("Frame")
+	auctionFrame.Size = UDim2.fromOffset(230, 88)
+	auctionFrame.Position = UDim2.new(1, -244, 0, 76)
+	auctionFrame.BackgroundColor3 = UiTheme.COLORS.BG_DARK
+	auctionFrame.BackgroundTransparency = 0.12
+	auctionFrame.Visible = false
+	auctionFrame.Parent = screenGui
+	UiTheme.stylePanel(auctionFrame, UiTheme.COLORS.PURPLE, 10)
+
+	local auctionLbl = Instance.new("TextLabel")
+	auctionLbl.Size = UDim2.new(1, -12, 0, 44)
+	auctionLbl.Position = UDim2.fromOffset(6, 4)
+	auctionLbl.BackgroundTransparency = 1
+	auctionLbl.Text = "AUKTION"
+	auctionLbl.TextColor3 = UiTheme.COLORS.PURPLE
+	auctionLbl.TextScaled = true
+	auctionLbl.Font = Enum.Font.GothamBold
+	auctionLbl.Parent = auctionFrame
+
+	local bid50Btn = Instance.new("TextButton")
+	bid50Btn.Size = UDim2.new(0.5, -8, 0, 28)
+	bid50Btn.Position = UDim2.fromOffset(6, 54)
+	bid50Btn.BackgroundColor3 = UiTheme.COLORS.OCHRE
+	bid50Btn.Text = "+$50"
+	bid50Btn.TextColor3 = Color3.fromRGB(255, 255, 255)
+	bid50Btn.TextScaled = true
+	bid50Btn.Font = Enum.Font.GothamBold
+	bid50Btn.Parent = auctionFrame
+	Instance.new("UICorner", bid50Btn).CornerRadius = UDim.new(0, 6)
+	UiTheme.addButtonJuice(bid50Btn)
+	bid50Btn.Activated:Connect(function()
+		Remotes.get("AuctionBid"):FireServer(50)
+	end)
+
+	local bid200Btn = Instance.new("TextButton")
+	bid200Btn.Size = UDim2.new(0.5, -8, 0, 28)
+	bid200Btn.Position = UDim2.new(0.5, 2, 0, 54)
+	bid200Btn.BackgroundColor3 = UiTheme.COLORS.PURPLE
+	bid200Btn.Text = "+$200"
+	bid200Btn.TextColor3 = Color3.fromRGB(255, 255, 255)
+	bid200Btn.TextScaled = true
+	bid200Btn.Font = Enum.Font.GothamBold
+	bid200Btn.Parent = auctionFrame
+	Instance.new("UICorner", bid200Btn).CornerRadius = UDim.new(0, 6)
+	UiTheme.addButtonJuice(bid200Btn)
+	bid200Btn.Activated:Connect(function()
+		Remotes.get("AuctionBid"):FireServer(200)
+	end)
 
 	-- 5. Bottom Center: 5-Slot Gadget Hotbar
 	local hotbarFrame = Instance.new("Frame")
@@ -475,6 +531,30 @@ function MainHud.init(
 		crate.updateState(payload)
 		indexModal.updateState(payload)
 		questsModal.updateState(payload)
+		tradeModal.updatePlayerState(payload)
+	end)
+
+	Remotes.get("TradeUpdate").OnClientEvent:Connect(function(payload: Remotes.TradeUpdatePayload)
+		tradeModal.updateTrade(payload)
+	end)
+
+	Remotes.get("CrewUpdate").OnClientEvent:Connect(function(payload: Remotes.CrewUpdatePayload)
+		tradeModal.updateCrew(payload)
+	end)
+
+	Remotes.get("AuctionUpdate").OnClientEvent:Connect(function(payload: Remotes.AuctionUpdatePayload)
+		auctionFrame.Visible = payload.active
+		if payload.active then
+			auctionLbl.Text = string.format(
+				"%s (+$%d/s)\nGebot: $%d (%s) | %ds",
+				payload.itemName,
+				payload.passiveCashPerSec,
+				payload.highestBid,
+				payload.highestBidderName,
+				payload.remainingSeconds
+			)
+			auctionLbl.TextColor3 = payload.accentColor
+		end
 	end)
 
 	Remotes.get("SpinResult").OnClientEvent:Connect(function(payload: Remotes.SpinResultPayload)

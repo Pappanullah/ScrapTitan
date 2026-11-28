@@ -11,6 +11,7 @@ local Remotes = require(Shared:WaitForChild("network"):WaitForChild("Remotes"))
 
 local AnalyticsService = require(script.Parent:WaitForChild("AnalyticsService"))
 local CrawlerAiService = require(script.Parent:WaitForChild("CrawlerAiService"))
+local CrewService = require(script.Parent:WaitForChild("CrewService"))
 local PlayerDataService = require(script.Parent:WaitForChild("PlayerDataService"))
 local QuestService = require(script.Parent:WaitForChild("QuestService"))
 local SecurityAudit = require(script.Parent:WaitForChild("SecurityAudit"))
@@ -44,7 +45,10 @@ function SalvageService.init(): ()
 		end
 
 		local cutterLevel = PlayerDataService.getUpgradeLevel(player, "CutterPower")
-		local damage = Upgrades.getValue("CutterPower", cutterLevel) * WorldEventService.getActiveCutDamageMultiplier()
+		CrewService.recordTitanCut(player)
+		local damage = Upgrades.getValue("CutterPower", cutterLevel)
+			* WorldEventService.getActiveCutDamageMultiplier()
+			* CrewService.getCoopCutMultiplier(player)
 		local tierDef = ToolTiers.getForLevel(cutterLevel)
 
 		local hitAccepted, detached, hpRatio, isCrit = false, false, 1, false

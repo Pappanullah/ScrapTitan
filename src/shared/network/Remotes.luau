@@ -137,6 +137,43 @@ export type GadgetVfxPayload = {
 	color: Color3,
 }
 
+export type TradeUpdatePayload = {
+	active: boolean,
+	partnerName: string,
+	myCash: number,
+	myCoreIds: { string },
+	myLocked: boolean,
+	theirCash: number,
+	theirCoreNames: { string },
+	theirLocked: boolean,
+	countdown: number,
+	pendingFromUserId: number?,
+	pendingFromName: string?,
+}
+
+export type AuctionUpdatePayload = {
+	active: boolean,
+	itemName: string,
+	passiveCashPerSec: number,
+	highestBid: number,
+	highestBidderName: string,
+	remainingSeconds: number,
+	accentColor: Color3,
+}
+
+export type CrewSummary = {
+	leaderUserId: number,
+	leaderName: string,
+	count: number,
+}
+
+export type CrewUpdatePayload = {
+	inCrew: boolean,
+	leaderName: string,
+	memberNames: { string },
+	availableCrews: { CrewSummary },
+}
+
 local REMOTE_NAMES: { string } = {
 	"CutBreakGroup",
 	"PickupScrap",
@@ -153,6 +190,9 @@ local REMOTE_NAMES: { string } = {
 	"BuyDockDefense",
 	"FuseCores",
 	"ClaimQuest",
+	"TradeAction",
+	"AuctionBid",
+	"CrewAction",
 	"StateSync",
 	"TitanStateSync",
 	"TitanImpact",
@@ -164,6 +204,9 @@ local REMOTE_NAMES: { string } = {
 	"CutVfx",
 	"MagnetBeamVfx",
 	"GadgetVfx",
+	"TradeUpdate",
+	"AuctionUpdate",
+	"CrewUpdate",
 	"SpinResult",
 	"ServerEventBanner",
 	"StarterPackOffer",
