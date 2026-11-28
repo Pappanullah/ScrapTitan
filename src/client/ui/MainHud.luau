@@ -25,6 +25,7 @@ local ActionFeedHud = require(script.Parent:WaitForChild("ActionFeedHud"))
 local SeasonPassModal = require(script.Parent:WaitForChild("SeasonPassModal"))
 local MinimapHud = require(script.Parent:WaitForChild("MinimapHud"))
 local ComboBannerHud = require(script.Parent:WaitForChild("ComboBannerHud"))
+local CustomizationModal = require(script.Parent:WaitForChild("CustomizationModal"))
 
 local MainHud = {}
 local _localPlayer = Players.LocalPlayer
@@ -71,6 +72,7 @@ function MainHud.init(
 	local dailyModal = DailyRewardModal.create(screenGui)
 	local settingsModal = SettingsModal.create(screenGui)
 	local seasonPassModal = SeasonPassModal.create(screenGui)
+	local customModal = CustomizationModal.create(screenGui)
 	ActionFeedHud.init(screenGui)
 	MinimapHud.init(screenGui)
 	ComboBannerHud.init(screenGui)
@@ -86,6 +88,7 @@ function MainHud.init(
 		dailyModal.shell.setVisible(false)
 		settingsModal.shell.setVisible(false)
 		seasonPassModal.shell.setVisible(false)
+		customModal.shell.setVisible(false)
 		if target == "Shop" then
 			shop.open()
 		elseif target == "Crate" then
@@ -104,6 +107,8 @@ function MainHud.init(
 			settingsModal.open()
 		elseif target == "Pass" then
 			seasonPassModal.open()
+		elseif target == "Style" then
+			customModal.open()
 		end
 	end
 
@@ -326,7 +331,23 @@ function MainHud.init(
 		end
 	end
 
-	-- 4. Top Right: Settings-Button + Live Dock-Kompass
+	-- 4. Top Right: Style-Button + Settings-Button + Live Dock-Kompass
+	local styleBtn = Instance.new("TextButton")
+	styleBtn.Size = UDim2.fromOffset(60, 44)
+	styleBtn.Position = UDim2.new(1, -304, 0, 12)
+	styleBtn.BackgroundColor3 = UiTheme.COLORS.BG_DARK
+	styleBtn.BackgroundTransparency = 0.15
+	styleBtn.Text = "STYLE"
+	styleBtn.TextSize = 13
+	styleBtn.TextColor3 = UiTheme.COLORS.PURPLE
+	styleBtn.Font = Enum.Font.GothamBlack
+	styleBtn.Parent = screenGui
+	UiTheme.stylePanel(styleBtn, UiTheme.COLORS.PURPLE, 10)
+	UiTheme.addButtonJuice(styleBtn)
+	styleBtn.Activated:Connect(function()
+		_openExclusive("Style")
+	end)
+
 	local settingsBtn = Instance.new("TextButton")
 	settingsBtn.Size = UDim2.fromOffset(44, 44)
 	settingsBtn.Position = UDim2.new(1, -236, 0, 12)
@@ -676,6 +697,7 @@ function MainHud.init(
 		skillTreeModal.updateState(payload)
 		dailyModal.updateState(payload)
 		seasonPassModal.updateState(payload)
+		customModal.updateState(payload)
 
 		if payload.dailyCanClaim == true and not _dailyAutoOpened then
 			_dailyAutoOpened = true

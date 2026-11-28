@@ -58,6 +58,10 @@ export type PlayerStatePayload = {
 	claimedPassTiers: { [string]: boolean },
 	ownedRelics: { OwnedRelic },
 	equippedRelics: { string },
+	unlockedAchievements: { [string]: boolean },
+	equippedTitle: string,
+	ownedDockSkins: { [string]: boolean },
+	equippedDockSkin: string,
 }
 
 export type OwnedRelic = {
@@ -285,6 +289,8 @@ local REMOTE_NAMES: { string } = {
 	"ToggleHoverboard",
 	"HoverboardState",
 	"WeatherState",
+	"EquipTitle",
+	"BuyOrEquipDockSkin",
 }
 
 local Remotes = {}

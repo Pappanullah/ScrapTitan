@@ -455,6 +455,10 @@ function PlayerDataService.sync(player: Player): ()
 		claimedPassTiers = table.clone(session.profile.claimedPassTiers or {}),
 		ownedRelics = table.clone(session.profile.ownedRelics or {}),
 		equippedRelics = table.clone(session.profile.equippedRelics or {}),
+		unlockedAchievements = table.clone(session.profile.unlockedAchievements or {}),
+		equippedTitle = session.profile.equippedTitle or "",
+		ownedDockSkins = table.clone(session.profile.ownedDockSkins or { IndustrialDefault = true }),
+		equippedDockSkin = session.profile.equippedDockSkin or "IndustrialDefault",
 	}
 	local dailyStreak, dailyCanClaim, dailyNextDay = PlayerDataService.getDailyStatus(player)
 	payload.dailyStreak = dailyStreak

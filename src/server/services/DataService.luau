@@ -40,6 +40,10 @@ export type ProfileData = {
 	claimedPassTiers: { [string]: boolean },
 	ownedRelics: { Remotes.OwnedRelic },
 	equippedRelics: { string },
+	unlockedAchievements: { [string]: boolean },
+	equippedTitle: string,
+	ownedDockSkins: { [string]: boolean },
+	equippedDockSkin: string,
 }
 
 type SessionWrapper = {
@@ -49,7 +53,7 @@ type SessionWrapper = {
 }
 
 local STORE_NAME = "ScrapTitan_Prod_v1"
-local SCHEMA_VERSION = 5
+local SCHEMA_VERSION = 6
 local SAVE_MIN_INTERVAL = 6
 
 local DataService = {}
@@ -98,6 +102,10 @@ local function _createTemplate(): ProfileData
 		claimedPassTiers = {},
 		ownedRelics = {},
 		equippedRelics = {},
+		unlockedAchievements = {},
+		equippedTitle = "",
+		ownedDockSkins = { IndustrialDefault = true },
+		equippedDockSkin = "IndustrialDefault",
 	}
 end
 
@@ -202,6 +210,26 @@ local function _migrateProfile(raw: { [string]: any }?): ProfileData
 	end
 	if type(raw.equippedRelics) == "table" then
 		data.equippedRelics = raw.equippedRelics
+	end
+	if type(raw.unlockedAchievements) == "table" then
+		for k, v in pairs(raw.unlockedAchievements) do
+			if type(k) == "string" and v == true then
+				data.unlockedAchievements[k] = true
+			end
+		end
+	end
+	if type(raw.equippedTitle) == "string" then
+		data.equippedTitle = raw.equippedTitle
+	end
+	if type(raw.ownedDockSkins) == "table" then
+		for k, v in pairs(raw.ownedDockSkins) do
+			if type(k) == "string" and v == true then
+				data.ownedDockSkins[k] = true
+			end
+		end
+	end
+	if type(raw.equippedDockSkin) == "string" then
+		data.equippedDockSkin = raw.equippedDockSkin
 	end
 
 	data.schemaVersion = SCHEMA_VERSION
