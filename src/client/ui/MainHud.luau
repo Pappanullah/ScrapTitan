@@ -19,6 +19,8 @@ local QuestAndCodesModal = require(script.Parent:WaitForChild("QuestAndCodesModa
 local TradeModal = require(script.Parent:WaitForChild("TradeModal"))
 local SkillTreeModal = require(script.Parent:WaitForChild("SkillTreeModal"))
 local DailyRewardModal = require(script.Parent:WaitForChild("DailyRewardModal"))
+local SettingsModal = require(script.Parent:WaitForChild("SettingsModal"))
+local ActionFeedHud = require(script.Parent:WaitForChild("ActionFeedHud"))
 
 local MainHud = {}
 local _localPlayer = Players.LocalPlayer
@@ -62,6 +64,8 @@ function MainHud.init(
 	local tradeModal = TradeModal.create(screenGui)
 	local skillTreeModal = SkillTreeModal.create(screenGui)
 	local dailyModal = DailyRewardModal.create(screenGui)
+	local settingsModal = SettingsModal.create(screenGui)
+	ActionFeedHud.init(screenGui)
 	local _dailyAutoOpened = false
 
 	local function _openExclusive(target: string): ()
@@ -72,6 +76,7 @@ function MainHud.init(
 		tradeModal.shell.setVisible(false)
 		skillTreeModal.setVisible(false)
 		dailyModal.shell.setVisible(false)
+		settingsModal.shell.setVisible(false)
 		if target == "Shop" then
 			shop.open()
 		elseif target == "Crate" then
@@ -86,6 +91,8 @@ function MainHud.init(
 			skillTreeModal.setVisible(true)
 		elseif target == "Daily" then
 			dailyModal.open()
+		elseif target == "Settings" then
+			settingsModal.open()
 		end
 	end
 
@@ -297,7 +304,23 @@ function MainHud.init(
 		end
 	end
 
-	-- 4. Top Right: Live Dock-Kompass
+	-- 4. Top Right: Settings-Button + Live Dock-Kompass
+	local settingsBtn = Instance.new("TextButton")
+	settingsBtn.Size = UDim2.fromOffset(44, 44)
+	settingsBtn.Position = UDim2.new(1, -236, 0, 12)
+	settingsBtn.BackgroundColor3 = UiTheme.COLORS.BG_DARK
+	settingsBtn.BackgroundTransparency = 0.15
+	settingsBtn.Text = "⚙"
+	settingsBtn.TextSize = 22
+	settingsBtn.TextColor3 = UiTheme.COLORS.CYAN
+	settingsBtn.Font = Enum.Font.GothamBold
+	settingsBtn.Parent = screenGui
+	UiTheme.stylePanel(settingsBtn, UiTheme.COLORS.CYAN, 10)
+	UiTheme.addButtonJuice(settingsBtn)
+	settingsBtn.Activated:Connect(function()
+		_openExclusive("Settings")
+	end)
+
 	local compassFrame = Instance.new("Frame")
 	compassFrame.Size = UDim2.fromOffset(170, 56)
 	compassFrame.Position = UDim2.new(1, -184, 0, 12)

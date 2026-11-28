@@ -71,6 +71,9 @@ function FeedbackController.playSfx(key: Sounds.SoundKey): ()
 end
 
 function FeedbackController.shake(intensity: number, duration: number): ()
+	if _localPlayer:GetAttribute("DisableCameraShake") == true then
+		return
+	end
 	_shakeAmplitude = math.max(_shakeAmplitude, intensity)
 	_shakeDuration = math.max(0.05, duration)
 	_shakeEndTime = os.clock() + _shakeDuration

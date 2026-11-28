@@ -20,9 +20,27 @@ local WorldEventService = require(script.Parent:WaitForChild("WorldEventService"
 
 local SalvageService = {}
 local _limiter = SecurityAudit.createLimiter("CutBreakGroup", 4, 3.5)
+local _overdriveLimiter = SecurityAudit.createLimiter("CutterOverdrive", 3, 0.5)
 local _lastCutAt: { [Player]: number } = {}
+local _overdriveCooldownUntil: { [Player]: number } = {}
+local _overdriveUntil: { [Player]: number } = {}
 
 function SalvageService.init(): ()
+	Remotes.get("CutterOverdrive").OnServerEvent:Connect(function(player: Player)
+		if not _overdriveLimiter.consume(player) then
+			return
+		end
+		if not SecurityAudit.isAlive(player) then
+			return
+		end
+		local now = os.clock()
+		if now < (_overdriveCooldownUntil[player] or 0) then
+			return
+		end
+		_overdriveCooldownUntil[player] = now + 6.0
+		_overdriveUntil[player] = now + 3.0
+	end)
+
 	Remotes.get("CutBreakGroup").OnServerEvent:Connect(function(player: Player, targetPart: unknown)
 		if not _limiter.consume(player) then
 			return
@@ -57,6 +75,10 @@ function SalvageService.init(): ()
 			damage *= 2.0
 			skillCrit = true
 		end
+		local isOverdrive = now < (_overdriveUntil[player] or 0)
+		if isOverdrive then
+			damage *= 3.0
+		end
 		local tierDef = ToolTiers.getForLevel(cutterLevel)
 
 		local hitAccepted, detached, hpRatio, isCrit = false, false, 1, false
@@ -75,6 +97,12 @@ function SalvageService.init(): ()
 				PlayerDataService.sync(player)
 			end
 			Remotes.get("CutFeedback"):FireClient(player, targetPart)
+			Remotes.get("DamageNumber"):FireClient(player, {
+				position = targetPart.Position,
+				amount = math.round(damage),
+				isCrit = isCrit,
+				isOverdrive = isOverdrive,
+			})
 			Remotes.get("CutVfx"):FireAllClients({
 				cutterPlayer = player,
 				targetPart = targetPart,
@@ -89,7 +117,10 @@ function SalvageService.init(): ()
 
 	Players.PlayerRemoving:Connect(function(player: Player)
 		_limiter.clear(player)
+		_overdriveLimiter.clear(player)
 		_lastCutAt[player] = nil
+		_overdriveCooldownUntil[player] = nil
+		_overdriveUntil[player] = nil
 	end)
 end
 

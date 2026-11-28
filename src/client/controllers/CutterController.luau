@@ -19,6 +19,24 @@ local _currentTarget: BasePart? = nil
 local _lastCutSent = 0
 local _highlight: Highlight? = nil
 
+local HEAT_RISE_PER_SEC = 24
+local HEAT_COOL_PER_SEC = 28
+local SWEETSPOT_MIN = 75
+local SWEETSPOT_MAX = 92
+local OVERDRIVE_HEAT_DROP = 40
+local JAM_DURATION = 1.8
+
+local _heat = 0
+local _jamUntil = 0
+local _flashUntil = 0
+local _flashText = ""
+local _flashColor = Color3.fromRGB(60, 235, 255)
+
+local _heatButton: TextButton? = nil
+local _heatFill: Frame? = nil
+local _heatLabel: TextLabel? = nil
+local _heatStroke: UIStroke? = nil
+
 local function _isValidTarget(part: Instance?): boolean
 	if not part or not part:IsA("BasePart") then
 		return false
@@ -124,11 +142,137 @@ function CutterController.getCurrentTarget(): BasePart?
 end
 
 function CutterController.isCutting(): boolean
-	return (_keyCutting or _mobileCutting) and _currentTarget ~= nil
+	return os.clock() >= _jamUntil and (_keyCutting or _mobileCutting) and _currentTarget ~= nil
+end
+
+local function _tryTriggerOverdrive(): ()
+	local now = os.clock()
+	if now < _jamUntil then
+		return
+	end
+	if _heat >= SWEETSPOT_MIN and _heat <= SWEETSPOT_MAX then
+		Remotes.get("CutterOverdrive"):FireServer()
+		_heat = math.max(0, _heat - OVERDRIVE_HEAT_DROP)
+		_flashUntil = now + 1.1
+		_flashText = "OVERDRIVE 3×!"
+		_flashColor = Color3.fromRGB(60, 235, 255)
+	end
+end
+
+local function _ensureHeatGui(): ()
+	if _heatButton then
+		return
+	end
+	local playerGui = _localPlayer:WaitForChild("PlayerGui")
+	local gui = Instance.new("ScreenGui")
+	gui.Name = "ScrapTitanHeatGui"
+	gui.ResetOnSpawn = false
+	gui.IgnoreGuiInset = true
+	gui.Parent = playerGui
+
+	local barBtn = Instance.new("TextButton")
+	barBtn.Name = "HeatBarButton"
+	barBtn.AnchorPoint = Vector2.new(0.5, 0)
+	barBtn.Position = UDim2.new(0.5, 0, 0.5, 36)
+	barBtn.Size = UDim2.fromOffset(186, 20)
+	barBtn.BackgroundColor3 = Color3.fromRGB(18, 22, 30)
+	barBtn.BackgroundTransparency = 0.2
+	barBtn.BorderSizePixel = 0
+	barBtn.AutoButtonColor = false
+	barBtn.Text = ""
+	barBtn.Visible = false
+	barBtn.Parent = gui
+
+	local corner = Instance.new("UICorner")
+	corner.CornerRadius = UDim.new(0, 6)
+	corner.Parent = barBtn
+
+	local stroke = Instance.new("UIStroke")
+	stroke.Thickness = 1.5
+	stroke.Color = Color3.fromRGB(70, 82, 102)
+	stroke.Parent = barBtn
+
+	local fill = Instance.new("Frame")
+	fill.Name = "Fill"
+	fill.Size = UDim2.fromScale(0, 1)
+	fill.BackgroundColor3 = Color3.fromRGB(255, 165, 55)
+	fill.BorderSizePixel = 0
+	fill.ZIndex = 1
+	fill.Parent = barBtn
+
+	local fillCorner = Instance.new("UICorner")
+	fillCorner.CornerRadius = UDim.new(0, 6)
+	fillCorner.Parent = fill
+
+	local sweetspot = Instance.new("Frame")
+	sweetspot.Name = "Sweetspot"
+	sweetspot.Position = UDim2.fromScale(SWEETSPOT_MIN / 100, 0)
+	sweetspot.Size = UDim2.fromScale((SWEETSPOT_MAX - SWEETSPOT_MIN) / 100, 1)
+	sweetspot.BackgroundColor3 = Color3.fromRGB(255, 215, 70)
+	sweetspot.BackgroundTransparency = 0.55
+	sweetspot.BorderSizePixel = 0
+	sweetspot.ZIndex = 2
+	sweetspot.Parent = barBtn
+
+	local label = Instance.new("TextLabel")
+	label.Name = "StatusLabel"
+	label.Size = UDim2.fromScale(1, 1)
+	label.BackgroundTransparency = 1
+	label.Font = Enum.Font.GothamBold
+	label.TextSize = 11
+	label.TextColor3 = Color3.fromRGB(245, 248, 255)
+	label.TextStrokeTransparency = 0.45
+	label.Text = "HITZE 0%"
+	label.ZIndex = 3
+	label.Parent = barBtn
+
+	barBtn.Activated:Connect(function()
+		_tryTriggerOverdrive()
+	end)
+
+	_heatButton = barBtn
+	_heatFill = fill
+	_heatLabel = label
+	_heatStroke = stroke
+end
+
+local function _updateHeatUi(now: number): ()
+	local barBtn = _heatButton
+	local fill = _heatFill
+	local label = _heatLabel
+	local stroke = _heatStroke
+	if not barBtn or not fill or not label or not stroke then
+		return
+	end
+
+	local isFlashing = now < _flashUntil
+	local isJammed = now < _jamUntil
+	barBtn.Visible = _heat > 0.5 or _currentTarget ~= nil or isFlashing or isJammed
+
+	fill.Size = UDim2.fromScale(math.clamp(_heat / 100, 0, 1), 1)
+
+	if isFlashing then
+		fill.BackgroundColor3 = _flashColor
+		stroke.Color = _flashColor
+		label.Text = _flashText
+	elseif _heat >= SWEETSPOT_MIN and _heat <= SWEETSPOT_MAX then
+		fill.BackgroundColor3 = Color3.fromRGB(80, 235, 255)
+		stroke.Color = Color3.fromRGB(255, 215, 70)
+		label.Text = string.format("[R] OVERDRIVE %.0f%%", _heat)
+	elseif _heat > SWEETSPOT_MAX then
+		fill.BackgroundColor3 = Color3.fromRGB(255, 85, 55)
+		stroke.Color = Color3.fromRGB(255, 85, 55)
+		label.Text = string.format("HITZE %.0f%%", _heat)
+	else
+		fill.BackgroundColor3 = Color3.fromRGB(255, 165, 55)
+		stroke.Color = Color3.fromRGB(70, 82, 102)
+		label.Text = string.format("HITZE %.0f%%", _heat)
+	end
 end
 
 function CutterController.init(): ()
 	local cutRemote = Remotes.get("CutBreakGroup")
+	_ensureHeatGui()
 
 	UserInputService.InputBegan:Connect(function(input: InputObject, gameProcessed: boolean)
 		if gameProcessed then
@@ -136,6 +280,8 @@ function CutterController.init(): ()
 		end
 		if input.KeyCode == Enum.KeyCode.E then
 			_keyCutting = true
+		elseif input.KeyCode == Enum.KeyCode.R then
+			_tryTriggerOverdrive()
 		end
 	end)
 
@@ -145,13 +291,29 @@ function CutterController.init(): ()
 		end
 	end)
 
-	RunService.RenderStepped:Connect(function()
+	RunService.RenderStepped:Connect(function(dt: number)
+		local clampedDt = math.min(dt, 0.1)
+		local now = os.clock()
 		local target = _findBestTarget()
 		_currentTarget = target
 		_updateHighlight(target)
 
-		if (_keyCutting or _mobileCutting) and target then
-			local now = os.clock()
+		if CutterController.isCutting() then
+			_heat = math.min(100, _heat + HEAT_RISE_PER_SEC * clampedDt)
+			if _heat >= 100 then
+				_heat = 100
+				_jamUntil = now + JAM_DURATION
+				_flashUntil = now + JAM_DURATION
+				_flashText = "ÜBERHITZT!"
+				_flashColor = Color3.fromRGB(255, 65, 65)
+			end
+		else
+			_heat = math.max(0, _heat - HEAT_COOL_PER_SEC * clampedDt)
+		end
+
+		_updateHeatUi(now)
+
+		if now >= _jamUntil and (_keyCutting or _mobileCutting) and target then
 			if now - _lastCutSent >= TitanConfig.CUT_COOLDOWN then
 				_lastCutSent = now
 				cutRemote:FireServer(target)

@@ -13,8 +13,11 @@ local Remotes = require(Shared:WaitForChild("network"):WaitForChild("Remotes"))
 local LightingController = {}
 
 local _isAlarmActive = false
+local _lowGfx = false
 local _ashPart: BasePart? = nil
 local _ashEmitter: ParticleEmitter? = nil
+local _dustPart: BasePart? = nil
+local _dustEmitter: ParticleEmitter? = nil
 local _flickerLight: PointLight? = nil
 local _flickerConn: RBXScriptConnection? = nil
 local _flickerTime = 0
@@ -50,6 +53,64 @@ local function _ensureColorCorrection(): ColorCorrectionEffect
 	cc.Name = "ScrapTitanColorCorrection"
 	cc.Parent = Lighting
 	return cc
+end
+
+local function _ensureSunRays(): SunRaysEffect
+	local existing = Lighting:FindFirstChildOfClass("SunRaysEffect")
+	if existing then
+		return existing
+	end
+	local rays = Instance.new("SunRaysEffect")
+	rays.Name = "ScrapTitanSunRays"
+	rays.Intensity = 0.12
+	rays.Spread = 0.65
+	rays.Parent = Lighting
+	return rays
+end
+
+local function _ensurePitAmbientDust(): ParticleEmitter
+	if _dustEmitter and _dustPart and _dustPart.Parent then
+		return _dustEmitter
+	end
+
+	local part = Instance.new("Part")
+	part.Name = "PitAmbientDustRig"
+	part.Size = Vector3.new(110, 18, 110)
+	part.Position = Vector3.new(0, 18, 0)
+	part.Anchored = true
+	part.CanCollide = false
+	part.CanQuery = false
+	part.Transparency = 1
+	part.Parent = Workspace
+
+	local emitter = Instance.new("ParticleEmitter")
+	emitter.Name = "PitAmbientDust"
+	emitter.Color = ColorSequence.new({
+		ColorSequenceKeypoint.new(0, Color3.fromRGB(255, 224, 175)),
+		ColorSequenceKeypoint.new(1, Color3.fromRGB(185, 215, 235)),
+	})
+	emitter.LightEmission = 0.35
+	emitter.Size = NumberSequence.new({
+		NumberSequenceKeypoint.new(0, 0.16),
+		NumberSequenceKeypoint.new(1, 0.05),
+	})
+	emitter.Transparency = NumberSequence.new({
+		NumberSequenceKeypoint.new(0, 1),
+		NumberSequenceKeypoint.new(0.25, 0.58),
+		NumberSequenceKeypoint.new(0.8, 0.65),
+		NumberSequenceKeypoint.new(1, 1),
+	})
+	emitter.Lifetime = NumberRange.new(5, 9)
+	emitter.Rate = 18
+	emitter.Speed = NumberRange.new(0.4, 1.5)
+	emitter.SpreadAngle = Vector2.new(180, 180)
+	emitter.Acceleration = Vector3.new(0.25, 0.18, -0.2)
+	emitter.Enabled = not _lowGfx
+	emitter.Parent = part
+
+	_dustPart = part
+	_dustEmitter = emitter
+	return emitter
 end
 
 local function _ensureHorrorParticles(): (ParticleEmitter, PointLight)
@@ -146,14 +207,33 @@ local function _setFlickerLoop(enabled: boolean): ()
 	end)
 end
 
+function LightingController.setLowGfx(enabled: boolean): ()
+	_lowGfx = enabled
+	Lighting.GlobalShadows = not enabled
+
+	local bloom = _ensureBloom()
+	bloom.Enabled = not enabled
+
+	local sunRays = _ensureSunRays()
+	sunRays.Enabled = not enabled
+
+	local dust = _ensurePitAmbientDust()
+	dust.Enabled = not enabled
+end
+
 function LightingController.setAlarmMode(alarmActive: boolean): ()
 	_isAlarmActive = alarmActive
 
 	local atmo = _ensureAtmosphere()
 	local bloom = _ensureBloom()
 	local cc = _ensureColorCorrection()
+	local sunRays = _ensureSunRays()
+	local dust = _ensurePitAmbientDust()
 	local tweenInfo = TweenInfo.new(2.0, Enum.EasingStyle.Sine, Enum.EasingDirection.Out)
 
+	bloom.Enabled = not _lowGfx
+	sunRays.Enabled = not _lowGfx
+	dust.Enabled = not _lowGfx
 	_setFlickerLoop(alarmActive)
 
 	if alarmActive then
@@ -181,36 +261,50 @@ function LightingController.setAlarmMode(alarmActive: boolean): ()
 			Saturation = 0.2,
 			TintColor = Color3.fromRGB(255, 210, 210),
 		}):Play()
+		TweenService:Create(sunRays, tweenInfo, {
+			Intensity = 0.04,
+		}):Play()
 	else
 		TweenService:Create(Lighting, tweenInfo, {
-			ClockTime = 13.5,
-			Brightness = 2.4,
-			Ambient = Color3.fromRGB(122, 126, 134),
-			OutdoorAmbient = Color3.fromRGB(148, 152, 160),
+			ClockTime = 16.4,
+			Brightness = 2.1,
+			EnvironmentDiffuseScale = 0.65,
+			EnvironmentSpecularScale = 0.85,
+			Ambient = Color3.fromRGB(118, 122, 132),
+			OutdoorAmbient = Color3.fromRGB(150, 146, 142),
 		}):Play()
 		TweenService:Create(atmo, tweenInfo, {
-			Density = 0.16,
-			Offset = 0.25,
-			Color = Color3.fromRGB(215, 225, 238),
-			Decay = Color3.fromRGB(145, 158, 175),
-			Glare = 0.12,
-			Haze = 0.45,
+			Density = 0.22,
+			Offset = 0.22,
+			Color = Color3.fromRGB(228, 218, 205),
+			Decay = Color3.fromRGB(165, 152, 138),
+			Glare = 0.18,
+			Haze = 0.65,
 		}):Play()
 		TweenService:Create(bloom, tweenInfo, {
-			Intensity = 0.3,
-			Size = 20,
-			Threshold = 1.25,
+			Intensity = 0.28,
+			Size = 18,
+			Threshold = 1.2,
 		}):Play()
 		TweenService:Create(cc, tweenInfo, {
-			Contrast = 0.08,
-			Saturation = 0.1,
-			TintColor = Color3.fromRGB(255, 248, 238),
+			Contrast = 0.1,
+			Saturation = 0.08,
+			TintColor = Color3.fromRGB(255, 246, 234),
+		}):Play()
+		TweenService:Create(sunRays, tweenInfo, {
+			Intensity = 0.12,
+			Spread = 0.65,
 		}):Play()
 	end
 end
 
 function LightingController.init(): ()
-	Lighting.GlobalShadows = true
+	Lighting.GlobalShadows = not _lowGfx
+	Lighting.ClockTime = 16.4
+	Lighting.EnvironmentDiffuseScale = 0.65
+	Lighting.EnvironmentSpecularScale = 0.85
+	_ensureSunRays()
+	_ensurePitAmbientDust()
 	LightingController.setAlarmMode(false)
 
 	Remotes.get("CoreAlarmState").OnClientEvent:Connect(function(payload: Remotes.CoreAlarmPayload)

@@ -667,6 +667,21 @@ local function _buildWorld(): ()
 		table.insert(towerTopAttachments, att)
 	end
 
+	local godrayAnchor = _makePart({
+		name = "PitGodrayAnchor",
+		size = Vector3.new(1, 1, 1),
+		cf = CFrame.new(TitanConfig.PIT_CENTER + Vector3.new(0, 6, 0)),
+		color = Color3.fromRGB(0, 0, 0),
+		material = Enum.Material.SmoothPlastic,
+		parent = arena,
+		canCollide = false,
+		transparency = 1,
+	})
+	godrayAnchor.CanQuery = false
+	local godrayTargetAtt = Instance.new("Attachment")
+	godrayTargetAtt.Name = "GodrayTarget"
+	godrayTargetAtt.Parent = godrayAnchor
+
 	for i = 1, #towerTopAttachments do
 		local nextIdx = (i % #towerTopAttachments) + 1
 		local beam = Instance.new("Beam")
@@ -680,6 +695,19 @@ local function _buildWorld(): ()
 		beam.CurveSize1 = -16
 		beam.FaceCamera = true
 		beam.Parent = arena
+
+		-- Volumetric Spotlight Godray cone from each SmokestackTower top into the pit
+		local godray = Instance.new("Beam")
+		godray.Name = "TowerGodray_" .. tostring(i)
+		godray.Attachment0 = towerTopAttachments[i]
+		godray.Attachment1 = godrayTargetAtt
+		godray.Color = ColorSequence.new(Color3.fromRGB(255, 198, 120), Color3.fromRGB(95, 225, 255))
+		godray.FaceCamera = true
+		godray.LightEmission = 0.9
+		godray.Width0 = 3
+		godray.Width1 = 28
+		godray.Transparency = NumberSequence.new(0.78, 1)
+		godray.Parent = arena
 	end
 
 	-- 8 rotierende Abluft-Ventilatoren an den Grubenwänden
@@ -719,6 +747,55 @@ local function _buildWorld(): ()
 			parent = arena,
 			canCollide = false,
 		})
+	end
+
+	-- Warnstreifen-Neon-Akzente rund um den Grubenrand (Pit Rim)
+	for i = 1, 24 do
+		local ang = ((i - 1) / 24) * math.pi * 2
+		local rPos = Vector3.new(math.cos(ang) * 103.5, TitanConfig.DOCK_HEIGHT + 0.14, math.sin(ang) * 103.5)
+		local rCF = CFrame.lookAt(rPos, Vector3.new(0, rPos.Y, 0))
+		local isHazardAmber = i % 2 == 1
+		local stripe = _makePart({
+			name = "PitRimWarningStripe_" .. tostring(i),
+			size = Vector3.new(11.5, 0.28, 1.6),
+			cf = rCF,
+			color = if isHazardAmber then Color3.fromRGB(255, 175, 35) else Color3.fromRGB(28, 32, 38),
+			material = if isHazardAmber then Enum.Material.Neon else Enum.Material.Metal,
+			parent = arena,
+			canCollide = false,
+		})
+		stripe.CanQuery = false
+	end
+
+	-- Leuchtende Säure-Kanal-Gitter (Acid-Channel Grates) rund um den Rim
+	for i = 1, 12 do
+		local ang = ((i - 0.5) / 12) * math.pi * 2
+		local gPos = Vector3.new(math.cos(ang) * 111, TitanConfig.DOCK_HEIGHT + 0.08, math.sin(ang) * 111)
+		local gCF = CFrame.lookAt(gPos, Vector3.new(0, gPos.Y, 0))
+		local glow = _makePart({
+			name = "AcidChannelGlow_" .. tostring(i),
+			size = Vector3.new(12, 0.14, 3.2),
+			cf = gCF,
+			color = Color3.fromRGB(85, 240, 75),
+			material = Enum.Material.Neon,
+			parent = arena,
+			canCollide = false,
+			transparency = 0.2,
+		})
+		glow.CanQuery = false
+
+		for barIdx = -1, 1 do
+			local bar = _makePart({
+				name = "AcidGrateBar_" .. tostring(i) .. "_" .. tostring(barIdx),
+				size = Vector3.new(12.2, 0.22, 0.45),
+				cf = gCF * CFrame.new(0, 0.08, barIdx * 1.05),
+				color = Color3.fromRGB(36, 40, 48),
+				material = Enum.Material.DiamondPlate,
+				parent = arena,
+				canCollide = false,
+			})
+			bar.CanQuery = false
+		end
 	end
 
 	-- Riesiges diegetisches Titan-Hologramm über der Grube (Y = 56)

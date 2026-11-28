@@ -62,6 +62,27 @@ export type EmotePlayPayload = {
 	bestCoreColor: Color3?,
 }
 
+export type BossAttackTelegraphPayload = {
+	kind: "LaserSweep" | "SeismicSlam" | "SlagMortar" | "MagnetPulse",
+	origin: Vector3,
+	targetPos: Vector3?,
+	radius: number,
+	duration: number,
+	accentColor: Color3,
+}
+
+export type DamageNumberPayload = {
+	position: Vector3,
+	amount: number,
+	isCrit: boolean,
+	isOverdrive: boolean,
+}
+
+export type ActionFeedPayload = {
+	text: string,
+	color: Color3,
+}
+
 export type TitanStatePayload = {
 	active: boolean,
 	classId: string,
@@ -234,6 +255,10 @@ local REMOTE_NAMES: { string } = {
 	"TutorialComplete",
 	"ClaimDailyReward",
 	"PlayEmote",
+	"BossAttackTelegraph",
+	"CutterOverdrive",
+	"DamageNumber",
+	"ActionFeed",
 }
 
 local Remotes = {}

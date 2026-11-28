@@ -318,6 +318,7 @@ function TitanSpawnerService.spawnTitan(forcedClassId: TitanConfig.TitanClassId?
 	}
 
 	local anchorPart: BasePart? = nil
+	local backSpinePart: BasePart? = nil
 	for idx, spec in ipairs(frameSpecs) do
 		local framePart = Instance.new("Part")
 		framePart.Name = spec.name
@@ -331,6 +332,9 @@ function TitanSpawnerService.spawnTitan(forcedClassId: TitanConfig.TitanClassId?
 			anchorPart = framePart
 			model.PrimaryPart = framePart
 		end
+		if spec.name == "BackSpine" then
+			backSpinePart = framePart
+		end
 		if spec.name == "Head" then
 			local headAsset = if classDef.id == "MK1_RostKrake"
 				then AssetRegistry.NAMES.TitanHead_MK1_Krake
@@ -341,6 +345,137 @@ function TitanSpawnerService.spawnTitan(forcedClassId: TitanConfig.TitanClassId?
 				framePart.Transparency = 1
 			end
 		end
+	end
+
+	-- Prozedurale mechanische Details: Panzer-Trimmplatten, Energie-Leitungen & Hydraulik-Kniezylinder
+	local function _makeTitanDecor(
+		decorName: string,
+		size: Vector3,
+		cf: CFrame,
+		color: Color3,
+		material: Enum.Material,
+		shape: Enum.PartType?
+	): Part
+		local p = Instance.new("Part")
+		p.Name = decorName
+		p.Size = size
+		p.CFrame = cf
+		p.Anchored = true
+		p.CanCollide = false
+		p.CanQuery = false
+		p.Color = color
+		p.Material = material
+		if shape then
+			p.Shape = shape
+		end
+		p.Parent = model
+		return p
+	end
+
+	local trimDark = Color3.fromRGB(40, 44, 52)
+	local pistonChrome = Color3.fromRGB(185, 195, 208)
+
+	-- Gestaffelte Panzer-Trimmplatten (Pelvis, TopBridge, Schultern, BackSpine)
+	_makeTitanDecor(
+		"ArmorTrim_PelvisFront",
+		Vector3.new(12.6, 1.4, 0.8),
+		CFrame.new(origin + Vector3.new(0, 6.4, 3.65) + dropOffset),
+		trimDark,
+		Enum.Material.DiamondPlate,
+		nil
+	)
+	_makeTitanDecor(
+		"ArmorTrim_ChestCrest",
+		Vector3.new(10.8, 1.2, 1.1),
+		CFrame.new(origin + Vector3.new(0, 14.2, 3.35) + dropOffset),
+		classDef.accentColor,
+		Enum.Material.Metal,
+		nil
+	)
+	for _, sx in ipairs({ -5.6, 5.6 }) do
+		_makeTitanDecor(
+			"ArmorTrim_ShoulderPlate",
+			Vector3.new(3.4, 1.3, 6.8),
+			CFrame.new(origin + Vector3.new(sx, 15.1, 0) + dropOffset) * CFrame.Angles(0, 0, math.rad(if sx < 0 then 12 else -12)),
+			trimDark,
+			Enum.Material.DiamondPlate,
+			nil
+		)
+	end
+	for ribIdx = 0, 2 do
+		_makeTitanDecor(
+			"ArmorTrim_SpineRib_" .. tostring(ribIdx + 1),
+			Vector3.new(7.2, 0.85, 2.8),
+			CFrame.new(origin + Vector3.new(0, 8.2 + ribIdx * 2.1, -2.9) + dropOffset),
+			trimDark,
+			Enum.Material.Metal,
+			nil
+		)
+	end
+
+	-- Leuchtende Energie-Leitungen entlang Spine & Beinen
+	for _, sx in ipairs({ -1.7, 1.7 }) do
+		_makeTitanDecor(
+			"SpineEnergyConduit",
+			Vector3.new(0.45, 7.2, 0.45),
+			CFrame.new(origin + Vector3.new(sx, 10.5, -4.15) + dropOffset),
+			classDef.accentColor,
+			Enum.Material.Neon,
+			nil
+		)
+	end
+	for _, legX in ipairs({ -6, 6 }) do
+		_makeTitanDecor(
+			"LegEnergyConduit",
+			Vector3.new(0.4, 6.4, 0.4),
+			CFrame.new(origin + Vector3.new(legX + (if legX < 0 then -1.65 else 1.65), 3.5, 0) + dropOffset),
+			classDef.accentColor,
+			Enum.Material.Neon,
+			nil
+		)
+
+		-- Hydraulische Knie-Zylinder (Gehäuse + Chrom-Kolbenstange)
+		_makeTitanDecor(
+			"HydraulicKneeHousing",
+			Vector3.new(2.8, 1.35, 1.35),
+			CFrame.new(origin + Vector3.new(legX, 4.4, 1.85) + dropOffset) * CFrame.Angles(0, 0, math.rad(90)),
+			trimDark,
+			Enum.Material.Metal,
+			Enum.PartType.Cylinder
+		)
+		_makeTitanDecor(
+			"HydraulicKneePiston",
+			Vector3.new(3.6, 0.72, 0.72),
+			CFrame.new(origin + Vector3.new(legX, 2.7, 1.85) + dropOffset) * CFrame.Angles(0, 0, math.rad(90)),
+			pistonChrome,
+			Enum.Material.Metal,
+			Enum.PartType.Cylinder
+		)
+	end
+
+	-- Abgas-Rauch-Emitter am BackSpine
+	if backSpinePart then
+		local exhaustSmoke = Instance.new("ParticleEmitter")
+		exhaustSmoke.Name = "TitanExhaustSmoke"
+		exhaustSmoke.Color = ColorSequence.new({
+			ColorSequenceKeypoint.new(0, Color3.fromRGB(68, 72, 80)),
+			ColorSequenceKeypoint.new(1, Color3.fromRGB(28, 30, 35)),
+		})
+		exhaustSmoke.Size = NumberSequence.new({
+			NumberSequenceKeypoint.new(0, 1.1),
+			NumberSequenceKeypoint.new(1, 3.6),
+		})
+		exhaustSmoke.Transparency = NumberSequence.new({
+			NumberSequenceKeypoint.new(0, 0.42),
+			NumberSequenceKeypoint.new(1, 1),
+		})
+		exhaustSmoke.Lifetime = NumberRange.new(2.2, 3.8)
+		exhaustSmoke.Rate = 16
+		exhaustSmoke.Speed = NumberRange.new(3.5, 7)
+		exhaustSmoke.EmissionDirection = Enum.NormalId.Top
+		exhaustSmoke.SpreadAngle = Vector2.new(22, 22)
+		exhaustSmoke.Acceleration = Vector3.new(0, 2.5, -3)
+		exhaustSmoke.Parent = backSpinePart
 	end
 
 	-- Klassen-spezifische Silhouette-Akzente

@@ -39,6 +39,7 @@ local DailyRewardService = require(ServicesFolder:WaitForChild("DailyRewardServi
 local TutorialService = require(ServicesFolder:WaitForChild("TutorialService"))
 local EmoteService = require(ServicesFolder:WaitForChild("EmoteService"))
 local AdminTestService = require(ServicesFolder:WaitForChild("AdminTestService"))
+local TitanBossAttackService = require(ServicesFolder:WaitForChild("TitanBossAttackService"))
 
 Remotes.initServer()
 SecurityAudit.init()
@@ -93,5 +94,6 @@ DailyRewardService.init()
 TutorialService.init()
 EmoteService.init()
 AdminTestService.init()
+TitanBossAttackService.init()
 
-print(string.format("[ScrapTitan/Server] %s v%s — Overhaul 10 Asset-Swapper, 16P-Performance & QA-Suite bereit.", GameInfo.NAME, GameInfo.VERSION))
+print(string.format("[ScrapTitan/Server] %s v%s — Mega-Overhaul 11-14 Combat, Parkour, Grafik & QA bereit.", GameInfo.NAME, GameInfo.VERSION))

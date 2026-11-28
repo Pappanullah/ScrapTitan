@@ -19,6 +19,8 @@ local GadgetController = require(ControllersFolder:WaitForChild("GadgetControlle
 local CutterController = require(ControllersFolder:WaitForChild("CutterController"))
 local TutorialController = require(ControllersFolder:WaitForChild("TutorialController"))
 local EmoteController = require(ControllersFolder:WaitForChild("EmoteController"))
+local ParkourController = require(ControllersFolder:WaitForChild("ParkourController"))
+local CombatVfxController = require(ControllersFolder:WaitForChild("CombatVfxController"))
 local MainHud = require(UIFolder:WaitForChild("MainHud"))
 
 LightingController.init()
@@ -31,6 +33,8 @@ GadgetController.init()
 CutterController.init()
 TutorialController.init()
 EmoteController.init()
+ParkourController.init()
+CombatVfxController.init()
 MainHud.init(
 	function(active: boolean)
 		CutterController.setMobileCutting(active)
@@ -46,4 +50,4 @@ MainHud.init(
 	end
 )
 
-print(string.format("[ScrapTitan/Client] %s v%s — Overhaul 9 Onboarding, Daily Streak & Viral-Tools bereit.", GameInfo.NAME, GameInfo.VERSION))
+print(string.format("[ScrapTitan/Client] %s v%s — Mega-Overhaul 11-14 Combat, Parkour, Grafik & UI bereit.", GameInfo.NAME, GameInfo.VERSION))
