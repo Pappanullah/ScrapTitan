@@ -17,6 +17,51 @@ local _currentWeightRatio = 0
 local _baseC0Cache: { [Motor6D]: CFrame } = {}
 local _time = 0
 local _emoteOverride = false
+local MAX_ANIM_DIST = 140
+local ANIMATED_NAMES: { [string]: boolean } = {
+	SocketedCore = true,
+	Booth_FusionReactor = true,
+	WarningBeacon = true,
+	SpinningFanBlade = true,
+	PitHologramRing = true,
+	CraneHook = true,
+}
+local _animatedParts: { [BasePart]: string } = {}
+local _boundArena: Instance? = nil
+local _arenaAddedConn: RBXScriptConnection? = nil
+local _arenaRemovingConn: RBXScriptConnection? = nil
+
+local function _trackPart(inst: Instance): ()
+	if inst:IsA("BasePart") and ANIMATED_NAMES[inst.Name] then
+		_animatedParts[inst] = inst.Name
+	end
+end
+
+local function _bindArena(arena: Instance): ()
+	if _boundArena == arena then
+		return
+	end
+	if _arenaAddedConn then
+		_arenaAddedConn:Disconnect()
+		_arenaAddedConn = nil
+	end
+	if _arenaRemovingConn then
+		_arenaRemovingConn:Disconnect()
+		_arenaRemovingConn = nil
+	end
+	table.clear(_animatedParts)
+	_boundArena = arena
+
+	for _, desc in ipairs(arena:GetDescendants()) do
+		_trackPart(desc)
+	end
+	_arenaAddedConn = arena.DescendantAdded:Connect(_trackPart)
+	_arenaRemovingConn = arena.DescendantRemoving:Connect(function(desc: Instance)
+		if desc:IsA("BasePart") then
+			_animatedParts[desc] = nil
+		end
+	end)
+end
 
 function AnimationController.setEmoteOverride(active: boolean): ()
 	_emoteOverride = active
@@ -69,28 +114,48 @@ local function _animateWorldObjects(): ()
 	if not arena then
 		return
 	end
+	if _boundArena ~= arena then
+		_bindArena(arena)
+	end
 
-	-- Rotierende & schwebende Kerne, Fusions-Reaktor, Abluft-Ventilatoren, Gruben-Hologramm & Kran-Haken
-	for _, desc in ipairs(arena:GetDescendants()) do
-		if desc:IsA("BasePart") then
-			if desc.Name == "SocketedCore" and desc.Parent and desc.Parent:IsA("BasePart") then
-				local ped = desc.Parent :: BasePart
-				local bob = math.sin(_time * 2.5 + ped.Position.X) * 0.35
-				desc.CFrame = ped.CFrame * CFrame.new(0, 2.3 + bob, 0) * CFrame.Angles(0, _time * 1.4, math.rad(15))
-			elseif desc.Name == "Booth_FusionReactor" then
-				local pos = desc.Position
-				desc.CFrame = CFrame.new(pos) * CFrame.Angles(0, _time * 0.9, 0)
-			elseif desc.Name == "WarningBeacon" and desc.Transparency < 0.5 then
-				desc.Size = Vector3.new(1.8, 1.8, 1.8) * (1 + math.sin(_time * 8) * 0.12)
-			elseif desc.Name == "SpinningFanBlade" then
-				desc.CFrame = desc.CFrame * CFrame.Angles(0, 0, 0.08)
-			elseif desc.Name == "PitHologramRing" then
-				local pos = desc.Position
-				desc.CFrame = CFrame.new(pos) * CFrame.Angles(0, _time * 0.45, 0)
-			elseif desc.Name == "CraneHook" then
-				local pos = desc.Position
-				desc.CFrame = CFrame.new(pos) * CFrame.Angles(math.sin(_time * 1.8 + pos.X) * 0.08, _time * 0.6, 0)
-			end
+	local refPos: Vector3? = nil
+	local cam = Workspace.CurrentCamera
+	if cam then
+		refPos = cam.CFrame.Position
+	else
+		local char = _localPlayer.Character
+		local hrp = if char then char:FindFirstChild("HumanoidRootPart") else nil
+		if hrp and hrp:IsA("BasePart") then
+			refPos = hrp.Position
+		end
+	end
+
+	-- Gecachte Parts animieren + 140-Stud Distance-Culling (kein GetDescendants pro Frame)
+	for part, kind in pairs(_animatedParts) do
+		if not part.Parent then
+			_animatedParts[part] = nil
+			continue
+		end
+		if refPos and (part.Position - refPos).Magnitude > MAX_ANIM_DIST then
+			continue
+		end
+		if kind == "SocketedCore" and part.Parent and part.Parent:IsA("BasePart") then
+			local ped = part.Parent :: BasePart
+			local bob = math.sin(_time * 2.5 + ped.Position.X) * 0.35
+			part.CFrame = ped.CFrame * CFrame.new(0, 2.3 + bob, 0) * CFrame.Angles(0, _time * 1.4, math.rad(15))
+		elseif kind == "Booth_FusionReactor" then
+			local pos = part.Position
+			part.CFrame = CFrame.new(pos) * CFrame.Angles(0, _time * 0.9, 0)
+		elseif kind == "WarningBeacon" and part.Transparency < 0.5 then
+			part.Size = Vector3.new(1.8, 1.8, 1.8) * (1 + math.sin(_time * 8) * 0.12)
+		elseif kind == "SpinningFanBlade" then
+			part.CFrame = part.CFrame * CFrame.Angles(0, 0, 0.08)
+		elseif kind == "PitHologramRing" then
+			local pos = part.Position
+			part.CFrame = CFrame.new(pos) * CFrame.Angles(0, _time * 0.45, 0)
+		elseif kind == "CraneHook" then
+			local pos = part.Position
+			part.CFrame = CFrame.new(pos) * CFrame.Angles(math.sin(_time * 1.8 + pos.X) * 0.08, _time * 0.6, 0)
 		end
 	end
 end

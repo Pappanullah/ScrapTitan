@@ -5,6 +5,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Workspace = game:GetService("Workspace")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
+local AssetRegistry = require(Shared:WaitForChild("config"):WaitForChild("AssetRegistry"))
 local GadgetConfig = require(Shared:WaitForChild("config"):WaitForChild("GadgetConfig"))
 local TitanConfig = require(Shared:WaitForChild("config"):WaitForChild("TitanConfig"))
 local Remotes = require(Shared:WaitForChild("network"):WaitForChild("Remotes"))
@@ -86,6 +87,10 @@ function DockDefenseService.refreshDockDefenses(player: Player): ()
 		base.Material = Enum.Material.Metal
 		base.Color = Color3.fromRGB(56, 61, 71)
 		base.Parent = folder
+		if AssetRegistry.cloneVisual(AssetRegistry.NAMES.Turret_StunLaser, base.CFrame, folder) then
+			base.Transparency = 1
+			base.CanCollide = false
+		end
 
 		local barrel = Instance.new("Part")
 		barrel.Name = "TurretBarrel"
@@ -110,6 +115,10 @@ function DockDefenseService.refreshDockDefenses(player: Player): ()
 		laser.Transparency = 0.25
 		laser.Parent = folder
 		rig.tripLaser = laser
+		if AssetRegistry.has(AssetRegistry.NAMES.Turret_TripLaserPylon) then
+			AssetRegistry.cloneVisual(AssetRegistry.NAMES.Turret_TripLaserPylon, dockCF * CFrame.new(-9, 1.8, 9.5), folder)
+			AssetRegistry.cloneVisual(AssetRegistry.NAMES.Turret_TripLaserPylon, dockCF * CFrame.new(9, 1.8, 9.5), folder)
+		end
 
 		laser.Touched:Connect(function(hit: BasePart)
 			if os.clock() < rig.empDisabledUntil then

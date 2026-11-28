@@ -1,5 +1,6 @@
 --!strict
 
+local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
@@ -63,6 +64,10 @@ function EmoteService.init(): ()
 			bestCoreColor = bestColor,
 		}
 		Remotes.get("PlayEmote"):FireAllClients(payload)
+	end)
+
+	Players.PlayerRemoving:Connect(function(player: Player)
+		_emoteLimiter.clear(player)
 	end)
 end
 

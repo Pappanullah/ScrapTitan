@@ -127,6 +127,10 @@ function RebirthService.init(): ()
 			Color3.fromRGB(255, 215, 70)
 		)
 	end)
+
+	Players.PlayerRemoving:Connect(function(player: Player)
+		_rebirthLimiter.clear(player)
+	end)
 end
 
 return RebirthService

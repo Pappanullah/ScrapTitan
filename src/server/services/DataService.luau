@@ -46,10 +46,13 @@ type SessionWrapper = {
 
 local STORE_NAME = "ScrapTitan_Prod_v1"
 local SCHEMA_VERSION = 4
+local SAVE_MIN_INTERVAL = 6
 
 local DataService = {}
 local _sessions: { [Player]: SessionWrapper } = {}
 local _loadingPlayers: { [Player]: boolean } = {}
+local _lastSaveAt: { [Player]: number } = {}
+local _pendingSave: { [Player]: boolean } = {}
 local _useProfileStore = false
 local _profileStoreObj: any = nil
 local _fallbackStore: DataStore? = nil
@@ -323,12 +326,36 @@ end
 
 function DataService.savePlayer(player: Player): ()
 	local wrapper = _sessions[player]
-	if wrapper then
-		wrapper.save()
+	if not wrapper then
+		return
 	end
+	local now = os.clock()
+	local last = _lastSaveAt[player] or 0
+	if now - last < SAVE_MIN_INTERVAL then
+		if not _pendingSave[player] then
+			_pendingSave[player] = true
+			task.delay(SAVE_MIN_INTERVAL - (now - last) + 0.05, function()
+				if not _pendingSave[player] then
+					return
+				end
+				_pendingSave[player] = nil
+				local w = _sessions[player]
+				if w then
+					_lastSaveAt[player] = os.clock()
+					w.save()
+				end
+			end)
+		end
+		return
+	end
+	_pendingSave[player] = nil
+	_lastSaveAt[player] = now
+	wrapper.save()
 end
 
 function DataService.releasePlayer(player: Player): ()
+	_pendingSave[player] = nil
+	_lastSaveAt[player] = nil
 	local wrapper = _sessions[player]
 	if wrapper then
 		_sessions[player] = nil

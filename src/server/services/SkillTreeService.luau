@@ -1,5 +1,6 @@
 --!strict
 
+local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
@@ -105,6 +106,11 @@ function SkillTreeService.init(): ()
 			string.format("Skills zurueckgesetzt! +%d Skill-Punkte erstattet.", refund),
 			Color3.fromRGB(100, 220, 255)
 		)
+	end)
+
+	Players.PlayerRemoving:Connect(function(player: Player)
+		_unlockLimiter.clear(player)
+		_respecLimiter.clear(player)
 	end)
 end
 

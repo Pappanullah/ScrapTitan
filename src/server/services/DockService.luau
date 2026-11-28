@@ -5,6 +5,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Workspace = game:GetService("Workspace")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
+local AssetRegistry = require(Shared:WaitForChild("config"):WaitForChild("AssetRegistry"))
 local MutationConfig = require(Shared:WaitForChild("config"):WaitForChild("MutationConfig"))
 local TitanConfig = require(Shared:WaitForChild("config"):WaitForChild("TitanConfig"))
 local Remotes = require(Shared:WaitForChild("network"):WaitForChild("Remotes"))
@@ -412,6 +413,10 @@ local function _buildArena(): ()
 		craneBoom.Material = Enum.Material.Metal
 		craneBoom.Color = Color3.fromRGB(212, 155, 75)
 		craneBoom.Parent = dockModel
+		if AssetRegistry.cloneVisual(AssetRegistry.NAMES.DockCraneBoom, craneBoom.CFrame, dockModel) then
+			craneBoom.Transparency = 1
+			craneBoom.CanCollide = false
+		end
 
 		-- Hängendes Kranseil & schwingender Haken
 		local craneCable = Instance.new("Part")

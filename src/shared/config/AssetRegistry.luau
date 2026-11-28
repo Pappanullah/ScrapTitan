@@ -1,0 +1,154 @@
+--!strict
+
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+
+local AssetRegistry = {}
+
+AssetRegistry.NAMES = table.freeze({
+	-- Titanen & Kerne
+	TitanHead_MK1_Krake = "TitanHead_MK1_Krake",
+	TitanHead_MK2_Engel = "TitanHead_MK2_Engel",
+	TitanHead_MK3_Abyssal = "TitanHead_MK3_Abyssal",
+	TitanHeadChest = "TitanHeadChest",
+	CoreStandard = "CoreStandard",
+	CoreAbyssal = "CoreAbyssal",
+
+	-- Werkzeuge
+	Cutter_T1_RustTorch = "Cutter_T1_RustTorch",
+	PlasmaCutterTool = "PlasmaCutterTool",
+	Cutter_T3_LaserLance = "Cutter_T3_LaserLance",
+	Cutter_T5_AbyssalReaper = "Cutter_T5_AbyssalReaper",
+
+	-- Dock-Verteidigung & Dock-Umgebung
+	Turret_StunLaser = "Turret_StunLaser",
+	Turret_TripLaserPylon = "Turret_TripLaserPylon",
+	DockCraneBoom = "DockCraneBoom",
+	PlayerDockPlatform = "PlayerDockPlatform",
+	DockControlConsole = "DockControlConsole",
+
+	-- Welt, Hub & Drops
+	BlackMarketBooth = "BlackMarketBooth",
+	MarketNpcBot = "MarketNpcBot",
+	SmokestackTower = "SmokestackTower",
+	IndustrialFan = "IndustrialFan",
+	AcidPipeSegment = "AcidPipeSegment",
+	ZiplinePylon = "ZiplinePylon",
+	ScrapPlate = "ScrapPlate",
+	ScrapCoil = "ScrapCoil",
+	ScrapFuelPod = "ScrapFuelPod",
+	ScrapCrawler = "ScrapCrawler",
+})
+
+export type CloneVisualOptions = {
+	anchored: boolean?,
+	canCollide: boolean?,
+	color: Color3?,
+}
+
+function AssetRegistry.getFolder(): Folder?
+	local assets = ReplicatedStorage:FindFirstChild("Assets")
+	if assets and assets:IsA("Folder") then
+		return assets
+	end
+	return nil
+end
+
+function AssetRegistry.has(name: string): boolean
+	local folder = AssetRegistry.getFolder()
+	if not folder then
+		return false
+	end
+	return folder:FindFirstChild(name) ~= nil
+end
+
+local function _configureParts(root: Instance, anchored: boolean, canCollide: boolean, color: Color3?): ()
+	if root:IsA("BasePart") then
+		root.Anchored = anchored
+		root.CanCollide = canCollide
+		if color then
+			root.Color = color
+		end
+	end
+	for _, desc in ipairs(root:GetDescendants()) do
+		if desc:IsA("BasePart") then
+			desc.Anchored = anchored
+			desc.CanCollide = canCollide
+			if color then
+				desc.Color = color
+			end
+		end
+	end
+end
+
+function AssetRegistry.cloneVisual(name: string, cf: CFrame, parent: Instance, opts: CloneVisualOptions?): Instance?
+	local folder = AssetRegistry.getFolder()
+	if not folder then
+		return nil
+	end
+	local template = folder:FindFirstChild(name)
+	if not template then
+		return nil
+	end
+
+	local anchored = if opts and opts.anchored ~= nil then opts.anchored else true
+	local canCollide = if opts and opts.canCollide ~= nil then opts.canCollide else false
+	local color = if opts then opts.color else nil
+
+	local clone = template:Clone()
+	_configureParts(clone, anchored, canCollide, color)
+
+	if clone:IsA("BasePart") then
+		clone.CFrame = cf
+	elseif clone:IsA("Model") then
+		clone:PivotTo(cf)
+	end
+
+	clone.Parent = parent
+	return clone
+end
+
+function AssetRegistry.attachToHand(name: string, hand: BasePart, offsetCF: CFrame, parent: Instance): Instance?
+	local folder = AssetRegistry.getFolder()
+	if not folder then
+		return nil
+	end
+	local template = folder:FindFirstChild(name)
+	if not template then
+		return nil
+	end
+
+	local clone = template:Clone()
+	local targetCF = hand.CFrame * offsetCF
+
+	if clone:IsA("BasePart") then
+		clone.Anchored = false
+		clone.CanCollide = false
+		clone.Massless = true
+		clone.CFrame = targetCF
+		local weld = Instance.new("WeldConstraint")
+		weld.Part0 = hand
+		weld.Part1 = clone
+		weld.Parent = clone
+	elseif clone:IsA("Model") then
+		clone:PivotTo(targetCF)
+		for _, desc in ipairs(clone:GetDescendants()) do
+			if desc:IsA("BasePart") then
+				desc.Anchored = false
+				desc.CanCollide = false
+				desc.Massless = true
+				local weld = Instance.new("WeldConstraint")
+				weld.Part0 = hand
+				weld.Part1 = desc
+				weld.Parent = desc
+			end
+		end
+	else
+		clone:Destroy()
+		return nil
+	end
+
+	clone.Parent = parent
+	return clone
+end
+
+return AssetRegistry

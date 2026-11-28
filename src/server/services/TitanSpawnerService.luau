@@ -7,6 +7,7 @@ local RunService = game:GetService("RunService")
 local Workspace = game:GetService("Workspace")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
+local AssetRegistry = require(Shared:WaitForChild("config"):WaitForChild("AssetRegistry"))
 local Monetization = require(Shared:WaitForChild("config"):WaitForChild("Monetization"))
 local MutationConfig = require(Shared:WaitForChild("config"):WaitForChild("MutationConfig"))
 local TitanConfig = require(Shared:WaitForChild("config"):WaitForChild("TitanConfig"))
@@ -275,14 +276,16 @@ local function _getPlayerLuck(player: Player): number
 	return luck
 end
 
-function TitanSpawnerService.spawnTitan(): ()
+function TitanSpawnerService.spawnTitan(forcedClassId: TitanConfig.TitanClassId?): ()
 	CoreAlarmService.stopAlarm()
 	if _activeTitanModel then
 		_activeTitanModel:Destroy()
 		_activeTitanModel = nil
 	end
 
-	local classDef = TitanConfig.pickRandomClass()
+	local classDef = if forcedClassId and TitanConfig.TITAN_CLASSES[forcedClassId]
+		then TitanConfig.TITAN_CLASSES[forcedClassId]
+		else TitanConfig.pickRandomClass()
 	_currentClass = classDef
 	_totalBreakGroups = #classDef.breakGroups
 
@@ -327,6 +330,16 @@ function TitanSpawnerService.spawnTitan(): ()
 		if idx == 1 then
 			anchorPart = framePart
 			model.PrimaryPart = framePart
+		end
+		if spec.name == "Head" then
+			local headAsset = if classDef.id == "MK1_RostKrake"
+				then AssetRegistry.NAMES.TitanHead_MK1_Krake
+				elseif classDef.id == "MK2_UhrwerkEngel" then AssetRegistry.NAMES.TitanHead_MK2_Engel
+				else AssetRegistry.NAMES.TitanHead_MK3_Abyssal
+			local chosenHead = if AssetRegistry.has(headAsset) then headAsset else AssetRegistry.NAMES.TitanHeadChest
+			if AssetRegistry.cloneVisual(chosenHead, framePart.CFrame, model, { anchored = true, canCollide = false }) then
+				framePart.Transparency = 1
+			end
 		end
 	end
 
@@ -402,6 +415,31 @@ function TitanSpawnerService.spawnTitan(): ()
 	core:SetAttribute("Weight", coreCfg.weight)
 	core:SetAttribute("PassiveCash", math.round(coreCfg.passiveCashPerSec * classDef.cashMultiplier))
 	core.Parent = model
+
+	local coreAsset = if classDef.id == "MK3_AbyssalColossus"
+		then AssetRegistry.NAMES.CoreAbyssal
+		else AssetRegistry.NAMES.CoreStandard
+	local coreVis = AssetRegistry.cloneVisual(coreAsset, core.CFrame, core, { anchored = false, canCollide = false })
+	if coreVis then
+		core.Transparency = 1
+		if coreVis:IsA("BasePart") then
+			coreVis.Massless = true
+			local w = Instance.new("WeldConstraint")
+			w.Part0 = core
+			w.Part1 = coreVis
+			w.Parent = coreVis
+		elseif coreVis:IsA("Model") then
+			for _, d in ipairs(coreVis:GetDescendants()) do
+				if d:IsA("BasePart") then
+					d.Massless = true
+					local w = Instance.new("WeldConstraint")
+					w.Part0 = core
+					w.Part1 = d
+					w.Parent = d
+				end
+			end
+		end
+	end
 
 	local needed = math.ceil(_totalBreakGroups * TitanConfig.CORE_EXPOSE_RATIO)
 	_partUIs[core] = _attachPartGui(core, string.format("LOCKED (0/%d)", needed), coreCfg.maxHp, coreCfg.maxHp)

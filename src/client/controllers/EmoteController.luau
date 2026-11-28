@@ -268,6 +268,15 @@ function EmoteController.init(): ()
 		table.clear(_baseC0)
 	end)
 
+	Players.PlayerRemoving:Connect(function(player: Player)
+		_resetPose(player)
+		for joint in pairs(_baseC0) do
+			if not joint.Parent then
+				_baseC0[joint] = nil
+			end
+		end
+	end)
+
 	UserInputService.InputBegan:Connect(function(input: InputObject, gameProcessed: boolean)
 		if gameProcessed then
 			return

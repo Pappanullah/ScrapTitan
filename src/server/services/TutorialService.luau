@@ -1,5 +1,6 @@
 --!strict
 
+local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
@@ -48,6 +49,10 @@ function TutorialService.init(): ()
 		DataService.savePlayer(player)
 		PlayerDataService.sync(player)
 		PlayerDataService.sendToast(player, "Tutorial übersprungen.", Color3.fromRGB(190, 200, 215))
+	end)
+
+	Players.PlayerRemoving:Connect(function(player: Player)
+		_skipLimiter.clear(player)
 	end)
 end
 

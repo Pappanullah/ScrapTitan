@@ -1,6 +1,7 @@
 --!strict
 
 local HttpService = game:GetService("HttpService")
+local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
@@ -74,6 +75,10 @@ function DailyRewardService.init(): ()
 			string.format("DAILY TAG %d: %s erhalten!", nextDay, def.title),
 			def.color
 		)
+	end)
+
+	Players.PlayerRemoving:Connect(function(player: Player)
+		_claimLimiter.clear(player)
 	end)
 end
 

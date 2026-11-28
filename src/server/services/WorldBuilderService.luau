@@ -6,6 +6,7 @@ local RunService = game:GetService("RunService")
 local Workspace = game:GetService("Workspace")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
+local AssetRegistry = require(Shared:WaitForChild("config"):WaitForChild("AssetRegistry"))
 local TitanConfig = require(Shared:WaitForChild("config"):WaitForChild("TitanConfig"))
 local Upgrades = require(Shared:WaitForChild("config"):WaitForChild("Upgrades"))
 
@@ -322,6 +323,10 @@ local function _buildBlackMarketHub(arena: Folder): ()
 		material = Enum.Material.Metal,
 		parent = hub,
 	})
+	if AssetRegistry.cloneVisual(AssetRegistry.NAMES.BlackMarketBooth, smith.CFrame, hub) then
+		smith.Transparency = 1
+		smith.CanCollide = false
+	end
 	_addSign(smith, "TOOL-SCHMIEDE\n(Cutter-Upgrade)", UDim2.fromOffset(170, 46), Vector3.new(0, 4.5, 0), Color3.fromRGB(255, 180, 95))
 	local smithPrompt = Instance.new("ProximityPrompt")
 	smithPrompt.ActionText = "Cutter upgraden"
@@ -359,6 +364,10 @@ local function _buildBlackMarketHub(arena: Folder): ()
 		material = Enum.Material.Metal,
 		parent = hub,
 	})
+	if AssetRegistry.cloneVisual(AssetRegistry.NAMES.BlackMarketBooth, gadget.CFrame, hub) then
+		gadget.Transparency = 1
+		gadget.CanCollide = false
+	end
 	_addSign(gadget, "GADGET-HÄNDLER\n(Carry-Upgrade)", UDim2.fromOffset(170, 46), Vector3.new(0, 4.5, 0), Color3.fromRGB(95, 235, 255))
 	local gadgetPrompt = Instance.new("ProximityPrompt")
 	gadgetPrompt.ActionText = "Carry upgraden"
@@ -608,7 +617,7 @@ local function _buildWorld(): ()
 		tower.Name = "SmokestackTower_" .. tostring(i)
 		tower.Parent = arena
 
-		_makePart({
+		local towerBase = _makePart({
 			name = "TowerBase",
 			size = Vector3.new(16, 26, 16),
 			cf = CFrame.new(tPos + Vector3.new(0, 13, 0)),
@@ -616,6 +625,10 @@ local function _buildWorld(): ()
 			material = Enum.Material.Concrete,
 			parent = tower,
 		})
+		if AssetRegistry.cloneVisual(AssetRegistry.NAMES.SmokestackTower, towerBase.CFrame, tower) then
+			towerBase.Transparency = 1
+			towerBase.CanCollide = false
+		end
 		_makePart({
 			name = "TowerShaft",
 			size = Vector3.new(9, 52, 9),
