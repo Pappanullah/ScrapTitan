@@ -125,6 +125,14 @@ local function _broadcastTitanState(): ()
 	}
 
 	Remotes.get("TitanStateSync"):FireAllClients(payload)
+
+	local holoTitle = if _titanActive then _currentClass.displayName else "RESPAWN"
+	local holoSub = if not _titanActive
+		then string.format("Neuer Titan in %ds", nextSpawnIn)
+		elseif _coreExposed then string.format("CORE EXPOSED! (%d%%)", integrity)
+		else string.format("%s — %d%%", _currentClass.rarityLabel, integrity)
+	local holoCol = if _coreExposed then Color3.fromRGB(255, 65, 65) else _currentClass.accentColor
+	WorldBuilderService.updatePitHologram(holoTitle, holoSub, holoCol)
 end
 
 local function _exposeCore(): ()

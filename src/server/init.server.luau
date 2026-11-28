@@ -16,6 +16,7 @@ local MonetizationService = require(ServicesFolder:WaitForChild("MonetizationSer
 local CoreAlarmService = require(ServicesFolder:WaitForChild("CoreAlarmService"))
 local AnomalyService = require(ServicesFolder:WaitForChild("AnomalyService"))
 local WorldBuilderService = require(ServicesFolder:WaitForChild("WorldBuilderService"))
+local NpcHubService = require(ServicesFolder:WaitForChild("NpcHubService"))
 local WorldEventService = require(ServicesFolder:WaitForChild("WorldEventService"))
 local CrawlerAiService = require(ServicesFolder:WaitForChild("CrawlerAiService"))
 local DockService = require(ServicesFolder:WaitForChild("DockService"))
@@ -54,6 +55,7 @@ CoreAlarmService.setOnAlarmChanged(function(active: boolean, anomalySpeed: numbe
 end)
 
 WorldBuilderService.init()
+NpcHubService.init()
 WorldEventService.init()
 CrawlerAiService.init()
 DockService.init()

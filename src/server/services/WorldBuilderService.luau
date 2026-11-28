@@ -29,6 +29,8 @@ local _ziplineActive: { [Player]: boolean } = {}
 local _ziplineLimiter = SecurityAudit.createLimiter("Zipline", 3, 1)
 local _hubBoothLimiter = SecurityAudit.createLimiter("HubBooth", 4, 2)
 local _leaderboardLabel: TextLabel? = nil
+local _pitHoloLabels: { TextLabel } = {}
+local _pitHoloRing: BasePart? = nil
 
 local function _makePart(props: {
 	name: string,
@@ -596,6 +598,170 @@ local function _buildWorld(): ()
 
 	-- EBENE 3: Black Market Hub
 	_buildBlackMarketHub(arena)
+
+	-- SKYLINE, SCHORNSTEINE, VENTILATOREN & GRUBEN-HOLOGRAMM
+	local towerTopAttachments: { Attachment } = {}
+	for i = 1, 6 do
+		local ang = ((i - 1) / 6) * math.pi * 2 + 0.25
+		local tPos = Vector3.new(math.cos(ang) * 175, 0, math.sin(ang) * 175)
+		local tower = Instance.new("Model")
+		tower.Name = "SmokestackTower_" .. tostring(i)
+		tower.Parent = arena
+
+		_makePart({
+			name = "TowerBase",
+			size = Vector3.new(16, 26, 16),
+			cf = CFrame.new(tPos + Vector3.new(0, 13, 0)),
+			color = Color3.fromRGB(56, 61, 71),
+			material = Enum.Material.Concrete,
+			parent = tower,
+		})
+		_makePart({
+			name = "TowerShaft",
+			size = Vector3.new(9, 52, 9),
+			cf = CFrame.new(tPos + Vector3.new(0, 52, 0)),
+			color = Color3.fromRGB(72, 78, 88),
+			material = Enum.Material.Metal,
+			parent = tower,
+		})
+		local topCap = _makePart({
+			name = "TowerBeacon",
+			size = Vector3.new(4, 3, 4),
+			cf = CFrame.new(tPos + Vector3.new(0, 79.5, 0)),
+			color = Color3.fromRGB(255, 45, 55),
+			material = Enum.Material.Neon,
+			parent = tower,
+		})
+		local bLight = Instance.new("PointLight")
+		bLight.Color = Color3.fromRGB(255, 50, 50)
+		bLight.Range = 36
+		bLight.Brightness = 2
+		bLight.Parent = topCap
+
+		local smoke = Instance.new("ParticleEmitter")
+		smoke.Name = "AmbientSmoke"
+		smoke.Color = ColorSequence.new(Color3.fromRGB(80, 86, 95), Color3.fromRGB(35, 38, 44))
+		smoke.Size = NumberSequence.new(4, 14)
+		smoke.Transparency = NumberSequence.new(0.45, 1)
+		smoke.Lifetime = NumberRange.new(4, 7)
+		smoke.Rate = 12
+		smoke.Speed = NumberRange.new(6, 12)
+		smoke.Parent = topCap
+
+		local att = Instance.new("Attachment")
+		att.Position = Vector3.new(0, -10, 0)
+		att.Parent = topCap
+		table.insert(towerTopAttachments, att)
+	end
+
+	for i = 1, #towerTopAttachments do
+		local nextIdx = (i % #towerTopAttachments) + 1
+		local beam = Instance.new("Beam")
+		beam.Name = "SkylineCable_" .. tostring(i)
+		beam.Attachment0 = towerTopAttachments[i]
+		beam.Attachment1 = towerTopAttachments[nextIdx]
+		beam.Color = ColorSequence.new(Color3.fromRGB(35, 38, 44))
+		beam.Width0 = 0.65
+		beam.Width1 = 0.65
+		beam.CurveSize0 = -16
+		beam.CurveSize1 = -16
+		beam.FaceCamera = true
+		beam.Parent = arena
+	end
+
+	-- 8 rotierende Abluft-Ventilatoren an den Grubenwänden
+	for i = 1, 8 do
+		local ang = ((i - 1) / 8) * math.pi * 2 + 0.15
+		local fanPos = Vector3.new(math.cos(ang) * 102, 10, math.sin(ang) * 102)
+		local fanCF = CFrame.lookAt(fanPos, Vector3.new(0, 10, 0))
+		_makePart({
+			name = "FanShroud_" .. tostring(i),
+			size = Vector3.new(8.5, 8.5, 1.5),
+			cf = fanCF,
+			color = Color3.fromRGB(42, 46, 54),
+			material = Enum.Material.Metal,
+			parent = arena,
+		})
+		_makePart({
+			name = "SpinningFanBlade",
+			size = Vector3.new(6.8, 1.1, 0.4),
+			cf = fanCF * CFrame.new(0, 0, -0.9),
+			color = Color3.fromRGB(212, 155, 75),
+			material = Enum.Material.Metal,
+			parent = arena,
+			canCollide = false,
+		})
+	end
+
+	-- Leuchtende Industrie-Rohrleitungen rund um den Rim
+	for i = 1, 12 do
+		local ang = ((i - 1) / 12) * math.pi * 2
+		local pPos = Vector3.new(math.cos(ang) * 120, TitanConfig.DOCK_HEIGHT + 0.8, math.sin(ang) * 120)
+		_makePart({
+			name = "ConduitPipe_" .. tostring(i),
+			size = Vector3.new(1.2, 1.2, 22),
+			cf = CFrame.lookAt(pPos, Vector3.new(0, pPos.Y, 0)) * CFrame.Angles(0, math.pi * 0.5, 0),
+			color = if i % 2 == 0 then Color3.fromRGB(0, 225, 255) else Color3.fromRGB(95, 235, 70),
+			material = Enum.Material.Neon,
+			parent = arena,
+			canCollide = false,
+		})
+	end
+
+	-- Riesiges diegetisches Titan-Hologramm über der Grube (Y = 56)
+	table.clear(_pitHoloLabels)
+	local holoRing = _makePart({
+		name = "PitHologramRing",
+		size = Vector3.new(1.2, 34, 34),
+		cf = CFrame.new(0, 56, 0) * CFrame.Angles(0, 0, math.rad(90)),
+		color = Color3.fromRGB(0, 228, 255),
+		material = Enum.Material.Neon,
+		parent = arena,
+		canCollide = false,
+		transparency = 0.55,
+		shape = Enum.PartType.Cylinder,
+	})
+	_pitHoloRing = holoRing
+
+	local holoCore = _makePart({
+		name = "PitHologramDisplay",
+		size = Vector3.new(24, 9, 24),
+		cf = CFrame.new(0, 62, 0),
+		color = Color3.fromRGB(16, 20, 28),
+		material = Enum.Material.ForceField,
+		parent = arena,
+		canCollide = false,
+		transparency = 0.35,
+	})
+	for _, face in ipairs({ Enum.NormalId.Front, Enum.NormalId.Back, Enum.NormalId.Left, Enum.NormalId.Right }) do
+		local sg = Instance.new("SurfaceGui")
+		sg.Face = face
+		sg.SizingMode = Enum.SurfaceGuiSizingMode.PixelsPerStud
+		sg.PixelsPerStud = 24
+		sg.Parent = holoCore
+
+		local lbl = Instance.new("TextLabel")
+		lbl.Size = UDim2.fromScale(1, 1)
+		lbl.BackgroundTransparency = 1
+		lbl.Text = "SCRAP TITAN\nBEREIT"
+		lbl.TextColor3 = Color3.fromRGB(0, 228, 255)
+		lbl.TextScaled = true
+		lbl.Font = Enum.Font.GothamBold
+		lbl.Parent = sg
+		table.insert(_pitHoloLabels, lbl)
+	end
+end
+
+function WorldBuilderService.updatePitHologram(title: string, subtitle: string, accentColor: Color3): ()
+	if _pitHoloRing and _pitHoloRing.Parent then
+		_pitHoloRing.Color = accentColor
+	end
+	for _, lbl in ipairs(_pitHoloLabels) do
+		if lbl.Parent then
+			lbl.Text = string.format("%s\n%s", title, subtitle)
+			lbl.TextColor3 = accentColor
+		end
+	end
 end
 
 function WorldBuilderService.getArenaFolder(): Folder

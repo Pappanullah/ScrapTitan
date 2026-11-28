@@ -62,7 +62,7 @@ local function _animateWorldObjects(): ()
 		return
 	end
 
-	-- Rotierende & schwebende Kerne auf Dock-Sockeln + rotierender Fusions-Reaktor
+	-- Rotierende & schwebende Kerne, Fusions-Reaktor, Abluft-Ventilatoren, Gruben-Hologramm & Kran-Haken
 	for _, desc in ipairs(arena:GetDescendants()) do
 		if desc:IsA("BasePart") then
 			if desc.Name == "SocketedCore" and desc.Parent and desc.Parent:IsA("BasePart") then
@@ -73,8 +73,15 @@ local function _animateWorldObjects(): ()
 				local pos = desc.Position
 				desc.CFrame = CFrame.new(pos) * CFrame.Angles(0, _time * 0.9, 0)
 			elseif desc.Name == "WarningBeacon" and desc.Transparency < 0.5 then
-				-- Pulsierendes Warnlicht bei Overcharge / Ausfall
 				desc.Size = Vector3.new(1.8, 1.8, 1.8) * (1 + math.sin(_time * 8) * 0.12)
+			elseif desc.Name == "SpinningFanBlade" then
+				desc.CFrame = desc.CFrame * CFrame.Angles(0, 0, 0.08)
+			elseif desc.Name == "PitHologramRing" then
+				local pos = desc.Position
+				desc.CFrame = CFrame.new(pos) * CFrame.Angles(0, _time * 0.45, 0)
+			elseif desc.Name == "CraneHook" then
+				local pos = desc.Position
+				desc.CFrame = CFrame.new(pos) * CFrame.Angles(math.sin(_time * 1.8 + pos.X) * 0.08, _time * 0.6, 0)
 			end
 		end
 	end

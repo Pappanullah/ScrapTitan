@@ -355,6 +355,65 @@ def build_turret_trip_laser(mat: bpy.types.Material) -> bpy.types.Object:
     return _finalize_object("Turret_TripLaserPylon", bm, mat, bevel_width=0.02)
 
 
+def build_smokestack_tower(mat: bpy.types.Material) -> bpy.types.Object:
+    bm = bmesh.new()
+    uv = bm.loops.layers.uv.verify()
+    _add_box(bm, uv, (3.2, 4.0, 3.2), (0, 2.0, 0), "concrete")
+    _add_cylinder(bm, 10, 1.0, 8.0, (0, 8.0, 0), "slate")
+    _add_cylinder(bm, 10, 1.15, 0.5, (0, 11.8, 0), "hazard")
+    _add_box(bm, uv, (0.5, 0.5, 0.5), (0, 12.3, 0), "neon_red")
+    return _finalize_object("SmokestackTower", bm, mat, bevel_width=0.03)
+
+
+def build_industrial_fan(mat: bpy.types.Material) -> bpy.types.Object:
+    bm = bmesh.new()
+    uv = bm.loops.layers.uv.verify()
+    _add_box(bm, uv, (3.0, 3.0, 0.6), (0, 1.5, 0), "slate")
+    _add_cylinder(bm, 12, 1.1, 0.3, (0, 1.5, 0.35), "charcoal", (math.pi * 0.5, 0, 0))
+    _add_box(bm, uv, (2.2, 0.35, 0.15), (0, 1.5, 0.55), "ochre", (0, 0, 0.3))
+    _add_box(bm, uv, (0.35, 2.2, 0.15), (0, 1.5, 0.55), "ochre", (0, 0, 0.3))
+    return _finalize_object("IndustrialFan", bm, mat, bevel_width=0.025)
+
+
+def build_scrap_crawler(mat: bpy.types.Material) -> bpy.types.Object:
+    bm = bmesh.new()
+    uv = bm.loops.layers.uv.verify()
+    _add_box(bm, uv, (1.2, 0.6, 1.4), (0, 0.7, 0), "slate")
+    _add_box(bm, uv, (0.4, 0.35, 0.35), (0, 0.85, -0.75), "neon_red")
+    for sx in (-0.8, 0.8):
+        for sz in (-0.45, 0.45):
+            _add_box(bm, uv, (0.2, 0.9, 0.2), (sx, 0.45, sz), "rust", (0, 0, 0.45 if sx < 0 else -0.45))
+    return _finalize_object("ScrapCrawler", bm, mat, bevel_width=0.02)
+
+
+def build_market_npc_bot(mat: bpy.types.Material) -> bpy.types.Object:
+    bm = bmesh.new()
+    uv = bm.loops.layers.uv.verify()
+    _add_box(bm, uv, (1.1, 1.3, 0.7), (0, 1.1, 0), "ochre")
+    _add_box(bm, uv, (0.85, 0.75, 0.8), (0, 2.25, 0), "slate")
+    _add_box(bm, uv, (0.65, 0.22, 0.15), (0, 2.3, 0.42), "neon_cyan")
+    return _finalize_object("MarketNpcBot", bm, mat, bevel_width=0.025)
+
+
+def build_acid_pipe_segment(mat: bpy.types.Material) -> bpy.types.Object:
+    bm = bmesh.new()
+    uv = bm.loops.layers.uv.verify()
+    _add_cylinder(bm, 10, 0.45, 4.0, (0, 0.5, 0), "iron", (math.pi * 0.5, 0, 0))
+    _add_cylinder(bm, 10, 0.52, 0.35, (0, 0.5, -1.7), "charcoal", (math.pi * 0.5, 0, 0))
+    _add_cylinder(bm, 10, 0.52, 0.35, (0, 0.5, 1.7), "charcoal", (math.pi * 0.5, 0, 0))
+    _add_cylinder(bm, 10, 0.48, 0.6, (0, 0.5, 0), "neon_lime", (math.pi * 0.5, 0, 0))
+    return _finalize_object("AcidPipeSegment", bm, mat, bevel_width=0.02)
+
+
+def build_dock_control_console(mat: bpy.types.Material) -> bpy.types.Object:
+    bm = bmesh.new()
+    uv = bm.loops.layers.uv.verify()
+    _add_box(bm, uv, (1.8, 1.1, 0.8), (0, 0.55, 0), "slate")
+    _add_box(bm, uv, (1.6, 1.1, 0.22), (0, 1.65, -0.2), "charcoal", (-0.15, 0, 0))
+    _add_box(bm, uv, (1.35, 0.85, 0.08), (0, 1.65, -0.07), "neon_cyan", (-0.15, 0, 0))
+    return _finalize_object("DockControlConsole", bm, mat, bevel_width=0.02)
+
+
 def export_fbx(obj: bpy.types.Object, filepath: str) -> None:
     bpy.ops.object.select_all(action="DESELECT")
     obj.select_set(True)
@@ -399,6 +458,12 @@ def main() -> None:
         ("Cutter_T5_AbyssalReaper", build_cutter_t5, (26, 8, 0)),
         ("Turret_StunLaser", build_turret_stun_laser, (30, 8, 0)),
         ("Turret_TripLaserPylon", build_turret_trip_laser, (34, 8, 0)),
+        ("SmokestackTower", build_smokestack_tower, (0, 18, 0)),
+        ("IndustrialFan", build_industrial_fan, (8, 18, 0)),
+        ("ScrapCrawler", build_scrap_crawler, (14, 18, 0)),
+        ("MarketNpcBot", build_market_npc_bot, (18, 18, 0)),
+        ("AcidPipeSegment", build_acid_pipe_segment, (24, 18, 0)),
+        ("DockControlConsole", build_dock_control_console, (30, 18, 0)),
     ]
 
     for name, fn, loc in builders:

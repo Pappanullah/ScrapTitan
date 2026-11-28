@@ -31,6 +31,7 @@ type DockSlot = {
 	platform: BasePart,
 	spawnPad: BasePart,
 	ownerLabel: TextLabel,
+	statusBoardLabel: TextLabel,
 	sellZone: BasePart,
 	shieldBarrier: BasePart,
 	warningBeacon: BasePart,
@@ -346,6 +347,7 @@ local function _handleSocketPrompt(dock: DockSlot, socketIndex: number, player: 
 	end)
 	AnalyticsService.logOnboardingStep(player, 5, "FirstCoreSocketed")
 	_refreshSocketVisual(dock, socketIndex, player)
+	_updateDockShieldVisual(dock)
 	CarryService.updateCarryVisuals(player)
 	CarryService.recalculateWalkSpeed(player)
 	CoreAlarmService.refreshCoreCarriers()
@@ -402,6 +404,73 @@ local function _buildArena(): ()
 		craneBoom.Material = Enum.Material.Metal
 		craneBoom.Color = Color3.fromRGB(212, 155, 75)
 		craneBoom.Parent = dockModel
+
+		-- Hängendes Kranseil & schwingender Haken
+		local craneCable = Instance.new("Part")
+		craneCable.Name = "CraneCable"
+		craneCable.Size = Vector3.new(0.22, 4.8, 0.22)
+		craneCable.CFrame = dockCF * CFrame.new(-5.8, 11.4, -1.8)
+		craneCable.Anchored = true
+		craneCable.CanCollide = false
+		craneCable.Material = Enum.Material.Metal
+		craneCable.Color = Color3.fromRGB(45, 48, 55)
+		craneCable.Parent = dockModel
+
+		local craneHook = Instance.new("Part")
+		craneHook.Name = "CraneHook"
+		craneHook.Size = Vector3.new(1.1, 1.4, 0.7)
+		craneHook.CFrame = dockCF * CFrame.new(-5.8, 8.6, -1.8)
+		craneHook.Anchored = true
+		craneHook.CanCollide = false
+		craneHook.Material = Enum.Material.Metal
+		craneHook.Color = Color3.fromRGB(230, 184, 48)
+		craneHook.Parent = dockModel
+
+		-- Detail-Geländer & Werkzeugkiste
+		for _, rx in ipairs({ -11.4, 11.4 }) do
+			local rail = Instance.new("Part")
+			rail.Name = "SafetyRail"
+			rail.Size = Vector3.new(0.5, 2.2, 16)
+			rail.CFrame = dockCF * CFrame.new(rx, 1.8, -2)
+			rail.Anchored = true
+			rail.Material = Enum.Material.Metal
+			rail.Color = Color3.fromRGB(230, 184, 48)
+			rail.Parent = dockModel
+		end
+
+		local toolbox = Instance.new("Part")
+		toolbox.Name = "ToolboxProp"
+		toolbox.Size = Vector3.new(2.4, 1.3, 1.4)
+		toolbox.CFrame = dockCF * CFrame.new(-9.2, 1.35, -3.5)
+		toolbox.Anchored = true
+		toolbox.Material = Enum.Material.Metal
+		toolbox.Color = Color3.fromRGB(196, 90, 50)
+		toolbox.Parent = dockModel
+
+		-- Diegetische 3D-Status-Tafel (SurfaceGui)
+		local statusBoard = Instance.new("Part")
+		statusBoard.Name = "DockStatusBoard"
+		statusBoard.Size = Vector3.new(8.5, 4.2, 0.6)
+		statusBoard.CFrame = dockCF * CFrame.new(0, 3.2, -11.2)
+		statusBoard.Anchored = true
+		statusBoard.Material = Enum.Material.SmoothPlastic
+		statusBoard.Color = Color3.fromRGB(20, 24, 32)
+		statusBoard.Parent = dockModel
+
+		local boardGui = Instance.new("SurfaceGui")
+		boardGui.Face = Enum.NormalId.Back
+		boardGui.SizingMode = Enum.SurfaceGuiSizingMode.PixelsPerStud
+		boardGui.PixelsPerStud = 32
+		boardGui.Parent = statusBoard
+
+		local statusBoardLabel = Instance.new("TextLabel")
+		statusBoardLabel.Size = UDim2.fromScale(1, 1)
+		statusBoardLabel.BackgroundColor3 = Color3.fromRGB(16, 19, 25)
+		statusBoardLabel.Text = string.format("DOCK #%d\nFREI\n+$0/s", i)
+		statusBoardLabel.TextColor3 = Color3.fromRGB(185, 200, 220)
+		statusBoardLabel.TextScaled = true
+		statusBoardLabel.Font = Enum.Font.GothamBold
+		statusBoardLabel.Parent = boardGui
 
 		local spawnPad = Instance.new("Part")
 		spawnPad.Name = "SpawnPad"
@@ -506,6 +575,7 @@ local function _buildArena(): ()
 			platform = platform,
 			spawnPad = spawnPad,
 			ownerLabel = ownerLabel,
+			statusBoardLabel = statusBoardLabel,
 			sellZone = sellZone,
 			shieldBarrier = shieldBarrier,
 			warningBeacon = warningBeacon,
@@ -532,6 +602,8 @@ local function _updateDockShieldVisual(dock: DockSlot): ()
 		dock.shieldBarrier.Transparency = 1
 		dock.warningBeacon.Transparency = 0.8
 		dock.warningBeacon.Color = Color3.fromRGB(120, 130, 140)
+		dock.statusBoardLabel.Text = string.format("DOCK #%d\nFREIES DOCK\n+$0/s", dock.index)
+		dock.statusBoardLabel.TextColor3 = Color3.fromRGB(165, 175, 190)
 		return
 	end
 
@@ -540,18 +612,25 @@ local function _updateDockShieldVisual(dock: DockSlot): ()
 		return
 	end
 
+	local passive = PlayerDataService.getPassiveIncome(owner)
 	if os.clock() < session.shieldOutageUntil then
 		dock.shieldBarrier.Transparency = 1
 		dock.warningBeacon.Transparency = 0
 		dock.warningBeacon.Color = Color3.fromRGB(255, 50, 50)
+		dock.statusBoardLabel.Text = string.format("%s\nSCHILD: OFFLINE (RAUB!)\n+$%d/s", owner.DisplayName, passive)
+		dock.statusBoardLabel.TextColor3 = Color3.fromRGB(255, 75, 75)
 	elseif session.shieldVoluntaryOff then
 		dock.shieldBarrier.Transparency = 1
 		dock.warningBeacon.Transparency = 0
 		dock.warningBeacon.Color = Color3.fromRGB(255, 215, 45)
+		dock.statusBoardLabel.Text = string.format("%s\nOVERCHARGE 2× (OFFEN)\n+$%d/s", owner.DisplayName, passive)
+		dock.statusBoardLabel.TextColor3 = Color3.fromRGB(255, 215, 65)
 	else
 		dock.shieldBarrier.Transparency = 0.55
 		dock.warningBeacon.Transparency = 0.65
 		dock.warningBeacon.Color = Color3.fromRGB(70, 210, 255)
+		dock.statusBoardLabel.Text = string.format("%s\nSCHILD: ONLINE\n+$%d/s", owner.DisplayName, passive)
+		dock.statusBoardLabel.TextColor3 = Color3.fromRGB(85, 235, 255)
 	end
 end
 
