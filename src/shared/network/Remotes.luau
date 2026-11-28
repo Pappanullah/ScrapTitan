@@ -13,6 +13,12 @@ export type CarriedItem = {
 	mutationColor: Color3?,
 }
 
+export type QuestStatus = {
+	progress: number,
+	target: number,
+	claimed: boolean,
+}
+
 export type PlayerStatePayload = {
 	cash: number,
 	carriedItems: { CarriedItem },
@@ -31,6 +37,11 @@ export type PlayerStatePayload = {
 	pityEpic: number,
 	pityMythic: number,
 	serverEventRemaining: number,
+	ownedGadgets: { [string]: boolean },
+	ownedDefenses: { [string]: boolean },
+	comboCount: number,
+	comboMultiplier: number,
+	quests: { [string]: QuestStatus },
 }
 
 export type TitanStatePayload = {
@@ -100,6 +111,13 @@ export type MagnetBeamPayload = {
 	victim: Player,
 }
 
+export type GadgetVfxPayload = {
+	kind: string,
+	origin: Vector3,
+	target: Vector3,
+	color: Color3,
+}
+
 local REMOTE_NAMES: { string } = {
 	"CutBreakGroup",
 	"PickupScrap",
@@ -111,6 +129,11 @@ local REMOTE_NAMES: { string } = {
 	"RedeemCode",
 	"RequestSpin",
 	"SetGiftTarget",
+	"BuyGadget",
+	"UseGadget",
+	"BuyDockDefense",
+	"FuseCores",
+	"ClaimQuest",
 	"StateSync",
 	"TitanStateSync",
 	"TitanImpact",
@@ -119,6 +142,7 @@ local REMOTE_NAMES: { string } = {
 	"CutFeedback",
 	"CutVfx",
 	"MagnetBeamVfx",
+	"GadgetVfx",
 	"SpinResult",
 	"ServerEventBanner",
 	"StarterPackOffer",

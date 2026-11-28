@@ -4,6 +4,7 @@ local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
+local GadgetConfig = require(Shared:WaitForChild("config"):WaitForChild("GadgetConfig"))
 local Monetization = require(Shared:WaitForChild("config"):WaitForChild("Monetization"))
 local TitanConfig = require(Shared:WaitForChild("config"):WaitForChild("TitanConfig"))
 local Upgrades = require(Shared:WaitForChild("config"):WaitForChild("Upgrades"))
@@ -27,6 +28,8 @@ export type PlayerSession = {
 	snatchImmuneUntil: number,
 	snatchCooldownUntil: number,
 	arePaidRandomItemsRestricted: boolean,
+	comboCount: number,
+	comboExpiresAt: number,
 }
 
 local PlayerDataService = {}
@@ -67,6 +70,8 @@ local function _hydrateSession(player: Player): PlayerSession
 		snatchImmuneUntil = 0,
 		snatchCooldownUntil = 0,
 		arePaidRandomItemsRestricted = true, -- Sicherer Default bis PolicyService antwortet
+		comboCount = 0,
+		comboExpiresAt = 0,
 	}
 end
 
@@ -109,8 +114,48 @@ function PlayerDataService.ownsPass(player: Player, passKey: Monetization.PassId
 	return session.profile.ownedPasses[passKey] == true
 end
 
+function PlayerDataService.ownsGadget(player: Player, gadgetId: string): boolean
+	local session = _sessions[player]
+	return session ~= nil and session.profile.ownedGadgets[gadgetId] == true
+end
+
+function PlayerDataService.grantGadget(player: Player, gadgetId: string): ()
+	local session = PlayerDataService.ensureSession(player)
+	session.profile.ownedGadgets[gadgetId] = true
+end
+
+function PlayerDataService.ownsDefense(player: Player, defenseId: string): boolean
+	local session = _sessions[player]
+	return session ~= nil and session.profile.ownedDefenses[defenseId] == true
+end
+
+function PlayerDataService.grantDefense(player: Player, defenseId: string): ()
+	local session = PlayerDataService.ensureSession(player)
+	session.profile.ownedDefenses[defenseId] = true
+end
+
+function PlayerDataService.addCombo(player: Player): ()
+	local session = PlayerDataService.ensureSession(player)
+	local now = os.clock()
+	if now > session.comboExpiresAt then
+		session.comboCount = 1
+	else
+		session.comboCount = math.min(10, session.comboCount + 1)
+	end
+	session.comboExpiresAt = now + 18
+end
+
+function PlayerDataService.getComboMultiplier(player: Player): (number, number)
+	local session = _sessions[player]
+	if not session or os.clock() > session.comboExpiresAt or session.comboCount <= 0 then
+		return 0, 1.0
+	end
+	return session.comboCount, 1 + session.comboCount * 0.1
+end
+
 function PlayerDataService.getCashMultiplier(player: Player): number
-	local mult = AnalyticsService.getFriendMultiplier(player)
+	local _, comboMult = PlayerDataService.getComboMultiplier(player)
+	local mult = AnalyticsService.getFriendMultiplier(player) * comboMult
 	if PlayerDataService.ownsPass(player, "VIP") then
 		mult *= Monetization.VIP_CASH_MULTIPLIER
 	end
@@ -250,6 +295,17 @@ function PlayerDataService.sync(player: Player): ()
 
 	local now = os.clock()
 	local eventUntil = if _getServerEventUntil then _getServerEventUntil() else 0
+	local comboCount, comboMult = PlayerDataService.getComboMultiplier(player)
+
+	local questsPayload: { [string]: Remotes.QuestStatus } = {}
+	for _, qId in ipairs(GadgetConfig.QUEST_ORDER) do
+		local qDef = GadgetConfig.QUESTS[qId]
+		questsPayload[qId] = {
+			progress = session.profile.questProgress[qId] or 0,
+			target = qDef.target,
+			claimed = session.profile.questClaimed[qId] == true,
+		}
+	end
 
 	local payload: Remotes.PlayerStatePayload = {
 		cash = session.cash,
@@ -269,6 +325,11 @@ function PlayerDataService.sync(player: Player): ()
 		pityEpic = session.profile.pity.epic,
 		pityMythic = session.profile.pity.mythic,
 		serverEventRemaining = math.max(0, math.ceil(eventUntil - now)),
+		ownedGadgets = table.clone(session.profile.ownedGadgets),
+		ownedDefenses = table.clone(session.profile.ownedDefenses),
+		comboCount = comboCount,
+		comboMultiplier = comboMult,
+		quests = questsPayload,
 	}
 
 	Remotes.get("StateSync"):FireClient(player, payload)

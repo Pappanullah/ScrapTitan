@@ -8,11 +8,12 @@ local Shared = ReplicatedStorage:WaitForChild("Shared")
 local MutationConfig = require(Shared:WaitForChild("config"):WaitForChild("MutationConfig"))
 local TitanConfig = require(Shared:WaitForChild("config"):WaitForChild("TitanConfig"))
 local Remotes = require(Shared:WaitForChild("network"):WaitForChild("Remotes"))
-
+local RateLimiter = require(Shared:WaitForChild("utils"):WaitForChild("RateLimiter"))
 local AnalyticsService = require(script.Parent:WaitForChild("AnalyticsService"))
 local PlayerDataService = require(script.Parent:WaitForChild("PlayerDataService"))
 local CarryService = require(script.Parent:WaitForChild("CarryService"))
 local CoreAlarmService = require(script.Parent:WaitForChild("CoreAlarmService"))
+local QuestService = require(script.Parent:WaitForChild("QuestService"))
 local SecurityAudit = require(script.Parent:WaitForChild("SecurityAudit"))
 local WorldBuilderService = require(script.Parent:WaitForChild("WorldBuilderService"))
 
@@ -199,6 +200,35 @@ local function _handleSocketPrompt(dock: DockSlot, socketIndex: number, player: 
 			return
 		end
 
+		-- Tresor-Sockel (+3s Vorwarnzeit bevor Diebstahl durchgeht)
+		if PlayerDataService.ownsDefense(owner, "VaultSocket") then
+			local breachAttr = "VaultBreach_" .. tostring(player.UserId)
+			local breachAt = (dock.sockets[socketIndex].pedestal:GetAttribute(breachAttr) :: number?) or 0
+			local nowTime = os.clock()
+			if breachAt == 0 or nowTime - breachAt > 8 then
+				dock.sockets[socketIndex].pedestal:SetAttribute(breachAttr, nowTime)
+				PlayerDataService.sendToast(
+					player,
+					"Tresor-Sockel! Warte 3s und drücke erneut zum Klauen!",
+					Color3.fromRGB(245, 200, 65)
+				)
+				PlayerDataService.sendToast(
+					owner,
+					string.format("TRESOR-ALARM! %s knackt Sockel %d!", player.DisplayName, socketIndex),
+					Color3.fromRGB(255, 85, 85)
+				)
+				return
+			elseif nowTime - breachAt < 3.0 then
+				PlayerDataService.sendToast(
+					player,
+					string.format("Tresor wird geknackt... noch %.1fs!", 3.0 - (nowTime - breachAt)),
+					Color3.fromRGB(245, 200, 65)
+				)
+				return
+			end
+			dock.sockets[socketIndex].pedestal:SetAttribute(breachAttr, nil)
+		end
+
 		local thiefWeight = PlayerDataService.getCarriedWeight(player)
 		local thiefMax = PlayerDataService.getMaxWeight(player)
 		if thiefWeight + targetCore.weight > thiefMax then
@@ -227,6 +257,7 @@ local function _handleSocketPrompt(dock: DockSlot, socketIndex: number, player: 
 		CarryService.updateCarryVisuals(player)
 		CarryService.recalculateWalkSpeed(player)
 		CoreAlarmService.refreshCoreCarriers()
+		QuestService.recordProgress(player, "StealCore1", 1)
 		PlayerDataService.sync(owner)
 		PlayerDataService.sync(player)
 

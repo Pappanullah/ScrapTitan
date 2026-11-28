@@ -83,11 +83,31 @@ local function _spawnModel(): ()
 	_conePart = cone
 end
 
+local function _isInsideSmoke(pos: Vector3): boolean
+	local gadgetsFolder = Workspace:FindFirstChild("ActiveGadgets")
+	if not gadgetsFolder then
+		return false
+	end
+	for _, obj in ipairs(gadgetsFolder:GetChildren()) do
+		if obj:IsA("BasePart") and obj:GetAttribute("IsSmokeCloud") == true then
+			local r = (obj:GetAttribute("SmokeRadius") :: number?) or 18
+			if (pos - obj.Position).Magnitude <= r then
+				return true
+			end
+		end
+	end
+	return false
+end
+
 local function _isPlayerInBeam(body: BasePart, player: Player): boolean
 	local character = player.Character
 	local hrp = if character then character:FindFirstChild("HumanoidRootPart") else nil
 	local humanoid = if character then character:FindFirstChildOfClass("Humanoid") else nil
 	if not hrp or not hrp:IsA("BasePart") or not humanoid or humanoid.Health <= 0 then
+		return false
+	end
+
+	if _isInsideSmoke(hrp.Position) then
 		return false
 	end
 
@@ -141,18 +161,33 @@ function AnomalyService.startPatrol(speedMultiplier: number?): ()
 				math.sin(_orbitAngle) * TitanConfig.ANOMALY_PATROL_RADIUS
 			)
 
-		-- Nächsten Spieler im Umkreis von 36 Studs anvisieren, sonst Tangente
+		-- Holo-Köder hat Vorrang; sonst nächsten ungetarnten Spieler im Umkreis von 36 Studs anvisieren
 		local nearestPos: Vector3? = nil
 		local nearestDist = 36
-		for _, player in ipairs(Players:GetPlayers()) do
-			local char = player.Character
-			local hrp = if char then char:FindFirstChild("HumanoidRootPart") else nil
-			local hum = if char then char:FindFirstChildOfClass("Humanoid") else nil
-			if hrp and hrp:IsA("BasePart") and hum and hum.Health > 0 then
-				local d = (hrp.Position - orbitPos).Magnitude
-				if d < nearestDist then
-					nearestDist = d
-					nearestPos = hrp.Position
+		local gadgetsFolder = Workspace:FindFirstChild("ActiveGadgets")
+		if gadgetsFolder then
+			for _, obj in ipairs(gadgetsFolder:GetChildren()) do
+				if obj:IsA("BasePart") and obj:GetAttribute("IsHoloDecoy") == true then
+					local d = (obj.Position - orbitPos).Magnitude
+					if d <= 44 then
+						nearestPos = obj.Position
+						break
+					end
+				end
+			end
+		end
+
+		if not nearestPos then
+			for _, player in ipairs(Players:GetPlayers()) do
+				local char = player.Character
+				local hrp = if char then char:FindFirstChild("HumanoidRootPart") else nil
+				local hum = if char then char:FindFirstChildOfClass("Humanoid") else nil
+				if hrp and hrp:IsA("BasePart") and hum and hum.Health > 0 and not _isInsideSmoke(hrp.Position) then
+					local d = (hrp.Position - orbitPos).Magnitude
+					if d < nearestDist then
+						nearestDist = d
+						nearestPos = hrp.Position
+					end
 				end
 			end
 		end

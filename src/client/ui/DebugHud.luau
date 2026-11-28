@@ -5,6 +5,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local SocialService = game:GetService("SocialService")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
+local GadgetConfig = require(Shared:WaitForChild("config"):WaitForChild("GadgetConfig"))
 local Monetization = require(Shared:WaitForChild("config"):WaitForChild("Monetization"))
 local Upgrades = require(Shared:WaitForChild("config"):WaitForChild("Upgrades"))
 local Remotes = require(Shared:WaitForChild("network"):WaitForChild("Remotes"))
@@ -20,15 +21,18 @@ local _localPlayer = Players.LocalPlayer
 local _onCutHoldChanged: ((boolean) -> ())? = nil
 local _onSnatchPressed: (() -> ())? = nil
 local _onBoostPressed: (() -> ())? = nil
+local _onGadgetPressed: ((GadgetConfig.GadgetId) -> ())? = nil
 
 function DebugHud.init(
 	onCutHoldChanged: (boolean) -> (),
 	onSnatchPressed: (() -> ())?,
-	onBoostPressed: (() -> ())?
+	onBoostPressed: (() -> ())?,
+	onGadgetPressed: ((GadgetConfig.GadgetId) -> ())?
 ): ()
 	_onCutHoldChanged = onCutHoldChanged
 	_onSnatchPressed = onSnatchPressed
 	_onBoostPressed = onBoostPressed
+	_onGadgetPressed = onGadgetPressed
 
 	local playerGui = _localPlayer:WaitForChild("PlayerGui")
 	local existing = playerGui:FindFirstChild("ScrapTitanDebugHud")
@@ -451,6 +455,129 @@ function DebugHud.init(
 		end
 	end)
 
+	-- 4e. Bottom Center: 5-Slot Gadget Hotbar + Combo-Anzeige
+	local hotbarFrame = Instance.new("Frame")
+	hotbarFrame.Name = "GadgetHotbar"
+	hotbarFrame.Size = UDim2.fromOffset(420, 48)
+	hotbarFrame.Position = UDim2.new(0.5, -210, 1, -112)
+	hotbarFrame.BackgroundColor3 = Color3.fromRGB(18, 20, 26)
+	hotbarFrame.BackgroundTransparency = 0.2
+	hotbarFrame.Parent = screenGui
+
+	local hbCorner = Instance.new("UICorner")
+	hbCorner.CornerRadius = UDim.new(0, 8)
+	hbCorner.Parent = hotbarFrame
+
+	local gadgetButtons: { [GadgetConfig.GadgetId]: TextButton } = {}
+	for idx, gId in ipairs(GadgetConfig.GADGET_ORDER) do
+		local def = GadgetConfig.GADGETS[gId]
+		local btn = Instance.new("TextButton")
+		btn.Size = UDim2.fromOffset(78, 40)
+		btn.Position = UDim2.fromOffset(6 + (idx - 1) * 82, 4)
+		btn.BackgroundColor3 = Color3.fromRGB(42, 46, 56)
+		btn.Text = string.format("[%s] %s\n$%d", def.hotkey, def.displayName, def.cost)
+		btn.TextColor3 = Color3.fromRGB(240, 240, 245)
+		btn.TextScaled = true
+		btn.Font = Enum.Font.GothamBold
+		btn.Parent = hotbarFrame
+
+		local bCorner = Instance.new("UICorner")
+		bCorner.CornerRadius = UDim.new(0, 6)
+		bCorner.Parent = btn
+
+		btn.Activated:Connect(function()
+			if _onGadgetPressed then
+				_onGadgetPressed(gId)
+			end
+		end)
+		gadgetButtons[gId] = btn
+	end
+
+	-- 4f. Quick-Actions: Dock-Defense, Fusion & Quests links über Crate-Panel
+	local quickFrame = Instance.new("Frame")
+	quickFrame.Name = "QuickActions"
+	quickFrame.Size = UDim2.fromOffset(250, 96)
+	quickFrame.Position = UDim2.new(0, 14, 1, -214)
+	quickFrame.BackgroundColor3 = Color3.fromRGB(20, 22, 28)
+	quickFrame.BackgroundTransparency = 0.2
+	quickFrame.Parent = screenGui
+
+	local qfCorner = Instance.new("UICorner")
+	qfCorner.CornerRadius = UDim.new(0, 8)
+	qfCorner.Parent = quickFrame
+
+	local turretBtn = Instance.new("TextButton")
+	turretBtn.Size = UDim2.new(0.5, -8, 0, 28)
+	turretBtn.Position = UDim2.fromOffset(6, 6)
+	turretBtn.BackgroundColor3 = Color3.fromRGB(45, 115, 165)
+	turretBtn.Text = "Turret $320"
+	turretBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+	turretBtn.TextScaled = true
+	turretBtn.Font = Enum.Font.GothamBold
+	turretBtn.Parent = quickFrame
+	Instance.new("UICorner", turretBtn).CornerRadius = UDim.new(0, 5)
+	turretBtn.Activated:Connect(function()
+		Remotes.get("BuyDockDefense"):FireServer("StunTurret")
+	end)
+
+	local vaultBtn = Instance.new("TextButton")
+	vaultBtn.Size = UDim2.new(0.5, -8, 0, 28)
+	vaultBtn.Position = UDim2.new(0.5, 2, 0, 6)
+	vaultBtn.BackgroundColor3 = Color3.fromRGB(165, 130, 45)
+	vaultBtn.Text = "Tresor $450"
+	vaultBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+	vaultBtn.TextScaled = true
+	vaultBtn.Font = Enum.Font.GothamBold
+	vaultBtn.Parent = quickFrame
+	Instance.new("UICorner", vaultBtn).CornerRadius = UDim.new(0, 5)
+	vaultBtn.Activated:Connect(function()
+		Remotes.get("BuyDockDefense"):FireServer("VaultSocket")
+	end)
+
+	local fuseBtn = Instance.new("TextButton")
+	fuseBtn.Size = UDim2.new(0.5, -8, 0, 26)
+	fuseBtn.Position = UDim2.fromOffset(6, 38)
+	fuseBtn.BackgroundColor3 = Color3.fromRGB(145, 55, 195)
+	fuseBtn.Text = "3× Fusion"
+	fuseBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+	fuseBtn.TextScaled = true
+	fuseBtn.Font = Enum.Font.GothamBold
+	fuseBtn.Parent = quickFrame
+	Instance.new("UICorner", fuseBtn).CornerRadius = UDim.new(0, 5)
+	fuseBtn.Activated:Connect(function()
+		Remotes.get("FuseCores"):FireServer("Fuse3")
+	end)
+
+	local rerollBtn = Instance.new("TextButton")
+	rerollBtn.Size = UDim2.new(0.5, -8, 0, 26)
+	rerollBtn.Position = UDim2.new(0.5, 2, 0, 38)
+	rerollBtn.BackgroundColor3 = Color3.fromRGB(115, 65, 165)
+	rerollBtn.Text = "Reroll $350"
+	rerollBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+	rerollBtn.TextScaled = true
+	rerollBtn.Font = Enum.Font.GothamBold
+	rerollBtn.Parent = quickFrame
+	Instance.new("UICorner", rerollBtn).CornerRadius = UDim.new(0, 5)
+	rerollBtn.Activated:Connect(function()
+		Remotes.get("FuseCores"):FireServer("RerollMutation")
+	end)
+
+	local questBtn = Instance.new("TextButton")
+	questBtn.Size = UDim2.new(1, -12, 0, 24)
+	questBtn.Position = UDim2.fromOffset(6, 68)
+	questBtn.BackgroundColor3 = Color3.fromRGB(50, 130, 85)
+	questBtn.Text = "Quests: 0/8 | Combo 1.0×"
+	questBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+	questBtn.TextScaled = true
+	questBtn.Font = Enum.Font.GothamBold
+	questBtn.Parent = quickFrame
+	Instance.new("UICorner", questBtn).CornerRadius = UDim.new(0, 5)
+	questBtn.Activated:Connect(function()
+		for _, qId in ipairs(GadgetConfig.QUEST_ORDER) do
+			Remotes.get("ClaimQuest"):FireServer(qId)
+		end
+	end)
+
 	-- 4d. Optionales TopbarPlus-Menü (falls Wally-Package installiert ist)
 	local packages = ReplicatedStorage:FindFirstChild("Packages")
 	local topbarModule = if packages then packages:FindFirstChild("TopbarPlus") else nil
@@ -548,6 +675,31 @@ function DebugHud.init(
 			payload.pityEpic,
 			payload.pityMythic
 		)
+
+		for _, gId in ipairs(GadgetConfig.GADGET_ORDER) do
+			local btn = gadgetButtons[gId]
+			local def = GadgetConfig.GADGETS[gId]
+			if payload.ownedGadgets and payload.ownedGadgets[gId] then
+				btn.Text = string.format("[%s] %s\nREADY", def.hotkey, def.displayName)
+				btn.BackgroundColor3 = Color3.fromRGB(45, 135, 95)
+			else
+				btn.Text = string.format("[%s] %s\n$%d", def.hotkey, def.displayName, def.cost)
+				btn.BackgroundColor3 = Color3.fromRGB(42, 46, 56)
+			end
+		end
+
+		if payload.ownedDefenses and payload.ownedDefenses.StunTurret then
+			turretBtn.Text = "Turret: AKTIV"
+			turretBtn.BackgroundColor3 = Color3.fromRGB(50, 145, 90)
+		end
+		if payload.ownedDefenses and payload.ownedDefenses.VaultSocket then
+			vaultBtn.Text = "Tresor: AKTIV"
+			vaultBtn.BackgroundColor3 = Color3.fromRGB(50, 145, 90)
+		end
+
+		local cutQ = payload.quests and payload.quests.CutParts8
+		local cutProg = if cutQ then cutQ.progress else 0
+		questBtn.Text = string.format("Cut-Quest: %d/8 [Claim] | Combo %.1f×", cutProg, payload.comboMultiplier or 1.0)
 
 		for _, upgradeId in ipairs(Upgrades.UPGRADE_ORDER) do
 			local row = upgradeRows[upgradeId]

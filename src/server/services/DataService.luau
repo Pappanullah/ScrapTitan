@@ -25,6 +25,10 @@ export type ProfileData = {
 	starterPackClaimed: boolean,
 	processedReceipts: { [string]: boolean },
 	onboardingStep: number,
+	ownedGadgets: { [string]: boolean },
+	ownedDefenses: { [string]: boolean },
+	questProgress: { [string]: number },
+	questClaimed: { [string]: boolean },
 }
 
 type SessionWrapper = {
@@ -34,7 +38,7 @@ type SessionWrapper = {
 }
 
 local STORE_NAME = "ScrapTitan_Prod_v1"
-local SCHEMA_VERSION = 1
+local SCHEMA_VERSION = 2
 
 local DataService = {}
 local _sessions: { [Player]: SessionWrapper } = {}
@@ -64,6 +68,10 @@ local function _createTemplate(): ProfileData
 		starterPackClaimed = false,
 		processedReceipts = {},
 		onboardingStep = 0,
+		ownedGadgets = {},
+		ownedDefenses = {},
+		questProgress = {},
+		questClaimed = {},
 	}
 end
 
@@ -115,6 +123,18 @@ local function _migrateProfile(raw: { [string]: any }?): ProfileData
 	end
 	if type(raw.onboardingStep) == "number" then
 		data.onboardingStep = math.max(0, math.floor(raw.onboardingStep))
+	end
+	if type(raw.ownedGadgets) == "table" then
+		data.ownedGadgets = raw.ownedGadgets
+	end
+	if type(raw.ownedDefenses) == "table" then
+		data.ownedDefenses = raw.ownedDefenses
+	end
+	if type(raw.questProgress) == "table" then
+		data.questProgress = raw.questProgress
+	end
+	if type(raw.questClaimed) == "table" then
+		data.questClaimed = raw.questClaimed
 	end
 
 	data.schemaVersion = SCHEMA_VERSION

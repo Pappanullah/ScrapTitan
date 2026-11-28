@@ -10,6 +10,7 @@ local Remotes = require(Shared:WaitForChild("network"):WaitForChild("Remotes"))
 
 local CarryService = require(script.Parent:WaitForChild("CarryService"))
 local PlayerDataService = require(script.Parent:WaitForChild("PlayerDataService"))
+local QuestService = require(script.Parent:WaitForChild("QuestService"))
 local SecurityAudit = require(script.Parent:WaitForChild("SecurityAudit"))
 
 local SabotageService = {}
@@ -78,6 +79,20 @@ function SabotageService.init(): ()
 			return
 		end
 
+		-- Rauchwolken-Schutz: Wenn Opfer in aktivem Rauch steht, verliert Angreifer Zielerfassung
+		local gadgetsFolder = Workspace:FindFirstChild("ActiveGadgets")
+		if gadgetsFolder then
+			for _, obj in ipairs(gadgetsFolder:GetChildren()) do
+				if obj:IsA("BasePart") and obj:GetAttribute("IsSmokeCloud") == true then
+					local r = (obj:GetAttribute("SmokeRadius") :: number?) or 18
+					if (victimHrp.Position - obj.Position).Magnitude <= r then
+						PlayerDataService.sendToast(attacker, "Ziel im Rauch verborgen!", Color3.fromRGB(185, 195, 210))
+						return
+					end
+				end
+			end
+		end
+
 		-- Sichtlinien-Check
 		local params = RaycastParams.new()
 		params.FilterType = Enum.RaycastFilterType.Exclude
@@ -117,6 +132,7 @@ function SabotageService.init(): ()
 			victimHrp.AssemblyLinearVelocity = delta.Unit * 28 + Vector3.new(0, 14, 0)
 		end
 
+		QuestService.recordProgress(attacker, "StealCore1", 1)
 		PlayerDataService.sync(attacker)
 		Remotes.get("MagnetBeamVfx"):FireAllClients({
 			attacker = attacker,

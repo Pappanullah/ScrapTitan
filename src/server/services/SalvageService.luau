@@ -11,6 +11,7 @@ local Remotes = require(Shared:WaitForChild("network"):WaitForChild("Remotes"))
 
 local AnalyticsService = require(script.Parent:WaitForChild("AnalyticsService"))
 local PlayerDataService = require(script.Parent:WaitForChild("PlayerDataService"))
+local QuestService = require(script.Parent:WaitForChild("QuestService"))
 local SecurityAudit = require(script.Parent:WaitForChild("SecurityAudit"))
 local TitanSpawnerService = require(script.Parent:WaitForChild("TitanSpawnerService"))
 
@@ -46,6 +47,11 @@ function SalvageService.init(): ()
 		local hitAccepted, detached, hpRatio = TitanSpawnerService.damagePart(player, targetPart, damage)
 		if hitAccepted then
 			AnalyticsService.logOnboardingStep(player, 2, "FirstCut")
+			if detached then
+				PlayerDataService.addCombo(player)
+				QuestService.recordProgress(player, "CutParts8", 1)
+				PlayerDataService.sync(player)
+			end
 			Remotes.get("CutFeedback"):FireClient(player, targetPart)
 			Remotes.get("CutVfx"):FireAllClients({
 				cutterPlayer = player,
