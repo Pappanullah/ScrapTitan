@@ -1,0 +1,138 @@
+--!strict
+
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local Workspace = game:GetService("Workspace")
+
+local Shared = ReplicatedStorage:WaitForChild("Shared")
+local TitanConfig = require(Shared:WaitForChild("config"):WaitForChild("TitanConfig"))
+local Remotes = require(Shared:WaitForChild("network"):WaitForChild("Remotes"))
+local RateLimiter = require(Shared:WaitForChild("utils"):WaitForChild("RateLimiter"))
+
+local PlayerDataService = require(script.Parent:WaitForChild("PlayerDataService"))
+local CarryService = require(script.Parent:WaitForChild("CarryService"))
+
+local SabotageService = {}
+local _snatchLimiter = RateLimiter.new(3, 1)
+
+function SabotageService.init(): ()
+	Remotes.get("MagnetSnatch").OnServerEvent:Connect(function(attacker: Player, targetUserId: unknown)
+		if not _snatchLimiter:consume(attacker.UserId) then
+			return
+		end
+
+		local attackerSession = PlayerDataService.get(attacker)
+		if not attackerSession then
+			return
+		end
+
+		local now = os.clock()
+		if now < attackerSession.snatchCooldownUntil then
+			local rem = math.ceil(attackerSession.snatchCooldownUntil - now)
+			PlayerDataService.sendToast(
+				attacker,
+				string.format("Magnet-Haken Cooldown: %ds", rem),
+				Color3.fromRGB(255, 195, 85)
+			)
+			return
+		end
+
+		if typeof(targetUserId) ~= "number" or targetUserId ~= targetUserId or targetUserId == math.huge then
+			return
+		end
+
+		local victim = Players:GetPlayerByUserId(math.floor(targetUserId))
+		if not victim or victim == attacker then
+			return
+		end
+
+		if not PlayerDataService.isCarryingCore(victim) then
+			PlayerDataService.sendToast(attacker, "Ziel trägt keinen Kern!", Color3.fromRGB(255, 195, 85))
+			return
+		end
+
+		local attackerChar = attacker.Character
+		local victimChar = victim.Character
+		local attackerHrp = if attackerChar then attackerChar:FindFirstChild("HumanoidRootPart") else nil
+		local victimHrp = if victimChar then victimChar:FindFirstChild("HumanoidRootPart") else nil
+		local attackerHum = if attackerChar then attackerChar:FindFirstChildOfClass("Humanoid") else nil
+		local victimHum = if victimChar then victimChar:FindFirstChildOfClass("Humanoid") else nil
+
+		if
+			not attackerHrp
+			or not attackerHrp:IsA("BasePart")
+			or not victimHrp
+			or not victimHrp:IsA("BasePart")
+			or not attackerHum
+			or attackerHum.Health <= 0
+			or not victimHum
+			or victimHum.Health <= 0
+		then
+			return
+		end
+
+		local delta = victimHrp.Position - attackerHrp.Position
+		if delta.Magnitude > TitanConfig.MAGNET_SNATCH_REACH + 4 then
+			PlayerDataService.sendToast(attacker, "Zu weit weg für Magnet-Haken!", Color3.fromRGB(255, 120, 100))
+			return
+		end
+
+		-- Sichtlinien-Check
+		local params = RaycastParams.new()
+		params.FilterType = Enum.RaycastFilterType.Exclude
+		params.FilterDescendantsInstances = { attackerChar :: Instance, victimChar :: Instance }
+		local rayHit = Workspace:Raycast(attackerHrp.Position, delta, params)
+		if rayHit then
+			PlayerDataService.sendToast(attacker, "Keine freie Sichtlinie!", Color3.fromRGB(255, 120, 100))
+			return
+		end
+
+		local victimSession = PlayerDataService.get(victim)
+		if not victimSession then
+			return
+		end
+
+		if now < victimSession.snatchImmuneUntil then
+			PlayerDataService.sendToast(
+				attacker,
+				"Ziel hat noch Rück-Klau-Immunität (2s)!",
+				Color3.fromRGB(255, 200, 90)
+			)
+			return
+		end
+
+		local stolen = CarryService.transferCoreAtomic(victim, attacker)
+		if not stolen then
+			return
+		end
+
+		attackerSession.snatchCooldownUntil = now + TitanConfig.MAGNET_SNATCH_COOLDOWN
+		attackerSession.snatchImmuneUntil = now + TitanConfig.SNATCH_IMMUNITY_DURATION
+
+		-- Kleiner EMP-Schubser für das Opfer
+		if delta.Magnitude > 0.1 then
+			victimHrp.AssemblyLinearVelocity = delta.Unit * 28 + Vector3.new(0, 14, 0)
+		end
+
+		PlayerDataService.sync(attacker)
+		Remotes.get("SabotageFeedback"):FireClient(attacker, {
+			cooldownUntil = attackerSession.snatchCooldownUntil,
+		})
+		PlayerDataService.sendToast(
+			attacker,
+			string.format("MAGNET-KLAU! Du hast %s den Kern entrissen!", victim.DisplayName),
+			Color3.fromRGB(0, 240, 255)
+		)
+		PlayerDataService.sendToast(
+			victim,
+			string.format("%s hat dir den Kern per Magnet-Haken geklaut!", attacker.DisplayName),
+			Color3.fromRGB(255, 65, 65)
+		)
+	end)
+
+	Players.PlayerRemoving:Connect(function(player: Player)
+		_snatchLimiter:clear(player.UserId)
+	end)
+end
+
+return SabotageService

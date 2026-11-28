@@ -1,0 +1,74 @@
+--!strict
+
+export type UpgradeId = "CutterPower" | "CarryCapacity" | "WalkSpeed" | "DockShieldDuration"
+
+export type UpgradeDefinition = {
+	id: UpgradeId,
+	displayName: string,
+	unit: string,
+	values: { number },
+	costs: { number },
+}
+
+local UPGRADE_ORDER: { UpgradeId } = table.freeze({
+	"CutterPower",
+	"CarryCapacity",
+	"WalkSpeed",
+	"DockShieldDuration",
+})
+
+local DEFINITIONS: { [UpgradeId]: UpgradeDefinition } = table.freeze({
+	CutterPower = table.freeze({
+		id = "CutterPower",
+		displayName = "Cutter",
+		unit = "DMG",
+		values = table.freeze({ 25, 40, 60, 90, 130, 185 }),
+		costs = table.freeze({ 0, 50, 140, 320, 700, 1500 }),
+	}),
+	CarryCapacity = table.freeze({
+		id = "CarryCapacity",
+		displayName = "Carry",
+		unit = "kg",
+		values = table.freeze({ 30, 50, 75, 110, 160, 230 }),
+		costs = table.freeze({ 0, 60, 160, 380, 820, 1750 }),
+	}),
+	WalkSpeed = table.freeze({
+		id = "WalkSpeed",
+		displayName = "Speed",
+		unit = "st/s",
+		values = table.freeze({ 16, 18, 20, 22, 24, 27 }),
+		costs = table.freeze({ 0, 75, 190, 420, 900, 1900 }),
+	}),
+	DockShieldDuration = table.freeze({
+		id = "DockShieldDuration",
+		displayName = "Shield",
+		unit = "s",
+		values = table.freeze({ 20, 30, 45, 60, 80, 110 }),
+		costs = table.freeze({ 0, 100, 250, 550, 1150, 2400 }),
+	}),
+})
+
+local Upgrades = {}
+Upgrades.UPGRADE_ORDER = UPGRADE_ORDER
+Upgrades.DEFINITIONS = DEFINITIONS
+
+function Upgrades.isValidUpgradeId(id: string): boolean
+	return DEFINITIONS[id :: UpgradeId] ~= nil
+end
+
+function Upgrades.getValue(id: UpgradeId, level: number): number
+	local def = DEFINITIONS[id]
+	local clamped = math.clamp(math.floor(level), 1, #def.values)
+	return def.values[clamped]
+end
+
+function Upgrades.getNextCost(id: UpgradeId, level: number): number?
+	local def = DEFINITIONS[id]
+	local nextLevel = math.floor(level) + 1
+	if nextLevel > #def.costs then
+		return nil
+	end
+	return def.costs[nextLevel]
+end
+
+return Upgrades

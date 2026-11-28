@@ -1,0 +1,6 @@
+# Toolchain-Versionen für SCRAP TITAN (verwaltet via Rokit)
+[tools]
+rojo = "rojo-rbx/rojo@7.6.1"
+wally = "UpliftGames/wally@0.3.2"
+stylua = "JohnnyMorganz/StyLua@2.4.1"
+selene = "kampfkarren/selene@0.30.1"

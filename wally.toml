@@ -1,0 +1,11 @@
+[package]
+name = "rami/scrap-titan"
+version = "0.1.0"
+registry = "https://github.com/UpliftGames/wally-index"
+realm = "shared"
+
+[dependencies]
+TopbarPlus = "1foreverhd/topbarplus@3.0.2"
+Cmdr = "evaera/cmdr@1.12.0"
+
+[server-dependencies]

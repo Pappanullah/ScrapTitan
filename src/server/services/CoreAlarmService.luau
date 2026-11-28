@@ -1,0 +1,119 @@
+--!strict
+
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+
+local Shared = ReplicatedStorage:WaitForChild("Shared")
+local Remotes = require(Shared:WaitForChild("network"):WaitForChild("Remotes"))
+
+local PlayerDataService = require(script.Parent:WaitForChild("PlayerDataService"))
+
+local CoreAlarmService = {}
+
+local _alarmActive = false
+local _onAlarmChanged: ((boolean) -> ())? = nil
+
+local function _getCarrierUserIds(): { number }
+	local ids: { number } = {}
+	for _, player in ipairs(Players:GetPlayers()) do
+		if PlayerDataService.isCarryingCore(player) then
+			table.insert(ids, player.UserId)
+		end
+	end
+	return ids
+end
+
+local function _syncCarrierHighlight(player: Player): ()
+	local character = player.Character
+	if not character then
+		return
+	end
+
+	local existing = character:FindFirstChild("CoreCarrierHighlight")
+	if PlayerDataService.isCarryingCore(player) then
+		if not existing then
+			local h = Instance.new("Highlight")
+			h.Name = "CoreCarrierHighlight"
+			h.DepthMode = Enum.HighlightDepthMode.AlwaysOnTop
+			h.FillColor = Color3.fromRGB(0, 235, 255)
+			h.FillTransparency = 0.55
+			h.OutlineColor = Color3.fromRGB(255, 65, 65)
+			h.OutlineTransparency = 0
+			h.Parent = character
+		end
+	elseif existing then
+		existing:Destroy()
+	end
+end
+
+local function _broadcastAlarmState(): ()
+	local payload: Remotes.CoreAlarmPayload = {
+		active = _alarmActive,
+		carrierUserIds = _getCarrierUserIds(),
+	}
+	Remotes.get("CoreAlarmState"):FireAllClients(payload)
+end
+
+function CoreAlarmService.setOnAlarmChanged(fn: (boolean) -> ()): ()
+	_onAlarmChanged = fn
+end
+
+function CoreAlarmService.isAlarmActive(): boolean
+	return _alarmActive
+end
+
+function CoreAlarmService.refreshCoreCarriers(): ()
+	for _, player in ipairs(Players:GetPlayers()) do
+		_syncCarrierHighlight(player)
+	end
+	_broadcastAlarmState()
+end
+
+function CoreAlarmService.startAlarm(): ()
+	if _alarmActive then
+		return
+	end
+	_alarmActive = true
+	if _onAlarmChanged then
+		_onAlarmChanged(true)
+	end
+	CoreAlarmService.refreshCoreCarriers()
+end
+
+function CoreAlarmService.stopAlarm(): ()
+	if not _alarmActive then
+		return
+	end
+	_alarmActive = false
+	if _onAlarmChanged then
+		_onAlarmChanged(false)
+	end
+	CoreAlarmService.refreshCoreCarriers()
+end
+
+function CoreAlarmService.init(): ()
+	Players.PlayerAdded:Connect(function(player: Player)
+		player.CharacterAdded:Connect(function()
+			task.defer(function()
+				_syncCarrierHighlight(player)
+			end)
+		end)
+		task.defer(function()
+			local payload: Remotes.CoreAlarmPayload = {
+				active = _alarmActive,
+				carrierUserIds = _getCarrierUserIds(),
+			}
+			Remotes.get("CoreAlarmState"):FireClient(player, payload)
+		end)
+	end)
+
+	for _, player in ipairs(Players:GetPlayers()) do
+		player.CharacterAdded:Connect(function()
+			task.defer(function()
+				_syncCarrierHighlight(player)
+			end)
+		end)
+	end
+end
+
+return CoreAlarmService

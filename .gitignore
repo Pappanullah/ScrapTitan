@@ -1,0 +1,9 @@
+Packages/
+ServerPackages/
+sourcemap.json
+*.rbxl.lock
+*.rbxlx.lock
+*.blend1
+*.blend2
+.DS_Store
+Thumbs.db

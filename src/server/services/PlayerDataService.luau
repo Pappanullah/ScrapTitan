@@ -1,0 +1,216 @@
+--!strict
+
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+
+local Shared = ReplicatedStorage:WaitForChild("Shared")
+local TitanConfig = require(Shared:WaitForChild("config"):WaitForChild("TitanConfig"))
+local Upgrades = require(Shared:WaitForChild("config"):WaitForChild("Upgrades"))
+local Remotes = require(Shared:WaitForChild("network"):WaitForChild("Remotes"))
+
+export type CarriedItem = Remotes.CarriedItem
+export type UpgradeId = Upgrades.UpgradeId
+
+export type PlayerSession = {
+	cash: number,
+	carriedItems: { CarriedItem },
+	upgrades: { [UpgradeId]: number },
+	dockIndex: number,
+	socketCores: { [number]: CarriedItem? },
+	shieldVoluntaryOff: boolean,
+	shieldOutageUntil: number,
+	snatchImmuneUntil: number,
+	snatchCooldownUntil: number,
+}
+
+local PlayerDataService = {}
+local _sessions: { [Player]: PlayerSession } = {}
+
+local function _createDefaultSession(): PlayerSession
+	return {
+		cash = 0,
+		carriedItems = {},
+		upgrades = {
+			CutterPower = 1,
+			CarryCapacity = 1,
+			WalkSpeed = 1,
+			DockShieldDuration = 1,
+		},
+		dockIndex = 0,
+		socketCores = {},
+		shieldVoluntaryOff = false,
+		shieldOutageUntil = 0,
+		snatchImmuneUntil = 0,
+		snatchCooldownUntil = 0,
+	}
+end
+
+function PlayerDataService.init(): ()
+	Players.PlayerAdded:Connect(function(player: Player)
+		if not _sessions[player] then
+			_sessions[player] = _createDefaultSession()
+		end
+	end)
+
+	for _, player in ipairs(Players:GetPlayers()) do
+		if not _sessions[player] then
+			_sessions[player] = _createDefaultSession()
+		end
+	end
+
+	Players.PlayerRemoving:Connect(function(player: Player)
+		_sessions[player] = nil
+	end)
+end
+
+function PlayerDataService.ensureSession(player: Player): PlayerSession
+	local session = _sessions[player]
+	if not session then
+		session = _createDefaultSession()
+		_sessions[player] = session
+	end
+	return session
+end
+
+function PlayerDataService.get(player: Player): PlayerSession?
+	return _sessions[player]
+end
+
+function PlayerDataService.addCash(player: Player, amount: number): ()
+	if amount <= 0 or amount ~= amount or amount == math.huge then
+		return
+	end
+	local session = PlayerDataService.ensureSession(player)
+	session.cash += math.floor(amount)
+end
+
+function PlayerDataService.spendCash(player: Player, amount: number): boolean
+	if amount < 0 or amount ~= amount or amount == math.huge then
+		return false
+	end
+	local session = PlayerDataService.ensureSession(player)
+	if session.cash < amount then
+		return false
+	end
+	session.cash -= math.floor(amount)
+	return true
+end
+
+function PlayerDataService.getUpgradeLevel(player: Player, id: UpgradeId): number
+	local session = PlayerDataService.ensureSession(player)
+	return session.upgrades[id] or 1
+end
+
+function PlayerDataService.setUpgradeLevel(player: Player, id: UpgradeId, level: number): ()
+	local session = PlayerDataService.ensureSession(player)
+	session.upgrades[id] = level
+end
+
+function PlayerDataService.getCarriedWeight(player: Player): number
+	local session = _sessions[player]
+	if not session then
+		return 0
+	end
+	local total = 0
+	for _, item in ipairs(session.carriedItems) do
+		total += item.weight
+	end
+	return total
+end
+
+function PlayerDataService.getMaxWeight(player: Player): number
+	local level = PlayerDataService.getUpgradeLevel(player, "CarryCapacity")
+	return Upgrades.getValue("CarryCapacity", level)
+end
+
+function PlayerDataService.isCarryingCore(player: Player): boolean
+	local session = _sessions[player]
+	if not session then
+		return false
+	end
+	for _, item in ipairs(session.carriedItems) do
+		if item.isCore then
+			return true
+		end
+	end
+	return false
+end
+
+function PlayerDataService.isDockShieldActive(player: Player): boolean
+	local session = _sessions[player]
+	if not session then
+		return true
+	end
+	if os.clock() < session.shieldOutageUntil then
+		return false
+	end
+	return not session.shieldVoluntaryOff
+end
+
+function PlayerDataService.isOverchargeActive(player: Player): boolean
+	local session = _sessions[player]
+	if not session then
+		return false
+	end
+	if os.clock() < session.shieldOutageUntil then
+		return false
+	end
+	return session.shieldVoluntaryOff
+end
+
+function PlayerDataService.getPassiveIncome(player: Player): number
+	local session = _sessions[player]
+	if not session then
+		return 0
+	end
+	local total = 0
+	for _, coreItem in pairs(session.socketCores) do
+		if coreItem then
+			total += coreItem.passiveCashPerSec
+		end
+	end
+	if total > 0 and PlayerDataService.isOverchargeActive(player) then
+		total *= TitanConfig.DOCK_OVERCHARGE_MULTIPLIER
+	end
+	return total
+end
+
+function PlayerDataService.sync(player: Player): ()
+	local session = _sessions[player]
+	if not session then
+		return
+	end
+
+	local upgradesPayload: { [string]: number } = {}
+	for key, val in pairs(session.upgrades) do
+		upgradesPayload[key] = val
+	end
+
+	local now = os.clock()
+	local payload: Remotes.PlayerStatePayload = {
+		cash = session.cash,
+		carriedItems = table.clone(session.carriedItems),
+		currentWeight = PlayerDataService.getCarriedWeight(player),
+		maxWeight = PlayerDataService.getMaxWeight(player),
+		upgrades = upgradesPayload,
+		dockIndex = session.dockIndex,
+		socketCores = table.clone(session.socketCores),
+		passiveIncomePerSec = PlayerDataService.getPassiveIncome(player),
+		shieldActive = PlayerDataService.isDockShieldActive(player),
+		overchargeActive = PlayerDataService.isOverchargeActive(player),
+		shieldOutageRemaining = math.max(0, math.ceil(session.shieldOutageUntil - now)),
+		snatchCooldownRemaining = math.max(0, math.ceil(session.snatchCooldownUntil - now)),
+	}
+
+	Remotes.get("StateSync"):FireClient(player, payload)
+end
+
+function PlayerDataService.sendToast(player: Player, text: string, color: Color3?): ()
+	local payload: Remotes.ToastPayload = {
+		text = text,
+		color = color,
+	}
+	Remotes.get("Toast"):FireClient(player, payload)
+end
+
+return PlayerDataService

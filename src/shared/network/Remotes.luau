@@ -1,0 +1,108 @@
+--!strict
+
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+
+export type CarriedItem = {
+	id: string,
+	name: string,
+	value: number,
+	weight: number,
+	isCore: boolean,
+	passiveCashPerSec: number,
+}
+
+export type PlayerStatePayload = {
+	cash: number,
+	carriedItems: { CarriedItem },
+	currentWeight: number,
+	maxWeight: number,
+	upgrades: { [string]: number },
+	dockIndex: number,
+	socketCores: { [number]: CarriedItem? },
+	passiveIncomePerSec: number,
+	shieldActive: boolean,
+	overchargeActive: boolean,
+	shieldOutageRemaining: number,
+	snatchCooldownRemaining: number,
+}
+
+export type TitanStatePayload = {
+	active: boolean,
+	titanName: string,
+	integrityPercent: number,
+	remainingBreakGroups: number,
+	totalBreakGroups: number,
+	coreExposed: boolean,
+	coreHarvested: boolean,
+	nextSpawnIn: number,
+}
+
+export type ToastPayload = {
+	text: string,
+	color: Color3?,
+}
+
+export type CoreAlarmPayload = {
+	active: boolean,
+	carrierUserIds: { number },
+}
+
+export type SabotageFeedbackPayload = {
+	cooldownUntil: number?,
+	alarmText: string?,
+	isDockAlarm: boolean?,
+}
+
+local REMOTE_NAMES: { string } = {
+	"CutBreakGroup",
+	"PickupScrap",
+	"DropScrap",
+	"BuyUpgrade",
+	"PlaceCoreOnSocket",
+	"MagnetSnatch",
+	"ToggleDockShield",
+	"StateSync",
+	"TitanStateSync",
+	"CoreAlarmState",
+	"SabotageFeedback",
+	"CutFeedback",
+	"Toast",
+}
+
+local Remotes = {}
+local _cachedFolder: Folder? = nil
+
+function Remotes.initServer(): ()
+	local existing = ReplicatedStorage:FindFirstChild("Remotes")
+	local folder: Folder
+	if existing and existing:IsA("Folder") then
+		folder = existing
+	else
+		folder = Instance.new("Folder")
+		folder.Name = "Remotes"
+		folder.Parent = ReplicatedStorage
+	end
+
+	for _, name in ipairs(REMOTE_NAMES) do
+		if not folder:FindFirstChild(name) then
+			local remote = Instance.new("RemoteEvent")
+			remote.Name = name
+			remote.Parent = folder
+		end
+	end
+
+	_cachedFolder = folder
+end
+
+function Remotes.get(name: string): RemoteEvent
+	if not _cachedFolder then
+		local found = ReplicatedStorage:WaitForChild("Remotes")
+		_cachedFolder = found :: Folder
+	end
+
+	local folder = _cachedFolder :: Folder
+	local remote = folder:WaitForChild(name)
+	return remote :: RemoteEvent
+end
+
+return Remotes

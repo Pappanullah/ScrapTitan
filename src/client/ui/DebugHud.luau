@@ -1,0 +1,455 @@
+--!strict
+
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+
+local Shared = ReplicatedStorage:WaitForChild("Shared")
+local Upgrades = require(Shared:WaitForChild("config"):WaitForChild("Upgrades"))
+local Remotes = require(Shared:WaitForChild("network"):WaitForChild("Remotes"))
+
+local DebugHud = {}
+
+type UpgradeRowRefs = {
+	infoLabel: TextLabel,
+	buyButton: TextButton,
+}
+
+local _localPlayer = Players.LocalPlayer
+local _onCutHoldChanged: ((boolean) -> ())? = nil
+local _onSnatchPressed: (() -> ())? = nil
+
+function DebugHud.init(onCutHoldChanged: (boolean) -> (), onSnatchPressed: (() -> ())?): ()
+	_onCutHoldChanged = onCutHoldChanged
+	_onSnatchPressed = onSnatchPressed
+
+	local playerGui = _localPlayer:WaitForChild("PlayerGui")
+	local existing = playerGui:FindFirstChild("ScrapTitanDebugHud")
+	if existing then
+		existing:Destroy()
+	end
+
+	local screenGui = Instance.new("ScreenGui")
+	screenGui.Name = "ScrapTitanDebugHud"
+	screenGui.ResetOnSpawn = false
+	screenGui.IgnoreGuiInset = false
+	screenGui.Parent = playerGui
+
+	-- 1. Top Center: Titan Stabilitätsbalken
+	local titanFrame = Instance.new("Frame")
+	titanFrame.Name = "TitanStatus"
+	titanFrame.Size = UDim2.fromOffset(380, 46)
+	titanFrame.Position = UDim2.new(0.5, -190, 0, 12)
+	titanFrame.BackgroundColor3 = Color3.fromRGB(20, 22, 28)
+	titanFrame.BackgroundTransparency = 0.2
+	titanFrame.Parent = screenGui
+
+	local titanCorner = Instance.new("UICorner")
+	titanCorner.CornerRadius = UDim.new(0, 8)
+	titanCorner.Parent = titanFrame
+
+	local titanLabel = Instance.new("TextLabel")
+	titanLabel.Size = UDim2.new(1, -16, 0.55, 0)
+	titanLabel.Position = UDim2.fromOffset(8, 2)
+	titanLabel.BackgroundTransparency = 1
+	titanLabel.Text = "ROST-KOLOSS MK-I — 100%"
+	titanLabel.TextColor3 = Color3.fromRGB(240, 240, 245)
+	titanLabel.TextScaled = true
+	titanLabel.Font = Enum.Font.GothamBold
+	titanLabel.Parent = titanFrame
+
+	local barBg = Instance.new("Frame")
+	barBg.Size = UDim2.new(1, -16, 0.28, 0)
+	barBg.Position = UDim2.new(0, 8, 0.62, 0)
+	barBg.BackgroundColor3 = Color3.fromRGB(45, 48, 56)
+	barBg.BorderSizePixel = 0
+	barBg.Parent = titanFrame
+
+	local titanBarFill = Instance.new("Frame")
+	titanBarFill.Size = UDim2.fromScale(1, 1)
+	titanBarFill.BackgroundColor3 = Color3.fromRGB(255, 165, 55)
+	titanBarFill.BorderSizePixel = 0
+	titanBarFill.Parent = barBg
+
+	-- 1b. Core-Alarm Banner unter TitanStatus
+	local alarmBanner = Instance.new("TextLabel")
+	alarmBanner.Name = "CoreAlarmBanner"
+	alarmBanner.Size = UDim2.fromOffset(380, 24)
+	alarmBanner.Position = UDim2.new(0.5, -190, 0, 62)
+	alarmBanner.BackgroundColor3 = Color3.fromRGB(165, 25, 25)
+	alarmBanner.BackgroundTransparency = 0.15
+	alarmBanner.Text = "CORE ALARM AKTIV — WÄCHTER & KLAU-CHAOS!"
+	alarmBanner.TextColor3 = Color3.fromRGB(255, 235, 235)
+	alarmBanner.TextScaled = true
+	alarmBanner.Font = Enum.Font.GothamBold
+	alarmBanner.Visible = false
+	alarmBanner.Parent = screenGui
+
+	local alarmCorner = Instance.new("UICorner")
+	alarmCorner.CornerRadius = UDim.new(0, 6)
+	alarmCorner.Parent = alarmBanner
+
+	-- 2. Top Left: Cash, Gewicht, Dock, Drop-Button, Schild-Toggle
+	local statsFrame = Instance.new("Frame")
+	statsFrame.Name = "StatsCard"
+	statsFrame.Size = UDim2.fromOffset(235, 184)
+	statsFrame.Position = UDim2.fromOffset(14, 14)
+	statsFrame.BackgroundColor3 = Color3.fromRGB(20, 22, 28)
+	statsFrame.BackgroundTransparency = 0.2
+	statsFrame.Parent = screenGui
+
+	local statsCorner = Instance.new("UICorner")
+	statsCorner.CornerRadius = UDim.new(0, 8)
+	statsCorner.Parent = statsFrame
+
+	local cashLabel = Instance.new("TextLabel")
+	cashLabel.Size = UDim2.new(1, -16, 0, 28)
+	cashLabel.Position = UDim2.fromOffset(8, 8)
+	cashLabel.BackgroundTransparency = 1
+	cashLabel.TextXAlignment = Enum.TextXAlignment.Left
+	cashLabel.Text = "Cash: $0 (+$0/s)"
+	cashLabel.TextColor3 = Color3.fromRGB(110, 255, 145)
+	cashLabel.TextScaled = true
+	cashLabel.Font = Enum.Font.GothamBold
+	cashLabel.Parent = statsFrame
+
+	local weightLabel = Instance.new("TextLabel")
+	weightLabel.Size = UDim2.new(1, -16, 0, 22)
+	weightLabel.Position = UDim2.fromOffset(8, 40)
+	weightLabel.BackgroundTransparency = 1
+	weightLabel.TextXAlignment = Enum.TextXAlignment.Left
+	weightLabel.Text = "Gewicht: 0 / 30 kg"
+	weightLabel.TextColor3 = Color3.fromRGB(220, 225, 235)
+	weightLabel.TextScaled = true
+	weightLabel.Font = Enum.Font.Gotham
+	weightLabel.Parent = statsFrame
+
+	local dockLabel = Instance.new("TextLabel")
+	dockLabel.Size = UDim2.new(1, -16, 0, 20)
+	dockLabel.Position = UDim2.fromOffset(8, 64)
+	dockLabel.BackgroundTransparency = 1
+	dockLabel.TextXAlignment = Enum.TextXAlignment.Left
+	dockLabel.Text = "Dock: #-"
+	dockLabel.TextColor3 = Color3.fromRGB(130, 210, 255)
+	dockLabel.TextScaled = true
+	dockLabel.Font = Enum.Font.Gotham
+	dockLabel.Parent = statsFrame
+
+	local itemsLabel = Instance.new("TextLabel")
+	itemsLabel.Size = UDim2.new(1, -16, 0, 20)
+	itemsLabel.Position = UDim2.fromOffset(8, 86)
+	itemsLabel.BackgroundTransparency = 1
+	itemsLabel.TextXAlignment = Enum.TextXAlignment.Left
+	itemsLabel.Text = "Beute: 0 Teile"
+	itemsLabel.TextColor3 = Color3.fromRGB(200, 200, 210)
+	itemsLabel.TextScaled = true
+	itemsLabel.Font = Enum.Font.Gotham
+	itemsLabel.Parent = statsFrame
+
+	local dropButton = Instance.new("TextButton")
+	dropButton.Size = UDim2.new(1, -16, 0, 28)
+	dropButton.Position = UDim2.fromOffset(8, 112)
+	dropButton.BackgroundColor3 = Color3.fromRGB(170, 75, 65)
+	dropButton.Text = "Letztes Teil ablegen"
+	dropButton.TextColor3 = Color3.fromRGB(255, 255, 255)
+	dropButton.TextScaled = true
+	dropButton.Font = Enum.Font.GothamBold
+	dropButton.Parent = statsFrame
+
+	local dropCorner = Instance.new("UICorner")
+	dropCorner.CornerRadius = UDim.new(0, 6)
+	dropCorner.Parent = dropButton
+
+	dropButton.Activated:Connect(function()
+		Remotes.get("DropScrap"):FireServer()
+	end)
+
+	local shieldButton = Instance.new("TextButton")
+	shieldButton.Name = "ShieldToggleButton"
+	shieldButton.Size = UDim2.new(1, -16, 0, 28)
+	shieldButton.Position = UDim2.fromOffset(8, 146)
+	shieldButton.BackgroundColor3 = Color3.fromRGB(45, 135, 175)
+	shieldButton.Text = "Schild: AN (1×)"
+	shieldButton.TextColor3 = Color3.fromRGB(255, 255, 255)
+	shieldButton.TextScaled = true
+	shieldButton.Font = Enum.Font.GothamBold
+	shieldButton.Parent = statsFrame
+
+	local shieldCorner = Instance.new("UICorner")
+	shieldCorner.CornerRadius = UDim.new(0, 6)
+	shieldCorner.Parent = shieldButton
+
+	shieldButton.Activated:Connect(function()
+		Remotes.get("ToggleDockShield"):FireServer()
+	end)
+
+	-- 3. Right Side: 4 Basis-Upgrades
+	local upgradeFrame = Instance.new("Frame")
+	upgradeFrame.Name = "UpgradePanel"
+	upgradeFrame.Size = UDim2.fromOffset(240, 196)
+	upgradeFrame.Position = UDim2.new(1, -254, 0.5, -98)
+	upgradeFrame.BackgroundColor3 = Color3.fromRGB(20, 22, 28)
+	upgradeFrame.BackgroundTransparency = 0.2
+	upgradeFrame.Parent = screenGui
+
+	local upgCorner = Instance.new("UICorner")
+	upgCorner.CornerRadius = UDim.new(0, 8)
+	upgCorner.Parent = upgradeFrame
+
+	local upgTitle = Instance.new("TextLabel")
+	upgTitle.Size = UDim2.new(1, -12, 0, 24)
+	upgTitle.Position = UDim2.fromOffset(6, 6)
+	upgTitle.BackgroundTransparency = 1
+	upgTitle.Text = "UPGRADES"
+	upgTitle.TextColor3 = Color3.fromRGB(255, 210, 95)
+	upgTitle.TextScaled = true
+	upgTitle.Font = Enum.Font.GothamBold
+	upgTitle.Parent = upgradeFrame
+
+	local upgradeRows: { [Upgrades.UpgradeId]: UpgradeRowRefs } = {}
+	for idx, upgradeId in ipairs(Upgrades.UPGRADE_ORDER) do
+		local def = Upgrades.DEFINITIONS[upgradeId]
+		local yPos = 34 + (idx - 1) * 39
+
+		local row = Instance.new("Frame")
+		row.Size = UDim2.new(1, -12, 0, 34)
+		row.Position = UDim2.fromOffset(6, yPos)
+		row.BackgroundColor3 = Color3.fromRGB(34, 37, 45)
+		row.Parent = upgradeFrame
+
+		local rowCorner = Instance.new("UICorner")
+		rowCorner.CornerRadius = UDim.new(0, 6)
+		rowCorner.Parent = row
+
+		local infoLabel = Instance.new("TextLabel")
+		infoLabel.Size = UDim2.new(0.58, -6, 1, -4)
+		infoLabel.Position = UDim2.fromOffset(6, 2)
+		infoLabel.BackgroundTransparency = 1
+		infoLabel.TextXAlignment = Enum.TextXAlignment.Left
+		infoLabel.Text = string.format("%s Lv.1 (%d %s)", def.displayName, def.values[1], def.unit)
+		infoLabel.TextColor3 = Color3.fromRGB(235, 235, 240)
+		infoLabel.TextScaled = true
+		infoLabel.Font = Enum.Font.Gotham
+		infoLabel.Parent = row
+
+		local buyButton = Instance.new("TextButton")
+		buyButton.Size = UDim2.new(0.42, -6, 1, -6)
+		buyButton.Position = UDim2.new(0.58, 2, 0, 3)
+		buyButton.BackgroundColor3 = Color3.fromRGB(55, 145, 85)
+		buyButton.Text = string.format("$%d", def.costs[2])
+		buyButton.TextColor3 = Color3.fromRGB(255, 255, 255)
+		buyButton.TextScaled = true
+		buyButton.Font = Enum.Font.GothamBold
+		buyButton.Parent = row
+
+		local btnCorner = Instance.new("UICorner")
+		btnCorner.CornerRadius = UDim.new(0, 5)
+		btnCorner.Parent = buyButton
+
+		buyButton.Activated:Connect(function()
+			Remotes.get("BuyUpgrade"):FireServer(upgradeId)
+		end)
+
+		upgradeRows[upgradeId] = {
+			infoLabel = infoLabel,
+			buyButton = buyButton,
+		}
+	end
+
+	-- 4. Bottom Right: Mobile/Maus Hold-Button zum Schneiden
+	local cutButton = Instance.new("TextButton")
+	cutButton.Name = "CutHoldButton"
+	cutButton.Size = UDim2.fromOffset(120, 56)
+	cutButton.Position = UDim2.new(1, -138, 1, -74)
+	cutButton.BackgroundColor3 = Color3.fromRGB(235, 130, 40)
+	cutButton.Text = "CUT [E]"
+	cutButton.TextColor3 = Color3.fromRGB(255, 255, 255)
+	cutButton.TextScaled = true
+	cutButton.Font = Enum.Font.GothamBold
+	cutButton.Parent = screenGui
+
+	local cutCorner = Instance.new("UICorner")
+	cutCorner.CornerRadius = UDim.new(0, 10)
+	cutCorner.Parent = cutButton
+
+	cutButton.MouseButton1Down:Connect(function()
+		if _onCutHoldChanged then
+			_onCutHoldChanged(true)
+		end
+	end)
+	cutButton.MouseButton1Up:Connect(function()
+		if _onCutHoldChanged then
+			_onCutHoldChanged(false)
+		end
+	end)
+	cutButton.MouseLeave:Connect(function()
+		if _onCutHoldChanged then
+			_onCutHoldChanged(false)
+		end
+	end)
+
+	-- 4b. Magnet-Haken Button links neben CUT [E]
+	local magnetButton = Instance.new("TextButton")
+	magnetButton.Name = "MagnetSnatchButton"
+	magnetButton.Size = UDim2.fromOffset(120, 56)
+	magnetButton.Position = UDim2.new(1, -268, 1, -74)
+	magnetButton.BackgroundColor3 = Color3.fromRGB(40, 165, 215)
+	magnetButton.Text = "MAGNET [F]"
+	magnetButton.TextColor3 = Color3.fromRGB(255, 255, 255)
+	magnetButton.TextScaled = true
+	magnetButton.Font = Enum.Font.GothamBold
+	magnetButton.Parent = screenGui
+
+	local magnetCorner = Instance.new("UICorner")
+	magnetCorner.CornerRadius = UDim.new(0, 10)
+	magnetCorner.Parent = magnetButton
+
+	magnetButton.Activated:Connect(function()
+		if _onSnatchPressed then
+			_onSnatchPressed()
+		end
+	end)
+
+	-- 5. Bottom Center: Toast-Meldungen
+	local toastLabel = Instance.new("TextLabel")
+	toastLabel.Name = "ToastLabel"
+	toastLabel.Size = UDim2.fromOffset(440, 34)
+	toastLabel.Position = UDim2.new(0.5, -220, 1, -60)
+	toastLabel.BackgroundColor3 = Color3.fromRGB(18, 20, 25)
+	toastLabel.BackgroundTransparency = 0.2
+	toastLabel.Text = ""
+	toastLabel.TextColor3 = Color3.fromRGB(255, 255, 255)
+	toastLabel.TextScaled = true
+	toastLabel.Font = Enum.Font.GothamBold
+	toastLabel.Visible = false
+	toastLabel.Parent = screenGui
+
+	local toastCorner = Instance.new("UICorner")
+	toastCorner.CornerRadius = UDim.new(0, 8)
+	toastCorner.Parent = toastLabel
+
+	local toastToken = 0
+	Remotes.get("Toast").OnClientEvent:Connect(function(payload: Remotes.ToastPayload)
+		toastToken += 1
+		local myToken = toastToken
+		toastLabel.Text = payload.text
+		toastLabel.TextColor3 = payload.color or Color3.fromRGB(255, 255, 255)
+		toastLabel.Visible = true
+
+		task.delay(2.6, function()
+			if toastToken == myToken then
+				toastLabel.Visible = false
+			end
+		end)
+	end)
+
+	-- Live Updates vom Server
+	Remotes.get("StateSync").OnClientEvent:Connect(function(payload: Remotes.PlayerStatePayload)
+		cashLabel.Text = string.format("Cash: $%d (+$%d/s)", payload.cash, payload.passiveIncomePerSec)
+		weightLabel.Text = string.format("Gewicht: %d / %d kg", payload.currentWeight, payload.maxWeight)
+		dockLabel.Text = string.format("Dock: #%d", payload.dockIndex)
+
+		local coreCount = 0
+		for _, item in ipairs(payload.carriedItems) do
+			if item.isCore then
+				coreCount += 1
+			end
+		end
+		itemsLabel.Text = string.format("Beute: %d Teile (%d Kern)", #payload.carriedItems, coreCount)
+
+		if payload.shieldOutageRemaining > 0 then
+			shieldButton.Text = string.format("Schild: AUSFALL (%ds)", payload.shieldOutageRemaining)
+			shieldButton.BackgroundColor3 = Color3.fromRGB(185, 50, 50)
+		elseif payload.overchargeActive then
+			shieldButton.Text = "OVERCHARGE (2×) [AUS]"
+			shieldButton.BackgroundColor3 = Color3.fromRGB(205, 155, 35)
+		else
+			shieldButton.Text = "Schild: AN (1×)"
+			shieldButton.BackgroundColor3 = Color3.fromRGB(45, 135, 175)
+		end
+
+		if payload.snatchCooldownRemaining > 0 then
+			magnetButton.Text = string.format("MAGNET (%ds)", payload.snatchCooldownRemaining)
+			magnetButton.BackgroundColor3 = Color3.fromRGB(75, 80, 90)
+		else
+			magnetButton.Text = "MAGNET [F]"
+			magnetButton.BackgroundColor3 = Color3.fromRGB(40, 165, 215)
+		end
+
+		if payload.shieldOutageRemaining > 0 then
+			shieldButton.Text = string.format("Schild AUSFALL (%ds)", payload.shieldOutageRemaining)
+			shieldButton.BackgroundColor3 = Color3.fromRGB(185, 55, 55)
+		elseif payload.overchargeActive then
+			shieldButton.Text = "OVERCHARGE 2× (Schild AUS)"
+			shieldButton.BackgroundColor3 = Color3.fromRGB(205, 145, 35)
+		else
+			shieldButton.Text = "Schild: AN (1× Cash)"
+			shieldButton.BackgroundColor3 = Color3.fromRGB(45, 140, 185)
+		end
+
+		if payload.snatchCooldownRemaining > 0 then
+			magnetButton.Text = string.format("MAGNET [F]\n%ds", payload.snatchCooldownRemaining)
+			magnetButton.BackgroundColor3 = Color3.fromRGB(80, 90, 105)
+		else
+			magnetButton.Text = "MAGNET [F]\nREADY"
+			magnetButton.BackgroundColor3 = Color3.fromRGB(45, 165, 215)
+		end
+
+		for _, upgradeId in ipairs(Upgrades.UPGRADE_ORDER) do
+			local row = upgradeRows[upgradeId]
+			local def = Upgrades.DEFINITIONS[upgradeId]
+			local level = payload.upgrades[upgradeId] or 1
+			local val = Upgrades.getValue(upgradeId, level)
+			local nextCost = Upgrades.getNextCost(upgradeId, level)
+
+			row.infoLabel.Text = string.format("%s Lv.%d (%d %s)", def.displayName, level, val, def.unit)
+			if nextCost then
+				row.buyButton.Text = string.format("$%d", nextCost)
+				row.buyButton.BackgroundColor3 = if payload.cash >= nextCost
+					then Color3.fromRGB(55, 155, 90)
+					else Color3.fromRGB(80, 85, 95)
+			else
+				row.buyButton.Text = "MAX"
+				row.buyButton.BackgroundColor3 = Color3.fromRGB(115, 95, 45)
+			end
+		end
+	end)
+
+	Remotes.get("CoreAlarmState").OnClientEvent:Connect(function(payload: Remotes.CoreAlarmPayload)
+		alarmBanner.Visible = payload.active
+	end)
+
+	Remotes.get("TitanStateSync").OnClientEvent:Connect(function(payload: Remotes.TitanStatePayload)
+		if payload.active then
+			titanBarFill.Size = UDim2.fromScale(math.clamp(payload.integrityPercent / 100, 0, 1), 1)
+			if payload.coreExposed then
+				titanLabel.Text = string.format(
+					"CORE EXPOSED! (%d/%d Teile)",
+					payload.remainingBreakGroups,
+					payload.totalBreakGroups
+				)
+				titanLabel.TextColor3 = Color3.fromRGB(255, 95, 95)
+				titanBarFill.BackgroundColor3 = Color3.fromRGB(0, 235, 255)
+			else
+				titanLabel.Text = string.format(
+					"%s — %d%% (%d/%d Teile)",
+					payload.titanName,
+					payload.integrityPercent,
+					payload.remainingBreakGroups,
+					payload.totalBreakGroups
+				)
+				titanLabel.TextColor3 = Color3.fromRGB(240, 240, 245)
+				titanBarFill.BackgroundColor3 = Color3.fromRGB(255, 165, 55)
+			end
+		else
+			titanBarFill.Size = UDim2.fromScale(0, 1)
+			titanLabel.Text = string.format("Neuer Titan in %ds...", payload.nextSpawnIn)
+			titanLabel.TextColor3 = Color3.fromRGB(140, 220, 255)
+		end
+	end)
+
+	Remotes.get("CoreAlarmState").OnClientEvent:Connect(function(payload: Remotes.CoreAlarmPayload)
+		alarmBanner.Visible = payload.active
+	end)
+end
+
+return DebugHud
