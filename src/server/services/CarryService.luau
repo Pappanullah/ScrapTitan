@@ -208,6 +208,10 @@ function CarryService.tryPickup(player: Player, dropId: string): boolean
 
 	local session = PlayerDataService.ensureSession(player)
 	table.insert(session.carriedItems, record.item)
+	session.profile.discoveredIndex[record.item.id] = true
+	if record.item.mutationId then
+		session.profile.discoveredIndex["Mut_" .. record.item.mutationId] = true
+	end
 
 	_drops[dropId] = nil
 	record.part:Destroy()

@@ -17,7 +17,7 @@ local SprintController = require(ControllersFolder:WaitForChild("SprintControlle
 local SabotageController = require(ControllersFolder:WaitForChild("SabotageController"))
 local GadgetController = require(ControllersFolder:WaitForChild("GadgetController"))
 local CutterController = require(ControllersFolder:WaitForChild("CutterController"))
-local DebugHud = require(UIFolder:WaitForChild("DebugHud"))
+local MainHud = require(UIFolder:WaitForChild("MainHud"))
 
 LightingController.init()
 FeedbackController.init()
@@ -27,7 +27,7 @@ SprintController.init()
 SabotageController.init()
 GadgetController.init()
 CutterController.init()
-DebugHud.init(
+MainHud.init(
 	function(active: boolean)
 		CutterController.setMobileCutting(active)
 	end,
@@ -42,4 +42,4 @@ DebugHud.init(
 	end
 )
 
-print(string.format("[ScrapTitan/Client] %s v%s — Overhaul 3 Gadgets & Quests bereit.", GameInfo.NAME, GameInfo.VERSION))
+print(string.format("[ScrapTitan/Client] %s v%s — Overhaul 4 AAA-UI bereit.", GameInfo.NAME, GameInfo.VERSION))

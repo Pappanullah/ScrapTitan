@@ -153,9 +153,32 @@ function PlayerDataService.getComboMultiplier(player: Player): (number, number)
 	return session.comboCount, 1 + session.comboCount * 0.1
 end
 
+function PlayerDataService.getIndexBonusPercent(player: Player): number
+	local session = _sessions[player]
+	if not session then
+		return 0
+	end
+	local count = 0
+	for _, discovered in pairs(session.profile.discoveredIndex) do
+		if discovered then
+			count += 1
+		end
+	end
+	local pct = math.min(1, count / 16)
+	if pct >= 1.0 then
+		return 50
+	elseif pct >= 0.5 then
+		return 25
+	elseif pct >= 0.25 then
+		return 10
+	end
+	return 0
+end
+
 function PlayerDataService.getCashMultiplier(player: Player): number
 	local _, comboMult = PlayerDataService.getComboMultiplier(player)
-	local mult = AnalyticsService.getFriendMultiplier(player) * comboMult
+	local indexMult = 1 + (PlayerDataService.getIndexBonusPercent(player) / 100)
+	local mult = AnalyticsService.getFriendMultiplier(player) * comboMult * indexMult
 	if PlayerDataService.ownsPass(player, "VIP") then
 		mult *= Monetization.VIP_CASH_MULTIPLIER
 	end
@@ -330,6 +353,8 @@ function PlayerDataService.sync(player: Player): ()
 		comboCount = comboCount,
 		comboMultiplier = comboMult,
 		quests = questsPayload,
+		discoveredIndex = table.clone(session.profile.discoveredIndex),
+		indexBonusPercent = PlayerDataService.getIndexBonusPercent(player),
 	}
 
 	Remotes.get("StateSync"):FireClient(player, payload)

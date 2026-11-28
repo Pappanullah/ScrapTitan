@@ -42,6 +42,8 @@ export type PlayerStatePayload = {
 	comboCount: number,
 	comboMultiplier: number,
 	quests: { [string]: QuestStatus },
+	discoveredIndex: { [string]: boolean },
+	indexBonusPercent: number,
 }
 
 export type TitanStatePayload = {

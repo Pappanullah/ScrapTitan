@@ -193,7 +193,7 @@ function MutationConfig.applyVisuals(part: BasePart, mutation: MutationDef): ()
 		-- Subtiler räumlicher Flüster-/Brumm-Effekt
 		local hum = Instance.new("Sound")
 		hum.Name = "MutationFX"
-		hum.SoundId = "rbxassetid://9114222045"
+		hum.SoundId = "rbxasset://sounds/bass.wav"
 		hum.Volume = 0.25
 		hum.PlaybackSpeed = 0.45
 		hum.Looped = true

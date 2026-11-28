@@ -36,7 +36,8 @@ function SalvageService.init(): ()
 			return
 		end
 
-		if not SecurityAudit.isWithinDistance(player, targetPart.Position, TitanConfig.MAX_CUT_REACH + 4, "CutBreakGroup") then
+		local surfaceReach = TitanConfig.MAX_CUT_REACH + 5 + targetPart.Size.Magnitude * 0.45
+		if not SecurityAudit.isWithinDistance(player, targetPart.Position, surfaceReach, "CutBreakGroup") then
 			return
 		end
 

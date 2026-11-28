@@ -216,7 +216,7 @@ function LightingController.init(): ()
 	Remotes.get("CoreAlarmState").OnClientEvent:Connect(function(payload: Remotes.CoreAlarmPayload)
 		if payload.active and not _isAlarmActive then
 			LightingController.setAlarmMode(true)
-			_playOneShotSound("rbxassetid://9114222045", 0.7, 0.72)
+			_playOneShotSound("rbxasset://sounds/bass.wav", 0.7, 0.55)
 		elseif not payload.active and _isAlarmActive then
 			LightingController.setAlarmMode(false)
 		end
@@ -224,7 +224,7 @@ function LightingController.init(): ()
 
 	Remotes.get("SabotageFeedback").OnClientEvent:Connect(function(payload: Remotes.SabotageFeedbackPayload)
 		if payload.isDockAlarm then
-			_playOneShotSound("rbxassetid://9114222045", 0.85, 1.45)
+			_playOneShotSound("rbxasset://sounds/electronicpingshort.wav", 0.8, 0.8)
 		end
 	end)
 end

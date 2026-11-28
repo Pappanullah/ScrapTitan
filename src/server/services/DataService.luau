@@ -42,6 +42,7 @@ local SCHEMA_VERSION = 2
 
 local DataService = {}
 local _sessions: { [Player]: SessionWrapper } = {}
+local _loadingPlayers: { [Player]: boolean } = {}
 local _useProfileStore = false
 local _profileStoreObj: any = nil
 local _fallbackStore: DataStore? = nil
@@ -245,10 +246,23 @@ function DataService.loadForPlayer(player: Player): ProfileData
 		return _sessions[player].data
 	end
 
+	-- Verhindert doppelte gleichzeitige DataStore-Requests beim Joinen
+	while _loadingPlayers[player] do
+		task.wait(0.05)
+		if _sessions[player] then
+			return _sessions[player].data
+		end
+		if player.Parent ~= Players then
+			return _createTemplate()
+		end
+	end
+
+	_loadingPlayers[player] = true
 	local wrapper: SessionWrapper? = nil
 	if _useProfileStore then
 		wrapper = _loadViaProfileStore(player)
 		if not wrapper then
+			_loadingPlayers[player] = nil
 			if player.Parent == Players then
 				player:Kick("Profil konnte nicht geladen werden. Bitte erneut beitreten.")
 			end
@@ -259,6 +273,7 @@ function DataService.loadForPlayer(player: Player): ProfileData
 	end
 
 	_sessions[player] = wrapper :: SessionWrapper
+	_loadingPlayers[player] = nil
 	return (wrapper :: SessionWrapper).data
 end
 

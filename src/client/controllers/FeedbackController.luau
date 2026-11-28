@@ -21,6 +21,15 @@ local _shakeDuration = 0.01
 local _lastKnownCash: number? = nil
 local _wasAlarmActive = false
 local _fxGui: ScreenGui? = nil
+local _volumeMultiplier = 1.0
+
+function FeedbackController.setVolumeMultiplier(mult: number): ()
+	_volumeMultiplier = math.clamp(mult, 0, 1.5)
+end
+
+function FeedbackController.getVolumeMultiplier(): number
+	return _volumeMultiplier
+end
 
 local function _ensureFxGui(): ScreenGui
 	if _fxGui and _fxGui.Parent then
@@ -45,7 +54,7 @@ function FeedbackController.playSfx(key: Sounds.SoundKey): ()
 
 	local sound = Instance.new("Sound")
 	sound.SoundId = spec.id
-	sound.Volume = spec.volume
+	sound.Volume = spec.volume * _volumeMultiplier
 	sound.PlaybackSpeed = math.max(0.25, spec.pitch + _rng:NextNumber(-spec.jitter, spec.jitter))
 	sound.Parent = SoundService
 	pcall(function()
