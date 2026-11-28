@@ -42,6 +42,7 @@ function MainHud.init(
 	screenGui.Name = "ScrapTitanMainHud"
 	screenGui.ResetOnSpawn = false
 	screenGui.IgnoreGuiInset = false
+	screenGui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
 	screenGui.ScreenInsets = Enum.ScreenInsets.DeviceSafeInsets
 	screenGui.Parent = playerGui
 
@@ -244,13 +245,13 @@ function MainHud.init(
 
 	-- 3. Left Menu Rail (Shop, Crate, Index, Quests, Social, Skills, Daily, Pass)
 	local railFrame = Instance.new("Frame")
-	railFrame.Size = UDim2.fromOffset(116, 362)
-	railFrame.Position = UDim2.fromOffset(14, 176)
+	railFrame.Size = UDim2.fromOffset(116, 306)
+	railFrame.Position = UDim2.fromOffset(14, 174)
 	railFrame.BackgroundTransparency = 1
 	railFrame.Parent = screenGui
 
 	local railLayout = Instance.new("UIListLayout")
-	railLayout.Padding = UDim.new(0, 8)
+	railLayout.Padding = UDim.new(0, 5)
 	railLayout.Parent = railFrame
 
 	local questNotifDot: Frame? = nil
@@ -269,7 +270,7 @@ function MainHud.init(
 	}
 	for _, r in ipairs(railItems) do
 		local btn = Instance.new("TextButton")
-		btn.Size = UDim2.new(1, 0, 0, 38)
+		btn.Size = UDim2.new(1, 0, 0, 33)
 		btn.BackgroundColor3 = UiTheme.COLORS.BG_PANEL
 		btn.Text = r.label
 		btn.TextColor3 = r.color
