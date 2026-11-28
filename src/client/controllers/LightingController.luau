@@ -13,6 +13,8 @@ local Remotes = require(Shared:WaitForChild("network"):WaitForChild("Remotes"))
 local LightingController = {}
 
 local _isAlarmActive = false
+local _isBlackoutFogActive = false
+local _currentWeather: "IndustrialSunset" | "NeonSmogNight" | "IonStorm" = "IndustrialSunset"
 local _lowGfx = false
 local _ashPart: BasePart? = nil
 local _ashEmitter: ParticleEmitter? = nil
@@ -207,6 +209,57 @@ local function _setFlickerLoop(enabled: boolean): ()
 	end)
 end
 
+type WeatherId = "IndustrialSunset" | "NeonSmogNight" | "IonStorm"
+
+type WeatherPreset = {
+	clockTime: number,
+	outdoorAmbient: Color3,
+	atmoColor: Color3,
+	atmoDensity: number,
+}
+
+local WEATHER_PRESETS: { [WeatherId]: WeatherPreset } = {
+	IndustrialSunset = {
+		clockTime = 17.6,
+		outdoorAmbient = Color3.fromRGB(165, 132, 118),
+		atmoColor = Color3.fromRGB(238, 195, 162),
+		atmoDensity = 0.24,
+	},
+	NeonSmogNight = {
+		clockTime = 22.8,
+		outdoorAmbient = Color3.fromRGB(72, 108, 138),
+		atmoColor = Color3.fromRGB(85, 155, 195),
+		atmoDensity = 0.36,
+	},
+	IonStorm = {
+		clockTime = 19.8,
+		outdoorAmbient = Color3.fromRGB(96, 92, 145),
+		atmoColor = Color3.fromRGB(130, 120, 210),
+		atmoDensity = 0.44,
+	},
+}
+
+local function _applyWeather(weatherId: WeatherId): ()
+	if _isAlarmActive or _isBlackoutFogActive then
+		return
+	end
+	local preset = WEATHER_PRESETS[weatherId]
+	if not preset then
+		return
+	end
+
+	local atmo = _ensureAtmosphere()
+	local tweenInfo = TweenInfo.new(3.0, Enum.EasingStyle.Sine, Enum.EasingDirection.Out)
+	TweenService:Create(Lighting, tweenInfo, {
+		ClockTime = preset.clockTime,
+		OutdoorAmbient = preset.outdoorAmbient,
+	}):Play()
+	TweenService:Create(atmo, tweenInfo, {
+		Color = preset.atmoColor,
+		Density = preset.atmoDensity,
+	}):Play()
+end
+
 function LightingController.setLowGfx(enabled: boolean): ()
 	_lowGfx = enabled
 	Lighting.GlobalShadows = not enabled
@@ -295,6 +348,7 @@ function LightingController.setAlarmMode(alarmActive: boolean): ()
 			Intensity = 0.12,
 			Spread = 0.65,
 		}):Play()
+		_applyWeather(_currentWeather)
 	end
 end
 
@@ -322,10 +376,18 @@ function LightingController.init(): ()
 		end
 	end)
 
+	Remotes.get("WeatherState").OnClientEvent:Connect(function(payload: Remotes.WeatherStatePayload)
+		_currentWeather = payload.weatherId
+		if not _isAlarmActive and not _isBlackoutFogActive then
+			_applyWeather(_currentWeather)
+		end
+	end)
+
 	Remotes.get("WorldEventState").OnClientEvent:Connect(function(payload: Remotes.WorldEventStatePayload)
 		local atmo = _ensureAtmosphere()
 		local tw = TweenInfo.new(1.5, Enum.EasingStyle.Sine, Enum.EasingDirection.Out)
 		if payload.active and payload.eventId == "BlackoutFog" then
+			_isBlackoutFogActive = true
 			TweenService:Create(Lighting, tw, {
 				ClockTime = 0,
 				Brightness = 0.12,
@@ -343,6 +405,7 @@ function LightingController.init(): ()
 				Color = Color3.fromRGB(235, 195, 85),
 			}):Play()
 		elseif not payload.active then
+			_isBlackoutFogActive = false
 			LightingController.setAlarmMode(_isAlarmActive)
 		end
 	end)

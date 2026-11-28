@@ -98,6 +98,11 @@ export type ActionFeedPayload = {
 	color: Color3,
 }
 
+export type WeatherStatePayload = {
+	weatherId: "IndustrialSunset" | "NeonSmogNight" | "IonStorm",
+	displayName: string,
+}
+
 export type TitanStatePayload = {
 	active: boolean,
 	classId: string,
@@ -279,6 +284,7 @@ local REMOTE_NAMES: { string } = {
 	"ClaimPassTier",
 	"ToggleHoverboard",
 	"HoverboardState",
+	"WeatherState",
 }
 
 local Remotes = {}

@@ -8,6 +8,7 @@ local Workspace = game:GetService("Workspace")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local GadgetConfig = require(Shared:WaitForChild("config"):WaitForChild("GadgetConfig"))
+local SeasonPassConfig = require(Shared:WaitForChild("config"):WaitForChild("SeasonPassConfig"))
 local TitanConfig = require(Shared:WaitForChild("config"):WaitForChild("TitanConfig"))
 local Remotes = require(Shared:WaitForChild("network"):WaitForChild("Remotes"))
 
@@ -22,6 +23,8 @@ local DailyRewardModal = require(script.Parent:WaitForChild("DailyRewardModal"))
 local SettingsModal = require(script.Parent:WaitForChild("SettingsModal"))
 local ActionFeedHud = require(script.Parent:WaitForChild("ActionFeedHud"))
 local SeasonPassModal = require(script.Parent:WaitForChild("SeasonPassModal"))
+local MinimapHud = require(script.Parent:WaitForChild("MinimapHud"))
+local ComboBannerHud = require(script.Parent:WaitForChild("ComboBannerHud"))
 
 local MainHud = {}
 local _localPlayer = Players.LocalPlayer
@@ -69,6 +72,8 @@ function MainHud.init(
 	local settingsModal = SettingsModal.create(screenGui)
 	local seasonPassModal = SeasonPassModal.create(screenGui)
 	ActionFeedHud.init(screenGui)
+	MinimapHud.init(screenGui)
+	ComboBannerHud.init(screenGui)
 	local _dailyAutoOpened = false
 
 	local function _openExclusive(target: string): ()
@@ -445,6 +450,46 @@ function MainHud.init(
 		gadgetButtons[gId] = btn
 	end
 
+	-- 5b. Bottom Keybind & Season-XP Strip
+	local keybindStrip = Instance.new("Frame")
+	keybindStrip.Name = "KeybindSeasonXpStrip"
+	keybindStrip.Size = UDim2.fromOffset(520, 22)
+	keybindStrip.Position = UDim2.new(0.5, -260, 1, -26)
+	keybindStrip.BackgroundColor3 = UiTheme.COLORS.BG_DARK
+	keybindStrip.BackgroundTransparency = 0.16
+	keybindStrip.ZIndex = 12
+	keybindStrip.Parent = screenGui
+	UiTheme.stylePanel(keybindStrip, UiTheme.COLORS.CYAN, 6)
+
+	local keybindLbl = Instance.new("TextLabel")
+	keybindLbl.Size = UDim2.new(1, -12, 1, -4)
+	keybindLbl.Position = UDim2.fromOffset(6, 0)
+	keybindLbl.BackgroundTransparency = 1
+	keybindLbl.Font = Enum.Font.GothamMedium
+	keybindLbl.TextSize = 11
+	keybindLbl.TextColor3 = UiTheme.COLORS.TEXT_DIM
+	keybindLbl.Text = "[R] Overdrive • [V] Hoverboard • [Q] Dash • [C] Slide • [G] Emote • [P] Clean-Clip"
+	keybindLbl.TextTruncate = Enum.TextTruncate.AtEnd
+	keybindLbl.ZIndex = 13
+	keybindLbl.Parent = keybindStrip
+
+	local xpTrack = Instance.new("Frame")
+	xpTrack.Size = UDim2.new(1, -12, 0, 3)
+	xpTrack.Position = UDim2.new(0, 6, 1, -4)
+	xpTrack.BackgroundColor3 = UiTheme.COLORS.BG_CARD
+	xpTrack.BorderSizePixel = 0
+	xpTrack.ZIndex = 13
+	xpTrack.Parent = keybindStrip
+	Instance.new("UICorner", xpTrack).CornerRadius = UDim.new(1, 0)
+
+	local xpFill = Instance.new("Frame")
+	xpFill.Size = UDim2.fromScale(0, 1)
+	xpFill.BackgroundColor3 = UiTheme.COLORS.CYAN
+	xpFill.BorderSizePixel = 0
+	xpFill.ZIndex = 14
+	xpFill.Parent = xpTrack
+	Instance.new("UICorner", xpFill).CornerRadius = UDim.new(1, 0)
+
 	-- 6. Bottom Right: Action Cluster (CUT, MAGNET, BOOST)
 	local cutBtn = Instance.new("TextButton")
 	cutBtn.Size = UDim2.fromOffset(118, 56)
@@ -618,6 +663,10 @@ function MainHud.init(
 			end
 			passNotifDot.Visible = hasPassClaim
 		end
+
+		local _, curXp, needXp = SeasonPassConfig.getTierFromXp(payload.seasonXp or 0)
+		local xpRatio = math.clamp(curXp / math.max(1, needXp), 0, 1)
+		TweenService:Create(xpFill, TweenInfo.new(0.25), { Size = UDim2.fromScale(xpRatio, 1) }):Play()
 
 		shop.updateState(payload)
 		crate.updateState(payload)

@@ -8,6 +8,7 @@ local Shared = ReplicatedStorage:WaitForChild("Shared")
 local TitanConfig = require(Shared:WaitForChild("config"):WaitForChild("TitanConfig"))
 local Remotes = require(Shared:WaitForChild("network"):WaitForChild("Remotes"))
 
+local BountyService = require(script.Parent:WaitForChild("BountyService"))
 local CarryService = require(script.Parent:WaitForChild("CarryService"))
 local PlayerDataService = require(script.Parent:WaitForChild("PlayerDataService"))
 local QuestService = require(script.Parent:WaitForChild("QuestService"))
@@ -123,6 +124,8 @@ function SabotageService.init(): ()
 		if not okLock or not stolen then
 			return
 		end
+
+		BountyService.claimBounty(attacker, victim)
 
 		local snatchCd = TitanConfig.MAGNET_SNATCH_COOLDOWN
 		if PlayerDataService.hasSkill(attacker, "Phan_Cooldown") then
