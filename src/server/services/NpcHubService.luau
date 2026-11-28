@@ -5,6 +5,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Workspace = game:GetService("Workspace")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
+local AssetRegistry = require(Shared:WaitForChild("config"):WaitForChild("AssetRegistry"))
 local TitanConfig = require(Shared:WaitForChild("config"):WaitForChild("TitanConfig"))
 
 type NpcUnit = {
@@ -65,6 +66,13 @@ local function _createNpc(
 	weld.Part0 = head
 	weld.Part1 = visor
 	weld.Parent = visor
+
+	local npcVis = AssetRegistry.cloneVisual(AssetRegistry.NAMES.MarketNpcBot, torso.CFrame, model)
+	if npcVis then
+		torso.Transparency = 1
+		head.Transparency = 1
+		visor.Transparency = 1
+	end
 
 	local bb = Instance.new("BillboardGui")
 	bb.Size = UDim2.fromOffset(210, 48)

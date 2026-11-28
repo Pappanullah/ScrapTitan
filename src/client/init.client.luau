@@ -21,6 +21,8 @@ local TutorialController = require(ControllersFolder:WaitForChild("TutorialContr
 local EmoteController = require(ControllersFolder:WaitForChild("EmoteController"))
 local ParkourController = require(ControllersFolder:WaitForChild("ParkourController"))
 local CombatVfxController = require(ControllersFolder:WaitForChild("CombatVfxController"))
+local AudioEngineController = require(ControllersFolder:WaitForChild("AudioEngineController"))
+local HoverboardController = require(ControllersFolder:WaitForChild("HoverboardController"))
 local MainHud = require(UIFolder:WaitForChild("MainHud"))
 
 LightingController.init()
@@ -35,6 +37,8 @@ TutorialController.init()
 EmoteController.init()
 ParkourController.init()
 CombatVfxController.init()
+AudioEngineController.init()
+HoverboardController.init()
 MainHud.init(
 	function(active: boolean)
 		CutterController.setMobileCutting(active)
@@ -50,4 +54,4 @@ MainHud.init(
 	end
 )
 
-print(string.format("[ScrapTitan/Client] %s v%s — Mega-Overhaul 11-14 Combat, Parkour, Grafik & UI bereit.", GameInfo.NAME, GameInfo.VERSION))
+print(string.format("[ScrapTitan/Client] %s v%s — Mega-Overhaul 16-17 Audio, Haptics & Hoverboard bereit.", GameInfo.NAME, GameInfo.VERSION))

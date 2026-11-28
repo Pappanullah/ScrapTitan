@@ -98,6 +98,10 @@ local function _refreshSocketVisual(dock: DockSlot, socketIndex: number, player:
 		if coreItem.mutationId then
 			MutationConfig.applyVisuals(corePart, MutationConfig.get(coreItem.mutationId))
 		end
+		local coreAsset = if coreItem.passiveCashPerSec >= 15
+			then AssetRegistry.NAMES.CoreAbyssal
+			else AssetRegistry.NAMES.CoreStandard
+		AssetRegistry.attachVisualToPart(coreAsset, corePart, { color = coreItem.mutationColor })
 		socket.coreMesh = corePart
 
 		socket.prompt.ActionText = "Kern aufnehmen"
@@ -470,6 +474,13 @@ local function _buildArena(): ()
 		statusBoard.Material = Enum.Material.SmoothPlastic
 		statusBoard.Color = Color3.fromRGB(20, 24, 32)
 		statusBoard.Parent = dockModel
+
+		local consoleVis = AssetRegistry.cloneVisual(AssetRegistry.NAMES.DockControlConsole, statusBoard.CFrame, dockModel)
+		if consoleVis then
+			statusBoard.Transparency = 1
+			statusBoard.CanCollide = false
+			statusBoard.CFrame = statusBoard.CFrame * CFrame.new(0, 0, -0.08)
+		end
 
 		local boardGui = Instance.new("SurfaceGui")
 		boardGui.Face = Enum.NormalId.Back

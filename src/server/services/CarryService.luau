@@ -73,10 +73,23 @@ function CarryService.recalculateWalkSpeed(player: Player): ()
 	if PlayerDataService.ownsPass(player, "DoubleCarrySpeed") then
 		baseSpeed *= Monetization.PASS_SPEED_MULTIPLIER
 	end
+
+	local isCarryingCore = PlayerDataService.isCarryingCore(player)
+	if isCarryingCore and player:GetAttribute("HoverboardActive") == true then
+		player:SetAttribute("HoverboardActive", false)
+		local board = character:FindFirstChild("CyberHoverboard")
+		if board then
+			board:Destroy()
+		end
+		Remotes.get("HoverboardState"):FireClient(player, false)
+	elseif player:GetAttribute("HoverboardActive") == true then
+		baseSpeed += 10
+	end
+
 	local currentWeight = PlayerDataService.getCarriedWeight(player)
 	local maxWeight = math.max(1, PlayerDataService.getMaxWeight(player))
 	local ratio = math.clamp(currentWeight / maxWeight, 0, 1)
-	local coreMult = if PlayerDataService.isCarryingCore(player)
+	local coreMult = if isCarryingCore
 		then (if PlayerDataService.hasSkill(player, "Phan_CoreSpeed") then 0.90 else TitanConfig.CORE_CARRY_SLOW_MULTIPLIER)
 		else 1
 

@@ -7,6 +7,7 @@ local RunService = game:GetService("RunService")
 local Workspace = game:GetService("Workspace")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
+local AssetRegistry = require(Shared:WaitForChild("config"):WaitForChild("AssetRegistry"))
 local MutationConfig = require(Shared:WaitForChild("config"):WaitForChild("MutationConfig"))
 local TitanConfig = require(Shared:WaitForChild("config"):WaitForChild("TitanConfig"))
 
@@ -103,6 +104,15 @@ local function _spawnCrawler(index: number): CrawlerUnit
 			leg.Material = Enum.Material.Metal
 			leg.Color = Color3.fromRGB(196, 90, 50)
 			leg.Parent = model
+		end
+	end
+
+	local crawlerVis = AssetRegistry.attachVisualToPart(AssetRegistry.NAMES.ScrapCrawler, body)
+	if crawlerVis then
+		for _, desc in ipairs(model:GetChildren()) do
+			if desc:IsA("BasePart") and desc ~= body then
+				desc.Transparency = 1
+			end
 		end
 	end
 

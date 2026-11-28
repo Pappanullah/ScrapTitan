@@ -666,6 +666,12 @@ function TitanSpawnerService.damagePart(player: Player, part: BasePart, damage: 
 				math.min(part.Size.Z, 3.2)
 			)
 			MutationConfig.applyVisuals(part, mut)
+			local assetName = if string.find(bgId, "Coil") or string.find(bgId, "Vent")
+				then AssetRegistry.NAMES.ScrapCoil
+				elseif string.find(bgId, "Fuel") or string.find(bgId, "Shoulder")
+				then AssetRegistry.NAMES.ScrapFuelPod
+				else AssetRegistry.NAMES.ScrapPlate
+			AssetRegistry.attachVisualToPart(assetName, part, { color = mut.color })
 			CarryService.registerDrop(part, dropItem)
 
 			if PlayerDataService.hasSkill(player, "Scav_DoubleDrop") and math.random() < 0.10 then
@@ -744,6 +750,29 @@ function TitanSpawnerService.damagePart(player: Player, part: BasePart, damage: 
 			MutationConfig.applyVisuals(part, mut)
 			CarryService.registerDrop(part, coreDrop)
 			part.AssemblyLinearVelocity = Vector3.new(0, 18, 12)
+
+			-- Loot Fountain: 5 Bonus-Schrott-Drops rund um den geernteten Kern
+			for i = 1, 5 do
+				local ang = ((i - 1) / 5) * math.pi * 2 + math.random() * 0.4
+				local bonusMut = MutationConfig.roll(_getPlayerLuck(player), nil)
+				local bonusItem: CarryService.CarriedItem = {
+					id = "CoreSplinter_" .. _currentClass.id,
+					name = bonusMut.prefix .. "Kern-Splitter",
+					value = math.round(35 * _currentClass.cashMultiplier * bonusMut.multiplier),
+					weight = 4,
+					isCore = false,
+					passiveCashPerSec = 0,
+					mutationId = bonusMut.id,
+					mutationColor = if bonusMut.id ~= "Normal" then bonusMut.color else nil,
+				}
+				local offset = Vector3.new(math.cos(ang) * 4.5, 2.5 + math.random() * 2, math.sin(ang) * 4.5)
+				CarryService.spawnDropAtPosition(bonusItem, part.Position + offset)
+			end
+
+			Remotes.get("ActionFeed"):FireAllClients({
+				text = string.format("%s hat %s Kern erbeutet!", player.DisplayName, _currentClass.displayName),
+				color = mut.color,
+			})
 
 			PlayerDataService.addSkillPoints(player, 1)
 			PlayerDataService.sync(player)

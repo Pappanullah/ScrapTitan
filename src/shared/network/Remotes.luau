@@ -277,6 +277,8 @@ local REMOTE_NAMES: { string } = {
 	"CraftRelic",
 	"EquipRelic",
 	"ClaimPassTier",
+	"ToggleHoverboard",
+	"HoverboardState",
 }
 
 local Remotes = {}

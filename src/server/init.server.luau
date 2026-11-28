@@ -43,6 +43,7 @@ local TitanBossAttackService = require(ServicesFolder:WaitForChild("TitanBossAtt
 local RelicService = require(ServicesFolder:WaitForChild("RelicService"))
 local SeasonPassService = require(ServicesFolder:WaitForChild("SeasonPassService"))
 local LeaderboardService = require(ServicesFolder:WaitForChild("LeaderboardService"))
+local HoverboardService = require(ServicesFolder:WaitForChild("HoverboardService"))
 
 Remotes.initServer()
 SecurityAudit.init()
@@ -101,5 +102,6 @@ TitanBossAttackService.init()
 RelicService.init()
 SeasonPassService.init()
 LeaderboardService.init()
+HoverboardService.init()
 
-print(string.format("[ScrapTitan/Server] %s v%s — Overhaul 15 Scrap-Pass, Relikte & Top-3 Statuen bereit.", GameInfo.NAME, GameInfo.VERSION))
+print(string.format("[ScrapTitan/Server] %s v%s — Mega-Overhaul 16-17 Full 25/25 Assets, Audio & Hoverboard bereit.", GameInfo.NAME, GameInfo.VERSION))

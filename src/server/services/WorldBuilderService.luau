@@ -241,7 +241,10 @@ local function _buildZipline(arena: Folder, angleRad: number, idx: number): ()
 		material = Enum.Material.Metal,
 		parent = arena,
 	})
-	_makePart({
+	if AssetRegistry.cloneVisual(AssetRegistry.NAMES.ZiplinePylon, startPylon.CFrame, arena) then
+		startPylon.Transparency = 1
+	end
+	local endPylon = _makePart({
 		name = "ZiplineEnd_" .. tostring(idx),
 		size = Vector3.new(3.5, 5, 3.5),
 		cf = CFrame.new(endPos - Vector3.new(0, 1, 0)),
@@ -249,6 +252,9 @@ local function _buildZipline(arena: Folder, angleRad: number, idx: number): ()
 		material = Enum.Material.Metal,
 		parent = arena,
 	})
+	if AssetRegistry.cloneVisual(AssetRegistry.NAMES.ZiplinePylon, endPylon.CFrame, arena) then
+		endPylon.Transparency = 1
+	end
 	_makePart({
 		name = "ZiplineCable_" .. tostring(idx),
 		size = Vector3.new(0.35, 0.35, delta.Magnitude),
@@ -723,7 +729,7 @@ local function _buildWorld(): ()
 			material = Enum.Material.Metal,
 			parent = arena,
 		})
-		_makePart({
+		local fanBlade = _makePart({
 			name = "SpinningFanBlade",
 			size = Vector3.new(6.8, 1.1, 0.4),
 			cf = fanCF * CFrame.new(0, 0, -0.9),
@@ -732,13 +738,14 @@ local function _buildWorld(): ()
 			parent = arena,
 			canCollide = false,
 		})
+		AssetRegistry.attachVisualToPart(AssetRegistry.NAMES.IndustrialFan, fanBlade)
 	end
 
 	-- Leuchtende Industrie-Rohrleitungen rund um den Rim
 	for i = 1, 12 do
 		local ang = ((i - 1) / 12) * math.pi * 2
 		local pPos = Vector3.new(math.cos(ang) * 120, TitanConfig.DOCK_HEIGHT + 0.8, math.sin(ang) * 120)
-		_makePart({
+		local conduitPipe = _makePart({
 			name = "ConduitPipe_" .. tostring(i),
 			size = Vector3.new(1.2, 1.2, 22),
 			cf = CFrame.lookAt(pPos, Vector3.new(0, pPos.Y, 0)) * CFrame.Angles(0, math.pi * 0.5, 0),
@@ -747,6 +754,9 @@ local function _buildWorld(): ()
 			parent = arena,
 			canCollide = false,
 		})
+		if AssetRegistry.cloneVisual(AssetRegistry.NAMES.AcidPipeSegment, conduitPipe.CFrame, arena) then
+			conduitPipe.Transparency = 1
+		end
 	end
 
 	-- Warnstreifen-Neon-Akzente rund um den Grubenrand (Pit Rim)

@@ -43,6 +43,7 @@ export type CloneVisualOptions = {
 	anchored: boolean?,
 	canCollide: boolean?,
 	color: Color3?,
+	scale: number?,
 }
 
 function AssetRegistry.getFolder(): Folder?
@@ -97,6 +98,14 @@ function AssetRegistry.cloneVisual(name: string, cf: CFrame, parent: Instance, o
 	local clone = template:Clone()
 	_configureParts(clone, anchored, canCollide, color)
 
+	if opts and opts.scale and opts.scale > 0 then
+		if clone:IsA("Model") then
+			clone:ScaleTo(opts.scale)
+		elseif clone:IsA("BasePart") then
+			clone.Size *= opts.scale
+		end
+	end
+
 	if clone:IsA("BasePart") then
 		clone.CFrame = cf
 	elseif clone:IsA("Model") then
@@ -104,6 +113,56 @@ function AssetRegistry.cloneVisual(name: string, cf: CFrame, parent: Instance, o
 	end
 
 	clone.Parent = parent
+	return clone
+end
+
+function AssetRegistry.attachVisualToPart(name: string, hostPart: BasePart, opts: CloneVisualOptions?): Instance?
+	local folder = AssetRegistry.getFolder()
+	if not folder then
+		return nil
+	end
+	local template = folder:FindFirstChild(name)
+	if not template then
+		return nil
+	end
+
+	local clone = template:Clone()
+	local color = if opts then opts.color else nil
+	_configureParts(clone, false, false, color)
+
+	if opts and opts.scale and opts.scale > 0 then
+		if clone:IsA("Model") then
+			clone:ScaleTo(opts.scale)
+		elseif clone:IsA("BasePart") then
+			clone.Size *= opts.scale
+		end
+	end
+
+	if clone:IsA("BasePart") then
+		clone.Massless = true
+		clone.CFrame = hostPart.CFrame
+		local w = Instance.new("WeldConstraint")
+		w.Part0 = hostPart
+		w.Part1 = clone
+		w.Parent = clone
+	elseif clone:IsA("Model") then
+		clone:PivotTo(hostPart.CFrame)
+		for _, desc in ipairs(clone:GetDescendants()) do
+			if desc:IsA("BasePart") then
+				desc.Massless = true
+				local w = Instance.new("WeldConstraint")
+				w.Part0 = hostPart
+				w.Part1 = desc
+				w.Parent = desc
+			end
+		end
+	else
+		clone:Destroy()
+		return nil
+	end
+
+	hostPart.Transparency = 1
+	clone.Parent = hostPart
 	return clone
 end
 
