@@ -18,6 +18,7 @@ local IndexModal = require(script.Parent:WaitForChild("IndexModal"))
 local QuestAndCodesModal = require(script.Parent:WaitForChild("QuestAndCodesModal"))
 local TradeModal = require(script.Parent:WaitForChild("TradeModal"))
 local SkillTreeModal = require(script.Parent:WaitForChild("SkillTreeModal"))
+local DailyRewardModal = require(script.Parent:WaitForChild("DailyRewardModal"))
 
 local MainHud = {}
 local _localPlayer = Players.LocalPlayer
@@ -60,6 +61,8 @@ function MainHud.init(
 	local questsModal = QuestAndCodesModal.create(screenGui)
 	local tradeModal = TradeModal.create(screenGui)
 	local skillTreeModal = SkillTreeModal.create(screenGui)
+	local dailyModal = DailyRewardModal.create(screenGui)
+	local _dailyAutoOpened = false
 
 	local function _openExclusive(target: string): ()
 		shop.shell.setVisible(false)
@@ -68,6 +71,7 @@ function MainHud.init(
 		questsModal.shell.setVisible(false)
 		tradeModal.shell.setVisible(false)
 		skillTreeModal.setVisible(false)
+		dailyModal.shell.setVisible(false)
 		if target == "Shop" then
 			shop.open()
 		elseif target == "Crate" then
@@ -80,6 +84,8 @@ function MainHud.init(
 			tradeModal.open()
 		elseif target == "Skills" then
 			skillTreeModal.setVisible(true)
+		elseif target == "Daily" then
+			dailyModal.open()
 		end
 	end
 
@@ -224,9 +230,9 @@ function MainHud.init(
 		Remotes.get("DropScrap"):FireServer()
 	end)
 
-	-- 3. Left Menu Rail (Shop, Crate, Index, Quests, Social, Skills)
+	-- 3. Left Menu Rail (Shop, Crate, Index, Quests, Social, Skills, Daily)
 	local railFrame = Instance.new("Frame")
-	railFrame.Size = UDim2.fromOffset(116, 270)
+	railFrame.Size = UDim2.fromOffset(116, 316)
 	railFrame.Position = UDim2.fromOffset(14, 176)
 	railFrame.BackgroundTransparency = 1
 	railFrame.Parent = screenGui
@@ -237,6 +243,7 @@ function MainHud.init(
 
 	local questNotifDot: Frame? = nil
 	local spNotifDot: Frame? = nil
+	local dailyNotifDot: Frame? = nil
 	local railItems = {
 		{ id = "Shop", label = "SHOP", color = UiTheme.COLORS.OCHRE },
 		{ id = "Crate", label = "CRATE", color = UiTheme.COLORS.PURPLE },
@@ -244,6 +251,7 @@ function MainHud.init(
 		{ id = "Quests", label = "QUESTS", color = UiTheme.COLORS.GREEN },
 		{ id = "Social", label = "SOCIAL", color = Color3.fromRGB(115, 200, 255) },
 		{ id = "Skills", label = "SKILLS", color = Color3.fromRGB(255, 215, 70) },
+		{ id = "Daily", label = "DAILY", color = Color3.fromRGB(110, 245, 165) },
 	}
 	for _, r in ipairs(railItems) do
 		local btn = Instance.new("TextButton")
@@ -277,6 +285,15 @@ function MainHud.init(
 			dot.Parent = btn
 			Instance.new("UICorner", dot).CornerRadius = UDim.new(1, 0)
 			spNotifDot = dot
+		elseif r.id == "Daily" then
+			local dot = Instance.new("Frame")
+			dot.Size = UDim2.fromOffset(10, 10)
+			dot.Position = UDim2.new(1, -14, 0, 4)
+			dot.BackgroundColor3 = UiTheme.COLORS.GREEN
+			dot.Visible = false
+			dot.Parent = btn
+			Instance.new("UICorner", dot).CornerRadius = UDim.new(1, 0)
+			dailyNotifDot = dot
 		end
 	end
 
@@ -546,6 +563,9 @@ function MainHud.init(
 		if spNotifDot then
 			spNotifDot.Visible = (payload.skillPoints or 0) > 0
 		end
+		if dailyNotifDot then
+			dailyNotifDot.Visible = payload.dailyCanClaim == true
+		end
 
 		shop.updateState(payload)
 		crate.updateState(payload)
@@ -553,6 +573,12 @@ function MainHud.init(
 		questsModal.updateState(payload)
 		tradeModal.updatePlayerState(payload)
 		skillTreeModal.updateState(payload)
+		dailyModal.updateState(payload)
+
+		if payload.dailyCanClaim == true and not _dailyAutoOpened then
+			_dailyAutoOpened = true
+			_openExclusive("Daily")
+		end
 	end)
 
 	Remotes.get("TradeUpdate").OnClientEvent:Connect(function(payload: Remotes.TradeUpdatePayload)

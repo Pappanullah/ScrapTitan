@@ -17,6 +17,8 @@ local SprintController = require(ControllersFolder:WaitForChild("SprintControlle
 local SabotageController = require(ControllersFolder:WaitForChild("SabotageController"))
 local GadgetController = require(ControllersFolder:WaitForChild("GadgetController"))
 local CutterController = require(ControllersFolder:WaitForChild("CutterController"))
+local TutorialController = require(ControllersFolder:WaitForChild("TutorialController"))
+local EmoteController = require(ControllersFolder:WaitForChild("EmoteController"))
 local MainHud = require(UIFolder:WaitForChild("MainHud"))
 
 LightingController.init()
@@ -27,6 +29,8 @@ SprintController.init()
 SabotageController.init()
 GadgetController.init()
 CutterController.init()
+TutorialController.init()
+EmoteController.init()
 MainHud.init(
 	function(active: boolean)
 		CutterController.setMobileCutting(active)
@@ -42,4 +46,4 @@ MainHud.init(
 	end
 )
 
-print(string.format("[ScrapTitan/Client] %s v%s — Overhaul 4 AAA-UI bereit.", GameInfo.NAME, GameInfo.VERSION))
+print(string.format("[ScrapTitan/Client] %s v%s — Overhaul 9 Onboarding, Daily Streak & Viral-Tools bereit.", GameInfo.NAME, GameInfo.VERSION))

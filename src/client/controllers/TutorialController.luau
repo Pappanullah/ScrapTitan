@@ -1,0 +1,282 @@
+--!strict
+
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local RunService = game:GetService("RunService")
+local Workspace = game:GetService("Workspace")
+
+local Shared = ReplicatedStorage:WaitForChild("Shared")
+local TitanConfig = require(Shared:WaitForChild("config"):WaitForChild("TitanConfig"))
+local Remotes = require(Shared:WaitForChild("network"):WaitForChild("Remotes"))
+
+local FeedbackController = require(script.Parent:WaitForChild("FeedbackController"))
+local UiTheme = require(script.Parent.Parent:WaitForChild("ui"):WaitForChild("UiTheme"))
+
+local TutorialController = {}
+
+local _localPlayer = Players.LocalPlayer
+local _latestState: Remotes.PlayerStatePayload? = nil
+local _bannerFrame: Frame? = nil
+local _stepLabel: TextLabel? = nil
+local _beam: Beam? = nil
+local _att0: Attachment? = nil
+local _att1: Attachment? = nil
+local _targetPart: Part? = nil
+local _time = 0
+
+local function _ensureBeamTarget(): (Part, Attachment)
+	if _targetPart and _targetPart.Parent and _att1 and _att1.Parent then
+		return _targetPart, _att1
+	end
+	local p = Instance.new("Part")
+	p.Name = "TutorialBeamTarget"
+	p.Size = Vector3.new(1, 1, 1)
+	p.Anchored = true
+	p.CanCollide = false
+	p.CanQuery = false
+	p.Transparency = 1
+	p.Parent = Workspace
+
+	local a1 = Instance.new("Attachment")
+	a1.Parent = p
+	_targetPart = p
+	_att1 = a1
+	return p, a1
+end
+
+local function _setBeamEnabled(enabled: boolean, targetPos: Vector3?, color: Color3?): ()
+	local char = _localPlayer.Character
+	local hrp = if char then char:FindFirstChild("HumanoidRootPart") else nil
+	if not enabled or not targetPos or not hrp or not hrp:IsA("BasePart") then
+		if _beam then
+			_beam.Enabled = false
+		end
+		return
+	end
+
+	local targetPart, a1 = _ensureBeamTarget()
+	targetPart.Position = targetPos
+
+	if not _att0 or _att0.Parent ~= hrp then
+		if _att0 then
+			_att0:Destroy()
+		end
+		local a0 = Instance.new("Attachment")
+		a0.Name = "TutorialBeamOrigin"
+		a0.Position = Vector3.new(0, -1.8, 0)
+		a0.Parent = hrp
+		_att0 = a0
+	end
+
+	if not _beam or not _beam.Parent then
+		local b = Instance.new("Beam")
+		b.Name = "TutorialGuideBeam"
+		b.FaceCamera = true
+		b.LightEmission = 1
+		b.Texture = "rbxasset://textures/particles/sparkles_main.dds"
+		b.TextureLength = 4
+		b.TextureSpeed = 2.5
+		b.Width0 = 1.1
+		b.Width1 = 1.4
+		b.Parent = Workspace
+		_beam = b
+	end
+
+	local b = _beam :: Beam
+	b.Attachment0 = _att0
+	b.Attachment1 = a1
+	b.Enabled = true
+	if color then
+		b.Color = ColorSequence.new(color)
+	end
+	local pulse = 1.0 + math.sin(_time * 5) * 0.25
+	b.Width0 = 1.0 * pulse
+	b.Width1 = 1.3 * pulse
+end
+
+local function _findNearestDropPos(fromPos: Vector3): Vector3?
+	local dropsFolder = Workspace:FindFirstChild("WorldDrops")
+	if not dropsFolder then
+		return nil
+	end
+	local bestPos: Vector3? = nil
+	local bestDist = math.huge
+	for _, child in ipairs(dropsFolder:GetChildren()) do
+		if child:IsA("BasePart") then
+			local d = (child.Position - fromPos).Magnitude
+			if d < bestDist then
+				bestDist = d
+				bestPos = child.Position
+			end
+		end
+	end
+	return bestPos
+end
+
+local function _findActiveTitanPos(): Vector3
+	local arena = Workspace:FindFirstChild("ScrapTitanArena")
+	if arena then
+		for _, child in ipairs(arena:GetChildren()) do
+			if child:IsA("Model") and string.find(child.Name, "Titan", 1, true) then
+				local pivot = child:GetPivot()
+				return pivot.Position
+			end
+		end
+	end
+	return TitanConfig.PIT_CENTER + Vector3.new(0, 6, 0)
+end
+
+local function _findSellZonePos(dockIndex: number): Vector3?
+	local arena = Workspace:FindFirstChild("ScrapTitanArena")
+	if not arena or dockIndex <= 0 then
+		return nil
+	end
+	local dockModel = arena:FindFirstChild("Dock_" .. tostring(dockIndex))
+	if not dockModel then
+		return nil
+	end
+	local sellZone = dockModel:FindFirstChild("SellZone")
+	if sellZone and sellZone:IsA("BasePart") then
+		return sellZone.Position + Vector3.new(0, 1.5, 0)
+	end
+	return nil
+end
+
+local function _spawnConfettiBurst(): ()
+	local char = _localPlayer.Character
+	local hrp = if char then char:FindFirstChild("HumanoidRootPart") else nil
+	if not hrp or not hrp:IsA("BasePart") then
+		return
+	end
+
+	local emitter = Instance.new("ParticleEmitter")
+	emitter.Name = "TutorialConfetti"
+	emitter.Color = ColorSequence.new({
+		ColorSequenceKeypoint.new(0, Color3.fromRGB(255, 90, 90)),
+		ColorSequenceKeypoint.new(0.33, Color3.fromRGB(255, 220, 60)),
+		ColorSequenceKeypoint.new(0.66, Color3.fromRGB(80, 245, 140)),
+		ColorSequenceKeypoint.new(1, Color3.fromRGB(0, 225, 255)),
+	})
+	emitter.Size = NumberSequence.new(0.45, 0.15)
+	emitter.Lifetime = NumberRange.new(1.2, 2.2)
+	emitter.Speed = NumberRange.new(14, 26)
+	emitter.SpreadAngle = Vector2.new(180, 180)
+	emitter.Acceleration = Vector3.new(0, -24, 0)
+	emitter.Rate = 0
+	emitter.Parent = hrp
+	emitter:Emit(75)
+
+	task.delay(3, function()
+		if emitter.Parent then
+			emitter:Destroy()
+		end
+	end)
+end
+
+function TutorialController.init(): ()
+	local playerGui = _localPlayer:WaitForChild("PlayerGui")
+	local existing = playerGui:FindFirstChild("ScrapTitanTutorialGui")
+	if existing then
+		existing:Destroy()
+	end
+
+	local gui = Instance.new("ScreenGui")
+	gui.Name = "ScrapTitanTutorialGui"
+	gui.ResetOnSpawn = false
+	gui.IgnoreGuiInset = false
+	gui.Parent = playerGui
+
+	local banner = Instance.new("Frame")
+	banner.Size = UDim2.fromOffset(500, 48)
+	banner.Position = UDim2.new(0.5, -250, 0, 66)
+	banner.BackgroundColor3 = UiTheme.COLORS.BG_DARK
+	banner.BackgroundTransparency = 0.1
+	banner.Visible = false
+	banner.Parent = gui
+	UiTheme.stylePanel(banner, UiTheme.COLORS.CYAN, 10)
+	_bannerFrame = banner
+
+	local label = Instance.new("TextLabel")
+	label.Size = UDim2.new(1, -118, 1, -8)
+	label.Position = UDim2.fromOffset(10, 4)
+	label.BackgroundTransparency = 1
+	label.Font = Enum.Font.GothamBold
+	label.TextSize = 13
+	label.TextWrapped = true
+	label.TextXAlignment = Enum.TextXAlignment.Left
+	label.TextColor3 = UiTheme.COLORS.TEXT_MAIN
+	label.Text = ""
+	label.Parent = banner
+	_stepLabel = label
+
+	local skipBtn = Instance.new("TextButton")
+	skipBtn.Size = UDim2.fromOffset(96, 30)
+	skipBtn.Position = UDim2.new(1, -104, 0.5, -15)
+	skipBtn.BackgroundColor3 = UiTheme.COLORS.BG_CARD
+	skipBtn.Font = Enum.Font.GothamBold
+	skipBtn.TextSize = 11
+	skipBtn.TextColor3 = UiTheme.COLORS.TEXT_DIM
+	skipBtn.Text = "Überspringen"
+	skipBtn.Parent = banner
+	UiTheme.stylePanel(skipBtn, UiTheme.COLORS.TEXT_DIM, 6)
+	UiTheme.addButtonJuice(skipBtn)
+
+	skipBtn.Activated:Connect(function()
+		Remotes.get("SkipTutorial"):FireServer()
+		banner.Visible = false
+		_setBeamEnabled(false, nil, nil)
+	end)
+
+	Remotes.get("StateSync").OnClientEvent:Connect(function(payload: Remotes.PlayerStatePayload)
+		_latestState = payload
+	end)
+
+	Remotes.get("TutorialComplete").OnClientEvent:Connect(function()
+		_spawnConfettiBurst()
+		FeedbackController.playSfx("CASH_SELL")
+		if _bannerFrame then
+			_bannerFrame.Visible = false
+		end
+		_setBeamEnabled(false, nil, nil)
+	end)
+
+	RunService.RenderStepped:Connect(function(dt: number)
+		_time += dt
+		local state = _latestState
+		if not state or not _bannerFrame or not _stepLabel then
+			return
+		end
+
+		local step = state.onboardingStep or 0
+		if step >= 4 then
+			_bannerFrame.Visible = false
+			_setBeamEnabled(false, nil, nil)
+			return
+		end
+
+		_bannerFrame.Visible = true
+		local char = _localPlayer.Character
+		local hrp = if char then char:FindFirstChild("HumanoidRootPart") else nil
+		local playerPos = if hrp and hrp:IsA("BasePart") then hrp.Position else Vector3.zero
+
+		if step < 2 then
+			_stepLabel.Text = "SCHRITT 1/3: Folge dem Strahl zum Titan — halte [E] bis ein Teil abfällt!"
+			_setBeamEnabled(true, _findActiveTitanPos(), Color3.fromRGB(0, 235, 255))
+		elseif step == 2 then
+			if state.currentWeight <= 0 then
+				_stepLabel.Text = "SCHRITT 2/3: Hebe den abgetrennten Schrott am Boden auf!"
+				local dropPos = _findNearestDropPos(playerPos) or _findActiveTitanPos()
+				_setBeamEnabled(true, dropPos, Color3.fromRGB(255, 195, 55))
+			else
+				_stepLabel.Text = "SCHRITT 2/3: Folge dem grünen Strahl zurück zu deiner SELL SCRAP Zone!"
+				local sellPos = _findSellZonePos(state.dockIndex)
+				_setBeamEnabled(sellPos ~= nil, sellPos, Color3.fromRGB(70, 255, 120))
+			end
+		elseif step == 3 then
+			_stepLabel.Text = "SCHRITT 3/3: Öffne SHOP links & kaufe dein erstes Upgrade (Cutter Lv.2)!"
+			_setBeamEnabled(false, nil, nil)
+		end
+	end)
+end
+
+return TutorialController

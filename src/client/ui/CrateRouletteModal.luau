@@ -190,6 +190,13 @@ function CrateRouletteModal.create(parent: Instance)
 		playResult = _playRoulette,
 		updateState = function(state: Remotes.PlayerStatePayload): ()
 			pityLbl.Text = string.format("Pity: Epic %d/10 | Mythic %d/40", state.pityEpic, state.pityMythic)
+			if (state.freeSpins or 0) > 0 then
+				cashBtn.Text = string.format("GRATIS-SPIN (%d)", state.freeSpins)
+				cashBtn.BackgroundColor3 = UiTheme.COLORS.GREEN
+			else
+				cashBtn.Text = string.format("SPIN ($%d)", Monetization.CRATE_CONFIG.CASH_SPIN_COST)
+				cashBtn.BackgroundColor3 = UiTheme.COLORS.PURPLE
+			end
 			-- Roblox ToS Pflicht: Robux-Spin ausblenden wenn Region gesperrt
 			robuxBtn.Visible = not state.arePaidRandomItemsRestricted
 		end,

@@ -47,6 +47,19 @@ export type PlayerStatePayload = {
 	rebirths: number,
 	skillPoints: number,
 	unlockedSkills: { [string]: boolean },
+	onboardingStep: number,
+	tutorialRewardClaimed: boolean,
+	dailyStreak: number,
+	dailyCanClaim: boolean,
+	dailyNextDay: number,
+	freeSpins: number,
+}
+
+export type EmotePlayPayload = {
+	player: Player,
+	emoteId: string,
+	bestCoreName: string?,
+	bestCoreColor: Color3?,
 }
 
 export type TitanStatePayload = {
@@ -217,6 +230,10 @@ local REMOTE_NAMES: { string } = {
 	"UnlockSkill",
 	"RespecSkills",
 	"RequestRebirth",
+	"SkipTutorial",
+	"TutorialComplete",
+	"ClaimDailyReward",
+	"PlayEmote",
 }
 
 local Remotes = {}

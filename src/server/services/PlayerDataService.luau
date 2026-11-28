@@ -207,6 +207,24 @@ function PlayerDataService.addSkillPoints(player: Player, amount: number): ()
 	session.profile.skillPoints = (session.profile.skillPoints or 0) + math.floor(amount)
 end
 
+function PlayerDataService.getDailyStatus(player: Player): (number, boolean, number)
+	local session = _sessions[player]
+	if not session then
+		return 0, false, 1
+	end
+	local today = math.floor(os.time() / 86400)
+	local lastDay = session.profile.lastDailyClaimDay or 0
+	local streak = session.profile.dailyStreak or 0
+	local canClaim = lastDay < today
+	local nextDay: number
+	if canClaim then
+		nextDay = if lastDay == today - 1 then ((streak % 7) + 1) else 1
+	else
+		nextDay = math.clamp(streak, 1, 7)
+	end
+	return streak, canClaim, nextDay
+end
+
 function PlayerDataService.getCashMultiplier(player: Player): number
 	local _, comboMult = PlayerDataService.getComboMultiplier(player)
 	local indexMult = 1 + (PlayerDataService.getIndexBonusPercent(player) / 100)
@@ -395,7 +413,17 @@ function PlayerDataService.sync(player: Player): ()
 		rebirths = session.profile.rebirths or 0,
 		skillPoints = session.profile.skillPoints or 0,
 		unlockedSkills = table.clone(session.profile.unlockedSkills),
+		onboardingStep = session.profile.onboardingStep or 0,
+		tutorialRewardClaimed = session.profile.tutorialRewardClaimed == true,
+		dailyStreak = 0,
+		dailyCanClaim = false,
+		dailyNextDay = 1,
+		freeSpins = session.profile.freeSpins or 0,
 	}
+	local dailyStreak, dailyCanClaim, dailyNextDay = PlayerDataService.getDailyStatus(player)
+	payload.dailyStreak = dailyStreak
+	payload.dailyCanClaim = dailyCanClaim
+	payload.dailyNextDay = dailyNextDay
 
 	Remotes.get("StateSync"):FireClient(player, payload)
 end

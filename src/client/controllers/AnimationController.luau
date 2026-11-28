@@ -16,6 +16,11 @@ local _localPlayer = Players.LocalPlayer
 local _currentWeightRatio = 0
 local _baseC0Cache: { [Motor6D]: CFrame } = {}
 local _time = 0
+local _emoteOverride = false
+
+function AnimationController.setEmoteOverride(active: boolean): ()
+	_emoteOverride = active
+end
 
 local function _getJoint(character: Model, jointName: string): Motor6D?
 	local found = character:FindFirstChild(jointName, true)
@@ -29,6 +34,9 @@ local function _getJoint(character: Model, jointName: string): Motor6D?
 end
 
 local function _animateLocalCharacter(dt: number): ()
+	if _emoteOverride then
+		return
+	end
 	local character = _localPlayer.Character
 	if not character then
 		return

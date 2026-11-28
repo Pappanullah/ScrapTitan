@@ -32,6 +32,10 @@ export type ProfileData = {
 	rebirths: number,
 	skillPoints: number,
 	unlockedSkills: { [string]: boolean },
+	dailyStreak: number,
+	lastDailyClaimDay: number,
+	freeSpins: number,
+	tutorialRewardClaimed: boolean,
 }
 
 type SessionWrapper = {
@@ -41,7 +45,7 @@ type SessionWrapper = {
 }
 
 local STORE_NAME = "ScrapTitan_Prod_v1"
-local SCHEMA_VERSION = 3
+local SCHEMA_VERSION = 4
 
 local DataService = {}
 local _sessions: { [Player]: SessionWrapper } = {}
@@ -79,6 +83,10 @@ local function _createTemplate(): ProfileData
 		rebirths = 0,
 		skillPoints = 0,
 		unlockedSkills = {},
+		dailyStreak = 0,
+		lastDailyClaimDay = 0,
+		freeSpins = 0,
+		tutorialRewardClaimed = false,
 	}
 end
 
@@ -155,6 +163,18 @@ local function _migrateProfile(raw: { [string]: any }?): ProfileData
 				data.unlockedSkills[k] = true
 			end
 		end
+	end
+	if type(raw.dailyStreak) == "number" and raw.dailyStreak == raw.dailyStreak then
+		data.dailyStreak = math.clamp(math.floor(raw.dailyStreak), 0, 7)
+	end
+	if type(raw.lastDailyClaimDay) == "number" and raw.lastDailyClaimDay == raw.lastDailyClaimDay then
+		data.lastDailyClaimDay = math.max(0, math.floor(raw.lastDailyClaimDay))
+	end
+	if type(raw.freeSpins) == "number" and raw.freeSpins == raw.freeSpins then
+		data.freeSpins = math.max(0, math.floor(raw.freeSpins))
+	end
+	if type(raw.tutorialRewardClaimed) == "boolean" then
+		data.tutorialRewardClaimed = raw.tutorialRewardClaimed
 	end
 
 	data.schemaVersion = SCHEMA_VERSION

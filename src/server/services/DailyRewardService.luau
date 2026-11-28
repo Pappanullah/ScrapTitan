@@ -1,0 +1,80 @@
+--!strict
+
+local HttpService = game:GetService("HttpService")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+
+local Shared = ReplicatedStorage:WaitForChild("Shared")
+local DailyRewardConfig = require(Shared:WaitForChild("config"):WaitForChild("DailyRewardConfig"))
+local Remotes = require(Shared:WaitForChild("network"):WaitForChild("Remotes"))
+
+local AnalyticsService = require(script.Parent:WaitForChild("AnalyticsService"))
+local CarryService = require(script.Parent:WaitForChild("CarryService"))
+local DataService = require(script.Parent:WaitForChild("DataService"))
+local PlayerDataService = require(script.Parent:WaitForChild("PlayerDataService"))
+local SecurityAudit = require(script.Parent:WaitForChild("SecurityAudit"))
+
+local DailyRewardService = {}
+local _claimLimiter = SecurityAudit.createLimiter("ClaimDailyReward", 3, 0.5)
+
+function DailyRewardService.init(): ()
+	Remotes.get("ClaimDailyReward").OnServerEvent:Connect(function(player: Player)
+		if not _claimLimiter.consume(player) then
+			return
+		end
+
+		local session = PlayerDataService.ensureSession(player)
+		local today = math.floor(os.time() / 86400)
+		local lastDay = session.profile.lastDailyClaimDay or 0
+
+		if lastDay >= today then
+			PlayerDataService.sendToast(
+				player,
+				"Heutige Daily-Belohnung bereits abgeholt!",
+				Color3.fromRGB(255, 200, 90)
+			)
+			return
+		end
+
+		local streak = session.profile.dailyStreak or 0
+		local nextDay = if lastDay == today - 1 then ((streak % 7) + 1) else 1
+		local def = DailyRewardConfig.DAYS[nextDay]
+		if not def then
+			return
+		end
+
+		session.profile.lastDailyClaimDay = today
+		session.profile.dailyStreak = nextDay
+
+		if def.kind == "Cash" then
+			PlayerDataService.addCash(player, def.amount)
+			AnalyticsService.logEconomySource(player, def.amount, "DailyReward", "Day" .. tostring(nextDay))
+		elseif def.kind == "FreeSpins" then
+			session.profile.freeSpins = (session.profile.freeSpins or 0) + def.amount
+		elseif def.kind == "Core" then
+			local streakCore: Remotes.CarriedItem = {
+				id = HttpService:GenerateGUID(false),
+				name = "[ÜBERLADEN] Streak-Kern",
+				value = 540,
+				weight = 16,
+				isCore = true,
+				passiveCashPerSec = 18,
+				mutationId = "Overcharged",
+				mutationColor = Color3.fromRGB(0, 240, 255),
+			}
+			table.insert(session.carriedItems, streakCore)
+			session.profile.discoveredIndex["StreakCore_Day7"] = true
+			CarryService.updateCarryVisuals(player)
+			CarryService.recalculateWalkSpeed(player)
+		end
+
+		DataService.savePlayer(player)
+		PlayerDataService.sync(player)
+		PlayerDataService.sendToast(
+			player,
+			string.format("DAILY TAG %d: %s erhalten!", nextDay, def.title),
+			def.color
+		)
+	end)
+end
+
+return DailyRewardService

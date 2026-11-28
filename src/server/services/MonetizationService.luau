@@ -261,6 +261,14 @@ function MonetizationService.init(): ()
 			return
 		end
 
+		if (session.profile.freeSpins or 0) > 0 then
+			session.profile.freeSpins -= 1
+			DataService.savePlayer(player)
+			PlayerDataService.sendToast(player, "Gratis-Spin aus Daily Streak genutzt!", Color3.fromRGB(190, 105, 255))
+			_grantCrateReward(player, 1)
+			return
+		end
+
 		local cost = Monetization.CRATE_CONFIG.CASH_SPIN_COST
 		if not PlayerDataService.spendCash(player, cost) then
 			PlayerDataService.sendToast(player, string.format("Nicht genug Cash ($%d nötig)!", cost), Color3.fromRGB(255, 95, 95))
