@@ -8,12 +8,12 @@ local GameInfo = require(Shared:WaitForChild("config"):WaitForChild("GameInfo"))
 local ControllersFolder = script:WaitForChild("controllers")
 local UIFolder = script:WaitForChild("ui")
 
-local AlarmAtmosphereController = require(ControllersFolder:WaitForChild("AlarmAtmosphereController"))
+local LightingController = require(ControllersFolder:WaitForChild("LightingController"))
 local SabotageController = require(ControllersFolder:WaitForChild("SabotageController"))
 local CutterController = require(ControllersFolder:WaitForChild("CutterController"))
 local DebugHud = require(UIFolder:WaitForChild("DebugHud"))
 
-AlarmAtmosphereController.init()
+LightingController.init()
 SabotageController.init()
 CutterController.init()
 DebugHud.init(
@@ -25,4 +25,4 @@ DebugHud.init(
 	end
 )
 
-print(string.format("[ScrapTitan/Client] %s v%s — Phase 2b Chaos/Klau/Horror bereit.", GameInfo.NAME, GameInfo.VERSION))
+print(string.format("[ScrapTitan/Client] %s v%s — Phase 3a Lighting & Chaos bereit.", GameInfo.NAME, GameInfo.VERSION))

@@ -48,3 +48,7 @@
 - **Core-Mechaniken:** Max. 3 verzahnte Systeme (Salvage/Extract, Core-Alarm/Sabotage-Klau, Dock-Upgrade/Overcharge).
 - **UI-Screens:** Max. 5 Screens (HUD, Inventar/Index, Shop, Upgrades, Settings/Codes).
 - **3D-Asset-Budget:** Max. 25–40 modulare Low-Poly-Meshes in `assets/blender/` mit **1** gemeinsamer Farbpaletten-Textur (`palette.png`).
+
+## 7. Git & GitHub Workflow
+- **Remote Repository:** `https://github.com/Pappanullah/ScrapTitan.git` (`origin`).
+- Nach jedem abgeschlossenen Meilenstein oder jeder Code-/Asset-Änderung müssen alle Änderungen sauber mit `git add -A`, aussagekräftigem Commit und `git push` auf GitHub gesichert werden.
