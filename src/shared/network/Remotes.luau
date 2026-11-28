@@ -24,6 +24,11 @@ export type PlayerStatePayload = {
 	overchargeActive: boolean,
 	shieldOutageRemaining: number,
 	snatchCooldownRemaining: number,
+	friendBonusPercent: number,
+	arePaidRandomItemsRestricted: boolean,
+	pityEpic: number,
+	pityMythic: number,
+	serverEventRemaining: number,
 }
 
 export type TitanStatePayload = {
@@ -53,6 +58,19 @@ export type SabotageFeedbackPayload = {
 	isDockAlarm: boolean?,
 }
 
+export type SpinResultPayload = {
+	tier: string,
+	displayName: string,
+	pityEpic: number,
+	pityMythic: number,
+}
+
+export type ServerEventBannerPayload = {
+	active: boolean,
+	triggeredBy: string,
+	remainingSeconds: number,
+}
+
 local REMOTE_NAMES: { string } = {
 	"CutBreakGroup",
 	"PickupScrap",
@@ -61,11 +79,17 @@ local REMOTE_NAMES: { string } = {
 	"PlaceCoreOnSocket",
 	"MagnetSnatch",
 	"ToggleDockShield",
+	"RedeemCode",
+	"RequestSpin",
+	"SetGiftTarget",
 	"StateSync",
 	"TitanStateSync",
 	"CoreAlarmState",
 	"SabotageFeedback",
 	"CutFeedback",
+	"SpinResult",
+	"ServerEventBanner",
+	"StarterPackOffer",
 	"Toast",
 }
 

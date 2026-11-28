@@ -9,9 +9,11 @@ local TitanConfig = require(Shared:WaitForChild("config"):WaitForChild("TitanCon
 local Remotes = require(Shared:WaitForChild("network"):WaitForChild("Remotes"))
 local RateLimiter = require(Shared:WaitForChild("utils"):WaitForChild("RateLimiter"))
 
+local AnalyticsService = require(script.Parent:WaitForChild("AnalyticsService"))
 local PlayerDataService = require(script.Parent:WaitForChild("PlayerDataService"))
 local CarryService = require(script.Parent:WaitForChild("CarryService"))
 local CoreAlarmService = require(script.Parent:WaitForChild("CoreAlarmService"))
+local SecurityAudit = require(script.Parent:WaitForChild("SecurityAudit"))
 
 type SocketVisual = {
 	pedestal: BasePart,
@@ -148,13 +150,16 @@ local function _handleSellTouch(dock: DockSlot, hit: BasePart): ()
 	end
 
 	session.carriedItems = remainingCores
-	PlayerDataService.addCash(player, soldValue)
+	local finalCash = math.floor(soldValue * PlayerDataService.getCashMultiplier(player))
+	PlayerDataService.addCash(player, finalCash)
+	AnalyticsService.logEconomySource(player, finalCash, "ScrapSale", "DockSell")
+	AnalyticsService.logOnboardingStep(player, 3, "FirstScrapSold")
 	CarryService.updateCarryVisuals(player)
 	CarryService.recalculateWalkSpeed(player)
 	PlayerDataService.sync(player)
 	PlayerDataService.sendToast(
 		player,
-		string.format("+$%d (%d× Schrott verkauft!)", soldValue, soldCount),
+		string.format("+$%d (%d× Schrott verkauft!)", finalCash, soldCount),
 		Color3.fromRGB(100, 255, 130)
 	)
 end
@@ -201,9 +206,18 @@ local function _handleSocketPrompt(dock: DockSlot, socketIndex: number, player: 
 			return
 		end
 
-		ownerSession.socketCores[socketIndex] = nil
-		table.insert(thiefSession.carriedItems, targetCore)
-		thiefSession.snatchImmuneUntil = os.clock() + TitanConfig.SNATCH_IMMUNITY_DURATION
+		local okLock = SecurityAudit.withTransferLock(owner, function()
+			if not ownerSession.socketCores[socketIndex] then
+				return false
+			end
+			PlayerDataService.persistSocketCore(owner, socketIndex, nil)
+			table.insert(thiefSession.carriedItems, targetCore)
+			thiefSession.snatchImmuneUntil = os.clock() + TitanConfig.SNATCH_IMMUNITY_DURATION
+			return true
+		end)
+		if not okLock then
+			return
+		end
 
 		_refreshSocketVisual(dock, socketIndex, owner)
 		CarryService.updateCarryVisuals(player)
@@ -253,8 +267,11 @@ local function _handleSocketPrompt(dock: DockSlot, socketIndex: number, player: 
 			return
 		end
 
-		session.socketCores[socketIndex] = nil
-		table.insert(session.carriedItems, existingCore)
+		SecurityAudit.withTransferLock(player, function()
+			PlayerDataService.persistSocketCore(player, socketIndex, nil)
+			table.insert(session.carriedItems, existingCore)
+			return true
+		end)
 		_refreshSocketVisual(dock, socketIndex, player)
 		CarryService.updateCarryVisuals(player)
 		CarryService.recalculateWalkSpeed(player)
@@ -287,7 +304,11 @@ local function _handleSocketPrompt(dock: DockSlot, socketIndex: number, player: 
 		return
 	end
 
-	session.socketCores[socketIndex] = coreItem
+	SecurityAudit.withTransferLock(player, function()
+		PlayerDataService.persistSocketCore(player, socketIndex, coreItem)
+		return true
+	end)
+	AnalyticsService.logOnboardingStep(player, 5, "FirstCoreSocketed")
 	_refreshSocketVisual(dock, socketIndex, player)
 	CarryService.updateCarryVisuals(player)
 	CarryService.recalculateWalkSpeed(player)

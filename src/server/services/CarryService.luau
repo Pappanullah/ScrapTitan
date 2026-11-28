@@ -6,6 +6,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Workspace = game:GetService("Workspace")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
+local Monetization = require(Shared:WaitForChild("config"):WaitForChild("Monetization"))
 local TitanConfig = require(Shared:WaitForChild("config"):WaitForChild("TitanConfig"))
 local Upgrades = require(Shared:WaitForChild("config"):WaitForChild("Upgrades"))
 local Remotes = require(Shared:WaitForChild("network"):WaitForChild("Remotes"))
@@ -68,6 +69,9 @@ function CarryService.recalculateWalkSpeed(player: Player): ()
 
 	local speedLevel = PlayerDataService.getUpgradeLevel(player, "WalkSpeed")
 	local baseSpeed = Upgrades.getValue("WalkSpeed", speedLevel)
+	if PlayerDataService.ownsPass(player, "DoubleCarrySpeed") then
+		baseSpeed *= Monetization.PASS_SPEED_MULTIPLIER
+	end
 	local currentWeight = PlayerDataService.getCarriedWeight(player)
 	local maxWeight = math.max(1, PlayerDataService.getMaxWeight(player))
 	local ratio = math.clamp(currentWeight / maxWeight, 0, 1)

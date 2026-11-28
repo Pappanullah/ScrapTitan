@@ -7,17 +7,17 @@ local Workspace = game:GetService("Workspace")
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local TitanConfig = require(Shared:WaitForChild("config"):WaitForChild("TitanConfig"))
 local Remotes = require(Shared:WaitForChild("network"):WaitForChild("Remotes"))
-local RateLimiter = require(Shared:WaitForChild("utils"):WaitForChild("RateLimiter"))
 
-local PlayerDataService = require(script.Parent:WaitForChild("PlayerDataService"))
 local CarryService = require(script.Parent:WaitForChild("CarryService"))
+local PlayerDataService = require(script.Parent:WaitForChild("PlayerDataService"))
+local SecurityAudit = require(script.Parent:WaitForChild("SecurityAudit"))
 
 local SabotageService = {}
-local _snatchLimiter = RateLimiter.new(3, 1)
+local _snatchLimiter = SecurityAudit.createLimiter("MagnetSnatch", 3, 1)
 
 function SabotageService.init(): ()
 	Remotes.get("MagnetSnatch").OnServerEvent:Connect(function(attacker: Player, targetUserId: unknown)
-		if not _snatchLimiter:consume(attacker.UserId) then
+		if not _snatchLimiter.consume(attacker) then
 			return
 		end
 
@@ -37,7 +37,8 @@ function SabotageService.init(): ()
 			return
 		end
 
-		if typeof(targetUserId) ~= "number" or targetUserId ~= targetUserId or targetUserId == math.huge then
+		if not SecurityAudit.isValidFiniteNumber(targetUserId, 1, nil) then
+			SecurityAudit.logViolation(attacker, "MagnetSnatch", "InvalidTargetUserId")
 			return
 		end
 
@@ -101,8 +102,10 @@ function SabotageService.init(): ()
 			return
 		end
 
-		local stolen = CarryService.transferCoreAtomic(victim, attacker)
-		if not stolen then
+		local okLock, stolen = SecurityAudit.withTransferLock(victim, function()
+			return CarryService.transferCoreAtomic(victim, attacker)
+		end)
+		if not okLock or not stolen then
 			return
 		end
 
@@ -131,7 +134,7 @@ function SabotageService.init(): ()
 	end)
 
 	Players.PlayerRemoving:Connect(function(player: Player)
-		_snatchLimiter:clear(player.UserId)
+		_snatchLimiter.clear(player)
 	end)
 end
 

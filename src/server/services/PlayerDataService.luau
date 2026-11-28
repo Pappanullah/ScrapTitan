@@ -4,14 +4,19 @@ local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
+local Monetization = require(Shared:WaitForChild("config"):WaitForChild("Monetization"))
 local TitanConfig = require(Shared:WaitForChild("config"):WaitForChild("TitanConfig"))
 local Upgrades = require(Shared:WaitForChild("config"):WaitForChild("Upgrades"))
 local Remotes = require(Shared:WaitForChild("network"):WaitForChild("Remotes"))
+
+local DataService = require(script.Parent:WaitForChild("DataService"))
+local AnalyticsService = require(script.Parent:WaitForChild("AnalyticsService"))
 
 export type CarriedItem = Remotes.CarriedItem
 export type UpgradeId = Upgrades.UpgradeId
 
 export type PlayerSession = {
+	profile: DataService.ProfileData,
 	cash: number,
 	carriedItems: { CarriedItem },
 	upgrades: { [UpgradeId]: number },
@@ -21,40 +26,60 @@ export type PlayerSession = {
 	shieldOutageUntil: number,
 	snatchImmuneUntil: number,
 	snatchCooldownUntil: number,
+	arePaidRandomItemsRestricted: boolean,
 }
 
 local PlayerDataService = {}
 local _sessions: { [Player]: PlayerSession } = {}
+local _getServerEventUntil: (() -> number)? = nil
 
-local function _createDefaultSession(): PlayerSession
+function PlayerDataService.setServerEventProvider(fn: () -> number): ()
+	_getServerEventUntil = fn
+end
+
+local function _hydrateSession(player: Player): PlayerSession
+	local profile = DataService.loadForPlayer(player)
+
+	local socketCores: { [number]: CarriedItem? } = {}
+	for k, v in pairs(profile.socketCores) do
+		local idx = tonumber(k)
+		if idx and v then
+			socketCores[idx] = v
+		end
+	end
+
+	local upgrades: { [UpgradeId]: number } = {
+		CutterPower = profile.upgrades.CutterPower or 1,
+		CarryCapacity = profile.upgrades.CarryCapacity or 1,
+		WalkSpeed = profile.upgrades.WalkSpeed or 1,
+		DockShieldDuration = profile.upgrades.DockShieldDuration or 1,
+	}
+
 	return {
-		cash = 0,
+		profile = profile,
+		cash = profile.cash,
 		carriedItems = {},
-		upgrades = {
-			CutterPower = 1,
-			CarryCapacity = 1,
-			WalkSpeed = 1,
-			DockShieldDuration = 1,
-		},
+		upgrades = upgrades,
 		dockIndex = 0,
-		socketCores = {},
+		socketCores = socketCores,
 		shieldVoluntaryOff = false,
 		shieldOutageUntil = 0,
 		snatchImmuneUntil = 0,
 		snatchCooldownUntil = 0,
+		arePaidRandomItemsRestricted = true, -- Sicherer Default bis PolicyService antwortet
 	}
 end
 
 function PlayerDataService.init(): ()
 	Players.PlayerAdded:Connect(function(player: Player)
 		if not _sessions[player] then
-			_sessions[player] = _createDefaultSession()
+			_sessions[player] = _hydrateSession(player)
 		end
 	end)
 
 	for _, player in ipairs(Players:GetPlayers()) do
 		if not _sessions[player] then
-			_sessions[player] = _createDefaultSession()
+			_sessions[player] = _hydrateSession(player)
 		end
 	end
 
@@ -66,7 +91,7 @@ end
 function PlayerDataService.ensureSession(player: Player): PlayerSession
 	local session = _sessions[player]
 	if not session then
-		session = _createDefaultSession()
+		session = _hydrateSession(player)
 		_sessions[player] = session
 	end
 	return session
@@ -76,12 +101,30 @@ function PlayerDataService.get(player: Player): PlayerSession?
 	return _sessions[player]
 end
 
+function PlayerDataService.ownsPass(player: Player, passKey: Monetization.PassId): boolean
+	local session = _sessions[player]
+	if not session then
+		return false
+	end
+	return session.profile.ownedPasses[passKey] == true
+end
+
+function PlayerDataService.getCashMultiplier(player: Player): number
+	local mult = AnalyticsService.getFriendMultiplier(player)
+	if PlayerDataService.ownsPass(player, "VIP") then
+		mult *= Monetization.VIP_CASH_MULTIPLIER
+	end
+	return mult
+end
+
 function PlayerDataService.addCash(player: Player, amount: number): ()
 	if amount <= 0 or amount ~= amount or amount == math.huge then
 		return
 	end
 	local session = PlayerDataService.ensureSession(player)
-	session.cash += math.floor(amount)
+	local rounded = math.floor(amount)
+	session.cash += rounded
+	session.profile.cash = session.cash
 end
 
 function PlayerDataService.spendCash(player: Player, amount: number): boolean
@@ -89,10 +132,12 @@ function PlayerDataService.spendCash(player: Player, amount: number): boolean
 		return false
 	end
 	local session = PlayerDataService.ensureSession(player)
-	if session.cash < amount then
+	local rounded = math.floor(amount)
+	if session.cash < rounded then
 		return false
 	end
-	session.cash -= math.floor(amount)
+	session.cash -= rounded
+	session.profile.cash = session.cash
 	return true
 end
 
@@ -104,6 +149,16 @@ end
 function PlayerDataService.setUpgradeLevel(player: Player, id: UpgradeId, level: number): ()
 	local session = PlayerDataService.ensureSession(player)
 	session.upgrades[id] = level
+	session.profile.upgrades[id] = level
+end
+
+function PlayerDataService.persistSocketCore(player: Player, socketIndex: number, coreItem: CarriedItem?): ()
+	local session = PlayerDataService.ensureSession(player)
+	session.socketCores[socketIndex] = coreItem
+	session.profile.socketCores[tostring(socketIndex)] = coreItem
+	if coreItem then
+		session.profile.discoveredIndex[coreItem.id] = true
+	end
 end
 
 function PlayerDataService.getCarriedWeight(player: Player): number
@@ -120,7 +175,11 @@ end
 
 function PlayerDataService.getMaxWeight(player: Player): number
 	local level = PlayerDataService.getUpgradeLevel(player, "CarryCapacity")
-	return Upgrades.getValue("CarryCapacity", level)
+	local base = Upgrades.getValue("CarryCapacity", level)
+	if PlayerDataService.ownsPass(player, "DoubleCarrySpeed") then
+		base *= Monetization.PASS_CARRY_MULTIPLIER
+	end
+	return base
 end
 
 function PlayerDataService.isCarryingCore(player: Player): boolean
@@ -172,6 +231,9 @@ function PlayerDataService.getPassiveIncome(player: Player): number
 	if total > 0 and PlayerDataService.isOverchargeActive(player) then
 		total *= TitanConfig.DOCK_OVERCHARGE_MULTIPLIER
 	end
+	if total > 0 and _getServerEventUntil and os.clock() < _getServerEventUntil() then
+		total *= 2
+	end
 	return total
 end
 
@@ -187,6 +249,8 @@ function PlayerDataService.sync(player: Player): ()
 	end
 
 	local now = os.clock()
+	local eventUntil = if _getServerEventUntil then _getServerEventUntil() else 0
+
 	local payload: Remotes.PlayerStatePayload = {
 		cash = session.cash,
 		carriedItems = table.clone(session.carriedItems),
@@ -200,6 +264,11 @@ function PlayerDataService.sync(player: Player): ()
 		overchargeActive = PlayerDataService.isOverchargeActive(player),
 		shieldOutageRemaining = math.max(0, math.ceil(session.shieldOutageUntil - now)),
 		snatchCooldownRemaining = math.max(0, math.ceil(session.snatchCooldownUntil - now)),
+		friendBonusPercent = AnalyticsService.getFriendBonusPercent(player),
+		arePaidRandomItemsRestricted = session.arePaidRandomItemsRestricted,
+		pityEpic = session.profile.pity.epic,
+		pityMythic = session.profile.pity.mythic,
+		serverEventRemaining = math.max(0, math.ceil(eventUntil - now)),
 	}
 
 	Remotes.get("StateSync"):FireClient(player, payload)

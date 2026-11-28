@@ -6,21 +6,23 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Upgrades = require(Shared:WaitForChild("config"):WaitForChild("Upgrades"))
 local Remotes = require(Shared:WaitForChild("network"):WaitForChild("Remotes"))
-local RateLimiter = require(Shared:WaitForChild("utils"):WaitForChild("RateLimiter"))
 
-local PlayerDataService = require(script.Parent:WaitForChild("PlayerDataService"))
+local AnalyticsService = require(script.Parent:WaitForChild("AnalyticsService"))
 local CarryService = require(script.Parent:WaitForChild("CarryService"))
+local PlayerDataService = require(script.Parent:WaitForChild("PlayerDataService"))
+local SecurityAudit = require(script.Parent:WaitForChild("SecurityAudit"))
 
 local UpgradeService = {}
-local _limiter = RateLimiter.new(5, 3)
+local _limiter = SecurityAudit.createLimiter("BuyUpgrade", 5, 3)
 
 function UpgradeService.init(): ()
 	Remotes.get("BuyUpgrade").OnServerEvent:Connect(function(player: Player, upgradeId: unknown)
-		if not _limiter:consume(player.UserId) then
+		if not _limiter.consume(player) then
 			return
 		end
 
 		if typeof(upgradeId) ~= "string" or not Upgrades.isValidUpgradeId(upgradeId) then
+			SecurityAudit.logViolation(player, "BuyUpgrade", "InvalidUpgradeId")
 			return
 		end
 
@@ -44,6 +46,8 @@ function UpgradeService.init(): ()
 		local newLevel = currentLevel + 1
 		PlayerDataService.setUpgradeLevel(player, typedId, newLevel)
 		CarryService.recalculateWalkSpeed(player)
+		AnalyticsService.logEconomySink(player, nextCost, "Upgrade", typedId)
+		AnalyticsService.logOnboardingStep(player, 4, "FirstUpgradeBought")
 		PlayerDataService.sync(player)
 
 		local def = Upgrades.DEFINITIONS[typedId]
@@ -55,7 +59,7 @@ function UpgradeService.init(): ()
 	end)
 
 	Players.PlayerRemoving:Connect(function(player: Player)
-		_limiter:clear(player.UserId)
+		_limiter.clear(player)
 	end)
 end
 

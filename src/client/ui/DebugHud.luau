@@ -2,8 +2,10 @@
 
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local SocialService = game:GetService("SocialService")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
+local Monetization = require(Shared:WaitForChild("config"):WaitForChild("Monetization"))
 local Upgrades = require(Shared:WaitForChild("config"):WaitForChild("Upgrades"))
 local Remotes = require(Shared:WaitForChild("network"):WaitForChild("Remotes"))
 
@@ -88,10 +90,10 @@ function DebugHud.init(onCutHoldChanged: (boolean) -> (), onSnatchPressed: (() -
 	alarmCorner.CornerRadius = UDim.new(0, 6)
 	alarmCorner.Parent = alarmBanner
 
-	-- 2. Top Left: Cash, Gewicht, Dock, Drop-Button, Schild-Toggle
+	-- 2. Top Left: Cash, Gewicht, Dock, Drop-Button, Schild-Toggle, Friend-Invite
 	local statsFrame = Instance.new("Frame")
 	statsFrame.Name = "StatsCard"
-	statsFrame.Size = UDim2.fromOffset(235, 184)
+	statsFrame.Size = UDim2.fromOffset(235, 220)
 	statsFrame.Position = UDim2.fromOffset(14, 14)
 	statsFrame.BackgroundColor3 = Color3.fromRGB(20, 22, 28)
 	statsFrame.BackgroundTransparency = 0.2
@@ -180,6 +182,104 @@ function DebugHud.init(onCutHoldChanged: (boolean) -> (), onSnatchPressed: (() -
 
 	shieldButton.Activated:Connect(function()
 		Remotes.get("ToggleDockShield"):FireServer()
+	end)
+
+	local inviteButton = Instance.new("TextButton")
+	inviteButton.Name = "FriendInviteButton"
+	inviteButton.Size = UDim2.new(1, -16, 0, 28)
+	inviteButton.Position = UDim2.fromOffset(8, 182)
+	inviteButton.BackgroundColor3 = Color3.fromRGB(60, 125, 200)
+	inviteButton.Text = "Freunde: +0% [Einladen]"
+	inviteButton.TextColor3 = Color3.fromRGB(255, 255, 255)
+	inviteButton.TextScaled = true
+	inviteButton.Font = Enum.Font.GothamBold
+	inviteButton.Parent = statsFrame
+
+	local inviteCorner = Instance.new("UICorner")
+	inviteCorner.CornerRadius = UDim.new(0, 6)
+	inviteCorner.Parent = inviteButton
+
+	inviteButton.Activated:Connect(function()
+		pcall(function()
+			SocialService:PromptGameInvite(_localPlayer)
+		end)
+	end)
+
+	-- 2b. Bottom Left: Crate-Spin (mit Odds & Pity) + Promo-Code
+	local crateFrame = Instance.new("Frame")
+	crateFrame.Name = "CrateCodePanel"
+	crateFrame.Size = UDim2.fromOffset(250, 96)
+	crateFrame.Position = UDim2.new(0, 14, 1, -110)
+	crateFrame.BackgroundColor3 = Color3.fromRGB(20, 22, 28)
+	crateFrame.BackgroundTransparency = 0.2
+	crateFrame.Parent = screenGui
+
+	local crateCorner = Instance.new("UICorner")
+	crateCorner.CornerRadius = UDim.new(0, 8)
+	crateCorner.Parent = crateFrame
+
+	local oddsLabel = Instance.new("TextLabel")
+	oddsLabel.Size = UDim2.new(1, -12, 0, 18)
+	oddsLabel.Position = UDim2.fromOffset(6, 4)
+	oddsLabel.BackgroundTransparency = 1
+	oddsLabel.Text = "Odds: 65% C | 25% R | 8% E | 2% M"
+	oddsLabel.TextColor3 = Color3.fromRGB(185, 200, 220)
+	oddsLabel.TextScaled = true
+	oddsLabel.Font = Enum.Font.Gotham
+	oddsLabel.Parent = crateFrame
+
+	local spinCashButton = Instance.new("TextButton")
+	spinCashButton.Size = UDim2.new(1, -12, 0, 32)
+	spinCashButton.Position = UDim2.fromOffset(6, 24)
+	spinCashButton.BackgroundColor3 = Color3.fromRGB(130, 80, 195)
+	spinCashButton.Text = string.format("Spin $%d [E:0/10 M:0/40]", Monetization.CRATE_CONFIG.CASH_SPIN_COST)
+	spinCashButton.TextColor3 = Color3.fromRGB(255, 255, 255)
+	spinCashButton.TextScaled = true
+	spinCashButton.Font = Enum.Font.GothamBold
+	spinCashButton.Parent = crateFrame
+
+	local spinCorner = Instance.new("UICorner")
+	spinCorner.CornerRadius = UDim.new(0, 6)
+	spinCorner.Parent = spinCashButton
+
+	spinCashButton.Activated:Connect(function()
+		Remotes.get("RequestSpin"):FireServer("Cash")
+	end)
+
+	local codeBox = Instance.new("TextBox")
+	codeBox.Size = UDim2.new(0.68, -8, 0, 28)
+	codeBox.Position = UDim2.fromOffset(6, 62)
+	codeBox.BackgroundColor3 = Color3.fromRGB(36, 40, 48)
+	codeBox.PlaceholderText = "Code (z.B. LAUNCH100)"
+	codeBox.Text = ""
+	codeBox.TextColor3 = Color3.fromRGB(255, 255, 255)
+	codeBox.TextScaled = true
+	codeBox.Font = Enum.Font.Gotham
+	codeBox.Parent = crateFrame
+
+	local codeCorner = Instance.new("UICorner")
+	codeCorner.CornerRadius = UDim.new(0, 6)
+	codeCorner.Parent = codeBox
+
+	local codeBtn = Instance.new("TextButton")
+	codeBtn.Size = UDim2.new(0.32, -6, 0, 28)
+	codeBtn.Position = UDim2.new(0.68, 2, 0, 62)
+	codeBtn.BackgroundColor3 = Color3.fromRGB(55, 145, 85)
+	codeBtn.Text = "OK"
+	codeBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+	codeBtn.TextScaled = true
+	codeBtn.Font = Enum.Font.GothamBold
+	codeBtn.Parent = crateFrame
+
+	local codeBtnCorner = Instance.new("UICorner")
+	codeBtnCorner.CornerRadius = UDim.new(0, 6)
+	codeBtnCorner.Parent = codeBtn
+
+	codeBtn.Activated:Connect(function()
+		if codeBox.Text ~= "" then
+			Remotes.get("RedeemCode"):FireServer(codeBox.Text)
+			codeBox.Text = ""
+		end
 	end)
 
 	-- 3. Right Side: 4 Basis-Upgrades
@@ -375,24 +475,13 @@ function DebugHud.init(onCutHoldChanged: (boolean) -> (), onSnatchPressed: (() -
 			magnetButton.BackgroundColor3 = Color3.fromRGB(40, 165, 215)
 		end
 
-		if payload.shieldOutageRemaining > 0 then
-			shieldButton.Text = string.format("Schild AUSFALL (%ds)", payload.shieldOutageRemaining)
-			shieldButton.BackgroundColor3 = Color3.fromRGB(185, 55, 55)
-		elseif payload.overchargeActive then
-			shieldButton.Text = "OVERCHARGE 2× (Schild AUS)"
-			shieldButton.BackgroundColor3 = Color3.fromRGB(205, 145, 35)
-		else
-			shieldButton.Text = "Schild: AN (1× Cash)"
-			shieldButton.BackgroundColor3 = Color3.fromRGB(45, 140, 185)
-		end
-
-		if payload.snatchCooldownRemaining > 0 then
-			magnetButton.Text = string.format("MAGNET [F]\n%ds", payload.snatchCooldownRemaining)
-			magnetButton.BackgroundColor3 = Color3.fromRGB(80, 90, 105)
-		else
-			magnetButton.Text = "MAGNET [F]\nREADY"
-			magnetButton.BackgroundColor3 = Color3.fromRGB(45, 165, 215)
-		end
+		inviteButton.Text = string.format("Freunde: +%d%% [Einladen]", payload.friendBonusPercent)
+		spinCashButton.Text = string.format(
+			"Spin $%d [E:%d/10 M:%d/40]",
+			Monetization.CRATE_CONFIG.CASH_SPIN_COST,
+			payload.pityEpic,
+			payload.pityMythic
+		)
 
 		for _, upgradeId in ipairs(Upgrades.UPGRADE_ORDER) do
 			local row = upgradeRows[upgradeId]
@@ -445,10 +534,6 @@ function DebugHud.init(onCutHoldChanged: (boolean) -> (), onSnatchPressed: (() -
 			titanLabel.Text = string.format("Neuer Titan in %ds...", payload.nextSpawnIn)
 			titanLabel.TextColor3 = Color3.fromRGB(140, 220, 255)
 		end
-	end)
-
-	Remotes.get("CoreAlarmState").OnClientEvent:Connect(function(payload: Remotes.CoreAlarmPayload)
-		alarmBanner.Visible = payload.active
 	end)
 end
 
