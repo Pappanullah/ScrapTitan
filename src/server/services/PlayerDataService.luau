@@ -175,10 +175,43 @@ function PlayerDataService.getIndexBonusPercent(player: Player): number
 	return 0
 end
 
+function PlayerDataService.hasSkill(player: Player, skillId: string): boolean
+	local session = _sessions[player]
+	if not session then
+		return false
+	end
+	return session.profile.unlockedSkills[skillId] == true
+end
+
+function PlayerDataService.getRebirths(player: Player): number
+	local session = _sessions[player]
+	if not session then
+		return 0
+	end
+	return session.profile.rebirths or 0
+end
+
+function PlayerDataService.getSkillPoints(player: Player): number
+	local session = _sessions[player]
+	if not session then
+		return 0
+	end
+	return session.profile.skillPoints or 0
+end
+
+function PlayerDataService.addSkillPoints(player: Player, amount: number): ()
+	if amount <= 0 or amount ~= amount or amount == math.huge then
+		return
+	end
+	local session = PlayerDataService.ensureSession(player)
+	session.profile.skillPoints = (session.profile.skillPoints or 0) + math.floor(amount)
+end
+
 function PlayerDataService.getCashMultiplier(player: Player): number
 	local _, comboMult = PlayerDataService.getComboMultiplier(player)
 	local indexMult = 1 + (PlayerDataService.getIndexBonusPercent(player) / 100)
-	local mult = AnalyticsService.getFriendMultiplier(player) * comboMult * indexMult
+	local rebirthMult = 1 + (PlayerDataService.getRebirths(player) * 0.35)
+	local mult = AnalyticsService.getFriendMultiplier(player) * comboMult * indexMult * rebirthMult
 	if PlayerDataService.ownsPass(player, "VIP") then
 		mult *= Monetization.VIP_CASH_MULTIPLIER
 	end
@@ -296,8 +329,12 @@ function PlayerDataService.getPassiveIncome(player: Player): number
 			total += coreItem.passiveCashPerSec
 		end
 	end
+	if total > 0 and PlayerDataService.hasSkill(player, "Tyc_Passive") then
+		total *= 1.15
+	end
 	if total > 0 and PlayerDataService.isOverchargeActive(player) then
-		total *= TitanConfig.DOCK_OVERCHARGE_MULTIPLIER
+		local overMult = if PlayerDataService.hasSkill(player, "Tyc_Overcharge") then 2.5 else TitanConfig.DOCK_OVERCHARGE_MULTIPLIER
+		total *= overMult
 	end
 	if total > 0 and _getServerEventUntil and os.clock() < _getServerEventUntil() then
 		total *= 2
@@ -355,6 +392,9 @@ function PlayerDataService.sync(player: Player): ()
 		quests = questsPayload,
 		discoveredIndex = table.clone(session.profile.discoveredIndex),
 		indexBonusPercent = PlayerDataService.getIndexBonusPercent(player),
+		rebirths = session.profile.rebirths or 0,
+		skillPoints = session.profile.skillPoints or 0,
+		unlockedSkills = table.clone(session.profile.unlockedSkills),
 	}
 
 	Remotes.get("StateSync"):FireClient(player, payload)

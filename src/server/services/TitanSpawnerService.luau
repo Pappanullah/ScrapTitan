@@ -269,6 +269,9 @@ local function _getPlayerLuck(player: Player): number
 	if PlayerDataService.ownsPass(player, "DoubleLuck") then
 		luck *= 2.0
 	end
+	if PlayerDataService.hasSkill(player, "Scav_MutationLuck") then
+		luck += 0.25
+	end
 	return luck
 end
 
@@ -492,6 +495,14 @@ function TitanSpawnerService.damagePart(player: Player, part: BasePart, damage: 
 			MutationConfig.applyVisuals(part, mut)
 			CarryService.registerDrop(part, dropItem)
 
+			if PlayerDataService.hasSkill(player, "Scav_DoubleDrop") and math.random() < 0.10 then
+				local bonusPart = part:Clone()
+				bonusPart.CFrame = part.CFrame * CFrame.new(1.5, 1.0, 0)
+				bonusPart.Parent = part.Parent
+				CarryService.registerDrop(bonusPart, table.clone(dropItem))
+				PlayerDataService.sendToast(player, "Doppel-Bergung! +1 Bonus-Schrott!", Color3.fromRGB(115, 245, 165))
+			end
+
 			local outward = part.Position - TitanConfig.PIT_CENTER
 			if outward.Magnitude > 0.1 then
 				part.AssemblyLinearVelocity = outward.Unit * 16 + Vector3.new(0, 14, 0)
@@ -560,6 +571,10 @@ function TitanSpawnerService.damagePart(player: Player, part: BasePart, damage: 
 			MutationConfig.applyVisuals(part, mut)
 			CarryService.registerDrop(part, coreDrop)
 			part.AssemblyLinearVelocity = Vector3.new(0, 18, 12)
+
+			PlayerDataService.addSkillPoints(player, 1)
+			PlayerDataService.sync(player)
+			PlayerDataService.sendToast(player, "+1 Skill-Punkt (Titan-Kern geerntet)!", Color3.fromRGB(255, 215, 70))
 
 			for _, p in ipairs(Players:GetPlayers()) do
 				PlayerDataService.sendToast(

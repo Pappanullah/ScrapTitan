@@ -124,7 +124,11 @@ function SabotageService.init(): ()
 			return
 		end
 
-		attackerSession.snatchCooldownUntil = now + TitanConfig.MAGNET_SNATCH_COOLDOWN
+		local snatchCd = TitanConfig.MAGNET_SNATCH_COOLDOWN
+		if PlayerDataService.hasSkill(attacker, "Phan_Cooldown") then
+			snatchCd *= 0.75
+		end
+		attackerSession.snatchCooldownUntil = now + snatchCd
 		attackerSession.snatchImmuneUntil = now + TitanConfig.SNATCH_IMMUNITY_DURATION
 
 		-- Kleiner EMP-Schubser für das Opfer

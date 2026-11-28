@@ -116,8 +116,9 @@ local function _useEmp(player: Player, hrp: BasePart, aimPos: Vector3): boolean
 	return true
 end
 
-local function _useSmoke(hrp: BasePart): boolean
+local function _useSmoke(player: Player, hrp: BasePart): boolean
 	local def = GadgetConfig.GADGETS.SmokeLauncher
+	local duration = def.duration + (if PlayerDataService.hasSkill(player, "Phan_StealthDur") then 3 else 0)
 	local cloud = Instance.new("Part")
 	cloud.Name = "SmokeCloud"
 	cloud.Shape = Enum.PartType.Ball
@@ -142,7 +143,7 @@ local function _useSmoke(hrp: BasePart): boolean
 	emitter.Speed = NumberRange.new(2, 5)
 	emitter.Parent = cloud
 
-	task.delay(def.duration, function()
+	task.delay(duration, function()
 		if cloud.Parent then
 			cloud:Destroy()
 		end
@@ -150,8 +151,9 @@ local function _useSmoke(hrp: BasePart): boolean
 	return true
 end
 
-local function _useHoloDecoy(hrp: BasePart): boolean
+local function _useHoloDecoy(player: Player, hrp: BasePart): boolean
 	local def = GadgetConfig.GADGETS.HoloDecoy
+	local duration = def.duration + (if PlayerDataService.hasSkill(player, "Phan_StealthDur") then 3 else 0)
 	local decoy = Instance.new("Part")
 	decoy.Name = "HoloDecoy"
 	decoy.Size = Vector3.new(2.5, 5.2, 2.5)
@@ -180,7 +182,7 @@ local function _useHoloDecoy(hrp: BasePart): boolean
 	local startAt = os.clock()
 	local conn: RBXScriptConnection
 	conn = RunService.Heartbeat:Connect(function(dt: number)
-		if not decoy.Parent or os.clock() - startAt >= def.duration then
+		if not decoy.Parent or os.clock() - startAt >= duration then
 			conn:Disconnect()
 			if decoy.Parent then
 				decoy:Destroy()
@@ -326,15 +328,19 @@ function GadgetService.init(): ()
 		elseif typedId == "EmpGrenade" then
 			ok = _useEmp(player, hrp, aimPos :: Vector3)
 		elseif typedId == "SmokeLauncher" then
-			ok = _useSmoke(hrp)
+			ok = _useSmoke(player, hrp)
 		elseif typedId == "HoloDecoy" then
-			ok = _useHoloDecoy(hrp)
+			ok = _useHoloDecoy(player, hrp)
 		elseif typedId == "MagnetDrone" then
 			ok = _useMagnetDrone(player, hrp)
 		end
 
 		if ok then
-			playerCooldowns[typedId] = now + GadgetConfig.GADGETS[typedId].cooldown
+			local cd = GadgetConfig.GADGETS[typedId].cooldown
+			if typedId == "GrappleHook" and PlayerDataService.hasSkill(player, "Phan_Cooldown") then
+				cd *= 0.75
+			end
+			playerCooldowns[typedId] = now + cd
 		end
 	end)
 

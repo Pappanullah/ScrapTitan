@@ -262,14 +262,17 @@ function DockDefenseService.init(): ()
 			for owner, rig in pairs(_rigs) do
 				if rig.turretBarrel and rig.turretBarrel.Parent and now >= rig.empDisabledUntil then
 					local dockPos = rig.dockCF.Position
+					local hasPower = PlayerDataService.hasSkill(owner, "Tyc_TurretPower")
+					local turretRange = if hasPower then 28 else 22
+					local slowDur = if hasPower then 3.5 else 2.0
 					for _, candidate in ipairs(Players:GetPlayers()) do
 						if candidate ~= owner then
 							local alive, hrp = SecurityAudit.isAlive(candidate)
-							if alive and hrp and (hrp.Position - dockPos).Magnitude <= 22 then
+							if alive and hrp and (hrp.Position - dockPos).Magnitude <= turretRange then
 								local hum = candidate.Character and candidate.Character:FindFirstChildOfClass("Humanoid")
 								if hum then
 									hum.WalkSpeed = 9
-									task.delay(2.0, function()
+									task.delay(slowDur, function()
 										if candidate.Parent == Players then
 											CarryService.recalculateWalkSpeed(candidate)
 										end

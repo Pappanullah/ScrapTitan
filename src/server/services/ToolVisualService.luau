@@ -88,7 +88,7 @@ function ToolVisualService.refreshTool(player: Player): ()
 	)
 
 	-- Leuchtende Energiezelle
-	_addToolPart(
+	local energyCell = _addToolPart(
 		model,
 		hand,
 		"EnergyCell",
@@ -97,6 +97,21 @@ function ToolVisualService.refreshTool(player: Player): ()
 		tierDef.accentColor,
 		Enum.Material.Neon
 	)
+
+	-- Rebirth-Aura auf dem Cutter (ab Lizenz I Gold, ab Lizenz V Abyssal-Violett)
+	local rebirths = PlayerDataService.getRebirths(player)
+	if rebirths >= 1 then
+		local auraColor = if rebirths >= 5 then Color3.fromRGB(185, 85, 255) else Color3.fromRGB(255, 215, 70)
+		local aura = Instance.new("ParticleEmitter")
+		aura.Name = "RebirthCutterAura"
+		aura.Color = ColorSequence.new(auraColor)
+		aura.Size = NumberSequence.new(0.22, 0)
+		aura.Transparency = NumberSequence.new(0.25, 1)
+		aura.Lifetime = NumberRange.new(0.45, 0.85)
+		aura.Rate = if rebirths >= 5 then 18 else 11
+		aura.Speed = NumberRange.new(1, 2.5)
+		aura.Parent = energyCell
+	end
 
 	-- Lauf / Barrel
 	local barrelZ = -(0.65 + tierDef.barrelLength * 0.5)

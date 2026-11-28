@@ -44,6 +44,9 @@ export type PlayerStatePayload = {
 	quests: { [string]: QuestStatus },
 	discoveredIndex: { [string]: boolean },
 	indexBonusPercent: number,
+	rebirths: number,
+	skillPoints: number,
+	unlockedSkills: { [string]: boolean },
 }
 
 export type TitanStatePayload = {
@@ -211,6 +214,9 @@ local REMOTE_NAMES: { string } = {
 	"ServerEventBanner",
 	"StarterPackOffer",
 	"Toast",
+	"UnlockSkill",
+	"RespecSkills",
+	"RequestRebirth",
 }
 
 local Remotes = {}

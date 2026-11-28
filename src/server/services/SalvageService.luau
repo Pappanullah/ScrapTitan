@@ -49,6 +49,14 @@ function SalvageService.init(): ()
 		local damage = Upgrades.getValue("CutterPower", cutterLevel)
 			* WorldEventService.getActiveCutDamageMultiplier()
 			* CrewService.getCoopCutMultiplier(player)
+		if PlayerDataService.hasSkill(player, "Scav_CutSpeed") then
+			damage *= 1.15
+		end
+		local skillCrit = false
+		if PlayerDataService.hasSkill(player, "Scav_CritChance") and math.random() < 0.20 then
+			damage *= 2.0
+			skillCrit = true
+		end
 		local tierDef = ToolTiers.getForLevel(cutterLevel)
 
 		local hitAccepted, detached, hpRatio, isCrit = false, false, 1, false
@@ -57,6 +65,7 @@ function SalvageService.init(): ()
 		else
 			hitAccepted, detached, hpRatio, isCrit = TitanSpawnerService.damagePart(player, targetPart, damage)
 		end
+		isCrit = isCrit or skillCrit
 
 		if hitAccepted then
 			AnalyticsService.logOnboardingStep(player, 2, "FirstCut")

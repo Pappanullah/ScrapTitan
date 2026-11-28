@@ -13,6 +13,7 @@ local AnalyticsService = require(script.Parent:WaitForChild("AnalyticsService"))
 local PlayerDataService = require(script.Parent:WaitForChild("PlayerDataService"))
 local CarryService = require(script.Parent:WaitForChild("CarryService"))
 local CoreAlarmService = require(script.Parent:WaitForChild("CoreAlarmService"))
+local DockTrophyService = require(script.Parent:WaitForChild("DockTrophyService"))
 local CrewService = require(script.Parent:WaitForChild("CrewService"))
 local QuestService = require(script.Parent:WaitForChild("QuestService"))
 local SecurityAudit = require(script.Parent:WaitForChild("SecurityAudit"))
@@ -207,8 +208,9 @@ local function _handleSocketPrompt(dock: DockSlot, socketIndex: number, player: 
 			return
 		end
 
-		-- Tresor-Sockel (+3s Vorwarnzeit bevor Diebstahl durchgeht)
+		-- Tresor-Sockel (+3s Vorwarnzeit bevor Diebstahl durchgeht; -50% mit Tresor-Knacker)
 		if PlayerDataService.ownsDefense(owner, "VaultSocket") then
+			local breachTime = if PlayerDataService.hasSkill(player, "Phan_VaultBreak") then 1.5 else 3.0
 			local breachAttr = "VaultBreach_" .. tostring(player.UserId)
 			local breachAt = (dock.sockets[socketIndex].pedestal:GetAttribute(breachAttr) :: number?) or 0
 			local nowTime = os.clock()
@@ -216,7 +218,7 @@ local function _handleSocketPrompt(dock: DockSlot, socketIndex: number, player: 
 				dock.sockets[socketIndex].pedestal:SetAttribute(breachAttr, nowTime)
 				PlayerDataService.sendToast(
 					player,
-					"Tresor-Sockel! Warte 3s und drücke erneut zum Klauen!",
+					string.format("Tresor-Sockel! Warte %.1fs und drücke erneut zum Klauen!", breachTime),
 					Color3.fromRGB(245, 200, 65)
 				)
 				PlayerDataService.sendToast(
@@ -225,10 +227,10 @@ local function _handleSocketPrompt(dock: DockSlot, socketIndex: number, player: 
 					Color3.fromRGB(255, 85, 85)
 				)
 				return
-			elseif nowTime - breachAt < 3.0 then
+			elseif nowTime - breachAt < breachTime then
 				PlayerDataService.sendToast(
 					player,
-					string.format("Tresor wird geknackt... noch %.1fs!", 3.0 - (nowTime - breachAt)),
+					string.format("Tresor wird geknackt... noch %.1fs!", breachTime - (nowTime - breachAt)),
 					Color3.fromRGB(245, 200, 65)
 				)
 				return
@@ -516,24 +518,30 @@ local function _buildArena(): ()
 		)
 
 		local sockets: { SocketVisual } = {}
-		for s = 1, TitanConfig.SOCKET_COUNT do
-			local xOffset = 1.5 + (s - 1) * 3.8
+		for s = 1, TitanConfig.SOCKET_COUNT + 1 do
+			local xOffset = if s <= TitanConfig.SOCKET_COUNT then (1.5 + (s - 1) * 3.8) else -1.8
 			local pedestal = Instance.new("Part")
 			pedestal.Name = "Socket_" .. tostring(s)
 			pedestal.Size = Vector3.new(2.8, 1.8, 2.8)
 			pedestal.CFrame = dockCF * CFrame.new(xOffset, 1.5, -5.5)
 			pedestal.Anchored = true
 			pedestal.Material = Enum.Material.Metal
-			pedestal.Color = Color3.fromRGB(45, 95, 120)
+			pedestal.Color = if s <= TitanConfig.SOCKET_COUNT
+				then Color3.fromRGB(45, 95, 120)
+				else Color3.fromRGB(30, 35, 42)
+			pedestal.Transparency = if s <= TitanConfig.SOCKET_COUNT then 0 else 0.72
 			pedestal.Parent = dockModel
 
 			local prompt = Instance.new("ProximityPrompt")
 			prompt.Name = "SocketPrompt"
 			prompt.ActionText = "Kern platzieren"
-			prompt.ObjectText = string.format("Sockel %d (Leer)", s)
+			prompt.ObjectText = if s <= TitanConfig.SOCKET_COUNT
+				then string.format("Sockel %d (Leer)", s)
+				else "Bonus-Sockel 4 (Tycoon-Skill)"
 			prompt.MaxActivationDistance = 9
 			prompt.HoldDuration = 0
 			prompt.RequiresLineOfSight = false
+			prompt.Enabled = s <= TitanConfig.SOCKET_COUNT
 			prompt.Parent = pedestal
 
 			local socketLabel = _createBillboard(
@@ -640,6 +648,38 @@ local function _updateDockShieldVisual(dock: DockSlot): ()
 	end
 end
 
+function DockService.refreshBonusSocket(player: Player): ()
+	local session = PlayerDataService.get(player)
+	if not session or session.dockIndex <= 0 then
+		return
+	end
+	local dock = _docks[session.dockIndex]
+	if not dock then
+		return
+	end
+	local bonusIdx = TitanConfig.SOCKET_COUNT + 1
+	local bonusSocket = dock.sockets[bonusIdx]
+	if not bonusSocket then
+		return
+	end
+
+	local unlocked = PlayerDataService.hasSkill(player, "Tyc_BonusSocket")
+	bonusSocket.pedestal.Transparency = if unlocked then 0 else 0.72
+	bonusSocket.pedestal.Color = if unlocked then Color3.fromRGB(165, 130, 40) else Color3.fromRGB(30, 35, 42)
+	bonusSocket.prompt.Enabled = unlocked
+
+	if not unlocked and session.socketCores[bonusIdx] then
+		local removedCore = session.socketCores[bonusIdx]
+		PlayerDataService.persistSocketCore(player, bonusIdx, nil)
+		if removedCore then
+			table.insert(session.profile.coreInventory, removedCore)
+		end
+	end
+
+	_refreshSocketVisual(dock, bonusIdx, player)
+	_updateDockShieldVisual(dock)
+end
+
 function DockService.refreshDockShieldVisual(player: Player): ()
 	for _, dock in ipairs(_docks) do
 		if dock.owner == player then
@@ -683,9 +723,11 @@ local function _assignDock(player: Player): ()
 			session.dockIndex = dock.index
 			dock.ownerLabel.Text = string.format("DOCK #%d — %s", dock.index, player.DisplayName)
 			dock.ownerLabel.TextColor3 = Color3.fromRGB(115, 220, 255)
-			for sIdx = 1, TitanConfig.SOCKET_COUNT do
+			for sIdx = 1, TitanConfig.SOCKET_COUNT + 1 do
 				_refreshSocketVisual(dock, sIdx, player)
 			end
+			DockService.refreshBonusSocket(player)
+			DockTrophyService.refreshTrophy(player)
 			_updateDockShieldVisual(dock)
 			PlayerDataService.sync(player)
 			return
@@ -719,9 +761,16 @@ local function _releaseDock(player: Player): ()
 			dock.owner = nil
 			dock.ownerLabel.Text = string.format("DOCK #%d (Frei)", dock.index)
 			dock.ownerLabel.TextColor3 = Color3.fromRGB(220, 225, 235)
-			for sIdx = 1, TitanConfig.SOCKET_COUNT do
+			for sIdx = 1, TitanConfig.SOCKET_COUNT + 1 do
 				_refreshSocketVisual(dock, sIdx, nil)
 			end
+			local bonusSocket = dock.sockets[TitanConfig.SOCKET_COUNT + 1]
+			if bonusSocket then
+				bonusSocket.pedestal.Transparency = 0.72
+				bonusSocket.pedestal.Color = Color3.fromRGB(30, 35, 42)
+				bonusSocket.prompt.Enabled = false
+			end
+			DockTrophyService.clearDock(dock.index)
 			_updateDockShieldVisual(dock)
 		end
 	end

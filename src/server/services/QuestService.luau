@@ -76,12 +76,13 @@ function QuestService.init(): ()
 
 		session.profile.questClaimed[typedId] = true
 		PlayerDataService.addCash(player, def.rewardCash)
+		PlayerDataService.addSkillPoints(player, 1)
 		AnalyticsService.logEconomySource(player, def.rewardCash, "QuestReward", typedId)
 		DataService.savePlayer(player)
 		PlayerDataService.sync(player)
 		PlayerDataService.sendToast(
 			player,
-			string.format("Quest-Belohnung: +$%d!", def.rewardCash),
+			string.format("Quest-Belohnung: +$%d & +1 Skill-Punkt!", def.rewardCash),
 			Color3.fromRGB(100, 255, 145)
 		)
 	end)

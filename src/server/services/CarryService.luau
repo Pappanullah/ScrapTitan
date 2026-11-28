@@ -77,7 +77,7 @@ function CarryService.recalculateWalkSpeed(player: Player): ()
 	local maxWeight = math.max(1, PlayerDataService.getMaxWeight(player))
 	local ratio = math.clamp(currentWeight / maxWeight, 0, 1)
 	local coreMult = if PlayerDataService.isCarryingCore(player)
-		then TitanConfig.CORE_CARRY_SLOW_MULTIPLIER
+		then (if PlayerDataService.hasSkill(player, "Phan_CoreSpeed") then 0.90 else TitanConfig.CORE_CARRY_SLOW_MULTIPLIER)
 		else 1
 
 	humanoid.WalkSpeed = math.max(6, baseSpeed * (1 - 0.45 * ratio) * coreMult)

@@ -29,6 +29,9 @@ export type ProfileData = {
 	ownedDefenses: { [string]: boolean },
 	questProgress: { [string]: number },
 	questClaimed: { [string]: boolean },
+	rebirths: number,
+	skillPoints: number,
+	unlockedSkills: { [string]: boolean },
 }
 
 type SessionWrapper = {
@@ -38,7 +41,7 @@ type SessionWrapper = {
 }
 
 local STORE_NAME = "ScrapTitan_Prod_v1"
-local SCHEMA_VERSION = 2
+local SCHEMA_VERSION = 3
 
 local DataService = {}
 local _sessions: { [Player]: SessionWrapper } = {}
@@ -73,6 +76,9 @@ local function _createTemplate(): ProfileData
 		ownedDefenses = {},
 		questProgress = {},
 		questClaimed = {},
+		rebirths = 0,
+		skillPoints = 0,
+		unlockedSkills = {},
 	}
 end
 
@@ -136,6 +142,19 @@ local function _migrateProfile(raw: { [string]: any }?): ProfileData
 	end
 	if type(raw.questClaimed) == "table" then
 		data.questClaimed = raw.questClaimed
+	end
+	if type(raw.rebirths) == "number" and raw.rebirths == raw.rebirths then
+		data.rebirths = math.clamp(math.floor(raw.rebirths), 0, 10)
+	end
+	if type(raw.skillPoints) == "number" and raw.skillPoints == raw.skillPoints then
+		data.skillPoints = math.max(0, math.floor(raw.skillPoints))
+	end
+	if type(raw.unlockedSkills) == "table" then
+		for k, v in pairs(raw.unlockedSkills) do
+			if type(k) == "string" and v == true then
+				data.unlockedSkills[k] = true
+			end
+		end
 	end
 
 	data.schemaVersion = SCHEMA_VERSION
