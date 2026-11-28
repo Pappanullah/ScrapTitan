@@ -19,10 +19,16 @@ type UpgradeRowRefs = {
 local _localPlayer = Players.LocalPlayer
 local _onCutHoldChanged: ((boolean) -> ())? = nil
 local _onSnatchPressed: (() -> ())? = nil
+local _onBoostPressed: (() -> ())? = nil
 
-function DebugHud.init(onCutHoldChanged: (boolean) -> (), onSnatchPressed: (() -> ())?): ()
+function DebugHud.init(
+	onCutHoldChanged: (boolean) -> (),
+	onSnatchPressed: (() -> ())?,
+	onBoostPressed: (() -> ())?
+): ()
 	_onCutHoldChanged = onCutHoldChanged
 	_onSnatchPressed = onSnatchPressed
+	_onBoostPressed = onBoostPressed
 
 	local playerGui = _localPlayer:WaitForChild("PlayerGui")
 	local existing = playerGui:FindFirstChild("ScrapTitanDebugHud")
@@ -34,7 +40,21 @@ function DebugHud.init(onCutHoldChanged: (boolean) -> (), onSnatchPressed: (() -
 	screenGui.Name = "ScrapTitanDebugHud"
 	screenGui.ResetOnSpawn = false
 	screenGui.IgnoreGuiInset = false
+	screenGui.ScreenInsets = Enum.ScreenInsets.DeviceSafeInsets
 	screenGui.Parent = playerGui
+
+	-- Dynamisches UIScale für Mobile / Tablet / Desktop
+	local uiScale = Instance.new("UIScale")
+	uiScale.Parent = screenGui
+	local function _updateScale(): ()
+		local cam = workspace.CurrentCamera
+		local width = if cam then cam.ViewportSize.X else 1280
+		uiScale.Scale = if width < 820 then 0.76 elseif width < 1100 then 0.88 else 1.0
+	end
+	_updateScale()
+	if workspace.CurrentCamera then
+		workspace.CurrentCamera:GetPropertyChangedSignal("ViewportSize"):Connect(_updateScale)
+	end
 
 	-- 1. Top Center: Titan Stabilitätsbalken
 	local titanFrame = Instance.new("Frame")
@@ -408,6 +428,52 @@ function DebugHud.init(onCutHoldChanged: (boolean) -> (), onSnatchPressed: (() -
 			_onSnatchPressed()
 		end
 	end)
+
+	-- 4c. Jetpack/Boost Touch-Button über CUT [E]
+	local boostButton = Instance.new("TextButton")
+	boostButton.Name = "BoostButton"
+	boostButton.Size = UDim2.fromOffset(120, 44)
+	boostButton.Position = UDim2.new(1, -138, 1, -126)
+	boostButton.BackgroundColor3 = Color3.fromRGB(220, 165, 45)
+	boostButton.Text = "BOOST [SHIFT]"
+	boostButton.TextColor3 = Color3.fromRGB(255, 255, 255)
+	boostButton.TextScaled = true
+	boostButton.Font = Enum.Font.GothamBold
+	boostButton.Parent = screenGui
+
+	local boostCorner = Instance.new("UICorner")
+	boostCorner.CornerRadius = UDim.new(0, 10)
+	boostCorner.Parent = boostButton
+
+	boostButton.Activated:Connect(function()
+		if _onBoostPressed then
+			_onBoostPressed()
+		end
+	end)
+
+	-- 4d. Optionales TopbarPlus-Menü (falls Wally-Package installiert ist)
+	local packages = ReplicatedStorage:FindFirstChild("Packages")
+	local topbarModule = if packages then packages:FindFirstChild("TopbarPlus") else nil
+	if topbarModule and topbarModule:IsA("ModuleScript") then
+		local okTop, Icon = pcall(require, topbarModule)
+		if okTop and type(Icon) == "table" and type(Icon.new) == "function" then
+			local upgIcon = Icon.new():setLabel("Upgrades")
+			upgIcon:bindEvent("selected", function()
+				upgradeFrame.Visible = true
+			end)
+			upgIcon:bindEvent("deselected", function()
+				upgradeFrame.Visible = false
+			end)
+
+			local crateIcon = Icon.new():setLabel("Crate & Codes")
+			crateIcon:bindEvent("selected", function()
+				crateFrame.Visible = true
+			end)
+			crateIcon:bindEvent("deselected", function()
+				crateFrame.Visible = false
+			end)
+		end
+	end
 
 	-- 5. Bottom Center: Toast-Meldungen
 	local toastLabel = Instance.new("TextLabel")
