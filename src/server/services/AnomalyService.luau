@@ -18,6 +18,7 @@ local _model: Model? = nil
 local _bodyPart: BasePart? = nil
 local _conePart: BasePart? = nil
 local _orbitAngle = 0
+local _speedMultiplier = 1.0
 local _exposure: { [Player]: number } = {}
 local _heartbeatConn: RBXScriptConnection? = nil
 
@@ -111,11 +112,12 @@ local function _isPlayerInBeam(body: BasePart, player: Player): boolean
 	return hit == nil
 end
 
-function AnomalyService.startPatrol(): ()
+function AnomalyService.startPatrol(speedMultiplier: number?): ()
 	if _active then
 		return
 	end
 	_active = true
+	_speedMultiplier = speedMultiplier or 1.0
 	table.clear(_exposure)
 	_spawnModel()
 
@@ -130,7 +132,7 @@ function AnomalyService.startPatrol(): ()
 
 		local body = _bodyPart :: BasePart
 		local cone = _conePart :: BasePart
-		_orbitAngle += dt * 0.75
+		_orbitAngle += dt * 0.75 * _speedMultiplier
 
 		local orbitPos = TitanConfig.PIT_CENTER
 			+ Vector3.new(

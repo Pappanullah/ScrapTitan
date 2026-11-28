@@ -7,6 +7,7 @@ local Workspace = game:GetService("Workspace")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Monetization = require(Shared:WaitForChild("config"):WaitForChild("Monetization"))
+local MutationConfig = require(Shared:WaitForChild("config"):WaitForChild("MutationConfig"))
 local TitanConfig = require(Shared:WaitForChild("config"):WaitForChild("TitanConfig"))
 local Upgrades = require(Shared:WaitForChild("config"):WaitForChild("Upgrades"))
 local Remotes = require(Shared:WaitForChild("network"):WaitForChild("Remotes"))
@@ -112,8 +113,9 @@ function CarryService.updateCarryVisuals(player: Player): ()
 		local block = Instance.new("Part")
 		block.Name = "CarryBlock_" .. tostring(i)
 		block.Size = if item.isCore then Vector3.new(1.5, 1.5, 1.5) else Vector3.new(1.3, 0.7, 1.3)
-		block.Color = if item.isCore then Color3.fromRGB(0, 235, 255) else Color3.fromRGB(205, 135, 65)
-		block.Material = if item.isCore then Enum.Material.Neon else Enum.Material.Metal
+		block.Color = item.mutationColor
+			or (if item.isCore then Color3.fromRGB(0, 235, 255) else Color3.fromRGB(205, 135, 65))
+		block.Material = if item.isCore or item.mutationColor then Enum.Material.Neon else Enum.Material.Metal
 		block.CanCollide = false
 		block.Massless = true
 		block.CFrame = hrp.CFrame * CFrame.new(0, -0.4 + (i - 1) * 0.85, 1.4)
@@ -226,9 +228,13 @@ end
 function CarryService.spawnDropAtPosition(item: CarriedItem, position: Vector3): ()
 	local part = Instance.new("Part")
 	part.Size = if item.isCore then Vector3.new(2.6, 2.6, 2.6) else Vector3.new(2.2, 1.5, 2.2)
-	part.Color = if item.isCore then Color3.fromRGB(0, 235, 255) else Color3.fromRGB(205, 135, 65)
+	part.Color = item.mutationColor
+		or (if item.isCore then Color3.fromRGB(0, 235, 255) else Color3.fromRGB(205, 135, 65))
 	part.Material = if item.isCore then Enum.Material.Neon else Enum.Material.Metal
 	part.Position = position
+	if item.mutationId then
+		MutationConfig.applyVisuals(part, MutationConfig.get(item.mutationId))
+	end
 	CarryService.registerDrop(part, item)
 end
 

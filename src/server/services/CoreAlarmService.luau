@@ -11,7 +11,7 @@ local PlayerDataService = require(script.Parent:WaitForChild("PlayerDataService"
 local CoreAlarmService = {}
 
 local _alarmActive = false
-local _onAlarmChanged: ((boolean) -> ())? = nil
+local _onAlarmChanged: ((boolean, number?) -> ())? = nil
 
 local function _getCarrierUserIds(): { number }
 	local ids: { number } = {}
@@ -54,7 +54,7 @@ local function _broadcastAlarmState(): ()
 	Remotes.get("CoreAlarmState"):FireAllClients(payload)
 end
 
-function CoreAlarmService.setOnAlarmChanged(fn: (boolean) -> ()): ()
+function CoreAlarmService.setOnAlarmChanged(fn: (boolean, number?) -> ()): ()
 	_onAlarmChanged = fn
 end
 
@@ -69,13 +69,13 @@ function CoreAlarmService.refreshCoreCarriers(): ()
 	_broadcastAlarmState()
 end
 
-function CoreAlarmService.startAlarm(): ()
+function CoreAlarmService.startAlarm(anomalySpeed: number?): ()
 	if _alarmActive then
 		return
 	end
 	_alarmActive = true
 	if _onAlarmChanged then
-		_onAlarmChanged(true)
+		_onAlarmChanged(true, anomalySpeed)
 	end
 	CoreAlarmService.refreshCoreCarriers()
 end
@@ -86,7 +86,7 @@ function CoreAlarmService.stopAlarm(): ()
 	end
 	_alarmActive = false
 	if _onAlarmChanged then
-		_onAlarmChanged(false)
+		_onAlarmChanged(false, nil)
 	end
 	CoreAlarmService.refreshCoreCarriers()
 end

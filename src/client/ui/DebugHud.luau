@@ -576,9 +576,19 @@ function DebugHud.init(
 	Remotes.get("TitanStateSync").OnClientEvent:Connect(function(payload: Remotes.TitanStatePayload)
 		if payload.active then
 			titanBarFill.Size = UDim2.fromScale(math.clamp(payload.integrityPercent / 100, 0, 1), 1)
-			if payload.coreExposed then
+			if payload.collapseCountdown > 0 then
 				titanLabel.Text = string.format(
-					"CORE EXPOSED! (%d/%d Teile)",
+					"EINSTURZ IN %ds! (%s)",
+					payload.collapseCountdown,
+					payload.titanName
+				)
+				titanLabel.TextColor3 = Color3.fromRGB(255, 85, 85)
+				titanBarFill.BackgroundColor3 = Color3.fromRGB(255, 70, 70)
+			elseif payload.coreExposed then
+				titanLabel.Text = string.format(
+					"CORE EXPOSED! %s [%s] (%d/%d)",
+					payload.titanName,
+					payload.rarityLabel,
 					payload.remainingBreakGroups,
 					payload.totalBreakGroups
 				)
@@ -586,8 +596,9 @@ function DebugHud.init(
 				titanBarFill.BackgroundColor3 = Color3.fromRGB(0, 235, 255)
 			else
 				titanLabel.Text = string.format(
-					"%s — %d%% (%d/%d Teile)",
+					"%s [%s] — %d%% (%d/%d)",
 					payload.titanName,
+					payload.rarityLabel,
 					payload.integrityPercent,
 					payload.remainingBreakGroups,
 					payload.totalBreakGroups
@@ -599,6 +610,18 @@ function DebugHud.init(
 			titanBarFill.Size = UDim2.fromScale(0, 1)
 			titanLabel.Text = string.format("Neuer Titan in %ds...", payload.nextSpawnIn)
 			titanLabel.TextColor3 = Color3.fromRGB(140, 220, 255)
+		end
+
+		if payload.acidRising then
+			alarmBanner.Text = string.format("SÄURE STEIGT (Y=%.1f)! HOCH AUF GERÜSTE / ZIPLINES!", payload.acidLevel)
+			alarmBanner.BackgroundColor3 = Color3.fromRGB(35, 130, 45)
+			alarmBanner.Visible = true
+		elseif payload.coreExposed then
+			alarmBanner.Text = "CORE ALARM AKTIV — WÄCHTER & KLAU-CHAOS!"
+			alarmBanner.BackgroundColor3 = Color3.fromRGB(165, 25, 25)
+			alarmBanner.Visible = true
+		else
+			alarmBanner.Visible = false
 		end
 	end)
 end

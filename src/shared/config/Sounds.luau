@@ -12,6 +12,10 @@ export type SoundKey =
 	| "ANOMALY_HIT"
 	| "MYTHIC_DROP"
 	| "JETPACK_BOOST"
+	| "TITAN_IMPACT"
+	| "ZIPLINE_WHOOSH"
+	| "JUMP_PAD_BOUNCE"
+	| "ABYSSAL_WHISPER"
 	| "UI_CLICK"
 
 export type SoundSpec = {
@@ -90,6 +94,30 @@ Sounds.SLOTS = table.freeze({
 		volume = 0.45,
 		pitch = 1.15,
 		jitter = 0.08,
+	}),
+	TITAN_IMPACT = table.freeze({
+		id = "rbxassetid://9114222045",
+		volume = 0.9,
+		pitch = 0.45,
+		jitter = 0.03,
+	}),
+	ZIPLINE_WHOOSH = table.freeze({
+		id = "rbxassetid://9114222045",
+		volume = 0.5,
+		pitch = 1.4,
+		jitter = 0.05,
+	}),
+	JUMP_PAD_BOUNCE = table.freeze({
+		id = "rbxassetid://9114222045",
+		volume = 0.55,
+		pitch = 1.6,
+		jitter = 0.06,
+	}),
+	ABYSSAL_WHISPER = table.freeze({
+		id = "rbxassetid://9114222045",
+		volume = 0.4,
+		pitch = 0.5,
+		jitter = 0.04,
 	}),
 	UI_CLICK = table.freeze({
 		id = "rbxassetid://9114222045",

@@ -9,6 +9,8 @@ export type CarriedItem = {
 	weight: number,
 	isCore: boolean,
 	passiveCashPerSec: number,
+	mutationId: string?,
+	mutationColor: Color3?,
 }
 
 export type PlayerStatePayload = {
@@ -33,13 +35,26 @@ export type PlayerStatePayload = {
 
 export type TitanStatePayload = {
 	active: boolean,
+	classId: string,
 	titanName: string,
+	rarityLabel: string,
+	cashMultiplier: number,
 	integrityPercent: number,
 	remainingBreakGroups: number,
 	totalBreakGroups: number,
 	coreExposed: boolean,
 	coreHarvested: boolean,
 	nextSpawnIn: number,
+	collapseCountdown: number,
+	acidLevel: number,
+	acidRising: boolean,
+}
+
+export type TitanImpactPayload = {
+	position: Vector3,
+	titanName: string,
+	rarityLabel: string,
+	accentColor: Color3,
 }
 
 export type ToastPayload = {
@@ -84,6 +99,7 @@ local REMOTE_NAMES: { string } = {
 	"SetGiftTarget",
 	"StateSync",
 	"TitanStateSync",
+	"TitanImpact",
 	"CoreAlarmState",
 	"SabotageFeedback",
 	"CutFeedback",

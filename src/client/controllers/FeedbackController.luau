@@ -263,6 +263,49 @@ function FeedbackController.init(): ()
 			)
 		end
 	end)
+
+	Remotes.get("TitanImpact").OnClientEvent:Connect(function(payload: Remotes.TitanImpactPayload)
+		FeedbackController.playSfx("TITAN_IMPACT")
+		FeedbackController.shake(1.15, 1.0)
+		FeedbackController.showGlobalBanner(
+			string.format("NEUER TITAN: %s", string.upper(payload.titanName)),
+			string.format("Klasse: %s — Ab in die Grube!", payload.rarityLabel),
+			payload.accentColor
+		)
+
+		-- Schockwellen-Ring & Staubwolke am Einschlagpunkt
+		local ring = Instance.new("Part")
+		ring.Name = "TitanImpactRing"
+		ring.Shape = Enum.PartType.Cylinder
+		ring.Size = Vector3.new(0.6, 10, 10)
+		ring.CFrame = CFrame.new(payload.position + Vector3.new(0, 0.8, 0)) * CFrame.Angles(0, 0, math.rad(90))
+		ring.Anchored = true
+		ring.CanCollide = false
+		ring.CanQuery = false
+		ring.Material = Enum.Material.Neon
+		ring.Color = payload.accentColor
+		ring.Transparency = 0.25
+		ring.Parent = Workspace
+
+		local dust = Instance.new("ParticleEmitter")
+		dust.Color = ColorSequence.new(Color3.fromRGB(160, 155, 145))
+		dust.Size = NumberSequence.new(4, 10)
+		dust.Lifetime = NumberRange.new(0.8, 1.4)
+		dust.Rate = 0
+		dust.Speed = NumberRange.new(18, 38)
+		dust.Parent = ring
+		dust:Emit(45)
+
+		local t = TweenService:Create(
+			ring,
+			TweenInfo.new(0.75, Enum.EasingStyle.Quad, Enum.EasingDirection.Out),
+			{ Size = Vector3.new(0.4, 95, 95), Transparency = 1 }
+		)
+		t:Play()
+		t.Completed:Connect(function()
+			ring:Destroy()
+		end)
+	end)
 end
 
 return FeedbackController

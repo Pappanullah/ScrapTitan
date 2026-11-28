@@ -15,6 +15,7 @@ local CarryService = require(ServicesFolder:WaitForChild("CarryService"))
 local MonetizationService = require(ServicesFolder:WaitForChild("MonetizationService"))
 local CoreAlarmService = require(ServicesFolder:WaitForChild("CoreAlarmService"))
 local AnomalyService = require(ServicesFolder:WaitForChild("AnomalyService"))
+local WorldBuilderService = require(ServicesFolder:WaitForChild("WorldBuilderService"))
 local DockService = require(ServicesFolder:WaitForChild("DockService"))
 local TitanSpawnerService = require(ServicesFolder:WaitForChild("TitanSpawnerService"))
 local SalvageService = require(ServicesFolder:WaitForChild("SalvageService"))
@@ -33,18 +34,20 @@ AnomalyService.init()
 
 CarryService.setOnCoreCarrierChanged(CoreAlarmService.refreshCoreCarriers)
 CarryService.setOnPlayerDied(DockService.triggerKoShieldOutage)
-CoreAlarmService.setOnAlarmChanged(function(active: boolean)
+CoreAlarmService.setOnAlarmChanged(function(active: boolean, anomalySpeed: number?)
+	WorldBuilderService.setAcidRising(active)
 	if active then
-		AnomalyService.startPatrol()
+		AnomalyService.startPatrol(anomalySpeed)
 	else
 		AnomalyService.stopPatrol()
 	end
 end)
 
+WorldBuilderService.init()
 DockService.init()
 TitanSpawnerService.init()
 SalvageService.init()
 UpgradeService.init()
 SabotageService.init()
 
-print(string.format("[ScrapTitan/Server] %s v%s — Phase 4 Production Hardening bereit.", GameInfo.NAME, GameInfo.VERSION))
+print(string.format("[ScrapTitan/Server] %s v%s — Overhaul 1 Welt & Titan-Vielfalt bereit.", GameInfo.NAME, GameInfo.VERSION))

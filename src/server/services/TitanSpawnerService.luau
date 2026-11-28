@@ -2,15 +2,19 @@
 
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local RunService = game:GetService("RunService")
 local Workspace = game:GetService("Workspace")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
+local Monetization = require(Shared:WaitForChild("config"):WaitForChild("Monetization"))
+local MutationConfig = require(Shared:WaitForChild("config"):WaitForChild("MutationConfig"))
 local TitanConfig = require(Shared:WaitForChild("config"):WaitForChild("TitanConfig"))
 local Remotes = require(Shared:WaitForChild("network"):WaitForChild("Remotes"))
 
 local PlayerDataService = require(script.Parent:WaitForChild("PlayerDataService"))
 local CarryService = require(script.Parent:WaitForChild("CarryService"))
 local CoreAlarmService = require(script.Parent:WaitForChild("CoreAlarmService"))
+local WorldBuilderService = require(script.Parent:WaitForChild("WorldBuilderService"))
 
 type PartHealthUI = {
 	fill: Frame,
@@ -20,9 +24,10 @@ type PartHealthUI = {
 local TitanSpawnerService = {}
 
 local _activeTitanModel: Model? = nil
+local _currentClass: TitanConfig.TitanClassDef = TitanConfig.TITAN_CLASSES.MK1_RostKrake
 local _partUIs: { [BasePart]: PartHealthUI } = {}
 local _titanActive = false
-local _totalBreakGroups = #TitanConfig.BREAK_GROUPS
+local _totalBreakGroups = 14
 local _detachedCount = 0
 local _coreExposed = false
 local _coreHarvested = false
@@ -33,10 +38,10 @@ local _eyeParts: { BasePart } = {}
 
 local function _attachPartGui(part: BasePart, title: string, hp: number, maxHp: number): PartHealthUI
 	local bb = Instance.new("BillboardGui")
-	bb.Size = UDim2.fromOffset(130, 36)
+	bb.Size = UDim2.fromOffset(135, 36)
 	bb.StudsOffset = Vector3.new(0, part.Size.Y * 0.5 + 1.8, 0)
 	bb.AlwaysOnTop = false
-	bb.MaxDistance = 65
+	bb.MaxDistance = 75
 	bb.Parent = part
 
 	local bg = Instance.new("Frame")
@@ -88,15 +93,31 @@ local function _broadcastTitanState(): ()
 		then math.max(0, math.ceil(_nextSpawnAt - os.clock()))
 		else 0
 
+	local collapseCountdown = 0
+	if _titanActive then
+		local remainingLife = TitanConfig.MAX_TITAN_LIFETIME - (os.clock() - _spawnTimestamp)
+		if remainingLife <= TitanConfig.COLLAPSE_WARNING_SECONDS then
+			collapseCountdown = math.max(0, math.ceil(remainingLife))
+		end
+	end
+
+	local acidLevel, acidRising = WorldBuilderService.getAcidState()
+
 	local payload: Remotes.TitanStatePayload = {
 		active = _titanActive,
-		titanName = "ROST-KOLOSS MK-I",
+		classId = _currentClass.id,
+		titanName = _currentClass.displayName,
+		rarityLabel = _currentClass.rarityLabel,
+		cashMultiplier = _currentClass.cashMultiplier,
 		integrityPercent = integrity,
 		remainingBreakGroups = remaining,
 		totalBreakGroups = _totalBreakGroups,
 		coreExposed = _coreExposed,
 		coreHarvested = _coreHarvested,
 		nextSpawnIn = nextSpawnIn,
+		collapseCountdown = collapseCountdown,
+		acidLevel = acidLevel,
+		acidRising = acidRising,
 	}
 
 	Remotes.get("TitanStateSync"):FireAllClients(payload)
@@ -129,13 +150,21 @@ local function _exposeCore(): ()
 	for _, player in ipairs(Players:GetPlayers()) do
 		PlayerDataService.sendToast(
 			player,
-			"CORE EXPOSED! Der Titan-Kern kann jetzt abgetrennt werden!",
+			"CORE EXPOSED! Säure steigt — hoch auf Gerüste & Ziplines!",
 			Color3.fromRGB(255, 90, 90)
 		)
 	end
 
-	CoreAlarmService.startAlarm()
+	CoreAlarmService.startAlarm(_currentClass.anomalySpeed)
 	_broadcastTitanState()
+end
+
+local function _getPlayerLuck(player: Player): number
+	local luck = 1.0
+	if PlayerDataService.ownsPass(player, "DoubleLuck") then
+		luck *= 2.0
+	end
+	return luck
 end
 
 function TitanSpawnerService.spawnTitan(): ()
@@ -144,6 +173,10 @@ function TitanSpawnerService.spawnTitan(): ()
 		_activeTitanModel:Destroy()
 		_activeTitanModel = nil
 	end
+
+	local classDef = TitanConfig.pickRandomClass()
+	_currentClass = classDef
+	_totalBreakGroups = #classDef.breakGroups
 
 	table.clear(_partUIs)
 	table.clear(_eyeParts)
@@ -160,8 +193,8 @@ function TitanSpawnerService.spawnTitan(): ()
 	model.Parent = Workspace
 
 	local origin = TitanConfig.PIT_CENTER
+	local dropOffset = Vector3.new(0, 140, 0)
 
-	-- Statischer Greybox-Rahmen (Beine, Torso-Gerüst, Kopf)
 	local frameSpecs = {
 		{ name = "LeftLegCore", pos = Vector3.new(-6, 3.5, 0), size = Vector3.new(3.2, 7, 3.2) },
 		{ name = "RightLegCore", pos = Vector3.new(6, 3.5, 0), size = Vector3.new(3.2, 7, 3.2) },
@@ -171,36 +204,63 @@ function TitanSpawnerService.spawnTitan(): ()
 		{ name = "Head", pos = Vector3.new(0, 17, 0.5), size = Vector3.new(5.5, 4.5, 5.5) },
 	}
 
-	for _, spec in ipairs(frameSpecs) do
+	local anchorPart: BasePart? = nil
+	for idx, spec in ipairs(frameSpecs) do
 		local framePart = Instance.new("Part")
 		framePart.Name = spec.name
 		framePart.Size = spec.size
-		framePart.Position = origin + spec.pos
+		framePart.Position = origin + spec.pos + dropOffset
 		framePart.Anchored = true
 		framePart.Material = Enum.Material.Concrete
-		framePart.Color = Color3.fromRGB(62, 66, 74)
+		framePart.Color = classDef.frameColor
 		framePart.Parent = model
+		if idx == 1 then
+			anchorPart = framePart
+			model.PrimaryPart = framePart
+		end
 	end
 
-	-- 2 Titan-Augen (leuchten rot bei Core-Expose)
+	-- Klassen-spezifische Silhouette-Akzente
+	if classDef.id == "MK2_UhrwerkEngel" then
+		for _, sx in ipairs({ -12, 12 }) do
+			local strut = Instance.new("Part")
+			strut.Name = "WingStrut"
+			strut.Size = Vector3.new(9, 1.4, 1.4)
+			strut.CFrame = CFrame.new(origin + Vector3.new(sx, 14, -2.5) + dropOffset)
+				* CFrame.Angles(0, 0, math.rad(if sx < 0 then -18 else 18))
+			strut.Anchored = true
+			strut.Material = Enum.Material.Metal
+			strut.Color = classDef.accentColor
+			strut.Parent = model
+		end
+	elseif classDef.id == "MK3_AbyssalColossus" then
+		local spire = Instance.new("Part")
+		spire.Name = "AbyssalSpire"
+		spire.Size = Vector3.new(3.5, 7, 3.5)
+		spire.Position = origin + Vector3.new(0, 22, -1) + dropOffset
+		spire.Anchored = true
+		spire.Material = Enum.Material.Neon
+		spire.Color = classDef.accentColor
+		spire.Parent = model
+	end
+
 	for _, xEye in ipairs({ -1.3, 1.3 }) do
 		local eye = Instance.new("Part")
 		eye.Name = "TitanEye"
 		eye.Size = Vector3.new(1.1, 0.8, 0.5)
-		eye.Position = origin + Vector3.new(xEye, 17.3, 3.35)
+		eye.Position = origin + Vector3.new(xEye, 17.3, 3.35) + dropOffset
 		eye.Anchored = true
 		eye.Material = Enum.Material.Neon
-		eye.Color = Color3.fromRGB(255, 185, 65)
+		eye.Color = if classDef.instantHorrorAlarm then Color3.fromRGB(255, 45, 45) else Color3.fromRGB(255, 185, 65)
 		eye.Parent = model
 		table.insert(_eyeParts, eye)
 	end
 
-	-- 14 abtrennbare Break-Groups
-	for _, cfg in ipairs(TitanConfig.BREAK_GROUPS) do
+	for _, cfg in ipairs(classDef.breakGroups) do
 		local part = Instance.new("Part")
 		part.Name = cfg.id
 		part.Size = cfg.size
-		part.Position = origin + cfg.offset
+		part.Position = origin + cfg.offset + dropOffset
 		part.Anchored = true
 		part.Material = Enum.Material.Metal
 		part.Color = cfg.color
@@ -209,36 +269,62 @@ function TitanSpawnerService.spawnTitan(): ()
 		part:SetAttribute("DisplayName", cfg.name)
 		part:SetAttribute("Hp", cfg.maxHp)
 		part:SetAttribute("MaxHp", cfg.maxHp)
-		part:SetAttribute("Value", cfg.value)
+		part:SetAttribute("Value", math.round(cfg.value * classDef.cashMultiplier))
 		part:SetAttribute("Weight", cfg.weight)
 		part.Parent = model
 
 		_partUIs[part] = _attachPartGui(part, cfg.name, cfg.maxHp, cfg.maxHp)
 	end
 
-	-- Versiegelter Titan-Kern im Brustkorb
 	local coreCfg = TitanConfig.CORE_CONFIG
 	local core = Instance.new("Part")
 	core.Name = "TitanCore"
 	core.Size = coreCfg.size
-	core.Position = origin + coreCfg.offset
+	core.Position = origin + coreCfg.offset + dropOffset
 	core.Anchored = true
 	core.Material = Enum.Material.ForceField
-	core.Color = Color3.fromRGB(115, 130, 150)
+	core.Color = classDef.accentColor
 	core:SetAttribute("IsTitanCore", true)
 	core:SetAttribute("CoreLocked", true)
 	core:SetAttribute("Hp", coreCfg.maxHp)
 	core:SetAttribute("MaxHp", coreCfg.maxHp)
-	core:SetAttribute("Value", coreCfg.value)
+	core:SetAttribute("Value", math.round(coreCfg.value * classDef.cashMultiplier))
 	core:SetAttribute("Weight", coreCfg.weight)
-	core:SetAttribute("PassiveCash", coreCfg.passiveCashPerSec)
+	core:SetAttribute("PassiveCash", math.round(coreCfg.passiveCashPerSec * classDef.cashMultiplier))
 	core.Parent = model
 
 	local needed = math.ceil(_totalBreakGroups * TitanConfig.CORE_EXPOSE_RATIO)
 	_partUIs[core] = _attachPartGui(core, string.format("LOCKED (0/%d)", needed), coreCfg.maxHp, coreCfg.maxHp)
 	_corePart = core
-
 	_activeTitanModel = model
+
+	-- Dramatische Abwurf-/Einschlag-Sequenz (1.0s)
+	task.spawn(function()
+		local startPivot = model:GetPivot()
+		local endPivot = startPivot - dropOffset
+		local elapsed = 0
+		local duration = 0.95
+		while elapsed < duration and model.Parent do
+			local dt = RunService.Heartbeat:Wait()
+			elapsed += dt
+			local t = math.clamp(elapsed / duration, 0, 1)
+			local eased = t * t * t -- Beschleunigter Fall
+			model:PivotTo(startPivot:Lerp(endPivot, eased))
+		end
+		if model.Parent then
+			model:PivotTo(endPivot)
+			Remotes.get("TitanImpact"):FireAllClients({
+				position = origin,
+				titanName = classDef.displayName,
+				rarityLabel = classDef.rarityLabel,
+				accentColor = classDef.accentColor,
+			})
+			if classDef.instantHorrorAlarm then
+				CoreAlarmService.startAlarm(classDef.anomalySpeed)
+			end
+		end
+	end)
+
 	_broadcastTitanState()
 end
 
@@ -263,25 +349,29 @@ function TitanSpawnerService.damagePart(player: Player, part: BasePart, damage: 
 			_partUIs[part] = nil
 			_detachedCount += 1
 
+			local mut = MutationConfig.roll(_getPlayerLuck(player), nil)
+			local baseName = (part:GetAttribute("DisplayName") :: string?) or part.Name
+			local baseVal = (part:GetAttribute("Value") :: number?) or 20
 			local dropItem: CarryService.CarriedItem = {
 				id = (part:GetAttribute("BreakGroupId") :: string?) or part.Name,
-				name = (part:GetAttribute("DisplayName") :: string?) or part.Name,
-				value = (part:GetAttribute("Value") :: number?) or 20,
+				name = mut.prefix .. baseName,
+				value = math.round(baseVal * mut.multiplier),
 				weight = (part:GetAttribute("Weight") :: number?) or 8,
 				isCore = false,
 				passiveCashPerSec = 0,
+				mutationId = mut.id,
+				mutationColor = if mut.id ~= "Normal" then mut.color else nil,
 			}
 
-			-- Größe leicht handlicher für aufsammelbaren Drop skalieren
 			part.Size = Vector3.new(
 				math.min(part.Size.X, 3.2),
 				math.min(part.Size.Y, 2.5),
 				math.min(part.Size.Z, 3.2)
 			)
+			MutationConfig.applyVisuals(part, mut)
 			CarryService.registerDrop(part, dropItem)
 
-			-- Kleiner physikalischer Impuls nach außen
-			local outward = (part.Position - TitanConfig.PIT_CENTER)
+			local outward = part.Position - TitanConfig.PIT_CENTER
 			if outward.Magnitude > 0.1 then
 				part.AssemblyLinearVelocity = outward.Unit * 16 + Vector3.new(0, 14, 0)
 			end
@@ -328,25 +418,31 @@ function TitanSpawnerService.damagePart(player: Player, part: BasePart, damage: 
 			_titanActive = false
 			_nextSpawnAt = os.clock() + TitanConfig.COLLAPSE_RESPAWN_DELAY
 
-			local coreCfg = TitanConfig.CORE_CONFIG
+			local mut = MutationConfig.roll(_getPlayerLuck(player), _currentClass.minCoreMutation)
+			local baseVal = (part:GetAttribute("Value") :: number?) or TitanConfig.CORE_CONFIG.value
+			local basePassive = (part:GetAttribute("PassiveCash") :: number?) or TitanConfig.CORE_CONFIG.passiveCashPerSec
+
 			local coreDrop: CarryService.CarriedItem = {
-				id = "TitanCore",
-				name = coreCfg.name,
-				value = coreCfg.value,
-				weight = coreCfg.weight,
+				id = "TitanCore_" .. _currentClass.id,
+				name = mut.prefix .. _currentClass.displayName .. " Kern",
+				value = math.round(baseVal * mut.multiplier),
+				weight = TitanConfig.CORE_CONFIG.weight,
 				isCore = true,
-				passiveCashPerSec = coreCfg.passiveCashPerSec,
+				passiveCashPerSec = math.max(1, math.round(basePassive * mut.multiplier)),
+				mutationId = mut.id,
+				mutationColor = mut.color,
 			}
 
 			part.Size = Vector3.new(2.8, 2.8, 2.8)
+			MutationConfig.applyVisuals(part, mut)
 			CarryService.registerDrop(part, coreDrop)
 			part.AssemblyLinearVelocity = Vector3.new(0, 18, 12)
 
 			for _, p in ipairs(Players:GetPlayers()) do
 				PlayerDataService.sendToast(
 					p,
-					"TITAN-KERN ABGETRENNT! Schnapp ihn dir!",
-					Color3.fromRGB(0, 240, 255)
+					string.format("%s ABGETRENNT (+$%d/s)! Schnapp ihn dir!", coreDrop.name, coreDrop.passiveCashPerSec),
+					mut.color
 				)
 			end
 

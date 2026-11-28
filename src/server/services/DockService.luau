@@ -5,15 +5,16 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Workspace = game:GetService("Workspace")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
+local MutationConfig = require(Shared:WaitForChild("config"):WaitForChild("MutationConfig"))
 local TitanConfig = require(Shared:WaitForChild("config"):WaitForChild("TitanConfig"))
 local Remotes = require(Shared:WaitForChild("network"):WaitForChild("Remotes"))
-local RateLimiter = require(Shared:WaitForChild("utils"):WaitForChild("RateLimiter"))
 
 local AnalyticsService = require(script.Parent:WaitForChild("AnalyticsService"))
 local PlayerDataService = require(script.Parent:WaitForChild("PlayerDataService"))
 local CarryService = require(script.Parent:WaitForChild("CarryService"))
 local CoreAlarmService = require(script.Parent:WaitForChild("CoreAlarmService"))
 local SecurityAudit = require(script.Parent:WaitForChild("SecurityAudit"))
+local WorldBuilderService = require(script.Parent:WaitForChild("WorldBuilderService"))
 
 type SocketVisual = {
 	pedestal: BasePart,
@@ -83,11 +84,14 @@ local function _refreshSocketVisual(dock: DockSlot, socketIndex: number, player:
 		corePart.Name = "SocketedCore"
 		corePart.Size = Vector3.new(2.2, 2.2, 2.2)
 		corePart.Material = Enum.Material.Neon
-		corePart.Color = Color3.fromRGB(0, 235, 255)
+		corePart.Color = coreItem.mutationColor or Color3.fromRGB(0, 235, 255)
 		corePart.Anchored = true
 		corePart.CanCollide = false
 		corePart.CFrame = socket.pedestal.CFrame * CFrame.new(0, 2.2, 0)
 		corePart.Parent = socket.pedestal
+		if coreItem.mutationId then
+			MutationConfig.applyVisuals(corePart, MutationConfig.get(coreItem.mutationId))
+		end
 		socket.coreMesh = corePart
 
 		socket.prompt.ActionText = "Kern aufnehmen"
@@ -322,66 +326,9 @@ local function _handleSocketPrompt(dock: DockSlot, socketIndex: number, player: 
 end
 
 local function _buildArena(): ()
-	local existing = Workspace:FindFirstChild("ScrapTitanArena")
-	if existing then
-		existing:Destroy()
-	end
+	local arena = WorldBuilderService.getArenaFolder()
 
-	local arena = Instance.new("Folder")
-	arena.Name = "ScrapTitanArena"
-	arena.Parent = Workspace
-
-	-- Gruben-Boden (dunkelgrau, leicht abgesenkt über Baseplate)
-	local pitFloor = Instance.new("Part")
-	pitFloor.Name = "PitFloor"
-	pitFloor.Shape = Enum.PartType.Cylinder
-	pitFloor.Size = Vector3.new(1, TitanConfig.PIT_RADIUS * 2, TitanConfig.PIT_RADIUS * 2)
-	pitFloor.CFrame = CFrame.new(0, 0.25, 0) * CFrame.Angles(0, 0, math.rad(90))
-	pitFloor.Anchored = true
-	pitFloor.Material = Enum.Material.Concrete
-	pitFloor.Color = Color3.fromRGB(52, 56, 62)
-	pitFloor.Parent = arena
-
-	-- Äußerer Grubenrand (8 begehbare Ringsegmente auf Y = 8)
-	local rimSegments = 12
-	for i = 1, rimSegments do
-		local angle = ((i - 1) / rimSegments) * math.pi * 2
-		local nextAngle = (i / rimSegments) * math.pi * 2
-		local midAngle = (angle + nextAngle) * 0.5
-		local radius = TitanConfig.PIT_RADIUS + 10
-		local pos = Vector3.new(math.cos(midAngle) * radius, TitanConfig.DOCK_HEIGHT * 0.5, math.sin(midAngle) * radius)
-
-		local wall = Instance.new("Part")
-		wall.Name = "PitRim_" .. tostring(i)
-		wall.Size = Vector3.new(18, TitanConfig.DOCK_HEIGHT, 38)
-		wall.CFrame = CFrame.lookAt(pos, Vector3.new(0, pos.Y, 0))
-		wall.Anchored = true
-		wall.Material = Enum.Material.Slate
-		wall.Color = Color3.fromRGB(72, 76, 84)
-		wall.Parent = arena
-	end
-
-	-- 4 breite Rampen (N, S, O, W) von der Grube hoch zu den Docks
-	local rampDirs = {
-		Vector3.new(0, 0, -1),
-		Vector3.new(0, 0, 1),
-		Vector3.new(1, 0, 0),
-		Vector3.new(-1, 0, 0),
-	}
-	for idx, dir in ipairs(rampDirs) do
-		local ramp = Instance.new("WedgePart")
-		ramp.Name = "PitRamp_" .. tostring(idx)
-		ramp.Size = Vector3.new(16, TitanConfig.DOCK_HEIGHT, 24)
-		local midRadius = TitanConfig.PIT_RADIUS - 4
-		local pos = dir * midRadius + Vector3.new(0, TitanConfig.DOCK_HEIGHT * 0.5, 0)
-		ramp.CFrame = CFrame.lookAt(pos, Vector3.new(0, pos.Y, 0))
-		ramp.Anchored = true
-		ramp.Material = Enum.Material.Metal
-		ramp.Color = Color3.fromRGB(115, 120, 128)
-		ramp.Parent = arena
-	end
-
-	-- 12 Spieler-Docks im Kreis
+	-- 12 Spieler-Docks im Kreis auf Ebene 2 (Y = 18, Radius = 136)
 	table.clear(_docks)
 	for i = 1, TitanConfig.DOCK_COUNT do
 		local angle = ((i - 1) / TitanConfig.DOCK_COUNT) * math.pi * 2
@@ -398,12 +345,31 @@ local function _buildArena(): ()
 
 		local platform = Instance.new("Part")
 		platform.Name = "Platform"
-		platform.Size = Vector3.new(20, 1.2, 20)
+		platform.Size = Vector3.new(24, 1.4, 24)
 		platform.CFrame = dockCF
 		platform.Anchored = true
 		platform.Material = Enum.Material.SmoothPlastic
-		platform.Color = Color3.fromRGB(88, 94, 102)
+		platform.Color = Color3.fromRGB(78, 84, 94)
 		platform.Parent = dockModel
+
+		-- Diorama Kran-Ausleger über der SellZone
+		local craneMast = Instance.new("Part")
+		craneMast.Name = "CraneMast"
+		craneMast.Size = Vector3.new(1.4, 13, 1.4)
+		craneMast.CFrame = dockCF * CFrame.new(-9.5, 7, -8.5)
+		craneMast.Anchored = true
+		craneMast.Material = Enum.Material.Metal
+		craneMast.Color = Color3.fromRGB(212, 155, 75)
+		craneMast.Parent = dockModel
+
+		local craneBoom = Instance.new("Part")
+		craneBoom.Name = "CraneBoom"
+		craneBoom.Size = Vector3.new(1.2, 1.2, 10)
+		craneBoom.CFrame = dockCF * CFrame.new(-7.5, 13, -5) * CFrame.Angles(math.rad(-14), math.rad(-22), 0)
+		craneBoom.Anchored = true
+		craneBoom.Material = Enum.Material.Metal
+		craneBoom.Color = Color3.fromRGB(212, 155, 75)
+		craneBoom.Parent = dockModel
 
 		local spawnPad = Instance.new("Part")
 		spawnPad.Name = "SpawnPad"
