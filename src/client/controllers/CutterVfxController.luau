@@ -73,7 +73,11 @@ local function _spawnCutBeamAndSparks(payload: Remotes.CutVfxPayload): ()
 	sparks.Acceleration = Vector3.new(0, -32, 0)
 	sparks.Rate = 0
 	sparks.Parent = hitAnchor
-	sparks:Emit(18)
+	sparks:Emit(if payload.isCrit then 28 else 18)
+
+	if payload.isCrit and payload.cutterPlayer == _localPlayer then
+		FeedbackController.playSfx("CRIT_HIT")
+	end
 
 	if att0 then
 		local outerBeam = Instance.new("Beam")

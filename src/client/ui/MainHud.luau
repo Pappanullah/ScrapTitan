@@ -117,6 +117,18 @@ function MainHud.init(
 	alarmBanner.Parent = screenGui
 	Instance.new("UICorner", alarmBanner).CornerRadius = UDim.new(0, 6)
 
+	local worldEventPill = Instance.new("TextLabel")
+	worldEventPill.Size = UDim2.fromOffset(440, 24)
+	worldEventPill.Position = UDim2.new(0.5, -220, 0, 96)
+	worldEventPill.BackgroundColor3 = UiTheme.COLORS.BG_PANEL
+	worldEventPill.Text = ""
+	worldEventPill.TextColor3 = UiTheme.COLORS.OCHRE
+	worldEventPill.TextScaled = true
+	worldEventPill.Font = Enum.Font.GothamBold
+	worldEventPill.Visible = false
+	worldEventPill.Parent = screenGui
+	UiTheme.stylePanel(worldEventPill, UiTheme.COLORS.OCHRE, 6)
+
 	-- 2. Top Left: Player Card (Cash, Combo, Gewicht, Schild, Drop)
 	local statsFrame = Instance.new("Frame")
 	statsFrame.Size = UDim2.fromOffset(250, 152)
@@ -467,6 +479,20 @@ function MainHud.init(
 
 	Remotes.get("SpinResult").OnClientEvent:Connect(function(payload: Remotes.SpinResultPayload)
 		crate.playResult(payload)
+	end)
+
+	Remotes.get("WorldEventState").OnClientEvent:Connect(function(payload: Remotes.WorldEventStatePayload)
+		if payload.active then
+			worldEventPill.Text = string.format("EVENT: %s (%ds) — %s", payload.displayName, payload.remainingSeconds, payload.subtitle)
+			worldEventPill.TextColor3 = payload.accentColor
+			local st = worldEventPill:FindFirstChildOfClass("UIStroke")
+			if st then
+				st.Color = payload.accentColor
+			end
+			worldEventPill.Visible = true
+		else
+			worldEventPill.Visible = false
+		end
 	end)
 
 	Remotes.get("TitanStateSync").OnClientEvent:Connect(function(payload: Remotes.TitanStatePayload)

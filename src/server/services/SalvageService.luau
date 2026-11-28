@@ -10,10 +10,12 @@ local Upgrades = require(Shared:WaitForChild("config"):WaitForChild("Upgrades"))
 local Remotes = require(Shared:WaitForChild("network"):WaitForChild("Remotes"))
 
 local AnalyticsService = require(script.Parent:WaitForChild("AnalyticsService"))
+local CrawlerAiService = require(script.Parent:WaitForChild("CrawlerAiService"))
 local PlayerDataService = require(script.Parent:WaitForChild("PlayerDataService"))
 local QuestService = require(script.Parent:WaitForChild("QuestService"))
 local SecurityAudit = require(script.Parent:WaitForChild("SecurityAudit"))
 local TitanSpawnerService = require(script.Parent:WaitForChild("TitanSpawnerService"))
+local WorldEventService = require(script.Parent:WaitForChild("WorldEventService"))
 
 local SalvageService = {}
 local _limiter = SecurityAudit.createLimiter("CutBreakGroup", 4, 3.5)
@@ -42,10 +44,16 @@ function SalvageService.init(): ()
 		end
 
 		local cutterLevel = PlayerDataService.getUpgradeLevel(player, "CutterPower")
-		local damage = Upgrades.getValue("CutterPower", cutterLevel)
+		local damage = Upgrades.getValue("CutterPower", cutterLevel) * WorldEventService.getActiveCutDamageMultiplier()
 		local tierDef = ToolTiers.getForLevel(cutterLevel)
 
-		local hitAccepted, detached, hpRatio = TitanSpawnerService.damagePart(player, targetPart, damage)
+		local hitAccepted, detached, hpRatio, isCrit = false, false, 1, false
+		if targetPart:GetAttribute("IsCrawler") == true then
+			hitAccepted, detached, hpRatio = CrawlerAiService.damageCrawler(player, targetPart, damage)
+		else
+			hitAccepted, detached, hpRatio, isCrit = TitanSpawnerService.damagePart(player, targetPart, damage)
+		end
+
 		if hitAccepted then
 			AnalyticsService.logOnboardingStep(player, 2, "FirstCut")
 			if detached then
@@ -61,6 +69,7 @@ function SalvageService.init(): ()
 				hpRatio = hpRatio,
 				detached = detached,
 				beamColor = tierDef.beamColor,
+				isCrit = isCrit,
 			})
 		end
 	end)

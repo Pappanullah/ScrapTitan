@@ -16,6 +16,8 @@ local MonetizationService = require(ServicesFolder:WaitForChild("MonetizationSer
 local CoreAlarmService = require(ServicesFolder:WaitForChild("CoreAlarmService"))
 local AnomalyService = require(ServicesFolder:WaitForChild("AnomalyService"))
 local WorldBuilderService = require(ServicesFolder:WaitForChild("WorldBuilderService"))
+local WorldEventService = require(ServicesFolder:WaitForChild("WorldEventService"))
+local CrawlerAiService = require(ServicesFolder:WaitForChild("CrawlerAiService"))
 local DockService = require(ServicesFolder:WaitForChild("DockService"))
 local DockDefenseService = require(ServicesFolder:WaitForChild("DockDefenseService"))
 local GadgetService = require(ServicesFolder:WaitForChild("GadgetService"))
@@ -43,13 +45,17 @@ CoreAlarmService.setOnAlarmChanged(function(active: boolean, anomalySpeed: numbe
 	WorldBuilderService.setAcidRising(active)
 	if active then
 		AnomalyService.startPatrol(anomalySpeed)
+		CrawlerAiService.startSwarm()
 	else
 		AnomalyService.stopPatrol()
+		CrawlerAiService.stopSwarm()
 		QuestService.recordAlarmSurvivedAll()
 	end
 end)
 
 WorldBuilderService.init()
+WorldEventService.init()
+CrawlerAiService.init()
 DockService.init()
 DockDefenseService.init()
 GadgetService.init()
@@ -61,4 +67,4 @@ UpgradeService.init()
 SabotageService.init()
 ToolVisualService.init()
 
-print(string.format("[ScrapTitan/Server] %s v%s — Overhaul 3 Gadgets, Defense & Quests bereit.", GameInfo.NAME, GameInfo.VERSION))
+print(string.format("[ScrapTitan/Server] %s v%s — Overhaul 5 Live-Events & Wrack-KI bereit.", GameInfo.NAME, GameInfo.VERSION))

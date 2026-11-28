@@ -21,6 +21,8 @@ local _arenaFolder: Folder? = nil
 local _acidPart: BasePart? = nil
 local _acidY = TitanConfig.ACID_MIN_Y
 local _acidRising = false
+local _acidColorOverride: Color3? = nil
+local _acidHeightOverride: number? = nil
 local _acidDamageCooldown: { [Player]: number } = {}
 local _jumpPadCooldown: { [Player]: number } = {}
 local _ziplineActive: { [Player]: boolean } = {}
@@ -607,6 +609,14 @@ function WorldBuilderService.setAcidRising(rising: boolean): ()
 	_acidRising = rising
 end
 
+function WorldBuilderService.setAcidOverride(color: Color3?, minHeight: number?): ()
+	_acidColorOverride = color
+	_acidHeightOverride = minHeight
+	if _acidPart and _acidPart.Parent then
+		_acidPart.Color = color or Color3.fromRGB(90, 255, 75)
+	end
+end
+
 function WorldBuilderService.getAcidState(): (number, boolean)
 	return _acidY, _acidRising
 end
@@ -616,7 +626,8 @@ function WorldBuilderService.init(): ()
 
 	-- Säure-Pegel & Schaden-Loop
 	RunService.Heartbeat:Connect(function(dt: number)
-		local targetY = if _acidRising then TitanConfig.ACID_MAX_Y else TitanConfig.ACID_MIN_Y
+		local baseTarget = if _acidRising then TitanConfig.ACID_MAX_Y else TitanConfig.ACID_MIN_Y
+		local targetY = math.max(baseTarget, _acidHeightOverride or TitanConfig.ACID_MIN_Y)
 		if math.abs(_acidY - targetY) > 0.02 then
 			local step = TitanConfig.ACID_RISE_SPEED * dt
 			if _acidY < targetY then

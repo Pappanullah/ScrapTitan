@@ -1,6 +1,7 @@
 --!strict
 
 local Players = game:GetService("Players")
+local HttpService = game:GetService("HttpService")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
 local Workspace = game:GetService("Workspace")
@@ -35,6 +36,9 @@ local _spawnTimestamp = 0
 local _nextSpawnAt = 0
 local _corePart: BasePart? = nil
 local _eyeParts: { BasePart } = {}
+local _legsCollapsed = false
+local _detachedLegs: { [string]: boolean } = {}
+local _rng = Random.new()
 
 local function _attachPartGui(part: BasePart, title: string, hp: number, maxHp: number): PartHealthUI
 	local bb = Instance.new("BillboardGui")
@@ -159,6 +163,99 @@ local function _exposeCore(): ()
 	_broadcastTitanState()
 end
 
+local function _assignCritWeakpoints(): ()
+	if not _activeTitanModel then
+		return
+	end
+
+	local activeCritCount = 0
+	local candidates: { BasePart } = {}
+	for _, desc in ipairs(_activeTitanModel:GetDescendants()) do
+		if desc:IsA("BasePart") and desc:GetAttribute("IsBreakGroup") == true then
+			if desc:GetAttribute("IsCritWeakpoint") == true then
+				activeCritCount += 1
+			else
+				table.insert(candidates, desc)
+			end
+		end
+	end
+
+	while activeCritCount < 2 and #candidates > 0 do
+		local pickIdx = _rng:NextInteger(1, #candidates)
+		local chosen = table.remove(candidates, pickIdx) :: BasePart
+		chosen:SetAttribute("IsCritWeakpoint", true)
+		local hl = Instance.new("Highlight")
+		hl.Name = "CritWeakpointFX"
+		hl.FillColor = Color3.fromRGB(255, 215, 65)
+		hl.FillTransparency = 0.45
+		hl.OutlineColor = Color3.fromRGB(255, 255, 190)
+		hl.Parent = chosen
+		local ui = _partUIs[chosen]
+		if ui then
+			ui.text.Text = "[CRIT 2.5×] " .. ((chosen:GetAttribute("DisplayName") :: string?) or chosen.Name)
+			ui.text.TextColor3 = Color3.fromRGB(255, 225, 85)
+		end
+		activeCritCount += 1
+	end
+end
+
+local function _checkFourLegCollapse(detachedId: string): ()
+	if _legsCollapsed or not _activeTitanModel then
+		return
+	end
+	if
+		detachedId == "LegArmor_L"
+		or detachedId == "LegArmor_R"
+		or detachedId == "KneeCoil_L"
+		or detachedId == "KneeCoil_R"
+	then
+		_detachedLegs[detachedId] = true
+	else
+		return
+	end
+
+	if
+		_detachedLegs.LegArmor_L
+		and _detachedLegs.LegArmor_R
+		and _detachedLegs.KneeCoil_L
+		and _detachedLegs.KneeCoil_R
+	then
+		_legsCollapsed = true
+		local curPivot = _activeTitanModel:GetPivot()
+		_activeTitanModel:PivotTo(curPivot * CFrame.new(0, -3.2, 0) * CFrame.Angles(math.rad(10), 0, math.rad(5)))
+
+		Remotes.get("WorldEventPulse"):FireAllClients({
+			kind = "TitanCollapse",
+			position = TitanConfig.PIT_CENTER,
+			radius = 55,
+			color = Color3.fromRGB(245, 195, 70),
+		})
+
+		for _, p in ipairs(Players:GetPlayers()) do
+			PlayerDataService.sendToast(
+				p,
+				"BEINE ZERSTÖRT! Der Titan sackt ein — 3× BAUCH-TRESOR-DROPS!",
+				Color3.fromRGB(255, 215, 70)
+			)
+		end
+
+		for i = 1, 3 do
+			local mut = MutationConfig.roll(1.8, "Ueberladen")
+			local dropPos = TitanConfig.PIT_CENTER + Vector3.new(math.cos(i * 2.1) * 10, 4, math.sin(i * 2.1) * 10)
+			CarryService.spawnDropAtPosition({
+				id = HttpService:GenerateGUID(false),
+				name = mut.prefix .. "Bauch-Tresor-Barren",
+				value = math.round(95 * mut.multiplier),
+				weight = 9,
+				isCore = false,
+				passiveCashPerSec = 0,
+				mutationId = mut.id,
+				mutationColor = mut.color,
+			}, dropPos)
+		end
+	end
+end
+
 local function _getPlayerLuck(player: Player): number
 	local luck = 1.0
 	if PlayerDataService.ownsPass(player, "DoubleLuck") then
@@ -180,6 +277,8 @@ function TitanSpawnerService.spawnTitan(): ()
 
 	table.clear(_partUIs)
 	table.clear(_eyeParts)
+	table.clear(_detachedLegs)
+	_legsCollapsed = false
 	_corePart = nil
 	_detachedCount = 0
 	_coreExposed = false
@@ -297,6 +396,7 @@ function TitanSpawnerService.spawnTitan(): ()
 	_partUIs[core] = _attachPartGui(core, string.format("LOCKED (0/%d)", needed), coreCfg.maxHp, coreCfg.maxHp)
 	_corePart = core
 	_activeTitanModel = model
+	_assignCritWeakpoints()
 
 	-- Dramatische Abwurf-/Einschlag-Sequenz (1.0s)
 	task.spawn(function()
@@ -328,15 +428,17 @@ function TitanSpawnerService.spawnTitan(): ()
 	_broadcastTitanState()
 end
 
-function TitanSpawnerService.damagePart(player: Player, part: BasePart, damage: number): (boolean, boolean, number)
+function TitanSpawnerService.damagePart(player: Player, part: BasePart, damage: number): (boolean, boolean, number, boolean)
 	if not _titanActive or not _activeTitanModel or not part:IsDescendantOf(_activeTitanModel) then
-		return false, false, 1
+		return false, false, 1, false
 	end
 
 	if part:GetAttribute("IsBreakGroup") == true then
+		local isCrit = part:GetAttribute("IsCritWeakpoint") == true
+		local effectiveDamage = if isCrit then damage * 2.5 else damage
 		local hp = (part:GetAttribute("Hp") :: number?) or 0
 		local maxHp = (part:GetAttribute("MaxHp") :: number?) or 1
-		local newHp = math.max(0, hp - damage)
+		local newHp = math.max(0, hp - effectiveDamage)
 		part:SetAttribute("Hp", newHp)
 		local hpRatio = math.clamp(newHp / maxHp, 0, 1)
 
@@ -348,8 +450,17 @@ function TitanSpawnerService.damagePart(player: Player, part: BasePart, damage: 
 		local detached = newHp <= 0
 		if detached then
 			part:SetAttribute("IsBreakGroup", nil)
+			part:SetAttribute("IsCritWeakpoint", nil)
+			local critFx = part:FindFirstChild("CritWeakpointFX")
+			if critFx then
+				critFx:Destroy()
+			end
 			_partUIs[part] = nil
 			_detachedCount += 1
+
+			local bgId = (part:GetAttribute("BreakGroupId") :: string?) or part.Name
+			_assignCritWeakpoints()
+			_checkFourLegCollapse(bgId)
 
 			local mut = MutationConfig.roll(_getPlayerLuck(player), nil)
 			local baseName = (part:GetAttribute("DisplayName") :: string?) or part.Name
@@ -390,7 +501,7 @@ function TitanSpawnerService.damagePart(player: Player, part: BasePart, damage: 
 			end
 		end
 
-		return true, detached, hpRatio
+		return true, detached, hpRatio, isCrit
 	end
 
 	if part:GetAttribute("IsTitanCore") == true then
@@ -400,7 +511,7 @@ function TitanSpawnerService.damagePart(player: Player, part: BasePart, damage: 
 				"Kern noch versiegelt! Zuerst mehr Panzerung abtrennen.",
 				Color3.fromRGB(255, 195, 80)
 			)
-			return false, false, 1
+			return false, false, 1, false
 		end
 
 		local hp = (part:GetAttribute("Hp") :: number?) or 0
@@ -457,10 +568,10 @@ function TitanSpawnerService.damagePart(player: Player, part: BasePart, damage: 
 			end)
 		end
 
-		return true, detached, hpRatio
+		return true, detached, hpRatio, false
 	end
 
-	return false, false, 1
+	return false, false, 1, false
 end
 
 function TitanSpawnerService.init(): ()

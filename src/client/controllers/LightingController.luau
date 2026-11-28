@@ -227,6 +227,31 @@ function LightingController.init(): ()
 			_playOneShotSound("rbxasset://sounds/electronicpingshort.wav", 0.8, 0.8)
 		end
 	end)
+
+	Remotes.get("WorldEventState").OnClientEvent:Connect(function(payload: Remotes.WorldEventStatePayload)
+		local atmo = _ensureAtmosphere()
+		local tw = TweenInfo.new(1.5, Enum.EasingStyle.Sine, Enum.EasingDirection.Out)
+		if payload.active and payload.eventId == "BlackoutFog" then
+			TweenService:Create(Lighting, tw, {
+				ClockTime = 0,
+				Brightness = 0.12,
+				Ambient = Color3.fromRGB(14, 16, 22),
+				OutdoorAmbient = Color3.fromRGB(18, 20, 28),
+			}):Play()
+			TweenService:Create(atmo, tw, {
+				Density = 0.68,
+				Color = Color3.fromRGB(22, 26, 36),
+				Decay = Color3.fromRGB(12, 14, 20),
+			}):Play()
+		elseif payload.active and payload.eventId == "GoldenAcid" then
+			TweenService:Create(atmo, tw, {
+				Density = 0.36,
+				Color = Color3.fromRGB(235, 195, 85),
+			}):Play()
+		elseif not payload.active then
+			LightingController.setAlarmMode(_isAlarmActive)
+		end
+	end)
 end
 
 return LightingController

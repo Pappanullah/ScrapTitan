@@ -16,6 +16,9 @@ export type SoundKey =
 	| "ZIPLINE_WHOOSH"
 	| "JUMP_PAD_BOUNCE"
 	| "ABYSSAL_WHISPER"
+	| "CRIT_HIT"
+	| "REACTOR_PULSE"
+	| "CRAWLER_DESTROY"
 	| "UI_CLICK"
 
 export type SoundSpec = {
@@ -118,6 +121,24 @@ Sounds.SLOTS = table.freeze({
 		volume = 0.25,
 		pitch = 0.4,
 		jitter = 0.04,
+	}),
+	CRIT_HIT = table.freeze({
+		id = "rbxasset://sounds/victory.wav",
+		volume = 0.4,
+		pitch = 1.95,
+		jitter = 0.06,
+	}),
+	REACTOR_PULSE = table.freeze({
+		id = "rbxasset://sounds/bass.wav",
+		volume = 0.65,
+		pitch = 0.7,
+		jitter = 0.03,
+	}),
+	CRAWLER_DESTROY = table.freeze({
+		id = "rbxasset://sounds/impact_explosion_03.mp3",
+		volume = 0.5,
+		pitch = 1.75,
+		jitter = 0.05,
 	}),
 	UI_CLICK = table.freeze({
 		id = "rbxasset://sounds/electronicpingshort.wav",

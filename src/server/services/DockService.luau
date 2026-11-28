@@ -16,6 +16,7 @@ local CoreAlarmService = require(script.Parent:WaitForChild("CoreAlarmService"))
 local QuestService = require(script.Parent:WaitForChild("QuestService"))
 local SecurityAudit = require(script.Parent:WaitForChild("SecurityAudit"))
 local WorldBuilderService = require(script.Parent:WaitForChild("WorldBuilderService"))
+local WorldEventService = require(script.Parent:WaitForChild("WorldEventService"))
 
 type SocketVisual = {
 	pedestal: BasePart,
@@ -155,7 +156,7 @@ local function _handleSellTouch(dock: DockSlot, hit: BasePart): ()
 	end
 
 	session.carriedItems = remainingCores
-	local finalCash = math.floor(soldValue * PlayerDataService.getCashMultiplier(player))
+	local finalCash = math.floor(soldValue * PlayerDataService.getCashMultiplier(player) * WorldEventService.getActiveCashMultiplier())
 	PlayerDataService.addCash(player, finalCash)
 	AnalyticsService.logEconomySource(player, finalCash, "ScrapSale", "DockSell")
 	AnalyticsService.logOnboardingStep(player, 3, "FirstScrapSold")

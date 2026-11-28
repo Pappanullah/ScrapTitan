@@ -315,6 +315,53 @@ function FeedbackController.init(): ()
 			ring:Destroy()
 		end)
 	end)
+
+	Remotes.get("WorldEventPulse").OnClientEvent:Connect(function(payload: Remotes.WorldEventPulsePayload)
+		local ring = Instance.new("Part")
+		ring.Name = "WorldEventPulseRing"
+		ring.Shape = Enum.PartType.Cylinder
+		ring.Anchored = true
+		ring.CanCollide = false
+		ring.CanQuery = false
+		ring.Material = Enum.Material.Neon
+		ring.Color = payload.color
+		ring.Parent = Workspace
+
+		if payload.kind == "MeteorWarn" then
+			ring.Size = Vector3.new(0.4, payload.radius * 2, payload.radius * 2)
+			ring.CFrame = CFrame.new(payload.position) * CFrame.Angles(0, 0, math.rad(90))
+			ring.Transparency = 0.45
+			task.delay(2.2, function()
+				if ring.Parent then
+					ring:Destroy()
+				end
+			end)
+		elseif payload.kind == "MeteorImpact" or payload.kind == "TitanCollapse" then
+			FeedbackController.playSfx("TITAN_IMPACT")
+			FeedbackController.shake(0.8, 0.55)
+			ring.Size = Vector3.new(0.5, 6, 6)
+			ring.CFrame = CFrame.new(payload.position) * CFrame.Angles(0, 0, math.rad(90))
+			ring.Transparency = 0.2
+			local tw = TweenService:Create(ring, TweenInfo.new(0.65), { Size = Vector3.new(0.4, payload.radius * 2.5, payload.radius * 2.5), Transparency = 1 })
+			tw:Play()
+			tw.Completed:Connect(function()
+				ring:Destroy()
+			end)
+		elseif payload.kind == "ReactorShockwave" then
+			FeedbackController.playSfx("REACTOR_PULSE")
+			FeedbackController.shake(0.45, 0.35)
+			ring.Size = Vector3.new(0.6, 8, 8)
+			ring.CFrame = CFrame.new(payload.position) * CFrame.Angles(0, 0, math.rad(90))
+			ring.Transparency = 0.2
+			local tw = TweenService:Create(ring, TweenInfo.new(0.9), { Size = Vector3.new(0.4, payload.radius * 2, payload.radius * 2), Transparency = 1 })
+			tw:Play()
+			tw.Completed:Connect(function()
+				ring:Destroy()
+			end)
+		else
+			ring:Destroy()
+		end
+	end)
 end
 
 return FeedbackController

@@ -23,7 +23,7 @@ local function _isValidTarget(part: Instance?): boolean
 	if not part or not part:IsA("BasePart") then
 		return false
 	end
-	if part:GetAttribute("IsBreakGroup") == true then
+	if part:GetAttribute("IsBreakGroup") == true or part:GetAttribute("IsCrawler") == true then
 		return true
 	end
 	if part:GetAttribute("IsTitanCore") == true and part:GetAttribute("CoreLocked") ~= true then
@@ -72,6 +72,20 @@ local function _findBestTarget(): BasePart?
 			if dist <= bestDist then
 				bestDist = dist
 				bestPart = candidate
+			end
+		end
+	end
+
+	local crawlers = Workspace:FindFirstChild("ActiveCrawlers")
+	if crawlers then
+		for _, desc in ipairs(crawlers:GetDescendants()) do
+			if _isValidTarget(desc) then
+				local candidate = desc :: BasePart
+				local dist = (hrp.Position - candidate.Position).Magnitude
+				if dist <= bestDist then
+					bestDist = dist
+					bestPart = candidate
+				end
 			end
 		end
 	end

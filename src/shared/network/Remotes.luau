@@ -106,6 +106,23 @@ export type CutVfxPayload = {
 	hpRatio: number,
 	detached: boolean,
 	beamColor: Color3,
+	isCrit: boolean?,
+}
+
+export type WorldEventStatePayload = {
+	active: boolean,
+	eventId: string?,
+	displayName: string,
+	subtitle: string,
+	accentColor: Color3,
+	remainingSeconds: number,
+}
+
+export type WorldEventPulsePayload = {
+	kind: string,
+	position: Vector3,
+	radius: number,
+	color: Color3,
 }
 
 export type MagnetBeamPayload = {
@@ -139,6 +156,8 @@ local REMOTE_NAMES: { string } = {
 	"StateSync",
 	"TitanStateSync",
 	"TitanImpact",
+	"WorldEventState",
+	"WorldEventPulse",
 	"CoreAlarmState",
 	"SabotageFeedback",
 	"CutFeedback",
