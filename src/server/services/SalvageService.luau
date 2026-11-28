@@ -67,6 +67,7 @@ function SalvageService.init(): ()
 		local damage = Upgrades.getValue("CutterPower", cutterLevel)
 			* WorldEventService.getActiveCutDamageMultiplier()
 			* CrewService.getCoopCutMultiplier(player)
+			* (1 + PlayerDataService.getRelicBonus(player, "cutDamageMult"))
 		if PlayerDataService.hasSkill(player, "Scav_CutSpeed") then
 			damage *= 1.15
 		end
@@ -93,6 +94,7 @@ function SalvageService.init(): ()
 			AnalyticsService.logOnboardingStep(player, 2, "FirstCut")
 			if detached then
 				PlayerDataService.addCombo(player)
+				PlayerDataService.addSeasonXp(player, 12)
 				QuestService.recordProgress(player, "CutParts8", 1)
 				PlayerDataService.sync(player)
 			end

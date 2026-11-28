@@ -36,6 +36,10 @@ export type ProfileData = {
 	lastDailyClaimDay: number,
 	freeSpins: number,
 	tutorialRewardClaimed: boolean,
+	seasonXp: number,
+	claimedPassTiers: { [string]: boolean },
+	ownedRelics: { Remotes.OwnedRelic },
+	equippedRelics: { string },
 }
 
 type SessionWrapper = {
@@ -45,7 +49,7 @@ type SessionWrapper = {
 }
 
 local STORE_NAME = "ScrapTitan_Prod_v1"
-local SCHEMA_VERSION = 4
+local SCHEMA_VERSION = 5
 local SAVE_MIN_INTERVAL = 6
 
 local DataService = {}
@@ -90,6 +94,10 @@ local function _createTemplate(): ProfileData
 		lastDailyClaimDay = 0,
 		freeSpins = 0,
 		tutorialRewardClaimed = false,
+		seasonXp = 0,
+		claimedPassTiers = {},
+		ownedRelics = {},
+		equippedRelics = {},
 	}
 end
 
@@ -178,6 +186,22 @@ local function _migrateProfile(raw: { [string]: any }?): ProfileData
 	end
 	if type(raw.tutorialRewardClaimed) == "boolean" then
 		data.tutorialRewardClaimed = raw.tutorialRewardClaimed
+	end
+	if type(raw.seasonXp) == "number" and raw.seasonXp == raw.seasonXp then
+		data.seasonXp = math.max(0, math.floor(raw.seasonXp))
+	end
+	if type(raw.claimedPassTiers) == "table" then
+		for k, v in pairs(raw.claimedPassTiers) do
+			if type(k) == "string" and v == true then
+				data.claimedPassTiers[k] = true
+			end
+		end
+	end
+	if type(raw.ownedRelics) == "table" then
+		data.ownedRelics = raw.ownedRelics
+	end
+	if type(raw.equippedRelics) == "table" then
+		data.equippedRelics = raw.equippedRelics
 	end
 
 	data.schemaVersion = SCHEMA_VERSION

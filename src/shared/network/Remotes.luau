@@ -53,6 +53,21 @@ export type PlayerStatePayload = {
 	dailyCanClaim: boolean,
 	dailyNextDay: number,
 	freeSpins: number,
+	seasonXp: number,
+	seasonTier: number,
+	claimedPassTiers: { [string]: boolean },
+	ownedRelics: { OwnedRelic },
+	equippedRelics: { string },
+}
+
+export type OwnedRelic = {
+	uid: string,
+	relicId: string,
+	rarity: string,
+	name: string,
+	perkType: string,
+	perkValue: number,
+	color: Color3,
 }
 
 export type EmotePlayPayload = {
@@ -259,6 +274,9 @@ local REMOTE_NAMES: { string } = {
 	"CutterOverdrive",
 	"DamageNumber",
 	"ActionFeed",
+	"CraftRelic",
+	"EquipRelic",
+	"ClaimPassTier",
 }
 
 local Remotes = {}

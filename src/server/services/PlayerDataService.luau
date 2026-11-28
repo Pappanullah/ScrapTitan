@@ -6,6 +6,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local GadgetConfig = require(Shared:WaitForChild("config"):WaitForChild("GadgetConfig"))
 local Monetization = require(Shared:WaitForChild("config"):WaitForChild("Monetization"))
+local SeasonPassConfig = require(Shared:WaitForChild("config"):WaitForChild("SeasonPassConfig"))
 local TitanConfig = require(Shared:WaitForChild("config"):WaitForChild("TitanConfig"))
 local Upgrades = require(Shared:WaitForChild("config"):WaitForChild("Upgrades"))
 local Remotes = require(Shared:WaitForChild("network"):WaitForChild("Remotes"))
@@ -225,11 +226,38 @@ function PlayerDataService.getDailyStatus(player: Player): (number, boolean, num
 	return streak, canClaim, nextDay
 end
 
+function PlayerDataService.addSeasonXp(player: Player, amount: number): ()
+	if amount <= 0 or amount ~= amount or amount == math.huge then
+		return
+	end
+	local session = PlayerDataService.ensureSession(player)
+	session.profile.seasonXp = (session.profile.seasonXp or 0) + math.floor(amount)
+end
+
+function PlayerDataService.getRelicBonus(player: Player, perkType: string): number
+	local session = _sessions[player]
+	if not session then
+		return 0
+	end
+	local equippedMap: { [string]: boolean } = {}
+	for _, uid in ipairs(session.profile.equippedRelics or {}) do
+		equippedMap[uid] = true
+	end
+	local total = 0
+	for _, relic in ipairs(session.profile.ownedRelics or {}) do
+		if equippedMap[relic.uid] and relic.perkType == perkType then
+			total += relic.perkValue
+		end
+	end
+	return total
+end
+
 function PlayerDataService.getCashMultiplier(player: Player): number
 	local _, comboMult = PlayerDataService.getComboMultiplier(player)
 	local indexMult = 1 + (PlayerDataService.getIndexBonusPercent(player) / 100)
 	local rebirthMult = 1 + (PlayerDataService.getRebirths(player) * 0.35)
-	local mult = AnalyticsService.getFriendMultiplier(player) * comboMult * indexMult * rebirthMult
+	local relicMult = 1 + PlayerDataService.getRelicBonus(player, "cashMult")
+	local mult = AnalyticsService.getFriendMultiplier(player) * comboMult * indexMult * rebirthMult * relicMult
 	if PlayerDataService.ownsPass(player, "VIP") then
 		mult *= Monetization.VIP_CASH_MULTIPLIER
 	end
@@ -350,6 +378,9 @@ function PlayerDataService.getPassiveIncome(player: Player): number
 	if total > 0 and PlayerDataService.hasSkill(player, "Tyc_Passive") then
 		total *= 1.15
 	end
+	if total > 0 then
+		total *= (1 + PlayerDataService.getRelicBonus(player, "passiveMult"))
+	end
 	if total > 0 and PlayerDataService.isOverchargeActive(player) then
 		local overMult = if PlayerDataService.hasSkill(player, "Tyc_Overcharge") then 2.5 else TitanConfig.DOCK_OVERCHARGE_MULTIPLIER
 		total *= overMult
@@ -419,6 +450,11 @@ function PlayerDataService.sync(player: Player): ()
 		dailyCanClaim = false,
 		dailyNextDay = 1,
 		freeSpins = session.profile.freeSpins or 0,
+		seasonXp = session.profile.seasonXp or 0,
+		seasonTier = (SeasonPassConfig.getTierFromXp(session.profile.seasonXp or 0)),
+		claimedPassTiers = table.clone(session.profile.claimedPassTiers or {}),
+		ownedRelics = table.clone(session.profile.ownedRelics or {}),
+		equippedRelics = table.clone(session.profile.equippedRelics or {}),
 	}
 	local dailyStreak, dailyCanClaim, dailyNextDay = PlayerDataService.getDailyStatus(player)
 	payload.dailyStreak = dailyStreak

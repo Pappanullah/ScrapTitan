@@ -21,6 +21,7 @@ local SkillTreeModal = require(script.Parent:WaitForChild("SkillTreeModal"))
 local DailyRewardModal = require(script.Parent:WaitForChild("DailyRewardModal"))
 local SettingsModal = require(script.Parent:WaitForChild("SettingsModal"))
 local ActionFeedHud = require(script.Parent:WaitForChild("ActionFeedHud"))
+local SeasonPassModal = require(script.Parent:WaitForChild("SeasonPassModal"))
 
 local MainHud = {}
 local _localPlayer = Players.LocalPlayer
@@ -65,6 +66,7 @@ function MainHud.init(
 	local skillTreeModal = SkillTreeModal.create(screenGui)
 	local dailyModal = DailyRewardModal.create(screenGui)
 	local settingsModal = SettingsModal.create(screenGui)
+	local seasonPassModal = SeasonPassModal.create(screenGui)
 	ActionFeedHud.init(screenGui)
 	local _dailyAutoOpened = false
 
@@ -77,6 +79,7 @@ function MainHud.init(
 		skillTreeModal.setVisible(false)
 		dailyModal.shell.setVisible(false)
 		settingsModal.shell.setVisible(false)
+		seasonPassModal.shell.setVisible(false)
 		if target == "Shop" then
 			shop.open()
 		elseif target == "Crate" then
@@ -93,6 +96,8 @@ function MainHud.init(
 			dailyModal.open()
 		elseif target == "Settings" then
 			settingsModal.open()
+		elseif target == "Pass" then
+			seasonPassModal.open()
 		end
 	end
 
@@ -237,9 +242,9 @@ function MainHud.init(
 		Remotes.get("DropScrap"):FireServer()
 	end)
 
-	-- 3. Left Menu Rail (Shop, Crate, Index, Quests, Social, Skills, Daily)
+	-- 3. Left Menu Rail (Shop, Crate, Index, Quests, Social, Skills, Daily, Pass)
 	local railFrame = Instance.new("Frame")
-	railFrame.Size = UDim2.fromOffset(116, 316)
+	railFrame.Size = UDim2.fromOffset(116, 362)
 	railFrame.Position = UDim2.fromOffset(14, 176)
 	railFrame.BackgroundTransparency = 1
 	railFrame.Parent = screenGui
@@ -251,6 +256,7 @@ function MainHud.init(
 	local questNotifDot: Frame? = nil
 	local spNotifDot: Frame? = nil
 	local dailyNotifDot: Frame? = nil
+	local passNotifDot: Frame? = nil
 	local railItems = {
 		{ id = "Shop", label = "SHOP", color = UiTheme.COLORS.OCHRE },
 		{ id = "Crate", label = "CRATE", color = UiTheme.COLORS.PURPLE },
@@ -259,6 +265,7 @@ function MainHud.init(
 		{ id = "Social", label = "SOCIAL", color = Color3.fromRGB(115, 200, 255) },
 		{ id = "Skills", label = "SKILLS", color = Color3.fromRGB(255, 215, 70) },
 		{ id = "Daily", label = "DAILY", color = Color3.fromRGB(110, 245, 165) },
+		{ id = "Pass", label = "PASS", color = Color3.fromRGB(0, 235, 255) },
 	}
 	for _, r in ipairs(railItems) do
 		local btn = Instance.new("TextButton")
@@ -301,6 +308,15 @@ function MainHud.init(
 			dot.Parent = btn
 			Instance.new("UICorner", dot).CornerRadius = UDim.new(1, 0)
 			dailyNotifDot = dot
+		elseif r.id == "Pass" then
+			local dot = Instance.new("Frame")
+			dot.Size = UDim2.fromOffset(10, 10)
+			dot.Position = UDim2.new(1, -14, 0, 4)
+			dot.BackgroundColor3 = UiTheme.COLORS.CYAN
+			dot.Visible = false
+			dot.Parent = btn
+			Instance.new("UICorner", dot).CornerRadius = UDim.new(1, 0)
+			passNotifDot = dot
 		end
 	end
 
@@ -589,6 +605,18 @@ function MainHud.init(
 		if dailyNotifDot then
 			dailyNotifDot.Visible = payload.dailyCanClaim == true
 		end
+		if passNotifDot then
+			local hasPassClaim = false
+			local curTier = payload.seasonTier or 0
+			local claimedMap = payload.claimedPassTiers or {}
+			for t = 1, curTier do
+				if not claimedMap[tostring(t)] then
+					hasPassClaim = true
+					break
+				end
+			end
+			passNotifDot.Visible = hasPassClaim
+		end
 
 		shop.updateState(payload)
 		crate.updateState(payload)
@@ -597,6 +625,7 @@ function MainHud.init(
 		tradeModal.updatePlayerState(payload)
 		skillTreeModal.updateState(payload)
 		dailyModal.updateState(payload)
+		seasonPassModal.updateState(payload)
 
 		if payload.dailyCanClaim == true and not _dailyAutoOpened then
 			_dailyAutoOpened = true

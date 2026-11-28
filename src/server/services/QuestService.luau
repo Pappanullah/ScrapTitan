@@ -77,6 +77,7 @@ function QuestService.init(): ()
 		session.profile.questClaimed[typedId] = true
 		PlayerDataService.addCash(player, def.rewardCash)
 		PlayerDataService.addSkillPoints(player, 1)
+		PlayerDataService.addSeasonXp(player, 45)
 		AnalyticsService.logEconomySource(player, def.rewardCash, "QuestReward", typedId)
 		DataService.savePlayer(player)
 		PlayerDataService.sync(player)
