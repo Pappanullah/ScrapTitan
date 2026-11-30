@@ -14,6 +14,7 @@ local Remotes = require(Shared:WaitForChild("network"):WaitForChild("Remotes"))
 
 local PlayerDataService = require(script.Parent:WaitForChild("PlayerDataService"))
 local CarryService = require(script.Parent:WaitForChild("CarryService"))
+local ContractService = require(script.Parent:WaitForChild("ContractService"))
 local CoopExtractionService = require(script.Parent:WaitForChild("CoopExtractionService"))
 local CoreAlarmService = require(script.Parent:WaitForChild("CoreAlarmService"))
 local WorldBuilderService = require(script.Parent:WaitForChild("WorldBuilderService"))
@@ -23,10 +24,55 @@ type PartHealthUI = {
 	text: TextLabel,
 }
 
+type TitanMutatorDef = {
+	id: string,
+	displayName: string,
+	badgeText: string,
+	accentColor: Color3,
+	cashBonusPct: number,
+	luckBonusPct: number,
+}
+
+local TITAN_MUTATORS: { TitanMutatorDef } = {
+	{
+		id = "HOCHDRUCK",
+		displayName = "HOCHDRUCK",
+		badgeText = "⚡ HOCHDRUCK (+25% Cash, schnelle Geysire)",
+		accentColor = Color3.fromRGB(70, 235, 255),
+		cashBonusPct = 25,
+		luckBonusPct = 10,
+	},
+	{
+		id = "GEPANZERT",
+		displayName = "GEPANZERT",
+		badgeText = "🛡️ GEPANZERT (+20% Kanonen-HP, +35% Luck)",
+		accentColor = Color3.fromRGB(255, 165, 55),
+		cashBonusPct = 15,
+		luckBonusPct = 35,
+	},
+	{
+		id = "UEBERLADEN",
+		displayName = "ÜBERLADEN",
+		badgeText = "🔥 ÜBERLADEN (Overload ab 55%, +30% Cash)",
+		accentColor = Color3.fromRGB(255, 95, 45),
+		cashBonusPct = 30,
+		luckBonusPct = 20,
+	},
+	{
+		id = "GOLDRAUSCH",
+		displayName = "GOLDRAUSCH",
+		badgeText = "💎 GOLDRAUSCH (+40% Cash, +25% Luck)",
+		accentColor = Color3.fromRGB(255, 215, 65),
+		cashBonusPct = 40,
+		luckBonusPct = 25,
+	},
+}
+
 local TitanSpawnerService = {}
 
 local _activeTitanModel: Model? = nil
 local _currentClass: TitanConfig.TitanClassDef = TitanConfig.TITAN_CLASSES.MK1_RostKrake
+local _currentMutator: TitanMutatorDef = TITAN_MUTATORS[1]
 local _partUIs: { [BasePart]: PartHealthUI } = {}
 local _titanActive = false
 local _totalBreakGroups = 14
@@ -189,6 +235,24 @@ local function _broadcastCannonState(): ()
 		mortarDisabled = (not leftAlive) and (not rightAlive),
 	}
 	Remotes.get("CannonStateSync"):FireAllClients(payload)
+end
+
+local function _broadcastMutatorState(targetPlayer: Player?): ()
+	local payload: Remotes.TitanMutatorPayload = {
+		id = _currentMutator.id,
+		displayName = _currentMutator.displayName,
+		badgeText = _currentMutator.badgeText,
+		accentColor = _currentMutator.accentColor,
+		cashBonusPct = _currentMutator.cashBonusPct,
+		luckBonusPct = _currentMutator.luckBonusPct,
+	}
+	if targetPlayer then
+		if targetPlayer.Parent then
+			Remotes.get("TitanMutatorSync"):FireClient(targetPlayer, payload)
+		end
+	else
+		Remotes.get("TitanMutatorSync"):FireAllClients(payload)
+	end
 end
 
 function TitanSpawnerService.getAliveCannonCount(): number
@@ -357,6 +421,7 @@ local function _getPlayerLuck(player: Player): number
 		luck += 0.25
 	end
 	luck += CoopExtractionService.getSynergyLuckBonus(player)
+	luck += _currentMutator.luckBonusPct / 100
 	return luck
 end
 
@@ -371,6 +436,7 @@ function TitanSpawnerService.spawnTitan(forcedClassId: TitanConfig.TitanClassId?
 		then TitanConfig.TITAN_CLASSES[forcedClassId]
 		else TitanConfig.pickRandomClass()
 	_currentClass = classDef
+	_currentMutator = TITAN_MUTATORS[_rng:NextInteger(1, #TITAN_MUTATORS)]
 	_totalBreakGroups = #classDef.breakGroups
 
 	table.clear(_partUIs)
@@ -392,6 +458,7 @@ function TitanSpawnerService.spawnTitan(forcedClassId: TitanConfig.TitanClassId?
 	local model = Instance.new("Model")
 	model.Name = "ActiveTitan"
 	model:SetAttribute("TitanClassId", classDef.id)
+	model:SetAttribute("TitanMutatorId", _currentMutator.id)
 	model:SetAttribute("TotalBreakGroups", _totalBreakGroups)
 	model:SetAttribute("IntegrityPercent", 100)
 	model:SetAttribute("AccentColor", classDef.accentColor)
@@ -611,7 +678,13 @@ function TitanSpawnerService.spawnTitan(forcedClassId: TitanConfig.TitanClassId?
 		table.insert(_eyeParts, eye)
 	end
 
+	local mutCashMult = 1 + _currentMutator.cashBonusPct / 100
 	for _, cfg in ipairs(classDef.breakGroups) do
+		local isCannonCfg = cfg.id == "ShoulderPod_L" or cfg.id == "ShoulderPod_R"
+		local partMaxHp = if isCannonCfg and _currentMutator.id == "GEPANZERT"
+			then math.round(cfg.maxHp * 1.2)
+			else cfg.maxHp
+
 		local part = Instance.new("Part")
 		part.Name = cfg.id
 		part.Size = cfg.size
@@ -622,22 +695,22 @@ function TitanSpawnerService.spawnTitan(forcedClassId: TitanConfig.TitanClassId?
 		part:SetAttribute("IsBreakGroup", true)
 		part:SetAttribute("BreakGroupId", cfg.id)
 		part:SetAttribute("DisplayName", cfg.name)
-		part:SetAttribute("Hp", cfg.maxHp)
-		part:SetAttribute("MaxHp", cfg.maxHp)
-		part:SetAttribute("Value", math.round(cfg.value * classDef.cashMultiplier))
+		part:SetAttribute("Hp", partMaxHp)
+		part:SetAttribute("MaxHp", partMaxHp)
+		part:SetAttribute("Value", math.round(cfg.value * classDef.cashMultiplier * mutCashMult))
 		part:SetAttribute("Weight", cfg.weight)
 		part.Parent = model
 
-		if cfg.id == "ShoulderPod_L" or cfg.id == "ShoulderPod_R" then
+		if isCannonCfg then
 			local side = if cfg.id == "ShoulderPod_L" then "L" else "R"
 			part:SetAttribute("IsShoulderCannon", true)
 			part:SetAttribute("CannonSide", side)
 			if side == "L" then
 				_cannonParts.L = part
-				_cannonMaxHp.L = cfg.maxHp
+				_cannonMaxHp.L = partMaxHp
 			else
 				_cannonParts.R = part
-				_cannonMaxHp.R = cfg.maxHp
+				_cannonMaxHp.R = partMaxHp
 			end
 
 			local cannonVis = AssetRegistry.cloneVisual(
@@ -680,7 +753,7 @@ function TitanSpawnerService.spawnTitan(forcedClassId: TitanConfig.TitanClassId?
 			muzzleRing.Parent = barrel
 		end
 
-		_partUIs[part] = _attachPartGui(part, cfg.name, cfg.maxHp, cfg.maxHp)
+		_partUIs[part] = _attachPartGui(part, cfg.name, partMaxHp, partMaxHp)
 	end
 
 	local coreCfg = TitanConfig.CORE_CONFIG
@@ -767,8 +840,14 @@ function TitanSpawnerService.spawnTitan(forcedClassId: TitanConfig.TitanClassId?
 		end
 	end)
 
+	local wbAny = WorldBuilderService :: any
+	if type(wbAny.updateMutatorBeacons) == "function" then
+		wbAny.updateMutatorBeacons(_currentMutator.accentColor)
+	end
+
 	_broadcastTitanState()
 	_broadcastCannonState()
+	_broadcastMutatorState(nil)
 end
 
 function TitanSpawnerService.getAnyActiveTargetPart(): BasePart?
@@ -858,8 +937,10 @@ function TitanSpawnerService.damagePart(player: Player, part: BasePart, damage: 
 			end
 
 			local bgId = (part:GetAttribute("BreakGroupId") :: string?) or part.Name
+			ContractService.recordPartDetached(player)
 			local isCannonBreak = bgId == "ShoulderPod_L" or bgId == "ShoulderPod_R"
 			if isCannonBreak then
+				ContractService.recordCannonDestroyed(player)
 				local side = cannonSide or (if bgId == "ShoulderPod_L" then "L" else "R")
 				if side == "L" then
 					_cannonParts.L = nil
@@ -1098,10 +1179,11 @@ end
 function TitanSpawnerService.init(): ()
 	TitanSpawnerService.spawnTitan()
 
-	Players.PlayerAdded:Connect(function()
+	Players.PlayerAdded:Connect(function(player: Player)
 		task.defer(function()
 			_broadcastTitanState()
 			_broadcastCannonState()
+			_broadcastMutatorState(player)
 		end)
 	end)
 

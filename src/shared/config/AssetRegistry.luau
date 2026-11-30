@@ -46,6 +46,9 @@ AssetRegistry.NAMES = table.freeze({
 	OverloadHeatVent = "OverloadHeatVent",
 	SteamGeyserNozzle = "SteamGeyserNozzle",
 	HubHoloProjector = "HubHoloProjector",
+	HubContractTerminal = "HubContractTerminal",
+	TitanMutatorBeacon = "TitanMutatorBeacon",
+	DockAudioSpeakerTower = "DockAudioSpeakerTower",
 })
 
 export type CloneVisualOptions = {

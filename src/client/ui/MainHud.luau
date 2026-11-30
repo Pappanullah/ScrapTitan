@@ -76,6 +76,274 @@ function MainHud.init(
 	local settingsModal = SettingsModal.create(screenGui)
 	local seasonPassModal = SeasonPassModal.create(screenGui)
 	local customModal = CustomizationModal.create(screenGui)
+
+	-- Weekly Contracts Modal ("WEEKLY CONTRACTS — BAZAAR AUFTRÄGE")
+	local contractsShell = UiTheme.createModalShell(
+		screenGui,
+		"WEEKLY CONTRACTS — BAZAAR AUFTRÄGE",
+		UiTheme.COLORS.OCHRE,
+		UDim2.fromOffset(620, 420)
+	)
+	local contractsBody = contractsShell.body
+
+	local contractsHeaderInfo = Instance.new("TextLabel")
+	contractsHeaderInfo.Name = "ContractsResetLabel"
+	contractsHeaderInfo.Size = UDim2.new(1, 0, 0, 24)
+	contractsHeaderInfo.Position = UDim2.fromOffset(0, 0)
+	contractsHeaderInfo.BackgroundTransparency = 1
+	contractsHeaderInfo.Font = Enum.Font.GothamMedium
+	contractsHeaderInfo.TextSize = 12
+	contractsHeaderInfo.TextXAlignment = Enum.TextXAlignment.Left
+	contractsHeaderInfo.TextColor3 = UiTheme.COLORS.TEXT_DIM
+	contractsHeaderInfo.Text = "Wöchentliche Bazaar-Aufträge — Erfülle Ziele für Cash & exklusive Titel"
+	contractsHeaderInfo.TextTruncate = Enum.TextTruncate.AtEnd
+	contractsHeaderInfo.ZIndex = 33
+	contractsHeaderInfo.Parent = contractsBody
+
+	local contractsListFrame = Instance.new("Frame")
+	contractsListFrame.Name = "ContractsList"
+	contractsListFrame.Size = UDim2.new(1, 0, 1, -32)
+	contractsListFrame.Position = UDim2.fromOffset(0, 32)
+	contractsListFrame.BackgroundTransparency = 1
+	contractsListFrame.ZIndex = 33
+	contractsListFrame.Parent = contractsBody
+
+	local contractsListLayout = Instance.new("UIListLayout")
+	contractsListLayout.FillDirection = Enum.FillDirection.Vertical
+	contractsListLayout.Padding = UDim.new(0, 10)
+	contractsListLayout.SortOrder = Enum.SortOrder.LayoutOrder
+	contractsListLayout.Parent = contractsListFrame
+
+	local _latestContracts: Remotes.ContractSyncPayload? = nil
+	local _contractsProgressCache: { [string]: number } = {}
+	local contractsBtnDot: Frame? = nil
+
+	local function _renderContractsModal(): ()
+		for _, child in ipairs(contractsListFrame:GetChildren()) do
+			if not child:IsA("UIListLayout") then
+				child:Destroy()
+			end
+		end
+
+		local payload = _latestContracts
+		if not payload or type(payload.contracts) ~= "table" or #payload.contracts == 0 then
+			contractsHeaderInfo.Text = "Wöchentliche Bazaar-Aufträge — Warte auf Server-Sync..."
+			local emptyLbl = Instance.new("TextLabel")
+			emptyLbl.LayoutOrder = 1
+			emptyLbl.Size = UDim2.new(1, 0, 0, 72)
+			emptyLbl.BackgroundColor3 = UiTheme.COLORS.BG_CARD
+			emptyLbl.Font = Enum.Font.GothamBold
+			emptyLbl.TextSize = 14
+			emptyLbl.TextColor3 = UiTheme.COLORS.TEXT_DIM
+			emptyLbl.Text = "Derzeit keine aktiven Weekly Contracts geladen."
+			emptyLbl.ZIndex = 34
+			emptyLbl.Parent = contractsListFrame
+			UiTheme.stylePanel(emptyLbl, Color3.fromRGB(58, 70, 92), 10)
+			return
+		end
+
+		if type(payload.resetLabel) == "string" and payload.resetLabel ~= "" then
+			contractsHeaderInfo.Text = string.format("Bazaar-Aufträge • %s", payload.resetLabel)
+		else
+			contractsHeaderInfo.Text = "Wöchentliche Bazaar-Aufträge — Erfülle Ziele für Cash & exklusive Titel"
+		end
+
+		local anyClaimable = false
+		for idx, entry in ipairs(payload.contracts) do
+			local targetVal = math.max(1, entry.target or 1)
+			local progressVal = math.max(0, entry.progress or 0)
+			local ratio = math.clamp(progressVal / targetVal, 0, 1)
+			local isClaimed = entry.claimed == true
+			local isReady = progressVal >= targetVal and not isClaimed
+			if isReady then
+				anyClaimable = true
+			end
+
+			local accent = if isClaimed
+				then Color3.fromRGB(72, 82, 98)
+				elseif isReady then UiTheme.COLORS.GREEN
+				else UiTheme.COLORS.OCHRE
+
+			local card = Instance.new("Frame")
+			card.Name = "ContractCard_" .. entry.id
+			card.LayoutOrder = idx
+			card.Size = UDim2.new(1, 0, 0, 96)
+			card.BackgroundColor3 = UiTheme.COLORS.BG_CARD
+			card.ZIndex = 34
+			card.Parent = contractsListFrame
+			UiTheme.stylePanel(card, accent, 10)
+
+			local titleLbl = Instance.new("TextLabel")
+			titleLbl.Size = UDim2.new(1, -156, 0, 22)
+			titleLbl.Position = UDim2.fromOffset(14, 8)
+			titleLbl.BackgroundTransparency = 1
+			titleLbl.Font = Enum.Font.GothamBold
+			titleLbl.TextSize = 15
+			titleLbl.TextXAlignment = Enum.TextXAlignment.Left
+			titleLbl.TextColor3 = if isClaimed then UiTheme.COLORS.TEXT_DIM else UiTheme.COLORS.TEXT_MAIN
+			titleLbl.Text = string.format("%s  (%d / %d)", entry.title, math.min(progressVal, targetVal), targetVal)
+			titleLbl.TextTruncate = Enum.TextTruncate.AtEnd
+			titleLbl.ZIndex = 35
+			titleLbl.Parent = card
+
+			local descLbl = Instance.new("TextLabel")
+			descLbl.Size = UDim2.new(1, -156, 0, 18)
+			descLbl.Position = UDim2.fromOffset(14, 30)
+			descLbl.BackgroundTransparency = 1
+			descLbl.Font = Enum.Font.Gotham
+			descLbl.TextSize = 12
+			descLbl.TextXAlignment = Enum.TextXAlignment.Left
+			descLbl.TextColor3 = UiTheme.COLORS.TEXT_DIM
+			descLbl.Text = entry.desc
+			descLbl.TextTruncate = Enum.TextTruncate.AtEnd
+			descLbl.ZIndex = 35
+			descLbl.Parent = card
+
+			local rewardText = if type(entry.rewardTitle) == "string" and entry.rewardTitle ~= ""
+				then string.format("Belohnung: $%d + Titel: %s", entry.rewardCash, entry.rewardTitle)
+				else string.format("Belohnung: $%d", entry.rewardCash)
+
+			local rewardLbl = Instance.new("TextLabel")
+			rewardLbl.Size = UDim2.new(1, -156, 0, 18)
+			rewardLbl.Position = UDim2.fromOffset(14, 49)
+			rewardLbl.BackgroundTransparency = 1
+			rewardLbl.Font = Enum.Font.GothamBold
+			rewardLbl.TextSize = 12
+			rewardLbl.TextXAlignment = Enum.TextXAlignment.Left
+			rewardLbl.TextColor3 = if isClaimed then UiTheme.COLORS.TEXT_DIM else UiTheme.COLORS.OCHRE
+			rewardLbl.Text = rewardText
+			rewardLbl.TextTruncate = Enum.TextTruncate.AtEnd
+			rewardLbl.ZIndex = 35
+			rewardLbl.Parent = card
+
+			local progBg = Instance.new("Frame")
+			progBg.Size = UDim2.new(1, -156, 0, 12)
+			progBg.Position = UDim2.fromOffset(14, 73)
+			progBg.BackgroundColor3 = UiTheme.COLORS.BG_DARK
+			progBg.BorderSizePixel = 0
+			progBg.ZIndex = 35
+			progBg.Parent = card
+			Instance.new("UICorner", progBg).CornerRadius = UDim.new(0, 6)
+
+			local prevRatio = _contractsProgressCache[entry.id] or 0
+			local progFill = Instance.new("Frame")
+			progFill.Size = UDim2.fromScale(prevRatio, 1)
+			progFill.BackgroundColor3 = if isClaimed
+				then Color3.fromRGB(95, 110, 128)
+				elseif isReady then UiTheme.COLORS.GREEN
+				else UiTheme.COLORS.OCHRE
+			progFill.BorderSizePixel = 0
+			progFill.ZIndex = 36
+			progFill.Parent = progBg
+			Instance.new("UICorner", progFill).CornerRadius = UDim.new(0, 6)
+			TweenService:Create(
+				progFill,
+				TweenInfo.new(0.28, Enum.EasingStyle.Quad, Enum.EasingDirection.Out),
+				{ Size = UDim2.fromScale(ratio, 1) }
+			):Play()
+			_contractsProgressCache[entry.id] = ratio
+
+			local claimBtn = Instance.new("TextButton")
+			claimBtn.Size = UDim2.fromOffset(124, 42)
+			claimBtn.Position = UDim2.new(1, -138, 0.5, -21)
+			claimBtn.Font = Enum.Font.GothamBlack
+			claimBtn.TextSize = 13
+			claimBtn.TextTruncate = Enum.TextTruncate.AtEnd
+			claimBtn.ZIndex = 35
+			claimBtn.Parent = card
+			Instance.new("UICorner", claimBtn).CornerRadius = UDim.new(0, 8)
+
+			if isClaimed then
+				claimBtn.BackgroundColor3 = UiTheme.COLORS.BG_PANEL
+				claimBtn.TextColor3 = UiTheme.COLORS.TEXT_DIM
+				claimBtn.Text = "ABGEHOLT ✓"
+				claimBtn.AutoButtonColor = false
+			elseif isReady then
+				claimBtn.BackgroundColor3 = UiTheme.COLORS.GREEN
+				claimBtn.TextColor3 = UiTheme.COLORS.BG_DARK
+				claimBtn.Text = "ABHOLEN"
+				UiTheme.addButtonJuice(claimBtn)
+				local contractId = entry.id
+				claimBtn.Activated:Connect(function()
+					Remotes.get("ClaimContract"):FireServer(contractId)
+				end)
+			else
+				claimBtn.BackgroundColor3 = Color3.fromRGB(58, 66, 80)
+				claimBtn.TextColor3 = UiTheme.COLORS.TEXT_DIM
+				claimBtn.Text = string.format("%d%%", math.floor(ratio * 100))
+				claimBtn.AutoButtonColor = false
+			end
+		end
+
+		if contractsBtnDot then
+			contractsBtnDot.Visible = anyClaimable
+		end
+	end
+
+	-- Inject Audio Mute Toggle into existing Settings Modal (MuteAudio attribute -> AudioEngineController)
+	do
+		settingsModal.shell.root.Size = UDim2.fromOffset(440, 404)
+		local audioRow = Instance.new("Frame")
+		audioRow.Name = "AudioMuteRow"
+		audioRow.LayoutOrder = 5
+		audioRow.Size = UDim2.new(1, 0, 0, 56)
+		audioRow.BackgroundColor3 = UiTheme.COLORS.BG_CARD
+		audioRow.ZIndex = 33
+		audioRow.Parent = settingsModal.shell.body
+		UiTheme.stylePanel(audioRow, Color3.fromRGB(58, 70, 92), 10)
+
+		local audioTitle = Instance.new("TextLabel")
+		audioTitle.Size = UDim2.new(1, -148, 0, 22)
+		audioTitle.Position = UDim2.fromOffset(14, 8)
+		audioTitle.BackgroundTransparency = 1
+		audioTitle.Font = Enum.Font.GothamBold
+		audioTitle.TextSize = 15
+		audioTitle.TextXAlignment = Enum.TextXAlignment.Left
+		audioTitle.TextColor3 = UiTheme.COLORS.TEXT_MAIN
+		audioTitle.Text = "Adaptives Audio"
+		audioTitle.ZIndex = 34
+		audioTitle.Parent = audioRow
+
+		local audioDesc = Instance.new("TextLabel")
+		audioDesc.Size = UDim2.new(1, -148, 0, 16)
+		audioDesc.Position = UDim2.fromOffset(14, 31)
+		audioDesc.BackgroundTransparency = 1
+		audioDesc.Font = Enum.Font.Gotham
+		audioDesc.TextSize = 11
+		audioDesc.TextXAlignment = Enum.TextXAlignment.Left
+		audioDesc.TextColor3 = UiTheme.COLORS.TEXT_DIM
+		audioDesc.Text = "Soundscape & dynamische Kampf-Audio"
+		audioDesc.ZIndex = 34
+		audioDesc.Parent = audioRow
+
+		local audioBtn = Instance.new("TextButton")
+		audioBtn.Name = "AudioMuteToggleBtn"
+		audioBtn.Size = UDim2.fromOffset(118, 36)
+		audioBtn.Position = UDim2.new(1, -130, 0.5, -18)
+		audioBtn.BackgroundColor3 = UiTheme.COLORS.GREEN
+		audioBtn.Font = Enum.Font.GothamBlack
+		audioBtn.TextSize = 13
+		audioBtn.TextColor3 = UiTheme.COLORS.BG_DARK
+		audioBtn.TextTruncate = Enum.TextTruncate.AtEnd
+		audioBtn.ZIndex = 34
+		audioBtn.Parent = audioRow
+		UiTheme.stylePanel(audioBtn, UiTheme.COLORS.CYAN, 8)
+		UiTheme.addButtonJuice(audioBtn)
+
+		local isAudioMuted = _localPlayer:GetAttribute("MuteAudio") == true
+		local function _applyAudioMute(): ()
+			_localPlayer:SetAttribute("MuteAudio", isAudioMuted)
+			audioBtn.Text = if isAudioMuted then "Audio: STUMM" else "Audio: AN"
+			audioBtn.BackgroundColor3 = if isAudioMuted then UiTheme.COLORS.RED else UiTheme.COLORS.GREEN
+			audioBtn.TextColor3 = if isAudioMuted then Color3.fromRGB(255, 255, 255) else UiTheme.COLORS.BG_DARK
+		end
+		_applyAudioMute()
+		audioBtn.Activated:Connect(function()
+			isAudioMuted = not isAudioMuted
+			_applyAudioMute()
+		end)
+	end
+
 	ActionFeedHud.init(screenGui)
 	MinimapHud.init(screenGui)
 	ComboBannerHud.init(screenGui)
@@ -94,6 +362,7 @@ function MainHud.init(
 			or settingsModal.shell.isVisible()
 			or seasonPassModal.shell.isVisible()
 			or customModal.shell.isVisible()
+			or contractsShell.isVisible()
 	end
 
 	local function _openExclusive(target: string): ()
@@ -107,6 +376,7 @@ function MainHud.init(
 		settingsModal.shell.setVisible(false)
 		seasonPassModal.shell.setVisible(false)
 		customModal.shell.setVisible(false)
+		contractsShell.setVisible(false)
 		if target == "Shop" then
 			shop.open()
 		elseif target == "Crate" then
@@ -127,6 +397,45 @@ function MainHud.init(
 			seasonPassModal.open()
 		elseif target == "Style" then
 			customModal.open()
+		elseif target == "Contracts" then
+			contractsShell.setVisible(true)
+			_renderContractsModal()
+		end
+	end
+
+	-- Inject "WEEKLY CONTRACTS" quick-switch button into Quests modal header
+	do
+		for _, child in ipairs(questsModal.shell.root:GetChildren()) do
+			if child:IsA("Frame") and child ~= questsModal.shell.body then
+				local contractsQuickBtn = Instance.new("TextButton")
+				contractsQuickBtn.Name = "WeeklyContractsHeaderBtn"
+				contractsQuickBtn.Size = UDim2.fromOffset(156, 30)
+				contractsQuickBtn.Position = UDim2.new(1, -206, 0.5, -15)
+				contractsQuickBtn.BackgroundColor3 = UiTheme.COLORS.OCHRE
+				contractsQuickBtn.Font = Enum.Font.GothamBlack
+				contractsQuickBtn.TextSize = 12
+				contractsQuickBtn.TextColor3 = UiTheme.COLORS.BG_DARK
+				contractsQuickBtn.Text = "WEEKLY CONTRACTS"
+				contractsQuickBtn.TextTruncate = Enum.TextTruncate.AtEnd
+				contractsQuickBtn.ZIndex = 34
+				contractsQuickBtn.Parent = child
+				Instance.new("UICorner", contractsQuickBtn).CornerRadius = UDim.new(0, 8)
+				UiTheme.addButtonJuice(contractsQuickBtn)
+				contractsQuickBtn.Activated:Connect(function()
+					_openExclusive("Contracts")
+				end)
+
+				local dot = Instance.new("Frame")
+				dot.Size = UDim2.fromOffset(9, 9)
+				dot.Position = UDim2.new(1, -11, 0, -3)
+				dot.BackgroundColor3 = UiTheme.COLORS.GREEN
+				dot.Visible = false
+				dot.ZIndex = 35
+				dot.Parent = contractsQuickBtn
+				Instance.new("UICorner", dot).CornerRadius = UDim.new(1, 0)
+				contractsBtnDot = dot
+				break
+			end
 		end
 	end
 
@@ -278,6 +587,37 @@ function MainHud.init(
 	})
 	mortarDisabledGrad.Parent = mortarDisabledStroke
 
+	-- 1b2. Titan Mutator Badge Pill (integrated inside _layoutTopBanners, zero overlap)
+	local mutatorBadgePill = Instance.new("TextLabel")
+	mutatorBadgePill.Name = "MutatorBadgePill"
+	mutatorBadgePill.AnchorPoint = Vector2.new(0.5, 0)
+	mutatorBadgePill.Size = UDim2.fromOffset(360, 20)
+	mutatorBadgePill.Position = UDim2.new(0.5, 0, 0, 80)
+	mutatorBadgePill.BackgroundColor3 = UiTheme.COLORS.BG_DARK
+	mutatorBadgePill.BackgroundTransparency = 0.12
+	mutatorBadgePill.Font = Enum.Font.GothamBold
+	mutatorBadgePill.TextScaled = false
+	mutatorBadgePill.TextSize = 11
+	mutatorBadgePill.TextColor3 = UiTheme.COLORS.TEXT_MAIN
+	mutatorBadgePill.Text = ""
+	mutatorBadgePill.TextTruncate = Enum.TextTruncate.AtEnd
+	mutatorBadgePill.ZIndex = 12
+	mutatorBadgePill.Visible = false
+	mutatorBadgePill.Parent = screenGui
+	Instance.new("UICorner", mutatorBadgePill).CornerRadius = UDim.new(0, 6)
+
+	local mutatorBadgePadding = Instance.new("UIPadding")
+	mutatorBadgePadding.PaddingLeft = UDim.new(0, 8)
+	mutatorBadgePadding.PaddingRight = UDim.new(0, 8)
+	mutatorBadgePadding.Parent = mutatorBadgePill
+
+	local mutatorBadgeStroke = Instance.new("UIStroke")
+	mutatorBadgeStroke.Color = UiTheme.COLORS.OCHRE
+	mutatorBadgeStroke.Thickness = 1.6
+	mutatorBadgeStroke.Transparency = 0.08
+	mutatorBadgeStroke.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+	mutatorBadgeStroke.Parent = mutatorBadgePill
+
 	-- 1c. Titan Shield Banner (Y = 80..104)
 	local titanShieldPill = Instance.new("TextLabel")
 	titanShieldPill.Name = "TitanShieldPill"
@@ -410,7 +750,17 @@ function MainHud.init(
 	end
 
 	local function _layoutTopBanners(): ()
-		local nextY = if titanShieldPill.Visible then 108 elseif cannonSubBarRow.Visible then 80 else 54
+		local nextY = if cannonSubBarRow.Visible then 80 else 54
+		if mutatorBadgePill.Visible then
+			nextY = _avoidTutorialY(nextY, 20)
+			mutatorBadgePill.Position = UDim2.new(0.5, 0, 0, nextY)
+			nextY += 24
+		end
+		if titanShieldPill.Visible then
+			nextY = _avoidTutorialY(nextY, 24)
+			titanShieldPill.Position = UDim2.new(0.5, -240, 0, nextY)
+			nextY += 28
+		end
 		if overloadPhasePill.Visible then
 			nextY = _avoidTutorialY(nextY, 24)
 			overloadPhasePill.Position = UDim2.new(0.5, 0, 0, nextY + 12)
@@ -1451,6 +1801,48 @@ function MainHud.init(
 		tradeModal.updateTrade(payload)
 	end)
 
+	Remotes.get("ContractSync").OnClientEvent:Connect(function(payload: Remotes.ContractSyncPayload)
+		if type(payload) ~= "table" then
+			return
+		end
+		_latestContracts = payload
+		_renderContractsModal()
+	end)
+
+	Remotes.get("OpenContractBoard").OnClientEvent:Connect(function()
+		_openExclusive("Contracts")
+	end)
+
+	Remotes.get("TitanMutatorSync").OnClientEvent:Connect(function(payload: Remotes.TitanMutatorPayload)
+		if type(payload) ~= "table" or type(payload.id) ~= "string" or payload.id == "" then
+			mutatorBadgePill.Visible = false
+			_layoutTopBanners()
+			return
+		end
+		local accent = payload.accentColor or UiTheme.COLORS.OCHRE
+		local baseLabel = if type(payload.badgeText) == "string" and payload.badgeText ~= ""
+			then payload.badgeText
+			else payload.displayName
+		local cashBonus = payload.cashBonusPct or 0
+		local luckBonus = payload.luckBonusPct or 0
+		if not string.find(baseLabel, "%", 1, true) and (cashBonus > 0 or luckBonus > 0) then
+			local parts: { string } = {}
+			if cashBonus > 0 then
+				table.insert(parts, string.format("+%d%% Cash", cashBonus))
+			end
+			if luckBonus > 0 then
+				table.insert(parts, string.format("+%d%% Luck", luckBonus))
+			end
+			baseLabel = string.format("%s (%s)", baseLabel, table.concat(parts, " • "))
+		end
+		mutatorBadgePill.Text = baseLabel
+		mutatorBadgePill.TextColor3 = accent:Lerp(Color3.fromRGB(255, 255, 255), 0.35)
+		mutatorBadgePill.BackgroundColor3 = UiTheme.COLORS.BG_DARK:Lerp(accent, 0.16)
+		mutatorBadgeStroke.Color = accent
+		mutatorBadgePill.Visible = true
+		_layoutTopBanners()
+	end)
+
 	Remotes.get("CrewUpdate").OnClientEvent:Connect(function(payload: Remotes.CrewUpdatePayload)
 		tradeModal.updateCrew(payload)
 	end)
@@ -1696,6 +2088,7 @@ function MainHud.init(
 				mortarPulseTween:Cancel()
 				mortarPulseTween = nil
 			end
+			mutatorBadgePill.Visible = false
 			_setOverloadPillVisible(false)
 		end
 

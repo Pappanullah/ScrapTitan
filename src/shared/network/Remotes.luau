@@ -289,6 +289,31 @@ export type OpenHubStationPayload = {
 	npcName: string,
 }
 
+export type ContractEntry = {
+	id: string,
+	title: string,
+	desc: string,
+	progress: number,
+	target: number,
+	rewardCash: number,
+	rewardTitle: string,
+	claimed: boolean,
+}
+
+export type ContractSyncPayload = {
+	contracts: { ContractEntry },
+	resetLabel: string,
+}
+
+export type TitanMutatorPayload = {
+	id: string,
+	displayName: string,
+	badgeText: string,
+	accentColor: Color3,
+	cashBonusPct: number,
+	luckBonusPct: number,
+}
+
 local REMOTE_NAMES: { string } = {
 	"CutBreakGroup",
 	"PickupScrap",
@@ -352,6 +377,10 @@ local REMOTE_NAMES: { string } = {
 	"TitanAnimEvent",
 	"OverloadPhaseState",
 	"OpenHubStation",
+	"ContractSync",
+	"ClaimContract",
+	"OpenContractBoard",
+	"TitanMutatorSync",
 }
 
 local Remotes = {}

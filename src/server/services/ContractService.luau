@@ -1,0 +1,248 @@
+--!strict
+
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+
+local Shared = ReplicatedStorage:WaitForChild("Shared")
+local Remotes = require(Shared:WaitForChild("network"):WaitForChild("Remotes"))
+
+local DataService = require(script.Parent:WaitForChild("DataService"))
+local PlayerDataService = require(script.Parent:WaitForChild("PlayerDataService"))
+local SecurityAudit = require(script.Parent:WaitForChild("SecurityAudit"))
+
+type ContractDef = {
+	id: string,
+	title: string,
+	desc: string,
+	target: number,
+	rewardCash: number,
+	rewardTitle: string,
+}
+
+type ContractProgress = {
+	progress: number,
+	claimed: boolean,
+}
+
+local GOLD_COLOR = Color3.fromRGB(255, 215, 75)
+local RESET_LABEL = "Wöchentliche / Session-Aufträge"
+
+local CONTRACT_DEFS: { ContractDef } = {
+	{
+		id = "cannon_hunter",
+		title = "Kanonen-Jäger",
+		desc = "Zerstöre 2 Titan-Schulterkanonen",
+		target = 2,
+		rewardCash = 1200,
+		rewardTitle = "Kanonen-Schlächter",
+	},
+	{
+		id = "overload_breaker",
+		title = "Overload-Brecher",
+		desc = "Zerstöre 1 Overload-Hitzevent (<40%)",
+		target = 1,
+		rewardCash = 1600,
+		rewardTitle = "Overload-Bändiger",
+	},
+	{
+		id = "crit_specialist",
+		title = "Präzisions-Berger",
+		desc = "Trenne 5 Titan-Teile ab (Crit/Schrott)",
+		target = 5,
+		rewardCash = 900,
+		rewardTitle = "Bazaar-Kontraktor",
+	},
+}
+
+local CONTRACTS_BY_ID: { [string]: ContractDef } = {}
+for _, def in ipairs(CONTRACT_DEFS) do
+	CONTRACTS_BY_ID[def.id] = def
+end
+
+local ContractService = {}
+
+local _playerState: { [Player]: { [string]: ContractProgress } } = {}
+local _claimLimiter = SecurityAudit.createLimiter("ClaimContract", 4, 2)
+
+local function _ensureState(player: Player): { [string]: ContractProgress }
+	local existing = _playerState[player]
+	if existing then
+		return existing
+	end
+
+	local created: { [string]: ContractProgress } = {}
+	for _, def in ipairs(CONTRACT_DEFS) do
+		created[def.id] = {
+			progress = 0,
+			claimed = false,
+		}
+	end
+	_playerState[player] = created
+	return created
+end
+
+function ContractService.syncPlayer(player: Player): ()
+	if not player.Parent then
+		return
+	end
+
+	local state = _ensureState(player)
+	local entries: { Remotes.ContractEntry } = {}
+	for _, def in ipairs(CONTRACT_DEFS) do
+		local entry = state[def.id]
+		table.insert(entries, {
+			id = def.id,
+			title = def.title,
+			desc = def.desc,
+			progress = entry.progress,
+			target = def.target,
+			rewardCash = def.rewardCash,
+			rewardTitle = def.rewardTitle,
+			claimed = entry.claimed,
+		})
+	end
+
+	local payload: Remotes.ContractSyncPayload = {
+		contracts = entries,
+		resetLabel = RESET_LABEL,
+	}
+	Remotes.get("ContractSync"):FireClient(player, payload)
+end
+
+local function _recordProgress(player: Player, contractId: string, delta: number): ()
+	if not player.Parent or delta <= 0 then
+		return
+	end
+
+	local def = CONTRACTS_BY_ID[contractId]
+	if not def then
+		return
+	end
+
+	local state = _ensureState(player)
+	local entry = state[contractId]
+	if not entry or entry.claimed or entry.progress >= def.target then
+		return
+	end
+
+	local prev = entry.progress
+	entry.progress = math.min(def.target, prev + delta)
+
+	if prev < def.target and entry.progress >= def.target then
+		PlayerDataService.sendToast(
+			player,
+			"AUFTRAG ERFÜLLT: " .. def.title .. " — Im Bazaar-Terminal abholen!",
+			GOLD_COLOR
+		)
+	end
+
+	ContractService.syncPlayer(player)
+end
+
+function ContractService.recordCannonDestroyed(player: Player): ()
+	_recordProgress(player, "cannon_hunter", 1)
+end
+
+function ContractService.recordOverloadVentDestroyed(player: Player): ()
+	_recordProgress(player, "overload_breaker", 1)
+end
+
+function ContractService.recordPartDetached(player: Player): ()
+	_recordProgress(player, "crit_specialist", 1)
+end
+
+function ContractService.init(): ()
+	Remotes.get("ClaimContract").OnServerEvent:Connect(function(player: Player, contractId: unknown)
+		if not _claimLimiter.consume(player) then
+			return
+		end
+
+		if typeof(contractId) ~= "string" then
+			SecurityAudit.logViolation(player, "ClaimContract", "InvalidContractIdType")
+			return
+		end
+
+		local def = CONTRACTS_BY_ID[contractId]
+		if not def then
+			SecurityAudit.logViolation(player, "ClaimContract", "UnknownContractId")
+			return
+		end
+
+		SecurityAudit.withTransferLock(player, function(): boolean
+			local state = _ensureState(player)
+			local entry = state[contractId]
+			if not entry or entry.claimed then
+				return false
+			end
+
+			if entry.progress < def.target then
+				PlayerDataService.sendToast(
+					player,
+					"Auftrag noch nicht abgeschlossen!",
+					Color3.fromRGB(255, 195, 85)
+				)
+				return false
+			end
+
+			entry.claimed = true
+
+			PlayerDataService.addCash(player, def.rewardCash)
+			PlayerDataService.addSkillPoints(player, 1)
+
+			local session = PlayerDataService.ensureSession(player)
+			local profileAny = session.profile :: any
+			if type(profileAny.unlockedTitles) == "table" then
+				profileAny.unlockedTitles[def.rewardTitle] = true
+			end
+
+			DataService.savePlayer(player)
+			PlayerDataService.sync(player)
+			ContractService.syncPlayer(player)
+
+			local feedPayload: Remotes.ActionFeedPayload = {
+				text = string.format(
+					"📜 %s hat Auftrag „%s“ abgeschlossen (+$%d, Titel: %s)!",
+					player.DisplayName,
+					def.title,
+					def.rewardCash,
+					def.rewardTitle
+				),
+				color = GOLD_COLOR,
+			}
+			Remotes.get("ActionFeed"):FireAllClients(feedPayload)
+
+			PlayerDataService.sendToast(
+				player,
+				string.format(
+					"AUFTRAG ABGEHOLT: +$%d, +1 Skill-Punkt & Titel „%s“!",
+					def.rewardCash,
+					def.rewardTitle
+				),
+				GOLD_COLOR
+			)
+
+			return true
+		end)
+	end)
+
+	Players.PlayerAdded:Connect(function(player: Player)
+		_ensureState(player)
+		task.defer(function()
+			ContractService.syncPlayer(player)
+		end)
+	end)
+
+	for _, player in ipairs(Players:GetPlayers()) do
+		_ensureState(player)
+		task.defer(function()
+			ContractService.syncPlayer(player)
+		end)
+	end
+
+	Players.PlayerRemoving:Connect(function(player: Player)
+		_playerState[player] = nil
+		_claimLimiter.clear(player)
+	end)
+end
+
+return ContractService

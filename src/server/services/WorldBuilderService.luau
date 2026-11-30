@@ -9,6 +9,7 @@ local Shared = ReplicatedStorage:WaitForChild("Shared")
 local AssetRegistry = require(Shared:WaitForChild("config"):WaitForChild("AssetRegistry"))
 local TitanConfig = require(Shared:WaitForChild("config"):WaitForChild("TitanConfig"))
 local Upgrades = require(Shared:WaitForChild("config"):WaitForChild("Upgrades"))
+local Remotes = require(Shared:WaitForChild("network"):WaitForChild("Remotes"))
 
 local AnalyticsService = require(script.Parent:WaitForChild("AnalyticsService"))
 local CarryService = require(script.Parent:WaitForChild("CarryService"))
@@ -34,6 +35,8 @@ local _pitHoloLabels: { TextLabel } = {}
 local _pitHoloRing: BasePart? = nil
 local _geyserPositions: { Vector3 } = {}
 local _geyserGlowRings: { [number]: BasePart } = {}
+local _mutatorBeaconEmitters: { BasePart } = {}
+local _mutatorBeaconLights: { PointLight } = {}
 
 local STEAM_GEYSER_RADIUS = 46
 local STEAM_GEYSER_Y = 1.2
@@ -769,6 +772,85 @@ local function _buildBlackMarketHub(arena: Folder): ()
 	})
 	_addSign(arch, "BLACK MARKET HUB", UDim2.fromOffset(260, 54), Vector3.new(0, 3.5, 0), Color3.fromRGB(255, 205, 85))
 
+	-- 2 Industrielle PA-Audio-Lautsprechertürme (DockAudioSpeaker_1..2) flankierend am Hub-Eingangstor
+	for speakerIdx, sx in ipairs({ -16.2, 16.2 }) do
+		local speakerBasePos = Vector3.new(sx, hubTopY, -150)
+		local speakerCF = CFrame.lookAt(speakerBasePos, Vector3.new(0, hubTopY, -135))
+
+		local speakerTower = Instance.new("Model")
+		speakerTower.Name = "DockAudioSpeaker_" .. tostring(speakerIdx)
+		speakerTower.Parent = hub
+
+		local speakerVisual = Instance.new("Model")
+		speakerVisual.Name = "DockAudioSpeakerVisual"
+		speakerVisual.Parent = speakerTower
+
+		-- Schwerer Sockel + Stahlmast + Messing-Manschetten
+		_makePart({
+			name = "SpeakerBasePlinth",
+			size = Vector3.new(3.2, 0.7, 3.2),
+			cf = speakerCF * CFrame.new(0, 0.35, 0),
+			color = steelDark,
+			material = Enum.Material.DiamondPlate,
+			parent = speakerVisual,
+		})
+		_makePart({
+			name = "SpeakerMast",
+			size = Vector3.new(1.15, 10.6, 1.15),
+			cf = speakerCF * CFrame.new(0, 5.6, 0),
+			color = steelMid,
+			material = Enum.Material.Metal,
+			parent = speakerVisual,
+		})
+		for _, bandY in ipairs({ 3.2, 6.8, 9.6 }) do
+			_makePart({
+				name = "SpeakerMastBand",
+				size = Vector3.new(1.45, 0.35, 1.45),
+				cf = speakerCF * CFrame.new(0, bandY, 0),
+				color = brassAccent,
+				material = Enum.Material.Metal,
+				parent = speakerVisual,
+				canCollide = false,
+			})
+		end
+
+		-- Dual-PA-Horn-Lautsprecher-Einheiten oben auf dem Mast
+		for hornIdx, hornY in ipairs({ 9.0, 10.9 }) do
+			local hornCF = speakerCF * CFrame.new(0, hornY, -0.45) * CFrame.Angles(math.rad(-10), 0, 0)
+			_makePart({
+				name = "SpeakerCabinet_" .. tostring(hornIdx),
+				size = Vector3.new(2.8, 1.55, 1.8),
+				cf = hornCF,
+				color = steelDark,
+				material = Enum.Material.Metal,
+				parent = speakerVisual,
+				canCollide = false,
+			})
+			_makePart({
+				name = "SpeakerGrille_" .. tostring(hornIdx),
+				size = Vector3.new(2.4, 1.15, 0.2),
+				cf = hornCF * CFrame.new(0, 0, -0.92),
+				color = Color3.fromRGB(22, 26, 32),
+				material = Enum.Material.DiamondPlate,
+				parent = speakerVisual,
+				canCollide = false,
+			})
+			_makePart({
+				name = "SpeakerLedBar_" .. tostring(hornIdx),
+				size = Vector3.new(2.2, 0.14, 0.14),
+				cf = hornCF * CFrame.new(0, 0.62, -0.96),
+				color = if hornIdx == 1 then Color3.fromRGB(255, 188, 56) else Color3.fromRGB(0, 228, 255),
+				material = Enum.Material.Neon,
+				parent = speakerVisual,
+				canCollide = false,
+			})
+		end
+
+		if AssetRegistry.cloneVisual(AssetRegistry.NAMES.DockAudioSpeakerTower, speakerCF, speakerTower) then
+			_hideModelParts(speakerVisual)
+		end
+	end
+
 	-- Industrielle Wellblech-Überdachungen (Canopies) mit diagonalen Stahl-Trusses & warmen Bernstein-Lichtern
 	_buildCanopyBay(hub, "BazaarCanopy_West", -16, 33, hubTopY, TitanConfig.HUB_Z, amberLight)
 	_buildCanopyBay(hub, "BazaarCanopy_East", 18.5, 33, hubTopY, TitanConfig.HUB_Z, amberLight)
@@ -1457,6 +1539,147 @@ local function _buildBlackMarketHub(arena: Folder): ()
 
 		table.insert(_leaderboardLabels, lbl)
 	end
+
+	-- Stand 5: Interaktives Weekly Contract Board Terminal (direkt neben Booth_Leaderboard)
+	local terminalBasePos = Vector3.new(32.0, hubTopY, TitanConfig.HUB_Z - 0.5)
+	local terminalCF = CFrame.new(terminalBasePos) * CFrame.Angles(0, math.rad(-24), 0)
+
+	local terminalVisual = Instance.new("Model")
+	terminalVisual.Name = "HubContractTerminalVisual"
+	terminalVisual.Parent = hub
+
+	-- Dunkelstahl-Sockel & Pedestal-Säule mit Cyan-Gold-Akzenten
+	_makePart({
+		name = "ContractTerminalPlinth",
+		size = Vector3.new(4.4, 0.55, 3.2),
+		cf = terminalCF * CFrame.new(0, 0.275, 0),
+		color = steelDark,
+		material = Enum.Material.DiamondPlate,
+		parent = terminalVisual,
+	})
+	_makePart({
+		name = "ContractTerminalPedestal",
+		size = Vector3.new(2.4, 3.4, 1.8),
+		cf = terminalCF * CFrame.new(0, 2.1, 0),
+		color = Color3.fromRGB(30, 34, 42),
+		material = Enum.Material.Metal,
+		parent = terminalVisual,
+	})
+	_makePart({
+		name = "ContractTerminalAccentStrip",
+		size = Vector3.new(1.8, 2.5, 0.14),
+		cf = terminalCF * CFrame.new(0, 2.1, 0.92),
+		color = Color3.fromRGB(0, 228, 255),
+		material = Enum.Material.Neon,
+		parent = terminalVisual,
+		canCollide = false,
+	})
+	_makePart({
+		name = "ContractTerminalGoldCollar",
+		size = Vector3.new(2.8, 0.28, 2.1),
+		cf = terminalCF * CFrame.new(0, 3.65, 0),
+		color = Color3.fromRGB(245, 198, 58),
+		material = Enum.Material.Metal,
+		parent = terminalVisual,
+		canCollide = false,
+	})
+
+	-- Angewinkelter Cyan-Gold-Terminal-Rahmen & doppelseitiger Screen
+	local screenCF = terminalCF * CFrame.new(0, 5.05, 0) * CFrame.Angles(math.rad(-14), 0, 0)
+	_makePart({
+		name = "ContractTerminalBezel",
+		size = Vector3.new(5.1, 3.6, 0.65),
+		cf = screenCF,
+		color = steelMid,
+		material = Enum.Material.Metal,
+		parent = terminalVisual,
+	})
+	_makePart({
+		name = "ContractTerminalCrown",
+		size = Vector3.new(5.3, 0.28, 0.78),
+		cf = screenCF * CFrame.new(0, 1.92, 0),
+		color = Color3.fromRGB(245, 198, 58),
+		material = Enum.Material.Metal,
+		parent = terminalVisual,
+		canCollide = false,
+	})
+
+	local terminalScreen = _makePart({
+		name = "HubContractTerminal",
+		size = Vector3.new(4.5, 3.0, 0.72),
+		cf = screenCF,
+		color = Color3.fromRGB(16, 24, 38),
+		material = Enum.Material.SmoothPlastic,
+		parent = hub,
+	})
+
+	local terminalLight = Instance.new("PointLight")
+	terminalLight.Name = "ContractTerminalLight"
+	terminalLight.Color = Color3.fromRGB(55, 220, 255)
+	terminalLight.Brightness = 1.4
+	terminalLight.Range = 13
+	terminalLight.Parent = terminalScreen
+
+	for _, face in ipairs({ Enum.NormalId.Front, Enum.NormalId.Back }) do
+		local tGui = Instance.new("SurfaceGui")
+		tGui.Name = "ContractTerminalGui_" .. face.Name
+		tGui.Face = face
+		tGui.LightInfluence = 0
+		tGui.SizingMode = Enum.SurfaceGuiSizingMode.PixelsPerStud
+		tGui.PixelsPerStud = 42
+		tGui.Parent = terminalScreen
+
+		local tBg = Instance.new("Frame")
+		tBg.Size = UDim2.fromScale(1, 1)
+		tBg.BackgroundColor3 = Color3.fromRGB(14, 22, 34)
+		tBg.BorderSizePixel = 0
+		tBg.Parent = tGui
+
+		local tStroke = Instance.new("UIStroke")
+		tStroke.Color = Color3.fromRGB(0, 228, 255)
+		tStroke.Thickness = 4
+		tStroke.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+		tStroke.Parent = tBg
+
+		local tPad = Instance.new("UIPadding")
+		tPad.PaddingTop = UDim.new(0, 12)
+		tPad.PaddingBottom = UDim.new(0, 12)
+		tPad.PaddingLeft = UDim.new(0, 14)
+		tPad.PaddingRight = UDim.new(0, 14)
+		tPad.Parent = tBg
+
+		local tLbl = Instance.new("TextLabel")
+		tLbl.Size = UDim2.fromScale(1, 1)
+		tLbl.BackgroundTransparency = 1
+		tLbl.TextColor3 = Color3.fromRGB(255, 218, 92)
+		tLbl.Text = "AUFTRAGS-TERMINAL\n3 WEEKLY CONTRACTS\n[E] ÖFFNEN"
+		tLbl.TextScaled = true
+		tLbl.Font = Enum.Font.GothamBold
+		tLbl.Parent = tBg
+	end
+
+	if AssetRegistry.cloneVisual(AssetRegistry.NAMES.HubContractTerminal, terminalCF, hub) then
+		terminalScreen.Transparency = 1
+		terminalScreen.CanCollide = false
+		_hideModelParts(terminalVisual)
+	end
+
+	local contractPrompt = Instance.new("ProximityPrompt")
+	contractPrompt.ActionText = "Aufträge öffnen"
+	contractPrompt.ObjectText = "Weekly Contract Terminal"
+	contractPrompt.MaxActivationDistance = 12
+	contractPrompt.HoldDuration = 0
+	contractPrompt.RequiresLineOfSight = false
+	contractPrompt.Parent = terminalScreen
+	contractPrompt.Triggered:Connect(function(player: Player)
+		if not _hubBoothLimiter.consume(player) then
+			return
+		end
+		if not SecurityAudit.isWithinDistance(player, terminalScreen.Position, 16, "ContractTerminal") then
+			return
+		end
+		Remotes.get("OpenContractBoard"):FireClient(player)
+	end)
 end
 
 local function _hideDefaultBaseplate(): ()
@@ -1675,6 +1898,118 @@ local function _buildPitFloodlightTowers(arena: Folder): ()
 		spotLight.Angle = 75
 		spotLight.Shadows = true
 		spotLight.Parent = lampHead
+	end
+end
+
+local function _buildPitMutatorBeacons(arena: Folder): ()
+	table.clear(_mutatorBeaconEmitters)
+	table.clear(_mutatorBeaconLights)
+
+	local rimRadius = 103
+	local rimY = TitanConfig.DOCK_HEIGHT
+	local defaultColor = Color3.fromRGB(0, 228, 255)
+	local steelDark = Color3.fromRGB(40, 46, 56)
+	local steelMid = Color3.fromRGB(72, 80, 94)
+
+	for idx, ang in ipairs({ 0, math.pi }) do
+		local basePos = Vector3.new(math.cos(ang) * rimRadius, rimY, math.sin(ang) * rimRadius)
+		local baseCF = CFrame.lookAt(basePos, Vector3.new(0, rimY, 0))
+
+		local beaconModel = Instance.new("Model")
+		beaconModel.Name = "TitanMutatorBeacon_" .. tostring(idx)
+		beaconModel.Parent = arena
+
+		local tripodVisual = Instance.new("Model")
+		tripodVisual.Name = "BeaconTripodVisual"
+		tripodVisual.Parent = beaconModel
+
+		-- Metallischer 3-Bein-Stativ-Rahmen (Tripod) auf dem inneren Pit Rim
+		local hubHeight = 5.4
+		local hubCenter = baseCF * CFrame.new(0, hubHeight, 0)
+		for legIdx = 1, 3 do
+			local legAng = ((legIdx - 1) / 3) * math.pi * 2
+			local footLocal = Vector3.new(math.cos(legAng) * 2.5, 0.15, math.sin(legAng) * 2.5)
+			local topLocal = Vector3.new(math.cos(legAng) * 0.7, hubHeight - 0.3, math.sin(legAng) * 0.7)
+			local footWorld = baseCF:PointToWorldSpace(footLocal)
+			local topWorld = baseCF:PointToWorldSpace(topLocal)
+			local legLen = (topWorld - footWorld).Magnitude
+
+			_makePart({
+				name = "TripodLeg_" .. tostring(legIdx),
+				size = Vector3.new(0.55, 0.55, legLen),
+				cf = CFrame.lookAt(footWorld:Lerp(topWorld, 0.5), topWorld),
+				color = steelDark,
+				material = Enum.Material.Metal,
+				parent = tripodVisual,
+			})
+			_makePart({
+				name = "TripodFoot_" .. tostring(legIdx),
+				size = Vector3.new(1.25, 0.38, 1.25),
+				cf = CFrame.new(footWorld),
+				color = steelMid,
+				material = Enum.Material.DiamondPlate,
+				parent = tripodVisual,
+			})
+		end
+
+		-- Zentrales Emitter-Gehäuse & Kragen
+		_makePart({
+			name = "BeaconCollar",
+			size = Vector3.new(1.2, 2.8, 2.8),
+			cf = hubCenter * CFrame.Angles(0, 0, math.rad(90)),
+			color = steelMid,
+			material = Enum.Material.DiamondPlate,
+			parent = tripodVisual,
+			shape = Enum.PartType.Cylinder,
+		})
+		_makePart({
+			name = "BeaconCrownRing",
+			size = Vector3.new(0.5, 3.2, 3.2),
+			cf = hubCenter * CFrame.new(0, 1.0, 0) * CFrame.Angles(0, 0, math.rad(90)),
+			color = steelDark,
+			material = Enum.Material.Metal,
+			parent = tripodVisual,
+			canCollide = false,
+			shape = Enum.PartType.Cylinder,
+		})
+
+		-- Leuchtender Kristall- & Linsen-Emitter (wird von updateMutatorBeacons live eingefärbt)
+		local lensRing = _makePart({
+			name = "BeaconLensRing",
+			size = Vector3.new(0.32, 2.3, 2.3),
+			cf = hubCenter * CFrame.new(0, 0.75, 0) * CFrame.Angles(0, 0, math.rad(90)),
+			color = defaultColor,
+			material = Enum.Material.Neon,
+			parent = beaconModel,
+			canCollide = false,
+			shape = Enum.PartType.Cylinder,
+		})
+		lensRing.CanQuery = false
+		table.insert(_mutatorBeaconEmitters, lensRing)
+
+		local crystal = _makePart({
+			name = "BeaconCrystal",
+			size = Vector3.new(1.6, 2.6, 1.6),
+			cf = hubCenter * CFrame.new(0, 2.1, 0) * CFrame.Angles(0, math.rad(45), 0),
+			color = defaultColor,
+			material = Enum.Material.Neon,
+			parent = beaconModel,
+			canCollide = false,
+		})
+		crystal.CanQuery = false
+		table.insert(_mutatorBeaconEmitters, crystal)
+
+		local beaconLight = Instance.new("PointLight")
+		beaconLight.Name = "MutatorBeaconLight"
+		beaconLight.Color = defaultColor
+		beaconLight.Brightness = 2.4
+		beaconLight.Range = 28
+		beaconLight.Parent = crystal
+		table.insert(_mutatorBeaconLights, beaconLight)
+
+		if AssetRegistry.cloneVisual(AssetRegistry.NAMES.TitanMutatorBeacon, baseCF, beaconModel) then
+			_hideModelParts(tripodVisual)
+		end
 	end
 end
 
@@ -2051,6 +2386,9 @@ local function _buildWorld(): ()
 	-- 4 erhöhte Pit-Flutlichtmasten am inneren Rim (R = 88, Y = 34, gerichtet auf PIT_CENTER)
 	_buildPitFloodlightTowers(arena)
 
+	-- 2 industrielle Titan-Mutator-Beacons am inneren Pit Rim (R = 103, Winkel 0 & pi)
+	_buildPitMutatorBeacons(arena)
+
 	-- 12 vertikale Industrie-Rohrleitungen, Kabel-Klammern & Leuchtstreifen an den inneren Grubenwänden
 	_buildPitWallConduits(arena)
 
@@ -2319,6 +2657,19 @@ function WorldBuilderService.updatePitHologram(title: string, subtitle: string, 
 		if lbl.Parent then
 			lbl.Text = string.format("%s\n%s", title, subtitle)
 			lbl.TextColor3 = accentColor
+		end
+	end
+end
+
+function WorldBuilderService.updateMutatorBeacons(color: Color3): ()
+	for _, emitter in ipairs(_mutatorBeaconEmitters) do
+		if emitter.Parent then
+			emitter.Color = color
+		end
+	end
+	for _, light in ipairs(_mutatorBeaconLights) do
+		if light.Parent then
+			light.Color = color
 		end
 	end
 end

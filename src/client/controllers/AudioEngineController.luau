@@ -1,8 +1,10 @@
 --!strict
 
 local HapticService = game:GetService("HapticService")
+local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local SoundService = game:GetService("SoundService")
+local TweenService = game:GetService("TweenService")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Remotes = require(Shared:WaitForChild("network"):WaitForChild("Remotes"))
@@ -10,9 +12,21 @@ local Remotes = require(Shared:WaitForChild("network"):WaitForChild("Remotes"))
 local AudioEngineController = {}
 
 local MIX_GROUP_NAME = "ScrapTitanAudioMix"
-local AMBIENT_HUM_SOUND_ID = "rbxasset://sounds/bass.wav"
-local AMBIENT_HUM_VOLUME = 0.06
-local AMBIENT_HUM_PITCH = 0.35
+local SPATIAL_FOLDER_NAME = "ClientSpatialAudio"
+
+local SOUND_BASS = "rbxasset://sounds/bass.wav"
+local SOUND_FOOTSTEPS = "rbxasset://sounds/action_footsteps_plastic.mp3"
+local SOUND_PING = "rbxasset://sounds/electronicpingshort.wav"
+local SOUND_ROCKET = "rbxasset://sounds/Launching rocket.wav"
+local SOUND_COLLIDE = "rbxasset://sounds/collide.wav"
+
+local PIT_RADIUS_STUDS = 92
+local CROSSFADE_INTERVAL_SEC = 0.4
+local CROSSFADE_TWEEN_INFO = TweenInfo.new(0.36, Enum.EasingStyle.Sine, Enum.EasingDirection.Out)
+
+local DOCK_STEM_PITCH = 0.36
+local PIT_STEM_PITCH = 0.62
+local OVERLOAD_STEM_PITCH = 0.45
 
 local BASE_EQ_LOW_GAIN = 0
 local BASE_EQ_HIGH_GAIN = 0
@@ -24,12 +38,88 @@ local ALARM_EQ_HIGH_GAIN = -3
 local ALARM_REVERB_DRY_LEVEL = -2
 local ALARM_REVERB_WET_LEVEL = -10
 
+local GEYSER_RADIUS = 46
+local GEYSER_HEIGHT = 1.5
+local GEYSER_MIN_DIST = 12
+local GEYSER_MAX_DIST = 85
+
+local GEYSER_POSITIONS: { Vector3 } = {
+	Vector3.new(math.cos(math.pi * 0.25) * GEYSER_RADIUS, GEYSER_HEIGHT, math.sin(math.pi * 0.25) * GEYSER_RADIUS),
+	Vector3.new(math.cos(math.pi * 0.75) * GEYSER_RADIUS, GEYSER_HEIGHT, math.sin(math.pi * 0.75) * GEYSER_RADIUS),
+	Vector3.new(math.cos(math.pi * 1.25) * GEYSER_RADIUS, GEYSER_HEIGHT, math.sin(math.pi * 1.25) * GEYSER_RADIUS),
+	Vector3.new(math.cos(math.pi * 1.75) * GEYSER_RADIUS, GEYSER_HEIGHT, math.sin(math.pi * 1.75) * GEYSER_RADIUS),
+}
+
+local ZONE_DOCK = "DOCK / HUB"
+local ZONE_PIT = "PIT COMBAT"
+local ZONE_OVERLOAD = "OVERLOAD ALARM"
+
+local _localPlayer: Player = Players.LocalPlayer
 local _initialized = false
+local _running = false
 local _hapticToken = 0
+
 local _soundGroup: SoundGroup? = nil
 local _equalizer: EqualizerSoundEffect? = nil
 local _reverb: ReverbSoundEffect? = nil
-local _ambientHum: Sound? = nil
+local _spatialFolder: Folder? = nil
+
+local _dockStem: Sound? = nil
+local _pitStem: Sound? = nil
+local _overloadStem: Sound? = nil
+
+local _stemTargets: { [Sound]: number } = {}
+local _stemTweens: { [Sound]: Tween } = {}
+local _connections: { RBXScriptConnection } = {}
+
+local _coreAlarmActive = false
+local _overloadActive = false
+local _lastGeyserTelegraph = false
+local _lastGeyserActive = false
+local _currentZoneLabel = ZONE_DOCK
+
+local function _isAudioMuted(): boolean
+	return _localPlayer:GetAttribute("MuteAudio") == true
+end
+
+local function _syncMuteVolume(): ()
+	local group = _soundGroup
+	if not group then
+		return
+	end
+	group.Volume = if _isAudioMuted() then 0 else 1
+end
+
+local function _getPlayerHorizontalPosition(): Vector3?
+	local character = _localPlayer.Character
+	if not character then
+		return nil
+	end
+	local root = character:FindFirstChild("HumanoidRootPart")
+	if root and root:IsA("BasePart") then
+		return root.Position
+	end
+	return nil
+end
+
+local function _isPlayerInPit(): boolean
+	local pos = _getPlayerHorizontalPosition()
+	if not pos then
+		return false
+	end
+	local horizontalDist = math.sqrt(pos.X * pos.X + pos.Z * pos.Z)
+	return horizontalDist <= PIT_RADIUS_STUDS
+end
+
+local function _computeZoneLabel(): string
+	if _overloadActive or _coreAlarmActive then
+		return ZONE_OVERLOAD
+	end
+	if _isPlayerInPit() then
+		return ZONE_PIT
+	end
+	return ZONE_DOCK
+end
 
 local function _applyAlarmMix(active: boolean): ()
 	if _equalizer then
@@ -40,6 +130,278 @@ local function _applyAlarmMix(active: boolean): ()
 	if _reverb then
 		_reverb.DryLevel = if active then ALARM_REVERB_DRY_LEVEL else BASE_REVERB_DRY_LEVEL
 		_reverb.WetLevel = if active then ALARM_REVERB_WET_LEVEL else BASE_REVERB_WET_LEVEL
+	end
+end
+
+local function _tweenStemVolume(stem: Sound?, targetVolume: number): ()
+	if not stem then
+		return
+	end
+	local previousTarget = _stemTargets[stem]
+	if previousTarget ~= nil and math.abs(previousTarget - targetVolume) < 0.001 then
+		return
+	end
+	_stemTargets[stem] = targetVolume
+
+	local activeTween = _stemTweens[stem]
+	if activeTween then
+		activeTween:Cancel()
+	end
+
+	local tween = TweenService:Create(stem, CROSSFADE_TWEEN_INFO, {
+		Volume = targetVolume,
+	})
+	_stemTweens[stem] = tween
+	tween:Play()
+end
+
+local function _updateAdaptiveMix(): ()
+	_syncMuteVolume()
+
+	local zoneLabel = _computeZoneLabel()
+	_currentZoneLabel = zoneLabel
+
+	local inPit = _isPlayerInPit()
+	if zoneLabel == ZONE_OVERLOAD then
+		_tweenStemVolume(_dockStem, 0.02)
+		_tweenStemVolume(_pitStem, if inPit then 0.05 else 0)
+		_tweenStemVolume(_overloadStem, 0.11)
+	elseif zoneLabel == ZONE_PIT then
+		_tweenStemVolume(_dockStem, 0.025)
+		_tweenStemVolume(_pitStem, 0.095)
+		_tweenStemVolume(_overloadStem, 0)
+	else
+		_tweenStemVolume(_dockStem, 0.075)
+		_tweenStemVolume(_pitStem, 0)
+		_tweenStemVolume(_overloadStem, 0)
+	end
+end
+
+local function _getOrCreateStem(group: SoundGroup, name: string, soundId: string, pitch: number): Sound
+	local existing = group:FindFirstChild(name)
+	local sound: Sound
+	if existing and existing:IsA("Sound") then
+		sound = existing
+	else
+		sound = Instance.new("Sound")
+		sound.Name = name
+		sound.SoundId = soundId
+		sound.Volume = 0
+		sound.PlaybackSpeed = pitch
+		sound.Looped = true
+		sound.SoundGroup = group
+		sound.Parent = group
+	end
+	sound.SoundId = soundId
+	sound.PlaybackSpeed = pitch
+	sound.Looped = true
+	sound.SoundGroup = group
+	return sound
+end
+
+local function _ensureStemPlaying(stem: Sound): ()
+	if not stem.IsPlaying then
+		pcall(function()
+			stem:Play()
+		end)
+	end
+end
+
+local function _ensureSpatialFolder(): Folder
+	if _spatialFolder and _spatialFolder.Parent then
+		return _spatialFolder
+	end
+
+	local existing = workspace:FindFirstChild(SPATIAL_FOLDER_NAME)
+	local folder: Folder
+	if existing and existing:IsA("Folder") then
+		folder = existing
+	else
+		folder = Instance.new("Folder")
+		folder.Name = SPATIAL_FOLDER_NAME
+		folder.Parent = workspace
+	end
+	_spatialFolder = folder
+	return folder
+end
+
+local function _playSpatial3DSound(
+	position: Vector3,
+	soundId: string,
+	volume: number,
+	playbackSpeed: number,
+	minDist: number,
+	maxDist: number,
+	lifetime: number,
+	options: {
+		endPitch: number?,
+		endVolume: number?,
+		tweenDuration: number?,
+		distortionLevel: number?,
+		reverbWetLevel: number?,
+		pitchOctave: number?,
+	}?
+): ()
+	if _isAudioMuted() or not _running then
+		return
+	end
+
+	local folder = _ensureSpatialFolder()
+	local anchor = Instance.new("Part")
+	anchor.Name = "SpatialAudioAnchor"
+	anchor.Size = Vector3.new(0.5, 0.5, 0.5)
+	anchor.Transparency = 1
+	anchor.Anchored = true
+	anchor.CanCollide = false
+	anchor.CanQuery = false
+	anchor.CanTouch = false
+	anchor.Position = position
+	anchor.Parent = folder
+
+	local sound = Instance.new("Sound")
+	sound.Name = "SpatialSFX"
+	sound.SoundId = soundId
+	sound.Volume = volume
+	sound.PlaybackSpeed = playbackSpeed
+	sound.RollOffMode = Enum.RollOffMode.InverseTapered
+	sound.RollOffMinDistance = minDist
+	sound.RollOffMaxDistance = maxDist
+	sound.SoundGroup = _soundGroup
+	sound.Parent = anchor
+
+	if options then
+		if options.distortionLevel and options.distortionLevel > 0 then
+			local distortion = Instance.new("DistortionSoundEffect")
+			distortion.Level = options.distortionLevel
+			distortion.Parent = sound
+		end
+
+		if options.reverbWetLevel then
+			local reverb = Instance.new("ReverbSoundEffect")
+			reverb.DecayTime = 1.6
+			reverb.DryLevel = -1
+			reverb.WetLevel = options.reverbWetLevel
+			reverb.Parent = sound
+		end
+
+		if options.pitchOctave then
+			local pitchShift = Instance.new("PitchShiftSoundEffect")
+			pitchShift.Octave = options.pitchOctave
+			pitchShift.Parent = sound
+		end
+	end
+
+	pcall(function()
+		sound:Play()
+	end)
+
+	if options and options.tweenDuration and options.tweenDuration > 0 then
+		local props: { [string]: number } = {}
+		if options.endPitch then
+			props.PlaybackSpeed = options.endPitch
+		end
+		if options.endVolume then
+			props.Volume = options.endVolume
+		end
+		if props.PlaybackSpeed ~= nil or props.Volume ~= nil then
+			local tween = TweenService:Create(
+				sound,
+				TweenInfo.new(options.tweenDuration, Enum.EasingStyle.Quad, Enum.EasingDirection.In),
+				props
+			)
+			tween:Play()
+		end
+	end
+
+	task.delay(lifetime, function()
+		if anchor.Parent then
+			anchor:Destroy()
+		end
+	end)
+end
+
+local function _playOneShot2DSound(
+	soundId: string,
+	volume: number,
+	playbackSpeed: number,
+	lifetime: number,
+	distortionLevel: number?
+): ()
+	local group = _soundGroup
+	if not group or _isAudioMuted() or not _running then
+		return
+	end
+
+	local sound = Instance.new("Sound")
+	sound.Name = "ImpactOneShot"
+	sound.SoundId = soundId
+	sound.Volume = volume
+	sound.PlaybackSpeed = playbackSpeed
+	sound.SoundGroup = group
+	sound.Parent = group
+
+	if distortionLevel and distortionLevel > 0 then
+		local distortion = Instance.new("DistortionSoundEffect")
+		distortion.Level = distortionLevel
+		distortion.Parent = sound
+	end
+
+	pcall(function()
+		sound:Play()
+	end)
+
+	task.delay(lifetime, function()
+		if sound.Parent then
+			sound:Destroy()
+		end
+	end)
+end
+
+local function _pulseProximityHaptic(origin: Vector3, maxRange: number, maxIntensity: number, duration: number): ()
+	local pos = _getPlayerHorizontalPosition()
+	if not pos then
+		return
+	end
+	local dist = (pos - origin).Magnitude
+	if dist > maxRange then
+		return
+	end
+	local falloff = math.clamp(1 - (dist / maxRange), 0.12, 1)
+	AudioEngineController.pulseHaptic(maxIntensity * falloff, duration)
+end
+
+local function _playGeyserTelegraphAudio(): ()
+	for _, geyserPos in ipairs(GEYSER_POSITIONS) do
+		_playSpatial3DSound(geyserPos, SOUND_PING, 0.22, 1.35, GEYSER_MIN_DIST, GEYSER_MAX_DIST, 1.8, {
+			endPitch = 1.95,
+			endVolume = 0.36,
+			tweenDuration = 1.3,
+			reverbWetLevel = -10,
+		})
+	end
+end
+
+local function _playGeyserEruptionAudio(): ()
+	local playerPos = _getPlayerHorizontalPosition()
+	local closestDist = math.huge
+
+	for _, geyserPos in ipairs(GEYSER_POSITIONS) do
+		_playSpatial3DSound(geyserPos, SOUND_ROCKET, 0.48, 0.68, GEYSER_MIN_DIST, GEYSER_MAX_DIST, 2.4, {
+			distortionLevel = 0.2,
+			reverbWetLevel = -8,
+		})
+
+		if playerPos then
+			local dist = (playerPos - geyserPos).Magnitude
+			if dist < closestDist then
+				closestDist = dist
+			end
+		end
+	end
+
+	if closestDist <= GEYSER_MAX_DIST then
+		local intensity = math.clamp(1 - (closestDist / GEYSER_MAX_DIST), 0.15, 0.52)
+		AudioEngineController.pulseHaptic(intensity, 0.24)
 	end
 end
 
@@ -78,27 +440,89 @@ local function _setupAudioMix(): ()
 
 	_applyAlarmMix(false)
 
-	local existingAmbient = group:FindFirstChild("IndustrialAmbientHum")
-	local ambient: Sound
-	if existingAmbient and existingAmbient:IsA("Sound") then
-		ambient = existingAmbient
-	else
-		ambient = Instance.new("Sound")
-		ambient.Name = "IndustrialAmbientHum"
-		ambient.SoundId = AMBIENT_HUM_SOUND_ID
-		ambient.Volume = AMBIENT_HUM_VOLUME
-		ambient.PlaybackSpeed = AMBIENT_HUM_PITCH
-		ambient.Looped = true
-		ambient.SoundGroup = group
-		ambient.Parent = group
+	-- Clean up legacy single ambient hum if present from older runtime state
+	local legacyAmbient = group:FindFirstChild("IndustrialAmbientHum")
+	if legacyAmbient and legacyAmbient:IsA("Sound") then
+		legacyAmbient:Stop()
+		legacyAmbient:Destroy()
 	end
-	_ambientHum = ambient
 
-	if not ambient.IsPlaying then
-		pcall(function()
-			ambient:Play()
-		end)
+	local dockStem = _getOrCreateStem(group, "DockPulseStem", SOUND_BASS, DOCK_STEM_PITCH)
+	if not dockStem:FindFirstChildOfClass("EqualizerSoundEffect") then
+		local dockEq = Instance.new("EqualizerSoundEffect")
+		dockEq.Name = "DockWarmEQ"
+		dockEq.LowGain = 3
+		dockEq.MidGain = -2
+		dockEq.HighGain = -6
+		dockEq.Parent = dockStem
 	end
+	_dockStem = dockStem
+
+	local pitStem = _getOrCreateStem(group, "PitCombatStem", SOUND_FOOTSTEPS, PIT_STEM_PITCH)
+	if not pitStem:FindFirstChildOfClass("EqualizerSoundEffect") then
+		local pitEq = Instance.new("EqualizerSoundEffect")
+		pitEq.Name = "PitPunchEQ"
+		pitEq.LowGain = 4
+		pitEq.MidGain = 5
+		pitEq.HighGain = -4
+		pitEq.Parent = pitStem
+	end
+	if not pitStem:FindFirstChildOfClass("PitchShiftSoundEffect") then
+		local pitShift = Instance.new("PitchShiftSoundEffect")
+		pitShift.Name = "PitSubShift"
+		pitShift.Octave = 0.78
+		pitShift.Parent = pitStem
+	end
+	_pitStem = pitStem
+
+	local overloadStem = _getOrCreateStem(group, "OverloadAlarmStem", SOUND_ROCKET, OVERLOAD_STEM_PITCH)
+	if not overloadStem:FindFirstChildOfClass("DistortionSoundEffect") then
+		local overloadDist = Instance.new("DistortionSoundEffect")
+		overloadDist.Name = "OverloadDistortion"
+		overloadDist.Level = 0.24
+		overloadDist.Parent = overloadStem
+	end
+	if not overloadStem:FindFirstChildOfClass("ReverbSoundEffect") then
+		local overloadReverb = Instance.new("ReverbSoundEffect")
+		overloadReverb.Name = "OverloadReverb"
+		overloadReverb.DecayTime = 1.8
+		overloadReverb.DryLevel = -2
+		overloadReverb.WetLevel = -8
+		overloadReverb.Parent = overloadStem
+	end
+	_overloadStem = overloadStem
+
+	_ensureStemPlaying(dockStem)
+	_ensureStemPlaying(pitStem)
+	_ensureStemPlaying(overloadStem)
+
+	_ensureSpatialFolder()
+	_syncMuteVolume()
+end
+
+local function _cleanup(): ()
+	_running = false
+	_initialized = false
+
+	for _, conn in ipairs(_connections) do
+		conn:Disconnect()
+	end
+	table.clear(_connections)
+
+	for stem, tween in pairs(_stemTweens) do
+		tween:Cancel()
+		_stemTweens[stem] = nil
+	end
+	table.clear(_stemTargets)
+
+	if _spatialFolder and _spatialFolder.Parent then
+		_spatialFolder:Destroy()
+	end
+	_spatialFolder = nil
+end
+
+function AudioEngineController.getCurrentZoneLabel(): string
+	return _currentZoneLabel
 end
 
 function AudioEngineController.pulseHaptic(intensity: number, duration: number): ()
@@ -137,29 +561,122 @@ function AudioEngineController.init(): ()
 		return
 	end
 	_initialized = true
+	_running = true
 
 	_setupAudioMix()
+	_updateAdaptiveMix()
 
-	Remotes.get("CoreAlarmState").OnClientEvent:Connect(function(payload: Remotes.CoreAlarmPayload)
-		_applyAlarmMix(payload.active == true)
-	end)
+	table.insert(
+		_connections,
+		_localPlayer:GetAttributeChangedSignal("MuteAudio"):Connect(function()
+			_syncMuteVolume()
+		end)
+	)
 
-	Remotes.get("DamageNumber").OnClientEvent:Connect(function(payload: Remotes.DamageNumberPayload)
-		if payload.isOverdrive then
-			AudioEngineController.pulseHaptic(0.55, 0.1)
-		elseif payload.isCrit then
-			AudioEngineController.pulseHaptic(0.35, 0.08)
+	table.insert(
+		_connections,
+		Remotes.get("CoreAlarmState").OnClientEvent:Connect(function(payload: Remotes.CoreAlarmPayload)
+			_coreAlarmActive = payload.active == true
+			_applyAlarmMix(_coreAlarmActive or _overloadActive)
+			_updateAdaptiveMix()
+		end)
+	)
+
+	table.insert(
+		_connections,
+		Remotes.get("OverloadPhaseState").OnClientEvent:Connect(function(payload: Remotes.OverloadPhasePayload)
+			_overloadActive = payload.active == true
+			_applyAlarmMix(_coreAlarmActive or _overloadActive)
+			_updateAdaptiveMix()
+
+			local telegraphNow = payload.geyserTelegraph == true
+			if telegraphNow and not _lastGeyserTelegraph then
+				_playGeyserTelegraphAudio()
+			end
+			_lastGeyserTelegraph = telegraphNow
+
+			local activeNow = payload.geyserActive == true
+			if activeNow and not _lastGeyserActive then
+				_playGeyserEruptionAudio()
+			end
+			_lastGeyserActive = activeNow
+		end)
+	)
+
+	table.insert(
+		_connections,
+		Remotes.get("TitanAnimEvent").OnClientEvent:Connect(function(payload: Remotes.TitanAnimEventPayload)
+			if payload.animKind == "CannonDestroyed" then
+				local volume = math.clamp(0.36 + (payload.intensity or 1) * 0.08, 0.3, 0.55)
+				_playOneShot2DSound(SOUND_COLLIDE, volume, 0.45, 2.2, 0.22)
+				AudioEngineController.pulseHaptic(0.85, 0.28)
+			elseif payload.animKind == "StompImpact" then
+				local volume = math.clamp(0.3 + (payload.intensity or 1) * 0.08, 0.25, 0.5)
+				_playOneShot2DSound(SOUND_COLLIDE, volume, 0.45, 2.0, 0.16)
+				AudioEngineController.pulseHaptic(0.72, 0.24)
+			end
+		end)
+	)
+
+	table.insert(
+		_connections,
+		Remotes.get("WorldEventPulse").OnClientEvent:Connect(function(payload: Remotes.WorldEventPulsePayload)
+			if payload.kind == "OverloadVentBurst" or payload.kind == "CannonExplosion" then
+				local maxRange = math.max(95, (payload.radius or 30) * 2.5)
+				_playSpatial3DSound(payload.position, SOUND_COLLIDE, 0.56, 0.42, 16, maxRange, 2.5, {
+					distortionLevel = 0.25,
+					reverbWetLevel = -6,
+					pitchOctave = 0.72,
+				})
+				_pulseProximityHaptic(payload.position, maxRange, 0.78, 0.26)
+			end
+		end)
+	)
+
+	table.insert(
+		_connections,
+		Remotes.get("DamageNumber").OnClientEvent:Connect(function(payload: Remotes.DamageNumberPayload)
+			if payload.isOverdrive then
+				AudioEngineController.pulseHaptic(0.55, 0.1)
+			elseif payload.isCrit then
+				AudioEngineController.pulseHaptic(0.35, 0.08)
+			end
+		end)
+	)
+
+	table.insert(
+		_connections,
+		Remotes.get("CutVfx").OnClientEvent:Connect(function(payload: Remotes.CutVfxPayload)
+			if payload.detached then
+				AudioEngineController.pulseHaptic(0.5, 0.14)
+			end
+		end)
+	)
+
+	table.insert(
+		_connections,
+		Remotes.get("TitanImpact").OnClientEvent:Connect(function(_payload: Remotes.TitanImpactPayload)
+			AudioEngineController.pulseHaptic(0.9, 0.35)
+		end)
+	)
+
+	table.insert(
+		_connections,
+		Players.PlayerRemoving:Connect(function(player: Player)
+			if player == _localPlayer then
+				_cleanup()
+			end
+		end)
+	)
+
+	task.spawn(function()
+		while _running do
+			task.wait(CROSSFADE_INTERVAL_SEC)
+			if not _running then
+				break
+			end
+			_updateAdaptiveMix()
 		end
-	end)
-
-	Remotes.get("CutVfx").OnClientEvent:Connect(function(payload: Remotes.CutVfxPayload)
-		if payload.detached then
-			AudioEngineController.pulseHaptic(0.5, 0.14)
-		end
-	end)
-
-	Remotes.get("TitanImpact").OnClientEvent:Connect(function(_payload: Remotes.TitanImpactPayload)
-		AudioEngineController.pulseHaptic(0.9, 0.35)
 	end)
 end
 

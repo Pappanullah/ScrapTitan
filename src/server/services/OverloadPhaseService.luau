@@ -12,6 +12,7 @@ local TitanConfig = require(Shared:WaitForChild("config"):WaitForChild("TitanCon
 local Remotes = require(Shared:WaitForChild("network"):WaitForChild("Remotes"))
 
 local CarryService = require(script.Parent:WaitForChild("CarryService"))
+local ContractService = require(script.Parent:WaitForChild("ContractService"))
 local PlayerDataService = require(script.Parent:WaitForChild("PlayerDataService"))
 
 type GeyserStage = "Idle" | "Telegraph" | "Active" | "Cooldown"
@@ -93,7 +94,9 @@ local function _shouldBeActive(titan: Model?): boolean
 		return true
 	end
 	local integrity = titan:GetAttribute("IntegrityPercent")
-	if typeof(integrity) == "number" and integrity <= OVERLOAD_INTEGRITY_THRESHOLD then
+	local mutatorId = titan:GetAttribute("TitanMutatorId")
+	local threshold = if mutatorId == "UEBERLADEN" then 55 else OVERLOAD_INTEGRITY_THRESHOLD
+	if typeof(integrity) == "number" and integrity <= threshold then
 		return true
 	end
 	return false
@@ -321,6 +324,20 @@ _onHeatVentDestroyed = function(now: number): ()
 	}
 	Remotes.get("ActionFeed"):FireAllClients(feedPayload)
 
+	for _, player in ipairs(Players:GetPlayers()) do
+		local character = player.Character
+		if not character then
+			continue
+		end
+		local hrp = character:FindFirstChild("HumanoidRootPart")
+		local hum = character:FindFirstChildOfClass("Humanoid")
+		if hrp and hrp:IsA("BasePart") and hum and hum.Health > 0 then
+			if (hrp.Position - burstPos).Magnitude <= 75 then
+				ContractService.recordOverloadVentDestroyed(player)
+			end
+		end
+	end
+
 	local ueberladen = MutationConfig.get("Ueberladen")
 	for i = 1, 2 do
 		local xOffset = if i == 1 then -3.0 else 3.0
@@ -472,7 +489,9 @@ local function _step(now: number): ()
 		_geyserStage = "Cooldown"
 		_geyserTelegraph = false
 		_geyserActive = false
-		_geyserStageEndsAt = now + GEYSER_COOLDOWN_DURATION
+		local mutatorId = _trackedTitan:GetAttribute("TitanMutatorId")
+		local geyserCooldown = if mutatorId == "HOCHDRUCK" then 3.0 else GEYSER_COOLDOWN_DURATION
+		_geyserStageEndsAt = now + geyserCooldown
 		stateDirty = true
 	elseif _geyserStage == "Cooldown" and now >= _geyserStageEndsAt then
 		_geyserStage = "Telegraph"
