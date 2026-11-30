@@ -41,7 +41,11 @@ local function _isValidTarget(part: Instance?): boolean
 	if not part or not part:IsA("BasePart") then
 		return false
 	end
-	if part:GetAttribute("IsBreakGroup") == true or part:GetAttribute("IsCrawler") == true then
+	if
+		part:GetAttribute("IsBreakGroup") == true
+		or part:GetAttribute("IsCrawler") == true
+		or part:GetAttribute("IsShieldPylon") == true
+	then
 		return true
 	end
 	if part:GetAttribute("IsTitanCore") == true and part:GetAttribute("CoreLocked") ~= true then
@@ -58,7 +62,20 @@ local function _findBestTarget(): BasePart?
 	end
 
 	local titan = Workspace:FindFirstChild("ActiveTitan")
-	if not titan then
+	local pylons = Workspace:FindFirstChild("TitanShieldPylons")
+	local crawlers = Workspace:FindFirstChild("ActiveCrawlers")
+
+	local filterInstances: { Instance } = {}
+	if titan then
+		table.insert(filterInstances, titan)
+	end
+	if pylons then
+		table.insert(filterInstances, pylons)
+	end
+	if crawlers then
+		table.insert(filterInstances, crawlers)
+	end
+	if #filterInstances == 0 then
 		return nil
 	end
 
@@ -68,7 +85,7 @@ local function _findBestTarget(): BasePart?
 		local unitRay = camera:ViewportPointToRay(viewport.X * 0.5, viewport.Y * 0.5)
 		local params = RaycastParams.new()
 		params.FilterType = Enum.RaycastFilterType.Include
-		params.FilterDescendantsInstances = { titan }
+		params.FilterDescendantsInstances = filterInstances
 
 		local result = Workspace:Raycast(unitRay.Origin, unitRay.Direction * 120, params)
 		if result and _isValidTarget(result.Instance) then
@@ -83,18 +100,32 @@ local function _findBestTarget(): BasePart?
 	local bestPart: BasePart? = nil
 	local bestDist = TitanConfig.MAX_CUT_REACH
 
-	for _, desc in ipairs(titan:GetDescendants()) do
-		if _isValidTarget(desc) then
-			local candidate = desc :: BasePart
-			local dist = (hrp.Position - candidate.Position).Magnitude
-			if dist <= bestDist then
-				bestDist = dist
-				bestPart = candidate
+	if titan then
+		for _, desc in ipairs(titan:GetDescendants()) do
+			if _isValidTarget(desc) then
+				local candidate = desc :: BasePart
+				local dist = (hrp.Position - candidate.Position).Magnitude
+				if dist <= bestDist then
+					bestDist = dist
+					bestPart = candidate
+				end
 			end
 		end
 	end
 
-	local crawlers = Workspace:FindFirstChild("ActiveCrawlers")
+	if pylons then
+		for _, desc in ipairs(pylons:GetDescendants()) do
+			if _isValidTarget(desc) then
+				local candidate = desc :: BasePart
+				local dist = (hrp.Position - candidate.Position).Magnitude
+				if dist <= bestDist then
+					bestDist = dist
+					bestPart = candidate
+				end
+			end
+		end
+	end
+
 	if crawlers then
 		for _, desc in ipairs(crawlers:GetDescendants()) do
 			if _isValidTarget(desc) then

@@ -64,7 +64,8 @@ local function _addSign(parent: Instance, text: string, size: UDim2, offset: Vec
 	local bb = Instance.new("BillboardGui")
 	bb.Size = size
 	bb.StudsOffset = offset
-	bb.MaxDistance = 120
+	bb.MaxDistance = 48
+	bb.AlwaysOnTop = false
 	bb.Parent = parent
 
 	local lbl = Instance.new("TextLabel")
@@ -483,7 +484,112 @@ local function _buildBlackMarketHub(arena: Folder): ()
 	_leaderboardLabel = lbl
 end
 
+local function _hideDefaultBaseplate(): ()
+	local baseplate = Workspace:FindFirstChild("Baseplate")
+	if baseplate and baseplate:IsA("BasePart") then
+		baseplate.Transparency = 1
+		baseplate.CanCollide = false
+		baseplate.CanQuery = false
+		for _, child in ipairs(baseplate:GetChildren()) do
+			if child:IsA("Texture") or child:IsA("Decal") then
+				child.Transparency = 1
+			end
+		end
+	end
+end
+
+local function _buildSmoothTerrainCanyon(): ()
+	local terrain = Workspace.Terrain
+	terrain:Clear()
+
+	-- Glühende CrackedLava-Schlacke-Simse & dunkles Basalt-Fundament unter dem äußeren Gruben-Graben (Y = -4)
+	local trenchSegments = 36
+	for i = 1, trenchSegments do
+		local ang = ((i - 0.5) / trenchSegments) * math.pi * 2
+		local cosA = math.cos(ang)
+		local sinA = math.sin(ang)
+
+		-- Tiefes Basalt-Fundament unter dem äußeren Graben (R = 114..170, Y = -12..-6)
+		local bedPos = Vector3.new(cosA * 142, -9.5, sinA * 142)
+		local bedCF = CFrame.lookAt(bedPos, Vector3.new(0, bedPos.Y, 0))
+		terrain:FillBlock(bedCF, Vector3.new(32, 6, 56), Enum.Material.Basalt)
+
+		-- Glühende CrackedLava-Schlacke-Simse (Y = -4) unter den Dock-Brücken & äußerem Pit-Graben
+		local ledgeJitter = math.sin(ang * 5) * 4
+		local lavaR = 134 + ledgeJitter
+		local lavaPos = Vector3.new(cosA * lavaR, -4, sinA * lavaR)
+		local lavaCF = CFrame.lookAt(lavaPos, Vector3.new(0, lavaPos.Y, 0))
+		terrain:FillBlock(lavaCF, Vector3.new(27, 4.5, 36), Enum.Material.CrackedLava)
+
+		-- Abgestufte Schlacke-Ausläufer am äußeren Rand des Grabens (R = 156, Y = -4)
+		if i % 2 == 0 then
+			local shelfPos = Vector3.new(cosA * 156, -4, sinA * 156)
+			local shelfCF = CFrame.lookAt(shelfPos, Vector3.new(0, shelfPos.Y, 0))
+			terrain:FillBlock(shelfCF, Vector3.new(22, 4, 18), Enum.Material.CrackedLava)
+		end
+	end
+
+	-- Abgestufter industrieller Basalt- & Rock-Canyon-Rand um das 350x350-Perimeter (R = 166..228, Y = -12..62)
+	-- Nord-Korridor (X in [-36, 36], Z < -140) bleibt komplett frei für den Black Market Hub!
+	local cliffSegments = 48
+	for i = 1, cliffSegments do
+		local ang = ((i - 0.5) / cliffSegments) * math.pi * 2
+		local cosA = math.cos(ang)
+		local sinA = math.sin(ang)
+
+		-- Prüfen ob dieser Winkel im Nord-Korridor des Black Market Hubs liegt
+		local probeX = cosA * 185
+		local probeZ = sinA * 185
+		if probeZ < -136 and math.abs(probeX) < 52 then
+			continue
+		end
+
+		local wave1 = math.sin(ang * 7 + 0.4) * 4.5 + math.cos(ang * 3) * 2.5
+		local wave2 = math.cos(ang * 5 - 0.8) * 6.5 + math.sin(ang * 9) * 3.0
+		local wave3 = math.sin(ang * 6 + 1.2) * 8.0 + math.cos(ang * 11) * 4.0
+
+		-- Stufe 1: Innerer Basalt-Absatz (R = 166..184, Y = -12..18..25)
+		local top1 = math.clamp(18 + wave1, 12, 26)
+		local h1 = top1 - (-12)
+		local p1 = Vector3.new(cosA * 175, -12 + h1 * 0.5, sinA * 175)
+		local cf1 = CFrame.lookAt(p1, Vector3.new(0, p1.Y, 0))
+		terrain:FillBlock(cf1, Vector3.new(29, h1, 18), Enum.Material.Basalt)
+
+		-- Stufe 2: Mittlere abgestufte Basalt/Rock-Klippe (R = 182..206, Y = -12..34..46)
+		local top2 = math.clamp(38 + wave2, 28, 48)
+		local h2 = top2 - (-12)
+		local p2 = Vector3.new(cosA * 194, -12 + h2 * 0.5, sinA * 194)
+		local cf2 = CFrame.lookAt(p2, Vector3.new(0, p2.Y, 0))
+		local mat2 = if i % 3 == 0 then Enum.Material.Rock else Enum.Material.Basalt
+		terrain:FillBlock(cf2, Vector3.new(33, h2, 24), mat2)
+
+		-- Stufe 3: Äußerer hoher Canyon-Grat (R = 204..228, Y = -12..50..62)
+		local top3 = math.clamp(52 + wave3, 44, 62)
+		local h3 = top3 - (-12)
+		local p3 = Vector3.new(cosA * 216, -12 + h3 * 0.5, sinA * 216)
+		local cf3 = CFrame.lookAt(p3, Vector3.new(0, p3.Y, 0))
+		local mat3 = if i % 2 == 0 then Enum.Material.Rock else Enum.Material.Basalt
+		terrain:FillBlock(cf3, Vector3.new(38, h3, 24), mat3)
+
+		-- Organische Basalt-Felsvorsprünge & zerklüftete Gratspitzen
+		if i % 2 == 1 then
+			local cragPos = Vector3.new(cosA * 174, top1 - 4, sinA * 174)
+			terrain:FillBall(cragPos, 8, Enum.Material.Basalt)
+		end
+		if i % 3 == 1 then
+			local spirePos = Vector3.new(cosA * 214, math.min(54, top3 - 4), sinA * 214)
+			terrain:FillBall(spirePos, 8, Enum.Material.Rock)
+		end
+	end
+
+	-- Sauberer Nord-Korridor (X in [-36, 36], Z < -140) für Black Market Hub & Zufahrtsbrücke
+	terrain:FillBlock(CFrame.new(0, 42, -196), Vector3.new(74, 76, 112), Enum.Material.Air)
+end
+
 local function _buildWorld(): ()
+	_hideDefaultBaseplate()
+	_buildSmoothTerrainCanyon()
+
 	local existing = Workspace:FindFirstChild("ScrapTitanArena")
 	if existing then
 		existing:Destroy()

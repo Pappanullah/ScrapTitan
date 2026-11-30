@@ -8,7 +8,6 @@ local Workspace = game:GetService("Workspace")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local AssetRegistry = require(Shared:WaitForChild("config"):WaitForChild("AssetRegistry"))
-local Monetization = require(Shared:WaitForChild("config"):WaitForChild("Monetization"))
 local MutationConfig = require(Shared:WaitForChild("config"):WaitForChild("MutationConfig"))
 local TitanConfig = require(Shared:WaitForChild("config"):WaitForChild("TitanConfig"))
 local Remotes = require(Shared:WaitForChild("network"):WaitForChild("Remotes"))
@@ -124,6 +123,10 @@ local function _broadcastTitanState(): ()
 		acidLevel = acidLevel,
 		acidRising = acidRising,
 	}
+
+	if _activeTitanModel and _activeTitanModel.Parent then
+		_activeTitanModel:SetAttribute("IntegrityPercent", integrity)
+	end
 
 	Remotes.get("TitanStateSync"):FireAllClients(payload)
 
@@ -303,6 +306,11 @@ function TitanSpawnerService.spawnTitan(forcedClassId: TitanConfig.TitanClassId?
 
 	local model = Instance.new("Model")
 	model.Name = "ActiveTitan"
+	model:SetAttribute("TitanClassId", classDef.id)
+	model:SetAttribute("TotalBreakGroups", _totalBreakGroups)
+	model:SetAttribute("IntegrityPercent", 100)
+	model:SetAttribute("AccentColor", classDef.accentColor)
+	model:SetAttribute("CoreHarvested", false)
 	model.Parent = Workspace
 
 	local origin = TitanConfig.PIT_CENTER
@@ -317,7 +325,6 @@ function TitanSpawnerService.spawnTitan(forcedClassId: TitanConfig.TitanClassId?
 		{ name = "Head", pos = Vector3.new(0, 17, 0.5), size = Vector3.new(5.5, 4.5, 5.5) },
 	}
 
-	local anchorPart: BasePart? = nil
 	local backSpinePart: BasePart? = nil
 	for idx, spec in ipairs(frameSpecs) do
 		local framePart = Instance.new("Part")
@@ -329,7 +336,6 @@ function TitanSpawnerService.spawnTitan(forcedClassId: TitanConfig.TitanClassId?
 		framePart.Color = classDef.frameColor
 		framePart.Parent = model
 		if idx == 1 then
-			anchorPart = framePart
 			model.PrimaryPart = framePart
 		end
 		if spec.name == "BackSpine" then
@@ -612,9 +618,40 @@ function TitanSpawnerService.spawnTitan(forcedClassId: TitanConfig.TitanClassId?
 	_broadcastTitanState()
 end
 
+function TitanSpawnerService.getAnyActiveTargetPart(): BasePart?
+	if not _titanActive or not _activeTitanModel or not _activeTitanModel.Parent then
+		return nil
+	end
+
+	local fallbackBreakPart: BasePart? = nil
+	for _, desc in ipairs(_activeTitanModel:GetDescendants()) do
+		if desc:IsA("BasePart") and desc:GetAttribute("IsBreakGroup") == true then
+			if desc:GetAttribute("IsCritWeakpoint") == true then
+				return desc
+			end
+			if not fallbackBreakPart then
+				fallbackBreakPart = desc
+			end
+		end
+	end
+	if fallbackBreakPart then
+		return fallbackBreakPart
+	end
+
+	if _corePart and _corePart.Parent and _corePart:GetAttribute("IsTitanCore") == true and _corePart:GetAttribute("CoreLocked") ~= true then
+		return _corePart
+	end
+
+	return nil
+end
+
 function TitanSpawnerService.damagePart(player: Player, part: BasePart, damage: number): (boolean, boolean, number, boolean)
 	if not _titanActive or not _activeTitanModel or not part:IsDescendantOf(_activeTitanModel) then
 		return false, false, 1, false
+	end
+
+	if Workspace:GetAttribute("TitanShieldActive") == true then
+		damage *= 0.5
 	end
 
 	if part:GetAttribute("IsBreakGroup") == true then
@@ -729,6 +766,9 @@ function TitanSpawnerService.damagePart(player: Player, part: BasePart, damage: 
 			_partUIs[part] = nil
 			_coreHarvested = true
 			_titanActive = false
+			if _activeTitanModel and _activeTitanModel.Parent then
+				_activeTitanModel:SetAttribute("CoreHarvested", true)
+			end
 			_nextSpawnAt = os.clock() + TitanConfig.COLLAPSE_RESPAWN_DELAY
 
 			local mut = MutationConfig.roll(_getPlayerLuck(player), _currentClass.minCoreMutation)

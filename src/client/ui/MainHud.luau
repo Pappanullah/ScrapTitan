@@ -144,6 +144,37 @@ function MainHud.init(
 	titanBarFill.Parent = barBg
 	Instance.new("UICorner", titanBarFill).CornerRadius = UDim.new(0, 4)
 
+	local titanShieldPill = Instance.new("TextLabel")
+	titanShieldPill.Name = "TitanShieldPill"
+	titanShieldPill.Size = UDim2.fromOffset(480, 28)
+	titanShieldPill.Position = UDim2.new(0.5, -240, 0, 64)
+	titanShieldPill.BackgroundColor3 = Color3.fromRGB(28, 16, 44)
+	titanShieldPill.BackgroundTransparency = 0.12
+	titanShieldPill.Text = "⚡ TITAN-SCHILD AKTIV (50%) — ZERSTÖRE PYLONE ODER NUTZE RAILGUNS!"
+	titanShieldPill.TextColor3 = Color3.fromRGB(238, 198, 255)
+	titanShieldPill.TextScaled = true
+	titanShieldPill.Font = Enum.Font.GothamBold
+	titanShieldPill.ZIndex = 12
+	titanShieldPill.Visible = false
+	titanShieldPill.Parent = screenGui
+	UiTheme.stylePanel(titanShieldPill, UiTheme.COLORS.PURPLE, 8)
+
+	local shieldPillPadding = Instance.new("UIPadding")
+	shieldPillPadding.PaddingLeft = UDim.new(0, 10)
+	shieldPillPadding.PaddingRight = UDim.new(0, 10)
+	shieldPillPadding.Parent = titanShieldPill
+
+	local shieldPillSizeConstraint = Instance.new("UITextSizeConstraint")
+	shieldPillSizeConstraint.MaxTextSize = 13
+	shieldPillSizeConstraint.MinTextSize = 9
+	shieldPillSizeConstraint.Parent = titanShieldPill
+
+	local shieldPillStroke = titanShieldPill:FindFirstChildOfClass("UIStroke")
+	if shieldPillStroke then
+		shieldPillStroke.Thickness = 2
+		shieldPillStroke.Transparency = 0.05
+	end
+
 	local alarmBanner = Instance.new("TextLabel")
 	alarmBanner.Size = UDim2.fromOffset(440, 26)
 	alarmBanner.Position = UDim2.new(0.5, -220, 0, 66)
@@ -168,10 +199,42 @@ function MainHud.init(
 	worldEventPill.Parent = screenGui
 	UiTheme.stylePanel(worldEventPill, UiTheme.COLORS.OCHRE, 6)
 
-	-- 2. Top Left: Player Card (Cash, Combo, Gewicht, Schild, Drop)
+	local function _layoutTopBanners(): ()
+		local nextY = if titanShieldPill.Visible then 98 else 66
+		alarmBanner.Position = UDim2.new(0.5, -220, 0, nextY)
+		if alarmBanner.Visible then
+			nextY += 30
+		end
+		worldEventPill.Position = UDim2.new(0.5, -220, 0, nextY)
+	end
+
+	local shieldPulseTween: Tween? = nil
+	local function _updateTitanShieldPill(): ()
+		local isActive = Workspace:GetAttribute("TitanShieldActive") == true
+		titanShieldPill.Visible = isActive
+		if shieldPulseTween then
+			shieldPulseTween:Cancel()
+			shieldPulseTween = nil
+		end
+		if isActive and shieldPillStroke then
+			shieldPillStroke.Transparency = 0.05
+			local tw = TweenService:Create(
+				shieldPillStroke,
+				TweenInfo.new(0.85, Enum.EasingStyle.Sine, Enum.EasingDirection.InOut, -1, true),
+				{ Transparency = 0.45 }
+			)
+			shieldPulseTween = tw
+			tw:Play()
+		end
+		_layoutTopBanners()
+	end
+	_updateTitanShieldPill()
+	Workspace:GetAttributeChangedSignal("TitanShieldActive"):Connect(_updateTitanShieldPill)
+
+	-- 2. Top Left: Player Card (Cash, Combo, Gewicht, Schild, Drop) — unterhalb Roblox Topbar
 	local statsFrame = Instance.new("Frame")
 	statsFrame.Size = UDim2.fromOffset(250, 152)
-	statsFrame.Position = UDim2.fromOffset(14, 12)
+	statsFrame.Position = UDim2.fromOffset(14, 58)
 	statsFrame.BackgroundColor3 = UiTheme.COLORS.BG_DARK
 	statsFrame.BackgroundTransparency = 0.15
 	statsFrame.Parent = screenGui
@@ -229,10 +292,16 @@ function MainHud.init(
 	shieldBtn.BackgroundColor3 = Color3.fromRGB(40, 130, 175)
 	shieldBtn.Text = "Schild: AN"
 	shieldBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
-	shieldBtn.TextScaled = true
+	shieldBtn.TextScaled = false
+	shieldBtn.TextSize = 13
+	shieldBtn.TextTruncate = Enum.TextTruncate.AtEnd
 	shieldBtn.Font = Enum.Font.GothamBold
 	shieldBtn.Parent = statsFrame
 	Instance.new("UICorner", shieldBtn).CornerRadius = UDim.new(0, 6)
+	local shieldBtnPadding = Instance.new("UIPadding")
+	shieldBtnPadding.PaddingLeft = UDim.new(0, 4)
+	shieldBtnPadding.PaddingRight = UDim.new(0, 4)
+	shieldBtnPadding.Parent = shieldBtn
 	UiTheme.addButtonJuice(shieldBtn)
 	shieldBtn.Activated:Connect(function()
 		Remotes.get("ToggleDockShield"):FireServer()
@@ -244,10 +313,16 @@ function MainHud.init(
 	dropBtn.BackgroundColor3 = Color3.fromRGB(165, 65, 65)
 	dropBtn.Text = "Drop"
 	dropBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
-	dropBtn.TextScaled = true
+	dropBtn.TextScaled = false
+	dropBtn.TextSize = 13
+	dropBtn.TextTruncate = Enum.TextTruncate.AtEnd
 	dropBtn.Font = Enum.Font.GothamBold
 	dropBtn.Parent = statsFrame
 	Instance.new("UICorner", dropBtn).CornerRadius = UDim.new(0, 6)
+	local dropBtnPadding = Instance.new("UIPadding")
+	dropBtnPadding.PaddingLeft = UDim.new(0, 4)
+	dropBtnPadding.PaddingRight = UDim.new(0, 4)
+	dropBtnPadding.Parent = dropBtn
 	UiTheme.addButtonJuice(dropBtn)
 	dropBtn.Activated:Connect(function()
 		Remotes.get("DropScrap"):FireServer()
@@ -255,13 +330,13 @@ function MainHud.init(
 
 	-- 3. Left Menu Rail (Shop, Crate, Index, Quests, Social, Skills, Daily, Pass)
 	local railFrame = Instance.new("Frame")
-	railFrame.Size = UDim2.fromOffset(116, 306)
-	railFrame.Position = UDim2.fromOffset(14, 174)
+	railFrame.Size = UDim2.fromOffset(116, 272)
+	railFrame.Position = UDim2.fromOffset(14, 218)
 	railFrame.BackgroundTransparency = 1
 	railFrame.Parent = screenGui
 
 	local railLayout = Instance.new("UIListLayout")
-	railLayout.Padding = UDim.new(0, 5)
+	railLayout.Padding = UDim.new(0, 4)
 	railLayout.Parent = railFrame
 
 	local questNotifDot: Frame? = nil
@@ -280,7 +355,7 @@ function MainHud.init(
 	}
 	for _, r in ipairs(railItems) do
 		local btn = Instance.new("TextButton")
-		btn.Size = UDim2.new(1, 0, 0, 33)
+		btn.Size = UDim2.new(1, 0, 0, 30)
 		btn.BackgroundColor3 = UiTheme.COLORS.BG_PANEL
 		btn.Text = r.label
 		btn.TextColor3 = r.color
@@ -331,10 +406,10 @@ function MainHud.init(
 		end
 	end
 
-	-- 4. Top Right: Style-Button + Settings-Button + Live Dock-Kompass
+	-- 4. Top Right: Style-Button + Settings-Button + Live Dock-Kompass (unterhalb Topbar)
 	local styleBtn = Instance.new("TextButton")
 	styleBtn.Size = UDim2.fromOffset(60, 44)
-	styleBtn.Position = UDim2.new(1, -304, 0, 12)
+	styleBtn.Position = UDim2.new(1, -304, 0, 56)
 	styleBtn.BackgroundColor3 = UiTheme.COLORS.BG_DARK
 	styleBtn.BackgroundTransparency = 0.15
 	styleBtn.Text = "STYLE"
@@ -350,7 +425,7 @@ function MainHud.init(
 
 	local settingsBtn = Instance.new("TextButton")
 	settingsBtn.Size = UDim2.fromOffset(44, 44)
-	settingsBtn.Position = UDim2.new(1, -236, 0, 12)
+	settingsBtn.Position = UDim2.new(1, -236, 0, 56)
 	settingsBtn.BackgroundColor3 = UiTheme.COLORS.BG_DARK
 	settingsBtn.BackgroundTransparency = 0.15
 	settingsBtn.Text = "⚙"
@@ -366,7 +441,7 @@ function MainHud.init(
 
 	local compassFrame = Instance.new("Frame")
 	compassFrame.Size = UDim2.fromOffset(170, 56)
-	compassFrame.Position = UDim2.new(1, -184, 0, 12)
+	compassFrame.Position = UDim2.new(1, -184, 0, 56)
 	compassFrame.BackgroundColor3 = UiTheme.COLORS.BG_DARK
 	compassFrame.BackgroundTransparency = 0.15
 	compassFrame.Parent = screenGui
@@ -482,17 +557,93 @@ function MainHud.init(
 	keybindStrip.Parent = screenGui
 	UiTheme.stylePanel(keybindStrip, UiTheme.COLORS.CYAN, 6)
 
+	local keybindStroke = keybindStrip:FindFirstChildOfClass("UIStroke")
+
+	local hoverGlowBar = Instance.new("Frame")
+	hoverGlowBar.Name = "HoverboardGlowBar"
+	hoverGlowBar.Size = UDim2.new(1, -24, 0, 2)
+	hoverGlowBar.Position = UDim2.fromOffset(12, 0)
+	hoverGlowBar.BackgroundColor3 = UiTheme.COLORS.CYAN
+	hoverGlowBar.BackgroundTransparency = 1
+	hoverGlowBar.BorderSizePixel = 0
+	hoverGlowBar.ZIndex = 14
+	hoverGlowBar.Parent = keybindStrip
+	local hoverGlowGrad = Instance.new("UIGradient")
+	hoverGlowGrad.Transparency = NumberSequence.new({
+		NumberSequenceKeypoint.new(0, 1),
+		NumberSequenceKeypoint.new(0.25, 0.2),
+		NumberSequenceKeypoint.new(0.5, 0),
+		NumberSequenceKeypoint.new(0.75, 0.2),
+		NumberSequenceKeypoint.new(1, 1),
+	})
+	hoverGlowGrad.Parent = hoverGlowBar
+
+	local hoverDot = Instance.new("Frame")
+	hoverDot.Name = "HoverboardActiveDot"
+	hoverDot.Size = UDim2.fromOffset(6, 6)
+	hoverDot.Position = UDim2.new(0, 6, 0.5, -4)
+	hoverDot.BackgroundColor3 = UiTheme.COLORS.CYAN
+	hoverDot.BackgroundTransparency = 1
+	hoverDot.BorderSizePixel = 0
+	hoverDot.Visible = false
+	hoverDot.ZIndex = 14
+	hoverDot.Parent = keybindStrip
+	Instance.new("UICorner", hoverDot).CornerRadius = UDim.new(1, 0)
+
 	local keybindLbl = Instance.new("TextLabel")
-	keybindLbl.Size = UDim2.new(1, -12, 1, -4)
-	keybindLbl.Position = UDim2.fromOffset(6, 0)
+	keybindLbl.Size = UDim2.new(1, -24, 1, -4)
+	keybindLbl.Position = UDim2.fromOffset(12, 0)
 	keybindLbl.BackgroundTransparency = 1
 	keybindLbl.Font = Enum.Font.GothamMedium
 	keybindLbl.TextSize = 11
 	keybindLbl.TextColor3 = UiTheme.COLORS.TEXT_DIM
+	keybindLbl.RichText = true
 	keybindLbl.Text = "[R] Overdrive • [V] Hoverboard • [Q] Dash • [C] Slide • [G] Emote • [P] Clean-Clip"
 	keybindLbl.TextTruncate = Enum.TextTruncate.AtEnd
 	keybindLbl.ZIndex = 13
 	keybindLbl.Parent = keybindStrip
+
+	local hoverGlowTweenInfo = TweenInfo.new(0.22, Enum.EasingStyle.Quad, Enum.EasingDirection.Out)
+	local function _updateHoverboardGlow(): ()
+		local active = _localPlayer:GetAttribute("HoverboardActive") == true
+		if active then
+			keybindLbl.Text = "[R] Overdrive • <font color=\"#00E4FF\"><b>[V] Hoverboard AN</b></font> • [Q] Dash • [C] Slide • [G] Emote • [P] Clean-Clip"
+			keybindLbl.TextColor3 = Color3.fromRGB(205, 224, 238)
+			hoverDot.Visible = true
+			TweenService:Create(hoverDot, hoverGlowTweenInfo, { BackgroundTransparency = 0 }):Play()
+			TweenService:Create(hoverGlowBar, hoverGlowTweenInfo, { BackgroundTransparency = 0.1 }):Play()
+			TweenService:Create(keybindStrip, hoverGlowTweenInfo, {
+				BackgroundColor3 = Color3.fromRGB(14, 34, 46),
+				BackgroundTransparency = 0.08,
+			}):Play()
+			if keybindStroke then
+				TweenService:Create(keybindStroke, hoverGlowTweenInfo, {
+					Thickness = 2.4,
+					Transparency = 0,
+					Color = Color3.fromRGB(40, 245, 255),
+				}):Play()
+			end
+		else
+			keybindLbl.Text = "[R] Overdrive • [V] Hoverboard • [Q] Dash • [C] Slide • [G] Emote • [P] Clean-Clip"
+			keybindLbl.TextColor3 = UiTheme.COLORS.TEXT_DIM
+			hoverDot.Visible = false
+			hoverDot.BackgroundTransparency = 1
+			TweenService:Create(hoverGlowBar, hoverGlowTweenInfo, { BackgroundTransparency = 1 }):Play()
+			TweenService:Create(keybindStrip, hoverGlowTweenInfo, {
+				BackgroundColor3 = UiTheme.COLORS.BG_DARK,
+				BackgroundTransparency = 0.16,
+			}):Play()
+			if keybindStroke then
+				TweenService:Create(keybindStroke, hoverGlowTweenInfo, {
+					Thickness = 1.6,
+					Transparency = 0.2,
+					Color = UiTheme.COLORS.CYAN,
+				}):Play()
+			end
+		end
+	end
+	_updateHoverboardGlow()
+	_localPlayer:GetAttributeChangedSignal("HoverboardActive"):Connect(_updateHoverboardGlow)
 
 	local xpTrack = Instance.new("Frame")
 	xpTrack.Size = UDim2.new(1, -12, 0, 3)
@@ -744,6 +895,7 @@ function MainHud.init(
 		else
 			worldEventPill.Visible = false
 		end
+		_layoutTopBanners()
 	end)
 
 	Remotes.get("TitanStateSync").OnClientEvent:Connect(function(payload: Remotes.TitanStatePayload)
@@ -783,6 +935,7 @@ function MainHud.init(
 		else
 			alarmBanner.Visible = false
 		end
+		_layoutTopBanners()
 	end)
 end
 

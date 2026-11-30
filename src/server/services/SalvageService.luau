@@ -15,6 +15,7 @@ local CrewService = require(script.Parent:WaitForChild("CrewService"))
 local PlayerDataService = require(script.Parent:WaitForChild("PlayerDataService"))
 local QuestService = require(script.Parent:WaitForChild("QuestService"))
 local SecurityAudit = require(script.Parent:WaitForChild("SecurityAudit"))
+local TitanShieldService = require(script.Parent:WaitForChild("TitanShieldService"))
 local TitanSpawnerService = require(script.Parent:WaitForChild("TitanSpawnerService"))
 local WorldEventService = require(script.Parent:WaitForChild("WorldEventService"))
 
@@ -85,6 +86,8 @@ function SalvageService.init(): ()
 		local hitAccepted, detached, hpRatio, isCrit = false, false, 1, false
 		if targetPart:GetAttribute("IsCrawler") == true then
 			hitAccepted, detached, hpRatio = CrawlerAiService.damageCrawler(player, targetPart, damage)
+		elseif targetPart:GetAttribute("IsShieldPylon") == true then
+			hitAccepted, detached, hpRatio = TitanShieldService.damagePylon(player, targetPart, damage)
 		else
 			hitAccepted, detached, hpRatio, isCrit = TitanSpawnerService.damagePart(player, targetPart, damage)
 		end

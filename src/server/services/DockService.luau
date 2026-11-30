@@ -51,7 +51,7 @@ local function _createBillboard(parent: Instance, text: string, size: UDim2, off
 	bb.Size = size
 	bb.StudsOffset = offset
 	bb.AlwaysOnTop = false
-	bb.MaxDistance = 90
+	bb.MaxDistance = 42
 	bb.Parent = parent
 
 	local label = Instance.new("TextLabel")

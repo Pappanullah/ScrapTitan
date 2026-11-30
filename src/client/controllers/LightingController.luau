@@ -220,22 +220,22 @@ type WeatherPreset = {
 
 local WEATHER_PRESETS: { [WeatherId]: WeatherPreset } = {
 	IndustrialSunset = {
-		clockTime = 17.6,
+		clockTime = 16.8,
 		outdoorAmbient = Color3.fromRGB(165, 132, 118),
 		atmoColor = Color3.fromRGB(238, 195, 162),
-		atmoDensity = 0.24,
+		atmoDensity = 0.18,
 	},
 	NeonSmogNight = {
-		clockTime = 22.8,
-		outdoorAmbient = Color3.fromRGB(72, 108, 138),
+		clockTime = 21.8,
+		outdoorAmbient = Color3.fromRGB(98, 134, 168),
 		atmoColor = Color3.fromRGB(85, 155, 195),
-		atmoDensity = 0.36,
+		atmoDensity = 0.24,
 	},
 	IonStorm = {
-		clockTime = 19.8,
-		outdoorAmbient = Color3.fromRGB(96, 92, 145),
+		clockTime = 19.2,
+		outdoorAmbient = Color3.fromRGB(115, 118, 165),
 		atmoColor = Color3.fromRGB(130, 120, 210),
-		atmoDensity = 0.44,
+		atmoDensity = 0.28,
 	},
 }
 
@@ -292,17 +292,17 @@ function LightingController.setAlarmMode(alarmActive: boolean): ()
 	if alarmActive then
 		TweenService:Create(Lighting, tweenInfo, {
 			ClockTime = 21.5,
-			Brightness = 0.9,
+			Brightness = 1.35,
 			Ambient = Color3.fromRGB(78, 20, 24),
 			OutdoorAmbient = Color3.fromRGB(105, 28, 32),
 		}):Play()
 		TweenService:Create(atmo, tweenInfo, {
-			Density = 0.62,
+			Density = 0.34,
 			Offset = 0.15,
 			Color = Color3.fromRGB(170, 28, 28),
 			Decay = Color3.fromRGB(85, 16, 18),
 			Glare = 0.45,
-			Haze = 2.2,
+			Haze = 1.2,
 		}):Play()
 		TweenService:Create(bloom, tweenInfo, {
 			Intensity = 0.65,
@@ -319,7 +319,7 @@ function LightingController.setAlarmMode(alarmActive: boolean): ()
 		}):Play()
 	else
 		TweenService:Create(Lighting, tweenInfo, {
-			ClockTime = 16.4,
+			ClockTime = 16.8,
 			Brightness = 2.1,
 			EnvironmentDiffuseScale = 0.65,
 			EnvironmentSpecularScale = 0.85,
@@ -327,7 +327,7 @@ function LightingController.setAlarmMode(alarmActive: boolean): ()
 			OutdoorAmbient = Color3.fromRGB(150, 146, 142),
 		}):Play()
 		TweenService:Create(atmo, tweenInfo, {
-			Density = 0.22,
+			Density = 0.18,
 			Offset = 0.22,
 			Color = Color3.fromRGB(228, 218, 205),
 			Decay = Color3.fromRGB(165, 152, 138),
@@ -354,7 +354,7 @@ end
 
 function LightingController.init(): ()
 	Lighting.GlobalShadows = not _lowGfx
-	Lighting.ClockTime = 16.4
+	Lighting.ClockTime = 16.8
 	Lighting.EnvironmentDiffuseScale = 0.65
 	Lighting.EnvironmentSpecularScale = 0.85
 	_ensureSunRays()
@@ -395,7 +395,7 @@ function LightingController.init(): ()
 				OutdoorAmbient = Color3.fromRGB(18, 20, 28),
 			}):Play()
 			TweenService:Create(atmo, tw, {
-				Density = 0.68,
+				Density = 0.52,
 				Color = Color3.fromRGB(22, 26, 36),
 				Decay = Color3.fromRGB(12, 14, 20),
 			}):Play()

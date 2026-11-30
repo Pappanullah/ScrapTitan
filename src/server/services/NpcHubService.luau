@@ -77,7 +77,8 @@ local function _createNpc(
 	local bb = Instance.new("BillboardGui")
 	bb.Size = UDim2.fromOffset(210, 48)
 	bb.StudsOffset = Vector3.new(0, 2.6, 0)
-	bb.MaxDistance = 42
+	bb.AlwaysOnTop = false
+	bb.MaxDistance = 36
 	bb.Parent = head
 
 	local lbl = Instance.new("TextLabel")

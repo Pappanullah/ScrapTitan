@@ -107,6 +107,13 @@ export type WeatherStatePayload = {
 	displayName: string,
 }
 
+export type RailgunFirePayload = {
+	origin: Vector3,
+	target: Vector3,
+	color: Color3,
+	shooterName: string,
+}
+
 export type TitanStatePayload = {
 	active: boolean,
 	classId: string,
@@ -291,6 +298,7 @@ local REMOTE_NAMES: { string } = {
 	"WeatherState",
 	"EquipTitle",
 	"BuyOrEquipDockSkin",
+	"RailgunFireVfx",
 }
 
 local Remotes = {}

@@ -64,6 +64,20 @@ local _pendingSave: { [Player]: boolean } = {}
 local _useProfileStore = false
 local _profileStoreObj: any = nil
 local _fallbackStore: DataStore? = nil
+local _apiUnavailable = false
+
+local function _isApiUnavailableError(err: unknown): boolean
+	local msg = tostring(err)
+	return string.find(msg, "StudioAccessToApisNotAllowed", 1, true) ~= nil
+		or string.find(msg, "403", 1, true) ~= nil
+end
+
+local function _markApiUnavailable(): ()
+	if not _apiUnavailable then
+		_apiUnavailable = true
+		print("[DataService] Studio-Memory-Modus aktiv (DataStore APIs deaktiviert).")
+	end
+end
 
 local function _createTemplate(): ProfileData
 	return {
@@ -280,7 +294,7 @@ local function _loadViaFallbackDataStore(player: Player): SessionWrapper
 	local loadedData = _createTemplate()
 	local jobId = if game.JobId ~= "" then game.JobId else "StudioSession"
 
-	if _fallbackStore then
+	if _fallbackStore and not _apiUnavailable then
 		local store = _fallbackStore :: DataStore
 		local ok, err = pcall(function()
 			store:UpdateAsync(key, function(old: any)
@@ -300,16 +314,20 @@ local function _loadViaFallbackDataStore(player: Player): SessionWrapper
 			end)
 		end)
 		if not ok then
-			warn(string.format("[DataService/WARN] DataStore unavailable (%s), nutze Memory-Fallback.", tostring(err)))
+			if _isApiUnavailableError(err) then
+				_markApiUnavailable()
+			else
+				warn(string.format("[DataService/WARN] DataStore unavailable (%s), nutze Memory-Fallback.", tostring(err)))
+			end
 		end
 	end
 
 	local function _flush(unlock: boolean): ()
-		if not _fallbackStore then
+		if not _fallbackStore or _apiUnavailable then
 			return
 		end
 		local store = _fallbackStore :: DataStore
-		pcall(function()
+		local ok, err = pcall(function()
 			store:UpdateAsync(key, function()
 				local record = table.clone(loadedData :: any)
 				if unlock then
@@ -322,6 +340,9 @@ local function _loadViaFallbackDataStore(player: Player): SessionWrapper
 				return record
 			end)
 		end)
+		if not ok and _isApiUnavailableError(err) then
+			_markApiUnavailable()
+		end
 	end
 
 	return {
@@ -436,8 +457,12 @@ function DataService.init(): ()
 		end)
 		if ok then
 			_fallbackStore = store
+		elseif _isApiUnavailableError(store) then
+			_markApiUnavailable()
 		end
-		print("[DataService] Session-Locked DataStore-Fallback aktiv (Studio-kompatibel).")
+		if not _apiUnavailable then
+			print("[DataService] Session-Locked DataStore-Fallback aktiv (Studio-kompatibel).")
+		end
 	end
 
 	Players.PlayerRemoving:Connect(function(player: Player)

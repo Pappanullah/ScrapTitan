@@ -92,7 +92,7 @@ function MinimapHud.init(parent: Instance): ()
 	local radar = Instance.new("Frame")
 	radar.Name = "TacticalRadar"
 	radar.Size = UDim2.fromOffset(RADAR_SIZE, RADAR_SIZE)
-	radar.Position = UDim2.new(1, -146, 1, -210)
+	radar.Position = UDim2.new(1, -146, 1, -264)
 	radar.BackgroundColor3 = UiTheme.COLORS.BG_DARK
 	radar.BackgroundTransparency = 0.14
 	radar.ClipsDescendants = true

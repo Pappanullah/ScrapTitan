@@ -8,6 +8,11 @@ local Workspace = game:GetService("Workspace")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Remotes = require(Shared:WaitForChild("network"):WaitForChild("Remotes"))
+local FeedbackController = require(script.Parent:WaitForChild("FeedbackController"))
+
+type AudioEngineLike = {
+	pulseHaptic: (number, number) -> (),
+}
 
 local CombatVfxController = {}
 
@@ -15,12 +20,35 @@ local MAX_DEBRIS_SHARDS = 30
 local SHARD_LIFETIME = 1.1
 local SHARDS_PER_DETACH = 5
 local DAMAGE_NUMBER_DURATION = 0.75
+local RAILGUN_VFX_DURATION = 0.55
 
 local _localPlayer = Players.LocalPlayer
 local _rng = Random.new()
 local _initialized = false
 local _activeDebrisCount = 0
 local _vfxFolder: Folder? = nil
+local _audioEngineResolved = false
+local _audioEngine: AudioEngineLike? = nil
+
+local function _getAudioEngine(): AudioEngineLike?
+	if _audioEngineResolved then
+		return _audioEngine
+	end
+	_audioEngineResolved = true
+
+	local parent = script.Parent
+	if not parent then
+		return nil
+	end
+	local mod = parent:FindFirstChild("AudioEngineController")
+	if mod and mod:IsA("ModuleScript") then
+		local ok, loaded = pcall(require, mod)
+		if ok and type(loaded) == "table" and type((loaded :: any).pulseHaptic) == "function" then
+			_audioEngine = loaded :: AudioEngineLike
+		end
+	end
+	return _audioEngine
+end
 
 local function _ensureVfxFolder(): Folder
 	if _vfxFolder and _vfxFolder.Parent then
@@ -321,6 +349,160 @@ local function _handleCutVfx(payload: Remotes.CutVfxPayload): ()
 	end
 end
 
+local function _handleRailgunFireVfx(payload: Remotes.RailgunFirePayload): ()
+	local folder = _ensureVfxFolder()
+	local origin = payload.origin
+	local target = payload.target
+	local beamColor = payload.color or Color3.fromRGB(0, 235, 255)
+	local fadeInfo = TweenInfo.new(RAILGUN_VFX_DURATION, Enum.EasingStyle.Quad, Enum.EasingDirection.Out)
+
+	FeedbackController.shake(0.65, 0.35)
+	FeedbackController.playSfx("TITAN_IMPACT")
+	local audioEngine = _getAudioEngine()
+	if audioEngine then
+		audioEngine.pulseHaptic(0.95, 0.3)
+	end
+
+	local delta = target - origin
+	local dist = delta.Magnitude
+	if dist >= 0.05 then
+		local mid = (origin + target) * 0.5
+		local beamCFrame = CFrame.lookAt(mid, target) * CFrame.Angles(0, math.rad(90), 0)
+
+		-- Outer glowing neon cylinder beam (Cylinder length axis is local X)
+		local beam = Instance.new("Part")
+		beam.Name = "RailgunBeam"
+		beam.Shape = Enum.PartType.Cylinder
+		beam.Material = Enum.Material.Neon
+		beam.Color = beamColor
+		beam.Anchored = true
+		beam.CanCollide = false
+		beam.CanQuery = false
+		beam.CastShadow = false
+		beam.Transparency = 0.05
+		beam.Size = Vector3.new(dist, 1.6, 1.6)
+		beam.CFrame = beamCFrame
+		beam.Parent = folder
+
+		local beamTween = TweenService:Create(beam, fadeInfo, {
+			Size = Vector3.new(dist, 0.15, 0.15),
+			Transparency = 1,
+		})
+		beamTween:Play()
+		beamTween.Completed:Connect(function()
+			if beam.Parent then
+				beam:Destroy()
+			end
+		end)
+
+		-- Bright white-hot inner plasma core
+		local core = Instance.new("Part")
+		core.Name = "RailgunBeamCore"
+		core.Shape = Enum.PartType.Cylinder
+		core.Material = Enum.Material.Neon
+		core.Color = Color3.fromRGB(255, 255, 255)
+		core.Anchored = true
+		core.CanCollide = false
+		core.CanQuery = false
+		core.CastShadow = false
+		core.Transparency = 0
+		core.Size = Vector3.new(dist, 0.65, 0.65)
+		core.CFrame = beamCFrame
+		core.Parent = folder
+
+		local coreTween = TweenService:Create(
+			core,
+			TweenInfo.new(RAILGUN_VFX_DURATION * 0.65, Enum.EasingStyle.Quad, Enum.EasingDirection.Out),
+			{
+				Size = Vector3.new(dist, 0.08, 0.08),
+				Transparency = 1,
+			}
+		)
+		coreTween:Play()
+		coreTween.Completed:Connect(function()
+			if core.Parent then
+				core:Destroy()
+			end
+		end)
+	end
+
+	-- Muzzle flash + PointLight at origin
+	local muzzle = Instance.new("Part")
+	muzzle.Name = "RailgunMuzzleFlash"
+	muzzle.Shape = Enum.PartType.Ball
+	muzzle.Material = Enum.Material.Neon
+	muzzle.Color = Color3.fromRGB(220, 250, 255)
+	muzzle.Anchored = true
+	muzzle.CanCollide = false
+	muzzle.CanQuery = false
+	muzzle.CastShadow = false
+	muzzle.Transparency = 0.05
+	muzzle.Size = Vector3.new(3.2, 3.2, 3.2)
+	muzzle.Position = origin
+	muzzle.Parent = folder
+
+	local muzzleLight = Instance.new("PointLight")
+	muzzleLight.Name = "RailgunMuzzleLight"
+	muzzleLight.Color = beamColor
+	muzzleLight.Brightness = 10
+	muzzleLight.Range = 36
+	muzzleLight.Parent = muzzle
+
+	TweenService:Create(muzzleLight, fadeInfo, {
+		Brightness = 0,
+		Range = 6,
+	}):Play()
+
+	local muzzleTween = TweenService:Create(muzzle, fadeInfo, {
+		Size = Vector3.new(0.4, 0.4, 0.4),
+		Transparency = 1,
+	})
+	muzzleTween:Play()
+	muzzleTween.Completed:Connect(function()
+		if muzzle.Parent then
+			muzzle:Destroy()
+		end
+	end)
+
+	-- Expanding shockwave ring at target
+	local ring = Instance.new("Part")
+	ring.Name = "RailgunImpactRing"
+	ring.Shape = Enum.PartType.Cylinder
+	ring.Material = Enum.Material.Neon
+	ring.Color = beamColor
+	ring.Anchored = true
+	ring.CanCollide = false
+	ring.CanQuery = false
+	ring.CastShadow = false
+	ring.Transparency = 0.1
+	ring.Size = Vector3.new(0.45, 3.0, 3.0)
+	ring.CFrame = CFrame.new(target) * CFrame.Angles(0, 0, math.rad(90))
+	ring.Parent = folder
+
+	local impactLight = Instance.new("PointLight")
+	impactLight.Name = "RailgunImpactLight"
+	impactLight.Color = beamColor
+	impactLight.Brightness = 8
+	impactLight.Range = 30
+	impactLight.Parent = ring
+
+	TweenService:Create(impactLight, fadeInfo, {
+		Brightness = 0,
+		Range = 6,
+	}):Play()
+
+	local ringTween = TweenService:Create(ring, fadeInfo, {
+		Size = Vector3.new(0.2, 24.0, 24.0),
+		Transparency = 1,
+	})
+	ringTween:Play()
+	ringTween.Completed:Connect(function()
+		if ring.Parent then
+			ring:Destroy()
+		end
+	end)
+end
+
 function CombatVfxController.init(): ()
 	if _initialized then
 		return
@@ -332,6 +514,7 @@ function CombatVfxController.init(): ()
 	Remotes.get("BossAttackTelegraph").OnClientEvent:Connect(_handleBossAttackTelegraph)
 	Remotes.get("DamageNumber").OnClientEvent:Connect(_handleDamageNumber)
 	Remotes.get("CutVfx").OnClientEvent:Connect(_handleCutVfx)
+	Remotes.get("RailgunFireVfx").OnClientEvent:Connect(_handleRailgunFireVfx)
 end
 
 return CombatVfxController

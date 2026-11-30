@@ -38,8 +38,22 @@ local RANK_COLORS: { Color3 } = {
 local LeaderboardService = {}
 local _initialized = false
 local _orderedStore: OrderedDataStore? = nil
+local _orderedApiUnavailable = false
 local _folder: Folder? = nil
 local _pedestals: { PedestalSlot } = {}
+
+local function _isApiUnavailableError(err: unknown): boolean
+	local msg = tostring(err)
+	return string.find(msg, "StudioAccessToApisNotAllowed", 1, true) ~= nil
+		or string.find(msg, "403", 1, true) ~= nil
+end
+
+local function _markOrderedApiUnavailable(): ()
+	if not _orderedApiUnavailable then
+		_orderedApiUnavailable = true
+		print("[LeaderboardService] Studio-Fallback aktiv (OrderedDataStore APIs deaktiviert).")
+	end
+end
 
 local function _formatCash(amount: number): string
 	local rounded = math.floor(math.max(0, amount))
@@ -55,6 +69,9 @@ local function _formatCash(amount: number): string
 end
 
 local function _getOrderedStore(): OrderedDataStore?
+	if _orderedApiUnavailable then
+		return nil
+	end
 	if _orderedStore then
 		return _orderedStore
 	end
@@ -64,6 +81,8 @@ local function _getOrderedStore(): OrderedDataStore?
 	if ok and result then
 		_orderedStore = result
 		return result
+	elseif not ok and _isApiUnavailableError(result) then
+		_markOrderedApiUnavailable()
 	end
 	return nil
 end
@@ -211,7 +230,7 @@ local function _attachBillboard(rig: Model, entry: LeaderboardEntry, trimColor: 
 	cashLabel.Size = UDim2.new(1, -12, 0.44, 0)
 	cashLabel.Position = UDim2.new(0, 6, 0.52, 0)
 	cashLabel.BackgroundTransparency = 1
-	cashLabel.Font = Enum.Font.GothamSemibold
+	cashLabel.Font = Enum.Font.GothamMedium
 	cashLabel.TextScaled = true
 	cashLabel.TextColor3 = Color3.fromRGB(120, 245, 155)
 	cashLabel.Text = _formatCash(entry.cash)
@@ -239,14 +258,24 @@ local function _anchorAndPlaceRig(rig: Model, slot: PedestalSlot): ()
 end
 
 local function _pushActivePlayersCash(store: OrderedDataStore): ()
+	if _orderedApiUnavailable then
+		return
+	end
 	for _, player in ipairs(Players:GetPlayers()) do
+		if _orderedApiUnavailable then
+			return
+		end
 		if player.UserId > 0 then
 			local session = PlayerDataService.get(player)
 			if session then
 				local cashInt = math.floor(math.max(0, session.cash))
-				pcall(function()
+				local ok, err = pcall(function()
 					store:SetAsync(tostring(player.UserId), cashInt)
 				end)
+				if not ok and _isApiUnavailableError(err) then
+					_markOrderedApiUnavailable()
+					return
+				end
 			end
 		end
 	end
@@ -282,18 +311,36 @@ local function _getConnectedFallbackTop3(): { LeaderboardEntry }
 end
 
 local function _queryTop3(): { LeaderboardEntry }
+	if _orderedApiUnavailable then
+		return _getConnectedFallbackTop3()
+	end
+
 	local store = _getOrderedStore()
 	if store then
 		_pushActivePlayersCash(store)
+		if _orderedApiUnavailable then
+			return _getConnectedFallbackTop3()
+		end
 
 		local ok, pages = pcall(function()
 			return store:GetSortedAsync(false, 3)
 		end)
-		if ok and pages then
+		if not ok then
+			if _isApiUnavailableError(pages) then
+				_markOrderedApiUnavailable()
+			end
+			return _getConnectedFallbackTop3()
+		end
+
+		if pages then
 			local pageOk, currentPage = pcall(function()
 				return pages:GetCurrentPage()
 			end)
-			if pageOk and typeof(currentPage) == "table" and #currentPage > 0 then
+			if not pageOk then
+				if _isApiUnavailableError(currentPage) then
+					_markOrderedApiUnavailable()
+				end
+			elseif typeof(currentPage) == "table" and #currentPage > 0 then
 				local entries: { LeaderboardEntry } = {}
 				for index, row in ipairs(currentPage) do
 					if index > 3 then
