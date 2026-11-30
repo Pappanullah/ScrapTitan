@@ -496,6 +496,22 @@ local function _hideDefaultBaseplate(): ()
 			end
 		end
 	end
+
+	-- Standard-SpawnLocation aus dem Titan-Zentrum (0, 0.5, 0) auf den sicheren Rim verlegen
+	local defaultSpawn = Workspace:FindFirstChild("SpawnLocation")
+	if defaultSpawn and defaultSpawn:IsA("SpawnLocation") then
+		local safeRimPos = Vector3.new(0, TitanConfig.DOCK_HEIGHT + 0.6, TitanConfig.PIT_RADIUS + 8)
+		defaultSpawn.CFrame = CFrame.lookAt(safeRimPos, Vector3.new(0, TitanConfig.DOCK_HEIGHT + 0.6, 0))
+		defaultSpawn.Anchored = true
+		defaultSpawn.CanCollide = false
+		defaultSpawn.Transparency = 1
+		defaultSpawn.Duration = 0
+		for _, child in ipairs(defaultSpawn:GetChildren()) do
+			if child:IsA("Decal") or child:IsA("Texture") then
+				child.Transparency = 1
+			end
+		end
+	end
 end
 
 local function _buildSmoothTerrainCanyon(): ()
@@ -584,6 +600,107 @@ local function _buildSmoothTerrainCanyon(): ()
 
 	-- Sauberer Nord-Korridor (X in [-36, 36], Z < -140) für Black Market Hub & Zufahrtsbrücke
 	terrain:FillBlock(CFrame.new(0, 42, -196), Vector3.new(74, 76, 112), Enum.Material.Air)
+end
+
+local function _buildPitFloodlightTowers(arena: Folder): ()
+	local rimRadius = 104.5
+	local headRadius = 88
+	local headY = 34
+	local rimY = TitanConfig.DOCK_HEIGHT
+
+	for i = 1, 4 do
+		local ang = ((i - 1) / 4) * math.pi * 2 + math.pi * 0.15
+		local dir = Vector3.new(math.cos(ang), 0, math.sin(ang))
+
+		local tower = Instance.new("Model")
+		tower.Name = "PitFloodlightTower_" .. tostring(i)
+		tower.Parent = arena
+
+		local mastBasePos = dir * rimRadius + Vector3.new(0, rimY, 0)
+		local mastTopPos = dir * rimRadius + Vector3.new(0, headY + 1.5, 0)
+		local headPos = dir * headRadius + Vector3.new(0, headY, 0)
+		local mastCF = CFrame.lookAt(mastBasePos, Vector3.new(0, rimY, 0))
+		local headCF = CFrame.lookAt(headPos, TitanConfig.PIT_CENTER)
+
+		-- Stabiler Sockel am inneren Rim
+		_makePart({
+			name = "TowerBase",
+			size = Vector3.new(5.4, 1.4, 5.4),
+			cf = mastCF * CFrame.new(0, 0.7, 0),
+			color = Color3.fromRGB(212, 155, 75),
+			material = Enum.Material.DiamondPlate,
+			parent = tower,
+		})
+
+		-- Vertikaler Stahlmast auf dem Rim
+		local mastHeight = (headY + 2) - rimY
+		_makePart({
+			name = "TowerMast",
+			size = Vector3.new(3, mastHeight, 3),
+			cf = mastCF * CFrame.new(0, mastHeight * 0.5, 0),
+			color = Color3.fromRGB(54, 60, 70),
+			material = Enum.Material.Metal,
+			parent = tower,
+		})
+
+		-- Ausleger-Arm zum Lampenkopf (R = 88, Y = 34)
+		local boomVec = headPos - mastTopPos
+		_makePart({
+			name = "CantileverBoom",
+			size = Vector3.new(1.8, 1.8, boomVec.Magnitude + 1),
+			cf = CFrame.lookAt(mastTopPos:Lerp(headPos, 0.5), headPos),
+			color = Color3.fromRGB(68, 74, 84),
+			material = Enum.Material.Metal,
+			parent = tower,
+		})
+
+		-- Diagonale Stahl-Stützstrebe
+		local strutStart = dir * rimRadius + Vector3.new(0, rimY + 7.5, 0)
+		local strutEnd = dir * (headRadius + 3) + Vector3.new(0, headY - 0.5, 0)
+		local strutVec = strutEnd - strutStart
+		_makePart({
+			name = "SupportStrut",
+			size = Vector3.new(1.1, 1.1, strutVec.Magnitude),
+			cf = CFrame.lookAt(strutStart:Lerp(strutEnd, 0.5), strutEnd),
+			color = Color3.fromRGB(212, 155, 75),
+			material = Enum.Material.Metal,
+			parent = tower,
+		})
+
+		-- Scheinwerfer-Gehäuse hinter der Linse (kein Self-Shadowing)
+		_makePart({
+			name = "LampHousing",
+			size = Vector3.new(7.4, 3.2, 2.2),
+			cf = headCF * CFrame.new(0, 0, 1.4),
+			color = Color3.fromRGB(44, 50, 58),
+			material = Enum.Material.Metal,
+			parent = tower,
+			canCollide = false,
+		})
+
+		-- Subtil leuchtender Lampenkopf auf R = 88, Y = 34 Richtung PIT_CENTER
+		local lampHead = _makePart({
+			name = "LampHead",
+			size = Vector3.new(6.4, 2.2, 0.5),
+			cf = headCF,
+			color = Color3.fromRGB(255, 242, 215),
+			material = Enum.Material.Neon,
+			parent = tower,
+			canCollide = false,
+			transparency = 0.15,
+		})
+		lampHead.CanQuery = false
+
+		local spotLight = Instance.new("SpotLight")
+		spotLight.Name = "PitFloodSpotLight"
+		spotLight.Face = Enum.NormalId.Front
+		spotLight.Color = Color3.fromRGB(255, 240, 214)
+		spotLight.Range = 60
+		spotLight.Brightness = 3.2
+		spotLight.Angle = 75
+		spotLight.Shadows = true
+		spotLight.Parent = lampHead
+	end
 end
 
 local function _buildWorld(): ()
@@ -700,6 +817,9 @@ local function _buildWorld(): ()
 
 		_buildZipline(arena, ang + math.pi * 0.25, i)
 	end
+
+	-- 4 erhöhte Pit-Flutlichtmasten am inneren Rim (R = 88, Y = 34, gerichtet auf PIT_CENTER)
+	_buildPitFloodlightTowers(arena)
 
 	-- 12 Verbindungsbrücken zwischen den Docks auf Y=18
 	for i = 1, TitanConfig.DOCK_COUNT do

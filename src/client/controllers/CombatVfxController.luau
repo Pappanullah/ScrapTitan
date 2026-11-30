@@ -21,6 +21,9 @@ local SHARD_LIFETIME = 1.1
 local SHARDS_PER_DETACH = 5
 local DAMAGE_NUMBER_DURATION = 0.75
 local RAILGUN_VFX_DURATION = 0.55
+local IMPACT_RING_DURATION = 0.22
+local DEFAULT_FOV = 70
+local IMPACT_PULSE_FOV = 73.5
 
 local _localPlayer = Players.LocalPlayer
 local _rng = Random.new()
@@ -29,6 +32,8 @@ local _activeDebrisCount = 0
 local _vfxFolder: Folder? = nil
 local _audioEngineResolved = false
 local _audioEngine: AudioEngineLike? = nil
+local _fovPulseToken = 0
+local _activeFovTween: Tween? = nil
 
 local function _getAudioEngine(): AudioEngineLike?
 	if _audioEngineResolved then
@@ -187,7 +192,105 @@ local function _handleBossAttackTelegraph(payload: Remotes.BossAttackTelegraphPa
 	end
 end
 
+local function _triggerImpactJuiceKick(payload: Remotes.DamageNumberPayload): ()
+	-- Subtle FOV pulse (70 -> 73.5 -> 70), respecting DisableCameraShake
+	if _localPlayer:GetAttribute("DisableCameraShake") ~= true then
+		local camera = Workspace.CurrentCamera
+		if camera then
+			_fovPulseToken += 1
+			local token = _fovPulseToken
+
+			if _activeFovTween then
+				_activeFovTween:Cancel()
+				_activeFovTween = nil
+			end
+
+			local pulseIn = TweenService:Create(
+				camera,
+				TweenInfo.new(0.06, Enum.EasingStyle.Quad, Enum.EasingDirection.Out),
+				{ FieldOfView = IMPACT_PULSE_FOV }
+			)
+			_activeFovTween = pulseIn
+			pulseIn:Play()
+
+			task.delay(0.07, function()
+				if token ~= _fovPulseToken then
+					return
+				end
+				local currentCam = Workspace.CurrentCamera
+				if not currentCam then
+					return
+				end
+				if _activeFovTween then
+					_activeFovTween:Cancel()
+					_activeFovTween = nil
+				end
+				local pulseOut = TweenService:Create(
+					currentCam,
+					TweenInfo.new(0.15, Enum.EasingStyle.Sine, Enum.EasingDirection.Out),
+					{ FieldOfView = DEFAULT_FOV }
+				)
+				_activeFovTween = pulseOut
+				pulseOut:Play()
+			end)
+		end
+	end
+
+	-- Tiny expanding glowing neon impact ring at payload.position (0.22s tween)
+	local folder = _ensureVfxFolder()
+	local ringColor = if payload.isCrit
+		then Color3.fromRGB(255, 215, 70)
+		else Color3.fromRGB(80, 245, 255)
+
+	local ring = Instance.new("Part")
+	ring.Name = "ImpactJuiceRing"
+	ring.Shape = Enum.PartType.Cylinder
+	ring.Material = Enum.Material.Neon
+	ring.Color = ringColor
+	ring.Anchored = true
+	ring.CanCollide = false
+	ring.CanQuery = false
+	ring.CastShadow = false
+	ring.Transparency = 0.08
+	ring.Size = Vector3.new(0.16, 1.2, 1.2)
+	ring.CFrame = CFrame.new(payload.position)
+		* CFrame.Angles(
+			_rng:NextNumber(-0.35, 0.35),
+			_rng:NextNumber(0, math.pi * 2),
+			math.rad(90)
+		)
+	ring.Parent = folder
+
+	local ringLight = Instance.new("PointLight")
+	ringLight.Name = "ImpactJuiceLight"
+	ringLight.Color = ringColor
+	ringLight.Brightness = 4
+	ringLight.Range = 10
+	ringLight.Parent = ring
+
+	local ringInfo = TweenInfo.new(IMPACT_RING_DURATION, Enum.EasingStyle.Quad, Enum.EasingDirection.Out)
+	TweenService:Create(ringLight, ringInfo, {
+		Brightness = 0,
+		Range = 2,
+	}):Play()
+
+	local ringTween = TweenService:Create(ring, ringInfo, {
+		Size = Vector3.new(0.08, 6.2, 6.2),
+		Transparency = 1,
+	})
+	ringTween:Play()
+	ringTween.Completed:Connect(function()
+		if ring.Parent then
+			ring:Destroy()
+		end
+	end)
+end
+
 local function _handleDamageNumber(payload: Remotes.DamageNumberPayload): ()
+	if payload.isCrit or payload.isOverdrive then
+		_triggerImpactJuiceKick(payload)
+	end
+
 	if _localPlayer:GetAttribute("HideDamageNumbers") == true then
 		return
 	end

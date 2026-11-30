@@ -17,7 +17,7 @@ local FADE_DURATION_SEC = 0.35
 function ActionFeedHud.init(parent: Instance): ()
 	local feedFrame = Instance.new("Frame")
 	feedFrame.Name = "ActionFeedFrame"
-	feedFrame.Position = UDim2.new(1, -264, 0, 120)
+	feedFrame.Position = UDim2.new(1, -264, 0, 76)
 	feedFrame.Size = UDim2.fromOffset(250, 140)
 	feedFrame.BackgroundTransparency = 1
 	feedFrame.ClipsDescendants = false

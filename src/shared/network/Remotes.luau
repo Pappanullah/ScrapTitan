@@ -114,6 +114,20 @@ export type RailgunFirePayload = {
 	shooterName: string,
 }
 
+export type CoopSynergyPayload = {
+	active: boolean,
+	playerCount: number,
+	multiplier: number,
+	members: { Player },
+}
+
+export type BossIntroPayload = {
+	titanName: string,
+	rarityLabel: string,
+	accentColor: Color3,
+	position: Vector3,
+}
+
 export type TitanStatePayload = {
 	active: boolean,
 	classId: string,
@@ -299,6 +313,8 @@ local REMOTE_NAMES: { string } = {
 	"EquipTitle",
 	"BuyOrEquipDockSkin",
 	"RailgunFireVfx",
+	"CoopSynergyState",
+	"BossIntroEvent",
 }
 
 local Remotes = {}

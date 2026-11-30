@@ -10,6 +10,9 @@ AssetRegistry.NAMES = table.freeze({
 	TitanHead_MK2_Engel = "TitanHead_MK2_Engel",
 	TitanHead_MK3_Abyssal = "TitanHead_MK3_Abyssal",
 	TitanHeadChest = "TitanHeadChest",
+	TitanTorsoArmor = "TitanTorsoArmor",
+	TitanLegArmor = "TitanLegArmor",
+	TitanShoulderCannon = "TitanShoulderCannon",
 	CoreStandard = "CoreStandard",
 	CoreAbyssal = "CoreAbyssal",
 

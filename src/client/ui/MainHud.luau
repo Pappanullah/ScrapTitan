@@ -3,6 +3,7 @@
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
+local StarterGui = game:GetService("StarterGui")
 local TweenService = game:GetService("TweenService")
 local Workspace = game:GetService("Workspace")
 
@@ -36,6 +37,8 @@ function MainHud.init(
 	onBoostPressed: () -> (),
 	onGadgetPressed: (GadgetConfig.GadgetId) -> ()
 ): ()
+	pcall(StarterGui.SetCoreGuiEnabled, StarterGui, Enum.CoreGuiType.PlayerList, false)
+
 	local playerGui = _localPlayer:WaitForChild("PlayerGui")
 	local existing = playerGui:FindFirstChild("ScrapTitanMainHud")
 	if existing then
@@ -76,7 +79,22 @@ function MainHud.init(
 	ActionFeedHud.init(screenGui)
 	MinimapHud.init(screenGui)
 	ComboBannerHud.init(screenGui)
-	local _dailyAutoOpened = false
+	local _dailyAutoScheduled = false
+	local _latestDailyCanClaim = false
+	local _latestOnboardingStep = 0
+
+	local function _isAnyModalOpen(): boolean
+		return shop.shell.isVisible()
+			or crate.shell.isVisible()
+			or indexModal.shell.isVisible()
+			or questsModal.shell.isVisible()
+			or tradeModal.shell.isVisible()
+			or skillTreeModal.isVisible()
+			or dailyModal.shell.isVisible()
+			or settingsModal.shell.isVisible()
+			or seasonPassModal.shell.isVisible()
+			or customModal.shell.isVisible()
+	end
 
 	local function _openExclusive(target: string): ()
 		shop.shell.setVisible(false)
@@ -342,6 +360,8 @@ function MainHud.init(
 	local questNotifDot: Frame? = nil
 	local spNotifDot: Frame? = nil
 	local dailyNotifDot: Frame? = nil
+	local dailyDotScale: UIScale? = nil
+	local dailyDotPulseTween: Tween? = nil
 	local passNotifDot: Frame? = nil
 	local railItems = {
 		{ id = "Shop", label = "SHOP", color = UiTheme.COLORS.OCHRE },
@@ -388,11 +408,21 @@ function MainHud.init(
 		elseif r.id == "Daily" then
 			local dot = Instance.new("Frame")
 			dot.Size = UDim2.fromOffset(10, 10)
-			dot.Position = UDim2.new(1, -14, 0, 4)
-			dot.BackgroundColor3 = UiTheme.COLORS.GREEN
+			dot.AnchorPoint = Vector2.new(0.5, 0.5)
+			dot.Position = UDim2.new(1, -9, 0, 9)
+			dot.BackgroundColor3 = Color3.fromRGB(115, 255, 165)
 			dot.Visible = false
 			dot.Parent = btn
 			Instance.new("UICorner", dot).CornerRadius = UDim.new(1, 0)
+			local dotStroke = Instance.new("UIStroke")
+			dotStroke.Color = Color3.fromRGB(220, 255, 230)
+			dotStroke.Thickness = 1.5
+			dotStroke.Transparency = 0.1
+			dotStroke.Parent = dot
+			local dotScale = Instance.new("UIScale")
+			dotScale.Scale = 1
+			dotScale.Parent = dot
+			dailyDotScale = dotScale
 			dailyNotifDot = dot
 		elseif r.id == "Pass" then
 			local dot = Instance.new("Frame")
@@ -406,15 +436,15 @@ function MainHud.init(
 		end
 	end
 
-	-- 4. Top Right: Style-Button + Settings-Button + Live Dock-Kompass (unterhalb Topbar)
+	-- 4. Top Right: Style-Button + Settings-Button + Live Dock-Kompass (PlayerList deaktiviert)
 	local styleBtn = Instance.new("TextButton")
 	styleBtn.Size = UDim2.fromOffset(60, 44)
-	styleBtn.Position = UDim2.new(1, -304, 0, 56)
+	styleBtn.Position = UDim2.new(1, -304, 0, 12)
 	styleBtn.BackgroundColor3 = UiTheme.COLORS.BG_DARK
 	styleBtn.BackgroundTransparency = 0.15
 	styleBtn.Text = "STYLE"
 	styleBtn.TextSize = 13
-	styleBtn.TextColor3 = UiTheme.COLORS.PURPLE
+	styleBtn.TextColor3 = Color3.fromRGB(220, 145, 255)
 	styleBtn.Font = Enum.Font.GothamBlack
 	styleBtn.Parent = screenGui
 	UiTheme.stylePanel(styleBtn, UiTheme.COLORS.PURPLE, 10)
@@ -425,7 +455,7 @@ function MainHud.init(
 
 	local settingsBtn = Instance.new("TextButton")
 	settingsBtn.Size = UDim2.fromOffset(44, 44)
-	settingsBtn.Position = UDim2.new(1, -236, 0, 56)
+	settingsBtn.Position = UDim2.new(1, -236, 0, 12)
 	settingsBtn.BackgroundColor3 = UiTheme.COLORS.BG_DARK
 	settingsBtn.BackgroundTransparency = 0.15
 	settingsBtn.Text = "⚙"
@@ -441,7 +471,7 @@ function MainHud.init(
 
 	local compassFrame = Instance.new("Frame")
 	compassFrame.Size = UDim2.fromOffset(170, 56)
-	compassFrame.Position = UDim2.new(1, -184, 0, 56)
+	compassFrame.Position = UDim2.new(1, -184, 0, 12)
 	compassFrame.BackgroundColor3 = UiTheme.COLORS.BG_DARK
 	compassFrame.BackgroundTransparency = 0.15
 	compassFrame.Parent = screenGui
@@ -520,7 +550,7 @@ function MainHud.init(
 	-- 5. Bottom Center: 5-Slot Gadget Hotbar
 	local hotbarFrame = Instance.new("Frame")
 	hotbarFrame.Size = UDim2.fromOffset(420, 52)
-	hotbarFrame.Position = UDim2.new(0.5, -210, 1, -66)
+	hotbarFrame.Position = UDim2.new(0.5, -210, 1, -92)
 	hotbarFrame.BackgroundColor3 = UiTheme.COLORS.BG_DARK
 	hotbarFrame.BackgroundTransparency = 0.15
 	hotbarFrame.Parent = screenGui
@@ -709,10 +739,42 @@ function MainHud.init(
 	UiTheme.addButtonJuice(boostBtn)
 	boostBtn.Activated:Connect(onBoostPressed)
 
-	-- 7. Toast-Leiste
+	-- 7. Live Co-op Synergy Pill + Toast-Leiste
+	local coopSynergyPill = Instance.new("TextLabel")
+	coopSynergyPill.Name = "CoopSynergyPill"
+	coopSynergyPill.Size = UDim2.fromOffset(420, 26)
+	coopSynergyPill.Position = UDim2.new(0.5, -210, 1, -134)
+	coopSynergyPill.BackgroundColor3 = Color3.fromRGB(12, 34, 24)
+	coopSynergyPill.BackgroundTransparency = 0.12
+	coopSynergyPill.Text = ""
+	coopSynergyPill.TextColor3 = Color3.fromRGB(130, 255, 175)
+	coopSynergyPill.TextScaled = true
+	coopSynergyPill.Font = Enum.Font.GothamBold
+	coopSynergyPill.ZIndex = 13
+	coopSynergyPill.Visible = false
+	coopSynergyPill.Parent = screenGui
+	UiTheme.stylePanel(coopSynergyPill, UiTheme.COLORS.GREEN, 8)
+
+	local coopPadding = Instance.new("UIPadding")
+	coopPadding.PaddingLeft = UDim.new(0, 10)
+	coopPadding.PaddingRight = UDim.new(0, 10)
+	coopPadding.Parent = coopSynergyPill
+
+	local coopSizeConstraint = Instance.new("UITextSizeConstraint")
+	coopSizeConstraint.MaxTextSize = 13
+	coopSizeConstraint.MinTextSize = 9
+	coopSizeConstraint.Parent = coopSynergyPill
+
+	local coopStroke = coopSynergyPill:FindFirstChildOfClass("UIStroke")
+	if coopStroke then
+		coopStroke.Color = Color3.fromRGB(70, 255, 145)
+		coopStroke.Thickness = 2
+		coopStroke.Transparency = 0.05
+	end
+
 	local toastLbl = Instance.new("TextLabel")
 	toastLbl.Size = UDim2.fromOffset(460, 34)
-	toastLbl.Position = UDim2.new(0.5, -230, 1, -112)
+	toastLbl.Position = UDim2.new(0.5, -230, 1, -134)
 	toastLbl.BackgroundColor3 = UiTheme.COLORS.BG_DARK
 	toastLbl.BackgroundTransparency = 0.15
 	toastLbl.Text = ""
@@ -722,6 +784,38 @@ function MainHud.init(
 	toastLbl.Visible = false
 	toastLbl.Parent = screenGui
 	UiTheme.stylePanel(toastLbl, nil, 8)
+
+	local coopPulseTween: Tween? = nil
+	Remotes.get("CoopSynergyState").OnClientEvent:Connect(function(payload: Remotes.CoopSynergyPayload)
+		local isActive = type(payload) == "table" and payload.active == true
+		if isActive then
+			local playerCount = payload.playerCount or 2
+			local mult = payload.multiplier or 1.0
+			coopSynergyPill.Text = string.format(
+				"⚡ KOOP-SYNERGIE (%d SPIELER) — %.1f× SCHNITT & +LUCK!",
+				playerCount,
+				mult
+			)
+			coopSynergyPill.Visible = true
+			if not coopPulseTween and coopStroke then
+				coopStroke.Transparency = 0.05
+				local tw = TweenService:Create(
+					coopStroke,
+					TweenInfo.new(0.85, Enum.EasingStyle.Sine, Enum.EasingDirection.InOut, -1, true),
+					{ Transparency = 0.4 }
+				)
+				coopPulseTween = tw
+				tw:Play()
+			end
+		else
+			coopSynergyPill.Visible = false
+			if coopPulseTween then
+				coopPulseTween:Cancel()
+				coopPulseTween = nil
+			end
+		end
+		toastLbl.Position = UDim2.new(0.5, -230, 1, if isActive then -172 else -134)
+	end)
 
 	local toastToken = 0
 	Remotes.get("Toast").OnClientEvent:Connect(function(payload: Remotes.ToastPayload)
@@ -821,7 +915,26 @@ function MainHud.init(
 			spNotifDot.Visible = (payload.skillPoints or 0) > 0
 		end
 		if dailyNotifDot then
-			dailyNotifDot.Visible = payload.dailyCanClaim == true
+			local canClaim = payload.dailyCanClaim == true
+			dailyNotifDot.Visible = canClaim
+			if canClaim then
+				if not dailyDotPulseTween and dailyDotScale then
+					dailyDotScale.Scale = 1
+					local tw = TweenService:Create(
+						dailyDotScale,
+						TweenInfo.new(0.55, Enum.EasingStyle.Sine, Enum.EasingDirection.InOut, -1, true),
+						{ Scale = 1.45 }
+					)
+					dailyDotPulseTween = tw
+					tw:Play()
+				end
+			elseif dailyDotPulseTween then
+				dailyDotPulseTween:Cancel()
+				dailyDotPulseTween = nil
+				if dailyDotScale then
+					dailyDotScale.Scale = 1
+				end
+			end
 		end
 		if passNotifDot then
 			local hasPassClaim = false
@@ -850,9 +963,16 @@ function MainHud.init(
 		seasonPassModal.updateState(payload)
 		customModal.updateState(payload)
 
-		if payload.dailyCanClaim == true and not _dailyAutoOpened then
-			_dailyAutoOpened = true
-			_openExclusive("Daily")
+		_latestDailyCanClaim = payload.dailyCanClaim == true
+		_latestOnboardingStep = payload.onboardingStep or 0
+
+		if _latestDailyCanClaim and _latestOnboardingStep >= 4 and not _dailyAutoScheduled then
+			_dailyAutoScheduled = true
+			task.delay(4.5, function()
+				if _latestDailyCanClaim and _latestOnboardingStep >= 4 and not _isAnyModalOpen() then
+					_openExclusive("Daily")
+				end
+			end)
 		end
 	end)
 

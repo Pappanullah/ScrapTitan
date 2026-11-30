@@ -35,6 +35,7 @@ export type PlayerSession = {
 
 local PlayerDataService = {}
 local _sessions: { [Player]: PlayerSession } = {}
+local _loadingSessions: { [Player]: boolean } = {}
 local _getServerEventUntil: (() -> number)? = nil
 
 function PlayerDataService.setServerEventProvider(fn: () -> number): ()
@@ -78,29 +79,42 @@ end
 
 function PlayerDataService.init(): ()
 	Players.PlayerAdded:Connect(function(player: Player)
-		if not _sessions[player] then
-			_sessions[player] = _hydrateSession(player)
-		end
+		PlayerDataService.ensureSession(player)
 	end)
 
 	for _, player in ipairs(Players:GetPlayers()) do
-		if not _sessions[player] then
-			_sessions[player] = _hydrateSession(player)
-		end
+		task.spawn(function()
+			PlayerDataService.ensureSession(player)
+		end)
 	end
 
 	Players.PlayerRemoving:Connect(function(player: Player)
 		_sessions[player] = nil
+		_loadingSessions[player] = nil
 	end)
 end
 
 function PlayerDataService.ensureSession(player: Player): PlayerSession
-	local session = _sessions[player]
-	if not session then
-		session = _hydrateSession(player)
+	local existing = _sessions[player]
+	if existing then
+		return existing
+	end
+	if _loadingSessions[player] then
+		while _loadingSessions[player] and player.Parent ~= nil do
+			task.wait(0.05)
+		end
+		local loaded = _sessions[player]
+		if loaded then
+			return loaded
+		end
+	end
+	_loadingSessions[player] = true
+	local session = _hydrateSession(player)
+	if not _sessions[player] then
 		_sessions[player] = session
 	end
-	return session
+	_loadingSessions[player] = nil
+	return _sessions[player] or session
 end
 
 function PlayerDataService.get(player: Player): PlayerSession?
@@ -397,10 +411,7 @@ function PlayerDataService.sync(player: Player): ()
 		return
 	end
 
-	local upgradesPayload: { [string]: number } = {}
-	for key, val in pairs(session.upgrades) do
-		upgradesPayload[key] = val
-	end
+	local upgradesPayload = table.clone(session.upgrades) :: { [string]: number }
 
 	local now = os.clock()
 	local eventUntil = if _getServerEventUntil then _getServerEventUntil() else 0

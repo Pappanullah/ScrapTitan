@@ -10,6 +10,7 @@ local Upgrades = require(Shared:WaitForChild("config"):WaitForChild("Upgrades"))
 local Remotes = require(Shared:WaitForChild("network"):WaitForChild("Remotes"))
 
 local AnalyticsService = require(script.Parent:WaitForChild("AnalyticsService"))
+local CoopExtractionService = require(script.Parent:WaitForChild("CoopExtractionService"))
 local CrawlerAiService = require(script.Parent:WaitForChild("CrawlerAiService"))
 local CrewService = require(script.Parent:WaitForChild("CrewService"))
 local PlayerDataService = require(script.Parent:WaitForChild("PlayerDataService"))
@@ -68,6 +69,7 @@ function SalvageService.init(): ()
 		local damage = Upgrades.getValue("CutterPower", cutterLevel)
 			* WorldEventService.getActiveCutDamageMultiplier()
 			* CrewService.getCoopCutMultiplier(player)
+			* CoopExtractionService.getSynergyMultiplier(player)
 			* (1 + PlayerDataService.getRelicBonus(player, "cutDamageMult"))
 		if PlayerDataService.hasSkill(player, "Scav_CutSpeed") then
 			damage *= 1.15

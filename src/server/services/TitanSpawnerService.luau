@@ -14,6 +14,7 @@ local Remotes = require(Shared:WaitForChild("network"):WaitForChild("Remotes"))
 
 local PlayerDataService = require(script.Parent:WaitForChild("PlayerDataService"))
 local CarryService = require(script.Parent:WaitForChild("CarryService"))
+local CoopExtractionService = require(script.Parent:WaitForChild("CoopExtractionService"))
 local CoreAlarmService = require(script.Parent:WaitForChild("CoreAlarmService"))
 local WorldBuilderService = require(script.Parent:WaitForChild("WorldBuilderService"))
 
@@ -276,6 +277,7 @@ local function _getPlayerLuck(player: Player): number
 	if PlayerDataService.hasSkill(player, "Scav_MutationLuck") then
 		luck += 0.25
 	end
+	luck += CoopExtractionService.getSynergyLuckBonus(player)
 	return luck
 end
 
@@ -340,8 +342,14 @@ function TitanSpawnerService.spawnTitan(forcedClassId: TitanConfig.TitanClassId?
 		end
 		if spec.name == "BackSpine" then
 			backSpinePart = framePart
-		end
-		if spec.name == "Head" then
+			if AssetRegistry.cloneVisual(AssetRegistry.NAMES.TitanTorsoArmor, framePart.CFrame, model, { anchored = true, canCollide = false }) then
+				framePart.Transparency = 1
+			end
+		elseif spec.name == "LeftLegCore" or spec.name == "RightLegCore" then
+			if AssetRegistry.cloneVisual(AssetRegistry.NAMES.TitanLegArmor, framePart.CFrame, model, { anchored = true, canCollide = false }) then
+				framePart.Transparency = 1
+			end
+		elseif spec.name == "Head" then
 			local headAsset = if classDef.id == "MK1_RostKrake"
 				then AssetRegistry.NAMES.TitanHead_MK1_Krake
 				elseif classDef.id == "MK2_UhrwerkEngel" then AssetRegistry.NAMES.TitanHead_MK2_Engel
@@ -537,6 +545,19 @@ function TitanSpawnerService.spawnTitan(forcedClassId: TitanConfig.TitanClassId?
 		part:SetAttribute("Weight", cfg.weight)
 		part.Parent = model
 
+		if cfg.id == "ShoulderPod_L" or cfg.id == "ShoulderPod_R" then
+			local cannonVis = AssetRegistry.cloneVisual(
+				AssetRegistry.NAMES.TitanShoulderCannon,
+				part.CFrame,
+				part,
+				{ anchored = true, canCollide = false }
+			)
+			if cannonVis then
+				cannonVis.Name = "BreakGroupVisual"
+				part.Transparency = 1
+			end
+		end
+
 		_partUIs[part] = _attachPartGui(part, cfg.name, cfg.maxHp, cfg.maxHp)
 	end
 
@@ -609,6 +630,15 @@ function TitanSpawnerService.spawnTitan(forcedClassId: TitanConfig.TitanClassId?
 				rarityLabel = classDef.rarityLabel,
 				accentColor = classDef.accentColor,
 			})
+			if classDef.id == "MK2_UhrwerkEngel" or classDef.id == "MK3_AbyssalColossus" then
+				local introPayload: Remotes.BossIntroPayload = {
+					titanName = classDef.displayName,
+					rarityLabel = classDef.rarityLabel,
+					accentColor = classDef.accentColor,
+					position = origin,
+				}
+				Remotes.get("BossIntroEvent"):FireAllClients(introPayload)
+			end
 			if classDef.instantHorrorAlarm then
 				CoreAlarmService.startAlarm(classDef.anomalySpeed)
 			end
@@ -675,6 +705,11 @@ function TitanSpawnerService.damagePart(player: Player, part: BasePart, damage: 
 			local critFx = part:FindFirstChild("CritWeakpointFX")
 			if critFx then
 				critFx:Destroy()
+			end
+			local bgVis = part:FindFirstChild("BreakGroupVisual")
+			if bgVis then
+				bgVis:Destroy()
+				part.Transparency = 0
 			end
 			_partUIs[part] = nil
 			_detachedCount += 1

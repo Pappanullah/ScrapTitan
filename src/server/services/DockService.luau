@@ -2,7 +2,6 @@
 
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
-local Workspace = game:GetService("Workspace")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local AssetRegistry = require(Shared:WaitForChild("config"):WaitForChild("AssetRegistry"))
@@ -45,6 +44,7 @@ local DockService = {}
 local _docks: { DockSlot } = {}
 local _sellDebounce: { [Player]: number } = {}
 local _toggleShieldLimiter = RateLimiter.new(4, 2)
+local _updateDockShieldVisual: (dock: DockSlot) -> ()
 
 local function _createBillboard(parent: Instance, text: string, size: UDim2, offset: Vector3, textColor: Color3): TextLabel
 	local bb = Instance.new("BillboardGui")
@@ -627,7 +627,7 @@ local function _buildArena(): ()
 	end
 end
 
-local function _updateDockShieldVisual(dock: DockSlot): ()
+_updateDockShieldVisual = function(dock: DockSlot): ()
 	local owner = dock.owner
 	if not owner then
 		dock.shieldBarrier.Transparency = 1
@@ -753,8 +753,8 @@ local function _assignDock(player: Player): ()
 end
 
 local function _teleportToDock(player: Player, character: Model): ()
-	local session = PlayerDataService.get(player)
-	if not session or session.dockIndex <= 0 then
+	local session = PlayerDataService.ensureSession(player)
+	if session.dockIndex <= 0 then
 		return
 	end
 	local dock = _docks[session.dockIndex]
@@ -765,7 +765,7 @@ local function _teleportToDock(player: Player, character: Model): ()
 	task.defer(function()
 		local hrp = character:WaitForChild("HumanoidRootPart", 5)
 		if hrp and hrp:IsA("BasePart") then
-			hrp.CFrame = dock.spawnPad.CFrame * CFrame.new(0, 3.5, 0)
+			character:PivotTo(dock.spawnPad.CFrame * CFrame.new(0, 3.5, 0))
 		end
 	end)
 end
