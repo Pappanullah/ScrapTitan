@@ -46,26 +46,40 @@ local _sellDebounce: { [Player]: number } = {}
 local _toggleShieldLimiter = RateLimiter.new(4, 2)
 local _updateDockShieldVisual: (dock: DockSlot) -> ()
 
-local function _createBillboard(parent: Instance, text: string, size: UDim2, offset: Vector3, textColor: Color3): TextLabel
+local function _createBillboard(
+	parent: Instance,
+	text: string,
+	size: UDim2,
+	offset: Vector3,
+	textColor: Color3,
+	maxDistance: number?
+): TextLabel
 	local bb = Instance.new("BillboardGui")
 	bb.Size = size
 	bb.StudsOffset = offset
 	bb.AlwaysOnTop = false
-	bb.MaxDistance = 42
+	bb.MaxDistance = maxDistance or 42
 	bb.Parent = parent
 
 	local label = Instance.new("TextLabel")
 	label.Size = UDim2.fromScale(1, 1)
-	label.BackgroundColor3 = Color3.fromRGB(20, 22, 26)
-	label.BackgroundTransparency = 0.25
+	label.BackgroundColor3 = Color3.fromRGB(16, 20, 26)
+	label.BackgroundTransparency = 0.2
 	label.Text = text
 	label.TextColor3 = textColor
 	label.TextScaled = true
 	label.Font = Enum.Font.GothamBold
 	label.Parent = bb
 
+	local pad = Instance.new("UIPadding")
+	pad.PaddingLeft = UDim.new(0, 5)
+	pad.PaddingRight = UDim.new(0, 5)
+	pad.PaddingTop = UDim.new(0, 2)
+	pad.PaddingBottom = UDim.new(0, 2)
+	pad.Parent = label
+
 	local corner = Instance.new("UICorner")
-	corner.CornerRadius = UDim.new(0, 6)
+	corner.CornerRadius = UDim.new(0, 8)
 	corner.Parent = label
 
 	return label
@@ -106,12 +120,12 @@ local function _refreshSocketVisual(dock: DockSlot, socketIndex: number, player:
 
 		socket.prompt.ActionText = "Kern aufnehmen"
 		socket.prompt.ObjectText = string.format("%s (+$%d/s)", coreItem.name, coreItem.passiveCashPerSec)
-		socket.label.Text = string.format("SOCKEL %d\n+$%d/s", socketIndex, coreItem.passiveCashPerSec)
+		socket.label.Text = string.format("S%d · +$%d/s", socketIndex, coreItem.passiveCashPerSec)
 		socket.label.TextColor3 = Color3.fromRGB(80, 255, 255)
 	else
 		socket.prompt.ActionText = "Kern platzieren"
 		socket.prompt.ObjectText = string.format("Sockel %d (Leer)", socketIndex)
-		socket.label.Text = string.format("SOCKEL %d\n[LEER]", socketIndex)
+		socket.label.Text = string.format("S%d · LEER", socketIndex)
 		socket.label.TextColor3 = Color3.fromRGB(190, 210, 220)
 	end
 end
@@ -484,6 +498,7 @@ local function _buildArena(): ()
 
 		local boardGui = Instance.new("SurfaceGui")
 		boardGui.Face = Enum.NormalId.Back
+		boardGui.LightInfluence = 0
 		boardGui.SizingMode = Enum.SurfaceGuiSizingMode.PixelsPerStud
 		boardGui.PixelsPerStud = 32
 		boardGui.Parent = statusBoard
@@ -511,9 +526,10 @@ local function _buildArena(): ()
 		local ownerLabel = _createBillboard(
 			platform,
 			string.format("DOCK #%d (Frei)", i),
-			UDim2.fromOffset(180, 44),
-			Vector3.new(0, 7, 0),
-			Color3.fromRGB(220, 225, 235)
+			UDim2.fromOffset(150, 26),
+			Vector3.new(0, 6.2, 0),
+			Color3.fromRGB(220, 225, 235),
+			42
 		)
 
 		local sellZone = Instance.new("Part")
@@ -526,13 +542,47 @@ local function _buildArena(): ()
 		sellZone.Color = Color3.fromRGB(65, 220, 105)
 		sellZone.Parent = dockModel
 
-		_createBillboard(
-			sellZone,
-			"SELL SCRAP\n(Hier abgeben)",
-			UDim2.fromOffset(140, 45),
-			Vector3.new(0, 3.5, 0),
-			Color3.fromRGB(120, 255, 145)
-		)
+		-- Crisp Top-Face SurfaceGui direkt auf sellZone (kein schwebendes Billboard!)
+		local sellGui = Instance.new("SurfaceGui")
+		sellGui.Name = "SellZoneSurfaceGui"
+		sellGui.Face = Enum.NormalId.Top
+		sellGui.LightInfluence = 0
+		sellGui.SizingMode = Enum.SurfaceGuiSizingMode.PixelsPerStud
+		sellGui.PixelsPerStud = 36
+		sellGui.Parent = sellZone
+
+		local sellFrame = Instance.new("Frame")
+		sellFrame.Size = UDim2.new(1, -12, 1, -12)
+		sellFrame.Position = UDim2.fromOffset(6, 6)
+		sellFrame.BackgroundColor3 = Color3.fromRGB(14, 34, 22)
+		sellFrame.BackgroundTransparency = 0.14
+		sellFrame.BorderSizePixel = 0
+		sellFrame.Parent = sellGui
+
+		local sellCorner = Instance.new("UICorner")
+		sellCorner.CornerRadius = UDim.new(0, 12)
+		sellCorner.Parent = sellFrame
+
+		local sellStroke = Instance.new("UIStroke")
+		sellStroke.Color = Color3.fromRGB(120, 255, 145)
+		sellStroke.Thickness = 4
+		sellStroke.Parent = sellFrame
+
+		local sellPad = Instance.new("UIPadding")
+		sellPad.PaddingTop = UDim.new(0, 10)
+		sellPad.PaddingBottom = UDim.new(0, 10)
+		sellPad.PaddingLeft = UDim.new(0, 10)
+		sellPad.PaddingRight = UDim.new(0, 10)
+		sellPad.Parent = sellFrame
+
+		local sellText = Instance.new("TextLabel")
+		sellText.Size = UDim2.fromScale(1, 1)
+		sellText.BackgroundTransparency = 1
+		sellText.Text = "SELL SCRAP\nHier abgeben"
+		sellText.TextColor3 = Color3.fromRGB(130, 255, 155)
+		sellText.TextScaled = true
+		sellText.Font = Enum.Font.GothamBold
+		sellText.Parent = sellFrame
 
 		local sockets: { SocketVisual } = {}
 		for s = 1, TitanConfig.SOCKET_COUNT + 1 do
@@ -563,10 +613,11 @@ local function _buildArena(): ()
 
 			local socketLabel = _createBillboard(
 				pedestal,
-				string.format("SOCKEL %d\n[LEER]", s),
-				UDim2.fromOffset(110, 40),
-				Vector3.new(0, 3.2, 0),
-				Color3.fromRGB(190, 210, 220)
+				string.format("S%d · LEER", s),
+				UDim2.fromOffset(82, 22),
+				Vector3.new(0, 2.5, 0),
+				Color3.fromRGB(190, 210, 220),
+				22
 			)
 
 			table.insert(sockets, {

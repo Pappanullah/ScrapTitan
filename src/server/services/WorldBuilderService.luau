@@ -29,7 +29,7 @@ local _jumpPadCooldown: { [Player]: number } = {}
 local _ziplineActive: { [Player]: boolean } = {}
 local _ziplineLimiter = SecurityAudit.createLimiter("Zipline", 3, 1)
 local _hubBoothLimiter = SecurityAudit.createLimiter("HubBooth", 4, 2)
-local _leaderboardLabel: TextLabel? = nil
+local _leaderboardLabels: { TextLabel } = {}
 local _pitHoloLabels: { TextLabel } = {}
 local _pitHoloRing: BasePart? = nil
 
@@ -281,21 +281,342 @@ local function _buildZipline(arena: Folder, angleRad: number, idx: number): ()
 	end)
 end
 
+local function _buildHazardTrimStrip(
+	parent: Instance,
+	namePrefix: string,
+	startPos: Vector3,
+	endPos: Vector3,
+	segmentCount: number,
+	width: number
+): ()
+	local delta = endPos - startPos
+	local segLen = delta.Magnitude / segmentCount
+	local dir = if delta.Magnitude > 0.001 then delta.Unit else Vector3.new(1, 0, 0)
+	for i = 1, segmentCount do
+		local t = (i - 0.5) / segmentCount
+		local pos = startPos:Lerp(endPos, t)
+		local isYellow = i % 2 == 1
+		local strip = _makePart({
+			name = namePrefix .. "_" .. tostring(i),
+			size = Vector3.new(width, 0.12, segLen - 0.08),
+			cf = CFrame.lookAt(pos, pos + dir),
+			color = if isYellow then Color3.fromRGB(245, 190, 34) else Color3.fromRGB(24, 28, 34),
+			material = if isYellow then Enum.Material.Metal else Enum.Material.DiamondPlate,
+			parent = parent,
+			canCollide = false,
+		})
+		strip.CanQuery = false
+	end
+end
+
+local function _buildCanopyBay(
+	parent: Instance,
+	name: string,
+	centerX: number,
+	width: number,
+	hubTopY: number,
+	hubZ: number,
+	lightColor: Color3
+): ()
+	local canopy = Instance.new("Model")
+	canopy.Name = name
+	canopy.Parent = parent
+
+	local frontZ = hubZ - 1.5
+	local backZ = hubZ - 13.5
+	local midZ = (frontZ + backZ) * 0.5
+	local pillarHeight = 10.6
+	local steelDark = Color3.fromRGB(36, 40, 48)
+	local steelMid = Color3.fromRGB(56, 62, 72)
+	local roofSteel = Color3.fromRGB(68, 74, 84)
+	local rustTrim = Color3.fromRGB(168, 88, 42)
+	local halfW = width * 0.5 - 0.9
+
+	-- 4 Stahl-Stützen + diagonale Truss-Streben
+	for _, ox in ipairs({ -halfW, halfW }) do
+		local px = centerX + ox
+		for _, pz in ipairs({ frontZ, backZ }) do
+			_makePart({
+				name = "CanopyPillar",
+				size = Vector3.new(0.85, pillarHeight, 0.85),
+				cf = CFrame.new(px, hubTopY + pillarHeight * 0.5, pz),
+				color = steelDark,
+				material = Enum.Material.Metal,
+				parent = canopy,
+			})
+			_makePart({
+				name = "PillarFoot",
+				size = Vector3.new(1.5, 0.5, 1.5),
+				cf = CFrame.new(px, hubTopY + 0.25, pz),
+				color = steelMid,
+				material = Enum.Material.DiamondPlate,
+				parent = canopy,
+			})
+		end
+
+		-- Seitlicher Dach-Träger (schräg nach hinten abfallend)
+		local pFrontTop = Vector3.new(px, hubTopY + pillarHeight + 0.6, frontZ + 0.8)
+		local pBackTop = Vector3.new(px, hubTopY + pillarHeight - 1.3, backZ - 0.8)
+		local sideSpan = (pBackTop - pFrontTop).Magnitude
+		_makePart({
+			name = "SideTrussBeam",
+			size = Vector3.new(0.65, 0.65, sideSpan),
+			cf = CFrame.lookAt(pFrontTop:Lerp(pBackTop, 0.5), pBackTop),
+			color = steelDark,
+			material = Enum.Material.Metal,
+			parent = canopy,
+			canCollide = false,
+		})
+
+		-- Diagonale Eck-Stützstreben (Truss-Braces)
+		local braceStartF = Vector3.new(px, hubTopY + pillarHeight - 2.6, frontZ)
+		local braceEndF = Vector3.new(px, hubTopY + pillarHeight + 0.1, frontZ - 2.6)
+		_makePart({
+			name = "DiagBraceFront",
+			size = Vector3.new(0.42, 0.42, (braceEndF - braceStartF).Magnitude),
+			cf = CFrame.lookAt(braceStartF:Lerp(braceEndF, 0.5), braceEndF),
+			color = steelMid,
+			material = Enum.Material.Metal,
+			parent = canopy,
+			canCollide = false,
+		})
+		local braceStartB = Vector3.new(px, hubTopY + pillarHeight - 3.6, backZ)
+		local braceEndB = Vector3.new(px, hubTopY + pillarHeight - 1.0, backZ + 2.6)
+		_makePart({
+			name = "DiagBraceBack",
+			size = Vector3.new(0.42, 0.42, (braceEndB - braceStartB).Magnitude),
+			cf = CFrame.lookAt(braceStartB:Lerp(braceEndB, 0.5), braceEndB),
+			color = steelMid,
+			material = Enum.Material.Metal,
+			parent = canopy,
+			canCollide = false,
+		})
+	end
+
+	-- Querbalken vorn & hinten + schräge Wellblech-Dachplatten (CorrugatedMetal)
+	_makePart({
+		name = "FrontHeaderBeam",
+		size = Vector3.new(width, 0.85, 0.85),
+		cf = CFrame.new(centerX, hubTopY + pillarHeight + 0.5, frontZ),
+		color = steelDark,
+		material = Enum.Material.Metal,
+		parent = canopy,
+		canCollide = false,
+	})
+	_makePart({
+		name = "FrontRustFascia",
+		size = Vector3.new(width + 0.4, 0.48, 0.3),
+		cf = CFrame.new(centerX, hubTopY + pillarHeight + 0.95, frontZ + 0.65),
+		color = rustTrim,
+		material = Enum.Material.CorrodedMetal,
+		parent = canopy,
+		canCollide = false,
+	})
+	_makePart({
+		name = "BackHeaderBeam",
+		size = Vector3.new(width, 0.75, 0.75),
+		cf = CFrame.new(centerX, hubTopY + pillarHeight - 1.2, backZ),
+		color = steelDark,
+		material = Enum.Material.Metal,
+		parent = canopy,
+		canCollide = false,
+	})
+
+	local roofTilt = math.rad(-9)
+	local roofCF = CFrame.new(centerX, hubTopY + pillarHeight - 0.1, midZ) * CFrame.Angles(roofTilt, 0, 0)
+	_makePart({
+		name = "CorrugatedRoofDeck",
+		size = Vector3.new(width + 1.4, 0.45, 14.8),
+		cf = roofCF,
+		color = roofSteel,
+		material = Enum.Material.CorrodedMetal,
+		parent = canopy,
+	})
+	-- Erhöhte Wellblech-Rippen (Corrugation Ribs) auf der schrägen Dachfläche
+	local ribCount = math.floor(width / 2.6)
+	for rIdx = 0, ribCount do
+		local rx = -width * 0.5 + (rIdx / ribCount) * width
+		local roofRib = _makePart({
+			name = "RoofCorrugationRib_" .. tostring(rIdx),
+			size = Vector3.new(0.42, 0.24, 14.9),
+			cf = roofCF * CFrame.new(rx, 0.32, 0),
+			color = if rIdx % 2 == 0 then steelMid else steelDark,
+			material = Enum.Material.Metal,
+			parent = canopy,
+			canCollide = false,
+		})
+		roofRib.CanQuery = false
+	end
+
+	-- Warme Bernstein-Lichtleisten (SurfaceLight + PointLight) unter dem Dach
+	local stripCount = 2
+	for s = 1, stripCount do
+		local sx = centerX + (if s == 1 then -width * 0.24 else width * 0.24)
+		local fixture = _makePart({
+			name = "AmberStripHousing_" .. tostring(s),
+			size = Vector3.new(width * 0.36, 0.28, 0.7),
+			cf = CFrame.new(sx, hubTopY + pillarHeight - 0.35, midZ + 1.6),
+			color = steelDark,
+			material = Enum.Material.Metal,
+			parent = canopy,
+			canCollide = false,
+		})
+		fixture.CanQuery = false
+
+		local lightBar = _makePart({
+			name = "AmberLightStrip_" .. tostring(s),
+			size = Vector3.new(width * 0.34, 0.18, 0.48),
+			cf = CFrame.new(sx, hubTopY + pillarHeight - 0.52, midZ + 1.6),
+			color = lightColor,
+			material = Enum.Material.Neon,
+			parent = canopy,
+			canCollide = false,
+		})
+		lightBar.CanQuery = false
+
+		local surfLight = Instance.new("SurfaceLight")
+		surfLight.Face = Enum.NormalId.Bottom
+		surfLight.Color = lightColor
+		surfLight.Brightness = 2.0
+		surfLight.Range = 22
+		surfLight.Angle = 120
+		surfLight.Parent = lightBar
+
+		local ptLight = Instance.new("PointLight")
+		ptLight.Color = lightColor
+		ptLight.Brightness = 1.4
+		ptLight.Range = 18
+		ptLight.Parent = lightBar
+	end
+end
+
+local function _hideModelParts(model: Model): ()
+	for _, desc in ipairs(model:GetDescendants()) do
+		if desc:IsA("BasePart") then
+			desc.Transparency = 1
+			desc.CanCollide = false
+		elseif desc:IsA("Light") then
+			desc.Enabled = false
+		end
+	end
+end
+
 local function _buildBlackMarketHub(arena: Folder): ()
+	table.clear(_leaderboardLabels)
+
 	local hub = Instance.new("Model")
 	hub.Name = "BlackMarketHub"
 	hub.Parent = arena
 
 	local hubPos = Vector3.new(0, TitanConfig.HUB_HEIGHT, TitanConfig.HUB_Z)
+	local hubTopY = TitanConfig.HUB_HEIGHT + 1.0
+	local steelDark = Color3.fromRGB(36, 40, 48)
+	local steelMid = Color3.fromRGB(64, 70, 80)
+	local brassAccent = Color3.fromRGB(212, 155, 75)
+	local amberLight = Color3.fromRGB(255, 188, 86)
+
 	-- Hauptplattform (72 x 2 x 48)
 	_makePart({
 		name = "HubFloor",
 		size = Vector3.new(72, 2, 48),
 		cf = CFrame.new(hubPos),
-		color = Color3.fromRGB(48, 52, 60),
+		color = Color3.fromRGB(44, 48, 56),
 		material = Enum.Material.Slate,
 		parent = hub,
 	})
+
+	-- Metallische DiamondPlate-Laufwege (Runways) über das Hub-Deck
+	local entryRunway = _makePart({
+		name = "HubRunway_Center",
+		size = Vector3.new(12, 0.14, 24),
+		cf = CFrame.new(0, hubTopY + 0.05, TitanConfig.HUB_Z + 12),
+		color = Color3.fromRGB(78, 84, 94),
+		material = Enum.Material.DiamondPlate,
+		parent = hub,
+		canCollide = false,
+	})
+	entryRunway.CanQuery = false
+
+	local bazaarPromenade = _makePart({
+		name = "HubRunway_Promenade",
+		size = Vector3.new(66, 0.14, 8),
+		cf = CFrame.new(1, hubTopY + 0.05, TitanConfig.HUB_Z + 2),
+		color = Color3.fromRGB(78, 84, 94),
+		material = Enum.Material.DiamondPlate,
+		parent = hub,
+		canCollide = false,
+	})
+	bazaarPromenade.CanQuery = false
+
+	for _, rx in ipairs({ -6.2, 6.2 }) do
+		local guideStrip = _makePart({
+			name = "RunwayGuideStrip",
+			size = Vector3.new(0.28, 0.16, 22),
+			cf = CFrame.new(rx, hubTopY + 0.06, TitanConfig.HUB_Z + 13),
+			color = Color3.fromRGB(245, 185, 42),
+			material = Enum.Material.Neon,
+			parent = hub,
+			canCollide = false,
+			transparency = 0.2,
+		})
+		guideStrip.CanQuery = false
+	end
+
+	-- Podium-Bühnendeck (Top 1 / 2 / 3 bei X = -38, -28, -18, Z = HUB_Z + 12) + Hazard-Warnstreifen
+	local podiumZ = TitanConfig.HUB_Z + 12
+	_makePart({
+		name = "HubPodiumStageDeck",
+		size = Vector3.new(31, 2.08, 10.5),
+		cf = CFrame.new(-28, TitanConfig.HUB_HEIGHT + 0.04, podiumZ),
+		color = Color3.fromRGB(52, 58, 68),
+		material = Enum.Material.DiamondPlate,
+		parent = hub,
+	})
+	local trimY = hubTopY + 0.12
+	-- Äußerer Hazard-Gelb/Schwarz-Rahmen um die 3 Podium-Zonen
+	_buildHazardTrimStrip(
+		hub,
+		"PodiumTrim_Front",
+		Vector3.new(-43, trimY, podiumZ + 4.8),
+		Vector3.new(-13, trimY, podiumZ + 4.8),
+		18,
+		0.75
+	)
+	_buildHazardTrimStrip(
+		hub,
+		"PodiumTrim_Back",
+		Vector3.new(-43, trimY, podiumZ - 4.8),
+		Vector3.new(-13, trimY, podiumZ - 4.8),
+		18,
+		0.75
+	)
+	_buildHazardTrimStrip(
+		hub,
+		"PodiumTrim_Left",
+		Vector3.new(-43, trimY, podiumZ - 4.8),
+		Vector3.new(-43, trimY, podiumZ + 4.8),
+		6,
+		0.75
+	)
+	_buildHazardTrimStrip(
+		hub,
+		"PodiumTrim_Right",
+		Vector3.new(-13, trimY, podiumZ - 4.8),
+		Vector3.new(-13, trimY, podiumZ + 4.8),
+		6,
+		0.75
+	)
+	-- Einzelne Hazard-Umrandungs-Markierungen vor jedem der 3 Podeste (Top 1 / 2 / 3)
+	for rankIdx, px in ipairs({ -38, -28, -18 }) do
+		_buildHazardTrimStrip(
+			hub,
+			"PodiumZone_" .. tostring(rankIdx),
+			Vector3.new(px - 3.4, trimY + 0.02, podiumZ + 3.45),
+			Vector3.new(px + 3.4, trimY + 0.02, podiumZ + 3.45),
+			6,
+			0.45
+		)
+	end
 
 	-- Breite Stahl-Brückenrampe vom Nord-Rim (Y=18, Z=-118) hoch zum Hub (Y=30, Z=-148)
 	local bridgeStart = Vector3.new(0, TitanConfig.DOCK_HEIGHT, -118)
@@ -310,31 +631,198 @@ local function _buildBlackMarketHub(arena: Folder): ()
 		parent = hub,
 	})
 
-	-- Portal-Torbogen
+	-- Portal-Torbogen mit stabilen Stahl-Pfeilern
+	for _, ax in ipairs({ -12.5, 12.5 }) do
+		_makePart({
+			name = "HubArchPillar",
+			size = Vector3.new(2.2, 13.5, 2.4),
+			cf = CFrame.new(ax, hubTopY + 6.75, -150),
+			color = steelDark,
+			material = Enum.Material.Metal,
+			parent = hub,
+		})
+	end
 	local arch = _makePart({
 		name = "HubArch",
-		size = Vector3.new(26, 2.5, 3),
+		size = Vector3.new(27.5, 2.5, 3),
 		cf = CFrame.new(0, TitanConfig.HUB_HEIGHT + 13, -150),
-		color = Color3.fromRGB(212, 155, 75),
+		color = brassAccent,
 		material = Enum.Material.Metal,
 		parent = hub,
 	})
 	_addSign(arch, "BLACK MARKET HUB", UDim2.fromOffset(260, 54), Vector3.new(0, 3.5, 0), Color3.fromRGB(255, 205, 85))
 
-	-- Stand 1: Tool-Schmiede (Schnell-Kauf CutterPower)
+	-- Industrielle Wellblech-Überdachungen (Canopies) mit diagonalen Stahl-Trusses & warmen Bernstein-Lichtern
+	_buildCanopyBay(hub, "BazaarCanopy_West", -16, 33, hubTopY, TitanConfig.HUB_Z, amberLight)
+	_buildCanopyBay(hub, "BazaarCanopy_East", 18.5, 33, hubTopY, TitanConfig.HUB_Z, amberLight)
+
+	-- Stand 1: Tool-Schmiede (Schnell-Kauf CutterPower) — Amboss, Glutofen & Werkzeug-Rack
+	local smithPos = Vector3.new(-24, hubTopY + 1.75, TitanConfig.HUB_Z - 6)
 	local smith = _makePart({
 		name = "Booth_ToolSmith",
-		size = Vector3.new(10, 4, 6),
-		cf = CFrame.new(-24, TitanConfig.HUB_HEIGHT + 3, TitanConfig.HUB_Z - 6),
-		color = Color3.fromRGB(196, 90, 50),
+		size = Vector3.new(10.5, 3.5, 5.4),
+		cf = CFrame.new(smithPos),
+		color = Color3.fromRGB(44, 48, 56),
 		material = Enum.Material.Metal,
 		parent = hub,
 	})
-	if AssetRegistry.cloneVisual(AssetRegistry.NAMES.BlackMarketBooth, smith.CFrame, hub) then
+	local forgeVisual = Instance.new("Model")
+	forgeVisual.Name = "ForgeStationVisual"
+	forgeVisual.Parent = hub
+
+	-- Werkbank-Platte & Kupfer-Frontblende
+	_makePart({
+		name = "ForgeCounterTop",
+		size = Vector3.new(11.0, 0.45, 5.8),
+		cf = CFrame.new(smithPos.X, hubTopY + 3.6, smithPos.Z),
+		color = Color3.fromRGB(72, 78, 88),
+		material = Enum.Material.DiamondPlate,
+		parent = forgeVisual,
+	})
+	_makePart({
+		name = "ForgeRustTrim",
+		size = Vector3.new(10.6, 0.55, 0.25),
+		cf = CFrame.new(smithPos.X, hubTopY + 3.1, smithPos.Z + 2.8),
+		color = Color3.fromRGB(196, 90, 44),
+		material = Enum.Material.CorrodedMetal,
+		parent = forgeVisual,
+		canCollide = false,
+	})
+
+	-- Glühender Ember-Ofen mit Eisen-Gitterrost (links auf dem Stand)
+	local furnaceX = smithPos.X - 2.8
+	_makePart({
+		name = "FurnaceBody",
+		size = Vector3.new(3.8, 3.2, 3.8),
+		cf = CFrame.new(furnaceX, hubTopY + 5.3, smithPos.Z - 0.5),
+		color = Color3.fromRGB(34, 38, 44),
+		material = Enum.Material.Metal,
+		parent = forgeVisual,
+	})
+	local emberBed = _makePart({
+		name = "FurnaceEmbers",
+		size = Vector3.new(2.7, 1.35, 1.8),
+		cf = CFrame.new(furnaceX, hubTopY + 4.85, smithPos.Z + 0.65),
+		color = Color3.fromRGB(255, 108, 24),
+		material = Enum.Material.Neon,
+		parent = forgeVisual,
+		canCollide = false,
+	})
+	local emberLight = Instance.new("PointLight")
+	emberLight.Color = Color3.fromRGB(255, 120, 35)
+	emberLight.Brightness = 2.1
+	emberLight.Range = 16
+	emberLight.Parent = emberBed
+	for barIdx = -2, 2 do
+		_makePart({
+			name = "FurnaceGrateBar_" .. tostring(barIdx),
+			size = Vector3.new(0.18, 1.5, 0.22),
+			cf = CFrame.new(furnaceX + barIdx * 0.52, hubTopY + 4.85, smithPos.Z + 1.55),
+			color = Color3.fromRGB(26, 28, 34),
+			material = Enum.Material.Metal,
+			parent = forgeVisual,
+			canCollide = false,
+		})
+	end
+	_makePart({
+		name = "FurnaceFlue",
+		size = Vector3.new(1.5, 3.6, 1.5),
+		cf = CFrame.new(furnaceX, hubTopY + 8.4, smithPos.Z - 0.5),
+		color = steelMid,
+		material = Enum.Material.Metal,
+		parent = forgeVisual,
+		canCollide = false,
+	})
+
+	-- Mehrteiliger Metall-Amboss (rechts auf dem Stand)
+	local anvilX = smithPos.X + 2.6
+	_makePart({
+		name = "AnvilBase",
+		size = Vector3.new(2.4, 0.6, 1.8),
+		cf = CFrame.new(anvilX, hubTopY + 4.1, smithPos.Z + 0.4),
+		color = steelDark,
+		material = Enum.Material.Metal,
+		parent = forgeVisual,
+		canCollide = false,
+	})
+	_makePart({
+		name = "AnvilWaist",
+		size = Vector3.new(1.5, 0.85, 1.2),
+		cf = CFrame.new(anvilX, hubTopY + 4.75, smithPos.Z + 0.4),
+		color = Color3.fromRGB(54, 60, 70),
+		material = Enum.Material.Metal,
+		parent = forgeVisual,
+		canCollide = false,
+	})
+	_makePart({
+		name = "AnvilFace",
+		size = Vector3.new(2.8, 0.72, 1.5),
+		cf = CFrame.new(anvilX, hubTopY + 5.45, smithPos.Z + 0.4),
+		color = Color3.fromRGB(108, 116, 128),
+		material = Enum.Material.Metal,
+		parent = forgeVisual,
+		canCollide = false,
+	})
+	local anvilHorn = Instance.new("WedgePart")
+	anvilHorn.Name = "AnvilHorn"
+	anvilHorn.Size = Vector3.new(1.1, 0.65, 1.35)
+	anvilHorn.CFrame = CFrame.new(anvilX - 1.95, hubTopY + 5.48, smithPos.Z + 0.4) * CFrame.Angles(0, math.rad(-90), 0)
+	anvilHorn.Anchored = true
+	anvilHorn.CanCollide = false
+	anvilHorn.Material = Enum.Material.Metal
+	anvilHorn.Color = Color3.fromRGB(108, 116, 128)
+	anvilHorn.Parent = forgeVisual
+
+	-- Hängendes Werkzeug-Rack über dem Schmiede-Tresen
+	for _, rx in ipairs({ -4.6, 4.6 }) do
+		_makePart({
+			name = "ToolRackPost",
+			size = Vector3.new(0.32, 4.2, 0.32),
+			cf = CFrame.new(smithPos.X + rx, hubTopY + 5.8, smithPos.Z - 2.3),
+			color = steelDark,
+			material = Enum.Material.Metal,
+			parent = forgeVisual,
+			canCollide = false,
+		})
+	end
+	_makePart({
+		name = "ToolRackBar",
+		size = Vector3.new(9.6, 0.3, 0.35),
+		cf = CFrame.new(smithPos.X, hubTopY + 7.7, smithPos.Z - 2.3),
+		color = brassAccent,
+		material = Enum.Material.Metal,
+		parent = forgeVisual,
+		canCollide = false,
+	})
+	for toolIdx = 1, 4 do
+		local tx = smithPos.X - 3.0 + (toolIdx - 1) * 2.0
+		_makePart({
+			name = "RackToolHandle_" .. tostring(toolIdx),
+			size = Vector3.new(0.24, 1.5, 0.24),
+			cf = CFrame.new(tx, hubTopY + 6.85, smithPos.Z - 2.15),
+			color = Color3.fromRGB(165, 95, 48),
+			material = Enum.Material.Metal,
+			parent = forgeVisual,
+			canCollide = false,
+		})
+		_makePart({
+			name = "RackToolHead_" .. tostring(toolIdx),
+			size = Vector3.new(0.75, 0.38, 0.34),
+			cf = CFrame.new(tx, hubTopY + 6.1, smithPos.Z - 2.15),
+			color = if toolIdx % 2 == 0 then Color3.fromRGB(255, 165, 65) else Color3.fromRGB(130, 140, 152),
+			material = if toolIdx % 2 == 0 then Enum.Material.Neon else Enum.Material.Metal,
+			parent = forgeVisual,
+			canCollide = false,
+		})
+	end
+
+	if AssetRegistry.cloneVisual(AssetRegistry.NAMES.HubForgeStation, CFrame.new(smithPos.X, hubTopY, smithPos.Z), hub) then
 		smith.Transparency = 1
 		smith.CanCollide = false
+		_hideModelParts(forgeVisual)
 	end
-	_addSign(smith, "TOOL-SCHMIEDE\n(Cutter-Upgrade)", UDim2.fromOffset(170, 46), Vector3.new(0, 4.5, 0), Color3.fromRGB(255, 180, 95))
+
+	_addSign(smith, "TOOL-SCHMIEDE\n(Cutter-Upgrade)", UDim2.fromOffset(170, 46), Vector3.new(0, 6.2, 0), Color3.fromRGB(255, 180, 95))
 	local smithPrompt = Instance.new("ProximityPrompt")
 	smithPrompt.ActionText = "Cutter upgraden"
 	smithPrompt.ObjectText = "Tool-Schmiede"
@@ -362,20 +850,134 @@ local function _buildBlackMarketHub(arena: Folder): ()
 		PlayerDataService.sendToast(player, string.format("Schmiede: Cutter auf Lv.%d!", lvl + 1), Color3.fromRGB(110, 255, 145))
 	end)
 
-	-- Stand 2: Gadget-Händler (Carry-Upgrade & Vorschau)
+	-- Stand 2: Gadget-Händler (Carry-Upgrade) — Taktische Dunkelstahl-Werkbank, gekippte Cyan-Monitore & Kisten
+	local gadgetPos = Vector3.new(-8, hubTopY + 1.7, TitanConfig.HUB_Z - 6)
 	local gadget = _makePart({
 		name = "Booth_Gadgets",
-		size = Vector3.new(10, 4, 6),
-		cf = CFrame.new(-8, TitanConfig.HUB_HEIGHT + 3, TitanConfig.HUB_Z - 6),
-		color = Color3.fromRGB(45, 140, 175),
+		size = Vector3.new(10.4, 3.4, 5.2),
+		cf = CFrame.new(gadgetPos),
+		color = Color3.fromRGB(34, 40, 50),
 		material = Enum.Material.Metal,
 		parent = hub,
 	})
-	if AssetRegistry.cloneVisual(AssetRegistry.NAMES.BlackMarketBooth, gadget.CFrame, hub) then
-		gadget.Transparency = 1
-		gadget.CanCollide = false
+	local gadgetVisual = Instance.new("Model")
+	gadgetVisual.Name = "GadgetWorkbenchVisual"
+	gadgetVisual.Parent = hub
+
+	-- Werkbank-Arbeitsplatte & Cyan-Akzentleiste
+	_makePart({
+		name = "BenchTop",
+		size = Vector3.new(10.8, 0.42, 5.6),
+		cf = CFrame.new(gadgetPos.X, hubTopY + 3.55, gadgetPos.Z),
+		color = Color3.fromRGB(58, 66, 78),
+		material = Enum.Material.DiamondPlate,
+		parent = gadgetVisual,
+	})
+	_makePart({
+		name = "BenchCyanTrim",
+		size = Vector3.new(10.2, 0.2, 0.18),
+		cf = CFrame.new(gadgetPos.X, hubTopY + 3.1, gadgetPos.Z + 2.68),
+		color = Color3.fromRGB(0, 225, 255),
+		material = Enum.Material.Neon,
+		parent = gadgetVisual,
+		canCollide = false,
+	})
+
+	-- 3 gekippte, leuchtende Cyan-Taktikmonitore auf Haltearmen
+	local monitorSpecs: { { ox: number, yaw: number, w: number, h: number } } = {
+		{ ox = -2.8, yaw = math.rad(16), w = 2.4, h = 1.6 },
+		{ ox = 0.0, yaw = 0, w = 2.8, h = 1.85 },
+		{ ox = 2.8, yaw = math.rad(-16), w = 2.4, h = 1.6 },
+	}
+	for mIdx, spec in ipairs(monitorSpecs) do
+		local mPos = Vector3.new(gadgetPos.X + spec.ox, hubTopY + 5.15, gadgetPos.Z - 1.35)
+		local mCF = CFrame.new(mPos) * CFrame.Angles(math.rad(12), spec.yaw, 0)
+		_makePart({
+			name = "MonitorArm_" .. tostring(mIdx),
+			size = Vector3.new(0.28, 1.5, 0.28),
+			cf = CFrame.new(mPos.X, hubTopY + 4.35, mPos.Z - 0.15),
+			color = steelDark,
+			material = Enum.Material.Metal,
+			parent = gadgetVisual,
+			canCollide = false,
+		})
+		_makePart({
+			name = "MonitorBezel_" .. tostring(mIdx),
+			size = Vector3.new(spec.w, spec.h, 0.26),
+			cf = mCF,
+			color = Color3.fromRGB(24, 28, 36),
+			material = Enum.Material.Metal,
+			parent = gadgetVisual,
+			canCollide = false,
+		})
+		local screen = _makePart({
+			name = "MonitorScreen_" .. tostring(mIdx),
+			size = Vector3.new(spec.w - 0.28, spec.h - 0.28, 0.08),
+			cf = mCF * CFrame.new(0, 0, 0.14),
+			color = Color3.fromRGB(38, 220, 255),
+			material = Enum.Material.Neon,
+			parent = gadgetVisual,
+			canCollide = false,
+			transparency = 0.08,
+		})
+		if mIdx == 2 then
+			local screenLight = Instance.new("PointLight")
+			screenLight.Color = Color3.fromRGB(65, 225, 255)
+			screenLight.Brightness = 1.3
+			screenLight.Range = 13
+			screenLight.Parent = screen
+		end
 	end
-	_addSign(gadget, "GADGET-HÄNDLER\n(Carry-Upgrade)", UDim2.fromOffset(170, 46), Vector3.new(0, 4.5, 0), Color3.fromRGB(95, 235, 255))
+
+	-- Gestapelte Salvage-Kisten neben und auf der Werkbank
+	local crateSpecs: { { pos: Vector3, size: Vector3, color: Color3, yaw: number } } = {
+		{
+			pos = Vector3.new(gadgetPos.X - 6.3, hubTopY + 1.1, gadgetPos.Z - 0.6),
+			size = Vector3.new(2.2, 2.2, 2.2),
+			color = Color3.fromRGB(68, 82, 72),
+			yaw = math.rad(10),
+		},
+		{
+			pos = Vector3.new(gadgetPos.X - 6.2, hubTopY + 3.05, gadgetPos.Z - 0.8),
+			size = Vector3.new(1.75, 1.7, 1.75),
+			color = Color3.fromRGB(82, 90, 102),
+			yaw = math.rad(-14),
+		},
+		{
+			pos = Vector3.new(gadgetPos.X + 6.2, hubTopY + 1.0, gadgetPos.Z + 0.4),
+			size = Vector3.new(2.1, 2.0, 2.1),
+			color = Color3.fromRGB(76, 86, 98),
+			yaw = math.rad(-8),
+		},
+		{
+			pos = Vector3.new(gadgetPos.X + 3.5, hubTopY + 4.35, gadgetPos.Z + 1.0),
+			size = Vector3.new(1.6, 1.2, 1.3),
+			color = Color3.fromRGB(184, 132, 46),
+			yaw = math.rad(18),
+		},
+	}
+	for cIdx, cSpec in ipairs(crateSpecs) do
+		local cCF = CFrame.new(cSpec.pos) * CFrame.Angles(0, cSpec.yaw, 0)
+		_makePart({
+			name = "SalvageCrate_" .. tostring(cIdx),
+			size = cSpec.size,
+			cf = cCF,
+			color = cSpec.color,
+			material = Enum.Material.Metal,
+			parent = gadgetVisual,
+		})
+		_makePart({
+			name = "CrateStrap_" .. tostring(cIdx),
+			size = Vector3.new(cSpec.size.X + 0.08, 0.22, cSpec.size.Z + 0.08),
+			cf = cCF,
+			color = Color3.fromRGB(220, 168, 44),
+			material = Enum.Material.Metal,
+			parent = gadgetVisual,
+			canCollide = false,
+		})
+	end
+
+	_addSign(gadget, "GADGET-HÄNDLER\n(Carry-Upgrade)", UDim2.fromOffset(170, 46), Vector3.new(0, 6.2, 0), Color3.fromRGB(95, 235, 255))
 	local gadgetPrompt = Instance.new("ProximityPrompt")
 	gadgetPrompt.ActionText = "Carry upgraden"
 	gadgetPrompt.ObjectText = "Gadget-Händler"
@@ -403,16 +1005,153 @@ local function _buildBlackMarketHub(arena: Folder): ()
 		PlayerDataService.sendToast(player, string.format("Händler: Carry auf Lv.%d!", lvl + 1), Color3.fromRGB(110, 255, 145))
 	end)
 
-	-- Stand 3: Kern-Fusions-Reaktor (Mutation-Upgrade für getragenen Kern)
+	-- Stand 3: Kern-Fusions-Reaktor — Multi-Ring-Containment-Gehäuse + ForceField-Röhre + innerer Plasma-Kern
+	local reactorBasePos = Vector3.new(10, hubTopY, TitanConfig.HUB_Z - 6)
 	local reactor = _makePart({
 		name = "Booth_FusionReactor",
-		size = Vector3.new(8, 6, 8),
-		cf = CFrame.new(10, TitanConfig.HUB_HEIGHT + 4, TitanConfig.HUB_Z - 6),
-		color = Color3.fromRGB(175, 45, 235),
-		material = Enum.Material.Neon,
+		size = Vector3.new(6.8, 7.6, 6.8),
+		cf = CFrame.new(reactorBasePos + Vector3.new(0, 3.8, 0)),
+		color = Color3.fromRGB(48, 54, 66),
+		material = Enum.Material.Metal,
 		parent = hub,
+		canCollide = false,
+		transparency = 1,
 	})
-	_addSign(reactor, "KERN-FUSIONS-REAKTOR\n(Kern aufwerten: $400)", UDim2.fromOffset(200, 48), Vector3.new(0, 5.5, 0), Color3.fromRGB(220, 130, 255))
+	local reactorVisual = Instance.new("Model")
+	reactorVisual.Name = "FusionReactorVisual"
+	reactorVisual.Parent = hub
+
+	-- Unterer & oberer zylindrischer/oktagonaler Stahl-Kragen
+	_makePart({
+		name = "ReactorBottomPlinth",
+		size = Vector3.new(1.3, 8.2, 8.2),
+		cf = CFrame.new(reactorBasePos + Vector3.new(0, 0.65, 0)) * CFrame.Angles(0, 0, math.rad(90)),
+		color = steelDark,
+		material = Enum.Material.Metal,
+		parent = reactorVisual,
+		shape = Enum.PartType.Cylinder,
+	})
+	_makePart({
+		name = "ReactorBottomCollar",
+		size = Vector3.new(0.75, 6.8, 6.8),
+		cf = CFrame.new(reactorBasePos + Vector3.new(0, 1.55, 0)) * CFrame.Angles(0, 0, math.rad(90)),
+		color = steelMid,
+		material = Enum.Material.DiamondPlate,
+		parent = reactorVisual,
+		shape = Enum.PartType.Cylinder,
+	})
+	_makePart({
+		name = "ReactorBottomRingAccent",
+		size = Vector3.new(0.24, 7.2, 7.2),
+		cf = CFrame.new(reactorBasePos + Vector3.new(0, 1.98, 0)) * CFrame.Angles(0, 0, math.rad(90)),
+		color = Color3.fromRGB(0, 225, 255),
+		material = Enum.Material.Neon,
+		parent = reactorVisual,
+		canCollide = false,
+		shape = Enum.PartType.Cylinder,
+	})
+
+	_makePart({
+		name = "ReactorTopCollar",
+		size = Vector3.new(1.1, 7.2, 7.2),
+		cf = CFrame.new(reactorBasePos + Vector3.new(0, 7.45, 0)) * CFrame.Angles(0, 0, math.rad(90)),
+		color = steelDark,
+		material = Enum.Material.Metal,
+		parent = reactorVisual,
+		shape = Enum.PartType.Cylinder,
+	})
+	_makePart({
+		name = "ReactorTopCap",
+		size = Vector3.new(0.65, 5.2, 5.2),
+		cf = CFrame.new(reactorBasePos + Vector3.new(0, 8.25, 0)) * CFrame.Angles(0, 0, math.rad(90)),
+		color = brassAccent,
+		material = Enum.Material.Metal,
+		parent = reactorVisual,
+		shape = Enum.PartType.Cylinder,
+	})
+	_makePart({
+		name = "ReactorTopRingAccent",
+		size = Vector3.new(0.24, 7.35, 7.35),
+		cf = CFrame.new(reactorBasePos + Vector3.new(0, 6.85, 0)) * CFrame.Angles(0, 0, math.rad(90)),
+		color = Color3.fromRGB(165, 110, 255),
+		material = Enum.Material.Neon,
+		parent = reactorVisual,
+		canCollide = false,
+		shape = Enum.PartType.Cylinder,
+	})
+
+	-- 4 dunkle vertikale Stahl-Streben rund um die Kammer + Mittelring
+	for sIdx = 1, 4 do
+		local ang = ((sIdx - 0.5) / 4) * math.pi * 2
+		local strutPos = reactorBasePos + Vector3.new(math.cos(ang) * 3.25, 4.5, math.sin(ang) * 3.25)
+		local strutCF = CFrame.lookAt(strutPos, Vector3.new(reactorBasePos.X, strutPos.Y, reactorBasePos.Z))
+		_makePart({
+			name = "ReactorStrut_" .. tostring(sIdx),
+			size = Vector3.new(0.75, 5.8, 0.95),
+			cf = strutCF,
+			color = Color3.fromRGB(32, 36, 44),
+			material = Enum.Material.Metal,
+			parent = reactorVisual,
+		})
+	end
+	_makePart({
+		name = "ReactorMidBand",
+		size = Vector3.new(0.45, 7.1, 7.1),
+		cf = CFrame.new(reactorBasePos + Vector3.new(0, 4.5, 0)) * CFrame.Angles(0, 0, math.rad(90)),
+		color = steelMid,
+		material = Enum.Material.Metal,
+		parent = reactorVisual,
+		canCollide = false,
+		transparency = 0.25,
+		shape = Enum.PartType.Cylinder,
+	})
+
+	-- Transluzente Cyan-Violett ForceField-Containment-Röhre
+	_makePart({
+		name = "ReactorContainmentTube",
+		size = Vector3.new(5.1, 5.2, 5.2),
+		cf = CFrame.new(reactorBasePos + Vector3.new(0, 4.5, 0)) * CFrame.Angles(0, 0, math.rad(90)),
+		color = Color3.fromRGB(115, 165, 255),
+		material = Enum.Material.ForceField,
+		parent = reactorVisual,
+		canCollide = false,
+		transparency = 0.24,
+		shape = Enum.PartType.Cylinder,
+	})
+
+	-- Leuchtender innerer Plasma-Kern (Sphere) + Stabilisierungs-Ring
+	local plasmaCore = _makePart({
+		name = "ReactorPlasmaCore",
+		size = Vector3.new(2.7, 2.7, 2.7),
+		cf = CFrame.new(reactorBasePos + Vector3.new(0, 4.5, 0)),
+		color = Color3.fromRGB(155, 95, 255),
+		material = Enum.Material.Neon,
+		parent = reactorVisual,
+		canCollide = false,
+		shape = Enum.PartType.Ball,
+	})
+	_makePart({
+		name = "ReactorCoreHalo",
+		size = Vector3.new(0.28, 3.8, 3.8),
+		cf = CFrame.new(reactorBasePos + Vector3.new(0, 4.5, 0)) * CFrame.Angles(math.rad(28), 0, math.rad(68)),
+		color = Color3.fromRGB(45, 235, 255),
+		material = Enum.Material.Neon,
+		parent = reactorVisual,
+		canCollide = false,
+		transparency = 0.2,
+		shape = Enum.PartType.Cylinder,
+	})
+	local coreLight = Instance.new("PointLight")
+	coreLight.Color = Color3.fromRGB(130, 155, 255)
+	coreLight.Brightness = 2.2
+	coreLight.Range = 20
+	coreLight.Parent = plasmaCore
+
+	if AssetRegistry.cloneVisual(AssetRegistry.NAMES.HubFusionReactor, CFrame.new(reactorBasePos), hub) then
+		_hideModelParts(reactorVisual)
+	end
+
+	_addSign(reactor, "KERN-FUSIONS-REAKTOR\n(Kern aufwerten: $400)", UDim2.fromOffset(200, 48), Vector3.new(0, 5.8, 0), Color3.fromRGB(175, 210, 255))
 	local reactorPrompt = Instance.new("ProximityPrompt")
 	reactorPrompt.ActionText = "Kern überladen ($400)"
 	reactorPrompt.ObjectText = "Fusions-Reaktor"
@@ -458,30 +1197,122 @@ local function _buildBlackMarketHub(arena: Folder): ()
 		)
 	end)
 
-	-- Stand 4: Live Top-Sammler Leaderboard-Tafel
+	-- Stand 4: Live Top-Sammler Leaderboard-Tafel (doppelseitig beleuchtet im gebürsteten Metall-Bezel mit Gold-Akzent)
+	local boardCenter = Vector3.new(26, hubTopY + 5.2, TitanConfig.HUB_Z - 6)
+	local boardW = 15.2
+	local boardH = 8.4
+	local bezelMetal = Color3.fromRGB(88, 96, 110)
+
+	-- Standfüße bis Hub-Boden
+	for _, lx in ipairs({ -5.8, 5.8 }) do
+		_makePart({
+			name = "LeaderboardLeg",
+			size = Vector3.new(1.1, 2.0, 1.6),
+			cf = CFrame.new(boardCenter.X + lx, hubTopY + 0.9, boardCenter.Z),
+			color = steelDark,
+			material = Enum.Material.Metal,
+			parent = hub,
+		})
+	end
+
+	-- Versenkte Display-Kernplatte
 	local board = _makePart({
 		name = "Booth_Leaderboard",
-		size = Vector3.new(16, 10, 1.2),
-		cf = CFrame.new(26, TitanConfig.HUB_HEIGHT + 6, TitanConfig.HUB_Z - 6),
-		color = Color3.fromRGB(22, 25, 32),
+		size = Vector3.new(boardW, boardH, 0.9),
+		cf = CFrame.new(boardCenter),
+		color = Color3.fromRGB(24, 30, 42),
 		material = Enum.Material.SmoothPlastic,
 		parent = hub,
 	})
-	local sgui = Instance.new("SurfaceGui")
-	sgui.Face = Enum.NormalId.Front
-	sgui.SizingMode = Enum.SurfaceGuiSizingMode.PixelsPerStud
-	sgui.PixelsPerStud = 30
-	sgui.Parent = board
 
-	local lbl = Instance.new("TextLabel")
-	lbl.Size = UDim2.fromScale(1, 1)
-	lbl.BackgroundColor3 = Color3.fromRGB(16, 18, 24)
-	lbl.TextColor3 = Color3.fromRGB(255, 215, 90)
-	lbl.Text = "TOP SAMMLER\nLade..."
-	lbl.TextScaled = true
-	lbl.Font = Enum.Font.GothamBold
-	lbl.Parent = sgui
-	_leaderboardLabel = lbl
+	-- Gebürsteter Metall-Bezel-Rahmen (überstehend für echten versenkten Look)
+	_makePart({
+		name = "LeaderboardBezel_Top",
+		size = Vector3.new(boardW + 1.4, 0.75, 1.55),
+		cf = CFrame.new(boardCenter + Vector3.new(0, boardH * 0.5 + 0.35, 0)),
+		color = bezelMetal,
+		material = Enum.Material.Metal,
+		parent = hub,
+	})
+	_makePart({
+		name = "LeaderboardBezel_Bottom",
+		size = Vector3.new(boardW + 1.4, 0.75, 1.55),
+		cf = CFrame.new(boardCenter + Vector3.new(0, -boardH * 0.5 - 0.35, 0)),
+		color = bezelMetal,
+		material = Enum.Material.Metal,
+		parent = hub,
+	})
+	for _, bx in ipairs({ -(boardW * 0.5 + 0.35), boardW * 0.5 + 0.35 }) do
+		_makePart({
+			name = "LeaderboardBezel_Side",
+			size = Vector3.new(0.7, boardH + 0.2, 1.55),
+			cf = CFrame.new(boardCenter + Vector3.new(bx, 0, 0)),
+			color = bezelMetal,
+			material = Enum.Material.Metal,
+			parent = hub,
+		})
+	end
+	-- Gold-Akzent-Krone oben
+	_makePart({
+		name = "LeaderboardGoldTrim",
+		size = Vector3.new(boardW + 1.6, 0.42, 1.72),
+		cf = CFrame.new(boardCenter + Vector3.new(0, boardH * 0.5 + 0.88, 0)),
+		color = Color3.fromRGB(245, 198, 58),
+		material = Enum.Material.Metal,
+		parent = hub,
+		canCollide = false,
+	})
+	_makePart({
+		name = "LeaderboardGoldGlow",
+		size = Vector3.new(boardW + 0.6, 0.16, 1.78),
+		cf = CFrame.new(boardCenter + Vector3.new(0, boardH * 0.5 + 0.62, 0)),
+		color = Color3.fromRGB(255, 214, 82),
+		material = Enum.Material.Neon,
+		parent = hub,
+		canCollide = false,
+	})
+
+	-- Beleuchtetes SurfaceGui auf Front UND Back (LightInfluence = 0, niemals schwarz aus irgendeinem Winkel!)
+	for _, face in ipairs({ Enum.NormalId.Front, Enum.NormalId.Back }) do
+		local sgui = Instance.new("SurfaceGui")
+		sgui.Name = "LeaderboardGui_" .. face.Name
+		sgui.Face = face
+		sgui.LightInfluence = 0
+		sgui.SizingMode = Enum.SurfaceGuiSizingMode.PixelsPerStud
+		sgui.PixelsPerStud = 34
+		sgui.Parent = board
+
+		local bg = Instance.new("Frame")
+		bg.Size = UDim2.fromScale(1, 1)
+		bg.BackgroundColor3 = Color3.fromRGB(18, 24, 38)
+		bg.BorderSizePixel = 0
+		bg.Parent = sgui
+
+		local stroke = Instance.new("UIStroke")
+		stroke.Color = Color3.fromRGB(245, 198, 58)
+		stroke.Thickness = 4
+		stroke.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+		stroke.Parent = bg
+
+		local pad = Instance.new("UIPadding")
+		pad.PaddingTop = UDim.new(0, 14)
+		pad.PaddingBottom = UDim.new(0, 14)
+		pad.PaddingLeft = UDim.new(0, 18)
+		pad.PaddingRight = UDim.new(0, 18)
+		pad.Parent = bg
+
+		local lbl = Instance.new("TextLabel")
+		lbl.Size = UDim2.fromScale(1, 1)
+		lbl.BackgroundTransparency = 1
+		lbl.TextColor3 = Color3.fromRGB(255, 222, 108)
+		lbl.Text = "TOP SAMMLER\nLade..."
+		lbl.TextScaled = true
+		lbl.Font = Enum.Font.GothamBold
+		lbl.TextYAlignment = Enum.TextYAlignment.Top
+		lbl.Parent = bg
+
+		table.insert(_leaderboardLabels, lbl)
+	end
 end
 
 local function _hideDefaultBaseplate(): ()
@@ -736,6 +1567,104 @@ local function _buildWorld(): ()
 		parent = arena,
 		shape = Enum.PartType.Cylinder,
 	})
+
+	-- Blast-Deck: 8 radiale Stahl-Expansionsrippen über PitFloor (zwischen Kanälen & Gerüsten)
+	for i = 1, 8 do
+		local ribAng = ((i - 0.5) / 8) * math.pi * 2
+		local ribDir = Vector3.new(math.cos(ribAng), 0, math.sin(ribAng))
+		local ribPos = ribDir * 66.5 + Vector3.new(0, 0.72, 0)
+		local ribCF = CFrame.lookAt(ribPos, Vector3.new(0, 0.72, 0))
+		local rib = _makePart({
+			name = "PitBlastRib_" .. tostring(i),
+			size = Vector3.new(2.5, 0.28, 71),
+			cf = ribCF,
+			color = Color3.fromRGB(70, 76, 86),
+			material = Enum.Material.DiamondPlate,
+			parent = arena,
+			canCollide = false,
+		})
+		rib.CanQuery = false
+		local seam = _makePart({
+			name = "PitBlastRibSeam_" .. tostring(i),
+			size = Vector3.new(0.45, 0.32, 70.6),
+			cf = ribCF,
+			color = Color3.fromRGB(32, 36, 44),
+			material = Enum.Material.Metal,
+			parent = arena,
+			canCollide = false,
+		})
+		seam.CanQuery = false
+	end
+
+	-- Segmentierter Hazard-Gelb/Dunkel-Warnkragen rund um TitanPedestal (R = 31.2)
+	local collarSegments = 24
+	for i = 1, collarSegments do
+		local cAng = ((i - 0.5) / collarSegments) * math.pi * 2
+		local cPos = Vector3.new(math.cos(cAng) * 31.3, 0.88, math.sin(cAng) * 31.3)
+		local isYellow = i % 2 == 1
+		local seg = _makePart({
+			name = "PedestalHazardCollar_" .. tostring(i),
+			size = Vector3.new(7.9, 0.36, 2.5),
+			cf = CFrame.lookAt(cPos, Vector3.new(0, 0.88, 0)),
+			color = if isYellow then Color3.fromRGB(245, 190, 32) else Color3.fromRGB(28, 32, 38),
+			material = if isYellow then Enum.Material.Metal else Enum.Material.DiamondPlate,
+			parent = arena,
+			canCollide = false,
+		})
+		seg.CanQuery = false
+	end
+
+	-- 4 versenkte Pit-Dampf-Gitter (Steam Grates, Radius ~46) mit dezentem aufsteigendem Dampf
+	for i = 1, 4 do
+		local gAng = ((i - 1) / 4) * math.pi * 2 + math.pi * 0.14
+		local gCenter = Vector3.new(math.cos(gAng) * 46, 0.78, math.sin(gAng) * 46)
+		local gCF = CFrame.lookAt(gCenter, Vector3.new(0, 0.78, 0))
+
+		local ventWell = _makePart({
+			name = "PitSteamGrate_" .. tostring(i),
+			size = Vector3.new(6.2, 0.18, 6.2),
+			cf = gCF,
+			color = Color3.fromRGB(20, 24, 30),
+			material = Enum.Material.Metal,
+			parent = arena,
+			canCollide = false,
+		})
+		ventWell.CanQuery = false
+
+		for barIdx = -2, 2 do
+			local grateBar = _makePart({
+				name = "SteamGrateBar_" .. tostring(i) .. "_" .. tostring(barIdx),
+				size = Vector3.new(6.4, 0.24, 0.42),
+				cf = gCF * CFrame.new(0, 0.08, barIdx * 1.15),
+				color = Color3.fromRGB(64, 70, 80),
+				material = Enum.Material.DiamondPlate,
+				parent = arena,
+				canCollide = false,
+			})
+			grateBar.CanQuery = false
+		end
+
+		local steam = Instance.new("ParticleEmitter")
+		steam.Name = "PitSteamEmitter"
+		steam.Color = ColorSequence.new(Color3.fromRGB(210, 220, 230), Color3.fromRGB(155, 165, 175))
+		steam.Size = NumberSequence.new({
+			NumberSequenceKeypoint.new(0, 1.3),
+			NumberSequenceKeypoint.new(0.5, 3.0),
+			NumberSequenceKeypoint.new(1, 4.8),
+		})
+		steam.Transparency = NumberSequence.new({
+			NumberSequenceKeypoint.new(0, 0.72),
+			NumberSequenceKeypoint.new(0.45, 0.82),
+			NumberSequenceKeypoint.new(1, 1),
+		})
+		steam.Lifetime = NumberRange.new(2, 3.5)
+		steam.Rate = 6
+		steam.Speed = NumberRange.new(3.5, 6.0)
+		steam.SpreadAngle = Vector2.new(14, 14)
+		steam.EmissionDirection = Enum.NormalId.Top
+		steam.LightEmission = 0.08
+		steam.Parent = ventWell
+	end
 
 	-- 4 leuchtende Schlacke-/Säure-Kanäle + Stahl-Brücken
 	for i = 1, 4 do
@@ -1155,11 +2084,11 @@ function WorldBuilderService.init(): ()
 		end
 	end)
 
-	-- Leaderboard-Update alle 3s
+	-- Leaderboard-Update alle 3s (aktualisiert Front- & Back-Tafel)
 	task.spawn(function()
 		while true do
 			task.wait(3)
-			if _leaderboardLabel and _leaderboardLabel.Parent then
+			if #_leaderboardLabels > 0 then
 				local entries: { { name: string, cash: number, passive: number } } = {}
 				for _, p in ipairs(Players:GetPlayers()) do
 					local s = PlayerDataService.get(p)
@@ -1179,7 +2108,12 @@ function WorldBuilderService.init(): ()
 					local e = entries[idx]
 					table.insert(lines, string.format("#%d %s — $%d (+$%d/s)", idx, e.name, e.cash, e.passive))
 				end
-				_leaderboardLabel.Text = table.concat(lines, "\n")
+				local boardText = table.concat(lines, "\n")
+				for _, lbl in ipairs(_leaderboardLabels) do
+					if lbl.Parent then
+						lbl.Text = boardText
+					end
+				end
 			end
 		end
 	end)

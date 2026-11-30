@@ -294,12 +294,12 @@ local function _buildTurret(folder: Folder, name: string, turretPos: Vector3): R
 	indicatorLight.Range = 20
 	indicatorLight.Parent = indicatorPart
 
-	-- BillboardGui (MaxDistance = 48, AlwaysOnTop = false)
+	-- BillboardGui (MaxDistance = 32, AlwaysOnTop = false)
 	local bb = Instance.new("BillboardGui")
 	bb.Name = "RailgunBillboard"
-	bb.Size = UDim2.fromOffset(172, 36)
-	bb.StudsOffset = Vector3.new(0, 3.6, 0)
-	bb.MaxDistance = 48
+	bb.Size = UDim2.fromOffset(148, 30)
+	bb.StudsOffset = Vector3.new(0, 3.4, 0)
+	bb.MaxDistance = 32
 	bb.AlwaysOnTop = false
 	bb.Parent = breech
 

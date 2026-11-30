@@ -256,6 +256,23 @@ export type CrewUpdatePayload = {
 	availableCrews: { CrewSummary },
 }
 
+export type CannonStatePayload = {
+	leftHp: number,
+	leftMaxHp: number,
+	leftAlive: boolean,
+	rightHp: number,
+	rightMaxHp: number,
+	rightAlive: boolean,
+	mortarDisabled: boolean,
+}
+
+export type TitanAnimEventPayload = {
+	animKind: string,
+	duration: number,
+	intensity: number,
+	side: string?,
+}
+
 local REMOTE_NAMES: { string } = {
 	"CutBreakGroup",
 	"PickupScrap",
@@ -315,6 +332,8 @@ local REMOTE_NAMES: { string } = {
 	"RailgunFireVfx",
 	"CoopSynergyState",
 	"BossIntroEvent",
+	"CannonStateSync",
+	"TitanAnimEvent",
 }
 
 local Remotes = {}

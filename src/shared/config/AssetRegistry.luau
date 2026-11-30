@@ -40,6 +40,9 @@ AssetRegistry.NAMES = table.freeze({
 	ScrapCoil = "ScrapCoil",
 	ScrapFuelPod = "ScrapFuelPod",
 	ScrapCrawler = "ScrapCrawler",
+	CannonWeaponModule = "CannonWeaponModule",
+	HubFusionReactor = "HubFusionReactor",
+	HubForgeStation = "HubForgeStation",
 })
 
 export type CloneVisualOptions = {

@@ -34,6 +34,24 @@ local _audioEngineResolved = false
 local _audioEngine: AudioEngineLike? = nil
 local _fovPulseToken = 0
 local _activeFovTween: Tween? = nil
+local _activeMortarConns: { RBXScriptConnection } = {}
+
+local function _isLowVfx(): boolean
+	return _localPlayer:GetAttribute("LowVfxMode") == true or Workspace:GetAttribute("LowVfxMode") == true
+end
+
+local function _trackMortarConn(conn: RBXScriptConnection): ()
+	table.insert(_activeMortarConns, conn)
+end
+
+local function _untrackMortarConn(conn: RBXScriptConnection): ()
+	for i = #_activeMortarConns, 1, -1 do
+		if _activeMortarConns[i] == conn then
+			table.remove(_activeMortarConns, i)
+			break
+		end
+	end
+end
 
 local function _getAudioEngine(): AudioEngineLike?
 	if _audioEngineResolved then
@@ -184,9 +202,312 @@ local function _spawnLaserSweepTelegraph(payload: Remotes.BossAttackTelegraphPay
 	end)
 end
 
+local function _spawnMortarImpactBurst(targetPos: Vector3, radius: number, accentColor: Color3): ()
+	local folder = _ensureVfxFolder()
+	local floorPos = targetPos + Vector3.new(0, 0.25, 0)
+	local fieryColor = Color3.fromRGB(255, 110, 35):Lerp(accentColor, 0.35)
+	local craterDiameter = math.max(8, radius * 2.1)
+
+	-- Crater flash ring expanding across impact zone
+	local craterRing = Instance.new("Part")
+	craterRing.Name = "MortarCraterFlashRing"
+	craterRing.Shape = Enum.PartType.Cylinder
+	craterRing.Material = Enum.Material.Neon
+	craterRing.Color = Color3.fromRGB(255, 225, 130)
+	craterRing.Anchored = true
+	craterRing.CanCollide = false
+	craterRing.CanQuery = false
+	craterRing.CastShadow = false
+	craterRing.Transparency = 0.08
+	craterRing.Size = Vector3.new(0.45, 3.2, 3.2)
+	craterRing.CFrame = CFrame.new(floorPos) * CFrame.Angles(0, 0, math.rad(90))
+	craterRing.Parent = folder
+
+	local craterLight = Instance.new("PointLight")
+	craterLight.Name = "MortarCraterLight"
+	craterLight.Color = fieryColor
+	craterLight.Brightness = 11
+	craterLight.Range = math.max(24, radius * 2.2)
+	craterLight.Parent = craterRing
+
+	local ringInfo = TweenInfo.new(0.46, Enum.EasingStyle.Quad, Enum.EasingDirection.Out)
+	TweenService:Create(craterLight, ringInfo, { Brightness = 0, Range = 6 }):Play()
+	local craterTween = TweenService:Create(craterRing, ringInfo, {
+		Size = Vector3.new(0.18, craterDiameter, craterDiameter),
+		Color = fieryColor,
+		Transparency = 1,
+	})
+	craterTween:Play()
+	craterTween.Completed:Connect(function()
+		if craterRing.Parent then
+			craterRing:Destroy()
+		end
+	end)
+	task.delay(0.65, function()
+		if craterRing.Parent then
+			craterRing:Destroy()
+		end
+	end)
+
+	-- Molten splash flash core
+	local splashCore = Instance.new("Part")
+	splashCore.Name = "MortarSplashCore"
+	splashCore.Shape = Enum.PartType.Ball
+	splashCore.Material = Enum.Material.Neon
+	splashCore.Color = Color3.fromRGB(255, 195, 75)
+	splashCore.Anchored = true
+	splashCore.CanCollide = false
+	splashCore.CanQuery = false
+	splashCore.CastShadow = false
+	splashCore.Transparency = 0.05
+	splashCore.Size = Vector3.new(3.0, 3.0, 3.0)
+	splashCore.Position = floorPos + Vector3.new(0, 1.0, 0)
+	splashCore.Parent = folder
+
+	if not _isLowVfx() then
+		local splashEmitter = Instance.new("ParticleEmitter")
+		splashEmitter.Name = "MoltenSplashParticles"
+		splashEmitter.Color = ColorSequence.new({
+			ColorSequenceKeypoint.new(0, Color3.fromRGB(255, 240, 140)),
+			ColorSequenceKeypoint.new(0.45, Color3.fromRGB(255, 115, 30)),
+			ColorSequenceKeypoint.new(1, Color3.fromRGB(165, 30, 15)),
+		})
+		splashEmitter.LightEmission = 1
+		splashEmitter.Size = NumberSequence.new({
+			NumberSequenceKeypoint.new(0, 1.1),
+			NumberSequenceKeypoint.new(0.6, 0.7),
+			NumberSequenceKeypoint.new(1, 0.1),
+		})
+		splashEmitter.Transparency = NumberSequence.new({
+			NumberSequenceKeypoint.new(0, 0.05),
+			NumberSequenceKeypoint.new(1, 1),
+		})
+		splashEmitter.Lifetime = NumberRange.new(0.35, 0.75)
+		splashEmitter.Rate = 0
+		splashEmitter.Speed = NumberRange.new(18, 42)
+		splashEmitter.SpreadAngle = Vector2.new(75, 75)
+		splashEmitter.EmissionDirection = Enum.NormalId.Top
+		splashEmitter.Acceleration = Vector3.new(0, -68, 0)
+		splashEmitter.Parent = splashCore
+		splashEmitter:Emit(28)
+
+		-- Small arcing molten slag droplets
+		for i = 1, 5 do
+			local angle = (i / 5) * math.pi * 2 + _rng:NextNumber(-0.35, 0.35)
+			local dir = Vector3.new(math.cos(angle), 0, math.sin(angle))
+			local drop = Instance.new("Part")
+			drop.Name = "MortarSlagDroplet"
+			drop.Shape = Enum.PartType.Ball
+			drop.Material = Enum.Material.Neon
+			drop.Color = if i % 2 == 0 then Color3.fromRGB(255, 200, 75) else fieryColor
+			drop.Size = Vector3.new(0.7, 0.7, 0.7)
+			drop.Anchored = false
+			drop.CanCollide = false
+			drop.CanQuery = false
+			drop.CastShadow = false
+			drop.Position = floorPos + Vector3.new(0, 1.2, 0)
+			drop.Parent = folder
+			drop.AssemblyLinearVelocity = dir * _rng:NextNumber(14, 28) + Vector3.new(0, _rng:NextNumber(18, 32), 0)
+			task.delay(0.85, function()
+				if drop.Parent then
+					drop:Destroy()
+				end
+			end)
+		end
+	end
+
+	local splashInfo = TweenInfo.new(0.32, Enum.EasingStyle.Quad, Enum.EasingDirection.Out)
+	local splashTween = TweenService:Create(splashCore, splashInfo, {
+		Size = Vector3.new(craterDiameter * 0.52, craterDiameter * 0.42, craterDiameter * 0.52),
+		Position = floorPos + Vector3.new(0, 2.8, 0),
+		Color = fieryColor,
+		Transparency = 1,
+	})
+	splashTween:Play()
+	task.delay(0.95, function()
+		if splashCore.Parent then
+			splashCore:Destroy()
+		end
+	end)
+
+	-- Proximity camera shake, SFX & haptics
+	local character = _localPlayer.Character
+	local hrp = if character then character:FindFirstChild("HumanoidRootPart") else nil
+	if hrp and hrp:IsA("BasePart") then
+		local dist = (hrp.Position - targetPos).Magnitude
+		local feelRange = math.max(38, radius * 3.0)
+		if dist <= feelRange then
+			local falloff = 1 - (dist / feelRange) * 0.65
+			FeedbackController.shake(0.6 * falloff, 0.28)
+			FeedbackController.playSfx("TITAN_IMPACT")
+			local audioEngine = _getAudioEngine()
+			if audioEngine then
+				audioEngine.pulseHaptic(0.65 * falloff, 0.18)
+			end
+		end
+	end
+end
+
+local function _spawnSlagMortarProjectile(payload: Remotes.BossAttackTelegraphPayload): ()
+	local folder = _ensureVfxFolder()
+	local origin = payload.origin
+	local targetPos = payload.targetPos or payload.origin
+	local duration = math.max(0.25, payload.duration)
+	local accentColor = payload.accentColor or Color3.fromRGB(255, 85, 45)
+	local lowVfx = _isLowVfx()
+
+	-- Quadratic Bezier control point so exact arc apex at t=0.5 equals max(origin.Y, targetPos.Y) + 28
+	local p0 = origin
+	local p2 = targetPos + Vector3.new(0, 0.6, 0)
+	local peakY = math.max(origin.Y, targetPos.Y) + 28
+	local controlY = 2 * peakY - (p0.Y + p2.Y) * 0.5
+	local p1 = Vector3.new((p0.X + p2.X) * 0.5, controlY, (p0.Z + p2.Z) * 0.5)
+
+	local shell = Instance.new("Part")
+	shell.Name = "SlagMortarProjectile"
+	shell.Shape = Enum.PartType.Ball
+	shell.Material = Enum.Material.Neon
+	shell.Color = Color3.fromRGB(255, 165, 45):Lerp(accentColor, 0.35)
+	shell.Size = Vector3.new(2.4, 2.4, 2.4)
+	shell.Anchored = true
+	shell.CanCollide = false
+	shell.CanQuery = false
+	shell.CastShadow = false
+	shell.CFrame = CFrame.new(p0)
+	shell.Parent = folder
+
+	local shellLight = Instance.new("PointLight")
+	shellLight.Name = "MortarShellLight"
+	shellLight.Color = Color3.fromRGB(255, 130, 40)
+	shellLight.Brightness = 6
+	shellLight.Range = 22
+	shellLight.Parent = shell
+
+	local att0 = Instance.new("Attachment")
+	att0.Position = Vector3.new(0, 0.9, 0)
+	att0.Parent = shell
+
+	local att1 = Instance.new("Attachment")
+	att1.Position = Vector3.new(0, -0.9, 0)
+	att1.Parent = shell
+
+	local trail = Instance.new("Trail")
+	trail.Name = "MortarEmberTrail"
+	trail.Attachment0 = att0
+	trail.Attachment1 = att1
+	trail.Color = ColorSequence.new({
+		ColorSequenceKeypoint.new(0, Color3.fromRGB(255, 235, 130)),
+		ColorSequenceKeypoint.new(0.45, Color3.fromRGB(255, 115, 30)),
+		ColorSequenceKeypoint.new(1, Color3.fromRGB(185, 35, 20)),
+	})
+	trail.LightEmission = 1
+	trail.Lifetime = 0.36
+	trail.Transparency = NumberSequence.new({
+		NumberSequenceKeypoint.new(0, 0.08),
+		NumberSequenceKeypoint.new(1, 1),
+	})
+	trail.WidthScale = NumberSequence.new({
+		NumberSequenceKeypoint.new(0, 1),
+		NumberSequenceKeypoint.new(1, 0.12),
+	})
+	trail.Parent = shell
+
+	local emberEmitter: ParticleEmitter? = nil
+	if not lowVfx then
+		local emitter = Instance.new("ParticleEmitter")
+		emitter.Name = "MortarEmberSparks"
+		emitter.Color = ColorSequence.new({
+			ColorSequenceKeypoint.new(0, Color3.fromRGB(255, 230, 120)),
+			ColorSequenceKeypoint.new(1, Color3.fromRGB(255, 75, 25)),
+		})
+		emitter.LightEmission = 1
+		emitter.Size = NumberSequence.new({
+			NumberSequenceKeypoint.new(0, 0.55),
+			NumberSequenceKeypoint.new(1, 0.08),
+		})
+		emitter.Transparency = NumberSequence.new(0.1, 1)
+		emitter.Lifetime = NumberRange.new(0.22, 0.45)
+		emitter.Rate = 32
+		emitter.Speed = NumberRange.new(2, 7)
+		emitter.SpreadAngle = Vector2.new(180, 180)
+		emitter.Acceleration = Vector3.new(0, -18, 0)
+		emitter.Parent = shell
+		emberEmitter = emitter
+	end
+
+	local elapsed = 0
+	local finished = false
+	local moveConn: RBXScriptConnection
+
+	local function finishProjectile(triggerImpact: boolean): ()
+		if finished then
+			return
+		end
+		finished = true
+		if moveConn.Connected then
+			moveConn:Disconnect()
+		end
+		_untrackMortarConn(moveConn)
+
+		if triggerImpact then
+			_spawnMortarImpactBurst(targetPos, payload.radius, accentColor)
+		end
+
+		if shell.Parent then
+			shell.Transparency = 1
+			shellLight.Enabled = false
+			trail.Enabled = false
+			if emberEmitter then
+				emberEmitter.Enabled = false
+			end
+			task.delay(0.4, function()
+				if shell.Parent then
+					shell:Destroy()
+				end
+			end)
+		end
+	end
+
+	moveConn = RunService.Heartbeat:Connect(function(dt: number)
+		if not shell.Parent then
+			finishProjectile(false)
+			return
+		end
+
+		elapsed += dt
+		local t = math.clamp(elapsed / duration, 0, 1)
+		local inv = 1 - t
+		local pos = (p0 * (inv * inv)) + (p1 * (2 * inv * t)) + (p2 * (t * t))
+		local tangent = ((p1 - p0) * (2 * inv)) + ((p2 - p1) * (2 * t))
+
+		if tangent.Magnitude > 0.05 then
+			shell.CFrame = CFrame.lookAt(pos, pos + tangent)
+		else
+			shell.CFrame = CFrame.new(pos)
+		end
+
+		if t >= 1 then
+			finishProjectile(true)
+		end
+	end)
+	_trackMortarConn(moveConn)
+
+	-- Deterministic fallback cleanup in case frame delta stalls
+	task.delay(duration + 0.6, function()
+		if not finished then
+			finishProjectile(false)
+		elseif shell.Parent then
+			shell:Destroy()
+		end
+	end)
+end
+
 local function _handleBossAttackTelegraph(payload: Remotes.BossAttackTelegraphPayload): ()
 	if payload.kind == "LaserSweep" then
 		_spawnLaserSweepTelegraph(payload)
+	elseif payload.kind == "SlagMortar" then
+		_spawnRingTelegraph(payload)
+		_spawnSlagMortarProjectile(payload)
 	else
 		_spawnRingTelegraph(payload)
 	end
@@ -618,6 +939,23 @@ function CombatVfxController.init(): ()
 	Remotes.get("DamageNumber").OnClientEvent:Connect(_handleDamageNumber)
 	Remotes.get("CutVfx").OnClientEvent:Connect(_handleCutVfx)
 	Remotes.get("RailgunFireVfx").OnClientEvent:Connect(_handleRailgunFireVfx)
+
+	Players.PlayerRemoving:Connect(function(player: Player)
+		if player ~= _localPlayer then
+			return
+		end
+		for i = #_activeMortarConns, 1, -1 do
+			local conn = _activeMortarConns[i]
+			if conn.Connected then
+				conn:Disconnect()
+			end
+			_activeMortarConns[i] = nil
+		end
+		if _vfxFolder and _vfxFolder.Parent then
+			_vfxFolder:Destroy()
+		end
+		_vfxFolder = nil
+	end)
 end
 
 return CombatVfxController

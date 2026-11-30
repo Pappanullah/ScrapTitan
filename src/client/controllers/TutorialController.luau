@@ -3,6 +3,7 @@
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
+local TweenService = game:GetService("TweenService")
 local Workspace = game:GetService("Workspace")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
@@ -184,23 +185,39 @@ function TutorialController.init(): ()
 	gui.Name = "ScrapTitanTutorialGui"
 	gui.ResetOnSpawn = false
 	gui.IgnoreGuiInset = false
+	gui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
+	gui.ScreenInsets = Enum.ScreenInsets.DeviceSafeInsets
 	gui.Parent = playerGui
 
+	local uiScale = Instance.new("UIScale")
+	uiScale.Parent = gui
+	local function _updateScale(): ()
+		local cam = Workspace.CurrentCamera
+		local w = if cam then cam.ViewportSize.X else 1280
+		uiScale.Scale = if w < 820 then 0.75 elseif w < 1100 then 0.88 else 1.0
+	end
+	_updateScale()
+	if Workspace.CurrentCamera then
+		Workspace.CurrentCamera:GetPropertyChangedSignal("ViewportSize"):Connect(_updateScale)
+	end
+
 	local banner = Instance.new("Frame")
-	banner.Size = UDim2.fromOffset(500, 48)
-	banner.Position = UDim2.new(0.5, -250, 0, 66)
+	banner.Name = "TutorialBanner"
+	banner.Size = UDim2.fromOffset(500, 52)
+	banner.Position = UDim2.new(0.5, -250, 0, 112)
 	banner.BackgroundColor3 = UiTheme.COLORS.BG_DARK
-	banner.BackgroundTransparency = 0.1
+	banner.BackgroundTransparency = 0.08
 	banner.Visible = false
 	banner.Parent = gui
 	UiTheme.stylePanel(banner, UiTheme.COLORS.CYAN, 10)
 	_bannerFrame = banner
 
 	local label = Instance.new("TextLabel")
-	label.Size = UDim2.new(1, -118, 1, -8)
-	label.Position = UDim2.fromOffset(10, 4)
+	label.Size = UDim2.new(1, -124, 1, -8)
+	label.Position = UDim2.fromOffset(12, 4)
 	label.BackgroundTransparency = 1
 	label.Font = Enum.Font.GothamBold
+	label.TextScaled = false
 	label.TextSize = 13
 	label.TextWrapped = true
 	label.TextXAlignment = Enum.TextXAlignment.Left
@@ -210,15 +227,41 @@ function TutorialController.init(): ()
 	_stepLabel = label
 
 	local skipBtn = Instance.new("TextButton")
-	skipBtn.Size = UDim2.fromOffset(96, 30)
-	skipBtn.Position = UDim2.new(1, -104, 0.5, -15)
-	skipBtn.BackgroundColor3 = UiTheme.COLORS.BG_CARD
+	skipBtn.Name = "SkipButton"
+	skipBtn.Size = UDim2.fromOffset(102, 32)
+	skipBtn.Position = UDim2.new(1, -110, 0.5, -16)
+	skipBtn.BackgroundColor3 = Color3.fromRGB(43, 53, 72)
+	skipBtn.AutoButtonColor = false
 	skipBtn.Font = Enum.Font.GothamBold
-	skipBtn.TextSize = 11
-	skipBtn.TextColor3 = UiTheme.COLORS.TEXT_DIM
+	skipBtn.TextScaled = false
+	skipBtn.TextSize = 12
+	skipBtn.TextColor3 = Color3.fromRGB(238, 243, 255)
 	skipBtn.Text = "Überspringen"
 	skipBtn.Parent = banner
-	UiTheme.stylePanel(skipBtn, UiTheme.COLORS.TEXT_DIM, 6)
+	Instance.new("UICorner", skipBtn).CornerRadius = UDim.new(0, 7)
+
+	local skipStroke = Instance.new("UIStroke")
+	skipStroke.Color = Color3.fromRGB(98, 152, 184)
+	skipStroke.Thickness = 1
+	skipStroke.Transparency = 0.15
+	skipStroke.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+	skipStroke.Parent = skipBtn
+
+	local skipHoverTween = TweenInfo.new(0.12, Enum.EasingStyle.Quad, Enum.EasingDirection.Out)
+	skipBtn.MouseEnter:Connect(function()
+		TweenService:Create(skipBtn, skipHoverTween, { BackgroundColor3 = Color3.fromRGB(56, 70, 94) }):Play()
+		TweenService:Create(skipStroke, skipHoverTween, {
+			Color = Color3.fromRGB(130, 215, 245),
+			Transparency = 0,
+		}):Play()
+	end)
+	skipBtn.MouseLeave:Connect(function()
+		TweenService:Create(skipBtn, skipHoverTween, { BackgroundColor3 = Color3.fromRGB(43, 53, 72) }):Play()
+		TweenService:Create(skipStroke, skipHoverTween, {
+			Color = Color3.fromRGB(98, 152, 184),
+			Transparency = 0.15,
+		}):Play()
+	end)
 	UiTheme.addButtonJuice(skipBtn)
 
 	skipBtn.Activated:Connect(function()

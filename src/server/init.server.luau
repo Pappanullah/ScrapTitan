@@ -122,4 +122,4 @@ TitanShieldService.init()
 PitRailgunService.init()
 CoopExtractionService.init()
 
-print(string.format("[ScrapTitan/Server] %s v%s — Overhaul 21 Boss Intro, Co-op Synergy, Floodlights & Clean HUD bereit.", GameInfo.NAME, GameInfo.VERSION))
+print(string.format("[ScrapTitan/Server] %s v%s — Overhaul 22 Destructible Cannons, Titan Rig Events, Bazaar Hub & Clean Docks bereit.", GameInfo.NAME, GameInfo.VERSION))

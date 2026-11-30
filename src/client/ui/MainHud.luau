@@ -130,28 +130,31 @@ function MainHud.init(
 		end
 	end
 
-	-- 1. Top Center: Titan Boss-Balken + Säure/Alarm-Banner
+	-- 1. Top Center: Titan Boss-Balken + Schulterkanonen + Schild/Alarm-Banner
 	local titanFrame = Instance.new("Frame")
-	titanFrame.Size = UDim2.fromOffset(440, 50)
-	titanFrame.Position = UDim2.new(0.5, -220, 0, 10)
+	titanFrame.Name = "TitanBossFrame"
+	titanFrame.Size = UDim2.fromOffset(440, 42)
+	titanFrame.Position = UDim2.new(0.5, -220, 0, 8)
 	titanFrame.BackgroundColor3 = UiTheme.COLORS.BG_DARK
-	titanFrame.BackgroundTransparency = 0.15
+	titanFrame.BackgroundTransparency = 0.14
 	titanFrame.Parent = screenGui
 	UiTheme.stylePanel(titanFrame, UiTheme.COLORS.OCHRE, 10)
 
 	local titanLabel = Instance.new("TextLabel")
-	titanLabel.Size = UDim2.new(1, -16, 0.56, 0)
+	titanLabel.Size = UDim2.new(1, -16, 0, 22)
 	titanLabel.Position = UDim2.fromOffset(8, 2)
 	titanLabel.BackgroundTransparency = 1
 	titanLabel.Text = "ROST-KOLOSS — 100%"
 	titanLabel.TextColor3 = UiTheme.COLORS.TEXT_MAIN
-	titanLabel.TextScaled = true
+	titanLabel.TextScaled = false
+	titanLabel.TextSize = 15
+	titanLabel.TextTruncate = Enum.TextTruncate.AtEnd
 	titanLabel.Font = Enum.Font.GothamBold
 	titanLabel.Parent = titanFrame
 
 	local barBg = Instance.new("Frame")
-	barBg.Size = UDim2.new(1, -18, 0.28, 0)
-	barBg.Position = UDim2.new(0, 9, 0.64, 0)
+	barBg.Size = UDim2.new(1, -18, 0, 10)
+	barBg.Position = UDim2.fromOffset(9, 27)
 	barBg.BackgroundColor3 = UiTheme.COLORS.BG_CARD
 	barBg.Parent = titanFrame
 	Instance.new("UICorner", barBg).CornerRadius = UDim.new(0, 4)
@@ -162,15 +165,131 @@ function MainHud.init(
 	titanBarFill.Parent = barBg
 	Instance.new("UICorner", titanBarFill).CornerRadius = UDim.new(0, 4)
 
+	-- 1b. Twin Destructible Shoulder Cannon Sub-Bars (Y = 54..76)
+	local cannonSubBarRow = Instance.new("Frame")
+	cannonSubBarRow.Name = "CannonSubBarRow"
+	cannonSubBarRow.AnchorPoint = Vector2.new(0.5, 0)
+	cannonSubBarRow.Position = UDim2.new(0.5, 0, 0, 54)
+	cannonSubBarRow.Size = UDim2.fromOffset(390, 22)
+	cannonSubBarRow.BackgroundTransparency = 1
+	cannonSubBarRow.ZIndex = 11
+	cannonSubBarRow.Visible = true
+	cannonSubBarRow.Parent = screenGui
+
+	type CannonPillRefs = {
+		frame: Frame,
+		fill: Frame,
+		label: TextLabel,
+		stroke: UIStroke,
+	}
+
+	local function _createCannonPill(name: string, xOffset: number, defaultText: string): CannonPillRefs
+		local pill = Instance.new("Frame")
+		pill.Name = name
+		pill.Position = UDim2.fromOffset(xOffset, 0)
+		pill.Size = UDim2.fromOffset(188, 22)
+		pill.BackgroundColor3 = UiTheme.COLORS.BG_DARK
+		pill.BackgroundTransparency = 0.14
+		pill.ClipsDescendants = true
+		pill.ZIndex = 11
+		pill.Parent = cannonSubBarRow
+		Instance.new("UICorner", pill).CornerRadius = UDim.new(0, 6)
+
+		local stroke = Instance.new("UIStroke")
+		stroke.Color = Color3.fromRGB(245, 118, 48)
+		stroke.Thickness = 1.4
+		stroke.Transparency = 0.18
+		stroke.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+		stroke.Parent = pill
+
+		local fill = Instance.new("Frame")
+		fill.Name = "Fill"
+		fill.Size = UDim2.fromScale(1, 1)
+		fill.BackgroundColor3 = Color3.fromRGB(240, 102, 42)
+		fill.BackgroundTransparency = 0.18
+		fill.BorderSizePixel = 0
+		fill.ZIndex = 12
+		fill.Parent = pill
+		Instance.new("UICorner", fill).CornerRadius = UDim.new(0, 6)
+
+		local fillGrad = Instance.new("UIGradient")
+		fillGrad.Rotation = 90
+		fillGrad.Color = ColorSequence.new({
+			ColorSequenceKeypoint.new(0, Color3.fromRGB(255, 195, 145)),
+			ColorSequenceKeypoint.new(1, Color3.fromRGB(215, 72, 45)),
+		})
+		fillGrad.Parent = fill
+
+		local lbl = Instance.new("TextLabel")
+		lbl.Name = "Label"
+		lbl.Size = UDim2.new(1, -10, 1, 0)
+		lbl.Position = UDim2.fromOffset(5, 0)
+		lbl.BackgroundTransparency = 1
+		lbl.Font = Enum.Font.GothamBold
+		lbl.TextScaled = false
+		lbl.TextSize = 11
+		lbl.TextColor3 = UiTheme.COLORS.TEXT_MAIN
+		lbl.Text = defaultText
+		lbl.TextTruncate = Enum.TextTruncate.AtEnd
+		lbl.ZIndex = 13
+		lbl.Parent = pill
+
+		return {
+			frame = pill,
+			fill = fill,
+			label = lbl,
+			stroke = stroke,
+		}
+	end
+
+	local leftCannonPill = _createCannonPill("LeftCannonPill", 0, "L-KANONE 100%")
+	local rightCannonPill = _createCannonPill("RightCannonPill", 202, "R-KANONE 100%")
+
+	local mortarDisabledPill = Instance.new("TextLabel")
+	mortarDisabledPill.Name = "MortarDisabledPill"
+	mortarDisabledPill.AnchorPoint = Vector2.new(0.5, 0)
+	mortarDisabledPill.Position = UDim2.fromScale(0.5, 0)
+	mortarDisabledPill.Size = UDim2.fromOffset(310, 22)
+	mortarDisabledPill.BackgroundColor3 = Color3.fromRGB(16, 42, 32)
+	mortarDisabledPill.BackgroundTransparency = 0.1
+	mortarDisabledPill.Font = Enum.Font.GothamBold
+	mortarDisabledPill.TextScaled = false
+	mortarDisabledPill.TextSize = 11
+	mortarDisabledPill.TextColor3 = Color3.fromRGB(215, 255, 192)
+	mortarDisabledPill.Text = "✓ SCHULTERKANONEN ZERSTÖRT — MÖRSER AUS!"
+	mortarDisabledPill.TextTruncate = Enum.TextTruncate.AtEnd
+	mortarDisabledPill.ZIndex = 12
+	mortarDisabledPill.Visible = false
+	mortarDisabledPill.Parent = cannonSubBarRow
+	Instance.new("UICorner", mortarDisabledPill).CornerRadius = UDim.new(0, 6)
+
+	local mortarDisabledStroke = Instance.new("UIStroke")
+	mortarDisabledStroke.Color = Color3.fromRGB(115, 245, 155)
+	mortarDisabledStroke.Thickness = 1.6
+	mortarDisabledStroke.Transparency = 0.08
+	mortarDisabledStroke.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+	mortarDisabledStroke.Parent = mortarDisabledPill
+
+	local mortarDisabledGrad = Instance.new("UIGradient")
+	mortarDisabledGrad.Color = ColorSequence.new({
+		ColorSequenceKeypoint.new(0, Color3.fromRGB(140, 255, 185)),
+		ColorSequenceKeypoint.new(0.5, Color3.fromRGB(255, 232, 130)),
+		ColorSequenceKeypoint.new(1, Color3.fromRGB(140, 255, 185)),
+	})
+	mortarDisabledGrad.Parent = mortarDisabledStroke
+
+	-- 1c. Titan Shield Banner (Y = 80..104)
 	local titanShieldPill = Instance.new("TextLabel")
 	titanShieldPill.Name = "TitanShieldPill"
-	titanShieldPill.Size = UDim2.fromOffset(480, 28)
-	titanShieldPill.Position = UDim2.new(0.5, -240, 0, 64)
+	titanShieldPill.Size = UDim2.fromOffset(480, 24)
+	titanShieldPill.Position = UDim2.new(0.5, -240, 0, 80)
 	titanShieldPill.BackgroundColor3 = Color3.fromRGB(28, 16, 44)
 	titanShieldPill.BackgroundTransparency = 0.12
 	titanShieldPill.Text = "⚡ TITAN-SCHILD AKTIV (50%) — ZERSTÖRE PYLONE ODER NUTZE RAILGUNS!"
 	titanShieldPill.TextColor3 = Color3.fromRGB(238, 198, 255)
-	titanShieldPill.TextScaled = true
+	titanShieldPill.TextScaled = false
+	titanShieldPill.TextSize = 12
+	titanShieldPill.TextTruncate = Enum.TextTruncate.AtEnd
 	titanShieldPill.Font = Enum.Font.GothamBold
 	titanShieldPill.ZIndex = 12
 	titanShieldPill.Visible = false
@@ -182,11 +301,6 @@ function MainHud.init(
 	shieldPillPadding.PaddingRight = UDim.new(0, 10)
 	shieldPillPadding.Parent = titanShieldPill
 
-	local shieldPillSizeConstraint = Instance.new("UITextSizeConstraint")
-	shieldPillSizeConstraint.MaxTextSize = 13
-	shieldPillSizeConstraint.MinTextSize = 9
-	shieldPillSizeConstraint.Parent = titanShieldPill
-
 	local shieldPillStroke = titanShieldPill:FindFirstChildOfClass("UIStroke")
 	if shieldPillStroke then
 		shieldPillStroke.Thickness = 2
@@ -195,11 +309,13 @@ function MainHud.init(
 
 	local alarmBanner = Instance.new("TextLabel")
 	alarmBanner.Size = UDim2.fromOffset(440, 26)
-	alarmBanner.Position = UDim2.new(0.5, -220, 0, 66)
+	alarmBanner.Position = UDim2.new(0.5, -220, 0, 108)
 	alarmBanner.BackgroundColor3 = UiTheme.COLORS.RED
 	alarmBanner.Text = "CORE ALARM AKTIV!"
 	alarmBanner.TextColor3 = Color3.fromRGB(255, 255, 255)
-	alarmBanner.TextScaled = true
+	alarmBanner.TextScaled = false
+	alarmBanner.TextSize = 12
+	alarmBanner.TextTruncate = Enum.TextTruncate.AtEnd
 	alarmBanner.Font = Enum.Font.GothamBold
 	alarmBanner.Visible = false
 	alarmBanner.Parent = screenGui
@@ -207,23 +323,42 @@ function MainHud.init(
 
 	local worldEventPill = Instance.new("TextLabel")
 	worldEventPill.Size = UDim2.fromOffset(440, 24)
-	worldEventPill.Position = UDim2.new(0.5, -220, 0, 96)
+	worldEventPill.Position = UDim2.new(0.5, -220, 0, 138)
 	worldEventPill.BackgroundColor3 = UiTheme.COLORS.BG_PANEL
 	worldEventPill.Text = ""
 	worldEventPill.TextColor3 = UiTheme.COLORS.OCHRE
-	worldEventPill.TextScaled = true
+	worldEventPill.TextScaled = false
+	worldEventPill.TextSize = 12
+	worldEventPill.TextTruncate = Enum.TextTruncate.AtEnd
 	worldEventPill.Font = Enum.Font.GothamBold
 	worldEventPill.Visible = false
 	worldEventPill.Parent = screenGui
 	UiTheme.stylePanel(worldEventPill, UiTheme.COLORS.OCHRE, 6)
 
+	local function _isTutorialBannerVisible(): boolean
+		local tutGui = playerGui:FindFirstChild("ScrapTitanTutorialGui")
+		local tutBanner = if tutGui then tutGui:FindFirstChild("TutorialBanner") else nil
+		return tutBanner ~= nil and tutBanner:IsA("GuiObject") and tutBanner.Visible
+	end
+
+	local function _avoidTutorialY(y: number, height: number): number
+		if _isTutorialBannerVisible() and y + height > 108 and y < 168 then
+			return 170
+		end
+		return y
+	end
+
 	local function _layoutTopBanners(): ()
-		local nextY = if titanShieldPill.Visible then 98 else 66
-		alarmBanner.Position = UDim2.new(0.5, -220, 0, nextY)
+		local nextY = if titanShieldPill.Visible then 108 elseif cannonSubBarRow.Visible then 80 else 54
 		if alarmBanner.Visible then
+			nextY = _avoidTutorialY(nextY, 26)
+			alarmBanner.Position = UDim2.new(0.5, -220, 0, nextY)
 			nextY += 30
 		end
-		worldEventPill.Position = UDim2.new(0.5, -220, 0, nextY)
+		if worldEventPill.Visible then
+			nextY = _avoidTutorialY(nextY, 24)
+			worldEventPill.Position = UDim2.new(0.5, -220, 0, nextY)
+		end
 	end
 
 	local shieldPulseTween: Tween? = nil
@@ -373,17 +508,85 @@ function MainHud.init(
 		{ id = "Daily", label = "DAILY", color = Color3.fromRGB(110, 245, 165) },
 		{ id = "Pass", label = "PASS", color = Color3.fromRGB(0, 235, 255) },
 	}
+	local railHoverTween = TweenInfo.new(0.12, Enum.EasingStyle.Quad, Enum.EasingDirection.Out)
+	local railPressTween = TweenInfo.new(0.08, Enum.EasingStyle.Quad, Enum.EasingDirection.Out)
 	for _, r in ipairs(railItems) do
 		local btn = Instance.new("TextButton")
 		btn.Size = UDim2.new(1, 0, 0, 30)
 		btn.BackgroundColor3 = UiTheme.COLORS.BG_PANEL
+		btn.AutoButtonColor = false
 		btn.Text = r.label
 		btn.TextColor3 = r.color
+		btn.TextScaled = false
 		btn.TextSize = 15
 		btn.Font = Enum.Font.GothamBold
 		btn.Parent = railFrame
 		UiTheme.stylePanel(btn, r.color, 8)
 		UiTheme.addButtonJuice(btn)
+
+		local railStroke = btn:FindFirstChildOfClass("UIStroke")
+		local baseBg = UiTheme.COLORS.BG_PANEL
+		local hoverBg = baseBg:Lerp(r.color, 0.22)
+		local pressBg = baseBg:Lerp(r.color, 0.38)
+		local brightStroke = r.color:Lerp(Color3.fromRGB(255, 255, 255), 0.35)
+		local brightText = r.color:Lerp(Color3.fromRGB(255, 255, 255), 0.28)
+		local isHovered = false
+
+		btn.MouseEnter:Connect(function()
+			isHovered = true
+			TweenService:Create(btn, railHoverTween, {
+				BackgroundColor3 = hoverBg,
+				TextColor3 = brightText,
+			}):Play()
+			if railStroke then
+				TweenService:Create(railStroke, railHoverTween, {
+					Color = brightStroke,
+					Transparency = 0.02,
+					Thickness = 2.1,
+				}):Play()
+			end
+		end)
+		btn.MouseLeave:Connect(function()
+			isHovered = false
+			TweenService:Create(btn, railHoverTween, {
+				BackgroundColor3 = baseBg,
+				TextColor3 = r.color,
+			}):Play()
+			if railStroke then
+				TweenService:Create(railStroke, railHoverTween, {
+					Color = r.color,
+					Transparency = 0.2,
+					Thickness = 1.6,
+				}):Play()
+			end
+		end)
+		btn.MouseButton1Down:Connect(function()
+			TweenService:Create(btn, railPressTween, {
+				BackgroundColor3 = pressBg,
+				TextColor3 = Color3.fromRGB(255, 255, 255),
+			}):Play()
+			if railStroke then
+				TweenService:Create(railStroke, railPressTween, {
+					Color = Color3.fromRGB(255, 255, 255),
+					Transparency = 0,
+					Thickness = 2.4,
+				}):Play()
+			end
+		end)
+		btn.MouseButton1Up:Connect(function()
+			TweenService:Create(btn, railHoverTween, {
+				BackgroundColor3 = if isHovered then hoverBg else baseBg,
+				TextColor3 = if isHovered then brightText else r.color,
+			}):Play()
+			if railStroke then
+				TweenService:Create(railStroke, railHoverTween, {
+					Color = if isHovered then brightStroke else r.color,
+					Transparency = if isHovered then 0.02 else 0.2,
+					Thickness = if isHovered then 2.1 else 1.6,
+				}):Play()
+			end
+		end)
+
 		btn.Activated:Connect(function()
 			_openExclusive(r.id)
 		end)
@@ -785,6 +988,118 @@ function MainHud.init(
 	toastLbl.Parent = screenGui
 	UiTheme.stylePanel(toastLbl, nil, 8)
 
+	-- 7b. Boss Attack Warning Countdown Pill (Bottom Center, zero overlap with Hotbar or Tutorial)
+	local bossWarnPill = Instance.new("Frame")
+	bossWarnPill.Name = "BossWarnPill"
+	bossWarnPill.AnchorPoint = Vector2.new(0.5, 1)
+	bossWarnPill.Position = UDim2.new(0.5, 0, 1, -152)
+	bossWarnPill.Size = UDim2.fromOffset(340, 28)
+	bossWarnPill.BackgroundColor3 = Color3.fromRGB(24, 16, 26)
+	bossWarnPill.BackgroundTransparency = 0.08
+	bossWarnPill.ZIndex = 16
+	bossWarnPill.Visible = false
+	bossWarnPill.Parent = screenGui
+	UiTheme.stylePanel(bossWarnPill, UiTheme.COLORS.RED, 8)
+
+	local bossWarnStroke = bossWarnPill:FindFirstChildOfClass("UIStroke")
+	if bossWarnStroke then
+		bossWarnStroke.Thickness = 2
+		bossWarnStroke.Transparency = 0.05
+	end
+
+	local bossWarnLbl = Instance.new("TextLabel")
+	bossWarnLbl.Name = "WarnLabel"
+	bossWarnLbl.Size = UDim2.new(1, -16, 1, -6)
+	bossWarnLbl.Position = UDim2.fromOffset(8, 1)
+	bossWarnLbl.BackgroundTransparency = 1
+	bossWarnLbl.Font = Enum.Font.GothamBold
+	bossWarnLbl.TextScaled = false
+	bossWarnLbl.TextSize = 12
+	bossWarnLbl.TextColor3 = Color3.fromRGB(255, 245, 245)
+	bossWarnLbl.Text = ""
+	bossWarnLbl.TextTruncate = Enum.TextTruncate.AtEnd
+	bossWarnLbl.ZIndex = 17
+	bossWarnLbl.Parent = bossWarnPill
+
+	local bossWarnTrack = Instance.new("Frame")
+	bossWarnTrack.Name = "CountdownTrack"
+	bossWarnTrack.Size = UDim2.new(1, -12, 0, 4)
+	bossWarnTrack.Position = UDim2.new(0, 6, 1, -5)
+	bossWarnTrack.BackgroundColor3 = Color3.fromRGB(38, 42, 54)
+	bossWarnTrack.BorderSizePixel = 0
+	bossWarnTrack.ZIndex = 17
+	bossWarnTrack.Parent = bossWarnPill
+	Instance.new("UICorner", bossWarnTrack).CornerRadius = UDim.new(1, 0)
+
+	local bossWarnFill = Instance.new("Frame")
+	bossWarnFill.Name = "CountdownFill"
+	bossWarnFill.Size = UDim2.fromScale(1, 1)
+	bossWarnFill.BackgroundColor3 = UiTheme.COLORS.RED
+	bossWarnFill.BorderSizePixel = 0
+	bossWarnFill.ZIndex = 18
+	bossWarnFill.Parent = bossWarnTrack
+	Instance.new("UICorner", bossWarnFill).CornerRadius = UDim.new(1, 0)
+
+	local function _layoutBottomPills(): ()
+		local toastOffsetY = if bossWarnPill.Visible
+			then -222
+			elseif coopSynergyPill.Visible then -172
+			else -134
+		toastLbl.Position = UDim2.new(0.5, -230, 1, toastOffsetY)
+	end
+
+	local BOSS_WARN_CUES: { [string]: string } = {
+		SeismicSlam = "⚠️ SEISMISCHER SCHLAG — SPRINGEN!",
+		SlagMortar = "🔥 MÖRSER-SALVE — AUSWEICHEN!",
+		MagnetPulse = "🧲 MAGNET-IMPULS!",
+		LaserSweep = "⚡ LASER-FEGER — SPRINGEN!",
+	}
+
+	local bossWarnToken = 0
+	local bossWarnTween: Tween? = nil
+	Remotes.get("BossAttackTelegraph").OnClientEvent:Connect(function(payload: Remotes.BossAttackTelegraphPayload)
+		if type(payload) ~= "table" then
+			return
+		end
+		bossWarnToken += 1
+		local myToken = bossWarnToken
+
+		if bossWarnTween then
+			bossWarnTween:Cancel()
+			bossWarnTween = nil
+		end
+
+		local accent = payload.accentColor or UiTheme.COLORS.RED
+		local duration = math.max(0.25, payload.duration or 1.2)
+		local cue = BOSS_WARN_CUES[payload.kind] or "⚠️ TITAN-ANGRIFF — AUSWEICHEN!"
+
+		bossWarnLbl.Text = cue
+		bossWarnPill.BackgroundColor3 = UiTheme.COLORS.BG_DARK:Lerp(accent, 0.16)
+		bossWarnFill.BackgroundColor3 = accent
+		bossWarnFill.Size = UDim2.fromScale(1, 1)
+		if bossWarnStroke then
+			bossWarnStroke.Color = accent
+		end
+		bossWarnPill.Visible = true
+		_layoutBottomPills()
+
+		local tw = TweenService:Create(
+			bossWarnFill,
+			TweenInfo.new(duration, Enum.EasingStyle.Linear),
+			{ Size = UDim2.fromScale(0, 1) }
+		)
+		bossWarnTween = tw
+		tw:Play()
+
+		task.delay(duration, function()
+			if bossWarnToken == myToken then
+				bossWarnPill.Visible = false
+				bossWarnTween = nil
+				_layoutBottomPills()
+			end
+		end)
+	end)
+
 	local coopPulseTween: Tween? = nil
 	Remotes.get("CoopSynergyState").OnClientEvent:Connect(function(payload: Remotes.CoopSynergyPayload)
 		local isActive = type(payload) == "table" and payload.active == true
@@ -814,7 +1129,7 @@ function MainHud.init(
 				coopPulseTween = nil
 			end
 		end
-		toastLbl.Position = UDim2.new(0.5, -230, 1, if isActive then -172 else -134)
+		_layoutBottomPills()
 	end)
 
 	local toastToken = 0
@@ -965,6 +1280,7 @@ function MainHud.init(
 
 		_latestDailyCanClaim = payload.dailyCanClaim == true
 		_latestOnboardingStep = payload.onboardingStep or 0
+		_layoutTopBanners()
 
 		if _latestDailyCanClaim and _latestOnboardingStep >= 4 and not _dailyAutoScheduled then
 			_dailyAutoScheduled = true
@@ -1018,7 +1334,66 @@ function MainHud.init(
 		_layoutTopBanners()
 	end)
 
+	local cannonBarTweenInfo = TweenInfo.new(0.18, Enum.EasingStyle.Quad, Enum.EasingDirection.Out)
+	local mortarPulseTween: Tween? = nil
+	local function _updateCannonPill(refs: CannonPillRefs, prefix: string, hp: number, maxHp: number, alive: boolean): ()
+		if alive then
+			local ratio = math.clamp(hp / math.max(1, maxHp), 0, 1)
+			local pct = math.clamp(math.round(ratio * 100), 0, 100)
+			refs.label.Text = string.format("%s %d%%", prefix, pct)
+			refs.label.TextColor3 = UiTheme.COLORS.TEXT_MAIN
+			refs.fill.BackgroundColor3 = Color3.fromRGB(240, 102, 42)
+			refs.fill.BackgroundTransparency = 0.18
+			refs.stroke.Color = Color3.fromRGB(245, 118, 48)
+			refs.stroke.Transparency = 0.18
+			TweenService:Create(refs.fill, cannonBarTweenInfo, { Size = UDim2.fromScale(ratio, 1) }):Play()
+		else
+			refs.label.Text = string.format("%s [ZERSTÖRT]", prefix)
+			refs.label.TextColor3 = Color3.fromRGB(186, 134, 140)
+			refs.fill.BackgroundColor3 = Color3.fromRGB(54, 60, 72)
+			refs.fill.BackgroundTransparency = 0.35
+			refs.stroke.Color = Color3.fromRGB(115, 76, 82)
+			refs.stroke.Transparency = 0.35
+			TweenService:Create(refs.fill, cannonBarTweenInfo, { Size = UDim2.fromScale(1, 1) }):Play()
+		end
+	end
+
+	Remotes.get("CannonStateSync").OnClientEvent:Connect(function(payload: Remotes.CannonStatePayload)
+		if type(payload) ~= "table" then
+			return
+		end
+		_updateCannonPill(leftCannonPill, "L-KANONE", payload.leftHp or 0, payload.leftMaxHp or 1, payload.leftAlive == true)
+		_updateCannonPill(rightCannonPill, "R-KANONE", payload.rightHp or 0, payload.rightMaxHp or 1, payload.rightAlive == true)
+
+		local mortarDisabled = payload.mortarDisabled == true
+		leftCannonPill.frame.Visible = not mortarDisabled
+		rightCannonPill.frame.Visible = not mortarDisabled
+		mortarDisabledPill.Visible = mortarDisabled
+
+		if mortarDisabled then
+			if not mortarPulseTween then
+				mortarDisabledStroke.Transparency = 0.08
+				local tw = TweenService:Create(
+					mortarDisabledStroke,
+					TweenInfo.new(0.9, Enum.EasingStyle.Sine, Enum.EasingDirection.InOut, -1, true),
+					{ Transparency = 0.42 }
+				)
+				mortarPulseTween = tw
+				tw:Play()
+			end
+		elseif mortarPulseTween then
+			mortarPulseTween:Cancel()
+			mortarPulseTween = nil
+		end
+	end)
+
 	Remotes.get("TitanStateSync").OnClientEvent:Connect(function(payload: Remotes.TitanStatePayload)
+		cannonSubBarRow.Visible = payload.active
+		if not payload.active and mortarPulseTween then
+			mortarPulseTween:Cancel()
+			mortarPulseTween = nil
+		end
+
 		if payload.active then
 			TweenService:Create(
 				titanBarFill,

@@ -39,6 +39,9 @@ local _corePart: BasePart? = nil
 local _eyeParts: { BasePart } = {}
 local _legsCollapsed = false
 local _detachedLegs: { [string]: boolean } = {}
+local _cannonParts: { L: BasePart?, R: BasePart? } = { L = nil, R = nil }
+local _cannonMaxHp: { L: number, R: number } = { L = 95, R = 95 }
+local _lastHitFlinchAt = 0
 local _rng = Random.new()
 
 local function _attachPartGui(part: BasePart, title: string, hp: number, maxHp: number): PartHealthUI
@@ -140,6 +143,80 @@ local function _broadcastTitanState(): ()
 	WorldBuilderService.updatePitHologram(holoTitle, holoSub, holoCol)
 end
 
+local function _fireTitanAnimEvent(animKind: string, duration: number, intensity: number, side: string?): ()
+	local payload: Remotes.TitanAnimEventPayload = {
+		animKind = animKind,
+		duration = duration,
+		intensity = intensity,
+		side = side,
+	}
+	Remotes.get("TitanAnimEvent"):FireAllClients(payload)
+end
+
+local function _isCannonAlive(part: BasePart?): boolean
+	if not _titanActive or not _activeTitanModel or not _activeTitanModel.Parent then
+		return false
+	end
+	if not part or not part.Parent or not part:IsDescendantOf(_activeTitanModel) then
+		return false
+	end
+	if part:GetAttribute("IsBreakGroup") ~= true then
+		return false
+	end
+	local hp = (part:GetAttribute("Hp") :: number?) or 0
+	return hp > 0
+end
+
+local function _broadcastCannonState(): ()
+	local leftPart = _cannonParts.L
+	local rightPart = _cannonParts.R
+	local leftAlive = _isCannonAlive(leftPart)
+	local rightAlive = _isCannonAlive(rightPart)
+	local leftHp = if leftAlive and leftPart
+		then math.max(0, (leftPart:GetAttribute("Hp") :: number?) or 0)
+		else 0
+	local rightHp = if rightAlive and rightPart
+		then math.max(0, (rightPart:GetAttribute("Hp") :: number?) or 0)
+		else 0
+
+	local payload: Remotes.CannonStatePayload = {
+		leftHp = leftHp,
+		leftMaxHp = _cannonMaxHp.L,
+		leftAlive = leftAlive,
+		rightHp = rightHp,
+		rightMaxHp = _cannonMaxHp.R,
+		rightAlive = rightAlive,
+		mortarDisabled = (not leftAlive) and (not rightAlive),
+	}
+	Remotes.get("CannonStateSync"):FireAllClients(payload)
+end
+
+function TitanSpawnerService.getAliveCannonCount(): number
+	local count = 0
+	if _isCannonAlive(_cannonParts.L) then
+		count += 1
+	end
+	if _isCannonAlive(_cannonParts.R) then
+		count += 1
+	end
+	return count
+end
+
+function TitanSpawnerService.getCannonPositions(): { Vector3 }
+	local positions: { Vector3 } = {}
+	local leftPart = _cannonParts.L
+	if _isCannonAlive(leftPart) and leftPart then
+		local muzzle = leftPart:FindFirstChild("CannonMuzzleTip")
+		table.insert(positions, if muzzle and muzzle:IsA("BasePart") then muzzle.Position else leftPart.Position)
+	end
+	local rightPart = _cannonParts.R
+	if _isCannonAlive(rightPart) and rightPart then
+		local muzzle = rightPart:FindFirstChild("CannonMuzzleTip")
+		table.insert(positions, if muzzle and muzzle:IsA("BasePart") then muzzle.Position else rightPart.Position)
+	end
+	return positions
+end
+
 local function _exposeCore(): ()
 	if _coreExposed then
 		return
@@ -174,6 +251,7 @@ local function _exposeCore(): ()
 
 	CoreAlarmService.startAlarm(_currentClass.anomalySpeed)
 	_broadcastTitanState()
+	_broadcastCannonState()
 end
 
 local function _assignCritWeakpoints(): ()
@@ -243,6 +321,7 @@ local function _checkFourLegCollapse(detachedId: string): ()
 			radius = 55,
 			color = Color3.fromRGB(245, 195, 70),
 		})
+		_fireTitanAnimEvent("Collapse", 1.2, 1.0, nil)
 
 		for _, p in ipairs(Players:GetPlayers()) do
 			PlayerDataService.sendToast(
@@ -297,6 +376,10 @@ function TitanSpawnerService.spawnTitan(forcedClassId: TitanConfig.TitanClassId?
 	table.clear(_partUIs)
 	table.clear(_eyeParts)
 	table.clear(_detachedLegs)
+	_cannonParts.L = nil
+	_cannonParts.R = nil
+	_cannonMaxHp.L = 0
+	_cannonMaxHp.R = 0
 	_legsCollapsed = false
 	_corePart = nil
 	_detachedCount = 0
@@ -546,6 +629,17 @@ function TitanSpawnerService.spawnTitan(forcedClassId: TitanConfig.TitanClassId?
 		part.Parent = model
 
 		if cfg.id == "ShoulderPod_L" or cfg.id == "ShoulderPod_R" then
+			local side = if cfg.id == "ShoulderPod_L" then "L" else "R"
+			part:SetAttribute("IsShoulderCannon", true)
+			part:SetAttribute("CannonSide", side)
+			if side == "L" then
+				_cannonParts.L = part
+				_cannonMaxHp.L = cfg.maxHp
+			else
+				_cannonParts.R = part
+				_cannonMaxHp.R = cfg.maxHp
+			end
+
 			local cannonVis = AssetRegistry.cloneVisual(
 				AssetRegistry.NAMES.TitanShoulderCannon,
 				part.CFrame,
@@ -556,6 +650,34 @@ function TitanSpawnerService.spawnTitan(forcedClassId: TitanConfig.TitanClassId?
 				cannonVis.Name = "BreakGroupVisual"
 				part.Transparency = 1
 			end
+
+			local barrel = Instance.new("Part")
+			barrel.Name = "CannonMuzzleTip"
+			barrel.Shape = Enum.PartType.Cylinder
+			barrel.Size = Vector3.new(4.2, 1.85, 1.85)
+			barrel.CFrame = part.CFrame
+				* CFrame.new(0, 0.35, part.Size.Z * 0.5 + 1.85)
+				* CFrame.Angles(0, math.rad(90), 0)
+			barrel.Anchored = true
+			barrel.CanCollide = false
+			barrel.CanQuery = false
+			barrel.Material = Enum.Material.Metal
+			barrel.Color = Color3.fromRGB(36, 40, 48)
+			barrel.Parent = part
+
+			local muzzleRing = Instance.new("Part")
+			muzzleRing.Name = "CannonMuzzleRing"
+			muzzleRing.Shape = Enum.PartType.Cylinder
+			muzzleRing.Size = Vector3.new(0.65, 2.15, 2.15)
+			muzzleRing.CFrame = part.CFrame
+				* CFrame.new(0, 0.35, part.Size.Z * 0.5 + 3.85)
+				* CFrame.Angles(0, math.rad(90), 0)
+			muzzleRing.Anchored = true
+			muzzleRing.CanCollide = false
+			muzzleRing.CanQuery = false
+			muzzleRing.Material = Enum.Material.Neon
+			muzzleRing.Color = Color3.fromRGB(255, 95, 30)
+			muzzleRing.Parent = barrel
 		end
 
 		_partUIs[part] = _attachPartGui(part, cfg.name, cfg.maxHp, cfg.maxHp)
@@ -646,6 +768,7 @@ function TitanSpawnerService.spawnTitan(forcedClassId: TitanConfig.TitanClassId?
 	end)
 
 	_broadcastTitanState()
+	_broadcastCannonState()
 end
 
 function TitanSpawnerService.getAnyActiveTargetPart(): BasePart?
@@ -686,6 +809,8 @@ function TitanSpawnerService.damagePart(player: Player, part: BasePart, damage: 
 
 	if part:GetAttribute("IsBreakGroup") == true then
 		local isCrit = part:GetAttribute("IsCritWeakpoint") == true
+		local isShoulderCannon = part:GetAttribute("IsShoulderCannon") == true
+		local cannonSide = part:GetAttribute("CannonSide") :: string?
 		local effectiveDamage = if isCrit then damage * 2.5 else damage
 		local hp = (part:GetAttribute("Hp") :: number?) or 0
 		local maxHp = (part:GetAttribute("MaxHp") :: number?) or 1
@@ -700,8 +825,10 @@ function TitanSpawnerService.damagePart(player: Player, part: BasePart, damage: 
 
 		local detached = newHp <= 0
 		if detached then
+			local partWorldPos = part.Position
 			part:SetAttribute("IsBreakGroup", nil)
 			part:SetAttribute("IsCritWeakpoint", nil)
+			part:SetAttribute("IsShoulderCannon", nil)
 			local critFx = part:FindFirstChild("CritWeakpointFX")
 			if critFx then
 				critFx:Destroy()
@@ -711,10 +838,78 @@ function TitanSpawnerService.damagePart(player: Player, part: BasePart, damage: 
 				bgVis:Destroy()
 				part.Transparency = 0
 			end
+			local muzzleTip = part:FindFirstChild("CannonMuzzleTip")
+			if muzzleTip then
+				muzzleTip:Destroy()
+			end
 			_partUIs[part] = nil
 			_detachedCount += 1
 
 			local bgId = (part:GetAttribute("BreakGroupId") :: string?) or part.Name
+			local isCannonBreak = bgId == "ShoulderPod_L" or bgId == "ShoulderPod_R"
+			if isCannonBreak then
+				local side = cannonSide or (if bgId == "ShoulderPod_L" then "L" else "R")
+				if side == "L" then
+					_cannonParts.L = nil
+				else
+					_cannonParts.R = nil
+				end
+				_broadcastCannonState()
+
+				_fireTitanAnimEvent("CannonDestroyed", 1.1, 1.0, side)
+				Remotes.get("WorldEventPulse"):FireAllClients({
+					kind = "CannonExplosion",
+					position = partWorldPos,
+					radius = 26,
+					color = Color3.fromRGB(255, 115, 45),
+				})
+
+				local modMut = MutationConfig.roll(_getPlayerLuck(player) + 0.5, "Ueberladen")
+				local weaponModule: CarryService.CarriedItem = {
+					id = "CannonWeaponModule_" .. side .. "_" .. _currentClass.id,
+					name = modMut.prefix .. "Titan-Kanonenmodul",
+					value = math.round(110 * _currentClass.cashMultiplier * modMut.multiplier),
+					weight = 11,
+					isCore = false,
+					passiveCashPerSec = 0,
+					mutationId = modMut.id,
+					mutationColor = modMut.color,
+				}
+				local modulePos = partWorldPos + Vector3.new(if side == "L" then -2.5 else 2.5, 2.5, 2.5)
+				CarryService.spawnDropAtPosition(weaponModule, modulePos)
+
+				local sideLabel = if side == "L" then "Linke" else "Rechte"
+				PlayerDataService.sendToast(
+					player,
+					string.format("💥 %s Schulterkanone zerstört! %s gedroppt!", sideLabel, weaponModule.name),
+					Color3.fromRGB(255, 145, 55)
+				)
+				Remotes.get("ActionFeed"):FireAllClients({
+					text = string.format("💥 %s hat die %s Schulterkanone zerstört!", player.DisplayName, sideLabel),
+					color = Color3.fromRGB(255, 130, 50),
+				})
+
+				if TitanSpawnerService.getAliveCannonCount() == 0 then
+					Remotes.get("ActionFeed"):FireAllClients({
+						text = "💥 BEIDE SCHULTERKANONEN ZERSTÖRT — MÖRSER DEAKTIVIERT!",
+						color = Color3.fromRGB(190, 245, 95),
+					})
+					for _, p in ipairs(Players:GetPlayers()) do
+						PlayerDataService.sendToast(
+							p,
+							"💥 BEIDE SCHULTERKANONEN ZERSTÖRT — MÖRSER DEAKTIVIERT!",
+							Color3.fromRGB(190, 245, 95)
+						)
+					end
+				end
+			else
+				local now = os.clock()
+				if now - _lastHitFlinchAt >= 0.15 then
+					_lastHitFlinchAt = now
+					_fireTitanAnimEvent("HitFlinch", 0.25, 0.85, nil)
+				end
+			end
+
 			_assignCritWeakpoints()
 			_checkFourLegCollapse(bgId)
 
@@ -738,7 +933,9 @@ function TitanSpawnerService.damagePart(player: Player, part: BasePart, damage: 
 				math.min(part.Size.Z, 3.2)
 			)
 			MutationConfig.applyVisuals(part, mut)
-			local assetName = if string.find(bgId, "Coil") or string.find(bgId, "Vent")
+			local assetName = if isCannonBreak
+				then AssetRegistry.NAMES.CannonWeaponModule
+				elseif string.find(bgId, "Coil") or string.find(bgId, "Vent")
 				then AssetRegistry.NAMES.ScrapCoil
 				elseif string.find(bgId, "Fuel") or string.find(bgId, "Shoulder")
 				then AssetRegistry.NAMES.ScrapFuelPod
@@ -768,6 +965,17 @@ function TitanSpawnerService.damagePart(player: Player, part: BasePart, damage: 
 				_exposeCore()
 			else
 				_broadcastTitanState()
+			end
+		else
+			if isShoulderCannon then
+				_broadcastCannonState()
+			end
+			if isCrit then
+				local now = os.clock()
+				if now - _lastHitFlinchAt >= 0.25 then
+					_lastHitFlinchAt = now
+					_fireTitanAnimEvent("HitFlinch", 0.25, 0.4, nil)
+				end
 			end
 		end
 
@@ -862,6 +1070,7 @@ function TitanSpawnerService.damagePart(player: Player, part: BasePart, damage: 
 			end
 
 			_broadcastTitanState()
+			_broadcastCannonState()
 
 			task.delay(TitanConfig.COLLAPSE_RESPAWN_DELAY, function()
 				TitanSpawnerService.spawnTitan()
@@ -878,7 +1087,10 @@ function TitanSpawnerService.init(): ()
 	TitanSpawnerService.spawnTitan()
 
 	Players.PlayerAdded:Connect(function()
-		task.defer(_broadcastTitanState)
+		task.defer(function()
+			_broadcastTitanState()
+			_broadcastCannonState()
+		end)
 	end)
 
 	task.spawn(function()
