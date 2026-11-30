@@ -32,6 +32,17 @@ local _hubBoothLimiter = SecurityAudit.createLimiter("HubBooth", 4, 2)
 local _leaderboardLabels: { TextLabel } = {}
 local _pitHoloLabels: { TextLabel } = {}
 local _pitHoloRing: BasePart? = nil
+local _geyserPositions: { Vector3 } = {}
+local _geyserGlowRings: { [number]: BasePart } = {}
+
+local STEAM_GEYSER_RADIUS = 46
+local STEAM_GEYSER_Y = 1.2
+local STEAM_GEYSER_ANGLES: { number } = {
+	math.pi * 0.25,
+	math.pi * 0.75,
+	math.pi * 1.25,
+	math.pi * 1.75,
+}
 
 local function _makePart(props: {
 	name: string,
@@ -501,6 +512,112 @@ local function _hideModelParts(model: Model): ()
 	end
 end
 
+local function _buildHubHoloProjector(
+	hub: Model,
+	station: "Forge" | "Gadgets" | "Fusion",
+	emitterPos: Vector3,
+	accentColor: Color3,
+	hubTopY: number,
+	addFloorStand: boolean
+): BasePart
+	local pad = _makePart({
+		name = "HubHoloProjector_" .. station,
+		size = Vector3.new(0.42, 2.5, 2.5),
+		cf = CFrame.new(emitterPos) * CFrame.Angles(0, 0, math.rad(90)),
+		color = Color3.fromRGB(46, 52, 62),
+		material = Enum.Material.Metal,
+		parent = hub,
+		canCollide = false,
+		shape = Enum.PartType.Cylinder,
+	})
+	pad.CanQuery = false
+	pad:SetAttribute("HoloStation", station)
+
+	local visualModel = Instance.new("Model")
+	visualModel.Name = "HubHoloProjectorVisual_" .. station
+	visualModel.Parent = hub
+
+	if addFloorStand then
+		local standHeight = math.max(0.8, (emitterPos.Y - 0.22) - hubTopY)
+		local plinth = _makePart({
+			name = "HoloStandPlinth",
+			size = Vector3.new(0.45, 2.8, 2.8),
+			cf = CFrame.new(emitterPos.X, hubTopY + 0.225, emitterPos.Z) * CFrame.Angles(0, 0, math.rad(90)),
+			color = Color3.fromRGB(36, 40, 48),
+			material = Enum.Material.DiamondPlate,
+			parent = visualModel,
+			canCollide = false,
+			shape = Enum.PartType.Cylinder,
+		})
+		plinth.CanQuery = false
+
+		local column = _makePart({
+			name = "HoloStandColumn",
+			size = Vector3.new(standHeight, 1.15, 1.15),
+			cf = CFrame.new(emitterPos.X, hubTopY + standHeight * 0.5, emitterPos.Z) * CFrame.Angles(0, 0, math.rad(90)),
+			color = Color3.fromRGB(54, 60, 72),
+			material = Enum.Material.Metal,
+			parent = visualModel,
+			canCollide = false,
+			shape = Enum.PartType.Cylinder,
+		})
+		column.CanQuery = false
+	end
+
+	-- Abgeschrägter Metall-Kragen & leuchtender Emitter-Linsenring
+	local collar = _makePart({
+		name = "HoloEmitterCollar",
+		size = Vector3.new(0.28, 2.9, 2.9),
+		cf = CFrame.new(emitterPos + Vector3.new(0, -0.06, 0)) * CFrame.Angles(0, 0, math.rad(90)),
+		color = Color3.fromRGB(32, 36, 44),
+		material = Enum.Material.DiamondPlate,
+		parent = visualModel,
+		canCollide = false,
+		shape = Enum.PartType.Cylinder,
+	})
+	collar.CanQuery = false
+
+	local lens = _makePart({
+		name = "HoloEmitterLens",
+		size = Vector3.new(0.14, 1.75, 1.75),
+		cf = CFrame.new(emitterPos + Vector3.new(0, 0.22, 0)) * CFrame.Angles(0, 0, math.rad(90)),
+		color = accentColor,
+		material = Enum.Material.Neon,
+		parent = visualModel,
+		canCollide = false,
+		transparency = 0.12,
+		shape = Enum.PartType.Cylinder,
+	})
+	lens.CanQuery = false
+
+	local beamCone = _makePart({
+		name = "HoloEmitterCone",
+		size = Vector3.new(1.5, 2.1, 2.1),
+		cf = CFrame.new(emitterPos + Vector3.new(0, 1.0, 0)) * CFrame.Angles(0, 0, math.rad(90)),
+		color = accentColor,
+		material = Enum.Material.ForceField,
+		parent = visualModel,
+		canCollide = false,
+		transparency = 0.72,
+		shape = Enum.PartType.Cylinder,
+	})
+	beamCone.CanQuery = false
+
+	local emitterLight = Instance.new("PointLight")
+	emitterLight.Name = "HoloEmitterLight"
+	emitterLight.Color = accentColor
+	emitterLight.Brightness = 1.35
+	emitterLight.Range = 11
+	emitterLight.Parent = pad
+
+	if AssetRegistry.cloneVisual(AssetRegistry.NAMES.HubHoloProjector, CFrame.new(emitterPos), hub) then
+		pad.Transparency = 1
+		_hideModelParts(visualModel)
+	end
+
+	return pad
+end
+
 local function _buildBlackMarketHub(arena: Folder): ()
 	table.clear(_leaderboardLabels)
 
@@ -822,6 +939,15 @@ local function _buildBlackMarketHub(arena: Folder): ()
 		_hideModelParts(forgeVisual)
 	end
 
+	_buildHubHoloProjector(
+		hub,
+		"Forge",
+		Vector3.new(smithPos.X, hubTopY + 4.02, smithPos.Z + 1.8),
+		Color3.fromRGB(255, 162, 52),
+		hubTopY,
+		false
+	)
+
 	_addSign(smith, "TOOL-SCHMIEDE\n(Cutter-Upgrade)", UDim2.fromOffset(170, 46), Vector3.new(0, 6.2, 0), Color3.fromRGB(255, 180, 95))
 	local smithPrompt = Instance.new("ProximityPrompt")
 	smithPrompt.ActionText = "Cutter upgraden"
@@ -976,6 +1102,15 @@ local function _buildBlackMarketHub(arena: Folder): ()
 			canCollide = false,
 		})
 	end
+
+	_buildHubHoloProjector(
+		hub,
+		"Gadgets",
+		Vector3.new(gadgetPos.X, hubTopY + 3.96, gadgetPos.Z + 1.8),
+		Color3.fromRGB(45, 230, 255),
+		hubTopY,
+		false
+	)
 
 	_addSign(gadget, "GADGET-HÄNDLER\n(Carry-Upgrade)", UDim2.fromOffset(170, 46), Vector3.new(0, 6.2, 0), Color3.fromRGB(95, 235, 255))
 	local gadgetPrompt = Instance.new("ProximityPrompt")
@@ -1150,6 +1285,15 @@ local function _buildBlackMarketHub(arena: Folder): ()
 	if AssetRegistry.cloneVisual(AssetRegistry.NAMES.HubFusionReactor, CFrame.new(reactorBasePos), hub) then
 		_hideModelParts(reactorVisual)
 	end
+
+	_buildHubHoloProjector(
+		hub,
+		"Fusion",
+		Vector3.new(reactorBasePos.X, hubTopY + 3.6, reactorBasePos.Z + 5.0),
+		Color3.fromRGB(175, 115, 255),
+		hubTopY,
+		true
+	)
 
 	_addSign(reactor, "KERN-FUSIONS-REAKTOR\n(Kern aufwerten: $400)", UDim2.fromOffset(200, 48), Vector3.new(0, 5.8, 0), Color3.fromRGB(175, 210, 255))
 	local reactorPrompt = Instance.new("ProximityPrompt")
@@ -1534,6 +1678,102 @@ local function _buildPitFloodlightTowers(arena: Folder): ()
 	end
 end
 
+local function _buildPitWallConduits(arena: Folder): ()
+	local conduitFolder = Instance.new("Folder")
+	conduitFolder.Name = "PitWallConduits"
+	conduitFolder.Parent = arena
+
+	-- 12 gleichmäßig verteilte industrielle Wand-Rohrleitungen & Kabel-Klammern an der inneren Grubenwand (Y = 1..17)
+	-- Hinweis: PitRim-Innenfläche liegt bei R = PIT_RADIUS - 1 (= 104); Rohre sitzen bündig an der Innenwand,
+	-- während der Verankerungs-Sockel Richtung R = PIT_RADIUS + 1.5 in die Wand greift.
+	local pipeRadius = TitanConfig.PIT_RADIUS - 1.6
+	local bracketRadius = TitanConfig.PIT_RADIUS - 0.8
+	local pipeHeight = 16.0
+	local pipeMidY = 9.0 -- deckt Y = 1..17 ab
+
+	local darkSteel = Color3.fromRGB(38, 43, 52)
+	local midSteel = Color3.fromRGB(58, 64, 76)
+	local clampBrass = Color3.fromRGB(168, 122, 54)
+	local amberGlow = Color3.fromRGB(255, 166, 48)
+	local cyanGlow = Color3.fromRGB(52, 218, 248)
+
+	for i = 1, 12 do
+		local ang = ((i - 0.5) / 12) * math.pi * 2
+		local cosA = math.cos(ang)
+		local sinA = math.sin(ang)
+
+		local baseCenter = Vector3.new(cosA * pipeRadius, pipeMidY, sinA * pipeRadius)
+		local wallCF = CFrame.lookAt(baseCenter, Vector3.new(0, pipeMidY, 0))
+		local bracketCenter = Vector3.new(cosA * bracketRadius, pipeMidY, sinA * bracketRadius)
+		local bracketCF = CFrame.lookAt(bracketCenter, Vector3.new(0, pipeMidY, 0))
+
+		-- Zwillings-Druckrohre aus dunklem Stahl (vertikal Y = 1..17)
+		local mainPipe = _makePart({
+			name = "PitWallPipe_" .. tostring(i) .. "_A",
+			size = Vector3.new(pipeHeight, 1.25, 1.25),
+			cf = wallCF * CFrame.new(-1.35, 0, 0) * CFrame.Angles(0, 0, math.rad(90)),
+			color = darkSteel,
+			material = Enum.Material.Metal,
+			parent = conduitFolder,
+			canCollide = false,
+			shape = Enum.PartType.Cylinder,
+		})
+		mainPipe.CanQuery = false
+
+		local auxPipe = _makePart({
+			name = "PitWallPipe_" .. tostring(i) .. "_B",
+			size = Vector3.new(pipeHeight, 0.9, 0.9),
+			cf = wallCF * CFrame.new(1.35, 0, 0.1) * CFrame.Angles(0, 0, math.rad(90)),
+			color = midSteel,
+			material = Enum.Material.Metal,
+			parent = conduitFolder,
+			canCollide = false,
+			shape = Enum.PartType.Cylinder,
+		})
+		auxPipe.CanQuery = false
+
+		-- Dezenter leuchtender Bernstein-/Cyan-Leitungsstreifen zwischen den Druckrohren
+		local stripColor = if i % 2 == 1 then amberGlow else cyanGlow
+		local conduitStrip = _makePart({
+			name = "PitWallConduitStrip_" .. tostring(i),
+			size = Vector3.new(0.24, pipeHeight - 1.2, 0.24),
+			cf = wallCF * CFrame.new(0, 0, 0.18),
+			color = stripColor,
+			material = Enum.Material.Neon,
+			parent = conduitFolder,
+			canCollide = false,
+			transparency = 0.16,
+		})
+		conduitStrip.CanQuery = false
+
+		-- 3 horizontale geklemmte Kabel-Bügel (Y = 3.5, 9.0, 14.5)
+		for cIdx, yOff in ipairs({ -5.5, 0, 5.5 }) do
+			local clamp = _makePart({
+				name = "PitWallClamp_" .. tostring(i) .. "_" .. tostring(cIdx),
+				size = Vector3.new(4.8, 0.65, 1.8),
+				cf = bracketCF * CFrame.new(0, yOff, 0),
+				color = if cIdx == 2 then clampBrass else darkSteel,
+				material = Enum.Material.DiamondPlate,
+				parent = conduitFolder,
+				canCollide = false,
+			})
+			clamp.CanQuery = false
+
+			-- Horizontale Kabel-Führung über die Klammer hinaus
+			local cableRun = _makePart({
+				name = "PitWallCableBar_" .. tostring(i) .. "_" .. tostring(cIdx),
+				size = Vector3.new(7.4, 0.28, 0.34),
+				cf = wallCF * CFrame.new(0, yOff - 0.52, -0.18),
+				color = midSteel,
+				material = Enum.Material.Metal,
+				parent = conduitFolder,
+				canCollide = false,
+			})
+			cableRun.CanQuery = false
+		end
+	end
+end
+
 local function _buildWorld(): ()
 	_hideDefaultBaseplate()
 	_buildSmoothTerrainCanyon()
@@ -1614,10 +1854,14 @@ local function _buildWorld(): ()
 		seg.CanQuery = false
 	end
 
-	-- 4 versenkte Pit-Dampf-Gitter (Steam Grates, Radius ~46) mit dezentem aufsteigendem Dampf
-	for i = 1, 4 do
-		local gAng = ((i - 1) / 4) * math.pi * 2 + math.pi * 0.14
-		local gCenter = Vector3.new(math.cos(gAng) * 46, 0.78, math.sin(gAng) * 46)
+	-- 4 versenkte Pit-Dampfgeysir-Düsen (Radius 46, Winkel pi/4, 3pi/4, 5pi/4, 7pi/4) mit Schwerlast-Kragen & Druck-Leuchtring
+	table.clear(_geyserPositions)
+	table.clear(_geyserGlowRings)
+	for i, gAng in ipairs(STEAM_GEYSER_ANGLES) do
+		local gPos = Vector3.new(math.cos(gAng) * STEAM_GEYSER_RADIUS, STEAM_GEYSER_Y, math.sin(gAng) * STEAM_GEYSER_RADIUS)
+		table.insert(_geyserPositions, gPos)
+
+		local gCenter = Vector3.new(gPos.X, 0.78, gPos.Z)
 		local gCF = CFrame.lookAt(gCenter, Vector3.new(0, 0.78, 0))
 
 		local ventWell = _makePart({
@@ -1630,6 +1874,7 @@ local function _buildWorld(): ()
 			canCollide = false,
 		})
 		ventWell.CanQuery = false
+		ventWell:SetAttribute("GeyserIndex", i)
 
 		for barIdx = -2, 2 do
 			local grateBar = _makePart({
@@ -1642,6 +1887,62 @@ local function _buildWorld(): ()
 				canCollide = false,
 			})
 			grateBar.CanQuery = false
+		end
+
+		-- Schwerlast-Industrie-Düsenkragen (GeyserNozzleRing_1..4) auf exakter Geysir-Position (Y = 1.2)
+		local nozzleRing = _makePart({
+			name = "GeyserNozzleRing_" .. tostring(i),
+			size = Vector3.new(0.75, 8.2, 8.2),
+			cf = CFrame.new(gPos) * CFrame.Angles(0, 0, math.rad(90)),
+			color = Color3.fromRGB(48, 54, 64),
+			material = Enum.Material.DiamondPlate,
+			parent = arena,
+			canCollide = false,
+			shape = Enum.PartType.Cylinder,
+		})
+		nozzleRing.CanQuery = false
+		nozzleRing:SetAttribute("GeyserIndex", i)
+
+		local nozzleCollarModel = Instance.new("Model")
+		nozzleCollarModel.Name = "GeyserNozzleCollar_" .. tostring(i)
+		nozzleCollarModel.Parent = arena
+
+		-- 8 abgeschrägte Stahl-Düsenklammern rund um den Kragen für industrielles Profil
+		for lugIdx = 1, 8 do
+			local lugAng = ((lugIdx - 1) / 8) * math.pi * 2
+			local lugPos = gPos + Vector3.new(math.cos(lugAng) * 3.85, 0.12, math.sin(lugAng) * 3.85)
+			local lugCF = CFrame.lookAt(lugPos, Vector3.new(gPos.X, lugPos.Y + 0.12, gPos.Z)) * CFrame.Angles(math.rad(-18), 0, 0)
+			local lug = _makePart({
+				name = "NozzleBevelLug_" .. tostring(lugIdx),
+				size = Vector3.new(1.35, 0.85, 0.95),
+				cf = lugCF,
+				color = if lugIdx % 2 == 0 then Color3.fromRGB(196, 138, 48) else Color3.fromRGB(62, 68, 78),
+				material = Enum.Material.Metal,
+				parent = nozzleCollarModel,
+				canCollide = false,
+			})
+			lug.CanQuery = false
+		end
+
+		-- Leuchtender Neon-Druckindikator-Ring (GeyserGlowRing_1..4 — Amber bei Telegraph, Cyan-Weiß bei Eruption)
+		local glowRing = _makePart({
+			name = "GeyserGlowRing_" .. tostring(i),
+			size = Vector3.new(0.26, 7.2, 7.2),
+			cf = CFrame.new(gPos + Vector3.new(0, 0.32, 0)) * CFrame.Angles(0, 0, math.rad(90)),
+			color = Color3.fromRGB(72, 185, 220),
+			material = Enum.Material.Neon,
+			parent = arena,
+			canCollide = false,
+			transparency = 0.25,
+			shape = Enum.PartType.Cylinder,
+		})
+		glowRing.CanQuery = false
+		glowRing:SetAttribute("GeyserIndex", i)
+		_geyserGlowRings[i] = glowRing
+
+		if AssetRegistry.cloneVisual(AssetRegistry.NAMES.SteamGeyserNozzle, CFrame.new(gPos), arena) then
+			nozzleRing.Transparency = 1
+			_hideModelParts(nozzleCollarModel)
 		end
 
 		local steam = Instance.new("ParticleEmitter")
@@ -1749,6 +2050,9 @@ local function _buildWorld(): ()
 
 	-- 4 erhöhte Pit-Flutlichtmasten am inneren Rim (R = 88, Y = 34, gerichtet auf PIT_CENTER)
 	_buildPitFloodlightTowers(arena)
+
+	-- 12 vertikale Industrie-Rohrleitungen, Kabel-Klammern & Leuchtstreifen an den inneren Grubenwänden
+	_buildPitWallConduits(arena)
 
 	-- 12 Verbindungsbrücken zwischen den Docks auf Y=18
 	for i = 1, TitanConfig.DOCK_COUNT do
@@ -2024,6 +2328,47 @@ function WorldBuilderService.getArenaFolder(): Folder
 		_buildWorld()
 	end
 	return _arenaFolder :: Folder
+end
+
+function WorldBuilderService.getSteamGeyserPositions(): { Vector3 }
+	if #_geyserPositions == 0 then
+		local fallback: { Vector3 } = {}
+		for _, gAng in ipairs(STEAM_GEYSER_ANGLES) do
+			table.insert(
+				fallback,
+				Vector3.new(math.cos(gAng) * STEAM_GEYSER_RADIUS, STEAM_GEYSER_Y, math.sin(gAng) * STEAM_GEYSER_RADIUS)
+			)
+		end
+		return fallback
+	end
+	return table.clone(_geyserPositions)
+end
+
+function WorldBuilderService.setGeyserRingState(telegraph: boolean, active: boolean, geyserIndices: { number }?): ()
+	local activeSet: { [number]: boolean }? = nil
+	if geyserIndices and #geyserIndices > 0 then
+		local map: { [number]: boolean } = {}
+		for _, idx in ipairs(geyserIndices) do
+			map[idx] = true
+		end
+		activeSet = map
+	end
+
+	for idx, ring in pairs(_geyserGlowRings) do
+		if ring.Parent then
+			local selected = activeSet == nil or activeSet[idx] == true
+			if active and selected then
+				ring.Color = Color3.fromRGB(185, 250, 255)
+				ring.Transparency = 0.05
+			elseif telegraph and selected then
+				ring.Color = Color3.fromRGB(255, 165, 38)
+				ring.Transparency = 0.08
+			else
+				ring.Color = Color3.fromRGB(72, 185, 220)
+				ring.Transparency = 0.25
+			end
+		end
+	end
 end
 
 function WorldBuilderService.setAcidRising(rising: boolean): ()

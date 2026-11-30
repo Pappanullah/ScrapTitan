@@ -25,6 +25,7 @@ local AudioEngineController = require(ControllersFolder:WaitForChild("AudioEngin
 local HoverboardController = require(ControllersFolder:WaitForChild("HoverboardController"))
 local BossCinematicController = require(ControllersFolder:WaitForChild("BossCinematicController"))
 local TitanRigAnimator = require(ControllersFolder:WaitForChild("TitanRigAnimator"))
+local BazaarHubAnimator = require(ControllersFolder:WaitForChild("BazaarHubAnimator"))
 local MainHud = require(UIFolder:WaitForChild("MainHud"))
 
 LightingController.init()
@@ -43,6 +44,7 @@ AudioEngineController.init()
 HoverboardController.init()
 BossCinematicController.init()
 TitanRigAnimator.init()
+BazaarHubAnimator.init()
 MainHud.init(
 	function(active: boolean)
 		CutterController.setMobileCutting(active)
@@ -58,4 +60,4 @@ MainHud.init(
 	end
 )
 
-print(string.format("[ScrapTitan/Client] %s v%s — Overhaul 22 Titan Rig Animator, Cannon HUD & Mortar VFX bereit.", GameInfo.NAME, GameInfo.VERSION))
+print(string.format("[ScrapTitan/Client] %s v%s — Overhaul 23 Overload VFX, Living Bazaar NPCs, 3D Holos & Overload HUD bereit.", GameInfo.NAME, GameInfo.VERSION))

@@ -307,6 +307,67 @@ function MainHud.init(
 		shieldPillStroke.Transparency = 0.05
 	end
 
+	-- 1d. Overload Phase & 3× Heat Vent Pill (integrated in _layoutTopBanners, zero overlap)
+	local overloadPhasePill = Instance.new("Frame")
+	overloadPhasePill.Name = "OverloadPhasePill"
+	overloadPhasePill.AnchorPoint = Vector2.new(0.5, 0.5)
+	overloadPhasePill.Size = UDim2.fromOffset(480, 24)
+	overloadPhasePill.Position = UDim2.new(0.5, 0, 0, 92)
+	overloadPhasePill.BackgroundColor3 = Color3.fromRGB(74, 34, 12)
+	overloadPhasePill.BackgroundTransparency = 0.1
+	overloadPhasePill.ClipsDescendants = true
+	overloadPhasePill.ZIndex = 12
+	overloadPhasePill.Visible = false
+	overloadPhasePill.Parent = screenGui
+	Instance.new("UICorner", overloadPhasePill).CornerRadius = UDim.new(0, 12)
+
+	local overloadPhaseScale = Instance.new("UIScale")
+	overloadPhaseScale.Scale = 0.9
+	overloadPhaseScale.Parent = overloadPhasePill
+
+	local overloadPhaseStroke = Instance.new("UIStroke")
+	overloadPhaseStroke.Color = Color3.fromRGB(255, 162, 42)
+	overloadPhaseStroke.Thickness = 2
+	overloadPhaseStroke.Transparency = 0.05
+	overloadPhaseStroke.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+	overloadPhaseStroke.Parent = overloadPhasePill
+
+	local overloadVentFill = Instance.new("Frame")
+	overloadVentFill.Name = "VentFillBar"
+	overloadVentFill.Size = UDim2.fromScale(0, 1)
+	overloadVentFill.BackgroundColor3 = Color3.fromRGB(255, 152, 34)
+	overloadVentFill.BackgroundTransparency = 0.14
+	overloadVentFill.BorderSizePixel = 0
+	overloadVentFill.ZIndex = 13
+	overloadVentFill.Visible = false
+	overloadVentFill.Parent = overloadPhasePill
+	Instance.new("UICorner", overloadVentFill).CornerRadius = UDim.new(0, 12)
+
+	local overloadVentGrad = Instance.new("UIGradient")
+	overloadVentGrad.Rotation = 0
+	overloadVentGrad.Color = ColorSequence.new({
+		ColorSequenceKeypoint.new(0, Color3.fromRGB(255, 118, 22)),
+		ColorSequenceKeypoint.new(0.5, Color3.fromRGB(255, 178, 42)),
+		ColorSequenceKeypoint.new(1, Color3.fromRGB(255, 224, 108)),
+	})
+	overloadVentGrad.Parent = overloadVentFill
+
+	local overloadPhaseLabel = Instance.new("TextLabel")
+	overloadPhaseLabel.Name = "Label"
+	overloadPhaseLabel.Size = UDim2.new(1, -20, 1, 0)
+	overloadPhaseLabel.Position = UDim2.fromOffset(10, 0)
+	overloadPhaseLabel.BackgroundTransparency = 1
+	overloadPhaseLabel.Font = Enum.Font.GothamBold
+	overloadPhaseLabel.TextScaled = false
+	overloadPhaseLabel.TextSize = 12
+	overloadPhaseLabel.TextColor3 = Color3.fromRGB(255, 246, 220)
+	overloadPhaseLabel.TextStrokeColor3 = Color3.fromRGB(36, 14, 4)
+	overloadPhaseLabel.TextStrokeTransparency = 0.55
+	overloadPhaseLabel.Text = "🔥 OVERLOAD-PHASE (<40%) — HITZEVENT & GEYSIRE AKTIV!"
+	overloadPhaseLabel.TextTruncate = Enum.TextTruncate.AtEnd
+	overloadPhaseLabel.ZIndex = 14
+	overloadPhaseLabel.Parent = overloadPhasePill
+
 	local alarmBanner = Instance.new("TextLabel")
 	alarmBanner.Size = UDim2.fromOffset(440, 26)
 	alarmBanner.Position = UDim2.new(0.5, -220, 0, 108)
@@ -350,6 +411,11 @@ function MainHud.init(
 
 	local function _layoutTopBanners(): ()
 		local nextY = if titanShieldPill.Visible then 108 elseif cannonSubBarRow.Visible then 80 else 54
+		if overloadPhasePill.Visible then
+			nextY = _avoidTutorialY(nextY, 24)
+			overloadPhasePill.Position = UDim2.new(0.5, 0, 0, nextY + 12)
+			nextY += 28
+		end
 		if alarmBanner.Visible then
 			nextY = _avoidTutorialY(nextY, 26)
 			alarmBanner.Position = UDim2.new(0.5, -220, 0, nextY)
@@ -984,6 +1050,7 @@ function MainHud.init(
 	toastLbl.TextColor3 = Color3.fromRGB(255, 255, 255)
 	toastLbl.TextScaled = true
 	toastLbl.Font = Enum.Font.GothamBold
+	toastLbl.ZIndex = 45
 	toastLbl.Visible = false
 	toastLbl.Parent = screenGui
 	UiTheme.stylePanel(toastLbl, nil, 8)
@@ -1133,17 +1200,105 @@ function MainHud.init(
 	end)
 
 	local toastToken = 0
-	Remotes.get("Toast").OnClientEvent:Connect(function(payload: Remotes.ToastPayload)
+	local toastStroke = toastLbl:FindFirstChildOfClass("UIStroke")
+	local function _showToast(text: string, color: Color3?, strokeColor: Color3?): ()
 		toastToken += 1
 		local t = toastToken
-		toastLbl.Text = payload.text
-		toastLbl.TextColor3 = payload.color or UiTheme.COLORS.TEXT_MAIN
+		toastLbl.Text = text
+		toastLbl.TextColor3 = color or UiTheme.COLORS.TEXT_MAIN
+		if toastStroke then
+			toastStroke.Color = strokeColor or Color3.fromRGB(62, 72, 90)
+			toastStroke.Thickness = if strokeColor then 2.2 else 1.6
+		end
 		toastLbl.Visible = true
 		task.delay(2.5, function()
 			if toastToken == t then
 				toastLbl.Visible = false
 			end
 		end)
+	end
+
+	Remotes.get("Toast").OnClientEvent:Connect(function(payload: Remotes.ToastPayload)
+		_showToast(payload.text, payload.color, nil)
+	end)
+
+	local function _pulseModalStationHighlight(shell: UiTheme.ModalHandle, targetTabMatch: string?): ()
+		local rootStroke = shell.root:FindFirstChildOfClass("UIStroke")
+		if rootStroke then
+			local origColor = rootStroke.Color
+			local origThickness = rootStroke.Thickness
+			rootStroke.Color = UiTheme.COLORS.CYAN
+			rootStroke.Thickness = 2.6
+			TweenService:Create(
+				rootStroke,
+				TweenInfo.new(0.65, Enum.EasingStyle.Quad, Enum.EasingDirection.Out),
+				{ Color = origColor, Thickness = origThickness }
+			):Play()
+		end
+		if not targetTabMatch then
+			return
+		end
+		for _, child in ipairs(shell.body:GetChildren()) do
+			if child:IsA("Frame") then
+				for _, btn in ipairs(child:GetChildren()) do
+					if btn:IsA("TextButton") and (btn.Text == targetTabMatch or btn.Name == targetTabMatch) then
+						local existingStroke = btn:FindFirstChildOfClass("UIStroke")
+						if existingStroke then
+							local origColor = existingStroke.Color
+							local origThickness = existingStroke.Thickness
+							existingStroke.Color = UiTheme.COLORS.CYAN
+							existingStroke.Thickness = 2.6
+							TweenService:Create(
+								existingStroke,
+								TweenInfo.new(0.9, Enum.EasingStyle.Quad, Enum.EasingDirection.Out),
+								{ Color = origColor, Thickness = origThickness }
+							):Play()
+						else
+							local tempStroke = Instance.new("UIStroke")
+							tempStroke.Color = UiTheme.COLORS.CYAN
+							tempStroke.Thickness = 2.4
+							tempStroke.Transparency = 0
+							tempStroke.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+							tempStroke.Parent = btn
+							TweenService:Create(
+								tempStroke,
+								TweenInfo.new(0.9, Enum.EasingStyle.Quad, Enum.EasingDirection.Out),
+								{ Transparency = 1 }
+							):Play()
+							task.delay(0.95, function()
+								if tempStroke.Parent then
+									tempStroke:Destroy()
+								end
+							end)
+						end
+						return
+					end
+				end
+			end
+		end
+	end
+
+	Remotes.get("OpenHubStation").OnClientEvent:Connect(function(payload: Remotes.OpenHubStationPayload)
+		if type(payload) ~= "table" then
+			return
+		end
+		local stationId = payload.stationId
+		local npcName = if type(payload.npcName) == "string" and payload.npcName ~= "" then payload.npcName else "Bazaar-Station"
+
+		if stationId == "Forge" then
+			_openExclusive("Shop")
+			_pulseModalStationHighlight(shop.shell, "Tools & Upgrades")
+		elseif stationId == "Gadgets" then
+			_openExclusive("Shop")
+			_pulseModalStationHighlight(shop.shell, "Gadgets")
+		elseif stationId == "Fusion" then
+			_openExclusive("Pass")
+			_pulseModalStationHighlight(seasonPassModal.shell, "RelicsTab")
+		else
+			return
+		end
+
+		_showToast(npcName .. ": Willkommen an der Station!", UiTheme.COLORS.CYAN, UiTheme.COLORS.CYAN)
 	end)
 
 	-- Dock-Kompass Render-Loop
@@ -1387,11 +1542,161 @@ function MainHud.init(
 		end
 	end)
 
+	local overloadRevealTweenInfo = TweenInfo.new(0.18, Enum.EasingStyle.Quad, Enum.EasingDirection.Out)
+	local overloadBarTweenInfo = TweenInfo.new(0.15, Enum.EasingStyle.Quad, Enum.EasingDirection.Out)
+	local overloadVisible = false
+	local overloadVisibilityToken = 0
+	local overloadPulseTween: Tween? = nil
+	local overloadRevealTweens: { Tween } = {}
+
+	local function _cancelOverloadTweens(): ()
+		if overloadPulseTween then
+			overloadPulseTween:Cancel()
+			overloadPulseTween = nil
+		end
+		for _, tw in ipairs(overloadRevealTweens) do
+			tw:Cancel()
+		end
+		table.clear(overloadRevealTweens)
+	end
+
+	local function _setOverloadPillVisible(show: boolean): ()
+		if show == overloadVisible then
+			return
+		end
+		overloadVisible = show
+		overloadVisibilityToken += 1
+		local myToken = overloadVisibilityToken
+		_cancelOverloadTweens()
+
+		if show then
+			overloadPhaseScale.Scale = 0.9
+			overloadPhasePill.BackgroundTransparency = 1
+			overloadPhaseLabel.TextTransparency = 1
+			overloadPhaseLabel.TextStrokeTransparency = 1
+			overloadPhaseStroke.Transparency = 1
+			if overloadVentFill.Visible then
+				overloadVentFill.BackgroundTransparency = 1
+			end
+			overloadPhasePill.Visible = true
+			_layoutTopBanners()
+
+			local tScale = TweenService:Create(overloadPhaseScale, overloadRevealTweenInfo, { Scale = 1 })
+			local tBg = TweenService:Create(overloadPhasePill, overloadRevealTweenInfo, { BackgroundTransparency = 0.1 })
+			local tLbl = TweenService:Create(overloadPhaseLabel, overloadRevealTweenInfo, {
+				TextTransparency = 0,
+				TextStrokeTransparency = 0.55,
+			})
+			local tStroke = TweenService:Create(overloadPhaseStroke, overloadRevealTweenInfo, { Transparency = 0.05 })
+			table.insert(overloadRevealTweens, tScale)
+			table.insert(overloadRevealTweens, tBg)
+			table.insert(overloadRevealTweens, tLbl)
+			table.insert(overloadRevealTweens, tStroke)
+			tScale:Play()
+			tBg:Play()
+			tLbl:Play()
+			tStroke:Play()
+			if overloadVentFill.Visible then
+				local tFill = TweenService:Create(overloadVentFill, overloadRevealTweenInfo, { BackgroundTransparency = 0.14 })
+				table.insert(overloadRevealTweens, tFill)
+				tFill:Play()
+			end
+
+			task.delay(0.18, function()
+				if overloadVisibilityToken == myToken and overloadVisible then
+					overloadPhaseStroke.Transparency = 0.05
+					local pulse = TweenService:Create(
+						overloadPhaseStroke,
+						TweenInfo.new(0.75, Enum.EasingStyle.Sine, Enum.EasingDirection.InOut, -1, true),
+						{ Transparency = 0.48 }
+					)
+					overloadPulseTween = pulse
+					pulse:Play()
+				end
+			end)
+		else
+			local tScale = TweenService:Create(overloadPhaseScale, overloadRevealTweenInfo, { Scale = 0.9 })
+			local tBg = TweenService:Create(overloadPhasePill, overloadRevealTweenInfo, { BackgroundTransparency = 1 })
+			local tLbl = TweenService:Create(overloadPhaseLabel, overloadRevealTweenInfo, {
+				TextTransparency = 1,
+				TextStrokeTransparency = 1,
+			})
+			local tStroke = TweenService:Create(overloadPhaseStroke, overloadRevealTweenInfo, { Transparency = 1 })
+			table.insert(overloadRevealTweens, tScale)
+			table.insert(overloadRevealTweens, tBg)
+			table.insert(overloadRevealTweens, tLbl)
+			table.insert(overloadRevealTweens, tStroke)
+			tScale:Play()
+			tBg:Play()
+			tLbl:Play()
+			tStroke:Play()
+			if overloadVentFill.Visible then
+				local tFill = TweenService:Create(overloadVentFill, overloadRevealTweenInfo, { BackgroundTransparency = 1 })
+				table.insert(overloadRevealTweens, tFill)
+				tFill:Play()
+			end
+
+			task.delay(0.18, function()
+				if overloadVisibilityToken == myToken and not overloadVisible then
+					overloadPhasePill.Visible = false
+					overloadVentFill.Visible = false
+					_layoutTopBanners()
+				end
+			end)
+		end
+	end
+
+	Remotes.get("OverloadPhaseState").OnClientEvent:Connect(function(payload: Remotes.OverloadPhasePayload)
+		if type(payload) ~= "table" then
+			return
+		end
+
+		local isActive = payload.active == true
+		if not isActive then
+			_setOverloadPillVisible(false)
+			return
+		end
+
+		if payload.ventOpen == true then
+			local remSec = math.max(0, math.ceil(payload.ventRemaining or 0))
+			overloadPhaseLabel.Text = string.format(
+				"🔥 OVERLOAD-PHASE · 3× HITZEVENT OFFEN (%ds) — JETZT SCHNEIDEN!",
+				remSec
+			)
+			local ventRatio = math.clamp((payload.ventHp or 0) / math.max(1, payload.ventMaxHp or 1), 0, 1)
+			overloadVentFill.BackgroundTransparency = 0.14
+			if not overloadVentFill.Visible then
+				overloadVentFill.Size = UDim2.fromScale(ventRatio, 1)
+				overloadVentFill.Visible = true
+			else
+				TweenService:Create(
+					overloadVentFill,
+					overloadBarTweenInfo,
+					{ Size = UDim2.fromScale(ventRatio, 1) }
+				):Play()
+			end
+		elseif payload.geyserActive == true then
+			overloadPhaseLabel.Text = "💨 OVERLOAD-PHASE · DAMPFGEYSIRE AKTIV — NUTZE DEN KATAPULT-BOOST!"
+			overloadVentFill.Visible = false
+		elseif payload.geyserTelegraph == true then
+			overloadPhaseLabel.Text = "⚠️ OVERLOAD-PHASE · GEYSIRE ZÜNDEN GLEICH!"
+			overloadVentFill.Visible = false
+		else
+			overloadPhaseLabel.Text = "🔥 OVERLOAD-PHASE (<40%) — HITZEVENT & GEYSIRE AKTIV!"
+			overloadVentFill.Visible = false
+		end
+
+		_setOverloadPillVisible(true)
+	end)
+
 	Remotes.get("TitanStateSync").OnClientEvent:Connect(function(payload: Remotes.TitanStatePayload)
 		cannonSubBarRow.Visible = payload.active
-		if not payload.active and mortarPulseTween then
-			mortarPulseTween:Cancel()
-			mortarPulseTween = nil
+		if not payload.active then
+			if mortarPulseTween then
+				mortarPulseTween:Cancel()
+				mortarPulseTween = nil
+			end
+			_setOverloadPillVisible(false)
 		end
 
 		if payload.active then

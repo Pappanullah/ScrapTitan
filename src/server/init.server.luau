@@ -53,6 +53,7 @@ local SupplyDropService = require(ServicesFolder:WaitForChild("SupplyDropService
 local TitanShieldService = require(ServicesFolder:WaitForChild("TitanShieldService"))
 local PitRailgunService = require(ServicesFolder:WaitForChild("PitRailgunService"))
 local CoopExtractionService = require(ServicesFolder:WaitForChild("CoopExtractionService"))
+local OverloadPhaseService = require(ServicesFolder:WaitForChild("OverloadPhaseService"))
 
 Remotes.initServer()
 SecurityAudit.init()
@@ -121,5 +122,6 @@ SupplyDropService.init()
 TitanShieldService.init()
 PitRailgunService.init()
 CoopExtractionService.init()
+OverloadPhaseService.init()
 
-print(string.format("[ScrapTitan/Server] %s v%s — Overhaul 22 Destructible Cannons, Titan Rig Events, Bazaar Hub & Clean Docks bereit.", GameInfo.NAME, GameInfo.VERSION))
+print(string.format("[ScrapTitan/Server] %s v%s — Overhaul 23 Overload-Phase, Steam Geysers, 3x Heat Vent & Living Bazaar Hub bereit.", GameInfo.NAME, GameInfo.VERSION))

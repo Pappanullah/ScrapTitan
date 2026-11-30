@@ -262,7 +262,7 @@ local function _assignCritWeakpoints(): ()
 	local activeCritCount = 0
 	local candidates: { BasePart } = {}
 	for _, desc in ipairs(_activeTitanModel:GetDescendants()) do
-		if desc:IsA("BasePart") and desc:GetAttribute("IsBreakGroup") == true then
+		if desc:IsA("BasePart") and desc:GetAttribute("IsBreakGroup") == true and desc:GetAttribute("IsOverloadVent") ~= true then
 			if desc:GetAttribute("IsCritWeakpoint") == true then
 				activeCritCount += 1
 			else
@@ -808,10 +808,14 @@ function TitanSpawnerService.damagePart(player: Player, part: BasePart, damage: 
 	end
 
 	if part:GetAttribute("IsBreakGroup") == true then
-		local isCrit = part:GetAttribute("IsCritWeakpoint") == true
+		local isOverloadVent = part:GetAttribute("IsOverloadVent") == true
+		local isCrit = isOverloadVent or part:GetAttribute("IsCritWeakpoint") == true
 		local isShoulderCannon = part:GetAttribute("IsShoulderCannon") == true
 		local cannonSide = part:GetAttribute("CannonSide") :: string?
-		local effectiveDamage = if isCrit then damage * 2.5 else damage
+		local effectiveDamage = if isOverloadVent
+			then damage * 3.0
+			elseif isCrit then damage * 2.5
+			else damage
 		local hp = (part:GetAttribute("Hp") :: number?) or 0
 		local maxHp = (part:GetAttribute("MaxHp") :: number?) or 1
 		local newHp = math.max(0, hp - effectiveDamage)
@@ -829,9 +833,15 @@ function TitanSpawnerService.damagePart(player: Player, part: BasePart, damage: 
 			part:SetAttribute("IsBreakGroup", nil)
 			part:SetAttribute("IsCritWeakpoint", nil)
 			part:SetAttribute("IsShoulderCannon", nil)
+			part:SetAttribute("IsOverloadVent", nil)
 			local critFx = part:FindFirstChild("CritWeakpointFX")
 			if critFx then
 				critFx:Destroy()
+			end
+			for _, child in ipairs(part:GetChildren()) do
+				if child.Name == "OverloadVentFX" then
+					child:Destroy()
+				end
 			end
 			local bgVis = part:FindFirstChild("BreakGroupVisual")
 			if bgVis then
@@ -843,7 +853,9 @@ function TitanSpawnerService.damagePart(player: Player, part: BasePart, damage: 
 				muzzleTip:Destroy()
 			end
 			_partUIs[part] = nil
-			_detachedCount += 1
+			if not isOverloadVent then
+				_detachedCount += 1
+			end
 
 			local bgId = (part:GetAttribute("BreakGroupId") :: string?) or part.Name
 			local isCannonBreak = bgId == "ShoulderPod_L" or bgId == "ShoulderPod_R"
@@ -902,7 +914,7 @@ function TitanSpawnerService.damagePart(player: Player, part: BasePart, damage: 
 						)
 					end
 				end
-			else
+			elseif not isOverloadVent then
 				local now = os.clock()
 				if now - _lastHitFlinchAt >= 0.15 then
 					_lastHitFlinchAt = now

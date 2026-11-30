@@ -14,6 +14,25 @@ type AudioEngineLike = {
 	pulseHaptic: (number, number) -> (),
 }
 
+type GeyserVisualMode = "Idle" | "Telegraph" | "Active"
+
+type GeyserAssembly = {
+	index: number,
+	basePos: Vector3,
+	root: Model,
+	warningRing: Part,
+	warningLight: PointLight,
+	launchFlashRing: Part,
+	columnCore: Part,
+	columnSheath: Part,
+	emitterBase: Part,
+	telegraphEmitter: ParticleEmitter,
+	eruptionEmitter: ParticleEmitter,
+	sparkEmitter: ParticleEmitter,
+	mode: GeyserVisualMode,
+	activeTweens: { Tween },
+}
+
 local CombatVfxController = {}
 
 local MAX_DEBRIS_SHARDS = 30
@@ -24,6 +43,18 @@ local RAILGUN_VFX_DURATION = 0.55
 local IMPACT_RING_DURATION = 0.22
 local DEFAULT_FOV = 70
 local IMPACT_PULSE_FOV = 73.5
+local OVERLOAD_BURST_FOV = 75.5
+
+local GEYSER_COUNT = 4
+local GEYSER_RADIUS = 46
+local GEYSER_BASE_Y = 1.2
+local GEYSER_COLUMN_HEIGHT = 36
+local GEYSER_ANGLES: { number } = {
+	math.pi * 0.25,
+	math.pi * 0.75,
+	math.pi * 1.25,
+	math.pi * 1.75,
+}
 
 local _localPlayer = Players.LocalPlayer
 local _rng = Random.new()
@@ -35,6 +66,10 @@ local _audioEngine: AudioEngineLike? = nil
 local _fovPulseToken = 0
 local _activeFovTween: Tween? = nil
 local _activeMortarConns: { RBXScriptConnection } = {}
+local _geyserPositions: { [number]: Vector3 } = {}
+local _geysers: { [number]: GeyserAssembly } = {}
+local _geyserPulseConn: RBXScriptConnection? = nil
+local _geyserPulseTime = 0
 
 local function _isLowVfx(): boolean
 	return _localPlayer:GetAttribute("LowVfxMode") == true or Workspace:GetAttribute("LowVfxMode") == true
@@ -927,6 +962,407 @@ local function _handleRailgunFireVfx(payload: Remotes.RailgunFirePayload): ()
 	end)
 end
 
+local function _cancelGeyserTweens(assembly: GeyserAssembly): ()
+	for i = #assembly.activeTweens, 1, -1 do
+		assembly.activeTweens[i]:Cancel()
+		assembly.activeTweens[i] = nil
+	end
+end
+
+local function _ensureGeyserAssembly(index: number): GeyserAssembly
+	local existing = _geysers[index]
+	if existing and existing.root.Parent then
+		return existing
+	end
+
+	local folder = _ensureVfxFolder()
+	local basePos = _geyserPositions[index]
+	if not basePos then
+		local ang = GEYSER_ANGLES[index] or ((index - 1) * math.pi * 0.5 + math.pi * 0.25)
+		basePos = Vector3.new(math.cos(ang) * GEYSER_RADIUS, GEYSER_BASE_Y, math.sin(ang) * GEYSER_RADIUS)
+		_geyserPositions[index] = basePos
+	end
+
+	local root = Instance.new("Model")
+	root.Name = "SteamGeyserVfx_" .. tostring(index)
+	root.Parent = folder
+
+	local warningRing = Instance.new("Part")
+	warningRing.Name = "WarningRing"
+	warningRing.Shape = Enum.PartType.Cylinder
+	warningRing.Material = Enum.Material.Neon
+	warningRing.Color = Color3.fromRGB(255, 165, 45)
+	warningRing.Anchored = true
+	warningRing.CanCollide = false
+	warningRing.CanQuery = false
+	warningRing.CastShadow = false
+	warningRing.Transparency = 1
+	warningRing.Size = Vector3.new(0.28, 12.5, 12.5)
+	warningRing.CFrame = CFrame.new(basePos + Vector3.new(0, 0.2, 0)) * CFrame.Angles(0, 0, math.rad(90))
+	warningRing.Parent = root
+
+	local warningLight = Instance.new("PointLight")
+	warningLight.Name = "GeyserLight"
+	warningLight.Color = Color3.fromRGB(255, 165, 45)
+	warningLight.Brightness = 0
+	warningLight.Range = 22
+	warningLight.Parent = warningRing
+
+	local launchFlashRing = Instance.new("Part")
+	launchFlashRing.Name = "LaunchFlashRing"
+	launchFlashRing.Shape = Enum.PartType.Cylinder
+	launchFlashRing.Material = Enum.Material.Neon
+	launchFlashRing.Color = Color3.fromRGB(120, 245, 255)
+	launchFlashRing.Anchored = true
+	launchFlashRing.CanCollide = false
+	launchFlashRing.CanQuery = false
+	launchFlashRing.CastShadow = false
+	launchFlashRing.Transparency = 1
+	launchFlashRing.Size = Vector3.new(0.35, 10, 10)
+	launchFlashRing.CFrame = CFrame.new(basePos + Vector3.new(0, 0.4, 0)) * CFrame.Angles(0, 0, math.rad(90))
+	launchFlashRing.Parent = root
+
+	local columnCore = Instance.new("Part")
+	columnCore.Name = "SteamColumnCore"
+	columnCore.Shape = Enum.PartType.Cylinder
+	columnCore.Material = Enum.Material.Neon
+	columnCore.Color = Color3.fromRGB(205, 248, 255)
+	columnCore.Anchored = true
+	columnCore.CanCollide = false
+	columnCore.CanQuery = false
+	columnCore.CastShadow = false
+	columnCore.Transparency = 1
+	columnCore.Size = Vector3.new(1, 3.2, 3.2)
+	columnCore.CFrame = CFrame.new(basePos + Vector3.new(0, 0.5, 0)) * CFrame.Angles(0, 0, math.rad(90))
+	columnCore.Parent = root
+
+	local columnSheath = Instance.new("Part")
+	columnSheath.Name = "SteamColumnSheath"
+	columnSheath.Shape = Enum.PartType.Cylinder
+	columnSheath.Material = Enum.Material.ForceField
+	columnSheath.Color = Color3.fromRGB(115, 230, 255)
+	columnSheath.Anchored = true
+	columnSheath.CanCollide = false
+	columnSheath.CanQuery = false
+	columnSheath.CastShadow = false
+	columnSheath.Transparency = 1
+	columnSheath.Size = Vector3.new(1, 7.2, 7.2)
+	columnSheath.CFrame = CFrame.new(basePos + Vector3.new(0, 0.5, 0)) * CFrame.Angles(0, 0, math.rad(90))
+	columnSheath.Parent = root
+
+	local emitterBase = Instance.new("Part")
+	emitterBase.Name = "EmitterBase"
+	emitterBase.Anchored = true
+	emitterBase.CanCollide = false
+	emitterBase.CanQuery = false
+	emitterBase.CastShadow = false
+	emitterBase.Transparency = 1
+	emitterBase.Size = Vector3.new(5, 0.5, 5)
+	emitterBase.Position = basePos + Vector3.new(0, 0.4, 0)
+	emitterBase.Parent = root
+
+	local telegraphEmitter = Instance.new("ParticleEmitter")
+	telegraphEmitter.Name = "TelegraphHiss"
+	telegraphEmitter.Color = ColorSequence.new(Color3.fromRGB(255, 200, 120), Color3.fromRGB(215, 225, 235))
+	telegraphEmitter.Size = NumberSequence.new({
+		NumberSequenceKeypoint.new(0, 1.2),
+		NumberSequenceKeypoint.new(1, 3.4),
+	})
+	telegraphEmitter.Transparency = NumberSequence.new({
+		NumberSequenceKeypoint.new(0, 0.4),
+		NumberSequenceKeypoint.new(1, 1),
+	})
+	telegraphEmitter.Lifetime = NumberRange.new(0.45, 0.85)
+	telegraphEmitter.Speed = NumberRange.new(10, 18)
+	telegraphEmitter.SpreadAngle = Vector2.new(24, 24)
+	telegraphEmitter.Rate = 22
+	telegraphEmitter.Enabled = false
+	telegraphEmitter.Parent = emitterBase
+
+	local eruptionEmitter = Instance.new("ParticleEmitter")
+	eruptionEmitter.Name = "EruptionSteam"
+	eruptionEmitter.Color = ColorSequence.new(Color3.fromRGB(235, 252, 255), Color3.fromRGB(130, 225, 255))
+	eruptionEmitter.Size = NumberSequence.new({
+		NumberSequenceKeypoint.new(0, 2.2),
+		NumberSequenceKeypoint.new(0.6, 5.0),
+		NumberSequenceKeypoint.new(1, 6.8),
+	})
+	eruptionEmitter.Transparency = NumberSequence.new({
+		NumberSequenceKeypoint.new(0, 0.25),
+		NumberSequenceKeypoint.new(1, 1),
+	})
+	eruptionEmitter.Lifetime = NumberRange.new(0.65, 1.1)
+	eruptionEmitter.Speed = NumberRange.new(38, 54)
+	eruptionEmitter.SpreadAngle = Vector2.new(12, 12)
+	eruptionEmitter.Rate = 42
+	eruptionEmitter.Enabled = false
+	eruptionEmitter.Parent = emitterBase
+
+	local sparkEmitter = Instance.new("ParticleEmitter")
+	sparkEmitter.Name = "OverloadSparks"
+	sparkEmitter.Color = ColorSequence.new(Color3.fromRGB(255, 210, 90), Color3.fromRGB(255, 110, 35))
+	sparkEmitter.Size = NumberSequence.new({
+		NumberSequenceKeypoint.new(0, 0.35),
+		NumberSequenceKeypoint.new(1, 0),
+	})
+	sparkEmitter.Lifetime = NumberRange.new(0.4, 0.8)
+	sparkEmitter.Speed = NumberRange.new(26, 44)
+	sparkEmitter.SpreadAngle = Vector2.new(22, 22)
+	sparkEmitter.LightEmission = 1
+	sparkEmitter.Rate = 18
+	sparkEmitter.Enabled = false
+	sparkEmitter.Parent = emitterBase
+
+	local assembly: GeyserAssembly = {
+		index = index,
+		basePos = basePos,
+		root = root,
+		warningRing = warningRing,
+		warningLight = warningLight,
+		launchFlashRing = launchFlashRing,
+		columnCore = columnCore,
+		columnSheath = columnSheath,
+		emitterBase = emitterBase,
+		telegraphEmitter = telegraphEmitter,
+		eruptionEmitter = eruptionEmitter,
+		sparkEmitter = sparkEmitter,
+		mode = "Idle",
+		activeTweens = {},
+	}
+	_geysers[index] = assembly
+	return assembly
+end
+
+local function _setGeyserMode(assembly: GeyserAssembly, mode: GeyserVisualMode): ()
+	if assembly.mode == mode then
+		return
+	end
+	assembly.mode = mode
+	_cancelGeyserTweens(assembly)
+
+	local lowVfx = _isLowVfx()
+	local baseCF = CFrame.new(assembly.basePos + Vector3.new(0, 0.5, 0)) * CFrame.Angles(0, 0, math.rad(90))
+	local fullCF = CFrame.new(assembly.basePos + Vector3.new(0, GEYSER_COLUMN_HEIGHT * 0.5, 0))
+		* CFrame.Angles(0, 0, math.rad(90))
+
+	if mode == "Telegraph" then
+		assembly.warningRing.Color = Color3.fromRGB(255, 165, 45)
+		assembly.warningRing.Transparency = 0.32
+		assembly.warningLight.Color = Color3.fromRGB(255, 165, 45)
+		assembly.warningLight.Brightness = 4
+		assembly.columnCore.Transparency = 1
+		assembly.columnSheath.Transparency = 1
+		assembly.telegraphEmitter.Enabled = not lowVfx
+		assembly.eruptionEmitter.Enabled = false
+		assembly.sparkEmitter.Enabled = false
+	elseif mode == "Active" then
+		assembly.warningRing.Color = Color3.fromRGB(110, 240, 255)
+		assembly.warningRing.Transparency = 0.15
+		assembly.warningLight.Color = Color3.fromRGB(115, 242, 255)
+		assembly.warningLight.Brightness = 8
+
+		assembly.launchFlashRing.Size = Vector3.new(0.35, 8, 8)
+		assembly.launchFlashRing.Transparency = 0.1
+		local flashTween = TweenService:Create(
+			assembly.launchFlashRing,
+			TweenInfo.new(0.35, Enum.EasingStyle.Quad, Enum.EasingDirection.Out),
+			{ Size = Vector3.new(0.2, 20, 20), Transparency = 1 }
+		)
+		table.insert(assembly.activeTweens, flashTween)
+		flashTween:Play()
+
+		assembly.columnCore.CFrame = baseCF
+		assembly.columnCore.Size = Vector3.new(1, 3.4, 3.4)
+		assembly.columnCore.Transparency = 0.35
+		local coreTween = TweenService:Create(
+			assembly.columnCore,
+			TweenInfo.new(0.22, Enum.EasingStyle.Quad, Enum.EasingDirection.Out),
+			{
+				Size = Vector3.new(GEYSER_COLUMN_HEIGHT, 3.6, 3.6),
+				CFrame = fullCF,
+				Transparency = 0.42,
+			}
+		)
+		table.insert(assembly.activeTweens, coreTween)
+		coreTween:Play()
+
+		assembly.columnSheath.CFrame = baseCF
+		assembly.columnSheath.Size = Vector3.new(1, 7.6, 7.6)
+		assembly.columnSheath.Transparency = 0.48
+		local sheathTween = TweenService:Create(
+			assembly.columnSheath,
+			TweenInfo.new(0.26, Enum.EasingStyle.Quad, Enum.EasingDirection.Out),
+			{
+				Size = Vector3.new(GEYSER_COLUMN_HEIGHT, 8.2, 8.2),
+				CFrame = fullCF,
+				Transparency = 0.56,
+			}
+		)
+		table.insert(assembly.activeTweens, sheathTween)
+		sheathTween:Play()
+
+		assembly.telegraphEmitter.Enabled = false
+		assembly.eruptionEmitter.Enabled = not lowVfx
+		assembly.sparkEmitter.Enabled = not lowVfx
+	else
+		assembly.telegraphEmitter.Enabled = false
+		assembly.eruptionEmitter.Enabled = false
+		assembly.sparkEmitter.Enabled = false
+		assembly.warningLight.Brightness = 0
+
+		local fadeInfo = TweenInfo.new(0.22, Enum.EasingStyle.Quad, Enum.EasingDirection.Out)
+		local t1 = TweenService:Create(assembly.warningRing, fadeInfo, { Transparency = 1 })
+		local t2 = TweenService:Create(assembly.columnCore, fadeInfo, { Transparency = 1 })
+		local t3 = TweenService:Create(assembly.columnSheath, fadeInfo, { Transparency = 1 })
+		table.insert(assembly.activeTweens, t1)
+		table.insert(assembly.activeTweens, t2)
+		table.insert(assembly.activeTweens, t3)
+		t1:Play()
+		t2:Play()
+		t3:Play()
+	end
+end
+
+local function _updateGeyserPulseLoop(): ()
+	local anyRunning = false
+	for _, g in pairs(_geysers) do
+		if g.mode ~= "Idle" then
+			anyRunning = true
+			break
+		end
+	end
+
+	if anyRunning and not _geyserPulseConn then
+		_geyserPulseConn = RunService.Heartbeat:Connect(function(dt: number)
+			_geyserPulseTime += dt
+			for _, g in pairs(_geysers) do
+				if g.mode == "Telegraph" then
+					local pulse = 0.5 + 0.5 * math.sin(_geyserPulseTime * 16 + g.index)
+					g.warningRing.Transparency = 0.18 + pulse * 0.42
+				elseif g.mode == "Active" then
+					local pulse = 0.5 + 0.5 * math.sin(_geyserPulseTime * 24 + g.index)
+					g.columnCore.Transparency = 0.32 + pulse * 0.22
+				end
+			end
+		end)
+	elseif not anyRunning and _geyserPulseConn then
+		_geyserPulseConn:Disconnect()
+		_geyserPulseConn = nil
+	end
+end
+
+local function _handleOverloadPhaseState(payload: Remotes.OverloadPhasePayload): ()
+	local activeMap: { [number]: boolean } = {}
+	for _, idx in ipairs(payload.geyserIndices) do
+		activeMap[idx] = true
+	end
+
+	local targetMode: GeyserVisualMode = "Idle"
+	if payload.active and payload.geyserActive then
+		targetMode = "Active"
+	elseif payload.active and payload.geyserTelegraph then
+		targetMode = "Telegraph"
+	end
+
+	for idx = 1, GEYSER_COUNT do
+		local assembly = _ensureGeyserAssembly(idx)
+		if targetMode ~= "Idle" and activeMap[idx] then
+			_setGeyserMode(assembly, targetMode)
+		else
+			_setGeyserMode(assembly, "Idle")
+		end
+	end
+	_updateGeyserPulseLoop()
+end
+
+local function _handleWorldEventPulse(payload: Remotes.WorldEventPulsePayload): ()
+	if payload.kind ~= "OverloadVentBurst" then
+		return
+	end
+
+	local folder = _ensureVfxFolder()
+	local burstPos = payload.position
+	local burstColor = payload.color
+
+	local ring = Instance.new("Part")
+	ring.Name = "OverloadVentBurstRing"
+	ring.Shape = Enum.PartType.Cylinder
+	ring.Material = Enum.Material.Neon
+	ring.Color = burstColor
+	ring.Anchored = true
+	ring.CanCollide = false
+	ring.CanQuery = false
+	ring.CastShadow = false
+	ring.Transparency = 0.08
+	ring.Size = Vector3.new(0.45, 4, 4)
+	ring.CFrame = CFrame.new(burstPos) * CFrame.Angles(0, 0, math.rad(90))
+	ring.Parent = folder
+
+	local ringLight = Instance.new("PointLight")
+	ringLight.Color = burstColor
+	ringLight.Brightness = 12
+	ringLight.Range = 42
+	ringLight.Parent = ring
+
+	local fadeInfo = TweenInfo.new(0.55, Enum.EasingStyle.Quad, Enum.EasingDirection.Out)
+	TweenService:Create(ringLight, fadeInfo, { Brightness = 0, Range = 6 }):Play()
+	local ringTween = TweenService:Create(ring, fadeInfo, {
+		Size = Vector3.new(0.2, math.max(24, payload.radius * 1.4), math.max(24, payload.radius * 1.4)),
+		Transparency = 1,
+	})
+	ringTween:Play()
+	ringTween.Completed:Connect(function()
+		if ring.Parent then
+			ring:Destroy()
+		end
+	end)
+
+	if _localPlayer:GetAttribute("DisableCameraShake") ~= true then
+		FeedbackController.shake(0.95, 0.35)
+		local camera = Workspace.CurrentCamera
+		if camera then
+			_fovPulseToken += 1
+			local token = _fovPulseToken
+			if _activeFovTween then
+				_activeFovTween:Cancel()
+				_activeFovTween = nil
+			end
+			local burstIn = TweenService:Create(
+				camera,
+				TweenInfo.new(0.08, Enum.EasingStyle.Quad, Enum.EasingDirection.Out),
+				{ FieldOfView = OVERLOAD_BURST_FOV }
+			)
+			_activeFovTween = burstIn
+			burstIn:Play()
+			task.delay(0.1, function()
+				if token ~= _fovPulseToken then
+					return
+				end
+				local currentCam = Workspace.CurrentCamera
+				if not currentCam then
+					return
+				end
+				if _activeFovTween then
+					_activeFovTween:Cancel()
+					_activeFovTween = nil
+				end
+				local burstOut = TweenService:Create(
+					currentCam,
+					TweenInfo.new(0.28, Enum.EasingStyle.Sine, Enum.EasingDirection.Out),
+					{ FieldOfView = DEFAULT_FOV }
+				)
+				_activeFovTween = burstOut
+				burstOut:Play()
+			end)
+		end
+	end
+
+	local audioEngine = _getAudioEngine()
+	if audioEngine then
+		audioEngine.pulseHaptic(0.85, 0.25)
+	end
+end
+
 function CombatVfxController.init(): ()
 	if _initialized then
 		return
@@ -939,10 +1375,23 @@ function CombatVfxController.init(): ()
 	Remotes.get("DamageNumber").OnClientEvent:Connect(_handleDamageNumber)
 	Remotes.get("CutVfx").OnClientEvent:Connect(_handleCutVfx)
 	Remotes.get("RailgunFireVfx").OnClientEvent:Connect(_handleRailgunFireVfx)
+	Remotes.get("OverloadPhaseState").OnClientEvent:Connect(_handleOverloadPhaseState)
+	Remotes.get("WorldEventPulse").OnClientEvent:Connect(_handleWorldEventPulse)
 
 	Players.PlayerRemoving:Connect(function(player: Player)
 		if player ~= _localPlayer then
 			return
+		end
+		if _geyserPulseConn then
+			_geyserPulseConn:Disconnect()
+			_geyserPulseConn = nil
+		end
+		for idx, g in pairs(_geysers) do
+			_cancelGeyserTweens(g)
+			if g.root.Parent then
+				g.root:Destroy()
+			end
+			_geysers[idx] = nil
 		end
 		for i = #_activeMortarConns, 1, -1 do
 			local conn = _activeMortarConns[i]
