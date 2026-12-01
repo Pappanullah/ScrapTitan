@@ -44,6 +44,27 @@ local IMPACT_RING_DURATION = 0.22
 local DEFAULT_FOV = 70
 local IMPACT_PULSE_FOV = 73.5
 local OVERLOAD_BURST_FOV = 75.5
+local FINISHER_ANTICIPATION_FOV = 61
+local FINISHER_HITSTOP_FOV = 57.5
+local FINISHER_HITSTOP_DURATION = 0.06
+local FINISHER_AFTERMATH_FOV = 76
+local FINISHER_FINAL_RING_RADIUS = 46
+
+type FinisherDetonationSpec = {
+	delaySec: number,
+	offset: Vector3,
+	blastDiameter: number,
+	ringDiameter: number,
+	shakeIntensity: number,
+}
+
+local FINISHER_DETONATIONS: { FinisherDetonationSpec } = {
+	{ delaySec = 0.50, offset = Vector3.new(0, 10.5, 1.0), blastDiameter = 17, ringDiameter = 28, shakeIntensity = 0.85 },
+	{ delaySec = 0.76, offset = Vector3.new(-8.5, 13.0, 0.5), blastDiameter = 15, ringDiameter = 24, shakeIntensity = 0.75 },
+	{ delaySec = 1.02, offset = Vector3.new(8.5, 13.0, -0.5), blastDiameter = 15, ringDiameter = 24, shakeIntensity = 0.75 },
+	{ delaySec = 1.28, offset = Vector3.new(-6.0, 4.5, 1.5), blastDiameter = 16, ringDiameter = 26, shakeIntensity = 0.8 },
+	{ delaySec = 1.55, offset = Vector3.new(6.0, 5.5, 1.0), blastDiameter = 18, ringDiameter = 30, shakeIntensity = 0.9 },
+}
 
 local GEYSER_COUNT = 4
 local GEYSER_RADIUS = 46
@@ -70,6 +91,9 @@ local _geyserPositions: { [number]: Vector3 } = {}
 local _geysers: { [number]: GeyserAssembly } = {}
 local _geyserPulseConn: RBXScriptConnection? = nil
 local _geyserPulseTime = 0
+local _finisherToken = 0
+local _finisherTweens: { Tween } = {}
+local _finisherParts: { Instance } = {}
 
 local function _isLowVfx(): boolean
 	return _localPlayer:GetAttribute("LowVfxMode") == true or Workspace:GetAttribute("LowVfxMode") == true
@@ -1363,6 +1387,488 @@ local function _handleWorldEventPulse(payload: Remotes.WorldEventPulsePayload): 
 	end
 end
 
+local function _trackFinisherTween(tween: Tween): Tween
+	table.insert(_finisherTweens, tween)
+	return tween
+end
+
+local function _trackFinisherPart(inst: Instance): ()
+	table.insert(_finisherParts, inst)
+end
+
+local function _cleanupFinisherVfx(restoreFov: boolean): ()
+	_finisherToken += 1
+	for i = #_finisherTweens, 1, -1 do
+		_finisherTweens[i]:Cancel()
+		_finisherTweens[i] = nil
+	end
+	for i = #_finisherParts, 1, -1 do
+		local inst = _finisherParts[i]
+		if inst.Parent then
+			inst:Destroy()
+		end
+		_finisherParts[i] = nil
+	end
+	if restoreFov then
+		_fovPulseToken += 1
+		if _activeFovTween then
+			_activeFovTween:Cancel()
+			_activeFovTween = nil
+		end
+		local camera = Workspace.CurrentCamera
+		if camera and _localPlayer:GetAttribute("DisableCameraShake") ~= true then
+			camera.FieldOfView = DEFAULT_FOV
+		end
+	end
+end
+
+local function _spawnScorchedDebrisShard(origin: Vector3, accentColor: Color3): ()
+	if _isLowVfx() or _activeDebrisCount >= MAX_DEBRIS_SHARDS then
+		return
+	end
+
+	_activeDebrisCount += 1
+	local folder = _ensureVfxFolder()
+
+	local shard = Instance.new("Part")
+	shard.Name = "FinisherScorchedShard"
+	shard.Material = Enum.Material.DiamondPlate
+	shard.Color = Color3.fromRGB(48, 44, 42):Lerp(accentColor, 0.2)
+	shard.Size = Vector3.new(
+		_rng:NextNumber(0.55, 1.15),
+		_rng:NextNumber(0.22, 0.45),
+		_rng:NextNumber(0.5, 1.05)
+	)
+	shard.Anchored = false
+	shard.CanCollide = false
+	shard.CanQuery = false
+	shard.CastShadow = false
+	shard.CFrame = CFrame.new(origin) * CFrame.Angles(
+		_rng:NextNumber(0, math.pi * 2),
+		_rng:NextNumber(0, math.pi * 2),
+		_rng:NextNumber(0, math.pi * 2)
+	)
+	shard.Parent = folder
+	_trackFinisherPart(shard)
+
+	local outward = Vector3.new(
+		_rng:NextNumber(-1, 1),
+		_rng:NextNumber(0.45, 1.35),
+		_rng:NextNumber(-1, 1)
+	).Unit
+	shard.AssemblyLinearVelocity = outward * _rng:NextNumber(26, 52)
+	shard.AssemblyAngularVelocity = Vector3.new(
+		_rng:NextNumber(-18, 18),
+		_rng:NextNumber(-18, 18),
+		_rng:NextNumber(-18, 18)
+	)
+
+	local att0 = Instance.new("Attachment")
+	att0.Position = Vector3.new(0, 0.16, 0)
+	att0.Parent = shard
+
+	local att1 = Instance.new("Attachment")
+	att1.Position = Vector3.new(0, -0.16, 0)
+	att1.Parent = shard
+
+	local trail = Instance.new("Trail")
+	trail.Attachment0 = att0
+	trail.Attachment1 = att1
+	trail.Color = ColorSequence.new(Color3.fromRGB(255, 215, 105), Color3.fromRGB(255, 85, 25))
+	trail.LightEmission = 1
+	trail.Lifetime = 0.25
+	trail.Transparency = NumberSequence.new(0.15, 1)
+	trail.Parent = shard
+
+	local cleaned = false
+	local function cleanup(): ()
+		if cleaned then
+			return
+		end
+		cleaned = true
+		_activeDebrisCount = math.max(0, _activeDebrisCount - 1)
+		if shard.Parent then
+			shard:Destroy()
+		end
+	end
+
+	shard.Destroying:Connect(function()
+		if not cleaned then
+			cleaned = true
+			_activeDebrisCount = math.max(0, _activeDebrisCount - 1)
+		end
+	end)
+
+	task.delay(SHARD_LIFETIME, cleanup)
+end
+
+local function _spawnFinisherChainDetonation(
+	pos: Vector3,
+	accentColor: Color3,
+	spec: FinisherDetonationSpec
+): ()
+	local folder = _ensureVfxFolder()
+	local fieryColor = Color3.fromRGB(255, 118, 36):Lerp(accentColor, 0.25)
+
+	-- Expanding fiery neon blast sphere + PointLight
+	local blast = Instance.new("Part")
+	blast.Name = "FinisherChainBlast"
+	blast.Shape = Enum.PartType.Ball
+	blast.Material = Enum.Material.Neon
+	blast.Color = Color3.fromRGB(255, 230, 140)
+	blast.Anchored = true
+	blast.CanCollide = false
+	blast.CanQuery = false
+	blast.CastShadow = false
+	blast.Transparency = 0.04
+	blast.Size = Vector3.new(2.4, 2.4, 2.4)
+	blast.Position = pos
+	blast.Parent = folder
+	_trackFinisherPart(blast)
+
+	local blastLight = Instance.new("PointLight")
+	blastLight.Name = "FinisherBlastLight"
+	blastLight.Color = fieryColor
+	blastLight.Brightness = 14
+	blastLight.Range = 44
+	blastLight.Parent = blast
+
+	local blastInfo = TweenInfo.new(0.42, Enum.EasingStyle.Quad, Enum.EasingDirection.Out)
+	_trackFinisherTween(TweenService:Create(blastLight, blastInfo, {
+		Brightness = 0,
+		Range = 6,
+	})):Play()
+	local blastTween = _trackFinisherTween(TweenService:Create(blast, blastInfo, {
+		Size = Vector3.new(spec.blastDiameter, spec.blastDiameter, spec.blastDiameter),
+		Color = fieryColor,
+		Transparency = 1,
+	}))
+	blastTween:Play()
+	blastTween.Completed:Connect(function()
+		if blast.Parent then
+			blast:Destroy()
+		end
+	end)
+
+	-- Shockwave ring tilted slightly around detonation point
+	local ring = Instance.new("Part")
+	ring.Name = "FinisherChainRing"
+	ring.Shape = Enum.PartType.Cylinder
+	ring.Material = Enum.Material.Neon
+	ring.Color = fieryColor
+	ring.Anchored = true
+	ring.CanCollide = false
+	ring.CanQuery = false
+	ring.CastShadow = false
+	ring.Transparency = 0.1
+	ring.Size = Vector3.new(0.38, 3.2, 3.2)
+	ring.CFrame = CFrame.new(pos)
+		* CFrame.Angles(
+			_rng:NextNumber(-0.32, 0.32),
+			_rng:NextNumber(0, math.pi * 2),
+			math.rad(90)
+		)
+	ring.Parent = folder
+	_trackFinisherPart(ring)
+
+	local ringInfo = TweenInfo.new(0.46, Enum.EasingStyle.Quad, Enum.EasingDirection.Out)
+	local ringTween = _trackFinisherTween(TweenService:Create(ring, ringInfo, {
+		Size = Vector3.new(0.16, spec.ringDiameter, spec.ringDiameter),
+		Transparency = 1,
+	}))
+	ringTween:Play()
+	ringTween.Completed:Connect(function()
+		if ring.Parent then
+			ring:Destroy()
+		end
+	end)
+
+	-- Pooled tumbling scorched debris shards (respects MAX_DEBRIS_SHARDS & LowVfxMode)
+	if not _isLowVfx() then
+		for _ = 1, 5 do
+			if _activeDebrisCount >= MAX_DEBRIS_SHARDS then
+				break
+			end
+			_spawnScorchedDebrisShard(pos, accentColor)
+		end
+	end
+
+	-- Camera shake pulse + SFX + haptic pulse
+	if _localPlayer:GetAttribute("DisableCameraShake") ~= true then
+		FeedbackController.shake(spec.shakeIntensity, 0.24)
+	end
+	FeedbackController.playSfx("TITAN_IMPACT")
+	local audioEngine = _getAudioEngine()
+	if audioEngine then
+		audioEngine.pulseHaptic(0.75, 0.16)
+	end
+end
+
+local function _spawnFinisherAftermathFinale(basePos: Vector3, accentColor: Color3): ()
+	local folder = _ensureVfxFolder()
+	local floorPos = basePos + Vector3.new(0, 0.25, 0)
+	local goldAmber = Color3.fromRGB(255, 198, 65):Lerp(accentColor, 0.15)
+	local targetDiameter = FINISHER_FINAL_RING_RADIUS * 2
+
+	-- Massive golden-amber final shockwave ring (radius 46) across Pit floor
+	local finalRing = Instance.new("Part")
+	finalRing.Name = "FinisherFinalShockwaveRing"
+	finalRing.Shape = Enum.PartType.Cylinder
+	finalRing.Material = Enum.Material.Neon
+	finalRing.Color = goldAmber
+	finalRing.Anchored = true
+	finalRing.CanCollide = false
+	finalRing.CanQuery = false
+	finalRing.CastShadow = false
+	finalRing.Transparency = 0.06
+	finalRing.Size = Vector3.new(0.6, 8, 8)
+	finalRing.CFrame = CFrame.new(floorPos) * CFrame.Angles(0, 0, math.rad(90))
+	finalRing.Parent = folder
+	_trackFinisherPart(finalRing)
+
+	local ringLight = Instance.new("PointLight")
+	ringLight.Name = "FinisherFinalLight"
+	ringLight.Color = goldAmber
+	ringLight.Brightness = 16
+	ringLight.Range = 60
+	ringLight.Parent = finalRing
+
+	local ringInfo = TweenInfo.new(0.6, Enum.EasingStyle.Quad, Enum.EasingDirection.Out)
+	_trackFinisherTween(TweenService:Create(ringLight, ringInfo, {
+		Brightness = 0,
+		Range = 8,
+	})):Play()
+	local ringTween = _trackFinisherTween(TweenService:Create(finalRing, ringInfo, {
+		Size = Vector3.new(0.18, targetDiameter, targetDiameter),
+		Transparency = 1,
+	}))
+	ringTween:Play()
+	ringTween.Completed:Connect(function()
+		if finalRing.Parent then
+			finalRing:Destroy()
+		end
+	end)
+
+	-- Upward golden spark/ember fountain (skipped on LowVfxMode)
+	if not _isLowVfx() then
+		local fountainAnchor = Instance.new("Part")
+		fountainAnchor.Name = "FinisherGoldenEmberFountain"
+		fountainAnchor.Size = Vector3.new(10, 0.5, 10)
+		fountainAnchor.Position = floorPos + Vector3.new(0, 1.0, 0)
+		fountainAnchor.Anchored = true
+		fountainAnchor.CanCollide = false
+		fountainAnchor.CanQuery = false
+		fountainAnchor.CastShadow = false
+		fountainAnchor.Transparency = 1
+		fountainAnchor.Parent = folder
+		_trackFinisherPart(fountainAnchor)
+
+		local emberEmitter = Instance.new("ParticleEmitter")
+		emberEmitter.Name = "FinisherGoldenEmbers"
+		emberEmitter.Color = ColorSequence.new({
+			ColorSequenceKeypoint.new(0, Color3.fromRGB(255, 245, 185)),
+			ColorSequenceKeypoint.new(0.5, goldAmber),
+			ColorSequenceKeypoint.new(1, Color3.fromRGB(255, 105, 30)),
+		})
+		emberEmitter.LightEmission = 1
+		emberEmitter.Size = NumberSequence.new({
+			NumberSequenceKeypoint.new(0, 0.85),
+			NumberSequenceKeypoint.new(0.6, 0.5),
+			NumberSequenceKeypoint.new(1, 0.08),
+		})
+		emberEmitter.Transparency = NumberSequence.new({
+			NumberSequenceKeypoint.new(0, 0.05),
+			NumberSequenceKeypoint.new(1, 1),
+		})
+		emberEmitter.Lifetime = NumberRange.new(0.45, 0.85)
+		emberEmitter.Rate = 0
+		emberEmitter.Speed = NumberRange.new(28, 62)
+		emberEmitter.SpreadAngle = Vector2.new(38, 38)
+		emberEmitter.EmissionDirection = Enum.NormalId.Top
+		emberEmitter.Acceleration = Vector3.new(0, -34, 0)
+		emberEmitter.Parent = fountainAnchor
+		emberEmitter:Emit(48)
+
+		task.delay(0.95, function()
+			if fountainAnchor.Parent then
+				fountainAnchor:Destroy()
+			end
+		end)
+	end
+
+	if _localPlayer:GetAttribute("DisableCameraShake") ~= true then
+		FeedbackController.shake(1.15, 0.42)
+	end
+	FeedbackController.playSfx("TITAN_IMPACT")
+	local audioEngine = _getAudioEngine()
+	if audioEngine then
+		audioEngine.pulseHaptic(0.95, 0.25)
+	end
+end
+
+local function _handleTitanCollapseFinisher(payload: Remotes.TitanCollapseFinisherPayload): ()
+	if type(payload) ~= "table" or typeof(payload.position) ~= "Vector3" then
+		return
+	end
+
+	_cleanupFinisherVfx(false)
+	local token = _finisherToken
+	local folder = _ensureVfxFolder()
+	local basePos = payload.position
+	local accentColor = if typeof(payload.accentColor) == "Color3"
+		then payload.accentColor
+		else Color3.fromRGB(255, 185, 65)
+	local shakeAllowed = _localPlayer:GetAttribute("DisableCameraShake") ~= true
+
+	-- Stage 1 — Anticipation (0.0-0.5s): Contracting neon implosion sphere + FOV sweep 70 -> 61
+	local implosionPos = basePos + Vector3.new(0, 11, 0)
+	local implosionSphere = Instance.new("Part")
+	implosionSphere.Name = "FinisherImplosionSphere"
+	implosionSphere.Shape = Enum.PartType.Ball
+	implosionSphere.Material = Enum.Material.Neon
+	implosionSphere.Color = Color3.fromRGB(255, 240, 175):Lerp(accentColor, 0.25)
+	implosionSphere.Anchored = true
+	implosionSphere.CanCollide = false
+	implosionSphere.CanQuery = false
+	implosionSphere.CastShadow = false
+	implosionSphere.Transparency = 0.28
+	implosionSphere.Size = Vector3.new(14, 14, 14)
+	implosionSphere.Position = implosionPos
+	implosionSphere.Parent = folder
+	_trackFinisherPart(implosionSphere)
+
+	local implosionLight = Instance.new("PointLight")
+	implosionLight.Name = "FinisherImplosionLight"
+	implosionLight.Color = Color3.fromRGB(255, 225, 130)
+	implosionLight.Brightness = 14
+	implosionLight.Range = 48
+	implosionLight.Parent = implosionSphere
+
+	local shrinkInfo = TweenInfo.new(0.5, Enum.EasingStyle.Quad, Enum.EasingDirection.In)
+	_trackFinisherTween(TweenService:Create(implosionLight, shrinkInfo, {
+		Brightness = 22,
+		Range = 22,
+	})):Play()
+	local shrinkTween = _trackFinisherTween(TweenService:Create(implosionSphere, shrinkInfo, {
+		Size = Vector3.new(1.5, 1.5, 1.5),
+		Transparency = 0.02,
+	}))
+	shrinkTween:Play()
+
+	if shakeAllowed then
+		local camera = Workspace.CurrentCamera
+		if camera then
+			_fovPulseToken += 1
+			if _activeFovTween then
+				_activeFovTween:Cancel()
+				_activeFovTween = nil
+			end
+			local fovIn = _trackFinisherTween(TweenService:Create(
+				camera,
+				TweenInfo.new(0.5, Enum.EasingStyle.Quad, Enum.EasingDirection.In),
+				{ FieldOfView = FINISHER_ANTICIPATION_FOV }
+			))
+			_activeFovTween = fovIn
+			fovIn:Play()
+		end
+	end
+
+	-- 0.06s micro-hitstop FOV snap at t = 0.5s + implosion sphere removal
+	task.delay(0.5, function()
+		if _finisherToken ~= token then
+			return
+		end
+		if implosionSphere.Parent then
+			implosionSphere:Destroy()
+		end
+		if _localPlayer:GetAttribute("DisableCameraShake") ~= true then
+			local camera = Workspace.CurrentCamera
+			if camera then
+				_fovPulseToken += 1
+				if _activeFovTween then
+					_activeFovTween:Cancel()
+					_activeFovTween = nil
+				end
+				camera.FieldOfView = FINISHER_HITSTOP_FOV
+				task.delay(FINISHER_HITSTOP_DURATION, function()
+					if _finisherToken ~= token then
+						return
+					end
+					local cam = Workspace.CurrentCamera
+					if cam and _localPlayer:GetAttribute("DisableCameraShake") ~= true then
+						cam.FieldOfView = FINISHER_ANTICIPATION_FOV
+					end
+				end)
+			end
+		end
+	end)
+
+	-- Stage 2 — Impact (0.5-1.8s): 5 staggered chain-detonations
+	for _, spec in ipairs(FINISHER_DETONATIONS) do
+		task.delay(spec.delaySec, function()
+			if _finisherToken ~= token then
+				return
+			end
+			_spawnFinisherChainDetonation(basePos + spec.offset, accentColor, spec)
+		end)
+	end
+
+	-- Stage 3 — Aftermath (1.8-2.4s): Dramatic FOV kick 61 -> 76 -> 70 + final shockwave ring + ember fountain
+	task.delay(1.8, function()
+		if _finisherToken ~= token then
+			return
+		end
+		_spawnFinisherAftermathFinale(basePos, accentColor)
+
+		if _localPlayer:GetAttribute("DisableCameraShake") ~= true then
+			local camera = Workspace.CurrentCamera
+			if camera then
+				_fovPulseToken += 1
+				if _activeFovTween then
+					_activeFovTween:Cancel()
+					_activeFovTween = nil
+				end
+				local kickOut = _trackFinisherTween(TweenService:Create(
+					camera,
+					TweenInfo.new(0.14, Enum.EasingStyle.Quad, Enum.EasingDirection.Out),
+					{ FieldOfView = FINISHER_AFTERMATH_FOV }
+				))
+				_activeFovTween = kickOut
+				kickOut:Play()
+
+				task.delay(0.16, function()
+					if _finisherToken ~= token then
+						return
+					end
+					local cam = Workspace.CurrentCamera
+					if not cam or _localPlayer:GetAttribute("DisableCameraShake") == true then
+						return
+					end
+					if _activeFovTween then
+						_activeFovTween:Cancel()
+						_activeFovTween = nil
+					end
+					local settleFov = _trackFinisherTween(TweenService:Create(
+						cam,
+						TweenInfo.new(0.44, Enum.EasingStyle.Sine, Enum.EasingDirection.Out),
+						{ FieldOfView = DEFAULT_FOV }
+					))
+					_activeFovTween = settleFov
+					settleFov:Play()
+				end)
+			end
+		end
+	end)
+
+	-- Deterministic cleanup after full sequence + aftermath fade
+	task.delay(2.85, function()
+		if _finisherToken ~= token then
+			return
+		end
+		_cleanupFinisherVfx(false)
+	end)
+end
+
 function CombatVfxController.init(): ()
 	if _initialized then
 		return
@@ -1377,11 +1883,13 @@ function CombatVfxController.init(): ()
 	Remotes.get("RailgunFireVfx").OnClientEvent:Connect(_handleRailgunFireVfx)
 	Remotes.get("OverloadPhaseState").OnClientEvent:Connect(_handleOverloadPhaseState)
 	Remotes.get("WorldEventPulse").OnClientEvent:Connect(_handleWorldEventPulse)
+	Remotes.get("TitanCollapseFinisher").OnClientEvent:Connect(_handleTitanCollapseFinisher)
 
 	Players.PlayerRemoving:Connect(function(player: Player)
 		if player ~= _localPlayer then
 			return
 		end
+		_cleanupFinisherVfx(true)
 		if _geyserPulseConn then
 			_geyserPulseConn:Disconnect()
 			_geyserPulseConn = nil

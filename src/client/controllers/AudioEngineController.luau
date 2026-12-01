@@ -71,6 +71,9 @@ local _overloadStem: Sound? = nil
 local _stemTargets: { [Sound]: number } = {}
 local _stemTweens: { [Sound]: Tween } = {}
 local _connections: { RBXScriptConnection } = {}
+local _finisherToken = 0
+local _finisherThreads: { thread } = {}
+local _finisherSounds: { Sound } = {}
 
 local _coreAlarmActive = false
 local _overloadActive = false
@@ -500,9 +503,139 @@ local function _setupAudioMix(): ()
 	_syncMuteVolume()
 end
 
+local function _clearFinisherAudio(): ()
+	_finisherToken += 1
+	for _, threadHandle in ipairs(_finisherThreads) do
+		pcall(task.cancel, threadHandle)
+	end
+	table.clear(_finisherThreads)
+
+	for _, sound in ipairs(_finisherSounds) do
+		if sound.Parent then
+			pcall(function()
+				sound:Stop()
+			end)
+			sound:Destroy()
+		end
+	end
+	table.clear(_finisherSounds)
+end
+
+local function _playTrackedFinisher2DSound(
+	soundId: string,
+	volume: number,
+	playbackSpeed: number,
+	lifetime: number,
+	distortionLevel: number?,
+	endPitch: number?,
+	tweenDuration: number?
+): ()
+	local group = _soundGroup
+	if not group or _isAudioMuted() or not _running then
+		return
+	end
+
+	local sound = Instance.new("Sound")
+	sound.Name = "FinisherOneShot"
+	sound.SoundId = soundId
+	sound.Volume = volume
+	sound.PlaybackSpeed = playbackSpeed
+	sound.SoundGroup = group
+	sound.Parent = group
+	table.insert(_finisherSounds, sound)
+
+	if distortionLevel and distortionLevel > 0 then
+		local distortion = Instance.new("DistortionSoundEffect")
+		distortion.Level = distortionLevel
+		distortion.Parent = sound
+	end
+
+	pcall(function()
+		sound:Play()
+	end)
+
+	if endPitch and tweenDuration and tweenDuration > 0 then
+		TweenService:Create(
+			sound,
+			TweenInfo.new(tweenDuration, Enum.EasingStyle.Quad, Enum.EasingDirection.In),
+			{ PlaybackSpeed = endPitch }
+		):Play()
+	end
+
+	local cleanupThread = task.delay(lifetime, function()
+		local idx = table.find(_finisherSounds, sound)
+		if idx then
+			table.remove(_finisherSounds, idx)
+		end
+		if sound.Parent then
+			sound:Destroy()
+		end
+	end)
+	table.insert(_finisherThreads, cleanupThread)
+end
+
+local function _playTitanCollapseFinisherAudio(payload: Remotes.TitanCollapseFinisherPayload): ()
+	if _isAudioMuted() or not _running then
+		return
+	end
+
+	_clearFinisherAudio()
+	local token = _finisherToken
+	local origin = if typeof(payload.position) == "Vector3" then payload.position else Vector3.zero
+
+	-- Stage 1 — 0.0s (Anticipation): deep sub-bass drop + rising overload whine
+	_playTrackedFinisher2DSound(SOUND_BASS, 0.38, 0.25, 2.5, 0.14, nil, nil)
+	_playTrackedFinisher2DSound(SOUND_PING, 0.32, 1.6, 0.9, nil, 2.15, 0.48)
+	AudioEngineController.pulseHaptic(0.26, 0.18)
+
+	-- Stage 2 — 0.5s–1.6s (Impact Chain): 5 staggered spatial 3D detonations + escalating haptic
+	local chainDelays: { number } = { 0.50, 0.775, 1.05, 1.325, 1.60 }
+	for idx, delaySec in ipairs(chainDelays) do
+		local detThread = task.delay(delaySec, function()
+			if not _running or _finisherToken ~= token or _isAudioMuted() then
+				return
+			end
+			local angle = (idx - 1) * (math.pi * 2 / #chainDelays)
+			local radius = 8 + (idx % 2) * 5
+			local height = 3 + idx * 2.2
+			local detPos = origin + Vector3.new(math.cos(angle) * radius, height, math.sin(angle) * radius)
+
+			local collidePitch = 0.55 - (idx - 1) * 0.032
+			local collideVolume = 0.44 + (idx - 1) * 0.03
+			_playSpatial3DSound(detPos, SOUND_COLLIDE, collideVolume, collidePitch, 18, 240, 2.2, {
+				distortionLevel = 0.2,
+				reverbWetLevel = -6,
+			})
+			_playSpatial3DSound(detPos, SOUND_ROCKET, 0.34, 0.74 + (idx - 1) * 0.06, 18, 210, 1.6, {
+				reverbWetLevel = -8,
+			})
+			AudioEngineController.pulseHaptic(0.38 + (idx - 1) * 0.13, 0.16 + (idx - 1) * 0.02)
+		end)
+		table.insert(_finisherThreads, detThread)
+	end
+
+	-- Stage 3 — 1.8s (Aftermath): massive final shockwave boom + triumphant metallic chime
+	local aftermathThread = task.delay(1.8, function()
+		if not _running or _finisherToken ~= token or _isAudioMuted() then
+			return
+		end
+		_playTrackedFinisher2DSound(SOUND_COLLIDE, 0.55, 0.28, 2.6, 0.28, nil, nil)
+		_playSpatial3DSound(origin, SOUND_COLLIDE, 0.55, 0.28, 24, 280, 2.6, {
+			distortionLevel = 0.22,
+			reverbWetLevel = -4,
+			pitchOctave = 0.75,
+		})
+		_playTrackedFinisher2DSound(SOUND_PING, 0.42, 1.25, 1.8, nil, nil, nil)
+		AudioEngineController.pulseHaptic(1.0, 0.36)
+	end)
+	table.insert(_finisherThreads, aftermathThread)
+end
+
 local function _cleanup(): ()
 	_running = false
 	_initialized = false
+
+	_clearFinisherAudio()
 
 	for _, conn in ipairs(_connections) do
 		conn:Disconnect()
@@ -657,6 +790,16 @@ function AudioEngineController.init(): ()
 		_connections,
 		Remotes.get("TitanImpact").OnClientEvent:Connect(function(_payload: Remotes.TitanImpactPayload)
 			AudioEngineController.pulseHaptic(0.9, 0.35)
+		end)
+	)
+
+	table.insert(
+		_connections,
+		Remotes.get("TitanCollapseFinisher").OnClientEvent:Connect(function(payload: Remotes.TitanCollapseFinisherPayload)
+			if type(payload) ~= "table" then
+				return
+			end
+			_playTitanCollapseFinisherAudio(payload)
 		end)
 	)
 

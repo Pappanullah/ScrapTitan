@@ -314,6 +314,20 @@ export type TitanMutatorPayload = {
 	luckBonusPct: number,
 }
 
+export type TitanCollapseFinisherPayload = {
+	titanName: string,
+	classId: string,
+	position: Vector3,
+	accentColor: Color3,
+	duration: number,
+	harvesterName: string,
+}
+
+export type TrophyShowcasePayload = {
+	unlockedTrophies: { string },
+	dockIndex: number,
+}
+
 local REMOTE_NAMES: { string } = {
 	"CutBreakGroup",
 	"PickupScrap",
@@ -381,6 +395,8 @@ local REMOTE_NAMES: { string } = {
 	"ClaimContract",
 	"OpenContractBoard",
 	"TitanMutatorSync",
+	"TitanCollapseFinisher",
+	"TrophyShowcaseSync",
 }
 
 local Remotes = {}

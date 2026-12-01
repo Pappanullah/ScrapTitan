@@ -49,6 +49,9 @@ AssetRegistry.NAMES = table.freeze({
 	HubContractTerminal = "HubContractTerminal",
 	TitanMutatorBeacon = "TitanMutatorBeacon",
 	DockAudioSpeakerTower = "DockAudioSpeakerTower",
+	TrophyCannonSlayer = "TrophyCannonSlayer",
+	TrophyOverloadBreaker = "TrophyOverloadBreaker",
+	TrophyBazaarContractor = "TrophyBazaarContractor",
 })
 
 export type CloneVisualOptions = {

@@ -1098,14 +1098,28 @@ function TitanSpawnerService.damagePart(player: Player, part: BasePart, damage: 
 
 		local detached = newHp <= 0
 		if detached then
+			local oldModel = _activeTitanModel
+			local finisherDuration = 2.4
+
 			part:SetAttribute("IsTitanCore", nil)
 			_partUIs[part] = nil
 			_coreHarvested = true
 			_titanActive = false
-			if _activeTitanModel and _activeTitanModel.Parent then
-				_activeTitanModel:SetAttribute("CoreHarvested", true)
+			if oldModel and oldModel.Parent then
+				oldModel:SetAttribute("CoreHarvested", true)
 			end
 			_nextSpawnAt = os.clock() + TitanConfig.COLLAPSE_RESPAWN_DELAY
+
+			local finisherPayload: Remotes.TitanCollapseFinisherPayload = {
+				titanName = _currentClass.displayName,
+				classId = _currentClass.id,
+				position = TitanConfig.PIT_CENTER,
+				accentColor = _currentClass.accentColor,
+				duration = finisherDuration,
+				harvesterName = player.DisplayName,
+			}
+			Remotes.get("TitanCollapseFinisher"):FireAllClients(finisherPayload)
+			_fireTitanAnimEvent("CollapseFinisher", finisherDuration, 1.0, nil)
 
 			local mut = MutationConfig.roll(_getPlayerLuck(player), _currentClass.minCoreMutation)
 			local baseVal = (part:GetAttribute("Value") :: number?) or TitanConfig.CORE_CONFIG.value
@@ -1164,6 +1178,15 @@ function TitanSpawnerService.damagePart(player: Player, part: BasePart, damage: 
 
 			_broadcastTitanState()
 			_broadcastCannonState()
+
+			task.delay(finisherDuration, function()
+				if oldModel and oldModel.Parent then
+					oldModel:Destroy()
+				end
+				if _activeTitanModel == oldModel then
+					_activeTitanModel = nil
+				end
+			end)
 
 			task.delay(TitanConfig.COLLAPSE_RESPAWN_DELAY, function()
 				TitanSpawnerService.spawnTitan()

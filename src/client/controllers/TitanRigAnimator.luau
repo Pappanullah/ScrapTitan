@@ -48,12 +48,14 @@ type RigCache = {
 	leftLegParts: { CachedPart },
 	rightLegParts: { CachedPart },
 	eyeEntries: { EyeEntry },
+	conduitEntries: { EyeEntry },
 	leftMuzzlePart: BasePart?,
 	rightMuzzlePart: BasePart?,
 	headAnchorPart: BasePart?,
 	torsoAnchorPart: BasePart?,
 	partBuckets: { [BasePart]: { CachedPart } },
 	eyeLookup: { [BasePart]: EyeEntry },
+	conduitLookup: { [BasePart]: EyeEntry },
 }
 
 local TitanRigAnimator = {}
@@ -65,6 +67,8 @@ local CANNON_DEBRIS_LIFETIME = 1.25
 local HITSTOP_STEP_NAME = "TitanRigMicroHitstop"
 local HITSTOP_DURATION = 0.05
 local DEFAULT_FOV = 70
+local FINISHER_DEFAULT_DURATION = 2.4
+local FINISHER_DETONATION_TIMES: { number } = { 0.50, 0.76, 1.02, 1.28, 1.55 }
 
 local HEAD_EXACT_NAMES: { [string]: boolean } = {
 	Head = true,
@@ -103,6 +107,7 @@ local _renderConn: RBXScriptConnection? = nil
 local _childAddedConn: RBXScriptConnection? = nil
 local _childRemovedConn: RBXScriptConnection? = nil
 local _animRemoteConn: RBXScriptConnection? = nil
+local _finisherRemoteConn: RBXScriptConnection? = nil
 local _cutRemoteConn: RBXScriptConnection? = nil
 local _playerRemovingConn: RBXScriptConnection? = nil
 
@@ -112,12 +117,15 @@ local _flinchDuration = 0
 local _flinchIntensity = 0
 local _flinchYawSign = 1
 local _isCollapsed = false
+local _isFinisherCollapsed = false
 local _collapseBlend = 0
 local _smoothHeadYaw = 0
 local _smoothHeadPitch = 0
 local _smoothCannonPitch = 0
 local _eyesBlazing = false
 local _eyeGlowLight: PointLight? = nil
+local _overloadBlazing = false
+local _overloadGlowLight: PointLight? = nil
 local _chargeFlares: { L: BasePart?, R: BasePart? } = { L = nil, R = nil }
 local _magnetPulseSpawned = false
 local _hitstopActive = false
@@ -177,6 +185,68 @@ local function _restoreEyeVisuals(): ()
 		end
 	end
 	_eyesBlazing = false
+end
+
+local function _restoreOverloadVisuals(): ()
+	if _overloadGlowLight then
+		if _overloadGlowLight.Parent then
+			_overloadGlowLight:Destroy()
+		end
+		_overloadGlowLight = nil
+	end
+	if _overloadBlazing and _rig then
+		for _, eyeEntry in ipairs(_rig.eyeEntries) do
+			if eyeEntry.part.Parent then
+				eyeEntry.part.Color = eyeEntry.restColor
+			end
+		end
+		for _, conduitEntry in ipairs(_rig.conduitEntries) do
+			if conduitEntry.part.Parent then
+				conduitEntry.part.Color = conduitEntry.restColor
+			end
+		end
+	end
+	_overloadBlazing = false
+end
+
+local function _updateOverloadGlow(glowColor: Color3, brightness: number): ()
+	local rig = _rig
+	if not rig then
+		return
+	end
+	_overloadBlazing = true
+	for _, eyeEntry in ipairs(rig.eyeEntries) do
+		if eyeEntry.part.Parent then
+			eyeEntry.part.Color = glowColor
+		end
+	end
+	for _, conduitEntry in ipairs(rig.conduitEntries) do
+		if conduitEntry.part.Parent then
+			conduitEntry.part.Color = glowColor
+		end
+	end
+
+	local anchor = rig.torsoAnchorPart or rig.headAnchorPart
+	if brightness > 0.05 and anchor and anchor.Parent then
+		if not _overloadGlowLight or _overloadGlowLight.Parent ~= anchor then
+			if _overloadGlowLight and _overloadGlowLight.Parent then
+				_overloadGlowLight:Destroy()
+			end
+			local glow = Instance.new("PointLight")
+			glow.Name = "FinisherOverloadGlow"
+			glow.Range = 36
+			glow.Parent = anchor
+			_overloadGlowLight = glow
+		end
+		local light = _overloadGlowLight :: PointLight
+		light.Color = glowColor
+		light.Brightness = brightness
+	elseif _overloadGlowLight then
+		if _overloadGlowLight.Parent then
+			_overloadGlowLight:Destroy()
+		end
+		_overloadGlowLight = nil
+	end
 end
 
 local function _setEyeBlaze(enabled: boolean): ()
@@ -732,10 +802,12 @@ local function _clearRigCache(): ()
 	end
 	_clearChargeFlares()
 	_restoreEyeVisuals()
+	_restoreOverloadVisuals()
 	_rig = nil
 	_activeTitan = nil
 	_activeAnim = nil
 	_isCollapsed = false
+	_isFinisherCollapsed = false
 	_collapseBlend = 0
 	_smoothHeadYaw = 0
 	_smoothHeadPitch = 0
@@ -769,6 +841,15 @@ local function _onTitanDescendantRemoving(descendant: Instance): ()
 			for i = #rig.eyeEntries, 1, -1 do
 				if rig.eyeEntries[i].part == descendant then
 					table.remove(rig.eyeEntries, i)
+				end
+			end
+		end
+
+		if rig.conduitLookup[descendant] then
+			rig.conduitLookup[descendant] = nil
+			for i = #rig.conduitEntries, 1, -1 do
+				if rig.conduitEntries[i].part == descendant then
+					table.remove(rig.conduitEntries, i)
 				end
 			end
 		end
@@ -882,8 +963,10 @@ local function _cacheTitanRig(model: Model): ()
 	local leftLegParts: { CachedPart } = {}
 	local rightLegParts: { CachedPart } = {}
 	local eyeEntries: { EyeEntry } = {}
+	local conduitEntries: { EyeEntry } = {}
 	local partBuckets: { [BasePart]: { CachedPart } } = {}
 	local eyeLookup: { [BasePart]: EyeEntry } = {}
+	local conduitLookup: { [BasePart]: EyeEntry } = {}
 
 	local function addPart(bucket: { CachedPart }, pivot: CFrame, part: BasePart, isKneeLower: boolean): ()
 		local entry: CachedPart = {
@@ -936,6 +1019,14 @@ local function _cacheTitanRig(model: Model): ()
 		-- 3. Torso parts
 		if TORSO_EXACT_NAMES[name] or string.sub(name, 1, 19) == "ArmorTrim_SpineRib_" then
 			addPart(torsoParts, torsoPivot, desc, false)
+			if name == "SpineEnergyConduit" then
+				local conduitEntry: EyeEntry = {
+					part = desc,
+					restColor = desc.Color,
+				}
+				table.insert(conduitEntries, conduitEntry)
+				conduitLookup[desc] = conduitEntry
+			end
 			continue
 		end
 
@@ -947,6 +1038,14 @@ local function _cacheTitanRig(model: Model): ()
 				addPart(leftLegParts, leftHipPivot, desc, isKneeLower)
 			else
 				addPart(rightLegParts, rightHipPivot, desc, isKneeLower)
+			end
+			if name == "LegEnergyConduit" then
+				local conduitEntry: EyeEntry = {
+					part = desc,
+					restColor = desc.Color,
+				}
+				table.insert(conduitEntries, conduitEntry)
+				conduitLookup[desc] = conduitEntry
 			end
 			continue
 		end
@@ -979,12 +1078,14 @@ local function _cacheTitanRig(model: Model): ()
 		leftLegParts = leftLegParts,
 		rightLegParts = rightLegParts,
 		eyeEntries = eyeEntries,
+		conduitEntries = conduitEntries,
 		leftMuzzlePart = leftMuzzlePart,
 		rightMuzzlePart = rightMuzzlePart,
 		headAnchorPart = headAnchor,
 		torsoAnchorPart = backSpineAnchor,
 		partBuckets = partBuckets,
 		eyeLookup = eyeLookup,
+		conduitLookup = conduitLookup,
 	}
 
 	if _descendantRemovingConn then
@@ -1059,8 +1160,10 @@ local function _onRenderStepped(dt: number): ()
 	end
 
 	local now = os.clock()
-	local breathWave = math.sin(now * 1.9)
-	local breathPitchWave = math.sin(now * 1.9 - 0.5)
+	local isFinisherActive = (_activeAnim ~= nil and _activeAnim.kind == "CollapseFinisher") or _isFinisherCollapsed
+	local breathScale = if isFinisherActive then 0 else 1
+	local breathWave = math.sin(now * 1.9) * breathScale
+	local breathPitchWave = math.sin(now * 1.9 - 0.5) * breathScale
 
 	-- Base idle breathing transforms (Titan faces +Z: rx < 0 pitches back/up, rx > 0 pitches forward/down)
 	local torsoOffset = Vector3.new(0, breathWave * 0.28, 0)
@@ -1109,6 +1212,9 @@ local function _onRenderStepped(dt: number): ()
 	local rightLegOffset = Vector3.new(0, breathWave * -0.09, 0)
 	local leftLegPitch = 0
 	local rightLegPitch = 0
+	local leftLegRoll = 0
+	local rightLegRoll = 0
+	local leftKneeBend: CFrame? = nil
 	local rightKneeBend: CFrame? = nil
 
 	-- Additive hit flinch layer (never blocks major attack animations)
@@ -1125,12 +1231,34 @@ local function _onRenderStepped(dt: number): ()
 		end
 	end
 
-	-- Persistent collapsed slump after 4-leg collapse
-	if _isCollapsed then
+	-- Persistent collapsed slump after 4-leg collapse (superseded by full CollapseFinisher)
+	if _isCollapsed and not isFinisherActive then
 		_collapseBlend = math.min(1, _collapseBlend + math.min(dt, 0.1) * 2.2)
 		torsoOffset += Vector3.new(0, -3.0 * _collapseBlend, 0.4 * _collapseBlend)
 		torsoPitch += math.rad(10) * _collapseBlend
 		torsoRoll += math.rad(4.5) * _collapseBlend
+	end
+
+	-- Persistent final slumped hull pose after CollapseFinisher completes until ActiveTitan is removed
+	if _isFinisherCollapsed and not (_activeAnim and _activeAnim.kind == "CollapseFinisher") then
+		torsoOffset += Vector3.new(0, -7.35, 2.6)
+		torsoPitch += math.rad(40)
+		torsoRoll += math.rad(11.5)
+		headYaw = 0
+		headPitch = math.rad(33)
+		headRoll += math.rad(12)
+		leftCannonPitch = math.rad(38)
+		rightCannonPitch = math.rad(38)
+		leftCannonYaw = -math.rad(20)
+		rightCannonYaw = math.rad(20)
+		leftLegOffset += Vector3.new(-2.1, -2.8, 1.1)
+		rightLegOffset += Vector3.new(2.1, -2.8, 1.1)
+		leftLegPitch += math.rad(28)
+		rightLegPitch += math.rad(28)
+		leftLegRoll += -math.rad(22)
+		rightLegRoll += math.rad(22)
+		leftKneeBend = CFrame.new(0, 0.75, -1.1) * CFrame.Angles(math.rad(32), 0, 0)
+		rightKneeBend = CFrame.new(0, 0.75, -1.1) * CFrame.Angles(math.rad(32), 0, 0)
 	end
 
 	-- Active event-driven combat pose
@@ -1255,6 +1383,108 @@ local function _onRenderStepped(dt: number): ()
 			torsoRoll += math.sin(now * 28) * math.rad(5) * (1 - alpha)
 			leftLegOffset += Vector3.new(0, -0.5 * alpha, 0)
 			rightLegOffset += Vector3.new(0, -0.5 * alpha, 0)
+		elseif kind == "CollapseFinisher" then
+			local t = alpha * FINISHER_DEFAULT_DURATION
+			local whiteAmber = Color3.fromRGB(255, 242, 185)
+			local emberOrange = Color3.fromRGB(255, 115, 35)
+			local charredDark = Color3.fromRGB(28, 26, 30)
+
+			if t < 0.5 then
+				-- Stage 1 (0.0-0.5s): Violent high-frequency core overload tremble + torso rears back
+				local s1 = math.clamp(t / 0.5, 0, 1)
+				local ease1 = s1 * s1 * (3 - 2 * s1)
+				local jitterAmp = (0.28 + 0.17 * s1) * intensity
+				local jx = math.sin(now * 95) * jitterAmp
+				local jy = math.cos(now * 112) * jitterAmp * 0.65
+				local jz = math.sin(now * 83 + 1.3) * jitterAmp
+
+				torsoOffset += Vector3.new(jx, 0.65 * ease1 + jy, -0.75 * ease1 + jz)
+				torsoPitch += -math.rad(11) * ease1
+				torsoRoll += math.sin(now * 74) * math.rad(2.8) * s1
+				headPitch = -math.rad(12) * ease1
+				headRoll += math.sin(now * 78) * math.rad(4) * s1
+				leftCannonPitch = -math.rad(14) * ease1 + math.sin(now * 70) * math.rad(3)
+				rightCannonPitch = -math.rad(14) * ease1 - math.sin(now * 70) * math.rad(3)
+
+				local pulseBright = 9 + 5 * s1 + math.sin(now * 65) * 2.5
+				_updateOverloadGlow(whiteAmber, pulseBright)
+			elseif t < 1.8 then
+				-- Stage 2 (0.5-1.8s): Progressive multi-joint collapse + detonation jolt recoils
+				local s2 = math.clamp((t - 0.5) / 1.3, 0, 1)
+				local prog = s2 * s2 * (3 - 2 * s2)
+
+				local joltX = 0
+				local joltY = 0
+				local joltPitch = 0
+				local joltRoll = 0
+				for detIdx, detTime in ipairs(FINISHER_DETONATION_TIMES) do
+					local sinceDet = t - detTime
+					if sinceDet >= 0 and sinceDet < 0.22 then
+						local localT = sinceDet / 0.22
+						local kick = math.exp(-localT * 8.5) * math.cos(localT * math.pi * 2.2) * intensity
+						local sign = if detIdx % 2 == 0 then -1 else 1
+						joltX += sign * 0.75 * kick
+						joltY += 0.45 * kick
+						joltPitch += -math.rad(6.5) * kick
+						joltRoll += sign * math.rad(7.5) * kick
+					end
+				end
+
+				torsoOffset += Vector3.new(joltX, -6.5 * prog + joltY, 2.2 * prog)
+				torsoPitch += math.rad(36) * prog + joltPitch
+				torsoRoll += math.rad(9) * prog + joltRoll
+
+				headYaw *= (1 - prog)
+				headPitch = math.rad(28) * prog + joltPitch * 0.6
+				headRoll += math.rad(12) * prog + joltRoll * 0.5
+
+				leftCannonPitch = math.rad(34) * prog + joltPitch
+				rightCannonPitch = math.rad(34) * prog - joltPitch
+				leftCannonYaw = -math.rad(18) * prog
+				rightCannonYaw = math.rad(18) * prog
+
+				leftLegOffset += Vector3.new(-2.1 * prog, -2.8 * prog, 1.1 * prog)
+				rightLegOffset += Vector3.new(2.1 * prog, -2.8 * prog, 1.1 * prog)
+				leftLegPitch += math.rad(28) * prog
+				rightLegPitch += math.rad(28) * prog
+				leftLegRoll += -math.rad(22) * prog
+				rightLegRoll += math.rad(22) * prog
+				leftKneeBend = CFrame.new(0, 0.75 * prog, -1.1 * prog) * CFrame.Angles(math.rad(32) * prog, 0, 0)
+				rightKneeBend = CFrame.new(0, 0.75 * prog, -1.1 * prog) * CFrame.Angles(math.rad(32) * prog, 0, 0)
+
+				local glowCol = whiteAmber:Lerp(emberOrange, s2)
+				local flicker = (1 - s2 * 0.65) * 10 + math.sin(now * 55) * 2
+				_updateOverloadGlow(glowCol, math.max(1.5, flicker))
+			else
+				-- Stage 3 (1.8-2.4s): Final heavy settle slump into pit floor
+				local s3 = math.clamp((t - 1.8) / 0.6, 0, 1)
+				local settleBounce = math.exp(-s3 * 6.5) * math.sin(s3 * math.pi * 2.5) * 0.35
+
+				torsoOffset += Vector3.new(0, -6.5 - 0.85 * s3 + settleBounce, 2.2 + 0.4 * s3)
+				torsoPitch += math.rad(36) + math.rad(4) * s3
+				torsoRoll += math.rad(9) + math.rad(2.5) * s3
+
+				headYaw = 0
+				headPitch = math.rad(28) + math.rad(5) * s3
+				headRoll += math.rad(12)
+
+				leftCannonPitch = math.rad(34) + math.rad(4) * s3
+				rightCannonPitch = math.rad(34) + math.rad(4) * s3
+				leftCannonYaw = -math.rad(18) - math.rad(2) * s3
+				rightCannonYaw = math.rad(18) + math.rad(2) * s3
+
+				leftLegOffset += Vector3.new(-2.1, -2.8, 1.1)
+				rightLegOffset += Vector3.new(2.1, -2.8, 1.1)
+				leftLegPitch += math.rad(28)
+				rightLegPitch += math.rad(28)
+				leftLegRoll += -math.rad(22)
+				rightLegRoll += math.rad(22)
+				leftKneeBend = CFrame.new(0, 0.75, -1.1) * CFrame.Angles(math.rad(32), 0, 0)
+				rightKneeBend = CFrame.new(0, 0.75, -1.1) * CFrame.Angles(math.rad(32), 0, 0)
+
+				local fadeCol = emberOrange:Lerp(charredDark, s3)
+				_updateOverloadGlow(fadeCol, (1 - s3) * 3.5)
+			end
 		end
 
 		if alpha >= 1 then
@@ -1262,6 +1492,9 @@ local function _onRenderStepped(dt: number): ()
 				_clearChargeFlares()
 			elseif kind == "LaserSweep" then
 				_setEyeBlaze(false)
+			elseif kind == "CollapseFinisher" then
+				_isFinisherCollapsed = true
+				_updateOverloadGlow(Color3.fromRGB(28, 26, 30), 0)
 			end
 			_activeAnim = nil
 		end
@@ -1286,10 +1519,10 @@ local function _onRenderStepped(dt: number): ()
 	local rightCannonWorldPivot = torsoWorldPivot * rig.rightCannonPivotRelTorso * rightCannonDelta
 	_applyBucketTransform(rig.rightCannonParts, rightCannonWorldPivot)
 
-	local leftLegWorldPivot = rig.leftHipPivot * CFrame.new(leftLegOffset) * CFrame.Angles(leftLegPitch, 0, 0)
-	_applyLegBucketTransform(rig.leftLegParts, leftLegWorldPivot, nil)
+	local leftLegWorldPivot = rig.leftHipPivot * CFrame.new(leftLegOffset) * CFrame.Angles(leftLegPitch, 0, leftLegRoll)
+	_applyLegBucketTransform(rig.leftLegParts, leftLegWorldPivot, leftKneeBend)
 
-	local rightLegWorldPivot = rig.rightHipPivot * CFrame.new(rightLegOffset) * CFrame.Angles(rightLegPitch, 0, 0)
+	local rightLegWorldPivot = rig.rightHipPivot * CFrame.new(rightLegOffset) * CFrame.Angles(rightLegPitch, 0, rightLegRoll)
 	_applyLegBucketTransform(rig.rightLegParts, rightLegWorldPivot, rightKneeBend)
 end
 
@@ -1310,10 +1543,20 @@ local function _handleTitanAnimEvent(payload: Remotes.TitanAnimEventPayload): ()
 		return
 	end
 
+	-- Deduplicate simultaneous TitanCollapseFinisher + TitanAnimEvent("CollapseFinisher") triggers
+	if kind == "CollapseFinisher" then
+		if _activeAnim and _activeAnim.kind == "CollapseFinisher" and (os.clock() - _activeAnim.startTime) < 0.25 then
+			return
+		end
+	end
+
 	-- Transition cleanup from previous pose
 	_clearChargeFlares()
 	if kind ~= "LaserSweep" then
 		_setEyeBlaze(false)
+	end
+	if kind ~= "CollapseFinisher" then
+		_restoreOverloadVisuals()
 	end
 	_magnetPulseSpawned = false
 
@@ -1357,7 +1600,22 @@ local function _handleTitanAnimEvent(payload: Remotes.TitanAnimEventPayload): ()
 			FeedbackController.shake(1.1 * intensity, 0.65)
 		end
 		AudioEngineController.pulseHaptic(0.9, 0.35)
+	elseif kind == "CollapseFinisher" then
+		_isFinisherCollapsed = false
+		_updateOverloadGlow(Color3.fromRGB(255, 242, 185), 11)
 	end
+end
+
+local function _handleTitanCollapseFinisher(payload: Remotes.TitanCollapseFinisherPayload): ()
+	local duration = if type(payload) == "table" and type(payload.duration) == "number"
+		then math.max(0.5, payload.duration)
+		else FINISHER_DEFAULT_DURATION
+	_handleTitanAnimEvent({
+		animKind = "CollapseFinisher",
+		duration = duration,
+		intensity = 1.0,
+		side = nil,
+	})
 end
 
 local function _handleCutVfx(payload: Remotes.CutVfxPayload): ()
@@ -1417,6 +1675,10 @@ local function _cleanupAll(): ()
 		_animRemoteConn:Disconnect()
 		_animRemoteConn = nil
 	end
+	if _finisherRemoteConn then
+		_finisherRemoteConn:Disconnect()
+		_finisherRemoteConn = nil
+	end
 	if _cutRemoteConn then
 		_cutRemoteConn:Disconnect()
 		_cutRemoteConn = nil
@@ -1459,6 +1721,7 @@ function TitanRigAnimator.init(): ()
 
 	_renderConn = RunService.RenderStepped:Connect(_onRenderStepped)
 	_animRemoteConn = Remotes.get("TitanAnimEvent").OnClientEvent:Connect(_handleTitanAnimEvent)
+	_finisherRemoteConn = Remotes.get("TitanCollapseFinisher").OnClientEvent:Connect(_handleTitanCollapseFinisher)
 	_cutRemoteConn = Remotes.get("CutVfx").OnClientEvent:Connect(_handleCutVfx)
 
 	_playerRemovingConn = Players.PlayerRemoving:Connect(function(player: Player)

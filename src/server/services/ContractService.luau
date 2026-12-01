@@ -7,6 +7,7 @@ local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Remotes = require(Shared:WaitForChild("network"):WaitForChild("Remotes"))
 
 local DataService = require(script.Parent:WaitForChild("DataService"))
+local DockTrophyService = require(script.Parent:WaitForChild("DockTrophyService"))
 local PlayerDataService = require(script.Parent:WaitForChild("PlayerDataService"))
 local SecurityAudit = require(script.Parent:WaitForChild("SecurityAudit"))
 
@@ -191,9 +192,12 @@ function ContractService.init(): ()
 
 			local session = PlayerDataService.ensureSession(player)
 			local profileAny = session.profile :: any
-			if type(profileAny.unlockedTitles) == "table" then
-				profileAny.unlockedTitles[def.rewardTitle] = true
+			if type(profileAny.unlockedTitles) ~= "table" then
+				profileAny.unlockedTitles = {}
 			end
+			profileAny.unlockedTitles[def.rewardTitle] = true
+
+			DockTrophyService.refreshTrophy(player)
 
 			DataService.savePlayer(player)
 			PlayerDataService.sync(player)
@@ -214,7 +218,7 @@ function ContractService.init(): ()
 			PlayerDataService.sendToast(
 				player,
 				string.format(
-					"AUFTRAG ABGEHOLT: +$%d, +1 Skill-Punkt & Titel „%s“!",
+					"AUFTRAG ABGEHOLT: +$%d, +1 Skill-Punkt, Titel „%s“ & 🏆 Dock-Trophäe freigeschaltet!",
 					def.rewardCash,
 					def.rewardTitle
 				),
@@ -229,6 +233,12 @@ function ContractService.init(): ()
 		_ensureState(player)
 		task.defer(function()
 			ContractService.syncPlayer(player)
+			DockTrophyService.refreshTrophy(player)
+		end)
+		task.delay(1.5, function()
+			if player.Parent then
+				DockTrophyService.refreshTrophy(player)
+			end
 		end)
 	end)
 
@@ -236,6 +246,7 @@ function ContractService.init(): ()
 		_ensureState(player)
 		task.defer(function()
 			ContractService.syncPlayer(player)
+			DockTrophyService.refreshTrophy(player)
 		end)
 	end
 

@@ -1,0 +1,1078 @@
+﻿<#
+.SYNOPSIS
+    Generates the automated Obsidian Architecture Knowledge Graph for ScrapTitan.
+
+.DESCRIPTION
+    Zero-dependency PowerShell 5.1+ generator that parses the ScrapTitan Luau codebase,
+    Blender FBX exports, and ASSET_IMPORT_MAP.md to build a fully cross-linked Obsidian
+    Vault under docs/Obsidian_roblox_vault/ with pre-configured color-coded graph.json
+    and automated WikiLink integrity verification.
+
+.PARAMETER ProjectRoot
+    Optional path to the ScrapTitan repository root. Defaults to the parent directory of this script.
+#>
+[CmdletBinding()]
+param(
+    [string]$ProjectRoot = ''
+)
+
+Set-StrictMode -Version Latest
+$ErrorActionPreference = 'Stop'
+
+if ([string]::IsNullOrWhiteSpace($ProjectRoot)) {
+    $scriptDir = if ($PSScriptRoot) { $PSScriptRoot } else { Split-Path -Parent $MyInvocation.MyCommand.Path }
+    $ProjectRoot = Split-Path -Parent $scriptDir
+}
+
+$Utf8NoBom = New-Object System.Text.UTF8Encoding($false)
+
+function Write-Utf8File {
+    param(
+        [Parameter(Mandatory = $true)][string]$Path,
+        [Parameter(Mandatory = $true)][string]$Content
+    )
+    $dir = Split-Path -Parent $Path
+    if (-not (Test-Path -LiteralPath $dir)) {
+        New-Item -ItemType Directory -Path $dir -Force | Out-Null
+    }
+    $normalized = $Content -replace "`r`n", "`n"
+    [System.IO.File]::WriteAllText($Path, $normalized, $Utf8NoBom)
+}
+
+function Convert-HexToObsidianRgb {
+    param([Parameter(Mandatory = $true)][string]$Hex)
+    $clean = $Hex.TrimStart('#')
+    return [Convert]::ToInt32($clean, 16)
+}
+
+function Format-WikiLink {
+    param(
+        [Parameter(Mandatory = $true)][string]$Name,
+        [Parameter(Mandatory = $true)][System.Collections.Generic.HashSet[string]]$ValidNotes
+    )
+    if ($ValidNotes.Contains($Name)) {
+        return "[[$Name]]"
+    }
+    return "``$Name``"
+}
+
+function Parse-LuauModule {
+    param(
+        [Parameter(Mandatory = $true)][System.IO.FileInfo]$File,
+        [Parameter(Mandatory = $true)][string]$Category,
+        [Parameter(Mandatory = $true)][string]$RepoRoot
+    )
+
+    $raw = [System.IO.File]::ReadAllText($File.FullName)
+    $lines = $raw -split "`r?`n"
+    $moduleName = [System.IO.Path]::GetFileNameWithoutExtension($File.Name)
+    $relPath = $File.FullName.Substring($RepoRoot.Length).TrimStart('\', '/') -replace '\\', '/'
+
+    $requires = New-Object System.Collections.Generic.HashSet[string]
+    $firedRemotes = @{}      # remoteName -> HashSet of call types (FireClient, FireAllClients, FireServer)
+    $handledRemotes = @{}    # remoteName -> HashSet of event types (OnServerEvent, OnClientEvent)
+    $localRemoteVars = @{}   # varName -> remoteName
+    $securityMethods = New-Object System.Collections.Generic.HashSet[string]
+    $publicFunctions = New-Object System.Collections.Generic.List[string]
+    $hasPlayerRemoving = $false
+    $usesSecurityAudit = $false
+
+    foreach ($line in $lines) {
+        # Skip pure comment lines
+        if ($line -match '^\s*--') {
+            continue
+        }
+
+        # 1. Extract require(...) -> last WaitForChild("Name")
+        if ($line -match 'require\((.+)\)') {
+            $reqExpr = $Matches[1]
+            $wfcMatches = [regex]::Matches($reqExpr, 'WaitForChild\("([^"]+)"\)')
+            if ($wfcMatches.Count -gt 0) {
+                $depName = $wfcMatches[$wfcMatches.Count - 1].Groups[1].Value
+                if ($depName -ne $moduleName) {
+                    [void]$requires.Add($depName)
+                }
+            }
+        }
+
+        # 2. Track local variable bound to Remotes.get("RemoteName")
+        if ($line -match 'local\s+(\w+)\s*=\s*Remotes\.get\("([^"]+)"\)') {
+            $localRemoteVars[$Matches[1]] = $Matches[2]
+        }
+
+        # 3. Direct Remotes.get("RemoteName") usages
+        $directMatches = [regex]::Matches($line, 'Remotes\.get\("([^"]+)"\)\s*[:\.]\s*(FireClient|FireAllClients|FireServer|OnServerEvent|OnClientEvent)')
+        foreach ($m in $directMatches) {
+            $rName = $m.Groups[1].Value
+            $op = $m.Groups[2].Value
+            if ($op -like 'Fire*') {
+                if (-not $firedRemotes.ContainsKey($rName)) {
+                    $firedRemotes[$rName] = New-Object System.Collections.Generic.HashSet[string]
+                }
+                [void]$firedRemotes[$rName].Add($op)
+            } else {
+                if (-not $handledRemotes.ContainsKey($rName)) {
+                    $handledRemotes[$rName] = New-Object System.Collections.Generic.HashSet[string]
+                }
+                [void]$handledRemotes[$rName].Add($op)
+            }
+        }
+
+        # 4. Indirect variable-bound remote usages
+        if ($localRemoteVars.Count -gt 0) {
+            foreach ($varName in $localRemoteVars.Keys) {
+                $pattern = "\b$([regex]::Escape($varName))\s*[:\.]\s*(FireClient|FireAllClients|FireServer|OnServerEvent|OnClientEvent)"
+                $varMatches = [regex]::Matches($line, $pattern)
+                foreach ($m in $varMatches) {
+                    $rName = $localRemoteVars[$varName]
+                    $op = $m.Groups[1].Value
+                    if ($op -like 'Fire*') {
+                        if (-not $firedRemotes.ContainsKey($rName)) {
+                            $firedRemotes[$rName] = New-Object System.Collections.Generic.HashSet[string]
+                        }
+                        [void]$firedRemotes[$rName].Add($op)
+                    } else {
+                        if (-not $handledRemotes.ContainsKey($rName)) {
+                            $handledRemotes[$rName] = New-Object System.Collections.Generic.HashSet[string]
+                        }
+                        [void]$handledRemotes[$rName].Add($op)
+                    }
+                }
+            }
+        }
+
+        # 5. SecurityAudit usage
+        if ($line -match 'SecurityAudit') {
+            $usesSecurityAudit = $true
+            $secMatches = [regex]::Matches($line, 'SecurityAudit\.(\w+)')
+            foreach ($sm in $secMatches) {
+                [void]$securityMethods.Add($sm.Groups[1].Value)
+            }
+        }
+
+        # 6. PlayerRemoving cleanup hook
+        if ($line -match 'PlayerRemoving') {
+            $hasPlayerRemoving = $true
+        }
+
+        # 7. Public module functions: function ModuleName.funcName(...)
+        if ($line -match "^\s*function\s+$([regex]::Escape($moduleName))\.(\w+)\s*\(") {
+            $fn = $Matches[1]
+            if (-not $publicFunctions.Contains($fn)) {
+                [void]$publicFunctions.Add($fn)
+            }
+        }
+    }
+
+    return [PSCustomObject]@{
+        Name              = $moduleName
+        Category          = $Category
+        RelPath           = $relPath
+        Loc               = $lines.Count
+        Requires          = @($requires | Sort-Object)
+        FiredRemotes      = $firedRemotes
+        HandledRemotes    = $handledRemotes
+        UsesSecurityAudit = $usesSecurityAudit
+        SecurityMethods   = @($securityMethods | Sort-Object)
+        HasPlayerRemoving = $hasPlayerRemoving
+        PublicFunctions   = @($publicFunctions)
+    }
+}
+
+# ---------------------------------------------------------------------------
+# 1. Resolve paths & scan real codebase
+# ---------------------------------------------------------------------------
+$ProjectRoot = (Resolve-Path -LiteralPath $ProjectRoot).Path
+$VaultRoot = Join-Path $ProjectRoot 'docs\Obsidian_roblox_vault'
+$SrcRoot = Join-Path $ProjectRoot 'src'
+
+$ServicesDir    = Join-Path $SrcRoot 'server\services'
+$ControllersDir = Join-Path $SrcRoot 'client\controllers'
+$UiDir          = Join-Path $SrcRoot 'client\ui'
+$ConfigDir      = Join-Path $SrcRoot 'shared\config'
+$RemotesFile    = Join-Path $SrcRoot 'shared\network\Remotes.luau'
+$ServerInitFile = Join-Path $SrcRoot 'server\init.server.luau'
+$ClientInitFile = Join-Path $SrcRoot 'client\init.client.luau'
+$ExportsDir     = Join-Path $ProjectRoot 'assets\blender\exports'
+$AssetMapFile   = Join-Path $ProjectRoot 'docs\ASSET_IMPORT_MAP.md'
+
+$allLuauFiles = @(Get-ChildItem -Path $SrcRoot -Recurse -Filter '*.luau')
+$totalLuauCount = $allLuauFiles.Count
+
+$serviceFiles    = @(Get-ChildItem -Path $ServicesDir -Filter '*.luau' | Sort-Object Name)
+$controllerFiles = @(Get-ChildItem -Path $ControllersDir -Filter '*.luau' | Sort-Object Name)
+$uiFiles         = @(Get-ChildItem -Path $UiDir -Filter '*.luau' | Sort-Object Name)
+$configFiles     = @(Get-ChildItem -Path $ConfigDir -Filter '*.luau' | Sort-Object Name)
+$fbxFiles        = if (Test-Path -LiteralPath $ExportsDir) { @(Get-ChildItem -Path $ExportsDir -Filter '*.fbx' | Sort-Object Name) } else { @() }
+
+# Parse all modules
+$services    = @($serviceFiles    | ForEach-Object { Parse-LuauModule -File $_ -Category 'service'    -RepoRoot $ProjectRoot })
+$controllers = @($controllerFiles | ForEach-Object { Parse-LuauModule -File $_ -Category 'controller' -RepoRoot $ProjectRoot })
+$uiModules   = @($uiFiles         | ForEach-Object { Parse-LuauModule -File $_ -Category 'ui'         -RepoRoot $ProjectRoot })
+$configs     = @($configFiles     | ForEach-Object { Parse-LuauModule -File $_ -Category 'config'     -RepoRoot $ProjectRoot })
+
+$serverInit = Parse-LuauModule -File (Get-Item -LiteralPath $ServerInitFile) -Category 'server_init' -RepoRoot $ProjectRoot
+$clientInit = Parse-LuauModule -File (Get-Item -LiteralPath $ClientInitFile) -Category 'client_init' -RepoRoot $ProjectRoot
+
+$allModules = @()
+$allModules += $services
+$allModules += $controllers
+$allModules += $uiModules
+$allModules += $configs
+
+# Parse Remotes.luau for REMOTE_NAMES
+$remotesRaw = [System.IO.File]::ReadAllText($RemotesFile)
+$remoteNames = New-Object System.Collections.Generic.List[string]
+if ($remotesRaw -match '(?s)local\s+REMOTE_NAMES\s*:\s*\{\s*string\s*\}\s*=\s*\{(.*?)\}') {
+    $block = $Matches[1]
+    $rmMatches = [regex]::Matches($block, '"([^"]+)"')
+    foreach ($rm in $rmMatches) {
+        $rVal = $rm.Groups[1].Value
+        if (-not $remoteNames.Contains($rVal)) {
+            [void]$remoteNames.Add($rVal)
+        }
+    }
+}
+$sortedRemotes = @($remoteNames | Sort-Object)
+
+# Parse docs/ASSET_IMPORT_MAP.md
+$assetRows = New-Object System.Collections.Generic.List[PSCustomObject]
+$assetMapLookup = @{}
+if (Test-Path -LiteralPath $AssetMapFile) {
+    $mapLines = [System.IO.File]::ReadAllLines($AssetMapFile)
+    foreach ($ml in $mapLines) {
+        if ($ml -match '^\|\s*`([^`]+\.fbx)`\s*\|\s*`([^`]+)`\s*\|\s*([^|]+)\|\s*([^|]+)\|\s*([^|]+)\|') {
+            $fbxName   = $Matches[1].Trim()
+            $assetName = $Matches[2].Trim()
+            $usedByRaw = $Matches[3].Trim()
+            $fallback  = $Matches[4].Trim()
+            $statusRaw = $Matches[5].Trim()
+            $isImported = ($statusRaw -match 'Importiert')
+            $obj = [PSCustomObject]@{
+                FbxFile    = $fbxName
+                AssetName  = $assetName
+                UsedByRaw  = $usedByRaw
+                Fallback   = $fallback
+                Status     = $statusRaw
+                IsImported = $isImported
+            }
+            [void]$assetRows.Add($obj)
+            $assetMapLookup[$fbxName] = $obj
+        }
+    }
+}
+# Include any .fbx on disk not listed in ASSET_IMPORT_MAP.md
+foreach ($fbx in $fbxFiles) {
+    if (-not $assetMapLookup.ContainsKey($fbx.Name)) {
+        $base = [System.IO.Path]::GetFileNameWithoutExtension($fbx.Name)
+        $obj = [PSCustomObject]@{
+            FbxFile    = $fbx.Name
+            AssetName  = $base
+            UsedByRaw  = 'Unmapped'
+            Fallback   = 'Procedural'
+            Status     = 'Pending Import'
+            IsImported = $false
+        }
+        [void]$assetRows.Add($obj)
+        $assetMapLookup[$fbx.Name] = $obj
+    }
+}
+$importedAssetCount = @($assetRows | Where-Object { $_.IsImported }).Count
+$pendingAssetCount  = $assetRows.Count - $importedAssetCount
+
+# ---------------------------------------------------------------------------
+# 2. Build reverse dependency maps & remote sender/listener maps
+# ---------------------------------------------------------------------------
+$referencedBy = @{}
+foreach ($m in $allModules) {
+    $referencedBy[$m.Name] = New-Object System.Collections.Generic.HashSet[string]
+}
+foreach ($m in $allModules) {
+    foreach ($dep in $m.Requires) {
+        if ($referencedBy.ContainsKey($dep)) {
+            [void]$referencedBy[$dep].Add($m.Name)
+        }
+    }
+}
+
+$remoteSenders   = @{}
+$remoteListeners = @{}
+foreach ($r in $sortedRemotes) {
+    $remoteSenders[$r]   = New-Object System.Collections.Generic.List[PSCustomObject]
+    $remoteListeners[$r] = New-Object System.Collections.Generic.List[PSCustomObject]
+}
+
+foreach ($m in $allModules) {
+    foreach ($r in $m.FiredRemotes.Keys) {
+        if (-not $remoteSenders.ContainsKey($r)) {
+            $remoteSenders[$r] = New-Object System.Collections.Generic.List[PSCustomObject]
+        }
+        $ops = (@($m.FiredRemotes[$r] | Sort-Object) -join ', ')
+        [void]$remoteSenders[$r].Add([PSCustomObject]@{
+            Module   = $m.Name
+            Category = $m.Category
+            Ops      = $ops
+        })
+    }
+    foreach ($r in $m.HandledRemotes.Keys) {
+        if (-not $remoteListeners.ContainsKey($r)) {
+            $remoteListeners[$r] = New-Object System.Collections.Generic.List[PSCustomObject]
+        }
+        $ops = (@($m.HandledRemotes[$r] | Sort-Object) -join ', ')
+        [void]$remoteListeners[$r].Add([PSCustomObject]@{
+            Module   = $m.Name
+            Category = $m.Category
+            Ops      = $ops
+        })
+    }
+}
+
+# Build authoritative set of all generated note basenames (guarantees 0 broken WikiLinks)
+$validNotes = New-Object System.Collections.Generic.HashSet[string]
+[void]$validNotes.Add('00_Dashboard')
+[void]$validNotes.Add('06_Overhaul_Log')
+[void]$validNotes.Add('Blender_Assets_Overview')
+[void]$validNotes.Add('Figma_Design_System')
+foreach ($m in $allModules) { [void]$validNotes.Add($m.Name) }
+foreach ($r in $sortedRemotes) { [void]$validNotes.Add($r) }
+
+# ---------------------------------------------------------------------------
+# 3. Prepare Vault directory structure (preserve .obsidian user settings)
+# ---------------------------------------------------------------------------
+$vaultSubDirs = @(
+    '01_Services',
+    '02_Controllers_UI',
+    '03_Remotes',
+    '04_Config_Balancing',
+    '05_Assets_Design'
+)
+
+foreach ($sub in $vaultSubDirs) {
+    $subPath = Join-Path $VaultRoot $sub
+    if (Test-Path -LiteralPath $subPath) {
+        Get-ChildItem -Path $subPath -Filter '*.md' | Remove-Item -Force
+    } else {
+        New-Item -ItemType Directory -Path $subPath -Force | Out-Null
+    }
+}
+
+# Clean up starter template files if present
+$starterWelcome = Join-Path $VaultRoot 'Willkommen.md'
+if (Test-Path -LiteralPath $starterWelcome) {
+    Remove-Item -LiteralPath $starterWelcome -Force
+}
+$starterUntitled = Join-Path $VaultRoot 'Unbenannt'
+if (Test-Path -LiteralPath $starterUntitled) {
+    $items = @(Get-ChildItem -LiteralPath $starterUntitled -Force)
+    if ($items.Count -eq 0) {
+        Remove-Item -LiteralPath $starterUntitled -Force
+    }
+}
+
+# ---------------------------------------------------------------------------
+# 4. Generate 01_Services/<ServiceName>.md
+# ---------------------------------------------------------------------------
+foreach ($svc in $services) {
+    $sb = New-Object System.Text.StringBuilder
+    $secBool = if ($svc.UsesSecurityAudit) { 'true' } else { 'false' }
+    $remBool = if ($svc.HasPlayerRemoving) { 'true' } else { 'false' }
+
+    [void]$sb.AppendLine('---')
+    [void]$sb.AppendLine('tags: [service, server]')
+    [void]$sb.AppendLine('layer: server')
+    [void]$sb.AppendLine('status: active')
+    [void]$sb.AppendLine("source: $($svc.RelPath)")
+    [void]$sb.AppendLine("loc: $($svc.Loc)")
+    [void]$sb.AppendLine("security_audit: $secBool")
+    [void]$sb.AppendLine("player_removing_cleanup: $remBool")
+    [void]$sb.AppendLine('---')
+    [void]$sb.AppendLine('')
+    [void]$sb.AppendLine("# $($svc.Name)")
+    [void]$sb.AppendLine('')
+    [void]$sb.AppendLine("> **Layer:** Server Service | **Source:** ``$($svc.RelPath)`` | **LOC:** $($svc.Loc) | **Dashboard:** [[00_Dashboard]]")
+    [void]$sb.AppendLine('')
+
+    # Security & Lifecycle
+    [void]$sb.AppendLine('## Security & Lifecycle')
+    [void]$sb.AppendLine('')
+    if ($svc.UsesSecurityAudit) {
+        $methodsText = if ($svc.SecurityMethods.Count -gt 0) {
+            ($svc.SecurityMethods | ForEach-Object { "``$_``" }) -join ', '
+        } else {
+            'Referenced'
+        }
+        [void]$sb.AppendLine("- **SecurityAudit:** Active ($methodsText)")
+    } else {
+        [void]$sb.AppendLine('- **SecurityAudit:** Not directly referenced')
+    }
+    $cleanupLabel = if ($svc.HasPlayerRemoving) { 'Yes (`Players.PlayerRemoving` connected)' } else { 'No direct `PlayerRemoving` hook' }
+    [void]$sb.AppendLine("- **PlayerRemoving Cleanup:** $cleanupLabel")
+    [void]$sb.AppendLine('')
+
+    # Dependencies
+    [void]$sb.AppendLine('## Dependencies (`require`)')
+    [void]$sb.AppendLine('')
+    if ($svc.Requires.Count -gt 0) {
+        foreach ($dep in $svc.Requires) {
+            [void]$sb.AppendLine("- $(Format-WikiLink -Name $dep -ValidNotes $validNotes)")
+        }
+    } else {
+        [void]$sb.AppendLine('- *None*')
+    }
+    [void]$sb.AppendLine('')
+
+    # Referenced By
+    $callers = @($referencedBy[$svc.Name] | Sort-Object)
+    [void]$sb.AppendLine('## Referenced By')
+    [void]$sb.AppendLine('')
+    if ($callers.Count -gt 0) {
+        foreach ($c in $callers) {
+            [void]$sb.AppendLine("- $(Format-WikiLink -Name $c -ValidNotes $validNotes)")
+        }
+    } else {
+        [void]$sb.AppendLine('- *Bootstrapped via `src/server/init.server.luau`*')
+    }
+    [void]$sb.AppendLine('')
+
+    # Remotes Fired
+    [void]$sb.AppendLine('## Remotes Fired')
+    [void]$sb.AppendLine('')
+    $firedKeys = @($svc.FiredRemotes.Keys | Sort-Object)
+    if ($firedKeys.Count -gt 0) {
+        foreach ($r in $firedKeys) {
+            $ops = (@($svc.FiredRemotes[$r] | Sort-Object) -join ', ')
+            [void]$sb.AppendLine("- $(Format-WikiLink -Name $r -ValidNotes $validNotes) (``$ops``)")
+        }
+    } else {
+        [void]$sb.AppendLine('- *None*')
+    }
+    [void]$sb.AppendLine('')
+
+    # Remotes Handled
+    [void]$sb.AppendLine('## Remotes Handled')
+    [void]$sb.AppendLine('')
+    $handledKeys = @($svc.HandledRemotes.Keys | Sort-Object)
+    if ($handledKeys.Count -gt 0) {
+        foreach ($r in $handledKeys) {
+            $ops = (@($svc.HandledRemotes[$r] | Sort-Object) -join ', ')
+            [void]$sb.AppendLine("- $(Format-WikiLink -Name $r -ValidNotes $validNotes) (``$ops``)")
+        }
+    } else {
+        [void]$sb.AppendLine('- *None*')
+    }
+    [void]$sb.AppendLine('')
+
+    # Public API
+    if ($svc.PublicFunctions.Count -gt 0) {
+        [void]$sb.AppendLine('## Public API')
+        [void]$sb.AppendLine('')
+        foreach ($fn in $svc.PublicFunctions) {
+            [void]$sb.AppendLine("- ``$($svc.Name).$fn()``")
+        }
+        [void]$sb.AppendLine('')
+    }
+
+    $outPath = Join-Path $VaultRoot "01_Services\$($svc.Name).md"
+    Write-Utf8File -Path $outPath -Content $sb.ToString()
+}
+
+# ---------------------------------------------------------------------------
+# 5. Generate 02_Controllers_UI/<ModuleName>.md
+# ---------------------------------------------------------------------------
+$clientModules = @()
+$clientModules += $controllers
+$clientModules += $uiModules
+
+foreach ($cm in $clientModules) {
+    $roleTag = if ($cm.Category -eq 'controller') { 'controller' } else { 'ui' }
+    $roleLabel = if ($cm.Category -eq 'controller') { 'Client Controller' } else { 'Client UI Module' }
+
+    $sb = New-Object System.Text.StringBuilder
+    [void]$sb.AppendLine('---')
+    [void]$sb.AppendLine("tags: [client, $roleTag]")
+    [void]$sb.AppendLine('layer: client')
+    [void]$sb.AppendLine('status: active')
+    [void]$sb.AppendLine("source: $($cm.RelPath)")
+    [void]$sb.AppendLine("loc: $($cm.Loc)")
+    [void]$sb.AppendLine('---')
+    [void]$sb.AppendLine('')
+    [void]$sb.AppendLine("# $($cm.Name)")
+    [void]$sb.AppendLine('')
+    [void]$sb.AppendLine("> **Layer:** $roleLabel | **Source:** ``$($cm.RelPath)`` | **LOC:** $($cm.Loc) | **Dashboard:** [[00_Dashboard]]")
+    [void]$sb.AppendLine('')
+
+    # Dependencies
+    [void]$sb.AppendLine('## Dependencies (`require`)')
+    [void]$sb.AppendLine('')
+    if ($cm.Requires.Count -gt 0) {
+        foreach ($dep in $cm.Requires) {
+            [void]$sb.AppendLine("- $(Format-WikiLink -Name $dep -ValidNotes $validNotes)")
+        }
+    } else {
+        [void]$sb.AppendLine('- *None*')
+    }
+    [void]$sb.AppendLine('')
+
+    # Referenced By
+    $callers = @($referencedBy[$cm.Name] | Sort-Object)
+    [void]$sb.AppendLine('## Referenced By')
+    [void]$sb.AppendLine('')
+    if ($callers.Count -gt 0) {
+        foreach ($c in $callers) {
+            [void]$sb.AppendLine("- $(Format-WikiLink -Name $c -ValidNotes $validNotes)")
+        }
+    } else {
+        [void]$sb.AppendLine('- *Bootstrapped via `src/client/init.client.luau`*')
+    }
+    [void]$sb.AppendLine('')
+
+    # Remotes Fired
+    [void]$sb.AppendLine('## Remotes Fired (`FireServer`)')
+    [void]$sb.AppendLine('')
+    $firedKeys = @($cm.FiredRemotes.Keys | Sort-Object)
+    if ($firedKeys.Count -gt 0) {
+        foreach ($r in $firedKeys) {
+            $ops = (@($cm.FiredRemotes[$r] | Sort-Object) -join ', ')
+            [void]$sb.AppendLine("- $(Format-WikiLink -Name $r -ValidNotes $validNotes) (``$ops``)")
+        }
+    } else {
+        [void]$sb.AppendLine('- *None*')
+    }
+    [void]$sb.AppendLine('')
+
+    # Remotes Listened
+    [void]$sb.AppendLine('## Remotes Listened (`OnClientEvent`)')
+    [void]$sb.AppendLine('')
+    $handledKeys = @($cm.HandledRemotes.Keys | Sort-Object)
+    if ($handledKeys.Count -gt 0) {
+        foreach ($r in $handledKeys) {
+            $ops = (@($cm.HandledRemotes[$r] | Sort-Object) -join ', ')
+            [void]$sb.AppendLine("- $(Format-WikiLink -Name $r -ValidNotes $validNotes) (``$ops``)")
+        }
+    } else {
+        [void]$sb.AppendLine('- *None*')
+    }
+    [void]$sb.AppendLine('')
+
+    # Public API
+    if ($cm.PublicFunctions.Count -gt 0) {
+        [void]$sb.AppendLine('## Public API')
+        [void]$sb.AppendLine('')
+        foreach ($fn in $cm.PublicFunctions) {
+            [void]$sb.AppendLine("- ``$($cm.Name).$fn()``")
+        }
+        [void]$sb.AppendLine('')
+    }
+
+    $outPath = Join-Path $VaultRoot "02_Controllers_UI\$($cm.Name).md"
+    Write-Utf8File -Path $outPath -Content $sb.ToString()
+}
+
+# ---------------------------------------------------------------------------
+# 6. Generate 03_Remotes/<RemoteName>.md
+# ---------------------------------------------------------------------------
+foreach ($rName in $sortedRemotes) {
+    $senders = @($remoteSenders[$rName] | Sort-Object Module)
+    $listeners = @($remoteListeners[$rName] | Sort-Object Module)
+
+    $hasClientSend = (@($senders | Where-Object { $_.Ops -match 'FireServer' }).Count -gt 0)
+    $hasServerSend = (@($senders | Where-Object { $_.Ops -match 'FireClient|FireAllClients' }).Count -gt 0)
+    $hasServerRecv = (@($listeners | Where-Object { $_.Ops -match 'OnServerEvent' }).Count -gt 0)
+    $hasClientRecv = (@($listeners | Where-Object { $_.Ops -match 'OnClientEvent' }).Count -gt 0)
+
+    $direction = if (($hasClientSend -or $hasServerRecv) -and ($hasServerSend -or $hasClientRecv)) {
+        'Bidirectional'
+    } elseif ($hasClientSend -or $hasServerRecv) {
+        'Client -> Server'
+    } elseif ($hasServerSend -or $hasClientRecv) {
+        'Server -> Client'
+    } else {
+        'Declared'
+    }
+
+    $sb = New-Object System.Text.StringBuilder
+    [void]$sb.AppendLine('---')
+    [void]$sb.AppendLine('tags: [remote, network]')
+    [void]$sb.AppendLine('layer: network')
+    [void]$sb.AppendLine("direction: `"$direction`"")
+    [void]$sb.AppendLine('status: active')
+    [void]$sb.AppendLine('source: src/shared/network/Remotes.luau')
+    [void]$sb.AppendLine('---')
+    [void]$sb.AppendLine('')
+    [void]$sb.AppendLine("# $rName")
+    [void]$sb.AppendLine('')
+    [void]$sb.AppendLine("> **Layer:** Network RemoteEvent | **Direction:** ``$direction`` | **Declared in:** ``src/shared/network/Remotes.luau`` | **Dashboard:** [[00_Dashboard]]")
+    [void]$sb.AppendLine('')
+
+    [void]$sb.AppendLine('## Senders')
+    [void]$sb.AppendLine('')
+    if ($senders.Count -gt 0) {
+        foreach ($s in $senders) {
+            [void]$sb.AppendLine("- $(Format-WikiLink -Name $s.Module -ValidNotes $validNotes) (``$($s.Ops)``)")
+        }
+    } else {
+        [void]$sb.AppendLine('- *No active sender detected*')
+    }
+    [void]$sb.AppendLine('')
+
+    [void]$sb.AppendLine('## Listeners')
+    [void]$sb.AppendLine('')
+    if ($listeners.Count -gt 0) {
+        foreach ($l in $listeners) {
+            [void]$sb.AppendLine("- $(Format-WikiLink -Name $l.Module -ValidNotes $validNotes) (``$($l.Ops)``)")
+        }
+    } else {
+        [void]$sb.AppendLine('- *No active listener detected*')
+    }
+    [void]$sb.AppendLine('')
+
+    $outPath = Join-Path $VaultRoot "03_Remotes\$rName.md"
+    Write-Utf8File -Path $outPath -Content $sb.ToString()
+}
+
+# ---------------------------------------------------------------------------
+# 7. Generate 04_Config_Balancing/<ConfigName>.md
+# ---------------------------------------------------------------------------
+foreach ($cfg in $configs) {
+    $consumers = @($referencedBy[$cfg.Name] | Sort-Object)
+    $serverConsumers = New-Object System.Collections.Generic.List[string]
+    $clientConsumers = New-Object System.Collections.Generic.List[string]
+    $sharedConsumers = New-Object System.Collections.Generic.List[string]
+
+    foreach ($c in $consumers) {
+        $matchMod = $allModules | Where-Object { $_.Name -eq $c } | Select-Object -First 1
+        if ($matchMod) {
+            if ($matchMod.Category -eq 'service') { [void]$serverConsumers.Add($c) }
+            elseif ($matchMod.Category -eq 'config') { [void]$sharedConsumers.Add($c) }
+            else { [void]$clientConsumers.Add($c) }
+        }
+    }
+    # Check init.server / init.client bootstrap references
+    $usedByServerInit = ($serverInit.Requires -contains $cfg.Name)
+    $usedByClientInit = ($clientInit.Requires -contains $cfg.Name)
+
+    $sb = New-Object System.Text.StringBuilder
+    [void]$sb.AppendLine('---')
+    [void]$sb.AppendLine('tags: [config, balancing]')
+    [void]$sb.AppendLine('layer: shared')
+    [void]$sb.AppendLine('status: active')
+    [void]$sb.AppendLine("source: $($cfg.RelPath)")
+    [void]$sb.AppendLine("loc: $($cfg.Loc)")
+    [void]$sb.AppendLine('---')
+    [void]$sb.AppendLine('')
+    [void]$sb.AppendLine("# $($cfg.Name)")
+    [void]$sb.AppendLine('')
+    [void]$sb.AppendLine("> **Layer:** Shared Config / Balancing | **Source:** ``$($cfg.RelPath)`` | **LOC:** $($cfg.Loc) | **Dashboard:** [[00_Dashboard]]")
+    [void]$sb.AppendLine('')
+
+    [void]$sb.AppendLine('## Dependencies (`require`)')
+    [void]$sb.AppendLine('')
+    if ($cfg.Requires.Count -gt 0) {
+        foreach ($dep in $cfg.Requires) {
+            [void]$sb.AppendLine("- $(Format-WikiLink -Name $dep -ValidNotes $validNotes)")
+        }
+    } else {
+        [void]$sb.AppendLine('- *Standalone configuration module*')
+    }
+    [void]$sb.AppendLine('')
+
+    [void]$sb.AppendLine('## Server Consumers')
+    [void]$sb.AppendLine('')
+    if ($serverConsumers.Count -gt 0 -or $usedByServerInit) {
+        foreach ($sc in $serverConsumers) {
+            [void]$sb.AppendLine("- $(Format-WikiLink -Name $sc -ValidNotes $validNotes)")
+        }
+        if ($usedByServerInit) {
+            [void]$sb.AppendLine('- `src/server/init.server.luau`')
+        }
+    } else {
+        [void]$sb.AppendLine('- *None*')
+    }
+    [void]$sb.AppendLine('')
+
+    [void]$sb.AppendLine('## Client Consumers')
+    [void]$sb.AppendLine('')
+    if ($clientConsumers.Count -gt 0 -or $usedByClientInit) {
+        foreach ($cc in $clientConsumers) {
+            [void]$sb.AppendLine("- $(Format-WikiLink -Name $cc -ValidNotes $validNotes)")
+        }
+        if ($usedByClientInit) {
+            [void]$sb.AppendLine('- `src/client/init.client.luau`')
+        }
+    } else {
+        [void]$sb.AppendLine('- *None*')
+    }
+    [void]$sb.AppendLine('')
+
+    if ($sharedConsumers.Count -gt 0) {
+        [void]$sb.AppendLine('## Shared Consumers')
+        [void]$sb.AppendLine('')
+        foreach ($shc in $sharedConsumers) {
+            [void]$sb.AppendLine("- $(Format-WikiLink -Name $shc -ValidNotes $validNotes)")
+        }
+        [void]$sb.AppendLine('')
+    }
+
+    $outPath = Join-Path $VaultRoot "04_Config_Balancing\$($cfg.Name).md"
+    Write-Utf8File -Path $outPath -Content $sb.ToString()
+}
+
+# ---------------------------------------------------------------------------
+# 8. Generate 05_Assets_Design/Blender_Assets_Overview.md
+# ---------------------------------------------------------------------------
+$sbBlender = New-Object System.Text.StringBuilder
+[void]$sbBlender.AppendLine('---')
+[void]$sbBlender.AppendLine('tags: [asset, blender, design]')
+[void]$sbBlender.AppendLine('layer: assets')
+[void]$sbBlender.AppendLine('status: active')
+[void]$sbBlender.AppendLine("fbx_count: $($fbxFiles.Count)")
+[void]$sbBlender.AppendLine("imported_count: $importedAssetCount")
+[void]$sbBlender.AppendLine("pending_count: $pendingAssetCount")
+[void]$sbBlender.AppendLine('---')
+[void]$sbBlender.AppendLine('')
+[void]$sbBlender.AppendLine('# Blender Assets Overview')
+[void]$sbBlender.AppendLine('')
+[void]$sbBlender.AppendLine("> **Exports Directory:** ``assets/blender/exports/`` | **Runtime Swapper:** [[AssetRegistry]] | **Dashboard:** [[00_Dashboard]]")
+[void]$sbBlender.AppendLine('')
+[void]$sbBlender.AppendLine("## Pipeline Status")
+[void]$sbBlender.AppendLine('')
+[void]$sbBlender.AppendLine("| Metric | Count |")
+[void]$sbBlender.AppendLine("| :--- | ---: |")
+[void]$sbBlender.AppendLine("| Total ``.fbx`` Files on Disk | **$($fbxFiles.Count)** |")
+[void]$sbBlender.AppendLine("| Mapped in ``docs/ASSET_IMPORT_MAP.md`` | **$($assetRows.Count)** |")
+[void]$sbBlender.AppendLine("| Imported into Roblox Studio | **$importedAssetCount** |")
+[void]$sbBlender.AppendLine("| Pending Batch Import | **$pendingAssetCount** |")
+[void]$sbBlender.AppendLine('')
+[void]$sbBlender.AppendLine('## Asset Import Table')
+[void]$sbBlender.AppendLine('')
+[void]$sbBlender.AppendLine('| FBX File | ReplicatedStorage Name | Used By | Procedural Fallback | Studio Status |')
+[void]$sbBlender.AppendLine('| :--- | :--- | :--- | :--- | :--- |')
+
+foreach ($row in $assetRows) {
+    # Convert backticked Service names in UsedByRaw into clickable WikiLinks when they match a generated note
+    $usedByLinked = [regex]::Replace($row.UsedByRaw, '`([A-Za-z0-9_]+)`', {
+        param($m)
+        $cand = $m.Groups[1].Value
+        return (Format-WikiLink -Name $cand -ValidNotes $validNotes)
+    })
+    [void]$sbBlender.AppendLine("| ``$($row.FbxFile)`` | ``$($row.AssetName)`` | $usedByLinked | $($row.Fallback) | $($row.Status) |")
+}
+[void]$sbBlender.AppendLine('')
+[void]$sbBlender.AppendLine('## Related Systems')
+[void]$sbBlender.AppendLine('')
+[void]$sbBlender.AppendLine('- [[AssetRegistry]] — Runtime model swapper with seamless procedural fallback')
+[void]$sbBlender.AppendLine('- [[TitanSpawnerService]] — Titan heads, armor, cannons, cores, and scrap drops')
+[void]$sbBlender.AppendLine('- [[WorldBuilderService]] — Industrial Bazaar hub stations, holo projectors, and canyon props')
+[void]$sbBlender.AppendLine('- [[ToolVisualService]] — Tier 1–5 plasma cutter meshes')
+[void]$sbBlender.AppendLine('- [[DockService]] & [[DockDefenseService]] — Player dock structures and laser turrets')
+[void]$sbBlender.AppendLine('- [[Figma_Design_System]] — UI/UX counterpart')
+[void]$sbBlender.AppendLine('')
+
+Write-Utf8File -Path (Join-Path $VaultRoot '05_Assets_Design\Blender_Assets_Overview.md') -Content $sbBlender.ToString()
+
+# ---------------------------------------------------------------------------
+# 9. Generate 05_Assets_Design/Figma_Design_System.md
+# ---------------------------------------------------------------------------
+$sbFigma = New-Object System.Text.StringBuilder
+[void]$sbFigma.AppendLine('---')
+[void]$sbFigma.AppendLine('tags: [asset, figma, design]')
+[void]$sbFigma.AppendLine('layer: design')
+[void]$sbFigma.AppendLine('status: active')
+[void]$sbFigma.AppendLine('figma_file: JuubDfACDqANXvU8ZThQgF')
+[void]$sbFigma.AppendLine('---')
+[void]$sbFigma.AppendLine('')
+[void]$sbFigma.AppendLine('# Figma Design System')
+[void]$sbFigma.AppendLine('')
+[void]$sbFigma.AppendLine('> **Figma File Key:** `JuubDfACDqANXvU8ZThQgF` | **Code Theme:** [[UiTheme]] | **Dashboard:** [[00_Dashboard]]')
+[void]$sbFigma.AppendLine('')
+[void]$sbFigma.AppendLine('## Design Tokens (`UiTheme.COLORS`)')
+[void]$sbFigma.AppendLine('')
+[void]$sbFigma.AppendLine('| Token | RGB | Role |')
+[void]$sbFigma.AppendLine('| :--- | :--- | :--- |')
+[void]$sbFigma.AppendLine('| `BG_DARK` | `rgb(16, 19, 25)` | Deep industrial obsidian backdrop |')
+[void]$sbFigma.AppendLine('| `BG_PANEL` | `rgb(24, 29, 38)` | Primary modal and HUD panel surface |')
+[void]$sbFigma.AppendLine('| `BG_CARD` | `rgb(34, 40, 52)` | Interactive item cards & stat tiles |')
+[void]$sbFigma.AppendLine('| `OCHRE` | `rgb(235, 170, 58)` | Industrial gold accent (Cash, Forge, Warnings) |')
+[void]$sbFigma.AppendLine('| `CYAN` | `rgb(0, 228, 255)` | Plasma cutter, holograms & active states |')
+[void]$sbFigma.AppendLine('| `RED` | `rgb(245, 68, 78)` | Core alarm, overload danger & sabotage |')
+[void]$sbFigma.AppendLine('| `GREEN` | `rgb(85, 235, 130)` | Ready states, shields & completed contracts |')
+[void]$sbFigma.AppendLine('| `PURPLE` | `rgb(195, 75, 255)` | Mythic/Abyssal cores, relics & mutators |')
+[void]$sbFigma.AppendLine('| `TEXT_MAIN` | `rgb(242, 245, 250)` | High-contrast primary typography |')
+[void]$sbFigma.AppendLine('| `TEXT_DIM` | `rgb(168, 178, 195)` | Secondary labels & metadata |')
+[void]$sbFigma.AppendLine('')
+[void]$sbFigma.AppendLine('## Figma Frames (`01` .. `10`) -> Luau UI Mapping')
+[void]$sbFigma.AppendLine('')
+[void]$sbFigma.AppendLine('| Frame | Name | Primary Luau Module(s) | Key Remotes |')
+[void]$sbFigma.AppendLine('| :--- | :--- | :--- | :--- |')
+[void]$sbFigma.AppendLine('| **01** | Core HUD & Topbar | [[MainHud]], [[ActionFeedHud]], [[ComboBannerHud]] | [[StateSync]], [[TitanStateSync]], [[ActionFeed]] |')
+[void]$sbFigma.AppendLine('| **02** | Tactical Radar & Minimap | [[MinimapHud]] | [[CoreAlarmState]], [[WorldEventState]] |')
+[void]$sbFigma.AppendLine('| **03** | Upgrade Forge & Shop | [[ShopModal]] | [[BuyUpgrade]], [[BuyGadget]], [[BuyDockDefense]] |')
+[void]$sbFigma.AppendLine('| **04** | Crate Roulette & Pity | [[CrateRouletteModal]] | [[RequestSpin]], [[SpinResult]] |')
+[void]$sbFigma.AppendLine('| **05** | 3-Path Skill Tree & Rebirth | [[SkillTreeModal]] | [[UnlockSkill]], [[RespecSkills]], [[RequestRebirth]] |')
+[void]$sbFigma.AppendLine('| **06** | Quests, Codes & Weekly Contracts | [[QuestAndCodesModal]] | [[ClaimQuest]], [[RedeemCode]], [[ContractSync]], [[ClaimContract]] |')
+[void]$sbFigma.AppendLine('| **07** | Scrap Pass (30 Tiers) | [[SeasonPassModal]] | [[ClaimPassTier]] |')
+[void]$sbFigma.AppendLine('| **08** | Relics, Titles & Dock Skins | [[CustomizationModal]] | [[CraftRelic]], [[EquipRelic]], [[EquipTitle]], [[BuyOrEquipDockSkin]] |')
+[void]$sbFigma.AppendLine('| **09** | Trading, Index & Daily Streak | [[TradeModal]], [[IndexModal]], [[DailyRewardModal]] | [[TradeAction]], [[TradeUpdate]], [[ClaimDailyReward]] |')
+[void]$sbFigma.AppendLine('| **10** | Settings, Audio & Graphics | [[SettingsModal]], [[UiTheme]] | [[PlayEmote]], [[WeatherState]] |')
+[void]$sbFigma.AppendLine('')
+[void]$sbFigma.AppendLine('## Related Design Notes')
+[void]$sbFigma.AppendLine('')
+[void]$sbFigma.AppendLine('- [[Blender_Assets_Overview]] — 3D PBR Blender pipeline')
+[void]$sbFigma.AppendLine('- [[06_Overhaul_Log]] — Visual & UI evolution across Overhauls 18–25')
+[void]$sbFigma.AppendLine('')
+
+Write-Utf8File -Path (Join-Path $VaultRoot '05_Assets_Design\Figma_Design_System.md') -Content $sbFigma.ToString()
+
+# ---------------------------------------------------------------------------
+# 10. Generate 06_Overhaul_Log.md
+# ---------------------------------------------------------------------------
+$sbLog = New-Object System.Text.StringBuilder
+[void]$sbLog.AppendLine('---')
+[void]$sbLog.AppendLine('tags: [changelog, overview]')
+[void]$sbLog.AppendLine('layer: docs')
+[void]$sbLog.AppendLine('status: active')
+[void]$sbLog.AppendLine('---')
+[void]$sbLog.AppendLine('')
+[void]$sbLog.AppendLine('# ScrapTitan Overhaul Log (18–25)')
+[void]$sbLog.AppendLine('')
+[void]$sbLog.AppendLine('> Chronological architecture log of AAA Overhauls 18 through 25. Return to [[00_Dashboard]].')
+[void]$sbLog.AppendLine('')
+[void]$sbLog.AppendLine('## Overhaul 25 — Titan Collapse Finisher, Dock Trophy Showcase & Automated Obsidian Vault')
+[void]$sbLog.AppendLine('- **Collapse Finisher Sequence:** Dramatic Titan collapse finale synced via [[TitanCollapseFinisher]] between [[TitanSpawnerService]], [[BossCinematicController]], and [[AudioEngineController]].')
+[void]$sbLog.AppendLine('- **Dock Trophy Showcase:** Persistent trophy display on player docks managed by [[DockTrophyService]] and [[TrophyShowcaseSync]].')
+[void]$sbLog.AppendLine('- **Architecture Knowledge Graph:** Automated zero-dependency PowerShell vault generator producing this color-coded Obsidian Graph ([[00_Dashboard]], [[Blender_Assets_Overview]], [[Figma_Design_System]]).')
+[void]$sbLog.AppendLine('')
+[void]$sbLog.AppendLine('## Overhaul 24 — 3-Stem Adaptive 3D Audio, Weekly Contracts & Endgame Titan Mutators')
+[void]$sbLog.AppendLine('- **Adaptive 3D Audio:** Dynamic combat/alarm/ambient layering in [[AudioEngineController]] and [[Sounds]].')
+[void]$sbLog.AppendLine('- **Weekly Contract Terminal:** Interactive hub terminal via [[ContractService]], [[ContractSync]], [[ClaimContract]], [[OpenContractBoard]], and [[QuestAndCodesModal]].')
+[void]$sbLog.AppendLine('- **Endgame Titan Mutators:** High-stakes boss modifiers synced via [[TitanMutatorSync]] and [[MutationConfig]].')
+[void]$sbLog.AppendLine('- **3D & UI Sync:** Expanded to 37 Blender PBR assets ([[Blender_Assets_Overview]]) and synced Figma frames ([[Figma_Design_System]]).')
+[void]$sbLog.AppendLine('')
+[void]$sbLog.AppendLine('## Overhaul 23 — Overload Phase (<40% HP), Steam Geysers & Living Bazaar Hub')
+[void]$sbLog.AppendLine('- **Overload Phase:** Sub-40% HP mechanic with 3x Heat Vent and Steam Geyser hazards driven by [[OverloadPhaseService]] and [[OverloadPhaseState]].')
+[void]$sbLog.AppendLine('- **Living Bazaar Hub:** Articulated NPC stations and 3D Hologram emitters orchestrated by [[NpcHubService]], [[WorldBuilderService]], [[BazaarHubAnimator]], and [[OpenHubStation]].')
+[void]$sbLog.AppendLine('')
+[void]$sbLog.AppendLine('## Overhaul 22 — Destructible Shoulder Cannons, Titan Rig Animator & Industrial Bazaar')
+[void]$sbLog.AppendLine('- **Mortar Counterplay:** Destructible left/right shoulder cannons tracked by [[TitanBossAttackService]] and [[CannonStateSync]].')
+[void]$sbLog.AppendLine('- **Titan Rig Animation:** Procedural boss animations driven by [[TitanRigAnimator]] and [[TitanAnimEvent]].')
+[void]$sbLog.AppendLine('- **Clean Docks & Bazaar:** Upgraded player docks in [[DockService]] and expanded Blender asset set.')
+[void]$sbLog.AppendLine('')
+[void]$sbLog.AppendLine('## Overhaul 21 — Vivid Lighting, Co-op Synergy & Boss Intro Cinematics')
+[void]$sbLog.AppendLine('- **Co-op Extraction Synergy:** Multi-player cutting bonus managed by [[CoopExtractionService]] and [[CoopSynergyState]].')
+[void]$sbLog.AppendLine('- **Boss Intro Cinematics:** Camera fly-in and title card via [[BossCinematicController]] and [[BossIntroEvent]].')
+[void]$sbLog.AppendLine('- **Visual Polish:** Floodlights and vivid atmosphere in [[LightingController]] plus Titan armor meshes.')
+[void]$sbLog.AppendLine('')
+[void]$sbLog.AppendLine('## Overhaul 20 — Smooth Terrain Canyon, Destructible Shield Pylons & Pit Railguns')
+[void]$sbLog.AppendLine('- **Shield Pylons:** Destructible Titan shields via [[TitanShieldService]].')
+[void]$sbLog.AppendLine('- **Mounted Pit Railguns:** Heavy arena counter-fire handled by [[PitRailgunService]] and [[RailgunFireVfx]].')
+[void]$sbLog.AppendLine('- **Arena & HUD:** Smooth terrain canyon in [[WorldBuilderService]] and clean topbar layout in [[MainHud]].')
+[void]$sbLog.AppendLine('')
+[void]$sbLog.AppendLine('## Overhaul 19 — Achievements/Titles, Dock Skins & Supply Drops')
+[void]$sbLog.AppendLine('- **Progression & Cosmetics:** [[AchievementService]] ([[AchievementConfig]], [[EquipTitle]]) and [[DockSkinService]] ([[DockSkinConfig]], [[BuyOrEquipDockSkin]]).')
+[void]$sbLog.AppendLine('- **Dynamic Loot:** Arena supply drops via [[SupplyDropService]].')
+[void]$sbLog.AppendLine('- **Blender & Figma:** Completed initial 25/25 PBR Blender meshes and Figma modal suite.')
+[void]$sbLog.AppendLine('')
+[void]$sbLog.AppendLine('## Overhaul 18 — Figma UI System, Bounty Hunting, Companion Drone & Dynamic Weather')
+[void]$sbLog.AppendLine('- **UI Foundation:** Established [[Figma_Design_System]] and [[UiTheme]] across all modals.')
+[void]$sbLog.AppendLine('- **PvP & Utility:** [[BountyService]], [[CompanionDroneService]], and tactical radar in [[MinimapHud]].')
+[void]$sbLog.AppendLine('- **Dynamic Weather:** Industrial Sunset, Neon Smog Night, and Ion Storm cycles via [[WeatherService]] and [[WeatherState]].')
+[void]$sbLog.AppendLine('')
+
+Write-Utf8File -Path (Join-Path $VaultRoot '06_Overhaul_Log.md') -Content $sbLog.ToString()
+
+# ---------------------------------------------------------------------------
+# 11. Generate 00_Dashboard.md
+# ---------------------------------------------------------------------------
+$secAuditCount = @($services | Where-Object { $_.UsesSecurityAudit }).Count
+$playerRemCount = @($services | Where-Object { $_.HasPlayerRemoving }).Count
+$totalNotesPlanned = 1 + $services.Count + $clientModules.Count + $sortedRemotes.Count + $configs.Count + 2 + 1
+
+$sbDash = New-Object System.Text.StringBuilder
+[void]$sbDash.AppendLine('---')
+[void]$sbDash.AppendLine('tags: [dashboard, overview]')
+[void]$sbDash.AppendLine('project: ScrapTitan')
+[void]$sbDash.AppendLine('overhaul: 25')
+[void]$sbDash.AppendLine('status: active')
+[void]$sbDash.AppendLine('---')
+[void]$sbDash.AppendLine('')
+[void]$sbDash.AppendLine('# ScrapTitan — Architecture Knowledge Graph')
+[void]$sbDash.AppendLine('')
+[void]$sbDash.AppendLine('> **Auto-generated** from `C:\Dev\Roblox\ScrapTitan` via `tools/generate_obsidian_vault.ps1`. Press `Ctrl + G` in Obsidian to explore the color-coded Graph View.')
+[void]$sbDash.AppendLine('')
+[void]$sbDash.AppendLine('## Project KPIs')
+[void]$sbDash.AppendLine('')
+[void]$sbDash.AppendLine('| Metric | Value | Notes |')
+[void]$sbDash.AppendLine('| :--- | ---: | :--- |')
+[void]$sbDash.AppendLine("| Total ``.luau`` Source Files | **$totalLuauCount** | Includes server/client bootstraps, services, controllers, UI, shared configs & network |")
+[void]$sbDash.AppendLine("| Server Services (``01_Services``) | **$($services.Count)** | $secAuditCount with [[SecurityAudit]], $playerRemCount with ``PlayerRemoving`` cleanup |")
+[void]$sbDash.AppendLine("| Client Controllers & UI (``02_Controllers_UI``) | **$($clientModules.Count)** | $($controllers.Count) Controllers + $($uiModules.Count) UI Modules |")
+[void]$sbDash.AppendLine("| Network Remotes (``03_Remotes``) | **$($sortedRemotes.Count)** | Declared in ``src/shared/network/Remotes.luau`` |")
+[void]$sbDash.AppendLine("| Shared Configs (``04_Config_Balancing``) | **$($configs.Count)** | Balancing, cosmetics, audio & asset registry |")
+[void]$sbDash.AppendLine("| Blender ``.fbx`` Assets (``05_Assets_Design``) | **$($fbxFiles.Count)** | $importedAssetCount imported in Studio, $pendingAssetCount pending batch import |")
+[void]$sbDash.AppendLine("| Total Vault Notes | **$totalNotesPlanned** | 100% automated cross-linked knowledge graph |")
+[void]$sbDash.AppendLine('')
+[void]$sbDash.AppendLine('## Core Gameplay Loop')
+[void]$sbDash.AppendLine('')
+[void]$sbDash.AppendLine('```mermaid')
+[void]$sbDash.AppendLine('flowchart LR')
+[void]$sbDash.AppendLine('    A["Titan Spawn & Mutator"] --> B["Shield Pylons & Shoulder Cannons"]')
+[void]$sbDash.AppendLine('    B --> C["Plasma Cutting & Overload Vent"]')
+[void]$sbDash.AppendLine('    C --> D["Core Extraction & Core Alarm"]')
+[void]$sbDash.AppendLine('    D --> E["Dock Socket & Passive Income"]')
+[void]$sbDash.AppendLine('    E --> F["Sabotage / Defenses / Overcharge"]')
+[void]$sbDash.AppendLine('    E --> G["Upgrades, Relics, Skills & Rebirth"]')
+[void]$sbDash.AppendLine('    G --> A')
+[void]$sbDash.AppendLine('```')
+[void]$sbDash.AppendLine('')
+[void]$sbDash.AppendLine('### Core Loop Architecture Map')
+[void]$sbDash.AppendLine('- **Spawn & Combat:** [[TitanSpawnerService]] -> [[TitanShieldService]] -> [[TitanBossAttackService]] -> [[OverloadPhaseService]] -> [[PitRailgunService]]')
+[void]$sbDash.AppendLine('- **Cutting & Carry:** [[CutterController]] -> [[CutBreakGroup]] -> [[SalvageService]] -> [[CarryService]] -> [[CoopExtractionService]]')
+[void]$sbDash.AppendLine('- **Alarm & Escape:** [[CoreAlarmService]] -> [[AnomalyService]] + [[CrawlerAiService]] -> [[DockService]] -> [[DockDefenseService]]')
+[void]$sbDash.AppendLine('- **PvP & Economy:** [[SabotageController]] -> [[MagnetSnatch]] -> [[SabotageService]] | [[UpgradeService]] -> [[CraftingService]] -> [[RelicService]] -> [[RebirthService]]')
+[void]$sbDash.AppendLine('')
+[void]$sbDash.AppendLine('## Vault Navigation (All 6 Sections)')
+[void]$sbDash.AppendLine('')
+[void]$sbDash.AppendLine('### 1. Server Services (`01_Services/`)')
+[void]$sbDash.AppendLine("Core entry points ($($services.Count) modules, bootstrapped by ``src/server/init.server.luau`` with $($serverInit.Requires.Count) requires):")
+[void]$sbDash.AppendLine('- **Core Gameplay:** [[TitanSpawnerService]], [[SalvageService]], [[CarryService]], [[DockService]], [[CoreAlarmService]], [[OverloadPhaseService]]')
+[void]$sbDash.AppendLine('- **Data & Security:** [[DataService]], [[PlayerDataService]], [[SecurityAudit]], [[AnalyticsService]], [[MonetizationService]]')
+[void]$sbDash.AppendLine('- **World & Endgame:** [[WorldBuilderService]], [[WorldEventService]], [[ContractService]], [[DockTrophyService]], [[SkillTreeService]], [[RebirthService]]')
+[void]$sbDash.AppendLine('')
+[void]$sbDash.AppendLine('### 2. Client Controllers & UI (`02_Controllers_UI/`)')
+[void]$sbDash.AppendLine("Client runtime ($($controllers.Count) controllers + $($uiModules.Count) UI modules, bootstrapped by ``src/client/init.client.luau`` with $($clientInit.Requires.Count) requires):")
+[void]$sbDash.AppendLine('- **Controllers:** [[CutterController]], [[SabotageController]], [[BossCinematicController]], [[AudioEngineController]], [[TitanRigAnimator]], [[BazaarHubAnimator]]')
+[void]$sbDash.AppendLine('- **HUD & Modals:** [[MainHud]], [[UiTheme]], [[ShopModal]], [[SkillTreeModal]], [[QuestAndCodesModal]], [[CustomizationModal]], [[MinimapHud]]')
+[void]$sbDash.AppendLine('')
+[void]$sbDash.AppendLine('### 3. Network Remotes (`03_Remotes/`)')
+[void]$sbDash.AppendLine("All **$($sortedRemotes.Count)** RemoteEvents declared in ``src/shared/network/Remotes.luau``:")
+[void]$sbDash.AppendLine('- **High-Frequency Sync:** [[StateSync]], [[TitanStateSync]], [[CutBreakGroup]], [[CutVfx]], [[DamageNumber]], [[ActionFeed]]')
+[void]$sbDash.AppendLine('- **Overhaul 23–25 Remotes:** [[OverloadPhaseState]], [[ContractSync]], [[TitanMutatorSync]], [[TitanCollapseFinisher]], [[TrophyShowcaseSync]]')
+[void]$sbDash.AppendLine('')
+[void]$sbDash.AppendLine('### 4. Config & Balancing (`04_Config_Balancing/`)')
+[void]$sbDash.AppendLine("All **$($configs.Count)** shared configuration modules:")
+[void]$sbDash.AppendLine('- [[GameInfo]], [[TitanConfig]], [[ToolTiers]], [[Upgrades]], [[MutationConfig]], [[AssetRegistry]], [[Sounds]], [[Monetization]]')
+[void]$sbDash.AppendLine('- [[GadgetConfig]], [[SkillTreeConfig]], [[RelicConfig]], [[SeasonPassConfig]], [[DailyRewardConfig]], [[AchievementConfig]], [[DockSkinConfig]], [[WorldEventConfig]]')
+[void]$sbDash.AppendLine('')
+[void]$sbDash.AppendLine('### 5. Assets & Design (`05_Assets_Design/`)')
+[void]$sbDash.AppendLine('- [[Blender_Assets_Overview]] — Complete 3D PBR pipeline (`assets/blender/exports/*.fbx`) & Studio import status')
+[void]$sbDash.AppendLine('- [[Figma_Design_System]] — UI/UX design tokens & Figma frames `01`..`10` (`JuubDfACDqANXvU8ZThQgF`)')
+[void]$sbDash.AppendLine('')
+[void]$sbDash.AppendLine('### 6. Overhaul Chronicle')
+[void]$sbDash.AppendLine('- [[06_Overhaul_Log]] — Milestones & architectural changes across Overhauls 18–25')
+[void]$sbDash.AppendLine('')
+
+Write-Utf8File -Path (Join-Path $VaultRoot '00_Dashboard.md') -Content $sbDash.ToString()
+
+# ---------------------------------------------------------------------------
+# 12. Write .obsidian/graph.json with color-coded tag groups
+# ---------------------------------------------------------------------------
+$graphConfig = [ordered]@{
+    'collapse-filter'       = $true
+    'search'                = ''
+    'showTags'              = $false
+    'showAttachments'       = $false
+    'hideUnresolved'        = $false
+    'showOrphans'           = $true
+    'collapse-color-groups' = $false
+    'colorGroups'           = @(
+        [ordered]@{
+            query = 'tag:#server'
+            color = [ordered]@{ a = 1; rgb = (Convert-HexToObsidianRgb '#f5a623') }
+        },
+        [ordered]@{
+            query = 'tag:#client'
+            color = [ordered]@{ a = 1; rgb = (Convert-HexToObsidianRgb '#26d9ff') }
+        },
+        [ordered]@{
+            query = 'tag:#remote'
+            color = [ordered]@{ a = 1; rgb = (Convert-HexToObsidianRgb '#b45cff') }
+        },
+        [ordered]@{
+            query = 'tag:#config'
+            color = [ordered]@{ a = 1; rgb = (Convert-HexToObsidianRgb '#3ad987') }
+        },
+        [ordered]@{
+            query = 'tag:#asset'
+            color = [ordered]@{ a = 1; rgb = (Convert-HexToObsidianRgb '#ff6b57') }
+        }
+    )
+    'collapse-display'      = $true
+    'showArrow'             = $true
+    'textFadeMultiplier'    = 0
+    'nodeSizeMultiplier'    = 1.05
+    'lineSizeMultiplier'    = 0.9
+    'collapse-forces'       = $true
+    'centerStrength'        = 0.5
+    'repelStrength'         = 12
+    'linkStrength'          = 1
+    'linkDistance'          = 240
+    'scale'                 = 1
+    'close'                 = $false
+}
+
+$graphJson = $graphConfig | ConvertTo-Json -Depth 6
+Write-Utf8File -Path (Join-Path $VaultRoot '.obsidian\graph.json') -Content $graphJson
+
+# ---------------------------------------------------------------------------
+# 13. Verification: Note counts & 0 broken WikiLinks check
+# ---------------------------------------------------------------------------
+$generatedMd = @(Get-ChildItem -Path $VaultRoot -Recurse -Filter '*.md')
+$actualBasenames = New-Object System.Collections.Generic.HashSet[string]
+foreach ($f in $generatedMd) {
+    [void]$actualBasenames.Add([System.IO.Path]::GetFileNameWithoutExtension($f.Name))
+}
+
+$brokenLinks = New-Object System.Collections.Generic.List[string]
+$totalWikiLinks = 0
+
+foreach ($f in $generatedMd) {
+    $content = [System.IO.File]::ReadAllText($f.FullName)
+    $linkMatches = [regex]::Matches($content, '\[\[([^\[\]\r\n]+)\]\]')
+    foreach ($lm in $linkMatches) {
+        $totalWikiLinks++
+        $rawTarget = $lm.Groups[1].Value
+        # Strip alias (|...) and heading (#...)
+        $cleanTarget = ($rawTarget -split '\|')[0]
+        $cleanTarget = ($cleanTarget -split '#')[0].Trim()
+        if (-not $actualBasenames.Contains($cleanTarget)) {
+            $relMd = $f.FullName.Substring($VaultRoot.Length).TrimStart('\', '/')
+            [void]$brokenLinks.Add("$relMd -> [[$rawTarget]]")
+        }
+    }
+}
+
+$countRoot       = @(Get-ChildItem -Path $VaultRoot -Filter '*.md').Count
+$countServices   = @(Get-ChildItem -Path (Join-Path $VaultRoot '01_Services') -Filter '*.md').Count
+$countClient     = @(Get-ChildItem -Path (Join-Path $VaultRoot '02_Controllers_UI') -Filter '*.md').Count
+$countRemotes    = @(Get-ChildItem -Path (Join-Path $VaultRoot '03_Remotes') -Filter '*.md').Count
+$countConfigs    = @(Get-ChildItem -Path (Join-Path $VaultRoot '04_Config_Balancing') -Filter '*.md').Count
+$countAssets     = @(Get-ChildItem -Path (Join-Path $VaultRoot '05_Assets_Design') -Filter '*.md').Count
+
+Write-Host '============================================================'
+Write-Host ' ScrapTitan Obsidian Knowledge Graph — Generation Summary'
+Write-Host '============================================================'
+Write-Host "Vault Path           : $VaultRoot"
+Write-Host "Source .luau Scanned : $totalLuauCount"
+Write-Host "Blender .fbx Scanned : $($fbxFiles.Count) ($importedAssetCount imported / $pendingAssetCount pending)"
+Write-Host '------------------------------------------------------------'
+Write-Host "Root Notes           : $countRoot (00_Dashboard.md, 06_Overhaul_Log.md)"
+Write-Host "01_Services          : $countServices"
+Write-Host "02_Controllers_UI    : $countClient ($($controllers.Count) controllers, $($uiModules.Count) UI)"
+Write-Host "03_Remotes           : $countRemotes"
+Write-Host "04_Config_Balancing  : $countConfigs"
+Write-Host "05_Assets_Design     : $countAssets"
+Write-Host "TOTAL .md NOTES      : $($generatedMd.Count)"
+Write-Host '------------------------------------------------------------'
+Write-Host "Total [[WikiLinks]]  : $totalWikiLinks"
+Write-Host "Broken [[WikiLinks]] : $($brokenLinks.Count)"
+Write-Host '============================================================'
+
+if ($brokenLinks.Count -gt 0) {
+    Write-Warning 'Broken WikiLinks detected:'
+    foreach ($bl in $brokenLinks) {
+        Write-Warning "  - $bl"
+    }
+    exit 1
+}
+
+Write-Host '[OK] Obsidian Vault generated and verified with 0 broken WikiLinks.'

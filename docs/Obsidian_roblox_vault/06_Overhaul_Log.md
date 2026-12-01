@@ -1,0 +1,50 @@
+---
+tags: [changelog, overview]
+layer: docs
+status: active
+---
+
+# ScrapTitan Overhaul Log (18–25)
+
+> Chronological architecture log of AAA Overhauls 18 through 25. Return to [[00_Dashboard]].
+
+## Overhaul 25 — Titan Collapse Finisher, Dock Trophy Showcase & Automated Obsidian Vault
+- **Collapse Finisher Sequence:** Dramatic Titan collapse finale synced via [[TitanCollapseFinisher]] between [[TitanSpawnerService]], [[BossCinematicController]], and [[AudioEngineController]].
+- **Dock Trophy Showcase:** Persistent trophy display on player docks managed by [[DockTrophyService]] and [[TrophyShowcaseSync]].
+- **Architecture Knowledge Graph:** Automated zero-dependency PowerShell vault generator producing this color-coded Obsidian Graph ([[00_Dashboard]], [[Blender_Assets_Overview]], [[Figma_Design_System]]).
+
+## Overhaul 24 — 3-Stem Adaptive 3D Audio, Weekly Contracts & Endgame Titan Mutators
+- **Adaptive 3D Audio:** Dynamic combat/alarm/ambient layering in [[AudioEngineController]] and [[Sounds]].
+- **Weekly Contract Terminal:** Interactive hub terminal via [[ContractService]], [[ContractSync]], [[ClaimContract]], [[OpenContractBoard]], and [[QuestAndCodesModal]].
+- **Endgame Titan Mutators:** High-stakes boss modifiers synced via [[TitanMutatorSync]] and [[MutationConfig]].
+- **3D & UI Sync:** Expanded to 37 Blender PBR assets ([[Blender_Assets_Overview]]) and synced Figma frames ([[Figma_Design_System]]).
+
+## Overhaul 23 — Overload Phase (<40% HP), Steam Geysers & Living Bazaar Hub
+- **Overload Phase:** Sub-40% HP mechanic with 3x Heat Vent and Steam Geyser hazards driven by [[OverloadPhaseService]] and [[OverloadPhaseState]].
+- **Living Bazaar Hub:** Articulated NPC stations and 3D Hologram emitters orchestrated by [[NpcHubService]], [[WorldBuilderService]], [[BazaarHubAnimator]], and [[OpenHubStation]].
+
+## Overhaul 22 — Destructible Shoulder Cannons, Titan Rig Animator & Industrial Bazaar
+- **Mortar Counterplay:** Destructible left/right shoulder cannons tracked by [[TitanBossAttackService]] and [[CannonStateSync]].
+- **Titan Rig Animation:** Procedural boss animations driven by [[TitanRigAnimator]] and [[TitanAnimEvent]].
+- **Clean Docks & Bazaar:** Upgraded player docks in [[DockService]] and expanded Blender asset set.
+
+## Overhaul 21 — Vivid Lighting, Co-op Synergy & Boss Intro Cinematics
+- **Co-op Extraction Synergy:** Multi-player cutting bonus managed by [[CoopExtractionService]] and [[CoopSynergyState]].
+- **Boss Intro Cinematics:** Camera fly-in and title card via [[BossCinematicController]] and [[BossIntroEvent]].
+- **Visual Polish:** Floodlights and vivid atmosphere in [[LightingController]] plus Titan armor meshes.
+
+## Overhaul 20 — Smooth Terrain Canyon, Destructible Shield Pylons & Pit Railguns
+- **Shield Pylons:** Destructible Titan shields via [[TitanShieldService]].
+- **Mounted Pit Railguns:** Heavy arena counter-fire handled by [[PitRailgunService]] and [[RailgunFireVfx]].
+- **Arena & HUD:** Smooth terrain canyon in [[WorldBuilderService]] and clean topbar layout in [[MainHud]].
+
+## Overhaul 19 — Achievements/Titles, Dock Skins & Supply Drops
+- **Progression & Cosmetics:** [[AchievementService]] ([[AchievementConfig]], [[EquipTitle]]) and [[DockSkinService]] ([[DockSkinConfig]], [[BuyOrEquipDockSkin]]).
+- **Dynamic Loot:** Arena supply drops via [[SupplyDropService]].
+- **Blender & Figma:** Completed initial 25/25 PBR Blender meshes and Figma modal suite.
+
+## Overhaul 18 — Figma UI System, Bounty Hunting, Companion Drone & Dynamic Weather
+- **UI Foundation:** Established [[Figma_Design_System]] and [[UiTheme]] across all modals.
+- **PvP & Utility:** [[BountyService]], [[CompanionDroneService]], and tactical radar in [[MinimapHud]].
+- **Dynamic Weather:** Industrial Sunset, Neon Smog Night, and Ion Storm cycles via [[WeatherService]] and [[WeatherState]].
+

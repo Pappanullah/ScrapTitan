@@ -1,0 +1,38 @@
+---
+tags: [client, controller]
+layer: client
+status: active
+source: src/client/controllers/CombatVfxController.luau
+loc: 1435
+---
+
+# CombatVfxController
+
+> **Layer:** Client Controller | **Source:** `src/client/controllers/CombatVfxController.luau` | **LOC:** 1435 | **Dashboard:** [[00_Dashboard]]
+
+## Dependencies (`require`)
+
+- [[FeedbackController]]
+- `Remotes`
+
+## Referenced By
+
+- *Bootstrapped via `src/client/init.client.luau`*
+
+## Remotes Fired (`FireServer`)
+
+- *None*
+
+## Remotes Listened (`OnClientEvent`)
+
+- [[BossAttackTelegraph]] (`OnClientEvent`)
+- [[CutVfx]] (`OnClientEvent`)
+- [[DamageNumber]] (`OnClientEvent`)
+- [[OverloadPhaseState]] (`OnClientEvent`)
+- [[RailgunFireVfx]] (`OnClientEvent`)
+- [[WorldEventPulse]] (`OnClientEvent`)
+
+## Public API
+
+- `CombatVfxController.init()`
+

@@ -82,13 +82,13 @@ function MainHud.init(
 		screenGui,
 		"WEEKLY CONTRACTS — BAZAAR AUFTRÄGE",
 		UiTheme.COLORS.OCHRE,
-		UDim2.fromOffset(620, 420)
+		UDim2.fromOffset(620, 456)
 	)
 	local contractsBody = contractsShell.body
 
 	local contractsHeaderInfo = Instance.new("TextLabel")
 	contractsHeaderInfo.Name = "ContractsResetLabel"
-	contractsHeaderInfo.Size = UDim2.new(1, 0, 0, 24)
+	contractsHeaderInfo.Size = UDim2.new(1, -264, 0, 24)
 	contractsHeaderInfo.Position = UDim2.fromOffset(0, 0)
 	contractsHeaderInfo.BackgroundTransparency = 1
 	contractsHeaderInfo.Font = Enum.Font.GothamMedium
@@ -100,6 +100,25 @@ function MainHud.init(
 	contractsHeaderInfo.ZIndex = 33
 	contractsHeaderInfo.Parent = contractsBody
 
+	local trophySummaryPill = Instance.new("TextLabel")
+	trophySummaryPill.Name = "TrophyShowcaseSummary"
+	trophySummaryPill.Size = UDim2.fromOffset(256, 24)
+	trophySummaryPill.Position = UDim2.new(1, -256, 0, 0)
+	trophySummaryPill.BackgroundColor3 = Color3.fromRGB(22, 34, 38)
+	trophySummaryPill.Font = Enum.Font.GothamBold
+	trophySummaryPill.TextSize = 11
+	trophySummaryPill.TextColor3 = Color3.fromRGB(255, 226, 126)
+	trophySummaryPill.Text = "Trophäen-Showcase: 0 / 3 auf deinem Dock"
+	trophySummaryPill.TextTruncate = Enum.TextTruncate.AtEnd
+	trophySummaryPill.ZIndex = 33
+	trophySummaryPill.Parent = contractsBody
+	UiTheme.stylePanel(trophySummaryPill, Color3.fromRGB(218, 178, 72), 6)
+
+	local trophySummaryPadding = Instance.new("UIPadding")
+	trophySummaryPadding.PaddingLeft = UDim.new(0, 6)
+	trophySummaryPadding.PaddingRight = UDim.new(0, 6)
+	trophySummaryPadding.Parent = trophySummaryPill
+
 	local contractsListFrame = Instance.new("Frame")
 	contractsListFrame.Name = "ContractsList"
 	contractsListFrame.Size = UDim2.new(1, 0, 1, -32)
@@ -110,13 +129,24 @@ function MainHud.init(
 
 	local contractsListLayout = Instance.new("UIListLayout")
 	contractsListLayout.FillDirection = Enum.FillDirection.Vertical
-	contractsListLayout.Padding = UDim.new(0, 10)
+	contractsListLayout.Padding = UDim.new(0, 8)
 	contractsListLayout.SortOrder = Enum.SortOrder.LayoutOrder
 	contractsListLayout.Parent = contractsListFrame
 
 	local _latestContracts: Remotes.ContractSyncPayload? = nil
 	local _contractsProgressCache: { [string]: number } = {}
+	local _unlockedTrophies: { [string]: boolean } = {}
 	local contractsBtnDot: Frame? = nil
+
+	local function _countUnlockedTrophiesFromMap(): number
+		local count = 0
+		for _, isUnlocked in pairs(_unlockedTrophies) do
+			if isUnlocked then
+				count += 1
+			end
+		end
+		return count
+	end
 
 	local function _renderContractsModal(): ()
 		for _, child in ipairs(contractsListFrame:GetChildren()) do
@@ -127,6 +157,8 @@ function MainHud.init(
 
 		local payload = _latestContracts
 		if not payload or type(payload.contracts) ~= "table" or #payload.contracts == 0 then
+			local mapCount = math.min(3, _countUnlockedTrophiesFromMap())
+			trophySummaryPill.Text = string.format("Trophäen-Showcase: %d / 3 auf deinem Dock", mapCount)
 			contractsHeaderInfo.Text = "Wöchentliche Bazaar-Aufträge — Warte auf Server-Sync..."
 			local emptyLbl = Instance.new("TextLabel")
 			emptyLbl.LayoutOrder = 1
@@ -149,6 +181,7 @@ function MainHud.init(
 		end
 
 		local anyClaimable = false
+		local unlockedTrophyCount = 0
 		for idx, entry in ipairs(payload.contracts) do
 			local targetVal = math.max(1, entry.target or 1)
 			local progressVal = math.max(0, entry.progress or 0)
@@ -159,6 +192,12 @@ function MainHud.init(
 				anyClaimable = true
 			end
 
+			local hasRewardTitle = type(entry.rewardTitle) == "string" and entry.rewardTitle ~= ""
+			local isTrophyUnlocked = (hasRewardTitle and _unlockedTrophies[entry.rewardTitle] == true) or isClaimed
+			if isTrophyUnlocked then
+				unlockedTrophyCount += 1
+			end
+
 			local accent = if isClaimed
 				then Color3.fromRGB(72, 82, 98)
 				elseif isReady then UiTheme.COLORS.GREEN
@@ -167,18 +206,18 @@ function MainHud.init(
 			local card = Instance.new("Frame")
 			card.Name = "ContractCard_" .. entry.id
 			card.LayoutOrder = idx
-			card.Size = UDim2.new(1, 0, 0, 96)
+			card.Size = UDim2.new(1, 0, 0, 108)
 			card.BackgroundColor3 = UiTheme.COLORS.BG_CARD
 			card.ZIndex = 34
 			card.Parent = contractsListFrame
 			UiTheme.stylePanel(card, accent, 10)
 
 			local titleLbl = Instance.new("TextLabel")
-			titleLbl.Size = UDim2.new(1, -156, 0, 22)
-			titleLbl.Position = UDim2.fromOffset(14, 8)
+			titleLbl.Size = UDim2.new(1, -156, 0, 20)
+			titleLbl.Position = UDim2.fromOffset(14, 6)
 			titleLbl.BackgroundTransparency = 1
 			titleLbl.Font = Enum.Font.GothamBold
-			titleLbl.TextSize = 15
+			titleLbl.TextSize = 14
 			titleLbl.TextXAlignment = Enum.TextXAlignment.Left
 			titleLbl.TextColor3 = if isClaimed then UiTheme.COLORS.TEXT_DIM else UiTheme.COLORS.TEXT_MAIN
 			titleLbl.Text = string.format("%s  (%d / %d)", entry.title, math.min(progressVal, targetVal), targetVal)
@@ -187,11 +226,11 @@ function MainHud.init(
 			titleLbl.Parent = card
 
 			local descLbl = Instance.new("TextLabel")
-			descLbl.Size = UDim2.new(1, -156, 0, 18)
-			descLbl.Position = UDim2.fromOffset(14, 30)
+			descLbl.Size = UDim2.new(1, -156, 0, 16)
+			descLbl.Position = UDim2.fromOffset(14, 26)
 			descLbl.BackgroundTransparency = 1
 			descLbl.Font = Enum.Font.Gotham
-			descLbl.TextSize = 12
+			descLbl.TextSize = 11
 			descLbl.TextXAlignment = Enum.TextXAlignment.Left
 			descLbl.TextColor3 = UiTheme.COLORS.TEXT_DIM
 			descLbl.Text = entry.desc
@@ -199,16 +238,16 @@ function MainHud.init(
 			descLbl.ZIndex = 35
 			descLbl.Parent = card
 
-			local rewardText = if type(entry.rewardTitle) == "string" and entry.rewardTitle ~= ""
+			local rewardText = if hasRewardTitle
 				then string.format("Belohnung: $%d + Titel: %s", entry.rewardCash, entry.rewardTitle)
 				else string.format("Belohnung: $%d", entry.rewardCash)
 
 			local rewardLbl = Instance.new("TextLabel")
-			rewardLbl.Size = UDim2.new(1, -156, 0, 18)
-			rewardLbl.Position = UDim2.fromOffset(14, 49)
+			rewardLbl.Size = UDim2.new(1, -156, 0, 16)
+			rewardLbl.Position = UDim2.fromOffset(14, 43)
 			rewardLbl.BackgroundTransparency = 1
 			rewardLbl.Font = Enum.Font.GothamBold
-			rewardLbl.TextSize = 12
+			rewardLbl.TextSize = 11
 			rewardLbl.TextXAlignment = Enum.TextXAlignment.Left
 			rewardLbl.TextColor3 = if isClaimed then UiTheme.COLORS.TEXT_DIM else UiTheme.COLORS.OCHRE
 			rewardLbl.Text = rewardText
@@ -216,9 +255,55 @@ function MainHud.init(
 			rewardLbl.ZIndex = 35
 			rewardLbl.Parent = card
 
+			local trophyBadge = Instance.new("TextLabel")
+			trophyBadge.Name = "TrophyBadgePill"
+			trophyBadge.Size = UDim2.new(1, -156, 0, 20)
+			trophyBadge.Position = UDim2.fromOffset(14, 62)
+			trophyBadge.Font = Enum.Font.GothamBold
+			trophyBadge.TextSize = 11
+			trophyBadge.TextXAlignment = Enum.TextXAlignment.Left
+			trophyBadge.TextTruncate = Enum.TextTruncate.AtEnd
+			trophyBadge.ZIndex = 35
+			trophyBadge.Parent = card
+			Instance.new("UICorner", trophyBadge).CornerRadius = UDim.new(0, 6)
+
+			local trophyBadgePadding = Instance.new("UIPadding")
+			trophyBadgePadding.PaddingLeft = UDim.new(0, 8)
+			trophyBadgePadding.PaddingRight = UDim.new(0, 8)
+			trophyBadgePadding.Parent = trophyBadge
+
+			local trophyBadgeStroke = Instance.new("UIStroke")
+			trophyBadgeStroke.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+			trophyBadgeStroke.Parent = trophyBadge
+
+			if isTrophyUnlocked then
+				trophyBadge.BackgroundColor3 = Color3.fromRGB(16, 46, 36)
+				trophyBadge.TextColor3 = Color3.fromRGB(255, 232, 130)
+				trophyBadge.Text = "🏆 DOCK-TROPHÄE FREIGESCHALTET"
+				trophyBadgeStroke.Color = Color3.fromRGB(120, 245, 168)
+				trophyBadgeStroke.Thickness = 1.4
+				trophyBadgeStroke.Transparency = 0.08
+				local badgeGrad = Instance.new("UIGradient")
+				badgeGrad.Color = ColorSequence.new({
+					ColorSequenceKeypoint.new(0, Color3.fromRGB(90, 245, 160)),
+					ColorSequenceKeypoint.new(0.5, Color3.fromRGB(255, 222, 102)),
+					ColorSequenceKeypoint.new(1, Color3.fromRGB(90, 245, 160)),
+				})
+				badgeGrad.Parent = trophyBadgeStroke
+			else
+				trophyBadge.BackgroundColor3 = Color3.fromRGB(28, 34, 46)
+				trophyBadge.TextColor3 = Color3.fromRGB(196, 180, 140)
+				trophyBadge.Text = if hasRewardTitle
+					then ("🔒 Dock-Trophäe: " .. entry.rewardTitle)
+					else "🔒 Dock-Trophäe"
+				trophyBadgeStroke.Color = Color3.fromRGB(115, 102, 74)
+				trophyBadgeStroke.Thickness = 1.1
+				trophyBadgeStroke.Transparency = 0.32
+			end
+
 			local progBg = Instance.new("Frame")
 			progBg.Size = UDim2.new(1, -156, 0, 12)
-			progBg.Position = UDim2.fromOffset(14, 73)
+			progBg.Position = UDim2.fromOffset(14, 88)
 			progBg.BackgroundColor3 = UiTheme.COLORS.BG_DARK
 			progBg.BorderSizePixel = 0
 			progBg.ZIndex = 35
@@ -274,6 +359,10 @@ function MainHud.init(
 				claimBtn.AutoButtonColor = false
 			end
 		end
+
+		local totalSlots = math.max(3, #payload.contracts)
+		local displayUnlocked = math.min(totalSlots, math.max(unlockedTrophyCount, _countUnlockedTrophiesFromMap()))
+		trophySummaryPill.Text = string.format("Trophäen-Showcase: %d / %d auf deinem Dock", displayUnlocked, totalSlots)
 
 		if contractsBtnDot then
 			contractsBtnDot.Visible = anyClaimable
@@ -1807,6 +1896,191 @@ function MainHud.init(
 		end
 		_latestContracts = payload
 		_renderContractsModal()
+	end)
+
+	Remotes.get("TrophyShowcaseSync").OnClientEvent:Connect(function(payload: Remotes.TrophyShowcasePayload)
+		if type(payload) ~= "table" then
+			return
+		end
+		table.clear(_unlockedTrophies)
+		if type(payload.unlockedTrophies) == "table" then
+			for _, trophyTitle in ipairs(payload.unlockedTrophies) do
+				if type(trophyTitle) == "string" and trophyTitle ~= "" then
+					_unlockedTrophies[trophyTitle] = true
+				end
+			end
+		end
+		_renderContractsModal()
+	end)
+
+	-- Dramatic Zero-Overlap Titan Collapse Finisher Banner
+	local finisherBanner = Instance.new("Frame")
+	finisherBanner.Name = "FinisherBanner"
+	finisherBanner.AnchorPoint = Vector2.new(0.5, 0.5)
+	finisherBanner.Position = UDim2.fromScale(0.5, 0.56)
+	finisherBanner.Size = UDim2.fromOffset(520, 66)
+	finisherBanner.BackgroundColor3 = Color3.fromRGB(14, 16, 24)
+	finisherBanner.BackgroundTransparency = 0.08
+	finisherBanner.Visible = false
+	finisherBanner.ZIndex = 25
+	finisherBanner.Parent = screenGui
+	Instance.new("UICorner", finisherBanner).CornerRadius = UDim.new(0, 12)
+
+	local finisherScale = Instance.new("UIScale")
+	finisherScale.Scale = 1
+	finisherScale.Parent = finisherBanner
+
+	local finisherStroke = Instance.new("UIStroke")
+	finisherStroke.Color = Color3.fromRGB(255, 196, 66)
+	finisherStroke.Thickness = 2.4
+	finisherStroke.Transparency = 0.05
+	finisherStroke.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+	finisherStroke.Parent = finisherBanner
+
+	local finisherStrokeGrad = Instance.new("UIGradient")
+	finisherStrokeGrad.Color = ColorSequence.new({
+		ColorSequenceKeypoint.new(0, Color3.fromRGB(255, 152, 36)),
+		ColorSequenceKeypoint.new(0.5, Color3.fromRGB(255, 232, 125)),
+		ColorSequenceKeypoint.new(1, Color3.fromRGB(255, 152, 36)),
+	})
+	finisherStrokeGrad.Parent = finisherStroke
+
+	local finisherTitle = Instance.new("TextLabel")
+	finisherTitle.Name = "Title"
+	finisherTitle.Size = UDim2.new(1, -24, 0, 30)
+	finisherTitle.Position = UDim2.fromOffset(12, 8)
+	finisherTitle.BackgroundTransparency = 1
+	finisherTitle.Font = Enum.Font.GothamBlack
+	finisherTitle.TextScaled = false
+	finisherTitle.TextSize = 20
+	finisherTitle.TextColor3 = Color3.fromRGB(255, 224, 118)
+	finisherTitle.TextStrokeColor3 = Color3.fromRGB(28, 12, 4)
+	finisherTitle.TextStrokeTransparency = 0.45
+	finisherTitle.Text = ""
+	finisherTitle.TextTruncate = Enum.TextTruncate.AtEnd
+	finisherTitle.ZIndex = 26
+	finisherTitle.Parent = finisherBanner
+
+	local finisherSubtitle = Instance.new("TextLabel")
+	finisherSubtitle.Name = "Subtitle"
+	finisherSubtitle.Size = UDim2.new(1, -24, 0, 20)
+	finisherSubtitle.Position = UDim2.fromOffset(12, 40)
+	finisherSubtitle.BackgroundTransparency = 1
+	finisherSubtitle.Font = Enum.Font.GothamBold
+	finisherSubtitle.TextScaled = false
+	finisherSubtitle.TextSize = 13
+	finisherSubtitle.TextColor3 = Color3.fromRGB(242, 236, 220)
+	finisherSubtitle.TextStrokeColor3 = Color3.fromRGB(16, 12, 8)
+	finisherSubtitle.TextStrokeTransparency = 0.55
+	finisherSubtitle.Text = ""
+	finisherSubtitle.TextTruncate = Enum.TextTruncate.AtEnd
+	finisherSubtitle.ZIndex = 26
+	finisherSubtitle.Parent = finisherBanner
+
+	local finisherBannerToken = 0
+	local finisherActiveTweens: { Tween } = {}
+	local finisherInTweenInfo = TweenInfo.new(0.22, Enum.EasingStyle.Back, Enum.EasingDirection.Out)
+	local finisherFadeInInfo = TweenInfo.new(0.22, Enum.EasingStyle.Quad, Enum.EasingDirection.Out)
+	local finisherOutTweenInfo = TweenInfo.new(0.35, Enum.EasingStyle.Quad, Enum.EasingDirection.In)
+
+	local function _cancelFinisherTweens(): ()
+		for _, tw in ipairs(finisherActiveTweens) do
+			tw:Cancel()
+		end
+		table.clear(finisherActiveTweens)
+	end
+
+	Remotes.get("TitanCollapseFinisher").OnClientEvent:Connect(function(payload: Remotes.TitanCollapseFinisherPayload)
+		if type(payload) ~= "table" then
+			return
+		end
+		finisherBannerToken += 1
+		local myToken = finisherBannerToken
+		_cancelFinisherTweens()
+
+		local titanName = if type(payload.titanName) == "string" and payload.titanName ~= ""
+			then payload.titanName
+			else "TITAN"
+		local harvesterName = if type(payload.harvesterName) == "string" and payload.harvesterName ~= ""
+			then payload.harvesterName
+			else "Spieler"
+		local holdDuration = math.clamp(payload.duration or 2.4, 0.5, 8.0)
+
+		finisherTitle.Text = "💥 TITAN-KOLLAPS: " .. titanName
+		finisherSubtitle.Text = "Kern gesichert durch " .. harvesterName .. " — Kettenexplosion!"
+
+		local accent = payload.accentColor
+		if typeof(accent) == "Color3" then
+			finisherBanner.BackgroundColor3 = Color3.fromRGB(14, 16, 24):Lerp(accent, 0.12)
+		else
+			finisherBanner.BackgroundColor3 = Color3.fromRGB(14, 16, 24)
+		end
+
+		finisherScale.Scale = 0.85
+		finisherBanner.BackgroundTransparency = 1
+		finisherStroke.Transparency = 1
+		finisherTitle.TextTransparency = 1
+		finisherTitle.TextStrokeTransparency = 1
+		finisherSubtitle.TextTransparency = 1
+		finisherSubtitle.TextStrokeTransparency = 1
+		finisherBanner.Visible = true
+
+		local inScale = TweenService:Create(finisherScale, finisherInTweenInfo, { Scale = 1 })
+		local inBg = TweenService:Create(finisherBanner, finisherFadeInInfo, { BackgroundTransparency = 0.08 })
+		local inStroke = TweenService:Create(finisherStroke, finisherFadeInInfo, { Transparency = 0.05 })
+		local inTitle = TweenService:Create(finisherTitle, finisherFadeInInfo, {
+			TextTransparency = 0,
+			TextStrokeTransparency = 0.45,
+		})
+		local inSub = TweenService:Create(finisherSubtitle, finisherFadeInInfo, {
+			TextTransparency = 0,
+			TextStrokeTransparency = 0.55,
+		})
+		table.insert(finisherActiveTweens, inScale)
+		table.insert(finisherActiveTweens, inBg)
+		table.insert(finisherActiveTweens, inStroke)
+		table.insert(finisherActiveTweens, inTitle)
+		table.insert(finisherActiveTweens, inSub)
+		inScale:Play()
+		inBg:Play()
+		inStroke:Play()
+		inTitle:Play()
+		inSub:Play()
+
+		task.delay(0.22 + holdDuration, function()
+			if finisherBannerToken ~= myToken then
+				return
+			end
+			_cancelFinisherTweens()
+			local outScale = TweenService:Create(finisherScale, finisherOutTweenInfo, { Scale = 0.94 })
+			local outBg = TweenService:Create(finisherBanner, finisherOutTweenInfo, { BackgroundTransparency = 1 })
+			local outStroke = TweenService:Create(finisherStroke, finisherOutTweenInfo, { Transparency = 1 })
+			local outTitle = TweenService:Create(finisherTitle, finisherOutTweenInfo, {
+				TextTransparency = 1,
+				TextStrokeTransparency = 1,
+			})
+			local outSub = TweenService:Create(finisherSubtitle, finisherOutTweenInfo, {
+				TextTransparency = 1,
+				TextStrokeTransparency = 1,
+			})
+			table.insert(finisherActiveTweens, outScale)
+			table.insert(finisherActiveTweens, outBg)
+			table.insert(finisherActiveTweens, outStroke)
+			table.insert(finisherActiveTweens, outTitle)
+			table.insert(finisherActiveTweens, outSub)
+			outScale:Play()
+			outBg:Play()
+			outStroke:Play()
+			outTitle:Play()
+			outSub:Play()
+
+			task.delay(0.35, function()
+				if finisherBannerToken == myToken then
+					finisherBanner.Visible = false
+					_cancelFinisherTweens()
+				end
+			end)
+		end)
 	end)
 
 	Remotes.get("OpenContractBoard").OnClientEvent:Connect(function()

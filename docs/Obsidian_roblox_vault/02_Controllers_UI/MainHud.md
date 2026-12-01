@@ -1,0 +1,69 @@
+---
+tags: [client, ui]
+layer: client
+status: active
+source: src/client/ui/MainHud.luau
+loc: 2410
+---
+
+# MainHud
+
+> **Layer:** Client UI Module | **Source:** `src/client/ui/MainHud.luau` | **LOC:** 2410 | **Dashboard:** [[00_Dashboard]]
+
+## Dependencies (`require`)
+
+- [[ActionFeedHud]]
+- [[ComboBannerHud]]
+- [[CrateRouletteModal]]
+- [[CustomizationModal]]
+- [[DailyRewardModal]]
+- [[GadgetConfig]]
+- [[IndexModal]]
+- [[MinimapHud]]
+- [[QuestAndCodesModal]]
+- `Remotes`
+- [[SeasonPassConfig]]
+- [[SeasonPassModal]]
+- [[SettingsModal]]
+- [[ShopModal]]
+- [[SkillTreeModal]]
+- [[TitanConfig]]
+- [[TradeModal]]
+- [[UiTheme]]
+
+## Referenced By
+
+- *Bootstrapped via `src/client/init.client.luau`*
+
+## Remotes Fired (`FireServer`)
+
+- [[AuctionBid]] (`FireServer`)
+- [[ClaimContract]] (`FireServer`)
+- [[DropScrap]] (`FireServer`)
+- [[ToggleDockShield]] (`FireServer`)
+
+## Remotes Listened (`OnClientEvent`)
+
+- [[AuctionUpdate]] (`OnClientEvent`)
+- [[BossAttackTelegraph]] (`OnClientEvent`)
+- [[CannonStateSync]] (`OnClientEvent`)
+- [[ContractSync]] (`OnClientEvent`)
+- [[CoopSynergyState]] (`OnClientEvent`)
+- [[CrewUpdate]] (`OnClientEvent`)
+- [[OpenContractBoard]] (`OnClientEvent`)
+- [[OpenHubStation]] (`OnClientEvent`)
+- [[OverloadPhaseState]] (`OnClientEvent`)
+- [[SpinResult]] (`OnClientEvent`)
+- [[StateSync]] (`OnClientEvent`)
+- [[TitanCollapseFinisher]] (`OnClientEvent`)
+- [[TitanMutatorSync]] (`OnClientEvent`)
+- [[TitanStateSync]] (`OnClientEvent`)
+- [[Toast]] (`OnClientEvent`)
+- [[TradeUpdate]] (`OnClientEvent`)
+- [[TrophyShowcaseSync]] (`OnClientEvent`)
+- [[WorldEventState]] (`OnClientEvent`)
+
+## Public API
+
+- `MainHud.init()`
+

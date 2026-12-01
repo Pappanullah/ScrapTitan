@@ -1,0 +1,57 @@
+---
+tags: [client, controller]
+layer: client
+status: active
+source: src/client/controllers/FeedbackController.luau
+loc: 371
+---
+
+# FeedbackController
+
+> **Layer:** Client Controller | **Source:** `src/client/controllers/FeedbackController.luau` | **LOC:** 371 | **Dashboard:** [[00_Dashboard]]
+
+## Dependencies (`require`)
+
+- `Remotes`
+- [[Sounds]]
+
+## Referenced By
+
+- [[BossCinematicController]]
+- [[CombatVfxController]]
+- [[CrateRouletteModal]]
+- [[CutterVfxController]]
+- [[GadgetController]]
+- [[HoverboardController]]
+- [[ParkourController]]
+- [[SettingsModal]]
+- [[SprintController]]
+- [[TitanRigAnimator]]
+- [[TutorialController]]
+- [[UiTheme]]
+
+## Remotes Fired (`FireServer`)
+
+- *None*
+
+## Remotes Listened (`OnClientEvent`)
+
+- [[CoreAlarmState]] (`OnClientEvent`)
+- [[CutFeedback]] (`OnClientEvent`)
+- [[ServerEventBanner]] (`OnClientEvent`)
+- [[SpinResult]] (`OnClientEvent`)
+- [[StateSync]] (`OnClientEvent`)
+- [[TitanImpact]] (`OnClientEvent`)
+- [[WorldEventPulse]] (`OnClientEvent`)
+
+## Public API
+
+- `FeedbackController.setVolumeMultiplier()`
+- `FeedbackController.getVolumeMultiplier()`
+- `FeedbackController.playSfx()`
+- `FeedbackController.shake()`
+- `FeedbackController.flashPart()`
+- `FeedbackController.spawnCashPopup()`
+- `FeedbackController.showGlobalBanner()`
+- `FeedbackController.init()`
+
