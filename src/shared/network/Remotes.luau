@@ -95,6 +95,7 @@ export type DamageNumberPayload = {
 	amount: number,
 	isCrit: boolean,
 	isOverdrive: boolean,
+	isAerial: boolean?,
 }
 
 export type ActionFeedPayload = {
@@ -189,6 +190,7 @@ export type CutVfxPayload = {
 	detached: boolean,
 	beamColor: Color3,
 	isCrit: boolean?,
+	isAerial: boolean?,
 }
 
 export type WorldEventStatePayload = {
@@ -328,6 +330,21 @@ export type TrophyShowcasePayload = {
 	dockIndex: number,
 }
 
+export type AerialBoostPayload = {
+	active: boolean,
+	expiresAt: number,
+	source: string,
+}
+
+export type InspectDockShowcasePayload = {
+	ownerName: string,
+	dockIndex: number,
+	rebirths: number,
+	rankLabel: string,
+	unlockedTrophies: { string },
+	totalSlots: number,
+}
+
 local REMOTE_NAMES: { string } = {
 	"CutBreakGroup",
 	"PickupScrap",
@@ -397,6 +414,8 @@ local REMOTE_NAMES: { string } = {
 	"TitanMutatorSync",
 	"TitanCollapseFinisher",
 	"TrophyShowcaseSync",
+	"AerialBoostState",
+	"InspectDockShowcase",
 }
 
 local Remotes = {}

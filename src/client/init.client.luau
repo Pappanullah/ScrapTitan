@@ -60,4 +60,4 @@ MainHud.init(
 	end
 )
 
-print(string.format("[ScrapTitan/Client] %s v%s — Overhaul 25 Collapse Finisher VFX/Audio, Trophy UI & Obsidian Graph bereit.", GameInfo.NAME, GameInfo.VERSION))
+print(string.format("[ScrapTitan/Client] %s v%s — Overhaul 26 Aerial Cut VFX/Audio, Animated Dock Trophies & Inspect Modal bereit.", GameInfo.NAME, GameInfo.VERSION))

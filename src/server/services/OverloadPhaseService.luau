@@ -417,6 +417,14 @@ local function _processGeyserLaunches(now: number): ()
 				local inwardDir = if inward.Magnitude > 0.01 then inward.Unit else Vector3.new(0, 0, -1)
 				hum.Jump = true
 				hrp.AssemblyLinearVelocity = Vector3.new(inwardDir.X * 16, 68, inwardDir.Z * 16)
+				local expiresAt = os.clock() + 4.5
+				player:SetAttribute("AirborneBoostUntil", expiresAt)
+				local boostPayload: Remotes.AerialBoostPayload = {
+					active = true,
+					expiresAt = expiresAt,
+					source = "SteamGeyser",
+				}
+				Remotes.get("AerialBoostState"):FireClient(player, boostPayload)
 				PlayerDataService.sendToast(
 					player,
 					"💨 DAMPFGEYSIR-BOOST! High-Ground-Cut aktiv!",

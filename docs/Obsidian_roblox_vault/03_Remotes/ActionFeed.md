@@ -18,6 +18,7 @@ source: src/shared/network/Remotes.luau
 - [[CoopExtractionService]] (`FireAllClients`)
 - [[OverloadPhaseService]] (`FireAllClients`)
 - [[PitRailgunService]] (`FireAllClients`)
+- [[SalvageService]] (`FireAllClients`)
 - [[SupplyDropService]] (`FireAllClients`)
 - [[TitanBossAttackService]] (`FireAllClients`)
 - [[TitanShieldService]] (`FireAllClients`)

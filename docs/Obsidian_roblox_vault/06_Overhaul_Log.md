@@ -6,7 +6,12 @@ status: active
 
 # ScrapTitan Overhaul Log (18–25)
 
-> Chronological architecture log of AAA Overhauls 18 through 25. Return to [[00_Dashboard]].
+> Chronological architecture log of AAA Overhauls 18 through 26. Return to [[00_Dashboard]].
+
+## Overhaul 26 — Airborne High-Ground Cut 1.6x, Animated 4-Slot Dock Trophies & Visitor Inspect
+- **Aerial Cut 1.6x Skill Loop:** Server-authoritative airborne detection in [[SalvageService]], [[OverloadPhaseService]], and [[WorldBuilderService]] (`JumpPad` / `SteamGeyser`) synced via [[AerialBoostState]], with `1.6x` damage, `+15%` detach bonus, `AERIAL 1.6x` VFX/Audio in [[CombatVfxController]] & [[AudioEngineController]], HUD countdown pill in [[MainHud]], and 4th weekly contract `aerial_ace` in [[ContractService]].
+- **Animated 4-Slot Dock Trophies & Visitor Inspect:** 60-FPS trophy float/rotation in [[BazaarHubAnimator]] and rate-limited `ProximityPrompt` visitor inspection modal via [[InspectDockShowcase]] between [[DockTrophyService]] and [[MainHud]].
+- **Arena Polish & 43 Blender Assets:** `IndustrialJumpPad`, `AerialBoosterRing`, and `TrophyAerialAce` registered in [[AssetRegistry]] and documented in [[Blender_Assets_Overview]].
 
 ## Overhaul 25 — Titan Collapse Finisher, Dock Trophy Showcase & Automated Obsidian Vault
 - **Collapse Finisher Sequence:** Dramatic Titan collapse finale synced via [[TitanCollapseFinisher]] between [[TitanSpawnerService]], [[BossCinematicController]], and [[AudioEngineController]].

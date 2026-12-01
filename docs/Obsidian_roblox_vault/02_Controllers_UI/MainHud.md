@@ -3,12 +3,12 @@ tags: [client, ui]
 layer: client
 status: active
 source: src/client/ui/MainHud.luau
-loc: 2410
+loc: 2677
 ---
 
 # MainHud
 
-> **Layer:** Client UI Module | **Source:** `src/client/ui/MainHud.luau` | **LOC:** 2410 | **Dashboard:** [[00_Dashboard]]
+> **Layer:** Client UI Module | **Source:** `src/client/ui/MainHud.luau` | **LOC:** 2677 | **Dashboard:** [[00_Dashboard]]
 
 ## Dependencies (`require`)
 
@@ -44,12 +44,14 @@ loc: 2410
 
 ## Remotes Listened (`OnClientEvent`)
 
+- [[AerialBoostState]] (`OnClientEvent`)
 - [[AuctionUpdate]] (`OnClientEvent`)
 - [[BossAttackTelegraph]] (`OnClientEvent`)
 - [[CannonStateSync]] (`OnClientEvent`)
 - [[ContractSync]] (`OnClientEvent`)
 - [[CoopSynergyState]] (`OnClientEvent`)
 - [[CrewUpdate]] (`OnClientEvent`)
+- [[InspectDockShowcase]] (`OnClientEvent`)
 - [[OpenContractBoard]] (`OnClientEvent`)
 - [[OpenHubStation]] (`OnClientEvent`)
 - [[OverloadPhaseState]] (`OnClientEvent`)

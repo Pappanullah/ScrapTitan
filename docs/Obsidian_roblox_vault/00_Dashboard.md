@@ -14,12 +14,12 @@ status: active
 | Metric | Value | Notes |
 | :--- | ---: | :--- |
 | Total `.luau` Source Files | **100** | Includes server/client bootstraps, services, controllers, UI, shared configs & network |
-| Server Services (`01_Services`) | **48** | 28 with [[SecurityAudit]], 37 with `PlayerRemoving` cleanup |
+| Server Services (`01_Services`) | **48** | 29 with [[SecurityAudit]], 38 with `PlayerRemoving` cleanup |
 | Client Controllers & UI (`02_Controllers_UI`) | **32** | 17 Controllers + 15 UI Modules |
-| Network Remotes (`03_Remotes`) | **68** | Declared in `src/shared/network/Remotes.luau` |
+| Network Remotes (`03_Remotes`) | **70** | Declared in `src/shared/network/Remotes.luau` |
 | Shared Configs (`04_Config_Balancing`) | **16** | Balancing, cosmetics, audio & asset registry |
-| Blender `.fbx` Assets (`05_Assets_Design`) | **40** | 25 imported in Studio, 15 pending batch import |
-| Total Vault Notes | **168** | 100% automated cross-linked knowledge graph |
+| Blender `.fbx` Assets (`05_Assets_Design`) | **43** | 25 imported in Studio, 18 pending batch import |
+| Total Vault Notes | **170** | 100% automated cross-linked knowledge graph |
 
 ## Core Gameplay Loop
 
@@ -54,7 +54,7 @@ Client runtime (17 controllers + 15 UI modules, bootstrapped by `src/client/init
 - **HUD & Modals:** [[MainHud]], [[UiTheme]], [[ShopModal]], [[SkillTreeModal]], [[QuestAndCodesModal]], [[CustomizationModal]], [[MinimapHud]]
 
 ### 3. Network Remotes (`03_Remotes/`)
-All **68** RemoteEvents declared in `src/shared/network/Remotes.luau`:
+All **70** RemoteEvents declared in `src/shared/network/Remotes.luau`:
 - **High-Frequency Sync:** [[StateSync]], [[TitanStateSync]], [[CutBreakGroup]], [[CutVfx]], [[DamageNumber]], [[ActionFeed]]
 - **Overhaul 23–25 Remotes:** [[OverloadPhaseState]], [[ContractSync]], [[TitanMutatorSync]], [[TitanCollapseFinisher]], [[TrophyShowcaseSync]]
 

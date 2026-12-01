@@ -769,10 +769,23 @@ function AudioEngineController.init(): ()
 	table.insert(
 		_connections,
 		Remotes.get("DamageNumber").OnClientEvent:Connect(function(payload: Remotes.DamageNumberPayload)
+			if payload.isAerial == true and not _isAudioMuted() then
+				_playOneShot2DSound(SOUND_PING, 0.22, 1.75, 0.65)
+				AudioEngineController.pulseHaptic(0.45, 0.09)
+			end
 			if payload.isOverdrive then
 				AudioEngineController.pulseHaptic(0.55, 0.1)
 			elseif payload.isCrit then
 				AudioEngineController.pulseHaptic(0.35, 0.08)
+			end
+		end)
+	)
+
+	table.insert(
+		_connections,
+		Remotes.get("AerialBoostState").OnClientEvent:Connect(function(payload: Remotes.AerialBoostPayload)
+			if payload.active == true and not _isAudioMuted() then
+				_playOneShot2DSound(SOUND_ROCKET, 0.24, 1.45, 1.1)
 			end
 		end)
 	)

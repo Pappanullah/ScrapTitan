@@ -53,6 +53,14 @@ local CONTRACT_DEFS: { ContractDef } = {
 		rewardCash = 900,
 		rewardTitle = "Bazaar-Kontraktor",
 	},
+	{
+		id = "aerial_ace",
+		title = "Luft-Chirurg",
+		desc = "Trenne 3 Titan-Teile im Flug (Aerial Cut) ab",
+		target = 3,
+		rewardCash = 1400,
+		rewardTitle = "Luft-Chirurg",
+	},
 }
 
 local CONTRACTS_BY_ID: { [string]: ContractDef } = {}
@@ -150,6 +158,10 @@ end
 
 function ContractService.recordPartDetached(player: Player): ()
 	_recordProgress(player, "crit_specialist", 1)
+end
+
+function ContractService.recordAerialDetach(player: Player): ()
+	_recordProgress(player, "aerial_ace", 1)
 end
 
 function ContractService.init(): ()

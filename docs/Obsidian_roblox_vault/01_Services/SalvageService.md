@@ -3,14 +3,14 @@ tags: [service, server]
 layer: server
 status: active
 source: src/server/services/SalvageService.luau
-loc: 135
+loc: 170
 security_audit: true
 player_removing_cleanup: true
 ---
 
 # SalvageService
 
-> **Layer:** Server Service | **Source:** `src/server/services/SalvageService.luau` | **LOC:** 135 | **Dashboard:** [[00_Dashboard]]
+> **Layer:** Server Service | **Source:** `src/server/services/SalvageService.luau` | **LOC:** 170 | **Dashboard:** [[00_Dashboard]]
 
 ## Security & Lifecycle
 
@@ -20,6 +20,7 @@ player_removing_cleanup: true
 ## Dependencies (`require`)
 
 - [[AnalyticsService]]
+- [[ContractService]]
 - [[CoopExtractionService]]
 - [[CrawlerAiService]]
 - [[CrewService]]
@@ -40,6 +41,8 @@ player_removing_cleanup: true
 
 ## Remotes Fired
 
+- [[ActionFeed]] (`FireAllClients`)
+- [[AerialBoostState]] (`FireClient`)
 - [[CutFeedback]] (`FireClient`)
 - [[CutVfx]] (`FireAllClients`)
 - [[DamageNumber]] (`FireClient`)
@@ -51,5 +54,6 @@ player_removing_cleanup: true
 
 ## Public API
 
+- `SalvageService.grantAerialBoost()`
 - `SalvageService.init()`
 

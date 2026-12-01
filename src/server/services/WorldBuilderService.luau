@@ -97,16 +97,111 @@ local function _addSign(parent: Instance, text: string, size: UDim2, offset: Vec
 	corner.Parent = lbl
 end
 
+local function _hideModelParts(model: Model): ()
+	for _, desc in ipairs(model:GetDescendants()) do
+		if desc:IsA("BasePart") then
+			desc.Transparency = 1
+			desc.CanCollide = false
+		elseif desc:IsA("Light") then
+			desc.Enabled = false
+		end
+	end
+end
+
 local function _buildJumpPad(arena: Folder, pos: Vector3, idx: number): ()
+	local padModel = Instance.new("Model")
+	padModel.Name = "IndustrialJumpPad_" .. tostring(idx)
+	padModel.Parent = arena
+
+	local baseCF = CFrame.lookAt(pos, Vector3.new(0, pos.Y, 0))
+
+	local visualModel = Instance.new("Model")
+	visualModel.Name = "ProceduralVisual"
+	visualModel.Parent = padModel
+
+	-- Abgeschrägter Dunkelstahl-Sockel
+	_makePart({
+		name = "BasePlinth",
+		size = Vector3.new(8.2, 0.55, 8.2),
+		cf = baseCF * CFrame.new(0, -0.35, 0),
+		color = Color3.fromRGB(30, 35, 44),
+		material = Enum.Material.DiamondPlate,
+		parent = visualModel,
+	})
+	_makePart({
+		name = "PlinthBevelTrim",
+		size = Vector3.new(7.4, 0.28, 7.4),
+		cf = baseCF * CFrame.new(0, 0.02, 0),
+		color = Color3.fromRGB(52, 60, 72),
+		material = Enum.Material.Metal,
+		parent = visualModel,
+	})
+
+	-- 2 angewinkelte Hydraulik-Stoßdämpferzylinder (links & rechts)
+	for _, side in ipairs({ -1, 1 }) do
+		local shockCF = baseCF * CFrame.new(side * 3.55, 0.65, 0.35) * CFrame.Angles(math.rad(-18), 0, math.rad(side * 16))
+		local cylinder = _makePart({
+			name = if side < 0 then "HydraulicShockL" else "HydraulicShockR",
+			size = Vector3.new(1.85, 0.65, 0.65),
+			cf = shockCF * CFrame.Angles(0, 0, math.rad(90)),
+			color = Color3.fromRGB(92, 102, 116),
+			material = Enum.Material.Metal,
+			parent = visualModel,
+			shape = Enum.PartType.Cylinder,
+		})
+		cylinder.CanQuery = false
+		local piston = _makePart({
+			name = if side < 0 then "HydraulicCollarL" else "HydraulicCollarR",
+			size = Vector3.new(0.28, 0.78, 0.78),
+			cf = shockCF * CFrame.new(0, 0.48, 0) * CFrame.Angles(0, 0, math.rad(90)),
+			color = Color3.fromRGB(65, 225, 255),
+			material = Enum.Material.Neon,
+			parent = visualModel,
+			canCollide = false,
+			shape = Enum.PartType.Cylinder,
+		})
+		piston.CanQuery = false
+	end
+
+	-- Zentrales leuchtendes Cyan-Launchpad (Touched-Trigger)
 	local pad = _makePart({
 		name = "JumpPad_" .. tostring(idx),
-		size = Vector3.new(7, 0.8, 7),
-		cf = CFrame.new(pos),
+		size = Vector3.new(6.2, 0.36, 6.2),
+		cf = baseCF * CFrame.new(0, 0.22, 0),
 		color = Color3.fromRGB(65, 225, 255),
 		material = Enum.Material.Neon,
-		parent = arena,
+		parent = padModel,
 	})
+
+	-- Richtungs-Chevrons (zeigen nach vorne in Richtung Arena-Zentrum)
+	for _, cz in ipairs({ 0.9, -0.7 }) do
+		for _, side in ipairs({ -1, 1 }) do
+			local chevron = _makePart({
+				name = "DirectionChevron",
+				size = Vector3.new(1.7, 0.08, 0.34),
+				cf = baseCF * CFrame.new(side * 0.68, 0.43, cz) * CFrame.Angles(0, math.rad(side * -34), 0),
+				color = Color3.fromRGB(215, 252, 255),
+				material = Enum.Material.Neon,
+				parent = visualModel,
+				canCollide = false,
+			})
+			chevron.CanQuery = false
+		end
+	end
+
+	local padLight = Instance.new("PointLight")
+	padLight.Name = "LaunchPadLight"
+	padLight.Color = Color3.fromRGB(65, 225, 255)
+	padLight.Range = 16
+	padLight.Brightness = 2
+	padLight.Parent = pad
+
 	_addSign(pad, "JUMP PAD", UDim2.fromOffset(110, 30), Vector3.new(0, 3.2, 0), Color3.fromRGB(115, 240, 255))
+
+	if AssetRegistry.cloneVisual(AssetRegistry.NAMES.IndustrialJumpPad, baseCF, padModel) then
+		pad.Transparency = 1
+		_hideModelParts(visualModel)
+	end
 
 	pad.Touched:Connect(function(hit: BasePart)
 		local char = hit.Parent
@@ -130,6 +225,15 @@ local function _buildJumpPad(arena: Folder, pos: Vector3, idx: number): ()
 			local dir = if inward.Magnitude > 0.1 then inward.Unit else Vector3.new(0, 0, -1)
 			hum.Jump = true
 			hrp.AssemblyLinearVelocity = dir * 32 + Vector3.new(0, TitanConfig.JUMP_PAD_POWER, 0)
+
+			local expiresAt = os.clock() + 4.0
+			player:SetAttribute("AirborneBoostUntil", expiresAt)
+			local boostPayload: Remotes.AerialBoostPayload = {
+				active = true,
+				expiresAt = expiresAt,
+				source = "JumpPad",
+			}
+			Remotes.get("AerialBoostState"):FireClient(player, boostPayload)
 		end
 	end)
 end
@@ -501,17 +605,6 @@ local function _buildCanopyBay(
 		ptLight.Brightness = 1.4
 		ptLight.Range = 18
 		ptLight.Parent = lightBar
-	end
-end
-
-local function _hideModelParts(model: Model): ()
-	for _, desc in ipairs(model:GetDescendants()) do
-		if desc:IsA("BasePart") then
-			desc.Transparency = 1
-			desc.CanCollide = false
-		elseif desc:IsA("Light") then
-			desc.Enabled = false
-		end
 	end
 end
 
@@ -2300,6 +2393,64 @@ local function _buildWorld(): ()
 		steam.EmissionDirection = Enum.NormalId.Top
 		steam.LightEmission = 0.08
 		steam.Parent = ventWell
+
+		-- Schwebender Aerial Booster Guide Ring über jedem Dampf-Geysir (R = 46, Y = 18)
+		local ringPos = Vector3.new(math.cos(gAng) * STEAM_GEYSER_RADIUS, 18, math.sin(gAng) * STEAM_GEYSER_RADIUS)
+		local ringCF = CFrame.lookAt(ringPos, Vector3.new(0, 18, 0))
+		local boosterModel = Instance.new("Model")
+		boosterModel.Name = "AerialBoosterRing_" .. tostring(i)
+		boosterModel.Parent = arena
+
+		local boosterProcedural = Instance.new("Model")
+		boosterProcedural.Name = "ProceduralRing"
+		boosterProcedural.Parent = boosterModel
+
+		local ringRadius = 4.6
+		for seg = 1, 8 do
+			local segAng = ((seg - 1) / 8) * math.pi * 2
+			local segCF = ringCF
+				* CFrame.new(math.cos(segAng) * ringRadius, 0, math.sin(segAng) * ringRadius)
+				* CFrame.Angles(0, -segAng, 0)
+			local segPart = _makePart({
+				name = "BoosterFrameSeg_" .. tostring(seg),
+				size = Vector3.new(0.65, 0.55, 3.8),
+				cf = segCF,
+				color = Color3.fromRGB(40, 46, 56),
+				material = Enum.Material.Metal,
+				parent = boosterProcedural,
+				canCollide = false,
+			})
+			segPart.CanQuery = false
+		end
+
+		for fin = 1, 4 do
+			local finAng = ((fin - 1) / 4) * math.pi * 2 + (math.pi * 0.25)
+			local isCyan = (fin % 2 == 1)
+			local finCF = ringCF
+				* CFrame.new(math.cos(finAng) * (ringRadius + 0.55), 0.35, math.sin(finAng) * (ringRadius + 0.55))
+				* CFrame.Angles(0, -finAng, math.rad(20))
+			local finPart = _makePart({
+				name = "BoosterGuideFin_" .. tostring(fin),
+				size = Vector3.new(1.4, 0.24, 0.9),
+				cf = finCF,
+				color = if isCyan then Color3.fromRGB(65, 225, 255) else Color3.fromRGB(255, 175, 55),
+				material = Enum.Material.Neon,
+				parent = boosterProcedural,
+				canCollide = false,
+			})
+			finPart.CanQuery = false
+		end
+
+		if
+			AssetRegistry.cloneVisual(
+				AssetRegistry.NAMES.AerialBoosterRing,
+				ringCF,
+				boosterModel,
+				{ anchored = true, canCollide = false }
+			)
+		then
+			_hideModelParts(boosterProcedural)
+		end
 	end
 
 	-- 4 leuchtende Schlacke-/Säure-Kanäle + Stahl-Brücken

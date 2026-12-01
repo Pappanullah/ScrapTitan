@@ -3,12 +3,12 @@ tags: [client, controller]
 layer: client
 status: active
 source: src/client/controllers/CombatVfxController.luau
-loc: 1435
+loc: 2120
 ---
 
 # CombatVfxController
 
-> **Layer:** Client Controller | **Source:** `src/client/controllers/CombatVfxController.luau` | **LOC:** 1435 | **Dashboard:** [[00_Dashboard]]
+> **Layer:** Client Controller | **Source:** `src/client/controllers/CombatVfxController.luau` | **LOC:** 2120 | **Dashboard:** [[00_Dashboard]]
 
 ## Dependencies (`require`)
 
@@ -25,11 +25,13 @@ loc: 1435
 
 ## Remotes Listened (`OnClientEvent`)
 
+- [[AerialBoostState]] (`OnClientEvent`)
 - [[BossAttackTelegraph]] (`OnClientEvent`)
 - [[CutVfx]] (`OnClientEvent`)
 - [[DamageNumber]] (`OnClientEvent`)
 - [[OverloadPhaseState]] (`OnClientEvent`)
 - [[RailgunFireVfx]] (`OnClientEvent`)
+- [[TitanCollapseFinisher]] (`OnClientEvent`)
 - [[WorldEventPulse]] (`OnClientEvent`)
 
 ## Public API

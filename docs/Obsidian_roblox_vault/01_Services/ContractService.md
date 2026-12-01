@@ -3,14 +3,14 @@ tags: [service, server]
 layer: server
 status: active
 source: src/server/services/ContractService.luau
-loc: 260
+loc: 272
 security_audit: true
 player_removing_cleanup: true
 ---
 
 # ContractService
 
-> **Layer:** Server Service | **Source:** `src/server/services/ContractService.luau` | **LOC:** 260 | **Dashboard:** [[00_Dashboard]]
+> **Layer:** Server Service | **Source:** `src/server/services/ContractService.luau` | **LOC:** 272 | **Dashboard:** [[00_Dashboard]]
 
 ## Security & Lifecycle
 
@@ -28,6 +28,7 @@ player_removing_cleanup: true
 ## Referenced By
 
 - [[OverloadPhaseService]]
+- [[SalvageService]]
 - [[TitanSpawnerService]]
 
 ## Remotes Fired
@@ -45,5 +46,6 @@ player_removing_cleanup: true
 - `ContractService.recordCannonDestroyed()`
 - `ContractService.recordOverloadVentDestroyed()`
 - `ContractService.recordPartDetached()`
+- `ContractService.recordAerialDetach()`
 - `ContractService.init()`
 

@@ -108,7 +108,7 @@ function MainHud.init(
 	trophySummaryPill.Font = Enum.Font.GothamBold
 	trophySummaryPill.TextSize = 11
 	trophySummaryPill.TextColor3 = Color3.fromRGB(255, 226, 126)
-	trophySummaryPill.Text = "Trophäen-Showcase: 0 / 3 auf deinem Dock"
+	trophySummaryPill.Text = "Trophäen-Showcase: 0 / 4 auf deinem Dock"
 	trophySummaryPill.TextTruncate = Enum.TextTruncate.AtEnd
 	trophySummaryPill.ZIndex = 33
 	trophySummaryPill.Parent = contractsBody
@@ -157,8 +157,8 @@ function MainHud.init(
 
 		local payload = _latestContracts
 		if not payload or type(payload.contracts) ~= "table" or #payload.contracts == 0 then
-			local mapCount = math.min(3, _countUnlockedTrophiesFromMap())
-			trophySummaryPill.Text = string.format("Trophäen-Showcase: %d / 3 auf deinem Dock", mapCount)
+			local mapCount = math.min(4, _countUnlockedTrophiesFromMap())
+			trophySummaryPill.Text = string.format("Trophäen-Showcase: %d / 4 auf deinem Dock", mapCount)
 			contractsHeaderInfo.Text = "Wöchentliche Bazaar-Aufträge — Warte auf Server-Sync..."
 			local emptyLbl = Instance.new("TextLabel")
 			emptyLbl.LayoutOrder = 1
@@ -360,12 +360,167 @@ function MainHud.init(
 			end
 		end
 
-		local totalSlots = math.max(3, #payload.contracts)
+		local totalSlots = math.max(4, #payload.contracts)
 		local displayUnlocked = math.min(totalSlots, math.max(unlockedTrophyCount, _countUnlockedTrophiesFromMap()))
 		trophySummaryPill.Text = string.format("Trophäen-Showcase: %d / %d auf deinem Dock", displayUnlocked, totalSlots)
 
 		if contractsBtnDot then
 			contractsBtnDot.Visible = anyClaimable
+		end
+	end
+
+	-- Dock Prestige Showcase Visitor Inspection Modal
+	local INSPECT_TROPHY_TITLES: { string } = {
+		"Kanonen-Schlächter",
+		"Overload-Bändiger",
+		"Bazaar-Kontraktor",
+		"Luft-Chirurg",
+	}
+
+	local inspectShowcaseShell = UiTheme.createModalShell(
+		screenGui,
+		"DOCK-PRESTIGE-SHOWCASE",
+		UiTheme.COLORS.OCHRE,
+		UDim2.fromOffset(580, 408)
+	)
+	local inspectShowcaseBody = inspectShowcaseShell.body
+
+	local inspectSummaryBanner = Instance.new("TextLabel")
+	inspectSummaryBanner.Name = "InspectSummaryBanner"
+	inspectSummaryBanner.Size = UDim2.new(1, 0, 0, 32)
+	inspectSummaryBanner.Position = UDim2.fromOffset(0, 0)
+	inspectSummaryBanner.BackgroundColor3 = Color3.fromRGB(22, 34, 38)
+	inspectSummaryBanner.Font = Enum.Font.GothamBold
+	inspectSummaryBanner.TextSize = 13
+	inspectSummaryBanner.TextColor3 = Color3.fromRGB(255, 226, 126)
+	inspectSummaryBanner.Text = "Dock-Showcase wird geladen..."
+	inspectSummaryBanner.TextTruncate = Enum.TextTruncate.AtEnd
+	inspectSummaryBanner.ZIndex = 33
+	inspectSummaryBanner.Parent = inspectShowcaseBody
+	UiTheme.stylePanel(inspectSummaryBanner, Color3.fromRGB(218, 178, 72), 8)
+
+	local inspectSummaryPad = Instance.new("UIPadding")
+	inspectSummaryPad.PaddingLeft = UDim.new(0, 10)
+	inspectSummaryPad.PaddingRight = UDim.new(0, 10)
+	inspectSummaryPad.Parent = inspectSummaryBanner
+
+	local inspectCardsFrame = Instance.new("Frame")
+	inspectCardsFrame.Name = "InspectTrophyCards"
+	inspectCardsFrame.Size = UDim2.new(1, 0, 1, -42)
+	inspectCardsFrame.Position = UDim2.fromOffset(0, 42)
+	inspectCardsFrame.BackgroundTransparency = 1
+	inspectCardsFrame.ZIndex = 33
+	inspectCardsFrame.Parent = inspectShowcaseBody
+
+	local inspectCardsLayout = Instance.new("UIListLayout")
+	inspectCardsLayout.FillDirection = Enum.FillDirection.Vertical
+	inspectCardsLayout.Padding = UDim.new(0, 8)
+	inspectCardsLayout.SortOrder = Enum.SortOrder.LayoutOrder
+	inspectCardsLayout.Parent = inspectCardsFrame
+
+	local function _renderInspectShowcaseModal(payload: Remotes.InspectDockShowcasePayload): ()
+		for _, child in ipairs(inspectCardsFrame:GetChildren()) do
+			if not child:IsA("UIListLayout") then
+				child:Destroy()
+			end
+		end
+
+		local unlockedList = if type(payload.unlockedTrophies) == "table" then payload.unlockedTrophies else {}
+		local unlockedSet: { [string]: boolean } = {}
+		for _, title in ipairs(unlockedList) do
+			if type(title) == "string" and title ~= "" then
+				unlockedSet[title] = true
+			end
+		end
+
+		inspectSummaryBanner.Text = string.format(
+			"%s · Dock #%d · %s (%d Rebirths) · %d / %d Trophäen",
+			payload.ownerName,
+			payload.dockIndex,
+			payload.rankLabel,
+			payload.rebirths,
+			#unlockedList,
+			payload.totalSlots
+		)
+
+		for idx, trophyTitle in ipairs(INSPECT_TROPHY_TITLES) do
+			local isUnlocked = unlockedSet[trophyTitle] == true
+
+			local card = Instance.new("Frame")
+			card.Name = "InspectTrophyCard_" .. tostring(idx)
+			card.LayoutOrder = idx
+			card.Size = UDim2.new(1, 0, 0, 64)
+			card.BackgroundColor3 = if isUnlocked then Color3.fromRGB(24, 38, 36) else UiTheme.COLORS.BG_CARD
+			card.ZIndex = 34
+			card.Parent = inspectCardsFrame
+			UiTheme.stylePanel(
+				card,
+				if isUnlocked then Color3.fromRGB(120, 245, 168) else Color3.fromRGB(72, 82, 102),
+				10
+			)
+
+			local titleLabel = Instance.new("TextLabel")
+			titleLabel.Name = "TrophyTitle"
+			titleLabel.Size = UDim2.new(1, -210, 0, 26)
+			titleLabel.Position = UDim2.fromOffset(14, 10)
+			titleLabel.BackgroundTransparency = 1
+			titleLabel.Font = Enum.Font.GothamBlack
+			titleLabel.TextSize = 15
+			titleLabel.TextXAlignment = Enum.TextXAlignment.Left
+			titleLabel.TextColor3 = if isUnlocked then Color3.fromRGB(255, 232, 148) else UiTheme.COLORS.TEXT_MAIN
+			titleLabel.Text = trophyTitle
+			titleLabel.TextTruncate = Enum.TextTruncate.AtEnd
+			titleLabel.ZIndex = 35
+			titleLabel.Parent = card
+
+			local subLabel = Instance.new("TextLabel")
+			subLabel.Name = "TrophySlotLabel"
+			subLabel.Size = UDim2.new(1, -210, 0, 18)
+			subLabel.Position = UDim2.fromOffset(14, 36)
+			subLabel.BackgroundTransparency = 1
+			subLabel.Font = Enum.Font.GothamMedium
+			subLabel.TextSize = 11
+			subLabel.TextXAlignment = Enum.TextXAlignment.Left
+			subLabel.TextColor3 = UiTheme.COLORS.TEXT_DIM
+			subLabel.Text = string.format("Dock-Prestige-Trophäe #%d", idx)
+			subLabel.ZIndex = 35
+			subLabel.Parent = card
+
+			local statusBadge = Instance.new("TextLabel")
+			statusBadge.Name = "StatusBadge"
+			statusBadge.Size = UDim2.fromOffset(176, 30)
+			statusBadge.Position = UDim2.new(1, -190, 0.5, -15)
+			statusBadge.Font = Enum.Font.GothamBold
+			statusBadge.TextSize = 12
+			statusBadge.TextTruncate = Enum.TextTruncate.AtEnd
+			statusBadge.ZIndex = 35
+			statusBadge.Parent = card
+			Instance.new("UICorner", statusBadge).CornerRadius = UDim.new(0, 7)
+
+			local badgeStroke = Instance.new("UIStroke")
+			badgeStroke.Parent = statusBadge
+
+			if isUnlocked then
+				statusBadge.BackgroundColor3 = Color3.fromRGB(22, 54, 42)
+				statusBadge.TextColor3 = Color3.fromRGB(255, 224, 118)
+				statusBadge.Text = "🏆 FREIGESCHALTET"
+				badgeStroke.Color = Color3.fromRGB(120, 245, 168)
+				badgeStroke.Thickness = 1.5
+				badgeStroke.Transparency = 0.08
+				local grad = Instance.new("UIGradient")
+				grad.Color = ColorSequence.new({
+					ColorSequenceKeypoint.new(0, Color3.fromRGB(96, 238, 158)),
+					ColorSequenceKeypoint.new(1, Color3.fromRGB(255, 206, 82)),
+				})
+				grad.Parent = badgeStroke
+			else
+				statusBadge.BackgroundColor3 = Color3.fromRGB(36, 42, 56)
+				statusBadge.TextColor3 = Color3.fromRGB(168, 178, 195)
+				statusBadge.Text = "🔒 GESPERRT"
+				badgeStroke.Color = Color3.fromRGB(82, 94, 116)
+				badgeStroke.Thickness = 1.1
+				badgeStroke.Transparency = 0.28
+			end
 		end
 	end
 
@@ -452,6 +607,7 @@ function MainHud.init(
 			or seasonPassModal.shell.isVisible()
 			or customModal.shell.isVisible()
 			or contractsShell.isVisible()
+			or inspectShowcaseShell.isVisible()
 	end
 
 	local function _openExclusive(target: string): ()
@@ -466,6 +622,7 @@ function MainHud.init(
 		seasonPassModal.shell.setVisible(false)
 		customModal.shell.setVisible(false)
 		contractsShell.setVisible(false)
+		inspectShowcaseShell.setVisible(false)
 		if target == "Shop" then
 			shop.open()
 		elseif target == "Crate" then
@@ -489,6 +646,8 @@ function MainHud.init(
 		elseif target == "Contracts" then
 			contractsShell.setVisible(true)
 			_renderContractsModal()
+		elseif target == "InspectShowcase" then
+			inspectShowcaseShell.setVisible(true)
 		end
 	end
 
@@ -1284,6 +1443,72 @@ function MainHud.init(
 		gadgetButtons[gId] = btn
 	end
 
+	-- 5a. Aerial Ready Pill (Zero-Overlap HUD Indicator above Gadget Hotbar)
+	local aerialReadyPill = Instance.new("Frame")
+	aerialReadyPill.Name = "AerialReadyPill"
+	aerialReadyPill.AnchorPoint = Vector2.new(0.5, 1)
+	aerialReadyPill.Position = UDim2.new(0.5, 0, 1, -186)
+	aerialReadyPill.Size = UDim2.fromOffset(316, 28)
+	aerialReadyPill.BackgroundColor3 = UiTheme.COLORS.BG_DARK
+	aerialReadyPill.BackgroundTransparency = 0.14
+	aerialReadyPill.Visible = false
+	aerialReadyPill.ZIndex = 12
+	aerialReadyPill.Parent = screenGui
+	Instance.new("UICorner", aerialReadyPill).CornerRadius = UDim.new(0, 8)
+
+	local aerialStroke = Instance.new("UIStroke")
+	aerialStroke.Color = UiTheme.COLORS.CYAN
+	aerialStroke.Thickness = 1.6
+	aerialStroke.Transparency = 0.08
+	aerialStroke.Parent = aerialReadyPill
+
+	local aerialStrokeGrad = Instance.new("UIGradient")
+	aerialStrokeGrad.Color = ColorSequence.new({
+		ColorSequenceKeypoint.new(0, UiTheme.COLORS.CYAN),
+		ColorSequenceKeypoint.new(1, Color3.fromRGB(255, 206, 82)),
+	})
+	aerialStrokeGrad.Parent = aerialStroke
+
+	local aerialLabel = Instance.new("TextLabel")
+	aerialLabel.Name = "AerialReadyLabel"
+	aerialLabel.Size = UDim2.new(1, -12, 1, -5)
+	aerialLabel.Position = UDim2.fromOffset(6, 0)
+	aerialLabel.BackgroundTransparency = 1
+	aerialLabel.Font = Enum.Font.GothamBold
+	aerialLabel.TextSize = 12
+	aerialLabel.TextScaled = false
+	aerialLabel.TextColor3 = Color3.fromRGB(242, 250, 255)
+	aerialLabel.Text = "✈️ AERIAL READY — 1.6× CUT-BONUS!"
+	aerialLabel.ZIndex = 13
+	aerialLabel.Parent = aerialReadyPill
+
+	local aerialBarTrack = Instance.new("Frame")
+	aerialBarTrack.Name = "CountdownTrack"
+	aerialBarTrack.Size = UDim2.new(1, -12, 0, 3)
+	aerialBarTrack.Position = UDim2.new(0, 6, 1, -4)
+	aerialBarTrack.BackgroundColor3 = Color3.fromRGB(24, 34, 48)
+	aerialBarTrack.BackgroundTransparency = 0.25
+	aerialBarTrack.BorderSizePixel = 0
+	aerialBarTrack.ZIndex = 13
+	aerialBarTrack.Parent = aerialReadyPill
+	Instance.new("UICorner", aerialBarTrack).CornerRadius = UDim.new(0, 2)
+
+	local aerialBarFill = Instance.new("Frame")
+	aerialBarFill.Name = "CountdownFill"
+	aerialBarFill.Size = UDim2.fromScale(1, 1)
+	aerialBarFill.BackgroundColor3 = Color3.fromRGB(255, 210, 86)
+	aerialBarFill.BorderSizePixel = 0
+	aerialBarFill.ZIndex = 14
+	aerialBarFill.Parent = aerialBarTrack
+	Instance.new("UICorner", aerialBarFill).CornerRadius = UDim.new(0, 2)
+
+	local aerialFillGrad = Instance.new("UIGradient")
+	aerialFillGrad.Color = ColorSequence.new({
+		ColorSequenceKeypoint.new(0, UiTheme.COLORS.CYAN),
+		ColorSequenceKeypoint.new(1, Color3.fromRGB(255, 206, 82)),
+	})
+	aerialFillGrad.Parent = aerialBarFill
+
 	-- 5b. Bottom Keybind & Season-XP Strip
 	local keybindStrip = Instance.new("Frame")
 	keybindStrip.Name = "KeybindSeasonXpStrip"
@@ -1911,6 +2136,48 @@ function MainHud.init(
 			end
 		end
 		_renderContractsModal()
+	end)
+
+	Remotes.get("InspectDockShowcase").OnClientEvent:Connect(function(payload: Remotes.InspectDockShowcasePayload)
+		if type(payload) ~= "table" then
+			return
+		end
+		_renderInspectShowcaseModal(payload)
+		_openExclusive("InspectShowcase")
+	end)
+
+	local _aerialToken = 0
+	local _aerialTween: Tween? = nil
+	Remotes.get("AerialBoostState").OnClientEvent:Connect(function(payload: Remotes.AerialBoostPayload)
+		if type(payload) ~= "table" then
+			return
+		end
+		_aerialToken += 1
+		local myToken = _aerialToken
+		if _aerialTween then
+			_aerialTween:Cancel()
+			_aerialTween = nil
+		end
+		if not payload.active then
+			aerialReadyPill.Visible = false
+			return
+		end
+		local duration = math.max(0.2, (payload.expiresAt or os.clock()) - os.clock())
+		aerialBarFill.Size = UDim2.fromScale(1, 1)
+		aerialReadyPill.Visible = true
+		local tween = TweenService:Create(
+			aerialBarFill,
+			TweenInfo.new(duration, Enum.EasingStyle.Linear, Enum.EasingDirection.Out),
+			{ Size = UDim2.fromScale(0, 1) }
+		)
+		_aerialTween = tween
+		tween:Play()
+		task.delay(duration, function()
+			if _aerialToken ~= myToken then
+				return
+			end
+			aerialReadyPill.Visible = false
+		end)
 	end)
 
 	-- Dramatic Zero-Overlap Titan Collapse Finisher Banner

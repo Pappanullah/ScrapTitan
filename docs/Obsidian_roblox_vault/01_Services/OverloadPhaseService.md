@@ -3,14 +3,14 @@ tags: [service, server]
 layer: server
 status: active
 source: src/server/services/OverloadPhaseService.luau
-loc: 548
+loc: 556
 security_audit: false
 player_removing_cleanup: true
 ---
 
 # OverloadPhaseService
 
-> **Layer:** Server Service | **Source:** `src/server/services/OverloadPhaseService.luau` | **LOC:** 548 | **Dashboard:** [[00_Dashboard]]
+> **Layer:** Server Service | **Source:** `src/server/services/OverloadPhaseService.luau` | **LOC:** 556 | **Dashboard:** [[00_Dashboard]]
 
 ## Security & Lifecycle
 
@@ -34,6 +34,7 @@ player_removing_cleanup: true
 ## Remotes Fired
 
 - [[ActionFeed]] (`FireAllClients`)
+- [[AerialBoostState]] (`FireClient`)
 - [[OverloadPhaseState]] (`FireAllClients, FireClient`)
 - [[TitanAnimEvent]] (`FireAllClients`)
 - [[WorldEventPulse]] (`FireAllClients`)

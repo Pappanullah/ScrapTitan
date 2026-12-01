@@ -72,6 +72,16 @@ type HoloAssembly = {
 	ringBParts: { HoloPartEntry },
 }
 
+type DockTrophyEntry = {
+	instance: Instance,
+	model: Model?,
+	part: BasePart?,
+	restCF: CFrame,
+	phase: number,
+	emitters: { ParticleEmitter },
+	conns: { RBXScriptConnection },
+}
+
 local BazaarHubAnimator = {}
 
 local PLAYER_ACTIVE_RANGE = 140
@@ -118,6 +128,11 @@ local _arenaConns: { RBXScriptConnection } = {}
 local _npcFolderConn: RBXScriptConnection? = nil
 local _trackedArena: Instance? = nil
 local _trackedNpcFolder: Instance? = nil
+local _dockTrophyConns: { RBXScriptConnection } = {}
+local _trackedDockTrophies: Instance? = nil
+local _cachedDockTrophies: { [Instance]: DockTrophyEntry } = {}
+local _dockTrophyList: { DockTrophyEntry } = {}
+local _dockTrophyCounter = 0
 
 local function _isLowVfx(): boolean
 	return _localPlayer:GetAttribute("LowVfxMode") == true or Workspace:GetAttribute("LowVfxMode") == true
@@ -1264,15 +1279,177 @@ local function _updateHolograms(t: number): ()
 	end
 end
 
+local function _uncacheDockTrophy(inst: Instance): ()
+	local entry = _cachedDockTrophies[inst]
+	if not entry then
+		return
+	end
+	_cachedDockTrophies[inst] = nil
+	for _, conn in ipairs(entry.conns) do
+		if conn.Connected then
+			conn:Disconnect()
+		end
+	end
+	for i = #_dockTrophyList, 1, -1 do
+		if _dockTrophyList[i] == entry then
+			table.remove(_dockTrophyList, i)
+			break
+		end
+	end
+end
+
+local function _clearAllDockTrophies(): ()
+	for _, entry in ipairs(_dockTrophyList) do
+		for _, conn in ipairs(entry.conns) do
+			if conn.Connected then
+				conn:Disconnect()
+			end
+		end
+	end
+	table.clear(_dockTrophyList)
+	table.clear(_cachedDockTrophies)
+end
+
+local function _cacheDockTrophy(inst: Instance): ()
+	if _cachedDockTrophies[inst] then
+		return
+	end
+	if inst:GetAttribute("IsAnimatedDockTrophy") ~= true then
+		return
+	end
+
+	local model: Model? = nil
+	local part: BasePart? = nil
+	local restCF: CFrame
+	if inst:IsA("Model") then
+		model = inst
+		restCF = inst:GetPivot()
+	elseif inst:IsA("BasePart") then
+		part = inst
+		restCF = inst.CFrame
+	else
+		return
+	end
+
+	local emitters: { ParticleEmitter } = {}
+	for _, desc in ipairs(inst:GetDescendants()) do
+		if desc:IsA("ParticleEmitter") then
+			table.insert(emitters, desc)
+		end
+	end
+
+	_dockTrophyCounter += 1
+	local entry: DockTrophyEntry = {
+		instance = inst,
+		model = model,
+		part = part,
+		restCF = restCF,
+		phase = (_dockTrophyCounter * 0.85) % (math.pi * 2),
+		emitters = emitters,
+		conns = {},
+	}
+
+	local destroyConn = inst.Destroying:Connect(function()
+		_uncacheDockTrophy(inst)
+	end)
+	table.insert(entry.conns, destroyConn)
+
+	_cachedDockTrophies[inst] = entry
+	table.insert(_dockTrophyList, entry)
+end
+
+local function _bindDockTrophiesFolder(folder: Instance): ()
+	if _trackedDockTrophies == folder then
+		return
+	end
+	for _, conn in ipairs(_dockTrophyConns) do
+		if conn.Connected then
+			conn:Disconnect()
+		end
+	end
+	table.clear(_dockTrophyConns)
+	_clearAllDockTrophies()
+	_trackedDockTrophies = folder
+
+	-- ONE-TIME initial scan outside RenderStepped/Heartbeat
+	for _, desc in ipairs(folder:GetDescendants()) do
+		if (desc:IsA("Model") or desc:IsA("BasePart")) and desc:GetAttribute("IsAnimatedDockTrophy") == true then
+			_cacheDockTrophy(desc)
+		end
+	end
+
+	local addedConn = folder.ChildAdded:Connect(function(child: Instance)
+		task.defer(function()
+			if not child.Parent then
+				return
+			end
+			if (child:IsA("Model") or child:IsA("BasePart")) and child:GetAttribute("IsAnimatedDockTrophy") == true then
+				_cacheDockTrophy(child)
+			else
+				for _, desc in ipairs(child:GetDescendants()) do
+					if (desc:IsA("Model") or desc:IsA("BasePart")) and desc:GetAttribute("IsAnimatedDockTrophy") == true then
+						_cacheDockTrophy(desc)
+					end
+				end
+			end
+		end)
+	end)
+	table.insert(_dockTrophyConns, addedConn)
+
+	local removedConn = folder.ChildRemoved:Connect(function(child: Instance)
+		_uncacheDockTrophy(child)
+		for i = #_dockTrophyList, 1, -1 do
+			local entry = _dockTrophyList[i]
+			if not entry.instance.Parent or entry.instance:IsDescendantOf(child) then
+				_uncacheDockTrophy(entry.instance)
+			end
+		end
+	end)
+	table.insert(_dockTrophyConns, removedConn)
+
+	local folderDestroyingConn = folder.Destroying:Connect(function()
+		if _trackedDockTrophies == folder then
+			_trackedDockTrophies = nil
+			_clearAllDockTrophies()
+		end
+	end)
+	table.insert(_dockTrophyConns, folderDestroyingConn)
+end
+
+local function _updateDockTrophies(t: number, lowVfx: boolean): ()
+	for _, entry in ipairs(_dockTrophyList) do
+		if entry.instance.Parent then
+			local bobY = math.sin(t * 2.2 + entry.phase) * 0.18
+			local targetCF = entry.restCF * CFrame.new(0, bobY, 0) * CFrame.Angles(0, t * 0.85, 0)
+			if entry.model then
+				entry.model:PivotTo(targetCF)
+			elseif entry.part then
+				entry.part.CFrame = targetCF
+			end
+
+			for _, emitter in ipairs(entry.emitters) do
+				if emitter.Parent then
+					local wantEnabled = not lowVfx
+					if emitter.Enabled ~= wantEnabled then
+						emitter.Enabled = wantEnabled
+					end
+				end
+			end
+		end
+	end
+end
+
 local function _onRenderStepped(dt: number): ()
+	_elapsed += math.min(dt, 0.05)
+	local t = _elapsed
+	local lowVfx = _isLowVfx()
+
+	_updateDockTrophies(t, lowVfx)
+
 	local active, lookTarget = _isWithinActiveRange()
 	if not active then
 		return
 	end
-
-	_elapsed += math.min(dt, 0.05)
-	local t = _elapsed
-	local lowVfx = _isLowVfx()
 
 	for _, entry in ipairs(_npcList) do
 		if entry.torso.Parent then
@@ -1303,6 +1480,15 @@ local function _cleanupAll(): ()
 		end
 	end
 	table.clear(_arenaConns)
+
+	for _, conn in ipairs(_dockTrophyConns) do
+		if conn.Connected then
+			conn:Disconnect()
+		end
+	end
+	table.clear(_dockTrophyConns)
+	_trackedDockTrophies = nil
+	_clearAllDockTrophies()
 
 	if _npcFolderConn and _npcFolderConn.Connected then
 		_npcFolderConn:Disconnect()
@@ -1340,12 +1526,33 @@ function BazaarHubAnimator.init(): ()
 		_bindArena(arena)
 	end
 
+	local dockTrophies = Workspace:FindFirstChild("DockTrophies")
+	if dockTrophies then
+		_bindDockTrophiesFolder(dockTrophies)
+	end
+
 	local wsChildConn = Workspace.ChildAdded:Connect(function(child: Instance)
 		if child.Name == "ScrapTitanArena" then
 			_bindArena(child)
+		elseif child.Name == "DockTrophies" then
+			_bindDockTrophiesFolder(child)
 		end
 	end)
 	table.insert(_globalConns, wsChildConn)
+
+	local wsRemovedConn = Workspace.ChildRemoved:Connect(function(child: Instance)
+		if child == _trackedDockTrophies then
+			for _, conn in ipairs(_dockTrophyConns) do
+				if conn.Connected then
+					conn:Disconnect()
+				end
+			end
+			table.clear(_dockTrophyConns)
+			_trackedDockTrophies = nil
+			_clearAllDockTrophies()
+		end
+	end)
+	table.insert(_globalConns, wsRemovedConn)
 
 	local renderConn = RunService.RenderStepped:Connect(_onRenderStepped)
 	table.insert(_globalConns, renderConn)

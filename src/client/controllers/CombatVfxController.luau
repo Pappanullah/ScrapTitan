@@ -43,6 +43,7 @@ local RAILGUN_VFX_DURATION = 0.55
 local IMPACT_RING_DURATION = 0.22
 local DEFAULT_FOV = 70
 local IMPACT_PULSE_FOV = 73.5
+local AERIAL_PULSE_FOV = 74.5
 local OVERLOAD_BURST_FOV = 75.5
 local FINISHER_ANTICIPATION_FOV = 61
 local FINISHER_HITSTOP_FOV = 57.5
@@ -94,6 +95,10 @@ local _geyserPulseTime = 0
 local _finisherToken = 0
 local _finisherTweens: { Tween } = {}
 local _finisherParts: { Instance } = {}
+local _aerialTrailToken = 0
+local _aerialTrail: Trail? = nil
+local _aerialAtt0: Attachment? = nil
+local _aerialAtt1: Attachment? = nil
 
 local function _isLowVfx(): boolean
 	return _localPlayer:GetAttribute("LowVfxMode") == true or Workspace:GetAttribute("LowVfxMode") == true
@@ -572,68 +577,75 @@ local function _handleBossAttackTelegraph(payload: Remotes.BossAttackTelegraphPa
 	end
 end
 
-local function _triggerImpactJuiceKick(payload: Remotes.DamageNumberPayload): ()
-	-- Subtle FOV pulse (70 -> 73.5 -> 70), respecting DisableCameraShake
-	if _localPlayer:GetAttribute("DisableCameraShake") ~= true then
-		local camera = Workspace.CurrentCamera
-		if camera then
-			_fovPulseToken += 1
-			local token = _fovPulseToken
-
-			if _activeFovTween then
-				_activeFovTween:Cancel()
-				_activeFovTween = nil
-			end
-
-			local pulseIn = TweenService:Create(
-				camera,
-				TweenInfo.new(0.06, Enum.EasingStyle.Quad, Enum.EasingDirection.Out),
-				{ FieldOfView = IMPACT_PULSE_FOV }
-			)
-			_activeFovTween = pulseIn
-			pulseIn:Play()
-
-			task.delay(0.07, function()
-				if token ~= _fovPulseToken then
-					return
-				end
-				local currentCam = Workspace.CurrentCamera
-				if not currentCam then
-					return
-				end
-				if _activeFovTween then
-					_activeFovTween:Cancel()
-					_activeFovTween = nil
-				end
-				local pulseOut = TweenService:Create(
-					currentCam,
-					TweenInfo.new(0.15, Enum.EasingStyle.Sine, Enum.EasingDirection.Out),
-					{ FieldOfView = DEFAULT_FOV }
-				)
-				_activeFovTween = pulseOut
-				pulseOut:Play()
-			end)
-		end
+local function _pulseFov(targetFov: number): ()
+	if _localPlayer:GetAttribute("DisableCameraShake") == true then
+		return
+	end
+	local camera = Workspace.CurrentCamera
+	if not camera then
+		return
 	end
 
-	-- Tiny expanding glowing neon impact ring at payload.position (0.22s tween)
-	local folder = _ensureVfxFolder()
-	local ringColor = if payload.isCrit
-		then Color3.fromRGB(255, 215, 70)
-		else Color3.fromRGB(80, 245, 255)
+	_fovPulseToken += 1
+	local token = _fovPulseToken
 
+	if _activeFovTween then
+		_activeFovTween:Cancel()
+		_activeFovTween = nil
+	end
+
+	local pulseIn = TweenService:Create(
+		camera,
+		TweenInfo.new(0.06, Enum.EasingStyle.Quad, Enum.EasingDirection.Out),
+		{ FieldOfView = targetFov }
+	)
+	_activeFovTween = pulseIn
+	pulseIn:Play()
+
+	task.delay(0.07, function()
+		if token ~= _fovPulseToken then
+			return
+		end
+		local currentCam = Workspace.CurrentCamera
+		if not currentCam then
+			return
+		end
+		if _activeFovTween then
+			_activeFovTween:Cancel()
+			_activeFovTween = nil
+		end
+		local pulseOut = TweenService:Create(
+			currentCam,
+			TweenInfo.new(0.15, Enum.EasingStyle.Sine, Enum.EasingDirection.Out),
+			{ FieldOfView = DEFAULT_FOV }
+		)
+		_activeFovTween = pulseOut
+		pulseOut:Play()
+	end)
+end
+
+local function _spawnExpandingRing(
+	name: string,
+	position: Vector3,
+	startColor: Color3,
+	endColor: Color3,
+	startDiameter: number,
+	endDiameter: number,
+	duration: number
+): ()
+	local folder = _ensureVfxFolder()
 	local ring = Instance.new("Part")
-	ring.Name = "ImpactJuiceRing"
+	ring.Name = name
 	ring.Shape = Enum.PartType.Cylinder
 	ring.Material = Enum.Material.Neon
-	ring.Color = ringColor
+	ring.Color = startColor
 	ring.Anchored = true
 	ring.CanCollide = false
 	ring.CanQuery = false
 	ring.CastShadow = false
 	ring.Transparency = 0.08
-	ring.Size = Vector3.new(0.16, 1.2, 1.2)
-	ring.CFrame = CFrame.new(payload.position)
+	ring.Size = Vector3.new(0.16, startDiameter, startDiameter)
+	ring.CFrame = CFrame.new(position)
 		* CFrame.Angles(
 			_rng:NextNumber(-0.35, 0.35),
 			_rng:NextNumber(0, math.pi * 2),
@@ -642,20 +654,21 @@ local function _triggerImpactJuiceKick(payload: Remotes.DamageNumberPayload): ()
 	ring.Parent = folder
 
 	local ringLight = Instance.new("PointLight")
-	ringLight.Name = "ImpactJuiceLight"
-	ringLight.Color = ringColor
+	ringLight.Name = name .. "Light"
+	ringLight.Color = startColor
 	ringLight.Brightness = 4
 	ringLight.Range = 10
 	ringLight.Parent = ring
 
-	local ringInfo = TweenInfo.new(IMPACT_RING_DURATION, Enum.EasingStyle.Quad, Enum.EasingDirection.Out)
+	local ringInfo = TweenInfo.new(duration, Enum.EasingStyle.Quad, Enum.EasingDirection.Out)
 	TweenService:Create(ringLight, ringInfo, {
 		Brightness = 0,
 		Range = 2,
 	}):Play()
 
 	local ringTween = TweenService:Create(ring, ringInfo, {
-		Size = Vector3.new(0.08, 6.2, 6.2),
+		Size = Vector3.new(0.08, endDiameter, endDiameter),
+		Color = endColor,
 		Transparency = 1,
 	})
 	ringTween:Play()
@@ -666,8 +679,42 @@ local function _triggerImpactJuiceKick(payload: Remotes.DamageNumberPayload): ()
 	end)
 end
 
+local function _triggerImpactJuiceKick(payload: Remotes.DamageNumberPayload): ()
+	-- Subtle FOV pulse (70 -> 73.5 -> 70), respecting DisableCameraShake
+	_pulseFov(IMPACT_PULSE_FOV)
+
+	-- Tiny expanding glowing neon impact ring at payload.position (0.22s tween)
+	local ringColor = if payload.isCrit
+		then Color3.fromRGB(255, 215, 70)
+		else Color3.fromRGB(80, 245, 255)
+	_spawnExpandingRing("ImpactJuiceRing", payload.position, ringColor, ringColor, 1.2, 6.2, IMPACT_RING_DURATION)
+end
+
+local function _triggerAerialImpactKick(payload: Remotes.DamageNumberPayload): ()
+	-- Aerial FOV kick (70 -> 74.5 -> 70), respecting DisableCameraShake
+	_pulseFov(AERIAL_PULSE_FOV)
+
+	-- Expanding cyan-gold air shockwave ring at payload.position
+	_spawnExpandingRing(
+		"AirShockwaveRing",
+		payload.position,
+		Color3.fromRGB(105, 248, 255),
+		Color3.fromRGB(255, 215, 85),
+		1.5,
+		8.2,
+		0.28
+	)
+
+	local audioEngine = _getAudioEngine()
+	if audioEngine then
+		audioEngine.pulseHaptic(0.55, 0.12)
+	end
+end
+
 local function _handleDamageNumber(payload: Remotes.DamageNumberPayload): ()
-	if payload.isCrit or payload.isOverdrive then
+	if payload.isAerial == true then
+		_triggerAerialImpactKick(payload)
+	elseif payload.isCrit or payload.isOverdrive then
 		_triggerImpactJuiceKick(payload)
 	end
 
@@ -711,6 +758,10 @@ local function _handleDamageNumber(payload: Remotes.DamageNumberPayload): ()
 	elseif payload.isOverdrive then
 		prefix = "OVERDRIVE "
 		textColor = Color3.fromRGB(80, 245, 255)
+	end
+	if payload.isAerial == true then
+		prefix = "AERIAL 1.6× " .. prefix
+		textColor = Color3.fromRGB(105, 248, 255)
 	end
 
 	local label = Instance.new("TextLabel")
@@ -819,6 +870,62 @@ local function _spawnMetalShard(origin: Vector3, beamColor: Color3): ()
 	task.delay(SHARD_LIFETIME, cleanup)
 end
 
+local function _spawnAerialCutBurst(origin: Vector3): ()
+	local folder = _ensureVfxFolder()
+
+	for i = 1, 3 do
+		if _activeDebrisCount >= MAX_DEBRIS_SHARDS then
+			break
+		end
+		local shardColor = if i % 2 == 1
+			then Color3.fromRGB(105, 248, 255)
+			else Color3.fromRGB(255, 215, 85)
+		_spawnMetalShard(origin + Vector3.new(0, 0.4, 0), shardColor)
+	end
+
+	local sparkAnchor = Instance.new("Part")
+	sparkAnchor.Name = "AerialCutSparkBurst"
+	sparkAnchor.Size = Vector3.new(0.3, 0.3, 0.3)
+	sparkAnchor.Position = origin
+	sparkAnchor.Anchored = true
+	sparkAnchor.CanCollide = false
+	sparkAnchor.CanQuery = false
+	sparkAnchor.CastShadow = false
+	sparkAnchor.Transparency = 1
+	sparkAnchor.Parent = folder
+
+	local emitter = Instance.new("ParticleEmitter")
+	emitter.Name = "AerialCutSparks"
+	emitter.Color = ColorSequence.new({
+		ColorSequenceKeypoint.new(0, Color3.fromRGB(105, 248, 255)),
+		ColorSequenceKeypoint.new(0.55, Color3.fromRGB(255, 225, 110)),
+		ColorSequenceKeypoint.new(1, Color3.fromRGB(255, 185, 45)),
+	})
+	emitter.LightEmission = 1
+	emitter.Size = NumberSequence.new({
+		NumberSequenceKeypoint.new(0, 0.32),
+		NumberSequenceKeypoint.new(1, 0.04),
+	})
+	emitter.Transparency = NumberSequence.new({
+		NumberSequenceKeypoint.new(0, 0.05),
+		NumberSequenceKeypoint.new(1, 1),
+	})
+	emitter.Lifetime = NumberRange.new(0.28, 0.55)
+	emitter.Rate = 0
+	emitter.Speed = NumberRange.new(18, 36)
+	emitter.SpreadAngle = Vector2.new(38, 38)
+	emitter.EmissionDirection = Enum.NormalId.Top
+	emitter.Acceleration = Vector3.new(0, -18, 0)
+	emitter.Parent = sparkAnchor
+	emitter:Emit(14)
+
+	task.delay(0.7, function()
+		if sparkAnchor.Parent then
+			sparkAnchor:Destroy()
+		end
+	end)
+end
+
 local function _handleCutVfx(payload: Remotes.CutVfxPayload): ()
 	if payload.detached ~= true then
 		return
@@ -829,6 +936,10 @@ local function _handleCutVfx(payload: Remotes.CutVfxPayload): ()
 			break
 		end
 		_spawnMetalShard(payload.hitPos, payload.beamColor)
+	end
+
+	if payload.isAerial == true and not _isLowVfx() then
+		_spawnAerialCutBurst(payload.hitPos)
 	end
 end
 
@@ -1869,6 +1980,93 @@ local function _handleTitanCollapseFinisher(payload: Remotes.TitanCollapseFinish
 	end)
 end
 
+local function _cleanupAerialTrail(): ()
+	if _aerialTrail and _aerialTrail.Parent then
+		_aerialTrail:Destroy()
+	end
+	_aerialTrail = nil
+	if _aerialAtt0 and _aerialAtt0.Parent then
+		_aerialAtt0:Destroy()
+	end
+	_aerialAtt0 = nil
+	if _aerialAtt1 and _aerialAtt1.Parent then
+		_aerialAtt1:Destroy()
+	end
+	_aerialAtt1 = nil
+end
+
+local function _handleAerialBoostState(payload: Remotes.AerialBoostPayload): ()
+	_aerialTrailToken += 1
+	local token = _aerialTrailToken
+
+	if payload.active ~= true or _isLowVfx() then
+		_cleanupAerialTrail()
+		return
+	end
+
+	local character = _localPlayer.Character
+	local hrp = if character then character:FindFirstChild("HumanoidRootPart") else nil
+	if not hrp or not hrp:IsA("BasePart") then
+		_cleanupAerialTrail()
+		return
+	end
+
+	local hasActiveTrail = _aerialTrail ~= nil
+		and _aerialTrail.Parent == hrp
+		and _aerialAtt0 ~= nil
+		and _aerialAtt0.Parent == hrp
+		and _aerialAtt1 ~= nil
+		and _aerialAtt1.Parent == hrp
+
+	if not hasActiveTrail then
+		_cleanupAerialTrail()
+
+		local att0 = Instance.new("Attachment")
+		att0.Name = "AerialBoostTrailAtt0"
+		att0.Position = Vector3.new(0, 1.1, 0)
+		att0.Parent = hrp
+
+		local att1 = Instance.new("Attachment")
+		att1.Name = "AerialBoostTrailAtt1"
+		att1.Position = Vector3.new(0, -1.1, 0)
+		att1.Parent = hrp
+
+		local trail = Instance.new("Trail")
+		trail.Name = "AerialBoostTrail"
+		trail.Attachment0 = att0
+		trail.Attachment1 = att1
+		trail.Color = ColorSequence.new({
+			ColorSequenceKeypoint.new(0, Color3.fromRGB(105, 248, 255)),
+			ColorSequenceKeypoint.new(0.55, Color3.fromRGB(255, 225, 110)),
+			ColorSequenceKeypoint.new(1, Color3.fromRGB(255, 200, 65)),
+		})
+		trail.LightEmission = 1
+		trail.Lifetime = 0.35
+		trail.MinLength = 0.1
+		trail.WidthScale = NumberSequence.new({
+			NumberSequenceKeypoint.new(0, 1),
+			NumberSequenceKeypoint.new(1, 0),
+		})
+		trail.Transparency = NumberSequence.new({
+			NumberSequenceKeypoint.new(0, 0.15),
+			NumberSequenceKeypoint.new(1, 1),
+		})
+		trail.Parent = hrp
+
+		_aerialAtt0 = att0
+		_aerialAtt1 = att1
+		_aerialTrail = trail
+	end
+
+	local now = if payload.expiresAt > 1e9 then Workspace:GetServerTimeNow() else os.clock()
+	local remaining = math.clamp(payload.expiresAt - now, 0.1, 10)
+	task.delay(remaining, function()
+		if _aerialTrailToken == token then
+			_cleanupAerialTrail()
+		end
+	end)
+end
+
 function CombatVfxController.init(): ()
 	if _initialized then
 		return
@@ -1884,11 +2082,14 @@ function CombatVfxController.init(): ()
 	Remotes.get("OverloadPhaseState").OnClientEvent:Connect(_handleOverloadPhaseState)
 	Remotes.get("WorldEventPulse").OnClientEvent:Connect(_handleWorldEventPulse)
 	Remotes.get("TitanCollapseFinisher").OnClientEvent:Connect(_handleTitanCollapseFinisher)
+	Remotes.get("AerialBoostState").OnClientEvent:Connect(_handleAerialBoostState)
 
 	Players.PlayerRemoving:Connect(function(player: Player)
 		if player ~= _localPlayer then
 			return
 		end
+		_aerialTrailToken += 1
+		_cleanupAerialTrail()
 		_cleanupFinisherVfx(true)
 		if _geyserPulseConn then
 			_geyserPulseConn:Disconnect()

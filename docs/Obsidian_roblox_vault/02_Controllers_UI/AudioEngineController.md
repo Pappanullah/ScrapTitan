@@ -3,12 +3,12 @@ tags: [client, controller]
 layer: client
 status: active
 source: src/client/controllers/AudioEngineController.luau
-loc: 827
+loc: 840
 ---
 
 # AudioEngineController
 
-> **Layer:** Client Controller | **Source:** `src/client/controllers/AudioEngineController.luau` | **LOC:** 827 | **Dashboard:** [[00_Dashboard]]
+> **Layer:** Client Controller | **Source:** `src/client/controllers/AudioEngineController.luau` | **LOC:** 840 | **Dashboard:** [[00_Dashboard]]
 
 ## Dependencies (`require`)
 
@@ -24,6 +24,7 @@ loc: 827
 
 ## Remotes Listened (`OnClientEvent`)
 
+- [[AerialBoostState]] (`OnClientEvent`)
 - [[CoreAlarmState]] (`OnClientEvent`)
 - [[CutVfx]] (`OnClientEvent`)
 - [[DamageNumber]] (`OnClientEvent`)

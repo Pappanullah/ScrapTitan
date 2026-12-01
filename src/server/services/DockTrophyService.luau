@@ -1,5 +1,6 @@
 --!strict
 
+local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Workspace = game:GetService("Workspace")
 
@@ -10,6 +11,7 @@ local TitanConfig = require(Shared:WaitForChild("config"):WaitForChild("TitanCon
 local Remotes = require(Shared:WaitForChild("network"):WaitForChild("Remotes"))
 
 local PlayerDataService = require(script.Parent:WaitForChild("PlayerDataService"))
+local SecurityAudit = require(script.Parent:WaitForChild("SecurityAudit"))
 
 type TrophySlotDef = {
 	id: string,
@@ -27,7 +29,7 @@ local TROPHY_SLOTS: { TrophySlotDef } = {
 		assetName = AssetRegistry.NAMES.TrophyCannonSlayer,
 		primaryColor = Color3.fromRGB(255, 196, 54),
 		secondaryColor = Color3.fromRGB(255, 132, 24),
-		offsetX = -2.0,
+		offsetX = -3.0,
 	},
 	{
 		id = "overload_breaker",
@@ -35,7 +37,7 @@ local TROPHY_SLOTS: { TrophySlotDef } = {
 		assetName = AssetRegistry.NAMES.TrophyOverloadBreaker,
 		primaryColor = Color3.fromRGB(255, 112, 34),
 		secondaryColor = Color3.fromRGB(0, 224, 255),
-		offsetX = 0,
+		offsetX = -1.0,
 	},
 	{
 		id = "crit_specialist",
@@ -43,12 +45,21 @@ local TROPHY_SLOTS: { TrophySlotDef } = {
 		assetName = AssetRegistry.NAMES.TrophyBazaarContractor,
 		primaryColor = Color3.fromRGB(52, 232, 148),
 		secondaryColor = Color3.fromRGB(255, 212, 74),
-		offsetX = 2.0,
+		offsetX = 1.0,
+	},
+	{
+		id = "aerial_ace",
+		titleName = "Luft-Chirurg",
+		assetName = AssetRegistry.NAMES.TrophyAerialAce,
+		primaryColor = Color3.fromRGB(72, 228, 255),
+		secondaryColor = Color3.fromRGB(255, 206, 68),
+		offsetX = 3.0,
 	},
 }
 
 local DockTrophyService = {}
 local _trophyFolder: Folder? = nil
+local _inspectLimiter = SecurityAudit.createLimiter("InspectDockShowcase", 4, 2)
 
 local function _getDockCFrame(dockIndex: number): CFrame
 	local angle = ((dockIndex - 1) / TitanConfig.DOCK_COUNT) * math.pi * 2
@@ -267,6 +278,51 @@ local function _buildProceduralTrophy(parent: Instance, slot: TrophySlotDef, mou
 			Enum.Material.Metal
 		)
 		return core
+	elseif slot.id == "aerial_ace" then
+		-- Geflügeltes Gold-Cyan Luft-Chirurg-Monument
+		_makePart(
+			parent,
+			"AerialBase",
+			Vector3.new(0.86, 0.22, 0.86),
+			mountCF * CFrame.new(0, 0.11, 0),
+			slot.secondaryColor,
+			Enum.Material.Metal
+		)
+		_makePart(
+			parent,
+			"AerialPylon",
+			Vector3.new(0.32, 0.72, 0.32),
+			mountCF * CFrame.new(0, 0.56, 0),
+			Color3.fromRGB(36, 46, 58),
+			Enum.Material.Metal
+		)
+		local core = _makePart(
+			parent,
+			"AerialCore",
+			Vector3.new(0.46, 0.46, 0.46),
+			mountCF * CFrame.new(0, 1.02, 0) * CFrame.Angles(math.rad(45), math.rad(45), 0),
+			slot.primaryColor,
+			Enum.Material.Neon
+		)
+		for _, side in ipairs({ -1, 1 }) do
+			_makePart(
+				parent,
+				if side < 0 then "WingInnerL" else "WingInnerR",
+				Vector3.new(0.68, 0.22, 0.14),
+				mountCF * CFrame.new(side * 0.48, 0.96, 0.04) * CFrame.Angles(0, 0, math.rad(side * 24)),
+				slot.secondaryColor,
+				Enum.Material.Metal
+			)
+			_makePart(
+				parent,
+				if side < 0 then "WingTipL" else "WingTipR",
+				Vector3.new(0.56, 0.16, 0.12),
+				mountCF * CFrame.new(side * 0.86, 1.18, 0.04) * CFrame.Angles(0, 0, math.rad(side * 38)),
+				slot.primaryColor,
+				Enum.Material.Neon
+			)
+		end
+		return core
 	else
 		-- Smaragd-Gold Bergungs-Emblem-Monument
 		_makePart(
@@ -316,7 +372,10 @@ end
 local function _buildContractShowcase(
 	parentModel: Model,
 	baseCF: CFrame,
-	unlockedTitles: unknown
+	unlockedTitles: unknown,
+	ownerPlayer: Player,
+	dockIndex: number,
+	rebirths: number
 ): { string }
 	local showcaseModel = Instance.new("Model")
 	showcaseModel.Name = "ContractTrophyShowcase"
@@ -327,7 +386,7 @@ local function _buildContractShowcase(
 	local rackBase = _makePart(
 		showcaseModel,
 		"RackBase",
-		Vector3.new(6.4, 0.36, 2.0),
+		Vector3.new(8.4, 0.36, 2.0),
 		showcaseCF * CFrame.new(0, -0.32, 0),
 		Color3.fromRGB(28, 32, 40),
 		Enum.Material.DiamondPlate
@@ -337,7 +396,7 @@ local function _buildContractShowcase(
 	_makePart(
 		showcaseModel,
 		"RackFrontTrim",
-		Vector3.new(6.48, 0.08, 0.12),
+		Vector3.new(8.48, 0.08, 0.12),
 		showcaseCF * CFrame.new(0, -0.14, -1.0),
 		Color3.fromRGB(255, 196, 68),
 		Enum.Material.Neon
@@ -372,17 +431,29 @@ local function _buildContractShowcase(
 			)
 
 			local mountCF = plinthCF * CFrame.new(0, 0.56, 0)
+			local trophyRoot = Instance.new("Model")
+			trophyRoot.Name = "TrophyVisual_" .. slot.id
+			trophyRoot.Parent = showcaseModel
+
 			local clonedVisual = AssetRegistry.cloneVisual(
 				slot.assetName,
 				mountCF,
-				showcaseModel,
+				trophyRoot,
 				{ anchored = true, canCollide = false }
 			)
 
 			local lightHost: BasePart = trim
 			if not clonedVisual then
-				lightHost = _buildProceduralTrophy(showcaseModel, slot, mountCF)
+				lightHost = _buildProceduralTrophy(trophyRoot, slot, mountCF)
+				trophyRoot.PrimaryPart = lightHost
+			elseif clonedVisual:IsA("BasePart") then
+				trophyRoot.PrimaryPart = clonedVisual
+			elseif clonedVisual:IsA("Model") then
+				trophyRoot.PrimaryPart = clonedVisual.PrimaryPart or clonedVisual:FindFirstChildWhichIsA("BasePart")
 			end
+
+			trophyRoot:SetAttribute("IsAnimatedDockTrophy", true)
+			trophyRoot:SetAttribute("TrophyAccentColor", slot.primaryColor)
 
 			local halo = Instance.new("PointLight")
 			halo.Name = "TrophyHalo"
@@ -415,6 +486,35 @@ local function _buildContractShowcase(
 			_attachPlaqueGui(plinth, "GESPERRT\n" .. slot.titleName, Color3.fromRGB(110, 122, 142), false)
 		end
 	end
+
+	local inspectPrompt = Instance.new("ProximityPrompt")
+	inspectPrompt.Name = "InspectShowcasePrompt"
+	inspectPrompt.ActionText = "Trophäen inspizieren"
+	inspectPrompt.ObjectText = ownerPlayer.DisplayName .. " — Prestige-Showcase"
+	inspectPrompt.MaxActivationDistance = 10
+	inspectPrompt.HoldDuration = 0
+	inspectPrompt.RequiresLineOfSight = false
+	inspectPrompt.Parent = rackBase
+
+	local rackCenterPos = rackBase.Position
+	local rankLabel = SkillTreeConfig.getRankLabel(rebirths)
+	inspectPrompt.Triggered:Connect(function(visitor: Player)
+		if not _inspectLimiter.consume(visitor) then
+			return
+		end
+		if not SecurityAudit.isWithinDistance(visitor, rackCenterPos, 14, "InspectDockShowcase") then
+			return
+		end
+		local payload: Remotes.InspectDockShowcasePayload = {
+			ownerName = ownerPlayer.DisplayName,
+			dockIndex = dockIndex,
+			rebirths = rebirths,
+			rankLabel = rankLabel,
+			unlockedTrophies = unlockedList,
+			totalSlots = #TROPHY_SLOTS,
+		}
+		Remotes.get("InspectDockShowcase"):FireClient(visitor, payload)
+	end)
 
 	return unlockedList
 end
@@ -526,7 +626,7 @@ function DockTrophyService.refreshTrophy(player: Player): ()
 	end
 
 	local profileAny = session.profile :: any
-	local unlockedList = _buildContractShowcase(model, baseCF, profileAny.unlockedTitles)
+	local unlockedList = _buildContractShowcase(model, baseCF, profileAny.unlockedTitles, player, dockIndex, rebirths)
 
 	model.Parent = folder
 
@@ -539,6 +639,9 @@ end
 
 function DockTrophyService.init(): ()
 	_ensureFolder()
+	Players.PlayerRemoving:Connect(function(player: Player)
+		_inspectLimiter.clear(player)
+	end)
 end
 
 return DockTrophyService

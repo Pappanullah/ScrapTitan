@@ -11,14 +11,10 @@
             "id": "f902c7f6b6b24f93",
             "type": "leaf",
             "state": {
-              "type": "markdown",
-              "state": {
-                "file": "Willkommen.md",
-                "mode": "source",
-                "source": false
-              },
+              "type": "empty",
+              "state": {},
               "icon": "lucide-file",
-              "title": "Willkommen"
+              "title": "Neuer Tab"
             }
           }
         ]
@@ -95,7 +91,8 @@
               "title": "Lesezeichen"
             }
           }
-        ]
+        ],
+        "currentTab": 1
       }
     ],
     "direction": "horizontal",
@@ -203,6 +200,11 @@
   },
   "active": "57d09ff2ebf916f1",
   "lastOpenFiles": [
+    "03_Remotes/AerialBoostState.md",
+    "00_Dashboard.md",
+    "04_Config_Balancing/Monetization.md",
+    "02_Controllers_UI/FeedbackController.md",
+    "02_Controllers_UI/BossCinematicController.md",
     "Willkommen.md",
     "Unbenannt"
   ]

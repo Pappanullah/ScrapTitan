@@ -10,6 +10,7 @@ local Upgrades = require(Shared:WaitForChild("config"):WaitForChild("Upgrades"))
 local Remotes = require(Shared:WaitForChild("network"):WaitForChild("Remotes"))
 
 local AnalyticsService = require(script.Parent:WaitForChild("AnalyticsService"))
+local ContractService = require(script.Parent:WaitForChild("ContractService"))
 local CoopExtractionService = require(script.Parent:WaitForChild("CoopExtractionService"))
 local CrawlerAiService = require(script.Parent:WaitForChild("CrawlerAiService"))
 local CrewService = require(script.Parent:WaitForChild("CrewService"))
@@ -26,6 +27,19 @@ local _overdriveLimiter = SecurityAudit.createLimiter("CutterOverdrive", 3, 0.5)
 local _lastCutAt: { [Player]: number } = {}
 local _overdriveCooldownUntil: { [Player]: number } = {}
 local _overdriveUntil: { [Player]: number } = {}
+local _airborneBoostUntil: { [Player]: number } = {}
+
+function SalvageService.grantAerialBoost(player: Player, duration: number, source: string): ()
+	local expiresAt = os.clock() + duration
+	_airborneBoostUntil[player] = expiresAt
+	player:SetAttribute("AirborneBoostUntil", expiresAt)
+	local payload: Remotes.AerialBoostPayload = {
+		active = true,
+		expiresAt = expiresAt,
+		source = source,
+	}
+	Remotes.get("AerialBoostState"):FireClient(player, payload)
+end
 
 function SalvageService.init(): ()
 	Remotes.get("CutterOverdrive").OnServerEvent:Connect(function(player: Player)
@@ -83,6 +97,14 @@ function SalvageService.init(): ()
 		if isOverdrive then
 			damage *= 3.0
 		end
+		local char = player.Character
+		local hum = if char then char:FindFirstChildOfClass("Humanoid") else nil
+		local isFloorAir = hum ~= nil and hum.FloorMaterial == Enum.Material.Air
+		local boostUntil = math.max(_airborneBoostUntil[player] or 0, (player:GetAttribute("AirborneBoostUntil") :: number?) or 0)
+		local isAerial = isFloorAir or now < boostUntil
+		if isAerial then
+			damage *= 1.6
+		end
 		local tierDef = ToolTiers.getForLevel(cutterLevel)
 
 		local hitAccepted, detached, hpRatio, isCrit = false, false, 1, false
@@ -101,6 +123,16 @@ function SalvageService.init(): ()
 				PlayerDataService.addCombo(player)
 				PlayerDataService.addSeasonXp(player, 12)
 				QuestService.recordProgress(player, "CutParts8", 1)
+				if isAerial then
+					local baseVal = (targetPart:GetAttribute("Value") :: number?) or 20
+					local aerialBonus = math.max(5, math.round(baseVal * 0.15))
+					PlayerDataService.addCash(player, aerialBonus)
+					Remotes.get("ActionFeed"):FireAllClients({
+						text = string.format("✈️ %s landet einen AERIAL-DETACH (1.6× | +$%d)!", player.DisplayName, aerialBonus),
+						color = Color3.fromRGB(95, 240, 255),
+					})
+					ContractService.recordAerialDetach(player)
+				end
 				PlayerDataService.sync(player)
 			end
 			Remotes.get("CutFeedback"):FireClient(player, targetPart)
@@ -109,6 +141,7 @@ function SalvageService.init(): ()
 				amount = math.round(damage),
 				isCrit = isCrit,
 				isOverdrive = isOverdrive,
+				isAerial = isAerial,
 			})
 			Remotes.get("CutVfx"):FireAllClients({
 				cutterPlayer = player,
@@ -118,6 +151,7 @@ function SalvageService.init(): ()
 				detached = detached,
 				beamColor = tierDef.beamColor,
 				isCrit = isCrit,
+				isAerial = isAerial,
 			})
 		end
 	end)
@@ -128,6 +162,7 @@ function SalvageService.init(): ()
 		_lastCutAt[player] = nil
 		_overdriveCooldownUntil[player] = nil
 		_overdriveUntil[player] = nil
+		_airborneBoostUntil[player] = nil
 	end)
 end
 
