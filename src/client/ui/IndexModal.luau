@@ -38,38 +38,70 @@ local ENTRIES: { IndexEntry } = {
 }
 
 function IndexModal.create(parent: Instance)
-	local shell = UiTheme.createModalShell(parent, "SAMMELBUCH — INDEX & MEILENSTEINE", UiTheme.COLORS.CYAN, UDim2.fromOffset(720, 470))
+	local shell = UiTheme.createModalShell(
+		parent,
+		"SAMMELBUCH — INDEX & MEILENSTEINE",
+		UiTheme.COLORS.ACCENT_CYAN,
+		UDim2.fromOffset(740, 480)
+	)
 	local body = shell.body
 
+	local milestoneBar = Instance.new("Frame")
+	milestoneBar.Name = "MilestoneBar"
+	milestoneBar.Size = UDim2.new(1, 0, 0, 34)
+	milestoneBar.BackgroundColor3 = UiTheme.COLORS.BG_GLASS
+	milestoneBar.BackgroundTransparency = 0.2
+	milestoneBar.ZIndex = 33
+	milestoneBar.Parent = body
+	Instance.new("UICorner", milestoneBar).CornerRadius = UiTheme.RADII.MD
+
+	local barStroke = Instance.new("UIStroke")
+	barStroke.Color = UiTheme.COLORS.BG_ELEVATED
+	barStroke.Thickness = UiTheme.STROKES.HAIRLINE
+	barStroke.Parent = milestoneBar
+
 	local milestoneLbl = Instance.new("TextLabel")
-	milestoneLbl.Size = UDim2.new(1, 0, 0, 28)
+	milestoneLbl.Size = UDim2.new(1, -16, 1, 0)
+	milestoneLbl.Position = UDim2.fromOffset(8, 0)
 	milestoneLbl.BackgroundTransparency = 1
 	milestoneLbl.Text = "Entdeckt: 0/16 (0%) | Meilensteine: 25% (+10%) • 50% (+25%) • 100% (+50%)"
-	milestoneLbl.TextColor3 = UiTheme.COLORS.CYAN
-	milestoneLbl.TextScaled = true
-	milestoneLbl.Font = Enum.Font.GothamBold
-	milestoneLbl.Parent = body
+	milestoneLbl.TextColor3 = UiTheme.COLORS.ACCENT_CYAN
+	milestoneLbl.TextSize = 13
+	milestoneLbl.TextTruncate = Enum.TextTruncate.AtEnd
+	milestoneLbl.Font = Enum.Font.GothamBlack
+	milestoneLbl.ZIndex = 34
+	milestoneLbl.Parent = milestoneBar
 
 	local scroll = Instance.new("ScrollingFrame")
-	scroll.Size = UDim2.new(1, 0, 1, -38)
-	scroll.Position = UDim2.fromOffset(0, 34)
+	scroll.Name = "IndexGridScroll"
+	scroll.Size = UDim2.new(1, 0, 1, -44)
+	scroll.Position = UDim2.fromOffset(0, 42)
 	scroll.BackgroundTransparency = 1
 	scroll.BorderSizePixel = 0
 	scroll.ScrollBarThickness = 6
+	scroll.ScrollBarImageColor3 = UiTheme.COLORS.ACCENT_CYAN
 	scroll.AutomaticCanvasSize = Enum.AutomaticSize.Y
 	scroll.CanvasSize = UDim2.fromScale(0, 0)
+	scroll.ZIndex = 33
 	scroll.Parent = body
 
+	local scrollPad = Instance.new("UIPadding")
+	scrollPad.PaddingRight = UDim.new(0, 8)
+	scrollPad.PaddingTop = UDim.new(0, 4)
+	scrollPad.PaddingBottom = UDim.new(0, 6)
+	scrollPad.Parent = scroll
+
 	local grid = Instance.new("UIGridLayout")
-	grid.CellSize = UDim2.fromOffset(162, 118)
+	grid.CellSize = UDim2.fromOffset(166, 124)
 	grid.CellPadding = UDim2.fromOffset(10, 10)
+	grid.SortOrder = Enum.SortOrder.LayoutOrder
 	grid.Parent = scroll
 
 	local latestState: Remotes.PlayerStatePayload? = nil
 
 	local function _render(): ()
 		for _, child in ipairs(scroll:GetChildren()) do
-			if not child:IsA("UIGridLayout") then
+			if not child:IsA("UIGridLayout") and not child:IsA("UIPadding") then
 				child:Destroy()
 			end
 		end
@@ -83,36 +115,44 @@ function IndexModal.create(parent: Instance)
 				foundCount += 1
 			end
 
-			local card = Instance.new("Frame")
-			card.BackgroundColor3 = UiTheme.COLORS.BG_CARD
-			card.Parent = scroll
-			UiTheme.stylePanel(card, if isFound then entry.color else nil, 10)
+			local card = UiTheme.createRarityCard(
+				scroll,
+				"IndexCard_" .. entry.key,
+				if isFound then entry.color else UiTheme.COLORS.BG_ELEVATED,
+				UDim2.fromOffset(166, 124)
+			)
+			card.BackgroundColor3 = if isFound then UiTheme.COLORS.BG_CARD else UiTheme.COLORS.BG_GLASS
 
 			local vp = UiTheme.create3DPreview(
 				card,
-				if isFound then entry.color else Color3.fromRGB(30, 34, 42),
+				if isFound then entry.color else UiTheme.COLORS.BG_ELEVATED,
 				entry.kind
 			)
 			vp.Position = UDim2.new(0.5, -32, 0, 8)
+			vp.ZIndex = 35
 
 			local nameLbl = Instance.new("TextLabel")
-			nameLbl.Size = UDim2.new(1, -10, 0, 26)
-			nameLbl.Position = UDim2.fromOffset(5, 76)
+			nameLbl.Size = UDim2.new(1, -18, 0, 24)
+			nameLbl.Position = UDim2.fromOffset(10, 76)
 			nameLbl.BackgroundTransparency = 1
 			nameLbl.Text = if isFound then entry.name else "???"
 			nameLbl.TextColor3 = if isFound then UiTheme.COLORS.TEXT_MAIN else UiTheme.COLORS.TEXT_DIM
-			nameLbl.TextScaled = true
-			nameLbl.Font = Enum.Font.GothamBold
+			nameLbl.TextSize = 13
+			nameLbl.TextTruncate = Enum.TextTruncate.AtEnd
+			nameLbl.Font = Enum.Font.GothamBlack
+			nameLbl.ZIndex = 35
 			nameLbl.Parent = card
 
 			local catLbl = Instance.new("TextLabel")
-			catLbl.Size = UDim2.new(1, -10, 0, 16)
-			catLbl.Position = UDim2.fromOffset(5, 100)
+			catLbl.Size = UDim2.new(1, -18, 0, 18)
+			catLbl.Position = UDim2.fromOffset(10, 100)
 			catLbl.BackgroundTransparency = 1
 			catLbl.Text = entry.category
 			catLbl.TextColor3 = if isFound then entry.color else UiTheme.COLORS.TEXT_DIM
-			catLbl.TextScaled = true
-			catLbl.Font = Enum.Font.Gotham
+			catLbl.TextSize = 11
+			catLbl.TextTruncate = Enum.TextTruncate.AtEnd
+			catLbl.Font = Enum.Font.GothamBold
+			catLbl.ZIndex = 35
 			catLbl.Parent = card
 		end
 

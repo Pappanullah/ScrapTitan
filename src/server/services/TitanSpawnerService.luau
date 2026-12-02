@@ -90,6 +90,19 @@ local _cannonMaxHp: { L: number, R: number } = { L = 95, R = 95 }
 local _lastHitFlinchAt = 0
 local _rng = Random.new()
 local _onTitanRespawnHandler: (() -> ())? = nil
+local _lastPylonThresholdKey: string? = nil
+
+export type TitanTelemetrySnapshot = {
+	active: boolean,
+	titanName: string,
+	rarityLabel: string,
+	integrityPercent: number,
+	remainingBreakGroups: number,
+	totalBreakGroups: number,
+	coreExposed: boolean,
+	coreHarvested: boolean,
+	nextSpawnIn: number,
+}
 
 function TitanSpawnerService.setOnTitanRespawnHandler(handler: (() -> ())?): ()
 	_onTitanRespawnHandler = handler
@@ -142,6 +155,98 @@ local function _attachPartGui(part: BasePart, title: string, hp: number, maxHp: 
 	}
 end
 
+local function _syncArenaStatusPylonsForState(
+	integrity: number,
+	remaining: number,
+	nextSpawnIn: number,
+	force: boolean?
+): ()
+	if type((WorldBuilderService :: any).updateArenaStatusPylons) ~= "function" then
+		return
+	end
+	if
+		type((WorldBuilderService :: any).isArenaStatusPylonPriorityActive) == "function"
+		and (WorldBuilderService :: any).isArenaStatusPylonPriorityActive()
+	then
+		return
+	end
+
+	local thresholdKey: string
+	local title: string
+	local detail: string
+	local color: Color3
+
+	if not _titanActive then
+		thresholdKey = "RESPAWN"
+		title = "RESPAWN"
+		detail = string.format("NEUER TITAN IN %ds", nextSpawnIn)
+		color = Color3.fromRGB(130, 160, 195)
+	elseif integrity <= 15 then
+		thresholdKey = "CRITICAL_15"
+		title = string.format("🚨 KRITISCH · %d%% HP", integrity)
+		detail = string.format("%s · %d/%d TEILE · KERN-FINALE", _currentClass.displayName, remaining, _totalBreakGroups)
+		color = Color3.fromRGB(255, 55, 55)
+	elseif integrity < 40 then
+		thresholdKey = "OVERLOAD_40"
+		title = string.format("⚠ OVERLOAD · %d%% HP", integrity)
+		detail = string.format("%s · %d/%d TEILE · REAKTOR KRITISCH", _currentClass.displayName, remaining, _totalBreakGroups)
+		color = Color3.fromRGB(255, 105, 32)
+	elseif integrity <= 50 then
+		thresholdKey = "PHASE_50"
+		title = string.format("⚡ PHASE 50%% · %d%% HP", integrity)
+		detail = string.format("%s · %d/%d TEILE", _currentClass.displayName, remaining, _totalBreakGroups)
+		color = Color3.fromRGB(255, 195, 55)
+	elseif integrity <= 75 then
+		thresholdKey = "PHASE_75"
+		title = string.format("TITAN · %d%% HP", integrity)
+		detail = string.format("%s · %d/%d TEILE", _currentClass.displayName, remaining, _totalBreakGroups)
+		color = Color3.fromRGB(120, 235, 165)
+	else
+		thresholdKey = "PHASE_100"
+		title = string.format("TITAN AKTIV · %d%%", integrity)
+		detail = string.format("%s · %d%% HP", _currentClass.displayName, integrity)
+		color = Color3.fromRGB(70, 230, 255)
+	end
+
+	if force or _lastPylonThresholdKey ~= thresholdKey then
+		_lastPylonThresholdKey = thresholdKey
+		WorldBuilderService.updateArenaStatusPylons(title, detail, color)
+	end
+end
+
+function TitanSpawnerService.getTelemetrySnapshot(): TitanTelemetrySnapshot
+	local remaining = math.max(0, _totalBreakGroups - _detachedCount)
+	local integrity = if _totalBreakGroups > 0
+		then math.round((remaining / _totalBreakGroups) * 100)
+		else 0
+	local nextSpawnIn = if not _titanActive and _nextSpawnAt > 0
+		then math.max(0, math.ceil(_nextSpawnAt - os.clock()))
+		else 0
+
+	return {
+		active = _titanActive,
+		titanName = _currentClass.displayName,
+		rarityLabel = _currentClass.rarityLabel,
+		integrityPercent = integrity,
+		remainingBreakGroups = remaining,
+		totalBreakGroups = _totalBreakGroups,
+		coreExposed = _coreExposed,
+		coreHarvested = _coreHarvested,
+		nextSpawnIn = nextSpawnIn,
+	}
+end
+
+function TitanSpawnerService.refreshStatusPylons(): ()
+	local remaining = math.max(0, _totalBreakGroups - _detachedCount)
+	local integrity = if _totalBreakGroups > 0
+		then math.round((remaining / _totalBreakGroups) * 100)
+		else 0
+	local nextSpawnIn = if not _titanActive and _nextSpawnAt > 0
+		then math.max(0, math.ceil(_nextSpawnAt - os.clock()))
+		else 0
+	_syncArenaStatusPylonsForState(integrity, remaining, nextSpawnIn, true)
+end
+
 local function _broadcastTitanState(): ()
 	local remaining = math.max(0, _totalBreakGroups - _detachedCount)
 	local integrity = if _totalBreakGroups > 0
@@ -192,6 +297,7 @@ local function _broadcastTitanState(): ()
 		else string.format("%s — %d%%", _currentClass.rarityLabel, integrity)
 	local holoCol = if _coreExposed then Color3.fromRGB(255, 65, 65) else _currentClass.accentColor
 	WorldBuilderService.updatePitHologram(holoTitle, holoSub, holoCol)
+	_syncArenaStatusPylonsForState(integrity, remaining, nextSpawnIn, false)
 end
 
 local function _fireTitanAnimEvent(animKind: string, duration: number, intensity: number, side: string?): ()
@@ -457,6 +563,7 @@ function TitanSpawnerService.spawnTitan(forcedClassId: TitanConfig.TitanClassId?
 	_coreExposed = false
 	_coreHarvested = false
 	_titanActive = true
+	_lastPylonThresholdKey = nil
 	_spawnTimestamp = os.clock()
 	_nextSpawnAt = 0
 	if _onTitanRespawnHandler then
@@ -851,13 +958,6 @@ function TitanSpawnerService.spawnTitan(forcedClassId: TitanConfig.TitanClassId?
 	local wbAny = WorldBuilderService :: any
 	if type(wbAny.updateMutatorBeacons) == "function" then
 		wbAny.updateMutatorBeacons(_currentMutator.accentColor)
-	end
-	if type((WorldBuilderService :: any).updateArenaStatusPylons) == "function" then
-		(WorldBuilderService :: any).updateArenaStatusPylons(
-			"TITAN AKTIV",
-			classDef.displayName .. " · 100% HP",
-			Color3.fromRGB(70, 230, 255)
-		)
 	end
 
 	_broadcastTitanState()

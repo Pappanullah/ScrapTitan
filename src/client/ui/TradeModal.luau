@@ -11,33 +11,96 @@ local UiTheme = require(script.Parent:WaitForChild("UiTheme"))
 local TradeModal = {}
 local _localPlayer = Players.LocalPlayer
 
+local function _createTradeSlot(
+	parent: Instance,
+	name: string,
+	size: UDim2,
+	pos: UDim2,
+	text: string,
+	isLocked: boolean,
+	accentColor: Color3
+): Frame
+	local slot = Instance.new("Frame")
+	slot.Name = name
+	slot.Size = size
+	slot.Position = pos
+	slot.BackgroundColor3 = UiTheme.COLORS.BG_GLASS
+	slot.BackgroundTransparency = 0.08
+	slot.ZIndex = 35
+	slot.Parent = parent
+	Instance.new("UICorner", slot).CornerRadius = UiTheme.RADII.MD
+
+	local stroke = Instance.new("UIStroke")
+	stroke.Color = if isLocked then UiTheme.COLORS.ACCENT_SUCCESS else accentColor
+	stroke.Thickness = if isLocked then UiTheme.STROKES.PANEL else UiTheme.STROKES.HAIRLINE
+	stroke.Transparency = if isLocked then 0.1 else 0.3
+	stroke.Parent = slot
+
+	local pad = Instance.new("UIPadding")
+	pad.PaddingLeft = UDim.new(0, 10)
+	pad.PaddingRight = UDim.new(0, 10)
+	pad.PaddingTop = UDim.new(0, 6)
+	pad.PaddingBottom = UDim.new(0, 6)
+	pad.Parent = slot
+
+	local lbl = Instance.new("TextLabel")
+	lbl.Size = UDim2.fromScale(1, 1)
+	lbl.BackgroundTransparency = 1
+	lbl.Text = text
+	lbl.TextColor3 = if isLocked then UiTheme.COLORS.ACCENT_SUCCESS else UiTheme.COLORS.TEXT_MAIN
+	lbl.TextSize = 13
+	lbl.TextWrapped = true
+	lbl.Font = Enum.Font.GothamBold
+	lbl.ZIndex = 36
+	lbl.Parent = slot
+
+	return slot
+end
+
 function TradeModal.create(parent: Instance)
-	local shell = UiTheme.createModalShell(parent, "SOCIAL — TRADING & 3-SPIELER-CREWS", UiTheme.COLORS.CYAN, UDim2.fromOffset(720, 460))
+	local shell = UiTheme.createModalShell(
+		parent,
+		"SOCIAL — TRADING & 3-SPIELER-CREWS",
+		UiTheme.COLORS.ACCENT_CYAN,
+		UDim2.fromOffset(740, 480)
+	)
 	local body = shell.body
 
 	local tabBar = Instance.new("Frame")
+	tabBar.Name = "TabBar"
 	tabBar.Size = UDim2.new(1, 0, 0, 36)
 	tabBar.BackgroundTransparency = 1
+	tabBar.ZIndex = 33
 	tabBar.Parent = body
 
 	local tabLayout = Instance.new("UIListLayout")
 	tabLayout.FillDirection = Enum.FillDirection.Horizontal
 	tabLayout.Padding = UDim.new(0, 8)
+	tabLayout.SortOrder = Enum.SortOrder.LayoutOrder
 	tabLayout.Parent = tabBar
 
 	local content = Instance.new("ScrollingFrame")
+	content.Name = "Content"
 	content.Size = UDim2.new(1, 0, 1, -44)
 	content.Position = UDim2.fromOffset(0, 44)
 	content.BackgroundTransparency = 1
 	content.BorderSizePixel = 0
 	content.ScrollBarThickness = 6
+	content.ScrollBarImageColor3 = UiTheme.COLORS.ACCENT_CYAN
 	content.AutomaticCanvasSize = Enum.AutomaticSize.Y
 	content.CanvasSize = UDim2.fromScale(0, 0)
+	content.ZIndex = 33
 	content.Parent = body
 
 	local listLayout = Instance.new("UIListLayout")
 	listLayout.Padding = UDim.new(0, 8)
+	listLayout.SortOrder = Enum.SortOrder.LayoutOrder
 	listLayout.Parent = content
+
+	local listPad = Instance.new("UIPadding")
+	listPad.PaddingRight = UDim.new(0, 6)
+	listPad.PaddingBottom = UDim.new(0, 4)
+	listPad.Parent = content
 
 	local activeTab = "Trading"
 	local latestPlayerState: Remotes.PlayerStatePayload? = nil
@@ -46,24 +109,27 @@ function TradeModal.create(parent: Instance)
 
 	local function _clear(): ()
 		for _, c in ipairs(content:GetChildren()) do
-			if not c:IsA("UIListLayout") then
+			if not c:IsA("UIListLayout") and not c:IsA("UIPadding") then
 				c:Destroy()
 			end
 		end
 	end
 
-	local function _addButton(parentFrame: Instance, text: string, size: UDim2, pos: UDim2, color: Color3, onClick: () -> ()): TextButton
-		local b = Instance.new("TextButton")
-		b.Size = size
+	local function _addButton(
+		parentFrame: Instance,
+		name: string,
+		text: string,
+		size: UDim2,
+		pos: UDim2,
+		bgColor: Color3,
+		textColor: Color3,
+		borderColor: Color3?,
+		onClick: () -> ()
+	): TextButton
+		local b = UiTheme.createTacticalButton(parentFrame, name, text, bgColor, textColor, size, borderColor)
 		b.Position = pos
-		b.BackgroundColor3 = color
-		b.Text = text
-		b.TextColor3 = Color3.fromRGB(255, 255, 255)
-		b.TextScaled = true
-		b.Font = Enum.Font.GothamBold
-		b.Parent = parentFrame
-		Instance.new("UICorner", b).CornerRadius = UDim.new(0, 7)
-		UiTheme.addButtonJuice(b)
+		b.TextSize = 12
+		b.ZIndex = 36
 		b.Activated:Connect(onClick)
 		return b
 	end
@@ -74,81 +140,156 @@ function TradeModal.create(parent: Instance)
 		if activeTab == "Trading" then
 			local trade = latestTrade
 			if trade and trade.pendingFromUserId and not trade.active then
-				local reqCard = Instance.new("Frame")
-				reqCard.Size = UDim2.new(1, -10, 0, 56)
-				reqCard.BackgroundColor3 = UiTheme.COLORS.BG_CARD
-				reqCard.Parent = content
-				UiTheme.stylePanel(reqCard, UiTheme.COLORS.OCHRE, 10)
+				local reqCard = UiTheme.createRarityCard(
+					content,
+					"TradeRequestCard",
+					UiTheme.COLORS.ACCENT_AMBER,
+					UDim2.new(1, -4, 0, 58)
+				)
+				reqCard.BackgroundColor3 = UiTheme.COLORS.BG_ELEVATED
+				reqCard.LayoutOrder = 1
 
 				local lbl = Instance.new("TextLabel")
-				lbl.Size = UDim2.new(1, -240, 1, 0)
-				lbl.Position = UDim2.fromOffset(12, 0)
+				lbl.Size = UDim2.new(1, -244, 1, 0)
+				lbl.Position = UDim2.fromOffset(14, 0)
 				lbl.BackgroundTransparency = 1
 				lbl.TextXAlignment = Enum.TextXAlignment.Left
+				lbl.TextTruncate = Enum.TextTruncate.AtEnd
 				lbl.Text = string.format("Trade-Anfrage von %s!", trade.pendingFromName or "Spieler")
-				lbl.TextColor3 = UiTheme.COLORS.OCHRE
-				lbl.TextScaled = true
-				lbl.Font = Enum.Font.GothamBold
+				lbl.TextColor3 = UiTheme.COLORS.ACCENT_AMBER
+				lbl.TextSize = 15
+				lbl.Font = Enum.Font.GothamBlack
+				lbl.ZIndex = 35
 				lbl.Parent = reqCard
 
-				_addButton(reqCard, "ANNEHMEN", UDim2.fromOffset(105, 36), UDim2.new(1, -225, 0.5, -18), UiTheme.COLORS.GREEN, function()
-					Remotes.get("TradeAction"):FireServer("Accept")
-				end)
-				_addButton(reqCard, "ABLEHNEN", UDim2.fromOffset(105, 36), UDim2.new(1, -112, 0.5, -18), UiTheme.COLORS.RED, function()
-					Remotes.get("TradeAction"):FireServer("Decline")
-				end)
+				_addButton(
+					reqCard,
+					"AcceptTradeBtn",
+					"ANNEHMEN",
+					UDim2.fromOffset(108, 36),
+					UDim2.new(1, -228, 0.5, -18),
+					UiTheme.COLORS.ACCENT_SUCCESS,
+					UiTheme.COLORS.BG_VOID,
+					UiTheme.COLORS.ACCENT_SUCCESS,
+					function()
+						Remotes.get("TradeAction"):FireServer("Accept")
+					end
+				)
+				_addButton(
+					reqCard,
+					"DeclineTradeBtn",
+					"ABLEHNEN",
+					UDim2.fromOffset(108, 36),
+					UDim2.new(1, -112, 0.5, -18),
+					UiTheme.COLORS.ACCENT_DANGER,
+					UiTheme.COLORS.TEXT_MAIN,
+					UiTheme.COLORS.ACCENT_DANGER,
+					function()
+						Remotes.get("TradeAction"):FireServer("Decline")
+					end
+				)
 			end
 
 			if trade and trade.active then
 				local panel = Instance.new("Frame")
-				panel.Size = UDim2.new(1, -10, 0, 290)
-				panel.BackgroundColor3 = UiTheme.COLORS.BG_CARD
+				panel.Name = "LiveTradePanel"
+				panel.Size = UDim2.new(1, -4, 0, 304)
+				panel.BackgroundColor3 = UiTheme.COLORS.BG_ELEVATED
+				panel.LayoutOrder = 2
+				panel.ZIndex = 34
 				panel.Parent = content
-				UiTheme.stylePanel(panel, UiTheme.COLORS.CYAN, 10)
+				Instance.new("UICorner", panel).CornerRadius = UiTheme.RADII.MD
+
+				local panelStroke = Instance.new("UIStroke")
+				panelStroke.Color = if trade.countdown > 0 then UiTheme.COLORS.ACCENT_SUCCESS else UiTheme.COLORS.ACCENT_CYAN
+				panelStroke.Thickness = UiTheme.STROKES.HAIRLINE
+				panelStroke.Transparency = 0.2
+				panelStroke.Parent = panel
 
 				local header = Instance.new("TextLabel")
-				header.Size = UDim2.new(1, -20, 0, 28)
-				header.Position = UDim2.fromOffset(10, 8)
+				header.Size = UDim2.new(1, -24, 0, 28)
+				header.Position = UDim2.fromOffset(12, 8)
 				header.BackgroundTransparency = 1
 				header.Text = if trade.countdown > 0
 					then string.format("ABSCHLUSS IN %d... (Jede Änderung bricht Lock ab!)", trade.countdown)
 					else string.format("LIVE-TRADE MIT %s", string.upper(trade.partnerName))
-				header.TextColor3 = if trade.countdown > 0 then UiTheme.COLORS.GREEN else UiTheme.COLORS.CYAN
-				header.TextScaled = true
-				header.Font = Enum.Font.GothamBold
+				header.TextColor3 = if trade.countdown > 0 then UiTheme.COLORS.ACCENT_SUCCESS else UiTheme.COLORS.ACCENT_CYAN
+				header.TextSize = 15
+				header.TextTruncate = Enum.TextTruncate.AtEnd
+				header.Font = Enum.Font.GothamBlack
+				header.ZIndex = 35
 				header.Parent = panel
 
-				local mySummary = Instance.new("TextLabel")
-				mySummary.Size = UDim2.new(0.48, -12, 0, 74)
-				mySummary.Position = UDim2.fromOffset(12, 42)
-				mySummary.BackgroundColor3 = UiTheme.COLORS.BG_PANEL
-				mySummary.Text = string.format("DEIN ANGEBOT\nCash: $%d | Kerne: %d\n[%s]", trade.myCash, #trade.myCoreIds, if trade.myLocked then "LOCKED" else "OFFEN")
-				mySummary.TextColor3 = if trade.myLocked then UiTheme.COLORS.GREEN else UiTheme.COLORS.TEXT_MAIN
-				mySummary.TextScaled = true
-				mySummary.Font = Enum.Font.GothamBold
-				mySummary.Parent = panel
-				Instance.new("UICorner", mySummary).CornerRadius = UDim.new(0, 8)
+				_createTradeSlot(
+					panel,
+					"MyTradeSlot",
+					UDim2.new(0.48, -12, 0, 78),
+					UDim2.fromOffset(12, 42),
+					string.format(
+						"DEIN ANGEBOT\nCash: $%d | Kerne: %d\n[%s]",
+						trade.myCash,
+						#trade.myCoreIds,
+						if trade.myLocked then "LOCKED ✓" else "OFFEN"
+					),
+					trade.myLocked,
+					UiTheme.COLORS.ACCENT_CYAN
+				)
 
-				local theirSummary = Instance.new("TextLabel")
-				theirSummary.Size = UDim2.new(0.48, -12, 0, 74)
-				theirSummary.Position = UDim2.new(0.52, 0, 0, 42)
-				theirSummary.BackgroundColor3 = UiTheme.COLORS.BG_PANEL
-				theirSummary.Text = string.format("%s ANGEBOT\nCash: $%d | Kerne: %s\n[%s]", trade.partnerName, trade.theirCash, if #trade.theirCoreNames > 0 then table.concat(trade.theirCoreNames, ", ") else "0", if trade.theirLocked then "LOCKED" else "OFFEN")
-				theirSummary.TextColor3 = if trade.theirLocked then UiTheme.COLORS.GREEN else UiTheme.COLORS.TEXT_MAIN
-				theirSummary.TextScaled = true
-				theirSummary.Font = Enum.Font.GothamBold
-				theirSummary.Parent = panel
-				Instance.new("UICorner", theirSummary).CornerRadius = UDim.new(0, 8)
+				_createTradeSlot(
+					panel,
+					"TheirTradeSlot",
+					UDim2.new(0.48, -12, 0, 78),
+					UDim2.new(0.52, 0, 0, 42),
+					string.format(
+						"%s ANGEBOT\nCash: $%d | Kerne: %s\n[%s]",
+						trade.partnerName,
+						trade.theirCash,
+						if #trade.theirCoreNames > 0 then table.concat(trade.theirCoreNames, ", ") else "0",
+						if trade.theirLocked then "LOCKED ✓" else "OFFEN"
+					),
+					trade.theirLocked,
+					UiTheme.COLORS.ACCENT_MAGENTA
+				)
 
-				_addButton(panel, "+$100", UDim2.fromOffset(96, 32), UDim2.fromOffset(12, 126), UiTheme.COLORS.OCHRE, function()
-					Remotes.get("TradeAction"):FireServer("SetCash", trade.myCash + 100)
-				end)
-				_addButton(panel, "+$500", UDim2.fromOffset(96, 32), UDim2.fromOffset(116, 126), UiTheme.COLORS.OCHRE, function()
-					Remotes.get("TradeAction"):FireServer("SetCash", trade.myCash + 500)
-				end)
-				_addButton(panel, "Cash Reset", UDim2.fromOffset(105, 32), UDim2.fromOffset(220, 126), UiTheme.COLORS.BG_PANEL, function()
-					Remotes.get("TradeAction"):FireServer("SetCash", 0)
-				end)
+				_addButton(
+					panel,
+					"Add100Btn",
+					"+$100",
+					UDim2.fromOffset(96, 34),
+					UDim2.fromOffset(12, 130),
+					UiTheme.COLORS.ACCENT_AMBER,
+					UiTheme.COLORS.BG_VOID,
+					UiTheme.COLORS.ACCENT_AMBER,
+					function()
+						Remotes.get("TradeAction"):FireServer("SetCash", trade.myCash + 100)
+					end
+				)
+				_addButton(
+					panel,
+					"Add500Btn",
+					"+$500",
+					UDim2.fromOffset(96, 34),
+					UDim2.fromOffset(116, 130),
+					UiTheme.COLORS.ACCENT_AMBER,
+					UiTheme.COLORS.BG_VOID,
+					UiTheme.COLORS.ACCENT_AMBER,
+					function()
+						Remotes.get("TradeAction"):FireServer("SetCash", trade.myCash + 500)
+					end
+				)
+				_addButton(
+					panel,
+					"ResetCashBtn",
+					"Cash Reset",
+					UDim2.fromOffset(110, 34),
+					UDim2.fromOffset(220, 130),
+					UiTheme.COLORS.BG_GLASS,
+					UiTheme.COLORS.TEXT_MAIN,
+					UiTheme.COLORS.BG_CARD,
+					function()
+						Remotes.get("TradeAction"):FireServer("SetCash", 0)
+					end
+				)
 
 				-- Getragene Kerne zum Einlegen
 				local myCoreSet: { [string]: boolean } = {}
@@ -156,120 +297,199 @@ function TradeModal.create(parent: Instance)
 					myCoreSet[cid] = true
 				end
 				local xCore = 12
+				local coreIdx = 0
 				if latestPlayerState then
 					for _, item in ipairs(latestPlayerState.carriedItems) do
 						if item.isCore then
+							coreIdx += 1
 							local inOffer = myCoreSet[item.id] == true
 							_addButton(
 								panel,
+								"CoreSlotBtn_" .. tostring(coreIdx),
 								(if inOffer then "[OK] " else "+ ") .. item.name,
-								UDim2.fromOffset(160, 34),
-								UDim2.fromOffset(xCore, 170),
-								if inOffer then UiTheme.COLORS.GREEN else UiTheme.COLORS.PURPLE,
+								UDim2.fromOffset(164, 34),
+								UDim2.fromOffset(xCore, 174),
+								if inOffer then UiTheme.COLORS.ACCENT_SUCCESS else UiTheme.COLORS.ACCENT_MAGENTA,
+								if inOffer then UiTheme.COLORS.BG_VOID else UiTheme.COLORS.TEXT_MAIN,
+								if inOffer then UiTheme.COLORS.ACCENT_SUCCESS else UiTheme.COLORS.ACCENT_MAGENTA,
 								function()
 									Remotes.get("TradeAction"):FireServer("ToggleCore", item.id)
 								end
 							)
-							xCore += 168
-							if xCore > 520 then
+							xCore += 172
+							if xCore > 530 then
 								break
 							end
 						end
 					end
 				end
 
-				_addButton(
+				local lockBtn = _addButton(
 					panel,
+					"ToggleLockBtn",
 					if trade.myLocked then "LOCK AUFHEBEN" else "ANGEBOT LOCKEN",
 					UDim2.fromOffset(220, 44),
-					UDim2.new(0.5, -230, 1, -54),
-					if trade.myLocked then UiTheme.COLORS.OCHRE else UiTheme.COLORS.GREEN,
+					UDim2.new(0.5, -225, 1, -56),
+					if trade.myLocked then UiTheme.COLORS.ACCENT_AMBER else UiTheme.COLORS.ACCENT_SUCCESS,
+					UiTheme.COLORS.BG_VOID,
+					if trade.myLocked then UiTheme.COLORS.ACCENT_AMBER else UiTheme.COLORS.ACCENT_GOLD,
 					function()
 						Remotes.get("TradeAction"):FireServer("ToggleLock")
 					end
 				)
-				_addButton(panel, "ABBRECHEN", UDim2.fromOffset(180, 44), UDim2.new(0.5, 20, 1, -54), UiTheme.COLORS.RED, function()
-					Remotes.get("TradeAction"):FireServer("Cancel")
-				end)
+				lockBtn.TextSize = 14
+
+				local cancelBtn = _addButton(
+					panel,
+					"CancelTradeBtn",
+					"ABBRECHEN",
+					UDim2.fromOffset(180, 44),
+					UDim2.new(0.5, 15, 1, -56),
+					UiTheme.COLORS.ACCENT_DANGER,
+					UiTheme.COLORS.TEXT_MAIN,
+					UiTheme.COLORS.ACCENT_DANGER,
+					function()
+						Remotes.get("TradeAction"):FireServer("Cancel")
+					end
+				)
+				cancelBtn.TextSize = 14
 			else
+				local orderIdx = 10
 				for _, p in ipairs(Players:GetPlayers()) do
 					if p ~= _localPlayer then
-						local row = Instance.new("Frame")
-						row.Size = UDim2.new(1, -10, 0, 52)
-						row.BackgroundColor3 = UiTheme.COLORS.BG_CARD
-						row.Parent = content
-						UiTheme.stylePanel(row, nil, 8)
+						orderIdx += 1
+						local row = UiTheme.createRarityCard(
+							content,
+							"Player_" .. tostring(p.UserId),
+							UiTheme.COLORS.ACCENT_CYAN,
+							UDim2.new(1, -4, 0, 54)
+						)
+						row.BackgroundColor3 = UiTheme.COLORS.BG_ELEVATED
+						row.LayoutOrder = orderIdx
 
 						local lbl = Instance.new("TextLabel")
-						lbl.Size = UDim2.new(1, -180, 1, 0)
-						lbl.Position = UDim2.fromOffset(12, 0)
+						lbl.Size = UDim2.new(1, -186, 1, 0)
+						lbl.Position = UDim2.fromOffset(14, 0)
 						lbl.BackgroundTransparency = 1
 						lbl.TextXAlignment = Enum.TextXAlignment.Left
+						lbl.TextTruncate = Enum.TextTruncate.AtEnd
 						lbl.Text = p.DisplayName
 						lbl.TextColor3 = UiTheme.COLORS.TEXT_MAIN
-						lbl.TextScaled = true
+						lbl.TextSize = 15
 						lbl.Font = Enum.Font.GothamBold
+						lbl.ZIndex = 35
 						lbl.Parent = row
 
-						_addButton(row, "TRADE ANFRAGEN", UDim2.fromOffset(155, 36), UDim2.new(1, -165, 0.5, -18), UiTheme.COLORS.CYAN, function()
-							Remotes.get("TradeAction"):FireServer("Request", p.UserId)
-						end)
+						_addButton(
+							row,
+							"RequestTradeBtn",
+							"TRADE ANFRAGEN",
+							UDim2.fromOffset(158, 36),
+							UDim2.new(1, -168, 0.5, -18),
+							UiTheme.COLORS.ACCENT_CYAN,
+							UiTheme.COLORS.BG_VOID,
+							UiTheme.COLORS.ACCENT_CYAN,
+							function()
+								Remotes.get("TradeAction"):FireServer("Request", p.UserId)
+							end
+						)
 					end
 				end
 			end
 		elseif activeTab == "Crews" then
 			local crew = latestCrew
-			local topRow = Instance.new("Frame")
-			topRow.Size = UDim2.new(1, -10, 0, 64)
-			topRow.BackgroundColor3 = UiTheme.COLORS.BG_CARD
-			topRow.Parent = content
-			UiTheme.stylePanel(topRow, UiTheme.COLORS.GREEN, 10)
+			local inCrew = crew ~= nil and crew.inCrew
+			local topRow = UiTheme.createRarityCard(
+				content,
+				"CrewStatusCard",
+				if inCrew then UiTheme.COLORS.ACCENT_SUCCESS else UiTheme.COLORS.ACCENT_CYAN,
+				UDim2.new(1, -4, 0, 68)
+			)
+			topRow.BackgroundColor3 = UiTheme.COLORS.BG_ELEVATED
+			topRow.LayoutOrder = 1
 
 			local statusLbl = Instance.new("TextLabel")
-			statusLbl.Size = UDim2.new(1, -190, 1, -10)
-			statusLbl.Position = UDim2.fromOffset(12, 5)
+			statusLbl.Size = UDim2.new(1, -196, 1, -12)
+			statusLbl.Position = UDim2.fromOffset(14, 6)
 			statusLbl.BackgroundTransparency = 1
 			statusLbl.TextXAlignment = Enum.TextXAlignment.Left
+			statusLbl.TextWrapped = true
 			statusLbl.Text = if crew and crew.inCrew
 				then string.format("DEINE CREW (%s): %s\n+15%% Co-op Schnitt • Kein Dock-Diebstahl!", crew.leaderName, table.concat(crew.memberNames, ", "))
 				else "Keine Crew — Gründe eine Crew (max. 3) für +15% Co-op Schnitt & Dock-Schutz!"
-			statusLbl.TextColor3 = UiTheme.COLORS.TEXT_MAIN
-			statusLbl.TextScaled = true
+			statusLbl.TextColor3 = if inCrew then UiTheme.COLORS.ACCENT_SUCCESS else UiTheme.COLORS.TEXT_MAIN
+			statusLbl.TextSize = 13
 			statusLbl.Font = Enum.Font.GothamBold
+			statusLbl.ZIndex = 35
 			statusLbl.Parent = topRow
 
 			if crew and crew.inCrew then
-				_addButton(topRow, "VERLASSEN", UDim2.fromOffset(155, 40), UDim2.new(1, -167, 0.5, -20), UiTheme.COLORS.RED, function()
-					Remotes.get("CrewAction"):FireServer("Leave")
-				end)
+				_addButton(
+					topRow,
+					"LeaveCrewBtn",
+					"VERLASSEN",
+					UDim2.fromOffset(160, 40),
+					UDim2.new(1, -172, 0.5, -20),
+					UiTheme.COLORS.ACCENT_DANGER,
+					UiTheme.COLORS.TEXT_MAIN,
+					UiTheme.COLORS.ACCENT_DANGER,
+					function()
+						Remotes.get("CrewAction"):FireServer("Leave")
+					end
+				)
 			else
-				_addButton(topRow, "CREW GRÜNDEN", UDim2.fromOffset(155, 40), UDim2.new(1, -167, 0.5, -20), UiTheme.COLORS.GREEN, function()
-					Remotes.get("CrewAction"):FireServer("Create")
-				end)
+				_addButton(
+					topRow,
+					"CreateCrewBtn",
+					"CREW GRÜNDEN",
+					UDim2.fromOffset(160, 40),
+					UDim2.new(1, -172, 0.5, -20),
+					UiTheme.COLORS.ACCENT_SUCCESS,
+					UiTheme.COLORS.BG_VOID,
+					UiTheme.COLORS.ACCENT_SUCCESS,
+					function()
+						Remotes.get("CrewAction"):FireServer("Create")
+					end
+				)
 			end
 
 			if crew then
-				for _, summary in ipairs(crew.availableCrews) do
-					local row = Instance.new("Frame")
-					row.Size = UDim2.new(1, -10, 0, 50)
-					row.BackgroundColor3 = UiTheme.COLORS.BG_CARD
-					row.Parent = content
-					UiTheme.stylePanel(row, nil, 8)
+				for idx, summary in ipairs(crew.availableCrews) do
+					local row = UiTheme.createRarityCard(
+						content,
+						"CrewRow_" .. tostring(summary.leaderUserId),
+						UiTheme.COLORS.ACCENT_MAGENTA,
+						UDim2.new(1, -4, 0, 54)
+					)
+					row.BackgroundColor3 = UiTheme.COLORS.BG_ELEVATED
+					row.LayoutOrder = idx + 1
 
 					local lbl = Instance.new("TextLabel")
-					lbl.Size = UDim2.new(1, -170, 1, 0)
-					lbl.Position = UDim2.fromOffset(12, 0)
+					lbl.Size = UDim2.new(1, -178, 1, 0)
+					lbl.Position = UDim2.fromOffset(14, 0)
 					lbl.BackgroundTransparency = 1
 					lbl.TextXAlignment = Enum.TextXAlignment.Left
+					lbl.TextTruncate = Enum.TextTruncate.AtEnd
 					lbl.Text = string.format("Crew von %s (%d/3)", summary.leaderName, summary.count)
 					lbl.TextColor3 = UiTheme.COLORS.TEXT_MAIN
-					lbl.TextScaled = true
+					lbl.TextSize = 14
 					lbl.Font = Enum.Font.GothamBold
+					lbl.ZIndex = 35
 					lbl.Parent = row
 
-					_addButton(row, "BEITRETEN", UDim2.fromOffset(145, 34), UDim2.new(1, -155, 0.5, -17), UiTheme.COLORS.CYAN, function()
-						Remotes.get("CrewAction"):FireServer("Join", summary.leaderUserId)
-					end)
+					_addButton(
+						row,
+						"JoinCrewBtn",
+						"BEITRETEN",
+						UDim2.fromOffset(148, 36),
+						UDim2.new(1, -158, 0.5, -18),
+						UiTheme.COLORS.ACCENT_CYAN,
+						UiTheme.COLORS.BG_VOID,
+						UiTheme.COLORS.ACCENT_CYAN,
+						function()
+							Remotes.get("CrewAction"):FireServer("Join", summary.leaderUserId)
+						end
+					)
 				end
 			end
 		end
@@ -280,21 +500,31 @@ function TradeModal.create(parent: Instance)
 		{ id = "Crews", label = "3-Spieler-Crews" },
 	}
 	local tabBtns: { [string]: TextButton } = {}
-	for _, t in ipairs(tabs) do
-		local b = Instance.new("TextButton")
-		b.Size = UDim2.fromOffset(200, 34)
-		b.BackgroundColor3 = if t.id == activeTab then UiTheme.COLORS.CYAN else UiTheme.COLORS.BG_CARD
-		b.Text = t.label
-		b.TextColor3 = Color3.fromRGB(255, 255, 255)
-		b.TextScaled = true
-		b.Font = Enum.Font.GothamBold
-		b.Parent = tabBar
-		Instance.new("UICorner", b).CornerRadius = UDim.new(0, 7)
-		UiTheme.addButtonJuice(b)
+	for idx, t in ipairs(tabs) do
+		local isSelected = t.id == activeTab
+		local b = UiTheme.createTacticalButton(
+			tabBar,
+			t.id .. "Tab",
+			t.label,
+			if isSelected then UiTheme.COLORS.ACCENT_CYAN else UiTheme.COLORS.BG_ELEVATED,
+			if isSelected then UiTheme.COLORS.BG_VOID else UiTheme.COLORS.TEXT_MAIN,
+			UDim2.fromOffset(210, 34),
+			if isSelected then UiTheme.COLORS.ACCENT_CYAN else UiTheme.COLORS.BG_CARD
+		)
+		b.LayoutOrder = idx
+		b.TextSize = 13
+		b.ZIndex = 34
+
 		b.Activated:Connect(function()
 			activeTab = t.id
 			for id, btn in pairs(tabBtns) do
-				btn.BackgroundColor3 = if id == activeTab then UiTheme.COLORS.CYAN else UiTheme.COLORS.BG_CARD
+				local active = id == activeTab
+				btn.BackgroundColor3 = if active then UiTheme.COLORS.ACCENT_CYAN else UiTheme.COLORS.BG_ELEVATED
+				btn.TextColor3 = if active then UiTheme.COLORS.BG_VOID else UiTheme.COLORS.TEXT_MAIN
+				local stroke = btn:FindFirstChildOfClass("UIStroke")
+				if stroke then
+					stroke.Color = if active then UiTheme.COLORS.ACCENT_CYAN else UiTheme.COLORS.BG_CARD
+				end
 			end
 			_render()
 		end)

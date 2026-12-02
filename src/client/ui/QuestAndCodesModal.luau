@@ -14,31 +14,68 @@ local QuestAndCodesModal = {}
 local _localPlayer = Players.LocalPlayer
 
 function QuestAndCodesModal.create(parent: Instance)
-	local shell = UiTheme.createModalShell(parent, "QUESTS, CODES & SETTINGS", UiTheme.COLORS.GREEN, UDim2.fromOffset(620, 420))
+	local shell = UiTheme.createModalShell(
+		parent,
+		"QUESTS, CODES & SETTINGS",
+		UiTheme.COLORS.ACCENT_SUCCESS,
+		UDim2.fromOffset(640, 440)
+	)
 	local body = shell.body
 
 	local tabBar = Instance.new("Frame")
-	tabBar.Size = UDim2.new(1, 0, 0, 36)
-	tabBar.BackgroundTransparency = 1
+	tabBar.Name = "TabBar"
+	tabBar.Size = UDim2.new(1, 0, 0, 38)
+	tabBar.BackgroundColor3 = UiTheme.COLORS.BG_GLASS
+	tabBar.BackgroundTransparency = 0.25
+	tabBar.ZIndex = 33
 	tabBar.Parent = body
+	Instance.new("UICorner", tabBar).CornerRadius = UiTheme.RADII.MD
+
+	local tabBarStroke = Instance.new("UIStroke")
+	tabBarStroke.Color = UiTheme.COLORS.BG_ELEVATED
+	tabBarStroke.Thickness = UiTheme.STROKES.HAIRLINE
+	tabBarStroke.Parent = tabBar
+
+	local tabPadding = Instance.new("UIPadding")
+	tabPadding.PaddingLeft = UDim.new(0, 4)
+	tabPadding.PaddingRight = UDim.new(0, 4)
+	tabPadding.PaddingTop = UDim.new(0, 4)
+	tabPadding.PaddingBottom = UDim.new(0, 4)
+	tabPadding.Parent = tabBar
 
 	local tabLayout = Instance.new("UIListLayout")
 	tabLayout.FillDirection = Enum.FillDirection.Horizontal
-	tabLayout.Padding = UDim.new(0, 8)
+	tabLayout.VerticalAlignment = Enum.VerticalAlignment.Center
+	tabLayout.Padding = UDim.new(0, 6)
 	tabLayout.Parent = tabBar
 
-	local content = Instance.new("Frame")
-	content.Size = UDim2.new(1, 0, 1, -44)
-	content.Position = UDim2.fromOffset(0, 44)
+	local content = Instance.new("ScrollingFrame")
+	content.Name = "ContentScroll"
+	content.Size = UDim2.new(1, 0, 1, -48)
+	content.Position = UDim2.fromOffset(0, 46)
 	content.BackgroundTransparency = 1
+	content.BorderSizePixel = 0
+	content.ScrollBarThickness = 6
+	content.ScrollBarImageColor3 = UiTheme.COLORS.ACCENT_SUCCESS
+	content.AutomaticCanvasSize = Enum.AutomaticSize.Y
+	content.CanvasSize = UDim2.fromScale(0, 0)
+	content.ZIndex = 33
 	content.Parent = body
+
+	local contentPad = Instance.new("UIPadding")
+	contentPad.PaddingRight = UDim.new(0, 8)
+	contentPad.PaddingTop = UDim.new(0, 2)
+	contentPad.PaddingBottom = UDim.new(0, 4)
+	contentPad.Parent = content
 
 	local activeTab = "Quests"
 	local latestState: Remotes.PlayerStatePayload? = nil
 
 	local function _clearContent(): ()
 		for _, child in ipairs(content:GetChildren()) do
-			child:Destroy()
+			if not child:IsA("UIPadding") then
+				child:Destroy()
+			end
 		end
 	end
 
@@ -49,6 +86,7 @@ function QuestAndCodesModal.create(parent: Instance)
 		if activeTab == "Quests" then
 			local layout = Instance.new("UIListLayout")
 			layout.Padding = UDim.new(0, 10)
+			layout.SortOrder = Enum.SortOrder.LayoutOrder
 			layout.Parent = content
 
 			for _, qId in ipairs(GadgetConfig.QUEST_ORDER) do
@@ -58,47 +96,67 @@ function QuestAndCodesModal.create(parent: Instance)
 				local claimed = if qStatus then qStatus.claimed else false
 				local ready = prog >= def.target and not claimed
 
-				local row = Instance.new("Frame")
-				row.Size = UDim2.new(1, 0, 0, 72)
-				row.BackgroundColor3 = UiTheme.COLORS.BG_CARD
-				row.Parent = content
-				UiTheme.stylePanel(row, if ready then UiTheme.COLORS.GREEN else nil, 10)
+				local rowAccent = if claimed
+					then UiTheme.COLORS.BG_ELEVATED
+					elseif ready then UiTheme.COLORS.ACCENT_SUCCESS
+					else UiTheme.COLORS.ACCENT_CYAN
+
+				local row = UiTheme.createRarityCard(content, "Quest_" .. qId, rowAccent, UDim2.new(1, 0, 0, 76))
 
 				local titleLbl = Instance.new("TextLabel")
-				titleLbl.Size = UDim2.new(1, -160, 0, 26)
-				titleLbl.Position = UDim2.fromOffset(12, 8)
+				titleLbl.Size = UDim2.new(1, -168, 0, 24)
+				titleLbl.Position = UDim2.fromOffset(16, 10)
 				titleLbl.BackgroundTransparency = 1
 				titleLbl.TextXAlignment = Enum.TextXAlignment.Left
 				titleLbl.Text = string.format("%s (%d / %d) — Belohnung: +$%d", def.displayName, prog, def.target, def.rewardCash)
 				titleLbl.TextColor3 = UiTheme.COLORS.TEXT_MAIN
-				titleLbl.TextScaled = true
-				titleLbl.Font = Enum.Font.GothamBold
+				titleLbl.TextSize = 14
+				titleLbl.TextTruncate = Enum.TextTruncate.AtEnd
+				titleLbl.Font = Enum.Font.GothamBlack
+				titleLbl.ZIndex = 35
 				titleLbl.Parent = row
 
 				local barBg = Instance.new("Frame")
-				barBg.Size = UDim2.new(1, -160, 0, 12)
-				barBg.Position = UDim2.fromOffset(12, 42)
-				barBg.BackgroundColor3 = UiTheme.COLORS.BG_DARK
+				barBg.Size = UDim2.new(1, -168, 0, 14)
+				barBg.Position = UDim2.fromOffset(16, 44)
+				barBg.BackgroundColor3 = UiTheme.COLORS.BG_VOID
+				barBg.ZIndex = 35
 				barBg.Parent = row
-				Instance.new("UICorner", barBg).CornerRadius = UDim.new(0, 6)
+				Instance.new("UICorner", barBg).CornerRadius = UiTheme.RADII.SM
+
+				local barStroke = Instance.new("UIStroke")
+				barStroke.Color = UiTheme.COLORS.BG_ELEVATED
+				barStroke.Thickness = UiTheme.STROKES.HAIRLINE
+				barStroke.Parent = barBg
 
 				local fill = Instance.new("Frame")
 				fill.Size = UDim2.fromScale(math.clamp(prog / def.target, 0, 1), 1)
-				fill.BackgroundColor3 = UiTheme.COLORS.GREEN
+				fill.BackgroundColor3 = if claimed then UiTheme.COLORS.TEXT_DIM else UiTheme.COLORS.ACCENT_SUCCESS
+				fill.BorderSizePixel = 0
+				fill.ZIndex = 36
 				fill.Parent = barBg
-				Instance.new("UICorner", fill).CornerRadius = UDim.new(0, 6)
+				Instance.new("UICorner", fill).CornerRadius = UiTheme.RADII.SM
 
-				local claimBtn = Instance.new("TextButton")
-				claimBtn.Size = UDim2.fromOffset(126, 40)
-				claimBtn.Position = UDim2.new(1, -138, 0.5, -20)
-				claimBtn.BackgroundColor3 = if claimed then UiTheme.COLORS.BG_PANEL elseif ready then UiTheme.COLORS.GREEN else Color3.fromRGB(65, 72, 86)
-				claimBtn.Text = if claimed then "ABGEHOLT" elseif ready then "ABHOLEN!" else "IN ARBEIT"
-				claimBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
-				claimBtn.TextScaled = true
-				claimBtn.Font = Enum.Font.GothamBold
-				claimBtn.Parent = row
-				Instance.new("UICorner", claimBtn).CornerRadius = UDim.new(0, 8)
-				UiTheme.addButtonJuice(claimBtn)
+				local claimBg = if claimed
+					then UiTheme.COLORS.BG_PANEL
+					elseif ready then UiTheme.COLORS.ACCENT_SUCCESS
+					else UiTheme.COLORS.BG_ELEVATED
+				local claimTxtColor = if ready then UiTheme.COLORS.BG_VOID else UiTheme.COLORS.TEXT_DIM
+				local claimText = if claimed then "ABGEHOLT" elseif ready then "ABHOLEN!" else "IN ARBEIT"
+
+				local claimBtn = UiTheme.createTacticalButton(
+					row,
+					"ClaimBtn",
+					claimText,
+					claimBg,
+					claimTxtColor,
+					UDim2.fromOffset(132, 42),
+					claimBg
+				)
+				claimBtn.Position = UDim2.new(1, -144, 0.5, -21)
+				claimBtn.TextSize = 13
+				claimBtn.TextTruncate = Enum.TextTruncate.AtEnd
+				claimBtn.ZIndex = 36
 				claimBtn.Activated:Connect(function()
 					if ready then
 						Remotes.get("ClaimQuest"):FireServer(qId)
@@ -106,17 +164,19 @@ function QuestAndCodesModal.create(parent: Instance)
 				end)
 			end
 
-			local friendBtn = Instance.new("TextButton")
-			friendBtn.Size = UDim2.new(1, 0, 0, 44)
-			friendBtn.BackgroundColor3 = Color3.fromRGB(55, 120, 210)
 			local bonusPct = if state then state.friendBonusPercent else 0
-			friendBtn.Text = string.format("FREUND EINLADEN (Aktiver Bonus: +%d%% Cash)", bonusPct)
-			friendBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
-			friendBtn.TextScaled = true
-			friendBtn.Font = Enum.Font.GothamBold
-			friendBtn.Parent = content
-			Instance.new("UICorner", friendBtn).CornerRadius = UDim.new(0, 8)
-			UiTheme.addButtonJuice(friendBtn)
+			local friendBtn = UiTheme.createTacticalButton(
+				content,
+				"InviteFriendBtn",
+				string.format("FREUND EINLADEN (Aktiver Bonus: +%d%% Cash)", bonusPct),
+				UiTheme.COLORS.ACCENT_CYAN,
+				UiTheme.COLORS.BG_VOID,
+				UDim2.new(1, 0, 0, 46),
+				UiTheme.COLORS.ACCENT_CYAN
+			)
+			friendBtn.TextSize = 14
+			friendBtn.TextTruncate = Enum.TextTruncate.AtEnd
+			friendBtn.ZIndex = 35
 			friendBtn.Activated:Connect(function()
 				pcall(function()
 					SocialService:PromptGameInvite(_localPlayer)
@@ -124,37 +184,56 @@ function QuestAndCodesModal.create(parent: Instance)
 			end)
 		elseif activeTab == "Codes" then
 			local info = Instance.new("TextLabel")
-			info.Size = UDim2.new(1, 0, 0, 32)
+			info.Size = UDim2.new(1, 0, 0, 36)
 			info.BackgroundTransparency = 1
 			info.Text = "Gib Promo-Codes aus TikTok & Launch-Clips ein (z. B. LAUNCH100, TIKTOK250):"
 			info.TextColor3 = UiTheme.COLORS.TEXT_DIM
-			info.TextScaled = true
-			info.Font = Enum.Font.Gotham
+			info.TextSize = 13
+			info.TextWrapped = true
+			info.TextTruncate = Enum.TextTruncate.AtEnd
+			info.Font = Enum.Font.GothamBold
+			info.ZIndex = 34
 			info.Parent = content
 
 			local box = Instance.new("TextBox")
-			box.Size = UDim2.new(1, 0, 0, 48)
-			box.Position = UDim2.fromOffset(0, 46)
-			box.BackgroundColor3 = UiTheme.COLORS.BG_CARD
+			box.Size = UDim2.new(1, 0, 0, 50)
+			box.Position = UDim2.fromOffset(0, 48)
+			box.BackgroundColor3 = UiTheme.COLORS.BG_VOID
 			box.PlaceholderText = "Code hier eintippen..."
+			box.PlaceholderColor3 = UiTheme.COLORS.TEXT_DIM
 			box.Text = ""
-			box.TextColor3 = Color3.fromRGB(255, 255, 255)
-			box.TextSize = 20
-			box.Font = Enum.Font.GothamBold
+			box.TextColor3 = UiTheme.COLORS.TEXT_MAIN
+			box.TextSize = 18
+			box.Font = Enum.Font.GothamBlack
+			box.ClearTextOnFocus = false
+			box.ZIndex = 34
 			box.Parent = content
-			UiTheme.stylePanel(box, UiTheme.COLORS.CYAN, 8)
+			Instance.new("UICorner", box).CornerRadius = UiTheme.RADII.MD
 
-			local redeemBtn = Instance.new("TextButton")
-			redeemBtn.Size = UDim2.fromOffset(220, 46)
-			redeemBtn.Position = UDim2.new(0.5, -110, 0, 110)
-			redeemBtn.BackgroundColor3 = UiTheme.COLORS.GREEN
-			redeemBtn.Text = "CODE EINLÖSEN"
-			redeemBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
-			redeemBtn.TextScaled = true
-			redeemBtn.Font = Enum.Font.GothamBold
-			redeemBtn.Parent = content
-			Instance.new("UICorner", redeemBtn).CornerRadius = UDim.new(0, 8)
-			UiTheme.addButtonJuice(redeemBtn)
+			local boxStroke = Instance.new("UIStroke")
+			boxStroke.Color = UiTheme.COLORS.ACCENT_CYAN
+			boxStroke.Thickness = UiTheme.STROKES.PANEL
+			boxStroke.Transparency = 0.2
+			boxStroke.Parent = box
+
+			local boxPad = Instance.new("UIPadding")
+			boxPad.PaddingLeft = UDim.new(0, 12)
+			boxPad.PaddingRight = UDim.new(0, 12)
+			boxPad.Parent = box
+
+			local redeemBtn = UiTheme.createTacticalButton(
+				content,
+				"RedeemBtn",
+				"CODE EINLÖSEN",
+				UiTheme.COLORS.ACCENT_SUCCESS,
+				UiTheme.COLORS.BG_VOID,
+				UDim2.fromOffset(240, 48),
+				UiTheme.COLORS.ACCENT_SUCCESS
+			)
+			redeemBtn.Position = UDim2.new(0.5, -120, 0, 114)
+			redeemBtn.TextSize = 15
+			redeemBtn.TextTruncate = Enum.TextTruncate.AtEnd
+			redeemBtn.ZIndex = 35
 			redeemBtn.Activated:Connect(function()
 				if box.Text ~= "" then
 					Remotes.get("RedeemCode"):FireServer(box.Text)
@@ -167,40 +246,47 @@ function QuestAndCodesModal.create(parent: Instance)
 			sfxLbl.BackgroundTransparency = 1
 			sfxLbl.Text = string.format("SFX-Lautstärke: %d%%", math.round(UiTheme.getSfxVolume() * 100))
 			sfxLbl.TextColor3 = UiTheme.COLORS.TEXT_MAIN
-			sfxLbl.TextScaled = true
-			sfxLbl.Font = Enum.Font.GothamBold
+			sfxLbl.TextSize = 15
+			sfxLbl.TextTruncate = Enum.TextTruncate.AtEnd
+			sfxLbl.Font = Enum.Font.GothamBlack
+			sfxLbl.ZIndex = 34
 			sfxLbl.Parent = content
 
 			local volPresets = { 0, 0.5, 1.0 }
 			for idx, val in ipairs(volPresets) do
-				local b = Instance.new("TextButton")
-				b.Size = UDim2.fromOffset(140, 40)
-				b.Position = UDim2.fromOffset(50 + (idx - 1) * 165, 40)
-				b.BackgroundColor3 = if math.abs(UiTheme.getSfxVolume() - val) < 0.05 then UiTheme.COLORS.CYAN else UiTheme.COLORS.BG_CARD
-				b.Text = string.format("%d%%", math.round(val * 100))
-				b.TextColor3 = Color3.fromRGB(255, 255, 255)
-				b.TextScaled = true
-				b.Font = Enum.Font.GothamBold
-				b.Parent = content
-				Instance.new("UICorner", b).CornerRadius = UDim.new(0, 8)
-				UiTheme.addButtonJuice(b)
+				local isSelected = math.abs(UiTheme.getSfxVolume() - val) < 0.05
+				local b = UiTheme.createTacticalButton(
+					content,
+					"VolPreset_" .. tostring(idx),
+					string.format("%d%%", math.round(val * 100)),
+					if isSelected then UiTheme.COLORS.ACCENT_CYAN else UiTheme.COLORS.BG_ELEVATED,
+					if isSelected then UiTheme.COLORS.BG_VOID else UiTheme.COLORS.TEXT_MAIN,
+					UDim2.fromOffset(150, 42),
+					if isSelected then UiTheme.COLORS.ACCENT_CYAN else UiTheme.COLORS.BG_CARD
+				)
+				b.Position = UDim2.fromOffset(52 + (idx - 1) * 170, 42)
+				b.TextSize = 14
+				b.ZIndex = 35
 				b.Activated:Connect(function()
 					UiTheme.setSfxVolume(val)
 					_render()
 				end)
 			end
 
-			local gfxBtn = Instance.new("TextButton")
-			gfxBtn.Size = UDim2.fromOffset(320, 48)
-			gfxBtn.Position = UDim2.new(0.5, -160, 0, 110)
-			gfxBtn.BackgroundColor3 = if UiTheme.isLowGraphics() then UiTheme.COLORS.OCHRE else UiTheme.COLORS.BG_CARD
-			gfxBtn.Text = if UiTheme.isLowGraphics() then "Low-Graphics (Mobile): AN" else "Low-Graphics (Mobile): AUS"
-			gfxBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
-			gfxBtn.TextScaled = true
-			gfxBtn.Font = Enum.Font.GothamBold
-			gfxBtn.Parent = content
-			Instance.new("UICorner", gfxBtn).CornerRadius = UDim.new(0, 8)
-			UiTheme.addButtonJuice(gfxBtn)
+			local lowGfx = UiTheme.isLowGraphics()
+			local gfxBtn = UiTheme.createTacticalButton(
+				content,
+				"LowGfxBtn",
+				if lowGfx then "Low-Graphics (Mobile): AN" else "Low-Graphics (Mobile): AUS",
+				if lowGfx then UiTheme.COLORS.ACCENT_AMBER else UiTheme.COLORS.BG_ELEVATED,
+				if lowGfx then UiTheme.COLORS.BG_VOID else UiTheme.COLORS.TEXT_MAIN,
+				UDim2.fromOffset(340, 48),
+				if lowGfx then UiTheme.COLORS.ACCENT_AMBER else UiTheme.COLORS.BG_CARD
+			)
+			gfxBtn.Position = UDim2.new(0.5, -170, 0, 114)
+			gfxBtn.TextSize = 14
+			gfxBtn.TextTruncate = Enum.TextTruncate.AtEnd
+			gfxBtn.ZIndex = 35
 			gfxBtn.Activated:Connect(function()
 				UiTheme.setLowGraphics(not UiTheme.isLowGraphics())
 				_render()
@@ -215,20 +301,30 @@ function QuestAndCodesModal.create(parent: Instance)
 	}
 	local tabBtns: { [string]: TextButton } = {}
 	for _, t in ipairs(tabs) do
-		local b = Instance.new("TextButton")
-		b.Size = UDim2.fromOffset(180, 34)
-		b.BackgroundColor3 = if t.id == activeTab then UiTheme.COLORS.GREEN else UiTheme.COLORS.BG_CARD
-		b.Text = t.label
-		b.TextColor3 = Color3.fromRGB(255, 255, 255)
-		b.TextScaled = true
+		local isActive = t.id == activeTab
+		local b = UiTheme.createTacticalButton(
+			tabBar,
+			"Tab_" .. t.id,
+			t.label,
+			if isActive then UiTheme.COLORS.ACCENT_SUCCESS else UiTheme.COLORS.BG_ELEVATED,
+			if isActive then UiTheme.COLORS.BG_VOID else UiTheme.COLORS.TEXT_MAIN,
+			UDim2.fromOffset(188, 30),
+			if isActive then UiTheme.COLORS.ACCENT_SUCCESS else UiTheme.COLORS.BG_CARD
+		)
 		b.Font = Enum.Font.GothamBold
-		b.Parent = tabBar
-		Instance.new("UICorner", b).CornerRadius = UDim.new(0, 7)
-		UiTheme.addButtonJuice(b)
+		b.TextSize = 13
+		b.TextTruncate = Enum.TextTruncate.AtEnd
+		b.ZIndex = 34
 		b.Activated:Connect(function()
 			activeTab = t.id
 			for id, btn in pairs(tabBtns) do
-				btn.BackgroundColor3 = if id == activeTab then UiTheme.COLORS.GREEN else UiTheme.COLORS.BG_CARD
+				local sel = id == activeTab
+				btn.BackgroundColor3 = if sel then UiTheme.COLORS.ACCENT_SUCCESS else UiTheme.COLORS.BG_ELEVATED
+				btn.TextColor3 = if sel then UiTheme.COLORS.BG_VOID else UiTheme.COLORS.TEXT_MAIN
+				local st = btn:FindFirstChildOfClass("UIStroke")
+				if st then
+					st.Color = if sel then UiTheme.COLORS.ACCENT_SUCCESS else UiTheme.COLORS.BG_CARD
+				end
 			end
 			_render()
 		end)

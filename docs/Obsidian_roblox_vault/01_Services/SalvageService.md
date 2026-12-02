@@ -3,14 +3,14 @@ tags: [service, server]
 layer: server
 status: active
 source: src/server/services/SalvageService.luau
-loc: 649
+loc: 717
 security_audit: true
 player_removing_cleanup: true
 ---
 
 # SalvageService
 
-> **Layer:** Server Service | **Source:** `src/server/services/SalvageService.luau` | **LOC:** 649 | **Dashboard:** [[00_Dashboard]]
+> **Layer:** Server Service | **Source:** `src/server/services/SalvageService.luau` | **LOC:** 717 | **Dashboard:** [[00_Dashboard]]
 
 ## Security & Lifecycle
 

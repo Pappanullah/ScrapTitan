@@ -17,8 +17,8 @@ function SeasonPassModal.create(parent: Instance)
 	local shell = UiTheme.createModalShell(
 		parent,
 		"SCRAP-PASS & RELIKT-SCHMIEDE",
-		UiTheme.COLORS.CYAN,
-		UDim2.fromOffset(740, 490)
+		UiTheme.COLORS.ACCENT_CYAN,
+		UDim2.fromOffset(740, 500)
 	)
 	local body = shell.body
 
@@ -26,7 +26,7 @@ function SeasonPassModal.create(parent: Instance)
 	tabBar.Name = "TabBar"
 	tabBar.Size = UDim2.new(1, 0, 0, 36)
 	tabBar.BackgroundTransparency = 1
-	tabBar.ZIndex = 32
+	tabBar.ZIndex = 33
 	tabBar.Parent = body
 
 	local tabLayout = Instance.new("UIListLayout")
@@ -40,7 +40,7 @@ function SeasonPassModal.create(parent: Instance)
 	content.Size = UDim2.new(1, 0, 1, -44)
 	content.Position = UDim2.fromOffset(0, 44)
 	content.BackgroundTransparency = 1
-	content.ZIndex = 32
+	content.ZIndex = 33
 	content.Parent = body
 
 	local activeTab: TabId = "Pass"
@@ -56,11 +56,11 @@ function SeasonPassModal.create(parent: Instance)
 	local function _updateTabStyles(): ()
 		for id, btn in pairs(tabButtons) do
 			local isSelected = id == activeTab
-			btn.BackgroundColor3 = if isSelected then UiTheme.COLORS.CYAN else UiTheme.COLORS.BG_CARD
-			btn.TextColor3 = if isSelected then UiTheme.COLORS.BG_DARK else UiTheme.COLORS.TEXT_MAIN
+			btn.BackgroundColor3 = if isSelected then UiTheme.COLORS.ACCENT_CYAN else UiTheme.COLORS.BG_ELEVATED
+			btn.TextColor3 = if isSelected then UiTheme.COLORS.BG_VOID else UiTheme.COLORS.TEXT_MAIN
 			local stroke = btn:FindFirstChildOfClass("UIStroke")
 			if stroke then
-				stroke.Color = if isSelected then UiTheme.COLORS.CYAN else Color3.fromRGB(62, 72, 90)
+				stroke.Color = if isSelected then UiTheme.COLORS.ACCENT_CYAN else UiTheme.COLORS.BG_CARD
 			end
 		end
 	end
@@ -72,20 +72,26 @@ function SeasonPassModal.create(parent: Instance)
 
 		local summaryCard = Instance.new("Frame")
 		summaryCard.Name = "SummaryCard"
-		summaryCard.Size = UDim2.new(1, 0, 0, 64)
-		summaryCard.BackgroundColor3 = UiTheme.COLORS.BG_PANEL
+		summaryCard.Size = UDim2.new(1, 0, 0, 66)
+		summaryCard.BackgroundColor3 = UiTheme.COLORS.BG_ELEVATED
 		summaryCard.ZIndex = 33
 		summaryCard.Parent = content
-		UiTheme.stylePanel(summaryCard, UiTheme.COLORS.CYAN, 10)
+		Instance.new("UICorner", summaryCard).CornerRadius = UiTheme.RADII.MD
+
+		local summaryStroke = Instance.new("UIStroke")
+		summaryStroke.Color = UiTheme.COLORS.ACCENT_CYAN
+		summaryStroke.Thickness = UiTheme.STROKES.HAIRLINE
+		summaryStroke.Transparency = 0.25
+		summaryStroke.Parent = summaryCard
 
 		local tierLbl = Instance.new("TextLabel")
-		tierLbl.Size = UDim2.new(0.5, -12, 0, 26)
+		tierLbl.Size = UDim2.new(0.5, -14, 0, 26)
 		tierLbl.Position = UDim2.fromOffset(14, 8)
 		tierLbl.BackgroundTransparency = 1
 		tierLbl.Font = Enum.Font.GothamBlack
 		tierLbl.TextSize = 18
 		tierLbl.TextXAlignment = Enum.TextXAlignment.Left
-		tierLbl.TextColor3 = UiTheme.COLORS.CYAN
+		tierLbl.TextColor3 = UiTheme.COLORS.ACCENT_CYAN
 		tierLbl.Text = string.format("Tier %d / %d", currentTier, SeasonPassConfig.MAX_TIER)
 		tierLbl.ZIndex = 34
 		tierLbl.Parent = summaryCard
@@ -97,7 +103,7 @@ function SeasonPassModal.create(parent: Instance)
 		xpLbl.Font = Enum.Font.GothamBold
 		xpLbl.TextSize = 13
 		xpLbl.TextXAlignment = Enum.TextXAlignment.Right
-		xpLbl.TextColor3 = UiTheme.COLORS.TEXT_DIM
+		xpLbl.TextColor3 = if isMaxTier then UiTheme.COLORS.ACCENT_GOLD else UiTheme.COLORS.TEXT_DIM
 		xpLbl.Text = if isMaxTier
 			then "MAX TIER ERREICHT!"
 			else string.format("%d / %d XP bis Tier %d", xpInTier, xpNeed, currentTier + 1)
@@ -106,29 +112,29 @@ function SeasonPassModal.create(parent: Instance)
 
 		local barBg = Instance.new("Frame")
 		barBg.Size = UDim2.new(1, -28, 0, 14)
-		barBg.Position = UDim2.fromOffset(14, 40)
-		barBg.BackgroundColor3 = UiTheme.COLORS.BG_DARK
+		barBg.Position = UDim2.fromOffset(14, 42)
+		barBg.BackgroundColor3 = UiTheme.COLORS.BG_VOID
 		barBg.ZIndex = 34
 		barBg.Parent = summaryCard
-		Instance.new("UICorner", barBg).CornerRadius = UDim.new(0, 7)
+		Instance.new("UICorner", barBg).CornerRadius = UiTheme.RADII.PILL
 
 		local fillRatio = if isMaxTier then 1 else math.clamp(xpInTier / math.max(1, xpNeed), 0, 1)
 		local barFill = Instance.new("Frame")
 		barFill.Size = UDim2.fromScale(fillRatio, 1)
-		barFill.BackgroundColor3 = UiTheme.COLORS.CYAN
+		barFill.BackgroundColor3 = if isMaxTier then UiTheme.COLORS.ACCENT_GOLD else UiTheme.COLORS.ACCENT_CYAN
 		barFill.ZIndex = 35
 		barFill.Parent = barBg
-		Instance.new("UICorner", barFill).CornerRadius = UDim.new(0, 7)
+		Instance.new("UICorner", barFill).CornerRadius = UiTheme.RADII.PILL
 
 		local listScroll = Instance.new("ScrollingFrame")
 		listScroll.Name = "TierList"
-		listScroll.Size = UDim2.new(1, 0, 1, -72)
-		listScroll.Position = UDim2.fromOffset(0, 72)
+		listScroll.Size = UDim2.new(1, 0, 1, -74)
+		listScroll.Position = UDim2.fromOffset(0, 74)
 		listScroll.BackgroundTransparency = 1
 		listScroll.BorderSizePixel = 0
 		listScroll.ScrollBarThickness = 6
-		listScroll.ScrollBarImageColor3 = UiTheme.COLORS.CYAN
-		listScroll.CanvasSize = UDim2.new(0, 0, 0, 0)
+		listScroll.ScrollBarImageColor3 = UiTheme.COLORS.ACCENT_CYAN
+		listScroll.CanvasSize = UDim2.fromScale(0, 0)
 		listScroll.AutomaticCanvasSize = Enum.AutomaticSize.Y
 		listScroll.ZIndex = 33
 		listScroll.Parent = content
@@ -151,26 +157,42 @@ function SeasonPassModal.create(parent: Instance)
 			local claimed = if claimedMap then claimedMap[tostring(t)] == true else false
 			local canClaim = unlocked and not claimed
 
-			local row = Instance.new("Frame")
-			row.Name = "Tier_" .. tostring(t)
-			row.LayoutOrder = t
-			row.Size = UDim2.new(1, 0, 0, 56)
-			row.BackgroundColor3 = UiTheme.COLORS.BG_CARD
-			row.ZIndex = 34
-			row.Parent = listScroll
 			local rowAccent = if canClaim
-				then UiTheme.COLORS.GREEN
-				elseif claimed then reward.color
-				else nil
-			UiTheme.stylePanel(row, rowAccent, 8)
+				then UiTheme.COLORS.ACCENT_GOLD
+				elseif claimed then UiTheme.COLORS.ACCENT_SUCCESS
+				else UiTheme.COLORS.BG_ELEVATED
+
+			local row = UiTheme.createRarityCard(
+				listScroll,
+				"Tier_" .. tostring(t),
+				rowAccent,
+				UDim2.new(1, 0, 0, 58)
+			)
+			row.LayoutOrder = t
+			row.BackgroundColor3 = if canClaim
+				then UiTheme.COLORS.BG_ELEVATED
+				elseif claimed then UiTheme.COLORS.BG_GLASS
+				else UiTheme.COLORS.BG_DARK
+
+			local rowStroke = row:FindFirstChildOfClass("UIStroke")
+			if rowStroke then
+				rowStroke.Thickness = if canClaim then UiTheme.STROKES.PANEL else UiTheme.STROKES.HAIRLINE
+				rowStroke.Transparency = if canClaim then 0.05 elseif claimed then 0.25 else 0.55
+			end
 
 			local tierBadge = Instance.new("Frame")
-			tierBadge.Size = UDim2.fromOffset(76, 36)
-			tierBadge.Position = UDim2.new(0, 10, 0.5, -18)
-			tierBadge.BackgroundColor3 = UiTheme.COLORS.BG_PANEL
+			tierBadge.Size = UDim2.fromOffset(78, 36)
+			tierBadge.Position = UDim2.new(0, 12, 0.5, -18)
+			tierBadge.BackgroundColor3 = UiTheme.COLORS.BG_GLASS
 			tierBadge.ZIndex = 35
 			tierBadge.Parent = row
-			UiTheme.stylePanel(tierBadge, reward.color, 6)
+			Instance.new("UICorner", tierBadge).CornerRadius = UiTheme.RADII.SM
+
+			local badgeStroke = Instance.new("UIStroke")
+			badgeStroke.Color = reward.color
+			badgeStroke.Thickness = UiTheme.STROKES.HAIRLINE
+			badgeStroke.Transparency = 0.25
+			badgeStroke.Parent = tierBadge
 
 			local tierNumLbl = Instance.new("TextLabel")
 			tierNumLbl.Size = UDim2.fromScale(1, 1)
@@ -183,8 +205,8 @@ function SeasonPassModal.create(parent: Instance)
 			tierNumLbl.Parent = tierBadge
 
 			local rewardLbl = Instance.new("TextLabel")
-			rewardLbl.Size = UDim2.new(1, -246, 1, 0)
-			rewardLbl.Position = UDim2.fromOffset(98, 0)
+			rewardLbl.Size = UDim2.new(1, -252, 1, 0)
+			rewardLbl.Position = UDim2.fromOffset(102, 0)
 			rewardLbl.BackgroundTransparency = 1
 			rewardLbl.Font = Enum.Font.GothamBold
 			rewardLbl.TextSize = 15
@@ -195,31 +217,35 @@ function SeasonPassModal.create(parent: Instance)
 			rewardLbl.ZIndex = 35
 			rewardLbl.Parent = row
 
-			local statusBtn = Instance.new("TextButton")
-			statusBtn.Size = UDim2.fromOffset(132, 36)
-			statusBtn.Position = UDim2.new(1, -142, 0.5, -18)
-			statusBtn.Font = Enum.Font.GothamBold
-			statusBtn.TextSize = 13
-			statusBtn.ZIndex = 35
-			statusBtn.Parent = row
+			local btnBg = if canClaim
+				then UiTheme.COLORS.ACCENT_SUCCESS
+				elseif claimed then UiTheme.COLORS.BG_PANEL
+				else UiTheme.COLORS.BG_ELEVATED
+			local btnTextCol = if canClaim
+				then UiTheme.COLORS.BG_VOID
+				elseif claimed then UiTheme.COLORS.ACCENT_SUCCESS
+				else UiTheme.COLORS.TEXT_DIM
+			local btnBorder = if canClaim
+				then UiTheme.COLORS.ACCENT_GOLD
+				elseif claimed then UiTheme.COLORS.ACCENT_SUCCESS
+				else UiTheme.COLORS.BG_CARD
+			local btnText = if canClaim
+				then "ABHOLEN"
+				elseif claimed then "ABGEHOLT ✓"
+				else "GESPERRT"
 
-			if claimed then
-				statusBtn.BackgroundColor3 = UiTheme.COLORS.BG_PANEL
-				statusBtn.TextColor3 = UiTheme.COLORS.GREEN
-				statusBtn.Text = "ABGEHOLT ✓"
-				UiTheme.stylePanel(statusBtn, UiTheme.COLORS.GREEN, 8)
-			elseif canClaim then
-				statusBtn.BackgroundColor3 = UiTheme.COLORS.GREEN
-				statusBtn.TextColor3 = UiTheme.COLORS.BG_DARK
-				statusBtn.Text = "ABHOLEN"
-				UiTheme.stylePanel(statusBtn, UiTheme.COLORS.GREEN, 8)
-			else
-				statusBtn.BackgroundColor3 = Color3.fromRGB(52, 58, 70)
-				statusBtn.TextColor3 = UiTheme.COLORS.TEXT_DIM
-				statusBtn.Text = "GESPERRT"
-				UiTheme.stylePanel(statusBtn, nil, 8)
-			end
-			UiTheme.addButtonJuice(statusBtn)
+			local statusBtn = UiTheme.createTacticalButton(
+				row,
+				"StatusButton",
+				btnText,
+				btnBg,
+				btnTextCol,
+				UDim2.fromOffset(132, 36),
+				btnBorder
+			)
+			statusBtn.Position = UDim2.new(1, -142, 0.5, -18)
+			statusBtn.TextSize = 13
+			statusBtn.ZIndex = 36
 
 			statusBtn.Activated:Connect(function()
 				if canClaim then
@@ -232,26 +258,31 @@ function SeasonPassModal.create(parent: Instance)
 	local function _renderRelicsTab(state: Remotes.PlayerStatePayload?): ()
 		local topBar = Instance.new("Frame")
 		topBar.Name = "RelicTopBar"
-		topBar.Size = UDim2.new(1, 0, 0, 52)
-		topBar.BackgroundColor3 = UiTheme.COLORS.BG_PANEL
+		topBar.Size = UDim2.new(1, 0, 0, 54)
+		topBar.BackgroundColor3 = UiTheme.COLORS.BG_ELEVATED
 		topBar.ZIndex = 33
 		topBar.Parent = content
-		UiTheme.stylePanel(topBar, UiTheme.COLORS.CYAN, 10)
+		Instance.new("UICorner", topBar).CornerRadius = UiTheme.RADII.MD
+
+		local topStroke = Instance.new("UIStroke")
+		topStroke.Color = UiTheme.COLORS.ACCENT_CYAN
+		topStroke.Thickness = UiTheme.STROKES.HAIRLINE
+		topStroke.Transparency = 0.25
+		topStroke.Parent = topBar
 
 		local canAfford = if state then state.cash >= RelicConfig.CRAFT_COST else true
-		local craftBtn = Instance.new("TextButton")
-		craftBtn.Name = "CraftRelicButton"
-		craftBtn.Size = UDim2.fromOffset(250, 36)
-		craftBtn.Position = UDim2.fromOffset(10, 8)
-		craftBtn.BackgroundColor3 = if canAfford then UiTheme.COLORS.OCHRE else Color3.fromRGB(68, 74, 86)
-		craftBtn.TextColor3 = if canAfford then UiTheme.COLORS.BG_DARK else UiTheme.COLORS.TEXT_DIM
-		craftBtn.Font = Enum.Font.GothamBlack
+		local craftBtn = UiTheme.createTacticalButton(
+			topBar,
+			"CraftRelicButton",
+			string.format("RELIKT SCHMIEDEN ($%d)", RelicConfig.CRAFT_COST),
+			if canAfford then UiTheme.COLORS.ACCENT_AMBER else UiTheme.COLORS.BG_PANEL,
+			if canAfford then UiTheme.COLORS.BG_VOID else UiTheme.COLORS.TEXT_DIM,
+			UDim2.fromOffset(254, 36),
+			if canAfford then UiTheme.COLORS.ACCENT_GOLD else UiTheme.COLORS.BG_CARD
+		)
+		craftBtn.Position = UDim2.fromOffset(10, 9)
 		craftBtn.TextSize = 14
-		craftBtn.Text = string.format("RELIKT SCHMIEDEN ($%d)", RelicConfig.CRAFT_COST)
-		craftBtn.ZIndex = 34
-		craftBtn.Parent = topBar
-		UiTheme.stylePanel(craftBtn, if canAfford then UiTheme.COLORS.OCHRE else nil, 8)
-		UiTheme.addButtonJuice(craftBtn)
+		craftBtn.ZIndex = 35
 		craftBtn.Activated:Connect(function()
 			Remotes.get("CraftRelic"):FireServer()
 		end)
@@ -260,13 +291,13 @@ function SeasonPassModal.create(parent: Instance)
 		local equippedCount = #equippedList
 
 		local equippedLbl = Instance.new("TextLabel")
-		equippedLbl.Size = UDim2.new(1, -280, 1, 0)
-		equippedLbl.Position = UDim2.fromOffset(270, 0)
+		equippedLbl.Size = UDim2.new(1, -284, 1, 0)
+		equippedLbl.Position = UDim2.fromOffset(274, 0)
 		equippedLbl.BackgroundTransparency = 1
 		equippedLbl.Font = Enum.Font.GothamBold
 		equippedLbl.TextSize = 15
 		equippedLbl.TextXAlignment = Enum.TextXAlignment.Right
-		equippedLbl.TextColor3 = UiTheme.COLORS.CYAN
+		equippedLbl.TextColor3 = UiTheme.COLORS.ACCENT_CYAN
 		equippedLbl.Text = string.format("Ausgerüstet: %d/%d  ", equippedCount, RelicConfig.MAX_EQUIPPED)
 		equippedLbl.ZIndex = 34
 		equippedLbl.Parent = topBar
@@ -292,19 +323,19 @@ function SeasonPassModal.create(parent: Instance)
 
 		local relicScroll = Instance.new("ScrollingFrame")
 		relicScroll.Name = "RelicGrid"
-		relicScroll.Size = UDim2.new(1, 0, 1, -60)
-		relicScroll.Position = UDim2.fromOffset(0, 60)
+		relicScroll.Size = UDim2.new(1, 0, 1, -62)
+		relicScroll.Position = UDim2.fromOffset(0, 62)
 		relicScroll.BackgroundTransparency = 1
 		relicScroll.BorderSizePixel = 0
 		relicScroll.ScrollBarThickness = 6
-		relicScroll.ScrollBarImageColor3 = UiTheme.COLORS.CYAN
-		relicScroll.CanvasSize = UDim2.new(0, 0, 0, 0)
+		relicScroll.ScrollBarImageColor3 = UiTheme.COLORS.ACCENT_CYAN
+		relicScroll.CanvasSize = UDim2.fromScale(0, 0)
 		relicScroll.AutomaticCanvasSize = Enum.AutomaticSize.Y
 		relicScroll.ZIndex = 33
 		relicScroll.Parent = content
 
 		local gridLayout = Instance.new("UIGridLayout")
-		gridLayout.CellSize = UDim2.fromOffset(224, 134)
+		gridLayout.CellSize = UDim2.fromOffset(224, 136)
 		gridLayout.CellPadding = UDim2.fromOffset(10, 10)
 		gridLayout.SortOrder = Enum.SortOrder.LayoutOrder
 		gridLayout.Parent = relicScroll
@@ -316,18 +347,20 @@ function SeasonPassModal.create(parent: Instance)
 
 		for idx, relic in ipairs(ownedRelics) do
 			local isEquipped = table.find(equippedList, relic.uid) ~= nil
+			local cardAccent = if isEquipped then UiTheme.COLORS.ACCENT_SUCCESS else relic.color
 
-			local card = Instance.new("Frame")
-			card.Name = "Relic_" .. relic.uid
+			local card = UiTheme.createRarityCard(
+				relicScroll,
+				"Relic_" .. relic.uid,
+				cardAccent,
+				UDim2.fromOffset(224, 136)
+			)
 			card.LayoutOrder = idx
-			card.BackgroundColor3 = UiTheme.COLORS.BG_CARD
-			card.ZIndex = 34
-			card.Parent = relicScroll
-			UiTheme.stylePanel(card, if isEquipped then UiTheme.COLORS.GREEN else relic.color, 10)
+			card.BackgroundColor3 = if isEquipped then UiTheme.COLORS.BG_ELEVATED else UiTheme.COLORS.BG_CARD
 
 			local rarityLbl = Instance.new("TextLabel")
-			rarityLbl.Size = UDim2.new(1, -16, 0, 18)
-			rarityLbl.Position = UDim2.fromOffset(8, 8)
+			rarityLbl.Size = UDim2.new(1, -22, 0, 18)
+			rarityLbl.Position = UDim2.fromOffset(12, 8)
 			rarityLbl.BackgroundTransparency = 1
 			rarityLbl.Font = Enum.Font.GothamBlack
 			rarityLbl.TextSize = 11
@@ -338,8 +371,8 @@ function SeasonPassModal.create(parent: Instance)
 			rarityLbl.Parent = card
 
 			local nameLbl = Instance.new("TextLabel")
-			nameLbl.Size = UDim2.new(1, -16, 0, 24)
-			nameLbl.Position = UDim2.fromOffset(8, 26)
+			nameLbl.Size = UDim2.new(1, -22, 0, 22)
+			nameLbl.Position = UDim2.fromOffset(12, 26)
 			nameLbl.BackgroundTransparency = 1
 			nameLbl.Font = Enum.Font.GothamBold
 			nameLbl.TextSize = 14
@@ -351,38 +384,31 @@ function SeasonPassModal.create(parent: Instance)
 			nameLbl.Parent = card
 
 			local perkLbl = Instance.new("TextLabel")
-			perkLbl.Size = UDim2.new(1, -16, 0, 28)
-			perkLbl.Position = UDim2.fromOffset(8, 52)
+			perkLbl.Size = UDim2.new(1, -22, 0, 30)
+			perkLbl.Position = UDim2.fromOffset(12, 50)
 			perkLbl.BackgroundTransparency = 1
 			perkLbl.Font = Enum.Font.GothamBold
-			perkLbl.TextSize = 13
+			perkLbl.TextSize = 12
 			perkLbl.TextXAlignment = Enum.TextXAlignment.Left
 			perkLbl.TextWrapped = true
-			perkLbl.TextColor3 = UiTheme.COLORS.CYAN
+			perkLbl.TextTruncate = Enum.TextTruncate.AtEnd
+			perkLbl.TextColor3 = UiTheme.COLORS.ACCENT_CYAN
 			perkLbl.Text = RelicConfig.getPerkSummary(relic.relicId, relic.perkValue)
 			perkLbl.ZIndex = 35
 			perkLbl.Parent = card
 
-			local equipBtn = Instance.new("TextButton")
-			equipBtn.Size = UDim2.new(1, -16, 0, 32)
-			equipBtn.Position = UDim2.new(0, 8, 1, -40)
-			equipBtn.Font = Enum.Font.GothamBold
+			local equipBtn = UiTheme.createTacticalButton(
+				card,
+				"EquipButton",
+				if isEquipped then "ABLEGEN ✓" else "AUSRÜSTEN",
+				if isEquipped then UiTheme.COLORS.ACCENT_SUCCESS else UiTheme.COLORS.BG_GLASS,
+				if isEquipped then UiTheme.COLORS.BG_VOID else UiTheme.COLORS.TEXT_MAIN,
+				UDim2.new(1, -22, 0, 32),
+				if isEquipped then UiTheme.COLORS.ACCENT_SUCCESS else UiTheme.COLORS.ACCENT_CYAN
+			)
+			equipBtn.Position = UDim2.new(0, 12, 1, -40)
 			equipBtn.TextSize = 13
-			equipBtn.ZIndex = 35
-			equipBtn.Parent = card
-
-			if isEquipped then
-				equipBtn.BackgroundColor3 = UiTheme.COLORS.GREEN
-				equipBtn.TextColor3 = UiTheme.COLORS.BG_DARK
-				equipBtn.Text = "ABLEGEN ✓"
-				UiTheme.stylePanel(equipBtn, UiTheme.COLORS.GREEN, 8)
-			else
-				equipBtn.BackgroundColor3 = UiTheme.COLORS.BG_PANEL
-				equipBtn.TextColor3 = UiTheme.COLORS.TEXT_MAIN
-				equipBtn.Text = "AUSRÜSTEN"
-				UiTheme.stylePanel(equipBtn, UiTheme.COLORS.CYAN, 8)
-			end
-			UiTheme.addButtonJuice(equipBtn)
+			equipBtn.ZIndex = 36
 
 			equipBtn.Activated:Connect(function()
 				Remotes.get("EquipRelic"):FireServer(relic.uid)
@@ -405,17 +431,18 @@ function SeasonPassModal.create(parent: Instance)
 	}
 
 	for idx, def in ipairs(tabDefs) do
-		local btn = Instance.new("TextButton")
-		btn.Name = def.id .. "Tab"
+		local btn = UiTheme.createTacticalButton(
+			tabBar,
+			def.id .. "Tab",
+			def.label,
+			UiTheme.COLORS.BG_ELEVATED,
+			UiTheme.COLORS.TEXT_MAIN,
+			UDim2.fromOffset(220, 34),
+			UiTheme.COLORS.ACCENT_CYAN
+		)
 		btn.LayoutOrder = idx
-		btn.Size = UDim2.fromOffset(220, 34)
-		btn.Font = Enum.Font.GothamBold
-		btn.TextSize = 14
-		btn.Text = def.label
-		btn.ZIndex = 33
-		btn.Parent = tabBar
-		UiTheme.stylePanel(btn, UiTheme.COLORS.CYAN, 8)
-		UiTheme.addButtonJuice(btn)
+		btn.TextSize = 13
+		btn.ZIndex = 34
 
 		btn.Activated:Connect(function()
 			if activeTab ~= def.id then

@@ -30,9 +30,11 @@ local _acidDamageCooldown: { [Player]: number } = {}
 local _jumpPadCooldown: { [Player]: number } = {}
 local _boosterRingDebounce: { [Player]: number } = {}
 local _aerialBoosterRingHandler: ((Player, BasePart) -> ())? = nil
+local _telemetryConsoleHandler: ((Player) -> ())? = nil
 local _ziplineActive: { [Player]: boolean } = {}
 local _ziplineLimiter = SecurityAudit.createLimiter("Zipline", 3, 1)
 local _hubBoothLimiter = SecurityAudit.createLimiter("HubBooth", 4, 2)
+local _telemetryConsoleLimiter = SecurityAudit.createLimiter("TelemetryConsole", 1, 1 / 1.5)
 local _leaderboardLabels: { TextLabel } = {}
 local _pitHoloLabels: { TextLabel } = {}
 local _pitHoloRing: BasePart? = nil
@@ -70,6 +72,8 @@ type ArenaStatusPylonEntry = {
 	pointLight: PointLight,
 }
 local _arenaStatusPylons: { ArenaStatusPylonEntry } = {}
+local _arenaPylonLockMode: ("Stagger" | "Execution")? = nil
+local _arenaPylonLockUntil = 0
 
 type ArenaFloodlightEntry = {
 	headPart: BasePart,
@@ -1471,7 +1475,7 @@ local function _buildBlackMarketHub(arena: Folder): ()
 		})
 
 		local deskCF = consoleCF * CFrame.new(0, 2.85, -0.25) * CFrame.Angles(math.rad(-28), 0, 0)
-		_makePart({
+		local consoleDesk = _makePart({
 			name = "ConsoleDeskHousing",
 			size = Vector3.new(4.4, 2.3, 0.5),
 			cf = deskCF,
@@ -1479,6 +1483,29 @@ local function _buildBlackMarketHub(arena: Folder): ()
 			material = Enum.Material.Metal,
 			parent = procConsole,
 		})
+
+		local telemetryPrompt = Instance.new("ProximityPrompt")
+		telemetryPrompt.Name = "TelemetryConsolePrompt"
+		telemetryPrompt.ActionText = "Telemetrie abfragen"
+		telemetryPrompt.ObjectText = "Arena-Telemetrie"
+		telemetryPrompt.MaxActivationDistance = 12
+		telemetryPrompt.HoldDuration = 0
+		telemetryPrompt.RequiresLineOfSight = false
+		telemetryPrompt.Parent = consoleDesk
+		telemetryPrompt.Triggered:Connect(function(player: Player)
+			if not SecurityAudit.isAlive(player) then
+				return
+			end
+			if not _telemetryConsoleLimiter.consume(player) then
+				return
+			end
+			if not SecurityAudit.isWithinDistance(player, consoleDesk.Position, 16, "TelemetryConsole") then
+				return
+			end
+			if _telemetryConsoleHandler then
+				_telemetryConsoleHandler(player)
+			end
+		end)
 		for _, sideSign in ipairs({ -1, 1 }) do
 			local trim = _makePart({
 				name = "ConsoleSideTrim_" .. tostring(sideSign),
@@ -4621,6 +4648,10 @@ function WorldBuilderService.setAerialBoosterRingHandler(handler: (Player, BaseP
 	_aerialBoosterRingHandler = handler
 end
 
+function WorldBuilderService.setTelemetryConsoleHandler(handler: ((Player) -> ())?): ()
+	_telemetryConsoleHandler = handler
+end
+
 function WorldBuilderService.updatePitHologram(title: string, subtitle: string, accentColor: Color3): ()
 	if _pitHoloRing and _pitHoloRing.Parent then
 		_pitHoloRing.Color = accentColor
@@ -4773,7 +4804,7 @@ function WorldBuilderService.setPitGratesOverheated(active: boolean): ()
 	end
 end
 
-function WorldBuilderService.updateArenaStatusPylons(title: string, detail: string, accentColor: Color3): ()
+local function _applyArenaStatusPylons(title: string, detail: string, accentColor: Color3): ()
 	for _, pylon in ipairs(_arenaStatusPylons) do
 		if pylon.statusTitleLabel.Parent then
 			pylon.statusTitleLabel.Text = title
@@ -4789,6 +4820,46 @@ function WorldBuilderService.updateArenaStatusPylons(title: string, detail: stri
 			pylon.pointLight.Color = accentColor
 		end
 	end
+end
+
+function WorldBuilderService.isArenaStatusPylonPriorityActive(): boolean
+	if _arenaPylonLockMode ~= nil and os.clock() < _arenaPylonLockUntil then
+		return true
+	end
+	if _arenaPylonLockMode ~= nil then
+		_arenaPylonLockMode = nil
+		_arenaPylonLockUntil = 0
+	end
+	return false
+end
+
+function WorldBuilderService.setArenaStatusPylonPriority(
+	mode: "Stagger" | "Execution",
+	title: string,
+	detail: string,
+	accentColor: Color3,
+	durationSec: number
+): ()
+	if mode == "Stagger" and _arenaPylonLockMode == "Execution" and os.clock() < _arenaPylonLockUntil then
+		return
+	end
+	_arenaPylonLockMode = mode
+	_arenaPylonLockUntil = os.clock() + math.max(0.1, durationSec)
+	_applyArenaStatusPylons(title, detail, accentColor)
+end
+
+function WorldBuilderService.clearArenaStatusPylonPriority(mode: ("Stagger" | "Execution")?): ()
+	if mode == nil or _arenaPylonLockMode == mode then
+		_arenaPylonLockMode = nil
+		_arenaPylonLockUntil = 0
+	end
+end
+
+function WorldBuilderService.updateArenaStatusPylons(title: string, detail: string, accentColor: Color3): ()
+	if WorldBuilderService.isArenaStatusPylonPriorityActive() then
+		return
+	end
+	_applyArenaStatusPylons(title, detail, accentColor)
 end
 
 function WorldBuilderService.setArenaFloodlightMode(mode: ArenaFloodlightMode): ()
@@ -4978,6 +5049,7 @@ function WorldBuilderService.init(): ()
 		_ziplineActive[player] = nil
 		_ziplineLimiter.clear(player)
 		_hubBoothLimiter.clear(player)
+		_telemetryConsoleLimiter.clear(player)
 	end)
 end
 

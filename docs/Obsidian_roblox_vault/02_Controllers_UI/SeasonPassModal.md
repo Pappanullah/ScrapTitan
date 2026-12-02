@@ -3,12 +3,12 @@ tags: [client, ui]
 layer: client
 status: active
 source: src/client/ui/SeasonPassModal.luau
-loc: 449
+loc: 476
 ---
 
 # SeasonPassModal
 
-> **Layer:** Client UI Module | **Source:** `src/client/ui/SeasonPassModal.luau` | **LOC:** 449 | **Dashboard:** [[00_Dashboard]]
+> **Layer:** Client UI Module | **Source:** `src/client/ui/SeasonPassModal.luau` | **LOC:** 476 | **Dashboard:** [[00_Dashboard]]
 
 ## Dependencies (`require`)
 

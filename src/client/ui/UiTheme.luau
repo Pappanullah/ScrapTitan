@@ -18,16 +18,38 @@ export type ModalHandle = {
 local UiTheme = {}
 
 UiTheme.COLORS = table.freeze({
+	BG_VOID = Color3.fromRGB(10, 12, 17),
 	BG_DARK = Color3.fromRGB(16, 19, 25),
 	BG_PANEL = Color3.fromRGB(24, 29, 38),
+	BG_ELEVATED = Color3.fromRGB(30, 36, 48),
 	BG_CARD = Color3.fromRGB(34, 40, 52),
+	BG_GLASS = Color3.fromRGB(18, 22, 30),
 	OCHRE = Color3.fromRGB(235, 170, 58),
+	ACCENT_AMBER = Color3.fromRGB(235, 170, 58),
+	ACCENT_GOLD = Color3.fromRGB(255, 206, 78),
 	CYAN = Color3.fromRGB(0, 228, 255),
+	ACCENT_CYAN = Color3.fromRGB(0, 228, 255),
 	RED = Color3.fromRGB(245, 68, 78),
+	ACCENT_DANGER = Color3.fromRGB(245, 68, 78),
 	GREEN = Color3.fromRGB(85, 235, 130),
+	ACCENT_SUCCESS = Color3.fromRGB(85, 235, 130),
 	PURPLE = Color3.fromRGB(195, 75, 255),
+	ACCENT_MAGENTA = Color3.fromRGB(195, 75, 255),
 	TEXT_MAIN = Color3.fromRGB(242, 245, 250),
 	TEXT_DIM = Color3.fromRGB(168, 178, 195),
+})
+
+UiTheme.RADII = table.freeze({
+	SM = UDim.new(0, 6),
+	MD = UDim.new(0, 10),
+	LG = UDim.new(0, 14),
+	PILL = UDim.new(1, 0),
+})
+
+UiTheme.STROKES = table.freeze({
+	HAIRLINE = 1,
+	PANEL = 1.5,
+	ACCENT = 2,
 })
 
 local _lowGraphics = false
@@ -120,40 +142,49 @@ function UiTheme.createModalShell(parent: Instance, title: string, accent: Color
 	modalScale.Parent = root
 
 	local header = Instance.new("Frame")
-	header.Size = UDim2.new(1, 0, 0, 46)
+	header.Size = UDim2.new(1, 0, 0, 50)
 	header.BackgroundColor3 = UiTheme.COLORS.BG_PANEL
 	header.ZIndex = 32
 	header.Parent = root
-	Instance.new("UICorner", header).CornerRadius = UDim.new(0, 14)
+	Instance.new("UICorner", header).CornerRadius = UiTheme.RADII.LG
+
+	local accentLine = Instance.new("Frame")
+	accentLine.Name = "AccentLine"
+	accentLine.Size = UDim2.new(1, -24, 0, 2)
+	accentLine.Position = UDim2.new(0, 12, 1, -2)
+	accentLine.BackgroundColor3 = accent
+	accentLine.BorderSizePixel = 0
+	accentLine.ZIndex = 33
+	accentLine.Parent = header
 
 	local titleLbl = Instance.new("TextLabel")
 	titleLbl.Size = UDim2.new(1, -64, 1, 0)
-	titleLbl.Position = UDim2.fromOffset(16, 0)
+	titleLbl.Position = UDim2.fromOffset(18, 0)
 	titleLbl.BackgroundTransparency = 1
 	titleLbl.TextXAlignment = Enum.TextXAlignment.Left
 	titleLbl.Text = title
 	titleLbl.TextColor3 = accent
 	titleLbl.TextSize = 20
-	titleLbl.Font = Enum.Font.GothamBold
+	titleLbl.Font = Enum.Font.GothamBlack
 	titleLbl.ZIndex = 33
 	titleLbl.Parent = header
 
 	local closeBtn = Instance.new("TextButton")
-	closeBtn.Size = UDim2.fromOffset(32, 32)
-	closeBtn.Position = UDim2.new(1, -40, 0.5, -16)
-	closeBtn.BackgroundColor3 = UiTheme.COLORS.RED
+	closeBtn.Size = UDim2.fromOffset(34, 34)
+	closeBtn.Position = UDim2.new(1, -42, 0.5, -17)
+	closeBtn.BackgroundColor3 = UiTheme.COLORS.ACCENT_DANGER
 	closeBtn.Text = "X"
 	closeBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
 	closeBtn.TextSize = 16
-	closeBtn.Font = Enum.Font.GothamBold
+	closeBtn.Font = Enum.Font.GothamBlack
 	closeBtn.ZIndex = 33
 	closeBtn.Parent = header
-	Instance.new("UICorner", closeBtn).CornerRadius = UDim.new(0, 8)
+	Instance.new("UICorner", closeBtn).CornerRadius = UiTheme.RADII.SM
 	UiTheme.addButtonJuice(closeBtn)
 
 	local body = Instance.new("Frame")
-	body.Size = UDim2.new(1, -24, 1, -60)
-	body.Position = UDim2.fromOffset(12, 52)
+	body.Size = UDim2.new(1, -24, 1, -66)
+	body.Position = UDim2.fromOffset(12, 58)
 	body.BackgroundTransparency = 1
 	body.ZIndex = 32
 	body.Parent = root
@@ -161,8 +192,10 @@ function UiTheme.createModalShell(parent: Instance, title: string, accent: Color
 	local function setVisible(visible: boolean): ()
 		backdrop.Visible = visible
 		if visible then
-			modalScale.Scale = 0.9
+			modalScale.Scale = 0.92
 			TweenService:Create(modalScale, TweenInfo.new(0.18, Enum.EasingStyle.Back, Enum.EasingDirection.Out), { Scale = 1 }):Play()
+		else
+			modalScale.Scale = 1
 		end
 	end
 
@@ -232,6 +265,177 @@ function UiTheme.create3DPreview(parent: Instance, color: Color3, shapeKind: str
 	end)
 
 	return vp
+end
+
+export type NavTileHandle = {
+	button: TextButton,
+	badge: Frame,
+	badgeLabel: TextLabel,
+	setBadge: (count: number) -> (),
+}
+
+function UiTheme.createNavTile(
+	parent: Instance,
+	name: string,
+	glyph: string,
+	label: string,
+	accent: Color3,
+	layoutOrder: number
+): NavTileHandle
+	local tile = Instance.new("TextButton")
+	tile.Name = name
+	tile.Size = UDim2.fromOffset(88, 42)
+	tile.BackgroundColor3 = UiTheme.COLORS.BG_PANEL
+	tile.BackgroundTransparency = 0.08
+	tile.AutoButtonColor = false
+	tile.Text = ""
+	tile.LayoutOrder = layoutOrder
+	tile.ZIndex = 12
+	tile.Parent = parent
+	Instance.new("UICorner", tile).CornerRadius = UiTheme.RADII.MD
+
+	local stroke = Instance.new("UIStroke")
+	stroke.Color = accent
+	stroke.Thickness = UiTheme.STROKES.HAIRLINE
+	stroke.Transparency = 0.35
+	stroke.Parent = tile
+
+	local topBar = Instance.new("Frame")
+	topBar.Name = "TopAccent"
+	topBar.Size = UDim2.new(1, -12, 0, 2)
+	topBar.Position = UDim2.fromOffset(6, 0)
+	topBar.BackgroundColor3 = accent
+	topBar.BorderSizePixel = 0
+	topBar.ZIndex = 13
+	topBar.Parent = tile
+
+	local iconLbl = Instance.new("TextLabel")
+	iconLbl.Name = "Glyph"
+	iconLbl.Size = UDim2.new(1, 0, 0, 18)
+	iconLbl.Position = UDim2.fromOffset(0, 4)
+	iconLbl.BackgroundTransparency = 1
+	iconLbl.Text = glyph
+	iconLbl.TextColor3 = accent
+	iconLbl.Font = Enum.Font.GothamBlack
+	iconLbl.TextSize = 14
+	iconLbl.ZIndex = 13
+	iconLbl.Parent = tile
+
+	local textLbl = Instance.new("TextLabel")
+	textLbl.Name = "Label"
+	textLbl.Size = UDim2.new(1, -6, 0, 16)
+	textLbl.Position = UDim2.fromOffset(3, 22)
+	textLbl.BackgroundTransparency = 1
+	textLbl.Text = label
+	textLbl.TextColor3 = UiTheme.COLORS.TEXT_MAIN
+	textLbl.Font = Enum.Font.GothamBold
+	textLbl.TextSize = 11
+	textLbl.ZIndex = 13
+	textLbl.Parent = tile
+
+	local badge = Instance.new("Frame")
+	badge.Name = "Badge"
+	badge.Size = UDim2.fromOffset(16, 16)
+	badge.Position = UDim2.new(1, -14, 0, -2)
+	badge.BackgroundColor3 = UiTheme.COLORS.ACCENT_DANGER
+	badge.Visible = false
+	badge.ZIndex = 15
+	badge.Parent = tile
+	Instance.new("UICorner", badge).CornerRadius = UiTheme.RADII.PILL
+
+	local badgeLbl = Instance.new("TextLabel")
+	badgeLbl.Size = UDim2.fromScale(1, 1)
+	badgeLbl.BackgroundTransparency = 1
+	badgeLbl.Text = "!"
+	badgeLbl.TextColor3 = Color3.fromRGB(255, 255, 255)
+	badgeLbl.Font = Enum.Font.GothamBlack
+	badgeLbl.TextSize = 10
+	badgeLbl.ZIndex = 16
+	badgeLbl.Parent = badge
+
+	UiTheme.addButtonJuice(tile)
+
+	local function setBadge(count: number): ()
+		if count > 0 then
+			badge.Visible = true
+			badgeLbl.Text = if count > 9 then "9+" else tostring(count)
+		else
+			badge.Visible = false
+		end
+	end
+
+	return {
+		button = tile,
+		badge = badge,
+		badgeLabel = badgeLbl,
+		setBadge = setBadge,
+	}
+end
+
+function UiTheme.createTacticalButton(
+	parent: Instance,
+	name: string,
+	text: string,
+	bgColor: Color3,
+	textColor: Color3,
+	size: UDim2,
+	accentBorder: Color3?
+): TextButton
+	local btn = Instance.new("TextButton")
+	btn.Name = name
+	btn.Size = size
+	btn.BackgroundColor3 = bgColor
+	btn.AutoButtonColor = false
+	btn.Text = text
+	btn.TextColor3 = textColor
+	btn.Font = Enum.Font.GothamBlack
+	btn.TextSize = 14
+	btn.ZIndex = 14
+	btn.Parent = parent
+	Instance.new("UICorner", btn).CornerRadius = UiTheme.RADII.MD
+
+	local stroke = Instance.new("UIStroke")
+	stroke.Color = accentBorder or bgColor
+	stroke.Thickness = UiTheme.STROKES.PANEL
+	stroke.Transparency = 0.25
+	stroke.Parent = btn
+
+	UiTheme.addButtonJuice(btn)
+	return btn
+end
+
+function UiTheme.createRarityCard(
+	parent: Instance,
+	name: string,
+	rarityColor: Color3,
+	size: UDim2?
+): Frame
+	local card = Instance.new("Frame")
+	card.Name = name
+	card.Size = size or UDim2.new(1, 0, 0, 74)
+	card.BackgroundColor3 = UiTheme.COLORS.BG_CARD
+	card.BackgroundTransparency = 0.05
+	card.ZIndex = 34
+	card.Parent = parent
+	Instance.new("UICorner", card).CornerRadius = UiTheme.RADII.MD
+
+	local stroke = Instance.new("UIStroke")
+	stroke.Color = rarityColor
+	stroke.Thickness = UiTheme.STROKES.HAIRLINE
+	stroke.Transparency = 0.25
+	stroke.Parent = card
+
+	local leftBar = Instance.new("Frame")
+	leftBar.Name = "RarityStrip"
+	leftBar.Size = UDim2.new(0, 4, 1, -12)
+	leftBar.Position = UDim2.fromOffset(0, 6)
+	leftBar.BackgroundColor3 = rarityColor
+	leftBar.BorderSizePixel = 0
+	leftBar.ZIndex = 35
+	leftBar.Parent = card
+	Instance.new("UICorner", leftBar).CornerRadius = UiTheme.RADII.SM
+
+	return card
 end
 
 return UiTheme

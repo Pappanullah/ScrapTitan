@@ -58,17 +58,26 @@ local function _restoreFloodlightMode(): ()
 	_setArenaFloodlightMode(if OverloadPhaseService.isActive() then "Overload" else "Idle")
 end
 
-local function _updateArenaStatusPylons(title: string, subtitle: string, color: Color3): ()
-	if type((WorldBuilderService :: any).updateArenaStatusPylons) == "function" then
+local function _setArenaStatusPylonPriority(
+	mode: "Stagger" | "Execution",
+	title: string,
+	subtitle: string,
+	color: Color3,
+	durationSec: number
+): ()
+	if type((WorldBuilderService :: any).setArenaStatusPylonPriority) == "function" then
+		(WorldBuilderService :: any).setArenaStatusPylonPriority(mode, title, subtitle, color, durationSec)
+	elseif type((WorldBuilderService :: any).updateArenaStatusPylons) == "function" then
 		(WorldBuilderService :: any).updateArenaStatusPylons(title, subtitle, color)
 	end
 end
 
-local function _restoreArenaStatusPylons(): ()
-	if OverloadPhaseService.isActive() then
-		_updateArenaStatusPylons("⚠ OVERLOAD-PHASE", "REAKTOR-HITZE +25% · GEYSIRE AKTIV", Color3.fromRGB(255, 105, 32))
-	else
-		_updateArenaStatusPylons("TITAN AKTIV", "ARENA NOMINAL · BEREIT", Color3.fromRGB(70, 230, 255))
+local function _restoreArenaStatusPylons(clearAll: boolean?): ()
+	if type((WorldBuilderService :: any).clearArenaStatusPylonPriority) == "function" then
+		(WorldBuilderService :: any).clearArenaStatusPylonPriority(if clearAll then nil else "Stagger")
+	end
+	if type((TitanSpawnerService :: any).refreshStatusPylons) == "function" then
+		(TitanSpawnerService :: any).refreshStatusPylons()
 	end
 end
 
@@ -79,7 +88,7 @@ local function _scheduleStaggerEnd(duration: number): ()
 		if _staggerToken == token then
 			_setResonanceNodesActive(false)
 			_restoreFloodlightMode()
-			_restoreArenaStatusPylons()
+			_restoreArenaStatusPylons(false)
 			local endPayload: Remotes.TitanStaggerPayload = {
 				active = false,
 				duration = 0,
@@ -103,7 +112,7 @@ local function _resetStaggerState(): ()
 	_staggerToken += 1
 	_setResonanceNodesActive(false)
 	_restoreFloodlightMode()
-	_restoreArenaStatusPylons()
+	_restoreArenaStatusPylons(true)
 	if wasActive then
 		local payload: Remotes.TitanStaggerPayload = {
 			active = false,
@@ -159,7 +168,13 @@ function SalvageService.damageTitanPartWithExecution(
 			}
 			Remotes.get("TitanCollapseFinisher"):FireAllClients(finisherPayload)
 			_setArenaFloodlightMode("Execution")
-			_updateArenaStatusPylons("💥 STAGGER EXECUTION", "+35% BONUS-LOOT GESICHERT", Color3.fromRGB(255, 215, 75))
+			_setArenaStatusPylonPriority(
+				"Execution",
+				"💥 STAGGER EXECUTION",
+				"+35% BONUS-LOOT GESICHERT",
+				Color3.fromRGB(255, 215, 75),
+				2.4
+			)
 			Remotes.get("ActionFeed"):FireAllClients({
 				text = string.format(
 					"⚡ STAGGER EXECUTION! %s sichert %s Kern (+35%% Schrottwert & +$%d)!",
@@ -269,6 +284,13 @@ function SalvageService.triggerRailgunOvercharge(player: Player, targetPos: Vect
 		_staggerActiveUntil += 1.5
 		local remaining = math.max(0.1, _staggerActiveUntil - os.clock())
 		_scheduleStaggerEnd(remaining)
+		_setArenaStatusPylonPriority(
+			"Stagger",
+			"⚡ RESONANCE STAGGER",
+			"1.5× SCHADEN · RAILGUN OVERCHARGE",
+			Color3.fromRGB(90, 245, 255),
+			remaining
+		)
 
 		local updatePayload: Remotes.TitanStaggerPayload = {
 			active = true,
@@ -356,6 +378,46 @@ function SalvageService.init(): ()
 	if type((WorldBuilderService :: any).setAerialBoosterRingHandler) == "function" then
 		(WorldBuilderService :: any).setAerialBoosterRingHandler(function(player: Player, _ringPart: BasePart)
 			SalvageService.extendAerialWindow(player, 2.2, "BoosterRing")
+		end)
+	end
+	if type((WorldBuilderService :: any).setTelemetryConsoleHandler) == "function" then
+		WorldBuilderService.setTelemetryConsoleHandler(function(player: Player)
+			local snap = TitanSpawnerService.getTelemetrySnapshot()
+			if not snap.active then
+				PlayerDataService.sendToast(
+					player,
+					string.format("📡 TELEMETRIE: Kein Titan aktiv · Respawn in %ds", snap.nextSpawnIn),
+					Color3.fromRGB(130, 185, 225)
+				)
+				return
+			end
+
+			local phaseLabel = if SalvageService.isStaggerActive()
+				then "⚡ STAGGER (1.5×)"
+				elseif OverloadPhaseService.isActive() then "⚠ OVERLOAD"
+				elseif snap.integrityPercent <= 15 then "🚨 KRITISCH"
+				else "NOMINAL"
+
+			local coreLabel = if snap.coreHarvested
+				then "GEERNTET"
+				elseif snap.coreExposed then "KERN OFFEN"
+				else "KERN VERSIEGELT"
+
+			local msg = string.format(
+				"📡 %s (%s) · %d%% HP · %s · Teile %d/%d · %s",
+				snap.titanName,
+				snap.rarityLabel,
+				snap.integrityPercent,
+				phaseLabel,
+				snap.remainingBreakGroups,
+				snap.totalBreakGroups,
+				coreLabel
+			)
+			local toastColor = if SalvageService.isStaggerActive()
+				then Color3.fromRGB(90, 245, 255)
+				elseif OverloadPhaseService.isActive() or snap.integrityPercent < 40 then Color3.fromRGB(255, 115, 45)
+				else Color3.fromRGB(70, 230, 255)
+			PlayerDataService.sendToast(player, msg, toastColor)
 		end)
 	end
 	Remotes.get("CutterOverdrive").OnServerEvent:Connect(function(player: Player)
@@ -550,7 +612,13 @@ function SalvageService.init(): ()
 						_lastBreachAt = 0
 						_setResonanceNodesActive(true)
 						_setArenaFloodlightMode("Stagger")
-						_updateArenaStatusPylons("⚡ RESONANCE STAGGER", "1.5× SCHADEN · RAILGUN OVERCHARGE", Color3.fromRGB(90, 245, 255))
+						_setArenaStatusPylonPriority(
+							"Stagger",
+							"⚡ RESONANCE STAGGER",
+							"1.5× SCHADEN · RAILGUN OVERCHARGE",
+							Color3.fromRGB(90, 245, 255),
+							3.0
+						)
 						_scheduleStaggerEnd(3.0)
 						local activePayload: Remotes.TitanStaggerPayload = {
 							active = true,

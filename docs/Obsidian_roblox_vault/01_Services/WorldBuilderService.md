@@ -3,18 +3,18 @@ tags: [service, server]
 layer: server
 status: active
 source: src/server/services/WorldBuilderService.luau
-loc: 4985
+loc: 5057
 security_audit: true
 player_removing_cleanup: true
 ---
 
 # WorldBuilderService
 
-> **Layer:** Server Service | **Source:** `src/server/services/WorldBuilderService.luau` | **LOC:** 4985 | **Dashboard:** [[00_Dashboard]]
+> **Layer:** Server Service | **Source:** `src/server/services/WorldBuilderService.luau` | **LOC:** 5057 | **Dashboard:** [[00_Dashboard]]
 
 ## Security & Lifecycle
 
-- **SecurityAudit:** Active (`createLimiter`, `isWithinDistance`)
+- **SecurityAudit:** Active (`createLimiter`, `isAlive`, `isWithinDistance`)
 - **PlayerRemoving Cleanup:** Yes (`Players.PlayerRemoving` connected)
 
 ## Dependencies (`require`)
@@ -50,6 +50,7 @@ player_removing_cleanup: true
 ## Public API
 
 - `WorldBuilderService.setAerialBoosterRingHandler()`
+- `WorldBuilderService.setTelemetryConsoleHandler()`
 - `WorldBuilderService.updatePitHologram()`
 - `WorldBuilderService.updateMutatorBeacons()`
 - `WorldBuilderService.getArenaFolder()`
@@ -60,6 +61,9 @@ player_removing_cleanup: true
 - `WorldBuilderService.getAcidState()`
 - `WorldBuilderService.setResonanceNodesActive()`
 - `WorldBuilderService.setPitGratesOverheated()`
+- `WorldBuilderService.isArenaStatusPylonPriorityActive()`
+- `WorldBuilderService.setArenaStatusPylonPriority()`
+- `WorldBuilderService.clearArenaStatusPylonPriority()`
 - `WorldBuilderService.updateArenaStatusPylons()`
 - `WorldBuilderService.setArenaFloodlightMode()`
 - `WorldBuilderService.init()`

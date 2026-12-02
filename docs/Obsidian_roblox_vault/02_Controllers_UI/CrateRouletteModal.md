@@ -3,12 +3,12 @@ tags: [client, ui]
 layer: client
 status: active
 source: src/client/ui/CrateRouletteModal.luau
-loc: 210
+loc: 297
 ---
 
 # CrateRouletteModal
 
-> **Layer:** Client UI Module | **Source:** `src/client/ui/CrateRouletteModal.luau` | **LOC:** 210 | **Dashboard:** [[00_Dashboard]]
+> **Layer:** Client UI Module | **Source:** `src/client/ui/CrateRouletteModal.luau` | **LOC:** 297 | **Dashboard:** [[00_Dashboard]]
 
 ## Dependencies (`require`)
 

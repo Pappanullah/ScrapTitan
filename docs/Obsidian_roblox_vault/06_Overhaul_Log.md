@@ -4,9 +4,15 @@ layer: docs
 status: active
 ---
 
-# ScrapTitan Overhaul Log (18–33)
+# ScrapTitan Overhaul Log (18–34)
 
-> Chronological architecture log of AAA Overhauls 18 through 33. Return to [[00_Dashboard]].
+> Chronological architecture log of AAA Overhauls 18 through 34. Return to [[00_Dashboard]].
+
+## Overhaul 34 — Industrial Cyber-Salvage UI Redesign, 2x4 Nav Grid, Unified Modals, Zero-Overlap Intro & Live Telemetry
+- **Industrial Cyber-Salvage Design System (`UiTheme`):** Expanded [[UiTheme]] with `BG_VOID`, `BG_ELEVATED`, `BG_GLASS`, semantic accents (`ACCENT_CYAN`, `ACCENT_AMBER`, `ACCENT_GOLD`, `ACCENT_DANGER`, `ACCENT_SUCCESS`, `ACCENT_MAGENTA`), `RADII`, `STROKES`, `createNavTile`, `createTacticalButton`, `createRarityCard`, and upgraded `createModalShell` (documented in [[Figma_Design_System]]).
+- **HUD Overhaul & Zero-Overlap Fix (`MainHud`):** Replaced the 8 stacked left-rail bars in [[MainHud]] with a `2x4` `NavTileGrid` (`88x42`), upgraded `StatsCard`, `GadgetHotbar`, and right-hand Action Cluster (`CUT [E]`, `MAGNET [F]`, `BOOST [SHIFT]`), and eliminated `BossIntroBanner` vs `SCHRITT 1/3` overlap via dynamic `safeY` + temporary `TutorialBanner` suppression.
+- **Unified 8-Modal Suite:** Migrated [[ShopModal]], [[CrateRouletteModal]], [[IndexModal]], [[QuestAndCodesModal]], [[TradeModal]], [[SkillTreeModal]], [[DailyRewardModal]], and [[SeasonPassModal]] to unified `BG_GLASS`/`BG_ELEVATED` surfaces, `createRarityCard` rows, and `createTacticalButton` CTAs.
+- **Live Arena Telemetry & Console Interaction:** Added HP-threshold updates (`100%`, `<=75%`, `<=50%`, `<40%` Overload, `<=15%` Kritisch) on `ArenaStatusPylon_1..2` with Stagger/Execution priority locks and an interactive `TelemetryConsolePrompt` on `ArenaTelemetryConsole` (`setTelemetryConsoleHandler` callback, `1.5s` rate limit, `<=16` studs check) across [[WorldBuilderService]], [[TitanSpawnerService]], and [[SalvageService]].
 
 ## Overhaul 33 — Diegetic Arena Telemetry, Smooth Spotlight Sweeps, Dock Bridges & 64 Blender Assets
 - **Diegetic Arena Telemetry (`ArenaStatusPylon_1..2`):** Cached `_arenaStatusPylons` and exported `updateArenaStatusPylons(title, detail, accentColor)` in [[WorldBuilderService]], driven unidirectionally by [[TitanSpawnerService]], [[OverloadPhaseService]], and [[SalvageService]].

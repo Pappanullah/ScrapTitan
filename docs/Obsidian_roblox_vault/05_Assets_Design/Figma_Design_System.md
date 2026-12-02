@@ -13,16 +13,28 @@ figma_file: JuubDfACDqANXvU8ZThQgF
 
 | Token | RGB | Role |
 | :--- | :--- | :--- |
+| `BG_VOID` | `rgb(10, 12, 17)` | Deepest recessed slot & progress-bar track |
 | `BG_DARK` | `rgb(16, 19, 25)` | Deep industrial obsidian backdrop |
 | `BG_PANEL` | `rgb(24, 29, 38)` | Primary modal and HUD panel surface |
+| `BG_ELEVATED` | `rgb(30, 36, 48)` | Elevated slot, hover & active container surface |
 | `BG_CARD` | `rgb(34, 40, 52)` | Interactive item cards & stat tiles |
-| `OCHRE` | `rgb(235, 170, 58)` | Industrial gold accent (Cash, Forge, Warnings) |
-| `CYAN` | `rgb(0, 228, 255)` | Plasma cutter, holograms & active states |
-| `RED` | `rgb(245, 68, 78)` | Core alarm, overload danger & sabotage |
-| `GREEN` | `rgb(85, 235, 130)` | Ready states, shields & completed contracts |
-| `PURPLE` | `rgb(195, 75, 255)` | Mythic/Abyssal cores, relics & mutators |
+| `BG_GLASS` | `rgb(18, 22, 30)` | Translucent HUD glass cards, tab bars & nav tiles |
+| `OCHRE` / `ACCENT_AMBER` | `rgb(235, 170, 58)` | Industrial amber/gold accent (Cash, Forge, Cut CTA) |
+| `ACCENT_GOLD` | `rgb(255, 206, 78)` | Highlighted rewards, SP badges & tier milestones |
+| `CYAN` / `ACCENT_CYAN` | `rgb(0, 228, 255)` | Plasma cutter, telemetry, holograms & active states |
+| `RED` / `ACCENT_DANGER` | `rgb(245, 68, 78)` | Core alarm, overload danger, close & sabotage |
+| `GREEN` / `ACCENT_SUCCESS` | `rgb(85, 235, 130)` | Ready states, shields, cash income & completed claims |
+| `PURPLE` / `ACCENT_MAGENTA` | `rgb(195, 75, 255)` | Mythic/Abyssal cores, crates, relics & mutators |
 | `TEXT_MAIN` | `rgb(242, 245, 250)` | High-contrast primary typography |
 | `TEXT_DIM` | `rgb(168, 178, 195)` | Secondary labels & metadata |
+
+## Overhaul 34 — Industrial Cyber-Salvage Component Spec
+
+- **Radii (`UiTheme.RADII`):** `SM = 6px`, `MD = 10px`, `LG = 14px`, `PILL = 100%`
+- **Strokes (`UiTheme.STROKES`):** `HAIRLINE = 1px`, `PANEL = 1.5px`, `ACCENT = 2px`
+- **Master Factories in [[UiTheme]]:** `createNavTile` (`88x42` 2x4 grid tile with top accent bar, glyph, label, badge), `createTacticalButton` (stroke-framed CTA with button juice), `createRarityCard` (`RarityStrip` left bar + hairline rarity stroke), upgraded `createModalShell` (`2px` header accent line + `X` close + `UIScale` reset).
+- **HUD Safe-Area & Zero-Overlap:** 2x4 `NavTileGrid` under `StatsCard`, `BossIntroBanner` dynamically positioned at `safeY >= 178` with temporary `TutorialBanner` suppression (`0 px` overlap).
+- **Figma Sync Status:** Luau implementation & Obsidian spec active in Overhaul 34; remote `use_figma` write sync on `JuubDfACDqANXvU8ZThQgF` deferred due to Figma Starter-plan rate limit.
 
 ## Figma Frames (`01` .. `10`) -> Luau UI Mapping
 

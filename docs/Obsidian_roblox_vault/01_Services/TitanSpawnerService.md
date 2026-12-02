@@ -3,14 +3,14 @@ tags: [service, server]
 layer: server
 status: active
 source: src/server/services/TitanSpawnerService.luau
-loc: 1241
+loc: 1341
 security_audit: false
 player_removing_cleanup: false
 ---
 
 # TitanSpawnerService
 
-> **Layer:** Server Service | **Source:** `src/server/services/TitanSpawnerService.luau` | **LOC:** 1241 | **Dashboard:** [[00_Dashboard]]
+> **Layer:** Server Service | **Source:** `src/server/services/TitanSpawnerService.luau` | **LOC:** 1341 | **Dashboard:** [[00_Dashboard]]
 
 ## Security & Lifecycle
 
@@ -56,6 +56,8 @@ player_removing_cleanup: false
 ## Public API
 
 - `TitanSpawnerService.setOnTitanRespawnHandler()`
+- `TitanSpawnerService.getTelemetrySnapshot()`
+- `TitanSpawnerService.refreshStatusPylons()`
 - `TitanSpawnerService.getAliveCannonCount()`
 - `TitanSpawnerService.getCannonPositions()`
 - `TitanSpawnerService.spawnTitan()`
