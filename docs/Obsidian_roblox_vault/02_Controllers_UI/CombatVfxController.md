@@ -3,12 +3,12 @@ tags: [client, controller]
 layer: client
 status: active
 source: src/client/controllers/CombatVfxController.luau
-loc: 2853
+loc: 2888
 ---
 
 # CombatVfxController
 
-> **Layer:** Client Controller | **Source:** `src/client/controllers/CombatVfxController.luau` | **LOC:** 2853 | **Dashboard:** [[00_Dashboard]]
+> **Layer:** Client Controller | **Source:** `src/client/controllers/CombatVfxController.luau` | **LOC:** 2888 | **Dashboard:** [[00_Dashboard]]
 
 ## Dependencies (`require`)
 

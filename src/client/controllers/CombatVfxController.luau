@@ -593,6 +593,9 @@ local function _spawnSlagMortarProjectile(payload: Remotes.BossAttackTelegraphPa
 end
 
 local function _handleBossAttackTelegraph(payload: Remotes.BossAttackTelegraphPayload): ()
+	if type(payload) ~= "table" then
+		return
+	end
 	if payload.kind == "LaserSweep" then
 		_spawnLaserSweepTelegraph(payload)
 	elseif payload.kind == "SlagMortar" then
@@ -768,10 +771,16 @@ local function _triggerAerialImpactKick(payload: Remotes.DamageNumberPayload, ch
 end
 
 local function _handleDamageNumber(payload: Remotes.DamageNumberPayload): ()
+	if type(payload) ~= "table" or typeof(payload.position) ~= "Vector3" then
+		return
+	end
 	local isBreach = payload.isBreach == true
 	local isOverheatZone = payload.isOverheatZone == true
 
-	local chain = payload.aerialChain or (if payload.isAerial then 1 else 0)
+	local chain = if type(payload.aerialChain) == "number"
+		then payload.aerialChain
+		elseif payload.isAerial == true then 1
+		else 0
 	if chain > 0 then
 		_triggerAerialImpactKick(payload, chain)
 	elseif payload.isCrit or payload.isOverdrive then
@@ -1203,6 +1212,9 @@ local function _triggerOverchargeBreachImpact(hitPos: Vector3): ()
 end
 
 local function _handleCutVfx(payload: Remotes.CutVfxPayload): ()
+	if type(payload) ~= "table" or typeof(payload.hitPos) ~= "Vector3" then
+		return
+	end
 	if payload.isBreach == true then
 		_triggerOverchargeBreachImpact(payload.hitPos)
 	end
@@ -1211,14 +1223,15 @@ local function _handleCutVfx(payload: Remotes.CutVfxPayload): ()
 		return
 	end
 
+	local beamColor = if typeof(payload.beamColor) == "Color3" then payload.beamColor else nil
 	for _ = 1, SHARDS_PER_DETACH do
 		if _activeDebrisCount >= MAX_DEBRIS_SHARDS then
 			break
 		end
-		_spawnMetalShard(payload.hitPos, payload.beamColor)
+		_spawnMetalShard(payload.hitPos, beamColor)
 	end
 
-	local chain = payload.aerialChain or 0
+	local chain = if type(payload.aerialChain) == "number" then payload.aerialChain else 0
 	if (payload.isAerial == true or chain > 0) and not _isLowVfx() then
 		_spawnAerialCutBurst(payload.hitPos)
 		if chain >= 3 then
@@ -1237,11 +1250,16 @@ local _spawnStaggerShockwaveRing: (
 ) -> ()
 
 local function _handleRailgunFireVfx(payload: Remotes.RailgunFirePayload): ()
+	if type(payload) ~= "table" or typeof(payload.origin) ~= "Vector3" or typeof(payload.target) ~= "Vector3" then
+		return
+	end
 	local folder = _ensureVfxFolder()
 	local origin = payload.origin
 	local target = payload.target
 	local isOvercharged = payload.isOvercharged == true
-	local beamColor = payload.color or Color3.fromRGB(0, 235, 255)
+	local beamColor = if typeof(payload.color) == "Color3"
+		then payload.color
+		else Color3.fromRGB(0, 235, 255)
 	local goldColor = Color3.fromRGB(255, 205, 65)
 	local fadeInfo = TweenInfo.new(RAILGUN_VFX_DURATION, Enum.EasingStyle.Quad, Enum.EasingDirection.Out)
 
@@ -1727,9 +1745,17 @@ local function _updateGeyserPulseLoop(): ()
 end
 
 local function _handleOverloadPhaseState(payload: Remotes.OverloadPhasePayload): ()
+	if type(payload) ~= "table" then
+		return
+	end
+
 	local activeMap: { [number]: boolean } = {}
-	for _, idx in ipairs(payload.geyserIndices) do
-		activeMap[idx] = true
+	if type(payload.geyserIndices) == "table" then
+		for _, idx in ipairs(payload.geyserIndices) do
+			if type(idx) == "number" then
+				activeMap[idx] = true
+			end
+		end
 	end
 
 	local targetMode: GeyserVisualMode = "Idle"
@@ -1983,6 +2009,9 @@ local function _handleTitanStaggerState(payload: { active: boolean, duration: nu
 end
 
 local function _handleWorldEventPulse(payload: Remotes.WorldEventPulsePayload): ()
+	if type(payload) ~= "table" or typeof(payload.position) ~= "Vector3" then
+		return
+	end
 	if payload.kind == "SmelterPayout" then
 		local audioEngine = _getAudioEngine()
 		if audioEngine and audioEngine.playSmelterPayout then
@@ -1997,7 +2026,10 @@ local function _handleWorldEventPulse(payload: Remotes.WorldEventPulsePayload): 
 
 	local folder = _ensureVfxFolder()
 	local burstPos = payload.position
-	local burstColor = payload.color
+	local burstColor = if typeof(payload.color) == "Color3"
+		then payload.color
+		else Color3.fromRGB(255, 130, 45)
+	local burstRadius = if type(payload.radius) == "number" then payload.radius else 0
 
 	local ring = Instance.new("Part")
 	ring.Name = "OverloadVentBurstRing"
@@ -2022,7 +2054,7 @@ local function _handleWorldEventPulse(payload: Remotes.WorldEventPulsePayload): 
 	local fadeInfo = TweenInfo.new(0.55, Enum.EasingStyle.Quad, Enum.EasingDirection.Out)
 	TweenService:Create(ringLight, fadeInfo, { Brightness = 0, Range = 6 }):Play()
 	local ringTween = TweenService:Create(ring, fadeInfo, {
-		Size = Vector3.new(0.2, math.max(24, payload.radius * 1.4), math.max(24, payload.radius * 1.4)),
+		Size = Vector3.new(0.2, math.max(24, burstRadius * 1.4), math.max(24, burstRadius * 1.4)),
 		Transparency = 1,
 	})
 	ringTween:Play()
@@ -2724,6 +2756,9 @@ local function _cleanupAerialTrail(): ()
 end
 
 local function _handleAerialBoostState(payload: Remotes.AerialBoostPayload): ()
+	if type(payload) ~= "table" then
+		return
+	end
 	_aerialTrailToken += 1
 	local token = _aerialTrailToken
 

@@ -364,6 +364,12 @@ local function _setPitGratesOverheated(active: boolean): ()
 	end
 end
 
+local function _setArenaFloodlightMode(mode: string): ()
+	if type((WorldBuilderService :: any).setArenaFloodlightMode) == "function" then
+		(WorldBuilderService :: any).setArenaFloodlightMode(mode)
+	end
+end
+
 local function _activate(titan: Model, now: number): ()
 	_active = true
 	_trackedTitan = titan
@@ -374,6 +380,7 @@ local function _activate(titan: Model, now: number): ()
 	_geyserStageEndsAt = now + GEYSER_TELEGRAPH_DURATION
 
 	_setPitGratesOverheated(true)
+	_setArenaFloodlightMode("Overload")
 	_openHeatVent(titan, now)
 	_broadcastState()
 end
@@ -392,6 +399,7 @@ local function _deactivate(): ()
 	_geyserTelegraph = false
 	_geyserStageEndsAt = 0
 	_setPitGratesOverheated(false)
+	_setArenaFloodlightMode("Idle")
 	_broadcastState()
 end
 

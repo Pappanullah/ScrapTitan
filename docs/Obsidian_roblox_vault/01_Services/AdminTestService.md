@@ -3,14 +3,14 @@ tags: [service, server]
 layer: server
 status: active
 source: src/server/services/AdminTestService.luau
-loc: 162
+loc: 232
 security_audit: false
 player_removing_cleanup: false
 ---
 
 # AdminTestService
 
-> **Layer:** Server Service | **Source:** `src/server/services/AdminTestService.luau` | **LOC:** 162 | **Dashboard:** [[00_Dashboard]]
+> **Layer:** Server Service | **Source:** `src/server/services/AdminTestService.luau` | **LOC:** 232 | **Dashboard:** [[00_Dashboard]]
 
 ## Security & Lifecycle
 
@@ -24,10 +24,13 @@ player_removing_cleanup: false
 - [[DataService]]
 - [[DockService]]
 - [[DockTrophyService]]
+- [[OverloadPhaseService]]
 - [[PlayerDataService]]
 - [[RebirthService]]
+- [[SalvageService]]
 - [[TitanSpawnerService]]
 - [[ToolVisualService]]
+- [[WorldBuilderService]]
 - [[WorldEventService]]
 
 ## Referenced By
@@ -44,5 +47,6 @@ player_removing_cleanup: false
 
 ## Public API
 
+- `AdminTestService.runCombatLoopSmokeTest()`
 - `AdminTestService.init()`
 

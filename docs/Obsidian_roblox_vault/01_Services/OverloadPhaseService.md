@@ -3,14 +3,14 @@ tags: [service, server]
 layer: server
 status: active
 source: src/server/services/OverloadPhaseService.luau
-loc: 565
+loc: 573
 security_audit: false
 player_removing_cleanup: true
 ---
 
 # OverloadPhaseService
 
-> **Layer:** Server Service | **Source:** `src/server/services/OverloadPhaseService.luau` | **LOC:** 565 | **Dashboard:** [[00_Dashboard]]
+> **Layer:** Server Service | **Source:** `src/server/services/OverloadPhaseService.luau` | **LOC:** 573 | **Dashboard:** [[00_Dashboard]]
 
 ## Security & Lifecycle
 
@@ -30,6 +30,7 @@ player_removing_cleanup: true
 
 ## Referenced By
 
+- [[AdminTestService]]
 - [[SalvageService]]
 
 ## Remotes Fired

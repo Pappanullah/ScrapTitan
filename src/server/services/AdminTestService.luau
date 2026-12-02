@@ -9,10 +9,13 @@ local CarryService = require(script.Parent:WaitForChild("CarryService"))
 local DataService = require(script.Parent:WaitForChild("DataService"))
 local DockService = require(script.Parent:WaitForChild("DockService"))
 local DockTrophyService = require(script.Parent:WaitForChild("DockTrophyService"))
+local OverloadPhaseService = require(script.Parent:WaitForChild("OverloadPhaseService"))
 local PlayerDataService = require(script.Parent:WaitForChild("PlayerDataService"))
 local RebirthService = require(script.Parent:WaitForChild("RebirthService"))
+local SalvageService = require(script.Parent:WaitForChild("SalvageService"))
 local TitanSpawnerService = require(script.Parent:WaitForChild("TitanSpawnerService"))
 local ToolVisualService = require(script.Parent:WaitForChild("ToolVisualService"))
+local WorldBuilderService = require(script.Parent:WaitForChild("WorldBuilderService"))
 local WorldEventService = require(script.Parent:WaitForChild("WorldEventService"))
 
 local AdminTestService = {}
@@ -139,7 +142,74 @@ local function _handleCommand(player: Player, rawMsg: string): ()
 		DataService.savePlayer(player)
 		PlayerDataService.sync(player)
 		PlayerDataService.sendToast(player, "Profil für QA-Test zurückgesetzt!", Color3.fromRGB(255, 140, 90))
+	elseif cmd == "/smoketest" then
+		if not RunService:IsStudio() then
+			return
+		end
+		local passed = AdminTestService.runCombatLoopSmokeTest(player)
+		if passed then
+			PlayerDataService.sendToast(player, "QA: O32_SMOKE_PASS", Color3.fromRGB(110, 255, 145))
+		else
+			PlayerDataService.sendToast(player, "QA: O32_SMOKE_FAIL (siehe Output)", Color3.fromRGB(255, 95, 95))
+		end
 	end
+end
+
+function AdminTestService.runCombatLoopSmokeTest(player: Player): boolean
+	if not RunService:IsStudio() then
+		return false
+	end
+	if typeof(player) ~= "Instance" or not player:IsA("Player") then
+		warn("O32_SMOKE_FAIL: Ungültiger Player für Smoke-Test")
+		return false
+	end
+
+	local setFloodlight = (WorldBuilderService :: any).setArenaFloodlightMode
+	local function _resetState(): ()
+		pcall(OverloadPhaseService.setForcedOverload, false)
+		pcall(WorldBuilderService.setResonanceNodesActive, false)
+		if type(setFloodlight) == "function" then
+			pcall(setFloodlight, "Idle")
+		end
+	end
+
+	local ok, err = pcall(function()
+		assert(type(SalvageService.extendAerialWindow) == "function", "SalvageService.extendAerialWindow fehlt")
+		assert(type(OverloadPhaseService.setForcedOverload) == "function", "OverloadPhaseService.setForcedOverload fehlt")
+		assert(type(OverloadPhaseService.isActive) == "function", "OverloadPhaseService.isActive fehlt")
+		assert(type(WorldBuilderService.setResonanceNodesActive) == "function", "WorldBuilderService.setResonanceNodesActive fehlt")
+		assert(type(setFloodlight) == "function", "WorldBuilderService.setArenaFloodlightMode fehlt")
+
+		-- Schritt 1: Aerial-Fenster-Verlängerung
+		SalvageService.extendAerialWindow(player, 2.2, "BoosterRing")
+
+		-- Schritt 2: Erzwungene Overload-Phase + Aktiv-Assertion
+		OverloadPhaseService.setForcedOverload(true)
+		assert(OverloadPhaseService.isActive() == true, "OverloadPhaseService.isActive() ~= true")
+
+		-- Schritt 3: Stagger-Floodlight + Resonance-Nodes aktivieren
+		setFloodlight("Stagger")
+		WorldBuilderService.setResonanceNodesActive(true)
+
+		-- Schritt 4: Execution-Floodlight + kurzer Tick
+		setFloodlight("Execution")
+		task.wait(0.15)
+
+		-- Schritt 5: Sauberer Reset
+		OverloadPhaseService.setForcedOverload(false)
+		assert(OverloadPhaseService.isActive() == false, "OverloadPhaseService.isActive() nach Reset ~= false")
+		WorldBuilderService.setResonanceNodesActive(false)
+		setFloodlight("Idle")
+	end)
+
+	if not ok then
+		_resetState()
+		warn("O32_SMOKE_FAIL: " .. tostring(err))
+		return false
+	end
+
+	print("O32_SMOKE_PASS")
+	return true
 end
 
 local function _bindPlayer(player: Player): ()

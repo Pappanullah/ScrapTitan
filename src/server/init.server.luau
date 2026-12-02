@@ -126,4 +126,4 @@ CoopExtractionService.init()
 OverloadPhaseService.init()
 ContractService.init()
 
-print(string.format("[ScrapTitan/Server] %s v%s — Overhaul 31 Reactor Overheat Zone +25%%, Pit Power Conduits, Floodlight Towers & 58 Blender Assets bereit.", GameInfo.NAME, GameInfo.VERSION))
+print(string.format("[ScrapTitan/Server] %s v%s — Overhaul 32 Arena Spotlight Sync, Bazaar Gate Arch, Pit Entry Ramps, Combat Smoke Test & 61 Blender Assets bereit.", GameInfo.NAME, GameInfo.VERSION))

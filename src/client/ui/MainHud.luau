@@ -1974,6 +1974,7 @@ function MainHud.init(
 	bossWarnFill.Parent = bossWarnTrack
 	Instance.new("UICorner", bossWarnFill).CornerRadius = UDim.new(1, 0)
 
+	local _isFinisherBannerVisible: (() -> boolean)? = nil
 	local function _layoutAerialReadyPill(): ()
 		local cam = Workspace.CurrentCamera
 		local vpSize = if cam then cam.ViewportSize else Vector2.new(1280, 720)
@@ -2017,8 +2018,9 @@ function MainHud.init(
 		local pillHeight = 28
 		local pillTopY = guiHeight + idealBottomOffset - pillHeight
 
-		if pillTopY < topSafeY and guiWidth >= 1160 then
-			-- Ultra-flat/wide viewport with active top banners: dock cleanly right of the hotbar
+		local finisherNeedsRoom = _isFinisherBannerVisible ~= nil and _isFinisherBannerVisible() and (pillTopY - topSafeY) < 82
+		if (pillTopY < topSafeY or finisherNeedsRoom) and guiWidth >= 1160 then
+			-- Ultra-flat/wide viewport with active top banners or finisher: dock cleanly right of the hotbar
 			aerialReadyPill.AnchorPoint = Vector2.new(0, 1)
 			aerialReadyPill.Position = UDim2.new(0.5, 222, 1, -44)
 			return
@@ -2528,6 +2530,7 @@ function MainHud.init(
 			_aerialWasActive = false
 			_aerialLastChain = 0
 			_stopAerialPulse()
+			aerialPillScale.Scale = 1
 			aerialStroke.Thickness = 1.6
 			aerialStroke.Transparency = 0.08
 			aerialReadyPill.BackgroundColor3 = UiTheme.COLORS.BG_DARK
@@ -2612,6 +2615,10 @@ function MainHud.init(
 	finisherSubtitle.ZIndex = 26
 	finisherSubtitle.Parent = finisherBanner
 
+	_isFinisherBannerVisible = function(): boolean
+		return finisherBanner.Visible
+	end
+
 	_layoutFinisherBanner = function(): ()
 		local cam = Workspace.CurrentCamera
 		local vpSize = if cam then cam.ViewportSize else Vector2.new(1280, 720)
@@ -2669,7 +2676,7 @@ function MainHud.init(
 		local availableGap = bottomSafeY - topSafeY
 		local bannerHeight = if availableGap >= 78
 			then 66
-			else math.max(48, math.floor(math.max(availableGap, 48) / 1.15))
+			else math.clamp(math.floor(availableGap / 1.15), 32, 66)
 		local halfVisualH = math.ceil(bannerHeight * 1.15 * 0.5)
 		local minCenterY = topSafeY + halfVisualH
 		local maxCenterY = bottomSafeY - halfVisualH
@@ -2740,10 +2747,6 @@ function MainHud.init(
 			finisherBanner.BackgroundColor3 = Color3.fromRGB(14, 16, 24)
 		end
 
-		if _layoutFinisherBanner then
-			_layoutFinisherBanner()
-		end
-
 		finisherScale.Scale = if isStaggerExecution then 1.15 else 0.85
 		finisherBanner.BackgroundTransparency = 1
 		finisherStroke.Transparency = 1
@@ -2752,6 +2755,10 @@ function MainHud.init(
 		finisherSubtitle.TextTransparency = 1
 		finisherSubtitle.TextStrokeTransparency = 1
 		finisherBanner.Visible = true
+		_layoutBottomPills()
+		if _layoutFinisherBanner then
+			_layoutFinisherBanner()
+		end
 
 		local inScale = TweenService:Create(
 			finisherScale,
@@ -2809,7 +2816,9 @@ function MainHud.init(
 			task.delay(0.35, function()
 				if finisherBannerToken == myToken then
 					finisherBanner.Visible = false
+					finisherScale.Scale = 1
 					_cancelFinisherTweens()
+					_layoutBottomPills()
 				end
 			end)
 		end)
@@ -3038,6 +3047,7 @@ function MainHud.init(
 				if overloadVisibilityToken == myToken and not overloadVisible then
 					overloadPhasePill.Visible = false
 					overloadVentFill.Visible = false
+					overloadPhaseScale.Scale = 1
 					_layoutTopBanners()
 				end
 			end)
@@ -3132,6 +3142,7 @@ function MainHud.init(
 			task.delay(0.18, function()
 				if overheatVisibilityToken == myToken and not overheatVisible then
 					overheatZonePill.Visible = false
+					overheatZoneScale.Scale = 1
 					_layoutTopBanners()
 					_layoutAerialReadyPill()
 					if _layoutFinisherBanner then
@@ -3205,6 +3216,7 @@ function MainHud.init(
 		breachLinkEndsAt = 0
 		local changed = titanStaggerBar.Visible or breachLinkPill.Visible
 		titanStaggerBar.Visible = false
+		titanStaggerScale.Scale = 1
 		breachLinkPill.Visible = false
 		if changed then
 			_layoutTopBanners()
@@ -3280,6 +3292,7 @@ function MainHud.init(
 			task.delay(duration, function()
 				if staggerToken == myToken and titanStaggerBar.Visible then
 					titanStaggerBar.Visible = false
+					titanStaggerScale.Scale = 1
 					staggerFillTween = nil
 					_layoutTopBanners()
 					_layoutBottomPills()
@@ -3289,6 +3302,7 @@ function MainHud.init(
 		end
 
 		titanStaggerBar.Visible = false
+		titanStaggerScale.Scale = 1
 		if payload.linkCount == 1 then
 			local linkDur = math.clamp(payload.duration or 3.5, 0.5, 15.0)
 			breachLinkDuration = linkDur
@@ -3354,6 +3368,38 @@ function MainHud.init(
 		end
 		_layoutTopBanners()
 	end)
+
+	local function _hookTutorialBanner(banner: Instance): ()
+		if not banner:IsA("GuiObject") then
+			return
+		end
+		banner:GetPropertyChangedSignal("Visible"):Connect(function()
+			if _onViewportResize then
+				_onViewportResize()
+			end
+		end)
+	end
+
+	local function _hookTutorialGui(gui: Instance): ()
+		if gui.Name ~= "ScrapTitanTutorialGui" then
+			return
+		end
+		local existingBanner = gui:FindFirstChild("TutorialBanner")
+		if existingBanner then
+			_hookTutorialBanner(existingBanner)
+		end
+		gui.ChildAdded:Connect(function(child)
+			if child.Name == "TutorialBanner" then
+				_hookTutorialBanner(child)
+			end
+		end)
+	end
+
+	local existingTutGui = playerGui:FindFirstChild("ScrapTitanTutorialGui")
+	if existingTutGui then
+		_hookTutorialGui(existingTutGui)
+	end
+	playerGui.ChildAdded:Connect(_hookTutorialGui)
 end
 
 return MainHud

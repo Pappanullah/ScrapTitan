@@ -4,9 +4,15 @@ layer: docs
 status: active
 ---
 
-# ScrapTitan Overhaul Log (18–31)
+# ScrapTitan Overhaul Log (18–32)
 
-> Chronological architecture log of AAA Overhauls 18 through 31. Return to [[00_Dashboard]].
+> Chronological architecture log of AAA Overhauls 18 through 32. Return to [[00_Dashboard]].
+
+## Overhaul 32 — Arena Spotlight Sync, Bazaar Gate Arch, Pit Entry Ramps & Combat Smoke Test
+- **ARENA SPOTLIGHT SYNC:** Cached `_arenaFloodlights` (`Idle`, `Overload` pulse, `Stagger` cyan-gold `lookAt` titan focus, `Execution` 2.2s victory flash) in [[WorldBuilderService]], driven unidirectionally by [[OverloadPhaseService]] & [[SalvageService]].
+- **Landmark Architecture & Sightlines:** Added `BazaarGateArch` (`INDUSTRIAL BAZAAR` `SurfaceGui` `LightInfluence = 0`), upgraded `PitEntryRamp_1..4` (safety guardrails + cyan sightline strips), and `ArenaStatusPylon_1..2` (`ARENA STATUS: ONLINE`) in [[WorldBuilderService]].
+- **Combat Smoke Test & Hardening:** Added Studio-only `runCombatLoopSmokeTest` (`/smoketest`, 0 DataStore writes) in [[AdminTestService]], hardened `_handleOverloadPhaseState` (`geyserIndices` type guard) in [[CombatVfxController]], and verified zero-overlap HUD safe-areas in [[MainHud]].
+- **61 Blender PBR Assets:** Added `BazaarGateArch`, `PitEntryRamp`, and `ArenaStatusPylon` in [[AssetRegistry]] and [[Blender_Assets_Overview]].
 
 ## Overhaul 31 — Reactor Overheat Zone (+25%), Pit Power Conduits & Arena Floodlight Towers
 - **Reactor Overheat Zone (+25%):** Active `OverloadPhase` in [[OverloadPhaseService]] triggers `WorldBuilderService.setPitGratesOverheated(true)` and grants `1.25x` melee damage inside `<= 22` studs of `TitanPitPedestal` in [[SalvageService]] (`isOverheatZone` on [[DamageNumber]], fiery `OVERHEAT +25%` badge in [[CombatVfxController]], `playOverheatCut` in [[AudioEngineController]], and zero-overlap `OverheatZonePill` in [[MainHud]]).

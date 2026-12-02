@@ -48,12 +48,23 @@ local function _setResonanceNodesActive(active: boolean): ()
 	end
 end
 
+local function _setArenaFloodlightMode(mode: string): ()
+	if type((WorldBuilderService :: any).setArenaFloodlightMode) == "function" then
+		(WorldBuilderService :: any).setArenaFloodlightMode(mode)
+	end
+end
+
+local function _restoreFloodlightMode(): ()
+	_setArenaFloodlightMode(if OverloadPhaseService.isActive() then "Overload" else "Idle")
+end
+
 local function _scheduleStaggerEnd(duration: number): ()
 	_staggerToken += 1
 	local token = _staggerToken
 	task.delay(duration, function()
 		if _staggerToken == token then
 			_setResonanceNodesActive(false)
+			_restoreFloodlightMode()
 			local endPayload: Remotes.TitanStaggerPayload = {
 				active = false,
 				duration = 0,
@@ -76,6 +87,7 @@ local function _resetStaggerState(): ()
 	_staggerExtendedOnce = false
 	_staggerToken += 1
 	_setResonanceNodesActive(false)
+	_restoreFloodlightMode()
 	if wasActive then
 		local payload: Remotes.TitanStaggerPayload = {
 			active = false,
@@ -130,6 +142,7 @@ function SalvageService.damageTitanPartWithExecution(
 				bonusPercent = 35,
 			}
 			Remotes.get("TitanCollapseFinisher"):FireAllClients(finisherPayload)
+			_setArenaFloodlightMode("Execution")
 			Remotes.get("ActionFeed"):FireAllClients({
 				text = string.format(
 					"⚡ STAGGER EXECUTION! %s sichert %s Kern (+35%% Schrottwert & +$%d)!",
@@ -519,6 +532,7 @@ function SalvageService.init(): ()
 						_lastBreachName = nil
 						_lastBreachAt = 0
 						_setResonanceNodesActive(true)
+						_setArenaFloodlightMode("Stagger")
 						_scheduleStaggerEnd(3.0)
 						local activePayload: Remotes.TitanStaggerPayload = {
 							active = true,

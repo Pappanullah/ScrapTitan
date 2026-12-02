@@ -60,6 +60,17 @@ local _pitCoolingGrateEmitters: { ParticleEmitter } = {}
 local _pitPowerConduitSegments: { BasePart } = {}
 local _pitPowerConduitLights: { PointLight } = {}
 
+export type ArenaFloodlightMode = "Idle" | "Overload" | "Stagger" | "Execution"
+
+type ArenaFloodlightEntry = {
+	headPart: BasePart,
+	baseCFrame: CFrame,
+	spotLight: SpotLight,
+	lensPart: BasePart,
+}
+local _arenaFloodlights: { ArenaFloodlightEntry } = {}
+local _arenaFloodlightToken = 0
+
 local STEAM_GEYSER_RADIUS = 46
 local STEAM_GEYSER_Y = 1.2
 local STEAM_GEYSER_ANGLES: { number } = {
@@ -1084,26 +1095,301 @@ local function _buildBlackMarketHub(arena: Folder): ()
 		parent = hub,
 	})
 
-	-- Portal-Torbogen mit stabilen Stahl-Pfeilern
-	for _, ax in ipairs({ -12.5, 12.5 }) do
+	-- BazaarGateArch am Bazaar-Hub-Zugang (2 Stahl-Sockelpfeiler, Querträger mit X-Streben, Kabeltrassen, 2 Amber-Leuchten + SurfaceGui)
+	do
+		local gateCF = CFrame.new(0, hubTopY, -150)
+		local gateArchModel = Instance.new("Model")
+		gateArchModel.Name = "BazaarGateArch"
+		gateArchModel.Parent = hub
+
+		local procGateArch = Instance.new("Model")
+		procGateArch.Name = "ProceduralBazaarGateArch"
+		procGateArch.Parent = gateArchModel
+
+		local gateAmber = Color3.fromRGB(255, 175, 48)
+		local gateCyan = Color3.fromRGB(0, 225, 255)
+
+		-- 2 Stahl-Sockelpfeiler + Kabeltrassen + Amber-Portalleuchten
+		for sideIdx, ax in ipairs({ -12.5, 12.5 }) do
+			_makePart({
+				name = "GatePillarPlinth_" .. tostring(sideIdx),
+				size = Vector3.new(3.6, 1.2, 3.8),
+				cf = gateCF * CFrame.new(ax, 0.6, 0),
+				color = steelDark,
+				material = Enum.Material.DiamondPlate,
+				parent = procGateArch,
+			})
+			_makePart({
+				name = "GatePillar_" .. tostring(sideIdx),
+				size = Vector3.new(2.4, 13.5, 2.6),
+				cf = gateCF * CFrame.new(ax, 7.35, 0),
+				color = steelMid,
+				material = Enum.Material.Metal,
+				parent = procGateArch,
+			})
+			_makePart({
+				name = "GatePillarCollar_" .. tostring(sideIdx),
+				size = Vector3.new(2.8, 0.6, 3.0),
+				cf = gateCF * CFrame.new(ax, 12.2, 0),
+				color = brassAccent,
+				material = Enum.Material.Metal,
+				parent = procGateArch,
+				canCollide = false,
+			})
+
+			-- Vertikale Kabeltrasse an der Außenseite jedes Pfeilers
+			local sideSign = if ax < 0 then -1 else 1
+			local tray = _makePart({
+				name = "GateCableTray_" .. tostring(sideIdx),
+				size = Vector3.new(0.45, 11.4, 0.9),
+				cf = gateCF * CFrame.new(ax + sideSign * 1.35, 6.8, 0),
+				color = steelDark,
+				material = Enum.Material.Metal,
+				parent = procGateArch,
+				canCollide = false,
+			})
+			tray.CanQuery = false
+
+			local cableRun = _makePart({
+				name = "GateCableLine_" .. tostring(sideIdx),
+				size = Vector3.new(0.18, 11.2, 0.24),
+				cf = gateCF * CFrame.new(ax + sideSign * 1.52, 6.8, 0.22),
+				color = gateCyan,
+				material = Enum.Material.Neon,
+				parent = procGateArch,
+				canCollide = false,
+			})
+			cableRun.CanQuery = false
+
+			-- Amber-Portalleuchte + PointLight
+			local lantern = _makePart({
+				name = "GatePortalLantern_" .. tostring(sideIdx),
+				size = Vector3.new(0.85, 1.5, 0.85),
+				cf = gateCF * CFrame.new(ax - sideSign * 1.35, 9.6, 1.15),
+				color = gateAmber,
+				material = Enum.Material.Neon,
+				parent = procGateArch,
+				canCollide = false,
+			})
+			lantern.CanQuery = false
+
+			local portalLight = Instance.new("PointLight")
+			portalLight.Name = "GatePortalPointLight_" .. tostring(sideIdx)
+			portalLight.Color = gateAmber
+			portalLight.Range = 28
+			portalLight.Brightness = 2.4
+			portalLight.Parent = lantern
+		end
+
+		-- Unterer & oberer Querträger
 		_makePart({
-			name = "HubArchPillar",
-			size = Vector3.new(2.2, 13.5, 2.4),
-			cf = CFrame.new(ax, hubTopY + 6.75, -150),
+			name = "GateCrossBeam_Lower",
+			size = Vector3.new(27.5, 1.1, 2.8),
+			cf = gateCF * CFrame.new(0, 12.6, 0),
 			color = steelDark,
 			material = Enum.Material.Metal,
-			parent = hub,
+			parent = procGateArch,
 		})
+		_makePart({
+			name = "GateCrossBeam_Upper",
+			size = Vector3.new(28.0, 1.1, 2.8),
+			cf = gateCF * CFrame.new(0, 15.6, 0),
+			color = brassAccent,
+			material = Enum.Material.Metal,
+			parent = procGateArch,
+		})
+
+		-- Horizontale Dach-Kabeltrasse
+		local topTray = _makePart({
+			name = "GateOverheadCableTray",
+			size = Vector3.new(26.0, 0.4, 0.8),
+			cf = gateCF * CFrame.new(0, 16.35, -0.6),
+			color = steelDark,
+			material = Enum.Material.Metal,
+			parent = procGateArch,
+			canCollide = false,
+		})
+		topTray.CanQuery = false
+
+		-- X-Streben zwischen unterem und oberem Querträger
+		local braceAngle = math.atan2(2.6, 5.2)
+		local braceLen = math.sqrt(2.6 * 2.6 + 5.2 * 5.2)
+		for bayIdx, bayX in ipairs({ -8.4, -2.8, 2.8, 8.4 }) do
+			for diagIdx, sign in ipairs({ -1, 1 }) do
+				local strut = _makePart({
+					name = string.format("GateXBrace_%d_%d", bayIdx, diagIdx),
+					size = Vector3.new(braceLen, 0.34, 0.34),
+					cf = gateCF * CFrame.new(bayX, 14.1, 0) * CFrame.Angles(0, 0, sign * braceAngle),
+					color = steelMid,
+					material = Enum.Material.Metal,
+					parent = procGateArch,
+					canCollide = false,
+				})
+				strut.CanQuery = false
+			end
+		end
+
+		-- Beidseitiges SurfaceGui-Schild ("INDUSTRIAL BAZAAR", LightInfluence = 0, PixelsPerStud = 28)
+		local signPanel = _makePart({
+			name = "GateSignPanel",
+			size = Vector3.new(15.5, 2.4, 0.65),
+			cf = gateCF * CFrame.new(0, 14.1, 0),
+			color = Color3.fromRGB(20, 24, 32),
+			material = Enum.Material.SmoothPlastic,
+			parent = procGateArch,
+			canCollide = false,
+		})
+		signPanel.CanQuery = false
+
+		for _, face in ipairs({ Enum.NormalId.Front, Enum.NormalId.Back }) do
+			local gateGui = Instance.new("SurfaceGui")
+			gateGui.Name = "BazaarGateGui_" .. face.Name
+			gateGui.Face = face
+			gateGui.LightInfluence = 0
+			gateGui.SizingMode = Enum.SurfaceGuiSizingMode.PixelsPerStud
+			gateGui.PixelsPerStud = 28
+			gateGui.Parent = signPanel
+
+			local bg = Instance.new("Frame")
+			bg.Size = UDim2.fromScale(1, 1)
+			bg.BackgroundColor3 = Color3.fromRGB(16, 20, 28)
+			bg.BorderSizePixel = 0
+			bg.Parent = gateGui
+
+			local stroke = Instance.new("UIStroke")
+			stroke.Color = gateAmber
+			stroke.Thickness = 4
+			stroke.Parent = bg
+
+			local lbl = Instance.new("TextLabel")
+			lbl.Size = UDim2.fromScale(0.94, 0.86)
+			lbl.Position = UDim2.fromScale(0.03, 0.07)
+			lbl.BackgroundTransparency = 1
+			lbl.Text = "INDUSTRIAL BAZAAR"
+			lbl.TextColor3 = Color3.fromRGB(255, 210, 95)
+			lbl.TextScaled = true
+			lbl.Font = Enum.Font.GothamBlack
+			lbl.Parent = bg
+		end
+
+		if AssetRegistry.cloneVisual(AssetRegistry.NAMES.BazaarGateArch, gateCF, gateArchModel) then
+			_hideModelParts(procGateArch)
+		end
 	end
-	local arch = _makePart({
-		name = "HubArch",
-		size = Vector3.new(27.5, 2.5, 3),
-		cf = CFrame.new(0, TitanConfig.HUB_HEIGHT + 13, -150),
-		color = brassAccent,
-		material = Enum.Material.Metal,
-		parent = hub,
-	})
-	_addSign(arch, "BLACK MARKET HUB", UDim2.fromOffset(260, 54), Vector3.new(0, 3.5, 0), Color3.fromRGB(255, 205, 85))
+
+	-- 2 ArenaStatusPylon_1..2 links & rechts vom Bazaar-Eingang
+	for pylonIdx, px in ipairs({ -11.5, 11.5 }) do
+		local pylonPos = Vector3.new(px, hubTopY, -146.0)
+		local pylonCF = CFrame.lookAt(pylonPos, Vector3.new(0, hubTopY, -132.0))
+
+		local pylonModel = Instance.new("Model")
+		pylonModel.Name = "ArenaStatusPylon_" .. tostring(pylonIdx)
+		pylonModel.Parent = hub
+
+		local procPylon = Instance.new("Model")
+		procPylon.Name = "ProceduralArenaStatusPylon"
+		procPylon.Parent = pylonModel
+
+		_makePart({
+			name = "PylonBasePlinth",
+			size = Vector3.new(2.4, 0.6, 2.4),
+			cf = pylonCF * CFrame.new(0, 0.3, 0),
+			color = steelDark,
+			material = Enum.Material.DiamondPlate,
+			parent = procPylon,
+		})
+		_makePart({
+			name = "PylonColumn",
+			size = Vector3.new(1.3, 5.2, 1.3),
+			cf = pylonCF * CFrame.new(0, 3.2, 0),
+			color = steelMid,
+			material = Enum.Material.Metal,
+			parent = procPylon,
+		})
+
+		-- Schräges Display-Gehäuse
+		local displayCF = pylonCF * CFrame.new(0, 4.4, -0.75) * CFrame.Angles(math.rad(-22), 0, 0)
+		_makePart({
+			name = "PylonDisplayHousing",
+			size = Vector3.new(2.6, 1.8, 0.45),
+			cf = displayCF,
+			color = steelDark,
+			material = Enum.Material.Metal,
+			parent = procPylon,
+			canCollide = false,
+		})
+		local displayScreen = _makePart({
+			name = "PylonDisplayScreen",
+			size = Vector3.new(2.3, 1.45, 0.12),
+			cf = displayCF * CFrame.new(0, 0, -0.24),
+			color = Color3.fromRGB(14, 22, 34),
+			material = Enum.Material.SmoothPlastic,
+			parent = procPylon,
+			canCollide = false,
+		})
+		displayScreen.CanQuery = false
+
+		local statusGui = Instance.new("SurfaceGui")
+		statusGui.Name = "ArenaStatusGui"
+		statusGui.Face = Enum.NormalId.Front
+		statusGui.LightInfluence = 0
+		statusGui.SizingMode = Enum.SurfaceGuiSizingMode.PixelsPerStud
+		statusGui.PixelsPerStud = 36
+		statusGui.Parent = displayScreen
+
+		local sBg = Instance.new("Frame")
+		sBg.Size = UDim2.fromScale(1, 1)
+		sBg.BackgroundColor3 = Color3.fromRGB(12, 20, 30)
+		sBg.BorderSizePixel = 0
+		sBg.Parent = statusGui
+
+		local sStroke = Instance.new("UIStroke")
+		sStroke.Color = Color3.fromRGB(0, 225, 255)
+		sStroke.Thickness = 3
+		sStroke.Parent = sBg
+
+		local sLbl = Instance.new("TextLabel")
+		sLbl.Size = UDim2.fromScale(0.92, 0.84)
+		sLbl.Position = UDim2.fromScale(0.04, 0.08)
+		sLbl.BackgroundTransparency = 1
+		sLbl.Text = "ARENA STATUS: ONLINE"
+		sLbl.TextColor3 = Color3.fromRGB(0, 235, 255)
+		sLbl.TextScaled = true
+		sLbl.Font = Enum.Font.GothamBold
+		sLbl.Parent = sBg
+
+		-- Cyan-Gold-Signalspitze
+		_makePart({
+			name = "PylonGoldCollar",
+			size = Vector3.new(1.55, 0.4, 1.55),
+			cf = pylonCF * CFrame.new(0, 6.0, 0),
+			color = brassAccent,
+			material = Enum.Material.Metal,
+			parent = procPylon,
+			canCollide = false,
+		})
+		local spireBeacon = _makePart({
+			name = "PylonCyanSpire",
+			size = Vector3.new(0.75, 1.15, 0.75),
+			cf = pylonCF * CFrame.new(0, 6.75, 0),
+			color = Color3.fromRGB(0, 228, 255),
+			material = Enum.Material.Neon,
+			parent = procPylon,
+			canCollide = false,
+		})
+		spireBeacon.CanQuery = false
+
+		local spireLight = Instance.new("PointLight")
+		spireLight.Name = "PylonSpireLight"
+		spireLight.Color = Color3.fromRGB(0, 228, 255)
+		spireLight.Range = 16
+		spireLight.Brightness = 1.6
+		spireLight.Parent = spireBeacon
+
+		if AssetRegistry.cloneVisual(AssetRegistry.NAMES.ArenaStatusPylon, pylonCF, pylonModel) then
+			_hideModelParts(procPylon)
+		end
+	end
 
 	-- 2 Industrielle PA-Audio-Lautsprechertürme (DockAudioSpeaker_1..2) flankierend am Hub-Eingangstor
 	for speakerIdx, sx in ipairs({ -16.2, 16.2 }) do
@@ -2235,13 +2521,14 @@ local function _buildPitFloodlightTowers(arena: Folder): ()
 end
 
 local function _buildArenaFloodlightTowers(arena: Folder): ()
+	table.clear(_arenaFloodlights)
 	local outerRadius = 125.5
 	local baseY = TitanConfig.DOCK_HEIGHT
 	local mastHeight = 34
 	local legOffset = 1.9
 	local darkSteel = Color3.fromRGB(40, 46, 56)
 	local midSteel = Color3.fromRGB(64, 72, 84)
-	local warmWhite = Color3.fromRGB(255, 238, 200)
+	local idleColor = Color3.fromRGB(255, 240, 210)
 
 	for i = 1, 4 do
 		local ang = ((i - 0.5) / 4) * math.pi * 2
@@ -2342,7 +2629,7 @@ local function _buildArenaFloodlightTowers(arena: Folder): ()
 			name = "FloodlightEmitter",
 			size = Vector3.new(7.2, 2.8, 0.45),
 			cf = headCF,
-			color = warmWhite,
+			color = idleColor,
 			material = Enum.Material.Neon,
 			parent = procTower,
 			canCollide = false,
@@ -2353,12 +2640,19 @@ local function _buildArenaFloodlightTowers(arena: Folder): ()
 		local spotLight = Instance.new("SpotLight")
 		spotLight.Name = "ArenaFloodSpotLight"
 		spotLight.Face = Enum.NormalId.Front
-		spotLight.Color = warmWhite
-		spotLight.Range = 120
-		spotLight.Brightness = 4.2
-		spotLight.Angle = 72
+		spotLight.Color = idleColor
+		spotLight.Range = 140
+		spotLight.Brightness = 3.2
+		spotLight.Angle = 58
 		spotLight.Shadows = true
 		spotLight.Parent = emitterLens
+
+		table.insert(_arenaFloodlights, {
+			headPart = emitterLens,
+			baseCFrame = headCF,
+			spotLight = spotLight,
+			lensPart = emitterLens,
+		})
 
 		if AssetRegistry.cloneVisual(AssetRegistry.NAMES.ArenaFloodlightTower, baseCF, towerModel) then
 			_hideModelParts(procTower)
@@ -3314,18 +3608,103 @@ local function _buildWorld(): ()
 		})
 	end
 
+	local rampLength = 48
+	local rampSlopeAngle = math.atan2(TitanConfig.DOCK_HEIGHT, rampLength)
+	local rampHypotenuse = math.sqrt(rampLength * rampLength + TitanConfig.DOCK_HEIGHT * TitanConfig.DOCK_HEIGHT)
+	local rampSteel = Color3.fromRGB(115, 122, 132)
+	local rampRailSteel = Color3.fromRGB(48, 54, 64)
+	local hazardYellow = Color3.fromRGB(245, 190, 35)
+	local hazardBlack = Color3.fromRGB(28, 30, 36)
+	local rampCyan = Color3.fromRGB(0, 225, 255)
+
 	for i = 1, 4 do
 		local ang = ((i - 1) / 4) * math.pi * 2
 		local dir = Vector3.new(math.cos(ang), 0, math.sin(ang))
-		local ramp = Instance.new("WedgePart")
-		ramp.Name = "PitRamp_" .. tostring(i)
-		ramp.Size = Vector3.new(18, TitanConfig.DOCK_HEIGHT, 48)
 		local pos = dir * (TitanConfig.PIT_RADIUS - 12) + Vector3.new(0, TitanConfig.DOCK_HEIGHT * 0.5, 0)
-		ramp.CFrame = CFrame.lookAt(pos, Vector3.new(0, pos.Y, 0))
-		ramp.Anchored = true
-		ramp.Material = Enum.Material.DiamondPlate
-		ramp.Color = Color3.fromRGB(125, 132, 142)
-		ramp.Parent = arena
+		local rampCF = CFrame.lookAt(pos, Vector3.new(0, pos.Y, 0))
+		local slopeCF = rampCF * CFrame.Angles(-rampSlopeAngle, 0, 0)
+
+		local rampModel = Instance.new("Model")
+		rampModel.Name = "PitEntryRamp_" .. tostring(i)
+		rampModel.Parent = arena
+
+		local procRamp = Instance.new("Model")
+		procRamp.Name = "ProceduralPitEntryRamp"
+		procRamp.Parent = rampModel
+
+		-- Geriffelter Stahl-Laufsteg (CanCollide = true)
+		local rampDeck = Instance.new("WedgePart")
+		rampDeck.Name = "RampDeck"
+		rampDeck.Size = Vector3.new(18, TitanConfig.DOCK_HEIGHT, rampLength)
+		rampDeck.CFrame = rampCF
+		rampDeck.Anchored = true
+		rampDeck.CanCollide = true
+		rampDeck.Material = Enum.Material.DiamondPlate
+		rampDeck.Color = rampSteel
+		rampDeck.Parent = procRamp
+
+		-- Beidseitige Leitplanken mit gelb-schwarzen Warnkanten + eingelassenen Cyan-Neon-Leitstreifen
+		for sideIdx, sideSign in ipairs({ -1, 1 }) do
+			local railX = sideSign * 8.65
+			local railTop = _makePart({
+				name = "RampGuardRail_" .. tostring(sideIdx),
+				size = Vector3.new(0.45, 0.35, rampHypotenuse),
+				cf = slopeCF * CFrame.new(railX, 2.2, 0),
+				color = rampRailSteel,
+				material = Enum.Material.Metal,
+				parent = procRamp,
+			})
+			railTop.CanQuery = false
+
+			-- Gelb-schwarze Warnkanten entlang der Rampenseite
+			local segCount = 6
+			local segLen = rampHypotenuse / segCount
+			for segIdx = 1, segCount do
+				local zOff = -rampHypotenuse * 0.5 + (segIdx - 0.5) * segLen
+				local curb = _makePart({
+					name = string.format("RampHazardCurb_%d_%d", sideIdx, segIdx),
+					size = Vector3.new(0.55, 0.45, segLen - 0.12),
+					cf = slopeCF * CFrame.new(railX, 0.25, zOff),
+					color = if segIdx % 2 == 1 then hazardYellow else hazardBlack,
+					material = Enum.Material.Metal,
+					parent = procRamp,
+					canCollide = false,
+				})
+				curb.CanQuery = false
+			end
+
+			-- Stützpfosten der Leitplanke
+			for postIdx = 0, 4 do
+				local zOff = -rampHypotenuse * 0.45 + postIdx * (rampHypotenuse * 0.225)
+				local post = _makePart({
+					name = string.format("RampRailPost_%d_%d", sideIdx, postIdx),
+					size = Vector3.new(0.38, 2.1, 0.38),
+					cf = slopeCF * CFrame.new(railX, 1.1, zOff),
+					color = rampRailSteel,
+					material = Enum.Material.Metal,
+					parent = procRamp,
+					canCollide = false,
+				})
+				post.CanQuery = false
+			end
+
+			-- Eingelassener Cyan-Neon-Leitstreifen (CanCollide = false)
+			local strip = _makePart({
+				name = "RampCyanGuideStrip_" .. tostring(sideIdx),
+				size = Vector3.new(0.32, 0.14, rampHypotenuse - 1.5),
+				cf = slopeCF * CFrame.new(sideSign * 7.6, 0.08, 0),
+				color = rampCyan,
+				material = Enum.Material.Neon,
+				parent = procRamp,
+				canCollide = false,
+			})
+			strip.CanQuery = false
+		end
+
+		if AssetRegistry.cloneVisual(AssetRegistry.NAMES.PitEntryRamp, rampCF, rampModel) then
+			_hideModelParts(procRamp)
+			rampDeck.CanCollide = true
+		end
 
 		_buildZipline(arena, ang + math.pi * 0.25, i)
 	end
@@ -3967,6 +4346,83 @@ function WorldBuilderService.setPitGratesOverheated(active: boolean): ()
 			light.Color = targetColor
 			light.Brightness = conduitBrightness
 		end
+	end
+end
+
+function WorldBuilderService.setArenaFloodlightMode(mode: ArenaFloodlightMode): ()
+	_arenaFloodlightToken += 1
+	local token = _arenaFloodlightToken
+
+	local color: Color3
+	local brightness: number
+	local angle: number
+	local range: number
+	local lookAtCenter = false
+
+	if mode == "Overload" then
+		color = Color3.fromRGB(255, 105, 32)
+		brightness = 5.2
+		angle = 54
+		range = 155
+	elseif mode == "Stagger" then
+		color = Color3.fromRGB(90, 245, 255)
+		brightness = 6.2
+		angle = 38
+		range = 165
+		lookAtCenter = true
+	elseif mode == "Execution" then
+		color = Color3.fromRGB(255, 215, 75)
+		brightness = 7.5
+		angle = 46
+		range = 170
+	else
+		color = Color3.fromRGB(255, 240, 210)
+		brightness = 3.2
+		angle = 58
+		range = 140
+	end
+
+	local staggerTarget = Vector3.new(0, 14, 0)
+	for _, entry in ipairs(_arenaFloodlights) do
+		if entry.headPart.Parent then
+			entry.headPart.CFrame = if lookAtCenter
+				then CFrame.lookAt(entry.baseCFrame.Position, staggerTarget)
+				else entry.baseCFrame
+		end
+		if entry.lensPart.Parent then
+			entry.lensPart.Color = color
+		end
+		if entry.spotLight.Parent then
+			entry.spotLight.Color = color
+			entry.spotLight.Brightness = brightness
+			entry.spotLight.Angle = angle
+			entry.spotLight.Range = range
+		end
+	end
+
+	if mode == "Overload" then
+		task.spawn(function()
+			local elapsed = 0
+			while _arenaFloodlightToken == token do
+				local dt = task.wait(0.08)
+				if _arenaFloodlightToken ~= token then
+					break
+				end
+				elapsed += dt
+				local pulse = 5.1 + 0.7 * math.sin(elapsed * 6.5)
+				for _, entry in ipairs(_arenaFloodlights) do
+					if entry.spotLight.Parent then
+						entry.spotLight.Brightness = pulse
+					end
+				end
+			end
+		end)
+	elseif mode == "Execution" then
+		task.delay(2.2, function()
+			if _arenaFloodlightToken == token then
+				WorldBuilderService.setArenaFloodlightMode("Idle")
+			end
+		end)
 	end
 end
 
