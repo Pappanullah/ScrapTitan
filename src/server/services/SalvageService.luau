@@ -15,6 +15,7 @@ local ContractService = require(script.Parent:WaitForChild("ContractService"))
 local CoopExtractionService = require(script.Parent:WaitForChild("CoopExtractionService"))
 local CrawlerAiService = require(script.Parent:WaitForChild("CrawlerAiService"))
 local CrewService = require(script.Parent:WaitForChild("CrewService"))
+local OverloadPhaseService = require(script.Parent:WaitForChild("OverloadPhaseService"))
 local PlayerDataService = require(script.Parent:WaitForChild("PlayerDataService"))
 local QuestService = require(script.Parent:WaitForChild("QuestService"))
 local SecurityAudit = require(script.Parent:WaitForChild("SecurityAudit"))
@@ -384,6 +385,7 @@ function SalvageService.init(): ()
 		end
 		local char = player.Character
 		local hum = if char then char:FindFirstChildOfClass("Humanoid") else nil
+		local hrp = if char then char:FindFirstChild("HumanoidRootPart") else nil
 		local isFloorAir = hum ~= nil and hum.FloorMaterial == Enum.Material.Air
 		local boostUntil = math.max(_airborneBoostUntil[player] or 0, (player:GetAttribute("AirborneBoostUntil") :: number?) or 0)
 		local isAerial = isFloorAir or now < boostUntil
@@ -426,6 +428,7 @@ function SalvageService.init(): ()
 		local tierDef = ToolTiers.getForLevel(cutterLevel)
 
 		local hitAccepted, detached, hpRatio, isCrit = false, false, 1, false
+		local isOverheatZone = false
 		if targetPart:GetAttribute("IsCrawler") == true then
 			hitAccepted, detached, hpRatio = CrawlerAiService.damageCrawler(player, targetPart, damage)
 		elseif targetPart:GetAttribute("IsShieldPylon") == true then
@@ -433,6 +436,14 @@ function SalvageService.init(): ()
 		else
 			if now < _staggerActiveUntil then
 				damage *= 1.5
+			end
+			if OverloadPhaseService.isActive() and hrp and hrp:IsA("BasePart") then
+				local dx = hrp.Position.X - TitanConfig.PIT_CENTER.X
+				local dz = hrp.Position.Z - TitanConfig.PIT_CENTER.Z
+				if (dx * dx + dz * dz) <= (22 * 22) then
+					isOverheatZone = true
+					damage *= 1.25
+				end
 			end
 			hitAccepted, detached, hpRatio, isCrit =
 				SalvageService.damageTitanPartWithExecution(player, targetPart, damage)
@@ -567,6 +578,7 @@ function SalvageService.init(): ()
 				isAerial = isAerial,
 				aerialChain = aerialChain,
 				isBreach = isBreach,
+				isOverheatZone = isOverheatZone,
 			})
 			Remotes.get("CutVfx"):FireAllClients({
 				cutterPlayer = player,

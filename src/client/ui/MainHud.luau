@@ -1082,6 +1082,47 @@ function MainHud.init(
 	overloadPhaseLabel.ZIndex = 14
 	overloadPhaseLabel.Parent = overloadPhasePill
 
+	-- 1e. Overheat Zone Pill (Active during OverloadPhaseState.active == true, zero overlap)
+	local overheatZonePill = Instance.new("Frame")
+	overheatZonePill.Name = "OverheatZonePill"
+	overheatZonePill.AnchorPoint = Vector2.new(1, 1)
+	overheatZonePill.Size = UDim2.fromOffset(272, 24)
+	overheatZonePill.Position = UDim2.new(0.5, -222, 1, -44)
+	overheatZonePill.BackgroundColor3 = Color3.fromRGB(68, 26, 8)
+	overheatZonePill.BackgroundTransparency = 0.1
+	overheatZonePill.ClipsDescendants = true
+	overheatZonePill.ZIndex = 12
+	overheatZonePill.Visible = false
+	overheatZonePill.Parent = screenGui
+	Instance.new("UICorner", overheatZonePill).CornerRadius = UDim.new(0, 12)
+
+	local overheatZoneScale = Instance.new("UIScale")
+	overheatZoneScale.Scale = 0.85
+	overheatZoneScale.Parent = overheatZonePill
+
+	local overheatZoneStroke = Instance.new("UIStroke")
+	overheatZoneStroke.Color = Color3.fromRGB(255, 138, 24)
+	overheatZoneStroke.Thickness = 2
+	overheatZoneStroke.Transparency = 0.05
+	overheatZoneStroke.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+	overheatZoneStroke.Parent = overheatZonePill
+
+	local overheatZoneLabel = Instance.new("TextLabel")
+	overheatZoneLabel.Name = "Label"
+	overheatZoneLabel.Size = UDim2.new(1, -16, 1, 0)
+	overheatZoneLabel.Position = UDim2.fromOffset(8, 0)
+	overheatZoneLabel.BackgroundTransparency = 1
+	overheatZoneLabel.Font = Enum.Font.GothamBold
+	overheatZoneLabel.TextScaled = false
+	overheatZoneLabel.TextSize = 11
+	overheatZoneLabel.TextColor3 = Color3.fromRGB(255, 240, 200)
+	overheatZoneLabel.TextStrokeColor3 = Color3.fromRGB(40, 12, 2)
+	overheatZoneLabel.TextStrokeTransparency = 0.5
+	overheatZoneLabel.Text = "🔥 REAKTOR-HITZE +25% SCHADEN!"
+	overheatZoneLabel.TextTruncate = Enum.TextTruncate.AtEnd
+	overheatZoneLabel.ZIndex = 13
+	overheatZoneLabel.Parent = overheatZonePill
+
 	local alarmBanner = Instance.new("TextLabel")
 	alarmBanner.Size = UDim2.fromOffset(440, 26)
 	alarmBanner.Position = UDim2.new(0.5, -220, 0, 108)
@@ -1129,6 +1170,24 @@ function MainHud.init(
 		return y
 	end
 
+	local function _layoutOverheatZonePill(): boolean
+		local cam = Workspace.CurrentCamera
+		local vpSize = if cam then cam.ViewportSize else Vector2.new(1280, 720)
+		local scale = math.max(uiScale.Scale, 0.01)
+		local guiWidth = if screenGui.AbsoluteSize.X > 0
+			then (screenGui.AbsoluteSize.X / scale)
+			else (vpSize.X / scale)
+
+		if guiWidth >= 1160 then
+			overheatZonePill.AnchorPoint = Vector2.new(1, 1)
+			overheatZonePill.Position = UDim2.new(0.5, -222, 1, -44)
+			return true
+		end
+
+		overheatZonePill.AnchorPoint = Vector2.new(0.5, 0.5)
+		return false
+	end
+
 	local function _layoutTopBanners(): ()
 		local nextY = if cannonSubBarRow.Visible then 80 else 54
 		if mutatorBadgePill.Visible then
@@ -1160,6 +1219,11 @@ function MainHud.init(
 		if overloadPhasePill.Visible then
 			nextY = _avoidTutorialY(nextY, 24)
 			overloadPhasePill.Position = UDim2.new(0.5, 0, 0, nextY + 12)
+			nextY += 28
+		end
+		if overheatZonePill.Visible and not _layoutOverheatZonePill() then
+			nextY = _avoidTutorialY(nextY, 24)
+			overheatZonePill.Position = UDim2.new(0.5, 0, 0, nextY + 12)
 			nextY += 28
 		end
 		if alarmBanner.Visible then
@@ -1937,6 +2001,9 @@ function MainHud.init(
 		if overloadPhasePill.Visible then
 			topSafeY = math.max(topSafeY, overloadPhasePill.Position.Y.Offset + 18)
 		end
+		if overheatZonePill.Visible and overheatZonePill.AnchorPoint.X == 0.5 then
+			topSafeY = math.max(topSafeY, overheatZonePill.Position.Y.Offset + 18)
+		end
 		if alarmBanner.Visible then
 			topSafeY = math.max(topSafeY, alarmBanner.Position.Y.Offset + 32)
 		end
@@ -1965,6 +2032,7 @@ function MainHud.init(
 	end
 	local _layoutFinisherBanner: (() -> ())? = nil
 	_onViewportResize = function(): ()
+		_layoutTopBanners()
 		_layoutAerialReadyPill()
 		if _layoutFinisherBanner then
 			_layoutFinisherBanner()
@@ -2574,6 +2642,9 @@ function MainHud.init(
 		if overloadPhasePill.Visible then
 			topSafeY = math.max(topSafeY, overloadPhasePill.Position.Y.Offset + 16)
 		end
+		if overheatZonePill.Visible and overheatZonePill.AnchorPoint.X == 0.5 then
+			topSafeY = math.max(topSafeY, overheatZonePill.Position.Y.Offset + 16)
+		end
 		if alarmBanner.Visible then
 			topSafeY = math.max(topSafeY, alarmBanner.Position.Y.Offset + 30)
 		end
@@ -2973,12 +3044,111 @@ function MainHud.init(
 		end
 	end
 
+	local overheatPopTweenInfo = TweenInfo.new(0.22, Enum.EasingStyle.Back, Enum.EasingDirection.Out)
+	local overheatFadeTweenInfo = TweenInfo.new(0.18, Enum.EasingStyle.Quad, Enum.EasingDirection.Out)
+	local overheatVisible = false
+	local overheatVisibilityToken = 0
+	local overheatPulseTween: Tween? = nil
+	local overheatRevealTweens: { Tween } = {}
+
+	local function _cancelOverheatTweens(): ()
+		if overheatPulseTween then
+			overheatPulseTween:Cancel()
+			overheatPulseTween = nil
+		end
+		for _, tw in ipairs(overheatRevealTweens) do
+			tw:Cancel()
+		end
+		table.clear(overheatRevealTweens)
+	end
+
+	local function _setOverheatZonePillVisible(show: boolean): ()
+		if show == overheatVisible then
+			return
+		end
+		overheatVisible = show
+		overheatVisibilityToken += 1
+		local myToken = overheatVisibilityToken
+		_cancelOverheatTweens()
+
+		if show then
+			overheatZoneScale.Scale = 0.85
+			overheatZonePill.BackgroundTransparency = 1
+			overheatZoneLabel.TextTransparency = 1
+			overheatZoneLabel.TextStrokeTransparency = 1
+			overheatZoneStroke.Transparency = 1
+			overheatZonePill.Visible = true
+			_layoutTopBanners()
+			_layoutAerialReadyPill()
+			if _layoutFinisherBanner then
+				_layoutFinisherBanner()
+			end
+
+			local tScale = TweenService:Create(overheatZoneScale, overheatPopTweenInfo, { Scale = 1 })
+			local tBg = TweenService:Create(overheatZonePill, overheatFadeTweenInfo, { BackgroundTransparency = 0.1 })
+			local tLbl = TweenService:Create(overheatZoneLabel, overheatFadeTweenInfo, {
+				TextTransparency = 0,
+				TextStrokeTransparency = 0.5,
+			})
+			local tStroke = TweenService:Create(overheatZoneStroke, overheatFadeTweenInfo, { Transparency = 0.05 })
+			table.insert(overheatRevealTweens, tScale)
+			table.insert(overheatRevealTweens, tBg)
+			table.insert(overheatRevealTweens, tLbl)
+			table.insert(overheatRevealTweens, tStroke)
+			tScale:Play()
+			tBg:Play()
+			tLbl:Play()
+			tStroke:Play()
+
+			task.delay(0.22, function()
+				if overheatVisibilityToken == myToken and overheatVisible then
+					overheatZoneStroke.Transparency = 0.05
+					local pulse = TweenService:Create(
+						overheatZoneStroke,
+						TweenInfo.new(0.75, Enum.EasingStyle.Sine, Enum.EasingDirection.InOut, -1, true),
+						{ Transparency = 0.45 }
+					)
+					overheatPulseTween = pulse
+					pulse:Play()
+				end
+			end)
+		else
+			local tScale = TweenService:Create(overheatZoneScale, overheatFadeTweenInfo, { Scale = 0.88 })
+			local tBg = TweenService:Create(overheatZonePill, overheatFadeTweenInfo, { BackgroundTransparency = 1 })
+			local tLbl = TweenService:Create(overheatZoneLabel, overheatFadeTweenInfo, {
+				TextTransparency = 1,
+				TextStrokeTransparency = 1,
+			})
+			local tStroke = TweenService:Create(overheatZoneStroke, overheatFadeTweenInfo, { Transparency = 1 })
+			table.insert(overheatRevealTweens, tScale)
+			table.insert(overheatRevealTweens, tBg)
+			table.insert(overheatRevealTweens, tLbl)
+			table.insert(overheatRevealTweens, tStroke)
+			tScale:Play()
+			tBg:Play()
+			tLbl:Play()
+			tStroke:Play()
+
+			task.delay(0.18, function()
+				if overheatVisibilityToken == myToken and not overheatVisible then
+					overheatZonePill.Visible = false
+					_layoutTopBanners()
+					_layoutAerialReadyPill()
+					if _layoutFinisherBanner then
+						_layoutFinisherBanner()
+					end
+				end
+			end)
+		end
+	end
+
 	Remotes.get("OverloadPhaseState").OnClientEvent:Connect(function(payload: Remotes.OverloadPhasePayload)
 		if type(payload) ~= "table" then
 			return
 		end
 
 		local isActive = payload.active == true
+		_setOverheatZonePillVisible(isActive)
 		if not isActive then
 			_setOverloadPillVisible(false)
 			return

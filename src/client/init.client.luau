@@ -60,4 +60,4 @@ MainHud.init(
 	end
 )
 
-print(string.format("[ScrapTitan/Client] %s v%s — Overhaul 30 Stagger Execution VFX/Audio, Overcharged Railgun & Execution HUD bereit.", GameInfo.NAME, GameInfo.VERSION))
+print(string.format("[ScrapTitan/Client] %s v%s — Overhaul 31 Reactor Overheat VFX/Audio, Overheat HUD & Pit Conduits bereit.", GameInfo.NAME, GameInfo.VERSION))

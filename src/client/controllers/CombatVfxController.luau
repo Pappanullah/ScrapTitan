@@ -17,6 +17,7 @@ type AudioEngineLike = {
 	playSmelterPayout: ((Vector3?) -> ())?,
 	playOverchargedRailgun: ((Vector3?) -> ())?,
 	playStaggerExecution: (() -> ())?,
+	playOverheatCut: ((Vector3?) -> ())?,
 }
 
 type GeyserVisualMode = "Idle" | "Telegraph" | "Active"
@@ -767,11 +768,21 @@ local function _triggerAerialImpactKick(payload: Remotes.DamageNumberPayload, ch
 end
 
 local function _handleDamageNumber(payload: Remotes.DamageNumberPayload): ()
+	local isBreach = payload.isBreach == true
+	local isOverheatZone = payload.isOverheatZone == true
+
 	local chain = payload.aerialChain or (if payload.isAerial then 1 else 0)
 	if chain > 0 then
 		_triggerAerialImpactKick(payload, chain)
 	elseif payload.isCrit or payload.isOverdrive then
 		_triggerImpactJuiceKick(payload)
+	end
+
+	if isOverheatZone then
+		local audioEngine = _getAudioEngine()
+		if audioEngine and audioEngine.playOverheatCut then
+			audioEngine.playOverheatCut(payload.position)
+		end
 	end
 
 	if _localPlayer:GetAttribute("HideDamageNumbers") == true then
@@ -797,9 +808,12 @@ local function _handleDamageNumber(payload: Remotes.DamageNumberPayload): ()
 	anchor.Transparency = 1
 	anchor.Parent = folder
 
-	local isBreach = payload.isBreach == true
 	local billboard = Instance.new("BillboardGui")
-	billboard.Size = if isBreach then UDim2.fromOffset(270, 68) else UDim2.fromOffset(180, 46)
+	billboard.Size = if isBreach and isOverheatZone
+		then UDim2.fromOffset(320, 72)
+		elseif isBreach then UDim2.fromOffset(270, 68)
+		elseif isOverheatZone then UDim2.fromOffset(245, 58)
+		else UDim2.fromOffset(180, 46)
 	billboard.AlwaysOnTop = true
 	billboard.LightInfluence = 0
 	billboard.Parent = anchor
@@ -826,8 +840,14 @@ local function _handleDamageNumber(payload: Remotes.DamageNumberPayload): ()
 		prefix = "AERIAL 1.6× " .. prefix
 		textColor = Color3.fromRGB(105, 248, 255)
 	end
-	if isBreach then
+	if isBreach and isOverheatZone then
+		prefix = "💥 BREACH +25% 🔥 OVERHEAT +25% " .. prefix
+		textColor = Color3.new(1, 1, 1)
+	elseif isBreach then
 		prefix = "💥 BREACH +25% " .. prefix
+		textColor = Color3.new(1, 1, 1)
+	elseif isOverheatZone then
+		prefix = "🔥 OVERHEAT +25% " .. prefix
 		textColor = Color3.new(1, 1, 1)
 	end
 
@@ -838,7 +858,10 @@ local function _handleDamageNumber(payload: Remotes.DamageNumberPayload): ()
 	label.TextScaled = true
 	label.Text = prefix .. tostring(payload.amount)
 	label.TextColor3 = textColor
-	label.TextStrokeColor3 = if isBreach then Color3.fromRGB(38, 10, 36) else Color3.fromRGB(12, 14, 18)
+	label.TextStrokeColor3 = if isBreach
+		then Color3.fromRGB(38, 10, 36)
+		elseif isOverheatZone then Color3.fromRGB(48, 16, 4)
+		else Color3.fromRGB(12, 14, 18)
 	label.TextStrokeTransparency = 0.15
 	label.Parent = billboard
 
@@ -854,7 +877,21 @@ local function _handleDamageNumber(payload: Remotes.DamageNumberPayload): ()
 		TweenService:Create(
 			billboard,
 			TweenInfo.new(0.14, Enum.EasingStyle.Back, Enum.EasingDirection.Out),
-			{ Size = UDim2.fromOffset(235, 58) }
+			{ Size = if isOverheatZone then UDim2.fromOffset(280, 62) else UDim2.fromOffset(235, 58) }
+		):Play()
+	elseif isOverheatZone then
+		local gradient = Instance.new("UIGradient")
+		gradient.Color = ColorSequence.new(
+			Color3.fromRGB(255, 220, 85),
+			Color3.fromRGB(255, 105, 25)
+		)
+		gradient.Rotation = 12
+		gradient.Parent = label
+
+		TweenService:Create(
+			billboard,
+			TweenInfo.new(0.14, Enum.EasingStyle.Back, Enum.EasingDirection.Out),
+			{ Size = UDim2.fromOffset(215, 52) }
 		):Play()
 	end
 

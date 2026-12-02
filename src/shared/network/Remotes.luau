@@ -98,6 +98,7 @@ export type DamageNumberPayload = {
 	isAerial: boolean?,
 	aerialChain: number?,
 	isBreach: boolean?,
+	isOverheatZone: boolean?,
 }
 
 export type ActionFeedPayload = {
@@ -196,6 +197,7 @@ export type CutVfxPayload = {
 	isAerial: boolean?,
 	aerialChain: number?,
 	isBreach: boolean?,
+	isOverheatZone: boolean?,
 }
 
 export type TitanStaggerPayload = {

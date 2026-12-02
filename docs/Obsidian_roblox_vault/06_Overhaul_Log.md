@@ -4,9 +4,14 @@ layer: docs
 status: active
 ---
 
-# ScrapTitan Overhaul Log (18–30)
+# ScrapTitan Overhaul Log (18–31)
 
-> Chronological architecture log of AAA Overhauls 18 through 30. Return to [[00_Dashboard]].
+> Chronological architecture log of AAA Overhauls 18 through 31. Return to [[00_Dashboard]].
+
+## Overhaul 31 — Reactor Overheat Zone (+25%), Pit Power Conduits & Arena Floodlight Towers
+- **Reactor Overheat Zone (+25%):** Active `OverloadPhase` in [[OverloadPhaseService]] triggers `WorldBuilderService.setPitGratesOverheated(true)` and grants `1.25x` melee damage inside `<= 22` studs of `TitanPitPedestal` in [[SalvageService]] (`isOverheatZone` on [[DamageNumber]], fiery `OVERHEAT +25%` badge in [[CombatVfxController]], `playOverheatCut` in [[AudioEngineController]], and zero-overlap `OverheatZonePill` in [[MainHud]]).
+- **Pit Power Conduits & Floodlight Towers:** Added `PitPowerConduit_1..8`, `ArenaFloodlightTower_1..4` (`SpotLight`), and `ReactorOverheatCore` hook in [[WorldBuilderService]] with cached Idle-Cyan -> Overheat Plasma-Orange transitions.
+- **58 Blender PBR Assets:** Added `PitPowerConduit`, `ArenaFloodlightTower`, and `ReactorOverheatCore` in [[AssetRegistry]] and [[Blender_Assets_Overview]].
 
 ## Overhaul 30 — Stagger Execution (+35%), Overcharged Railgun Sync & Titan Reactor Pit Base
 - **OVERCHARGED RAILGUN & STAGGER EXECUTION:** Firing `PitRailgun_West`/`East` during active `RESONANCE STAGGER` in [[PitRailgunService]] & [[SalvageService]] triggers `1.75x` railgun damage, `+1.5s` stagger extension (once per window), breach chain-sparks, and `isOvercharged` on [[RailgunFireVfx]]. Core detachment during stagger triggers `STAGGER EXECUTION` (`+35%` bonus loot/cash, `isStaggerExecution` on [[TitanCollapseFinisher]], `0.07s` hitstop, `ExecutionShockwaveRing` & `playStaggerExecution` in [[CombatVfxController]] & [[AudioEngineController]], Gold-Cyan `FinisherBanner` in [[MainHud]]).

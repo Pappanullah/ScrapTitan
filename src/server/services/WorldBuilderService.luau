@@ -52,6 +52,14 @@ local _resonanceNodesActive = false
 local RESONANCE_IDLE_CYAN = Color3.fromRGB(0, 225, 255)
 local RESONANCE_ACTIVE_GOLD = Color3.fromRGB(255, 210, 60)
 
+local PIT_IDLE_CYAN = Color3.fromRGB(0, 210, 255)
+local PIT_OVERHEAT_ORANGE = Color3.fromRGB(255, 92, 24)
+local _pitCoolingGrateCores: { BasePart } = {}
+local _pitCoolingGrateLights: { PointLight } = {}
+local _pitCoolingGrateEmitters: { ParticleEmitter } = {}
+local _pitPowerConduitSegments: { BasePart } = {}
+local _pitPowerConduitLights: { PointLight } = {}
+
 local STEAM_GEYSER_RADIUS = 46
 local STEAM_GEYSER_Y = 1.2
 local STEAM_GEYSER_ANGLES: { number } = {
@@ -2226,6 +2234,138 @@ local function _buildPitFloodlightTowers(arena: Folder): ()
 	end
 end
 
+local function _buildArenaFloodlightTowers(arena: Folder): ()
+	local outerRadius = 125.5
+	local baseY = TitanConfig.DOCK_HEIGHT
+	local mastHeight = 34
+	local legOffset = 1.9
+	local darkSteel = Color3.fromRGB(40, 46, 56)
+	local midSteel = Color3.fromRGB(64, 72, 84)
+	local warmWhite = Color3.fromRGB(255, 238, 200)
+
+	for i = 1, 4 do
+		local ang = ((i - 0.5) / 4) * math.pi * 2
+		local cosA = math.cos(ang)
+		local sinA = math.sin(ang)
+		local basePos = Vector3.new(cosA * outerRadius, baseY, sinA * outerRadius)
+		local baseCF = CFrame.lookAt(basePos, Vector3.new(0, baseY, 0))
+
+		local towerModel = Instance.new("Model")
+		towerModel.Name = "ArenaFloodlightTower_" .. tostring(i)
+		towerModel.Parent = arena
+
+		local procTower = Instance.new("Model")
+		procTower.Name = "ProceduralArenaFloodlightTower"
+		procTower.Parent = towerModel
+
+		-- Schwerer Fundament-Sockel an der äußeren Pit-Rim-Ecke
+		_makePart({
+			name = "LatticeTowerBase",
+			size = Vector3.new(6.4, 1.3, 6.4),
+			cf = baseCF * CFrame.new(0, 0.65, 0),
+			color = darkSteel,
+			material = Enum.Material.DiamondPlate,
+			parent = procTower,
+		})
+
+		-- 4 vertikale Stahl-Gittermast-Beine
+		for _, legCorner in ipairs({
+			Vector3.new(-legOffset, mastHeight * 0.5 + 1.0, -legOffset),
+			Vector3.new(legOffset, mastHeight * 0.5 + 1.0, -legOffset),
+			Vector3.new(-legOffset, mastHeight * 0.5 + 1.0, legOffset),
+			Vector3.new(legOffset, mastHeight * 0.5 + 1.0, legOffset),
+		}) do
+			_makePart({
+				name = "LatticeMastLeg",
+				size = Vector3.new(0.65, mastHeight, 0.65),
+				cf = baseCF * CFrame.new(legCorner),
+				color = midSteel,
+				material = Enum.Material.Metal,
+				parent = procTower,
+			})
+		end
+
+		-- Horizontale Gitter-Ringe & Kreuzstreben über die gesamte Masthöhe
+		for bayIdx = 1, 5 do
+			local bayY = bayIdx * 6.0 + 0.5
+			for _, sideOff in ipairs({ -legOffset, legOffset }) do
+				local hBarX = _makePart({
+					name = "LatticeCrossBarX_" .. tostring(bayIdx),
+					size = Vector3.new(legOffset * 2 + 0.4, 0.35, 0.35),
+					cf = baseCF * CFrame.new(0, bayY, sideOff),
+					color = darkSteel,
+					material = Enum.Material.Metal,
+					parent = procTower,
+					canCollide = false,
+				})
+				hBarX.CanQuery = false
+
+				local hBarZ = _makePart({
+					name = "LatticeCrossBarZ_" .. tostring(bayIdx),
+					size = Vector3.new(0.35, 0.35, legOffset * 2 + 0.4),
+					cf = baseCF * CFrame.new(sideOff, bayY, 0),
+					color = darkSteel,
+					material = Enum.Material.Metal,
+					parent = procTower,
+					canCollide = false,
+				})
+				hBarZ.CanQuery = false
+			end
+		end
+
+		-- Mastkopf-Plattform
+		_makePart({
+			name = "MastHeadPlatform",
+			size = Vector3.new(5.6, 0.7, 5.6),
+			cf = baseCF * CFrame.new(0, mastHeight + 1.15, 0),
+			color = darkSteel,
+			material = Enum.Material.DiamondPlate,
+			parent = procTower,
+		})
+
+		-- Schräges Scheinwerfergehäuse Richtung Arena-Zentrum
+		local headWorldPos = (baseCF * CFrame.new(0, mastHeight + 3.1, -1.6)).Position
+		local headCF = CFrame.lookAt(headWorldPos, TitanConfig.PIT_CENTER)
+
+		local housing = _makePart({
+			name = "FloodlightHousing",
+			size = Vector3.new(8.2, 3.8, 2.4),
+			cf = headCF * CFrame.new(0, 0, 1.35),
+			color = darkSteel,
+			material = Enum.Material.Metal,
+			parent = procTower,
+			canCollide = false,
+		})
+		housing.CanQuery = false
+
+		local emitterLens = _makePart({
+			name = "FloodlightEmitter",
+			size = Vector3.new(7.2, 2.8, 0.45),
+			cf = headCF,
+			color = warmWhite,
+			material = Enum.Material.Neon,
+			parent = procTower,
+			canCollide = false,
+			transparency = 0.1,
+		})
+		emitterLens.CanQuery = false
+
+		local spotLight = Instance.new("SpotLight")
+		spotLight.Name = "ArenaFloodSpotLight"
+		spotLight.Face = Enum.NormalId.Front
+		spotLight.Color = warmWhite
+		spotLight.Range = 120
+		spotLight.Brightness = 4.2
+		spotLight.Angle = 72
+		spotLight.Shadows = true
+		spotLight.Parent = emitterLens
+
+		if AssetRegistry.cloneVisual(AssetRegistry.NAMES.ArenaFloodlightTower, baseCF, towerModel) then
+			_hideModelParts(procTower)
+		end
+	end
+end
+
 local function _buildPitMutatorBeacons(arena: Folder): ()
 	table.clear(_mutatorBeaconEmitters)
 	table.clear(_mutatorBeaconLights)
@@ -2434,6 +2574,110 @@ local function _buildPitWallConduits(arena: Folder): ()
 	end
 end
 
+local function _buildPitPowerConduits(arena: Folder): ()
+	table.clear(_pitPowerConduitSegments)
+	table.clear(_pitPowerConduitLights)
+
+	local pipeRadius = TitanConfig.PIT_RADIUS - 1.75
+	local bracketRadius = TitanConfig.PIT_RADIUS - 0.75
+	local pipeHeight = 16.5
+	local pipeMidY = 9.25
+
+	local darkSteel = Color3.fromRGB(34, 40, 48)
+	local midSteel = Color3.fromRGB(58, 66, 78)
+	local clampSteel = Color3.fromRGB(78, 86, 98)
+
+	for i = 1, 8 do
+		local ang = ((i - 0.5) / 8) * math.pi * 2
+		local cosA = math.cos(ang)
+		local sinA = math.sin(ang)
+
+		local wallPos = Vector3.new(cosA * pipeRadius, pipeMidY, sinA * pipeRadius)
+		local wallCF = CFrame.lookAt(wallPos, Vector3.new(0, pipeMidY, 0))
+		local bracketPos = Vector3.new(cosA * bracketRadius, pipeMidY, sinA * bracketRadius)
+		local bracketCF = CFrame.lookAt(bracketPos, Vector3.new(0, pipeMidY, 0))
+
+		local conduitModel = Instance.new("Model")
+		conduitModel.Name = "PitPowerConduit_" .. tostring(i)
+		conduitModel.Parent = arena
+
+		local procConduit = Instance.new("Model")
+		procConduit.Name = "ProceduralPitPowerConduit"
+		procConduit.Parent = conduitModel
+
+		-- Schweres Stahl-Rohrbündel (Zentralrohr + 2 Begleitrohre)
+		local centerPipe = _makePart({
+			name = "PowerBundleMainPipe",
+			size = Vector3.new(pipeHeight, 1.5, 1.5),
+			cf = wallCF * CFrame.Angles(0, 0, math.rad(90)),
+			color = darkSteel,
+			material = Enum.Material.Metal,
+			parent = procConduit,
+			canCollide = false,
+			shape = Enum.PartType.Cylinder,
+		})
+		centerPipe.CanQuery = false
+
+		for _, xOff in ipairs({ -1.55, 1.55 }) do
+			local sidePipe = _makePart({
+				name = "PowerBundleSidePipe",
+				size = Vector3.new(pipeHeight, 1.0, 1.0),
+				cf = wallCF * CFrame.new(xOff, 0, 0.15) * CFrame.Angles(0, 0, math.rad(90)),
+				color = midSteel,
+				material = Enum.Material.Metal,
+				parent = procConduit,
+				canCollide = false,
+				shape = Enum.PartType.Cylinder,
+			})
+			sidePipe.CanQuery = false
+		end
+
+		-- 4 schwere Halteklammern an der Pit-Wand
+		for _, yOff in ipairs({ -6.0, -2.0, 2.0, 6.0 }) do
+			local clamp = _makePart({
+				name = "PowerConduitClamp",
+				size = Vector3.new(5.2, 0.72, 2.2),
+				cf = bracketCF * CFrame.new(0, yOff, 0),
+				color = clampSteel,
+				material = Enum.Material.DiamondPlate,
+				parent = procConduit,
+				canCollide = false,
+			})
+			clamp.CanQuery = false
+		end
+
+		-- 3 leuchtende Neon-Energie-Segmente (Idle-Cyan -> Overheat Plasma-Orange-Rot)
+		for segIdx, yOff in ipairs({ -4.0, 0, 4.0 }) do
+			local segPart = _makePart({
+				name = "PowerConduitEnergySegment_" .. tostring(segIdx),
+				size = Vector3.new(0.45, 2.8, 0.45),
+				cf = wallCF * CFrame.new(0, yOff, -0.78),
+				color = PIT_IDLE_CYAN,
+				material = Enum.Material.Neon,
+				parent = procConduit,
+				canCollide = false,
+				transparency = 0.1,
+			})
+			segPart.CanQuery = false
+			table.insert(_pitPowerConduitSegments, segPart)
+
+			if segIdx == 2 then
+				local conduitLight = Instance.new("PointLight")
+				conduitLight.Name = "PowerConduitLight"
+				conduitLight.Color = PIT_IDLE_CYAN
+				conduitLight.Range = 18
+				conduitLight.Brightness = 1.1
+				conduitLight.Parent = segPart
+				table.insert(_pitPowerConduitLights, conduitLight)
+			end
+		end
+
+		if AssetRegistry.cloneVisual(AssetRegistry.NAMES.PitPowerConduit, wallCF, conduitModel) then
+			_hideModelParts(procConduit)
+		end
+	end
+end
+
 local function _buildWorld(): ()
 	_hideDefaultBaseplate()
 	_buildSmoothTerrainCanyon()
@@ -2548,8 +2792,17 @@ local function _buildWorld(): ()
 	if AssetRegistry.cloneVisual(AssetRegistry.NAMES.TitanPitPedestal, pedestalCF, pedestalModel) then
 		_hideModelParts(procPedestal)
 	end
+	AssetRegistry.cloneVisual(
+		AssetRegistry.NAMES.ReactorOverheatCore,
+		CFrame.new(0, 0.4, 0),
+		pedestalModel,
+		{ anchored = true, canCollide = false }
+	)
 
 	-- 4 eingelassene glühende Plasma-/Kühlkanäle mit Stahl-Laufgittern (PitCoolingGrate_1..4)
+	table.clear(_pitCoolingGrateCores)
+	table.clear(_pitCoolingGrateLights)
+	table.clear(_pitCoolingGrateEmitters)
 	for i = 1, 4 do
 		local cAng = ((i - 1) / 4) * math.pi * 2
 		local cPos = Vector3.new(math.cos(cAng) * 23.0, 1.58, math.sin(cAng) * 23.0)
@@ -2577,13 +2830,45 @@ local function _buildWorld(): ()
 			name = "CoolingPlasmaGlow",
 			size = Vector3.new(5.6, 0.18, 8.8),
 			cf = cCF * CFrame.new(0, 0.08, 0),
-			color = Color3.fromRGB(0, 210, 255),
+			color = PIT_IDLE_CYAN,
 			material = Enum.Material.Neon,
 			parent = procGrate,
 			canCollide = false,
 			transparency = 0.15,
 		})
 		plasmaGlow.CanQuery = false
+		table.insert(_pitCoolingGrateCores, plasmaGlow)
+
+		local grateLight = Instance.new("PointLight")
+		grateLight.Name = "CoolingGrateLight"
+		grateLight.Color = PIT_IDLE_CYAN
+		grateLight.Range = 18
+		grateLight.Brightness = 1.4
+		grateLight.Parent = plasmaGlow
+		table.insert(_pitCoolingGrateLights, grateLight)
+
+		local heatEmitter = Instance.new("ParticleEmitter")
+		heatEmitter.Name = "CoolingHeatSteamEmitter"
+		heatEmitter.EmissionDirection = Enum.NormalId.Top
+		heatEmitter.Color = ColorSequence.new(PIT_IDLE_CYAN, Color3.fromRGB(160, 245, 255))
+		heatEmitter.Size = NumberSequence.new({
+			NumberSequenceKeypoint.new(0, 0.9),
+			NumberSequenceKeypoint.new(0.6, 2.0),
+			NumberSequenceKeypoint.new(1, 3.2),
+		})
+		heatEmitter.Transparency = NumberSequence.new({
+			NumberSequenceKeypoint.new(0, 0.35),
+			NumberSequenceKeypoint.new(0.7, 0.65),
+			NumberSequenceKeypoint.new(1, 1),
+		})
+		heatEmitter.Lifetime = NumberRange.new(1.1, 1.9)
+		heatEmitter.Speed = NumberRange.new(5, 11)
+		heatEmitter.SpreadAngle = Vector2.new(18, 18)
+		heatEmitter.Rate = 4
+		heatEmitter.LightEmission = 0.8
+		heatEmitter.Enabled = false
+		heatEmitter.Parent = plasmaGlow
+		table.insert(_pitCoolingGrateEmitters, heatEmitter)
 
 		for barIdx = -3, 3 do
 			local grateBar = _makePart({
@@ -3048,11 +3333,17 @@ local function _buildWorld(): ()
 	-- 4 erhöhte Pit-Flutlichtmasten am inneren Rim (R = 88, Y = 34, gerichtet auf PIT_CENTER)
 	_buildPitFloodlightTowers(arena)
 
+	-- 4 hohe Arena-Flutlicht-Gittermasten an den 4 diagonalen äußeren Ecken des Pit-Rands
+	_buildArenaFloodlightTowers(arena)
+
 	-- 2 industrielle Titan-Mutator-Beacons am inneren Pit Rim (R = 103, Winkel 0 & pi)
 	_buildPitMutatorBeacons(arena)
 
 	-- 12 vertikale Industrie-Rohrleitungen, Kabel-Klammern & Leuchtstreifen an den inneren Grubenwänden
 	_buildPitWallConduits(arena)
+
+	-- 8 vertikale Industrial Pit Power Conduits an der inneren Pit-Wand
+	_buildPitPowerConduits(arena)
 
 	-- 12 Verbindungsbrücken zwischen den Docks auf Y=18
 	for i = 1, TitanConfig.DOCK_COUNT do
@@ -3634,6 +3925,47 @@ function WorldBuilderService.setResonanceNodesActive(active: boolean): ()
 			node.light.Range = 18
 			node.label.TextColor3 = RESONANCE_IDLE_CYAN
 			node.label.Text = string.format("RESONANCE #%d", node.index)
+		end
+	end
+end
+
+function WorldBuilderService.setPitGratesOverheated(active: boolean): ()
+	local targetColor = if active then PIT_OVERHEAT_ORANGE else PIT_IDLE_CYAN
+	local grateBrightness = if active then 3.6 else 1.4
+	local grateRange = if active then 28 else 18
+	local conduitBrightness = if active then 2.4 else 1.1
+	local particleColors = if active
+		then ColorSequence.new(PIT_OVERHEAT_ORANGE, Color3.fromRGB(255, 58, 18))
+		else ColorSequence.new(PIT_IDLE_CYAN, Color3.fromRGB(160, 245, 255))
+
+	for _, core in ipairs(_pitCoolingGrateCores) do
+		if core.Parent then
+			core.Color = targetColor
+		end
+	end
+	for _, light in ipairs(_pitCoolingGrateLights) do
+		if light.Parent then
+			light.Color = targetColor
+			light.Brightness = grateBrightness
+			light.Range = grateRange
+		end
+	end
+	for _, emitter in ipairs(_pitCoolingGrateEmitters) do
+		if emitter.Parent then
+			emitter.Color = particleColors
+			emitter.Rate = if active then 28 else 4
+			emitter.Enabled = active
+		end
+	end
+	for _, segment in ipairs(_pitPowerConduitSegments) do
+		if segment.Parent then
+			segment.Color = targetColor
+		end
+	end
+	for _, light in ipairs(_pitPowerConduitLights) do
+		if light.Parent then
+			light.Color = targetColor
+			light.Brightness = conduitBrightness
 		end
 	end
 end

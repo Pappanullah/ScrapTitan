@@ -14,6 +14,7 @@ local Remotes = require(Shared:WaitForChild("network"):WaitForChild("Remotes"))
 local CarryService = require(script.Parent:WaitForChild("CarryService"))
 local ContractService = require(script.Parent:WaitForChild("ContractService"))
 local PlayerDataService = require(script.Parent:WaitForChild("PlayerDataService"))
+local WorldBuilderService = require(script.Parent:WaitForChild("WorldBuilderService"))
 
 type GeyserStage = "Idle" | "Telegraph" | "Active" | "Cooldown"
 
@@ -357,6 +358,12 @@ _onHeatVentDestroyed = function(now: number): ()
 	_broadcastState()
 end
 
+local function _setPitGratesOverheated(active: boolean): ()
+	if type((WorldBuilderService :: any).setPitGratesOverheated) == "function" then
+		(WorldBuilderService :: any).setPitGratesOverheated(active)
+	end
+end
+
 local function _activate(titan: Model, now: number): ()
 	_active = true
 	_trackedTitan = titan
@@ -366,6 +373,7 @@ local function _activate(titan: Model, now: number): ()
 	_geyserActive = false
 	_geyserStageEndsAt = now + GEYSER_TELEGRAPH_DURATION
 
+	_setPitGratesOverheated(true)
 	_openHeatVent(titan, now)
 	_broadcastState()
 end
@@ -383,6 +391,7 @@ local function _deactivate(): ()
 	_geyserActive = false
 	_geyserTelegraph = false
 	_geyserStageEndsAt = 0
+	_setPitGratesOverheated(false)
 	_broadcastState()
 end
 

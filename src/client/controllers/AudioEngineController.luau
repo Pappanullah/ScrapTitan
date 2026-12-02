@@ -922,6 +922,37 @@ function AudioEngineController.playStaggerExecution(): ()
 	_playOneShot2DSound(SOUND_ROCKET, 0.36, 0.58, 1.5, 0.22)
 end
 
+function AudioEngineController.playOverheatCut(position: Vector3?): ()
+	if _isAudioMuted() or not _running then
+		return
+	end
+
+	-- Subtle reactor-heat / plasma-crackle accent (built-in rbxasset://sounds/ only)
+	if position then
+		_playSpatial3DSound(position, SOUND_ROCKET, 0.18, 2.15, 10, 120, 0.55, {
+			endPitch = 1.45,
+			endVolume = 0.03,
+			tweenDuration = 0.32,
+			distortionLevel = 0.22,
+			reverbWetLevel = -12,
+		})
+		_playSpatial3DSound(position, SOUND_PING, 0.14, 2.40, 10, 110, 0.45, {
+			endPitch = 2.95,
+			endVolume = 0.02,
+			tweenDuration = 0.18,
+			reverbWetLevel = -10,
+		})
+	else
+		_playTweened2DSound("OverheatCutThermalHiss", SOUND_ROCKET, 0.16, 2.15, 1.45, 0.32, 0.55, {
+			distortionLevel = 0.22,
+			reverbWetLevel = -12,
+		})
+		_playTweened2DSound("OverheatCutPlasmaCrackle", SOUND_PING, 0.12, 2.40, 2.95, 0.18, 0.45, {
+			reverbWetLevel = -10,
+		})
+	end
+end
+
 function AudioEngineController.init(): ()
 	if _initialized then
 		return
