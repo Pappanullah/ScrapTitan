@@ -18,7 +18,7 @@ status: active
 | Client Controllers & UI (`02_Controllers_UI`) | **32** | 17 Controllers + 15 UI Modules |
 | Network Remotes (`03_Remotes`) | **70** | Declared in `src/shared/network/Remotes.luau` |
 | Shared Configs (`04_Config_Balancing`) | **16** | Balancing, cosmetics, audio & asset registry |
-| Blender `.fbx` Assets (`05_Assets_Design`) | **43** | 25 imported in Studio, 18 pending batch import |
+| Blender `.fbx` Assets (`05_Assets_Design`) | **46** | 25 imported in Studio, 21 pending batch import |
 | Total Vault Notes | **170** | 100% automated cross-linked knowledge graph |
 
 ## Core Gameplay Loop

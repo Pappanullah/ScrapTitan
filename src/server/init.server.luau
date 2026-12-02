@@ -126,4 +126,4 @@ CoopExtractionService.init()
 OverloadPhaseService.init()
 ContractService.init()
 
-print(string.format("[ScrapTitan/Server] %s v%s — Overhaul 26 Aerial Cut 1.6x, 4-Slot Dock Trophies, Visitor Inspect & 43 Blender Assets bereit.", GameInfo.NAME, GameInfo.VERSION))
+print(string.format("[ScrapTitan/Server] %s v%s — Overhaul 27 Aerial Chain 2.2x, Catwalk Towers, Zipline Aerial Boost & 46 Blender Assets bereit.", GameInfo.NAME, GameInfo.VERSION))

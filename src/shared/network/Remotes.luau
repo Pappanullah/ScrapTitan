@@ -96,6 +96,7 @@ export type DamageNumberPayload = {
 	isCrit: boolean,
 	isOverdrive: boolean,
 	isAerial: boolean?,
+	aerialChain: number?,
 }
 
 export type ActionFeedPayload = {
@@ -191,6 +192,7 @@ export type CutVfxPayload = {
 	beamColor: Color3,
 	isCrit: boolean?,
 	isAerial: boolean?,
+	aerialChain: number?,
 }
 
 export type WorldEventStatePayload = {
@@ -334,6 +336,8 @@ export type AerialBoostPayload = {
 	active: boolean,
 	expiresAt: number,
 	source: string,
+	chainCount: number?,
+	multiplier: number?,
 }
 
 export type InspectDockShowcasePayload = {

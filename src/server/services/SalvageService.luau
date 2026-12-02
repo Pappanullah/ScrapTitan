@@ -19,6 +19,7 @@ local QuestService = require(script.Parent:WaitForChild("QuestService"))
 local SecurityAudit = require(script.Parent:WaitForChild("SecurityAudit"))
 local TitanShieldService = require(script.Parent:WaitForChild("TitanShieldService"))
 local TitanSpawnerService = require(script.Parent:WaitForChild("TitanSpawnerService"))
+local WorldBuilderService = require(script.Parent:WaitForChild("WorldBuilderService"))
 local WorldEventService = require(script.Parent:WaitForChild("WorldEventService"))
 
 local SalvageService = {}
@@ -28,6 +29,8 @@ local _lastCutAt: { [Player]: number } = {}
 local _overdriveCooldownUntil: { [Player]: number } = {}
 local _overdriveUntil: { [Player]: number } = {}
 local _airborneBoostUntil: { [Player]: number } = {}
+local _aerialChainCount: { [Player]: number } = {}
+local _aerialChainExpiresAt: { [Player]: number } = {}
 
 function SalvageService.grantAerialBoost(player: Player, duration: number, source: string): ()
 	local expiresAt = os.clock() + duration
@@ -102,8 +105,30 @@ function SalvageService.init(): ()
 		local isFloorAir = hum ~= nil and hum.FloorMaterial == Enum.Material.Air
 		local boostUntil = math.max(_airborneBoostUntil[player] or 0, (player:GetAttribute("AirborneBoostUntil") :: number?) or 0)
 		local isAerial = isFloorAir or now < boostUntil
+		local aerialChain: number? = nil
+		local aerialMult = 1.0
+		local detachBonusPct = 0.15
 		if isAerial then
-			damage *= 1.6
+			local chain = if now <= (_aerialChainExpiresAt[player] or 0)
+				then math.min(3, (_aerialChainCount[player] or 0) + 1)
+				else 1
+			_aerialChainCount[player] = chain
+			_aerialChainExpiresAt[player] = now + 5.5
+			aerialChain = chain
+			aerialMult = if chain >= 3 then 2.2 elseif chain == 2 then 1.9 else 1.6
+			detachBonusPct = if chain >= 3 then 0.30 elseif chain == 2 then 0.20 else 0.15
+			damage *= aerialMult
+			local boostPayload: Remotes.AerialBoostPayload = {
+				active = true,
+				expiresAt = math.max(boostUntil, now + 4.0),
+				source = "AerialChain",
+				chainCount = chain,
+				multiplier = aerialMult,
+			}
+			Remotes.get("AerialBoostState"):FireClient(player, boostPayload)
+		else
+			_aerialChainCount[player] = nil
+			_aerialChainExpiresAt[player] = nil
 		end
 		local tierDef = ToolTiers.getForLevel(cutterLevel)
 
@@ -124,13 +149,36 @@ function SalvageService.init(): ()
 				PlayerDataService.addSeasonXp(player, 12)
 				QuestService.recordProgress(player, "CutParts8", 1)
 				if isAerial then
+					local chain = aerialChain or 1
 					local baseVal = (targetPart:GetAttribute("Value") :: number?) or 20
-					local aerialBonus = math.max(5, math.round(baseVal * 0.15))
+					local aerialBonus = math.max(5, math.round(baseVal * detachBonusPct))
 					PlayerDataService.addCash(player, aerialBonus)
-					Remotes.get("ActionFeed"):FireAllClients({
-						text = string.format("✈️ %s landet einen AERIAL-DETACH (1.6× | +$%d)!", player.DisplayName, aerialBonus),
-						color = Color3.fromRGB(95, 240, 255),
-					})
+					if chain >= 3 then
+						Remotes.get("ActionFeed"):FireAllClients({
+							text = string.format(
+								"⚡ %s erreicht MAX AERIAL CHAIN 2.2× (+$%d)!",
+								player.DisplayName,
+								aerialBonus
+							),
+							color = Color3.fromRGB(255, 85, 235),
+						})
+						WorldBuilderService.updatePitHologram(
+							"MAX AERIAL ×3!",
+							player.DisplayName .. " — 2.2× COMBO!",
+							Color3.fromRGB(255, 195, 55)
+						)
+					else
+						Remotes.get("ActionFeed"):FireAllClients({
+							text = string.format(
+								"✈️ %s landet AERIAL CHAIN ×%d (%.1f× | +$%d)!",
+								player.DisplayName,
+								chain,
+								aerialMult,
+								aerialBonus
+							),
+							color = Color3.fromRGB(95, 240, 255),
+						})
+					end
 					ContractService.recordAerialDetach(player)
 				end
 				PlayerDataService.sync(player)
@@ -142,6 +190,7 @@ function SalvageService.init(): ()
 				isCrit = isCrit,
 				isOverdrive = isOverdrive,
 				isAerial = isAerial,
+				aerialChain = aerialChain,
 			})
 			Remotes.get("CutVfx"):FireAllClients({
 				cutterPlayer = player,
@@ -152,6 +201,7 @@ function SalvageService.init(): ()
 				beamColor = tierDef.beamColor,
 				isCrit = isCrit,
 				isAerial = isAerial,
+				aerialChain = aerialChain,
 			})
 		end
 	end)
@@ -163,6 +213,8 @@ function SalvageService.init(): ()
 		_overdriveCooldownUntil[player] = nil
 		_overdriveUntil[player] = nil
 		_airborneBoostUntil[player] = nil
+		_aerialChainCount[player] = nil
+		_aerialChainExpiresAt[player] = nil
 	end)
 end
 

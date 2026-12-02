@@ -6,7 +6,12 @@ status: active
 
 # ScrapTitan Overhaul Log (18–25)
 
-> Chronological architecture log of AAA Overhauls 18 through 26. Return to [[00_Dashboard]].
+> Chronological architecture log of AAA Overhauls 18 through 27. Return to [[00_Dashboard]].
+
+## Overhaul 27 — Aerial-Chain-Combo (1.6x -> 1.9x -> 2.2x), Industrial Catwalk Towers & Zipline Aerial Boost
+- **Aerial-Chain-Combo System:** Escalating 5.5s airborne combo chain (`1.6x -> 1.9x -> 2.2x` damage, `15% -> 20% -> 30%` detach bonus) in [[SalvageService]], [[CombatVfxController]], [[AudioEngineController]], and [[MainHud]] via [[AerialBoostState]], [[DamageNumber]], and [[CutVfx]] (`MAX AERIAL x3` PitHologram flash).
+- **Industrial Catwalk Towers & Zipline Anchor Rigs:** Replaced `Scaffold_1..4` with cross-braced guardrailed catwalk towers + amber worklights and upgraded Zipline anchors in [[WorldBuilderService]] (`AirborneBoostUntil` + [[AerialBoostState]] on Zipline ride/dismount).
+- **46 Blender PBR Assets:** Added `ScaffoldCatwalkTower`, `ZiplineAnchorRig`, and `AerialComboBeacon` in [[AssetRegistry]] and [[Blender_Assets_Overview]].
 
 ## Overhaul 26 — Airborne High-Ground Cut 1.6x, Animated 4-Slot Dock Trophies & Visitor Inspect
 - **Aerial Cut 1.6x Skill Loop:** Server-authoritative airborne detection in [[SalvageService]], [[OverloadPhaseService]], and [[WorldBuilderService]] (`JumpPad` / `SteamGeyser`) synced via [[AerialBoostState]], with `1.6x` damage, `+15%` detach bonus, `AERIAL 1.6x` VFX/Audio in [[CombatVfxController]] & [[AudioEngineController]], HUD countdown pill in [[MainHud]], and 4th weekly contract `aerial_ace` in [[ContractService]].

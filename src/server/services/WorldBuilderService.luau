@@ -238,167 +238,6 @@ local function _buildJumpPad(arena: Folder, pos: Vector3, idx: number): ()
 	end)
 end
 
-local function _buildScaffolding(arena: Folder, angleRad: number, idx: number): ()
-	local radius = 54
-	local basePos = Vector3.new(math.cos(angleRad) * radius, 0.5, math.sin(angleRad) * radius)
-	local cf = CFrame.lookAt(basePos, Vector3.new(0, 0.5, 0))
-
-	local model = Instance.new("Model")
-	model.Name = "Scaffold_" .. tostring(idx)
-	model.Parent = arena
-
-	-- 4 Stahl-Stützen bis Y=16
-	for _, ox in ipairs({ -6, 6 }) do
-		for _, oz in ipairs({ -6, 6 }) do
-			_makePart({
-				name = "Pillar",
-				size = Vector3.new(1.2, 16.5, 1.2),
-				cf = cf * CFrame.new(ox, 8.25, oz),
-				color = Color3.fromRGB(56, 61, 71),
-				material = Enum.Material.Metal,
-				parent = model,
-			})
-		end
-	end
-
-	-- Plattform 1 (Y=8) & Plattform 2 (Y=16)
-	_makePart({
-		name = "Deck_Mid",
-		size = Vector3.new(14, 0.8, 14),
-		cf = cf * CFrame.new(0, 8, 0),
-		color = Color3.fromRGB(212, 155, 75),
-		material = Enum.Material.DiamondPlate,
-		parent = model,
-	})
-	_makePart({
-		name = "Deck_Top",
-		size = Vector3.new(14, 0.8, 14),
-		cf = cf * CFrame.new(0, 16, 0),
-		color = Color3.fromRGB(125, 133, 144),
-		material = Enum.Material.DiamondPlate,
-		parent = model,
-	})
-
-	-- Begehbare Treppen-Rampe Boden -> Y=8
-	local ramp1 = Instance.new("WedgePart")
-	ramp1.Name = "RampLow"
-	ramp1.Size = Vector3.new(5, 8, 16)
-	ramp1.CFrame = cf * CFrame.new(-9.5, 4, 0) * CFrame.Angles(0, math.pi, 0)
-	ramp1.Anchored = true
-	ramp1.Material = Enum.Material.Metal
-	ramp1.Color = Color3.fromRGB(196, 90, 50)
-	ramp1.Parent = model
-
-	-- Begehbare Treppen-Rampe Y=8 -> Y=16
-	local ramp2 = Instance.new("WedgePart")
-	ramp2.Name = "RampHigh"
-	ramp2.Size = Vector3.new(5, 8, 16)
-	ramp2.CFrame = cf * CFrame.new(9.5, 12, 0)
-	ramp2.Anchored = true
-	ramp2.Material = Enum.Material.Metal
-	ramp2.Color = Color3.fromRGB(230, 184, 48)
-	ramp2.Parent = model
-end
-
-local function _rideZipline(player: Player, startPos: Vector3, endPos: Vector3): ()
-	if _ziplineActive[player] then
-		return
-	end
-	if not _ziplineLimiter.consume(player) then
-		return
-	end
-	if not SecurityAudit.isWithinDistance(player, startPos, 16, "Zipline") then
-		return
-	end
-
-	local char = player.Character
-	local hrp = if char then char:FindFirstChild("HumanoidRootPart") else nil
-	local hum = if char then char:FindFirstChildOfClass("Humanoid") else nil
-	if not hrp or not hrp:IsA("BasePart") or not hum or hum.Health <= 0 then
-		return
-	end
-
-	_ziplineActive[player] = true
-	hrp.Anchored = true
-	hum.PlatformStand = true
-
-	local duration = TitanConfig.ZIPLINE_DURATION
-	local elapsed = 0
-	local conn: RBXScriptConnection
-	conn = RunService.Heartbeat:Connect(function(dt: number)
-		elapsed += dt
-		local alpha = math.clamp(elapsed / duration, 0, 1)
-		if not hrp.Parent or not hum.Parent or hum.Health <= 0 or alpha >= 1 then
-			conn:Disconnect()
-			_ziplineActive[player] = nil
-			if hrp.Parent then
-				hrp.CFrame = CFrame.lookAt(endPos, Vector3.new(endPos.X, endPos.Y, endPos.Z) + (endPos - startPos))
-				hrp.Anchored = false
-				hrp.AssemblyLinearVelocity = Vector3.new(0, 10, 0)
-			end
-			if hum.Parent then
-				hum.PlatformStand = false
-			end
-			return
-		end
-
-		local pos = startPos:Lerp(endPos, alpha)
-		hrp.CFrame = CFrame.lookAt(pos, endPos)
-	end)
-end
-
-local function _buildZipline(arena: Folder, angleRad: number, idx: number): ()
-	local startPos = Vector3.new(math.cos(angleRad) * 62, 6, math.sin(angleRad) * 62)
-	local endPos = Vector3.new(math.cos(angleRad) * 114, TitanConfig.DOCK_HEIGHT + 2.5, math.sin(angleRad) * 114)
-	local delta = endPos - startPos
-
-	local startPylon = _makePart({
-		name = "ZiplineStart_" .. tostring(idx),
-		size = Vector3.new(3, 8, 3),
-		cf = CFrame.new(startPos - Vector3.new(0, 2, 0)),
-		color = Color3.fromRGB(230, 184, 48),
-		material = Enum.Material.Metal,
-		parent = arena,
-	})
-	if AssetRegistry.cloneVisual(AssetRegistry.NAMES.ZiplinePylon, startPylon.CFrame, arena) then
-		startPylon.Transparency = 1
-	end
-	local endPylon = _makePart({
-		name = "ZiplineEnd_" .. tostring(idx),
-		size = Vector3.new(3.5, 5, 3.5),
-		cf = CFrame.new(endPos - Vector3.new(0, 1, 0)),
-		color = Color3.fromRGB(230, 184, 48),
-		material = Enum.Material.Metal,
-		parent = arena,
-	})
-	if AssetRegistry.cloneVisual(AssetRegistry.NAMES.ZiplinePylon, endPylon.CFrame, arena) then
-		endPylon.Transparency = 1
-	end
-	_makePart({
-		name = "ZiplineCable_" .. tostring(idx),
-		size = Vector3.new(0.35, 0.35, delta.Magnitude),
-		cf = CFrame.lookAt(startPos:Lerp(endPos, 0.5) + Vector3.new(0, 2, 0), endPos + Vector3.new(0, 2, 0)),
-		color = Color3.fromRGB(0, 240, 255),
-		material = Enum.Material.Neon,
-		parent = arena,
-		canCollide = false,
-	})
-
-	local prompt = Instance.new("ProximityPrompt")
-	prompt.ActionText = "Zipline hochfahren"
-	prompt.ObjectText = "Schnell-Flucht zum Rim"
-	prompt.MaxActivationDistance = 12
-	prompt.HoldDuration = 0
-	prompt.RequiresLineOfSight = false
-	prompt.Parent = startPylon
-
-	_addSign(startPylon, "ZIPLINE [E]", UDim2.fromOffset(120, 32), Vector3.new(0, 5.5, 0), Color3.fromRGB(0, 240, 255))
-
-	prompt.Triggered:Connect(function(player: Player)
-		_rideZipline(player, startPos + Vector3.new(0, 2, 0), endPos + Vector3.new(0, 2, 0))
-	end)
-end
-
 local function _buildHazardTrimStrip(
 	parent: Instance,
 	namePrefix: string,
@@ -425,6 +264,385 @@ local function _buildHazardTrimStrip(
 		})
 		strip.CanQuery = false
 	end
+end
+
+local function _addScaffoldGuardrail(
+	parent: Instance,
+	cf: CFrame,
+	startLocal: Vector3,
+	endLocal: Vector3,
+	namePrefix: string
+): ()
+	local worldStart = (cf * startLocal)
+	local worldEnd = (cf * endLocal)
+	local span = worldEnd - worldStart
+	local len = span.Magnitude
+	if len < 0.1 then
+		return
+	end
+	local mid = worldStart:Lerp(worldEnd, 0.5)
+	local railColor = Color3.fromRGB(235, 178, 42)
+	local postColor = Color3.fromRGB(56, 61, 71)
+
+	for _, heightOffset in ipairs({ 1.6, 3.2 }) do
+		_makePart({
+			name = namePrefix .. "_Rail_" .. tostring(math.floor(heightOffset * 10)),
+			size = Vector3.new(0.24, 0.24, len),
+			cf = CFrame.lookAt(mid + Vector3.new(0, heightOffset, 0), worldEnd + Vector3.new(0, heightOffset, 0)),
+			color = railColor,
+			material = Enum.Material.Metal,
+			parent = parent,
+		})
+	end
+
+	for idx, endPos in ipairs({ worldStart, worldEnd }) do
+		_makePart({
+			name = namePrefix .. "_Post_" .. tostring(idx),
+			size = Vector3.new(0.32, 3.4, 0.32),
+			cf = CFrame.new(endPos + Vector3.new(0, 1.7, 0)),
+			color = postColor,
+			material = Enum.Material.Metal,
+			parent = parent,
+		})
+	end
+end
+
+local function _buildScaffolding(arena: Folder, angleRad: number, idx: number): ()
+	local radius = 54
+	local basePos = Vector3.new(math.cos(angleRad) * radius, 0.5, math.sin(angleRad) * radius)
+	local cf = CFrame.lookAt(basePos, Vector3.new(0, 0.5, 0))
+
+	local model = Instance.new("Model")
+	model.Name = "Scaffold_" .. tostring(idx)
+	model.Parent = arena
+
+	local procedural = Instance.new("Model")
+	procedural.Name = "ProceduralCatwalk"
+	procedural.Parent = model
+
+	-- 4 verstärkte Stahl-Stützen bis Y=16 + schwere Fußplatten
+	local cornerIdx = 0
+	for _, ox in ipairs({ -6, 6 }) do
+		for _, oz in ipairs({ -6, 6 }) do
+			cornerIdx += 1
+			_makePart({
+				name = "Pillar",
+				size = Vector3.new(1.2, 16.5, 1.2),
+				cf = cf * CFrame.new(ox, 8.25, oz),
+				color = Color3.fromRGB(56, 61, 71),
+				material = Enum.Material.Metal,
+				parent = procedural,
+			})
+			_makePart({
+				name = "Footplate_" .. tostring(cornerIdx),
+				size = Vector3.new(2.6, 0.5, 2.6),
+				cf = cf * CFrame.new(ox, 0.25, oz),
+				color = Color3.fromRGB(40, 44, 52),
+				material = Enum.Material.DiamondPlate,
+				parent = procedural,
+			})
+		end
+	end
+
+	-- Diagonale Stahl-X-Kreuzstreben an beiden Z-Seiten (lässt -X/+X Rampenzugänge frei)
+	local braceIdx = 0
+	for _, oz in ipairs({ -6, 6 }) do
+		for _, bay in ipairs({ { yBot = 0.8, yTop = 7.6 }, { yBot = 8.4, yTop = 15.6 } }) do
+			for _, dir in ipairs({ 1, -1 }) do
+				braceIdx += 1
+				local pA = (cf * CFrame.new(-5.8 * dir, bay.yBot, oz)).Position
+				local pB = (cf * CFrame.new(5.8 * dir, bay.yTop, oz)).Position
+				local braceLen = (pB - pA).Magnitude
+				local brace = _makePart({
+					name = "CrossBrace_" .. tostring(braceIdx),
+					size = Vector3.new(0.32, 0.32, braceLen),
+					cf = CFrame.lookAt(pA:Lerp(pB, 0.5), pB),
+					color = Color3.fromRGB(72, 78, 90),
+					material = Enum.Material.Metal,
+					parent = procedural,
+					canCollide = false,
+				})
+				brace.CanQuery = false
+			end
+		end
+	end
+
+	-- Begehbare Plattform 1 (Y=8) & Plattform 2 (Y=16) als stabile Kollider direkt im Modell
+	local deckMid = _makePart({
+		name = "Deck_Mid",
+		size = Vector3.new(14, 0.8, 14),
+		cf = cf * CFrame.new(0, 8, 0),
+		color = Color3.fromRGB(212, 155, 75),
+		material = Enum.Material.DiamondPlate,
+		parent = model,
+	})
+	local deckTop = _makePart({
+		name = "Deck_Top",
+		size = Vector3.new(14, 0.8, 14),
+		cf = cf * CFrame.new(0, 16, 0),
+		color = Color3.fromRGB(125, 133, 144),
+		material = Enum.Material.DiamondPlate,
+		parent = model,
+	})
+
+	-- Sicherheitsgeländer um Deck_Mid (Z-Seiten voll, -X/+X mit Rampenöffnung in der Mitte)
+	_addScaffoldGuardrail(procedural, cf, Vector3.new(-6.8, 8.4, -6.8), Vector3.new(6.8, 8.4, -6.8), "GuardMid_N")
+	_addScaffoldGuardrail(procedural, cf, Vector3.new(-6.8, 8.4, 6.8), Vector3.new(6.8, 8.4, 6.8), "GuardMid_S")
+	_addScaffoldGuardrail(procedural, cf, Vector3.new(-6.8, 8.4, -6.8), Vector3.new(-6.8, 8.4, -3.2), "GuardMid_W1")
+	_addScaffoldGuardrail(procedural, cf, Vector3.new(-6.8, 8.4, 3.2), Vector3.new(-6.8, 8.4, 6.8), "GuardMid_W2")
+	_addScaffoldGuardrail(procedural, cf, Vector3.new(6.8, 8.4, -6.8), Vector3.new(6.8, 8.4, -3.2), "GuardMid_E1")
+	_addScaffoldGuardrail(procedural, cf, Vector3.new(6.8, 8.4, 3.2), Vector3.new(6.8, 8.4, 6.8), "GuardMid_E2")
+
+	-- Sicherheitsgeländer um Deck_Top (-X/-Z/+Z voll, +X mit Öffnung für RampHigh)
+	_addScaffoldGuardrail(procedural, cf, Vector3.new(-6.8, 16.4, -6.8), Vector3.new(6.8, 16.4, -6.8), "GuardTop_N")
+	_addScaffoldGuardrail(procedural, cf, Vector3.new(-6.8, 16.4, 6.8), Vector3.new(6.8, 16.4, 6.8), "GuardTop_S")
+	_addScaffoldGuardrail(procedural, cf, Vector3.new(-6.8, 16.4, -6.8), Vector3.new(-6.8, 16.4, 6.8), "GuardTop_W")
+	_addScaffoldGuardrail(procedural, cf, Vector3.new(6.8, 16.4, -6.8), Vector3.new(6.8, 16.4, -3.2), "GuardTop_E1")
+	_addScaffoldGuardrail(procedural, cf, Vector3.new(6.8, 16.4, 3.2), Vector3.new(6.8, 16.4, 6.8), "GuardTop_E2")
+
+	-- Gelb-schwarze Warnmarkierungs-Streifen entlang der Außenkanten von Deck_Mid & Deck_Top
+	for _, deckInfo in ipairs({ { tag = "Mid", y = 8.44 }, { tag = "Top", y = 16.44 } }) do
+		local y = deckInfo.y
+		_buildHazardTrimStrip(
+			procedural,
+			"HazardEdge_" .. deckInfo.tag .. "_N",
+			(cf * CFrame.new(-6.7, y, -6.7)).Position,
+			(cf * CFrame.new(6.7, y, -6.7)).Position,
+			10,
+			0.45
+		)
+		_buildHazardTrimStrip(
+			procedural,
+			"HazardEdge_" .. deckInfo.tag .. "_S",
+			(cf * CFrame.new(-6.7, y, 6.7)).Position,
+			(cf * CFrame.new(6.7, y, 6.7)).Position,
+			10,
+			0.45
+		)
+	end
+
+	-- Warm-amber Arbeitsleuchte unter Deck_Top
+	_makePart({
+		name = "WorklightHousing",
+		size = Vector3.new(2.2, 0.35, 1.2),
+		cf = cf * CFrame.new(0, 15.42, 0),
+		color = Color3.fromRGB(38, 42, 48),
+		material = Enum.Material.Metal,
+		parent = procedural,
+		canCollide = false,
+	})
+	local lightLens = _makePart({
+		name = "WorklightLens",
+		size = Vector3.new(1.8, 0.2, 0.9),
+		cf = cf * CFrame.new(0, 15.22, 0),
+		color = Color3.fromRGB(255, 182, 85),
+		material = Enum.Material.Neon,
+		parent = procedural,
+		canCollide = false,
+	})
+	lightLens.CanQuery = false
+
+	local workLight = Instance.new("PointLight")
+	workLight.Range = 24
+	workLight.Brightness = 1.8
+	workLight.Color = Color3.fromRGB(255, 182, 85)
+	workLight.Parent = lightLens
+
+	-- Begehbare Treppen-Rampe Boden -> Y=8 (-X Seite)
+	local ramp1 = Instance.new("WedgePart")
+	ramp1.Name = "RampLow"
+	ramp1.Size = Vector3.new(5, 8, 16)
+	ramp1.CFrame = cf * CFrame.new(-9.5, 4, 0) * CFrame.Angles(0, math.pi, 0)
+	ramp1.Anchored = true
+	ramp1.Material = Enum.Material.Metal
+	ramp1.Color = Color3.fromRGB(196, 90, 50)
+	ramp1.Parent = model
+
+	-- Begehbare Treppen-Rampe Y=8 -> Y=16 (+X Seite)
+	local ramp2 = Instance.new("WedgePart")
+	ramp2.Name = "RampHigh"
+	ramp2.Size = Vector3.new(5, 8, 16)
+	ramp2.CFrame = cf * CFrame.new(9.5, 12, 0)
+	ramp2.Anchored = true
+	ramp2.Material = Enum.Material.Metal
+	ramp2.Color = Color3.fromRGB(230, 184, 48)
+	ramp2.Parent = model
+
+	if
+		AssetRegistry.cloneVisual(
+			AssetRegistry.NAMES.ScaffoldCatwalkTower,
+			cf,
+			model,
+			{ anchored = true, canCollide = false }
+		)
+	then
+		_hideModelParts(procedural)
+		deckMid.Transparency = 1
+		deckTop.Transparency = 1
+		ramp1.Transparency = 1
+		ramp2.Transparency = 1
+	end
+end
+
+local function _grantZiplineAerialBoost(player: Player): ()
+	local expiresAt = os.clock() + 4.0
+	player:SetAttribute("AirborneBoostUntil", expiresAt)
+	local boostPayload: Remotes.AerialBoostPayload = {
+		active = true,
+		expiresAt = expiresAt,
+		source = "Zipline",
+		chainCount = 1,
+		multiplier = 1.6,
+	}
+	Remotes.get("AerialBoostState"):FireClient(player, boostPayload)
+end
+
+local function _rideZipline(player: Player, startPos: Vector3, endPos: Vector3): ()
+	if _ziplineActive[player] then
+		return
+	end
+	if not _ziplineLimiter.consume(player) then
+		return
+	end
+	if not SecurityAudit.isWithinDistance(player, startPos, 16, "Zipline") then
+		return
+	end
+
+	local char = player.Character
+	local hrp = if char then char:FindFirstChild("HumanoidRootPart") else nil
+	local hum = if char then char:FindFirstChildOfClass("Humanoid") else nil
+	if not hrp or not hrp:IsA("BasePart") or not hum or hum.Health <= 0 then
+		return
+	end
+
+	_ziplineActive[player] = true
+	hrp.Anchored = true
+	hum.PlatformStand = true
+	_grantZiplineAerialBoost(player)
+
+	local duration = TitanConfig.ZIPLINE_DURATION
+	local elapsed = 0
+	local conn: RBXScriptConnection
+	conn = RunService.Heartbeat:Connect(function(dt: number)
+		elapsed += dt
+		local alpha = math.clamp(elapsed / duration, 0, 1)
+		if not hrp.Parent or not hum.Parent or hum.Health <= 0 or alpha >= 1 then
+			conn:Disconnect()
+			_ziplineActive[player] = nil
+			if hrp.Parent then
+				hrp.CFrame = CFrame.lookAt(endPos, Vector3.new(endPos.X, endPos.Y, endPos.Z) + (endPos - startPos))
+				hrp.Anchored = false
+				hrp.AssemblyLinearVelocity = Vector3.new(0, 10, 0)
+			end
+			if hum.Parent then
+				hum.PlatformStand = false
+			end
+			if alpha >= 1 and hrp.Parent and hum.Parent and hum.Health > 0 then
+				_grantZiplineAerialBoost(player)
+			end
+			return
+		end
+
+		local pos = startPos:Lerp(endPos, alpha)
+		hrp.CFrame = CFrame.lookAt(pos, endPos)
+	end)
+end
+
+local function _addZiplinePylonRig(
+	arena: Folder,
+	pylon: BasePart,
+	pylonCF: CFrame,
+	lookTarget: Vector3,
+	tag: string,
+	idx: number
+): ()
+	local rigVisuals = Instance.new("Model")
+	rigVisuals.Name = "ZiplineRigVisual_" .. tag .. "_" .. tostring(idx)
+	rigVisuals.Parent = arena
+
+	local orientedCF = CFrame.lookAt(pylonCF.Position, Vector3.new(lookTarget.X, pylonCF.Position.Y, lookTarget.Z))
+	for sideIdx, sideX in ipairs({ -1.35, 1.35 }) do
+		local strut = _makePart({
+			name = "ZiplineTensionBrace_" .. tag .. "_" .. tostring(idx) .. "_" .. tostring(sideIdx),
+			size = Vector3.new(0.32, 4.4, 0.32),
+			cf = orientedCF * CFrame.new(sideX, -0.8, 1.1) * CFrame.Angles(math.rad(-24), 0, 0),
+			color = Color3.fromRGB(58, 64, 74),
+			material = Enum.Material.Metal,
+			parent = rigVisuals,
+			canCollide = false,
+		})
+		strut.CanQuery = false
+	end
+
+	for chevIdx, yOff in ipairs({ 1.4, 2.5 }) do
+		local chevron = _makePart({
+			name = "ZiplineArrow_" .. tag .. "_" .. tostring(idx) .. "_" .. tostring(chevIdx),
+			size = Vector3.new(0.9, 0.22, 0.35),
+			cf = orientedCF * CFrame.new(0, yOff, -1.65) * CFrame.Angles(math.rad(-25), 0, 0),
+			color = Color3.fromRGB(0, 240, 255),
+			material = Enum.Material.Neon,
+			parent = rigVisuals,
+			canCollide = false,
+		})
+		chevron.CanQuery = false
+	end
+
+	if AssetRegistry.cloneVisual(AssetRegistry.NAMES.ZiplineAnchorRig, pylonCF, arena) then
+		pylon.Transparency = 1
+		_hideModelParts(rigVisuals)
+	elseif AssetRegistry.cloneVisual(AssetRegistry.NAMES.ZiplinePylon, pylonCF, arena) then
+		pylon.Transparency = 1
+	end
+end
+
+local function _buildZipline(arena: Folder, angleRad: number, idx: number): ()
+	local startPos = Vector3.new(math.cos(angleRad) * 62, 6, math.sin(angleRad) * 62)
+	local endPos = Vector3.new(math.cos(angleRad) * 114, TitanConfig.DOCK_HEIGHT + 2.5, math.sin(angleRad) * 114)
+	local delta = endPos - startPos
+
+	local startPylon = _makePart({
+		name = "ZiplineStart_" .. tostring(idx),
+		size = Vector3.new(3, 8, 3),
+		cf = CFrame.new(startPos - Vector3.new(0, 2, 0)),
+		color = Color3.fromRGB(230, 184, 48),
+		material = Enum.Material.Metal,
+		parent = arena,
+	})
+	_addZiplinePylonRig(arena, startPylon, startPylon.CFrame, endPos, "Start", idx)
+
+	local endPylon = _makePart({
+		name = "ZiplineEnd_" .. tostring(idx),
+		size = Vector3.new(3.5, 5, 3.5),
+		cf = CFrame.new(endPos - Vector3.new(0, 1, 0)),
+		color = Color3.fromRGB(230, 184, 48),
+		material = Enum.Material.Metal,
+		parent = arena,
+	})
+	_addZiplinePylonRig(arena, endPylon, endPylon.CFrame, startPos, "End", idx)
+
+	_makePart({
+		name = "ZiplineCable_" .. tostring(idx),
+		size = Vector3.new(0.35, 0.35, delta.Magnitude),
+		cf = CFrame.lookAt(startPos:Lerp(endPos, 0.5) + Vector3.new(0, 2, 0), endPos + Vector3.new(0, 2, 0)),
+		color = Color3.fromRGB(0, 240, 255),
+		material = Enum.Material.Neon,
+		parent = arena,
+		canCollide = false,
+	})
+
+	local prompt = Instance.new("ProximityPrompt")
+	prompt.ActionText = "Zipline hochfahren"
+	prompt.ObjectText = "Schnell-Flucht zum Rim"
+	prompt.MaxActivationDistance = 12
+	prompt.HoldDuration = 0
+	prompt.RequiresLineOfSight = false
+	prompt.Parent = startPylon
+
+	_addSign(startPylon, "ZIPLINE [E]", UDim2.fromOffset(120, 32), Vector3.new(0, 5.5, 0), Color3.fromRGB(0, 240, 255))
+
+	prompt.Triggered:Connect(function(player: Player)
+		_rideZipline(player, startPos + Vector3.new(0, 2, 0), endPos + Vector3.new(0, 2, 0))
+	end)
 end
 
 local function _buildCanopyBay(
@@ -2451,6 +2669,13 @@ local function _buildWorld(): ()
 		then
 			_hideModelParts(boosterProcedural)
 		end
+
+		AssetRegistry.cloneVisual(
+			AssetRegistry.NAMES.AerialComboBeacon,
+			ringCF * CFrame.new(0, 2.2, 0),
+			boosterModel,
+			{ anchored = true, canCollide = false }
+		)
 	end
 
 	-- 4 leuchtende Schlacke-/Säure-Kanäle + Stahl-Brücken

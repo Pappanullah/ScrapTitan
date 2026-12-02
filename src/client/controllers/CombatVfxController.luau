@@ -44,6 +44,8 @@ local IMPACT_RING_DURATION = 0.22
 local DEFAULT_FOV = 70
 local IMPACT_PULSE_FOV = 73.5
 local AERIAL_PULSE_FOV = 74.5
+local AERIAL_CHAIN2_PULSE_FOV = 76.0
+local AERIAL_CHAIN3_PULSE_FOV = 78.0
 local OVERLOAD_BURST_FOV = 75.5
 local FINISHER_ANTICIPATION_FOV = 61
 local FINISHER_HITSTOP_FOV = 57.5
@@ -690,20 +692,50 @@ local function _triggerImpactJuiceKick(payload: Remotes.DamageNumberPayload): ()
 	_spawnExpandingRing("ImpactJuiceRing", payload.position, ringColor, ringColor, 1.2, 6.2, IMPACT_RING_DURATION)
 end
 
-local function _triggerAerialImpactKick(payload: Remotes.DamageNumberPayload): ()
-	-- Aerial FOV kick (70 -> 74.5 -> 70), respecting DisableCameraShake
-	_pulseFov(AERIAL_PULSE_FOV)
+local function _triggerAerialImpactKick(payload: Remotes.DamageNumberPayload, chain: number): ()
+	-- Escalating aerial FOV kick (1 -> 74.5, 2 -> 76.0, 3+ -> 78.0), respecting DisableCameraShake
+	local targetFov = if chain >= 3
+		then AERIAL_CHAIN3_PULSE_FOV
+		elseif chain == 2 then AERIAL_CHAIN2_PULSE_FOV
+		else AERIAL_PULSE_FOV
+	_pulseFov(targetFov)
 
-	-- Expanding cyan-gold air shockwave ring at payload.position
-	_spawnExpandingRing(
-		"AirShockwaveRing",
-		payload.position,
-		Color3.fromRGB(105, 248, 255),
-		Color3.fromRGB(255, 215, 85),
-		1.5,
-		8.2,
-		0.28
-	)
+	if chain >= 2 then
+		local outerColor = if chain >= 3
+			then Color3.fromRGB(255, 95, 240)
+			else Color3.fromRGB(255, 215, 70)
+		local outerDiameter = if chain >= 3 then 11.5 else 9.8
+		-- Dual concentric AirShockwaveRing: inner cyan + outer gold (x2) or plasma-magenta (x3)
+		_spawnExpandingRing(
+			"AirShockwaveRing",
+			payload.position,
+			Color3.fromRGB(105, 248, 255),
+			Color3.fromRGB(105, 248, 255),
+			1.4,
+			7.5,
+			0.26
+		)
+		_spawnExpandingRing(
+			"AirShockwaveRing",
+			payload.position,
+			outerColor,
+			outerColor,
+			2.2,
+			outerDiameter,
+			0.34
+		)
+	else
+		-- Expanding cyan-gold air shockwave ring at payload.position
+		_spawnExpandingRing(
+			"AirShockwaveRing",
+			payload.position,
+			Color3.fromRGB(105, 248, 255),
+			Color3.fromRGB(255, 215, 85),
+			1.5,
+			8.2,
+			0.28
+		)
+	end
 
 	local audioEngine = _getAudioEngine()
 	if audioEngine then
@@ -712,8 +744,9 @@ local function _triggerAerialImpactKick(payload: Remotes.DamageNumberPayload): (
 end
 
 local function _handleDamageNumber(payload: Remotes.DamageNumberPayload): ()
-	if payload.isAerial == true then
-		_triggerAerialImpactKick(payload)
+	local chain = payload.aerialChain or (if payload.isAerial then 1 else 0)
+	if chain > 0 then
+		_triggerAerialImpactKick(payload, chain)
 	elseif payload.isCrit or payload.isOverdrive then
 		_triggerImpactJuiceKick(payload)
 	end
@@ -759,7 +792,13 @@ local function _handleDamageNumber(payload: Remotes.DamageNumberPayload): ()
 		prefix = "OVERDRIVE "
 		textColor = Color3.fromRGB(80, 245, 255)
 	end
-	if payload.isAerial == true then
+	if chain >= 3 then
+		prefix = "MAX AERIAL ×3 " .. prefix
+		textColor = Color3.fromRGB(255, 95, 240)
+	elseif chain == 2 then
+		prefix = "AERIAL ×2 " .. prefix
+		textColor = Color3.fromRGB(255, 215, 70)
+	elseif chain == 1 then
 		prefix = "AERIAL 1.6× " .. prefix
 		textColor = Color3.fromRGB(105, 248, 255)
 	end
@@ -926,6 +965,62 @@ local function _spawnAerialCutBurst(origin: Vector3): ()
 	end)
 end
 
+local function _spawnAerialChainNovaBurst(origin: Vector3): ()
+	local folder = _ensureVfxFolder()
+
+	for i = 1, 4 do
+		if _activeDebrisCount >= MAX_DEBRIS_SHARDS then
+			break
+		end
+		local shardColor = if i % 2 == 1
+			then Color3.fromRGB(255, 215, 70)
+			else Color3.fromRGB(255, 95, 240)
+		_spawnMetalShard(origin + Vector3.new(0, 0.5, 0), shardColor)
+	end
+
+	local novaAnchor = Instance.new("Part")
+	novaAnchor.Name = "AerialChainNovaBurst"
+	novaAnchor.Size = Vector3.new(0.3, 0.3, 0.3)
+	novaAnchor.Position = origin
+	novaAnchor.Anchored = true
+	novaAnchor.CanCollide = false
+	novaAnchor.CanQuery = false
+	novaAnchor.CastShadow = false
+	novaAnchor.Transparency = 1
+	novaAnchor.Parent = folder
+
+	local emitter = Instance.new("ParticleEmitter")
+	emitter.Name = "AerialChainNovaSparks"
+	emitter.Color = ColorSequence.new({
+		ColorSequenceKeypoint.new(0, Color3.fromRGB(255, 240, 140)),
+		ColorSequenceKeypoint.new(0.45, Color3.fromRGB(255, 215, 70)),
+		ColorSequenceKeypoint.new(1, Color3.fromRGB(255, 95, 240)),
+	})
+	emitter.LightEmission = 1
+	emitter.Size = NumberSequence.new({
+		NumberSequenceKeypoint.new(0, 0.42),
+		NumberSequenceKeypoint.new(1, 0.05),
+	})
+	emitter.Transparency = NumberSequence.new({
+		NumberSequenceKeypoint.new(0, 0.02),
+		NumberSequenceKeypoint.new(1, 1),
+	})
+	emitter.Lifetime = NumberRange.new(0.32, 0.62)
+	emitter.Rate = 0
+	emitter.Speed = NumberRange.new(22, 44)
+	emitter.SpreadAngle = Vector2.new(180, 180)
+	emitter.EmissionDirection = Enum.NormalId.Top
+	emitter.Acceleration = Vector3.new(0, -14, 0)
+	emitter.Parent = novaAnchor
+	emitter:Emit(24)
+
+	task.delay(0.8, function()
+		if novaAnchor.Parent then
+			novaAnchor:Destroy()
+		end
+	end)
+end
+
 local function _handleCutVfx(payload: Remotes.CutVfxPayload): ()
 	if payload.detached ~= true then
 		return
@@ -938,8 +1033,12 @@ local function _handleCutVfx(payload: Remotes.CutVfxPayload): ()
 		_spawnMetalShard(payload.hitPos, payload.beamColor)
 	end
 
-	if payload.isAerial == true and not _isLowVfx() then
+	local chain = payload.aerialChain or 0
+	if (payload.isAerial == true or chain > 0) and not _isLowVfx() then
 		_spawnAerialCutBurst(payload.hitPos)
+		if chain >= 3 then
+			_spawnAerialChainNovaBurst(payload.hitPos)
+		end
 	end
 end
 

@@ -769,9 +769,14 @@ function AudioEngineController.init(): ()
 	table.insert(
 		_connections,
 		Remotes.get("DamageNumber").OnClientEvent:Connect(function(payload: Remotes.DamageNumberPayload)
-			if payload.isAerial == true and not _isAudioMuted() then
-				_playOneShot2DSound(SOUND_PING, 0.22, 1.75, 0.65)
-				AudioEngineController.pulseHaptic(0.45, 0.09)
+			local chain = payload.aerialChain or (if payload.isAerial == true then 1 else 0)
+			if chain > 0 then
+				if not _isAudioMuted() then
+					local pitch = if chain >= 3 then 2.20 elseif chain == 2 then 1.95 else 1.75
+					_playOneShot2DSound(SOUND_PING, 0.22, pitch, 0.65)
+				end
+				local hapticIntensity = if chain >= 3 then 0.80 elseif chain == 2 then 0.60 else 0.45
+				AudioEngineController.pulseHaptic(hapticIntensity, 0.09)
 			end
 			if payload.isOverdrive then
 				AudioEngineController.pulseHaptic(0.55, 0.1)

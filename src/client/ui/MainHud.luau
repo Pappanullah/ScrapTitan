@@ -1456,18 +1456,15 @@ function MainHud.init(
 	aerialReadyPill.Parent = screenGui
 	Instance.new("UICorner", aerialReadyPill).CornerRadius = UDim.new(0, 8)
 
+	local aerialPillScale = Instance.new("UIScale")
+	aerialPillScale.Scale = 1
+	aerialPillScale.Parent = aerialReadyPill
+
 	local aerialStroke = Instance.new("UIStroke")
-	aerialStroke.Color = UiTheme.COLORS.CYAN
+	aerialStroke.Color = Color3.fromRGB(85, 240, 255)
 	aerialStroke.Thickness = 1.6
 	aerialStroke.Transparency = 0.08
 	aerialStroke.Parent = aerialReadyPill
-
-	local aerialStrokeGrad = Instance.new("UIGradient")
-	aerialStrokeGrad.Color = ColorSequence.new({
-		ColorSequenceKeypoint.new(0, UiTheme.COLORS.CYAN),
-		ColorSequenceKeypoint.new(1, Color3.fromRGB(255, 206, 82)),
-	})
-	aerialStrokeGrad.Parent = aerialStroke
 
 	local aerialLabel = Instance.new("TextLabel")
 	aerialLabel.Name = "AerialReadyLabel"
@@ -1479,6 +1476,7 @@ function MainHud.init(
 	aerialLabel.TextScaled = false
 	aerialLabel.TextColor3 = Color3.fromRGB(242, 250, 255)
 	aerialLabel.Text = "✈️ AERIAL READY — 1.6× CUT-BONUS!"
+	aerialLabel.TextTruncate = Enum.TextTruncate.AtEnd
 	aerialLabel.ZIndex = 13
 	aerialLabel.Parent = aerialReadyPill
 
@@ -1496,18 +1494,11 @@ function MainHud.init(
 	local aerialBarFill = Instance.new("Frame")
 	aerialBarFill.Name = "CountdownFill"
 	aerialBarFill.Size = UDim2.fromScale(1, 1)
-	aerialBarFill.BackgroundColor3 = Color3.fromRGB(255, 210, 86)
+	aerialBarFill.BackgroundColor3 = Color3.fromRGB(85, 240, 255)
 	aerialBarFill.BorderSizePixel = 0
 	aerialBarFill.ZIndex = 14
 	aerialBarFill.Parent = aerialBarTrack
 	Instance.new("UICorner", aerialBarFill).CornerRadius = UDim.new(0, 2)
-
-	local aerialFillGrad = Instance.new("UIGradient")
-	aerialFillGrad.Color = ColorSequence.new({
-		ColorSequenceKeypoint.new(0, UiTheme.COLORS.CYAN),
-		ColorSequenceKeypoint.new(1, Color3.fromRGB(255, 206, 82)),
-	})
-	aerialFillGrad.Parent = aerialBarFill
 
 	-- 5b. Bottom Keybind & Season-XP Strip
 	local keybindStrip = Instance.new("Frame")
@@ -2148,6 +2139,9 @@ function MainHud.init(
 
 	local _aerialToken = 0
 	local _aerialTween: Tween? = nil
+	local _aerialScaleTween: Tween? = nil
+	local _aerialWasActive = false
+	local _aerialLastChain = 0
 	Remotes.get("AerialBoostState").OnClientEvent:Connect(function(payload: Remotes.AerialBoostPayload)
 		if type(payload) ~= "table" then
 			return
@@ -2159,10 +2153,56 @@ function MainHud.init(
 			_aerialTween = nil
 		end
 		if not payload.active then
+			_aerialWasActive = false
+			_aerialLastChain = 0
+			if _aerialScaleTween then
+				_aerialScaleTween:Cancel()
+				_aerialScaleTween = nil
+			end
+			aerialPillScale.Scale = 1
 			aerialReadyPill.Visible = false
 			return
 		end
-		local duration = math.max(0.2, (payload.expiresAt or os.clock()) - os.clock())
+		local chain = payload.chainCount or 1
+		local mult = payload.multiplier or 1.6
+		local tierText: string
+		local tierColor: Color3
+		if chain >= 3 then
+			tierText = string.format("🔥 MAX AERIAL ×3 — %.1f× CUT-BONUS!", mult)
+			tierColor = Color3.fromRGB(255, 85, 235)
+		elseif chain == 2 then
+			tierText = string.format("✈️ AERIAL CHAIN ×2 — %.1f× CUT-BONUS!", mult)
+			tierColor = Color3.fromRGB(255, 210, 65)
+		else
+			tierText = string.format("✈️ AERIAL READY — %.1f× CUT-BONUS!", mult)
+			tierColor = Color3.fromRGB(85, 240, 255)
+		end
+		aerialLabel.Text = tierText
+		aerialStroke.Color = tierColor
+		aerialBarFill.BackgroundColor3 = tierColor
+
+		local shouldPop = (not _aerialWasActive) or (chain > _aerialLastChain)
+		_aerialWasActive = true
+		_aerialLastChain = chain
+		if shouldPop then
+			if _aerialScaleTween then
+				_aerialScaleTween:Cancel()
+				_aerialScaleTween = nil
+			end
+			aerialPillScale.Scale = 1.12
+			local popTween = TweenService:Create(
+				aerialPillScale,
+				TweenInfo.new(0.16, Enum.EasingStyle.Back, Enum.EasingDirection.Out),
+				{ Scale = 1 }
+			)
+			_aerialScaleTween = popTween
+			popTween:Play()
+		end
+
+		local rawRemaining = if payload.expiresAt then (payload.expiresAt - os.clock()) else 4.5
+		local duration = if rawRemaining > 0.25 and rawRemaining <= 8.0
+			then math.clamp(rawRemaining, 1.0, 6.5)
+			else 4.5
 		aerialBarFill.Size = UDim2.fromScale(1, 1)
 		aerialReadyPill.Visible = true
 		local tween = TweenService:Create(
@@ -2176,6 +2216,8 @@ function MainHud.init(
 			if _aerialToken ~= myToken then
 				return
 			end
+			_aerialWasActive = false
+			_aerialLastChain = 0
 			aerialReadyPill.Visible = false
 		end)
 	end)
