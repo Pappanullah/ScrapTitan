@@ -1963,7 +1963,13 @@ function MainHud.init(
 		aerialReadyPill.AnchorPoint = Vector2.new(0.5, 1)
 		aerialReadyPill.Position = UDim2.new(0.5, 0, 1, safeBottomOffset)
 	end
-	_onViewportResize = _layoutAerialReadyPill
+	local _layoutFinisherBanner: (() -> ())? = nil
+	_onViewportResize = function(): ()
+		_layoutAerialReadyPill()
+		if _layoutFinisherBanner then
+			_layoutFinisherBanner()
+		end
+	end
 
 	local function _layoutBottomPills(): ()
 		_layoutAerialReadyPill()
@@ -2486,12 +2492,19 @@ function MainHud.init(
 	finisherStroke.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
 	finisherStroke.Parent = finisherBanner
 
-	local finisherStrokeGrad = Instance.new("UIGradient")
-	finisherStrokeGrad.Color = ColorSequence.new({
+	local FINISHER_GOLD_GRAD = ColorSequence.new({
 		ColorSequenceKeypoint.new(0, Color3.fromRGB(255, 152, 36)),
 		ColorSequenceKeypoint.new(0.5, Color3.fromRGB(255, 232, 125)),
 		ColorSequenceKeypoint.new(1, Color3.fromRGB(255, 152, 36)),
 	})
+	local FINISHER_STAGGER_GRAD = ColorSequence.new({
+		ColorSequenceKeypoint.new(0, Color3.fromRGB(255, 210, 64)),
+		ColorSequenceKeypoint.new(0.5, Color3.fromRGB(72, 240, 255)),
+		ColorSequenceKeypoint.new(1, Color3.fromRGB(255, 210, 64)),
+	})
+
+	local finisherStrokeGrad = Instance.new("UIGradient")
+	finisherStrokeGrad.Color = FINISHER_GOLD_GRAD
 	finisherStrokeGrad.Parent = finisherStroke
 
 	local finisherTitle = Instance.new("TextLabel")
@@ -2510,6 +2523,11 @@ function MainHud.init(
 	finisherTitle.ZIndex = 26
 	finisherTitle.Parent = finisherBanner
 
+	local finisherTitleGrad = Instance.new("UIGradient")
+	finisherTitleGrad.Color = FINISHER_STAGGER_GRAD
+	finisherTitleGrad.Enabled = false
+	finisherTitleGrad.Parent = finisherTitle
+
 	local finisherSubtitle = Instance.new("TextLabel")
 	finisherSubtitle.Name = "Subtitle"
 	finisherSubtitle.Size = UDim2.new(1, -24, 0, 20)
@@ -2526,9 +2544,76 @@ function MainHud.init(
 	finisherSubtitle.ZIndex = 26
 	finisherSubtitle.Parent = finisherBanner
 
+	_layoutFinisherBanner = function(): ()
+		local cam = Workspace.CurrentCamera
+		local vpSize = if cam then cam.ViewportSize else Vector2.new(1280, 720)
+		local scale = math.max(uiScale.Scale, 0.01)
+		local guiHeight = if screenGui.AbsoluteSize.Y > 0
+			then (screenGui.AbsoluteSize.Y / scale)
+			else (vpSize.Y / scale)
+		local guiWidth = if screenGui.AbsoluteSize.X > 0
+			then (screenGui.AbsoluteSize.X / scale)
+			else (vpSize.X / scale)
+
+		local topSafeY = if cannonSubBarRow.Visible then 82 else 56
+		if mutatorBadgePill.Visible then
+			topSafeY = math.max(topSafeY, mutatorBadgePill.Position.Y.Offset + 24)
+		end
+		if titanStaggerBar.Visible then
+			topSafeY = math.max(topSafeY, titanStaggerBar.Position.Y.Offset + 30)
+		elseif breachLinkPill.Visible then
+			topSafeY = math.max(topSafeY, breachLinkPill.Position.Y.Offset + 26)
+		end
+		local tutVisible, _, tutBottom = _getTutorialBannerBounds()
+		if tutVisible then
+			topSafeY = math.max(topSafeY, tutBottom + 6)
+		end
+		if titanShieldPill.Visible then
+			topSafeY = math.max(topSafeY, titanShieldPill.Position.Y.Offset + 28)
+		end
+		if overloadPhasePill.Visible then
+			topSafeY = math.max(topSafeY, overloadPhasePill.Position.Y.Offset + 16)
+		end
+		if alarmBanner.Visible then
+			topSafeY = math.max(topSafeY, alarmBanner.Position.Y.Offset + 30)
+		end
+		if worldEventPill.Visible then
+			topSafeY = math.max(topSafeY, worldEventPill.Position.Y.Offset + 28)
+		end
+		topSafeY += 8
+
+		local bottomSafeY = guiHeight - 92
+		if aerialReadyPill.Visible and aerialReadyPill.AnchorPoint.X == 0.5 then
+			bottomSafeY = math.min(bottomSafeY, guiHeight + aerialReadyPill.Position.Y.Offset - 28)
+		end
+		if coopSynergyPill.Visible then
+			bottomSafeY = math.min(bottomSafeY, guiHeight + coopSynergyPill.Position.Y.Offset)
+		end
+		if bossWarnPill.Visible then
+			bottomSafeY = math.min(bottomSafeY, guiHeight + bossWarnPill.Position.Y.Offset - 28)
+		end
+		bottomSafeY -= 8
+
+		local bannerWidth = math.min(520, math.max(300, math.floor(guiWidth - 32)))
+		local availableGap = bottomSafeY - topSafeY
+		local bannerHeight = if availableGap >= 78
+			then 66
+			else math.max(48, math.floor(math.max(availableGap, 48) / 1.15))
+		local halfVisualH = math.ceil(bannerHeight * 1.15 * 0.5)
+		local minCenterY = topSafeY + halfVisualH
+		local maxCenterY = bottomSafeY - halfVisualH
+		local centerY = if minCenterY <= maxCenterY
+			then math.clamp(math.round(guiHeight * 0.56), minCenterY, maxCenterY)
+			else math.round((topSafeY + bottomSafeY) * 0.5)
+
+		finisherBanner.Size = UDim2.fromOffset(bannerWidth, bannerHeight)
+		finisherBanner.Position = UDim2.new(0.5, 0, 0, centerY)
+	end
+
 	local finisherBannerToken = 0
 	local finisherActiveTweens: { Tween } = {}
 	local finisherInTweenInfo = TweenInfo.new(0.22, Enum.EasingStyle.Back, Enum.EasingDirection.Out)
+	local finisherPopTweenInfo = TweenInfo.new(0.26, Enum.EasingStyle.Quad, Enum.EasingDirection.Out)
 	local finisherFadeInInfo = TweenInfo.new(0.22, Enum.EasingStyle.Quad, Enum.EasingDirection.Out)
 	local finisherOutTweenInfo = TweenInfo.new(0.35, Enum.EasingStyle.Quad, Enum.EasingDirection.In)
 
@@ -2554,18 +2639,41 @@ function MainHud.init(
 			then payload.harvesterName
 			else "Spieler"
 		local holdDuration = math.clamp(payload.duration or 2.4, 0.5, 8.0)
+		local isStaggerExecution = payload.isStaggerExecution == true
 
-		finisherTitle.Text = "💥 TITAN-KOLLAPS: " .. titanName
-		finisherSubtitle.Text = "Kern gesichert durch " .. harvesterName .. " — Kettenexplosion!"
+		if isStaggerExecution then
+			local bonusPercent = if type(payload.bonusPercent) == "number" then payload.bonusPercent else 35
+			finisherTitle.Text = string.format("⚡ STAGGER EXECUTION! +%d%% BONUS-LOOT!", bonusPercent)
+			finisherSubtitle.Text = "Kern gesichert durch " .. harvesterName .. " — Stagger-Bonus aktiv!"
+			finisherTitle.TextColor3 = Color3.fromRGB(255, 255, 255)
+			finisherTitleGrad.Enabled = true
+			finisherStroke.Color = Color3.fromRGB(255, 255, 255)
+			finisherStroke.Thickness = 3.4
+			finisherStrokeGrad.Color = FINISHER_STAGGER_GRAD
+		else
+			finisherTitle.Text = "💥 TITAN-KOLLAPS: " .. titanName
+			finisherSubtitle.Text = "Kern gesichert durch " .. harvesterName .. " — Kettenexplosion!"
+			finisherTitle.TextColor3 = Color3.fromRGB(255, 224, 118)
+			finisherTitleGrad.Enabled = false
+			finisherStroke.Color = Color3.fromRGB(255, 196, 66)
+			finisherStroke.Thickness = 2.4
+			finisherStrokeGrad.Color = FINISHER_GOLD_GRAD
+		end
 
 		local accent = payload.accentColor
-		if typeof(accent) == "Color3" then
+		if isStaggerExecution then
+			finisherBanner.BackgroundColor3 = Color3.fromRGB(16, 24, 34)
+		elseif typeof(accent) == "Color3" then
 			finisherBanner.BackgroundColor3 = Color3.fromRGB(14, 16, 24):Lerp(accent, 0.12)
 		else
 			finisherBanner.BackgroundColor3 = Color3.fromRGB(14, 16, 24)
 		end
 
-		finisherScale.Scale = 0.85
+		if _layoutFinisherBanner then
+			_layoutFinisherBanner()
+		end
+
+		finisherScale.Scale = if isStaggerExecution then 1.15 else 0.85
 		finisherBanner.BackgroundTransparency = 1
 		finisherStroke.Transparency = 1
 		finisherTitle.TextTransparency = 1
@@ -2574,7 +2682,11 @@ function MainHud.init(
 		finisherSubtitle.TextStrokeTransparency = 1
 		finisherBanner.Visible = true
 
-		local inScale = TweenService:Create(finisherScale, finisherInTweenInfo, { Scale = 1 })
+		local inScale = TweenService:Create(
+			finisherScale,
+			if isStaggerExecution then finisherPopTweenInfo else finisherInTweenInfo,
+			{ Scale = 1 }
+		)
 		local inBg = TweenService:Create(finisherBanner, finisherFadeInInfo, { BackgroundTransparency = 0.08 })
 		local inStroke = TweenService:Create(finisherStroke, finisherFadeInInfo, { Transparency = 0.05 })
 		local inTitle = TweenService:Create(finisherTitle, finisherFadeInInfo, {

@@ -2,6 +2,7 @@
 
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local Workspace = game:GetService("Workspace")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local TitanConfig = require(Shared:WaitForChild("config"):WaitForChild("TitanConfig"))
@@ -38,6 +39,31 @@ local _lastBreachAt = 0
 local _staggerActiveUntil = 0
 local _staggerCooldownUntil = 0
 local _staggerToken = 0
+local _staggerExtendedOnce = false
+
+local function _setResonanceNodesActive(active: boolean): ()
+	if type((WorldBuilderService :: any).setResonanceNodesActive) == "function" then
+		(WorldBuilderService :: any).setResonanceNodesActive(active)
+	end
+end
+
+local function _scheduleStaggerEnd(duration: number): ()
+	_staggerToken += 1
+	local token = _staggerToken
+	task.delay(duration, function()
+		if _staggerToken == token then
+			_setResonanceNodesActive(false)
+			local endPayload: Remotes.TitanStaggerPayload = {
+				active = false,
+				duration = 0,
+				triggeredBy = "",
+				isCoop = false,
+				multiplier = 1.5,
+			}
+			Remotes.get("TitanStaggerState"):FireAllClients(endPayload)
+		end
+	end)
+end
 
 local function _resetStaggerState(): ()
 	local wasActive = os.clock() < _staggerActiveUntil or _lastBreachAt > 0
@@ -46,7 +72,9 @@ local function _resetStaggerState(): ()
 	_lastBreachAt = 0
 	_staggerActiveUntil = 0
 	_staggerCooldownUntil = 0
+	_staggerExtendedOnce = false
 	_staggerToken += 1
+	_setResonanceNodesActive(false)
 	if wasActive then
 		local payload: Remotes.TitanStaggerPayload = {
 			active = false,
@@ -57,6 +85,182 @@ local function _resetStaggerState(): ()
 		}
 		Remotes.get("TitanStaggerState"):FireAllClients(payload)
 	end
+end
+
+function SalvageService.isStaggerActive(): boolean
+	return os.clock() < _staggerActiveUntil
+end
+
+function SalvageService.damageTitanPartWithExecution(
+	player: Player,
+	targetPart: BasePart,
+	damage: number
+): (boolean, boolean, number, boolean)
+	local isCoreTarget = targetPart:GetAttribute("IsTitanCore") == true
+	local staggerExecEligible = isCoreTarget
+		and SalvageService.isStaggerActive()
+		and targetPart:GetAttribute("CoreLocked") ~= true
+	local origCoreVal = (targetPart:GetAttribute("Value") :: number?) or TitanConfig.CORE_CONFIG.value
+	if staggerExecEligible then
+		targetPart:SetAttribute("Value", math.round(origCoreVal * 1.35))
+	end
+
+	local hitAccepted, detached, hpRatio, isCrit = TitanSpawnerService.damagePart(player, targetPart, damage)
+	if staggerExecEligible then
+		if detached then
+			local cashBonus = math.max(10, math.round(origCoreVal * 0.35))
+			PlayerDataService.addCash(player, cashBonus)
+			PlayerDataService.sync(player)
+
+			local activeTitan = Workspace:FindFirstChild("ActiveTitan")
+			local classIdAttr = if activeTitan then activeTitan:GetAttribute("TitanClassId") else nil
+			local classDef = if type(classIdAttr) == "string" and TitanConfig.TITAN_CLASSES[classIdAttr]
+				then TitanConfig.TITAN_CLASSES[classIdAttr]
+				else TitanConfig.TITAN_CLASSES.MK1_RostKrake
+
+			local finisherPayload: Remotes.TitanCollapseFinisherPayload = {
+				titanName = classDef.displayName,
+				classId = classDef.id,
+				position = TitanConfig.PIT_CENTER,
+				accentColor = classDef.accentColor,
+				duration = 2.4,
+				harvesterName = player.DisplayName,
+				isStaggerExecution = true,
+				bonusPercent = 35,
+			}
+			Remotes.get("TitanCollapseFinisher"):FireAllClients(finisherPayload)
+			Remotes.get("ActionFeed"):FireAllClients({
+				text = string.format(
+					"⚡ STAGGER EXECUTION! %s sichert %s Kern (+35%% Schrottwert & +$%d)!",
+					player.DisplayName,
+					classDef.displayName,
+					cashBonus
+				),
+				color = Color3.fromRGB(255, 215, 75),
+			})
+		else
+			targetPart:SetAttribute("Value", origCoreVal)
+		end
+	end
+
+	return hitAccepted, detached, hpRatio, isCrit
+end
+
+function SalvageService.triggerRailgunOvercharge(player: Player, targetPos: Vector3): boolean
+	if not SalvageService.isStaggerActive() then
+		return false
+	end
+
+	local activeTitan = Workspace:FindFirstChild("ActiveTitan")
+	if activeTitan then
+		local weakpoints: { BasePart } = {}
+		local regulars: { BasePart } = {}
+		local unlockedCore: BasePart? = nil
+
+		for _, desc in ipairs(activeTitan:GetDescendants()) do
+			if desc:IsA("BasePart") then
+				if desc:GetAttribute("IsBreakGroup") == true then
+					local isWeak = desc:GetAttribute("IsCritWeakpoint") == true
+						or desc:GetAttribute("IsWeakpoint") == true
+						or desc.Name == "OverloadHeatVent"
+						or desc:GetAttribute("PartType") == "HeatVent"
+					if isWeak then
+						table.insert(weakpoints, desc)
+					else
+						table.insert(regulars, desc)
+					end
+				elseif desc:GetAttribute("IsTitanCore") == true and desc:GetAttribute("CoreLocked") ~= true then
+					unlockedCore = desc
+				end
+			end
+		end
+
+		local function _sortByDistance(a: BasePart, b: BasePart): boolean
+			return (a.Position - targetPos).Magnitude < (b.Position - targetPos).Magnitude
+		end
+		table.sort(weakpoints, _sortByDistance)
+		table.sort(regulars, _sortByDistance)
+
+		local targets: { BasePart } = {}
+		for _, wp in ipairs(weakpoints) do
+			if #targets >= 2 then
+				break
+			end
+			table.insert(targets, wp)
+		end
+		for _, reg in ipairs(regulars) do
+			if #targets >= 2 then
+				break
+			end
+			table.insert(targets, reg)
+		end
+		if #targets < 2 and unlockedCore then
+			table.insert(targets, unlockedCore)
+		end
+
+		local chainDamage = 180
+		local sparkColor = Color3.fromRGB(255, 210, 75)
+		for _, part in ipairs(targets) do
+			if part.Parent then
+				local hitAccepted, detached, hpRatio, isCrit =
+					SalvageService.damageTitanPartWithExecution(player, part, chainDamage)
+				if hitAccepted then
+					if detached then
+						PlayerDataService.addCombo(player)
+						PlayerDataService.addSeasonXp(player, 12)
+						QuestService.recordProgress(player, "CutParts8", 1)
+						PlayerDataService.sync(player)
+					end
+					Remotes.get("DamageNumber"):FireClient(player, {
+						position = part.Position,
+						amount = chainDamage,
+						isCrit = true or isCrit,
+						isOverdrive = false,
+						isBreach = true,
+					})
+					Remotes.get("CutVfx"):FireAllClients({
+						cutterPlayer = player,
+						targetPart = part,
+						hitPos = part.Position,
+						hpRatio = hpRatio,
+						detached = detached,
+						beamColor = sparkColor,
+						isCrit = true,
+						isBreach = true,
+					})
+				end
+			end
+		end
+	end
+
+	if not _staggerExtendedOnce then
+		_staggerExtendedOnce = true
+		_staggerActiveUntil += 1.5
+		local remaining = math.max(0.1, _staggerActiveUntil - os.clock())
+		_scheduleStaggerEnd(remaining)
+
+		local updatePayload: Remotes.TitanStaggerPayload = {
+			active = true,
+			duration = remaining,
+			triggeredBy = player.DisplayName,
+			isCoop = false,
+			multiplier = 1.5,
+		}
+		Remotes.get("TitanStaggerState"):FireAllClients(updatePayload)
+		Remotes.get("ActionFeed"):FireAllClients({
+			text = "⚡ " .. player.DisplayName .. " überlädt die PIT RAILGUN — +1.5s STAGGER!",
+			color = Color3.fromRGB(255, 210, 75),
+		})
+		if type((WorldBuilderService :: any).updatePitHologram) == "function" then
+			WorldBuilderService.updatePitHologram(
+				"⚡ RAILGUN OVERCHARGE +1.5s",
+				player.DisplayName .. " — STAGGER VERLÄNGERT!",
+				Color3.fromRGB(255, 210, 75)
+			)
+		end
+	end
+
+	return true
 end
 
 function SalvageService.grantAerialBoost(player: Player, duration: number, source: string): ()
@@ -230,7 +434,8 @@ function SalvageService.init(): ()
 			if now < _staggerActiveUntil then
 				damage *= 1.5
 			end
-			hitAccepted, detached, hpRatio, isCrit = TitanSpawnerService.damagePart(player, targetPart, damage)
+			hitAccepted, detached, hpRatio, isCrit =
+				SalvageService.damageTitanPartWithExecution(player, targetPart, damage)
 		end
 		isCrit = isCrit or skillCrit
 
@@ -298,23 +503,12 @@ function SalvageService.init(): ()
 							else player.DisplayName
 						_staggerActiveUntil = now + 3.0
 						_staggerCooldownUntil = now + 14.0
+						_staggerExtendedOnce = false
 						_lastBreachPlayer = nil
 						_lastBreachName = nil
 						_lastBreachAt = 0
-						_staggerToken += 1
-						local token = _staggerToken
-						task.delay(3.0, function()
-							if _staggerToken == token then
-								local endPayload: Remotes.TitanStaggerPayload = {
-									active = false,
-									duration = 0,
-									triggeredBy = "",
-									isCoop = false,
-									multiplier = 1.5,
-								}
-								Remotes.get("TitanStaggerState"):FireAllClients(endPayload)
-							end
-						end)
+						_setResonanceNodesActive(true)
+						_scheduleStaggerEnd(3.0)
 						local activePayload: Remotes.TitanStaggerPayload = {
 							active = true,
 							duration = 3.0,

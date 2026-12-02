@@ -64,6 +64,9 @@ AssetRegistry.NAMES = table.freeze({
 	PitRailgunTurret = "PitRailgunTurret",
 	PitHazardBarrier = "PitHazardBarrier",
 	StaggerResonanceNode = "StaggerResonanceNode",
+	TitanPitPedestal = "TitanPitPedestal",
+	PitCoolingGrate = "PitCoolingGrate",
+	RailgunOverchargeCoil = "RailgunOverchargeCoil",
 })
 
 export type CloneVisualOptions = {

@@ -4,9 +4,14 @@ layer: docs
 status: active
 ---
 
-# ScrapTitan Overhaul Log (18–29)
+# ScrapTitan Overhaul Log (18–30)
 
-> Chronological architecture log of AAA Overhauls 18 through 29. Return to [[00_Dashboard]].
+> Chronological architecture log of AAA Overhauls 18 through 30. Return to [[00_Dashboard]].
+
+## Overhaul 30 — Stagger Execution (+35%), Overcharged Railgun Sync & Titan Reactor Pit Base
+- **OVERCHARGED RAILGUN & STAGGER EXECUTION:** Firing `PitRailgun_West`/`East` during active `RESONANCE STAGGER` in [[PitRailgunService]] & [[SalvageService]] triggers `1.75x` railgun damage, `+1.5s` stagger extension (once per window), breach chain-sparks, and `isOvercharged` on [[RailgunFireVfx]]. Core detachment during stagger triggers `STAGGER EXECUTION` (`+35%` bonus loot/cash, `isStaggerExecution` on [[TitanCollapseFinisher]], `0.07s` hitstop, `ExecutionShockwaveRing` & `playStaggerExecution` in [[CombatVfxController]] & [[AudioEngineController]], Gold-Cyan `FinisherBanner` in [[MainHud]]).
+- **Titan Reactor Pit Base & Reactive Resonance Nodes:** Replaced central pit floor in [[WorldBuilderService]] with `TitanPitPedestal`, `PitCoolingGrate_1..4`, `TitanAnchorClamp_1..4`, and reactive `StaggerResonanceNode_1..4` beams (`setResonanceNodesActive`) + `RailgunOverchargeCoil` turret hooks.
+- **55 Blender PBR Assets:** Added `TitanPitPedestal`, `PitCoolingGrate`, and `RailgunOverchargeCoil` in [[AssetRegistry]] and [[Blender_Assets_Overview]].
 
 ## Overhaul 29 — Co-op Resonance Stagger (1.5x), Heavy Railgun Turrets & Smelter Payout VFX
 - **RESONANCE STAGGER (1.5x):** Dual `OVERCHARGE BREACH` hits (`3.5s` Co-op / `8.0s` Solo fallback, `14.0s` cooldown) in [[SalvageService]] & [[TitanSpawnerService]] trigger a `3.0s` `1.5x` stagger window synced via [[TitanStaggerState]], driving knee-buckle recoil in [[TitanRigAnimator]], `StaggerShockwaveRing` + `0.06s` hitstop + FOV sweep in [[CombatVfxController]], sub-bass drop + `0.95` haptics in [[AudioEngineController]], and `TitanStaggerBar` + `BreachLinkPill` in [[MainHud]].

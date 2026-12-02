@@ -3,12 +3,12 @@ tags: [client, controller]
 layer: client
 status: active
 source: src/client/controllers/AudioEngineController.luau
-loc: 1016
+loc: 1078
 ---
 
 # AudioEngineController
 
-> **Layer:** Client Controller | **Source:** `src/client/controllers/AudioEngineController.luau` | **LOC:** 1016 | **Dashboard:** [[00_Dashboard]]
+> **Layer:** Client Controller | **Source:** `src/client/controllers/AudioEngineController.luau` | **LOC:** 1078 | **Dashboard:** [[00_Dashboard]]
 
 ## Dependencies (`require`)
 
@@ -41,5 +41,7 @@ loc: 1016
 - `AudioEngineController.playOverchargeBreach()`
 - `AudioEngineController.playResonanceStagger()`
 - `AudioEngineController.playSmelterPayout()`
+- `AudioEngineController.playOverchargedRailgun()`
+- `AudioEngineController.playStaggerExecution()`
 - `AudioEngineController.init()`
 

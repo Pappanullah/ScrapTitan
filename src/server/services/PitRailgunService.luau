@@ -9,6 +9,7 @@ local AssetRegistry = require(Shared:WaitForChild("config"):WaitForChild("AssetR
 local Remotes = require(Shared:WaitForChild("network"):WaitForChild("Remotes"))
 
 local PlayerDataService = require(script.Parent:WaitForChild("PlayerDataService"))
+local SalvageService = require(script.Parent:WaitForChild("SalvageService"))
 local SecurityAudit = require(script.Parent:WaitForChild("SecurityAudit"))
 local TitanShieldService = require(script.Parent:WaitForChild("TitanShieldService"))
 local TitanSpawnerService = require(script.Parent:WaitForChild("TitanSpawnerService"))
@@ -32,6 +33,7 @@ local RAILGUN_DAMAGE = 320
 local RAILGUN_COOLDOWN = 10
 local RAILGUN_XP_REWARD = 30
 local RAILGUN_COLOR = Color3.fromRGB(0, 235, 255)
+local OVERCHARGE_COLOR = Color3.fromRGB(255, 210, 75)
 local RECHARGE_COLOR = Color3.fromRGB(255, 130, 45)
 local AIM_TARGET = Vector3.new(0, 14, 0)
 
@@ -152,33 +154,47 @@ local function _handleFire(player: Player, turret: RailgunTurret): ()
 	_setTurretReadyVisual(turret, false)
 
 	local targetPos = targetPart.Position
+	local isOvercharged = SalvageService.isStaggerActive()
+	local finalDamage = if isOvercharged then math.round(RAILGUN_DAMAGE * 1.75) else RAILGUN_DAMAGE
+	local activeColor = if isOvercharged then OVERCHARGE_COLOR else RAILGUN_COLOR
+
 	if isPylon then
-		TitanShieldService.damagePylon(player, targetPart, RAILGUN_DAMAGE)
+		TitanShieldService.damagePylon(player, targetPart, finalDamage)
 	else
-		TitanSpawnerService.damagePart(player, targetPart, RAILGUN_DAMAGE)
+		SalvageService.damageTitanPartWithExecution(player, targetPart, finalDamage)
+	end
+
+	if isOvercharged then
+		SalvageService.triggerRailgunOvercharge(player, targetPos)
 	end
 
 	local vfxPayload: Remotes.RailgunFirePayload = {
 		origin = turret.muzzlePos,
 		target = targetPos,
-		color = RAILGUN_COLOR,
+		color = activeColor,
 		shooterName = player.DisplayName,
+		isOvercharged = isOvercharged,
 	}
 	Remotes.get("RailgunFireVfx"):FireAllClients(vfxPayload)
 
 	Remotes.get("DamageNumber"):FireClient(player, {
 		position = targetPos,
-		amount = RAILGUN_DAMAGE,
+		amount = finalDamage,
 		isCrit = true,
 		isOverdrive = false,
+		isBreach = isOvercharged,
 	})
 
 	PlayerDataService.addSeasonXp(player, RAILGUN_XP_REWARD)
 	PlayerDataService.sync(player)
 
 	Remotes.get("ActionFeed"):FireAllClients({
-		text = string.format("%s feuert die Pit Railgun! (%d DMG)", player.DisplayName, RAILGUN_DAMAGE),
-		color = RAILGUN_COLOR,
+		text = string.format(
+			if isOvercharged then "⚡ %s feuert OVERCHARGED PIT RAILGUN! (%d DMG)" else "%s feuert die Pit Railgun! (%d DMG)",
+			player.DisplayName,
+			finalDamage
+		),
+		color = activeColor,
 	})
 
 	task.delay(RAILGUN_COOLDOWN, function()
@@ -415,6 +431,7 @@ local function _buildTurret(folder: Folder, name: string, turretPos: Vector3): R
 		base.Transparency = 1
 		_hideModelParts(turretVisual)
 	end
+	AssetRegistry.cloneVisual(AssetRegistry.NAMES.RailgunOverchargeCoil, aimCf * CFrame.new(0, 1.35, -3.2), model)
 
 	-- BillboardGui (MaxDistance = 32, AlwaysOnTop = false)
 	local bb = Instance.new("BillboardGui")

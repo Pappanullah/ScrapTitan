@@ -40,6 +40,18 @@ local _geyserGlowRings: { [number]: BasePart } = {}
 local _mutatorBeaconEmitters: { BasePart } = {}
 local _mutatorBeaconLights: { PointLight } = {}
 
+type ResonanceNodeVisual = {
+	index: number,
+	core: BasePart,
+	light: PointLight,
+	label: TextLabel,
+	beam: Beam,
+}
+local _resonanceNodes: { ResonanceNodeVisual } = {}
+local _resonanceNodesActive = false
+local RESONANCE_IDLE_CYAN = Color3.fromRGB(0, 225, 255)
+local RESONANCE_ACTIVE_GOLD = Color3.fromRGB(255, 210, 60)
+
 local STEAM_GEYSER_RADIUS = 46
 local STEAM_GEYSER_Y = 1.2
 local STEAM_GEYSER_ANGLES: { number } = {
@@ -2446,15 +2458,205 @@ local function _buildWorld(): ()
 		parent = arena,
 		shape = Enum.PartType.Cylinder,
 	})
+
+	-- Mehrschichtige Titan Reactor Pit Base: TitanPitPedestal + PitCoolingGrate_1..4 + TitanAnchorClamp_1..4
+	local pedestalCF = CFrame.new(0, 0.75, 0)
+	local pedestalModel = Instance.new("Model")
+	pedestalModel.Name = "TitanPitPedestal"
+	pedestalModel.Parent = arena
+
+	local procPedestal = Instance.new("Model")
+	procPedestal.Name = "ProceduralTitanPitPedestal"
+	procPedestal.Parent = pedestalModel
+
+	-- Zentrales Schwerlast-Reaktordeck
 	_makePart({
-		name = "TitanPedestal",
-		size = Vector3.new(2.2, 60, 60),
-		cf = CFrame.new(0, 0.7, 0) * CFrame.Angles(0, 0, math.rad(90)),
-		color = Color3.fromRGB(68, 72, 80),
-		material = Enum.Material.Slate,
-		parent = arena,
+		name = "PitReactorDeck",
+		size = Vector3.new(1.1, 56, 56),
+		cf = CFrame.new(0, 1.05, 0) * CFrame.Angles(0, 0, math.rad(90)),
+		color = Color3.fromRGB(46, 52, 60),
+		material = Enum.Material.DiamondPlate,
+		parent = procPedestal,
 		shape = Enum.PartType.Cylinder,
 	})
+
+	-- Schwerer achteckiger Stahl-Fundamentring
+	for i = 1, 8 do
+		local octAng = ((i - 1) / 8) * math.pi * 2
+		local octPos = Vector3.new(math.cos(octAng) * 26.5, 1.3, math.sin(octAng) * 26.5)
+		local octCF = CFrame.lookAt(octPos, Vector3.new(0, 1.3, 0))
+		_makePart({
+			name = "PitFoundationOctRing_" .. tostring(i),
+			size = Vector3.new(23.2, 1.3, 6.2),
+			cf = octCF,
+			color = Color3.fromRGB(58, 64, 74),
+			material = Enum.Material.Metal,
+			parent = procPedestal,
+		})
+	end
+
+	-- Erhöhter Reaktor-Kragen + glühender Energie-Ring
+	_makePart({
+		name = "PitReactorCollar",
+		size = Vector3.new(1.45, 36, 36),
+		cf = CFrame.new(0, 1.75, 0) * CFrame.Angles(0, 0, math.rad(90)),
+		color = Color3.fromRGB(36, 42, 50),
+		material = Enum.Material.Metal,
+		parent = procPedestal,
+		shape = Enum.PartType.Cylinder,
+	})
+	for i = 1, 8 do
+		local colAng = ((i - 0.5) / 8) * math.pi * 2
+		local colPos = Vector3.new(math.cos(colAng) * 18.2, 2.05, math.sin(colAng) * 18.2)
+		_makePart({
+			name = "PitCollarGuard_" .. tostring(i),
+			size = Vector3.new(12.8, 0.9, 2.2),
+			cf = CFrame.lookAt(colPos, Vector3.new(0, 2.05, 0)),
+			color = Color3.fromRGB(72, 78, 90),
+			material = Enum.Material.DiamondPlate,
+			parent = procPedestal,
+		})
+	end
+	local reactorEnergyRing = _makePart({
+		name = "PitReactorEnergyRing",
+		size = Vector3.new(0.42, 33.4, 33.4),
+		cf = CFrame.new(0, 2.42, 0) * CFrame.Angles(0, 0, math.rad(90)),
+		color = Color3.fromRGB(0, 225, 255),
+		material = Enum.Material.Neon,
+		parent = procPedestal,
+		canCollide = false,
+		transparency = 0.15,
+		shape = Enum.PartType.Cylinder,
+	})
+	reactorEnergyRing.CanQuery = false
+	_makePart({
+		name = "PitReactorInnerCap",
+		size = Vector3.new(0.55, 29.5, 29.5),
+		cf = CFrame.new(0, 2.45, 0) * CFrame.Angles(0, 0, math.rad(90)),
+		color = Color3.fromRGB(28, 32, 40),
+		material = Enum.Material.DiamondPlate,
+		parent = procPedestal,
+		shape = Enum.PartType.Cylinder,
+	})
+	local reactorLight = Instance.new("PointLight")
+	reactorLight.Name = "PitReactorLight"
+	reactorLight.Color = Color3.fromRGB(0, 215, 255)
+	reactorLight.Range = 36
+	reactorLight.Brightness = 1.6
+	reactorLight.Parent = reactorEnergyRing
+
+	if AssetRegistry.cloneVisual(AssetRegistry.NAMES.TitanPitPedestal, pedestalCF, pedestalModel) then
+		_hideModelParts(procPedestal)
+	end
+
+	-- 4 eingelassene glühende Plasma-/Kühlkanäle mit Stahl-Laufgittern (PitCoolingGrate_1..4)
+	for i = 1, 4 do
+		local cAng = ((i - 1) / 4) * math.pi * 2
+		local cPos = Vector3.new(math.cos(cAng) * 23.0, 1.58, math.sin(cAng) * 23.0)
+		local cCF = CFrame.lookAt(cPos, Vector3.new(0, 1.58, 0))
+
+		local grateModel = Instance.new("Model")
+		grateModel.Name = "PitCoolingGrate_" .. tostring(i)
+		grateModel.Parent = arena
+
+		local procGrate = Instance.new("Model")
+		procGrate.Name = "ProceduralPitCoolingGrate"
+		procGrate.Parent = grateModel
+
+		_makePart({
+			name = "CoolingChannelTrough",
+			size = Vector3.new(6.8, 0.35, 9.6),
+			cf = cCF,
+			color = Color3.fromRGB(20, 24, 30),
+			material = Enum.Material.Metal,
+			parent = procGrate,
+			canCollide = false,
+		}).CanQuery = false
+
+		local plasmaGlow = _makePart({
+			name = "CoolingPlasmaGlow",
+			size = Vector3.new(5.6, 0.18, 8.8),
+			cf = cCF * CFrame.new(0, 0.08, 0),
+			color = Color3.fromRGB(0, 210, 255),
+			material = Enum.Material.Neon,
+			parent = procGrate,
+			canCollide = false,
+			transparency = 0.15,
+		})
+		plasmaGlow.CanQuery = false
+
+		for barIdx = -3, 3 do
+			local grateBar = _makePart({
+				name = "CoolingGrateBar_" .. tostring(barIdx),
+				size = Vector3.new(6.6, 0.2, 0.42),
+				cf = cCF * CFrame.new(0, 0.22, barIdx * 1.25),
+				color = Color3.fromRGB(68, 74, 86),
+				material = Enum.Material.DiamondPlate,
+				parent = procGrate,
+			})
+			grateBar.CanQuery = false
+		end
+
+		if AssetRegistry.cloneVisual(AssetRegistry.NAMES.PitCoolingGrate, cCF, grateModel) then
+			_hideModelParts(procGrate)
+		end
+	end
+
+	-- 4 massive Verankerungsklemmen mit Warnstreifen und warmen Amber-Bodenleuchten (TitanAnchorClamp_1..4)
+	for i = 1, 4 do
+		local aAng = ((i - 0.5) / 4) * math.pi * 2
+		local aPos = Vector3.new(math.cos(aAng) * 29.8, 1.35, math.sin(aAng) * 29.8)
+		local aCF = CFrame.lookAt(aPos, Vector3.new(0, 1.35, 0))
+
+		local clampModel = Instance.new("Model")
+		clampModel.Name = "TitanAnchorClamp_" .. tostring(i)
+		clampModel.Parent = arena
+
+		_makePart({
+			name = "ClampBaseBlock",
+			size = Vector3.new(6.2, 1.8, 5.4),
+			cf = aCF,
+			color = Color3.fromRGB(44, 50, 58),
+			material = Enum.Material.Metal,
+			parent = clampModel,
+		})
+		_makePart({
+			name = "ClampJawArm",
+			size = Vector3.new(3.6, 1.5, 4.4),
+			cf = aCF * CFrame.new(0, 1.35, -1.3) * CFrame.Angles(math.rad(-22), 0, 0),
+			color = Color3.fromRGB(66, 74, 86),
+			material = Enum.Material.DiamondPlate,
+			parent = clampModel,
+		})
+		for stripeIdx = -1, 1 do
+			local isAmber = stripeIdx % 2 == 0
+			_makePart({
+				name = "ClampHazardStripe_" .. tostring(stripeIdx),
+				size = Vector3.new(1.8, 0.32, 0.65),
+				cf = aCF * CFrame.new(stripeIdx * 1.9, 0.92, -2.1),
+				color = if isAmber then Color3.fromRGB(245, 185, 32) else Color3.fromRGB(24, 28, 34),
+				material = Enum.Material.Metal,
+				parent = clampModel,
+				canCollide = false,
+			}).CanQuery = false
+		end
+		local amberLens = _makePart({
+			name = "ClampAmberBeacon",
+			size = Vector3.new(1.4, 0.45, 0.8),
+			cf = aCF * CFrame.new(0, 0.55, -2.75),
+			color = Color3.fromRGB(255, 175, 55),
+			material = Enum.Material.Neon,
+			parent = clampModel,
+			canCollide = false,
+		})
+		amberLens.CanQuery = false
+		local clampLight = Instance.new("PointLight")
+		clampLight.Name = "ClampAmberLight"
+		clampLight.Color = Color3.fromRGB(255, 175, 55)
+		clampLight.Range = 22
+		clampLight.Brightness = 1.9
+		clampLight.Parent = amberLens
+	end
 
 	-- Blast-Deck: 8 radiale Stahl-Expansionsrippen über PitFloor (zwischen Kanälen & Gerüsten)
 	for i = 1, 8 do
@@ -3114,6 +3316,23 @@ local function _buildWorld(): ()
 	end
 
 	-- 4 Pit-Kardinal-Resonanzpunkte (StaggerResonanceNode_1..4)
+	table.clear(_resonanceNodes)
+	_resonanceNodesActive = false
+	local resonanceBeamTarget = _makePart({
+		name = "ResonanceBeamTarget",
+		size = Vector3.new(0.5, 0.5, 0.5),
+		cf = CFrame.new(0, 14, 0),
+		color = RESONANCE_IDLE_CYAN,
+		material = Enum.Material.SmoothPlastic,
+		parent = arena,
+		canCollide = false,
+		transparency = 1,
+	})
+	resonanceBeamTarget.CanQuery = false
+	local targetAttachment = Instance.new("Attachment")
+	targetAttachment.Name = "ResonanceTargetAttachment"
+	targetAttachment.Parent = resonanceBeamTarget
+
 	for i = 1, 4 do
 		local ang = ((i - 1) / 4) * math.pi * 2
 		local nodePos = Vector3.new(math.cos(ang) * 68, TitanConfig.PIT_CENTER.Y, math.sin(ang) * 68)
@@ -3147,7 +3366,7 @@ local function _buildWorld(): ()
 			name = "ResonanceCore",
 			size = Vector3.new(1.5, 1.5, 1.5),
 			cf = nodeCF * CFrame.new(0, 4.8, 0),
-			color = Color3.fromRGB(0, 225, 255),
+			color = RESONANCE_IDLE_CYAN,
 			material = Enum.Material.Neon,
 			parent = procNode,
 			canCollide = false,
@@ -3155,10 +3374,32 @@ local function _buildWorld(): ()
 		})
 		local rLight = Instance.new("PointLight")
 		rLight.Name = "ResonanceLight"
-		rLight.Color = Color3.fromRGB(0, 225, 255)
+		rLight.Color = RESONANCE_IDLE_CYAN
 		rLight.Range = 18
 		rLight.Brightness = 1.8
 		rLight.Parent = corePart
+
+		local beamAtt = Instance.new("Attachment")
+		beamAtt.Name = "ResonanceEmitterAttachment"
+		beamAtt.Parent = corePart
+
+		local rBeam = Instance.new("Beam")
+		rBeam.Name = "ResonanceEnergyBeam"
+		rBeam.Attachment0 = beamAtt
+		rBeam.Attachment1 = targetAttachment
+		rBeam.Color = ColorSequence.new({
+			ColorSequenceKeypoint.new(0, RESONANCE_IDLE_CYAN),
+			ColorSequenceKeypoint.new(0.5, RESONANCE_ACTIVE_GOLD),
+			ColorSequenceKeypoint.new(1, RESONANCE_IDLE_CYAN),
+		})
+		rBeam.Width0 = 0.55
+		rBeam.Width1 = 0.25
+		rBeam.LightEmission = 1
+		rBeam.LightInfluence = 0
+		rBeam.Transparency = NumberSequence.new(0.15)
+		rBeam.FaceCamera = true
+		rBeam.Enabled = false
+		rBeam.Parent = nodeModel
 
 		local displayPlate = _makePart({
 			name = "ResonanceDisplayPlate",
@@ -3182,7 +3423,7 @@ local function _buildWorld(): ()
 		rLbl.BackgroundColor3 = Color3.fromRGB(14, 18, 24)
 		rLbl.BackgroundTransparency = 0.1
 		rLbl.Text = string.format("RESONANCE #%d", i)
-		rLbl.TextColor3 = Color3.fromRGB(0, 225, 255)
+		rLbl.TextColor3 = RESONANCE_IDLE_CYAN
 		rLbl.TextScaled = true
 		rLbl.Font = Enum.Font.GothamBold
 		rLbl.Parent = rGui
@@ -3190,6 +3431,14 @@ local function _buildWorld(): ()
 		if AssetRegistry.cloneVisual(AssetRegistry.NAMES.StaggerResonanceNode, nodeCF, nodeModel) then
 			_hideModelParts(procNode)
 		end
+
+		table.insert(_resonanceNodes, {
+			index = i,
+			core = corePart,
+			light = rLight,
+			label = rLbl,
+			beam = rBeam,
+		})
 	end
 
 	-- Leuchtende Säure-Kanal-Gitter (Acid-Channel Grates) rund um den Rim
@@ -3367,11 +3616,41 @@ function WorldBuilderService.getAcidState(): (number, boolean)
 	return _acidY, _acidRising
 end
 
+function WorldBuilderService.setResonanceNodesActive(active: boolean): ()
+	_resonanceNodesActive = active
+	for _, node in ipairs(_resonanceNodes) do
+		node.beam.Enabled = active
+		if active then
+			node.core.Color = RESONANCE_ACTIVE_GOLD
+			node.light.Color = RESONANCE_ACTIVE_GOLD
+			node.light.Brightness = 3.0
+			node.light.Range = 28
+			node.label.TextColor3 = RESONANCE_ACTIVE_GOLD
+			node.label.Text = string.format("RESONANCE #%d\nAKTIV", node.index)
+		else
+			node.core.Color = RESONANCE_IDLE_CYAN
+			node.light.Color = RESONANCE_IDLE_CYAN
+			node.light.Brightness = 1.8
+			node.light.Range = 18
+			node.label.TextColor3 = RESONANCE_IDLE_CYAN
+			node.label.Text = string.format("RESONANCE #%d", node.index)
+		end
+	end
+end
+
 function WorldBuilderService.init(): ()
 	_buildWorld()
 
-	-- Säure-Pegel & Schaden-Loop
+	-- Säure-Pegel, Schaden & Resonance-Node-Pulse Loop
 	RunService.Heartbeat:Connect(function(dt: number)
+		if _resonanceNodesActive then
+			local alpha = 0.5 + 0.5 * math.sin(os.clock() * 6)
+			local pulseColor = RESONANCE_IDLE_CYAN:Lerp(RESONANCE_ACTIVE_GOLD, alpha)
+			for _, node in ipairs(_resonanceNodes) do
+				node.core.Color = pulseColor
+				node.light.Color = pulseColor
+			end
+		end
 		local baseTarget = if _acidRising then TitanConfig.ACID_MAX_Y else TitanConfig.ACID_MIN_Y
 		local targetY = math.max(baseTarget, _acidHeightOverride or TitanConfig.ACID_MIN_Y)
 		if math.abs(_acidY - targetY) > 0.02 then

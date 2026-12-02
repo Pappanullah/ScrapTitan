@@ -3,14 +3,14 @@ tags: [service, server]
 layer: server
 status: active
 source: src/server/services/SalvageService.luau
-loc: 411
+loc: 605
 security_audit: true
 player_removing_cleanup: true
 ---
 
 # SalvageService
 
-> **Layer:** Server Service | **Source:** `src/server/services/SalvageService.luau` | **LOC:** 411 | **Dashboard:** [[00_Dashboard]]
+> **Layer:** Server Service | **Source:** `src/server/services/SalvageService.luau` | **LOC:** 605 | **Dashboard:** [[00_Dashboard]]
 
 ## Security & Lifecycle
 
@@ -38,7 +38,7 @@ player_removing_cleanup: true
 
 ## Referenced By
 
-- *Bootstrapped via `src/server/init.server.luau`*
+- [[PitRailgunService]]
 
 ## Remotes Fired
 
@@ -47,6 +47,7 @@ player_removing_cleanup: true
 - [[CutFeedback]] (`FireClient`)
 - [[CutVfx]] (`FireAllClients`)
 - [[DamageNumber]] (`FireClient`)
+- [[TitanCollapseFinisher]] (`FireAllClients`)
 - [[TitanStaggerState]] (`FireAllClients`)
 
 ## Remotes Handled
@@ -56,6 +57,9 @@ player_removing_cleanup: true
 
 ## Public API
 
+- `SalvageService.isStaggerActive()`
+- `SalvageService.damageTitanPartWithExecution()`
+- `SalvageService.triggerRailgunOvercharge()`
 - `SalvageService.grantAerialBoost()`
 - `SalvageService.extendAerialWindow()`
 - `SalvageService.init()`

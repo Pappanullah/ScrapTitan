@@ -860,6 +860,68 @@ function AudioEngineController.playSmelterPayout(position: Vector3?): ()
 	end
 end
 
+function AudioEngineController.playOverchargedRailgun(position: Vector3?): ()
+	AudioEngineController.pulseHaptic(0.95, 0.28)
+
+	if _isAudioMuted() or not _running then
+		return
+	end
+
+	if position then
+		-- Overcharged gold-cyan railgun discharge (built-in rbxasset://sounds/ only)
+		_playSpatial3DSound(position, SOUND_PING, 0.46, 2.55, 16, 220, 1.0, {
+			endPitch = 1.45,
+			tweenDuration = 0.22,
+			reverbWetLevel = -6,
+		})
+		_playSpatial3DSound(position, SOUND_ROCKET, 0.52, 1.35, 18, 240, 1.5, {
+			endPitch = 0.72,
+			endVolume = 0.08,
+			tweenDuration = 0.45,
+			distortionLevel = 0.28,
+			reverbWetLevel = -5,
+		})
+		_playSpatial3DSound(position, SOUND_COLLIDE, 0.65, 0.48, 18, 240, 1.8, {
+			distortionLevel = 0.35,
+			pitchOctave = 0.68,
+			reverbWetLevel = -4,
+		})
+	else
+		_playTweened2DSound("OverchargedRailgunDischarge", SOUND_PING, 0.42, 2.55, 1.45, 0.22, 1.0, {
+			reverbWetLevel = -6,
+		})
+		_playTweened2DSound("OverchargedRailgunBeam", SOUND_ROCKET, 0.48, 1.35, 0.72, 0.45, 1.5, {
+			distortionLevel = 0.28,
+			reverbWetLevel = -5,
+		})
+		_playOneShot2DSound(SOUND_COLLIDE, 0.58, 0.48, 1.8, 0.35)
+	end
+end
+
+function AudioEngineController.playStaggerExecution(): ()
+	AudioEngineController.pulseHaptic(1.0, 0.38)
+
+	if _isAudioMuted() or not _running then
+		return
+	end
+
+	-- Stagger execution impact: deep sub-bass drop + heavy crack + bright execution chime (built-in rbxasset://sounds/ only)
+	_playTweened2DSound("StaggerExecutionSubDrop", SOUND_BASS, 0.72, 0.75, 0.26, 0.85, 2.0, {
+		distortionLevel = 0.28,
+		pitchOctave = 0.58,
+		reverbWetLevel = -4,
+	})
+	_playTweened2DSound("StaggerExecutionCrack", SOUND_COLLIDE, 0.68, 0.55, 0.24, 0.95, 2.2, {
+		distortionLevel = 0.38,
+		pitchOctave = 0.64,
+		reverbWetLevel = -3,
+	})
+	_playTweened2DSound("StaggerExecutionChime", SOUND_PING, 0.44, 1.85, 2.75, 0.24, 1.1, {
+		reverbWetLevel = -5,
+	})
+	_playOneShot2DSound(SOUND_ROCKET, 0.36, 0.58, 1.5, 0.22)
+end
+
 function AudioEngineController.init(): ()
 	if _initialized then
 		return

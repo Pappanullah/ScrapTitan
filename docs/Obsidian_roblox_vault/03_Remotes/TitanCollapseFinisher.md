@@ -12,6 +12,7 @@ source: src/shared/network/Remotes.luau
 
 ## Senders
 
+- [[SalvageService]] (`FireAllClients`)
 - [[TitanSpawnerService]] (`FireAllClients`)
 
 ## Listeners

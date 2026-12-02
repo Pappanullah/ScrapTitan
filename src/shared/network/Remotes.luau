@@ -115,6 +115,7 @@ export type RailgunFirePayload = {
 	target: Vector3,
 	color: Color3,
 	shooterName: string,
+	isOvercharged: boolean?,
 }
 
 export type CoopSynergyPayload = {
@@ -337,6 +338,8 @@ export type TitanCollapseFinisherPayload = {
 	accentColor: Color3,
 	duration: number,
 	harvesterName: string,
+	isStaggerExecution: boolean?,
+	bonusPercent: number?,
 }
 
 export type TrophyShowcasePayload = {

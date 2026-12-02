@@ -15,6 +15,8 @@ type AudioEngineLike = {
 	playOverchargeBreach: ((Vector3?) -> ())?,
 	playResonanceStagger: (() -> ())?,
 	playSmelterPayout: ((Vector3?) -> ())?,
+	playOverchargedRailgun: ((Vector3?) -> ())?,
+	playStaggerExecution: (() -> ())?,
 }
 
 type GeyserVisualMode = "Idle" | "Telegraph" | "Active"
@@ -42,6 +44,7 @@ local MAX_DEBRIS_SHARDS = 24
 local MAX_BREACH_RINGS = 24
 local MAX_STAGGER_RINGS = 24
 local MAX_SMELTER_SPARKS = 24
+local MAX_EXECUTION_RINGS = 24
 local STAGGER_HITSTOP_DURATION = 0.06
 local STAGGER_HITSTOP_FOV = 64
 local STAGGER_KICK_FOV = 77
@@ -63,6 +66,9 @@ local FINISHER_ANTICIPATION_FOV = 61
 local FINISHER_HITSTOP_FOV = 57.5
 local FINISHER_HITSTOP_DURATION = 0.06
 local FINISHER_AFTERMATH_FOV = 76
+local EXECUTION_HITSTOP_FOV = 55.5
+local EXECUTION_HITSTOP_DURATION = 0.07
+local EXECUTION_AFTERMATH_FOV = 79
 local FINISHER_FINAL_RING_RADIUS = 46
 
 type FinisherDetonationSpec = {
@@ -99,6 +105,7 @@ local _activeDebrisCount = 0
 local _activeBreachRings = 0
 local _activeStaggerRings = 0
 local _activeSmelterSparks = 0
+local _activeExecutionRings = 0
 local _staggerRemoteConn: RBXScriptConnection? = nil
 local _vfxFolder: Folder? = nil
 local _audioEngineResolved = false
@@ -1183,18 +1190,33 @@ local function _handleCutVfx(payload: Remotes.CutVfxPayload): ()
 	end
 end
 
+local _spawnStaggerShockwaveRing: (
+	position: Vector3,
+	startColor: Color3,
+	endColor: Color3,
+	startDiameter: number,
+	endDiameter: number,
+	duration: number
+) -> ()
+
 local function _handleRailgunFireVfx(payload: Remotes.RailgunFirePayload): ()
 	local folder = _ensureVfxFolder()
 	local origin = payload.origin
 	local target = payload.target
+	local isOvercharged = payload.isOvercharged == true
 	local beamColor = payload.color or Color3.fromRGB(0, 235, 255)
+	local goldColor = Color3.fromRGB(255, 205, 65)
 	local fadeInfo = TweenInfo.new(RAILGUN_VFX_DURATION, Enum.EasingStyle.Quad, Enum.EasingDirection.Out)
 
-	FeedbackController.shake(0.65, 0.35)
+	FeedbackController.shake(if isOvercharged then 0.9 else 0.65, if isOvercharged then 0.42 else 0.35)
 	FeedbackController.playSfx("TITAN_IMPACT")
 	local audioEngine = _getAudioEngine()
 	if audioEngine then
-		audioEngine.pulseHaptic(0.95, 0.3)
+		if isOvercharged and audioEngine.playOverchargedRailgun then
+			audioEngine.playOverchargedRailgun(target)
+		else
+			audioEngine.pulseHaptic(0.95, 0.3)
+		end
 	end
 
 	local delta = target - origin
@@ -1202,6 +1224,8 @@ local function _handleRailgunFireVfx(payload: Remotes.RailgunFirePayload): ()
 	if dist >= 0.05 then
 		local mid = (origin + target) * 0.5
 		local beamCFrame = CFrame.lookAt(mid, target) * CFrame.Angles(0, math.rad(90), 0)
+		local outerWidth = if isOvercharged then 2.8 else 1.6
+		local coreWidth = if isOvercharged then 1.05 else 0.65
 
 		-- Outer glowing neon cylinder beam (Cylinder length axis is local X)
 		local beam = Instance.new("Part")
@@ -1214,7 +1238,7 @@ local function _handleRailgunFireVfx(payload: Remotes.RailgunFirePayload): ()
 		beam.CanQuery = false
 		beam.CastShadow = false
 		beam.Transparency = 0.05
-		beam.Size = Vector3.new(dist, 1.6, 1.6)
+		beam.Size = Vector3.new(dist, outerWidth, outerWidth)
 		beam.CFrame = beamCFrame
 		beam.Parent = folder
 
@@ -1229,6 +1253,34 @@ local function _handleRailgunFireVfx(payload: Remotes.RailgunFirePayload): ()
 			end
 		end)
 
+		if isOvercharged then
+			-- Overcharged gold outer sheath for wider Gold-Cyan double beam
+			local goldBeam = Instance.new("Part")
+			goldBeam.Name = "RailgunOverchargeGoldBeam"
+			goldBeam.Shape = Enum.PartType.Cylinder
+			goldBeam.Material = Enum.Material.Neon
+			goldBeam.Color = goldColor
+			goldBeam.Anchored = true
+			goldBeam.CanCollide = false
+			goldBeam.CanQuery = false
+			goldBeam.CastShadow = false
+			goldBeam.Transparency = 0.28
+			goldBeam.Size = Vector3.new(dist, 3.8, 3.8)
+			goldBeam.CFrame = beamCFrame
+			goldBeam.Parent = folder
+
+			local goldBeamTween = TweenService:Create(goldBeam, fadeInfo, {
+				Size = Vector3.new(dist, 0.25, 0.25),
+				Transparency = 1,
+			})
+			goldBeamTween:Play()
+			goldBeamTween.Completed:Connect(function()
+				if goldBeam.Parent then
+					goldBeam:Destroy()
+				end
+			end)
+		end
+
 		-- Bright white-hot inner plasma core
 		local core = Instance.new("Part")
 		core.Name = "RailgunBeamCore"
@@ -1240,7 +1292,7 @@ local function _handleRailgunFireVfx(payload: Remotes.RailgunFirePayload): ()
 		core.CanQuery = false
 		core.CastShadow = false
 		core.Transparency = 0
-		core.Size = Vector3.new(dist, 0.65, 0.65)
+		core.Size = Vector3.new(dist, coreWidth, coreWidth)
 		core.CFrame = beamCFrame
 		core.Parent = folder
 
@@ -1265,21 +1317,21 @@ local function _handleRailgunFireVfx(payload: Remotes.RailgunFirePayload): ()
 	muzzle.Name = "RailgunMuzzleFlash"
 	muzzle.Shape = Enum.PartType.Ball
 	muzzle.Material = Enum.Material.Neon
-	muzzle.Color = Color3.fromRGB(220, 250, 255)
+	muzzle.Color = if isOvercharged then Color3.fromRGB(255, 240, 180) else Color3.fromRGB(220, 250, 255)
 	muzzle.Anchored = true
 	muzzle.CanCollide = false
 	muzzle.CanQuery = false
 	muzzle.CastShadow = false
 	muzzle.Transparency = 0.05
-	muzzle.Size = Vector3.new(3.2, 3.2, 3.2)
+	muzzle.Size = if isOvercharged then Vector3.new(4.8, 4.8, 4.8) else Vector3.new(3.2, 3.2, 3.2)
 	muzzle.Position = origin
 	muzzle.Parent = folder
 
 	local muzzleLight = Instance.new("PointLight")
 	muzzleLight.Name = "RailgunMuzzleLight"
-	muzzleLight.Color = beamColor
-	muzzleLight.Brightness = 10
-	muzzleLight.Range = 36
+	muzzleLight.Color = if isOvercharged then goldColor else beamColor
+	muzzleLight.Brightness = if isOvercharged then 14 else 10
+	muzzleLight.Range = if isOvercharged then 44 else 36
 	muzzleLight.Parent = muzzle
 
 	TweenService:Create(muzzleLight, fadeInfo, {
@@ -1335,6 +1387,17 @@ local function _handleRailgunFireVfx(payload: Remotes.RailgunFirePayload): ()
 			ring:Destroy()
 		end
 	end)
+
+	if isOvercharged then
+		_spawnStaggerShockwaveRing(
+			target,
+			goldColor,
+			Color3.fromRGB(0, 235, 255),
+			4.0,
+			34.0,
+			0.55
+		)
+	end
 end
 
 local function _cancelGeyserTweens(assembly: GeyserAssembly): ()
@@ -1650,7 +1713,7 @@ local function _handleOverloadPhaseState(payload: Remotes.OverloadPhasePayload):
 	_updateGeyserPulseLoop()
 end
 
-local function _spawnStaggerShockwaveRing(
+_spawnStaggerShockwaveRing = function(
 	position: Vector3,
 	startColor: Color3,
 	endColor: Color3,
@@ -2297,6 +2360,121 @@ local function _spawnFinisherAftermathFinale(basePos: Vector3, accentColor: Colo
 	end
 end
 
+local function _spawnExecutionShockwaveRing(
+	position: Vector3,
+	startColor: Color3,
+	endColor: Color3,
+	startDiameter: number,
+	endDiameter: number,
+	duration: number
+): ()
+	if _isLowVfx() or _activeExecutionRings >= MAX_EXECUTION_RINGS then
+		return
+	end
+	_activeExecutionRings += 1
+
+	local folder = _ensureVfxFolder()
+	local ring = Instance.new("Part")
+	ring.Name = "ExecutionShockwaveRing"
+	ring.Shape = Enum.PartType.Cylinder
+	ring.Material = Enum.Material.Neon
+	ring.Color = startColor
+	ring.Anchored = true
+	ring.CanCollide = false
+	ring.CanQuery = false
+	ring.CastShadow = false
+	ring.Transparency = 0.05
+	ring.Size = Vector3.new(0.36, startDiameter, startDiameter)
+	ring.CFrame = CFrame.new(position) * CFrame.Angles(0, 0, math.rad(90))
+	ring.Parent = folder
+	_trackFinisherPart(ring)
+
+	local ringLight = Instance.new("PointLight")
+	ringLight.Name = "ExecutionShockwaveLight"
+	ringLight.Color = startColor
+	ringLight.Brightness = 10
+	ringLight.Range = 36
+	ringLight.Parent = ring
+
+	local released = false
+	local function releaseRing(): ()
+		if released then
+			return
+		end
+		released = true
+		_activeExecutionRings = math.max(0, _activeExecutionRings - 1)
+		if ring.Parent then
+			ring:Destroy()
+		end
+	end
+
+	local ringInfo = TweenInfo.new(duration, Enum.EasingStyle.Quad, Enum.EasingDirection.Out)
+	_trackFinisherTween(TweenService:Create(ringLight, ringInfo, {
+		Brightness = 0,
+		Range = 6,
+	})):Play()
+
+	local ringTween = _trackFinisherTween(TweenService:Create(ring, ringInfo, {
+		Size = Vector3.new(0.14, endDiameter, endDiameter),
+		Color = endColor,
+		Transparency = 1,
+	}))
+	ringTween:Play()
+	ringTween.Completed:Connect(releaseRing)
+	task.delay(duration + 0.1, releaseRing)
+end
+
+local function _spawnExecutionBonusFountain(basePos: Vector3): ()
+	if _isLowVfx() then
+		return
+	end
+
+	local folder = _ensureVfxFolder()
+	local fountainAnchor = Instance.new("Part")
+	fountainAnchor.Name = "ExecutionBonusSparkFountain"
+	fountainAnchor.Size = Vector3.new(12, 0.5, 12)
+	fountainAnchor.Position = basePos + Vector3.new(0, 1.25, 0)
+	fountainAnchor.Anchored = true
+	fountainAnchor.CanCollide = false
+	fountainAnchor.CanQuery = false
+	fountainAnchor.CastShadow = false
+	fountainAnchor.Transparency = 1
+	fountainAnchor.Parent = folder
+	_trackFinisherPart(fountainAnchor)
+
+	local sparkEmitter = Instance.new("ParticleEmitter")
+	sparkEmitter.Name = "ExecutionBonusScrapSparks"
+	sparkEmitter.Color = ColorSequence.new({
+		ColorSequenceKeypoint.new(0, Color3.fromRGB(255, 225, 95)),
+		ColorSequenceKeypoint.new(0.5, Color3.fromRGB(0, 235, 255)),
+		ColorSequenceKeypoint.new(1, Color3.fromRGB(255, 185, 50)),
+	})
+	sparkEmitter.LightEmission = 1
+	sparkEmitter.Size = NumberSequence.new({
+		NumberSequenceKeypoint.new(0, 0.95),
+		NumberSequenceKeypoint.new(0.55, 0.55),
+		NumberSequenceKeypoint.new(1, 0.1),
+	})
+	sparkEmitter.Transparency = NumberSequence.new({
+		NumberSequenceKeypoint.new(0, 0.04),
+		NumberSequenceKeypoint.new(1, 1),
+	})
+	sparkEmitter.Lifetime = NumberRange.new(0.55, 1.0)
+	sparkEmitter.Rate = 0
+	sparkEmitter.Speed = NumberRange.new(34, 72)
+	sparkEmitter.SpreadAngle = Vector2.new(44, 44)
+	sparkEmitter.EmissionDirection = Enum.NormalId.Top
+	sparkEmitter.Acceleration = Vector3.new(0, -32, 0)
+	sparkEmitter.Parent = fountainAnchor
+	sparkEmitter:Emit(64)
+
+	task.delay(1.1, function()
+		if fountainAnchor.Parent then
+			fountainAnchor:Destroy()
+		end
+	end)
+end
+
 local function _handleTitanCollapseFinisher(payload: Remotes.TitanCollapseFinisherPayload): ()
 	if type(payload) ~= "table" or typeof(payload.position) ~= "Vector3" then
 		return
@@ -2306,10 +2484,18 @@ local function _handleTitanCollapseFinisher(payload: Remotes.TitanCollapseFinish
 	local token = _finisherToken
 	local folder = _ensureVfxFolder()
 	local basePos = payload.position
+	local isStaggerExecution = payload.isStaggerExecution == true
 	local accentColor = if typeof(payload.accentColor) == "Color3"
 		then payload.accentColor
 		else Color3.fromRGB(255, 185, 65)
 	local shakeAllowed = _localPlayer:GetAttribute("DisableCameraShake") ~= true
+
+	if isStaggerExecution then
+		local audioEngine = _getAudioEngine()
+		if audioEngine and audioEngine.playStaggerExecution then
+			audioEngine.playStaggerExecution()
+		end
+	end
 
 	-- Stage 1 — Anticipation (0.0-0.5s): Contracting neon implosion sphere + FOV sweep 70 -> 61
 	local implosionPos = basePos + Vector3.new(0, 11, 0)
@@ -2364,13 +2550,32 @@ local function _handleTitanCollapseFinisher(payload: Remotes.TitanCollapseFinish
 		end
 	end
 
-	-- 0.06s micro-hitstop FOV snap at t = 0.5s + implosion sphere removal
+	-- 0.06s (or 0.07s on StaggerExecution) micro-hitstop FOV snap at t = 0.5s + implosion sphere removal
 	task.delay(0.5, function()
 		if _finisherToken ~= token then
 			return
 		end
 		if implosionSphere.Parent then
 			implosionSphere:Destroy()
+		end
+		if isStaggerExecution then
+			local ringPos = basePos + Vector3.new(0, 0.35, 0)
+			_spawnExecutionShockwaveRing(
+				ringPos,
+				Color3.fromRGB(0, 235, 255),
+				Color3.fromRGB(255, 205, 65),
+				6,
+				68,
+				0.55
+			)
+			_spawnExecutionShockwaveRing(
+				ringPos,
+				Color3.fromRGB(255, 205, 65),
+				Color3.fromRGB(0, 235, 255),
+				10,
+				92,
+				0.72
+			)
 		end
 		if _localPlayer:GetAttribute("DisableCameraShake") ~= true then
 			local camera = Workspace.CurrentCamera
@@ -2380,8 +2585,10 @@ local function _handleTitanCollapseFinisher(payload: Remotes.TitanCollapseFinish
 					_activeFovTween:Cancel()
 					_activeFovTween = nil
 				end
-				camera.FieldOfView = FINISHER_HITSTOP_FOV
-				task.delay(FINISHER_HITSTOP_DURATION, function()
+				local hitstopFov = if isStaggerExecution then EXECUTION_HITSTOP_FOV else FINISHER_HITSTOP_FOV
+				local hitstopDuration = if isStaggerExecution then EXECUTION_HITSTOP_DURATION else FINISHER_HITSTOP_DURATION
+				camera.FieldOfView = hitstopFov
+				task.delay(hitstopDuration, function()
 					if _finisherToken ~= token then
 						return
 					end
@@ -2404,12 +2611,15 @@ local function _handleTitanCollapseFinisher(payload: Remotes.TitanCollapseFinish
 		end)
 	end
 
-	-- Stage 3 — Aftermath (1.8-2.4s): Dramatic FOV kick 61 -> 76 -> 70 + final shockwave ring + ember fountain
+	-- Stage 3 — Aftermath (1.8-2.4s): Dramatic FOV kick 61 -> 76 (or 79 on StaggerExecution) -> 70 + final shockwave ring + ember fountain
 	task.delay(1.8, function()
 		if _finisherToken ~= token then
 			return
 		end
 		_spawnFinisherAftermathFinale(basePos, accentColor)
+		if isStaggerExecution then
+			_spawnExecutionBonusFountain(basePos)
+		end
 
 		if _localPlayer:GetAttribute("DisableCameraShake") ~= true then
 			local camera = Workspace.CurrentCamera
@@ -2419,10 +2629,11 @@ local function _handleTitanCollapseFinisher(payload: Remotes.TitanCollapseFinish
 					_activeFovTween:Cancel()
 					_activeFovTween = nil
 				end
+				local aftermathFov = if isStaggerExecution then EXECUTION_AFTERMATH_FOV else FINISHER_AFTERMATH_FOV
 				local kickOut = _trackFinisherTween(TweenService:Create(
 					camera,
 					TweenInfo.new(0.14, Enum.EasingStyle.Quad, Enum.EasingDirection.Out),
-					{ FieldOfView = FINISHER_AFTERMATH_FOV }
+					{ FieldOfView = aftermathFov }
 				))
 				_activeFovTween = kickOut
 				kickOut:Play()
