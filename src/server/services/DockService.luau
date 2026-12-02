@@ -35,6 +35,9 @@ type DockSlot = {
 	ownerLabel: TextLabel,
 	statusBoardLabel: TextLabel,
 	sellZone: BasePart,
+	sellFlashLabel: TextLabel?,
+	sellSparkEmitter: ParticleEmitter?,
+	sellFlashToken: number,
 	shieldBarrier: BasePart,
 	warningBeacon: BasePart,
 	sockets: { SocketVisual },
@@ -186,6 +189,21 @@ local function _handleSellTouch(dock: DockSlot, hit: BasePart): ()
 	CarryService.updateCarryVisuals(player)
 	CarryService.recalculateWalkSpeed(player)
 	PlayerDataService.sync(player)
+	if dock.sellSparkEmitter and dock.sellSparkEmitter.Parent then
+		dock.sellSparkEmitter:Emit(18)
+	end
+	if dock.sellFlashLabel and dock.sellFlashLabel.Parent then
+		dock.sellFlashToken += 1
+		local token = dock.sellFlashToken
+		dock.sellFlashLabel.Text = string.format("SCRAP SMELTER\n+$%d", finalCash)
+		dock.sellFlashLabel.TextColor3 = Color3.fromRGB(130, 255, 145)
+		task.delay(1.6, function()
+			if dock.sellFlashToken == token and dock.sellFlashLabel and dock.sellFlashLabel.Parent then
+				dock.sellFlashLabel.Text = "SCRAP SMELTER\nBEREIT"
+				dock.sellFlashLabel.TextColor3 = Color3.fromRGB(255, 195, 95)
+			end
+		end)
+	end
 	PlayerDataService.sendToast(
 		player,
 		string.format("+$%d (%d× Schrott verkauft!)", finalCash, soldCount),
@@ -387,6 +405,205 @@ local function _handleSocketPrompt(dock: DockSlot, socketIndex: number, player: 
 	)
 end
 
+local function _makeDockPart(
+	name: string,
+	size: Vector3,
+	cf: CFrame,
+	color: Color3,
+	material: Enum.Material,
+	parent: Instance,
+	canCollide: boolean?
+): BasePart
+	local p = Instance.new("Part")
+	p.Name = name
+	p.Size = size
+	p.CFrame = cf
+	p.Anchored = true
+	p.CanCollide = if canCollide ~= nil then canCollide else true
+	p.Material = material
+	p.Color = color
+	p.Parent = parent
+	return p
+end
+
+local function _hideProceduralModel(model: Model): ()
+	for _, desc in ipairs(model:GetDescendants()) do
+		if desc:IsA("BasePart") then
+			desc.Transparency = 1
+			desc.CanCollide = false
+		elseif desc:IsA("Light") then
+			desc.Enabled = false
+		end
+	end
+end
+
+local function _buildDockGantryCrane(dockModel: Model, dockCF: CFrame): ()
+	local gantryModel = Instance.new("Model")
+	gantryModel.Name = "DockCraneGantry"
+	gantryModel.Parent = dockModel
+
+	local proc = Instance.new("Model")
+	proc.Name = "ProceduralGantry"
+	proc.Parent = gantryModel
+
+	local steelDark = Color3.fromRGB(48, 54, 64)
+	local steelAmber = Color3.fromRGB(212, 152, 54)
+	local centerZ = -4.5
+	local topY = 12.6
+
+	-- 2 Stahl-A-Frame-Beine (links außen & rechts vom Trichter)
+	for sideIdx, xPos in ipairs({ -10.2, -2.0 }) do
+		local sideTag = if sideIdx == 1 then "L" else "R"
+		for strutIdx, zBase in ipairs({ centerZ - 3.6, centerZ + 3.6 }) do
+			local basePos = Vector3.new(xPos, 0.8, zBase)
+			local topPos = Vector3.new(xPos, topY, centerZ)
+			local delta = topPos - basePos
+			local legCF = dockCF * CFrame.lookAt((basePos + topPos) * 0.5, topPos)
+			_makeDockPart(
+				string.format("GantryLeg_%s_%d", sideTag, strutIdx),
+				Vector3.new(0.75, 0.75, delta.Magnitude),
+				legCF,
+				steelAmber,
+				Enum.Material.Metal,
+				proc
+			)
+		end
+		_makeDockPart(
+			"GantryCrossbar_" .. sideTag,
+			Vector3.new(0.6, 0.6, 4.4),
+			dockCF * CFrame.new(xPos, 5.8, centerZ),
+			steelDark,
+			Enum.Material.Metal,
+			proc
+		)
+	end
+
+	-- Fachwerk-Trägerbrücke oben
+	_makeDockPart("GantryBridgeLower", Vector3.new(9.2, 0.75, 1.3), dockCF * CFrame.new(-6.1, topY, centerZ), steelAmber, Enum.Material.Metal, proc)
+	_makeDockPart("GantryBridgeUpper", Vector3.new(9.2, 0.5, 1.1), dockCF * CFrame.new(-6.1, topY + 1.35, centerZ), steelDark, Enum.Material.Metal, proc)
+	for t = -3, 3 do
+		local tx = -6.1 + t * 1.2
+		_makeDockPart(
+			"GantryTrussStrut_" .. tostring(t + 4),
+			Vector3.new(0.28, 1.35, 0.28),
+			dockCF * CFrame.new(tx, topY + 0.68, centerZ) * CFrame.Angles(0, 0, math.rad(if t % 2 == 0 then 28 else -28)),
+			steelAmber,
+			Enum.Material.Metal,
+			proc,
+			false
+		)
+	end
+
+	-- Laufkatze, Seil & Hakenblock
+	_makeDockPart("GantryTrolley", Vector3.new(2.2, 0.9, 1.8), dockCF * CFrame.new(-5.5, topY - 0.65, centerZ), steelDark, Enum.Material.Metal, proc, false)
+	_makeDockPart("GantryCable", Vector3.new(0.22, 4.4, 0.22), dockCF * CFrame.new(-5.5, topY - 3.2, centerZ), Color3.fromRGB(36, 40, 48), Enum.Material.Metal, proc, false)
+	local hookBlock = _makeDockPart("GantryHookBlock", Vector3.new(1.2, 1.3, 0.9), dockCF * CFrame.new(-5.5, topY - 5.7, centerZ), Color3.fromRGB(232, 180, 42), Enum.Material.Metal, proc, false)
+	_makeDockPart("GantryHookTip", Vector3.new(0.45, 0.9, 0.45), hookBlock.CFrame * CFrame.new(0, -0.95, 0), steelDark, Enum.Material.Metal, proc, false)
+
+	-- Leuchtende Amber-Warnleuchte + PointLight
+	local beacon = _makeDockPart("GantryWarningBeacon", Vector3.new(0.95, 0.95, 0.95), dockCF * CFrame.new(-6.1, topY + 2.05, centerZ), Color3.fromRGB(255, 175, 40), Enum.Material.Neon, proc, false)
+	beacon.Shape = Enum.PartType.Ball
+	local beaconLight = Instance.new("PointLight")
+	beaconLight.Color = Color3.fromRGB(255, 175, 40)
+	beaconLight.Range = 16
+	beaconLight.Brightness = 2
+	beaconLight.Parent = beacon
+
+	if AssetRegistry.cloneVisual(AssetRegistry.NAMES.DockCraneGantry, dockCF * CFrame.new(-6.1, 6.5, centerZ), gantryModel) then
+		_hideProceduralModel(proc)
+	end
+end
+
+local function _buildScrapSmelterHopper(dockModel: Model, dockCF: CFrame): (BasePart, TextLabel, ParticleEmitter)
+	local hopperModel = Instance.new("Model")
+	hopperModel.Name = "ScrapSmelterHopper"
+	hopperModel.Parent = dockModel
+
+	local proc = Instance.new("Model")
+	proc.Name = "ProceduralHopper"
+	proc.Parent = hopperModel
+
+	local centerCF = dockCF * CFrame.new(-5.5, 0.7, -4.5)
+
+	-- Glühendes Neon-Schmelzbett + PointLight
+	local glowBed = _makeDockPart("SmelterGlowBed", Vector3.new(5.4, 0.35, 5.4), centerCF * CFrame.new(0, 0.18, 0), Color3.fromRGB(255, 115, 30), Enum.Material.Neon, proc, false)
+	local glowLight = Instance.new("PointLight")
+	glowLight.Color = Color3.fromRGB(255, 130, 40)
+	glowLight.Range = 14
+	glowLight.Brightness = 2.2
+	glowLight.Parent = glowBed
+
+	-- 4 abgeschrägte dunkelstählerne Trichterwände
+	local wallDefs = {
+		{ name = "HopperWall_N", offset = CFrame.new(0, 0.85, -3.1) * CFrame.Angles(math.rad(-26), 0, 0), size = Vector3.new(6.8, 1.5, 0.45) },
+		{ name = "HopperWall_S", offset = CFrame.new(0, 0.85, 3.1) * CFrame.Angles(math.rad(26), 0, 0), size = Vector3.new(6.8, 1.5, 0.45) },
+		{ name = "HopperWall_W", offset = CFrame.new(-3.1, 0.85, 0) * CFrame.Angles(0, 0, math.rad(26)), size = Vector3.new(0.45, 1.5, 6.8) },
+		{ name = "HopperWall_E", offset = CFrame.new(3.1, 0.85, 0) * CFrame.Angles(0, 0, math.rad(-26)), size = Vector3.new(0.45, 1.5, 6.8) },
+	}
+	for _, wd in ipairs(wallDefs) do
+		_makeDockPart(wd.name, wd.size, centerCF * wd.offset, Color3.fromRGB(36, 40, 48), Enum.Material.DiamondPlate, proc)
+	end
+
+	-- Gelb-schwarzer Warnstreifen-Rand
+	for sideIdx, edge in ipairs({
+		{ pos = CFrame.new(0, 1.55, -3.45), size = Vector3.new(7.2, 0.24, 0.45) },
+		{ pos = CFrame.new(0, 1.55, 3.45), size = Vector3.new(7.2, 0.24, 0.45) },
+		{ pos = CFrame.new(-3.45, 1.55, 0), size = Vector3.new(0.45, 0.24, 7.2) },
+		{ pos = CFrame.new(3.45, 1.55, 0), size = Vector3.new(0.45, 0.24, 7.2) },
+	}) do
+		local color = if sideIdx % 2 == 1 then Color3.fromRGB(245, 190, 32) else Color3.fromRGB(26, 30, 36)
+		_makeDockPart("HopperHazardRim_" .. tostring(sideIdx), edge.size, centerCF * edge.pos, color, Enum.Material.Metal, proc, false)
+	end
+
+	-- Diegetisches SurfaceGui (LightInfluence = 0) an der Vorderseite (+Z Richtung SpawnPad)
+	local displayPlate = _makeDockPart("SmelterDisplayPlate", Vector3.new(4.8, 1.3, 0.25), centerCF * CFrame.new(0, 1.0, 3.55), Color3.fromRGB(20, 24, 30), Enum.Material.SmoothPlastic, hopperModel, false)
+	local smelterGui = Instance.new("SurfaceGui")
+	smelterGui.Name = "SmelterSurfaceGui"
+	smelterGui.Face = Enum.NormalId.Back
+	smelterGui.LightInfluence = 0
+	smelterGui.SizingMode = Enum.SurfaceGuiSizingMode.PixelsPerStud
+	smelterGui.PixelsPerStud = 36
+	smelterGui.Parent = displayPlate
+
+	local flashLabel = Instance.new("TextLabel")
+	flashLabel.Size = UDim2.fromScale(1, 1)
+	flashLabel.BackgroundColor3 = Color3.fromRGB(18, 22, 28)
+	flashLabel.BackgroundTransparency = 0.08
+	flashLabel.Text = "SCRAP SMELTER\nBEREIT"
+	flashLabel.TextColor3 = Color3.fromRGB(255, 195, 95)
+	flashLabel.TextScaled = true
+	flashLabel.Font = Enum.Font.GothamBold
+	flashLabel.Parent = smelterGui
+
+	-- Funktionales SellZone-Touch-Part (Name & Touch-Logik 100% erhalten)
+	local sellZone = Instance.new("Part")
+	sellZone.Name = "SellZone"
+	sellZone.Size = Vector3.new(6.5, 1.2, 6.5)
+	sellZone.CFrame = centerCF * CFrame.new(0, 0.75, 0)
+	sellZone.Anchored = true
+	sellZone.CanCollide = false
+	sellZone.Transparency = 1
+	sellZone.Parent = dockModel
+
+	local sparks = Instance.new("ParticleEmitter")
+	sparks.Name = "SmelterSparks"
+	sparks.Enabled = false
+	sparks.Color = ColorSequence.new(Color3.fromRGB(255, 220, 110), Color3.fromRGB(255, 110, 30))
+	sparks.Size = NumberSequence.new(0.28, 0.05)
+	sparks.Lifetime = NumberRange.new(0.4, 0.85)
+	sparks.Speed = NumberRange.new(10, 20)
+	sparks.SpreadAngle = Vector2.new(38, 38)
+	sparks.EmissionDirection = Enum.NormalId.Top
+	sparks.LightEmission = 0.9
+	sparks.Parent = sellZone
+
+	if AssetRegistry.cloneVisual(AssetRegistry.NAMES.ScrapSmelterHopper, centerCF, hopperModel) then
+		_hideProceduralModel(proc)
+	end
+
+	return sellZone, flashLabel, sparks
+end
+
 local function _buildArena(): ()
 	local arena = WorldBuilderService.getArenaFolder()
 
@@ -414,49 +631,8 @@ local function _buildArena(): ()
 		platform.Color = Color3.fromRGB(78, 84, 94)
 		platform.Parent = dockModel
 
-		-- Diorama Kran-Ausleger über der SellZone
-		local craneMast = Instance.new("Part")
-		craneMast.Name = "CraneMast"
-		craneMast.Size = Vector3.new(1.4, 13, 1.4)
-		craneMast.CFrame = dockCF * CFrame.new(-9.5, 7, -8.5)
-		craneMast.Anchored = true
-		craneMast.Material = Enum.Material.Metal
-		craneMast.Color = Color3.fromRGB(212, 155, 75)
-		craneMast.Parent = dockModel
-
-		local craneBoom = Instance.new("Part")
-		craneBoom.Name = "CraneBoom"
-		craneBoom.Size = Vector3.new(1.2, 1.2, 10)
-		craneBoom.CFrame = dockCF * CFrame.new(-7.5, 13, -5) * CFrame.Angles(math.rad(-14), math.rad(-22), 0)
-		craneBoom.Anchored = true
-		craneBoom.Material = Enum.Material.Metal
-		craneBoom.Color = Color3.fromRGB(212, 155, 75)
-		craneBoom.Parent = dockModel
-		if AssetRegistry.cloneVisual(AssetRegistry.NAMES.DockCraneBoom, craneBoom.CFrame, dockModel) then
-			craneBoom.Transparency = 1
-			craneBoom.CanCollide = false
-		end
-
-		-- Hängendes Kranseil & schwingender Haken
-		local craneCable = Instance.new("Part")
-		craneCable.Name = "CraneCable"
-		craneCable.Size = Vector3.new(0.22, 4.8, 0.22)
-		craneCable.CFrame = dockCF * CFrame.new(-5.8, 11.4, -1.8)
-		craneCable.Anchored = true
-		craneCable.CanCollide = false
-		craneCable.Material = Enum.Material.Metal
-		craneCable.Color = Color3.fromRGB(45, 48, 55)
-		craneCable.Parent = dockModel
-
-		local craneHook = Instance.new("Part")
-		craneHook.Name = "CraneHook"
-		craneHook.Size = Vector3.new(1.1, 1.4, 0.7)
-		craneHook.CFrame = dockCF * CFrame.new(-5.8, 8.6, -1.8)
-		craneHook.Anchored = true
-		craneHook.CanCollide = false
-		craneHook.Material = Enum.Material.Metal
-		craneHook.Color = Color3.fromRGB(230, 184, 48)
-		craneHook.Parent = dockModel
+		-- Industrial Gantry Crane über der SellZone
+		_buildDockGantryCrane(dockModel, dockCF)
 
 		-- Detail-Geländer & Werkzeugkiste
 		for _, rx in ipairs({ -11.4, 11.4 }) do
@@ -532,57 +708,7 @@ local function _buildArena(): ()
 			42
 		)
 
-		local sellZone = Instance.new("Part")
-		sellZone.Name = "SellZone"
-		sellZone.Size = Vector3.new(6.5, 0.4, 6.5)
-		sellZone.CFrame = dockCF * CFrame.new(-5.5, 0.8, -4.5)
-		sellZone.Anchored = true
-		sellZone.CanCollide = false
-		sellZone.Material = Enum.Material.Neon
-		sellZone.Color = Color3.fromRGB(65, 220, 105)
-		sellZone.Parent = dockModel
-
-		-- Crisp Top-Face SurfaceGui direkt auf sellZone (kein schwebendes Billboard!)
-		local sellGui = Instance.new("SurfaceGui")
-		sellGui.Name = "SellZoneSurfaceGui"
-		sellGui.Face = Enum.NormalId.Top
-		sellGui.LightInfluence = 0
-		sellGui.SizingMode = Enum.SurfaceGuiSizingMode.PixelsPerStud
-		sellGui.PixelsPerStud = 36
-		sellGui.Parent = sellZone
-
-		local sellFrame = Instance.new("Frame")
-		sellFrame.Size = UDim2.new(1, -12, 1, -12)
-		sellFrame.Position = UDim2.fromOffset(6, 6)
-		sellFrame.BackgroundColor3 = Color3.fromRGB(14, 34, 22)
-		sellFrame.BackgroundTransparency = 0.14
-		sellFrame.BorderSizePixel = 0
-		sellFrame.Parent = sellGui
-
-		local sellCorner = Instance.new("UICorner")
-		sellCorner.CornerRadius = UDim.new(0, 12)
-		sellCorner.Parent = sellFrame
-
-		local sellStroke = Instance.new("UIStroke")
-		sellStroke.Color = Color3.fromRGB(120, 255, 145)
-		sellStroke.Thickness = 4
-		sellStroke.Parent = sellFrame
-
-		local sellPad = Instance.new("UIPadding")
-		sellPad.PaddingTop = UDim.new(0, 10)
-		sellPad.PaddingBottom = UDim.new(0, 10)
-		sellPad.PaddingLeft = UDim.new(0, 10)
-		sellPad.PaddingRight = UDim.new(0, 10)
-		sellPad.Parent = sellFrame
-
-		local sellText = Instance.new("TextLabel")
-		sellText.Size = UDim2.fromScale(1, 1)
-		sellText.BackgroundTransparency = 1
-		sellText.Text = "SELL SCRAP\nHier abgeben"
-		sellText.TextColor3 = Color3.fromRGB(130, 255, 155)
-		sellText.TextScaled = true
-		sellText.Font = Enum.Font.GothamBold
-		sellText.Parent = sellFrame
+		local sellZone, sellFlashLabel, sellSparkEmitter = _buildScrapSmelterHopper(dockModel, dockCF)
 
 		local sockets: { SocketVisual } = {}
 		for s = 1, TitanConfig.SOCKET_COUNT + 1 do
@@ -659,6 +785,9 @@ local function _buildArena(): ()
 			ownerLabel = ownerLabel,
 			statusBoardLabel = statusBoardLabel,
 			sellZone = sellZone,
+			sellFlashLabel = sellFlashLabel,
+			sellSparkEmitter = sellSparkEmitter,
+			sellFlashToken = 0,
 			shieldBarrier = shieldBarrier,
 			warningBeacon = warningBeacon,
 			sockets = sockets,
@@ -895,6 +1024,7 @@ function DockService.init(): ()
 	end
 
 	Players.PlayerRemoving:Connect(function(player: Player)
+		_sellDebounce[player] = nil
 		_releaseDock(player)
 	end)
 

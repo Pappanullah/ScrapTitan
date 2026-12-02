@@ -689,6 +689,36 @@ function AudioEngineController.pulseHaptic(intensity: number, duration: number):
 	end)
 end
 
+function AudioEngineController.playOverchargeBreach(position: Vector3?): ()
+	AudioEngineController.pulseHaptic(0.9, 0.22)
+
+	if _isAudioMuted() or not _running then
+		return
+	end
+
+	if position then
+		-- High-frequency charge-chime + deep plasma breach impact (built-in rbxasset://sounds/ only)
+		_playSpatial3DSound(position, SOUND_PING, 0.42, 2.35, 14, 160, 0.9, {
+			endPitch = 2.85,
+			tweenDuration = 0.16,
+			reverbWetLevel = -8,
+		})
+		_playSpatial3DSound(position, SOUND_COLLIDE, 0.62, 0.46, 16, 180, 1.8, {
+			distortionLevel = 0.35,
+			reverbWetLevel = -5,
+			pitchOctave = 0.72,
+		})
+		_playSpatial3DSound(position, SOUND_BASS, 0.48, 0.52, 16, 180, 1.6, {
+			distortionLevel = 0.2,
+			reverbWetLevel = -6,
+		})
+	else
+		_playOneShot2DSound(SOUND_PING, 0.38, 2.35, 0.9)
+		_playOneShot2DSound(SOUND_COLLIDE, 0.56, 0.46, 1.8, 0.35)
+		_playOneShot2DSound(SOUND_BASS, 0.44, 0.52, 1.6, 0.2)
+	end
+end
+
 function AudioEngineController.init(): ()
 	if _initialized then
 		return
@@ -798,7 +828,7 @@ function AudioEngineController.init(): ()
 	table.insert(
 		_connections,
 		Remotes.get("CutVfx").OnClientEvent:Connect(function(payload: Remotes.CutVfxPayload)
-			if payload.detached then
+			if payload.detached and payload.isBreach ~= true then
 				AudioEngineController.pulseHaptic(0.5, 0.14)
 			end
 		end)

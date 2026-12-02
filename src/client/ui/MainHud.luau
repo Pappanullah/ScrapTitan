@@ -55,10 +55,14 @@ function MainHud.init(
 
 	local uiScale = Instance.new("UIScale")
 	uiScale.Parent = screenGui
+	local _onViewportResize: (() -> ())? = nil
 	local function _updateScale(): ()
 		local cam = Workspace.CurrentCamera
 		local w = if cam then cam.ViewportSize.X else 1280
 		uiScale.Scale = if w < 820 then 0.75 elseif w < 1100 then 0.88 else 1.0
+		if _onViewportResize then
+			_onViewportResize()
+		end
 	end
 	_updateScale()
 	if Workspace.CurrentCamera then
@@ -1443,12 +1447,12 @@ function MainHud.init(
 		gadgetButtons[gId] = btn
 	end
 
-	-- 5a. Aerial Ready Pill (Zero-Overlap HUD Indicator above Gadget Hotbar)
+	-- 5a. Aerial Ready Pill (Adaptive Safe-Area HUD Indicator above Gadget Hotbar)
 	local aerialReadyPill = Instance.new("Frame")
 	aerialReadyPill.Name = "AerialReadyPill"
 	aerialReadyPill.AnchorPoint = Vector2.new(0.5, 1)
-	aerialReadyPill.Position = UDim2.new(0.5, 0, 1, -186)
-	aerialReadyPill.Size = UDim2.fromOffset(316, 28)
+	aerialReadyPill.Position = UDim2.new(0.5, 0, 1, -102)
+	aerialReadyPill.Size = UDim2.fromOffset(348, 28)
 	aerialReadyPill.BackgroundColor3 = UiTheme.COLORS.BG_DARK
 	aerialReadyPill.BackgroundTransparency = 0.14
 	aerialReadyPill.Visible = false
@@ -1762,10 +1766,46 @@ function MainHud.init(
 	bossWarnFill.Parent = bossWarnTrack
 	Instance.new("UICorner", bossWarnFill).CornerRadius = UDim.new(1, 0)
 
+	local function _layoutAerialReadyPill(): ()
+		local cam = Workspace.CurrentCamera
+		local vpSize = if cam then cam.ViewportSize else Vector2.new(1280, 720)
+		local scale = math.max(uiScale.Scale, 0.01)
+		local guiHeight = if screenGui.AbsoluteSize.Y > 0
+			then (screenGui.AbsoluteSize.Y / scale)
+			else (vpSize.Y / scale)
+		local guiWidth = if screenGui.AbsoluteSize.X > 0
+			then (screenGui.AbsoluteSize.X / scale)
+			else (vpSize.X / scale)
+
+		local topSafeY = if _isTutorialBannerVisible() then 174 else 108
+		local idealBottomOffset = if bossWarnPill.Visible
+			then -188
+			elseif coopSynergyPill.Visible then -142
+			else -102
+		local pillHeight = 28
+		local pillTopY = guiHeight + idealBottomOffset - pillHeight
+
+		if pillTopY < topSafeY and guiWidth >= 1160 then
+			-- Ultra-flat/wide viewport with active top banners: dock cleanly right of the hotbar
+			aerialReadyPill.AnchorPoint = Vector2.new(0, 1)
+			aerialReadyPill.Position = UDim2.new(0.5, 222, 1, -44)
+			return
+		end
+
+		local safeBottomOffset = if pillTopY < topSafeY
+			then math.min(-100, math.floor(topSafeY + pillHeight - guiHeight))
+			else idealBottomOffset
+		aerialReadyPill.AnchorPoint = Vector2.new(0.5, 1)
+		aerialReadyPill.Position = UDim2.new(0.5, 0, 1, safeBottomOffset)
+	end
+	_onViewportResize = _layoutAerialReadyPill
+
 	local function _layoutBottomPills(): ()
+		_layoutAerialReadyPill()
 		local toastOffsetY = if bossWarnPill.Visible
 			then -222
 			elseif coopSynergyPill.Visible then -172
+			elseif aerialReadyPill.Visible and aerialReadyPill.AnchorPoint.X == 0.5 then -138
 			else -134
 		toastLbl.Position = UDim2.new(0.5, -230, 1, toastOffsetY)
 	end
@@ -2140,8 +2180,15 @@ function MainHud.init(
 	local _aerialToken = 0
 	local _aerialTween: Tween? = nil
 	local _aerialScaleTween: Tween? = nil
+	local _aerialPulseTween: Tween? = nil
 	local _aerialWasActive = false
 	local _aerialLastChain = 0
+	local function _stopAerialPulse(): ()
+		if _aerialPulseTween then
+			_aerialPulseTween:Cancel()
+			_aerialPulseTween = nil
+		end
+	end
 	Remotes.get("AerialBoostState").OnClientEvent:Connect(function(payload: Remotes.AerialBoostPayload)
 		if type(payload) ~= "table" then
 			return
@@ -2155,27 +2202,49 @@ function MainHud.init(
 		if not payload.active then
 			_aerialWasActive = false
 			_aerialLastChain = 0
+			_stopAerialPulse()
 			if _aerialScaleTween then
 				_aerialScaleTween:Cancel()
 				_aerialScaleTween = nil
 			end
 			aerialPillScale.Scale = 1
+			aerialStroke.Thickness = 1.6
+			aerialStroke.Transparency = 0.08
+			aerialReadyPill.BackgroundColor3 = UiTheme.COLORS.BG_DARK
 			aerialReadyPill.Visible = false
+			_layoutBottomPills()
 			return
 		end
 		local chain = payload.chainCount or 1
 		local mult = payload.multiplier or 1.6
 		local tierText: string
 		local tierColor: Color3
+		_stopAerialPulse()
 		if chain >= 3 then
-			tierText = string.format("🔥 MAX AERIAL ×3 — %.1f× CUT-BONUS!", mult)
-			tierColor = Color3.fromRGB(255, 85, 235)
+			tierText = string.format("🔥 MAX AERIAL ×3 — %.1f× · BREACH READY!", mult)
+			tierColor = Color3.fromRGB(255, 195, 70)
+			aerialStroke.Thickness = 2.6
+			aerialStroke.Transparency = 0.02
+			aerialReadyPill.BackgroundColor3 = UiTheme.COLORS.BG_DARK:Lerp(Color3.fromRGB(255, 85, 235), 0.14)
+			local pulseTween = TweenService:Create(
+				aerialStroke,
+				TweenInfo.new(0.45, Enum.EasingStyle.Sine, Enum.EasingDirection.InOut, -1, true),
+				{ Color = Color3.fromRGB(255, 85, 235), Thickness = 3.0 }
+			)
+			_aerialPulseTween = pulseTween
+			pulseTween:Play()
 		elseif chain == 2 then
 			tierText = string.format("✈️ AERIAL CHAIN ×2 — %.1f× CUT-BONUS!", mult)
 			tierColor = Color3.fromRGB(255, 210, 65)
+			aerialStroke.Thickness = 1.6
+			aerialStroke.Transparency = 0.08
+			aerialReadyPill.BackgroundColor3 = UiTheme.COLORS.BG_DARK
 		else
 			tierText = string.format("✈️ AERIAL READY — %.1f× CUT-BONUS!", mult)
 			tierColor = Color3.fromRGB(85, 240, 255)
+			aerialStroke.Thickness = 1.6
+			aerialStroke.Transparency = 0.08
+			aerialReadyPill.BackgroundColor3 = UiTheme.COLORS.BG_DARK
 		end
 		aerialLabel.Text = tierText
 		aerialStroke.Color = tierColor
@@ -2205,6 +2274,7 @@ function MainHud.init(
 			else 4.5
 		aerialBarFill.Size = UDim2.fromScale(1, 1)
 		aerialReadyPill.Visible = true
+		_layoutBottomPills()
 		local tween = TweenService:Create(
 			aerialBarFill,
 			TweenInfo.new(duration, Enum.EasingStyle.Linear, Enum.EasingDirection.Out),
@@ -2218,7 +2288,12 @@ function MainHud.init(
 			end
 			_aerialWasActive = false
 			_aerialLastChain = 0
+			_stopAerialPulse()
+			aerialStroke.Thickness = 1.6
+			aerialStroke.Transparency = 0.08
+			aerialReadyPill.BackgroundColor3 = UiTheme.COLORS.BG_DARK
 			aerialReadyPill.Visible = false
+			_layoutBottomPills()
 		end)
 	end)
 

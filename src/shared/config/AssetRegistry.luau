@@ -58,6 +58,9 @@ AssetRegistry.NAMES = table.freeze({
 	ScaffoldCatwalkTower = "ScaffoldCatwalkTower",
 	ZiplineAnchorRig = "ZiplineAnchorRig",
 	AerialComboBeacon = "AerialComboBeacon",
+	DockCraneGantry = "DockCraneGantry",
+	ScrapSmelterHopper = "ScrapSmelterHopper",
+	OverchargeBreachCore = "OverchargeBreachCore",
 })
 
 export type CloneVisualOptions = {

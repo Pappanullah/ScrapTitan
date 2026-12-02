@@ -12,6 +12,7 @@ local FeedbackController = require(script.Parent:WaitForChild("FeedbackControlle
 
 type AudioEngineLike = {
 	pulseHaptic: (number, number) -> (),
+	playOverchargeBreach: ((Vector3?) -> ())?,
 }
 
 type GeyserVisualMode = "Idle" | "Telegraph" | "Active"
@@ -36,6 +37,7 @@ type GeyserAssembly = {
 local CombatVfxController = {}
 
 local MAX_DEBRIS_SHARDS = 30
+local MAX_BREACH_RINGS = 24
 local SHARD_LIFETIME = 1.1
 local SHARDS_PER_DETACH = 5
 local DAMAGE_NUMBER_DURATION = 0.75
@@ -46,6 +48,9 @@ local IMPACT_PULSE_FOV = 73.5
 local AERIAL_PULSE_FOV = 74.5
 local AERIAL_CHAIN2_PULSE_FOV = 76.0
 local AERIAL_CHAIN3_PULSE_FOV = 78.0
+local BREACH_HITSTOP_DURATION = 0.045
+local BREACH_HITSTOP_FOV = 65.5
+local BREACH_KICK_FOV = 78.5
 local OVERLOAD_BURST_FOV = 75.5
 local FINISHER_ANTICIPATION_FOV = 61
 local FINISHER_HITSTOP_FOV = 57.5
@@ -84,6 +89,7 @@ local _localPlayer = Players.LocalPlayer
 local _rng = Random.new()
 local _initialized = false
 local _activeDebrisCount = 0
+local _activeBreachRings = 0
 local _vfxFolder: Folder? = nil
 local _audioEngineResolved = false
 local _audioEngine: AudioEngineLike? = nil
@@ -774,8 +780,9 @@ local function _handleDamageNumber(payload: Remotes.DamageNumberPayload): ()
 	anchor.Transparency = 1
 	anchor.Parent = folder
 
+	local isBreach = payload.isBreach == true
 	local billboard = Instance.new("BillboardGui")
-	billboard.Size = UDim2.fromOffset(180, 46)
+	billboard.Size = if isBreach then UDim2.fromOffset(270, 68) else UDim2.fromOffset(180, 46)
 	billboard.AlwaysOnTop = true
 	billboard.LightInfluence = 0
 	billboard.Parent = anchor
@@ -802,6 +809,10 @@ local function _handleDamageNumber(payload: Remotes.DamageNumberPayload): ()
 		prefix = "AERIAL 1.6× " .. prefix
 		textColor = Color3.fromRGB(105, 248, 255)
 	end
+	if isBreach then
+		prefix = "💥 BREACH +25% " .. prefix
+		textColor = Color3.new(1, 1, 1)
+	end
 
 	local label = Instance.new("TextLabel")
 	label.Size = UDim2.fromScale(1, 1)
@@ -810,9 +821,25 @@ local function _handleDamageNumber(payload: Remotes.DamageNumberPayload): ()
 	label.TextScaled = true
 	label.Text = prefix .. tostring(payload.amount)
 	label.TextColor3 = textColor
-	label.TextStrokeColor3 = Color3.fromRGB(12, 14, 18)
+	label.TextStrokeColor3 = if isBreach then Color3.fromRGB(38, 10, 36) else Color3.fromRGB(12, 14, 18)
 	label.TextStrokeTransparency = 0.15
 	label.Parent = billboard
+
+	if isBreach then
+		local gradient = Instance.new("UIGradient")
+		gradient.Color = ColorSequence.new(
+			Color3.fromRGB(255, 215, 70),
+			Color3.fromRGB(255, 75, 225)
+		)
+		gradient.Rotation = 15
+		gradient.Parent = label
+
+		TweenService:Create(
+			billboard,
+			TweenInfo.new(0.14, Enum.EasingStyle.Back, Enum.EasingDirection.Out),
+			{ Size = UDim2.fromOffset(235, 58) }
+		):Play()
+	end
 
 	local tweenInfo = TweenInfo.new(DAMAGE_NUMBER_DURATION, Enum.EasingStyle.Quad, Enum.EasingDirection.Out)
 	TweenService:Create(anchor, tweenInfo, {
@@ -1021,7 +1048,111 @@ local function _spawnAerialChainNovaBurst(origin: Vector3): ()
 	end)
 end
 
+local function _spawnBreachRing(
+	position: Vector3,
+	startColor: Color3,
+	endColor: Color3,
+	startDiameter: number,
+	endDiameter: number,
+	duration: number
+): ()
+	if _activeBreachRings >= MAX_BREACH_RINGS then
+		return
+	end
+	_activeBreachRings += 1
+
+	local folder = _ensureVfxFolder()
+	local ring = Instance.new("Part")
+	ring.Name = "OverchargeBreachRing"
+	ring.Shape = Enum.PartType.Cylinder
+	ring.Material = Enum.Material.Neon
+	ring.Color = startColor
+	ring.Anchored = true
+	ring.CanCollide = false
+	ring.CanQuery = false
+	ring.CastShadow = false
+	ring.Transparency = 0.05
+	ring.Size = Vector3.new(0.18, startDiameter, startDiameter)
+	ring.CFrame = CFrame.new(position)
+		* CFrame.Angles(
+			_rng:NextNumber(-0.35, 0.35),
+			_rng:NextNumber(0, math.pi * 2),
+			math.rad(90)
+		)
+	ring.Parent = folder
+
+	local ringLight = Instance.new("PointLight")
+	ringLight.Name = "OverchargeBreachRingLight"
+	ringLight.Color = startColor
+	ringLight.Brightness = 5
+	ringLight.Range = 12
+	ringLight.Parent = ring
+
+	local released = false
+	local function releaseRing(): ()
+		if released then
+			return
+		end
+		released = true
+		_activeBreachRings = math.max(0, _activeBreachRings - 1)
+		if ring.Parent then
+			ring:Destroy()
+		end
+	end
+
+	local ringInfo = TweenInfo.new(duration, Enum.EasingStyle.Quad, Enum.EasingDirection.Out)
+	TweenService:Create(ringLight, ringInfo, {
+		Brightness = 0,
+		Range = 2,
+	}):Play()
+
+	local ringTween = TweenService:Create(ring, ringInfo, {
+		Size = Vector3.new(0.08, endDiameter, endDiameter),
+		Color = endColor,
+		Transparency = 1,
+	})
+	ringTween:Play()
+	ringTween.Completed:Connect(releaseRing)
+	task.delay(duration + 0.1, releaseRing)
+end
+
+local function _triggerOverchargeBreachImpact(hitPos: Vector3): ()
+	local audioEngine = _getAudioEngine()
+	if audioEngine and audioEngine.playOverchargeBreach then
+		audioEngine.playOverchargeBreach(hitPos)
+	end
+
+	if not _isLowVfx() then
+		_spawnBreachRing(hitPos, Color3.fromRGB(255, 220, 75), Color3.fromRGB(255, 75, 215), 1.6, 9.0, 0.24)
+		_spawnBreachRing(hitPos, Color3.fromRGB(255, 75, 215), Color3.fromRGB(255, 215, 70), 2.6, 13.5, 0.30)
+		_spawnBreachRing(hitPos, Color3.fromRGB(255, 240, 150), Color3.fromRGB(220, 45, 255), 3.8, 18.5, 0.36)
+	end
+
+	if _localPlayer:GetAttribute("DisableCameraShake") ~= true then
+		local camera = Workspace.CurrentCamera
+		if camera then
+			_fovPulseToken += 1
+			local token = _fovPulseToken
+			if _activeFovTween then
+				_activeFovTween:Cancel()
+				_activeFovTween = nil
+			end
+			camera.FieldOfView = BREACH_HITSTOP_FOV
+			task.delay(BREACH_HITSTOP_DURATION, function()
+				if token ~= _fovPulseToken then
+					return
+				end
+				_pulseFov(BREACH_KICK_FOV)
+			end)
+		end
+	end
+end
+
 local function _handleCutVfx(payload: Remotes.CutVfxPayload): ()
+	if payload.isBreach == true then
+		_triggerOverchargeBreachImpact(payload.hitPos)
+	end
+
 	if payload.detached ~= true then
 		return
 	end

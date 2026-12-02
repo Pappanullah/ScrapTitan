@@ -3,12 +3,12 @@ tags: [client, controller]
 layer: client
 status: active
 source: src/client/controllers/AudioEngineController.luau
-loc: 845
+loc: 875
 ---
 
 # AudioEngineController
 
-> **Layer:** Client Controller | **Source:** `src/client/controllers/AudioEngineController.luau` | **LOC:** 845 | **Dashboard:** [[00_Dashboard]]
+> **Layer:** Client Controller | **Source:** `src/client/controllers/AudioEngineController.luau` | **LOC:** 875 | **Dashboard:** [[00_Dashboard]]
 
 ## Dependencies (`require`)
 
@@ -38,5 +38,6 @@ loc: 845
 
 - `AudioEngineController.getCurrentZoneLabel()`
 - `AudioEngineController.pulseHaptic()`
+- `AudioEngineController.playOverchargeBreach()`
 - `AudioEngineController.init()`
 

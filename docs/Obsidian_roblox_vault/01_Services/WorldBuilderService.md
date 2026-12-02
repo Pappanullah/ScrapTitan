@@ -3,14 +3,14 @@ tags: [service, server]
 layer: server
 status: active
 source: src/server/services/WorldBuilderService.luau
-loc: 3203
+loc: 3298
 security_audit: true
 player_removing_cleanup: true
 ---
 
 # WorldBuilderService
 
-> **Layer:** Server Service | **Source:** `src/server/services/WorldBuilderService.luau` | **LOC:** 3203 | **Dashboard:** [[00_Dashboard]]
+> **Layer:** Server Service | **Source:** `src/server/services/WorldBuilderService.luau` | **LOC:** 3298 | **Dashboard:** [[00_Dashboard]]
 
 ## Security & Lifecycle
 
@@ -47,6 +47,7 @@ player_removing_cleanup: true
 
 ## Public API
 
+- `WorldBuilderService.setAerialBoosterRingHandler()`
 - `WorldBuilderService.updatePitHologram()`
 - `WorldBuilderService.updateMutatorBeacons()`
 - `WorldBuilderService.getArenaFolder()`

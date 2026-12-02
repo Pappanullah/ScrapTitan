@@ -27,6 +27,8 @@ local _acidColorOverride: Color3? = nil
 local _acidHeightOverride: number? = nil
 local _acidDamageCooldown: { [Player]: number } = {}
 local _jumpPadCooldown: { [Player]: number } = {}
+local _boosterRingDebounce: { [Player]: number } = {}
+local _aerialBoosterRingHandler: ((Player, BasePart) -> ())? = nil
 local _ziplineActive: { [Player]: boolean } = {}
 local _ziplineLimiter = SecurityAudit.createLimiter("Zipline", 3, 1)
 local _hubBoothLimiter = SecurityAudit.createLimiter("HubBooth", 4, 2)
@@ -2641,9 +2643,11 @@ local function _buildWorld(): ()
 			segPart.CanQuery = false
 		end
 
+		local finParts: { { part: BasePart, baseColor: Color3 } } = {}
 		for fin = 1, 4 do
 			local finAng = ((fin - 1) / 4) * math.pi * 2 + (math.pi * 0.25)
 			local isCyan = (fin % 2 == 1)
+			local baseColor = if isCyan then Color3.fromRGB(65, 225, 255) else Color3.fromRGB(255, 175, 55)
 			local finCF = ringCF
 				* CFrame.new(math.cos(finAng) * (ringRadius + 0.55), 0.35, math.sin(finAng) * (ringRadius + 0.55))
 				* CFrame.Angles(0, -finAng, math.rad(20))
@@ -2651,13 +2655,93 @@ local function _buildWorld(): ()
 				name = "BoosterGuideFin_" .. tostring(fin),
 				size = Vector3.new(1.4, 0.24, 0.9),
 				cf = finCF,
-				color = if isCyan then Color3.fromRGB(65, 225, 255) else Color3.fromRGB(255, 175, 55),
+				color = baseColor,
 				material = Enum.Material.Neon,
 				parent = boosterProcedural,
 				canCollide = false,
 			})
 			finPart.CanQuery = false
+			table.insert(finParts, { part = finPart, baseColor = baseColor })
 		end
+
+		local ringTrigger = _makePart({
+			name = "BoosterRingTrigger",
+			size = Vector3.new(ringRadius * 2.1, ringRadius * 2.1, 3.2),
+			cf = ringCF,
+			color = Color3.fromRGB(65, 225, 255),
+			material = Enum.Material.SmoothPlastic,
+			parent = boosterModel,
+			canCollide = false,
+			transparency = 1,
+		})
+		ringTrigger.CanTouch = true
+		ringTrigger.CanQuery = false
+
+		ringTrigger.Touched:Connect(function(hit: BasePart)
+			local char = hit.Parent
+			if not char or not char:IsA("Model") then
+				return
+			end
+			local player = Players:GetPlayerFromCharacter(char)
+			if not player then
+				return
+			end
+			local hum = char:FindFirstChildOfClass("Humanoid")
+			local hrp = char:FindFirstChild("HumanoidRootPart")
+			if not hum or hum.Health <= 0 or not hrp or not hrp:IsA("BasePart") then
+				return
+			end
+
+			local now = os.clock()
+			local airborneUntil = player:GetAttribute("AirborneBoostUntil")
+			local isAirborne = hum.FloorMaterial == Enum.Material.Air
+				or (typeof(airborneUntil) == "number" and airborneUntil > now)
+			if not isAirborne then
+				return
+			end
+
+			if _boosterRingDebounce[player] and now - _boosterRingDebounce[player] < 1.0 then
+				return
+			end
+			_boosterRingDebounce[player] = now
+
+			local toTitan = Vector3.new(0, 18, 0) - hrp.Position
+			local forwardDir = if toTitan.Magnitude > 0.1 then toTitan.Unit else Vector3.new(0, 0, -1)
+			local boostVel = Vector3.new(0, 14, 0) + forwardDir * 46
+
+			local att = Instance.new("Attachment")
+			att.Parent = hrp
+			local lv = Instance.new("LinearVelocity")
+			lv.Attachment0 = att
+			lv.MaxForce = math.huge
+			lv.VectorVelocity = boostVel
+			lv.Parent = hrp
+			task.delay(0.12, function()
+				if lv.Parent then
+					lv:Destroy()
+				end
+				if att.Parent then
+					att:Destroy()
+				end
+			end)
+
+			for _, entry in ipairs(finParts) do
+				if entry.part.Parent then
+					entry.part.Color = Color3.fromRGB(220, 255, 255)
+				end
+			end
+			task.delay(0.22, function()
+				for _, entry in ipairs(finParts) do
+					if entry.part.Parent then
+						entry.part.Color = entry.baseColor
+					end
+				end
+			end)
+
+			if _aerialBoosterRingHandler then
+				_aerialBoosterRingHandler(player, ringTrigger)
+			end
+		end)
 
 		if
 			AssetRegistry.cloneVisual(
@@ -3011,6 +3095,7 @@ local function _buildWorld(): ()
 		sg.Face = face
 		sg.SizingMode = Enum.SurfaceGuiSizingMode.PixelsPerStud
 		sg.PixelsPerStud = 24
+		sg.LightInfluence = 0
 		sg.Parent = holoCore
 
 		local lbl = Instance.new("TextLabel")
@@ -3023,6 +3108,16 @@ local function _buildWorld(): ()
 		lbl.Parent = sg
 		table.insert(_pitHoloLabels, lbl)
 	end
+	AssetRegistry.cloneVisual(
+		AssetRegistry.NAMES.OverchargeBreachCore,
+		CFrame.new(0, 4, 0),
+		arena,
+		{ anchored = true, canCollide = false }
+	)
+end
+
+function WorldBuilderService.setAerialBoosterRingHandler(handler: (Player, BasePart) -> ()): ()
+	_aerialBoosterRingHandler = handler
 end
 
 function WorldBuilderService.updatePitHologram(title: string, subtitle: string, accentColor: Color3): ()
@@ -3193,6 +3288,7 @@ function WorldBuilderService.init(): ()
 	Players.PlayerRemoving:Connect(function(player: Player)
 		_acidDamageCooldown[player] = nil
 		_jumpPadCooldown[player] = nil
+		_boosterRingDebounce[player] = nil
 		_ziplineActive[player] = nil
 		_ziplineLimiter.clear(player)
 		_hubBoothLimiter.clear(player)

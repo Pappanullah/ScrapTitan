@@ -97,6 +97,7 @@ export type DamageNumberPayload = {
 	isOverdrive: boolean,
 	isAerial: boolean?,
 	aerialChain: number?,
+	isBreach: boolean?,
 }
 
 export type ActionFeedPayload = {
@@ -193,6 +194,7 @@ export type CutVfxPayload = {
 	isCrit: boolean?,
 	isAerial: boolean?,
 	aerialChain: number?,
+	isBreach: boolean?,
 }
 
 export type WorldEventStatePayload = {

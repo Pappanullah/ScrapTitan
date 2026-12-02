@@ -31,6 +31,7 @@ local _overdriveUntil: { [Player]: number } = {}
 local _airborneBoostUntil: { [Player]: number } = {}
 local _aerialChainCount: { [Player]: number } = {}
 local _aerialChainExpiresAt: { [Player]: number } = {}
+local _breachCooldown: { [Player]: number } = {}
 
 function SalvageService.grantAerialBoost(player: Player, duration: number, source: string): ()
 	local expiresAt = os.clock() + duration
@@ -44,7 +45,57 @@ function SalvageService.grantAerialBoost(player: Player, duration: number, sourc
 	Remotes.get("AerialBoostState"):FireClient(player, payload)
 end
 
+function SalvageService.extendAerialWindow(player: Player, bonusSec: number, source: string?): ()
+	local now = os.clock()
+	local boostUntilAttr = (player:GetAttribute("AirborneBoostUntil") :: number?) or 0
+	local boostUntilMem = _airborneBoostUntil[player] or 0
+	local currentBoostUntil = math.max(boostUntilAttr, boostUntilMem)
+	local chainExpires = _aerialChainExpiresAt[player] or 0
+	local hasActiveWindow = currentBoostUntil > now or chainExpires > now
+
+	local char = player.Character
+	local hum = if char then char:FindFirstChildOfClass("Humanoid") else nil
+	local isFloorAir = hum ~= nil and hum.FloorMaterial == Enum.Material.Air
+
+	if not hasActiveWindow and not isFloorAir then
+		return
+	end
+
+	local newExpiry: number
+	if hasActiveWindow then
+		local newBoostUntil = math.min(now + 6.0, math.max(now, currentBoostUntil) + bonusSec)
+		local newChainExpires = math.min(now + 6.0, math.max(now, chainExpires) + bonusSec)
+		newExpiry = math.max(newBoostUntil, newChainExpires)
+		_airborneBoostUntil[player] = newBoostUntil
+		player:SetAttribute("AirborneBoostUntil", newBoostUntil)
+		_aerialChainExpiresAt[player] = newChainExpires
+	else
+		newExpiry = now + math.min(6.0, bonusSec)
+		_airborneBoostUntil[player] = newExpiry
+		player:SetAttribute("AirborneBoostUntil", newExpiry)
+		_aerialChainExpiresAt[player] = newExpiry
+	end
+
+	local chain = math.max(1, _aerialChainCount[player] or 1)
+	_aerialChainCount[player] = chain
+	local mult = if chain >= 3 then 2.2 elseif chain == 2 then 1.9 else 1.6
+
+	local payload: Remotes.AerialBoostPayload = {
+		active = true,
+		expiresAt = newExpiry,
+		source = source or "BoosterRing",
+		chainCount = chain,
+		multiplier = mult,
+	}
+	Remotes.get("AerialBoostState"):FireClient(player, payload)
+end
+
 function SalvageService.init(): ()
+	if type((WorldBuilderService :: any).setAerialBoosterRingHandler) == "function" then
+		(WorldBuilderService :: any).setAerialBoosterRingHandler(function(player: Player, _ringPart: BasePart)
+			SalvageService.extendAerialWindow(player, 2.2, "BoosterRing")
+		end)
+	end
 	Remotes.get("CutterOverdrive").OnServerEvent:Connect(function(player: Player)
 		if not _overdriveLimiter.consume(player) then
 			return
@@ -130,6 +181,17 @@ function SalvageService.init(): ()
 			_aerialChainCount[player] = nil
 			_aerialChainExpiresAt[player] = nil
 		end
+
+		local isWeakpoint = targetPart:GetAttribute("IsWeakpoint") == true
+			or targetPart.Name == "OverloadHeatVent"
+			or targetPart:GetAttribute("PartType") == "HeatVent"
+		local isBreach = false
+		if isAerial and (aerialChain or 0) >= 3 and isWeakpoint and now >= (_breachCooldown[player] or 0) then
+			isBreach = true
+			damage *= 1.25
+			detachBonusPct += 0.25
+		end
+
 		local tierDef = ToolTiers.getForLevel(cutterLevel)
 
 		local hitAccepted, detached, hpRatio, isCrit = false, false, 1, false
@@ -183,6 +245,23 @@ function SalvageService.init(): ()
 				end
 				PlayerDataService.sync(player)
 			end
+			if isBreach then
+				_breachCooldown[player] = now + 4.0
+				Remotes.get("ActionFeed"):FireAllClients({
+					text = "💥 " .. player.DisplayName .. " zündet OVERCHARGE BREACH!",
+					color = Color3.fromRGB(255, 140, 230),
+				})
+				if type((WorldBuilderService :: any).updatePitHologram) == "function" then
+					WorldBuilderService.updatePitHologram(
+						"OVERCHARGE BREACH!",
+						player.DisplayName .. " — +25% WEAKPOINT DMG!",
+						Color3.fromRGB(255, 140, 230)
+					)
+				end
+				if type((ContractService :: any).recordAerialDetach) == "function" then
+					ContractService.recordAerialDetach(player)
+				end
+			end
 			Remotes.get("CutFeedback"):FireClient(player, targetPart)
 			Remotes.get("DamageNumber"):FireClient(player, {
 				position = targetPart.Position,
@@ -191,6 +270,7 @@ function SalvageService.init(): ()
 				isOverdrive = isOverdrive,
 				isAerial = isAerial,
 				aerialChain = aerialChain,
+				isBreach = isBreach,
 			})
 			Remotes.get("CutVfx"):FireAllClients({
 				cutterPlayer = player,
@@ -202,6 +282,7 @@ function SalvageService.init(): ()
 				isCrit = isCrit,
 				isAerial = isAerial,
 				aerialChain = aerialChain,
+				isBreach = isBreach,
 			})
 		end
 	end)
@@ -215,6 +296,7 @@ function SalvageService.init(): ()
 		_airborneBoostUntil[player] = nil
 		_aerialChainCount[player] = nil
 		_aerialChainExpiresAt[player] = nil
+		_breachCooldown[player] = nil
 	end)
 end
 
