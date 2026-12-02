@@ -20,5 +20,6 @@ source: src/shared/network/Remotes.luau
 
 - [[AudioEngineController]] (`OnClientEvent`)
 - [[CombatVfxController]] (`OnClientEvent`)
+- [[ComboBannerHud]] (`OnClientEvent`)
 - [[MainHud]] (`OnClientEvent`)
 

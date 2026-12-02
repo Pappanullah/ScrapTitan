@@ -61,20 +61,33 @@ function ActionFeedHud.init(parent: Instance): ()
 		pill.Name = "ActionFeedPill"
 		pill.LayoutOrder = orderCounter
 		pill.Size = UDim2.new(1, 0, 0, 28)
-		pill.BackgroundColor3 = UiTheme.COLORS.BG_DARK
-		pill.BackgroundTransparency = 0.14
+		pill.BackgroundColor3 = UiTheme.COLORS.BG_GLASS
+		pill.BackgroundTransparency = 0.9
 		pill.ZIndex = 13
 		pill.Parent = feedFrame
-		UiTheme.stylePanel(pill, color, 8)
+		Instance.new("UICorner", pill).CornerRadius = UiTheme.RADII.MD
+
+		local stroke = Instance.new("UIStroke")
+		stroke.Color = color
+		stroke.Thickness = UiTheme.STROKES.HAIRLINE
+		stroke.Transparency = 0.9
+		stroke.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+		stroke.Parent = pill
+
+		local pillScale = Instance.new("UIScale")
+		pillScale.Scale = 0.92
+		pillScale.Parent = pill
 
 		local accentBar = Instance.new("Frame")
+		accentBar.Name = "AccentStrip"
 		accentBar.Size = UDim2.new(0, 4, 1, -10)
 		accentBar.Position = UDim2.fromOffset(6, 5)
 		accentBar.BackgroundColor3 = color
+		accentBar.BackgroundTransparency = 0.9
 		accentBar.BorderSizePixel = 0
 		accentBar.ZIndex = 14
 		accentBar.Parent = pill
-		Instance.new("UICorner", accentBar).CornerRadius = UDim.new(0, 2)
+		Instance.new("UICorner", accentBar).CornerRadius = UiTheme.RADII.SM
 
 		local label = Instance.new("TextLabel")
 		label.Size = UDim2.new(1, -22, 1, 0)
@@ -85,25 +98,30 @@ function ActionFeedHud.init(parent: Instance): ()
 		label.TextXAlignment = Enum.TextXAlignment.Left
 		label.TextTruncate = Enum.TextTruncate.AtEnd
 		label.TextColor3 = UiTheme.COLORS.TEXT_MAIN
+		label.TextTransparency = 0.9
 		label.Text = text
 		label.ZIndex = 14
 		label.Parent = pill
 
 		table.insert(activePills, pill)
 
+		local inInfo = TweenInfo.new(0.18, Enum.EasingStyle.Quad, Enum.EasingDirection.Out)
+		TweenService:Create(pillScale, inInfo, { Scale = 1 }):Play()
+		TweenService:Create(pill, inInfo, { BackgroundTransparency = 0.1 }):Play()
+		TweenService:Create(accentBar, inInfo, { BackgroundTransparency = 0 }):Play()
+		TweenService:Create(label, inInfo, { TextTransparency = 0 }):Play()
+		TweenService:Create(stroke, inInfo, { Transparency = 0.25 }):Play()
+
 		task.delay(PILL_LIFETIME_SEC, function()
 			if not pill.Parent then
 				return
 			end
 			local twInfo = TweenInfo.new(FADE_DURATION_SEC, Enum.EasingStyle.Quad, Enum.EasingDirection.Out)
+			TweenService:Create(pillScale, twInfo, { Scale = 0.95 }):Play()
 			TweenService:Create(pill, twInfo, { BackgroundTransparency = 1 }):Play()
 			TweenService:Create(accentBar, twInfo, { BackgroundTransparency = 1 }):Play()
 			TweenService:Create(label, twInfo, { TextTransparency = 1 }):Play()
-
-			local stroke = pill:FindFirstChildOfClass("UIStroke")
-			if stroke then
-				TweenService:Create(stroke, twInfo, { Transparency = 1 }):Play()
-			end
+			TweenService:Create(stroke, twInfo, { Transparency = 1 }):Play()
 
 			task.delay(FADE_DURATION_SEC, function()
 				removePill(pill)
@@ -115,7 +133,7 @@ function ActionFeedHud.init(parent: Instance): ()
 		if type(payload) ~= "table" or type(payload.text) ~= "string" then
 			return
 		end
-		local accent = if typeof(payload.color) == "Color3" then payload.color else UiTheme.COLORS.CYAN
+		local accent = if typeof(payload.color) == "Color3" then payload.color else UiTheme.COLORS.ACCENT_CYAN
 		pushPill(payload.text, accent)
 	end)
 end

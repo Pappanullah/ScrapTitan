@@ -3,14 +3,14 @@ tags: [service, server]
 layer: server
 status: active
 source: src/server/services/PitRailgunService.luau
-loc: 521
+loc: 541
 security_audit: true
 player_removing_cleanup: true
 ---
 
 # PitRailgunService
 
-> **Layer:** Server Service | **Source:** `src/server/services/PitRailgunService.luau` | **LOC:** 521 | **Dashboard:** [[00_Dashboard]]
+> **Layer:** Server Service | **Source:** `src/server/services/PitRailgunService.luau` | **LOC:** 541 | **Dashboard:** [[00_Dashboard]]
 
 ## Security & Lifecycle
 
@@ -26,6 +26,7 @@ player_removing_cleanup: true
 - [[SecurityAudit]]
 - [[TitanShieldService]]
 - [[TitanSpawnerService]]
+- [[WorldBuilderService]]
 
 ## Referenced By
 

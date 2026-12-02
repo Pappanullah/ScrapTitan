@@ -64,6 +64,20 @@ local _pitPowerConduitSegments: { BasePart } = {}
 local _pitPowerConduitLights: { PointLight } = {}
 
 export type ArenaFloodlightMode = "Idle" | "Overload" | "Stagger" | "Execution"
+export type RailgunCapacitorState = "Idle" | "Charging" | "Ready" | "Overcharged"
+
+type RailgunCapacitorBankEntry = {
+	side: "West" | "East",
+	state: RailgunCapacitorState,
+	coils: { BasePart },
+	chargeBars: { BasePart },
+	light: PointLight,
+}
+
+local _railgunCapacitorBanks: { [string]: RailgunCapacitorBankEntry } = {}
+local CAPACITOR_IDLE_COLOR = Color3.fromRGB(48, 92, 122)
+local CAPACITOR_CHARGING_COLOR = Color3.fromRGB(255, 165, 45)
+local CAPACITOR_READY_COLOR = Color3.fromRGB(0, 235, 255)
 
 export type TelemetryConsoleSnapshot = {
 	active: boolean?,
@@ -1402,6 +1416,73 @@ local function _buildBlackMarketHub(arena: Folder): ()
 		end
 	end
 
+	-- DockRepairGantry am Dock-/Hub-Eingang (Brückenkopf Z = -120)
+	do
+		local repairGantryCF = CFrame.new(0, TitanConfig.DOCK_HEIGHT, -120)
+		local gantryModel = Instance.new("Model")
+		gantryModel.Name = "DockRepairGantry"
+		gantryModel.Parent = hub
+
+		local procGantry = Instance.new("Model")
+		procGantry.Name = "ProceduralDockRepairGantry"
+		procGantry.Parent = gantryModel
+
+		for sideIdx, gx in ipairs({ -10.5, 10.5 }) do
+			_makePart({
+				name = "RepairGantryPlinth_" .. tostring(sideIdx),
+				size = Vector3.new(2.8, 1.0, 3.0),
+				cf = repairGantryCF * CFrame.new(gx, 0.5, 0),
+				color = steelDark,
+				material = Enum.Material.DiamondPlate,
+				parent = procGantry,
+			})
+			_makePart({
+				name = "RepairGantryColumn_" .. tostring(sideIdx),
+				size = Vector3.new(1.5, 10.5, 1.8),
+				cf = repairGantryCF * CFrame.new(gx, 6.0, 0),
+				color = steelMid,
+				material = Enum.Material.Metal,
+				parent = procGantry,
+			})
+			local beacon = _makePart({
+				name = "RepairGantryBeacon_" .. tostring(sideIdx),
+				size = Vector3.new(0.45, 1.4, 0.45),
+				cf = repairGantryCF * CFrame.new(gx * 0.88, 9.6, 0),
+				color = Color3.fromRGB(255, 175, 48),
+				material = Enum.Material.Neon,
+				parent = procGantry,
+				canCollide = false,
+			})
+			beacon.CanQuery = false
+		end
+
+		local gantryBeam = _makePart({
+			name = "RepairGantryCrossbeam",
+			size = Vector3.new(22.6, 1.3, 2.2),
+			cf = repairGantryCF * CFrame.new(0, 11.4, 0),
+			color = steelDark,
+			material = Enum.Material.Metal,
+			parent = procGantry,
+			canCollide = false,
+		})
+		gantryBeam.CanQuery = false
+
+		local serviceRail = _makePart({
+			name = "RepairGantryServiceRail",
+			size = Vector3.new(16.0, 0.3, 0.4),
+			cf = repairGantryCF * CFrame.new(0, 10.55, 0),
+			color = Color3.fromRGB(0, 225, 255),
+			material = Enum.Material.Neon,
+			parent = procGantry,
+			canCollide = false,
+		})
+		serviceRail.CanQuery = false
+
+		if AssetRegistry.cloneVisual(AssetRegistry.NAMES.DockRepairGantry, repairGantryCF, gantryModel) then
+			_hideModelParts(procGantry)
+		end
+	end
+
 	-- 2 ArenaStatusPylon_1..2 links & rechts vom Bazaar-Eingang
 	table.clear(_arenaStatusPylons)
 	for pylonIdx, px in ipairs({ -11.5, 11.5 }) do
@@ -1858,6 +1939,92 @@ local function _buildBlackMarketHub(arena: Folder): ()
 
 		if AssetRegistry.cloneVisual(AssetRegistry.NAMES.ArenaTelemetryConsole, consoleCF, consoleModel) then
 			_hideModelParts(procConsole)
+		end
+
+		-- TelemetryHoloProjector als Emitter-Aufsatz über ArenaTelemetryConsole (verdeckt TelemetryConsoleGui nicht)
+		local holoProjectorCF = consoleCF * CFrame.new(0, 4.35, 0.55)
+		local holoProjectorModel = Instance.new("Model")
+		holoProjectorModel.Name = "TelemetryHoloProjector"
+		holoProjectorModel.Parent = consoleModel
+
+		local procHolo = Instance.new("Model")
+		procHolo.Name = "ProceduralTelemetryHoloProjector"
+		procHolo.Parent = holoProjectorModel
+
+		local holoHousing = _makePart({
+			name = "HoloProjectorHousing",
+			size = Vector3.new(1.5, 0.42, 0.9),
+			cf = holoProjectorCF,
+			color = steelDark,
+			material = Enum.Material.Metal,
+			parent = procHolo,
+			canCollide = false,
+		})
+		holoHousing.CanQuery = false
+
+		local holoCollar = _makePart({
+			name = "HoloProjectorCollar",
+			size = Vector3.new(0.28, 1.1, 1.1),
+			cf = holoProjectorCF * CFrame.new(0, 0.25, 0) * CFrame.Angles(0, 0, math.rad(90)),
+			color = brassAccent,
+			material = Enum.Material.Metal,
+			parent = procHolo,
+			canCollide = false,
+			shape = Enum.PartType.Cylinder,
+		})
+		holoCollar.CanQuery = false
+
+		local holoLens = _makePart({
+			name = "HoloProjectorLens",
+			size = Vector3.new(0.14, 0.78, 0.78),
+			cf = holoProjectorCF * CFrame.new(0, 0.38, 0) * CFrame.Angles(0, 0, math.rad(90)),
+			color = Color3.fromRGB(0, 230, 255),
+			material = Enum.Material.Neon,
+			parent = procHolo,
+			canCollide = false,
+			shape = Enum.PartType.Cylinder,
+		})
+		holoLens.CanQuery = false
+
+		local holoCone = _makePart({
+			name = "HoloProjectorField",
+			size = Vector3.new(1.5, 1.35, 1.35),
+			cf = holoProjectorCF * CFrame.new(0, 1.25, -0.08) * CFrame.Angles(0, 0, math.rad(90)),
+			color = Color3.fromRGB(0, 230, 255),
+			material = Enum.Material.ForceField,
+			parent = procHolo,
+			canCollide = false,
+			transparency = 0.74,
+			shape = Enum.PartType.Cylinder,
+		})
+		holoCone.CanQuery = false
+
+		local holoLightAnchor = _makePart({
+			name = "HoloProjectorLightAnchor",
+			size = Vector3.new(0.2, 0.2, 0.2),
+			cf = holoProjectorCF * CFrame.new(0, 0.45, 0),
+			color = Color3.fromRGB(0, 230, 255),
+			material = Enum.Material.SmoothPlastic,
+			parent = holoProjectorModel,
+			canCollide = false,
+			transparency = 1,
+		})
+		holoLightAnchor.CanQuery = false
+
+		local holoEmitterLight = Instance.new("PointLight")
+		holoEmitterLight.Name = "HoloEmitterLight"
+		holoEmitterLight.Color = Color3.fromRGB(0, 230, 255)
+		holoEmitterLight.Brightness = 1.4
+		holoEmitterLight.Range = 12
+		holoEmitterLight.Parent = holoLightAnchor
+
+		if AssetRegistry.cloneVisual(
+			AssetRegistry.NAMES.TelemetryHoloProjector,
+			holoProjectorCF,
+			holoProjectorModel,
+			{ anchored = true, canCollide = false }
+		) then
+			_hideModelParts(procHolo)
 		end
 	end
 
@@ -4922,6 +5089,107 @@ local function _buildWorld(): ()
 		arena,
 		{ anchored = true, canCollide = false }
 	)
+
+	-- PitRailgunCapacitorBank_West & PitRailgunCapacitorBank_East neben PitRailgun_West/East
+	table.clear(_railgunCapacitorBanks)
+	local bankSpecs: { { side: "West" | "East", pos: Vector3 } } = {
+		{ side = "West", pos = Vector3.new(-78, TitanConfig.DOCK_HEIGHT, -9.0) },
+		{ side = "East", pos = Vector3.new(78, TitanConfig.DOCK_HEIGHT, -9.0) },
+	}
+	for _, spec in ipairs(bankSpecs) do
+		local bankCF = CFrame.lookAt(spec.pos, Vector3.new(0, TitanConfig.DOCK_HEIGHT, 0))
+		local bankModel = Instance.new("Model")
+		bankModel.Name = "PitRailgunCapacitorBank_" .. spec.side
+		bankModel.Parent = arena
+
+		local procBank = Instance.new("Model")
+		procBank.Name = "ProceduralPitRailgunCapacitorBank"
+		procBank.Parent = bankModel
+
+		_makePart({
+			name = "CapacitorPlinth",
+			size = Vector3.new(5.6, 0.8, 4.2),
+			cf = bankCF * CFrame.new(0, 0.4, 0),
+			color = Color3.fromRGB(32, 37, 46),
+			material = Enum.Material.DiamondPlate,
+			parent = procBank,
+		})
+		_makePart({
+			name = "CapacitorHousing",
+			size = Vector3.new(4.8, 3.6, 3.2),
+			cf = bankCF * CFrame.new(0, 2.6, 0),
+			color = Color3.fromRGB(48, 56, 68),
+			material = Enum.Material.Metal,
+			parent = procBank,
+		})
+
+		local coils: { BasePart } = {}
+		local chargeBars: { BasePart } = {}
+		for idx = -1, 1 do
+			local bar = _makePart({
+				name = "CapacitorChargeBar_" .. tostring(idx + 2),
+				size = Vector3.new(0.45, 2.5, 0.25),
+				cf = bankCF * CFrame.new(idx * 1.15, 2.65, -1.65),
+				color = CAPACITOR_READY_COLOR,
+				material = Enum.Material.Neon,
+				parent = procBank,
+				canCollide = false,
+			})
+			bar.CanQuery = false
+			table.insert(chargeBars, bar)
+		end
+		for _, ox in ipairs({ -1.35, 1.35 }) do
+			local coil = _makePart({
+				name = "CapacitorCoil_" .. (if ox < 0 then "L" else "R"),
+				size = Vector3.new(1.4, 1.4, 1.4),
+				cf = bankCF * CFrame.new(ox, 5.05, 0) * CFrame.Angles(0, 0, math.rad(90)),
+				color = CAPACITOR_READY_COLOR,
+				material = Enum.Material.Neon,
+				parent = procBank,
+				canCollide = false,
+				shape = Enum.PartType.Cylinder,
+			})
+			coil.CanQuery = false
+			table.insert(coils, coil)
+		end
+
+		local lightAnchor = _makePart({
+			name = "CapacitorLightAnchor",
+			size = Vector3.new(0.2, 0.2, 0.2),
+			cf = bankCF * CFrame.new(0, 4.8, -1.2),
+			color = CAPACITOR_READY_COLOR,
+			material = Enum.Material.SmoothPlastic,
+			parent = bankModel,
+			canCollide = false,
+			transparency = 1,
+		})
+		lightAnchor.CanQuery = false
+
+		local bankLight = Instance.new("PointLight")
+		bankLight.Name = "CapacitorLight"
+		bankLight.Color = CAPACITOR_READY_COLOR
+		bankLight.Brightness = 3.0
+		bankLight.Range = 24
+		bankLight.Parent = lightAnchor
+
+		local clonedBank = AssetRegistry.cloneVisual(AssetRegistry.NAMES.PitRailgunCapacitorBank, bankCF, bankModel)
+		if clonedBank then
+			_hideModelParts(procBank)
+			for _, desc in ipairs(clonedBank:GetDescendants()) do
+				if desc:IsA("BasePart") and desc.Material == Enum.Material.Neon then
+					table.insert(coils, desc)
+				end
+			end
+		end
+
+		_railgunCapacitorBanks[spec.side] = {
+			side = spec.side,
+			state = "Ready",
+			coils = coils,
+			chargeBars = chargeBars,
+			light = bankLight,
+		}
+	end
 end
 
 function WorldBuilderService.setAerialBoosterRingHandler(handler: (Player, BasePart) -> ()): ()
@@ -5459,8 +5727,56 @@ function WorldBuilderService.updateTelemetryConsoleDisplay(snapshot: TelemetryCo
 	end
 end
 
+local function _applyCapacitorBankVisual(
+	entry: RailgunCapacitorBankEntry,
+	color: Color3,
+	brightness: number,
+	range: number,
+	activeBars: number
+): ()
+	for _, coil in ipairs(entry.coils) do
+		if coil.Parent then
+			coil.Color = color
+		end
+	end
+	for idx, bar in ipairs(entry.chargeBars) do
+		if bar.Parent then
+			if idx <= activeBars then
+				bar.Color = color
+				bar.Transparency = 0
+			else
+				bar.Color = CAPACITOR_IDLE_COLOR
+				bar.Transparency = 0.55
+			end
+		end
+	end
+	if entry.light.Parent then
+		entry.light.Color = color
+		entry.light.Brightness = brightness
+		entry.light.Range = range
+	end
+end
+
+function WorldBuilderService.setRailgunCapacitorState(state: RailgunCapacitorState, side: ("West" | "East")?): ()
+	for bankSide, entry in pairs(_railgunCapacitorBanks) do
+		if not side or bankSide == side then
+			entry.state = state
+			if state == "Idle" then
+				_applyCapacitorBankVisual(entry, CAPACITOR_IDLE_COLOR, 0.8, 14, 1)
+			elseif state == "Charging" then
+				_applyCapacitorBankVisual(entry, CAPACITOR_CHARGING_COLOR, 2.0, 20, 2)
+			elseif state == "Ready" then
+				_applyCapacitorBankVisual(entry, CAPACITOR_READY_COLOR, 3.0, 24, #entry.chargeBars)
+			elseif state == "Overcharged" then
+				_applyCapacitorBankVisual(entry, RESONANCE_ACTIVE_GOLD, 3.8, 30, #entry.chargeBars)
+			end
+		end
+	end
+end
+
 function WorldBuilderService.init(): ()
 	_buildWorld()
+	WorldBuilderService.setRailgunCapacitorState("Ready")
 	WorldBuilderService.updateTelemetryConsoleDisplay({})
 
 	-- Säure-Pegel, Schaden & Resonance-Node-Pulse Loop
@@ -5471,6 +5787,29 @@ function WorldBuilderService.init(): ()
 			for _, node in ipairs(_resonanceNodes) do
 				node.core.Color = pulseColor
 				node.light.Color = pulseColor
+			end
+		end
+		local overchargePulse: Color3? = nil
+		for _, entry in pairs(_railgunCapacitorBanks) do
+			if entry.state == "Overcharged" then
+				if not overchargePulse then
+					local alpha = 0.5 + 0.5 * math.sin(os.clock() * 7)
+					overchargePulse = CAPACITOR_READY_COLOR:Lerp(RESONANCE_ACTIVE_GOLD, alpha)
+				end
+				local c = overchargePulse :: Color3
+				for _, coil in ipairs(entry.coils) do
+					if coil.Parent then
+						coil.Color = c
+					end
+				end
+				for _, bar in ipairs(entry.chargeBars) do
+					if bar.Parent then
+						bar.Color = c
+					end
+				end
+				if entry.light.Parent then
+					entry.light.Color = c
+				end
 			end
 		end
 		local baseTarget = if _acidRising then TitanConfig.ACID_MAX_Y else TitanConfig.ACID_MIN_Y

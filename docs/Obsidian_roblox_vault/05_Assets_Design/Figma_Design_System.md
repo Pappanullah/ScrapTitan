@@ -53,11 +53,16 @@ figma_file: JuubDfACDqANXvU8ZThQgF
 
 ## Related Design Notes
 
-- [[Blender_Assets_Overview]] — 3D PBR Blender pipeline (67 `.fbx` hero assets)
-- [[06_Overhaul_Log]] — Visual & UI evolution across Overhauls 18–35
+- [[Blender_Assets_Overview]] — 3D PBR Blender pipeline (70 `.fbx` hero assets)
+- [[06_Overhaul_Log]] — Visual & UI evolution across Overhauls 18–36
 
 ## Overhaul 35 — Full Modal Suite & Tactical Radar Polish
 
 - **Remaining Modals Migrated:** [[CustomizationModal]] (`740x410`, `ACCENT_MAGENTA`, `createRarityCard` for Dock Skins & Achievements/Titles) and [[SettingsModal]] (`460x404`, `ACCENT_CYAN`, `createRarityCard` + `createTacticalButton` for Audio/VFX/Shake/Damage-Number toggles).
 - **HUD & Radar Polish:** Top-right `StyleTopBtn` (`◈ STYLE`) and `SettingsTopBtn` (`⚙`) unified to `BG_GLASS` + `46px` height in [[MainHud]]; [[MinimapHud]] upgraded to `BG_GLASS`, `ACCENT_CYAN` hairline stroke, inner range ring, and crosshairs.
+
+## Overhaul 36 — 15/15 Industrial Cyber-Salvage UI Completion
+
+- **100% UI Suite Coverage:** Migrated [[ActionFeedHud]] (`BG_GLASS`, `RADII.MD`/`SM`, `STROKES.HAIRLINE`, left `AccentStrip`, `TextTruncate.AtEnd`, zero-overlap `Y=76` right rail) and [[ComboBannerHud]] (`BG_GLASS`, `BG_VOID` text stroke, `STROKES.ACCENT`, collision-free `Y=196`).
+- **Micro-Polish & Telegraphing:** Fixed `RarityStrip` text offset (`+6px`) in [[SettingsModal]] and added `RailgunOverchargePill` (`⚡ RAILGUN OVERCHARGE BEREIT`) in [[MainHud]] during active `TitanStaggerState`.
 

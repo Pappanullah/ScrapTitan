@@ -166,9 +166,13 @@ function AdminTestService.runCombatLoopSmokeTest(player: Player): boolean
 
 	local setFloodlight = (WorldBuilderService :: any).setArenaFloodlightMode
 	local updatePylons = (WorldBuilderService :: any).updateArenaStatusPylons
+	local setCapacitorState = (WorldBuilderService :: any).setRailgunCapacitorState
 	local function _resetState(): ()
 		pcall(OverloadPhaseService.setForcedOverload, false)
 		pcall(WorldBuilderService.setResonanceNodesActive, false)
+		if type(setCapacitorState) == "function" then
+			pcall(setCapacitorState, "Ready")
+		end
 		if type(setFloodlight) == "function" then
 			pcall(setFloodlight, "Idle")
 		end
@@ -184,11 +188,22 @@ function AdminTestService.runCombatLoopSmokeTest(player: Player): boolean
 		assert(type(WorldBuilderService.setResonanceNodesActive) == "function", "WorldBuilderService.setResonanceNodesActive fehlt")
 		assert(type(setFloodlight) == "function", "WorldBuilderService.setArenaFloodlightMode fehlt")
 		assert(type(updatePylons) == "function", "WorldBuilderService.updateArenaStatusPylons fehlt")
+		assert(type(setCapacitorState) == "function", "WorldBuilderService.setRailgunCapacitorState fehlt")
 
-		-- Schritt 0: Workspace-Präsenzcheck (Overhaul 33 Props)
+		-- Schritt 0: Workspace-Präsenzcheck (Overhaul 33 / 35 / 36 Props)
 		assert(workspace:FindFirstChild("DockBridgeSpan_1", true) ~= nil, "Workspace.DockBridgeSpan_1 fehlt")
 		assert(workspace:FindFirstChild("OverheadCableGantry_1", true) ~= nil, "Workspace.OverheadCableGantry_1 fehlt")
-		assert(workspace:FindFirstChild("ArenaTelemetryConsole", true) ~= nil, "Workspace.ArenaTelemetryConsole fehlt")
+		local telemetryConsole = workspace:FindFirstChild("ArenaTelemetryConsole", true)
+		assert(telemetryConsole ~= nil, "Workspace.ArenaTelemetryConsole fehlt")
+		local telemetryGui = telemetryConsole:FindFirstChild("TelemetryConsoleGui", true)
+		assert(
+			telemetryGui ~= nil and telemetryGui:IsA("SurfaceGui") and telemetryGui.LightInfluence == 0,
+			"TelemetryConsoleGui fehlt oder LightInfluence ~= 0"
+		)
+		assert(workspace:FindFirstChild("PitRailgunCapacitorBank_West", true) ~= nil, "Workspace.PitRailgunCapacitorBank_West fehlt")
+		assert(workspace:FindFirstChild("PitRailgunCapacitorBank_East", true) ~= nil, "Workspace.PitRailgunCapacitorBank_East fehlt")
+		assert(workspace:FindFirstChild("TelemetryHoloProjector", true) ~= nil, "Workspace.TelemetryHoloProjector fehlt")
+		assert(workspace:FindFirstChild("DockRepairGantry", true) ~= nil, "Workspace.DockRepairGantry fehlt")
 
 		-- Schritt 1: Aerial-Fenster-Verlängerung
 		SalvageService.extendAerialWindow(player, 2.2, "BoosterRing")
@@ -197,10 +212,12 @@ function AdminTestService.runCombatLoopSmokeTest(player: Player): boolean
 		OverloadPhaseService.setForcedOverload(true)
 		assert(OverloadPhaseService.isActive() == true, "OverloadPhaseService.isActive() ~= true")
 		updatePylons("OVERLOAD PHASE", "SMOKE TEST ACTIVE", Color3.fromRGB(255, 110, 45))
+		setCapacitorState("Charging", "West")
 
-		-- Schritt 3: Stagger-Floodlight + Resonance-Nodes aktivieren + Pylon-Telemetrie
+		-- Schritt 3: Stagger-Floodlight + Resonance-Nodes + Railgun-Overcharge aktivieren
 		setFloodlight("Stagger")
 		WorldBuilderService.setResonanceNodesActive(true)
+		setCapacitorState("Overcharged")
 		updatePylons("RESONANCE STAGGER", "TITAN EXPOSED", Color3.fromRGB(0, 235, 255))
 
 		-- Schritt 4: Execution-Floodlight + Pylon-Telemetrie + kurzer Tick
@@ -212,6 +229,7 @@ function AdminTestService.runCombatLoopSmokeTest(player: Player): boolean
 		OverloadPhaseService.setForcedOverload(false)
 		assert(OverloadPhaseService.isActive() == false, "OverloadPhaseService.isActive() nach Reset ~= false")
 		WorldBuilderService.setResonanceNodesActive(false)
+		setCapacitorState("Ready")
 		setFloodlight("Idle")
 		updatePylons("ARENA STANDBY", "SYSTEMS NOMINAL", Color3.fromRGB(0, 235, 255))
 	end)
@@ -224,6 +242,7 @@ function AdminTestService.runCombatLoopSmokeTest(player: Player): boolean
 
 	print("O32_SMOKE_PASS")
 	print("O33_SMOKE_PASS")
+	print("O36_SMOKE_PASS")
 	return true
 end
 

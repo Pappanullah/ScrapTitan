@@ -74,6 +74,28 @@ local function _setResonanceNodesActive(active: boolean): ()
 	end
 end
 
+local function _syncRailgunCapacitorsForStagger(staggerActive: boolean): ()
+	if type((WorldBuilderService :: any).setRailgunCapacitorState) ~= "function" then
+		return
+	end
+	local railgunsFolder = workspace:FindFirstChild("PitRailguns")
+	for _, entry in ipairs({
+		{ side = "West", modelName = "PitRailgun_West" },
+		{ side = "East", modelName = "PitRailgun_East" },
+	}) do
+		local ready = true
+		if railgunsFolder then
+			local model = railgunsFolder:FindFirstChild(entry.modelName)
+			local prompt = if model then model:FindFirstChild("FireRailgunPrompt", true) else nil
+			if prompt and prompt:IsA("ProximityPrompt") then
+				ready = prompt.Enabled
+			end
+		end
+		local state = if not ready then "Charging" elseif staggerActive then "Overcharged" else "Ready"
+		(WorldBuilderService :: any).setRailgunCapacitorState(state, entry.side)
+	end
+end
+
 local function _setArenaFloodlightMode(mode: string): ()
 	if type((WorldBuilderService :: any).setArenaFloodlightMode) == "function" then
 		(WorldBuilderService :: any).setArenaFloodlightMode(mode)
@@ -113,6 +135,7 @@ local function _scheduleStaggerEnd(duration: number): ()
 	task.delay(duration, function()
 		if _staggerToken == token then
 			_setResonanceNodesActive(false)
+			_syncRailgunCapacitorsForStagger(false)
 			_restoreFloodlightMode()
 			_restoreArenaStatusPylons(false)
 			local endPayload: Remotes.TitanStaggerPayload = {
@@ -140,6 +163,7 @@ local function _resetStaggerState(): ()
 	_staggerToken += 1
 	_executionToken += 1
 	_setResonanceNodesActive(false)
+	_syncRailgunCapacitorsForStagger(false)
 	_restoreFloodlightMode()
 	_restoreArenaStatusPylons(true)
 	if wasActive then
@@ -653,6 +677,7 @@ function SalvageService.init(): ()
 						_lastBreachName = nil
 						_lastBreachAt = 0
 						_setResonanceNodesActive(true)
+						_syncRailgunCapacitorsForStagger(true)
 						_setArenaFloodlightMode("Stagger")
 						_setArenaStatusPylonPriority(
 							"Stagger",

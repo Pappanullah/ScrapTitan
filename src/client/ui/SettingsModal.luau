@@ -71,8 +71,8 @@ function SettingsModal.create(parent: Instance)
 		rowPad.Parent = row
 
 		local titleLbl = Instance.new("TextLabel")
-		titleLbl.Size = UDim2.new(1, -132, 0, 22)
-		titleLbl.Position = UDim2.fromOffset(0, 8)
+		titleLbl.Size = UDim2.new(1, -138, 0, 22)
+		titleLbl.Position = UDim2.fromOffset(6, 8)
 		titleLbl.BackgroundTransparency = 1
 		titleLbl.Font = Enum.Font.GothamBold
 		titleLbl.TextSize = 14
@@ -84,8 +84,8 @@ function SettingsModal.create(parent: Instance)
 		titleLbl.Parent = row
 
 		local descLbl = Instance.new("TextLabel")
-		descLbl.Size = UDim2.new(1, -132, 0, 16)
-		descLbl.Position = UDim2.fromOffset(0, 31)
+		descLbl.Size = UDim2.new(1, -138, 0, 16)
+		descLbl.Position = UDim2.fromOffset(6, 31)
 		descLbl.BackgroundTransparency = 1
 		descLbl.Font = Enum.Font.Gotham
 		descLbl.TextSize = 11

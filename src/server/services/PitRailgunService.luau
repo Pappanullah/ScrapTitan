@@ -13,9 +13,11 @@ local SalvageService = require(script.Parent:WaitForChild("SalvageService"))
 local SecurityAudit = require(script.Parent:WaitForChild("SecurityAudit"))
 local TitanShieldService = require(script.Parent:WaitForChild("TitanShieldService"))
 local TitanSpawnerService = require(script.Parent:WaitForChild("TitanSpawnerService"))
+local WorldBuilderService = require(script.Parent:WaitForChild("WorldBuilderService"))
 
 type RailgunTurret = {
 	name: string,
+	side: "West" | "East",
 	base: BasePart,
 	muzzlePos: Vector3,
 	indicatorPart: BasePart,
@@ -115,6 +117,18 @@ local function _setTurretReadyVisual(turret: RailgunTurret, ready: boolean): ()
 	turret.surfaceLabel.Text = if ready then "HEAVY RAILGUN\nBEREIT [E]" else "HEAVY RAILGUN\nLÄDT NACH..."
 	turret.surfaceLabel.TextColor3 = activeColor
 	turret.prompt.Enabled = ready
+
+	local capState: WorldBuilderService.RailgunCapacitorState = if not ready
+		then "Charging"
+		elseif SalvageService.isStaggerActive() then "Overcharged"
+		else "Ready"
+	WorldBuilderService.setRailgunCapacitorState(capState, turret.side)
+
+	if turret.side == "West" then
+		WorldBuilderService.updateTelemetryConsoleDisplay({ railgunWestReady = ready })
+	else
+		WorldBuilderService.updateTelemetryConsoleDisplay({ railgunEastReady = ready })
+	end
 end
 
 local function _handleFire(player: Player, turret: RailgunTurret): ()
@@ -482,6 +496,7 @@ local function _buildTurret(folder: Folder, name: string, turretPos: Vector3): R
 
 	local turret: RailgunTurret = {
 		name = name,
+		side = if name == "PitRailgun_West" then "West" else "East",
 		base = base,
 		muzzlePos = muzzlePos,
 		indicatorPart = indicatorPart,
@@ -511,6 +526,11 @@ function PitRailgunService.init(): ()
 	for _, spec in ipairs(TURRET_SPECS) do
 		table.insert(_turrets, _buildTurret(folder, spec.name, spec.pos))
 	end
+	WorldBuilderService.setRailgunCapacitorState(if SalvageService.isStaggerActive() then "Overcharged" else "Ready")
+	WorldBuilderService.updateTelemetryConsoleDisplay({
+		railgunWestReady = true,
+		railgunEastReady = true,
+	})
 
 	Players.PlayerRemoving:Connect(function(player: Player)
 		_limiter.clear(player)

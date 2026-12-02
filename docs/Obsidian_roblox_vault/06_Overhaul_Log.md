@@ -4,9 +4,15 @@ layer: docs
 status: active
 ---
 
-# ScrapTitan Overhaul Log (18–35)
+# ScrapTitan Overhaul Log (18–36)
 
-> Chronological architecture log of AAA Overhauls 18 through 35. Return to [[00_Dashboard]].
+> Chronological architecture log of AAA Overhauls 18 through 36. Return to [[00_Dashboard]].
+
+## Overhaul 36 — Railgun Capacitor Charge Sync, 100% Industrial UI Suite, Overcharge Telegraph VFX & 70 Blender PBR Assets
+- **World Hero Hooks & Railgun Capacitor Sync:** Integrated `PitRailgunCapacitorBank_West`/`East` (`setRailgunCapacitorState` for `Idle`/`Charging`/`Ready`/`Overcharged`), `TelemetryHoloProjector` above `ArenaTelemetryConsole`, and `DockRepairGantry` in [[WorldBuilderService]], synced unidirectionally from [[PitRailgunService]] and [[SalvageService]], plus `O36_SMOKE_PASS` in [[AdminTestService]].
+- **100% Industrial Cyber-Salvage UI Suite (15/15):** Migrated [[ActionFeedHud]] and [[ComboBannerHud]] to `BG_GLASS` / `STROKES` / `RADII`, fixed `RarityStrip` text padding in [[SettingsModal]], and added `RailgunOverchargePill` in [[MainHud]].
+- **Railgun Overcharge Telegraph VFX & Audio:** Added pooled Gold-Cyan targeting beams (`MAX_RAILGUN_CHARGE_BEAMS = 4 <= 24`, `LowVfxMode`/`DisableCameraShake`-guarded, `0 GetDescendants()` in `Heartbeat`) + `playRailgunCharge()` (`rbxasset://sounds/`, `MuteAudio`-guarded) in [[CombatVfxController]] and [[AudioEngineController]].
+- **70 Blender PBR Assets:** Modeled and exported `TitanCoreExtractionPod.fbx`, `PitAerialRingPylon.fbx`, and `BazaarContractTerminal.fbx` via Blender 5.3 MCP and registered them in [[AssetRegistry]] and [[Blender_Assets_Overview]].
 
 ## Overhaul 35 — 3D Diegetic Telemetry Dashboard, Full Modal Suite Polish, Core Lock-On Telegraphing & 67 Blender PBR Assets
 - **3D Diegetic Telemetry Dashboard (`ArenaTelemetryConsole`):** Upgraded `TelemetryConsoleGui` (`LightInfluence = 0`, `PixelsPerStud = 64`) in [[WorldBuilderService]] into a 3-zone live dashboard (Titan HP bar + parts/core status, Phase/Resonance/Mutator badge, and Geysir/Railgun/Co-op readiness strip) driven unidirectionally by [[TitanSpawnerService]], [[OverloadPhaseService]], and [[SalvageService]].

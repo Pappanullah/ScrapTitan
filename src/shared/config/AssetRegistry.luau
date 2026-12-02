@@ -79,6 +79,9 @@ AssetRegistry.NAMES = table.freeze({
 	TelemetryHoloProjector = "TelemetryHoloProjector",
 	PitRailgunCapacitorBank = "PitRailgunCapacitorBank",
 	DockRepairGantry = "DockRepairGantry",
+	TitanCoreExtractionPod = "TitanCoreExtractionPod",
+	PitAerialRingPylon = "PitAerialRingPylon",
+	BazaarContractTerminal = "BazaarContractTerminal",
 })
 
 export type CloneVisualOptions = {

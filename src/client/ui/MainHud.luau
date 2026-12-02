@@ -1722,6 +1722,40 @@ function MainHud.init(
 	aerialBarFill.Parent = aerialBarTrack
 	Instance.new("UICorner", aerialBarFill).CornerRadius = UDim.new(0, 2)
 
+	-- 5a2. Railgun Overcharge Indicator Pill (above Gadget Hotbar during TitanStaggerState)
+	local railgunOverchargePill = Instance.new("Frame")
+	railgunOverchargePill.Name = "RailgunOverchargePill"
+	railgunOverchargePill.AnchorPoint = Vector2.new(0.5, 1)
+	railgunOverchargePill.Position = UDim2.new(0.5, 0, 1, -100)
+	railgunOverchargePill.Size = UDim2.fromOffset(252, 26)
+	railgunOverchargePill.BackgroundColor3 = UiTheme.COLORS.BG_GLASS
+	railgunOverchargePill.BackgroundTransparency = 0.08
+	railgunOverchargePill.Visible = false
+	railgunOverchargePill.ZIndex = 13
+	railgunOverchargePill.Parent = screenGui
+	Instance.new("UICorner", railgunOverchargePill).CornerRadius = UiTheme.RADII.MD
+
+	local railgunOverchargeStroke = Instance.new("UIStroke")
+	railgunOverchargeStroke.Color = UiTheme.COLORS.ACCENT_GOLD
+	railgunOverchargeStroke.Thickness = UiTheme.STROKES.ACCENT
+	railgunOverchargeStroke.Transparency = 0.12
+	railgunOverchargeStroke.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+	railgunOverchargeStroke.Parent = railgunOverchargePill
+
+	local railgunOverchargeLabel = Instance.new("TextLabel")
+	railgunOverchargeLabel.Name = "RailgunOverchargeLabel"
+	railgunOverchargeLabel.Size = UDim2.new(1, -16, 1, 0)
+	railgunOverchargeLabel.Position = UDim2.fromOffset(8, 0)
+	railgunOverchargeLabel.BackgroundTransparency = 1
+	railgunOverchargeLabel.Font = Enum.Font.GothamBlack
+	railgunOverchargeLabel.TextSize = 12
+	railgunOverchargeLabel.TextScaled = false
+	railgunOverchargeLabel.TextColor3 = UiTheme.COLORS.ACCENT_GOLD
+	railgunOverchargeLabel.Text = "⚡ RAILGUN OVERCHARGE BEREIT"
+	railgunOverchargeLabel.TextTruncate = Enum.TextTruncate.AtEnd
+	railgunOverchargeLabel.ZIndex = 14
+	railgunOverchargeLabel.Parent = railgunOverchargePill
+
 	-- 5b. Bottom Keybind & Season-XP Strip
 	local keybindStrip = Instance.new("Frame")
 	keybindStrip.Name = "KeybindSeasonXpStrip"
@@ -2051,10 +2085,78 @@ function MainHud.init(
 		aerialReadyPill.AnchorPoint = Vector2.new(0.5, 1)
 		aerialReadyPill.Position = UDim2.new(0.5, 0, 1, safeBottomOffset)
 	end
+	local function _layoutRailgunOverchargePill(): ()
+		if not railgunOverchargePill.Visible then
+			return
+		end
+		local cam = Workspace.CurrentCamera
+		local vpSize = if cam then cam.ViewportSize else Vector2.new(1280, 720)
+		local scale = math.max(uiScale.Scale, 0.01)
+		local guiHeight = if screenGui.AbsoluteSize.Y > 0
+			then (screenGui.AbsoluteSize.Y / scale)
+			else (vpSize.Y / scale)
+		local guiWidth = if screenGui.AbsoluteSize.X > 0
+			then (screenGui.AbsoluteSize.X / scale)
+			else (vpSize.X / scale)
+
+		local topSafeY = 108
+		if titanStaggerBar.Visible then
+			topSafeY = math.max(topSafeY, titanStaggerBar.Position.Y.Offset + 32)
+		elseif breachLinkPill.Visible then
+			topSafeY = math.max(topSafeY, breachLinkPill.Position.Y.Offset + 28)
+		end
+		local tutVisible, _, tutBottom = _getTutorialBannerBounds()
+		if tutVisible then
+			topSafeY = math.max(topSafeY, tutBottom + 8)
+		end
+		if titanShieldPill.Visible then
+			topSafeY = math.max(topSafeY, titanShieldPill.Position.Y.Offset + 30)
+		end
+		if overloadPhasePill.Visible then
+			topSafeY = math.max(topSafeY, overloadPhasePill.Position.Y.Offset + 18)
+		end
+		if overheatZonePill.Visible and overheatZonePill.AnchorPoint.X == 0.5 then
+			topSafeY = math.max(topSafeY, overheatZonePill.Position.Y.Offset + 18)
+		end
+		if alarmBanner.Visible then
+			topSafeY = math.max(topSafeY, alarmBanner.Position.Y.Offset + 32)
+		end
+		if worldEventPill.Visible then
+			topSafeY = math.max(topSafeY, worldEventPill.Position.Y.Offset + 30)
+		end
+
+		local stackOffset = -100
+		if coopSynergyPill.Visible then
+			stackOffset = math.min(stackOffset, -142)
+		end
+		if bossWarnPill.Visible then
+			stackOffset = math.min(stackOffset, -188)
+		end
+		if aerialReadyPill.Visible and aerialReadyPill.AnchorPoint.X == 0.5 then
+			stackOffset = math.min(stackOffset, aerialReadyPill.Position.Y.Offset - 36)
+		end
+
+		local pillHeight = 26
+		local pillTopY = guiHeight + stackOffset - pillHeight
+		if pillTopY < topSafeY and guiWidth >= 1160 then
+			local leftDockY = if overheatZonePill.Visible and overheatZonePill.AnchorPoint.X == 1 then -76 else -44
+			railgunOverchargePill.AnchorPoint = Vector2.new(1, 1)
+			railgunOverchargePill.Position = UDim2.new(0.5, -222, 1, leftDockY)
+			return
+		end
+
+		local safeBottomOffset = if pillTopY < topSafeY
+			then math.min(-100, math.floor(topSafeY + pillHeight - guiHeight))
+			else stackOffset
+		railgunOverchargePill.AnchorPoint = Vector2.new(0.5, 1)
+		railgunOverchargePill.Position = UDim2.new(0.5, 0, 1, safeBottomOffset)
+	end
+
 	local _layoutFinisherBanner: (() -> ())? = nil
 	_onViewportResize = function(): ()
 		_layoutTopBanners()
 		_layoutAerialReadyPill()
+		_layoutRailgunOverchargePill()
 		if _layoutFinisherBanner then
 			_layoutFinisherBanner()
 		end
@@ -2062,11 +2164,15 @@ function MainHud.init(
 
 	local function _layoutBottomPills(): ()
 		_layoutAerialReadyPill()
+		_layoutRailgunOverchargePill()
 		local toastOffsetY = if bossWarnPill.Visible
 			then -222
 			elseif coopSynergyPill.Visible then -172
 			elseif aerialReadyPill.Visible and aerialReadyPill.AnchorPoint.X == 0.5 then -138
 			else -134
+		if railgunOverchargePill.Visible and railgunOverchargePill.AnchorPoint.X == 0.5 then
+			toastOffsetY = math.min(toastOffsetY, railgunOverchargePill.Position.Y.Offset - 34)
+		end
 		toastLbl.Position = UDim2.new(0.5, -230, 1, toastOffsetY)
 	end
 
@@ -3239,10 +3345,11 @@ function MainHud.init(
 			staggerFillTween = nil
 		end
 		breachLinkEndsAt = 0
-		local changed = titanStaggerBar.Visible or breachLinkPill.Visible
+		local changed = titanStaggerBar.Visible or breachLinkPill.Visible or railgunOverchargePill.Visible
 		titanStaggerBar.Visible = false
 		titanStaggerScale.Scale = 1
 		breachLinkPill.Visible = false
+		railgunOverchargePill.Visible = false
 		if changed then
 			_layoutTopBanners()
 			_layoutBottomPills()
@@ -3295,6 +3402,7 @@ function MainHud.init(
 			titanStaggerFill.Size = UDim2.fromScale(1, 1)
 			titanStaggerScale.Scale = 1.12
 			titanStaggerBar.Visible = true
+			railgunOverchargePill.Visible = true
 			_layoutTopBanners()
 			_layoutBottomPills()
 
@@ -3318,6 +3426,7 @@ function MainHud.init(
 				if staggerToken == myToken and titanStaggerBar.Visible then
 					titanStaggerBar.Visible = false
 					titanStaggerScale.Scale = 1
+					railgunOverchargePill.Visible = false
 					staggerFillTween = nil
 					_layoutTopBanners()
 					_layoutBottomPills()
@@ -3328,6 +3437,7 @@ function MainHud.init(
 
 		titanStaggerBar.Visible = false
 		titanStaggerScale.Scale = 1
+		railgunOverchargePill.Visible = false
 		if payload.linkCount == 1 then
 			local linkDur = math.clamp(payload.duration or 3.5, 0.5, 15.0)
 			breachLinkDuration = linkDur

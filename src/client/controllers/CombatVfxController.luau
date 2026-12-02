@@ -22,6 +22,7 @@ type AudioEngineLike = {
 	playSpotlightSweep: ((string) -> ())?,
 	playCoreLockOn: (() -> ())?,
 	playTelemetryPing: (() -> ())?,
+	playRailgunCharge: (() -> ())?,
 }
 
 type GeyserVisualMode = "Idle" | "Telegraph" | "Active"
@@ -51,6 +52,7 @@ local MAX_STAGGER_RINGS = 24
 local MAX_SMELTER_SPARKS = 24
 local MAX_EXECUTION_RINGS = 24
 local MAX_LOCKON_RINGS = 24
+local MAX_RAILGUN_CHARGE_BEAMS = 4
 local STAGGER_HITSTOP_DURATION = 0.06
 local STAGGER_HITSTOP_FOV = 64
 local STAGGER_KICK_FOV = 77
@@ -129,6 +131,8 @@ local _overloadLockOnActive = false
 local _staggerLockOnActive = false
 local _lockOnPulseConn: RBXScriptConnection? = nil
 local _lockOnPulseTime = 0
+local _railgunChargeBeamConn: RBXScriptConnection? = nil
+local _railgunChargePulseTime = 0
 local _finisherToken = 0
 local _finisherTweens: { Tween } = {}
 local _finisherParts: { Instance } = {}
@@ -1990,6 +1994,240 @@ local function _refreshLockOnIndicators(): ()
 	_updateLockOnPulseLoop()
 end
 
+type RailgunChargeBeam = {
+	outerBeam: Part,
+	innerBeam: Part,
+	muzzleLight: PointLight,
+	sourceModel: Model?,
+	sourcePart: BasePart?,
+	targetModel: Model?,
+	targetPart: BasePart?,
+	active: boolean,
+}
+
+local _railgunChargeBeamPool: { RailgunChargeBeam } = {}
+
+local function _ensureRailgunChargeBeam(index: number): RailgunChargeBeam
+	local existing = _railgunChargeBeamPool[index]
+	if existing then
+		return existing
+	end
+
+	local outerBeam = Instance.new("Part")
+	outerBeam.Name = "RailgunChargeBeamOuter_" .. tostring(index)
+	outerBeam.Shape = Enum.PartType.Cylinder
+	outerBeam.Material = Enum.Material.Neon
+	outerBeam.Color = Color3.fromRGB(48, 240, 255)
+	outerBeam.Anchored = true
+	outerBeam.CanCollide = false
+	outerBeam.CanQuery = false
+	outerBeam.CanTouch = false
+	outerBeam.CastShadow = false
+	outerBeam.Transparency = 1
+
+	local innerBeam = Instance.new("Part")
+	innerBeam.Name = "RailgunChargeBeamInner_" .. tostring(index)
+	innerBeam.Shape = Enum.PartType.Cylinder
+	innerBeam.Material = Enum.Material.Neon
+	innerBeam.Color = Color3.fromRGB(255, 212, 70)
+	innerBeam.Anchored = true
+	innerBeam.CanCollide = false
+	innerBeam.CanQuery = false
+	innerBeam.CanTouch = false
+	innerBeam.CastShadow = false
+	innerBeam.Transparency = 1
+
+	local muzzleLight = Instance.new("PointLight")
+	muzzleLight.Name = "RailgunChargeBeamLight"
+	muzzleLight.Color = Color3.fromRGB(255, 212, 70)
+	muzzleLight.Brightness = 0
+	muzzleLight.Range = 14
+	muzzleLight.Parent = innerBeam
+
+	local entry: RailgunChargeBeam = {
+		outerBeam = outerBeam,
+		innerBeam = innerBeam,
+		muzzleLight = muzzleLight,
+		sourceModel = nil,
+		sourcePart = nil,
+		targetModel = nil,
+		targetPart = nil,
+		active = false,
+	}
+	_railgunChargeBeamPool[index] = entry
+	return entry
+end
+
+local function _deactivateRailgunChargeBeams(): ()
+	if _railgunChargeBeamConn then
+		_railgunChargeBeamConn:Disconnect()
+		_railgunChargeBeamConn = nil
+	end
+	for _, entry in ipairs(_railgunChargeBeamPool) do
+		entry.active = false
+		entry.sourceModel = nil
+		entry.sourcePart = nil
+		entry.targetModel = nil
+		entry.targetPart = nil
+		entry.muzzleLight.Brightness = 0
+		if entry.outerBeam.Parent then
+			entry.outerBeam.Parent = nil
+		end
+		if entry.innerBeam.Parent then
+			entry.innerBeam.Parent = nil
+		end
+	end
+end
+
+local function _resolveRailgunOriginPart(railgunModel: Model): BasePart?
+	local breech = railgunModel:FindFirstChild("Breech")
+	if breech and breech:IsA("BasePart") then
+		return breech
+	end
+	local base = railgunModel:FindFirstChild("Base")
+	if base and base:IsA("BasePart") then
+		return base
+	end
+	return railgunModel.PrimaryPart
+end
+
+local function _activateRailgunChargeBeams(): ()
+	if _isLowVfx() then
+		_deactivateRailgunChargeBeams()
+		return
+	end
+
+	local titanModel = Workspace:FindFirstChild("ActiveTitan")
+	if not titanModel or not titanModel:IsA("Model") then
+		_deactivateRailgunChargeBeams()
+		return
+	end
+
+	local railgunsFolder = Workspace:FindFirstChild("PitRailguns")
+	if not railgunsFolder then
+		_deactivateRailgunChargeBeams()
+		return
+	end
+
+	local targetCore = titanModel:FindFirstChild("TitanCore")
+	local targetPart: BasePart? = if targetCore and targetCore:IsA("BasePart")
+		then targetCore
+		else titanModel.PrimaryPart
+
+	local railgunNames: { string } = { "PitRailgun_West", "PitRailgun_East" }
+	local folder = _ensureVfxFolder()
+	local activeCount = 0
+
+	for i = 1, math.min(#railgunNames, MAX_RAILGUN_CHARGE_BEAMS) do
+		local modelInst = railgunsFolder:FindFirstChild(railgunNames[i])
+		if modelInst and modelInst:IsA("Model") then
+			activeCount += 1
+			local entry = _ensureRailgunChargeBeam(activeCount)
+			entry.sourceModel = modelInst
+			entry.sourcePart = _resolveRailgunOriginPart(modelInst)
+			entry.targetModel = titanModel
+			entry.targetPart = targetPart
+			entry.active = true
+			entry.outerBeam.Parent = folder
+			entry.innerBeam.Parent = folder
+		end
+	end
+
+	for i = activeCount + 1, #_railgunChargeBeamPool do
+		local unused = _railgunChargeBeamPool[i]
+		if unused then
+			unused.active = false
+			unused.sourceModel = nil
+			unused.sourcePart = nil
+			unused.targetModel = nil
+			unused.targetPart = nil
+			unused.muzzleLight.Brightness = 0
+			if unused.outerBeam.Parent then
+				unused.outerBeam.Parent = nil
+			end
+			if unused.innerBeam.Parent then
+				unused.innerBeam.Parent = nil
+			end
+		end
+	end
+
+	if activeCount == 0 then
+		_deactivateRailgunChargeBeams()
+		return
+	end
+
+	if _railgunChargeBeamConn then
+		return
+	end
+
+	_railgunChargePulseTime = 0
+	_railgunChargeBeamConn = RunService.Heartbeat:Connect(function(dt: number)
+		if _isLowVfx() or not _staggerLockOnActive then
+			_deactivateRailgunChargeBeams()
+			return
+		end
+
+		_railgunChargePulseTime += dt
+		local shakeAllowed = _localPlayer:GetAttribute("DisableCameraShake") ~= true
+		local pulseWave = if shakeAllowed then 0.5 + 0.5 * math.sin(_railgunChargePulseTime * 7.5) else 0.5
+		local stillActive = false
+
+		for _, entry in ipairs(_railgunChargeBeamPool) do
+			if entry.active then
+				local sourceModel = entry.sourceModel
+				local targetModel = entry.targetModel
+				if not sourceModel or not sourceModel.Parent or not targetModel or not targetModel.Parent then
+					entry.active = false
+					entry.sourceModel = nil
+					entry.sourcePart = nil
+					entry.targetModel = nil
+					entry.targetPart = nil
+					entry.muzzleLight.Brightness = 0
+					if entry.outerBeam.Parent then
+						entry.outerBeam.Parent = nil
+					end
+					if entry.innerBeam.Parent then
+						entry.innerBeam.Parent = nil
+					end
+				else
+					local sourcePart = entry.sourcePart
+					local cachedTargetPart = entry.targetPart
+					local originPos = if sourcePart and sourcePart.Parent
+						then sourcePart.Position + Vector3.new(0, 1.4, 0)
+						else sourceModel:GetPivot().Position + Vector3.new(0, 1.4, 0)
+					local targetPos = if cachedTargetPart and cachedTargetPart.Parent
+						then cachedTargetPart.Position
+						else targetModel:GetPivot().Position
+
+					local delta = targetPos - originPos
+					local dist = delta.Magnitude
+					if dist >= 0.1 then
+						stillActive = true
+						local mid = (originPos + targetPos) * 0.5
+						local beamCFrame = CFrame.lookAt(mid, targetPos) * CFrame.Angles(0, math.rad(90), 0)
+						local outerWidth = if shakeAllowed then (0.30 + pulseWave * 0.14) else 0.32
+						local innerWidth = if shakeAllowed then (0.12 + pulseWave * 0.06) else 0.13
+
+						entry.outerBeam.Size = Vector3.new(dist, outerWidth, outerWidth)
+						entry.outerBeam.CFrame = beamCFrame
+						entry.outerBeam.Transparency = if shakeAllowed then (0.58 + (1 - pulseWave) * 0.18) else 0.64
+
+						entry.innerBeam.Size = Vector3.new(dist, innerWidth, innerWidth)
+						entry.innerBeam.CFrame = beamCFrame
+						entry.innerBeam.Transparency = if shakeAllowed then (0.36 + (1 - pulseWave) * 0.16) else 0.44
+
+						entry.muzzleLight.Brightness = if shakeAllowed then (1.4 + pulseWave * 1.2) else 1.5
+					end
+				end
+			end
+		end
+
+		if not stillActive then
+			_deactivateRailgunChargeBeams()
+		end
+	end)
+end
+
 local function _handleOverloadPhaseState(payload: Remotes.OverloadPhasePayload): ()
 	if type(payload) ~= "table" then
 		return
@@ -2205,6 +2443,7 @@ local function _handleTitanStaggerState(payload: { active: boolean, duration: nu
 		local wasStaggerActive = _staggerLockOnActive
 		_staggerLockOnActive = true
 		_refreshLockOnIndicators()
+		_activateRailgunChargeBeams()
 
 		local audioEngine = _getAudioEngine()
 		if audioEngine then
@@ -2216,6 +2455,9 @@ local function _handleTitanStaggerState(payload: { active: boolean, duration: nu
 			end
 			if not wasStaggerActive and audioEngine.playCoreLockOn then
 				audioEngine.playCoreLockOn()
+			end
+			if not wasStaggerActive and audioEngine.playRailgunCharge then
+				audioEngine.playRailgunCharge()
 			end
 		end
 
@@ -2286,6 +2528,7 @@ local function _handleTitanStaggerState(payload: { active: boolean, duration: nu
 		end
 	else
 		_staggerLockOnActive = false
+		_deactivateRailgunChargeBeams()
 		if not _overloadLockOnActive then
 			_deactivateLockOnIndicators()
 		end
@@ -3159,6 +3402,16 @@ function CombatVfxController.init(): ()
 		end
 		_overloadLockOnActive = false
 		_staggerLockOnActive = false
+		_deactivateRailgunChargeBeams()
+		for i, entry in ipairs(_railgunChargeBeamPool) do
+			if entry.outerBeam.Parent then
+				entry.outerBeam:Destroy()
+			end
+			if entry.innerBeam.Parent then
+				entry.innerBeam:Destroy()
+			end
+			_railgunChargeBeamPool[i] = nil :: any
+		end
 		_deactivateLockOnIndicators()
 		for i, entry in ipairs(_lockOnPool) do
 			if entry.outerRing.Parent then

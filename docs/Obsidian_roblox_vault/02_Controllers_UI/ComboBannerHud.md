@@ -3,12 +3,12 @@ tags: [client, ui]
 layer: client
 status: active
 source: src/client/ui/ComboBannerHud.luau
-loc: 115
+loc: 134
 ---
 
 # ComboBannerHud
 
-> **Layer:** Client UI Module | **Source:** `src/client/ui/ComboBannerHud.luau` | **LOC:** 115 | **Dashboard:** [[00_Dashboard]]
+> **Layer:** Client UI Module | **Source:** `src/client/ui/ComboBannerHud.luau` | **LOC:** 134 | **Dashboard:** [[00_Dashboard]]
 
 ## Dependencies (`require`)
 
@@ -25,6 +25,7 @@ loc: 115
 
 ## Remotes Listened (`OnClientEvent`)
 
+- [[AerialBoostState]] (`OnClientEvent`)
 - [[StateSync]] (`OnClientEvent`)
 
 ## Public API

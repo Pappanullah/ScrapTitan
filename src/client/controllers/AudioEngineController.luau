@@ -1013,6 +1013,24 @@ function AudioEngineController.playCoreLockOn(): ()
 	end)
 end
 
+function AudioEngineController.playRailgunCharge(): ()
+	if _isAudioMuted() or not _running then
+		return
+	end
+
+	AudioEngineController.pulseHaptic(0.32, 0.12)
+
+	-- Rising capacitor charge hum + harmonic targeting sweep (built-in rbxasset://sounds/ only)
+	_playOneShot2DSound(SOUND_FOOTSTEPS, 0.18, 1.65, 0.30, 0.08)
+	_playTweened2DSound("RailgunChargeHum", SOUND_ROCKET, 0.16, 0.42, 1.35, 0.72, 1.15, {
+		distortionLevel = 0.12,
+		reverbWetLevel = -10,
+	})
+	_playTweened2DSound("RailgunChargeSweep", SOUND_PING, 0.14, 0.85, 2.35, 0.65, 1.05, {
+		reverbWetLevel = -8,
+	})
+end
+
 function AudioEngineController.playTelemetryPing(): ()
 	if _isAudioMuted() or not _running then
 		return
