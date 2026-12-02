@@ -60,4 +60,4 @@ MainHud.init(
 	end
 )
 
-print(string.format("[ScrapTitan/Client] %s v%s — Overhaul 32 Arena Spotlight Sync, UI Hardening & Bazaar Landmarks bereit.", GameInfo.NAME, GameInfo.VERSION))
+print(string.format("[ScrapTitan/Client] %s v%s — Overhaul 33 Spotlight Sweep Audio, Diegetic Telemetry & Dock Bridges bereit.", GameInfo.NAME, GameInfo.VERSION))

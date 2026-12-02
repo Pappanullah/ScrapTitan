@@ -4,9 +4,15 @@ layer: docs
 status: active
 ---
 
-# ScrapTitan Overhaul Log (18–32)
+# ScrapTitan Overhaul Log (18–33)
 
-> Chronological architecture log of AAA Overhauls 18 through 32. Return to [[00_Dashboard]].
+> Chronological architecture log of AAA Overhauls 18 through 33. Return to [[00_Dashboard]].
+
+## Overhaul 33 — Diegetic Arena Telemetry, Smooth Spotlight Sweeps, Dock Bridges & 64 Blender Assets
+- **Diegetic Arena Telemetry (`ArenaStatusPylon_1..2`):** Cached `_arenaStatusPylons` and exported `updateArenaStatusPylons(title, detail, accentColor)` in [[WorldBuilderService]], driven unidirectionally by [[TitanSpawnerService]], [[OverloadPhaseService]], and [[SalvageService]].
+- **Smooth Spotlight Sweeps & Audio Stinger:** Replaced hard spotlight snaps in [[WorldBuilderService]] with token-guarded `TweenService` sweeps (`0.45s` `Cubic` CFrame, `0.35s` `Quad` light/lens), paired with `playSpotlightSweep(mode)` (`rbxasset://sounds/`, `MuteAudio`-guarded) in [[AudioEngineController]] and [[CombatVfxController]].
+- **Dock Bridges, Cable Gantries, Console & Smoke Test:** Added `DockBridgeSpan_1..4`, `OverheadCableGantry_1..4`, and `ArenaTelemetryConsole` (`LightInfluence = 0`) in [[WorldBuilderService]], plus `O33_SMOKE_PASS` verification in [[AdminTestService]].
+- **64 Blender PBR Assets:** Added `DockBridgeSpan`, `OverheadCableGantry`, and `ArenaTelemetryConsole` in [[AssetRegistry]] and [[Blender_Assets_Overview]].
 
 ## Overhaul 32 — Arena Spotlight Sync, Bazaar Gate Arch, Pit Entry Ramps & Combat Smoke Test
 - **ARENA SPOTLIGHT SYNC:** Cached `_arenaFloodlights` (`Idle`, `Overload` pulse, `Stagger` cyan-gold `lookAt` titan focus, `Execution` 2.2s victory flash) in [[WorldBuilderService]], driven unidirectionally by [[OverloadPhaseService]] & [[SalvageService]].

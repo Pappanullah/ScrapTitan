@@ -852,6 +852,13 @@ function TitanSpawnerService.spawnTitan(forcedClassId: TitanConfig.TitanClassId?
 	if type(wbAny.updateMutatorBeacons) == "function" then
 		wbAny.updateMutatorBeacons(_currentMutator.accentColor)
 	end
+	if type((WorldBuilderService :: any).updateArenaStatusPylons) == "function" then
+		(WorldBuilderService :: any).updateArenaStatusPylons(
+			"TITAN AKTIV",
+			classDef.displayName .. " · 100% HP",
+			Color3.fromRGB(70, 230, 255)
+		)
+	end
 
 	_broadcastTitanState()
 	_broadcastCannonState()

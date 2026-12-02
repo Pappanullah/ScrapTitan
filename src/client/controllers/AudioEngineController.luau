@@ -953,6 +953,46 @@ function AudioEngineController.playOverheatCut(position: Vector3?): ()
 	end
 end
 
+function AudioEngineController.playSpotlightSweep(mode: string): ()
+	if _isAudioMuted() or not _running then
+		return
+	end
+
+	local isOverload = mode == "Overload"
+
+	-- Mechanical relay clack + deep spotlight servo/sub-sweep (built-in rbxasset://sounds/ only)
+	_playOneShot2DSound(SOUND_FOOTSTEPS, if isOverload then 0.34 else 0.28, if isOverload then 1.85 else 1.55, 0.35, 0.12)
+	_playOneShot2DSound(SOUND_COLLIDE, if isOverload then 0.26 else 0.22, if isOverload then 2.45 else 2.15, 0.35, 0.18)
+
+	_playTweened2DSound(
+		"SpotlightServoSweep",
+		SOUND_ROCKET,
+		if isOverload then 0.30 else 0.24,
+		if isOverload then 0.55 else 0.48,
+		if isOverload then 0.92 else 0.78,
+		0.42,
+		0.95,
+		{
+			distortionLevel = 0.14,
+			pitchOctave = 0.75,
+			reverbWetLevel = -10,
+		}
+	)
+	_playTweened2DSound(
+		"SpotlightSubSweep",
+		SOUND_BASS,
+		if isOverload then 0.38 else 0.32,
+		if isOverload then 0.68 else 0.58,
+		if isOverload then 0.38 else 0.32,
+		0.48,
+		1.05,
+		{
+			pitchOctave = 0.65,
+			reverbWetLevel = -8,
+		}
+	)
+end
+
 function AudioEngineController.init(): ()
 	if _initialized then
 		return

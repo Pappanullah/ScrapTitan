@@ -126,4 +126,4 @@ CoopExtractionService.init()
 OverloadPhaseService.init()
 ContractService.init()
 
-print(string.format("[ScrapTitan/Server] %s v%s — Overhaul 32 Arena Spotlight Sync, Bazaar Gate Arch, Pit Entry Ramps, Combat Smoke Test & 61 Blender Assets bereit.", GameInfo.NAME, GameInfo.VERSION))
+print(string.format("[ScrapTitan/Server] %s v%s — Overhaul 33 Diegetic Arena Telemetry, Smooth Spotlight Sweeps, Dock Bridges & 64 Blender Assets bereit.", GameInfo.NAME, GameInfo.VERSION))

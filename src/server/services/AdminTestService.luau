@@ -148,9 +148,9 @@ local function _handleCommand(player: Player, rawMsg: string): ()
 		end
 		local passed = AdminTestService.runCombatLoopSmokeTest(player)
 		if passed then
-			PlayerDataService.sendToast(player, "QA: O32_SMOKE_PASS", Color3.fromRGB(110, 255, 145))
+			PlayerDataService.sendToast(player, "QA: O33_SMOKE_PASS", Color3.fromRGB(110, 255, 145))
 		else
-			PlayerDataService.sendToast(player, "QA: O32_SMOKE_FAIL (siehe Output)", Color3.fromRGB(255, 95, 95))
+			PlayerDataService.sendToast(player, "QA: O33_SMOKE_FAIL (siehe Output)", Color3.fromRGB(255, 95, 95))
 		end
 	end
 end
@@ -160,16 +160,20 @@ function AdminTestService.runCombatLoopSmokeTest(player: Player): boolean
 		return false
 	end
 	if typeof(player) ~= "Instance" or not player:IsA("Player") then
-		warn("O32_SMOKE_FAIL: Ungültiger Player für Smoke-Test")
+		warn("O33_SMOKE_FAIL: Ungültiger Player für Smoke-Test")
 		return false
 	end
 
 	local setFloodlight = (WorldBuilderService :: any).setArenaFloodlightMode
+	local updatePylons = (WorldBuilderService :: any).updateArenaStatusPylons
 	local function _resetState(): ()
 		pcall(OverloadPhaseService.setForcedOverload, false)
 		pcall(WorldBuilderService.setResonanceNodesActive, false)
 		if type(setFloodlight) == "function" then
 			pcall(setFloodlight, "Idle")
+		end
+		if type(updatePylons) == "function" then
+			pcall(updatePylons, "ARENA STANDBY", "SYSTEMS NOMINAL", Color3.fromRGB(0, 235, 255))
 		end
 	end
 
@@ -179,20 +183,29 @@ function AdminTestService.runCombatLoopSmokeTest(player: Player): boolean
 		assert(type(OverloadPhaseService.isActive) == "function", "OverloadPhaseService.isActive fehlt")
 		assert(type(WorldBuilderService.setResonanceNodesActive) == "function", "WorldBuilderService.setResonanceNodesActive fehlt")
 		assert(type(setFloodlight) == "function", "WorldBuilderService.setArenaFloodlightMode fehlt")
+		assert(type(updatePylons) == "function", "WorldBuilderService.updateArenaStatusPylons fehlt")
+
+		-- Schritt 0: Workspace-Präsenzcheck (Overhaul 33 Props)
+		assert(workspace:FindFirstChild("DockBridgeSpan_1", true) ~= nil, "Workspace.DockBridgeSpan_1 fehlt")
+		assert(workspace:FindFirstChild("OverheadCableGantry_1", true) ~= nil, "Workspace.OverheadCableGantry_1 fehlt")
+		assert(workspace:FindFirstChild("ArenaTelemetryConsole", true) ~= nil, "Workspace.ArenaTelemetryConsole fehlt")
 
 		-- Schritt 1: Aerial-Fenster-Verlängerung
 		SalvageService.extendAerialWindow(player, 2.2, "BoosterRing")
 
-		-- Schritt 2: Erzwungene Overload-Phase + Aktiv-Assertion
+		-- Schritt 2: Erzwungene Overload-Phase + Aktiv-Assertion + Pylon-Telemetrie
 		OverloadPhaseService.setForcedOverload(true)
 		assert(OverloadPhaseService.isActive() == true, "OverloadPhaseService.isActive() ~= true")
+		updatePylons("OVERLOAD PHASE", "SMOKE TEST ACTIVE", Color3.fromRGB(255, 110, 45))
 
-		-- Schritt 3: Stagger-Floodlight + Resonance-Nodes aktivieren
+		-- Schritt 3: Stagger-Floodlight + Resonance-Nodes aktivieren + Pylon-Telemetrie
 		setFloodlight("Stagger")
 		WorldBuilderService.setResonanceNodesActive(true)
+		updatePylons("RESONANCE STAGGER", "TITAN EXPOSED", Color3.fromRGB(0, 235, 255))
 
-		-- Schritt 4: Execution-Floodlight + kurzer Tick
+		-- Schritt 4: Execution-Floodlight + Pylon-Telemetrie + kurzer Tick
 		setFloodlight("Execution")
+		updatePylons("STAGGER EXECUTION", "CRITICAL WINDOW", Color3.fromRGB(255, 65, 95))
 		task.wait(0.15)
 
 		-- Schritt 5: Sauberer Reset
@@ -200,15 +213,17 @@ function AdminTestService.runCombatLoopSmokeTest(player: Player): boolean
 		assert(OverloadPhaseService.isActive() == false, "OverloadPhaseService.isActive() nach Reset ~= false")
 		WorldBuilderService.setResonanceNodesActive(false)
 		setFloodlight("Idle")
+		updatePylons("ARENA STANDBY", "SYSTEMS NOMINAL", Color3.fromRGB(0, 235, 255))
 	end)
 
 	if not ok then
 		_resetState()
-		warn("O32_SMOKE_FAIL: " .. tostring(err))
+		warn("O33_SMOKE_FAIL: " .. tostring(err))
 		return false
 	end
 
 	print("O32_SMOKE_PASS")
+	print("O33_SMOKE_PASS")
 	return true
 end
 

@@ -3,14 +3,14 @@ tags: [service, server]
 layer: server
 status: active
 source: src/server/services/OverloadPhaseService.luau
-loc: 573
+loc: 581
 security_audit: false
 player_removing_cleanup: true
 ---
 
 # OverloadPhaseService
 
-> **Layer:** Server Service | **Source:** `src/server/services/OverloadPhaseService.luau` | **LOC:** 573 | **Dashboard:** [[00_Dashboard]]
+> **Layer:** Server Service | **Source:** `src/server/services/OverloadPhaseService.luau` | **LOC:** 581 | **Dashboard:** [[00_Dashboard]]
 
 ## Security & Lifecycle
 

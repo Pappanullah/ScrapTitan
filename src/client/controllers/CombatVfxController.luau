@@ -18,6 +18,7 @@ type AudioEngineLike = {
 	playOverchargedRailgun: ((Vector3?) -> ())?,
 	playStaggerExecution: (() -> ())?,
 	playOverheatCut: ((Vector3?) -> ())?,
+	playSpotlightSweep: ((string) -> ())?,
 }
 
 type GeyserVisualMode = "Idle" | "Telegraph" | "Active"
@@ -118,6 +119,7 @@ local _geyserPositions: { [number]: Vector3 } = {}
 local _geysers: { [number]: GeyserAssembly } = {}
 local _geyserPulseConn: RBXScriptConnection? = nil
 local _geyserPulseTime = 0
+local _lastOverloadActive = false
 local _finisherToken = 0
 local _finisherTweens: { Tween } = {}
 local _finisherParts: { Instance } = {}
@@ -1749,6 +1751,15 @@ local function _handleOverloadPhaseState(payload: Remotes.OverloadPhasePayload):
 		return
 	end
 
+	local overloadActive = payload.active == true
+	if not _lastOverloadActive and overloadActive then
+		local audioEngine = _getAudioEngine()
+		if audioEngine and audioEngine.playSpotlightSweep then
+			audioEngine.playSpotlightSweep("Overload")
+		end
+	end
+	_lastOverloadActive = overloadActive
+
 	local activeMap: { [number]: boolean } = {}
 	if type(payload.geyserIndices) == "table" then
 		for _, idx in ipairs(payload.geyserIndices) do
@@ -1936,8 +1947,13 @@ local function _handleTitanStaggerState(payload: { active: boolean, duration: nu
 
 	if payload.active == true then
 		local audioEngine = _getAudioEngine()
-		if audioEngine and audioEngine.playResonanceStagger then
-			audioEngine.playResonanceStagger()
+		if audioEngine then
+			if audioEngine.playResonanceStagger then
+				audioEngine.playResonanceStagger()
+			end
+			if audioEngine.playSpotlightSweep then
+				audioEngine.playSpotlightSweep("Stagger")
+			end
 		end
 
 		if not _isLowVfx() then

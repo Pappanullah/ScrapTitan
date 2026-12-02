@@ -58,6 +58,20 @@ local function _restoreFloodlightMode(): ()
 	_setArenaFloodlightMode(if OverloadPhaseService.isActive() then "Overload" else "Idle")
 end
 
+local function _updateArenaStatusPylons(title: string, subtitle: string, color: Color3): ()
+	if type((WorldBuilderService :: any).updateArenaStatusPylons) == "function" then
+		(WorldBuilderService :: any).updateArenaStatusPylons(title, subtitle, color)
+	end
+end
+
+local function _restoreArenaStatusPylons(): ()
+	if OverloadPhaseService.isActive() then
+		_updateArenaStatusPylons("⚠ OVERLOAD-PHASE", "REAKTOR-HITZE +25% · GEYSIRE AKTIV", Color3.fromRGB(255, 105, 32))
+	else
+		_updateArenaStatusPylons("TITAN AKTIV", "ARENA NOMINAL · BEREIT", Color3.fromRGB(70, 230, 255))
+	end
+end
+
 local function _scheduleStaggerEnd(duration: number): ()
 	_staggerToken += 1
 	local token = _staggerToken
@@ -65,6 +79,7 @@ local function _scheduleStaggerEnd(duration: number): ()
 		if _staggerToken == token then
 			_setResonanceNodesActive(false)
 			_restoreFloodlightMode()
+			_restoreArenaStatusPylons()
 			local endPayload: Remotes.TitanStaggerPayload = {
 				active = false,
 				duration = 0,
@@ -88,6 +103,7 @@ local function _resetStaggerState(): ()
 	_staggerToken += 1
 	_setResonanceNodesActive(false)
 	_restoreFloodlightMode()
+	_restoreArenaStatusPylons()
 	if wasActive then
 		local payload: Remotes.TitanStaggerPayload = {
 			active = false,
@@ -143,6 +159,7 @@ function SalvageService.damageTitanPartWithExecution(
 			}
 			Remotes.get("TitanCollapseFinisher"):FireAllClients(finisherPayload)
 			_setArenaFloodlightMode("Execution")
+			_updateArenaStatusPylons("💥 STAGGER EXECUTION", "+35% BONUS-LOOT GESICHERT", Color3.fromRGB(255, 215, 75))
 			Remotes.get("ActionFeed"):FireAllClients({
 				text = string.format(
 					"⚡ STAGGER EXECUTION! %s sichert %s Kern (+35%% Schrottwert & +$%d)!",
@@ -533,6 +550,7 @@ function SalvageService.init(): ()
 						_lastBreachAt = 0
 						_setResonanceNodesActive(true)
 						_setArenaFloodlightMode("Stagger")
+						_updateArenaStatusPylons("⚡ RESONANCE STAGGER", "1.5× SCHADEN · RAILGUN OVERCHARGE", Color3.fromRGB(90, 245, 255))
 						_scheduleStaggerEnd(3.0)
 						local activePayload: Remotes.TitanStaggerPayload = {
 							active = true,

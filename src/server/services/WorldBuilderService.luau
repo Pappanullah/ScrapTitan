@@ -3,6 +3,7 @@
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
+local TweenService = game:GetService("TweenService")
 local Workspace = game:GetService("Workspace")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
@@ -62,14 +63,42 @@ local _pitPowerConduitLights: { PointLight } = {}
 
 export type ArenaFloodlightMode = "Idle" | "Overload" | "Stagger" | "Execution"
 
+type ArenaStatusPylonEntry = {
+	statusTitleLabel: TextLabel,
+	statusDetailLabel: TextLabel,
+	beaconPart: BasePart,
+	pointLight: PointLight,
+}
+local _arenaStatusPylons: { ArenaStatusPylonEntry } = {}
+
 type ArenaFloodlightEntry = {
 	headPart: BasePart,
 	baseCFrame: CFrame,
 	spotLight: SpotLight,
 	lensPart: BasePart,
+	headTween: Tween?,
+	lightTween: Tween?,
+	lensTween: Tween?,
 }
 local _arenaFloodlights: { ArenaFloodlightEntry } = {}
 local _arenaFloodlightToken = 0
+local FLOODLIGHT_HEAD_TWEEN_INFO = TweenInfo.new(0.45, Enum.EasingStyle.Cubic, Enum.EasingDirection.Out)
+local FLOODLIGHT_LIGHT_TWEEN_INFO = TweenInfo.new(0.35, Enum.EasingStyle.Quad, Enum.EasingDirection.Out)
+
+local function _cancelFloodlightTweens(entry: ArenaFloodlightEntry): ()
+	if entry.headTween then
+		entry.headTween:Cancel()
+		entry.headTween = nil
+	end
+	if entry.lightTween then
+		entry.lightTween:Cancel()
+		entry.lightTween = nil
+	end
+	if entry.lensTween then
+		entry.lensTween:Cancel()
+		entry.lensTween = nil
+	end
+end
 
 local STEAM_GEYSER_RADIUS = 46
 local STEAM_GEYSER_Y = 1.2
@@ -1278,6 +1307,7 @@ local function _buildBlackMarketHub(arena: Folder): ()
 	end
 
 	-- 2 ArenaStatusPylon_1..2 links & rechts vom Bazaar-Eingang
+	table.clear(_arenaStatusPylons)
 	for pylonIdx, px in ipairs({ -11.5, 11.5 }) do
 		local pylonPos = Vector3.new(px, hubTopY, -146.0)
 		local pylonCF = CFrame.lookAt(pylonPos, Vector3.new(0, hubTopY, -132.0))
@@ -1348,15 +1378,27 @@ local function _buildBlackMarketHub(arena: Folder): ()
 		sStroke.Thickness = 3
 		sStroke.Parent = sBg
 
-		local sLbl = Instance.new("TextLabel")
-		sLbl.Size = UDim2.fromScale(0.92, 0.84)
-		sLbl.Position = UDim2.fromScale(0.04, 0.08)
-		sLbl.BackgroundTransparency = 1
-		sLbl.Text = "ARENA STATUS: ONLINE"
-		sLbl.TextColor3 = Color3.fromRGB(0, 235, 255)
-		sLbl.TextScaled = true
-		sLbl.Font = Enum.Font.GothamBold
-		sLbl.Parent = sBg
+		local statusTitleLabel = Instance.new("TextLabel")
+		statusTitleLabel.Name = "StatusTitleLabel"
+		statusTitleLabel.Size = UDim2.fromScale(0.92, 0.44)
+		statusTitleLabel.Position = UDim2.fromScale(0.04, 0.08)
+		statusTitleLabel.BackgroundTransparency = 1
+		statusTitleLabel.Text = "ARENA STATUS: ONLINE"
+		statusTitleLabel.TextColor3 = Color3.fromRGB(0, 235, 255)
+		statusTitleLabel.TextScaled = true
+		statusTitleLabel.Font = Enum.Font.GothamBold
+		statusTitleLabel.Parent = sBg
+
+		local statusDetailLabel = Instance.new("TextLabel")
+		statusDetailLabel.Name = "StatusDetailLabel"
+		statusDetailLabel.Size = UDim2.fromScale(0.92, 0.38)
+		statusDetailLabel.Position = UDim2.fromScale(0.04, 0.54)
+		statusDetailLabel.BackgroundTransparency = 1
+		statusDetailLabel.Text = "SYSTEMS NOMINAL · STANDBY"
+		statusDetailLabel.TextColor3 = Color3.fromRGB(205, 225, 240)
+		statusDetailLabel.TextScaled = true
+		statusDetailLabel.Font = Enum.Font.GothamMedium
+		statusDetailLabel.Parent = sBg
 
 		-- Cyan-Gold-Signalspitze
 		_makePart({
@@ -1386,8 +1428,129 @@ local function _buildBlackMarketHub(arena: Folder): ()
 		spireLight.Brightness = 1.6
 		spireLight.Parent = spireBeacon
 
+		table.insert(_arenaStatusPylons, {
+			statusTitleLabel = statusTitleLabel,
+			statusDetailLabel = statusDetailLabel,
+			beaconPart = spireBeacon,
+			pointLight = spireLight,
+		})
+
 		if AssetRegistry.cloneVisual(AssetRegistry.NAMES.ArenaStatusPylon, pylonCF, pylonModel) then
 			_hideModelParts(procPylon)
+		end
+	end
+
+	-- Schräges Industrie-Diagnosepult (ArenaTelemetryConsole) am Bazaar-Eingang zwischen ArenaStatusPylon_1..2
+	do
+		local consolePos = Vector3.new(0, hubTopY, -146.5)
+		local consoleCF = CFrame.lookAt(consolePos, Vector3.new(0, hubTopY, -132.0))
+
+		local consoleModel = Instance.new("Model")
+		consoleModel.Name = "ArenaTelemetryConsole"
+		consoleModel.Parent = hub
+
+		local procConsole = Instance.new("Model")
+		procConsole.Name = "ProceduralArenaTelemetryConsole"
+		procConsole.Parent = consoleModel
+
+		_makePart({
+			name = "ConsoleBasePlinth",
+			size = Vector3.new(4.2, 0.45, 2.4),
+			cf = consoleCF * CFrame.new(0, 0.225, 0),
+			color = steelDark,
+			material = Enum.Material.DiamondPlate,
+			parent = procConsole,
+		})
+		_makePart({
+			name = "ConsolePedestal",
+			size = Vector3.new(3.4, 2.2, 1.6),
+			cf = consoleCF * CFrame.new(0, 1.55, 0.1),
+			color = steelMid,
+			material = Enum.Material.Metal,
+			parent = procConsole,
+		})
+
+		local deskCF = consoleCF * CFrame.new(0, 2.85, -0.25) * CFrame.Angles(math.rad(-28), 0, 0)
+		_makePart({
+			name = "ConsoleDeskHousing",
+			size = Vector3.new(4.4, 2.3, 0.5),
+			cf = deskCF,
+			color = steelDark,
+			material = Enum.Material.Metal,
+			parent = procConsole,
+		})
+		for _, sideSign in ipairs({ -1, 1 }) do
+			local trim = _makePart({
+				name = "ConsoleSideTrim_" .. tostring(sideSign),
+				size = Vector3.new(0.2, 2.4, 0.56),
+				cf = deskCF * CFrame.new(sideSign * 2.25, 0, 0),
+				color = brassAccent,
+				material = Enum.Material.Metal,
+				parent = procConsole,
+				canCollide = false,
+			})
+			trim.CanQuery = false
+		end
+
+		local consoleScreen = _makePart({
+			name = "ConsoleScreen",
+			size = Vector3.new(3.9, 1.9, 0.12),
+			cf = deskCF * CFrame.new(0, 0, -0.26),
+			color = Color3.fromRGB(10, 18, 28),
+			material = Enum.Material.SmoothPlastic,
+			parent = procConsole,
+			canCollide = false,
+		})
+		consoleScreen.CanQuery = false
+
+		local telemetryGui = Instance.new("SurfaceGui")
+		telemetryGui.Name = "TelemetryConsoleGui"
+		telemetryGui.Face = Enum.NormalId.Front
+		telemetryGui.LightInfluence = 0
+		telemetryGui.SizingMode = Enum.SurfaceGuiSizingMode.PixelsPerStud
+		telemetryGui.PixelsPerStud = 40
+		telemetryGui.Parent = consoleScreen
+
+		local tBg = Instance.new("Frame")
+		tBg.Size = UDim2.fromScale(1, 1)
+		tBg.BackgroundColor3 = Color3.fromRGB(10, 18, 28)
+		tBg.BorderSizePixel = 0
+		tBg.Parent = telemetryGui
+
+		local tStroke = Instance.new("UIStroke")
+		tStroke.Color = Color3.fromRGB(0, 225, 255)
+		tStroke.Thickness = 3
+		tStroke.Parent = tBg
+
+		local tHeader = Instance.new("TextLabel")
+		tHeader.Size = UDim2.fromScale(0.92, 0.42)
+		tHeader.Position = UDim2.fromScale(0.04, 0.08)
+		tHeader.BackgroundTransparency = 1
+		tHeader.Text = "SYSTEM TELEMETRY · 60Hz"
+		tHeader.TextColor3 = Color3.fromRGB(0, 235, 255)
+		tHeader.TextScaled = true
+		tHeader.Font = Enum.Font.GothamBold
+		tHeader.Parent = tBg
+
+		local tSub = Instance.new("TextLabel")
+		tSub.Size = UDim2.fromScale(0.92, 0.36)
+		tSub.Position = UDim2.fromScale(0.04, 0.54)
+		tSub.BackgroundTransparency = 1
+		tSub.Text = "PIT CORE · DOCK GRID · FLOODLIGHT BUS"
+		tSub.TextColor3 = Color3.fromRGB(255, 190, 70)
+		tSub.TextScaled = true
+		tSub.Font = Enum.Font.GothamMedium
+		tSub.Parent = tBg
+
+		local consoleLight = Instance.new("PointLight")
+		consoleLight.Name = "ConsoleScreenLight"
+		consoleLight.Color = Color3.fromRGB(0, 225, 255)
+		consoleLight.Range = 12
+		consoleLight.Brightness = 1.2
+		consoleLight.Parent = consoleScreen
+
+		if AssetRegistry.cloneVisual(AssetRegistry.NAMES.ArenaTelemetryConsole, consoleCF, consoleModel) then
+			_hideModelParts(procConsole)
 		end
 	end
 
@@ -2520,7 +2683,261 @@ local function _buildPitFloodlightTowers(arena: Folder): ()
 	end
 end
 
+local function _buildDockBridgeSpans(arena: Folder): ()
+	local bridgeRadius = 127
+	local bridgeY = TitanConfig.DOCK_HEIGHT - 0.35
+	local spanLength = 22
+	local spanWidth = 10
+	local darkSteel = Color3.fromRGB(44, 50, 60)
+	local midSteel = Color3.fromRGB(78, 86, 98)
+	local deckSteel = Color3.fromRGB(108, 116, 128)
+	local hazardYellow = Color3.fromRGB(245, 190, 35)
+	local hazardBlack = Color3.fromRGB(26, 28, 34)
+
+	for i = 1, 4 do
+		local ang = ((i - 1) / 4) * math.pi * 2 + math.pi * 0.125
+		local dir = Vector3.new(math.cos(ang), 0, math.sin(ang))
+		local bridgeCF = CFrame.lookAt(dir * bridgeRadius + Vector3.new(0, bridgeY, 0), Vector3.new(0, bridgeY, 0))
+
+		local bridgeModel = Instance.new("Model")
+		bridgeModel.Name = "DockBridgeSpan_" .. tostring(i)
+		bridgeModel.Parent = arena
+
+		local procBridge = Instance.new("Model")
+		procBridge.Name = "ProceduralDockBridgeSpan"
+		procBridge.Parent = bridgeModel
+
+		-- Geriffelte Stahl-Deckplatte (CanCollide = true)
+		local bridgeDeck = _makePart({
+			name = "BridgeDeckPlate",
+			size = Vector3.new(spanWidth, 0.7, spanLength),
+			cf = bridgeCF,
+			color = deckSteel,
+			material = Enum.Material.DiamondPlate,
+			parent = procBridge,
+			canCollide = true,
+		})
+
+		-- Unterseitige Stützträger (2 Längs-I-Träger + 4 Querträger)
+		for _, sideSign in ipairs({ -1, 1 }) do
+			local girder = _makePart({
+				name = "UndersideGirder_" .. tostring(sideSign),
+				size = Vector3.new(0.65, 1.35, spanLength - 1.0),
+				cf = bridgeCF * CFrame.new(sideSign * (spanWidth * 0.5 - 1.1), -1.02, 0),
+				color = darkSteel,
+				material = Enum.Material.Metal,
+				parent = procBridge,
+				canCollide = false,
+			})
+			girder.CanQuery = false
+		end
+		for crossIdx = 1, 4 do
+			local zOff = -spanLength * 0.375 + (crossIdx - 1) * (spanLength * 0.25)
+			local crossBeam = _makePart({
+				name = "UndersideCrossBeam_" .. tostring(crossIdx),
+				size = Vector3.new(spanWidth - 1.4, 0.75, 0.55),
+				cf = bridgeCF * CFrame.new(0, -0.85, zOff),
+				color = midSteel,
+				material = Enum.Material.Metal,
+				parent = procBridge,
+				canCollide = false,
+			})
+			crossBeam.CanQuery = false
+		end
+
+		-- Beidseitige Fachwerk-Geländer mit Warnstreifen
+		for sideIdx, sideSign in ipairs({ -1, 1 }) do
+			local railX = sideSign * (spanWidth * 0.5 - 0.35)
+			_makePart({
+				name = "TrussTopRail_" .. tostring(sideIdx),
+				size = Vector3.new(0.4, 0.35, spanLength),
+				cf = bridgeCF * CFrame.new(railX, 3.25, 0),
+				color = midSteel,
+				material = Enum.Material.Metal,
+				parent = procBridge,
+				canCollide = true,
+			})
+
+			local segCount = 6
+			local segLen = spanLength / segCount
+			for segIdx = 1, segCount do
+				local zOff = -spanLength * 0.5 + (segIdx - 0.5) * segLen
+				local curb = _makePart({
+					name = string.format("BridgeHazardCurb_%d_%d", sideIdx, segIdx),
+					size = Vector3.new(0.48, 0.45, segLen - 0.12),
+					cf = bridgeCF * CFrame.new(railX, 0.55, zOff),
+					color = if segIdx % 2 == 1 then hazardYellow else hazardBlack,
+					material = Enum.Material.Metal,
+					parent = procBridge,
+					canCollide = false,
+				})
+				curb.CanQuery = false
+			end
+
+			for postIdx = 0, 4 do
+				local zOff = -spanLength * 0.45 + postIdx * (spanLength * 0.225)
+				local post = _makePart({
+					name = string.format("TrussPost_%d_%d", sideIdx, postIdx),
+					size = Vector3.new(0.36, 2.7, 0.36),
+					cf = bridgeCF * CFrame.new(railX, 1.75, zOff),
+					color = darkSteel,
+					material = Enum.Material.Metal,
+					parent = procBridge,
+					canCollide = false,
+				})
+				post.CanQuery = false
+
+				if postIdx < 4 then
+					local diagZ = zOff + spanLength * 0.1125
+					local diag = _makePart({
+						name = string.format("TrussDiagonal_%d_%d", sideIdx, postIdx),
+						size = Vector3.new(0.24, 0.24, spanLength * 0.26),
+						cf = bridgeCF * CFrame.new(railX, 1.85, diagZ) * CFrame.Angles(math.rad(if postIdx % 2 == 0 then 28 else -28), 0, 0),
+						color = midSteel,
+						material = Enum.Material.Metal,
+						parent = procBridge,
+						canCollide = false,
+					})
+					diag.CanQuery = false
+				end
+			end
+		end
+
+		if AssetRegistry.cloneVisual(AssetRegistry.NAMES.DockBridgeSpan, bridgeCF, bridgeModel) then
+			_hideModelParts(procBridge)
+			bridgeDeck.CanCollide = true
+		end
+	end
+end
+
+local function _buildOverheadCableGantries(arena: Folder): ()
+	local gantryRadius = TitanConfig.PIT_RADIUS + 1.5
+	local baseY = TitanConfig.DOCK_HEIGHT
+	local halfSpan = 11.0
+	local archHeight = 14.5
+	local darkSteel = Color3.fromRGB(40, 46, 56)
+	local midSteel = Color3.fromRGB(68, 76, 88)
+	local cableDark = Color3.fromRGB(22, 24, 30)
+	local amberLightColor = Color3.fromRGB(255, 175, 48)
+
+	for i = 1, 4 do
+		local ang = ((i - 1) / 4) * math.pi * 2
+		local dir = Vector3.new(math.cos(ang), 0, math.sin(ang))
+		local gantryCF = CFrame.lookAt(dir * gantryRadius + Vector3.new(0, baseY, 0), Vector3.new(0, baseY, 0))
+
+		local gantryModel = Instance.new("Model")
+		gantryModel.Name = "OverheadCableGantry_" .. tostring(i)
+		gantryModel.Parent = arena
+
+		local procGantry = Instance.new("Model")
+		procGantry.Name = "ProceduralOverheadCableGantry"
+		procGantry.Parent = gantryModel
+
+		-- Linker & rechter Stützpfeiler + warme Amber-Positionsleuchten
+		for sideIdx, sideSign in ipairs({ -1, 1 }) do
+			local legX = sideSign * halfSpan
+			_makePart({
+				name = "GantryBasePlinth_" .. tostring(sideIdx),
+				size = Vector3.new(2.8, 1.0, 2.8),
+				cf = gantryCF * CFrame.new(legX, 0.5, 0),
+				color = darkSteel,
+				material = Enum.Material.DiamondPlate,
+				parent = procGantry,
+			})
+			_makePart({
+				name = "GantryPillar_" .. tostring(sideIdx),
+				size = Vector3.new(1.5, archHeight - 1.0, 1.5),
+				cf = gantryCF * CFrame.new(legX, archHeight * 0.5 + 0.5, 0),
+				color = midSteel,
+				material = Enum.Material.Metal,
+				parent = procGantry,
+			})
+
+			local beaconPart = _makePart({
+				name = "GantryAmberBeacon_" .. tostring(sideIdx),
+				size = Vector3.new(0.85, 0.85, 0.85),
+				cf = gantryCF * CFrame.new(legX, archHeight + 1.85, 0),
+				color = amberLightColor,
+				material = Enum.Material.Neon,
+				parent = procGantry,
+				canCollide = false,
+			})
+			beaconPart.CanQuery = false
+
+			local amberLight = Instance.new("PointLight")
+			amberLight.Name = "GantryAmberLight"
+			amberLight.Color = amberLightColor
+			amberLight.Range = 24
+			amberLight.Brightness = 1.6
+			amberLight.Parent = beaconPart
+		end
+
+		-- Stahl-Trägerbogen (Untergurt + Obergurt + Fachwerk-Streben)
+		local lowerChord = _makePart({
+			name = "GantryLowerBeam",
+			size = Vector3.new(halfSpan * 2 + 2.4, 0.9, 1.8),
+			cf = gantryCF * CFrame.new(0, archHeight - 0.5, 0),
+			color = darkSteel,
+			material = Enum.Material.Metal,
+			parent = procGantry,
+			canCollide = false,
+		})
+		lowerChord.CanQuery = false
+
+		local upperChord = _makePart({
+			name = "GantryUpperBeam",
+			size = Vector3.new(halfSpan * 2 + 1.6, 0.75, 1.5),
+			cf = gantryCF * CFrame.new(0, archHeight + 1.15, 0),
+			color = midSteel,
+			material = Enum.Material.Metal,
+			parent = procGantry,
+			canCollide = false,
+		})
+		upperChord.CanQuery = false
+
+		for strutIdx = -4, 4 do
+			local xOff = strutIdx * 2.4
+			local vStrut = _makePart({
+				name = "GantryTrussStrut_" .. tostring(strutIdx),
+				size = Vector3.new(0.35, 1.65, 0.35),
+				cf = gantryCF * CFrame.new(xOff, archHeight + 0.32, 0),
+				color = midSteel,
+				material = Enum.Material.Metal,
+				parent = procGantry,
+				canCollide = false,
+			})
+			vStrut.CanQuery = false
+		end
+
+		-- Hängende Energiekabel (CanCollide = false)
+		for cableIdx, zOff in ipairs({ -0.55, 0.55 }) do
+			for segIdx = -3, 3 do
+				local xPos = segIdx * 2.8
+				local sag = (1 - (segIdx * segIdx) / 12) * 1.65
+				local tilt = math.rad(segIdx * 6)
+				local cable = _makePart({
+					name = string.format("HangingPowerCable_%d_%d", cableIdx, segIdx),
+					size = Vector3.new(3.0, 0.28, 0.28),
+					cf = gantryCF * CFrame.new(xPos, archHeight - 1.25 - sag, zOff) * CFrame.Angles(0, 0, tilt),
+					color = cableDark,
+					material = Enum.Material.Metal,
+					parent = procGantry,
+					canCollide = false,
+				})
+				cable.CanQuery = false
+			end
+		end
+
+		if AssetRegistry.cloneVisual(AssetRegistry.NAMES.OverheadCableGantry, gantryCF, gantryModel) then
+			_hideModelParts(procGantry)
+		end
+	end
+end
+
 local function _buildArenaFloodlightTowers(arena: Folder): ()
+	for _, entry in ipairs(_arenaFloodlights) do
+		_cancelFloodlightTweens(entry)
+	end
 	table.clear(_arenaFloodlights)
 	local outerRadius = 125.5
 	local baseY = TitanConfig.DOCK_HEIGHT
@@ -2652,6 +3069,9 @@ local function _buildArenaFloodlightTowers(arena: Folder): ()
 			baseCFrame = headCF,
 			spotLight = spotLight,
 			lensPart = emitterLens,
+			headTween = nil,
+			lightTween = nil,
+			lensTween = nil,
 		})
 
 		if AssetRegistry.cloneVisual(AssetRegistry.NAMES.ArenaFloodlightTower, baseCF, towerModel) then
@@ -3740,6 +4160,10 @@ local function _buildWorld(): ()
 		})
 	end
 
+	-- 4 Schwerlast-Verbindungsbrücken zwischen Dock-Ring & Arena-Sektoren + 4 Überkopf-Kabelbrücken über Pit-Zugängen
+	_buildDockBridgeSpans(arena)
+	_buildOverheadCableGantries(arena)
+
 	-- EBENE 3: Black Market Hub
 	_buildBlackMarketHub(arena)
 
@@ -4349,6 +4773,24 @@ function WorldBuilderService.setPitGratesOverheated(active: boolean): ()
 	end
 end
 
+function WorldBuilderService.updateArenaStatusPylons(title: string, detail: string, accentColor: Color3): ()
+	for _, pylon in ipairs(_arenaStatusPylons) do
+		if pylon.statusTitleLabel.Parent then
+			pylon.statusTitleLabel.Text = title
+			pylon.statusTitleLabel.TextColor3 = accentColor
+		end
+		if pylon.statusDetailLabel.Parent then
+			pylon.statusDetailLabel.Text = detail
+		end
+		if pylon.beaconPart.Parent then
+			pylon.beaconPart.Color = accentColor
+		end
+		if pylon.pointLight.Parent then
+			pylon.pointLight.Color = accentColor
+		end
+	end
+end
+
 function WorldBuilderService.setArenaFloodlightMode(mode: ArenaFloodlightMode): ()
 	_arenaFloodlightToken += 1
 	local token = _arenaFloodlightToken
@@ -4384,24 +4826,43 @@ function WorldBuilderService.setArenaFloodlightMode(mode: ArenaFloodlightMode): 
 
 	local staggerTarget = Vector3.new(0, 14, 0)
 	for _, entry in ipairs(_arenaFloodlights) do
+		_cancelFloodlightTweens(entry)
+		if _arenaFloodlightToken ~= token then
+			return
+		end
+
 		if entry.headPart.Parent then
-			entry.headPart.CFrame = if lookAtCenter
+			local targetCFrame = if lookAtCenter
 				then CFrame.lookAt(entry.baseCFrame.Position, staggerTarget)
 				else entry.baseCFrame
+			local headTween = TweenService:Create(entry.headPart, FLOODLIGHT_HEAD_TWEEN_INFO, {
+				CFrame = targetCFrame,
+			})
+			entry.headTween = headTween
+			headTween:Play()
 		end
 		if entry.lensPart.Parent then
-			entry.lensPart.Color = color
+			local lensTween = TweenService:Create(entry.lensPart, FLOODLIGHT_LIGHT_TWEEN_INFO, {
+				Color = color,
+			})
+			entry.lensTween = lensTween
+			lensTween:Play()
 		end
 		if entry.spotLight.Parent then
-			entry.spotLight.Color = color
-			entry.spotLight.Brightness = brightness
-			entry.spotLight.Angle = angle
-			entry.spotLight.Range = range
+			local lightTween = TweenService:Create(entry.spotLight, FLOODLIGHT_LIGHT_TWEEN_INFO, {
+				Color = color,
+				Brightness = brightness,
+				Angle = angle,
+				Range = range,
+			})
+			entry.lightTween = lightTween
+			lightTween:Play()
 		end
 	end
 
 	if mode == "Overload" then
 		task.spawn(function()
+			task.wait(0.36)
 			local elapsed = 0
 			while _arenaFloodlightToken == token do
 				local dt = task.wait(0.08)

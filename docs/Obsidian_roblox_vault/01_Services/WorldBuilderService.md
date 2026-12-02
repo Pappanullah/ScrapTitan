@@ -3,14 +3,14 @@ tags: [service, server]
 layer: server
 status: active
 source: src/server/services/WorldBuilderService.luau
-loc: 4524
+loc: 4985
 security_audit: true
 player_removing_cleanup: true
 ---
 
 # WorldBuilderService
 
-> **Layer:** Server Service | **Source:** `src/server/services/WorldBuilderService.luau` | **LOC:** 4524 | **Dashboard:** [[00_Dashboard]]
+> **Layer:** Server Service | **Source:** `src/server/services/WorldBuilderService.luau` | **LOC:** 4985 | **Dashboard:** [[00_Dashboard]]
 
 ## Security & Lifecycle
 
@@ -60,6 +60,7 @@ player_removing_cleanup: true
 - `WorldBuilderService.getAcidState()`
 - `WorldBuilderService.setResonanceNodesActive()`
 - `WorldBuilderService.setPitGratesOverheated()`
+- `WorldBuilderService.updateArenaStatusPylons()`
 - `WorldBuilderService.setArenaFloodlightMode()`
 - `WorldBuilderService.init()`
 

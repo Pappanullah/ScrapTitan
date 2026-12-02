@@ -73,6 +73,9 @@ AssetRegistry.NAMES = table.freeze({
 	BazaarGateArch = "BazaarGateArch",
 	PitEntryRamp = "PitEntryRamp",
 	ArenaStatusPylon = "ArenaStatusPylon",
+	DockBridgeSpan = "DockBridgeSpan",
+	OverheadCableGantry = "OverheadCableGantry",
+	ArenaTelemetryConsole = "ArenaTelemetryConsole",
 })
 
 export type CloneVisualOptions = {
