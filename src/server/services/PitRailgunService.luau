@@ -5,6 +5,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Workspace = game:GetService("Workspace")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
+local AssetRegistry = require(Shared:WaitForChild("config"):WaitForChild("AssetRegistry"))
 local Remotes = require(Shared:WaitForChild("network"):WaitForChild("Remotes"))
 
 local PlayerDataService = require(script.Parent:WaitForChild("PlayerDataService"))
@@ -18,7 +19,9 @@ type RailgunTurret = {
 	muzzlePos: Vector3,
 	indicatorPart: BasePart,
 	indicatorLight: PointLight,
+	capacitorRings: { BasePart },
 	statusLabel: TextLabel,
+	surfaceLabel: TextLabel,
 	prompt: ProximityPrompt,
 	cooldownUntil: number,
 }
@@ -80,22 +83,36 @@ local function _makePart(
 	return part
 end
 
-local function _setTurretReadyVisual(turret: RailgunTurret, ready: boolean): ()
-	if ready then
-		turret.indicatorPart.Color = RAILGUN_COLOR
-		turret.indicatorLight.Color = RAILGUN_COLOR
-		turret.indicatorLight.Brightness = 3.0
-		turret.statusLabel.Text = "PIT RAILGUN [E]"
-		turret.statusLabel.TextColor3 = RAILGUN_COLOR
-		turret.prompt.Enabled = true
-	else
-		turret.indicatorPart.Color = RECHARGE_COLOR
-		turret.indicatorLight.Color = RECHARGE_COLOR
-		turret.indicatorLight.Brightness = 1.6
-		turret.statusLabel.Text = "LÄDT NACH..."
-		turret.statusLabel.TextColor3 = RECHARGE_COLOR
-		turret.prompt.Enabled = false
+local function _hideModelParts(model: Model): ()
+	for _, desc in ipairs(model:GetDescendants()) do
+		if desc:IsA("BasePart") then
+			desc.Transparency = 1
+			desc.CanCollide = false
+		elseif desc:IsA("Light") then
+			desc.Enabled = false
+		end
 	end
+end
+
+local function _setTurretReadyVisual(turret: RailgunTurret, ready: boolean): ()
+	local activeColor = if ready then RAILGUN_COLOR else RECHARGE_COLOR
+	turret.indicatorPart.Color = activeColor
+	turret.indicatorLight.Color = activeColor
+	turret.indicatorLight.Brightness = if ready then 3.0 else 1.6
+
+	for _, ring in ipairs(turret.capacitorRings) do
+		if ring.Parent then
+			ring.Color = activeColor
+			ring.Transparency = if ready then 0 else 0.25
+		end
+	end
+
+	local statusText = if ready then "PIT RAILGUN [E]" else "LÄDT NACH..."
+	turret.statusLabel.Text = statusText
+	turret.statusLabel.TextColor3 = activeColor
+	turret.surfaceLabel.Text = if ready then "HEAVY RAILGUN\nBEREIT [E]" else "HEAVY RAILGUN\nLÄDT NACH..."
+	turret.surfaceLabel.TextColor3 = activeColor
+	turret.prompt.Enabled = ready
 end
 
 local function _handleFire(player: Player, turret: RailgunTurret): ()
@@ -213,47 +230,102 @@ local function _buildTurret(folder: Folder, name: string, turretPos: Vector3): R
 		)
 	end
 
-	-- Schwerer Metall-Sockel (Turntable)
+	-- Schwerer Metall-Sockel (Turntable-Anker für ProximityPrompt)
 	local base = _makePart(
 		model,
 		"MetalBase",
-		Vector3.new(2.0, 5.4, 5.4),
+		Vector3.new(2.0, 6.2, 6.2),
 		CFrame.new(turretPos.X, turretPos.Y - 0.5, turretPos.Z) * CFrame.Angles(0, 0, math.rad(90)),
-		Color3.fromRGB(46, 50, 58),
+		Color3.fromRGB(40, 44, 52),
 		Enum.Material.Metal,
 		true,
 		Enum.PartType.Cylinder
 	)
 
-	-- Dreh-Gehäuse (Breech)
+	local turretVisual = Instance.new("Model")
+	turretVisual.Name = "ProceduralTurretVisual"
+	turretVisual.Parent = model
+
+	-- Verstärkter Drehkranz (Turntable-Ring + 8 radial verschraubte Panzer-Segmente)
+	_makePart(
+		turretVisual,
+		"TurntableRing",
+		Vector3.new(0.85, 7.2, 7.2),
+		CFrame.new(turretPos.X, turretPos.Y - 0.9, turretPos.Z) * CFrame.Angles(0, 0, math.rad(90)),
+		Color3.fromRGB(34, 38, 46),
+		Enum.Material.DiamondPlate,
+		true,
+		Enum.PartType.Cylinder
+	)
+	local flatAimCF = CFrame.lookAt(
+		Vector3.new(turretPos.X, turretPos.Y - 0.5, turretPos.Z),
+		Vector3.new(AIM_TARGET.X, turretPos.Y - 0.5, AIM_TARGET.Z)
+	)
+	for lugIdx = 1, 8 do
+		local lugAng = ((lugIdx - 1) / 8) * math.pi * 2
+		_makePart(
+			turretVisual,
+			"TurntableLug_" .. tostring(lugIdx),
+			Vector3.new(0.7, 0.75, 1.0),
+			flatAimCF * CFrame.Angles(0, lugAng, 0) * CFrame.new(0, -0.35, 3.35),
+			Color3.fromRGB(76, 84, 96),
+			Enum.Material.Metal,
+			false,
+			nil
+		)
+	end
+
+	-- Verstärktes Dreh-Gehäuse (Heavy Breech + Seitenpanzerung + Heck-Kondensatorblock)
 	local breech = _makePart(
-		model,
+		turretVisual,
 		"TurretBreech",
-		Vector3.new(3.8, 2.4, 4.4),
-		aimCf * CFrame.new(0, 0.75, 0.2),
-		Color3.fromRGB(64, 70, 82),
+		Vector3.new(4.4, 2.7, 5.0),
+		aimCf * CFrame.new(0, 0.9, 0.35),
+		Color3.fromRGB(58, 64, 76),
 		Enum.Material.Metal,
 		true,
 		nil
 	)
-
-	-- Duale leuchtende Cyan-Beschleunigungsschienen + seitliche Metall-Fassungen
-	for _, railX in ipairs({ -0.95, 0.95 }) do
+	for _, sideX in ipairs({ -2.45, 2.45 }) do
 		_makePart(
-			model,
+			turretVisual,
+			if sideX < 0 then "CheekArmor_L" else "CheekArmor_R",
+			Vector3.new(0.65, 2.1, 4.2),
+			aimCf * CFrame.new(sideX, 0.95, 0.1) * CFrame.Angles(0, 0, math.rad(if sideX < 0 then 12 else -12)),
+			Color3.fromRGB(44, 48, 58),
+			Enum.Material.DiamondPlate,
+			false,
+			nil
+		)
+	end
+	_makePart(
+		turretVisual,
+		"RearCapacitorBank",
+		Vector3.new(3.4, 1.9, 1.6),
+		aimCf * CFrame.new(0, 1.05, 3.1),
+		Color3.fromRGB(36, 40, 48),
+		Enum.Material.Metal,
+		false,
+		nil
+	)
+
+	-- Doppel-Kühlrippen-Lauf (Twin Accelerator Rails + Panzer-Fassungen + Kühlrippen + Mündungsbremse)
+	for _, railX in ipairs({ -1.05, 1.05 }) do
+		_makePart(
+			turretVisual,
 			if railX < 0 then "AcceleratorRail_L" else "AcceleratorRail_R",
-			Vector3.new(0.45, 0.65, 8.6),
-			aimCf * CFrame.new(railX, 0.85, -4.5),
+			Vector3.new(0.48, 0.7, 9.6),
+			aimCf * CFrame.new(railX, 0.95, -5.0),
 			RAILGUN_COLOR,
 			Enum.Material.Neon,
 			false,
 			nil
 		)
 		_makePart(
-			model,
+			turretVisual,
 			if railX < 0 then "RailCasing_L" else "RailCasing_R",
-			Vector3.new(0.55, 1.05, 7.6),
-			aimCf * CFrame.new(railX * 1.55, 0.85, -4.1),
+			Vector3.new(0.62, 1.25, 8.4),
+			aimCf * CFrame.new(railX * 1.55, 0.95, -4.5),
 			Color3.fromRGB(44, 48, 56),
 			Enum.Material.DiamondPlate,
 			false,
@@ -261,27 +333,43 @@ local function _buildTurret(folder: Folder, name: string, turretPos: Vector3): R
 		)
 	end
 
-	-- 3 Magnetspulen-Brücken entlang des Laufs
-	for coilIdx = 1, 3 do
-		local zOff = -2.2 - (coilIdx - 1) * 2.2
+	for finIdx = 1, 6 do
+		local zOff = -2.2 - (finIdx - 1) * 1.25
 		_makePart(
-			model,
-			"CoilBrace_" .. tostring(coilIdx),
-			Vector3.new(3.1, 0.4, 0.65),
-			aimCf * CFrame.new(0, 0.1, zOff),
-			Color3.fromRGB(82, 90, 104),
+			turretVisual,
+			"CoolingFin_" .. tostring(finIdx),
+			Vector3.new(3.7, 1.85, 0.28),
+			aimCf * CFrame.new(0, 0.95, zOff),
+			Color3.fromRGB(78, 86, 98),
 			Enum.Material.Metal,
 			false,
 			nil
 		)
 	end
 
+	-- 4 leuchtende Cyan-Neon-Kondensator-Ringe entlang des Doppellaufs (Ready/Cooldown-Anzeige)
+	local capacitorRings: { BasePart } = {}
+	for ringIdx = 1, 4 do
+		local zOff = -2.8 - (ringIdx - 1) * 1.85
+		local ring = _makePart(
+			turretVisual,
+			"CapacitorRing_" .. tostring(ringIdx),
+			Vector3.new(3.95, 2.05, 0.36),
+			aimCf * CFrame.new(0, 0.95, zOff),
+			RAILGUN_COLOR,
+			Enum.Material.Neon,
+			false,
+			nil
+		)
+		table.insert(capacitorRings, ring)
+	end
+
 	-- Lade-Indikatorleuchte auf dem Gehäuse
 	local indicatorPart = _makePart(
-		model,
+		turretVisual,
 		"ChargeIndicator",
-		Vector3.new(1.2, 1.2, 1.2),
-		aimCf * CFrame.new(0, 2.4, 0.6),
+		Vector3.new(1.25, 1.25, 1.25),
+		aimCf * CFrame.new(0, 2.65, 0.7),
 		RAILGUN_COLOR,
 		Enum.Material.Neon,
 		false,
@@ -291,8 +379,42 @@ local function _buildTurret(folder: Folder, name: string, turretPos: Vector3): R
 	indicatorLight.Name = "ChargeLight"
 	indicatorLight.Color = RAILGUN_COLOR
 	indicatorLight.Brightness = 3.0
-	indicatorLight.Range = 20
+	indicatorLight.Range = 22
 	indicatorLight.Parent = indicatorPart
+
+	-- Diegetisches SurfaceGui (LightInfluence = 0) am Heck des Geschützes
+	local consolePlate = _makePart(
+		model,
+		"TurretConsolePlate",
+		Vector3.new(2.8, 1.1, 0.22),
+		aimCf * CFrame.new(0, 1.25, 4.0),
+		Color3.fromRGB(18, 22, 28),
+		Enum.Material.SmoothPlastic,
+		false,
+		nil
+	)
+	local consoleGui = Instance.new("SurfaceGui")
+	consoleGui.Name = "TurretSurfaceGui"
+	consoleGui.Face = Enum.NormalId.Back
+	consoleGui.LightInfluence = 0
+	consoleGui.SizingMode = Enum.SurfaceGuiSizingMode.PixelsPerStud
+	consoleGui.PixelsPerStud = 36
+	consoleGui.Parent = consolePlate
+
+	local surfaceLabel = Instance.new("TextLabel")
+	surfaceLabel.Size = UDim2.fromScale(1, 1)
+	surfaceLabel.BackgroundColor3 = Color3.fromRGB(16, 20, 28)
+	surfaceLabel.BackgroundTransparency = 0.08
+	surfaceLabel.Text = "HEAVY RAILGUN\nBEREIT [E]"
+	surfaceLabel.TextColor3 = RAILGUN_COLOR
+	surfaceLabel.TextScaled = true
+	surfaceLabel.Font = Enum.Font.GothamBold
+	surfaceLabel.Parent = consoleGui
+
+	if AssetRegistry.cloneVisual(AssetRegistry.NAMES.PitRailgunTurret, flatAimCF, model) then
+		base.Transparency = 1
+		_hideModelParts(turretVisual)
+	end
 
 	-- BillboardGui (MaxDistance = 32, AlwaysOnTop = false)
 	local bb = Instance.new("BillboardGui")
@@ -338,7 +460,7 @@ local function _buildTurret(folder: Folder, name: string, turretPos: Vector3): R
 	prompt.RequiresLineOfSight = false
 	prompt.Parent = base
 
-	local muzzlePos = (aimCf * CFrame.new(0, 0.85, -8.9)).Position
+	local muzzlePos = (aimCf * CFrame.new(0, 0.95, -9.8)).Position
 	model.PrimaryPart = base
 
 	local turret: RailgunTurret = {
@@ -347,7 +469,9 @@ local function _buildTurret(folder: Folder, name: string, turretPos: Vector3): R
 		muzzlePos = muzzlePos,
 		indicatorPart = indicatorPart,
 		indicatorLight = indicatorLight,
+		capacitorRings = capacitorRings,
 		statusLabel = statusLabel,
+		surfaceLabel = surfaceLabel,
 		prompt = prompt,
 		cooldownUntil = 0,
 	}

@@ -3,14 +3,14 @@ tags: [service, server]
 layer: server
 status: active
 source: src/server/services/PitRailgunService.luau
-loc: 380
+loc: 504
 security_audit: true
 player_removing_cleanup: true
 ---
 
 # PitRailgunService
 
-> **Layer:** Server Service | **Source:** `src/server/services/PitRailgunService.luau` | **LOC:** 380 | **Dashboard:** [[00_Dashboard]]
+> **Layer:** Server Service | **Source:** `src/server/services/PitRailgunService.luau` | **LOC:** 504 | **Dashboard:** [[00_Dashboard]]
 
 ## Security & Lifecycle
 
@@ -19,6 +19,7 @@ player_removing_cleanup: true
 
 ## Dependencies (`require`)
 
+- [[AssetRegistry]]
 - [[PlayerDataService]]
 - `Remotes`
 - [[SecurityAudit]]

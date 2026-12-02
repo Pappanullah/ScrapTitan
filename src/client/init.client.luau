@@ -60,4 +60,4 @@ MainHud.init(
 	end
 )
 
-print(string.format("[ScrapTitan/Client] %s v%s — Overhaul 28 Overcharge Breach VFX/Audio, Adaptive HUD & Dock Smelter bereit.", GameInfo.NAME, GameInfo.VERSION))
+print(string.format("[ScrapTitan/Client] %s v%s — Overhaul 29 Resonance Stagger VFX/Anim/Audio, Stagger HUD & Smelter Payout bereit.", GameInfo.NAME, GameInfo.VERSION))

@@ -3,12 +3,12 @@ tags: [client, controller]
 layer: client
 status: active
 source: src/client/controllers/TitanRigAnimator.luau
-loc: 1735
+loc: 1821
 ---
 
 # TitanRigAnimator
 
-> **Layer:** Client Controller | **Source:** `src/client/controllers/TitanRigAnimator.luau` | **LOC:** 1735 | **Dashboard:** [[00_Dashboard]]
+> **Layer:** Client Controller | **Source:** `src/client/controllers/TitanRigAnimator.luau` | **LOC:** 1821 | **Dashboard:** [[00_Dashboard]]
 
 ## Dependencies (`require`)
 
@@ -30,6 +30,7 @@ loc: 1735
 - [[CutVfx]] (`OnClientEvent`)
 - [[TitanAnimEvent]] (`OnClientEvent`)
 - [[TitanCollapseFinisher]] (`OnClientEvent`)
+- [[TitanStaggerState]] (`OnClientEvent`)
 
 ## Public API
 

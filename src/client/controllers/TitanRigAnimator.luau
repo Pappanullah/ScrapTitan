@@ -32,6 +32,12 @@ type ActiveAnim = {
 	side: string?,
 }
 
+type TitanStaggerPayload = {
+	active: boolean,
+	duration: number?,
+	linkCount: number?,
+}
+
 type RigCache = {
 	model: Model,
 	center: Vector3,
@@ -109,6 +115,7 @@ local _childRemovedConn: RBXScriptConnection? = nil
 local _animRemoteConn: RBXScriptConnection? = nil
 local _finisherRemoteConn: RBXScriptConnection? = nil
 local _cutRemoteConn: RBXScriptConnection? = nil
+local _staggerRemoteConn: RBXScriptConnection? = nil
 local _playerRemovingConn: RBXScriptConnection? = nil
 
 local _activeAnim: ActiveAnim? = nil
@@ -116,6 +123,11 @@ local _flinchStart = 0
 local _flinchDuration = 0
 local _flinchIntensity = 0
 local _flinchYawSign = 1
+local _staggerActive = false
+local _staggerStart = 0
+local _staggerDuration = 0
+local _staggerBlend = 0
+local _staggerGlowActive = false
 local _isCollapsed = false
 local _isFinisherCollapsed = false
 local _collapseBlend = 0
@@ -806,6 +818,11 @@ local function _clearRigCache(): ()
 	_rig = nil
 	_activeTitan = nil
 	_activeAnim = nil
+	_staggerActive = false
+	_staggerStart = 0
+	_staggerDuration = 0
+	_staggerBlend = 0
+	_staggerGlowActive = false
 	_isCollapsed = false
 	_isFinisherCollapsed = false
 	_collapseBlend = 0
@@ -1239,6 +1256,54 @@ local function _onRenderStepped(dt: number): ()
 		torsoRoll += math.rad(4.5) * _collapseBlend
 	end
 
+	-- Resonance Stagger: knee-bend, forward torso slump, drooping shoulders, Gold-Cyan OverloadGlow
+	if _staggerActive and (now - _staggerStart) >= _staggerDuration then
+		_staggerActive = false
+	end
+	if _staggerActive and not isFinisherActive then
+		_staggerBlend = math.min(1, _staggerBlend + math.min(dt, 0.1) * 8.5)
+	else
+		_staggerBlend = math.max(0, _staggerBlend - math.min(dt, 0.1) * 4.5)
+	end
+	if _staggerBlend > 0.001 and not isFinisherActive then
+		local staggerElapsed = math.max(0, now - _staggerStart)
+		local recoilDecay = math.exp(-staggerElapsed * 3.4)
+		local stumbleSway = math.sin(staggerElapsed * 11.5) * recoilDecay
+		local pose = _staggerBlend
+
+		torsoOffset += Vector3.new(
+			stumbleSway * 0.65 * pose,
+			-2.15 * pose,
+			-0.9 * recoilDecay * pose + 0.65 * pose
+		)
+		torsoPitch += math.rad(22) * pose + math.rad(5) * recoilDecay * pose
+		torsoRoll += math.rad(6.5) * stumbleSway * pose
+		headPitch += math.rad(18) * pose
+		leftCannonPitch += math.rad(24) * pose
+		rightCannonPitch += math.rad(24) * pose
+		leftCannonYaw -= math.rad(10) * pose
+		rightCannonYaw += math.rad(10) * pose
+
+		leftLegOffset += Vector3.new(-0.35 * pose, -0.95 * pose, 0.35 * pose)
+		rightLegOffset += Vector3.new(0.35 * pose, -0.95 * pose, 0.35 * pose)
+		leftLegPitch += math.rad(14) * pose
+		rightLegPitch += math.rad(14) * pose
+
+		local kneeCFrame = CFrame.new(0, 0.55 * pose, -0.75 * pose) * CFrame.Angles(math.rad(24) * pose, 0, 0)
+		leftKneeBend = if leftKneeBend then leftKneeBend * kneeCFrame else kneeCFrame
+		rightKneeBend = if rightKneeBend then rightKneeBend * kneeCFrame else kneeCFrame
+
+		local pulse = 0.5 + 0.5 * math.sin(now * 9.5)
+		local goldColor = Color3.fromRGB(255, 208, 68)
+		local cyanColor = Color3.fromRGB(64, 240, 255)
+		local glowColor = goldColor:Lerp(cyanColor, pulse)
+		_updateOverloadGlow(glowColor, (4.5 + 4.5 * pulse) * pose)
+		_staggerGlowActive = true
+	elseif _staggerGlowActive and not isFinisherActive then
+		_staggerGlowActive = false
+		_restoreOverloadVisuals()
+	end
+
 	-- Persistent final slumped hull pose after CollapseFinisher completes until ActiveTitan is removed
 	if _isFinisherCollapsed and not (_activeAnim and _activeAnim.kind == "CollapseFinisher") then
 		torsoOffset += Vector3.new(0, -7.35, 2.6)
@@ -1651,6 +1716,22 @@ local function _handleCutVfx(payload: Remotes.CutVfxPayload): ()
 	end
 end
 
+local function _handleTitanStaggerState(payload: TitanStaggerPayload): ()
+	if type(payload) ~= "table" then
+		return
+	end
+	if payload.active == true then
+		local duration = if type(payload.duration) == "number"
+			then math.clamp(payload.duration, 0.5, 15.0)
+			else 3.0
+		_staggerActive = true
+		_staggerStart = os.clock()
+		_staggerDuration = duration
+	else
+		_staggerActive = false
+	end
+end
+
 local function _cleanupAll(): ()
 	_clearRigCache()
 	if _hitstopActive then
@@ -1682,6 +1763,10 @@ local function _cleanupAll(): ()
 	if _cutRemoteConn then
 		_cutRemoteConn:Disconnect()
 		_cutRemoteConn = nil
+	end
+	if _staggerRemoteConn then
+		_staggerRemoteConn:Disconnect()
+		_staggerRemoteConn = nil
 	end
 	if _playerRemovingConn then
 		_playerRemovingConn:Disconnect()
@@ -1723,6 +1808,7 @@ function TitanRigAnimator.init(): ()
 	_animRemoteConn = Remotes.get("TitanAnimEvent").OnClientEvent:Connect(_handleTitanAnimEvent)
 	_finisherRemoteConn = Remotes.get("TitanCollapseFinisher").OnClientEvent:Connect(_handleTitanCollapseFinisher)
 	_cutRemoteConn = Remotes.get("CutVfx").OnClientEvent:Connect(_handleCutVfx)
+	_staggerRemoteConn = Remotes.get("TitanStaggerState").OnClientEvent:Connect(_handleTitanStaggerState)
 
 	_playerRemovingConn = Players.PlayerRemoving:Connect(function(player: Player)
 		if player == _localPlayer then

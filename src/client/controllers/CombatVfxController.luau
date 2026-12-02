@@ -13,6 +13,8 @@ local FeedbackController = require(script.Parent:WaitForChild("FeedbackControlle
 type AudioEngineLike = {
 	pulseHaptic: (number, number) -> (),
 	playOverchargeBreach: ((Vector3?) -> ())?,
+	playResonanceStagger: (() -> ())?,
+	playSmelterPayout: ((Vector3?) -> ())?,
 }
 
 type GeyserVisualMode = "Idle" | "Telegraph" | "Active"
@@ -36,8 +38,13 @@ type GeyserAssembly = {
 
 local CombatVfxController = {}
 
-local MAX_DEBRIS_SHARDS = 30
+local MAX_DEBRIS_SHARDS = 24
 local MAX_BREACH_RINGS = 24
+local MAX_STAGGER_RINGS = 24
+local MAX_SMELTER_SPARKS = 24
+local STAGGER_HITSTOP_DURATION = 0.06
+local STAGGER_HITSTOP_FOV = 64
+local STAGGER_KICK_FOV = 77
 local SHARD_LIFETIME = 1.1
 local SHARDS_PER_DETACH = 5
 local DAMAGE_NUMBER_DURATION = 0.75
@@ -90,6 +97,9 @@ local _rng = Random.new()
 local _initialized = false
 local _activeDebrisCount = 0
 local _activeBreachRings = 0
+local _activeStaggerRings = 0
+local _activeSmelterSparks = 0
+local _staggerRemoteConn: RBXScriptConnection? = nil
 local _vfxFolder: Folder? = nil
 local _audioEngineResolved = false
 local _audioEngine: AudioEngineLike? = nil
@@ -1640,7 +1650,247 @@ local function _handleOverloadPhaseState(payload: Remotes.OverloadPhasePayload):
 	_updateGeyserPulseLoop()
 end
 
+local function _spawnStaggerShockwaveRing(
+	position: Vector3,
+	startColor: Color3,
+	endColor: Color3,
+	startDiameter: number,
+	endDiameter: number,
+	duration: number
+): ()
+	if _isLowVfx() or _activeStaggerRings >= MAX_STAGGER_RINGS then
+		return
+	end
+	_activeStaggerRings += 1
+
+	local folder = _ensureVfxFolder()
+	local ring = Instance.new("Part")
+	ring.Name = "StaggerShockwaveRing"
+	ring.Shape = Enum.PartType.Cylinder
+	ring.Material = Enum.Material.Neon
+	ring.Color = startColor
+	ring.Anchored = true
+	ring.CanCollide = false
+	ring.CanQuery = false
+	ring.CastShadow = false
+	ring.Transparency = 0.06
+	ring.Size = Vector3.new(0.28, startDiameter, startDiameter)
+	ring.CFrame = CFrame.new(position) * CFrame.Angles(0, 0, math.rad(90))
+	ring.Parent = folder
+
+	local ringLight = Instance.new("PointLight")
+	ringLight.Name = "StaggerShockwaveLight"
+	ringLight.Color = startColor
+	ringLight.Brightness = 6
+	ringLight.Range = 24
+	ringLight.Parent = ring
+
+	local released = false
+	local function releaseRing(): ()
+		if released then
+			return
+		end
+		released = true
+		_activeStaggerRings = math.max(0, _activeStaggerRings - 1)
+		if ring.Parent then
+			ring:Destroy()
+		end
+	end
+
+	local ringInfo = TweenInfo.new(duration, Enum.EasingStyle.Quad, Enum.EasingDirection.Out)
+	TweenService:Create(ringLight, ringInfo, {
+		Brightness = 0,
+		Range = 4,
+	}):Play()
+
+	local ringTween = TweenService:Create(ring, ringInfo, {
+		Size = Vector3.new(0.12, endDiameter, endDiameter),
+		Color = endColor,
+		Transparency = 1,
+	})
+	ringTween:Play()
+	ringTween.Completed:Connect(releaseRing)
+	task.delay(duration + 0.1, releaseRing)
+end
+
+local function _spawnSmelterPayoutSparks(position: Vector3): ()
+	if _isLowVfx() then
+		return
+	end
+
+	local folder = _ensureVfxFolder()
+	local sparkCount = 10
+	for _ = 1, sparkCount do
+		if _activeSmelterSparks >= MAX_SMELTER_SPARKS then
+			break
+		end
+		_activeSmelterSparks += 1
+
+		local spark = Instance.new("Part")
+		spark.Name = "SmelterPayoutSpark"
+		spark.Shape = Enum.PartType.Ball
+		spark.Material = Enum.Material.Neon
+		spark.Color = if _rng:NextNumber() > 0.35
+			then Color3.fromRGB(255, 175, 45)
+			else Color3.fromRGB(255, 235, 130)
+		spark.Anchored = true
+		spark.CanCollide = false
+		spark.CanQuery = false
+		spark.CastShadow = false
+		spark.Transparency = 0.05
+		local sizeVal = _rng:NextNumber(0.24, 0.48)
+		spark.Size = Vector3.new(sizeVal, sizeVal, sizeVal)
+		local startPos = position + Vector3.new(
+			_rng:NextNumber(-1.4, 1.4),
+			_rng:NextNumber(0.3, 1.2),
+			_rng:NextNumber(-1.4, 1.4)
+		)
+		spark.Position = startPos
+		spark.Parent = folder
+
+		local lifetime = _rng:NextNumber(0.38, 0.65)
+		local targetPos = startPos + Vector3.new(
+			_rng:NextNumber(-5.5, 5.5),
+			_rng:NextNumber(3.5, 8.5),
+			_rng:NextNumber(-5.5, 5.5)
+		)
+
+		local released = false
+		local function releaseSpark(): ()
+			if released then
+				return
+			end
+			released = true
+			_activeSmelterSparks = math.max(0, _activeSmelterSparks - 1)
+			if spark.Parent then
+				spark:Destroy()
+			end
+		end
+
+		local tween = TweenService:Create(
+			spark,
+			TweenInfo.new(lifetime, Enum.EasingStyle.Quad, Enum.EasingDirection.Out),
+			{
+				Position = targetPos,
+				Size = Vector3.new(0.06, 0.06, 0.06),
+				Transparency = 1,
+			}
+		)
+		tween:Play()
+		tween.Completed:Connect(releaseSpark)
+		task.delay(lifetime + 0.1, releaseSpark)
+	end
+end
+
+local function _handleTitanStaggerState(payload: { active: boolean, duration: number?, linkCount: number? }): ()
+	if type(payload) ~= "table" then
+		return
+	end
+
+	local titanModel = Workspace:FindFirstChild("ActiveTitan")
+	local titanPos = if titanModel and titanModel:IsA("Model")
+		then titanModel:GetPivot().Position
+		else Vector3.new(0, 6, 0)
+
+	if payload.active == false and payload.linkCount == 1 then
+		-- Anticipation: brief Cyan-Magenta link ring/flash at Titan
+		if not _isLowVfx() then
+			local linkPos = titanPos + Vector3.new(0, 5.5, 0)
+			_spawnBreachRing(
+				linkPos,
+				Color3.fromRGB(64, 240, 255),
+				Color3.fromRGB(255, 75, 225),
+				2.4,
+				14.5,
+				0.28
+			)
+		end
+		return
+	end
+
+	if payload.active == true then
+		local audioEngine = _getAudioEngine()
+		if audioEngine and audioEngine.playResonanceStagger then
+			audioEngine.playResonanceStagger()
+		end
+
+		if not _isLowVfx() then
+			local wavePos = titanPos + Vector3.new(0, 1.2, 0)
+			_spawnStaggerShockwaveRing(
+				wavePos,
+				Color3.fromRGB(255, 212, 70),
+				Color3.fromRGB(48, 240, 215),
+				4.5,
+				36,
+				0.42
+			)
+			_spawnStaggerShockwaveRing(
+				wavePos + Vector3.new(0, 1.8, 0),
+				Color3.fromRGB(64, 245, 220),
+				Color3.fromRGB(255, 215, 85),
+				6.5,
+				48,
+				0.54
+			)
+		end
+
+		if _localPlayer:GetAttribute("DisableCameraShake") ~= true then
+			FeedbackController.shake(0.85, 0.28)
+			local camera = Workspace.CurrentCamera
+			if camera then
+				_fovPulseToken += 1
+				local token = _fovPulseToken
+				if _activeFovTween then
+					_activeFovTween:Cancel()
+					_activeFovTween = nil
+				end
+				camera.FieldOfView = STAGGER_HITSTOP_FOV
+				task.delay(STAGGER_HITSTOP_DURATION, function()
+					if token ~= _fovPulseToken then
+						return
+					end
+					local currentCam = Workspace.CurrentCamera
+					if not currentCam then
+						return
+					end
+					local kickTween = TweenService:Create(
+						currentCam,
+						TweenInfo.new(0.08, Enum.EasingStyle.Quad, Enum.EasingDirection.Out),
+						{ FieldOfView = STAGGER_KICK_FOV }
+					)
+					_activeFovTween = kickTween
+					kickTween:Play()
+					kickTween.Completed:Connect(function()
+						if token ~= _fovPulseToken then
+							return
+						end
+						local restoreCam = Workspace.CurrentCamera
+						if not restoreCam then
+							return
+						end
+						local restoreTween = TweenService:Create(
+							restoreCam,
+							TweenInfo.new(0.20, Enum.EasingStyle.Sine, Enum.EasingDirection.Out),
+							{ FieldOfView = DEFAULT_FOV }
+						)
+						_activeFovTween = restoreTween
+						restoreTween:Play()
+					end)
+				end)
+			end
+		end
+	end
+end
+
 local function _handleWorldEventPulse(payload: Remotes.WorldEventPulsePayload): ()
+	if payload.kind == "SmelterPayout" then
+		local audioEngine = _getAudioEngine()
+		if audioEngine and audioEngine.playSmelterPayout then
+			audioEngine.playSmelterPayout(payload.position)
+		end
+		_spawnSmelterPayoutSparks(payload.position)
+		return
+	end
 	if payload.kind ~= "OverloadVentBurst" then
 		return
 	end
@@ -2313,10 +2563,15 @@ function CombatVfxController.init(): ()
 	Remotes.get("WorldEventPulse").OnClientEvent:Connect(_handleWorldEventPulse)
 	Remotes.get("TitanCollapseFinisher").OnClientEvent:Connect(_handleTitanCollapseFinisher)
 	Remotes.get("AerialBoostState").OnClientEvent:Connect(_handleAerialBoostState)
+	_staggerRemoteConn = Remotes.get("TitanStaggerState").OnClientEvent:Connect(_handleTitanStaggerState)
 
 	Players.PlayerRemoving:Connect(function(player: Player)
 		if player ~= _localPlayer then
 			return
+		end
+		if _staggerRemoteConn then
+			_staggerRemoteConn:Disconnect()
+			_staggerRemoteConn = nil
 		end
 		_aerialTrailToken += 1
 		_cleanupAerialTrail()

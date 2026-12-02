@@ -126,4 +126,4 @@ CoopExtractionService.init()
 OverloadPhaseService.init()
 ContractService.init()
 
-print(string.format("[ScrapTitan/Server] %s v%s — Overhaul 28 Overcharge Breach, BoosterRing Chain, Dock Smelter & 49 Blender Assets bereit.", GameInfo.NAME, GameInfo.VERSION))
+print(string.format("[ScrapTitan/Server] %s v%s — Overhaul 29 Resonance Stagger, Heavy Railgun Turrets, Hazard Barriers & 52 Blender Assets bereit.", GameInfo.NAME, GameInfo.VERSION))

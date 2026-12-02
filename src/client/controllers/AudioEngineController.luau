@@ -719,6 +719,147 @@ function AudioEngineController.playOverchargeBreach(position: Vector3?): ()
 	end
 end
 
+local function _playTweened2DSound(
+	name: string,
+	soundId: string,
+	volume: number,
+	startPitch: number,
+	endPitch: number,
+	tweenDuration: number,
+	lifetime: number,
+	options: {
+		distortionLevel: number?,
+		pitchOctave: number?,
+		reverbWetLevel: number?,
+	}?
+): ()
+	local group = _soundGroup
+	if not group or _isAudioMuted() or not _running then
+		return
+	end
+
+	local sound = Instance.new("Sound")
+	sound.Name = name
+	sound.SoundId = soundId
+	sound.Volume = volume
+	sound.PlaybackSpeed = startPitch
+	sound.SoundGroup = group
+	sound.Parent = group
+
+	if options then
+		if options.distortionLevel and options.distortionLevel > 0 then
+			local distortion = Instance.new("DistortionSoundEffect")
+			distortion.Level = options.distortionLevel
+			distortion.Parent = sound
+		end
+		if options.pitchOctave then
+			local pitchShift = Instance.new("PitchShiftSoundEffect")
+			pitchShift.Octave = options.pitchOctave
+			pitchShift.Parent = sound
+		end
+		if options.reverbWetLevel then
+			local reverb = Instance.new("ReverbSoundEffect")
+			reverb.DecayTime = 1.8
+			reverb.DryLevel = -1
+			reverb.WetLevel = options.reverbWetLevel
+			reverb.Parent = sound
+		end
+	end
+
+	local cleaned = false
+	local pitchTween: Tween? = nil
+	local function cleanupSound(): ()
+		if cleaned then
+			return
+		end
+		cleaned = true
+		if pitchTween then
+			pitchTween:Cancel()
+			pitchTween = nil
+		end
+		if sound.Parent then
+			sound:Destroy()
+		end
+	end
+
+	sound.Ended:Connect(cleanupSound)
+	pcall(function()
+		sound:Play()
+	end)
+
+	if tweenDuration > 0 then
+		pitchTween = TweenService:Create(
+			sound,
+			TweenInfo.new(tweenDuration, Enum.EasingStyle.Quad, Enum.EasingDirection.Out),
+			{ PlaybackSpeed = endPitch }
+		)
+		if pitchTween then
+			pitchTween:Play()
+		end
+	end
+
+	task.delay(lifetime, cleanupSound)
+end
+
+function AudioEngineController.playResonanceStagger(): ()
+	AudioEngineController.pulseHaptic(0.95, 0.30)
+
+	if _isAudioMuted() or not _running then
+		return
+	end
+
+	-- Deep sub-bass stagger drop (built-in rbxasset://sounds/ only)
+	_playTweened2DSound("ResonanceStaggerSubDrop", SOUND_BASS, 0.68, 0.62, 0.30, 0.70, 1.8, {
+		distortionLevel = 0.22,
+		pitchOctave = 0.62,
+		reverbWetLevel = -6,
+	})
+	-- Heavy metallic chassis groan
+	_playTweened2DSound("ResonanceStaggerGroan", SOUND_COLLIDE, 0.56, 0.40, 0.22, 1.10, 2.2, {
+		distortionLevel = 0.30,
+		pitchOctave = 0.66,
+		reverbWetLevel = -4,
+	})
+	-- Hydraulic vent release
+	_playOneShot2DSound(SOUND_ROCKET, 0.24, 0.44, 1.4, 0.14)
+end
+
+function AudioEngineController.playSmelterPayout(position: Vector3?): ()
+	if _isAudioMuted() or not _running then
+		return
+	end
+
+	if position then
+		-- Metallic melt sizzle + bright payout chime (built-in rbxasset://sounds/ only)
+		_playSpatial3DSound(position, SOUND_ROCKET, 0.34, 1.65, 10, 120, 1.1, {
+			endPitch = 1.15,
+			endVolume = 0.05,
+			tweenDuration = 0.55,
+			reverbWetLevel = -8,
+		})
+		_playSpatial3DSound(position, SOUND_PING, 0.38, 1.95, 10, 120, 0.85, {
+			endPitch = 2.45,
+			tweenDuration = 0.18,
+			reverbWetLevel = -6,
+		})
+		task.delay(0.09, function()
+			if _isAudioMuted() or not _running then
+				return
+			end
+			_playSpatial3DSound(position, SOUND_PING, 0.26, 2.55, 10, 120, 0.75, {
+				reverbWetLevel = -6,
+			})
+		end)
+	else
+		_playTweened2DSound("SmelterMeltHiss", SOUND_ROCKET, 0.30, 1.65, 1.15, 0.50, 1.1, {
+			reverbWetLevel = -8,
+		})
+		_playTweened2DSound("SmelterPayoutChime", SOUND_PING, 0.34, 1.95, 2.45, 0.18, 0.85, {
+			reverbWetLevel = -6,
+		})
+	end
+end
+
 function AudioEngineController.init(): ()
 	if _initialized then
 		return

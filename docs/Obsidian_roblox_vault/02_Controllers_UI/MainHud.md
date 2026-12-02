@@ -3,12 +3,12 @@ tags: [client, ui]
 layer: client
 status: active
 source: src/client/ui/MainHud.luau
-loc: 2794
+loc: 3078
 ---
 
 # MainHud
 
-> **Layer:** Client UI Module | **Source:** `src/client/ui/MainHud.luau` | **LOC:** 2794 | **Dashboard:** [[00_Dashboard]]
+> **Layer:** Client UI Module | **Source:** `src/client/ui/MainHud.luau` | **LOC:** 3078 | **Dashboard:** [[00_Dashboard]]
 
 ## Dependencies (`require`)
 
@@ -59,6 +59,7 @@ loc: 2794
 - [[StateSync]] (`OnClientEvent`)
 - [[TitanCollapseFinisher]] (`OnClientEvent`)
 - [[TitanMutatorSync]] (`OnClientEvent`)
+- [[TitanStaggerState]] (`OnClientEvent`)
 - [[TitanStateSync]] (`OnClientEvent`)
 - [[Toast]] (`OnClientEvent`)
 - [[TradeUpdate]] (`OnClientEvent`)

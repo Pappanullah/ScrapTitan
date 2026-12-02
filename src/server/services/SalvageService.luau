@@ -32,6 +32,32 @@ local _airborneBoostUntil: { [Player]: number } = {}
 local _aerialChainCount: { [Player]: number } = {}
 local _aerialChainExpiresAt: { [Player]: number } = {}
 local _breachCooldown: { [Player]: number } = {}
+local _lastBreachPlayer: Player? = nil
+local _lastBreachName: string? = nil
+local _lastBreachAt = 0
+local _staggerActiveUntil = 0
+local _staggerCooldownUntil = 0
+local _staggerToken = 0
+
+local function _resetStaggerState(): ()
+	local wasActive = os.clock() < _staggerActiveUntil or _lastBreachAt > 0
+	_lastBreachPlayer = nil
+	_lastBreachName = nil
+	_lastBreachAt = 0
+	_staggerActiveUntil = 0
+	_staggerCooldownUntil = 0
+	_staggerToken += 1
+	if wasActive then
+		local payload: Remotes.TitanStaggerPayload = {
+			active = false,
+			duration = 0,
+			triggeredBy = "",
+			isCoop = false,
+			multiplier = 1.0,
+		}
+		Remotes.get("TitanStaggerState"):FireAllClients(payload)
+	end
+end
 
 function SalvageService.grantAerialBoost(player: Player, duration: number, source: string): ()
 	local expiresAt = os.clock() + duration
@@ -91,6 +117,7 @@ function SalvageService.extendAerialWindow(player: Player, bonusSec: number, sou
 end
 
 function SalvageService.init(): ()
+	TitanSpawnerService.setOnTitanRespawnHandler(_resetStaggerState)
 	if type((WorldBuilderService :: any).setAerialBoosterRingHandler) == "function" then
 		(WorldBuilderService :: any).setAerialBoosterRingHandler(function(player: Player, _ringPart: BasePart)
 			SalvageService.extendAerialWindow(player, 2.2, "BoosterRing")
@@ -200,6 +227,9 @@ function SalvageService.init(): ()
 		elseif targetPart:GetAttribute("IsShieldPylon") == true then
 			hitAccepted, detached, hpRatio = TitanShieldService.damagePylon(player, targetPart, damage)
 		else
+			if now < _staggerActiveUntil then
+				damage *= 1.5
+			end
 			hitAccepted, detached, hpRatio, isCrit = TitanSpawnerService.damagePart(player, targetPart, damage)
 		end
 		isCrit = isCrit or skillCrit
@@ -251,7 +281,79 @@ function SalvageService.init(): ()
 					text = "💥 " .. player.DisplayName .. " zündet OVERCHARGE BREACH!",
 					color = Color3.fromRGB(255, 140, 230),
 				})
-				if type((WorldBuilderService :: any).updatePitHologram) == "function" then
+				local staggerTriggered = false
+				if now >= _staggerCooldownUntil then
+					local isCoopMatch = _lastBreachAt > 0
+						and _lastBreachPlayer ~= nil
+						and _lastBreachPlayer ~= player
+						and (now - _lastBreachAt) <= 3.5
+					local isSoloMatch = _lastBreachAt > 0
+						and _lastBreachPlayer == player
+						and (now - _lastBreachAt) <= 8.0
+					if isCoopMatch or isSoloMatch then
+						staggerTriggered = true
+						local isCoop = isCoopMatch
+						local triggerNames = if isCoop and _lastBreachName
+							then (_lastBreachName .. " + " .. player.DisplayName)
+							else player.DisplayName
+						_staggerActiveUntil = now + 3.0
+						_staggerCooldownUntil = now + 14.0
+						_lastBreachPlayer = nil
+						_lastBreachName = nil
+						_lastBreachAt = 0
+						_staggerToken += 1
+						local token = _staggerToken
+						task.delay(3.0, function()
+							if _staggerToken == token then
+								local endPayload: Remotes.TitanStaggerPayload = {
+									active = false,
+									duration = 0,
+									triggeredBy = "",
+									isCoop = false,
+									multiplier = 1.5,
+								}
+								Remotes.get("TitanStaggerState"):FireAllClients(endPayload)
+							end
+						end)
+						local activePayload: Remotes.TitanStaggerPayload = {
+							active = true,
+							duration = 3.0,
+							triggeredBy = triggerNames,
+							isCoop = isCoop,
+							multiplier = 1.5,
+						}
+						Remotes.get("TitanStaggerState"):FireAllClients(activePayload)
+						Remotes.get("ActionFeed"):FireAllClients({
+							text = string.format(
+								"⚡ RESONANCE STAGGER! %s zwingt den Titan 3.0s in die Knie — 1.5× SCHADEN!",
+								triggerNames
+							),
+							color = Color3.fromRGB(85, 245, 255),
+						})
+						if type((WorldBuilderService :: any).updatePitHologram) == "function" then
+							WorldBuilderService.updatePitHologram(
+								"⚡ RESONANCE STAGGER 1.5×",
+								triggerNames .. " — 3.0s VULNERABLE!",
+								Color3.fromRGB(85, 245, 255)
+							)
+						end
+					else
+						_lastBreachPlayer = player
+						_lastBreachName = player.DisplayName
+						_lastBreachAt = now
+						local linkPayload: Remotes.TitanStaggerPayload = {
+							active = false,
+							duration = 3.5,
+							triggeredBy = player.DisplayName,
+							isCoop = false,
+							multiplier = 1.5,
+							linkCount = 1,
+							linkExpiresAt = now + 3.5,
+						}
+						Remotes.get("TitanStaggerState"):FireAllClients(linkPayload)
+					end
+				end
+				if not staggerTriggered and type((WorldBuilderService :: any).updatePitHologram) == "function" then
 					WorldBuilderService.updatePitHologram(
 						"OVERCHARGE BREACH!",
 						player.DisplayName .. " — +25% WEAKPOINT DMG!",
@@ -297,6 +399,11 @@ function SalvageService.init(): ()
 		_aerialChainCount[player] = nil
 		_aerialChainExpiresAt[player] = nil
 		_breachCooldown[player] = nil
+		if _lastBreachPlayer == player then
+			_lastBreachPlayer = nil
+			_lastBreachName = nil
+			_lastBreachAt = 0
+		end
 	end)
 end
 

@@ -197,6 +197,16 @@ export type CutVfxPayload = {
 	isBreach: boolean?,
 }
 
+export type TitanStaggerPayload = {
+	active: boolean,
+	duration: number,
+	triggeredBy: string,
+	isCoop: boolean,
+	multiplier: number,
+	linkCount: number?,
+	linkExpiresAt: number?,
+}
+
 export type WorldEventStatePayload = {
 	active: boolean,
 	eventId: string?,
@@ -422,6 +432,7 @@ local REMOTE_NAMES: { string } = {
 	"TrophyShowcaseSync",
 	"AerialBoostState",
 	"InspectDockShowcase",
+	"TitanStaggerState",
 }
 
 local Remotes = {}

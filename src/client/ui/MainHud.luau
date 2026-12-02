@@ -870,6 +870,128 @@ function MainHud.init(
 	mutatorBadgeStroke.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
 	mutatorBadgeStroke.Parent = mutatorBadgePill
 
+	-- 1b3. Resonance Stagger Bar & Breach Link Anticipation Pill (integrated in _layoutTopBanners)
+	local titanStaggerBar = Instance.new("Frame")
+	titanStaggerBar.Name = "TitanStaggerBar"
+	titanStaggerBar.AnchorPoint = Vector2.new(0.5, 0)
+	titanStaggerBar.Size = UDim2.fromOffset(440, 26)
+	titanStaggerBar.Position = UDim2.new(0.5, 0, 0, 104)
+	titanStaggerBar.BackgroundColor3 = Color3.fromRGB(16, 24, 34)
+	titanStaggerBar.BackgroundTransparency = 0.08
+	titanStaggerBar.ClipsDescendants = true
+	titanStaggerBar.ZIndex = 13
+	titanStaggerBar.Visible = false
+	titanStaggerBar.Parent = screenGui
+	Instance.new("UICorner", titanStaggerBar).CornerRadius = UDim.new(0, 8)
+
+	local titanStaggerScale = Instance.new("UIScale")
+	titanStaggerScale.Scale = 1
+	titanStaggerScale.Parent = titanStaggerBar
+
+	local titanStaggerStroke = Instance.new("UIStroke")
+	titanStaggerStroke.Color = Color3.fromRGB(85, 245, 255)
+	titanStaggerStroke.Thickness = 2
+	titanStaggerStroke.Transparency = 0.05
+	titanStaggerStroke.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+	titanStaggerStroke.Parent = titanStaggerBar
+
+	local titanStaggerLabel = Instance.new("TextLabel")
+	titanStaggerLabel.Name = "StaggerLabel"
+	titanStaggerLabel.Size = UDim2.new(1, -16, 1, -6)
+	titanStaggerLabel.Position = UDim2.fromOffset(8, 1)
+	titanStaggerLabel.BackgroundTransparency = 1
+	titanStaggerLabel.Font = Enum.Font.GothamBold
+	titanStaggerLabel.TextScaled = false
+	titanStaggerLabel.TextSize = 12
+	titanStaggerLabel.TextColor3 = Color3.fromRGB(255, 248, 225)
+	titanStaggerLabel.TextStrokeColor3 = Color3.fromRGB(12, 18, 28)
+	titanStaggerLabel.TextStrokeTransparency = 0.45
+	titanStaggerLabel.Text = "⚡ TITAN STAGGERED — 1.5× SCHADEN!"
+	titanStaggerLabel.TextTruncate = Enum.TextTruncate.AtEnd
+	titanStaggerLabel.ZIndex = 15
+	titanStaggerLabel.Parent = titanStaggerBar
+
+	local titanStaggerTrack = Instance.new("Frame")
+	titanStaggerTrack.Name = "CountdownTrack"
+	titanStaggerTrack.Size = UDim2.new(1, -12, 0, 4)
+	titanStaggerTrack.Position = UDim2.new(0, 6, 1, -5)
+	titanStaggerTrack.BackgroundColor3 = Color3.fromRGB(26, 32, 46)
+	titanStaggerTrack.BorderSizePixel = 0
+	titanStaggerTrack.ZIndex = 14
+	titanStaggerTrack.Parent = titanStaggerBar
+	Instance.new("UICorner", titanStaggerTrack).CornerRadius = UDim.new(1, 0)
+
+	local titanStaggerFill = Instance.new("Frame")
+	titanStaggerFill.Name = "CountdownFill"
+	titanStaggerFill.Size = UDim2.fromScale(1, 1)
+	titanStaggerFill.BackgroundColor3 = Color3.fromRGB(255, 210, 75)
+	titanStaggerFill.BorderSizePixel = 0
+	titanStaggerFill.ZIndex = 15
+	titanStaggerFill.Parent = titanStaggerTrack
+	Instance.new("UICorner", titanStaggerFill).CornerRadius = UDim.new(1, 0)
+
+	local titanStaggerGrad = Instance.new("UIGradient")
+	titanStaggerGrad.Rotation = 0
+	titanStaggerGrad.Color = ColorSequence.new({
+		ColorSequenceKeypoint.new(0, Color3.fromRGB(255, 200, 60)),
+		ColorSequenceKeypoint.new(0.5, Color3.fromRGB(255, 232, 110)),
+		ColorSequenceKeypoint.new(1, Color3.fromRGB(85, 245, 255)),
+	})
+	titanStaggerGrad.Parent = titanStaggerFill
+
+	local breachLinkPill = Instance.new("Frame")
+	breachLinkPill.Name = "BreachLinkPill"
+	breachLinkPill.AnchorPoint = Vector2.new(0.5, 0)
+	breachLinkPill.Size = UDim2.fromOffset(270, 22)
+	breachLinkPill.Position = UDim2.new(0.5, 0, 0, 104)
+	breachLinkPill.BackgroundColor3 = Color3.fromRGB(18, 24, 38)
+	breachLinkPill.BackgroundTransparency = 0.12
+	breachLinkPill.ClipsDescendants = true
+	breachLinkPill.ZIndex = 13
+	breachLinkPill.Visible = false
+	breachLinkPill.Parent = screenGui
+	Instance.new("UICorner", breachLinkPill).CornerRadius = UDim.new(0, 8)
+
+	local breachLinkStroke = Instance.new("UIStroke")
+	breachLinkStroke.Color = Color3.fromRGB(120, 225, 255)
+	breachLinkStroke.Thickness = 1.6
+	breachLinkStroke.Transparency = 0.08
+	breachLinkStroke.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+	breachLinkStroke.Parent = breachLinkPill
+
+	local breachLinkLabel = Instance.new("TextLabel")
+	breachLinkLabel.Name = "LinkLabel"
+	breachLinkLabel.Size = UDim2.new(1, -14, 1, -3)
+	breachLinkLabel.Position = UDim2.fromOffset(7, 0)
+	breachLinkLabel.BackgroundTransparency = 1
+	breachLinkLabel.Font = Enum.Font.GothamBold
+	breachLinkLabel.TextScaled = false
+	breachLinkLabel.TextSize = 11
+	breachLinkLabel.TextColor3 = Color3.fromRGB(220, 245, 255)
+	breachLinkLabel.Text = "⚡ BREACH LINK — 1/2 (3.5s)"
+	breachLinkLabel.TextTruncate = Enum.TextTruncate.AtEnd
+	breachLinkLabel.ZIndex = 14
+	breachLinkLabel.Parent = breachLinkPill
+
+	local breachLinkTrack = Instance.new("Frame")
+	breachLinkTrack.Name = "CountdownTrack"
+	breachLinkTrack.Size = UDim2.new(1, -12, 0, 2)
+	breachLinkTrack.Position = UDim2.new(0, 6, 1, -3)
+	breachLinkTrack.BackgroundColor3 = Color3.fromRGB(24, 34, 48)
+	breachLinkTrack.BorderSizePixel = 0
+	breachLinkTrack.ZIndex = 14
+	breachLinkTrack.Parent = breachLinkPill
+	Instance.new("UICorner", breachLinkTrack).CornerRadius = UDim.new(1, 0)
+
+	local breachLinkFill = Instance.new("Frame")
+	breachLinkFill.Name = "CountdownFill"
+	breachLinkFill.Size = UDim2.fromScale(1, 1)
+	breachLinkFill.BackgroundColor3 = Color3.fromRGB(120, 225, 255)
+	breachLinkFill.BorderSizePixel = 0
+	breachLinkFill.ZIndex = 15
+	breachLinkFill.Parent = breachLinkTrack
+	Instance.new("UICorner", breachLinkFill).CornerRadius = UDim.new(1, 0)
+
 	-- 1c. Titan Shield Banner (Y = 80..104)
 	local titanShieldPill = Instance.new("TextLabel")
 	titanShieldPill.Name = "TitanShieldPill"
@@ -988,15 +1110,21 @@ function MainHud.init(
 	worldEventPill.Parent = screenGui
 	UiTheme.stylePanel(worldEventPill, UiTheme.COLORS.OCHRE, 6)
 
-	local function _isTutorialBannerVisible(): boolean
+	local function _getTutorialBannerBounds(): (boolean, number, number)
 		local tutGui = playerGui:FindFirstChild("ScrapTitanTutorialGui")
 		local tutBanner = if tutGui then tutGui:FindFirstChild("TutorialBanner") else nil
-		return tutBanner ~= nil and tutBanner:IsA("GuiObject") and tutBanner.Visible
+		if tutBanner and tutBanner:IsA("GuiObject") and tutBanner.Visible then
+			local topY = tutBanner.Position.Y.Offset
+			local height = tutBanner.Size.Y.Offset
+			return true, topY, topY + height
+		end
+		return false, 112, 164
 	end
 
 	local function _avoidTutorialY(y: number, height: number): number
-		if _isTutorialBannerVisible() and y + height > 108 and y < 168 then
-			return 170
+		local tutVisible, tutTop, tutBottom = _getTutorialBannerBounds()
+		if tutVisible and y + height > tutTop - 4 and y < tutBottom + 4 then
+			return tutBottom + 6
 		end
 		return y
 	end
@@ -1004,10 +1132,26 @@ function MainHud.init(
 	local function _layoutTopBanners(): ()
 		local nextY = if cannonSubBarRow.Visible then 80 else 54
 		if mutatorBadgePill.Visible then
-			nextY = _avoidTutorialY(nextY, 20)
 			mutatorBadgePill.Position = UDim2.new(0.5, 0, 0, nextY)
 			nextY += 24
 		end
+		if titanStaggerBar.Visible then
+			titanStaggerBar.Position = UDim2.new(0.5, 0, 0, nextY)
+			nextY += 30
+		elseif breachLinkPill.Visible then
+			breachLinkPill.Position = UDim2.new(0.5, 0, 0, nextY)
+			nextY += 26
+		end
+
+		local tutGui = playerGui:FindFirstChild("ScrapTitanTutorialGui")
+		local tutBanner = if tutGui then tutGui:FindFirstChild("TutorialBanner") else nil
+		if tutBanner and tutBanner:IsA("GuiObject") then
+			local tutTopY = if (titanStaggerBar.Visible or breachLinkPill.Visible)
+				then math.max(112, nextY + 2)
+				else 112
+			tutBanner.Position = UDim2.new(0.5, -250, 0, tutTopY)
+		end
+
 		if titanShieldPill.Visible then
 			nextY = _avoidTutorialY(nextY, 24)
 			titanShieldPill.Position = UDim2.new(0.5, -240, 0, nextY)
@@ -1777,7 +1921,28 @@ function MainHud.init(
 			then (screenGui.AbsoluteSize.X / scale)
 			else (vpSize.X / scale)
 
-		local topSafeY = if _isTutorialBannerVisible() then 174 else 108
+		local topSafeY = 108
+		if titanStaggerBar.Visible then
+			topSafeY = math.max(topSafeY, titanStaggerBar.Position.Y.Offset + 32)
+		elseif breachLinkPill.Visible then
+			topSafeY = math.max(topSafeY, breachLinkPill.Position.Y.Offset + 28)
+		end
+		local tutVisible, _, tutBottom = _getTutorialBannerBounds()
+		if tutVisible then
+			topSafeY = math.max(topSafeY, tutBottom + 8)
+		end
+		if titanShieldPill.Visible then
+			topSafeY = math.max(topSafeY, titanShieldPill.Position.Y.Offset + 30)
+		end
+		if overloadPhasePill.Visible then
+			topSafeY = math.max(topSafeY, overloadPhasePill.Position.Y.Offset + 18)
+		end
+		if alarmBanner.Visible then
+			topSafeY = math.max(topSafeY, alarmBanner.Position.Y.Offset + 32)
+		end
+		if worldEventPill.Visible then
+			topSafeY = math.max(topSafeY, worldEventPill.Position.Y.Offset + 30)
+		end
 		local idealBottomOffset = if bossWarnPill.Visible
 			then -188
 			elseif coopSynergyPill.Visible then -142
@@ -2739,6 +2904,124 @@ function MainHud.init(
 		_setOverloadPillVisible(true)
 	end)
 
+	local staggerToken = 0
+	local staggerPopTween: Tween? = nil
+	local staggerFillTween: Tween? = nil
+	local breachLinkEndsAt = 0
+	local breachLinkDuration = 3.5
+
+	local function _clearStaggerHud(): ()
+		staggerToken += 1
+		if staggerPopTween then
+			staggerPopTween:Cancel()
+			staggerPopTween = nil
+		end
+		if staggerFillTween then
+			staggerFillTween:Cancel()
+			staggerFillTween = nil
+		end
+		breachLinkEndsAt = 0
+		local changed = titanStaggerBar.Visible or breachLinkPill.Visible
+		titanStaggerBar.Visible = false
+		breachLinkPill.Visible = false
+		if changed then
+			_layoutTopBanners()
+			_layoutBottomPills()
+		end
+	end
+
+	RunService.Heartbeat:Connect(function()
+		if not breachLinkPill.Visible then
+			return
+		end
+		local remaining = breachLinkEndsAt - os.clock()
+		if remaining <= 0 then
+			breachLinkPill.Visible = false
+			breachLinkEndsAt = 0
+			_layoutTopBanners()
+			_layoutBottomPills()
+			return
+		end
+		local ratio = math.clamp(remaining / math.max(0.1, breachLinkDuration), 0, 1)
+		breachLinkLabel.Text = string.format("⚡ BREACH LINK — 1/2 (%.1fs)", remaining)
+		breachLinkFill.Size = UDim2.fromScale(ratio, 1)
+	end)
+
+	Remotes.get("TitanStaggerState").OnClientEvent:Connect(function(payload: Remotes.TitanStaggerPayload)
+		if type(payload) ~= "table" then
+			return
+		end
+		staggerToken += 1
+		local myToken = staggerToken
+
+		if staggerPopTween then
+			staggerPopTween:Cancel()
+			staggerPopTween = nil
+		end
+		if staggerFillTween then
+			staggerFillTween:Cancel()
+			staggerFillTween = nil
+		end
+
+		if payload.active == true then
+			breachLinkPill.Visible = false
+			breachLinkEndsAt = 0
+
+			local duration = math.clamp(payload.duration or 3.0, 0.5, 15.0)
+			local mult = if type(payload.multiplier) == "number" and payload.multiplier > 1
+				then payload.multiplier
+				else 1.5
+			local coopSuffix = if payload.isCoop == true then " [CO-OP]" else ""
+			titanStaggerLabel.Text = string.format("⚡ TITAN STAGGERED — %.1f× SCHADEN!%s", mult, coopSuffix)
+			titanStaggerFill.Size = UDim2.fromScale(1, 1)
+			titanStaggerScale.Scale = 1.12
+			titanStaggerBar.Visible = true
+			_layoutTopBanners()
+			_layoutBottomPills()
+
+			local popTw = TweenService:Create(
+				titanStaggerScale,
+				TweenInfo.new(0.22, Enum.EasingStyle.Back, Enum.EasingDirection.Out),
+				{ Scale = 1 }
+			)
+			staggerPopTween = popTw
+			popTw:Play()
+
+			local fillTw = TweenService:Create(
+				titanStaggerFill,
+				TweenInfo.new(duration, Enum.EasingStyle.Linear),
+				{ Size = UDim2.fromScale(0, 1) }
+			)
+			staggerFillTween = fillTw
+			fillTw:Play()
+
+			task.delay(duration, function()
+				if staggerToken == myToken and titanStaggerBar.Visible then
+					titanStaggerBar.Visible = false
+					staggerFillTween = nil
+					_layoutTopBanners()
+					_layoutBottomPills()
+				end
+			end)
+			return
+		end
+
+		titanStaggerBar.Visible = false
+		if payload.linkCount == 1 then
+			local linkDur = math.clamp(payload.duration or 3.5, 0.5, 15.0)
+			breachLinkDuration = linkDur
+			breachLinkEndsAt = os.clock() + linkDur
+			breachLinkLabel.Text = string.format("⚡ BREACH LINK — 1/2 (%.1fs)", linkDur)
+			breachLinkFill.Size = UDim2.fromScale(1, 1)
+			breachLinkPill.Visible = true
+		else
+			breachLinkEndsAt = 0
+			breachLinkPill.Visible = false
+		end
+		_layoutTopBanners()
+		_layoutBottomPills()
+	end)
+
 	Remotes.get("TitanStateSync").OnClientEvent:Connect(function(payload: Remotes.TitanStatePayload)
 		cannonSubBarRow.Visible = payload.active
 		if not payload.active then
@@ -2748,6 +3031,7 @@ function MainHud.init(
 			end
 			mutatorBadgePill.Visible = false
 			_setOverloadPillVisible(false)
+			_clearStaggerHud()
 		end
 
 		if payload.active then

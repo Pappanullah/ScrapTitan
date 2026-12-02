@@ -37,6 +37,7 @@ type DockSlot = {
 	sellZone: BasePart,
 	sellFlashLabel: TextLabel?,
 	sellSparkEmitter: ParticleEmitter?,
+	sellGlowLight: PointLight?,
 	sellFlashToken: number,
 	shieldBarrier: BasePart,
 	warningBeacon: BasePart,
@@ -190,11 +191,21 @@ local function _handleSellTouch(dock: DockSlot, hit: BasePart): ()
 	CarryService.recalculateWalkSpeed(player)
 	PlayerDataService.sync(player)
 	if dock.sellSparkEmitter and dock.sellSparkEmitter.Parent then
-		dock.sellSparkEmitter:Emit(18)
+		dock.sellSparkEmitter:Emit(32)
+	end
+	dock.sellFlashToken += 1
+	local token = dock.sellFlashToken
+	if dock.sellGlowLight and dock.sellGlowLight.Parent then
+		dock.sellGlowLight.Brightness = 4.5
+		dock.sellGlowLight.Range = 20
+		task.delay(0.45, function()
+			if dock.sellFlashToken == token and dock.sellGlowLight and dock.sellGlowLight.Parent then
+				dock.sellGlowLight.Brightness = 2.2
+				dock.sellGlowLight.Range = 14
+			end
+		end)
 	end
 	if dock.sellFlashLabel and dock.sellFlashLabel.Parent then
-		dock.sellFlashToken += 1
-		local token = dock.sellFlashToken
 		dock.sellFlashLabel.Text = string.format("SCRAP SMELTER\n+$%d", finalCash)
 		dock.sellFlashLabel.TextColor3 = Color3.fromRGB(130, 255, 145)
 		task.delay(1.6, function()
@@ -204,6 +215,12 @@ local function _handleSellTouch(dock: DockSlot, hit: BasePart): ()
 			end
 		end)
 	end
+	Remotes.get("WorldEventPulse"):FireClient(player, {
+		kind = "SmelterPayout",
+		position = dock.sellZone.Position,
+		radius = 6,
+		color = Color3.fromRGB(255, 165, 45),
+	})
 	PlayerDataService.sendToast(
 		player,
 		string.format("+$%d (%d× Schrott verkauft!)", finalCash, soldCount),
@@ -514,7 +531,7 @@ local function _buildDockGantryCrane(dockModel: Model, dockCF: CFrame): ()
 	end
 end
 
-local function _buildScrapSmelterHopper(dockModel: Model, dockCF: CFrame): (BasePart, TextLabel, ParticleEmitter)
+local function _buildScrapSmelterHopper(dockModel: Model, dockCF: CFrame): (BasePart, TextLabel, ParticleEmitter, PointLight)
 	local hopperModel = Instance.new("Model")
 	hopperModel.Name = "ScrapSmelterHopper"
 	hopperModel.Parent = dockModel
@@ -601,7 +618,7 @@ local function _buildScrapSmelterHopper(dockModel: Model, dockCF: CFrame): (Base
 		_hideProceduralModel(proc)
 	end
 
-	return sellZone, flashLabel, sparks
+	return sellZone, flashLabel, sparks, glowLight
 end
 
 local function _buildArena(): ()
@@ -708,7 +725,7 @@ local function _buildArena(): ()
 			42
 		)
 
-		local sellZone, sellFlashLabel, sellSparkEmitter = _buildScrapSmelterHopper(dockModel, dockCF)
+		local sellZone, sellFlashLabel, sellSparkEmitter, sellGlowLight = _buildScrapSmelterHopper(dockModel, dockCF)
 
 		local sockets: { SocketVisual } = {}
 		for s = 1, TitanConfig.SOCKET_COUNT + 1 do
@@ -787,6 +804,7 @@ local function _buildArena(): ()
 			sellZone = sellZone,
 			sellFlashLabel = sellFlashLabel,
 			sellSparkEmitter = sellSparkEmitter,
+			sellGlowLight = sellGlowLight,
 			sellFlashToken = 0,
 			shieldBarrier = shieldBarrier,
 			warningBeacon = warningBeacon,

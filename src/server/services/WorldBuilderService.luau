@@ -3016,22 +3016,180 @@ local function _buildWorld(): ()
 		end
 	end
 
-	-- Warnstreifen-Neon-Akzente rund um den Grubenrand (Pit Rim)
-	for i = 1, 24 do
-		local ang = ((i - 1) / 24) * math.pi * 2
-		local rPos = Vector3.new(math.cos(ang) * 103.5, TitanConfig.DOCK_HEIGHT + 0.14, math.sin(ang) * 103.5)
+	-- Mehrteilige Industrial Hazard Barriers rund um den Grubenrand (Pit Rim, Lücken an den 4 Rampen)
+	local barrierCount = 16
+	local steelDark = Color3.fromRGB(38, 42, 50)
+	local hazardAmber = Color3.fromRGB(255, 175, 35)
+	local beaconAlert = Color3.fromRGB(255, 95, 35)
+	for i = 1, barrierCount do
+		local ang = ((i - 0.5) / barrierCount) * math.pi * 2
+		local rPos = Vector3.new(math.cos(ang) * 104.2, TitanConfig.DOCK_HEIGHT, math.sin(ang) * 104.2)
 		local rCF = CFrame.lookAt(rPos, Vector3.new(0, rPos.Y, 0))
-		local isHazardAmber = i % 2 == 1
-		local stripe = _makePart({
-			name = "PitRimWarningStripe_" .. tostring(i),
-			size = Vector3.new(11.5, 0.28, 1.6),
-			cf = rCF,
-			color = if isHazardAmber then Color3.fromRGB(255, 175, 35) else Color3.fromRGB(28, 32, 38),
-			material = if isHazardAmber then Enum.Material.Neon else Enum.Material.Metal,
-			parent = arena,
+
+		local barrierModel = Instance.new("Model")
+		barrierModel.Name = "PitHazardBarrier_" .. tostring(i)
+		barrierModel.Parent = arena
+
+		local procVisual = Instance.new("Model")
+		procVisual.Name = "ProceduralBarrierVisual"
+		procVisual.Parent = barrierModel
+
+		-- Schwere Stahl-Rammpoller (links & rechts) + Verankerungsplatten
+		for _, sideX in ipairs({ -4.4, 4.4 }) do
+			_makePart({
+				name = "BarrierBollardBase_" .. (if sideX < 0 then "L" else "R"),
+				size = Vector3.new(1.8, 0.35, 1.8),
+				cf = rCF * CFrame.new(sideX, 0.175, 0),
+				color = steelDark,
+				material = Enum.Material.DiamondPlate,
+				parent = procVisual,
+			})
+			_makePart({
+				name = "BarrierBollard_" .. (if sideX < 0 then "L" else "R"),
+				size = Vector3.new(1.05, 3.2, 1.05),
+				cf = rCF * CFrame.new(sideX, 1.75, 0),
+				color = Color3.fromRGB(54, 60, 70),
+				material = Enum.Material.Metal,
+				parent = procVisual,
+			})
+			_makePart({
+				name = "BarrierStrut_" .. (if sideX < 0 then "L" else "R"),
+				size = Vector3.new(0.45, 0.45, 2.2),
+				cf = rCF * CFrame.new(sideX, 1.05, 0.85) * CFrame.Angles(math.rad(-35), 0, 0),
+				color = steelDark,
+				material = Enum.Material.Metal,
+				parent = procVisual,
+				canCollide = false,
+			})
+		end
+
+		-- Schräge Warnstreifen-Träger (oberer & unterer Querträger mit abwechselnden Warn-Segmenten)
+		for rowIdx, rowY in ipairs({ 1.35, 2.55 }) do
+			_makePart({
+				name = "BarrierBeam_" .. tostring(rowIdx),
+				size = Vector3.new(8.6, 0.55, 0.45),
+				cf = rCF * CFrame.new(0, rowY, 0) * CFrame.Angles(math.rad(-12), 0, 0),
+				color = steelDark,
+				material = Enum.Material.Metal,
+				parent = procVisual,
+			})
+			for segIdx = -2, 2 do
+				local isAmber = (segIdx + rowIdx) % 2 == 0
+				_makePart({
+					name = "BarrierHazardStripe_" .. tostring(rowIdx) .. "_" .. tostring(segIdx),
+					size = Vector3.new(1.45, 0.42, 0.52),
+					cf = rCF * CFrame.new(segIdx * 1.65, rowY, 0) * CFrame.Angles(math.rad(-12), 0, math.rad(18)),
+					color = if isAmber then hazardAmber else Color3.fromRGB(24, 28, 34),
+					material = if isAmber then Enum.Material.Neon else Enum.Material.Metal,
+					parent = procVisual,
+					canCollide = false,
+				})
+			end
+		end
+
+		-- Rot-Amber leuchtender Warn-Beacon auf dem linken Poller
+		local beacon = _makePart({
+			name = "BarrierWarnBeacon",
+			size = Vector3.new(0.65, 0.5, 0.65),
+			cf = rCF * CFrame.new(-4.4, 3.6, 0),
+			color = if i % 2 == 0 then beaconAlert else hazardAmber,
+			material = Enum.Material.Neon,
+			parent = procVisual,
+			canCollide = false,
+			shape = Enum.PartType.Cylinder,
+		})
+		beacon.CFrame = rCF * CFrame.new(-4.4, 3.6, 0) * CFrame.Angles(0, 0, math.rad(90))
+		if i % 2 == 1 then
+			local bLight = Instance.new("PointLight")
+			bLight.Name = "BarrierBeaconLight"
+			bLight.Color = beaconAlert
+			bLight.Range = 12
+			bLight.Brightness = 1.4
+			bLight.Parent = beacon
+		end
+
+		if AssetRegistry.cloneVisual(AssetRegistry.NAMES.PitHazardBarrier, rCF, barrierModel) then
+			_hideModelParts(procVisual)
+		end
+	end
+
+	-- 4 Pit-Kardinal-Resonanzpunkte (StaggerResonanceNode_1..4)
+	for i = 1, 4 do
+		local ang = ((i - 1) / 4) * math.pi * 2
+		local nodePos = Vector3.new(math.cos(ang) * 68, TitanConfig.PIT_CENTER.Y, math.sin(ang) * 68)
+		local nodeCF = CFrame.lookAt(nodePos, TitanConfig.PIT_CENTER)
+
+		local nodeModel = Instance.new("Model")
+		nodeModel.Name = "StaggerResonanceNode_" .. tostring(i)
+		nodeModel.Parent = arena
+
+		local procNode = Instance.new("Model")
+		procNode.Name = "ProceduralResonanceVisual"
+		procNode.Parent = nodeModel
+
+		_makePart({
+			name = "ResonanceBase",
+			size = Vector3.new(5.2, 0.9, 5.2),
+			cf = nodeCF * CFrame.new(0, 0.45, 0),
+			color = Color3.fromRGB(40, 46, 56),
+			material = Enum.Material.DiamondPlate,
+			parent = procNode,
+		})
+		_makePart({
+			name = "ResonancePylon",
+			size = Vector3.new(2.4, 3.4, 2.4),
+			cf = nodeCF * CFrame.new(0, 2.5, 0),
+			color = Color3.fromRGB(58, 66, 78),
+			material = Enum.Material.Metal,
+			parent = procNode,
+		})
+		local corePart = _makePart({
+			name = "ResonanceCore",
+			size = Vector3.new(1.5, 1.5, 1.5),
+			cf = nodeCF * CFrame.new(0, 4.8, 0),
+			color = Color3.fromRGB(0, 225, 255),
+			material = Enum.Material.Neon,
+			parent = procNode,
+			canCollide = false,
+			shape = Enum.PartType.Ball,
+		})
+		local rLight = Instance.new("PointLight")
+		rLight.Name = "ResonanceLight"
+		rLight.Color = Color3.fromRGB(0, 225, 255)
+		rLight.Range = 18
+		rLight.Brightness = 1.8
+		rLight.Parent = corePart
+
+		local displayPlate = _makePart({
+			name = "ResonanceDisplayPlate",
+			size = Vector3.new(2.2, 0.85, 0.2),
+			cf = nodeCF * CFrame.new(0, 2.6, -1.25),
+			color = Color3.fromRGB(16, 20, 28),
+			material = Enum.Material.SmoothPlastic,
+			parent = nodeModel,
 			canCollide = false,
 		})
-		stripe.CanQuery = false
+		local rGui = Instance.new("SurfaceGui")
+		rGui.Name = "ResonanceSurfaceGui"
+		rGui.Face = Enum.NormalId.Front
+		rGui.LightInfluence = 0
+		rGui.SizingMode = Enum.SurfaceGuiSizingMode.PixelsPerStud
+		rGui.PixelsPerStud = 32
+		rGui.Parent = displayPlate
+
+		local rLbl = Instance.new("TextLabel")
+		rLbl.Size = UDim2.fromScale(1, 1)
+		rLbl.BackgroundColor3 = Color3.fromRGB(14, 18, 24)
+		rLbl.BackgroundTransparency = 0.1
+		rLbl.Text = string.format("RESONANCE #%d", i)
+		rLbl.TextColor3 = Color3.fromRGB(0, 225, 255)
+		rLbl.TextScaled = true
+		rLbl.Font = Enum.Font.GothamBold
+		rLbl.Parent = rGui
+
+		if AssetRegistry.cloneVisual(AssetRegistry.NAMES.StaggerResonanceNode, nodeCF, nodeModel) then
+			_hideModelParts(procNode)
+		end
 	end
 
 	-- Leuchtende Säure-Kanal-Gitter (Acid-Channel Grates) rund um den Rim

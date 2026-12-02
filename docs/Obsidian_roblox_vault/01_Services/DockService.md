@@ -3,14 +3,14 @@ tags: [service, server]
 layer: server
 status: active
 source: src/server/services/DockService.luau
-loc: 1047
+loc: 1065
 security_audit: true
 player_removing_cleanup: true
 ---
 
 # DockService
 
-> **Layer:** Server Service | **Source:** `src/server/services/DockService.luau` | **LOC:** 1047 | **Dashboard:** [[00_Dashboard]]
+> **Layer:** Server Service | **Source:** `src/server/services/DockService.luau` | **LOC:** 1065 | **Dashboard:** [[00_Dashboard]]
 
 ## Security & Lifecycle
 
@@ -42,6 +42,7 @@ player_removing_cleanup: true
 ## Remotes Fired
 
 - [[SabotageFeedback]] (`FireClient`)
+- [[WorldEventPulse]] (`FireClient`)
 
 ## Remotes Handled
 

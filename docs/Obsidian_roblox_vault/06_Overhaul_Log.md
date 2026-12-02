@@ -4,9 +4,14 @@ layer: docs
 status: active
 ---
 
-# ScrapTitan Overhaul Log (18–28)
+# ScrapTitan Overhaul Log (18–29)
 
-> Chronological architecture log of AAA Overhauls 18 through 28. Return to [[00_Dashboard]].
+> Chronological architecture log of AAA Overhauls 18 through 29. Return to [[00_Dashboard]].
+
+## Overhaul 29 — Co-op Resonance Stagger (1.5x), Heavy Railgun Turrets & Smelter Payout VFX
+- **RESONANCE STAGGER (1.5x):** Dual `OVERCHARGE BREACH` hits (`3.5s` Co-op / `8.0s` Solo fallback, `14.0s` cooldown) in [[SalvageService]] & [[TitanSpawnerService]] trigger a `3.0s` `1.5x` stagger window synced via [[TitanStaggerState]], driving knee-buckle recoil in [[TitanRigAnimator]], `StaggerShockwaveRing` + `0.06s` hitstop + FOV sweep in [[CombatVfxController]], sub-bass drop + `0.95` haptics in [[AudioEngineController]], and `TitanStaggerBar` + `BreachLinkPill` in [[MainHud]].
+- **Industrial Hazard Barriers, Heavy Railguns & Smelter Payout:** Replaced pit railings & railgun pedestals in [[WorldBuilderService]] & [[PitRailgunService]] (`PitHazardBarrier`, `PitRailgunTurret`, `StaggerResonanceNode`) and added `SmelterPayout` molten sparks + `PointLight` flare + metallic sizzle in [[DockService]].
+- **52 Blender PBR Assets:** Added `PitRailgunTurret`, `PitHazardBarrier`, and `StaggerResonanceNode` in [[AssetRegistry]] and [[Blender_Assets_Overview]].
 
 ## Overhaul 28 — Overcharge Breach Weakpoint Finisher, BoosterRing Aerial Extension & Dock Smelter
 - **Aerial-Ring Extension & OVERCHARGE BREACH:** `AerialBoosterRing_1..4` triggers in [[WorldBuilderService]] extend active aerial windows (`+2.2s`, `6.0s` cap) via `SalvageService.extendAerialWindow` callback, while `MAX AERIAL x3` weakpoint/`OverloadHeatVent` hits in [[SalvageService]] trigger `OVERCHARGE BREACH` (`4.0s` cooldown, `+25%` damage/scrap, `isBreach` on [[DamageNumber]] & [[CutVfx]], triple `OverchargeBreachRing` + `0.045s` hitstop + `78.5` FOV in [[CombatVfxController]], spatial breach audio + `0.9` haptics in [[AudioEngineController]]).

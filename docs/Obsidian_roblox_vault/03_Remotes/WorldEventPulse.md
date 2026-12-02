@@ -12,6 +12,7 @@ source: src/shared/network/Remotes.luau
 
 ## Senders
 
+- [[DockService]] (`FireClient`)
 - [[OverloadPhaseService]] (`FireAllClients`)
 - [[TitanSpawnerService]] (`FireAllClients`)
 - [[WorldEventService]] (`FireAllClients`)

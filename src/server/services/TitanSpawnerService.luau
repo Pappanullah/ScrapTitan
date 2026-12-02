@@ -89,6 +89,11 @@ local _cannonParts: { L: BasePart?, R: BasePart? } = { L = nil, R = nil }
 local _cannonMaxHp: { L: number, R: number } = { L = 95, R = 95 }
 local _lastHitFlinchAt = 0
 local _rng = Random.new()
+local _onTitanRespawnHandler: (() -> ())? = nil
+
+function TitanSpawnerService.setOnTitanRespawnHandler(handler: (() -> ())?): ()
+	_onTitanRespawnHandler = handler
+end
 
 local function _attachPartGui(part: BasePart, title: string, hp: number, maxHp: number): PartHealthUI
 	local bb = Instance.new("BillboardGui")
@@ -454,6 +459,9 @@ function TitanSpawnerService.spawnTitan(forcedClassId: TitanConfig.TitanClassId?
 	_titanActive = true
 	_spawnTimestamp = os.clock()
 	_nextSpawnAt = 0
+	if _onTitanRespawnHandler then
+		_onTitanRespawnHandler()
+	end
 
 	local model = Instance.new("Model")
 	model.Name = "ActiveTitan"
