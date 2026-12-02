@@ -60,4 +60,4 @@ MainHud.init(
 	end
 )
 
-print(string.format("[ScrapTitan/Client] %s v%s — Overhaul 34 Industrial Cyber-Salvage UI, 2x4 Nav Grid & Live Telemetry bereit.", GameInfo.NAME, GameInfo.VERSION))
+print(string.format("[ScrapTitan/Client] %s v%s — Overhaul 35 Full Modal Suite Polish, Core Lock-On VFX & 3D Telemetry bereit.", GameInfo.NAME, GameInfo.VERSION))

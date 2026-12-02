@@ -3,14 +3,14 @@ tags: [service, server]
 layer: server
 status: active
 source: src/server/services/WorldBuilderService.luau
-loc: 5057
+loc: 5559
 security_audit: true
 player_removing_cleanup: true
 ---
 
 # WorldBuilderService
 
-> **Layer:** Server Service | **Source:** `src/server/services/WorldBuilderService.luau` | **LOC:** 5057 | **Dashboard:** [[00_Dashboard]]
+> **Layer:** Server Service | **Source:** `src/server/services/WorldBuilderService.luau` | **LOC:** 5559 | **Dashboard:** [[00_Dashboard]]
 
 ## Security & Lifecycle
 
@@ -66,5 +66,6 @@ player_removing_cleanup: true
 - `WorldBuilderService.clearArenaStatusPylonPriority()`
 - `WorldBuilderService.updateArenaStatusPylons()`
 - `WorldBuilderService.setArenaFloodlightMode()`
+- `WorldBuilderService.updateTelemetryConsoleDisplay()`
 - `WorldBuilderService.init()`
 

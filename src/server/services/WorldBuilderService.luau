@@ -65,6 +65,98 @@ local _pitPowerConduitLights: { PointLight } = {}
 
 export type ArenaFloodlightMode = "Idle" | "Overload" | "Stagger" | "Execution"
 
+export type TelemetryConsoleSnapshot = {
+	active: boolean?,
+	titanName: string?,
+	rarityLabel: string?,
+	integrityPercent: number?,
+	remainingBreakGroups: number?,
+	totalBreakGroups: number?,
+	coreExposed: boolean?,
+	coreHarvested: boolean?,
+	nextSpawnIn: number?,
+	mutatorBadge: string?,
+	mutatorColor: Color3?,
+	overloadActive: boolean?,
+	geyserStage: string?,
+	staggerActive: boolean?,
+	executionActive: boolean?,
+	railgunWestReady: boolean?,
+	railgunEastReady: boolean?,
+	coopSynergyActive: boolean?,
+	coopPlayerCount: number?,
+	coopMultiplier: number?,
+}
+
+type TelemetryConsoleState = {
+	active: boolean,
+	titanName: string,
+	rarityLabel: string,
+	integrityPercent: number,
+	remainingBreakGroups: number,
+	totalBreakGroups: number,
+	coreExposed: boolean,
+	coreHarvested: boolean,
+	nextSpawnIn: number,
+	mutatorBadge: string,
+	mutatorColor: Color3,
+	overloadActive: boolean,
+	geyserStage: string,
+	staggerActive: boolean,
+	executionActive: boolean,
+	railgunWestReady: boolean,
+	railgunEastReady: boolean,
+	coopSynergyActive: boolean,
+	coopPlayerCount: number,
+	coopMultiplier: number,
+}
+
+type TelemetryConsoleRefs = {
+	bgStroke: UIStroke,
+	consoleLight: PointLight,
+	titanNameLabel: TextLabel,
+	titanTierLabel: TextLabel,
+	hpFill: Frame,
+	hpTextLabel: TextLabel,
+	partsLabel: TextLabel,
+	coreLabel: TextLabel,
+	phaseBadge: TextLabel,
+	phaseStroke: UIStroke,
+	mutatorBadge: TextLabel,
+	mutatorStroke: UIStroke,
+	geyserBadge: TextLabel,
+	geyserStroke: UIStroke,
+	railgunBadge: TextLabel,
+	railgunStroke: UIStroke,
+	coopBadge: TextLabel,
+	coopStroke: UIStroke,
+}
+
+local _telemetryConsoleRefs: TelemetryConsoleRefs? = nil
+local _telemetryHpTween: Tween? = nil
+local _telemetryState: TelemetryConsoleState = {
+	active = false,
+	titanName = "KEIN TITAN",
+	rarityLabel = "STANDBY",
+	integrityPercent = 0,
+	remainingBreakGroups = 0,
+	totalBreakGroups = 0,
+	coreExposed = false,
+	coreHarvested = false,
+	nextSpawnIn = 0,
+	mutatorBadge = "STANDARD",
+	mutatorColor = Color3.fromRGB(130, 175, 210),
+	overloadActive = false,
+	geyserStage = "Idle",
+	staggerActive = false,
+	executionActive = false,
+	railgunWestReady = true,
+	railgunEastReady = true,
+	coopSynergyActive = false,
+	coopPlayerCount = 0,
+	coopMultiplier = 1.0,
+}
+
 type ArenaStatusPylonEntry = {
 	statusTitleLabel: TextLabel,
 	statusDetailLabel: TextLabel,
@@ -1525,7 +1617,7 @@ local function _buildBlackMarketHub(arena: Folder): ()
 			cf = deskCF * CFrame.new(0, 0, -0.26),
 			color = Color3.fromRGB(10, 18, 28),
 			material = Enum.Material.SmoothPlastic,
-			parent = procConsole,
+			parent = consoleModel,
 			canCollide = false,
 		})
 		consoleScreen.CanQuery = false
@@ -1535,12 +1627,13 @@ local function _buildBlackMarketHub(arena: Folder): ()
 		telemetryGui.Face = Enum.NormalId.Front
 		telemetryGui.LightInfluence = 0
 		telemetryGui.SizingMode = Enum.SurfaceGuiSizingMode.PixelsPerStud
-		telemetryGui.PixelsPerStud = 40
+		telemetryGui.PixelsPerStud = 64
 		telemetryGui.Parent = consoleScreen
 
 		local tBg = Instance.new("Frame")
+		tBg.Name = "DashboardRoot"
 		tBg.Size = UDim2.fromScale(1, 1)
-		tBg.BackgroundColor3 = Color3.fromRGB(10, 18, 28)
+		tBg.BackgroundColor3 = Color3.fromRGB(9, 15, 24)
 		tBg.BorderSizePixel = 0
 		tBg.Parent = telemetryGui
 
@@ -1549,25 +1642,191 @@ local function _buildBlackMarketHub(arena: Folder): ()
 		tStroke.Thickness = 3
 		tStroke.Parent = tBg
 
-		local tHeader = Instance.new("TextLabel")
-		tHeader.Size = UDim2.fromScale(0.92, 0.42)
-		tHeader.Position = UDim2.fromScale(0.04, 0.08)
-		tHeader.BackgroundTransparency = 1
-		tHeader.Text = "SYSTEM TELEMETRY · 60Hz"
-		tHeader.TextColor3 = Color3.fromRGB(0, 235, 255)
-		tHeader.TextScaled = true
-		tHeader.Font = Enum.Font.GothamBold
-		tHeader.Parent = tBg
+		-- Zone 1: Titan Status & HP Bar
+		local zone1 = Instance.new("Frame")
+		zone1.Name = "Zone1_TitanStatus"
+		zone1.Size = UDim2.fromScale(0.94, 0.42)
+		zone1.Position = UDim2.fromScale(0.03, 0.04)
+		zone1.BackgroundColor3 = Color3.fromRGB(14, 24, 38)
+		zone1.BorderSizePixel = 0
+		zone1.Parent = tBg
 
-		local tSub = Instance.new("TextLabel")
-		tSub.Size = UDim2.fromScale(0.92, 0.36)
-		tSub.Position = UDim2.fromScale(0.04, 0.54)
-		tSub.BackgroundTransparency = 1
-		tSub.Text = "PIT CORE · DOCK GRID · FLOODLIGHT BUS"
-		tSub.TextColor3 = Color3.fromRGB(255, 190, 70)
-		tSub.TextScaled = true
-		tSub.Font = Enum.Font.GothamMedium
-		tSub.Parent = tBg
+		local z1Corner = Instance.new("UICorner")
+		z1Corner.CornerRadius = UDim.new(0, 6)
+		z1Corner.Parent = zone1
+
+		local titanNameLabel = Instance.new("TextLabel")
+		titanNameLabel.Name = "TitanName"
+		titanNameLabel.Size = UDim2.fromScale(0.64, 0.34)
+		titanNameLabel.Position = UDim2.fromScale(0.02, 0.04)
+		titanNameLabel.BackgroundTransparency = 1
+		titanNameLabel.Text = "KEIN TITAN AKTIV"
+		titanNameLabel.TextColor3 = Color3.fromRGB(235, 248, 255)
+		titanNameLabel.TextXAlignment = Enum.TextXAlignment.Left
+		titanNameLabel.TextScaled = true
+		titanNameLabel.Font = Enum.Font.GothamBold
+		titanNameLabel.Parent = zone1
+
+		local titanTierLabel = Instance.new("TextLabel")
+		titanTierLabel.Name = "TitanTier"
+		titanTierLabel.Size = UDim2.fromScale(0.32, 0.34)
+		titanTierLabel.Position = UDim2.fromScale(0.66, 0.04)
+		titanTierLabel.BackgroundTransparency = 1
+		titanTierLabel.Text = "STANDBY"
+		titanTierLabel.TextColor3 = Color3.fromRGB(140, 195, 230)
+		titanTierLabel.TextXAlignment = Enum.TextXAlignment.Right
+		titanTierLabel.TextScaled = true
+		titanTierLabel.Font = Enum.Font.GothamBold
+		titanTierLabel.Parent = zone1
+
+		local hpTrack = Instance.new("Frame")
+		hpTrack.Name = "HpTrack"
+		hpTrack.Size = UDim2.fromScale(0.96, 0.28)
+		hpTrack.Position = UDim2.fromScale(0.02, 0.40)
+		hpTrack.BackgroundColor3 = Color3.fromRGB(20, 32, 48)
+		hpTrack.BorderSizePixel = 0
+		hpTrack.ClipsDescendants = true
+		hpTrack.Parent = zone1
+
+		local hpTrackCorner = Instance.new("UICorner")
+		hpTrackCorner.CornerRadius = UDim.new(0, 4)
+		hpTrackCorner.Parent = hpTrack
+
+		local hpFill = Instance.new("Frame")
+		hpFill.Name = "HpFill"
+		hpFill.Size = UDim2.fromScale(0, 1)
+		hpFill.BackgroundColor3 = Color3.fromRGB(0, 225, 255)
+		hpFill.BorderSizePixel = 0
+		hpFill.Parent = hpTrack
+
+		local hpFillCorner = Instance.new("UICorner")
+		hpFillCorner.CornerRadius = UDim.new(0, 4)
+		hpFillCorner.Parent = hpFill
+
+		local hpTextLabel = Instance.new("TextLabel")
+		hpTextLabel.Name = "HpText"
+		hpTextLabel.Size = UDim2.fromScale(1, 1)
+		hpTextLabel.BackgroundTransparency = 1
+		hpTextLabel.Text = "0% HP"
+		hpTextLabel.TextColor3 = Color3.fromRGB(255, 255, 255)
+		hpTextLabel.TextStrokeTransparency = 0.35
+		hpTextLabel.TextScaled = true
+		hpTextLabel.Font = Enum.Font.GothamBold
+		hpTextLabel.ZIndex = 2
+		hpTextLabel.Parent = hpTrack
+
+		local partsLabel = Instance.new("TextLabel")
+		partsLabel.Name = "PartsStatus"
+		partsLabel.Size = UDim2.fromScale(0.48, 0.24)
+		partsLabel.Position = UDim2.fromScale(0.02, 0.72)
+		partsLabel.BackgroundTransparency = 1
+		partsLabel.Text = "TEILE: 0/0"
+		partsLabel.TextColor3 = Color3.fromRGB(185, 215, 235)
+		partsLabel.TextXAlignment = Enum.TextXAlignment.Left
+		partsLabel.TextScaled = true
+		partsLabel.Font = Enum.Font.GothamMedium
+		partsLabel.Parent = zone1
+
+		local coreLabel = Instance.new("TextLabel")
+		coreLabel.Name = "CoreStatus"
+		coreLabel.Size = UDim2.fromScale(0.48, 0.24)
+		coreLabel.Position = UDim2.fromScale(0.50, 0.72)
+		coreLabel.BackgroundTransparency = 1
+		coreLabel.Text = "KERN: STANDBY"
+		coreLabel.TextColor3 = Color3.fromRGB(255, 195, 70)
+		coreLabel.TextXAlignment = Enum.TextXAlignment.Right
+		coreLabel.TextScaled = true
+		coreLabel.Font = Enum.Font.GothamBold
+		coreLabel.Parent = zone1
+
+		-- Zone 2: Phase & Resonance Indicator + Active Mutator
+		local zone2 = Instance.new("Frame")
+		zone2.Name = "Zone2_PhaseResonance"
+		zone2.Size = UDim2.fromScale(0.94, 0.22)
+		zone2.Position = UDim2.fromScale(0.03, 0.49)
+		zone2.BackgroundTransparency = 1
+		zone2.Parent = tBg
+
+		local function _makeConsoleBadge(
+			name: string,
+			size: UDim2,
+			pos: UDim2,
+			defaultText: string,
+			accent: Color3,
+			parentInst: Instance
+		): (TextLabel, UIStroke)
+			local lbl = Instance.new("TextLabel")
+			lbl.Name = name
+			lbl.Size = size
+			lbl.Position = pos
+			lbl.BackgroundColor3 = Color3.fromRGB(16, 28, 44)
+			lbl.BorderSizePixel = 0
+			lbl.Text = defaultText
+			lbl.TextColor3 = accent
+			lbl.TextScaled = true
+			lbl.Font = Enum.Font.GothamBold
+			lbl.Parent = parentInst
+
+			local corner = Instance.new("UICorner")
+			corner.CornerRadius = UDim.new(0, 5)
+			corner.Parent = lbl
+
+			local stroke = Instance.new("UIStroke")
+			stroke.Color = accent
+			stroke.Thickness = 2
+			stroke.Parent = lbl
+			return lbl, stroke
+		end
+
+		local phaseBadge, phaseStroke = _makeConsoleBadge(
+			"PhaseBadge",
+			UDim2.fromScale(0.57, 1),
+			UDim2.fromScale(0, 0),
+			"NORMAL",
+			Color3.fromRGB(70, 225, 175),
+			zone2
+		)
+		local mutatorBadge, mutatorStroke = _makeConsoleBadge(
+			"MutatorBadge",
+			UDim2.fromScale(0.41, 1),
+			UDim2.fromScale(0.59, 0),
+			"MUTATOR: STANDARD",
+			Color3.fromRGB(130, 175, 210),
+			zone2
+		)
+
+		-- Zone 3: Readiness Strip (Geysir-Druck, Railgun West/Ost, Co-op Synergy)
+		local zone3 = Instance.new("Frame")
+		zone3.Name = "Zone3_ReadinessStrip"
+		zone3.Size = UDim2.fromScale(0.94, 0.22)
+		zone3.Position = UDim2.fromScale(0.03, 0.74)
+		zone3.BackgroundTransparency = 1
+		zone3.Parent = tBg
+
+		local geyserBadge, geyserStroke = _makeConsoleBadge(
+			"GeyserBadge",
+			UDim2.fromScale(0.32, 1),
+			UDim2.fromScale(0, 0),
+			"GEYSIR: RUHE",
+			Color3.fromRGB(130, 170, 200),
+			zone3
+		)
+		local railgunBadge, railgunStroke = _makeConsoleBadge(
+			"RailgunBadge",
+			UDim2.fromScale(0.32, 1),
+			UDim2.fromScale(0.34, 0),
+			"RG W:OK · O:OK",
+			Color3.fromRGB(0, 225, 255),
+			zone3
+		)
+		local coopBadge, coopStroke = _makeConsoleBadge(
+			"CoopBadge",
+			UDim2.fromScale(0.32, 1),
+			UDim2.fromScale(0.68, 0),
+			"CO-OP: SOLO",
+			Color3.fromRGB(130, 170, 200),
+			zone3
+		)
 
 		local consoleLight = Instance.new("PointLight")
 		consoleLight.Name = "ConsoleScreenLight"
@@ -1575,6 +1834,27 @@ local function _buildBlackMarketHub(arena: Folder): ()
 		consoleLight.Range = 12
 		consoleLight.Brightness = 1.2
 		consoleLight.Parent = consoleScreen
+
+		_telemetryConsoleRefs = {
+			bgStroke = tStroke,
+			consoleLight = consoleLight,
+			titanNameLabel = titanNameLabel,
+			titanTierLabel = titanTierLabel,
+			hpFill = hpFill,
+			hpTextLabel = hpTextLabel,
+			partsLabel = partsLabel,
+			coreLabel = coreLabel,
+			phaseBadge = phaseBadge,
+			phaseStroke = phaseStroke,
+			mutatorBadge = mutatorBadge,
+			mutatorStroke = mutatorStroke,
+			geyserBadge = geyserBadge,
+			geyserStroke = geyserStroke,
+			railgunBadge = railgunBadge,
+			railgunStroke = railgunStroke,
+			coopBadge = coopBadge,
+			coopStroke = coopStroke,
+		}
 
 		if AssetRegistry.cloneVisual(AssetRegistry.NAMES.ArenaTelemetryConsole, consoleCF, consoleModel) then
 			_hideModelParts(procConsole)
@@ -4958,8 +5238,230 @@ function WorldBuilderService.setArenaFloodlightMode(mode: ArenaFloodlightMode): 
 	end
 end
 
+local function _readRailgunReady(modelName: string): boolean?
+	local model = Workspace:FindFirstChild(modelName, true)
+	if not model then
+		return nil
+	end
+	local prompt = model:FindFirstChild("FireRailgunPrompt", true)
+	if prompt and prompt:IsA("ProximityPrompt") then
+		return prompt.Enabled
+	end
+	return nil
+end
+
+local function _applyBadgeVisual(lbl: TextLabel, stroke: UIStroke, text: string, color: Color3): ()
+	lbl.Text = text
+	lbl.TextColor3 = color
+	stroke.Color = color
+end
+
+function WorldBuilderService.updateTelemetryConsoleDisplay(snapshot: TelemetryConsoleSnapshot): ()
+	if snapshot.active ~= nil then
+		_telemetryState.active = snapshot.active
+	end
+	if snapshot.titanName ~= nil then
+		_telemetryState.titanName = snapshot.titanName
+	end
+	if snapshot.rarityLabel ~= nil then
+		_telemetryState.rarityLabel = snapshot.rarityLabel
+	end
+	if snapshot.integrityPercent ~= nil then
+		_telemetryState.integrityPercent = math.clamp(snapshot.integrityPercent, 0, 100)
+	end
+	if snapshot.remainingBreakGroups ~= nil then
+		_telemetryState.remainingBreakGroups = math.max(0, snapshot.remainingBreakGroups)
+	end
+	if snapshot.totalBreakGroups ~= nil then
+		_telemetryState.totalBreakGroups = math.max(0, snapshot.totalBreakGroups)
+	end
+	if snapshot.coreExposed ~= nil then
+		_telemetryState.coreExposed = snapshot.coreExposed
+	end
+	if snapshot.coreHarvested ~= nil then
+		_telemetryState.coreHarvested = snapshot.coreHarvested
+	end
+	if snapshot.nextSpawnIn ~= nil then
+		_telemetryState.nextSpawnIn = math.max(0, snapshot.nextSpawnIn)
+	end
+	if snapshot.mutatorBadge ~= nil then
+		_telemetryState.mutatorBadge = snapshot.mutatorBadge
+	end
+	if snapshot.mutatorColor ~= nil then
+		_telemetryState.mutatorColor = snapshot.mutatorColor
+	end
+	if snapshot.overloadActive ~= nil then
+		_telemetryState.overloadActive = snapshot.overloadActive
+	end
+	if snapshot.geyserStage ~= nil then
+		_telemetryState.geyserStage = snapshot.geyserStage
+	end
+	if snapshot.staggerActive ~= nil then
+		_telemetryState.staggerActive = snapshot.staggerActive
+	end
+	if snapshot.executionActive ~= nil then
+		_telemetryState.executionActive = snapshot.executionActive
+	end
+	if snapshot.railgunWestReady ~= nil then
+		_telemetryState.railgunWestReady = snapshot.railgunWestReady
+	else
+		local west = _readRailgunReady("PitRailgun_West")
+		if west ~= nil then
+			_telemetryState.railgunWestReady = west
+		end
+	end
+	if snapshot.railgunEastReady ~= nil then
+		_telemetryState.railgunEastReady = snapshot.railgunEastReady
+	else
+		local east = _readRailgunReady("PitRailgun_East")
+		if east ~= nil then
+			_telemetryState.railgunEastReady = east
+		end
+	end
+	if snapshot.coopSynergyActive ~= nil then
+		_telemetryState.coopSynergyActive = snapshot.coopSynergyActive
+	end
+	if snapshot.coopPlayerCount ~= nil then
+		_telemetryState.coopPlayerCount = math.max(0, snapshot.coopPlayerCount)
+	end
+	if snapshot.coopMultiplier ~= nil then
+		_telemetryState.coopMultiplier = snapshot.coopMultiplier
+	end
+
+	local refs = _telemetryConsoleRefs
+	if not refs or not refs.hpFill.Parent then
+		return
+	end
+
+	local state = _telemetryState
+	local hpPct = if state.active then state.integrityPercent else 0
+	local hpRatio = math.clamp(hpPct / 100, 0, 1)
+	local hpColor: Color3
+	if not state.active then
+		hpColor = Color3.fromRGB(95, 130, 165)
+	elseif hpPct <= 15 then
+		hpColor = Color3.fromRGB(255, 55, 55)
+	elseif hpPct < 40 then
+		hpColor = Color3.fromRGB(255, 105, 32)
+	elseif hpPct <= 75 then
+		hpColor = Color3.fromRGB(255, 195, 55)
+	else
+		hpColor = Color3.fromRGB(0, 225, 255)
+	end
+
+	-- Zone 1: Titan Status & HP Bar
+	if state.active then
+		refs.titanNameLabel.Text = string.upper(state.titanName)
+		refs.titanTierLabel.Text = string.upper(state.rarityLabel)
+		refs.hpTextLabel.Text = string.format("%d%% HP", hpPct)
+		refs.partsLabel.Text = string.format("TEILE: %d/%d", state.remainingBreakGroups, state.totalBreakGroups)
+		if state.coreHarvested then
+			refs.coreLabel.Text = "KERN: GEERNTET"
+			refs.coreLabel.TextColor3 = Color3.fromRGB(110, 240, 170)
+		elseif state.coreExposed then
+			refs.coreLabel.Text = "KERN: OFFEN!"
+			refs.coreLabel.TextColor3 = Color3.fromRGB(255, 75, 75)
+		else
+			refs.coreLabel.Text = "KERN: VERSIEGELT"
+			refs.coreLabel.TextColor3 = Color3.fromRGB(255, 195, 70)
+		end
+	else
+		refs.titanNameLabel.Text = "KEIN TITAN AKTIV"
+		refs.titanTierLabel.Text = "STANDBY"
+		refs.hpTextLabel.Text = string.format("RESPAWN IN %ds", state.nextSpawnIn)
+		refs.partsLabel.Text = "TEILE: 0/0"
+		refs.coreLabel.Text = "KERN: STANDBY"
+		refs.coreLabel.TextColor3 = Color3.fromRGB(130, 165, 195)
+	end
+
+	if _telemetryHpTween then
+		_telemetryHpTween:Cancel()
+	end
+	local hpTween = TweenService:Create(
+		refs.hpFill,
+		TweenInfo.new(0.28, Enum.EasingStyle.Quad, Enum.EasingDirection.Out),
+		{
+			Size = UDim2.fromScale(hpRatio, 1),
+			BackgroundColor3 = hpColor,
+		}
+	)
+	_telemetryHpTween = hpTween
+	hpTween:Play()
+
+	-- Zone 2: Phase & Resonance Indicator + Active Mutator
+	local phaseText: string
+	local phaseColor: Color3
+	if not state.active then
+		phaseText = "STANDBY"
+		phaseColor = Color3.fromRGB(130, 170, 205)
+	elseif state.executionActive then
+		phaseText = "STAGGER EXECUTION"
+		phaseColor = Color3.fromRGB(255, 215, 75)
+	elseif state.staggerActive then
+		phaseText = "RESONANCE STAGGER 1.5×"
+		phaseColor = Color3.fromRGB(0, 235, 255)
+	elseif state.overloadActive then
+		phaseText = "OVERLOAD +25%"
+		phaseColor = Color3.fromRGB(255, 105, 32)
+	else
+		phaseText = "NORMAL"
+		phaseColor = Color3.fromRGB(70, 225, 175)
+	end
+	_applyBadgeVisual(refs.phaseBadge, refs.phaseStroke, phaseText, phaseColor)
+	_applyBadgeVisual(
+		refs.mutatorBadge,
+		refs.mutatorStroke,
+		"MUT: " .. string.upper(state.mutatorBadge),
+		state.mutatorColor
+	)
+
+	-- Zone 3: Readiness Strip
+	local geyserText: string
+	local geyserColor: Color3
+	if state.geyserStage == "Active" then
+		geyserText = "GEYSIR: AKTIV"
+		geyserColor = Color3.fromRGB(95, 240, 255)
+	elseif state.geyserStage == "Telegraph" then
+		geyserText = "GEYSIR: DRUCK+"
+		geyserColor = Color3.fromRGB(255, 195, 55)
+	elseif state.geyserStage == "Cooldown" then
+		geyserText = "GEYSIR: LÄDT"
+		geyserColor = Color3.fromRGB(255, 120, 60)
+	else
+		geyserText = "GEYSIR: RUHE"
+		geyserColor = Color3.fromRGB(130, 170, 200)
+	end
+	_applyBadgeVisual(refs.geyserBadge, refs.geyserStroke, geyserText, geyserColor)
+
+	local wStr = if state.railgunWestReady then "OK" else "--"
+	local eStr = if state.railgunEastReady then "OK" else "--"
+	local rgColor = if state.railgunWestReady and state.railgunEastReady
+		then Color3.fromRGB(0, 225, 255)
+		elseif state.railgunWestReady or state.railgunEastReady then Color3.fromRGB(255, 195, 55)
+		else Color3.fromRGB(255, 90, 90)
+	_applyBadgeVisual(refs.railgunBadge, refs.railgunStroke, string.format("RG W:%s · O:%s", wStr, eStr), rgColor)
+
+	local coopText: string
+	local coopColor: Color3
+	if state.coopSynergyActive and state.coopPlayerCount >= 2 then
+		coopText = string.format("CO-OP: %.1f× (%d)", state.coopMultiplier, state.coopPlayerCount)
+		coopColor = Color3.fromRGB(90, 235, 190)
+	else
+		coopText = "CO-OP: SOLO"
+		coopColor = Color3.fromRGB(130, 170, 200)
+	end
+	_applyBadgeVisual(refs.coopBadge, refs.coopStroke, coopText, coopColor)
+
+	local frameAccent = if state.active then phaseColor else hpColor
+	refs.bgStroke.Color = frameAccent
+	if refs.consoleLight.Parent then
+		refs.consoleLight.Color = frameAccent
+	end
+end
+
 function WorldBuilderService.init(): ()
 	_buildWorld()
+	WorldBuilderService.updateTelemetryConsoleDisplay({})
 
 	-- Säure-Pegel, Schaden & Resonance-Node-Pulse Loop
 	RunService.Heartbeat:Connect(function(dt: number)

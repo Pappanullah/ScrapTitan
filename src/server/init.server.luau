@@ -126,4 +126,4 @@ CoopExtractionService.init()
 OverloadPhaseService.init()
 ContractService.init()
 
-print(string.format("[ScrapTitan/Server] %s v%s — Overhaul 34 Industrial Cyber-Salvage UI, Live Telemetry & Zero-Overlap HUD bereit.", GameInfo.NAME, GameInfo.VERSION))
+print(string.format("[ScrapTitan/Server] %s v%s — Overhaul 35 Diegetic 3D Telemetry Dashboard, Core Lock-On Telegraphing & 67 Blender Assets bereit.", GameInfo.NAME, GameInfo.VERSION))

@@ -298,6 +298,35 @@ local function _broadcastTitanState(): ()
 	local holoCol = if _coreExposed then Color3.fromRGB(255, 65, 65) else _currentClass.accentColor
 	WorldBuilderService.updatePitHologram(holoTitle, holoSub, holoCol)
 	_syncArenaStatusPylonsForState(integrity, remaining, nextSpawnIn, false)
+
+	local coopCount = 0
+	local coopMult = 1.0
+	for _, player in ipairs(Players:GetPlayers()) do
+		local mult = CoopExtractionService.getSynergyMultiplier(player)
+		if mult > 1.0 then
+			coopCount += 1
+			if mult > coopMult then
+				coopMult = mult
+			end
+		end
+	end
+
+	WorldBuilderService.updateTelemetryConsoleDisplay({
+		active = _titanActive,
+		titanName = _currentClass.displayName,
+		rarityLabel = _currentClass.rarityLabel,
+		integrityPercent = integrity,
+		remainingBreakGroups = remaining,
+		totalBreakGroups = _totalBreakGroups,
+		coreExposed = _coreExposed,
+		coreHarvested = _coreHarvested,
+		nextSpawnIn = nextSpawnIn,
+		mutatorBadge = _currentMutator.badgeText,
+		mutatorColor = _currentMutator.accentColor,
+		coopSynergyActive = coopCount >= 2,
+		coopPlayerCount = coopCount,
+		coopMultiplier = coopMult,
+	})
 end
 
 local function _fireTitanAnimEvent(animKind: string, duration: number, intensity: number, side: string?): ()

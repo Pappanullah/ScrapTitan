@@ -4,9 +4,15 @@ layer: docs
 status: active
 ---
 
-# ScrapTitan Overhaul Log (18–34)
+# ScrapTitan Overhaul Log (18–35)
 
-> Chronological architecture log of AAA Overhauls 18 through 34. Return to [[00_Dashboard]].
+> Chronological architecture log of AAA Overhauls 18 through 35. Return to [[00_Dashboard]].
+
+## Overhaul 35 — 3D Diegetic Telemetry Dashboard, Full Modal Suite Polish, Core Lock-On Telegraphing & 67 Blender PBR Assets
+- **3D Diegetic Telemetry Dashboard (`ArenaTelemetryConsole`):** Upgraded `TelemetryConsoleGui` (`LightInfluence = 0`, `PixelsPerStud = 64`) in [[WorldBuilderService]] into a 3-zone live dashboard (Titan HP bar + parts/core status, Phase/Resonance/Mutator badge, and Geysir/Railgun/Co-op readiness strip) driven unidirectionally by [[TitanSpawnerService]], [[OverloadPhaseService]], and [[SalvageService]].
+- **Full Modal Suite & HUD Micro-Polish:** Migrated [[CustomizationModal]] and [[SettingsModal]] to 100% O34/O35 Industrial Cyber-Salvage (`BG_GLASS`, `BG_ELEVATED`, `createRarityCard`, `createTacticalButton`, Windows-safe glyphs) and unified Top-Right `STYLE`/`Settings` + [[MinimapHud]] radar framing in [[MainHud]].
+- **Core Lock-On Telegraphing & Terminal Audio:** Added pooled Cyan-Gold lock-on rings (`MAX_LOCKON_RINGS = 24`, `LowVfxMode`/`DisableCameraShake`-guarded, `0 GetDescendants()` in frame loops) + `playCoreLockOn()` / `playTelemetryPing()` (`rbxasset://sounds/`, `MuteAudio`-guarded) in [[CombatVfxController]] and [[AudioEngineController]].
+- **67 Blender PBR Assets:** Modeled and exported `TelemetryHoloProjector.fbx`, `PitRailgunCapacitorBank.fbx`, and `DockRepairGantry.fbx` via Blender 5.3 MCP and registered them in [[AssetRegistry]] and [[Blender_Assets_Overview]].
 
 ## Overhaul 34 — Industrial Cyber-Salvage UI Redesign, 2x4 Nav Grid, Unified Modals, Zero-Overlap Intro & Live Telemetry
 - **Industrial Cyber-Salvage Design System (`UiTheme`):** Expanded [[UiTheme]] with `BG_VOID`, `BG_ELEVATED`, `BG_GLASS`, semantic accents (`ACCENT_CYAN`, `ACCENT_AMBER`, `ACCENT_GOLD`, `ACCENT_DANGER`, `ACCENT_SUCCESS`, `ACCENT_MAGENTA`), `RADII`, `STROKES`, `createNavTile`, `createTacticalButton`, `createRarityCard`, and upgraded `createModalShell` (documented in [[Figma_Design_System]]).

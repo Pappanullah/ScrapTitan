@@ -127,6 +127,10 @@ end
 
 local function _broadcastState(): ()
 	Remotes.get("OverloadPhaseState"):FireAllClients(_buildPayload())
+	WorldBuilderService.updateTelemetryConsoleDisplay({
+		overloadActive = _active,
+		geyserStage = _geyserStage,
+	})
 end
 
 local function _disconnectVentSignals(): ()

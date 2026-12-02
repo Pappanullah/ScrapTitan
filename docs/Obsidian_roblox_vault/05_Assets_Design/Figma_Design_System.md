@@ -53,6 +53,11 @@ figma_file: JuubDfACDqANXvU8ZThQgF
 
 ## Related Design Notes
 
-- [[Blender_Assets_Overview]] — 3D PBR Blender pipeline
-- [[06_Overhaul_Log]] — Visual & UI evolution across Overhauls 18–25
+- [[Blender_Assets_Overview]] — 3D PBR Blender pipeline (67 `.fbx` hero assets)
+- [[06_Overhaul_Log]] — Visual & UI evolution across Overhauls 18–35
+
+## Overhaul 35 — Full Modal Suite & Tactical Radar Polish
+
+- **Remaining Modals Migrated:** [[CustomizationModal]] (`740x410`, `ACCENT_MAGENTA`, `createRarityCard` for Dock Skins & Achievements/Titles) and [[SettingsModal]] (`460x404`, `ACCENT_CYAN`, `createRarityCard` + `createTacticalButton` for Audio/VFX/Shake/Damage-Number toggles).
+- **HUD & Radar Polish:** Top-right `StyleTopBtn` (`◈ STYLE`) and `SettingsTopBtn` (`⚙`) unified to `BG_GLASS` + `46px` height in [[MainHud]]; [[MinimapHud]] upgraded to `BG_GLASS`, `ACCENT_CYAN` hairline stroke, inner range ring, and crosshairs.
 

@@ -1,6 +1,7 @@
 --!strict
 
 local Players = game:GetService("Players")
+local ProximityPromptService = game:GetService("ProximityPromptService")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
 local TweenService = game:GetService("TweenService")
@@ -19,6 +20,8 @@ type AudioEngineLike = {
 	playStaggerExecution: (() -> ())?,
 	playOverheatCut: ((Vector3?) -> ())?,
 	playSpotlightSweep: ((string) -> ())?,
+	playCoreLockOn: (() -> ())?,
+	playTelemetryPing: (() -> ())?,
 }
 
 type GeyserVisualMode = "Idle" | "Telegraph" | "Active"
@@ -47,6 +50,7 @@ local MAX_BREACH_RINGS = 24
 local MAX_STAGGER_RINGS = 24
 local MAX_SMELTER_SPARKS = 24
 local MAX_EXECUTION_RINGS = 24
+local MAX_LOCKON_RINGS = 24
 local STAGGER_HITSTOP_DURATION = 0.06
 local STAGGER_HITSTOP_FOV = 64
 local STAGGER_KICK_FOV = 77
@@ -109,6 +113,7 @@ local _activeStaggerRings = 0
 local _activeSmelterSparks = 0
 local _activeExecutionRings = 0
 local _staggerRemoteConn: RBXScriptConnection? = nil
+local _telemetryPromptConn: RBXScriptConnection? = nil
 local _vfxFolder: Folder? = nil
 local _audioEngineResolved = false
 local _audioEngine: AudioEngineLike? = nil
@@ -120,6 +125,10 @@ local _geysers: { [number]: GeyserAssembly } = {}
 local _geyserPulseConn: RBXScriptConnection? = nil
 local _geyserPulseTime = 0
 local _lastOverloadActive = false
+local _overloadLockOnActive = false
+local _staggerLockOnActive = false
+local _lockOnPulseConn: RBXScriptConnection? = nil
+local _lockOnPulseTime = 0
 local _finisherToken = 0
 local _finisherTweens: { Tween } = {}
 local _finisherParts: { Instance } = {}
@@ -1746,6 +1755,241 @@ local function _updateGeyserPulseLoop(): ()
 	end
 end
 
+type LockOnIndicator = {
+	outerRing: Part,
+	innerRing: Part,
+	light: PointLight,
+	target: BasePart?,
+	baseSize: number,
+	isCore: boolean,
+	active: boolean,
+}
+
+local _lockOnPool: { LockOnIndicator } = {}
+
+local function _ensureLockOnIndicator(index: number): LockOnIndicator
+	local existing = _lockOnPool[index]
+	if existing then
+		return existing
+	end
+
+	local outerRing = Instance.new("Part")
+	outerRing.Name = "CoreLockOnOuterRing_" .. tostring(index)
+	outerRing.Shape = Enum.PartType.Cylinder
+	outerRing.Material = Enum.Material.Neon
+	outerRing.Color = Color3.fromRGB(48, 240, 255)
+	outerRing.Anchored = true
+	outerRing.CanCollide = false
+	outerRing.CanQuery = false
+	outerRing.CanTouch = false
+	outerRing.CastShadow = false
+	outerRing.Transparency = 1
+
+	local innerRing = Instance.new("Part")
+	innerRing.Name = "CoreLockOnInnerRing_" .. tostring(index)
+	innerRing.Shape = Enum.PartType.Cylinder
+	innerRing.Material = Enum.Material.Neon
+	innerRing.Color = Color3.fromRGB(255, 212, 70)
+	innerRing.Anchored = true
+	innerRing.CanCollide = false
+	innerRing.CanQuery = false
+	innerRing.CanTouch = false
+	innerRing.CastShadow = false
+	innerRing.Transparency = 1
+
+	local light = Instance.new("PointLight")
+	light.Name = "CoreLockOnLight"
+	light.Color = Color3.fromRGB(64, 240, 255)
+	light.Brightness = 0
+	light.Range = 18
+	light.Parent = outerRing
+
+	local entry: LockOnIndicator = {
+		outerRing = outerRing,
+		innerRing = innerRing,
+		light = light,
+		target = nil,
+		baseSize = 6,
+		isCore = false,
+		active = false,
+	}
+	_lockOnPool[index] = entry
+	return entry
+end
+
+local function _deactivateLockOnIndicators(): ()
+	if _lockOnPulseConn then
+		_lockOnPulseConn:Disconnect()
+		_lockOnPulseConn = nil
+	end
+	for _, entry in ipairs(_lockOnPool) do
+		entry.active = false
+		entry.target = nil
+		entry.light.Brightness = 0
+		if entry.outerRing.Parent then
+			entry.outerRing.Parent = nil
+		end
+		if entry.innerRing.Parent then
+			entry.innerRing.Parent = nil
+		end
+	end
+end
+
+local function _updateLockOnPulseLoop(): ()
+	local anyActive = false
+	for _, entry in ipairs(_lockOnPool) do
+		if entry.active then
+			anyActive = true
+			break
+		end
+	end
+
+	if not anyActive or _isLowVfx() then
+		_deactivateLockOnIndicators()
+		return
+	end
+
+	if _lockOnPulseConn then
+		return
+	end
+
+	_lockOnPulseTime = 0
+	_lockOnPulseConn = RunService.Heartbeat:Connect(function(dt: number)
+		if _isLowVfx() or (not _overloadLockOnActive and not _staggerLockOnActive) then
+			_deactivateLockOnIndicators()
+			return
+		end
+
+		_lockOnPulseTime += dt
+		local shakeAllowed = _localPlayer:GetAttribute("DisableCameraShake") ~= true
+		local pulseWave = if shakeAllowed then 0.5 + 0.5 * math.sin(_lockOnPulseTime * 6.5) else 0.5
+		local stillActive = false
+
+		for i, entry in ipairs(_lockOnPool) do
+			if entry.active then
+				local target = entry.target
+				if not target or not target.Parent then
+					entry.active = false
+					entry.target = nil
+					entry.light.Brightness = 0
+					if entry.outerRing.Parent then
+						entry.outerRing.Parent = nil
+					end
+					if entry.innerRing.Parent then
+						entry.innerRing.Parent = nil
+					end
+				else
+					stillActive = true
+					local scalePulse = if shakeAllowed then (0.92 + pulseWave * 0.22) else 1.0
+					local outerDiameter = entry.baseSize * scalePulse
+					local innerDiameter = entry.baseSize * (if shakeAllowed then (0.68 + (1 - pulseWave) * 0.14) else 0.72)
+					local spinAngle = if shakeAllowed then (_lockOnPulseTime * 2.2 + i * 0.4) else 0
+					local tiltAngle = if shakeAllowed then (math.sin(_lockOnPulseTime * 2.8 + i) * 0.16) else 0
+					local ringCFrame = CFrame.new(target.Position)
+						* CFrame.Angles(tiltAngle, spinAngle, math.rad(90))
+
+					entry.outerRing.Size = Vector3.new(0.24, outerDiameter, outerDiameter)
+					entry.outerRing.CFrame = ringCFrame
+					entry.outerRing.Transparency = if shakeAllowed then (0.16 + pulseWave * 0.28) else 0.24
+
+					entry.innerRing.Size = Vector3.new(0.32, innerDiameter, innerDiameter)
+					entry.innerRing.CFrame = ringCFrame
+					entry.innerRing.Transparency = if shakeAllowed then (0.20 + (1 - pulseWave) * 0.26) else 0.26
+
+					entry.light.Brightness = if entry.isCore
+						then (if shakeAllowed then (3.5 + pulseWave * 3.0) else 3.5)
+						else (if shakeAllowed then (1.8 + pulseWave * 1.8) else 2.0)
+				end
+			end
+		end
+
+		if not stillActive then
+			_deactivateLockOnIndicators()
+		end
+	end)
+end
+
+local function _refreshLockOnIndicators(): ()
+	if _isLowVfx() then
+		_deactivateLockOnIndicators()
+		return
+	end
+
+	local titanModel = Workspace:FindFirstChild("ActiveTitan")
+	if not titanModel or not titanModel:IsA("Model") then
+		_deactivateLockOnIndicators()
+		return
+	end
+
+	local targets: { { part: BasePart, isCore: boolean } } = {}
+	local seen: { [BasePart]: boolean } = {}
+
+	local corePart = titanModel:FindFirstChild("TitanCore")
+	if corePart and corePart:IsA("BasePart") then
+		seen[corePart] = true
+		table.insert(targets, { part = corePart, isCore = true })
+	end
+
+	for _, desc in ipairs(titanModel:GetDescendants()) do
+		if #targets >= MAX_LOCKON_RINGS then
+			break
+		end
+		if desc:IsA("BasePart") and not seen[desc] then
+			local isCore = desc:GetAttribute("IsTitanCore") == true
+			local isWeak = desc:GetAttribute("IsCritWeakpoint") == true or desc:GetAttribute("IsWeakpoint") == true
+			if isCore or isWeak then
+				seen[desc] = true
+				table.insert(targets, { part = desc, isCore = isCore })
+			end
+		end
+	end
+
+	if #targets == 0 then
+		_deactivateLockOnIndicators()
+		return
+	end
+
+	local folder = _ensureVfxFolder()
+	for i = 1, MAX_LOCKON_RINGS do
+		local targetInfo = targets[i]
+		if targetInfo then
+			local entry = _ensureLockOnIndicator(i)
+			local sizeVec = targetInfo.part.Size
+			local maxDim = math.max(sizeVec.X, sizeVec.Y, sizeVec.Z)
+			entry.target = targetInfo.part
+			entry.isCore = targetInfo.isCore
+			entry.baseSize = math.clamp(maxDim * (if targetInfo.isCore then 1.55 else 1.35), 4.5, 18)
+			entry.active = true
+			entry.outerRing.Color = if targetInfo.isCore
+				then Color3.fromRGB(48, 240, 255)
+				else Color3.fromRGB(255, 212, 70)
+			entry.innerRing.Color = if targetInfo.isCore
+				then Color3.fromRGB(255, 212, 70)
+				else Color3.fromRGB(48, 240, 255)
+			entry.light.Color = if targetInfo.isCore
+				then Color3.fromRGB(64, 240, 255)
+				else Color3.fromRGB(255, 212, 70)
+			entry.outerRing.Parent = folder
+			entry.innerRing.Parent = folder
+		else
+			local existing = _lockOnPool[i]
+			if existing then
+				existing.active = false
+				existing.target = nil
+				existing.light.Brightness = 0
+				if existing.outerRing.Parent then
+					existing.outerRing.Parent = nil
+				end
+				if existing.innerRing.Parent then
+					existing.innerRing.Parent = nil
+				end
+			end
+		end
+	end
+
+	_updateLockOnPulseLoop()
+end
+
 local function _handleOverloadPhaseState(payload: Remotes.OverloadPhasePayload): ()
 	if type(payload) ~= "table" then
 		return
@@ -1754,11 +1998,23 @@ local function _handleOverloadPhaseState(payload: Remotes.OverloadPhasePayload):
 	local overloadActive = payload.active == true
 	if not _lastOverloadActive and overloadActive then
 		local audioEngine = _getAudioEngine()
-		if audioEngine and audioEngine.playSpotlightSweep then
-			audioEngine.playSpotlightSweep("Overload")
+		if audioEngine then
+			if audioEngine.playSpotlightSweep then
+				audioEngine.playSpotlightSweep("Overload")
+			end
+			if audioEngine.playCoreLockOn then
+				audioEngine.playCoreLockOn()
+			end
 		end
 	end
 	_lastOverloadActive = overloadActive
+	_overloadLockOnActive = overloadActive
+
+	if overloadActive then
+		_refreshLockOnIndicators()
+	elseif not _staggerLockOnActive then
+		_deactivateLockOnIndicators()
+	end
 
 	local activeMap: { [number]: boolean } = {}
 	if type(payload.geyserIndices) == "table" then
@@ -1946,6 +2202,10 @@ local function _handleTitanStaggerState(payload: { active: boolean, duration: nu
 	end
 
 	if payload.active == true then
+		local wasStaggerActive = _staggerLockOnActive
+		_staggerLockOnActive = true
+		_refreshLockOnIndicators()
+
 		local audioEngine = _getAudioEngine()
 		if audioEngine then
 			if audioEngine.playResonanceStagger then
@@ -1953,6 +2213,9 @@ local function _handleTitanStaggerState(payload: { active: boolean, duration: nu
 			end
 			if audioEngine.playSpotlightSweep then
 				audioEngine.playSpotlightSweep("Stagger")
+			end
+			if not wasStaggerActive and audioEngine.playCoreLockOn then
+				audioEngine.playCoreLockOn()
 			end
 		end
 
@@ -2020,6 +2283,11 @@ local function _handleTitanStaggerState(payload: { active: boolean, duration: nu
 					end)
 				end)
 			end
+		end
+	else
+		_staggerLockOnActive = false
+		if not _overloadLockOnActive then
+			_deactivateLockOnIndicators()
 		end
 	end
 end
@@ -2863,6 +3131,19 @@ function CombatVfxController.init(): ()
 	Remotes.get("TitanCollapseFinisher").OnClientEvent:Connect(_handleTitanCollapseFinisher)
 	Remotes.get("AerialBoostState").OnClientEvent:Connect(_handleAerialBoostState)
 	_staggerRemoteConn = Remotes.get("TitanStaggerState").OnClientEvent:Connect(_handleTitanStaggerState)
+	_telemetryPromptConn = ProximityPromptService.PromptTriggered:Connect(
+		function(prompt: ProximityPrompt, triggeringPlayer: Player)
+			if triggeringPlayer ~= _localPlayer then
+				return
+			end
+			if prompt.Name == "TelemetryConsolePrompt" then
+				local audioEngine = _getAudioEngine()
+				if audioEngine and audioEngine.playTelemetryPing then
+					audioEngine.playTelemetryPing()
+				end
+			end
+		end
+	)
 
 	Players.PlayerRemoving:Connect(function(player: Player)
 		if player ~= _localPlayer then
@@ -2871,6 +3152,22 @@ function CombatVfxController.init(): ()
 		if _staggerRemoteConn then
 			_staggerRemoteConn:Disconnect()
 			_staggerRemoteConn = nil
+		end
+		if _telemetryPromptConn then
+			_telemetryPromptConn:Disconnect()
+			_telemetryPromptConn = nil
+		end
+		_overloadLockOnActive = false
+		_staggerLockOnActive = false
+		_deactivateLockOnIndicators()
+		for i, entry in ipairs(_lockOnPool) do
+			if entry.outerRing.Parent then
+				entry.outerRing:Destroy()
+			end
+			if entry.innerRing.Parent then
+				entry.innerRing:Destroy()
+			end
+			_lockOnPool[i] = nil :: any
 		end
 		_aerialTrailToken += 1
 		_cleanupAerialTrail()

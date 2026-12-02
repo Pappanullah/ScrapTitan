@@ -10,69 +10,105 @@ local UiTheme = require(script.Parent:WaitForChild("UiTheme"))
 local SettingsModal = {}
 
 local SFX_LEVELS: { { label: string, mult: number } } = {
-	{ label = "100%", mult = 1.0 },
-	{ label = "50%", mult = 0.5 },
-	{ label = "0%", mult = 0.0 },
+	{ label = "⚡ 100%", mult = 1.0 },
+	{ label = "⚡ 50%", mult = 0.5 },
+	{ label = "■ 0%", mult = 0.0 },
 }
 
+local function _setButtonVisual(
+	btn: TextButton,
+	text: string,
+	bgColor: Color3,
+	textColor: Color3,
+	borderColor: Color3
+): ()
+	btn.Text = text
+	btn.BackgroundColor3 = bgColor
+	btn.TextColor3 = textColor
+	local stroke = btn:FindFirstChildOfClass("UIStroke")
+	if stroke then
+		stroke.Color = borderColor
+		stroke.Thickness = UiTheme.STROKES.HAIRLINE
+		stroke.Transparency = 0.2
+	end
+end
+
 function SettingsModal.create(parent: Instance)
-	local shell = UiTheme.createModalShell(parent, "EINSTELLUNGEN", UiTheme.COLORS.CYAN, UDim2.fromOffset(440, 340))
+	local shell = UiTheme.createModalShell(
+		parent,
+		"⚙ SYSTEM-EINSTELLUNGEN",
+		UiTheme.COLORS.ACCENT_CYAN,
+		UDim2.fromOffset(460, 404)
+	)
 	local body = shell.body
 
 	local listLayout = Instance.new("UIListLayout")
 	listLayout.FillDirection = Enum.FillDirection.Vertical
-	listLayout.Padding = UDim.new(0, 10)
+	listLayout.Padding = UDim.new(0, 8)
 	listLayout.SortOrder = Enum.SortOrder.LayoutOrder
 	listLayout.Parent = body
 
 	local padding = Instance.new("UIPadding")
 	padding.PaddingTop = UDim.new(0, 4)
+	padding.PaddingBottom = UDim.new(0, 4)
 	padding.Parent = body
 
 	local function createSettingRow(order: number, labelText: string, description: string): TextButton
-		local row = Instance.new("Frame")
+		local row = UiTheme.createRarityCard(
+			body,
+			"SettingRow_" .. tostring(order),
+			UiTheme.COLORS.ACCENT_CYAN,
+			UDim2.new(1, 0, 0, 56)
+		)
 		row.LayoutOrder = order
-		row.Size = UDim2.new(1, 0, 0, 56)
-		row.BackgroundColor3 = UiTheme.COLORS.BG_CARD
+		row.BackgroundColor3 = UiTheme.COLORS.BG_ELEVATED
+		row.BackgroundTransparency = 0.04
 		row.ZIndex = 33
-		row.Parent = body
-		UiTheme.stylePanel(row, Color3.fromRGB(58, 70, 92), 10)
+
+		local rowPad = Instance.new("UIPadding")
+		rowPad.PaddingLeft = UDim.new(0, 14)
+		rowPad.PaddingRight = UDim.new(0, 12)
+		rowPad.Parent = row
 
 		local titleLbl = Instance.new("TextLabel")
-		titleLbl.Size = UDim2.new(1, -138, 0, 22)
-		titleLbl.Position = UDim2.fromOffset(14, 8)
+		titleLbl.Size = UDim2.new(1, -132, 0, 22)
+		titleLbl.Position = UDim2.fromOffset(0, 8)
 		titleLbl.BackgroundTransparency = 1
 		titleLbl.Font = Enum.Font.GothamBold
-		titleLbl.TextSize = 15
+		titleLbl.TextSize = 14
 		titleLbl.TextXAlignment = Enum.TextXAlignment.Left
+		titleLbl.TextTruncate = Enum.TextTruncate.AtEnd
 		titleLbl.TextColor3 = UiTheme.COLORS.TEXT_MAIN
 		titleLbl.Text = labelText
 		titleLbl.ZIndex = 34
 		titleLbl.Parent = row
 
 		local descLbl = Instance.new("TextLabel")
-		descLbl.Size = UDim2.new(1, -138, 0, 16)
-		descLbl.Position = UDim2.fromOffset(14, 31)
+		descLbl.Size = UDim2.new(1, -132, 0, 16)
+		descLbl.Position = UDim2.fromOffset(0, 31)
 		descLbl.BackgroundTransparency = 1
 		descLbl.Font = Enum.Font.Gotham
 		descLbl.TextSize = 11
 		descLbl.TextXAlignment = Enum.TextXAlignment.Left
+		descLbl.TextTruncate = Enum.TextTruncate.AtEnd
 		descLbl.TextColor3 = UiTheme.COLORS.TEXT_DIM
 		descLbl.Text = description
 		descLbl.ZIndex = 34
 		descLbl.Parent = row
 
-		local btn = Instance.new("TextButton")
-		btn.Size = UDim2.fromOffset(106, 36)
+		local btn = UiTheme.createTacticalButton(
+			row,
+			"ToggleBtn",
+			"",
+			UiTheme.COLORS.BG_VOID,
+			UiTheme.COLORS.TEXT_MAIN,
+			UDim2.fromOffset(118, 36),
+			UiTheme.COLORS.ACCENT_CYAN
+		)
 		btn.Position = UDim2.new(1, -118, 0.5, -18)
-		btn.BackgroundColor3 = UiTheme.COLORS.BG_PANEL
-		btn.Font = Enum.Font.GothamBlack
-		btn.TextSize = 14
-		btn.TextColor3 = UiTheme.COLORS.TEXT_MAIN
+		btn.TextSize = 13
+		btn.TextTruncate = Enum.TextTruncate.AtEnd
 		btn.ZIndex = 34
-		btn.Parent = row
-		UiTheme.stylePanel(btn, UiTheme.COLORS.CYAN, 8)
-		UiTheme.addButtonJuice(btn)
 
 		return btn
 	end
@@ -83,9 +119,23 @@ function SettingsModal.create(parent: Instance)
 	local function applySfx(): ()
 		local entry = SFX_LEVELS[sfxIndex]
 		FeedbackController.setVolumeMultiplier(entry.mult)
-		sfxBtn.Text = entry.label
-		sfxBtn.BackgroundColor3 = if entry.mult > 0 then UiTheme.COLORS.CYAN else UiTheme.COLORS.BG_PANEL
-		sfxBtn.TextColor3 = if entry.mult > 0 then UiTheme.COLORS.BG_DARK else UiTheme.COLORS.TEXT_DIM
+		if entry.mult > 0 then
+			_setButtonVisual(
+				sfxBtn,
+				entry.label,
+				UiTheme.COLORS.ACCENT_CYAN,
+				UiTheme.COLORS.BG_VOID,
+				UiTheme.COLORS.ACCENT_CYAN
+			)
+		else
+			_setButtonVisual(
+				sfxBtn,
+				entry.label,
+				UiTheme.COLORS.BG_VOID,
+				UiTheme.COLORS.TEXT_DIM,
+				UiTheme.COLORS.BG_ELEVATED
+			)
+		end
 	end
 	applySfx()
 	sfxBtn.Activated:Connect(function()
@@ -103,9 +153,23 @@ function SettingsModal.create(parent: Instance)
 		else
 			UiTheme.setLowGraphics(lowGfxEnabled)
 		end
-		lowGfxBtn.Text = if lowGfxEnabled then "AN" else "AUS"
-		lowGfxBtn.BackgroundColor3 = if lowGfxEnabled then UiTheme.COLORS.GREEN else UiTheme.COLORS.BG_PANEL
-		lowGfxBtn.TextColor3 = if lowGfxEnabled then UiTheme.COLORS.BG_DARK else UiTheme.COLORS.TEXT_MAIN
+		if lowGfxEnabled then
+			_setButtonVisual(
+				lowGfxBtn,
+				"✓ AN",
+				UiTheme.COLORS.ACCENT_SUCCESS,
+				UiTheme.COLORS.BG_VOID,
+				UiTheme.COLORS.ACCENT_SUCCESS
+			)
+		else
+			_setButtonVisual(
+				lowGfxBtn,
+				"■ AUS",
+				UiTheme.COLORS.BG_VOID,
+				UiTheme.COLORS.TEXT_DIM,
+				UiTheme.COLORS.BG_ELEVATED
+			)
+		end
 	end
 	applyLowGfx()
 	lowGfxBtn.Activated:Connect(function()
@@ -119,9 +183,23 @@ function SettingsModal.create(parent: Instance)
 	local dmgBtn = createSettingRow(3, "Schadenszahlen", "Schwebende Trefferzahlen im Kampf")
 	local function applyDamageNumbers(): ()
 		localPlayer:SetAttribute("HideDamageNumbers", not showDamageNumbers)
-		dmgBtn.Text = if showDamageNumbers then "AN" else "AUS"
-		dmgBtn.BackgroundColor3 = if showDamageNumbers then UiTheme.COLORS.GREEN else UiTheme.COLORS.RED
-		dmgBtn.TextColor3 = UiTheme.COLORS.BG_DARK
+		if showDamageNumbers then
+			_setButtonVisual(
+				dmgBtn,
+				"✓ AN",
+				UiTheme.COLORS.ACCENT_SUCCESS,
+				UiTheme.COLORS.BG_VOID,
+				UiTheme.COLORS.ACCENT_SUCCESS
+			)
+		else
+			_setButtonVisual(
+				dmgBtn,
+				"■ AUS",
+				UiTheme.COLORS.ACCENT_DANGER,
+				UiTheme.COLORS.BG_VOID,
+				UiTheme.COLORS.ACCENT_DANGER
+			)
+		end
 	end
 	applyDamageNumbers()
 	dmgBtn.Activated:Connect(function()
@@ -134,9 +212,23 @@ function SettingsModal.create(parent: Instance)
 	local shakeBtn = createSettingRow(4, "Kamera-Shake", "Erschütterungen bei Treffern & Alarmen")
 	local function applyCameraShake(): ()
 		localPlayer:SetAttribute("DisableCameraShake", not cameraShakeEnabled)
-		shakeBtn.Text = if cameraShakeEnabled then "AN" else "AUS"
-		shakeBtn.BackgroundColor3 = if cameraShakeEnabled then UiTheme.COLORS.GREEN else UiTheme.COLORS.RED
-		shakeBtn.TextColor3 = UiTheme.COLORS.BG_DARK
+		if cameraShakeEnabled then
+			_setButtonVisual(
+				shakeBtn,
+				"✓ AN",
+				UiTheme.COLORS.ACCENT_SUCCESS,
+				UiTheme.COLORS.BG_VOID,
+				UiTheme.COLORS.ACCENT_SUCCESS
+			)
+		else
+			_setButtonVisual(
+				shakeBtn,
+				"■ AUS",
+				UiTheme.COLORS.ACCENT_DANGER,
+				UiTheme.COLORS.BG_VOID,
+				UiTheme.COLORS.ACCENT_DANGER
+			)
+		end
 	end
 	applyCameraShake()
 	shakeBtn.Activated:Connect(function()

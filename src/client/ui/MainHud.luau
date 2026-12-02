@@ -530,60 +530,75 @@ function MainHud.init(
 
 	-- Inject Audio Mute Toggle into existing Settings Modal (MuteAudio attribute -> AudioEngineController)
 	do
-		settingsModal.shell.root.Size = UDim2.fromOffset(440, 404)
-		local audioRow = Instance.new("Frame")
-		audioRow.Name = "AudioMuteRow"
+		settingsModal.shell.root.Size = UDim2.fromOffset(460, 404)
+		local audioRow = UiTheme.createRarityCard(
+			settingsModal.shell.body,
+			"AudioMuteRow",
+			UiTheme.COLORS.ACCENT_CYAN,
+			UDim2.new(1, 0, 0, 56)
+		)
 		audioRow.LayoutOrder = 5
-		audioRow.Size = UDim2.new(1, 0, 0, 56)
-		audioRow.BackgroundColor3 = UiTheme.COLORS.BG_CARD
+		audioRow.BackgroundColor3 = UiTheme.COLORS.BG_ELEVATED
+		audioRow.BackgroundTransparency = 0.04
 		audioRow.ZIndex = 33
-		audioRow.Parent = settingsModal.shell.body
-		UiTheme.stylePanel(audioRow, Color3.fromRGB(58, 70, 92), 10)
+
+		local audioPad = Instance.new("UIPadding")
+		audioPad.PaddingLeft = UDim.new(0, 14)
+		audioPad.PaddingRight = UDim.new(0, 12)
+		audioPad.Parent = audioRow
 
 		local audioTitle = Instance.new("TextLabel")
-		audioTitle.Size = UDim2.new(1, -148, 0, 22)
-		audioTitle.Position = UDim2.fromOffset(14, 8)
+		audioTitle.Size = UDim2.new(1, -132, 0, 22)
+		audioTitle.Position = UDim2.fromOffset(0, 8)
 		audioTitle.BackgroundTransparency = 1
 		audioTitle.Font = Enum.Font.GothamBold
-		audioTitle.TextSize = 15
+		audioTitle.TextSize = 14
 		audioTitle.TextXAlignment = Enum.TextXAlignment.Left
+		audioTitle.TextTruncate = Enum.TextTruncate.AtEnd
 		audioTitle.TextColor3 = UiTheme.COLORS.TEXT_MAIN
 		audioTitle.Text = "Adaptives Audio"
 		audioTitle.ZIndex = 34
 		audioTitle.Parent = audioRow
 
 		local audioDesc = Instance.new("TextLabel")
-		audioDesc.Size = UDim2.new(1, -148, 0, 16)
-		audioDesc.Position = UDim2.fromOffset(14, 31)
+		audioDesc.Size = UDim2.new(1, -132, 0, 16)
+		audioDesc.Position = UDim2.fromOffset(0, 31)
 		audioDesc.BackgroundTransparency = 1
 		audioDesc.Font = Enum.Font.Gotham
 		audioDesc.TextSize = 11
 		audioDesc.TextXAlignment = Enum.TextXAlignment.Left
+		audioDesc.TextTruncate = Enum.TextTruncate.AtEnd
 		audioDesc.TextColor3 = UiTheme.COLORS.TEXT_DIM
 		audioDesc.Text = "Soundscape & dynamische Kampf-Audio"
 		audioDesc.ZIndex = 34
 		audioDesc.Parent = audioRow
 
-		local audioBtn = Instance.new("TextButton")
-		audioBtn.Name = "AudioMuteToggleBtn"
-		audioBtn.Size = UDim2.fromOffset(118, 36)
-		audioBtn.Position = UDim2.new(1, -130, 0.5, -18)
-		audioBtn.BackgroundColor3 = UiTheme.COLORS.GREEN
-		audioBtn.Font = Enum.Font.GothamBlack
+		local audioBtn = UiTheme.createTacticalButton(
+			audioRow,
+			"AudioMuteToggleBtn",
+			"✓ AN",
+			UiTheme.COLORS.ACCENT_SUCCESS,
+			UiTheme.COLORS.BG_VOID,
+			UDim2.fromOffset(118, 36),
+			UiTheme.COLORS.ACCENT_SUCCESS
+		)
+		audioBtn.Position = UDim2.new(1, -118, 0.5, -18)
 		audioBtn.TextSize = 13
-		audioBtn.TextColor3 = UiTheme.COLORS.BG_DARK
 		audioBtn.TextTruncate = Enum.TextTruncate.AtEnd
 		audioBtn.ZIndex = 34
-		audioBtn.Parent = audioRow
-		UiTheme.stylePanel(audioBtn, UiTheme.COLORS.CYAN, 8)
-		UiTheme.addButtonJuice(audioBtn)
 
 		local isAudioMuted = _localPlayer:GetAttribute("MuteAudio") == true
 		local function _applyAudioMute(): ()
 			_localPlayer:SetAttribute("MuteAudio", isAudioMuted)
-			audioBtn.Text = if isAudioMuted then "Audio: STUMM" else "Audio: AN"
-			audioBtn.BackgroundColor3 = if isAudioMuted then UiTheme.COLORS.RED else UiTheme.COLORS.GREEN
-			audioBtn.TextColor3 = if isAudioMuted then Color3.fromRGB(255, 255, 255) else UiTheme.COLORS.BG_DARK
+			audioBtn.Text = if isAudioMuted then "■ STUMM" else "✓ AN"
+			audioBtn.BackgroundColor3 = if isAudioMuted then UiTheme.COLORS.ACCENT_DANGER else UiTheme.COLORS.ACCENT_SUCCESS
+			audioBtn.TextColor3 = UiTheme.COLORS.BG_VOID
+			local stroke = audioBtn:FindFirstChildOfClass("UIStroke")
+			if stroke then
+				stroke.Color = if isAudioMuted then UiTheme.COLORS.ACCENT_DANGER else UiTheme.COLORS.ACCENT_SUCCESS
+				stroke.Thickness = UiTheme.STROKES.HAIRLINE
+				stroke.Transparency = 0.2
+			end
 		end
 		_applyAudioMute()
 		audioBtn.Activated:Connect(function()
@@ -1463,63 +1478,89 @@ function MainHud.init(
 
 	-- 4. Top Right: Style-Button + Settings-Button + Live Dock-Kompass (PlayerList deaktiviert)
 	local styleBtn = Instance.new("TextButton")
-	styleBtn.Size = UDim2.fromOffset(60, 44)
-	styleBtn.Position = UDim2.new(1, -304, 0, 12)
-	styleBtn.BackgroundColor3 = UiTheme.COLORS.BG_DARK
-	styleBtn.BackgroundTransparency = 0.15
-	styleBtn.Text = "STYLE"
-	styleBtn.TextSize = 13
-	styleBtn.TextColor3 = Color3.fromRGB(220, 145, 255)
+	styleBtn.Name = "StyleTopBtn"
+	styleBtn.Size = UDim2.fromOffset(74, 46)
+	styleBtn.Position = UDim2.new(1, -320, 0, 12)
+	styleBtn.BackgroundColor3 = UiTheme.COLORS.BG_GLASS
+	styleBtn.BackgroundTransparency = 0.12
+	styleBtn.AutoButtonColor = false
+	styleBtn.Text = "◈ STYLE"
+	styleBtn.TextSize = 12
+	styleBtn.TextColor3 = UiTheme.COLORS.ACCENT_MAGENTA
 	styleBtn.Font = Enum.Font.GothamBlack
+	styleBtn.TextTruncate = Enum.TextTruncate.AtEnd
+	styleBtn.ZIndex = 12
 	styleBtn.Parent = screenGui
-	UiTheme.stylePanel(styleBtn, UiTheme.COLORS.PURPLE, 10)
+	Instance.new("UICorner", styleBtn).CornerRadius = UiTheme.RADII.MD
+	local styleStroke = Instance.new("UIStroke")
+	styleStroke.Color = UiTheme.COLORS.ACCENT_MAGENTA
+	styleStroke.Thickness = UiTheme.STROKES.HAIRLINE
+	styleStroke.Transparency = 0.25
+	styleStroke.Parent = styleBtn
 	UiTheme.addButtonJuice(styleBtn)
 	styleBtn.Activated:Connect(function()
 		_openExclusive("Style")
 	end)
 
 	local settingsBtn = Instance.new("TextButton")
-	settingsBtn.Size = UDim2.fromOffset(44, 44)
-	settingsBtn.Position = UDim2.new(1, -236, 0, 12)
-	settingsBtn.BackgroundColor3 = UiTheme.COLORS.BG_DARK
-	settingsBtn.BackgroundTransparency = 0.15
+	settingsBtn.Name = "SettingsTopBtn"
+	settingsBtn.Size = UDim2.fromOffset(46, 46)
+	settingsBtn.Position = UDim2.new(1, -238, 0, 12)
+	settingsBtn.BackgroundColor3 = UiTheme.COLORS.BG_GLASS
+	settingsBtn.BackgroundTransparency = 0.12
+	settingsBtn.AutoButtonColor = false
 	settingsBtn.Text = "⚙"
-	settingsBtn.TextSize = 22
-	settingsBtn.TextColor3 = UiTheme.COLORS.CYAN
+	settingsBtn.TextSize = 20
+	settingsBtn.TextColor3 = UiTheme.COLORS.ACCENT_CYAN
 	settingsBtn.Font = Enum.Font.GothamBold
+	settingsBtn.ZIndex = 12
 	settingsBtn.Parent = screenGui
-	UiTheme.stylePanel(settingsBtn, UiTheme.COLORS.CYAN, 10)
+	Instance.new("UICorner", settingsBtn).CornerRadius = UiTheme.RADII.MD
+	local settingsStroke = Instance.new("UIStroke")
+	settingsStroke.Color = UiTheme.COLORS.ACCENT_CYAN
+	settingsStroke.Thickness = UiTheme.STROKES.HAIRLINE
+	settingsStroke.Transparency = 0.25
+	settingsStroke.Parent = settingsBtn
 	UiTheme.addButtonJuice(settingsBtn)
 	settingsBtn.Activated:Connect(function()
 		_openExclusive("Settings")
 	end)
 
 	local compassFrame = Instance.new("Frame")
-	compassFrame.Size = UDim2.fromOffset(170, 56)
+	compassFrame.Name = "DockCompassPill"
+	compassFrame.Size = UDim2.fromOffset(170, 46)
 	compassFrame.Position = UDim2.new(1, -184, 0, 12)
-	compassFrame.BackgroundColor3 = UiTheme.COLORS.BG_DARK
-	compassFrame.BackgroundTransparency = 0.15
+	compassFrame.BackgroundColor3 = UiTheme.COLORS.BG_GLASS
+	compassFrame.BackgroundTransparency = 0.12
+	compassFrame.ZIndex = 12
 	compassFrame.Parent = screenGui
-	UiTheme.stylePanel(compassFrame, UiTheme.COLORS.CYAN, 10)
+	Instance.new("UICorner", compassFrame).CornerRadius = UiTheme.RADII.MD
+	local compassStroke = Instance.new("UIStroke")
+	compassStroke.Color = UiTheme.COLORS.ACCENT_CYAN
+	compassStroke.Thickness = UiTheme.STROKES.HAIRLINE
+	compassStroke.Transparency = 0.25
+	compassStroke.Parent = compassFrame
 
 	local compassArrow = Instance.new("TextLabel")
-	compassArrow.Size = UDim2.fromOffset(36, 36)
-	compassArrow.Position = UDim2.fromOffset(8, 10)
+	compassArrow.Size = UDim2.fromOffset(32, 32)
+	compassArrow.Position = UDim2.fromOffset(8, 7)
 	compassArrow.BackgroundTransparency = 1
 	compassArrow.Text = "^"
-	compassArrow.TextColor3 = UiTheme.COLORS.CYAN
+	compassArrow.TextColor3 = UiTheme.COLORS.ACCENT_CYAN
 	compassArrow.TextScaled = true
 	compassArrow.Font = Enum.Font.GothamBold
+	compassArrow.ZIndex = 13
 	compassArrow.Parent = compassFrame
 
 	local compassText = Instance.new("TextLabel")
-	compassText.Size = UDim2.new(1, -52, 1, -8)
-	compassText.Position = UDim2.fromOffset(46, 4)
+	compassText.Size = UDim2.new(1, -48, 1, -6)
+	compassText.Position = UDim2.fromOffset(42, 3)
 	compassText.BackgroundTransparency = 1
 	compassText.Text = "DOCK #-\n--m"
 	compassText.TextColor3 = UiTheme.COLORS.TEXT_MAIN
 	compassText.TextScaled = true
 	compassText.Font = Enum.Font.GothamBold
+	compassText.ZIndex = 13
 	compassText.Parent = compassFrame
 
 	-- 4b. Live Schwarzmarkt-Auktion Banner (Top Right unter Kompass)

@@ -93,25 +93,42 @@ function MinimapHud.init(parent: Instance): ()
 	radar.Name = "TacticalRadar"
 	radar.Size = UDim2.fromOffset(RADAR_SIZE, RADAR_SIZE)
 	radar.Position = UDim2.new(1, -146, 1, -264)
-	radar.BackgroundColor3 = UiTheme.COLORS.BG_DARK
-	radar.BackgroundTransparency = 0.14
+	radar.BackgroundColor3 = UiTheme.COLORS.BG_GLASS
+	radar.BackgroundTransparency = 0.12
 	radar.ClipsDescendants = true
 	radar.ZIndex = 10
 	radar.Parent = parent
+	Instance.new("UICorner", radar).CornerRadius = UiTheme.RADII.PILL
 
-	UiTheme.stylePanel(radar, UiTheme.COLORS.CYAN, 1)
-	local corner = radar:FindFirstChildOfClass("UICorner")
-	if corner then
-		corner.CornerRadius = UDim.new(1, 0)
-	end
+	local radarStroke = Instance.new("UIStroke")
+	radarStroke.Color = UiTheme.COLORS.ACCENT_CYAN
+	radarStroke.Thickness = UiTheme.STROKES.HAIRLINE
+	radarStroke.Transparency = 0.25
+	radarStroke.Parent = radar
+
+	-- Subtle inner range ring
+	local innerRing = Instance.new("Frame")
+	innerRing.Name = "InnerRangeRing"
+	innerRing.Size = UDim2.fromScale(0.58, 0.58)
+	innerRing.Position = UDim2.fromScale(0.5, 0.5)
+	innerRing.AnchorPoint = Vector2.new(0.5, 0.5)
+	innerRing.BackgroundTransparency = 1
+	innerRing.ZIndex = 11
+	innerRing.Parent = radar
+	Instance.new("UICorner", innerRing).CornerRadius = UiTheme.RADII.PILL
+	local innerStroke = Instance.new("UIStroke")
+	innerStroke.Color = UiTheme.COLORS.ACCENT_CYAN
+	innerStroke.Thickness = UiTheme.STROKES.HAIRLINE
+	innerStroke.Transparency = 0.78
+	innerStroke.Parent = innerRing
 
 	-- Crosshair lines
 	local hLine = Instance.new("Frame")
 	hLine.Size = UDim2.new(0.86, 0, 0, 1)
 	hLine.Position = UDim2.fromScale(0.5, 0.5)
 	hLine.AnchorPoint = Vector2.new(0.5, 0.5)
-	hLine.BackgroundColor3 = UiTheme.COLORS.TEXT_DIM
-	hLine.BackgroundTransparency = 0.8
+	hLine.BackgroundColor3 = UiTheme.COLORS.ACCENT_CYAN
+	hLine.BackgroundTransparency = 0.84
 	hLine.BorderSizePixel = 0
 	hLine.ZIndex = 11
 	hLine.Parent = radar
@@ -120,8 +137,8 @@ function MinimapHud.init(parent: Instance): ()
 	vLine.Size = UDim2.new(0, 1, 0.86, 0)
 	vLine.Position = UDim2.fromScale(0.5, 0.5)
 	vLine.AnchorPoint = Vector2.new(0.5, 0.5)
-	vLine.BackgroundColor3 = UiTheme.COLORS.TEXT_DIM
-	vLine.BackgroundTransparency = 0.8
+	vLine.BackgroundColor3 = UiTheme.COLORS.ACCENT_CYAN
+	vLine.BackgroundTransparency = 0.84
 	vLine.BorderSizePixel = 0
 	vLine.ZIndex = 11
 	vLine.Parent = radar

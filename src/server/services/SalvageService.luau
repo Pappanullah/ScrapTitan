@@ -41,6 +41,32 @@ local _staggerActiveUntil = 0
 local _staggerCooldownUntil = 0
 local _staggerToken = 0
 local _staggerExtendedOnce = false
+local _executionActiveUntil = 0
+local _executionToken = 0
+
+local function _pushTelemetryConsoleState(): ()
+	local now = os.clock()
+	local coopCount = 0
+	local coopMult = 1.0
+	for _, p in ipairs(Players:GetPlayers()) do
+		local mult = CoopExtractionService.getSynergyMultiplier(p)
+		if mult > 1.0 then
+			coopCount += 1
+			if mult > coopMult then
+				coopMult = mult
+			end
+		end
+	end
+
+	WorldBuilderService.updateTelemetryConsoleDisplay({
+		overloadActive = OverloadPhaseService.isActive(),
+		staggerActive = now < _staggerActiveUntil,
+		executionActive = now < _executionActiveUntil,
+		coopSynergyActive = coopCount >= 2,
+		coopPlayerCount = coopCount,
+		coopMultiplier = coopMult,
+	})
+end
 
 local function _setResonanceNodesActive(active: boolean): ()
 	if type((WorldBuilderService :: any).setResonanceNodesActive) == "function" then
@@ -97,6 +123,7 @@ local function _scheduleStaggerEnd(duration: number): ()
 				multiplier = 1.5,
 			}
 			Remotes.get("TitanStaggerState"):FireAllClients(endPayload)
+			_pushTelemetryConsoleState()
 		end
 	end)
 end
@@ -109,7 +136,9 @@ local function _resetStaggerState(): ()
 	_staggerActiveUntil = 0
 	_staggerCooldownUntil = 0
 	_staggerExtendedOnce = false
+	_executionActiveUntil = 0
 	_staggerToken += 1
+	_executionToken += 1
 	_setResonanceNodesActive(false)
 	_restoreFloodlightMode()
 	_restoreArenaStatusPylons(true)
@@ -123,6 +152,7 @@ local function _resetStaggerState(): ()
 		}
 		Remotes.get("TitanStaggerState"):FireAllClients(payload)
 	end
+	_pushTelemetryConsoleState()
 end
 
 function SalvageService.isStaggerActive(): boolean
@@ -184,6 +214,16 @@ function SalvageService.damageTitanPartWithExecution(
 				),
 				color = Color3.fromRGB(255, 215, 75),
 			})
+			_executionActiveUntil = os.clock() + 2.4
+			_executionToken += 1
+			local execToken = _executionToken
+			_pushTelemetryConsoleState()
+			task.delay(2.4, function()
+				if _executionToken == execToken then
+					_executionActiveUntil = 0
+					_pushTelemetryConsoleState()
+				end
+			end)
 		else
 			targetPart:SetAttribute("Value", origCoreVal)
 		end
@@ -311,6 +351,7 @@ function SalvageService.triggerRailgunOvercharge(player: Player, targetPos: Vect
 				Color3.fromRGB(255, 210, 75)
 			)
 		end
+		_pushTelemetryConsoleState()
 	end
 
 	return true
@@ -382,6 +423,7 @@ function SalvageService.init(): ()
 	end
 	if type((WorldBuilderService :: any).setTelemetryConsoleHandler) == "function" then
 		WorldBuilderService.setTelemetryConsoleHandler(function(player: Player)
+			_pushTelemetryConsoleState()
 			local snap = TitanSpawnerService.getTelemetrySnapshot()
 			if not snap.active then
 				PlayerDataService.sendToast(
@@ -642,6 +684,7 @@ function SalvageService.init(): ()
 								Color3.fromRGB(85, 245, 255)
 							)
 						end
+						_pushTelemetryConsoleState()
 					else
 						_lastBreachPlayer = player
 						_lastBreachName = player.DisplayName
