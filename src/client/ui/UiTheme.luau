@@ -166,6 +166,7 @@ function UiTheme.createModalShell(parent: Instance, title: string, accent: Color
 	titleLbl.TextColor3 = accent
 	titleLbl.TextSize = 20
 	titleLbl.Font = Enum.Font.GothamBlack
+	titleLbl.TextTruncate = Enum.TextTruncate.AtEnd
 	titleLbl.ZIndex = 33
 	titleLbl.Parent = header
 
@@ -330,6 +331,7 @@ function UiTheme.createNavTile(
 	textLbl.TextColor3 = UiTheme.COLORS.TEXT_MAIN
 	textLbl.Font = Enum.Font.GothamBold
 	textLbl.TextSize = 11
+	textLbl.TextTruncate = Enum.TextTruncate.AtEnd
 	textLbl.ZIndex = 13
 	textLbl.Parent = tile
 

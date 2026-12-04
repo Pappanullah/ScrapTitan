@@ -113,6 +113,7 @@ type CoreExtractionPodEntry = {
 }
 
 local _coreExtractionPods: { [number]: CoreExtractionPodEntry } = {}
+local _droneLandingPadPositions: { Vector3 } = {}
 local POD_IDLE_RING_CYAN = Color3.fromRGB(0, 215, 255)
 local POD_IDLE_RING_GOLD = Color3.fromRGB(235, 185, 55)
 local POD_PULSE_GOLD = Color3.fromRGB(255, 215, 75)
@@ -737,6 +738,66 @@ local function _buildScaffolding(arena: Folder, angleRad: number, idx: number): 
 		deckTop.Transparency = 1
 		ramp1.Transparency = 1
 		ramp2.Transparency = 1
+	end
+
+	-- Overhaul 40: PitEmergencyCatwalkGate_1..4 auf dem Pit-Catwalk (Deck_Top RampHigh-Zugang)
+	do
+		local gateCF = cf * CFrame.new(6.4, 16.4, 0) * CFrame.Angles(0, math.rad(90), 0)
+		local gateModel = Instance.new("Model")
+		gateModel.Name = "PitEmergencyCatwalkGate_" .. tostring(idx)
+		gateModel.Parent = model
+
+		local procGate = Instance.new("Model")
+		procGate.Name = "ProceduralPitEmergencyCatwalkGate"
+		procGate.Parent = gateModel
+
+		for _, gx in ipairs({ -2.4, 2.4 }) do
+			_makePart({
+				name = "CatwalkGatePost",
+				size = Vector3.new(0.45, 4.4, 0.55),
+				cf = gateCF * CFrame.new(gx, 2.2, 0),
+				color = Color3.fromRGB(48, 54, 64),
+				material = Enum.Material.Metal,
+				parent = procGate,
+			})
+			local beacon = _makePart({
+				name = "CatwalkGateBeacon",
+				size = Vector3.new(0.32, 0.32, 0.32),
+				cf = gateCF * CFrame.new(gx, 4.55, 0),
+				color = Color3.fromRGB(255, 168, 45),
+				material = Enum.Material.Neon,
+				parent = procGate,
+				canCollide = false,
+			})
+			beacon.CanQuery = false
+		end
+		local lintel = _makePart({
+			name = "CatwalkGateLintel",
+			size = Vector3.new(5.4, 0.55, 0.65),
+			cf = gateCF * CFrame.new(0, 4.25, 0),
+			color = Color3.fromRGB(212, 155, 48),
+			material = Enum.Material.DiamondPlate,
+			parent = procGate,
+			canCollide = false,
+		})
+		lintel.CanQuery = false
+		local gateLight = Instance.new("PointLight")
+		gateLight.Name = "CatwalkGateLight"
+		gateLight.Color = Color3.fromRGB(255, 175, 65)
+		gateLight.Brightness = 1.2
+		gateLight.Range = 14
+		gateLight.Parent = lintel
+
+		if
+			AssetRegistry.cloneVisual(
+				AssetRegistry.NAMES.PitEmergencyCatwalkGate,
+				gateCF,
+				gateModel,
+				{ anchored = true, canCollide = false }
+			)
+		then
+			_hideModelParts(procGate)
+		end
 	end
 end
 
@@ -2999,6 +3060,94 @@ local function _buildBlackMarketHub(arena: Folder): ()
 		end
 	end
 
+	-- Overhaul 40: ScrapTitanMonumentStatue (80-Asset-Meilenstein-Wahrzeichen auf Sockel im Zentrum des Bazaar Hub)
+	do
+		local monumentPos = Vector3.new(0, hubTopY, TitanConfig.HUB_Z + 2)
+		local monumentCF = CFrame.lookAt(monumentPos, Vector3.new(0, hubTopY, TitanConfig.HUB_Z + 28))
+
+		local monumentModel = Instance.new("Model")
+		monumentModel.Name = "ScrapTitanMonumentStatue"
+		monumentModel.Parent = hub
+
+		local pedestal = _makePart({
+			name = "MonumentPedestalBase",
+			size = Vector3.new(6.8, 1.2, 6.8),
+			cf = monumentCF * CFrame.new(0, 0.6, 0),
+			color = steelDark,
+			material = Enum.Material.DiamondPlate,
+			parent = monumentModel,
+		})
+		_makePart({
+			name = "MonumentPedestalUpper",
+			size = Vector3.new(5.2, 0.8, 5.2),
+			cf = monumentCF * CFrame.new(0, 1.6, 0),
+			color = steelMid,
+			material = Enum.Material.Metal,
+			parent = monumentModel,
+		})
+		local trimRing = _makePart({
+			name = "MonumentBrassTrim",
+			size = Vector3.new(5.4, 0.22, 5.4),
+			cf = monumentCF * CFrame.new(0, 2.02, 0),
+			color = brassAccent,
+			material = Enum.Material.Metal,
+			parent = monumentModel,
+			canCollide = false,
+		})
+		trimRing.CanQuery = false
+
+		local monumentLight = Instance.new("PointLight")
+		monumentLight.Name = "MonumentGoldLight"
+		monumentLight.Color = Color3.fromRGB(255, 205, 95)
+		monumentLight.Brightness = 1.45
+		monumentLight.Range = 22
+		monumentLight.Parent = pedestal
+
+		local statueCF = monumentCF * CFrame.new(0, 2.0, 0)
+		local procStatue = Instance.new("Model")
+		procStatue.Name = "ProceduralScrapTitanMonumentStatue"
+		procStatue.Parent = monumentModel
+
+		_makePart({
+			name = "StatueLegs",
+			size = Vector3.new(2.8, 2.6, 2.0),
+			cf = statueCF * CFrame.new(0, 1.3, 0),
+			color = steelMid,
+			material = Enum.Material.Metal,
+			parent = procStatue,
+		})
+		_makePart({
+			name = "StatueTorso",
+			size = Vector3.new(3.6, 3.2, 2.4),
+			cf = statueCF * CFrame.new(0, 4.1, 0),
+			color = steelDark,
+			material = Enum.Material.Metal,
+			parent = procStatue,
+		})
+		_makePart({
+			name = "StatueShoulderCannons",
+			size = Vector3.new(4.8, 1.1, 1.6),
+			cf = statueCF * CFrame.new(0, 5.3, 0),
+			color = brassAccent,
+			material = Enum.Material.Metal,
+			parent = procStatue,
+		})
+		local coreEmblem = _makePart({
+			name = "StatueCoreEmblem",
+			size = Vector3.new(1.1, 1.1, 0.3),
+			cf = statueCF * CFrame.new(0, 4.2, -1.25),
+			color = Color3.fromRGB(0, 235, 255),
+			material = Enum.Material.Neon,
+			parent = procStatue,
+			canCollide = false,
+		})
+		coreEmblem.CanQuery = false
+
+		if AssetRegistry.cloneVisual(AssetRegistry.NAMES.ScrapTitanMonumentStatue, statueCF, monumentModel) then
+			_hideModelParts(procStatue)
+		end
+	end
+
 	-- Stand 5: Interaktives Weekly Contract Board Terminal (direkt neben Booth_Leaderboard)
 	local terminalBasePos = Vector3.new(32.0, hubTopY, TitanConfig.HUB_Z - 0.5)
 	local terminalCF = CFrame.new(terminalBasePos) * CFrame.Angles(0, math.rad(-24), 0)
@@ -5222,6 +5371,59 @@ local function _buildWorld(): ()
 		}
 	end
 
+	-- Overhaul 40: DockDroneLandingPad an jedem Spieler-Dock (1..DOCK_COUNT)
+	table.clear(_droneLandingPadPositions)
+	for dockIdx = 1, TitanConfig.DOCK_COUNT do
+		local dAngle = ((dockIdx - 1) / TitanConfig.DOCK_COUNT) * math.pi * 2
+		local dPos = Vector3.new(
+			math.cos(dAngle) * TitanConfig.DOCK_RADIUS,
+			TitanConfig.DOCK_HEIGHT - 0.5,
+			math.sin(dAngle) * TitanConfig.DOCK_RADIUS
+		)
+		local dockCF = CFrame.lookAt(dPos, Vector3.new(0, dPos.Y, 0))
+		local padCF = dockCF * CFrame.new(7.4, 0.7, -9.4)
+
+		local padModel = Instance.new("Model")
+		padModel.Name = "DockDroneLandingPad_" .. tostring(dockIdx)
+		padModel.Parent = arena
+
+		local procPad = Instance.new("Model")
+		procPad.Name = "ProceduralDockDroneLandingPad"
+		procPad.Parent = padModel
+
+		_makePart({
+			name = "DronePadBase",
+			size = Vector3.new(4.2, 0.4, 4.2),
+			cf = padCF * CFrame.new(0, 0.2, 0),
+			color = Color3.fromRGB(40, 46, 56),
+			material = Enum.Material.DiamondPlate,
+			parent = procPad,
+		})
+		local padRing = _makePart({
+			name = "DronePadBeaconRing",
+			size = Vector3.new(0.18, 3.0, 3.0),
+			cf = padCF * CFrame.new(0, 0.42, 0) * CFrame.Angles(0, 0, math.rad(90)),
+			color = Color3.fromRGB(0, 235, 255),
+			material = Enum.Material.Neon,
+			parent = procPad,
+			canCollide = false,
+			shape = Enum.PartType.Cylinder,
+		})
+		padRing.CanQuery = false
+		local padLight = Instance.new("PointLight")
+		padLight.Name = "DronePadLight"
+		padLight.Color = Color3.fromRGB(0, 235, 255)
+		padLight.Brightness = 1.15
+		padLight.Range = 12
+		padLight.Parent = padRing
+
+		if AssetRegistry.cloneVisual(AssetRegistry.NAMES.DockDroneLandingPad, padCF, padModel) then
+			_hideModelParts(procPad)
+		end
+
+		table.insert(_droneLandingPadPositions, padCF.Position + Vector3.new(0, 1.4, 0))
+	end
+
 	-- Overhaul 38: TitanOverloadShieldGen_1..3 symmetrisch um den Grubenrand
 	table.clear(_shieldGenerators)
 	for genIdx = 1, 3 do
@@ -5599,6 +5801,60 @@ local function _buildWorld(): ()
 		att.Position = Vector3.new(0, -10, 0)
 		att.Parent = topCap
 		table.insert(towerTopAttachments, att)
+	end
+
+	-- Overhaul 40: TitanCoolingTower_1..2 als markante Außen-Silhouette links/rechts hinter der Grube
+	for ctIdx, ctPos in ipairs({ Vector3.new(-172, 0, 132), Vector3.new(172, 0, 132) }) do
+		local ctCF = CFrame.lookAt(ctPos, Vector3.new(0, 0, 0))
+		local ctModel = Instance.new("Model")
+		ctModel.Name = "TitanCoolingTower_" .. tostring(ctIdx)
+		ctModel.Parent = arena
+
+		local procTower = Instance.new("Model")
+		procTower.Name = "ProceduralTitanCoolingTower"
+		procTower.Parent = ctModel
+
+		_makePart({
+			name = "CoolingTowerPlinth",
+			size = Vector3.new(32, 10, 32),
+			cf = ctCF * CFrame.new(0, 5, 0),
+			color = Color3.fromRGB(44, 48, 56),
+			material = Enum.Material.Concrete,
+			parent = procTower,
+		})
+		_makePart({
+			name = "CoolingTowerLowerShell",
+			size = Vector3.new(36, 26, 26),
+			cf = ctCF * CFrame.new(0, 23, 0) * CFrame.Angles(0, 0, math.rad(90)),
+			color = Color3.fromRGB(64, 70, 80),
+			material = Enum.Material.Concrete,
+			parent = procTower,
+			shape = Enum.PartType.Cylinder,
+		})
+		_makePart({
+			name = "CoolingTowerUpperShell",
+			size = Vector3.new(34, 21, 21),
+			cf = ctCF * CFrame.new(0, 56, 0) * CFrame.Angles(0, 0, math.rad(90)),
+			color = Color3.fromRGB(74, 80, 92),
+			material = Enum.Material.Metal,
+			parent = procTower,
+			shape = Enum.PartType.Cylinder,
+		})
+		local rimGlow = _makePart({
+			name = "CoolingTowerRimBeacon",
+			size = Vector3.new(1.2, 21.5, 21.5),
+			cf = ctCF * CFrame.new(0, 73.2, 0) * CFrame.Angles(0, 0, math.rad(90)),
+			color = Color3.fromRGB(0, 215, 255),
+			material = Enum.Material.Neon,
+			parent = procTower,
+			canCollide = false,
+			shape = Enum.PartType.Cylinder,
+		})
+		rimGlow.CanQuery = false
+
+		if AssetRegistry.cloneVisual(AssetRegistry.NAMES.TitanCoolingTower, ctCF, ctModel) then
+			_hideModelParts(procTower)
+		end
 	end
 
 	local godrayAnchor = _makePart({
@@ -6145,6 +6401,30 @@ function WorldBuilderService.getSteamGeyserPositions(): { Vector3 }
 		return fallback
 	end
 	return table.clone(_geyserPositions)
+end
+
+function WorldBuilderService.getDroneLandingPadPositions(): { Vector3 }
+	if #_droneLandingPadPositions == 0 then
+		local fallback: { Vector3 } = {}
+		for dockIdx = 1, TitanConfig.DOCK_COUNT do
+			local dAngle = ((dockIdx - 1) / TitanConfig.DOCK_COUNT) * math.pi * 2
+			local dPos = Vector3.new(
+				math.cos(dAngle) * TitanConfig.DOCK_RADIUS,
+				TitanConfig.DOCK_HEIGHT - 0.5,
+				math.sin(dAngle) * TitanConfig.DOCK_RADIUS
+			)
+			local dockCF = CFrame.lookAt(dPos, Vector3.new(0, dPos.Y, 0))
+			local padCF = dockCF * CFrame.new(7.4, 0.7, -9.4)
+			table.insert(fallback, padCF.Position + Vector3.new(0, 1.4, 0))
+		end
+		return fallback
+	end
+	return table.clone(_droneLandingPadPositions)
+end
+
+function WorldBuilderService.getDroneLandingPadPosition(dockIndex: number): Vector3?
+	local positions = WorldBuilderService.getDroneLandingPadPositions()
+	return positions[dockIndex]
 end
 
 function WorldBuilderService.setGeyserRingState(telegraph: boolean, active: boolean, geyserIndices: { number }?): ()

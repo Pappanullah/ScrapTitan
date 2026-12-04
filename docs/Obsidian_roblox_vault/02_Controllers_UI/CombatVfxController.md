@@ -3,12 +3,12 @@ tags: [client, controller]
 layer: client
 status: active
 source: src/client/controllers/CombatVfxController.luau
-loc: 4467
+loc: 4571
 ---
 
 # CombatVfxController
 
-> **Layer:** Client Controller | **Source:** `src/client/controllers/CombatVfxController.luau` | **LOC:** 4467 | **Dashboard:** [[00_Dashboard]]
+> **Layer:** Client Controller | **Source:** `src/client/controllers/CombatVfxController.luau` | **LOC:** 4571 | **Dashboard:** [[00_Dashboard]]
 
 ## Dependencies (`require`)
 
@@ -34,6 +34,7 @@ loc: 4467
 - [[StateSync]] (`OnClientEvent`)
 - [[TitanCollapseFinisher]] (`OnClientEvent`)
 - [[TitanStaggerState]] (`OnClientEvent`)
+- [[TitanStateSync]] (`OnClientEvent`)
 - [[WorldEventPulse]] (`OnClientEvent`)
 
 ## Public API

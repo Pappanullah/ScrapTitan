@@ -53,8 +53,8 @@ figma_file: JuubDfACDqANXvU8ZThQgF
 
 ## Related Design Notes
 
-- [[Blender_Assets_Overview]] — 3D PBR Blender pipeline (79 `.fbx` hero assets)
-- [[06_Overhaul_Log]] — Visual & UI evolution across Overhauls 18–39
+- [[Blender_Assets_Overview]] — 3D PBR Blender pipeline (80 `.fbx` hero assets)
+- [[06_Overhaul_Log]] — Visual & UI evolution across Overhauls 18–40
 
 ## Overhaul 35 — Full Modal Suite & Tactical Radar Polish
 
@@ -77,4 +77,8 @@ figma_file: JuubDfACDqANXvU8ZThQgF
 ## Overhaul 39 — SynergyOverdrivePill & Dynamic Tray Scaling
 
 - **Synergy Overdrive Pill:** Added `SynergyOverdrivePill` (`⚡ SYNERGY OVERDRIVE +25%` with live countdown) and dynamic `combatTrayScale` in [[MainHud]] `CombatStatusPillTray` (`0 px` overlap with all 3 pills active simultaneously on `16:9` and `1920x477`).
+
+## Overhaul 40 — Milestone Zero-Overlap, Ultrawide (1920x477) & Glyph Audit
+
+- **Full Safe-Area Audit:** Hardened [[MainHud]] and [[UiTheme]] across `1920x1080`, `1920x477`, and mobile viewports (`CombatStatusPillTray` left-dock fallback, `AerialReadyPill`, `ActionFeedFrame`, `TacticalRadar`, `ComboBannerPill`, `BossIntroContainer`, `TextTruncate.AtEnd`, 100% Windows/Gotham-safe glyphs).
 

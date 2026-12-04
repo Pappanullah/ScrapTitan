@@ -6,11 +6,14 @@ local Workspace = game:GetService("Workspace")
 
 local CarryService = require(script.Parent:WaitForChild("CarryService"))
 local PlayerDataService = require(script.Parent:WaitForChild("PlayerDataService"))
+local WorldBuilderService = require(script.Parent:WaitForChild("WorldBuilderService"))
 
 local SCAN_INTERVAL = 1.5
 local SCAN_RADIUS = 16
 local PICKUP_PULL_THRESHOLD = 13.5
+local DOCK_REST_RADIUS = 14
 local SHOULDER_OFFSET = Vector3.new(2.2, 2.8, 1.5)
+local FALLBACK_LANDING_PAD_POS = Vector3.new(136, 19.4, 0)
 local DRONE_COLOR = Color3.fromRGB(0, 240, 255)
 
 local CompanionDroneService = {}
@@ -20,6 +23,33 @@ local _drones: { [Player]: Part } = {}
 local _diedConns: { [Player]: RBXScriptConnection } = {}
 local _removingConn: RBXScriptConnection? = nil
 local _heartbeatConn: RBXScriptConnection? = nil
+local _landingPadPositions: { Vector3 } = {}
+
+local function _getLandingPadPositions(): { Vector3 }
+	if #_landingPadPositions == 0 then
+		local ok, positions = pcall(WorldBuilderService.getDroneLandingPadPositions)
+		if ok and type(positions) == "table" and #positions > 0 then
+			_landingPadPositions = positions :: { Vector3 }
+		else
+			_landingPadPositions = { FALLBACK_LANDING_PAD_POS }
+		end
+	end
+	return _landingPadPositions
+end
+
+local function _findNearestLandingPad(position: Vector3): (Vector3, number)
+	local pads = _getLandingPadPositions()
+	local bestPos = pads[1] or FALLBACK_LANDING_PAD_POS
+	local bestDist = (bestPos - position).Magnitude
+	for i = 2, #pads do
+		local dist = (pads[i] - position).Magnitude
+		if dist < bestDist then
+			bestDist = dist
+			bestPos = pads[i]
+		end
+	end
+	return bestPos, bestDist
+end
 
 local function _getDronesFolder(): Folder
 	local existing = Workspace:FindFirstChild("CompanionDrones")
@@ -84,7 +114,10 @@ local function _ensureDrone(player: Player, hrp: BasePart, humanoid: Humanoid): 
 	drone.CanCollide = false
 	drone.CanQuery = false
 	drone.CanTouch = false
-	drone.Position = hrp.Position + SHOULDER_OFFSET
+	local nearestPad, padDist = _findNearestLandingPad(hrp.Position)
+	drone.Position = if padDist <= DOCK_REST_RADIUS
+		then nearestPad + Vector3.new(0, 0.75, 0)
+		else hrp.Position + SHOULDER_OFFSET
 	drone.Parent = _getDronesFolder()
 
 	_drones[player] = drone
@@ -140,6 +173,11 @@ local function _tryCollectNearbyDrop(player: Player, hrp: BasePart): ()
 	end
 end
 
+function CompanionDroneService.getNearestLandingPadPosition(position: Vector3): Vector3
+	local padPos = _findNearestLandingPad(position)
+	return padPos
+end
+
 function CompanionDroneService.init(): ()
 	if _initialized then
 		return
@@ -164,12 +202,18 @@ function CompanionDroneService.init(): ()
 				continue
 			end
 
-			local orbitOffset = Vector3.new(
-				math.cos(t * 2.2) * 0.45,
-				math.sin(t * 3.1) * 0.25,
-				math.sin(t * 2.2) * 0.45
-			)
-			local targetPos = hrp.Position + SHOULDER_OFFSET + orbitOffset
+			local nearestPad, padDist = _findNearestLandingPad(hrp.Position)
+			local targetPos: Vector3
+			if padDist <= DOCK_REST_RADIUS then
+				targetPos = nearestPad + Vector3.new(0, 0.75 + math.sin(t * 2.0) * 0.12, 0)
+			else
+				local orbitOffset = Vector3.new(
+					math.cos(t * 2.2) * 0.45,
+					math.sin(t * 3.1) * 0.25,
+					math.sin(t * 2.2) * 0.45
+				)
+				targetPos = hrp.Position + SHOULDER_OFFSET + orbitOffset
+			end
 			drone.Position = drone.Position:Lerp(targetPos, alpha)
 		end
 	end)

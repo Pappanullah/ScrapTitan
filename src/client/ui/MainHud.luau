@@ -603,7 +603,7 @@ function MainHud.init(
 			if isUnlocked then
 				statusBadge.BackgroundColor3 = Color3.fromRGB(22, 54, 42)
 				statusBadge.TextColor3 = Color3.fromRGB(255, 224, 118)
-				statusBadge.Text = "🏆 FREIGESCHALTET"
+				statusBadge.Text = "★ FREIGESCHALTET"
 				badgeStroke.Color = Color3.fromRGB(120, 245, 168)
 				badgeStroke.Thickness = 1.5
 				badgeStroke.Transparency = 0.08
@@ -616,7 +616,7 @@ function MainHud.init(
 			else
 				statusBadge.BackgroundColor3 = Color3.fromRGB(36, 42, 56)
 				statusBadge.TextColor3 = Color3.fromRGB(168, 178, 195)
-				statusBadge.Text = "🔒 GESPERRT"
+				statusBadge.Text = "■ GESPERRT"
 				badgeStroke.Color = Color3.fromRGB(82, 94, 116)
 				badgeStroke.Thickness = 1.1
 				badgeStroke.Transparency = 0.28
@@ -1188,7 +1188,7 @@ function MainHud.init(
 	overloadPhaseLabel.TextColor3 = Color3.fromRGB(255, 246, 220)
 	overloadPhaseLabel.TextStrokeColor3 = Color3.fromRGB(36, 14, 4)
 	overloadPhaseLabel.TextStrokeTransparency = 0.55
-	overloadPhaseLabel.Text = "🔥 OVERLOAD-PHASE (<40%) — HITZEVENT & GEYSIRE AKTIV!"
+	overloadPhaseLabel.Text = "⚡ OVERLOAD-PHASE (<40%) — HITZEVENT & GEYSIRE AKTIV!"
 	overloadPhaseLabel.TextTruncate = Enum.TextTruncate.AtEnd
 	overloadPhaseLabel.ZIndex = 14
 	overloadPhaseLabel.Parent = overloadPhasePill
@@ -1229,7 +1229,7 @@ function MainHud.init(
 	overheatZoneLabel.TextColor3 = Color3.fromRGB(255, 240, 200)
 	overheatZoneLabel.TextStrokeColor3 = Color3.fromRGB(40, 12, 2)
 	overheatZoneLabel.TextStrokeTransparency = 0.5
-	overheatZoneLabel.Text = "🔥 REAKTOR-HITZE +25% SCHADEN!"
+	overheatZoneLabel.Text = "⚡ REAKTOR-HITZE +25% SCHADEN!"
 	overheatZoneLabel.TextTruncate = Enum.TextTruncate.AtEnd
 	overheatZoneLabel.ZIndex = 13
 	overheatZoneLabel.Parent = overheatZonePill
@@ -1299,7 +1299,25 @@ function MainHud.init(
 		return false
 	end
 
+	local function _getGuiMetrics(): (number, number)
+		local cam = Workspace.CurrentCamera
+		local vpSize = if cam then cam.ViewportSize else Vector2.new(1280, 720)
+		local scale = math.max(uiScale.Scale, 0.01)
+		local guiWidth = if screenGui.AbsoluteSize.X > 0
+			then (screenGui.AbsoluteSize.X / scale)
+			else (vpSize.X / scale)
+		local guiHeight = if screenGui.AbsoluteSize.Y > 0
+			then (screenGui.AbsoluteSize.Y / scale)
+			else (vpSize.Y / scale)
+		return guiWidth, guiHeight
+	end
+
 	local function _layoutTopBanners(): ()
+		local guiWidth, guiHeight = _getGuiMetrics()
+		local titanW = if guiWidth < 1080 then math.clamp(math.floor(guiWidth - 660), 260, 440) else 440
+		titanFrame.Size = UDim2.fromOffset(titanW, 42)
+		titanFrame.Position = UDim2.new(0.5, -math.floor(titanW * 0.5), 0, 8)
+
 		local nextY = if cannonSubBarRow.Visible then 80 else 54
 		if mutatorBadgePill.Visible then
 			mutatorBadgePill.Position = UDim2.new(0.5, 0, 0, nextY)
@@ -1320,6 +1338,9 @@ function MainHud.init(
 				then math.max(112, nextY + 2)
 				else 112
 			tutBanner.Position = UDim2.new(0.5, -250, 0, tutTopY)
+			if tutBanner.Visible then
+				nextY = math.max(nextY, tutTopY + tutBanner.Size.Y.Offset + 4)
+			end
 		end
 
 		if titanShieldPill.Visible then
@@ -1345,6 +1366,37 @@ function MainHud.init(
 		if worldEventPill.Visible then
 			nextY = _avoidTutorialY(nextY, 24)
 			worldEventPill.Position = UDim2.new(0.5, -220, 0, nextY)
+			nextY += 28
+		end
+
+		local comboBanner = screenGui:FindFirstChild("ComboBannerPill")
+		if comboBanner and comboBanner:IsA("GuiObject") then
+			local comboTopY = math.max(196, nextY + 4)
+			local bottomLimitY = guiHeight - 148
+			if comboTopY + 44 > bottomLimitY and guiWidth >= 1420 then
+				comboBanner.Position = UDim2.new(0.5, 224, 0, 112)
+			else
+				comboBanner.Position = UDim2.new(0.5, -170, 0, math.min(comboTopY, math.max(112, bottomLimitY - 46)))
+			end
+		end
+
+		local radar = screenGui:FindFirstChild("TacticalRadar")
+		local actionFeed = screenGui:FindFirstChild("ActionFeedFrame")
+		if guiHeight < 520 then
+			if radar and radar:IsA("GuiObject") then
+				radar.Position = UDim2.new(1, -146, 1, -252)
+			end
+			if actionFeed and actionFeed:IsA("GuiObject") then
+				local maxFeedH = math.max(96, math.floor(guiHeight - 252 - 84))
+				actionFeed.Size = UDim2.fromOffset(250, math.min(140, maxFeedH))
+			end
+		else
+			if radar and radar:IsA("GuiObject") then
+				radar.Position = UDim2.new(1, -146, 1, -264)
+			end
+			if actionFeed and actionFeed:IsA("GuiObject") then
+				actionFeed.Size = UDim2.fromOffset(250, 140)
+			end
 		end
 	end
 
@@ -1793,7 +1845,7 @@ function MainHud.init(
 	aerialLabel.TextSize = 12
 	aerialLabel.TextScaled = false
 	aerialLabel.TextColor3 = Color3.fromRGB(242, 250, 255)
-	aerialLabel.Text = "✈️ AERIAL READY — 1.6× CUT-BONUS!"
+	aerialLabel.Text = "◆ AERIAL READY — 1.6× CUT-BONUS!"
 	aerialLabel.TextTruncate = Enum.TextTruncate.AtEnd
 	aerialLabel.ZIndex = 13
 	aerialLabel.Parent = aerialReadyPill
@@ -2259,12 +2311,15 @@ function MainHud.init(
 		local pillTopY = guiHeight + idealBottomOffset - pillHeight
 
 		local finisherNeedsRoom = _isFinisherBannerVisible ~= nil and _isFinisherBannerVisible() and (pillTopY - topSafeY) < 82
-		if (pillTopY < topSafeY or finisherNeedsRoom) and guiWidth >= 1160 then
+		local availableRightWidth = (guiWidth - 262) - (guiWidth * 0.5 + 222)
+		if (pillTopY < topSafeY or finisherNeedsRoom) and availableRightWidth >= 220 then
 			-- Ultra-flat/wide viewport with active top banners or finisher: dock cleanly right of the hotbar
+			aerialPillScale.Scale = math.min(1, availableRightWidth / 348)
 			aerialReadyPill.AnchorPoint = Vector2.new(0, 1)
 			aerialReadyPill.Position = UDim2.new(0.5, 222, 1, -44)
 			return
 		end
+		aerialPillScale.Scale = 1
 
 		local safeBottomOffset = if pillTopY < topSafeY
 			then math.min(-100, math.floor(topSafeY + pillHeight - guiHeight))
@@ -2345,7 +2400,9 @@ function MainHud.init(
 		local pillTopY = guiHeight + stackOffset - trayHeight
 		if pillTopY < topSafeY and guiWidth >= 1160 then
 			local leftDockY = if overheatZonePill.Visible and overheatZonePill.AnchorPoint.X == 1 then -76 else -44
-			local availableLeftWidth = math.max(180, (guiWidth * 0.5) - 222 - 12)
+			local trayTopInLeftDock = guiHeight + leftDockY - trayHeight
+			local leftMargin = if trayTopInLeftDock < 412 then 208 else 12
+			local availableLeftWidth = math.max(160, (guiWidth * 0.5) - 222 - leftMargin)
 			combatTrayScale.Scale = if totalWidth > availableLeftWidth
 				then math.max(0.45, availableLeftWidth / totalWidth)
 				else 1
@@ -2367,6 +2424,10 @@ function MainHud.init(
 
 	local _layoutFinisherBanner: (() -> ())? = nil
 	_onViewportResize = function(): ()
+		local guiWidth, _ = _getGuiMetrics()
+		local stripW = if guiWidth < 1040 then math.clamp(math.floor(guiWidth - 520), 260, 520) else 520
+		keybindStrip.Size = UDim2.fromOffset(stripW, 22)
+		keybindStrip.Position = UDim2.new(0.5, -math.floor(stripW * 0.5), 1, -26)
 		_layoutTopBanners()
 		_layoutAerialReadyPill()
 		_layoutCombatStatusPillTray()
@@ -2405,10 +2466,20 @@ function MainHud.init(
 		_layoutBottomPills()
 	end)
 
+	local comboBannerPill = screenGui:FindFirstChild("ComboBannerPill")
+	if comboBannerPill and comboBannerPill:IsA("GuiObject") then
+		comboBannerPill:GetPropertyChangedSignal("Visible"):Connect(function()
+			_layoutTopBanners()
+		end)
+	end
+	if _onViewportResize then
+		_onViewportResize()
+	end
+
 	local BOSS_WARN_CUES: { [string]: string } = {
-		SeismicSlam = "⚠️ SEISMISCHER SCHLAG — SPRINGEN!",
-		SlagMortar = "🔥 MÖRSER-SALVE — AUSWEICHEN!",
-		MagnetPulse = "🧲 MAGNET-IMPULS!",
+		SeismicSlam = "⚡ SEISMISCHER SCHLAG — SPRINGEN!",
+		SlagMortar = "◆ MÖRSER-SALVE — AUSWEICHEN!",
+		MagnetPulse = "◈ MAGNET-IMPULS!",
 		LaserSweep = "⚡ LASER-FEGER — SPRINGEN!",
 	}
 
@@ -2428,7 +2499,7 @@ function MainHud.init(
 
 		local accent = payload.accentColor or UiTheme.COLORS.RED
 		local duration = math.max(0.25, payload.duration or 1.2)
-		local cue = BOSS_WARN_CUES[payload.kind] or "⚠️ TITAN-ANGRIFF — AUSWEICHEN!"
+		local cue = BOSS_WARN_CUES[payload.kind] or "⚡ TITAN-ANGRIFF — AUSWEICHEN!"
 
 		bossWarnLbl.Text = cue
 		bossWarnPill.BackgroundColor3 = UiTheme.COLORS.BG_DARK:Lerp(accent, 0.16)
@@ -2822,7 +2893,7 @@ function MainHud.init(
 		local tierColor: Color3
 		_stopAerialPulse()
 		if chain >= 3 then
-			tierText = string.format("🔥 MAX AERIAL ×3 — %.1f× · BREACH READY!", mult)
+			tierText = string.format("★ MAX AERIAL ×3 — %.1f× · BREACH READY!", mult)
 			tierColor = Color3.fromRGB(255, 195, 70)
 			aerialStroke.Thickness = 2.6
 			aerialStroke.Transparency = 0.02
@@ -2835,13 +2906,13 @@ function MainHud.init(
 			_aerialPulseTween = pulseTween
 			pulseTween:Play()
 		elseif chain == 2 then
-			tierText = string.format("✈️ AERIAL CHAIN ×2 — %.1f× CUT-BONUS!", mult)
+			tierText = string.format("◆ AERIAL CHAIN ×2 — %.1f× CUT-BONUS!", mult)
 			tierColor = Color3.fromRGB(255, 210, 65)
 			aerialStroke.Thickness = 1.6
 			aerialStroke.Transparency = 0.08
 			aerialReadyPill.BackgroundColor3 = UiTheme.COLORS.BG_DARK
 		else
-			tierText = string.format("✈️ AERIAL READY — %.1f× CUT-BONUS!", mult)
+			tierText = string.format("◆ AERIAL READY — %.1f× CUT-BONUS!", mult)
 			tierColor = Color3.fromRGB(85, 240, 255)
 			aerialStroke.Thickness = 1.6
 			aerialStroke.Transparency = 0.08
@@ -3092,7 +3163,7 @@ function MainHud.init(
 			finisherStroke.Thickness = 3.4
 			finisherStrokeGrad.Color = FINISHER_STAGGER_GRAD
 		else
-			finisherTitle.Text = "💥 TITAN-KOLLAPS: " .. titanName
+			finisherTitle.Text = "★ TITAN-KOLLAPS: " .. titanName
 			finisherSubtitle.Text = "Kern gesichert durch " .. harvesterName .. " — Kettenexplosion!"
 			finisherTitle.TextColor3 = Color3.fromRGB(255, 224, 118)
 			finisherTitleGrad.Enabled = false
@@ -3531,7 +3602,7 @@ function MainHud.init(
 		if payload.ventOpen == true then
 			local remSec = math.max(0, math.ceil(payload.ventRemaining or 0))
 			overloadPhaseLabel.Text = string.format(
-				"🔥 OVERLOAD-PHASE · 3× HITZEVENT OFFEN (%ds) — JETZT SCHNEIDEN!",
+				"⚡ OVERLOAD-PHASE · 3× HITZEVENT OFFEN (%ds) — JETZT SCHNEIDEN!",
 				remSec
 			)
 			local ventRatio = math.clamp((payload.ventHp or 0) / math.max(1, payload.ventMaxHp or 1), 0, 1)
@@ -3547,13 +3618,13 @@ function MainHud.init(
 				):Play()
 			end
 		elseif payload.geyserActive == true then
-			overloadPhaseLabel.Text = "💨 OVERLOAD-PHASE · DAMPFGEYSIRE AKTIV — NUTZE DEN KATAPULT-BOOST!"
+			overloadPhaseLabel.Text = "◈ OVERLOAD-PHASE · DAMPFGEYSIRE AKTIV — NUTZE DEN KATAPULT-BOOST!"
 			overloadVentFill.Visible = false
 		elseif payload.geyserTelegraph == true then
-			overloadPhaseLabel.Text = "⚠️ OVERLOAD-PHASE · GEYSIRE ZÜNDEN GLEICH!"
+			overloadPhaseLabel.Text = "⚡ OVERLOAD-PHASE · GEYSIRE ZÜNDEN GLEICH!"
 			overloadVentFill.Visible = false
 		else
-			overloadPhaseLabel.Text = "🔥 OVERLOAD-PHASE (<40%) — HITZEVENT & GEYSIRE AKTIV!"
+			overloadPhaseLabel.Text = "⚡ OVERLOAD-PHASE (<40%) — HITZEVENT & GEYSIRE AKTIV!"
 			overloadVentFill.Visible = false
 		end
 
@@ -3916,6 +3987,19 @@ function MainHud.init(
 		if titanShieldPill.Visible then
 			hudBottom += 28
 		end
+		if overloadPhasePill.Visible then
+			hudBottom += 28
+		end
+		if alarmBanner.Visible then
+			hudBottom += 30
+		end
+		if worldEventPill.Visible then
+			hudBottom += 28
+		end
+		local comboBanner = screenGui:FindFirstChild("ComboBannerPill")
+		if comboBanner and comboBanner:IsA("GuiObject") and comboBanner.Visible and comboBanner.Position.X.Offset == -170 then
+			hudBottom = math.max(hudBottom, comboBanner.Position.Y.Offset + 48)
+		end
 		return math.max(178, topInset + hudBottom + 8)
 	end
 
@@ -3980,11 +4064,12 @@ function MainHud.init(
 
 		local titleGroup = container:FindFirstChild("BossTitleGroup")
 		if titleGroup and titleGroup:IsA("GuiObject") then
-			local cam = Workspace.CurrentCamera
-			local vpY = if cam then cam.ViewportSize.Y else 720
+			local _, guiHeight = _getGuiMetrics()
 			local safeY = _computeSafeBossIntroY()
-			if (0.36 * vpY - 57) < safeY then
-				titleGroup.Position = UDim2.new(0.5, 0, 0, safeY + 57)
+			local maxCenterY = math.max(safeY + 57, guiHeight - 156)
+			local targetCenterY = math.clamp(math.round(0.36 * guiHeight), safeY + 57, maxCenterY)
+			if (0.36 * guiHeight - 57) < safeY or targetCenterY ~= math.round(0.36 * guiHeight) then
+				titleGroup.Position = UDim2.new(0.5, 0, 0, targetCenterY)
 			end
 		end
 

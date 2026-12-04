@@ -59,6 +59,8 @@ local MAX_RAILGUN_CHARGE_BEAMS = 4
 local MAX_EXTRACTION_BEAMS = 8
 local MAX_SHIELD_BREAK_RINGS = 8
 local MAX_SYNERGY_RINGS = 12
+local MAX_DAMAGE_NUMBERS = 24
+local MAX_EXPANDING_RINGS = 24
 local EXTRACTION_BEAM_DURATION = 1.05
 local SHIELD_BREAK_RING_DURATION = 0.52
 local SYNERGY_RING_DURATION = 0.62
@@ -129,6 +131,10 @@ local _activeBreachRings = 0
 local _activeStaggerRings = 0
 local _activeSmelterSparks = 0
 local _activeExecutionRings = 0
+local _activeDamageNumbers = 0
+local _activeExpandingRings = 0
+local _remoteConns: { RBXScriptConnection } = {}
+local _titanStateSyncConn: RBXScriptConnection? = nil
 local _staggerRemoteConn: RBXScriptConnection? = nil
 local _stateSyncConn: RBXScriptConnection? = nil
 local _telemetryPromptConn: RBXScriptConnection? = nil
@@ -171,6 +177,10 @@ local _aerialAtt1: Attachment? = nil
 
 local function _isLowVfx(): boolean
 	return _localPlayer:GetAttribute("LowVfxMode") == true or Workspace:GetAttribute("LowVfxMode") == true
+end
+
+local function _isAudioMuted(): boolean
+	return _localPlayer:GetAttribute("MuteAudio") == true
 end
 
 local function _trackMortarConn(conn: RBXScriptConnection): ()
@@ -472,7 +482,9 @@ local function _spawnMortarImpactBurst(targetPos: Vector3, radius: number, accen
 		if dist <= feelRange then
 			local falloff = 1 - (dist / feelRange) * 0.65
 			FeedbackController.shake(0.6 * falloff, 0.28)
-			FeedbackController.playSfx("TITAN_IMPACT")
+			if not _isAudioMuted() then
+				FeedbackController.playSfx("TITAN_IMPACT")
+			end
 			local audioEngine = _getAudioEngine()
 			if audioEngine then
 				audioEngine.pulseHaptic(0.65 * falloff, 0.18)
@@ -705,6 +717,11 @@ local function _spawnExpandingRing(
 	endDiameter: number,
 	duration: number
 ): ()
+	if _isLowVfx() or _activeExpandingRings >= MAX_EXPANDING_RINGS then
+		return
+	end
+	_activeExpandingRings += 1
+
 	local folder = _ensureVfxFolder()
 	local ring = Instance.new("Part")
 	ring.Name = name
@@ -743,12 +760,20 @@ local function _spawnExpandingRing(
 		Color = endColor,
 		Transparency = 1,
 	})
-	ringTween:Play()
-	ringTween.Completed:Connect(function()
+	local released = false
+	local function releaseRing(): ()
+		if released then
+			return
+		end
+		released = true
+		_activeExpandingRings = math.max(0, _activeExpandingRings - 1)
 		if ring.Parent then
 			ring:Destroy()
 		end
-	end)
+	end
+	ringTween:Play()
+	ringTween.Completed:Connect(releaseRing)
+	task.delay(duration + 0.1, releaseRing)
 end
 
 local function _triggerImpactJuiceKick(payload: Remotes.DamageNumberPayload): ()
@@ -837,9 +862,10 @@ local function _handleDamageNumber(payload: Remotes.DamageNumberPayload): ()
 		end
 	end
 
-	if _localPlayer:GetAttribute("HideDamageNumbers") == true then
+	if _localPlayer:GetAttribute("HideDamageNumbers") == true or _activeDamageNumbers >= MAX_DAMAGE_NUMBERS then
 		return
 	end
+	_activeDamageNumbers += 1
 
 	local folder = _ensureVfxFolder()
 	local jitter = Vector3.new(
@@ -956,12 +982,20 @@ local function _handleDamageNumber(payload: Remotes.DamageNumberPayload): ()
 		TextTransparency = 1,
 		TextStrokeTransparency = 1,
 	})
-	textTween:Play()
-	textTween.Completed:Connect(function()
+	local released = false
+	local function releaseDamageNumber(): ()
+		if released then
+			return
+		end
+		released = true
+		_activeDamageNumbers = math.max(0, _activeDamageNumbers - 1)
 		if anchor.Parent then
 			anchor:Destroy()
 		end
-	end)
+	end
+	textTween:Play()
+	textTween.Completed:Connect(releaseDamageNumber)
+	task.delay(DAMAGE_NUMBER_DURATION + 0.1, releaseDamageNumber)
 end
 
 local function _spawnMetalShard(origin: Vector3, beamColor: Color3): ()
@@ -3132,7 +3166,9 @@ local function _spawnFinisherChainDetonation(
 	if _localPlayer:GetAttribute("DisableCameraShake") ~= true then
 		FeedbackController.shake(spec.shakeIntensity, 0.24)
 	end
-	FeedbackController.playSfx("TITAN_IMPACT")
+	if not _isAudioMuted() then
+		FeedbackController.playSfx("TITAN_IMPACT")
+	end
 	local audioEngine = _getAudioEngine()
 	if audioEngine then
 		audioEngine.pulseHaptic(0.75, 0.16)
@@ -3234,7 +3270,9 @@ local function _spawnFinisherAftermathFinale(basePos: Vector3, accentColor: Colo
 	if _localPlayer:GetAttribute("DisableCameraShake") ~= true then
 		FeedbackController.shake(1.15, 0.42)
 	end
-	FeedbackController.playSfx("TITAN_IMPACT")
+	if not _isAudioMuted() then
+		FeedbackController.playSfx("TITAN_IMPACT")
+	end
 	local audioEngine = _getAudioEngine()
 	if audioEngine then
 		audioEngine.pulseHaptic(0.95, 0.25)
@@ -4295,6 +4333,50 @@ local function _connectTitanShieldStateRemote(): ()
 	end
 end
 
+local function _resetTitanCombatVfx(): ()
+	_lastOverloadActive = false
+	_overloadLockOnActive = false
+	_staggerLockOnActive = false
+	_lastShieldBreakUntil = 0
+	_lastShieldBreakActive = false
+	_lastSynergyOverdriveUntil = 0
+
+	_deactivateLockOnIndicators()
+	_deactivateRailgunChargeBeams()
+	_deactivateShieldBreakRings()
+	_deactivateSynergyRings()
+	_deactivateExtractionBeams()
+
+	_aerialTrailToken += 1
+	_cleanupAerialTrail()
+	_cleanupFinisherVfx(true)
+
+	if _geyserPulseConn then
+		_geyserPulseConn:Disconnect()
+		_geyserPulseConn = nil
+	end
+	for _, g in pairs(_geysers) do
+		_setGeyserMode(g, "Idle")
+	end
+
+	for i = #_activeMortarConns, 1, -1 do
+		local conn = _activeMortarConns[i]
+		if conn.Connected then
+			conn:Disconnect()
+		end
+		_activeMortarConns[i] = nil
+	end
+end
+
+local function _handleTitanStateSync(payload: Remotes.TitanStatePayload): ()
+	if type(payload) ~= "table" then
+		return
+	end
+	if not payload.active then
+		_resetTitanCombatVfx()
+	end
+end
+
 function CombatVfxController.init(): ()
 	if _initialized then
 		return
@@ -4303,14 +4385,15 @@ function CombatVfxController.init(): ()
 
 	_ensureVfxFolder()
 
-	Remotes.get("BossAttackTelegraph").OnClientEvent:Connect(_handleBossAttackTelegraph)
-	Remotes.get("DamageNumber").OnClientEvent:Connect(_handleDamageNumber)
-	Remotes.get("CutVfx").OnClientEvent:Connect(_handleCutVfx)
-	Remotes.get("RailgunFireVfx").OnClientEvent:Connect(_handleRailgunFireVfx)
-	Remotes.get("OverloadPhaseState").OnClientEvent:Connect(_handleOverloadPhaseState)
-	Remotes.get("WorldEventPulse").OnClientEvent:Connect(_handleWorldEventPulse)
-	Remotes.get("TitanCollapseFinisher").OnClientEvent:Connect(_handleTitanCollapseFinisher)
-	Remotes.get("AerialBoostState").OnClientEvent:Connect(_handleAerialBoostState)
+	table.insert(_remoteConns, Remotes.get("BossAttackTelegraph").OnClientEvent:Connect(_handleBossAttackTelegraph))
+	table.insert(_remoteConns, Remotes.get("DamageNumber").OnClientEvent:Connect(_handleDamageNumber))
+	table.insert(_remoteConns, Remotes.get("CutVfx").OnClientEvent:Connect(_handleCutVfx))
+	table.insert(_remoteConns, Remotes.get("RailgunFireVfx").OnClientEvent:Connect(_handleRailgunFireVfx))
+	table.insert(_remoteConns, Remotes.get("OverloadPhaseState").OnClientEvent:Connect(_handleOverloadPhaseState))
+	table.insert(_remoteConns, Remotes.get("WorldEventPulse").OnClientEvent:Connect(_handleWorldEventPulse))
+	table.insert(_remoteConns, Remotes.get("TitanCollapseFinisher").OnClientEvent:Connect(_handleTitanCollapseFinisher))
+	table.insert(_remoteConns, Remotes.get("AerialBoostState").OnClientEvent:Connect(_handleAerialBoostState))
+	_titanStateSyncConn = Remotes.get("TitanStateSync").OnClientEvent:Connect(_handleTitanStateSync)
 	_staggerRemoteConn = Remotes.get("TitanStaggerState").OnClientEvent:Connect(_handleTitanStaggerState)
 	_stateSyncConn = Remotes.get("StateSync").OnClientEvent:Connect(_handleStateSync)
 	_shieldBreakAttrConn = Workspace:GetAttributeChangedSignal("ShieldBreakUntil"):Connect(_handleShieldBreakAttributeChanged)
@@ -4342,6 +4425,20 @@ function CombatVfxController.init(): ()
 	Players.PlayerRemoving:Connect(function(player: Player)
 		if player ~= _localPlayer then
 			return
+		end
+		_initialized = false
+		_audioEngineResolved = false
+		_audioEngine = nil
+		for i = #_remoteConns, 1, -1 do
+			local conn = _remoteConns[i]
+			if conn.Connected then
+				conn:Disconnect()
+			end
+			_remoteConns[i] = nil
+		end
+		if _titanStateSyncConn then
+			_titanStateSyncConn:Disconnect()
+			_titanStateSyncConn = nil
 		end
 		if _staggerRemoteConn then
 			_staggerRemoteConn:Disconnect()
@@ -4460,6 +4557,13 @@ function CombatVfxController.init(): ()
 			_vfxFolder:Destroy()
 		end
 		_vfxFolder = nil
+		_activeDebrisCount = 0
+		_activeBreachRings = 0
+		_activeStaggerRings = 0
+		_activeSmelterSparks = 0
+		_activeExecutionRings = 0
+		_activeDamageNumbers = 0
+		_activeExpandingRings = 0
 	end)
 end
 

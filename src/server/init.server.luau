@@ -126,4 +126,4 @@ CoopExtractionService.init()
 OverloadPhaseService.init()
 ContractService.init()
 
-print(string.format("[ScrapTitan/Server] %s v%s — Overhaul 39 Co-op Synergy Overdrive +25%%, Steam Manifold Sync, O39 Smoke Test & 79 Blender Assets bereit.", GameInfo.NAME, GameInfo.VERSION))
+print(string.format("[ScrapTitan/Server] %s v%s — Overhaul 40 Arena Silhouette Landmarks, Milestone Audit, O40 Smoke Test & 80 Blender Assets bereit.", GameInfo.NAME, GameInfo.VERSION))

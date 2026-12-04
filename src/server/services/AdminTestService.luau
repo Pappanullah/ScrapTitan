@@ -297,6 +297,33 @@ function AdminTestService.runCombatLoopSmokeTest(player: Player): boolean
 		setSteamManifoldState("Idle")
 		assert(SalvageService.isSynergyOverdriveActive() == false, "isSynergyOverdriveActive() nach Reset ~= false")
 
+		-- Schritt 0e: Overhaul 40 Workspace-Präsenzcheck & Drone-Pad-API-Probe
+		for i = 1, 2 do
+			assert(
+				workspace:FindFirstChild("TitanCoolingTower_" .. tostring(i), true) ~= nil,
+				"Workspace.TitanCoolingTower_" .. tostring(i) .. " fehlt"
+			)
+		end
+		assert(
+			workspace:FindFirstChild("DockDroneLandingPad_1", true) ~= nil
+				or workspace:FindFirstChild("DockDroneLandingPad", true) ~= nil,
+			"Workspace.DockDroneLandingPad fehlt"
+		)
+		for i = 1, 4 do
+			assert(
+				workspace:FindFirstChild("PitEmergencyCatwalkGate_" .. tostring(i), true) ~= nil,
+				"Workspace.PitEmergencyCatwalkGate_" .. tostring(i) .. " fehlt"
+			)
+		end
+		assert(
+			workspace:FindFirstChild("ScrapTitanMonumentStatue", true) ~= nil,
+			"Workspace.ScrapTitanMonumentStatue fehlt"
+		)
+		local getDronePads = (WorldBuilderService :: any).getDroneLandingPadPositions
+		assert(type(getDronePads) == "function", "WorldBuilderService.getDroneLandingPadPositions fehlt")
+		local dronePads = getDronePads()
+		assert(type(dronePads) == "table" and #dronePads >= 1 and typeof(dronePads[1]) == "Vector3", "getDroneLandingPadPositions() ungültig")
+
 		-- Schritt 1: Aerial-Fenster-Verlängerung
 		SalvageService.extendAerialWindow(player, 2.2, "BoosterRing")
 
@@ -342,6 +369,7 @@ function AdminTestService.runCombatLoopSmokeTest(player: Player): boolean
 	print("O37_SMOKE_PASS")
 	print("O38_SMOKE_PASS")
 	print("O39_SMOKE_PASS")
+	print("O40_SMOKE_PASS")
 	return true
 end
 

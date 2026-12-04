@@ -3,14 +3,14 @@ tags: [service, server]
 layer: server
 status: active
 source: src/server/services/CompanionDroneService.luau
-loc: 200
+loc: 244
 security_audit: false
 player_removing_cleanup: true
 ---
 
 # CompanionDroneService
 
-> **Layer:** Server Service | **Source:** `src/server/services/CompanionDroneService.luau` | **LOC:** 200 | **Dashboard:** [[00_Dashboard]]
+> **Layer:** Server Service | **Source:** `src/server/services/CompanionDroneService.luau` | **LOC:** 244 | **Dashboard:** [[00_Dashboard]]
 
 ## Security & Lifecycle
 
@@ -21,6 +21,7 @@ player_removing_cleanup: true
 
 - [[CarryService]]
 - [[PlayerDataService]]
+- [[WorldBuilderService]]
 
 ## Referenced By
 
@@ -36,5 +37,6 @@ player_removing_cleanup: true
 
 ## Public API
 
+- `CompanionDroneService.getNearestLandingPadPosition()`
 - `CompanionDroneService.init()`
 

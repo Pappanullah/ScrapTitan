@@ -3,14 +3,14 @@ tags: [service, server]
 layer: server
 status: active
 source: src/server/services/WorldBuilderService.luau
-loc: 7008
+loc: 7288
 security_audit: true
 player_removing_cleanup: true
 ---
 
 # WorldBuilderService
 
-> **Layer:** Server Service | **Source:** `src/server/services/WorldBuilderService.luau` | **LOC:** 7008 | **Dashboard:** [[00_Dashboard]]
+> **Layer:** Server Service | **Source:** `src/server/services/WorldBuilderService.luau` | **LOC:** 7288 | **Dashboard:** [[00_Dashboard]]
 
 ## Security & Lifecycle
 
@@ -32,6 +32,7 @@ player_removing_cleanup: true
 ## Referenced By
 
 - [[AdminTestService]]
+- [[CompanionDroneService]]
 - [[ContractService]]
 - [[DockService]]
 - [[OverloadPhaseService]]
@@ -58,6 +59,8 @@ player_removing_cleanup: true
 - `WorldBuilderService.updateMutatorBeacons()`
 - `WorldBuilderService.getArenaFolder()`
 - `WorldBuilderService.getSteamGeyserPositions()`
+- `WorldBuilderService.getDroneLandingPadPositions()`
+- `WorldBuilderService.getDroneLandingPadPosition()`
 - `WorldBuilderService.setGeyserRingState()`
 - `WorldBuilderService.setAcidRising()`
 - `WorldBuilderService.setAcidOverride()`

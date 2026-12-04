@@ -4,9 +4,14 @@ layer: docs
 status: active
 ---
 
-# ScrapTitan Overhaul Log (18–39)
+# ScrapTitan Overhaul Log (18–40)
 
-> Chronological architecture log of AAA Overhauls 18 through 39. Return to [[00_Dashboard]].
+> Chronological architecture log of AAA Overhauls 18 through 40. Return to [[00_Dashboard]].
+
+## Overhaul 40 — Arena Silhouette Landmarks, Milestone HUD/Pool Audit & 80 Blender PBR Assets
+- **Arena Silhouette Landmarks & Drone Pad Link:** Placed `TitanCoolingTower_1..2`, `DockDroneLandingPad_1..12` (linked unidirectionally to [[CompanionDroneService]] via `getDroneLandingPadPositions`), `PitEmergencyCatwalkGate_1..4`, and `ScrapTitanMonumentStatue` (with gold accent `PointLight`) in [[WorldBuilderService]], plus full `O32..O40_SMOKE_PASS` verification in [[AdminTestService]].
+- **Milestone UI & VFX Pool Audit:** Completed `1920x477` Ultrawide/Mobile Zero-Overlap & Gotham-safe glyph audit in [[MainHud]] and [[UiTheme]]; verified all 12 VFX pools `<= 24`, `0 GetDescendants()` in `RenderStepped`/`Heartbeat`, and full `PlayerRemoving`/`TitanStateSync` cleanup in [[CombatVfxController]] and [[AudioEngineController]].
+- **80 Blender PBR Assets Milestone:** Modeled and exported `ScrapTitanMonumentStatue.fbx` via Blender 5.3 MCP and registered it in [[AssetRegistry]] and [[Blender_Assets_Overview]] (`80` `.fbx` total).
 
 ## Overhaul 39 — Co-op Synergy Overdrive („SALVAGE LINK 2.0“), Steam Manifold Sync & 79 Blender PBR Assets
 - **Co-op Synergy Overdrive & Steam Manifolds:** Placed `PitSteamPipeManifold_1..4` (`setSteamManifoldState`), `BazaarHoloLeaderboard`, and `TitanDebrisCrusher` in [[WorldBuilderService]]; added server-authoritative `SYNERGY OVERDRIVE` (`12.0s` `+25%` damage/salvage speed, `+15%` cash, `20.0s` cooldown, Co-op/Extraction/Solo-Aerial triggers) across [[SalvageService]] and [[CoopExtractionService]], plus `O39_SMOKE_PASS` in [[AdminTestService]].
