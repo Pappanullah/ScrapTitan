@@ -3,14 +3,14 @@ tags: [service, server]
 layer: server
 status: active
 source: src/server/services/SalvageService.luau
-loc: 950
+loc: 1063
 security_audit: true
 player_removing_cleanup: true
 ---
 
 # SalvageService
 
-> **Layer:** Server Service | **Source:** `src/server/services/SalvageService.luau` | **LOC:** 950 | **Dashboard:** [[00_Dashboard]]
+> **Layer:** Server Service | **Source:** `src/server/services/SalvageService.luau` | **LOC:** 1063 | **Dashboard:** [[00_Dashboard]]
 
 ## Security & Lifecycle
 
@@ -40,6 +40,7 @@ player_removing_cleanup: true
 ## Referenced By
 
 - [[AdminTestService]]
+- [[DockTrophyService]]
 - [[PitRailgunService]]
 
 ## Remotes Fired
@@ -64,6 +65,11 @@ player_removing_cleanup: true
 - `SalvageService.resetEndgameCoreBonus()`
 - `SalvageService.recordEndgameWeakpointDestroyed()`
 - `SalvageService.isSynergyOverdriveActive()`
+- `SalvageService.isMonumentBuffActive()`
+- `SalvageService.getServerTitanKills()`
+- `SalvageService.resetMonumentPrestigeBuff()`
+- `SalvageService.triggerMonumentPrestigeBuff()`
+- `SalvageService.recordServerTitanKill()`
 - `SalvageService.resetSynergyOverdrive()`
 - `SalvageService.triggerSynergyOverdrive()`
 - `SalvageService.isStaggerActive()`

@@ -1171,6 +1171,36 @@ function AudioEngineController.playEndgameBossSpawn(): ()
 	end)
 end
 
+function AudioEngineController.playPrestigeChime(): ()
+	if _isAudioMuted() or not _running then
+		return
+	end
+
+	AudioEngineController.pulseHaptic(0.55, 0.16)
+
+	-- Golden monument prestige chime + warm harmonic swell (built-in rbxasset://sounds/ only)
+	_playTweened2DSound("PrestigeChimeSwell", SOUND_BASS, 0.36, 0.85, 1.45, 0.50, 1.1, {
+		pitchOctave = 1.25,
+		reverbWetLevel = -5,
+	})
+	_playTweened2DSound("PrestigeChimePrimary", SOUND_PING, 0.42, 1.50, 2.25, 0.42, 0.95, {
+		reverbWetLevel = -4,
+	})
+
+	task.delay(0.10, function()
+		if _isAudioMuted() or not _running then
+			return
+		end
+		_playOneShot2DSound(SOUND_PING, 0.34, 2.00, 0.55)
+	end)
+	task.delay(0.20, function()
+		if _isAudioMuted() or not _running then
+			return
+		end
+		_playOneShot2DSound(SOUND_PING, 0.28, 2.50, 0.60)
+	end)
+end
+
 function AudioEngineController.init(): ()
 	if _initialized then
 		return

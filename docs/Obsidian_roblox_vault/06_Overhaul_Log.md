@@ -4,9 +4,14 @@ layer: docs
 status: active
 ---
 
-# ScrapTitan Overhaul Log (18–41)
+# ScrapTitan Overhaul Log (18–42)
 
-> Chronological architecture log of AAA Overhauls 18 through 41. Return to [[00_Dashboard]].
+> Chronological architecture log of AAA Overhauls 18 through 42. Return to [[00_Dashboard]].
+
+## Overhaul 42 — Monument Prestige Pedestal, Server Milestone Buff & 86 Blender PBR Assets
+- **Monument Prestige Pedestal & Server Buff:** Placed `BazaarPrestigePedestal_1..2` (`MonumentPrestigeGui` `LightInfluence = 0`, `MonumentPrestigePrompt` with `setMonumentPrestigeHandler` & `updateMonumentPrestigeDisplay`) in [[WorldBuilderService]]; every 3rd Titan kill or milestone monument interaction triggers a server-wide `45.0s` `+15%` Cash / `+10%` Salvage-Speed buff across [[SalvageService]] and [[DockTrophyService]], plus `O42_SMOKE_PASS` in [[AdminTestService]].
+- **Prestige HUD & VFX/Audio:** Added `MonumentPrestigePill` (`★ PRESTIGE +15%`) in [[MainHud]] and pooled golden `PrestigePulse` (`MAX_PRESTIGE_PULSES = 8 <= 24`, `LowVfxMode`/`DisableCameraShake`-guarded) + `playPrestigeChime()` (`rbxasset://sounds/`, `MuteAudio`-guarded) in [[CombatVfxController]] and [[AudioEngineController]].
+- **86 Blender PBR Assets:** Modeled and exported `PitMagneticArcCoil.fbx`, `DockScrapConveyorChute.fbx`, and `BazaarNeonSignBanner.fbx` via Blender 5.3 MCP and registered them in [[AssetRegistry]] and [[Blender_Assets_Overview]].
 
 ## Overhaul 41 — Tier 4–5 Endgame Titan Archetypes („ABYSSAL JUGGERNAUT“ & „SOLAR BEHEMOTH“), Core Expose Bonus & 83 Blender PBR Assets
 - **Endgame Boss Tiers & Core Expose Bonus:** Added `MK4_AbyssalJuggernaut` (Tier 4) and `MK5_SolarBehemoth` (Tier 5) in [[TitanConfig]], weighted spawn + `TitanEndgameTier` attribute in [[TitanSpawnerService]], `+15%` per broken weakpoint (capped at `+45%`) Core Expose Bonus in [[SalvageService]], and `O41_SMOKE_PASS` in [[AdminTestService]].

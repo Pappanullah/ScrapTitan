@@ -54,6 +54,12 @@ local _recentCutPlayers: { [Player]: number } = {}
 local _endgameWeakpointsDestroyed = 0
 local _endgameCoreBonusPct = 0
 
+local MONUMENT_BUFF_DURATION = 45.0
+local MONUMENT_KILL_MILESTONE = 3
+local _monumentBuffUntil = 0
+local _monumentBuffToken = 0
+local _serverTitanKills = 0
+
 local function _setSteamManifoldState(mode: "Idle" | "Overdrive"): ()
 	if type((WorldBuilderService :: any).setSteamManifoldState) == "function" then
 		(WorldBuilderService :: any).setSteamManifoldState(mode)
@@ -230,6 +236,110 @@ function SalvageService.isSynergyOverdriveActive(): boolean
 	return os.clock() < _synergyOverdriveUntil
 end
 
+function SalvageService.isMonumentBuffActive(): boolean
+	return os.clock() < _monumentBuffUntil
+end
+
+function SalvageService.getServerTitanKills(): number
+	return _serverTitanKills
+end
+
+function SalvageService.resetMonumentPrestigeBuff(): ()
+	_monumentBuffToken += 1
+	_monumentBuffUntil = 0
+	Workspace:SetAttribute("MonumentBuffUntil", 0)
+	if type((WorldBuilderService :: any).updateMonumentPrestigeDisplay) == "function" then
+		WorldBuilderService.updateMonumentPrestigeDisplay(_serverTitanKills, false, 0)
+	end
+	if type((WorldBuilderService :: any).setMonumentPrestigeHandler) == "function" then
+		WorldBuilderService.setMonumentPrestigeHandler(function(player: Player)
+			local kills = SalvageService.getServerTitanKills()
+			if SalvageService.isMonumentBuffActive() then
+				PlayerDataService.sendToast(
+					player,
+					"★ Monument-Prestige-Segen bereits aktiv (+15% Cash & +10% Salvage-Speed)!",
+					Color3.fromRGB(255, 215, 75)
+				)
+				return
+			end
+			if kills > 0 and kills % 3 == 0 then
+				SalvageService.triggerMonumentPrestigeBuff("Monument-Segen durch " .. player.DisplayName)
+			else
+				PlayerDataService.sendToast(
+					player,
+					string.format("Monument-Meilenstein: %d/3 Titan-Kills bis zum Server-Segen!", kills % 3),
+					Color3.fromRGB(255, 205, 95)
+				)
+			end
+		end)
+	end
+end
+
+function SalvageService.triggerMonumentPrestigeBuff(reason: string?): boolean
+	local now = os.clock()
+	_monumentBuffToken += 1
+	local token = _monumentBuffToken
+	_monumentBuffUntil = now + MONUMENT_BUFF_DURATION
+	Workspace:SetAttribute("MonumentBuffUntil", _monumentBuffUntil)
+
+	if type((WorldBuilderService :: any).updateMonumentPrestigeDisplay) == "function" then
+		WorldBuilderService.updateMonumentPrestigeDisplay(_serverTitanKills, true, MONUMENT_BUFF_DURATION)
+	end
+
+	Remotes.get("ActionFeed"):FireAllClients({
+		text = string.format(
+			"★ MONUMENT PRESTIGE! %s — +15%% CASH & +10%% SALVAGE-SPEED (%.0fs)!",
+			reason or "Server-Meilenstein",
+			MONUMENT_BUFF_DURATION
+		),
+		color = Color3.fromRGB(255, 210, 75),
+	})
+
+	task.spawn(function()
+		while _monumentBuffToken == token do
+			local remaining = _monumentBuffUntil - os.clock()
+			if remaining <= 0 then
+				break
+			end
+			if type((WorldBuilderService :: any).updateMonumentPrestigeDisplay) == "function" then
+				WorldBuilderService.updateMonumentPrestigeDisplay(_serverTitanKills, true, remaining)
+			end
+			task.wait(math.min(1.0, remaining))
+		end
+		if _monumentBuffToken == token then
+			_monumentBuffUntil = 0
+			Workspace:SetAttribute("MonumentBuffUntil", 0)
+			if type((WorldBuilderService :: any).updateMonumentPrestigeDisplay) == "function" then
+				WorldBuilderService.updateMonumentPrestigeDisplay(_serverTitanKills, false, 0)
+			end
+		end
+	end)
+
+	return true
+end
+
+function SalvageService.recordServerTitanKill(harvesterName: string?): number
+	_serverTitanKills += 1
+	if _serverTitanKills % MONUMENT_KILL_MILESTONE == 0 then
+		local reason = string.format(
+			"%d. Titan besiegt%s",
+			_serverTitanKills,
+			if harvesterName and harvesterName ~= "" then " (" .. harvesterName .. ")" else ""
+		)
+		SalvageService.triggerMonumentPrestigeBuff(reason)
+	else
+		local remaining = math.max(0, _monumentBuffUntil - os.clock())
+		if type((WorldBuilderService :: any).updateMonumentPrestigeDisplay) == "function" then
+			WorldBuilderService.updateMonumentPrestigeDisplay(
+				_serverTitanKills,
+				SalvageService.isMonumentBuffActive(),
+				remaining
+			)
+		end
+	end
+	return _serverTitanKills
+end
+
 function SalvageService.resetSynergyOverdrive(): ()
 	local wasActive = os.clock() < _synergyOverdriveUntil
 	_synergyOverdriveToken += 1
@@ -309,6 +419,9 @@ function SalvageService.damageTitanPartWithExecution(
 	end
 
 	local hitAccepted, detached, hpRatio, isCrit = TitanSpawnerService.damagePart(player, targetPart, effectiveDamage)
+	if hitAccepted and detached and isCoreTarget then
+		SalvageService.recordServerTitanKill(player.DisplayName)
+	end
 	if hitAccepted and detached and wasWeakpoint then
 		local tierAttr = Workspace:GetAttribute("TitanEndgameTier")
 		local activeTier = if type(tierAttr) == "number" then tierAttr else 1
@@ -330,6 +443,9 @@ function SalvageService.damageTitanPartWithExecution(
 	if staggerExecEligible then
 		if detached then
 			local cashBonus = math.max(10, math.round(origCoreVal * 0.35))
+			if SalvageService.isMonumentBuffActive() then
+				cashBonus = math.round(cashBonus * 1.15)
+			end
 			PlayerDataService.addCash(player, cashBonus)
 			PlayerDataService.sync(player)
 
@@ -569,7 +685,33 @@ end
 
 function SalvageService.init(): ()
 	Workspace:SetAttribute("SynergyOverdriveUntil", 0)
+	Workspace:SetAttribute("MonumentBuffUntil", 0)
 	Workspace:SetAttribute("TitanEndgameCoreBonusPct", 0)
+	if type((WorldBuilderService :: any).updateMonumentPrestigeDisplay) == "function" then
+		WorldBuilderService.updateMonumentPrestigeDisplay(_serverTitanKills, false, 0)
+	end
+	if type((WorldBuilderService :: any).setMonumentPrestigeHandler) == "function" then
+		WorldBuilderService.setMonumentPrestigeHandler(function(player: Player)
+			local kills = SalvageService.getServerTitanKills()
+			if SalvageService.isMonumentBuffActive() then
+				PlayerDataService.sendToast(
+					player,
+					"★ Monument-Prestige-Segen bereits aktiv (+15% Cash & +10% Salvage-Speed)!",
+					Color3.fromRGB(255, 215, 75)
+				)
+				return
+			end
+			if kills > 0 and kills % 3 == 0 then
+				SalvageService.triggerMonumentPrestigeBuff("Monument-Segen durch " .. player.DisplayName)
+			else
+				PlayerDataService.sendToast(
+					player,
+					string.format("Monument-Meilenstein: %d/3 Titan-Kills bis zum Server-Segen!", kills % 3),
+					Color3.fromRGB(255, 205, 95)
+				)
+			end
+		end)
+	end
 	TitanSpawnerService.setOnTitanRespawnHandler(_resetStaggerState)
 	CoopExtractionService.setOnSynergyActiveHandler(function(playerCount: number)
 		SalvageService.triggerSynergyOverdrive(string.format("%d Spieler Co-op", playerCount))
@@ -641,7 +783,10 @@ function SalvageService.init(): ()
 		end
 
 		local now = os.clock()
-		if _lastCutAt[player] and now - _lastCutAt[player] < (TitanConfig.CUT_COOLDOWN - 0.05) then
+		local effectiveCooldown = if SalvageService.isMonumentBuffActive()
+			then (TitanConfig.CUT_COOLDOWN / 1.10) - 0.05
+			else TitanConfig.CUT_COOLDOWN - 0.05
+		if _lastCutAt[player] and now - _lastCutAt[player] < effectiveCooldown then
 			return
 		end
 		_lastCutAt[player] = now
@@ -735,6 +880,9 @@ function SalvageService.init(): ()
 			if SalvageService.isSynergyOverdriveActive() then
 				damage *= 1.25
 			end
+			if SalvageService.isMonumentBuffActive() then
+				damage *= 1.10
+			end
 			if OverloadPhaseService.isActive() and hrp and hrp:IsA("BasePart") then
 				local dx = hrp.Position.X - TitanConfig.PIT_CENTER.X
 				local dz = hrp.Position.Z - TitanConfig.PIT_CENTER.Z
@@ -770,16 +918,25 @@ function SalvageService.init(): ()
 				PlayerDataService.addSeasonXp(player, 12)
 				QuestService.recordProgress(player, "CutParts8", 1)
 				local synergyActive = SalvageService.isSynergyOverdriveActive()
+				local monumentActive = SalvageService.isMonumentBuffActive()
 				if synergyActive then
 					local partVal = (targetPart:GetAttribute("Value") :: number?) or 20
 					local synergyCashBonus = math.max(2, math.round(partVal * 0.15))
 					PlayerDataService.addCash(player, synergyCashBonus)
+				end
+				if monumentActive then
+					local partVal = (targetPart:GetAttribute("Value") :: number?) or 20
+					local monumentCashBonus = math.max(2, math.round(partVal * 0.15))
+					PlayerDataService.addCash(player, monumentCashBonus)
 				end
 				if isAerial then
 					local chain = aerialChain or 1
 					local baseVal = (targetPart:GetAttribute("Value") :: number?) or 20
 					local aerialBonus = math.max(5, math.round(baseVal * detachBonusPct))
 					if synergyActive then
+						aerialBonus = math.round(aerialBonus * 1.15)
+					end
+					if monumentActive then
 						aerialBonus = math.round(aerialBonus * 1.15)
 					end
 					PlayerDataService.addCash(player, aerialBonus)

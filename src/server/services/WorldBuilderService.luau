@@ -32,11 +32,20 @@ local _boosterRingDebounce: { [Player]: number } = {}
 local _aerialBoosterRingHandler: ((Player, BasePart) -> ())? = nil
 local _telemetryConsoleHandler: ((Player) -> ())? = nil
 local _contractTerminalHandler: ((Player) -> ())? = nil
+local _monumentPrestigeHandler: ((Player) -> ())? = nil
 local _ziplineActive: { [Player]: boolean } = {}
 local _ziplineLimiter = SecurityAudit.createLimiter("Zipline", 3, 1)
 local _hubBoothLimiter = SecurityAudit.createLimiter("HubBooth", 4, 2)
 local _telemetryConsoleLimiter = SecurityAudit.createLimiter("TelemetryConsole", 1, 1 / 1.5)
 local _contractTerminalLimiter = SecurityAudit.createLimiter("ContractTerminal", 1, 1 / 1.5)
+local _monumentPrestigeLimiter = SecurityAudit.createLimiter("MonumentPrestige", 1, 0.5)
+type MonumentPrestigeDisplayRef = {
+	killLabel: TextLabel,
+	statusLabel: TextLabel,
+	stroke: UIStroke,
+	light: PointLight?,
+}
+local _monumentPrestigeDisplays: { MonumentPrestigeDisplayRef } = {}
 local _leaderboardLabels: { TextLabel } = {}
 local _pitHoloLabels: { TextLabel } = {}
 local _pitHoloRing: BasePart? = nil
@@ -3145,6 +3154,153 @@ local function _buildBlackMarketHub(arena: Folder): ()
 
 		if AssetRegistry.cloneVisual(AssetRegistry.NAMES.ScrapTitanMonumentStatue, statueCF, monumentModel) then
 			_hideModelParts(procStatue)
+		end
+
+		local monumentPrompt = Instance.new("ProximityPrompt")
+		monumentPrompt.Name = "MonumentPrestigePrompt"
+		monumentPrompt.ActionText = "Monument inspirieren"
+		monumentPrompt.ObjectText = "ScrapTitan Monument"
+		monumentPrompt.MaxActivationDistance = 12
+		monumentPrompt.RequiresLineOfSight = false
+		monumentPrompt.Parent = pedestal
+		monumentPrompt.Triggered:Connect(function(player: Player)
+			if not _monumentPrestigeLimiter.consume(player) then
+				return
+			end
+			if not SecurityAudit.isAlive(player) then
+				return
+			end
+			if not SecurityAudit.isWithinDistance(player, pedestal.Position, 16, "MonumentPrestige") then
+				return
+			end
+			if _monumentPrestigeHandler then
+				_monumentPrestigeHandler(player)
+			end
+		end)
+
+		-- Overhaul 42: BazaarPrestigePedestal_1..2 flankierend neben ScrapTitanMonumentStatue
+		local pedestalOffsets = { -7.0, 7.0 }
+		for pedIdx, offsetX in ipairs(pedestalOffsets) do
+			local pedCF = monumentCF * CFrame.new(offsetX, 0, 0)
+			local pedModel = Instance.new("Model")
+			pedModel.Name = "BazaarPrestigePedestal_" .. tostring(pedIdx)
+			pedModel.Parent = hub
+
+			local procPed = Instance.new("Model")
+			procPed.Name = "ProceduralBazaarPrestigePedestal_" .. tostring(pedIdx)
+			procPed.Parent = pedModel
+
+			_makePart({
+				name = "PrestigePedestalPlinth",
+				size = Vector3.new(3.4, 0.5, 3.4),
+				cf = pedCF * CFrame.new(0, 0.25, 0),
+				color = steelDark,
+				material = Enum.Material.DiamondPlate,
+				parent = procPed,
+			})
+			_makePart({
+				name = "PrestigePedestalColumn",
+				size = Vector3.new(2.2, 2.2, 2.2),
+				cf = pedCF * CFrame.new(0, 1.6, 0),
+				color = steelMid,
+				material = Enum.Material.Metal,
+				parent = procPed,
+			})
+			local brassCollar = _makePart({
+				name = "PrestigePedestalBrassCollar",
+				size = Vector3.new(2.5, 0.24, 2.5),
+				cf = pedCF * CFrame.new(0, 2.75, 0),
+				color = brassAccent,
+				material = Enum.Material.Metal,
+				parent = procPed,
+				canCollide = false,
+			})
+			brassCollar.CanQuery = false
+
+			if AssetRegistry.cloneVisual(AssetRegistry.NAMES.BazaarPrestigePedestal, pedCF, pedModel) then
+				_hideModelParts(procPed)
+			end
+
+			-- Eigener Screen-Part direkt unter dem Root-Model (außerhalb _hideModelParts)
+			local pedScreen = _makePart({
+				name = "MonumentPrestigeScreen_" .. tostring(pedIdx),
+				size = Vector3.new(2.6, 1.5, 0.14),
+				cf = pedCF * CFrame.new(0, 3.65, -0.35) * CFrame.Angles(math.rad(-12), 0, 0),
+				color = Color3.fromRGB(14, 18, 26),
+				material = Enum.Material.SmoothPlastic,
+				parent = pedModel,
+				canCollide = false,
+			})
+			pedScreen.CanQuery = false
+
+			local pedLight = Instance.new("PointLight")
+			pedLight.Name = "MonumentPrestigeLight"
+			pedLight.Color = Color3.fromRGB(235, 175, 65)
+			pedLight.Brightness = 1.35
+			pedLight.Range = 12
+			pedLight.Parent = pedScreen
+
+			local prestigeGui = Instance.new("SurfaceGui")
+			prestigeGui.Name = "MonumentPrestigeGui"
+			prestigeGui.Face = Enum.NormalId.Front
+			prestigeGui.LightInfluence = 0
+			prestigeGui.SizingMode = Enum.SurfaceGuiSizingMode.PixelsPerStud
+			prestigeGui.PixelsPerStud = 64
+			prestigeGui.Parent = pedScreen
+
+			local prestigeFrame = Instance.new("Frame")
+			prestigeFrame.Name = "PrestigeRoot"
+			prestigeFrame.Size = UDim2.fromScale(1, 1)
+			prestigeFrame.BackgroundColor3 = Color3.fromRGB(12, 16, 24)
+			prestigeFrame.BorderSizePixel = 0
+			prestigeFrame.Parent = prestigeGui
+
+			local prestigeStroke = Instance.new("UIStroke")
+			prestigeStroke.Color = Color3.fromRGB(215, 165, 55)
+			prestigeStroke.Thickness = 3
+			prestigeStroke.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+			prestigeStroke.Parent = prestigeFrame
+
+			local headerLbl = Instance.new("TextLabel")
+			headerLbl.Name = "HeaderLabel"
+			headerLbl.Size = UDim2.fromScale(0.92, 0.26)
+			headerLbl.Position = UDim2.fromScale(0.04, 0.06)
+			headerLbl.BackgroundTransparency = 1
+			headerLbl.Font = Enum.Font.GothamBlack
+			headerLbl.TextScaled = true
+			headerLbl.TextColor3 = Color3.fromRGB(255, 210, 75)
+			headerLbl.Text = "★ MONUMENT PRESTIGE ★"
+			headerLbl.Parent = prestigeFrame
+
+			local killLbl = Instance.new("TextLabel")
+			killLbl.Name = "KillCounterLabel"
+			killLbl.Size = UDim2.fromScale(0.92, 0.3)
+			killLbl.Position = UDim2.fromScale(0.04, 0.34)
+			killLbl.BackgroundTransparency = 1
+			killLbl.Font = Enum.Font.GothamBold
+			killLbl.TextScaled = true
+			killLbl.TextColor3 = Color3.fromRGB(240, 246, 255)
+			killLbl.Text = "TITAN-KILLS: 0  (0/3)"
+			killLbl.Parent = prestigeFrame
+
+			local statusLbl = Instance.new("TextLabel")
+			statusLbl.Name = "StatusLabel"
+			statusLbl.Size = UDim2.fromScale(0.92, 0.28)
+			statusLbl.Position = UDim2.fromScale(0.04, 0.66)
+			statusLbl.BackgroundTransparency = 1
+			statusLbl.Font = Enum.Font.GothamBold
+			statusLbl.TextScaled = true
+			statusLbl.TextWrapped = true
+			statusLbl.TextColor3 = Color3.fromRGB(190, 225, 255)
+			statusLbl.Text = "3 KILLS = +15% CASH & +10% SALVAGE-SPEED"
+			statusLbl.Parent = prestigeFrame
+
+			table.insert(_monumentPrestigeDisplays, {
+				killLabel = killLbl,
+				statusLabel = statusLbl,
+				stroke = prestigeStroke,
+				light = pedLight,
+			})
 		end
 	end
 
@@ -7029,6 +7185,42 @@ function WorldBuilderService.setContractTerminalHandler(fn: ((Player) -> ())?): 
 	_contractTerminalHandler = fn
 end
 
+function WorldBuilderService.setMonumentPrestigeHandler(fn: ((Player) -> ())?): ()
+	_monumentPrestigeHandler = fn
+end
+
+function WorldBuilderService.updateMonumentPrestigeDisplay(kills: number, buffActive: boolean, remainingSec: number): ()
+	local milestoneProgress = kills % 3
+	for _, ref in ipairs(_monumentPrestigeDisplays) do
+		if ref.killLabel.Parent then
+			ref.killLabel.Text = string.format("TITAN-KILLS: %d  (%d/3)", kills, milestoneProgress)
+		end
+		if ref.statusLabel.Parent then
+			if buffActive then
+				ref.statusLabel.Text = string.format(
+					"★ SEGEN AKTIV: +15%% CASH & +10%% SPEED (%.0fs)",
+					math.max(0, remainingSec)
+				)
+				ref.statusLabel.TextColor3 = Color3.fromRGB(255, 224, 92)
+			else
+				ref.statusLabel.Text = "3 KILLS = +15% CASH & +10% SALVAGE-SPEED"
+				ref.statusLabel.TextColor3 = Color3.fromRGB(190, 225, 255)
+			end
+		end
+		if ref.stroke.Parent then
+			ref.stroke.Color = if buffActive
+				then Color3.fromRGB(255, 215, 75)
+				else Color3.fromRGB(215, 165, 55)
+		end
+		if ref.light and ref.light.Parent then
+			ref.light.Color = if buffActive
+				then Color3.fromRGB(255, 215, 75)
+				else Color3.fromRGB(235, 175, 65)
+			ref.light.Brightness = if buffActive then 2.2 else 1.35
+		end
+	end
+end
+
 function WorldBuilderService.updateContractTerminalDisplay(entries: { ContractTerminalEntry }): ()
 	local refs = _contractTerminalRefs
 	if not refs then
@@ -7281,6 +7473,7 @@ function WorldBuilderService.init(): ()
 		_hubBoothLimiter.clear(player)
 		_telemetryConsoleLimiter.clear(player)
 		_contractTerminalLimiter.clear(player)
+		_monumentPrestigeLimiter.clear(player)
 	end)
 end
 

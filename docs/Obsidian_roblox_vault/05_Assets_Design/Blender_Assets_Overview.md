@@ -2,9 +2,9 @@
 tags: [asset, blender, design]
 layer: assets
 status: active
-fbx_count: 83
+fbx_count: 86
 imported_count: 25
-pending_count: 58
+pending_count: 61
 ---
 
 # Blender Assets Overview
@@ -15,10 +15,10 @@ pending_count: 58
 
 | Metric | Count |
 | :--- | ---: |
-| Total `.fbx` Files on Disk | **83** |
-| Mapped in `docs/ASSET_IMPORT_MAP.md` | **83** |
+| Total `.fbx` Files on Disk | **86** |
+| Mapped in `docs/ASSET_IMPORT_MAP.md` | **86** |
 | Imported into Roblox Studio | **25** |
-| Pending Batch Import | **58** |
+| Pending Batch Import | **61** |
 
 ## Asset Import Table
 
@@ -107,6 +107,9 @@ pending_count: 58
 | `TitanSolarCoreReactor.fbx` | `TitanSolarCoreReactor` | [[WorldBuilderService]] / [[TitanSpawnerService]] | Prozeduraler Solar-Kern-Reaktor mit Oktogon-Sockel, Plasma-Kern, Doppel-Gyro-Ringen & Messing-Kühlrippen | ⏳ Batch-Import ausstehend (58/83) |
 | `TitanAbyssalPauldron.fbx` | `TitanAbyssalPauldron` | [[TitanSpawnerService]] | Prozedurale Abyssal-Schulterpanzerung mit mehrschichtigen Panzerplatten, 3 Dorsal-Spitzen & Energiekanälen | ⏳ Batch-Import ausstehend (58/83) |
 | `BazaarPrestigePedestal.fbx` | `BazaarPrestigePedestal` | [[WorldBuilderService]] / [[DockTrophyService]] | Prozedurales Bazaar-Prestige-Podest mit Stufensockel, 4 Gold-Eckpfeilern, Emitter-Schale & Cyan-Holo-Ring | ⏳ Batch-Import ausstehend (58/83) |
+| `PitMagneticArcCoil.fbx` | `PitMagneticArcCoil` | [[WorldBuilderService]] / [[PitRailgunService]] | Magnetische Pit-Lichtbogenspule mit Oktogon-Sockel, 3 Kupfer-Induktionsspulen, Messing-Busbars & Cyan-Plasmakern | ⏳ Batch-Import ausstehend (61/86) |
+| `DockScrapConveyorChute.fbx` | `DockScrapConveyorChute` | [[WorldBuilderService]] / [[DockService]] | Industrielle Schrott-Förder-Rutsche mit 4 Stützbeinen, 4 Rollen, Einlauftrichter & Amber-Warnleuchte | ⏳ Batch-Import ausstehend (61/86) |
+| `BazaarNeonSignBanner.fbx` | `BazaarNeonSignBanner` | [[WorldBuilderService]] | Zweipfosten-Bazaar-Leuchtschild mit Messing-Rahmen, Cyan/Gold-Neon-Elementen & Doppel-Spotlights | ⏳ Batch-Import ausstehend (61/86) |
 
 ## Related Systems
 

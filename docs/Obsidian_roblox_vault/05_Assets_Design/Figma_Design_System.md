@@ -53,8 +53,8 @@ figma_file: JuubDfACDqANXvU8ZThQgF
 
 ## Related Design Notes
 
-- [[Blender_Assets_Overview]] — 3D PBR Blender pipeline (83 `.fbx` hero assets)
-- [[06_Overhaul_Log]] — Visual & UI evolution across Overhauls 18–41
+- [[Blender_Assets_Overview]] — 3D PBR Blender pipeline (86 `.fbx` hero assets)
+- [[06_Overhaul_Log]] — Visual & UI evolution across Overhauls 18–42
 
 ## Overhaul 35 — Full Modal Suite & Tactical Radar Polish
 
@@ -85,4 +85,8 @@ figma_file: JuubDfACDqANXvU8ZThQgF
 ## Overhaul 41 — Tier IV–V Endgame Bossbar Badge & IndexModal
 
 - **Endgame Tier Visuals:** Added `EndgameTierBadge` (`◆ TIER IV` in `ACCENT_MAGENTA` / `★ TIER V` in `ACCENT_GOLD`) inside `titanFrame` in [[MainHud]] (`0 px` overlap) and added Tier 4–5 entries in [[IndexModal]] (`18` total entries, `ClipsDescendants`, `TextTruncate.AtEnd`).
+
+## Overhaul 42 — MonumentPrestigePill (4-Pill Tray)
+
+- **Monument Prestige Pill:** Added `MonumentPrestigePill` (`★ PRESTIGE +15%` with live countdown, `LayoutOrder = 4`) inside `CombatStatusPillTray` via module-level `_initMonumentPrestigePill` in [[MainHud]] (`0` new `init()` registers, `0 px` overlap).
 

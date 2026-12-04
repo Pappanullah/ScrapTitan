@@ -365,6 +365,35 @@ function AdminTestService.runCombatLoopSmokeTest(player: Player): boolean
 		SalvageService.resetEndgameCoreBonus()
 		assert(SalvageService.getEndgameCoreBonusPercent() == 0, "EndgameCoreBonus nach finalem Reset ~= 0")
 
+		-- Schritt 0g: Overhaul 42 Monument Prestige Pedestal & Server Milestone Buff (0 DataStore-Writes)
+		for pedIdx = 1, 2 do
+			local ped = workspace:FindFirstChild("BazaarPrestigePedestal_" .. tostring(pedIdx), true)
+			assert(ped ~= nil, "Workspace.BazaarPrestigePedestal_" .. tostring(pedIdx) .. " fehlt")
+			local prestigeGui = ped:FindFirstChild("MonumentPrestigeGui", true)
+			assert(
+				prestigeGui ~= nil and prestigeGui:IsA("SurfaceGui") and prestigeGui.LightInfluence == 0,
+				"MonumentPrestigeGui fehlt oder LightInfluence ~= 0 auf Pedestal " .. tostring(pedIdx)
+			)
+		end
+		local monumentPrompt = workspace:FindFirstChild("MonumentPrestigePrompt", true)
+		assert(
+			monumentPrompt ~= nil and monumentPrompt:IsA("ProximityPrompt"),
+			"MonumentPrestigePrompt fehlt"
+		)
+		local updateMonumentDisplay = (WorldBuilderService :: any).updateMonumentPrestigeDisplay
+		assert(type(updateMonumentDisplay) == "function", "WorldBuilderService.updateMonumentPrestigeDisplay fehlt")
+		updateMonumentDisplay(3, true, 45)
+		assert(
+			SalvageService.triggerMonumentPrestigeBuff("O42 Smoke Probe") == true,
+			"triggerMonumentPrestigeBuff fehlgeschlagen"
+		)
+		assert(SalvageService.isMonumentBuffActive() == true, "isMonumentBuffActive() ~= true")
+		local buffUntilAttr = Workspace:GetAttribute("MonumentBuffUntil")
+		assert(typeof(buffUntilAttr) == "number" and (buffUntilAttr :: number) > 0, "Workspace.MonumentBuffUntil ~= > 0")
+		SalvageService.resetMonumentPrestigeBuff()
+		assert(SalvageService.isMonumentBuffActive() == false, "isMonumentBuffActive() nach Reset ~= false")
+		assert(Workspace:GetAttribute("MonumentBuffUntil") == 0, "Workspace.MonumentBuffUntil nach Reset ~= 0")
+
 		-- Schritt 1: Aerial-Fenster-Verlängerung
 		SalvageService.extendAerialWindow(player, 2.2, "BoosterRing")
 
@@ -412,6 +441,7 @@ function AdminTestService.runCombatLoopSmokeTest(player: Player): boolean
 	print("O39_SMOKE_PASS")
 	print("O40_SMOKE_PASS")
 	print("O41_SMOKE_PASS")
+	print("O42_SMOKE_PASS")
 	return true
 end
 

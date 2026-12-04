@@ -3,9 +3,9 @@
 Alle exportierten `.fbx`-Dateien liegen unter `assets/blender/exports/`.  
 Sobald ein Modell in Roblox Studio unter **`ReplicatedStorage.Assets`** mit dem exakten Namen aus dieser Tabelle liegt, ersetzt [`AssetRegistry.luau`](../src/shared/config/AssetRegistry.luau) automatisch die prozedurale Geometrie. Fehlt ein Asset, greift das Spiel nahtlos auf das prozedurale Modell zurück.
 
-**Studio-Import-Fortschritt:** `✅ Importiert (25/83)` · `⏳ Batch-Import ausstehend (58/83)`
+**Studio-Import-Fortschritt:** `✅ Importiert (25/86)` · `⏳ Batch-Import ausstehend (61/86)`
 
-## 1:1 Mapping-Tabelle (83 `.fbx`-Dateien)
+## 1:1 Mapping-Tabelle (86 `.fbx`-Dateien)
 
 | `.fbx`-Datei (`assets/blender/exports/`) | Name unter `ReplicatedStorage.Assets` | Verwendet von | Prozeduraler Fallback | Studio-Import-Status |
 | :--- | :--- | :--- | :--- | :--- |
@@ -92,6 +92,9 @@ Sobald ein Modell in Roblox Studio unter **`ReplicatedStorage.Assets`** mit dem 
 | `TitanSolarCoreReactor.fbx` | `TitanSolarCoreReactor` | `WorldBuilderService` / `TitanSpawnerService` | Prozeduraler Solar-Kern-Reaktor mit Oktogon-Sockel, Plasma-Kern, Doppel-Gyro-Ringen & Messing-Kühlrippen | ⏳ Batch-Import ausstehend (58/83) |
 | `TitanAbyssalPauldron.fbx` | `TitanAbyssalPauldron` | `TitanSpawnerService` | Prozedurale Abyssal-Schulterpanzerung mit mehrschichtigen Panzerplatten, 3 Dorsal-Spitzen & Energiekanälen | ⏳ Batch-Import ausstehend (58/83) |
 | `BazaarPrestigePedestal.fbx` | `BazaarPrestigePedestal` | `WorldBuilderService` / `DockTrophyService` | Prozedurales Bazaar-Prestige-Podest mit Stufensockel, 4 Gold-Eckpfeilern, Emitter-Schale & Cyan-Holo-Ring | ⏳ Batch-Import ausstehend (58/83) |
+| `PitMagneticArcCoil.fbx` | `PitMagneticArcCoil` | `WorldBuilderService` / `PitRailgunService` | Magnetische Pit-Lichtbogenspule mit Oktogon-Sockel, 3 Kupfer-Induktionsspulen, Messing-Busbars & Cyan-Plasmakern | ⏳ Batch-Import ausstehend (61/86) |
+| `DockScrapConveyorChute.fbx` | `DockScrapConveyorChute` | `WorldBuilderService` / `DockService` | Industrielle Schrott-Förder-Rutsche mit 4 Stützbeinen, 4 Rollen, Einlauftrichter & Amber-Warnleuchte | ⏳ Batch-Import ausstehend (61/86) |
+| `BazaarNeonSignBanner.fbx` | `BazaarNeonSignBanner` | `WorldBuilderService` | Zweipfosten-Bazaar-Leuchtschild mit Messing-Rahmen, Cyan/Gold-Neon-Elementen & Doppel-Spotlights | ⏳ Batch-Import ausstehend (61/86) |
 
 ## Studio-Import-Checkliste (Roblox 3D Importer)
 1. **Ordner anlegen:** In `ReplicatedStorage` einen `Folder` namens **`Assets`** erstellen.

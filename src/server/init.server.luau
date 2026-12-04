@@ -126,4 +126,4 @@ CoopExtractionService.init()
 OverloadPhaseService.init()
 ContractService.init()
 
-print(string.format("[ScrapTitan/Server] %s v%s — Overhaul 41 Tier 4-5 Endgame Titans, Core Expose Bonus +45%%, O41 Smoke Test & 83 Blender Assets bereit.", GameInfo.NAME, GameInfo.VERSION))
+print(string.format("[ScrapTitan/Server] %s v%s — Overhaul 42 Monument Prestige Pedestal, Server Buff +15%%, O42 Smoke Test & 86 Blender Assets bereit.", GameInfo.NAME, GameInfo.VERSION))

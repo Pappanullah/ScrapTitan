@@ -33,6 +33,82 @@ local _localPlayer = Players.LocalPlayer
 local _combatStatusPillTray: Frame? = nil
 MainHud._combatStatusPillTray = nil :: Frame?
 
+-- O42: Gekapselter Helper außerhalb MainHud.init() (schützt Luau 200-Register-Limit)
+local function _initMonumentPrestigePill(combatStatusPillTray: Frame): ()
+	local monumentPrestigePill = Instance.new("Frame")
+	monumentPrestigePill.Name = "MonumentPrestigePill"
+	monumentPrestigePill.LayoutOrder = 4
+	monumentPrestigePill.Size = UDim2.fromOffset(224, 26)
+	monumentPrestigePill.BackgroundColor3 = UiTheme.COLORS.BG_GLASS
+	monumentPrestigePill.BackgroundTransparency = 0.08
+	monumentPrestigePill.Visible = false
+	monumentPrestigePill.ZIndex = 13
+	monumentPrestigePill.Parent = combatStatusPillTray
+	Instance.new("UICorner", monumentPrestigePill).CornerRadius = UiTheme.RADII.MD
+
+	local monumentPrestigeStroke = Instance.new("UIStroke")
+	monumentPrestigeStroke.Color = UiTheme.COLORS.ACCENT_GOLD
+	monumentPrestigeStroke.Thickness = UiTheme.STROKES.ACCENT
+	monumentPrestigeStroke.Transparency = 0.12
+	monumentPrestigeStroke.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+	monumentPrestigeStroke.Parent = monumentPrestigePill
+
+	local monumentPrestigeLabel = Instance.new("TextLabel")
+	monumentPrestigeLabel.Name = "MonumentPrestigeLabel"
+	monumentPrestigeLabel.Size = UDim2.new(1, -16, 1, 0)
+	monumentPrestigeLabel.Position = UDim2.fromOffset(8, 0)
+	monumentPrestigeLabel.BackgroundTransparency = 1
+	monumentPrestigeLabel.Font = Enum.Font.GothamBlack
+	monumentPrestigeLabel.TextSize = 12
+	monumentPrestigeLabel.TextScaled = false
+	monumentPrestigeLabel.TextColor3 = UiTheme.COLORS.ACCENT_GOLD
+	monumentPrestigeLabel.Text = "★ PRESTIGE +15%"
+	monumentPrestigeLabel.TextTruncate = Enum.TextTruncate.AtEnd
+	monumentPrestigeLabel.ZIndex = 14
+	monumentPrestigeLabel.Parent = monumentPrestigePill
+
+	local monumentBuffEndsAt = 0
+	local function _getRemaining(untilTime: number): number
+		if untilTime <= 0 then
+			return 0
+		end
+		local now = if untilTime > 1_000_000_000 then Workspace:GetServerTimeNow() else os.clock()
+		return untilTime - now
+	end
+
+	local function _syncMonumentBuffFromWorkspace(): ()
+		local attr = Workspace:GetAttribute("MonumentBuffUntil")
+		if type(attr) == "number" then
+			local remaining = _getRemaining(attr)
+			if remaining > 0 then
+				monumentBuffEndsAt = attr
+				monumentPrestigeLabel.Text = string.format("★ PRESTIGE +15%% (%.0fs)", remaining)
+				monumentPrestigePill.Visible = true
+				return
+			end
+		end
+		monumentBuffEndsAt = 0
+		monumentPrestigeLabel.Text = "★ PRESTIGE +15%"
+		monumentPrestigePill.Visible = false
+	end
+
+	_syncMonumentBuffFromWorkspace()
+	Workspace:GetAttributeChangedSignal("MonumentBuffUntil"):Connect(_syncMonumentBuffFromWorkspace)
+
+	RunService.Heartbeat:Connect(function()
+		if monumentPrestigePill.Visible then
+			local remaining = _getRemaining(monumentBuffEndsAt)
+			if remaining <= 0 then
+				monumentBuffEndsAt = 0
+				monumentPrestigeLabel.Text = "★ PRESTIGE +15%"
+				monumentPrestigePill.Visible = false
+			else
+				monumentPrestigeLabel.Text = string.format("★ PRESTIGE +15%% (%.0fs)", remaining)
+			end
+		end
+	end)
+end
+
 function MainHud.init(
 	onCutHoldChanged: (boolean) -> (),
 	onSnatchPressed: () -> (),
@@ -2038,6 +2114,9 @@ function MainHud.init(
 	synergyOverdriveLabel.TextTruncate = Enum.TextTruncate.AtEnd
 	synergyOverdriveLabel.ZIndex = 14
 	synergyOverdriveLabel.Parent = synergyOverdrivePill
+
+	-- O42: Monument Prestige Pill (in CombatStatusPillTray during MonumentBuffUntil window)
+	_initMonumentPrestigePill(combatStatusPillTray)
 
 	-- 5b. Bottom Keybind & Season-XP Strip
 	local keybindStrip = Instance.new("Frame")
