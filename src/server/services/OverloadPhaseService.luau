@@ -75,6 +75,7 @@ local _geyserActive = false
 local _geyserTelegraph = false
 local _geyserStageEndsAt = 0
 local _geyserLaunchCooldown: { [Player]: number } = {}
+local _lastSirenMode: "Idle" | "Overload" | "Critical" = "Idle"
 
 local function _getActiveTitan(): Model?
 	local found = Workspace:FindFirstChild("ActiveTitan")
@@ -374,6 +375,24 @@ local function _setArenaFloodlightMode(mode: string): ()
 	end
 end
 
+local function _setHazardSirensActive(mode: "Idle" | "Overload" | "Critical"): ()
+	if _lastSirenMode == mode then
+		return
+	end
+	_lastSirenMode = mode
+	if type((WorldBuilderService :: any).setHazardSirensActive) == "function" then
+		(WorldBuilderService :: any).setHazardSirensActive(mode)
+	end
+end
+
+local function _resolveActiveSirenMode(titan: Model): "Overload" | "Critical"
+	local integrity = titan:GetAttribute("IntegrityPercent")
+	if (typeof(integrity) == "number" and integrity <= 20) or _geyserStage == "Active" then
+		return "Critical"
+	end
+	return "Overload"
+end
+
 local function _updateArenaStatusPylons(title: string, subtitle: string, color: Color3): ()
 	if type((WorldBuilderService :: any).updateArenaStatusPylons) == "function" then
 		(WorldBuilderService :: any).updateArenaStatusPylons(title, subtitle, color)
@@ -391,6 +410,7 @@ local function _activate(titan: Model, now: number): ()
 
 	_setPitGratesOverheated(true)
 	_setArenaFloodlightMode("Overload")
+	_setHazardSirensActive(_resolveActiveSirenMode(titan))
 	_updateArenaStatusPylons("⚠ OVERLOAD-PHASE", "REAKTOR-HITZE +25% · GEYSIRE AKTIV", Color3.fromRGB(255, 105, 32))
 	_openHeatVent(titan, now)
 	_broadcastState()
@@ -411,6 +431,7 @@ local function _deactivate(): ()
 	_geyserStageEndsAt = 0
 	_setPitGratesOverheated(false)
 	_setArenaFloodlightMode("Idle")
+	_setHazardSirensActive("Idle")
 	_updateArenaStatusPylons("TITAN AKTIV", "ARENA NOMINAL · BEREIT", Color3.fromRGB(70, 230, 255))
 	_broadcastState()
 end
@@ -541,6 +562,8 @@ local function _step(now: number): ()
 	if stateDirty then
 		_broadcastState()
 	end
+
+	_setHazardSirensActive(_resolveActiveSirenMode(_trackedTitan))
 
 	if _geyserActive then
 		_processGeyserLaunches(now)

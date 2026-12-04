@@ -24,6 +24,7 @@ type AudioEngineLike = {
 	playTelemetryPing: (() -> ())?,
 	playRailgunCharge: (() -> ())?,
 	playCoreExtractionConfirm: ((Vector3?) -> ())?,
+	playShieldBreak: ((Vector3?) -> ())?,
 }
 
 type GeyserVisualMode = "Idle" | "Telegraph" | "Active"
@@ -55,7 +56,12 @@ local MAX_EXECUTION_RINGS = 24
 local MAX_LOCKON_RINGS = 24
 local MAX_RAILGUN_CHARGE_BEAMS = 4
 local MAX_EXTRACTION_BEAMS = 8
+local MAX_SHIELD_BREAK_RINGS = 8
 local EXTRACTION_BEAM_DURATION = 1.05
+local SHIELD_BREAK_RING_DURATION = 0.52
+local SHIELD_BREAK_HITSTOP_DURATION = 0.04
+local SHIELD_BREAK_HITSTOP_FOV = 66.5
+local SHIELD_BREAK_KICK_FOV = 76.5
 local STAGGER_HITSTOP_DURATION = 0.06
 local STAGGER_HITSTOP_FOV = 64
 local STAGGER_KICK_FOV = 77
@@ -120,6 +126,11 @@ local _activeExecutionRings = 0
 local _staggerRemoteConn: RBXScriptConnection? = nil
 local _stateSyncConn: RBXScriptConnection? = nil
 local _telemetryPromptConn: RBXScriptConnection? = nil
+local _shieldBreakAttrConn: RBXScriptConnection? = nil
+local _shieldBreakRemoteConn: RBXScriptConnection? = nil
+local _shieldBreakRemotesChildConn: RBXScriptConnection? = nil
+local _lastShieldBreakUntil = 0
+local _lastShieldBreakActive = false
 local _vfxFolder: Folder? = nil
 local _audioEngineResolved = false
 local _audioEngine: AudioEngineLike? = nil
@@ -3623,6 +3634,361 @@ local function _handleAerialBoostState(payload: Remotes.AerialBoostPayload): ()
 	end)
 end
 
+type ShieldBreakRingEntry = {
+	outerRing: Part,
+	innerRing: Part,
+	ringLight: PointLight,
+	active: boolean,
+	startTime: number,
+	duration: number,
+	origin: Vector3,
+	startDiameter: number,
+	endDiameter: number,
+	outerStartColor: Color3,
+	outerEndColor: Color3,
+	innerStartColor: Color3,
+	innerEndColor: Color3,
+}
+
+local _shieldBreakRingPool: { ShieldBreakRingEntry } = {}
+local _shieldBreakRingCursor = 0
+local _shieldBreakRingConn: RBXScriptConnection? = nil
+
+local function _ensureShieldBreakRingEntry(index: number): ShieldBreakRingEntry
+	local existing = _shieldBreakRingPool[index]
+	if existing then
+		return existing
+	end
+
+	local outerRing = Instance.new("Part")
+	outerRing.Name = string.format("ShieldBreakOuterRing_%d", index)
+	outerRing.Shape = Enum.PartType.Cylinder
+	outerRing.Material = Enum.Material.Neon
+	outerRing.Color = Color3.fromRGB(64, 238, 255)
+	outerRing.Anchored = true
+	outerRing.CanCollide = false
+	outerRing.CanQuery = false
+	outerRing.CanTouch = false
+	outerRing.CastShadow = false
+	outerRing.Transparency = 1
+
+	local innerRing = Instance.new("Part")
+	innerRing.Name = string.format("ShieldBreakInnerRing_%d", index)
+	innerRing.Shape = Enum.PartType.Cylinder
+	innerRing.Material = Enum.Material.Neon
+	innerRing.Color = Color3.fromRGB(255, 214, 82)
+	innerRing.Anchored = true
+	innerRing.CanCollide = false
+	innerRing.CanQuery = false
+	innerRing.CanTouch = false
+	innerRing.CastShadow = false
+	innerRing.Transparency = 1
+
+	local ringLight = Instance.new("PointLight")
+	ringLight.Name = "ShieldBreakRingLight"
+	ringLight.Color = Color3.fromRGB(64, 238, 255)
+	ringLight.Brightness = 0
+	ringLight.Range = 28
+	ringLight.Parent = outerRing
+
+	local entry: ShieldBreakRingEntry = {
+		outerRing = outerRing,
+		innerRing = innerRing,
+		ringLight = ringLight,
+		active = false,
+		startTime = 0,
+		duration = SHIELD_BREAK_RING_DURATION,
+		origin = Vector3.zero,
+		startDiameter = 5,
+		endDiameter = 42,
+		outerStartColor = Color3.fromRGB(64, 238, 255),
+		outerEndColor = Color3.fromRGB(255, 214, 82),
+		innerStartColor = Color3.fromRGB(255, 224, 108),
+		innerEndColor = Color3.fromRGB(92, 244, 255),
+	}
+	_shieldBreakRingPool[index] = entry
+	return entry
+end
+
+local function _deactivateShieldBreakRings(): ()
+	if _shieldBreakRingConn then
+		_shieldBreakRingConn:Disconnect()
+		_shieldBreakRingConn = nil
+	end
+	for _, entry in ipairs(_shieldBreakRingPool) do
+		entry.active = false
+		entry.ringLight.Brightness = 0
+		if entry.outerRing.Parent then
+			entry.outerRing.Parent = nil
+		end
+		if entry.innerRing.Parent then
+			entry.innerRing.Parent = nil
+		end
+	end
+end
+
+local function _startShieldBreakRingLoop(): ()
+	if _shieldBreakRingConn then
+		return
+	end
+
+	_shieldBreakRingConn = RunService.Heartbeat:Connect(function()
+		local now = os.clock()
+		local anyActive = false
+
+		for _, entry in ipairs(_shieldBreakRingPool) do
+			if entry.active then
+				local elapsed = now - entry.startTime
+				local alpha = math.clamp(elapsed / math.max(0.05, entry.duration), 0, 1)
+				if alpha >= 1 then
+					entry.active = false
+					entry.ringLight.Brightness = 0
+					if entry.outerRing.Parent then
+						entry.outerRing.Parent = nil
+					end
+					if entry.innerRing.Parent then
+						entry.innerRing.Parent = nil
+					end
+				else
+					anyActive = true
+					local eased = 1 - (1 - alpha) * (1 - alpha)
+					local outerDia = entry.startDiameter + (entry.endDiameter - entry.startDiameter) * eased
+					local innerDia = outerDia * 0.72
+					local thickness = math.max(0.10, 0.36 * (1 - alpha * 0.65))
+					local ringCFrame = CFrame.new(entry.origin) * CFrame.Angles(0, 0, math.rad(90))
+
+					entry.outerRing.Size = Vector3.new(thickness, outerDia, outerDia)
+					entry.outerRing.CFrame = ringCFrame
+					entry.outerRing.Color = entry.outerStartColor:Lerp(entry.outerEndColor, eased)
+					entry.outerRing.Transparency = 0.06 + 0.94 * (alpha * alpha)
+
+					entry.innerRing.Size = Vector3.new(thickness * 0.85, innerDia, innerDia)
+					entry.innerRing.CFrame = ringCFrame * CFrame.new(0, 0.25, 0)
+					entry.innerRing.Color = entry.innerStartColor:Lerp(entry.innerEndColor, eased)
+					entry.innerRing.Transparency = 0.14 + 0.86 * alpha
+
+					entry.ringLight.Brightness = 7 * (1 - alpha)
+					entry.ringLight.Range = 14 + 22 * (1 - alpha)
+					entry.ringLight.Color = entry.outerRing.Color
+				end
+			end
+		end
+
+		if not anyActive and _shieldBreakRingConn then
+			_shieldBreakRingConn:Disconnect()
+			_shieldBreakRingConn = nil
+		end
+	end)
+end
+
+local function _spawnShieldBreakShockwaveRing(
+	position: Vector3,
+	outerStartColor: Color3,
+	outerEndColor: Color3,
+	innerStartColor: Color3,
+	innerEndColor: Color3,
+	startDiameter: number,
+	endDiameter: number,
+	duration: number
+): ()
+	if _isLowVfx() then
+		return
+	end
+
+	_shieldBreakRingCursor = (_shieldBreakRingCursor % MAX_SHIELD_BREAK_RINGS) + 1
+	local entry = _ensureShieldBreakRingEntry(_shieldBreakRingCursor)
+	local folder = _ensureVfxFolder()
+
+	entry.active = true
+	entry.startTime = os.clock()
+	entry.duration = math.max(0.12, duration)
+	entry.origin = position
+	entry.startDiameter = startDiameter
+	entry.endDiameter = endDiameter
+	entry.outerStartColor = outerStartColor
+	entry.outerEndColor = outerEndColor
+	entry.innerStartColor = innerStartColor
+	entry.innerEndColor = innerEndColor
+
+	local initCFrame = CFrame.new(position) * CFrame.Angles(0, 0, math.rad(90))
+	entry.outerRing.Size = Vector3.new(0.36, startDiameter, startDiameter)
+	entry.outerRing.CFrame = initCFrame
+	entry.outerRing.Color = outerStartColor
+	entry.outerRing.Transparency = 0.06
+	entry.outerRing.Parent = folder
+
+	local innerInitDia = startDiameter * 0.72
+	entry.innerRing.Size = Vector3.new(0.30, innerInitDia, innerInitDia)
+	entry.innerRing.CFrame = initCFrame * CFrame.new(0, 0.25, 0)
+	entry.innerRing.Color = innerStartColor
+	entry.innerRing.Transparency = 0.14
+	entry.innerRing.Parent = folder
+
+	entry.ringLight.Color = outerStartColor
+	entry.ringLight.Brightness = 7
+	entry.ringLight.Range = 36
+
+	_startShieldBreakRingLoop()
+end
+
+local function _resolveActiveTitanOrigin(): Vector3
+	local titanModel = Workspace:FindFirstChild("ActiveTitan")
+	if titanModel and titanModel:IsA("Model") then
+		return titanModel:GetPivot().Position
+	end
+	return Vector3.new(0, 8, 0)
+end
+
+local function _triggerShieldBreakVfx(position: Vector3?): ()
+	local origin = position or _resolveActiveTitanOrigin()
+
+	local audioEngine = _getAudioEngine()
+	if audioEngine and audioEngine.playShieldBreak then
+		audioEngine.playShieldBreak(origin)
+	end
+
+	if not _isLowVfx() then
+		local baseWavePos = origin + Vector3.new(0, 1.5, 0)
+		_spawnShieldBreakShockwaveRing(
+			baseWavePos,
+			Color3.fromRGB(64, 238, 255),
+			Color3.fromRGB(255, 214, 82),
+			Color3.fromRGB(255, 224, 108),
+			Color3.fromRGB(92, 244, 255),
+			5.5,
+			44,
+			SHIELD_BREAK_RING_DURATION
+		)
+		_spawnShieldBreakShockwaveRing(
+			baseWavePos + Vector3.new(0, 2.2, 0),
+			Color3.fromRGB(255, 214, 82),
+			Color3.fromRGB(64, 238, 255),
+			Color3.fromRGB(220, 250, 255),
+			Color3.fromRGB(255, 214, 82),
+			7.5,
+			56,
+			SHIELD_BREAK_RING_DURATION + 0.12
+		)
+	end
+
+	if _localPlayer:GetAttribute("DisableCameraShake") ~= true then
+		FeedbackController.shake(0.75, 0.24)
+		local camera = Workspace.CurrentCamera
+		if camera then
+			_fovPulseToken += 1
+			local token = _fovPulseToken
+			if _activeFovTween then
+				_activeFovTween:Cancel()
+				_activeFovTween = nil
+			end
+			camera.FieldOfView = SHIELD_BREAK_HITSTOP_FOV
+			task.delay(SHIELD_BREAK_HITSTOP_DURATION, function()
+				if token ~= _fovPulseToken then
+					return
+				end
+				local currentCam = Workspace.CurrentCamera
+				if not currentCam then
+					return
+				end
+				local kickTween = TweenService:Create(
+					currentCam,
+					TweenInfo.new(0.08, Enum.EasingStyle.Quad, Enum.EasingDirection.Out),
+					{ FieldOfView = SHIELD_BREAK_KICK_FOV }
+				)
+				_activeFovTween = kickTween
+				kickTween:Play()
+				kickTween.Completed:Connect(function()
+					if token ~= _fovPulseToken then
+						return
+					end
+					local restoreCam = Workspace.CurrentCamera
+					if not restoreCam then
+						return
+					end
+					local restoreTween = TweenService:Create(
+						restoreCam,
+						TweenInfo.new(0.18, Enum.EasingStyle.Sine, Enum.EasingDirection.Out),
+						{ FieldOfView = DEFAULT_FOV }
+					)
+					_activeFovTween = restoreTween
+					restoreTween:Play()
+				end)
+			end)
+		end
+	end
+end
+
+function CombatVfxController.playShieldBreak(position: Vector3?): ()
+	_triggerShieldBreakVfx(position)
+end
+
+local function _handleShieldBreakAttributeChanged(): ()
+	local rawUntil = Workspace:GetAttribute("ShieldBreakUntil")
+	if type(rawUntil) ~= "number" or rawUntil <= 0 then
+		_lastShieldBreakUntil = 0
+		_lastShieldBreakActive = false
+		return
+	end
+	if rawUntil <= _lastShieldBreakUntil then
+		return
+	end
+	_lastShieldBreakUntil = rawUntil
+	_lastShieldBreakActive = true
+	_triggerShieldBreakVfx(nil)
+end
+
+local function _handleTitanShieldState(payload: any): ()
+	if type(payload) ~= "table" then
+		return
+	end
+	local isActive = payload.shieldBreakActive == true
+	local untilVal = if type(payload.shieldBreakUntil) == "number" then payload.shieldBreakUntil else 0
+	if isActive then
+		if untilVal > 0 and untilVal <= _lastShieldBreakUntil then
+			return
+		end
+		if untilVal == 0 and _lastShieldBreakActive then
+			return
+		end
+		if untilVal > _lastShieldBreakUntil then
+			_lastShieldBreakUntil = untilVal
+		end
+		_lastShieldBreakActive = true
+		local pos = if typeof(payload.position) == "Vector3" then payload.position else nil
+		_triggerShieldBreakVfx(pos)
+	else
+		_lastShieldBreakActive = false
+	end
+end
+
+local function _connectTitanShieldStateRemote(): ()
+	if _shieldBreakRemoteConn then
+		return
+	end
+	local remotesFolder = ReplicatedStorage:FindFirstChild("Remotes")
+	if not remotesFolder then
+		return
+	end
+	local remote = remotesFolder:FindFirstChild("TitanShieldState")
+	if remote and remote:IsA("RemoteEvent") then
+		_shieldBreakRemoteConn = remote.OnClientEvent:Connect(_handleTitanShieldState)
+		return
+	end
+	if not _shieldBreakRemotesChildConn then
+		_shieldBreakRemotesChildConn = remotesFolder.ChildAdded:Connect(function(child: Instance)
+			if child.Name == "TitanShieldState" and child:IsA("RemoteEvent") then
+				if _shieldBreakRemotesChildConn then
+					_shieldBreakRemotesChildConn:Disconnect()
+					_shieldBreakRemotesChildConn = nil
+				end
+				if not _shieldBreakRemoteConn then
+					_shieldBreakRemoteConn = child.OnClientEvent:Connect(_handleTitanShieldState)
+				end
+			end
+		end)
+	end
+end
+
 function CombatVfxController.init(): ()
 	if _initialized then
 		return
@@ -3641,6 +4007,8 @@ function CombatVfxController.init(): ()
 	Remotes.get("AerialBoostState").OnClientEvent:Connect(_handleAerialBoostState)
 	_staggerRemoteConn = Remotes.get("TitanStaggerState").OnClientEvent:Connect(_handleTitanStaggerState)
 	_stateSyncConn = Remotes.get("StateSync").OnClientEvent:Connect(_handleStateSync)
+	_shieldBreakAttrConn = Workspace:GetAttributeChangedSignal("ShieldBreakUntil"):Connect(_handleShieldBreakAttributeChanged)
+	_connectTitanShieldStateRemote()
 	_telemetryPromptConn = ProximityPromptService.PromptTriggered:Connect(
 		function(prompt: ProximityPrompt, triggeringPlayer: Player)
 			if triggeringPlayer ~= _localPlayer then
@@ -3680,6 +4048,31 @@ function CombatVfxController.init(): ()
 			_telemetryPromptConn:Disconnect()
 			_telemetryPromptConn = nil
 		end
+		if _shieldBreakAttrConn then
+			_shieldBreakAttrConn:Disconnect()
+			_shieldBreakAttrConn = nil
+		end
+		if _shieldBreakRemoteConn then
+			_shieldBreakRemoteConn:Disconnect()
+			_shieldBreakRemoteConn = nil
+		end
+		if _shieldBreakRemotesChildConn then
+			_shieldBreakRemotesChildConn:Disconnect()
+			_shieldBreakRemotesChildConn = nil
+		end
+		_lastShieldBreakUntil = 0
+		_lastShieldBreakActive = false
+		_deactivateShieldBreakRings()
+		for i, entry in ipairs(_shieldBreakRingPool) do
+			if entry.outerRing.Parent then
+				entry.outerRing:Destroy()
+			end
+			if entry.innerRing.Parent then
+				entry.innerRing:Destroy()
+			end
+			_shieldBreakRingPool[i] = nil :: any
+		end
+		_shieldBreakRingCursor = 0
 		_socketCoreSnapshotInitialized = false
 		table.clear(_lastSocketCoreIds)
 		_lastSocketPromptPos = nil

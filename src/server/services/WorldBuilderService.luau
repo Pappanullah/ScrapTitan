@@ -118,6 +118,34 @@ local POD_IDLE_RING_GOLD = Color3.fromRGB(235, 185, 55)
 local POD_PULSE_GOLD = Color3.fromRGB(255, 215, 75)
 local POD_PULSE_CYAN = Color3.fromRGB(95, 250, 255)
 
+export type HazardSirenMode = "Idle" | "Overload" | "Critical"
+
+type ShieldGeneratorEntry = {
+	index: number,
+	active: boolean,
+	cores: { BasePart },
+	light: PointLight,
+}
+
+type HazardSirenEntry = {
+	index: number,
+	lens: BasePart,
+	lensPivot: CFrame,
+	light: PointLight,
+}
+
+local _shieldGenerators: { [number]: ShieldGeneratorEntry } = {}
+local _hazardSirenBeacons: { HazardSirenEntry } = {}
+local _hazardSirenMode: HazardSirenMode = "Idle"
+local _hazardSirenToken = 0
+local SHIELD_GEN_ACTIVE_COLOR = Color3.fromRGB(0, 230, 255)
+local SHIELD_GEN_BROKEN_COLOR = Color3.fromRGB(68, 36, 44)
+local SIREN_IDLE_COLOR = Color3.fromRGB(70, 92, 118)
+local SIREN_OVERLOAD_A = Color3.fromRGB(255, 115, 28)
+local SIREN_OVERLOAD_B = Color3.fromRGB(255, 200, 60)
+local SIREN_CRITICAL_A = Color3.fromRGB(255, 38, 62)
+local SIREN_CRITICAL_B = Color3.fromRGB(255, 210, 75)
+
 export type TelemetryConsoleSnapshot = {
 	active: boolean?,
 	titanName: string?,
@@ -5058,6 +5086,233 @@ local function _buildWorld(): ()
 		}
 	end
 
+	-- Overhaul 38: TitanOverloadShieldGen_1..3 symmetrisch um den Grubenrand
+	table.clear(_shieldGenerators)
+	for genIdx = 1, 3 do
+		local genAngle = ((genIdx - 1) / 3) * math.pi * 2 + math.rad(30)
+		local genPos = Vector3.new(
+			math.cos(genAngle) * 103.5,
+			TitanConfig.DOCK_HEIGHT,
+			math.sin(genAngle) * 103.5
+		)
+		local genCF = CFrame.lookAt(genPos, Vector3.new(0, TitanConfig.DOCK_HEIGHT, 0))
+
+		local genModel = Instance.new("Model")
+		genModel.Name = "TitanOverloadShieldGen_" .. tostring(genIdx)
+		genModel.Parent = arena
+
+		local procGen = Instance.new("Model")
+		procGen.Name = "ProceduralTitanOverloadShieldGen"
+		procGen.Parent = genModel
+
+		_makePart({
+			name = "ShieldGenPlinth",
+			size = Vector3.new(4.4, 0.7, 4.4),
+			cf = genCF * CFrame.new(0, 0.35, 0),
+			color = Color3.fromRGB(34, 38, 46),
+			material = Enum.Material.DiamondPlate,
+			parent = procGen,
+		})
+		for legIdx = 1, 3 do
+			local legAng = ((legIdx - 1) / 3) * math.pi * 2
+			_makePart({
+				name = "ShieldGenLeg_" .. tostring(legIdx),
+				size = Vector3.new(0.8, 3.8, 1.1),
+				cf = genCF * CFrame.Angles(0, legAng, 0) * CFrame.new(0, 2.2, 1.4) * CFrame.Angles(math.rad(-18), 0, 0),
+				color = Color3.fromRGB(54, 60, 72),
+				material = Enum.Material.Metal,
+				parent = procGen,
+			})
+		end
+		local genCore = _makePart({
+			name = "ShieldGenCore",
+			size = Vector3.new(1.8, 3.4, 1.8),
+			cf = genCF * CFrame.new(0, 3.2, 0),
+			color = SHIELD_GEN_BROKEN_COLOR,
+			material = Enum.Material.Neon,
+			parent = procGen,
+			canCollide = false,
+		})
+		genCore.CanQuery = false
+		local genCoil = _makePart({
+			name = "ShieldGenCoilRing",
+			size = Vector3.new(2.8, 0.45, 2.8),
+			cf = genCF * CFrame.new(0, 4.6, 0),
+			color = SHIELD_GEN_BROKEN_COLOR,
+			material = Enum.Material.Neon,
+			parent = procGen,
+			canCollide = false,
+		})
+		genCoil.CanQuery = false
+
+		local genLightAnchor = _makePart({
+			name = "ShieldGenLightAnchor",
+			size = Vector3.new(0.4, 0.4, 0.4),
+			cf = genCF * CFrame.new(0, 4.2, 0),
+			color = SHIELD_GEN_BROKEN_COLOR,
+			material = Enum.Material.SmoothPlastic,
+			parent = genModel,
+			canCollide = false,
+			transparency = 1,
+		})
+		genLightAnchor.CanQuery = false
+
+		local genLight = Instance.new("PointLight")
+		genLight.Name = "ShieldGenLight"
+		genLight.Color = SHIELD_GEN_BROKEN_COLOR
+		genLight.Brightness = 0.25
+		genLight.Range = 18
+		genLight.Parent = genLightAnchor
+
+		if AssetRegistry.cloneVisual(AssetRegistry.NAMES.TitanOverloadShieldGen, genCF, genModel) then
+			_hideModelParts(procGen)
+		end
+
+		_shieldGenerators[genIdx] = {
+			index = genIdx,
+			active = false,
+			cores = { genCore, genCoil },
+			light = genLight,
+		}
+	end
+
+	-- Overhaul 38: PitHazardSirenBeacon_1..4 an den 4 Gruben-Ecken
+	table.clear(_hazardSirenBeacons)
+	_hazardSirenMode = "Idle"
+	for sirenIdx = 1, 4 do
+		local sirenAngle = ((sirenIdx - 0.5) / 4) * math.pi * 2
+		local sirenPos = Vector3.new(
+			math.cos(sirenAngle) * 104.0,
+			TitanConfig.DOCK_HEIGHT,
+			math.sin(sirenAngle) * 104.0
+		)
+		local sirenCF = CFrame.lookAt(sirenPos, Vector3.new(0, TitanConfig.DOCK_HEIGHT, 0))
+
+		local sirenModel = Instance.new("Model")
+		sirenModel.Name = "PitHazardSirenBeacon_" .. tostring(sirenIdx)
+		sirenModel.Parent = arena
+
+		local procSiren = Instance.new("Model")
+		procSiren.Name = "ProceduralPitHazardSirenBeacon"
+		procSiren.Parent = sirenModel
+
+		_makePart({
+			name = "SirenBase",
+			size = Vector3.new(2.4, 1.2, 2.4),
+			cf = sirenCF * CFrame.new(0, 0.6, 0),
+			color = Color3.fromRGB(36, 40, 48),
+			material = Enum.Material.DiamondPlate,
+			parent = procSiren,
+		})
+		_makePart({
+			name = "SirenMast",
+			size = Vector3.new(0.9, 3.6, 0.9),
+			cf = sirenCF * CFrame.new(0, 3.0, 0),
+			color = Color3.fromRGB(58, 64, 74),
+			material = Enum.Material.Metal,
+			parent = procSiren,
+		})
+		local lensPivot = sirenCF * CFrame.new(0, 5.2, 0)
+		local sirenLens = _makePart({
+			name = "SirenLens",
+			size = Vector3.new(1.5, 1.2, 1.5),
+			cf = lensPivot,
+			color = SIREN_IDLE_COLOR,
+			material = Enum.Material.Neon,
+			parent = procSiren,
+			canCollide = false,
+		})
+		sirenLens.CanQuery = false
+
+		local sirenLightAnchor = _makePart({
+			name = "SirenLightAnchor",
+			size = Vector3.new(0.4, 0.4, 0.4),
+			cf = lensPivot,
+			color = SIREN_IDLE_COLOR,
+			material = Enum.Material.SmoothPlastic,
+			parent = sirenModel,
+			canCollide = false,
+			transparency = 1,
+		})
+		sirenLightAnchor.CanQuery = false
+
+		local sirenLight = Instance.new("PointLight")
+		sirenLight.Name = "SirenLight"
+		sirenLight.Color = SIREN_IDLE_COLOR
+		sirenLight.Brightness = 0.6
+		sirenLight.Range = 22
+		sirenLight.Parent = sirenLightAnchor
+
+		if AssetRegistry.cloneVisual(AssetRegistry.NAMES.PitHazardSirenBeacon, sirenCF, sirenModel) then
+			_hideModelParts(procSiren)
+		end
+
+		table.insert(_hazardSirenBeacons, {
+			index = sirenIdx,
+			lens = sirenLens,
+			lensPivot = lensPivot,
+			light = sirenLight,
+		})
+	end
+
+	-- Overhaul 38: DockUpgradeWorkbench an den Spieler-Docks
+	do
+		local wbPos = Vector3.new(12, TitanConfig.DOCK_HEIGHT, -122)
+		local wbCF = CFrame.lookAt(wbPos, Vector3.new(0, TitanConfig.DOCK_HEIGHT, -120))
+		local wbModel = Instance.new("Model")
+		wbModel.Name = "DockUpgradeWorkbench"
+		wbModel.Parent = arena
+
+		local procWb = Instance.new("Model")
+		procWb.Name = "ProceduralDockUpgradeWorkbench"
+		procWb.Parent = wbModel
+
+		_makePart({
+			name = "WorkbenchBase",
+			size = Vector3.new(6.8, 3.0, 3.2),
+			cf = wbCF * CFrame.new(0, 1.5, 0),
+			color = Color3.fromRGB(44, 50, 58),
+			material = Enum.Material.Metal,
+			parent = procWb,
+		})
+		_makePart({
+			name = "WorkbenchTop",
+			size = Vector3.new(7.2, 0.35, 3.6),
+			cf = wbCF * CFrame.new(0, 3.18, 0),
+			color = Color3.fromRGB(78, 84, 94),
+			material = Enum.Material.DiamondPlate,
+			parent = procWb,
+		})
+		_makePart({
+			name = "WorkbenchToolRack",
+			size = Vector3.new(6.8, 2.4, 0.35),
+			cf = wbCF * CFrame.new(0, 4.55, 1.55),
+			color = Color3.fromRGB(34, 38, 46),
+			material = Enum.Material.Metal,
+			parent = procWb,
+		})
+		local wbLamp = _makePart({
+			name = "WorkbenchAmberLamp",
+			size = Vector3.new(3.6, 0.35, 0.6),
+			cf = wbCF * CFrame.new(0, 5.75, 0.8),
+			color = Color3.fromRGB(255, 185, 65),
+			material = Enum.Material.Neon,
+			parent = procWb,
+			canCollide = false,
+		})
+		wbLamp.CanQuery = false
+		local wbLight = Instance.new("PointLight")
+		wbLight.Name = "WorkbenchLight"
+		wbLight.Color = Color3.fromRGB(255, 190, 75)
+		wbLight.Brightness = 1.6
+		wbLight.Range = 16
+		wbLight.Parent = wbLamp
+
+		if AssetRegistry.cloneVisual(AssetRegistry.NAMES.DockUpgradeWorkbench, wbCF, wbModel) then
+			_hideModelParts(procWb)
+		end
+	end
+
 	-- EBENE 3: Black Market Hub
 	_buildBlackMarketHub(arena)
 
@@ -6299,14 +6554,75 @@ function WorldBuilderService.updateContractTerminalDisplay(entries: { ContractTe
 	end
 end
 
+function WorldBuilderService.setShieldGeneratorState(index: number, active: boolean): ()
+	local entry = _shieldGenerators[index]
+	if not entry then
+		return
+	end
+	entry.active = active
+	local targetColor = if active then SHIELD_GEN_ACTIVE_COLOR else SHIELD_GEN_BROKEN_COLOR
+	for _, corePart in ipairs(entry.cores) do
+		if corePart.Parent then
+			corePart.Color = targetColor
+			corePart.Transparency = if active then 0 else 0.45
+		end
+	end
+	if entry.light.Parent then
+		entry.light.Color = targetColor
+		entry.light.Brightness = if active then 2.8 else 0.25
+		entry.light.Range = if active then 24 else 14
+	end
+end
+
+function WorldBuilderService.setHazardSirensActive(mode: HazardSirenMode): ()
+	_hazardSirenToken += 1
+	_hazardSirenMode = mode
+	if mode == "Idle" then
+		for _, entry in ipairs(_hazardSirenBeacons) do
+			if entry.lens.Parent then
+				entry.lens.Color = SIREN_IDLE_COLOR
+				entry.lens.CFrame = entry.lensPivot
+			end
+			if entry.light.Parent then
+				entry.light.Color = SIREN_IDLE_COLOR
+				entry.light.Brightness = 0.6
+				entry.light.Range = 22
+			end
+		end
+	end
+end
+
 function WorldBuilderService.init(): ()
 	_buildWorld()
 	WorldBuilderService.setRailgunCapacitorState("Ready")
 	WorldBuilderService.updateTelemetryConsoleDisplay({})
 	WorldBuilderService.updateContractTerminalDisplay({})
 
-	-- Säure-Pegel, Schaden & Resonance-Node-Pulse Loop
+	-- Säure-Pegel, Schaden, Hazard-Sirens & Resonance-Node-Pulse Loop
 	RunService.Heartbeat:Connect(function(dt: number)
+		if _hazardSirenMode ~= "Idle" then
+			local nowSiren = os.clock()
+			local isCritical = _hazardSirenMode == "Critical"
+			local rotSpeed = if isCritical then 6.5 else 3.2
+			local pulseAlpha = 0.5 + 0.5 * math.sin(nowSiren * (if isCritical then 10 else 5))
+			local sirenColor = if isCritical
+				then SIREN_CRITICAL_A:Lerp(SIREN_CRITICAL_B, pulseAlpha)
+				else SIREN_OVERLOAD_A:Lerp(SIREN_OVERLOAD_B, pulseAlpha)
+			local brightness = if isCritical then 2.2 + pulseAlpha * 2.0 else 1.4 + pulseAlpha * 1.4
+			local range = if isCritical then 34 else 28
+			local spinAngle = nowSiren * rotSpeed
+			for _, entry in ipairs(_hazardSirenBeacons) do
+				if entry.lens.Parent then
+					entry.lens.Color = sirenColor
+					entry.lens.CFrame = entry.lensPivot * CFrame.Angles(0, spinAngle, 0)
+				end
+				if entry.light.Parent then
+					entry.light.Color = sirenColor
+					entry.light.Brightness = brightness
+					entry.light.Range = range
+				end
+			end
+		end
 		if _resonanceNodesActive then
 			local alpha = 0.5 + 0.5 * math.sin(os.clock() * 6)
 			local pulseColor = RESONANCE_IDLE_CYAN:Lerp(RESONANCE_ACTIVE_GOLD, alpha)

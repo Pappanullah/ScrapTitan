@@ -1873,6 +1873,39 @@ function MainHud.init(
 	railgunOverchargeLabel.ZIndex = 14
 	railgunOverchargeLabel.Parent = railgunOverchargePill
 
+	-- O38: Shield Break Indicator Pill (in CombatStatusPillTray during 6.0s Shield Break window)
+	local shieldBreakPill = Instance.new("Frame")
+	shieldBreakPill.Name = "ShieldBreakPill"
+	shieldBreakPill.LayoutOrder = 2
+	shieldBreakPill.Size = UDim2.fromOffset(224, 26)
+	shieldBreakPill.BackgroundColor3 = UiTheme.COLORS.BG_GLASS
+	shieldBreakPill.BackgroundTransparency = 0.08
+	shieldBreakPill.Visible = false
+	shieldBreakPill.ZIndex = 13
+	shieldBreakPill.Parent = combatStatusPillTray
+	Instance.new("UICorner", shieldBreakPill).CornerRadius = UiTheme.RADII.MD
+
+	local shieldBreakStroke = Instance.new("UIStroke")
+	shieldBreakStroke.Color = UiTheme.COLORS.ACCENT_CYAN
+	shieldBreakStroke.Thickness = UiTheme.STROKES.ACCENT
+	shieldBreakStroke.Transparency = 0.12
+	shieldBreakStroke.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+	shieldBreakStroke.Parent = shieldBreakPill
+
+	local shieldBreakLabel = Instance.new("TextLabel")
+	shieldBreakLabel.Name = "ShieldBreakLabel"
+	shieldBreakLabel.Size = UDim2.new(1, -16, 1, 0)
+	shieldBreakLabel.Position = UDim2.fromOffset(8, 0)
+	shieldBreakLabel.BackgroundTransparency = 1
+	shieldBreakLabel.Font = Enum.Font.GothamBlack
+	shieldBreakLabel.TextSize = 12
+	shieldBreakLabel.TextScaled = false
+	shieldBreakLabel.TextColor3 = UiTheme.COLORS.ACCENT_CYAN
+	shieldBreakLabel.Text = "⚡ SHIELD BREAK +20%"
+	shieldBreakLabel.TextTruncate = Enum.TextTruncate.AtEnd
+	shieldBreakLabel.ZIndex = 14
+	shieldBreakLabel.Parent = shieldBreakPill
+
 	-- 5b. Bottom Keybind & Season-XP Strip
 	local keybindStrip = Instance.new("Frame")
 	keybindStrip.Name = "KeybindSeasonXpStrip"
@@ -3503,21 +3536,99 @@ function MainHud.init(
 		end
 	end
 
-	RunService.Heartbeat:Connect(function()
-		if not breachLinkPill.Visible then
+	local shieldBreakEndsAt = 0
+	local function _getShieldBreakRemaining(untilTime: number): number
+		if untilTime <= 0 then
+			return 0
+		end
+		local now = if untilTime > 1_000_000_000 then Workspace:GetServerTimeNow() else os.clock()
+		return untilTime - now
+	end
+
+	local function _applyShieldBreakUntil(untilTime: number?): ()
+		if type(untilTime) ~= "number" then
+			shieldBreakEndsAt = 0
+			shieldBreakLabel.Text = "⚡ SHIELD BREAK +20%"
+			shieldBreakPill.Visible = false
 			return
 		end
-		local remaining = breachLinkEndsAt - os.clock()
+		local remaining = _getShieldBreakRemaining(untilTime)
 		if remaining <= 0 then
-			breachLinkPill.Visible = false
-			breachLinkEndsAt = 0
-			_layoutTopBanners()
-			_layoutBottomPills()
+			shieldBreakEndsAt = 0
+			shieldBreakLabel.Text = "⚡ SHIELD BREAK +20%"
+			shieldBreakPill.Visible = false
 			return
 		end
-		local ratio = math.clamp(remaining / math.max(0.1, breachLinkDuration), 0, 1)
-		breachLinkLabel.Text = string.format("⚡ BREACH LINK — 1/2 (%.1fs)", remaining)
-		breachLinkFill.Size = UDim2.fromScale(ratio, 1)
+		shieldBreakEndsAt = untilTime
+		shieldBreakLabel.Text = string.format("⚡ SHIELD BREAK +20%% (%.1fs)", remaining)
+		shieldBreakPill.Visible = true
+	end
+
+	local function _syncShieldBreakFromWorkspace(): ()
+		local attr = Workspace:GetAttribute("ShieldBreakUntil")
+		if type(attr) == "number" then
+			_applyShieldBreakUntil(attr)
+		else
+			_applyShieldBreakUntil(nil)
+		end
+	end
+
+	_syncShieldBreakFromWorkspace()
+	Workspace:GetAttributeChangedSignal("ShieldBreakUntil"):Connect(_syncShieldBreakFromWorkspace)
+
+	local function _hookTitanShieldStateRemote(remote: Instance?): ()
+		if remote and remote:IsA("RemoteEvent") then
+			remote.OnClientEvent:Connect(function(payload: { shieldBreakActive: boolean?, shieldBreakUntil: number? })
+				if type(payload) ~= "table" then
+					return
+				end
+				if type(payload.shieldBreakUntil) == "number" then
+					_applyShieldBreakUntil(payload.shieldBreakUntil)
+				elseif type(payload.shieldBreakActive) == "boolean" then
+					if payload.shieldBreakActive then
+						_applyShieldBreakUntil(Workspace:GetServerTimeNow() + 6.0)
+					else
+						_applyShieldBreakUntil(nil)
+					end
+				end
+			end)
+		end
+	end
+	local remotesFolder = ReplicatedStorage:FindFirstChild("Remotes")
+	if remotesFolder then
+		_hookTitanShieldStateRemote(remotesFolder:FindFirstChild("TitanShieldState"))
+		remotesFolder.ChildAdded:Connect(function(child: Instance)
+			if child.Name == "TitanShieldState" then
+				_hookTitanShieldStateRemote(child)
+			end
+		end)
+	end
+
+	RunService.Heartbeat:Connect(function()
+		if breachLinkPill.Visible then
+			local remaining = breachLinkEndsAt - os.clock()
+			if remaining <= 0 then
+				breachLinkPill.Visible = false
+				breachLinkEndsAt = 0
+				_layoutTopBanners()
+				_layoutBottomPills()
+			else
+				local ratio = math.clamp(remaining / math.max(0.1, breachLinkDuration), 0, 1)
+				breachLinkLabel.Text = string.format("⚡ BREACH LINK — 1/2 (%.1fs)", remaining)
+				breachLinkFill.Size = UDim2.fromScale(ratio, 1)
+			end
+		end
+
+		if shieldBreakPill.Visible then
+			local remaining = _getShieldBreakRemaining(shieldBreakEndsAt)
+			if remaining <= 0 then
+				shieldBreakEndsAt = 0
+				shieldBreakLabel.Text = "⚡ SHIELD BREAK +20%"
+				shieldBreakPill.Visible = false
+			else
+				shieldBreakLabel.Text = string.format("⚡ SHIELD BREAK +20%% (%.1fs)", remaining)
+			end
+		end
 	end)
 
 	Remotes.get("TitanStaggerState").OnClientEvent:Connect(function(payload: Remotes.TitanStaggerPayload)
@@ -3610,6 +3721,7 @@ function MainHud.init(
 			mutatorBadgePill.Visible = false
 			_setOverloadPillVisible(false)
 			_clearStaggerHud()
+			_applyShieldBreakUntil(nil)
 		end
 
 		if payload.active then

@@ -1,6 +1,7 @@
 --!strict
 
 local HttpService = game:GetService("HttpService")
+local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Workspace = game:GetService("Workspace")
 
@@ -9,9 +10,11 @@ local TitanConfig = require(Shared:WaitForChild("config"):WaitForChild("TitanCon
 local Remotes = require(Shared:WaitForChild("network"):WaitForChild("Remotes"))
 
 local PlayerDataService = require(script.Parent:WaitForChild("PlayerDataService"))
+local WorldBuilderService = require(script.Parent:WaitForChild("WorldBuilderService"))
 
 type ShieldPylonUnit = {
 	id: string,
+	index: number,
 	model: Model,
 	crystal: BasePart,
 	hpBarFill: Frame,
@@ -28,12 +31,15 @@ local PYLON_MAX_HP = 120
 local PYLON_CASH_REWARD = 120
 local PYLON_XP_REWARD = 25
 local MONITOR_INTERVAL = 1.5
+local SHIELD_BREAK_DURATION = 6.0
 local DEFAULT_SHIELD_COLOR = Color3.fromRGB(175, 85, 255)
 
 local _initialized = false
 local _pylons: { ShieldPylonUnit } = {}
 local _trackedTitan: Model? = nil
 local _beamTargetAttachment: Attachment? = nil
+local _shieldBreakUntil = 0
+local _shieldBreakToken = 0
 
 local function _getFolder(): Folder
 	local existing = Workspace:FindFirstChild("TitanShieldPylons")
@@ -48,6 +54,29 @@ end
 
 local function _setShieldActive(active: boolean): ()
 	Workspace:SetAttribute("TitanShieldActive", active)
+end
+
+local function _resetShieldBreak(): ()
+	_shieldBreakToken += 1
+	_shieldBreakUntil = 0
+	Workspace:SetAttribute("ShieldBreakUntil", 0)
+end
+
+local function _activateShieldBreak(): ()
+	_shieldBreakToken += 1
+	local token = _shieldBreakToken
+	_shieldBreakUntil = os.clock() + SHIELD_BREAK_DURATION
+	Workspace:SetAttribute("ShieldBreakUntil", _shieldBreakUntil)
+	task.delay(SHIELD_BREAK_DURATION, function()
+		if _shieldBreakToken == token then
+			_shieldBreakUntil = 0
+			Workspace:SetAttribute("ShieldBreakUntil", 0)
+		end
+	end)
+end
+
+function TitanShieldService.isShieldBreakActive(): boolean
+	return os.clock() < _shieldBreakUntil
 end
 
 local function _getOrCreateTitanBeamTarget(): Attachment?
@@ -223,6 +252,7 @@ local function _spawnSinglePylon(
 
 	return {
 		id = id,
+		index = index,
 		model = model,
 		crystal = crystal,
 		hpBarFill = fill,
@@ -278,6 +308,10 @@ function TitanShieldService.clearPylons(): ()
 	_beamTargetAttachment = nil
 
 	_setShieldActive(false)
+	_resetShieldBreak()
+	for i = 1, PYLON_COUNT do
+		WorldBuilderService.setShieldGeneratorState(i, false)
+	end
 end
 
 function TitanShieldService.deployPylons(accentColor: Color3): ()
@@ -290,6 +324,7 @@ function TitanShieldService.deployPylons(accentColor: Color3): ()
 	for i = 1, PYLON_COUNT do
 		local unit = _spawnSinglePylon(folder, i, color, titanAttachment)
 		table.insert(_pylons, unit)
+		WorldBuilderService.setShieldGeneratorState(i, true)
 	end
 
 	_setShieldActive(#_pylons > 0)
@@ -320,6 +355,7 @@ function TitanShieldService.damagePylon(player: Player, part: BasePart, damage: 
 				if unit.model.Parent then
 					unit.model:Destroy()
 				end
+				WorldBuilderService.setShieldGeneratorState(unit.index, false)
 				table.remove(_pylons, idx)
 
 				local shieldStillActive = #_pylons > 0
@@ -340,10 +376,13 @@ function TitanShieldService.damagePylon(player: Player, part: BasePart, damage: 
 				})
 
 				if not shieldStillActive then
+					_activateShieldBreak()
 					Remotes.get("ActionFeed"):FireAllClients({
-						text = "TITAN-SCHILD GEBROCHEN! VOLLER SCHADEN!",
+						text = "⚡ TITAN-SCHILD GEBROCHEN! 6.0s SHIELD BREAK (+20% SCHADEN)!",
 						color = Color3.fromRGB(95, 255, 165),
-					})
+						shieldBreakActive = true,
+						shieldBreakUntil = _shieldBreakUntil,
+					} :: any)
 				end
 			end
 
@@ -371,6 +410,13 @@ function TitanShieldService.init(): ()
 
 	_getFolder()
 	_setShieldActive(false)
+	_resetShieldBreak()
+
+	Players.PlayerRemoving:Connect(function(_player: Player)
+		if #Players:GetPlayers() <= 1 then
+			_resetShieldBreak()
+		end
+	end)
 
 	task.spawn(function()
 		while true do

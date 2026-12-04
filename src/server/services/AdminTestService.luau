@@ -168,6 +168,8 @@ function AdminTestService.runCombatLoopSmokeTest(player: Player): boolean
 	local updatePylons = (WorldBuilderService :: any).updateArenaStatusPylons
 	local setCapacitorState = (WorldBuilderService :: any).setRailgunCapacitorState
 	local triggerPodPulse = (WorldBuilderService :: any).triggerCoreExtractionPodPulse
+	local setShieldGenState = (WorldBuilderService :: any).setShieldGeneratorState
+	local setHazardSirensActive = (WorldBuilderService :: any).setHazardSirensActive
 	local function _resetState(): ()
 		pcall(OverloadPhaseService.setForcedOverload, false)
 		pcall(WorldBuilderService.setResonanceNodesActive, false)
@@ -176,6 +178,14 @@ function AdminTestService.runCombatLoopSmokeTest(player: Player): boolean
 		end
 		if type(setFloodlight) == "function" then
 			pcall(setFloodlight, "Idle")
+		end
+		if type(setHazardSirensActive) == "function" then
+			pcall(setHazardSirensActive, "Idle")
+		end
+		if type(setShieldGenState) == "function" then
+			for genIdx = 1, 3 do
+				pcall(setShieldGenState, genIdx, false)
+			end
 		end
 		if type(updatePylons) == "function" then
 			pcall(updatePylons, "ARENA STANDBY", "SYSTEMS NOMINAL", Color3.fromRGB(0, 235, 255))
@@ -191,6 +201,8 @@ function AdminTestService.runCombatLoopSmokeTest(player: Player): boolean
 		assert(type(updatePylons) == "function", "WorldBuilderService.updateArenaStatusPylons fehlt")
 		assert(type(setCapacitorState) == "function", "WorldBuilderService.setRailgunCapacitorState fehlt")
 		assert(type(triggerPodPulse) == "function", "WorldBuilderService.triggerCoreExtractionPodPulse fehlt")
+		assert(type(setShieldGenState) == "function", "WorldBuilderService.setShieldGeneratorState fehlt")
+		assert(type(setHazardSirensActive) == "function", "WorldBuilderService.setHazardSirensActive fehlt")
 
 		-- Schritt 0: Workspace-Präsenzcheck (Overhaul 33 / 35 / 36 Props)
 		assert(workspace:FindFirstChild("DockBridgeSpan_1", true) ~= nil, "Workspace.DockBridgeSpan_1 fehlt")
@@ -232,6 +244,29 @@ function AdminTestService.runCombatLoopSmokeTest(player: Player): boolean
 		)
 		triggerPodPulse(1)
 
+		-- Schritt 0c: Overhaul 38 Workspace-Präsenzcheck & API-Probe
+		for i = 1, 3 do
+			assert(
+				workspace:FindFirstChild("TitanOverloadShieldGen_" .. tostring(i), true) ~= nil,
+				"Workspace.TitanOverloadShieldGen_" .. tostring(i) .. " fehlt"
+			)
+		end
+		for i = 1, 4 do
+			assert(
+				workspace:FindFirstChild("PitHazardSirenBeacon_" .. tostring(i), true) ~= nil,
+				"Workspace.PitHazardSirenBeacon_" .. tostring(i) .. " fehlt"
+			)
+		end
+		assert(
+			workspace:FindFirstChild("DockUpgradeWorkbench", true) ~= nil,
+			"Workspace.DockUpgradeWorkbench fehlt"
+		)
+		setShieldGenState(1, true)
+		setShieldGenState(1, false)
+		setHazardSirensActive("Overload")
+		setHazardSirensActive("Critical")
+		setHazardSirensActive("Idle")
+
 		-- Schritt 1: Aerial-Fenster-Verlängerung
 		SalvageService.extendAerialWindow(player, 2.2, "BoosterRing")
 
@@ -258,6 +293,10 @@ function AdminTestService.runCombatLoopSmokeTest(player: Player): boolean
 		WorldBuilderService.setResonanceNodesActive(false)
 		setCapacitorState("Ready")
 		setFloodlight("Idle")
+		setHazardSirensActive("Idle")
+		for genIdx = 1, 3 do
+			setShieldGenState(genIdx, false)
+		end
 		updatePylons("ARENA STANDBY", "SYSTEMS NOMINAL", Color3.fromRGB(0, 235, 255))
 	end)
 
@@ -271,6 +310,7 @@ function AdminTestService.runCombatLoopSmokeTest(player: Player): boolean
 	print("O33_SMOKE_PASS")
 	print("O36_SMOKE_PASS")
 	print("O37_SMOKE_PASS")
+	print("O38_SMOKE_PASS")
 	return true
 end
 

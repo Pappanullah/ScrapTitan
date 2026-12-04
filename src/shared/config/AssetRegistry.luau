@@ -85,6 +85,9 @@ AssetRegistry.NAMES = table.freeze({
 	TitanOverloadShieldGen = "TitanOverloadShieldGen",
 	DockUpgradeWorkbench = "DockUpgradeWorkbench",
 	PitHazardSirenBeacon = "PitHazardSirenBeacon",
+	BazaarHoloLeaderboard = "BazaarHoloLeaderboard",
+	PitSteamPipeManifold = "PitSteamPipeManifold",
+	TitanDebrisCrusher = "TitanDebrisCrusher",
 })
 
 export type CloneVisualOptions = {

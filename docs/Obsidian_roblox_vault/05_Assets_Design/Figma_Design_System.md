@@ -53,8 +53,8 @@ figma_file: JuubDfACDqANXvU8ZThQgF
 
 ## Related Design Notes
 
-- [[Blender_Assets_Overview]] — 3D PBR Blender pipeline (73 `.fbx` hero assets)
-- [[06_Overhaul_Log]] — Visual & UI evolution across Overhauls 18–37
+- [[Blender_Assets_Overview]] — 3D PBR Blender pipeline (76 `.fbx` hero assets)
+- [[06_Overhaul_Log]] — Visual & UI evolution across Overhauls 18–38
 
 ## Overhaul 35 — Full Modal Suite & Tactical Radar Polish
 
@@ -69,4 +69,8 @@ figma_file: JuubDfACDqANXvU8ZThQgF
 ## Overhaul 37 — CombatStatusPillTray & Contracts Header
 
 - **Unified Status Pill Tray:** Added horizontal `CombatStatusPillTray` above `GadgetHotbar` in [[MainHud]] (`0 px` overlap across `16:9` and `1920x477`) and upgraded the Contracts header in [[QuestAndCodesModal]] (`BG_GLASS`, `ACCENT_GOLD`, safe glyphs).
+
+## Overhaul 38 — ShieldBreakPill Escalation Indicator
+
+- **Shield Break Pill:** Added `ShieldBreakPill` (`⚡ SHIELD BREAK +20%`) inside `CombatStatusPillTray` in [[MainHud]] synced via `ShieldBreakUntil` / `TitanShieldState` (`0 px` overlap).
 

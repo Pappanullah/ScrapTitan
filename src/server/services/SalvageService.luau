@@ -595,6 +595,9 @@ function SalvageService.init(): ()
 			if now < _staggerActiveUntil then
 				damage *= 1.5
 			end
+			if TitanShieldService.isShieldBreakActive() then
+				damage *= 1.20
+			end
 			if OverloadPhaseService.isActive() and hrp and hrp:IsA("BasePart") then
 				local dx = hrp.Position.X - TitanConfig.PIT_CENTER.X
 				local dz = hrp.Position.Z - TitanConfig.PIT_CENTER.Z

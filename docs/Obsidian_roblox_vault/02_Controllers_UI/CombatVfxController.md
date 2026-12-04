@@ -3,12 +3,12 @@ tags: [client, controller]
 layer: client
 status: active
 source: src/client/controllers/CombatVfxController.luau
-loc: 3751
+loc: 4144
 ---
 
 # CombatVfxController
 
-> **Layer:** Client Controller | **Source:** `src/client/controllers/CombatVfxController.luau` | **LOC:** 3751 | **Dashboard:** [[00_Dashboard]]
+> **Layer:** Client Controller | **Source:** `src/client/controllers/CombatVfxController.luau` | **LOC:** 4144 | **Dashboard:** [[00_Dashboard]]
 
 ## Dependencies (`require`)
 
@@ -39,5 +39,6 @@ loc: 3751
 ## Public API
 
 - `CombatVfxController.playCoreExtractionBeam()`
+- `CombatVfxController.playShieldBreak()`
 - `CombatVfxController.init()`
 

@@ -3,25 +3,26 @@ tags: [service, server]
 layer: server
 status: active
 source: src/server/services/TitanShieldService.luau
-loc: 414
+loc: 460
 security_audit: false
-player_removing_cleanup: false
+player_removing_cleanup: true
 ---
 
 # TitanShieldService
 
-> **Layer:** Server Service | **Source:** `src/server/services/TitanShieldService.luau` | **LOC:** 414 | **Dashboard:** [[00_Dashboard]]
+> **Layer:** Server Service | **Source:** `src/server/services/TitanShieldService.luau` | **LOC:** 460 | **Dashboard:** [[00_Dashboard]]
 
 ## Security & Lifecycle
 
 - **SecurityAudit:** Not directly referenced
-- **PlayerRemoving Cleanup:** No direct `PlayerRemoving` hook
+- **PlayerRemoving Cleanup:** Yes (`Players.PlayerRemoving` connected)
 
 ## Dependencies (`require`)
 
 - [[PlayerDataService]]
 - `Remotes`
 - [[TitanConfig]]
+- [[WorldBuilderService]]
 
 ## Referenced By
 
@@ -38,6 +39,7 @@ player_removing_cleanup: false
 
 ## Public API
 
+- `TitanShieldService.isShieldBreakActive()`
 - `TitanShieldService.clearPylons()`
 - `TitanShieldService.deployPylons()`
 - `TitanShieldService.damagePylon()`

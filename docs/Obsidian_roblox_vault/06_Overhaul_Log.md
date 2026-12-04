@@ -4,9 +4,14 @@ layer: docs
 status: active
 ---
 
-# ScrapTitan Overhaul Log (18–37)
+# ScrapTitan Overhaul Log (18–38)
 
-> Chronological architecture log of AAA Overhauls 18 through 37. Return to [[00_Dashboard]].
+> Chronological architecture log of AAA Overhauls 18 through 38. Return to [[00_Dashboard]].
+
+## Overhaul 38 — Shield Generator Break +20%, Hazard Siren Beacons & 76 Blender PBR Assets
+- **Shield Generator Break & Hazard Sirens:** Placed `TitanOverloadShieldGen_1..3` (`setShieldGeneratorState`), `PitHazardSirenBeacon_1..4` (`setHazardSirensActive` for `Idle`/`Overload`/`Critical`), and `DockUpgradeWorkbench` in [[WorldBuilderService]], synced unidirectionally from [[TitanShieldService]] (`6.0s` `+20%` stackable Shield Break window), [[SalvageService]], and [[OverloadPhaseService]], plus `O38_SMOKE_PASS` in [[AdminTestService]].
+- **Shield Break HUD & VFX/Audio:** Added `ShieldBreakPill` (`⚡ SHIELD BREAK +20%`) in [[MainHud]] `CombatStatusPillTray` plus pooled `ShieldBreakShockwaveRing` (`MAX_SHIELD_BREAK_RINGS = 8 <= 24`, `LowVfxMode`/`DisableCameraShake`-guarded) and `playShieldBreak()` (`rbxasset://sounds/`, `MuteAudio`-guarded) in [[CombatVfxController]] and [[AudioEngineController]].
+- **76 Blender PBR Assets:** Modeled and exported `BazaarHoloLeaderboard.fbx`, `PitSteamPipeManifold.fbx`, and `TitanDebrisCrusher.fbx` via Blender 5.3 MCP and registered them in [[AssetRegistry]] and [[Blender_Assets_Overview]].
 
 ## Overhaul 37 — Core Extraction Pods, Live Contract Terminal, Status Pill Tray & 73 Blender PBR Assets
 - **World Hero Hooks & Live Contract Terminal:** Placed `TitanCoreExtractionPod_1..N` (`triggerCoreExtractionPodPulse` from [[DockService]]), `PitAerialRingPylon_1..4`, and `BazaarContractTerminal` (`ContractTerminalGui` `LightInfluence = 0`, `ContractTerminalPrompt` with `setContractTerminalHandler` + `updateContractTerminalDisplay` from [[ContractService]]) in [[WorldBuilderService]], plus `O37_SMOKE_PASS` in [[AdminTestService]].

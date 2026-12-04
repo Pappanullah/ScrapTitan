@@ -1080,6 +1080,39 @@ function AudioEngineController.playCoreExtractionConfirm(position: Vector3?): ()
 	end)
 end
 
+function AudioEngineController.playShieldBreak(position: Vector3?): ()
+	if _isAudioMuted() or not _running then
+		return
+	end
+
+	AudioEngineController.pulseHaptic(0.85, 0.24)
+
+	-- Crystalline shield shatter + sub-bass discharge + high harmonic chime (built-in rbxasset://sounds/ only)
+	_playTweened2DSound("ShieldBreakSubDrop", SOUND_BASS, 0.64, 0.85, 0.30, 0.65, 1.5, {
+		distortionLevel = 0.24,
+		pitchOctave = 0.62,
+		reverbWetLevel = -6,
+	})
+	_playTweened2DSound("ShieldBreakShatter", SOUND_COLLIDE, 0.60, 1.35, 0.55, 0.55, 1.4, {
+		distortionLevel = 0.32,
+		reverbWetLevel = -4,
+	})
+	_playTweened2DSound("ShieldBreakHarmonic", SOUND_PING, 0.42, 2.25, 1.45, 0.35, 0.9, {
+		reverbWetLevel = -5,
+	})
+	_playOneShot2DSound(SOUND_ROCKET, 0.28, 1.65, 0.85, 0.18)
+
+	if position then
+		_playSpatial3DSound(position, SOUND_COLLIDE, 0.56, 1.25, 16, 200, 1.4, {
+			endPitch = 0.52,
+			endVolume = 0.04,
+			tweenDuration = 0.55,
+			distortionLevel = 0.28,
+			reverbWetLevel = -5,
+		})
+	end
+end
+
 function AudioEngineController.init(): ()
 	if _initialized then
 		return
