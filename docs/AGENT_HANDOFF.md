@@ -1,0 +1,113 @@
+# SCRAP TITAN — Agent Master Handoff (Stand nach Overhaul 44)
+
+> **Zweck:** Vollständiger, token-effizienter Projekt-Kontext für nahtloses Weiterarbeiten in einer neuen Conversation ab **Overhaul 45+**. Enthält den verifizierten Ist-Stand, alle Architektur-Gesetze, gelernten Fallstricke und den verbindlichen 6-Stufen-Swarm-Workflow.
+
+---
+
+## 1. Verifizierter Projekt-Stand (Baseline nach Overhaul 44)
+
+- **Repository:** `C:\Dev\Roblox\ScrapTitan` (`origin/main` = `https://github.com/Pappanullah/ScrapTitan.git`, HEAD `0ae9425`)
+- **Letzte Commits (O37 → O44):**
+  - `2e78691` — Overhaul 37: Core Extraction Pods, Live Contract Terminal, Status Pill Tray & 73 Blender PBR Assets
+  - `f4fe261` — Overhaul 38: Shield Generator Break +20%, Hazard Siren Beacons & 76 Blender PBR Assets
+  - `67df61f` — Overhaul 39: Co-op Synergy Overdrive, Steam Manifold Sync & 79 Blender PBR Assets
+  - `3889a1d` — Overhaul 40: Arena Silhouette Landmarks, Milestone HUD/Pool Audit & 80 Blender PBR Assets
+  - `daff846` — Overhaul 41: Tier 4-5 Endgame Titan Archetypes, Core Expose Bonus & 83 Blender PBR Assets
+  - `c224314` — Overhaul 42: Monument Prestige Pedestal, Server Milestone Buff & 86 Blender PBR Assets
+  - `c5a6290` — Overhaul 43: Magnetic Surge Aerial Hazard, Conveyor Chutes & 89 Blender PBR Assets
+  - `0ae9425` — Overhaul 44: Sky Crane Landmarks, 15-Pool Hardening & 90 Blender PBR Assets
+- **Codebase-Metriken:**
+  - `LUAU_COUNT = 100` `.luau`-Dateien unter `src/` (`100 % --!strict`, `MISSING_STRICT = 0`, `RBXASSETID_HITS = 0`, `selene` `0 errors / 0 warnings / 0 parse errors`).
+  - `SCHEMA_VERSION = 6` in `src/server/services/DataService.luau` (**NIEMALS** ungefragt ändern).
+- **Smoke-Test-Kette (`AdminTestService.runCombatLoopSmokeTest(player)`):**
+  - `11` aktive Flags (`0` DataStore-Writes): `O32_SMOKE_PASS`, `O33_SMOKE_PASS`, `O36_SMOKE_PASS`, `O37_SMOKE_PASS`, `O38_SMOKE_PASS`, `O39_SMOKE_PASS`, `O40_SMOKE_PASS`, `O41_SMOKE_PASS`, `O42_SMOKE_PASS`, `O43_SMOKE_PASS`, `O44_SMOKE_PASS`.
+- **Blender 5.3 PBR Assets:**
+  - `FBX_COUNT = 90` unter `assets/blender/exports/` (`25/90` in Studio importiert, `65/90` ausstehend).
+  - Mapping & Registry: `src/shared/config/AssetRegistry.luau` & `docs/ASSET_IMPORT_MAP.md`.
+- **Obsidian Knowledge Graph:**
+  - `docs/Obsidian_roblox_vault/` (`OBSIDIAN_MD_COUNT = 171`, `1696` `[[WikiLinks]]`, `Broken [[WikiLinks]] = 0`).
+  - Generator: `tools/generate_obsidian_vault.ps1`.
+- **Figma MCP:**
+  - File Key: `JuubDfACDqANXvU8ZThQgF` (`figma_figma/whoami` → `tier: starter`, `seat: View`). `use_figma` ist durch das Starter-Plan-Limit blockiert — bei Rate-Limit nicht blockieren, sondern direkt überspringen und im Abschlussbericht vermerken.
+
+---
+
+## 2. Architektur-Überblick (Was bereits existiert)
+
+### UI-System (15/15 Module im „Industrial Cyber-Salvage“-Design-System)
+- **Theme-Master (`src/client/ui/UiTheme.luau`):**
+  - Tokens: `BG_VOID`, `BG_DARK`, `BG_PANEL`, `BG_ELEVATED`, `BG_CARD`, `BG_GLASS`, `ACCENT_AMBER`, `ACCENT_GOLD`, `ACCENT_CYAN`, `ACCENT_DANGER`, `ACCENT_SUCCESS`, `ACCENT_MAGENTA`, `RADII` (`SM`/`MD`/`LG`/`PILL`), `STROKES` (`HAIRLINE`/`PANEL`/`ACCENT`).
+  - Factory-Helper: `createNavTile`, `createTacticalButton` (inkl. `TextTruncate.AtEnd`), `createRarityCard`, `createModalShell` (`2px` Header-Accent-Line, `X`-Close-Button, `UIScale`-Reset).
+- **HUD (`src/client/ui/MainHud.luau`, `MinimapHud.luau`, `ActionFeedHud.luau`, `ComboBannerHud.luau`):**
+  - Links: Top-Left `StatsCard` + `2×4` `NavTileGrid` (`SHOP`, `CRATE`, `INDEX`, `QUESTS`, `SOCIAL`, `SKILLS`, `DAILY`, `PASS`).
+  - Oben Mitte: Bossbar + `EndgameTierBadge` (`◆ TIER IV` / `★ TIER V`) + Kanonen + Mutator + `TutorialBanner` + `_initMagneticSurgeBanner` + Zero-Overlap `BossIntroContainer`.
+  - Oben Rechts: `◆ STYLE`, `⚙`, `DOCK #1` (`46px` `BG_GLASS`) + `ActionFeedFrame` (`Y = 76`, oberhalb `TacticalRadar`).
+  - Unten Mitte: `CombatStatusPillTray` (4 gleichzeitige Pills: `RailgunOverchargePill`, `ShieldBreakPill`, `SynergyOverdrivePill`, `MonumentPrestigePill` mit dynamischem `combatTrayScale` + Left-Dock-Fallback auf `1920×477`) über `GadgetHotbar` & `KeybindSeasonXpStrip`.
+  - Unten Rechts: `MinimapHud` (`TacticalRadar`) + `BOOST [SHIFT]`, `MAGNET [F]`, `CUT [E]`.
+- **Modals (10/10 vereinheitlicht):**
+  - `ShopModal`, `CrateRouletteModal`, `IndexModal` (inkl. Tier 4–5), `QuestAndCodesModal`, `TradeModal`, `SkillTreeModal`, `DailyRewardModal`, `SeasonPassModal`, `CustomizationModal`, `SettingsModal` (`RarityStrip`-Text-Padding gefixt).
+
+### Server-Services & Diegetische 3D-Welt
+- **Endgame-Titans (`TitanConfig.luau`, `TitanSpawnerService.luau`, `SalvageService.luau`):**
+  - Tier 1–5 (`MK1_RostKrake`, `MK2_UhrwerkEngel`, `MK3_AbyssalColossus`, `MK4_AbyssalJuggernaut`, `MK5_SolarBehemoth`), `TitanEndgameTier`-Workspace-Attribut, `+15 %` Core-Schaden pro zerstörtem Weakpoint bei Tier 4–5 (max. `+45 %`).
+- **Combat-Synergien & Hazards (`Workspace`-Attribute + Push-Updates):**
+  - `ShieldBreakUntil`: `6.0s` `+20 %` Bonusschaden nach Zerstörung von `TitanOverloadShieldGen_1..3` (`TitanShieldService`).
+  - `SynergyOverdriveUntil`: `12.0s` `+25 %` Schaden/Salvage-Speed + `+15 %` Cash (`20.0s` Cooldown) bei Co-op-Cut/Co-op-Extraction oder Solo `MAX AERIAL ×3` in `OVERLOAD` (`SalvageService` + `CoopExtractionService` + `PitSteamPipeManifold_1..4`).
+  - `MonumentBuffUntil`: `45.0s` `+15 %` Cash + `+10 %` Salvage-Speed alle 3 Titan-Kills / Monument-Interaktion (`BazaarPrestigePedestal_1..2` + `MonumentPrestigeGui`).
+  - `MagneticSurgeState` (`"Idle" | "Charging" | "Surge"`): periodisch in `OVERLOAD`, `+20 %` Luft-/Catwalk-Schaden während `"Surge"` (`PitMagneticArcCoil_1..4` + `OverloadPhaseService` + `SalvageService`).
+- **Welt-Landmarks & Terminals (`WorldBuilderService.luau`):**
+  - `ArenaTelemetryConsole` (`TelemetryConsoleGui`, `LightInfluence = 0`, 3-Zonen-Live-Dashboard, `TelemetryConsolePrompt`), `BazaarContractTerminal` (`ContractTerminalGui`, `LightInfluence = 0`, `ContractTerminalPrompt`), `ArenaStatusPylon_1..2`, `PitRailgunCapacitorBank_West/East` (`setRailgunCapacitorState`), `TelemetryHoloProjector`, `DockRepairGantry`, `TitanCoreExtractionPod_1..12` (`triggerCoreExtractionPodPulse`), `PitAerialRingPylon_1..4`, `DockUpgradeWorkbench`, `BazaarHoloLeaderboard`, `TitanDebrisCrusher`, `TitanCoolingTower_1..2`, `DockDroneLandingPad_1..12` (gekoppelt an `CompanionDroneService`), `PitEmergencyCatwalkGate_1..4`, `ScrapTitanMonumentStatue`, `DockScrapConveyorChute_1..12`, `BazaarNeonSignBanner_1..2`, `ArenaSkyCraneBoom_1..2`, `PitEmergencyJumpPad_1..4`, `HubMasterControlArch`, `ScrapTitanApexTrophyCore`.
+
+### Client-VFX & Audio (`CombatVfxController.luau`, `AudioEngineController.luau`)
+- **15 VFX-Pools strikt `<= 24`:** `MAX_DEBRIS_SHARDS=24`, `MAX_BREACH_RINGS=24`, `MAX_STAGGER_RINGS=24`, `MAX_SMELTER_SPARKS=24`, `MAX_EXECUTION_RINGS=24`, `MAX_LOCKON_RINGS=24`, `MAX_RAILGUN_CHARGE_BEAMS=4`, `MAX_EXTRACTION_BEAMS=8`, `MAX_SHIELD_BREAK_RINGS=8`, `MAX_SYNERGY_RINGS=12`, `MAX_ENDGAME_AURA_RINGS=8`, `MAX_PRESTIGE_PULSES=8`, `MAX_MAGNETIC_ARCS=8`, `MAX_DAMAGE_NUMBERS=24`, `MAX_EXPANDING_RINGS=24`.
+- **Audio:** Ausschließlich `rbxasset://sounds/` (`bass.wav`, `action_footsteps_plastic.mp3`, `electronicpingshort.wav`, `Launching rocket.wav`, `collide.wav`), `MuteAudio`- & `_running`-guarded.
+
+---
+
+## 3. Unverhandelbare Regeln & Gelernte Fallstricke (NICHT WIEDERHOLEN!)
+
+1. **`--!strict` & Hygiene:**
+   - `--!strict` zwingend auf Zeile 1 jeder `.luau`-Datei unter `src/`.
+   - `0 rbxassetid://` unter `src/` (Audio nur `rbxasset://sounds/`).
+   - `selene` auf allen geänderten `.luau`-Dateien muss `0 errors, 0 warnings, 0 parse errors` liefern.
+2. **`string.format`-Prozent-Regel (KRITISCH!):**
+   - Jedes literale `%` innerhalb von `string.format(...)` **MUSS** als `%%` escaped werden (sonst Laufzeit-Crash `missing argument #N`, z. B. in `init.client.luau` bei `"100%%"`!).
+3. **Luau 200-Local-Register-Limit in `MainHud.luau` (KRITISCH!):**
+   - `MainHud.init()` ist am 200-Register-Limit von Luau! **NIEMALS** neue äußere `local`-Variablen oder `local function`s in `MainHud.init()` anlegen. Neue HUD-Teile/Listener immer als **Modul-Helper außerhalb von `MainHud.init()`** oder gekapselt in `;(function() ... end)()` (mit `;` davor gegen Ambiguous-Syntax!) schreiben.
+4. **0 zirkuläre `require()`s (KRITISCH!):**
+   - `WorldBuilderService.luau` darf **KEINE** Gameplay-Services (`SalvageService`, `TitanSpawnerService`, `PitRailgunService`, `OverloadPhaseService`, `ContractService`, `DockService`, `TitanShieldService`, `CoopExtractionService`, `CompanionDroneService`, `DockTrophyService`, `AdminTestService`) per `require()` laden — Kommunikation nur über Callback-Setter oder Push-Funktionen.
+   - `DockTrophyService` darf `SalvageService` **NICHT** `require()`n (verursacht Zyklus `DockService -> DockTrophyService -> SalvageService -> ContractService -> DockService`).
+5. **Performance & Guards:**
+   - `0 GetDescendants()` in `RenderStepped` oder `Heartbeat`.
+   - Alle VFX-Pools `<= 24`; `LowVfxMode`, `DisableCameraShake`, `MuteAudio`, `HideDamageNumbers` respektieren; vollständiges `Players.PlayerRemoving`- & `TitanStateSync`-Cleanup.
+   - `LightInfluence = 0` auf jedem `SurfaceGui`; Screen-Parts direkt unter das Root-Model (außerhalb `_hideModelParts`), damit `SurfaceGui`s beim FBX-Clone sichtbar bleiben.
+   - Jeder neue `ProximityPrompt` braucht `SecurityAudit.isAlive(player)`, eigenen Rate-Limiter (mit `PlayerRemoving`-Cleanup) und `SecurityAudit.isWithinDistance(player, pos, 16, "<Tag>")`.
+6. **Windows/Gotham-Glyph-Whitelist (KEINE Tofu-Boxen `▯`!):**
+   - Ausschließlich verifizierte Zeichen verwenden: `⚙`, `■`, `◈`, `✓`, `⇄`, `⚡`, `★`, `◆`, `X` (z. B. **KEIN** `⬢`, `✦`, `✕`, `🏆`, `🔒`, `🔥`).
+7. **Blender 5.3 MCP Pipeline:**
+   - Vor jedem Asset: `bpy.ops.wm.read_factory_settings(use_empty=True)`.
+   - Benannter Empty-Root `<AssetName>`, Bottom-Center-Pivot exakt `(0, 0, 0)` (`min_z == 0`), 8–18 Sub-Meshes, PBR-Principled-BSDF-Materialien, `bpy.ops.object.transform_apply(location=False, rotation=True, scale=True)`, Export mit `use_selection=True, apply_unit_scale=True, apply_scale_options='FBX_SCALE_ALL', mesh_smooth_type='FACE'`, jede `.fbx > 10.000` Bytes.
+8. **Roblox Studio MCP & PowerShell 5.1:**
+   - `studio_id` zu Session-Beginn immer frisch über `Roblox_Studio/list_roblox_studios` abfragen.
+   - Vor Rojo-Edits sicherstellen, dass Studio im `Edit`-Modus ist (`start_stop_play(is_start=false)`).
+   - In `execute_luau` **NIEMALS** `ServerScriptService:WaitForChild("Services")` aufrufen — immer `ServerScriptService:FindFirstChild("<ServiceName>", true)`.
+   - PowerShell 5.1: **KEIN** `&&` — immer `;` und `if ($LASTEXITCODE -eq 0) { ... }`. Vor `git`/`selene` immer `$env:Path = "C:\Program Files\Git\cmd;$env:USERPROFILE\.aftman\bin;$env:USERPROFILE\.rokit\bin;$env:USERPROFILE\.cargo\bin;$env:Path"`.
+
+---
+
+## 4. Bewährter 6-Stufen-Swarm-Workflow (pro Overhaul)
+
+1. **Pre-Flight (Coordinator):** `list_roblox_studios` (`Edit`-Mode) → Boot-Logs (`src/server/init.server.luau` Z. 129 & `src/client/init.client.luau` Z. 63, `%%` beachten!) → `selene` (`0/0/0`) → `swarm{action:"title"}`.
+2. **4 Parallele Feature-Worker:** `o<N>-world`, `o<N>-ui`, `o<N>-vfx-audio`, `o<N>-blender` (100 % disjunkte Datei-Ownership) → `swarm_wait(mentions_only=false)`.
+3. **Obsidian Sync:** `tools/generate_obsidian_vault.ps1` aktualisieren (`18–<N>`, `.fbx`-Zahl) & ausführen (`Broken [[WikiLinks]] : 0`).
+4. **Read-Only QA (`o<N>-qa`):** Prüft `LUAU_COUNT`, `MISSING_STRICT=0`, `RBXASSETID_HITS=0`, `FBX_COUNT`, `selene` `0/0/0`, `0` zirkuläre `require()`s, `0 GetDescendants()` in Frame-Loops, `LightInfluence = 0`, Vault-Sync (`[qa-pass]`).
+5. **Live Studio Play-QA:** `start_stop_play(is_start=true)` → `AdminTestService.runCombatLoopSmokeTest(p)` (`SMOKE=true` + alle `O*_SMOKE_PASS`) → Live-UI/State triggern → `screen_capture` + `read_file` → `get_console_output` (`0` Script-Errors!) → Fix-Loop bei jedem Mangel → `start_stop_play(is_start=false)`.
+6. **Shutdown, Release Gate & Commit:** Alle 5 Worker killen → PowerShell Release Gate → `git add -A` → `git commit` → `git push -u origin main`.
+
+---
+
+## 5. Nächste empfohlene AAA-Hebel (Overhaul 45+)
+
+1. **Batch-Import der 65 ausstehenden Blender-PBR-Assets (`25/90 → 90/90`):** Hero-Assets aus `assets/blender/exports/` in `ReplicatedStorage/Assets` importieren (`docs/ASSET_IMPORT_MAP.md`).
+2. **Tier-4/5-Titan-Spezialangriffe & Mutator-Kombos:** Dedizierte Angriffs-Muster für `MK-IV ABYSSAL JUGGERNAUT` (Void-Sog) und `MK-V SOLAR BEHEMOTH` (Solar-Flare-Sweeps) mit Audio-Cues & Weakpoint-Counters.
+3. **Globaler Prestige-Season-Leaderboard & Replayable Boss-Rush-Event:** Stündliches Server-Event mit Back-to-Back-Spawns (Tier 3 → Tier 4 → Tier 5) und exklusiven Monument-Titeln/Dock-Skins.
