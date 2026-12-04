@@ -392,6 +392,7 @@ function UiTheme.createTacticalButton(
 	btn.TextColor3 = textColor
 	btn.Font = Enum.Font.GothamBlack
 	btn.TextSize = 14
+	btn.TextTruncate = Enum.TextTruncate.AtEnd
 	btn.ZIndex = 14
 	btn.Parent = parent
 	Instance.new("UICorner", btn).CornerRadius = UiTheme.RADII.MD

@@ -3,9 +3,9 @@
 Alle exportierten `.fbx`-Dateien liegen unter `assets/blender/exports/`.  
 Sobald ein Modell in Roblox Studio unter **`ReplicatedStorage.Assets`** mit dem exakten Namen aus dieser Tabelle liegt, ersetzt [`AssetRegistry.luau`](../src/shared/config/AssetRegistry.luau) automatisch die prozedurale Geometrie. Fehlt ein Asset, greift das Spiel nahtlos auf das prozedurale Modell zurück.
 
-**Studio-Import-Fortschritt:** `✅ Importiert (25/89)` · `⏳ Batch-Import ausstehend (64/89)`
+**Studio-Import-Fortschritt:** `✅ Importiert (25/90)` · `⏳ Batch-Import ausstehend (65/90)`
 
-## 1:1 Mapping-Tabelle (89 `.fbx`-Dateien)
+## 1:1 Mapping-Tabelle (90 `.fbx`-Dateien)
 
 | `.fbx`-Datei (`assets/blender/exports/`) | Name unter `ReplicatedStorage.Assets` | Verwendet von | Prozeduraler Fallback | Studio-Import-Status |
 | :--- | :--- | :--- | :--- | :--- |
@@ -98,6 +98,7 @@ Sobald ein Modell in Roblox Studio unter **`ReplicatedStorage.Assets`** mit dem 
 | `ArenaSkyCraneBoom.fbx` | `ArenaSkyCraneBoom` | `WorldBuilderService` | Schwerer Arena-Himmelskran-Ausleger mit Oktogon-Sockel, Drehkranz, Gegengewicht, Hydraulikzylindern & Warnleuchte | ⏳ Batch-Import ausstehend (64/89) |
 | `PitEmergencyJumpPad.fbx` | `PitEmergencyJumpPad` | `WorldBuilderService` | Industrielles Pit-Notfall-Sprungpad mit Oktogon-Sockel, Eckankern, Hydraulik-Kolben, Cyan-Kondensatorring & Status-Beacon | ⏳ Batch-Import ausstehend (64/89) |
 | `HubMasterControlArch.fbx` | `HubMasterControlArch` | `WorldBuilderService` | Monumentaler Hub-Kontroll-Torbogen mit Doppel-Pfeilern, Kupfer-Kabeltrassen, Holo-Banner-Kern & Spotlights | ⏳ Batch-Import ausstehend (64/89) |
+| `ScrapTitanApexTrophyCore.fbx` | `ScrapTitanApexTrophyCore` | `WorldBuilderService` / `DockTrophyService` | Schwebender Apex-Energiekern in vergoldetem Industrie-Käfig mit 4 Stabilisator-Finnen, Prisma-Kern & Cyan-Gold-Emissives | ⏳ Batch-Import ausstehend (65/90) |
 
 ## Studio-Import-Checkliste (Roblox 3D Importer)
 1. **Ordner anlegen:** In `ReplicatedStorage` einen `Folder` namens **`Assets`** erstellen.

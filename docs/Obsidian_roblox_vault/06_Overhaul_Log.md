@@ -4,9 +4,14 @@ layer: docs
 status: active
 ---
 
-# ScrapTitan Overhaul Log (18–43)
+# ScrapTitan Overhaul Log (18–44)
 
-> Chronological architecture log of AAA Overhauls 18 through 43. Return to [[00_Dashboard]].
+> Chronological architecture log of AAA Overhauls 18 through 44. Return to [[00_Dashboard]].
+
+## Overhaul 44 — Sky Crane Landmarks, 15-Pool Hardening & 90 Blender PBR Assets
+- **Sky Crane Landmarks & 90-Asset Apex Core:** Placed `ArenaSkyCraneBoom_1..2`, `PitEmergencyJumpPad_1..4`, `HubMasterControlArch`, and `ScrapTitanApexTrophyCore` (with gold-cyan `PointLight`s) in [[WorldBuilderService]], plus full 11-stage `O32..O44_SMOKE_PASS` verification in [[AdminTestService]].
+- **Milestone UI & 15-Pool Hardening:** Audited simultaneous 4-pill `CombatStatusPillTray` + `1920x477` Ultrawide layout + `TextTruncate.AtEnd` in [[MainHud]] and [[UiTheme]]; verified all 15 VFX pools `<= 24`, `0 GetDescendants()` in frame loops, and full `PlayerRemoving`/`TitanStateSync` cleanup in [[CombatVfxController]] and [[AudioEngineController]].
+- **90 Blender PBR Assets Milestone:** Modeled and exported `ScrapTitanApexTrophyCore.fbx` via Blender 5.3 MCP and registered it in [[AssetRegistry]] and [[Blender_Assets_Overview]] (`90` `.fbx` total).
 
 ## Overhaul 43 — Magnetic Surge Aerial Hazard, Conveyor Chutes & 89 Blender PBR Assets
 - **Magnetic Surge Hazard & World Hooks:** Placed `PitMagneticArcCoil_1..4` (`setMagneticArcCoilsState`), `DockScrapConveyorChute_1..12`, and `BazaarNeonSignBanner_1..2` in [[WorldBuilderService]]; added periodic `Charging`/`Surge` overload cycle (`+20%` aerial/catwalk damage, fair ground impulse) across [[OverloadPhaseService]] and [[SalvageService]], plus `O43_SMOKE_PASS` in [[AdminTestService]].

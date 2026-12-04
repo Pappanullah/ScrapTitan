@@ -101,6 +101,7 @@ AssetRegistry.NAMES = table.freeze({
 	ArenaSkyCraneBoom = "ArenaSkyCraneBoom",
 	PitEmergencyJumpPad = "PitEmergencyJumpPad",
 	HubMasterControlArch = "HubMasterControlArch",
+	ScrapTitanApexTrophyCore = "ScrapTitanApexTrophyCore",
 })
 
 export type CloneVisualOptions = {

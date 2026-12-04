@@ -2,9 +2,9 @@
 tags: [asset, blender, design]
 layer: assets
 status: active
-fbx_count: 89
+fbx_count: 90
 imported_count: 25
-pending_count: 64
+pending_count: 65
 ---
 
 # Blender Assets Overview
@@ -15,10 +15,10 @@ pending_count: 64
 
 | Metric | Count |
 | :--- | ---: |
-| Total `.fbx` Files on Disk | **89** |
-| Mapped in `docs/ASSET_IMPORT_MAP.md` | **89** |
+| Total `.fbx` Files on Disk | **90** |
+| Mapped in `docs/ASSET_IMPORT_MAP.md` | **90** |
 | Imported into Roblox Studio | **25** |
-| Pending Batch Import | **64** |
+| Pending Batch Import | **65** |
 
 ## Asset Import Table
 
@@ -113,6 +113,7 @@ pending_count: 64
 | `ArenaSkyCraneBoom.fbx` | `ArenaSkyCraneBoom` | [[WorldBuilderService]] | Schwerer Arena-Himmelskran-Ausleger mit Oktogon-Sockel, Drehkranz, Gegengewicht, Hydraulikzylindern & Warnleuchte | ⏳ Batch-Import ausstehend (64/89) |
 | `PitEmergencyJumpPad.fbx` | `PitEmergencyJumpPad` | [[WorldBuilderService]] | Industrielles Pit-Notfall-Sprungpad mit Oktogon-Sockel, Eckankern, Hydraulik-Kolben, Cyan-Kondensatorring & Status-Beacon | ⏳ Batch-Import ausstehend (64/89) |
 | `HubMasterControlArch.fbx` | `HubMasterControlArch` | [[WorldBuilderService]] | Monumentaler Hub-Kontroll-Torbogen mit Doppel-Pfeilern, Kupfer-Kabeltrassen, Holo-Banner-Kern & Spotlights | ⏳ Batch-Import ausstehend (64/89) |
+| `ScrapTitanApexTrophyCore.fbx` | `ScrapTitanApexTrophyCore` | [[WorldBuilderService]] / [[DockTrophyService]] | Schwebender Apex-Energiekern in vergoldetem Industrie-Käfig mit 4 Stabilisator-Finnen, Prisma-Kern & Cyan-Gold-Emissives | ⏳ Batch-Import ausstehend (65/90) |
 
 ## Related Systems
 

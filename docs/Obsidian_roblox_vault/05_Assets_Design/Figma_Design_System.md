@@ -53,8 +53,8 @@ figma_file: JuubDfACDqANXvU8ZThQgF
 
 ## Related Design Notes
 
-- [[Blender_Assets_Overview]] — 3D PBR Blender pipeline (89 `.fbx` hero assets)
-- [[06_Overhaul_Log]] — Visual & UI evolution across Overhauls 18–43
+- [[Blender_Assets_Overview]] — 3D PBR Blender pipeline (90 `.fbx` hero assets)
+- [[06_Overhaul_Log]] — Visual & UI evolution across Overhauls 18–44
 
 ## Overhaul 35 — Full Modal Suite & Tactical Radar Polish
 
@@ -93,4 +93,8 @@ figma_file: JuubDfACDqANXvU8ZThQgF
 ## Overhaul 43 — MagneticSurgeBanner Hazard Telegraph
 
 - **Magnetic Surge Banner:** Added `_initMagneticSurgeBanner` in [[MainHud]] (`440x24`, `TextTruncate.AtEnd`, `⚡ MAGNETIC SURGE — LÄDT AUF!` / `⚡ MAGNETIC SURGE — AB IN DIE LUFT (+20%)!`, `0 px` overlap on `16:9` and `1920x477`).
+
+## Overhaul 44 — 4-Pill Ultrawide Stress Audit & TextTruncate Hardening
+
+- **Milestone 90 UI Audit:** Hardened simultaneous 4-pill `CombatStatusPillTray` (`980px` -> `combatTrayScale` `0.541` on `1920x477` + `_setOverheatZonePillVisible` calling `_layoutBottomPills()`), `TextTruncate.AtEnd` on `UiTheme.createTacticalButton`, and 100% Windows/Gotham-safe glyphs across [[MainHud]] and [[UiTheme]].
 

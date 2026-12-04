@@ -417,6 +417,30 @@ function AdminTestService.runCombatLoopSmokeTest(player: Player): boolean
 		setArcCoilsState("Surge")
 		setArcCoilsState("Idle")
 
+		-- Schritt 0i: Overhaul 44 Sky Crane Landmarks, Emergency Jump Pads, Master Control Arch & 90-Asset Apex Trophy Core (0 DataStore-Writes)
+		for craneIdx = 1, 2 do
+			assert(
+				workspace:FindFirstChild("ArenaSkyCraneBoom_" .. tostring(craneIdx), true) ~= nil,
+				"Workspace.ArenaSkyCraneBoom_" .. tostring(craneIdx) .. " fehlt"
+			)
+		end
+		for padIdx = 1, 4 do
+			assert(
+				workspace:FindFirstChild("PitEmergencyJumpPad_" .. tostring(padIdx), true) ~= nil,
+				"Workspace.PitEmergencyJumpPad_" .. tostring(padIdx) .. " fehlt"
+			)
+		end
+		assert(
+			workspace:FindFirstChild("HubMasterControlArch", true) ~= nil,
+			"Workspace.HubMasterControlArch fehlt"
+		)
+		local apexTrophy = workspace:FindFirstChild("ScrapTitanApexTrophyCore", true)
+		assert(apexTrophy ~= nil, "Workspace.ScrapTitanApexTrophyCore fehlt")
+		assert(
+			apexTrophy:FindFirstChildWhichIsA("PointLight", true) ~= nil,
+			"ScrapTitanApexTrophyCore PointLight fehlt"
+		)
+
 		-- Schritt 1: Aerial-Fenster-Verlängerung
 		SalvageService.extendAerialWindow(player, 2.2, "BoosterRing")
 
@@ -475,6 +499,7 @@ function AdminTestService.runCombatLoopSmokeTest(player: Player): boolean
 	print("O41_SMOKE_PASS")
 	print("O42_SMOKE_PASS")
 	print("O43_SMOKE_PASS")
+	print("O44_SMOKE_PASS")
 	return true
 end
 

@@ -60,4 +60,4 @@ MainHud.init(
 	end
 )
 
-print(string.format("[ScrapTitan/Client] %s v%s — Overhaul 43 MagneticSurgeBanner, Arc Discharge VFX & Audio bereit.", GameInfo.NAME, GameInfo.VERSION))
+print(string.format("[ScrapTitan/Client] %s v%s — Overhaul 44 4-Pill Ultrawide HUD, 15-Pool Hardening & Milestone 90 bereit.", GameInfo.NAME, GameInfo.VERSION))

@@ -436,6 +436,7 @@ function MainHud.init(
 			emptyLbl.TextSize = 14
 			emptyLbl.TextColor3 = UiTheme.COLORS.TEXT_DIM
 			emptyLbl.Text = "Derzeit keine aktiven Weekly Contracts geladen."
+			emptyLbl.TextTruncate = Enum.TextTruncate.AtEnd
 			emptyLbl.ZIndex = 34
 			emptyLbl.Parent = contractsListFrame
 			UiTheme.stylePanel(emptyLbl, Color3.fromRGB(58, 70, 92), 10)
@@ -3766,7 +3767,7 @@ function MainHud.init(
 			overheatZoneStroke.Transparency = 1
 			overheatZonePill.Visible = true
 			_layoutTopBanners()
-			_layoutAerialReadyPill()
+			_layoutBottomPills()
 			if _layoutFinisherBanner then
 				_layoutFinisherBanner()
 			end
@@ -3821,7 +3822,7 @@ function MainHud.init(
 					overheatZonePill.Visible = false
 					overheatZoneScale.Scale = 1
 					_layoutTopBanners()
-					_layoutAerialReadyPill()
+					_layoutBottomPills()
 					if _layoutFinisherBanner then
 						_layoutFinisherBanner()
 					end

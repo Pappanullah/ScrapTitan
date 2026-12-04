@@ -484,6 +484,51 @@ local function _buildJumpPad(arena: Folder, pos: Vector3, idx: number): ()
 		_hideModelParts(visualModel)
 	end
 
+	-- Overhaul 44: PitEmergencyJumpPad_1..4 an den Jump-Pad-Positionen
+	do
+		local emergencyCF = baseCF * CFrame.new(0, -0.62, 5.4)
+		local emergencyModel = Instance.new("Model")
+		emergencyModel.Name = "PitEmergencyJumpPad_" .. tostring(idx)
+		emergencyModel.Parent = arena
+
+		local procEmergency = Instance.new("Model")
+		procEmergency.Name = "ProceduralPitEmergencyJumpPad"
+		procEmergency.Parent = emergencyModel
+
+		_makePart({
+			name = "EmergencyPadHousing",
+			size = Vector3.new(4.2, 0.55, 2.8),
+			cf = emergencyCF * CFrame.new(0, 0.275, 0),
+			color = Color3.fromRGB(34, 40, 48),
+			material = Enum.Material.DiamondPlate,
+			parent = procEmergency,
+		})
+		local hazardPlate = _makePart({
+			name = "EmergencyPadHazardPlate",
+			size = Vector3.new(3.6, 0.2, 2.2),
+			cf = emergencyCF * CFrame.new(0, 0.62, 0),
+			color = Color3.fromRGB(245, 175, 40),
+			material = Enum.Material.Metal,
+			parent = procEmergency,
+			canCollide = false,
+		})
+		hazardPlate.CanQuery = false
+		local beaconRing = _makePart({
+			name = "EmergencyPadCyanRing",
+			size = Vector3.new(2.8, 0.14, 1.6),
+			cf = emergencyCF * CFrame.new(0, 0.74, 0),
+			color = Color3.fromRGB(0, 235, 255),
+			material = Enum.Material.Neon,
+			parent = procEmergency,
+			canCollide = false,
+		})
+		beaconRing.CanQuery = false
+
+		if AssetRegistry.cloneVisual(AssetRegistry.NAMES.PitEmergencyJumpPad, emergencyCF, emergencyModel) then
+			_hideModelParts(procEmergency)
+		end
+	end
+
 	pad.Touched:Connect(function(hit: BasePart)
 		local char = hit.Parent
 		if not char or not char:IsA("Model") then
@@ -1582,6 +1627,77 @@ local function _buildBlackMarketHub(arena: Folder): ()
 
 		if AssetRegistry.cloneVisual(AssetRegistry.NAMES.BazaarGateArch, gateCF, gateArchModel) then
 			_hideModelParts(procGateArch)
+		end
+	end
+
+	-- Overhaul 44: HubMasterControlArch am zentralen Bazaar-Durchgang
+	do
+		local masterArchCF = CFrame.new(0, hubTopY, TitanConfig.HUB_Z + 14)
+		local masterArchModel = Instance.new("Model")
+		masterArchModel.Name = "HubMasterControlArch"
+		masterArchModel.Parent = hub
+
+		local procMasterArch = Instance.new("Model")
+		procMasterArch.Name = "ProceduralHubMasterControlArch"
+		procMasterArch.Parent = masterArchModel
+
+		for sideIdx, ax in ipairs({ -8.6, 8.6 }) do
+			_makePart({
+				name = "MasterArchPlinth_" .. tostring(sideIdx),
+				size = Vector3.new(2.6, 0.9, 2.8),
+				cf = masterArchCF * CFrame.new(ax, 0.45, 0),
+				color = steelDark,
+				material = Enum.Material.DiamondPlate,
+				parent = procMasterArch,
+			})
+			_makePart({
+				name = "MasterArchPillar_" .. tostring(sideIdx),
+				size = Vector3.new(1.8, 10.6, 2.0),
+				cf = masterArchCF * CFrame.new(ax, 6.2, 0),
+				color = steelMid,
+				material = Enum.Material.Metal,
+				parent = procMasterArch,
+			})
+			local accentStrip = _makePart({
+				name = "MasterArchCyanStrip_" .. tostring(sideIdx),
+				size = Vector3.new(0.24, 9.2, 0.24),
+				cf = masterArchCF * CFrame.new(ax + (if ax < 0 then 0.95 else -0.95), 5.8, 0),
+				color = Color3.fromRGB(0, 230, 255),
+				material = Enum.Material.Neon,
+				parent = procMasterArch,
+				canCollide = false,
+			})
+			accentStrip.CanQuery = false
+		end
+
+		local archHeader = _makePart({
+			name = "MasterArchHeaderBeam",
+			size = Vector3.new(19.6, 1.4, 2.2),
+			cf = masterArchCF * CFrame.new(0, 11.4, 0),
+			color = steelDark,
+			material = Enum.Material.Metal,
+			parent = procMasterArch,
+		})
+		local archCrown = _makePart({
+			name = "MasterArchBrassCrown",
+			size = Vector3.new(14.5, 0.5, 2.4),
+			cf = masterArchCF * CFrame.new(0, 12.25, 0),
+			color = brassAccent,
+			material = Enum.Material.Metal,
+			parent = procMasterArch,
+			canCollide = false,
+		})
+		archCrown.CanQuery = false
+
+		local masterArchLight = Instance.new("PointLight")
+		masterArchLight.Name = "HubMasterControlArchLight"
+		masterArchLight.Color = Color3.fromRGB(0, 225, 255)
+		masterArchLight.Brightness = 1.4
+		masterArchLight.Range = 22
+		masterArchLight.Parent = archHeader
+
+		if AssetRegistry.cloneVisual(AssetRegistry.NAMES.HubMasterControlArch, masterArchCF, masterArchModel) then
+			_hideModelParts(procMasterArch)
 		end
 	end
 
@@ -3404,6 +3520,109 @@ local function _buildBlackMarketHub(arena: Folder): ()
 			bannerLbl.TextColor3 = if bannerIdx == 1 then Color3.fromRGB(95, 240, 255) else Color3.fromRGB(255, 205, 80)
 			bannerLbl.Text = if bannerIdx == 1 then "⚡ BAZAAR HUB" else "★ SCRAP & UPGRADES"
 			bannerLbl.Parent = bannerFrame
+		end
+
+		-- Overhaul 44: 90. Hero-Asset ScrapTitanApexTrophyCore auf dem zentralen Prestige-Sockel
+		do
+			local trophyBaseCF = monumentCF * CFrame.new(0, 0, 5.4)
+			local trophyModel = Instance.new("Model")
+			trophyModel.Name = "ScrapTitanApexTrophyCore"
+			trophyModel.Parent = hub
+
+			local trophyPlinth = _makePart({
+				name = "ApexTrophyPlinthBase",
+				size = Vector3.new(3.8, 0.85, 3.8),
+				cf = trophyBaseCF * CFrame.new(0, 0.425, 0),
+				color = steelDark,
+				material = Enum.Material.DiamondPlate,
+				parent = trophyModel,
+			})
+			_makePart({
+				name = "ApexTrophyPlinthCollar",
+				size = Vector3.new(3.1, 0.45, 3.1),
+				cf = trophyBaseCF * CFrame.new(0, 1.075, 0),
+				color = brassAccent,
+				material = Enum.Material.Metal,
+				parent = trophyModel,
+			})
+
+			local trophyGoldLight = Instance.new("PointLight")
+			trophyGoldLight.Name = "ApexTrophyGoldLight"
+			trophyGoldLight.Color = Color3.fromRGB(255, 205, 85)
+			trophyGoldLight.Brightness = 1.25
+			trophyGoldLight.Range = 16
+			trophyGoldLight.Parent = trophyPlinth
+
+			local trophyCoreCF = trophyBaseCF * CFrame.new(0, 1.3, 0)
+			local procTrophy = Instance.new("Model")
+			procTrophy.Name = "ProceduralScrapTitanApexTrophyCore"
+			procTrophy.Parent = trophyModel
+
+			_makePart({
+				name = "ApexTrophyCageBase",
+				size = Vector3.new(2.2, 0.35, 2.2),
+				cf = trophyCoreCF * CFrame.new(0, 0.175, 0),
+				color = steelMid,
+				material = Enum.Material.Metal,
+				parent = procTrophy,
+			})
+			local coreCrystal = _makePart({
+				name = "ApexTrophyEnergyCore",
+				size = Vector3.new(1.3, 1.6, 1.3),
+				cf = trophyCoreCF * CFrame.new(0, 1.55, 0) * CFrame.Angles(0, math.rad(45), 0),
+				color = Color3.fromRGB(0, 235, 255),
+				material = Enum.Material.Neon,
+				parent = procTrophy,
+				canCollide = false,
+			})
+			coreCrystal.CanQuery = false
+			local goldRing = _makePart({
+				name = "ApexTrophyGoldCageRing",
+				size = Vector3.new(2.4, 0.24, 2.4),
+				cf = trophyCoreCF * CFrame.new(0, 1.55, 0),
+				color = Color3.fromRGB(255, 205, 78),
+				material = Enum.Material.Neon,
+				parent = procTrophy,
+				canCollide = false,
+			})
+			goldRing.CanQuery = false
+			for finIdx = 1, 4 do
+				local finAngle = ((finIdx - 1) / 4) * math.pi * 2
+				local finCF = trophyCoreCF
+					* CFrame.Angles(0, finAngle, 0)
+					* CFrame.new(0, 1.5, 1.15)
+				_makePart({
+					name = "ApexTrophyStabilizerFin_" .. tostring(finIdx),
+					size = Vector3.new(0.28, 2.1, 0.55),
+					cf = finCF,
+					color = brassAccent,
+					material = Enum.Material.Metal,
+					parent = procTrophy,
+					canCollide = false,
+				})
+			end
+
+			local trophyCyanAnchor = _makePart({
+				name = "ApexTrophyCyanLightAnchor",
+				size = Vector3.new(0.3, 0.3, 0.3),
+				cf = trophyCoreCF * CFrame.new(0, 1.6, 0),
+				color = Color3.fromRGB(0, 235, 255),
+				material = Enum.Material.SmoothPlastic,
+				parent = trophyModel,
+				canCollide = false,
+				transparency = 1,
+			})
+			trophyCyanAnchor.CanQuery = false
+			local trophyCyanLight = Instance.new("PointLight")
+			trophyCyanLight.Name = "ApexTrophyCyanLight"
+			trophyCyanLight.Color = Color3.fromRGB(0, 235, 255)
+			trophyCyanLight.Brightness = 1.35
+			trophyCyanLight.Range = 14
+			trophyCyanLight.Parent = trophyCyanAnchor
+
+			if AssetRegistry.cloneVisual(AssetRegistry.NAMES.ScrapTitanApexTrophyCore, trophyCoreCF, trophyModel) then
+				_hideModelParts(procTrophy)
+			end
 		end
 	end
 
@@ -5999,6 +6218,69 @@ local function _buildWorld(): ()
 			coils = { coilRingLower, coilRingUpper, coilEmitter },
 			light = arcLight,
 		})
+	end
+
+	-- Overhaul 44: ArenaSkyCraneBoom_1..2 hoch über den Grubenflanken
+	for craneIdx, craneX in ipairs({ -128, 128 }) do
+		local craneBaseY = TitanConfig.DOCK_HEIGHT
+		local craneCF = CFrame.lookAt(
+			Vector3.new(craneX, craneBaseY + 34, 0),
+			Vector3.new(0, craneBaseY + 34, 0)
+		)
+		local craneModel = Instance.new("Model")
+		craneModel.Name = "ArenaSkyCraneBoom_" .. tostring(craneIdx)
+		craneModel.Parent = arena
+
+		local procCrane = Instance.new("Model")
+		procCrane.Name = "ProceduralArenaSkyCraneBoom"
+		procCrane.Parent = craneModel
+
+		_makePart({
+			name = "SkyCraneTowerMast",
+			size = Vector3.new(4.2, 34, 4.2),
+			cf = craneCF * CFrame.new(0, -17, 0),
+			color = Color3.fromRGB(46, 52, 62),
+			material = Enum.Material.Metal,
+			parent = procCrane,
+		})
+		_makePart({
+			name = "SkyCraneMainBoom",
+			size = Vector3.new(3.2, 2.8, 38),
+			cf = craneCF * CFrame.new(0, 1.4, -14),
+			color = Color3.fromRGB(178, 124, 38),
+			material = Enum.Material.Metal,
+			parent = procCrane,
+			canCollide = false,
+		})
+		_makePart({
+			name = "SkyCraneCounterweight",
+			size = Vector3.new(4.8, 3.6, 7.5),
+			cf = craneCF * CFrame.new(0, 1.2, 7.5),
+			color = Color3.fromRGB(38, 42, 50),
+			material = Enum.Material.Concrete,
+			parent = procCrane,
+			canCollide = false,
+		})
+		local craneBeacon = _makePart({
+			name = "SkyCraneWarningBeacon",
+			size = Vector3.new(1.4, 1.2, 1.4),
+			cf = craneCF * CFrame.new(0, 3.4, -31),
+			color = Color3.fromRGB(255, 165, 35),
+			material = Enum.Material.Neon,
+			parent = procCrane,
+			canCollide = false,
+		})
+		craneBeacon.CanQuery = false
+		local craneLight = Instance.new("PointLight")
+		craneLight.Name = "SkyCraneBeaconLight"
+		craneLight.Color = Color3.fromRGB(255, 175, 45)
+		craneLight.Brightness = 1.6
+		craneLight.Range = 28
+		craneLight.Parent = craneBeacon
+
+		if AssetRegistry.cloneVisual(AssetRegistry.NAMES.ArenaSkyCraneBoom, craneCF, craneModel) then
+			_hideModelParts(procCrane)
+		end
 	end
 
 	-- Overhaul 39: PitSteamPipeManifold_1..4 zwischen den 4 Steam Geysers
