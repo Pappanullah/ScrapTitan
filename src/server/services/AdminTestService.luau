@@ -170,9 +170,14 @@ function AdminTestService.runCombatLoopSmokeTest(player: Player): boolean
 	local triggerPodPulse = (WorldBuilderService :: any).triggerCoreExtractionPodPulse
 	local setShieldGenState = (WorldBuilderService :: any).setShieldGeneratorState
 	local setHazardSirensActive = (WorldBuilderService :: any).setHazardSirensActive
+	local setSteamManifoldState = (WorldBuilderService :: any).setSteamManifoldState
 	local function _resetState(): ()
 		pcall(OverloadPhaseService.setForcedOverload, false)
 		pcall(WorldBuilderService.setResonanceNodesActive, false)
+		pcall(SalvageService.resetSynergyOverdrive)
+		if type(setSteamManifoldState) == "function" then
+			pcall(setSteamManifoldState, "Idle")
+		end
 		if type(setCapacitorState) == "function" then
 			pcall(setCapacitorState, "Ready")
 		end
@@ -203,6 +208,9 @@ function AdminTestService.runCombatLoopSmokeTest(player: Player): boolean
 		assert(type(triggerPodPulse) == "function", "WorldBuilderService.triggerCoreExtractionPodPulse fehlt")
 		assert(type(setShieldGenState) == "function", "WorldBuilderService.setShieldGeneratorState fehlt")
 		assert(type(setHazardSirensActive) == "function", "WorldBuilderService.setHazardSirensActive fehlt")
+		assert(type(setSteamManifoldState) == "function", "WorldBuilderService.setSteamManifoldState fehlt")
+		assert(type(SalvageService.isSynergyOverdriveActive) == "function", "SalvageService.isSynergyOverdriveActive fehlt")
+		assert(type(SalvageService.triggerSynergyOverdrive) == "function", "SalvageService.triggerSynergyOverdrive fehlt")
 
 		-- Schritt 0: Workspace-Präsenzcheck (Overhaul 33 / 35 / 36 Props)
 		assert(workspace:FindFirstChild("DockBridgeSpan_1", true) ~= nil, "Workspace.DockBridgeSpan_1 fehlt")
@@ -267,6 +275,28 @@ function AdminTestService.runCombatLoopSmokeTest(player: Player): boolean
 		setHazardSirensActive("Critical")
 		setHazardSirensActive("Idle")
 
+		-- Schritt 0d: Overhaul 39 Workspace-Präsenzcheck & Synergy-Overdrive-Probe
+		for i = 1, 4 do
+			assert(
+				workspace:FindFirstChild("PitSteamPipeManifold_" .. tostring(i), true) ~= nil,
+				"Workspace.PitSteamPipeManifold_" .. tostring(i) .. " fehlt"
+			)
+		end
+		assert(
+			workspace:FindFirstChild("BazaarHoloLeaderboard", true) ~= nil,
+			"Workspace.BazaarHoloLeaderboard fehlt"
+		)
+		assert(
+			workspace:FindFirstChild("TitanDebrisCrusher", true) ~= nil,
+			"Workspace.TitanDebrisCrusher fehlt"
+		)
+		setSteamManifoldState("Overdrive")
+		assert(SalvageService.triggerSynergyOverdrive("O39 Smoke Probe") == true, "triggerSynergyOverdrive fehlgeschlagen")
+		assert(SalvageService.isSynergyOverdriveActive() == true, "isSynergyOverdriveActive() ~= true")
+		SalvageService.resetSynergyOverdrive()
+		setSteamManifoldState("Idle")
+		assert(SalvageService.isSynergyOverdriveActive() == false, "isSynergyOverdriveActive() nach Reset ~= false")
+
 		-- Schritt 1: Aerial-Fenster-Verlängerung
 		SalvageService.extendAerialWindow(player, 2.2, "BoosterRing")
 
@@ -311,6 +341,7 @@ function AdminTestService.runCombatLoopSmokeTest(player: Player): boolean
 	print("O36_SMOKE_PASS")
 	print("O37_SMOKE_PASS")
 	print("O38_SMOKE_PASS")
+	print("O39_SMOKE_PASS")
 	return true
 end
 

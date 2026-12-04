@@ -1832,6 +1832,10 @@ function MainHud.init(
 	_combatStatusPillTray = combatStatusPillTray
 	MainHud._combatStatusPillTray = combatStatusPillTray
 
+	local combatTrayScale = Instance.new("UIScale")
+	combatTrayScale.Scale = 1
+	combatTrayScale.Parent = combatStatusPillTray
+
 	local combatTrayLayout = Instance.new("UIListLayout")
 	combatTrayLayout.FillDirection = Enum.FillDirection.Horizontal
 	combatTrayLayout.HorizontalAlignment = Enum.HorizontalAlignment.Center
@@ -1905,6 +1909,39 @@ function MainHud.init(
 	shieldBreakLabel.TextTruncate = Enum.TextTruncate.AtEnd
 	shieldBreakLabel.ZIndex = 14
 	shieldBreakLabel.Parent = shieldBreakPill
+
+	-- O39: Synergy Overdrive Indicator Pill (in CombatStatusPillTray during Synergy Overdrive window)
+	local synergyOverdrivePill = Instance.new("Frame")
+	synergyOverdrivePill.Name = "SynergyOverdrivePill"
+	synergyOverdrivePill.LayoutOrder = 3
+	synergyOverdrivePill.Size = UDim2.fromOffset(256, 26)
+	synergyOverdrivePill.BackgroundColor3 = UiTheme.COLORS.BG_GLASS
+	synergyOverdrivePill.BackgroundTransparency = 0.08
+	synergyOverdrivePill.Visible = false
+	synergyOverdrivePill.ZIndex = 13
+	synergyOverdrivePill.Parent = combatStatusPillTray
+	Instance.new("UICorner", synergyOverdrivePill).CornerRadius = UiTheme.RADII.MD
+
+	local synergyOverdriveStroke = Instance.new("UIStroke")
+	synergyOverdriveStroke.Color = UiTheme.COLORS.ACCENT_SUCCESS
+	synergyOverdriveStroke.Thickness = UiTheme.STROKES.ACCENT
+	synergyOverdriveStroke.Transparency = 0.12
+	synergyOverdriveStroke.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+	synergyOverdriveStroke.Parent = synergyOverdrivePill
+
+	local synergyOverdriveLabel = Instance.new("TextLabel")
+	synergyOverdriveLabel.Name = "SynergyOverdriveLabel"
+	synergyOverdriveLabel.Size = UDim2.new(1, -16, 1, 0)
+	synergyOverdriveLabel.Position = UDim2.fromOffset(8, 0)
+	synergyOverdriveLabel.BackgroundTransparency = 1
+	synergyOverdriveLabel.Font = Enum.Font.GothamBlack
+	synergyOverdriveLabel.TextSize = 12
+	synergyOverdriveLabel.TextScaled = false
+	synergyOverdriveLabel.TextColor3 = UiTheme.COLORS.ACCENT_SUCCESS
+	synergyOverdriveLabel.Text = "⚡ SYNERGY OVERDRIVE +25%"
+	synergyOverdriveLabel.TextTruncate = Enum.TextTruncate.AtEnd
+	synergyOverdriveLabel.ZIndex = 14
+	synergyOverdriveLabel.Parent = synergyOverdrivePill
 
 	-- 5b. Bottom Keybind & Season-XP Strip
 	local keybindStrip = Instance.new("Frame")
@@ -2235,19 +2272,26 @@ function MainHud.init(
 		aerialReadyPill.AnchorPoint = Vector2.new(0.5, 1)
 		aerialReadyPill.Position = UDim2.new(0.5, 0, 1, safeBottomOffset)
 	end
-	local function _hasVisibleTrayPill(): boolean
+	local function _measureVisibleTrayWidth(): (boolean, number)
+		local visibleCount = 0
+		local totalWidth = 0
 		for _, child in ipairs(combatStatusPillTray:GetChildren()) do
 			if child:IsA("GuiObject") and child.Visible then
-				return true
+				visibleCount += 1
+				totalWidth += child.Size.X.Offset
 			end
 		end
-		return false
+		if visibleCount > 1 then
+			totalWidth += 8 * (visibleCount - 1)
+		end
+		return visibleCount > 0, totalWidth
 	end
 
 	local function _layoutCombatStatusPillTray(): ()
-		local hasVisible = _hasVisibleTrayPill()
+		local hasVisible, totalWidth = _measureVisibleTrayWidth()
 		combatStatusPillTray.Visible = hasVisible
 		if not hasVisible then
+			combatTrayScale.Scale = 1
 			return
 		end
 		local cam = Workspace.CurrentCamera
@@ -2301,11 +2345,19 @@ function MainHud.init(
 		local pillTopY = guiHeight + stackOffset - trayHeight
 		if pillTopY < topSafeY and guiWidth >= 1160 then
 			local leftDockY = if overheatZonePill.Visible and overheatZonePill.AnchorPoint.X == 1 then -76 else -44
+			local availableLeftWidth = math.max(180, (guiWidth * 0.5) - 222 - 12)
+			combatTrayScale.Scale = if totalWidth > availableLeftWidth
+				then math.max(0.45, availableLeftWidth / totalWidth)
+				else 1
 			combatStatusPillTray.AnchorPoint = Vector2.new(1, 1)
 			combatStatusPillTray.Position = UDim2.new(0.5, -222, 1, leftDockY)
 			return
 		end
 
+		local availableCenterWidth = math.max(200, guiWidth - 24)
+		combatTrayScale.Scale = if totalWidth > availableCenterWidth
+			then math.max(0.45, availableCenterWidth / totalWidth)
+			else 1
 		local safeBottomOffset = if pillTopY < topSafeY
 			then math.min(-100, math.floor(topSafeY + trayHeight - guiHeight))
 			else stackOffset
@@ -3536,8 +3588,7 @@ function MainHud.init(
 		end
 	end
 
-	local shieldBreakEndsAt = 0
-	local function _getShieldBreakRemaining(untilTime: number): number
+	local function _getCountdownRemaining(untilTime: number): number
 		if untilTime <= 0 then
 			return 0
 		end
@@ -3545,6 +3596,7 @@ function MainHud.init(
 		return untilTime - now
 	end
 
+	local shieldBreakEndsAt = 0
 	local function _applyShieldBreakUntil(untilTime: number?): ()
 		if type(untilTime) ~= "number" then
 			shieldBreakEndsAt = 0
@@ -3552,7 +3604,7 @@ function MainHud.init(
 			shieldBreakPill.Visible = false
 			return
 		end
-		local remaining = _getShieldBreakRemaining(untilTime)
+		local remaining = _getCountdownRemaining(untilTime)
 		if remaining <= 0 then
 			shieldBreakEndsAt = 0
 			shieldBreakLabel.Text = "⚡ SHIELD BREAK +20%"
@@ -3575,6 +3627,38 @@ function MainHud.init(
 
 	_syncShieldBreakFromWorkspace()
 	Workspace:GetAttributeChangedSignal("ShieldBreakUntil"):Connect(_syncShieldBreakFromWorkspace)
+
+	local synergyOverdriveEndsAt = 0
+	local function _applySynergyOverdriveUntil(untilTime: number?): ()
+		if type(untilTime) ~= "number" then
+			synergyOverdriveEndsAt = 0
+			synergyOverdriveLabel.Text = "⚡ SYNERGY OVERDRIVE +25%"
+			synergyOverdrivePill.Visible = false
+			return
+		end
+		local remaining = _getCountdownRemaining(untilTime)
+		if remaining <= 0 then
+			synergyOverdriveEndsAt = 0
+			synergyOverdriveLabel.Text = "⚡ SYNERGY OVERDRIVE +25%"
+			synergyOverdrivePill.Visible = false
+			return
+		end
+		synergyOverdriveEndsAt = untilTime
+		synergyOverdriveLabel.Text = string.format("⚡ SYNERGY OVERDRIVE +25%% (%.1fs)", remaining)
+		synergyOverdrivePill.Visible = true
+	end
+
+	local function _syncSynergyOverdriveFromWorkspace(): ()
+		local attr = Workspace:GetAttribute("SynergyOverdriveUntil")
+		if type(attr) == "number" then
+			_applySynergyOverdriveUntil(attr)
+		else
+			_applySynergyOverdriveUntil(nil)
+		end
+	end
+
+	_syncSynergyOverdriveFromWorkspace()
+	Workspace:GetAttributeChangedSignal("SynergyOverdriveUntil"):Connect(_syncSynergyOverdriveFromWorkspace)
 
 	local function _hookTitanShieldStateRemote(remote: Instance?): ()
 		if remote and remote:IsA("RemoteEvent") then
@@ -3620,13 +3704,24 @@ function MainHud.init(
 		end
 
 		if shieldBreakPill.Visible then
-			local remaining = _getShieldBreakRemaining(shieldBreakEndsAt)
+			local remaining = _getCountdownRemaining(shieldBreakEndsAt)
 			if remaining <= 0 then
 				shieldBreakEndsAt = 0
 				shieldBreakLabel.Text = "⚡ SHIELD BREAK +20%"
 				shieldBreakPill.Visible = false
 			else
 				shieldBreakLabel.Text = string.format("⚡ SHIELD BREAK +20%% (%.1fs)", remaining)
+			end
+		end
+
+		if synergyOverdrivePill.Visible then
+			local remaining = _getCountdownRemaining(synergyOverdriveEndsAt)
+			if remaining <= 0 then
+				synergyOverdriveEndsAt = 0
+				synergyOverdriveLabel.Text = "⚡ SYNERGY OVERDRIVE +25%"
+				synergyOverdrivePill.Visible = false
+			else
+				synergyOverdriveLabel.Text = string.format("⚡ SYNERGY OVERDRIVE +25%% (%.1fs)", remaining)
 			end
 		end
 	end)
@@ -3722,6 +3817,7 @@ function MainHud.init(
 			_setOverloadPillVisible(false)
 			_clearStaggerHud()
 			_applyShieldBreakUntil(nil)
+			_applySynergyOverdriveUntil(nil)
 		end
 
 		if payload.active then

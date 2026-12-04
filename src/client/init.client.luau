@@ -60,4 +60,4 @@ MainHud.init(
 	end
 )
 
-print(string.format("[ScrapTitan/Client] %s v%s — Overhaul 38 ShieldBreakPill, Shockwave VFX & Audio bereit.", GameInfo.NAME, GameInfo.VERSION))
+print(string.format("[ScrapTitan/Client] %s v%s — Overhaul 39 SynergyOverdrivePill, Energy Ring VFX & Audio bereit.", GameInfo.NAME, GameInfo.VERSION))

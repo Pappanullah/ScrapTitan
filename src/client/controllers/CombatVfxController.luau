@@ -25,6 +25,7 @@ type AudioEngineLike = {
 	playRailgunCharge: (() -> ())?,
 	playCoreExtractionConfirm: ((Vector3?) -> ())?,
 	playShieldBreak: ((Vector3?) -> ())?,
+	playSynergyOverdrive: (() -> ())?,
 }
 
 type GeyserVisualMode = "Idle" | "Telegraph" | "Active"
@@ -57,8 +58,13 @@ local MAX_LOCKON_RINGS = 24
 local MAX_RAILGUN_CHARGE_BEAMS = 4
 local MAX_EXTRACTION_BEAMS = 8
 local MAX_SHIELD_BREAK_RINGS = 8
+local MAX_SYNERGY_RINGS = 12
 local EXTRACTION_BEAM_DURATION = 1.05
 local SHIELD_BREAK_RING_DURATION = 0.52
+local SYNERGY_RING_DURATION = 0.62
+local SYNERGY_HITSTOP_DURATION = 0.035
+local SYNERGY_HITSTOP_FOV = 67.0
+local SYNERGY_KICK_FOV = 75.5
 local SHIELD_BREAK_HITSTOP_DURATION = 0.04
 local SHIELD_BREAK_HITSTOP_FOV = 66.5
 local SHIELD_BREAK_KICK_FOV = 76.5
@@ -131,6 +137,8 @@ local _shieldBreakRemoteConn: RBXScriptConnection? = nil
 local _shieldBreakRemotesChildConn: RBXScriptConnection? = nil
 local _lastShieldBreakUntil = 0
 local _lastShieldBreakActive = false
+local _synergyAttrConn: RBXScriptConnection? = nil
+local _lastSynergyOverdriveUntil = 0
 local _vfxFolder: Folder? = nil
 local _audioEngineResolved = false
 local _audioEngine: AudioEngineLike? = nil
@@ -3922,6 +3930,304 @@ function CombatVfxController.playShieldBreak(position: Vector3?): ()
 	_triggerShieldBreakVfx(position)
 end
 
+type SynergyRingEntry = {
+	outerRing: Part,
+	innerRing: Part,
+	ringLight: PointLight,
+	active: boolean,
+	startTime: number,
+	duration: number,
+	origin: Vector3,
+	startDiameter: number,
+	endDiameter: number,
+	outerStartColor: Color3,
+	outerEndColor: Color3,
+	innerStartColor: Color3,
+	innerEndColor: Color3,
+}
+
+local _synergyRingPool: { SynergyRingEntry } = {}
+local _synergyRingCursor = 0
+local _synergyRingConn: RBXScriptConnection? = nil
+
+local function _ensureSynergyRingEntry(index: number): SynergyRingEntry
+	local existing = _synergyRingPool[index]
+	if existing then
+		return existing
+	end
+
+	local outerRing = Instance.new("Part")
+	outerRing.Name = string.format("SynergyOverdriveOuterRing_%d", index)
+	outerRing.Shape = Enum.PartType.Cylinder
+	outerRing.Material = Enum.Material.Neon
+	outerRing.Color = Color3.fromRGB(255, 212, 72)
+	outerRing.Anchored = true
+	outerRing.CanCollide = false
+	outerRing.CanQuery = false
+	outerRing.CanTouch = false
+	outerRing.CastShadow = false
+	outerRing.Transparency = 1
+
+	local innerRing = Instance.new("Part")
+	innerRing.Name = string.format("SynergyOverdriveInnerRing_%d", index)
+	innerRing.Shape = Enum.PartType.Cylinder
+	innerRing.Material = Enum.Material.Neon
+	innerRing.Color = Color3.fromRGB(72, 236, 255)
+	innerRing.Anchored = true
+	innerRing.CanCollide = false
+	innerRing.CanQuery = false
+	innerRing.CanTouch = false
+	innerRing.CastShadow = false
+	innerRing.Transparency = 1
+
+	local ringLight = Instance.new("PointLight")
+	ringLight.Name = "SynergyOverdriveRingLight"
+	ringLight.Color = Color3.fromRGB(255, 212, 72)
+	ringLight.Brightness = 0
+	ringLight.Range = 28
+	ringLight.Parent = outerRing
+
+	local entry: SynergyRingEntry = {
+		outerRing = outerRing,
+		innerRing = innerRing,
+		ringLight = ringLight,
+		active = false,
+		startTime = 0,
+		duration = SYNERGY_RING_DURATION,
+		origin = Vector3.zero,
+		startDiameter = 4,
+		endDiameter = 36,
+		outerStartColor = Color3.fromRGB(255, 212, 72),
+		outerEndColor = Color3.fromRGB(72, 236, 255),
+		innerStartColor = Color3.fromRGB(72, 236, 255),
+		innerEndColor = Color3.fromRGB(255, 224, 108),
+	}
+	_synergyRingPool[index] = entry
+	return entry
+end
+
+local function _deactivateSynergyRings(): ()
+	if _synergyRingConn then
+		_synergyRingConn:Disconnect()
+		_synergyRingConn = nil
+	end
+	for _, entry in ipairs(_synergyRingPool) do
+		entry.active = false
+		entry.ringLight.Brightness = 0
+		if entry.outerRing.Parent then
+			entry.outerRing.Parent = nil
+		end
+		if entry.innerRing.Parent then
+			entry.innerRing.Parent = nil
+		end
+	end
+end
+
+local function _startSynergyRingLoop(): ()
+	if _synergyRingConn then
+		return
+	end
+
+	_synergyRingConn = RunService.Heartbeat:Connect(function()
+		local now = os.clock()
+		local anyActive = false
+
+		for _, entry in ipairs(_synergyRingPool) do
+			if entry.active then
+				local elapsed = now - entry.startTime
+				local alpha = math.clamp(elapsed / math.max(0.05, entry.duration), 0, 1)
+				if alpha >= 1 then
+					entry.active = false
+					entry.ringLight.Brightness = 0
+					if entry.outerRing.Parent then
+						entry.outerRing.Parent = nil
+					end
+					if entry.innerRing.Parent then
+						entry.innerRing.Parent = nil
+					end
+				else
+					anyActive = true
+					local eased = 1 - (1 - alpha) * (1 - alpha)
+					local outerDia = entry.startDiameter + (entry.endDiameter - entry.startDiameter) * eased
+					local innerDia = outerDia * 0.70
+					local thickness = math.max(0.10, 0.34 * (1 - alpha * 0.6))
+					local ringCFrame = CFrame.new(entry.origin + Vector3.new(0, alpha * 1.8, 0)) * CFrame.Angles(0, 0, math.rad(90))
+
+					entry.outerRing.Size = Vector3.new(thickness, outerDia, outerDia)
+					entry.outerRing.CFrame = ringCFrame
+					entry.outerRing.Color = entry.outerStartColor:Lerp(entry.outerEndColor, eased)
+					entry.outerRing.Transparency = 0.08 + 0.92 * (alpha * alpha)
+
+					entry.innerRing.Size = Vector3.new(thickness * 0.85, innerDia, innerDia)
+					entry.innerRing.CFrame = ringCFrame * CFrame.new(0, 0.2, 0)
+					entry.innerRing.Color = entry.innerStartColor:Lerp(entry.innerEndColor, eased)
+					entry.innerRing.Transparency = 0.16 + 0.84 * alpha
+
+					entry.ringLight.Brightness = 6 * (1 - alpha)
+					entry.ringLight.Range = 14 + 20 * (1 - alpha)
+					entry.ringLight.Color = entry.outerRing.Color
+				end
+			end
+		end
+
+		if not anyActive and _synergyRingConn then
+			_synergyRingConn:Disconnect()
+			_synergyRingConn = nil
+		end
+	end)
+end
+
+local function _spawnSynergyOverdriveRing(
+	position: Vector3,
+	outerStartColor: Color3,
+	outerEndColor: Color3,
+	innerStartColor: Color3,
+	innerEndColor: Color3,
+	startDiameter: number,
+	endDiameter: number,
+	duration: number
+): ()
+	if _isLowVfx() then
+		return
+	end
+
+	_synergyRingCursor = (_synergyRingCursor % MAX_SYNERGY_RINGS) + 1
+	local entry = _ensureSynergyRingEntry(_synergyRingCursor)
+	local folder = _ensureVfxFolder()
+
+	entry.active = true
+	entry.startTime = os.clock()
+	entry.duration = math.max(0.12, duration)
+	entry.origin = position
+	entry.startDiameter = startDiameter
+	entry.endDiameter = endDiameter
+	entry.outerStartColor = outerStartColor
+	entry.outerEndColor = outerEndColor
+	entry.innerStartColor = innerStartColor
+	entry.innerEndColor = innerEndColor
+
+	local initCFrame = CFrame.new(position) * CFrame.Angles(0, 0, math.rad(90))
+	entry.outerRing.Size = Vector3.new(0.34, startDiameter, startDiameter)
+	entry.outerRing.CFrame = initCFrame
+	entry.outerRing.Color = outerStartColor
+	entry.outerRing.Transparency = 0.08
+	entry.outerRing.Parent = folder
+
+	local innerInitDia = startDiameter * 0.70
+	entry.innerRing.Size = Vector3.new(0.28, innerInitDia, innerInitDia)
+	entry.innerRing.CFrame = initCFrame * CFrame.new(0, 0.2, 0)
+	entry.innerRing.Color = innerStartColor
+	entry.innerRing.Transparency = 0.16
+	entry.innerRing.Parent = folder
+
+	entry.ringLight.Color = outerStartColor
+	entry.ringLight.Brightness = 6
+	entry.ringLight.Range = 34
+
+	_startSynergyRingLoop()
+end
+
+local function _resolveSynergyOrigin(): Vector3
+	local character = _localPlayer.Character
+	if character then
+		local root = character:FindFirstChild("HumanoidRootPart")
+		if root and root:IsA("BasePart") then
+			return root.Position
+		end
+	end
+	return _resolveActiveTitanOrigin()
+end
+
+local function _triggerSynergyOverdriveVfx(): ()
+	local audioEngine = _getAudioEngine()
+	if audioEngine and audioEngine.playSynergyOverdrive then
+		audioEngine.playSynergyOverdrive()
+	end
+
+	if not _isLowVfx() then
+		local origin = _resolveSynergyOrigin()
+		_spawnSynergyOverdriveRing(
+			origin + Vector3.new(0, 0.8, 0),
+			Color3.fromRGB(255, 212, 72),
+			Color3.fromRGB(72, 236, 255),
+			Color3.fromRGB(72, 236, 255),
+			Color3.fromRGB(255, 224, 108),
+			4.5,
+			34,
+			SYNERGY_RING_DURATION
+		)
+		_spawnSynergyOverdriveRing(
+			origin + Vector3.new(0, 2.4, 0),
+			Color3.fromRGB(72, 236, 255),
+			Color3.fromRGB(255, 212, 72),
+			Color3.fromRGB(255, 224, 108),
+			Color3.fromRGB(110, 246, 255),
+			6.0,
+			42,
+			SYNERGY_RING_DURATION + 0.14
+		)
+	end
+
+	if _localPlayer:GetAttribute("DisableCameraShake") ~= true then
+		FeedbackController.shake(0.45, 0.18)
+		local camera = Workspace.CurrentCamera
+		if camera then
+			_fovPulseToken += 1
+			local token = _fovPulseToken
+			if _activeFovTween then
+				_activeFovTween:Cancel()
+				_activeFovTween = nil
+			end
+			camera.FieldOfView = SYNERGY_HITSTOP_FOV
+			task.delay(SYNERGY_HITSTOP_DURATION, function()
+				if token ~= _fovPulseToken then
+					return
+				end
+				local currentCam = Workspace.CurrentCamera
+				if not currentCam then
+					return
+				end
+				local kickTween = TweenService:Create(
+					currentCam,
+					TweenInfo.new(0.08, Enum.EasingStyle.Quad, Enum.EasingDirection.Out),
+					{ FieldOfView = SYNERGY_KICK_FOV }
+				)
+				_activeFovTween = kickTween
+				kickTween:Play()
+				kickTween.Completed:Connect(function()
+					if token ~= _fovPulseToken then
+						return
+					end
+					local restoreCam = Workspace.CurrentCamera
+					if not restoreCam then
+						return
+					end
+					local restoreTween = TweenService:Create(
+						restoreCam,
+						TweenInfo.new(0.18, Enum.EasingStyle.Sine, Enum.EasingDirection.Out),
+						{ FieldOfView = DEFAULT_FOV }
+					)
+					_activeFovTween = restoreTween
+					restoreTween:Play()
+				end)
+			end)
+		end
+	end
+end
+
+local function _handleSynergyOverdriveAttributeChanged(): ()
+	local rawUntil = Workspace:GetAttribute("SynergyOverdriveUntil")
+	if type(rawUntil) ~= "number" or rawUntil <= 0 then
+		_lastSynergyOverdriveUntil = 0
+		return
+	end
+	if rawUntil <= _lastSynergyOverdriveUntil then
+		return
+	end
+	_lastSynergyOverdriveUntil = rawUntil
+	_triggerSynergyOverdriveVfx()
+end
+
 local function _handleShieldBreakAttributeChanged(): ()
 	local rawUntil = Workspace:GetAttribute("ShieldBreakUntil")
 	if type(rawUntil) ~= "number" or rawUntil <= 0 then
@@ -4008,6 +4314,7 @@ function CombatVfxController.init(): ()
 	_staggerRemoteConn = Remotes.get("TitanStaggerState").OnClientEvent:Connect(_handleTitanStaggerState)
 	_stateSyncConn = Remotes.get("StateSync").OnClientEvent:Connect(_handleStateSync)
 	_shieldBreakAttrConn = Workspace:GetAttributeChangedSignal("ShieldBreakUntil"):Connect(_handleShieldBreakAttributeChanged)
+	_synergyAttrConn = Workspace:GetAttributeChangedSignal("SynergyOverdriveUntil"):Connect(_handleSynergyOverdriveAttributeChanged)
 	_connectTitanShieldStateRemote()
 	_telemetryPromptConn = ProximityPromptService.PromptTriggered:Connect(
 		function(prompt: ProximityPrompt, triggeringPlayer: Player)
@@ -4052,6 +4359,10 @@ function CombatVfxController.init(): ()
 			_shieldBreakAttrConn:Disconnect()
 			_shieldBreakAttrConn = nil
 		end
+		if _synergyAttrConn then
+			_synergyAttrConn:Disconnect()
+			_synergyAttrConn = nil
+		end
 		if _shieldBreakRemoteConn then
 			_shieldBreakRemoteConn:Disconnect()
 			_shieldBreakRemoteConn = nil
@@ -4073,6 +4384,18 @@ function CombatVfxController.init(): ()
 			_shieldBreakRingPool[i] = nil :: any
 		end
 		_shieldBreakRingCursor = 0
+		_lastSynergyOverdriveUntil = 0
+		_deactivateSynergyRings()
+		for i, entry in ipairs(_synergyRingPool) do
+			if entry.outerRing.Parent then
+				entry.outerRing:Destroy()
+			end
+			if entry.innerRing.Parent then
+				entry.innerRing:Destroy()
+			end
+			_synergyRingPool[i] = nil :: any
+		end
+		_synergyRingCursor = 0
 		_socketCoreSnapshotInitialized = false
 		table.clear(_lastSocketCoreIds)
 		_lastSocketPromptPos = nil

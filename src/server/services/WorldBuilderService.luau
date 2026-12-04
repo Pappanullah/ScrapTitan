@@ -146,6 +146,20 @@ local SIREN_OVERLOAD_B = Color3.fromRGB(255, 200, 60)
 local SIREN_CRITICAL_A = Color3.fromRGB(255, 38, 62)
 local SIREN_CRITICAL_B = Color3.fromRGB(255, 210, 75)
 
+export type SteamManifoldMode = "Idle" | "Overdrive"
+
+type SteamManifoldEntry = {
+	index: number,
+	valves: { BasePart },
+	light: PointLight,
+}
+
+local _steamManifolds: { SteamManifoldEntry } = {}
+local _steamManifoldMode: SteamManifoldMode = "Idle"
+local MANIFOLD_IDLE_COLOR = Color3.fromRGB(68, 175, 215)
+local MANIFOLD_OVERDRIVE_A = Color3.fromRGB(255, 205, 65)
+local MANIFOLD_OVERDRIVE_B = Color3.fromRGB(70, 245, 255)
+
 export type TelemetryConsoleSnapshot = {
 	active: boolean?,
 	titanName: string?,
@@ -167,6 +181,7 @@ export type TelemetryConsoleSnapshot = {
 	coopSynergyActive: boolean?,
 	coopPlayerCount: number?,
 	coopMultiplier: number?,
+	synergyOverdriveActive: boolean?,
 }
 
 type TelemetryConsoleState = {
@@ -190,6 +205,7 @@ type TelemetryConsoleState = {
 	coopSynergyActive: boolean,
 	coopPlayerCount: number,
 	coopMultiplier: number,
+	synergyOverdriveActive: boolean,
 }
 
 type TelemetryConsoleRefs = {
@@ -236,6 +252,7 @@ local _telemetryState: TelemetryConsoleState = {
 	coopSynergyActive = false,
 	coopPlayerCount = 0,
 	coopMultiplier = 1.0,
+	synergyOverdriveActive = false,
 }
 
 type ArenaStatusPylonEntry = {
@@ -2863,6 +2880,125 @@ local function _buildBlackMarketHub(arena: Folder): ()
 		table.insert(_leaderboardLabels, lbl)
 	end
 
+	-- Overhaul 39: BazaarHoloLeaderboard (am Leaderboard-Standort mit AssetRegistry + prozeduralem Fallback)
+	do
+		local holoBoardPos = Vector3.new(26, hubTopY, TitanConfig.HUB_Z - 3.0)
+		local holoBoardCF = CFrame.lookAt(holoBoardPos, Vector3.new(26, hubTopY, TitanConfig.HUB_Z + 18))
+
+		local holoBoardModel = Instance.new("Model")
+		holoBoardModel.Name = "BazaarHoloLeaderboard"
+		holoBoardModel.Parent = hub
+
+		local procHoloBoard = Instance.new("Model")
+		procHoloBoard.Name = "ProceduralBazaarHoloLeaderboard"
+		procHoloBoard.Parent = holoBoardModel
+
+		_makePart({
+			name = "HoloBoardBase",
+			size = Vector3.new(4.2, 0.5, 2.2),
+			cf = holoBoardCF * CFrame.new(0, 0.25, 0),
+			color = steelDark,
+			material = Enum.Material.DiamondPlate,
+			parent = procHoloBoard,
+		})
+		_makePart({
+			name = "HoloBoardEmitter",
+			size = Vector3.new(3.0, 0.25, 1.2),
+			cf = holoBoardCF * CFrame.new(0, 0.62, 0),
+			color = Color3.fromRGB(0, 225, 255),
+			material = Enum.Material.Neon,
+			parent = procHoloBoard,
+			canCollide = false,
+		})
+		_makePart({
+			name = "HoloBoardFrame",
+			size = Vector3.new(3.8, 2.6, 0.22),
+			cf = holoBoardCF * CFrame.new(0, 2.35, 0),
+			color = brassAccent,
+			material = Enum.Material.Metal,
+			parent = procHoloBoard,
+			canCollide = false,
+		})
+		local holoPane = _makePart({
+			name = "HoloBoardProjection",
+			size = Vector3.new(3.4, 2.2, 0.12),
+			cf = holoBoardCF * CFrame.new(0, 2.35, 0),
+			color = Color3.fromRGB(65, 225, 255),
+			material = Enum.Material.Neon,
+			parent = procHoloBoard,
+			canCollide = false,
+			transparency = 0.35,
+		})
+		holoPane.CanQuery = false
+
+		local holoBoardLight = Instance.new("PointLight")
+		holoBoardLight.Name = "BazaarHoloLeaderboardLight"
+		holoBoardLight.Color = Color3.fromRGB(0, 225, 255)
+		holoBoardLight.Brightness = 1.2
+		holoBoardLight.Range = 16
+		holoBoardLight.Parent = holoPane
+
+		if AssetRegistry.cloneVisual(AssetRegistry.NAMES.BazaarHoloLeaderboard, holoBoardCF, holoBoardModel) then
+			_hideModelParts(procHoloBoard)
+		end
+	end
+
+	-- Overhaul 39: TitanDebrisCrusher (am Bazaar-Rand mit AssetRegistry + prozeduralem Fallback)
+	do
+		local crusherPos = Vector3.new(33.5, hubTopY, TitanConfig.HUB_Z + 12)
+		local crusherCF = CFrame.lookAt(crusherPos, Vector3.new(0, hubTopY, TitanConfig.HUB_Z + 12))
+
+		local crusherModel = Instance.new("Model")
+		crusherModel.Name = "TitanDebrisCrusher"
+		crusherModel.Parent = hub
+
+		local procCrusher = Instance.new("Model")
+		procCrusher.Name = "ProceduralTitanDebrisCrusher"
+		procCrusher.Parent = crusherModel
+
+		_makePart({
+			name = "CrusherPlinth",
+			size = Vector3.new(5.6, 1.0, 4.8),
+			cf = crusherCF * CFrame.new(0, 0.5, 0),
+			color = steelDark,
+			material = Enum.Material.DiamondPlate,
+			parent = procCrusher,
+		})
+		_makePart({
+			name = "CrusherHopper",
+			size = Vector3.new(4.8, 2.8, 4.0),
+			cf = crusherCF * CFrame.new(0, 2.4, 0),
+			color = steelMid,
+			material = Enum.Material.Metal,
+			parent = procCrusher,
+		})
+		for _, rx in ipairs({ -1.1, 1.1 }) do
+			_makePart({
+				name = "CrusherRoller",
+				size = Vector3.new(1.2, 1.2, 3.2),
+				cf = crusherCF * CFrame.new(rx, 3.4, 0) * CFrame.Angles(math.rad(90), 0, 0),
+				color = brassAccent,
+				material = Enum.Material.Metal,
+				parent = procCrusher,
+				shape = Enum.PartType.Cylinder,
+			})
+		end
+		local crusherBeacon = _makePart({
+			name = "CrusherStatusStrip",
+			size = Vector3.new(4.9, 0.25, 0.3),
+			cf = crusherCF * CFrame.new(0, 3.85, -2.05),
+			color = Color3.fromRGB(255, 175, 45),
+			material = Enum.Material.Neon,
+			parent = procCrusher,
+			canCollide = false,
+		})
+		crusherBeacon.CanQuery = false
+
+		if AssetRegistry.cloneVisual(AssetRegistry.NAMES.TitanDebrisCrusher, crusherCF, crusherModel) then
+			_hideModelParts(procCrusher)
+		end
+	end
+
 	-- Stand 5: Interaktives Weekly Contract Board Terminal (direkt neben Booth_Leaderboard)
 	local terminalBasePos = Vector3.new(32.0, hubTopY, TitanConfig.HUB_Z - 0.5)
 	local terminalCF = CFrame.new(terminalBasePos) * CFrame.Angles(0, math.rad(-24), 0)
@@ -5255,6 +5391,96 @@ local function _buildWorld(): ()
 		})
 	end
 
+	-- Overhaul 39: PitSteamPipeManifold_1..4 zwischen den 4 Steam Geysers
+	table.clear(_steamManifolds)
+	_steamManifoldMode = "Idle"
+	for mIdx = 1, 4 do
+		local mAng = ((mIdx - 1) / 4) * math.pi * 2
+		local mPos = Vector3.new(
+			math.cos(mAng) * 48.5,
+			STEAM_GEYSER_Y,
+			math.sin(mAng) * 48.5
+		)
+		local mCF = CFrame.lookAt(mPos, Vector3.new(0, STEAM_GEYSER_Y, 0))
+
+		local manifoldModel = Instance.new("Model")
+		manifoldModel.Name = "PitSteamPipeManifold_" .. tostring(mIdx)
+		manifoldModel.Parent = arena
+
+		local procManifold = Instance.new("Model")
+		procManifold.Name = "ProceduralPitSteamPipeManifold"
+		procManifold.Parent = manifoldModel
+
+		_makePart({
+			name = "ManifoldPlinth",
+			size = Vector3.new(5.2, 0.8, 3.2),
+			cf = mCF * CFrame.new(0, 0.4, 0),
+			color = Color3.fromRGB(36, 42, 52),
+			material = Enum.Material.DiamondPlate,
+			parent = procManifold,
+		})
+		_makePart({
+			name = "ManifoldHeader",
+			size = Vector3.new(4.4, 1.4, 1.8),
+			cf = mCF * CFrame.new(0, 1.5, 0),
+			color = Color3.fromRGB(58, 66, 78),
+			material = Enum.Material.Metal,
+			parent = procManifold,
+		})
+
+		local valves: { BasePart } = {}
+		for _, vx in ipairs({ -1.4, 0, 1.4 }) do
+			_makePart({
+				name = "ManifoldPipe",
+				size = Vector3.new(0.85, 2.2, 0.85),
+				cf = mCF * CFrame.new(vx, 3.1, 0),
+				color = Color3.fromRGB(72, 80, 94),
+				material = Enum.Material.Metal,
+				parent = procManifold,
+			})
+			local valveRing = _makePart({
+				name = "ManifoldValveGlow",
+				size = Vector3.new(1.05, 0.35, 1.05),
+				cf = mCF * CFrame.new(vx, 3.6, 0),
+				color = MANIFOLD_IDLE_COLOR,
+				material = Enum.Material.Neon,
+				parent = procManifold,
+				canCollide = false,
+			})
+			valveRing.CanQuery = false
+			table.insert(valves, valveRing)
+		end
+
+		local manifoldLightAnchor = _makePart({
+			name = "ManifoldLightAnchor",
+			size = Vector3.new(0.4, 0.4, 0.4),
+			cf = mCF * CFrame.new(0, 4.0, 0),
+			color = MANIFOLD_IDLE_COLOR,
+			material = Enum.Material.SmoothPlastic,
+			parent = manifoldModel,
+			canCollide = false,
+			transparency = 1,
+		})
+		manifoldLightAnchor.CanQuery = false
+
+		local manifoldLight = Instance.new("PointLight")
+		manifoldLight.Name = "ManifoldLight"
+		manifoldLight.Color = MANIFOLD_IDLE_COLOR
+		manifoldLight.Brightness = 0.7
+		manifoldLight.Range = 18
+		manifoldLight.Parent = manifoldLightAnchor
+
+		if AssetRegistry.cloneVisual(AssetRegistry.NAMES.PitSteamPipeManifold, mCF, manifoldModel) then
+			_hideModelParts(procManifold)
+		end
+
+		table.insert(_steamManifolds, {
+			index = mIdx,
+			valves = valves,
+			light = manifoldLight,
+		})
+	end
+
 	-- Overhaul 38: DockUpgradeWorkbench an den Spieler-Docks
 	do
 		local wbPos = Vector3.new(12, TitanConfig.DOCK_HEIGHT, -122)
@@ -6270,6 +6496,9 @@ function WorldBuilderService.updateTelemetryConsoleDisplay(snapshot: TelemetryCo
 	if snapshot.coopMultiplier ~= nil then
 		_telemetryState.coopMultiplier = snapshot.coopMultiplier
 	end
+	if snapshot.synergyOverdriveActive ~= nil then
+		_telemetryState.synergyOverdriveActive = snapshot.synergyOverdriveActive
+	end
 
 	local refs = _telemetryConsoleRefs
 	if not refs or not refs.hpFill.Parent then
@@ -6386,7 +6615,10 @@ function WorldBuilderService.updateTelemetryConsoleDisplay(snapshot: TelemetryCo
 
 	local coopText: string
 	local coopColor: Color3
-	if state.coopSynergyActive and state.coopPlayerCount >= 2 then
+	if state.synergyOverdriveActive then
+		coopText = "SYNERGY +25%!"
+		coopColor = Color3.fromRGB(255, 205, 65)
+	elseif state.coopSynergyActive and state.coopPlayerCount >= 2 then
 		coopText = string.format("CO-OP: %.1f× (%d)", state.coopMultiplier, state.coopPlayerCount)
 		coopColor = Color3.fromRGB(90, 235, 190)
 	else
@@ -6592,6 +6824,25 @@ function WorldBuilderService.setHazardSirensActive(mode: HazardSirenMode): ()
 	end
 end
 
+function WorldBuilderService.setSteamManifoldState(mode: SteamManifoldMode): ()
+	_steamManifoldMode = mode
+	local color = if mode == "Overdrive" then MANIFOLD_OVERDRIVE_A else MANIFOLD_IDLE_COLOR
+	local brightness = if mode == "Overdrive" then 2.2 else 0.7
+	local range = if mode == "Overdrive" then 26 else 18
+	for _, entry in ipairs(_steamManifolds) do
+		for _, valve in ipairs(entry.valves) do
+			if valve.Parent then
+				valve.Color = color
+			end
+		end
+		if entry.light.Parent then
+			entry.light.Color = color
+			entry.light.Brightness = brightness
+			entry.light.Range = range
+		end
+	end
+end
+
 function WorldBuilderService.init(): ()
 	_buildWorld()
 	WorldBuilderService.setRailgunCapacitorState("Ready")
@@ -6629,6 +6880,22 @@ function WorldBuilderService.init(): ()
 			for _, node in ipairs(_resonanceNodes) do
 				node.core.Color = pulseColor
 				node.light.Color = pulseColor
+			end
+		end
+		if _steamManifoldMode == "Overdrive" then
+			local alpha = 0.5 + 0.5 * math.sin(os.clock() * 8)
+			local pulseColor = MANIFOLD_OVERDRIVE_A:Lerp(MANIFOLD_OVERDRIVE_B, alpha)
+			local brightness = 1.8 + alpha * 1.1
+			for _, entry in ipairs(_steamManifolds) do
+				for _, valve in ipairs(entry.valves) do
+					if valve.Parent then
+						valve.Color = pulseColor
+					end
+				end
+				if entry.light.Parent then
+					entry.light.Color = pulseColor
+					entry.light.Brightness = brightness
+				end
 			end
 		end
 		local overchargePulse: Color3? = nil

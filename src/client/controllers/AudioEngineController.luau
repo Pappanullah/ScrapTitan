@@ -1113,6 +1113,31 @@ function AudioEngineController.playShieldBreak(position: Vector3?): ()
 	end
 end
 
+function AudioEngineController.playSynergyOverdrive(): ()
+	if _isAudioMuted() or not _running then
+		return
+	end
+
+	AudioEngineController.pulseHaptic(0.75, 0.20)
+
+	-- Gold-cyan synergy overdrive surge + rising harmonic chime (built-in rbxasset://sounds/ only)
+	_playTweened2DSound("SynergyOverdriveSurge", SOUND_BASS, 0.48, 0.72, 1.35, 0.55, 1.3, {
+		pitchOctave = 1.15,
+		reverbWetLevel = -6,
+	})
+	_playTweened2DSound("SynergyOverdriveShimmer", SOUND_PING, 0.38, 1.45, 2.35, 0.45, 1.0, {
+		reverbWetLevel = -4,
+	})
+	_playOneShot2DSound(SOUND_ROCKET, 0.24, 1.55, 0.9, 0.14)
+
+	task.delay(0.12, function()
+		if _isAudioMuted() or not _running then
+			return
+		end
+		_playOneShot2DSound(SOUND_PING, 0.28, 2.50, 0.55)
+	end)
+end
+
 function AudioEngineController.init(): ()
 	if _initialized then
 		return

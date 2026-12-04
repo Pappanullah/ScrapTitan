@@ -4,9 +4,14 @@ layer: docs
 status: active
 ---
 
-# ScrapTitan Overhaul Log (18–38)
+# ScrapTitan Overhaul Log (18–39)
 
-> Chronological architecture log of AAA Overhauls 18 through 38. Return to [[00_Dashboard]].
+> Chronological architecture log of AAA Overhauls 18 through 39. Return to [[00_Dashboard]].
+
+## Overhaul 39 — Co-op Synergy Overdrive („SALVAGE LINK 2.0“), Steam Manifold Sync & 79 Blender PBR Assets
+- **Co-op Synergy Overdrive & Steam Manifolds:** Placed `PitSteamPipeManifold_1..4` (`setSteamManifoldState`), `BazaarHoloLeaderboard`, and `TitanDebrisCrusher` in [[WorldBuilderService]]; added server-authoritative `SYNERGY OVERDRIVE` (`12.0s` `+25%` damage/salvage speed, `+15%` cash, `20.0s` cooldown, Co-op/Extraction/Solo-Aerial triggers) across [[SalvageService]] and [[CoopExtractionService]], plus `O39_SMOKE_PASS` in [[AdminTestService]].
+- **Synergy HUD & VFX/Audio:** Added `SynergyOverdrivePill` (`⚡ SYNERGY OVERDRIVE +25%`) + `combatTrayScale` in [[MainHud]] and pooled Gold-Cyan `SynergyRing` (`MAX_SYNERGY_RINGS = 12 <= 24`, `LowVfxMode`/`DisableCameraShake`-guarded) + `playSynergyOverdrive()` (`rbxasset://sounds/`, `MuteAudio`-guarded) in [[CombatVfxController]] and [[AudioEngineController]].
+- **79 Blender PBR Assets:** Modeled and exported `TitanCoolingTower.fbx`, `DockDroneLandingPad.fbx`, and `PitEmergencyCatwalkGate.fbx` via Blender 5.3 MCP and registered them in [[AssetRegistry]] and [[Blender_Assets_Overview]].
 
 ## Overhaul 38 — Shield Generator Break +20%, Hazard Siren Beacons & 76 Blender PBR Assets
 - **Shield Generator Break & Hazard Sirens:** Placed `TitanOverloadShieldGen_1..3` (`setShieldGeneratorState`), `PitHazardSirenBeacon_1..4` (`setHazardSirensActive` for `Idle`/`Overload`/`Critical`), and `DockUpgradeWorkbench` in [[WorldBuilderService]], synced unidirectionally from [[TitanShieldService]] (`6.0s` `+20%` stackable Shield Break window), [[SalvageService]], and [[OverloadPhaseService]], plus `O38_SMOKE_PASS` in [[AdminTestService]].

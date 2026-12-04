@@ -44,6 +44,20 @@ local _staggerExtendedOnce = false
 local _executionActiveUntil = 0
 local _executionToken = 0
 
+local SYNERGY_OVERDRIVE_DURATION = 12.0
+local SYNERGY_OVERDRIVE_COOLDOWN = 20.0
+local SYNERGY_CUT_WINDOW = 4.0
+local _synergyOverdriveUntil = 0
+local _synergyOverdriveCooldownUntil = 0
+local _synergyOverdriveToken = 0
+local _recentCutPlayers: { [Player]: number } = {}
+
+local function _setSteamManifoldState(mode: "Idle" | "Overdrive"): ()
+	if type((WorldBuilderService :: any).setSteamManifoldState) == "function" then
+		(WorldBuilderService :: any).setSteamManifoldState(mode)
+	end
+end
+
 local function _pushTelemetryConsoleState(): ()
 	local now = os.clock()
 	local coopCount = 0
@@ -65,6 +79,7 @@ local function _pushTelemetryConsoleState(): ()
 		coopSynergyActive = coopCount >= 2,
 		coopPlayerCount = coopCount,
 		coopMultiplier = coopMult,
+		synergyOverdriveActive = now < _synergyOverdriveUntil,
 	})
 end
 
@@ -176,7 +191,60 @@ local function _resetStaggerState(): ()
 		}
 		Remotes.get("TitanStaggerState"):FireAllClients(payload)
 	end
+	SalvageService.resetSynergyOverdrive()
 	_pushTelemetryConsoleState()
+end
+
+function SalvageService.isSynergyOverdriveActive(): boolean
+	return os.clock() < _synergyOverdriveUntil
+end
+
+function SalvageService.resetSynergyOverdrive(): ()
+	local wasActive = os.clock() < _synergyOverdriveUntil
+	_synergyOverdriveToken += 1
+	_synergyOverdriveUntil = 0
+	_synergyOverdriveCooldownUntil = 0
+	table.clear(_recentCutPlayers)
+	Workspace:SetAttribute("SynergyOverdriveUntil", 0)
+	_setSteamManifoldState("Idle")
+	if wasActive then
+		_pushTelemetryConsoleState()
+	end
+end
+
+function SalvageService.triggerSynergyOverdrive(reason: string): boolean
+	local now = os.clock()
+	if now < _synergyOverdriveUntil or now < _synergyOverdriveCooldownUntil then
+		return false
+	end
+
+	_synergyOverdriveToken += 1
+	local token = _synergyOverdriveToken
+	_synergyOverdriveUntil = now + SYNERGY_OVERDRIVE_DURATION
+	_synergyOverdriveCooldownUntil = now + SYNERGY_OVERDRIVE_COOLDOWN
+	Workspace:SetAttribute("SynergyOverdriveUntil", _synergyOverdriveUntil)
+	_setSteamManifoldState("Overdrive")
+	_pushTelemetryConsoleState()
+
+	Remotes.get("ActionFeed"):FireAllClients({
+		text = string.format(
+			"⚡ SALVAGE LINK 2.0! SYNERGY OVERDRIVE (%s) — +25%% SCHADEN & +15%% CASH (%.0fs)!",
+			reason,
+			SYNERGY_OVERDRIVE_DURATION
+		),
+		color = Color3.fromRGB(255, 210, 75),
+	})
+
+	task.delay(SYNERGY_OVERDRIVE_DURATION, function()
+		if _synergyOverdriveToken == token then
+			_synergyOverdriveUntil = 0
+			Workspace:SetAttribute("SynergyOverdriveUntil", 0)
+			_setSteamManifoldState("Idle")
+			_pushTelemetryConsoleState()
+		end
+	end)
+
+	return true
 end
 
 function SalvageService.isStaggerActive(): boolean
@@ -439,7 +507,11 @@ function SalvageService.extendAerialWindow(player: Player, bonusSec: number, sou
 end
 
 function SalvageService.init(): ()
+	Workspace:SetAttribute("SynergyOverdriveUntil", 0)
 	TitanSpawnerService.setOnTitanRespawnHandler(_resetStaggerState)
+	CoopExtractionService.setOnSynergyActiveHandler(function(playerCount: number)
+		SalvageService.triggerSynergyOverdrive(string.format("%d Spieler Co-op", playerCount))
+	end)
 	if type((WorldBuilderService :: any).setAerialBoosterRingHandler) == "function" then
 		(WorldBuilderService :: any).setAerialBoosterRingHandler(function(player: Player, _ringPart: BasePart)
 			SalvageService.extendAerialWindow(player, 2.2, "BoosterRing")
@@ -598,6 +670,9 @@ function SalvageService.init(): ()
 			if TitanShieldService.isShieldBreakActive() then
 				damage *= 1.20
 			end
+			if SalvageService.isSynergyOverdriveActive() then
+				damage *= 1.25
+			end
 			if OverloadPhaseService.isActive() and hrp and hrp:IsA("BasePart") then
 				local dx = hrp.Position.X - TitanConfig.PIT_CENTER.X
 				local dz = hrp.Position.Z - TitanConfig.PIT_CENTER.Z
@@ -613,14 +688,38 @@ function SalvageService.init(): ()
 
 		if hitAccepted then
 			AnalyticsService.logOnboardingStep(player, 2, "FirstCut")
+			_recentCutPlayers[player] = now
+			local activeCutters = 0
+			for cutter, cutAt in pairs(_recentCutPlayers) do
+				if (now - cutAt) <= SYNERGY_CUT_WINDOW and cutter.Parent == Players then
+					activeCutters += 1
+				else
+					_recentCutPlayers[cutter] = nil
+				end
+			end
+			if activeCutters >= 2 then
+				SalvageService.triggerSynergyOverdrive("Co-op Schnitt")
+			elseif isAerial and (aerialChain or 0) >= 3 and OverloadPhaseService.isActive() then
+				SalvageService.triggerSynergyOverdrive("Solo Overload Aerial ×3")
+			end
+
 			if detached then
 				PlayerDataService.addCombo(player)
 				PlayerDataService.addSeasonXp(player, 12)
 				QuestService.recordProgress(player, "CutParts8", 1)
+				local synergyActive = SalvageService.isSynergyOverdriveActive()
+				if synergyActive then
+					local partVal = (targetPart:GetAttribute("Value") :: number?) or 20
+					local synergyCashBonus = math.max(2, math.round(partVal * 0.15))
+					PlayerDataService.addCash(player, synergyCashBonus)
+				end
 				if isAerial then
 					local chain = aerialChain or 1
 					local baseVal = (targetPart:GetAttribute("Value") :: number?) or 20
 					local aerialBonus = math.max(5, math.round(baseVal * detachBonusPct))
+					if synergyActive then
+						aerialBonus = math.round(aerialBonus * 1.15)
+					end
 					PlayerDataService.addCash(player, aerialBonus)
 					if chain >= 3 then
 						Remotes.get("ActionFeed"):FireAllClients({
@@ -776,6 +875,7 @@ function SalvageService.init(): ()
 		_aerialChainCount[player] = nil
 		_aerialChainExpiresAt[player] = nil
 		_breachCooldown[player] = nil
+		_recentCutPlayers[player] = nil
 		if _lastBreachPlayer == player then
 			_lastBreachPlayer = nil
 			_lastBreachName = nil

@@ -20,6 +20,7 @@ local _initialized = false
 local _synergyActive = false
 local _playerMultipliers: { [Player]: number } = {}
 local _playerLuckBonuses: { [Player]: number } = {}
+local _onSynergyActiveHandler: ((playerCount: number) -> ())? = nil
 
 local function _clearSynergy(): ()
 	table.clear(_playerMultipliers)
@@ -83,6 +84,10 @@ local function _scanPitSynergy(): ()
 			}
 			Remotes.get("ActionFeed"):FireAllClients(feedPayload)
 		end
+
+		if _onSynergyActiveHandler then
+			_onSynergyActiveHandler(count)
+		end
 	else
 		_clearSynergy()
 	end
@@ -94,6 +99,10 @@ end
 
 function CoopExtractionService.getSynergyLuckBonus(player: Player): number
 	return _playerLuckBonuses[player] or 0
+end
+
+function CoopExtractionService.setOnSynergyActiveHandler(handler: (playerCount: number) -> ()): ()
+	_onSynergyActiveHandler = handler
 end
 
 function CoopExtractionService.init(): ()

@@ -3,14 +3,14 @@ tags: [service, server]
 layer: server
 status: active
 source: src/server/services/SalvageService.luau
-loc: 788
+loc: 888
 security_audit: true
 player_removing_cleanup: true
 ---
 
 # SalvageService
 
-> **Layer:** Server Service | **Source:** `src/server/services/SalvageService.luau` | **LOC:** 788 | **Dashboard:** [[00_Dashboard]]
+> **Layer:** Server Service | **Source:** `src/server/services/SalvageService.luau` | **LOC:** 888 | **Dashboard:** [[00_Dashboard]]
 
 ## Security & Lifecycle
 
@@ -59,6 +59,9 @@ player_removing_cleanup: true
 
 ## Public API
 
+- `SalvageService.isSynergyOverdriveActive()`
+- `SalvageService.resetSynergyOverdrive()`
+- `SalvageService.triggerSynergyOverdrive()`
 - `SalvageService.isStaggerActive()`
 - `SalvageService.damageTitanPartWithExecution()`
 - `SalvageService.triggerRailgunOvercharge()`
