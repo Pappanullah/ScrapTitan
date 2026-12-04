@@ -2,9 +2,9 @@
 tags: [asset, blender, design]
 layer: assets
 status: active
-fbx_count: 86
+fbx_count: 89
 imported_count: 25
-pending_count: 61
+pending_count: 64
 ---
 
 # Blender Assets Overview
@@ -15,10 +15,10 @@ pending_count: 61
 
 | Metric | Count |
 | :--- | ---: |
-| Total `.fbx` Files on Disk | **86** |
-| Mapped in `docs/ASSET_IMPORT_MAP.md` | **86** |
+| Total `.fbx` Files on Disk | **89** |
+| Mapped in `docs/ASSET_IMPORT_MAP.md` | **89** |
 | Imported into Roblox Studio | **25** |
-| Pending Batch Import | **61** |
+| Pending Batch Import | **64** |
 
 ## Asset Import Table
 
@@ -110,6 +110,9 @@ pending_count: 61
 | `PitMagneticArcCoil.fbx` | `PitMagneticArcCoil` | [[WorldBuilderService]] / [[PitRailgunService]] | Magnetische Pit-Lichtbogenspule mit Oktogon-Sockel, 3 Kupfer-Induktionsspulen, Messing-Busbars & Cyan-Plasmakern | ⏳ Batch-Import ausstehend (61/86) |
 | `DockScrapConveyorChute.fbx` | `DockScrapConveyorChute` | [[WorldBuilderService]] / [[DockService]] | Industrielle Schrott-Förder-Rutsche mit 4 Stützbeinen, 4 Rollen, Einlauftrichter & Amber-Warnleuchte | ⏳ Batch-Import ausstehend (61/86) |
 | `BazaarNeonSignBanner.fbx` | `BazaarNeonSignBanner` | [[WorldBuilderService]] | Zweipfosten-Bazaar-Leuchtschild mit Messing-Rahmen, Cyan/Gold-Neon-Elementen & Doppel-Spotlights | ⏳ Batch-Import ausstehend (61/86) |
+| `ArenaSkyCraneBoom.fbx` | `ArenaSkyCraneBoom` | [[WorldBuilderService]] | Schwerer Arena-Himmelskran-Ausleger mit Oktogon-Sockel, Drehkranz, Gegengewicht, Hydraulikzylindern & Warnleuchte | ⏳ Batch-Import ausstehend (64/89) |
+| `PitEmergencyJumpPad.fbx` | `PitEmergencyJumpPad` | [[WorldBuilderService]] | Industrielles Pit-Notfall-Sprungpad mit Oktogon-Sockel, Eckankern, Hydraulik-Kolben, Cyan-Kondensatorring & Status-Beacon | ⏳ Batch-Import ausstehend (64/89) |
+| `HubMasterControlArch.fbx` | `HubMasterControlArch` | [[WorldBuilderService]] | Monumentaler Hub-Kontroll-Torbogen mit Doppel-Pfeilern, Kupfer-Kabeltrassen, Holo-Banner-Kern & Spotlights | ⏳ Batch-Import ausstehend (64/89) |
 
 ## Related Systems
 

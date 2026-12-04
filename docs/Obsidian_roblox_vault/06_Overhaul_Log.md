@@ -4,9 +4,14 @@ layer: docs
 status: active
 ---
 
-# ScrapTitan Overhaul Log (18–42)
+# ScrapTitan Overhaul Log (18–43)
 
-> Chronological architecture log of AAA Overhauls 18 through 42. Return to [[00_Dashboard]].
+> Chronological architecture log of AAA Overhauls 18 through 43. Return to [[00_Dashboard]].
+
+## Overhaul 43 — Magnetic Surge Aerial Hazard, Conveyor Chutes & 89 Blender PBR Assets
+- **Magnetic Surge Hazard & World Hooks:** Placed `PitMagneticArcCoil_1..4` (`setMagneticArcCoilsState`), `DockScrapConveyorChute_1..12`, and `BazaarNeonSignBanner_1..2` in [[WorldBuilderService]]; added periodic `Charging`/`Surge` overload cycle (`+20%` aerial/catwalk damage, fair ground impulse) across [[OverloadPhaseService]] and [[SalvageService]], plus `O43_SMOKE_PASS` in [[AdminTestService]].
+- **Magnetic Surge HUD & VFX/Audio:** Added `_initMagneticSurgeBanner` in [[MainHud]] and pooled Cyan-Violet `MagneticArc`s (`MAX_MAGNETIC_ARCS = 8 <= 24`, `LowVfxMode`/`DisableCameraShake`-guarded) + `playMagneticSurge()` (`rbxasset://sounds/`, `MuteAudio`-guarded) in [[CombatVfxController]] and [[AudioEngineController]].
+- **89 Blender PBR Assets:** Modeled and exported `ArenaSkyCraneBoom.fbx`, `PitEmergencyJumpPad.fbx`, and `HubMasterControlArch.fbx` via Blender 5.3 MCP and registered them in [[AssetRegistry]] and [[Blender_Assets_Overview]].
 
 ## Overhaul 42 — Monument Prestige Pedestal, Server Milestone Buff & 86 Blender PBR Assets
 - **Monument Prestige Pedestal & Server Buff:** Placed `BazaarPrestigePedestal_1..2` (`MonumentPrestigeGui` `LightInfluence = 0`, `MonumentPrestigePrompt` with `setMonumentPrestigeHandler` & `updateMonumentPrestigeDisplay`) in [[WorldBuilderService]]; every 3rd Titan kill or milestone monument interaction triggers a server-wide `45.0s` `+15%` Cash / `+10%` Salvage-Speed buff across [[SalvageService]] and [[DockTrophyService]], plus `O42_SMOKE_PASS` in [[AdminTestService]].

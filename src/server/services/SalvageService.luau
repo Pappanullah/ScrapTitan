@@ -891,6 +891,12 @@ function SalvageService.init(): ()
 					damage *= 1.25
 				end
 			end
+			if
+				Workspace:GetAttribute("MagneticSurgeState") == "Surge"
+				and (isAerial or (hrp ~= nil and hrp:IsA("BasePart") and hrp.Position.Y >= (TitanConfig.DOCK_HEIGHT - 2)))
+			then
+				damage *= 1.20
+			end
 			hitAccepted, detached, hpRatio, isCrit =
 				SalvageService.damageTitanPartWithExecution(player, targetPart, damage)
 		end

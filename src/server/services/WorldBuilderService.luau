@@ -164,6 +164,21 @@ type SteamManifoldEntry = {
 	light: PointLight,
 }
 
+export type MagneticArcCoilMode = "Idle" | "Charging" | "Surge"
+
+type MagneticArcCoilEntry = {
+	index: number,
+	coils: { BasePart },
+	light: PointLight,
+}
+
+local _magneticArcCoils: { MagneticArcCoilEntry } = {}
+local _magneticArcCoilMode: MagneticArcCoilMode = "Idle"
+local ARC_COIL_IDLE_COLOR = Color3.fromRGB(55, 115, 145)
+local ARC_COIL_CHARGING_COLOR = Color3.fromRGB(255, 175, 45)
+local ARC_COIL_SURGE_A = Color3.fromRGB(0, 235, 255)
+local ARC_COIL_SURGE_B = Color3.fromRGB(165, 95, 255)
+
 local _steamManifolds: { SteamManifoldEntry } = {}
 local _steamManifoldMode: SteamManifoldMode = "Idle"
 local MANIFOLD_IDLE_COLOR = Color3.fromRGB(68, 175, 215)
@@ -3302,6 +3317,94 @@ local function _buildBlackMarketHub(arena: Folder): ()
 				light = pedLight,
 			})
 		end
+
+		-- Overhaul 43: BazaarNeonSignBanner_1..2 im Bazaar Hub
+		local bannerOffsets = { -11.5, 11.5 }
+		for bannerIdx, offsetX in ipairs(bannerOffsets) do
+			local bannerCF = monumentCF * CFrame.new(offsetX, 0, 2.5)
+			local bannerModel = Instance.new("Model")
+			bannerModel.Name = "BazaarNeonSignBanner_" .. tostring(bannerIdx)
+			bannerModel.Parent = hub
+
+			local procBanner = Instance.new("Model")
+			procBanner.Name = "ProceduralBazaarNeonSignBanner_" .. tostring(bannerIdx)
+			procBanner.Parent = bannerModel
+
+			for _, postX in ipairs({ -2.2, 2.2 }) do
+				_makePart({
+					name = "NeonBannerPost",
+					size = Vector3.new(0.45, 7.2, 0.45),
+					cf = bannerCF * CFrame.new(postX, 3.6, 0),
+					color = steelDark,
+					material = Enum.Material.Metal,
+					parent = procBanner,
+				})
+			end
+			_makePart({
+				name = "NeonBannerFrame",
+				size = Vector3.new(5.2, 2.5, 0.35),
+				cf = bannerCF * CFrame.new(0, 5.8, 0),
+				color = Color3.fromRGB(18, 24, 34),
+				material = Enum.Material.SmoothPlastic,
+				parent = procBanner,
+			})
+			local neonTrim = _makePart({
+				name = "NeonBannerTrim",
+				size = Vector3.new(5.4, 2.7, 0.18),
+				cf = bannerCF * CFrame.new(0, 5.8, 0.02),
+				color = if bannerIdx == 1 then Color3.fromRGB(0, 235, 255) else Color3.fromRGB(255, 175, 45),
+				material = Enum.Material.Neon,
+				parent = procBanner,
+				canCollide = false,
+			})
+			neonTrim.CanQuery = false
+
+			if AssetRegistry.cloneVisual(AssetRegistry.NAMES.BazaarNeonSignBanner, bannerCF, bannerModel) then
+				_hideModelParts(procBanner)
+			end
+
+			local bannerScreen = _makePart({
+				name = "BazaarNeonBannerScreen_" .. tostring(bannerIdx),
+				size = Vector3.new(4.8, 2.1, 0.12),
+				cf = bannerCF * CFrame.new(0, 5.8, -0.22),
+				color = Color3.fromRGB(10, 14, 22),
+				material = Enum.Material.SmoothPlastic,
+				parent = bannerModel,
+				canCollide = false,
+			})
+			bannerScreen.CanQuery = false
+
+			local bannerLight = Instance.new("PointLight")
+			bannerLight.Name = "BazaarNeonBannerLight"
+			bannerLight.Color = if bannerIdx == 1 then Color3.fromRGB(0, 235, 255) else Color3.fromRGB(255, 175, 45)
+			bannerLight.Brightness = 1.4
+			bannerLight.Range = 16
+			bannerLight.Parent = bannerScreen
+
+			local bannerGui = Instance.new("SurfaceGui")
+			bannerGui.Name = "BazaarNeonBannerGui"
+			bannerGui.Face = Enum.NormalId.Front
+			bannerGui.LightInfluence = 0
+			bannerGui.SizingMode = Enum.SurfaceGuiSizingMode.PixelsPerStud
+			bannerGui.PixelsPerStud = 50
+			bannerGui.Parent = bannerScreen
+
+			local bannerFrame = Instance.new("Frame")
+			bannerFrame.Size = UDim2.fromScale(1, 1)
+			bannerFrame.BackgroundColor3 = Color3.fromRGB(10, 14, 22)
+			bannerFrame.BorderSizePixel = 0
+			bannerFrame.Parent = bannerGui
+
+			local bannerLbl = Instance.new("TextLabel")
+			bannerLbl.Size = UDim2.fromScale(0.94, 0.86)
+			bannerLbl.Position = UDim2.fromScale(0.03, 0.07)
+			bannerLbl.BackgroundTransparency = 1
+			bannerLbl.Font = Enum.Font.GothamBlack
+			bannerLbl.TextScaled = true
+			bannerLbl.TextColor3 = if bannerIdx == 1 then Color3.fromRGB(95, 240, 255) else Color3.fromRGB(255, 205, 80)
+			bannerLbl.Text = if bannerIdx == 1 then "⚡ BAZAAR HUB" else "★ SCRAP & UPGRADES"
+			bannerLbl.Parent = bannerFrame
+		end
 	end
 
 	-- Stand 5: Interaktives Weekly Contract Board Terminal (direkt neben Booth_Leaderboard)
@@ -5578,6 +5681,57 @@ local function _buildWorld(): ()
 		end
 
 		table.insert(_droneLandingPadPositions, padCF.Position + Vector3.new(0, 1.4, 0))
+
+		-- Overhaul 43: DockScrapConveyorChute_1..12 an jedem Spieler-Dock
+		local chuteCF = dockCF * CFrame.new(-7.4, 0.7, -9.4)
+		local chuteModel = Instance.new("Model")
+		chuteModel.Name = "DockScrapConveyorChute_" .. tostring(dockIdx)
+		chuteModel.Parent = arena
+
+		local procChute = Instance.new("Model")
+		procChute.Name = "ProceduralDockScrapConveyorChute"
+		procChute.Parent = chuteModel
+
+		_makePart({
+			name = "ConveyorChuteBase",
+			size = Vector3.new(3.6, 0.6, 5.4),
+			cf = chuteCF * CFrame.new(0, 0.3, 0),
+			color = Color3.fromRGB(40, 46, 56),
+			material = Enum.Material.DiamondPlate,
+			parent = procChute,
+		})
+		_makePart({
+			name = "ConveyorChuteBed",
+			size = Vector3.new(2.8, 0.35, 5.0),
+			cf = chuteCF * CFrame.new(0, 0.9, 0) * CFrame.Angles(math.rad(-10), 0, 0),
+			color = Color3.fromRGB(24, 28, 34),
+			material = Enum.Material.Metal,
+			parent = procChute,
+		})
+		for _, railX in ipairs({ -1.55, 1.55 }) do
+			_makePart({
+				name = "ConveyorChuteRail",
+				size = Vector3.new(0.28, 0.65, 5.1),
+				cf = chuteCF * CFrame.new(railX, 1.15, 0) * CFrame.Angles(math.rad(-10), 0, 0),
+				color = Color3.fromRGB(215, 145, 35),
+				material = Enum.Material.Metal,
+				parent = procChute,
+			})
+		end
+		local chuteStrip = _makePart({
+			name = "ConveyorChuteNeonStrip",
+			size = Vector3.new(0.22, 0.12, 4.6),
+			cf = chuteCF * CFrame.new(0, 1.12, 0) * CFrame.Angles(math.rad(-10), 0, 0),
+			color = Color3.fromRGB(0, 225, 255),
+			material = Enum.Material.Neon,
+			parent = procChute,
+			canCollide = false,
+		})
+		chuteStrip.CanQuery = false
+
+		if AssetRegistry.cloneVisual(AssetRegistry.NAMES.DockScrapConveyorChute, chuteCF, chuteModel) then
+			_hideModelParts(procChute)
+		end
 	end
 
 	-- Overhaul 38: TitanOverloadShieldGen_1..3 symmetrisch um den Grubenrand
@@ -5746,6 +5900,104 @@ local function _buildWorld(): ()
 			lens = sirenLens,
 			lensPivot = lensPivot,
 			light = sirenLight,
+		})
+	end
+
+	-- Overhaul 43: PitMagneticArcCoil_1..4 rund um den Grubenrand
+	table.clear(_magneticArcCoils)
+	_magneticArcCoilMode = "Idle"
+	for coilIdx = 1, 4 do
+		local coilAngle = ((coilIdx - 1) / 4) * math.pi * 2 + math.rad(18)
+		local coilPos = Vector3.new(
+			math.cos(coilAngle) * 103.8,
+			TitanConfig.DOCK_HEIGHT,
+			math.sin(coilAngle) * 103.8
+		)
+		local coilCF = CFrame.lookAt(coilPos, Vector3.new(0, TitanConfig.DOCK_HEIGHT, 0))
+
+		local coilModel = Instance.new("Model")
+		coilModel.Name = "PitMagneticArcCoil_" .. tostring(coilIdx)
+		coilModel.Parent = arena
+
+		local procCoil = Instance.new("Model")
+		procCoil.Name = "ProceduralPitMagneticArcCoil"
+		procCoil.Parent = coilModel
+
+		_makePart({
+			name = "ArcCoilBase",
+			size = Vector3.new(3.2, 1.0, 3.2),
+			cf = coilCF * CFrame.new(0, 0.5, 0),
+			color = Color3.fromRGB(36, 42, 52),
+			material = Enum.Material.DiamondPlate,
+			parent = procCoil,
+		})
+		_makePart({
+			name = "ArcCoilPylon",
+			size = Vector3.new(1.3, 5.6, 1.3),
+			cf = coilCF * CFrame.new(0, 3.8, 0),
+			color = Color3.fromRGB(54, 62, 74),
+			material = Enum.Material.Metal,
+			parent = procCoil,
+		})
+		local coilRingLower = _makePart({
+			name = "ArcCoilRingLower",
+			size = Vector3.new(2.5, 0.45, 2.5),
+			cf = coilCF * CFrame.new(0, 4.4, 0),
+			color = ARC_COIL_IDLE_COLOR,
+			material = Enum.Material.Neon,
+			parent = procCoil,
+			canCollide = false,
+		})
+		coilRingLower.CanQuery = false
+		local coilRingUpper = _makePart({
+			name = "ArcCoilRingUpper",
+			size = Vector3.new(2.1, 0.45, 2.1),
+			cf = coilCF * CFrame.new(0, 5.7, 0),
+			color = ARC_COIL_IDLE_COLOR,
+			material = Enum.Material.Neon,
+			parent = procCoil,
+			canCollide = false,
+		})
+		coilRingUpper.CanQuery = false
+		local coilEmitter = _makePart({
+			name = "ArcCoilEmitter",
+			size = Vector3.new(1.5, 1.5, 1.5),
+			cf = coilCF * CFrame.new(0, 7.1, 0),
+			color = ARC_COIL_IDLE_COLOR,
+			material = Enum.Material.Neon,
+			parent = procCoil,
+			canCollide = false,
+			shape = Enum.PartType.Ball,
+		})
+		coilEmitter.CanQuery = false
+
+		local arcLightAnchor = _makePart({
+			name = "ArcCoilLightAnchor",
+			size = Vector3.new(0.4, 0.4, 0.4),
+			cf = coilCF * CFrame.new(0, 7.1, 0),
+			color = ARC_COIL_IDLE_COLOR,
+			material = Enum.Material.SmoothPlastic,
+			parent = coilModel,
+			canCollide = false,
+			transparency = 1,
+		})
+		arcLightAnchor.CanQuery = false
+
+		local arcLight = Instance.new("PointLight")
+		arcLight.Name = "MagneticArcCoilLight"
+		arcLight.Color = ARC_COIL_IDLE_COLOR
+		arcLight.Brightness = 0.6
+		arcLight.Range = 18
+		arcLight.Parent = arcLightAnchor
+
+		if AssetRegistry.cloneVisual(AssetRegistry.NAMES.PitMagneticArcCoil, coilCF, coilModel) then
+			_hideModelParts(procCoil)
+		end
+
+		table.insert(_magneticArcCoils, {
+			index = coilIdx,
+			coils = { coilRingLower, coilRingUpper, coilEmitter },
+			light = arcLight,
 		})
 	end
 
@@ -7315,6 +7567,28 @@ function WorldBuilderService.setSteamManifoldState(mode: SteamManifoldMode): ()
 	end
 end
 
+function WorldBuilderService.setMagneticArcCoilsState(mode: MagneticArcCoilMode): ()
+	_magneticArcCoilMode = mode
+	local color = if mode == "Surge"
+		then ARC_COIL_SURGE_A
+		elseif mode == "Charging" then ARC_COIL_CHARGING_COLOR
+		else ARC_COIL_IDLE_COLOR
+	local brightness = if mode == "Surge" then 3.2 elseif mode == "Charging" then 2.0 else 0.6
+	local range = if mode == "Surge" then 36 elseif mode == "Charging" then 28 else 18
+	for _, entry in ipairs(_magneticArcCoils) do
+		for _, coilPart in ipairs(entry.coils) do
+			if coilPart.Parent then
+				coilPart.Color = color
+			end
+		end
+		if entry.light.Parent then
+			entry.light.Color = color
+			entry.light.Brightness = brightness
+			entry.light.Range = range
+		end
+	end
+end
+
 function WorldBuilderService.init(): ()
 	_buildWorld()
 	WorldBuilderService.setRailgunCapacitorState("Ready")
@@ -7343,6 +7617,28 @@ function WorldBuilderService.init(): ()
 					entry.light.Color = sirenColor
 					entry.light.Brightness = brightness
 					entry.light.Range = range
+				end
+			end
+		end
+		if _magneticArcCoilMode ~= "Idle" then
+			local nowCoil = os.clock()
+			local isSurge = _magneticArcCoilMode == "Surge"
+			local coilAlpha = 0.5 + 0.5 * math.sin(nowCoil * (if isSurge then 12 else 5))
+			local coilColor = if isSurge
+				then ARC_COIL_SURGE_A:Lerp(ARC_COIL_SURGE_B, coilAlpha)
+				else ARC_COIL_CHARGING_COLOR
+			local coilBrightness = if isSurge then 2.6 + coilAlpha * 1.6 else 1.5 + coilAlpha * 1.1
+			local coilRange = if isSurge then 36 else 28
+			for _, entry in ipairs(_magneticArcCoils) do
+				for _, coilPart in ipairs(entry.coils) do
+					if coilPart.Parent then
+						coilPart.Color = coilColor
+					end
+				end
+				if entry.light.Parent then
+					entry.light.Color = coilColor
+					entry.light.Brightness = coilBrightness
+					entry.light.Range = coilRange
 				end
 			end
 		end

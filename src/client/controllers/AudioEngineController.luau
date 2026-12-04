@@ -1201,6 +1201,59 @@ function AudioEngineController.playPrestigeChime(): ()
 	end)
 end
 
+function AudioEngineController.playMagneticSurge(stage: "Charging" | "Surge"): ()
+	if _isAudioMuted() or not _running then
+		return
+	end
+
+	if stage == "Charging" then
+		AudioEngineController.pulseHaptic(0.45, 0.14)
+
+		-- Rising electromagnetic coil hum + telegraph chime (built-in rbxasset://sounds/ only)
+		_playTweened2DSound("MagneticSurgeChargeHum", SOUND_BASS, 0.34, 0.65, 1.35, 0.55, 1.1, {
+			pitchOctave = 1.12,
+			reverbWetLevel = -6,
+		})
+		_playTweened2DSound("MagneticSurgeChargePing", SOUND_PING, 0.28, 1.25, 1.95, 0.38, 0.9, {
+			reverbWetLevel = -4,
+		})
+
+		task.delay(0.16, function()
+			if _isAudioMuted() or not _running then
+				return
+			end
+			_playOneShot2DSound(SOUND_PING, 0.22, 1.85, 0.45)
+		end)
+		return
+	end
+
+	-- "Surge": full magnetic arc discharge snap + sub-bass burst + high shimmer
+	AudioEngineController.pulseHaptic(0.85, 0.24)
+
+	_playTweened2DSound("MagneticSurgeBurstBass", SOUND_BASS, 0.54, 1.15, 0.52, 0.50, 1.4, {
+		distortionLevel = 0.24,
+		pitchOctave = 0.85,
+		reverbWetLevel = -4,
+	})
+	_playTweened2DSound("MagneticSurgeBurstRocket", SOUND_ROCKET, 0.32, 1.45, 0.95, 0.32, 0.95, {
+		reverbWetLevel = -5,
+	})
+	_playOneShot2DSound(SOUND_COLLIDE, 0.36, 1.55, 1.2, 0.18)
+
+	task.delay(0.10, function()
+		if _isAudioMuted() or not _running then
+			return
+		end
+		_playOneShot2DSound(SOUND_PING, 0.34, 2.35, 0.50)
+	end)
+	task.delay(0.22, function()
+		if _isAudioMuted() or not _running then
+			return
+		end
+		_playOneShot2DSound(SOUND_PING, 0.24, 2.85, 0.45)
+	end)
+end
+
 function AudioEngineController.init(): ()
 	if _initialized then
 		return

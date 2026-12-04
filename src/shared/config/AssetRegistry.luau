@@ -98,6 +98,9 @@ AssetRegistry.NAMES = table.freeze({
 	PitMagneticArcCoil = "PitMagneticArcCoil",
 	DockScrapConveyorChute = "DockScrapConveyorChute",
 	BazaarNeonSignBanner = "BazaarNeonSignBanner",
+	ArenaSkyCraneBoom = "ArenaSkyCraneBoom",
+	PitEmergencyJumpPad = "PitEmergencyJumpPad",
+	HubMasterControlArch = "HubMasterControlArch",
 })
 
 export type CloneVisualOptions = {

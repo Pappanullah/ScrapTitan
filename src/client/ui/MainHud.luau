@@ -109,6 +109,104 @@ local function _initMonumentPrestigePill(combatStatusPillTray: Frame): ()
 	end)
 end
 
+local _magneticSurgeBanner: TextLabel? = nil
+local _magneticSurgeConn: RBXScriptConnection? = nil
+local _magneticSurgePulseTween: Tween? = nil
+
+-- O43: Gekapselter Helper außerhalb MainHud.init() (schützt Luau 200-Register-Limit)
+local function _initMagneticSurgeBanner(screenGui: ScreenGui, onLayoutNeeded: () -> ()): ()
+	if _magneticSurgeConn then
+		_magneticSurgeConn:Disconnect()
+		_magneticSurgeConn = nil
+	end
+	if _magneticSurgePulseTween then
+		_magneticSurgePulseTween:Cancel()
+		_magneticSurgePulseTween = nil
+	end
+
+	local banner = Instance.new("TextLabel")
+	banner.Name = "MagneticSurgeBanner"
+	banner.Size = UDim2.fromOffset(440, 24)
+	banner.Position = UDim2.new(0.5, -220, 0, 166)
+	banner.BackgroundColor3 = Color3.fromRGB(58, 36, 10)
+	banner.BackgroundTransparency = 0.1
+	banner.Text = ""
+	banner.TextColor3 = Color3.fromRGB(255, 226, 156)
+	banner.TextScaled = false
+	banner.TextSize = 12
+	banner.TextTruncate = Enum.TextTruncate.AtEnd
+	banner.Font = Enum.Font.GothamBold
+	banner.ZIndex = 12
+	banner.Visible = false
+	banner.Parent = screenGui
+	UiTheme.stylePanel(banner, Color3.fromRGB(255, 178, 42), 6)
+
+	local pad = Instance.new("UIPadding")
+	pad.PaddingLeft = UDim.new(0, 10)
+	pad.PaddingRight = UDim.new(0, 10)
+	pad.Parent = banner
+
+	local stroke = banner:FindFirstChildOfClass("UIStroke")
+	if stroke then
+		stroke.Thickness = 2
+		stroke.Transparency = 0.08
+	end
+
+	_magneticSurgeBanner = banner
+
+	local function _syncMagneticSurgeBanner(): ()
+		if not banner.Parent then
+			return
+		end
+		if _magneticSurgePulseTween then
+			_magneticSurgePulseTween:Cancel()
+			_magneticSurgePulseTween = nil
+		end
+
+		local state = Workspace:GetAttribute("MagneticSurgeState")
+		if state == "Charging" then
+			banner.Text = "⚡ MAGNETIC SURGE — LÄDT AUF!"
+			banner.BackgroundColor3 = Color3.fromRGB(58, 36, 10)
+			banner.TextColor3 = Color3.fromRGB(255, 226, 156)
+			if stroke then
+				stroke.Color = Color3.fromRGB(255, 178, 42)
+				stroke.Transparency = 0.06
+				local tw = TweenService:Create(
+					stroke,
+					TweenInfo.new(0.65, Enum.EasingStyle.Sine, Enum.EasingDirection.InOut, -1, true),
+					{ Transparency = 0.45 }
+				)
+				_magneticSurgePulseTween = tw
+				tw:Play()
+			end
+			banner.Visible = true
+		elseif state == "Surge" then
+			banner.Text = "⚡ MAGNETIC SURGE — AB IN DIE LUFT (+20%)!"
+			banner.BackgroundColor3 = Color3.fromRGB(20, 28, 54)
+			banner.TextColor3 = Color3.fromRGB(186, 244, 255)
+			if stroke then
+				stroke.Color = Color3.fromRGB(92, 214, 255)
+				stroke.Transparency = 0.04
+				local tw = TweenService:Create(
+					stroke,
+					TweenInfo.new(0.55, Enum.EasingStyle.Sine, Enum.EasingDirection.InOut, -1, true),
+					{ Transparency = 0.4 }
+				)
+				_magneticSurgePulseTween = tw
+				tw:Play()
+			end
+			banner.Visible = true
+		else
+			banner.Visible = false
+		end
+
+		onLayoutNeeded()
+	end
+
+	_syncMagneticSurgeBanner()
+	_magneticSurgeConn = Workspace:GetAttributeChangedSignal("MagneticSurgeState"):Connect(_syncMagneticSurgeBanner)
+end
+
 function MainHud.init(
 	onCutHoldChanged: (boolean) -> (),
 	onSnatchPressed: () -> (),
@@ -1488,6 +1586,11 @@ function MainHud.init(
 			worldEventPill.Position = UDim2.new(0.5, -220, 0, nextY)
 			nextY += 28
 		end
+		if _magneticSurgeBanner and _magneticSurgeBanner.Visible then
+			nextY = _avoidTutorialY(nextY, 24)
+			_magneticSurgeBanner.Position = UDim2.new(0.5, -220, 0, nextY)
+			nextY += 28
+		end
 
 		local comboBanner = screenGui:FindFirstChild("ComboBannerPill")
 		if comboBanner and comboBanner:IsA("GuiObject") then
@@ -1542,6 +1645,14 @@ function MainHud.init(
 	end
 	_updateTitanShieldPill()
 	Workspace:GetAttributeChangedSignal("TitanShieldActive"):Connect(_updateTitanShieldPill)
+
+	_initMagneticSurgeBanner(screenGui, function()
+		if _onViewportResize then
+			_onViewportResize()
+		else
+			_layoutTopBanners()
+		end
+	end)
 
 	-- 2. Top Left: Player Card (Cash, Combo, Gewicht, Schild, Drop) — unterhalb Roblox Topbar
 	local statsFrame = Instance.new("Frame")
@@ -2426,6 +2537,9 @@ function MainHud.init(
 		if worldEventPill.Visible then
 			topSafeY = math.max(topSafeY, worldEventPill.Position.Y.Offset + 30)
 		end
+		if _magneticSurgeBanner and _magneticSurgeBanner.Visible then
+			topSafeY = math.max(topSafeY, _magneticSurgeBanner.Position.Y.Offset + 30)
+		end
 		local idealBottomOffset = if bossWarnPill.Visible
 			then -188
 			elseif coopSynergyPill.Visible then -142
@@ -2506,6 +2620,9 @@ function MainHud.init(
 		end
 		if worldEventPill.Visible then
 			topSafeY = math.max(topSafeY, worldEventPill.Position.Y.Offset + 30)
+		end
+		if _magneticSurgeBanner and _magneticSurgeBanner.Visible then
+			topSafeY = math.max(topSafeY, _magneticSurgeBanner.Position.Y.Offset + 30)
 		end
 
 		local stackOffset = -100
@@ -3211,6 +3328,9 @@ function MainHud.init(
 		end
 		if worldEventPill.Visible then
 			topSafeY = math.max(topSafeY, worldEventPill.Position.Y.Offset + 28)
+		end
+		if _magneticSurgeBanner and _magneticSurgeBanner.Visible then
+			topSafeY = math.max(topSafeY, _magneticSurgeBanner.Position.Y.Offset + 28)
 		end
 		topSafeY += 8
 
@@ -4120,6 +4240,9 @@ function MainHud.init(
 			hudBottom += 30
 		end
 		if worldEventPill.Visible then
+			hudBottom += 28
+		end
+		if _magneticSurgeBanner and _magneticSurgeBanner.Visible then
 			hudBottom += 28
 		end
 		local comboBanner = screenGui:FindFirstChild("ComboBannerPill")

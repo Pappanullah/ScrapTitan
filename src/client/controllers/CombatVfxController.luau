@@ -28,6 +28,7 @@ type AudioEngineLike = {
 	playSynergyOverdrive: (() -> ())?,
 	playEndgameBossSpawn: (() -> ())?,
 	playPrestigeChime: (() -> ())?,
+	playMagneticSurge: (("Charging" | "Surge") -> ())?,
 }
 
 type GeyserVisualMode = "Idle" | "Telegraph" | "Active"
@@ -63,6 +64,7 @@ local MAX_SHIELD_BREAK_RINGS = 8
 local MAX_SYNERGY_RINGS = 12
 local MAX_ENDGAME_AURA_RINGS = 8
 local MAX_PRESTIGE_PULSES = 8
+local MAX_MAGNETIC_ARCS = 8
 local MAX_DAMAGE_NUMBERS = 24
 local MAX_EXPANDING_RINGS = 24
 local EXTRACTION_BEAM_DURATION = 1.05
@@ -70,6 +72,11 @@ local SHIELD_BREAK_RING_DURATION = 0.52
 local SYNERGY_RING_DURATION = 0.62
 local ENDGAME_AURA_RING_DURATION = 0.78
 local PRESTIGE_PULSE_DURATION = 0.72
+local MAGNETIC_ARC_CHARGING_DURATION = 0.72
+local MAGNETIC_ARC_SURGE_DURATION = 0.88
+local MAGNETIC_ARC_HITSTOP_DURATION = 0.035
+local MAGNETIC_ARC_HITSTOP_FOV = 67.5
+local MAGNETIC_ARC_KICK_FOV = 75.5
 local PRESTIGE_HITSTOP_DURATION = 0.035
 local PRESTIGE_HITSTOP_FOV = 67.0
 local PRESTIGE_KICK_FOV = 75.5
@@ -162,6 +169,8 @@ local _lastEndgameTier = 0
 local _monumentBuffAttrConn: RBXScriptConnection? = nil
 local _lastMonumentBuffUntil = 0
 local _lastMonumentPromptPos: Vector3? = nil
+local _magneticSurgeAttrConn: RBXScriptConnection? = nil
+local _lastMagneticSurgeState = ""
 local _vfxFolder: Folder? = nil
 local _audioEngineResolved = false
 local _audioEngine: AudioEngineLike? = nil
@@ -4898,6 +4907,322 @@ local function _handleMonumentBuffAttributeChanged(): ()
 	_triggerMonumentPrestigeVfx()
 end
 
+type MagneticArcEntry = {
+	outerArc: Part,
+	innerArc: Part,
+	arcLight: PointLight,
+	active: boolean,
+	startTime: number,
+	duration: number,
+	startPos: Vector3,
+	endPos: Vector3,
+	baseThickness: number,
+	jitterAmplitude: number,
+	phaseOffset: number,
+	outerStartColor: Color3,
+	outerEndColor: Color3,
+	innerStartColor: Color3,
+	innerEndColor: Color3,
+}
+
+local _magneticArcPool: { MagneticArcEntry } = {}
+local _magneticArcCursor = 0
+local _magneticArcConn: RBXScriptConnection? = nil
+
+local function _ensureMagneticArcEntry(index: number): MagneticArcEntry
+	local existing = _magneticArcPool[index]
+	if existing then
+		return existing
+	end
+
+	local outerArc = Instance.new("Part")
+	outerArc.Name = string.format("MagneticArcOuter_%d", index)
+	outerArc.Shape = Enum.PartType.Cylinder
+	outerArc.Material = Enum.Material.Neon
+	outerArc.Color = Color3.fromRGB(130, 75, 255)
+	outerArc.Anchored = true
+	outerArc.CanCollide = false
+	outerArc.CanQuery = false
+	outerArc.CanTouch = false
+	outerArc.CastShadow = false
+	outerArc.Transparency = 1
+
+	local innerArc = Instance.new("Part")
+	innerArc.Name = string.format("MagneticArcInner_%d", index)
+	innerArc.Shape = Enum.PartType.Cylinder
+	innerArc.Material = Enum.Material.Neon
+	innerArc.Color = Color3.fromRGB(170, 248, 255)
+	innerArc.Anchored = true
+	innerArc.CanCollide = false
+	innerArc.CanQuery = false
+	innerArc.CanTouch = false
+	innerArc.CastShadow = false
+	innerArc.Transparency = 1
+
+	local arcLight = Instance.new("PointLight")
+	arcLight.Name = "MagneticArcLight"
+	arcLight.Color = Color3.fromRGB(80, 220, 255)
+	arcLight.Brightness = 0
+	arcLight.Range = 28
+	arcLight.Parent = innerArc
+
+	local entry: MagneticArcEntry = {
+		outerArc = outerArc,
+		innerArc = innerArc,
+		arcLight = arcLight,
+		active = false,
+		startTime = 0,
+		duration = MAGNETIC_ARC_SURGE_DURATION,
+		startPos = Vector3.zero,
+		endPos = Vector3.zero,
+		baseThickness = 0.75,
+		jitterAmplitude = 0.85,
+		phaseOffset = index * 1.37,
+		outerStartColor = Color3.fromRGB(130, 75, 255),
+		outerEndColor = Color3.fromRGB(48, 225, 255),
+		innerStartColor = Color3.fromRGB(185, 250, 255),
+		innerEndColor = Color3.fromRGB(165, 115, 255),
+	}
+	_magneticArcPool[index] = entry
+	return entry
+end
+
+local function _deactivateMagneticArcs(): ()
+	if _magneticArcConn then
+		_magneticArcConn:Disconnect()
+		_magneticArcConn = nil
+	end
+	for _, entry in ipairs(_magneticArcPool) do
+		entry.active = false
+		entry.arcLight.Brightness = 0
+		if entry.outerArc.Parent then
+			entry.outerArc.Parent = nil
+		end
+		if entry.innerArc.Parent then
+			entry.innerArc.Parent = nil
+		end
+	end
+end
+
+local function _startMagneticArcLoop(): ()
+	if _magneticArcConn then
+		return
+	end
+
+	_magneticArcConn = RunService.Heartbeat:Connect(function()
+		local now = os.clock()
+		local anyActive = false
+
+		for _, entry in ipairs(_magneticArcPool) do
+			if entry.active then
+				local elapsed = now - entry.startTime
+				local alpha = math.clamp(elapsed / math.max(0.05, entry.duration), 0, 1)
+				if alpha >= 1 then
+					entry.active = false
+					entry.arcLight.Brightness = 0
+					if entry.outerArc.Parent then
+						entry.outerArc.Parent = nil
+					end
+					if entry.innerArc.Parent then
+						entry.innerArc.Parent = nil
+					end
+				else
+					anyActive = true
+					local eased = 1 - (1 - alpha) * (1 - alpha)
+					local jitterWave = math.sin(now * 44 + entry.phaseOffset) * entry.jitterAmplitude * (1 - alpha)
+					local jitterLift = math.cos(now * 38 + entry.phaseOffset * 1.7) * entry.jitterAmplitude * 0.65 * (1 - alpha)
+					local jitterVec = Vector3.new(jitterWave, jitterLift, -jitterWave * 0.75)
+
+					local p0 = entry.startPos + jitterVec * 0.35
+					local p1 = entry.endPos + jitterVec
+					local delta = p1 - p0
+					local length = math.max(0.5, delta.Magnitude)
+					local mid = (p0 + p1) * 0.5
+					local arcCFrame = CFrame.lookAt(mid, p1) * CFrame.Angles(0, math.rad(90), 0)
+
+					local pulseScale = math.sin(alpha * math.pi)
+					local outerDia = entry.baseThickness * (0.45 + 0.95 * pulseScale)
+					local innerDia = outerDia * 0.42
+
+					entry.outerArc.Size = Vector3.new(length, outerDia, outerDia)
+					entry.outerArc.CFrame = arcCFrame
+					entry.outerArc.Color = entry.outerStartColor:Lerp(entry.outerEndColor, eased)
+					entry.outerArc.Transparency = 0.14 + 0.86 * (alpha * alpha)
+
+					entry.innerArc.Size = Vector3.new(length, innerDia, innerDia)
+					entry.innerArc.CFrame = arcCFrame
+					entry.innerArc.Color = entry.innerStartColor:Lerp(entry.innerEndColor, eased)
+					entry.innerArc.Transparency = 0.05 + 0.95 * alpha
+
+					local flicker = 0.7 + 0.3 * math.abs(math.sin(now * 32 + entry.phaseOffset))
+					entry.arcLight.Brightness = 6.5 * (1 - alpha) * flicker
+					entry.arcLight.Range = 20 + 14 * (1 - alpha)
+					entry.arcLight.Color = entry.outerArc.Color
+				end
+			end
+		end
+
+		if not anyActive then
+			_deactivateMagneticArcs()
+		end
+	end)
+end
+
+local function _spawnMagneticArc(
+	startPos: Vector3,
+	endPos: Vector3,
+	baseThickness: number,
+	jitterAmplitude: number,
+	duration: number
+): ()
+	if _isLowVfx() then
+		return
+	end
+
+	_magneticArcCursor = (_magneticArcCursor % MAX_MAGNETIC_ARCS) + 1
+	local entry = _ensureMagneticArcEntry(_magneticArcCursor)
+	local folder = _ensureVfxFolder()
+
+	entry.active = true
+	entry.startTime = os.clock()
+	entry.duration = math.max(0.15, duration)
+	entry.startPos = startPos
+	entry.endPos = endPos
+	entry.baseThickness = baseThickness
+	entry.jitterAmplitude = jitterAmplitude
+
+	local delta = endPos - startPos
+	local length = math.max(0.5, delta.Magnitude)
+	local mid = (startPos + endPos) * 0.5
+	local initCFrame = CFrame.lookAt(mid, endPos) * CFrame.Angles(0, math.rad(90), 0)
+
+	entry.outerArc.Size = Vector3.new(length, baseThickness, baseThickness)
+	entry.outerArc.CFrame = initCFrame
+	entry.outerArc.Color = entry.outerStartColor
+	entry.outerArc.Transparency = 0.14
+	entry.outerArc.Parent = folder
+
+	local innerDia = baseThickness * 0.42
+	entry.innerArc.Size = Vector3.new(length, innerDia, innerDia)
+	entry.innerArc.CFrame = initCFrame
+	entry.innerArc.Color = entry.innerStartColor
+	entry.innerArc.Transparency = 0.05
+	entry.innerArc.Parent = folder
+
+	entry.arcLight.Color = entry.outerStartColor
+	entry.arcLight.Brightness = 6.5
+	entry.arcLight.Range = 30
+
+	_startMagneticArcLoop()
+end
+
+local function _resolveMagneticCoilOrigin(index: number, fallbackOrigin: Vector3): Vector3
+	local coil = Workspace:FindFirstChild("PitMagneticArcCoil_" .. tostring(index))
+	if coil then
+		if coil:IsA("BasePart") then
+			return coil.Position + Vector3.new(0, 5.5, 0)
+		elseif coil:IsA("Model") then
+			return coil:GetPivot().Position + Vector3.new(0, 5.5, 0)
+		end
+	end
+	local angle = (index - 1) * (math.pi * 0.5) + math.pi * 0.25
+	return fallbackOrigin + Vector3.new(math.cos(angle) * 38, 4.5, math.sin(angle) * 38)
+end
+
+local function _triggerMagneticSurgeVfx(stage: "Charging" | "Surge"): ()
+	local audioEngine = _getAudioEngine()
+	if audioEngine and audioEngine.playMagneticSurge then
+		audioEngine.playMagneticSurge(stage)
+	end
+
+	if not _isLowVfx() then
+		local titanOrigin = _resolveActiveTitanOrigin()
+		if stage == "Charging" then
+			local targetPos = titanOrigin + Vector3.new(0, 10.5, 0)
+			for i = 1, 4 do
+				local coilPos = _resolveMagneticCoilOrigin(i, titanOrigin)
+				_spawnMagneticArc(coilPos, targetPos, 0.55, 0.65, MAGNETIC_ARC_CHARGING_DURATION)
+			end
+		else
+			local apexPos = titanOrigin + Vector3.new(0, 13.5, 0)
+			for i = 1, 4 do
+				local coilPos = _resolveMagneticCoilOrigin(i, titanOrigin)
+				_spawnMagneticArc(coilPos, apexPos, 1.05, 1.35, MAGNETIC_ARC_SURGE_DURATION)
+			end
+			for i = 1, 4 do
+				local angle = (i - 1) * (math.pi * 0.5)
+				local skyPos = titanOrigin + Vector3.new(math.cos(angle) * 28, 32, math.sin(angle) * 28)
+				_spawnMagneticArc(apexPos, skyPos, 0.90, 1.65, MAGNETIC_ARC_SURGE_DURATION)
+			end
+		end
+	end
+
+	if _localPlayer:GetAttribute("DisableCameraShake") ~= true then
+		if stage == "Charging" then
+			FeedbackController.shake(0.32, 0.16)
+			return
+		end
+
+		FeedbackController.shake(0.68, 0.28)
+		local camera = Workspace.CurrentCamera
+		if camera then
+			_fovPulseToken += 1
+			local token = _fovPulseToken
+			if _activeFovTween then
+				_activeFovTween:Cancel()
+				_activeFovTween = nil
+			end
+			camera.FieldOfView = MAGNETIC_ARC_HITSTOP_FOV
+			task.delay(MAGNETIC_ARC_HITSTOP_DURATION, function()
+				if token ~= _fovPulseToken then
+					return
+				end
+				local currentCam = Workspace.CurrentCamera
+				if not currentCam then
+					return
+				end
+				local kickTween = TweenService:Create(
+					currentCam,
+					TweenInfo.new(0.09, Enum.EasingStyle.Quad, Enum.EasingDirection.Out),
+					{ FieldOfView = MAGNETIC_ARC_KICK_FOV }
+				)
+				_activeFovTween = kickTween
+				kickTween:Play()
+				kickTween.Completed:Connect(function()
+					if token ~= _fovPulseToken then
+						return
+					end
+					local restoreCam = Workspace.CurrentCamera
+					if not restoreCam then
+						return
+					end
+					local restoreTween = TweenService:Create(
+						restoreCam,
+						TweenInfo.new(0.22, Enum.EasingStyle.Sine, Enum.EasingDirection.Out),
+						{ FieldOfView = DEFAULT_FOV }
+					)
+					_activeFovTween = restoreTween
+					restoreTween:Play()
+				end)
+			end)
+		end
+	end
+end
+
+local function _handleMagneticSurgeAttributeChanged(): ()
+	local rawState = Workspace:GetAttribute("MagneticSurgeState")
+	local stateStr = if type(rawState) == "string" then rawState else ""
+	if stateStr ~= "Charging" and stateStr ~= "Surge" then
+		_lastMagneticSurgeState = stateStr
+		return
+	end
+	if stateStr == _lastMagneticSurgeState then
+		return
+	end
+	_lastMagneticSurgeState = stateStr
+	_triggerMagneticSurgeVfx(stateStr)
+end
+
 local function _handleShieldBreakAttributeChanged(): ()
 	local rawUntil = Workspace:GetAttribute("ShieldBreakUntil")
 	if type(rawUntil) ~= "number" or rawUntil <= 0 then
@@ -4974,6 +5299,7 @@ local function _resetTitanCombatVfx(): ()
 	_lastSynergyOverdriveUntil = 0
 	_lastEndgameTier = 0
 	_lastMonumentBuffUntil = 0
+	_lastMagneticSurgeState = ""
 
 	_deactivateLockOnIndicators()
 	_deactivateRailgunChargeBeams()
@@ -4981,6 +5307,7 @@ local function _resetTitanCombatVfx(): ()
 	_deactivateSynergyRings()
 	_deactivateEndgameAuraRings()
 	_deactivatePrestigePulses()
+	_deactivateMagneticArcs()
 	_deactivateExtractionBeams()
 
 	_aerialTrailToken += 1
@@ -5036,6 +5363,7 @@ function CombatVfxController.init(): ()
 	_synergyAttrConn = Workspace:GetAttributeChangedSignal("SynergyOverdriveUntil"):Connect(_handleSynergyOverdriveAttributeChanged)
 	_endgameTierAttrConn = Workspace:GetAttributeChangedSignal("TitanEndgameTier"):Connect(_handleEndgameTierAttributeChanged)
 	_monumentBuffAttrConn = Workspace:GetAttributeChangedSignal("MonumentBuffUntil"):Connect(_handleMonumentBuffAttributeChanged)
+	_magneticSurgeAttrConn = Workspace:GetAttributeChangedSignal("MagneticSurgeState"):Connect(_handleMagneticSurgeAttributeChanged)
 	_connectTitanShieldStateRemote()
 	_telemetryPromptConn = ProximityPromptService.PromptTriggered:Connect(
 		function(prompt: ProximityPrompt, triggeringPlayer: Player)
@@ -5117,6 +5445,10 @@ function CombatVfxController.init(): ()
 			_monumentBuffAttrConn:Disconnect()
 			_monumentBuffAttrConn = nil
 		end
+		if _magneticSurgeAttrConn then
+			_magneticSurgeAttrConn:Disconnect()
+			_magneticSurgeAttrConn = nil
+		end
 		if _shieldBreakRemoteConn then
 			_shieldBreakRemoteConn:Disconnect()
 			_shieldBreakRemoteConn = nil
@@ -5175,6 +5507,18 @@ function CombatVfxController.init(): ()
 			_prestigePulsePool[i] = nil :: any
 		end
 		_prestigePulseCursor = 0
+		_lastMagneticSurgeState = ""
+		_deactivateMagneticArcs()
+		for i, entry in ipairs(_magneticArcPool) do
+			if entry.outerArc.Parent then
+				entry.outerArc:Destroy()
+			end
+			if entry.innerArc.Parent then
+				entry.innerArc:Destroy()
+			end
+			_magneticArcPool[i] = nil :: any
+		end
+		_magneticArcCursor = 0
 		_socketCoreSnapshotInitialized = false
 		table.clear(_lastSocketCoreIds)
 		_lastSocketPromptPos = nil

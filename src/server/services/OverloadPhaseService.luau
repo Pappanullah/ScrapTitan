@@ -17,9 +17,16 @@ local PlayerDataService = require(script.Parent:WaitForChild("PlayerDataService"
 local WorldBuilderService = require(script.Parent:WaitForChild("WorldBuilderService"))
 
 type GeyserStage = "Idle" | "Telegraph" | "Active" | "Cooldown"
+type MagneticSurgeStage = "Idle" | "Charging" | "Surge" | "Cooldown"
 
 local OVERLOAD_INTEGRITY_THRESHOLD = 40
 local TICK_INTERVAL = 0.15
+
+local MAGNETIC_SURGE_CHARGE_DURATION = 2.5
+local MAGNETIC_SURGE_ACTIVE_DURATION = 4.0
+local MAGNETIC_SURGE_COOLDOWN_DURATION = 5.0
+local MAGNETIC_SURGE_IMPULSE_COOLDOWN = 1.6
+local MAGNETIC_SURGE_PIT_MAX_Y = TitanConfig.DOCK_HEIGHT - 2
 
 local GEYSER_RADIUS = 46
 local GEYSER_Y = 1.2
@@ -75,6 +82,9 @@ local _geyserActive = false
 local _geyserTelegraph = false
 local _geyserStageEndsAt = 0
 local _geyserLaunchCooldown: { [Player]: number } = {}
+local _magneticSurgeStage: MagneticSurgeStage = "Idle"
+local _magneticSurgeStageEndsAt = 0
+local _magneticImpulseCooldown: { [Player]: number } = {}
 local _lastSirenMode: "Idle" | "Overload" | "Critical" = "Idle"
 
 local function _getActiveTitan(): Model?
@@ -399,6 +409,69 @@ local function _updateArenaStatusPylons(title: string, subtitle: string, color: 
 	end
 end
 
+local function _setMagneticSurgeState(state: "Idle" | "Charging" | "Surge"): ()
+	Workspace:SetAttribute("MagneticSurgeState", state)
+	if type((WorldBuilderService :: any).setMagneticArcCoilsState) == "function" then
+		(WorldBuilderService :: any).setMagneticArcCoilsState(state)
+	end
+	if state == "Charging" then
+		local feedPayload: Remotes.ActionFeedPayload = {
+			text = "⚡ MAGNETIC SURGE — SPULEN LADEN AUF (2.5s)! Ab in die Luft!",
+			color = Color3.fromRGB(255, 185, 55),
+		}
+		Remotes.get("ActionFeed"):FireAllClients(feedPayload)
+	elseif state == "Surge" then
+		local feedPayload: Remotes.ActionFeedPayload = {
+			text = "⚡ MAGNETIC SURGE AKTIV (4.0s) — +20% MAGNET-OVERCHARGE IN DER LUFT!",
+			color = Color3.fromRGB(95, 235, 255),
+		}
+		Remotes.get("ActionFeed"):FireAllClients(feedPayload)
+	end
+end
+
+local function _processMagneticSurgeGroundImpulses(now: number): ()
+	for _, player in ipairs(Players:GetPlayers()) do
+		local lastImpulse = _magneticImpulseCooldown[player]
+		if lastImpulse and now - lastImpulse < MAGNETIC_SURGE_IMPULSE_COOLDOWN then
+			continue
+		end
+
+		local character = player.Character
+		if not character then
+			continue
+		end
+		local hrp = character:FindFirstChild("HumanoidRootPart")
+		local hum = character:FindFirstChildOfClass("Humanoid")
+		if not hrp or not hrp:IsA("BasePart") or not hum or hum.Health <= 0 then
+			continue
+		end
+		if hum.FloorMaterial == Enum.Material.Air then
+			continue
+		end
+
+		local pos = hrp.Position
+		if pos.Y >= MAGNETIC_SURGE_PIT_MAX_Y then
+			continue
+		end
+		local dx = pos.X - TitanConfig.PIT_CENTER.X
+		local dz = pos.Z - TitanConfig.PIT_CENTER.Z
+		if (dx * dx + dz * dz) > (TitanConfig.PIT_RADIUS * TitanConfig.PIT_RADIUS) then
+			continue
+		end
+
+		_magneticImpulseCooldown[player] = now
+		local outward = Vector3.new(dx, 0, dz)
+		local outDir = if outward.Magnitude > 0.01 then outward.Unit else Vector3.new(0, 0, 1)
+		hum.Jump = true
+		hrp.AssemblyLinearVelocity = Vector3.new(outDir.X * 22, 34, outDir.Z * 22)
+		PlayerDataService.sendToast(
+			player,
+			"⚡ MAGNET-IMPULS! Geh in die Luft für +20% Schaden!",
+			Color3.fromRGB(95, 235, 255)
+		)
+	end
+end
+
 local function _activate(titan: Model, now: number): ()
 	_active = true
 	_trackedTitan = titan
@@ -407,6 +480,10 @@ local function _activate(titan: Model, now: number): ()
 	_geyserTelegraph = true
 	_geyserActive = false
 	_geyserStageEndsAt = now + GEYSER_TELEGRAPH_DURATION
+
+	_magneticSurgeStage = "Charging"
+	_magneticSurgeStageEndsAt = now + MAGNETIC_SURGE_CHARGE_DURATION
+	_setMagneticSurgeState("Charging")
 
 	_setPitGratesOverheated(true)
 	_setArenaFloodlightMode("Overload")
@@ -429,6 +506,9 @@ local function _deactivate(): ()
 	_geyserActive = false
 	_geyserTelegraph = false
 	_geyserStageEndsAt = 0
+	_magneticSurgeStage = "Idle"
+	_magneticSurgeStageEndsAt = 0
+	_setMagneticSurgeState("Idle")
 	_setPitGratesOverheated(false)
 	_setArenaFloodlightMode("Idle")
 	_setHazardSirensActive("Idle")
@@ -568,6 +648,25 @@ local function _step(now: number): ()
 	if _geyserActive then
 		_processGeyserLaunches(now)
 	end
+
+	-- Magnetic Surge cycle (2.5s Charging -> 4.0s Surge -> 5.0s Cooldown)
+	if _magneticSurgeStage == "Charging" and now >= _magneticSurgeStageEndsAt then
+		_magneticSurgeStage = "Surge"
+		_magneticSurgeStageEndsAt = now + MAGNETIC_SURGE_ACTIVE_DURATION
+		_setMagneticSurgeState("Surge")
+	elseif _magneticSurgeStage == "Surge" and now >= _magneticSurgeStageEndsAt then
+		_magneticSurgeStage = "Cooldown"
+		_magneticSurgeStageEndsAt = now + MAGNETIC_SURGE_COOLDOWN_DURATION
+		_setMagneticSurgeState("Idle")
+	elseif _magneticSurgeStage == "Cooldown" and now >= _magneticSurgeStageEndsAt then
+		_magneticSurgeStage = "Charging"
+		_magneticSurgeStageEndsAt = now + MAGNETIC_SURGE_CHARGE_DURATION
+		_setMagneticSurgeState("Charging")
+	end
+
+	if _magneticSurgeStage == "Surge" then
+		_processMagneticSurgeGroundImpulses(now)
+	end
 end
 
 function OverloadPhaseService.setForcedOverload(enabled: boolean): ()
@@ -590,7 +689,10 @@ function OverloadPhaseService.init(): ()
 
 	Players.PlayerRemoving:Connect(function(player: Player)
 		_geyserLaunchCooldown[player] = nil
+		_magneticImpulseCooldown[player] = nil
 	end)
+
+	Workspace:SetAttribute("MagneticSurgeState", "Idle")
 
 	Workspace:GetAttributeChangedSignal("ForceOverloadPhase"):Connect(function()
 		_step(os.clock())

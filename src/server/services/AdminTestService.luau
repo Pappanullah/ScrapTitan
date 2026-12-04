@@ -394,12 +394,39 @@ function AdminTestService.runCombatLoopSmokeTest(player: Player): boolean
 		assert(SalvageService.isMonumentBuffActive() == false, "isMonumentBuffActive() nach Reset ~= false")
 		assert(Workspace:GetAttribute("MonumentBuffUntil") == 0, "Workspace.MonumentBuffUntil nach Reset ~= 0")
 
+		-- Schritt 0h: Overhaul 43 Magnetic Arc Coils, Conveyor Chutes & Bazaar Neon Sign Banners (0 DataStore-Writes)
+		for coilIdx = 1, 4 do
+			assert(
+				workspace:FindFirstChild("PitMagneticArcCoil_" .. tostring(coilIdx), true) ~= nil,
+				"Workspace.PitMagneticArcCoil_" .. tostring(coilIdx) .. " fehlt"
+			)
+		end
+		assert(
+			workspace:FindFirstChild("DockScrapConveyorChute_1", true) ~= nil,
+			"Workspace.DockScrapConveyorChute_1 fehlt"
+		)
+		for bannerIdx = 1, 2 do
+			assert(
+				workspace:FindFirstChild("BazaarNeonSignBanner_" .. tostring(bannerIdx), true) ~= nil,
+				"Workspace.BazaarNeonSignBanner_" .. tostring(bannerIdx) .. " fehlt"
+			)
+		end
+		local setArcCoilsState = (WorldBuilderService :: any).setMagneticArcCoilsState
+		assert(type(setArcCoilsState) == "function", "WorldBuilderService.setMagneticArcCoilsState fehlt")
+		setArcCoilsState("Charging")
+		setArcCoilsState("Surge")
+		setArcCoilsState("Idle")
+
 		-- Schritt 1: Aerial-Fenster-Verlängerung
 		SalvageService.extendAerialWindow(player, 2.2, "BoosterRing")
 
 		-- Schritt 2: Erzwungene Overload-Phase + Aktiv-Assertion + Pylon-Telemetrie
 		OverloadPhaseService.setForcedOverload(true)
 		assert(OverloadPhaseService.isActive() == true, "OverloadPhaseService.isActive() ~= true")
+		assert(
+			Workspace:GetAttribute("MagneticSurgeState") == "Charging",
+			"Workspace.MagneticSurgeState bei Overload-Start ~= Charging"
+		)
 		updatePylons("OVERLOAD PHASE", "SMOKE TEST ACTIVE", Color3.fromRGB(255, 110, 45))
 		setCapacitorState("Charging", "West")
 
@@ -417,6 +444,11 @@ function AdminTestService.runCombatLoopSmokeTest(player: Player): boolean
 		-- Schritt 5: Sauberer Reset
 		OverloadPhaseService.setForcedOverload(false)
 		assert(OverloadPhaseService.isActive() == false, "OverloadPhaseService.isActive() nach Reset ~= false")
+		assert(
+			Workspace:GetAttribute("MagneticSurgeState") == "Idle",
+			"Workspace.MagneticSurgeState nach Reset ~= Idle"
+		)
+		setArcCoilsState("Idle")
 		WorldBuilderService.setResonanceNodesActive(false)
 		setCapacitorState("Ready")
 		setFloodlight("Idle")
@@ -442,6 +474,7 @@ function AdminTestService.runCombatLoopSmokeTest(player: Player): boolean
 	print("O40_SMOKE_PASS")
 	print("O41_SMOKE_PASS")
 	print("O42_SMOKE_PASS")
+	print("O43_SMOKE_PASS")
 	return true
 end
 
