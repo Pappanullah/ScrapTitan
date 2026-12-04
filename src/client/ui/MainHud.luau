@@ -824,6 +824,50 @@ function MainHud.init(
 	titanLabel.Font = Enum.Font.GothamBold
 	titanLabel.Parent = titanFrame
 
+	local tierBadge = Instance.new("TextLabel")
+	tierBadge.Name = "EndgameTierBadge"
+	tierBadge.Size = UDim2.fromOffset(82, 18)
+	tierBadge.Position = UDim2.new(1, -90, 0, 3)
+	tierBadge.BackgroundColor3 = UiTheme.COLORS.BG_CARD
+	tierBadge.BackgroundTransparency = 0.08
+	tierBadge.Font = Enum.Font.GothamBlack
+	tierBadge.TextScaled = false
+	tierBadge.TextSize = 11
+	tierBadge.Text = ""
+	tierBadge.TextColor3 = UiTheme.COLORS.ACCENT_MAGENTA
+	tierBadge.TextTruncate = Enum.TextTruncate.AtEnd
+	tierBadge.ZIndex = 12
+	tierBadge.Visible = false
+	tierBadge.Parent = titanFrame
+	Instance.new("UICorner", tierBadge).CornerRadius = UDim.new(0, 5)
+
+	local tierBadgeStroke = Instance.new("UIStroke")
+	tierBadgeStroke.Color = UiTheme.COLORS.ACCENT_MAGENTA
+	tierBadgeStroke.Thickness = 1.4
+	tierBadgeStroke.Transparency = 0.1
+	tierBadgeStroke.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+	tierBadgeStroke.Parent = tierBadge
+
+	local _isTitanActiveForTierBadge = true
+	local function _updateEndgameTierBadge(): ()
+		local rawTier = Workspace:GetAttribute("TitanEndgameTier")
+		local tier = if type(rawTier) == "number" then rawTier else 0
+		if not _isTitanActiveForTierBadge or tier < 4 then
+			tierBadge.Visible = false
+			titanLabel.Size = UDim2.new(1, -16, 0, 22)
+			return
+		end
+		local accent = if tier >= 5 then UiTheme.COLORS.ACCENT_GOLD else UiTheme.COLORS.ACCENT_MAGENTA
+		tierBadge.Text = if tier >= 5 then "★ TIER V" else "◆ TIER IV"
+		tierBadge.TextColor3 = accent
+		tierBadge.BackgroundColor3 = UiTheme.COLORS.BG_CARD:Lerp(accent, 0.2)
+		tierBadgeStroke.Color = accent
+		tierBadge.Visible = true
+		titanLabel.Size = UDim2.new(1, -102, 0, 22)
+	end
+	_updateEndgameTierBadge()
+	Workspace:GetAttributeChangedSignal("TitanEndgameTier"):Connect(_updateEndgameTierBadge)
+
 	local barBg = Instance.new("Frame")
 	barBg.Size = UDim2.new(1, -18, 0, 10)
 	barBg.Position = UDim2.fromOffset(9, 27)
@@ -3879,6 +3923,8 @@ function MainHud.init(
 
 	Remotes.get("TitanStateSync").OnClientEvent:Connect(function(payload: Remotes.TitanStatePayload)
 		cannonSubBarRow.Visible = payload.active
+		_isTitanActiveForTierBadge = payload.active == true
+		_updateEndgameTierBadge()
 		if not payload.active then
 			if mortarPulseTween then
 				mortarPulseTween:Cancel()
@@ -3930,8 +3976,9 @@ function MainHud.init(
 		_layoutTopBanners()
 	end)
 
-	local _activeExternalBannerCount = 0
-	local _tutorialDesiredVisible: boolean? = nil
+	;(function()
+		local _activeExternalBannerCount = 0
+		local _tutorialDesiredVisible: boolean? = nil
 	local _suppressTutorialHook = false
 
 	local function _getTutorialBanner(): GuiObject?
@@ -4144,11 +4191,12 @@ function MainHud.init(
 	if existingBossIntroGui then
 		_hookBossIntroGui(existingBossIntroGui)
 	end
-	playerGui.ChildAdded:Connect(function(child)
-		_hookTutorialGui(child)
-		_hookFeedbackGui(child)
-		_hookBossIntroGui(child)
-	end)
+		playerGui.ChildAdded:Connect(function(child)
+			_hookTutorialGui(child)
+			_hookFeedbackGui(child)
+			_hookBossIntroGui(child)
+		end)
+	end)()
 end
 
 return MainHud

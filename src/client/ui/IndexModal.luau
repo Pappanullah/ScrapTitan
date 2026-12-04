@@ -27,6 +27,8 @@ local ENTRIES: { IndexEntry } = {
 	{ key = "TitanCore_MK1_RostKrake", name = "MK-I Krake Kern", category = "Kern", color = Color3.fromRGB(212, 155, 75), kind = "Core" },
 	{ key = "TitanCore_MK2_UhrwerkEngel", name = "MK-II Engel Kern", category = "Kern", color = Color3.fromRGB(245, 200, 65), kind = "Core" },
 	{ key = "TitanCore_MK3_AbyssalColossus", name = "MK-III Abyssal Kern", category = "Kern", color = Color3.fromRGB(190, 55, 255), kind = "Core" },
+	{ key = "TitanCore_MK4_AbyssalJuggernaut", name = "MK-IV ABYSSAL JUGGERNAUT", category = "◆ TIER IV", color = UiTheme.COLORS.ACCENT_MAGENTA, kind = "Core" },
+	{ key = "TitanCore_MK5_SolarBehemoth", name = "MK-V SOLAR BEHEMOTH", category = "★ TIER V", color = UiTheme.COLORS.ACCENT_GOLD, kind = "Core" },
 	{ key = "LegArmor_L", name = "Beinpanzerung", category = "Schrott", color = Color3.fromRGB(140, 145, 152), kind = "Scrap" },
 	{ key = "KneeCoil_L", name = "Knie-Spule", category = "Schrott", color = Color3.fromRGB(205, 130, 60), kind = "Scrap" },
 	{ key = "FuelTank_BL", name = "Treibstofftank", category = "Schrott", color = Color3.fromRGB(185, 85, 55), kind = "Scrap" },
@@ -64,7 +66,10 @@ function IndexModal.create(parent: Instance)
 	milestoneLbl.Size = UDim2.new(1, -16, 1, 0)
 	milestoneLbl.Position = UDim2.fromOffset(8, 0)
 	milestoneLbl.BackgroundTransparency = 1
-	milestoneLbl.Text = "Entdeckt: 0/16 (0%) | Meilensteine: 25% (+10%) • 50% (+25%) • 100% (+50%)"
+	milestoneLbl.Text = string.format(
+		"Entdeckt: 0/%d (0%%) | Meilensteine: 25%% (+10%%) • 50%% (+25%%) • 100%% (+50%%)",
+		#ENTRIES
+	)
 	milestoneLbl.TextColor3 = UiTheme.COLORS.ACCENT_CYAN
 	milestoneLbl.TextSize = 13
 	milestoneLbl.TextTruncate = Enum.TextTruncate.AtEnd
@@ -121,6 +126,7 @@ function IndexModal.create(parent: Instance)
 				if isFound then entry.color else UiTheme.COLORS.BG_ELEVATED,
 				UDim2.fromOffset(166, 124)
 			)
+			card.ClipsDescendants = true
 			card.BackgroundColor3 = if isFound then UiTheme.COLORS.BG_CARD else UiTheme.COLORS.BG_GLASS
 
 			local vp = UiTheme.create3DPreview(

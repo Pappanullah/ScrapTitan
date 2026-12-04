@@ -3,14 +3,14 @@ tags: [service, server]
 layer: server
 status: active
 source: src/server/services/AdminTestService.luau
-loc: 393
+loc: 435
 security_audit: false
 player_removing_cleanup: false
 ---
 
 # AdminTestService
 
-> **Layer:** Server Service | **Source:** `src/server/services/AdminTestService.luau` | **LOC:** 393 | **Dashboard:** [[00_Dashboard]]
+> **Layer:** Server Service | **Source:** `src/server/services/AdminTestService.luau` | **LOC:** 435 | **Dashboard:** [[00_Dashboard]]
 
 ## Security & Lifecycle
 
@@ -28,6 +28,7 @@ player_removing_cleanup: false
 - [[PlayerDataService]]
 - [[RebirthService]]
 - [[SalvageService]]
+- [[TitanConfig]]
 - [[TitanSpawnerService]]
 - [[ToolVisualService]]
 - [[WorldBuilderService]]

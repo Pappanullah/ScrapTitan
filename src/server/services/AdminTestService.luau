@@ -2,7 +2,12 @@
 
 local HttpService = game:GetService("HttpService")
 local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
+local Workspace = game:GetService("Workspace")
+
+local Shared = ReplicatedStorage:WaitForChild("Shared")
+local TitanConfig = require(Shared:WaitForChild("config"):WaitForChild("TitanConfig"))
 
 local AuctionService = require(script.Parent:WaitForChild("AuctionService"))
 local CarryService = require(script.Parent:WaitForChild("CarryService"))
@@ -50,6 +55,8 @@ local function _handleCommand(player: Player, rawMsg: string): ()
 			then "MK1_RostKrake"
 			elseif arg == "mk2" then "MK2_UhrwerkEngel"
 			elseif arg == "mk3" then "MK3_AbyssalColossus"
+			elseif arg == "mk4" then "MK4_AbyssalJuggernaut"
+			elseif arg == "mk5" then "MK5_SolarBehemoth"
 			else nil
 		TitanSpawnerService.spawnTitan(classId)
 		PlayerDataService.sendToast(player, "QA: Titan gespawnt (" .. (arg or "random") .. ")", Color3.fromRGB(0, 235, 255))
@@ -175,6 +182,7 @@ function AdminTestService.runCombatLoopSmokeTest(player: Player): boolean
 		pcall(OverloadPhaseService.setForcedOverload, false)
 		pcall(WorldBuilderService.setResonanceNodesActive, false)
 		pcall(SalvageService.resetSynergyOverdrive)
+		pcall(SalvageService.resetEndgameCoreBonus)
 		if type(setSteamManifoldState) == "function" then
 			pcall(setSteamManifoldState, "Idle")
 		end
@@ -324,6 +332,39 @@ function AdminTestService.runCombatLoopSmokeTest(player: Player): boolean
 		local dronePads = getDronePads()
 		assert(type(dronePads) == "table" and #dronePads >= 1 and typeof(dronePads[1]) == "Vector3", "getDroneLandingPadPositions() ungültig")
 
+		-- Schritt 0f: Overhaul 41 Tier 4-5 Endgame Titans & Core-Expose-Bonus (0 DataStore-Writes)
+		local mk1 = TitanConfig.TITAN_CLASSES.MK1_RostKrake
+		local mk2 = TitanConfig.TITAN_CLASSES.MK2_UhrwerkEngel
+		local mk3 = TitanConfig.TITAN_CLASSES.MK3_AbyssalColossus
+		local mk4 = TitanConfig.TITAN_CLASSES.MK4_AbyssalJuggernaut
+		local mk5 = TitanConfig.TITAN_CLASSES.MK5_SolarBehemoth
+		assert(mk1 ~= nil and mk1.tier == 1, "TitanConfig MK1_RostKrake tier ~= 1")
+		assert(mk2 ~= nil and mk2.tier == 2, "TitanConfig MK2_UhrwerkEngel tier ~= 2")
+		assert(mk3 ~= nil and mk3.tier == 3, "TitanConfig MK3_AbyssalColossus tier ~= 3")
+		assert(mk4 ~= nil and mk4.tier == 4, "TitanConfig MK4_AbyssalJuggernaut fehlt oder tier ~= 4")
+		assert(mk4.rarityLabel == "LEGENDÄR (TIER IV)", "MK4 rarityLabel ungültig")
+		assert(mk4.accentColor == Color3.fromRGB(195, 75, 255), "MK4 accentColor ungültig")
+		assert(mk4.cashMultiplier > mk3.cashMultiplier, "MK4 cashMultiplier <= MK3")
+		assert(mk5 ~= nil and mk5.tier == 5, "TitanConfig MK5_SolarBehemoth fehlt oder tier ~= 5")
+		assert(mk5.rarityLabel == "MYTHISCH (TIER V)", "MK5 rarityLabel ungültig")
+		assert(mk5.accentColor == Color3.fromRGB(255, 206, 78), "MK5 accentColor ungültig")
+		assert(mk5.cashMultiplier > mk4.cashMultiplier, "MK5 cashMultiplier <= MK4")
+
+		local endgameTierAttr = Workspace:GetAttribute("TitanEndgameTier")
+		assert(typeof(endgameTierAttr) == "number" and (endgameTierAttr :: number) >= 1, "Workspace.TitanEndgameTier fehlt")
+
+		SalvageService.resetEndgameCoreBonus()
+		assert(SalvageService.getEndgameCoreBonusPercent() == 0, "EndgameCoreBonus nach Reset ~= 0")
+		assert(SalvageService.recordEndgameWeakpointDestroyed(3) == 0, "Tier 3 darf keinen Endgame-Bonus geben")
+		assert(SalvageService.recordEndgameWeakpointDestroyed(4) == 15, "Tier 4 Weakpoint #1 ~= 15%")
+		assert(SalvageService.recordEndgameWeakpointDestroyed(4) == 30, "Tier 4 Weakpoint #2 ~= 30%")
+		assert(SalvageService.recordEndgameWeakpointDestroyed(5) == 45, "Tier 5 Weakpoint #3 ~= 45%")
+		assert(SalvageService.recordEndgameWeakpointDestroyed(5) == 45, "Endgame-Bonus Cap +45% überschritten")
+		assert(math.abs(SalvageService.getEndgameCoreBonusMultiplier() - 1.45) < 0.001, "EndgameCoreBonusMultiplier ~= 1.45")
+		assert(Workspace:GetAttribute("TitanEndgameCoreBonusPct") == 45, "Workspace.TitanEndgameCoreBonusPct ~= 45")
+		SalvageService.resetEndgameCoreBonus()
+		assert(SalvageService.getEndgameCoreBonusPercent() == 0, "EndgameCoreBonus nach finalem Reset ~= 0")
+
 		-- Schritt 1: Aerial-Fenster-Verlängerung
 		SalvageService.extendAerialWindow(player, 2.2, "BoosterRing")
 
@@ -370,6 +411,7 @@ function AdminTestService.runCombatLoopSmokeTest(player: Player): boolean
 	print("O38_SMOKE_PASS")
 	print("O39_SMOKE_PASS")
 	print("O40_SMOKE_PASS")
+	print("O41_SMOKE_PASS")
 	return true
 end
 

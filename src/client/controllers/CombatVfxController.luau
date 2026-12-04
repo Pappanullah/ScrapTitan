@@ -26,6 +26,7 @@ type AudioEngineLike = {
 	playCoreExtractionConfirm: ((Vector3?) -> ())?,
 	playShieldBreak: ((Vector3?) -> ())?,
 	playSynergyOverdrive: (() -> ())?,
+	playEndgameBossSpawn: (() -> ())?,
 }
 
 type GeyserVisualMode = "Idle" | "Telegraph" | "Active"
@@ -59,11 +60,16 @@ local MAX_RAILGUN_CHARGE_BEAMS = 4
 local MAX_EXTRACTION_BEAMS = 8
 local MAX_SHIELD_BREAK_RINGS = 8
 local MAX_SYNERGY_RINGS = 12
+local MAX_ENDGAME_AURA_RINGS = 8
 local MAX_DAMAGE_NUMBERS = 24
 local MAX_EXPANDING_RINGS = 24
 local EXTRACTION_BEAM_DURATION = 1.05
 local SHIELD_BREAK_RING_DURATION = 0.52
 local SYNERGY_RING_DURATION = 0.62
+local ENDGAME_AURA_RING_DURATION = 0.78
+local ENDGAME_HITSTOP_DURATION = 0.045
+local ENDGAME_HITSTOP_FOV = 66.0
+local ENDGAME_KICK_FOV = 77.5
 local SYNERGY_HITSTOP_DURATION = 0.035
 local SYNERGY_HITSTOP_FOV = 67.0
 local SYNERGY_KICK_FOV = 75.5
@@ -145,6 +151,8 @@ local _lastShieldBreakUntil = 0
 local _lastShieldBreakActive = false
 local _synergyAttrConn: RBXScriptConnection? = nil
 local _lastSynergyOverdriveUntil = 0
+local _endgameTierAttrConn: RBXScriptConnection? = nil
+local _lastEndgameTier = 0
 local _vfxFolder: Folder? = nil
 local _audioEngineResolved = false
 local _audioEngine: AudioEngineLike? = nil
@@ -4266,6 +4274,307 @@ local function _handleSynergyOverdriveAttributeChanged(): ()
 	_triggerSynergyOverdriveVfx()
 end
 
+type EndgameAuraRingEntry = {
+	outerRing: Part,
+	innerRing: Part,
+	ringLight: PointLight,
+	active: boolean,
+	startTime: number,
+	duration: number,
+	origin: Vector3,
+	startDiameter: number,
+	endDiameter: number,
+	riseHeight: number,
+	outerStartColor: Color3,
+	outerEndColor: Color3,
+	innerStartColor: Color3,
+	innerEndColor: Color3,
+}
+
+local _endgameAuraPool: { EndgameAuraRingEntry } = {}
+local _endgameAuraCursor = 0
+local _endgameAuraConn: RBXScriptConnection? = nil
+
+local function _ensureEndgameAuraRingEntry(index: number): EndgameAuraRingEntry
+	local existing = _endgameAuraPool[index]
+	if existing then
+		return existing
+	end
+
+	local outerRing = Instance.new("Part")
+	outerRing.Name = string.format("EndgameAuraOuterRing_%d", index)
+	outerRing.Shape = Enum.PartType.Cylinder
+	outerRing.Material = Enum.Material.Neon
+	outerRing.Color = Color3.fromRGB(195, 75, 255)
+	outerRing.Anchored = true
+	outerRing.CanCollide = false
+	outerRing.CanQuery = false
+	outerRing.CanTouch = false
+	outerRing.CastShadow = false
+	outerRing.Transparency = 1
+
+	local innerRing = Instance.new("Part")
+	innerRing.Name = string.format("EndgameAuraInnerRing_%d", index)
+	innerRing.Shape = Enum.PartType.Cylinder
+	innerRing.Material = Enum.Material.Neon
+	innerRing.Color = Color3.fromRGB(255, 206, 78)
+	innerRing.Anchored = true
+	innerRing.CanCollide = false
+	innerRing.CanQuery = false
+	innerRing.CanTouch = false
+	innerRing.CastShadow = false
+	innerRing.Transparency = 1
+
+	local ringLight = Instance.new("PointLight")
+	ringLight.Name = "EndgameAuraRingLight"
+	ringLight.Color = Color3.fromRGB(195, 75, 255)
+	ringLight.Brightness = 0
+	ringLight.Range = 36
+	ringLight.Parent = outerRing
+
+	local entry: EndgameAuraRingEntry = {
+		outerRing = outerRing,
+		innerRing = innerRing,
+		ringLight = ringLight,
+		active = false,
+		startTime = 0,
+		duration = ENDGAME_AURA_RING_DURATION,
+		origin = Vector3.zero,
+		startDiameter = 8,
+		endDiameter = 68,
+		riseHeight = 4,
+		outerStartColor = Color3.fromRGB(195, 75, 255),
+		outerEndColor = Color3.fromRGB(120, 45, 210),
+		innerStartColor = Color3.fromRGB(225, 130, 255),
+		innerEndColor = Color3.fromRGB(195, 75, 255),
+	}
+	_endgameAuraPool[index] = entry
+	return entry
+end
+
+local function _deactivateEndgameAuraRings(): ()
+	if _endgameAuraConn then
+		_endgameAuraConn:Disconnect()
+		_endgameAuraConn = nil
+	end
+	for _, entry in ipairs(_endgameAuraPool) do
+		entry.active = false
+		entry.ringLight.Brightness = 0
+		if entry.outerRing.Parent then
+			entry.outerRing.Parent = nil
+		end
+		if entry.innerRing.Parent then
+			entry.innerRing.Parent = nil
+		end
+	end
+end
+
+local function _startEndgameAuraLoop(): ()
+	if _endgameAuraConn then
+		return
+	end
+
+	_endgameAuraConn = RunService.Heartbeat:Connect(function()
+		local now = os.clock()
+		local anyActive = false
+
+		for _, entry in ipairs(_endgameAuraPool) do
+			if entry.active then
+				local elapsed = now - entry.startTime
+				local alpha = math.clamp(elapsed / math.max(0.05, entry.duration), 0, 1)
+				if alpha >= 1 then
+					entry.active = false
+					entry.ringLight.Brightness = 0
+					if entry.outerRing.Parent then
+						entry.outerRing.Parent = nil
+					end
+					if entry.innerRing.Parent then
+						entry.innerRing.Parent = nil
+					end
+				else
+					anyActive = true
+					local eased = 1 - (1 - alpha) * (1 - alpha)
+					local outerDia = entry.startDiameter + (entry.endDiameter - entry.startDiameter) * eased
+					local innerDia = outerDia * 0.68
+					local thickness = math.max(0.14, 0.55 * (1 - alpha * 0.55))
+					local ringCFrame = CFrame.new(entry.origin + Vector3.new(0, alpha * entry.riseHeight, 0))
+						* CFrame.Angles(0, 0, math.rad(90))
+
+					entry.outerRing.Size = Vector3.new(thickness, outerDia, outerDia)
+					entry.outerRing.CFrame = ringCFrame
+					entry.outerRing.Color = entry.outerStartColor:Lerp(entry.outerEndColor, eased)
+					entry.outerRing.Transparency = 0.06 + 0.94 * (alpha * alpha)
+
+					entry.innerRing.Size = Vector3.new(thickness * 0.85, innerDia, innerDia)
+					entry.innerRing.CFrame = ringCFrame * CFrame.new(0, 0.25, 0)
+					entry.innerRing.Color = entry.innerStartColor:Lerp(entry.innerEndColor, eased)
+					entry.innerRing.Transparency = 0.14 + 0.86 * alpha
+
+					entry.ringLight.Brightness = 8 * (1 - alpha)
+					entry.ringLight.Range = 20 + 28 * (1 - alpha)
+					entry.ringLight.Color = entry.outerRing.Color
+				end
+			end
+		end
+
+		if not anyActive and _endgameAuraConn then
+			_endgameAuraConn:Disconnect()
+			_endgameAuraConn = nil
+		end
+	end)
+end
+
+local function _spawnEndgameAuraRing(
+	position: Vector3,
+	outerStartColor: Color3,
+	outerEndColor: Color3,
+	innerStartColor: Color3,
+	innerEndColor: Color3,
+	startDiameter: number,
+	endDiameter: number,
+	riseHeight: number,
+	duration: number
+): ()
+	if _isLowVfx() then
+		return
+	end
+
+	_endgameAuraCursor = (_endgameAuraCursor % MAX_ENDGAME_AURA_RINGS) + 1
+	local entry = _ensureEndgameAuraRingEntry(_endgameAuraCursor)
+	local folder = _ensureVfxFolder()
+
+	entry.active = true
+	entry.startTime = os.clock()
+	entry.duration = math.max(0.15, duration)
+	entry.origin = position
+	entry.startDiameter = startDiameter
+	entry.endDiameter = endDiameter
+	entry.riseHeight = riseHeight
+	entry.outerStartColor = outerStartColor
+	entry.outerEndColor = outerEndColor
+	entry.innerStartColor = innerStartColor
+	entry.innerEndColor = innerEndColor
+
+	local initCFrame = CFrame.new(position) * CFrame.Angles(0, 0, math.rad(90))
+	entry.outerRing.Size = Vector3.new(0.55, startDiameter, startDiameter)
+	entry.outerRing.CFrame = initCFrame
+	entry.outerRing.Color = outerStartColor
+	entry.outerRing.Transparency = 0.06
+	entry.outerRing.Parent = folder
+
+	local innerInitDia = startDiameter * 0.68
+	entry.innerRing.Size = Vector3.new(0.45, innerInitDia, innerInitDia)
+	entry.innerRing.CFrame = initCFrame * CFrame.new(0, 0.25, 0)
+	entry.innerRing.Color = innerStartColor
+	entry.innerRing.Transparency = 0.14
+	entry.innerRing.Parent = folder
+
+	entry.ringLight.Color = outerStartColor
+	entry.ringLight.Brightness = 8
+	entry.ringLight.Range = 46
+
+	_startEndgameAuraLoop()
+end
+
+local function _triggerEndgameSpawnAuraVfx(tier: number): ()
+	local audioEngine = _getAudioEngine()
+	if audioEngine and audioEngine.playEndgameBossSpawn then
+		audioEngine.playEndgameBossSpawn()
+	end
+
+	if not _isLowVfx() then
+		local origin = _resolveActiveTitanOrigin()
+		local isSolar = tier >= 5
+		local outerStart = if isSolar then Color3.fromRGB(255, 206, 78) else Color3.fromRGB(195, 75, 255)
+		local outerEnd = if isSolar then Color3.fromRGB(255, 136, 36) else Color3.fromRGB(120, 45, 210)
+		local innerStart = if isSolar then Color3.fromRGB(255, 240, 175) else Color3.fromRGB(225, 130, 255)
+		local innerEnd = if isSolar then Color3.fromRGB(255, 206, 78) else Color3.fromRGB(170, 95, 255)
+
+		-- Ground shockwave + rising aura crown
+		_spawnEndgameAuraRing(
+			origin + Vector3.new(0, 1.0, 0),
+			outerStart,
+			outerEnd,
+			innerStart,
+			innerEnd,
+			10,
+			74,
+			2.5,
+			ENDGAME_AURA_RING_DURATION
+		)
+		_spawnEndgameAuraRing(
+			origin + Vector3.new(0, 6.0, 0),
+			innerStart,
+			outerStart,
+			outerStart,
+			outerEnd,
+			8,
+			58,
+			10.0,
+			ENDGAME_AURA_RING_DURATION + 0.18
+		)
+	end
+
+	if _localPlayer:GetAttribute("DisableCameraShake") ~= true then
+		FeedbackController.shake(if tier >= 5 then 0.72 else 0.58, 0.28)
+		local camera = Workspace.CurrentCamera
+		if camera then
+			_fovPulseToken += 1
+			local token = _fovPulseToken
+			if _activeFovTween then
+				_activeFovTween:Cancel()
+				_activeFovTween = nil
+			end
+			camera.FieldOfView = ENDGAME_HITSTOP_FOV
+			task.delay(ENDGAME_HITSTOP_DURATION, function()
+				if token ~= _fovPulseToken then
+					return
+				end
+				local currentCam = Workspace.CurrentCamera
+				if not currentCam then
+					return
+				end
+				local kickTween = TweenService:Create(
+					currentCam,
+					TweenInfo.new(0.10, Enum.EasingStyle.Quad, Enum.EasingDirection.Out),
+					{ FieldOfView = ENDGAME_KICK_FOV }
+				)
+				_activeFovTween = kickTween
+				kickTween:Play()
+				kickTween.Completed:Connect(function()
+					if token ~= _fovPulseToken then
+						return
+					end
+					local restoreCam = Workspace.CurrentCamera
+					if not restoreCam then
+						return
+					end
+					local restoreTween = TweenService:Create(
+						restoreCam,
+						TweenInfo.new(0.24, Enum.EasingStyle.Sine, Enum.EasingDirection.Out),
+						{ FieldOfView = DEFAULT_FOV }
+					)
+					_activeFovTween = restoreTween
+					restoreTween:Play()
+				end)
+			end)
+		end
+	end
+end
+
+local function _handleEndgameTierAttributeChanged(): ()
+	local rawTier = Workspace:GetAttribute("TitanEndgameTier")
+	if type(rawTier) ~= "number" or rawTier < 4 then
+		_lastEndgameTier = if type(rawTier) == "number" then rawTier else 0
+		return
+	end
+	if rawTier == _lastEndgameTier then
+		return
+	end
+	_lastEndgameTier = rawTier
+	_triggerEndgameSpawnAuraVfx(rawTier)
+end
+
 local function _handleShieldBreakAttributeChanged(): ()
 	local rawUntil = Workspace:GetAttribute("ShieldBreakUntil")
 	if type(rawUntil) ~= "number" or rawUntil <= 0 then
@@ -4340,11 +4649,13 @@ local function _resetTitanCombatVfx(): ()
 	_lastShieldBreakUntil = 0
 	_lastShieldBreakActive = false
 	_lastSynergyOverdriveUntil = 0
+	_lastEndgameTier = 0
 
 	_deactivateLockOnIndicators()
 	_deactivateRailgunChargeBeams()
 	_deactivateShieldBreakRings()
 	_deactivateSynergyRings()
+	_deactivateEndgameAuraRings()
 	_deactivateExtractionBeams()
 
 	_aerialTrailToken += 1
@@ -4398,6 +4709,7 @@ function CombatVfxController.init(): ()
 	_stateSyncConn = Remotes.get("StateSync").OnClientEvent:Connect(_handleStateSync)
 	_shieldBreakAttrConn = Workspace:GetAttributeChangedSignal("ShieldBreakUntil"):Connect(_handleShieldBreakAttributeChanged)
 	_synergyAttrConn = Workspace:GetAttributeChangedSignal("SynergyOverdriveUntil"):Connect(_handleSynergyOverdriveAttributeChanged)
+	_endgameTierAttrConn = Workspace:GetAttributeChangedSignal("TitanEndgameTier"):Connect(_handleEndgameTierAttributeChanged)
 	_connectTitanShieldStateRemote()
 	_telemetryPromptConn = ProximityPromptService.PromptTriggered:Connect(
 		function(prompt: ProximityPrompt, triggeringPlayer: Player)
@@ -4460,6 +4772,10 @@ function CombatVfxController.init(): ()
 			_synergyAttrConn:Disconnect()
 			_synergyAttrConn = nil
 		end
+		if _endgameTierAttrConn then
+			_endgameTierAttrConn:Disconnect()
+			_endgameTierAttrConn = nil
+		end
 		if _shieldBreakRemoteConn then
 			_shieldBreakRemoteConn:Disconnect()
 			_shieldBreakRemoteConn = nil
@@ -4493,6 +4809,18 @@ function CombatVfxController.init(): ()
 			_synergyRingPool[i] = nil :: any
 		end
 		_synergyRingCursor = 0
+		_lastEndgameTier = 0
+		_deactivateEndgameAuraRings()
+		for i, entry in ipairs(_endgameAuraPool) do
+			if entry.outerRing.Parent then
+				entry.outerRing:Destroy()
+			end
+			if entry.innerRing.Parent then
+				entry.innerRing:Destroy()
+			end
+			_endgameAuraPool[i] = nil :: any
+		end
+		_endgameAuraCursor = 0
 		_socketCoreSnapshotInitialized = false
 		table.clear(_lastSocketCoreIds)
 		_lastSocketPromptPos = nil

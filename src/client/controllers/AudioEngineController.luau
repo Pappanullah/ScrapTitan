@@ -1138,6 +1138,39 @@ function AudioEngineController.playSynergyOverdrive(): ()
 	end)
 end
 
+function AudioEngineController.playEndgameBossSpawn(): ()
+	if _isAudioMuted() or not _running then
+		return
+	end
+
+	AudioEngineController.pulseHaptic(0.95, 0.32)
+
+	-- Deep endgame boss horn stinger + sub-bass rumble (built-in rbxasset://sounds/ only)
+	_playTweened2DSound("EndgameBossHornPrimary", SOUND_BASS, 0.74, 0.42, 0.30, 1.15, 2.1, {
+		distortionLevel = 0.34,
+		pitchOctave = 0.50,
+		reverbWetLevel = -3,
+	})
+	_playTweened2DSound("EndgameBossHornRocket", SOUND_ROCKET, 0.46, 0.38, 0.24, 1.05, 1.9, {
+		distortionLevel = 0.28,
+		pitchOctave = 0.55,
+		reverbWetLevel = -4,
+	})
+	_playOneShot2DSound(SOUND_COLLIDE, 0.42, 0.36, 1.8, 0.26)
+
+	task.delay(0.18, function()
+		if _isAudioMuted() or not _running then
+			return
+		end
+		_playTweened2DSound("EndgameBossHornSwell", SOUND_BASS, 0.58, 0.52, 0.34, 1.0, 1.8, {
+			distortionLevel = 0.28,
+			pitchOctave = 0.54,
+			reverbWetLevel = -4,
+		})
+		_playOneShot2DSound(SOUND_PING, 0.22, 0.78, 0.9)
+	end)
+end
+
 function AudioEngineController.init(): ()
 	if _initialized then
 		return

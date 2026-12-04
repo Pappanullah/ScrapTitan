@@ -4,9 +4,14 @@ layer: docs
 status: active
 ---
 
-# ScrapTitan Overhaul Log (18–40)
+# ScrapTitan Overhaul Log (18–41)
 
-> Chronological architecture log of AAA Overhauls 18 through 40. Return to [[00_Dashboard]].
+> Chronological architecture log of AAA Overhauls 18 through 41. Return to [[00_Dashboard]].
+
+## Overhaul 41 — Tier 4–5 Endgame Titan Archetypes („ABYSSAL JUGGERNAUT“ & „SOLAR BEHEMOTH“), Core Expose Bonus & 83 Blender PBR Assets
+- **Endgame Boss Tiers & Core Expose Bonus:** Added `MK4_AbyssalJuggernaut` (Tier 4) and `MK5_SolarBehemoth` (Tier 5) in [[TitanConfig]], weighted spawn + `TitanEndgameTier` attribute in [[TitanSpawnerService]], `+15%` per broken weakpoint (capped at `+45%`) Core Expose Bonus in [[SalvageService]], and `O41_SMOKE_PASS` in [[AdminTestService]].
+- **Endgame HUD, Index & Spawn VFX/Audio:** Added `EndgameTierBadge` (`◆ TIER IV` / `★ TIER V`) in [[MainHud]], Tier 4–5 cards in [[IndexModal]], and pooled `EndgameAuraRing` (`MAX_ENDGAME_AURA_RINGS = 8 <= 24`, `LowVfxMode`/`DisableCameraShake`-guarded) + `playEndgameBossSpawn()` (`rbxasset://sounds/`, `MuteAudio`-guarded) in [[CombatVfxController]] and [[AudioEngineController]].
+- **83 Blender PBR Assets:** Modeled and exported `TitanSolarCoreReactor.fbx`, `TitanAbyssalPauldron.fbx`, and `BazaarPrestigePedestal.fbx` via Blender 5.3 MCP and registered them in [[AssetRegistry]] and [[Blender_Assets_Overview]].
 
 ## Overhaul 40 — Arena Silhouette Landmarks, Milestone HUD/Pool Audit & 80 Blender PBR Assets
 - **Arena Silhouette Landmarks & Drone Pad Link:** Placed `TitanCoolingTower_1..2`, `DockDroneLandingPad_1..12` (linked unidirectionally to [[CompanionDroneService]] via `getDroneLandingPadPositions`), `PitEmergencyCatwalkGate_1..4`, and `ScrapTitanMonumentStatue` (with gold accent `PointLight`) in [[WorldBuilderService]], plus full `O32..O40_SMOKE_PASS` verification in [[AdminTestService]].

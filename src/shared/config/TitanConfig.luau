@@ -23,10 +23,16 @@ export type CoreConfig = {
 	passiveCashPerSec: number,
 }
 
-export type TitanClassId = "MK1_RostKrake" | "MK2_UhrwerkEngel" | "MK3_AbyssalColossus"
+export type TitanClassId =
+	"MK1_RostKrake"
+	| "MK2_UhrwerkEngel"
+	| "MK3_AbyssalColossus"
+	| "MK4_AbyssalJuggernaut"
+	| "MK5_SolarBehemoth"
 
 export type TitanClassDef = {
 	id: TitanClassId,
+	tier: number,
 	displayName: string,
 	rarityLabel: string,
 	spawnWeight: number,
@@ -79,6 +85,11 @@ TitanConfig.ANOMALY_CONE_RANGE = 36
 TitanConfig.ANOMALY_CONE_HALF_ANGLE_DEG = 22
 TitanConfig.ANOMALY_EXPOSURE_LIMIT = 1.5
 
+-- Overhaul 41: Tier 4-5 Endgame Core-Expose-Bonus
+TitanConfig.ENDGAME_MIN_TIER = 4
+TitanConfig.ENDGAME_WEAKPOINT_CORE_BONUS_STEP = 0.15
+TitanConfig.ENDGAME_WEAKPOINT_CORE_BONUS_CAP = 0.45
+
 local BASE_14_GROUPS: { BreakGroupConfig } = {
 	{ id = "LegArmor_L", name = "Linke Beinpanzerung", offset = Vector3.new(-6, 3.5, 2.5), size = Vector3.new(4, 5, 4), color = Color3.fromRGB(140, 145, 152), maxHp = 45, value = 18, weight = 6 },
 	{ id = "LegArmor_R", name = "Rechte Beinpanzerung", offset = Vector3.new(6, 3.5, 2.5), size = Vector3.new(4, 5, 4), color = Color3.fromRGB(140, 145, 152), maxHp = 45, value = 18, weight = 6 },
@@ -127,12 +138,31 @@ local MK3_EXTRAS: { BreakGroupConfig } = {
 	{ id = "CoreShield_F", name = "Front-Panzerklappe", offset = Vector3.new(0, 6.5, 6.5), size = Vector3.new(6, 4, 2.2), color = Color3.fromRGB(140, 50, 195), maxHp = 145, value = 105, weight = 17 },
 }
 
+local MK4_EXTRAS: { BreakGroupConfig } = {
+	{ id = "AbyssalFocus_L", name = "Plasma-Fokus Links", offset = Vector3.new(-12.5, 10.5, 3.5), size = Vector3.new(4.2, 5.5, 4.2), color = Color3.fromRGB(195, 75, 255), maxHp = 155, value = 115, weight = 16 },
+	{ id = "AbyssalFocus_R", name = "Plasma-Fokus Rechts", offset = Vector3.new(12.5, 10.5, 3.5), size = Vector3.new(4.2, 5.5, 4.2), color = Color3.fromRGB(195, 75, 255), maxHp = 155, value = 115, weight = 16 },
+	{ id = "PlasmaConduit_L", name = "Plasma-Leitung Links", offset = Vector3.new(-8.5, 16, -4.5), size = Vector3.new(4.5, 5.5, 4.5), color = Color3.fromRGB(165, 60, 235), maxHp = 165, value = 125, weight = 17 },
+	{ id = "PlasmaConduit_R", name = "Plasma-Leitung Rechts", offset = Vector3.new(8.5, 16, -4.5), size = Vector3.new(4.5, 5.5, 4.5), color = Color3.fromRGB(165, 60, 235), maxHp = 165, value = 125, weight = 17 },
+	{ id = "JuggernautChest_C", name = "Juggernaut-Brustpanzer", offset = Vector3.new(0, 7.5, 6.8), size = Vector3.new(6.8, 4.5, 2.5), color = Color3.fromRGB(145, 55, 210), maxHp = 175, value = 135, weight = 18 },
+	{ id = "JuggernautCrown", name = "Abyssal-Krone", offset = Vector3.new(0, 22, -1), size = Vector3.new(4.5, 5.2, 4.5), color = Color3.fromRGB(210, 95, 255), maxHp = 180, value = 145, weight = 19 },
+}
+
+local MK5_EXTRAS: { BreakGroupConfig } = {
+	{ id = "SolarReactor_L", name = "Solar-Reaktor Links", offset = Vector3.new(-13, 11, 3.5), size = Vector3.new(4.5, 6, 4.5), color = Color3.fromRGB(255, 206, 78), maxHp = 185, value = 155, weight = 17 },
+	{ id = "SolarReactor_R", name = "Solar-Reaktor Rechts", offset = Vector3.new(13, 11, 3.5), size = Vector3.new(4.5, 6, 4.5), color = Color3.fromRGB(255, 206, 78), maxHp = 185, value = 155, weight = 17 },
+	{ id = "SolarWing_L", name = "Solar-Schwinge Links", offset = Vector3.new(-14.5, 15.5, -3.5), size = Vector3.new(8, 5.5, 2), color = Color3.fromRGB(255, 190, 55), maxHp = 195, value = 165, weight = 18 },
+	{ id = "SolarWing_R", name = "Solar-Schwinge Rechts", offset = Vector3.new(14.5, 15.5, -3.5), size = Vector3.new(8, 5.5, 2), color = Color3.fromRGB(255, 190, 55), maxHp = 195, value = 165, weight = 18 },
+	{ id = "SolarAegis_F", name = "Solar-Aegis-Schild", offset = Vector3.new(0, 8, 7), size = Vector3.new(7.2, 5, 2.5), color = Color3.fromRGB(245, 175, 45), maxHp = 210, value = 180, weight = 19 },
+	{ id = "HeliosCrown_T", name = "Helios-Krone", offset = Vector3.new(0, 22.5, 0), size = Vector3.new(6, 3.5, 6), color = Color3.fromRGB(255, 225, 115), maxHp = 220, value = 195, weight = 20 },
+}
+
 TitanConfig.TITAN_CLASSES = table.freeze({
 	MK1_RostKrake = table.freeze({
 		id = "MK1_RostKrake",
+		tier = 1,
 		displayName = "MK-I Rost-Krake",
 		rarityLabel = "STANDARD",
-		spawnWeight = 65,
+		spawnWeight = 52,
 		cashMultiplier = 1.0,
 		anomalySpeed = 0.75,
 		instantHorrorAlarm = false,
@@ -143,9 +173,10 @@ TitanConfig.TITAN_CLASSES = table.freeze({
 	}),
 	MK2_UhrwerkEngel = table.freeze({
 		id = "MK2_UhrwerkEngel",
+		tier = 2,
 		displayName = "MK-II Uhrwerk-Engel",
 		rarityLabel = "SELTEN (1.5×)",
-		spawnWeight = 25,
+		spawnWeight = 24,
 		cashMultiplier = 1.5,
 		anomalySpeed = 1.25,
 		instantHorrorAlarm = false,
@@ -156,9 +187,10 @@ TitanConfig.TITAN_CLASSES = table.freeze({
 	}),
 	MK3_AbyssalColossus = table.freeze({
 		id = "MK3_AbyssalColossus",
+		tier = 3,
 		displayName = "MK-III Abyssal Colossus",
 		rarityLabel = "SEHR SELTEN (2.5×)",
-		spawnWeight = 10,
+		spawnWeight = 13,
 		cashMultiplier = 2.5,
 		anomalySpeed = 1.45,
 		instantHorrorAlarm = true,
@@ -166,6 +198,34 @@ TitanConfig.TITAN_CLASSES = table.freeze({
 		accentColor = Color3.fromRGB(190, 55, 255),
 		frameColor = Color3.fromRGB(40, 32, 54),
 		breakGroups = _extendGroups(BASE_14_GROUPS, MK3_EXTRAS, Color3.fromRGB(170, 60, 235)),
+	}),
+	MK4_AbyssalJuggernaut = table.freeze({
+		id = "MK4_AbyssalJuggernaut",
+		tier = 4,
+		displayName = "MK-IV Abyssal Juggernaut",
+		rarityLabel = "LEGENDÄR (TIER IV)",
+		spawnWeight = 7,
+		cashMultiplier = 3.5,
+		anomalySpeed = 1.65,
+		instantHorrorAlarm = true,
+		minCoreMutation = "Radioaktiv",
+		accentColor = Color3.fromRGB(195, 75, 255),
+		frameColor = Color3.fromRGB(34, 24, 48),
+		breakGroups = _extendGroups(BASE_14_GROUPS, MK4_EXTRAS, Color3.fromRGB(195, 75, 255)),
+	}),
+	MK5_SolarBehemoth = table.freeze({
+		id = "MK5_SolarBehemoth",
+		tier = 5,
+		displayName = "MK-V Solar Behemoth",
+		rarityLabel = "MYTHISCH (TIER V)",
+		spawnWeight = 4,
+		cashMultiplier = 5.0,
+		anomalySpeed = 1.85,
+		instantHorrorAlarm = true,
+		minCoreMutation = "Abyssal",
+		accentColor = Color3.fromRGB(255, 206, 78),
+		frameColor = Color3.fromRGB(58, 44, 22),
+		breakGroups = _extendGroups(BASE_14_GROUPS, MK5_EXTRAS, Color3.fromRGB(255, 206, 78)),
 	}),
 }) :: { [TitanClassId]: TitanClassDef }
 
@@ -176,6 +236,8 @@ function TitanConfig.pickRandomClass(): TitanClassDef
 		TitanConfig.TITAN_CLASSES.MK1_RostKrake,
 		TitanConfig.TITAN_CLASSES.MK2_UhrwerkEngel,
 		TitanConfig.TITAN_CLASSES.MK3_AbyssalColossus,
+		TitanConfig.TITAN_CLASSES.MK4_AbyssalJuggernaut,
+		TitanConfig.TITAN_CLASSES.MK5_SolarBehemoth,
 	}
 	local total = 0
 	for _, def in ipairs(list) do

@@ -3,12 +3,12 @@ tags: [client, controller]
 layer: client
 status: active
 source: src/client/controllers/AudioEngineController.luau
-loc: 1294
+loc: 1327
 ---
 
 # AudioEngineController
 
-> **Layer:** Client Controller | **Source:** `src/client/controllers/AudioEngineController.luau` | **LOC:** 1294 | **Dashboard:** [[00_Dashboard]]
+> **Layer:** Client Controller | **Source:** `src/client/controllers/AudioEngineController.luau` | **LOC:** 1327 | **Dashboard:** [[00_Dashboard]]
 
 ## Dependencies (`require`)
 
@@ -51,5 +51,6 @@ loc: 1294
 - `AudioEngineController.playCoreExtractionConfirm()`
 - `AudioEngineController.playShieldBreak()`
 - `AudioEngineController.playSynergyOverdrive()`
+- `AudioEngineController.playEndgameBossSpawn()`
 - `AudioEngineController.init()`
 

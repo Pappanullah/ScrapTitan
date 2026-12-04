@@ -92,6 +92,9 @@ AssetRegistry.NAMES = table.freeze({
 	DockDroneLandingPad = "DockDroneLandingPad",
 	PitEmergencyCatwalkGate = "PitEmergencyCatwalkGate",
 	ScrapTitanMonumentStatue = "ScrapTitanMonumentStatue",
+	TitanSolarCoreReactor = "TitanSolarCoreReactor",
+	TitanAbyssalPauldron = "TitanAbyssalPauldron",
+	BazaarPrestigePedestal = "BazaarPrestigePedestal",
 })
 
 export type CloneVisualOptions = {

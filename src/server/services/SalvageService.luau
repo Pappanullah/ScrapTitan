@@ -51,6 +51,8 @@ local _synergyOverdriveUntil = 0
 local _synergyOverdriveCooldownUntil = 0
 local _synergyOverdriveToken = 0
 local _recentCutPlayers: { [Player]: number } = {}
+local _endgameWeakpointsDestroyed = 0
+local _endgameCoreBonusPct = 0
 
 local function _setSteamManifoldState(mode: "Idle" | "Overdrive"): ()
 	if type((WorldBuilderService :: any).setSteamManifoldState) == "function" then
@@ -192,7 +194,36 @@ local function _resetStaggerState(): ()
 		Remotes.get("TitanStaggerState"):FireAllClients(payload)
 	end
 	SalvageService.resetSynergyOverdrive()
+	SalvageService.resetEndgameCoreBonus()
 	_pushTelemetryConsoleState()
+end
+
+function SalvageService.getEndgameCoreBonusPercent(): number
+	return math.round(_endgameCoreBonusPct * 100)
+end
+
+function SalvageService.getEndgameCoreBonusMultiplier(): number
+	return 1 + _endgameCoreBonusPct
+end
+
+function SalvageService.resetEndgameCoreBonus(): ()
+	_endgameWeakpointsDestroyed = 0
+	_endgameCoreBonusPct = 0
+	Workspace:SetAttribute("TitanEndgameCoreBonusPct", 0)
+end
+
+function SalvageService.recordEndgameWeakpointDestroyed(tier: number): number
+	if tier < TitanConfig.ENDGAME_MIN_TIER then
+		return SalvageService.getEndgameCoreBonusPercent()
+	end
+	_endgameWeakpointsDestroyed += 1
+	_endgameCoreBonusPct = math.min(
+		TitanConfig.ENDGAME_WEAKPOINT_CORE_BONUS_CAP,
+		_endgameWeakpointsDestroyed * TitanConfig.ENDGAME_WEAKPOINT_CORE_BONUS_STEP
+	)
+	local pct = SalvageService.getEndgameCoreBonusPercent()
+	Workspace:SetAttribute("TitanEndgameCoreBonusPct", pct)
+	return pct
 end
 
 function SalvageService.isSynergyOverdriveActive(): boolean
@@ -257,6 +288,13 @@ function SalvageService.damageTitanPartWithExecution(
 	damage: number
 ): (boolean, boolean, number, boolean)
 	local isCoreTarget = targetPart:GetAttribute("IsTitanCore") == true
+	local wasWeakpoint = targetPart:GetAttribute("IsBreakGroup") == true
+		and (
+			targetPart:GetAttribute("IsCritWeakpoint") == true
+			or targetPart:GetAttribute("IsWeakpoint") == true
+			or targetPart.Name == "OverloadHeatVent"
+			or targetPart:GetAttribute("PartType") == "HeatVent"
+		)
 	local staggerExecEligible = isCoreTarget
 		and SalvageService.isStaggerActive()
 		and targetPart:GetAttribute("CoreLocked") ~= true
@@ -265,7 +303,30 @@ function SalvageService.damageTitanPartWithExecution(
 		targetPart:SetAttribute("Value", math.round(origCoreVal * 1.35))
 	end
 
-	local hitAccepted, detached, hpRatio, isCrit = TitanSpawnerService.damagePart(player, targetPart, damage)
+	local effectiveDamage = damage
+	if isCoreTarget and targetPart:GetAttribute("CoreLocked") ~= true and _endgameCoreBonusPct > 0 then
+		effectiveDamage *= (1 + _endgameCoreBonusPct)
+	end
+
+	local hitAccepted, detached, hpRatio, isCrit = TitanSpawnerService.damagePart(player, targetPart, effectiveDamage)
+	if hitAccepted and detached and wasWeakpoint then
+		local tierAttr = Workspace:GetAttribute("TitanEndgameTier")
+		local activeTier = if type(tierAttr) == "number" then tierAttr else 1
+		if activeTier >= TitanConfig.ENDGAME_MIN_TIER then
+			local prevPct = SalvageService.getEndgameCoreBonusPercent()
+			local newPct = SalvageService.recordEndgameWeakpointDestroyed(activeTier)
+			if newPct > prevPct then
+				Remotes.get("ActionFeed"):FireAllClients({
+					text = string.format(
+						"🔥 ENDGAME WEAKPOINT! %s erhöht Core-Expose-Bonus auf +%d%% (Max +45%%)!",
+						player.DisplayName,
+						newPct
+					),
+					color = Color3.fromRGB(255, 206, 78),
+				})
+			end
+		end
+	end
 	if staggerExecEligible then
 		if detached then
 			local cashBonus = math.max(10, math.round(origCoreVal * 0.35))
@@ -508,6 +569,7 @@ end
 
 function SalvageService.init(): ()
 	Workspace:SetAttribute("SynergyOverdriveUntil", 0)
+	Workspace:SetAttribute("TitanEndgameCoreBonusPct", 0)
 	TitanSpawnerService.setOnTitanRespawnHandler(_resetStaggerState)
 	CoopExtractionService.setOnSynergyActiveHandler(function(playerCount: number)
 		SalvageService.triggerSynergyOverdrive(string.format("%d Spieler Co-op", playerCount))

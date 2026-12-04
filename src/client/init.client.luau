@@ -60,4 +60,4 @@ MainHud.init(
 	end
 )
 
-print(string.format("[ScrapTitan/Client] %s v%s — Overhaul 40 Zero-Overlap Ultrawide HUD, Pool-Cap <= 24 Audit & Milestone UI bereit.", GameInfo.NAME, GameInfo.VERSION))
+print(string.format("[ScrapTitan/Client] %s v%s — Overhaul 41 Tier IV-V Bossbar Badge, Endgame Spawn Aura & Horn Audio bereit.", GameInfo.NAME, GameInfo.VERSION))

@@ -53,8 +53,8 @@ figma_file: JuubDfACDqANXvU8ZThQgF
 
 ## Related Design Notes
 
-- [[Blender_Assets_Overview]] — 3D PBR Blender pipeline (80 `.fbx` hero assets)
-- [[06_Overhaul_Log]] — Visual & UI evolution across Overhauls 18–40
+- [[Blender_Assets_Overview]] — 3D PBR Blender pipeline (83 `.fbx` hero assets)
+- [[06_Overhaul_Log]] — Visual & UI evolution across Overhauls 18–41
 
 ## Overhaul 35 — Full Modal Suite & Tactical Radar Polish
 
@@ -81,4 +81,8 @@ figma_file: JuubDfACDqANXvU8ZThQgF
 ## Overhaul 40 — Milestone Zero-Overlap, Ultrawide (1920x477) & Glyph Audit
 
 - **Full Safe-Area Audit:** Hardened [[MainHud]] and [[UiTheme]] across `1920x1080`, `1920x477`, and mobile viewports (`CombatStatusPillTray` left-dock fallback, `AerialReadyPill`, `ActionFeedFrame`, `TacticalRadar`, `ComboBannerPill`, `BossIntroContainer`, `TextTruncate.AtEnd`, 100% Windows/Gotham-safe glyphs).
+
+## Overhaul 41 — Tier IV–V Endgame Bossbar Badge & IndexModal
+
+- **Endgame Tier Visuals:** Added `EndgameTierBadge` (`◆ TIER IV` in `ACCENT_MAGENTA` / `★ TIER V` in `ACCENT_GOLD`) inside `titanFrame` in [[MainHud]] (`0 px` overlap) and added Tier 4–5 entries in [[IndexModal]] (`18` total entries, `ClipsDescendants`, `TextTruncate.AtEnd`).
 

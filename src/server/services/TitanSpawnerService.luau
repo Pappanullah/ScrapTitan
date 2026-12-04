@@ -94,6 +94,7 @@ local _lastPylonThresholdKey: string? = nil
 
 export type TitanTelemetrySnapshot = {
 	active: boolean,
+	tier: number,
 	titanName: string,
 	rarityLabel: string,
 	integrityPercent: number,
@@ -176,6 +177,10 @@ local function _syncArenaStatusPylonsForState(
 	local detail: string
 	local color: Color3
 
+	local tierPrefix = if _currentClass.tier >= TitanConfig.ENDGAME_MIN_TIER
+		then string.format("TIER %d · ", _currentClass.tier)
+		else ""
+
 	if not _titanActive then
 		thresholdKey = "RESPAWN"
 		title = "RESPAWN"
@@ -184,28 +189,30 @@ local function _syncArenaStatusPylonsForState(
 	elseif integrity <= 15 then
 		thresholdKey = "CRITICAL_15"
 		title = string.format("🚨 KRITISCH · %d%% HP", integrity)
-		detail = string.format("%s · %d/%d TEILE · KERN-FINALE", _currentClass.displayName, remaining, _totalBreakGroups)
+		detail = string.format("%s%s · %d/%d TEILE · KERN-FINALE", tierPrefix, _currentClass.displayName, remaining, _totalBreakGroups)
 		color = Color3.fromRGB(255, 55, 55)
 	elseif integrity < 40 then
 		thresholdKey = "OVERLOAD_40"
 		title = string.format("⚠ OVERLOAD · %d%% HP", integrity)
-		detail = string.format("%s · %d/%d TEILE · REAKTOR KRITISCH", _currentClass.displayName, remaining, _totalBreakGroups)
+		detail = string.format("%s%s · %d/%d TEILE · REAKTOR KRITISCH", tierPrefix, _currentClass.displayName, remaining, _totalBreakGroups)
 		color = Color3.fromRGB(255, 105, 32)
 	elseif integrity <= 50 then
 		thresholdKey = "PHASE_50"
 		title = string.format("⚡ PHASE 50%% · %d%% HP", integrity)
-		detail = string.format("%s · %d/%d TEILE", _currentClass.displayName, remaining, _totalBreakGroups)
+		detail = string.format("%s%s · %d/%d TEILE", tierPrefix, _currentClass.displayName, remaining, _totalBreakGroups)
 		color = Color3.fromRGB(255, 195, 55)
 	elseif integrity <= 75 then
 		thresholdKey = "PHASE_75"
 		title = string.format("TITAN · %d%% HP", integrity)
-		detail = string.format("%s · %d/%d TEILE", _currentClass.displayName, remaining, _totalBreakGroups)
+		detail = string.format("%s%s · %d/%d TEILE", tierPrefix, _currentClass.displayName, remaining, _totalBreakGroups)
 		color = Color3.fromRGB(120, 235, 165)
 	else
 		thresholdKey = "PHASE_100"
-		title = string.format("TITAN AKTIV · %d%%", integrity)
-		detail = string.format("%s · %d%% HP", _currentClass.displayName, integrity)
-		color = Color3.fromRGB(70, 230, 255)
+		title = string.format("%sTITAN AKTIV · %d%%", tierPrefix, integrity)
+		detail = string.format("%s (%s) · %d%% HP", _currentClass.displayName, _currentClass.rarityLabel, integrity)
+		color = if _currentClass.tier >= TitanConfig.ENDGAME_MIN_TIER
+			then _currentClass.accentColor
+			else Color3.fromRGB(70, 230, 255)
 	end
 
 	if force or _lastPylonThresholdKey ~= thresholdKey then
@@ -225,6 +232,7 @@ function TitanSpawnerService.getTelemetrySnapshot(): TitanTelemetrySnapshot
 
 	return {
 		active = _titanActive,
+		tier = _currentClass.tier,
 		titanName = _currentClass.displayName,
 		rarityLabel = _currentClass.rarityLabel,
 		integrityPercent = integrity,
@@ -464,20 +472,35 @@ local function _assignCritWeakpoints(): ()
 	end
 
 	local activeCritCount = 0
+	local priorityCandidates: { BasePart } = {}
 	local candidates: { BasePart } = {}
 	for _, desc in ipairs(_activeTitanModel:GetDescendants()) do
 		if desc:IsA("BasePart") and desc:GetAttribute("IsBreakGroup") == true and desc:GetAttribute("IsOverloadVent") ~= true then
 			if desc:GetAttribute("IsCritWeakpoint") == true then
 				activeCritCount += 1
 			else
-				table.insert(candidates, desc)
+				local bgId = (desc:GetAttribute("BreakGroupId") :: string?) or desc.Name
+				if
+					_currentClass.tier >= TitanConfig.ENDGAME_MIN_TIER
+					and (string.find(bgId, "AbyssalFocus_") ~= nil or string.find(bgId, "SolarReactor_") ~= nil)
+				then
+					table.insert(priorityCandidates, desc)
+				else
+					table.insert(candidates, desc)
+				end
 			end
 		end
 	end
 
-	while activeCritCount < 2 and #candidates > 0 do
-		local pickIdx = _rng:NextInteger(1, #candidates)
-		local chosen = table.remove(candidates, pickIdx) :: BasePart
+	while activeCritCount < 2 and (#priorityCandidates > 0 or #candidates > 0) do
+		local chosen: BasePart
+		if #priorityCandidates > 0 then
+			local pickIdx = _rng:NextInteger(1, #priorityCandidates)
+			chosen = table.remove(priorityCandidates, pickIdx) :: BasePart
+		else
+			local pickIdx = _rng:NextInteger(1, #candidates)
+			chosen = table.remove(candidates, pickIdx) :: BasePart
+		end
 		chosen:SetAttribute("IsCritWeakpoint", true)
 		local hl = Instance.new("Highlight")
 		hl.Name = "CritWeakpointFX"
@@ -602,12 +625,15 @@ function TitanSpawnerService.spawnTitan(forcedClassId: TitanConfig.TitanClassId?
 	local model = Instance.new("Model")
 	model.Name = "ActiveTitan"
 	model:SetAttribute("TitanClassId", classDef.id)
+	model:SetAttribute("TitanTier", classDef.tier)
+	model:SetAttribute("TitanEndgameTier", classDef.tier)
 	model:SetAttribute("TitanMutatorId", _currentMutator.id)
 	model:SetAttribute("TotalBreakGroups", _totalBreakGroups)
 	model:SetAttribute("IntegrityPercent", 100)
 	model:SetAttribute("AccentColor", classDef.accentColor)
 	model:SetAttribute("CoreHarvested", false)
 	model.Parent = Workspace
+	Workspace:SetAttribute("TitanEndgameTier", classDef.tier)
 
 	local origin = TitanConfig.PIT_CENTER
 	local dropOffset = Vector3.new(0, 140, 0)
@@ -646,7 +672,8 @@ function TitanSpawnerService.spawnTitan(forcedClassId: TitanConfig.TitanClassId?
 		elseif spec.name == "Head" then
 			local headAsset = if classDef.id == "MK1_RostKrake"
 				then AssetRegistry.NAMES.TitanHead_MK1_Krake
-				elseif classDef.id == "MK2_UhrwerkEngel" then AssetRegistry.NAMES.TitanHead_MK2_Engel
+				elseif classDef.id == "MK2_UhrwerkEngel" or classDef.id == "MK5_SolarBehemoth"
+				then AssetRegistry.NAMES.TitanHead_MK2_Engel
 				else AssetRegistry.NAMES.TitanHead_MK3_Abyssal
 			local chosenHead = if AssetRegistry.has(headAsset) then headAsset else AssetRegistry.NAMES.TitanHeadChest
 			if AssetRegistry.cloneVisual(chosenHead, framePart.CFrame, model, { anchored = true, canCollide = false }) then
@@ -808,6 +835,46 @@ function TitanSpawnerService.spawnTitan(forcedClassId: TitanConfig.TitanClassId?
 		spire.Material = Enum.Material.Neon
 		spire.Color = classDef.accentColor
 		spire.Parent = model
+	elseif classDef.id == "MK4_AbyssalJuggernaut" then
+		local spire = Instance.new("Part")
+		spire.Name = "AbyssalJuggernautSpire"
+		spire.Size = Vector3.new(4, 8, 4)
+		spire.Position = origin + Vector3.new(0, 22.5, -1) + dropOffset
+		spire.Anchored = true
+		spire.Material = Enum.Material.Neon
+		spire.Color = classDef.accentColor
+		spire.Parent = model
+		for _, sx in ipairs({ -4.5, 4.5 }) do
+			local horn = Instance.new("Part")
+			horn.Name = "PlasmaHorn"
+			horn.Size = Vector3.new(1.4, 5.2, 1.4)
+			horn.CFrame = CFrame.new(origin + Vector3.new(sx, 20.5, 0.5) + dropOffset)
+				* CFrame.Angles(0, 0, math.rad(if sx < 0 then 20 else -20))
+			horn.Anchored = true
+			horn.Material = Enum.Material.Neon
+			horn.Color = classDef.accentColor
+			horn.Parent = model
+		end
+	elseif classDef.id == "MK5_SolarBehemoth" then
+		local halo = Instance.new("Part")
+		halo.Name = "SolarHaloRing"
+		halo.Size = Vector3.new(10.5, 1.4, 1.4)
+		halo.Position = origin + Vector3.new(0, 23, -1.5) + dropOffset
+		halo.Anchored = true
+		halo.Material = Enum.Material.Neon
+		halo.Color = classDef.accentColor
+		halo.Parent = model
+		for _, sx in ipairs({ -13, 13 }) do
+			local solarStrut = Instance.new("Part")
+			solarStrut.Name = "SolarWingStrut"
+			solarStrut.Size = Vector3.new(10.5, 1.6, 1.6)
+			solarStrut.CFrame = CFrame.new(origin + Vector3.new(sx, 15.5, -3) + dropOffset)
+				* CFrame.Angles(0, 0, math.rad(if sx < 0 then -22 else 22))
+			solarStrut.Anchored = true
+			solarStrut.Material = Enum.Material.Neon
+			solarStrut.Color = classDef.accentColor
+			solarStrut.Parent = model
+		end
 	end
 
 	for _, xEye in ipairs({ -1.3, 1.3 }) do
@@ -917,7 +984,7 @@ function TitanSpawnerService.spawnTitan(forcedClassId: TitanConfig.TitanClassId?
 	core:SetAttribute("PassiveCash", math.round(coreCfg.passiveCashPerSec * classDef.cashMultiplier))
 	core.Parent = model
 
-	local coreAsset = if classDef.id == "MK3_AbyssalColossus"
+	local coreAsset = if classDef.tier >= 3
 		then AssetRegistry.NAMES.CoreAbyssal
 		else AssetRegistry.NAMES.CoreStandard
 	local coreVis = AssetRegistry.cloneVisual(coreAsset, core.CFrame, core, { anchored = false, canCollide = false })
@@ -969,14 +1036,15 @@ function TitanSpawnerService.spawnTitan(forcedClassId: TitanConfig.TitanClassId?
 				rarityLabel = classDef.rarityLabel,
 				accentColor = classDef.accentColor,
 			})
-			if classDef.id == "MK2_UhrwerkEngel" or classDef.id == "MK3_AbyssalColossus" then
-				local introPayload: Remotes.BossIntroPayload = {
+			if classDef.tier >= 2 then
+				local introPayload = {
 					titanName = classDef.displayName,
 					rarityLabel = classDef.rarityLabel,
 					accentColor = classDef.accentColor,
 					position = origin,
+					tier = classDef.tier,
 				}
-				Remotes.get("BossIntroEvent"):FireAllClients(introPayload)
+				Remotes.get("BossIntroEvent"):FireAllClients(introPayload :: any)
 			end
 			if classDef.instantHorrorAlarm then
 				CoreAlarmService.startAlarm(classDef.anomalySpeed)
