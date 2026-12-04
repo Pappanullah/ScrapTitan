@@ -4,9 +4,14 @@ layer: docs
 status: active
 ---
 
-# ScrapTitan Overhaul Log (18–44)
+# ScrapTitan Overhaul Log (18–45)
 
-> Chronological architecture log of AAA Overhauls 18 through 44. Return to [[00_Dashboard]].
+> Chronological architecture log of AAA Overhauls 18 through 45. Return to [[00_Dashboard]].
+
+## Overhaul 45 — Tier 4–5 Endgame Special Attacks, Counter-Nodes & 93 Blender PBR Assets
+- **Tier 4–5 Special Attacks & Counter-Nodes:** Added `VoidPull` (Tier 4) and `SolarFlareSweep` (Tier 5) in [[TitanBossAttackService]] with diegetic `PitEndgameCounterNode_1..4` (`CounterNodeGui` `LightInfluence = 0`, `EndgameCounterPrompt` with `SecurityAudit` & rate-limiter) in [[WorldBuilderService]], `+25%` Counter-Strike damage bonus (`8s`) in [[SalvageService]], and `O45_SMOKE_PASS` in [[AdminTestService]].
+- **Endgame Attack HUD, VFX & Audio:** Added `_initEndgameAttackBanner` in [[MainHud]], bounded `EndgameAttackRing` pool (`MAX_ENDGAME_ATTACK_RINGS = 12 <= 24`) in [[CombatVfxController]], and `playVoidPullTelegraph` / `playSolarFlareSweepTelegraph` / `playEndgameCounterDisrupt` (`rbxasset://sounds/` only) in [[AudioEngineController]]; cleared pre-existing `selene` warnings in [[SprintController]] and [[WorldEventService]].
+- **93 Blender PBR Assets:** Modeled and exported `PitEndgameCounterNode.fbx`, `AbyssalVoidEmitter.fbx`, and `SolarFlarePylon.fbx` via Blender 5.3 and registered them in [[AssetRegistry]] and [[Blender_Assets_Overview]] (`93` `.fbx` total).
 
 ## Overhaul 44 — Sky Crane Landmarks, 15-Pool Hardening & 90 Blender PBR Assets
 - **Sky Crane Landmarks & 90-Asset Apex Core:** Placed `ArenaSkyCraneBoom_1..2`, `PitEmergencyJumpPad_1..4`, `HubMasterControlArch`, and `ScrapTitanApexTrophyCore` (with gold-cyan `PointLight`s) in [[WorldBuilderService]], plus full 11-stage `O32..O44_SMOKE_PASS` verification in [[AdminTestService]].

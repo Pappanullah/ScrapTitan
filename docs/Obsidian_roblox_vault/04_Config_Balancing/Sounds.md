@@ -22,5 +22,4 @@ loc: 152
 
 - [[FeedbackController]]
 - [[ParkourController]]
-- [[SprintController]]
 

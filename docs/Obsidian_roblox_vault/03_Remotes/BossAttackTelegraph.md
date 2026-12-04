@@ -16,6 +16,7 @@ source: src/shared/network/Remotes.luau
 
 ## Listeners
 
+- [[AudioEngineController]] (`OnClientEvent`)
 - [[CombatVfxController]] (`OnClientEvent`)
 - [[MainHud]] (`OnClientEvent`)
 

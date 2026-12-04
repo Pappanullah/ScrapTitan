@@ -53,8 +53,8 @@ figma_file: JuubDfACDqANXvU8ZThQgF
 
 ## Related Design Notes
 
-- [[Blender_Assets_Overview]] — 3D PBR Blender pipeline (90 `.fbx` hero assets)
-- [[06_Overhaul_Log]] — Visual & UI evolution across Overhauls 18–44
+- [[Blender_Assets_Overview]] — 3D PBR Blender pipeline (93 `.fbx` hero assets)
+- [[06_Overhaul_Log]] — Visual & UI evolution across Overhauls 18–45
 
 ## Overhaul 35 — Full Modal Suite & Tactical Radar Polish
 
@@ -97,4 +97,8 @@ figma_file: JuubDfACDqANXvU8ZThQgF
 ## Overhaul 44 — 4-Pill Ultrawide Stress Audit & TextTruncate Hardening
 
 - **Milestone 90 UI Audit:** Hardened simultaneous 4-pill `CombatStatusPillTray` (`980px` -> `combatTrayScale` `0.541` on `1920x477` + `_setOverheatZonePillVisible` calling `_layoutBottomPills()`), `TextTruncate.AtEnd` on `UiTheme.createTacticalButton`, and 100% Windows/Gotham-safe glyphs across [[MainHud]] and [[UiTheme]].
+
+## Overhaul 45 — Tier 4–5 Endgame Attack Banner & Counter-Strike HUD
+
+- **Endgame Attack Telegraph Banner:** Added module-level `_initEndgameAttackBanner` in [[MainHud]] (`0` new `init()` locals, `BG_GLASS`, `ACCENT_MAGENTA`/`ACCENT_GOLD`/`ACCENT_CYAN`, whitelist glyphs only) below `MagneticSurgeBanner` with zero overlap across `16:9` and `1920x477`, live countdown for `VoidPull` / `SolarFlareSweep`, and `⚡ COUNTER-STRIKE +25%` buff state.
 

@@ -897,6 +897,10 @@ function SalvageService.init(): ()
 			then
 				damage *= 1.20
 			end
+			local counterUntilAttr = Workspace:GetAttribute("EndgameAttackCounterUntil")
+			if type(counterUntilAttr) == "number" and counterUntilAttr > now then
+				damage *= 1.25
+			end
 			hitAccepted, detached, hpRatio, isCrit =
 				SalvageService.damageTitanPartWithExecution(player, targetPart, damage)
 		end

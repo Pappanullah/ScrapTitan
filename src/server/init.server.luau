@@ -126,4 +126,4 @@ CoopExtractionService.init()
 OverloadPhaseService.init()
 ContractService.init()
 
-print(string.format("[ScrapTitan/Server] %s v%s — Overhaul 44 Sky Crane Landmarks, O44 Smoke Test & 90 Blender Assets bereit.", GameInfo.NAME, GameInfo.VERSION))
+print(string.format("[ScrapTitan/Server] %s v%s — Overhaul 45 Tier 4-5 Endgame Attacks, Counter-Nodes, O45 Smoke Test & 93 Blender Assets bereit.", GameInfo.NAME, GameInfo.VERSION))

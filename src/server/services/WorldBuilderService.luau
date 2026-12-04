@@ -33,12 +33,14 @@ local _aerialBoosterRingHandler: ((Player, BasePart) -> ())? = nil
 local _telemetryConsoleHandler: ((Player) -> ())? = nil
 local _contractTerminalHandler: ((Player) -> ())? = nil
 local _monumentPrestigeHandler: ((Player) -> ())? = nil
+local _endgameCounterCallback: ((Player, number) -> ())? = nil
 local _ziplineActive: { [Player]: boolean } = {}
 local _ziplineLimiter = SecurityAudit.createLimiter("Zipline", 3, 1)
 local _hubBoothLimiter = SecurityAudit.createLimiter("HubBooth", 4, 2)
 local _telemetryConsoleLimiter = SecurityAudit.createLimiter("TelemetryConsole", 1, 1 / 1.5)
 local _contractTerminalLimiter = SecurityAudit.createLimiter("ContractTerminal", 1, 1 / 1.5)
 local _monumentPrestigeLimiter = SecurityAudit.createLimiter("MonumentPrestige", 1, 0.5)
+local _endgameCounterLimiter = SecurityAudit.createLimiter("EndgameCounterNode", 2, 0.5)
 type MonumentPrestigeDisplayRef = {
 	killLabel: TextLabel,
 	statusLabel: TextLabel,
@@ -184,6 +186,25 @@ local _steamManifoldMode: SteamManifoldMode = "Idle"
 local MANIFOLD_IDLE_COLOR = Color3.fromRGB(68, 175, 215)
 local MANIFOLD_OVERDRIVE_A = Color3.fromRGB(255, 205, 65)
 local MANIFOLD_OVERDRIVE_B = Color3.fromRGB(70, 245, 255)
+
+export type EndgameCounterNodeMode = "Idle" | "VoidPull" | "SolarFlareSweep" | "Countered"
+
+type EndgameCounterNodeEntry = {
+	index: number,
+	emitterRing: BasePart,
+	light: PointLight,
+	titleLabel: TextLabel,
+	statusLabel: TextLabel,
+	stroke: UIStroke,
+	prompt: ProximityPrompt,
+}
+
+local _endgameCounterNodes: { EndgameCounterNodeEntry } = {}
+local _endgameCounterNodeMode: EndgameCounterNodeMode = "Idle"
+local COUNTER_NODE_IDLE_COLOR = Color3.fromRGB(70, 145, 185)
+local COUNTER_NODE_VOID_COLOR = Color3.fromRGB(195, 75, 255)
+local COUNTER_NODE_SOLAR_COLOR = Color3.fromRGB(255, 206, 78)
+local COUNTER_NODE_COUNTERED_COLOR = Color3.fromRGB(0, 235, 255)
 
 export type TelemetryConsoleSnapshot = {
 	active: boolean?,
@@ -7037,6 +7058,150 @@ local function _buildWorld(): ()
 			light = bankLight,
 		}
 	end
+
+	-- Overhaul 45: 4 diegetische PitEndgameCounterNode_1..4 rund um den inneren Grubenrand
+	table.clear(_endgameCounterNodes)
+	local counterNodeRadius = 38
+	local counterNodeY = TitanConfig.PIT_CENTER.Y
+	for i = 1, 4 do
+		local ang = ((i - 1) * 0.5) * math.pi
+		local nodePos = Vector3.new(
+			TitanConfig.PIT_CENTER.X + math.cos(ang) * counterNodeRadius,
+			counterNodeY,
+			TitanConfig.PIT_CENTER.Z + math.sin(ang) * counterNodeRadius
+		)
+		local nodeCF = CFrame.lookAt(nodePos, Vector3.new(TitanConfig.PIT_CENTER.X, counterNodeY, TitanConfig.PIT_CENTER.Z))
+
+		local nodeModel = Instance.new("Model")
+		nodeModel.Name = "PitEndgameCounterNode_" .. tostring(i)
+		nodeModel.Parent = arena
+
+		_makePart({
+			name = "CounterNodePlinth",
+			size = Vector3.new(4.2, 0.7, 4.2),
+			cf = nodeCF * CFrame.new(0, 0.35, 0),
+			color = Color3.fromRGB(30, 35, 44),
+			material = Enum.Material.DiamondPlate,
+			parent = nodeModel,
+		})
+		local body = _makePart({
+			name = "CounterNodeBody",
+			size = Vector3.new(2.8, 3.8, 2.4),
+			cf = nodeCF * CFrame.new(0, 2.6, 0),
+			color = Color3.fromRGB(44, 52, 64),
+			material = Enum.Material.Metal,
+			parent = nodeModel,
+		})
+		local emitterRing = _makePart({
+			name = "CounterNodeEmitterRing",
+			size = Vector3.new(0.45, 3.4, 3.4),
+			cf = nodeCF * CFrame.new(0, 4.75, 0) * CFrame.Angles(0, 0, math.rad(90)),
+			color = COUNTER_NODE_IDLE_COLOR,
+			material = Enum.Material.Neon,
+			parent = nodeModel,
+			canCollide = false,
+			shape = Enum.PartType.Cylinder,
+		})
+		emitterRing.CanQuery = false
+
+		local nodeLight = Instance.new("PointLight")
+		nodeLight.Name = "CounterNodeLight"
+		nodeLight.Color = COUNTER_NODE_IDLE_COLOR
+		nodeLight.Brightness = 1.4
+		nodeLight.Range = 20
+		nodeLight.Parent = emitterRing
+
+		-- Screen direkt unter root Model (außerhalb von _hideModelParts)
+		local screen = _makePart({
+			name = "Screen",
+			size = Vector3.new(2.4, 1.4, 0.16),
+			cf = nodeCF * CFrame.new(0, 3.05, -1.28),
+			color = Color3.fromRGB(16, 20, 28),
+			material = Enum.Material.SmoothPlastic,
+			parent = nodeModel,
+			canCollide = false,
+		})
+		screen.CanQuery = false
+
+		local gui = Instance.new("SurfaceGui")
+		gui.Name = "CounterNodeGui"
+		gui.Face = Enum.NormalId.Front
+		gui.LightInfluence = 0
+		gui.SizingMode = Enum.SurfaceGuiSizingMode.PixelsPerStud
+		gui.PixelsPerStud = 36
+		gui.Parent = screen
+
+		local bg = Instance.new("Frame")
+		bg.Size = UDim2.fromScale(1, 1)
+		bg.BackgroundColor3 = Color3.fromRGB(12, 16, 24)
+		bg.BackgroundTransparency = 0.08
+		bg.BorderSizePixel = 0
+		bg.Parent = gui
+
+		local stroke = Instance.new("UIStroke")
+		stroke.Color = COUNTER_NODE_IDLE_COLOR
+		stroke.Thickness = 2.5
+		stroke.Parent = bg
+
+		local titleLabel = Instance.new("TextLabel")
+		titleLabel.Name = "TitleLabel"
+		titleLabel.Size = UDim2.fromScale(0.94, 0.44)
+		titleLabel.Position = UDim2.fromScale(0.03, 0.06)
+		titleLabel.BackgroundTransparency = 1
+		titleLabel.Text = string.format("⚡ COUNTER-NODE #%d", i)
+		titleLabel.TextColor3 = COUNTER_NODE_IDLE_COLOR
+		titleLabel.TextScaled = true
+		titleLabel.Font = Enum.Font.GothamBold
+		titleLabel.Parent = bg
+
+		local statusLabel = Instance.new("TextLabel")
+		statusLabel.Name = "StatusLabel"
+		statusLabel.Size = UDim2.fromScale(0.94, 0.42)
+		statusLabel.Position = UDim2.fromScale(0.03, 0.52)
+		statusLabel.BackgroundTransparency = 1
+		statusLabel.Text = "BEREITSCHAFT"
+		statusLabel.TextColor3 = Color3.fromRGB(185, 220, 240)
+		statusLabel.TextScaled = true
+		statusLabel.Font = Enum.Font.GothamBold
+		statusLabel.Parent = bg
+
+		local prompt = Instance.new("ProximityPrompt")
+		prompt.Name = "EndgameCounterPrompt"
+		prompt.ActionText = "Counter-Impuls"
+		prompt.ObjectText = string.format("Counter-Node #%d", i)
+		prompt.MaxActivationDistance = 12
+		prompt.HoldDuration = 0.2
+		prompt.RequiresLineOfSight = false
+		prompt.Enabled = true
+		prompt.Parent = body
+
+		local nodeIndex = i
+		local anchorPos = body.Position
+		prompt.Triggered:Connect(function(player: Player)
+			if not SecurityAudit.isAlive(player) then
+				return
+			end
+			if not _endgameCounterLimiter.consume(player) then
+				return
+			end
+			if not SecurityAudit.isWithinDistance(player, anchorPos, 16, "EndgameCounterNode") then
+				return
+			end
+			if _endgameCounterCallback then
+				_endgameCounterCallback(player, nodeIndex)
+			end
+		end)
+
+		table.insert(_endgameCounterNodes, {
+			index = nodeIndex,
+			emitterRing = emitterRing,
+			light = nodeLight,
+			titleLabel = titleLabel,
+			statusLabel = statusLabel,
+			stroke = stroke,
+			prompt = prompt,
+		})
+	end
 end
 
 function WorldBuilderService.setAerialBoosterRingHandler(handler: (Player, BasePart) -> ()): ()
@@ -7871,6 +8036,69 @@ function WorldBuilderService.setMagneticArcCoilsState(mode: MagneticArcCoilMode)
 	end
 end
 
+function WorldBuilderService.setEndgameCounterCallback(cb: ((Player, number) -> ())?): ()
+	_endgameCounterCallback = cb
+end
+
+function WorldBuilderService.setEndgameCounterNodeState(mode: EndgameCounterNodeMode): ()
+	_endgameCounterNodeMode = mode
+	local color: Color3
+	local brightness: number
+	local range: number
+	local statusText: string
+	local actionText: string
+
+	if mode == "VoidPull" then
+		color = COUNTER_NODE_VOID_COLOR
+		brightness = 3.4
+		range = 32
+		statusText = "⚡ VOID-SOG KONTERN!"
+		actionText = "⚡ VOID KONTERN"
+	elseif mode == "SolarFlareSweep" then
+		color = COUNTER_NODE_SOLAR_COLOR
+		brightness = 3.6
+		range = 34
+		statusText = "★ SOLAR-FLARE KONTERN!"
+		actionText = "★ SOLAR KONTERN"
+	elseif mode == "Countered" then
+		color = COUNTER_NODE_COUNTERED_COLOR
+		brightness = 3.0
+		range = 28
+		statusText = "✓ +25% SCHADEN (8s)"
+		actionText = "✓ GEKONTERT"
+	else
+		color = COUNTER_NODE_IDLE_COLOR
+		brightness = 1.4
+		range = 20
+		statusText = "BEREITSCHAFT"
+		actionText = "Counter-Impuls"
+	end
+
+	for _, entry in ipairs(_endgameCounterNodes) do
+		if entry.emitterRing.Parent then
+			entry.emitterRing.Color = color
+		end
+		if entry.light.Parent then
+			entry.light.Color = color
+			entry.light.Brightness = brightness
+			entry.light.Range = range
+		end
+		if entry.titleLabel.Parent then
+			entry.titleLabel.TextColor3 = color
+		end
+		if entry.statusLabel.Parent then
+			entry.statusLabel.Text = statusText
+			entry.statusLabel.TextColor3 = if mode == "Idle" then Color3.fromRGB(185, 220, 240) else color
+		end
+		if entry.stroke.Parent then
+			entry.stroke.Color = color
+		end
+		if entry.prompt.Parent then
+			entry.prompt.ActionText = actionText
+		end
+	end
+end
+
 function WorldBuilderService.init(): ()
 	_buildWorld()
 	WorldBuilderService.setRailgunCapacitorState("Ready")
@@ -7945,6 +8173,23 @@ function WorldBuilderService.init(): ()
 				if entry.light.Parent then
 					entry.light.Color = pulseColor
 					entry.light.Brightness = brightness
+				end
+			end
+		end
+		if _endgameCounterNodeMode == "VoidPull" or _endgameCounterNodeMode == "SolarFlareSweep" then
+			local alpha = 0.5 + 0.5 * math.sin(os.clock() * 9)
+			local baseColor = if _endgameCounterNodeMode == "VoidPull"
+				then COUNTER_NODE_VOID_COLOR
+				else COUNTER_NODE_SOLAR_COLOR
+			local pulseColor = baseColor:Lerp(Color3.fromRGB(255, 255, 255), alpha * 0.35)
+			local pulseBrightness = 2.6 + alpha * 1.8
+			for _, entry in ipairs(_endgameCounterNodes) do
+				if entry.emitterRing.Parent then
+					entry.emitterRing.Color = pulseColor
+				end
+				if entry.light.Parent then
+					entry.light.Color = pulseColor
+					entry.light.Brightness = pulseBrightness
 				end
 			end
 		end
@@ -8052,6 +8297,7 @@ function WorldBuilderService.init(): ()
 		_telemetryConsoleLimiter.clear(player)
 		_contractTerminalLimiter.clear(player)
 		_monumentPrestigeLimiter.clear(player)
+		_endgameCounterLimiter.clear(player)
 	end)
 end
 

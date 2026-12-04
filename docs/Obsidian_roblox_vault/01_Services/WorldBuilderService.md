@@ -3,14 +3,14 @@ tags: [service, server]
 layer: server
 status: active
 source: src/server/services/WorldBuilderService.luau
-loc: 8059
+loc: 8305
 security_audit: true
 player_removing_cleanup: true
 ---
 
 # WorldBuilderService
 
-> **Layer:** Server Service | **Source:** `src/server/services/WorldBuilderService.luau` | **LOC:** 8059 | **Dashboard:** [[00_Dashboard]]
+> **Layer:** Server Service | **Source:** `src/server/services/WorldBuilderService.luau` | **LOC:** 8305 | **Dashboard:** [[00_Dashboard]]
 
 ## Security & Lifecycle
 
@@ -38,6 +38,7 @@ player_removing_cleanup: true
 - [[OverloadPhaseService]]
 - [[PitRailgunService]]
 - [[SalvageService]]
+- [[TitanBossAttackService]]
 - [[TitanShieldService]]
 - [[TitanSpawnerService]]
 - [[WorldEventService]]
@@ -83,5 +84,7 @@ player_removing_cleanup: true
 - `WorldBuilderService.setHazardSirensActive()`
 - `WorldBuilderService.setSteamManifoldState()`
 - `WorldBuilderService.setMagneticArcCoilsState()`
+- `WorldBuilderService.setEndgameCounterCallback()`
+- `WorldBuilderService.setEndgameCounterNodeState()`
 - `WorldBuilderService.init()`
 

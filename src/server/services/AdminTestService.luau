@@ -18,6 +18,7 @@ local OverloadPhaseService = require(script.Parent:WaitForChild("OverloadPhaseSe
 local PlayerDataService = require(script.Parent:WaitForChild("PlayerDataService"))
 local RebirthService = require(script.Parent:WaitForChild("RebirthService"))
 local SalvageService = require(script.Parent:WaitForChild("SalvageService"))
+local TitanBossAttackService = require(script.Parent:WaitForChild("TitanBossAttackService"))
 local TitanSpawnerService = require(script.Parent:WaitForChild("TitanSpawnerService"))
 local ToolVisualService = require(script.Parent:WaitForChild("ToolVisualService"))
 local WorldBuilderService = require(script.Parent:WaitForChild("WorldBuilderService"))
@@ -183,6 +184,7 @@ function AdminTestService.runCombatLoopSmokeTest(player: Player): boolean
 		pcall(WorldBuilderService.setResonanceNodesActive, false)
 		pcall(SalvageService.resetSynergyOverdrive)
 		pcall(SalvageService.resetEndgameCoreBonus)
+		pcall(TitanBossAttackService.resetEndgameAttackState)
 		if type(setSteamManifoldState) == "function" then
 			pcall(setSteamManifoldState, "Idle")
 		end
@@ -441,6 +443,37 @@ function AdminTestService.runCombatLoopSmokeTest(player: Player): boolean
 			"ScrapTitanApexTrophyCore PointLight fehlt"
 		)
 
+		-- Schritt 0j: Overhaul 45 Endgame Counter-Nodes & Boss Attack Counter-Strike (0 DataStore-Writes)
+		for nodeIdx = 1, 4 do
+			local counterNode = workspace:FindFirstChild("PitEndgameCounterNode_" .. tostring(nodeIdx), true)
+			assert(counterNode ~= nil, "Workspace.PitEndgameCounterNode_" .. tostring(nodeIdx) .. " fehlt")
+			local counterGui = counterNode:FindFirstChild("CounterNodeGui", true)
+			assert(
+				counterGui ~= nil and counterGui:IsA("SurfaceGui") and counterGui.LightInfluence == 0,
+				"CounterNodeGui fehlt oder LightInfluence ~= 0 auf PitEndgameCounterNode_" .. tostring(nodeIdx)
+			)
+		end
+		TitanBossAttackService.triggerEndgameAttackForTest("VoidPull")
+		assert(
+			Workspace:GetAttribute("EndgameAttackKind") == "VoidPull",
+			"Workspace.EndgameAttackKind ~= VoidPull"
+		)
+		TitanBossAttackService.triggerCounterDisrupt(player)
+		local counterUntilAttr = Workspace:GetAttribute("EndgameAttackCounterUntil")
+		assert(
+			typeof(counterUntilAttr) == "number" and (counterUntilAttr :: number) > os.clock(),
+			"Workspace.EndgameAttackCounterUntil <= os.clock()"
+		)
+		TitanBossAttackService.resetEndgameAttackState()
+		assert(
+			Workspace:GetAttribute("EndgameAttackKind") == "",
+			"Workspace.EndgameAttackKind nach Reset ~= ''"
+		)
+		assert(
+			Workspace:GetAttribute("EndgameAttackCounterUntil") == 0,
+			"Workspace.EndgameAttackCounterUntil nach Reset ~= 0"
+		)
+
 		-- Schritt 1: Aerial-Fenster-Verlängerung
 		SalvageService.extendAerialWindow(player, 2.2, "BoosterRing")
 
@@ -480,6 +513,7 @@ function AdminTestService.runCombatLoopSmokeTest(player: Player): boolean
 		for genIdx = 1, 3 do
 			setShieldGenState(genIdx, false)
 		end
+		TitanBossAttackService.resetEndgameAttackState()
 		updatePylons("ARENA STANDBY", "SYSTEMS NOMINAL", Color3.fromRGB(0, 235, 255))
 	end)
 
@@ -500,6 +534,7 @@ function AdminTestService.runCombatLoopSmokeTest(player: Player): boolean
 	print("O42_SMOKE_PASS")
 	print("O43_SMOKE_PASS")
 	print("O44_SMOKE_PASS")
+	print("O45_SMOKE_PASS")
 	return true
 end
 

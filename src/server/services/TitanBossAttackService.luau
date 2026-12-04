@@ -9,10 +9,12 @@ local TitanConfig = require(Shared:WaitForChild("config"):WaitForChild("TitanCon
 local Remotes = require(Shared:WaitForChild("network"):WaitForChild("Remotes"))
 
 local TitanSpawnerService = require(script.Parent:WaitForChild("TitanSpawnerService"))
+local WorldBuilderService = require(script.Parent:WaitForChild("WorldBuilderService"))
 
 local TitanBossAttackService = {}
 
-type AttackKind = "SeismicSlam" | "SlagMortar" | "MagnetPulse" | "LaserSweep"
+type EndgameAttackKind = "VoidPull" | "SolarFlareSweep"
+type AttackKind = "SeismicSlam" | "SlagMortar" | "MagnetPulse" | "LaserSweep" | EndgameAttackKind
 
 type PitPlayer = {
 	player: Player,
@@ -28,8 +30,14 @@ local ATTACK_KINDS: { AttackKind } = {
 }
 
 local TELEGRAPH_DURATION = 1.8
+local ENDGAME_TELEGRAPH_DURATION = 2.6
+local ENDGAME_COUNTER_BUFF_DURATION = 8.0
 local PIT_CHECK_RADIUS = 95
 local _initialized = false
+local _activeEndgameAttack: EndgameAttackKind? = nil
+local _activeEndgameToken = 0
+local _endgameDisrupted = false
+local _endgameCounterToken = 0
 
 local function _fireAnimEvent(animKind: string, duration: number, intensity: number, side: string?): ()
 	local payload: Remotes.TitanAnimEventPayload = {
@@ -76,8 +84,11 @@ local function _executeAttack(kind: AttackKind, pitPlayers: { PitPlayer }, alive
 	local targetPos = TitanConfig.PIT_CENTER
 	local radius = 42
 	local mortarDamage = 26
+	local telegraphDuration = TELEGRAPH_DURATION
 	local accentColor = Color3.fromRGB(255, 130, 50)
 	local warningText = "⚠️ TITAN: Seismischer Schlag! Springen!"
+	local isEndgameAttack = kind == "VoidPull" or kind == "SolarFlareSweep"
+	local endgameToken = 0
 
 	if kind == "SlagMortar" then
 		local cannonPositions = TitanSpawnerService.getCannonPositions()
@@ -111,6 +122,30 @@ local function _executeAttack(kind: AttackKind, pitPlayers: { PitPlayer }, alive
 		radius = 52
 		accentColor = Color3.fromRGB(255, 55, 85)
 		warningText = "⚡ TITAN: Laser-Feger! Springen oder Deckung!"
+	elseif kind == "VoidPull" then
+		radius = 58
+		telegraphDuration = ENDGAME_TELEGRAPH_DURATION
+		accentColor = Color3.fromRGB(195, 75, 255)
+		warningText = "⚡ MK4 VOID-SOG! Springen, Catwalk oder COUNTER-NODE!"
+		_activeEndgameToken += 1
+		endgameToken = _activeEndgameToken
+		_activeEndgameAttack = "VoidPull"
+		_endgameDisrupted = false
+		Workspace:SetAttribute("EndgameAttackKind", "VoidPull")
+		Workspace:SetAttribute("EndgameAttackUntil", os.clock() + telegraphDuration)
+		WorldBuilderService.setEndgameCounterNodeState("VoidPull")
+	elseif kind == "SolarFlareSweep" then
+		radius = 62
+		telegraphDuration = ENDGAME_TELEGRAPH_DURATION
+		accentColor = Color3.fromRGB(255, 206, 78)
+		warningText = "★ MK5 SOLAR-FLARE! Hoch in die Luft oder COUNTER-NODE!"
+		_activeEndgameToken += 1
+		endgameToken = _activeEndgameToken
+		_activeEndgameAttack = "SolarFlareSweep"
+		_endgameDisrupted = false
+		Workspace:SetAttribute("EndgameAttackKind", "SolarFlareSweep")
+		Workspace:SetAttribute("EndgameAttackUntil", os.clock() + telegraphDuration)
+		WorldBuilderService.setEndgameCounterNodeState("SolarFlareSweep")
 	end
 
 	Remotes.get("BossAttackTelegraph"):FireAllClients({
@@ -118,7 +153,7 @@ local function _executeAttack(kind: AttackKind, pitPlayers: { PitPlayer }, alive
 		origin = origin,
 		targetPos = targetPos,
 		radius = radius,
-		duration = TELEGRAPH_DURATION,
+		duration = telegraphDuration,
 		accentColor = accentColor,
 	})
 	Remotes.get("ActionFeed"):FireAllClients({
@@ -127,16 +162,33 @@ local function _executeAttack(kind: AttackKind, pitPlayers: { PitPlayer }, alive
 	})
 
 	if kind == "SeismicSlam" then
-		_fireAnimEvent("StompWindup", TELEGRAPH_DURATION, 1.0, nil)
+		_fireAnimEvent("StompWindup", telegraphDuration, 1.0, nil)
 	elseif kind == "SlagMortar" then
-		_fireAnimEvent("MortarCharge", TELEGRAPH_DURATION, if aliveCannons == 1 then 0.6 else 1.0, nil)
+		_fireAnimEvent("MortarCharge", telegraphDuration, if aliveCannons == 1 then 0.6 else 1.0, nil)
 	elseif kind == "MagnetPulse" then
-		_fireAnimEvent("MagnetPulse", TELEGRAPH_DURATION, 0.9, nil)
+		_fireAnimEvent("MagnetPulse", telegraphDuration, 0.9, nil)
 	elseif kind == "LaserSweep" then
-		_fireAnimEvent("LaserSweep", TELEGRAPH_DURATION, 1.0, nil)
+		_fireAnimEvent("LaserSweep", telegraphDuration, 1.0, nil)
+	elseif kind == "VoidPull" then
+		_fireAnimEvent("MagnetPulse", telegraphDuration, 1.2, nil)
+	elseif kind == "SolarFlareSweep" then
+		_fireAnimEvent("LaserSweep", telegraphDuration, 1.25, nil)
 	end
 
-	task.wait(TELEGRAPH_DURATION)
+	task.wait(telegraphDuration)
+
+	if isEndgameAttack then
+		if _activeEndgameToken ~= endgameToken or _endgameDisrupted then
+			return
+		end
+		_activeEndgameAttack = nil
+		Workspace:SetAttribute("EndgameAttackKind", "")
+		Workspace:SetAttribute("EndgameAttackUntil", 0)
+		local counterUntilAttr = Workspace:GetAttribute("EndgameAttackCounterUntil")
+		if type(counterUntilAttr) ~= "number" or counterUntilAttr <= os.clock() then
+			WorldBuilderService.setEndgameCounterNodeState("Idle")
+		end
+	end
 
 	if not Workspace:FindFirstChild("ActiveTitan") then
 		return
@@ -178,8 +230,78 @@ local function _executeAttack(kind: AttackKind, pitPlayers: { PitPlayer }, alive
 				local pushDir = _flatDirection(TitanConfig.PIT_CENTER, hrp.Position)
 				hrp.AssemblyLinearVelocity = pushDir * 36 + Vector3.new(0, 18, 0)
 			end
+		elseif kind == "VoidPull" then
+			if hrp.Position.Y <= 7.0 then
+				humanoid:TakeDamage(24)
+				local pullDir = _flatDirection(hrp.Position, TitanConfig.PIT_CENTER)
+				hrp.AssemblyLinearVelocity = pullDir * 44 + Vector3.new(0, 14, 0)
+			end
+		elseif kind == "SolarFlareSweep" then
+			if hrp.Position.Y <= 7.5 then
+				humanoid:TakeDamage(28)
+				local sweepDir = _flatDirection(TitanConfig.PIT_CENTER, hrp.Position)
+				hrp.AssemblyLinearVelocity = sweepDir * 40 + Vector3.new(0, 20, 0)
+			end
 		end
 	end
+end
+
+function TitanBossAttackService.triggerEndgameAttackForTest(kind: EndgameAttackKind): ()
+	_activeEndgameToken += 1
+	_activeEndgameAttack = kind
+	_endgameDisrupted = false
+	Workspace:SetAttribute("EndgameAttackKind", kind)
+	Workspace:SetAttribute("EndgameAttackUntil", os.clock() + ENDGAME_TELEGRAPH_DURATION)
+	WorldBuilderService.setEndgameCounterNodeState(kind)
+end
+
+function TitanBossAttackService.triggerCounterDisrupt(_player: Player?): boolean
+	local kindAttr = Workspace:GetAttribute("EndgameAttackKind")
+	local hasActiveEndgame = _activeEndgameAttack ~= nil
+		or kindAttr == "VoidPull"
+		or kindAttr == "SolarFlareSweep"
+	if not hasActiveEndgame then
+		return false
+	end
+
+	_activeEndgameToken += 1
+	_activeEndgameAttack = nil
+	_endgameDisrupted = true
+	Workspace:SetAttribute("EndgameAttackKind", "")
+	Workspace:SetAttribute("EndgameAttackUntil", 0)
+
+	local counterUntil = os.clock() + ENDGAME_COUNTER_BUFF_DURATION
+	Workspace:SetAttribute("EndgameAttackCounterUntil", counterUntil)
+	WorldBuilderService.setEndgameCounterNodeState("Countered")
+
+	Remotes.get("ActionFeed"):FireAllClients({
+		text = "⚡ COUNTER-STRIKE! +25% TITAN-SCHADEN (8s)",
+		color = Color3.fromRGB(0, 235, 255),
+	})
+
+	_endgameCounterToken += 1
+	local counterToken = _endgameCounterToken
+	task.delay(ENDGAME_COUNTER_BUFF_DURATION, function()
+		if _endgameCounterToken == counterToken then
+			Workspace:SetAttribute("EndgameAttackCounterUntil", 0)
+			if _activeEndgameAttack == nil then
+				WorldBuilderService.setEndgameCounterNodeState("Idle")
+			end
+		end
+	end)
+
+	return true
+end
+
+function TitanBossAttackService.resetEndgameAttackState(): ()
+	_activeEndgameToken += 1
+	_endgameCounterToken += 1
+	_activeEndgameAttack = nil
+	_endgameDisrupted = false
+	Workspace:SetAttribute("EndgameAttackKind", "")
+	Workspace:SetAttribute("EndgameAttackUntil", 0)
+	Workspace:SetAttribute("EndgameAttackCounterUntil", 0)
+	WorldBuilderService.setEndgameCounterNodeState("Idle")
 end
 
 function TitanBossAttackService.init(): ()
@@ -187,6 +309,13 @@ function TitanBossAttackService.init(): ()
 		return
 	end
 	_initialized = true
+
+	Workspace:SetAttribute("EndgameAttackKind", "")
+	Workspace:SetAttribute("EndgameAttackUntil", 0)
+	Workspace:SetAttribute("EndgameAttackCounterUntil", 0)
+	WorldBuilderService.setEndgameCounterCallback(function(player: Player, _nodeIndex: number)
+		TitanBossAttackService.triggerCounterDisrupt(player)
+	end)
 
 	task.spawn(function()
 		while true do
@@ -209,6 +338,18 @@ function TitanBossAttackService.init(): ()
 					continue
 				end
 				table.insert(candidates, attackKind)
+			end
+
+			local tierAttr = Workspace:GetAttribute("TitanEndgameTier")
+			local endgameTier = if type(tierAttr) == "number" then tierAttr else 1
+			if endgameTier == 4 then
+				table.insert(candidates, "VoidPull")
+				table.insert(candidates, "VoidPull")
+				table.insert(candidates, "VoidPull")
+			elseif endgameTier == 5 then
+				table.insert(candidates, "SolarFlareSweep")
+				table.insert(candidates, "SolarFlareSweep")
+				table.insert(candidates, "SolarFlareSweep")
 			end
 
 			local kind = candidates[math.random(1, #candidates)]

@@ -207,6 +207,176 @@ local function _initMagneticSurgeBanner(screenGui: ScreenGui, onLayoutNeeded: ()
 	_magneticSurgeConn = Workspace:GetAttributeChangedSignal("MagneticSurgeState"):Connect(_syncMagneticSurgeBanner)
 end
 
+local _endgameAttackBanner: TextLabel? = nil
+local _endgameAttackConns: { RBXScriptConnection } = {}
+local _endgameAttackPulseTween: Tween? = nil
+
+-- O45: Gekapselter Helper außerhalb MainHud.init() (schützt Luau 200-Register-Limit)
+local function _initEndgameAttackBanner(screenGui: ScreenGui, onLayoutNeeded: (() -> ())?): ()
+	for _, conn in ipairs(_endgameAttackConns) do
+		conn:Disconnect()
+	end
+	table.clear(_endgameAttackConns)
+	if _endgameAttackPulseTween then
+		_endgameAttackPulseTween:Cancel()
+		_endgameAttackPulseTween = nil
+	end
+
+	local banner = Instance.new("TextLabel")
+	banner.Name = "EndgameAttackBanner"
+	banner.Size = UDim2.fromOffset(440, 24)
+	banner.Position = UDim2.new(0.5, -220, 0, 194)
+	banner.BackgroundColor3 = UiTheme.COLORS.BG_GLASS
+	banner.BackgroundTransparency = 0.08
+	banner.Text = ""
+	banner.TextColor3 = UiTheme.COLORS.ACCENT_MAGENTA
+	banner.TextScaled = false
+	banner.TextSize = 12
+	banner.TextTruncate = Enum.TextTruncate.AtEnd
+	banner.Font = Enum.Font.GothamBold
+	banner.ZIndex = 12
+	banner.Visible = false
+	banner.Parent = screenGui
+	Instance.new("UICorner", banner).CornerRadius = UiTheme.RADII.SM
+
+	local stroke = Instance.new("UIStroke")
+	stroke.Color = UiTheme.COLORS.ACCENT_MAGENTA
+	stroke.Thickness = UiTheme.STROKES.ACCENT
+	stroke.Transparency = 0.08
+	stroke.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+	stroke.Parent = banner
+
+	local pad = Instance.new("UIPadding")
+	pad.PaddingLeft = UDim.new(0, 10)
+	pad.PaddingRight = UDim.new(0, 10)
+	pad.Parent = banner
+
+	_endgameAttackBanner = banner
+
+	local activeMode = ""
+	local activeUntil = 0
+
+	local function _getRemaining(untilTime: number): number
+		if untilTime <= 0 then
+			return 0
+		end
+		local now = if untilTime > 1_000_000_000 then Workspace:GetServerTimeNow() else os.clock()
+		return untilTime - now
+	end
+
+	local function _formatModeText(mode: string, rem: number): string
+		if mode == "VoidPull" then
+			return string.format("◆ VOID PULL — COUNTER-NODE [E] (%.1fs)", rem)
+		elseif mode == "SolarFlareSweep" then
+			return string.format("★ SOLAR FLARE — AIRBORNE / NODE [E] (%.1fs)", rem)
+		elseif mode == "CounterStrike" then
+			return string.format("⚡ COUNTER-STRIKE +25%% (%.1fs)", rem)
+		end
+		return ""
+	end
+
+	local function _syncEndgameAttackBanner(): ()
+		if not banner.Parent then
+			return
+		end
+
+		local kindAttr = Workspace:GetAttribute("EndgameAttackKind")
+		local untilAttr = Workspace:GetAttribute("EndgameAttackUntil")
+		local counterAttr = Workspace:GetAttribute("EndgameAttackCounterUntil")
+
+		local nextMode = ""
+		local nextUntil = 0
+		local rem = 0
+
+		if (kindAttr == "VoidPull" or kindAttr == "SolarFlareSweep") and type(untilAttr) == "number" then
+			local attackRem = _getRemaining(untilAttr)
+			if attackRem > 0 then
+				nextMode = kindAttr
+				nextUntil = untilAttr
+				rem = attackRem
+			end
+		end
+
+		if nextMode == "" and type(counterAttr) == "number" then
+			local counterRem = _getRemaining(counterAttr)
+			if counterRem > 0 then
+				nextMode = "CounterStrike"
+				nextUntil = counterAttr
+				rem = counterRem
+			end
+		end
+
+		local wasVisible = banner.Visible
+		local modeChanged = nextMode ~= activeMode
+		activeMode = nextMode
+		activeUntil = nextUntil
+
+		if modeChanged then
+			if _endgameAttackPulseTween then
+				_endgameAttackPulseTween:Cancel()
+				_endgameAttackPulseTween = nil
+			end
+
+			if nextMode ~= "" then
+				local accent = if nextMode == "VoidPull"
+					then UiTheme.COLORS.ACCENT_MAGENTA
+					elseif nextMode == "SolarFlareSweep" then UiTheme.COLORS.ACCENT_GOLD
+					else UiTheme.COLORS.ACCENT_CYAN
+				banner.TextColor3 = accent
+				stroke.Color = accent
+				stroke.Transparency = 0.06
+				local tw = TweenService:Create(
+					stroke,
+					TweenInfo.new(0.6, Enum.EasingStyle.Sine, Enum.EasingDirection.InOut, -1, true),
+					{ Transparency = 0.42 }
+				)
+				_endgameAttackPulseTween = tw
+				tw:Play()
+			end
+		end
+
+		if nextMode ~= "" then
+			banner.Text = _formatModeText(nextMode, rem)
+			banner.Visible = true
+		else
+			banner.Text = ""
+			banner.Visible = false
+		end
+
+		if banner.Visible ~= wasVisible and onLayoutNeeded then
+			onLayoutNeeded()
+		end
+	end
+
+	_syncEndgameAttackBanner()
+	table.insert(
+		_endgameAttackConns,
+		Workspace:GetAttributeChangedSignal("EndgameAttackKind"):Connect(_syncEndgameAttackBanner)
+	)
+	table.insert(
+		_endgameAttackConns,
+		Workspace:GetAttributeChangedSignal("EndgameAttackUntil"):Connect(_syncEndgameAttackBanner)
+	)
+	table.insert(
+		_endgameAttackConns,
+		Workspace:GetAttributeChangedSignal("EndgameAttackCounterUntil"):Connect(_syncEndgameAttackBanner)
+	)
+	table.insert(
+		_endgameAttackConns,
+		RunService.Heartbeat:Connect(function()
+			if activeMode == "" or not banner.Parent then
+				return
+			end
+			local rem = _getRemaining(activeUntil)
+			if rem <= 0 then
+				_syncEndgameAttackBanner()
+			else
+				banner.Text = _formatModeText(activeMode, rem)
+			end
+		end)
+	)
+end
+
 function MainHud.init(
 	onCutHoldChanged: (boolean) -> (),
 	onSnatchPressed: () -> (),
@@ -1592,6 +1762,11 @@ function MainHud.init(
 			_magneticSurgeBanner.Position = UDim2.new(0.5, -220, 0, nextY)
 			nextY += 28
 		end
+		if _endgameAttackBanner and _endgameAttackBanner.Visible then
+			nextY = _avoidTutorialY(nextY, 24)
+			_endgameAttackBanner.Position = UDim2.new(0.5, -220, 0, nextY)
+			nextY += 28
+		end
 
 		local comboBanner = screenGui:FindFirstChild("ComboBannerPill")
 		if comboBanner and comboBanner:IsA("GuiObject") then
@@ -1648,6 +1823,14 @@ function MainHud.init(
 	Workspace:GetAttributeChangedSignal("TitanShieldActive"):Connect(_updateTitanShieldPill)
 
 	_initMagneticSurgeBanner(screenGui, function()
+		if _onViewportResize then
+			_onViewportResize()
+		else
+			_layoutTopBanners()
+		end
+	end)
+
+	_initEndgameAttackBanner(screenGui, function()
 		if _onViewportResize then
 			_onViewportResize()
 		else
@@ -2541,6 +2724,9 @@ function MainHud.init(
 		if _magneticSurgeBanner and _magneticSurgeBanner.Visible then
 			topSafeY = math.max(topSafeY, _magneticSurgeBanner.Position.Y.Offset + 30)
 		end
+		if _endgameAttackBanner and _endgameAttackBanner.Visible then
+			topSafeY = math.max(topSafeY, _endgameAttackBanner.Position.Y.Offset + 30)
+		end
 		local idealBottomOffset = if bossWarnPill.Visible
 			then -188
 			elseif coopSynergyPill.Visible then -142
@@ -2624,6 +2810,9 @@ function MainHud.init(
 		end
 		if _magneticSurgeBanner and _magneticSurgeBanner.Visible then
 			topSafeY = math.max(topSafeY, _magneticSurgeBanner.Position.Y.Offset + 30)
+		end
+		if _endgameAttackBanner and _endgameAttackBanner.Visible then
+			topSafeY = math.max(topSafeY, _endgameAttackBanner.Position.Y.Offset + 30)
 		end
 
 		local stackOffset = -100
@@ -3332,6 +3521,9 @@ function MainHud.init(
 		end
 		if _magneticSurgeBanner and _magneticSurgeBanner.Visible then
 			topSafeY = math.max(topSafeY, _magneticSurgeBanner.Position.Y.Offset + 28)
+		end
+		if _endgameAttackBanner and _endgameAttackBanner.Visible then
+			topSafeY = math.max(topSafeY, _endgameAttackBanner.Position.Y.Offset + 28)
 		end
 		topSafeY += 8
 
@@ -4244,6 +4436,9 @@ function MainHud.init(
 			hudBottom += 28
 		end
 		if _magneticSurgeBanner and _magneticSurgeBanner.Visible then
+			hudBottom += 28
+		end
+		if _endgameAttackBanner and _endgameAttackBanner.Visible then
 			hudBottom += 28
 		end
 		local comboBanner = screenGui:FindFirstChild("ComboBannerPill")

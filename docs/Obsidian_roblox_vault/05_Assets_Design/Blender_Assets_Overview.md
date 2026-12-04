@@ -2,9 +2,9 @@
 tags: [asset, blender, design]
 layer: assets
 status: active
-fbx_count: 90
+fbx_count: 93
 imported_count: 25
-pending_count: 65
+pending_count: 68
 ---
 
 # Blender Assets Overview
@@ -15,10 +15,10 @@ pending_count: 65
 
 | Metric | Count |
 | :--- | ---: |
-| Total `.fbx` Files on Disk | **90** |
-| Mapped in `docs/ASSET_IMPORT_MAP.md` | **90** |
+| Total `.fbx` Files on Disk | **93** |
+| Mapped in `docs/ASSET_IMPORT_MAP.md` | **93** |
 | Imported into Roblox Studio | **25** |
-| Pending Batch Import | **65** |
+| Pending Batch Import | **68** |
 
 ## Asset Import Table
 
@@ -114,6 +114,9 @@ pending_count: 65
 | `PitEmergencyJumpPad.fbx` | `PitEmergencyJumpPad` | [[WorldBuilderService]] | Industrielles Pit-Notfall-Sprungpad mit Oktogon-Sockel, Eckankern, Hydraulik-Kolben, Cyan-Kondensatorring & Status-Beacon | ⏳ Batch-Import ausstehend (64/89) |
 | `HubMasterControlArch.fbx` | `HubMasterControlArch` | [[WorldBuilderService]] | Monumentaler Hub-Kontroll-Torbogen mit Doppel-Pfeilern, Kupfer-Kabeltrassen, Holo-Banner-Kern & Spotlights | ⏳ Batch-Import ausstehend (64/89) |
 | `ScrapTitanApexTrophyCore.fbx` | `ScrapTitanApexTrophyCore` | [[WorldBuilderService]] / [[DockTrophyService]] | Schwebender Apex-Energiekern in vergoldetem Industrie-Käfig mit 4 Stabilisator-Finnen, Prisma-Kern & Cyan-Gold-Emissives | ⏳ Batch-Import ausstehend (65/90) |
+| `PitEndgameCounterNode.fbx` | `PitEndgameCounterNode` | [[WorldBuilderService]] / `PitEndgameService` | Gepanzerter Pit-Endgame-Counter-Knoten mit Oktagon-Sockel, 4 Kühlrippen, Kupfer-Spule, Amber-Statusring & Cyan-Kern | ⏳ Batch-Import ausstehend (68/93) |
+| `AbyssalVoidEmitter.fbx` | `AbyssalVoidEmitter` | [[WorldBuilderService]] / [[TitanSpawnerService]] | Industrieller Abyssal-Void-Emitter mit 3 Stützstreben, Fokus-Finnen, Doppel-Emitter-Ringen & Magenta-Void-Kern | ⏳ Batch-Import ausstehend (68/93) |
+| `SolarFlarePylon.fbx` | `SolarFlarePylon` | [[WorldBuilderService]] / [[TitanSpawnerService]] | Schwerer Solar-Flare-Pylon mit Messing-Kühlrippen, Doppel-Solar-Spulen, Parabol-Krone & Solar-Gold-Plasmakern | ⏳ Batch-Import ausstehend (68/93) |
 
 ## Related Systems
 

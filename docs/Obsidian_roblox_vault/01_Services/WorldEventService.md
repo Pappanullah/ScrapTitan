@@ -3,14 +3,14 @@ tags: [service, server]
 layer: server
 status: active
 source: src/server/services/WorldEventService.luau
-loc: 247
+loc: 246
 security_audit: false
 player_removing_cleanup: true
 ---
 
 # WorldEventService
 
-> **Layer:** Server Service | **Source:** `src/server/services/WorldEventService.luau` | **LOC:** 247 | **Dashboard:** [[00_Dashboard]]
+> **Layer:** Server Service | **Source:** `src/server/services/WorldEventService.luau` | **LOC:** 246 | **Dashboard:** [[00_Dashboard]]
 
 ## Security & Lifecycle
 

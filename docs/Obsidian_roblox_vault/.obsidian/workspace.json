@@ -6,6 +6,7 @@
       {
         "id": "a0363ba8f6c7e8fc",
         "type": "tabs",
+        "dimension": 12.345679012345679,
         "children": [
           {
             "id": "f902c7f6b6b24f93",
@@ -22,15 +23,20 @@
       {
         "id": "31aceabd621a5a03",
         "type": "tabs",
+        "dimension": 87.65432098765432,
         "children": [
           {
             "id": "57d09ff2ebf916f1",
             "type": "leaf",
             "state": {
-              "type": "graph",
-              "state": {},
-              "icon": "lucide-git-fork",
-              "title": "Graph-Ansicht"
+              "type": "markdown",
+              "state": {
+                "file": "03_Remotes/TutorialComplete.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "TutorialComplete"
             }
           }
         ]
@@ -91,8 +97,7 @@
               "title": "Lesezeichen"
             }
           }
-        ],
-        "currentTab": 1
+        ]
       }
     ],
     "direction": "horizontal",
@@ -200,12 +205,32 @@
   },
   "active": "57d09ff2ebf916f1",
   "lastOpenFiles": [
+    "03_Remotes/ClaimPassTier.md",
+    "03_Remotes/ClaimDailyReward.md",
+    "03_Remotes/ClaimContract.md",
+    "03_Remotes/CannonStateSync.md",
+    "03_Remotes/BuyUpgrade.md",
+    "03_Remotes/BuyOrEquipDockSkin.md",
+    "03_Remotes/BuyGadget.md",
+    "03_Remotes/BuyDockDefense.md",
+    "03_Remotes/BossIntroEvent.md",
+    "03_Remotes/BossAttackTelegraph.md",
+    "03_Remotes/AuctionUpdate.md",
+    "03_Remotes/AuctionBid.md",
     "03_Remotes/AerialBoostState.md",
-    "00_Dashboard.md",
-    "04_Config_Balancing/Monetization.md",
-    "02_Controllers_UI/FeedbackController.md",
-    "02_Controllers_UI/BossCinematicController.md",
-    "Willkommen.md",
+    "03_Remotes/ActionFeed.md",
+    "02_Controllers_UI/UiTheme.md",
+    "02_Controllers_UI/TradeModal.md",
+    "02_Controllers_UI/SkillTreeModal.md",
+    "02_Controllers_UI/ShopModal.md",
+    "02_Controllers_UI/SettingsModal.md",
+    "02_Controllers_UI/SeasonPassModal.md",
+    "02_Controllers_UI/QuestAndCodesModal.md",
+    "02_Controllers_UI/MinimapHud.md",
+    "02_Controllers_UI/MainHud.md",
+    "02_Controllers_UI/IndexModal.md",
+    "02_Controllers_UI/DailyRewardModal.md",
+    "02_Controllers_UI/CustomizationModal.md",
     "Unbenannt"
   ]
 }

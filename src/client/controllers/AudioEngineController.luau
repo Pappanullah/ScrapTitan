@@ -5,6 +5,7 @@ local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local SoundService = game:GetService("SoundService")
 local TweenService = game:GetService("TweenService")
+local Workspace = game:GetService("Workspace")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Remotes = require(Shared:WaitForChild("network"):WaitForChild("Remotes"))
@@ -79,6 +80,7 @@ local _coreAlarmActive = false
 local _overloadActive = false
 local _lastGeyserTelegraph = false
 local _lastGeyserActive = false
+local _lastEndgameAttackCounterUntil = 0
 local _currentZoneLabel = ZONE_DOCK
 
 local function _isAudioMuted(): boolean
@@ -634,6 +636,7 @@ end
 local function _cleanup(): ()
 	_running = false
 	_initialized = false
+	_lastEndgameAttackCounterUntil = 0
 
 	_clearFinisherAudio()
 
@@ -1254,6 +1257,78 @@ function AudioEngineController.playMagneticSurge(stage: "Charging" | "Surge"): (
 	end)
 end
 
+function AudioEngineController.playVoidPullTelegraph(position: Vector3?): ()
+	if _isAudioMuted() or not _running then
+		return
+	end
+
+	AudioEngineController.pulseHaptic(0.45, 0.16)
+
+	-- Deep void hum via bass.wav at lower pitch (built-in rbxasset://sounds/ only)
+	_playTweened2DSound("VoidPullDeepHum", SOUND_BASS, 0.56, 0.46, 0.24, 0.85, 1.75, {
+		distortionLevel = 0.22,
+		pitchOctave = 0.52,
+		reverbWetLevel = -4,
+	})
+	if position then
+		_playSpatial3DSound(position, SOUND_BASS, 0.52, 0.36, 16, 210, 1.65, {
+			endPitch = 0.22,
+			endVolume = 0.08,
+			tweenDuration = 0.85,
+			distortionLevel = 0.18,
+			pitchOctave = 0.55,
+			reverbWetLevel = -4,
+		})
+	end
+end
+
+function AudioEngineController.playSolarFlareSweepTelegraph(position: Vector3?): ()
+	if _isAudioMuted() or not _running then
+		return
+	end
+
+	AudioEngineController.pulseHaptic(0.55, 0.18)
+
+	-- Solar ignition sweep via Launching rocket.wav (built-in rbxasset://sounds/ only)
+	_playTweened2DSound("SolarFlareIgnitionSweep", SOUND_ROCKET, 0.44, 0.56, 1.32, 0.78, 1.55, {
+		distortionLevel = 0.18,
+		reverbWetLevel = -5,
+	})
+	if position then
+		_playSpatial3DSound(position, SOUND_ROCKET, 0.48, 0.68, 18, 220, 1.50, {
+			endPitch = 1.24,
+			endVolume = 0.06,
+			tweenDuration = 0.75,
+			distortionLevel = 0.16,
+			reverbWetLevel = -5,
+		})
+	end
+end
+
+function AudioEngineController.playEndgameCounterDisrupt(): ()
+	if _isAudioMuted() or not _running then
+		return
+	end
+
+	AudioEngineController.pulseHaptic(0.78, 0.20)
+
+	-- Counter-Strike disrupt chime: electronicpingshort.wav + collide.wav (built-in rbxasset://sounds/ only)
+	_playTweened2DSound("EndgameCounterDisruptChime", SOUND_PING, 0.42, 1.65, 2.55, 0.26, 0.85, {
+		reverbWetLevel = -4,
+	})
+	_playTweened2DSound("EndgameCounterDisruptSnap", SOUND_COLLIDE, 0.46, 1.45, 0.72, 0.36, 1.15, {
+		distortionLevel = 0.18,
+		reverbWetLevel = -5,
+	})
+
+	task.delay(0.11, function()
+		if _isAudioMuted() or not _running then
+			return
+		end
+		_playOneShot2DSound(SOUND_PING, 0.34, 2.75, 0.50)
+	end)
+end
+
 function AudioEngineController.init(): ()
 	if _initialized then
 		return
@@ -1383,6 +1458,40 @@ function AudioEngineController.init(): ()
 				return
 			end
 			_playTitanCollapseFinisherAudio(payload)
+		end)
+	)
+
+	table.insert(
+		_connections,
+		Remotes.get("BossAttackTelegraph").OnClientEvent:Connect(function(payload: Remotes.BossAttackTelegraphPayload)
+			if type(payload) ~= "table" then
+				return
+			end
+			local kind: string = tostring(payload.kind)
+			local pos = payload.targetPos or payload.origin
+			if kind == "VoidPull" then
+				AudioEngineController.playVoidPullTelegraph(pos)
+			elseif kind == "SolarFlareSweep" then
+				AudioEngineController.playSolarFlareSweepTelegraph(pos)
+			end
+		end)
+	)
+
+	table.insert(
+		_connections,
+		Workspace:GetAttributeChangedSignal("EndgameAttackCounterUntil"):Connect(function()
+			local rawUntil = Workspace:GetAttribute("EndgameAttackCounterUntil")
+			if type(rawUntil) ~= "number" or rawUntil <= os.clock() then
+				if type(rawUntil) ~= "number" or rawUntil <= 0 then
+					_lastEndgameAttackCounterUntil = 0
+				end
+				return
+			end
+			if rawUntil <= _lastEndgameAttackCounterUntil then
+				return
+			end
+			_lastEndgameAttackCounterUntil = rawUntil
+			AudioEngineController.playEndgameCounterDisrupt()
 		end)
 	)
 

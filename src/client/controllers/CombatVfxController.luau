@@ -65,6 +65,7 @@ local MAX_SYNERGY_RINGS = 12
 local MAX_ENDGAME_AURA_RINGS = 8
 local MAX_PRESTIGE_PULSES = 8
 local MAX_MAGNETIC_ARCS = 8
+local MAX_ENDGAME_ATTACK_RINGS = 12
 local MAX_DAMAGE_NUMBERS = 24
 local MAX_EXPANDING_RINGS = 24
 local EXTRACTION_BEAM_DURATION = 1.05
@@ -74,6 +75,10 @@ local ENDGAME_AURA_RING_DURATION = 0.78
 local PRESTIGE_PULSE_DURATION = 0.72
 local MAGNETIC_ARC_CHARGING_DURATION = 0.72
 local MAGNETIC_ARC_SURGE_DURATION = 0.88
+local ENDGAME_COUNTER_RING_DURATION = 0.68
+local ENDGAME_COUNTER_HITSTOP_DURATION = 0.035
+local ENDGAME_COUNTER_HITSTOP_FOV = 67.0
+local ENDGAME_COUNTER_KICK_FOV = 76.0
 local MAGNETIC_ARC_HITSTOP_DURATION = 0.035
 local MAGNETIC_ARC_HITSTOP_FOV = 67.5
 local MAGNETIC_ARC_KICK_FOV = 75.5
@@ -171,6 +176,8 @@ local _lastMonumentBuffUntil = 0
 local _lastMonumentPromptPos: Vector3? = nil
 local _magneticSurgeAttrConn: RBXScriptConnection? = nil
 local _lastMagneticSurgeState = ""
+local _endgameAttackCounterAttrConn: RBXScriptConnection? = nil
+local _lastEndgameAttackCounterUntil = 0
 local _vfxFolder: Folder? = nil
 local _audioEngineResolved = false
 local _audioEngine: AudioEngineLike? = nil
@@ -673,15 +680,23 @@ local function _spawnSlagMortarProjectile(payload: Remotes.BossAttackTelegraphPa
 	end)
 end
 
+local _spawnVoidPullTelegraph: ((Remotes.BossAttackTelegraphPayload) -> ())? = nil
+local _spawnSolarFlareSweepTelegraph: ((Remotes.BossAttackTelegraphPayload) -> ())? = nil
+
 local function _handleBossAttackTelegraph(payload: Remotes.BossAttackTelegraphPayload): ()
 	if type(payload) ~= "table" then
 		return
 	end
-	if payload.kind == "LaserSweep" then
+	local kind: string = tostring(payload.kind)
+	if kind == "LaserSweep" then
 		_spawnLaserSweepTelegraph(payload)
-	elseif payload.kind == "SlagMortar" then
+	elseif kind == "SlagMortar" then
 		_spawnRingTelegraph(payload)
 		_spawnSlagMortarProjectile(payload)
+	elseif kind == "VoidPull" and _spawnVoidPullTelegraph then
+		_spawnVoidPullTelegraph(payload)
+	elseif kind == "SolarFlareSweep" and _spawnSolarFlareSweepTelegraph then
+		_spawnSolarFlareSweepTelegraph(payload)
 	else
 		_spawnRingTelegraph(payload)
 	end
@@ -5223,6 +5238,435 @@ local function _handleMagneticSurgeAttributeChanged(): ()
 	_triggerMagneticSurgeVfx(stateStr)
 end
 
+type EndgameAttackRingEntry = {
+	outerRing: Part,
+	innerRing: Part,
+	ringLight: PointLight,
+	active: boolean,
+	startTime: number,
+	duration: number,
+	origin: Vector3,
+	startDiameter: number,
+	endDiameter: number,
+	riseHeight: number,
+	pulseSpeed: number,
+	outerStartColor: Color3,
+	outerEndColor: Color3,
+	innerStartColor: Color3,
+	innerEndColor: Color3,
+}
+
+local _endgameAttackRingPool: { EndgameAttackRingEntry } = {}
+local _endgameAttackRingCursor = 0
+local _endgameAttackRingConn: RBXScriptConnection? = nil
+
+local function _ensureEndgameAttackRingEntry(index: number): EndgameAttackRingEntry
+	local existing = _endgameAttackRingPool[index]
+	if existing then
+		return existing
+	end
+
+	local outerRing = Instance.new("Part")
+	outerRing.Name = string.format("EndgameAttackOuterRing_%d", index)
+	outerRing.Shape = Enum.PartType.Cylinder
+	outerRing.Material = Enum.Material.Neon
+	outerRing.Color = Color3.fromRGB(220, 60, 255)
+	outerRing.Anchored = true
+	outerRing.CanCollide = false
+	outerRing.CanQuery = false
+	outerRing.CanTouch = false
+	outerRing.CastShadow = false
+	outerRing.Transparency = 1
+
+	local innerRing = Instance.new("Part")
+	innerRing.Name = string.format("EndgameAttackInnerRing_%d", index)
+	innerRing.Shape = Enum.PartType.Cylinder
+	innerRing.Material = Enum.Material.Neon
+	innerRing.Color = Color3.fromRGB(255, 170, 255)
+	innerRing.Anchored = true
+	innerRing.CanCollide = false
+	innerRing.CanQuery = false
+	innerRing.CanTouch = false
+	innerRing.CastShadow = false
+	innerRing.Transparency = 1
+
+	local ringLight = Instance.new("PointLight")
+	ringLight.Name = "EndgameAttackRingLight"
+	ringLight.Color = Color3.fromRGB(220, 60, 255)
+	ringLight.Brightness = 0
+	ringLight.Range = 36
+	ringLight.Parent = outerRing
+
+	local entry: EndgameAttackRingEntry = {
+		outerRing = outerRing,
+		innerRing = innerRing,
+		ringLight = ringLight,
+		active = false,
+		startTime = 0,
+		duration = ENDGAME_COUNTER_RING_DURATION,
+		origin = Vector3.zero,
+		startDiameter = 48,
+		endDiameter = 6,
+		riseHeight = 0,
+		pulseSpeed = 16,
+		outerStartColor = Color3.fromRGB(220, 60, 255),
+		outerEndColor = Color3.fromRGB(115, 35, 255),
+		innerStartColor = Color3.fromRGB(255, 170, 255),
+		innerEndColor = Color3.fromRGB(185, 95, 255),
+	}
+	_endgameAttackRingPool[index] = entry
+	return entry
+end
+
+local function _deactivateEndgameAttackRings(): ()
+	if _endgameAttackRingConn then
+		_endgameAttackRingConn:Disconnect()
+		_endgameAttackRingConn = nil
+	end
+	for _, entry in ipairs(_endgameAttackRingPool) do
+		entry.active = false
+		entry.ringLight.Brightness = 0
+		if entry.outerRing.Parent then
+			entry.outerRing.Parent = nil
+		end
+		if entry.innerRing.Parent then
+			entry.innerRing.Parent = nil
+		end
+	end
+end
+
+local function _startEndgameAttackRingLoop(): ()
+	if _endgameAttackRingConn then
+		return
+	end
+
+	_endgameAttackRingConn = RunService.Heartbeat:Connect(function()
+		local now = os.clock()
+		local anyActive = false
+
+		for _, entry in ipairs(_endgameAttackRingPool) do
+			if entry.active then
+				local elapsed = now - entry.startTime
+				local alpha = math.clamp(elapsed / math.max(0.05, entry.duration), 0, 1)
+				if alpha >= 1 then
+					entry.active = false
+					entry.ringLight.Brightness = 0
+					if entry.outerRing.Parent then
+						entry.outerRing.Parent = nil
+					end
+					if entry.innerRing.Parent then
+						entry.innerRing.Parent = nil
+					end
+				else
+					anyActive = true
+					local isCollapsing = entry.startDiameter > entry.endDiameter
+					local eased = if isCollapsing then alpha * alpha else 1 - (1 - alpha) * (1 - alpha)
+					local outerDia = math.max(1.5, entry.startDiameter + (entry.endDiameter - entry.startDiameter) * eased)
+					local innerDia = math.max(0.8, outerDia * 0.72)
+					local thickness = math.max(0.16, 0.56 * (1 - alpha * 0.45))
+					local ringCFrame = CFrame.new(entry.origin + Vector3.new(0, alpha * entry.riseHeight, 0))
+						* CFrame.Angles(0, 0, math.rad(90))
+					local pulse = 0.5 + 0.5 * math.sin(elapsed * entry.pulseSpeed)
+
+					entry.outerRing.Size = Vector3.new(thickness, outerDia, outerDia)
+					entry.outerRing.CFrame = ringCFrame
+					entry.outerRing.Color = entry.outerStartColor:Lerp(entry.outerEndColor, eased)
+					entry.outerRing.Transparency = math.clamp(0.10 + 0.78 * (alpha * alpha) + pulse * 0.12 * (1 - alpha), 0.05, 1)
+
+					entry.innerRing.Size = Vector3.new(thickness * 0.82, innerDia, innerDia)
+					entry.innerRing.CFrame = ringCFrame * CFrame.new(0, 0.24, 0)
+					entry.innerRing.Color = entry.innerStartColor:Lerp(entry.innerEndColor, eased)
+					entry.innerRing.Transparency = math.clamp(0.18 + 0.82 * alpha, 0.08, 1)
+
+					entry.ringLight.Brightness = 7.5 * (1 - alpha * 0.85)
+					entry.ringLight.Range = 20 + 26 * (1 - alpha)
+					entry.ringLight.Color = entry.outerRing.Color
+				end
+			end
+		end
+
+		if not anyActive then
+			_deactivateEndgameAttackRings()
+		end
+	end)
+end
+
+local function _spawnEndgameAttackRing(
+	position: Vector3,
+	outerStartColor: Color3,
+	outerEndColor: Color3,
+	innerStartColor: Color3,
+	innerEndColor: Color3,
+	startDiameter: number,
+	endDiameter: number,
+	riseHeight: number,
+	duration: number,
+	pulseSpeed: number
+): ()
+	if _isLowVfx() then
+		return
+	end
+
+	_endgameAttackRingCursor = (_endgameAttackRingCursor % MAX_ENDGAME_ATTACK_RINGS) + 1
+	local entry = _ensureEndgameAttackRingEntry(_endgameAttackRingCursor)
+	local folder = _ensureVfxFolder()
+
+	entry.active = true
+	entry.startTime = os.clock()
+	entry.duration = math.max(0.15, duration)
+	entry.origin = position
+	entry.startDiameter = startDiameter
+	entry.endDiameter = endDiameter
+	entry.riseHeight = riseHeight
+	entry.pulseSpeed = pulseSpeed
+	entry.outerStartColor = outerStartColor
+	entry.outerEndColor = outerEndColor
+	entry.innerStartColor = innerStartColor
+	entry.innerEndColor = innerEndColor
+
+	local initCFrame = CFrame.new(position) * CFrame.Angles(0, 0, math.rad(90))
+	entry.outerRing.Size = Vector3.new(0.56, startDiameter, startDiameter)
+	entry.outerRing.CFrame = initCFrame
+	entry.outerRing.Color = outerStartColor
+	entry.outerRing.Transparency = 0.12
+	entry.outerRing.Parent = folder
+
+	local innerInitDia = math.max(0.8, startDiameter * 0.72)
+	entry.innerRing.Size = Vector3.new(0.46, innerInitDia, innerInitDia)
+	entry.innerRing.CFrame = initCFrame * CFrame.new(0, 0.24, 0)
+	entry.innerRing.Color = innerStartColor
+	entry.innerRing.Transparency = 0.20
+	entry.innerRing.Parent = folder
+
+	entry.ringLight.Color = outerStartColor
+	entry.ringLight.Brightness = 7.5
+	entry.ringLight.Range = 46
+
+	_startEndgameAttackRingLoop()
+end
+
+_spawnVoidPullTelegraph = function(payload: Remotes.BossAttackTelegraphPayload): ()
+	if _isLowVfx() then
+		_spawnRingTelegraph(payload)
+		return
+	end
+
+	local center = (payload.targetPos or payload.origin) + Vector3.new(0, 0.35, 0)
+	local duration = math.max(0.35, payload.duration)
+	local outerDiameter = math.max(18, payload.radius * 2)
+	local accent = payload.accentColor or Color3.fromRGB(220, 60, 255)
+	local voidMagenta = Color3.fromRGB(235, 55, 255):Lerp(accent, 0.35)
+	local voidViolet = Color3.fromRGB(110, 35, 255)
+	local voidCore = Color3.fromRGB(255, 190, 255)
+
+	-- Primary inward-collapsing void vortex rings
+	_spawnEndgameAttackRing(
+		center,
+		voidMagenta,
+		voidViolet,
+		voidCore,
+		voidMagenta,
+		outerDiameter,
+		4.5,
+		0.4,
+		duration,
+		20
+	)
+	_spawnEndgameAttackRing(
+		center + Vector3.new(0, 2.8, 0),
+		voidViolet,
+		voidMagenta,
+		voidMagenta,
+		voidCore,
+		outerDiameter * 0.82,
+		3.2,
+		-1.8,
+		duration * 0.82,
+		24
+	)
+
+	task.delay(duration * 0.34, function()
+		if not _initialized or _isLowVfx() then
+			return
+		end
+		_spawnEndgameAttackRing(
+			center + Vector3.new(0, 1.2, 0),
+			voidCore,
+			voidViolet,
+			voidMagenta,
+			voidViolet,
+			outerDiameter * 0.92,
+			3.0,
+			-0.6,
+			math.max(0.25, duration * 0.62),
+			26
+		)
+	end)
+
+	if _localPlayer:GetAttribute("DisableCameraShake") ~= true then
+		FeedbackController.shake(0.30, 0.22)
+	end
+end
+
+_spawnSolarFlareSweepTelegraph = function(payload: Remotes.BossAttackTelegraphPayload): ()
+	if _isLowVfx() then
+		_spawnRingTelegraph(payload)
+		return
+	end
+
+	local origin = (payload.origin or payload.targetPos or _resolveActiveTitanOrigin()) + Vector3.new(0, 0.45, 0)
+	local duration = math.max(0.35, payload.duration)
+	local targetDiameter = math.max(24, payload.radius * 2)
+	local accent = payload.accentColor or Color3.fromRGB(255, 185, 45)
+	local solarGold = Color3.fromRGB(255, 225, 95):Lerp(accent, 0.25)
+	local solarAmber = Color3.fromRGB(255, 120, 20)
+	local solarCore = Color3.fromRGB(255, 248, 195)
+
+	-- Expanding golden-amber solar thermal wave rings
+	_spawnEndgameAttackRing(
+		origin,
+		solarGold,
+		solarAmber,
+		solarCore,
+		solarGold,
+		6.0,
+		targetDiameter,
+		1.4,
+		duration,
+		16
+	)
+	_spawnEndgameAttackRing(
+		origin + Vector3.new(0, 2.2, 0),
+		solarCore,
+		solarGold,
+		solarGold,
+		solarAmber,
+		4.5,
+		targetDiameter * 0.88,
+		3.2,
+		duration * 0.88,
+		18
+	)
+
+	task.delay(duration * 0.28, function()
+		if not _initialized or _isLowVfx() then
+			return
+		end
+		_spawnEndgameAttackRing(
+			origin + Vector3.new(0, 0.8, 0),
+			solarAmber,
+			Color3.fromRGB(255, 75, 15),
+			solarGold,
+			solarAmber,
+			8.0,
+			targetDiameter * 1.06,
+			1.0,
+			math.max(0.25, duration * 0.68),
+			14
+		)
+	end)
+
+	if _localPlayer:GetAttribute("DisableCameraShake") ~= true then
+		FeedbackController.shake(0.38, 0.24)
+	end
+end
+
+local function _triggerEndgameCounterShockwaveVfx(): ()
+	if not _isLowVfx() then
+		local origin = _resolveActiveTitanOrigin()
+		local cyanBright = Color3.fromRGB(70, 245, 255)
+		local cyanDeep = Color3.fromRGB(30, 175, 255)
+		local goldBright = Color3.fromRGB(255, 225, 95)
+		local goldWarm = Color3.fromRGB(255, 175, 40)
+
+		_spawnEndgameAttackRing(
+			origin + Vector3.new(0, 1.0, 0),
+			cyanBright,
+			goldBright,
+			goldBright,
+			cyanDeep,
+			7.0,
+			64.0,
+			2.6,
+			ENDGAME_COUNTER_RING_DURATION,
+			22
+		)
+		_spawnEndgameAttackRing(
+			origin + Vector3.new(0, 5.0, 0),
+			goldBright,
+			cyanBright,
+			Color3.fromRGB(235, 252, 255),
+			goldWarm,
+			5.0,
+			48.0,
+			7.5,
+			ENDGAME_COUNTER_RING_DURATION + 0.14,
+			26
+		)
+	end
+
+	if _localPlayer:GetAttribute("DisableCameraShake") ~= true then
+		FeedbackController.shake(0.58, 0.24)
+		local camera = Workspace.CurrentCamera
+		if camera then
+			_fovPulseToken += 1
+			local token = _fovPulseToken
+			if _activeFovTween then
+				_activeFovTween:Cancel()
+				_activeFovTween = nil
+			end
+			camera.FieldOfView = ENDGAME_COUNTER_HITSTOP_FOV
+			task.delay(ENDGAME_COUNTER_HITSTOP_DURATION, function()
+				if token ~= _fovPulseToken then
+					return
+				end
+				local currentCam = Workspace.CurrentCamera
+				if not currentCam then
+					return
+				end
+				local kickTween = TweenService:Create(
+					currentCam,
+					TweenInfo.new(0.09, Enum.EasingStyle.Quad, Enum.EasingDirection.Out),
+					{ FieldOfView = ENDGAME_COUNTER_KICK_FOV }
+				)
+				_activeFovTween = kickTween
+				kickTween:Play()
+				kickTween.Completed:Connect(function()
+					if token ~= _fovPulseToken then
+						return
+					end
+					local restoreCam = Workspace.CurrentCamera
+					if not restoreCam then
+						return
+					end
+					local restoreTween = TweenService:Create(
+						restoreCam,
+						TweenInfo.new(0.20, Enum.EasingStyle.Sine, Enum.EasingDirection.Out),
+						{ FieldOfView = DEFAULT_FOV }
+					)
+					_activeFovTween = restoreTween
+					restoreTween:Play()
+				end)
+			end)
+		end
+	end
+end
+
+local function _handleEndgameAttackCounterAttributeChanged(): ()
+	local rawUntil = Workspace:GetAttribute("EndgameAttackCounterUntil")
+	if type(rawUntil) ~= "number" or rawUntil <= os.clock() then
+		if type(rawUntil) ~= "number" or rawUntil <= 0 then
+			_lastEndgameAttackCounterUntil = 0
+		end
+		return
+	end
+	if rawUntil <= _lastEndgameAttackCounterUntil then
+		return
+	end
+	_lastEndgameAttackCounterUntil = rawUntil
+	_triggerEndgameCounterShockwaveVfx()
+end
+
 local function _handleShieldBreakAttributeChanged(): ()
 	local rawUntil = Workspace:GetAttribute("ShieldBreakUntil")
 	if type(rawUntil) ~= "number" or rawUntil <= 0 then
@@ -5300,6 +5744,7 @@ local function _resetTitanCombatVfx(): ()
 	_lastEndgameTier = 0
 	_lastMonumentBuffUntil = 0
 	_lastMagneticSurgeState = ""
+	_lastEndgameAttackCounterUntil = 0
 
 	_deactivateLockOnIndicators()
 	_deactivateRailgunChargeBeams()
@@ -5308,6 +5753,7 @@ local function _resetTitanCombatVfx(): ()
 	_deactivateEndgameAuraRings()
 	_deactivatePrestigePulses()
 	_deactivateMagneticArcs()
+	_deactivateEndgameAttackRings()
 	_deactivateExtractionBeams()
 
 	_aerialTrailToken += 1
@@ -5364,6 +5810,7 @@ function CombatVfxController.init(): ()
 	_endgameTierAttrConn = Workspace:GetAttributeChangedSignal("TitanEndgameTier"):Connect(_handleEndgameTierAttributeChanged)
 	_monumentBuffAttrConn = Workspace:GetAttributeChangedSignal("MonumentBuffUntil"):Connect(_handleMonumentBuffAttributeChanged)
 	_magneticSurgeAttrConn = Workspace:GetAttributeChangedSignal("MagneticSurgeState"):Connect(_handleMagneticSurgeAttributeChanged)
+	_endgameAttackCounterAttrConn = Workspace:GetAttributeChangedSignal("EndgameAttackCounterUntil"):Connect(_handleEndgameAttackCounterAttributeChanged)
 	_connectTitanShieldStateRemote()
 	_telemetryPromptConn = ProximityPromptService.PromptTriggered:Connect(
 		function(prompt: ProximityPrompt, triggeringPlayer: Player)
@@ -5449,6 +5896,10 @@ function CombatVfxController.init(): ()
 			_magneticSurgeAttrConn:Disconnect()
 			_magneticSurgeAttrConn = nil
 		end
+		if _endgameAttackCounterAttrConn then
+			_endgameAttackCounterAttrConn:Disconnect()
+			_endgameAttackCounterAttrConn = nil
+		end
 		if _shieldBreakRemoteConn then
 			_shieldBreakRemoteConn:Disconnect()
 			_shieldBreakRemoteConn = nil
@@ -5519,6 +5970,18 @@ function CombatVfxController.init(): ()
 			_magneticArcPool[i] = nil :: any
 		end
 		_magneticArcCursor = 0
+		_lastEndgameAttackCounterUntil = 0
+		_deactivateEndgameAttackRings()
+		for i, entry in ipairs(_endgameAttackRingPool) do
+			if entry.outerRing.Parent then
+				entry.outerRing:Destroy()
+			end
+			if entry.innerRing.Parent then
+				entry.innerRing:Destroy()
+			end
+			_endgameAttackRingPool[i] = nil :: any
+		end
+		_endgameAttackRingCursor = 0
 		_socketCoreSnapshotInitialized = false
 		table.clear(_lastSocketCoreIds)
 		_lastSocketPromptPos = nil

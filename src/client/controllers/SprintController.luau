@@ -1,14 +1,10 @@
 --!strict
 
 local Players = game:GetService("Players")
-local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
 local TweenService = game:GetService("TweenService")
 local UserInputService = game:GetService("UserInputService")
 local Workspace = game:GetService("Workspace")
-
-local Shared = ReplicatedStorage:WaitForChild("Shared")
-local Sounds = require(Shared:WaitForChild("config"):WaitForChild("Sounds"))
 
 local FeedbackController = require(script.Parent:WaitForChild("FeedbackController"))
 

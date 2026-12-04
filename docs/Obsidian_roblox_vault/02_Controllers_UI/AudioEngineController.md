@@ -3,12 +3,12 @@ tags: [client, controller]
 layer: client
 status: active
 source: src/client/controllers/AudioEngineController.luau
-loc: 1410
+loc: 1519
 ---
 
 # AudioEngineController
 
-> **Layer:** Client Controller | **Source:** `src/client/controllers/AudioEngineController.luau` | **LOC:** 1410 | **Dashboard:** [[00_Dashboard]]
+> **Layer:** Client Controller | **Source:** `src/client/controllers/AudioEngineController.luau` | **LOC:** 1519 | **Dashboard:** [[00_Dashboard]]
 
 ## Dependencies (`require`)
 
@@ -25,6 +25,7 @@ loc: 1410
 ## Remotes Listened (`OnClientEvent`)
 
 - [[AerialBoostState]] (`OnClientEvent`)
+- [[BossAttackTelegraph]] (`OnClientEvent`)
 - [[CoreAlarmState]] (`OnClientEvent`)
 - [[CutVfx]] (`OnClientEvent`)
 - [[DamageNumber]] (`OnClientEvent`)
@@ -54,5 +55,8 @@ loc: 1410
 - `AudioEngineController.playEndgameBossSpawn()`
 - `AudioEngineController.playPrestigeChime()`
 - `AudioEngineController.playMagneticSurge()`
+- `AudioEngineController.playVoidPullTelegraph()`
+- `AudioEngineController.playSolarFlareSweepTelegraph()`
+- `AudioEngineController.playEndgameCounterDisrupt()`
 - `AudioEngineController.init()`
 
