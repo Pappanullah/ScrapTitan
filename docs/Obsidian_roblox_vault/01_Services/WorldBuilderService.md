@@ -3,14 +3,14 @@ tags: [service, server]
 layer: server
 status: active
 source: src/server/services/WorldBuilderService.luau
-loc: 5898
+loc: 6425
 security_audit: true
 player_removing_cleanup: true
 ---
 
 # WorldBuilderService
 
-> **Layer:** Server Service | **Source:** `src/server/services/WorldBuilderService.luau` | **LOC:** 5898 | **Dashboard:** [[00_Dashboard]]
+> **Layer:** Server Service | **Source:** `src/server/services/WorldBuilderService.luau` | **LOC:** 6425 | **Dashboard:** [[00_Dashboard]]
 
 ## Security & Lifecycle
 
@@ -32,6 +32,7 @@ player_removing_cleanup: true
 ## Referenced By
 
 - [[AdminTestService]]
+- [[ContractService]]
 - [[DockService]]
 - [[OverloadPhaseService]]
 - [[PitRailgunService]]
@@ -69,5 +70,8 @@ player_removing_cleanup: true
 - `WorldBuilderService.setArenaFloodlightMode()`
 - `WorldBuilderService.updateTelemetryConsoleDisplay()`
 - `WorldBuilderService.setRailgunCapacitorState()`
+- `WorldBuilderService.triggerCoreExtractionPodPulse()`
+- `WorldBuilderService.setContractTerminalHandler()`
+- `WorldBuilderService.updateContractTerminalDisplay()`
 - `WorldBuilderService.init()`
 

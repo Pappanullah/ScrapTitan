@@ -3,12 +3,12 @@ tags: [client, controller]
 layer: client
 status: active
 source: src/client/controllers/AudioEngineController.luau
-loc: 1204
+loc: 1236
 ---
 
 # AudioEngineController
 
-> **Layer:** Client Controller | **Source:** `src/client/controllers/AudioEngineController.luau` | **LOC:** 1204 | **Dashboard:** [[00_Dashboard]]
+> **Layer:** Client Controller | **Source:** `src/client/controllers/AudioEngineController.luau` | **LOC:** 1236 | **Dashboard:** [[00_Dashboard]]
 
 ## Dependencies (`require`)
 
@@ -48,5 +48,6 @@ loc: 1204
 - `AudioEngineController.playCoreLockOn()`
 - `AudioEngineController.playRailgunCharge()`
 - `AudioEngineController.playTelemetryPing()`
+- `AudioEngineController.playCoreExtractionConfirm()`
 - `AudioEngineController.init()`
 

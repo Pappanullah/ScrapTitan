@@ -10,6 +10,7 @@ local DataService = require(script.Parent:WaitForChild("DataService"))
 local DockTrophyService = require(script.Parent:WaitForChild("DockTrophyService"))
 local PlayerDataService = require(script.Parent:WaitForChild("PlayerDataService"))
 local SecurityAudit = require(script.Parent:WaitForChild("SecurityAudit"))
+local WorldBuilderService = require(script.Parent:WaitForChild("WorldBuilderService"))
 
 type ContractDef = {
 	id: string,
@@ -90,6 +91,29 @@ local function _ensureState(player: Player): { [string]: ContractProgress }
 	return created
 end
 
+local function _pushTerminalDisplay(player: Player): ()
+	local state = _ensureState(player)
+	local terminalEntries: { WorldBuilderService.ContractTerminalEntry } = {}
+	for _, def in ipairs(CONTRACT_DEFS) do
+		if #terminalEntries >= 3 then
+			break
+		end
+		local entry = state[def.id]
+		local isCompleted = entry.claimed or entry.progress >= def.target
+		local progressText = if entry.claimed
+			then "ABGEHOLT"
+			elseif entry.progress >= def.target then "BEREIT"
+			else string.format("%d/%d", entry.progress, def.target)
+		table.insert(terminalEntries, {
+			title = def.title,
+			progressText = progressText,
+			rewardText = string.format("+$%d", def.rewardCash),
+			completed = isCompleted,
+		})
+	end
+	WorldBuilderService.updateContractTerminalDisplay(terminalEntries)
+end
+
 function ContractService.syncPlayer(player: Player): ()
 	if not player.Parent then
 		return
@@ -116,6 +140,7 @@ function ContractService.syncPlayer(player: Player): ()
 		resetLabel = RESET_LABEL,
 	}
 	Remotes.get("ContractSync"):FireClient(player, payload)
+	_pushTerminalDisplay(player)
 end
 
 local function _recordProgress(player: Player, contractId: string, delta: number): ()
@@ -165,6 +190,24 @@ function ContractService.recordAerialDetach(player: Player): ()
 end
 
 function ContractService.init(): ()
+	WorldBuilderService.setContractTerminalHandler(function(player: Player)
+		local state = _ensureState(player)
+		local parts: { string } = {}
+		for _, def in ipairs(CONTRACT_DEFS) do
+			local entry = state[def.id]
+			local status = if entry.claimed
+				then "OK"
+				elseif entry.progress >= def.target then "BEREIT"
+				else string.format("%d/%d", entry.progress, def.target)
+			table.insert(parts, string.format("%s (%s)", def.title, status))
+		end
+		PlayerDataService.sendToast(
+			player,
+			"CONTRACTS: " .. table.concat(parts, " | "),
+			GOLD_COLOR
+		)
+	end)
+
 	Remotes.get("ClaimContract").OnServerEvent:Connect(function(player: Player, contractId: unknown)
 		if not _claimLimiter.consume(player) then
 			return

@@ -3,12 +3,12 @@ tags: [client, controller]
 layer: client
 status: active
 source: src/client/controllers/CombatVfxController.luau
-loc: 3454
+loc: 3751
 ---
 
 # CombatVfxController
 
-> **Layer:** Client Controller | **Source:** `src/client/controllers/CombatVfxController.luau` | **LOC:** 3454 | **Dashboard:** [[00_Dashboard]]
+> **Layer:** Client Controller | **Source:** `src/client/controllers/CombatVfxController.luau` | **LOC:** 3751 | **Dashboard:** [[00_Dashboard]]
 
 ## Dependencies (`require`)
 
@@ -31,11 +31,13 @@ loc: 3454
 - [[DamageNumber]] (`OnClientEvent`)
 - [[OverloadPhaseState]] (`OnClientEvent`)
 - [[RailgunFireVfx]] (`OnClientEvent`)
+- [[StateSync]] (`OnClientEvent`)
 - [[TitanCollapseFinisher]] (`OnClientEvent`)
 - [[TitanStaggerState]] (`OnClientEvent`)
 - [[WorldEventPulse]] (`OnClientEvent`)
 
 ## Public API
 
+- `CombatVfxController.playCoreExtractionBeam()`
 - `CombatVfxController.init()`
 

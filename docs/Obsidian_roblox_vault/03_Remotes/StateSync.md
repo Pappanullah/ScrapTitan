@@ -17,6 +17,7 @@ source: src/shared/network/Remotes.luau
 ## Listeners
 
 - [[AnimationController]] (`OnClientEvent`)
+- [[CombatVfxController]] (`OnClientEvent`)
 - [[ComboBannerHud]] (`OnClientEvent`)
 - [[FeedbackController]] (`OnClientEvent`)
 - [[GadgetController]] (`OnClientEvent`)

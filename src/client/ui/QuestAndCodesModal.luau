@@ -89,7 +89,147 @@ function QuestAndCodesModal.create(parent: Instance)
 			layout.SortOrder = Enum.SortOrder.LayoutOrder
 			layout.Parent = content
 
+			local totalQuests = #GadgetConfig.QUEST_ORDER
+			local claimedCount = 0
+			local readyCount = 0
 			for _, qId in ipairs(GadgetConfig.QUEST_ORDER) do
+				local def = GadgetConfig.QUESTS[qId]
+				local qStatus = if state and state.quests then state.quests[qId] else nil
+				local prog = if qStatus then qStatus.progress else 0
+				local claimed = if qStatus then qStatus.claimed else false
+				if claimed then
+					claimedCount += 1
+				elseif prog >= def.target then
+					readyCount += 1
+				end
+			end
+			local bonusPct = if state then state.friendBonusPercent else 0
+
+			local statusHeader = Instance.new("Frame")
+			statusHeader.Name = "ContractsStatusHeader"
+			statusHeader.LayoutOrder = 0
+			statusHeader.Size = UDim2.new(1, 0, 0, 56)
+			statusHeader.BackgroundColor3 = UiTheme.COLORS.BG_GLASS
+			statusHeader.BackgroundTransparency = 0.1
+			statusHeader.ZIndex = 34
+			statusHeader.Parent = content
+			Instance.new("UICorner", statusHeader).CornerRadius = UiTheme.RADII.MD
+
+			local headerStroke = Instance.new("UIStroke")
+			headerStroke.Color = UiTheme.COLORS.ACCENT_GOLD
+			headerStroke.Thickness = UiTheme.STROKES.ACCENT
+			headerStroke.Transparency = 0.18
+			headerStroke.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+			headerStroke.Parent = statusHeader
+
+			local headerAccentBar = Instance.new("Frame")
+			headerAccentBar.Name = "AccentBar"
+			headerAccentBar.Size = UDim2.new(0, 4, 1, -14)
+			headerAccentBar.Position = UDim2.fromOffset(8, 7)
+			headerAccentBar.BackgroundColor3 = UiTheme.COLORS.ACCENT_GOLD
+			headerAccentBar.BorderSizePixel = 0
+			headerAccentBar.ZIndex = 35
+			headerAccentBar.Parent = statusHeader
+			Instance.new("UICorner", headerAccentBar).CornerRadius = UiTheme.RADII.SM
+
+			local headerTitle = Instance.new("TextLabel")
+			headerTitle.Name = "HeaderTitle"
+			headerTitle.Size = UDim2.new(1, -220, 0, 20)
+			headerTitle.Position = UDim2.fromOffset(20, 8)
+			headerTitle.BackgroundTransparency = 1
+			headerTitle.TextXAlignment = Enum.TextXAlignment.Left
+			headerTitle.Font = Enum.Font.GothamBlack
+			headerTitle.TextSize = 13
+			headerTitle.TextColor3 = UiTheme.COLORS.ACCENT_GOLD
+			headerTitle.Text = "★ AUFTRAGS- & WOCHEN-FORTSCHRITT"
+			headerTitle.TextTruncate = Enum.TextTruncate.AtEnd
+			headerTitle.ZIndex = 35
+			headerTitle.Parent = statusHeader
+
+			local headerSub = Instance.new("TextLabel")
+			headerSub.Name = "HeaderSubtitle"
+			headerSub.Size = UDim2.new(1, -220, 0, 18)
+			headerSub.Position = UDim2.fromOffset(20, 30)
+			headerSub.BackgroundTransparency = 1
+			headerSub.TextXAlignment = Enum.TextXAlignment.Left
+			headerSub.Font = Enum.Font.GothamMedium
+			headerSub.TextSize = 11
+			headerSub.TextColor3 = UiTheme.COLORS.TEXT_DIM
+			headerSub.Text = string.format(
+				"◈ %d / %d abgeschlossen • %d abholbereit",
+				claimedCount,
+				totalQuests,
+				readyCount
+			)
+			headerSub.TextTruncate = Enum.TextTruncate.AtEnd
+			headerSub.ZIndex = 35
+			headerSub.Parent = statusHeader
+
+			local badgeRow = Instance.new("Frame")
+			badgeRow.Name = "ProgressBadgeRow"
+			badgeRow.Size = UDim2.fromOffset(188, 28)
+			badgeRow.Position = UDim2.new(1, -198, 0.5, -14)
+			badgeRow.BackgroundTransparency = 1
+			badgeRow.ZIndex = 35
+			badgeRow.Parent = statusHeader
+
+			local badgeLayout = Instance.new("UIListLayout")
+			badgeLayout.FillDirection = Enum.FillDirection.Horizontal
+			badgeLayout.HorizontalAlignment = Enum.HorizontalAlignment.Right
+			badgeLayout.VerticalAlignment = Enum.VerticalAlignment.Center
+			badgeLayout.SortOrder = Enum.SortOrder.LayoutOrder
+			badgeLayout.Padding = UDim.new(0, 6)
+			badgeLayout.Parent = badgeRow
+
+			local progressBadge = Instance.new("TextLabel")
+			progressBadge.Name = "WeeklyProgressBadge"
+			progressBadge.LayoutOrder = 1
+			progressBadge.Size = UDim2.fromOffset(86, 26)
+			progressBadge.BackgroundColor3 = UiTheme.COLORS.BG_VOID
+			progressBadge.BackgroundTransparency = 0.08
+			progressBadge.Font = Enum.Font.GothamBlack
+			progressBadge.TextSize = 11
+			progressBadge.TextColor3 = if claimedCount >= totalQuests
+				then UiTheme.COLORS.ACCENT_SUCCESS
+				else UiTheme.COLORS.ACCENT_GOLD
+			progressBadge.Text = string.format("✓ %d/%d", claimedCount, totalQuests)
+			progressBadge.TextTruncate = Enum.TextTruncate.AtEnd
+			progressBadge.ZIndex = 36
+			progressBadge.Parent = badgeRow
+			Instance.new("UICorner", progressBadge).CornerRadius = UiTheme.RADII.PILL
+
+			local progressBadgeStroke = Instance.new("UIStroke")
+			progressBadgeStroke.Color = if claimedCount >= totalQuests
+				then UiTheme.COLORS.ACCENT_SUCCESS
+				else UiTheme.COLORS.ACCENT_GOLD
+			progressBadgeStroke.Thickness = UiTheme.STROKES.HAIRLINE
+			progressBadgeStroke.Transparency = 0.2
+			progressBadgeStroke.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+			progressBadgeStroke.Parent = progressBadge
+
+			local bonusBadge = Instance.new("TextLabel")
+			bonusBadge.Name = "FriendBonusBadge"
+			bonusBadge.LayoutOrder = 2
+			bonusBadge.Size = UDim2.fromOffset(92, 26)
+			bonusBadge.BackgroundColor3 = UiTheme.COLORS.BG_VOID
+			bonusBadge.BackgroundTransparency = 0.08
+			bonusBadge.Font = Enum.Font.GothamBlack
+			bonusBadge.TextSize = 11
+			bonusBadge.TextColor3 = UiTheme.COLORS.ACCENT_CYAN
+			bonusBadge.Text = string.format("⚡ +%d%%", bonusPct)
+			bonusBadge.TextTruncate = Enum.TextTruncate.AtEnd
+			bonusBadge.ZIndex = 36
+			bonusBadge.Parent = badgeRow
+			Instance.new("UICorner", bonusBadge).CornerRadius = UiTheme.RADII.PILL
+
+			local bonusBadgeStroke = Instance.new("UIStroke")
+			bonusBadgeStroke.Color = UiTheme.COLORS.ACCENT_CYAN
+			bonusBadgeStroke.Thickness = UiTheme.STROKES.HAIRLINE
+			bonusBadgeStroke.Transparency = 0.25
+			bonusBadgeStroke.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+			bonusBadgeStroke.Parent = bonusBadge
+
+			for idx, qId in ipairs(GadgetConfig.QUEST_ORDER) do
 				local def = GadgetConfig.QUESTS[qId]
 				local qStatus = if state and state.quests then state.quests[qId] else nil
 				local prog = if qStatus then qStatus.progress else 0
@@ -102,6 +242,7 @@ function QuestAndCodesModal.create(parent: Instance)
 					else UiTheme.COLORS.ACCENT_CYAN
 
 				local row = UiTheme.createRarityCard(content, "Quest_" .. qId, rowAccent, UDim2.new(1, 0, 0, 76))
+				row.LayoutOrder = idx
 
 				local titleLbl = Instance.new("TextLabel")
 				titleLbl.Size = UDim2.new(1, -168, 0, 24)
@@ -142,7 +283,7 @@ function QuestAndCodesModal.create(parent: Instance)
 					elseif ready then UiTheme.COLORS.ACCENT_SUCCESS
 					else UiTheme.COLORS.BG_ELEVATED
 				local claimTxtColor = if ready then UiTheme.COLORS.BG_VOID else UiTheme.COLORS.TEXT_DIM
-				local claimText = if claimed then "ABGEHOLT" elseif ready then "ABHOLEN!" else "IN ARBEIT"
+				local claimText = if claimed then "✓ ABGEHOLT" elseif ready then "★ ABHOLEN!" else "◆ IN ARBEIT"
 
 				local claimBtn = UiTheme.createTacticalButton(
 					row,
@@ -164,16 +305,16 @@ function QuestAndCodesModal.create(parent: Instance)
 				end)
 			end
 
-			local bonusPct = if state then state.friendBonusPercent else 0
 			local friendBtn = UiTheme.createTacticalButton(
 				content,
 				"InviteFriendBtn",
-				string.format("FREUND EINLADEN (Aktiver Bonus: +%d%% Cash)", bonusPct),
+				string.format("⚡ FREUND EINLADEN (Aktiver Bonus: +%d%% Cash)", bonusPct),
 				UiTheme.COLORS.ACCENT_CYAN,
 				UiTheme.COLORS.BG_VOID,
 				UDim2.new(1, 0, 0, 46),
 				UiTheme.COLORS.ACCENT_CYAN
 			)
+			friendBtn.LayoutOrder = totalQuests + 1
 			friendBtn.TextSize = 14
 			friendBtn.TextTruncate = Enum.TextTruncate.AtEnd
 			friendBtn.ZIndex = 35
@@ -295,9 +436,9 @@ function QuestAndCodesModal.create(parent: Instance)
 	end
 
 	local tabs = {
-		{ id = "Quests", label = "Daily Quests" },
-		{ id = "Codes", label = "Promo-Codes" },
-		{ id = "Settings", label = "Settings" },
+		{ id = "Quests", label = "★ Daily Quests" },
+		{ id = "Codes", label = "◈ Promo-Codes" },
+		{ id = "Settings", label = "⚙ Settings" },
 	}
 	local tabBtns: { [string]: TextButton } = {}
 	for _, t in ipairs(tabs) do

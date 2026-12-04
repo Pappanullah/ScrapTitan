@@ -1048,6 +1048,38 @@ function AudioEngineController.playTelemetryPing(): ()
 	end)
 end
 
+function AudioEngineController.playCoreExtractionConfirm(position: Vector3?): ()
+	if _isAudioMuted() or not _running then
+		return
+	end
+
+	AudioEngineController.pulseHaptic(0.45, 0.14)
+
+	-- Metallic pressure-chamber lock + pneumatic release + harmonic confirm (built-in rbxasset://sounds/ only)
+	_playOneShot2DSound(SOUND_COLLIDE, 0.34, 0.78, 0.85, 0.10)
+	_playTweened2DSound("CoreExtractionChamberHiss", SOUND_ROCKET, 0.20, 1.55, 0.85, 0.36, 0.65, {
+		reverbWetLevel = -8,
+	})
+	if position then
+		_playSpatial3DSound(position, SOUND_COLLIDE, 0.42, 0.72, 12, 85, 1.0, {
+			reverbWetLevel = -6,
+		})
+	end
+
+	task.delay(0.10, function()
+		if _isAudioMuted() or not _running then
+			return
+		end
+		_playOneShot2DSound(SOUND_PING, 0.30, 1.65, 0.45)
+	end)
+	task.delay(0.18, function()
+		if _isAudioMuted() or not _running then
+			return
+		end
+		_playOneShot2DSound(SOUND_PING, 0.26, 2.20, 0.45)
+	end)
+end
+
 function AudioEngineController.init(): ()
 	if _initialized then
 		return

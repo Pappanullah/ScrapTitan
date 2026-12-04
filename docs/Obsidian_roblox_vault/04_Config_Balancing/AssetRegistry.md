@@ -3,12 +3,12 @@ tags: [config, balancing]
 layer: shared
 status: active
 source: src/shared/config/AssetRegistry.luau
-loc: 259
+loc: 262
 ---
 
 # AssetRegistry
 
-> **Layer:** Shared Config / Balancing | **Source:** `src/shared/config/AssetRegistry.luau` | **LOC:** 259 | **Dashboard:** [[00_Dashboard]]
+> **Layer:** Shared Config / Balancing | **Source:** `src/shared/config/AssetRegistry.luau` | **LOC:** 262 | **Dashboard:** [[00_Dashboard]]
 
 ## Dependencies (`require`)
 

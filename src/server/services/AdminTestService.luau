@@ -167,6 +167,7 @@ function AdminTestService.runCombatLoopSmokeTest(player: Player): boolean
 	local setFloodlight = (WorldBuilderService :: any).setArenaFloodlightMode
 	local updatePylons = (WorldBuilderService :: any).updateArenaStatusPylons
 	local setCapacitorState = (WorldBuilderService :: any).setRailgunCapacitorState
+	local triggerPodPulse = (WorldBuilderService :: any).triggerCoreExtractionPodPulse
 	local function _resetState(): ()
 		pcall(OverloadPhaseService.setForcedOverload, false)
 		pcall(WorldBuilderService.setResonanceNodesActive, false)
@@ -189,6 +190,7 @@ function AdminTestService.runCombatLoopSmokeTest(player: Player): boolean
 		assert(type(setFloodlight) == "function", "WorldBuilderService.setArenaFloodlightMode fehlt")
 		assert(type(updatePylons) == "function", "WorldBuilderService.updateArenaStatusPylons fehlt")
 		assert(type(setCapacitorState) == "function", "WorldBuilderService.setRailgunCapacitorState fehlt")
+		assert(type(triggerPodPulse) == "function", "WorldBuilderService.triggerCoreExtractionPodPulse fehlt")
 
 		-- Schritt 0: Workspace-Präsenzcheck (Overhaul 33 / 35 / 36 Props)
 		assert(workspace:FindFirstChild("DockBridgeSpan_1", true) ~= nil, "Workspace.DockBridgeSpan_1 fehlt")
@@ -204,6 +206,31 @@ function AdminTestService.runCombatLoopSmokeTest(player: Player): boolean
 		assert(workspace:FindFirstChild("PitRailgunCapacitorBank_East", true) ~= nil, "Workspace.PitRailgunCapacitorBank_East fehlt")
 		assert(workspace:FindFirstChild("TelemetryHoloProjector", true) ~= nil, "Workspace.TelemetryHoloProjector fehlt")
 		assert(workspace:FindFirstChild("DockRepairGantry", true) ~= nil, "Workspace.DockRepairGantry fehlt")
+
+		-- Schritt 0b: Overhaul 37 Workspace-Präsenzcheck
+		assert(
+			workspace:FindFirstChild("TitanCoreExtractionPod_1", true) ~= nil,
+			"Workspace.TitanCoreExtractionPod_1 fehlt"
+		)
+		for i = 1, 4 do
+			assert(
+				workspace:FindFirstChild("PitAerialRingPylon_" .. tostring(i), true) ~= nil,
+				"Workspace.PitAerialRingPylon_" .. tostring(i) .. " fehlt"
+			)
+		end
+		local bazaarTerminal = workspace:FindFirstChild("BazaarContractTerminal", true)
+		assert(bazaarTerminal ~= nil, "Workspace.BazaarContractTerminal fehlt")
+		local contractGui = bazaarTerminal:FindFirstChild("ContractTerminalGui", true)
+		assert(
+			contractGui ~= nil and contractGui:IsA("SurfaceGui") and contractGui.LightInfluence == 0,
+			"ContractTerminalGui fehlt oder LightInfluence ~= 0"
+		)
+		local contractPrompt = bazaarTerminal:FindFirstChild("ContractTerminalPrompt", true)
+		assert(
+			contractPrompt ~= nil and contractPrompt:IsA("ProximityPrompt"),
+			"ContractTerminalPrompt fehlt"
+		)
+		triggerPodPulse(1)
 
 		-- Schritt 1: Aerial-Fenster-Verlängerung
 		SalvageService.extendAerialWindow(player, 2.2, "BoosterRing")
@@ -243,6 +270,7 @@ function AdminTestService.runCombatLoopSmokeTest(player: Player): boolean
 	print("O32_SMOKE_PASS")
 	print("O33_SMOKE_PASS")
 	print("O36_SMOKE_PASS")
+	print("O37_SMOKE_PASS")
 	return true
 end
 

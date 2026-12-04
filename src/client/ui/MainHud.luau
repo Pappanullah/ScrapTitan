@@ -30,6 +30,8 @@ local CustomizationModal = require(script.Parent:WaitForChild("CustomizationModa
 
 local MainHud = {}
 local _localPlayer = Players.LocalPlayer
+local _combatStatusPillTray: Frame? = nil
+MainHud._combatStatusPillTray = nil :: Frame?
 
 function MainHud.init(
 	onCutHoldChanged: (boolean) -> (),
@@ -90,44 +92,131 @@ function MainHud.init(
 	)
 	local contractsBody = contractsShell.body
 
+	local contractsStatusHeader = Instance.new("Frame")
+	contractsStatusHeader.Name = "ContractsStatusHeader"
+	contractsStatusHeader.Size = UDim2.new(1, 0, 0, 56)
+	contractsStatusHeader.Position = UDim2.fromOffset(0, 0)
+	contractsStatusHeader.BackgroundColor3 = UiTheme.COLORS.BG_GLASS
+	contractsStatusHeader.BackgroundTransparency = 0.1
+	contractsStatusHeader.ZIndex = 33
+	contractsStatusHeader.Parent = contractsBody
+	Instance.new("UICorner", contractsStatusHeader).CornerRadius = UiTheme.RADII.MD
+
+	local contractsHeaderStroke = Instance.new("UIStroke")
+	contractsHeaderStroke.Color = UiTheme.COLORS.ACCENT_GOLD
+	contractsHeaderStroke.Thickness = UiTheme.STROKES.ACCENT
+	contractsHeaderStroke.Transparency = 0.18
+	contractsHeaderStroke.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+	contractsHeaderStroke.Parent = contractsStatusHeader
+
+	local contractsHeaderBar = Instance.new("Frame")
+	contractsHeaderBar.Name = "AccentBar"
+	contractsHeaderBar.Size = UDim2.new(0, 4, 1, -14)
+	contractsHeaderBar.Position = UDim2.fromOffset(8, 7)
+	contractsHeaderBar.BackgroundColor3 = UiTheme.COLORS.ACCENT_GOLD
+	contractsHeaderBar.BorderSizePixel = 0
+	contractsHeaderBar.ZIndex = 34
+	contractsHeaderBar.Parent = contractsStatusHeader
+	Instance.new("UICorner", contractsHeaderBar).CornerRadius = UiTheme.RADII.SM
+
+	local contractsHeaderTitle = Instance.new("TextLabel")
+	contractsHeaderTitle.Name = "ContractsStatusTitle"
+	contractsHeaderTitle.Size = UDim2.new(1, -242, 0, 20)
+	contractsHeaderTitle.Position = UDim2.fromOffset(20, 8)
+	contractsHeaderTitle.BackgroundTransparency = 1
+	contractsHeaderTitle.Font = Enum.Font.GothamBlack
+	contractsHeaderTitle.TextSize = 12
+	contractsHeaderTitle.TextXAlignment = Enum.TextXAlignment.Left
+	contractsHeaderTitle.TextColor3 = UiTheme.COLORS.ACCENT_GOLD
+	contractsHeaderTitle.Text = "★ BAZAAR CONTRACTS — WOCHEN-STATUS"
+	contractsHeaderTitle.TextTruncate = Enum.TextTruncate.AtEnd
+	contractsHeaderTitle.ZIndex = 34
+	contractsHeaderTitle.Parent = contractsStatusHeader
+
 	local contractsHeaderInfo = Instance.new("TextLabel")
 	contractsHeaderInfo.Name = "ContractsResetLabel"
-	contractsHeaderInfo.Size = UDim2.new(1, -264, 0, 24)
-	contractsHeaderInfo.Position = UDim2.fromOffset(0, 0)
+	contractsHeaderInfo.Size = UDim2.new(1, -242, 0, 18)
+	contractsHeaderInfo.Position = UDim2.fromOffset(20, 30)
 	contractsHeaderInfo.BackgroundTransparency = 1
 	contractsHeaderInfo.Font = Enum.Font.GothamMedium
-	contractsHeaderInfo.TextSize = 12
+	contractsHeaderInfo.TextSize = 11
 	contractsHeaderInfo.TextXAlignment = Enum.TextXAlignment.Left
 	contractsHeaderInfo.TextColor3 = UiTheme.COLORS.TEXT_DIM
-	contractsHeaderInfo.Text = "Wöchentliche Bazaar-Aufträge — Erfülle Ziele für Cash & exklusive Titel"
+	contractsHeaderInfo.Text = "◈ Wöchentliche Bazaar-Aufträge — Cash & exklusive Titel"
 	contractsHeaderInfo.TextTruncate = Enum.TextTruncate.AtEnd
-	contractsHeaderInfo.ZIndex = 33
-	contractsHeaderInfo.Parent = contractsBody
+	contractsHeaderInfo.ZIndex = 34
+	contractsHeaderInfo.Parent = contractsStatusHeader
+
+	local contractsBadgeRow = Instance.new("Frame")
+	contractsBadgeRow.Name = "WeeklyBadgeRow"
+	contractsBadgeRow.Size = UDim2.fromOffset(212, 28)
+	contractsBadgeRow.Position = UDim2.new(1, -220, 0.5, -14)
+	contractsBadgeRow.BackgroundTransparency = 1
+	contractsBadgeRow.ZIndex = 34
+	contractsBadgeRow.Parent = contractsStatusHeader
+
+	local contractsBadgeLayout = Instance.new("UIListLayout")
+	contractsBadgeLayout.FillDirection = Enum.FillDirection.Horizontal
+	contractsBadgeLayout.HorizontalAlignment = Enum.HorizontalAlignment.Right
+	contractsBadgeLayout.VerticalAlignment = Enum.VerticalAlignment.Center
+	contractsBadgeLayout.SortOrder = Enum.SortOrder.LayoutOrder
+	contractsBadgeLayout.Padding = UDim.new(0, 6)
+	contractsBadgeLayout.Parent = contractsBadgeRow
+
+	local weeklyProgressBadge = Instance.new("TextLabel")
+	weeklyProgressBadge.Name = "WeeklyProgressBadge"
+	weeklyProgressBadge.LayoutOrder = 1
+	weeklyProgressBadge.Size = UDim2.fromOffset(92, 26)
+	weeklyProgressBadge.BackgroundColor3 = UiTheme.COLORS.BG_VOID
+	weeklyProgressBadge.BackgroundTransparency = 0.08
+	weeklyProgressBadge.Font = Enum.Font.GothamBlack
+	weeklyProgressBadge.TextSize = 11
+	weeklyProgressBadge.TextColor3 = UiTheme.COLORS.ACCENT_GOLD
+	weeklyProgressBadge.Text = "✓ 0 / 0"
+	weeklyProgressBadge.TextTruncate = Enum.TextTruncate.AtEnd
+	weeklyProgressBadge.ZIndex = 35
+	weeklyProgressBadge.Parent = contractsBadgeRow
+	Instance.new("UICorner", weeklyProgressBadge).CornerRadius = UiTheme.RADII.PILL
+
+	local weeklyProgressStroke = Instance.new("UIStroke")
+	weeklyProgressStroke.Color = UiTheme.COLORS.ACCENT_GOLD
+	weeklyProgressStroke.Thickness = UiTheme.STROKES.HAIRLINE
+	weeklyProgressStroke.Transparency = 0.2
+	weeklyProgressStroke.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+	weeklyProgressStroke.Parent = weeklyProgressBadge
 
 	local trophySummaryPill = Instance.new("TextLabel")
 	trophySummaryPill.Name = "TrophyShowcaseSummary"
-	trophySummaryPill.Size = UDim2.fromOffset(256, 24)
-	trophySummaryPill.Position = UDim2.new(1, -256, 0, 0)
-	trophySummaryPill.BackgroundColor3 = Color3.fromRGB(22, 34, 38)
-	trophySummaryPill.Font = Enum.Font.GothamBold
+	trophySummaryPill.LayoutOrder = 2
+	trophySummaryPill.Size = UDim2.fromOffset(114, 26)
+	trophySummaryPill.BackgroundColor3 = UiTheme.COLORS.BG_VOID
+	trophySummaryPill.BackgroundTransparency = 0.08
+	trophySummaryPill.Font = Enum.Font.GothamBlack
 	trophySummaryPill.TextSize = 11
-	trophySummaryPill.TextColor3 = Color3.fromRGB(255, 226, 126)
-	trophySummaryPill.Text = "Trophäen-Showcase: 0 / 4 auf deinem Dock"
+	trophySummaryPill.TextColor3 = UiTheme.COLORS.ACCENT_GOLD
+	trophySummaryPill.Text = "★ 0/4 DOCK"
 	trophySummaryPill.TextTruncate = Enum.TextTruncate.AtEnd
-	trophySummaryPill.ZIndex = 33
-	trophySummaryPill.Parent = contractsBody
-	UiTheme.stylePanel(trophySummaryPill, Color3.fromRGB(218, 178, 72), 6)
+	trophySummaryPill.ZIndex = 35
+	trophySummaryPill.Parent = contractsBadgeRow
+	Instance.new("UICorner", trophySummaryPill).CornerRadius = UiTheme.RADII.PILL
 
-	local trophySummaryPadding = Instance.new("UIPadding")
-	trophySummaryPadding.PaddingLeft = UDim.new(0, 6)
-	trophySummaryPadding.PaddingRight = UDim.new(0, 6)
-	trophySummaryPadding.Parent = trophySummaryPill
+	local trophySummaryStroke = Instance.new("UIStroke")
+	trophySummaryStroke.Color = UiTheme.COLORS.ACCENT_GOLD
+	trophySummaryStroke.Thickness = UiTheme.STROKES.HAIRLINE
+	trophySummaryStroke.Transparency = 0.2
+	trophySummaryStroke.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+	trophySummaryStroke.Parent = trophySummaryPill
 
-	local contractsListFrame = Instance.new("Frame")
+	local contractsListFrame = Instance.new("ScrollingFrame")
 	contractsListFrame.Name = "ContractsList"
-	contractsListFrame.Size = UDim2.new(1, 0, 1, -32)
-	contractsListFrame.Position = UDim2.fromOffset(0, 32)
+	contractsListFrame.Size = UDim2.new(1, 0, 1, -64)
+	contractsListFrame.Position = UDim2.fromOffset(0, 64)
 	contractsListFrame.BackgroundTransparency = 1
+	contractsListFrame.BorderSizePixel = 0
+	contractsListFrame.ScrollBarThickness = 4
+	contractsListFrame.ScrollBarImageColor3 = UiTheme.COLORS.ACCENT_GOLD
+	contractsListFrame.AutomaticCanvasSize = Enum.AutomaticSize.Y
+	contractsListFrame.CanvasSize = UDim2.fromScale(0, 0)
 	contractsListFrame.ZIndex = 33
 	contractsListFrame.Parent = contractsBody
 
@@ -162,8 +251,9 @@ function MainHud.init(
 		local payload = _latestContracts
 		if not payload or type(payload.contracts) ~= "table" or #payload.contracts == 0 then
 			local mapCount = math.min(4, _countUnlockedTrophiesFromMap())
-			trophySummaryPill.Text = string.format("Trophäen-Showcase: %d / 4 auf deinem Dock", mapCount)
-			contractsHeaderInfo.Text = "Wöchentliche Bazaar-Aufträge — Warte auf Server-Sync..."
+			weeklyProgressBadge.Text = "✓ 0 / 0"
+			trophySummaryPill.Text = string.format("★ %d/4 DOCK", mapCount)
+			contractsHeaderInfo.Text = "◈ Warte auf Server-Sync..."
 			local emptyLbl = Instance.new("TextLabel")
 			emptyLbl.LayoutOrder = 1
 			emptyLbl.Size = UDim2.new(1, 0, 0, 72)
@@ -179,18 +269,22 @@ function MainHud.init(
 		end
 
 		if type(payload.resetLabel) == "string" and payload.resetLabel ~= "" then
-			contractsHeaderInfo.Text = string.format("Bazaar-Aufträge • %s", payload.resetLabel)
+			contractsHeaderInfo.Text = string.format("◈ %s", payload.resetLabel)
 		else
-			contractsHeaderInfo.Text = "Wöchentliche Bazaar-Aufträge — Erfülle Ziele für Cash & exklusive Titel"
+			contractsHeaderInfo.Text = "◈ Wöchentliche Bazaar-Aufträge — Cash & exklusive Titel"
 		end
 
 		local anyClaimable = false
 		local unlockedTrophyCount = 0
+		local claimedContractCount = 0
 		for idx, entry in ipairs(payload.contracts) do
 			local targetVal = math.max(1, entry.target or 1)
 			local progressVal = math.max(0, entry.progress or 0)
 			local ratio = math.clamp(progressVal / targetVal, 0, 1)
 			local isClaimed = entry.claimed == true
+			if isClaimed then
+				claimedContractCount += 1
+			end
 			local isReady = progressVal >= targetVal and not isClaimed
 			if isReady then
 				anyClaimable = true
@@ -282,8 +376,8 @@ function MainHud.init(
 
 			if isTrophyUnlocked then
 				trophyBadge.BackgroundColor3 = Color3.fromRGB(16, 46, 36)
-				trophyBadge.TextColor3 = Color3.fromRGB(255, 232, 130)
-				trophyBadge.Text = "🏆 DOCK-TROPHÄE FREIGESCHALTET"
+				trophyBadge.TextColor3 = UiTheme.COLORS.ACCENT_GOLD
+				trophyBadge.Text = "★ DOCK-TROPHÄE FREIGESCHALTET"
 				trophyBadgeStroke.Color = Color3.fromRGB(120, 245, 168)
 				trophyBadgeStroke.Thickness = 1.4
 				trophyBadgeStroke.Transparency = 0.08
@@ -298,8 +392,8 @@ function MainHud.init(
 				trophyBadge.BackgroundColor3 = Color3.fromRGB(28, 34, 46)
 				trophyBadge.TextColor3 = Color3.fromRGB(196, 180, 140)
 				trophyBadge.Text = if hasRewardTitle
-					then ("🔒 Dock-Trophäe: " .. entry.rewardTitle)
-					else "🔒 Dock-Trophäe"
+					then ("◆ Dock-Trophäe: " .. entry.rewardTitle)
+					else "◆ Dock-Trophäe"
 				trophyBadgeStroke.Color = Color3.fromRGB(115, 102, 74)
 				trophyBadgeStroke.Thickness = 1.1
 				trophyBadgeStroke.Transparency = 0.32
@@ -364,9 +458,11 @@ function MainHud.init(
 			end
 		end
 
-		local totalSlots = math.max(4, #payload.contracts)
+		local totalContracts = #payload.contracts
+		weeklyProgressBadge.Text = string.format("✓ %d / %d", claimedContractCount, totalContracts)
+		local totalSlots = math.max(4, totalContracts)
 		local displayUnlocked = math.min(totalSlots, math.max(unlockedTrophyCount, _countUnlockedTrophiesFromMap()))
-		trophySummaryPill.Text = string.format("Trophäen-Showcase: %d / %d auf deinem Dock", displayUnlocked, totalSlots)
+		trophySummaryPill.Text = string.format("★ %d/%d DOCK", displayUnlocked, totalSlots)
 
 		if contractsBtnDot then
 			contractsBtnDot.Visible = anyClaimable
@@ -1722,17 +1818,38 @@ function MainHud.init(
 	aerialBarFill.Parent = aerialBarTrack
 	Instance.new("UICorner", aerialBarFill).CornerRadius = UDim.new(0, 2)
 
-	-- 5a2. Railgun Overcharge Indicator Pill (above Gadget Hotbar during TitanStaggerState)
+	-- 5a2. CombatStatusPillTray (zentriert oberhalb GadgetHotbar, für RailgunOvercharge + O38 ShieldBreak + O39 SynergyOverdrive)
+	local combatStatusPillTray = Instance.new("Frame")
+	combatStatusPillTray.Name = "CombatStatusPillTray"
+	combatStatusPillTray.AnchorPoint = Vector2.new(0.5, 1)
+	combatStatusPillTray.Position = UDim2.new(0.5, 0, 1, -100)
+	combatStatusPillTray.Size = UDim2.fromOffset(0, 28)
+	combatStatusPillTray.AutomaticSize = Enum.AutomaticSize.X
+	combatStatusPillTray.BackgroundTransparency = 1
+	combatStatusPillTray.Visible = false
+	combatStatusPillTray.ZIndex = 13
+	combatStatusPillTray.Parent = screenGui
+	_combatStatusPillTray = combatStatusPillTray
+	MainHud._combatStatusPillTray = combatStatusPillTray
+
+	local combatTrayLayout = Instance.new("UIListLayout")
+	combatTrayLayout.FillDirection = Enum.FillDirection.Horizontal
+	combatTrayLayout.HorizontalAlignment = Enum.HorizontalAlignment.Center
+	combatTrayLayout.VerticalAlignment = Enum.VerticalAlignment.Center
+	combatTrayLayout.SortOrder = Enum.SortOrder.LayoutOrder
+	combatTrayLayout.Padding = UDim.new(0, 8)
+	combatTrayLayout.Parent = combatStatusPillTray
+
+	-- Railgun Overcharge Indicator Pill (in CombatStatusPillTray during TitanStaggerState)
 	local railgunOverchargePill = Instance.new("Frame")
 	railgunOverchargePill.Name = "RailgunOverchargePill"
-	railgunOverchargePill.AnchorPoint = Vector2.new(0.5, 1)
-	railgunOverchargePill.Position = UDim2.new(0.5, 0, 1, -100)
+	railgunOverchargePill.LayoutOrder = 1
 	railgunOverchargePill.Size = UDim2.fromOffset(252, 26)
 	railgunOverchargePill.BackgroundColor3 = UiTheme.COLORS.BG_GLASS
 	railgunOverchargePill.BackgroundTransparency = 0.08
 	railgunOverchargePill.Visible = false
 	railgunOverchargePill.ZIndex = 13
-	railgunOverchargePill.Parent = screenGui
+	railgunOverchargePill.Parent = combatStatusPillTray
 	Instance.new("UICorner", railgunOverchargePill).CornerRadius = UiTheme.RADII.MD
 
 	local railgunOverchargeStroke = Instance.new("UIStroke")
@@ -2085,8 +2202,19 @@ function MainHud.init(
 		aerialReadyPill.AnchorPoint = Vector2.new(0.5, 1)
 		aerialReadyPill.Position = UDim2.new(0.5, 0, 1, safeBottomOffset)
 	end
-	local function _layoutRailgunOverchargePill(): ()
-		if not railgunOverchargePill.Visible then
+	local function _hasVisibleTrayPill(): boolean
+		for _, child in ipairs(combatStatusPillTray:GetChildren()) do
+			if child:IsA("GuiObject") and child.Visible then
+				return true
+			end
+		end
+		return false
+	end
+
+	local function _layoutCombatStatusPillTray(): ()
+		local hasVisible = _hasVisibleTrayPill()
+		combatStatusPillTray.Visible = hasVisible
+		if not hasVisible then
 			return
 		end
 		local cam = Workspace.CurrentCamera
@@ -2136,27 +2264,27 @@ function MainHud.init(
 			stackOffset = math.min(stackOffset, aerialReadyPill.Position.Y.Offset - 36)
 		end
 
-		local pillHeight = 26
-		local pillTopY = guiHeight + stackOffset - pillHeight
+		local trayHeight = 28
+		local pillTopY = guiHeight + stackOffset - trayHeight
 		if pillTopY < topSafeY and guiWidth >= 1160 then
 			local leftDockY = if overheatZonePill.Visible and overheatZonePill.AnchorPoint.X == 1 then -76 else -44
-			railgunOverchargePill.AnchorPoint = Vector2.new(1, 1)
-			railgunOverchargePill.Position = UDim2.new(0.5, -222, 1, leftDockY)
+			combatStatusPillTray.AnchorPoint = Vector2.new(1, 1)
+			combatStatusPillTray.Position = UDim2.new(0.5, -222, 1, leftDockY)
 			return
 		end
 
 		local safeBottomOffset = if pillTopY < topSafeY
-			then math.min(-100, math.floor(topSafeY + pillHeight - guiHeight))
+			then math.min(-100, math.floor(topSafeY + trayHeight - guiHeight))
 			else stackOffset
-		railgunOverchargePill.AnchorPoint = Vector2.new(0.5, 1)
-		railgunOverchargePill.Position = UDim2.new(0.5, 0, 1, safeBottomOffset)
+		combatStatusPillTray.AnchorPoint = Vector2.new(0.5, 1)
+		combatStatusPillTray.Position = UDim2.new(0.5, 0, 1, safeBottomOffset)
 	end
 
 	local _layoutFinisherBanner: (() -> ())? = nil
 	_onViewportResize = function(): ()
 		_layoutTopBanners()
 		_layoutAerialReadyPill()
-		_layoutRailgunOverchargePill()
+		_layoutCombatStatusPillTray()
 		if _layoutFinisherBanner then
 			_layoutFinisherBanner()
 		end
@@ -2164,17 +2292,33 @@ function MainHud.init(
 
 	local function _layoutBottomPills(): ()
 		_layoutAerialReadyPill()
-		_layoutRailgunOverchargePill()
+		_layoutCombatStatusPillTray()
 		local toastOffsetY = if bossWarnPill.Visible
 			then -222
 			elseif coopSynergyPill.Visible then -172
 			elseif aerialReadyPill.Visible and aerialReadyPill.AnchorPoint.X == 0.5 then -138
 			else -134
-		if railgunOverchargePill.Visible and railgunOverchargePill.AnchorPoint.X == 0.5 then
-			toastOffsetY = math.min(toastOffsetY, railgunOverchargePill.Position.Y.Offset - 34)
+		if combatStatusPillTray.Visible and combatStatusPillTray.AnchorPoint.X == 0.5 then
+			toastOffsetY = math.min(toastOffsetY, combatStatusPillTray.Position.Y.Offset - 36)
 		end
 		toastLbl.Position = UDim2.new(0.5, -230, 1, toastOffsetY)
 	end
+
+	local function _hookTrayPill(child: Instance): ()
+		if child:IsA("GuiObject") then
+			child:GetPropertyChangedSignal("Visible"):Connect(_layoutBottomPills)
+		end
+	end
+	for _, child in ipairs(combatStatusPillTray:GetChildren()) do
+		_hookTrayPill(child)
+	end
+	combatStatusPillTray.ChildAdded:Connect(function(child: Instance)
+		_hookTrayPill(child)
+		_layoutBottomPills()
+	end)
+	combatStatusPillTray.ChildRemoved:Connect(function()
+		_layoutBottomPills()
+	end)
 
 	local BOSS_WARN_CUES: { [string]: string } = {
 		SeismicSlam = "⚠️ SEISMISCHER SCHLAG — SPRINGEN!",
@@ -2800,6 +2944,9 @@ function MainHud.init(
 		end
 		if bossWarnPill.Visible then
 			bottomSafeY = math.min(bottomSafeY, guiHeight + bossWarnPill.Position.Y.Offset - 28)
+		end
+		if combatStatusPillTray.Visible and combatStatusPillTray.AnchorPoint.X == 0.5 then
+			bottomSafeY = math.min(bottomSafeY, guiHeight + combatStatusPillTray.Position.Y.Offset - 28)
 		end
 		bottomSafeY -= 8
 

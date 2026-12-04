@@ -60,4 +60,4 @@ MainHud.init(
 	end
 )
 
-print(string.format("[ScrapTitan/Client] %s v%s — Overhaul 36 100%% Industrial Cyber-Salvage UI Suite, Railgun Overcharge VFX & Audio bereit.", GameInfo.NAME, GameInfo.VERSION))
+print(string.format("[ScrapTitan/Client] %s v%s — Overhaul 37 CombatStatusPillTray, Core Extraction VFX & Contract Terminal Audio bereit.", GameInfo.NAME, GameInfo.VERSION))

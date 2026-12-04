@@ -53,8 +53,8 @@ figma_file: JuubDfACDqANXvU8ZThQgF
 
 ## Related Design Notes
 
-- [[Blender_Assets_Overview]] — 3D PBR Blender pipeline (70 `.fbx` hero assets)
-- [[06_Overhaul_Log]] — Visual & UI evolution across Overhauls 18–36
+- [[Blender_Assets_Overview]] — 3D PBR Blender pipeline (73 `.fbx` hero assets)
+- [[06_Overhaul_Log]] — Visual & UI evolution across Overhauls 18–37
 
 ## Overhaul 35 — Full Modal Suite & Tactical Radar Polish
 
@@ -65,4 +65,8 @@ figma_file: JuubDfACDqANXvU8ZThQgF
 
 - **100% UI Suite Coverage:** Migrated [[ActionFeedHud]] (`BG_GLASS`, `RADII.MD`/`SM`, `STROKES.HAIRLINE`, left `AccentStrip`, `TextTruncate.AtEnd`, zero-overlap `Y=76` right rail) and [[ComboBannerHud]] (`BG_GLASS`, `BG_VOID` text stroke, `STROKES.ACCENT`, collision-free `Y=196`).
 - **Micro-Polish & Telegraphing:** Fixed `RarityStrip` text offset (`+6px`) in [[SettingsModal]] and added `RailgunOverchargePill` (`⚡ RAILGUN OVERCHARGE BEREIT`) in [[MainHud]] during active `TitanStaggerState`.
+
+## Overhaul 37 — CombatStatusPillTray & Contracts Header
+
+- **Unified Status Pill Tray:** Added horizontal `CombatStatusPillTray` above `GadgetHotbar` in [[MainHud]] (`0 px` overlap across `16:9` and `1920x477`) and upgraded the Contracts header in [[QuestAndCodesModal]] (`BG_GLASS`, `ACCENT_GOLD`, safe glyphs).
 

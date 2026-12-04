@@ -31,10 +31,12 @@ local _jumpPadCooldown: { [Player]: number } = {}
 local _boosterRingDebounce: { [Player]: number } = {}
 local _aerialBoosterRingHandler: ((Player, BasePart) -> ())? = nil
 local _telemetryConsoleHandler: ((Player) -> ())? = nil
+local _contractTerminalHandler: ((Player) -> ())? = nil
 local _ziplineActive: { [Player]: boolean } = {}
 local _ziplineLimiter = SecurityAudit.createLimiter("Zipline", 3, 1)
 local _hubBoothLimiter = SecurityAudit.createLimiter("HubBooth", 4, 2)
 local _telemetryConsoleLimiter = SecurityAudit.createLimiter("TelemetryConsole", 1, 1 / 1.5)
+local _contractTerminalLimiter = SecurityAudit.createLimiter("ContractTerminal", 1, 1 / 1.5)
 local _leaderboardLabels: { TextLabel } = {}
 local _pitHoloLabels: { TextLabel } = {}
 local _pitHoloRing: BasePart? = nil
@@ -78,6 +80,43 @@ local _railgunCapacitorBanks: { [string]: RailgunCapacitorBankEntry } = {}
 local CAPACITOR_IDLE_COLOR = Color3.fromRGB(48, 92, 122)
 local CAPACITOR_CHARGING_COLOR = Color3.fromRGB(255, 165, 45)
 local CAPACITOR_READY_COLOR = Color3.fromRGB(0, 235, 255)
+
+export type ContractTerminalEntry = {
+	title: string,
+	progressText: string,
+	rewardText: string,
+	completed: boolean,
+}
+
+type ContractTerminalRowRefs = {
+	rowFrame: Frame,
+	rowStroke: UIStroke,
+	titleLabel: TextLabel,
+	progressLabel: TextLabel,
+	rewardLabel: TextLabel,
+}
+
+type ContractTerminalRefs = {
+	rows: { ContractTerminalRowRefs },
+	emptyLabel: TextLabel,
+	light: PointLight,
+}
+
+local _contractTerminalRefs: ContractTerminalRefs? = nil
+
+type CoreExtractionPodEntry = {
+	dockIndex: number,
+	rings: { BasePart },
+	baseColors: { Color3 },
+	light: PointLight,
+	token: number,
+}
+
+local _coreExtractionPods: { [number]: CoreExtractionPodEntry } = {}
+local POD_IDLE_RING_CYAN = Color3.fromRGB(0, 215, 255)
+local POD_IDLE_RING_GOLD = Color3.fromRGB(235, 185, 55)
+local POD_PULSE_GOLD = Color3.fromRGB(255, 215, 75)
+local POD_PULSE_CYAN = Color3.fromRGB(95, 250, 255)
 
 export type TelemetryConsoleSnapshot = {
 	active: boolean?,
@@ -2936,6 +2975,233 @@ local function _buildBlackMarketHub(arena: Folder): ()
 		end
 		Remotes.get("OpenContractBoard"):FireClient(player)
 	end)
+
+	-- Overhaul 37: BazaarContractTerminal (neben Booth_Leaderboard mit Live-SurfaceGui & ProximityPrompt)
+	do
+		local bazaarTermPos = Vector3.new(16.8, hubTopY, TitanConfig.HUB_Z + 0.5)
+		local bazaarTermCF = CFrame.lookAt(bazaarTermPos, Vector3.new(16.8, hubTopY, TitanConfig.HUB_Z + 18))
+
+		local bazaarTermModel = Instance.new("Model")
+		bazaarTermModel.Name = "BazaarContractTerminal"
+		bazaarTermModel.Parent = hub
+
+		local procBazaarTerm = Instance.new("Model")
+		procBazaarTerm.Name = "ProceduralBazaarContractTerminal"
+		procBazaarTerm.Parent = bazaarTermModel
+
+		_makePart({
+			name = "BazaarTerminalPlinth",
+			size = Vector3.new(4.8, 0.5, 3.0),
+			cf = bazaarTermCF * CFrame.new(0, 0.25, 0),
+			color = steelDark,
+			material = Enum.Material.DiamondPlate,
+			parent = procBazaarTerm,
+		})
+		_makePart({
+			name = "BazaarTerminalPedestal",
+			size = Vector3.new(2.8, 3.3, 1.6),
+			cf = bazaarTermCF * CFrame.new(0, 2.15, 0.2),
+			color = steelMid,
+			material = Enum.Material.Metal,
+			parent = procBazaarTerm,
+		})
+
+		local screenMountCF = bazaarTermCF * CFrame.new(0, 4.9, -0.15) * CFrame.Angles(math.rad(-14), 0, 0)
+		_makePart({
+			name = "BazaarTerminalBezel",
+			size = Vector3.new(5.6, 3.9, 0.55),
+			cf = screenMountCF,
+			color = steelDark,
+			material = Enum.Material.Metal,
+			parent = procBazaarTerm,
+		})
+		_makePart({
+			name = "BazaarTerminalGoldTrim",
+			size = Vector3.new(5.8, 0.26, 0.65),
+			cf = screenMountCF * CFrame.new(0, 2.04, 0),
+			color = Color3.fromRGB(245, 198, 58),
+			material = Enum.Material.Metal,
+			parent = procBazaarTerm,
+			canCollide = false,
+		})
+
+		-- Eigener Screen-Part direkt unter dem Root-Model (außerhalb _hideModelParts)
+		local bazaarScreen = _makePart({
+			name = "BazaarContractTerminalScreen",
+			size = Vector3.new(5.1, 3.4, 0.14),
+			cf = screenMountCF * CFrame.new(0, 0, -0.32),
+			color = Color3.fromRGB(12, 18, 28),
+			material = Enum.Material.SmoothPlastic,
+			parent = bazaarTermModel,
+			canCollide = false,
+		})
+		bazaarScreen.CanQuery = false
+
+		local bazaarTermLight = Instance.new("PointLight")
+		bazaarTermLight.Name = "BazaarContractTerminalLight"
+		bazaarTermLight.Color = Color3.fromRGB(55, 225, 255)
+		bazaarTermLight.Brightness = 1.6
+		bazaarTermLight.Range = 14
+		bazaarTermLight.Parent = bazaarScreen
+
+		local contractGui = Instance.new("SurfaceGui")
+		contractGui.Name = "ContractTerminalGui"
+		contractGui.Face = Enum.NormalId.Front
+		contractGui.LightInfluence = 0
+		contractGui.SizingMode = Enum.SurfaceGuiSizingMode.PixelsPerStud
+		contractGui.PixelsPerStud = 64
+		contractGui.Parent = bazaarScreen
+
+		local rootBg = Instance.new("Frame")
+		rootBg.Name = "RootBackground"
+		rootBg.Size = UDim2.fromScale(1, 1)
+		rootBg.BackgroundColor3 = Color3.fromRGB(10, 16, 26)
+		rootBg.BorderSizePixel = 0
+		rootBg.Parent = contractGui
+
+		local rootStroke = Instance.new("UIStroke")
+		rootStroke.Color = Color3.fromRGB(0, 225, 255)
+		rootStroke.Thickness = 4
+		rootStroke.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+		rootStroke.Parent = rootBg
+
+		local rootPad = Instance.new("UIPadding")
+		rootPad.PaddingTop = UDim.new(0, 10)
+		rootPad.PaddingBottom = UDim.new(0, 10)
+		rootPad.PaddingLeft = UDim.new(0, 12)
+		rootPad.PaddingRight = UDim.new(0, 12)
+		rootPad.Parent = rootBg
+
+		local headerLbl = Instance.new("TextLabel")
+		headerLbl.Name = "HeaderLabel"
+		headerLbl.Size = UDim2.fromScale(1, 0.16)
+		headerLbl.BackgroundTransparency = 1
+		headerLbl.Font = Enum.Font.GothamBold
+		headerLbl.Text = "WEEKLY CONTRACTS"
+		headerLbl.TextColor3 = Color3.fromRGB(255, 215, 75)
+		headerLbl.TextScaled = true
+		headerLbl.Parent = rootBg
+
+		local rowsContainer = Instance.new("Frame")
+		rowsContainer.Name = "RowsContainer"
+		rowsContainer.Position = UDim2.fromScale(0, 0.19)
+		rowsContainer.Size = UDim2.fromScale(1, 0.81)
+		rowsContainer.BackgroundTransparency = 1
+		rowsContainer.Parent = rootBg
+
+		local listLayout = Instance.new("UIListLayout")
+		listLayout.Padding = UDim.new(0, 6)
+		listLayout.SortOrder = Enum.SortOrder.LayoutOrder
+		listLayout.Parent = rowsContainer
+
+		local rowRefs: { ContractTerminalRowRefs } = {}
+		for rIdx = 1, 3 do
+			local rowFrame = Instance.new("Frame")
+			rowFrame.Name = "ContractRow_" .. tostring(rIdx)
+			rowFrame.LayoutOrder = rIdx
+			rowFrame.Size = UDim2.fromScale(1, 0.30)
+			rowFrame.BackgroundColor3 = Color3.fromRGB(18, 28, 42)
+			rowFrame.BorderSizePixel = 0
+			rowFrame.Parent = rowsContainer
+
+			local rowCorner = Instance.new("UICorner")
+			rowCorner.CornerRadius = UDim.new(0, 6)
+			rowCorner.Parent = rowFrame
+
+			local rowStroke = Instance.new("UIStroke")
+			rowStroke.Color = Color3.fromRGB(0, 195, 235)
+			rowStroke.Thickness = 2
+			rowStroke.Parent = rowFrame
+
+			local titleLbl = Instance.new("TextLabel")
+			titleLbl.Name = "TitleLabel"
+			titleLbl.Position = UDim2.fromScale(0.03, 0.08)
+			titleLbl.Size = UDim2.fromScale(0.56, 0.84)
+			titleLbl.BackgroundTransparency = 1
+			titleLbl.Font = Enum.Font.GothamBold
+			titleLbl.Text = "-"
+			titleLbl.TextColor3 = Color3.fromRGB(225, 240, 255)
+			titleLbl.TextXAlignment = Enum.TextXAlignment.Left
+			titleLbl.TextScaled = true
+			titleLbl.Parent = rowFrame
+
+			local progressLbl = Instance.new("TextLabel")
+			progressLbl.Name = "ProgressLabel"
+			progressLbl.Position = UDim2.fromScale(0.60, 0.08)
+			progressLbl.Size = UDim2.fromScale(0.18, 0.84)
+			progressLbl.BackgroundTransparency = 1
+			progressLbl.Font = Enum.Font.GothamBold
+			progressLbl.Text = "0/0"
+			progressLbl.TextColor3 = Color3.fromRGB(95, 235, 255)
+			progressLbl.TextScaled = true
+			progressLbl.Parent = rowFrame
+
+			local rewardLbl = Instance.new("TextLabel")
+			rewardLbl.Name = "RewardLabel"
+			rewardLbl.Position = UDim2.fromScale(0.79, 0.08)
+			rewardLbl.Size = UDim2.fromScale(0.19, 0.84)
+			rewardLbl.BackgroundTransparency = 1
+			rewardLbl.Font = Enum.Font.GothamBold
+			rewardLbl.Text = "+$0"
+			rewardLbl.TextColor3 = Color3.fromRGB(255, 215, 75)
+			rewardLbl.TextXAlignment = Enum.TextXAlignment.Right
+			rewardLbl.TextScaled = true
+			rewardLbl.Parent = rowFrame
+
+			table.insert(rowRefs, {
+				rowFrame = rowFrame,
+				rowStroke = rowStroke,
+				titleLabel = titleLbl,
+				progressLabel = progressLbl,
+				rewardLabel = rewardLbl,
+			})
+		end
+
+		local emptyLbl = Instance.new("TextLabel")
+		emptyLbl.Name = "EmptyLabel"
+		emptyLbl.Position = UDim2.fromScale(0, 0.25)
+		emptyLbl.Size = UDim2.fromScale(1, 0.5)
+		emptyLbl.BackgroundTransparency = 1
+		emptyLbl.Font = Enum.Font.GothamBold
+		emptyLbl.Text = "LADE AUFTRÄGE..."
+		emptyLbl.TextColor3 = Color3.fromRGB(160, 215, 240)
+		emptyLbl.TextScaled = true
+		emptyLbl.Visible = false
+		emptyLbl.Parent = rootBg
+
+		_contractTerminalRefs = {
+			rows = rowRefs,
+			emptyLabel = emptyLbl,
+			light = bazaarTermLight,
+		}
+
+		local bazaarPrompt = Instance.new("ProximityPrompt")
+		bazaarPrompt.Name = "ContractTerminalPrompt"
+		bazaarPrompt.ActionText = "Aufträge prüfen"
+		bazaarPrompt.ObjectText = "Contract-Terminal"
+		bazaarPrompt.MaxActivationDistance = 12
+		bazaarPrompt.HoldDuration = 0
+		bazaarPrompt.RequiresLineOfSight = false
+		bazaarPrompt.Parent = bazaarScreen
+		bazaarPrompt.Triggered:Connect(function(player: Player)
+			if not SecurityAudit.isAlive(player) then
+				return
+			end
+			if not _contractTerminalLimiter.consume(player) then
+				return
+			end
+			if not SecurityAudit.isWithinDistance(player, bazaarScreen.Position, 16, "ContractTerminal") then
+				return
+			end
+			if _contractTerminalHandler then
+				_contractTerminalHandler(player)
+			end
+		end)
+
+		if AssetRegistry.cloneVisual(AssetRegistry.NAMES.BazaarContractTerminal, bazaarTermCF, bazaarTermModel) then
+			_hideModelParts(procBazaarTerm)
+		end
+	end
 end
 
 local function _hideDefaultBaseplate(): ()
@@ -4435,6 +4701,65 @@ local function _buildWorld(): ()
 			boosterModel,
 			{ anchored = true, canCollide = false }
 		)
+
+		-- Industrieller Stützpylon direkt unter AerialBoosterRing_1..4 (straddelt den Geysir)
+		local pylonModel = Instance.new("Model")
+		pylonModel.Name = "PitAerialRingPylon_" .. tostring(i)
+		pylonModel.Parent = arena
+
+		local procPylon = Instance.new("Model")
+		procPylon.Name = "ProceduralPitAerialRingPylon"
+		procPylon.Parent = pylonModel
+
+		local pylonCF = CFrame.lookAt(Vector3.new(gPos.X, 0, gPos.Z), Vector3.new(0, 0, 0))
+		for _, sideSign in ipairs({ -1, 1 }) do
+			_makePart({
+				name = "PylonFoot_" .. tostring(sideSign),
+				size = Vector3.new(2.2, 0.7, 2.6),
+				cf = pylonCF * CFrame.new(sideSign * 4.8, 0.35, 0),
+				color = Color3.fromRGB(32, 36, 44),
+				material = Enum.Material.DiamondPlate,
+				parent = procPylon,
+			})
+			_makePart({
+				name = "PylonColumn_" .. tostring(sideSign),
+				size = Vector3.new(1.1, 13.6, 1.3),
+				cf = pylonCF * CFrame.new(sideSign * 4.8, 7.1, 0),
+				color = Color3.fromRGB(52, 58, 68),
+				material = Enum.Material.Metal,
+				parent = procPylon,
+			})
+			local neonStrip = _makePart({
+				name = "PylonBeaconStrip_" .. tostring(sideSign),
+				size = Vector3.new(0.24, 9.5, 0.28),
+				cf = pylonCF * CFrame.new(sideSign * 4.2, 7.1, 0),
+				color = Color3.fromRGB(0, 215, 255),
+				material = Enum.Material.Neon,
+				parent = procPylon,
+				canCollide = false,
+			})
+			neonStrip.CanQuery = false
+		end
+		_makePart({
+			name = "PylonCrossBrace",
+			size = Vector3.new(10.6, 0.9, 1.4),
+			cf = pylonCF * CFrame.new(0, 13.5, 0),
+			color = Color3.fromRGB(38, 44, 54),
+			material = Enum.Material.Metal,
+			parent = procPylon,
+			canCollide = false,
+		})
+
+		if
+			AssetRegistry.cloneVisual(
+				AssetRegistry.NAMES.PitAerialRingPylon,
+				pylonCF,
+				pylonModel,
+				{ anchored = true, canCollide = false }
+			)
+		then
+			_hideModelParts(procPylon)
+		end
 	end
 
 	-- 4 leuchtende Schlacke-/Säure-Kanäle + Stahl-Brücken
@@ -4637,6 +4962,101 @@ local function _buildWorld(): ()
 	-- 4 Schwerlast-Verbindungsbrücken zwischen Dock-Ring & Arena-Sektoren + 4 Überkopf-Kabelbrücken über Pit-Zugängen
 	_buildDockBridgeSpans(arena)
 	_buildOverheadCableGantries(arena)
+
+	-- TitanCoreExtractionPod an jedem Spieler-Dock-Smelter (1..DOCK_COUNT)
+	table.clear(_coreExtractionPods)
+	for dockIdx = 1, TitanConfig.DOCK_COUNT do
+		local dAngle = ((dockIdx - 1) / TitanConfig.DOCK_COUNT) * math.pi * 2
+		local dPos = Vector3.new(
+			math.cos(dAngle) * TitanConfig.DOCK_RADIUS,
+			TitanConfig.DOCK_HEIGHT - 0.5,
+			math.sin(dAngle) * TitanConfig.DOCK_RADIUS
+		)
+		local dockCF = CFrame.lookAt(dPos, Vector3.new(0, dPos.Y, 0))
+		local podCF = dockCF * CFrame.new(-7.4, 0.7, -9.4)
+
+		local podModel = Instance.new("Model")
+		podModel.Name = "TitanCoreExtractionPod_" .. tostring(dockIdx)
+		podModel.Parent = arena
+
+		local procPod = Instance.new("Model")
+		procPod.Name = "ProceduralTitanCoreExtractionPod"
+		procPod.Parent = podModel
+
+		_makePart({
+			name = "PodBasePlinth",
+			size = Vector3.new(3.2, 0.45, 3.2),
+			cf = podCF * CFrame.new(0, 0.225, 0),
+			color = Color3.fromRGB(32, 36, 44),
+			material = Enum.Material.DiamondPlate,
+			parent = procPod,
+		})
+		_makePart({
+			name = "PodChamberCore",
+			size = Vector3.new(1.8, 3.4, 1.8),
+			cf = podCF * CFrame.new(0, 2.15, 0),
+			color = Color3.fromRGB(28, 36, 48),
+			material = Enum.Material.Metal,
+			parent = procPod,
+		})
+		_makePart({
+			name = "PodTopCap",
+			size = Vector3.new(2.6, 0.4, 2.6),
+			cf = podCF * CFrame.new(0, 4.05, 0),
+			color = Color3.fromRGB(38, 44, 54),
+			material = Enum.Material.Metal,
+			parent = procPod,
+		})
+
+		local podRings: { BasePart } = {}
+		local podBaseColors: { Color3 } = {}
+		for ringIdx = 1, 3 do
+			local ringColor = if ringIdx == 2 then POD_IDLE_RING_GOLD else POD_IDLE_RING_CYAN
+			local ringPart = _makePart({
+				name = "PodEmissiveRing_" .. tostring(ringIdx),
+				size = Vector3.new(2.25, 0.24, 2.25),
+				cf = podCF * CFrame.new(0, 0.2 + ringIdx * 1.0, 0),
+				color = ringColor,
+				material = Enum.Material.Neon,
+				parent = procPod,
+				canCollide = false,
+			})
+			ringPart.CanQuery = false
+			table.insert(podRings, ringPart)
+			table.insert(podBaseColors, ringColor)
+		end
+
+		local podLightAnchor = _makePart({
+			name = "PodLightAnchor",
+			size = Vector3.new(0.4, 0.4, 0.4),
+			cf = podCF * CFrame.new(0, 2.4, 0),
+			color = POD_IDLE_RING_CYAN,
+			material = Enum.Material.SmoothPlastic,
+			parent = podModel,
+			canCollide = false,
+			transparency = 1,
+		})
+		podLightAnchor.CanQuery = false
+
+		local podLight = Instance.new("PointLight")
+		podLight.Name = "PodPulseLight"
+		podLight.Color = POD_IDLE_RING_CYAN
+		podLight.Brightness = 1.4
+		podLight.Range = 14
+		podLight.Parent = podLightAnchor
+
+		if AssetRegistry.cloneVisual(AssetRegistry.NAMES.TitanCoreExtractionPod, podCF, podModel) then
+			_hideModelParts(procPod)
+		end
+
+		_coreExtractionPods[dockIdx] = {
+			dockIndex = dockIdx,
+			rings = podRings,
+			baseColors = podBaseColors,
+			light = podLight,
+			token = 0,
+		}
+	end
 
 	-- EBENE 3: Black Market Hub
 	_buildBlackMarketHub(arena)
@@ -5774,10 +6194,116 @@ function WorldBuilderService.setRailgunCapacitorState(state: RailgunCapacitorSta
 	end
 end
 
+function WorldBuilderService.triggerCoreExtractionPodPulse(dockIndex: number): ()
+	local entry = _coreExtractionPods[dockIndex]
+	if not entry then
+		return
+	end
+
+	entry.token += 1
+	local token = entry.token
+	local upInfo = TweenInfo.new(0.18, Enum.EasingStyle.Quad, Enum.EasingDirection.Out)
+	local midInfo = TweenInfo.new(0.24, Enum.EasingStyle.Quad, Enum.EasingDirection.InOut)
+	local downInfo = TweenInfo.new(0.35, Enum.EasingStyle.Quad, Enum.EasingDirection.In)
+
+	if entry.light.Parent then
+		TweenService:Create(entry.light, upInfo, {
+			Color = POD_PULSE_GOLD,
+			Brightness = 4.2,
+			Range = 22,
+		}):Play()
+	end
+	for _, ring in ipairs(entry.rings) do
+		if ring.Parent then
+			TweenService:Create(ring, upInfo, { Color = POD_PULSE_GOLD }):Play()
+		end
+	end
+
+	task.delay(0.2, function()
+		if entry.token ~= token then
+			return
+		end
+		if entry.light.Parent then
+			TweenService:Create(entry.light, midInfo, {
+				Color = POD_PULSE_CYAN,
+				Brightness = 3.2,
+				Range = 18,
+			}):Play()
+		end
+		for _, ring in ipairs(entry.rings) do
+			if ring.Parent then
+				TweenService:Create(ring, midInfo, { Color = POD_PULSE_CYAN }):Play()
+			end
+		end
+	end)
+
+	task.delay(0.55, function()
+		if entry.token ~= token then
+			return
+		end
+		if entry.light.Parent then
+			TweenService:Create(entry.light, downInfo, {
+				Color = POD_IDLE_RING_CYAN,
+				Brightness = 1.4,
+				Range = 14,
+			}):Play()
+		end
+		for idx, ring in ipairs(entry.rings) do
+			if ring.Parent then
+				TweenService:Create(ring, downInfo, {
+					Color = entry.baseColors[idx] or POD_IDLE_RING_CYAN,
+				}):Play()
+			end
+		end
+	end)
+end
+
+function WorldBuilderService.setContractTerminalHandler(fn: ((Player) -> ())?): ()
+	_contractTerminalHandler = fn
+end
+
+function WorldBuilderService.updateContractTerminalDisplay(entries: { ContractTerminalEntry }): ()
+	local refs = _contractTerminalRefs
+	if not refs then
+		return
+	end
+
+	local count = math.min(#refs.rows, #entries)
+	refs.emptyLabel.Visible = (count == 0)
+
+	local hasReady = false
+	for idx, row in ipairs(refs.rows) do
+		local entry = entries[idx]
+		if entry and idx <= 3 then
+			row.rowFrame.Visible = true
+			row.titleLabel.Text = entry.title
+			row.progressLabel.Text = entry.progressText
+			row.rewardLabel.Text = entry.rewardText
+			if entry.completed then
+				hasReady = true
+				row.rowFrame.BackgroundColor3 = Color3.fromRGB(28, 34, 22)
+				row.rowStroke.Color = Color3.fromRGB(255, 215, 75)
+				row.progressLabel.TextColor3 = Color3.fromRGB(130, 255, 145)
+			else
+				row.rowFrame.BackgroundColor3 = Color3.fromRGB(18, 28, 42)
+				row.rowStroke.Color = Color3.fromRGB(0, 195, 235)
+				row.progressLabel.TextColor3 = Color3.fromRGB(95, 235, 255)
+			end
+		else
+			row.rowFrame.Visible = false
+		end
+	end
+
+	if refs.light.Parent then
+		refs.light.Color = if hasReady then Color3.fromRGB(255, 215, 75) else Color3.fromRGB(55, 225, 255)
+	end
+end
+
 function WorldBuilderService.init(): ()
 	_buildWorld()
 	WorldBuilderService.setRailgunCapacitorState("Ready")
 	WorldBuilderService.updateTelemetryConsoleDisplay({})
+	WorldBuilderService.updateContractTerminalDisplay({})
 
 	-- Säure-Pegel, Schaden & Resonance-Node-Pulse Loop
 	RunService.Heartbeat:Connect(function(dt: number)
@@ -5891,6 +6417,7 @@ function WorldBuilderService.init(): ()
 		_ziplineLimiter.clear(player)
 		_hubBoothLimiter.clear(player)
 		_telemetryConsoleLimiter.clear(player)
+		_contractTerminalLimiter.clear(player)
 	end)
 end
 

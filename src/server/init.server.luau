@@ -126,4 +126,4 @@ CoopExtractionService.init()
 OverloadPhaseService.init()
 ContractService.init()
 
-print(string.format("[ScrapTitan/Server] %s v%s — Overhaul 36 Railgun Capacitor Charge Sync, World Hero Hooks, O36 Smoke Test & 70 Blender Assets bereit.", GameInfo.NAME, GameInfo.VERSION))
+print(string.format("[ScrapTitan/Server] %s v%s — Overhaul 37 Core Extraction Pods, Live Contract Terminal, O37 Smoke Test & 73 Blender Assets bereit.", GameInfo.NAME, GameInfo.VERSION))

@@ -409,6 +409,7 @@ local function _handleSocketPrompt(dock: DockSlot, socketIndex: number, player: 
 		return true
 	end)
 	AnalyticsService.logOnboardingStep(player, 5, "FirstCoreSocketed")
+	WorldBuilderService.triggerCoreExtractionPodPulse(dock.index)
 	_refreshSocketVisual(dock, socketIndex, player)
 	_updateDockShieldVisual(dock)
 	CarryService.updateCarryVisuals(player)

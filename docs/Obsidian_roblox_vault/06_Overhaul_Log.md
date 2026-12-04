@@ -4,9 +4,15 @@ layer: docs
 status: active
 ---
 
-# ScrapTitan Overhaul Log (18–36)
+# ScrapTitan Overhaul Log (18–37)
 
-> Chronological architecture log of AAA Overhauls 18 through 36. Return to [[00_Dashboard]].
+> Chronological architecture log of AAA Overhauls 18 through 37. Return to [[00_Dashboard]].
+
+## Overhaul 37 — Core Extraction Pods, Live Contract Terminal, Status Pill Tray & 73 Blender PBR Assets
+- **World Hero Hooks & Live Contract Terminal:** Placed `TitanCoreExtractionPod_1..N` (`triggerCoreExtractionPodPulse` from [[DockService]]), `PitAerialRingPylon_1..4`, and `BazaarContractTerminal` (`ContractTerminalGui` `LightInfluence = 0`, `ContractTerminalPrompt` with `setContractTerminalHandler` + `updateContractTerminalDisplay` from [[ContractService]]) in [[WorldBuilderService]], plus `O37_SMOKE_PASS` in [[AdminTestService]].
+- **Status Pill Tray & Contracts UI:** Added horizontal `CombatStatusPillTray` above `GadgetHotbar` in [[MainHud]] and upgraded the Contracts header in [[QuestAndCodesModal]] (`BG_GLASS`, `ACCENT_GOLD`, Windows-safe glyphs).
+- **Core Extraction VFX & Terminal Audio:** Added pooled `CoreExtractionBeam` (`MAX_EXTRACTION_BEAMS = 8 <= 24`, `LowVfxMode`-guarded) + `playCoreExtractionConfirm()` (`rbxasset://sounds/`, `MuteAudio`-guarded) and `ContractTerminalPrompt` -> `playTelemetryPing()` in [[CombatVfxController]] and [[AudioEngineController]].
+- **73 Blender PBR Assets:** Modeled and exported `TitanOverloadShieldGen.fbx`, `DockUpgradeWorkbench.fbx`, and `PitHazardSirenBeacon.fbx` via Blender 5.3 MCP and registered them in [[AssetRegistry]] and [[Blender_Assets_Overview]].
 
 ## Overhaul 36 — Railgun Capacitor Charge Sync, 100% Industrial UI Suite, Overcharge Telegraph VFX & 70 Blender PBR Assets
 - **World Hero Hooks & Railgun Capacitor Sync:** Integrated `PitRailgunCapacitorBank_West`/`East` (`setRailgunCapacitorState` for `Idle`/`Charging`/`Ready`/`Overcharged`), `TelemetryHoloProjector` above `ArenaTelemetryConsole`, and `DockRepairGantry` in [[WorldBuilderService]], synced unidirectionally from [[PitRailgunService]] and [[SalvageService]], plus `O36_SMOKE_PASS` in [[AdminTestService]].

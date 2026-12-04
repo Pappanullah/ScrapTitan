@@ -3,14 +3,14 @@ tags: [service, server]
 layer: server
 status: active
 source: src/server/services/ContractService.luau
-loc: 272
+loc: 315
 security_audit: true
 player_removing_cleanup: true
 ---
 
 # ContractService
 
-> **Layer:** Server Service | **Source:** `src/server/services/ContractService.luau` | **LOC:** 272 | **Dashboard:** [[00_Dashboard]]
+> **Layer:** Server Service | **Source:** `src/server/services/ContractService.luau` | **LOC:** 315 | **Dashboard:** [[00_Dashboard]]
 
 ## Security & Lifecycle
 
@@ -24,6 +24,7 @@ player_removing_cleanup: true
 - [[PlayerDataService]]
 - `Remotes`
 - [[SecurityAudit]]
+- [[WorldBuilderService]]
 
 ## Referenced By
 

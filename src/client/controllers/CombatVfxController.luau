@@ -23,6 +23,7 @@ type AudioEngineLike = {
 	playCoreLockOn: (() -> ())?,
 	playTelemetryPing: (() -> ())?,
 	playRailgunCharge: (() -> ())?,
+	playCoreExtractionConfirm: ((Vector3?) -> ())?,
 }
 
 type GeyserVisualMode = "Idle" | "Telegraph" | "Active"
@@ -53,6 +54,8 @@ local MAX_SMELTER_SPARKS = 24
 local MAX_EXECUTION_RINGS = 24
 local MAX_LOCKON_RINGS = 24
 local MAX_RAILGUN_CHARGE_BEAMS = 4
+local MAX_EXTRACTION_BEAMS = 8
+local EXTRACTION_BEAM_DURATION = 1.05
 local STAGGER_HITSTOP_DURATION = 0.06
 local STAGGER_HITSTOP_FOV = 64
 local STAGGER_KICK_FOV = 77
@@ -115,6 +118,7 @@ local _activeStaggerRings = 0
 local _activeSmelterSparks = 0
 local _activeExecutionRings = 0
 local _staggerRemoteConn: RBXScriptConnection? = nil
+local _stateSyncConn: RBXScriptConnection? = nil
 local _telemetryPromptConn: RBXScriptConnection? = nil
 local _vfxFolder: Folder? = nil
 local _audioEngineResolved = false
@@ -133,6 +137,11 @@ local _lockOnPulseConn: RBXScriptConnection? = nil
 local _lockOnPulseTime = 0
 local _railgunChargeBeamConn: RBXScriptConnection? = nil
 local _railgunChargePulseTime = 0
+local _extractionBeamConn: RBXScriptConnection? = nil
+local _lastSocketPromptPos: Vector3? = nil
+local _lastSocketPromptTime = 0
+local _socketCoreSnapshotInitialized = false
+local _lastSocketCoreIds: { [number]: string } = {}
 local _finisherToken = 0
 local _finisherTweens: { Tween } = {}
 local _finisherParts: { Instance } = {}
@@ -2535,8 +2544,265 @@ local function _handleTitanStaggerState(payload: { active: boolean, duration: nu
 	end
 end
 
+type ExtractionBeamEntry = {
+	outerBeam: Part,
+	innerBeam: Part,
+	originRing: Part,
+	beamLight: PointLight,
+	active: boolean,
+	startTime: number,
+	duration: number,
+	origin: Vector3,
+	targetPos: Vector3,
+}
+
+local _extractionBeamPool: { ExtractionBeamEntry } = {}
+
+local function _ensureExtractionBeam(index: number): ExtractionBeamEntry
+	local existing = _extractionBeamPool[index]
+	if existing then
+		return existing
+	end
+
+	local outerBeam = Instance.new("Part")
+	outerBeam.Name = "CoreExtractionOuterBeam_" .. tostring(index)
+	outerBeam.Shape = Enum.PartType.Cylinder
+	outerBeam.Material = Enum.Material.Neon
+	outerBeam.Color = Color3.fromRGB(255, 208, 72)
+	outerBeam.Anchored = true
+	outerBeam.CanCollide = false
+	outerBeam.CanQuery = false
+	outerBeam.CastShadow = false
+	outerBeam.Transparency = 0.25
+
+	local innerBeam = Instance.new("Part")
+	innerBeam.Name = "CoreExtractionInnerBeam_" .. tostring(index)
+	innerBeam.Shape = Enum.PartType.Cylinder
+	innerBeam.Material = Enum.Material.Neon
+	innerBeam.Color = Color3.fromRGB(115, 245, 255)
+	innerBeam.Anchored = true
+	innerBeam.CanCollide = false
+	innerBeam.CanQuery = false
+	innerBeam.CastShadow = false
+	innerBeam.Transparency = 0.08
+
+	local originRing = Instance.new("Part")
+	originRing.Name = "CoreExtractionOriginRing_" .. tostring(index)
+	originRing.Shape = Enum.PartType.Cylinder
+	originRing.Material = Enum.Material.Neon
+	originRing.Color = Color3.fromRGB(115, 245, 255)
+	originRing.Anchored = true
+	originRing.CanCollide = false
+	originRing.CanQuery = false
+	originRing.CastShadow = false
+	originRing.Transparency = 0.15
+
+	local beamLight = Instance.new("PointLight")
+	beamLight.Color = Color3.fromRGB(255, 215, 110)
+	beamLight.Brightness = 0
+	beamLight.Range = 22
+	beamLight.Parent = innerBeam
+
+	local entry: ExtractionBeamEntry = {
+		outerBeam = outerBeam,
+		innerBeam = innerBeam,
+		originRing = originRing,
+		beamLight = beamLight,
+		active = false,
+		startTime = 0,
+		duration = EXTRACTION_BEAM_DURATION,
+		origin = Vector3.zero,
+		targetPos = Vector3.zero,
+	}
+	_extractionBeamPool[index] = entry
+	return entry
+end
+
+local function _deactivateExtractionBeams(): ()
+	if _extractionBeamConn then
+		_extractionBeamConn:Disconnect()
+		_extractionBeamConn = nil
+	end
+	for _, entry in ipairs(_extractionBeamPool) do
+		entry.active = false
+		entry.beamLight.Brightness = 0
+		if entry.outerBeam.Parent then
+			entry.outerBeam.Parent = nil
+		end
+		if entry.innerBeam.Parent then
+			entry.innerBeam.Parent = nil
+		end
+		if entry.originRing.Parent then
+			entry.originRing.Parent = nil
+		end
+	end
+end
+
+local function _startExtractionBeamLoop(): ()
+	if _extractionBeamConn then
+		return
+	end
+	_extractionBeamConn = RunService.Heartbeat:Connect(function()
+		if _isLowVfx() then
+			_deactivateExtractionBeams()
+			return
+		end
+
+		local now = os.clock()
+		local anyActive = false
+
+		for _, entry in ipairs(_extractionBeamPool) do
+			if entry.active then
+				local alpha = (now - entry.startTime) / entry.duration
+				if alpha >= 1 then
+					entry.active = false
+					entry.beamLight.Brightness = 0
+					if entry.outerBeam.Parent then
+						entry.outerBeam.Parent = nil
+					end
+					if entry.innerBeam.Parent then
+						entry.innerBeam.Parent = nil
+					end
+					if entry.originRing.Parent then
+						entry.originRing.Parent = nil
+					end
+				else
+					anyActive = true
+					local easedOut = 1 - (1 - alpha) * (1 - alpha)
+					local delta = entry.targetPos - entry.origin
+					local dist = math.max(0.5, delta.Magnitude)
+					local mid = (entry.origin + entry.targetPos) * 0.5
+					local beamCFrame = CFrame.lookAt(mid, entry.targetPos) * CFrame.Angles(0, math.rad(90), 0)
+
+					local widthScale = math.sin(math.clamp(alpha, 0, 1) * math.pi)
+					local outerWidth = 0.55 + widthScale * 1.45
+					local innerWidth = 0.20 + widthScale * 0.65
+
+					entry.outerBeam.Size = Vector3.new(dist, outerWidth, outerWidth)
+					entry.outerBeam.CFrame = beamCFrame
+					entry.outerBeam.Transparency = 0.25 + easedOut * 0.75
+
+					entry.innerBeam.Size = Vector3.new(dist, innerWidth, innerWidth)
+					entry.innerBeam.CFrame = beamCFrame
+					entry.innerBeam.Transparency = 0.08 + easedOut * 0.92
+
+					local ringDiameter = 2.6 + easedOut * 9.5
+					entry.originRing.Size = Vector3.new(0.24, ringDiameter, ringDiameter)
+					entry.originRing.CFrame = CFrame.new(entry.origin + Vector3.new(0, 0.2, 0))
+						* CFrame.Angles(0, 0, math.rad(90))
+					entry.originRing.Transparency = 0.15 + easedOut * 0.85
+
+					entry.beamLight.Brightness = (1 - easedOut) * 6.5
+				end
+			end
+		end
+
+		if not anyActive then
+			_deactivateExtractionBeams()
+		end
+	end)
+end
+
+local function _spawnCoreExtractionBeam(origin: Vector3, targetPos: Vector3?): ()
+	if _isLowVfx() then
+		return
+	end
+
+	local resolvedTarget = targetPos or (origin + Vector3.new(0, 28, 0))
+	local slotIndex: number? = nil
+	local oldestIndex = 1
+	local oldestStart = math.huge
+
+	for i = 1, MAX_EXTRACTION_BEAMS do
+		local existing = _extractionBeamPool[i]
+		if not existing or not existing.active then
+			slotIndex = i
+			break
+		end
+		if existing.startTime < oldestStart then
+			oldestStart = existing.startTime
+			oldestIndex = i
+		end
+	end
+
+	local chosenIndex = slotIndex or oldestIndex
+	local entry = _ensureExtractionBeam(chosenIndex)
+	local folder = _ensureVfxFolder()
+
+	entry.active = true
+	entry.startTime = os.clock()
+	entry.duration = EXTRACTION_BEAM_DURATION
+	entry.origin = origin
+	entry.targetPos = resolvedTarget
+	entry.beamLight.Brightness = 6.5
+
+	entry.outerBeam.Parent = folder
+	entry.innerBeam.Parent = folder
+	entry.originRing.Parent = folder
+
+	_startExtractionBeamLoop()
+end
+
+function CombatVfxController.playCoreExtractionBeam(origin: Vector3, targetPos: Vector3?): ()
+	_spawnCoreExtractionBeam(origin, targetPos)
+end
+
+local function _handleStateSync(payload: Remotes.StateSyncPayload): ()
+	if type(payload) ~= "table" or type(payload.socketCores) ~= "table" then
+		return
+	end
+
+	local nextIds: { [number]: string } = {}
+	local newlyExtracted = false
+
+	for idx, coreItem in pairs(payload.socketCores) do
+		if type(idx) == "number" and type(coreItem) == "table" and type(coreItem.id) == "string" then
+			nextIds[idx] = coreItem.id
+			if _socketCoreSnapshotInitialized and _lastSocketCoreIds[idx] == nil then
+				newlyExtracted = true
+			end
+		end
+	end
+
+	_lastSocketCoreIds = nextIds
+
+	if not _socketCoreSnapshotInitialized then
+		_socketCoreSnapshotInitialized = true
+		return
+	end
+
+	if newlyExtracted then
+		local beamPos: Vector3? = nil
+		if _lastSocketPromptPos and (os.clock() - _lastSocketPromptTime) <= 3.0 then
+			beamPos = _lastSocketPromptPos
+		else
+			local character = _localPlayer.Character
+			local hrp = if character then character:FindFirstChild("HumanoidRootPart") else nil
+			if hrp and hrp:IsA("BasePart") then
+				beamPos = hrp.Position
+			end
+		end
+
+		if beamPos then
+			_spawnCoreExtractionBeam(beamPos, beamPos + Vector3.new(0, 28, 0))
+		end
+		local audioEngine = _getAudioEngine()
+		if audioEngine and audioEngine.playCoreExtractionConfirm then
+			audioEngine.playCoreExtractionConfirm(beamPos)
+		end
+	end
+end
+
 local function _handleWorldEventPulse(payload: Remotes.WorldEventPulsePayload): ()
 	if type(payload) ~= "table" or typeof(payload.position) ~= "Vector3" then
+		return
+	end
+	if payload.kind == "CoreExtraction" then
+		local audioEngine = _getAudioEngine()
+		if audioEngine and audioEngine.playCoreExtractionConfirm then
+			audioEngine.playCoreExtractionConfirm(payload.position)
+		end
+		_spawnCoreExtractionBeam(payload.position, payload.position + Vector3.new(0, 28, 0))
 		return
 	end
 	if payload.kind == "SmelterPayout" then
@@ -3374,15 +3640,25 @@ function CombatVfxController.init(): ()
 	Remotes.get("TitanCollapseFinisher").OnClientEvent:Connect(_handleTitanCollapseFinisher)
 	Remotes.get("AerialBoostState").OnClientEvent:Connect(_handleAerialBoostState)
 	_staggerRemoteConn = Remotes.get("TitanStaggerState").OnClientEvent:Connect(_handleTitanStaggerState)
+	_stateSyncConn = Remotes.get("StateSync").OnClientEvent:Connect(_handleStateSync)
 	_telemetryPromptConn = ProximityPromptService.PromptTriggered:Connect(
 		function(prompt: ProximityPrompt, triggeringPlayer: Player)
 			if triggeringPlayer ~= _localPlayer then
 				return
 			end
-			if prompt.Name == "TelemetryConsolePrompt" then
+			if prompt.Name == "TelemetryConsolePrompt" or prompt.Name == "ContractTerminalPrompt" then
 				local audioEngine = _getAudioEngine()
 				if audioEngine and audioEngine.playTelemetryPing then
 					audioEngine.playTelemetryPing()
+				end
+			elseif prompt.Name == "SocketPrompt" then
+				local parentInst = prompt.Parent
+				if parentInst and parentInst:IsA("BasePart") then
+					_lastSocketPromptPos = parentInst.Position
+					_lastSocketPromptTime = os.clock()
+				elseif parentInst and parentInst:IsA("Model") then
+					_lastSocketPromptPos = parentInst:GetPivot().Position
+					_lastSocketPromptTime = os.clock()
 				end
 			end
 		end
@@ -3396,9 +3672,30 @@ function CombatVfxController.init(): ()
 			_staggerRemoteConn:Disconnect()
 			_staggerRemoteConn = nil
 		end
+		if _stateSyncConn then
+			_stateSyncConn:Disconnect()
+			_stateSyncConn = nil
+		end
 		if _telemetryPromptConn then
 			_telemetryPromptConn:Disconnect()
 			_telemetryPromptConn = nil
+		end
+		_socketCoreSnapshotInitialized = false
+		table.clear(_lastSocketCoreIds)
+		_lastSocketPromptPos = nil
+		_lastSocketPromptTime = 0
+		_deactivateExtractionBeams()
+		for i, entry in ipairs(_extractionBeamPool) do
+			if entry.outerBeam.Parent then
+				entry.outerBeam:Destroy()
+			end
+			if entry.innerBeam.Parent then
+				entry.innerBeam:Destroy()
+			end
+			if entry.originRing.Parent then
+				entry.originRing:Destroy()
+			end
+			_extractionBeamPool[i] = nil :: any
 		end
 		_overloadLockOnActive = false
 		_staggerLockOnActive = false
