@@ -54,6 +54,7 @@ player_removing_cleanup: true
 - [[HoverboardService]]
 - [[LeaderboardService]]
 - [[MonetizationService]]
+- [[MutationMasteryService]]
 - [[OverloadPhaseService]]
 - [[PitRailgunService]]
 - [[QuestService]]

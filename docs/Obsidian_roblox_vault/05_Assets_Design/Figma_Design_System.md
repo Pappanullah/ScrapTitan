@@ -53,8 +53,8 @@ figma_file: JuubDfACDqANXvU8ZThQgF
 
 ## Related Design Notes
 
-- [[Blender_Assets_Overview]] — 3D PBR Blender pipeline (107 `.fbx` hero assets)
-- [[06_Overhaul_Log]] — Visual & UI evolution across Overhauls 18–52
+- [[Blender_Assets_Overview]] — 3D PBR Blender pipeline (110 `.fbx` hero assets)
+- [[06_Overhaul_Log]] — Visual & UI evolution across Overhauls 18–53
 
 ## Overhaul 35 — Full Modal Suite & Tactical Radar Polish
 
@@ -126,4 +126,8 @@ figma_file: JuubDfACDqANXvU8ZThQgF
 
 - **Figma Education Design System & FigJam Architecture:** Created `SCRAP TITAN — Industrial Cyber-Salvage Design System` (`HEEPobDMouKhQzOJZkfeWI`, `21` `UiTheme` variables + `1920x1080` & `1920x477` HUD spec frames) and FigJam architecture diagram (`JWXT6pKBJm2fcCA0KyuWJT`).
 - **Dynamic PBR Set Counter:** Updated `PbrMaterialsStatusCard` in [[SettingsModal]] to dynamically report `◈ AAA PBR MATERIALS: AKTIV (6 SETS)`.
+
+## Overhaul 53 — IndexModal Mutation Mastery Header
+
+- **Mutation Mastery Header Bar:** Added live `MutationMasteryBar` (`◆ MUTATION MASTERY: %d GEBROCHEN (+%d%% DMG | TOP: %s)`) in [[IndexModal]] synced via `MutationMasteryTotal`, `MutationMasteryBonusPct`, and `MutationMasteryLeader` (`0 px` overlap).
 

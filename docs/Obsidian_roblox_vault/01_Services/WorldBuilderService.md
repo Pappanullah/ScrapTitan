@@ -3,14 +3,14 @@ tags: [service, server]
 layer: server
 status: active
 source: src/server/services/WorldBuilderService.luau
-loc: 9652
+loc: 9889
 security_audit: true
 player_removing_cleanup: true
 ---
 
 # WorldBuilderService
 
-> **Layer:** Server Service | **Source:** `src/server/services/WorldBuilderService.luau` | **LOC:** 9652 | **Dashboard:** [[00_Dashboard]]
+> **Layer:** Server Service | **Source:** `src/server/services/WorldBuilderService.luau` | **LOC:** 9889 | **Dashboard:** [[00_Dashboard]]
 
 ## Security & Lifecycle
 
@@ -39,6 +39,7 @@ player_removing_cleanup: true
 - [[FinisherChainService]]
 - [[FlashDealService]]
 - [[LeaderboardService]]
+- [[MutationMasteryService]]
 - [[OverloadPhaseService]]
 - [[PitRailgunService]]
 - [[SalvageService]]
@@ -94,6 +95,8 @@ player_removing_cleanup: true
 - `WorldBuilderService.setPrestigeSeasonCallback()`
 - `WorldBuilderService.setFlashDealCallback()`
 - `WorldBuilderService.updateFlashDealDisplay()`
+- `WorldBuilderService.setMutationCodexCallback()`
+- `WorldBuilderService.updateMutationCodexDisplay()`
 - `WorldBuilderService.updatePrestigeSeasonBoard()`
 - `WorldBuilderService.setBossRushWorldState()`
 - `WorldBuilderService.setFinisherChainPylonState()`

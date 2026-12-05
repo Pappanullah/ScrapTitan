@@ -1,6 +1,7 @@
 --!strict
 
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local Workspace = game:GetService("Workspace")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local MutationConfig = require(Shared:WaitForChild("config"):WaitForChild("MutationConfig"))
@@ -77,10 +78,59 @@ function IndexModal.create(parent: Instance)
 	milestoneLbl.ZIndex = 34
 	milestoneLbl.Parent = milestoneBar
 
+	local masteryBar = Instance.new("Frame")
+	masteryBar.Name = "MutationMasteryBar"
+	masteryBar.Size = UDim2.new(1, 0, 0, 28)
+	masteryBar.Position = UDim2.fromOffset(0, 40)
+	masteryBar.BackgroundColor3 = UiTheme.COLORS.BG_GLASS
+	masteryBar.BackgroundTransparency = 0.2
+	masteryBar.ZIndex = 33
+	masteryBar.Parent = body
+	Instance.new("UICorner", masteryBar).CornerRadius = UiTheme.RADII.MD
+
+	local masteryStroke = Instance.new("UIStroke")
+	masteryStroke.Color = UiTheme.COLORS.ACCENT_MAGENTA
+	masteryStroke.Thickness = UiTheme.STROKES.HAIRLINE
+	masteryStroke.Parent = masteryBar
+
+	local masteryLbl = Instance.new("TextLabel")
+	masteryLbl.Size = UDim2.new(1, -16, 1, 0)
+	masteryLbl.Position = UDim2.fromOffset(8, 0)
+	masteryLbl.BackgroundTransparency = 1
+	masteryLbl.Text = "◆ MUTATION MASTERY: 0 GEBROCHEN (+0% DMG | TOP: —)"
+	masteryLbl.TextColor3 = UiTheme.COLORS.ACCENT_MAGENTA
+	masteryLbl.TextSize = 12
+	masteryLbl.TextTruncate = Enum.TextTruncate.AtEnd
+	masteryLbl.Font = Enum.Font.GothamBlack
+	masteryLbl.ZIndex = 34
+	masteryLbl.Parent = masteryBar
+
+	local function _updateMastery(): ()
+		local totalRaw = Workspace:GetAttribute("MutationMasteryTotal")
+		local total = if typeof(totalRaw) == "number" then math.floor(totalRaw) else 0
+		local bonusRaw = Workspace:GetAttribute("MutationMasteryBonusPct")
+		local bonusPct = if typeof(bonusRaw) == "number" then math.floor(bonusRaw) else 0
+		local leaderRaw = Workspace:GetAttribute("MutationMasteryLeader")
+		local leader = if typeof(leaderRaw) == "string" and leaderRaw ~= "" then leaderRaw else "—"
+
+		masteryLbl.Text = string.format(
+			"◆ MUTATION MASTERY: %d GEBROCHEN (+%d%% DMG | TOP: %s)",
+			total,
+			bonusPct,
+			leader
+		)
+		masteryLbl.TextColor3 = if bonusPct > 0 then UiTheme.COLORS.ACCENT_GOLD else UiTheme.COLORS.ACCENT_MAGENTA
+	end
+
+	Workspace:GetAttributeChangedSignal("MutationMasteryTotal"):Connect(_updateMastery)
+	Workspace:GetAttributeChangedSignal("MutationMasteryBonusPct"):Connect(_updateMastery)
+	Workspace:GetAttributeChangedSignal("MutationMasteryLeader"):Connect(_updateMastery)
+	_updateMastery()
+
 	local scroll = Instance.new("ScrollingFrame")
 	scroll.Name = "IndexGridScroll"
-	scroll.Size = UDim2.new(1, 0, 1, -44)
-	scroll.Position = UDim2.fromOffset(0, 42)
+	scroll.Size = UDim2.new(1, 0, 1, -76)
+	scroll.Position = UDim2.fromOffset(0, 74)
 	scroll.BackgroundTransparency = 1
 	scroll.BorderSizePixel = 0
 	scroll.ScrollBarThickness = 6
@@ -183,6 +233,7 @@ function IndexModal.create(parent: Instance)
 		end,
 		open = function(): ()
 			shell.setVisible(true)
+			_updateMastery()
 			_render()
 		end,
 	}

@@ -119,6 +119,9 @@ AssetRegistry.NAMES = table.freeze({
 	PitWeatherSensorArray = "PitWeatherSensorArray",
 	CarbonAlloyChassisRack = "CarbonAlloyChassisRack",
 	SolarEclipseDish = "SolarEclipseDish",
+	BazaarMutationCodexWall = "BazaarMutationCodexWall",
+	AbyssalMutationVat = "AbyssalMutationVat",
+	ScrapTitanOverlordBanner = "ScrapTitanOverlordBanner",
 })
 
 export type CloneVisualOptions = {

@@ -54,7 +54,7 @@ Monetization.GAMEPASSES = table.freeze({
 	}),
 }) :: { [PassId]: GamepassDef }
 
-Monetization.DEV_PRODUCTS = table.freeze({
+local devProducts: { [string]: DevProductDef } = {
 	StarterPack = table.freeze({
 		key = "StarterPack",
 		id = 0,
@@ -113,7 +113,8 @@ Monetization.DEV_PRODUCTS = table.freeze({
 		priceRobux = 499,
 		grantsPass = "DoubleLuck" :: PassId,
 	}),
-}) :: { [string]: DevProductDef }
+}
+Monetization.DEV_PRODUCTS = table.freeze(devProducts)
 
 Monetization.VIP_CASH_MULTIPLIER = 1.20
 Monetization.PASS_CARRY_MULTIPLIER = 2.0
@@ -123,40 +124,42 @@ Monetization.STARTER_PACK_DELAY_SEC = 300
 Monetization.STARTER_PACK_CASH = 500
 Monetization.SERVER_EVENT_DURATION_SEC = 900
 
+local crateRewards: { CrateTier } = {
+	table.freeze({
+		tier = "Common" :: "Common",
+		displayName = "Schrott-Bonus (+$120)",
+		weight = 65,
+		cashAmount = 120,
+		corePassivePerSec = 0,
+	}),
+	table.freeze({
+		tier = "Rare" :: "Rare",
+		displayName = "Industrie-Kiste (+$350)",
+		weight = 25,
+		cashAmount = 350,
+		corePassivePerSec = 0,
+	}),
+	table.freeze({
+		tier = "Epic" :: "Epic",
+		displayName = "Überladener Titan-Kern (+$14/s)",
+		weight = 8,
+		cashAmount = 0,
+		corePassivePerSec = 14,
+	}),
+	table.freeze({
+		tier = "Mythic" :: "Mythic",
+		displayName = "Abyssal-Kern (+$28/s)",
+		weight = 2,
+		cashAmount = 0,
+		corePassivePerSec = 28,
+	}),
+}
+
 Monetization.CRATE_CONFIG = table.freeze({
 	CASH_SPIN_COST = 250,
 	EPIC_PITY = 10,
 	MYTHIC_PITY = 40,
-	REWARDS = table.freeze({
-		table.freeze({
-			tier = "Common",
-			displayName = "Schrott-Bonus (+$120)",
-			weight = 65,
-			cashAmount = 120,
-			corePassivePerSec = 0,
-		}),
-		table.freeze({
-			tier = "Rare",
-			displayName = "Industrie-Kiste (+$350)",
-			weight = 25,
-			cashAmount = 350,
-			corePassivePerSec = 0,
-		}),
-		table.freeze({
-			tier = "Epic",
-			displayName = "Überladener Titan-Kern (+$14/s)",
-			weight = 8,
-			cashAmount = 0,
-			corePassivePerSec = 14,
-		}),
-		table.freeze({
-			tier = "Mythic",
-			displayName = "Abyssal-Kern (+$28/s)",
-			weight = 2,
-			cashAmount = 0,
-			corePassivePerSec = 28,
-		}),
-	}) :: { CrateTier },
+	REWARDS = table.freeze(crateRewards),
 })
 
 Monetization.PROMO_CODES = table.freeze({

@@ -48,18 +48,39 @@ RelicConfig.TYPES = table.freeze({
 	}),
 }) :: { [RelicId]: RelicDef }
 
-RelicConfig.TYPE_ORDER = {
-	"PlasmaKondensator",
-	"GravitationsGurt",
-	"SaeureSchild",
-	"AbyssalLinse",
-} :: { RelicId }
+local typeOrder: { RelicId } = {
+	"PlasmaKondensator" :: RelicId,
+	"GravitationsGurt" :: RelicId,
+	"SaeureSchild" :: RelicId,
+	"AbyssalLinse" :: RelicId,
+}
+RelicConfig.TYPE_ORDER = table.freeze(typeOrder) :: { RelicId }
 
 RelicConfig.RARITIES = table.freeze({
-	{ rarity = "Common" :: RelicRarity, weight = 55, mult = 1.0, color = Color3.fromRGB(165, 175, 190) },
-	{ rarity = "Rare" :: RelicRarity, weight = 28, mult = 1.6, color = Color3.fromRGB(65, 185, 255) },
-	{ rarity = "Epic" :: RelicRarity, weight = 13, mult = 2.4, color = Color3.fromRGB(0, 240, 255) },
-	{ rarity = "Mythic" :: RelicRarity, weight = 4, mult = 3.5, color = Color3.fromRGB(205, 65, 255) },
+	{
+		rarity = "Common" :: RelicRarity,
+		weight = 55,
+		mult = 1.0,
+		color = Color3.fromRGB(165, 175, 190),
+	},
+	{
+		rarity = "Rare" :: RelicRarity,
+		weight = 28,
+		mult = 1.6,
+		color = Color3.fromRGB(65, 185, 255),
+	},
+	{
+		rarity = "Epic" :: RelicRarity,
+		weight = 13,
+		mult = 2.4,
+		color = Color3.fromRGB(0, 240, 255),
+	},
+	{
+		rarity = "Mythic" :: RelicRarity,
+		weight = 4,
+		mult = 3.5,
+		color = Color3.fromRGB(205, 65, 255),
+	},
 })
 
 local _rng = Random.new()
@@ -67,7 +88,7 @@ local _rng = Random.new()
 function RelicConfig.rollRelic(): (RelicDef, RelicRarity, number, Color3)
 	local idx = _rng:NextInteger(1, #RelicConfig.TYPE_ORDER)
 	local rId = RelicConfig.TYPE_ORDER[idx]
-	local def = RelicConfig.TYPES[rId]
+	local def = RelicConfig.TYPES[rId :: RelicId]
 
 	local totalW = 0
 	for _, r in ipairs(RelicConfig.RARITIES) do

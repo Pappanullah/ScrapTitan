@@ -20,6 +20,7 @@ local DockService = require(script.Parent:WaitForChild("DockService"))
 local DockTrophyService = require(script.Parent:WaitForChild("DockTrophyService"))
 local FinisherChainService = require(script.Parent:WaitForChild("FinisherChainService"))
 local FlashDealService = require(script.Parent:WaitForChild("FlashDealService"))
+local MutationMasteryService = require(script.Parent:WaitForChild("MutationMasteryService"))
 local OverloadPhaseService = require(script.Parent:WaitForChild("OverloadPhaseService"))
 local PlayerDataService = require(script.Parent:WaitForChild("PlayerDataService"))
 local RebirthService = require(script.Parent:WaitForChild("RebirthService"))
@@ -195,6 +196,7 @@ function AdminTestService.runCombatLoopSmokeTest(player: Player): boolean
 		pcall(BossRushService.resetBossRushState)
 		pcall(FinisherChainService.resetFinisherChainState)
 		pcall(FlashDealService.resetFlashDealState)
+		pcall(MutationMasteryService.resetMutationMasteryState)
 		pcall(WeatherService.resetWeatherSynergyState)
 		if type(setSteamManifoldState) == "function" then
 			pcall(setSteamManifoldState, "Idle")
@@ -793,6 +795,28 @@ function AdminTestService.runCombatLoopSmokeTest(player: Player): boolean
 			)
 		)
 
+		-- Schritt 0r: Overhaul 53 BazaarMutationCodexWall & MutationMasteryService prüfen
+		local codexWall = Workspace:FindFirstChild("BazaarMutationCodexWall", true)
+		assert(
+			codexWall ~= nil and codexWall:IsA("Model"),
+			"Workspace.BazaarMutationCodexWall fehlt oder ist kein Model"
+		)
+		local codexGui = codexWall:FindFirstChild("MutationCodexGui", true)
+		assert(
+			codexGui ~= nil and codexGui:IsA("SurfaceGui") and codexGui.LightInfluence == 0,
+			"BazaarMutationCodexWall.MutationCodexGui fehlt oder LightInfluence ~= 0"
+		)
+
+		MutationMasteryService.recordMutationMasteryForTest("Abyssal")
+		local masteryTotalAttr = Workspace:GetAttribute("MutationMasteryTotal")
+		local masteryTotalNum = if type(masteryTotalAttr) == "number" then masteryTotalAttr else 0
+		assert(
+			masteryTotalNum >= 1,
+			string.format("MutationMasteryTotal nach recordMutationMasteryForTest < 1 (ist %s)", tostring(masteryTotalAttr))
+		)
+
+		MutationMasteryService.resetMutationMasteryState()
+
 		-- Schritt 1: Aerial-Fenster-Verlängerung
 		SalvageService.extendAerialWindow(player, 2.2, "BoosterRing")
 
@@ -836,6 +860,7 @@ function AdminTestService.runCombatLoopSmokeTest(player: Player): boolean
 		BossRushService.resetBossRushState()
 		pcall(FinisherChainService.resetFinisherChainState)
 		pcall(FlashDealService.resetFlashDealState)
+		pcall(MutationMasteryService.resetMutationMasteryState)
 		pcall(WeatherService.resetWeatherSynergyState)
 		updatePylons("ARENA STANDBY", "SYSTEMS NOMINAL", Color3.fromRGB(0, 235, 255))
 	end)
@@ -865,6 +890,7 @@ function AdminTestService.runCombatLoopSmokeTest(player: Player): boolean
 	print("O50_SMOKE_PASS")
 	print("O51_SMOKE_PASS")
 	print("O52_SMOKE_PASS")
+	print("O53_SMOKE_PASS")
 	return true
 end
 

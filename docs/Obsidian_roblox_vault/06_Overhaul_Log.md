@@ -4,9 +4,14 @@ layer: docs
 status: active
 ---
 
-# ScrapTitan Overhaul Log (18–52)
+# ScrapTitan Overhaul Log (18–53)
 
-> Chronological architecture log of AAA Overhauls 18 through 52. Return to [[00_Dashboard]].
+> Chronological architecture log of AAA Overhauls 18 through 53. Return to [[00_Dashboard]].
+
+## Overhaul 53 — Weekly Mutation Mastery Codex, 11-Check Lune Suite, Luau-LSP Sweep & 110 Blender PBR Assets
+- **Weekly Mutation Mastery Codex:** Added [[MutationMasteryService]] (`Verrostet`, `Radioaktiv`, `Ueberladen`, `Abyssal`, `+5%..+20%` Mastery Bonus, `0` schema changes), diegetic `BazaarMutationCodexWall` (`MutationCodexGui` `LightInfluence = 0`, `MutationCodexPrompt` with `SecurityAudit` & `_mutationCodexLimiter`) + `SecurityAudit` hardening on 5 legacy prompts in [[WorldBuilderService]], live `MutationMasteryBar` in [[IndexModal]], and `O53_SMOKE_PASS` (`20/20`) in [[AdminTestService]].
+- **11-Check Lune Suite & Luau-LSP Sweep:** Extended `tests/run_all.luau` to `11/11` checks (Asphalt `34/34` ID parity & `12/12` `ProximityPrompt` security audit), fixed all `luau-lsp` strict errors in [[GadgetConfig]], [[Monetization]], and [[RelicConfig]], and verified `stylua --check` + `rojo build`.
+- **110 Blender PBR Assets:** Exported `BazaarMutationCodexWall.fbx`, `AbyssalMutationVat.fbx`, and `ScrapTitanOverlordBanner.fbx` (`110` `.fbx` total, 110/110 parity in [[AssetRegistry]]), and verified `BazaarMutationCodexWall.fbx` via live Blender 5.3.0 MCP.
 
 ## Overhaul 52 — Figma Education Sync, Asphalt PBR Wave 2 (6 Sets), Weather-Hazard Synergies & 107 Blender PBR Assets
 - **Asphalt PBR Wave 2 & Weather Synergies:** Synthesized and uploaded `ScrapCarbonAlloy` & `ScrapMoltenSlag` (`6` PBR sets / `24` textures in [[AsphaltPbrAssets]]) + `IonThunder` & `AcidHiss` (`10` SFX in [[AsphaltAudioAssets]]), extended [[PbrMaterialService]] to 6 `MaterialVariant`s, mapped `WeatherSynergyMode` buffs (`IonStorm`, `AcidRain`, `SolarEclipse`) across [[WeatherService]] & [[SalvageService]], placed `PitWeatherSensorArray_1..2` (`WeatherSensorGui` `LightInfluence = 0`) in [[WorldBuilderService]], updated [[SettingsModal]] (`6 SETS`), added IIFE `WeatherSynergyRing` pool (`<= 8`) in [[CombatVfxController]], and added `O52_SMOKE_PASS` in [[AdminTestService]].

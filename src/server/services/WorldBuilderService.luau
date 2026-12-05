@@ -36,6 +36,7 @@ local _monumentPrestigeHandler: ((Player) -> ())? = nil
 local _endgameCounterCallback: ((Player, number) -> ())? = nil
 local _prestigeSeasonCallback: ((Player) -> ())? = nil
 local _flashDealCallback: ((Player) -> ())? = nil
+local _mutationCodexCallback: ((Player) -> ())? = nil
 local _ziplineActive: { [Player]: boolean } = {}
 local _ziplineLimiter = SecurityAudit.createLimiter("Zipline", 3, 1)
 local _hubBoothLimiter = SecurityAudit.createLimiter("HubBooth", 4, 2)
@@ -45,6 +46,7 @@ local _monumentPrestigeLimiter = SecurityAudit.createLimiter("MonumentPrestige",
 local _endgameCounterLimiter = SecurityAudit.createLimiter("EndgameCounterNode", 2, 0.5)
 local _prestigeSeasonLimiter = SecurityAudit.createLimiter("PrestigeSeasonTerminal", 1, 1 / 1.5)
 local _flashDealLimiter = SecurityAudit.createLimiter("FlashDealKiosk", 1, 1 / 1.5)
+local _mutationCodexLimiter = SecurityAudit.createLimiter("MutationCodexWall", 1, 1 / 1.5)
 type MonumentPrestigeDisplayRef = {
 	killLabel: TextLabel,
 	statusLabel: TextLabel,
@@ -245,8 +247,17 @@ type FlashDealKioskRefs = {
 	light: PointLight,
 }
 
+type MutationCodexWallRefs = {
+	leaderLabel: TextLabel,
+	totalLabel: TextLabel,
+	bonusLabel: TextLabel,
+	rootStroke: UIStroke,
+	light: PointLight,
+}
+
 local _prestigeSeasonRefs: PrestigeSeasonTerminalRefs? = nil
 local _flashDealRefs: FlashDealKioskRefs? = nil
+local _mutationCodexRefs: MutationCodexWallRefs? = nil
 local _bossRushLandmarks: { BossRushLandmarkEntry } = {}
 local _bossRushWorldMode: BossRushWorldMode = "Idle"
 local BOSS_RUSH_IDLE_COLOR = Color3.fromRGB(65, 165, 215)
@@ -1144,6 +1155,12 @@ local function _buildZipline(arena: Folder, angleRad: number, idx: number): ()
 	_addSign(startPylon, "ZIPLINE [E]", UDim2.fromOffset(120, 32), Vector3.new(0, 5.5, 0), Color3.fromRGB(0, 240, 255))
 
 	prompt.Triggered:Connect(function(player: Player)
+		if not SecurityAudit.isAlive(player) then
+			return
+		end
+		if not SecurityAudit.isWithinDistance(player, startPylon.Position, 16, "Zipline") then
+			return
+		end
 		_rideZipline(player, startPos + Vector3.new(0, 2, 0), endPos + Vector3.new(0, 2, 0))
 	end)
 end
@@ -2697,7 +2714,13 @@ local function _buildBlackMarketHub(arena: Folder): ()
 	smithPrompt.HoldDuration = 0
 	smithPrompt.Parent = smith
 	smithPrompt.Triggered:Connect(function(player: Player)
+		if not SecurityAudit.isAlive(player) then
+			return
+		end
 		if not _hubBoothLimiter.consume(player) then
+			return
+		end
+		if not SecurityAudit.isWithinDistance(player, smith.Position, 16, "ToolSmith") then
 			return
 		end
 		local lvl = PlayerDataService.getUpgradeLevel(player, "CutterPower")
@@ -2861,7 +2884,13 @@ local function _buildBlackMarketHub(arena: Folder): ()
 	gadgetPrompt.HoldDuration = 0
 	gadgetPrompt.Parent = gadget
 	gadgetPrompt.Triggered:Connect(function(player: Player)
+		if not SecurityAudit.isAlive(player) then
+			return
+		end
 		if not _hubBoothLimiter.consume(player) then
+			return
+		end
+		if not SecurityAudit.isWithinDistance(player, gadget.Position, 16, "GadgetDealer") then
 			return
 		end
 		local lvl = PlayerDataService.getUpgradeLevel(player, "CarryCapacity")
@@ -3044,7 +3073,13 @@ local function _buildBlackMarketHub(arena: Folder): ()
 	reactorPrompt.HoldDuration = 0.5
 	reactorPrompt.Parent = reactor
 	reactorPrompt.Triggered:Connect(function(player: Player)
+		if not SecurityAudit.isAlive(player) then
+			return
+		end
 		if not _hubBoothLimiter.consume(player) then
+			return
+		end
+		if not SecurityAudit.isWithinDistance(player, reactor.Position, 16, "FusionReactor") then
 			return
 		end
 		local session = PlayerDataService.get(player)
@@ -4035,6 +4070,9 @@ local function _buildBlackMarketHub(arena: Folder): ()
 	contractPrompt.RequiresLineOfSight = false
 	contractPrompt.Parent = terminalScreen
 	contractPrompt.Triggered:Connect(function(player: Player)
+		if not SecurityAudit.isAlive(player) then
+			return
+		end
 		if not _hubBoothLimiter.consume(player) then
 			return
 		end
@@ -4683,6 +4721,184 @@ local function _buildBlackMarketHub(arena: Folder): ()
 
 		if AssetRegistry.cloneVisual(AssetRegistry.NAMES.BazaarFlashDealKiosk, kioskCF, kioskModel) then
 			_hideModelParts(procKiosk)
+		end
+	end
+
+	-- Overhaul 53: BazaarMutationCodexWall (Bazaar-Hub Mutation-Mastery Wand mit Live-SurfaceGui & ProximityPrompt)
+	do
+		local codexPos = Vector3.new(-6.5, hubTopY, TitanConfig.HUB_Z + 6.5)
+		local codexCF = CFrame.lookAt(codexPos, Vector3.new(-6.5, hubTopY, TitanConfig.HUB_Z + 20))
+
+		local codexModel = Instance.new("Model")
+		codexModel.Name = "BazaarMutationCodexWall"
+		codexModel.Parent = hub
+
+		local procCodex = Instance.new("Model")
+		procCodex.Name = "ProceduralBazaarMutationCodexWall"
+		procCodex.Parent = codexModel
+
+		_makePart({
+			name = "MutationCodexPlinth",
+			size = Vector3.new(6.8, 0.55, 2.6),
+			cf = codexCF * CFrame.new(0, 0.275, 0),
+			color = steelDark,
+			material = Enum.Material.DiamondPlate,
+			parent = procCodex,
+		})
+		_makePart({
+			name = "MutationCodexLeftPillar",
+			size = Vector3.new(0.75, 5.2, 1.1),
+			cf = codexCF * CFrame.new(-2.9, 3.15, 0.15),
+			color = steelMid,
+			material = Enum.Material.Metal,
+			parent = procCodex,
+		})
+		_makePart({
+			name = "MutationCodexRightPillar",
+			size = Vector3.new(0.75, 5.2, 1.1),
+			cf = codexCF * CFrame.new(2.9, 3.15, 0.15),
+			color = steelMid,
+			material = Enum.Material.Metal,
+			parent = procCodex,
+		})
+		_makePart({
+			name = "MutationCodexBezel",
+			size = Vector3.new(5.4, 3.8, 0.48),
+			cf = codexCF * CFrame.new(0, 3.55, 0.1),
+			color = steelDark,
+			material = Enum.Material.Metal,
+			parent = procCodex,
+		})
+		_makePart({
+			name = "MutationCodexCrown",
+			size = Vector3.new(6.6, 0.34, 1.25),
+			cf = codexCF * CFrame.new(0, 5.85, 0.15),
+			color = Color3.fromRGB(220, 75, 255),
+			material = Enum.Material.Neon,
+			parent = procCodex,
+			canCollide = false,
+		})
+
+		-- Screen direkt unter root Model (außerhalb von _hideModelParts)
+		local codexScreen = _makePart({
+			name = "Screen",
+			size = Vector3.new(4.9, 3.3, 0.14),
+			cf = codexCF * CFrame.new(0, 3.55, -0.20),
+			color = Color3.fromRGB(14, 12, 24),
+			material = Enum.Material.SmoothPlastic,
+			parent = codexModel,
+			canCollide = false,
+		})
+		codexScreen.CanQuery = false
+
+		local codexLight = Instance.new("PointLight")
+		codexLight.Name = "MutationCodexLight"
+		codexLight.Color = Color3.fromRGB(220, 75, 255)
+		codexLight.Brightness = 1.6
+		codexLight.Range = 16
+		codexLight.Parent = codexScreen
+
+		local codexGui = Instance.new("SurfaceGui")
+		codexGui.Name = "MutationCodexGui"
+		codexGui.Face = Enum.NormalId.Front
+		codexGui.LightInfluence = 0
+		codexGui.SizingMode = Enum.SurfaceGuiSizingMode.PixelsPerStud
+		codexGui.PixelsPerStud = 64
+		codexGui.Parent = codexScreen
+
+		local rootBg = Instance.new("Frame")
+		rootBg.Name = "RootBackground"
+		rootBg.Size = UDim2.fromScale(1, 1)
+		rootBg.BackgroundColor3 = Color3.fromRGB(14, 12, 24)
+		rootBg.BorderSizePixel = 0
+		rootBg.Parent = codexGui
+
+		local rootStroke = Instance.new("UIStroke")
+		rootStroke.Color = Color3.fromRGB(220, 75, 255)
+		rootStroke.Thickness = 3
+		rootStroke.Parent = rootBg
+
+		local headerLbl = Instance.new("TextLabel")
+		headerLbl.Name = "HeaderLabel"
+		headerLbl.Size = UDim2.fromScale(0.94, 0.22)
+		headerLbl.Position = UDim2.fromScale(0.03, 0.05)
+		headerLbl.BackgroundTransparency = 1
+		headerLbl.Font = Enum.Font.GothamBlack
+		headerLbl.Text = "◆ MUTATION CODEX"
+		headerLbl.TextColor3 = Color3.fromRGB(220, 75, 255)
+		headerLbl.TextScaled = true
+		headerLbl.Parent = rootBg
+
+		local leaderLbl = Instance.new("TextLabel")
+		leaderLbl.Name = "LeaderLabel"
+		leaderLbl.Size = UDim2.fromScale(0.92, 0.24)
+		leaderLbl.Position = UDim2.fromScale(0.04, 0.29)
+		leaderLbl.BackgroundTransparency = 1
+		leaderLbl.Font = Enum.Font.GothamBold
+		leaderLbl.Text = "◆ ANFÜHRER: KEINE"
+		leaderLbl.TextColor3 = Color3.fromRGB(245, 248, 255)
+		leaderLbl.TextScaled = true
+		leaderLbl.TextTruncate = Enum.TextTruncate.AtEnd
+		leaderLbl.Parent = rootBg
+
+		local totalLbl = Instance.new("TextLabel")
+		totalLbl.Name = "TotalLabel"
+		totalLbl.Size = UDim2.fromScale(0.92, 0.20)
+		totalLbl.Position = UDim2.fromScale(0.04, 0.55)
+		totalLbl.BackgroundTransparency = 1
+		totalLbl.Font = Enum.Font.GothamBold
+		totalLbl.Text = "ZERSTÖRT: 0"
+		totalLbl.TextColor3 = Color3.fromRGB(80, 235, 215)
+		totalLbl.TextScaled = true
+		totalLbl.TextTruncate = Enum.TextTruncate.AtEnd
+		totalLbl.Parent = rootBg
+
+		local bonusLbl = Instance.new("TextLabel")
+		bonusLbl.Name = "BonusLabel"
+		bonusLbl.Size = UDim2.fromScale(0.92, 0.18)
+		bonusLbl.Position = UDim2.fromScale(0.04, 0.77)
+		bonusLbl.BackgroundTransparency = 1
+		bonusLbl.Font = Enum.Font.GothamBold
+		bonusLbl.Text = "MASTERY BONUS: +0%"
+		bonusLbl.TextColor3 = Color3.fromRGB(255, 205, 65)
+		bonusLbl.TextScaled = true
+		bonusLbl.Parent = rootBg
+
+		_mutationCodexRefs = {
+			leaderLabel = leaderLbl,
+			totalLabel = totalLbl,
+			bonusLabel = bonusLbl,
+			rootStroke = rootStroke,
+			light = codexLight,
+		}
+
+		local codexPrompt = Instance.new("ProximityPrompt")
+		codexPrompt.Name = "MutationCodexPrompt"
+		codexPrompt.ActionText = "Codex inspizieren"
+		codexPrompt.ObjectText = "Bazaar Mutation Codex Wall"
+		codexPrompt.MaxActivationDistance = 12
+		codexPrompt.HoldDuration = 0
+		codexPrompt.RequiresLineOfSight = false
+		codexPrompt.Parent = codexScreen
+		local anchorPos = codexScreen.Position
+		codexPrompt.Triggered:Connect(function(player: Player)
+			if not SecurityAudit.isAlive(player) then
+				return
+			end
+			if not _mutationCodexLimiter.consume(player) then
+				return
+			end
+			if not SecurityAudit.isWithinDistance(player, anchorPos, 16, "MutationCodexWall") then
+				return
+			end
+			if _mutationCodexCallback then
+				_mutationCodexCallback(player)
+			end
+		end)
+
+		local codexAssetName = (AssetRegistry.NAMES :: any).BazaarMutationCodexWall
+		if type(codexAssetName) == "string" and AssetRegistry.cloneVisual(codexAssetName, codexCF, codexModel) then
+			_hideModelParts(procCodex)
 		end
 	end
 end
@@ -9241,6 +9457,26 @@ function WorldBuilderService.updateFlashDealDisplay(title: string, bonusText: st
 	end
 end
 
+function WorldBuilderService.setMutationCodexCallback(cb: ((Player) -> ())?): ()
+	_mutationCodexCallback = cb
+end
+
+function WorldBuilderService.updateMutationCodexDisplay(leader: string, total: number, bonusPct: number): ()
+	local refs = _mutationCodexRefs
+	if not refs then
+		return
+	end
+	if refs.leaderLabel.Parent then
+		refs.leaderLabel.Text = "◆ ANFÜHRER: " .. leader
+	end
+	if refs.totalLabel.Parent then
+		refs.totalLabel.Text = string.format("ZERSTÖRT: %d", total)
+	end
+	if refs.bonusLabel.Parent then
+		refs.bonusLabel.Text = string.format("MASTERY BONUS: +%d%%", bonusPct)
+	end
+end
+
 function WorldBuilderService.updatePrestigeSeasonBoard(entries: { PrestigeSeasonEntry }, rushStatus: string?): ()
 	local refs = _prestigeSeasonRefs
 	if not refs then
@@ -9645,6 +9881,7 @@ function WorldBuilderService.init(): ()
 		_endgameCounterLimiter.clear(player)
 		_prestigeSeasonLimiter.clear(player)
 		_flashDealLimiter.clear(player)
+		_mutationCodexLimiter.clear(player)
 	end)
 end
 

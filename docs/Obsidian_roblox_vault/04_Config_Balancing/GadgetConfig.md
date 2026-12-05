@@ -3,12 +3,12 @@ tags: [config, balancing]
 layer: shared
 status: active
 source: src/shared/config/GadgetConfig.luau
-loc: 168
+loc: 171
 ---
 
 # GadgetConfig
 
-> **Layer:** Shared Config / Balancing | **Source:** `src/shared/config/GadgetConfig.luau` | **LOC:** 168 | **Dashboard:** [[00_Dashboard]]
+> **Layer:** Shared Config / Balancing | **Source:** `src/shared/config/GadgetConfig.luau` | **LOC:** 171 | **Dashboard:** [[00_Dashboard]]
 
 ## Dependencies (`require`)
 

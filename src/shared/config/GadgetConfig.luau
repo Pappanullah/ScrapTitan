@@ -34,13 +34,14 @@ local GadgetConfig = {}
 
 GadgetConfig.FUSION_REROLL_COST = 350
 
-GadgetConfig.GADGET_ORDER = table.freeze({
+local gadgetOrder: { GadgetId } = {
 	"GrappleHook",
 	"EmpGrenade",
 	"SmokeLauncher",
 	"HoloDecoy",
 	"MagnetDrone",
-}) :: { GadgetId }
+}
+GadgetConfig.GADGET_ORDER = table.freeze(gadgetOrder)
 
 GadgetConfig.GADGETS = table.freeze({
 	GrappleHook = table.freeze({
@@ -95,11 +96,12 @@ GadgetConfig.GADGETS = table.freeze({
 	}),
 }) :: { [GadgetId]: GadgetDef }
 
-GadgetConfig.DEFENSE_ORDER = table.freeze({
+local defenseOrder: { DefenseId } = {
 	"StunTurret",
 	"TripLaser",
 	"VaultSocket",
-}) :: { DefenseId }
+}
+GadgetConfig.DEFENSE_ORDER = table.freeze(defenseOrder)
 
 GadgetConfig.DEFENSES = table.freeze({
 	StunTurret = table.freeze({
@@ -125,11 +127,12 @@ GadgetConfig.DEFENSES = table.freeze({
 	}),
 }) :: { [DefenseId]: DefenseDef }
 
-GadgetConfig.QUEST_ORDER = table.freeze({
+local questOrder: { QuestId } = {
 	"CutParts8",
 	"StealCore1",
 	"SurviveAlarm1",
-}) :: { QuestId }
+}
+GadgetConfig.QUEST_ORDER = table.freeze(questOrder)
 
 GadgetConfig.QUESTS = table.freeze({
 	CutParts8 = table.freeze({

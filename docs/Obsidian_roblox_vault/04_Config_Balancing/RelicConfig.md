@@ -3,12 +3,12 @@ tags: [config, balancing]
 layer: shared
 status: active
 source: src/shared/config/RelicConfig.luau
-loc: 103
+loc: 124
 ---
 
 # RelicConfig
 
-> **Layer:** Shared Config / Balancing | **Source:** `src/shared/config/RelicConfig.luau` | **LOC:** 103 | **Dashboard:** [[00_Dashboard]]
+> **Layer:** Shared Config / Balancing | **Source:** `src/shared/config/RelicConfig.luau` | **LOC:** 124 | **Dashboard:** [[00_Dashboard]]
 
 ## Dependencies (`require`)
 

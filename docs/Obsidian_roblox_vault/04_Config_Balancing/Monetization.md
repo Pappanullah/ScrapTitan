@@ -3,12 +3,12 @@ tags: [config, balancing]
 layer: shared
 status: active
 source: src/shared/config/Monetization.luau
-loc: 180
+loc: 183
 ---
 
 # Monetization
 
-> **Layer:** Shared Config / Balancing | **Source:** `src/shared/config/Monetization.luau` | **LOC:** 180 | **Dashboard:** [[00_Dashboard]]
+> **Layer:** Shared Config / Balancing | **Source:** `src/shared/config/Monetization.luau` | **LOC:** 183 | **Dashboard:** [[00_Dashboard]]
 
 ## Dependencies (`require`)
 

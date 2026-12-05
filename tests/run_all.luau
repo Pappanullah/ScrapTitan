@@ -35,10 +35,25 @@ local function basename(path: string): string
 	return name or path
 end
 
+local function getIndentWidth(line: string): number
+	local ws = string.match(line, "^([ \t]*)") or ""
+	local width = 0
+	for i = 1, #ws do
+		local ch = string.sub(ws, i, i)
+		width += if ch == "\t" then 4 else 1
+	end
+	return width
+end
+
+local function isBlankOrComment(line: string): boolean
+	local trimmed = string.match(line, "^[ \t]*(.-)[ \t]*$") or ""
+	return trimmed == "" or string.sub(trimmed, 1, 2) == "--"
+end
+
 local luauFiles: { string } = {}
 collectLuauFiles("src", luauFiles)
 
--- 1. AssetRegistry.luau 1:1 parity against assets/blender/exports/*.fbx (fbxCount >= 102)
+-- 1. AssetRegistry.luau 1:1 parity against assets/blender/exports/*.fbx (fbxCount >= 107)
 do
 	local checkName = "1. AssetRegistry <-> FBX parity"
 	local fbxDir = "assets/blender/exports"
@@ -62,7 +77,8 @@ do
 		end
 
 		local registrySrc = fs.readFile(registryPath)
-		local namesBlock = string.match(registrySrc, "AssetRegistry%.NAMES%s*=%s*table%.freeze%({(.-)}%)")
+		local namesBlock =
+			string.match(registrySrc, "AssetRegistry%.NAMES%s*=%s*table%.freeze%({(.-)}%)")
 		if not namesBlock then
 			recordFail(checkName, "Could not parse AssetRegistry.NAMES block")
 		else
@@ -91,8 +107,8 @@ do
 			end
 			table.sort(orphansInReg)
 
-			if fbxCount < 102 then
-				recordFail(checkName, string.format("fbxCount=%d (expected >= 102)", fbxCount))
+			if fbxCount < 107 then
+				recordFail(checkName, string.format("fbxCount=%d (expected >= 107)", fbxCount))
 			elseif #missingInReg > 0 or #orphansInReg > 0 then
 				recordFail(
 					checkName,
@@ -105,7 +121,14 @@ do
 					)
 				)
 			else
-				recordPass(checkName, string.format("fbxCount=%d, regCount=%d, 0 missing, 0 orphans", fbxCount, regCount))
+				recordPass(
+					checkName,
+					string.format(
+						"fbxCount=%d, regCount=%d, 0 missing, 0 orphans",
+						fbxCount,
+						regCount
+					)
+				)
 			end
 		end
 	end
@@ -123,9 +146,19 @@ do
 		end
 	end
 	if #missingStrict > 0 then
-		recordFail(checkName, string.format("%d file(s) missing '--!strict' on line 1: %s", #missingStrict, table.concat(missingStrict, ", ")))
+		recordFail(
+			checkName,
+			string.format(
+				"%d file(s) missing '--!strict' on line 1: %s",
+				#missingStrict,
+				table.concat(missingStrict, ", ")
+			)
+		)
 	else
-		recordPass(checkName, string.format("All %d .luau files under src/ start with --!strict", #luauFiles))
+		recordPass(
+			checkName,
+			string.format("All %d .luau files under src/ start with --!strict", #luauFiles)
+		)
 	end
 end
 
@@ -147,7 +180,14 @@ do
 		end
 	end
 	if #hits > 0 then
-		recordFail(checkName, string.format("%d file(s) contain rbxassetid:// outside whitelist: %s", #hits, table.concat(hits, ", ")))
+		recordFail(
+			checkName,
+			string.format(
+				"%d file(s) contain rbxassetid:// outside whitelist: %s",
+				#hits,
+				table.concat(hits, ", ")
+			)
+		)
 	else
 		recordPass(checkName, "0 rbxassetid:// hits outside Asphalt whitelist")
 	end
@@ -173,10 +213,17 @@ do
 	else
 		local src = fs.readFile(worldBuilderPath)
 		for line in string.gmatch(src, "[^\r\n]+") do
-			if string.find(line, "require(", 1, true) and string.find(line, "script.Parent", 1, true) then
-				local mod = string.match(line, 'WaitForChild%("([^"]+)"%)') or string.match(line, "script%.Parent%.([%w_]+)")
+			if
+				string.find(line, "require(", 1, true)
+				and string.find(line, "script.Parent", 1, true)
+			then
+				local mod = string.match(line, 'WaitForChild%("([^"]+)"%)')
+					or string.match(line, "script%.Parent%.([%w_]+)")
 				if mod and not allowedWorldBuilderPeers[mod] then
-					table.insert(violations, string.format("WorldBuilderService requires disallowed service '%s'", mod))
+					table.insert(
+						violations,
+						string.format("WorldBuilderService requires disallowed service '%s'", mod)
+					)
 				end
 			end
 		end
@@ -187,7 +234,10 @@ do
 	else
 		local src = fs.readFile(dockTrophyPath)
 		for line in string.gmatch(src, "[^\r\n]+") do
-			if string.find(line, "require(", 1, true) and string.find(line, "SalvageService", 1, true) then
+			if
+				string.find(line, "require(", 1, true)
+				and string.find(line, "SalvageService", 1, true)
+			then
 				table.insert(violations, "DockTrophyService requires SalvageService")
 			end
 		end
@@ -245,7 +295,8 @@ do
 				if nextCh == "%" then
 					i += 2
 				else
-					local specStart, specEnd = string.find(fmt, "^[-+ #0-9.*]*[cdiouxXeEfgGqs%%]", i + 1)
+					local specStart, specEnd =
+						string.find(fmt, "^[-+ #0-9.*]*[cdiouxXeEfgGqs%%]", i + 1)
 					if not specStart or not specEnd then
 						return string.sub(fmt, i, math.min(len, i + 12))
 					end
@@ -304,9 +355,19 @@ do
 	end
 
 	if #badFormats > 0 then
-		recordFail(checkName, string.format("%d unescaped %% in string.format: %s", #badFormats, table.concat(badFormats, ", ")))
+		recordFail(
+			checkName,
+			string.format(
+				"%d unescaped %% in string.format: %s",
+				#badFormats,
+				table.concat(badFormats, ", ")
+			)
+		)
 	else
-		recordPass(checkName, string.format("0 unescaped %% in string.format across %d files", #luauFiles))
+		recordPass(
+			checkName,
+			string.format("0 unescaped %% in string.format across %d files", #luauFiles)
+		)
 	end
 end
 
@@ -319,21 +380,6 @@ do
 		"src/server/services/WorldBuilderService.luau",
 		"src/client/controllers/AudioEngineController.luau",
 	}
-
-	local function getIndentWidth(line: string): number
-		local ws = string.match(line, "^([ \t]*)") or ""
-		local width = 0
-		for i = 1, #ws do
-			local ch = string.sub(ws, i, i)
-			width += if ch == "\t" then 4 else 1
-		end
-		return width
-	end
-
-	local function isBlankOrComment(line: string): boolean
-		local trimmed = string.match(line, "^[ \t]*(.-)[ \t]*$") or ""
-		return trimmed == "" or string.sub(trimmed, 1, 2) == "--"
-	end
 
 	local violations: { string } = {}
 	local checkedBlocks = 0
@@ -353,7 +399,10 @@ do
 
 				if not inLoopBlock then
 					if
-						(string.find(codePart, "RenderStepped", 1, true) or string.find(codePart, "Heartbeat", 1, true))
+						(
+							string.find(codePart, "RenderStepped", 1, true)
+							or string.find(codePart, "Heartbeat", 1, true)
+						)
 						and string.find(codePart, ":Connect(", 1, true)
 						and string.find(codePart, "function", 1, true)
 					then
@@ -375,9 +424,14 @@ do
 					if not isBlankOrComment(rawLine) then
 						local indent = getIndentWidth(rawLine)
 						local trimmed = string.match(codePart, "^[ \t]*(.-)[ \t]*$") or ""
-						if indent <= blockIndent and string.match(trimmed, "^end%b()") or (indent <= blockIndent and trimmed == "end") then
-							inLoopBlock = false
-						elseif indent <= blockIndent and string.match(trimmed, "^end[,;)]") then
+						if
+							indent <= blockIndent
+							and (
+								string.match(trimmed, "^end%b()")
+								or trimmed == "end"
+								or string.match(trimmed, "^end[,;)]")
+							)
+						then
 							inLoopBlock = false
 						end
 					end
@@ -387,11 +441,21 @@ do
 	end
 
 	if #violations > 0 then
-		recordFail(checkName, string.format("%d violation(s): %s", #violations, table.concat(violations, ", ")))
+		recordFail(
+			checkName,
+			string.format("%d violation(s): %s", #violations, table.concat(violations, ", "))
+		)
 	elseif checkedBlocks == 0 then
 		recordFail(checkName, "0 RenderStepped/Heartbeat blocks found")
 	else
-		recordPass(checkName, string.format("0 GetDescendants() hits across %d RenderStepped/Heartbeat blocks in %d files", checkedBlocks, #targetFiles))
+		recordPass(
+			checkName,
+			string.format(
+				"0 GetDescendants() hits across %d RenderStepped/Heartbeat blocks in %d files",
+				checkedBlocks,
+				#targetFiles
+			)
+		)
 	end
 end
 
@@ -415,13 +479,23 @@ do
 				poolCount += 1
 				local val = tonumber(valStr)
 				if not val or val > 24 then
-					table.insert(violations, string.format("%s=%s (line %d)", constName, valStr, lineNum))
+					table.insert(
+						violations,
+						string.format("%s=%s (line %d)", constName, valStr, lineNum)
+					)
 				end
 			end
 		end
 
 		if #violations > 0 then
-			recordFail(checkName, string.format("%d constant(s) > 24: %s", #violations, table.concat(violations, ", ")))
+			recordFail(
+				checkName,
+				string.format(
+					"%d constant(s) > 24: %s",
+					#violations,
+					table.concat(violations, ", ")
+				)
+			)
 		elseif poolCount == 0 then
 			recordFail(checkName, "No MAX_* constants found in " .. vfxPath)
 		else
@@ -448,7 +522,7 @@ do
 
 		for i, rawLine in lines do
 			local codePart = string.match(rawLine, "^(.-)%-%-.*$") or rawLine
-			if string.match(codePart, 'Instance%.new%s*%(%s*["\']SurfaceGui["\']%s*%)') then
+			if string.match(codePart, "Instance%.new%s*%(%s*[\"']SurfaceGui[\"']%s*%)") then
 				guiCount += 1
 				local varName = string.match(codePart, "([%w_]+)%s*=%s*Instance%.new%s*%(")
 				if not varName then
@@ -458,7 +532,12 @@ do
 					local maxLookahead = math.min(#lines, i + 25)
 					for j = i + 1, maxLookahead do
 						local nextCode = string.match(lines[j], "^(.-)%-%-.*$") or lines[j]
-						if string.match(nextCode, "%f[%w_]" .. varName .. "%.LightInfluence%s*=%s*0%f[%D]") then
+						if
+							string.match(
+								nextCode,
+								"%f[%w_]" .. varName .. "%.LightInfluence%s*=%s*0%f[%D]"
+							)
+						then
 							foundLightInfluence = true
 							break
 						end
@@ -467,18 +546,222 @@ do
 						end
 					end
 					if not foundLightInfluence then
-						table.insert(violations, string.format("line %d (%s missing LightInfluence = 0)", i, varName))
+						table.insert(
+							violations,
+							string.format("line %d (%s missing LightInfluence = 0)", i, varName)
+						)
 					end
 				end
 			end
 		end
 
 		if #violations > 0 then
-			recordFail(checkName, string.format("%d SurfaceGui(s) missing LightInfluence = 0: %s", #violations, table.concat(violations, ", ")))
+			recordFail(
+				checkName,
+				string.format(
+					"%d SurfaceGui(s) missing LightInfluence = 0: %s",
+					#violations,
+					table.concat(violations, ", ")
+				)
+			)
 		elseif guiCount == 0 then
 			recordFail(checkName, "No SurfaceGui instances found in " .. worldBuilderPath)
 		else
-			recordPass(checkName, string.format("All %d SurfaceGui instances set LightInfluence = 0", guiCount))
+			recordPass(
+				checkName,
+				string.format("All %d SurfaceGui instances set LightInfluence = 0", guiCount)
+			)
+		end
+	end
+end
+
+-- 10. Every rbxassetid:// in AsphaltPbrAssets.luau & AsphaltAudioAssets.luau exists in assets/asphalt_generated/asphalt.luau
+do
+	local checkName = "10. Asphalt asset IDs exist in asphalt.luau"
+	local asphaltPath = "assets/asphalt_generated/asphalt.luau"
+	local configPaths = {
+		"src/shared/config/AsphaltPbrAssets.luau",
+		"src/shared/config/AsphaltAudioAssets.luau",
+	}
+
+	if not fs.isFile(asphaltPath) then
+		recordFail(checkName, "Missing " .. asphaltPath)
+	else
+		local asphaltSrc = fs.readFile(asphaltPath)
+		local validIds: { [string]: boolean } = {}
+		local validCount = 0
+		for id in string.gmatch(asphaltSrc, "rbxassetid://[%w_]+") do
+			if not validIds[id] then
+				validIds[id] = true
+				validCount += 1
+			end
+		end
+
+		local missingFile = false
+		local staleHits: { string } = {}
+		local checkedCount = 0
+
+		for _, cfgPath in configPaths do
+			if not fs.isFile(cfgPath) then
+				recordFail(checkName, "Missing " .. cfgPath)
+				missingFile = true
+				break
+			end
+			local cfgSrc = fs.readFile(cfgPath)
+			for id in string.gmatch(cfgSrc, "rbxassetid://[%w_]+") do
+				checkedCount += 1
+				if not validIds[id] then
+					table.insert(staleHits, string.format("%s (%s)", id, basename(cfgPath)))
+				end
+			end
+		end
+
+		if not missingFile then
+			if validCount == 0 then
+				recordFail(checkName, "No rbxassetid:// entries found in " .. asphaltPath)
+			elseif checkedCount == 0 then
+				recordFail(checkName, "No rbxassetid:// entries found in Asphalt config files")
+			elseif #staleHits > 0 then
+				recordFail(
+					checkName,
+					string.format(
+						"%d hallucinated/stale ID(s): %s",
+						#staleHits,
+						table.concat(staleHits, ", ")
+					)
+				)
+			else
+				recordPass(
+					checkName,
+					string.format(
+						"All %d referenced IDs verified against %d Asphalt entries",
+						checkedCount,
+						validCount
+					)
+				)
+			end
+		end
+	end
+end
+
+-- 11. Every ProximityPrompt .Triggered:Connect handler in WorldBuilderService.luau checks SecurityAudit.isAlive and SecurityAudit.isWithinDistance
+do
+	local checkName = "11. WorldBuilderService ProximityPrompt SecurityAudit guards"
+	local worldBuilderPath = "src/server/services/WorldBuilderService.luau"
+	if not fs.isFile(worldBuilderPath) then
+		recordFail(checkName, "Missing " .. worldBuilderPath)
+	else
+		local src = fs.readFile(worldBuilderPath)
+		local violations: { string } = {}
+		local promptCount = 0
+		local inHandler = false
+		local handlerIndent = 0
+		local handlerStartLine = 0
+		local hasIsAlive = false
+		local hasIsWithinDistance = false
+		local lineNum = 0
+
+		for rawLine in string.gmatch(src .. "\n", "([^\r\n]*)\r?\n") do
+			lineNum += 1
+			local codePart = string.match(rawLine, "^(.-)%-%-.*$") or rawLine
+
+			if not inHandler then
+				if
+					string.find(codePart, ".Triggered:Connect(", 1, true)
+					and string.find(codePart, "function", 1, true)
+				then
+					promptCount += 1
+					handlerStartLine = lineNum
+					handlerIndent = getIndentWidth(rawLine)
+					hasIsAlive = string.find(codePart, "SecurityAudit.isAlive", 1, true) ~= nil
+					hasIsWithinDistance = string.find(
+						codePart,
+						"SecurityAudit.isWithinDistance",
+						1,
+						true
+					) ~= nil
+					if string.match(codePart, "end%)%s*$") then
+						if not hasIsAlive or not hasIsWithinDistance then
+							local missing: { string } = {}
+							if not hasIsAlive then
+								table.insert(missing, "isAlive")
+							end
+							if not hasIsWithinDistance then
+								table.insert(missing, "isWithinDistance")
+							end
+							table.insert(
+								violations,
+								string.format(
+									"line %d (missing %s)",
+									handlerStartLine,
+									table.concat(missing, "+")
+								)
+							)
+						end
+					else
+						inHandler = true
+					end
+				end
+			else
+				if string.find(codePart, "SecurityAudit.isAlive", 1, true) then
+					hasIsAlive = true
+				end
+				if string.find(codePart, "SecurityAudit.isWithinDistance", 1, true) then
+					hasIsWithinDistance = true
+				end
+				if not isBlankOrComment(rawLine) then
+					local indent = getIndentWidth(rawLine)
+					local trimmed = string.match(codePart, "^[ \t]*(.-)[ \t]*$") or ""
+					if
+						indent <= handlerIndent
+						and (
+							string.match(trimmed, "^end%b()")
+							or trimmed == "end"
+							or string.match(trimmed, "^end[,;)]")
+						)
+					then
+						if not hasIsAlive or not hasIsWithinDistance then
+							local missing: { string } = {}
+							if not hasIsAlive then
+								table.insert(missing, "isAlive")
+							end
+							if not hasIsWithinDistance then
+								table.insert(missing, "isWithinDistance")
+							end
+							table.insert(
+								violations,
+								string.format(
+									"line %d (missing %s)",
+									handlerStartLine,
+									table.concat(missing, "+")
+								)
+							)
+						end
+						inHandler = false
+					end
+				end
+			end
+		end
+
+		if #violations > 0 then
+			recordFail(
+				checkName,
+				string.format(
+					"%d ProximityPrompt handler(s) missing guards: %s",
+					#violations,
+					table.concat(violations, ", ")
+				)
+			)
+		elseif promptCount == 0 then
+			recordFail(checkName, "No .Triggered:Connect handlers found in " .. worldBuilderPath)
+		else
+			recordPass(
+				checkName,
+				string.format(
+					"All %d ProximityPrompt handlers check isAlive & isWithinDistance",
+					promptCount
+				)
+			)
 		end
 	end
 end

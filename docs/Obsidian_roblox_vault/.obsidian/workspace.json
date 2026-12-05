@@ -201,6 +201,7 @@
   },
   "active": "57d09ff2ebf916f1",
   "lastOpenFiles": [
+    "01_Services/MutationMasteryService.md",
     "01_Services/FlashDealService.md",
     "01_Services/FinisherChainService.md",
     "04_Config_Balancing/AsphaltAudioAssets.md",
@@ -226,7 +227,6 @@
     "03_Remotes/BossAttackTelegraph.md",
     "03_Remotes/AuctionUpdate.md",
     "03_Remotes/AuctionBid.md",
-    "03_Remotes/AerialBoostState.md",
     "Unbenannt"
   ]
 }
