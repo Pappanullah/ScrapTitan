@@ -714,6 +714,141 @@ local function _initFinisherChainBadge(screenGui: ScreenGui, onLayoutNeeded: (()
 	)
 end
 
+local _flashDealConns: { RBXScriptConnection } = {}
+
+-- O51: Gekapselter Helper außerhalb MainHud.init() (schützt Luau 200-Register-Limit)
+local function _initFlashDealTicker(screenGui: ScreenGui): ()
+	for _, conn in ipairs(_flashDealConns) do
+		conn:Disconnect()
+	end
+	table.clear(_flashDealConns)
+
+	local tickerPill = Instance.new("Frame")
+	tickerPill.Name = "FlashDealTickerPill"
+	tickerPill.Position = UDim2.fromOffset(274, 58)
+	tickerPill.Size = UDim2.fromOffset(380, 28)
+	tickerPill.BackgroundColor3 = UiTheme.COLORS.BG_GLASS
+	tickerPill.BackgroundTransparency = 0.08
+	tickerPill.Visible = false
+	tickerPill.ZIndex = 12
+	tickerPill.Parent = screenGui
+	Instance.new("UICorner", tickerPill).CornerRadius = UiTheme.RADII.MD
+
+	local tickerStroke = Instance.new("UIStroke")
+	tickerStroke.Color = UiTheme.COLORS.ACCENT_GOLD
+	tickerStroke.Thickness = UiTheme.STROKES.ACCENT
+	tickerStroke.Transparency = 0.12
+	tickerStroke.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+	tickerStroke.Parent = tickerPill
+
+	local tickerLabel = Instance.new("TextLabel")
+	tickerLabel.Name = "FlashDealTickerLabel"
+	tickerLabel.Size = UDim2.new(1, -16, 1, 0)
+	tickerLabel.Position = UDim2.fromOffset(8, 0)
+	tickerLabel.BackgroundTransparency = 1
+	tickerLabel.Font = Enum.Font.GothamBlack
+	tickerLabel.TextSize = 12
+	tickerLabel.TextScaled = false
+	tickerLabel.TextColor3 = UiTheme.COLORS.ACCENT_GOLD
+	tickerLabel.TextXAlignment = Enum.TextXAlignment.Left
+	tickerLabel.TextTruncate = Enum.TextTruncate.AtEnd
+	tickerLabel.Text = ""
+	tickerLabel.ZIndex = 13
+	tickerLabel.Parent = tickerPill
+
+	local activeTitle = ""
+	local activeBonusText = ""
+	local activeUntil = 0
+	local lastDisplayedSec = -1
+
+	local function _getRemaining(untilTime: number): number
+		if untilTime <= 0 then
+			return 0
+		end
+		local now = if untilTime > 1_000_000_000 then Workspace:GetServerTimeNow() else os.clock()
+		return math.max(0, untilTime - now)
+	end
+
+	local function _formatTickerText(title: string, bonusText: string, wholeSecs: number): string
+		local mins = math.floor(wholeSecs / 60)
+		local secs = wholeSecs % 60
+		local timerStr = string.format("%02d:%02d", mins, secs)
+		if bonusText ~= "" then
+			return string.format("◈ FLASH DEAL: %s — %s (%s)", title, bonusText, timerStr)
+		end
+		return string.format("◈ FLASH DEAL: %s (%s)", title, timerStr)
+	end
+
+	local function _syncFlashDealTicker(): ()
+		if not tickerPill.Parent then
+			return
+		end
+
+		local titleAttr = Workspace:GetAttribute("FlashDealTitle")
+		local bonusAttr = Workspace:GetAttribute("FlashDealBonusText")
+		local untilAttr = Workspace:GetAttribute("FlashDealUntil")
+
+		local nextTitle = if type(titleAttr) == "string" then titleAttr else ""
+		local nextBonus = if type(bonusAttr) == "string" then bonusAttr else ""
+		local nextUntil = if type(untilAttr) == "number" then untilAttr else 0
+		local rem = _getRemaining(nextUntil)
+
+		if nextTitle ~= "" and rem > 0 then
+			activeTitle = nextTitle
+			activeBonusText = nextBonus
+			activeUntil = nextUntil
+			local wholeSecs = math.max(0, math.floor(rem))
+			lastDisplayedSec = wholeSecs
+			tickerLabel.Text = _formatTickerText(activeTitle, activeBonusText, wholeSecs)
+			tickerPill.Visible = true
+		else
+			activeTitle = ""
+			activeBonusText = ""
+			activeUntil = 0
+			lastDisplayedSec = -1
+			tickerLabel.Text = ""
+			tickerPill.Visible = false
+		end
+	end
+
+	_syncFlashDealTicker()
+	table.insert(
+		_flashDealConns,
+		Workspace:GetAttributeChangedSignal("FlashDealTitle"):Connect(_syncFlashDealTicker)
+	)
+	table.insert(
+		_flashDealConns,
+		Workspace:GetAttributeChangedSignal("FlashDealBonusText"):Connect(_syncFlashDealTicker)
+	)
+	table.insert(
+		_flashDealConns,
+		Workspace:GetAttributeChangedSignal("FlashDealUntil"):Connect(_syncFlashDealTicker)
+	)
+	table.insert(
+		_flashDealConns,
+		RunService.Heartbeat:Connect(function()
+			if not tickerPill.Visible or not tickerPill.Parent then
+				return
+			end
+			local rem = _getRemaining(activeUntil)
+			if rem <= 0 then
+				activeTitle = ""
+				activeBonusText = ""
+				activeUntil = 0
+				lastDisplayedSec = -1
+				tickerLabel.Text = ""
+				tickerPill.Visible = false
+				return
+			end
+			local wholeSecs = math.max(0, math.floor(rem))
+			if wholeSecs ~= lastDisplayedSec then
+				lastDisplayedSec = wholeSecs
+				tickerLabel.Text = _formatTickerText(activeTitle, activeBonusText, wholeSecs)
+			end
+		end)
+	)
+end
+
 function MainHud.init(
 	onCutHoldChanged: (boolean) -> (),
 	onSnatchPressed: () -> (),
@@ -2260,6 +2395,7 @@ function MainHud.init(
 			_layoutTopBanners()
 		end
 	end)
+	_initFlashDealTicker(screenGui)
 
 	-- 2. Top Left: Player Card (Cash, Combo, Gewicht, Schild, Drop) — unterhalb Roblox Topbar
 	local statsFrame = Instance.new("Frame")

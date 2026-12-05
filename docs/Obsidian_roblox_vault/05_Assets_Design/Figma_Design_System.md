@@ -53,8 +53,8 @@ figma_file: JuubDfACDqANXvU8ZThQgF
 
 ## Related Design Notes
 
-- [[Blender_Assets_Overview]] — 3D PBR Blender pipeline (102 `.fbx` hero assets)
-- [[06_Overhaul_Log]] — Visual & UI evolution across Overhauls 18–50
+- [[Blender_Assets_Overview]] — 3D PBR Blender pipeline (104 `.fbx` hero assets)
+- [[06_Overhaul_Log]] — Visual & UI evolution across Overhauls 18–51
 
 ## Overhaul 35 — Full Modal Suite & Tactical Radar Polish
 
@@ -117,4 +117,8 @@ figma_file: JuubDfACDqANXvU8ZThQgF
 ## Overhaul 50 — Finisher-Chain Badge HUD
 
 - **Finisher-Chain Telemetry Badge:** Added module-level `_initFinisherChainBadge` in [[MainHud]] (`0` new `init()` locals, `BG_GLASS`, `ACCENT_AMBER`/`ACCENT_MAGENTA`/`ACCENT_GOLD`, whitelist glyphs `⚡`/`★`, escaped `%%`) integrated cleanly into `_layoutTopBanners` and `1920x477` side-dock fallback.
+
+## Overhaul 51 — Bazaar Flash-Deal Ticker HUD
+
+- **Flash-Deal Ticker Pill:** Added module-level `_initFlashDealTicker` in [[MainHud]] (`0` new `init()` locals, `FlashDealTickerPill` at `(274, 58)` `380x28`, `BG_GLASS`, `ACCENT_GOLD`, `TextTruncate.AtEnd`, `0 px` overlap on `16:9` & `1920x477`).
 

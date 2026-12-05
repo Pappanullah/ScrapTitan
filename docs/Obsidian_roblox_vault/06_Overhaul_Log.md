@@ -4,9 +4,14 @@ layer: docs
 status: active
 ---
 
-# ScrapTitan Overhaul Log (18–50)
+# ScrapTitan Overhaul Log (18–51)
 
-> Chronological architecture log of AAA Overhauls 18 through 50. Return to [[00_Dashboard]].
+> Chronological architecture log of AAA Overhauls 18 through 51. Return to [[00_Dashboard]].
+
+## Overhaul 51 — Bazaar Flash-Deal Live-Ops Kiosk, 9-Check Lune Suite & 104 Blender PBR Assets
+- **Bazaar Flash-Deals Live-Ops System:** Added [[FlashDealService]] (`900s` rotation, `OVERCLOCKED CUTTER SURGE` / `MAGNETIC SALVAGE RUSH` / `CRATE BONUS DROP`, single-claim per rotation via [[PlayerDataService]]), diegetic `BazaarFlashDealKiosk` (`FlashDealGui` `LightInfluence = 0`, `FlashDealPrompt` with `SecurityAudit` & `_flashDealLimiter`) in [[WorldBuilderService]], `_initFlashDealTicker` in [[MainHud]], and `O51_SMOKE_PASS` in [[AdminTestService]].
+- **9-Check Lune Suite & Build Verification:** Extended `tests/run_all.luau` to `9/9` checks (added `0 GetDescendants()` in frame loops, `MAX_* <= 24`, and `SurfaceGui.LightInfluence = 0`) and verified `rojo build` (`0` errors).
+- **104 Blender PBR Assets:** Exported `BazaarFlashDealKiosk.fbx` and `DockPrestigeTrophyPedestal.fbx` via headless Blender 5.3 (`104` `.fbx` total, 104/104 parity in [[AssetRegistry]]).
 
 ## Overhaul 50 — MILESTONE 50: Weakpoint Finisher-Chain, Asphalt SFX Wave 2, Luau-LSP Config Hardening & 102 Blender PBR Assets
 - **Weakpoint Finisher-Chain System:** Added [[FinisherChainService]] (`10.0s` window, `0..5` stacks, `+8%` crit / `+6%` cash per stack, `⚡ APEX FINISHER CHAIN ×5! +40% CRIT` at max), wired into [[SalvageService]], diegetic `PitChainResonancePylon_1..2` (`ChainPylonGui` `LightInfluence = 0`) in [[WorldBuilderService]], `_initFinisherChainBadge` in [[MainHud]], IIFE-encapsulated `FinisherChainRing` pool (`MAX_FINISHER_CHAIN_RINGS = 8 <= 24`) in [[CombatVfxController]], and `O50_SMOKE_PASS` in [[AdminTestService]].

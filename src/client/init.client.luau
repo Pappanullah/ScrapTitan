@@ -60,4 +60,4 @@ MainHud.init(
 	end
 )
 
-print(string.format("[ScrapTitan/Client] %s v%s — Overhaul 50 Finisher-Chain HUD/VFX, Asphalt SFX Wave 2 & 102 Blender Assets bereit.", GameInfo.NAME, GameInfo.VERSION))
+print(string.format("[ScrapTitan/Client] %s v%s — Overhaul 51 Bazaar Flash-Deal Ticker HUD, 9-Check Lune Suite & 104 Blender Assets bereit.", GameInfo.NAME, GameInfo.VERSION))

@@ -38,7 +38,7 @@ end
 local luauFiles: { string } = {}
 collectLuauFiles("src", luauFiles)
 
--- 1. AssetRegistry.luau 1:1 parity against assets/blender/exports/*.fbx (fbxCount >= 99)
+-- 1. AssetRegistry.luau 1:1 parity against assets/blender/exports/*.fbx (fbxCount >= 102)
 do
 	local checkName = "1. AssetRegistry <-> FBX parity"
 	local fbxDir = "assets/blender/exports"
@@ -91,8 +91,8 @@ do
 			end
 			table.sort(orphansInReg)
 
-			if fbxCount < 99 then
-				recordFail(checkName, string.format("fbxCount=%d (expected >= 99)", fbxCount))
+			if fbxCount < 102 then
+				recordFail(checkName, string.format("fbxCount=%d (expected >= 102)", fbxCount))
 			elseif #missingInReg > 0 or #orphansInReg > 0 then
 				recordFail(
 					checkName,
@@ -307,6 +307,179 @@ do
 		recordFail(checkName, string.format("%d unescaped %% in string.format: %s", #badFormats, table.concat(badFormats, ", ")))
 	else
 		recordPass(checkName, string.format("0 unescaped %% in string.format across %d files", #luauFiles))
+	end
+end
+
+-- 7. 0 GetDescendants() calls inside RenderStepped or Heartbeat blocks across hot-path scripts
+do
+	local checkName = "7. 0 GetDescendants() in RenderStepped/Heartbeat"
+	local targetFiles = {
+		"src/client/ui/MainHud.luau",
+		"src/client/controllers/CombatVfxController.luau",
+		"src/server/services/WorldBuilderService.luau",
+		"src/client/controllers/AudioEngineController.luau",
+	}
+
+	local function getIndentWidth(line: string): number
+		local ws = string.match(line, "^([ \t]*)") or ""
+		local width = 0
+		for i = 1, #ws do
+			local ch = string.sub(ws, i, i)
+			width += if ch == "\t" then 4 else 1
+		end
+		return width
+	end
+
+	local function isBlankOrComment(line: string): boolean
+		local trimmed = string.match(line, "^[ \t]*(.-)[ \t]*$") or ""
+		return trimmed == "" or string.sub(trimmed, 1, 2) == "--"
+	end
+
+	local violations: { string } = {}
+	local checkedBlocks = 0
+
+	for _, path in targetFiles do
+		if not fs.isFile(path) then
+			table.insert(violations, "Missing " .. path)
+		else
+			local src = fs.readFile(path)
+			local inLoopBlock = false
+			local blockIndent = 0
+			local lineNum = 0
+
+			for rawLine in string.gmatch(src .. "\n", "([^\r\n]*)\r?\n") do
+				lineNum += 1
+				local codePart = string.match(rawLine, "^(.-)%-%-.*$") or rawLine
+
+				if not inLoopBlock then
+					if
+						(string.find(codePart, "RenderStepped", 1, true) or string.find(codePart, "Heartbeat", 1, true))
+						and string.find(codePart, ":Connect(", 1, true)
+						and string.find(codePart, "function", 1, true)
+					then
+						checkedBlocks += 1
+						local indent = getIndentWidth(rawLine)
+						if string.find(codePart, "GetDescendants", 1, true) then
+							table.insert(violations, string.format("%s:%d", path, lineNum))
+						end
+						-- Handle single-line callbacks like `:Connect(function() ... end)`
+						if not string.match(codePart, "end%)%s*$") then
+							inLoopBlock = true
+							blockIndent = indent
+						end
+					end
+				else
+					if string.find(codePart, "GetDescendants", 1, true) then
+						table.insert(violations, string.format("%s:%d", path, lineNum))
+					end
+					if not isBlankOrComment(rawLine) then
+						local indent = getIndentWidth(rawLine)
+						local trimmed = string.match(codePart, "^[ \t]*(.-)[ \t]*$") or ""
+						if indent <= blockIndent and string.match(trimmed, "^end%b()") or (indent <= blockIndent and trimmed == "end") then
+							inLoopBlock = false
+						elseif indent <= blockIndent and string.match(trimmed, "^end[,;)]") then
+							inLoopBlock = false
+						end
+					end
+				end
+			end
+		end
+	end
+
+	if #violations > 0 then
+		recordFail(checkName, string.format("%d violation(s): %s", #violations, table.concat(violations, ", ")))
+	elseif checkedBlocks == 0 then
+		recordFail(checkName, "0 RenderStepped/Heartbeat blocks found")
+	else
+		recordPass(checkName, string.format("0 GetDescendants() hits across %d RenderStepped/Heartbeat blocks in %d files", checkedBlocks, #targetFiles))
+	end
+end
+
+-- 8. Every MAX_* VFX pool constant in CombatVfxController.luau is strictly <= 24
+do
+	local checkName = "8. CombatVfxController MAX_* pool constants <= 24"
+	local vfxPath = "src/client/controllers/CombatVfxController.luau"
+	if not fs.isFile(vfxPath) then
+		recordFail(checkName, "Missing " .. vfxPath)
+	else
+		local src = fs.readFile(vfxPath)
+		local violations: { string } = {}
+		local poolCount = 0
+		local lineNum = 0
+
+		for rawLine in string.gmatch(src .. "\n", "([^\r\n]*)\r?\n") do
+			lineNum += 1
+			local codePart = string.match(rawLine, "^(.-)%-%-.*$") or rawLine
+			local constName, valStr = string.match(codePart, "local%s+(MAX_[%w_]+)%s*=%s*(%d+)")
+			if constName and valStr then
+				poolCount += 1
+				local val = tonumber(valStr)
+				if not val or val > 24 then
+					table.insert(violations, string.format("%s=%s (line %d)", constName, valStr, lineNum))
+				end
+			end
+		end
+
+		if #violations > 0 then
+			recordFail(checkName, string.format("%d constant(s) > 24: %s", #violations, table.concat(violations, ", ")))
+		elseif poolCount == 0 then
+			recordFail(checkName, "No MAX_* constants found in " .. vfxPath)
+		else
+			recordPass(checkName, string.format("All %d MAX_* pool constants <= 24", poolCount))
+		end
+	end
+end
+
+-- 9. Every SurfaceGui created in WorldBuilderService.luau sets LightInfluence = 0
+do
+	local checkName = "9. WorldBuilderService SurfaceGui LightInfluence = 0"
+	local worldBuilderPath = "src/server/services/WorldBuilderService.luau"
+	if not fs.isFile(worldBuilderPath) then
+		recordFail(checkName, "Missing " .. worldBuilderPath)
+	else
+		local src = fs.readFile(worldBuilderPath)
+		local lines: { string } = {}
+		for rawLine in string.gmatch(src .. "\n", "([^\r\n]*)\r?\n") do
+			table.insert(lines, rawLine)
+		end
+
+		local violations: { string } = {}
+		local guiCount = 0
+
+		for i, rawLine in lines do
+			local codePart = string.match(rawLine, "^(.-)%-%-.*$") or rawLine
+			if string.match(codePart, 'Instance%.new%s*%(%s*["\']SurfaceGui["\']%s*%)') then
+				guiCount += 1
+				local varName = string.match(codePart, "([%w_]+)%s*=%s*Instance%.new%s*%(")
+				if not varName then
+					table.insert(violations, string.format("line %d (unassigned SurfaceGui)", i))
+				else
+					local foundLightInfluence = false
+					local maxLookahead = math.min(#lines, i + 25)
+					for j = i + 1, maxLookahead do
+						local nextCode = string.match(lines[j], "^(.-)%-%-.*$") or lines[j]
+						if string.match(nextCode, "%f[%w_]" .. varName .. "%.LightInfluence%s*=%s*0%f[%D]") then
+							foundLightInfluence = true
+							break
+						end
+						if string.match(nextCode, "local%s+" .. varName .. "%f[^%w_]") then
+							break
+						end
+					end
+					if not foundLightInfluence then
+						table.insert(violations, string.format("line %d (%s missing LightInfluence = 0)", i, varName))
+					end
+				end
+			end
+		end
+
+		if #violations > 0 then
+			recordFail(checkName, string.format("%d SurfaceGui(s) missing LightInfluence = 0: %s", #violations, table.concat(violations, ", ")))
+		elseif guiCount == 0 then
+			recordFail(checkName, "No SurfaceGui instances found in " .. worldBuilderPath)
+		else
+			recordPass(checkName, string.format("All %d SurfaceGui instances set LightInfluence = 0", guiCount))
+		end
 	end
 end
 

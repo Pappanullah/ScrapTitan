@@ -49,6 +49,7 @@ player_removing_cleanup: true
 - [[DockSkinService]]
 - [[DockTrophyService]]
 - [[EmoteService]]
+- [[FlashDealService]]
 - [[GadgetService]]
 - [[HoverboardService]]
 - [[LeaderboardService]]

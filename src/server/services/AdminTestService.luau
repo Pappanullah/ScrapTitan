@@ -19,6 +19,7 @@ local DataService = require(script.Parent:WaitForChild("DataService"))
 local DockService = require(script.Parent:WaitForChild("DockService"))
 local DockTrophyService = require(script.Parent:WaitForChild("DockTrophyService"))
 local FinisherChainService = require(script.Parent:WaitForChild("FinisherChainService"))
+local FlashDealService = require(script.Parent:WaitForChild("FlashDealService"))
 local OverloadPhaseService = require(script.Parent:WaitForChild("OverloadPhaseService"))
 local PlayerDataService = require(script.Parent:WaitForChild("PlayerDataService"))
 local RebirthService = require(script.Parent:WaitForChild("RebirthService"))
@@ -192,6 +193,7 @@ function AdminTestService.runCombatLoopSmokeTest(player: Player): boolean
 		pcall(TitanBossAttackService.resetEndgameAttackState)
 		pcall(BossRushService.resetBossRushState)
 		pcall(FinisherChainService.resetFinisherChainState)
+		pcall(FlashDealService.resetFlashDealState)
 		if type(setSteamManifoldState) == "function" then
 			pcall(setSteamManifoldState, "Idle")
 		end
@@ -714,6 +716,33 @@ function AdminTestService.runCombatLoopSmokeTest(player: Player): boolean
 			)
 		)
 
+		-- Schritt 0p: Overhaul 51 BazaarFlashDealKiosk & FlashDealService prüfen
+		local flashKiosk = Workspace:FindFirstChild("BazaarFlashDealKiosk", true)
+		assert(
+			flashKiosk ~= nil and flashKiosk:IsA("Model"),
+			"Workspace.BazaarFlashDealKiosk fehlt oder ist kein Model"
+		)
+		local flashGui = flashKiosk:FindFirstChild("FlashDealGui", true)
+		assert(
+			flashGui ~= nil and flashGui:IsA("SurfaceGui") and flashGui.LightInfluence == 0,
+			"BazaarFlashDealKiosk.FlashDealGui fehlt oder LightInfluence ~= 0"
+		)
+
+		FlashDealService.rotateFlashDealForTest()
+		local dealTitle = Workspace:GetAttribute("FlashDealTitle")
+		assert(
+			type(dealTitle) == "string" and dealTitle ~= "",
+			string.format("FlashDealTitle nach Rotation leer (ist %s)", tostring(dealTitle))
+		)
+		local dealUntilAttr = Workspace:GetAttribute("FlashDealUntil")
+		local dealUntilNum = if type(dealUntilAttr) == "number" then dealUntilAttr else 0
+		assert(
+			dealUntilNum > os.clock(),
+			string.format("FlashDealUntil <= os.clock() (ist %s)", tostring(dealUntilAttr))
+		)
+
+		FlashDealService.resetFlashDealState()
+
 		-- Schritt 1: Aerial-Fenster-Verlängerung
 		SalvageService.extendAerialWindow(player, 2.2, "BoosterRing")
 
@@ -756,6 +785,7 @@ function AdminTestService.runCombatLoopSmokeTest(player: Player): boolean
 		TitanBossAttackService.resetEndgameAttackState()
 		BossRushService.resetBossRushState()
 		pcall(FinisherChainService.resetFinisherChainState)
+		pcall(FlashDealService.resetFlashDealState)
 		updatePylons("ARENA STANDBY", "SYSTEMS NOMINAL", Color3.fromRGB(0, 235, 255))
 	end)
 
@@ -782,6 +812,7 @@ function AdminTestService.runCombatLoopSmokeTest(player: Player): boolean
 	print("O48_SMOKE_PASS")
 	print("O49_SMOKE_PASS")
 	print("O50_SMOKE_PASS")
+	print("O51_SMOKE_PASS")
 	return true
 end
 

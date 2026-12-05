@@ -35,6 +35,7 @@ local _contractTerminalHandler: ((Player) -> ())? = nil
 local _monumentPrestigeHandler: ((Player) -> ())? = nil
 local _endgameCounterCallback: ((Player, number) -> ())? = nil
 local _prestigeSeasonCallback: ((Player) -> ())? = nil
+local _flashDealCallback: ((Player) -> ())? = nil
 local _ziplineActive: { [Player]: boolean } = {}
 local _ziplineLimiter = SecurityAudit.createLimiter("Zipline", 3, 1)
 local _hubBoothLimiter = SecurityAudit.createLimiter("HubBooth", 4, 2)
@@ -43,6 +44,7 @@ local _contractTerminalLimiter = SecurityAudit.createLimiter("ContractTerminal",
 local _monumentPrestigeLimiter = SecurityAudit.createLimiter("MonumentPrestige", 1, 0.5)
 local _endgameCounterLimiter = SecurityAudit.createLimiter("EndgameCounterNode", 2, 0.5)
 local _prestigeSeasonLimiter = SecurityAudit.createLimiter("PrestigeSeasonTerminal", 1, 1 / 1.5)
+local _flashDealLimiter = SecurityAudit.createLimiter("FlashDealKiosk", 1, 1 / 1.5)
 type MonumentPrestigeDisplayRef = {
 	killLabel: TextLabel,
 	statusLabel: TextLabel,
@@ -235,7 +237,16 @@ type BossRushLandmarkEntry = {
 	lights: { PointLight },
 }
 
+type FlashDealKioskRefs = {
+	titleLabel: TextLabel,
+	bonusLabel: TextLabel,
+	timerLabel: TextLabel,
+	rootStroke: UIStroke,
+	light: PointLight,
+}
+
 local _prestigeSeasonRefs: PrestigeSeasonTerminalRefs? = nil
+local _flashDealRefs: FlashDealKioskRefs? = nil
 local _bossRushLandmarks: { BossRushLandmarkEntry } = {}
 local _bossRushWorldMode: BossRushWorldMode = "Idle"
 local BOSS_RUSH_IDLE_COLOR = Color3.fromRGB(65, 165, 215)
@@ -4476,6 +4487,177 @@ local function _buildBlackMarketHub(arena: Folder): ()
 
 		if AssetRegistry.cloneVisual(AssetRegistry.NAMES.PrestigeSeasonObelisk, prestigeTermCF, prestigeModel) then
 			_hideModelParts(procPrestige)
+		end
+	end
+
+	-- Overhaul 51: BazaarFlashDealKiosk (Bazaar-Hub Flash-Deal Terminal mit Live-SurfaceGui & ProximityPrompt)
+	do
+		local kioskPos = Vector3.new(9.5, hubTopY, TitanConfig.HUB_Z + 6.5)
+		local kioskCF = CFrame.lookAt(kioskPos, Vector3.new(9.5, hubTopY, TitanConfig.HUB_Z + 20))
+
+		local kioskModel = Instance.new("Model")
+		kioskModel.Name = "BazaarFlashDealKiosk"
+		kioskModel.Parent = hub
+
+		local procKiosk = Instance.new("Model")
+		procKiosk.Name = "ProceduralBazaarFlashDealKiosk"
+		procKiosk.Parent = kioskModel
+
+		_makePart({
+			name = "FlashDealPlinth",
+			size = Vector3.new(4.4, 0.5, 2.8),
+			cf = kioskCF * CFrame.new(0, 0.25, 0),
+			color = steelDark,
+			material = Enum.Material.DiamondPlate,
+			parent = procKiosk,
+		})
+		_makePart({
+			name = "FlashDealPedestal",
+			size = Vector3.new(2.6, 3.1, 1.5),
+			cf = kioskCF * CFrame.new(0, 2.05, 0.2),
+			color = steelMid,
+			material = Enum.Material.Metal,
+			parent = procKiosk,
+		})
+
+		local kioskScreenMountCF = kioskCF * CFrame.new(0, 4.7, -0.15) * CFrame.Angles(math.rad(-12), 0, 0)
+		_makePart({
+			name = "FlashDealBezel",
+			size = Vector3.new(5.4, 3.6, 0.5),
+			cf = kioskScreenMountCF,
+			color = steelDark,
+			material = Enum.Material.Metal,
+			parent = procKiosk,
+		})
+		_makePart({
+			name = "FlashDealGoldCrown",
+			size = Vector3.new(5.6, 0.28, 0.62),
+			cf = kioskScreenMountCF * CFrame.new(0, 1.9, 0),
+			color = Color3.fromRGB(255, 205, 65),
+			material = Enum.Material.Neon,
+			parent = procKiosk,
+			canCollide = false,
+		})
+
+		-- Screen direkt unter root Model (außerhalb von _hideModelParts)
+		local kioskScreen = _makePart({
+			name = "Screen",
+			size = Vector3.new(4.9, 3.1, 0.14),
+			cf = kioskScreenMountCF * CFrame.new(0, 0, -0.30),
+			color = Color3.fromRGB(12, 16, 26),
+			material = Enum.Material.SmoothPlastic,
+			parent = kioskModel,
+			canCollide = false,
+		})
+		kioskScreen.CanQuery = false
+
+		local kioskLight = Instance.new("PointLight")
+		kioskLight.Name = "FlashDealKioskLight"
+		kioskLight.Color = Color3.fromRGB(255, 205, 65)
+		kioskLight.Brightness = 1.6
+		kioskLight.Range = 16
+		kioskLight.Parent = kioskScreen
+
+		local flashGui = Instance.new("SurfaceGui")
+		flashGui.Name = "FlashDealGui"
+		flashGui.Face = Enum.NormalId.Front
+		flashGui.LightInfluence = 0
+		flashGui.SizingMode = Enum.SurfaceGuiSizingMode.PixelsPerStud
+		flashGui.PixelsPerStud = 64
+		flashGui.Parent = kioskScreen
+
+		local rootBg = Instance.new("Frame")
+		rootBg.Name = "RootBackground"
+		rootBg.Size = UDim2.fromScale(1, 1)
+		rootBg.BackgroundColor3 = Color3.fromRGB(14, 16, 26)
+		rootBg.BorderSizePixel = 0
+		rootBg.Parent = flashGui
+
+		local rootStroke = Instance.new("UIStroke")
+		rootStroke.Color = Color3.fromRGB(255, 205, 65)
+		rootStroke.Thickness = 3
+		rootStroke.Parent = rootBg
+
+		local headerLbl = Instance.new("TextLabel")
+		headerLbl.Name = "HeaderLabel"
+		headerLbl.Size = UDim2.fromScale(0.94, 0.20)
+		headerLbl.Position = UDim2.fromScale(0.03, 0.05)
+		headerLbl.BackgroundTransparency = 1
+		headerLbl.Font = Enum.Font.GothamBlack
+		headerLbl.Text = "◈ BAZAAR FLASH DEAL"
+		headerLbl.TextColor3 = Color3.fromRGB(255, 205, 65)
+		headerLbl.TextScaled = true
+		headerLbl.Parent = rootBg
+
+		local titleLbl = Instance.new("TextLabel")
+		titleLbl.Name = "TitleLabel"
+		titleLbl.Size = UDim2.fromScale(0.92, 0.24)
+		titleLbl.Position = UDim2.fromScale(0.04, 0.27)
+		titleLbl.BackgroundTransparency = 1
+		titleLbl.Font = Enum.Font.GothamBold
+		titleLbl.Text = "BEREIT"
+		titleLbl.TextColor3 = Color3.fromRGB(245, 248, 255)
+		titleLbl.TextScaled = true
+		titleLbl.TextTruncate = Enum.TextTruncate.AtEnd
+		titleLbl.Parent = rootBg
+
+		local bonusLbl = Instance.new("TextLabel")
+		bonusLbl.Name = "BonusLabel"
+		bonusLbl.Size = UDim2.fromScale(0.92, 0.22)
+		bonusLbl.Position = UDim2.fromScale(0.04, 0.53)
+		bonusLbl.BackgroundTransparency = 1
+		bonusLbl.Font = Enum.Font.GothamBold
+		bonusLbl.Text = "PRÄMIE WARTET"
+		bonusLbl.TextColor3 = Color3.fromRGB(80, 235, 215)
+		bonusLbl.TextScaled = true
+		bonusLbl.TextTruncate = Enum.TextTruncate.AtEnd
+		bonusLbl.Parent = rootBg
+
+		local timerLbl = Instance.new("TextLabel")
+		timerLbl.Name = "TimerLabel"
+		timerLbl.Size = UDim2.fromScale(0.92, 0.18)
+		timerLbl.Position = UDim2.fromScale(0.04, 0.77)
+		timerLbl.BackgroundTransparency = 1
+		timerLbl.Font = Enum.Font.GothamBold
+		timerLbl.Text = "◈ RESTZEIT: --:--"
+		timerLbl.TextColor3 = Color3.fromRGB(255, 205, 65)
+		timerLbl.TextScaled = true
+		timerLbl.Parent = rootBg
+
+		_flashDealRefs = {
+			titleLabel = titleLbl,
+			bonusLabel = bonusLbl,
+			timerLabel = timerLbl,
+			rootStroke = rootStroke,
+			light = kioskLight,
+		}
+
+		local flashPrompt = Instance.new("ProximityPrompt")
+		flashPrompt.Name = "FlashDealPrompt"
+		flashPrompt.ActionText = "Flash-Deal abholen"
+		flashPrompt.ObjectText = "Bazaar Flash-Deal Kiosk"
+		flashPrompt.MaxActivationDistance = 12
+		flashPrompt.HoldDuration = 0
+		flashPrompt.RequiresLineOfSight = false
+		flashPrompt.Parent = kioskScreen
+		local anchorPos = kioskScreen.Position
+		flashPrompt.Triggered:Connect(function(player: Player)
+			if not SecurityAudit.isAlive(player) then
+				return
+			end
+			if not _flashDealLimiter.consume(player) then
+				return
+			end
+			if not SecurityAudit.isWithinDistance(player, anchorPos, 16, "FlashDealKiosk") then
+				return
+			end
+			if _flashDealCallback then
+				_flashDealCallback(player)
+			end
+		end)
+
+		if AssetRegistry.cloneVisual(AssetRegistry.NAMES.BazaarFlashDealKiosk, kioskCF, kioskModel) then
+			_hideModelParts(procKiosk)
 		end
 	end
 end
@@ -8872,6 +9054,26 @@ function WorldBuilderService.setPrestigeSeasonCallback(cb: ((Player) -> ())?): (
 	_prestigeSeasonCallback = cb
 end
 
+function WorldBuilderService.setFlashDealCallback(cb: ((Player) -> ())?): ()
+	_flashDealCallback = cb
+end
+
+function WorldBuilderService.updateFlashDealDisplay(title: string, bonusText: string, remainingText: string): ()
+	local refs = _flashDealRefs
+	if not refs then
+		return
+	end
+	if refs.titleLabel.Parent then
+		refs.titleLabel.Text = title
+	end
+	if refs.bonusLabel.Parent then
+		refs.bonusLabel.Text = bonusText
+	end
+	if refs.timerLabel.Parent then
+		refs.timerLabel.Text = "◈ RESTZEIT: " .. remainingText
+	end
+end
+
 function WorldBuilderService.updatePrestigeSeasonBoard(entries: { PrestigeSeasonEntry }, rushStatus: string?): ()
 	local refs = _prestigeSeasonRefs
 	if not refs then
@@ -9231,6 +9433,7 @@ function WorldBuilderService.init(): ()
 		_monumentPrestigeLimiter.clear(player)
 		_endgameCounterLimiter.clear(player)
 		_prestigeSeasonLimiter.clear(player)
+		_flashDealLimiter.clear(player)
 	end)
 end
 
