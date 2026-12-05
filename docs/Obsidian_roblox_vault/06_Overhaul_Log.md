@@ -4,9 +4,13 @@ layer: docs
 status: active
 ---
 
-# ScrapTitan Overhaul Log (18–51)
+# ScrapTitan Overhaul Log (18–52)
 
-> Chronological architecture log of AAA Overhauls 18 through 51. Return to [[00_Dashboard]].
+> Chronological architecture log of AAA Overhauls 18 through 52. Return to [[00_Dashboard]].
+
+## Overhaul 52 — Figma Education Sync, Asphalt PBR Wave 2 (6 Sets), Weather-Hazard Synergies & 107 Blender PBR Assets
+- **Asphalt PBR Wave 2 & Weather Synergies:** Synthesized and uploaded `ScrapCarbonAlloy` & `ScrapMoltenSlag` (`6` PBR sets / `24` textures in [[AsphaltPbrAssets]]) + `IonThunder` & `AcidHiss` (`10` SFX in [[AsphaltAudioAssets]]), extended [[PbrMaterialService]] to 6 `MaterialVariant`s, mapped `WeatherSynergyMode` buffs (`IonStorm`, `AcidRain`, `SolarEclipse`) across [[WeatherService]] & [[SalvageService]], placed `PitWeatherSensorArray_1..2` (`WeatherSensorGui` `LightInfluence = 0`) in [[WorldBuilderService]], updated [[SettingsModal]] (`6 SETS`), added IIFE `WeatherSynergyRing` pool (`<= 8`) in [[CombatVfxController]], and added `O52_SMOKE_PASS` in [[AdminTestService]].
+- **Figma Education & Blender 5.3 MCP:** Created Figma Design System (`HEEPobDMouKhQzOJZkfeWI`) + FigJam architecture (`JWXT6pKBJm2fcCA0KyuWJT`), exported `PitWeatherSensorArray.fbx`, `CarbonAlloyChassisRack.fbx`, and `SolarEclipseDish.fbx` (`107` `.fbx` total, 107/107 parity in [[AssetRegistry]]), and verified `PitWeatherSensorArray.fbx` via live Blender 5.3.0 MCP.
 
 ## Overhaul 51 — Bazaar Flash-Deal Live-Ops Kiosk, 9-Check Lune Suite & 104 Blender PBR Assets
 - **Bazaar Flash-Deals Live-Ops System:** Added [[FlashDealService]] (`900s` rotation, `OVERCLOCKED CUTTER SURGE` / `MAGNETIC SALVAGE RUSH` / `CRATE BONUS DROP`, single-claim per rotation via [[PlayerDataService]]), diegetic `BazaarFlashDealKiosk` (`FlashDealGui` `LightInfluence = 0`, `FlashDealPrompt` with `SecurityAudit` & `_flashDealLimiter`) in [[WorldBuilderService]], `_initFlashDealTicker` in [[MainHud]], and `O51_SMOKE_PASS` in [[AdminTestService]].

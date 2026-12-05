@@ -3,14 +3,14 @@ tags: [service, server]
 layer: server
 status: active
 source: src/server/services/WorldBuilderService.luau
-loc: 9441
+loc: 9652
 security_audit: true
 player_removing_cleanup: true
 ---
 
 # WorldBuilderService
 
-> **Layer:** Server Service | **Source:** `src/server/services/WorldBuilderService.luau` | **LOC:** 9441 | **Dashboard:** [[00_Dashboard]]
+> **Layer:** Server Service | **Source:** `src/server/services/WorldBuilderService.luau` | **LOC:** 9652 | **Dashboard:** [[00_Dashboard]]
 
 ## Security & Lifecycle
 
@@ -45,6 +45,7 @@ player_removing_cleanup: true
 - [[TitanBossAttackService]]
 - [[TitanShieldService]]
 - [[TitanSpawnerService]]
+- [[WeatherService]]
 - [[WorldEventService]]
 
 ## Remotes Fired
@@ -96,5 +97,6 @@ player_removing_cleanup: true
 - `WorldBuilderService.updatePrestigeSeasonBoard()`
 - `WorldBuilderService.setBossRushWorldState()`
 - `WorldBuilderService.setFinisherChainPylonState()`
+- `WorldBuilderService.setWeatherSensorState()`
 - `WorldBuilderService.init()`
 

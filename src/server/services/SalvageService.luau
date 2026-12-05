@@ -454,6 +454,10 @@ function SalvageService.damageTitanPartWithExecution(
 			if chainCashMult > 1.0 then
 				cashBonus = math.round(cashBonus * chainCashMult)
 			end
+			local weatherCashMultAttr = Workspace:GetAttribute("WeatherCashMult")
+			if type(weatherCashMultAttr) == "number" and weatherCashMultAttr > 1.0 then
+				cashBonus = math.round(cashBonus * weatherCashMultAttr)
+			end
 			PlayerDataService.addCash(player, cashBonus)
 			PlayerDataService.sync(player)
 
@@ -922,6 +926,10 @@ function SalvageService.init(): ()
 			if type(finisherChainMultAttr) == "number" and finisherChainMultAttr > 1.0 then
 				damage *= finisherChainMultAttr
 			end
+			local weatherDmgMultAttr = Workspace:GetAttribute("WeatherDamageMult")
+			if type(weatherDmgMultAttr) == "number" and weatherDmgMultAttr > 1.0 then
+				damage *= weatherDmgMultAttr
+			end
 			hitAccepted, detached, hpRatio, isCrit =
 				SalvageService.damageTitanPartWithExecution(player, targetPart, damage)
 		end
@@ -951,6 +959,10 @@ function SalvageService.init(): ()
 				local synergyActive = SalvageService.isSynergyOverdriveActive()
 				local monumentActive = SalvageService.isMonumentBuffActive()
 				local chainCashMult = FinisherChainService.getCashMultiplier()
+				local weatherCashMultAttr = Workspace:GetAttribute("WeatherCashMult")
+				local weatherCashMult = if type(weatherCashMultAttr) == "number" and weatherCashMultAttr > 1.0
+					then weatherCashMultAttr
+					else 1.0
 				if synergyActive then
 					local partVal = (targetPart:GetAttribute("Value") :: number?) or 20
 					local synergyCashBonus = math.max(2, math.round(partVal * 0.15))
@@ -971,6 +983,11 @@ function SalvageService.init(): ()
 					local chainCashBonus = math.max(1, math.round(partVal * (chainCashMult - 1.0)))
 					PlayerDataService.addCash(player, chainCashBonus)
 				end
+				if weatherCashMult > 1.0 then
+					local partVal = (targetPart:GetAttribute("Value") :: number?) or 20
+					local weatherCashBonus = math.max(1, math.round(partVal * (weatherCashMult - 1.0)))
+					PlayerDataService.addCash(player, weatherCashBonus)
+				end
 				if isAerial then
 					local chain = aerialChain or 1
 					local baseVal = (targetPart:GetAttribute("Value") :: number?) or 20
@@ -986,6 +1003,9 @@ function SalvageService.init(): ()
 					end
 					if chainCashMult > 1.0 then
 						aerialBonus = math.round(aerialBonus * chainCashMult)
+					end
+					if weatherCashMult > 1.0 then
+						aerialBonus = math.round(aerialBonus * weatherCashMult)
 					end
 					PlayerDataService.addCash(player, aerialBonus)
 					if chain >= 3 then

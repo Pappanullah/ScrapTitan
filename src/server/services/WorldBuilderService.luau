@@ -364,6 +364,20 @@ local CHAIN_PYLON_AMBER_COLOR = Color3.fromRGB(255, 175, 45)
 local CHAIN_PYLON_MAGENTA_COLOR = Color3.fromRGB(255, 75, 220)
 local CHAIN_PYLON_GOLD_COLOR = Color3.fromRGB(255, 215, 65)
 
+type WeatherSensorEntry = {
+	beacon: BasePart,
+	light: PointLight,
+	titleLabel: TextLabel,
+	modeLabel: TextLabel,
+	bonusLabel: TextLabel,
+	stroke: UIStroke,
+}
+local _weatherSensors: { WeatherSensorEntry } = {}
+local WEATHER_SENSOR_IDLE_COLOR = Color3.fromRGB(115, 175, 225)
+local WEATHER_SENSOR_ION_COLOR = Color3.fromRGB(0, 235, 255)
+local WEATHER_SENSOR_ACID_COLOR = Color3.fromRGB(255, 185, 55)
+local WEATHER_SENSOR_ECLIPSE_COLOR = Color3.fromRGB(255, 75, 220)
+
 type ArenaStatusPylonEntry = {
 	statusTitleLabel: TextLabel,
 	statusDetailLabel: TextLabel,
@@ -477,6 +491,16 @@ local function _applyIndustrialGrateVariant(model: Model): ()
 	for _, desc in ipairs(model:GetDescendants()) do
 		if desc:IsA("BasePart") and desc.Material == Enum.Material.Metal then
 			desc.MaterialVariant = "ScrapIndustrialGrate"
+		end
+	end
+end
+
+local function _applyCarbonAlloyVariant(model: Model): ()
+	for _, desc in ipairs(model:GetDescendants()) do
+		if desc:IsA("BasePart") and desc.Material == Enum.Material.Metal then
+			pcall(function()
+				desc.MaterialVariant = "ScrapCarbonAlloy"
+			end)
 		end
 	end
 end
@@ -1903,6 +1927,7 @@ local function _buildBlackMarketHub(arena: Folder): ()
 			parent = procPylon,
 			canCollide = false,
 		})
+		_applyCarbonAlloyVariant(procPylon)
 		local displayScreen = _makePart({
 			name = "PylonDisplayScreen",
 			size = Vector3.new(2.3, 1.45, 0.12),
@@ -8144,12 +8169,154 @@ local function _buildWorld(): ()
 		if AssetRegistry.cloneVisual(AssetRegistry.NAMES.PitChainResonancePylon, pylonCF, pylonModel) then
 			_hideModelParts(procPylon)
 		end
+		_applyCarbonAlloyVariant(procPylon)
 
 		table.insert(_finisherChainPylons, {
 			stackRings = stackRings,
 			light = pylonLight,
 			statusLabel = statusLabel,
 			titleLabel = titleLabel,
+			stroke = stroke,
+		})
+	end
+
+	-- Overhaul 52: 2 diegetische PitWeatherSensorArray_1..2 am Grubenrand
+	table.clear(_weatherSensors)
+	local sensorRadius = 40
+	local sensorY = TitanConfig.PIT_CENTER.Y
+	local sensorAngles: { number } = {
+		math.pi * 0.88,
+		math.pi * 1.88,
+	}
+	for i, ang in ipairs(sensorAngles) do
+		local sensorPos = Vector3.new(
+			TitanConfig.PIT_CENTER.X + math.cos(ang) * sensorRadius,
+			sensorY,
+			TitanConfig.PIT_CENTER.Z + math.sin(ang) * sensorRadius
+		)
+		local sensorCF = CFrame.lookAt(sensorPos, Vector3.new(TitanConfig.PIT_CENTER.X, sensorY, TitanConfig.PIT_CENTER.Z))
+
+		local sensorModel = Instance.new("Model")
+		sensorModel.Name = "PitWeatherSensorArray_" .. tostring(i)
+		sensorModel.Parent = arena
+
+		local procSensor = Instance.new("Model")
+		procSensor.Name = "ProceduralPitWeatherSensorArray_" .. tostring(i)
+		procSensor.Parent = sensorModel
+
+		_makePart({
+			name = "WeatherSensorPlinth",
+			size = Vector3.new(3.8, 0.7, 3.8),
+			cf = sensorCF * CFrame.new(0, 0.35, 0),
+			color = Color3.fromRGB(28, 34, 42),
+			material = Enum.Material.DiamondPlate,
+			parent = procSensor,
+		})
+		_makePart({
+			name = "WeatherSensorMast",
+			size = Vector3.new(1.8, 5.4, 1.8),
+			cf = sensorCF * CFrame.new(0, 3.4, 0),
+			color = Color3.fromRGB(42, 50, 62),
+			material = Enum.Material.Metal,
+			parent = procSensor,
+		})
+		_applyCarbonAlloyVariant(procSensor)
+
+		local beacon = _makePart({
+			name = "WeatherSensorBeacon",
+			size = Vector3.new(0.8, 0.8, 0.8),
+			cf = sensorCF * CFrame.new(0, 6.6, 0),
+			color = WEATHER_SENSOR_IDLE_COLOR,
+			material = Enum.Material.Neon,
+			parent = sensorModel,
+			canCollide = false,
+			shape = Enum.PartType.Ball,
+		})
+		beacon.CanQuery = false
+
+		local sensorLight = Instance.new("PointLight")
+		sensorLight.Name = "WeatherSensorLight"
+		sensorLight.Color = WEATHER_SENSOR_IDLE_COLOR
+		sensorLight.Brightness = 1.0
+		sensorLight.Range = 20
+		sensorLight.Parent = beacon
+
+		-- Screen direkt unter root Model (außerhalb von _hideModelParts)
+		local screen = _makePart({
+			name = "Screen",
+			size = Vector3.new(2.8, 1.5, 0.16),
+			cf = sensorCF * CFrame.new(0, 2.2, -1.25),
+			color = Color3.fromRGB(14, 18, 26),
+			material = Enum.Material.SmoothPlastic,
+			parent = sensorModel,
+			canCollide = false,
+		})
+		screen.CanQuery = false
+
+		local gui = Instance.new("SurfaceGui")
+		gui.Name = "WeatherSensorGui"
+		gui.Face = Enum.NormalId.Front
+		gui.LightInfluence = 0
+		gui.SizingMode = Enum.SurfaceGuiSizingMode.PixelsPerStud
+		gui.PixelsPerStud = 36
+		gui.Parent = screen
+
+		local bg = Instance.new("Frame")
+		bg.Size = UDim2.fromScale(1, 1)
+		bg.BackgroundColor3 = Color3.fromRGB(12, 16, 24)
+		bg.BackgroundTransparency = 0.08
+		bg.BorderSizePixel = 0
+		bg.Parent = gui
+
+		local stroke = Instance.new("UIStroke")
+		stroke.Color = WEATHER_SENSOR_IDLE_COLOR
+		stroke.Thickness = 2.5
+		stroke.Parent = bg
+
+		local titleLabel = Instance.new("TextLabel")
+		titleLabel.Name = "TitleLabel"
+		titleLabel.Size = UDim2.fromScale(0.94, 0.28)
+		titleLabel.Position = UDim2.fromScale(0.03, 0.05)
+		titleLabel.BackgroundTransparency = 1
+		titleLabel.Text = "◈ WETTER-SENSOR"
+		titleLabel.TextColor3 = WEATHER_SENSOR_IDLE_COLOR
+		titleLabel.TextScaled = true
+		titleLabel.Font = Enum.Font.GothamBold
+		titleLabel.Parent = bg
+
+		local modeLabel = Instance.new("TextLabel")
+		modeLabel.Name = "ModeLabel"
+		modeLabel.Size = UDim2.fromScale(0.94, 0.34)
+		modeLabel.Position = UDim2.fromScale(0.03, 0.33)
+		modeLabel.BackgroundTransparency = 1
+		modeLabel.Text = "◈ STANDBY"
+		modeLabel.TextColor3 = WEATHER_SENSOR_IDLE_COLOR
+		modeLabel.TextScaled = true
+		modeLabel.Font = Enum.Font.GothamBold
+		modeLabel.Parent = bg
+
+		local bonusLabel = Instance.new("TextLabel")
+		bonusLabel.Name = "BonusLabel"
+		bonusLabel.Size = UDim2.fromScale(0.94, 0.26)
+		bonusLabel.Position = UDim2.fromScale(0.03, 0.68)
+		bonusLabel.BackgroundTransparency = 1
+		bonusLabel.Text = "STANDARDBETRIEB (1.0×)"
+		bonusLabel.TextColor3 = Color3.fromRGB(220, 230, 242)
+		bonusLabel.TextScaled = true
+		bonusLabel.Font = Enum.Font.GothamBold
+		bonusLabel.Parent = bg
+
+		local sensorAssetName = (AssetRegistry.NAMES :: any).PitWeatherSensorArray
+		if type(sensorAssetName) == "string" and AssetRegistry.cloneVisual(sensorAssetName, sensorCF, sensorModel) then
+			_hideModelParts(procSensor)
+		end
+
+		table.insert(_weatherSensors, {
+			beacon = beacon,
+			light = sensorLight,
+			titleLabel = titleLabel,
+			modeLabel = modeLabel,
+			bonusLabel = bonusLabel,
 			stroke = stroke,
 		})
 	end
@@ -9206,6 +9373,49 @@ function WorldBuilderService.setFinisherChainPylonState(count: number): ()
 	end
 end
 
+function WorldBuilderService.setWeatherSensorState(mode: string, bonusText: string): ()
+	local activeColor = WEATHER_SENSOR_IDLE_COLOR
+	local modeText = "◈ STANDBY"
+	local brightness = 1.0
+
+	if mode == "IonStorm" then
+		activeColor = WEATHER_SENSOR_ION_COLOR
+		modeText = "⚡ IONEN-STURM"
+		brightness = 2.2
+	elseif mode == "AcidRain" then
+		activeColor = WEATHER_SENSOR_ACID_COLOR
+		modeText = "◆ SÄURE-REGEN"
+		brightness = 2.2
+	elseif mode == "SolarEclipse" then
+		activeColor = WEATHER_SENSOR_ECLIPSE_COLOR
+		modeText = "★ SONNENFINSTERNIS"
+		brightness = 2.2
+	end
+
+	for _, entry in ipairs(_weatherSensors) do
+		if entry.beacon.Parent then
+			entry.beacon.Color = activeColor
+		end
+		if entry.light.Parent then
+			entry.light.Color = activeColor
+			entry.light.Brightness = brightness
+		end
+		if entry.titleLabel.Parent then
+			entry.titleLabel.TextColor3 = activeColor
+		end
+		if entry.modeLabel.Parent then
+			entry.modeLabel.Text = modeText
+			entry.modeLabel.TextColor3 = activeColor
+		end
+		if entry.bonusLabel.Parent then
+			entry.bonusLabel.Text = bonusText
+		end
+		if entry.stroke.Parent then
+			entry.stroke.Color = activeColor
+		end
+	end
+end
+
 function WorldBuilderService.init(): ()
 	_buildWorld()
 	WorldBuilderService.setRailgunCapacitorState("Ready")
@@ -9213,6 +9423,7 @@ function WorldBuilderService.init(): ()
 	WorldBuilderService.updateContractTerminalDisplay({})
 	WorldBuilderService.setBossRushWorldState("Idle")
 	WorldBuilderService.setFinisherChainPylonState(0)
+	WorldBuilderService.setWeatherSensorState("None", "STANDARDBETRIEB (1.0×)")
 
 	-- Säure-Pegel, Schaden, Hazard-Sirens & Resonance-Node-Pulse Loop
 	RunService.Heartbeat:Connect(function(dt: number)

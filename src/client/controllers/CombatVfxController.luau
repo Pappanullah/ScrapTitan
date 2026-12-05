@@ -6566,6 +6566,331 @@ end)()
 	end
 end)()
 
+;(function(): ()
+	local MAX_WEATHER_SYNERGY_RINGS = 8
+	local WEATHER_SYNERGY_RING_DURATION = 0.78
+
+	type WeatherSynergyRingEntry = {
+		outerRing: Part,
+		innerRing: Part,
+		ringLight: PointLight,
+		active: boolean,
+		startTime: number,
+		duration: number,
+		origin: Vector3,
+		startDiameter: number,
+		endDiameter: number,
+		riseHeight: number,
+		pulseSpeed: number,
+		outerStartColor: Color3,
+		outerEndColor: Color3,
+		innerStartColor: Color3,
+		innerEndColor: Color3,
+	}
+
+	type WeatherSynergyPalette = {
+		outerStart: Color3,
+		outerEnd: Color3,
+		innerStart: Color3,
+		innerEnd: Color3,
+		shakeAmp: number,
+		shakeDur: number,
+	}
+
+	local WEATHER_PALETTES: { [string]: WeatherSynergyPalette } = {
+		IonStorm = {
+			outerStart = Color3.fromRGB(65, 225, 255),
+			outerEnd = Color3.fromRGB(20, 145, 235),
+			innerStart = Color3.fromRGB(185, 248, 255),
+			innerEnd = Color3.fromRGB(80, 200, 255),
+			shakeAmp = 0.14,
+			shakeDur = 0.14,
+		},
+		AcidRain = {
+			outerStart = Color3.fromRGB(255, 185, 55),
+			outerEnd = Color3.fromRGB(235, 115, 15),
+			innerStart = Color3.fromRGB(255, 232, 145),
+			innerEnd = Color3.fromRGB(245, 160, 40),
+			shakeAmp = 0.12,
+			shakeDur = 0.12,
+		},
+		SolarEclipse = {
+			outerStart = Color3.fromRGB(255, 75, 215),
+			outerEnd = Color3.fromRGB(165, 30, 215),
+			innerStart = Color3.fromRGB(255, 175, 245),
+			innerEnd = Color3.fromRGB(225, 65, 195),
+			shakeAmp = 0.16,
+			shakeDur = 0.16,
+		},
+	}
+
+	local weatherSynergyAttrConn: RBXScriptConnection? = nil
+	local lastWeatherSynergyMode = ""
+	local weatherSynergyPool: { WeatherSynergyRingEntry } = {}
+	local weatherSynergyCursor = 0
+	local weatherSynergyConn: RBXScriptConnection? = nil
+
+	local function ensureWeatherSynergyEntry(index: number): WeatherSynergyRingEntry
+		local existing = weatherSynergyPool[index]
+		if existing then
+			return existing
+		end
+
+		local outerRing = Instance.new("Part")
+		outerRing.Name = string.format("WeatherSynergyRingOuter_%d", index)
+		outerRing.Shape = Enum.PartType.Cylinder
+		outerRing.Material = Enum.Material.Neon
+		outerRing.Color = Color3.fromRGB(65, 225, 255)
+		outerRing.Anchored = true
+		outerRing.CanCollide = false
+		outerRing.CanQuery = false
+		outerRing.CanTouch = false
+		outerRing.CastShadow = false
+		outerRing.Transparency = 1
+
+		local innerRing = Instance.new("Part")
+		innerRing.Name = string.format("WeatherSynergyRingInner_%d", index)
+		innerRing.Shape = Enum.PartType.Cylinder
+		innerRing.Material = Enum.Material.Neon
+		innerRing.Color = Color3.fromRGB(185, 248, 255)
+		innerRing.Anchored = true
+		innerRing.CanCollide = false
+		innerRing.CanQuery = false
+		innerRing.CanTouch = false
+		innerRing.CastShadow = false
+		innerRing.Transparency = 1
+
+		local ringLight = Instance.new("PointLight")
+		ringLight.Name = "WeatherSynergyRingLight"
+		ringLight.Color = Color3.fromRGB(65, 225, 255)
+		ringLight.Brightness = 0
+		ringLight.Range = 40
+		ringLight.Parent = outerRing
+
+		local entry: WeatherSynergyRingEntry = {
+			outerRing = outerRing,
+			innerRing = innerRing,
+			ringLight = ringLight,
+			active = false,
+			startTime = 0,
+			duration = WEATHER_SYNERGY_RING_DURATION,
+			origin = Vector3.zero,
+			startDiameter = 10,
+			endDiameter = 72,
+			riseHeight = 3.5,
+			pulseSpeed = 16,
+			outerStartColor = Color3.fromRGB(65, 225, 255),
+			outerEndColor = Color3.fromRGB(20, 145, 235),
+			innerStartColor = Color3.fromRGB(185, 248, 255),
+			innerEndColor = Color3.fromRGB(80, 200, 255),
+		}
+		weatherSynergyPool[index] = entry
+		return entry
+	end
+
+	local function deactivateWeatherSynergyRings(): ()
+		if weatherSynergyConn then
+			weatherSynergyConn:Disconnect()
+			weatherSynergyConn = nil
+		end
+		for _, entry in ipairs(weatherSynergyPool) do
+			entry.active = false
+			entry.ringLight.Brightness = 0
+			if entry.outerRing.Parent then
+				entry.outerRing.Parent = nil
+			end
+			if entry.innerRing.Parent then
+				entry.innerRing.Parent = nil
+			end
+		end
+	end
+
+	local function startWeatherSynergyLoop(): ()
+		if weatherSynergyConn then
+			return
+		end
+
+		weatherSynergyConn = RunService.Heartbeat:Connect(function()
+			local now = os.clock()
+			local anyActive = false
+
+			for _, entry in ipairs(weatherSynergyPool) do
+				if entry.active then
+					local elapsed = now - entry.startTime
+					local alpha = math.clamp(elapsed / math.max(0.05, entry.duration), 0, 1)
+					if alpha >= 1 then
+						entry.active = false
+						entry.ringLight.Brightness = 0
+						if entry.outerRing.Parent then
+							entry.outerRing.Parent = nil
+						end
+						if entry.innerRing.Parent then
+							entry.innerRing.Parent = nil
+						end
+					else
+						anyActive = true
+						local eased = 1 - (1 - alpha) * (1 - alpha)
+						local outerDia = math.max(1.5, entry.startDiameter + (entry.endDiameter - entry.startDiameter) * eased)
+						local innerDia = math.max(0.8, outerDia * 0.74)
+						local thickness = math.max(0.18, 0.58 * (1 - alpha * 0.45))
+						local ringCFrame = CFrame.new(entry.origin + Vector3.new(0, alpha * entry.riseHeight, 0))
+							* CFrame.Angles(0, 0, math.rad(90))
+						local pulse = 0.5 + 0.5 * math.sin(elapsed * entry.pulseSpeed)
+
+						entry.outerRing.Size = Vector3.new(thickness, outerDia, outerDia)
+						entry.outerRing.CFrame = ringCFrame
+						entry.outerRing.Color = entry.outerStartColor:Lerp(entry.outerEndColor, eased)
+						entry.outerRing.Transparency = math.clamp(0.10 + 0.80 * (alpha * alpha) + pulse * 0.10 * (1 - alpha), 0.05, 1)
+
+						entry.innerRing.Size = Vector3.new(thickness * 0.78, innerDia, innerDia)
+						entry.innerRing.CFrame = ringCFrame * CFrame.new(0, 0.24, 0)
+						entry.innerRing.Color = entry.innerStartColor:Lerp(entry.innerEndColor, eased)
+						entry.innerRing.Transparency = math.clamp(0.18 + 0.82 * alpha, 0.08, 1)
+
+						entry.ringLight.Brightness = 6.0 * (1 - alpha * 0.85)
+						entry.ringLight.Range = 22 + 24 * (1 - alpha)
+						entry.ringLight.Color = entry.outerRing.Color
+					end
+				end
+			end
+
+			if not anyActive then
+				deactivateWeatherSynergyRings()
+			end
+		end)
+	end
+
+	local function spawnWeatherSynergyRing(
+		position: Vector3,
+		palette: WeatherSynergyPalette,
+		startDiameter: number,
+		endDiameter: number,
+		riseHeight: number,
+		duration: number,
+		pulseSpeed: number
+	): ()
+		if _isLowVfx() then
+			return
+		end
+
+		weatherSynergyCursor = (weatherSynergyCursor % MAX_WEATHER_SYNERGY_RINGS) + 1
+		local entry = ensureWeatherSynergyEntry(weatherSynergyCursor)
+		local folder = _ensureVfxFolder()
+
+		entry.active = true
+		entry.startTime = os.clock()
+		entry.duration = math.max(0.15, duration)
+		entry.origin = position
+		entry.startDiameter = startDiameter
+		entry.endDiameter = endDiameter
+		entry.riseHeight = riseHeight
+		entry.pulseSpeed = pulseSpeed
+		entry.outerStartColor = palette.outerStart
+		entry.outerEndColor = palette.outerEnd
+		entry.innerStartColor = palette.innerStart
+		entry.innerEndColor = palette.innerEnd
+
+		local initCFrame = CFrame.new(position) * CFrame.Angles(0, 0, math.rad(90))
+		entry.outerRing.Size = Vector3.new(0.58, startDiameter, startDiameter)
+		entry.outerRing.CFrame = initCFrame
+		entry.outerRing.Color = palette.outerStart
+		entry.outerRing.Transparency = 0.10
+		entry.outerRing.Parent = folder
+
+		local innerInitDia = math.max(0.8, startDiameter * 0.74)
+		entry.innerRing.Size = Vector3.new(0.45, innerInitDia, innerInitDia)
+		entry.innerRing.CFrame = initCFrame * CFrame.new(0, 0.24, 0)
+		entry.innerRing.Color = palette.innerStart
+		entry.innerRing.Transparency = 0.18
+		entry.innerRing.Parent = folder
+
+		entry.ringLight.Color = palette.outerStart
+		entry.ringLight.Brightness = 6.0
+		entry.ringLight.Range = 46
+
+		startWeatherSynergyLoop()
+	end
+
+	local function triggerWeatherSynergyVfx(mode: string): ()
+		local palette = WEATHER_PALETTES[mode]
+		if not palette then
+			return
+		end
+
+		if not _isLowVfx() then
+			local origin = _resolveActiveTitanOrigin()
+			spawnWeatherSynergyRing(
+				origin + Vector3.new(0, 1.0, 0),
+				palette,
+				10.0,
+				72.0,
+				3.5,
+				WEATHER_SYNERGY_RING_DURATION,
+				16
+			)
+			spawnWeatherSynergyRing(
+				origin + Vector3.new(0, 5.0, 0),
+				palette,
+				8.0,
+				58.0,
+				9.0,
+				WEATHER_SYNERGY_RING_DURATION + 0.12,
+				20
+			)
+		end
+
+		if _localPlayer:GetAttribute("DisableCameraShake") ~= true then
+			FeedbackController.shake(palette.shakeAmp, palette.shakeDur)
+		end
+	end
+
+	local function handleWeatherSynergyAttributeChanged(): ()
+		local rawMode = Workspace:GetAttribute("WeatherSynergyMode")
+		local mode = if type(rawMode) == "string" then rawMode else ""
+		if mode ~= "" and mode ~= lastWeatherSynergyMode then
+			lastWeatherSynergyMode = mode
+			triggerWeatherSynergyVfx(mode)
+		else
+			lastWeatherSynergyMode = mode
+		end
+	end
+
+	(CombatVfxController :: any)._weatherSynergyInit = function(): ()
+		local rawMode = Workspace:GetAttribute("WeatherSynergyMode")
+		lastWeatherSynergyMode = if type(rawMode) == "string" then rawMode else ""
+		if not weatherSynergyAttrConn then
+			weatherSynergyAttrConn = Workspace:GetAttributeChangedSignal("WeatherSynergyMode"):Connect(handleWeatherSynergyAttributeChanged)
+		end
+	end
+
+	(CombatVfxController :: any)._weatherSynergyReset = function(): ()
+		local rawMode = Workspace:GetAttribute("WeatherSynergyMode")
+		if type(rawMode) ~= "string" or rawMode == "" then
+			lastWeatherSynergyMode = ""
+		end
+		deactivateWeatherSynergyRings()
+	end
+
+	(CombatVfxController :: any)._weatherSynergyDestroy = function(): ()
+		if weatherSynergyAttrConn then
+			weatherSynergyAttrConn:Disconnect()
+			weatherSynergyAttrConn = nil
+		end
+		lastWeatherSynergyMode = ""
+		deactivateWeatherSynergyRings()
+		for i, entry in ipairs(weatherSynergyPool) do
+			if entry.outerRing.Parent then
+				entry.outerRing:Destroy()
+			end
+			if entry.innerRing.Parent then
+				entry.innerRing:Destroy()
+			end
+			weatherSynergyPool[i] = nil :: any
+		end
+		weatherSynergyCursor = 0
+	end
+end)()
+
 local function _handleShieldBreakAttributeChanged(): ()
 	local rawUntil = Workspace:GetAttribute("ShieldBreakUntil")
 	if type(rawUntil) ~= "number" or rawUntil <= 0 then
@@ -6660,6 +6985,9 @@ local function _resetTitanCombatVfx(): ()
 	if type((CombatVfxController :: any)._finisherChainReset) == "function" then
 		(CombatVfxController :: any)._finisherChainReset()
 	end
+	if type((CombatVfxController :: any)._weatherSynergyReset) == "function" then
+		(CombatVfxController :: any)._weatherSynergyReset()
+	end
 	_deactivateExtractionBeams()
 
 	_aerialTrailToken += 1
@@ -6723,6 +7051,9 @@ function CombatVfxController.init(): ()
 	end
 	if type((CombatVfxController :: any)._finisherChainInit) == "function" then
 		(CombatVfxController :: any)._finisherChainInit()
+	end
+	if type((CombatVfxController :: any)._weatherSynergyInit) == "function" then
+		(CombatVfxController :: any)._weatherSynergyInit()
 	end
 	_connectTitanShieldStateRemote()
 	_telemetryPromptConn = ProximityPromptService.PromptTriggered:Connect(
@@ -6901,6 +7232,9 @@ function CombatVfxController.init(): ()
 		end
 		if type((CombatVfxController :: any)._finisherChainDestroy) == "function" then
 			(CombatVfxController :: any)._finisherChainDestroy()
+		end
+		if type((CombatVfxController :: any)._weatherSynergyDestroy) == "function" then
+			(CombatVfxController :: any)._weatherSynergyDestroy()
 		end
 		_socketCoreSnapshotInitialized = false
 		table.clear(_lastSocketCoreIds)

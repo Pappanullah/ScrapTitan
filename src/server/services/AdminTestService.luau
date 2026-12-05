@@ -27,6 +27,7 @@ local SalvageService = require(script.Parent:WaitForChild("SalvageService"))
 local TitanBossAttackService = require(script.Parent:WaitForChild("TitanBossAttackService"))
 local TitanSpawnerService = require(script.Parent:WaitForChild("TitanSpawnerService"))
 local ToolVisualService = require(script.Parent:WaitForChild("ToolVisualService"))
+local WeatherService = require(script.Parent:WaitForChild("WeatherService"))
 local WorldBuilderService = require(script.Parent:WaitForChild("WorldBuilderService"))
 local WorldEventService = require(script.Parent:WaitForChild("WorldEventService"))
 
@@ -194,6 +195,7 @@ function AdminTestService.runCombatLoopSmokeTest(player: Player): boolean
 		pcall(BossRushService.resetBossRushState)
 		pcall(FinisherChainService.resetFinisherChainState)
 		pcall(FlashDealService.resetFlashDealState)
+		pcall(WeatherService.resetWeatherSynergyState)
 		if type(setSteamManifoldState) == "function" then
 			pcall(setSteamManifoldState, "Idle")
 		end
@@ -743,6 +745,54 @@ function AdminTestService.runCombatLoopSmokeTest(player: Player): boolean
 
 		FlashDealService.resetFlashDealState()
 
+		-- Schritt 0q: Overhaul 52 6 PBR-MaterialVariants, PitWeatherSensorArray_1..2 & WeatherService-Synergy prüfen
+		local expectedVariants = {
+			"ScrapGunmetal",
+			"ScrapRustedPlate",
+			"ScrapHazardStripes",
+			"ScrapIndustrialGrate",
+			"ScrapCarbonAlloy",
+			"ScrapMoltenSlag",
+		}
+		for _, variantName in ipairs(expectedVariants) do
+			local variant = MaterialService:FindFirstChild(variantName)
+			assert(
+				variant ~= nil and variant:IsA("MaterialVariant"),
+				string.format("MaterialService.%s fehlt oder ist kein MaterialVariant", variantName)
+			)
+		end
+
+		for sensorIdx = 1, 2 do
+			local sensorName = "PitWeatherSensorArray_" .. tostring(sensorIdx)
+			local sensorModel = Workspace:FindFirstChild(sensorName, true)
+			assert(
+				sensorModel ~= nil and sensorModel:IsA("Model"),
+				string.format("Workspace.%s fehlt oder ist kein Model", sensorName)
+			)
+			local sensorGui = sensorModel:FindFirstChild("WeatherSensorGui", true)
+			assert(
+				sensorGui ~= nil and sensorGui:IsA("SurfaceGui") and sensorGui.LightInfluence == 0,
+				string.format("%s.WeatherSensorGui fehlt oder LightInfluence ~= 0", sensorName)
+			)
+		end
+
+		WeatherService.setWeatherSynergyForTest("IonStorm")
+		local weatherDmgAttr = Workspace:GetAttribute("WeatherDamageMult")
+		local weatherDmgNum = if type(weatherDmgAttr) == "number" then weatherDmgAttr else 0
+		assert(
+			weatherDmgNum >= 1.15,
+			string.format("WeatherDamageMult nach IonStorm < 1.15 (ist %s)", tostring(weatherDmgAttr))
+		)
+
+		WeatherService.resetWeatherSynergyState()
+		assert(
+			Workspace:GetAttribute("WeatherDamageMult") == 1.0,
+			string.format(
+				"WeatherDamageMult nach Reset ~= 1.0 (ist %s)",
+				tostring(Workspace:GetAttribute("WeatherDamageMult"))
+			)
+		)
+
 		-- Schritt 1: Aerial-Fenster-Verlängerung
 		SalvageService.extendAerialWindow(player, 2.2, "BoosterRing")
 
@@ -786,6 +836,7 @@ function AdminTestService.runCombatLoopSmokeTest(player: Player): boolean
 		BossRushService.resetBossRushState()
 		pcall(FinisherChainService.resetFinisherChainState)
 		pcall(FlashDealService.resetFlashDealState)
+		pcall(WeatherService.resetWeatherSynergyState)
 		updatePylons("ARENA STANDBY", "SYSTEMS NOMINAL", Color3.fromRGB(0, 235, 255))
 	end)
 
@@ -813,6 +864,7 @@ function AdminTestService.runCombatLoopSmokeTest(player: Player): boolean
 	print("O49_SMOKE_PASS")
 	print("O50_SMOKE_PASS")
 	print("O51_SMOKE_PASS")
+	print("O52_SMOKE_PASS")
 	return true
 end
 

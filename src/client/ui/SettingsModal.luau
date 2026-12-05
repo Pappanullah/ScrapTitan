@@ -269,11 +269,27 @@ function SettingsModal.create(parent: Instance)
 	local pbrStroke = pbrCard:FindFirstChildOfClass("UIStroke")
 	local pbrStrip = pbrCard:FindFirstChild("RarityStrip")
 
+	local PBR_MATERIAL_NAMES: { string } = {
+		"ScrapGunmetal",
+		"ScrapRustedPlate",
+		"ScrapHazardStripes",
+		"ScrapIndustrialGrate",
+		"ScrapCarbonAlloy",
+		"ScrapMoltenSlag",
+	}
+
 	local function updatePbrStatus(): ()
-		local isPbrActive = MaterialService:FindFirstChild("ScrapGunmetal") ~= nil
+		local activeCount = 0
+		for _, matName in ipairs(PBR_MATERIAL_NAMES) do
+			local variant = MaterialService:FindFirstChild(matName)
+			if variant and variant:IsA("MaterialVariant") then
+				activeCount += 1
+			end
+		end
+		local isPbrActive = activeCount > 0
 		local accentColor = if isPbrActive then UiTheme.COLORS.ACCENT_SUCCESS else UiTheme.COLORS.ACCENT_CYAN
 		pbrTitleLbl.Text = if isPbrActive
-			then "◈ AAA PBR MATERIALS: AKTIV (4 SETS)"
+			then string.format("◈ AAA PBR MATERIALS: AKTIV (%d SETS)", activeCount)
 			else "◈ AAA PBR MATERIALS: STANDARD"
 		pbrTitleLbl.TextColor3 = accentColor
 		if pbrStroke then

@@ -85,6 +85,7 @@ local _lastEndgameAttackCounterUntil = 0
 local _lastBossRushState = ""
 local _lastBossRushStage = 0
 local _lastFinisherChainCount = 0
+local _lastWeatherSynergyMode = ""
 local _currentZoneLabel = ZONE_DOCK
 
 local function _isAudioMuted(): boolean
@@ -643,6 +644,7 @@ local function _cleanup(): ()
 	_lastEndgameAttackCounterUntil = 0
 	_lastBossRushState = ""
 	_lastBossRushStage = 0
+	_lastWeatherSynergyMode = ""
 
 	_clearFinisherAudio()
 
@@ -1559,6 +1561,44 @@ function AudioEngineController.playFinisherChainStep(chainCount: number): ()
 	_playOneShot2DSound(SOUND_PING, 0.30, 1.35 + (clamped - 1) * 0.22, 0.65)
 end
 
+function AudioEngineController.playWeatherSynergyCue(mode: string): ()
+	if _isAudioMuted() or not _running then
+		return
+	end
+
+	if mode == "IonStorm" then
+		AudioEngineController.pulseHaptic(0.55, 0.18)
+		local soundId = AsphaltAudioAssets.resolveSoundId("IonThunder", SOUND_COLLIDE)
+		if soundId ~= SOUND_COLLIDE then
+			_playTweened2DSound("WeatherIonThunder", soundId, 0.54, 1.0, 0.94, 1.4, 2.5, {
+				reverbWetLevel = -5,
+			})
+			return
+		end
+		_playOneShot2DSound(SOUND_COLLIDE, 0.42, 0.48, 1.8, 0.22)
+	elseif mode == "AcidRain" then
+		AudioEngineController.pulseHaptic(0.32, 0.14)
+		local soundId = AsphaltAudioAssets.resolveSoundId("AcidHiss", SOUND_ROCKET)
+		if soundId ~= SOUND_ROCKET then
+			_playTweened2DSound("WeatherAcidHiss", soundId, 0.48, 1.0, 1.04, 1.2, 2.0, {
+				reverbWetLevel = -6,
+			})
+			return
+		end
+		_playOneShot2DSound(SOUND_ROCKET, 0.30, 1.35, 1.4, 0.14)
+	elseif mode == "SolarEclipse" then
+		AudioEngineController.pulseHaptic(0.45, 0.18)
+		local soundId = AsphaltAudioAssets.resolveSoundId("SolarFlare", SOUND_ROCKET)
+		if soundId ~= SOUND_ROCKET then
+			_playTweened2DSound("WeatherSolarEclipse", soundId, 0.52, 0.88, 0.96, 1.5, 2.2, {
+				reverbWetLevel = -4,
+			})
+			return
+		end
+		_playOneShot2DSound(SOUND_BASS, 0.36, 0.52, 1.6, 0.16)
+	end
+end
+
 function AudioEngineController.init(): ()
 	if _initialized then
 		return
@@ -1776,6 +1816,26 @@ function AudioEngineController.init(): ()
 				_lastFinisherChainCount = count
 			end
 		end)
+	)
+
+	local function onWeatherSynergyModeChanged(): ()
+		if not _running then
+			return
+		end
+		local rawMode = Workspace:GetAttribute("WeatherSynergyMode")
+		local mode = if type(rawMode) == "string" then rawMode else "None"
+		if mode == _lastWeatherSynergyMode then
+			return
+		end
+		_lastWeatherSynergyMode = mode
+		if mode ~= "" and mode ~= "None" then
+			AudioEngineController.playWeatherSynergyCue(mode)
+		end
+	end
+
+	table.insert(
+		_connections,
+		Workspace:GetAttributeChangedSignal("WeatherSynergyMode"):Connect(onWeatherSynergyModeChanged)
 	)
 
 	table.insert(

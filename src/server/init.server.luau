@@ -134,4 +134,4 @@ BossRushService.init()
 FinisherChainService.init()
 FlashDealService.init()
 
-print(string.format("[ScrapTitan/Server] %s v%s — Overhaul 51 Bazaar Flash-Deals, 9-Check Lune Suite, O51 Smoke Test & 104 Blender Assets bereit.", GameInfo.NAME, GameInfo.VERSION))
+print(string.format("[ScrapTitan/Server] %s v%s — Overhaul 52 Asphalt PBR Wave 2 (6 Sets), Weather-Hazard Synergies, O52 Smoke Test & 107 Blender Assets bereit.", GameInfo.NAME, GameInfo.VERSION))

@@ -3,14 +3,14 @@ tags: [service, server]
 layer: server
 status: active
 source: src/server/services/WeatherService.luau
-loc: 89
+loc: 155
 security_audit: false
 player_removing_cleanup: false
 ---
 
 # WeatherService
 
-> **Layer:** Server Service | **Source:** `src/server/services/WeatherService.luau` | **LOC:** 89 | **Dashboard:** [[00_Dashboard]]
+> **Layer:** Server Service | **Source:** `src/server/services/WeatherService.luau` | **LOC:** 155 | **Dashboard:** [[00_Dashboard]]
 
 ## Security & Lifecycle
 
@@ -20,10 +20,11 @@ player_removing_cleanup: false
 ## Dependencies (`require`)
 
 - `Remotes`
+- [[WorldBuilderService]]
 
 ## Referenced By
 
-- *Bootstrapped via `src/server/init.server.luau`*
+- [[AdminTestService]]
 
 ## Remotes Fired
 
@@ -36,5 +37,7 @@ player_removing_cleanup: false
 
 ## Public API
 
+- `WeatherService.setWeatherSynergyForTest()`
+- `WeatherService.resetWeatherSynergyState()`
 - `WeatherService.init()`
 

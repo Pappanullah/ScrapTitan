@@ -40,12 +40,25 @@ local VARIANT_SPECS: { VariantSpec } = {
 		studsPerTile = 6,
 		textures = AsphaltPbrAssets.ScrapIndustrialGrate,
 	},
+	{
+		name = "ScrapCarbonAlloy",
+		baseMaterial = Enum.Material.Metal,
+		studsPerTile = 6,
+		textures = AsphaltPbrAssets.ScrapCarbonAlloy,
+	},
+	{
+		name = "ScrapMoltenSlag",
+		baseMaterial = Enum.Material.Basalt,
+		studsPerTile = 8,
+		textures = AsphaltPbrAssets.ScrapMoltenSlag,
+	},
 }
 
 local BASE_MATERIAL_OVERRIDES: { { material: Enum.Material, variantName: string } } = {
 	{ material = Enum.Material.Metal, variantName = "ScrapGunmetal" },
 	{ material = Enum.Material.CorrodedMetal, variantName = "ScrapRustedPlate" },
 	{ material = Enum.Material.DiamondPlate, variantName = "ScrapHazardStripes" },
+	{ material = Enum.Material.Basalt, variantName = "ScrapMoltenSlag" },
 }
 
 local _active = false

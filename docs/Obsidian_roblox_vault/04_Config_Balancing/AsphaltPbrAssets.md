@@ -3,12 +3,12 @@ tags: [config, balancing]
 layer: shared
 status: active
 source: src/shared/config/AsphaltPbrAssets.luau
-loc: 41
+loc: 55
 ---
 
 # AsphaltPbrAssets
 
-> **Layer:** Shared Config / Balancing | **Source:** `src/shared/config/AsphaltPbrAssets.luau` | **LOC:** 41 | **Dashboard:** [[00_Dashboard]]
+> **Layer:** Shared Config / Balancing | **Source:** `src/shared/config/AsphaltPbrAssets.luau` | **LOC:** 55 | **Dashboard:** [[00_Dashboard]]
 
 ## Dependencies (`require`)
 

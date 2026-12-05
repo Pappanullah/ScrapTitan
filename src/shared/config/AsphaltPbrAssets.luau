@@ -35,6 +35,20 @@ local AsphaltPbrAssets = {
 		NormalMap = "rbxassetid://100999621838988",
 		RoughnessMap = "rbxassetid://91372781268082",
 	}) :: PbrTextureSet,
+
+	ScrapCarbonAlloy = table.freeze({
+		ColorMap = "rbxassetid://98337363709096",
+		MetalnessMap = "rbxassetid://78242817754480",
+		NormalMap = "rbxassetid://92573491629740",
+		RoughnessMap = "rbxassetid://126855557238506",
+	}) :: PbrTextureSet,
+
+	ScrapMoltenSlag = table.freeze({
+		ColorMap = "rbxassetid://120468979078507",
+		MetalnessMap = "rbxassetid://112483182961602",
+		NormalMap = "rbxassetid://139752805268831",
+		RoughnessMap = "rbxassetid://123857446890158",
+	}) :: PbrTextureSet,
 }
 
 return table.freeze(AsphaltPbrAssets)

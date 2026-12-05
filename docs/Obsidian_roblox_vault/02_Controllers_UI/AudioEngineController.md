@@ -3,12 +3,12 @@ tags: [client, controller]
 layer: client
 status: active
 source: src/client/controllers/AudioEngineController.luau
-loc: 1802
+loc: 1862
 ---
 
 # AudioEngineController
 
-> **Layer:** Client Controller | **Source:** `src/client/controllers/AudioEngineController.luau` | **LOC:** 1802 | **Dashboard:** [[00_Dashboard]]
+> **Layer:** Client Controller | **Source:** `src/client/controllers/AudioEngineController.luau` | **LOC:** 1862 | **Dashboard:** [[00_Dashboard]]
 
 ## Dependencies (`require`)
 
@@ -63,5 +63,6 @@ loc: 1802
 - `AudioEngineController.playBossRushStageEscalation()`
 - `AudioEngineController.playBossRushVictory()`
 - `AudioEngineController.playFinisherChainStep()`
+- `AudioEngineController.playWeatherSynergyCue()`
 - `AudioEngineController.init()`
 

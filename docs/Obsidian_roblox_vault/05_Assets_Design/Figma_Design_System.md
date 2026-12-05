@@ -53,8 +53,8 @@ figma_file: JuubDfACDqANXvU8ZThQgF
 
 ## Related Design Notes
 
-- [[Blender_Assets_Overview]] — 3D PBR Blender pipeline (104 `.fbx` hero assets)
-- [[06_Overhaul_Log]] — Visual & UI evolution across Overhauls 18–51
+- [[Blender_Assets_Overview]] — 3D PBR Blender pipeline (107 `.fbx` hero assets)
+- [[06_Overhaul_Log]] — Visual & UI evolution across Overhauls 18–52
 
 ## Overhaul 35 — Full Modal Suite & Tactical Radar Polish
 
@@ -121,4 +121,9 @@ figma_file: JuubDfACDqANXvU8ZThQgF
 ## Overhaul 51 — Bazaar Flash-Deal Ticker HUD
 
 - **Flash-Deal Ticker Pill:** Added module-level `_initFlashDealTicker` in [[MainHud]] (`0` new `init()` locals, `FlashDealTickerPill` at `(274, 58)` `380x28`, `BG_GLASS`, `ACCENT_GOLD`, `TextTruncate.AtEnd`, `0 px` overlap on `16:9` & `1920x477`).
+
+## Overhaul 52 — Figma Education Sync & 6-Set PBR SettingsModal
+
+- **Figma Education Design System & FigJam Architecture:** Created `SCRAP TITAN — Industrial Cyber-Salvage Design System` (`HEEPobDMouKhQzOJZkfeWI`, `21` `UiTheme` variables + `1920x1080` & `1920x477` HUD spec frames) and FigJam architecture diagram (`JWXT6pKBJm2fcCA0KyuWJT`).
+- **Dynamic PBR Set Counter:** Updated `PbrMaterialsStatusCard` in [[SettingsModal]] to dynamically report `◈ AAA PBR MATERIALS: AKTIV (6 SETS)`.
 
