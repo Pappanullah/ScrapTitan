@@ -4,9 +4,14 @@ layer: docs
 status: active
 ---
 
-# ScrapTitan Overhaul Log (18–47)
+# ScrapTitan Overhaul Log (18–48)
 
-> Chronological architecture log of AAA Overhauls 18 through 47. Return to [[00_Dashboard]].
+> Chronological architecture log of AAA Overhauls 18 through 48. Return to [[00_Dashboard]].
+
+## Overhaul 48 — AAA PBR MaterialService, Asphalt Pipeline, Release Gate CI & 99 Blender PBR Assets
+- **AAA PBR MaterialService & Asphalt Open Cloud:** Added [[AsphaltPbrAssets]] (`16` verified 1024x1024 PBR texture IDs) and [[PbrMaterialService]] creating 4 `MaterialVariant`s (`ScrapGunmetal`, `ScrapRustedPlate`, `ScrapHazardStripes`, `ScrapIndustrialGrate`) + global `SetBaseMaterialOverride`s before [[WorldBuilderService]] init, plus `ScrapIndustrialGrate` on `DockBridgeSpan_*` and Pit-Catwalk decks and `O48_SMOKE_PASS` in [[AdminTestService]].
+- **Release Gate CI, Workspace Laws & SettingsModal:** Added `.agents/rules/scraptitan-laws.md`, `tools/release_gate.ps1` (1-command gate with Asphalt whitelist & `selene`/`luau-lsp`), `.github/workflows/ci.yml`, and `PbrMaterialsStatusCard` in [[SettingsModal]].
+- **99 Blender PBR Assets:** Modeled and exported `PbrMaterialFoundry.fbx`, `ArenaFloodlightGantry.fbx`, and `TitanSalvageCraneHook.fbx` via headless Blender 5.3 (`99` `.fbx` total, 99/99 parity in [[AssetRegistry]]).
 
 ## Overhaul 47 — 96/96 AssetRegistry Parity, World Clone Hardening & Multi-Banner HUD Audit
 - **96/96 AssetRegistry Parity & Studio Import Checklist:** Verified 1:1 parity across all `96` `.fbx` exports and [[AssetRegistry]] (`0` missing, `0` orphans), audited live `ReplicatedStorage/Assets` (`25/96` imported), and added a 71-item prioritized Studio Bulk-Import Checklist in `docs/ASSET_IMPORT_MAP.md`.

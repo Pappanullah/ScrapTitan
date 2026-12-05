@@ -448,6 +448,14 @@ local function _hideModelParts(model: Model): ()
 	end
 end
 
+local function _applyIndustrialGrateVariant(model: Model): ()
+	for _, desc in ipairs(model:GetDescendants()) do
+		if desc:IsA("BasePart") and desc.Material == Enum.Material.Metal then
+			desc.MaterialVariant = "ScrapIndustrialGrate"
+		end
+	end
+end
+
 local function _buildJumpPad(arena: Folder, pos: Vector3, idx: number): ()
 	local padModel = Instance.new("Model")
 	padModel.Name = "IndustrialJumpPad_" .. tostring(idx)
@@ -867,6 +875,7 @@ local function _buildScaffolding(arena: Folder, angleRad: number, idx: number): 
 		ramp1.Transparency = 1
 		ramp2.Transparency = 1
 	end
+	_applyIndustrialGrateVariant(model)
 
 	-- Overhaul 40: PitEmergencyCatwalkGate_1..4 auf dem Pit-Catwalk (Deck_Top RampHigh-Zugang)
 	do
@@ -4641,6 +4650,7 @@ local function _buildDockBridgeSpans(arena: Folder): ()
 			_hideModelParts(procBridge)
 			bridgeDeck.CanCollide = true
 		end
+		_applyIndustrialGrateVariant(bridgeModel)
 	end
 end
 

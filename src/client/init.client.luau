@@ -60,4 +60,4 @@ MainHud.init(
 	end
 )
 
-print(string.format("[ScrapTitan/Client] %s v%s — Overhaul 47 Multi-Banner HUD Audit, VFX Pool Hardening & 96/96 Registry Parity bereit.", GameInfo.NAME, GameInfo.VERSION))
+print(string.format("[ScrapTitan/Client] %s v%s — Overhaul 48 PBR Status SettingsModal, CI Automation & 99 Blender Assets bereit.", GameInfo.NAME, GameInfo.VERSION))

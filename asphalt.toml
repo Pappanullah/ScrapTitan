@@ -1,0 +1,7 @@
+[creator]
+type = "user"
+id = 12069798493
+
+[inputs.asphalt]
+path = "assets/asphalt/**/*"
+output_path = "assets/asphalt_generated"

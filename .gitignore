@@ -7,3 +7,5 @@ sourcemap.json
 *.blend2
 .DS_Store
 Thumbs.db
+sourcemap.json
+globalTypes.d.luau

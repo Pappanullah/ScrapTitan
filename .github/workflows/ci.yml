@@ -1,0 +1,32 @@
+name: CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build-and-lint:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Rokit toolchain
+        uses: rojo-rbx/setup-rokit@v1
+
+      - name: Run Selene linter
+        run: selene src/
+
+      - name: Build Roblox place file
+        run: rojo build default.project.json -o ScrapTitan.rbxl
+
+      - name: Run Lune test suite
+        run: |
+          if [ -f "tests/run_all.luau" ]; then
+            lune run tests/run_all.luau
+          else
+            echo "tests/run_all.luau not found, skipping Lune tests."
+          fi

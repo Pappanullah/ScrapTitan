@@ -108,6 +108,9 @@ AssetRegistry.NAMES = table.freeze({
 	BossRushBeacon = "BossRushBeacon",
 	PrestigeSeasonObelisk = "PrestigeSeasonObelisk",
 	ApexBossRushGate = "ApexBossRushGate",
+	PbrMaterialFoundry = "PbrMaterialFoundry",
+	ArenaFloodlightGantry = "ArenaFloodlightGantry",
+	TitanSalvageCraneHook = "TitanSalvageCraneHook",
 })
 
 export type CloneVisualOptions = {

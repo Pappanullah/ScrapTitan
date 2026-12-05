@@ -53,8 +53,8 @@ figma_file: JuubDfACDqANXvU8ZThQgF
 
 ## Related Design Notes
 
-- [[Blender_Assets_Overview]] — 3D PBR Blender pipeline (96 `.fbx` hero assets)
-- [[06_Overhaul_Log]] — Visual & UI evolution across Overhauls 18–47
+- [[Blender_Assets_Overview]] — 3D PBR Blender pipeline (99 `.fbx` hero assets)
+- [[06_Overhaul_Log]] — Visual & UI evolution across Overhauls 18–48
 
 ## Overhaul 35 — Full Modal Suite & Tactical Radar Polish
 
@@ -109,4 +109,8 @@ figma_file: JuubDfACDqANXvU8ZThQgF
 ## Overhaul 47 — Multi-Banner Ultrawide (1920x477) Hardening
 
 - **Simultaneous 3-Banner Stack Audit:** Hardened `_layoutTopBanners`, `_layoutAerialReadyPill`, `_layoutCombatStatusPillTray`, and `_computeSafeBossIntroY` in [[MainHud]] so `MagneticSurgeBanner`, `EndgameAttackBanner`, and `BossRushBanner` dock cleanly without overlapping `GadgetHotbar`, `TacticalRadar`, or `BossIntroContainer` on `16:9` and `1920x477` ultrawide.
+
+## Overhaul 48 — AAA PBR MaterialStatus Card in SettingsModal
+
+- **PBR Status Indicator:** Added `PbrMaterialsStatusCard` (`◈ AAA PBR MATERIALS: AKTIV (4 SETS)`) in [[SettingsModal]] using [[UiTheme]] `createRarityCard`, `TextTruncate.AtEnd`, and dynamic `MaterialService` detection.
 

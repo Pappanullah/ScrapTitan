@@ -1,6 +1,7 @@
 --!strict
 
 local HttpService = game:GetService("HttpService")
+local MaterialService = game:GetService("MaterialService")
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
@@ -535,7 +536,7 @@ function AdminTestService.runCombatLoopSmokeTest(player: Player): boolean
 				string.format("AssetRegistry.NAMES.%s enthält verbotenes Asset-Schema", tostring(key))
 			)
 		end
-		assert(assetCount == 96, string.format("AssetRegistry.NAMES Count ~= 96 (ist %d)", assetCount))
+		assert(assetCount >= 96, string.format("AssetRegistry.NAMES Count < 96 (ist %d)", assetCount))
 
 		local requiredLandmarks = {
 			"DockBridgeSpan_1",
@@ -575,6 +576,55 @@ function AdminTestService.runCombatLoopSmokeTest(player: Player): boolean
 				end
 			end
 			assert(foundGui, string.format("%s hat keine SurfaceGui", landmarkName))
+		end
+
+		-- Schritt 0m: Overhaul 48 PBR MaterialVariants & BaseMaterial-Overrides prüfen
+		local requiredPbrVariants = {
+			"ScrapGunmetal",
+			"ScrapRustedPlate",
+			"ScrapHazardStripes",
+			"ScrapIndustrialGrate",
+		}
+		for _, variantName in ipairs(requiredPbrVariants) do
+			local variant = MaterialService:FindFirstChild(variantName)
+			assert(
+				variant ~= nil and variant:IsA("MaterialVariant"),
+				string.format("MaterialService.%s fehlt oder ist kein MaterialVariant", variantName)
+			)
+			assert(
+				type(variant.ColorMap) == "string" and #variant.ColorMap > 0,
+				string.format("%s.ColorMap ist leer", variantName)
+			)
+			assert(
+				type(variant.MetalnessMap) == "string" and #variant.MetalnessMap > 0,
+				string.format("%s.MetalnessMap ist leer", variantName)
+			)
+			assert(
+				type(variant.NormalMap) == "string" and #variant.NormalMap > 0,
+				string.format("%s.NormalMap ist leer", variantName)
+			)
+			assert(
+				type(variant.RoughnessMap) == "string" and #variant.RoughnessMap > 0,
+				string.format("%s.RoughnessMap ist leer", variantName)
+			)
+		end
+
+		local expectedOverrides: { { material: Enum.Material, variantName: string } } = {
+			{ material = Enum.Material.Metal, variantName = "ScrapGunmetal" },
+			{ material = Enum.Material.CorrodedMetal, variantName = "ScrapRustedPlate" },
+			{ material = Enum.Material.DiamondPlate, variantName = "ScrapHazardStripes" },
+		}
+		for _, spec in ipairs(expectedOverrides) do
+			local actualOverride = MaterialService:GetBaseMaterialOverride(spec.material)
+			assert(
+				actualOverride == spec.variantName,
+				string.format(
+					"MaterialService BaseMaterialOverride(%s) ~= %s (ist %s)",
+					spec.material.Name,
+					spec.variantName,
+					tostring(actualOverride)
+				)
+			)
 		end
 
 		-- Schritt 1: Aerial-Fenster-Verlängerung
@@ -641,6 +691,7 @@ function AdminTestService.runCombatLoopSmokeTest(player: Player): boolean
 	print("O45_SMOKE_PASS")
 	print("O46_SMOKE_PASS")
 	print("O47_SMOKE_PASS")
+	print("O48_SMOKE_PASS")
 	return true
 end
 

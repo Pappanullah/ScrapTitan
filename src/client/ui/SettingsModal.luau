@@ -1,5 +1,6 @@
 --!strict
 
+local MaterialService = game:GetService("MaterialService")
 local Players = game:GetService("Players")
 
 local controllersFolder = script.Parent.Parent:WaitForChild("controllers")
@@ -236,9 +237,58 @@ function SettingsModal.create(parent: Instance)
 		applyCameraShake()
 	end)
 
+	-- 5. AAA PBR Materials Status (kompakt, nicht-interaktiv)
+	local pbrCard = UiTheme.createRarityCard(
+		body,
+		"PbrMaterialsStatusCard",
+		UiTheme.COLORS.ACCENT_CYAN,
+		UDim2.new(1, 0, 0, 44)
+	)
+	pbrCard.LayoutOrder = 5
+	pbrCard.BackgroundColor3 = UiTheme.COLORS.BG_ELEVATED
+	pbrCard.BackgroundTransparency = 0.04
+	pbrCard.ZIndex = 33
+
+	local pbrPad = Instance.new("UIPadding")
+	pbrPad.PaddingLeft = UDim.new(0, 14)
+	pbrPad.PaddingRight = UDim.new(0, 12)
+	pbrPad.Parent = pbrCard
+
+	local pbrTitleLbl = Instance.new("TextLabel")
+	pbrTitleLbl.Size = UDim2.new(1, -12, 1, 0)
+	pbrTitleLbl.Position = UDim2.fromOffset(6, 0)
+	pbrTitleLbl.BackgroundTransparency = 1
+	pbrTitleLbl.Font = Enum.Font.GothamBold
+	pbrTitleLbl.TextSize = 13
+	pbrTitleLbl.TextXAlignment = Enum.TextXAlignment.Left
+	pbrTitleLbl.TextYAlignment = Enum.TextYAlignment.Center
+	pbrTitleLbl.TextTruncate = Enum.TextTruncate.AtEnd
+	pbrTitleLbl.ZIndex = 34
+	pbrTitleLbl.Parent = pbrCard
+
+	local pbrStroke = pbrCard:FindFirstChildOfClass("UIStroke")
+	local pbrStrip = pbrCard:FindFirstChild("RarityStrip")
+
+	local function updatePbrStatus(): ()
+		local isPbrActive = MaterialService:FindFirstChild("ScrapGunmetal") ~= nil
+		local accentColor = if isPbrActive then UiTheme.COLORS.ACCENT_SUCCESS else UiTheme.COLORS.ACCENT_CYAN
+		pbrTitleLbl.Text = if isPbrActive
+			then "◈ AAA PBR MATERIALS: AKTIV (4 SETS)"
+			else "◈ AAA PBR MATERIALS: STANDARD"
+		pbrTitleLbl.TextColor3 = accentColor
+		if pbrStroke then
+			pbrStroke.Color = accentColor
+		end
+		if pbrStrip and pbrStrip:IsA("GuiObject") then
+			pbrStrip.BackgroundColor3 = accentColor
+		end
+	end
+	updatePbrStatus()
+
 	return {
 		shell = shell,
 		open = function(): ()
+			updatePbrStatus()
 			shell.setVisible(true)
 		end,
 	}

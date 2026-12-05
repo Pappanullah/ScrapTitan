@@ -56,6 +56,7 @@ local CoopExtractionService = require(ServicesFolder:WaitForChild("CoopExtractio
 local OverloadPhaseService = require(ServicesFolder:WaitForChild("OverloadPhaseService"))
 local ContractService = require(ServicesFolder:WaitForChild("ContractService"))
 local BossRushService = require(ServicesFolder:WaitForChild("BossRushService"))
+local PbrMaterialService = require(ServicesFolder:WaitForChild("PbrMaterialService"))
 
 Remotes.initServer()
 SecurityAudit.init()
@@ -81,6 +82,7 @@ CoreAlarmService.setOnAlarmChanged(function(active: boolean, anomalySpeed: numbe
 	end
 end)
 
+PbrMaterialService.init()
 WorldBuilderService.init()
 NpcHubService.init()
 WorldEventService.init()
@@ -128,4 +130,4 @@ OverloadPhaseService.init()
 ContractService.init()
 BossRushService.init()
 
-print(string.format("[ScrapTitan/Server] %s v%s — Overhaul 47 96/96 AssetRegistry Parity, World Clone Hardening & O47 Smoke Test bereit.", GameInfo.NAME, GameInfo.VERSION))
+print(string.format("[ScrapTitan/Server] %s v%s — Overhaul 48 AAA PBR MaterialService, Release-Gate CI, O48 Smoke Test & 99 Blender Assets bereit.", GameInfo.NAME, GameInfo.VERSION))
