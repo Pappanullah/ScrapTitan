@@ -10,12 +10,13 @@ export type UpgradeDefinition = {
 	costs: { number },
 }
 
-local UPGRADE_ORDER: { UpgradeId } = table.freeze({
+local ORDER_LIST: { UpgradeId } = {
 	"CutterPower",
 	"CarryCapacity",
 	"WalkSpeed",
 	"DockShieldDuration",
-})
+}
+local UPGRADE_ORDER: { UpgradeId } = table.freeze(ORDER_LIST)
 
 local DEFINITIONS: { [UpgradeId]: UpgradeDefinition } = table.freeze({
 	CutterPower = table.freeze({

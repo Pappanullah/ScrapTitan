@@ -4,9 +4,14 @@ layer: docs
 status: active
 ---
 
-# ScrapTitan Overhaul Log (18–49)
+# ScrapTitan Overhaul Log (18–50)
 
-> Chronological architecture log of AAA Overhauls 18 through 49. Return to [[00_Dashboard]].
+> Chronological architecture log of AAA Overhauls 18 through 50. Return to [[00_Dashboard]].
+
+## Overhaul 50 — MILESTONE 50: Weakpoint Finisher-Chain, Asphalt SFX Wave 2, Luau-LSP Config Hardening & 102 Blender PBR Assets
+- **Weakpoint Finisher-Chain System:** Added [[FinisherChainService]] (`10.0s` window, `0..5` stacks, `+8%` crit / `+6%` cash per stack, `⚡ APEX FINISHER CHAIN ×5! +40% CRIT` at max), wired into [[SalvageService]], diegetic `PitChainResonancePylon_1..2` (`ChainPylonGui` `LightInfluence = 0`) in [[WorldBuilderService]], `_initFinisherChainBadge` in [[MainHud]], IIFE-encapsulated `FinisherChainRing` pool (`MAX_FINISHER_CHAIN_RINGS = 8 <= 24`) in [[CombatVfxController]], and `O50_SMOKE_PASS` in [[AdminTestService]].
+- **Asphalt SFX Wave 2 & Luau-LSP Config Strictness:** Synthesized and uploaded 4 additional Ogg Vorbis SFX (`sfx_chain_hit.ogg`, `sfx_chain_apex.ogg`, `sfx_railgun_blast.ogg`, `sfx_shield_shatter.ogg`) to [[AsphaltAudioAssets]] + [[AudioEngineController]], and resolved all `luau-lsp` strict type errors in `AsphaltAudioAssets`, [[MutationConfig]], [[TitanConfig]], [[Upgrades]], and [[WorldEventConfig]].
+- **102 Blender PBR Assets:** Exported `PitChainResonancePylon.fbx` and `MilestoneFiftyArch.fbx` via headless Blender 5.3 (`102` `.fbx` total, 102/102 parity in [[AssetRegistry]]).
 
 ## Overhaul 49 — Milestone 100 Blender PBR Assets, Custom Asphalt Industrial SFX & Lune Unit-Test Suite
 - **Milestone 100 Blender PBR Asset & Landmark:** Modeled and exported `ScrapTitanCenturyCore.fbx` (`100` `.fbx` total, 100/100 parity in [[AssetRegistry]]), placed `ScrapTitanCenturyCore` in [[WorldBuilderService]] (Gold-Cyan `PointLight`s, `CenturyCoreGui` `LightInfluence = 0` outside `_hideModelParts`), and added Step `0n` (`O49_SMOKE_PASS`) in [[AdminTestService]].

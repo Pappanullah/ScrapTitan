@@ -15,6 +15,7 @@ local ContractService = require(script.Parent:WaitForChild("ContractService"))
 local CoopExtractionService = require(script.Parent:WaitForChild("CoopExtractionService"))
 local CrawlerAiService = require(script.Parent:WaitForChild("CrawlerAiService"))
 local CrewService = require(script.Parent:WaitForChild("CrewService"))
+local FinisherChainService = require(script.Parent:WaitForChild("FinisherChainService"))
 local OverloadPhaseService = require(script.Parent:WaitForChild("OverloadPhaseService"))
 local PlayerDataService = require(script.Parent:WaitForChild("PlayerDataService"))
 local QuestService = require(script.Parent:WaitForChild("QuestService"))
@@ -419,6 +420,9 @@ function SalvageService.damageTitanPartWithExecution(
 	end
 
 	local hitAccepted, detached, hpRatio, isCrit = TitanSpawnerService.damagePart(player, targetPart, effectiveDamage)
+	if hitAccepted and detached then
+		FinisherChainService.recordWeakpointBreak(player)
+	end
 	if hitAccepted and detached and isCoreTarget then
 		SalvageService.recordServerTitanKill(player.DisplayName)
 	end
@@ -445,6 +449,10 @@ function SalvageService.damageTitanPartWithExecution(
 			local cashBonus = math.max(10, math.round(origCoreVal * 0.35))
 			if SalvageService.isMonumentBuffActive() then
 				cashBonus = math.round(cashBonus * 1.15)
+			end
+			local chainCashMult = FinisherChainService.getCashMultiplier()
+			if chainCashMult > 1.0 then
+				cashBonus = math.round(cashBonus * chainCashMult)
 			end
 			PlayerDataService.addCash(player, cashBonus)
 			PlayerDataService.sync(player)
@@ -910,6 +918,10 @@ function SalvageService.init(): ()
 			if type(counterUntilAttr) == "number" and counterUntilAttr > now then
 				damage *= 1.25
 			end
+			local finisherChainMultAttr = Workspace:GetAttribute("FinisherChainMult")
+			if type(finisherChainMultAttr) == "number" and finisherChainMultAttr > 1.0 then
+				damage *= finisherChainMultAttr
+			end
 			hitAccepted, detached, hpRatio, isCrit =
 				SalvageService.damageTitanPartWithExecution(player, targetPart, damage)
 		end
@@ -938,6 +950,7 @@ function SalvageService.init(): ()
 				QuestService.recordProgress(player, "CutParts8", 1)
 				local synergyActive = SalvageService.isSynergyOverdriveActive()
 				local monumentActive = SalvageService.isMonumentBuffActive()
+				local chainCashMult = FinisherChainService.getCashMultiplier()
 				if synergyActive then
 					local partVal = (targetPart:GetAttribute("Value") :: number?) or 20
 					local synergyCashBonus = math.max(2, math.round(partVal * 0.15))
@@ -953,6 +966,11 @@ function SalvageService.init(): ()
 					local rushCashBonus = math.max(3, math.round(partVal * 0.35))
 					PlayerDataService.addCash(player, rushCashBonus)
 				end
+				if chainCashMult > 1.0 then
+					local partVal = (targetPart:GetAttribute("Value") :: number?) or 20
+					local chainCashBonus = math.max(1, math.round(partVal * (chainCashMult - 1.0)))
+					PlayerDataService.addCash(player, chainCashBonus)
+				end
 				if isAerial then
 					local chain = aerialChain or 1
 					local baseVal = (targetPart:GetAttribute("Value") :: number?) or 20
@@ -965,6 +983,9 @@ function SalvageService.init(): ()
 					end
 					if bossRushActive then
 						aerialBonus = math.round(aerialBonus * 1.35)
+					end
+					if chainCashMult > 1.0 then
+						aerialBonus = math.round(aerialBonus * chainCashMult)
 					end
 					PlayerDataService.addCash(player, aerialBonus)
 					if chain >= 3 then

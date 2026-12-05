@@ -18,12 +18,13 @@ WorldEventConfig.MIN_INTERVAL = 210
 WorldEventConfig.MAX_INTERVAL = 270
 WorldEventConfig.EVENT_DURATION = 60
 
-WorldEventConfig.ORDER = table.freeze({
+local ORDER_LIST: { WorldEventId } = {
 	"OrbitalRain",
 	"BlackoutFog",
 	"GoldenAcid",
 	"ReactorOverload",
-}) :: { WorldEventId }
+}
+WorldEventConfig.ORDER = table.freeze(ORDER_LIST)
 
 WorldEventConfig.DEFINITIONS = table.freeze({
 	OrbitalRain = table.freeze({
@@ -63,7 +64,7 @@ WorldEventConfig.DEFINITIONS = table.freeze({
 local _rng = Random.new()
 
 function WorldEventConfig.pickRandom(): WorldEventDef
-	local id = WorldEventConfig.ORDER[_rng:NextInteger(1, #WorldEventConfig.ORDER)]
+	local id: WorldEventId = WorldEventConfig.ORDER[_rng:NextInteger(1, #WorldEventConfig.ORDER)]
 	return WorldEventConfig.DEFINITIONS[id]
 end
 

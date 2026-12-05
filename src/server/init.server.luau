@@ -57,6 +57,7 @@ local OverloadPhaseService = require(ServicesFolder:WaitForChild("OverloadPhaseS
 local ContractService = require(ServicesFolder:WaitForChild("ContractService"))
 local BossRushService = require(ServicesFolder:WaitForChild("BossRushService"))
 local PbrMaterialService = require(ServicesFolder:WaitForChild("PbrMaterialService"))
+local FinisherChainService = require(ServicesFolder:WaitForChild("FinisherChainService"))
 
 Remotes.initServer()
 SecurityAudit.init()
@@ -129,5 +130,6 @@ CoopExtractionService.init()
 OverloadPhaseService.init()
 ContractService.init()
 BossRushService.init()
+FinisherChainService.init()
 
-print(string.format("[ScrapTitan/Server] %s v%s — Overhaul 49 Milestone 100 Blender PBR Assets, Custom Asphalt SFX & Lune Test Suite bereit.", GameInfo.NAME, GameInfo.VERSION))
+print(string.format("[ScrapTitan/Server] %s v%s — Overhaul 50 Milestone 50 Finisher-Chain, Asphalt SFX Wave 2, Luau-LSP Config Hardening & 102 Blender Assets bereit.", GameInfo.NAME, GameInfo.VERSION))

@@ -1,6 +1,6 @@
 --!strict
 
-local MutationConfig = require(script.Parent:WaitForChild("MutationConfig"))
+export type MutationId = "Normal" | "Verrostet" | "Ueberladen" | "Radioaktiv" | "Abyssal"
 
 export type BreakGroupConfig = {
 	id: string,
@@ -39,10 +39,18 @@ export type TitanClassDef = {
 	cashMultiplier: number,
 	anomalySpeed: number,
 	instantHorrorAlarm: boolean,
-	minCoreMutation: MutationConfig.MutationId,
+	minCoreMutation: MutationId,
 	accentColor: Color3,
 	frameColor: Color3,
 	breakGroups: { BreakGroupConfig },
+}
+
+export type TitanClassMap = {
+	MK1_RostKrake: TitanClassDef,
+	MK2_UhrwerkEngel: TitanClassDef,
+	MK3_AbyssalColossus: TitanClassDef,
+	MK4_AbyssalJuggernaut: TitanClassDef,
+	MK5_SolarBehemoth: TitanClassDef,
 }
 
 local TitanConfig = {}
@@ -158,7 +166,7 @@ local MK5_EXTRAS: { BreakGroupConfig } = {
 
 TitanConfig.TITAN_CLASSES = table.freeze({
 	MK1_RostKrake = table.freeze({
-		id = "MK1_RostKrake",
+		id = "MK1_RostKrake" :: TitanClassId,
 		tier = 1,
 		displayName = "MK-I Rost-Krake",
 		rarityLabel = "STANDARD",
@@ -166,13 +174,13 @@ TitanConfig.TITAN_CLASSES = table.freeze({
 		cashMultiplier = 1.0,
 		anomalySpeed = 0.75,
 		instantHorrorAlarm = false,
-		minCoreMutation = "Normal",
+		minCoreMutation = "Normal" :: MutationId,
 		accentColor = Color3.fromRGB(212, 155, 75),
 		frameColor = Color3.fromRGB(62, 66, 74),
 		breakGroups = table.freeze(BASE_14_GROUPS),
 	}),
 	MK2_UhrwerkEngel = table.freeze({
-		id = "MK2_UhrwerkEngel",
+		id = "MK2_UhrwerkEngel" :: TitanClassId,
 		tier = 2,
 		displayName = "MK-II Uhrwerk-Engel",
 		rarityLabel = "SELTEN (1.5×)",
@@ -180,13 +188,13 @@ TitanConfig.TITAN_CLASSES = table.freeze({
 		cashMultiplier = 1.5,
 		anomalySpeed = 1.25,
 		instantHorrorAlarm = false,
-		minCoreMutation = "Ueberladen",
+		minCoreMutation = "Ueberladen" :: MutationId,
 		accentColor = Color3.fromRGB(245, 200, 65),
 		frameColor = Color3.fromRGB(92, 82, 58),
 		breakGroups = _extendGroups(BASE_14_GROUPS, MK2_EXTRAS, Color3.fromRGB(245, 200, 65)),
 	}),
 	MK3_AbyssalColossus = table.freeze({
-		id = "MK3_AbyssalColossus",
+		id = "MK3_AbyssalColossus" :: TitanClassId,
 		tier = 3,
 		displayName = "MK-III Abyssal Colossus",
 		rarityLabel = "SEHR SELTEN (2.5×)",
@@ -194,13 +202,13 @@ TitanConfig.TITAN_CLASSES = table.freeze({
 		cashMultiplier = 2.5,
 		anomalySpeed = 1.45,
 		instantHorrorAlarm = true,
-		minCoreMutation = "Radioaktiv",
+		minCoreMutation = "Radioaktiv" :: MutationId,
 		accentColor = Color3.fromRGB(190, 55, 255),
 		frameColor = Color3.fromRGB(40, 32, 54),
 		breakGroups = _extendGroups(BASE_14_GROUPS, MK3_EXTRAS, Color3.fromRGB(170, 60, 235)),
 	}),
 	MK4_AbyssalJuggernaut = table.freeze({
-		id = "MK4_AbyssalJuggernaut",
+		id = "MK4_AbyssalJuggernaut" :: TitanClassId,
 		tier = 4,
 		displayName = "MK-IV Abyssal Juggernaut",
 		rarityLabel = "LEGENDÄR (TIER IV)",
@@ -208,13 +216,13 @@ TitanConfig.TITAN_CLASSES = table.freeze({
 		cashMultiplier = 3.5,
 		anomalySpeed = 1.65,
 		instantHorrorAlarm = true,
-		minCoreMutation = "Radioaktiv",
+		minCoreMutation = "Radioaktiv" :: MutationId,
 		accentColor = Color3.fromRGB(195, 75, 255),
 		frameColor = Color3.fromRGB(34, 24, 48),
 		breakGroups = _extendGroups(BASE_14_GROUPS, MK4_EXTRAS, Color3.fromRGB(195, 75, 255)),
 	}),
 	MK5_SolarBehemoth = table.freeze({
-		id = "MK5_SolarBehemoth",
+		id = "MK5_SolarBehemoth" :: TitanClassId,
 		tier = 5,
 		displayName = "MK-V Solar Behemoth",
 		rarityLabel = "MYTHISCH (TIER V)",
@@ -222,12 +230,12 @@ TitanConfig.TITAN_CLASSES = table.freeze({
 		cashMultiplier = 5.0,
 		anomalySpeed = 1.85,
 		instantHorrorAlarm = true,
-		minCoreMutation = "Abyssal",
+		minCoreMutation = "Abyssal" :: MutationId,
 		accentColor = Color3.fromRGB(255, 206, 78),
 		frameColor = Color3.fromRGB(58, 44, 22),
 		breakGroups = _extendGroups(BASE_14_GROUPS, MK5_EXTRAS, Color3.fromRGB(255, 206, 78)),
 	}),
-}) :: { [TitanClassId]: TitanClassDef }
+}) :: TitanClassMap
 
 local _classRng = Random.new()
 

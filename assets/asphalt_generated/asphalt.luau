@@ -18,7 +18,11 @@ local asphalt = {
 	["pbr_rusted_plate/rusted_plate_normal.png"] = "rbxassetid://84960862591356",
 	["pbr_rusted_plate/rusted_plate_roughness.png"] = "rbxassetid://104845695587958",
 	["sfx/sfx_boss_rush_horn.ogg"] = "rbxassetid://138679884374286",
+	["sfx/sfx_chain_apex.ogg"] = "rbxassetid://113506036465141",
+	["sfx/sfx_chain_hit.ogg"] = "rbxassetid://103223779593999",
 	["sfx/sfx_counter_strike.ogg"] = "rbxassetid://109835901706381",
+	["sfx/sfx_railgun_blast.ogg"] = "rbxassetid://112872816490113",
+	["sfx/sfx_shield_shatter.ogg"] = "rbxassetid://118543097993134",
 	["sfx/sfx_solar_flare.ogg"] = "rbxassetid://133011748814916",
 	["sfx/sfx_void_pull.ogg"] = "rbxassetid://120436308292192",
 }

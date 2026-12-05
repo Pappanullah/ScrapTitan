@@ -3,12 +3,12 @@ tags: [config, balancing]
 layer: shared
 status: active
 source: src/shared/config/MutationConfig.luau
-loc: 209
+loc: 221
 ---
 
 # MutationConfig
 
-> **Layer:** Shared Config / Balancing | **Source:** `src/shared/config/MutationConfig.luau` | **LOC:** 209 | **Dashboard:** [[00_Dashboard]]
+> **Layer:** Shared Config / Balancing | **Source:** `src/shared/config/MutationConfig.luau` | **LOC:** 221 | **Dashboard:** [[00_Dashboard]]
 
 ## Dependencies (`require`)
 
@@ -27,8 +27,4 @@ loc: 209
 ## Client Consumers
 
 - [[IndexModal]]
-
-## Shared Consumers
-
-- [[TitanConfig]]
 

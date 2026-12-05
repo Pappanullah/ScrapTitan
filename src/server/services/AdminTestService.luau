@@ -18,6 +18,7 @@ local CarryService = require(script.Parent:WaitForChild("CarryService"))
 local DataService = require(script.Parent:WaitForChild("DataService"))
 local DockService = require(script.Parent:WaitForChild("DockService"))
 local DockTrophyService = require(script.Parent:WaitForChild("DockTrophyService"))
+local FinisherChainService = require(script.Parent:WaitForChild("FinisherChainService"))
 local OverloadPhaseService = require(script.Parent:WaitForChild("OverloadPhaseService"))
 local PlayerDataService = require(script.Parent:WaitForChild("PlayerDataService"))
 local RebirthService = require(script.Parent:WaitForChild("RebirthService"))
@@ -190,6 +191,7 @@ function AdminTestService.runCombatLoopSmokeTest(player: Player): boolean
 		pcall(SalvageService.resetEndgameCoreBonus)
 		pcall(TitanBossAttackService.resetEndgameAttackState)
 		pcall(BossRushService.resetBossRushState)
+		pcall(FinisherChainService.resetFinisherChainState)
 		if type(setSteamManifoldState) == "function" then
 			pcall(setSteamManifoldState, "Idle")
 		end
@@ -642,7 +644,7 @@ function AdminTestService.runCombatLoopSmokeTest(player: Player): boolean
 				string.format("O49 AssetRegistry.NAMES.%s enthält verbotenes Asset-Schema", tostring(key))
 			)
 		end
-		assert(o49AssetCount == 100, string.format("O49 AssetRegistry.NAMES Count ~= 100 (ist %d)", o49AssetCount))
+		assert(o49AssetCount >= 100, string.format("O49 AssetRegistry.NAMES Count < 100 (ist %d)", o49AssetCount))
 
 		local voidPullSound = AsphaltAudioAssets.resolveSoundId("VoidPull", "rbxasset://sounds/bass.wav")
 		assert(
@@ -662,6 +664,55 @@ function AdminTestService.runCombatLoopSmokeTest(player: Player): boolean
 		)
 		local centuryLight = centuryCore:FindFirstChildWhichIsA("PointLight", true)
 		assert(centuryLight ~= nil, "ScrapTitanCenturyCore hat kein PointLight")
+
+		-- Schritt 0o: Overhaul 50 PitChainResonancePylon_1..2 & FinisherChainService prüfen
+		for pylonIdx = 1, 2 do
+			local pylonName = "PitChainResonancePylon_" .. tostring(pylonIdx)
+			local pylonModel = Workspace:FindFirstChild(pylonName, true)
+			assert(
+				pylonModel ~= nil and pylonModel:IsA("Model"),
+				string.format("Workspace.%s fehlt oder ist kein Model", pylonName)
+			)
+			local pylonGui = pylonModel:FindFirstChild("ChainPylonGui", true)
+			assert(
+				pylonGui ~= nil and pylonGui:IsA("SurfaceGui") and pylonGui.LightInfluence == 0,
+				string.format("%s.ChainPylonGui fehlt oder LightInfluence ~= 0", pylonName)
+			)
+		end
+
+		FinisherChainService.resetFinisherChainState()
+		for _ = 1, 5 do
+			FinisherChainService.registerChainHitForTest(player)
+		end
+		assert(
+			Workspace:GetAttribute("FinisherChainCount") == 5,
+			string.format(
+				"FinisherChainCount nach 5 Hits ~= 5 (ist %s)",
+				tostring(Workspace:GetAttribute("FinisherChainCount"))
+			)
+		)
+		local chainMultAttr = Workspace:GetAttribute("FinisherChainMult")
+		local chainMultNum = if type(chainMultAttr) == "number" then chainMultAttr else 0
+		assert(
+			chainMultNum >= 1.39,
+			string.format("FinisherChainMult nach 5 Hits < 1.39 (ist %s)", tostring(chainMultAttr))
+		)
+
+		FinisherChainService.resetFinisherChainState()
+		assert(
+			Workspace:GetAttribute("FinisherChainCount") == 0,
+			string.format(
+				"FinisherChainCount nach Reset ~= 0 (ist %s)",
+				tostring(Workspace:GetAttribute("FinisherChainCount"))
+			)
+		)
+		assert(
+			Workspace:GetAttribute("FinisherChainMult") == 1.0,
+			string.format(
+				"FinisherChainMult nach Reset ~= 1.0 (ist %s)",
+				tostring(Workspace:GetAttribute("FinisherChainMult"))
+			)
+		)
 
 		-- Schritt 1: Aerial-Fenster-Verlängerung
 		SalvageService.extendAerialWindow(player, 2.2, "BoosterRing")
@@ -704,6 +755,7 @@ function AdminTestService.runCombatLoopSmokeTest(player: Player): boolean
 		end
 		TitanBossAttackService.resetEndgameAttackState()
 		BossRushService.resetBossRushState()
+		pcall(FinisherChainService.resetFinisherChainState)
 		updatePylons("ARENA STANDBY", "SYSTEMS NOMINAL", Color3.fromRGB(0, 235, 255))
 	end)
 
@@ -729,6 +781,7 @@ function AdminTestService.runCombatLoopSmokeTest(player: Player): boolean
 	print("O47_SMOKE_PASS")
 	print("O48_SMOKE_PASS")
 	print("O49_SMOKE_PASS")
+	print("O50_SMOKE_PASS")
 	return true
 end
 

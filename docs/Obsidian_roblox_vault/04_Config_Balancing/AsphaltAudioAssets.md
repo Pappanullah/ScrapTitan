@@ -3,12 +3,12 @@ tags: [config, balancing]
 layer: shared
 status: active
 source: src/shared/config/AsphaltAudioAssets.luau
-loc: 28
+loc: 55
 ---
 
 # AsphaltAudioAssets
 
-> **Layer:** Shared Config / Balancing | **Source:** `src/shared/config/AsphaltAudioAssets.luau` | **LOC:** 28 | **Dashboard:** [[00_Dashboard]]
+> **Layer:** Shared Config / Balancing | **Source:** `src/shared/config/AsphaltAudioAssets.luau` | **LOC:** 55 | **Dashboard:** [[00_Dashboard]]
 
 ## Dependencies (`require`)
 

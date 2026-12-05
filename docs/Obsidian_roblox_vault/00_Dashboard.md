@@ -13,13 +13,13 @@ status: active
 
 | Metric | Value | Notes |
 | :--- | ---: | :--- |
-| Total `.luau` Source Files | **104** | Includes server/client bootstraps, services, controllers, UI, shared configs & network |
-| Server Services (`01_Services`) | **50** | 29 with [[SecurityAudit]], 39 with `PlayerRemoving` cleanup |
+| Total `.luau` Source Files | **105** | Includes server/client bootstraps, services, controllers, UI, shared configs & network |
+| Server Services (`01_Services`) | **51** | 29 with [[SecurityAudit]], 39 with `PlayerRemoving` cleanup |
 | Client Controllers & UI (`02_Controllers_UI`) | **32** | 17 Controllers + 15 UI Modules |
 | Network Remotes (`03_Remotes`) | **71** | Declared in `src/shared/network/Remotes.luau` |
 | Shared Configs (`04_Config_Balancing`) | **18** | Balancing, cosmetics, audio & asset registry |
-| Blender `.fbx` Assets (`05_Assets_Design`) | **100** | 25 imported in Studio, 76 pending batch import |
-| Total Vault Notes | **175** | 100% automated cross-linked knowledge graph |
+| Blender `.fbx` Assets (`05_Assets_Design`) | **102** | 25 imported in Studio, 78 pending batch import |
+| Total Vault Notes | **176** | 100% automated cross-linked knowledge graph |
 
 ## Core Gameplay Loop
 
@@ -43,7 +43,7 @@ flowchart LR
 ## Vault Navigation (All 6 Sections)
 
 ### 1. Server Services (`01_Services/`)
-Core entry points (50 modules, bootstrapped by `src/server/init.server.luau` with 52 requires):
+Core entry points (51 modules, bootstrapped by `src/server/init.server.luau` with 53 requires):
 - **Core Gameplay:** [[TitanSpawnerService]], [[SalvageService]], [[CarryService]], [[DockService]], [[CoreAlarmService]], [[OverloadPhaseService]]
 - **Data & Security:** [[DataService]], [[PlayerDataService]], [[SecurityAudit]], [[AnalyticsService]], [[MonetizationService]]
 - **World & Endgame:** [[WorldBuilderService]], [[WorldEventService]], [[ContractService]], [[DockTrophyService]], [[SkillTreeService]], [[RebirthService]]

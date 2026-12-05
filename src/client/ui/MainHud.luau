@@ -533,6 +533,187 @@ local function _initBossRushBanner(screenGui: ScreenGui, onLayoutNeeded: (() -> 
 	)
 end
 
+local _finisherChainBadge: TextLabel? = nil
+local _finisherChainConns: { RBXScriptConnection } = {}
+local _finisherChainPulseTween: Tween? = nil
+
+-- O50: Gekapselter Helper außerhalb MainHud.init() (schützt Luau 200-Register-Limit)
+local function _initFinisherChainBadge(screenGui: ScreenGui, onLayoutNeeded: (() -> ())?): ()
+	for _, conn in ipairs(_finisherChainConns) do
+		conn:Disconnect()
+	end
+	table.clear(_finisherChainConns)
+	if _finisherChainPulseTween then
+		_finisherChainPulseTween:Cancel()
+		_finisherChainPulseTween = nil
+	end
+
+	local badge = Instance.new("TextLabel")
+	badge.Name = "FinisherChainBadge"
+	badge.Size = UDim2.fromOffset(440, 24)
+	badge.Position = UDim2.new(0.5, -220, 0, 250)
+	badge.BackgroundColor3 = UiTheme.COLORS.BG_GLASS
+	badge.BackgroundTransparency = 0.08
+	badge.Text = ""
+	badge.TextColor3 = UiTheme.COLORS.ACCENT_AMBER
+	badge.TextScaled = false
+	badge.TextSize = 12
+	badge.TextTruncate = Enum.TextTruncate.AtEnd
+	badge.Font = Enum.Font.GothamBold
+	badge.ZIndex = 12
+	badge.Visible = false
+	badge.Parent = screenGui
+	Instance.new("UICorner", badge).CornerRadius = UiTheme.RADII.SM
+
+	local stroke = Instance.new("UIStroke")
+	stroke.Color = UiTheme.COLORS.ACCENT_AMBER
+	stroke.Thickness = UiTheme.STROKES.ACCENT
+	stroke.Transparency = 0.08
+	stroke.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+	stroke.Parent = badge
+
+	local pad = Instance.new("UIPadding")
+	pad.PaddingLeft = UDim.new(0, 10)
+	pad.PaddingRight = UDim.new(0, 10)
+	pad.Parent = badge
+
+	_finisherChainBadge = badge
+
+	local activeCount = 0
+	local activeUntil = 0
+	local activeVisualKey = ""
+	local lastDisplayedTenth = -1
+
+	local function _getRemaining(untilTime: number): number
+		if untilTime <= 0 then
+			return 0
+		end
+		local now = if untilTime > 1_000_000_000 then Workspace:GetServerTimeNow() else os.clock()
+		return math.max(0, untilTime - now)
+	end
+
+	local function _formatBadgeText(count: number, rem: number): string
+		if count >= 5 then
+			return string.format("★ APEX FINISHER CHAIN ×5 (+40%% CRIT | %.1fs)", math.max(0, rem))
+		end
+		return string.format("⚡ FINISHER CHAIN ×%d (+%d%% CRIT | %.1fs)", count, count * 8, math.max(0, rem))
+	end
+
+	local function _syncFinisherChainBadge(): ()
+		if not badge.Parent then
+			return
+		end
+
+		local countAttr = Workspace:GetAttribute("FinisherChainCount")
+		local untilAttr = Workspace:GetAttribute("FinisherChainUntil")
+
+		local nextCount = if type(countAttr) == "number" then math.clamp(math.floor(countAttr), 0, 5) else 0
+		local nextUntil = if type(untilAttr) == "number" then untilAttr else 0
+		local rem = _getRemaining(nextUntil)
+		local isActive = nextCount >= 1 and rem > 0
+
+		local wasVisible = badge.Visible
+
+		if isActive then
+			local nextVisualKey = if nextCount >= 5
+				then "apex"
+				elseif nextCount == 4 then "tier4"
+				else "tier1_3"
+
+			activeCount = nextCount
+			activeUntil = nextUntil
+
+			if nextVisualKey ~= activeVisualKey then
+				activeVisualKey = nextVisualKey
+				if _finisherChainPulseTween then
+					_finisherChainPulseTween:Cancel()
+					_finisherChainPulseTween = nil
+				end
+
+				if nextCount >= 5 then
+					badge.TextColor3 = UiTheme.COLORS.ACCENT_GOLD
+					stroke.Color = UiTheme.COLORS.ACCENT_GOLD
+					stroke.Transparency = 0.06
+					local tw = TweenService:Create(
+						stroke,
+						TweenInfo.new(0.55, Enum.EasingStyle.Sine, Enum.EasingDirection.InOut, -1, true),
+						{ Transparency = 0.42 }
+					)
+					_finisherChainPulseTween = tw
+					tw:Play()
+				elseif nextCount == 4 then
+					badge.TextColor3 = UiTheme.COLORS.ACCENT_MAGENTA
+					stroke.Color = UiTheme.COLORS.ACCENT_MAGENTA
+					stroke.Transparency = 0.08
+				else
+					badge.TextColor3 = UiTheme.COLORS.ACCENT_AMBER
+					stroke.Color = UiTheme.COLORS.ACCENT_AMBER
+					stroke.Transparency = 0.08
+				end
+			end
+
+			lastDisplayedTenth = math.floor(rem * 10 + 0.5)
+			badge.Text = _formatBadgeText(nextCount, rem)
+			badge.Visible = true
+		else
+			activeCount = 0
+			activeUntil = 0
+			activeVisualKey = ""
+			lastDisplayedTenth = -1
+			if _finisherChainPulseTween then
+				_finisherChainPulseTween:Cancel()
+				_finisherChainPulseTween = nil
+			end
+			badge.Text = ""
+			badge.Visible = false
+		end
+
+		if badge.Visible ~= wasVisible and onLayoutNeeded then
+			onLayoutNeeded()
+		end
+	end
+
+	_syncFinisherChainBadge()
+	table.insert(
+		_finisherChainConns,
+		Workspace:GetAttributeChangedSignal("FinisherChainCount"):Connect(_syncFinisherChainBadge)
+	)
+	table.insert(
+		_finisherChainConns,
+		Workspace:GetAttributeChangedSignal("FinisherChainUntil"):Connect(_syncFinisherChainBadge)
+	)
+	table.insert(
+		_finisherChainConns,
+		RunService.Heartbeat:Connect(function()
+			if activeCount <= 0 or not badge.Visible or not badge.Parent then
+				return
+			end
+			local rem = _getRemaining(activeUntil)
+			if rem <= 0 then
+				activeCount = 0
+				activeUntil = 0
+				activeVisualKey = ""
+				lastDisplayedTenth = -1
+				if _finisherChainPulseTween then
+					_finisherChainPulseTween:Cancel()
+					_finisherChainPulseTween = nil
+				end
+				badge.Text = ""
+				badge.Visible = false
+				if onLayoutNeeded then
+					onLayoutNeeded()
+				end
+				return
+			end
+			local tenths = math.floor(rem * 10 + 0.5)
+			if tenths ~= lastDisplayedTenth then
+				lastDisplayedTenth = tenths
+				badge.Text = _formatBadgeText(activeCount, rem)
+			end
+		end)
+	)
+end
+
 function MainHud.init(
 	onCutHoldChanged: (boolean) -> (),
 	onSnatchPressed: () -> (),
@@ -1977,6 +2158,23 @@ function MainHud.init(
 				nextY += 28
 			end
 		end
+		if _finisherChainBadge and _finisherChainBadge.Visible then
+			nextY = _avoidTutorialY(nextY, 24)
+			if sideDockRight and nextY + 24 > centerBottomLimitY then
+				_finisherChainBadge.Size = UDim2.fromOffset(sideWidth, 24)
+				_finisherChainBadge.Position = UDim2.new(0.5, 224, 0, sideY)
+				sideY += 28
+			else
+				_finisherChainBadge.Size = UDim2.fromOffset(440, 24)
+				_finisherChainBadge.Position = UDim2.new(
+					0.5,
+					-220,
+					0,
+					math.min(nextY, math.max(112, centerBottomLimitY - 24))
+				)
+				nextY += 28
+			end
+		end
 
 		if comboBanner and comboBanner:IsA("GuiObject") then
 			local comboTopY = math.max(196, nextY + 4)
@@ -2048,6 +2246,14 @@ function MainHud.init(
 	end)
 
 	_initBossRushBanner(screenGui, function()
+		if _onViewportResize then
+			_onViewportResize()
+		else
+			_layoutTopBanners()
+		end
+	end)
+
+	_initFinisherChainBadge(screenGui, function()
 		if _onViewportResize then
 			_onViewportResize()
 		else
@@ -2947,6 +3153,9 @@ function MainHud.init(
 		if _bossRushBanner and _bossRushBanner.Visible and _bossRushBanner.Position.X.Offset < 100 then
 			topSafeY = math.max(topSafeY, _bossRushBanner.Position.Y.Offset + 30)
 		end
+		if _finisherChainBadge and _finisherChainBadge.Visible and _finisherChainBadge.Position.X.Offset < 100 then
+			topSafeY = math.max(topSafeY, _finisherChainBadge.Position.Y.Offset + 30)
+		end
 		local idealBottomOffset = if bossWarnPill.Visible
 			then -188
 			elseif coopSynergyPill.Visible then -142
@@ -3036,6 +3245,9 @@ function MainHud.init(
 		end
 		if _bossRushBanner and _bossRushBanner.Visible and _bossRushBanner.Position.X.Offset < 100 then
 			topSafeY = math.max(topSafeY, _bossRushBanner.Position.Y.Offset + 30)
+		end
+		if _finisherChainBadge and _finisherChainBadge.Visible and _finisherChainBadge.Position.X.Offset < 100 then
+			topSafeY = math.max(topSafeY, _finisherChainBadge.Position.Y.Offset + 30)
 		end
 
 		local stackOffset = -100
@@ -3750,6 +3962,9 @@ function MainHud.init(
 		end
 		if _bossRushBanner and _bossRushBanner.Visible then
 			topSafeY = math.max(topSafeY, _bossRushBanner.Position.Y.Offset + 28)
+		end
+		if _finisherChainBadge and _finisherChainBadge.Visible and _finisherChainBadge.Position.X.Offset < 100 then
+			topSafeY = math.max(topSafeY, _finisherChainBadge.Position.Y.Offset + 28)
 		end
 		topSafeY += 8
 
@@ -4680,6 +4895,13 @@ function MainHud.init(
 				hudBottom += 28
 			else
 				hudBottom = math.max(hudBottom, _bossRushBanner.Position.Y.Offset + 28)
+			end
+		end
+		if _finisherChainBadge and _finisherChainBadge.Visible then
+			if _finisherChainBadge.Position.X.Offset < 100 then
+				hudBottom += 28
+			else
+				hudBottom = math.max(hudBottom, _finisherChainBadge.Position.Y.Offset + 28)
 			end
 		end
 		local comboBanner = screenGui:FindFirstChild("ComboBannerPill")

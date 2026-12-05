@@ -3,12 +3,12 @@ tags: [config, balancing]
 layer: shared
 status: active
 source: src/shared/config/Upgrades.luau
-loc: 75
+loc: 76
 ---
 
 # Upgrades
 
-> **Layer:** Shared Config / Balancing | **Source:** `src/shared/config/Upgrades.luau` | **LOC:** 75 | **Dashboard:** [[00_Dashboard]]
+> **Layer:** Shared Config / Balancing | **Source:** `src/shared/config/Upgrades.luau` | **LOC:** 76 | **Dashboard:** [[00_Dashboard]]
 
 ## Dependencies (`require`)
 

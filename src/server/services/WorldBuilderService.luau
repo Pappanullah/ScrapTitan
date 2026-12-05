@@ -339,6 +339,20 @@ local _telemetryState: TelemetryConsoleState = {
 	synergyOverdriveActive = false,
 }
 
+type FinisherChainPylonEntry = {
+	stackRings: { BasePart },
+	light: PointLight,
+	statusLabel: TextLabel,
+	titleLabel: TextLabel,
+	stroke: UIStroke,
+}
+local _finisherChainPylons: { FinisherChainPylonEntry } = {}
+local CHAIN_PYLON_IDLE_COLOR = Color3.fromRGB(95, 130, 165)
+local CHAIN_PYLON_OFF_COLOR = Color3.fromRGB(36, 44, 58)
+local CHAIN_PYLON_AMBER_COLOR = Color3.fromRGB(255, 175, 45)
+local CHAIN_PYLON_MAGENTA_COLOR = Color3.fromRGB(255, 75, 220)
+local CHAIN_PYLON_GOLD_COLOR = Color3.fromRGB(255, 215, 65)
+
 type ArenaStatusPylonEntry = {
 	statusTitleLabel: TextLabel,
 	statusDetailLabel: TextLabel,
@@ -7824,6 +7838,139 @@ local function _buildWorld(): ()
 			lights = beaconLights,
 		})
 	end
+
+	-- Overhaul 50: 2 diegetische PitChainResonancePylon_1..2 am Grubenrand
+	table.clear(_finisherChainPylons)
+	local chainPylonRadius = 39
+	local chainPylonY = TitanConfig.PIT_CENTER.Y
+	local chainPylonAngles: { number } = {
+		math.pi * 0.38,
+		math.pi * 1.38,
+	}
+	for i, ang in ipairs(chainPylonAngles) do
+		local pylonPos = Vector3.new(
+			TitanConfig.PIT_CENTER.X + math.cos(ang) * chainPylonRadius,
+			chainPylonY,
+			TitanConfig.PIT_CENTER.Z + math.sin(ang) * chainPylonRadius
+		)
+		local pylonCF = CFrame.lookAt(pylonPos, Vector3.new(TitanConfig.PIT_CENTER.X, chainPylonY, TitanConfig.PIT_CENTER.Z))
+
+		local pylonModel = Instance.new("Model")
+		pylonModel.Name = "PitChainResonancePylon_" .. tostring(i)
+		pylonModel.Parent = arena
+
+		local procPylon = Instance.new("Model")
+		procPylon.Name = "ProceduralPitChainResonancePylon_" .. tostring(i)
+		procPylon.Parent = pylonModel
+
+		_makePart({
+			name = "ChainPylonPlinth",
+			size = Vector3.new(4.0, 0.7, 4.0),
+			cf = pylonCF * CFrame.new(0, 0.35, 0),
+			color = Color3.fromRGB(30, 35, 44),
+			material = Enum.Material.DiamondPlate,
+			parent = procPylon,
+		})
+		_makePart({
+			name = "ChainPylonColumn",
+			size = Vector3.new(2.2, 5.2, 2.2),
+			cf = pylonCF * CFrame.new(0, 3.3, 0),
+			color = Color3.fromRGB(44, 52, 64),
+			material = Enum.Material.Metal,
+			parent = procPylon,
+		})
+
+		local stackRings: { BasePart } = {}
+		for ringIdx = 1, 5 do
+			local ringY = 2.0 + (ringIdx - 1) * 0.95
+			local ringPart = _makePart({
+				name = "ChainStackRing_" .. tostring(ringIdx),
+				size = Vector3.new(0.28, 2.8, 2.8),
+				cf = pylonCF * CFrame.new(0, ringY, 0) * CFrame.Angles(0, 0, math.rad(90)),
+				color = CHAIN_PYLON_OFF_COLOR,
+				material = Enum.Material.Neon,
+				parent = pylonModel,
+				canCollide = false,
+				shape = Enum.PartType.Cylinder,
+				transparency = 0.35,
+			})
+			ringPart.CanQuery = false
+			table.insert(stackRings, ringPart)
+		end
+
+		local pylonLight = Instance.new("PointLight")
+		pylonLight.Name = "ChainPylonLight"
+		pylonLight.Color = CHAIN_PYLON_IDLE_COLOR
+		pylonLight.Brightness = 0.8
+		pylonLight.Range = 18
+		pylonLight.Parent = stackRings[5]
+
+		-- Screen direkt unter root Model (außerhalb von _hideModelParts)
+		local screen = _makePart({
+			name = "Screen",
+			size = Vector3.new(2.6, 1.35, 0.16),
+			cf = pylonCF * CFrame.new(0, 1.45, -1.35),
+			color = Color3.fromRGB(14, 18, 26),
+			material = Enum.Material.SmoothPlastic,
+			parent = pylonModel,
+			canCollide = false,
+		})
+		screen.CanQuery = false
+
+		local gui = Instance.new("SurfaceGui")
+		gui.Name = "ChainPylonGui"
+		gui.Face = Enum.NormalId.Front
+		gui.LightInfluence = 0
+		gui.SizingMode = Enum.SurfaceGuiSizingMode.PixelsPerStud
+		gui.PixelsPerStud = 36
+		gui.Parent = screen
+
+		local bg = Instance.new("Frame")
+		bg.Size = UDim2.fromScale(1, 1)
+		bg.BackgroundColor3 = Color3.fromRGB(12, 16, 24)
+		bg.BackgroundTransparency = 0.08
+		bg.BorderSizePixel = 0
+		bg.Parent = gui
+
+		local stroke = Instance.new("UIStroke")
+		stroke.Color = CHAIN_PYLON_IDLE_COLOR
+		stroke.Thickness = 2.5
+		stroke.Parent = bg
+
+		local titleLabel = Instance.new("TextLabel")
+		titleLabel.Name = "TitleLabel"
+		titleLabel.Size = UDim2.fromScale(0.94, 0.40)
+		titleLabel.Position = UDim2.fromScale(0.03, 0.06)
+		titleLabel.BackgroundTransparency = 1
+		titleLabel.Text = "⚡ FINISHER CHAIN"
+		titleLabel.TextColor3 = CHAIN_PYLON_IDLE_COLOR
+		titleLabel.TextScaled = true
+		titleLabel.Font = Enum.Font.GothamBold
+		titleLabel.Parent = bg
+
+		local statusLabel = Instance.new("TextLabel")
+		statusLabel.Name = "StatusLabel"
+		statusLabel.Size = UDim2.fromScale(0.94, 0.46)
+		statusLabel.Position = UDim2.fromScale(0.03, 0.48)
+		statusLabel.BackgroundTransparency = 1
+		statusLabel.Text = "⚡ CHAIN ×0/5"
+		statusLabel.TextColor3 = CHAIN_PYLON_IDLE_COLOR
+		statusLabel.TextScaled = true
+		statusLabel.Font = Enum.Font.GothamBold
+		statusLabel.Parent = bg
+
+		if AssetRegistry.cloneVisual(AssetRegistry.NAMES.PitChainResonancePylon, pylonCF, pylonModel) then
+			_hideModelParts(procPylon)
+		end
+
+		table.insert(_finisherChainPylons, {
+			stackRings = stackRings,
+			light = pylonLight,
+			statusLabel = statusLabel,
+			titleLabel = titleLabel,
+			stroke = stroke,
+		})
+	end
 end
 
 function WorldBuilderService.setAerialBoosterRingHandler(handler: (Player, BasePart) -> ()): ()
@@ -8815,12 +8962,55 @@ function WorldBuilderService.setBossRushWorldState(mode: BossRushWorldMode): ()
 	end
 end
 
+function WorldBuilderService.setFinisherChainPylonState(count: number): ()
+	local clamped = math.clamp(math.floor(count + 0.5), 0, 5)
+	local activeColor = if clamped >= 5
+		then CHAIN_PYLON_GOLD_COLOR
+		elseif clamped == 4 then CHAIN_PYLON_MAGENTA_COLOR
+		elseif clamped >= 1 then CHAIN_PYLON_AMBER_COLOR
+		else CHAIN_PYLON_IDLE_COLOR
+
+	local statusText = if clamped >= 5
+		then "★ APEX CHAIN ×5"
+		elseif clamped >= 1 then string.format("⚡ CHAIN ×%d/5 (+%d%%)", clamped, clamped * 8)
+		else "⚡ CHAIN ×0/5"
+
+	local brightness = if clamped <= 0 then 0.8 else 1.6 + clamped * 0.4
+	local range = 18 + clamped * 3
+
+	for _, entry in ipairs(_finisherChainPylons) do
+		for ringIdx, ringPart in ipairs(entry.stackRings) do
+			if ringPart.Parent then
+				local lit = ringIdx <= clamped
+				ringPart.Color = if lit then activeColor else CHAIN_PYLON_OFF_COLOR
+				ringPart.Transparency = if lit then 0 else 0.35
+			end
+		end
+		if entry.light.Parent then
+			entry.light.Color = activeColor
+			entry.light.Brightness = brightness
+			entry.light.Range = range
+		end
+		if entry.titleLabel.Parent then
+			entry.titleLabel.TextColor3 = activeColor
+		end
+		if entry.statusLabel.Parent then
+			entry.statusLabel.Text = statusText
+			entry.statusLabel.TextColor3 = activeColor
+		end
+		if entry.stroke.Parent then
+			entry.stroke.Color = activeColor
+		end
+	end
+end
+
 function WorldBuilderService.init(): ()
 	_buildWorld()
 	WorldBuilderService.setRailgunCapacitorState("Ready")
 	WorldBuilderService.updateTelemetryConsoleDisplay({})
 	WorldBuilderService.updateContractTerminalDisplay({})
 	WorldBuilderService.setBossRushWorldState("Idle")
+	WorldBuilderService.setFinisherChainPylonState(0)
 
 	-- Säure-Pegel, Schaden, Hazard-Sirens & Resonance-Node-Pulse Loop
 	RunService.Heartbeat:Connect(function(dt: number)

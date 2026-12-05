@@ -53,8 +53,8 @@ figma_file: JuubDfACDqANXvU8ZThQgF
 
 ## Related Design Notes
 
-- [[Blender_Assets_Overview]] — 3D PBR Blender pipeline (100 `.fbx` hero assets)
-- [[06_Overhaul_Log]] — Visual & UI evolution across Overhauls 18–49
+- [[Blender_Assets_Overview]] — 3D PBR Blender pipeline (102 `.fbx` hero assets)
+- [[06_Overhaul_Log]] — Visual & UI evolution across Overhauls 18–50
 
 ## Overhaul 35 — Full Modal Suite & Tactical Radar Polish
 
@@ -113,4 +113,8 @@ figma_file: JuubDfACDqANXvU8ZThQgF
 ## Overhaul 48 — AAA PBR MaterialStatus Card in SettingsModal
 
 - **PBR Status Indicator:** Added `PbrMaterialsStatusCard` (`◈ AAA PBR MATERIALS: AKTIV (4 SETS)`) in [[SettingsModal]] using [[UiTheme]] `createRarityCard`, `TextTruncate.AtEnd`, and dynamic `MaterialService` detection.
+
+## Overhaul 50 — Finisher-Chain Badge HUD
+
+- **Finisher-Chain Telemetry Badge:** Added module-level `_initFinisherChainBadge` in [[MainHud]] (`0` new `init()` locals, `BG_GLASS`, `ACCENT_AMBER`/`ACCENT_MAGENTA`/`ACCENT_GOLD`, whitelist glyphs `⚡`/`★`, escaped `%%`) integrated cleanly into `_layoutTopBanners` and `1920x477` side-dock fallback.
 

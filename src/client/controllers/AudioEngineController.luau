@@ -84,6 +84,7 @@ local _lastGeyserActive = false
 local _lastEndgameAttackCounterUntil = 0
 local _lastBossRushState = ""
 local _lastBossRushStage = 0
+local _lastFinisherChainCount = 0
 local _currentZoneLabel = ZONE_DOCK
 
 local function _isAudioMuted(): boolean
@@ -837,6 +838,22 @@ function AudioEngineController.playSmelterPayout(position: Vector3?): ()
 		return
 	end
 
+	local soundId = AsphaltAudioAssets.resolveSoundId("RailgunBlast", SOUND_COLLIDE)
+	if soundId ~= SOUND_COLLIDE then
+		_playTweened2DSound("OverchargedRailgunBlast", soundId, 0.68, 1.0, 0.96, 1.1, 1.6, {
+			reverbWetLevel = -5,
+		})
+		if position then
+			_playSpatial3DSound(position, soundId, 0.72, 1.0, 18, 240, 1.6, {
+				endPitch = 0.94,
+				endVolume = 0.08,
+				tweenDuration = 1.1,
+				reverbWetLevel = -5,
+			})
+		end
+		return
+	end
+
 	if position then
 		-- Metallic melt sizzle + bright payout chime (built-in rbxasset://sounds/ only)
 		_playSpatial3DSound(position, SOUND_ROCKET, 0.34, 1.65, 10, 120, 1.1, {
@@ -872,6 +889,22 @@ function AudioEngineController.playOverchargedRailgun(position: Vector3?): ()
 	AudioEngineController.pulseHaptic(0.95, 0.28)
 
 	if _isAudioMuted() or not _running then
+		return
+	end
+
+	local soundId = AsphaltAudioAssets.resolveSoundId("RailgunBlast", SOUND_COLLIDE)
+	if soundId ~= SOUND_COLLIDE then
+		_playTweened2DSound("OverchargedRailgunBlast", soundId, 0.68, 1.0, 0.96, 1.1, 1.6, {
+			reverbWetLevel = -5,
+		})
+		if position then
+			_playSpatial3DSound(position, soundId, 0.72, 1.0, 18, 240, 1.6, {
+				endPitch = 0.94,
+				endVolume = 0.08,
+				tweenDuration = 1.1,
+				reverbWetLevel = -5,
+			})
+		end
 		return
 	end
 
@@ -1094,6 +1127,22 @@ function AudioEngineController.playShieldBreak(position: Vector3?): ()
 	end
 
 	AudioEngineController.pulseHaptic(0.85, 0.24)
+
+	local soundId = AsphaltAudioAssets.resolveSoundId("ShieldShatter", SOUND_COLLIDE)
+	if soundId ~= SOUND_COLLIDE then
+		_playTweened2DSound("ShieldBreakShatter", soundId, 0.66, 1.0, 0.95, 0.95, 1.35, {
+			reverbWetLevel = -5,
+		})
+		if position then
+			_playSpatial3DSound(position, soundId, 0.62, 1.0, 16, 200, 1.35, {
+				endPitch = 0.92,
+				endVolume = 0.06,
+				tweenDuration = 0.95,
+				reverbWetLevel = -5,
+			})
+		end
+		return
+	end
 
 	-- Crystalline shield shatter + sub-bass discharge + high harmonic chime (built-in rbxasset://sounds/ only)
 	_playTweened2DSound("ShieldBreakSubDrop", SOUND_BASS, 0.64, 0.85, 0.30, 0.65, 1.5, {
@@ -1476,6 +1525,40 @@ function AudioEngineController.playBossRushVictory(): ()
 	end)
 end
 
+function AudioEngineController.playFinisherChainStep(chainCount: number): ()
+	if _isAudioMuted() or not _running then
+		return
+	end
+
+	local clamped = math.clamp(math.floor(chainCount), 1, 5)
+	if clamped >= 5 then
+		AudioEngineController.pulseHaptic(0.92, 0.26)
+		local apexId = AsphaltAudioAssets.resolveSoundId("ChainApex", SOUND_PING)
+		if apexId ~= SOUND_PING then
+			_playTweened2DSound("FinisherChainApex", apexId, 0.68, 1.0, 1.02, 1.3, 1.85, {
+				reverbWetLevel = -4,
+			})
+			return
+		end
+		_playTweened2DSound("FinisherChainApexBass", SOUND_BASS, 0.52, 0.72, 0.45, 0.65, 1.3, {
+			reverbWetLevel = -4,
+		})
+		_playOneShot2DSound(SOUND_PING, 0.38, 2.40, 0.90)
+		return
+	end
+
+	AudioEngineController.pulseHaptic(0.45 + (clamped - 1) * 0.10, 0.14)
+	local pitch = 0.92 + (clamped - 1) * 0.08
+	local hitId = AsphaltAudioAssets.resolveSoundId("ChainHit", SOUND_PING)
+	if hitId ~= SOUND_PING then
+		_playTweened2DSound("FinisherChainHit", hitId, 0.56, pitch, pitch * 1.04, 0.55, 0.9, {
+			reverbWetLevel = -5,
+		})
+		return
+	end
+	_playOneShot2DSound(SOUND_PING, 0.30, 1.35 + (clamped - 1) * 0.22, 0.65)
+end
+
 function AudioEngineController.init(): ()
 	if _initialized then
 		return
@@ -1675,6 +1758,24 @@ function AudioEngineController.init(): ()
 	table.insert(
 		_connections,
 		Workspace:GetAttributeChangedSignal("BossRushStage"):Connect(onBossRushAttributeChanged)
+	)
+
+	table.insert(
+		_connections,
+		Workspace:GetAttributeChangedSignal("FinisherChainCount"):Connect(function()
+			local rawCount = Workspace:GetAttribute("FinisherChainCount")
+			local count = if type(rawCount) == "number" then math.clamp(math.floor(rawCount), 0, 5) else 0
+			if count <= 0 then
+				_lastFinisherChainCount = 0
+				return
+			end
+			if count > _lastFinisherChainCount then
+				_lastFinisherChainCount = count
+				AudioEngineController.playFinisherChainStep(count)
+			else
+				_lastFinisherChainCount = count
+			end
+		end)
 	)
 
 	table.insert(

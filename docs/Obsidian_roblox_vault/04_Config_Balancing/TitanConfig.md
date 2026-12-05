@@ -3,16 +3,16 @@ tags: [config, balancing]
 layer: shared
 status: active
 source: src/shared/config/TitanConfig.luau
-loc: 268
+loc: 276
 ---
 
 # TitanConfig
 
-> **Layer:** Shared Config / Balancing | **Source:** `src/shared/config/TitanConfig.luau` | **LOC:** 268 | **Dashboard:** [[00_Dashboard]]
+> **Layer:** Shared Config / Balancing | **Source:** `src/shared/config/TitanConfig.luau` | **LOC:** 276 | **Dashboard:** [[00_Dashboard]]
 
 ## Dependencies (`require`)
 
-- [[MutationConfig]]
+- *Standalone configuration module*
 
 ## Server Consumers
 

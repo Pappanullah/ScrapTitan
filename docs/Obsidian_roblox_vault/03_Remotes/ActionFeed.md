@@ -17,6 +17,7 @@ source: src/shared/network/Remotes.luau
 - [[BountyService]] (`FireAllClients`)
 - [[ContractService]] (`FireAllClients`)
 - [[CoopExtractionService]] (`FireAllClients`)
+- [[FinisherChainService]] (`FireAllClients`)
 - [[OverloadPhaseService]] (`FireAllClients`)
 - [[PitRailgunService]] (`FireAllClients`)
 - [[SalvageService]] (`FireAllClients`)

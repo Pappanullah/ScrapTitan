@@ -3,12 +3,12 @@ tags: [config, balancing]
 layer: shared
 status: active
 source: src/shared/config/WorldEventConfig.luau
-loc: 71
+loc: 72
 ---
 
 # WorldEventConfig
 
-> **Layer:** Shared Config / Balancing | **Source:** `src/shared/config/WorldEventConfig.luau` | **LOC:** 71 | **Dashboard:** [[00_Dashboard]]
+> **Layer:** Shared Config / Balancing | **Source:** `src/shared/config/WorldEventConfig.luau` | **LOC:** 72 | **Dashboard:** [[00_Dashboard]]
 
 ## Dependencies (`require`)
 

@@ -1,13 +1,13 @@
-# SCRAP TITAN — Agent Master Handoff (Stand nach Overhaul 49)
+# SCRAP TITAN — Agent Master Handoff (Stand nach Overhaul 50)
 
-> **Zweck:** Vollständiger, token-effizienter Projekt-Kontext für nahtloses Weiterarbeiten in einer neuen Conversation ab **Overhaul 50+**. Enthält den verifizierten Ist-Stand, alle Architektur-Gesetze, gelernten Fallstricke und den verbindlichen 6-Stufen-Swarm-Workflow.
+> **Zweck:** Vollständiger, token-effizienter Projekt-Kontext für nahtloses Weiterarbeiten in einer neuen Conversation ab **Overhaul 51+**. Enthält den verifizierten Ist-Stand, alle Architektur-Gesetze, gelernten Fallstricke und den verbindlichen 6-Stufen-Swarm-Workflow.
 
 ---
 
-## 1. Verifizierter Projekt-Stand (Baseline nach Overhaul 49)
+## 1. Verifizierter Projekt-Stand (Baseline nach Overhaul 50)
 
 - **Repository:** `C:\Dev\Roblox\ScrapTitan` (`origin/main` = `https://github.com/Pappanullah/ScrapTitan.git`)
-- **Letzte Commits (O37 → O49):**
+- **Letzte Commits (O37 → O50):**
   - `2e78691` — Overhaul 37: Core Extraction Pods, Live Contract Terminal, Status Pill Tray & 73 Blender PBR Assets
   - `f4fe261` — Overhaul 38: Shield Generator Break +20%, Hazard Siren Beacons & 76 Blender PBR Assets
   - `67df61f` — Overhaul 39: Co-op Synergy Overdrive, Steam Manifold Sync & 79 Blender PBR Assets
@@ -20,17 +20,18 @@
   - `b5acba4` — Overhaul 46: Replayable Boss-Rush Event, Prestige Season Terminal, BossRushBanner HUD & 96 Blender PBR Assets
   - `e23b03e` — Overhaul 47: 96/96 AssetRegistry Parity, World Clone Hardening, Multi-Banner HUD Audit & O47 Smoke Test
   - `b8a4aa0` — Overhaul 48: AAA PBR MaterialService, Asphalt Pipeline, Release Gate CI, SettingsModal PBR Card & 99 Blender Assets
-  - `HEAD` — Overhaul 49: Milestone 100 Blender PBR Assets, Asphalt Industrial SFX & Lune Unit-Test Suite
+  - `8c2ac4b` — Overhaul 49: Milestone 100 Blender PBR Assets, Asphalt Industrial SFX & Lune Unit-Test Suite
+  - `HEAD` — Overhaul 50: Milestone 50 Finisher-Chain System, Asphalt SFX Wave 2, Luau-LSP Config Hardening & 102 Blender PBR Assets
 - **Codebase-Metriken:**
-  - `LUAU_COUNT = 104` `.luau`-Dateien unter `src/` (`100 % --!strict`, `MISSING_STRICT = 0`, `RBXASSETID_HITS = 0` außerhalb der Asphalt-Whitelist `AsphaltPbrAssets.luau` & `AsphaltAudioAssets.luau`, `selene` `0 errors / 0 warnings / 0 parse errors`).
+  - `LUAU_COUNT = 105` `.luau`-Dateien unter `src/` (`100 % --!strict`, `MISSING_STRICT = 0`, `RBXASSETID_HITS = 0` außerhalb der Asphalt-Whitelist `AsphaltPbrAssets.luau` & `AsphaltAudioAssets.luau`, `selene` `0 errors / 0 warnings / 0 parse errors`).
   - `SCHEMA_VERSION = 6` in `src/server/services/DataService.luau` (**NIEMALS** ungefragt ändern).
   - Release-Gate, Tests & CI: `tools/release_gate.ps1`, `lune run tests/run_all.luau`, `.agents/rules/scraptitan-laws.md`, `.github/workflows/ci.yml`.
 - **Smoke-Test-Kette (`AdminTestService.runCombatLoopSmokeTest(player)`):**
-  - `16` aktive Flags (`0` DataStore-Writes): `O32_SMOKE_PASS`, `O33_SMOKE_PASS`, `O36_SMOKE_PASS`, `O37_SMOKE_PASS`, `O38_SMOKE_PASS`, `O39_SMOKE_PASS`, `O40_SMOKE_PASS`, `O41_SMOKE_PASS`, `O42_SMOKE_PASS`, `O43_SMOKE_PASS`, `O44_SMOKE_PASS`, `O45_SMOKE_PASS`, `O46_SMOKE_PASS`, `O47_SMOKE_PASS`, `O48_SMOKE_PASS`, `O49_SMOKE_PASS`.
+  - `17` aktive Flags (`0` DataStore-Writes): `O32_SMOKE_PASS`, `O33_SMOKE_PASS`, `O36_SMOKE_PASS`, `O37_SMOKE_PASS`, `O38_SMOKE_PASS`, `O39_SMOKE_PASS`, `O40_SMOKE_PASS`, `O41_SMOKE_PASS`, `O42_SMOKE_PASS`, `O43_SMOKE_PASS`, `O44_SMOKE_PASS`, `O45_SMOKE_PASS`, `O46_SMOKE_PASS`, `O47_SMOKE_PASS`, `O48_SMOKE_PASS`, `O49_SMOKE_PASS`, `O50_SMOKE_PASS`.
 - **Blender 5.3 PBR Assets:**
-  - `FBX_COUNT = 100` unter `assets/blender/exports/` (`25/100` in Studio importiert, `75/100` ausstehend; `100/100` Registry-Parität in `src/shared/config/AssetRegistry.luau` & `docs/ASSET_IMPORT_MAP.md`).
+  - `FBX_COUNT = 102` unter `assets/blender/exports/` (`25/102` in Studio importiert, `77/102` ausstehend; `102/102` Registry-Parität in `src/shared/config/AssetRegistry.luau` & `docs/ASSET_IMPORT_MAP.md`).
 - **Obsidian Knowledge Graph:**
-  - `docs/Obsidian_roblox_vault/` (`OBSIDIAN_MD_COUNT = 175`, `Broken [[WikiLinks]] = 0`).
+  - `docs/Obsidian_roblox_vault/` (`OBSIDIAN_MD_COUNT = 176`, `Broken [[WikiLinks]] = 0`).
   - Generator: `tools/generate_obsidian_vault.ps1`.
 - **Figma MCP:**
   - File Key: `JuubDfACDqANXvU8ZThQgF` (`figma_figma/whoami` → `tier: starter`, `seat: View`). `use_figma` ist durch das Starter-Plan-Limit blockiert — bei Rate-Limit nicht blockieren, sondern direkt überspringen und im Abschlussbericht vermerken.

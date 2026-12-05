@@ -11,21 +11,31 @@ export type MutationDef = {
 	color: Color3,
 }
 
+export type MutationDefinitions = {
+	Normal: MutationDef,
+	Verrostet: MutationDef,
+	Ueberladen: MutationDef,
+	Radioaktiv: MutationDef,
+	Abyssal: MutationDef,
+}
+
 local MutationConfig = {}
 
 local _rng = Random.new()
 
-MutationConfig.ORDER = table.freeze({
+local ORDER_LIST: { MutationId } = {
 	"Normal",
 	"Verrostet",
 	"Ueberladen",
 	"Radioaktiv",
 	"Abyssal",
-}) :: { MutationId }
+}
+local MUTATION_ORDER: { MutationId } = table.freeze(ORDER_LIST)
+MutationConfig.ORDER = MUTATION_ORDER
 
 MutationConfig.DEFINITIONS = table.freeze({
 	Normal = table.freeze({
-		id = "Normal",
+		id = "Normal" :: MutationId,
 		displayName = "Normal",
 		prefix = "",
 		multiplier = 1.0,
@@ -33,7 +43,7 @@ MutationConfig.DEFINITIONS = table.freeze({
 		color = Color3.fromRGB(165, 170, 178),
 	}),
 	Verrostet = table.freeze({
-		id = "Verrostet",
+		id = "Verrostet" :: MutationId,
 		displayName = "Verrostet",
 		prefix = "[VERROSTET] ",
 		multiplier = 1.2,
@@ -41,7 +51,7 @@ MutationConfig.DEFINITIONS = table.freeze({
 		color = Color3.fromRGB(185, 102, 54),
 	}),
 	Ueberladen = table.freeze({
-		id = "Ueberladen",
+		id = "Ueberladen" :: MutationId,
 		displayName = "Überladen",
 		prefix = "[ÜBERLADEN] ",
 		multiplier = 1.8,
@@ -49,7 +59,7 @@ MutationConfig.DEFINITIONS = table.freeze({
 		color = Color3.fromRGB(45, 225, 255),
 	}),
 	Radioaktiv = table.freeze({
-		id = "Radioaktiv",
+		id = "Radioaktiv" :: MutationId,
 		displayName = "Radioaktiv",
 		prefix = "[RADIOAKTIV] ",
 		multiplier = 2.5,
@@ -57,14 +67,14 @@ MutationConfig.DEFINITIONS = table.freeze({
 		color = Color3.fromRGB(100, 255, 70),
 	}),
 	Abyssal = table.freeze({
-		id = "Abyssal",
+		id = "Abyssal" :: MutationId,
 		displayName = "Abyssal",
 		prefix = "[ABYSSAL] ",
 		multiplier = 4.0,
 		weight = 3,
 		color = Color3.fromRGB(195, 50, 255),
 	}),
-}) :: { [MutationId]: MutationDef }
+}) :: MutationDefinitions
 
 local TIER_RANK: { [MutationId]: number } = {
 	Normal = 1,
@@ -75,8 +85,9 @@ local TIER_RANK: { [MutationId]: number } = {
 }
 
 function MutationConfig.get(id: string?): MutationDef
-	if id and MutationConfig.DEFINITIONS[id :: MutationId] then
-		return MutationConfig.DEFINITIONS[id :: MutationId]
+	local defs = MutationConfig.DEFINITIONS :: { [string]: MutationDef }
+	if id and defs[id] then
+		return defs[id]
 	end
 	return MutationConfig.DEFINITIONS.Normal
 end
@@ -85,9 +96,10 @@ function MutationConfig.roll(luckMultiplier: number, minTier: MutationId?): Muta
 	local minRank = if minTier then TIER_RANK[minTier] else 1
 	local weighted: { { def: MutationDef, w: number } } = {}
 	local total = 0
+	local defs = MutationConfig.DEFINITIONS :: { [MutationId]: MutationDef }
 
-	for _, id in ipairs(MutationConfig.ORDER) do
-		local def = MutationConfig.DEFINITIONS[id]
+	for _, id: MutationId in MUTATION_ORDER do
+		local def = defs[id]
 		if TIER_RANK[id] >= minRank then
 			local w = if TIER_RANK[id] >= 3 then def.weight * math.max(1, luckMultiplier) else def.weight
 			total += w

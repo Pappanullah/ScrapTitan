@@ -2,9 +2,9 @@
 tags: [asset, blender, design]
 layer: assets
 status: active
-fbx_count: 100
+fbx_count: 102
 imported_count: 25
-pending_count: 76
+pending_count: 78
 ---
 
 # Blender Assets Overview
@@ -15,115 +15,117 @@ pending_count: 76
 
 | Metric | Count |
 | :--- | ---: |
-| Total `.fbx` Files on Disk | **100** |
-| Mapped in `docs/ASSET_IMPORT_MAP.md` | **101** |
+| Total `.fbx` Files on Disk | **102** |
+| Mapped in `docs/ASSET_IMPORT_MAP.md` | **103** |
 | Imported into Roblox Studio | **25** |
-| Pending Batch Import | **76** |
+| Pending Batch Import | **78** |
 
 ## Asset Import Table
 
 | FBX File | ReplicatedStorage Name | Used By | Procedural Fallback | Studio Status |
 | :--- | :--- | :--- | :--- | :--- |
-| `TitanHead_MK1_Krake.fbx` | `TitanHead_MK1_Krake` | [[TitanSpawnerService]] | Grauer Block-Kopf (`Head`) | ✅ Importiert (25/100) |
-| `TitanHead_MK2_Engel.fbx` | `TitanHead_MK2_Engel` | [[TitanSpawnerService]] | Block-Kopf + Flügelstreben | ✅ Importiert (25/100) |
-| `TitanHead_MK3_Abyssal.fbx` | `TitanHead_MK3_Abyssal` | [[TitanSpawnerService]] | Block-Kopf + Abyssal-Spire | ✅ Importiert (25/100) |
-| `TitanHeadChest.fbx` | `TitanHeadChest` | [[TitanSpawnerService]] | Fallback-Kopf falls Klassenspezifischer fehlt | ✅ Importiert (25/100) |
-| `CoreStandard.fbx` | `CoreStandard` | [[TitanSpawnerService]] | Neon-Kugel-Kern (`MK1` / `MK2`) | ✅ Importiert (25/100) |
-| `CoreAbyssal.fbx` | `CoreAbyssal` | [[TitanSpawnerService]] | Neon-Kugel-Kern (`MK3`) | ✅ Importiert (25/100) |
-| `Cutter_T1_RustTorch.fbx` | `Cutter_T1_RustTorch` | [[ToolVisualService]] | Prozeduraler Tier-1 Rost-Brenner | ✅ Importiert (25/100) |
-| `PlasmaCutterTool.fbx` | `PlasmaCutterTool` | [[ToolVisualService]] | Prozeduraler Tier-2/Tier-4 Cutter | ✅ Importiert (25/100) |
-| `Cutter_T3_LaserLance.fbx` | `Cutter_T3_LaserLance` | [[ToolVisualService]] | Prozedurale Tier-3 Laser-Lanze | ✅ Importiert (25/100) |
-| `Cutter_T5_AbyssalReaper.fbx` | `Cutter_T5_AbyssalReaper` | [[ToolVisualService]] | Prozeduraler Tier-5 Abyssal-Reaper | ✅ Importiert (25/100) |
-| `Turret_StunLaser.fbx` | `Turret_StunLaser` | [[DockDefenseService]] | Prozedurale Turret-Basis + Laserlauf | ✅ Importiert (25/100) |
-| `Turret_TripLaserPylon.fbx` | `Turret_TripLaserPylon` | [[DockDefenseService]] | Laser-Strahl ohne Pylon-Gehäuse | ✅ Importiert (25/100) |
-| `DockCraneBoom.fbx` | `DockCraneBoom` | [[DockService]] | Prozeduraler gelb-oranger Kran-Ausleger | ✅ Importiert (25/100) |
-| `PlayerDockPlatform.fbx` | `PlayerDockPlatform` | [[DockService]] (optional) | `24×1.4×24` DiamondPlate-Plattform | ✅ Importiert (25/100) |
-| `DockControlConsole.fbx` | `DockControlConsole` | [[DockService]] (optional) | Prozedurale Status-Tafel | ✅ Importiert (25/100) |
-| `BlackMarketBooth.fbx` | `BlackMarketBooth` | [[WorldBuilderService]] | Prozedurale Hub-Stände (`ToolSmith`, `Gadgets`) | ✅ Importiert (25/100) |
-| `MarketNpcBot.fbx` | `MarketNpcBot` | [[NpcHubService]] (optional) | Prozeduraler artikulierter Händler-Bot | ✅ Importiert (25/100) |
-| `SmokestackTower.fbx` | `SmokestackTower` | [[WorldBuilderService]] | Prozeduraler äußerer Förderturm | ✅ Importiert (25/100) |
-| `IndustrialFan.fbx` | `IndustrialFan` | [[WorldBuilderService]] (optional) | Prozedurales Lüfterrad | ✅ Importiert (25/100) |
-| `AcidPipeSegment.fbx` | `AcidPipeSegment` | [[WorldBuilderService]] (optional) | Prozedurale Rohrsegmente | ✅ Importiert (25/100) |
-| `ZiplinePylon.fbx` | `ZiplinePylon` | [[WorldBuilderService]] (optional) | Prozeduraler Zipline-Mast | ✅ Importiert (25/100) |
-| `ScrapPlate.fbx` | `ScrapPlate` | [[TitanSpawnerService]] (optional) | Metall-Platten-Drop | ✅ Importiert (25/100) |
-| `ScrapCoil.fbx` | `ScrapCoil` | [[TitanSpawnerService]] (optional) | Spulen-Drop | ✅ Importiert (25/100) |
-| `ScrapFuelPod.fbx` | `ScrapFuelPod` | [[TitanSpawnerService]] (optional) | Treibstofftank-Drop | ✅ Importiert (25/100) |
-| `ScrapCrawler.fbx` | `ScrapCrawler` | [[CrawlerAiService]] (optional) | Prozeduraler Wrack-Crawler | ✅ Importiert (25/100) |
-| `TitanTorsoArmor.fbx` | `TitanTorsoArmor` | [[TitanSpawnerService]] | Prozeduraler Torso-Rückenrahmen (`BackSpine`) | ⏳ Batch-Import ausstehend (75/100) |
-| `TitanLegArmor.fbx` | `TitanLegArmor` | [[TitanSpawnerService]] | Prozedurale Bein-Kerne (`LeftLegCore` / `RightLegCore`) | ⏳ Batch-Import ausstehend (75/100) |
-| `TitanShoulderCannon.fbx` | `TitanShoulderCannon` | [[TitanSpawnerService]] | Prozedurale Schulter-Reaktoren (`ShoulderPod_L` / `ShoulderPod_R`) | ⏳ Batch-Import ausstehend (75/100) |
-| `CannonWeaponModule.fbx` | `CannonWeaponModule` | [[TitanSpawnerService]] | Prozedurale zerstörbare Schulterkanonen (`ShoulderCannon_L` / `ShoulderCannon_R`) | ⏳ Batch-Import ausstehend (75/100) |
-| `HubFusionReactor.fbx` | `HubFusionReactor` | [[WorldBuilderService]] | Prozeduraler Multi-Ring-Fusionsreaktor mit ForceField-Röhre & Plasmakern (`Booth_FusionReactor`) | ⏳ Batch-Import ausstehend (75/100) |
-| `HubForgeStation.fbx` | `HubForgeStation` | [[WorldBuilderService]] | Prozedurale Schmiede-Station mit Amboss, Glutofen & Werkzeug-Rack (`Booth_ToolSmith`) | ⏳ Batch-Import ausstehend (75/100) |
-| `OverloadHeatVent.fbx` | `OverloadHeatVent` | [[OverloadPhaseService]] | Glühendes 3× Overload-Hitzeventil an der Titan-Oberbrust (`OverloadHeatVent`) | ⏳ Batch-Import ausstehend (75/100) |
-| `SteamGeyserNozzle.fbx` | `SteamGeyserNozzle` | [[WorldBuilderService]] | Prozeduraler Schwerlast-Dampfgeysir-Düsenkragen + Neon-Druckring (`GeyserNozzleRing_1..4`) | ⏳ Batch-Import ausstehend (75/100) |
-| `HubHoloProjector.fbx` | `HubHoloProjector` | [[WorldBuilderService]] | Prozedurales Metall-Hologramm-Emitter-Pad (`HubHoloProjector_Forge` / `Gadgets` / `Fusion`) | ⏳ Batch-Import ausstehend (75/100) |
-| `HubContractTerminal.fbx` | `HubContractTerminal` | [[WorldBuilderService]] | Prozedurales Weekly-Contract-Terminal mit Dunkelstahl-Sockel & Dual-Face-Screen (`HubContractTerminal`) | ⏳ Batch-Import ausstehend (75/100) |
-| `TitanMutatorBeacon.fbx` | `TitanMutatorBeacon` | [[WorldBuilderService]] | Prozeduraler Stativ-Mutator-Beacon mit leuchtendem Kristall-/Linsen-Emitter (`TitanMutatorBeacon_1..2`) | ⏳ Batch-Import ausstehend (75/100) |
-| `DockAudioSpeakerTower.fbx` | `DockAudioSpeakerTower` | [[WorldBuilderService]] | Prozeduraler industrieller PA-Lautsprecherturm am Hub-Torbogen (`DockAudioSpeaker_1..2`) | ⏳ Batch-Import ausstehend (75/100) |
-| `TrophyCannonSlayer.fbx` | `TrophyCannonSlayer` | [[DockTrophyService]] | Prozedurales Gold-Amber Zwillingskanonen-Monument (`Kanonen-Schlächter`) | ⏳ Batch-Import ausstehend (75/100) |
-| `TrophyOverloadBreaker.fbx` | `TrophyOverloadBreaker` | [[DockTrophyService]] | Prozedurales Orange-Cyan Hitzevent-Reaktor-Monument (`Overload-Bändiger`) | ⏳ Batch-Import ausstehend (75/100) |
-| `TrophyBazaarContractor.fbx` | `TrophyBazaarContractor` | [[DockTrophyService]] | Prozedurales Smaragd-Gold Bergungs-Emblem-Monument (`Bazaar-Kontraktor`) | ⏳ Batch-Import ausstehend (75/100) |
-| `IndustrialJumpPad.fbx` | `IndustrialJumpPad` | [[WorldBuilderService]] | Prozedurales Multi-Part Industrial Launch Pad mit Hydraulik-Zylindern & Cyan-Chevrons (`IndustrialJumpPad_1..4`) | ⏳ Batch-Import ausstehend (75/100) |
-| `AerialBoosterRing.fbx` | `AerialBoosterRing` | [[WorldBuilderService]] | Prozeduraler schwebender Achteck-Booster-Ring mit Cyan/Amber-Leitfinnen (`AerialBoosterRing_1..4`) | ⏳ Batch-Import ausstehend (75/100) |
-| `TrophyAerialAce.fbx` | `TrophyAerialAce` | [[DockTrophyService]] | Prozedurales geflügeltes Gold-Cyan Luft-Chirurg-Monument (`Luft-Chirurg`) | ⏳ Batch-Import ausstehend (75/100) |
-| `ScaffoldCatwalkTower.fbx` | `ScaffoldCatwalkTower` | [[WorldBuilderService]] | Prozeduraler Industrie-Catwalk-Turm mit Kreuzstreben, Geländern & Arbeitslicht (`Scaffold_1..4`) | ⏳ Batch-Import ausstehend (75/100) |
-| `ZiplineAnchorRig.fbx` | `ZiplineAnchorRig` | [[WorldBuilderService]] | Prozeduraler Zipline-Ankermast mit Spannstreben & Cyan-Leitpfeilen (`ZiplineStart_1..4` / `ZiplineEnd_1..4`) | ⏳ Batch-Import ausstehend (75/100) |
-| `AerialComboBeacon.fbx` | `AerialComboBeacon` | [[WorldBuilderService]] | Prozeduraler Aerial-Combo-Beacon über den Booster-Ringen (`AerialBoosterRing_1..4`) | ⏳ Batch-Import ausstehend (75/100) |
-| `DockCraneGantry.fbx` | `DockCraneGantry` | [[DockService]] | Prozeduraler Industrial Gantry Crane mit A-Frame-Beinen, Fachwerk-Brücke, Laufkatze & Warnleuchte (`DockCraneGantry`) | ⏳ Batch-Import ausstehend (75/100) |
-| `ScrapSmelterHopper.fbx` | `ScrapSmelterHopper` | [[DockService]] | Prozeduraler Scrap Smelter Hopper mit 4 Trichterwänden, glühendem Schmelzbett & Hazard-Rand (`ScrapSmelterHopper`) | ⏳ Batch-Import ausstehend (75/100) |
-| `OverchargeBreachCore.fbx` | `OverchargeBreachCore` | [[WorldBuilderService]] | Optionaler zentraler Overcharge-Breach-Kern über dem Pit-Kern (`Vector3.new(0, 4, 0)`) | ⏳ Batch-Import ausstehend (75/100) |
-| `PitRailgunTurret.fbx` | `PitRailgunTurret` | [[PitRailgunService]] | Prozeduraler Heavy Pit Railgun Turret mit Drehkranz, Doppel-Kühlrippen-Lauf & Cyan-Kondensator-Ringen (`PitRailgun_West` / `PitRailgun_East`) | ⏳ Batch-Import ausstehend (75/100) |
-| `PitHazardBarrier.fbx` | `PitHazardBarrier` | [[WorldBuilderService]] | Prozedurale mehrteilige Industrial Hazard Barrier mit Stahl-Rammpollern, Warnstreifen-Trägern & Warn-Beacons (`PitHazardBarrier_1..16`) | ⏳ Batch-Import ausstehend (75/100) |
-| `StaggerResonanceNode.fbx` | `StaggerResonanceNode` | [[WorldBuilderService]] | Prozeduraler Pit-Kardinal-Resonanzpunkt-Pylon mit Neon-Resonanzkern & SurfaceGui (`StaggerResonanceNode_1..4`) | ⏳ Batch-Import ausstehend (75/100) |
-| `TitanPitPedestal.fbx` | `TitanPitPedestal` | [[WorldBuilderService]] | Prozedurales achteckiges Stahl-Reaktor-Podest mit erhöhtem Kragen & glühendem Energie-Ring (`TitanPitPedestal`) | ⏳ Batch-Import ausstehend (75/100) |
-| `PitCoolingGrate.fbx` | `PitCoolingGrate` | [[WorldBuilderService]] | Prozeduraler eingelassener Plasma-/Kühlkanal mit Stahl-Laufgitter (`PitCoolingGrate_1..4`) | ⏳ Batch-Import ausstehend (75/100) |
-| `RailgunOverchargeCoil.fbx` | `RailgunOverchargeCoil` | [[PitRailgunService]] | Prozedurale Railgun-Overcharge-Kondensatorspule (`RailgunOverchargeCoil`) | ⏳ Batch-Import ausstehend (75/100) |
-| `PitPowerConduit.fbx` | `PitPowerConduit` | [[WorldBuilderService]] | Prozedurales vertikales Stahl-Rohrbündel mit Halteklammern & Neon-Energie-Segmenten (`PitPowerConduit_1..8`) | ⏳ Batch-Import ausstehend (75/100) |
-| `ArenaFloodlightTower.fbx` | `ArenaFloodlightTower` | [[WorldBuilderService]] | Prozeduraler Stahl-Gittermast mit schrägem Scheinwerfergehäuse & warm-weißem SpotLight (`ArenaFloodlightTower_1..4`) | ⏳ Batch-Import ausstehend (75/100) |
-| `ScrapTitanCenturyCore.fbx` | `ScrapTitanCenturyCore` | [[WorldBuilderService]] | Optionaler zentraler Overheat-Reaktorkern unter dem Podest (`TitanPitPedestal`) | ⏳ Batch-Import ausstehend (75/100) |
-| `BazaarGateArch.fbx` | `BazaarGateArch` | [[WorldBuilderService]] | Prozeduraler Industrial-Bazaar-Torbogen mit X-Streben, Kabeltrassen, Amber-Portalleuchten & `SurfaceGui` (`BazaarGateArch`) | ⏳ Batch-Import ausstehend (75/100) |
-| `PitEntryRamp.fbx` | `PitEntryRamp` | [[WorldBuilderService]] | Prozedurale Pit-Zugangsrampe mit geriffeltem Stahl-Laufsteg, Warn-Leitplanken & Cyan-Leitstreifen (`PitEntryRamp_1..4`) | ⏳ Batch-Import ausstehend (75/100) |
-| `ArenaStatusPylon.fbx` | `ArenaStatusPylon` | [[WorldBuilderService]] | Prozeduraler Arena-Status-Pylon mit schrägem `SurfaceGui`-Display & Cyan-Gold-Signalspitze (`ArenaStatusPylon_1..2`) | ⏳ Batch-Import ausstehend (75/100) |
-| `DockBridgeSpan.fbx` | `DockBridgeSpan` | [[WorldBuilderService]] | Prozedurale Schwerlast-Verbindungsbrücke mit Stahl-Deckplatten, Fachwerk-Geländer & Stützträgern (`DockBridgeSpan_1..4`) | ⏳ Batch-Import ausstehend (75/100) |
-| `OverheadCableGantry.fbx` | `OverheadCableGantry` | [[WorldBuilderService]] | Prozedurale Überkopf-Kabelbrücke mit Stahl-Trägerbogen, Energiekabeln & Amber-Positionsleuchten (`OverheadCableGantry_1..4`) | ⏳ Batch-Import ausstehend (75/100) |
-| `ArenaTelemetryConsole.fbx` | `ArenaTelemetryConsole` | [[WorldBuilderService]] | Prozedurales schräges Industrie-Diagnosepult am Bazaar-Eingang mit `SurfaceGui` (`ArenaTelemetryConsole`) | ⏳ Batch-Import ausstehend (75/100) |
-| `TelemetryHoloProjector.fbx` | `TelemetryHoloProjector` | [[WorldBuilderService]] | Prozeduraler Telemetrie-Holo-Projektor mit Oktagon-Sockel, Messing-Finnen & Cyan-Holo-Linse | ⏳ Batch-Import ausstehend (75/100) |
-| `PitRailgunCapacitorBank.fbx` | `PitRailgunCapacitorBank` | [[PitRailgunService]] / [[WorldBuilderService]] | Prozedurale 6-Zellen-Railgun-Kondensatorbank mit Messing-Busbar & Cyan-Lichtbogenkern | ⏳ Batch-Import ausstehend (75/100) |
-| `DockRepairGantry.fbx` | `DockRepairGantry` | [[DockService]] / [[WorldBuilderService]] | Prozeduraler Schwerlast-Reparatur-Portalkran mit Laufkatze, Doppel-Schweißarmen & Cyan-Arbeitslicht | ⏳ Batch-Import ausstehend (75/100) |
-| `TitanCoreExtractionPod.fbx` | `TitanCoreExtractionPod` | [[WorldBuilderService]] / [[TitanSpawnerService]] | Prozedurales oktagonales Titan-Kern-Extraktionspod mit Hydraulikfüßen, Messing-Klammern & Cyan-Plasmakern | ⏳ Batch-Import ausstehend (75/100) |
-| `PitAerialRingPylon.fbx` | `PitAerialRingPylon` | [[WorldBuilderService]] | Prozeduraler Pit-Booster-Ring-Pylon mit Auslegerarm, Achteck-Stahlring & Cyan-Emissive-Leitring | ⏳ Batch-Import ausstehend (75/100) |
-| `BazaarContractTerminal.fbx` | `BazaarContractTerminal` | [[WorldBuilderService]] | Prozedurales Bazaar-Vertragsterminal mit Doppelpfosten-Chassis, Scanner-Pad & Cyan-Holo-Display | ⏳ Batch-Import ausstehend (75/100) |
-| `TitanOverloadShieldGen.fbx` | `TitanOverloadShieldGen` | [[WorldBuilderService]] / [[OverloadPhaseService]] | Gepanzerter 3-Bein-Schildgenerator-Pylon mit Energie-Spule & Cyan-Emissive-Kern | ⏳ Batch-Import ausstehend (75/100) |
-| `DockUpgradeWorkbench.fbx` | `DockUpgradeWorkbench` | [[WorldBuilderService]] / [[DockService]] | Industrie-Werkbank mit Schraubstock, Werkzeug-Rack & Amber-Arbeitsleuchte | ⏳ Batch-Import ausstehend (75/100) |
-| `PitHazardSirenBeacon.fbx` | `PitHazardSirenBeacon` | [[WorldBuilderService]] | Drehbare Gefahren-Rundumsirene auf Stahlsockel mit Schutzgitter & Warn-Linse | ⏳ Batch-Import ausstehend (75/100) |
-| `BazaarHoloLeaderboard.fbx` | `BazaarHoloLeaderboard` | [[WorldBuilderService]] | Monumentaler Industrie-Hologramm-Rahmen mit seitlichen Kühlrippen & Gold-Cyan-Akzenten | ⏳ Batch-Import ausstehend (75/100) |
-| `PitSteamPipeManifold.fbx` | `PitSteamPipeManifold` | [[WorldBuilderService]] | Hochdruck-Dampfrohr-Verteiler mit 3 Druckventilen, Manometer & Messing-Flanschen | ⏳ Batch-Import ausstehend (75/100) |
-| `TitanDebrisCrusher.fbx` | `TitanDebrisCrusher` | [[WorldBuilderService]] | Hydraulische Schrott-Presse mit Pressstempel, Schutzbügel & Warnstreifen | ⏳ Batch-Import ausstehend (75/100) |
-| `TitanCoolingTower.fbx` | `TitanCoolingTower` | [[WorldBuilderService]] | Segmentierter Industrie-Kühlturm mit Stützstreben, Abluft-Ring & Warn-Beacons | ⏳ Batch-Import ausstehend (75/100) |
-| `DockDroneLandingPad.fbx` | `DockDroneLandingPad` | [[WorldBuilderService]] / [[DockService]] | Oktogonale Drohnen-Landeplattform mit LED-Leitmarkierungen & Ladekontakten | ⏳ Batch-Import ausstehend (75/100) |
-| `PitEmergencyCatwalkGate.fbx` | `PitEmergencyCatwalkGate` | [[WorldBuilderService]] | Sicherheits-Schleusentor für Pit-Catwalks mit Hydraulik-Rahmen & Warnleiste | ⏳ Batch-Import ausstehend (75/100) |
-| `ScrapTitanMonumentStatue.fbx` | `ScrapTitanMonumentStatue` | [[WorldBuilderService]] / [[DockTrophyService]] | Monumentale Titan-Trophäen-Statue auf achteckigem Sockel mit gekreuztem Plasma-Cutter, gepanzertem Torso, Schulterkanonen-Silhouette & Gold-Cyan-Meilenstein-Plakette | ⏳ Batch-Import ausstehend (75/100) |
-| `TitanSolarCoreReactor.fbx` | `TitanSolarCoreReactor` | [[WorldBuilderService]] / [[TitanSpawnerService]] | Prozeduraler Solar-Kern-Reaktor mit Oktogon-Sockel, Plasma-Kern, Doppel-Gyro-Ringen & Messing-Kühlrippen | ⏳ Batch-Import ausstehend (75/100) |
-| `TitanAbyssalPauldron.fbx` | `TitanAbyssalPauldron` | [[TitanSpawnerService]] | Prozedurale Abyssal-Schulterpanzerung mit mehrschichtigen Panzerplatten, 3 Dorsal-Spitzen & Energiekanälen | ⏳ Batch-Import ausstehend (75/100) |
-| `BazaarPrestigePedestal.fbx` | `BazaarPrestigePedestal` | [[WorldBuilderService]] / [[DockTrophyService]] | Prozedurales Bazaar-Prestige-Podest mit Stufensockel, 4 Gold-Eckpfeilern, Emitter-Schale & Cyan-Holo-Ring | ⏳ Batch-Import ausstehend (75/100) |
-| `PitMagneticArcCoil.fbx` | `PitMagneticArcCoil` | [[WorldBuilderService]] / [[PitRailgunService]] | Magnetische Pit-Lichtbogenspule mit Oktogon-Sockel, 3 Kupfer-Induktionsspulen, Messing-Busbars & Cyan-Plasmakern | ⏳ Batch-Import ausstehend (75/100) |
-| `DockScrapConveyorChute.fbx` | `DockScrapConveyorChute` | [[WorldBuilderService]] / [[DockService]] | Industrielle Schrott-Förder-Rutsche mit 4 Stützbeinen, 4 Rollen, Einlauftrichter & Amber-Warnleuchte | ⏳ Batch-Import ausstehend (75/100) |
-| `BazaarNeonSignBanner.fbx` | `BazaarNeonSignBanner` | [[WorldBuilderService]] | Zweipfosten-Bazaar-Leuchtschild mit Messing-Rahmen, Cyan/Gold-Neon-Elementen & Doppel-Spotlights | ⏳ Batch-Import ausstehend (75/100) |
-| `ArenaSkyCraneBoom.fbx` | `ArenaSkyCraneBoom` | [[WorldBuilderService]] | Schwerer Arena-Himmelskran-Ausleger mit Oktogon-Sockel, Drehkranz, Gegengewicht, Hydraulikzylindern & Warnleuchte | ⏳ Batch-Import ausstehend (75/100) |
-| `PitEmergencyJumpPad.fbx` | `PitEmergencyJumpPad` | [[WorldBuilderService]] | Industrielles Pit-Notfall-Sprungpad mit Oktogon-Sockel, Eckankern, Hydraulik-Kolben, Cyan-Kondensatorring & Status-Beacon | ⏳ Batch-Import ausstehend (75/100) |
-| `HubMasterControlArch.fbx` | `HubMasterControlArch` | [[WorldBuilderService]] | Monumentaler Hub-Kontroll-Torbogen mit Doppel-Pfeilern, Kupfer-Kabeltrassen, Holo-Banner-Kern & Spotlights | ⏳ Batch-Import ausstehend (75/100) |
-| `ScrapTitanApexTrophyCore.fbx` | `ScrapTitanApexTrophyCore` | [[WorldBuilderService]] / [[DockTrophyService]] | Schwebender Apex-Energiekern in vergoldetem Industrie-Käfig mit 4 Stabilisator-Finnen, Prisma-Kern & Cyan-Gold-Emissives | ⏳ Batch-Import ausstehend (75/100) |
-| `PitEndgameCounterNode.fbx` | `PitEndgameCounterNode` | [[WorldBuilderService]] / `PitEndgameService` | Gepanzerter Pit-Endgame-Counter-Knoten mit Oktagon-Sockel, 4 Kühlrippen, Kupfer-Spule, Amber-Statusring & Cyan-Kern | ⏳ Batch-Import ausstehend (75/100) |
-| `AbyssalVoidEmitter.fbx` | `AbyssalVoidEmitter` | [[WorldBuilderService]] / [[TitanSpawnerService]] | Industrieller Abyssal-Void-Emitter mit 3 Stützstreben, Fokus-Finnen, Doppel-Emitter-Ringen & Magenta-Void-Kern | ⏳ Batch-Import ausstehend (75/100) |
-| `SolarFlarePylon.fbx` | `SolarFlarePylon` | [[WorldBuilderService]] / [[TitanSpawnerService]] | Schwerer Solar-Flare-Pylon mit Messing-Kühlrippen, Doppel-Solar-Spulen, Parabol-Krone & Solar-Gold-Plasmakern | ⏳ Batch-Import ausstehend (75/100) |
-| `BossRushBeacon.fbx` | `BossRushBeacon` | [[WorldBuilderService]] / [[BossRushService]] | Industrieller Boss-Rush-Beacon mit gepanzertem Oktagon-Sockel, 3 leuchtenden Stage-Ringen, Stützrippen & Antennen-Spires | ⏳ Batch-Import ausstehend (75/100) |
-| `PrestigeSeasonObelisk.fbx` | `PrestigeSeasonObelisk` | [[WorldBuilderService]] / `PrestigeSeasonService` | Monumentaler Prestige-Season-Obelisk mit Stufensockel, Gold-Messing-Rippen, Holo-Rahmen, Stage-Ringen & Apex-Spire | ⏳ Batch-Import ausstehend (75/100) |
-| `ApexBossRushGate.fbx` | `ApexBossRushGate` | [[WorldBuilderService]] / [[BossRushService]] | Monumentales Apex-Boss-Rush-Portal mit Doppel-Pfeilern, Stützstreben, leuchtenden Holo-Rahmen & Top-Antennen-Spires | ⏳ Batch-Import ausstehend (75/100) |
-| `PbrMaterialFoundry.fbx` | `PbrMaterialFoundry` | [[WorldBuilderService]] | Industrielle Cyber-Salvage-Schmelzstation mit Oktogon-Sockel, Schmelztiegel, Hydraulik-Presse, Kupfer-Kühlrippen & Holo-Konsole | ⏳ Batch-Import ausstehend (75/100) |
-| `ArenaFloodlightGantry.fbx` | `ArenaFloodlightGantry` | [[WorldBuilderService]] | Überkopf-Arena-Flutlichtbrücke mit Doppel-Stützpfeilern, Knie-Streben, Kupfer-Kabeltrasse & 3 Scheinwerfer-Pods | ⏳ Batch-Import ausstehend (75/100) |
-| `TitanSalvageCraneHook.fbx` | `TitanSalvageCraneHook` | [[DockService]] / [[WorldBuilderService]] | Schwerer Titan-Bergungskranhaken auf Oktogon-Wiege mit Doppel-Seilscheiben, Sicherheitsfalle & Magnet-Klemmen | ⏳ Batch-Import ausstehend (75/100) |
-| `ScrapTitanCenturyCore.fbx` | `ScrapTitanCenturyCore` | [[WorldBuilderService]] / [[DockTrophyService]] | Monumentaler Gold-Cyan Industrie-Reaktor-Obelisk (Milestone 100) mit Stufensockel, vertikalen Kühlrippen, Schutzringen & Leuchtkristall | ⏳ Batch-Import ausstehend (75/100) |
+| `TitanHead_MK1_Krake.fbx` | `TitanHead_MK1_Krake` | [[TitanSpawnerService]] | Grauer Block-Kopf (`Head`) | ✅ Importiert (25/102) |
+| `TitanHead_MK2_Engel.fbx` | `TitanHead_MK2_Engel` | [[TitanSpawnerService]] | Block-Kopf + Flügelstreben | ✅ Importiert (25/102) |
+| `TitanHead_MK3_Abyssal.fbx` | `TitanHead_MK3_Abyssal` | [[TitanSpawnerService]] | Block-Kopf + Abyssal-Spire | ✅ Importiert (25/102) |
+| `TitanHeadChest.fbx` | `TitanHeadChest` | [[TitanSpawnerService]] | Fallback-Kopf falls Klassenspezifischer fehlt | ✅ Importiert (25/102) |
+| `CoreStandard.fbx` | `CoreStandard` | [[TitanSpawnerService]] | Neon-Kugel-Kern (`MK1` / `MK2`) | ✅ Importiert (25/102) |
+| `CoreAbyssal.fbx` | `CoreAbyssal` | [[TitanSpawnerService]] | Neon-Kugel-Kern (`MK3`) | ✅ Importiert (25/102) |
+| `Cutter_T1_RustTorch.fbx` | `Cutter_T1_RustTorch` | [[ToolVisualService]] | Prozeduraler Tier-1 Rost-Brenner | ✅ Importiert (25/102) |
+| `PlasmaCutterTool.fbx` | `PlasmaCutterTool` | [[ToolVisualService]] | Prozeduraler Tier-2/Tier-4 Cutter | ✅ Importiert (25/102) |
+| `Cutter_T3_LaserLance.fbx` | `Cutter_T3_LaserLance` | [[ToolVisualService]] | Prozedurale Tier-3 Laser-Lanze | ✅ Importiert (25/102) |
+| `Cutter_T5_AbyssalReaper.fbx` | `Cutter_T5_AbyssalReaper` | [[ToolVisualService]] | Prozeduraler Tier-5 Abyssal-Reaper | ✅ Importiert (25/102) |
+| `Turret_StunLaser.fbx` | `Turret_StunLaser` | [[DockDefenseService]] | Prozedurale Turret-Basis + Laserlauf | ✅ Importiert (25/102) |
+| `Turret_TripLaserPylon.fbx` | `Turret_TripLaserPylon` | [[DockDefenseService]] | Laser-Strahl ohne Pylon-Gehäuse | ✅ Importiert (25/102) |
+| `DockCraneBoom.fbx` | `DockCraneBoom` | [[DockService]] | Prozeduraler gelb-oranger Kran-Ausleger | ✅ Importiert (25/102) |
+| `PlayerDockPlatform.fbx` | `PlayerDockPlatform` | [[DockService]] (optional) | `24×1.4×24` DiamondPlate-Plattform | ✅ Importiert (25/102) |
+| `DockControlConsole.fbx` | `DockControlConsole` | [[DockService]] (optional) | Prozedurale Status-Tafel | ✅ Importiert (25/102) |
+| `BlackMarketBooth.fbx` | `BlackMarketBooth` | [[WorldBuilderService]] | Prozedurale Hub-Stände (`ToolSmith`, `Gadgets`) | ✅ Importiert (25/102) |
+| `MarketNpcBot.fbx` | `MarketNpcBot` | [[NpcHubService]] (optional) | Prozeduraler artikulierter Händler-Bot | ✅ Importiert (25/102) |
+| `SmokestackTower.fbx` | `SmokestackTower` | [[WorldBuilderService]] | Prozeduraler äußerer Förderturm | ✅ Importiert (25/102) |
+| `IndustrialFan.fbx` | `IndustrialFan` | [[WorldBuilderService]] (optional) | Prozedurales Lüfterrad | ✅ Importiert (25/102) |
+| `AcidPipeSegment.fbx` | `AcidPipeSegment` | [[WorldBuilderService]] (optional) | Prozedurale Rohrsegmente | ✅ Importiert (25/102) |
+| `ZiplinePylon.fbx` | `ZiplinePylon` | [[WorldBuilderService]] (optional) | Prozeduraler Zipline-Mast | ✅ Importiert (25/102) |
+| `ScrapPlate.fbx` | `ScrapPlate` | [[TitanSpawnerService]] (optional) | Metall-Platten-Drop | ✅ Importiert (25/102) |
+| `ScrapCoil.fbx` | `ScrapCoil` | [[TitanSpawnerService]] (optional) | Spulen-Drop | ✅ Importiert (25/102) |
+| `ScrapFuelPod.fbx` | `ScrapFuelPod` | [[TitanSpawnerService]] (optional) | Treibstofftank-Drop | ✅ Importiert (25/102) |
+| `ScrapCrawler.fbx` | `ScrapCrawler` | [[CrawlerAiService]] (optional) | Prozeduraler Wrack-Crawler | ✅ Importiert (25/102) |
+| `TitanTorsoArmor.fbx` | `TitanTorsoArmor` | [[TitanSpawnerService]] | Prozeduraler Torso-Rückenrahmen (`BackSpine`) | ⏳ Batch-Import ausstehend (77/102) |
+| `TitanLegArmor.fbx` | `TitanLegArmor` | [[TitanSpawnerService]] | Prozedurale Bein-Kerne (`LeftLegCore` / `RightLegCore`) | ⏳ Batch-Import ausstehend (77/102) |
+| `TitanShoulderCannon.fbx` | `TitanShoulderCannon` | [[TitanSpawnerService]] | Prozedurale Schulter-Reaktoren (`ShoulderPod_L` / `ShoulderPod_R`) | ⏳ Batch-Import ausstehend (77/102) |
+| `CannonWeaponModule.fbx` | `CannonWeaponModule` | [[TitanSpawnerService]] | Prozedurale zerstörbare Schulterkanonen (`ShoulderCannon_L` / `ShoulderCannon_R`) | ⏳ Batch-Import ausstehend (77/102) |
+| `HubFusionReactor.fbx` | `HubFusionReactor` | [[WorldBuilderService]] | Prozeduraler Multi-Ring-Fusionsreaktor mit ForceField-Röhre & Plasmakern (`Booth_FusionReactor`) | ⏳ Batch-Import ausstehend (77/102) |
+| `HubForgeStation.fbx` | `HubForgeStation` | [[WorldBuilderService]] | Prozedurale Schmiede-Station mit Amboss, Glutofen & Werkzeug-Rack (`Booth_ToolSmith`) | ⏳ Batch-Import ausstehend (77/102) |
+| `OverloadHeatVent.fbx` | `OverloadHeatVent` | [[OverloadPhaseService]] | Glühendes 3× Overload-Hitzeventil an der Titan-Oberbrust (`OverloadHeatVent`) | ⏳ Batch-Import ausstehend (77/102) |
+| `SteamGeyserNozzle.fbx` | `SteamGeyserNozzle` | [[WorldBuilderService]] | Prozeduraler Schwerlast-Dampfgeysir-Düsenkragen + Neon-Druckring (`GeyserNozzleRing_1..4`) | ⏳ Batch-Import ausstehend (77/102) |
+| `HubHoloProjector.fbx` | `HubHoloProjector` | [[WorldBuilderService]] | Prozedurales Metall-Hologramm-Emitter-Pad (`HubHoloProjector_Forge` / `Gadgets` / `Fusion`) | ⏳ Batch-Import ausstehend (77/102) |
+| `HubContractTerminal.fbx` | `HubContractTerminal` | [[WorldBuilderService]] | Prozedurales Weekly-Contract-Terminal mit Dunkelstahl-Sockel & Dual-Face-Screen (`HubContractTerminal`) | ⏳ Batch-Import ausstehend (77/102) |
+| `TitanMutatorBeacon.fbx` | `TitanMutatorBeacon` | [[WorldBuilderService]] | Prozeduraler Stativ-Mutator-Beacon mit leuchtendem Kristall-/Linsen-Emitter (`TitanMutatorBeacon_1..2`) | ⏳ Batch-Import ausstehend (77/102) |
+| `DockAudioSpeakerTower.fbx` | `DockAudioSpeakerTower` | [[WorldBuilderService]] | Prozeduraler industrieller PA-Lautsprecherturm am Hub-Torbogen (`DockAudioSpeaker_1..2`) | ⏳ Batch-Import ausstehend (77/102) |
+| `TrophyCannonSlayer.fbx` | `TrophyCannonSlayer` | [[DockTrophyService]] | Prozedurales Gold-Amber Zwillingskanonen-Monument (`Kanonen-Schlächter`) | ⏳ Batch-Import ausstehend (77/102) |
+| `TrophyOverloadBreaker.fbx` | `TrophyOverloadBreaker` | [[DockTrophyService]] | Prozedurales Orange-Cyan Hitzevent-Reaktor-Monument (`Overload-Bändiger`) | ⏳ Batch-Import ausstehend (77/102) |
+| `TrophyBazaarContractor.fbx` | `TrophyBazaarContractor` | [[DockTrophyService]] | Prozedurales Smaragd-Gold Bergungs-Emblem-Monument (`Bazaar-Kontraktor`) | ⏳ Batch-Import ausstehend (77/102) |
+| `IndustrialJumpPad.fbx` | `IndustrialJumpPad` | [[WorldBuilderService]] | Prozedurales Multi-Part Industrial Launch Pad mit Hydraulik-Zylindern & Cyan-Chevrons (`IndustrialJumpPad_1..4`) | ⏳ Batch-Import ausstehend (77/102) |
+| `AerialBoosterRing.fbx` | `AerialBoosterRing` | [[WorldBuilderService]] | Prozeduraler schwebender Achteck-Booster-Ring mit Cyan/Amber-Leitfinnen (`AerialBoosterRing_1..4`) | ⏳ Batch-Import ausstehend (77/102) |
+| `TrophyAerialAce.fbx` | `TrophyAerialAce` | [[DockTrophyService]] | Prozedurales geflügeltes Gold-Cyan Luft-Chirurg-Monument (`Luft-Chirurg`) | ⏳ Batch-Import ausstehend (77/102) |
+| `ScaffoldCatwalkTower.fbx` | `ScaffoldCatwalkTower` | [[WorldBuilderService]] | Prozeduraler Industrie-Catwalk-Turm mit Kreuzstreben, Geländern & Arbeitslicht (`Scaffold_1..4`) | ⏳ Batch-Import ausstehend (77/102) |
+| `ZiplineAnchorRig.fbx` | `ZiplineAnchorRig` | [[WorldBuilderService]] | Prozeduraler Zipline-Ankermast mit Spannstreben & Cyan-Leitpfeilen (`ZiplineStart_1..4` / `ZiplineEnd_1..4`) | ⏳ Batch-Import ausstehend (77/102) |
+| `AerialComboBeacon.fbx` | `AerialComboBeacon` | [[WorldBuilderService]] | Prozeduraler Aerial-Combo-Beacon über den Booster-Ringen (`AerialBoosterRing_1..4`) | ⏳ Batch-Import ausstehend (77/102) |
+| `DockCraneGantry.fbx` | `DockCraneGantry` | [[DockService]] | Prozeduraler Industrial Gantry Crane mit A-Frame-Beinen, Fachwerk-Brücke, Laufkatze & Warnleuchte (`DockCraneGantry`) | ⏳ Batch-Import ausstehend (77/102) |
+| `ScrapSmelterHopper.fbx` | `ScrapSmelterHopper` | [[DockService]] | Prozeduraler Scrap Smelter Hopper mit 4 Trichterwänden, glühendem Schmelzbett & Hazard-Rand (`ScrapSmelterHopper`) | ⏳ Batch-Import ausstehend (77/102) |
+| `OverchargeBreachCore.fbx` | `OverchargeBreachCore` | [[WorldBuilderService]] | Optionaler zentraler Overcharge-Breach-Kern über dem Pit-Kern (`Vector3.new(0, 4, 0)`) | ⏳ Batch-Import ausstehend (77/102) |
+| `PitRailgunTurret.fbx` | `PitRailgunTurret` | [[PitRailgunService]] | Prozeduraler Heavy Pit Railgun Turret mit Drehkranz, Doppel-Kühlrippen-Lauf & Cyan-Kondensator-Ringen (`PitRailgun_West` / `PitRailgun_East`) | ⏳ Batch-Import ausstehend (77/102) |
+| `PitHazardBarrier.fbx` | `PitHazardBarrier` | [[WorldBuilderService]] | Prozedurale mehrteilige Industrial Hazard Barrier mit Stahl-Rammpollern, Warnstreifen-Trägern & Warn-Beacons (`PitHazardBarrier_1..16`) | ⏳ Batch-Import ausstehend (77/102) |
+| `StaggerResonanceNode.fbx` | `StaggerResonanceNode` | [[WorldBuilderService]] | Prozeduraler Pit-Kardinal-Resonanzpunkt-Pylon mit Neon-Resonanzkern & SurfaceGui (`StaggerResonanceNode_1..4`) | ⏳ Batch-Import ausstehend (77/102) |
+| `TitanPitPedestal.fbx` | `TitanPitPedestal` | [[WorldBuilderService]] | Prozedurales achteckiges Stahl-Reaktor-Podest mit erhöhtem Kragen & glühendem Energie-Ring (`TitanPitPedestal`) | ⏳ Batch-Import ausstehend (77/102) |
+| `PitCoolingGrate.fbx` | `PitCoolingGrate` | [[WorldBuilderService]] | Prozeduraler eingelassener Plasma-/Kühlkanal mit Stahl-Laufgitter (`PitCoolingGrate_1..4`) | ⏳ Batch-Import ausstehend (77/102) |
+| `RailgunOverchargeCoil.fbx` | `RailgunOverchargeCoil` | [[PitRailgunService]] | Prozedurale Railgun-Overcharge-Kondensatorspule (`RailgunOverchargeCoil`) | ⏳ Batch-Import ausstehend (77/102) |
+| `PitPowerConduit.fbx` | `PitPowerConduit` | [[WorldBuilderService]] | Prozedurales vertikales Stahl-Rohrbündel mit Halteklammern & Neon-Energie-Segmenten (`PitPowerConduit_1..8`) | ⏳ Batch-Import ausstehend (77/102) |
+| `ArenaFloodlightTower.fbx` | `ArenaFloodlightTower` | [[WorldBuilderService]] | Prozeduraler Stahl-Gittermast mit schrägem Scheinwerfergehäuse & warm-weißem SpotLight (`ArenaFloodlightTower_1..4`) | ⏳ Batch-Import ausstehend (77/102) |
+| `MilestoneFiftyArch.fbx` | `MilestoneFiftyArch` | [[WorldBuilderService]] | Optionaler zentraler Overheat-Reaktorkern unter dem Podest (`TitanPitPedestal`) | ⏳ Batch-Import ausstehend (77/102) |
+| `BazaarGateArch.fbx` | `BazaarGateArch` | [[WorldBuilderService]] | Prozeduraler Industrial-Bazaar-Torbogen mit X-Streben, Kabeltrassen, Amber-Portalleuchten & `SurfaceGui` (`BazaarGateArch`) | ⏳ Batch-Import ausstehend (77/102) |
+| `PitEntryRamp.fbx` | `PitEntryRamp` | [[WorldBuilderService]] | Prozedurale Pit-Zugangsrampe mit geriffeltem Stahl-Laufsteg, Warn-Leitplanken & Cyan-Leitstreifen (`PitEntryRamp_1..4`) | ⏳ Batch-Import ausstehend (77/102) |
+| `ArenaStatusPylon.fbx` | `ArenaStatusPylon` | [[WorldBuilderService]] | Prozeduraler Arena-Status-Pylon mit schrägem `SurfaceGui`-Display & Cyan-Gold-Signalspitze (`ArenaStatusPylon_1..2`) | ⏳ Batch-Import ausstehend (77/102) |
+| `DockBridgeSpan.fbx` | `DockBridgeSpan` | [[WorldBuilderService]] | Prozedurale Schwerlast-Verbindungsbrücke mit Stahl-Deckplatten, Fachwerk-Geländer & Stützträgern (`DockBridgeSpan_1..4`) | ⏳ Batch-Import ausstehend (77/102) |
+| `OverheadCableGantry.fbx` | `OverheadCableGantry` | [[WorldBuilderService]] | Prozedurale Überkopf-Kabelbrücke mit Stahl-Trägerbogen, Energiekabeln & Amber-Positionsleuchten (`OverheadCableGantry_1..4`) | ⏳ Batch-Import ausstehend (77/102) |
+| `ArenaTelemetryConsole.fbx` | `ArenaTelemetryConsole` | [[WorldBuilderService]] | Prozedurales schräges Industrie-Diagnosepult am Bazaar-Eingang mit `SurfaceGui` (`ArenaTelemetryConsole`) | ⏳ Batch-Import ausstehend (77/102) |
+| `TelemetryHoloProjector.fbx` | `TelemetryHoloProjector` | [[WorldBuilderService]] | Prozeduraler Telemetrie-Holo-Projektor mit Oktagon-Sockel, Messing-Finnen & Cyan-Holo-Linse | ⏳ Batch-Import ausstehend (77/102) |
+| `PitRailgunCapacitorBank.fbx` | `PitRailgunCapacitorBank` | [[PitRailgunService]] / [[WorldBuilderService]] | Prozedurale 6-Zellen-Railgun-Kondensatorbank mit Messing-Busbar & Cyan-Lichtbogenkern | ⏳ Batch-Import ausstehend (77/102) |
+| `DockRepairGantry.fbx` | `DockRepairGantry` | [[DockService]] / [[WorldBuilderService]] | Prozeduraler Schwerlast-Reparatur-Portalkran mit Laufkatze, Doppel-Schweißarmen & Cyan-Arbeitslicht | ⏳ Batch-Import ausstehend (77/102) |
+| `TitanCoreExtractionPod.fbx` | `TitanCoreExtractionPod` | [[WorldBuilderService]] / [[TitanSpawnerService]] | Prozedurales oktagonales Titan-Kern-Extraktionspod mit Hydraulikfüßen, Messing-Klammern & Cyan-Plasmakern | ⏳ Batch-Import ausstehend (77/102) |
+| `PitAerialRingPylon.fbx` | `PitAerialRingPylon` | [[WorldBuilderService]] | Prozeduraler Pit-Booster-Ring-Pylon mit Auslegerarm, Achteck-Stahlring & Cyan-Emissive-Leitring | ⏳ Batch-Import ausstehend (77/102) |
+| `BazaarContractTerminal.fbx` | `BazaarContractTerminal` | [[WorldBuilderService]] | Prozedurales Bazaar-Vertragsterminal mit Doppelpfosten-Chassis, Scanner-Pad & Cyan-Holo-Display | ⏳ Batch-Import ausstehend (77/102) |
+| `TitanOverloadShieldGen.fbx` | `TitanOverloadShieldGen` | [[WorldBuilderService]] / [[OverloadPhaseService]] | Gepanzerter 3-Bein-Schildgenerator-Pylon mit Energie-Spule & Cyan-Emissive-Kern | ⏳ Batch-Import ausstehend (77/102) |
+| `DockUpgradeWorkbench.fbx` | `DockUpgradeWorkbench` | [[WorldBuilderService]] / [[DockService]] | Industrie-Werkbank mit Schraubstock, Werkzeug-Rack & Amber-Arbeitsleuchte | ⏳ Batch-Import ausstehend (77/102) |
+| `PitHazardSirenBeacon.fbx` | `PitHazardSirenBeacon` | [[WorldBuilderService]] | Drehbare Gefahren-Rundumsirene auf Stahlsockel mit Schutzgitter & Warn-Linse | ⏳ Batch-Import ausstehend (77/102) |
+| `BazaarHoloLeaderboard.fbx` | `BazaarHoloLeaderboard` | [[WorldBuilderService]] | Monumentaler Industrie-Hologramm-Rahmen mit seitlichen Kühlrippen & Gold-Cyan-Akzenten | ⏳ Batch-Import ausstehend (77/102) |
+| `PitSteamPipeManifold.fbx` | `PitSteamPipeManifold` | [[WorldBuilderService]] | Hochdruck-Dampfrohr-Verteiler mit 3 Druckventilen, Manometer & Messing-Flanschen | ⏳ Batch-Import ausstehend (77/102) |
+| `TitanDebrisCrusher.fbx` | `TitanDebrisCrusher` | [[WorldBuilderService]] | Hydraulische Schrott-Presse mit Pressstempel, Schutzbügel & Warnstreifen | ⏳ Batch-Import ausstehend (77/102) |
+| `TitanCoolingTower.fbx` | `TitanCoolingTower` | [[WorldBuilderService]] | Segmentierter Industrie-Kühlturm mit Stützstreben, Abluft-Ring & Warn-Beacons | ⏳ Batch-Import ausstehend (77/102) |
+| `DockDroneLandingPad.fbx` | `DockDroneLandingPad` | [[WorldBuilderService]] / [[DockService]] | Oktogonale Drohnen-Landeplattform mit LED-Leitmarkierungen & Ladekontakten | ⏳ Batch-Import ausstehend (77/102) |
+| `PitEmergencyCatwalkGate.fbx` | `PitEmergencyCatwalkGate` | [[WorldBuilderService]] | Sicherheits-Schleusentor für Pit-Catwalks mit Hydraulik-Rahmen & Warnleiste | ⏳ Batch-Import ausstehend (77/102) |
+| `ScrapTitanMonumentStatue.fbx` | `ScrapTitanMonumentStatue` | [[WorldBuilderService]] / [[DockTrophyService]] | Monumentale Titan-Trophäen-Statue auf achteckigem Sockel mit gekreuztem Plasma-Cutter, gepanzertem Torso, Schulterkanonen-Silhouette & Gold-Cyan-Meilenstein-Plakette | ⏳ Batch-Import ausstehend (77/102) |
+| `TitanSolarCoreReactor.fbx` | `TitanSolarCoreReactor` | [[WorldBuilderService]] / [[TitanSpawnerService]] | Prozeduraler Solar-Kern-Reaktor mit Oktogon-Sockel, Plasma-Kern, Doppel-Gyro-Ringen & Messing-Kühlrippen | ⏳ Batch-Import ausstehend (77/102) |
+| `TitanAbyssalPauldron.fbx` | `TitanAbyssalPauldron` | [[TitanSpawnerService]] | Prozedurale Abyssal-Schulterpanzerung mit mehrschichtigen Panzerplatten, 3 Dorsal-Spitzen & Energiekanälen | ⏳ Batch-Import ausstehend (77/102) |
+| `BazaarPrestigePedestal.fbx` | `BazaarPrestigePedestal` | [[WorldBuilderService]] / [[DockTrophyService]] | Prozedurales Bazaar-Prestige-Podest mit Stufensockel, 4 Gold-Eckpfeilern, Emitter-Schale & Cyan-Holo-Ring | ⏳ Batch-Import ausstehend (77/102) |
+| `PitMagneticArcCoil.fbx` | `PitMagneticArcCoil` | [[WorldBuilderService]] / [[PitRailgunService]] | Magnetische Pit-Lichtbogenspule mit Oktogon-Sockel, 3 Kupfer-Induktionsspulen, Messing-Busbars & Cyan-Plasmakern | ⏳ Batch-Import ausstehend (77/102) |
+| `DockScrapConveyorChute.fbx` | `DockScrapConveyorChute` | [[WorldBuilderService]] / [[DockService]] | Industrielle Schrott-Förder-Rutsche mit 4 Stützbeinen, 4 Rollen, Einlauftrichter & Amber-Warnleuchte | ⏳ Batch-Import ausstehend (77/102) |
+| `BazaarNeonSignBanner.fbx` | `BazaarNeonSignBanner` | [[WorldBuilderService]] | Zweipfosten-Bazaar-Leuchtschild mit Messing-Rahmen, Cyan/Gold-Neon-Elementen & Doppel-Spotlights | ⏳ Batch-Import ausstehend (77/102) |
+| `ArenaSkyCraneBoom.fbx` | `ArenaSkyCraneBoom` | [[WorldBuilderService]] | Schwerer Arena-Himmelskran-Ausleger mit Oktogon-Sockel, Drehkranz, Gegengewicht, Hydraulikzylindern & Warnleuchte | ⏳ Batch-Import ausstehend (77/102) |
+| `PitEmergencyJumpPad.fbx` | `PitEmergencyJumpPad` | [[WorldBuilderService]] | Industrielles Pit-Notfall-Sprungpad mit Oktogon-Sockel, Eckankern, Hydraulik-Kolben, Cyan-Kondensatorring & Status-Beacon | ⏳ Batch-Import ausstehend (77/102) |
+| `HubMasterControlArch.fbx` | `HubMasterControlArch` | [[WorldBuilderService]] | Monumentaler Hub-Kontroll-Torbogen mit Doppel-Pfeilern, Kupfer-Kabeltrassen, Holo-Banner-Kern & Spotlights | ⏳ Batch-Import ausstehend (77/102) |
+| `ScrapTitanApexTrophyCore.fbx` | `ScrapTitanApexTrophyCore` | [[WorldBuilderService]] / [[DockTrophyService]] | Schwebender Apex-Energiekern in vergoldetem Industrie-Käfig mit 4 Stabilisator-Finnen, Prisma-Kern & Cyan-Gold-Emissives | ⏳ Batch-Import ausstehend (77/102) |
+| `PitEndgameCounterNode.fbx` | `PitEndgameCounterNode` | [[WorldBuilderService]] / `PitEndgameService` | Gepanzerter Pit-Endgame-Counter-Knoten mit Oktagon-Sockel, 4 Kühlrippen, Kupfer-Spule, Amber-Statusring & Cyan-Kern | ⏳ Batch-Import ausstehend (77/102) |
+| `AbyssalVoidEmitter.fbx` | `AbyssalVoidEmitter` | [[WorldBuilderService]] / [[TitanSpawnerService]] | Industrieller Abyssal-Void-Emitter mit 3 Stützstreben, Fokus-Finnen, Doppel-Emitter-Ringen & Magenta-Void-Kern | ⏳ Batch-Import ausstehend (77/102) |
+| `SolarFlarePylon.fbx` | `SolarFlarePylon` | [[WorldBuilderService]] / [[TitanSpawnerService]] | Schwerer Solar-Flare-Pylon mit Messing-Kühlrippen, Doppel-Solar-Spulen, Parabol-Krone & Solar-Gold-Plasmakern | ⏳ Batch-Import ausstehend (77/102) |
+| `BossRushBeacon.fbx` | `BossRushBeacon` | [[WorldBuilderService]] / [[BossRushService]] | Industrieller Boss-Rush-Beacon mit gepanzertem Oktagon-Sockel, 3 leuchtenden Stage-Ringen, Stützrippen & Antennen-Spires | ⏳ Batch-Import ausstehend (77/102) |
+| `PrestigeSeasonObelisk.fbx` | `PrestigeSeasonObelisk` | [[WorldBuilderService]] / `PrestigeSeasonService` | Monumentaler Prestige-Season-Obelisk mit Stufensockel, Gold-Messing-Rippen, Holo-Rahmen, Stage-Ringen & Apex-Spire | ⏳ Batch-Import ausstehend (77/102) |
+| `ApexBossRushGate.fbx` | `ApexBossRushGate` | [[WorldBuilderService]] / [[BossRushService]] | Monumentales Apex-Boss-Rush-Portal mit Doppel-Pfeilern, Stützstreben, leuchtenden Holo-Rahmen & Top-Antennen-Spires | ⏳ Batch-Import ausstehend (77/102) |
+| `PbrMaterialFoundry.fbx` | `PbrMaterialFoundry` | [[WorldBuilderService]] | Industrielle Cyber-Salvage-Schmelzstation mit Oktogon-Sockel, Schmelztiegel, Hydraulik-Presse, Kupfer-Kühlrippen & Holo-Konsole | ⏳ Batch-Import ausstehend (77/102) |
+| `ArenaFloodlightGantry.fbx` | `ArenaFloodlightGantry` | [[WorldBuilderService]] | Überkopf-Arena-Flutlichtbrücke mit Doppel-Stützpfeilern, Knie-Streben, Kupfer-Kabeltrasse & 3 Scheinwerfer-Pods | ⏳ Batch-Import ausstehend (77/102) |
+| `TitanSalvageCraneHook.fbx` | `TitanSalvageCraneHook` | [[DockService]] / [[WorldBuilderService]] | Schwerer Titan-Bergungskranhaken auf Oktogon-Wiege mit Doppel-Seilscheiben, Sicherheitsfalle & Magnet-Klemmen | ⏳ Batch-Import ausstehend (77/102) |
+| `ScrapTitanCenturyCore.fbx` | `ScrapTitanCenturyCore` | [[WorldBuilderService]] / [[DockTrophyService]] | Monumentaler Gold-Cyan Industrie-Reaktor-Obelisk (Milestone 100) mit Stufensockel, vertikalen Kühlrippen, Schutzringen & Leuchtkristall | ⏳ Batch-Import ausstehend (77/102) |
+| `PitChainResonancePylon.fbx` | `PitChainResonancePylon` | [[WorldBuilderService]] / `PitChainService` | Industrieller Pit-Chain-Resonanz-Pylon mit Oktagon-Sockel, 4 Hazard-Ankern, 3 Messing-Induktionsspulen & Cyan-Resonanzkristall | ⏳ Batch-Import ausstehend (77/102) |
+| `MilestoneFiftyArch.fbx` | `MilestoneFiftyArch` | [[WorldBuilderService]] | Monumentaler Overhaul-50-Meilenstein-Torbogen mit Stufensockel, Hazard-Streben, Messing-Leitungen, Gold-Emblem & Beacon-Spires | ⏳ Batch-Import ausstehend (77/102) |
 | `ReactorOverheatCore.fbx` | `ReactorOverheatCore` | Unmapped | Procedural | Pending Import |
 
 ## Related Systems

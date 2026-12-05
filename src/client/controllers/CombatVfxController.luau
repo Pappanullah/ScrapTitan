@@ -6193,6 +6193,379 @@ end
 	end
 end)()
 
+;(function(): ()
+	local MAX_FINISHER_CHAIN_RINGS = 8
+	local FINISHER_CHAIN_RING_DURATION = 0.62
+
+	type FinisherChainRingEntry = {
+		outerRing: Part,
+		innerRing: Part,
+		ringLight: PointLight,
+		active: boolean,
+		startTime: number,
+		duration: number,
+		origin: Vector3,
+		startDiameter: number,
+		endDiameter: number,
+		riseHeight: number,
+		pulseSpeed: number,
+		outerStartColor: Color3,
+		outerEndColor: Color3,
+		innerStartColor: Color3,
+		innerEndColor: Color3,
+	}
+
+	local finisherChainAttrConn: RBXScriptConnection? = nil
+	local lastFinisherChainCount = 0
+	local finisherChainPool: { FinisherChainRingEntry } = {}
+	local finisherChainCursor = 0
+	local finisherChainConn: RBXScriptConnection? = nil
+
+	local function ensureFinisherChainEntry(index: number): FinisherChainRingEntry
+		local existing = finisherChainPool[index]
+		if existing then
+			return existing
+		end
+
+		local outerRing = Instance.new("Part")
+		outerRing.Name = string.format("FinisherChainRingOuter_%d", index)
+		outerRing.Shape = Enum.PartType.Cylinder
+		outerRing.Material = Enum.Material.Neon
+		outerRing.Color = Color3.fromRGB(255, 195, 70)
+		outerRing.Anchored = true
+		outerRing.CanCollide = false
+		outerRing.CanQuery = false
+		outerRing.CanTouch = false
+		outerRing.CastShadow = false
+		outerRing.Transparency = 1
+
+		local innerRing = Instance.new("Part")
+		innerRing.Name = string.format("FinisherChainRingInner_%d", index)
+		innerRing.Shape = Enum.PartType.Cylinder
+		innerRing.Material = Enum.Material.Neon
+		innerRing.Color = Color3.fromRGB(255, 235, 165)
+		innerRing.Anchored = true
+		innerRing.CanCollide = false
+		innerRing.CanQuery = false
+		innerRing.CanTouch = false
+		innerRing.CastShadow = false
+		innerRing.Transparency = 1
+
+		local ringLight = Instance.new("PointLight")
+		ringLight.Name = "FinisherChainRingLight"
+		ringLight.Color = Color3.fromRGB(255, 195, 70)
+		ringLight.Brightness = 0
+		ringLight.Range = 36
+		ringLight.Parent = outerRing
+
+		local entry: FinisherChainRingEntry = {
+			outerRing = outerRing,
+			innerRing = innerRing,
+			ringLight = ringLight,
+			active = false,
+			startTime = 0,
+			duration = FINISHER_CHAIN_RING_DURATION,
+			origin = Vector3.zero,
+			startDiameter = 8,
+			endDiameter = 54,
+			riseHeight = 2.0,
+			pulseSpeed = 18,
+			outerStartColor = Color3.fromRGB(255, 195, 70),
+			outerEndColor = Color3.fromRGB(245, 125, 20),
+			innerStartColor = Color3.fromRGB(255, 235, 165),
+			innerEndColor = Color3.fromRGB(255, 175, 45),
+		}
+		finisherChainPool[index] = entry
+		return entry
+	end
+
+	local function deactivateFinisherChainRings(): ()
+		if finisherChainConn then
+			finisherChainConn:Disconnect()
+			finisherChainConn = nil
+		end
+		for _, entry in ipairs(finisherChainPool) do
+			entry.active = false
+			entry.ringLight.Brightness = 0
+			if entry.outerRing.Parent then
+				entry.outerRing.Parent = nil
+			end
+			if entry.innerRing.Parent then
+				entry.innerRing.Parent = nil
+			end
+		end
+	end
+
+	local function startFinisherChainLoop(): ()
+		if finisherChainConn then
+			return
+		end
+
+		finisherChainConn = RunService.Heartbeat:Connect(function()
+			local now = os.clock()
+			local anyActive = false
+
+			for _, entry in ipairs(finisherChainPool) do
+				if entry.active then
+					local elapsed = now - entry.startTime
+					local alpha = math.clamp(elapsed / math.max(0.05, entry.duration), 0, 1)
+					if alpha >= 1 then
+						entry.active = false
+						entry.ringLight.Brightness = 0
+						if entry.outerRing.Parent then
+							entry.outerRing.Parent = nil
+						end
+						if entry.innerRing.Parent then
+							entry.innerRing.Parent = nil
+						end
+					else
+						anyActive = true
+						local eased = 1 - (1 - alpha) * (1 - alpha)
+						local outerDia = math.max(1.5, entry.startDiameter + (entry.endDiameter - entry.startDiameter) * eased)
+						local innerDia = math.max(0.8, outerDia * 0.72)
+						local thickness = math.max(0.16, 0.54 * (1 - alpha * 0.45))
+						local ringCFrame = CFrame.new(entry.origin + Vector3.new(0, alpha * entry.riseHeight, 0))
+							* CFrame.Angles(0, 0, math.rad(90))
+						local pulse = 0.5 + 0.5 * math.sin(elapsed * entry.pulseSpeed)
+
+						entry.outerRing.Size = Vector3.new(thickness, outerDia, outerDia)
+						entry.outerRing.CFrame = ringCFrame
+						entry.outerRing.Color = entry.outerStartColor:Lerp(entry.outerEndColor, eased)
+						entry.outerRing.Transparency = math.clamp(0.08 + 0.82 * (alpha * alpha) + pulse * 0.10 * (1 - alpha), 0.04, 1)
+
+						entry.innerRing.Size = Vector3.new(thickness * 0.80, innerDia, innerDia)
+						entry.innerRing.CFrame = ringCFrame * CFrame.new(0, 0.22, 0)
+						entry.innerRing.Color = entry.innerStartColor:Lerp(entry.innerEndColor, eased)
+						entry.innerRing.Transparency = math.clamp(0.16 + 0.84 * alpha, 0.08, 1)
+
+						entry.ringLight.Brightness = 6.5 * (1 - alpha * 0.85)
+						entry.ringLight.Range = 20 + 22 * (1 - alpha)
+						entry.ringLight.Color = entry.outerRing.Color
+					end
+				end
+			end
+
+			if not anyActive then
+				deactivateFinisherChainRings()
+			end
+		end)
+	end
+
+	local function spawnFinisherChainRing(
+		position: Vector3,
+		outerStartColor: Color3,
+		outerEndColor: Color3,
+		innerStartColor: Color3,
+		innerEndColor: Color3,
+		startDiameter: number,
+		endDiameter: number,
+		riseHeight: number,
+		duration: number,
+		pulseSpeed: number
+	): ()
+		if _isLowVfx() then
+			return
+		end
+
+		finisherChainCursor = (finisherChainCursor % MAX_FINISHER_CHAIN_RINGS) + 1
+		local entry = ensureFinisherChainEntry(finisherChainCursor)
+		local folder = _ensureVfxFolder()
+
+		entry.active = true
+		entry.startTime = os.clock()
+		entry.duration = math.max(0.15, duration)
+		entry.origin = position
+		entry.startDiameter = startDiameter
+		entry.endDiameter = endDiameter
+		entry.riseHeight = riseHeight
+		entry.pulseSpeed = pulseSpeed
+		entry.outerStartColor = outerStartColor
+		entry.outerEndColor = outerEndColor
+		entry.innerStartColor = innerStartColor
+		entry.innerEndColor = innerEndColor
+
+		local initCFrame = CFrame.new(position) * CFrame.Angles(0, 0, math.rad(90))
+		entry.outerRing.Size = Vector3.new(0.54, startDiameter, startDiameter)
+		entry.outerRing.CFrame = initCFrame
+		entry.outerRing.Color = outerStartColor
+		entry.outerRing.Transparency = 0.10
+		entry.outerRing.Parent = folder
+
+		local innerInitDia = math.max(0.8, startDiameter * 0.72)
+		entry.innerRing.Size = Vector3.new(0.44, innerInitDia, innerInitDia)
+		entry.innerRing.CFrame = initCFrame * CFrame.new(0, 0.22, 0)
+		entry.innerRing.Color = innerStartColor
+		entry.innerRing.Transparency = 0.18
+		entry.innerRing.Parent = folder
+
+		entry.ringLight.Color = outerStartColor
+		entry.ringLight.Brightness = 6.5
+		entry.ringLight.Range = 42
+
+		startFinisherChainLoop()
+	end
+
+	local function triggerFinisherChainVfx(count: number): ()
+		local clampedCount = math.clamp(math.floor(count), 1, 5)
+
+		if not _isLowVfx() then
+			local origin = _resolveActiveTitanOrigin()
+			if clampedCount <= 3 then
+				local amberOuterStart = Color3.fromRGB(255, 195, 70)
+				local amberOuterEnd = Color3.fromRGB(245, 125, 20)
+				local amberInnerStart = Color3.fromRGB(255, 235, 165)
+				local amberInnerEnd = Color3.fromRGB(255, 175, 45)
+				spawnFinisherChainRing(
+					origin + Vector3.new(0, 0.8, 0),
+					amberOuterStart,
+					amberOuterEnd,
+					amberInnerStart,
+					amberInnerEnd,
+					7.0,
+					42.0 + clampedCount * 6.0,
+					2.2,
+					FINISHER_CHAIN_RING_DURATION,
+					16 + clampedCount * 2
+				)
+				if clampedCount == 3 then
+					spawnFinisherChainRing(
+						origin + Vector3.new(0, 4.2, 0),
+						amberInnerStart,
+						amberOuterStart,
+						amberInnerStart,
+						amberInnerEnd,
+						5.5,
+						52.0,
+						5.5,
+						FINISHER_CHAIN_RING_DURATION + 0.08,
+						20
+					)
+				end
+			elseif clampedCount == 4 then
+				local magOuterStart = Color3.fromRGB(255, 85, 220)
+				local magOuterEnd = Color3.fromRGB(175, 40, 225)
+				local magInnerStart = Color3.fromRGB(255, 185, 245)
+				local magInnerEnd = Color3.fromRGB(235, 70, 200)
+				spawnFinisherChainRing(
+					origin + Vector3.new(0, 1.0, 0),
+					magOuterStart,
+					magOuterEnd,
+					magInnerStart,
+					magInnerEnd,
+					8.0,
+					64.0,
+					2.8,
+					FINISHER_CHAIN_RING_DURATION + 0.06,
+					22
+				)
+				spawnFinisherChainRing(
+					origin + Vector3.new(0, 4.8, 0),
+					magInnerStart,
+					magOuterEnd,
+					magInnerStart,
+					magInnerEnd,
+					6.0,
+					54.0,
+					7.0,
+					FINISHER_CHAIN_RING_DURATION + 0.14,
+					24
+				)
+			else
+				local goldOuterStart = Color3.fromRGB(255, 225, 85)
+				local goldOuterEnd = Color3.fromRGB(255, 165, 25)
+				local goldInnerStart = Color3.fromRGB(255, 250, 205)
+				local goldInnerEnd = Color3.fromRGB(255, 210, 70)
+				spawnFinisherChainRing(
+					origin + Vector3.new(0, 1.2, 0),
+					goldOuterStart,
+					goldOuterEnd,
+					goldInnerStart,
+					goldInnerEnd,
+					10.0,
+					78.0,
+					3.2,
+					FINISHER_CHAIN_RING_DURATION + 0.10,
+					24
+				)
+				spawnFinisherChainRing(
+					origin + Vector3.new(0, 4.8, 0),
+					goldInnerStart,
+					goldOuterStart,
+					goldInnerStart,
+					goldInnerEnd,
+					8.0,
+					66.0,
+					7.5,
+					FINISHER_CHAIN_RING_DURATION + 0.16,
+					26
+				)
+				spawnFinisherChainRing(
+					origin + Vector3.new(0, 8.4, 0),
+					goldOuterStart,
+					goldInnerEnd,
+					goldInnerStart,
+					goldOuterStart,
+					6.0,
+					56.0,
+					11.0,
+					FINISHER_CHAIN_RING_DURATION + 0.22,
+					28
+				)
+			end
+		end
+
+		if _localPlayer:GetAttribute("DisableCameraShake") ~= true then
+			FeedbackController.shake(0.14 + clampedCount * 0.05, 0.12 + clampedCount * 0.02)
+		end
+	end
+
+	local function handleFinisherChainAttributeChanged(): ()
+		local rawCount = Workspace:GetAttribute("FinisherChainCount")
+		local count = if type(rawCount) == "number" then math.clamp(math.floor(rawCount), 0, 5) else 0
+		if count >= 1 and count > lastFinisherChainCount then
+			lastFinisherChainCount = count
+			triggerFinisherChainVfx(count)
+		else
+			lastFinisherChainCount = count
+		end
+	end
+
+	(CombatVfxController :: any)._finisherChainInit = function(): ()
+		local rawCount = Workspace:GetAttribute("FinisherChainCount")
+		lastFinisherChainCount = if type(rawCount) == "number" then math.clamp(math.floor(rawCount), 0, 5) else 0
+		if not finisherChainAttrConn then
+			finisherChainAttrConn = Workspace:GetAttributeChangedSignal("FinisherChainCount"):Connect(handleFinisherChainAttributeChanged)
+		end
+	end
+
+	(CombatVfxController :: any)._finisherChainReset = function(): ()
+		local rawCount = Workspace:GetAttribute("FinisherChainCount")
+		if type(rawCount) ~= "number" or rawCount <= 0 then
+			lastFinisherChainCount = 0
+		end
+		deactivateFinisherChainRings()
+	end
+
+	(CombatVfxController :: any)._finisherChainDestroy = function(): ()
+		if finisherChainAttrConn then
+			finisherChainAttrConn:Disconnect()
+			finisherChainAttrConn = nil
+		end
+		lastFinisherChainCount = 0
+		deactivateFinisherChainRings()
+		for i, entry in ipairs(finisherChainPool) do
+			if entry.outerRing.Parent then
+				entry.outerRing:Destroy()
+			end
+			if entry.innerRing.Parent then
+				entry.innerRing:Destroy()
+			end
+			finisherChainPool[i] = nil :: any
+		end
+		finisherChainCursor = 0
+	end
+end)()
+
 local function _handleShieldBreakAttributeChanged(): ()
 	local rawUntil = Workspace:GetAttribute("ShieldBreakUntil")
 	if type(rawUntil) ~= "number" or rawUntil <= 0 then
@@ -6284,6 +6657,9 @@ local function _resetTitanCombatVfx(): ()
 	if type(bossRushReset) == "function" then
 		bossRushReset()
 	end
+	if type((CombatVfxController :: any)._finisherChainReset) == "function" then
+		(CombatVfxController :: any)._finisherChainReset()
+	end
 	_deactivateExtractionBeams()
 
 	_aerialTrailToken += 1
@@ -6344,6 +6720,9 @@ function CombatVfxController.init(): ()
 	local bossRushInit = (CombatVfxController :: any)._bossRushInit
 	if type(bossRushInit) == "function" then
 		bossRushInit()
+	end
+	if type((CombatVfxController :: any)._finisherChainInit) == "function" then
+		(CombatVfxController :: any)._finisherChainInit()
 	end
 	_connectTitanShieldStateRemote()
 	_telemetryPromptConn = ProximityPromptService.PromptTriggered:Connect(
@@ -6519,6 +6898,9 @@ function CombatVfxController.init(): ()
 		local bossRushDestroy = (CombatVfxController :: any)._bossRushDestroy
 		if type(bossRushDestroy) == "function" then
 			bossRushDestroy()
+		end
+		if type((CombatVfxController :: any)._finisherChainDestroy) == "function" then
+			(CombatVfxController :: any)._finisherChainDestroy()
 		end
 		_socketCoreSnapshotInitialized = false
 		table.clear(_lastSocketCoreIds)
