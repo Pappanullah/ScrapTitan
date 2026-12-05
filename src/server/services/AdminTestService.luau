@@ -7,6 +7,7 @@ local RunService = game:GetService("RunService")
 local Workspace = game:GetService("Workspace")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
+local AssetRegistry = require(Shared:WaitForChild("config"):WaitForChild("AssetRegistry"))
 local TitanConfig = require(Shared:WaitForChild("config"):WaitForChild("TitanConfig"))
 
 local AuctionService = require(script.Parent:WaitForChild("AuctionService"))
@@ -520,6 +521,62 @@ function AdminTestService.runCombatLoopSmokeTest(player: Player): boolean
 			"Workspace.BossRushStage nach Reset ~= 0"
 		)
 
+		-- Schritt 0l: Overhaul 47 AssetRegistry-Integrität (96 Keys, 0 verbotene Asset-IDs) & Landmark/SurfaceGui-Audit
+		local forbiddenScheme = "rbx" .. "assetid://"
+		local assetCount = 0
+		for key, val in pairs(AssetRegistry.NAMES) do
+			assetCount += 1
+			assert(
+				type(val) == "string" and #val > 0,
+				string.format("AssetRegistry.NAMES.%s ist kein nicht-leerer String", tostring(key))
+			)
+			assert(
+				string.find(val, forbiddenScheme, 1, true) == nil,
+				string.format("AssetRegistry.NAMES.%s enthält verbotenes Asset-Schema", tostring(key))
+			)
+		end
+		assert(assetCount == 96, string.format("AssetRegistry.NAMES Count ~= 96 (ist %d)", assetCount))
+
+		local requiredLandmarks = {
+			"DockBridgeSpan_1",
+			"ArenaTelemetryConsole",
+			"BazaarContractTerminal",
+			"BazaarPrestigePedestal_1",
+			"PitEndgameCounterNode_1",
+			"BazaarPrestigeSeasonTerminal",
+			"PitBossRushBeacon_1",
+			"ApexBossRushGate",
+			"ScrapTitanApexTrophyCore",
+		}
+		for _, landmarkName in ipairs(requiredLandmarks) do
+			assert(
+				Workspace:FindFirstChild(landmarkName, true) ~= nil,
+				string.format("Workspace.%s fehlt", landmarkName)
+			)
+		end
+
+		local surfaceGuiLandmarks = {
+			"ArenaTelemetryConsole",
+			"BazaarContractTerminal",
+			"PitEndgameCounterNode_1",
+			"BazaarPrestigeSeasonTerminal",
+		}
+		for _, landmarkName in ipairs(surfaceGuiLandmarks) do
+			local landmark = Workspace:FindFirstChild(landmarkName, true)
+			assert(landmark ~= nil, string.format("Workspace.%s fehlt für SurfaceGui-Check", landmarkName))
+			local foundGui = false
+			for _, desc in ipairs(landmark:GetDescendants()) do
+				if desc:IsA("SurfaceGui") then
+					foundGui = true
+					assert(
+						desc.LightInfluence == 0,
+						string.format("%s.%s.LightInfluence ~= 0", landmarkName, desc.Name)
+					)
+				end
+			end
+			assert(foundGui, string.format("%s hat keine SurfaceGui", landmarkName))
+		end
+
 		-- Schritt 1: Aerial-Fenster-Verlängerung
 		SalvageService.extendAerialWindow(player, 2.2, "BoosterRing")
 
@@ -583,6 +640,7 @@ function AdminTestService.runCombatLoopSmokeTest(player: Player): boolean
 	print("O44_SMOKE_PASS")
 	print("O45_SMOKE_PASS")
 	print("O46_SMOKE_PASS")
+	print("O47_SMOKE_PASS")
 	return true
 end
 

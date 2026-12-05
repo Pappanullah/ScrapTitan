@@ -1913,23 +1913,71 @@ function MainHud.init(
 			worldEventPill.Position = UDim2.new(0.5, -220, 0, nextY)
 			nextY += 28
 		end
+		local centerBottomLimitY = guiHeight - 96
+		local sideDockRight = guiWidth >= 1420
+		local sideWidth = if sideDockRight
+			then math.min(440, math.max(220, math.floor((guiWidth - 266) - (guiWidth * 0.5 + 224))))
+			else 440
+		local sideY = 112
+		local comboBanner = screenGui:FindFirstChild("ComboBannerPill")
+		if comboBanner and comboBanner:IsA("GuiObject") and comboBanner.Visible and sideDockRight then
+			if math.max(196, nextY + 4) + 44 > guiHeight - 148 then
+				sideY = 162
+			end
+		end
+
 		if _magneticSurgeBanner and _magneticSurgeBanner.Visible then
 			nextY = _avoidTutorialY(nextY, 24)
-			_magneticSurgeBanner.Position = UDim2.new(0.5, -220, 0, nextY)
-			nextY += 28
+			if sideDockRight and nextY + 24 > centerBottomLimitY then
+				_magneticSurgeBanner.Size = UDim2.fromOffset(sideWidth, 24)
+				_magneticSurgeBanner.Position = UDim2.new(0.5, 224, 0, sideY)
+				sideY += 28
+			else
+				_magneticSurgeBanner.Size = UDim2.fromOffset(440, 24)
+				_magneticSurgeBanner.Position = UDim2.new(
+					0.5,
+					-220,
+					0,
+					math.min(nextY, math.max(112, centerBottomLimitY - 24))
+				)
+				nextY += 28
+			end
 		end
 		if _endgameAttackBanner and _endgameAttackBanner.Visible then
 			nextY = _avoidTutorialY(nextY, 24)
-			_endgameAttackBanner.Position = UDim2.new(0.5, -220, 0, nextY)
-			nextY += 28
+			if sideDockRight and nextY + 24 > centerBottomLimitY then
+				_endgameAttackBanner.Size = UDim2.fromOffset(sideWidth, 24)
+				_endgameAttackBanner.Position = UDim2.new(0.5, 224, 0, sideY)
+				sideY += 28
+			else
+				_endgameAttackBanner.Size = UDim2.fromOffset(440, 24)
+				_endgameAttackBanner.Position = UDim2.new(
+					0.5,
+					-220,
+					0,
+					math.min(nextY, math.max(112, centerBottomLimitY - 24))
+				)
+				nextY += 28
+			end
 		end
 		if _bossRushBanner and _bossRushBanner.Visible then
 			nextY = _avoidTutorialY(nextY, 24)
-			_bossRushBanner.Position = UDim2.new(0.5, -220, 0, nextY)
-			nextY += 28
+			if sideDockRight and nextY + 24 > centerBottomLimitY then
+				_bossRushBanner.Size = UDim2.fromOffset(sideWidth, 24)
+				_bossRushBanner.Position = UDim2.new(0.5, 224, 0, sideY)
+				sideY += 28
+			else
+				_bossRushBanner.Size = UDim2.fromOffset(440, 24)
+				_bossRushBanner.Position = UDim2.new(
+					0.5,
+					-220,
+					0,
+					math.min(nextY, math.max(112, centerBottomLimitY - 24))
+				)
+				nextY += 28
+			end
 		end
 
-		local comboBanner = screenGui:FindFirstChild("ComboBannerPill")
 		if comboBanner and comboBanner:IsA("GuiObject") then
 			local comboTopY = math.max(196, nextY + 4)
 			local bottomLimitY = guiHeight - 148
@@ -2890,13 +2938,13 @@ function MainHud.init(
 		if worldEventPill.Visible then
 			topSafeY = math.max(topSafeY, worldEventPill.Position.Y.Offset + 30)
 		end
-		if _magneticSurgeBanner and _magneticSurgeBanner.Visible then
+		if _magneticSurgeBanner and _magneticSurgeBanner.Visible and _magneticSurgeBanner.Position.X.Offset < 100 then
 			topSafeY = math.max(topSafeY, _magneticSurgeBanner.Position.Y.Offset + 30)
 		end
-		if _endgameAttackBanner and _endgameAttackBanner.Visible then
+		if _endgameAttackBanner and _endgameAttackBanner.Visible and _endgameAttackBanner.Position.X.Offset < 100 then
 			topSafeY = math.max(topSafeY, _endgameAttackBanner.Position.Y.Offset + 30)
 		end
-		if _bossRushBanner and _bossRushBanner.Visible then
+		if _bossRushBanner and _bossRushBanner.Visible and _bossRushBanner.Position.X.Offset < 100 then
 			topSafeY = math.max(topSafeY, _bossRushBanner.Position.Y.Offset + 30)
 		end
 		local idealBottomOffset = if bossWarnPill.Visible
@@ -2980,13 +3028,13 @@ function MainHud.init(
 		if worldEventPill.Visible then
 			topSafeY = math.max(topSafeY, worldEventPill.Position.Y.Offset + 30)
 		end
-		if _magneticSurgeBanner and _magneticSurgeBanner.Visible then
+		if _magneticSurgeBanner and _magneticSurgeBanner.Visible and _magneticSurgeBanner.Position.X.Offset < 100 then
 			topSafeY = math.max(topSafeY, _magneticSurgeBanner.Position.Y.Offset + 30)
 		end
-		if _endgameAttackBanner and _endgameAttackBanner.Visible then
+		if _endgameAttackBanner and _endgameAttackBanner.Visible and _endgameAttackBanner.Position.X.Offset < 100 then
 			topSafeY = math.max(topSafeY, _endgameAttackBanner.Position.Y.Offset + 30)
 		end
-		if _bossRushBanner and _bossRushBanner.Visible then
+		if _bossRushBanner and _bossRushBanner.Visible and _bossRushBanner.Position.X.Offset < 100 then
 			topSafeY = math.max(topSafeY, _bossRushBanner.Position.Y.Offset + 30)
 		end
 
@@ -4614,13 +4662,25 @@ function MainHud.init(
 			hudBottom += 28
 		end
 		if _magneticSurgeBanner and _magneticSurgeBanner.Visible then
-			hudBottom += 28
+			if _magneticSurgeBanner.Position.X.Offset < 100 then
+				hudBottom += 28
+			else
+				hudBottom = math.max(hudBottom, _magneticSurgeBanner.Position.Y.Offset + 28)
+			end
 		end
 		if _endgameAttackBanner and _endgameAttackBanner.Visible then
-			hudBottom += 28
+			if _endgameAttackBanner.Position.X.Offset < 100 then
+				hudBottom += 28
+			else
+				hudBottom = math.max(hudBottom, _endgameAttackBanner.Position.Y.Offset + 28)
+			end
 		end
 		if _bossRushBanner and _bossRushBanner.Visible then
-			hudBottom += 28
+			if _bossRushBanner.Position.X.Offset < 100 then
+				hudBottom += 28
+			else
+				hudBottom = math.max(hudBottom, _bossRushBanner.Position.Y.Offset + 28)
+			end
 		end
 		local comboBanner = screenGui:FindFirstChild("ComboBannerPill")
 		if comboBanner and comboBanner:IsA("GuiObject") and comboBanner.Visible and comboBanner.Position.X.Offset == -170 then
@@ -4691,10 +4751,24 @@ function MainHud.init(
 		local titleGroup = container:FindFirstChild("BossTitleGroup")
 		if titleGroup and titleGroup:IsA("GuiObject") then
 			local _, guiHeight = _getGuiMetrics()
+			local topInset = if screenGui.AbsolutePosition.Y > 0 then screenGui.AbsolutePosition.Y else 58
+			local vpHeight = topInset + guiHeight
 			local safeY = _computeSafeBossIntroY()
-			local maxCenterY = math.max(safeY + 57, guiHeight - 156)
-			local targetCenterY = math.clamp(math.round(0.36 * guiHeight), safeY + 57, maxCenterY)
-			if (0.36 * guiHeight - 57) < safeY or targetCenterY ~= math.round(0.36 * guiHeight) then
+			local bottomLimitY = math.max(safeY + 64, vpHeight - 98)
+			local availableH = bottomLimitY - safeY
+			local groupScale = if availableH < 114 then math.clamp(availableH / 118, 0.52, 1) else 1
+			if groupScale < 1 then
+				local existingScale = titleGroup:FindFirstChildOfClass("UIScale")
+				local uiS = if existingScale then existingScale else Instance.new("UIScale")
+				uiS.Scale = groupScale
+				uiS.Parent = titleGroup
+			end
+			local halfH = math.ceil(57 * groupScale)
+			local minCenterY = safeY + halfH
+			local maxCenterY = math.max(minCenterY, bottomLimitY - halfH)
+			local idealCenterY = math.round(0.36 * vpHeight)
+			local targetCenterY = math.clamp(idealCenterY, minCenterY, maxCenterY)
+			if targetCenterY ~= idealCenterY or groupScale < 1 then
 				titleGroup.Position = UDim2.new(0.5, 0, 0, targetCenterY)
 			end
 		end

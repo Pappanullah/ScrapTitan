@@ -128,4 +128,4 @@ OverloadPhaseService.init()
 ContractService.init()
 BossRushService.init()
 
-print(string.format("[ScrapTitan/Server] %s v%s — Overhaul 46 Boss-Rush Event, Prestige Season Terminal, O46 Smoke Test & 96 Blender Assets bereit.", GameInfo.NAME, GameInfo.VERSION))
+print(string.format("[ScrapTitan/Server] %s v%s — Overhaul 47 96/96 AssetRegistry Parity, World Clone Hardening & O47 Smoke Test bereit.", GameInfo.NAME, GameInfo.VERSION))

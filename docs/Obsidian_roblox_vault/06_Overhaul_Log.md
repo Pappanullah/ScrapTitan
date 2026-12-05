@@ -4,9 +4,14 @@ layer: docs
 status: active
 ---
 
-# ScrapTitan Overhaul Log (18–46)
+# ScrapTitan Overhaul Log (18–47)
 
-> Chronological architecture log of AAA Overhauls 18 through 46. Return to [[00_Dashboard]].
+> Chronological architecture log of AAA Overhauls 18 through 47. Return to [[00_Dashboard]].
+
+## Overhaul 47 — 96/96 AssetRegistry Parity, World Clone Hardening & Multi-Banner HUD Audit
+- **96/96 AssetRegistry Parity & Studio Import Checklist:** Verified 1:1 parity across all `96` `.fbx` exports and [[AssetRegistry]] (`0` missing, `0` orphans), audited live `ReplicatedStorage/Assets` (`25/96` imported), and added a 71-item prioritized Studio Bulk-Import Checklist in `docs/ASSET_IMPORT_MAP.md`.
+- **World Clone Hardening & Smoke Test:** Added `_tryCloneAsset` / `_hideModelParts` hooks for `PitEndgameCounterNode_1..4`, `BazaarPrestigeSeasonTerminal`, `PitBossRushBeacon_1..2`, and `ApexBossRushGate` in [[WorldBuilderService]] preserving root `Screen` + `SurfaceGui` (`LightInfluence = 0`), plus Step `0l` (`O47_SMOKE_PASS`) in [[AdminTestService]].
+- **Multi-Banner HUD & 17-Pool VFX Audit:** Hardened simultaneous 3-banner layout on `1920x477` ultrawide in [[MainHud]] and verified all 17 VFX pools `<= 24` with `0 GetDescendants()` in frame loops in [[CombatVfxController]] and [[AudioEngineController]].
 
 ## Overhaul 46 — Replayable Boss-Rush Event, Prestige Season Terminal & 96 Blender PBR Assets
 - **Hourly 3-Stage Boss-Rush & Prestige Terminal:** Added [[BossRushService]] (`3600s` cycle, Tier 3 -> Tier 4 -> Tier 5 back-to-back waves, `300s` timer, `+35%` Cash / `+25%` Salvage-Speed bonus) wired into [[SalvageService]] and [[LeaderboardService]] (`getPrestigeSeasonSnapshot`), plus diegetic `BazaarPrestigeSeasonTerminal` (`PrestigeSeasonGui` `LightInfluence = 0`, `PrestigeSeasonPrompt` with `SecurityAudit` & rate-limiter), `PitBossRushBeacon_1..2`, and `ApexBossRushGate` in [[WorldBuilderService]] and `O46_SMOKE_PASS` in [[AdminTestService]].

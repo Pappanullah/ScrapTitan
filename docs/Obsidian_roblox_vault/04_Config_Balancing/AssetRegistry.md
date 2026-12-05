@@ -16,6 +16,7 @@ loc: 285
 
 ## Server Consumers
 
+- [[AdminTestService]]
 - [[CrawlerAiService]]
 - [[DockDefenseService]]
 - [[DockService]]

@@ -54,7 +54,7 @@ figma_file: JuubDfACDqANXvU8ZThQgF
 ## Related Design Notes
 
 - [[Blender_Assets_Overview]] — 3D PBR Blender pipeline (96 `.fbx` hero assets)
-- [[06_Overhaul_Log]] — Visual & UI evolution across Overhauls 18–46
+- [[06_Overhaul_Log]] — Visual & UI evolution across Overhauls 18–47
 
 ## Overhaul 35 — Full Modal Suite & Tactical Radar Polish
 
@@ -105,4 +105,8 @@ figma_file: JuubDfACDqANXvU8ZThQgF
 ## Overhaul 46 — Boss-Rush Banner HUD
 
 - **Boss-Rush Telegraph Banner:** Added module-level `_initBossRushBanner` in [[MainHud]] (`0` new `init()` locals, `BG_GLASS`, `ACCENT_GOLD`/`ACCENT_MAGENTA`/`ACCENT_SUCCESS`, whitelist glyphs `★`/`✓`, escaped `%%`) below `EndgameAttackBanner` with zero overlap across `16:9` and `1920x477`, live 3-stage countdown (`★ BOSS RUSH 1/3..3/3 — +35% CASH`), and Victory banner state.
+
+## Overhaul 47 — Multi-Banner Ultrawide (1920x477) Hardening
+
+- **Simultaneous 3-Banner Stack Audit:** Hardened `_layoutTopBanners`, `_layoutAerialReadyPill`, `_layoutCombatStatusPillTray`, and `_computeSafeBossIntroY` in [[MainHud]] so `MagneticSurgeBanner`, `EndgameAttackBanner`, and `BossRushBanner` dock cleanly without overlapping `GadgetHotbar`, `TacticalRadar`, or `BossIntroContainer` on `16:9` and `1920x477` ultrawide.
 

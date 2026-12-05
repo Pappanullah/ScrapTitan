@@ -4292,8 +4292,7 @@ local function _buildBlackMarketHub(arena: Folder): ()
 			end
 		end)
 
-		local obeliskAssetName = (AssetRegistry.NAMES :: any).PrestigeSeasonObelisk
-		if type(obeliskAssetName) == "string" and AssetRegistry.cloneVisual(obeliskAssetName, prestigeTermCF, prestigeModel) then
+		if AssetRegistry.cloneVisual(AssetRegistry.NAMES.PrestigeSeasonObelisk, prestigeTermCF, prestigeModel) then
 			_hideModelParts(procPrestige)
 		end
 	end
@@ -7359,13 +7358,17 @@ local function _buildWorld(): ()
 		nodeModel.Name = "PitEndgameCounterNode_" .. tostring(i)
 		nodeModel.Parent = arena
 
+		local procNode = Instance.new("Model")
+		procNode.Name = "ProceduralPitEndgameCounterNode_" .. tostring(i)
+		procNode.Parent = nodeModel
+
 		_makePart({
 			name = "CounterNodePlinth",
 			size = Vector3.new(4.2, 0.7, 4.2),
 			cf = nodeCF * CFrame.new(0, 0.35, 0),
 			color = Color3.fromRGB(30, 35, 44),
 			material = Enum.Material.DiamondPlate,
-			parent = nodeModel,
+			parent = procNode,
 		})
 		local body = _makePart({
 			name = "CounterNodeBody",
@@ -7373,7 +7376,7 @@ local function _buildWorld(): ()
 			cf = nodeCF * CFrame.new(0, 2.6, 0),
 			color = Color3.fromRGB(44, 52, 64),
 			material = Enum.Material.Metal,
-			parent = nodeModel,
+			parent = procNode,
 		})
 		local emitterRing = _makePart({
 			name = "CounterNodeEmitterRing",
@@ -7475,6 +7478,10 @@ local function _buildWorld(): ()
 			end
 		end)
 
+		if AssetRegistry.cloneVisual(AssetRegistry.NAMES.PitEndgameCounterNode, nodeCF, nodeModel) then
+			_hideModelParts(procNode)
+		end
+
 		table.insert(_endgameCounterNodes, {
 			index = nodeIndex,
 			emitterRing = emitterRing,
@@ -7564,15 +7571,12 @@ local function _buildWorld(): ()
 		gateLight.Parent = crownEmitter
 		table.insert(gateLights, gateLight)
 
-		local gateAssetName = (AssetRegistry.NAMES :: any).ApexBossRushGate
-		if type(gateAssetName) == "string" then
-			local clonedGate = AssetRegistry.cloneVisual(gateAssetName, gateCF, gateModel)
-			if clonedGate then
-				_hideModelParts(procGate)
-				for _, desc in ipairs(clonedGate:GetDescendants()) do
-					if desc:IsA("BasePart") and desc.Material == Enum.Material.Neon then
-						table.insert(gateEmitters, desc)
-					end
+		local clonedGate = AssetRegistry.cloneVisual(AssetRegistry.NAMES.ApexBossRushGate, gateCF, gateModel)
+		if clonedGate then
+			_hideModelParts(procGate)
+			for _, desc in ipairs(clonedGate:GetDescendants()) do
+				if desc:IsA("BasePart") and desc.Material == Enum.Material.Neon then
+					table.insert(gateEmitters, desc)
 				end
 			end
 		end
@@ -7636,15 +7640,12 @@ local function _buildWorld(): ()
 		beaconLight.Parent = beaconEmitters[#beaconEmitters]
 		table.insert(beaconLights, beaconLight)
 
-		local beaconAssetName = (AssetRegistry.NAMES :: any).BossRushBeacon
-		if type(beaconAssetName) == "string" then
-			local clonedBeacon = AssetRegistry.cloneVisual(beaconAssetName, beaconCF, beaconModel)
-			if clonedBeacon then
-				_hideModelParts(procBeacon)
-				for _, desc in ipairs(clonedBeacon:GetDescendants()) do
-					if desc:IsA("BasePart") and desc.Material == Enum.Material.Neon then
-						table.insert(beaconEmitters, desc)
-					end
+		local clonedBeacon = AssetRegistry.cloneVisual(AssetRegistry.NAMES.BossRushBeacon, beaconCF, beaconModel)
+		if clonedBeacon then
+			_hideModelParts(procBeacon)
+			for _, desc in ipairs(clonedBeacon:GetDescendants()) do
+				if desc:IsA("BasePart") and desc.Material == Enum.Material.Neon then
+					table.insert(beaconEmitters, desc)
 				end
 			end
 		end
