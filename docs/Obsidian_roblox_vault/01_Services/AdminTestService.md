@@ -3,14 +3,14 @@ tags: [service, server]
 layer: server
 status: active
 source: src/server/services/AdminTestService.luau
-loc: 558
+loc: 606
 security_audit: false
 player_removing_cleanup: false
 ---
 
 # AdminTestService
 
-> **Layer:** Server Service | **Source:** `src/server/services/AdminTestService.luau` | **LOC:** 558 | **Dashboard:** [[00_Dashboard]]
+> **Layer:** Server Service | **Source:** `src/server/services/AdminTestService.luau` | **LOC:** 606 | **Dashboard:** [[00_Dashboard]]
 
 ## Security & Lifecycle
 
@@ -20,6 +20,7 @@ player_removing_cleanup: false
 ## Dependencies (`require`)
 
 - [[AuctionService]]
+- [[BossRushService]]
 - [[CarryService]]
 - [[DataService]]
 - [[DockService]]

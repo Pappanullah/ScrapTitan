@@ -10,6 +10,7 @@ local Shared = ReplicatedStorage:WaitForChild("Shared")
 local TitanConfig = require(Shared:WaitForChild("config"):WaitForChild("TitanConfig"))
 
 local AuctionService = require(script.Parent:WaitForChild("AuctionService"))
+local BossRushService = require(script.Parent:WaitForChild("BossRushService"))
 local CarryService = require(script.Parent:WaitForChild("CarryService"))
 local DataService = require(script.Parent:WaitForChild("DataService"))
 local DockService = require(script.Parent:WaitForChild("DockService"))
@@ -185,6 +186,7 @@ function AdminTestService.runCombatLoopSmokeTest(player: Player): boolean
 		pcall(SalvageService.resetSynergyOverdrive)
 		pcall(SalvageService.resetEndgameCoreBonus)
 		pcall(TitanBossAttackService.resetEndgameAttackState)
+		pcall(BossRushService.resetBossRushState)
 		if type(setSteamManifoldState) == "function" then
 			pcall(setSteamManifoldState, "Idle")
 		end
@@ -474,6 +476,50 @@ function AdminTestService.runCombatLoopSmokeTest(player: Player): boolean
 			"Workspace.EndgameAttackCounterUntil nach Reset ~= 0"
 		)
 
+		-- Schritt 0k: Overhaul 46 Boss-Rush Event, Prestige Season Terminal & Arena Portal Landmarks (0 DataStore-Writes)
+		local prestigeTerm = workspace:FindFirstChild("BazaarPrestigeSeasonTerminal", true)
+		assert(prestigeTerm ~= nil, "Workspace.BazaarPrestigeSeasonTerminal fehlt")
+		local prestigeGui = prestigeTerm:FindFirstChild("PrestigeSeasonGui", true)
+		assert(
+			prestigeGui ~= nil and prestigeGui:IsA("SurfaceGui") and prestigeGui.LightInfluence == 0,
+			"PrestigeSeasonGui fehlt oder LightInfluence ~= 0"
+		)
+		assert(
+			workspace:FindFirstChild("PitBossRushBeacon_1", true) ~= nil,
+			"Workspace.PitBossRushBeacon_1 fehlt"
+		)
+		assert(
+			workspace:FindFirstChild("PitBossRushBeacon_2", true) ~= nil,
+			"Workspace.PitBossRushBeacon_2 fehlt"
+		)
+		assert(
+			workspace:FindFirstChild("ApexBossRushGate", true) ~= nil,
+			"Workspace.ApexBossRushGate fehlt"
+		)
+		BossRushService.triggerBossRushForTest()
+		assert(
+			Workspace:GetAttribute("BossRushState") == "Active",
+			"Workspace.BossRushState ~= Active"
+		)
+		assert(
+			Workspace:GetAttribute("BossRushStage") == 1,
+			"Workspace.BossRushStage ~= 1"
+		)
+		BossRushService.advanceBossRushStageForTest()
+		assert(
+			Workspace:GetAttribute("BossRushStage") == 2,
+			"Workspace.BossRushStage ~= 2"
+		)
+		BossRushService.resetBossRushState()
+		assert(
+			Workspace:GetAttribute("BossRushState") == "Idle",
+			"Workspace.BossRushState nach Reset ~= Idle"
+		)
+		assert(
+			Workspace:GetAttribute("BossRushStage") == 0,
+			"Workspace.BossRushStage nach Reset ~= 0"
+		)
+
 		-- Schritt 1: Aerial-Fenster-Verlängerung
 		SalvageService.extendAerialWindow(player, 2.2, "BoosterRing")
 
@@ -514,6 +560,7 @@ function AdminTestService.runCombatLoopSmokeTest(player: Player): boolean
 			setShieldGenState(genIdx, false)
 		end
 		TitanBossAttackService.resetEndgameAttackState()
+		BossRushService.resetBossRushState()
 		updatePylons("ARENA STANDBY", "SYSTEMS NOMINAL", Color3.fromRGB(0, 235, 255))
 	end)
 
@@ -535,6 +582,7 @@ function AdminTestService.runCombatLoopSmokeTest(player: Player): boolean
 	print("O43_SMOKE_PASS")
 	print("O44_SMOKE_PASS")
 	print("O45_SMOKE_PASS")
+	print("O46_SMOKE_PASS")
 	return true
 end
 

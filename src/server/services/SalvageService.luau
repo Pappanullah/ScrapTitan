@@ -783,9 +783,15 @@ function SalvageService.init(): ()
 		end
 
 		local now = os.clock()
-		local effectiveCooldown = if SalvageService.isMonumentBuffActive()
-			then (TitanConfig.CUT_COOLDOWN / 1.10) - 0.05
-			else TitanConfig.CUT_COOLDOWN - 0.05
+		local bossRushActive = Workspace:GetAttribute("BossRushState") == "Active"
+		local speedDiv = 1.0
+		if SalvageService.isMonumentBuffActive() then
+			speedDiv *= 1.10
+		end
+		if bossRushActive then
+			speedDiv *= 1.25
+		end
+		local effectiveCooldown = (TitanConfig.CUT_COOLDOWN / speedDiv) - 0.05
 		if _lastCutAt[player] and now - _lastCutAt[player] < effectiveCooldown then
 			return
 		end
@@ -883,6 +889,9 @@ function SalvageService.init(): ()
 			if SalvageService.isMonumentBuffActive() then
 				damage *= 1.10
 			end
+			if bossRushActive then
+				damage *= 1.25
+			end
 			if OverloadPhaseService.isActive() and hrp and hrp:IsA("BasePart") then
 				local dx = hrp.Position.X - TitanConfig.PIT_CENTER.X
 				local dz = hrp.Position.Z - TitanConfig.PIT_CENTER.Z
@@ -939,6 +948,11 @@ function SalvageService.init(): ()
 					local monumentCashBonus = math.max(2, math.round(partVal * 0.15))
 					PlayerDataService.addCash(player, monumentCashBonus)
 				end
+				if bossRushActive then
+					local partVal = (targetPart:GetAttribute("Value") :: number?) or 20
+					local rushCashBonus = math.max(3, math.round(partVal * 0.35))
+					PlayerDataService.addCash(player, rushCashBonus)
+				end
 				if isAerial then
 					local chain = aerialChain or 1
 					local baseVal = (targetPart:GetAttribute("Value") :: number?) or 20
@@ -948,6 +962,9 @@ function SalvageService.init(): ()
 					end
 					if monumentActive then
 						aerialBonus = math.round(aerialBonus * 1.15)
+					end
+					if bossRushActive then
+						aerialBonus = math.round(aerialBonus * 1.35)
 					end
 					PlayerDataService.addCash(player, aerialBonus)
 					if chain >= 3 then

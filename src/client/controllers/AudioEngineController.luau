@@ -81,6 +81,8 @@ local _overloadActive = false
 local _lastGeyserTelegraph = false
 local _lastGeyserActive = false
 local _lastEndgameAttackCounterUntil = 0
+local _lastBossRushState = ""
+local _lastBossRushStage = 0
 local _currentZoneLabel = ZONE_DOCK
 
 local function _isAudioMuted(): boolean
@@ -637,6 +639,8 @@ local function _cleanup(): ()
 	_running = false
 	_initialized = false
 	_lastEndgameAttackCounterUntil = 0
+	_lastBossRushState = ""
+	_lastBossRushStage = 0
 
 	_clearFinisherAudio()
 
@@ -1329,6 +1333,99 @@ function AudioEngineController.playEndgameCounterDisrupt(): ()
 	end)
 end
 
+function AudioEngineController.playBossRushStart(stage: number): ()
+	if _isAudioMuted() or not _running then
+		return
+	end
+
+	local clampedStage = math.clamp(math.floor(stage), 1, 3)
+	AudioEngineController.pulseHaptic(0.62 + (clampedStage - 1) * 0.14, 0.24)
+
+	-- Boss Rush launch: bass.wav + Launching rocket.wav with escalating pitch by stage (built-in rbxasset://sounds/ only)
+	local bassStartPitch = 0.54 + (clampedStage - 1) * 0.12
+	local bassEndPitch = 0.34 + (clampedStage - 1) * 0.08
+	local rocketStartPitch = 0.72 + (clampedStage - 1) * 0.20
+	local rocketEndPitch = 1.28 + (clampedStage - 1) * 0.24
+
+	_playTweened2DSound("BossRushStartBass", SOUND_BASS, 0.62, bassStartPitch, bassEndPitch, 0.85, 1.75, {
+		distortionLevel = 0.24,
+		pitchOctave = 0.65 + (clampedStage - 1) * 0.08,
+		reverbWetLevel = -4,
+	})
+	_playTweened2DSound("BossRushStartRocket", SOUND_ROCKET, 0.44, rocketStartPitch, rocketEndPitch, 0.75, 1.50, {
+		distortionLevel = 0.16,
+		reverbWetLevel = -5,
+	})
+end
+
+function AudioEngineController.playBossRushStageEscalation(stage: number): ()
+	if _isAudioMuted() or not _running then
+		return
+	end
+
+	local clampedStage = math.clamp(math.floor(stage), 1, 3)
+	AudioEngineController.pulseHaptic(0.68 + (clampedStage - 1) * 0.12, 0.22)
+
+	-- Boss Rush stage escalation: Launching rocket.wav + electronicpingshort.wav (built-in rbxasset://sounds/ only)
+	local rocketStartPitch = 0.86 + (clampedStage - 1) * 0.22
+	local rocketEndPitch = 1.48 + (clampedStage - 1) * 0.24
+	local pingStartPitch = 1.35 + (clampedStage - 1) * 0.25
+	local pingEndPitch = 2.10 + (clampedStage - 1) * 0.28
+
+	_playTweened2DSound("BossRushEscalationRocket", SOUND_ROCKET, 0.46, rocketStartPitch, rocketEndPitch, 0.62, 1.35, {
+		distortionLevel = 0.18,
+		reverbWetLevel = -5,
+	})
+	_playTweened2DSound("BossRushEscalationPing", SOUND_PING, 0.38, pingStartPitch, pingEndPitch, 0.32, 0.90, {
+		reverbWetLevel = -4,
+	})
+
+	task.delay(0.14, function()
+		if _isAudioMuted() or not _running then
+			return
+		end
+		_playOneShot2DSound(SOUND_PING, 0.32, pingEndPitch + 0.25, 0.55)
+	end)
+end
+
+function AudioEngineController.playBossRushVictory(): ()
+	if _isAudioMuted() or not _running then
+		return
+	end
+
+	AudioEngineController.pulseHaptic(0.88, 0.28)
+
+	-- Boss Rush victory: electronicpingshort.wav + collide.wav triumphant chord (built-in rbxasset://sounds/ only)
+	_playTweened2DSound("BossRushVictoryCollide", SOUND_COLLIDE, 0.48, 0.62, 0.42, 0.85, 1.85, {
+		distortionLevel = 0.14,
+		pitchOctave = 0.82,
+		reverbWetLevel = -3,
+	})
+	_playTweened2DSound("BossRushVictoryChordRoot", SOUND_PING, 0.40, 1.50, 1.50, 0.0, 1.00, {
+		reverbWetLevel = -3,
+	})
+
+	task.delay(0.10, function()
+		if _isAudioMuted() or not _running then
+			return
+		end
+		_playOneShot2DSound(SOUND_PING, 0.36, 1.88, 0.75)
+	end)
+	task.delay(0.20, function()
+		if _isAudioMuted() or not _running then
+			return
+		end
+		_playOneShot2DSound(SOUND_PING, 0.36, 2.25, 0.85)
+		_playOneShot2DSound(SOUND_COLLIDE, 0.28, 1.25, 1.10, 0.08)
+	end)
+	task.delay(0.32, function()
+		if _isAudioMuted() or not _running then
+			return
+		end
+		_playOneShot2DSound(SOUND_PING, 0.32, 3.00, 0.95)
+	end)
+end
+
 function AudioEngineController.init(): ()
 	if _initialized then
 		return
@@ -1493,6 +1590,41 @@ function AudioEngineController.init(): ()
 			_lastEndgameAttackCounterUntil = rawUntil
 			AudioEngineController.playEndgameCounterDisrupt()
 		end)
+	)
+
+	local function onBossRushAttributeChanged(): ()
+		local rawState = Workspace:GetAttribute("BossRushState")
+		local state = if type(rawState) == "string" then rawState else ""
+		local rawStage = Workspace:GetAttribute("BossRushStage")
+		local stage = if type(rawStage) == "number" then math.clamp(math.floor(rawStage), 1, 3) else 1
+
+		if state == "Active" then
+			if _lastBossRushState ~= "Active" then
+				_lastBossRushState = "Active"
+				_lastBossRushStage = stage
+				AudioEngineController.playBossRushStart(stage)
+			elseif stage > _lastBossRushStage then
+				_lastBossRushStage = stage
+				AudioEngineController.playBossRushStageEscalation(stage)
+			end
+		elseif state == "Victory" then
+			if _lastBossRushState ~= "Victory" then
+				_lastBossRushState = "Victory"
+				AudioEngineController.playBossRushVictory()
+			end
+		else
+			_lastBossRushState = state
+			_lastBossRushStage = if type(rawStage) == "number" then math.floor(rawStage) else 0
+		end
+	end
+
+	table.insert(
+		_connections,
+		Workspace:GetAttributeChangedSignal("BossRushState"):Connect(onBossRushAttributeChanged)
+	)
+	table.insert(
+		_connections,
+		Workspace:GetAttributeChangedSignal("BossRushStage"):Connect(onBossRushAttributeChanged)
 	)
 
 	table.insert(

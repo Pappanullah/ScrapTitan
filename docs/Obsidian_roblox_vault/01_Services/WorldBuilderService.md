@@ -3,14 +3,14 @@ tags: [service, server]
 layer: server
 status: active
 source: src/server/services/WorldBuilderService.luau
-loc: 8305
+loc: 8878
 security_audit: true
 player_removing_cleanup: true
 ---
 
 # WorldBuilderService
 
-> **Layer:** Server Service | **Source:** `src/server/services/WorldBuilderService.luau` | **LOC:** 8305 | **Dashboard:** [[00_Dashboard]]
+> **Layer:** Server Service | **Source:** `src/server/services/WorldBuilderService.luau` | **LOC:** 8878 | **Dashboard:** [[00_Dashboard]]
 
 ## Security & Lifecycle
 
@@ -32,9 +32,11 @@ player_removing_cleanup: true
 ## Referenced By
 
 - [[AdminTestService]]
+- [[BossRushService]]
 - [[CompanionDroneService]]
 - [[ContractService]]
 - [[DockService]]
+- [[LeaderboardService]]
 - [[OverloadPhaseService]]
 - [[PitRailgunService]]
 - [[SalvageService]]
@@ -86,5 +88,8 @@ player_removing_cleanup: true
 - `WorldBuilderService.setMagneticArcCoilsState()`
 - `WorldBuilderService.setEndgameCounterCallback()`
 - `WorldBuilderService.setEndgameCounterNodeState()`
+- `WorldBuilderService.setPrestigeSeasonCallback()`
+- `WorldBuilderService.updatePrestigeSeasonBoard()`
+- `WorldBuilderService.setBossRushWorldState()`
 - `WorldBuilderService.init()`
 

@@ -4,9 +4,14 @@ layer: docs
 status: active
 ---
 
-# ScrapTitan Overhaul Log (18–45)
+# ScrapTitan Overhaul Log (18–46)
 
-> Chronological architecture log of AAA Overhauls 18 through 45. Return to [[00_Dashboard]].
+> Chronological architecture log of AAA Overhauls 18 through 46. Return to [[00_Dashboard]].
+
+## Overhaul 46 — Replayable Boss-Rush Event, Prestige Season Terminal & 96 Blender PBR Assets
+- **Hourly 3-Stage Boss-Rush & Prestige Terminal:** Added [[BossRushService]] (`3600s` cycle, Tier 3 -> Tier 4 -> Tier 5 back-to-back waves, `300s` timer, `+35%` Cash / `+25%` Salvage-Speed bonus) wired into [[SalvageService]] and [[LeaderboardService]] (`getPrestigeSeasonSnapshot`), plus diegetic `BazaarPrestigeSeasonTerminal` (`PrestigeSeasonGui` `LightInfluence = 0`, `PrestigeSeasonPrompt` with `SecurityAudit` & rate-limiter), `PitBossRushBeacon_1..2`, and `ApexBossRushGate` in [[WorldBuilderService]] and `O46_SMOKE_PASS` in [[AdminTestService]].
+- **Boss-Rush HUD, VFX & Audio:** Added `_initBossRushBanner` in [[MainHud]], bounded `BossRushPulse` pool (`MAX_BOSS_RUSH_RINGS = 8 <= 24`) in [[CombatVfxController]], and `playBossRushStart` / `playBossRushStageEscalation` / `playBossRushVictory` (`rbxasset://sounds/` only) in [[AudioEngineController]].
+- **96 Blender PBR Assets:** Modeled and exported `BossRushBeacon.fbx`, `PrestigeSeasonObelisk.fbx`, and `ApexBossRushGate.fbx` via Blender 5.3 and registered them in [[AssetRegistry]] and [[Blender_Assets_Overview]] (`96` `.fbx` total).
 
 ## Overhaul 45 — Tier 4–5 Endgame Special Attacks, Counter-Nodes & 93 Blender PBR Assets
 - **Tier 4–5 Special Attacks & Counter-Nodes:** Added `VoidPull` (Tier 4) and `SolarFlareSweep` (Tier 5) in [[TitanBossAttackService]] with diegetic `PitEndgameCounterNode_1..4` (`CounterNodeGui` `LightInfluence = 0`, `EndgameCounterPrompt` with `SecurityAudit` & rate-limiter) in [[WorldBuilderService]], `+25%` Counter-Strike damage bonus (`8s`) in [[SalvageService]], and `O45_SMOKE_PASS` in [[AdminTestService]].

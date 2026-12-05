@@ -33,6 +33,7 @@ player_removing_cleanup: false
 ## Referenced By
 
 - [[AdminTestService]]
+- [[BossRushService]]
 - [[PitRailgunService]]
 - [[SalvageService]]
 - [[TitanBossAttackService]]

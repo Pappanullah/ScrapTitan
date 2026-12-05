@@ -53,8 +53,8 @@ figma_file: JuubDfACDqANXvU8ZThQgF
 
 ## Related Design Notes
 
-- [[Blender_Assets_Overview]] — 3D PBR Blender pipeline (93 `.fbx` hero assets)
-- [[06_Overhaul_Log]] — Visual & UI evolution across Overhauls 18–45
+- [[Blender_Assets_Overview]] — 3D PBR Blender pipeline (96 `.fbx` hero assets)
+- [[06_Overhaul_Log]] — Visual & UI evolution across Overhauls 18–46
 
 ## Overhaul 35 — Full Modal Suite & Tactical Radar Polish
 
@@ -101,4 +101,8 @@ figma_file: JuubDfACDqANXvU8ZThQgF
 ## Overhaul 45 — Tier 4–5 Endgame Attack Banner & Counter-Strike HUD
 
 - **Endgame Attack Telegraph Banner:** Added module-level `_initEndgameAttackBanner` in [[MainHud]] (`0` new `init()` locals, `BG_GLASS`, `ACCENT_MAGENTA`/`ACCENT_GOLD`/`ACCENT_CYAN`, whitelist glyphs only) below `MagneticSurgeBanner` with zero overlap across `16:9` and `1920x477`, live countdown for `VoidPull` / `SolarFlareSweep`, and `⚡ COUNTER-STRIKE +25%` buff state.
+
+## Overhaul 46 — Boss-Rush Banner HUD
+
+- **Boss-Rush Telegraph Banner:** Added module-level `_initBossRushBanner` in [[MainHud]] (`0` new `init()` locals, `BG_GLASS`, `ACCENT_GOLD`/`ACCENT_MAGENTA`/`ACCENT_SUCCESS`, whitelist glyphs `★`/`✓`, escaped `%%`) below `EndgameAttackBanner` with zero overlap across `16:9` and `1920x477`, live 3-stage countdown (`★ BOSS RUSH 1/3..3/3 — +35% CASH`), and Victory banner state.
 

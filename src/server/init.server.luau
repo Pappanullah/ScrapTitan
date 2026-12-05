@@ -55,6 +55,7 @@ local PitRailgunService = require(ServicesFolder:WaitForChild("PitRailgunService
 local CoopExtractionService = require(ServicesFolder:WaitForChild("CoopExtractionService"))
 local OverloadPhaseService = require(ServicesFolder:WaitForChild("OverloadPhaseService"))
 local ContractService = require(ServicesFolder:WaitForChild("ContractService"))
+local BossRushService = require(ServicesFolder:WaitForChild("BossRushService"))
 
 Remotes.initServer()
 SecurityAudit.init()
@@ -125,5 +126,6 @@ PitRailgunService.init()
 CoopExtractionService.init()
 OverloadPhaseService.init()
 ContractService.init()
+BossRushService.init()
 
-print(string.format("[ScrapTitan/Server] %s v%s — Overhaul 45 Tier 4-5 Endgame Attacks, Counter-Nodes, O45 Smoke Test & 93 Blender Assets bereit.", GameInfo.NAME, GameInfo.VERSION))
+print(string.format("[ScrapTitan/Server] %s v%s — Overhaul 46 Boss-Rush Event, Prestige Season Terminal, O46 Smoke Test & 96 Blender Assets bereit.", GameInfo.NAME, GameInfo.VERSION))

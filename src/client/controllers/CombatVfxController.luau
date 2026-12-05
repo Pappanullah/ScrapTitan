@@ -5667,6 +5667,532 @@ local function _handleEndgameAttackCounterAttributeChanged(): ()
 	_triggerEndgameCounterShockwaveVfx()
 end
 
+;(function(): ()
+	local MAX_BOSS_RUSH_RINGS = 8
+	local BOSS_RUSH_RING_DURATION = 0.76
+	local BOSS_RUSH_VICTORY_RING_DURATION = 0.92
+	local BOSS_RUSH_HITSTOP_DURATION = 0.038
+	local BOSS_RUSH_HITSTOP_FOV = 66.5
+	local BOSS_RUSH_KICK_FOV = 76.5
+
+	type BossRushPulseEntry = {
+		outerRing: Part,
+		innerRing: Part,
+		ringLight: PointLight,
+		active: boolean,
+		startTime: number,
+		duration: number,
+		origin: Vector3,
+		startDiameter: number,
+		endDiameter: number,
+		riseHeight: number,
+		pulseSpeed: number,
+		outerStartColor: Color3,
+		outerEndColor: Color3,
+		innerStartColor: Color3,
+		innerEndColor: Color3,
+	}
+
+	local bossRushStateAttrConn: RBXScriptConnection? = nil
+	local bossRushStageAttrConn: RBXScriptConnection? = nil
+	local lastBossRushState = ""
+	local lastBossRushStage = 0
+	local bossRushPulsePool: { BossRushPulseEntry } = {}
+	local bossRushPulseCursor = 0
+	local bossRushPulseConn: RBXScriptConnection? = nil
+
+	local function ensureBossRushPulseEntry(index: number): BossRushPulseEntry
+		local existing = bossRushPulsePool[index]
+		if existing then
+			return existing
+		end
+
+		local outerRing = Instance.new("Part")
+		outerRing.Name = string.format("BossRushPulseOuterRing_%d", index)
+		outerRing.Shape = Enum.PartType.Cylinder
+		outerRing.Material = Enum.Material.Neon
+		outerRing.Color = Color3.fromRGB(255, 215, 75)
+		outerRing.Anchored = true
+		outerRing.CanCollide = false
+		outerRing.CanQuery = false
+		outerRing.CanTouch = false
+		outerRing.CastShadow = false
+		outerRing.Transparency = 1
+
+		local innerRing = Instance.new("Part")
+		innerRing.Name = string.format("BossRushPulseInnerRing_%d", index)
+		innerRing.Shape = Enum.PartType.Cylinder
+		innerRing.Material = Enum.Material.Neon
+		innerRing.Color = Color3.fromRGB(255, 245, 185)
+		innerRing.Anchored = true
+		innerRing.CanCollide = false
+		innerRing.CanQuery = false
+		innerRing.CanTouch = false
+		innerRing.CastShadow = false
+		innerRing.Transparency = 1
+
+		local ringLight = Instance.new("PointLight")
+		ringLight.Name = "BossRushPulseLight"
+		ringLight.Color = Color3.fromRGB(255, 215, 75)
+		ringLight.Brightness = 0
+		ringLight.Range = 40
+		ringLight.Parent = outerRing
+
+		local entry: BossRushPulseEntry = {
+			outerRing = outerRing,
+			innerRing = innerRing,
+			ringLight = ringLight,
+			active = false,
+			startTime = 0,
+			duration = BOSS_RUSH_RING_DURATION,
+			origin = Vector3.zero,
+			startDiameter = 8,
+			endDiameter = 68,
+			riseHeight = 2.0,
+			pulseSpeed = 18,
+			outerStartColor = Color3.fromRGB(255, 215, 75),
+			outerEndColor = Color3.fromRGB(255, 155, 25),
+			innerStartColor = Color3.fromRGB(255, 245, 185),
+			innerEndColor = Color3.fromRGB(255, 200, 60),
+		}
+		bossRushPulsePool[index] = entry
+		return entry
+	end
+
+	local function deactivateBossRushPulses(): ()
+		if bossRushPulseConn then
+			bossRushPulseConn:Disconnect()
+			bossRushPulseConn = nil
+		end
+		for _, entry in ipairs(bossRushPulsePool) do
+			entry.active = false
+			entry.ringLight.Brightness = 0
+			if entry.outerRing.Parent then
+				entry.outerRing.Parent = nil
+			end
+			if entry.innerRing.Parent then
+				entry.innerRing.Parent = nil
+			end
+		end
+	end
+
+	local function startBossRushPulseLoop(): ()
+		if bossRushPulseConn then
+			return
+		end
+
+		bossRushPulseConn = RunService.Heartbeat:Connect(function()
+			local now = os.clock()
+			local anyActive = false
+
+			for _, entry in ipairs(bossRushPulsePool) do
+				if entry.active then
+					local elapsed = now - entry.startTime
+					local alpha = math.clamp(elapsed / math.max(0.05, entry.duration), 0, 1)
+					if alpha >= 1 then
+						entry.active = false
+						entry.ringLight.Brightness = 0
+						if entry.outerRing.Parent then
+							entry.outerRing.Parent = nil
+						end
+						if entry.innerRing.Parent then
+							entry.innerRing.Parent = nil
+						end
+					else
+						anyActive = true
+						local eased = 1 - (1 - alpha) * (1 - alpha)
+						local outerDia = math.max(1.5, entry.startDiameter + (entry.endDiameter - entry.startDiameter) * eased)
+						local innerDia = math.max(0.8, outerDia * 0.72)
+						local thickness = math.max(0.16, 0.58 * (1 - alpha * 0.48))
+						local ringCFrame = CFrame.new(entry.origin + Vector3.new(0, alpha * entry.riseHeight, 0))
+							* CFrame.Angles(0, 0, math.rad(90))
+						local pulse = 0.5 + 0.5 * math.sin(elapsed * entry.pulseSpeed)
+
+						entry.outerRing.Size = Vector3.new(thickness, outerDia, outerDia)
+						entry.outerRing.CFrame = ringCFrame
+						entry.outerRing.Color = entry.outerStartColor:Lerp(entry.outerEndColor, eased)
+						entry.outerRing.Transparency = math.clamp(0.08 + 0.80 * (alpha * alpha) + pulse * 0.12 * (1 - alpha), 0.04, 1)
+
+						entry.innerRing.Size = Vector3.new(thickness * 0.82, innerDia, innerDia)
+						entry.innerRing.CFrame = ringCFrame * CFrame.new(0, 0.24, 0)
+						entry.innerRing.Color = entry.innerStartColor:Lerp(entry.innerEndColor, eased)
+						entry.innerRing.Transparency = math.clamp(0.16 + 0.84 * alpha, 0.08, 1)
+
+						entry.ringLight.Brightness = 8.0 * (1 - alpha * 0.85)
+						entry.ringLight.Range = 22 + 28 * (1 - alpha)
+						entry.ringLight.Color = entry.outerRing.Color
+					end
+				end
+			end
+
+			if not anyActive then
+				deactivateBossRushPulses()
+			end
+		end)
+	end
+
+	local function spawnBossRushPulseRing(
+		position: Vector3,
+		outerStartColor: Color3,
+		outerEndColor: Color3,
+		innerStartColor: Color3,
+		innerEndColor: Color3,
+		startDiameter: number,
+		endDiameter: number,
+		riseHeight: number,
+		duration: number,
+		pulseSpeed: number
+	): ()
+		if _isLowVfx() then
+			return
+		end
+
+		bossRushPulseCursor = (bossRushPulseCursor % MAX_BOSS_RUSH_RINGS) + 1
+		local entry = ensureBossRushPulseEntry(bossRushPulseCursor)
+		local folder = _ensureVfxFolder()
+
+		entry.active = true
+		entry.startTime = os.clock()
+		entry.duration = math.max(0.15, duration)
+		entry.origin = position
+		entry.startDiameter = startDiameter
+		entry.endDiameter = endDiameter
+		entry.riseHeight = riseHeight
+		entry.pulseSpeed = pulseSpeed
+		entry.outerStartColor = outerStartColor
+		entry.outerEndColor = outerEndColor
+		entry.innerStartColor = innerStartColor
+		entry.innerEndColor = innerEndColor
+
+		local initCFrame = CFrame.new(position) * CFrame.Angles(0, 0, math.rad(90))
+		entry.outerRing.Size = Vector3.new(0.58, startDiameter, startDiameter)
+		entry.outerRing.CFrame = initCFrame
+		entry.outerRing.Color = outerStartColor
+		entry.outerRing.Transparency = 0.10
+		entry.outerRing.Parent = folder
+
+		local innerInitDia = math.max(0.8, startDiameter * 0.72)
+		entry.innerRing.Size = Vector3.new(0.48, innerInitDia, innerInitDia)
+		entry.innerRing.CFrame = initCFrame * CFrame.new(0, 0.24, 0)
+		entry.innerRing.Color = innerStartColor
+		entry.innerRing.Transparency = 0.18
+		entry.innerRing.Parent = folder
+
+		entry.ringLight.Color = outerStartColor
+		entry.ringLight.Brightness = 8.0
+		entry.ringLight.Range = 50
+
+		startBossRushPulseLoop()
+	end
+
+	local function pulseBossRushCamera(shakeIntensity: number, shakeDuration: number, kickFov: number): ()
+		if _localPlayer:GetAttribute("DisableCameraShake") == true then
+			return
+		end
+		FeedbackController.shake(shakeIntensity, shakeDuration)
+		local camera = Workspace.CurrentCamera
+		if not camera then
+			return
+		end
+		_fovPulseToken += 1
+		local token = _fovPulseToken
+		if _activeFovTween then
+			_activeFovTween:Cancel()
+			_activeFovTween = nil
+		end
+		camera.FieldOfView = BOSS_RUSH_HITSTOP_FOV
+		task.delay(BOSS_RUSH_HITSTOP_DURATION, function()
+			if token ~= _fovPulseToken then
+				return
+			end
+			local currentCam = Workspace.CurrentCamera
+			if not currentCam then
+				return
+			end
+			local kickTween = TweenService:Create(
+				currentCam,
+				TweenInfo.new(0.09, Enum.EasingStyle.Quad, Enum.EasingDirection.Out),
+				{ FieldOfView = kickFov }
+			)
+			_activeFovTween = kickTween
+			kickTween:Play()
+			kickTween.Completed:Connect(function()
+				if token ~= _fovPulseToken then
+					return
+				end
+				local restoreCam = Workspace.CurrentCamera
+				if not restoreCam then
+					return
+				end
+				local restoreTween = TweenService:Create(
+					restoreCam,
+					TweenInfo.new(0.22, Enum.EasingStyle.Sine, Enum.EasingDirection.Out),
+					{ FieldOfView = DEFAULT_FOV }
+				)
+				_activeFovTween = restoreTween
+				restoreTween:Play()
+			end)
+		end)
+	end
+
+	local function triggerBossRushStageVfx(stage: number): ()
+		local clampedStage = math.clamp(math.floor(stage), 1, 3)
+
+		if not _isLowVfx() then
+			local origin = _resolveActiveTitanOrigin()
+			if clampedStage == 1 then
+				-- Stage 1: Gold arena shockwave rings
+				local goldBright = Color3.fromRGB(255, 220, 80)
+				local goldAmber = Color3.fromRGB(255, 155, 25)
+				local goldCore = Color3.fromRGB(255, 248, 195)
+				spawnBossRushPulseRing(
+					origin + Vector3.new(0, 1.0, 0),
+					goldBright,
+					goldAmber,
+					goldCore,
+					goldBright,
+					8.0,
+					64.0,
+					2.4,
+					BOSS_RUSH_RING_DURATION,
+					18
+				)
+				spawnBossRushPulseRing(
+					origin + Vector3.new(0, 4.5, 0),
+					goldCore,
+					goldBright,
+					goldBright,
+					goldAmber,
+					5.5,
+					48.0,
+					6.0,
+					BOSS_RUSH_RING_DURATION + 0.12,
+					22
+				)
+			elseif clampedStage == 2 then
+				-- Stage 2: Escalating Magenta arena shockwave rings
+				local magentaBright = Color3.fromRGB(255, 65, 225)
+				local magentaDeep = Color3.fromRGB(165, 30, 255)
+				local magentaCore = Color3.fromRGB(255, 200, 255)
+				spawnBossRushPulseRing(
+					origin + Vector3.new(0, 1.0, 0),
+					magentaBright,
+					magentaDeep,
+					magentaCore,
+					magentaBright,
+					9.0,
+					74.0,
+					2.8,
+					BOSS_RUSH_RING_DURATION + 0.06,
+					22
+				)
+				spawnBossRushPulseRing(
+					origin + Vector3.new(0, 5.2, 0),
+					magentaCore,
+					magentaBright,
+					magentaBright,
+					magentaDeep,
+					6.0,
+					56.0,
+					7.5,
+					BOSS_RUSH_RING_DURATION + 0.18,
+					26
+				)
+				task.delay(0.14, function()
+					if not _initialized or _isLowVfx() then
+						return
+					end
+					spawnBossRushPulseRing(
+						origin + Vector3.new(0, 2.2, 0),
+						magentaDeep,
+						magentaBright,
+						magentaCore,
+						magentaDeep,
+						7.0,
+						68.0,
+						4.5,
+						BOSS_RUSH_RING_DURATION,
+						24
+					)
+				end)
+			else
+				-- Stage 3: Apex Gold-Cyan dual-spectrum arena shockwave rings
+				local goldBright = Color3.fromRGB(255, 225, 85)
+				local cyanBright = Color3.fromRGB(60, 245, 255)
+				local cyanCore = Color3.fromRGB(220, 255, 255)
+				local goldWarm = Color3.fromRGB(255, 170, 30)
+				spawnBossRushPulseRing(
+					origin + Vector3.new(0, 1.0, 0),
+					goldBright,
+					cyanBright,
+					cyanCore,
+					goldBright,
+					10.0,
+					84.0,
+					3.2,
+					BOSS_RUSH_RING_DURATION + 0.12,
+					24
+				)
+				spawnBossRushPulseRing(
+					origin + Vector3.new(0, 5.5, 0),
+					cyanBright,
+					goldBright,
+					goldBright,
+					cyanBright,
+					7.0,
+					64.0,
+					9.0,
+					BOSS_RUSH_RING_DURATION + 0.22,
+					28
+				)
+				task.delay(0.14, function()
+					if not _initialized or _isLowVfx() then
+						return
+					end
+					spawnBossRushPulseRing(
+						origin + Vector3.new(0, 2.5, 0),
+						cyanCore,
+						goldWarm,
+						goldBright,
+						cyanBright,
+						8.0,
+						78.0,
+						5.5,
+						BOSS_RUSH_RING_DURATION + 0.10,
+						26
+					)
+				end)
+			end
+		end
+
+		local shakeIntensity = if clampedStage >= 3 then 0.68 elseif clampedStage == 2 then 0.56 else 0.44
+		local kickFov = if clampedStage >= 3 then BOSS_RUSH_KICK_FOV + 1.0 elseif clampedStage == 2 then BOSS_RUSH_KICK_FOV else BOSS_RUSH_KICK_FOV - 1.0
+		pulseBossRushCamera(shakeIntensity, 0.24, kickFov)
+	end
+
+	local function triggerBossRushVictoryVfx(): ()
+		if not _isLowVfx() then
+			local origin = _resolveActiveTitanOrigin()
+			local cyanBright = Color3.fromRGB(65, 245, 255)
+			local cyanCore = Color3.fromRGB(225, 255, 255)
+			local goldBright = Color3.fromRGB(255, 225, 85)
+			local goldWarm = Color3.fromRGB(255, 175, 35)
+
+			-- Celebratory dual Cyan-Gold prestige victory rings
+			spawnBossRushPulseRing(
+				origin + Vector3.new(0, 1.2, 0),
+				cyanBright,
+				goldBright,
+				goldBright,
+				cyanBright,
+				8.0,
+				88.0,
+				4.0,
+				BOSS_RUSH_VICTORY_RING_DURATION,
+				20
+			)
+			spawnBossRushPulseRing(
+				origin + Vector3.new(0, 5.0, 0),
+				goldBright,
+				cyanBright,
+				cyanCore,
+				goldWarm,
+				6.0,
+				70.0,
+				11.0,
+				BOSS_RUSH_VICTORY_RING_DURATION + 0.14,
+				24
+			)
+			task.delay(0.18, function()
+				if not _initialized or _isLowVfx() then
+					return
+				end
+				spawnBossRushPulseRing(
+					origin + Vector3.new(0, 2.6, 0),
+					cyanCore,
+					goldBright,
+					goldBright,
+					cyanBright,
+					10.0,
+					96.0,
+					7.0,
+					BOSS_RUSH_VICTORY_RING_DURATION + 0.08,
+					22
+				)
+			end)
+		end
+
+		pulseBossRushCamera(0.46, 0.26, BOSS_RUSH_KICK_FOV)
+	end
+
+	local function handleBossRushAttributeChanged(): ()
+		local rawState = Workspace:GetAttribute("BossRushState")
+		local state = if type(rawState) == "string" then rawState else ""
+		local rawStage = Workspace:GetAttribute("BossRushStage")
+		local stage = if type(rawStage) == "number" then math.clamp(math.floor(rawStage), 1, 3) else 1
+
+		if state == "Active" then
+			if lastBossRushState ~= "Active" then
+				lastBossRushState = "Active"
+				lastBossRushStage = stage
+				triggerBossRushStageVfx(stage)
+			elseif stage > lastBossRushStage then
+				lastBossRushStage = stage
+				triggerBossRushStageVfx(stage)
+			end
+		elseif state == "Victory" then
+			if lastBossRushState ~= "Victory" then
+				lastBossRushState = "Victory"
+				triggerBossRushVictoryVfx()
+			end
+		else
+			lastBossRushState = state
+			lastBossRushStage = if type(rawStage) == "number" then math.floor(rawStage) else 0
+		end
+	end
+
+	(CombatVfxController :: any)._bossRushInit = function(): ()
+		if not bossRushStateAttrConn then
+			bossRushStateAttrConn = Workspace:GetAttributeChangedSignal("BossRushState"):Connect(handleBossRushAttributeChanged)
+		end
+		if not bossRushStageAttrConn then
+			bossRushStageAttrConn = Workspace:GetAttributeChangedSignal("BossRushStage"):Connect(handleBossRushAttributeChanged)
+		end
+	end
+
+	(CombatVfxController :: any)._bossRushReset = function(): ()
+		if Workspace:GetAttribute("BossRushState") ~= "Active" then
+			lastBossRushState = ""
+			lastBossRushStage = 0
+		end
+		deactivateBossRushPulses()
+	end
+
+	(CombatVfxController :: any)._bossRushDestroy = function(): ()
+		if bossRushStateAttrConn then
+			bossRushStateAttrConn:Disconnect()
+			bossRushStateAttrConn = nil
+		end
+		if bossRushStageAttrConn then
+			bossRushStageAttrConn:Disconnect()
+			bossRushStageAttrConn = nil
+		end
+		lastBossRushState = ""
+		lastBossRushStage = 0
+		deactivateBossRushPulses()
+		for i, entry in ipairs(bossRushPulsePool) do
+			if entry.outerRing.Parent then
+				entry.outerRing:Destroy()
+			end
+			if entry.innerRing.Parent then
+				entry.innerRing:Destroy()
+			end
+			bossRushPulsePool[i] = nil :: any
+		end
+		bossRushPulseCursor = 0
+	end
+end)()
+
 local function _handleShieldBreakAttributeChanged(): ()
 	local rawUntil = Workspace:GetAttribute("ShieldBreakUntil")
 	if type(rawUntil) ~= "number" or rawUntil <= 0 then
@@ -5754,6 +6280,10 @@ local function _resetTitanCombatVfx(): ()
 	_deactivatePrestigePulses()
 	_deactivateMagneticArcs()
 	_deactivateEndgameAttackRings()
+	local bossRushReset = (CombatVfxController :: any)._bossRushReset
+	if type(bossRushReset) == "function" then
+		bossRushReset()
+	end
 	_deactivateExtractionBeams()
 
 	_aerialTrailToken += 1
@@ -5811,6 +6341,10 @@ function CombatVfxController.init(): ()
 	_monumentBuffAttrConn = Workspace:GetAttributeChangedSignal("MonumentBuffUntil"):Connect(_handleMonumentBuffAttributeChanged)
 	_magneticSurgeAttrConn = Workspace:GetAttributeChangedSignal("MagneticSurgeState"):Connect(_handleMagneticSurgeAttributeChanged)
 	_endgameAttackCounterAttrConn = Workspace:GetAttributeChangedSignal("EndgameAttackCounterUntil"):Connect(_handleEndgameAttackCounterAttributeChanged)
+	local bossRushInit = (CombatVfxController :: any)._bossRushInit
+	if type(bossRushInit) == "function" then
+		bossRushInit()
+	end
 	_connectTitanShieldStateRemote()
 	_telemetryPromptConn = ProximityPromptService.PromptTriggered:Connect(
 		function(prompt: ProximityPrompt, triggeringPlayer: Player)
@@ -5982,6 +6516,10 @@ function CombatVfxController.init(): ()
 			_endgameAttackRingPool[i] = nil :: any
 		end
 		_endgameAttackRingCursor = 0
+		local bossRushDestroy = (CombatVfxController :: any)._bossRushDestroy
+		if type(bossRushDestroy) == "function" then
+			bossRushDestroy()
+		end
 		_socketCoreSnapshotInitialized = false
 		table.clear(_lastSocketCoreIds)
 		_lastSocketPromptPos = nil

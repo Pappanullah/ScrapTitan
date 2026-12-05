@@ -105,6 +105,9 @@ AssetRegistry.NAMES = table.freeze({
 	PitEndgameCounterNode = "PitEndgameCounterNode",
 	AbyssalVoidEmitter = "AbyssalVoidEmitter",
 	SolarFlarePylon = "SolarFlarePylon",
+	BossRushBeacon = "BossRushBeacon",
+	PrestigeSeasonObelisk = "PrestigeSeasonObelisk",
+	ApexBossRushGate = "ApexBossRushGate",
 })
 
 export type CloneVisualOptions = {

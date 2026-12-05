@@ -3,14 +3,14 @@ tags: [service, server]
 layer: server
 status: active
 source: src/server/services/LeaderboardService.luau
-loc: 435
+loc: 574
 security_audit: false
 player_removing_cleanup: false
 ---
 
 # LeaderboardService
 
-> **Layer:** Server Service | **Source:** `src/server/services/LeaderboardService.luau` | **LOC:** 435 | **Dashboard:** [[00_Dashboard]]
+> **Layer:** Server Service | **Source:** `src/server/services/LeaderboardService.luau` | **LOC:** 574 | **Dashboard:** [[00_Dashboard]]
 
 ## Security & Lifecycle
 
@@ -21,10 +21,11 @@ player_removing_cleanup: false
 
 - [[PlayerDataService]]
 - [[TitanConfig]]
+- [[WorldBuilderService]]
 
 ## Referenced By
 
-- *Bootstrapped via `src/server/init.server.luau`*
+- [[BossRushService]]
 
 ## Remotes Fired
 
@@ -36,5 +37,6 @@ player_removing_cleanup: false
 
 ## Public API
 
+- `LeaderboardService.getPrestigeSeasonSnapshot()`
 - `LeaderboardService.init()`
 

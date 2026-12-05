@@ -18,6 +18,7 @@ loc: 268
 
 - [[AdminTestService]]
 - [[AnomalyService]]
+- [[BossRushService]]
 - [[CarryService]]
 - [[CoopExtractionService]]
 - [[CrawlerAiService]]

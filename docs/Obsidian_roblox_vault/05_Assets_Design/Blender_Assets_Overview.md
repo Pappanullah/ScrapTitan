@@ -2,9 +2,9 @@
 tags: [asset, blender, design]
 layer: assets
 status: active
-fbx_count: 93
+fbx_count: 96
 imported_count: 25
-pending_count: 68
+pending_count: 71
 ---
 
 # Blender Assets Overview
@@ -15,10 +15,10 @@ pending_count: 68
 
 | Metric | Count |
 | :--- | ---: |
-| Total `.fbx` Files on Disk | **93** |
-| Mapped in `docs/ASSET_IMPORT_MAP.md` | **93** |
+| Total `.fbx` Files on Disk | **96** |
+| Mapped in `docs/ASSET_IMPORT_MAP.md` | **96** |
 | Imported into Roblox Studio | **25** |
-| Pending Batch Import | **68** |
+| Pending Batch Import | **71** |
 
 ## Asset Import Table
 
@@ -117,6 +117,9 @@ pending_count: 68
 | `PitEndgameCounterNode.fbx` | `PitEndgameCounterNode` | [[WorldBuilderService]] / `PitEndgameService` | Gepanzerter Pit-Endgame-Counter-Knoten mit Oktagon-Sockel, 4 Kühlrippen, Kupfer-Spule, Amber-Statusring & Cyan-Kern | ⏳ Batch-Import ausstehend (68/93) |
 | `AbyssalVoidEmitter.fbx` | `AbyssalVoidEmitter` | [[WorldBuilderService]] / [[TitanSpawnerService]] | Industrieller Abyssal-Void-Emitter mit 3 Stützstreben, Fokus-Finnen, Doppel-Emitter-Ringen & Magenta-Void-Kern | ⏳ Batch-Import ausstehend (68/93) |
 | `SolarFlarePylon.fbx` | `SolarFlarePylon` | [[WorldBuilderService]] / [[TitanSpawnerService]] | Schwerer Solar-Flare-Pylon mit Messing-Kühlrippen, Doppel-Solar-Spulen, Parabol-Krone & Solar-Gold-Plasmakern | ⏳ Batch-Import ausstehend (68/93) |
+| `BossRushBeacon.fbx` | `BossRushBeacon` | [[WorldBuilderService]] / [[BossRushService]] | Industrieller Boss-Rush-Beacon mit gepanzertem Oktagon-Sockel, 3 leuchtenden Stage-Ringen, Stützrippen & Antennen-Spires | ⏳ Batch-Import ausstehend (71/96) |
+| `PrestigeSeasonObelisk.fbx` | `PrestigeSeasonObelisk` | [[WorldBuilderService]] / `PrestigeSeasonService` | Monumentaler Prestige-Season-Obelisk mit Stufensockel, Gold-Messing-Rippen, Holo-Rahmen, Stage-Ringen & Apex-Spire | ⏳ Batch-Import ausstehend (71/96) |
+| `ApexBossRushGate.fbx` | `ApexBossRushGate` | [[WorldBuilderService]] / [[BossRushService]] | Monumentales Apex-Boss-Rush-Portal mit Doppel-Pfeilern, Stützstreben, leuchtenden Holo-Rahmen & Top-Antennen-Spires | ⏳ Batch-Import ausstehend (71/96) |
 
 ## Related Systems
 

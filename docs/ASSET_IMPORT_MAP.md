@@ -3,9 +3,9 @@
 Alle exportierten `.fbx`-Dateien liegen unter `assets/blender/exports/`.  
 Sobald ein Modell in Roblox Studio unter **`ReplicatedStorage.Assets`** mit dem exakten Namen aus dieser Tabelle liegt, ersetzt [`AssetRegistry.luau`](../src/shared/config/AssetRegistry.luau) automatisch die prozedurale Geometrie. Fehlt ein Asset, greift das Spiel nahtlos auf das prozedurale Modell zurück.
 
-**Studio-Import-Fortschritt:** `✅ Importiert (25/93)` · `⏳ Batch-Import ausstehend (68/93)`
+**Studio-Import-Fortschritt:** `✅ Importiert (25/96)` · `⏳ Batch-Import ausstehend (71/96)`
 
-## 1:1 Mapping-Tabelle (93 `.fbx`-Dateien)
+## 1:1 Mapping-Tabelle (96 `.fbx`-Dateien)
 
 | `.fbx`-Datei (`assets/blender/exports/`) | Name unter `ReplicatedStorage.Assets` | Verwendet von | Prozeduraler Fallback | Studio-Import-Status |
 | :--- | :--- | :--- | :--- | :--- |
@@ -102,6 +102,9 @@ Sobald ein Modell in Roblox Studio unter **`ReplicatedStorage.Assets`** mit dem 
 | `PitEndgameCounterNode.fbx` | `PitEndgameCounterNode` | `WorldBuilderService` / `PitEndgameService` | Gepanzerter Pit-Endgame-Counter-Knoten mit Oktagon-Sockel, 4 Kühlrippen, Kupfer-Spule, Amber-Statusring & Cyan-Kern | ⏳ Batch-Import ausstehend (68/93) |
 | `AbyssalVoidEmitter.fbx` | `AbyssalVoidEmitter` | `WorldBuilderService` / `TitanSpawnerService` | Industrieller Abyssal-Void-Emitter mit 3 Stützstreben, Fokus-Finnen, Doppel-Emitter-Ringen & Magenta-Void-Kern | ⏳ Batch-Import ausstehend (68/93) |
 | `SolarFlarePylon.fbx` | `SolarFlarePylon` | `WorldBuilderService` / `TitanSpawnerService` | Schwerer Solar-Flare-Pylon mit Messing-Kühlrippen, Doppel-Solar-Spulen, Parabol-Krone & Solar-Gold-Plasmakern | ⏳ Batch-Import ausstehend (68/93) |
+| `BossRushBeacon.fbx` | `BossRushBeacon` | `WorldBuilderService` / `BossRushService` | Industrieller Boss-Rush-Beacon mit gepanzertem Oktagon-Sockel, 3 leuchtenden Stage-Ringen, Stützrippen & Antennen-Spires | ⏳ Batch-Import ausstehend (71/96) |
+| `PrestigeSeasonObelisk.fbx` | `PrestigeSeasonObelisk` | `WorldBuilderService` / `PrestigeSeasonService` | Monumentaler Prestige-Season-Obelisk mit Stufensockel, Gold-Messing-Rippen, Holo-Rahmen, Stage-Ringen & Apex-Spire | ⏳ Batch-Import ausstehend (71/96) |
+| `ApexBossRushGate.fbx` | `ApexBossRushGate` | `WorldBuilderService` / `BossRushService` | Monumentales Apex-Boss-Rush-Portal mit Doppel-Pfeilern, Stützstreben, leuchtenden Holo-Rahmen & Top-Antennen-Spires | ⏳ Batch-Import ausstehend (71/96) |
 
 ## Studio-Import-Checkliste (Roblox 3D Importer)
 1. **Ordner anlegen:** In `ReplicatedStorage` einen `Folder` namens **`Assets`** erstellen.

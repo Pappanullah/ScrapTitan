@@ -9,6 +9,12 @@ local Shared = ReplicatedStorage:WaitForChild("Shared")
 local TitanConfig = require(Shared:WaitForChild("config"):WaitForChild("TitanConfig"))
 
 local PlayerDataService = require(script.Parent:WaitForChild("PlayerDataService"))
+local WorldBuilderService = require(script.Parent:WaitForChild("WorldBuilderService"))
+
+export type PrestigeSeasonSnapshotEntry = {
+	name: string,
+	score: number,
+}
 
 type LeaderboardEntry = {
 	rank: number,
@@ -26,6 +32,7 @@ type PedestalSlot = {
 }
 
 local ORDERED_STORE_NAME = "ScrapTitan_TopCash_v1"
+local PRESTIGE_ORDERED_STORE_NAME = "ScrapTitan_PrestigeSeason_v1"
 local REFRESH_INTERVAL_SECONDS = 90
 local INITIAL_DELAY_SECONDS = 6
 local PEDESTAL_X: { number } = { -38, -28, -18 }
@@ -38,6 +45,7 @@ local RANK_COLORS: { Color3 } = {
 local LeaderboardService = {}
 local _initialized = false
 local _orderedStore: OrderedDataStore? = nil
+local _prestigeOrderedStore: OrderedDataStore? = nil
 local _orderedApiUnavailable = false
 local _folder: Folder? = nil
 local _pedestals: { PedestalSlot } = {}
@@ -365,6 +373,135 @@ local function _queryTop3(): { LeaderboardEntry }
 	return _getConnectedFallbackTop3()
 end
 
+local function _getPrestigeOrderedStore(): OrderedDataStore?
+	if _orderedApiUnavailable then
+		return nil
+	end
+	if _prestigeOrderedStore then
+		return _prestigeOrderedStore
+	end
+	local ok, result = pcall(function()
+		return DataStoreService:GetOrderedDataStore(PRESTIGE_ORDERED_STORE_NAME)
+	end)
+	if ok and result then
+		_prestigeOrderedStore = result
+		return result
+	elseif not ok and _isApiUnavailableError(result) then
+		_markOrderedApiUnavailable()
+	end
+	return nil
+end
+
+local function _computePlayerPrestigeScore(player: Player): number
+	local session = PlayerDataService.get(player)
+	if not session then
+		return 0
+	end
+	local rebirths = if session.profile and type(session.profile.rebirths) == "number"
+		then session.profile.rebirths
+		else 0
+	local seasonXp = if session.profile and type(session.profile.seasonXp) == "number"
+		then session.profile.seasonXp
+		else 0
+	local cash = math.max(0, session.cash or 0)
+	return math.floor(math.max(0, (rebirths * 1000) + seasonXp + math.floor(cash / 100)))
+end
+
+local function _getConnectedFallbackPrestigeTop5(): { PrestigeSeasonSnapshotEntry }
+	local entries: { PrestigeSeasonSnapshotEntry } = {}
+	for _, player in ipairs(Players:GetPlayers()) do
+		table.insert(entries, {
+			name = if player.DisplayName ~= "" then player.DisplayName else player.Name,
+			score = _computePlayerPrestigeScore(player),
+		})
+	end
+
+	table.sort(entries, function(a: PrestigeSeasonSnapshotEntry, b: PrestigeSeasonSnapshotEntry): boolean
+		if a.score == b.score then
+			return a.name < b.name
+		end
+		return a.score > b.score
+	end)
+
+	local top5: { PrestigeSeasonSnapshotEntry } = {}
+	for i = 1, math.min(5, #entries) do
+		table.insert(top5, entries[i])
+	end
+	return top5
+end
+
+function LeaderboardService.getPrestigeSeasonSnapshot(): { PrestigeSeasonSnapshotEntry }
+	if _orderedApiUnavailable then
+		return _getConnectedFallbackPrestigeTop5()
+	end
+
+	local store = _getPrestigeOrderedStore()
+	if store then
+		for _, player in ipairs(Players:GetPlayers()) do
+			if _orderedApiUnavailable then
+				return _getConnectedFallbackPrestigeTop5()
+			end
+			if player.UserId > 0 then
+				local score = _computePlayerPrestigeScore(player)
+				local ok, err = pcall(function()
+					store:SetAsync(tostring(player.UserId), score)
+				end)
+				if not ok and _isApiUnavailableError(err) then
+					_markOrderedApiUnavailable()
+					return _getConnectedFallbackPrestigeTop5()
+				end
+			end
+		end
+
+		local ok, pages = pcall(function()
+			return store:GetSortedAsync(false, 5)
+		end)
+		if not ok then
+			if _isApiUnavailableError(pages) then
+				_markOrderedApiUnavailable()
+			end
+			return _getConnectedFallbackPrestigeTop5()
+		end
+
+		if pages then
+			local pageOk, currentPage = pcall(function()
+				return pages:GetCurrentPage()
+			end)
+			if not pageOk then
+				if _isApiUnavailableError(currentPage) then
+					_markOrderedApiUnavailable()
+				end
+			elseif typeof(currentPage) == "table" and #currentPage > 0 then
+				local entries: { PrestigeSeasonSnapshotEntry } = {}
+				for index, row in ipairs(currentPage) do
+					if index > 5 then
+						break
+					end
+					local userId = tonumber(row.key) or 0
+					local score = tonumber(row.value) or 0
+					table.insert(entries, {
+						name = _resolvePlayerName(userId),
+						score = math.floor(math.max(0, score)),
+					})
+				end
+				if #entries > 0 then
+					return entries
+				end
+			end
+		end
+	end
+
+	return _getConnectedFallbackPrestigeTop5()
+end
+
+local function _pushPrestigeSeasonBoard(): ()
+	if type((WorldBuilderService :: any).updatePrestigeSeasonBoard) ~= "function" then
+		return
+	end
+	local snapshot = LeaderboardService.getPrestigeSeasonSnapshot()
+	WorldBuilderService.updatePrestigeSeasonBoard(snapshot, nil)
+end
+
 local function _refreshStatues(): ()
 	local folder = _folder
 	if not folder then
@@ -402,6 +539,8 @@ local function _refreshStatues(): ()
 		_attachBillboard(rig, entry, slot.trimColor)
 		slot.statueModel = rig
 	end
+
+	_pushPrestigeSeasonBoard()
 end
 
 function LeaderboardService.init(): ()

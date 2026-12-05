@@ -377,6 +377,162 @@ local function _initEndgameAttackBanner(screenGui: ScreenGui, onLayoutNeeded: ((
 	)
 end
 
+local _bossRushBanner: TextLabel? = nil
+local _bossRushConns: { RBXScriptConnection } = {}
+local _bossRushPulseTween: Tween? = nil
+
+-- O46: Gekapselter Helper außerhalb MainHud.init() (schützt Luau 200-Register-Limit)
+local function _initBossRushBanner(screenGui: ScreenGui, onLayoutNeeded: (() -> ())?): ()
+	for _, conn in ipairs(_bossRushConns) do
+		conn:Disconnect()
+	end
+	table.clear(_bossRushConns)
+	if _bossRushPulseTween then
+		_bossRushPulseTween:Cancel()
+		_bossRushPulseTween = nil
+	end
+
+	local banner = Instance.new("TextLabel")
+	banner.Name = "BossRushBanner"
+	banner.Size = UDim2.fromOffset(440, 24)
+	banner.Position = UDim2.new(0.5, -220, 0, 222)
+	banner.BackgroundColor3 = UiTheme.COLORS.BG_GLASS
+	banner.BackgroundTransparency = 0.08
+	banner.Text = ""
+	banner.TextColor3 = UiTheme.COLORS.ACCENT_GOLD
+	banner.TextScaled = false
+	banner.TextSize = 12
+	banner.TextTruncate = Enum.TextTruncate.AtEnd
+	banner.Font = Enum.Font.GothamBold
+	banner.ZIndex = 12
+	banner.Visible = false
+	banner.Parent = screenGui
+	Instance.new("UICorner", banner).CornerRadius = UiTheme.RADII.SM
+
+	local stroke = Instance.new("UIStroke")
+	stroke.Color = UiTheme.COLORS.ACCENT_GOLD
+	stroke.Thickness = UiTheme.STROKES.ACCENT
+	stroke.Transparency = 0.08
+	stroke.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+	stroke.Parent = banner
+
+	local pad = Instance.new("UIPadding")
+	pad.PaddingLeft = UDim.new(0, 10)
+	pad.PaddingRight = UDim.new(0, 10)
+	pad.Parent = banner
+
+	_bossRushBanner = banner
+
+	local activeState = ""
+	local activeStage = 1
+	local activeUntil = 0
+	local activeVisualKey = ""
+	local lastDisplayedSec = -1
+
+	local function _getRemaining(untilTime: number): number
+		if untilTime <= 0 then
+			return 0
+		end
+		local now = if untilTime > 1_000_000_000 then Workspace:GetServerTimeNow() else os.clock()
+		return math.max(0, untilTime - now)
+	end
+
+	local function _formatActiveText(stage: number, rem: number): string
+		return string.format("★ BOSS RUSH %d/3 — +35%% CASH (%.0fs)", stage, math.max(0, rem))
+	end
+
+	local function _syncBossRushBanner(): ()
+		if not banner.Parent then
+			return
+		end
+
+		local stateAttr = Workspace:GetAttribute("BossRushState")
+		local stageAttr = Workspace:GetAttribute("BossRushStage")
+		local untilAttr = Workspace:GetAttribute("BossRushUntil")
+
+		local nextState = if type(stateAttr) == "string" then stateAttr else ""
+		local nextStage = if type(stageAttr) == "number" then math.clamp(math.floor(stageAttr), 1, 3) else 1
+		local nextUntil = if type(untilAttr) == "number" then untilAttr else 0
+
+		local wasVisible = banner.Visible
+		local nextVisualKey = if nextState == "Active"
+			then "Active:" .. tostring(nextStage)
+			elseif nextState == "Victory" then "Victory"
+			else ""
+
+		activeState = nextState
+		activeStage = nextStage
+		activeUntil = nextUntil
+		lastDisplayedSec = -1
+
+		if nextVisualKey ~= activeVisualKey then
+			activeVisualKey = nextVisualKey
+			if _bossRushPulseTween then
+				_bossRushPulseTween:Cancel()
+				_bossRushPulseTween = nil
+			end
+
+			if nextState == "Active" then
+				local accent = if nextStage == 2 then UiTheme.COLORS.ACCENT_MAGENTA else UiTheme.COLORS.ACCENT_GOLD
+				banner.TextColor3 = accent
+				stroke.Color = accent
+				if nextStage >= 3 then
+					stroke.Transparency = 0.06
+					local tw = TweenService:Create(
+						stroke,
+						TweenInfo.new(0.6, Enum.EasingStyle.Sine, Enum.EasingDirection.InOut, -1, true),
+						{ Transparency = 0.42 }
+					)
+					_bossRushPulseTween = tw
+					tw:Play()
+				else
+					stroke.Transparency = 0.08
+				end
+			elseif nextState == "Victory" then
+				banner.TextColor3 = UiTheme.COLORS.ACCENT_SUCCESS
+				stroke.Color = UiTheme.COLORS.ACCENT_SUCCESS
+				stroke.Transparency = 0.08
+			end
+		end
+
+		if nextState == "Active" then
+			local rem = _getRemaining(nextUntil)
+			lastDisplayedSec = math.floor(rem + 0.5)
+			banner.Text = _formatActiveText(nextStage, rem)
+			banner.Visible = true
+		elseif nextState == "Victory" then
+			banner.Text = "✓ BOSS RUSH ABGESCHLOSSEN — PRESTIGE BONUS!"
+			banner.Visible = true
+		else
+			banner.Text = ""
+			banner.Visible = false
+		end
+
+		if banner.Visible ~= wasVisible and onLayoutNeeded then
+			onLayoutNeeded()
+		end
+	end
+
+	_syncBossRushBanner()
+	table.insert(_bossRushConns, Workspace:GetAttributeChangedSignal("BossRushState"):Connect(_syncBossRushBanner))
+	table.insert(_bossRushConns, Workspace:GetAttributeChangedSignal("BossRushStage"):Connect(_syncBossRushBanner))
+	table.insert(_bossRushConns, Workspace:GetAttributeChangedSignal("BossRushUntil"):Connect(_syncBossRushBanner))
+	table.insert(
+		_bossRushConns,
+		RunService.Heartbeat:Connect(function()
+			if activeState ~= "Active" or not banner.Parent then
+				return
+			end
+			local rem = _getRemaining(activeUntil)
+			local rounded = math.floor(rem + 0.5)
+			if rounded ~= lastDisplayedSec then
+				lastDisplayedSec = rounded
+				banner.Text = _formatActiveText(activeStage, rem)
+			end
+		end)
+	)
+end
+
 function MainHud.init(
 	onCutHoldChanged: (boolean) -> (),
 	onSnatchPressed: () -> (),
@@ -1767,6 +1923,11 @@ function MainHud.init(
 			_endgameAttackBanner.Position = UDim2.new(0.5, -220, 0, nextY)
 			nextY += 28
 		end
+		if _bossRushBanner and _bossRushBanner.Visible then
+			nextY = _avoidTutorialY(nextY, 24)
+			_bossRushBanner.Position = UDim2.new(0.5, -220, 0, nextY)
+			nextY += 28
+		end
 
 		local comboBanner = screenGui:FindFirstChild("ComboBannerPill")
 		if comboBanner and comboBanner:IsA("GuiObject") then
@@ -1831,6 +1992,14 @@ function MainHud.init(
 	end)
 
 	_initEndgameAttackBanner(screenGui, function()
+		if _onViewportResize then
+			_onViewportResize()
+		else
+			_layoutTopBanners()
+		end
+	end)
+
+	_initBossRushBanner(screenGui, function()
 		if _onViewportResize then
 			_onViewportResize()
 		else
@@ -2727,6 +2896,9 @@ function MainHud.init(
 		if _endgameAttackBanner and _endgameAttackBanner.Visible then
 			topSafeY = math.max(topSafeY, _endgameAttackBanner.Position.Y.Offset + 30)
 		end
+		if _bossRushBanner and _bossRushBanner.Visible then
+			topSafeY = math.max(topSafeY, _bossRushBanner.Position.Y.Offset + 30)
+		end
 		local idealBottomOffset = if bossWarnPill.Visible
 			then -188
 			elseif coopSynergyPill.Visible then -142
@@ -2813,6 +2985,9 @@ function MainHud.init(
 		end
 		if _endgameAttackBanner and _endgameAttackBanner.Visible then
 			topSafeY = math.max(topSafeY, _endgameAttackBanner.Position.Y.Offset + 30)
+		end
+		if _bossRushBanner and _bossRushBanner.Visible then
+			topSafeY = math.max(topSafeY, _bossRushBanner.Position.Y.Offset + 30)
 		end
 
 		local stackOffset = -100
@@ -3524,6 +3699,9 @@ function MainHud.init(
 		end
 		if _endgameAttackBanner and _endgameAttackBanner.Visible then
 			topSafeY = math.max(topSafeY, _endgameAttackBanner.Position.Y.Offset + 28)
+		end
+		if _bossRushBanner and _bossRushBanner.Visible then
+			topSafeY = math.max(topSafeY, _bossRushBanner.Position.Y.Offset + 28)
 		end
 		topSafeY += 8
 
@@ -4439,6 +4617,9 @@ function MainHud.init(
 			hudBottom += 28
 		end
 		if _endgameAttackBanner and _endgameAttackBanner.Visible then
+			hudBottom += 28
+		end
+		if _bossRushBanner and _bossRushBanner.Visible then
 			hudBottom += 28
 		end
 		local comboBanner = screenGui:FindFirstChild("ComboBannerPill")

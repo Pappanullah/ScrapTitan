@@ -34,6 +34,7 @@ local _telemetryConsoleHandler: ((Player) -> ())? = nil
 local _contractTerminalHandler: ((Player) -> ())? = nil
 local _monumentPrestigeHandler: ((Player) -> ())? = nil
 local _endgameCounterCallback: ((Player, number) -> ())? = nil
+local _prestigeSeasonCallback: ((Player) -> ())? = nil
 local _ziplineActive: { [Player]: boolean } = {}
 local _ziplineLimiter = SecurityAudit.createLimiter("Zipline", 3, 1)
 local _hubBoothLimiter = SecurityAudit.createLimiter("HubBooth", 4, 2)
@@ -41,6 +42,7 @@ local _telemetryConsoleLimiter = SecurityAudit.createLimiter("TelemetryConsole",
 local _contractTerminalLimiter = SecurityAudit.createLimiter("ContractTerminal", 1, 1 / 1.5)
 local _monumentPrestigeLimiter = SecurityAudit.createLimiter("MonumentPrestige", 1, 0.5)
 local _endgameCounterLimiter = SecurityAudit.createLimiter("EndgameCounterNode", 2, 0.5)
+local _prestigeSeasonLimiter = SecurityAudit.createLimiter("PrestigeSeasonTerminal", 1, 1 / 1.5)
 type MonumentPrestigeDisplayRef = {
 	killLabel: TextLabel,
 	statusLabel: TextLabel,
@@ -205,6 +207,42 @@ local COUNTER_NODE_IDLE_COLOR = Color3.fromRGB(70, 145, 185)
 local COUNTER_NODE_VOID_COLOR = Color3.fromRGB(195, 75, 255)
 local COUNTER_NODE_SOLAR_COLOR = Color3.fromRGB(255, 206, 78)
 local COUNTER_NODE_COUNTERED_COLOR = Color3.fromRGB(0, 235, 255)
+
+export type BossRushWorldMode = "Idle" | "Stage1" | "Stage2" | "Stage3" | "Victory"
+
+export type PrestigeSeasonEntry = {
+	name: string,
+	score: number,
+}
+
+type PrestigeSeasonRowRefs = {
+	rowFrame: Frame,
+	rankLabel: TextLabel,
+	nameLabel: TextLabel,
+	scoreLabel: TextLabel,
+}
+
+type PrestigeSeasonTerminalRefs = {
+	rushHeaderLabel: TextLabel,
+	rows: { PrestigeSeasonRowRefs },
+	emptyLabel: TextLabel,
+	rootStroke: UIStroke,
+	light: PointLight,
+}
+
+type BossRushLandmarkEntry = {
+	emitters: { BasePart },
+	lights: { PointLight },
+}
+
+local _prestigeSeasonRefs: PrestigeSeasonTerminalRefs? = nil
+local _bossRushLandmarks: { BossRushLandmarkEntry } = {}
+local _bossRushWorldMode: BossRushWorldMode = "Idle"
+local BOSS_RUSH_IDLE_COLOR = Color3.fromRGB(65, 165, 215)
+local BOSS_RUSH_STAGE1_COLOR = Color3.fromRGB(255, 204, 64)
+local BOSS_RUSH_STAGE2_COLOR = Color3.fromRGB(205, 78, 255)
+local BOSS_RUSH_STAGE3_COLOR = Color3.fromRGB(255, 216, 82)
+local BOSS_RUSH_VICTORY_COLOR = Color3.fromRGB(68, 245, 185)
 
 export type TelemetryConsoleSnapshot = {
 	active: boolean?,
@@ -4014,6 +4052,251 @@ local function _buildBlackMarketHub(arena: Folder): ()
 			_hideModelParts(procBazaarTerm)
 		end
 	end
+
+	-- Overhaul 46: BazaarPrestigeSeasonTerminal (Top-5 Prestige Season Board + Boss-Rush Status)
+	do
+		local prestigeTermPos = Vector3.new(-14.5, hubTopY, TitanConfig.HUB_Z + 0.5)
+		local prestigeTermCF = CFrame.lookAt(prestigeTermPos, Vector3.new(-14.5, hubTopY, TitanConfig.HUB_Z + 18))
+
+		local prestigeModel = Instance.new("Model")
+		prestigeModel.Name = "BazaarPrestigeSeasonTerminal"
+		prestigeModel.Parent = hub
+
+		local procPrestige = Instance.new("Model")
+		procPrestige.Name = "ProceduralBazaarPrestigeSeasonTerminal"
+		procPrestige.Parent = prestigeModel
+
+		_makePart({
+			name = "PrestigePlinth",
+			size = Vector3.new(5.2, 0.6, 3.2),
+			cf = prestigeTermCF * CFrame.new(0, 0.3, 0),
+			color = steelDark,
+			material = Enum.Material.DiamondPlate,
+			parent = procPrestige,
+		})
+		_makePart({
+			name = "PrestigePedestal",
+			size = Vector3.new(3.0, 3.4, 1.8),
+			cf = prestigeTermCF * CFrame.new(0, 2.3, 0.2),
+			color = steelMid,
+			material = Enum.Material.Metal,
+			parent = procPrestige,
+		})
+
+		local screenMountCF = prestigeTermCF * CFrame.new(0, 5.2, -0.15) * CFrame.Angles(math.rad(-12), 0, 0)
+		_makePart({
+			name = "PrestigeBezel",
+			size = Vector3.new(6.2, 4.4, 0.55),
+			cf = screenMountCF,
+			color = steelDark,
+			material = Enum.Material.Metal,
+			parent = procPrestige,
+		})
+		_makePart({
+			name = "PrestigeGoldCrown",
+			size = Vector3.new(6.4, 0.3, 0.68),
+			cf = screenMountCF * CFrame.new(0, 2.3, 0),
+			color = BOSS_RUSH_STAGE1_COLOR,
+			material = Enum.Material.Neon,
+			parent = procPrestige,
+			canCollide = false,
+		})
+
+		-- Screen direkt unter root Model (außerhalb von _hideModelParts)
+		local prestigeScreen = _makePart({
+			name = "Screen",
+			size = Vector3.new(5.7, 3.9, 0.14),
+			cf = screenMountCF * CFrame.new(0, 0, -0.32),
+			color = Color3.fromRGB(12, 16, 26),
+			material = Enum.Material.SmoothPlastic,
+			parent = prestigeModel,
+			canCollide = false,
+		})
+		prestigeScreen.CanQuery = false
+
+		local prestigeLight = Instance.new("PointLight")
+		prestigeLight.Name = "PrestigeSeasonLight"
+		prestigeLight.Color = BOSS_RUSH_STAGE1_COLOR
+		prestigeLight.Brightness = 1.6
+		prestigeLight.Range = 16
+		prestigeLight.Parent = prestigeScreen
+
+		local prestigeGui = Instance.new("SurfaceGui")
+		prestigeGui.Name = "PrestigeSeasonGui"
+		prestigeGui.Face = Enum.NormalId.Front
+		prestigeGui.LightInfluence = 0
+		prestigeGui.SizingMode = Enum.SurfaceGuiSizingMode.PixelsPerStud
+		prestigeGui.PixelsPerStud = 64
+		prestigeGui.Parent = prestigeScreen
+
+		local rootBg = Instance.new("Frame")
+		rootBg.Name = "RootBackground"
+		rootBg.Size = UDim2.fromScale(1, 1)
+		rootBg.BackgroundColor3 = Color3.fromRGB(10, 14, 24)
+		rootBg.BorderSizePixel = 0
+		rootBg.Parent = prestigeGui
+
+		local rootStroke = Instance.new("UIStroke")
+		rootStroke.Color = BOSS_RUSH_STAGE1_COLOR
+		rootStroke.Thickness = 4
+		rootStroke.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+		rootStroke.Parent = rootBg
+
+		local rootPad = Instance.new("UIPadding")
+		rootPad.PaddingTop = UDim.new(0, 8)
+		rootPad.PaddingBottom = UDim.new(0, 8)
+		rootPad.PaddingLeft = UDim.new(0, 12)
+		rootPad.PaddingRight = UDim.new(0, 12)
+		rootPad.Parent = rootBg
+
+		local titleLbl = Instance.new("TextLabel")
+		titleLbl.Name = "TitleLabel"
+		titleLbl.Size = UDim2.fromScale(1, 0.13)
+		titleLbl.BackgroundTransparency = 1
+		titleLbl.Font = Enum.Font.GothamBold
+		titleLbl.Text = "★ PRESTIGE SEASON BOARD"
+		titleLbl.TextColor3 = BOSS_RUSH_STAGE1_COLOR
+		titleLbl.TextScaled = true
+		titleLbl.Parent = rootBg
+
+		local rushHeaderLbl = Instance.new("TextLabel")
+		rushHeaderLbl.Name = "BossRushStatusHeader"
+		rushHeaderLbl.Position = UDim2.fromScale(0, 0.14)
+		rushHeaderLbl.Size = UDim2.fromScale(1, 0.11)
+		rushHeaderLbl.BackgroundColor3 = Color3.fromRGB(20, 26, 40)
+		rushHeaderLbl.BorderSizePixel = 0
+		rushHeaderLbl.Font = Enum.Font.GothamBold
+		rushHeaderLbl.Text = "◆ BOSS RUSH: STANDBY"
+		rushHeaderLbl.TextColor3 = Color3.fromRGB(110, 230, 255)
+		rushHeaderLbl.TextScaled = true
+		rushHeaderLbl.Parent = rootBg
+
+		local headerCorner = Instance.new("UICorner")
+		headerCorner.CornerRadius = UDim.new(0, 5)
+		headerCorner.Parent = rushHeaderLbl
+
+		local rowsContainer = Instance.new("Frame")
+		rowsContainer.Name = "RowsContainer"
+		rowsContainer.Position = UDim2.fromScale(0, 0.28)
+		rowsContainer.Size = UDim2.fromScale(1, 0.72)
+		rowsContainer.BackgroundTransparency = 1
+		rowsContainer.Parent = rootBg
+
+		local listLayout = Instance.new("UIListLayout")
+		listLayout.Padding = UDim.new(0, 4)
+		listLayout.SortOrder = Enum.SortOrder.LayoutOrder
+		listLayout.Parent = rowsContainer
+
+		local rowRefs: { PrestigeSeasonRowRefs } = {}
+		for rIdx = 1, 5 do
+			local rowFrame = Instance.new("Frame")
+			rowFrame.Name = "PrestigeRow_" .. tostring(rIdx)
+			rowFrame.LayoutOrder = rIdx
+			rowFrame.Size = UDim2.fromScale(1, 0.18)
+			rowFrame.BackgroundColor3 = Color3.fromRGB(16, 24, 38)
+			rowFrame.BorderSizePixel = 0
+			rowFrame.Parent = rowsContainer
+
+			local rowCorner = Instance.new("UICorner")
+			rowCorner.CornerRadius = UDim.new(0, 5)
+			rowCorner.Parent = rowFrame
+
+			local rankLbl = Instance.new("TextLabel")
+			rankLbl.Name = "RankLabel"
+			rankLbl.Position = UDim2.fromScale(0.02, 0.08)
+			rankLbl.Size = UDim2.fromScale(0.12, 0.84)
+			rankLbl.BackgroundTransparency = 1
+			rankLbl.Font = Enum.Font.GothamBold
+			rankLbl.Text = string.format("#%d", rIdx)
+			rankLbl.TextColor3 = if rIdx == 1
+				then Color3.fromRGB(255, 215, 75)
+				elseif rIdx == 2 then Color3.fromRGB(210, 222, 238)
+				elseif rIdx == 3 then Color3.fromRGB(218, 145, 78)
+				else Color3.fromRGB(150, 200, 230)
+			rankLbl.TextScaled = true
+			rankLbl.Parent = rowFrame
+
+			local nameLbl = Instance.new("TextLabel")
+			nameLbl.Name = "NameLabel"
+			nameLbl.Position = UDim2.fromScale(0.15, 0.08)
+			nameLbl.Size = UDim2.fromScale(0.55, 0.84)
+			nameLbl.BackgroundTransparency = 1
+			nameLbl.Font = Enum.Font.GothamBold
+			nameLbl.Text = "-"
+			nameLbl.TextColor3 = Color3.fromRGB(235, 244, 255)
+			nameLbl.TextXAlignment = Enum.TextXAlignment.Left
+			nameLbl.TextScaled = true
+			nameLbl.Parent = rowFrame
+
+			local scoreLbl = Instance.new("TextLabel")
+			scoreLbl.Name = "ScoreLabel"
+			scoreLbl.Position = UDim2.fromScale(0.71, 0.08)
+			scoreLbl.Size = UDim2.fromScale(0.27, 0.84)
+			scoreLbl.BackgroundTransparency = 1
+			scoreLbl.Font = Enum.Font.GothamBold
+			scoreLbl.Text = "0 PTS"
+			scoreLbl.TextColor3 = Color3.fromRGB(255, 215, 75)
+			scoreLbl.TextXAlignment = Enum.TextXAlignment.Right
+			scoreLbl.TextScaled = true
+			scoreLbl.Parent = rowFrame
+
+			table.insert(rowRefs, {
+				rowFrame = rowFrame,
+				rankLabel = rankLbl,
+				nameLabel = nameLbl,
+				scoreLabel = scoreLbl,
+			})
+		end
+
+		local emptyLbl = Instance.new("TextLabel")
+		emptyLbl.Name = "EmptyLabel"
+		emptyLbl.Position = UDim2.fromScale(0, 0.42)
+		emptyLbl.Size = UDim2.fromScale(1, 0.32)
+		emptyLbl.BackgroundTransparency = 1
+		emptyLbl.Font = Enum.Font.GothamBold
+		emptyLbl.Text = "KEINE SAISON-DATEN"
+		emptyLbl.TextColor3 = Color3.fromRGB(160, 205, 235)
+		emptyLbl.TextScaled = true
+		emptyLbl.Visible = false
+		emptyLbl.Parent = rootBg
+
+		_prestigeSeasonRefs = {
+			rushHeaderLabel = rushHeaderLbl,
+			rows = rowRefs,
+			emptyLabel = emptyLbl,
+			rootStroke = rootStroke,
+			light = prestigeLight,
+		}
+
+		local prestigePrompt = Instance.new("ProximityPrompt")
+		prestigePrompt.Name = "PrestigeSeasonPrompt"
+		prestigePrompt.ActionText = "Boss-Rush & Rang prüfen"
+		prestigePrompt.ObjectText = "Prestige Season Terminal"
+		prestigePrompt.MaxActivationDistance = 12
+		prestigePrompt.HoldDuration = 0
+		prestigePrompt.RequiresLineOfSight = false
+		prestigePrompt.Parent = prestigeScreen
+		local anchorPos = prestigeScreen.Position
+		prestigePrompt.Triggered:Connect(function(player: Player)
+			if not SecurityAudit.isAlive(player) then
+				return
+			end
+			if not _prestigeSeasonLimiter.consume(player) then
+				return
+			end
+			if not SecurityAudit.isWithinDistance(player, anchorPos, 16, "PrestigeSeasonTerminal") then
+				return
+			end
+			if _prestigeSeasonCallback then
+				_prestigeSeasonCallback(player)
+			end
+		end)
+
+		local obeliskAssetName = (AssetRegistry.NAMES :: any).PrestigeSeasonObelisk
+		if type(obeliskAssetName) == "string" and AssetRegistry.cloneVisual(obeliskAssetName, prestigeTermCF, prestigeModel) then
+			_hideModelParts(procPrestige)
+		end
+	end
 end
 
 local function _hideDefaultBaseplate(): ()
@@ -7202,6 +7485,175 @@ local function _buildWorld(): ()
 			prompt = prompt,
 		})
 	end
+
+	-- Overhaul 46: PitBossRushBeacon_1..2 & ApexBossRushGate am Arena-Portal
+	table.clear(_bossRushLandmarks)
+	local portalY = TitanConfig.DOCK_HEIGHT
+	local portalZ = -108
+
+	-- ApexBossRushGate (überspannt den nördlichen Arena-Zugang)
+	do
+		local gateCF = CFrame.new(0, portalY, portalZ)
+		local gateModel = Instance.new("Model")
+		gateModel.Name = "ApexBossRushGate"
+		gateModel.Parent = arena
+
+		local procGate = Instance.new("Model")
+		procGate.Name = "ProceduralApexBossRushGate"
+		procGate.Parent = gateModel
+
+		local gateEmitters: { BasePart } = {}
+		local gateLights: { PointLight } = {}
+
+		for sideIdx, gx in ipairs({ -9.5, 9.5 }) do
+			_makePart({
+				name = "GatePlinth_" .. tostring(sideIdx),
+				size = Vector3.new(3.2, 1.0, 3.4),
+				cf = gateCF * CFrame.new(gx, 0.5, 0),
+				color = Color3.fromRGB(28, 33, 42),
+				material = Enum.Material.DiamondPlate,
+				parent = procGate,
+			})
+			_makePart({
+				name = "GatePillar_" .. tostring(sideIdx),
+				size = Vector3.new(2.2, 13.0, 2.4),
+				cf = gateCF * CFrame.new(gx, 7.5, 0),
+				color = Color3.fromRGB(48, 56, 68),
+				material = Enum.Material.Metal,
+				parent = procGate,
+			})
+			local ring = _makePart({
+				name = "GateEmitterRing_" .. tostring(sideIdx),
+				size = Vector3.new(0.45, 3.2, 3.2),
+				cf = gateCF * CFrame.new(gx, 11.2, 0) * CFrame.Angles(0, 0, math.rad(90)),
+				color = BOSS_RUSH_IDLE_COLOR,
+				material = Enum.Material.Neon,
+				parent = procGate,
+				canCollide = false,
+				shape = Enum.PartType.Cylinder,
+			})
+			ring.CanQuery = false
+			table.insert(gateEmitters, ring)
+		end
+
+		_makePart({
+			name = "GateHeaderBeam",
+			size = Vector3.new(22.0, 1.8, 2.8),
+			cf = gateCF * CFrame.new(0, 14.2, 0),
+			color = Color3.fromRGB(32, 38, 48),
+			material = Enum.Material.Metal,
+			parent = procGate,
+		})
+		local crownEmitter = _makePart({
+			name = "GateCrownRing",
+			size = Vector3.new(16.5, 0.42, 0.55),
+			cf = gateCF * CFrame.new(0, 15.25, 0),
+			color = BOSS_RUSH_IDLE_COLOR,
+			material = Enum.Material.Neon,
+			parent = gateModel,
+			canCollide = false,
+		})
+		crownEmitter.CanQuery = false
+		table.insert(gateEmitters, crownEmitter)
+
+		local gateLight = Instance.new("PointLight")
+		gateLight.Name = "ApexBossRushGateLight"
+		gateLight.Color = BOSS_RUSH_IDLE_COLOR
+		gateLight.Brightness = 1.6
+		gateLight.Range = 28
+		gateLight.Parent = crownEmitter
+		table.insert(gateLights, gateLight)
+
+		local gateAssetName = (AssetRegistry.NAMES :: any).ApexBossRushGate
+		if type(gateAssetName) == "string" then
+			local clonedGate = AssetRegistry.cloneVisual(gateAssetName, gateCF, gateModel)
+			if clonedGate then
+				_hideModelParts(procGate)
+				for _, desc in ipairs(clonedGate:GetDescendants()) do
+					if desc:IsA("BasePart") and desc.Material == Enum.Material.Neon then
+						table.insert(gateEmitters, desc)
+					end
+				end
+			end
+		end
+
+		table.insert(_bossRushLandmarks, {
+			emitters = gateEmitters,
+			lights = gateLights,
+		})
+	end
+
+	-- PitBossRushBeacon_1 & PitBossRushBeacon_2 (flankieren das Arena-Portal)
+	for beaconIdx, bx in ipairs({ -14.2, 14.2 }) do
+		local beaconCF = CFrame.new(bx, portalY, portalZ + 2.2)
+		local beaconModel = Instance.new("Model")
+		beaconModel.Name = "PitBossRushBeacon_" .. tostring(beaconIdx)
+		beaconModel.Parent = arena
+
+		local procBeacon = Instance.new("Model")
+		procBeacon.Name = "ProceduralPitBossRushBeacon_" .. tostring(beaconIdx)
+		procBeacon.Parent = beaconModel
+
+		local beaconEmitters: { BasePart } = {}
+		local beaconLights: { PointLight } = {}
+
+		_makePart({
+			name = "BeaconPlinth",
+			size = Vector3.new(3.6, 0.8, 3.6),
+			cf = beaconCF * CFrame.new(0, 0.4, 0),
+			color = Color3.fromRGB(30, 35, 44),
+			material = Enum.Material.DiamondPlate,
+			parent = procBeacon,
+		})
+		_makePart({
+			name = "BeaconMast",
+			size = Vector3.new(1.6, 8.6, 1.6),
+			cf = beaconCF * CFrame.new(0, 5.1, 0),
+			color = Color3.fromRGB(50, 58, 70),
+			material = Enum.Material.Metal,
+			parent = procBeacon,
+		})
+		for ringIdx, ry in ipairs({ 6.4, 8.4, 10.0 }) do
+			local ring = _makePart({
+				name = "BeaconEmitterRing_" .. tostring(ringIdx),
+				size = Vector3.new(0.38, 2.7 - (ringIdx - 1) * 0.35, 2.7 - (ringIdx - 1) * 0.35),
+				cf = beaconCF * CFrame.new(0, ry, 0) * CFrame.Angles(0, 0, math.rad(90)),
+				color = BOSS_RUSH_IDLE_COLOR,
+				material = Enum.Material.Neon,
+				parent = beaconModel,
+				canCollide = false,
+				shape = Enum.PartType.Cylinder,
+			})
+			ring.CanQuery = false
+			table.insert(beaconEmitters, ring)
+		end
+
+		local beaconLight = Instance.new("PointLight")
+		beaconLight.Name = "BossRushBeaconLight"
+		beaconLight.Color = BOSS_RUSH_IDLE_COLOR
+		beaconLight.Brightness = 1.5
+		beaconLight.Range = 24
+		beaconLight.Parent = beaconEmitters[#beaconEmitters]
+		table.insert(beaconLights, beaconLight)
+
+		local beaconAssetName = (AssetRegistry.NAMES :: any).BossRushBeacon
+		if type(beaconAssetName) == "string" then
+			local clonedBeacon = AssetRegistry.cloneVisual(beaconAssetName, beaconCF, beaconModel)
+			if clonedBeacon then
+				_hideModelParts(procBeacon)
+				for _, desc in ipairs(clonedBeacon:GetDescendants()) do
+					if desc:IsA("BasePart") and desc.Material == Enum.Material.Neon then
+						table.insert(beaconEmitters, desc)
+					end
+				end
+			end
+		end
+
+		table.insert(_bossRushLandmarks, {
+			emitters = beaconEmitters,
+			lights = beaconLights,
+		})
+	end
 end
 
 function WorldBuilderService.setAerialBoosterRingHandler(handler: (Player, BasePart) -> ()): ()
@@ -8099,11 +8551,106 @@ function WorldBuilderService.setEndgameCounterNodeState(mode: EndgameCounterNode
 	end
 end
 
+function WorldBuilderService.setPrestigeSeasonCallback(cb: ((Player) -> ())?): ()
+	_prestigeSeasonCallback = cb
+end
+
+function WorldBuilderService.updatePrestigeSeasonBoard(entries: { PrestigeSeasonEntry }, rushStatus: string?): ()
+	local refs = _prestigeSeasonRefs
+	if not refs then
+		return
+	end
+
+	if rushStatus and refs.rushHeaderLabel.Parent then
+		refs.rushHeaderLabel.Text = rushStatus
+	end
+
+	local count = math.min(#refs.rows, #entries)
+	refs.emptyLabel.Visible = (count == 0)
+
+	for idx, row in ipairs(refs.rows) do
+		local entry = entries[idx]
+		if entry then
+			row.rowFrame.Visible = true
+			row.nameLabel.Text = entry.name
+			row.scoreLabel.Text = string.format("%d PTS", math.floor(math.max(0, entry.score)))
+		else
+			row.rowFrame.Visible = false
+		end
+	end
+end
+
+function WorldBuilderService.setBossRushWorldState(mode: BossRushWorldMode): ()
+	_bossRushWorldMode = mode
+	local color: Color3
+	local brightness: number
+	local range: number
+	local statusHeader: string
+
+	if mode == "Stage1" then
+		color = BOSS_RUSH_STAGE1_COLOR
+		brightness = 2.8
+		range = 32
+		statusHeader = "★ BOSS RUSH 1/3 — +35% CASH"
+	elseif mode == "Stage2" then
+		color = BOSS_RUSH_STAGE2_COLOR
+		brightness = 3.2
+		range = 36
+		statusHeader = "⚡ BOSS RUSH 2/3 — +35% CASH"
+	elseif mode == "Stage3" then
+		color = BOSS_RUSH_STAGE3_COLOR
+		brightness = 3.8
+		range = 42
+		statusHeader = "★ BOSS RUSH 3/3 — FINALE +35% CASH"
+	elseif mode == "Victory" then
+		color = BOSS_RUSH_VICTORY_COLOR
+		brightness = 3.4
+		range = 38
+		statusHeader = "✓ BOSS RUSH SIEG — PRESTIGE BONUS!"
+	else
+		color = BOSS_RUSH_IDLE_COLOR
+		brightness = 1.5
+		range = 24
+		statusHeader = "◆ BOSS RUSH: STANDBY"
+	end
+
+	for _, entry in ipairs(_bossRushLandmarks) do
+		for _, emitter in ipairs(entry.emitters) do
+			if emitter.Parent then
+				emitter.Color = color
+			end
+		end
+		for _, light in ipairs(entry.lights) do
+			if light.Parent then
+				light.Color = color
+				light.Brightness = brightness
+				light.Range = range
+			end
+		end
+	end
+
+	local refs = _prestigeSeasonRefs
+	if refs then
+		if refs.rushHeaderLabel.Parent then
+			refs.rushHeaderLabel.Text = statusHeader
+			refs.rushHeaderLabel.TextColor3 = color
+		end
+		if refs.rootStroke.Parent then
+			refs.rootStroke.Color = color
+		end
+		if refs.light.Parent then
+			refs.light.Color = color
+			refs.light.Brightness = if mode == "Idle" then 1.6 else 2.6
+		end
+	end
+end
+
 function WorldBuilderService.init(): ()
 	_buildWorld()
 	WorldBuilderService.setRailgunCapacitorState("Ready")
 	WorldBuilderService.updateTelemetryConsoleDisplay({})
 	WorldBuilderService.updateContractTerminalDisplay({})
+	WorldBuilderService.setBossRushWorldState("Idle")
 
 	-- Säure-Pegel, Schaden, Hazard-Sirens & Resonance-Node-Pulse Loop
 	RunService.Heartbeat:Connect(function(dt: number)
@@ -8190,6 +8737,31 @@ function WorldBuilderService.init(): ()
 				if entry.light.Parent then
 					entry.light.Color = pulseColor
 					entry.light.Brightness = pulseBrightness
+				end
+			end
+		end
+		if _bossRushWorldMode == "Stage1" or _bossRushWorldMode == "Stage2" or _bossRushWorldMode == "Stage3" then
+			local alpha = 0.5 + 0.5 * math.sin(os.clock() * (if _bossRushWorldMode == "Stage3" then 10 else 6))
+			local baseColor = if _bossRushWorldMode == "Stage2"
+				then BOSS_RUSH_STAGE2_COLOR
+				elseif _bossRushWorldMode == "Stage3" then BOSS_RUSH_STAGE3_COLOR
+				else BOSS_RUSH_STAGE1_COLOR
+			local targetColor = if _bossRushWorldMode == "Stage3"
+				then Color3.fromRGB(0, 235, 255)
+				else Color3.fromRGB(255, 255, 255)
+			local pulseColor = baseColor:Lerp(targetColor, alpha * 0.45)
+			local pulseBrightness = 2.6 + alpha * 1.6
+			for _, entry in ipairs(_bossRushLandmarks) do
+				for _, emitter in ipairs(entry.emitters) do
+					if emitter.Parent then
+						emitter.Color = pulseColor
+					end
+				end
+				for _, light in ipairs(entry.lights) do
+					if light.Parent then
+						light.Color = pulseColor
+						light.Brightness = pulseBrightness
+					end
 				end
 			end
 		end
@@ -8298,6 +8870,7 @@ function WorldBuilderService.init(): ()
 		_contractTerminalLimiter.clear(player)
 		_monumentPrestigeLimiter.clear(player)
 		_endgameCounterLimiter.clear(player)
+		_prestigeSeasonLimiter.clear(player)
 	end)
 end
 

@@ -34,6 +34,7 @@ player_removing_cleanup: true
 - [[AdminTestService]]
 - [[AnomalyService]]
 - [[AuctionService]]
+- [[BossRushService]]
 - [[BountyService]]
 - [[CarryService]]
 - [[CompanionDroneService]]

@@ -3,12 +3,12 @@ tags: [client, controller]
 layer: client
 status: active
 source: src/client/controllers/AudioEngineController.luau
-loc: 1519
+loc: 1651
 ---
 
 # AudioEngineController
 
-> **Layer:** Client Controller | **Source:** `src/client/controllers/AudioEngineController.luau` | **LOC:** 1519 | **Dashboard:** [[00_Dashboard]]
+> **Layer:** Client Controller | **Source:** `src/client/controllers/AudioEngineController.luau` | **LOC:** 1651 | **Dashboard:** [[00_Dashboard]]
 
 ## Dependencies (`require`)
 
@@ -58,5 +58,8 @@ loc: 1519
 - `AudioEngineController.playVoidPullTelegraph()`
 - `AudioEngineController.playSolarFlareSweepTelegraph()`
 - `AudioEngineController.playEndgameCounterDisrupt()`
+- `AudioEngineController.playBossRushStart()`
+- `AudioEngineController.playBossRushStageEscalation()`
+- `AudioEngineController.playBossRushVictory()`
 - `AudioEngineController.init()`
 

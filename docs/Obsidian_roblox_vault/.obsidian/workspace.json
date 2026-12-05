@@ -205,6 +205,7 @@
   },
   "active": "57d09ff2ebf916f1",
   "lastOpenFiles": [
+    "01_Services/BossRushService.md",
     "03_Remotes/ClaimPassTier.md",
     "03_Remotes/ClaimDailyReward.md",
     "03_Remotes/ClaimContract.md",
@@ -230,7 +231,6 @@
     "02_Controllers_UI/MainHud.md",
     "02_Controllers_UI/IndexModal.md",
     "02_Controllers_UI/DailyRewardModal.md",
-    "02_Controllers_UI/CustomizationModal.md",
     "Unbenannt"
   ]
 }
