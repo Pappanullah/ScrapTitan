@@ -8,6 +8,7 @@ local TweenService = game:GetService("TweenService")
 local Workspace = game:GetService("Workspace")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
+local AsphaltAudioAssets = require(Shared:WaitForChild("config"):WaitForChild("AsphaltAudioAssets"))
 local Remotes = require(Shared:WaitForChild("network"):WaitForChild("Remotes"))
 
 local AudioEngineController = {}
@@ -1268,7 +1269,23 @@ function AudioEngineController.playVoidPullTelegraph(position: Vector3?): ()
 
 	AudioEngineController.pulseHaptic(0.45, 0.16)
 
-	-- Deep void hum via bass.wav at lower pitch (built-in rbxasset://sounds/ only)
+	local soundId = AsphaltAudioAssets.resolveSoundId("VoidPull", SOUND_BASS)
+	if soundId ~= SOUND_BASS then
+		_playTweened2DSound("VoidPullDeepHum", soundId, 0.62, 1.0, 0.92, 1.4, 2.3, {
+			reverbWetLevel = -6,
+		})
+		if position then
+			_playSpatial3DSound(position, soundId, 0.58, 0.96, 16, 210, 2.3, {
+				endPitch = 0.88,
+				endVolume = 0.12,
+				tweenDuration = 1.4,
+				reverbWetLevel = -6,
+			})
+		end
+		return
+	end
+
+	-- Fallback: Deep void hum via bass.wav at lower pitch (built-in rbxasset://sounds/ only)
 	_playTweened2DSound("VoidPullDeepHum", SOUND_BASS, 0.56, 0.46, 0.24, 0.85, 1.75, {
 		distortionLevel = 0.22,
 		pitchOctave = 0.52,
@@ -1293,7 +1310,23 @@ function AudioEngineController.playSolarFlareSweepTelegraph(position: Vector3?):
 
 	AudioEngineController.pulseHaptic(0.55, 0.18)
 
-	-- Solar ignition sweep via Launching rocket.wav (built-in rbxasset://sounds/ only)
+	local soundId = AsphaltAudioAssets.resolveSoundId("SolarFlare", SOUND_ROCKET)
+	if soundId ~= SOUND_ROCKET then
+		_playTweened2DSound("SolarFlareIgnitionSweep", soundId, 0.56, 1.0, 1.05, 1.2, 1.9, {
+			reverbWetLevel = -6,
+		})
+		if position then
+			_playSpatial3DSound(position, soundId, 0.54, 1.0, 18, 220, 1.9, {
+				endPitch = 1.06,
+				endVolume = 0.10,
+				tweenDuration = 1.2,
+				reverbWetLevel = -6,
+			})
+		end
+		return
+	end
+
+	-- Fallback: Solar ignition sweep via Launching rocket.wav (built-in rbxasset://sounds/ only)
 	_playTweened2DSound("SolarFlareIgnitionSweep", SOUND_ROCKET, 0.44, 0.56, 1.32, 0.78, 1.55, {
 		distortionLevel = 0.18,
 		reverbWetLevel = -5,
@@ -1316,7 +1349,15 @@ function AudioEngineController.playEndgameCounterDisrupt(): ()
 
 	AudioEngineController.pulseHaptic(0.78, 0.20)
 
-	-- Counter-Strike disrupt chime: electronicpingshort.wav + collide.wav (built-in rbxasset://sounds/ only)
+	local soundId = AsphaltAudioAssets.resolveSoundId("CounterStrike", SOUND_PING)
+	if soundId ~= SOUND_PING then
+		_playTweened2DSound("EndgameCounterDisruptChime", soundId, 0.60, 1.0, 1.02, 0.8, 1.45, {
+			reverbWetLevel = -5,
+		})
+		return
+	end
+
+	-- Fallback: Counter-Strike disrupt chime: electronicpingshort.wav + collide.wav (built-in rbxasset://sounds/ only)
 	_playTweened2DSound("EndgameCounterDisruptChime", SOUND_PING, 0.42, 1.65, 2.55, 0.26, 0.85, {
 		reverbWetLevel = -4,
 	})
@@ -1341,7 +1382,16 @@ function AudioEngineController.playBossRushStart(stage: number): ()
 	local clampedStage = math.clamp(math.floor(stage), 1, 3)
 	AudioEngineController.pulseHaptic(0.62 + (clampedStage - 1) * 0.14, 0.24)
 
-	-- Boss Rush launch: bass.wav + Launching rocket.wav with escalating pitch by stage (built-in rbxasset://sounds/ only)
+	local soundId = AsphaltAudioAssets.resolveSoundId("BossRushHorn", SOUND_BASS)
+	if soundId ~= SOUND_BASS then
+		local hornPitch = 0.96 + (clampedStage - 1) * 0.06
+		_playTweened2DSound("BossRushStartHorn", soundId, 0.68, hornPitch, hornPitch * 0.94, 1.6, 2.7, {
+			reverbWetLevel = -4,
+		})
+		return
+	end
+
+	-- Fallback: Boss Rush launch: bass.wav + Launching rocket.wav with escalating pitch by stage (built-in rbxasset://sounds/ only)
 	local bassStartPitch = 0.54 + (clampedStage - 1) * 0.12
 	local bassEndPitch = 0.34 + (clampedStage - 1) * 0.08
 	local rocketStartPitch = 0.72 + (clampedStage - 1) * 0.20

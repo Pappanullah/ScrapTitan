@@ -60,4 +60,4 @@ MainHud.init(
 	end
 )
 
-print(string.format("[ScrapTitan/Client] %s v%s — Overhaul 48 PBR Status SettingsModal, CI Automation & 99 Blender Assets bereit.", GameInfo.NAME, GameInfo.VERSION))
+print(string.format("[ScrapTitan/Client] %s v%s — Overhaul 49 Milestone 100, Asphalt Industrial SFX & Lune Unit-Test-Suite bereit.", GameInfo.NAME, GameInfo.VERSION))

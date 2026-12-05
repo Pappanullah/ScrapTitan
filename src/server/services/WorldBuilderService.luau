@@ -3692,6 +3692,165 @@ local function _buildBlackMarketHub(arena: Folder): ()
 				_hideModelParts(procTrophy)
 			end
 		end
+
+		-- Overhaul 49: 100. Hero-Asset ScrapTitanCenturyCore am Bazaar/Arena-Overlook (ohne Kollision mit ApexTrophyCore)
+		do
+			local centuryBasePos = Vector3.new(18.0, hubTopY, TitanConfig.HUB_Z + 18.0)
+			local centuryBaseCF = CFrame.lookAt(centuryBasePos, Vector3.new(18.0, hubTopY, TitanConfig.HUB_Z + 32.0))
+			local centuryModel = Instance.new("Model")
+			centuryModel.Name = "ScrapTitanCenturyCore"
+			centuryModel.Parent = hub
+
+			local centuryPlinth = _makePart({
+				name = "CenturyCorePlinthBase",
+				size = Vector3.new(4.2, 0.9, 4.2),
+				cf = centuryBaseCF * CFrame.new(0, 0.45, 0),
+				color = steelDark,
+				material = Enum.Material.DiamondPlate,
+				parent = centuryModel,
+			})
+			_makePart({
+				name = "CenturyCorePlinthCollar",
+				size = Vector3.new(3.4, 0.45, 3.4),
+				cf = centuryBaseCF * CFrame.new(0, 1.125, 0),
+				color = brassAccent,
+				material = Enum.Material.Metal,
+				parent = centuryModel,
+			})
+
+			local centuryGoldLight = Instance.new("PointLight")
+			centuryGoldLight.Name = "CenturyCoreGoldLight"
+			centuryGoldLight.Color = Color3.fromRGB(255, 205, 85)
+			centuryGoldLight.Brightness = 1.4
+			centuryGoldLight.Range = 18
+			centuryGoldLight.Parent = centuryPlinth
+
+			local centuryCoreCF = centuryBaseCF * CFrame.new(0, 1.35, 0)
+			local procCore = Instance.new("Model")
+			procCore.Name = "ProceduralScrapTitanCenturyCore"
+			procCore.Parent = centuryModel
+
+			_makePart({
+				name = "CenturyObeliskBase",
+				size = Vector3.new(2.4, 0.4, 2.4),
+				cf = centuryCoreCF * CFrame.new(0, 0.2, 0),
+				color = steelMid,
+				material = Enum.Material.Metal,
+				parent = procCore,
+			})
+			_makePart({
+				name = "CenturyObeliskShaft",
+				size = Vector3.new(1.2, 4.2, 1.2),
+				cf = centuryCoreCF * CFrame.new(0, 2.5, 0) * CFrame.Angles(0, math.rad(45), 0),
+				color = Color3.fromRGB(0, 235, 255),
+				material = Enum.Material.Neon,
+				parent = procCore,
+				canCollide = false,
+			})
+			for ringIdx = 1, 2 do
+				local ringY = 1.6 + (ringIdx - 1) * 1.5
+				local ringPart = _makePart({
+					name = "CenturyContainmentRing_" .. tostring(ringIdx),
+					size = Vector3.new(2.8 - (ringIdx - 1) * 0.4, 0.26, 2.8 - (ringIdx - 1) * 0.4),
+					cf = centuryCoreCF * CFrame.new(0, ringY, 0),
+					color = Color3.fromRGB(255, 205, 78),
+					material = Enum.Material.Neon,
+					parent = procCore,
+					canCollide = false,
+				})
+				ringPart.CanQuery = false
+			end
+			for finIdx = 1, 4 do
+				local finAngle = ((finIdx - 1) / 4) * math.pi * 2
+				local finCF = centuryCoreCF * CFrame.Angles(0, finAngle, 0) * CFrame.new(0, 2.2, 1.25)
+				_makePart({
+					name = "CenturyCoolingFin_" .. tostring(finIdx),
+					size = Vector3.new(0.28, 3.2, 0.58),
+					cf = finCF,
+					color = brassAccent,
+					material = Enum.Material.Metal,
+					parent = procCore,
+					canCollide = false,
+				})
+			end
+
+			local centuryCyanAnchor = _makePart({
+				name = "CenturyCoreCyanLightAnchor",
+				size = Vector3.new(0.3, 0.3, 0.3),
+				cf = centuryCoreCF * CFrame.new(0, 2.6, 0),
+				color = Color3.fromRGB(0, 235, 255),
+				material = Enum.Material.SmoothPlastic,
+				parent = centuryModel,
+				canCollide = false,
+				transparency = 1,
+			})
+			centuryCyanAnchor.CanQuery = false
+			local centuryCyanLight = Instance.new("PointLight")
+			centuryCyanLight.Name = "CenturyCoreCyanLight"
+			centuryCyanLight.Color = Color3.fromRGB(0, 235, 255)
+			centuryCyanLight.Brightness = 1.45
+			centuryCyanLight.Range = 16
+			centuryCyanLight.Parent = centuryCyanAnchor
+
+			if AssetRegistry.cloneVisual(AssetRegistry.NAMES.ScrapTitanCenturyCore, centuryCoreCF, centuryModel) then
+				_hideModelParts(procCore)
+			end
+
+			-- Root Screen part directly under ScrapTitanCenturyCore (outside _hideModelParts)
+			local centuryScreen = _makePart({
+				name = "Screen",
+				size = Vector3.new(3.4, 1.4, 0.14),
+				cf = centuryBaseCF * CFrame.new(0, 1.05, -2.25) * CFrame.Angles(math.rad(-14), 0, 0),
+				color = Color3.fromRGB(14, 18, 26),
+				material = Enum.Material.SmoothPlastic,
+				parent = centuryModel,
+				canCollide = false,
+			})
+			centuryScreen.CanQuery = false
+
+			local centuryGui = Instance.new("SurfaceGui")
+			centuryGui.Name = "CenturyCoreGui"
+			centuryGui.Face = Enum.NormalId.Front
+			centuryGui.LightInfluence = 0
+			centuryGui.SizingMode = Enum.SurfaceGuiSizingMode.PixelsPerStud
+			centuryGui.PixelsPerStud = 64
+			centuryGui.Parent = centuryScreen
+
+			local centuryFrame = Instance.new("Frame")
+			centuryFrame.Name = "CenturyCoreRoot"
+			centuryFrame.Size = UDim2.fromScale(1, 1)
+			centuryFrame.BackgroundColor3 = Color3.fromRGB(12, 16, 24)
+			centuryFrame.BorderSizePixel = 0
+			centuryFrame.Parent = centuryGui
+
+			local centuryStroke = Instance.new("UIStroke")
+			centuryStroke.Color = Color3.fromRGB(255, 205, 78)
+			centuryStroke.Thickness = 3
+			centuryStroke.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+			centuryStroke.Parent = centuryFrame
+
+			local milestoneLbl = Instance.new("TextLabel")
+			milestoneLbl.Name = "MilestoneLabel"
+			milestoneLbl.Size = UDim2.fromScale(0.92, 0.42)
+			milestoneLbl.Position = UDim2.fromScale(0.04, 0.08)
+			milestoneLbl.BackgroundTransparency = 1
+			milestoneLbl.Font = Enum.Font.GothamBlack
+			milestoneLbl.TextScaled = true
+			milestoneLbl.TextColor3 = Color3.fromRGB(255, 210, 75)
+			milestoneLbl.Text = "★ 100 PBR ASSETS"
+			milestoneLbl.Parent = centuryFrame
+
+			local titleLbl = Instance.new("TextLabel")
+			titleLbl.Name = "TitleLabel"
+			titleLbl.Size = UDim2.fromScale(0.92, 0.38)
+			titleLbl.Position = UDim2.fromScale(0.04, 0.54)
+			titleLbl.BackgroundTransparency = 1
+			titleLbl.Font = Enum.Font.GothamBold
+			titleLbl.TextScaled = true
+			titleLbl.TextColor3 = Color3.fromRGB(0, 235, 255)
+			titleLbl.Text = "SCRAP TITAN CENTURY CORE"
+			titleLbl.Parent = centuryFrame
+		end
 	end
 
 	-- Stand 5: Interaktives Weekly Contract Board Terminal (direkt neben Booth_Leaderboard)

@@ -3,14 +3,14 @@ tags: [service, server]
 layer: server
 status: active
 source: src/server/services/AdminTestService.luau
-loc: 715
+loc: 752
 security_audit: false
 player_removing_cleanup: false
 ---
 
 # AdminTestService
 
-> **Layer:** Server Service | **Source:** `src/server/services/AdminTestService.luau` | **LOC:** 715 | **Dashboard:** [[00_Dashboard]]
+> **Layer:** Server Service | **Source:** `src/server/services/AdminTestService.luau` | **LOC:** 752 | **Dashboard:** [[00_Dashboard]]
 
 ## Security & Lifecycle
 
@@ -19,6 +19,7 @@ player_removing_cleanup: false
 
 ## Dependencies (`require`)
 
+- [[AsphaltAudioAssets]]
 - [[AssetRegistry]]
 - [[AuctionService]]
 - [[BossRushService]]

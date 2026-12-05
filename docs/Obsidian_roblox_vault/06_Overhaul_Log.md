@@ -4,9 +4,14 @@ layer: docs
 status: active
 ---
 
-# ScrapTitan Overhaul Log (18–48)
+# ScrapTitan Overhaul Log (18–49)
 
-> Chronological architecture log of AAA Overhauls 18 through 48. Return to [[00_Dashboard]].
+> Chronological architecture log of AAA Overhauls 18 through 49. Return to [[00_Dashboard]].
+
+## Overhaul 49 — Milestone 100 Blender PBR Assets, Custom Asphalt Industrial SFX & Lune Unit-Test Suite
+- **Milestone 100 Blender PBR Asset & Landmark:** Modeled and exported `ScrapTitanCenturyCore.fbx` (`100` `.fbx` total, 100/100 parity in [[AssetRegistry]]), placed `ScrapTitanCenturyCore` in [[WorldBuilderService]] (Gold-Cyan `PointLight`s, `CenturyCoreGui` `LightInfluence = 0` outside `_hideModelParts`), and added Step `0n` (`O49_SMOKE_PASS`) in [[AdminTestService]].
+- **Custom Asphalt Industrial SFX:** Synthesized 4 Ogg Vorbis SFX (`sfx_void_pull.ogg`, `sfx_solar_flare.ogg`, `sfx_counter_strike.ogg`, `sfx_boss_rush_horn.ogg`), uploaded 4/4 via `asphalt sync cloud`, created [[AsphaltAudioAssets]] (`resolveSoundId` fallback), and wired into [[AudioEngineController]].
+- **Lune Sub-Second Unit-Test Suite:** Added `tests/run_all.luau` (`lune run tests/run_all.luau`, 6/6 invariant checks) and integrated into `tools/release_gate.ps1` & `.github/workflows/ci.yml`.
 
 ## Overhaul 48 — AAA PBR MaterialService, Asphalt Pipeline, Release Gate CI & 99 Blender PBR Assets
 - **AAA PBR MaterialService & Asphalt Open Cloud:** Added [[AsphaltPbrAssets]] (`16` verified 1024x1024 PBR texture IDs) and [[PbrMaterialService]] creating 4 `MaterialVariant`s (`ScrapGunmetal`, `ScrapRustedPlate`, `ScrapHazardStripes`, `ScrapIndustrialGrate`) + global `SetBaseMaterialOverride`s before [[WorldBuilderService]] init, plus `ScrapIndustrialGrate` on `DockBridgeSpan_*` and Pit-Catwalk decks and `O48_SMOKE_PASS` in [[AdminTestService]].

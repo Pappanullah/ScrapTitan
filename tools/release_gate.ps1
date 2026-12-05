@@ -143,18 +143,20 @@ try {
         }
     }
 
-    # 8. Run lune tests if tests/run_all.luau exists and lune is in PATH
+    # 8. Run lune tests (tests/run_all.luau)
     $TestEntry = Join-Path $RepoRoot "tests\run_all.luau"
-    if (Test-Path $TestEntry) {
+    if (-not (Test-Path $TestEntry)) {
+        Add-Failure "Missing $TestEntry"
+    } else {
         $LuneCmd = Get-Command lune -ErrorAction SilentlyContinue
-        if ($LuneCmd) {
+        if (-not $LuneCmd) {
+            Add-Failure "lune not found in PATH"
+        } else {
             Write-Host "[INFO] Running lune run tests/run_all.luau..."
             & lune run tests/run_all.luau
             if ($LASTEXITCODE -ne 0) {
                 Add-Failure "lune run tests/run_all.luau failed with exit code $LASTEXITCODE"
             }
-        } else {
-            Write-Host "[WARN] tests/run_all.luau exists but lune is not in PATH" -ForegroundColor Yellow
         }
     }
 

@@ -3,15 +3,16 @@ tags: [client, controller]
 layer: client
 status: active
 source: src/client/controllers/AudioEngineController.luau
-loc: 1651
+loc: 1701
 ---
 
 # AudioEngineController
 
-> **Layer:** Client Controller | **Source:** `src/client/controllers/AudioEngineController.luau` | **LOC:** 1651 | **Dashboard:** [[00_Dashboard]]
+> **Layer:** Client Controller | **Source:** `src/client/controllers/AudioEngineController.luau` | **LOC:** 1701 | **Dashboard:** [[00_Dashboard]]
 
 ## Dependencies (`require`)
 
+- [[AsphaltAudioAssets]]
 - `Remotes`
 
 ## Referenced By

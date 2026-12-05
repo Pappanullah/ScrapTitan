@@ -8,6 +8,7 @@ local RunService = game:GetService("RunService")
 local Workspace = game:GetService("Workspace")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
+local AsphaltAudioAssets = require(Shared:WaitForChild("config"):WaitForChild("AsphaltAudioAssets"))
 local AssetRegistry = require(Shared:WaitForChild("config"):WaitForChild("AssetRegistry"))
 local TitanConfig = require(Shared:WaitForChild("config"):WaitForChild("TitanConfig"))
 
@@ -627,6 +628,41 @@ function AdminTestService.runCombatLoopSmokeTest(player: Player): boolean
 			)
 		end
 
+		-- Schritt 0n: Overhaul 49 Milestone 100 AssetRegistry, AsphaltAudioAssets & ScrapTitanCenturyCore prüfen
+		local forbiddenSchemeO49 = "rbx" .. "assetid://"
+		local o49AssetCount = 0
+		for key, val in pairs(AssetRegistry.NAMES) do
+			o49AssetCount += 1
+			assert(
+				type(val) == "string" and #val > 0,
+				string.format("O49 AssetRegistry.NAMES.%s ist kein nicht-leerer String", tostring(key))
+			)
+			assert(
+				string.find(val, forbiddenSchemeO49, 1, true) == nil,
+				string.format("O49 AssetRegistry.NAMES.%s enthält verbotenes Asset-Schema", tostring(key))
+			)
+		end
+		assert(o49AssetCount == 100, string.format("O49 AssetRegistry.NAMES Count ~= 100 (ist %d)", o49AssetCount))
+
+		local voidPullSound = AsphaltAudioAssets.resolveSoundId("VoidPull", "rbxasset://sounds/bass.wav")
+		assert(
+			type(voidPullSound) == "string" and #voidPullSound > 0,
+			"AsphaltAudioAssets.resolveSoundId('VoidPull', ...) liefert keinen nicht-leeren String"
+		)
+
+		local centuryCore = Workspace:FindFirstChild("ScrapTitanCenturyCore", true)
+		assert(
+			centuryCore ~= nil and centuryCore:IsA("Model"),
+			"Workspace.ScrapTitanCenturyCore fehlt oder ist kein Model"
+		)
+		local centuryGui = centuryCore:FindFirstChild("CenturyCoreGui", true)
+		assert(
+			centuryGui ~= nil and centuryGui:IsA("SurfaceGui") and centuryGui.LightInfluence == 0,
+			"ScrapTitanCenturyCore.CenturyCoreGui fehlt oder LightInfluence ~= 0"
+		)
+		local centuryLight = centuryCore:FindFirstChildWhichIsA("PointLight", true)
+		assert(centuryLight ~= nil, "ScrapTitanCenturyCore hat kein PointLight")
+
 		-- Schritt 1: Aerial-Fenster-Verlängerung
 		SalvageService.extendAerialWindow(player, 2.2, "BoosterRing")
 
@@ -692,6 +728,7 @@ function AdminTestService.runCombatLoopSmokeTest(player: Player): boolean
 	print("O46_SMOKE_PASS")
 	print("O47_SMOKE_PASS")
 	print("O48_SMOKE_PASS")
+	print("O49_SMOKE_PASS")
 	return true
 end
 

@@ -3,14 +3,14 @@ tags: [service, server]
 layer: server
 status: active
 source: src/server/services/PbrMaterialService.luau
-loc: 116
+loc: 149
 security_audit: false
 player_removing_cleanup: false
 ---
 
 # PbrMaterialService
 
-> **Layer:** Server Service | **Source:** `src/server/services/PbrMaterialService.luau` | **LOC:** 116 | **Dashboard:** [[00_Dashboard]]
+> **Layer:** Server Service | **Source:** `src/server/services/PbrMaterialService.luau` | **LOC:** 149 | **Dashboard:** [[00_Dashboard]]
 
 ## Security & Lifecycle
 

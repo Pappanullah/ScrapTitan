@@ -24,9 +24,4 @@ jobs:
         run: rojo build default.project.json -o ScrapTitan.rbxl
 
       - name: Run Lune test suite
-        run: |
-          if [ -f "tests/run_all.luau" ]; then
-            lune run tests/run_all.luau
-          else
-            echo "tests/run_all.luau not found, skipping Lune tests."
-          fi
+        run: lune run tests/run_all.luau

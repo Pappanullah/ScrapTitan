@@ -13,13 +13,13 @@ status: active
 
 | Metric | Value | Notes |
 | :--- | ---: | :--- |
-| Total `.luau` Source Files | **103** | Includes server/client bootstraps, services, controllers, UI, shared configs & network |
+| Total `.luau` Source Files | **104** | Includes server/client bootstraps, services, controllers, UI, shared configs & network |
 | Server Services (`01_Services`) | **50** | 29 with [[SecurityAudit]], 39 with `PlayerRemoving` cleanup |
 | Client Controllers & UI (`02_Controllers_UI`) | **32** | 17 Controllers + 15 UI Modules |
 | Network Remotes (`03_Remotes`) | **71** | Declared in `src/shared/network/Remotes.luau` |
-| Shared Configs (`04_Config_Balancing`) | **17** | Balancing, cosmetics, audio & asset registry |
-| Blender `.fbx` Assets (`05_Assets_Design`) | **99** | 25 imported in Studio, 74 pending batch import |
-| Total Vault Notes | **174** | 100% automated cross-linked knowledge graph |
+| Shared Configs (`04_Config_Balancing`) | **18** | Balancing, cosmetics, audio & asset registry |
+| Blender `.fbx` Assets (`05_Assets_Design`) | **100** | 25 imported in Studio, 76 pending batch import |
+| Total Vault Notes | **175** | 100% automated cross-linked knowledge graph |
 
 ## Core Gameplay Loop
 
@@ -59,7 +59,7 @@ All **71** RemoteEvents declared in `src/shared/network/Remotes.luau`:
 - **Overhaul 23–25 Remotes:** [[OverloadPhaseState]], [[ContractSync]], [[TitanMutatorSync]], [[TitanCollapseFinisher]], [[TrophyShowcaseSync]]
 
 ### 4. Config & Balancing (`04_Config_Balancing/`)
-All **17** shared configuration modules:
+All **18** shared configuration modules:
 - [[GameInfo]], [[TitanConfig]], [[ToolTiers]], [[Upgrades]], [[MutationConfig]], [[AssetRegistry]], [[Sounds]], [[Monetization]]
 - [[GadgetConfig]], [[SkillTreeConfig]], [[RelicConfig]], [[SeasonPassConfig]], [[DailyRewardConfig]], [[AchievementConfig]], [[DockSkinConfig]], [[WorldEventConfig]]
 
