@@ -3,14 +3,14 @@ tags: [service, server]
 layer: server
 status: active
 source: src/server/services/CarryService.luau
-loc: 441
+loc: 634
 security_audit: false
 player_removing_cleanup: true
 ---
 
 # CarryService
 
-> **Layer:** Server Service | **Source:** `src/server/services/CarryService.luau` | **LOC:** 441 | **Dashboard:** [[00_Dashboard]]
+> **Layer:** Server Service | **Source:** `src/server/services/CarryService.luau` | **LOC:** 634 | **Dashboard:** [[00_Dashboard]]
 
 ## Security & Lifecycle
 
@@ -52,7 +52,9 @@ player_removing_cleanup: true
 
 ## Remotes Fired
 
+- [[CoreExtractionCelebration]] (`FireAllClients`)
 - [[HoverboardState]] (`FireClient`)
+- [[RareDropBanner]] (`FireClient`)
 
 ## Remotes Handled
 

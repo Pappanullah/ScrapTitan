@@ -42,6 +42,7 @@ loc: 276
 ## Client Consumers
 
 - [[BazaarHubAnimator]]
+- [[CombatVfxController]]
 - [[CutterController]]
 - [[MainHud]]
 - [[MinimapHud]]

@@ -108,3 +108,17 @@
 * **Magnet-Loot-Orbs & Zero-Clutter HUD:**
   * **Magnet-Loot-Orbs (`LootOrbBurst`):** Pooled orbs (`MAX_LOOT_ORBS = 20`) pop for `0.22s` and arc via quadratic Bezier into the player with escalating pitch chimes (`FeedbackController.playOrbPickupChime`).
   * **Zero-Clutter HUD:** `FlashDealTickerPill` moved Top-Right (`280×26`), Top-Center Bossbar stack tightened to `<= 92px` (`90px`), `RareDropBanner` anchored bottom-center, `TutorialBanner` compacted to `440×36`, and all modals audited for whitelist glyphs & `TextTruncate.AtEnd`.
+
+---
+
+## 6. Overhaul 57/58 — Colossus Awakening, Exo-Suit Evolution & Modal Conversion Polish
+
+* **Colossus Awakening — Telegraphed Boss Attacks & 2.5× Counter Window (`TitanBossAttackService` + `SalvageService` + `CombatVfxController`):**
+  * **3 Telegraphed Boss Signatures (`BossTelegraphFx`):** Titans telegraph `MoltenSlagSlam`, `OrbitalArcBarrage`, and `AbyssalCorePulse` with distinct client-side ground/beam telegraphs and Asphalt Wave 3 `BossTelegraph` SFX (`sfx_boss_telegraph.ogg`), transforming static boss DPS into readable dodge-and-punish combat.
+  * **2.5× Counter Window (`BossCounterWindowUntil`):** Surviving/dodging the telegraph opens a `BossCounterWindowUntil` burst window granting **2.5× Titan damage** plus **+6 bonus Magnet-Loot-Orbs** per hit in `SalvageService`.
+* **Exo-Suit Evolution & 3D Core Extraction Spectacle (`ExoVisualService` + `CarryService`):**
+  * **4-Tier Exo-Pack Silhouette (`ExoVisualService`):** Players visibly evolve their torso-welded rig across 4 tiers (**Rookie Scrap Pack** → **Foundry Mk.II Rig** → **Plasma Overclock Pack** → **Apex Rebirth Overlord**), turning progression into instant server-wide social proof.
+  * **3D Core Carry & Dock Celebration (`CarryService`):** Carrying a Titan Core attaches a glowing `CarriedCoreVisual` (`CoreSphere`, dual tilted `EnergyRing`s, `CoreGlow`) to the player and fires `CoreExtractionCelebration` upon banking at the Dock.
+* **Hangar Showcase Social Hype & Modal Conversion Polish (`DockVisualProgressionService` + `MainHud` + Asphalt Wave 3 SFX):**
+  * **Hangar Showcase Terminal (`★ HYPE / SALUTE`):** Every claimed Dock features a diegetic Showcase Terminal with `HangarHypePrompt` (`SecurityAudit`-guarded), live `★ HYPES: %d` counter (`HangarHypeCount`), and `HangarHypeFx` celebration burst + `FeedbackController.playHypeFanfare`.
+  * **Modal Conversion & Asphalt Wave 3 SFX:** `MainHud.openModalForTest` / `QAOpenModal` API enables deterministic modal verification across `ShopModal`, `CrateRouletteModal`, `IndexModal`, `SkillTreeModal`, and `SettingsModal`; Asphalt Wave 3 adds `sfx_boss_telegraph.ogg`, `sfx_orb_pickup_chime.ogg`, and `sfx_hangar_tier_up.ogg` (`AsphaltAudioAssets.luau`), alongside 3 new Blender PBR hero assets (`ApexExoPackUnit.fbx`, `ColossusBossWeakpointCore.fbx`, `HangarShowcaseTerminal.fbx` — `119` total).

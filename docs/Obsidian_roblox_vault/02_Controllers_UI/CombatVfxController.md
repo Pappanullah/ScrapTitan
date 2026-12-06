@@ -3,17 +3,18 @@ tags: [client, controller]
 layer: client
 status: active
 source: src/client/controllers/CombatVfxController.luau
-loc: 7874
+loc: 8582
 ---
 
 # CombatVfxController
 
-> **Layer:** Client Controller | **Source:** `src/client/controllers/CombatVfxController.luau` | **LOC:** 7874 | **Dashboard:** [[00_Dashboard]]
+> **Layer:** Client Controller | **Source:** `src/client/controllers/CombatVfxController.luau` | **LOC:** 8582 | **Dashboard:** [[00_Dashboard]]
 
 ## Dependencies (`require`)
 
 - [[FeedbackController]]
 - `Remotes`
+- [[TitanConfig]]
 
 ## Referenced By
 

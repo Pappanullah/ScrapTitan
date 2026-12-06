@@ -10,6 +10,7 @@ local TitanConfig = require(Shared:WaitForChild("config"):WaitForChild("TitanCon
 local Remotes = require(Shared:WaitForChild("network"):WaitForChild("Remotes"))
 
 local PlayerDataService = require(script.Parent:WaitForChild("PlayerDataService"))
+local SecurityAudit = require(script.Parent:WaitForChild("SecurityAudit"))
 
 export type PulseEntry = {
 	part: BasePart,
@@ -39,6 +40,10 @@ local _folder: Folder? = nil
 local _playerModels: { [Player]: Model } = {}
 local _playerTiers: { [Player]: number } = {}
 local _playerPulseEntries: { [Player]: { PulseEntry } } = {}
+local _playerHypeLabels: { [Player]: TextLabel } = {}
+local _playerTerminalAnchors: { [Player]: BasePart } = {}
+local _hypeCounts: { [number]: number } = {}
+local _hypeLimiter = SecurityAudit.createLimiter("HangarShowcaseHype", 3, 0.25)
 
 local function _ensureFolder(): Folder
 	if _folder and _folder.Parent then
@@ -778,6 +783,249 @@ local function _fireHangarUpgradeFx(
 	})
 end
 
+local function _fireHangarHypeFx(
+	owner: Player,
+	triggerPlayer: Player,
+	dockIndex: number,
+	position: Vector3,
+	hypeCount: number
+): ()
+	local remotesFolder = ReplicatedStorage:FindFirstChild("Remotes")
+	if not remotesFolder or not remotesFolder:FindFirstChild("HangarHypeFx") then
+		return
+	end
+	local remote = Remotes.get("HangarHypeFx")
+	remote:FireAllClients({
+		ownerUserId = owner.UserId,
+		triggerUserId = triggerPlayer.UserId,
+		dockIndex = dockIndex,
+		position = position,
+		hypeCount = hypeCount,
+	})
+end
+
+local function _performHype(
+	owner: Player,
+	triggerPlayer: Player,
+	dockIndex: number,
+	position: Vector3
+): number
+	local attrCount = owner:GetAttribute("HangarHypeCount")
+	local prevAttr = if typeof(attrCount) == "number" then math.max(0, math.floor(attrCount)) else 0
+	local prevMem = _hypeCounts[owner.UserId] or 0
+	local nextCount = math.max(prevAttr, prevMem) + 1
+
+	_hypeCounts[owner.UserId] = nextCount
+	owner:SetAttribute("HangarHypeCount", nextCount)
+
+	local label = _playerHypeLabels[owner]
+	if label and label.Parent then
+		label.Text = string.format("★ HYPES: %d", nextCount)
+	end
+
+	_fireHangarHypeFx(owner, triggerPlayer, dockIndex, position, nextCount)
+	if owner.Parent then
+		PlayerDataService.sendToast(
+			owner,
+			string.format("★ %s hat deinen Hangar gehypt!", triggerPlayer.DisplayName),
+			Color3.fromRGB(255, 208, 64)
+		)
+	end
+
+	return nextCount
+end
+
+local function _makeTerminalLabel(
+	parent: Instance,
+	name: string,
+	pos: UDim2,
+	size: UDim2,
+	text: string,
+	color: Color3,
+	font: Enum.Font
+): TextLabel
+	local lbl = Instance.new("TextLabel")
+	lbl.Name = name
+	lbl.Position = pos
+	lbl.Size = size
+	lbl.BackgroundTransparency = 1
+	lbl.Font = font
+	lbl.TextScaled = true
+	lbl.TextTruncate = Enum.TextTruncate.AtEnd
+	lbl.TextXAlignment = Enum.TextXAlignment.Left
+	lbl.TextColor3 = color
+	lbl.TextStrokeTransparency = 0.35
+	lbl.Text = text
+	lbl.Parent = parent
+	return lbl
+end
+
+local function _buildShowcaseTerminal(
+	model: Model,
+	bayCF: CFrame,
+	owner: Player,
+	dockIndex: number,
+	tier: number,
+	coreCount: number,
+	passiveIncome: number,
+	hypeCount: number
+): ()
+	local terminalCF = bayCF * CFrame.new(-5.9, 0, -4.2) * CFrame.Angles(0, math.rad(25), 0)
+	local accent = if tier >= 4
+		then Color3.fromRGB(255, 208, 64)
+		elseif tier == 3 then Color3.fromRGB(0, 235, 255)
+		elseif tier == 2 then Color3.fromRGB(255, 165, 55)
+		else Color3.fromRGB(95, 220, 255)
+
+	-- Grounded pedestal embedded -2 studs into dock deck (bottom at Y - 2.0, top at Y + 0.8)
+	local pedestal = _makePart(
+		model,
+		"ShowcaseTerminalPedestal",
+		Vector3.new(2.2, 2.8, 1.4),
+		terminalCF * CFrame.new(0, -0.6, 0),
+		Color3.fromRGB(30, 34, 44),
+		Enum.Material.Metal,
+		true
+	)
+	pedestal.MaterialVariant = "ScrapGunmetal"
+
+	_makePart(
+		model,
+		"ShowcaseTerminalTrim",
+		Vector3.new(2.35, 0.16, 1.52),
+		terminalCF * CFrame.new(0, 0.86, 0),
+		accent,
+		Enum.Material.Neon,
+		false
+	)
+
+	local screenHousing = _makePart(
+		model,
+		"TerminalScreenHousing",
+		Vector3.new(3.2, 2.2, 0.38),
+		terminalCF * CFrame.new(0, 2.04, 0),
+		Color3.fromRGB(22, 26, 36),
+		Enum.Material.Metal,
+		true
+	)
+	screenHousing.MaterialVariant = "ScrapGunmetal"
+	_playerTerminalAnchors[owner] = screenHousing
+
+	local screenPart = _makePart(
+		model,
+		"ShowcaseTerminalScreen",
+		Vector3.new(2.96, 1.96, 0.08),
+		terminalCF * CFrame.new(0, 2.04, -0.2),
+		Color3.fromRGB(12, 16, 24),
+		Enum.Material.SmoothPlastic,
+		false
+	)
+
+	local gui = Instance.new("SurfaceGui")
+	gui.Name = "HangarShowcaseGui"
+	gui.Face = Enum.NormalId.Front
+	gui.LightInfluence = 0
+	gui.SizingMode = Enum.SurfaceGuiSizingMode.PixelsPerStud
+	gui.PixelsPerStud = 48
+	gui.AlwaysOnTop = false
+	gui.MaxDistance = 75
+	gui.Parent = screenPart
+
+	local panel = Instance.new("Frame")
+	panel.Size = UDim2.fromScale(1, 1)
+	panel.BackgroundColor3 = Color3.fromRGB(14, 18, 28)
+	panel.BackgroundTransparency = 0.06
+	panel.BorderSizePixel = 0
+	panel.Parent = gui
+
+	local stroke = Instance.new("UIStroke")
+	stroke.Thickness = 3
+	stroke.Color = accent
+	stroke.Parent = panel
+
+	_makeTerminalLabel(
+		panel,
+		"OwnerLabel",
+		UDim2.fromScale(0.06, 0.06),
+		UDim2.fromScale(0.88, 0.18),
+		string.format("BESITZER: %s", owner.DisplayName),
+		Color3.fromRGB(240, 246, 255),
+		Enum.Font.GothamBlack
+	)
+	_makeTerminalLabel(
+		panel,
+		"TierLabel",
+		UDim2.fromScale(0.06, 0.26),
+		UDim2.fromScale(0.88, 0.17),
+		string.format("◈ HANGAR TIER %d/4", tier),
+		accent,
+		Enum.Font.GothamBold
+	)
+	_makeTerminalLabel(
+		panel,
+		"CoresLabel",
+		UDim2.fromScale(0.06, 0.45),
+		UDim2.fromScale(0.88, 0.16),
+		string.format("KERNE: %d", coreCount),
+		Color3.fromRGB(175, 225, 255),
+		Enum.Font.GothamBold
+	)
+	_makeTerminalLabel(
+		panel,
+		"PassiveLabel",
+		UDim2.fromScale(0.06, 0.62),
+		UDim2.fromScale(0.88, 0.16),
+		string.format("PASSIV: +$%d/s", math.floor(passiveIncome)),
+		Color3.fromRGB(115, 245, 160),
+		Enum.Font.GothamBold
+	)
+	local hypeLabel = _makeTerminalLabel(
+		panel,
+		"HypeCountLabel",
+		UDim2.fromScale(0.06, 0.8),
+		UDim2.fromScale(0.88, 0.16),
+		string.format("★ HYPES: %d", hypeCount),
+		Color3.fromRGB(255, 208, 64),
+		Enum.Font.GothamBlack
+	)
+	_playerHypeLabels[owner] = hypeLabel
+
+	-- Optional Studio-imported Blender terminal mesh
+	AssetRegistry.cloneVisual("HangarShowcaseTerminal", terminalCF, model, {
+		anchored = true,
+		canCollide = false,
+	})
+
+	local prompt = Instance.new("ProximityPrompt")
+	prompt.Name = "HangarHypePrompt"
+	prompt.ActionText = "★ HYPE / SALUTE"
+	prompt.ObjectText = string.format("%s · TIER %d/4", owner.DisplayName, tier)
+	prompt.HoldDuration = 0
+	prompt.MaxActivationDistance = 12
+	prompt.RequiresLineOfSight = false
+	prompt.Parent = screenHousing
+
+	prompt.Triggered:Connect(function(triggerPlayer: Player)
+		if not SecurityAudit.isAlive(triggerPlayer) then
+			return
+		end
+		if not _hypeLimiter.consume(triggerPlayer) then
+			return
+		end
+		if
+			not SecurityAudit.isWithinDistance(
+				triggerPlayer,
+				screenHousing.Position,
+				16,
+				"HangarShowcaseHype"
+			)
+		then
+			return
+		end
+		_performHype(owner, triggerPlayer, dockIndex, screenHousing.Position)
+	end)
+end
+
 function DockVisualProgressionService.getTierForPlayer(player: Player): number
 	local forced = player:GetAttribute("ForceHangarTier")
 	if typeof(forced) == "number" and forced >= 1 then
@@ -831,6 +1079,8 @@ function DockVisualProgressionService.clearPlayerHangar(player: Player): ()
 	end
 	_playerPulseEntries[player] = nil
 	_playerTiers[player] = nil
+	_playerHypeLabels[player] = nil
+	_playerTerminalAnchors[player] = nil
 end
 
 function DockVisualProgressionService.refreshPlayerHangar(player: Player): ()
@@ -880,6 +1130,32 @@ function DockVisualProgressionService.refreshPlayerHangar(player: Player): ()
 		end
 	end
 
+	local coreCount = 0
+	for _, core in pairs(session.socketCores) do
+		if core ~= nil then
+			coreCount += 1
+		end
+	end
+	local passiveIncome = PlayerDataService.getPassiveIncome(player)
+	local attrHypes = player:GetAttribute("HangarHypeCount")
+	local hypeCount = math.max(
+		_hypeCounts[player.UserId] or 0,
+		if typeof(attrHypes) == "number" then math.max(0, math.floor(attrHypes)) else 0
+	)
+	_hypeCounts[player.UserId] = hypeCount
+	player:SetAttribute("HangarHypeCount", hypeCount)
+
+	_buildShowcaseTerminal(
+		model,
+		bayCF,
+		player,
+		session.dockIndex,
+		newTier,
+		coreCount,
+		passiveIncome,
+		hypeCount
+	)
+
 	_playerModels[player] = model
 	_playerPulseEntries[player] = pulseEntries
 	_playerTiers[player] = newTier
@@ -887,6 +1163,32 @@ function DockVisualProgressionService.refreshPlayerHangar(player: Player): ()
 	if oldTier ~= nil and newTier > oldTier then
 		_fireHangarUpgradeFx(player, oldTier, newTier, session.dockIndex)
 	end
+end
+
+function DockVisualProgressionService.triggerHypeForTest(player: Player): number
+	local session = PlayerDataService.get(player)
+	local dockIndex = if session and session.dockIndex > 0
+		then session.dockIndex
+		else (tonumber(player:GetAttribute("DockIndex")) or 1)
+	local anchor = _playerTerminalAnchors[player]
+	local pos = if anchor and anchor.Parent then anchor.Position else Vector3.zero
+
+	local count = _performHype(player, player, dockIndex, pos)
+
+	-- Fallback for isolated Studio eval VMs: update any matching SurfaceGui in Workspace
+	local folder = _ensureFolder()
+	for _, child in ipairs(folder:GetChildren()) do
+		if child:IsA("Model") and child:GetAttribute("OwnerUserId") == player.UserId then
+			local screen = child:FindFirstChild("ShowcaseTerminalScreen")
+			local gui = if screen then screen:FindFirstChild("HangarShowcaseGui") else nil
+			local lbl = if gui then gui:FindFirstChild("HypeCountLabel", true) else nil
+			if lbl and lbl:IsA("TextLabel") then
+				lbl.Text = string.format("★ HYPES: %d", count)
+			end
+		end
+	end
+
+	return count
 end
 
 function DockVisualProgressionService.setPreviewTierForTest(player: Player, tier: number?): ()
@@ -907,6 +1209,8 @@ function DockVisualProgressionService.init(): ()
 
 	Players.PlayerRemoving:Connect(function(player: Player)
 		DockVisualProgressionService.clearPlayerHangar(player)
+		_hypeCounts[player.UserId] = nil
+		_hypeLimiter.clear(player)
 	end)
 
 	-- Lightweight pulse loop over direct part references (0 GetDescendants in frame loops)

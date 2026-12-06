@@ -8,6 +8,7 @@ local TweenService = game:GetService("TweenService")
 local Workspace = game:GetService("Workspace")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
+local AsphaltAudioAssets = require(Shared:WaitForChild("config"):WaitForChild("AsphaltAudioAssets"))
 local Sounds = require(Shared:WaitForChild("config"):WaitForChild("Sounds"))
 local Remotes = require(Shared:WaitForChild("network"):WaitForChild("Remotes"))
 
@@ -149,20 +150,75 @@ function FeedbackController.playOrbPickupChime(idx: number): ()
 	end
 	local t = math.clamp(math.max(0, idx - 1) / 19, 0, 1)
 	local pitch = 1.0 + t * 0.55
-	_playRawSfx("rbxasset://sounds/electronicpingshort.wav", 0.34, pitch)
+	local soundId = AsphaltAudioAssets.resolveSoundId(
+		"OrbPickupChime" :: any,
+		"rbxasset://sounds/electronicpingshort.wav"
+	)
+	_playRawSfx(soundId, 0.34, pitch)
 end
 
 function FeedbackController.triggerHangarUpgradeFeedback(): ()
 	if _localPlayer:GetAttribute("MuteAudio") ~= true then
-		_playRawSfx("rbxasset://sounds/electronicpingshort.wav", 0.55, 1.0)
+		local soundId = AsphaltAudioAssets.resolveSoundId(
+			"HangarTierUp" :: any,
+			"rbxasset://sounds/electronicpingshort.wav"
+		)
+		_playRawSfx(soundId, 0.55, 1.0)
 		task.delay(0.09, function()
-			_playRawSfx("rbxasset://sounds/electronicpingshort.wav", 0.6, 1.25)
+			_playRawSfx(soundId, 0.6, 1.25)
 		end)
 		task.delay(0.18, function()
-			_playRawSfx("rbxasset://sounds/electronicpingshort.wav", 0.7, 1.5)
+			_playRawSfx(soundId, 0.7, 1.5)
 		end)
 	end
 	FeedbackController.impactPunch(4)
+end
+
+function FeedbackController.playBossTelegraphSiren(kind: string?): ()
+	if kind == "AbyssalCorePulse" or kind == "OrbitalArcBarrage" then
+		FeedbackController.impactPunch(0.55)
+	end
+	if _localPlayer:GetAttribute("MuteAudio") == true then
+		return
+	end
+	local soundId = AsphaltAudioAssets.resolveSoundId(
+		"BossTelegraph" :: any,
+		"rbxasset://sounds/electronicpingshort.wav"
+	)
+	local pitch = if kind == "AbyssalCorePulse"
+		then 0.85
+		elseif kind == "OrbitalArcBarrage" then 1.05
+		else 0.95
+	_playRawSfx(soundId, 0.52, pitch)
+end
+
+function FeedbackController.playCounterWindowPunch(): ()
+	FeedbackController.impactPunch(1.45)
+	FeedbackController.shake(0.55, 0.35)
+	if _localPlayer:GetAttribute("MuteAudio") == true then
+		return
+	end
+	local soundId =
+		AsphaltAudioAssets.resolveSoundId("CounterStrike" :: any, "rbxasset://sounds/collide.wav")
+	_playRawSfx(soundId, 0.62, 1.15)
+end
+
+function FeedbackController.playHypeFanfare(): ()
+	FeedbackController.impactPunch(0.9)
+	if _localPlayer:GetAttribute("MuteAudio") == true then
+		return
+	end
+	local soundId = AsphaltAudioAssets.resolveSoundId(
+		"HangarTierUp" :: any,
+		"rbxasset://sounds/electronicpingshort.wav"
+	)
+	_playRawSfx(soundId, 0.52, 1.0)
+	task.delay(0.09, function()
+		_playRawSfx(soundId, 0.58, 1.25)
+	end)
+	task.delay(0.18, function()
+		_playRawSfx(soundId, 0.64, 1.5)
+	end)
 end
 
 function FeedbackController.triggerHazardDeathFeedback(kind: string): ()
@@ -516,29 +572,56 @@ function FeedbackController.init(): ()
 		end
 	end
 
+	local function _connectBossTelegraphFx(remote: Instance): ()
+		if remote:IsA("RemoteEvent") then
+			remote.OnClientEvent:Connect(function(payload: unknown)
+				local kind: string? = if type(payload) == "table"
+						and type((payload :: any).kind) == "string"
+					then (payload :: any).kind
+					else nil
+				FeedbackController.playBossTelegraphSiren(kind)
+			end)
+		end
+	end
+
+	local function _connectHypeFanfareFx(remote: Instance): ()
+		if remote:IsA("RemoteEvent") then
+			remote.OnClientEvent:Connect(function()
+				FeedbackController.playHypeFanfare()
+			end)
+		end
+	end
+
+	local lastCounterUntil = 0
+	Workspace:GetAttributeChangedSignal("BossCounterWindowUntil"):Connect(function()
+		local val = Workspace:GetAttribute("BossCounterWindowUntil")
+		if type(val) == "number" and val > os.clock() and val > lastCounterUntil + 0.2 then
+			lastCounterUntil = val
+			FeedbackController.playCounterWindowPunch()
+		end
+	end)
+
 	local remotesFolder = ReplicatedStorage:FindFirstChild("Remotes")
 	if remotesFolder then
-		local existingHazard = remotesFolder:FindFirstChild("HazardDeathFx")
-		if existingHazard then
-			_connectHazardDeathFx(existingHazard)
-		else
-			remotesFolder.ChildAdded:Connect(function(child: Instance)
-				if child.Name == "HazardDeathFx" then
-					_connectHazardDeathFx(child)
-				end
-			end)
+		local remoteHandlers: { [string]: (Instance) -> () } = {
+			HazardDeathFx = _connectHazardDeathFx,
+			HangarUpgradeFx = _connectHangarUpgradeFx,
+			BossTelegraphFx = _connectBossTelegraphFx,
+			HangarHypeFx = _connectHypeFanfareFx,
+			CoreExtractionCelebration = _connectHypeFanfareFx,
+		}
+		for remoteName, handler in pairs(remoteHandlers) do
+			local existing = remotesFolder:FindFirstChild(remoteName)
+			if existing then
+				handler(existing)
+			end
 		end
-
-		local existingUpgrade = remotesFolder:FindFirstChild("HangarUpgradeFx")
-		if existingUpgrade then
-			_connectHangarUpgradeFx(existingUpgrade)
-		else
-			remotesFolder.ChildAdded:Connect(function(child: Instance)
-				if child.Name == "HangarUpgradeFx" then
-					_connectHangarUpgradeFx(child)
-				end
-			end)
-		end
+		remotesFolder.ChildAdded:Connect(function(child: Instance)
+			local handler = remoteHandlers[child.Name]
+			if handler then
+				handler(child)
+			end
+		end)
 	end
 end
 

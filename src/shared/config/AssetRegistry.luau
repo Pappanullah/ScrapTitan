@@ -128,6 +128,9 @@ AssetRegistry.NAMES = table.freeze({
 	TitanRebuildBayGantry = "TitanRebuildBayGantry",
 	ReactorPlasmaTurbine = "ReactorPlasmaTurbine",
 	ZonePortalArchway = "ZonePortalArchway",
+	ApexExoPackUnit = "ApexExoPackUnit",
+	ColossusBossWeakpointCore = "ColossusBossWeakpointCore",
+	HangarShowcaseTerminal = "HangarShowcaseTerminal",
 })
 
 export type CloneVisualOptions = {

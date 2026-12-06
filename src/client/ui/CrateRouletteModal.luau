@@ -7,7 +7,8 @@ local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Monetization = require(Shared:WaitForChild("config"):WaitForChild("Monetization"))
 local Remotes = require(Shared:WaitForChild("network"):WaitForChild("Remotes"))
 
-local FeedbackController = require(script.Parent.Parent:WaitForChild("controllers"):WaitForChild("FeedbackController"))
+local FeedbackController =
+	require(script.Parent.Parent:WaitForChild("controllers"):WaitForChild("FeedbackController"))
 local UiTheme = require(script.Parent:WaitForChild("UiTheme"))
 
 local CrateRouletteModal = {}
@@ -24,7 +25,7 @@ function CrateRouletteModal.create(parent: Instance)
 		parent,
 		"TITAN CRATE — ROULETTE",
 		UiTheme.COLORS.ACCENT_MAGENTA,
-		UDim2.fromOffset(680, 400)
+		UDim2.fromOffset(680, 418)
 	)
 	local body = shell.body
 
@@ -46,7 +47,8 @@ function CrateRouletteModal.create(parent: Instance)
 	oddsLbl.Size = UDim2.new(1, -16, 1, 0)
 	oddsLbl.Position = UDim2.fromOffset(8, 0)
 	oddsLbl.BackgroundTransparency = 1
-	oddsLbl.Text = "Chancen: 65% Common • 25% Rare • 8% Epic • 2% Mythic (Pity: Epic 10 / Mythic 40)"
+	oddsLbl.Text =
+		"Chancen: 65% Common • 25% Rare • 8% Epic • 2% Mythic (Pity: Epic 10 / Mythic 40)"
 	oddsLbl.TextColor3 = UiTheme.COLORS.TEXT_DIM
 	oddsLbl.TextSize = 12
 	oddsLbl.TextTruncate = Enum.TextTruncate.AtEnd
@@ -132,8 +134,8 @@ function CrateRouletteModal.create(parent: Instance)
 
 	local resultPanel = Instance.new("Frame")
 	resultPanel.Name = "ResultPanel"
-	resultPanel.Size = UDim2.new(1, 0, 0, 74)
-	resultPanel.Position = UDim2.fromOffset(0, 178)
+	resultPanel.Size = UDim2.new(1, 0, 0, 96)
+	resultPanel.Position = UDim2.fromOffset(0, 174)
 	resultPanel.BackgroundColor3 = UiTheme.COLORS.BG_ELEVATED
 	resultPanel.ZIndex = 33
 	resultPanel.Parent = body
@@ -145,28 +147,111 @@ function CrateRouletteModal.create(parent: Instance)
 	resStroke.Parent = resultPanel
 
 	local resultLbl = Instance.new("TextLabel")
-	resultLbl.Size = UDim2.new(1, -20, 0, 32)
-	resultLbl.Position = UDim2.fromOffset(10, 8)
+	resultLbl.Size = UDim2.new(1, -20, 0, 30)
+	resultLbl.Position = UDim2.fromOffset(10, 6)
 	resultLbl.BackgroundTransparency = 1
 	resultLbl.Text = "Bereit zum Drehen!"
 	resultLbl.TextColor3 = UiTheme.COLORS.TEXT_MAIN
-	resultLbl.TextSize = 18
+	resultLbl.TextSize = 17
 	resultLbl.TextTruncate = Enum.TextTruncate.AtEnd
 	resultLbl.Font = Enum.Font.GothamBlack
 	resultLbl.ZIndex = 34
 	resultLbl.Parent = resultPanel
 
+	local epicPityBg = Instance.new("Frame")
+	epicPityBg.Name = "EpicPityBar"
+	epicPityBg.Size = UDim2.new(0.5, -16, 0, 22)
+	epicPityBg.Position = UDim2.fromOffset(10, 42)
+	epicPityBg.BackgroundColor3 = UiTheme.COLORS.BG_VOID
+	epicPityBg.ClipsDescendants = true
+	epicPityBg.ZIndex = 34
+	epicPityBg.Parent = resultPanel
+	Instance.new("UICorner", epicPityBg).CornerRadius = UiTheme.RADII.SM
+
+	local epicPityStroke = Instance.new("UIStroke")
+	epicPityStroke.Color = UiTheme.COLORS.ACCENT_CYAN
+	epicPityStroke.Thickness = 1.2
+	epicPityStroke.Transparency = 0.25
+	epicPityStroke.Parent = epicPityBg
+
+	local epicPityFill = Instance.new("Frame")
+	epicPityFill.Name = "Fill"
+	epicPityFill.Size = UDim2.fromScale(0, 1)
+	epicPityFill.BackgroundColor3 = UiTheme.COLORS.ACCENT_CYAN
+	epicPityFill.BackgroundTransparency = 0.45
+	epicPityFill.BorderSizePixel = 0
+	epicPityFill.ZIndex = 34
+	epicPityFill.Parent = epicPityBg
+
+	local epicPityLbl = Instance.new("TextLabel")
+	epicPityLbl.Size = UDim2.new(1, -12, 1, 0)
+	epicPityLbl.Position = UDim2.fromOffset(6, 0)
+	epicPityLbl.BackgroundTransparency = 1
+	epicPityLbl.Text = "EPIC PITY: 0/10"
+	epicPityLbl.TextColor3 = UiTheme.COLORS.TEXT_MAIN
+	epicPityLbl.TextSize = 11
+	epicPityLbl.TextTruncate = Enum.TextTruncate.AtEnd
+	epicPityLbl.Font = Enum.Font.GothamBlack
+	epicPityLbl.ZIndex = 35
+	epicPityLbl.Parent = epicPityBg
+
+	local mythicPityBg = Instance.new("Frame")
+	mythicPityBg.Name = "MythicPityBar"
+	mythicPityBg.Size = UDim2.new(0.5, -16, 0, 22)
+	mythicPityBg.Position = UDim2.new(0.5, 6, 0, 42)
+	mythicPityBg.BackgroundColor3 = UiTheme.COLORS.BG_VOID
+	mythicPityBg.ClipsDescendants = true
+	mythicPityBg.ZIndex = 34
+	mythicPityBg.Parent = resultPanel
+	Instance.new("UICorner", mythicPityBg).CornerRadius = UiTheme.RADII.SM
+
+	local mythicPityStroke = Instance.new("UIStroke")
+	mythicPityStroke.Color = UiTheme.COLORS.ACCENT_MAGENTA
+	mythicPityStroke.Thickness = 1.2
+	mythicPityStroke.Transparency = 0.25
+	mythicPityStroke.Parent = mythicPityBg
+
+	local mythicPityFill = Instance.new("Frame")
+	mythicPityFill.Name = "Fill"
+	mythicPityFill.Size = UDim2.fromScale(0, 1)
+	mythicPityFill.BackgroundColor3 = UiTheme.COLORS.ACCENT_MAGENTA
+	mythicPityFill.BackgroundTransparency = 0.45
+	mythicPityFill.BorderSizePixel = 0
+	mythicPityFill.ZIndex = 34
+	mythicPityFill.Parent = mythicPityBg
+
+	local mythicPityLbl = Instance.new("TextLabel")
+	mythicPityLbl.Size = UDim2.new(1, -12, 1, 0)
+	mythicPityLbl.Position = UDim2.fromOffset(6, 0)
+	mythicPityLbl.BackgroundTransparency = 1
+	mythicPityLbl.Text = "MYTHIC PITY: 0/40"
+	mythicPityLbl.TextColor3 = UiTheme.COLORS.TEXT_MAIN
+	mythicPityLbl.TextSize = 11
+	mythicPityLbl.TextTruncate = Enum.TextTruncate.AtEnd
+	mythicPityLbl.Font = Enum.Font.GothamBlack
+	mythicPityLbl.ZIndex = 35
+	mythicPityLbl.Parent = mythicPityBg
+
 	local pityLbl = Instance.new("TextLabel")
-	pityLbl.Size = UDim2.new(1, -20, 0, 22)
-	pityLbl.Position = UDim2.fromOffset(10, 42)
+	pityLbl.Size = UDim2.new(1, -20, 0, 18)
+	pityLbl.Position = UDim2.fromOffset(10, 70)
 	pityLbl.BackgroundTransparency = 1
-	pityLbl.Text = "Pity: Epic 0/10 | Mythic 0/40"
-	pityLbl.TextColor3 = UiTheme.COLORS.ACCENT_CYAN
-	pityLbl.TextSize = 13
+	pityLbl.Text = "Garantiert Epic bei 10 Spins • Garantiert Mythic bei 40 Spins"
+	pityLbl.TextColor3 = UiTheme.COLORS.TEXT_DIM
+	pityLbl.TextSize = 11
 	pityLbl.TextTruncate = Enum.TextTruncate.AtEnd
 	pityLbl.Font = Enum.Font.GothamBold
 	pityLbl.ZIndex = 34
 	pityLbl.Parent = resultPanel
+
+	local function _updatePityBars(pityEpic: number, pityMythic: number): ()
+		local epicVal = math.clamp(pityEpic, 0, 10)
+		local mythicVal = math.clamp(pityMythic, 0, 40)
+		epicPityFill.Size = UDim2.fromScale(epicVal / 10, 1)
+		epicPityLbl.Text = string.format("EPIC PITY: %d/10", epicVal)
+		mythicPityFill.Size = UDim2.fromScale(mythicVal / 40, 1)
+		mythicPityLbl.Text = string.format("MYTHIC PITY: %d/40", mythicVal)
+	end
 
 	local cashBtn = UiTheme.createTacticalButton(
 		body,
@@ -220,7 +305,9 @@ function CrateRouletteModal.create(parent: Instance)
 
 		local winIndex = 30
 		for i, t in ipairs(tiles) do
-			local tier = if i == winIndex then payload.tier else sampleTiers[rng:NextInteger(1, #sampleTiers)]
+			local tier = if i == winIndex
+				then payload.tier
+				else sampleTiers[rng:NextInteger(1, #sampleTiers)]
 			t.label.Text = if i == winIndex then payload.displayName else string.upper(tier)
 			local col = TIER_COLORS[tier] or TIER_COLORS.Common
 			t.frame.BackgroundColor3 = col:Lerp(UiTheme.COLORS.BG_VOID, 0.65)
@@ -256,9 +343,10 @@ function CrateRouletteModal.create(parent: Instance)
 
 		tw.Completed:Connect(function()
 			_spinning = false
-			resultLbl.Text = string.format("[%s] %s", string.upper(payload.tier), payload.displayName)
+			resultLbl.Text =
+				string.format("[%s] %s", string.upper(payload.tier), payload.displayName)
 			resultLbl.TextColor3 = TIER_COLORS[payload.tier] or UiTheme.COLORS.TEXT_MAIN
-			pityLbl.Text = string.format("Pity: Epic %d/10 | Mythic %d/40", payload.pityEpic, payload.pityMythic)
+			_updatePityBars(payload.pityEpic, payload.pityMythic)
 		end)
 	end
 
@@ -266,7 +354,7 @@ function CrateRouletteModal.create(parent: Instance)
 		shell = shell,
 		playResult = _playRoulette,
 		updateState = function(state: Remotes.PlayerStatePayload): ()
-			pityLbl.Text = string.format("Pity: Epic %d/10 | Mythic %d/40", state.pityEpic, state.pityMythic)
+			_updatePityBars(state.pityEpic, state.pityMythic)
 			if (state.freeSpins or 0) > 0 then
 				cashBtn.Text = string.format("GRATIS-SPIN (%d)", state.freeSpins)
 				cashBtn.BackgroundColor3 = UiTheme.COLORS.ACCENT_SUCCESS

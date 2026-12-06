@@ -3,12 +3,12 @@ tags: [client, ui]
 layer: client
 status: active
 source: src/client/ui/SkillTreeModal.luau
-loc: 565
+loc: 574
 ---
 
 # SkillTreeModal
 
-> **Layer:** Client UI Module | **Source:** `src/client/ui/SkillTreeModal.luau` | **LOC:** 565 | **Dashboard:** [[00_Dashboard]]
+> **Layer:** Client UI Module | **Source:** `src/client/ui/SkillTreeModal.luau` | **LOC:** 574 | **Dashboard:** [[00_Dashboard]]
 
 ## Dependencies (`require`)
 

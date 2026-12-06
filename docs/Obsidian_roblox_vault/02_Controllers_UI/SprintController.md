@@ -3,12 +3,12 @@ tags: [client, controller]
 layer: client
 status: active
 source: src/client/controllers/SprintController.luau
-loc: 102
+loc: 288
 ---
 
 # SprintController
 
-> **Layer:** Client Controller | **Source:** `src/client/controllers/SprintController.luau` | **LOC:** 102 | **Dashboard:** [[00_Dashboard]]
+> **Layer:** Client Controller | **Source:** `src/client/controllers/SprintController.luau` | **LOC:** 288 | **Dashboard:** [[00_Dashboard]]
 
 ## Dependencies (`require`)
 

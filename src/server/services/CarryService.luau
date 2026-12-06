@@ -32,6 +32,96 @@ local _pickupLimiter = RateLimiter.new(6, 4)
 local _dropLimiter = RateLimiter.new(3, 2)
 local _onCoreCarrierChanged: (() -> ())? = nil
 local _onPlayerDied: ((Player) -> ())? = nil
+local _wasCarryingCore: { [Player]: boolean } = {}
+local _lastCarriedCore: { [Player]: CarriedItem } = {}
+local _suppressDelivery: { [Player]: boolean } = {}
+
+local function _resolveCoreVisualStyle(coreItem: CarriedItem): (Color3, string)
+	local lowerName = string.lower(coreItem.name)
+	local lowerMut = if coreItem.mutationId then string.lower(coreItem.mutationId) else ""
+	if string.find(lowerName, "abyssal", 1, true) or string.find(lowerMut, "abyssal", 1, true) then
+		return coreItem.mutationColor or Color3.fromRGB(185, 65, 255), "ABYSSAL"
+	elseif
+		string.find(lowerName, "radioaktiv", 1, true)
+		or string.find(lowerMut, "radioaktiv", 1, true)
+	then
+		return coreItem.mutationColor or Color3.fromRGB(115, 255, 85), "RADIOAKTIV"
+	elseif string.find(lowerName, "solar", 1, true) or string.find(lowerMut, "solar", 1, true) then
+		return coreItem.mutationColor or Color3.fromRGB(255, 206, 78), "SOLAR"
+	end
+	return coreItem.mutationColor or Color3.fromRGB(0, 235, 255), "TITAN KERN"
+end
+
+local function _weldAttachmentPart(part: BasePart, target: BasePart): ()
+	part.Massless = true
+	part.CanCollide = false
+	part.CanQuery = false
+	part.Anchored = false
+	local weld = Instance.new("WeldConstraint")
+	weld.Part0 = target
+	weld.Part1 = part
+	weld.Parent = part
+end
+
+local function _attachCarriedCoreVisual(
+	character: Model,
+	attachTarget: BasePart,
+	coreItem: CarriedItem
+): ()
+	local coreColor, _ = _resolveCoreVisualStyle(coreItem)
+	local model = Instance.new("Model")
+	model.Name = "CarriedCoreVisual"
+	model.Parent = character
+
+	local baseCFrame = attachTarget.CFrame * CFrame.new(0, 0.35, 1.45)
+
+	local sphere = Instance.new("Part")
+	sphere.Name = "CoreSphere"
+	sphere.Shape = Enum.PartType.Ball
+	sphere.Size = Vector3.new(1.75, 1.75, 1.75)
+	sphere.Material = Enum.Material.Neon
+	sphere.Color = coreColor
+	sphere.CFrame = baseCFrame
+	sphere.Parent = model
+	_weldAttachmentPart(sphere, attachTarget)
+
+	for ringIdx = 1, 2 do
+		local ring = Instance.new("Part")
+		ring.Name = "EnergyRing_" .. tostring(ringIdx)
+		ring.Shape = Enum.PartType.Cylinder
+		ring.Size = Vector3.new(0.14, 2.55, 2.55)
+		ring.Material = Enum.Material.Neon
+		ring.Transparency = 0.22
+		ring.Color = coreColor
+		local tilt = if ringIdx == 1
+			then CFrame.Angles(math.rad(35), 0, math.rad(25))
+			else CFrame.Angles(math.rad(-35), 0, math.rad(-25))
+		ring.CFrame = baseCFrame * tilt
+		ring.Parent = model
+		_weldAttachmentPart(ring, attachTarget)
+	end
+
+	local light = Instance.new("PointLight")
+	light.Name = "CoreGlow"
+	light.Color = coreColor
+	light.Brightness = 2.6
+	light.Range = 14
+	light.Parent = sphere
+
+	local emitter = Instance.new("ParticleEmitter")
+	emitter.Name = "CoreRarityParticles"
+	emitter.Color = ColorSequence.new(coreColor)
+	emitter.Size = NumberSequence.new({
+		NumberSequenceKeypoint.new(0, 0.28),
+		NumberSequenceKeypoint.new(1, 0),
+	})
+	emitter.Lifetime = NumberRange.new(0.45, 0.85)
+	emitter.Rate = 14
+	emitter.Speed = NumberRange.new(1.5, 3.5)
+	emitter.SpreadAngle = Vector2.new(180, 180)
+	emitter.LightEmission = 0.9
+	emitter.Parent = sphere
+end
 
 function CarryService.setOnCoreCarrierChanged(fn: () -> ()): ()
 	_onCoreCarrierChanged = fn
@@ -69,7 +159,8 @@ function CarryService.recalculateWalkSpeed(player: Player): ()
 	end
 
 	local speedLevel = PlayerDataService.getUpgradeLevel(player, "WalkSpeed")
-	local baseSpeed = Upgrades.getValue("WalkSpeed", speedLevel) + PlayerDataService.getRelicBonus(player, "walkSpeedBonus")
+	local baseSpeed = Upgrades.getValue("WalkSpeed", speedLevel)
+		+ PlayerDataService.getRelicBonus(player, "walkSpeedBonus")
 	if PlayerDataService.ownsPass(player, "DoubleCarrySpeed") then
 		baseSpeed *= Monetization.PASS_SPEED_MULTIPLIER
 	end
@@ -90,13 +181,79 @@ function CarryService.recalculateWalkSpeed(player: Player): ()
 	local maxWeight = math.max(1, PlayerDataService.getMaxWeight(player))
 	local ratio = math.clamp(currentWeight / maxWeight, 0, 1)
 	local coreMult = if isCarryingCore
-		then (if PlayerDataService.hasSkill(player, "Phan_CoreSpeed") then 0.90 else TitanConfig.CORE_CARRY_SLOW_MULTIPLIER)
+		then (if PlayerDataService.hasSkill(player, "Phan_CoreSpeed")
+			then 0.90
+			else TitanConfig.CORE_CARRY_SLOW_MULTIPLIER)
 		else 1
 
 	humanoid.WalkSpeed = math.max(6, baseSpeed * (1 - 0.45 * ratio) * coreMult)
 end
 
 function CarryService.updateCarryVisuals(player: Player): ()
+	local suppressed = _suppressDelivery[player] == true
+	_suppressDelivery[player] = nil
+
+	local session = PlayerDataService.get(player)
+	local carriedCore: CarriedItem? = nil
+	if session then
+		for _, item in ipairs(session.carriedItems) do
+			if item.isCore then
+				if not carriedCore or item.value > carriedCore.value then
+					carriedCore = item
+				end
+			end
+		end
+	end
+
+	local wasCarrying = _wasCarryingCore[player] == true
+	local prevCore = _lastCarriedCore[player]
+
+	if carriedCore then
+		_wasCarryingCore[player] = true
+		_lastCarriedCore[player] = carriedCore
+		player:SetAttribute("CarryingCore", true)
+		player:SetAttribute("CarriedCoreValue", carriedCore.value)
+		player:SetAttribute("CarriedCoreName", carriedCore.name)
+	else
+		_wasCarryingCore[player] = nil
+		_lastCarriedCore[player] = nil
+		player:SetAttribute("CarryingCore", false)
+		player:SetAttribute("CarriedCoreValue", 0)
+		player:SetAttribute("CarriedCoreName", "")
+
+		if wasCarrying and not suppressed and prevCore then
+			local accentColor, rarityLabel = _resolveCoreVisualStyle(prevCore)
+			local char = player.Character
+			local charHrp = if char then char:FindFirstChild("HumanoidRootPart") else nil
+			local pos = if charHrp and charHrp:IsA("BasePart")
+				then charHrp.Position
+				else Vector3.new(0, 10, 0)
+			local celebPayload: Remotes.CoreExtractionCelebrationPayload = {
+				playerName = player.DisplayName,
+				coreName = prevCore.name,
+				coreValue = prevCore.value,
+				rarityLabel = rarityLabel,
+				accentColor = accentColor,
+				position = pos,
+			}
+			Remotes.get("CoreExtractionCelebration"):FireAllClients(celebPayload)
+
+			if rarityLabel == "RADIOAKTIV" or rarityLabel == "ABYSSAL" then
+				local bannerPayload: Remotes.RareDropBannerPayload = {
+					title = "KERN EXTRAHIERT: " .. prevCore.name,
+					subtitle = string.format(
+						"+$%d/s Passiv | Wert $%d",
+						prevCore.passiveCashPerSec,
+						prevCore.value
+					),
+					accentColor = accentColor,
+					rarityLabel = rarityLabel,
+				}
+				Remotes.get("RareDropBanner"):FireClient(player, bannerPayload)
+			end
+		end
+	end
+
 	local character = player.Character
 	if not character then
 		return
@@ -110,28 +267,51 @@ function CarryService.updateCarryVisuals(player: Player): ()
 	if existing then
 		existing:Destroy()
 	end
+	local existingCore = character:FindFirstChild("CarriedCoreVisual")
+	if existingCore then
+		existingCore:Destroy()
+	end
 
-	local session = PlayerDataService.get(player)
 	if not session or #session.carriedItems == 0 then
 		return
+	end
+
+	local attachTarget: BasePart = hrp
+	local upperTorso = character:FindFirstChild("UpperTorso")
+	local torso = character:FindFirstChild("Torso")
+	if upperTorso and upperTorso:IsA("BasePart") then
+		attachTarget = upperTorso
+	elseif torso and torso:IsA("BasePart") then
+		attachTarget = torso
+	end
+
+	if carriedCore then
+		_attachCarriedCoreVisual(character, attachTarget, carriedCore)
 	end
 
 	local folder = Instance.new("Folder")
 	folder.Name = "CarriedVisuals"
 	folder.Parent = character
 
-	local maxVisible = math.min(6, #session.carriedItems)
-	for i = 1, maxVisible do
-		local item = session.carriedItems[i]
+	local blockIdx = 0
+	for _, item in ipairs(session.carriedItems) do
+		if item.isCore then
+			continue
+		end
+		blockIdx += 1
+		if blockIdx > 6 then
+			break
+		end
 		local block = Instance.new("Part")
-		block.Name = "CarryBlock_" .. tostring(i)
-		block.Size = if item.isCore then Vector3.new(1.5, 1.5, 1.5) else Vector3.new(1.3, 0.7, 1.3)
-		block.Color = item.mutationColor
-			or (if item.isCore then Color3.fromRGB(0, 235, 255) else Color3.fromRGB(205, 135, 65))
-		block.Material = if item.isCore or item.mutationColor then Enum.Material.Neon else Enum.Material.Metal
+		block.Name = "CarryBlock_" .. tostring(blockIdx)
+		block.Size = Vector3.new(1.3, 0.7, 1.3)
+		block.Color = item.mutationColor or Color3.fromRGB(205, 135, 65)
+		block.Material = if item.mutationColor then Enum.Material.Neon else Enum.Material.Metal
 		block.CanCollide = false
+		block.CanQuery = false
+		block.Anchored = false
 		block.Massless = true
-		block.CFrame = hrp.CFrame * CFrame.new(0, -0.4 + (i - 1) * 0.85, 1.4)
+		block.CFrame = hrp.CFrame * CFrame.new(0, -0.4 + (blockIdx - 1) * 0.85, 1.4)
 		block.Parent = folder
 
 		local weld = Instance.new("WeldConstraint")
@@ -279,6 +459,7 @@ function CarryService.dropLastItem(player: Player): ()
 	local dropPos = hrp.Position + hrp.CFrame.LookVector * 4 + Vector3.new(0, 1.5, 0)
 	CarryService.spawnDropAtPosition(item, dropPos)
 
+	_suppressDelivery[player] = true
 	CarryService.updateCarryVisuals(player)
 	CarryService.recalculateWalkSpeed(player)
 	_notifyCoreCarrierChanged()
@@ -320,9 +501,14 @@ function CarryService.transferCoreAtomic(victim: Player, thief: Player): Carried
 			then hrp.Position + hrp.CFrame.LookVector * 3 + Vector3.new(0, 1.5, 0)
 			else Vector3.new(0, 5, 0)
 		CarryService.spawnDropAtPosition(coreItem, pos)
-		PlayerDataService.sendToast(thief, "Zu schwer! Kern vor dir fallen gelassen!", Color3.fromRGB(255, 195, 80))
+		PlayerDataService.sendToast(
+			thief,
+			"Zu schwer! Kern vor dir fallen gelassen!",
+			Color3.fromRGB(255, 195, 80)
+		)
 	end
 
+	_suppressDelivery[victim] = true
 	CarryService.updateCarryVisuals(victim)
 	CarryService.recalculateWalkSpeed(victim)
 	CarryService.updateCarryVisuals(thief)
@@ -348,7 +534,9 @@ function CarryService.knockDropCarriedItems(player: Player, impulseDir: Vector3)
 		local spread = Vector3.new(math.cos(i * 1.4) * 2.5, 2.5, math.sin(i * 1.4) * 2.5)
 		local part = Instance.new("Part")
 		part.Size = if item.isCore then Vector3.new(2.6, 2.6, 2.6) else Vector3.new(2.2, 1.5, 2.2)
-		part.Color = if item.isCore then Color3.fromRGB(0, 235, 255) else Color3.fromRGB(205, 135, 65)
+		part.Color = if item.isCore
+			then Color3.fromRGB(0, 235, 255)
+			else Color3.fromRGB(205, 135, 65)
 		part.Material = if item.isCore then Enum.Material.Neon else Enum.Material.Metal
 		part.Position = basePos + spread
 		CarryService.registerDrop(part, item)
@@ -356,6 +544,7 @@ function CarryService.knockDropCarriedItems(player: Player, impulseDir: Vector3)
 	end
 
 	table.clear(session.carriedItems)
+	_suppressDelivery[player] = true
 	CarryService.updateCarryVisuals(player)
 	CarryService.recalculateWalkSpeed(player)
 	_notifyCoreCarrierChanged()
@@ -378,6 +567,7 @@ function CarryService.clearAllCarriedOnDeath(player: Player): ()
 	end
 
 	table.clear(session.carriedItems)
+	_suppressDelivery[player] = true
 	CarryService.updateCarryVisuals(player)
 	CarryService.recalculateWalkSpeed(player)
 	_notifyCoreCarrierChanged()
@@ -434,6 +624,9 @@ function CarryService.init(): ()
 	Players.PlayerRemoving:Connect(function(player: Player)
 		_pickupLimiter:clear(player.UserId)
 		_dropLimiter:clear(player.UserId)
+		_wasCarryingCore[player] = nil
+		_lastCarriedCore[player] = nil
+		_suppressDelivery[player] = nil
 	end)
 end
 

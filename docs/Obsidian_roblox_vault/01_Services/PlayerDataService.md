@@ -50,6 +50,7 @@ player_removing_cleanup: true
 - [[DockTrophyService]]
 - [[DockVisualProgressionService]]
 - [[EmoteService]]
+- [[ExoVisualService]]
 - [[FlashDealService]]
 - [[GadgetService]]
 - [[HoverboardService]]

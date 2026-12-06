@@ -53,8 +53,8 @@ figma_file: JuubDfACDqANXvU8ZThQgF
 
 ## Related Design Notes
 
-- [[Blender_Assets_Overview]] — 3D PBR Blender pipeline (116 `.fbx` hero assets)
-- [[06_Overhaul_Log]] — Visual & UI evolution across Overhauls 18–56
+- [[Blender_Assets_Overview]] — 3D PBR Blender pipeline (119 `.fbx` hero assets)
+- [[06_Overhaul_Log]] — Visual & UI evolution across Overhauls 18–58
 
 ## Overhaul 35 — Full Modal Suite & Tactical Radar Polish
 
@@ -138,4 +138,9 @@ figma_file: JuubDfACDqANXvU8ZThQgF
 ## Overhaul 55 & 56 — Zero-Clutter HUD, RareDropBanner & Glyph/Truncate Audit
 
 - **Zero-Clutter HUD & Modal Polish:** Moved `FlashDealTickerPill` to Top-Right (`280x26`), tightened Top-Center Bossbar+Cannons+Mutator stack to `90px` (`<= 92px`), added module-level `_initRareDropBanner` listening to [[RareDropBanner]] & [[HangarUpgradeFx]] in [[MainHud]], compacted `TutorialBanner` to a `440x36` chip in [[TutorialController]], and audited [[IndexModal]], [[SkillTreeModal]], [[ShopModal]], and [[SettingsModal]] for Windows/Gotham-safe glyphs and `TextTruncate.AtEnd`.
+
+## Overhaul 57 & 58 — QAOpenModal API, Hangar Showcase Terminal & Modal Conversion Polish
+
+- **Modal Conversion & Deterministic QA:** Added `_initQaModalListener` (`QAOpenModal` attribute) and `MainHud.openModalForTest` in [[MainHud]], plus modal conversion polish across [[ShopModal]], [[CrateRouletteModal]], [[IndexModal]], [[SkillTreeModal]], and [[SettingsModal]].
+- **Diegetic Hangar Showcase Terminal:** Added `HangarHypePrompt` (`★ HYPE / SALUTE`) and live `★ HYPES: %d` SurfaceGui counter in [[DockVisualProgressionService]] synced via [[HangarHypeFx]].
 

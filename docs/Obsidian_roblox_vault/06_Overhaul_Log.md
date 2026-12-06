@@ -4,9 +4,15 @@ layer: docs
 status: active
 ---
 
-# ScrapTitan Overhaul Log (18–56)
+# ScrapTitan Overhaul Log (18–58)
 
-> Chronological architecture log of AAA Overhauls 18 through 56. Return to [[00_Dashboard]].
+> Chronological architecture log of AAA Overhauls 18 through 58. Return to [[00_Dashboard]].
+
+## Overhaul 57 & 58 — Colossus Awakening, Exo-Suit Evolution, Hangar Showcase Hype, Modal Conversion Polish & 119 Blender PBR Assets
+- **Colossus Awakening & 2.5x Counter Window:** Extended [[TitanBossAttackService]] with 3 telegraphed boss attacks (`MoltenSlagSlam`, `OrbitalArcBarrage`, `AbyssalCorePulse` via [[BossTelegraphFx]]) and `BossCounterWindowUntil` (`2.5x` Titan damage + `+6` bonus Magnet-Loot-Orbs in [[SalvageService]]), rendered by [[CombatVfxController]].
+- **Exo-Suit Evolution & 3D Core Carry:** Added [[ExoVisualService]] (4-tier torso-welded Exo-Pack progression: `Rookie Scrap Pack` -> `Foundry Mk.II Rig` -> `Plasma Overclock Pack` -> `Apex Rebirth Overlord`), 3D `CarriedCoreVisual` (`CoreSphere` + dual `EnergyRing`s + `CoreGlow`) and [[CoreExtractionCelebration]] in [[CarryService]].
+- **Hangar Showcase Hype, Modal Polish & Wave 3 Audio:** Added Hangar Showcase Terminal (`★ HYPE / SALUTE`, `HangarHypeCount`, [[HangarHypeFx]], [[SecurityAudit]] limiter) in [[DockVisualProgressionService]], `QAOpenModal` / `MainHud.openModalForTest` in [[MainHud]], Asphalt Wave 3 SFX (`BossTelegraph`, `OrbPickupChime`, `HangarTierUp` in [[AsphaltAudioAssets]] + `playHypeFanfare` in [[FeedbackController]]), and `O57_SMOKE_PASS` (`23/23`) in [[AdminTestService]].
+- **119 Blender PBR Assets:** Exported `ApexExoPackUnit.fbx`, `ColossusBossWeakpointCore.fbx`, and `HangarShowcaseTerminal.fbx` via Blender 5.3 (`119` `.fbx` total, 119/119 parity in [[AssetRegistry]] & `docs/ASSET_IMPORT_MAP.md`).
 
 ## Overhaul 55 & 56 — Living World, Visible 4-Tier Hangar Rebuild, Magnet-Loot-Orbs, Zero-Clutter HUD & 116 Blender PBR Assets
 - **Living 5-Zone World & Zone Gameplay:** Added [[ZoneGameplayService]] (`Workspace.ZoneWrecks` with 13 grounded multi-part wrecks across Zones 1–4, `LightInfluence = 0` HP bars, `18s` respawn & mutation rolls; 3 monumental `ZonePortal`s `ZoneGate_MoltenFoundry` `1.8x`, `ZoneGate_ReactorCore` `2.5x`, `ZoneGate_AbyssalGraveyard` `3.5x`; 10 grounded Express `JumpPad`s), upgraded Zone 3/4 materials, fill/rim lights & CollectionService tags in [[WorldZonesService]], integrated `ZoneWrecks` targeting in [[CutterController]] & [[SalvageService]], and added `O55_SMOKE_PASS` (`22/22`) in [[AdminTestService]].

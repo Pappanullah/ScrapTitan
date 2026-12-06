@@ -3,18 +3,18 @@ tags: [service, server]
 layer: server
 status: active
 source: src/server/services/DockVisualProgressionService.luau
-loc: 930
-security_audit: false
+loc: 1234
+security_audit: true
 player_removing_cleanup: true
 ---
 
 # DockVisualProgressionService
 
-> **Layer:** Server Service | **Source:** `src/server/services/DockVisualProgressionService.luau` | **LOC:** 930 | **Dashboard:** [[00_Dashboard]]
+> **Layer:** Server Service | **Source:** `src/server/services/DockVisualProgressionService.luau` | **LOC:** 1234 | **Dashboard:** [[00_Dashboard]]
 
 ## Security & Lifecycle
 
-- **SecurityAudit:** Not directly referenced
+- **SecurityAudit:** Active (`createLimiter`, `isAlive`, `isWithinDistance`)
 - **PlayerRemoving Cleanup:** Yes (`Players.PlayerRemoving` connected)
 
 ## Dependencies (`require`)
@@ -22,6 +22,7 @@ player_removing_cleanup: true
 - [[AssetRegistry]]
 - [[PlayerDataService]]
 - `Remotes`
+- [[SecurityAudit]]
 - [[TitanConfig]]
 
 ## Referenced By
@@ -31,6 +32,7 @@ player_removing_cleanup: true
 
 ## Remotes Fired
 
+- [[HangarHypeFx]] (`FireAllClients`)
 - [[HangarUpgradeFx]] (`FireClient`)
 
 ## Remotes Handled
@@ -42,6 +44,7 @@ player_removing_cleanup: true
 - `DockVisualProgressionService.getTierForPlayer()`
 - `DockVisualProgressionService.clearPlayerHangar()`
 - `DockVisualProgressionService.refreshPlayerHangar()`
+- `DockVisualProgressionService.triggerHypeForTest()`
 - `DockVisualProgressionService.setPreviewTierForTest()`
 - `DockVisualProgressionService.init()`
 

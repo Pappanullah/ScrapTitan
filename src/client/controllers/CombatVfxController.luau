@@ -7868,6 +7868,714 @@ end)();
 		end
 		orbCursor = 0
 	end
+end)();
+(function(): ()
+	local MAX_BOSS_TELEGRAPHS = 8
+	local IMPACT_DURATION = 0.45
+	local PARK_CF = CFrame.new(0, -500, 0)
+	local FLAT_ROT = CFrame.Angles(0, 0, math.rad(90))
+
+	type BossTelegraphEntry = {
+		outerRing: Part,
+		fillDisc: Part,
+		beam: Part,
+		shockRing: Part,
+		sparks: ParticleEmitter,
+		active: boolean,
+		impacted: boolean,
+		isOrbital: boolean,
+		origin: Vector3,
+		radius: number,
+		windupSec: number,
+		elapsed: number,
+		color: Color3,
+	}
+
+	local pool: { BossTelegraphEntry } = {}
+	local cursor = 0
+	local heartbeatConn: RBXScriptConnection? = nil
+	local remoteConn: RBXScriptConnection? = nil
+	local childAddedConn: RBXScriptConnection? = nil
+
+	local function _makeCylinder(name: string, parent: Instance): Part
+		local p = Instance.new("Part")
+		p.Name = name
+		p.Shape = Enum.PartType.Cylinder
+		p.Material = Enum.Material.Neon
+		p.Anchored = true
+		p.CanCollide = false
+		p.CanQuery = false
+		p.CastShadow = false
+		p.Transparency = 1
+		p.Size = Vector3.new(0.3, 2, 2)
+		p.CFrame = PARK_CF
+		p.Parent = parent
+		return p
+	end
+
+	local function _getOrCreateEntry(): BossTelegraphEntry
+		if #pool < MAX_BOSS_TELEGRAPHS then
+			local folder = _ensureVfxFolder()
+			local outerRing = _makeCylinder("BossTelegraphOuterRing", folder)
+			local fillDisc = _makeCylinder("BossTelegraphFillDisc", folder)
+			local beam = _makeCylinder("BossTelegraphOrbitalBeam", folder)
+			local shockRing = _makeCylinder("BossTelegraphShockRing", folder)
+
+			local sparks = Instance.new("ParticleEmitter")
+			sparks.Name = "BossTelegraphImpactSparks"
+			sparks.Color =
+				ColorSequence.new(Color3.fromRGB(255, 235, 160), Color3.fromRGB(255, 95, 45))
+			sparks.LightEmission = 1
+			sparks.SpreadAngle = Vector2.new(85, 85)
+			sparks.Size = NumberSequence.new(0.45, 0.05)
+			sparks.Transparency = NumberSequence.new(0.1, 1)
+			sparks.Lifetime = NumberRange.new(0.28, 0.55)
+			sparks.Speed = NumberRange.new(22, 46)
+			sparks.Acceleration = Vector3.new(0, -35, 0)
+			sparks.Rate = 0
+			sparks.Parent = shockRing
+
+			local entry: BossTelegraphEntry = {
+				outerRing = outerRing,
+				fillDisc = fillDisc,
+				beam = beam,
+				shockRing = shockRing,
+				sparks = sparks,
+				active = false,
+				impacted = false,
+				isOrbital = false,
+				origin = Vector3.zero,
+				radius = 12,
+				windupSec = 1.8,
+				elapsed = 0,
+				color = Color3.fromRGB(255, 80, 50),
+			}
+			table.insert(pool, entry)
+			return entry
+		end
+
+		cursor = (cursor % MAX_BOSS_TELEGRAPHS) + 1
+		return pool[cursor]
+	end
+
+	local function _parkEntry(entry: BossTelegraphEntry): ()
+		entry.active = false
+		entry.outerRing.Transparency = 1
+		entry.outerRing.CFrame = PARK_CF
+		entry.fillDisc.Transparency = 1
+		entry.fillDisc.CFrame = PARK_CF
+		entry.beam.Transparency = 1
+		entry.beam.CFrame = PARK_CF
+		entry.shockRing.Transparency = 1
+		entry.shockRing.CFrame = PARK_CF
+	end
+
+	local function _stepTelegraphs(dt: number): ()
+		local anyActive = false
+		for _, entry in ipairs(pool) do
+			if not entry.active then
+				continue
+			end
+			anyActive = true
+			entry.elapsed += dt
+			local baseCF = CFrame.new(entry.origin + Vector3.new(0, 0.25, 0)) * FLAT_ROT
+
+			if entry.elapsed < entry.windupSec then
+				local u = math.clamp(entry.elapsed / math.max(0.1, entry.windupSec), 0, 1)
+				local pulse = 0.22 + 0.26 * math.abs(math.sin(entry.elapsed * 9))
+				local diam = entry.radius * 2
+				entry.outerRing.Size = Vector3.new(0.25, diam, diam)
+				entry.outerRing.CFrame = baseCF
+				entry.outerRing.Transparency = pulse
+
+				local fillDiam = math.max(0.5, diam * u)
+				entry.fillDisc.Size = Vector3.new(0.16, fillDiam, fillDiam)
+				entry.fillDisc.CFrame = CFrame.new(entry.origin + Vector3.new(0, 0.3, 0)) * FLAT_ROT
+				entry.fillDisc.Transparency = 0.72 - 0.35 * u
+
+				if entry.isOrbital then
+					local beamWidth = if u > 0.75 then 3.2 else 1.4
+					entry.beam.Size = Vector3.new(160, beamWidth, beamWidth)
+					entry.beam.CFrame = CFrame.new(entry.origin + Vector3.new(0, 80, 0)) * FLAT_ROT
+					entry.beam.Transparency = if u > 0.75 then 0.25 else 0.65
+				end
+			else
+				if not entry.impacted then
+					entry.impacted = true
+					entry.outerRing.Transparency = 1
+					entry.fillDisc.Transparency = 1
+					if not _isLowVfx() then
+						entry.sparks:Emit(if entry.isOrbital then 14 else 20)
+					end
+					FeedbackController.shake(if entry.isOrbital then 0.45 else 0.75, 0.35)
+				end
+
+				local impactElapsed = entry.elapsed - entry.windupSec
+				if impactElapsed >= IMPACT_DURATION then
+					_parkEntry(entry)
+				else
+					local iu = math.clamp(impactElapsed / IMPACT_DURATION, 0, 1)
+					local eased = 1 - (1 - iu) * (1 - iu)
+					local shockDiam = entry.radius * (0.5 + 2.1 * eased)
+					entry.shockRing.Size = Vector3.new(0.35, shockDiam, shockDiam)
+					entry.shockRing.CFrame = baseCF
+					entry.shockRing.Transparency = 0.15 + 0.85 * iu
+					if entry.isOrbital then
+						local beamWidth = math.max(0.2, 5.5 * (1 - iu))
+						entry.beam.Size = Vector3.new(160, beamWidth, beamWidth)
+						entry.beam.CFrame = CFrame.new(entry.origin + Vector3.new(0, 80, 0))
+							* FLAT_ROT
+						entry.beam.Transparency = 0.1 + 0.9 * iu
+					end
+				end
+			end
+		end
+
+		if not anyActive and heartbeatConn then
+			heartbeatConn:Disconnect()
+			heartbeatConn = nil
+		end
+	end
+
+	local function _spawnTelegraphZone(
+		pos: Vector3,
+		radius: number,
+		windupSec: number,
+		isOrbital: boolean,
+		color: Color3
+	): ()
+		local entry = _getOrCreateEntry()
+		entry.active = true
+		entry.impacted = false
+		entry.isOrbital = isOrbital
+		entry.origin = pos
+		entry.radius = math.max(3, radius)
+		entry.windupSec = math.max(0.2, windupSec)
+		entry.elapsed = 0
+		entry.color = color
+
+		entry.outerRing.Color = color
+		entry.fillDisc.Color = color:Lerp(Color3.new(1, 1, 1), 0.25)
+		entry.beam.Color = Color3.fromRGB(115, 235, 255)
+		entry.shockRing.Color = color
+		entry.sparks.Color = ColorSequence.new(Color3.fromRGB(255, 245, 200), color)
+
+		local folder = _ensureVfxFolder()
+		entry.outerRing.Parent = folder
+		entry.fillDisc.Parent = folder
+		entry.beam.Parent = folder
+		entry.shockRing.Parent = folder
+
+		if not heartbeatConn then
+			heartbeatConn = RunService.Heartbeat:Connect(_stepTelegraphs)
+		end
+	end
+
+	local function _handleBossTelegraphFx(payload: unknown): ()
+		if type(payload) ~= "table" then
+			return
+		end
+		local data = payload :: { [string]: any }
+		local kind = if type(data.kind) == "string" then data.kind else "MoltenSlagSlam"
+		local isOrbital = kind == "OrbitalArcBarrage"
+		local windupSec = if type(data.windupSec) == "number"
+			then data.windupSec
+			elseif type(data.duration) == "number" then data.duration
+			else 1.8
+		local radius = if type(data.radius) == "number" then data.radius else 16
+		local color = if typeof(data.accentColor) == "Color3"
+			then data.accentColor
+			elseif kind == "OrbitalArcBarrage" then Color3.fromRGB(90, 225, 255)
+			elseif kind == "AbyssalCorePulse" then Color3.fromRGB(190, 85, 255)
+			else Color3.fromRGB(255, 105, 45)
+
+		if type(data.positions) == "table" and #data.positions > 0 then
+			for _, pos in ipairs(data.positions) do
+				if typeof(pos) == "Vector3" then
+					_spawnTelegraphZone(pos, radius, windupSec, isOrbital, color)
+				end
+			end
+		else
+			local pos = if typeof(data.origin) == "Vector3"
+				then data.origin
+				elseif typeof(data.position) == "Vector3" then data.position
+				elseif typeof(data.targetPos) == "Vector3" then data.targetPos
+				else nil
+			if pos then
+				_spawnTelegraphZone(pos, radius, windupSec, isOrbital, color)
+			end
+		end
+	end
+
+	local function _connectRemote(remote: Instance): ()
+		if remote:IsA("RemoteEvent") then
+			if remoteConn then
+				remoteConn:Disconnect()
+			end
+			remoteConn = remote.OnClientEvent:Connect(_handleBossTelegraphFx)
+		end
+	end
+
+	task.spawn(function()
+		local remotesFolder = ReplicatedStorage:WaitForChild("Remotes", 15)
+		if not remotesFolder then
+			return
+		end
+		local existing = remotesFolder:FindFirstChild("BossTelegraphFx")
+		if existing then
+			_connectRemote(existing)
+		else
+			childAddedConn = remotesFolder.ChildAdded:Connect(function(child: Instance)
+				if child.Name == "BossTelegraphFx" then
+					_connectRemote(child)
+				end
+			end)
+		end
+	end)
+
+	Players.PlayerRemoving:Connect(function(player: Player)
+		if player ~= _localPlayer then
+			return
+		end
+		if heartbeatConn then
+			heartbeatConn:Disconnect()
+			heartbeatConn = nil
+		end
+		if remoteConn then
+			remoteConn:Disconnect()
+			remoteConn = nil
+		end
+		if childAddedConn then
+			childAddedConn:Disconnect()
+			childAddedConn = nil
+		end
+		for i, entry in ipairs(pool) do
+			_parkEntry(entry)
+			if entry.outerRing.Parent then
+				entry.outerRing:Destroy()
+			end
+			if entry.fillDisc.Parent then
+				entry.fillDisc:Destroy()
+			end
+			if entry.beam.Parent then
+				entry.beam:Destroy()
+			end
+			if entry.shockRing.Parent then
+				entry.shockRing:Destroy()
+			end
+			pool[i] = nil :: any
+		end
+	end)
+end)();
+(function(): ()
+	local TitanConfig = require(Shared:WaitForChild("config"):WaitForChild("TitanConfig"))
+	local PARK_CF = CFrame.new(0, -500, 0)
+	local FLAT_ROT = CFrame.Angles(0, 0, math.rad(90))
+	local PILLAR_HEIGHT = 220
+
+	local outerPillar: Part? = nil
+	local innerPillar: Part? = nil
+	local baseRing: Part? = nil
+	local heartbeatConn: RBXScriptConnection? = nil
+	local cachedDockIndex = 0
+	local pulseElapsed = 0
+
+	local function _findDockPos(dockIndex: number): Vector3?
+		if dockIndex <= 0 then
+			return nil
+		end
+		local dockName = "Dock_" .. tostring(dockIndex)
+		local arena = Workspace:FindFirstChild("ScrapTitanArena")
+		local dockObj = if arena
+			then arena:FindFirstChild(dockName)
+			else Workspace:FindFirstChild(dockName)
+		if dockObj then
+			if dockObj:IsA("Model") then
+				return dockObj:GetPivot().Position
+			elseif dockObj:IsA("BasePart") then
+				return dockObj.Position
+			end
+		end
+		local ang = ((dockIndex - 1) / TitanConfig.DOCK_COUNT) * math.pi * 2
+		return Vector3.new(
+			math.cos(ang) * TitanConfig.DOCK_RADIUS,
+			TitanConfig.DOCK_HEIGHT,
+			math.sin(ang) * TitanConfig.DOCK_RADIUS
+		)
+	end
+
+	local function _ensureBeaconParts(): (Part, Part, Part)
+		if outerPillar and innerPillar and baseRing and outerPillar.Parent then
+			return outerPillar, innerPillar, baseRing
+		end
+		local folder = _ensureVfxFolder()
+
+		local outer = Instance.new("Part")
+		outer.Name = "DockExtractionBeaconOuter"
+		outer.Shape = Enum.PartType.Cylinder
+		outer.Material = Enum.Material.Neon
+		outer.Color = Color3.fromRGB(0, 235, 255)
+		outer.Size = Vector3.new(PILLAR_HEIGHT, 7.5, 7.5)
+		outer.Anchored = true
+		outer.CanCollide = false
+		outer.CanQuery = false
+		outer.CastShadow = false
+		outer.Transparency = 1
+		outer.CFrame = PARK_CF
+		outer.Parent = folder
+
+		local inner = Instance.new("Part")
+		inner.Name = "DockExtractionBeaconInner"
+		inner.Shape = Enum.PartType.Cylinder
+		inner.Material = Enum.Material.Neon
+		inner.Color = Color3.fromRGB(255, 215, 75)
+		inner.Size = Vector3.new(PILLAR_HEIGHT, 3.2, 3.2)
+		inner.Anchored = true
+		inner.CanCollide = false
+		inner.CanQuery = false
+		inner.CastShadow = false
+		inner.Transparency = 1
+		inner.CFrame = PARK_CF
+		inner.Parent = folder
+
+		local ring = Instance.new("Part")
+		ring.Name = "DockExtractionBeaconRing"
+		ring.Shape = Enum.PartType.Cylinder
+		ring.Material = Enum.Material.Neon
+		ring.Color = Color3.fromRGB(255, 215, 75)
+		ring.Size = Vector3.new(0.4, 16, 16)
+		ring.Anchored = true
+		ring.CanCollide = false
+		ring.CanQuery = false
+		ring.CastShadow = false
+		ring.Transparency = 1
+		ring.CFrame = PARK_CF
+		ring.Parent = folder
+
+		outerPillar = outer
+		innerPillar = inner
+		baseRing = ring
+		return outer, inner, ring
+	end
+
+	local function _hideBeacon(): ()
+		if heartbeatConn then
+			heartbeatConn:Disconnect()
+			heartbeatConn = nil
+		end
+		if outerPillar then
+			outerPillar.Transparency = 1
+			outerPillar.CFrame = PARK_CF
+		end
+		if innerPillar then
+			innerPillar.Transparency = 1
+			innerPillar.CFrame = PARK_CF
+		end
+		if baseRing then
+			baseRing.Transparency = 1
+			baseRing.CFrame = PARK_CF
+		end
+	end
+
+	local function _refreshBeacon(): ()
+		local carrying = _localPlayer:GetAttribute("CarryingCore") == true
+		local dockAttr = _localPlayer:GetAttribute("DockIndex")
+		local dockIdx = if type(dockAttr) == "number" and dockAttr > 0
+			then dockAttr
+			else cachedDockIndex
+		local dockPos = if carrying then _findDockPos(dockIdx) else nil
+		if not carrying or not dockPos then
+			_hideBeacon()
+			return
+		end
+
+		local outer, inner, ring = _ensureBeaconParts()
+		local pillarCF = CFrame.new(dockPos + Vector3.new(0, PILLAR_HEIGHT * 0.5, 0)) * FLAT_ROT
+		outer.CFrame = pillarCF
+		inner.CFrame = pillarCF
+		ring.CFrame = CFrame.new(dockPos + Vector3.new(0, 0.35, 0)) * FLAT_ROT
+
+		if not heartbeatConn then
+			pulseElapsed = 0
+			heartbeatConn = RunService.Heartbeat:Connect(function(dt: number)
+				pulseElapsed += dt
+				local lowVfx = _isLowVfx()
+				local wave = 0.5 + 0.5 * math.sin(pulseElapsed * 4.5)
+				outer.Transparency = if lowVfx then 0.65 else (0.45 + 0.25 * wave)
+				inner.Transparency = if lowVfx then 0.4 else (0.18 + 0.22 * (1 - wave))
+				local ringScale = 14 + 5 * wave
+				ring.Size = Vector3.new(0.4, ringScale, ringScale)
+				ring.Transparency = 0.25 + 0.35 * wave
+			end)
+		end
+	end
+
+	local carryingConn =
+		_localPlayer:GetAttributeChangedSignal("CarryingCore"):Connect(_refreshBeacon)
+	local dockAttrConn = _localPlayer:GetAttributeChangedSignal("DockIndex"):Connect(_refreshBeacon)
+	local stateConn = Remotes.get("StateSync").OnClientEvent
+		:Connect(function(payload: Remotes.PlayerStatePayload)
+			if type(payload.dockIndex) == "number" and payload.dockIndex ~= cachedDockIndex then
+				cachedDockIndex = payload.dockIndex
+				if _localPlayer:GetAttribute("CarryingCore") == true then
+					_refreshBeacon()
+				end
+			end
+		end)
+
+	_refreshBeacon()
+
+	Players.PlayerRemoving:Connect(function(player: Player)
+		if player ~= _localPlayer then
+			return
+		end
+		carryingConn:Disconnect()
+		dockAttrConn:Disconnect()
+		stateConn:Disconnect()
+		_hideBeacon()
+		if outerPillar and outerPillar.Parent then
+			outerPillar:Destroy()
+		end
+		if innerPillar and innerPillar.Parent then
+			innerPillar:Destroy()
+		end
+		if baseRing and baseRing.Parent then
+			baseRing:Destroy()
+		end
+		outerPillar = nil
+		innerPillar = nil
+		baseRing = nil
+	end)
+end)();
+(function(): ()
+	local TitanConfig = require(Shared:WaitForChild("config"):WaitForChild("TitanConfig"))
+	local MAX_CELEBRATION_RINGS = 12
+	local RING_DURATION = 0.68
+	local PARK_CF = CFrame.new(0, -500, 0)
+	local FLAT_ROT = CFrame.Angles(0, 0, math.rad(90))
+	local CELEBRATION_COLORS: { Color3 } = {
+		Color3.fromRGB(255, 215, 75),
+		Color3.fromRGB(0, 240, 255),
+		Color3.fromRGB(220, 95, 255),
+		Color3.fromRGB(115, 255, 165),
+	}
+
+	type CelebrationEntry = {
+		ring: Part,
+		sparks: ParticleEmitter,
+		active: boolean,
+		elapsed: number,
+		stagger: number,
+		emitted: boolean,
+		origin: Vector3,
+		maxRadius: number,
+		color: Color3,
+	}
+
+	local pool: { CelebrationEntry } = {}
+	local cursor = 0
+	local heartbeatConn: RBXScriptConnection? = nil
+	local hypeConn: RBXScriptConnection? = nil
+	local extractConn: RBXScriptConnection? = nil
+	local childAddedConn: RBXScriptConnection? = nil
+
+	local function _getOrCreateEntry(): CelebrationEntry
+		if #pool < MAX_CELEBRATION_RINGS then
+			local ring = Instance.new("Part")
+			ring.Name = "CelebrationBurstRing"
+			ring.Shape = Enum.PartType.Cylinder
+			ring.Material = Enum.Material.Neon
+			ring.Anchored = true
+			ring.CanCollide = false
+			ring.CanQuery = false
+			ring.CastShadow = false
+			ring.Transparency = 1
+			ring.Size = Vector3.new(0.4, 2, 2)
+			ring.CFrame = PARK_CF
+			ring.Parent = _ensureVfxFolder()
+
+			local sparks = Instance.new("ParticleEmitter")
+			sparks.Name = "CelebrationFireworkSparks"
+			sparks.LightEmission = 1
+			sparks.SpreadAngle = Vector2.new(180, 180)
+			sparks.Size = NumberSequence.new(0.42, 0.05)
+			sparks.Transparency = NumberSequence.new(0.05, 1)
+			sparks.Lifetime = NumberRange.new(0.4, 0.75)
+			sparks.Speed = NumberRange.new(18, 42)
+			sparks.Acceleration = Vector3.new(0, -28, 0)
+			sparks.Rate = 0
+			sparks.Parent = ring
+
+			local entry: CelebrationEntry = {
+				ring = ring,
+				sparks = sparks,
+				active = false,
+				elapsed = 0,
+				stagger = 0,
+				emitted = false,
+				origin = Vector3.zero,
+				maxRadius = 18,
+				color = CELEBRATION_COLORS[1],
+			}
+			table.insert(pool, entry)
+			return entry
+		end
+
+		cursor = (cursor % MAX_CELEBRATION_RINGS) + 1
+		return pool[cursor]
+	end
+
+	local function _stepCelebrations(dt: number): ()
+		local anyActive = false
+		for _, entry in ipairs(pool) do
+			if not entry.active then
+				continue
+			end
+			anyActive = true
+			entry.elapsed += dt
+			local tLocal = entry.elapsed - entry.stagger
+			if tLocal < 0 then
+				continue
+			end
+			if not entry.emitted then
+				entry.emitted = true
+				if not _isLowVfx() then
+					entry.sparks:Emit(16)
+				end
+			end
+			if tLocal >= RING_DURATION then
+				entry.active = false
+				entry.ring.Transparency = 1
+				entry.ring.CFrame = PARK_CF
+			else
+				local u = math.clamp(tLocal / RING_DURATION, 0, 1)
+				local eased = 1 - (1 - u) * (1 - u)
+				local diam = 2 + entry.maxRadius * 2 * eased
+				entry.ring.Size = Vector3.new(0.35, diam, diam)
+				entry.ring.CFrame = CFrame.new(entry.origin + Vector3.new(0, 6 * eased, 0))
+					* FLAT_ROT
+				entry.ring.Transparency = 0.15 + 0.85 * u
+			end
+		end
+
+		if not anyActive and heartbeatConn then
+			heartbeatConn:Disconnect()
+			heartbeatConn = nil
+		end
+	end
+
+	local function _resolveCelebrationOrigin(data: { [string]: any }): Vector3
+		if typeof(data.position) == "Vector3" then
+			return data.position
+		end
+		if type(data.dockIndex) == "number" and data.dockIndex > 0 then
+			local ang = ((data.dockIndex - 1) / TitanConfig.DOCK_COUNT) * math.pi * 2
+			return Vector3.new(
+				math.cos(ang) * TitanConfig.DOCK_RADIUS,
+				TitanConfig.DOCK_HEIGHT + 4,
+				math.sin(ang) * TitanConfig.DOCK_RADIUS
+			)
+		end
+		local character = _localPlayer.Character
+		local hrp = if character then character:FindFirstChild("HumanoidRootPart") else nil
+		if hrp and hrp:IsA("BasePart") then
+			return hrp.Position + Vector3.new(0, 5, 0)
+		end
+		return Vector3.new(0, 14, 0)
+	end
+
+	local function _spawnCelebrationBurst(payload: unknown): ()
+		local data = if type(payload) == "table" then payload :: { [string]: any } else {}
+		local origin = _resolveCelebrationOrigin(data)
+		local lowVfx = _isLowVfx()
+		local ringCount = if lowVfx then 1 else 3
+		local folder = _ensureVfxFolder()
+
+		for i = 1, ringCount do
+			local entry = _getOrCreateEntry()
+			local col = if typeof(data.accentColor) == "Color3" and i == 1
+				then data.accentColor
+				else CELEBRATION_COLORS[((i - 1) % #CELEBRATION_COLORS) + 1]
+			entry.active = true
+			entry.elapsed = 0
+			entry.stagger = (i - 1) * 0.11
+			entry.emitted = false
+			entry.origin = origin + Vector3.new(0, (i - 1) * 3.5, 0)
+			entry.maxRadius = 14 + (i - 1) * 5
+			entry.color = col
+			entry.ring.Color = col
+			entry.ring.Parent = folder
+			entry.sparks.Color = ColorSequence.new(Color3.new(1, 1, 1), col)
+		end
+
+		if not heartbeatConn then
+			heartbeatConn = RunService.Heartbeat:Connect(_stepCelebrations)
+		end
+	end
+
+	local function _connectRemote(remote: Instance): ()
+		if not remote:IsA("RemoteEvent") then
+			return
+		end
+		if remote.Name == "HangarHypeFx" then
+			if hypeConn then
+				hypeConn:Disconnect()
+			end
+			hypeConn = remote.OnClientEvent:Connect(_spawnCelebrationBurst)
+		elseif remote.Name == "CoreExtractionCelebration" then
+			if extractConn then
+				extractConn:Disconnect()
+			end
+			extractConn = remote.OnClientEvent:Connect(_spawnCelebrationBurst)
+		end
+	end
+
+	task.spawn(function()
+		local remotesFolder = ReplicatedStorage:WaitForChild("Remotes", 15)
+		if not remotesFolder then
+			return
+		end
+		for _, name in ipairs({ "HangarHypeFx", "CoreExtractionCelebration" }) do
+			local existing = remotesFolder:FindFirstChild(name)
+			if existing then
+				_connectRemote(existing)
+			end
+		end
+		childAddedConn = remotesFolder.ChildAdded:Connect(function(child: Instance)
+			if child.Name == "HangarHypeFx" or child.Name == "CoreExtractionCelebration" then
+				_connectRemote(child)
+			end
+		end)
+	end)
+
+	Players.PlayerRemoving:Connect(function(player: Player)
+		if player ~= _localPlayer then
+			return
+		end
+		if heartbeatConn then
+			heartbeatConn:Disconnect()
+			heartbeatConn = nil
+		end
+		if hypeConn then
+			hypeConn:Disconnect()
+			hypeConn = nil
+		end
+		if extractConn then
+			extractConn:Disconnect()
+			extractConn = nil
+		end
+		if childAddedConn then
+			childAddedConn:Disconnect()
+			childAddedConn = nil
+		end
+		for i, entry in ipairs(pool) do
+			entry.active = false
+			if entry.ring.Parent then
+				entry.ring:Destroy()
+			end
+			pool[i] = nil :: any
+		end
+	end)
 end)()
 
 return CombatVfxController

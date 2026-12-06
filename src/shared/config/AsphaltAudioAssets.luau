@@ -11,6 +11,9 @@ export type AudioKey =
 	| "ShieldShatter"
 	| "IonThunder"
 	| "AcidHiss"
+	| "BossTelegraph"
+	| "OrbPickupChime"
+	| "HangarTierUp"
 
 type SoundIdMap = {
 	VoidPull: string,
@@ -23,6 +26,9 @@ type SoundIdMap = {
 	ShieldShatter: string,
 	IonThunder: string,
 	AcidHiss: string,
+	BossTelegraph: string,
+	OrbPickupChime: string,
+	HangarTierUp: string,
 }
 
 local SOUND_IDS: SoundIdMap = table.freeze({
@@ -36,6 +42,9 @@ local SOUND_IDS: SoundIdMap = table.freeze({
 	ShieldShatter = "rbxassetid://118543097993134",
 	IonThunder = "rbxassetid://97289334589322",
 	AcidHiss = "rbxassetid://82942482980927",
+	BossTelegraph = "rbxassetid://75867142472033",
+	OrbPickupChime = "rbxassetid://107251337824690",
+	HangarTierUp = "rbxassetid://90563946095266",
 })
 
 local AsphaltAudioAssets = {
@@ -49,6 +58,9 @@ local AsphaltAudioAssets = {
 	ShieldShatter = SOUND_IDS.ShieldShatter,
 	IonThunder = SOUND_IDS.IonThunder,
 	AcidHiss = SOUND_IDS.AcidHiss,
+	BossTelegraph = SOUND_IDS.BossTelegraph,
+	OrbPickupChime = SOUND_IDS.OrbPickupChime,
+	HangarTierUp = SOUND_IDS.HangarTierUp,
 }
 
 function AsphaltAudioAssets.resolveSoundId(key: AudioKey, fallbackBuiltIn: string): string

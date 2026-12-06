@@ -388,10 +388,11 @@ function TutorialController.init(): ()
 		local playerPos = if hrp and hrp:IsA("BasePart") then hrp.Position else Vector3.zero
 
 		local nextText = ""
+		local carryingCore = _localPlayer:GetAttribute("CarryingCore") == true
 		if step < 2 then
 			local titanPos = _findActiveTitanPos()
 			local dist = math.round((titanPos - playerPos).Magnitude)
-			nextText = string.format("◆ ZIEL 1/3 (%dm) — [E] SCHNEIDEN", dist)
+			nextText = string.format("◆ ZIEL 1/3 (%dm) — 1. SCHNEIDE [E]", dist)
 			_setBeamEnabled(
 				true,
 				titanPos,
@@ -399,34 +400,34 @@ function TutorialController.init(): ()
 				string.format("◈ TITAN (%dm)", dist)
 			)
 		elseif step == 2 then
-			if state and state.currentWeight <= 0 then
+			if (not carryingCore) and state and state.currentWeight <= 0 then
 				local dropPos = _findNearestDropPos(playerPos) or _findActiveTitanPos()
 				local dist = math.round((dropPos - playerPos).Magnitude)
-				nextText = string.format("◆ ZIEL 2/3 (%dm) — SCHROTT AUFHEBEN", dist)
+				nextText = string.format("◆ ZIEL 2/3 (%dm) — 2. SAMMLE LOOT/KERN", dist)
 				_setBeamEnabled(
 					true,
 					dropPos,
 					Color3.fromRGB(255, 195, 55),
-					string.format("◈ SCHROTT (%dm)", dist)
+					string.format("◈ LOOT (%dm)", dist)
 				)
 			else
 				local sellPos = if state then _findSellZonePos(state.dockIndex) else nil
 				if sellPos then
 					local dist = math.round((sellPos - playerPos).Magnitude)
-					nextText = string.format("◆ ZIEL 2/3 (%dm) — ZUR SELL ZONE", dist)
+					nextText = string.format("◆ ZIEL 3/3 (%dm) — 3. LIEFERE AM DOCK AB", dist)
 					_setBeamEnabled(
 						true,
 						sellPos,
 						Color3.fromRGB(70, 255, 120),
-						string.format("◈ SELL (%dm)", dist)
+						string.format("◈ DOCK (%dm)", dist)
 					)
 				else
-					nextText = "◆ ZIEL 2/3 — ZUR SELL SCRAP ZONE"
+					nextText = "◆ ZIEL 3/3 — 3. LIEFERE AM DOCK AB"
 					_setBeamEnabled(false, nil, nil, nil)
 				end
 			end
 		elseif step == 3 then
-			nextText = "◆ ZIEL 3/3 — SHOP: CUTTER LV.2 KAUFEN"
+			nextText = "◆ ZIEL 3/3 — 3. LIEFERE AM DOCK AB / SHOP"
 			_setBeamEnabled(false, nil, nil, nil)
 		end
 

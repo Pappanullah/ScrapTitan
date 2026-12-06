@@ -1006,6 +1006,10 @@ function SalvageService.init(): ()
 			if type(weatherDmgMultAttr) == "number" and weatherDmgMultAttr > 1.0 then
 				damage *= weatherDmgMultAttr
 			end
+			local bossCounterUntilAttr = Workspace:GetAttribute("BossCounterWindowUntil")
+			if type(bossCounterUntilAttr) == "number" and bossCounterUntilAttr > now then
+				damage *= 2.5
+			end
 			hitAccepted, detached, hpRatio, isCrit =
 				SalvageService.damageTitanPartWithExecution(player, targetPart, damage)
 		end
@@ -1037,9 +1041,14 @@ function SalvageService.init(): ()
 					local orbColor = if isCrit
 						then Color3.fromRGB(255, 195, 55)
 						else Color3.fromRGB(0, 235, 255)
+					local bossCounterUntilAttr = Workspace:GetAttribute("BossCounterWindowUntil")
+					local bossCounterBonusOrbs = if type(bossCounterUntilAttr) == "number"
+							and bossCounterUntilAttr > now
+						then 6
+						else 0
 					local orbPayload: Remotes.LootOrbBurstPayload = {
 						origin = targetPart.Position,
-						count = if isCrit then 8 else 5,
+						count = (if isCrit then 8 else 5) + bossCounterBonusOrbs,
 						color = orbColor,
 						cashAmount = (targetPart:GetAttribute("Value") :: number?) or 20,
 						rarityLabel = if isCrit then "KRITISCH" else "SCHROTT",

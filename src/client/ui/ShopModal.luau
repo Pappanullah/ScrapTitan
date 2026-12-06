@@ -22,7 +22,7 @@ function ShopModal.create(parent: Instance)
 		parent,
 		"SCRAP TITAN — ARMORY & SHOP",
 		UiTheme.COLORS.ACCENT_AMBER,
-		UDim2.fromOffset(760, 490)
+		UDim2.fromOffset(760, 424)
 	)
 	local body = shell.body
 
@@ -108,18 +108,42 @@ function ShopModal.create(parent: Instance)
 		vp.Position = UDim2.fromOffset(12, 9)
 		vp.ZIndex = 35
 
+		local titleWidthOffset = if badge then -366 else -246
 		local tLbl = Instance.new("TextLabel")
-		tLbl.Size = UDim2.new(1, -246, 0, 24)
+		tLbl.Size = UDim2.new(1, titleWidthOffset, 0, 24)
 		tLbl.Position = UDim2.fromOffset(86, 10)
 		tLbl.BackgroundTransparency = 1
 		tLbl.TextXAlignment = Enum.TextXAlignment.Left
-		tLbl.Text = if badge then string.format("%s  [%s]", title, badge) else title
+		tLbl.Text = title
 		tLbl.TextColor3 = UiTheme.COLORS.TEXT_MAIN
-		tLbl.TextSize = 16
+		tLbl.TextSize = 15
 		tLbl.TextTruncate = Enum.TextTruncate.AtEnd
 		tLbl.Font = Enum.Font.GothamBlack
 		tLbl.ZIndex = 35
 		tLbl.Parent = card
+
+		if badge then
+			local badgeLbl = Instance.new("TextLabel")
+			badgeLbl.Name = "ValueBadge"
+			badgeLbl.Size = UDim2.fromOffset(112, 20)
+			badgeLbl.Position = UDim2.new(1, -270, 0, 12)
+			badgeLbl.BackgroundColor3 = accentColor:Lerp(UiTheme.COLORS.BG_VOID, 0.72)
+			badgeLbl.Text = badge
+			badgeLbl.TextColor3 = accentColor:Lerp(Color3.fromRGB(255, 255, 255), 0.35)
+			badgeLbl.TextSize = 10
+			badgeLbl.TextTruncate = Enum.TextTruncate.AtEnd
+			badgeLbl.Font = Enum.Font.GothamBlack
+			badgeLbl.ZIndex = 35
+			badgeLbl.Parent = card
+			Instance.new("UICorner", badgeLbl).CornerRadius = UiTheme.RADII.PILL
+
+			local badgeStroke = Instance.new("UIStroke")
+			badgeStroke.Color = accentColor
+			badgeStroke.Thickness = 1.2
+			badgeStroke.Transparency = 0.12
+			badgeStroke.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+			badgeStroke.Parent = badgeLbl
+		end
 
 		local sLbl = Instance.new("TextLabel")
 		sLbl.Size = UDim2.new(1, -246, 0, 34)
@@ -278,12 +302,12 @@ function ShopModal.create(parent: Instance)
 			local passes = {
 				{
 					def = Monetization.GAMEPASSES.DoubleCarrySpeed,
-					badge = "BEST VALUE",
+					badge = "◆ 2x SPEED",
 					color = UiTheme.COLORS.ACCENT_CYAN,
 				},
 				{
 					def = Monetization.GAMEPASSES.VIP,
-					badge = "BELIEBT",
+					badge = "⚡ BELIEBT",
 					color = UiTheme.COLORS.ACCENT_GOLD,
 				},
 				{
@@ -293,7 +317,7 @@ function ShopModal.create(parent: Instance)
 				},
 				{
 					def = Monetization.GAMEPASSES.DoubleLuck,
-					badge = "LUCK",
+					badge = "★ LUCK",
 					color = UiTheme.COLORS.ACCENT_MAGENTA,
 				},
 			}
@@ -319,6 +343,7 @@ function ShopModal.create(parent: Instance)
 			end
 			for _, prodKey in ipairs({ "StarterPack", "ServerWideEvent" }) do
 				local prod = Monetization.DEV_PRODUCTS[prodKey]
+				local prodBadge = if prodKey == "StarterPack" then "★ BEST VALUE" else "⚡ EVENT"
 				_makeCard(
 					prod.displayName,
 					"Sofortiger Server-/Boost-Effekt",
@@ -328,7 +353,7 @@ function ShopModal.create(parent: Instance)
 					UiTheme.COLORS.ACCENT_AMBER,
 					"Core",
 					UiTheme.COLORS.ACCENT_AMBER,
-					"EVENT",
+					prodBadge,
 					function()
 						if prod.id > 0 then
 							MarketplaceService:PromptProductPurchase(_localPlayer, prod.id)

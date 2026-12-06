@@ -153,18 +153,29 @@ function IndexModal.create(parent: Instance)
 		parent,
 		"SAMMELBUCH — INDEX & MEILENSTEINE",
 		UiTheme.COLORS.ACCENT_CYAN,
-		UDim2.fromOffset(740, 480)
+		UDim2.fromOffset(740, 424)
 	)
 	local body = shell.body
 
 	local milestoneBar = Instance.new("Frame")
 	milestoneBar.Name = "MilestoneBar"
-	milestoneBar.Size = UDim2.new(1, 0, 0, 34)
+	milestoneBar.Size = UDim2.new(1, 0, 0, 32)
 	milestoneBar.BackgroundColor3 = UiTheme.COLORS.BG_GLASS
 	milestoneBar.BackgroundTransparency = 0.2
+	milestoneBar.ClipsDescendants = true
 	milestoneBar.ZIndex = 33
 	milestoneBar.Parent = body
 	Instance.new("UICorner", milestoneBar).CornerRadius = UiTheme.RADII.MD
+
+	local milestoneFill = Instance.new("Frame")
+	milestoneFill.Name = "MilestoneFill"
+	milestoneFill.Size = UDim2.fromScale(0, 1)
+	milestoneFill.BackgroundColor3 = UiTheme.COLORS.ACCENT_CYAN
+	milestoneFill.BackgroundTransparency = 0.78
+	milestoneFill.BorderSizePixel = 0
+	milestoneFill.ZIndex = 33
+	milestoneFill.Parent = milestoneBar
+	Instance.new("UICorner", milestoneFill).CornerRadius = UiTheme.RADII.MD
 
 	local barStroke = Instance.new("UIStroke")
 	barStroke.Color = UiTheme.COLORS.BG_ELEVATED
@@ -176,11 +187,11 @@ function IndexModal.create(parent: Instance)
 	milestoneLbl.Position = UDim2.fromOffset(8, 0)
 	milestoneLbl.BackgroundTransparency = 1
 	milestoneLbl.Text = string.format(
-		"Entdeckt: 0/%d (0%%) | Meilensteine: 25%% (+10%%) | 50%% (+25%%) | 100%% (+50%%)",
+		"◈ INDEX: 0/%d (0%%) | +0%% CASH (25%% -> +10%% | 50%% -> +25%% | 100%% -> +50%%)",
 		#ENTRIES
 	)
 	milestoneLbl.TextColor3 = UiTheme.COLORS.ACCENT_CYAN
-	milestoneLbl.TextSize = 13
+	milestoneLbl.TextSize = 12
 	milestoneLbl.TextTruncate = Enum.TextTruncate.AtEnd
 	milestoneLbl.Font = Enum.Font.GothamBlack
 	milestoneLbl.ZIndex = 34
@@ -188,13 +199,24 @@ function IndexModal.create(parent: Instance)
 
 	local masteryBar = Instance.new("Frame")
 	masteryBar.Name = "MutationMasteryBar"
-	masteryBar.Size = UDim2.new(1, 0, 0, 28)
-	masteryBar.Position = UDim2.fromOffset(0, 40)
+	masteryBar.Size = UDim2.new(1, 0, 0, 26)
+	masteryBar.Position = UDim2.fromOffset(0, 36)
 	masteryBar.BackgroundColor3 = UiTheme.COLORS.BG_GLASS
 	masteryBar.BackgroundTransparency = 0.2
+	masteryBar.ClipsDescendants = true
 	masteryBar.ZIndex = 33
 	masteryBar.Parent = body
 	Instance.new("UICorner", masteryBar).CornerRadius = UiTheme.RADII.MD
+
+	local masteryFill = Instance.new("Frame")
+	masteryFill.Name = "MasteryFill"
+	masteryFill.Size = UDim2.fromScale(0, 1)
+	masteryFill.BackgroundColor3 = UiTheme.COLORS.ACCENT_MAGENTA
+	masteryFill.BackgroundTransparency = 0.75
+	masteryFill.BorderSizePixel = 0
+	masteryFill.ZIndex = 33
+	masteryFill.Parent = masteryBar
+	Instance.new("UICorner", masteryFill).CornerRadius = UiTheme.RADII.MD
 
 	local masteryStroke = Instance.new("UIStroke")
 	masteryStroke.Color = UiTheme.COLORS.ACCENT_MAGENTA
@@ -232,6 +254,10 @@ function IndexModal.create(parent: Instance)
 		masteryLbl.TextColor3 = if bonusPct > 0
 			then UiTheme.COLORS.ACCENT_GOLD
 			else UiTheme.COLORS.ACCENT_MAGENTA
+		masteryFill.Size = UDim2.fromScale(math.clamp(total / 25, 0, 1), 1)
+		masteryFill.BackgroundColor3 = if bonusPct > 0
+			then UiTheme.COLORS.ACCENT_GOLD
+			else UiTheme.COLORS.ACCENT_MAGENTA
 	end
 
 	Workspace:GetAttributeChangedSignal("MutationMasteryTotal"):Connect(_updateMastery)
@@ -241,8 +267,8 @@ function IndexModal.create(parent: Instance)
 
 	local scroll = Instance.new("ScrollingFrame")
 	scroll.Name = "IndexGridScroll"
-	scroll.Size = UDim2.new(1, 0, 1, -76)
-	scroll.Position = UDim2.fromOffset(0, 74)
+	scroll.Size = UDim2.new(1, 0, 1, -68)
+	scroll.Position = UDim2.fromOffset(0, 68)
 	scroll.BackgroundTransparency = 1
 	scroll.BorderSizePixel = 0
 	scroll.ScrollBarThickness = 6
@@ -332,8 +358,9 @@ function IndexModal.create(parent: Instance)
 
 		local pct = math.round((foundCount / #ENTRIES) * 100)
 		local bonus = if latestState then latestState.indexBonusPercent else 0
+		milestoneFill.Size = UDim2.fromScale(math.clamp(foundCount / #ENTRIES, 0, 1), 1)
 		milestoneLbl.Text = string.format(
-			"Entdeckt: %d/%d (%d%%) | Aktiver Index-Bonus: +%d%% Cash (25%% -> +10%% | 50%% -> +25%% | 100%% -> +50%%)",
+			"◈ INDEX: %d/%d (%d%%) | +%d%% CASH (25%% -> +10%% | 50%% -> +25%% | 100%% -> +50%%)",
 			foundCount,
 			#ENTRIES,
 			pct,

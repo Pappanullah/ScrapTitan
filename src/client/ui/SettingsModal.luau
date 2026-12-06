@@ -39,13 +39,13 @@ function SettingsModal.create(parent: Instance)
 		parent,
 		"⚙ SYSTEM-EINSTELLUNGEN",
 		UiTheme.COLORS.ACCENT_CYAN,
-		UDim2.fromOffset(460, 404)
+		UDim2.fromOffset(460, 426)
 	)
 	local body = shell.body
 
 	local listLayout = Instance.new("UIListLayout")
 	listLayout.FillDirection = Enum.FillDirection.Vertical
-	listLayout.Padding = UDim.new(0, 8)
+	listLayout.Padding = UDim.new(0, 6)
 	listLayout.SortOrder = Enum.SortOrder.LayoutOrder
 	listLayout.Parent = body
 
@@ -63,7 +63,7 @@ function SettingsModal.create(parent: Instance)
 			body,
 			"SettingRow_" .. tostring(order),
 			UiTheme.COLORS.ACCENT_CYAN,
-			UDim2.new(1, 0, 0, 56)
+			UDim2.new(1, 0, 0, 50)
 		)
 		row.LayoutOrder = order
 		row.BackgroundColor3 = UiTheme.COLORS.BG_ELEVATED
@@ -76,8 +76,8 @@ function SettingsModal.create(parent: Instance)
 		rowPad.Parent = row
 
 		local titleLbl = Instance.new("TextLabel")
-		titleLbl.Size = UDim2.new(1, -138, 0, 22)
-		titleLbl.Position = UDim2.fromOffset(6, 8)
+		titleLbl.Size = UDim2.new(1, -138, 0, 20)
+		titleLbl.Position = UDim2.fromOffset(6, 6)
 		titleLbl.BackgroundTransparency = 1
 		titleLbl.Font = Enum.Font.GothamBold
 		titleLbl.TextSize = 14
@@ -90,7 +90,7 @@ function SettingsModal.create(parent: Instance)
 
 		local descLbl = Instance.new("TextLabel")
 		descLbl.Size = UDim2.new(1, -138, 0, 16)
-		descLbl.Position = UDim2.fromOffset(6, 31)
+		descLbl.Position = UDim2.fromOffset(6, 27)
 		descLbl.BackgroundTransparency = 1
 		descLbl.Font = Enum.Font.Gotham
 		descLbl.TextSize = 11
@@ -247,7 +247,7 @@ function SettingsModal.create(parent: Instance)
 		body,
 		"PbrMaterialsStatusCard",
 		UiTheme.COLORS.ACCENT_CYAN,
-		UDim2.new(1, 0, 0, 44)
+		UDim2.new(1, 0, 0, 40)
 	)
 	pbrCard.LayoutOrder = 5
 	pbrCard.BackgroundColor3 = UiTheme.COLORS.BG_ELEVATED
@@ -260,7 +260,7 @@ function SettingsModal.create(parent: Instance)
 	pbrPad.Parent = pbrCard
 
 	local pbrTitleLbl = Instance.new("TextLabel")
-	pbrTitleLbl.Size = UDim2.new(1, -12, 1, 0)
+	pbrTitleLbl.Size = UDim2.new(1, -96, 1, 0)
 	pbrTitleLbl.Position = UDim2.fromOffset(6, 0)
 	pbrTitleLbl.BackgroundTransparency = 1
 	pbrTitleLbl.Font = Enum.Font.GothamBold
@@ -270,6 +270,27 @@ function SettingsModal.create(parent: Instance)
 	pbrTitleLbl.TextTruncate = Enum.TextTruncate.AtEnd
 	pbrTitleLbl.ZIndex = 34
 	pbrTitleLbl.Parent = pbrCard
+
+	local pbrSetsBadge = Instance.new("TextLabel")
+	pbrSetsBadge.Name = "PbrSetsBadge"
+	pbrSetsBadge.Size = UDim2.fromOffset(82, 24)
+	pbrSetsBadge.Position = UDim2.new(1, -82, 0.5, -12)
+	pbrSetsBadge.BackgroundColor3 = UiTheme.COLORS.BG_VOID
+	pbrSetsBadge.Font = Enum.Font.GothamBlack
+	pbrSetsBadge.TextSize = 11
+	pbrSetsBadge.TextTruncate = Enum.TextTruncate.AtEnd
+	pbrSetsBadge.TextColor3 = UiTheme.COLORS.ACCENT_SUCCESS
+	pbrSetsBadge.Text = "6 SETS"
+	pbrSetsBadge.ZIndex = 34
+	pbrSetsBadge.Parent = pbrCard
+	Instance.new("UICorner", pbrSetsBadge).CornerRadius = UiTheme.RADII.SM
+
+	local pbrBadgeStroke = Instance.new("UIStroke")
+	pbrBadgeStroke.Color = UiTheme.COLORS.ACCENT_SUCCESS
+	pbrBadgeStroke.Thickness = 1.2
+	pbrBadgeStroke.Transparency = 0.15
+	pbrBadgeStroke.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+	pbrBadgeStroke.Parent = pbrSetsBadge
 
 	local pbrStroke = pbrCard:FindFirstChildOfClass("UIStroke")
 	local pbrStrip = pbrCard:FindFirstChild("RarityStrip")
@@ -296,9 +317,12 @@ function SettingsModal.create(parent: Instance)
 			then UiTheme.COLORS.ACCENT_SUCCESS
 			else UiTheme.COLORS.ACCENT_CYAN
 		pbrTitleLbl.Text = if isPbrActive
-			then string.format("◈ AAA PBR MATERIALS: AKTIV (%d SETS)", activeCount)
+			then string.format("◈ AAA PBR MATERIALS: AKTIV (%d/6)", activeCount)
 			else "◈ AAA PBR MATERIALS: STANDARD"
 		pbrTitleLbl.TextColor3 = accentColor
+		pbrSetsBadge.Text = if isPbrActive then "✓ 6 SETS" else "6 SETS"
+		pbrSetsBadge.TextColor3 = accentColor
+		pbrBadgeStroke.Color = accentColor
 		if pbrStroke then
 			pbrStroke.Color = accentColor
 		end

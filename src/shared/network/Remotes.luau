@@ -394,6 +394,36 @@ export type HangarUpgradeFxPayload = {
 	accentColor: Color3?,
 }
 
+export type BossTelegraphFxKind = "MoltenSlagSlam" | "OrbitalArcBarrage" | "AbyssalCorePulse"
+
+export type BossTelegraphFxPayload = {
+	kind: BossTelegraphFxKind,
+	origin: Vector3,
+	zones: { Vector3 }?,
+	radius: number,
+	windupSec: number,
+	accentColor: Color3,
+	isCounterWindow: boolean?,
+}
+
+export type CoreExtractionCelebrationPayload = {
+	playerName: string,
+	coreName: string,
+	coreValue: number,
+	rarityLabel: string?,
+	accentColor: Color3,
+	position: Vector3,
+}
+
+export type HangarHypeFxPayload = {
+	ownerName: string,
+	hyperName: string,
+	dockIndex: number,
+	hypeCount: number,
+	position: Vector3,
+	accentColor: Color3?,
+}
+
 local REMOTE_NAMES: { string } = {
 	"CutBreakGroup",
 	"PickupScrap",
@@ -470,6 +500,9 @@ local REMOTE_NAMES: { string } = {
 	"LootOrbBurst",
 	"RareDropBanner",
 	"HangarUpgradeFx",
+	"BossTelegraphFx",
+	"CoreExtractionCelebration",
+	"HangarHypeFx",
 }
 
 local Remotes = {}

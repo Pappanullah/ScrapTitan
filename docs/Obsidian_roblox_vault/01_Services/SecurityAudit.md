@@ -35,6 +35,7 @@ player_removing_cleanup: true
 - [[DockService]]
 - [[DockSkinService]]
 - [[DockTrophyService]]
+- [[DockVisualProgressionService]]
 - [[EmoteService]]
 - [[GadgetService]]
 - [[HoverboardService]]

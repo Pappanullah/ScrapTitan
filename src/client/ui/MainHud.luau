@@ -1522,6 +1522,304 @@ local function _initHazardDeathOverlay(screenGui: ScreenGui): ()
 	end)
 end
 
+local _qaOpenExclusiveFn: ((string) -> ())? = nil
+local _qaModalConn: RBXScriptConnection? = nil
+local _coreExtractionConns: { RBXScriptConnection } = {}
+local _coreExtractionPulseTween: Tween? = nil
+local _bossCounterBanner: TextLabel? = nil
+local _bossCounterConns: { RBXScriptConnection } = {}
+local _bossCounterPulseTween: Tween? = nil
+
+local function _normalizeQaModalName(raw: any): string
+	if typeof(raw) ~= "string" then
+		return ""
+	end
+	if raw == "SkillTree" or raw == "Skills" then
+		return "Skills"
+	end
+	return raw
+end
+
+local function _formatCashDot(amount: number): string
+	local n = math.max(0, math.floor(amount))
+	local s = tostring(n)
+	local out = s
+	while true do
+		local replaced, count = string.gsub(out, "^(-?%d+)(%d%d%d)", "%1.%2")
+		out = replaced
+		if count == 0 then
+			break
+		end
+	end
+	return out
+end
+
+local function _initQaModalListener(): ()
+	if _qaModalConn then
+		_qaModalConn:Disconnect()
+		_qaModalConn = nil
+	end
+
+	local function _applyQaModal(): ()
+		if _qaOpenExclusiveFn then
+			_qaOpenExclusiveFn(_normalizeQaModalName(_localPlayer:GetAttribute("QAOpenModal")))
+		end
+	end
+
+	_qaModalConn = _localPlayer:GetAttributeChangedSignal("QAOpenModal"):Connect(_applyQaModal)
+	local initial = _localPlayer:GetAttribute("QAOpenModal")
+	if typeof(initial) == "string" and initial ~= "" then
+		_applyQaModal()
+	end
+end
+
+function MainHud.openModalForTest(modalName: string?): ()
+	local normalized = _normalizeQaModalName(modalName)
+	_localPlayer:SetAttribute("QAOpenModal", modalName or "")
+	if _qaOpenExclusiveFn then
+		_qaOpenExclusiveFn(normalized)
+	end
+end
+
+local function _initCoreExtractionHud(screenGui: ScreenGui): ()
+	for _, conn in ipairs(_coreExtractionConns) do
+		conn:Disconnect()
+	end
+	table.clear(_coreExtractionConns)
+	if _coreExtractionPulseTween then
+		_coreExtractionPulseTween:Cancel()
+		_coreExtractionPulseTween = nil
+	end
+
+	local pill = Instance.new("Frame")
+	pill.Name = "CoreExtractionPill"
+	pill.Size = UDim2.fromOffset(360, 34)
+	pill.Position = UDim2.new(0.5, -180, 1, -318)
+	pill.BackgroundColor3 = Color3.fromRGB(14, 24, 34)
+	pill.BackgroundTransparency = 0.06
+	pill.Visible = false
+	pill.ZIndex = 24
+	pill.Parent = screenGui
+	UiTheme.stylePanel(pill, UiTheme.COLORS.ACCENT_GOLD, 8)
+
+	local stroke = pill:FindFirstChildOfClass("UIStroke")
+	if stroke then
+		stroke.Thickness = 1.8
+		stroke.Transparency = 0.08
+	end
+
+	local label = Instance.new("TextLabel")
+	label.Name = "CoreExtractionLabel"
+	label.Size = UDim2.new(1, -18, 1, 0)
+	label.Position = UDim2.fromOffset(9, 0)
+	label.BackgroundTransparency = 1
+	label.Font = Enum.Font.GothamBlack
+	label.TextScaled = false
+	label.TextSize = 12
+	label.TextTruncate = Enum.TextTruncate.AtEnd
+	label.TextColor3 = UiTheme.COLORS.ACCENT_GOLD
+	label.Text = "◈ KERN EXTRAKTION"
+	label.ZIndex = 25
+	label.Parent = pill
+
+	local function _getDockSellPos(dockIndex: number): Vector3?
+		if dockIndex <= 0 then
+			return nil
+		end
+		local arena = Workspace:FindFirstChild("ScrapTitanArena")
+		local dockModel = if arena
+			then arena:FindFirstChild("Dock_" .. tostring(dockIndex))
+			else nil
+		local sellZone = if dockModel then dockModel:FindFirstChild("SellZone") else nil
+		if sellZone and sellZone:IsA("BasePart") then
+			return sellZone.Position
+		end
+		return nil
+	end
+
+	local function _updateText(): ()
+		local carrying = _localPlayer:GetAttribute("CarryingCore") == true
+		if not carrying then
+			if pill.Visible then
+				pill.Visible = false
+				if _coreExtractionPulseTween then
+					_coreExtractionPulseTween:Cancel()
+					_coreExtractionPulseTween = nil
+				end
+			end
+			return
+		end
+
+		local dockAttr = _localPlayer:GetAttribute("DockIndex")
+		local dockIndex = if typeof(dockAttr) == "number" then math.floor(dockAttr) else 0
+		local valAttr = _localPlayer:GetAttribute("CarriedCoreValue")
+		local coreValue = if typeof(valAttr) == "number" then math.floor(valAttr) else 0
+
+		local distText = ""
+		local char = _localPlayer.Character
+		local hrp = if char then char:FindFirstChild("HumanoidRootPart") else nil
+		local sellPos = _getDockSellPos(dockIndex)
+		if hrp and hrp:IsA("BasePart") and sellPos then
+			local dist = math.max(0, math.round((sellPos - hrp.Position).Magnitude))
+			distText = string.format(" (%dm)", dist)
+		end
+
+		local dockStr = if dockIndex > 0
+			then string.format("DOCK #%d%s", dockIndex, distText)
+			else "ZUM DOCK"
+		label.Text =
+			string.format("◈ KERN EXTRAKTION — %s | +$%s", dockStr, _formatCashDot(coreValue))
+
+		if not pill.Visible then
+			pill.Visible = true
+			if stroke and not _coreExtractionPulseTween then
+				local tw = TweenService:Create(
+					stroke,
+					TweenInfo.new(0.6, Enum.EasingStyle.Sine, Enum.EasingDirection.InOut, -1, true),
+					{ Transparency = 0.45 }
+				)
+				_coreExtractionPulseTween = tw
+				tw:Play()
+			end
+		end
+	end
+
+	_updateText()
+	table.insert(
+		_coreExtractionConns,
+		_localPlayer:GetAttributeChangedSignal("CarryingCore"):Connect(_updateText)
+	)
+	table.insert(
+		_coreExtractionConns,
+		_localPlayer:GetAttributeChangedSignal("CarriedCoreValue"):Connect(_updateText)
+	)
+	table.insert(
+		_coreExtractionConns,
+		_localPlayer:GetAttributeChangedSignal("DockIndex"):Connect(_updateText)
+	)
+
+	local accum = 0
+	table.insert(
+		_coreExtractionConns,
+		RunService.Heartbeat:Connect(function(dt: number)
+			if not pill.Visible then
+				return
+			end
+			accum += dt
+			if accum >= 0.15 then
+				accum = 0
+				_updateText()
+			end
+		end)
+	)
+end
+
+local function _initBossCounterBanner(screenGui: ScreenGui, onLayoutNeeded: (() -> ())?): ()
+	for _, conn in ipairs(_bossCounterConns) do
+		conn:Disconnect()
+	end
+	table.clear(_bossCounterConns)
+	if _bossCounterPulseTween then
+		_bossCounterPulseTween:Cancel()
+		_bossCounterPulseTween = nil
+	end
+
+	local banner = Instance.new("TextLabel")
+	banner.Name = "BossCounterBanner"
+	banner.Size = UDim2.fromOffset(440, 24)
+	banner.Position = UDim2.new(0.5, -220, 0, 140)
+	banner.BackgroundColor3 = Color3.fromRGB(16, 36, 52)
+	banner.BackgroundTransparency = 0.08
+	banner.Text = "⚡ CRITICAL BREACH ×2.5!"
+	banner.TextColor3 = Color3.fromRGB(255, 224, 110)
+	banner.TextScaled = false
+	banner.TextSize = 12
+	banner.TextTruncate = Enum.TextTruncate.AtEnd
+	banner.Font = Enum.Font.GothamBlack
+	banner.ZIndex = 13
+	banner.Visible = false
+	banner.Parent = screenGui
+	UiTheme.stylePanel(banner, UiTheme.COLORS.ACCENT_GOLD, 6)
+
+	local pad = Instance.new("UIPadding")
+	pad.PaddingLeft = UDim.new(0, 10)
+	pad.PaddingRight = UDim.new(0, 10)
+	pad.Parent = banner
+
+	local stroke = banner:FindFirstChildOfClass("UIStroke")
+	if stroke then
+		stroke.Thickness = 2
+		stroke.Transparency = 0.06
+	end
+
+	_bossCounterBanner = banner
+
+	local function _syncBanner(): ()
+		if not banner.Parent then
+			return
+		end
+		local untilRaw = Workspace:GetAttribute("BossCounterWindowUntil")
+		local untilClock = if typeof(untilRaw) == "number" then untilRaw else 0
+		local rem = untilClock - os.clock()
+		if rem > 0.05 then
+			banner.Text = string.format("⚡ CRITICAL BREACH ×2.5! (%.1fs)", rem)
+			if not banner.Visible then
+				banner.Visible = true
+				if stroke and not _bossCounterPulseTween then
+					local tw = TweenService:Create(
+						stroke,
+						TweenInfo.new(
+							0.45,
+							Enum.EasingStyle.Sine,
+							Enum.EasingDirection.InOut,
+							-1,
+							true
+						),
+						{ Transparency = 0.45 }
+					)
+					_bossCounterPulseTween = tw
+					tw:Play()
+				end
+				if onLayoutNeeded then
+					onLayoutNeeded()
+				end
+			end
+		else
+			if banner.Visible then
+				banner.Visible = false
+				if _bossCounterPulseTween then
+					_bossCounterPulseTween:Cancel()
+					_bossCounterPulseTween = nil
+				end
+				if onLayoutNeeded then
+					onLayoutNeeded()
+				end
+			end
+		end
+	end
+
+	_syncBanner()
+	table.insert(
+		_bossCounterConns,
+		Workspace:GetAttributeChangedSignal("BossCounterWindowUntil"):Connect(_syncBanner)
+	)
+
+	local accum = 0
+	table.insert(
+		_bossCounterConns,
+		RunService.Heartbeat:Connect(function(dt: number)
+			if not banner.Visible then
+				return
+			end
+			accum += dt
+			if accum >= 0.1 then
+				accum = 0
+				_syncBanner()
+			end
+		end)
+	)
+end
+
 function MainHud.init(
 	onCutHoldChanged: (boolean) -> (),
 	onSnatchPressed: () -> (),
@@ -2140,12 +2438,12 @@ function MainHud.init(
 
 	-- Inject Audio Mute Toggle into existing Settings Modal (MuteAudio attribute -> AudioEngineController)
 	do
-		settingsModal.shell.root.Size = UDim2.fromOffset(460, 404)
+		settingsModal.shell.root.Size = UDim2.fromOffset(460, 426)
 		local audioRow = UiTheme.createRarityCard(
 			settingsModal.shell.body,
 			"AudioMuteRow",
 			UiTheme.COLORS.ACCENT_CYAN,
-			UDim2.new(1, 0, 0, 56)
+			UDim2.new(1, 0, 0, 50)
 		)
 		audioRow.LayoutOrder = 5
 		audioRow.BackgroundColor3 = UiTheme.COLORS.BG_ELEVATED
@@ -2283,6 +2581,8 @@ function MainHud.init(
 			inspectShowcaseShell.setVisible(true)
 		end
 	end
+	_qaOpenExclusiveFn = _openExclusive
+	_initQaModalListener()
 
 	-- Inject "WEEKLY CONTRACTS" quick-switch button into Quests modal header
 	do
@@ -3007,6 +3307,19 @@ function MainHud.init(
 				nextY += 28
 			end
 		end
+		if _bossCounterBanner and _bossCounterBanner.Visible then
+			nextY = _avoidTutorialY(nextY, 24)
+			if sideDockRight and nextY + 24 > centerBottomLimitY then
+				_bossCounterBanner.Size = UDim2.fromOffset(sideWidth, 24)
+				_bossCounterBanner.Position = UDim2.new(0.5, 224, 0, sideY)
+				sideY += 28
+			else
+				_bossCounterBanner.Size = UDim2.fromOffset(440, 24)
+				_bossCounterBanner.Position =
+					UDim2.new(0.5, -220, 0, math.min(nextY, math.max(112, centerBottomLimitY - 24)))
+				nextY += 28
+			end
+		end
 
 		if comboBanner and comboBanner:IsA("GuiObject") then
 			local comboTopY = math.max(196, nextY + 4)
@@ -3097,6 +3410,14 @@ function MainHud.init(
 	_initRareDropBanner(screenGui)
 	_initZoneBannerHud(screenGui)
 	_initHazardDeathOverlay(screenGui)
+	_initCoreExtractionHud(screenGui)
+	_initBossCounterBanner(screenGui, function()
+		if _onViewportResize then
+			_onViewportResize()
+		else
+			_layoutTopBanners()
+		end
+	end)
 
 	-- 2. Top Left: Player Card (Cash, Combo, Gewicht, Schild, Drop) — unterhalb Roblox Topbar
 	local statsFrame = Instance.new("Frame")
@@ -4912,6 +5233,13 @@ function MainHud.init(
 		then
 			topSafeY = math.max(topSafeY, _finisherChainBadge.Position.Y.Offset + 28)
 		end
+		if
+			_bossCounterBanner
+			and _bossCounterBanner.Visible
+			and _bossCounterBanner.Position.X.Offset < 100
+		then
+			topSafeY = math.max(topSafeY, _bossCounterBanner.Position.Y.Offset + 28)
+		end
 		topSafeY += 8
 
 		local bottomSafeY = guiHeight - 92
@@ -5990,6 +6318,13 @@ function MainHud.init(
 					hudBottom += 28
 				else
 					hudBottom = math.max(hudBottom, _finisherChainBadge.Position.Y.Offset + 28)
+				end
+			end
+			if _bossCounterBanner and _bossCounterBanner.Visible then
+				if _bossCounterBanner.Position.X.Offset < 100 then
+					hudBottom += 28
+				else
+					hudBottom = math.max(hudBottom, _bossCounterBanner.Position.Y.Offset + 28)
 				end
 			end
 			local comboBanner = screenGui:FindFirstChild("ComboBannerPill")

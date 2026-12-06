@@ -12,6 +12,7 @@ source: src/shared/network/Remotes.luau
 
 ## Senders
 
+- [[CarryService]] (`FireClient`)
 - [[ZoneGameplayService]] (`FireClient`)
 
 ## Listeners

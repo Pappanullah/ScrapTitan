@@ -3,15 +3,16 @@ tags: [client, controller]
 layer: client
 status: active
 source: src/client/controllers/FeedbackController.luau
-loc: 546
+loc: 629
 ---
 
 # FeedbackController
 
-> **Layer:** Client Controller | **Source:** `src/client/controllers/FeedbackController.luau` | **LOC:** 546 | **Dashboard:** [[00_Dashboard]]
+> **Layer:** Client Controller | **Source:** `src/client/controllers/FeedbackController.luau` | **LOC:** 629 | **Dashboard:** [[00_Dashboard]]
 
 ## Dependencies (`require`)
 
+- [[AsphaltAudioAssets]]
 - `Remotes`
 - [[Sounds]]
 
@@ -54,6 +55,9 @@ loc: 546
 - `FeedbackController.playComboHitSfx()`
 - `FeedbackController.playOrbPickupChime()`
 - `FeedbackController.triggerHangarUpgradeFeedback()`
+- `FeedbackController.playBossTelegraphSiren()`
+- `FeedbackController.playCounterWindowPunch()`
+- `FeedbackController.playHypeFanfare()`
 - `FeedbackController.triggerHazardDeathFeedback()`
 - `FeedbackController.shake()`
 - `FeedbackController.flashPart()`

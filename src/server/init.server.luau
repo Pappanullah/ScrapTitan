@@ -38,6 +38,7 @@ local SalvageService = require(ServicesFolder:WaitForChild("SalvageService"))
 local UpgradeService = require(ServicesFolder:WaitForChild("UpgradeService"))
 local SabotageService = require(ServicesFolder:WaitForChild("SabotageService"))
 local ToolVisualService = require(ServicesFolder:WaitForChild("ToolVisualService"))
+local ExoVisualService = require(ServicesFolder:WaitForChild("ExoVisualService"))
 local DockTrophyService = require(ServicesFolder:WaitForChild("DockTrophyService"))
 local SkillTreeService = require(ServicesFolder:WaitForChild("SkillTreeService"))
 local RebirthService = require(ServicesFolder:WaitForChild("RebirthService"))
@@ -113,6 +114,7 @@ SalvageService.init()
 UpgradeService.init()
 SabotageService.init()
 ToolVisualService.init()
+ExoVisualService.init()
 DockTrophyService.init()
 SkillTreeService.setBonusSocketCallback(DockService.refreshBonusSocket)
 SkillTreeService.init()
@@ -148,7 +150,7 @@ MutationMasteryService.init()
 
 print(
 	string.format(
-		"[ScrapTitan/Server] %s v%s — Overhaul 55/56 Living World, Zone Wrecks, 4-Tier Hangar & 100%% Escape-Proof Perimeter bereit.",
+		"[ScrapTitan/Server] %s v%s — Overhaul 57/58 Colossus Awakening, Exo-Suit Evolution, Hangar Showcase & 100%% Escape-Proof Perimeter bereit.",
 		GameInfo.NAME,
 		GameInfo.VERSION
 	)

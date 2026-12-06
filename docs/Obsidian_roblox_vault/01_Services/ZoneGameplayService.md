@@ -3,14 +3,14 @@ tags: [service, server]
 layer: server
 status: active
 source: src/server/services/ZoneGameplayService.luau
-loc: 908
+loc: 944
 security_audit: true
 player_removing_cleanup: true
 ---
 
 # ZoneGameplayService
 
-> **Layer:** Server Service | **Source:** `src/server/services/ZoneGameplayService.luau` | **LOC:** 908 | **Dashboard:** [[00_Dashboard]]
+> **Layer:** Server Service | **Source:** `src/server/services/ZoneGameplayService.luau` | **LOC:** 944 | **Dashboard:** [[00_Dashboard]]
 
 ## Security & Lifecycle
 

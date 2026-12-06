@@ -3,14 +3,14 @@ tags: [service, server]
 layer: server
 status: active
 source: src/server/services/TitanBossAttackService.luau
-loc: 362
+loc: 565
 security_audit: false
 player_removing_cleanup: false
 ---
 
 # TitanBossAttackService
 
-> **Layer:** Server Service | **Source:** `src/server/services/TitanBossAttackService.luau` | **LOC:** 362 | **Dashboard:** [[00_Dashboard]]
+> **Layer:** Server Service | **Source:** `src/server/services/TitanBossAttackService.luau` | **LOC:** 565 | **Dashboard:** [[00_Dashboard]]
 
 ## Security & Lifecycle
 
@@ -32,6 +32,7 @@ player_removing_cleanup: false
 
 - [[ActionFeed]] (`FireAllClients`)
 - [[BossAttackTelegraph]] (`FireAllClients`)
+- [[BossTelegraphFx]] (`FireAllClients`)
 - [[TitanAnimEvent]] (`FireAllClients`)
 
 ## Remotes Handled
@@ -40,6 +41,7 @@ player_removing_cleanup: false
 
 ## Public API
 
+- `TitanBossAttackService.triggerAttackForTest()`
 - `TitanBossAttackService.triggerEndgameAttackForTest()`
 - `TitanBossAttackService.triggerCounterDisrupt()`
 - `TitanBossAttackService.resetEndgameAttackState()`

@@ -75,7 +75,7 @@ function SkillTreeModal.create(parent: Instance): SkillTreeModalHandle
 		parent,
 		"SKILLS & LIZENZ-REBIRTH",
 		UiTheme.COLORS.ACCENT_CYAN,
-		UDim2.fromOffset(760, 510)
+		UDim2.fromOffset(760, 426)
 	)
 
 	local body = shell.body
@@ -83,7 +83,7 @@ function SkillTreeModal.create(parent: Instance): SkillTreeModalHandle
 	-- Top Tab-Leiste + SP-Anzeige
 	local topBar = Instance.new("Frame")
 	topBar.Name = "TopBar"
-	topBar.Size = UDim2.new(1, 0, 0, 38)
+	topBar.Size = UDim2.new(1, 0, 0, 34)
 	topBar.BackgroundTransparency = 1
 	topBar.ZIndex = 33
 	topBar.Parent = body
@@ -94,11 +94,12 @@ function SkillTreeModal.create(parent: Instance): SkillTreeModalHandle
 		"SKILL-TREE",
 		UiTheme.COLORS.ACCENT_CYAN,
 		UiTheme.COLORS.BG_VOID,
-		UDim2.fromOffset(156, 34),
+		UDim2.fromOffset(156, 32),
 		UiTheme.COLORS.ACCENT_CYAN
 	)
-	tabSkillBtn.Position = UDim2.fromOffset(0, 2)
+	tabSkillBtn.Position = UDim2.fromOffset(0, 1)
 	tabSkillBtn.TextSize = 13
+	tabSkillBtn.TextTruncate = Enum.TextTruncate.AtEnd
 	tabSkillBtn.ZIndex = 34
 
 	local tabRebirthBtn = UiTheme.createTacticalButton(
@@ -107,17 +108,18 @@ function SkillTreeModal.create(parent: Instance): SkillTreeModalHandle
 		"LIZENZ-REBIRTH",
 		UiTheme.COLORS.BG_ELEVATED,
 		UiTheme.COLORS.TEXT_MAIN,
-		UDim2.fromOffset(172, 34),
+		UDim2.fromOffset(172, 32),
 		UiTheme.COLORS.ACCENT_MAGENTA
 	)
-	tabRebirthBtn.Position = UDim2.fromOffset(166, 2)
+	tabRebirthBtn.Position = UDim2.fromOffset(166, 1)
 	tabRebirthBtn.TextSize = 13
+	tabRebirthBtn.TextTruncate = Enum.TextTruncate.AtEnd
 	tabRebirthBtn.ZIndex = 34
 
 	local spBadge = Instance.new("Frame")
 	spBadge.Name = "SpBadge"
-	spBadge.Size = UDim2.fromOffset(210, 34)
-	spBadge.Position = UDim2.new(1, -210, 0, 2)
+	spBadge.Size = UDim2.fromOffset(210, 32)
+	spBadge.Position = UDim2.new(1, -210, 0, 1)
 	spBadge.ZIndex = 34
 	spBadge.Parent = topBar
 	_applyGlassSurface(spBadge, UiTheme.COLORS.ACCENT_GOLD, 0.06)
@@ -138,8 +140,8 @@ function SkillTreeModal.create(parent: Instance): SkillTreeModalHandle
 	-- Container für Tabs
 	local treeFrame = Instance.new("Frame")
 	treeFrame.Name = "TreeFrame"
-	treeFrame.Size = UDim2.new(1, 0, 1, -46)
-	treeFrame.Position = UDim2.fromOffset(0, 46)
+	treeFrame.Size = UDim2.new(1, 0, 1, -40)
+	treeFrame.Position = UDim2.fromOffset(0, 40)
 	treeFrame.BackgroundTransparency = 1
 	treeFrame.Visible = true
 	treeFrame.ZIndex = 33
@@ -147,8 +149,8 @@ function SkillTreeModal.create(parent: Instance): SkillTreeModalHandle
 
 	local rebirthFrame = Instance.new("Frame")
 	rebirthFrame.Name = "RebirthFrame"
-	rebirthFrame.Size = UDim2.new(1, 0, 1, -46)
-	rebirthFrame.Position = UDim2.fromOffset(0, 46)
+	rebirthFrame.Size = UDim2.new(1, 0, 1, -40)
+	rebirthFrame.Position = UDim2.fromOffset(0, 40)
 	rebirthFrame.BackgroundTransparency = 1
 	rebirthFrame.Visible = false
 	rebirthFrame.ZIndex = 33
@@ -199,7 +201,7 @@ function SkillTreeModal.create(parent: Instance): SkillTreeModalHandle
 
 	-- 3-Spalten-Grid im Skill-Tree
 	local columnsHolder = Instance.new("Frame")
-	columnsHolder.Size = UDim2.new(1, 0, 1, -44)
+	columnsHolder.Size = UDim2.new(1, 0, 1, -38)
 	columnsHolder.BackgroundTransparency = 1
 	columnsHolder.ZIndex = 33
 	columnsHolder.Parent = treeFrame
@@ -228,27 +230,32 @@ function SkillTreeModal.create(parent: Instance): SkillTreeModalHandle
 		_applyGlassSurface(col, accent, 0.08)
 
 		local header = Instance.new("TextLabel")
-		header.Size = UDim2.new(1, -16, 0, 26)
-		header.Position = UDim2.fromOffset(8, 6)
+		header.Size = UDim2.new(1, -16, 0, 22)
+		header.Position = UDim2.fromOffset(8, 4)
 		header.BackgroundTransparency = 1
 		header.Font = Enum.Font.GothamBlack
-		header.TextSize = 14
+		header.TextSize = 13
 		header.TextTruncate = Enum.TextTruncate.AtEnd
 		header.TextColor3 = accent
 		header.Text = string.upper(pathName)
 		header.ZIndex = 34
 		header.Parent = col
 
-		local listFrame = Instance.new("Frame")
-		listFrame.Size = UDim2.new(1, -14, 1, -38)
-		listFrame.Position = UDim2.fromOffset(7, 34)
+		local listFrame = Instance.new("ScrollingFrame")
+		listFrame.Size = UDim2.new(1, -12, 1, -28)
+		listFrame.Position = UDim2.fromOffset(6, 28)
 		listFrame.BackgroundTransparency = 1
+		listFrame.BorderSizePixel = 0
+		listFrame.ScrollBarThickness = 4
+		listFrame.ScrollBarImageColor3 = accent
+		listFrame.AutomaticCanvasSize = Enum.AutomaticSize.Y
+		listFrame.CanvasSize = UDim2.fromScale(0, 0)
 		listFrame.ZIndex = 34
 		listFrame.Parent = col
 
 		local vLayout = Instance.new("UIListLayout")
 		vLayout.FillDirection = Enum.FillDirection.Vertical
-		vLayout.Padding = UDim.new(0, 7)
+		vLayout.Padding = UDim.new(0, 5)
 		vLayout.SortOrder = Enum.SortOrder.LayoutOrder
 		vLayout.Parent = listFrame
 
@@ -258,17 +265,17 @@ function SkillTreeModal.create(parent: Instance): SkillTreeModalHandle
 					listFrame,
 					"Node_" .. node.id,
 					accent,
-					UDim2.new(1, 0, 0, 78)
+					UDim2.new(1, -4, 0, 62)
 				)
 				card.LayoutOrder = node.tier
 				card.BackgroundColor3 = UiTheme.COLORS.BG_ELEVATED
 
 				local titleLbl = Instance.new("TextLabel")
-				titleLbl.Size = UDim2.new(1, -18, 0, 18)
-				titleLbl.Position = UDim2.fromOffset(12, 5)
+				titleLbl.Size = UDim2.new(1, -18, 0, 16)
+				titleLbl.Position = UDim2.fromOffset(12, 3)
 				titleLbl.BackgroundTransparency = 1
 				titleLbl.Font = Enum.Font.GothamBold
-				titleLbl.TextSize = 12
+				titleLbl.TextSize = 11
 				titleLbl.TextTruncate = Enum.TextTruncate.AtEnd
 				titleLbl.TextXAlignment = Enum.TextXAlignment.Left
 				titleLbl.TextColor3 = UiTheme.COLORS.TEXT_MAIN
@@ -277,12 +284,12 @@ function SkillTreeModal.create(parent: Instance): SkillTreeModalHandle
 				titleLbl.Parent = card
 
 				local descLbl = Instance.new("TextLabel")
-				descLbl.Size = UDim2.new(1, -18, 0, 24)
-				descLbl.Position = UDim2.fromOffset(12, 23)
+				descLbl.Size = UDim2.new(1, -18, 0, 16)
+				descLbl.Position = UDim2.fromOffset(12, 20)
 				descLbl.BackgroundTransparency = 1
 				descLbl.Font = Enum.Font.Gotham
 				descLbl.TextSize = 10
-				descLbl.TextWrapped = true
+				descLbl.TextWrapped = false
 				descLbl.TextTruncate = Enum.TextTruncate.AtEnd
 				descLbl.TextXAlignment = Enum.TextXAlignment.Left
 				descLbl.TextColor3 = UiTheme.COLORS.TEXT_DIM
@@ -296,11 +303,12 @@ function SkillTreeModal.create(parent: Instance): SkillTreeModalHandle
 					"FREISCHALTEN (1 SP)",
 					accent,
 					UiTheme.COLORS.BG_VOID,
-					UDim2.new(1, -24, 0, 24),
+					UDim2.new(1, -24, 0, 20),
 					accent
 				)
-				unlockBtn.Position = UDim2.fromOffset(12, 49)
-				unlockBtn.TextSize = 11
+				unlockBtn.Position = UDim2.fromOffset(12, 38)
+				unlockBtn.TextSize = 10
+				unlockBtn.TextTruncate = Enum.TextTruncate.AtEnd
 				unlockBtn.ZIndex = 36
 
 				unlockBtn.Activated:Connect(function()
@@ -323,11 +331,12 @@ function SkillTreeModal.create(parent: Instance): SkillTreeModalHandle
 		string.format("RESPEC SKILLS ($%d)", SkillTreeConfig.RESPEC_COST),
 		UiTheme.COLORS.ACCENT_DANGER,
 		UiTheme.COLORS.TEXT_MAIN,
-		UDim2.fromOffset(230, 34),
+		UDim2.fromOffset(220, 30),
 		UiTheme.COLORS.ACCENT_DANGER
 	)
-	respecBtn.Position = UDim2.new(1, -230, 1, -36)
+	respecBtn.Position = UDim2.new(1, -220, 1, -32)
 	respecBtn.TextSize = 12
+	respecBtn.TextTruncate = Enum.TextTruncate.AtEnd
 	respecBtn.ZIndex = 34
 
 	respecBtn.Activated:Connect(function()
@@ -350,11 +359,11 @@ function SkillTreeModal.create(parent: Instance): SkillTreeModalHandle
 	rebirthStroke.Parent = rebirthCard
 
 	local rankTitle = Instance.new("TextLabel")
-	rankTitle.Size = UDim2.new(1, -28, 0, 34)
-	rankTitle.Position = UDim2.fromOffset(14, 14)
+	rankTitle.Size = UDim2.new(1, -28, 0, 28)
+	rankTitle.Position = UDim2.fromOffset(14, 8)
 	rankTitle.BackgroundTransparency = 1
 	rankTitle.Font = Enum.Font.GothamBlack
-	rankTitle.TextSize = 21
+	rankTitle.TextSize = 19
 	rankTitle.TextTruncate = Enum.TextTruncate.AtEnd
 	rankTitle.TextColor3 = UiTheme.COLORS.ACCENT_GOLD
 	rankTitle.Text = "AKTUELLE LIZENZ: KEINE (0/10)"
@@ -362,11 +371,11 @@ function SkillTreeModal.create(parent: Instance): SkillTreeModalHandle
 	rankTitle.Parent = rebirthCard
 
 	local bonusInfo = Instance.new("TextLabel")
-	bonusInfo.Size = UDim2.new(1, -28, 0, 26)
-	bonusInfo.Position = UDim2.fromOffset(14, 50)
+	bonusInfo.Size = UDim2.new(1, -28, 0, 22)
+	bonusInfo.Position = UDim2.fromOffset(14, 38)
 	bonusInfo.BackgroundTransparency = 1
 	bonusInfo.Font = Enum.Font.GothamBold
-	bonusInfo.TextSize = 14
+	bonusInfo.TextSize = 13
 	bonusInfo.TextTruncate = Enum.TextTruncate.AtEnd
 	bonusInfo.TextColor3 = UiTheme.COLORS.ACCENT_CYAN
 	bonusInfo.Text = "Aktueller Rebirth-Multi: 1.00x | Dock Mini-Titan: Stufe 0"
@@ -375,8 +384,8 @@ function SkillTreeModal.create(parent: Instance): SkillTreeModalHandle
 
 	local detailsPanel = Instance.new("Frame")
 	detailsPanel.Name = "DetailsPanel"
-	detailsPanel.Size = UDim2.new(1, -36, 0, 152)
-	detailsPanel.Position = UDim2.fromOffset(18, 88)
+	detailsPanel.Size = UDim2.new(1, -36, 0, 136)
+	detailsPanel.Position = UDim2.fromOffset(18, 66)
 	detailsPanel.ZIndex = 34
 	detailsPanel.Parent = rebirthCard
 	_applyGlassSurface(detailsPanel, UiTheme.COLORS.ACCENT_MAGENTA, 0.08)
@@ -403,11 +412,11 @@ function SkillTreeModal.create(parent: Instance): SkillTreeModalHandle
 	detailsLbl.Parent = detailsPanel
 
 	local nextCostLbl = Instance.new("TextLabel")
-	nextCostLbl.Size = UDim2.new(1, -28, 0, 28)
-	nextCostLbl.Position = UDim2.fromOffset(14, 254)
+	nextCostLbl.Size = UDim2.new(1, -28, 0, 24)
+	nextCostLbl.Position = UDim2.fromOffset(14, 210)
 	nextCostLbl.BackgroundTransparency = 1
 	nextCostLbl.Font = Enum.Font.GothamBlack
-	nextCostLbl.TextSize = 16
+	nextCostLbl.TextSize = 15
 	nextCostLbl.TextTruncate = Enum.TextTruncate.AtEnd
 	nextCostLbl.TextColor3 = UiTheme.COLORS.ACCENT_SUCCESS
 	nextCostLbl.Text = "Nächster Rebirth: $5,000"
@@ -420,11 +429,12 @@ function SkillTreeModal.create(parent: Instance): SkillTreeModalHandle
 		"REBIRTH AUSFÜHREN",
 		UiTheme.COLORS.ACCENT_MAGENTA,
 		UiTheme.COLORS.TEXT_MAIN,
-		UDim2.fromOffset(300, 48),
+		UDim2.fromOffset(300, 42),
 		UiTheme.COLORS.ACCENT_GOLD
 	)
-	rebirthBtn.Position = UDim2.new(0.5, -150, 1, -66)
-	rebirthBtn.TextSize = 15
+	rebirthBtn.Position = UDim2.new(0.5, -150, 1, -50)
+	rebirthBtn.TextSize = 14
+	rebirthBtn.TextTruncate = Enum.TextTruncate.AtEnd
 	rebirthBtn.ZIndex = 35
 
 	rebirthBtn.Activated:Connect(function()
@@ -441,22 +451,21 @@ function SkillTreeModal.create(parent: Instance): SkillTreeModalHandle
 		for skillId, w in pairs(nodeWidgets) do
 			local isUnlocked = unlocked[skillId] == true
 			local prereqMet = w.node.prereq == nil or unlocked[w.node.prereq :: string] == true
-			local accent = PATH_COLORS[w.node.path] or UiTheme.COLORS.ACCENT_AMBER
 
 			if isUnlocked then
 				_setButtonVisual(
 					w.btn,
 					UiTheme.COLORS.ACCENT_SUCCESS,
 					UiTheme.COLORS.BG_VOID,
-					UiTheme.COLORS.ACCENT_SUCCESS,
+					UiTheme.COLORS.ACCENT_GOLD,
 					"AKTIV ✓"
 				)
 				_setNodeCardVisual(
 					w.card,
 					UiTheme.COLORS.BG_ELEVATED,
-					UiTheme.COLORS.ACCENT_SUCCESS,
+					UiTheme.COLORS.ACCENT_GOLD,
 					UiTheme.STROKES.PANEL,
-					0.15
+					0.08
 				)
 			elseif not prereqMet then
 				_setButtonVisual(
@@ -471,12 +480,12 @@ function SkillTreeModal.create(parent: Instance): SkillTreeModalHandle
 					UiTheme.COLORS.BG_DARK,
 					UiTheme.COLORS.BG_CARD,
 					UiTheme.STROKES.HAIRLINE,
-					0.45
+					0.55
 				)
 			elseif sp >= w.node.cost then
 				_setButtonVisual(
 					w.btn,
-					accent,
+					UiTheme.COLORS.ACCENT_CYAN,
 					UiTheme.COLORS.BG_VOID,
 					UiTheme.COLORS.ACCENT_CYAN,
 					"FREISCHALTEN (1 SP)"
@@ -484,24 +493,24 @@ function SkillTreeModal.create(parent: Instance): SkillTreeModalHandle
 				_setNodeCardVisual(
 					w.card,
 					UiTheme.COLORS.BG_ELEVATED,
-					accent,
-					UiTheme.STROKES.ACCENT,
-					0.05
+					UiTheme.COLORS.ACCENT_CYAN,
+					2.4,
+					0
 				)
 			else
 				_setButtonVisual(
 					w.btn,
 					UiTheme.COLORS.BG_PANEL,
-					UiTheme.COLORS.ACCENT_DANGER,
-					UiTheme.COLORS.ACCENT_DANGER,
+					UiTheme.COLORS.TEXT_DIM,
+					UiTheme.COLORS.BG_CARD,
 					"ZU WENIG SP"
 				)
 				_setNodeCardVisual(
 					w.card,
+					UiTheme.COLORS.BG_DARK,
 					UiTheme.COLORS.BG_CARD,
-					UiTheme.COLORS.ACCENT_DANGER,
 					UiTheme.STROKES.HAIRLINE,
-					0.35
+					0.48
 				)
 			end
 		end

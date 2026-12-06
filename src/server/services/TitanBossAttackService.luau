@@ -14,7 +14,14 @@ local WorldBuilderService = require(script.Parent:WaitForChild("WorldBuilderServ
 local TitanBossAttackService = {}
 
 type EndgameAttackKind = "VoidPull" | "SolarFlareSweep"
-type AttackKind = "SeismicSlam" | "SlagMortar" | "MagnetPulse" | "LaserSweep" | EndgameAttackKind
+type TelegraphedBossAttackKind = Remotes.BossTelegraphFxKind
+type AttackKind =
+	"SeismicSlam"
+	| "SlagMortar"
+	| "MagnetPulse"
+	| "LaserSweep"
+	| EndgameAttackKind
+	| TelegraphedBossAttackKind
 
 type PitPlayer = {
 	player: Player,
@@ -27,6 +34,8 @@ local ATTACK_KINDS: { AttackKind } = {
 	"SlagMortar",
 	"MagnetPulse",
 	"LaserSweep",
+	"MoltenSlagSlam",
+	"OrbitalArcBarrage",
 }
 
 local TELEGRAPH_DURATION = 1.8
@@ -38,8 +47,53 @@ local _activeEndgameAttack: EndgameAttackKind? = nil
 local _activeEndgameToken = 0
 local _endgameDisrupted = false
 local _endgameCounterToken = 0
+local _bossCounterWindowToken = 0
 
-local function _fireAnimEvent(animKind: string, duration: number, intensity: number, side: string?): ()
+local function _openBossCounterWindow(durationSec: number): ()
+	local untilTime = os.clock() + durationSec
+	Workspace:SetAttribute("BossCounterWindowUntil", untilTime)
+	_bossCounterWindowToken += 1
+	local token = _bossCounterWindowToken
+	task.delay(durationSec, function()
+		if _bossCounterWindowToken == token then
+			Workspace:SetAttribute("BossCounterWindowUntil", 0)
+		end
+	end)
+end
+
+local function _buildBarrageZones(
+	origin: Vector3,
+	pitPlayers: { PitPlayer },
+	zoneCount: number
+): { Vector3 }
+	local zones: { Vector3 } = {}
+	for i = 1, zoneCount do
+		local basePos: Vector3
+		if #pitPlayers > 0 then
+			local targetPlayer = pitPlayers[((i - 1) % #pitPlayers) + 1]
+			basePos = targetPlayer.hrp.Position
+		else
+			local angle = (i - 1) * ((math.pi * 2) / math.max(1, zoneCount))
+			basePos = origin + Vector3.new(math.cos(angle) * 18, 0, math.sin(angle) * 18)
+		end
+		table.insert(
+			zones,
+			Vector3.new(
+				basePos.X + math.random(-5, 5),
+				TitanConfig.PIT_CENTER.Y,
+				basePos.Z + math.random(-5, 5)
+			)
+		)
+	end
+	return zones
+end
+
+local function _fireAnimEvent(
+	animKind: string,
+	duration: number,
+	intensity: number,
+	side: string?
+): ()
 	local payload: Remotes.TitanAnimEventPayload = {
 		animKind = animKind,
 		duration = duration,
@@ -146,16 +200,67 @@ local function _executeAttack(kind: AttackKind, pitPlayers: { PitPlayer }, alive
 		Workspace:SetAttribute("EndgameAttackKind", "SolarFlareSweep")
 		Workspace:SetAttribute("EndgameAttackUntil", os.clock() + telegraphDuration)
 		WorldBuilderService.setEndgameCounterNodeState("SolarFlareSweep")
+	elseif kind == "MoltenSlagSlam" then
+		radius = 24
+		telegraphDuration = 1.8
+		accentColor = Color3.fromRGB(255, 110, 35)
+		warningText = "⚡ TITAN: MOLTEN SLAG SLAM! Springen/Dashen!"
+		Workspace:SetAttribute("LastBossTelegraphKind", "MoltenSlagSlam")
+		Remotes.get("BossTelegraphFx"):FireAllClients({
+			kind = "MoltenSlagSlam",
+			origin = origin,
+			radius = radius,
+			windupSec = telegraphDuration,
+			accentColor = accentColor,
+			isCounterWindow = false,
+		})
+	elseif kind == "OrbitalArcBarrage" then
+		radius = 11
+		telegraphDuration = 1.8
+		accentColor = Color3.fromRGB(0, 225, 255)
+		warningText = "⚡ TITAN: ORBITAL ARC BARRAGE! Aus den Zonen!"
+		Workspace:SetAttribute("LastBossTelegraphKind", "OrbitalArcBarrage")
+	elseif kind == "AbyssalCorePulse" then
+		radius = 32
+		telegraphDuration = 2.0
+		accentColor = Color3.fromRGB(185, 65, 255)
+		warningText = "◆ TITAN: ABYSSAL CORE PULSE! Danach 4s COUNTER-FENSTER!"
+		Workspace:SetAttribute("LastBossTelegraphKind", "AbyssalCorePulse")
+		Remotes.get("BossTelegraphFx"):FireAllClients({
+			kind = "AbyssalCorePulse",
+			origin = origin,
+			radius = radius,
+			windupSec = telegraphDuration,
+			accentColor = accentColor,
+			isCounterWindow = true,
+		})
 	end
 
-	Remotes.get("BossAttackTelegraph"):FireAllClients({
-		kind = kind,
-		origin = origin,
-		targetPos = targetPos,
-		radius = radius,
-		duration = telegraphDuration,
-		accentColor = accentColor,
-	})
+	local barrageZones: { Vector3 }? = nil
+	if kind == "OrbitalArcBarrage" then
+		local zones = _buildBarrageZones(origin, pitPlayers, math.random(3, 4))
+		barrageZones = zones
+		Remotes.get("BossTelegraphFx"):FireAllClients({
+			kind = "OrbitalArcBarrage",
+			origin = origin,
+			zones = zones,
+			radius = radius,
+			windupSec = telegraphDuration,
+			accentColor = accentColor,
+			isCounterWindow = false,
+		})
+	end
+
+	if kind ~= "MoltenSlagSlam" and kind ~= "OrbitalArcBarrage" and kind ~= "AbyssalCorePulse" then
+		Remotes.get("BossAttackTelegraph"):FireAllClients({
+			kind = kind :: "LaserSweep" | "SeismicSlam" | "SlagMortar" | "MagnetPulse",
+			origin = origin,
+			targetPos = targetPos,
+			radius = radius,
+			duration = telegraphDuration,
+			accentColor = accentColor,
+		})
+	end
 	Remotes.get("ActionFeed"):FireAllClients({
 		text = warningText,
 		color = accentColor,
@@ -164,7 +269,12 @@ local function _executeAttack(kind: AttackKind, pitPlayers: { PitPlayer }, alive
 	if kind == "SeismicSlam" then
 		_fireAnimEvent("StompWindup", telegraphDuration, 1.0, nil)
 	elseif kind == "SlagMortar" then
-		_fireAnimEvent("MortarCharge", telegraphDuration, if aliveCannons == 1 then 0.6 else 1.0, nil)
+		_fireAnimEvent(
+			"MortarCharge",
+			telegraphDuration,
+			if aliveCannons == 1 then 0.6 else 1.0,
+			nil
+		)
 	elseif kind == "MagnetPulse" then
 		_fireAnimEvent("MagnetPulse", telegraphDuration, 0.9, nil)
 	elseif kind == "LaserSweep" then
@@ -173,6 +283,12 @@ local function _executeAttack(kind: AttackKind, pitPlayers: { PitPlayer }, alive
 		_fireAnimEvent("MagnetPulse", telegraphDuration, 1.2, nil)
 	elseif kind == "SolarFlareSweep" then
 		_fireAnimEvent("LaserSweep", telegraphDuration, 1.25, nil)
+	elseif kind == "MoltenSlagSlam" then
+		_fireAnimEvent("StompWindup", telegraphDuration, 1.15, nil)
+	elseif kind == "OrbitalArcBarrage" then
+		_fireAnimEvent("MortarCharge", telegraphDuration, 1.0, nil)
+	elseif kind == "AbyssalCorePulse" then
+		_fireAnimEvent("MagnetPulse", telegraphDuration, 1.3, nil)
 	end
 
 	task.wait(telegraphDuration)
@@ -194,10 +310,40 @@ local function _executeAttack(kind: AttackKind, pitPlayers: { PitPlayer }, alive
 		return
 	end
 
-	if kind == "SeismicSlam" then
+	if kind == "SeismicSlam" or kind == "MoltenSlagSlam" then
 		_fireAnimEvent("StompImpact", 0.6, 1.0, nil)
-	elseif kind == "SlagMortar" then
+	elseif kind == "SlagMortar" or kind == "OrbitalArcBarrage" then
 		_fireAnimEvent("MortarFire", 0.45, if aliveCannons == 1 then 0.6 else 1.0, nil)
+	end
+
+	if kind == "AbyssalCorePulse" then
+		_openBossCounterWindow(4.0)
+		Remotes.get("ActionFeed"):FireAllClients({
+			text = "⚡ CRITICAL BREACH! 4.0s COUNTER-FENSTER (×2.5 SCHADEN)!",
+			color = Color3.fromRGB(0, 245, 255),
+		})
+	end
+
+	if kind == "OrbitalArcBarrage" and barrageZones then
+		local zoneTargets = _getAlivePlayersNear(TitanConfig.PIT_CENTER, PIT_CHECK_RADIUS)
+		for _, entry in ipairs(zoneTargets) do
+			local hrp = entry.hrp
+			local hitZonePos: Vector3? = nil
+			for _, zPos in ipairs(barrageZones) do
+				local flatDist =
+					Vector3.new(hrp.Position.X - zPos.X, 0, hrp.Position.Z - zPos.Z).Magnitude
+				if flatDist <= radius then
+					hitZonePos = zPos
+					break
+				end
+			end
+			if hitZonePos then
+				entry.humanoid:TakeDamage(24)
+				local pushDir = _flatDirection(hitZonePos, hrp.Position)
+				hrp.AssemblyLinearVelocity = pushDir * 34 + Vector3.new(0, 22, 0)
+			end
+		end
+		return
 	end
 
 	local targets = _getAlivePlayersNear(targetPos, radius)
@@ -210,11 +356,8 @@ local function _executeAttack(kind: AttackKind, pitPlayers: { PitPlayer }, alive
 		if kind == "SeismicSlam" then
 			if hrp.Position.Y <= 6.5 then
 				humanoid:TakeDamage(22)
-				hrp.AssemblyLinearVelocity = Vector3.new(
-					hrp.AssemblyLinearVelocity.X,
-					32,
-					hrp.AssemblyLinearVelocity.Z
-				)
+				hrp.AssemblyLinearVelocity =
+					Vector3.new(hrp.AssemblyLinearVelocity.X, 32, hrp.AssemblyLinearVelocity.Z)
 			end
 		elseif kind == "SlagMortar" then
 			humanoid:TakeDamage(mortarDamage)
@@ -242,7 +385,55 @@ local function _executeAttack(kind: AttackKind, pitPlayers: { PitPlayer }, alive
 				local sweepDir = _flatDirection(TitanConfig.PIT_CENTER, hrp.Position)
 				hrp.AssemblyLinearVelocity = sweepDir * 40 + Vector3.new(0, 20, 0)
 			end
+		elseif kind == "MoltenSlagSlam" then
+			if hrp.Position.Y < origin.Y + 6 then
+				humanoid:TakeDamage(28)
+				local slamDir = _flatDirection(origin, hrp.Position)
+				hrp.AssemblyLinearVelocity = slamDir * 38 + Vector3.new(0, 28, 0)
+			end
+		elseif kind == "AbyssalCorePulse" then
+			humanoid:TakeDamage(30)
+			local pulseDir = _flatDirection(origin, hrp.Position)
+			hrp.AssemblyLinearVelocity = pulseDir * 44 + Vector3.new(0, 20, 0)
 		end
+	end
+end
+
+function TitanBossAttackService.triggerAttackForTest(kind: TelegraphedBossAttackKind): ()
+	local origin = TitanConfig.PIT_CENTER + Vector3.new(0, 1.5, 0)
+	Workspace:SetAttribute("LastBossTelegraphKind", kind)
+
+	if kind == "MoltenSlagSlam" then
+		Remotes.get("BossTelegraphFx"):FireAllClients({
+			kind = "MoltenSlagSlam",
+			origin = origin,
+			radius = 24,
+			windupSec = 1.8,
+			accentColor = Color3.fromRGB(255, 110, 35),
+			isCounterWindow = false,
+		})
+	elseif kind == "OrbitalArcBarrage" then
+		local pitPlayers = _getAlivePlayersNear(TitanConfig.PIT_CENTER, PIT_CHECK_RADIUS)
+		local zones = _buildBarrageZones(origin, pitPlayers, 3)
+		Remotes.get("BossTelegraphFx"):FireAllClients({
+			kind = "OrbitalArcBarrage",
+			origin = origin,
+			zones = zones,
+			radius = 11,
+			windupSec = 1.8,
+			accentColor = Color3.fromRGB(0, 225, 255),
+			isCounterWindow = false,
+		})
+	elseif kind == "AbyssalCorePulse" then
+		_openBossCounterWindow(4.0)
+		Remotes.get("BossTelegraphFx"):FireAllClients({
+			kind = "AbyssalCorePulse",
+			origin = origin,
+			radius = 32,
+			windupSec = 2.0,
+			accentColor = Color3.fromRGB(185, 65, 255),
+			isCounterWindow = true,
+		})
 	end
 end
 
@@ -296,11 +487,14 @@ end
 function TitanBossAttackService.resetEndgameAttackState(): ()
 	_activeEndgameToken += 1
 	_endgameCounterToken += 1
+	_bossCounterWindowToken += 1
 	_activeEndgameAttack = nil
 	_endgameDisrupted = false
 	Workspace:SetAttribute("EndgameAttackKind", "")
 	Workspace:SetAttribute("EndgameAttackUntil", 0)
 	Workspace:SetAttribute("EndgameAttackCounterUntil", 0)
+	Workspace:SetAttribute("BossCounterWindowUntil", 0)
+	Workspace:SetAttribute("LastBossTelegraphKind", "")
 	WorldBuilderService.setEndgameCounterNodeState("Idle")
 end
 
@@ -313,6 +507,8 @@ function TitanBossAttackService.init(): ()
 	Workspace:SetAttribute("EndgameAttackKind", "")
 	Workspace:SetAttribute("EndgameAttackUntil", 0)
 	Workspace:SetAttribute("EndgameAttackCounterUntil", 0)
+	Workspace:SetAttribute("BossCounterWindowUntil", 0)
+	Workspace:SetAttribute("LastBossTelegraphKind", "")
 	WorldBuilderService.setEndgameCounterCallback(function(player: Player, _nodeIndex: number)
 		TitanBossAttackService.triggerCounterDisrupt(player)
 	end)
@@ -322,7 +518,8 @@ function TitanBossAttackService.init(): ()
 			local delaySeconds = 11 + math.random() * 3
 			task.wait(delaySeconds)
 
-			if not Workspace:FindFirstChild("ActiveTitan") then
+			local activeTitan = Workspace:FindFirstChild("ActiveTitan")
+			if not activeTitan then
 				continue
 			end
 
@@ -338,6 +535,12 @@ function TitanBossAttackService.init(): ()
 					continue
 				end
 				table.insert(candidates, attackKind)
+			end
+
+			local integrityAttr = activeTitan:GetAttribute("IntegrityPercent")
+			if type(integrityAttr) == "number" and integrityAttr < 40 then
+				table.insert(candidates, "AbyssalCorePulse")
+				table.insert(candidates, "AbyssalCorePulse")
 			end
 
 			local tierAttr = Workspace:GetAttribute("TitanEndgameTier")

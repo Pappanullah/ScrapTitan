@@ -11,6 +11,25 @@ local PlayerDataService = require(script.Parent:WaitForChild("PlayerDataService"
 
 local ToolVisualService = {}
 
+local EXO_TIER_PALETTE: { [number]: { accent: Color3, beam: Color3 } } = {
+	[1] = {
+		accent = Color3.fromRGB(255, 165, 42),
+		beam = Color3.fromRGB(255, 145, 42),
+	},
+	[2] = {
+		accent = Color3.fromRGB(255, 125, 32),
+		beam = Color3.fromRGB(255, 160, 48),
+	},
+	[3] = {
+		accent = Color3.fromRGB(0, 235, 255),
+		beam = Color3.fromRGB(0, 235, 255),
+	},
+	[4] = {
+		accent = Color3.fromRGB(255, 208, 64),
+		beam = Color3.fromRGB(220, 60, 255),
+	},
+}
+
 local function _addToolPart(
 	model: Model,
 	hand: BasePart,
@@ -57,10 +76,21 @@ function ToolVisualService.refreshTool(player: Player): ()
 	local cutterLevel = PlayerDataService.getUpgradeLevel(player, "CutterPower")
 	local tierDef = ToolTiers.getForLevel(cutterLevel)
 
+	local exoAttr = player:GetAttribute("ActiveExoTier")
+	local exoTier = if typeof(exoAttr) == "number" and exoAttr >= 1
+		then math.clamp(math.floor(exoAttr), 1, 4)
+		else 0
+	local exoPalette = if exoTier >= 1 then EXO_TIER_PALETTE[exoTier] else nil
+	local accentColor = if exoPalette then exoPalette.accent else tierDef.accentColor
+	local beamColor = if exoPalette then exoPalette.beam else tierDef.beamColor
+
 	local model = Instance.new("Model")
 	model.Name = "EquippedCutter"
 	model:SetAttribute("ToolTier", tierDef.tier)
 	model:SetAttribute("ToolName", tierDef.name)
+	if exoTier >= 1 then
+		model:SetAttribute("ExoTier", exoTier)
+	end
 	model.Parent = character
 
 	-- Basis-Ausrichtung: zeigt nach vorne (-Z relativ zur Hand)
@@ -105,7 +135,7 @@ function ToolVisualService.refreshTool(player: Player): ()
 			"EnergyCell",
 			Vector3.new(0.46, 0.26, 0.65),
 			baseOffset * CFrame.new(0, 0.34, 0.1),
-			tierDef.accentColor,
+			accentColor,
 			Enum.Material.Neon
 		)
 
@@ -130,7 +160,7 @@ function ToolVisualService.refreshTool(player: Player): ()
 					"CryoRing_" .. tostring(i),
 					Vector3.new(0.36, 0.36, 0.14),
 					baseOffset * CFrame.new(0, 0.24, barrelZ + (i - 1.5) * 0.65),
-					tierDef.accentColor,
+					accentColor,
 					Enum.Material.Neon
 				)
 			end
@@ -145,7 +175,7 @@ function ToolVisualService.refreshTool(player: Player): ()
 					"SideBlade",
 					Vector3.new(0.08, 0.22, 1.25),
 					baseOffset * CFrame.new(sx, 0.24, barrelZ - 0.1),
-					tierDef.accentColor,
+					accentColor,
 					Enum.Material.Neon
 				)
 			end
@@ -159,14 +189,16 @@ function ToolVisualService.refreshTool(player: Player): ()
 		"NozzleTip",
 		Vector3.new(0.2, 0.2, 0.26),
 		baseOffset * CFrame.new(0, 0.24, -(0.65 + tierDef.barrelLength + 0.1)),
-		tierDef.beamColor,
+		beamColor,
 		Enum.Material.Neon
 	)
 
 	-- Rebirth-Aura auf dem Cutter (ab Lizenz I Gold, ab Lizenz V Abyssal-Violett)
 	local rebirths = PlayerDataService.getRebirths(player)
 	if rebirths >= 1 then
-		local auraColor = if rebirths >= 5 then Color3.fromRGB(185, 85, 255) else Color3.fromRGB(255, 215, 70)
+		local auraColor = if rebirths >= 5
+			then Color3.fromRGB(185, 85, 255)
+			else Color3.fromRGB(255, 215, 70)
 		local aura = Instance.new("ParticleEmitter")
 		aura.Name = "RebirthCutterAura"
 		aura.Color = ColorSequence.new(auraColor)
@@ -184,37 +216,37 @@ function ToolVisualService.refreshTool(player: Player): ()
 	att.Parent = nozzleTip
 
 	local light = Instance.new("PointLight")
-	light.Color = tierDef.beamColor
+	light.Color = beamColor
 	light.Range = 8
 	light.Brightness = 1.2
 	light.Parent = nozzleTip
 end
 
-function ToolVisualService.init(): ()
-	Players.PlayerAdded:Connect(function(player: Player)
-		player.CharacterAdded:Connect(function()
-			task.defer(function()
-				ToolVisualService.refreshTool(player)
-			end)
+local function _bindPlayer(player: Player): ()
+	player.CharacterAdded:Connect(function()
+		task.defer(function()
+			ToolVisualService.refreshTool(player)
 		end)
+	end)
+	player:GetAttributeChangedSignal("ActiveExoTier"):Connect(function()
 		if player.Character then
 			task.defer(function()
 				ToolVisualService.refreshTool(player)
 			end)
 		end
 	end)
+	if player.Character then
+		task.defer(function()
+			ToolVisualService.refreshTool(player)
+		end)
+	end
+end
+
+function ToolVisualService.init(): ()
+	Players.PlayerAdded:Connect(_bindPlayer)
 
 	for _, player in ipairs(Players:GetPlayers()) do
-		player.CharacterAdded:Connect(function()
-			task.defer(function()
-				ToolVisualService.refreshTool(player)
-			end)
-		end)
-		if player.Character then
-			task.defer(function()
-				ToolVisualService.refreshTool(player)
-			end)
-		end
+		_bindPlayer(player)
 	end
 end
 

@@ -3,12 +3,12 @@ tags: [client, ui]
 layer: client
 status: active
 source: src/client/ui/ShopModal.luau
-loc: 445
+loc: 470
 ---
 
 # ShopModal
 
-> **Layer:** Client UI Module | **Source:** `src/client/ui/ShopModal.luau` | **LOC:** 445 | **Dashboard:** [[00_Dashboard]]
+> **Layer:** Client UI Module | **Source:** `src/client/ui/ShopModal.luau` | **LOC:** 470 | **Dashboard:** [[00_Dashboard]]
 
 ## Dependencies (`require`)
 

@@ -22,6 +22,7 @@ local DockService = require(script.Parent:WaitForChild("DockService"))
 local DockTrophyService = require(script.Parent:WaitForChild("DockTrophyService"))
 local DockVisualProgressionService =
 	require(script.Parent:WaitForChild("DockVisualProgressionService"))
+local ExoVisualService = require(script.Parent:WaitForChild("ExoVisualService"))
 local FinisherChainService = require(script.Parent:WaitForChild("FinisherChainService"))
 local FlashDealService = require(script.Parent:WaitForChild("FlashDealService"))
 local MutationMasteryService = require(script.Parent:WaitForChild("MutationMasteryService"))
@@ -1136,6 +1137,38 @@ function AdminTestService.runCombatLoopSmokeTest(player: Player): boolean
 		)
 		player:SetAttribute("ForceHangarTier", nil)
 		DockVisualProgressionService.refreshPlayerHangar(player)
+
+		-- O57: Telegraphed Boss Attacks, Exo-Suit Evolution, Core Extraction & Hangar Hype
+		assert(Remotes.get("BossTelegraphFx") ~= nil, "BossTelegraphFx remote missing")
+		assert(
+			Remotes.get("CoreExtractionCelebration") ~= nil,
+			"CoreExtractionCelebration remote missing"
+		)
+		assert(Remotes.get("HangarHypeFx") ~= nil, "HangarHypeFx remote missing")
+
+		TitanBossAttackService.triggerAttackForTest("AbyssalCorePulse")
+		local lastTelegraph = Workspace:GetAttribute("LastBossTelegraphKind")
+		assert(lastTelegraph == "AbyssalCorePulse", "LastBossTelegraphKind ~= AbyssalCorePulse")
+		local bossCounterUntil = Workspace:GetAttribute("BossCounterWindowUntil")
+		assert(
+			type(bossCounterUntil) == "number" and bossCounterUntil > os.clock(),
+			"BossCounterWindowUntil <= os.clock()"
+		)
+		TitanBossAttackService.resetEndgameAttackState()
+
+		ExoVisualService.setPreviewExoTierForTest(player, 4)
+		local exoTier = player:GetAttribute("ActiveExoTier")
+		if type(exoTier) ~= "number" then
+			exoTier = ExoVisualService.getExoTier(player)
+		end
+		assert(exoTier == 4, "ActiveExoTier ~= 4 after setPreviewExoTierForTest(4)")
+		ExoVisualService.setPreviewExoTierForTest(player, nil)
+		ExoVisualService.refreshPlayerExo(player)
+
+		local hypeResult = DockVisualProgressionService.triggerHypeForTest(player)
+		local hypeAttr = player:GetAttribute("HangarHypeCount")
+		local effectiveHype = if type(hypeAttr) == "number" then hypeAttr else hypeResult
+		assert(effectiveHype >= 1, "HangarHypeCount < 1 after triggerHypeForTest")
 	end)
 
 	if not ok then
@@ -1166,6 +1199,7 @@ function AdminTestService.runCombatLoopSmokeTest(player: Player): boolean
 	print("O53_SMOKE_PASS")
 	print("O54_SMOKE_PASS")
 	print("O55_SMOKE_PASS")
+	print("O57_SMOKE_PASS")
 	return true
 end
 

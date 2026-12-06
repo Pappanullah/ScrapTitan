@@ -3,12 +3,12 @@ tags: [client, ui]
 layer: client
 status: active
 source: src/client/ui/MainHud.luau
-loc: 6175
+loc: 6510
 ---
 
 # MainHud
 
-> **Layer:** Client UI Module | **Source:** `src/client/ui/MainHud.luau` | **LOC:** 6175 | **Dashboard:** [[00_Dashboard]]
+> **Layer:** Client UI Module | **Source:** `src/client/ui/MainHud.luau` | **LOC:** 6510 | **Dashboard:** [[00_Dashboard]]
 
 ## Dependencies (`require`)
 
@@ -68,5 +68,6 @@ loc: 6175
 
 ## Public API
 
+- `MainHud.openModalForTest()`
 - `MainHud.init()`
 
