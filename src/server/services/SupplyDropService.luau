@@ -89,6 +89,7 @@ local function _createBillboard(crate: BasePart): ()
 	bb.StudsOffset = Vector3.new(0, 4.4, 0)
 	bb.MaxDistance = 160
 	bb.AlwaysOnTop = true
+	bb.LightInfluence = 0
 	bb.Parent = crate
 
 	local lbl = Instance.new("TextLabel")
@@ -171,7 +172,12 @@ local function _spawnSupplyDrop(): ()
 		PlayerDataService.sync(player)
 		PlayerDataService.sendToast(
 			player,
-			string.format("SUPPLY DROP: +$%d, +%d Gratis-Spin & +%d Saison-XP!", REWARD_CASH, REWARD_FREE_SPINS, REWARD_SEASON_XP),
+			string.format(
+				"SUPPLY DROP: +$%d, +%d Gratis-Spin & +%d Saison-XP!",
+				REWARD_CASH,
+				REWARD_FREE_SPINS,
+				REWARD_SEASON_XP
+			),
 			Color3.fromRGB(255, 205, 65)
 		)
 

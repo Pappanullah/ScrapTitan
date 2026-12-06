@@ -5,6 +5,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
 local StarterGui = game:GetService("StarterGui")
 local TweenService = game:GetService("TweenService")
+local UserInputService = game:GetService("UserInputService")
 local Workspace = game:GetService("Workspace")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
@@ -27,6 +28,7 @@ local SeasonPassModal = require(script.Parent:WaitForChild("SeasonPassModal"))
 local MinimapHud = require(script.Parent:WaitForChild("MinimapHud"))
 local ComboBannerHud = require(script.Parent:WaitForChild("ComboBannerHud"))
 local CustomizationModal = require(script.Parent:WaitForChild("CustomizationModal"))
+local FastTravelModal = require(script.Parent:WaitForChild("FastTravelModal"))
 
 local MainHud = {}
 local _localPlayer = Players.LocalPlayer
@@ -1820,6 +1822,323 @@ local function _initBossCounterBanner(screenGui: ScreenGui, onLayoutNeeded: (() 
 	)
 end
 
+local _fastTravelModal: { shell: UiTheme.ModalHandle, open: () -> () }? = nil
+local _fastTravelKeyConn: RBXScriptConnection? = nil
+local _raidTrackerFrame: Frame? = nil
+local _raidTrackerConns: { RBXScriptConnection } = {}
+local _raidMvpConns: { RBXScriptConnection } = {}
+
+local function _initFastTravelHud(screenGui: ScreenGui, openExclusive: (string) -> ()): ()
+	if _fastTravelKeyConn then
+		_fastTravelKeyConn:Disconnect()
+		_fastTravelKeyConn = nil
+	end
+
+	_fastTravelModal = FastTravelModal.create(screenGui)
+
+	local mapBtn = Instance.new("TextButton")
+	mapBtn.Name = "FastTravelMapBtn"
+	mapBtn.Size = UDim2.fromOffset(72, 46)
+	mapBtn.Position = UDim2.new(1, -398, 0, 12)
+	mapBtn.BackgroundColor3 = UiTheme.COLORS.BG_GLASS
+	mapBtn.BackgroundTransparency = 0.12
+	mapBtn.AutoButtonColor = false
+	mapBtn.Text = "⚡ MAP"
+	mapBtn.TextSize = 12
+	mapBtn.TextColor3 = UiTheme.COLORS.ACCENT_CYAN
+	mapBtn.Font = Enum.Font.GothamBlack
+	mapBtn.TextTruncate = Enum.TextTruncate.AtEnd
+	mapBtn.ZIndex = 12
+	mapBtn.Parent = screenGui
+	Instance.new("UICorner", mapBtn).CornerRadius = UiTheme.RADII.MD
+
+	local mapStroke = Instance.new("UIStroke")
+	mapStroke.Color = UiTheme.COLORS.ACCENT_CYAN
+	mapStroke.Thickness = UiTheme.STROKES.HAIRLINE
+	mapStroke.Transparency = 0.25
+	mapStroke.Parent = mapBtn
+	UiTheme.addButtonJuice(mapBtn)
+
+	mapBtn.Activated:Connect(function()
+		if _fastTravelModal and _fastTravelModal.shell.isVisible() then
+			_fastTravelModal.shell.setVisible(false)
+		else
+			openExclusive("FastTravel")
+		end
+	end)
+
+	_fastTravelKeyConn = UserInputService.InputBegan:Connect(
+		function(input: InputObject, gameProcessed: boolean)
+			if gameProcessed or not screenGui.Parent then
+				return
+			end
+			if input.KeyCode == Enum.KeyCode.M then
+				if _fastTravelModal and _fastTravelModal.shell.isVisible() then
+					_fastTravelModal.shell.setVisible(false)
+				else
+					openExclusive("FastTravel")
+				end
+			end
+		end
+	)
+end
+
+local function _initRaidTrackerHud(screenGui: ScreenGui, onLayoutNeeded: (() -> ())?): ()
+	for _, conn in ipairs(_raidTrackerConns) do
+		conn:Disconnect()
+	end
+	table.clear(_raidTrackerConns)
+
+	local frame = Instance.new("Frame")
+	frame.Name = "RaidTrackerFrame"
+	frame.Size = UDim2.fromOffset(240, 64)
+	frame.Position = UDim2.new(1, -254, 0, 166)
+	frame.BackgroundColor3 = UiTheme.COLORS.BG_GLASS
+	frame.BackgroundTransparency = 0.08
+	frame.Visible = false
+	frame.ZIndex = 12
+	frame.Parent = screenGui
+	Instance.new("UICorner", frame).CornerRadius = UiTheme.RADII.MD
+
+	local actionFeed = screenGui:FindFirstChild("ActionFeedFrame")
+	if actionFeed and actionFeed:IsA("GuiObject") then
+		actionFeed.ClipsDescendants = true
+		actionFeed.Size = UDim2.fromOffset(250, 82)
+	end
+
+	local stroke = Instance.new("UIStroke")
+	stroke.Color = UiTheme.COLORS.ACCENT_GOLD
+	stroke.Thickness = UiTheme.STROKES.ACCENT
+	stroke.Transparency = 0.16
+	stroke.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+	stroke.Parent = frame
+
+	local headerLbl = Instance.new("TextLabel")
+	headerLbl.Name = "RaidTrackerHeader"
+	headerLbl.Size = UDim2.new(1, -16, 0, 18)
+	headerLbl.Position = UDim2.fromOffset(8, 6)
+	headerLbl.BackgroundTransparency = 1
+	headerLbl.Font = Enum.Font.GothamBlack
+	headerLbl.TextSize = 11
+	headerLbl.TextXAlignment = Enum.TextXAlignment.Left
+	headerLbl.TextColor3 = UiTheme.COLORS.ACCENT_GOLD
+	headerLbl.Text = "★ RAID-SCHADEN"
+	headerLbl.TextTruncate = Enum.TextTruncate.AtEnd
+	headerLbl.ZIndex = 13
+	headerLbl.Parent = frame
+
+	local summaryLbl = Instance.new("TextLabel")
+	summaryLbl.Name = "RaidTrackerSummary"
+	summaryLbl.Size = UDim2.new(1, -16, 1, -28)
+	summaryLbl.Position = UDim2.fromOffset(8, 24)
+	summaryLbl.BackgroundTransparency = 1
+	summaryLbl.Font = Enum.Font.GothamBold
+	summaryLbl.TextSize = 11
+	summaryLbl.TextXAlignment = Enum.TextXAlignment.Left
+	summaryLbl.TextYAlignment = Enum.TextYAlignment.Top
+	summaryLbl.TextWrapped = true
+	summaryLbl.TextColor3 = UiTheme.COLORS.TEXT_MAIN
+	summaryLbl.Text = ""
+	summaryLbl.TextTruncate = Enum.TextTruncate.AtEnd
+	summaryLbl.ZIndex = 13
+	summaryLbl.Parent = frame
+
+	_raidTrackerFrame = frame
+
+	local function _syncRaidTracker(): ()
+		local summaryAttr = Workspace:GetAttribute("RaidTopSummary")
+		local totalAttr = Workspace:GetAttribute("RaidTotalDamage")
+		local wasVisible = frame.Visible
+
+		if type(summaryAttr) == "string" and summaryAttr ~= "" then
+			summaryLbl.Text = summaryAttr
+			if type(totalAttr) == "number" and totalAttr > 0 then
+				headerLbl.Text =
+					string.format("★ RAID-SCHADEN · %s DMG", _formatCashDot(totalAttr))
+			else
+				headerLbl.Text = "★ RAID-SCHADEN"
+			end
+			frame.Visible = true
+		else
+			summaryLbl.Text = ""
+			frame.Visible = false
+		end
+
+		if wasVisible ~= frame.Visible and onLayoutNeeded then
+			onLayoutNeeded()
+		end
+	end
+
+	_syncRaidTracker()
+	table.insert(
+		_raidTrackerConns,
+		Workspace:GetAttributeChangedSignal("RaidTopSummary"):Connect(_syncRaidTracker)
+	)
+	table.insert(
+		_raidTrackerConns,
+		Workspace:GetAttributeChangedSignal("RaidTotalDamage"):Connect(_syncRaidTracker)
+	)
+end
+
+local function _initRaidMvpBanner(screenGui: ScreenGui): ()
+	for _, conn in ipairs(_raidMvpConns) do
+		conn:Disconnect()
+	end
+	table.clear(_raidMvpConns)
+
+	local banner = Instance.new("Frame")
+	banner.Name = "RaidMvpBanner"
+	banner.Size = UDim2.fromOffset(420, 56)
+	banner.Position = UDim2.new(0.5, -210, 1, -258)
+	banner.BackgroundColor3 = UiTheme.COLORS.BG_DARK
+	banner.BackgroundTransparency = 0.06
+	banner.Visible = false
+	banner.ZIndex = 27
+	banner.Parent = screenGui
+	UiTheme.stylePanel(banner, UiTheme.COLORS.ACCENT_GOLD, 10)
+
+	local bannerScale = Instance.new("UIScale")
+	bannerScale.Scale = 0.86
+	bannerScale.Parent = banner
+
+	local titleLbl = Instance.new("TextLabel")
+	titleLbl.Name = "RaidMvpTitle"
+	titleLbl.Size = UDim2.new(1, -24, 0, 24)
+	titleLbl.Position = UDim2.fromOffset(12, 6)
+	titleLbl.BackgroundTransparency = 1
+	titleLbl.Font = Enum.Font.GothamBlack
+	titleLbl.TextSize = 15
+	titleLbl.TextScaled = false
+	titleLbl.TextColor3 = UiTheme.COLORS.ACCENT_GOLD
+	titleLbl.Text = ""
+	titleLbl.TextTruncate = Enum.TextTruncate.AtEnd
+	titleLbl.ZIndex = 28
+	titleLbl.Parent = banner
+
+	local subLbl = Instance.new("TextLabel")
+	subLbl.Name = "RaidMvpSubtitle"
+	subLbl.Size = UDim2.new(1, -24, 0, 18)
+	subLbl.Position = UDim2.fromOffset(12, 31)
+	subLbl.BackgroundTransparency = 1
+	subLbl.Font = Enum.Font.GothamBold
+	subLbl.TextSize = 11
+	subLbl.TextScaled = false
+	subLbl.TextColor3 = UiTheme.COLORS.TEXT_MAIN
+	subLbl.Text = ""
+	subLbl.TextTruncate = Enum.TextTruncate.AtEnd
+	subLbl.ZIndex = 28
+	subLbl.Parent = banner
+
+	local showToken = 0
+	local function _showMvpBanner(titleText: string, subText: string): ()
+		if not banner.Parent then
+			return
+		end
+		showToken += 1
+		local myToken = showToken
+
+		titleLbl.Text = titleText
+		subLbl.Text = subText
+
+		banner.Position = UDim2.new(0.5, -210, 1, -232)
+		banner.BackgroundTransparency = 0.35
+		bannerScale.Scale = 0.84
+		banner.Visible = true
+
+		TweenService
+			:Create(banner, TweenInfo.new(0.34, Enum.EasingStyle.Back, Enum.EasingDirection.Out), {
+				Position = UDim2.new(0.5, -210, 1, -258),
+				BackgroundTransparency = 0.06,
+			})
+			:Play()
+		TweenService
+			:Create(
+				bannerScale,
+				TweenInfo.new(0.32, Enum.EasingStyle.Back, Enum.EasingDirection.Out),
+				{
+					Scale = 1.0,
+				}
+			)
+			:Play()
+
+		task.delay(3.6, function()
+			if showToken ~= myToken or not banner.Parent then
+				return
+			end
+			local outTween = TweenService:Create(
+				banner,
+				TweenInfo.new(0.26, Enum.EasingStyle.Quad, Enum.EasingDirection.In),
+				{
+					Position = UDim2.new(0.5, -210, 1, -232),
+					BackgroundTransparency = 1,
+				}
+			)
+			outTween:Play()
+			outTween.Completed:Once(function()
+				if showToken == myToken then
+					banner.Visible = false
+				end
+			end)
+		end)
+	end
+
+	task.spawn(function()
+		local folder = ReplicatedStorage:FindFirstChild("Remotes")
+		if not folder then
+			folder = ReplicatedStorage:WaitForChild("Remotes", 10)
+		end
+		if not folder or not banner.Parent then
+			return
+		end
+		local remote = folder:FindFirstChild("RaidMvpBanner")
+		if not remote then
+			remote = folder:WaitForChild("RaidMvpBanner", 10)
+		end
+		if remote and remote:IsA("RemoteEvent") and banner.Parent then
+			table.insert(
+				_raidMvpConns,
+				remote.OnClientEvent:Connect(function(payload: any)
+					local titleText = "★ TITAN MVP — SIEG!"
+					local subText = "★ TOP-SCHADEN IM RAID · +1 GRATIS-CRATE SPIN"
+					if type(payload) == "string" and payload ~= "" then
+						titleText = "★ TITAN MVP: " .. string.upper(payload)
+					elseif type(payload) == "table" then
+						local mvpName = tostring(
+							payload.mvpName or payload.name or payload.displayName or "TITAN JAEGER"
+						)
+						local dmgPct = tonumber(
+							payload.damagePercent
+								or payload.dmgPercent
+								or payload.sharePercent
+								or payload.percent
+						) or 0
+						local bonusCash = tonumber(
+							payload.bonusCash
+								or payload.cash
+								or payload.rewardCash
+								or payload.reward
+						) or 0
+						titleText = string.format(
+							"★ TITAN MVP: %s — %d%% DMG! +$%s",
+							string.upper(mvpName),
+							math.round(dmgPct),
+							_formatCashDot(bonusCash)
+						)
+						if type(payload.subtitle) == "string" and payload.subtitle ~= "" then
+							subText = payload.subtitle
+						elseif
+							type(payload.topSummary) == "string" and payload.topSummary ~= ""
+						then
+							subText = payload.topSummary
+						end
+					end
+					_showMvpBanner(titleText, subText)
+				end)
+			)
+		end
+	end)
+end
+
 function MainHud.init(
 	onCutHoldChanged: (boolean) -> (),
 	onSnatchPressed: () -> (),
@@ -2539,6 +2858,7 @@ function MainHud.init(
 			or customModal.shell.isVisible()
 			or contractsShell.isVisible()
 			or inspectShowcaseShell.isVisible()
+			or (_fastTravelModal ~= nil and _fastTravelModal.shell.isVisible())
 	end
 
 	local function _openExclusive(target: string): ()
@@ -2554,6 +2874,9 @@ function MainHud.init(
 		customModal.shell.setVisible(false)
 		contractsShell.setVisible(false)
 		inspectShowcaseShell.setVisible(false)
+		if _fastTravelModal then
+			_fastTravelModal.shell.setVisible(false)
+		end
 		if target == "Shop" then
 			shop.open()
 		elseif target == "Crate" then
@@ -2579,6 +2902,10 @@ function MainHud.init(
 			_renderContractsModal()
 		elseif target == "InspectShowcase" then
 			inspectShowcaseShell.setVisible(true)
+		elseif target == "FastTravel" then
+			if _fastTravelModal then
+				_fastTravelModal.open()
+			end
 		end
 	end
 	_qaOpenExclusiveFn = _openExclusive
@@ -3336,18 +3663,21 @@ function MainHud.init(
 		local actionFeed = screenGui:FindFirstChild("ActionFeedFrame")
 		if guiHeight < 520 then
 			if radar and radar:IsA("GuiObject") then
-				radar.Position = UDim2.new(1, -146, 1, -252)
+				radar.Position = if _raidTrackerFrame and _raidTrackerFrame.Visible
+					then UDim2.new(1, -146, 1, -245)
+					else UDim2.new(1, -146, 1, -252)
 			end
 			if actionFeed and actionFeed:IsA("GuiObject") then
-				local maxFeedH = math.max(96, math.floor(guiHeight - 252 - 84))
-				actionFeed.Size = UDim2.fromOffset(250, math.min(140, maxFeedH))
+				actionFeed.ClipsDescendants = true
+				actionFeed.Size = UDim2.fromOffset(250, 82)
 			end
 		else
 			if radar and radar:IsA("GuiObject") then
 				radar.Position = UDim2.new(1, -146, 1, -264)
 			end
 			if actionFeed and actionFeed:IsA("GuiObject") then
-				actionFeed.Size = UDim2.fromOffset(250, 140)
+				actionFeed.ClipsDescendants = true
+				actionFeed.Size = UDim2.fromOffset(250, 82)
 			end
 		end
 	end
@@ -3418,6 +3748,15 @@ function MainHud.init(
 			_layoutTopBanners()
 		end
 	end)
+	_initFastTravelHud(screenGui, _openExclusive)
+	_initRaidTrackerHud(screenGui, function()
+		if _onViewportResize then
+			_onViewportResize()
+		else
+			_layoutTopBanners()
+		end
+	end)
+	_initRaidMvpBanner(screenGui)
 
 	-- 2. Top Left: Player Card (Cash, Combo, Gewicht, Schild, Drop) — unterhalb Roblox Topbar
 	local statsFrame = Instance.new("Frame")

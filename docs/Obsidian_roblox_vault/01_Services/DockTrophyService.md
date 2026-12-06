@@ -3,14 +3,14 @@ tags: [service, server]
 layer: server
 status: active
 source: src/server/services/DockTrophyService.luau
-loc: 648
+loc: 759
 security_audit: true
 player_removing_cleanup: true
 ---
 
 # DockTrophyService
 
-> **Layer:** Server Service | **Source:** `src/server/services/DockTrophyService.luau` | **LOC:** 648 | **Dashboard:** [[00_Dashboard]]
+> **Layer:** Server Service | **Source:** `src/server/services/DockTrophyService.luau` | **LOC:** 759 | **Dashboard:** [[00_Dashboard]]
 
 ## Security & Lifecycle
 

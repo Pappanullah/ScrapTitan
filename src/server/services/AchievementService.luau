@@ -107,6 +107,7 @@ function AchievementService.applyTitleTag(player: Player, character: Model?): ()
 	billboard.StudsOffset = Vector3.new(0, 3.8, 0)
 	billboard.AlwaysOnTop = true
 	billboard.MaxDistance = 80
+	billboard.LightInfluence = 0
 
 	local label = Instance.new("TextLabel")
 	label.Name = "TitleLabel"
@@ -156,14 +157,25 @@ local function evaluatePlayer(player: Player): ()
 			end
 
 			local feedPayload: Remotes.ActionFeedPayload = {
-				text = string.format("%s hat [%s] freigeschaltet! (%s)", player.Name, def.name, def.titleReward),
+				text = string.format(
+					"%s hat [%s] freigeschaltet! (%s)",
+					player.Name,
+					def.name,
+					def.titleReward
+				),
 				color = def.color,
 			}
 			Remotes.get("ActionFeed"):FireAllClients(feedPayload)
 
 			PlayerDataService.sendToast(
 				player,
-				string.format("Erfolg: %s! (+$%d, +%d SP, Titel %s)", def.name, def.cashReward, def.spReward, def.titleReward),
+				string.format(
+					"Erfolg: %s! (+$%d, +%d SP, Titel %s)",
+					def.name,
+					def.cashReward,
+					def.spReward,
+					def.titleReward
+				),
 				def.color
 			)
 		end
@@ -198,7 +210,11 @@ function AchievementService.init(): ()
 
 		if title ~= "" and not isTitleUnlocked(session.profile.unlockedAchievements, title) then
 			SecurityAudit.logViolation(player, "EquipTitle", "TitleNotUnlocked")
-			PlayerDataService.sendToast(player, "Titel noch nicht freigeschaltet!", Color3.fromRGB(255, 110, 110))
+			PlayerDataService.sendToast(
+				player,
+				"Titel noch nicht freigeschaltet!",
+				Color3.fromRGB(255, 110, 110)
+			)
 			return
 		end
 
@@ -210,7 +226,11 @@ function AchievementService.init(): ()
 		if title == "" then
 			PlayerDataService.sendToast(player, "Titel abgelegt.", Color3.fromRGB(200, 210, 225))
 		else
-			PlayerDataService.sendToast(player, "Titel ausgerüstet: " .. title, findColorForTitle(title))
+			PlayerDataService.sendToast(
+				player,
+				"Titel ausgerüstet: " .. title,
+				findColorForTitle(title)
+			)
 		end
 	end)
 

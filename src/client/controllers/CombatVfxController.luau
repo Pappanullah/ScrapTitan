@@ -8576,6 +8576,300 @@ end)();
 			pool[i] = nil :: any
 		end
 	end)
+end)();
+(function(): ()
+	local MAX_TELEPORT_RINGS = 8
+	local MAX_MVP_RINGS = 6
+	local TELEPORT_DURATION = 0.62
+	local MVP_DURATION = 0.78
+	local PARK_CF = CFrame.new(0, -500, 0)
+	local FLAT_ROT = CFrame.Angles(0, 0, math.rad(90))
+	local CYAN_COLOR = Color3.fromRGB(0, 235, 255)
+	local GOLD_COLOR = Color3.fromRGB(255, 215, 75)
+
+	type RingBurstEntry = {
+		ring: Part,
+		sparks: ParticleEmitter,
+		active: boolean,
+		elapsed: number,
+		duration: number,
+		stagger: number,
+		emitted: boolean,
+		origin: Vector3,
+		maxRadius: number,
+		riseHeight: number,
+		color: Color3,
+	}
+
+	local teleportPool: { RingBurstEntry } = {}
+	local mvpPool: { RingBurstEntry } = {}
+	local teleportCursor = 0
+	local mvpCursor = 0
+	local heartbeatConn: RBXScriptConnection? = nil
+	local fastTravelConn: RBXScriptConnection? = nil
+	local mvpConn: RBXScriptConnection? = nil
+	local childAddedConn: RBXScriptConnection? = nil
+
+	local function _createRingEntry(name: string, sparkName: string): RingBurstEntry
+		local ring = Instance.new("Part")
+		ring.Name = name
+		ring.Shape = Enum.PartType.Cylinder
+		ring.Material = Enum.Material.Neon
+		ring.Anchored = true
+		ring.CanCollide = false
+		ring.CanQuery = false
+		ring.CastShadow = false
+		ring.Transparency = 1
+		ring.Size = Vector3.new(0.45, 4, 4)
+		ring.CFrame = PARK_CF
+		ring.Parent = _ensureVfxFolder()
+
+		local sparks = Instance.new("ParticleEmitter")
+		sparks.Name = sparkName
+		sparks.LightEmission = 1
+		sparks.SpreadAngle = Vector2.new(180, 180)
+		sparks.Size = NumberSequence.new(0.38, 0.04)
+		sparks.Transparency = NumberSequence.new(0.05, 1)
+		sparks.Lifetime = NumberRange.new(0.35, 0.68)
+		sparks.Speed = NumberRange.new(14, 34)
+		sparks.Acceleration = Vector3.new(0, 18, 0)
+		sparks.Rate = 0
+		sparks.Parent = ring
+
+		return {
+			ring = ring,
+			sparks = sparks,
+			active = false,
+			elapsed = 0,
+			duration = TELEPORT_DURATION,
+			stagger = 0,
+			emitted = false,
+			origin = Vector3.zero,
+			maxRadius = 10,
+			riseHeight = 9,
+			color = CYAN_COLOR,
+		}
+	end
+
+	local function _getTeleportEntry(): RingBurstEntry
+		if #teleportPool < MAX_TELEPORT_RINGS then
+			local entry = _createRingEntry("FastTravelTeleportRing", "FastTravelSparkBurst")
+			table.insert(teleportPool, entry)
+			return entry
+		end
+		teleportCursor = (teleportCursor % MAX_TELEPORT_RINGS) + 1
+		return teleportPool[teleportCursor]
+	end
+
+	local function _getMvpEntry(): RingBurstEntry
+		if #mvpPool < MAX_MVP_RINGS then
+			local entry = _createRingEntry("RaidMvpBurstRing", "RaidMvpGoldenSparks")
+			table.insert(mvpPool, entry)
+			return entry
+		end
+		mvpCursor = (mvpCursor % MAX_MVP_RINGS) + 1
+		return mvpPool[mvpCursor]
+	end
+
+	local function _stepPool(poolList: { RingBurstEntry }, dt: number): boolean
+		local anyActive = false
+		for _, entry in ipairs(poolList) do
+			if not entry.active then
+				continue
+			end
+			anyActive = true
+			entry.elapsed += dt
+			local tLocal = entry.elapsed - entry.stagger
+			if tLocal < 0 then
+				continue
+			end
+			if not entry.emitted then
+				entry.emitted = true
+				if not _isLowVfx() then
+					entry.sparks:Emit(16)
+				end
+			end
+			if tLocal >= entry.duration then
+				entry.active = false
+				entry.ring.Transparency = 1
+				entry.ring.CFrame = PARK_CF
+			else
+				local u = math.clamp(tLocal / entry.duration, 0, 1)
+				local eased = 1 - (1 - u) * (1 - u)
+				local diam = 3 + entry.maxRadius * 2 * eased
+				entry.ring.Size = Vector3.new(0.4, diam, diam)
+				entry.ring.CFrame = CFrame.new(
+					entry.origin + Vector3.new(0, entry.riseHeight * eased, 0)
+				) * FLAT_ROT
+				entry.ring.Transparency = 0.12 + 0.88 * u
+			end
+		end
+		return anyActive
+	end
+
+	local function _stepAll(dt: number): ()
+		local a = _stepPool(teleportPool, dt)
+		local b = _stepPool(mvpPool, dt)
+		if not a and not b and heartbeatConn then
+			heartbeatConn:Disconnect()
+			heartbeatConn = nil
+		end
+	end
+
+	local function _resolvePlayerOrigin(): Vector3
+		local character = _localPlayer.Character
+		local hrp = if character then character:FindFirstChild("HumanoidRootPart") else nil
+		if hrp and hrp:IsA("BasePart") then
+			return hrp.Position
+		end
+		return Vector3.new(0, 12, 0)
+	end
+
+	local function _spawnTeleportRingAt(pos: Vector3, color: Color3, stagger: number): ()
+		local folder = _ensureVfxFolder()
+		local entry = _getTeleportEntry()
+		entry.active = true
+		entry.elapsed = 0
+		entry.duration = TELEPORT_DURATION
+		entry.stagger = stagger
+		entry.emitted = false
+		entry.origin = pos - Vector3.new(0, 1.5, 0)
+		entry.maxRadius = 7.5
+		entry.riseHeight = 10
+		entry.color = color
+		entry.ring.Color = color
+		entry.ring.Parent = folder
+		entry.sparks.Color = ColorSequence.new(CYAN_COLOR, GOLD_COLOR)
+	end
+
+	local function _handleFastTravelFx(payload: unknown): ()
+		local data = if type(payload) == "table" then payload :: { [string]: any } else {}
+		local lowVfx = _isLowVfx()
+		local fromPos = if typeof(data.fromPos) == "Vector3"
+			then data.fromPos
+			elseif typeof(data.origin) == "Vector3" then data.origin
+			else nil
+		local toPos = if typeof(data.toPos) == "Vector3"
+			then data.toPos
+			elseif typeof(data.position) == "Vector3" then data.position
+			elseif typeof(data.targetPos) == "Vector3" then data.targetPos
+			else nil
+
+		if fromPos then
+			_spawnTeleportRingAt(fromPos, CYAN_COLOR, 0)
+			if not lowVfx then
+				_spawnTeleportRingAt(fromPos, GOLD_COLOR, 0.08)
+			end
+		end
+		local destPos = toPos or _resolvePlayerOrigin()
+		_spawnTeleportRingAt(destPos, GOLD_COLOR, 0)
+		if not lowVfx then
+			_spawnTeleportRingAt(destPos, CYAN_COLOR, 0.09)
+		end
+
+		if not heartbeatConn then
+			heartbeatConn = RunService.Heartbeat:Connect(_stepAll)
+		end
+	end
+
+	local function _handleRaidMvpBanner(_payload: unknown): ()
+		local lowVfx = _isLowVfx()
+		local origin = _resolvePlayerOrigin() + Vector3.new(0, 1.5, 0)
+		local folder = _ensureVfxFolder()
+		local ringCount = if lowVfx then 1 else 2
+
+		for i = 1, ringCount do
+			local entry = _getMvpEntry()
+			local col = if i == 1 then GOLD_COLOR else Color3.fromRGB(255, 240, 155)
+			entry.active = true
+			entry.elapsed = 0
+			entry.duration = MVP_DURATION
+			entry.stagger = (i - 1) * 0.12
+			entry.emitted = false
+			entry.origin = origin + Vector3.new(0, (i - 1) * 2.5, 0)
+			entry.maxRadius = 11 + (i - 1) * 4
+			entry.riseHeight = 7.5
+			entry.color = col
+			entry.ring.Color = col
+			entry.ring.Parent = folder
+			entry.sparks.Color = ColorSequence.new(Color3.new(1, 1, 1), GOLD_COLOR)
+		end
+
+		if not heartbeatConn then
+			heartbeatConn = RunService.Heartbeat:Connect(_stepAll)
+		end
+	end
+
+	local function _connectRemote(remote: Instance): ()
+		if not remote:IsA("RemoteEvent") then
+			return
+		end
+		if remote.Name == "FastTravelFx" then
+			if fastTravelConn then
+				fastTravelConn:Disconnect()
+			end
+			fastTravelConn = remote.OnClientEvent:Connect(_handleFastTravelFx)
+		elseif remote.Name == "RaidMvpBanner" then
+			if mvpConn then
+				mvpConn:Disconnect()
+			end
+			mvpConn = remote.OnClientEvent:Connect(_handleRaidMvpBanner)
+		end
+	end
+
+	task.spawn(function()
+		local remotesFolder = ReplicatedStorage:WaitForChild("Remotes", 15)
+		if not remotesFolder then
+			return
+		end
+		for _, name in ipairs({ "FastTravelFx", "RaidMvpBanner" }) do
+			local existing = remotesFolder:FindFirstChild(name)
+			if existing then
+				_connectRemote(existing)
+			end
+		end
+		childAddedConn = remotesFolder.ChildAdded:Connect(function(child: Instance)
+			if child.Name == "FastTravelFx" or child.Name == "RaidMvpBanner" then
+				_connectRemote(child)
+			end
+		end)
+	end)
+
+	Players.PlayerRemoving:Connect(function(player: Player)
+		if player ~= _localPlayer then
+			return
+		end
+		if heartbeatConn then
+			heartbeatConn:Disconnect()
+			heartbeatConn = nil
+		end
+		if fastTravelConn then
+			fastTravelConn:Disconnect()
+			fastTravelConn = nil
+		end
+		if mvpConn then
+			mvpConn:Disconnect()
+			mvpConn = nil
+		end
+		if childAddedConn then
+			childAddedConn:Disconnect()
+			childAddedConn = nil
+		end
+		for i, entry in ipairs(teleportPool) do
+			entry.active = false
+			if entry.ring.Parent then
+				entry.ring:Destroy()
+			end
+			teleportPool[i] = nil :: any
+		end
+		for i, entry in ipairs(mvpPool) do
+			entry.active = false
+			if entry.ring.Parent then
+				entry.ring:Destroy()
+			end
+			mvpPool[i] = nil :: any
+		end
+	end)
 end)()
 
 return CombatVfxController

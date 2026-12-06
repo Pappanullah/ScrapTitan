@@ -12,6 +12,7 @@ source: src/shared/network/Remotes.luau
 
 ## Senders
 
+- [[RaidRewardService]] (`FireClient`)
 - [[SalvageService]] (`FireClient`)
 - [[ZoneGameplayService]] (`FireClient`)
 

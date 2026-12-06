@@ -68,6 +68,8 @@ local AssetHydratorService = require(ServicesFolder:WaitForChild("AssetHydratorS
 local FinisherChainService = require(ServicesFolder:WaitForChild("FinisherChainService"))
 local FlashDealService = require(ServicesFolder:WaitForChild("FlashDealService"))
 local MutationMasteryService = require(ServicesFolder:WaitForChild("MutationMasteryService"))
+local RaidRewardService = require(ServicesFolder:WaitForChild("RaidRewardService"))
+local ZoneFastTravelService = require(ServicesFolder:WaitForChild("ZoneFastTravelService"))
 
 Remotes.initServer()
 SecurityAudit.init()
@@ -111,6 +113,8 @@ DockDefenseService.init()
 GadgetService.init()
 CraftingService.init()
 QuestService.init()
+RaidRewardService.init()
+ZoneFastTravelService.init()
 TitanSpawnerService.init()
 SalvageService.init()
 UpgradeService.init()
@@ -152,7 +156,7 @@ MutationMasteryService.init()
 
 print(
 	string.format(
-		"[ScrapTitan/Server] %s v%s — Overhaul 57/58 Colossus Awakening, Exo-Suit Evolution, Hangar Showcase & 100%% Escape-Proof Perimeter bereit.",
+		"[ScrapTitan/Server] %s v%s — Overhaul 59/60 Boss Raid MVP, 6-Zone Fast Travel & 100%% Escape-Proof Perimeter bereit.",
 		GameInfo.NAME,
 		GameInfo.VERSION
 	)

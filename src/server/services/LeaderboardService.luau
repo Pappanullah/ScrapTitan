@@ -161,7 +161,13 @@ local function _createDummyRig(rank: number, trimColor: Color3): Model
 	local model = Instance.new("Model")
 	model.Name = string.format("DummyStatue_%d", rank)
 
-	local function makePart(name: string, size: Vector3, offset: Vector3, color: Color3, material: Enum.Material): Part
+	local function makePart(
+		name: string,
+		size: Vector3,
+		offset: Vector3,
+		color: Color3,
+		material: Enum.Material
+	): Part
 		local part = Instance.new("Part")
 		part.Name = name
 		part.Size = size
@@ -177,13 +183,55 @@ local function _createDummyRig(rank: number, trimColor: Color3): Model
 	local metalDark = Color3.fromRGB(58, 64, 74)
 	local metalLight = Color3.fromRGB(115, 122, 134)
 
-	makePart("LeftLeg", Vector3.new(0.9, 2.0, 0.95), Vector3.new(-0.55, 1.0, 0), metalDark, Enum.Material.Metal)
-	makePart("RightLeg", Vector3.new(0.9, 2.0, 0.95), Vector3.new(0.55, 1.0, 0), metalDark, Enum.Material.Metal)
-	local torso = makePart("Torso", Vector3.new(2.0, 2.1, 1.1), Vector3.new(0, 3.05, 0), metalLight, Enum.Material.Metal)
-	makePart("LeftArm", Vector3.new(0.85, 2.0, 0.85), Vector3.new(-1.55, 3.0, 0), metalDark, Enum.Material.Metal)
-	makePart("RightArm", Vector3.new(0.85, 2.0, 0.85), Vector3.new(1.55, 3.0, 0), metalDark, Enum.Material.Metal)
-	local head = makePart("Head", Vector3.new(1.25, 1.25, 1.25), Vector3.new(0, 4.85, 0), metalLight, Enum.Material.SmoothPlastic)
-	makePart("Visor", Vector3.new(0.95, 0.32, 0.2), Vector3.new(0, 4.92, 0.6), trimColor, Enum.Material.Neon)
+	makePart(
+		"LeftLeg",
+		Vector3.new(0.9, 2.0, 0.95),
+		Vector3.new(-0.55, 1.0, 0),
+		metalDark,
+		Enum.Material.Metal
+	)
+	makePart(
+		"RightLeg",
+		Vector3.new(0.9, 2.0, 0.95),
+		Vector3.new(0.55, 1.0, 0),
+		metalDark,
+		Enum.Material.Metal
+	)
+	local torso = makePart(
+		"Torso",
+		Vector3.new(2.0, 2.1, 1.1),
+		Vector3.new(0, 3.05, 0),
+		metalLight,
+		Enum.Material.Metal
+	)
+	makePart(
+		"LeftArm",
+		Vector3.new(0.85, 2.0, 0.85),
+		Vector3.new(-1.55, 3.0, 0),
+		metalDark,
+		Enum.Material.Metal
+	)
+	makePart(
+		"RightArm",
+		Vector3.new(0.85, 2.0, 0.85),
+		Vector3.new(1.55, 3.0, 0),
+		metalDark,
+		Enum.Material.Metal
+	)
+	local head = makePart(
+		"Head",
+		Vector3.new(1.25, 1.25, 1.25),
+		Vector3.new(0, 4.85, 0),
+		metalLight,
+		Enum.Material.SmoothPlastic
+	)
+	makePart(
+		"Visor",
+		Vector3.new(0.95, 0.32, 0.2),
+		Vector3.new(0, 4.92, 0.6),
+		trimColor,
+		Enum.Material.Neon
+	)
 
 	model.PrimaryPart = torso
 	head.Name = "Head"
@@ -205,6 +253,7 @@ local function _attachBillboard(rig: Model, entry: LeaderboardEntry, trimColor: 
 	bb.StudsOffset = Vector3.new(0, 2.6, 0)
 	bb.MaxDistance = 85
 	bb.AlwaysOnTop = false
+	bb.LightInfluence = 0
 	bb.Adornee = adornee
 	bb.Parent = adornee
 
@@ -256,7 +305,8 @@ local function _anchorAndPlaceRig(rig: Model, slot: PedestalSlot): ()
 	end
 
 	local facingTarget = Vector3.new(slot.position.X, slot.topY, slot.position.Z + 1)
-	local basePivot = CFrame.lookAt(Vector3.new(slot.position.X, slot.topY, slot.position.Z), facingTarget)
+	local basePivot =
+		CFrame.lookAt(Vector3.new(slot.position.X, slot.topY, slot.position.Z), facingTarget)
 	rig:PivotTo(basePivot)
 
 	local bboxCf, bboxSize = rig:GetBoundingBox()
@@ -416,12 +466,15 @@ local function _getConnectedFallbackPrestigeTop5(): { PrestigeSeasonSnapshotEntr
 		})
 	end
 
-	table.sort(entries, function(a: PrestigeSeasonSnapshotEntry, b: PrestigeSeasonSnapshotEntry): boolean
-		if a.score == b.score then
-			return a.name < b.name
+	table.sort(
+		entries,
+		function(a: PrestigeSeasonSnapshotEntry, b: PrestigeSeasonSnapshotEntry): boolean
+			if a.score == b.score then
+				return a.name < b.name
+			end
+			return a.score > b.score
 		end
-		return a.score > b.score
-	end)
+	)
 
 	local top5: { PrestigeSeasonSnapshotEntry } = {}
 	for i = 1, math.min(5, #entries) do
@@ -523,7 +576,8 @@ local function _refreshStatues(): ()
 
 		local rig: Model? = nil
 		if entry.userId > 0 then
-			local ok, modelOrErr = pcall(Players.CreateHumanoidModelFromUserId, Players, entry.userId)
+			local ok, modelOrErr =
+				pcall(Players.CreateHumanoidModelFromUserId, Players, entry.userId)
 			if ok and typeof(modelOrErr) == "Instance" and modelOrErr:IsA("Model") then
 				rig = modelOrErr
 			end

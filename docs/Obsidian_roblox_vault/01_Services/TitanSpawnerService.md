@@ -3,14 +3,14 @@ tags: [service, server]
 layer: server
 status: active
 source: src/server/services/TitanSpawnerService.luau
-loc: 1438
+loc: 1577
 security_audit: false
 player_removing_cleanup: false
 ---
 
 # TitanSpawnerService
 
-> **Layer:** Server Service | **Source:** `src/server/services/TitanSpawnerService.luau` | **LOC:** 1438 | **Dashboard:** [[00_Dashboard]]
+> **Layer:** Server Service | **Source:** `src/server/services/TitanSpawnerService.luau` | **LOC:** 1577 | **Dashboard:** [[00_Dashboard]]
 
 ## Security & Lifecycle
 
@@ -26,6 +26,7 @@ player_removing_cleanup: false
 - [[CoreAlarmService]]
 - [[MutationConfig]]
 - [[PlayerDataService]]
+- [[RaidRewardService]]
 - `Remotes`
 - [[TitanConfig]]
 - [[WorldBuilderService]]

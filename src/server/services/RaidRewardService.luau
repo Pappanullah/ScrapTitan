@@ -1,0 +1,203 @@
+--!strict
+
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local Workspace = game:GetService("Workspace")
+
+local Shared = ReplicatedStorage:WaitForChild("Shared")
+local Remotes = require(Shared:WaitForChild("network"):WaitForChild("Remotes"))
+local Trove = require(Shared:WaitForChild("utils"):WaitForChild("Trove"))
+
+local PlayerDataService = require(script.Parent:WaitForChild("PlayerDataService"))
+
+local RaidRewardService = {}
+
+type DamageRecord = {
+	player: Player,
+	damage: number,
+}
+
+local BONUS_PCT_BY_RANK: { number } = { 35, 20, 10 }
+
+local _damageByPlayer: { [Player]: number } = {}
+local _totalDamage = 0
+local _trove: any = nil
+
+local function _getSortedEntries(): { DamageRecord }
+	local list: { DamageRecord } = {}
+	for player, dmg in pairs(_damageByPlayer) do
+		if player.Parent == Players and dmg > 0 then
+			table.insert(list, {
+				player = player,
+				damage = dmg,
+			})
+		else
+			_damageByPlayer[player] = nil
+		end
+	end
+	table.sort(list, function(a: DamageRecord, b: DamageRecord): boolean
+		return a.damage > b.damage
+	end)
+	return list
+end
+
+local function _buildSummaryText(entries: { DamageRecord }): string
+	if #entries == 0 then
+		return "Bereit — Schaden am Titan verursachen"
+	end
+	local parts: { string } = {}
+	local maxShow = math.min(3, #entries)
+	for i = 1, maxShow do
+		local e = entries[i]
+		table.insert(
+			parts,
+			string.format("#%d %s (%d)", i, e.player.DisplayName, math.round(e.damage))
+		)
+	end
+	return table.concat(parts, " | ")
+end
+
+local function _publishLiveAttributes(): ()
+	local entries = _getSortedEntries()
+	Workspace:SetAttribute("RaidTopSummary", _buildSummaryText(entries))
+	Workspace:SetAttribute("RaidTotalDamage", math.round(_totalDamage))
+end
+
+function RaidRewardService.recordDamage(player: Player, amount: number): ()
+	if player.Parent ~= Players then
+		return
+	end
+	if type(amount) ~= "number" or amount ~= amount or amount <= 0 or amount == math.huge then
+		return
+	end
+	_damageByPlayer[player] = (_damageByPlayer[player] or 0) + amount
+	_totalDamage += amount
+	_publishLiveAttributes()
+end
+
+function RaidRewardService.payoutAndReset(): ()
+	local entries = _getSortedEntries()
+	local totalSnapshot = math.round(_totalDamage)
+	table.clear(_damageByPlayer)
+	_totalDamage = 0
+
+	if #entries == 0 or totalSnapshot <= 0 then
+		Workspace:SetAttribute("RaidTotalDamage", 0)
+		Workspace:SetAttribute("RaidTopSummary", "Bereit — Schaden am Titan verursachen")
+		return
+	end
+
+	local basePool = math.clamp(math.round(totalSnapshot * 0.18), 120, 20000)
+	local winners: { Remotes.RaidMvpEntry } = {}
+	local mvp = entries[1]
+
+	for rank = 1, math.min(3, #entries) do
+		local entry = entries[rank]
+		local targetPlayer = entry.player
+		local bonusPct = BONUS_PCT_BY_RANK[rank] or 10
+		local bonusCash = math.max(25, math.round(basePool * (bonusPct / 100)))
+		local freeSpinGranted = (rank == 1)
+
+		PlayerDataService.addCash(targetPlayer, bonusCash)
+		if freeSpinGranted then
+			local session = PlayerDataService.get(targetPlayer)
+			if session then
+				session.profile.freeSpins = (session.profile.freeSpins or 0) + 1
+			end
+		end
+		PlayerDataService.sync(targetPlayer)
+
+		local toastMsg = if freeSpinGranted
+			then string.format(
+				"★ RAID MVP #1! +$%d (+%d%%) & +1 Crate-Spin!",
+				bonusCash,
+				bonusPct
+			)
+			else string.format("◆ RAID #%d! +$%d (+%d%% Bonus)", rank, bonusCash, bonusPct)
+		local toastColor = if rank == 1
+			then Color3.fromRGB(255, 210, 60)
+			else Color3.fromRGB(0, 235, 255)
+		PlayerDataService.sendToast(targetPlayer, toastMsg, toastColor)
+
+		local char = targetPlayer.Character
+		local hrp = if char then char:FindFirstChild("HumanoidRootPart") else nil
+		if hrp and hrp:IsA("BasePart") then
+			local orbPayload: Remotes.LootOrbBurstPayload = {
+				origin = hrp.Position + Vector3.new(0, 4, 0),
+				count = if rank == 1 then 12 else 7,
+				color = toastColor,
+				cashAmount = bonusCash,
+				rarityLabel = if rank == 1 then "RAID MVP" else string.format("RAID #%d", rank),
+			}
+			Remotes.get("LootOrbBurst"):FireClient(targetPlayer, orbPayload)
+		end
+
+		table.insert(winners, {
+			rank = rank,
+			userId = targetPlayer.UserId,
+			displayName = targetPlayer.DisplayName,
+			damage = math.round(entry.damage),
+			bonusPercent = bonusPct,
+			bonusCash = bonusCash,
+			freeSpinGranted = freeSpinGranted,
+		})
+	end
+
+	Workspace:SetAttribute("LastRaidMvpName", mvp.player.DisplayName)
+	Workspace:SetAttribute("RaidTotalDamage", 0)
+	Workspace:SetAttribute("RaidTopSummary", "Bereit — Schaden am Titan verursachen")
+
+	local bannerPayload: Remotes.RaidMvpBannerPayload = {
+		mvpName = mvp.player.DisplayName,
+		mvpDamage = math.round(mvp.damage),
+		totalDamage = totalSnapshot,
+		winners = winners,
+		isTest = false,
+	}
+	Remotes.get("RaidMvpBanner"):FireAllClients(bannerPayload)
+end
+
+function RaidRewardService.triggerMvpTest(player: Player): ()
+	local summary = string.format("#1 %s (12500)", player.DisplayName)
+	Workspace:SetAttribute("LastRaidMvpName", player.DisplayName)
+	Workspace:SetAttribute("RaidTopSummary", summary)
+
+	local bannerPayload: Remotes.RaidMvpBannerPayload = {
+		mvpName = player.DisplayName,
+		mvpDamage = 12500,
+		totalDamage = 12500,
+		winners = {
+			{
+				rank = 1,
+				userId = player.UserId,
+				displayName = player.DisplayName,
+				damage = 12500,
+				bonusPercent = 35,
+				bonusCash = 750,
+				freeSpinGranted = true,
+			},
+		},
+		isTest = true,
+	}
+	Remotes.get("RaidMvpBanner"):FireAllClients(bannerPayload)
+end
+
+function RaidRewardService.init(): ()
+	if _trove then
+		_trove:Destroy()
+		_trove = nil
+	end
+
+	local trove = Trove.new()
+	_trove = trove
+
+	trove:Connect(Players.PlayerRemoving, function(player: Player)
+		_damageByPlayer[player] = nil
+		_publishLiveAttributes()
+	end)
+
+	Workspace:SetAttribute("RaidTotalDamage", 0)
+	Workspace:SetAttribute("RaidTopSummary", "Bereit — Schaden am Titan verursachen")
+end
+
+return RaidRewardService

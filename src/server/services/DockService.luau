@@ -65,6 +65,7 @@ local function _createBillboard(
 	bb.StudsOffset = offset
 	bb.AlwaysOnTop = false
 	bb.MaxDistance = maxDistance or 42
+	bb.LightInfluence = 0
 	bb.Parent = parent
 
 	local label = Instance.new("TextLabel")

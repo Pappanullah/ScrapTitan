@@ -3,14 +3,14 @@ tags: [service, server]
 layer: server
 status: active
 source: src/server/services/CrawlerAiService.luau
-loc: 286
+loc: 321
 security_audit: false
 player_removing_cleanup: false
 ---
 
 # CrawlerAiService
 
-> **Layer:** Server Service | **Source:** `src/server/services/CrawlerAiService.luau` | **LOC:** 286 | **Dashboard:** [[00_Dashboard]]
+> **Layer:** Server Service | **Source:** `src/server/services/CrawlerAiService.luau` | **LOC:** 321 | **Dashboard:** [[00_Dashboard]]
 
 ## Security & Lifecycle
 

@@ -22,6 +22,7 @@ loc: 625
 - [[CustomizationModal]]
 - [[DailyRewardModal]]
 - [[EmoteController]]
+- [[FastTravelModal]]
 - [[IndexModal]]
 - [[MainHud]]
 - [[MinimapHud]]

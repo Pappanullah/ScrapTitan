@@ -122,3 +122,19 @@
 * **Hangar Showcase Social Hype & Modal Conversion Polish (`DockVisualProgressionService` + `MainHud` + Asphalt Wave 3 SFX):**
   * **Hangar Showcase Terminal (`★ HYPE / SALUTE`):** Every claimed Dock features a diegetic Showcase Terminal with `HangarHypePrompt` (`SecurityAudit`-guarded), live `★ HYPES: %d` counter (`HangarHypeCount`), and `HangarHypeFx` celebration burst + `FeedbackController.playHypeFanfare`.
   * **Modal Conversion & Asphalt Wave 3 SFX:** `MainHud.openModalForTest` / `QAOpenModal` API enables deterministic modal verification across `ShopModal`, `CrateRouletteModal`, `IndexModal`, `SkillTreeModal`, and `SettingsModal`; Asphalt Wave 3 adds `sfx_boss_telegraph.ogg`, `sfx_orb_pickup_chime.ogg`, and `sfx_hangar_tier_up.ogg` (`AsphaltAudioAssets.luau`), alongside 3 new Blender PBR hero assets (`ApexExoPackUnit.fbx`, `ColossusBossWeakpointCore.fbx`, `HangarShowcaseTerminal.fbx` — `119` total).
+
+---
+
+## 7. Overhaul 59/60 — AAA Mesh Polish, Boss Choreography, Co-op Raid MVP & Storefront Pack
+
+* **AAA Mesh Polish & PBR Auto-Mapping (`AssetRegistry` + `BillboardGui` `LightInfluence = 0`):**
+  * **`applyIndustrialPbrMaterials` & Grounded `cloneVisual`:** `AssetRegistry.cloneVisual` automatically applies industrial PBR material variants (`ScrapGunmetal`, etc.) via `applyIndustrialPbrMaterials` and enforces `alignBottom` + `maxExtent` scaling so all `122` Blender PBR `.fbx` meshes sit flush on terrain/decks with zero floating geometry.
+  * **100% `BillboardGui` `LightInfluence = 0` Compliance:** Every diegetic `BillboardGui` and `SurfaceGui` across HUD/world landmarks is audited for `LightInfluence = 0` so readability holds across all 5 lighting zones.
+* **Boss Attack Choreography, Stagger Kneel & Phase-2 Enrage (`TitanRigAnimator`):**
+  * **Telegraphed Rig Choreography:** `TitanRigAnimator` animates distinct wind-up and strike poses synced to `BossTelegraphFx` (`MoltenSlagSlam`, `OrbitalArcBarrage`, `AbyssalCorePulse`).
+  * **Stagger Kneel & Phase-2 Enrage:** During `BossCounterWindowUntil`, the Titan drops into a readable stagger kneel pose with pulsing weakpoint glow; below `40%` integrity (`TitanEnrageActive`), the rig enters Phase-2 Enrage with torso tremor and crimson-magenta conduit/eye pulses.
+* **Co-op Raid MVP & Top-3 Rewards (`RaidRewardService` + `RaidMvpBanner`):**
+  * **Live Raid Damage Board & Top-3 Payout:** `RaidRewardService` tracks per-player Titan damage (`RaidTopSummary`, `RaidTotalDamage`, `LastRaidMvpName`) and awards Top-3 bonus cash (`+35%` / `+20%` / `+10%`), a `#1` Free Crate-Spin, `LootOrbBurst` celebration orbs, and a server-wide `RaidMvpBanner` on kill.
+* **6-Destination Fast Travel & Storefront Pack (`ZoneFastTravelService` + `FastTravelModal`):**
+  * **6-Zone Instant Navigation:** `FastTravelModal` + `ZoneFastTravelService` (`RequestFastTravel` / `FastTravelFx`) connect `SalvageCitadel`, `DeepPit`, `RustCanyon`, `MoltenFoundry`, `ReactorCore`, and `AbyssalGraveyard` via grounded `ZoneFastTravelPads` (`SecurityAudit`-guarded, blocked while `CarryingCore`).
+  * **Storefront Pack & 122/122 Open Cloud Parity:** Adds 3 new Blender PBR hero assets (`FastTravelTeleporterPad.fbx`, `PhaseTwoEnrageCore.fbx`, `RaidMvpTrophyHolo.fbx` — `122/122` synced to Open Cloud & hydrated in Studio) alongside `O59_SMOKE_PASS` (`24/24` smoke flags).

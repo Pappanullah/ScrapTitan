@@ -53,8 +53,8 @@ figma_file: JuubDfACDqANXvU8ZThQgF
 
 ## Related Design Notes
 
-- [[Blender_Assets_Overview]] — 3D PBR Blender pipeline (119 `.fbx` hero assets)
-- [[06_Overhaul_Log]] — Visual & UI evolution across Overhauls 18–58
+- [[Blender_Assets_Overview]] — 3D PBR Blender pipeline (122 `.fbx` hero assets)
+- [[06_Overhaul_Log]] — Visual & UI evolution across Overhauls 18–60
 
 ## Overhaul 35 — Full Modal Suite & Tactical Radar Polish
 
@@ -143,4 +143,9 @@ figma_file: JuubDfACDqANXvU8ZThQgF
 
 - **Modal Conversion & Deterministic QA:** Added `_initQaModalListener` (`QAOpenModal` attribute) and `MainHud.openModalForTest` in [[MainHud]], plus modal conversion polish across [[ShopModal]], [[CrateRouletteModal]], [[IndexModal]], [[SkillTreeModal]], and [[SettingsModal]].
 - **Diegetic Hangar Showcase Terminal:** Added `HangarHypePrompt` (`★ HYPE / SALUTE`) and live `★ HYPES: %d` SurfaceGui counter in [[DockVisualProgressionService]] synced via [[HangarHypeFx]].
+
+## Overhaul 59 & 60 — FastTravelModal, RaidMvpBanner & 100% LightInfluence = 0 Compliance
+
+- **6-Destination Fast Travel Modal:** Added [[FastTravelModal]] (`SalvageCitadel`, `DeepPit`, `RustCanyon`, `MoltenFoundry`, `ReactorCore`, `AbyssalGraveyard`) wired to [[ZoneFastTravelService]] via [[RequestFastTravel]] and [[FastTravelFx]].
+- **Co-op Raid MVP Banner & BillboardGui Audit:** Added [[RaidMvpBanner]] in [[MainHud]] / [[RaidRewardService]] and enforced `100%` `BillboardGui` `LightInfluence = 0` compliance across all 5 lighting zones.
 

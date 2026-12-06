@@ -3,14 +3,14 @@ tags: [service, server]
 layer: server
 status: active
 source: src/server/services/RebirthService.luau
-loc: 137
+loc: 144
 security_audit: true
 player_removing_cleanup: true
 ---
 
 # RebirthService
 
-> **Layer:** Server Service | **Source:** `src/server/services/RebirthService.luau` | **LOC:** 137 | **Dashboard:** [[00_Dashboard]]
+> **Layer:** Server Service | **Source:** `src/server/services/RebirthService.luau` | **LOC:** 144 | **Dashboard:** [[00_Dashboard]]
 
 ## Security & Lifecycle
 

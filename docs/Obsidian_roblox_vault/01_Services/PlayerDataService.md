@@ -60,6 +60,7 @@ player_removing_cleanup: true
 - [[OverloadPhaseService]]
 - [[PitRailgunService]]
 - [[QuestService]]
+- [[RaidRewardService]]
 - [[RebirthService]]
 - [[RelicService]]
 - [[SabotageService]]
@@ -75,6 +76,7 @@ player_removing_cleanup: true
 - [[UpgradeService]]
 - [[WorldBuilderService]]
 - [[WorldEventService]]
+- [[ZoneFastTravelService]]
 - [[ZoneGameplayService]]
 
 ## Remotes Fired

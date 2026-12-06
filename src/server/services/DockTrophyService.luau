@@ -120,7 +120,11 @@ local function _makePart(
 	return part
 end
 
-local function _isTitleUnlocked(unlockedTitles: unknown, titleName: string, contractId: string): boolean
+local function _isTitleUnlocked(
+	unlockedTitles: unknown,
+	titleName: string,
+	contractId: string
+): boolean
 	if type(unlockedTitles) ~= "table" then
 		return false
 	end
@@ -136,7 +140,12 @@ local function _isTitleUnlocked(unlockedTitles: unknown, titleName: string, cont
 	return false
 end
 
-local function _attachPlaqueGui(plinth: BasePart, text: string, accentColor: Color3, unlocked: boolean): ()
+local function _attachPlaqueGui(
+	plinth: BasePart,
+	text: string,
+	accentColor: Color3,
+	unlocked: boolean
+): ()
 	local sgui = Instance.new("SurfaceGui")
 	sgui.Name = "TrophyPlaqueGui"
 	sgui.Face = Enum.NormalId.Front
@@ -150,7 +159,9 @@ local function _attachPlaqueGui(plinth: BasePart, text: string, accentColor: Col
 	local frame = Instance.new("Frame")
 	frame.Size = UDim2.fromScale(0.92, 0.82)
 	frame.Position = UDim2.fromScale(0.04, 0.09)
-	frame.BackgroundColor3 = if unlocked then Color3.fromRGB(16, 20, 28) else Color3.fromRGB(12, 15, 22)
+	frame.BackgroundColor3 = if unlocked
+		then Color3.fromRGB(16, 20, 28)
+		else Color3.fromRGB(12, 15, 22)
 	frame.BackgroundTransparency = if unlocked then 0.08 else 0.25
 	frame.BorderSizePixel = 0
 	frame.Parent = sgui
@@ -178,7 +189,11 @@ local function _attachPlaqueGui(plinth: BasePart, text: string, accentColor: Col
 	lbl.Parent = frame
 end
 
-local function _buildProceduralTrophy(parent: Instance, slot: TrophySlotDef, mountCF: CFrame): BasePart
+local function _buildProceduralTrophy(
+	parent: Instance,
+	slot: TrophySlotDef,
+	mountCF: CFrame
+): BasePart
 	if slot.id == "cannon_hunter" then
 		-- Gold-Amber Zwillingskanonen-Monument
 		_makePart(
@@ -309,7 +324,9 @@ local function _buildProceduralTrophy(parent: Instance, slot: TrophySlotDef, mou
 				parent,
 				if side < 0 then "WingInnerL" else "WingInnerR",
 				Vector3.new(0.68, 0.22, 0.14),
-				mountCF * CFrame.new(side * 0.48, 0.96, 0.04) * CFrame.Angles(0, 0, math.rad(side * 24)),
+				mountCF
+					* CFrame.new(side * 0.48, 0.96, 0.04)
+					* CFrame.Angles(0, 0, math.rad(side * 24)),
 				slot.secondaryColor,
 				Enum.Material.Metal
 			)
@@ -317,7 +334,9 @@ local function _buildProceduralTrophy(parent: Instance, slot: TrophySlotDef, mou
 				parent,
 				if side < 0 then "WingTipL" else "WingTipR",
 				Vector3.new(0.56, 0.16, 0.12),
-				mountCF * CFrame.new(side * 0.86, 1.18, 0.04) * CFrame.Angles(0, 0, math.rad(side * 38)),
+				mountCF
+					* CFrame.new(side * 0.86, 1.18, 0.04)
+					* CFrame.Angles(0, 0, math.rad(side * 38)),
 				slot.primaryColor,
 				Enum.Material.Neon
 			)
@@ -449,7 +468,8 @@ local function _buildContractShowcase(
 			elseif clonedVisual:IsA("BasePart") then
 				trophyRoot.PrimaryPart = clonedVisual
 			elseif clonedVisual:IsA("Model") then
-				trophyRoot.PrimaryPart = clonedVisual.PrimaryPart or clonedVisual:FindFirstChildWhichIsA("BasePart")
+				trophyRoot.PrimaryPart = clonedVisual.PrimaryPart
+					or clonedVisual:FindFirstChildWhichIsA("BasePart")
 			end
 
 			trophyRoot:SetAttribute("IsAnimatedDockTrophy", true)
@@ -483,7 +503,12 @@ local function _buildContractShowcase(
 			)
 			holo.Transparency = 0.65
 
-			_attachPlaqueGui(plinth, "GESPERRT\n" .. slot.titleName, Color3.fromRGB(110, 122, 142), false)
+			_attachPlaqueGui(
+				plinth,
+				"GESPERRT\n" .. slot.titleName,
+				Color3.fromRGB(110, 122, 142),
+				false
+			)
 		end
 	end
 
@@ -502,7 +527,9 @@ local function _buildContractShowcase(
 		if not _inspectLimiter.consume(visitor) then
 			return
 		end
-		if not SecurityAudit.isWithinDistance(visitor, rackCenterPos, 14, "InspectDockShowcase") then
+		if
+			not SecurityAudit.isWithinDistance(visitor, rackCenterPos, 14, "InspectDockShowcase")
+		then
 			return
 		end
 		local payload: Remotes.InspectDockShowcasePayload = {
@@ -554,7 +581,9 @@ function DockTrophyService.refreshTrophy(player: Player): ()
 	)
 	ped.CanCollide = true
 
-	local trimColor = if rebirths > 0 then Color3.fromRGB(255, 200, 60) else Color3.fromRGB(90, 96, 110)
+	local trimColor = if rebirths > 0
+		then Color3.fromRGB(255, 200, 60)
+		else Color3.fromRGB(90, 96, 110)
 	_makePart(
 		model,
 		"PedestalTrim",
@@ -570,21 +599,77 @@ function DockTrophyService.refreshTrophy(player: Player): ()
 		local standCF = baseCF * CFrame.new(0, 0.6, 0)
 
 		-- Beine
-		_makePart(model, "LeftLeg", Vector3.new(0.7, 1.8, 0.7) * scale, standCF * CFrame.new(-0.55 * scale, 0.9 * scale, 0), bodyColor, bodyMat)
-		_makePart(model, "RightLeg", Vector3.new(0.7, 1.8, 0.7) * scale, standCF * CFrame.new(0.55 * scale, 0.9 * scale, 0), bodyColor, bodyMat)
+		_makePart(
+			model,
+			"LeftLeg",
+			Vector3.new(0.7, 1.8, 0.7) * scale,
+			standCF * CFrame.new(-0.55 * scale, 0.9 * scale, 0),
+			bodyColor,
+			bodyMat
+		)
+		_makePart(
+			model,
+			"RightLeg",
+			Vector3.new(0.7, 1.8, 0.7) * scale,
+			standCF * CFrame.new(0.55 * scale, 0.9 * scale, 0),
+			bodyColor,
+			bodyMat
+		)
 
 		-- Torso & Kern
-		local torso = _makePart(model, "Torso", Vector3.new(1.8, 2.0, 1.1) * scale, standCF * CFrame.new(0, 2.7 * scale, 0), bodyColor, bodyMat)
-		local core = _makePart(model, "ChestCore", Vector3.new(0.7, 0.7, 0.3) * scale, standCF * CFrame.new(0, 2.8 * scale, -0.52 * scale), glowColor, Enum.Material.Neon)
+		local torso = _makePart(
+			model,
+			"Torso",
+			Vector3.new(1.8, 2.0, 1.1) * scale,
+			standCF * CFrame.new(0, 2.7 * scale, 0),
+			bodyColor,
+			bodyMat
+		)
+		local core = _makePart(
+			model,
+			"ChestCore",
+			Vector3.new(0.7, 0.7, 0.3) * scale,
+			standCF * CFrame.new(0, 2.8 * scale, -0.52 * scale),
+			glowColor,
+			Enum.Material.Neon
+		)
 		core.Shape = Enum.PartType.Ball
 
 		-- Schultern & Arme
-		_makePart(model, "LeftArm", Vector3.new(0.65, 1.9, 0.65) * scale, standCF * CFrame.new(-1.35 * scale, 2.75 * scale, 0), bodyColor, bodyMat)
-		_makePart(model, "RightArm", Vector3.new(0.65, 1.9, 0.65) * scale, standCF * CFrame.new(1.35 * scale, 2.75 * scale, 0), bodyColor, bodyMat)
+		_makePart(
+			model,
+			"LeftArm",
+			Vector3.new(0.65, 1.9, 0.65) * scale,
+			standCF * CFrame.new(-1.35 * scale, 2.75 * scale, 0),
+			bodyColor,
+			bodyMat
+		)
+		_makePart(
+			model,
+			"RightArm",
+			Vector3.new(0.65, 1.9, 0.65) * scale,
+			standCF * CFrame.new(1.35 * scale, 2.75 * scale, 0),
+			bodyColor,
+			bodyMat
+		)
 
 		-- Kopf & Visier
-		local head = _makePart(model, "Head", Vector3.new(1.0, 0.95, 1.0) * scale, standCF * CFrame.new(0, 4.25 * scale, 0), bodyColor, bodyMat)
-		_makePart(model, "Visor", Vector3.new(0.85, 0.25, 0.2) * scale, standCF * CFrame.new(0, 4.3 * scale, -0.48 * scale), glowColor, Enum.Material.Neon)
+		local head = _makePart(
+			model,
+			"Head",
+			Vector3.new(1.0, 0.95, 1.0) * scale,
+			standCF * CFrame.new(0, 4.25 * scale, 0),
+			bodyColor,
+			bodyMat
+		)
+		_makePart(
+			model,
+			"Visor",
+			Vector3.new(0.85, 0.25, 0.2) * scale,
+			standCF * CFrame.new(0, 4.3 * scale, -0.48 * scale),
+			glowColor,
+			Enum.Material.Neon
+		)
 
 		if rebirths >= 5 then
 			local light = Instance.new("PointLight")
@@ -595,8 +680,26 @@ function DockTrophyService.refreshTrophy(player: Player): ()
 		end
 
 		if rebirths >= 8 then
-			_makePart(model, "ShoulderSpikeL", Vector3.new(0.45, 0.9, 0.45) * scale, standCF * CFrame.new(-1.45 * scale, 4.0 * scale, 0) * CFrame.Angles(0, 0, math.rad(20)), glowColor, Enum.Material.Neon)
-			_makePart(model, "ShoulderSpikeR", Vector3.new(0.45, 0.9, 0.45) * scale, standCF * CFrame.new(1.45 * scale, 4.0 * scale, 0) * CFrame.Angles(0, 0, math.rad(-20)), glowColor, Enum.Material.Neon)
+			_makePart(
+				model,
+				"ShoulderSpikeL",
+				Vector3.new(0.45, 0.9, 0.45) * scale,
+				standCF
+					* CFrame.new(-1.45 * scale, 4.0 * scale, 0)
+					* CFrame.Angles(0, 0, math.rad(20)),
+				glowColor,
+				Enum.Material.Neon
+			)
+			_makePart(
+				model,
+				"ShoulderSpikeR",
+				Vector3.new(0.45, 0.9, 0.45) * scale,
+				standCF
+					* CFrame.new(1.45 * scale, 4.0 * scale, 0)
+					* CFrame.Angles(0, 0, math.rad(-20)),
+				glowColor,
+				Enum.Material.Neon
+			)
 
 			local emitter = Instance.new("ParticleEmitter")
 			emitter.Color = ColorSequence.new(glowColor)
@@ -612,6 +715,7 @@ function DockTrophyService.refreshTrophy(player: Player): ()
 		bbg.StudsOffset = Vector3.new(0, 1.6 * scale, 0)
 		bbg.AlwaysOnTop = false
 		bbg.MaxDistance = 42
+		bbg.LightInfluence = 0
 		bbg.Parent = head
 
 		local lbl = Instance.new("TextLabel")
@@ -626,7 +730,14 @@ function DockTrophyService.refreshTrophy(player: Player): ()
 	end
 
 	local profileAny = session.profile :: any
-	local unlockedList = _buildContractShowcase(model, baseCF, profileAny.unlockedTitles, player, dockIndex, rebirths)
+	local unlockedList = _buildContractShowcase(
+		model,
+		baseCF,
+		profileAny.unlockedTitles,
+		player,
+		dockIndex,
+		rebirths
+	)
 
 	model.Parent = folder
 

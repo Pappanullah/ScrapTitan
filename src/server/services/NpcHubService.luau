@@ -93,7 +93,12 @@ local function _makeWeldedAccessory(
 	return part
 end
 
-local function _attachStationTool(role: NpcRole, rightArm: BasePart, model: Model, visorColor: Color3): ()
+local function _attachStationTool(
+	role: NpcRole,
+	rightArm: BasePart,
+	model: Model,
+	visorColor: Color3
+): ()
 	if role == "Forge" then
 		local hammer = _makeWeldedAccessory(
 			"ForgeHammer",
@@ -386,13 +391,14 @@ local function _createNpc(parent: Instance, spec: NpcSpec): NpcUnit
 	bb.StudsOffset = Vector3.new(0, 2.0, 0)
 	bb.AlwaysOnTop = false
 	bb.MaxDistance = 28
+	bb.LightInfluence = 0
 	bb.Parent = head
 
 	local lbl = Instance.new("TextLabel")
 	lbl.Size = UDim2.fromScale(1, 1)
 	lbl.BackgroundColor3 = Color3.fromRGB(16, 19, 25)
 	lbl.BackgroundTransparency = 0.2
-	lbl.Text = string.format("%s: \"%s\"", spec.name, spec.lines[1])
+	lbl.Text = string.format('%s: "%s"', spec.name, spec.lines[1])
 	lbl.TextColor3 = spec.visorColor
 	lbl.TextScaled = true
 	lbl.Font = Enum.Font.GothamBold
@@ -490,7 +496,8 @@ function NpcHubService.init(): ()
 			for _, npc in ipairs(_npcs) do
 				if npc.speechLabel.Parent then
 					npc.lineIndex = (npc.lineIndex % #npc.lines) + 1
-					npc.speechLabel.Text = string.format("%s: \"%s\"", npc.name, npc.lines[npc.lineIndex])
+					npc.speechLabel.Text =
+						string.format('%s: "%s"', npc.name, npc.lines[npc.lineIndex])
 				end
 			end
 		end

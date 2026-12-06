@@ -46,6 +46,7 @@ function RebirthService.applyRankTag(player: Player, character: Model?): ()
 	bbg.StudsOffset = Vector3.new(0, 2.8, 0)
 	bbg.AlwaysOnTop = true
 	bbg.MaxDistance = 65
+	bbg.LightInfluence = 0
 	bbg.Parent = head
 
 	local lbl = Instance.new("TextLabel")
@@ -54,7 +55,9 @@ function RebirthService.applyRankTag(player: Player, character: Model?): ()
 	lbl.Font = Enum.Font.GothamBlack
 	lbl.TextScaled = true
 	lbl.TextStrokeTransparency = 0.2
-	lbl.TextColor3 = if rebirths >= 5 then Color3.fromRGB(205, 130, 255) else Color3.fromRGB(255, 215, 70)
+	lbl.TextColor3 = if rebirths >= 5
+		then Color3.fromRGB(205, 130, 255)
+		else Color3.fromRGB(255, 215, 70)
 	lbl.Text = SkillTreeConfig.getRankLabel(rebirths)
 	lbl.Parent = bbg
 end
@@ -85,7 +88,11 @@ function RebirthService.init(): ()
 		local session = PlayerDataService.ensureSession(player)
 		local current = session.profile.rebirths or 0
 		if current >= SkillTreeConfig.MAX_REBIRTH then
-			PlayerDataService.sendToast(player, "Maximale Lizenz-Stufe X bereits erreicht!", Color3.fromRGB(255, 215, 70))
+			PlayerDataService.sendToast(
+				player,
+				"Maximale Lizenz-Stufe X bereits erreicht!",
+				Color3.fromRGB(255, 215, 70)
+			)
 			return
 		end
 

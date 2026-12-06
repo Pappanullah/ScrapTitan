@@ -4,9 +4,15 @@ layer: docs
 status: active
 ---
 
-# ScrapTitan Overhaul Log (18–58)
+# ScrapTitan Overhaul Log (18–60)
 
-> Chronological architecture log of AAA Overhauls 18 through 58. Return to [[00_Dashboard]].
+> Chronological architecture log of AAA Overhauls 18 through 60. Return to [[00_Dashboard]].
+
+## Overhaul 59 & 60 — AAA Mesh Polish, Boss Choreography, Co-op Raid MVP, 6-Zone Fast Travel & 122 Blender PBR Assets
+- **AAA Mesh Polish & PBR Auto-Mapping:** Extended [[AssetRegistry]] (`applyIndustrialPbrMaterials` + `alignBottom` / `maxExtent` in `cloneVisual`) and audited `100%` `BillboardGui` `LightInfluence = 0` compliance across world and UI.
+- **Boss Attack Choreography, Stagger Kneel & Phase-2 Enrage:** Extended [[TitanRigAnimator]] with telegraphed boss attack choreography (`BossTelegraphFx`), `BossCounterWindowUntil` stagger kneel pose + pulsing weakpoint glow, and `TitanEnrageActive` Phase-2 Enrage (`< 40%` integrity torso tremor + crimson-magenta conduit/eye pulse).
+- **Co-op Raid MVP & Top-3 Rewards:** Added [[RaidRewardService]] tracking live Titan damage (`RaidTopSummary`, `RaidTotalDamage`, `LastRaidMvpName`) and awarding Top-3 bonus cash (`+35%` / `+20%` / `+10%`), `#1` Free Crate-Spin, [[LootOrbBurst]], and server-wide [[RaidMvpBanner]].
+- **6-Destination Zone Fast Travel & 122 Blender PBR Assets:** Added [[ZoneFastTravelService]] (`Workspace.ZoneFastTravelPads`, [[SecurityAudit]] rate-limiter, `CarryingCore` guard) + [[FastTravelModal]] ([[RequestFastTravel]] / [[FastTravelFx]]), `O59_SMOKE_PASS` (`24/24`) in [[AdminTestService]], and 3 new Blender PBR assets (`FastTravelTeleporterPad.fbx`, `PhaseTwoEnrageCore.fbx`, `RaidMvpTrophyHolo.fbx` — `122/122` synced to Open Cloud & hydrated).
 
 ## Overhaul 57 & 58 — Colossus Awakening, Exo-Suit Evolution, Hangar Showcase Hype, Modal Conversion Polish & 119 Blender PBR Assets
 - **Colossus Awakening & 2.5x Counter Window:** Extended [[TitanBossAttackService]] with 3 telegraphed boss attacks (`MoltenSlagSlam`, `OrbitalArcBarrage`, `AbyssalCorePulse` via [[BossTelegraphFx]]) and `BossCounterWindowUntil` (`2.5x` Titan damage + `+6` bonus Magnet-Loot-Orbs in [[SalvageService]]), rendered by [[CombatVfxController]].

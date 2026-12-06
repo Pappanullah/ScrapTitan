@@ -3,14 +3,14 @@ tags: [service, server]
 layer: server
 status: active
 source: src/server/services/SupplyDropService.luau
-loc: 213
+loc: 219
 security_audit: false
 player_removing_cleanup: false
 ---
 
 # SupplyDropService
 
-> **Layer:** Server Service | **Source:** `src/server/services/SupplyDropService.luau` | **LOC:** 213 | **Dashboard:** [[00_Dashboard]]
+> **Layer:** Server Service | **Source:** `src/server/services/SupplyDropService.luau` | **LOC:** 219 | **Dashboard:** [[00_Dashboard]]
 
 ## Security & Lifecycle
 

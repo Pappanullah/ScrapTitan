@@ -19,6 +19,7 @@ local FinisherChainService = require(script.Parent:WaitForChild("FinisherChainSe
 local OverloadPhaseService = require(script.Parent:WaitForChild("OverloadPhaseService"))
 local PlayerDataService = require(script.Parent:WaitForChild("PlayerDataService"))
 local QuestService = require(script.Parent:WaitForChild("QuestService"))
+local RaidRewardService = require(script.Parent:WaitForChild("RaidRewardService"))
 local SecurityAudit = require(script.Parent:WaitForChild("SecurityAudit"))
 local TitanShieldService = require(script.Parent:WaitForChild("TitanShieldService"))
 local TitanSpawnerService = require(script.Parent:WaitForChild("TitanSpawnerService"))
@@ -451,11 +452,15 @@ function SalvageService.damageTitanPartWithExecution(
 
 	local hitAccepted, detached, hpRatio, isCrit =
 		TitanSpawnerService.damagePart(player, targetPart, effectiveDamage)
+	if hitAccepted then
+		RaidRewardService.recordDamage(player, effectiveDamage)
+	end
 	if hitAccepted and detached then
 		FinisherChainService.recordWeakpointBreak(player)
 	end
 	if hitAccepted and detached and isCoreTarget then
 		SalvageService.recordServerTitanKill(player.DisplayName)
+		RaidRewardService.payoutAndReset()
 	end
 	if hitAccepted and detached and wasWeakpoint then
 		local tierAttr = Workspace:GetAttribute("TitanEndgameTier")

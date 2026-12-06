@@ -28,6 +28,7 @@ local FlashDealService = require(script.Parent:WaitForChild("FlashDealService"))
 local MutationMasteryService = require(script.Parent:WaitForChild("MutationMasteryService"))
 local OverloadPhaseService = require(script.Parent:WaitForChild("OverloadPhaseService"))
 local PlayerDataService = require(script.Parent:WaitForChild("PlayerDataService"))
+local RaidRewardService = require(script.Parent:WaitForChild("RaidRewardService"))
 local RebirthService = require(script.Parent:WaitForChild("RebirthService"))
 local SalvageService = require(script.Parent:WaitForChild("SalvageService"))
 local TitanBossAttackService = require(script.Parent:WaitForChild("TitanBossAttackService"))
@@ -37,6 +38,7 @@ local WeatherService = require(script.Parent:WaitForChild("WeatherService"))
 local WorldBuilderService = require(script.Parent:WaitForChild("WorldBuilderService"))
 local WorldEventService = require(script.Parent:WaitForChild("WorldEventService"))
 local WorldHazardBoundaryService = require(script.Parent:WaitForChild("WorldHazardBoundaryService"))
+local ZoneFastTravelService = require(script.Parent:WaitForChild("ZoneFastTravelService"))
 local ZoneGameplayService = require(script.Parent:WaitForChild("ZoneGameplayService"))
 
 local AdminTestService = {}
@@ -1169,6 +1171,35 @@ function AdminTestService.runCombatLoopSmokeTest(player: Player): boolean
 		local hypeAttr = player:GetAttribute("HangarHypeCount")
 		local effectiveHype = if type(hypeAttr) == "number" then hypeAttr else hypeResult
 		assert(effectiveHype >= 1, "HangarHypeCount < 1 after triggerHypeForTest")
+
+		-- O59: Boss Raid MVP, 6-Zone Fast Travel & 119+ Hydrated Assets
+		assert(Remotes.get("RaidMvpBanner") ~= nil, "RaidMvpBanner remote missing")
+		assert(Remotes.get("RequestFastTravel") ~= nil, "RequestFastTravel remote missing")
+		assert(Remotes.get("FastTravelFx") ~= nil, "FastTravelFx remote missing")
+
+		RaidRewardService.triggerMvpTest(player)
+		assert(
+			Workspace:GetAttribute("LastRaidMvpName") == player.DisplayName,
+			"LastRaidMvpName mismatch after triggerMvpTest"
+		)
+
+		assert(
+			ZoneFastTravelService.getDestinationCount() == 6,
+			"ZoneFastTravelService.getDestinationCount() ~= 6"
+		)
+
+		local hydratedAttr = Workspace:GetAttribute("HydratedAssetCount")
+		local hydratedCount = if type(hydratedAttr) == "number" then hydratedAttr else 0
+		if hydratedCount < 119 then
+			local assetsFolder = ReplicatedStorage:FindFirstChild("Assets")
+			if assetsFolder then
+				hydratedCount = #assetsFolder:GetChildren()
+			end
+		end
+		assert(
+			hydratedCount >= 119,
+			string.format("HydratedAssetCount < 119 (got %d)", hydratedCount)
+		)
 	end)
 
 	if not ok then
@@ -1200,6 +1231,7 @@ function AdminTestService.runCombatLoopSmokeTest(player: Player): boolean
 	print("O54_SMOKE_PASS")
 	print("O55_SMOKE_PASS")
 	print("O57_SMOKE_PASS")
+	print("O59_SMOKE_PASS")
 	return true
 end
 

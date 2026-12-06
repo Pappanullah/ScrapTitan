@@ -114,7 +114,9 @@ local function _setTurretReadyVisual(turret: RailgunTurret, ready: boolean): ()
 	local statusText = if ready then "PIT RAILGUN [E]" else "LÄDT NACH..."
 	turret.statusLabel.Text = statusText
 	turret.statusLabel.TextColor3 = activeColor
-	turret.surfaceLabel.Text = if ready then "HEAVY RAILGUN\nBEREIT [E]" else "HEAVY RAILGUN\nLÄDT NACH..."
+	turret.surfaceLabel.Text = if ready
+		then "HEAVY RAILGUN\nBEREIT [E]"
+		else "HEAVY RAILGUN\nLÄDT NACH..."
 	turret.surfaceLabel.TextColor3 = activeColor
 	turret.prompt.Enabled = ready
 
@@ -204,7 +206,9 @@ local function _handleFire(player: Player, turret: RailgunTurret): ()
 
 	Remotes.get("ActionFeed"):FireAllClients({
 		text = string.format(
-			if isOvercharged then "⚡ %s feuert OVERCHARGED PIT RAILGUN! (%d DMG)" else "%s feuert die Pit Railgun! (%d DMG)",
+			if isOvercharged
+				then "⚡ %s feuert OVERCHARGED PIT RAILGUN! (%d DMG)"
+				else "%s feuert die Pit Railgun! (%d DMG)",
 			player.DisplayName,
 			finalDamage
 		),
@@ -321,7 +325,9 @@ local function _buildTurret(folder: Folder, name: string, turretPos: Vector3): R
 			turretVisual,
 			if sideX < 0 then "CheekArmor_L" else "CheekArmor_R",
 			Vector3.new(0.65, 2.1, 4.2),
-			aimCf * CFrame.new(sideX, 0.95, 0.1) * CFrame.Angles(0, 0, math.rad(if sideX < 0 then 12 else -12)),
+			aimCf
+				* CFrame.new(sideX, 0.95, 0.1)
+				* CFrame.Angles(0, 0, math.rad(if sideX < 0 then 12 else -12)),
 			Color3.fromRGB(44, 48, 58),
 			Enum.Material.DiamondPlate,
 			false,
@@ -445,7 +451,11 @@ local function _buildTurret(folder: Folder, name: string, turretPos: Vector3): R
 		base.Transparency = 1
 		_hideModelParts(turretVisual)
 	end
-	AssetRegistry.cloneVisual(AssetRegistry.NAMES.RailgunOverchargeCoil, aimCf * CFrame.new(0, 1.35, -3.2), model)
+	AssetRegistry.cloneVisual(
+		AssetRegistry.NAMES.RailgunOverchargeCoil,
+		aimCf * CFrame.new(0, 1.35, -3.2),
+		model
+	)
 
 	-- BillboardGui (MaxDistance = 32, AlwaysOnTop = false)
 	local bb = Instance.new("BillboardGui")
@@ -454,6 +464,7 @@ local function _buildTurret(folder: Folder, name: string, turretPos: Vector3): R
 	bb.StudsOffset = Vector3.new(0, 3.4, 0)
 	bb.MaxDistance = 32
 	bb.AlwaysOnTop = false
+	bb.LightInfluence = 0
 	bb.Parent = breech
 
 	local bg = Instance.new("Frame")
@@ -526,7 +537,9 @@ function PitRailgunService.init(): ()
 	for _, spec in ipairs(TURRET_SPECS) do
 		table.insert(_turrets, _buildTurret(folder, spec.name, spec.pos))
 	end
-	WorldBuilderService.setRailgunCapacitorState(if SalvageService.isStaggerActive() then "Overcharged" else "Ready")
+	WorldBuilderService.setRailgunCapacitorState(
+		if SalvageService.isStaggerActive() then "Overcharged" else "Ready"
+	)
 	WorldBuilderService.updateTelemetryConsoleDisplay({
 		railgunWestReady = true,
 		railgunEastReady = true,

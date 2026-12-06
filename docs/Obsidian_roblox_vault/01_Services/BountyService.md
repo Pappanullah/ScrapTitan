@@ -3,14 +3,14 @@ tags: [service, server]
 layer: server
 status: active
 source: src/server/services/BountyService.luau
-loc: 189
+loc: 199
 security_audit: false
 player_removing_cleanup: true
 ---
 
 # BountyService
 
-> **Layer:** Server Service | **Source:** `src/server/services/BountyService.luau` | **LOC:** 189 | **Dashboard:** [[00_Dashboard]]
+> **Layer:** Server Service | **Source:** `src/server/services/BountyService.luau` | **LOC:** 199 | **Dashboard:** [[00_Dashboard]]
 
 ## Security & Lifecycle
 

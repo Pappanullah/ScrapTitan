@@ -478,6 +478,7 @@ local function _addSign(
 	bb.StudsOffset = offset
 	bb.MaxDistance = 48
 	bb.AlwaysOnTop = false
+	bb.LightInfluence = 0
 	bb.Parent = parent
 
 	local lbl = Instance.new("TextLabel")

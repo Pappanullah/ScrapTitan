@@ -3,14 +3,14 @@ tags: [service, server]
 layer: server
 status: active
 source: src/server/services/NpcHubService.luau
-loc: 501
+loc: 508
 security_audit: true
 player_removing_cleanup: true
 ---
 
 # NpcHubService
 
-> **Layer:** Server Service | **Source:** `src/server/services/NpcHubService.luau` | **LOC:** 501 | **Dashboard:** [[00_Dashboard]]
+> **Layer:** Server Service | **Source:** `src/server/services/NpcHubService.luau` | **LOC:** 508 | **Dashboard:** [[00_Dashboard]]
 
 ## Security & Lifecycle
 

@@ -116,6 +116,9 @@ local _animRemoteConn: RBXScriptConnection? = nil
 local _finisherRemoteConn: RBXScriptConnection? = nil
 local _cutRemoteConn: RBXScriptConnection? = nil
 local _staggerRemoteConn: RBXScriptConnection? = nil
+local _bossTelegraphConn: RBXScriptConnection? = nil
+local _counterWindowAttrConn: RBXScriptConnection? = nil
+local _enrageAttrConn: RBXScriptConnection? = nil
 local _playerRemovingConn: RBXScriptConnection? = nil
 
 local _activeAnim: ActiveAnim? = nil
@@ -128,6 +131,13 @@ local _staggerStart = 0
 local _staggerDuration = 0
 local _staggerBlend = 0
 local _staggerGlowActive = false
+local _bossCounterWindowUntil = 0
+local _counterKneelBlend = 0
+local _counterGlowActive = false
+local _enrageActive = false
+local _enrageGlowActive = false
+local _bossWindupSec = 1.6
+local _bossPhaseFired = false
 local _isCollapsed = false
 local _isFinisherCollapsed = false
 local _collapseBlend = 0
@@ -144,7 +154,8 @@ local _hitstopActive = false
 local _hitstopToken = 0
 
 local function _isLowVfx(): boolean
-	return _localPlayer:GetAttribute("LowVfxMode") == true or Workspace:GetAttribute("LowVfxMode") == true
+	return _localPlayer:GetAttribute("LowVfxMode") == true
+		or Workspace:GetAttribute("LowVfxMode") == true
 end
 
 local function _isCameraShakeDisabled(): boolean
@@ -314,19 +325,17 @@ local function _spawnPooledDebris(
 	piece.CanCollide = false
 	piece.CanQuery = false
 	piece.CastShadow = false
-	piece.CFrame = CFrame.new(origin) * CFrame.Angles(
-		_rng:NextNumber(0, math.pi * 2),
-		_rng:NextNumber(0, math.pi * 2),
-		_rng:NextNumber(0, math.pi * 2)
-	)
+	piece.CFrame = CFrame.new(origin)
+		* CFrame.Angles(
+			_rng:NextNumber(0, math.pi * 2),
+			_rng:NextNumber(0, math.pi * 2),
+			_rng:NextNumber(0, math.pi * 2)
+		)
 	piece.Parent = folder
 
 	piece.AssemblyLinearVelocity = velocity
-	piece.AssemblyAngularVelocity = Vector3.new(
-		_rng:NextNumber(-16, 16),
-		_rng:NextNumber(-16, 16),
-		_rng:NextNumber(-16, 16)
-	)
+	piece.AssemblyAngularVelocity =
+		Vector3.new(_rng:NextNumber(-16, 16), _rng:NextNumber(-16, 16), _rng:NextNumber(-16, 16))
 
 	if trailColor then
 		local a0 = Instance.new("Attachment")
@@ -421,7 +430,8 @@ local function _spawnStompShockwave(center: Vector3, intensity: number): ()
 	innerRing.CastShadow = false
 	innerRing.Transparency = 0.08
 	innerRing.Size = Vector3.new(0.55, 6, 6)
-	innerRing.CFrame = CFrame.new(floorPos + Vector3.new(0, 0.08, 0)) * CFrame.Angles(0, 0, math.rad(90))
+	innerRing.CFrame = CFrame.new(floorPos + Vector3.new(0, 0.08, 0))
+		* CFrame.Angles(0, 0, math.rad(90))
 	innerRing.Parent = folder
 
 	local innerTween = TweenService:Create(
@@ -486,7 +496,8 @@ local function _spawnStompShockwave(center: Vector3, intensity: number): ()
 			local outward = Vector3.new(math.cos(angle), 0, math.sin(angle))
 			local isSpark = (i % 3 == 0)
 			local spawnPos = floorPos + outward * _rng:NextNumber(4, 9) + Vector3.new(0, 0.6, 0)
-			local vel = outward * _rng:NextNumber(22, 42) + Vector3.new(0, _rng:NextNumber(18, 34), 0)
+			local vel = outward * _rng:NextNumber(22, 42)
+				+ Vector3.new(0, _rng:NextNumber(18, 34), 0)
 			if isSpark then
 				_spawnPooledDebris(
 					spawnPos,
@@ -766,7 +777,12 @@ local function _spawnCannonDestroyedDebris(side: string?): ()
 			else Color3.fromRGB(255, 95, 25)
 
 		_spawnPooledDebris(
-			origin + Vector3.new(_rng:NextNumber(-2, 2), _rng:NextNumber(-1.5, 1.5), _rng:NextNumber(-2, 2)),
+			origin
+				+ Vector3.new(
+					_rng:NextNumber(-2, 2),
+					_rng:NextNumber(-1.5, 1.5),
+					_rng:NextNumber(-2, 2)
+				),
 			Vector3.new(
 				_rng:NextNumber(0.75, 1.45),
 				_rng:NextNumber(0.18, 0.34),
@@ -788,7 +804,9 @@ local function _spawnCollapseDebris(center: Vector3): ()
 	for i = 1, 10 do
 		local angle = (i / 10) * math.pi * 2 + _rng:NextNumber(-0.2, 0.2)
 		local outward = Vector3.new(math.cos(angle), 0, math.sin(angle))
-		local origin = center + outward * _rng:NextNumber(4, 10) + Vector3.new(0, _rng:NextNumber(3, 12), 0)
+		local origin = center
+			+ outward * _rng:NextNumber(4, 10)
+			+ Vector3.new(0, _rng:NextNumber(3, 12), 0)
 		local vel = outward * _rng:NextNumber(16, 30) + Vector3.new(0, _rng:NextNumber(12, 26), 0)
 		_spawnPooledDebris(
 			origin,
@@ -886,7 +904,11 @@ local function _onTitanDescendantRemoving(descendant: Instance): ()
 	end
 end
 
-local function _isDescendantOfNamedPart(part: BasePart, rootModel: Model, ancestorName: string): boolean
+local function _isDescendantOfNamedPart(
+	part: BasePart,
+	rootModel: Model,
+	ancestorName: string
+): boolean
 	local cur: Instance? = part
 	while cur and cur ~= rootModel do
 		if cur.Name == ancestorName then
@@ -953,7 +975,11 @@ local function _cacheTitanRig(model: Model): ()
 		else TitanConfig.PIT_CENTER
 
 	local torsoPivot = if pelvisAnchor
-		then CFrame.new(pelvisAnchor.Position.X, pelvisAnchor.Position.Y + 1.4, pelvisAnchor.Position.Z)
+		then CFrame.new(
+			pelvisAnchor.Position.X,
+			pelvisAnchor.Position.Y + 1.4,
+			pelvisAnchor.Position.Z
+		)
 		else CFrame.new(center + Vector3.new(0, 7.6, 0))
 
 	local headPos = if headAnchor then headAnchor.Position else center + Vector3.new(0, 17, 0.5)
@@ -968,8 +994,12 @@ local function _cacheTitanRig(model: Model): ()
 	local leftCannonPivot = CFrame.new(leftCannonPos)
 	local rightCannonPivot = CFrame.new(rightCannonPos)
 
-	local leftLegPos = if leftLegAnchor then leftLegAnchor.Position else center + Vector3.new(-6, 3.5, 0)
-	local rightLegPos = if rightLegAnchor then rightLegAnchor.Position else center + Vector3.new(6, 3.5, 0)
+	local leftLegPos = if leftLegAnchor
+		then leftLegAnchor.Position
+		else center + Vector3.new(-6, 3.5, 0)
+	local rightLegPos = if rightLegAnchor
+		then rightLegAnchor.Position
+		else center + Vector3.new(6, 3.5, 0)
 	local leftHipPivot = CFrame.new(leftLegPos.X, center.Y + 6.0, leftLegPos.Z)
 	local rightHipPivot = CFrame.new(rightLegPos.X, center.Y + 6.0, rightLegPos.Z)
 
@@ -985,7 +1015,12 @@ local function _cacheTitanRig(model: Model): ()
 	local eyeLookup: { [BasePart]: EyeEntry } = {}
 	local conduitLookup: { [BasePart]: EyeEntry } = {}
 
-	local function addPart(bucket: { CachedPart }, pivot: CFrame, part: BasePart, isKneeLower: boolean): ()
+	local function addPart(
+		bucket: { CachedPart },
+		pivot: CFrame,
+		part: BasePart,
+		isKneeLower: boolean
+	): ()
 		local entry: CachedPart = {
 			part = part,
 			relCFrame = pivot:Inverse() * part.CFrame,
@@ -1006,13 +1041,18 @@ local function _cacheTitanRig(model: Model): ()
 		if name == "ShoulderPod_L" or _isDescendantOfNamedPart(desc, model, "ShoulderPod_L") then
 			addPart(leftCannonParts, leftCannonPivot, desc, false)
 			continue
-		elseif name == "ShoulderPod_R" or _isDescendantOfNamedPart(desc, model, "ShoulderPod_R") then
+		elseif
+			name == "ShoulderPod_R" or _isDescendantOfNamedPart(desc, model, "ShoulderPod_R")
+		then
 			addPart(rightCannonParts, rightCannonPivot, desc, false)
 			continue
 		end
 
 		-- Skip other break groups and core so only structured rig parts + cannons animate
-		if desc:GetAttribute("IsBreakGroup") == true or desc:GetAttribute("IsTitanCore") == true then
+		if
+			desc:GetAttribute("IsBreakGroup") == true
+			or desc:GetAttribute("IsTitanCore") == true
+		then
 			continue
 		end
 		if name == "Pelvis" or name == "ArmorTrim_PelvisFront" then
@@ -1049,7 +1089,8 @@ local function _cacheTitanRig(model: Model): ()
 
 		-- 4. Leg parts
 		if LEG_EXACT_NAMES[name] then
-			local isLeft = name == "LeftLegCore" or (name ~= "RightLegCore" and desc.Position.X < center.X)
+			local isLeft = name == "LeftLegCore"
+				or (name ~= "RightLegCore" and desc.Position.X < center.X)
 			local isKneeLower = (name == "HydraulicKneePiston")
 			if isLeft then
 				addPart(leftLegParts, leftHipPivot, desc, isKneeLower)
@@ -1177,7 +1218,8 @@ local function _onRenderStepped(dt: number): ()
 	end
 
 	local now = os.clock()
-	local isFinisherActive = (_activeAnim ~= nil and _activeAnim.kind == "CollapseFinisher") or _isFinisherCollapsed
+	local isFinisherActive = (_activeAnim ~= nil and _activeAnim.kind == "CollapseFinisher")
+		or _isFinisherCollapsed
 	local breathScale = if isFinisherActive then 0 else 1
 	local breathWave = math.sin(now * 1.9) * breathScale
 	local breathPitchWave = math.sin(now * 1.9 - 0.5) * breathScale
@@ -1289,7 +1331,8 @@ local function _onRenderStepped(dt: number): ()
 		leftLegPitch += math.rad(14) * pose
 		rightLegPitch += math.rad(14) * pose
 
-		local kneeCFrame = CFrame.new(0, 0.55 * pose, -0.75 * pose) * CFrame.Angles(math.rad(24) * pose, 0, 0)
+		local kneeCFrame = CFrame.new(0, 0.55 * pose, -0.75 * pose)
+			* CFrame.Angles(math.rad(24) * pose, 0, 0)
 		leftKneeBend = if leftKneeBend then leftKneeBend * kneeCFrame else kneeCFrame
 		rightKneeBend = if rightKneeBend then rightKneeBend * kneeCFrame else kneeCFrame
 
@@ -1302,6 +1345,70 @@ local function _onRenderStepped(dt: number): ()
 	elseif _staggerGlowActive and not isFinisherActive then
 		_staggerGlowActive = false
 		_restoreOverloadVisuals()
+	end
+
+	-- BossCounterWindowUntil: Stagger kneel pose + bright pulsing weakpoint glow
+	local counterWindowOpen = _bossCounterWindowUntil > now
+	if counterWindowOpen and not isFinisherActive then
+		_counterKneelBlend = math.min(1, _counterKneelBlend + math.min(dt, 0.1) * 7.5)
+	else
+		_counterKneelBlend = math.max(0, _counterKneelBlend - math.min(dt, 0.1) * 4.5)
+	end
+	if _counterKneelBlend > 0.001 and not isFinisherActive then
+		local kPose = _counterKneelBlend
+		local sway = math.sin(now * 5.2) * 0.25 * kPose
+		torsoOffset += Vector3.new(sway, -3.35 * kPose, 1.25 * kPose)
+		torsoPitch += math.rad(28) * kPose
+		headPitch += math.rad(22) * kPose
+		leftCannonPitch += math.rad(28) * kPose
+		rightCannonPitch += math.rad(28) * kPose
+		leftCannonYaw -= math.rad(12) * kPose
+		rightCannonYaw += math.rad(12) * kPose
+
+		leftLegOffset += Vector3.new(-0.45 * kPose, -1.45 * kPose, 0.55 * kPose)
+		rightLegOffset += Vector3.new(0.45 * kPose, -1.45 * kPose, 0.55 * kPose)
+		leftLegPitch += math.rad(18) * kPose
+		rightLegPitch += math.rad(18) * kPose
+
+		local kKnee = CFrame.new(0, 0.72 * kPose, -0.95 * kPose)
+			* CFrame.Angles(math.rad(30) * kPose, 0, 0)
+		leftKneeBend = if leftKneeBend then leftKneeBend * kKnee else kKnee
+		rightKneeBend = if rightKneeBend then rightKneeBend * kKnee else kKnee
+
+		if not _staggerGlowActive then
+			local cPulse = 0.5 + 0.5 * math.sin(now * 11)
+			local weakColor = Color3.fromRGB(255, 232, 115)
+				:Lerp(Color3.fromRGB(105, 245, 255), cPulse)
+			_updateOverloadGlow(weakColor, (7.0 + 5.0 * cPulse) * kPose)
+			_counterGlowActive = true
+		end
+	elseif _counterGlowActive and not isFinisherActive then
+		_counterGlowActive = false
+		_restoreOverloadVisuals()
+	end
+
+	-- TitanEnrageActive (< 40% integrity): torso tremor + crimson-magenta conduit/eye pulse
+	if _enrageActive and not isFinisherActive and not _isCollapsed then
+		torsoOffset += Vector3.new(math.sin(now * 42) * 0.14, math.cos(now * 51) * 0.08, 0)
+		torsoRoll += math.sin(now * 36) * math.rad(1.4)
+		local animKind = if _activeAnim then _activeAnim.kind else ""
+		if
+			not _staggerGlowActive
+			and not _counterGlowActive
+			and animKind ~= "AbyssalCorePulse"
+			and animKind ~= "LaserSweep"
+		then
+			local ePulse = 0.5 + 0.5 * math.sin(now * 8.5)
+			local enrageColor = Color3.fromRGB(255, 25, 55)
+				:Lerp(Color3.fromRGB(235, 35, 195), ePulse)
+			_updateOverloadGlow(enrageColor, 5.5 + 4.5 * ePulse)
+			_enrageGlowActive = true
+		end
+	elseif _enrageGlowActive and not isFinisherActive then
+		_enrageGlowActive = false
+		if not _staggerGlowActive and not _counterGlowActive then
+			_restoreOverloadVisuals()
+		end
 	end
 
 	-- Persistent final slumped hull pose after CollapseFinisher completes until ActiveTitan is removed
@@ -1341,7 +1448,8 @@ local function _onRenderStepped(dt: number): ()
 			torsoPitch += -math.rad(10) * ease * intensity
 			rightLegOffset += Vector3.new(0, 3.2 * ease * intensity, 0.9 * ease)
 			rightLegPitch += -math.rad(22) * ease * intensity
-			rightKneeBend = CFrame.new(0, 0.55 * ease, -0.75 * ease) * CFrame.Angles(math.rad(20) * ease, 0, 0)
+			rightKneeBend = CFrame.new(0, 0.55 * ease, -0.75 * ease)
+				* CFrame.Angles(math.rad(20) * ease, 0, 0)
 			leftLegOffset += Vector3.new(0, -0.25 * ease, 0)
 		elseif kind == "StompImpact" then
 			local spring = math.exp(-alpha * 5.2) * math.cos(alpha * math.pi * 2.4)
@@ -1486,7 +1594,9 @@ local function _onRenderStepped(dt: number): ()
 					local sinceDet = t - detTime
 					if sinceDet >= 0 and sinceDet < 0.22 then
 						local localT = sinceDet / 0.22
-						local kick = math.exp(-localT * 8.5) * math.cos(localT * math.pi * 2.2) * intensity
+						local kick = math.exp(-localT * 8.5)
+							* math.cos(localT * math.pi * 2.2)
+							* intensity
 						local sign = if detIdx % 2 == 0 then -1 else 1
 						joltX += sign * 0.75 * kick
 						joltY += 0.45 * kick
@@ -1514,8 +1624,10 @@ local function _onRenderStepped(dt: number): ()
 				rightLegPitch += math.rad(28) * prog
 				leftLegRoll += -math.rad(22) * prog
 				rightLegRoll += math.rad(22) * prog
-				leftKneeBend = CFrame.new(0, 0.75 * prog, -1.1 * prog) * CFrame.Angles(math.rad(32) * prog, 0, 0)
-				rightKneeBend = CFrame.new(0, 0.75 * prog, -1.1 * prog) * CFrame.Angles(math.rad(32) * prog, 0, 0)
+				leftKneeBend = CFrame.new(0, 0.75 * prog, -1.1 * prog)
+					* CFrame.Angles(math.rad(32) * prog, 0, 0)
+				rightKneeBend = CFrame.new(0, 0.75 * prog, -1.1 * prog)
+					* CFrame.Angles(math.rad(32) * prog, 0, 0)
 
 				local glowCol = whiteAmber:Lerp(emberOrange, s2)
 				local flicker = (1 - s2 * 0.65) * 10 + math.sin(now * 55) * 2
@@ -1550,6 +1662,98 @@ local function _onRenderStepped(dt: number): ()
 				local fadeCol = emberOrange:Lerp(charredDark, s3)
 				_updateOverloadGlow(fadeCol, (1 - s3) * 3.5)
 			end
+		elseif kind == "MoltenSlagSlam" then
+			local windup = math.max(0.3, _bossWindupSec)
+			if elapsed < windup then
+				local w = math.clamp(elapsed / windup, 0, 1)
+				local ease = w * w * (3 - 2 * w)
+				local tremble = if w > 0.65 then math.sin(now * 48) * (w - 0.65) * 0.35 else 0
+				torsoOffset += Vector3.new(tremble, 2.8 * ease * intensity, -1.1 * ease)
+				torsoPitch += -math.rad(16) * ease * intensity
+				headPitch += -math.rad(10) * ease
+				leftCannonPitch -= math.rad(42) * ease * intensity
+				rightCannonPitch -= math.rad(42) * ease * intensity
+				leftCannonYaw += math.rad(10) * ease
+				rightCannonYaw -= math.rad(10) * ease
+			else
+				if not _bossPhaseFired then
+					_bossPhaseFired = true
+					if not _isLowVfx() then
+						_spawnStompShockwave(rig.center, 1.15 * intensity)
+					end
+					if not _isCameraShakeDisabled() then
+						FeedbackController.shake(1.15 * intensity, 0.48)
+					end
+					AudioEngineController.pulseHaptic(0.95, 0.28)
+				end
+				local slamElapsed = elapsed - windup
+				local slamDur = math.max(0.2, anim.duration - windup)
+				local s = math.clamp(slamElapsed / slamDur, 0, 1)
+				local down = math.min(1, s / 0.22)
+				local recover = math.max(0, (s - 0.22) / 0.78)
+				local slamEnv = (1 - recover) * down
+				torsoOffset += Vector3.new(
+					0,
+					2.8 * (1 - down) - 2.2 * slamEnv,
+					-1.1 * (1 - down) + 1.4 * slamEnv
+				)
+				torsoPitch += -math.rad(16) * (1 - down) + math.rad(22) * slamEnv
+				leftCannonPitch += -math.rad(42) * (1 - down) + math.rad(34) * slamEnv
+				rightCannonPitch += -math.rad(42) * (1 - down) + math.rad(34) * slamEnv
+			end
+		elseif kind == "OrbitalArcBarrage" then
+			local windup = math.max(0.3, _bossWindupSec)
+			if elapsed < windup then
+				local w = math.clamp(elapsed / windup, 0, 1)
+				local ease = math.sin(math.min(1, w * 1.25) * math.pi * 0.5)
+				local jitter = math.sin(now * 44) * math.rad(2.2) * w
+				leftCannonPitch = -math.rad(48) * ease + jitter
+				rightCannonPitch = -math.rad(48) * ease - jitter
+				torsoOffset += Vector3.new(0, -0.45 * ease, -0.5 * ease)
+				torsoPitch += -math.rad(6) * ease
+			else
+				if not _bossPhaseFired then
+					_bossPhaseFired = true
+					_spawnMortarMuzzleFlashes()
+					if not _isCameraShakeDisabled() then
+						FeedbackController.shake(0.5 * intensity, 0.25)
+					end
+					AudioEngineController.pulseHaptic(0.55, 0.18)
+				end
+				local fireElapsed = elapsed - windup
+				local fireDur = math.max(0.2, anim.duration - windup)
+				local s = math.clamp(fireElapsed / fireDur, 0, 1)
+				local kick = math.exp(-s * 6.5)
+				leftCannonPitch = -math.rad(48) * (1 - s) - math.rad(8) * kick
+				rightCannonPitch = -math.rad(48) * (1 - s) - math.rad(8) * kick
+				leftCannonRecoil = -1.9 * kick * intensity
+				rightCannonRecoil = -1.9 * kick * intensity
+				torsoPitch += -math.rad(5) * kick
+			end
+		elseif kind == "AbyssalCorePulse" then
+			if alpha < 0.72 then
+				local swell = math.sin((alpha / 0.72) * math.pi * 0.5)
+				torsoOffset += Vector3.new(0, 0.9 * swell, -0.8 * swell)
+				torsoPitch += -math.rad(8) * swell
+				leftCannonYaw -= math.rad(18) * swell
+				rightCannonYaw += math.rad(18) * swell
+				leftCannonPitch -= math.rad(10) * swell
+				rightCannonPitch -= math.rad(10) * swell
+				_updateOverloadGlow(Color3.fromRGB(175, 70, 255), 5.0 + 8.0 * swell)
+			else
+				if not _bossPhaseFired then
+					_bossPhaseFired = true
+					if not _isCameraShakeDisabled() then
+						FeedbackController.shake(0.65 * intensity, 0.3)
+					end
+					AudioEngineController.pulseHaptic(0.7, 0.22)
+				end
+				local snapT = (alpha - 0.72) / 0.28
+				local snap = math.exp(-snapT * 5.0)
+				torsoOffset += Vector3.new(0, -0.6 * snap, 1.1 * snap)
+				torsoPitch += math.rad(10) * snap
+				_updateOverloadGlow(Color3.fromRGB(215, 110, 255), 12.0 * snap)
+			end
 		end
 
 		if alpha >= 1 then
@@ -1557,6 +1761,8 @@ local function _onRenderStepped(dt: number): ()
 				_clearChargeFlares()
 			elseif kind == "LaserSweep" then
 				_setEyeBlaze(false)
+			elseif kind == "AbyssalCorePulse" then
+				_restoreOverloadVisuals()
 			elseif kind == "CollapseFinisher" then
 				_isFinisherCollapsed = true
 				_updateOverloadGlow(Color3.fromRGB(28, 26, 30), 0)
@@ -1584,10 +1790,14 @@ local function _onRenderStepped(dt: number): ()
 	local rightCannonWorldPivot = torsoWorldPivot * rig.rightCannonPivotRelTorso * rightCannonDelta
 	_applyBucketTransform(rig.rightCannonParts, rightCannonWorldPivot)
 
-	local leftLegWorldPivot = rig.leftHipPivot * CFrame.new(leftLegOffset) * CFrame.Angles(leftLegPitch, 0, leftLegRoll)
+	local leftLegWorldPivot = rig.leftHipPivot
+		* CFrame.new(leftLegOffset)
+		* CFrame.Angles(leftLegPitch, 0, leftLegRoll)
 	_applyLegBucketTransform(rig.leftLegParts, leftLegWorldPivot, leftKneeBend)
 
-	local rightLegWorldPivot = rig.rightHipPivot * CFrame.new(rightLegOffset) * CFrame.Angles(rightLegPitch, 0, rightLegRoll)
+	local rightLegWorldPivot = rig.rightHipPivot
+		* CFrame.new(rightLegOffset)
+		* CFrame.Angles(rightLegPitch, 0, rightLegRoll)
 	_applyLegBucketTransform(rig.rightLegParts, rightLegWorldPivot, rightKneeBend)
 end
 
@@ -1597,8 +1807,12 @@ local function _handleTitanAnimEvent(payload: Remotes.TitanAnimEventPayload): ()
 	end
 
 	local kind = payload.animKind
-	local duration = if type(payload.duration) == "number" then math.max(0.1, payload.duration) else 0.5
-	local intensity = if type(payload.intensity) == "number" then math.clamp(payload.intensity, 0.2, 1.5) else 1.0
+	local duration = if type(payload.duration) == "number"
+		then math.max(0.1, payload.duration)
+		else 0.5
+	local intensity = if type(payload.intensity) == "number"
+		then math.clamp(payload.intensity, 0.2, 1.5)
+		else 1.0
 
 	if kind == "HitFlinch" then
 		_flinchStart = os.clock()
@@ -1610,7 +1824,11 @@ local function _handleTitanAnimEvent(payload: Remotes.TitanAnimEventPayload): ()
 
 	-- Deduplicate simultaneous TitanCollapseFinisher + TitanAnimEvent("CollapseFinisher") triggers
 	if kind == "CollapseFinisher" then
-		if _activeAnim and _activeAnim.kind == "CollapseFinisher" and (os.clock() - _activeAnim.startTime) < 0.25 then
+		if
+			_activeAnim
+			and _activeAnim.kind == "CollapseFinisher"
+			and (os.clock() - _activeAnim.startTime) < 0.25
+		then
 			return
 		end
 	end
@@ -1701,7 +1919,12 @@ local function _handleCutVfx(payload: Remotes.CutVfxPayload): ()
 			_rng:NextNumber(-1, 1)
 		).Unit
 		_spawnPooledDebris(
-			payload.hitPos + Vector3.new(_rng:NextNumber(-0.8, 0.8), _rng:NextNumber(-0.5, 0.8), _rng:NextNumber(-0.8, 0.8)),
+			payload.hitPos
+				+ Vector3.new(
+					_rng:NextNumber(-0.8, 0.8),
+					_rng:NextNumber(-0.5, 0.8),
+					_rng:NextNumber(-0.8, 0.8)
+				),
 			Vector3.new(
 				_rng:NextNumber(0.65, 1.15),
 				_rng:NextNumber(0.14, 0.24),
@@ -1730,6 +1953,46 @@ local function _handleTitanStaggerState(payload: TitanStaggerPayload): ()
 	else
 		_staggerActive = false
 	end
+end
+
+local function _handleBossTelegraphFx(payload: Remotes.BossTelegraphFxPayload): ()
+	if type(payload) ~= "table" or type(payload.kind) ~= "string" then
+		return
+	end
+	if _activeAnim and _activeAnim.kind == "CollapseFinisher" then
+		return
+	end
+	local kind = payload.kind
+	if kind ~= "MoltenSlagSlam" and kind ~= "OrbitalArcBarrage" and kind ~= "AbyssalCorePulse" then
+		return
+	end
+	local windup = if type(payload.windupSec) == "number"
+		then math.clamp(payload.windupSec, 0.4, 5.0)
+		else 1.6
+	local followThrough = if kind == "MoltenSlagSlam"
+		then 0.55
+		elseif kind == "OrbitalArcBarrage" then 0.65
+		else 0.45
+	_bossWindupSec = windup
+	_bossPhaseFired = false
+	_clearChargeFlares()
+	_setEyeBlaze(false)
+	_activeAnim = {
+		kind = kind,
+		startTime = os.clock(),
+		duration = windup + followThrough,
+		intensity = 1.0,
+		side = nil,
+	}
+end
+
+local function _syncBossCounterWindowAttr(): ()
+	local raw = Workspace:GetAttribute("BossCounterWindowUntil")
+	_bossCounterWindowUntil = if type(raw) == "number" then raw else 0
+end
+
+local function _syncTitanEnrageAttr(): ()
+	_enrageActive = Workspace:GetAttribute("TitanEnrageActive") == true
 end
 
 local function _cleanupAll(): ()
@@ -1767,6 +2030,18 @@ local function _cleanupAll(): ()
 	if _staggerRemoteConn then
 		_staggerRemoteConn:Disconnect()
 		_staggerRemoteConn = nil
+	end
+	if _bossTelegraphConn then
+		_bossTelegraphConn:Disconnect()
+		_bossTelegraphConn = nil
+	end
+	if _counterWindowAttrConn then
+		_counterWindowAttrConn:Disconnect()
+		_counterWindowAttrConn = nil
+	end
+	if _enrageAttrConn then
+		_enrageAttrConn:Disconnect()
+		_enrageAttrConn = nil
 	end
 	if _playerRemovingConn then
 		_playerRemovingConn:Disconnect()
@@ -1806,9 +2081,20 @@ function TitanRigAnimator.init(): ()
 
 	_renderConn = RunService.RenderStepped:Connect(_onRenderStepped)
 	_animRemoteConn = Remotes.get("TitanAnimEvent").OnClientEvent:Connect(_handleTitanAnimEvent)
-	_finisherRemoteConn = Remotes.get("TitanCollapseFinisher").OnClientEvent:Connect(_handleTitanCollapseFinisher)
+	_finisherRemoteConn = Remotes.get("TitanCollapseFinisher").OnClientEvent
+		:Connect(_handleTitanCollapseFinisher)
 	_cutRemoteConn = Remotes.get("CutVfx").OnClientEvent:Connect(_handleCutVfx)
-	_staggerRemoteConn = Remotes.get("TitanStaggerState").OnClientEvent:Connect(_handleTitanStaggerState)
+	_staggerRemoteConn = Remotes.get("TitanStaggerState").OnClientEvent
+		:Connect(_handleTitanStaggerState)
+	_bossTelegraphConn = Remotes.get("BossTelegraphFx").OnClientEvent
+		:Connect(_handleBossTelegraphFx)
+
+	_syncBossCounterWindowAttr()
+	_syncTitanEnrageAttr()
+	_counterWindowAttrConn = Workspace:GetAttributeChangedSignal("BossCounterWindowUntil")
+		:Connect(_syncBossCounterWindowAttr)
+	_enrageAttrConn = Workspace:GetAttributeChangedSignal("TitanEnrageActive")
+		:Connect(_syncTitanEnrageAttr)
 
 	_playerRemovingConn = Players.PlayerRemoving:Connect(function(player: Player)
 		if player == _localPlayer then

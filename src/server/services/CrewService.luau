@@ -42,6 +42,7 @@ local function _syncBadge(player: Player): ()
 			bb.Size = UDim2.fromOffset(90, 22)
 			bb.StudsOffset = Vector3.new(0, 2.2, 0)
 			bb.MaxDistance = 75
+			bb.LightInfluence = 0
 			bb.Parent = head
 
 			local lbl = Instance.new("TextLabel")
@@ -143,7 +144,12 @@ function CrewService.notifyCrewDockAlarm(victim: Player, thiefName: string, sock
 			})
 			PlayerDataService.sendToast(
 				member,
-				string.format("CREW-ALARM! %s klaut bei %s (Sockel %d)!", thiefName, victim.DisplayName, socketIndex),
+				string.format(
+					"CREW-ALARM! %s klaut bei %s (Sockel %d)!",
+					thiefName,
+					victim.DisplayName,
+					socketIndex
+				),
 				Color3.fromRGB(255, 65, 65)
 			)
 		end
@@ -162,7 +168,11 @@ function CrewService.getCoopCutMultiplier(player: Player): number
 	end
 	local now = os.clock()
 	for _, member in ipairs(crew.members) do
-		if member ~= player and _lastCutAt[member] and now - _lastCutAt[member] <= COOP_CUT_WINDOW then
+		if
+			member ~= player
+			and _lastCutAt[member]
+			and now - _lastCutAt[member] <= COOP_CUT_WINDOW
+		then
 			return 1.15
 		end
 	end
@@ -170,54 +180,70 @@ function CrewService.getCoopCutMultiplier(player: Player): number
 end
 
 function CrewService.init(): ()
-	Remotes.get("CrewAction").OnServerEvent:Connect(function(player: Player, action: unknown, arg: unknown)
-		if not _limiter.consume(player) then
-			return
-		end
-		if typeof(action) ~= "string" then
-			SecurityAudit.logViolation(player, "CrewAction", "InvalidActionType")
-			return
-		end
+	Remotes.get("CrewAction").OnServerEvent
+		:Connect(function(player: Player, action: unknown, arg: unknown)
+			if not _limiter.consume(player) then
+				return
+			end
+			if typeof(action) ~= "string" then
+				SecurityAudit.logViolation(player, "CrewAction", "InvalidActionType")
+				return
+			end
 
-		if action == "Create" then
-			_removeFromCrew(player)
-			_crewsByLeaderId[player.UserId] = {
-				leader = player,
-				members = { player },
-			}
-			_playerCrewLeaderId[player] = player.UserId
-			_broadcastAll()
-			PlayerDataService.sendToast(player, "Crew gegründet (max. 3 Spieler)!", Color3.fromRGB(110, 255, 145))
-		elseif action == "Leave" then
-			_removeFromCrew(player)
-			_broadcastAll()
-			PlayerDataService.sendToast(player, "Crew verlassen.", Color3.fromRGB(255, 200, 90))
-		elseif action == "Join" then
-			if not SecurityAudit.isValidFiniteNumber(arg, 1, nil) then
-				SecurityAudit.logViolation(player, "CrewAction", "InvalidLeaderId")
-				return
+			if action == "Create" then
+				_removeFromCrew(player)
+				_crewsByLeaderId[player.UserId] = {
+					leader = player,
+					members = { player },
+				}
+				_playerCrewLeaderId[player] = player.UserId
+				_broadcastAll()
+				PlayerDataService.sendToast(
+					player,
+					"Crew gegründet (max. 3 Spieler)!",
+					Color3.fromRGB(110, 255, 145)
+				)
+			elseif action == "Leave" then
+				_removeFromCrew(player)
+				_broadcastAll()
+				PlayerDataService.sendToast(player, "Crew verlassen.", Color3.fromRGB(255, 200, 90))
+			elseif action == "Join" then
+				if not SecurityAudit.isValidFiniteNumber(arg, 1, nil) then
+					SecurityAudit.logViolation(player, "CrewAction", "InvalidLeaderId")
+					return
+				end
+				local targetId = math.floor(arg :: number)
+				local crew = _crewsByLeaderId[targetId]
+				if not crew then
+					PlayerDataService.sendToast(
+						player,
+						"Crew existiert nicht mehr.",
+						Color3.fromRGB(255, 100, 100)
+					)
+					return
+				end
+				if #crew.members >= MAX_CREW_SIZE then
+					PlayerDataService.sendToast(
+						player,
+						"Crew ist bereits voll (3/3)!",
+						Color3.fromRGB(255, 100, 100)
+					)
+					return
+				end
+				_removeFromCrew(player)
+				table.insert(crew.members, player)
+				_playerCrewLeaderId[player] = crew.leader.UserId
+				_broadcastAll()
+				PlayerDataService.sendToast(
+					player,
+					string.format(
+						"Crew von %s beigetreten (+15%% Co-op Schnitt)!",
+						crew.leader.DisplayName
+					),
+					Color3.fromRGB(110, 255, 145)
+				)
 			end
-			local targetId = math.floor(arg :: number)
-			local crew = _crewsByLeaderId[targetId]
-			if not crew then
-				PlayerDataService.sendToast(player, "Crew existiert nicht mehr.", Color3.fromRGB(255, 100, 100))
-				return
-			end
-			if #crew.members >= MAX_CREW_SIZE then
-				PlayerDataService.sendToast(player, "Crew ist bereits voll (3/3)!", Color3.fromRGB(255, 100, 100))
-				return
-			end
-			_removeFromCrew(player)
-			table.insert(crew.members, player)
-			_playerCrewLeaderId[player] = crew.leader.UserId
-			_broadcastAll()
-			PlayerDataService.sendToast(
-				player,
-				string.format("Crew von %s beigetreten (+15%% Co-op Schnitt)!", crew.leader.DisplayName),
-				Color3.fromRGB(110, 255, 145)
-			)
-		end
-	end)
+		end)
 
 	Players.PlayerAdded:Connect(function(player: Player)
 		player.CharacterAdded:Connect(function()

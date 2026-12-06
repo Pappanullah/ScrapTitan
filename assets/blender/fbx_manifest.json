@@ -159,6 +159,10 @@
                                  "sha256":  "2b99960a23ed8cf5c5e66dd13d6a6d3c28f4a74caf95a2e346c730fb19521085",
                                  "assetId":  "101535367619610"
                              },
+    "FastTravelTeleporterPad":  {
+                                    "sha256":  "31f578c98d45bbfb948882c4b8dbd3484b0ba892356ef2cd5204bbbeb98b01f6",
+                                    "assetId":  "115768475376892"
+                                },
     "HangarShowcaseTerminal":  {
                                    "sha256":  "03413fce14d82260943dbb0ffd10e760af0b28d935876119b964a1a64b4e892f",
                                    "assetId":  "74200680385582"
@@ -218,6 +222,10 @@
     "PbrMaterialFoundry":  {
                                "sha256":  "9bb71de6276ff9014370201ada37d5646b91536d12b92621549fce5575f34ea4",
                                "assetId":  "81775856854780"
+                           },
+    "PhaseTwoEnrageCore":  {
+                               "sha256":  "ed20511233f7c193293305b080d45ba945999990f3739f90a8011fa583637df4",
+                               "assetId":  "92699673687859"
                            },
     "PitAerialRingPylon":  {
                                "sha256":  "8508e16d71ba7b665c220ca1ac7f40cd494448541ad3fc6ad37f3993fc38dffd",
@@ -291,6 +299,10 @@
                                   "sha256":  "7b5eda2f3182f267aea9f7c5d78d30b5ea6c9c8e90503f8a368312e091b95432",
                                   "assetId":  "116117996409614"
                               },
+    "RaidMvpTrophyHolo":  {
+                              "sha256":  "5e90ba3922532d20988c338f3d4d2b42fde7c99ae8e9280b10ee2b974636debe",
+                              "assetId":  "127778487341316"
+                          },
     "RailgunOverchargeCoil":  {
                                   "sha256":  "1d4da64572fc7ab4daa4b3e729b995d5003e573f5fb78afef20d555a258c547b",
                                   "assetId":  "82670085159332"

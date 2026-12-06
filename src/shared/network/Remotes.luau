@@ -424,6 +424,37 @@ export type HangarHypeFxPayload = {
 	accentColor: Color3?,
 }
 
+export type RaidMvpEntry = {
+	rank: number,
+	userId: number,
+	displayName: string,
+	damage: number,
+	bonusPercent: number,
+	bonusCash: number,
+	freeSpinGranted: boolean,
+}
+
+export type RaidMvpBannerPayload = {
+	mvpName: string,
+	mvpDamage: number,
+	totalDamage: number,
+	winners: { RaidMvpEntry },
+	isTest: boolean?,
+}
+
+export type RequestFastTravelPayload = {
+	destId: string,
+}
+
+export type FastTravelFxPayload = {
+	playerName: string,
+	destId: string,
+	destTitle: string,
+	origin: Vector3,
+	destination: Vector3,
+	accentColor: Color3,
+}
+
 local REMOTE_NAMES: { string } = {
 	"CutBreakGroup",
 	"PickupScrap",
@@ -503,6 +534,9 @@ local REMOTE_NAMES: { string } = {
 	"BossTelegraphFx",
 	"CoreExtractionCelebration",
 	"HangarHypeFx",
+	"RaidMvpBanner",
+	"RequestFastTravel",
+	"FastTravelFx",
 }
 
 local Remotes = {}

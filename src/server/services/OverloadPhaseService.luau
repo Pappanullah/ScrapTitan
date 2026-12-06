@@ -117,12 +117,19 @@ end
 local function _buildPayload(): Remotes.OverloadPhasePayload
 	local ventHp = 0
 	local ventRemaining = 0
-	if _ventOpen and _ventPart and _ventPart.Parent and _ventPart:GetAttribute("IsBreakGroup") == true then
+	if
+		_ventOpen
+		and _ventPart
+		and _ventPart.Parent
+		and _ventPart:GetAttribute("IsBreakGroup") == true
+	then
 		ventHp = math.max(0, math.round((_ventPart:GetAttribute("Hp") :: number?) or 0))
 		ventRemaining = math.max(0, math.ceil(_ventStageEndsAt - os.clock()))
 	end
 
-	local indices: { number } = if _active and (_geyserActive or _geyserTelegraph) then table.clone(ALL_GEYSER_INDICES) else {}
+	local indices: { number } = if _active and (_geyserActive or _geyserTelegraph)
+		then table.clone(ALL_GEYSER_INDICES)
+		else {}
 
 	return {
 		active = _active,
@@ -172,6 +179,7 @@ local function _attachVentBillboard(vent: BasePart): Frame
 	bb.StudsOffset = Vector3.new(0, vent.Size.Y * 0.5 + 1.6, 0)
 	bb.MaxDistance = 52
 	bb.AlwaysOnTop = false
+	bb.LightInfluence = 0
 	bb.Parent = vent
 
 	local bg = Instance.new("Frame")
@@ -488,7 +496,11 @@ local function _activate(titan: Model, now: number): ()
 	_setPitGratesOverheated(true)
 	_setArenaFloodlightMode("Overload")
 	_setHazardSirensActive(_resolveActiveSirenMode(titan))
-	_updateArenaStatusPylons("⚠ OVERLOAD-PHASE", "REAKTOR-HITZE +25% · GEYSIRE AKTIV", Color3.fromRGB(255, 105, 32))
+	_updateArenaStatusPylons(
+		"⚠ OVERLOAD-PHASE",
+		"REAKTOR-HITZE +25% · GEYSIRE AKTIV",
+		Color3.fromRGB(255, 105, 32)
+	)
 	_openHeatVent(titan, now)
 	_broadcastState()
 end
@@ -543,8 +555,14 @@ local function _processGeyserLaunches(now: number): ()
 			local dz = pos.Z - gPos.Z
 			if (dx * dx + dz * dz) <= (GEYSER_LAUNCH_RADIUS * GEYSER_LAUNCH_RADIUS) then
 				_geyserLaunchCooldown[player] = now
-				local inward = Vector3.new(TitanConfig.PIT_CENTER.X - gPos.X, 0, TitanConfig.PIT_CENTER.Z - gPos.Z)
-				local inwardDir = if inward.Magnitude > 0.01 then inward.Unit else Vector3.new(0, 0, -1)
+				local inward = Vector3.new(
+					TitanConfig.PIT_CENTER.X - gPos.X,
+					0,
+					TitanConfig.PIT_CENTER.Z - gPos.Z
+				)
+				local inwardDir = if inward.Magnitude > 0.01
+					then inward.Unit
+					else Vector3.new(0, 0, -1)
 				hum.Jump = true
 				hrp.AssemblyLinearVelocity = Vector3.new(inwardDir.X * 16, 68, inwardDir.Z * 16)
 				local expiresAt = os.clock() + 4.5
@@ -593,7 +611,11 @@ local function _step(now: number): ()
 	-- 3× Overload Heat Vent cycle
 	if _ventOpen then
 		local vent = _ventPart
-		if not vent or vent.Parent ~= _trackedTitan or vent:GetAttribute("IsBreakGroup") ~= true then
+		if
+			not vent
+			or vent.Parent ~= _trackedTitan
+			or vent:GetAttribute("IsBreakGroup") ~= true
+		then
 			_onHeatVentDestroyed(now)
 			-- _onHeatVentDestroyed already broadcasts
 		elseif now >= _ventStageEndsAt then

@@ -3,12 +3,12 @@ tags: [client, controller]
 layer: client
 status: active
 source: src/client/controllers/EmoteController.luau
-loc: 366
+loc: 421
 ---
 
 # EmoteController
 
-> **Layer:** Client Controller | **Source:** `src/client/controllers/EmoteController.luau` | **LOC:** 366 | **Dashboard:** [[00_Dashboard]]
+> **Layer:** Client Controller | **Source:** `src/client/controllers/EmoteController.luau` | **LOC:** 421 | **Dashboard:** [[00_Dashboard]]
 
 ## Dependencies (`require`)
 

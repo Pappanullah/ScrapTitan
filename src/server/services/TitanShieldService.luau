@@ -132,7 +132,8 @@ local function _spawnSinglePylon(
 	pedestal.Name = "PylonPedestal"
 	pedestal.Shape = Enum.PartType.Cylinder
 	pedestal.Size = Vector3.new(2.2, 6.2, 6.2)
-	pedestal.CFrame = CFrame.new(crystalPos.X, 1.4, crystalPos.Z) * CFrame.Angles(0, 0, math.rad(90))
+	pedestal.CFrame = CFrame.new(crystalPos.X, 1.4, crystalPos.Z)
+		* CFrame.Angles(0, 0, math.rad(90))
 	pedestal.Anchored = true
 	pedestal.CanCollide = true
 	pedestal.Material = Enum.Material.DiamondPlate
@@ -185,6 +186,7 @@ local function _spawnSinglePylon(
 	bb.StudsOffset = Vector3.new(0, 4.4, 0)
 	bb.AlwaysOnTop = false
 	bb.MaxDistance = 65
+	bb.LightInfluence = 0
 	bb.Parent = crystal
 
 	local bg = Instance.new("Frame")
@@ -330,7 +332,11 @@ function TitanShieldService.deployPylons(accentColor: Color3): ()
 	_setShieldActive(#_pylons > 0)
 end
 
-function TitanShieldService.damagePylon(player: Player, part: BasePart, damage: number): (boolean, boolean, number)
+function TitanShieldService.damagePylon(
+	player: Player,
+	part: BasePart,
+	damage: number
+): (boolean, boolean, number)
 	if part:GetAttribute("IsShieldPylon") ~= true then
 		return false, false, 1
 	end
@@ -366,7 +372,11 @@ function TitanShieldService.damagePylon(player: Player, part: BasePart, damage: 
 				PlayerDataService.sync(player)
 				PlayerDataService.sendToast(
 					player,
-					string.format("Schild-Pylon zerstört! +$%d & +%d Season-XP!", PYLON_CASH_REWARD, PYLON_XP_REWARD),
+					string.format(
+						"Schild-Pylon zerstört! +$%d & +%d Season-XP!",
+						PYLON_CASH_REWARD,
+						PYLON_XP_REWARD
+					),
 					Color3.fromRGB(190, 115, 255)
 				)
 
@@ -395,7 +405,11 @@ end
 
 function TitanShieldService.getAnyAlivePylon(): BasePart?
 	for _, unit in ipairs(_pylons) do
-		if unit.hp > 0 and unit.crystal.Parent and unit.crystal:GetAttribute("IsShieldPylon") == true then
+		if
+			unit.hp > 0
+			and unit.crystal.Parent
+			and unit.crystal:GetAttribute("IsShieldPylon") == true
+		then
 			return unit.crystal
 		end
 	end
@@ -423,8 +437,16 @@ function TitanShieldService.init(): ()
 			task.wait(MONITOR_INTERVAL)
 
 			local titan = Workspace:FindFirstChild("ActiveTitan")
-			if not titan or not titan:IsA("Model") or titan:GetAttribute("CoreHarvested") == true then
-				if _trackedTitan ~= nil or #_pylons > 0 or Workspace:GetAttribute("TitanShieldActive") == true then
+			if
+				not titan
+				or not titan:IsA("Model")
+				or titan:GetAttribute("CoreHarvested") == true
+			then
+				if
+					_trackedTitan ~= nil
+					or #_pylons > 0
+					or Workspace:GetAttribute("TitanShieldActive") == true
+				then
 					TitanShieldService.clearPylons()
 					_trackedTitan = nil
 				end
@@ -444,7 +466,9 @@ function TitanShieldService.init(): ()
 				if shouldDeploy then
 					titan:SetAttribute("ShieldPylonsDeployed", true)
 					local accentAttr = titan:GetAttribute("AccentColor")
-					local accentColor = if typeof(accentAttr) == "Color3" then accentAttr else DEFAULT_SHIELD_COLOR
+					local accentColor = if typeof(accentAttr) == "Color3"
+						then accentAttr
+						else DEFAULT_SHIELD_COLOR
 					TitanShieldService.deployPylons(accentColor)
 					Remotes.get("ActionFeed"):FireAllClients({
 						text = "ORBITALE SCHILD-PYLONE AKTIVIERT! Titan-Schaden halbiert (-50%)!",

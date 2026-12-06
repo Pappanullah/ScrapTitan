@@ -131,6 +131,9 @@ AssetRegistry.NAMES = table.freeze({
 	ApexExoPackUnit = "ApexExoPackUnit",
 	ColossusBossWeakpointCore = "ColossusBossWeakpointCore",
 	HangarShowcaseTerminal = "HangarShowcaseTerminal",
+	FastTravelTeleporterPad = "FastTravelTeleporterPad",
+	RaidMvpTrophyHolo = "RaidMvpTrophyHolo",
+	PhaseTwoEnrageCore = "PhaseTwoEnrageCore",
 })
 
 export type CloneVisualOptions = {
@@ -138,6 +141,9 @@ export type CloneVisualOptions = {
 	canCollide: boolean?,
 	color: Color3?,
 	scale: number?,
+	maxExtent: number?,
+	alignBottom: boolean?,
+	skipPbrAutoMap: boolean?,
 }
 
 function AssetRegistry.getFolder(): Folder?
@@ -154,6 +160,167 @@ function AssetRegistry.has(name: string): boolean
 		return false
 	end
 	return folder:FindFirstChild(name) ~= nil
+end
+
+local function _hasAnyKeyword(haystack: string, keywords: { string }): boolean
+	for _, kw in ipairs(keywords) do
+		if string.find(haystack, kw, 1, true) ~= nil then
+			return true
+		end
+	end
+	return false
+end
+
+local NEON_KEYWORDS = {
+	"neon",
+	"core",
+	"lens",
+	"ring",
+	"beacon",
+	"crystal",
+	"glow",
+	"eye",
+	"laser",
+	"holo",
+	"emissive",
+	"plasma",
+	"arc",
+	"energy",
+	"beam",
+	"lamp",
+	"light",
+	"siren",
+	"screen",
+	"visor",
+}
+
+local RUST_KEYWORDS = { "rust", "canyon", "wreck", "scrap", "crusher", "corrod", "debris", "junk" }
+local GRATE_KEYWORDS =
+	{ "grate", "catwalk", "ramp", "bridge", "platform", "floor", "deck", "pad", "step", "walkway" }
+local HAZARD_KEYWORDS =
+	{ "hazard", "barrier", "jumppad", "jump_pad", "gate", "trim", "stripe", "caution", "bumper" }
+local MOLTEN_KEYWORDS =
+	{ "molten", "slag", "lava", "crucible", "foundry", "smelter", "magma", "furnace" }
+local CARBON_KEYWORDS = { "carbon", "alloy", "dark", "abyssal", "chassis" }
+
+local function _resolveNeonAccent(combined: string): Color3
+	if _hasAnyKeyword(combined, { "enrage", "overload", "danger", "crimson", "red" }) then
+		return Color3.fromRGB(255, 58, 128)
+	end
+	if
+		_hasAnyKeyword(combined, { "abyssal", "void", "magenta", "violet", "purple", "mutation" })
+	then
+		return Color3.fromRGB(210, 70, 255)
+	end
+	if
+		_hasAnyKeyword(combined, {
+			"solar",
+			"amber",
+			"molten",
+			"slag",
+			"gold",
+			"trophy",
+			"mvp",
+			"flare",
+			"warning",
+			"siren",
+			"forge",
+			"smelter",
+		})
+	then
+		return Color3.fromRGB(255, 175, 42)
+	end
+	return Color3.fromRGB(45, 225, 255)
+end
+
+local function _applyPbrToPart(part: BasePart, assetNameLower: string, isSinglePart: boolean): ()
+	local pName = string.lower(part.Name)
+	local combined = if assetNameLower ~= "" then (pName .. " " .. assetNameLower) else pName
+
+	if
+		_hasAnyKeyword(pName, NEON_KEYWORDS)
+		or (isSinglePart and _hasAnyKeyword(assetNameLower, NEON_KEYWORDS))
+	then
+		part.Material = Enum.Material.Neon
+		part.MaterialVariant = ""
+		part.Color = _resolveNeonAccent(combined)
+		return
+	end
+
+	if _hasAnyKeyword(pName, RUST_KEYWORDS) then
+		part.Material = Enum.Material.CorrodedMetal
+		part.MaterialVariant = "ScrapRustedPlate"
+		part.Color = Color3.fromRGB(132, 92, 70)
+		return
+	end
+
+	if _hasAnyKeyword(pName, GRATE_KEYWORDS) then
+		part.Material = Enum.Material.DiamondPlate
+		part.MaterialVariant = "ScrapIndustrialGrate"
+		part.Color = Color3.fromRGB(92, 100, 110)
+		return
+	end
+
+	if _hasAnyKeyword(pName, HAZARD_KEYWORDS) then
+		part.Material = Enum.Material.Metal
+		part.MaterialVariant = "ScrapHazardStripes"
+		part.Color = Color3.fromRGB(165, 130, 58)
+		return
+	end
+
+	if _hasAnyKeyword(pName, MOLTEN_KEYWORDS) then
+		part.Material = Enum.Material.Basalt
+		part.MaterialVariant = "ScrapMoltenSlag"
+		part.Color = Color3.fromRGB(115, 72, 56)
+		return
+	end
+
+	if _hasAnyKeyword(pName, CARBON_KEYWORDS) then
+		part.Material = Enum.Material.Metal
+		part.MaterialVariant = "ScrapCarbonAlloy"
+		part.Color = Color3.fromRGB(68, 76, 88)
+		return
+	end
+
+	-- Asset-level fallback for generic sub-mesh names (e.g. Cube, Cylinder, Mesh)
+	if _hasAnyKeyword(assetNameLower, RUST_KEYWORDS) then
+		part.Material = Enum.Material.CorrodedMetal
+		part.MaterialVariant = "ScrapRustedPlate"
+		part.Color = Color3.fromRGB(132, 92, 70)
+	elseif _hasAnyKeyword(assetNameLower, MOLTEN_KEYWORDS) then
+		part.Material = Enum.Material.Basalt
+		part.MaterialVariant = "ScrapMoltenSlag"
+		part.Color = Color3.fromRGB(115, 72, 56)
+	elseif _hasAnyKeyword(assetNameLower, HAZARD_KEYWORDS) then
+		part.Material = Enum.Material.Metal
+		part.MaterialVariant = "ScrapHazardStripes"
+		part.Color = Color3.fromRGB(165, 130, 58)
+	elseif _hasAnyKeyword(assetNameLower, GRATE_KEYWORDS) then
+		part.Material = Enum.Material.DiamondPlate
+		part.MaterialVariant = "ScrapIndustrialGrate"
+		part.Color = Color3.fromRGB(92, 100, 110)
+	elseif _hasAnyKeyword(assetNameLower, CARBON_KEYWORDS) then
+		part.Material = Enum.Material.Metal
+		part.MaterialVariant = "ScrapCarbonAlloy"
+		part.Color = Color3.fromRGB(68, 76, 88)
+	else
+		part.Material = Enum.Material.Metal
+		part.MaterialVariant = "ScrapGunmetal"
+		part.Color = Color3.fromRGB(88, 96, 108)
+	end
+end
+
+function AssetRegistry.applyIndustrialPbrMaterials(root: Instance, assetName: string?): ()
+	local assetNameLower = string.lower(assetName or root.Name)
+	if root:IsA("BasePart") then
+		_applyPbrToPart(root, assetNameLower, true)
+		return
+	end
+	for _, desc in ipairs(root:GetDescendants()) do
+		if desc:IsA("BasePart") then
+			_applyPbrToPart(desc, assetNameLower, false)
+		end
+	end
 end
 
 local function _configureParts(
@@ -198,8 +365,12 @@ function AssetRegistry.cloneVisual(
 	local anchored = if opts and opts.anchored ~= nil then opts.anchored else true
 	local canCollide = if opts and opts.canCollide ~= nil then opts.canCollide else false
 	local color = if opts then opts.color else nil
+	local alignBottom = if opts and opts.alignBottom ~= nil then opts.alignBottom else true
 
 	local clone = template:Clone()
+	if not (opts and opts.skipPbrAutoMap) then
+		AssetRegistry.applyIndustrialPbrMaterials(clone, name)
+	end
 	_configureParts(clone, anchored, canCollide, color)
 
 	if opts and opts.scale and opts.scale > 0 then
@@ -210,10 +381,38 @@ function AssetRegistry.cloneVisual(
 		end
 	end
 
+	if opts and opts.maxExtent and opts.maxExtent > 0 then
+		if clone:IsA("Model") then
+			local _, size = clone:GetBoundingBox()
+			local currentMax = math.max(size.X, size.Y, size.Z)
+			if currentMax > opts.maxExtent and currentMax > 0.001 then
+				clone:ScaleTo(clone:GetScale() * (opts.maxExtent / currentMax))
+			end
+		elseif clone:IsA("BasePart") then
+			local size = clone.Size
+			local currentMax = math.max(size.X, size.Y, size.Z)
+			if currentMax > opts.maxExtent and currentMax > 0.001 then
+				clone.Size = size * (opts.maxExtent / currentMax)
+			end
+		end
+	end
+
 	if clone:IsA("BasePart") then
-		clone.CFrame = cf
+		if alignBottom then
+			clone.CFrame = cf + Vector3.new(0, clone.Size.Y * 0.5, 0)
+		else
+			clone.CFrame = cf
+		end
 	elseif clone:IsA("Model") then
 		clone:PivotTo(cf)
+		if alignBottom then
+			local bboxCF, bboxSize = clone:GetBoundingBox()
+			local bottomY = bboxCF.Position.Y - bboxSize.Y * 0.5
+			local deltaY = cf.Position.Y - bottomY
+			if math.abs(deltaY) > 0.001 then
+				clone:PivotTo(cf + Vector3.new(0, deltaY, 0))
+			end
+		end
 	end
 
 	clone.Name = "Mesh_" .. name

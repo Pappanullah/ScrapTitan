@@ -59,7 +59,7 @@ end)
 
 print(
 	string.format(
-		"[ScrapTitan/Client] %s v%s — Overhaul 57/58 Boss Telegraphs, Dock Extraction Beacon, Hangar Hype & Exo-Pack Trails bereit.",
+		"[ScrapTitan/Client] %s v%s — Overhaul 59/60 Boss Choreography, Fast-Travel VFX, Raid MVP & 100%% PBR bereit.",
 		GameInfo.NAME,
 		GameInfo.VERSION
 	)

@@ -5,6 +5,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Workspace = game:GetService("Workspace")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
+local AssetRegistry = require(Shared:WaitForChild("config"):WaitForChild("AssetRegistry"))
 local FbxAssetIds = require(Shared:WaitForChild("config"):WaitForChild("FbxAssetIds"))
 
 local AssetHydratorService = {}
@@ -39,7 +40,9 @@ function AssetHydratorService.hydrateAll(): (number, number)
 	local newlyHydrated = 0
 
 	for assetName, assetId in pairs(FbxAssetIds.IDS) do
-		if folder:FindFirstChild(assetName) then
+		local existing = folder:FindFirstChild(assetName)
+		if existing then
+			AssetRegistry.applyIndustrialPbrMaterials(existing, assetName)
 			alreadyPresent += 1
 			continue
 		end
@@ -51,6 +54,7 @@ function AssetHydratorService.hydrateAll(): (number, number)
 			local child = loaded:GetChildren()[1]
 			if child then
 				local normalized = _normalizeModel(child, assetName)
+				AssetRegistry.applyIndustrialPbrMaterials(normalized, assetName)
 				normalized.Parent = folder
 				newlyHydrated += 1
 			end

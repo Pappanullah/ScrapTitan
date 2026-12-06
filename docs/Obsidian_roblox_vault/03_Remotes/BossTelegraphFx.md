@@ -16,5 +16,5 @@ source: src/shared/network/Remotes.luau
 
 ## Listeners
 
-- *No active listener detected*
+- [[TitanRigAnimator]] (`OnClientEvent`)
 

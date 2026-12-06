@@ -3,14 +3,14 @@ tags: [service, server]
 layer: server
 status: active
 source: src/server/services/AssetHydratorService.luau
-loc: 78
+loc: 82
 security_audit: false
 player_removing_cleanup: false
 ---
 
 # AssetHydratorService
 
-> **Layer:** Server Service | **Source:** `src/server/services/AssetHydratorService.luau` | **LOC:** 78 | **Dashboard:** [[00_Dashboard]]
+> **Layer:** Server Service | **Source:** `src/server/services/AssetHydratorService.luau` | **LOC:** 82 | **Dashboard:** [[00_Dashboard]]
 
 ## Security & Lifecycle
 
@@ -19,6 +19,7 @@ player_removing_cleanup: false
 
 ## Dependencies (`require`)
 
+- [[AssetRegistry]]
 - [[FbxAssetIds]]
 
 ## Referenced By

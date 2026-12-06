@@ -3,14 +3,14 @@ tags: [service, server]
 layer: server
 status: active
 source: src/server/services/AchievementService.luau
-loc: 237
+loc: 257
 security_audit: true
 player_removing_cleanup: true
 ---
 
 # AchievementService
 
-> **Layer:** Server Service | **Source:** `src/server/services/AchievementService.luau` | **LOC:** 237 | **Dashboard:** [[00_Dashboard]]
+> **Layer:** Server Service | **Source:** `src/server/services/AchievementService.luau` | **LOC:** 257 | **Dashboard:** [[00_Dashboard]]
 
 ## Security & Lifecycle
 

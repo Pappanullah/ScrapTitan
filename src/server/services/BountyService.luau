@@ -62,6 +62,7 @@ local function _attachBountyTag(player: Player, amount: number): ()
 	gui.StudsOffset = Vector3.new(0, 3.2, 0)
 	gui.AlwaysOnTop = true
 	gui.MaxDistance = 120
+	gui.LightInfluence = 0
 
 	local label = Instance.new("TextLabel")
 	label.Name = "Label"
@@ -140,7 +141,12 @@ function BountyService.claimBounty(attacker: Player, victim: Player): ()
 	)
 
 	Remotes.get("ActionFeed"):FireAllClients({
-		text = string.format("%s hat $%d Kopfgeld auf %s kassiert!", attacker.DisplayName, bounty, victim.DisplayName),
+		text = string.format(
+			"%s hat $%d Kopfgeld auf %s kassiert!",
+			attacker.DisplayName,
+			bounty,
+			victim.DisplayName
+		),
 		color = GOLD_COLOR,
 	})
 end
@@ -162,7 +168,11 @@ function BountyService.init(): ()
 				if corePassive then
 					local existing = player:GetAttribute("BountyAmount")
 					if typeof(existing) ~= "number" or existing <= 0 then
-						local bounty = math.clamp(math.round(corePassive * BOUNTY_MULTIPLIER), MIN_BOUNTY, MAX_BOUNTY)
+						local bounty = math.clamp(
+							math.round(corePassive * BOUNTY_MULTIPLIER),
+							MIN_BOUNTY,
+							MAX_BOUNTY
+						)
 						player:SetAttribute("BountyAmount", bounty)
 						_attachBountyTag(player, bounty)
 						Remotes.get("ActionFeed"):FireAllClients({

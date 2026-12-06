@@ -17,6 +17,7 @@ local CarryService = require(script.Parent:WaitForChild("CarryService"))
 local ContractService = require(script.Parent:WaitForChild("ContractService"))
 local CoopExtractionService = require(script.Parent:WaitForChild("CoopExtractionService"))
 local CoreAlarmService = require(script.Parent:WaitForChild("CoreAlarmService"))
+local RaidRewardService = require(script.Parent:WaitForChild("RaidRewardService"))
 local WorldBuilderService = require(script.Parent:WaitForChild("WorldBuilderService"))
 
 type PartHealthUI = {
@@ -109,11 +110,17 @@ function TitanSpawnerService.setOnTitanRespawnHandler(handler: (() -> ())?): ()
 	_onTitanRespawnHandler = handler
 end
 
-local function _attachPartGui(part: BasePart, title: string, hp: number, maxHp: number): PartHealthUI
+local function _attachPartGui(
+	part: BasePart,
+	title: string,
+	hp: number,
+	maxHp: number
+): PartHealthUI
 	local bb = Instance.new("BillboardGui")
 	bb.Size = UDim2.fromOffset(135, 36)
 	bb.StudsOffset = Vector3.new(0, part.Size.Y * 0.5 + 1.8, 0)
 	bb.AlwaysOnTop = false
+	bb.LightInfluence = 0
 	bb.MaxDistance = 75
 	bb.Parent = part
 
@@ -189,27 +196,56 @@ local function _syncArenaStatusPylonsForState(
 	elseif integrity <= 15 then
 		thresholdKey = "CRITICAL_15"
 		title = string.format("🚨 KRITISCH · %d%% HP", integrity)
-		detail = string.format("%s%s · %d/%d TEILE · KERN-FINALE", tierPrefix, _currentClass.displayName, remaining, _totalBreakGroups)
+		detail = string.format(
+			"%s%s · %d/%d TEILE · KERN-FINALE",
+			tierPrefix,
+			_currentClass.displayName,
+			remaining,
+			_totalBreakGroups
+		)
 		color = Color3.fromRGB(255, 55, 55)
 	elseif integrity < 40 then
 		thresholdKey = "OVERLOAD_40"
 		title = string.format("⚠ OVERLOAD · %d%% HP", integrity)
-		detail = string.format("%s%s · %d/%d TEILE · REAKTOR KRITISCH", tierPrefix, _currentClass.displayName, remaining, _totalBreakGroups)
+		detail = string.format(
+			"%s%s · %d/%d TEILE · REAKTOR KRITISCH",
+			tierPrefix,
+			_currentClass.displayName,
+			remaining,
+			_totalBreakGroups
+		)
 		color = Color3.fromRGB(255, 105, 32)
 	elseif integrity <= 50 then
 		thresholdKey = "PHASE_50"
 		title = string.format("⚡ PHASE 50%% · %d%% HP", integrity)
-		detail = string.format("%s%s · %d/%d TEILE", tierPrefix, _currentClass.displayName, remaining, _totalBreakGroups)
+		detail = string.format(
+			"%s%s · %d/%d TEILE",
+			tierPrefix,
+			_currentClass.displayName,
+			remaining,
+			_totalBreakGroups
+		)
 		color = Color3.fromRGB(255, 195, 55)
 	elseif integrity <= 75 then
 		thresholdKey = "PHASE_75"
 		title = string.format("TITAN · %d%% HP", integrity)
-		detail = string.format("%s%s · %d/%d TEILE", tierPrefix, _currentClass.displayName, remaining, _totalBreakGroups)
+		detail = string.format(
+			"%s%s · %d/%d TEILE",
+			tierPrefix,
+			_currentClass.displayName,
+			remaining,
+			_totalBreakGroups
+		)
 		color = Color3.fromRGB(120, 235, 165)
 	else
 		thresholdKey = "PHASE_100"
 		title = string.format("%sTITAN AKTIV · %d%%", tierPrefix, integrity)
-		detail = string.format("%s (%s) · %d%% HP", _currentClass.displayName, _currentClass.rarityLabel, integrity)
+		detail = string.format(
+			"%s (%s) · %d%% HP",
+			_currentClass.displayName,
+			_currentClass.rarityLabel,
+			integrity
+		)
 		color = if _currentClass.tier >= TitanConfig.ENDGAME_MIN_TIER
 			then _currentClass.accentColor
 			else Color3.fromRGB(70, 230, 255)
@@ -295,6 +331,7 @@ local function _broadcastTitanState(): ()
 	if _activeTitanModel and _activeTitanModel.Parent then
 		_activeTitanModel:SetAttribute("IntegrityPercent", integrity)
 	end
+	Workspace:SetAttribute("TitanEnrageActive", _titanActive and integrity < 40)
 
 	Remotes.get("TitanStateSync"):FireAllClients(payload)
 
@@ -337,7 +374,12 @@ local function _broadcastTitanState(): ()
 	})
 end
 
-local function _fireTitanAnimEvent(animKind: string, duration: number, intensity: number, side: string?): ()
+local function _fireTitanAnimEvent(
+	animKind: string,
+	duration: number,
+	intensity: number,
+	side: string?
+): ()
 	local payload: Remotes.TitanAnimEventPayload = {
 		animKind = animKind,
 		duration = duration,
@@ -380,7 +422,7 @@ local function _broadcastCannonState(): ()
 		rightHp = rightHp,
 		rightMaxHp = _cannonMaxHp.R,
 		rightAlive = rightAlive,
-		mortarDisabled = (not leftAlive) and (not rightAlive),
+		mortarDisabled = (not leftAlive) and not rightAlive,
 	}
 	Remotes.get("CannonStateSync"):FireAllClients(payload)
 end
@@ -419,12 +461,18 @@ function TitanSpawnerService.getCannonPositions(): { Vector3 }
 	local leftPart = _cannonParts.L
 	if _isCannonAlive(leftPart) and leftPart then
 		local muzzle = leftPart:FindFirstChild("CannonMuzzleTip")
-		table.insert(positions, if muzzle and muzzle:IsA("BasePart") then muzzle.Position else leftPart.Position)
+		table.insert(
+			positions,
+			if muzzle and muzzle:IsA("BasePart") then muzzle.Position else leftPart.Position
+		)
 	end
 	local rightPart = _cannonParts.R
 	if _isCannonAlive(rightPart) and rightPart then
 		local muzzle = rightPart:FindFirstChild("CannonMuzzleTip")
-		table.insert(positions, if muzzle and muzzle:IsA("BasePart") then muzzle.Position else rightPart.Position)
+		table.insert(
+			positions,
+			if muzzle and muzzle:IsA("BasePart") then muzzle.Position else rightPart.Position
+		)
 	end
 	return positions
 end
@@ -475,14 +523,21 @@ local function _assignCritWeakpoints(): ()
 	local priorityCandidates: { BasePart } = {}
 	local candidates: { BasePart } = {}
 	for _, desc in ipairs(_activeTitanModel:GetDescendants()) do
-		if desc:IsA("BasePart") and desc:GetAttribute("IsBreakGroup") == true and desc:GetAttribute("IsOverloadVent") ~= true then
+		if
+			desc:IsA("BasePart")
+			and desc:GetAttribute("IsBreakGroup") == true
+			and desc:GetAttribute("IsOverloadVent") ~= true
+		then
 			if desc:GetAttribute("IsCritWeakpoint") == true then
 				activeCritCount += 1
 			else
 				local bgId = (desc:GetAttribute("BreakGroupId") :: string?) or desc.Name
 				if
 					_currentClass.tier >= TitanConfig.ENDGAME_MIN_TIER
-					and (string.find(bgId, "AbyssalFocus_") ~= nil or string.find(bgId, "SolarReactor_") ~= nil)
+					and (
+						string.find(bgId, "AbyssalFocus_") ~= nil
+						or string.find(bgId, "SolarReactor_") ~= nil
+					)
 				then
 					table.insert(priorityCandidates, desc)
 				else
@@ -510,7 +565,8 @@ local function _assignCritWeakpoints(): ()
 		hl.Parent = chosen
 		local ui = _partUIs[chosen]
 		if ui then
-			ui.text.Text = "[CRIT 2.5×] " .. ((chosen:GetAttribute("DisplayName") :: string?) or chosen.Name)
+			ui.text.Text = "[CRIT 2.5×] "
+				.. ((chosen:GetAttribute("DisplayName") :: string?) or chosen.Name)
 			ui.text.TextColor3 = Color3.fromRGB(255, 225, 85)
 		end
 		activeCritCount += 1
@@ -540,7 +596,9 @@ local function _checkFourLegCollapse(detachedId: string): ()
 	then
 		_legsCollapsed = true
 		local curPivot = _activeTitanModel:GetPivot()
-		_activeTitanModel:PivotTo(curPivot * CFrame.new(0, -3.2, 0) * CFrame.Angles(math.rad(10), 0, math.rad(5)))
+		_activeTitanModel:PivotTo(
+			curPivot * CFrame.new(0, -3.2, 0) * CFrame.Angles(math.rad(10), 0, math.rad(5))
+		)
 
 		Remotes.get("WorldEventPulse"):FireAllClients({
 			kind = "TitanCollapse",
@@ -560,7 +618,8 @@ local function _checkFourLegCollapse(detachedId: string): ()
 
 		for i = 1, 3 do
 			local mut = MutationConfig.roll(1.8, "Ueberladen")
-			local dropPos = TitanConfig.PIT_CENTER + Vector3.new(math.cos(i * 2.1) * 10, 4, math.sin(i * 2.1) * 10)
+			local dropPos = TitanConfig.PIT_CENTER
+				+ Vector3.new(math.cos(i * 2.1) * 10, 4, math.sin(i * 2.1) * 10)
 			CarryService.spawnDropAtPosition({
 				id = HttpService:GenerateGUID(false),
 				name = mut.prefix .. "Bauch-Tresor-Barren",
@@ -590,6 +649,7 @@ end
 
 function TitanSpawnerService.spawnTitan(forcedClassId: TitanConfig.TitanClassId?): ()
 	CoreAlarmService.stopAlarm()
+	RaidRewardService.payoutAndReset()
 	if _activeTitanModel then
 		_activeTitanModel:Destroy()
 		_activeTitanModel = nil
@@ -662,21 +722,45 @@ function TitanSpawnerService.spawnTitan(forcedClassId: TitanConfig.TitanClassId?
 		end
 		if spec.name == "BackSpine" then
 			backSpinePart = framePart
-			if AssetRegistry.cloneVisual(AssetRegistry.NAMES.TitanTorsoArmor, framePart.CFrame, model, { anchored = true, canCollide = false }) then
+			if
+				AssetRegistry.cloneVisual(
+					AssetRegistry.NAMES.TitanTorsoArmor,
+					framePart.CFrame,
+					model,
+					{ anchored = true, canCollide = false }
+				)
+			then
 				framePart.Transparency = 1
 			end
 		elseif spec.name == "LeftLegCore" or spec.name == "RightLegCore" then
-			if AssetRegistry.cloneVisual(AssetRegistry.NAMES.TitanLegArmor, framePart.CFrame, model, { anchored = true, canCollide = false }) then
+			if
+				AssetRegistry.cloneVisual(
+					AssetRegistry.NAMES.TitanLegArmor,
+					framePart.CFrame,
+					model,
+					{ anchored = true, canCollide = false }
+				)
+			then
 				framePart.Transparency = 1
 			end
 		elseif spec.name == "Head" then
 			local headAsset = if classDef.id == "MK1_RostKrake"
 				then AssetRegistry.NAMES.TitanHead_MK1_Krake
-				elseif classDef.id == "MK2_UhrwerkEngel" or classDef.id == "MK5_SolarBehemoth"
+				elseif
+					classDef.id == "MK2_UhrwerkEngel" or classDef.id == "MK5_SolarBehemoth"
 				then AssetRegistry.NAMES.TitanHead_MK2_Engel
 				else AssetRegistry.NAMES.TitanHead_MK3_Abyssal
-			local chosenHead = if AssetRegistry.has(headAsset) then headAsset else AssetRegistry.NAMES.TitanHeadChest
-			if AssetRegistry.cloneVisual(chosenHead, framePart.CFrame, model, { anchored = true, canCollide = false }) then
+			local chosenHead = if AssetRegistry.has(headAsset)
+				then headAsset
+				else AssetRegistry.NAMES.TitanHeadChest
+			if
+				AssetRegistry.cloneVisual(
+					chosenHead,
+					framePart.CFrame,
+					model,
+					{ anchored = true, canCollide = false }
+				)
+			then
 				framePart.Transparency = 1
 			end
 		end
@@ -731,7 +815,8 @@ function TitanSpawnerService.spawnTitan(forcedClassId: TitanConfig.TitanClassId?
 		_makeTitanDecor(
 			"ArmorTrim_ShoulderPlate",
 			Vector3.new(3.4, 1.3, 6.8),
-			CFrame.new(origin + Vector3.new(sx, 15.1, 0) + dropOffset) * CFrame.Angles(0, 0, math.rad(if sx < 0 then 12 else -12)),
+			CFrame.new(origin + Vector3.new(sx, 15.1, 0) + dropOffset)
+				* CFrame.Angles(0, 0, math.rad(if sx < 0 then 12 else -12)),
 			trimDark,
 			Enum.Material.DiamondPlate,
 			nil
@@ -763,7 +848,9 @@ function TitanSpawnerService.spawnTitan(forcedClassId: TitanConfig.TitanClassId?
 		_makeTitanDecor(
 			"LegEnergyConduit",
 			Vector3.new(0.4, 6.4, 0.4),
-			CFrame.new(origin + Vector3.new(legX + (if legX < 0 then -1.65 else 1.65), 3.5, 0) + dropOffset),
+			CFrame.new(
+				origin + Vector3.new(legX + (if legX < 0 then -1.65 else 1.65), 3.5, 0) + dropOffset
+			),
 			classDef.accentColor,
 			Enum.Material.Neon,
 			nil
@@ -773,7 +860,8 @@ function TitanSpawnerService.spawnTitan(forcedClassId: TitanConfig.TitanClassId?
 		_makeTitanDecor(
 			"HydraulicKneeHousing",
 			Vector3.new(2.8, 1.35, 1.35),
-			CFrame.new(origin + Vector3.new(legX, 4.4, 1.85) + dropOffset) * CFrame.Angles(0, 0, math.rad(90)),
+			CFrame.new(origin + Vector3.new(legX, 4.4, 1.85) + dropOffset)
+				* CFrame.Angles(0, 0, math.rad(90)),
 			trimDark,
 			Enum.Material.Metal,
 			Enum.PartType.Cylinder
@@ -781,7 +869,8 @@ function TitanSpawnerService.spawnTitan(forcedClassId: TitanConfig.TitanClassId?
 		_makeTitanDecor(
 			"HydraulicKneePiston",
 			Vector3.new(3.6, 0.72, 0.72),
-			CFrame.new(origin + Vector3.new(legX, 2.7, 1.85) + dropOffset) * CFrame.Angles(0, 0, math.rad(90)),
+			CFrame.new(origin + Vector3.new(legX, 2.7, 1.85) + dropOffset)
+				* CFrame.Angles(0, 0, math.rad(90)),
 			pistonChrome,
 			Enum.Material.Metal,
 			Enum.PartType.Cylinder
@@ -884,7 +973,9 @@ function TitanSpawnerService.spawnTitan(forcedClassId: TitanConfig.TitanClassId?
 		eye.Position = origin + Vector3.new(xEye, 17.3, 3.35) + dropOffset
 		eye.Anchored = true
 		eye.Material = Enum.Material.Neon
-		eye.Color = if classDef.instantHorrorAlarm then Color3.fromRGB(255, 45, 45) else Color3.fromRGB(255, 185, 65)
+		eye.Color = if classDef.instantHorrorAlarm
+			then Color3.fromRGB(255, 45, 45)
+			else Color3.fromRGB(255, 185, 65)
 		eye.Parent = model
 		table.insert(_eyeParts, eye)
 	end
@@ -981,13 +1072,21 @@ function TitanSpawnerService.spawnTitan(forcedClassId: TitanConfig.TitanClassId?
 	core:SetAttribute("MaxHp", coreCfg.maxHp)
 	core:SetAttribute("Value", math.round(coreCfg.value * classDef.cashMultiplier))
 	core:SetAttribute("Weight", coreCfg.weight)
-	core:SetAttribute("PassiveCash", math.round(coreCfg.passiveCashPerSec * classDef.cashMultiplier))
+	core:SetAttribute(
+		"PassiveCash",
+		math.round(coreCfg.passiveCashPerSec * classDef.cashMultiplier)
+	)
 	core.Parent = model
 
 	local coreAsset = if classDef.tier >= 3
 		then AssetRegistry.NAMES.CoreAbyssal
 		else AssetRegistry.NAMES.CoreStandard
-	local coreVis = AssetRegistry.cloneVisual(coreAsset, core.CFrame, core, { anchored = false, canCollide = false })
+	local coreVis = AssetRegistry.cloneVisual(
+		coreAsset,
+		core.CFrame,
+		core,
+		{ anchored = false, canCollide = false }
+	)
 	if coreVis then
 		core.Transparency = 1
 		if coreVis:IsA("BasePart") then
@@ -1010,7 +1109,8 @@ function TitanSpawnerService.spawnTitan(forcedClassId: TitanConfig.TitanClassId?
 	end
 
 	local needed = math.ceil(_totalBreakGroups * TitanConfig.CORE_EXPOSE_RATIO)
-	_partUIs[core] = _attachPartGui(core, string.format("LOCKED (0/%d)", needed), coreCfg.maxHp, coreCfg.maxHp)
+	_partUIs[core] =
+		_attachPartGui(core, string.format("LOCKED (0/%d)", needed), coreCfg.maxHp, coreCfg.maxHp)
 	_corePart = core
 	_activeTitanModel = model
 	_assignCritWeakpoints()
@@ -1082,14 +1182,23 @@ function TitanSpawnerService.getAnyActiveTargetPart(): BasePart?
 		return fallbackBreakPart
 	end
 
-	if _corePart and _corePart.Parent and _corePart:GetAttribute("IsTitanCore") == true and _corePart:GetAttribute("CoreLocked") ~= true then
+	if
+		_corePart
+		and _corePart.Parent
+		and _corePart:GetAttribute("IsTitanCore") == true
+		and _corePart:GetAttribute("CoreLocked") ~= true
+	then
 		return _corePart
 	end
 
 	return nil
 end
 
-function TitanSpawnerService.damagePart(player: Player, part: BasePart, damage: number): (boolean, boolean, number, boolean)
+function TitanSpawnerService.damagePart(
+	player: Player,
+	part: BasePart,
+	damage: number
+): (boolean, boolean, number, boolean)
 	if not _titanActive or not _activeTitanModel or not part:IsDescendantOf(_activeTitanModel) then
 		return false, false, 1, false
 	end
@@ -1180,17 +1289,26 @@ function TitanSpawnerService.damagePart(player: Player, part: BasePart, damage: 
 					mutationId = modMut.id,
 					mutationColor = modMut.color,
 				}
-				local modulePos = partWorldPos + Vector3.new(if side == "L" then -2.5 else 2.5, 2.5, 2.5)
+				local modulePos = partWorldPos
+					+ Vector3.new(if side == "L" then -2.5 else 2.5, 2.5, 2.5)
 				CarryService.spawnDropAtPosition(weaponModule, modulePos)
 
 				local sideLabel = if side == "L" then "Linke" else "Rechte"
 				PlayerDataService.sendToast(
 					player,
-					string.format("💥 %s Schulterkanone zerstört! %s gedroppt!", sideLabel, weaponModule.name),
+					string.format(
+						"💥 %s Schulterkanone zerstört! %s gedroppt!",
+						sideLabel,
+						weaponModule.name
+					),
 					Color3.fromRGB(255, 145, 55)
 				)
 				Remotes.get("ActionFeed"):FireAllClients({
-					text = string.format("💥 %s hat die %s Schulterkanone zerstört!", player.DisplayName, sideLabel),
+					text = string.format(
+						"💥 %s hat die %s Schulterkanone zerstört!",
+						player.DisplayName,
+						sideLabel
+					),
 					color = Color3.fromRGB(255, 130, 50),
 				})
 
@@ -1240,9 +1358,11 @@ function TitanSpawnerService.damagePart(player: Player, part: BasePart, damage: 
 			MutationConfig.applyVisuals(part, mut)
 			local assetName = if isCannonBreak
 				then AssetRegistry.NAMES.CannonWeaponModule
-				elseif string.find(bgId, "Coil") or string.find(bgId, "Vent")
+				elseif
+					string.find(bgId, "Coil") or string.find(bgId, "Vent")
 				then AssetRegistry.NAMES.ScrapCoil
-				elseif string.find(bgId, "Fuel") or string.find(bgId, "Shoulder")
+				elseif
+					string.find(bgId, "Fuel") or string.find(bgId, "Shoulder")
 				then AssetRegistry.NAMES.ScrapFuelPod
 				else AssetRegistry.NAMES.ScrapPlate
 			AssetRegistry.attachVisualToPart(assetName, part, { color = mut.color })
@@ -1253,7 +1373,11 @@ function TitanSpawnerService.damagePart(player: Player, part: BasePart, damage: 
 				bonusPart.CFrame = part.CFrame * CFrame.new(1.5, 1.0, 0)
 				bonusPart.Parent = part.Parent
 				CarryService.registerDrop(bonusPart, table.clone(dropItem))
-				PlayerDataService.sendToast(player, "Doppel-Bergung! +1 Bonus-Schrott!", Color3.fromRGB(115, 245, 165))
+				PlayerDataService.sendToast(
+					player,
+					"Doppel-Bergung! +1 Bonus-Schrott!",
+					Color3.fromRGB(115, 245, 165)
+				)
 			end
 
 			local outward = part.Position - TitanConfig.PIT_CENTER
@@ -1263,7 +1387,8 @@ function TitanSpawnerService.damagePart(player: Player, part: BasePart, damage: 
 
 			local needed = math.ceil(_totalBreakGroups * TitanConfig.CORE_EXPOSE_RATIO)
 			if not _coreExposed and _corePart and _partUIs[_corePart] then
-				_partUIs[_corePart].text.Text = string.format("LOCKED (%d/%d)", _detachedCount, needed)
+				_partUIs[_corePart].text.Text =
+					string.format("LOCKED (%d/%d)", _detachedCount, needed)
 			end
 
 			if _detachedCount >= needed then
@@ -1335,7 +1460,8 @@ function TitanSpawnerService.damagePart(player: Player, part: BasePart, damage: 
 
 			local mut = MutationConfig.roll(_getPlayerLuck(player), _currentClass.minCoreMutation)
 			local baseVal = (part:GetAttribute("Value") :: number?) or TitanConfig.CORE_CONFIG.value
-			local basePassive = (part:GetAttribute("PassiveCash") :: number?) or TitanConfig.CORE_CONFIG.passiveCashPerSec
+			local basePassive = (part:GetAttribute("PassiveCash") :: number?)
+				or TitanConfig.CORE_CONFIG.passiveCashPerSec
 
 			local coreDrop: CarryService.CarriedItem = {
 				id = "TitanCore_" .. _currentClass.id,
@@ -1367,23 +1493,36 @@ function TitanSpawnerService.damagePart(player: Player, part: BasePart, damage: 
 					mutationId = bonusMut.id,
 					mutationColor = if bonusMut.id ~= "Normal" then bonusMut.color else nil,
 				}
-				local offset = Vector3.new(math.cos(ang) * 4.5, 2.5 + math.random() * 2, math.sin(ang) * 4.5)
+				local offset =
+					Vector3.new(math.cos(ang) * 4.5, 2.5 + math.random() * 2, math.sin(ang) * 4.5)
 				CarryService.spawnDropAtPosition(bonusItem, part.Position + offset)
 			end
 
 			Remotes.get("ActionFeed"):FireAllClients({
-				text = string.format("%s hat %s Kern erbeutet!", player.DisplayName, _currentClass.displayName),
+				text = string.format(
+					"%s hat %s Kern erbeutet!",
+					player.DisplayName,
+					_currentClass.displayName
+				),
 				color = mut.color,
 			})
 
 			PlayerDataService.addSkillPoints(player, 1)
 			PlayerDataService.sync(player)
-			PlayerDataService.sendToast(player, "+1 Skill-Punkt (Titan-Kern geerntet)!", Color3.fromRGB(255, 215, 70))
+			PlayerDataService.sendToast(
+				player,
+				"+1 Skill-Punkt (Titan-Kern geerntet)!",
+				Color3.fromRGB(255, 215, 70)
+			)
 
 			for _, p in ipairs(Players:GetPlayers()) do
 				PlayerDataService.sendToast(
 					p,
-					string.format("%s ABGETRENNT (+$%d/s)! Schnapp ihn dir!", coreDrop.name, coreDrop.passiveCashPerSec),
+					string.format(
+						"%s ABGETRENNT (+$%d/s)! Schnapp ihn dir!",
+						coreDrop.name,
+						coreDrop.passiveCashPerSec
+					),
 					mut.color
 				)
 			end

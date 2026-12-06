@@ -64,7 +64,8 @@ local function _spawnCrawler(index: number): CrawlerUnit
 	model.Parent = _getFolder()
 
 	local angle = index * math.pi
-	local startPos = TitanConfig.PIT_CENTER + Vector3.new(math.cos(angle) * 22, 1.8, math.sin(angle) * 22)
+	local startPos = TitanConfig.PIT_CENTER
+		+ Vector3.new(math.cos(angle) * 22, 1.8, math.sin(angle) * 22)
 
 	local body = Instance.new("Part")
 	body.Name = "CrawlerBody"
@@ -98,7 +99,9 @@ local function _spawnCrawler(index: number): CrawlerUnit
 			local leg = Instance.new("Part")
 			leg.Name = "Leg"
 			leg.Size = Vector3.new(0.4, 1.8, 0.4)
-			leg.CFrame = body.CFrame * CFrame.new(ox, -0.5, oz) * CFrame.Angles(0, 0, math.rad(if ox < 0 then 28 else -28))
+			leg.CFrame = body.CFrame
+				* CFrame.new(ox, -0.5, oz)
+				* CFrame.Angles(0, 0, math.rad(if ox < 0 then 28 else -28))
 			leg.Anchored = true
 			leg.CanCollide = false
 			leg.Material = Enum.Material.Metal
@@ -120,6 +123,7 @@ local function _spawnCrawler(index: number): CrawlerUnit
 	bb.Size = UDim2.fromOffset(100, 26)
 	bb.StudsOffset = Vector3.new(0, 2.2, 0)
 	bb.MaxDistance = 55
+	bb.LightInfluence = 0
 	bb.Parent = body
 
 	local bg = Instance.new("Frame")
@@ -157,7 +161,11 @@ local function _spawnCrawler(index: number): CrawlerUnit
 	}
 end
 
-function CrawlerAiService.damageCrawler(player: Player, part: BasePart, damage: number): (boolean, boolean, number)
+function CrawlerAiService.damageCrawler(
+	player: Player,
+	part: BasePart,
+	damage: number
+): (boolean, boolean, number)
 	local cid = part:GetAttribute("CrawlerId")
 	if typeof(cid) ~= "string" then
 		return false, false, 1
@@ -186,7 +194,11 @@ function CrawlerAiService.damageCrawler(player: Player, part: BasePart, damage: 
 					mutationId = mut.id,
 					mutationColor = mut.color,
 				}, dropPos)
-				PlayerDataService.sendToast(player, "Schrott-Krabbler zerlegt! Bonus-Loot!", Color3.fromRGB(255, 195, 75))
+				PlayerDataService.sendToast(
+					player,
+					"Schrott-Krabbler zerlegt! Bonus-Loot!",
+					Color3.fromRGB(255, 195, 75)
+				)
 			end
 			return true, detached, ratio
 		end
@@ -218,7 +230,13 @@ function CrawlerAiService.startSwarm(): ()
 					local char = p.Character
 					local hrp = if char then char:FindFirstChild("HumanoidRootPart") else nil
 					local hum = if char then char:FindFirstChildOfClass("Humanoid") else nil
-					if hrp and hrp:IsA("BasePart") and hum and hum.Health > 0 and not _isInSmoke(hrp.Position) then
+					if
+						hrp
+						and hrp:IsA("BasePart")
+						and hum
+						and hum.Health > 0
+						and not _isInSmoke(hrp.Position)
+					then
 						local d = (hrp.Position - pos).Magnitude
 						if d < bestDist then
 							bestDist = d
@@ -232,16 +250,25 @@ function CrawlerAiService.startSwarm(): ()
 					local flatDir = Vector3.new(targetPos.X - pos.X, 0, targetPos.Z - pos.Z)
 					if flatDir.Magnitude > 0.2 then
 						local nextPos = pos + flatDir.Unit * (14 * dt)
-						nextPos = Vector3.new(nextPos.X, 1.8 + math.abs(math.sin(now * 9)) * 0.4, nextPos.Z)
-						unit.model:PivotTo(CFrame.lookAt(nextPos, Vector3.new(targetPos.X, nextPos.Y, targetPos.Z)))
+						nextPos = Vector3.new(
+							nextPos.X,
+							1.8 + math.abs(math.sin(now * 9)) * 0.4,
+							nextPos.Z
+						)
+						unit.model:PivotTo(
+							CFrame.lookAt(nextPos, Vector3.new(targetPos.X, nextPos.Y, targetPos.Z))
+						)
 					end
 					if bestDist <= 6.5 and now - unit.lastBiteAt >= 2.8 then
 						unit.lastBiteAt = now
 						local char = targetPlayer.Character
 						local hrp = if char then char:FindFirstChild("HumanoidRootPart") else nil
 						if hrp and hrp:IsA("BasePart") then
-							local push = Vector3.new(hrp.Position.X - pos.X, 0, hrp.Position.Z - pos.Z)
-							local dir = if push.Magnitude > 0.1 then push.Unit else Vector3.new(1, 0, 0)
+							local push =
+								Vector3.new(hrp.Position.X - pos.X, 0, hrp.Position.Z - pos.Z)
+							local dir = if push.Magnitude > 0.1
+								then push.Unit
+								else Vector3.new(1, 0, 0)
 							hrp.AssemblyLinearVelocity = dir * 28 + Vector3.new(0, 16, 0)
 						end
 						CarryService.dropLastItem(targetPlayer)
@@ -254,9 +281,17 @@ function CrawlerAiService.startSwarm(): ()
 				else
 					unit.orbitAngle += dt * 0.9
 					local nextPos = TitanConfig.PIT_CENTER
-						+ Vector3.new(math.cos(unit.orbitAngle) * 22, 1.8, math.sin(unit.orbitAngle) * 22)
+						+ Vector3.new(
+							math.cos(unit.orbitAngle) * 22,
+							1.8,
+							math.sin(unit.orbitAngle) * 22
+						)
 					local look = TitanConfig.PIT_CENTER
-						+ Vector3.new(math.cos(unit.orbitAngle + 0.2) * 22, 1.8, math.sin(unit.orbitAngle + 0.2) * 22)
+						+ Vector3.new(
+							math.cos(unit.orbitAngle + 0.2) * 22,
+							1.8,
+							math.sin(unit.orbitAngle + 0.2) * 22
+						)
 					unit.model:PivotTo(CFrame.lookAt(nextPos, look))
 				end
 			end

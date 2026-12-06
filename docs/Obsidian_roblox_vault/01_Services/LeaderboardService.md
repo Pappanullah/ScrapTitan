@@ -3,14 +3,14 @@ tags: [service, server]
 layer: server
 status: active
 source: src/server/services/LeaderboardService.luau
-loc: 574
+loc: 628
 security_audit: false
 player_removing_cleanup: false
 ---
 
 # LeaderboardService
 
-> **Layer:** Server Service | **Source:** `src/server/services/LeaderboardService.luau` | **LOC:** 574 | **Dashboard:** [[00_Dashboard]]
+> **Layer:** Server Service | **Source:** `src/server/services/LeaderboardService.luau` | **LOC:** 628 | **Dashboard:** [[00_Dashboard]]
 
 ## Security & Lifecycle
 

@@ -92,6 +92,7 @@ local function _spawnFlexProp(player: Player, coreName: string, coreColor: Color
 	bbg.Size = UDim2.fromOffset(180, 34)
 	bbg.StudsOffset = Vector3.new(0, 2.0, 0)
 	bbg.AlwaysOnTop = true
+	bbg.LightInfluence = 0
 	bbg.Parent = orb
 
 	local lbl = Instance.new("TextLabel")
@@ -129,19 +130,23 @@ local function _toggleCleanClip(): ()
 		end)
 		local cam = Workspace.CurrentCamera
 		_smoothedCamCF = if cam then cam.CFrame else nil
-		RunService:BindToRenderStep("ScrapTitanCleanClipCam", Enum.RenderPriority.Camera.Value + 1, function(dt: number)
-			local c = Workspace.CurrentCamera
-			if not c then
-				return
+		RunService:BindToRenderStep(
+			"ScrapTitanCleanClipCam",
+			Enum.RenderPriority.Camera.Value + 1,
+			function(dt: number)
+				local c = Workspace.CurrentCamera
+				if not c then
+					return
+				end
+				if not _smoothedCamCF then
+					_smoothedCamCF = c.CFrame
+				else
+					local alpha = 1 - math.exp(-dt * 8)
+					_smoothedCamCF = (_smoothedCamCF :: CFrame):Lerp(c.CFrame, alpha)
+					c.CFrame = _smoothedCamCF :: CFrame
+				end
 			end
-			if not _smoothedCamCF then
-				_smoothedCamCF = c.CFrame
-			else
-				local alpha = 1 - math.exp(-dt * 8)
-				_smoothedCamCF = (_smoothedCamCF :: CFrame):Lerp(c.CFrame, alpha)
-				c.CFrame = _smoothedCamCF :: CFrame
-			end
-		end)
+		)
 	else
 		RunService:UnbindFromRenderStep("ScrapTitanCleanClipCam")
 		_smoothedCamCF = nil
@@ -193,10 +198,30 @@ local function _buildEmoteWheel(): ()
 	title.Parent = panel
 
 	local emotes = {
-		{ id = "CoreFlex", label = "Kern-Flex", pos = UDim2.fromOffset(14, 42), col = UiTheme.COLORS.CYAN },
-		{ id = "CutterSalute", label = "Cutter-Salute", pos = UDim2.fromOffset(160, 42), col = UiTheme.COLORS.OCHRE },
-		{ id = "AlarmTaunt", label = "Alarm-Spott", pos = UDim2.fromOffset(14, 102), col = UiTheme.COLORS.RED },
-		{ id = "VictoryCheer", label = "Sieges-Jubel", pos = UDim2.fromOffset(160, 102), col = UiTheme.COLORS.GREEN },
+		{
+			id = "CoreFlex",
+			label = "Kern-Flex",
+			pos = UDim2.fromOffset(14, 42),
+			col = UiTheme.COLORS.CYAN,
+		},
+		{
+			id = "CutterSalute",
+			label = "Cutter-Salute",
+			pos = UDim2.fromOffset(160, 42),
+			col = UiTheme.COLORS.OCHRE,
+		},
+		{
+			id = "AlarmTaunt",
+			label = "Alarm-Spott",
+			pos = UDim2.fromOffset(14, 102),
+			col = UiTheme.COLORS.RED,
+		},
+		{
+			id = "VictoryCheer",
+			label = "Sieges-Jubel",
+			pos = UDim2.fromOffset(160, 102),
+			col = UiTheme.COLORS.GREEN,
+		},
 	}
 
 	for _, e in ipairs(emotes) do
@@ -317,42 +342,72 @@ function EmoteController.init(): ()
 
 			if state.emoteId == "CoreFlex" then
 				if rShoulder then
-					rShoulder.C0 = rShoulder.C0:Lerp(_baseC0[rShoulder] * CFrame.Angles(math.rad(155), 0, math.rad(-14)), alpha)
+					rShoulder.C0 = rShoulder.C0:Lerp(
+						_baseC0[rShoulder] * CFrame.Angles(math.rad(155), 0, math.rad(-14)),
+						alpha
+					)
 				end
 				if lShoulder then
-					lShoulder.C0 = lShoulder.C0:Lerp(_baseC0[lShoulder] * CFrame.Angles(math.rad(155), 0, math.rad(14)), alpha)
+					lShoulder.C0 = lShoulder.C0:Lerp(
+						_baseC0[lShoulder] * CFrame.Angles(math.rad(155), 0, math.rad(14)),
+						alpha
+					)
 				end
 				if state.prop and state.prop.Parent then
 					local head = char:FindFirstChild("Head")
 					if head and head:IsA("BasePart") then
-						state.prop.CFrame = head.CFrame * CFrame.new(0, 3.0 + math.sin(t * 3) * 0.25, 0) * CFrame.Angles(0, t * 2.2, 0)
+						state.prop.CFrame = head.CFrame
+							* CFrame.new(0, 3.0 + math.sin(t * 3) * 0.25, 0)
+							* CFrame.Angles(0, t * 2.2, 0)
 					end
 				end
 			elseif state.emoteId == "CutterSalute" then
 				if rShoulder then
-					rShoulder.C0 = rShoulder.C0:Lerp(_baseC0[rShoulder] * CFrame.Angles(math.rad(115), math.rad(18), math.rad(-16)), alpha)
+					rShoulder.C0 = rShoulder.C0:Lerp(
+						_baseC0[rShoulder]
+							* CFrame.Angles(math.rad(115), math.rad(18), math.rad(-16)),
+						alpha
+					)
 				end
 				if waist then
-					waist.C0 = waist.C0:Lerp(_baseC0[waist] * CFrame.Angles(math.rad(-8), math.rad(12), 0), alpha)
+					waist.C0 = waist.C0:Lerp(
+						_baseC0[waist] * CFrame.Angles(math.rad(-8), math.rad(12), 0),
+						alpha
+					)
 				end
 			elseif state.emoteId == "AlarmTaunt" then
 				local wave = math.sin(t * 9) * 0.35
 				if rShoulder then
-					rShoulder.C0 = rShoulder.C0:Lerp(_baseC0[rShoulder] * CFrame.Angles(math.rad(85) + wave, 0, math.rad(-25)), alpha)
+					rShoulder.C0 = rShoulder.C0:Lerp(
+						_baseC0[rShoulder] * CFrame.Angles(math.rad(85) + wave, 0, math.rad(-25)),
+						alpha
+					)
 				end
 				if lShoulder then
-					lShoulder.C0 = lShoulder.C0:Lerp(_baseC0[lShoulder] * CFrame.Angles(math.rad(85) - wave, 0, math.rad(25)), alpha)
+					lShoulder.C0 = lShoulder.C0:Lerp(
+						_baseC0[lShoulder] * CFrame.Angles(math.rad(85) - wave, 0, math.rad(25)),
+						alpha
+					)
 				end
 				if waist then
-					waist.C0 = waist.C0:Lerp(_baseC0[waist] * CFrame.Angles(0, math.sin(t * 4) * 0.2, 0), alpha)
+					waist.C0 = waist.C0:Lerp(
+						_baseC0[waist] * CFrame.Angles(0, math.sin(t * 4) * 0.2, 0),
+						alpha
+					)
 				end
 			elseif state.emoteId == "VictoryCheer" then
 				local pump = math.sin(t * 10) * 0.28
 				if rShoulder then
-					rShoulder.C0 = rShoulder.C0:Lerp(_baseC0[rShoulder] * CFrame.Angles(math.rad(145) + pump, 0, math.rad(-18)), alpha)
+					rShoulder.C0 = rShoulder.C0:Lerp(
+						_baseC0[rShoulder] * CFrame.Angles(math.rad(145) + pump, 0, math.rad(-18)),
+						alpha
+					)
 				end
 				if lShoulder then
-					lShoulder.C0 = lShoulder.C0:Lerp(_baseC0[lShoulder] * CFrame.Angles(math.rad(145) - pump, 0, math.rad(18)), alpha)
+					lShoulder.C0 = lShoulder.C0:Lerp(
+						_baseC0[lShoulder] * CFrame.Angles(math.rad(145) - pump, 0, math.rad(18)),
+						alpha
+					)
 				end
 				if neck then
 					neck.C0 = neck.C0:Lerp(_baseC0[neck] * CFrame.Angles(math.rad(12), 0, 0), alpha)
