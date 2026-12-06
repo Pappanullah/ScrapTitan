@@ -366,6 +366,13 @@ export type InspectDockShowcasePayload = {
 	totalSlots: number,
 }
 
+export type HazardDeathKind = "LAVA" | "ACID" | "VOLTAGE" | "VOID" | "OOB"
+
+export type HazardDeathFxPayload = {
+	kind: HazardDeathKind,
+	position: Vector3,
+}
+
 local REMOTE_NAMES: { string } = {
 	"CutBreakGroup",
 	"PickupScrap",
@@ -438,6 +445,7 @@ local REMOTE_NAMES: { string } = {
 	"AerialBoostState",
 	"InspectDockShowcase",
 	"TitanStaggerState",
+	"HazardDeathFx",
 }
 
 local Remotes = {}

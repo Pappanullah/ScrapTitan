@@ -13,13 +13,13 @@ status: active
 
 | Metric | Value | Notes |
 | :--- | ---: | :--- |
-| Total `.luau` Source Files | **107** | Includes server/client bootstraps, services, controllers, UI, shared configs & network |
-| Server Services (`01_Services`) | **53** | 29 with [[SecurityAudit]], 40 with `PlayerRemoving` cleanup |
+| Total `.luau` Source Files | **109** | Includes server/client bootstraps, services, controllers, UI, shared configs & network |
+| Server Services (`01_Services`) | **55** | 29 with [[SecurityAudit]], 41 with `PlayerRemoving` cleanup |
 | Client Controllers & UI (`02_Controllers_UI`) | **32** | 17 Controllers + 15 UI Modules |
-| Network Remotes (`03_Remotes`) | **71** | Declared in `src/shared/network/Remotes.luau` |
+| Network Remotes (`03_Remotes`) | **72** | Declared in `src/shared/network/Remotes.luau` |
 | Shared Configs (`04_Config_Balancing`) | **18** | Balancing, cosmetics, audio & asset registry |
-| Blender `.fbx` Assets (`05_Assets_Design`) | **110** | 25 imported in Studio, 87 pending batch import |
-| Total Vault Notes | **178** | 100% automated cross-linked knowledge graph |
+| Blender `.fbx` Assets (`05_Assets_Design`) | **113** | 25 imported in Studio, 91 pending batch import |
+| Total Vault Notes | **181** | 100% automated cross-linked knowledge graph |
 
 ## Core Gameplay Loop
 
@@ -43,7 +43,7 @@ flowchart LR
 ## Vault Navigation (All 6 Sections)
 
 ### 1. Server Services (`01_Services/`)
-Core entry points (53 modules, bootstrapped by `src/server/init.server.luau` with 55 requires):
+Core entry points (55 modules, bootstrapped by `src/server/init.server.luau` with 57 requires):
 - **Core Gameplay:** [[TitanSpawnerService]], [[SalvageService]], [[CarryService]], [[DockService]], [[CoreAlarmService]], [[OverloadPhaseService]]
 - **Data & Security:** [[DataService]], [[PlayerDataService]], [[SecurityAudit]], [[AnalyticsService]], [[MonetizationService]]
 - **World & Endgame:** [[WorldBuilderService]], [[WorldEventService]], [[ContractService]], [[DockTrophyService]], [[SkillTreeService]], [[RebirthService]]
@@ -54,7 +54,7 @@ Client runtime (17 controllers + 15 UI modules, bootstrapped by `src/client/init
 - **HUD & Modals:** [[MainHud]], [[UiTheme]], [[ShopModal]], [[SkillTreeModal]], [[QuestAndCodesModal]], [[CustomizationModal]], [[MinimapHud]]
 
 ### 3. Network Remotes (`03_Remotes/`)
-All **71** RemoteEvents declared in `src/shared/network/Remotes.luau`:
+All **72** RemoteEvents declared in `src/shared/network/Remotes.luau`:
 - **High-Frequency Sync:** [[StateSync]], [[TitanStateSync]], [[CutBreakGroup]], [[CutVfx]], [[DamageNumber]], [[ActionFeed]]
 - **Overhaul 23–25 Remotes:** [[OverloadPhaseState]], [[ContractSync]], [[TitanMutatorSync]], [[TitanCollapseFinisher]], [[TrophyShowcaseSync]]
 

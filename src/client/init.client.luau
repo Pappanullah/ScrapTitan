@@ -45,19 +45,20 @@ HoverboardController.init()
 BossCinematicController.init()
 TitanRigAnimator.init()
 BazaarHubAnimator.init()
-MainHud.init(
-	function(active: boolean)
-		CutterController.setMobileCutting(active)
-	end,
-	function()
-		SabotageController.triggerSnatch()
-	end,
-	function()
-		SprintController.triggerBoost()
-	end,
-	function(gadgetId: GadgetConfig.GadgetId)
-		GadgetController.useOrBuyGadget(gadgetId)
-	end
-)
+MainHud.init(function(active: boolean)
+	CutterController.setMobileCutting(active)
+end, function()
+	SabotageController.triggerSnatch()
+end, function()
+	SprintController.triggerBoost()
+end, function(gadgetId: GadgetConfig.GadgetId)
+	GadgetController.useOrBuyGadget(gadgetId)
+end)
 
-print(string.format("[ScrapTitan/Client] %s v%s — Overhaul 53 IndexModal Mastery Header, 11-Check Lune Suite & 110 Blender Assets bereit.", GameInfo.NAME, GameInfo.VERSION))
+print(
+	string.format(
+		"[ScrapTitan/Client] %s v%s — Overhaul 54 5-Zone Dynamic Lighting, Impact Punch, Combo SFX & Hazard Juice bereit.",
+		GameInfo.NAME,
+		GameInfo.VERSION
+	)
+)

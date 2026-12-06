@@ -17,6 +17,9 @@ local _isAlarmActive = false
 local _isOverloadActive = false
 local _isBlackoutFogActive = false
 local _currentWeather: "IndustrialSunset" | "NeonSmogNight" | "IonStorm" = "IndustrialSunset"
+local _currentZone: "SalvageCitadel" | "RustCanyon" | "MoltenFoundry" | "ReactorCore" | "AbyssalGraveyard" =
+	"SalvageCitadel"
+local _zonePollRunning = false
 local _lowGfx = false
 local _ashPart: BasePart? = nil
 local _ashEmitter: ParticleEmitter? = nil
@@ -289,15 +292,132 @@ type WeatherPreset = {
 	atmoOffset: number,
 }
 
+type ZoneId = "SalvageCitadel" | "RustCanyon" | "MoltenFoundry" | "ReactorCore" | "AbyssalGraveyard"
+
+type ZoneMoodPreset = {
+	atmoColor: Color3,
+	atmoDecay: Color3,
+	atmoDensity: number,
+	atmoOffset: number,
+	atmoGlare: number,
+	atmoHaze: number,
+	ccTint: Color3,
+	ccContrast: number,
+	ccSaturation: number,
+	bloomIntensity: number,
+	bloomSize: number,
+	bloomThreshold: number,
+	sunRaysIntensity: number,
+	sunRaysSpread: number,
+}
+
+local ZONE_PRESETS: { [ZoneId]: ZoneMoodPreset } = {
+	SalvageCitadel = {
+		atmoColor = Color3.fromRGB(228, 204, 174),
+		atmoDecay = Color3.fromRGB(178, 152, 126),
+		atmoDensity = 0.15,
+		atmoOffset = 0.25,
+		atmoGlare = 0.22,
+		atmoHaze = 0.50,
+		ccTint = Color3.fromRGB(255, 245, 228),
+		ccContrast = 0.16,
+		ccSaturation = 0.14,
+		bloomIntensity = 0.34,
+		bloomSize = 22,
+		bloomThreshold = 1.15,
+		sunRaysIntensity = 0.16,
+		sunRaysSpread = 0.72,
+	},
+	RustCanyon = {
+		atmoColor = Color3.fromRGB(225, 178, 112),
+		atmoDecay = Color3.fromRGB(162, 116, 62),
+		atmoDensity = 0.23,
+		atmoOffset = 0.20,
+		atmoGlare = 0.28,
+		atmoHaze = 0.95,
+		ccTint = Color3.fromRGB(255, 232, 195),
+		ccContrast = 0.18,
+		ccSaturation = 0.16,
+		bloomIntensity = 0.38,
+		bloomSize = 24,
+		bloomThreshold = 1.12,
+		sunRaysIntensity = 0.18,
+		sunRaysSpread = 0.75,
+	},
+	MoltenFoundry = {
+		atmoColor = Color3.fromRGB(242, 118, 52),
+		atmoDecay = Color3.fromRGB(152, 52, 24),
+		atmoDensity = 0.26,
+		atmoOffset = 0.18,
+		atmoGlare = 0.42,
+		atmoHaze = 1.15,
+		ccTint = Color3.fromRGB(255, 206, 178),
+		ccContrast = 0.22,
+		ccSaturation = 0.24,
+		bloomIntensity = 0.56,
+		bloomSize = 28,
+		bloomThreshold = 1.05,
+		sunRaysIntensity = 0.10,
+		sunRaysSpread = 0.60,
+	},
+	ReactorCore = {
+		atmoColor = Color3.fromRGB(82, 212, 248),
+		atmoDecay = Color3.fromRGB(36, 74, 148),
+		atmoDensity = 0.25,
+		atmoOffset = 0.20,
+		atmoGlare = 0.36,
+		atmoHaze = 0.90,
+		ccTint = Color3.fromRGB(210, 242, 255),
+		ccContrast = 0.20,
+		ccSaturation = 0.20,
+		bloomIntensity = 0.50,
+		bloomSize = 26,
+		bloomThreshold = 1.08,
+		sunRaysIntensity = 0.08,
+		sunRaysSpread = 0.55,
+	},
+	AbyssalGraveyard = {
+		atmoColor = Color3.fromRGB(142, 92, 210),
+		atmoDecay = Color3.fromRGB(54, 32, 92),
+		atmoDensity = 0.31,
+		atmoOffset = 0.14,
+		atmoGlare = 0.24,
+		atmoHaze = 1.35,
+		ccTint = Color3.fromRGB(228, 210, 255),
+		ccContrast = 0.22,
+		ccSaturation = 0.18,
+		bloomIntensity = 0.48,
+		bloomSize = 26,
+		bloomThreshold = 1.10,
+		sunRaysIntensity = 0.05,
+		sunRaysSpread = 0.50,
+	},
+}
+
+local function _detectZoneId(pos: Vector3): ZoneId
+	if pos.Z < -130 then
+		return "SalvageCitadel"
+	elseif pos.X < -155 and pos.Z <= 130 then
+		return "RustCanyon"
+	elseif pos.X > 155 and pos.Z <= 130 then
+		return "MoltenFoundry"
+	elseif pos.X < 0 and pos.Z > 145 then
+		return "ReactorCore"
+	elseif pos.X >= 0 and pos.Z > 145 then
+		return "AbyssalGraveyard"
+	end
+	return "SalvageCitadel"
+end
+
 local WEATHER_PRESETS: { [WeatherId]: WeatherPreset } = {
 	IndustrialSunset = {
-		clockTime = 15.8,
-		brightness = 2.6,
-		ambient = Color3.fromRGB(110, 118, 134),
-		outdoorAmbient = Color3.fromRGB(165, 152, 138),
-		exposureCompensation = 0.25,
-		atmoColor = Color3.fromRGB(220, 200, 178),
-		atmoDecay = Color3.fromRGB(175, 158, 140),
+		clockTime = 16.2,
+		brightness = 2.8,
+		ambient = Color3.fromRGB(115, 124, 142),
+		outdoorAmbient = Color3.fromRGB(172, 158, 142),
+		exposureCompensation = 0.28,
+		atmoColor = Color3.fromRGB(228, 204, 174),
+		atmoDecay = Color3.fromRGB(178, 152, 126),
 		atmoDensity = 0.16,
 		atmoOffset = 0.25,
 	},
@@ -325,6 +445,43 @@ local WEATHER_PRESETS: { [WeatherId]: WeatherPreset } = {
 	},
 }
 
+local function _applyZoneMood(zoneId: ZoneId, duration: number?): ()
+	local zonePreset = ZONE_PRESETS[zoneId] or ZONE_PRESETS.SalvageCitadel
+	local atmo = _ensureAtmosphere()
+	local bloom = _ensureBloom()
+	local cc = _ensureColorCorrection()
+	local sunRays = _ensureSunRays()
+	local lowVfx = _isLowVfx()
+	local tweenInfo =
+		TweenInfo.new(duration or 1.2, Enum.EasingStyle.Sine, Enum.EasingDirection.Out)
+
+	bloom.Enabled = not lowVfx
+	sunRays.Enabled = not lowVfx
+
+	TweenService:Create(atmo, tweenInfo, {
+		Density = zonePreset.atmoDensity,
+		Offset = zonePreset.atmoOffset,
+		Color = zonePreset.atmoColor,
+		Decay = zonePreset.atmoDecay,
+		Glare = zonePreset.atmoGlare,
+		Haze = zonePreset.atmoHaze,
+	}):Play()
+	TweenService:Create(bloom, tweenInfo, {
+		Intensity = zonePreset.bloomIntensity,
+		Size = zonePreset.bloomSize,
+		Threshold = zonePreset.bloomThreshold,
+	}):Play()
+	TweenService:Create(cc, tweenInfo, {
+		Contrast = zonePreset.ccContrast,
+		Saturation = zonePreset.ccSaturation,
+		TintColor = zonePreset.ccTint,
+	}):Play()
+	TweenService:Create(sunRays, tweenInfo, {
+		Intensity = zonePreset.sunRaysIntensity,
+		Spread = zonePreset.sunRaysSpread,
+	}):Play()
+end
+
 local function _applyWeatherPreset(weatherId: WeatherId, duration: number?): ()
 	local preset = WEATHER_PRESETS[weatherId] or WEATHER_PRESETS.IndustrialSunset
 	local atmo = _ensureAtmosphere()
@@ -333,7 +490,8 @@ local function _applyWeatherPreset(weatherId: WeatherId, duration: number?): ()
 	local sunRays = _ensureSunRays()
 	local dust = _ensurePitAmbientDust()
 	local lowVfx = _isLowVfx()
-	local tweenInfo = TweenInfo.new(duration or 2.2, Enum.EasingStyle.Sine, Enum.EasingDirection.Out)
+	local tweenInfo =
+		TweenInfo.new(duration or 2.2, Enum.EasingStyle.Sine, Enum.EasingDirection.Out)
 
 	bloom.Enabled = not lowVfx
 	sunRays.Enabled = not lowVfx
@@ -343,33 +501,40 @@ local function _applyWeatherPreset(weatherId: WeatherId, duration: number?): ()
 	TweenService:Create(Lighting, tweenInfo, {
 		ClockTime = preset.clockTime,
 		Brightness = preset.brightness,
-		EnvironmentDiffuseScale = 0.75,
-		EnvironmentSpecularScale = 0.85,
+		EnvironmentDiffuseScale = 0.88,
+		EnvironmentSpecularScale = 0.95,
 		Ambient = preset.ambient,
 		OutdoorAmbient = preset.outdoorAmbient,
 		ExposureCompensation = preset.exposureCompensation,
 	}):Play()
+
+	if _currentZone ~= "SalvageCitadel" then
+		_applyZoneMood(_currentZone, duration)
+		return
+	end
+
+	local hubZone = ZONE_PRESETS.SalvageCitadel
 	TweenService:Create(atmo, tweenInfo, {
 		Density = preset.atmoDensity,
 		Offset = preset.atmoOffset,
 		Color = preset.atmoColor,
 		Decay = preset.atmoDecay,
-		Glare = 0.18,
-		Haze = 0.55,
+		Glare = hubZone.atmoGlare,
+		Haze = hubZone.atmoHaze,
 	}):Play()
 	TweenService:Create(bloom, tweenInfo, {
-		Intensity = 0.28,
-		Size = 18,
-		Threshold = 1.2,
+		Intensity = hubZone.bloomIntensity,
+		Size = hubZone.bloomSize,
+		Threshold = hubZone.bloomThreshold,
 	}):Play()
 	TweenService:Create(cc, tweenInfo, {
-		Contrast = 0.1,
-		Saturation = 0.08,
-		TintColor = Color3.fromRGB(255, 246, 234),
+		Contrast = hubZone.ccContrast,
+		Saturation = hubZone.ccSaturation,
+		TintColor = hubZone.ccTint,
 	}):Play()
 	TweenService:Create(sunRays, tweenInfo, {
-		Intensity = 0.12,
-		Spread = 0.65,
+		Intensity = hubZone.sunRaysIntensity,
+		Spread = hubZone.sunRaysSpread,
 	}):Play()
 end
 
@@ -526,6 +691,10 @@ function LightingController.setAlarmMode(alarmActive: boolean): ()
 	end
 end
 
+function LightingController.getCurrentZone(): ZoneId
+	return _currentZone
+end
+
 function LightingController.init(): ()
 	_ensureSky()
 	local atmo = _ensureAtmosphere()
@@ -535,35 +704,36 @@ function LightingController.init(): ()
 	local dust = _ensurePitAmbientDust()
 
 	local lowVfx = _isLowVfx()
+	local hubZone = ZONE_PRESETS.SalvageCitadel
 
 	Lighting.GlobalShadows = not lowVfx
-	Lighting.Brightness = 2.6
-	Lighting.ClockTime = 15.8
-	Lighting.Ambient = Color3.fromRGB(110, 118, 134)
-	Lighting.OutdoorAmbient = Color3.fromRGB(165, 152, 138)
-	Lighting.ExposureCompensation = 0.25
-	Lighting.EnvironmentDiffuseScale = 0.75
-	Lighting.EnvironmentSpecularScale = 0.85
+	Lighting.Brightness = 2.8
+	Lighting.ClockTime = 16.2
+	Lighting.Ambient = Color3.fromRGB(115, 124, 142)
+	Lighting.OutdoorAmbient = Color3.fromRGB(172, 158, 142)
+	Lighting.ExposureCompensation = 0.28
+	Lighting.EnvironmentDiffuseScale = 0.88
+	Lighting.EnvironmentSpecularScale = 0.95
 
-	atmo.Density = 0.16
-	atmo.Offset = 0.25
-	atmo.Color = Color3.fromRGB(220, 200, 178)
-	atmo.Decay = Color3.fromRGB(175, 158, 140)
-	atmo.Glare = 0.18
-	atmo.Haze = 0.55
+	atmo.Density = hubZone.atmoDensity
+	atmo.Offset = hubZone.atmoOffset
+	atmo.Color = hubZone.atmoColor
+	atmo.Decay = hubZone.atmoDecay
+	atmo.Glare = hubZone.atmoGlare
+	atmo.Haze = hubZone.atmoHaze
 
 	bloom.Enabled = not lowVfx
-	bloom.Intensity = 0.28
-	bloom.Size = 18
-	bloom.Threshold = 1.2
+	bloom.Intensity = hubZone.bloomIntensity
+	bloom.Size = hubZone.bloomSize
+	bloom.Threshold = hubZone.bloomThreshold
 
-	cc.Contrast = 0.1
-	cc.Saturation = 0.08
-	cc.TintColor = Color3.fromRGB(255, 246, 234)
+	cc.Contrast = hubZone.ccContrast
+	cc.Saturation = hubZone.ccSaturation
+	cc.TintColor = hubZone.ccTint
 
 	sunRays.Enabled = not lowVfx
-	sunRays.Intensity = 0.12
-	sunRays.Spread = 0.65
+	sunRays.Intensity = hubZone.sunRaysIntensity
+	sunRays.Spread = hubZone.sunRaysSpread
 
 	dust.Enabled = not lowVfx
 	_isAlarmActive = false
@@ -586,15 +756,17 @@ function LightingController.init(): ()
 		end
 	end)
 
-	Remotes.get("OverloadPhaseState").OnClientEvent:Connect(function(payload: Remotes.OverloadPhasePayload)
-		LightingController.setOverloadMode(payload.active == true)
-	end)
+	Remotes.get("OverloadPhaseState").OnClientEvent
+		:Connect(function(payload: Remotes.OverloadPhasePayload)
+			LightingController.setOverloadMode(payload.active == true)
+		end)
 
-	Remotes.get("SabotageFeedback").OnClientEvent:Connect(function(payload: Remotes.SabotageFeedbackPayload)
-		if payload.isDockAlarm then
-			_playOneShotSound("rbxasset://sounds/electronicpingshort.wav", 0.8, 0.8)
-		end
-	end)
+	Remotes.get("SabotageFeedback").OnClientEvent
+		:Connect(function(payload: Remotes.SabotageFeedbackPayload)
+			if payload.isDockAlarm then
+				_playOneShotSound("rbxasset://sounds/electronicpingshort.wav", 0.8, 0.8)
+			end
+		end)
 
 	Remotes.get("WeatherState").OnClientEvent:Connect(function(payload: Remotes.WeatherStatePayload)
 		_currentWeather = payload.weatherId
@@ -603,35 +775,71 @@ function LightingController.init(): ()
 		end
 	end)
 
-	Remotes.get("WorldEventState").OnClientEvent:Connect(function(payload: Remotes.WorldEventStatePayload)
-		local eventAtmo = _ensureAtmosphere()
-		local tw = TweenInfo.new(1.5, Enum.EasingStyle.Sine, Enum.EasingDirection.Out)
-		if payload.active and payload.eventId == "BlackoutFog" then
-			_isBlackoutFogActive = true
-			if not _isAlarmActive then
-				_setFlickerLoop("Off")
+	Remotes.get("WorldEventState").OnClientEvent
+		:Connect(function(payload: Remotes.WorldEventStatePayload)
+			local eventAtmo = _ensureAtmosphere()
+			local tw = TweenInfo.new(1.5, Enum.EasingStyle.Sine, Enum.EasingDirection.Out)
+			if payload.active and payload.eventId == "BlackoutFog" then
+				_isBlackoutFogActive = true
+				if not _isAlarmActive then
+					_setFlickerLoop("Off")
+				end
+				TweenService:Create(Lighting, tw, {
+					ClockTime = 22.5,
+					Brightness = 0.55,
+					Ambient = Color3.fromRGB(48, 56, 72),
+					OutdoorAmbient = Color3.fromRGB(64, 74, 94),
+					ExposureCompensation = 0.15,
+				}):Play()
+				TweenService:Create(eventAtmo, tw, {
+					Density = 0.45,
+					Offset = 0.12,
+					Color = Color3.fromRGB(58, 68, 88),
+					Decay = Color3.fromRGB(36, 42, 58),
+				}):Play()
+			elseif payload.active and payload.eventId == "GoldenAcid" then
+				TweenService:Create(eventAtmo, tw, {
+					Density = 0.34,
+					Color = Color3.fromRGB(235, 195, 85),
+				}):Play()
+			elseif not payload.active then
+				_isBlackoutFogActive = false
+				LightingController.setAlarmMode(_isAlarmActive)
 			end
-			TweenService:Create(Lighting, tw, {
-				ClockTime = 22.5,
-				Brightness = 0.55,
-				Ambient = Color3.fromRGB(48, 56, 72),
-				OutdoorAmbient = Color3.fromRGB(64, 74, 94),
-				ExposureCompensation = 0.15,
-			}):Play()
-			TweenService:Create(eventAtmo, tw, {
-				Density = 0.45,
-				Offset = 0.12,
-				Color = Color3.fromRGB(58, 68, 88),
-				Decay = Color3.fromRGB(36, 42, 58),
-			}):Play()
-		elseif payload.active and payload.eventId == "GoldenAcid" then
-			TweenService:Create(eventAtmo, tw, {
-				Density = 0.34,
-				Color = Color3.fromRGB(235, 195, 85),
-			}):Play()
-		elseif not payload.active then
-			_isBlackoutFogActive = false
-			LightingController.setAlarmMode(_isAlarmActive)
+		end)
+
+	if not _zonePollRunning then
+		_zonePollRunning = true
+		task.spawn(function()
+			while _zonePollRunning do
+				local player = Players.LocalPlayer
+				local character = if player then player.Character else nil
+				local hrp = if character then character:FindFirstChild("HumanoidRootPart") else nil
+				if hrp and hrp:IsA("BasePart") then
+					local detected = _detectZoneId(hrp.Position)
+					if detected ~= _currentZone then
+						_currentZone = detected
+						if
+							not _isAlarmActive
+							and not _isBlackoutFogActive
+							and not _isOverloadActive
+						then
+							_applyZoneMood(detected, 1.25)
+						end
+					end
+				end
+				task.wait(0.35)
+			end
+		end)
+	end
+
+	Players.PlayerRemoving:Connect(function(player: Player)
+		if player == Players.LocalPlayer then
+			_zonePollRunning = false
+			if _flickerConn then
+				_flickerConn:Disconnect()
+				_flickerConn = nil
+			end
 		end
 	end)
 end

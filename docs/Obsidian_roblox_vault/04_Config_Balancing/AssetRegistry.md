@@ -3,12 +3,12 @@ tags: [config, balancing]
 layer: shared
 status: active
 source: src/shared/config/AssetRegistry.luau
-loc: 299
+loc: 302
 ---
 
 # AssetRegistry
 
-> **Layer:** Shared Config / Balancing | **Source:** `src/shared/config/AssetRegistry.luau` | **LOC:** 299 | **Dashboard:** [[00_Dashboard]]
+> **Layer:** Shared Config / Balancing | **Source:** `src/shared/config/AssetRegistry.luau` | **LOC:** 302 | **Dashboard:** [[00_Dashboard]]
 
 ## Dependencies (`require`)
 
@@ -26,6 +26,7 @@ loc: 299
 - [[TitanSpawnerService]]
 - [[ToolVisualService]]
 - [[WorldBuilderService]]
+- [[WorldZonesService]]
 
 ## Client Consumers
 

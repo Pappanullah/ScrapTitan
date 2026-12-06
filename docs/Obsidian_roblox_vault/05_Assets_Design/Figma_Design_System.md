@@ -53,8 +53,8 @@ figma_file: JuubDfACDqANXvU8ZThQgF
 
 ## Related Design Notes
 
-- [[Blender_Assets_Overview]] — 3D PBR Blender pipeline (110 `.fbx` hero assets)
-- [[06_Overhaul_Log]] — Visual & UI evolution across Overhauls 18–53
+- [[Blender_Assets_Overview]] — 3D PBR Blender pipeline (113 `.fbx` hero assets)
+- [[06_Overhaul_Log]] — Visual & UI evolution across Overhauls 18–54
 
 ## Overhaul 35 — Full Modal Suite & Tactical Radar Polish
 
@@ -130,4 +130,8 @@ figma_file: JuubDfACDqANXvU8ZThQgF
 ## Overhaul 53 — IndexModal Mutation Mastery Header
 
 - **Mutation Mastery Header Bar:** Added live `MutationMasteryBar` (`◆ MUTATION MASTERY: %d GEBROCHEN (+%d%% DMG | TOP: %s)`) in [[IndexModal]] synced via `MutationMasteryTotal`, `MutationMasteryBonusPct`, and `MutationMasteryLeader` (`0 px` overlap).
+
+## Overhaul 54 — Frontpage Design Bible, 5-Zone HUD & Button/Modal Juice
+
+- **Frontpage Strategy & UI Juice:** Added `docs/FRONTPAGE_DESIGN_BIBLE.md` (Top-10 Roblox 2026 Market Benchmark, Hook/USP, Core Loop, 5-Zone Blueprint), upgraded [[UiTheme]] (`stylePanel`, `addButtonJuice`, `createModalShell`, `animateCounter`), added 5-zone `ZoneIndicatorPill` + `HazardDeathFx` overlay in [[MainHud]], expanded [[MinimapHud]] (`WORLD_HALF_EXTENT = 260`, `HUB`/`Z1`..`Z4` badges), and added immediate Step-1 3D `TutorialGuideBeam` in [[TutorialController]].
 

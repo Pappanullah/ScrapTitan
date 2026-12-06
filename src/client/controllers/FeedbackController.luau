@@ -22,6 +22,9 @@ local _lastKnownCash: number? = nil
 local _wasAlarmActive = false
 local _fxGui: ScreenGui? = nil
 local _volumeMultiplier = 1.0
+local _fovPunchToken = 0
+local _activeFovPunchTween: Tween? = nil
+local DEFAULT_FOV = 70
 
 function FeedbackController.setVolumeMultiplier(mult: number): ()
 	_volumeMultiplier = math.clamp(mult, 0, 1.5)
@@ -46,16 +49,14 @@ local function _ensureFxGui(): ScreenGui
 	return gui
 end
 
-function FeedbackController.playSfx(key: Sounds.SoundKey): ()
-	local spec = Sounds.SLOTS[key]
-	if not spec then
+local function _playRawSfx(soundId: string, volume: number, playbackSpeed: number): ()
+	if _localPlayer:GetAttribute("MuteAudio") == true then
 		return
 	end
-
 	local sound = Instance.new("Sound")
-	sound.SoundId = spec.id
-	sound.Volume = spec.volume * _volumeMultiplier
-	sound.PlaybackSpeed = math.max(0.25, spec.pitch + _rng:NextNumber(-spec.jitter, spec.jitter))
+	sound.SoundId = soundId
+	sound.Volume = volume * _volumeMultiplier
+	sound.PlaybackSpeed = math.max(0.25, playbackSpeed)
 	sound.Parent = SoundService
 	pcall(function()
 		sound:Play()
@@ -68,6 +69,96 @@ function FeedbackController.playSfx(key: Sounds.SoundKey): ()
 			sound:Destroy()
 		end
 	end)
+end
+
+function FeedbackController.playSfx(key: Sounds.SoundKey): ()
+	if _localPlayer:GetAttribute("MuteAudio") == true then
+		return
+	end
+	local spec = Sounds.SLOTS[key]
+	if not spec then
+		return
+	end
+	local pitch = math.max(0.25, spec.pitch + _rng:NextNumber(-spec.jitter, spec.jitter))
+	_playRawSfx(spec.id, spec.volume, pitch)
+end
+
+function FeedbackController.impactPunch(intensity: number?): ()
+	if _localPlayer:GetAttribute("DisableCameraShake") == true then
+		return
+	end
+	local camera = Workspace.CurrentCamera
+	if not camera then
+		return
+	end
+
+	local amp = math.clamp(intensity or 1.0, 0.2, 2.5)
+	_fovPunchToken += 1
+	local token = _fovPunchToken
+
+	if _activeFovPunchTween then
+		_activeFovPunchTween:Cancel()
+		_activeFovPunchTween = nil
+	end
+
+	local kickFov = math.clamp(DEFAULT_FOV + 4.2 * amp, DEFAULT_FOV + 0.8, 82)
+	local kickIn = TweenService:Create(
+		camera,
+		TweenInfo.new(0.045, Enum.EasingStyle.Quad, Enum.EasingDirection.Out),
+		{ FieldOfView = kickFov }
+	)
+	_activeFovPunchTween = kickIn
+	kickIn:Play()
+
+	task.delay(0.05, function()
+		if token ~= _fovPunchToken then
+			return
+		end
+		local currentCam = Workspace.CurrentCamera
+		if not currentCam then
+			return
+		end
+		if _activeFovPunchTween then
+			_activeFovPunchTween:Cancel()
+			_activeFovPunchTween = nil
+		end
+		local springBack = TweenService:Create(
+			currentCam,
+			TweenInfo.new(0.18, Enum.EasingStyle.Back, Enum.EasingDirection.Out),
+			{ FieldOfView = DEFAULT_FOV }
+		)
+		_activeFovPunchTween = springBack
+		springBack:Play()
+	end)
+end
+
+function FeedbackController.playComboHitSfx(comboCount: number): ()
+	if _localPlayer:GetAttribute("MuteAudio") == true then
+		return
+	end
+	local t = math.clamp(math.max(0, comboCount) / 24, 0, 1)
+	local pitch = 1.0 + t * 0.48
+	local cutSpec = Sounds.SLOTS.CUT_TICK
+	local soundId = if cutSpec then cutSpec.id else "rbxasset://sounds/collide.wav"
+	_playRawSfx(soundId, 0.36, pitch)
+end
+
+function FeedbackController.triggerHazardDeathFeedback(kind: string): ()
+	FeedbackController.shake(1.35, 0.75)
+	FeedbackController.impactPunch(1.8)
+
+	if _localPlayer:GetAttribute("MuteAudio") == true then
+		return
+	end
+
+	local upperKind = string.upper(kind)
+	if upperKind == "VOLTAGE" or upperKind == "ZAP" then
+		_playRawSfx("rbxasset://sounds/electronicpingshort.wav", 0.65, 1.85)
+		_playRawSfx("rbxasset://sounds/impact_explosion_03.mp3", 0.55, 1.25)
+	else
+		_playRawSfx("rbxasset://sounds/impact_explosion_03.mp3", 0.65, 0.75)
+		_playRawSfx("rbxasset://sounds/swoosh.wav", 0.45, 1.65)
+	end
 end
 
 function FeedbackController.shake(intensity: number, duration: number): ()
@@ -137,7 +228,11 @@ function FeedbackController.spawnCashPopup(delta: number): ()
 	end)
 end
 
-function FeedbackController.showGlobalBanner(title: string, subtitle: string, accentColor: Color3): ()
+function FeedbackController.showGlobalBanner(
+	title: string,
+	subtitle: string,
+	accentColor: Color3
+): ()
 	local gui = _ensureFxGui()
 
 	local banner = Instance.new("Frame")
@@ -202,25 +297,29 @@ end
 function FeedbackController.init(): ()
 	_ensureFxGui()
 
-	RunService:BindToRenderStep("ScrapTitanCameraShake", Enum.RenderPriority.Camera.Value + 1, function()
-		local camera = Workspace.CurrentCamera
-		if not camera then
-			return
+	RunService:BindToRenderStep(
+		"ScrapTitanCameraShake",
+		Enum.RenderPriority.Camera.Value + 1,
+		function()
+			local camera = Workspace.CurrentCamera
+			if not camera then
+				return
+			end
+			local now = os.clock()
+			if now < _shakeEndTime and _shakeAmplitude > 0.01 then
+				local remainingRatio = (_shakeEndTime - now) / _shakeDuration
+				local mag = _shakeAmplitude * math.clamp(remainingRatio, 0, 1)
+				local offset = Vector3.new(
+					_rng:NextNumber(-mag, mag),
+					_rng:NextNumber(-mag, mag),
+					_rng:NextNumber(-mag * 0.5, mag * 0.5)
+				)
+				camera.CFrame = camera.CFrame * CFrame.new(offset)
+			else
+				_shakeAmplitude = 0
+			end
 		end
-		local now = os.clock()
-		if now < _shakeEndTime and _shakeAmplitude > 0.01 then
-			local remainingRatio = (_shakeEndTime - now) / _shakeDuration
-			local mag = _shakeAmplitude * math.clamp(remainingRatio, 0, 1)
-			local offset = Vector3.new(
-				_rng:NextNumber(-mag, mag),
-				_rng:NextNumber(-mag, mag),
-				_rng:NextNumber(-mag * 0.5, mag * 0.5)
-			)
-			camera.CFrame = camera.CFrame * CFrame.new(offset)
-		else
-			_shakeAmplitude = 0
-		end
-	end)
+	)
 
 	Remotes.get("CutFeedback").OnClientEvent:Connect(function(targetPart: unknown)
 		FeedbackController.playSfx("CUT_TICK")
@@ -265,16 +364,20 @@ function FeedbackController.init(): ()
 		end
 	end)
 
-	Remotes.get("ServerEventBanner").OnClientEvent:Connect(function(payload: Remotes.ServerEventBannerPayload)
-		if payload.active then
-			FeedbackController.playSfx("MYTHIC_DROP")
-			FeedbackController.showGlobalBanner(
-				"SERVER-WEITES 2× EVENT!",
-				string.format("Gezündet von %s — 2× Luck & 2× Overcharge!", payload.triggeredBy),
-				Color3.fromRGB(255, 215, 65)
-			)
-		end
-	end)
+	Remotes.get("ServerEventBanner").OnClientEvent
+		:Connect(function(payload: Remotes.ServerEventBannerPayload)
+			if payload.active then
+				FeedbackController.playSfx("MYTHIC_DROP")
+				FeedbackController.showGlobalBanner(
+					"SERVER-WEITES 2× EVENT!",
+					string.format(
+						"Gezündet von %s — 2× Luck & 2× Overcharge!",
+						payload.triggeredBy
+					),
+					Color3.fromRGB(255, 215, 65)
+				)
+			end
+		end)
 
 	Remotes.get("TitanImpact").OnClientEvent:Connect(function(payload: Remotes.TitanImpactPayload)
 		FeedbackController.playSfx("TITAN_IMPACT")
@@ -290,7 +393,8 @@ function FeedbackController.init(): ()
 		ring.Name = "TitanImpactRing"
 		ring.Shape = Enum.PartType.Cylinder
 		ring.Size = Vector3.new(0.6, 10, 10)
-		ring.CFrame = CFrame.new(payload.position + Vector3.new(0, 0.8, 0)) * CFrame.Angles(0, 0, math.rad(90))
+		ring.CFrame = CFrame.new(payload.position + Vector3.new(0, 0.8, 0))
+			* CFrame.Angles(0, 0, math.rad(90))
 		ring.Anchored = true
 		ring.CanCollide = false
 		ring.CanQuery = false
@@ -319,52 +423,82 @@ function FeedbackController.init(): ()
 		end)
 	end)
 
-	Remotes.get("WorldEventPulse").OnClientEvent:Connect(function(payload: Remotes.WorldEventPulsePayload)
-		local ring = Instance.new("Part")
-		ring.Name = "WorldEventPulseRing"
-		ring.Shape = Enum.PartType.Cylinder
-		ring.Anchored = true
-		ring.CanCollide = false
-		ring.CanQuery = false
-		ring.Material = Enum.Material.Neon
-		ring.Color = payload.color
-		ring.Parent = Workspace
+	Remotes.get("WorldEventPulse").OnClientEvent
+		:Connect(function(payload: Remotes.WorldEventPulsePayload)
+			local ring = Instance.new("Part")
+			ring.Name = "WorldEventPulseRing"
+			ring.Shape = Enum.PartType.Cylinder
+			ring.Anchored = true
+			ring.CanCollide = false
+			ring.CanQuery = false
+			ring.Material = Enum.Material.Neon
+			ring.Color = payload.color
+			ring.Parent = Workspace
 
-		if payload.kind == "MeteorWarn" then
-			ring.Size = Vector3.new(0.4, payload.radius * 2, payload.radius * 2)
-			ring.CFrame = CFrame.new(payload.position) * CFrame.Angles(0, 0, math.rad(90))
-			ring.Transparency = 0.45
-			task.delay(2.2, function()
-				if ring.Parent then
+			if payload.kind == "MeteorWarn" then
+				ring.Size = Vector3.new(0.4, payload.radius * 2, payload.radius * 2)
+				ring.CFrame = CFrame.new(payload.position) * CFrame.Angles(0, 0, math.rad(90))
+				ring.Transparency = 0.45
+				task.delay(2.2, function()
+					if ring.Parent then
+						ring:Destroy()
+					end
+				end)
+			elseif payload.kind == "MeteorImpact" or payload.kind == "TitanCollapse" then
+				FeedbackController.playSfx("TITAN_IMPACT")
+				FeedbackController.shake(0.8, 0.55)
+				ring.Size = Vector3.new(0.5, 6, 6)
+				ring.CFrame = CFrame.new(payload.position) * CFrame.Angles(0, 0, math.rad(90))
+				ring.Transparency = 0.2
+				local tw = TweenService:Create(ring, TweenInfo.new(0.65), {
+					Size = Vector3.new(0.4, payload.radius * 2.5, payload.radius * 2.5),
+					Transparency = 1,
+				})
+				tw:Play()
+				tw.Completed:Connect(function()
 					ring:Destroy()
+				end)
+			elseif payload.kind == "ReactorShockwave" then
+				FeedbackController.playSfx("REACTOR_PULSE")
+				FeedbackController.shake(0.45, 0.35)
+				ring.Size = Vector3.new(0.6, 8, 8)
+				ring.CFrame = CFrame.new(payload.position) * CFrame.Angles(0, 0, math.rad(90))
+				ring.Transparency = 0.2
+				local tw = TweenService:Create(ring, TweenInfo.new(0.9), {
+					Size = Vector3.new(0.4, payload.radius * 2, payload.radius * 2),
+					Transparency = 1,
+				})
+				tw:Play()
+				tw.Completed:Connect(function()
+					ring:Destroy()
+				end)
+			else
+				ring:Destroy()
+			end
+		end)
+
+	local function _connectHazardDeathFx(remote: Instance): ()
+		if remote:IsA("RemoteEvent") then
+			remote.OnClientEvent:Connect(function(kind: unknown)
+				local kindStr = if type(kind) == "string" then kind else "LAVA"
+				FeedbackController.triggerHazardDeathFeedback(kindStr)
+			end)
+		end
+	end
+
+	local remotesFolder = ReplicatedStorage:FindFirstChild("Remotes")
+	if remotesFolder then
+		local existingHazard = remotesFolder:FindFirstChild("HazardDeathFx")
+		if existingHazard then
+			_connectHazardDeathFx(existingHazard)
+		else
+			remotesFolder.ChildAdded:Connect(function(child: Instance)
+				if child.Name == "HazardDeathFx" then
+					_connectHazardDeathFx(child)
 				end
 			end)
-		elseif payload.kind == "MeteorImpact" or payload.kind == "TitanCollapse" then
-			FeedbackController.playSfx("TITAN_IMPACT")
-			FeedbackController.shake(0.8, 0.55)
-			ring.Size = Vector3.new(0.5, 6, 6)
-			ring.CFrame = CFrame.new(payload.position) * CFrame.Angles(0, 0, math.rad(90))
-			ring.Transparency = 0.2
-			local tw = TweenService:Create(ring, TweenInfo.new(0.65), { Size = Vector3.new(0.4, payload.radius * 2.5, payload.radius * 2.5), Transparency = 1 })
-			tw:Play()
-			tw.Completed:Connect(function()
-				ring:Destroy()
-			end)
-		elseif payload.kind == "ReactorShockwave" then
-			FeedbackController.playSfx("REACTOR_PULSE")
-			FeedbackController.shake(0.45, 0.35)
-			ring.Size = Vector3.new(0.6, 8, 8)
-			ring.CFrame = CFrame.new(payload.position) * CFrame.Angles(0, 0, math.rad(90))
-			ring.Transparency = 0.2
-			local tw = TweenService:Create(ring, TweenInfo.new(0.9), { Size = Vector3.new(0.4, payload.radius * 2, payload.radius * 2), Transparency = 1 })
-			tw:Play()
-			tw.Completed:Connect(function()
-				ring:Destroy()
-			end)
-		else
-			ring:Destroy()
 		end
-	end)
+	end
 end
 
 return FeedbackController

@@ -1,0 +1,96 @@
+# SCRAP TITAN — Frontpage Design Bible (Overhaul 54+)
+
+> **Purpose:** Strategic product, retention, monetization, and world-architecture blueprint aligning **SCRAP TITAN** with the **Top-10 Roblox 2026 Frontpage Benchmarks**. Designed as the North Star for UI/UX, 5-zone world expansion, onboarding, and live-ops systems.
+
+---
+
+## 1. Top-10 Roblox 2026 Market Benchmark
+
+| # | Title | Primary CCU Drivers | Core Loop | Retention Hooks | Monetization Model | Game-Feel & Design Lessons for SCRAP TITAN |
+|---|---|---|---|---|---|---|
+| 1 | **Brookhaven RP** | Zero-friction social sandbox, instant spawn-to-action, low-end device performance, roleplay identity | Spawn → Pick house/vehicle/avatar → Socialize & improvise stories | Social gravity (friends join friends), frequent free map/prop drops, zero paywall on core RP | Cosmetic/convenience passes (Premium, Music, Estates, Speed) — no P2W | **Instant 0–5s clarity:** Player spawns directly facing the action with zero modal walls; visible social status (Hangar/Exo-Cutter/Monument) drives organic flex. |
+| 2 | **Grow a Garden** | Hyper-legible AFK + active hybrid loop, weather/mutation RNG excitement, massive viral gifting | Plant → Wait/Water → Weather mutates crop → Harvest & sell → Reinvest | Offline/idle progression + timed weather events + rare mutation FOMO | Seed/gear skips, storage/plot boosts, gifted packs | **Mutation & Weather Dopamine:** Visible rare mutations (e.g., Golden/Solar/Abyssal scrap) and server-wide weather-hazard synergies create clippable "jackpot" moments. |
+| 3 | **Blox Fruits** | Power fantasy progression, iconic fruit/ability collection, sea-to-sea zone mastery | Grind mobs/bosses → Unlock/awaken abilities → Raid/PvP → Advance Sea | Multi-tier zone progression, mastery levels, rare boss/stock drops | Perm Fruits, 2x Mastery/Money/Drop passes, fruit notifier | **Zone-Gated Power Fantasy:** Moving from Rust Canyon to Abyssal Titan Graveyard must feel like a tangible power & gear escalation, not just bigger HP numbers. |
+| 4 | **Murder Mystery 2** | 2–3 minute high-tension rounds, crisp asymmetric roles, high-status knife/gun trading economy | Queue → Short tense round → Earn coins/XP → Unbox/Trade rare skins | Fast round cadence ("one more round"), collectible rarity prestige | Unbox crates, godly bundles, radio/elite passes | **Crisp Round Tension & Trading:** Short extraction/boss windows with high-visibility rare drops (`IndexModal` + `TradeModal`) fuel long-tail economy retention. |
+| 5 | **Adopt Me!** | Emotional attachment, neon/mega-neon collection crafting, thriving player-driven trading hub | Care/task → Age pets → Fuse Neon/Mega → Trade & decorate | Daily streaks, weekly rotating eggs/events, social trading plaza | VIP, pet slots, event bundles, potions | **Fusion & Companion Loop:** `CompanionDroneService` + `DockDroneLandingPad` should mirror pet-fusion excitement (combining salvaged cores into upgraded/mutated drones). |
+| 6 | **99 Nights in the Forest** | Co-op survival dread, escalating nightly threat curve, shared base/campfire defense | Gather by day → Upgrade camp → Survive escalating nights → Rescue/Explore | Shared team tension, milestone night targets (Day 10/50/99), replayable runs | Revives, starter kits, class unlocks, cosmetic skins | **Lethal Risk & Co-op Lifeline:** `OVERLOAD` / extraction phases need genuine "get back to the pod before collapse" dread where teammates (`CoopExtractionService`) materially save runs. |
+| 7 | **RIVALS** | Snappy 1v1–5v5 movement/gunplay, instant rematch flow, clean competitive UI | Matchmake → Fast round → Wager/Streak → Unlock & skin weapons | Win-streak flex, ranked/contract mastery, zero downtime between fights | Weapon wraps, finishers, bundle packs (skill-first balance) | **Tactile Feedback & Zero Downtime:** Hitstop, crisp audio cues (`AudioEngineController`), instant `CUT [E]` / `BOOST [SHIFT]` responsiveness, and zero dead time between Titans. |
+| 8 | **Jujutsu Shenanigans** | Destructible environment spectacle, skill-expressive combos, chaotic physics comedy | Fight → Land combo/domain → Shatter terrain → Respawn in 2s | Mechanical skill ceiling, viral physics/destruction clips, character variety | Early-access chars, emotes, kill effects, VIP | **Destructible Mech Spectacle:** Armor plates shearing off, sparks, physics debris (`MAX_DEBRIS_SHARDS`), and `Finisher-Chain` executions make every takedown feel cinematic. |
+| 9 | **Pet Simulator 99** | Relentless micro-dopamine (numbers popping, breakables shattering, auto-collect magnet) | Break objects → Magnet loot → Hatch/Upgrade → Unlock next zone gate | Satisfying audio-visual pop, Mastery trees, clan/server-wide boosts | Auto-farm, extra equip slots, luck/huge hunter passes | **Juice & Vacuum Satisfaction:** `MAGNET [F]` pulling glowing scrap chunks into the player with escalating pitch ticks (`AudioEngineController`) delivers instant micro-dopamine. |
+| 10 | **Fisch** | Chill-yet-exciting RNG collection, zone/weather/rod synergies, Bestiary completionism | Cast → Timing minigame → Catch mutated fish → Appraise/Sell → Upgrade rod | Bestiary/Codex 100% completion, server luck events, rare mutation hunting | Luck totems, boat/appraise passes, cosmetic bobbers/skins | **Codex & Tool Identity:** `Weekly Mutation Mastery Codex` + visible **Exo-Cutter** upgrades give collectors a clear 100%-completion treadmill across zones and hazards. |
+
+### Cross-Benchmark Synthesis: 5 Non-Negotiable Frontpage Rules
+1. **0–5 Second Visual Readability:** Every HUD element (`MainHud`, `MinimapHud`) and 3D landmark (`HubMasterControlArch`, `TitanCoreExtractionPod`) must communicate "what do I cut, where do I extract, what did I earn" without reading a paragraph.
+2. **Tactile Micro-Juice:** Every `CUT [E]`, weakpoint shatter, and `MAGNET [F]` vacuum pulse needs synchronized hitstop, camera impulse, pitch-escalating SFX, and crisp damage/scrap popups.
+3. **Visible Server Social Proof:** Players must *see* other players' progression in the world (Tier-5 Exo-Cutters, glowing `CompanionDrone`s, `ScrapTitanMonumentStatue` buffs, `BazaarHoloLeaderboard`, and Titan Hangar bay status).
+4. **Risk-Weighted Extraction:** Safe farming keeps casuals comfortable; pushing deeper zones or staying during `OVERLOAD` / `MagneticSurge` multiplies rewards **only if you extract alive**.
+5. **Fair, High-Status Monetization:** Never lock core movement or combat viability behind paywalls. Monetize **speed/convenience** (extra Drone slot, Auto-Magnet radius, 2× Mastery XP), **cosmetics** (Exo-Cutter skins, Finisher VFX, Dock themes), and **server-wide social flex** (Server Luck/Overdrive Totems).
+
+---
+
+## 2. SCRAP TITAN — 1-Sentence Hook & USP
+
+### 1-Sentence Hook
+> **"Slice towering mechanical Titans apart piece-by-piece with your Exo-Cutter, vacuum high-value mutated cores under lethal Overload collapse timers, and flex your server-wide Titan Hangar & Drone fleet in the Salvage Citadel."**
+
+### Core USP Pillars
+1. **Tactile Physical Mech Dismantling:** Titans are not static HP sponges—players grapple/boost (`SHIFT`), sever physical armor plates and Weakpoints (`CUT [E]`), trigger `ShieldBreak` & `RailgunOvercharge`, and vacuum flying physics scrap (`MAGNET [F]`).
+2. **Lethal Extraction Risk (`OVERLOAD` & Zone Depth):** Salvage stays "Volatile" until banked at a `TitanCoreExtractionPod` or carried back through `PitEmergencyCatwalkGate`s. Staying one more cut during `MagneticSurge` or reactor meltdown risks losing unbanked cargo for massive multipliers.
+3. **Visible Server-Wide Titan Hangar & Exo-Cutter Progression:** Every player's Dock (`DockUpgradeWorkbench`, `DockDroneLandingPad_1..12`, `DockScrapConveyorChute_1..12`) and Exo-Cutter silhouette physically evolve in the shared hub, turning personal progression into live server spectacle.
+
+---
+
+## 3. Addictive Core Loop (0–30s → 10m → 10h+)
+
+```
+[0–30s Instant Hook] ──▶ [10m Zone Extraction Run] ──▶ [10h+ Meta & Live-Ops]
+  Spawn facing Titan       Push Zones 1→4 for rare       Mutation Mastery Codex
+  1st Cut & Magnet Pop     Volatile Scrap & Weakpoints   Boss-Rush (Tier 3→4→5)
+  Instant Dock Bank        Extract before OVERLOAD       Prestige Monument & Trading
+```
+
+### A. 0–30 Seconds: Instant Dopamine Onboarding
+* **0–5s:** Player spawns in the **Salvage Citadel Hub** directly aligned with `HubMasterControlArch` and a live **Training/Tier-1 Titan** (`MK1_RostKrake`) already taking sparks in the adjacent **Rust Canyon** pit. Zero blocking popups.
+* **5–15s:** Diegetic world beam + `TutorialBanner` points to the glowing Weakpoint: *"HOLD `[E]` TO CUT ARMOR"*. First cut shears off a physical plate with hitstop, `MAX_DEBRIS_SHARDS` burst, and loud metallic crunch.
+* **15–25s:** Prompt flashes *"PRESS `[F]` TO MAGNET SCRAP"*. Vacuuming 5–8 glowing chunks triggers escalating pitch chimes and fills the backpack bar.
+* **25–30s:** Step onto the nearest `TitanCoreExtractionPod` / `DockScrapConveyorChute` → instant Cash + XP cascade, first `ContractTerminal` micro-quest auto-completes, and **Exo-Cutter Mk.II** preview lights up on `DockUpgradeWorkbench`.
+
+### B. 10-Minute Session Loop: 5-Zone Risk-vs-Reward Extraction
+1. **Prep in Salvage Citadel (30–60s):** Grab a live contract at `BazaarContractTerminal`, check `Bazaar Flash-Deal` kiosk, deploy `CompanionDrone`, and trigger `MonumentPrestige` buff if active.
+2. **Deploy & Dismantle (4–6m):** Enter Zone 1–4 based on Exo-Cutter Tier. Break shields (`TitanOverloadShieldGen`), chain aerial weakpoints (`MAX AERIAL ×3`), and trigger `SynergyOverdrive` with nearby players.
+3. **Escalation & Greed Check (2–3m):** Titan enters `OVERLOAD` / `MagneticSurge`. Drop rates & Mutation odds spike (+25% to +100%), but hazards (`PitMagneticArcCoil`, thermal vents, void pulls) threaten a wipe that drops **unbanked Volatile Scrap**.
+4. **Extract & Bank (1m):** Dash via `PitEmergencyJumpPad` + `BOOST [SHIFT]` to an active `TitanCoreExtractionPod` or Citadel conveyor gate. Banked loot feeds Cash, Season Pass XP, and `DockTrophyService` displays.
+
+### C. 10-Hour+ Meta, Boss-Rush, Prestige & Fair Monetization
+* **Weekly Mutation Mastery Codex:** Hunting specific weather/hazard-mutated Titan parts (e.g., *Storm-Charged*, *Molten-Forged*, *Void-Etched*, *Solar-Tempered*) across all 5 Titan archetypes unlocks permanent passive perks and Exo-Cutter cosmetic shaders.
+* **Hourly Replayable Boss-Rush:** Server-wide event spawning back-to-back **Tier 3 → Tier 4 (`MK4_AbyssalJuggernaut`) → Tier 5 (`MK5_SolarBehemoth`)** Titans with server-wide `BossRushBanner` coordination and exclusive Monument titles.
+* **Prestige & Titan Hangar Flex:** Resetting high-tier scrap mastery at the `Prestige Season Terminal` upgrades the player's **Monument Pedestal**, **Hangar Bay**, and **Drone Fleet** (up to 12 `DockDroneLandingPad`s).
+* **Fair Gamepasses & Cosmetics:**
+  * *Convenience (Non-P2W):* **Dual-Core Magnet** (+35% pull radius), **Extra Drone Bay** (+1 active companion), **2× Mastery XP**, **VIP Dock Lounge** (fast-travel + 10% Bazaar discount).
+  * *Cosmetics & Social:* **Exo-Cutter Plasma Skins**, **Finisher-Chain VFX Packs**, **Server Overdrive Beacon** (server-wide +25% Mutation Luck for 15m—drives social applause and viral retention).
+
+---
+
+## 4. 5-Zone Map Blueprint
+
+```
+                  [ SALVAGE CITADEL HUB (Safe Zone) ]
+                  Dock Bays | Bazaar | Monument | Telemetry
+                                  │
+         ┌────────────────────────┼────────────────────────┐
+         ▼                        ▼                        ▼
+[Z1: RUST CANYON] ──▶ [Z2: MOLTEN FOUNDRY] ──▶ [Z3: HIGH-VOLTAGE REACTOR]
+ (Tier 1–2 / Safe)      (Tier 2–3 / Thermal)      (Tier 3–4 / Magnetic)
+                                                           │
+                                                           ▼
+                                              [Z4: ABYSSAL TITAN GRAVEYARD]
+                                                (Tier 4–5 / Void & Solar)
+```
+
+| Zone | Target Tier & Exo-Cutter Gate | Visual Identity & Key Landmarks | Primary Hazards & Synergies | Extraction & Risk Profile |
+|---|---|---|---|---|
+| **Hub: Salvage Citadel** | All Players (Safe Zone) | Elevated industrial fortress overlooking the pits. Houses `HubMasterControlArch`, `DockUpgradeWorkbench`, `DockDroneLandingPad_1..12`, `DockScrapConveyorChute_1..12`, `BazaarContractTerminal`, `BazaarHoloLeaderboard`, `ScrapTitanMonumentStatue`. | Zero combat damage. Active `MonumentBuffUntil` (+15% Cash / +10% Salvage Speed) & `Bazaar Flash-Deal` live-ops rotation. | **Instant Bank:** Walking onto Dock chutes banks cargo safely; `ArenaTelemetryConsole` shows live threat/loot across all 4 combat zones. |
+| **Zone 1: Rust Canyon** | **Tier 1–2** (`MK1_RostKrake`, `MK2_UhrwerkEngel`) · Starter Cutter | Sun-baked red-ochre scrap gorge, rusted girders, `ArenaSkyCraneBoom_1..2`, accessible `PitEmergencyJumpPad`s, wide sightlines. | Mild `OVERLOAD` shockwaves; teaches Weakpoint cutting, `MAGNET [F]`, and `ShieldBreak` (+20% dmg) without punishing wipes. | **Low Risk (1.0× Loot):** 4 permanent `TitanCoreExtractionPod`s on canyon rim; 10% Volatile loss on death. |
+| **Zone 2: Molten Foundry** | **Tier 2–3** (`MK2_UhrwerkEngel`, `MK3_AbyssalColossus`) · Mk.II+ Cutter | Blast-furnace catwalks, `TitanCoolingTower_1..2`, `TitanDebrisCrusher`, flowing slag channels, amber/orange PBR glow. | Periodic slag surges & overheating catwalks; **Thermal-Synergy** grants *Molten-Forged* scrap mutations if cut near active vents. | **Medium Risk (1.5× Loot):** Extraction pods cycle on 45s cooling windows; 25% Volatile loss on death. |
+| **Zone 3: High-Voltage Reactor Core** | **Tier 3–4** (`MK3_AbyssalColossus`, `MK4_AbyssalJuggernaut`) · Mk.III+ Cutter | Vertical cylindrical turbine chamber, `PitRailgunCapacitorBank_West/East`, `PitMagneticArcCoil_1..4`, `PitAerialRingPylon_1..4`. | `MagneticSurge` (`Idle → Charging → Surge`) electrifies floor plates while granting **+20% Aerial/Catwalk Damage** (`SynergyOverdrive` heaven). | **High Risk (2.25× Loot):** Pods lock during `"Surge"` and unlock for 20s burst extraction; 50% Volatile loss on death. |
+| **Zone 4: Abyssal Titan Graveyard** | **Tier 4–5** (`MK4_AbyssalJuggernaut`, `MK5_SolarBehemoth`) · Mk.IV+ Cutter | Colossal sunken Titan ribs, `ScrapTitanApexTrophyCore`, void-lit monoliths, extreme verticality for grapple/boost chains. | **Endgame Special Attacks:** Void-Sog & Solar-Flare Sweeps with Counter-Nodes (`EndgameAttackBanner`), multi-shield generators (`+45%` max Weakpoint Core bonus). | **Lethal Risk (3.5×+ Loot):** Single high-priority `Core Extraction Pod` spawns per phase collapse; 75% Volatile loss on death—high-stakes co-op lifeline essential. |

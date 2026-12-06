@@ -9,6 +9,7 @@ local Workspace = game:GetService("Workspace")
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local TitanConfig = require(Shared:WaitForChild("config"):WaitForChild("TitanConfig"))
 local Remotes = require(Shared:WaitForChild("network"):WaitForChild("Remotes"))
+local FeedbackController = require(script.Parent:WaitForChild("FeedbackController"))
 
 local CutterController = {}
 
@@ -17,6 +18,8 @@ local _keyCutting = false
 local _mobileCutting = false
 local _currentTarget: BasePart? = nil
 local _lastCutSent = 0
+local _hitComboCount = 0
+local _lastHitComboTime = 0
 local _highlight: Highlight? = nil
 
 local HEAT_RISE_PER_SEC = 24
@@ -183,6 +186,7 @@ local function _tryTriggerOverdrive(): ()
 	end
 	if _heat >= SWEETSPOT_MIN and _heat <= SWEETSPOT_MAX then
 		Remotes.get("CutterOverdrive"):FireServer()
+		FeedbackController.impactPunch(1.15)
 		_heat = math.max(0, _heat - OVERDRIVE_HEAT_DROP)
 		_flashUntil = now + 1.1
 		_flashText = "OVERDRIVE 3×!"
@@ -347,6 +351,14 @@ function CutterController.init(): ()
 		if now >= _jamUntil and (_keyCutting or _mobileCutting) and target then
 			if now - _lastCutSent >= TitanConfig.CUT_COOLDOWN then
 				_lastCutSent = now
+				if now - _lastHitComboTime > 2.5 then
+					_hitComboCount = 1
+				else
+					_hitComboCount += 1
+				end
+				_lastHitComboTime = now
+				FeedbackController.impactPunch(0.45)
+				FeedbackController.playComboHitSfx(_hitComboCount)
 				cutRemote:FireServer(target)
 			end
 		end

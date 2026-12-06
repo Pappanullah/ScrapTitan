@@ -122,6 +122,9 @@ AssetRegistry.NAMES = table.freeze({
 	BazaarMutationCodexWall = "BazaarMutationCodexWall",
 	AbyssalMutationVat = "AbyssalMutationVat",
 	ScrapTitanOverlordBanner = "ScrapTitanOverlordBanner",
+	RustCanyonMechHand = "RustCanyonMechHand",
+	MoltenFoundryCrucible = "MoltenFoundryCrucible",
+	AbyssalTitanRibArch = "AbyssalTitanRibArch",
 })
 
 export type CloneVisualOptions = {
@@ -147,7 +150,12 @@ function AssetRegistry.has(name: string): boolean
 	return folder:FindFirstChild(name) ~= nil
 end
 
-local function _configureParts(root: Instance, anchored: boolean, canCollide: boolean, color: Color3?): ()
+local function _configureParts(
+	root: Instance,
+	anchored: boolean,
+	canCollide: boolean,
+	color: Color3?
+): ()
 	if root:IsA("BasePart") then
 		root.Anchored = anchored
 		root.CanCollide = canCollide
@@ -166,7 +174,12 @@ local function _configureParts(root: Instance, anchored: boolean, canCollide: bo
 	end
 end
 
-function AssetRegistry.cloneVisual(name: string, cf: CFrame, parent: Instance, opts: CloneVisualOptions?): Instance?
+function AssetRegistry.cloneVisual(
+	name: string,
+	cf: CFrame,
+	parent: Instance,
+	opts: CloneVisualOptions?
+): Instance?
 	local folder = AssetRegistry.getFolder()
 	if not folder then
 		return nil
@@ -201,7 +214,11 @@ function AssetRegistry.cloneVisual(name: string, cf: CFrame, parent: Instance, o
 	return clone
 end
 
-function AssetRegistry.attachVisualToPart(name: string, hostPart: BasePart, opts: CloneVisualOptions?): Instance?
+function AssetRegistry.attachVisualToPart(
+	name: string,
+	hostPart: BasePart,
+	opts: CloneVisualOptions?
+): Instance?
 	local folder = AssetRegistry.getFolder()
 	if not folder then
 		return nil
@@ -251,7 +268,12 @@ function AssetRegistry.attachVisualToPart(name: string, hostPart: BasePart, opts
 	return clone
 end
 
-function AssetRegistry.attachToHand(name: string, hand: BasePart, offsetCF: CFrame, parent: Instance): Instance?
+function AssetRegistry.attachToHand(
+	name: string,
+	hand: BasePart,
+	offsetCF: CFrame,
+	parent: Instance
+): Instance?
 	local folder = AssetRegistry.getFolder()
 	if not folder then
 		return nil

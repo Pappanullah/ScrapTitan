@@ -3,12 +3,12 @@ tags: [client, controller]
 layer: client
 status: active
 source: src/client/controllers/LightingController.luau
-loc: 640
+loc: 848
 ---
 
 # LightingController
 
-> **Layer:** Client Controller | **Source:** `src/client/controllers/LightingController.luau` | **LOC:** 640 | **Dashboard:** [[00_Dashboard]]
+> **Layer:** Client Controller | **Source:** `src/client/controllers/LightingController.luau` | **LOC:** 848 | **Dashboard:** [[00_Dashboard]]
 
 ## Dependencies (`require`)
 
@@ -35,5 +35,6 @@ loc: 640
 - `LightingController.setLowGfx()`
 - `LightingController.setOverloadMode()`
 - `LightingController.setAlarmMode()`
+- `LightingController.getCurrentZone()`
 - `LightingController.init()`
 

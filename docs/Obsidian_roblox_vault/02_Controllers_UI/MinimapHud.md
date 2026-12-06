@@ -3,12 +3,12 @@ tags: [client, ui]
 layer: client
 status: active
 source: src/client/ui/MinimapHud.luau
-loc: 257
+loc: 325
 ---
 
 # MinimapHud
 
-> **Layer:** Client UI Module | **Source:** `src/client/ui/MinimapHud.luau` | **LOC:** 257 | **Dashboard:** [[00_Dashboard]]
+> **Layer:** Client UI Module | **Source:** `src/client/ui/MinimapHud.luau` | **LOC:** 325 | **Dashboard:** [[00_Dashboard]]
 
 ## Dependencies (`require`)
 

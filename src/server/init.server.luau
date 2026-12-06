@@ -16,6 +16,9 @@ local MonetizationService = require(ServicesFolder:WaitForChild("MonetizationSer
 local CoreAlarmService = require(ServicesFolder:WaitForChild("CoreAlarmService"))
 local AnomalyService = require(ServicesFolder:WaitForChild("AnomalyService"))
 local WorldBuilderService = require(ServicesFolder:WaitForChild("WorldBuilderService"))
+local WorldZonesService = require(ServicesFolder:WaitForChild("WorldZonesService"))
+local WorldHazardBoundaryService =
+	require(ServicesFolder:WaitForChild("WorldHazardBoundaryService"))
 local NpcHubService = require(ServicesFolder:WaitForChild("NpcHubService"))
 local WorldEventService = require(ServicesFolder:WaitForChild("WorldEventService"))
 local CrawlerAiService = require(ServicesFolder:WaitForChild("CrawlerAiService"))
@@ -87,6 +90,8 @@ end)
 
 PbrMaterialService.init()
 WorldBuilderService.init()
+WorldZonesService.init()
+WorldHazardBoundaryService.init()
 NpcHubService.init()
 WorldEventService.init()
 CrawlerAiService.init()
@@ -136,4 +141,10 @@ FinisherChainService.init()
 FlashDealService.init()
 MutationMasteryService.init()
 
-print(string.format("[ScrapTitan/Server] %s v%s — Overhaul 53 Mutation Mastery Codex, 11-Check Lune Suite, Luau-LSP Sweep & 110 Blender Assets bereit.", GameInfo.NAME, GameInfo.VERSION))
+print(
+	string.format(
+		"[ScrapTitan/Server] %s v%s — Overhaul 54 World Zones, Lethal Hazard Kill-Volumes & 100%% Escape-Proof Perimeter bereit.",
+		GameInfo.NAME,
+		GameInfo.VERSION
+	)
+)

@@ -1,5 +1,6 @@
 --!strict
 
+local CollectionService = game:GetService("CollectionService")
 local HttpService = game:GetService("HttpService")
 local MaterialService = game:GetService("MaterialService")
 local Players = game:GetService("Players")
@@ -10,6 +11,7 @@ local Workspace = game:GetService("Workspace")
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local AsphaltAudioAssets = require(Shared:WaitForChild("config"):WaitForChild("AsphaltAudioAssets"))
 local AssetRegistry = require(Shared:WaitForChild("config"):WaitForChild("AssetRegistry"))
+local Remotes = require(Shared:WaitForChild("network"):WaitForChild("Remotes"))
 local TitanConfig = require(Shared:WaitForChild("config"):WaitForChild("TitanConfig"))
 
 local AuctionService = require(script.Parent:WaitForChild("AuctionService"))
@@ -31,6 +33,7 @@ local ToolVisualService = require(script.Parent:WaitForChild("ToolVisualService"
 local WeatherService = require(script.Parent:WaitForChild("WeatherService"))
 local WorldBuilderService = require(script.Parent:WaitForChild("WorldBuilderService"))
 local WorldEventService = require(script.Parent:WaitForChild("WorldEventService"))
+local WorldHazardBoundaryService = require(script.Parent:WaitForChild("WorldHazardBoundaryService"))
 
 local AdminTestService = {}
 
@@ -68,7 +71,11 @@ local function _handleCommand(player: Player, rawMsg: string): ()
 			elseif arg == "mk5" then "MK5_SolarBehemoth"
 			else nil
 		TitanSpawnerService.spawnTitan(classId)
-		PlayerDataService.sendToast(player, "QA: Titan gespawnt (" .. (arg or "random") .. ")", Color3.fromRGB(0, 235, 255))
+		PlayerDataService.sendToast(
+			player,
+			"QA: Titan gespawnt (" .. (arg or "random") .. ")",
+			Color3.fromRGB(0, 235, 255)
+		)
 	elseif cmd == "/startevent" then
 		local evId: any = if arg == "blackout"
 			then "BlackoutFog"
@@ -77,16 +84,28 @@ local function _handleCommand(player: Player, rawMsg: string): ()
 			elseif arg == "overload" then "ReactorOverload"
 			else nil
 		WorldEventService.startEvent(evId)
-		PlayerDataService.sendToast(player, "QA: World-Event gestartet (" .. (arg or "random") .. ")", Color3.fromRGB(255, 200, 70))
+		PlayerDataService.sendToast(
+			player,
+			"QA: World-Event gestartet (" .. (arg or "random") .. ")",
+			Color3.fromRGB(255, 200, 70)
+		)
 	elseif cmd == "/startauction" then
 		AuctionService.startAuction()
-		PlayerDataService.sendToast(player, "QA: Schwarzmarkt-Auktion gestartet!", Color3.fromRGB(205, 110, 255))
+		PlayerDataService.sendToast(
+			player,
+			"QA: Schwarzmarkt-Auktion gestartet!",
+			Color3.fromRGB(205, 110, 255)
+		)
 	elseif cmd == "/givecash" then
 		local amount = math.clamp(math.floor(tonumber(arg) or 5000), 1, 10000000)
 		PlayerDataService.addCash(player, amount)
 		PlayerDataService.sync(player)
 		DataService.savePlayer(player)
-		PlayerDataService.sendToast(player, string.format("QA: +$%d Cash hinzugefügt!", amount), Color3.fromRGB(110, 255, 145))
+		PlayerDataService.sendToast(
+			player,
+			string.format("QA: +$%d Cash hinzugefügt!", amount),
+			Color3.fromRGB(110, 255, 145)
+		)
 	elseif cmd == "/givecore" then
 		local session = PlayerDataService.ensureSession(player)
 		local coreType = arg or "abyssal"
@@ -125,7 +144,11 @@ local function _handleCommand(player: Player, rawMsg: string): ()
 		CarryService.updateCarryVisuals(player)
 		CarryService.recalculateWalkSpeed(player)
 		PlayerDataService.sync(player)
-		PlayerDataService.sendToast(player, string.format("QA: %s (+$%d/s) erhalten!", name, passive), col)
+		PlayerDataService.sendToast(
+			player,
+			string.format("QA: %s (+$%d/s) erhalten!", name, passive),
+			col
+		)
 	elseif cmd == "/resetprofile" then
 		local session = PlayerDataService.ensureSession(player)
 		session.cash = 0
@@ -157,7 +180,11 @@ local function _handleCommand(player: Player, rawMsg: string): ()
 		CarryService.recalculateWalkSpeed(player)
 		DataService.savePlayer(player)
 		PlayerDataService.sync(player)
-		PlayerDataService.sendToast(player, "Profil für QA-Test zurückgesetzt!", Color3.fromRGB(255, 140, 90))
+		PlayerDataService.sendToast(
+			player,
+			"Profil für QA-Test zurückgesetzt!",
+			Color3.fromRGB(255, 140, 90)
+		)
 	elseif cmd == "/smoketest" then
 		if not RunService:IsStudio() then
 			return
@@ -166,7 +193,11 @@ local function _handleCommand(player: Player, rawMsg: string): ()
 		if passed then
 			PlayerDataService.sendToast(player, "QA: O33_SMOKE_PASS", Color3.fromRGB(110, 255, 145))
 		else
-			PlayerDataService.sendToast(player, "QA: O33_SMOKE_FAIL (siehe Output)", Color3.fromRGB(255, 95, 95))
+			PlayerDataService.sendToast(
+				player,
+				"QA: O33_SMOKE_FAIL (siehe Output)",
+				Color3.fromRGB(255, 95, 95)
+			)
 		end
 	end
 end
@@ -221,34 +252,93 @@ function AdminTestService.runCombatLoopSmokeTest(player: Player): boolean
 	end
 
 	local ok, err = pcall(function()
-		assert(type(SalvageService.extendAerialWindow) == "function", "SalvageService.extendAerialWindow fehlt")
-		assert(type(OverloadPhaseService.setForcedOverload) == "function", "OverloadPhaseService.setForcedOverload fehlt")
-		assert(type(OverloadPhaseService.isActive) == "function", "OverloadPhaseService.isActive fehlt")
-		assert(type(WorldBuilderService.setResonanceNodesActive) == "function", "WorldBuilderService.setResonanceNodesActive fehlt")
-		assert(type(setFloodlight) == "function", "WorldBuilderService.setArenaFloodlightMode fehlt")
-		assert(type(updatePylons) == "function", "WorldBuilderService.updateArenaStatusPylons fehlt")
-		assert(type(setCapacitorState) == "function", "WorldBuilderService.setRailgunCapacitorState fehlt")
-		assert(type(triggerPodPulse) == "function", "WorldBuilderService.triggerCoreExtractionPodPulse fehlt")
-		assert(type(setShieldGenState) == "function", "WorldBuilderService.setShieldGeneratorState fehlt")
-		assert(type(setHazardSirensActive) == "function", "WorldBuilderService.setHazardSirensActive fehlt")
-		assert(type(setSteamManifoldState) == "function", "WorldBuilderService.setSteamManifoldState fehlt")
-		assert(type(SalvageService.isSynergyOverdriveActive) == "function", "SalvageService.isSynergyOverdriveActive fehlt")
-		assert(type(SalvageService.triggerSynergyOverdrive) == "function", "SalvageService.triggerSynergyOverdrive fehlt")
+		assert(
+			type(SalvageService.extendAerialWindow) == "function",
+			"SalvageService.extendAerialWindow fehlt"
+		)
+		assert(
+			type(OverloadPhaseService.setForcedOverload) == "function",
+			"OverloadPhaseService.setForcedOverload fehlt"
+		)
+		assert(
+			type(OverloadPhaseService.isActive) == "function",
+			"OverloadPhaseService.isActive fehlt"
+		)
+		assert(
+			type(WorldBuilderService.setResonanceNodesActive) == "function",
+			"WorldBuilderService.setResonanceNodesActive fehlt"
+		)
+		assert(
+			type(setFloodlight) == "function",
+			"WorldBuilderService.setArenaFloodlightMode fehlt"
+		)
+		assert(
+			type(updatePylons) == "function",
+			"WorldBuilderService.updateArenaStatusPylons fehlt"
+		)
+		assert(
+			type(setCapacitorState) == "function",
+			"WorldBuilderService.setRailgunCapacitorState fehlt"
+		)
+		assert(
+			type(triggerPodPulse) == "function",
+			"WorldBuilderService.triggerCoreExtractionPodPulse fehlt"
+		)
+		assert(
+			type(setShieldGenState) == "function",
+			"WorldBuilderService.setShieldGeneratorState fehlt"
+		)
+		assert(
+			type(setHazardSirensActive) == "function",
+			"WorldBuilderService.setHazardSirensActive fehlt"
+		)
+		assert(
+			type(setSteamManifoldState) == "function",
+			"WorldBuilderService.setSteamManifoldState fehlt"
+		)
+		assert(
+			type(SalvageService.isSynergyOverdriveActive) == "function",
+			"SalvageService.isSynergyOverdriveActive fehlt"
+		)
+		assert(
+			type(SalvageService.triggerSynergyOverdrive) == "function",
+			"SalvageService.triggerSynergyOverdrive fehlt"
+		)
 
 		-- Schritt 0: Workspace-Präsenzcheck (Overhaul 33 / 35 / 36 Props)
-		assert(workspace:FindFirstChild("DockBridgeSpan_1", true) ~= nil, "Workspace.DockBridgeSpan_1 fehlt")
-		assert(workspace:FindFirstChild("OverheadCableGantry_1", true) ~= nil, "Workspace.OverheadCableGantry_1 fehlt")
+		assert(
+			workspace:FindFirstChild("DockBridgeSpan_1", true) ~= nil,
+			"Workspace.DockBridgeSpan_1 fehlt"
+		)
+		assert(
+			workspace:FindFirstChild("OverheadCableGantry_1", true) ~= nil,
+			"Workspace.OverheadCableGantry_1 fehlt"
+		)
 		local telemetryConsole = workspace:FindFirstChild("ArenaTelemetryConsole", true)
 		assert(telemetryConsole ~= nil, "Workspace.ArenaTelemetryConsole fehlt")
 		local telemetryGui = telemetryConsole:FindFirstChild("TelemetryConsoleGui", true)
 		assert(
-			telemetryGui ~= nil and telemetryGui:IsA("SurfaceGui") and telemetryGui.LightInfluence == 0,
+			telemetryGui ~= nil
+				and telemetryGui:IsA("SurfaceGui")
+				and telemetryGui.LightInfluence == 0,
 			"TelemetryConsoleGui fehlt oder LightInfluence ~= 0"
 		)
-		assert(workspace:FindFirstChild("PitRailgunCapacitorBank_West", true) ~= nil, "Workspace.PitRailgunCapacitorBank_West fehlt")
-		assert(workspace:FindFirstChild("PitRailgunCapacitorBank_East", true) ~= nil, "Workspace.PitRailgunCapacitorBank_East fehlt")
-		assert(workspace:FindFirstChild("TelemetryHoloProjector", true) ~= nil, "Workspace.TelemetryHoloProjector fehlt")
-		assert(workspace:FindFirstChild("DockRepairGantry", true) ~= nil, "Workspace.DockRepairGantry fehlt")
+		assert(
+			workspace:FindFirstChild("PitRailgunCapacitorBank_West", true) ~= nil,
+			"Workspace.PitRailgunCapacitorBank_West fehlt"
+		)
+		assert(
+			workspace:FindFirstChild("PitRailgunCapacitorBank_East", true) ~= nil,
+			"Workspace.PitRailgunCapacitorBank_East fehlt"
+		)
+		assert(
+			workspace:FindFirstChild("TelemetryHoloProjector", true) ~= nil,
+			"Workspace.TelemetryHoloProjector fehlt"
+		)
+		assert(
+			workspace:FindFirstChild("DockRepairGantry", true) ~= nil,
+			"Workspace.DockRepairGantry fehlt"
+		)
 
 		-- Schritt 0b: Overhaul 37 Workspace-Präsenzcheck
 		assert(
@@ -314,11 +404,20 @@ function AdminTestService.runCombatLoopSmokeTest(player: Player): boolean
 			"Workspace.TitanDebrisCrusher fehlt"
 		)
 		setSteamManifoldState("Overdrive")
-		assert(SalvageService.triggerSynergyOverdrive("O39 Smoke Probe") == true, "triggerSynergyOverdrive fehlgeschlagen")
-		assert(SalvageService.isSynergyOverdriveActive() == true, "isSynergyOverdriveActive() ~= true")
+		assert(
+			SalvageService.triggerSynergyOverdrive("O39 Smoke Probe") == true,
+			"triggerSynergyOverdrive fehlgeschlagen"
+		)
+		assert(
+			SalvageService.isSynergyOverdriveActive() == true,
+			"isSynergyOverdriveActive() ~= true"
+		)
 		SalvageService.resetSynergyOverdrive()
 		setSteamManifoldState("Idle")
-		assert(SalvageService.isSynergyOverdriveActive() == false, "isSynergyOverdriveActive() nach Reset ~= false")
+		assert(
+			SalvageService.isSynergyOverdriveActive() == false,
+			"isSynergyOverdriveActive() nach Reset ~= false"
+		)
 
 		-- Schritt 0e: Overhaul 40 Workspace-Präsenzcheck & Drone-Pad-API-Probe
 		for i = 1, 2 do
@@ -343,9 +442,15 @@ function AdminTestService.runCombatLoopSmokeTest(player: Player): boolean
 			"Workspace.ScrapTitanMonumentStatue fehlt"
 		)
 		local getDronePads = (WorldBuilderService :: any).getDroneLandingPadPositions
-		assert(type(getDronePads) == "function", "WorldBuilderService.getDroneLandingPadPositions fehlt")
+		assert(
+			type(getDronePads) == "function",
+			"WorldBuilderService.getDroneLandingPadPositions fehlt"
+		)
 		local dronePads = getDronePads()
-		assert(type(dronePads) == "table" and #dronePads >= 1 and typeof(dronePads[1]) == "Vector3", "getDroneLandingPadPositions() ungültig")
+		assert(
+			type(dronePads) == "table" and #dronePads >= 1 and typeof(dronePads[1]) == "Vector3",
+			"getDroneLandingPadPositions() ungültig"
+		)
 
 		-- Schritt 0f: Overhaul 41 Tier 4-5 Endgame Titans & Core-Expose-Bonus (0 DataStore-Writes)
 		local mk1 = TitanConfig.TITAN_CLASSES.MK1_RostKrake
@@ -356,7 +461,10 @@ function AdminTestService.runCombatLoopSmokeTest(player: Player): boolean
 		assert(mk1 ~= nil and mk1.tier == 1, "TitanConfig MK1_RostKrake tier ~= 1")
 		assert(mk2 ~= nil and mk2.tier == 2, "TitanConfig MK2_UhrwerkEngel tier ~= 2")
 		assert(mk3 ~= nil and mk3.tier == 3, "TitanConfig MK3_AbyssalColossus tier ~= 3")
-		assert(mk4 ~= nil and mk4.tier == 4, "TitanConfig MK4_AbyssalJuggernaut fehlt oder tier ~= 4")
+		assert(
+			mk4 ~= nil and mk4.tier == 4,
+			"TitanConfig MK4_AbyssalJuggernaut fehlt oder tier ~= 4"
+		)
 		assert(mk4.rarityLabel == "LEGENDÄR (TIER IV)", "MK4 rarityLabel ungültig")
 		assert(mk4.accentColor == Color3.fromRGB(195, 75, 255), "MK4 accentColor ungültig")
 		assert(mk4.cashMultiplier > mk3.cashMultiplier, "MK4 cashMultiplier <= MK3")
@@ -366,28 +474,59 @@ function AdminTestService.runCombatLoopSmokeTest(player: Player): boolean
 		assert(mk5.cashMultiplier > mk4.cashMultiplier, "MK5 cashMultiplier <= MK4")
 
 		local endgameTierAttr = Workspace:GetAttribute("TitanEndgameTier")
-		assert(typeof(endgameTierAttr) == "number" and (endgameTierAttr :: number) >= 1, "Workspace.TitanEndgameTier fehlt")
+		assert(
+			typeof(endgameTierAttr) == "number" and (endgameTierAttr :: number) >= 1,
+			"Workspace.TitanEndgameTier fehlt"
+		)
 
 		SalvageService.resetEndgameCoreBonus()
 		assert(SalvageService.getEndgameCoreBonusPercent() == 0, "EndgameCoreBonus nach Reset ~= 0")
-		assert(SalvageService.recordEndgameWeakpointDestroyed(3) == 0, "Tier 3 darf keinen Endgame-Bonus geben")
-		assert(SalvageService.recordEndgameWeakpointDestroyed(4) == 15, "Tier 4 Weakpoint #1 ~= 15%")
-		assert(SalvageService.recordEndgameWeakpointDestroyed(4) == 30, "Tier 4 Weakpoint #2 ~= 30%")
-		assert(SalvageService.recordEndgameWeakpointDestroyed(5) == 45, "Tier 5 Weakpoint #3 ~= 45%")
-		assert(SalvageService.recordEndgameWeakpointDestroyed(5) == 45, "Endgame-Bonus Cap +45% überschritten")
-		assert(math.abs(SalvageService.getEndgameCoreBonusMultiplier() - 1.45) < 0.001, "EndgameCoreBonusMultiplier ~= 1.45")
-		assert(Workspace:GetAttribute("TitanEndgameCoreBonusPct") == 45, "Workspace.TitanEndgameCoreBonusPct ~= 45")
+		assert(
+			SalvageService.recordEndgameWeakpointDestroyed(3) == 0,
+			"Tier 3 darf keinen Endgame-Bonus geben"
+		)
+		assert(
+			SalvageService.recordEndgameWeakpointDestroyed(4) == 15,
+			"Tier 4 Weakpoint #1 ~= 15%"
+		)
+		assert(
+			SalvageService.recordEndgameWeakpointDestroyed(4) == 30,
+			"Tier 4 Weakpoint #2 ~= 30%"
+		)
+		assert(
+			SalvageService.recordEndgameWeakpointDestroyed(5) == 45,
+			"Tier 5 Weakpoint #3 ~= 45%"
+		)
+		assert(
+			SalvageService.recordEndgameWeakpointDestroyed(5) == 45,
+			"Endgame-Bonus Cap +45% überschritten"
+		)
+		assert(
+			math.abs(SalvageService.getEndgameCoreBonusMultiplier() - 1.45) < 0.001,
+			"EndgameCoreBonusMultiplier ~= 1.45"
+		)
+		assert(
+			Workspace:GetAttribute("TitanEndgameCoreBonusPct") == 45,
+			"Workspace.TitanEndgameCoreBonusPct ~= 45"
+		)
 		SalvageService.resetEndgameCoreBonus()
-		assert(SalvageService.getEndgameCoreBonusPercent() == 0, "EndgameCoreBonus nach finalem Reset ~= 0")
+		assert(
+			SalvageService.getEndgameCoreBonusPercent() == 0,
+			"EndgameCoreBonus nach finalem Reset ~= 0"
+		)
 
 		-- Schritt 0g: Overhaul 42 Monument Prestige Pedestal & Server Milestone Buff (0 DataStore-Writes)
 		for pedIdx = 1, 2 do
-			local ped = workspace:FindFirstChild("BazaarPrestigePedestal_" .. tostring(pedIdx), true)
+			local ped =
+				workspace:FindFirstChild("BazaarPrestigePedestal_" .. tostring(pedIdx), true)
 			assert(ped ~= nil, "Workspace.BazaarPrestigePedestal_" .. tostring(pedIdx) .. " fehlt")
 			local prestigeGui = ped:FindFirstChild("MonumentPrestigeGui", true)
 			assert(
-				prestigeGui ~= nil and prestigeGui:IsA("SurfaceGui") and prestigeGui.LightInfluence == 0,
-				"MonumentPrestigeGui fehlt oder LightInfluence ~= 0 auf Pedestal " .. tostring(pedIdx)
+				prestigeGui ~= nil
+					and prestigeGui:IsA("SurfaceGui")
+					and prestigeGui.LightInfluence == 0,
+				"MonumentPrestigeGui fehlt oder LightInfluence ~= 0 auf Pedestal "
+					.. tostring(pedIdx)
 			)
 		end
 		local monumentPrompt = workspace:FindFirstChild("MonumentPrestigePrompt", true)
@@ -396,7 +535,10 @@ function AdminTestService.runCombatLoopSmokeTest(player: Player): boolean
 			"MonumentPrestigePrompt fehlt"
 		)
 		local updateMonumentDisplay = (WorldBuilderService :: any).updateMonumentPrestigeDisplay
-		assert(type(updateMonumentDisplay) == "function", "WorldBuilderService.updateMonumentPrestigeDisplay fehlt")
+		assert(
+			type(updateMonumentDisplay) == "function",
+			"WorldBuilderService.updateMonumentPrestigeDisplay fehlt"
+		)
 		updateMonumentDisplay(3, true, 45)
 		assert(
 			SalvageService.triggerMonumentPrestigeBuff("O42 Smoke Probe") == true,
@@ -404,10 +546,19 @@ function AdminTestService.runCombatLoopSmokeTest(player: Player): boolean
 		)
 		assert(SalvageService.isMonumentBuffActive() == true, "isMonumentBuffActive() ~= true")
 		local buffUntilAttr = Workspace:GetAttribute("MonumentBuffUntil")
-		assert(typeof(buffUntilAttr) == "number" and (buffUntilAttr :: number) > 0, "Workspace.MonumentBuffUntil ~= > 0")
+		assert(
+			typeof(buffUntilAttr) == "number" and (buffUntilAttr :: number) > 0,
+			"Workspace.MonumentBuffUntil ~= > 0"
+		)
 		SalvageService.resetMonumentPrestigeBuff()
-		assert(SalvageService.isMonumentBuffActive() == false, "isMonumentBuffActive() nach Reset ~= false")
-		assert(Workspace:GetAttribute("MonumentBuffUntil") == 0, "Workspace.MonumentBuffUntil nach Reset ~= 0")
+		assert(
+			SalvageService.isMonumentBuffActive() == false,
+			"isMonumentBuffActive() nach Reset ~= false"
+		)
+		assert(
+			Workspace:GetAttribute("MonumentBuffUntil") == 0,
+			"Workspace.MonumentBuffUntil nach Reset ~= 0"
+		)
 
 		-- Schritt 0h: Overhaul 43 Magnetic Arc Coils, Conveyor Chutes & Bazaar Neon Sign Banners (0 DataStore-Writes)
 		for coilIdx = 1, 4 do
@@ -422,12 +573,16 @@ function AdminTestService.runCombatLoopSmokeTest(player: Player): boolean
 		)
 		for bannerIdx = 1, 2 do
 			assert(
-				workspace:FindFirstChild("BazaarNeonSignBanner_" .. tostring(bannerIdx), true) ~= nil,
+				workspace:FindFirstChild("BazaarNeonSignBanner_" .. tostring(bannerIdx), true)
+					~= nil,
 				"Workspace.BazaarNeonSignBanner_" .. tostring(bannerIdx) .. " fehlt"
 			)
 		end
 		local setArcCoilsState = (WorldBuilderService :: any).setMagneticArcCoilsState
-		assert(type(setArcCoilsState) == "function", "WorldBuilderService.setMagneticArcCoilsState fehlt")
+		assert(
+			type(setArcCoilsState) == "function",
+			"WorldBuilderService.setMagneticArcCoilsState fehlt"
+		)
 		setArcCoilsState("Charging")
 		setArcCoilsState("Surge")
 		setArcCoilsState("Idle")
@@ -458,12 +613,19 @@ function AdminTestService.runCombatLoopSmokeTest(player: Player): boolean
 
 		-- Schritt 0j: Overhaul 45 Endgame Counter-Nodes & Boss Attack Counter-Strike (0 DataStore-Writes)
 		for nodeIdx = 1, 4 do
-			local counterNode = workspace:FindFirstChild("PitEndgameCounterNode_" .. tostring(nodeIdx), true)
-			assert(counterNode ~= nil, "Workspace.PitEndgameCounterNode_" .. tostring(nodeIdx) .. " fehlt")
+			local counterNode =
+				workspace:FindFirstChild("PitEndgameCounterNode_" .. tostring(nodeIdx), true)
+			assert(
+				counterNode ~= nil,
+				"Workspace.PitEndgameCounterNode_" .. tostring(nodeIdx) .. " fehlt"
+			)
 			local counterGui = counterNode:FindFirstChild("CounterNodeGui", true)
 			assert(
-				counterGui ~= nil and counterGui:IsA("SurfaceGui") and counterGui.LightInfluence == 0,
-				"CounterNodeGui fehlt oder LightInfluence ~= 0 auf PitEndgameCounterNode_" .. tostring(nodeIdx)
+				counterGui ~= nil
+					and counterGui:IsA("SurfaceGui")
+					and counterGui.LightInfluence == 0,
+				"CounterNodeGui fehlt oder LightInfluence ~= 0 auf PitEndgameCounterNode_"
+					.. tostring(nodeIdx)
 			)
 		end
 		TitanBossAttackService.triggerEndgameAttackForTest("VoidPull")
@@ -512,15 +674,9 @@ function AdminTestService.runCombatLoopSmokeTest(player: Player): boolean
 			Workspace:GetAttribute("BossRushState") == "Active",
 			"Workspace.BossRushState ~= Active"
 		)
-		assert(
-			Workspace:GetAttribute("BossRushStage") == 1,
-			"Workspace.BossRushStage ~= 1"
-		)
+		assert(Workspace:GetAttribute("BossRushStage") == 1, "Workspace.BossRushStage ~= 1")
 		BossRushService.advanceBossRushStageForTest()
-		assert(
-			Workspace:GetAttribute("BossRushStage") == 2,
-			"Workspace.BossRushStage ~= 2"
-		)
+		assert(Workspace:GetAttribute("BossRushStage") == 2, "Workspace.BossRushStage ~= 2")
 		BossRushService.resetBossRushState()
 		assert(
 			Workspace:GetAttribute("BossRushState") == "Idle",
@@ -542,10 +698,16 @@ function AdminTestService.runCombatLoopSmokeTest(player: Player): boolean
 			)
 			assert(
 				string.find(val, forbiddenScheme, 1, true) == nil,
-				string.format("AssetRegistry.NAMES.%s enthält verbotenes Asset-Schema", tostring(key))
+				string.format(
+					"AssetRegistry.NAMES.%s enthält verbotenes Asset-Schema",
+					tostring(key)
+				)
 			)
 		end
-		assert(assetCount >= 96, string.format("AssetRegistry.NAMES Count < 96 (ist %d)", assetCount))
+		assert(
+			assetCount >= 96,
+			string.format("AssetRegistry.NAMES Count < 96 (ist %d)", assetCount)
+		)
 
 		local requiredLandmarks = {
 			"DockBridgeSpan_1",
@@ -573,7 +735,10 @@ function AdminTestService.runCombatLoopSmokeTest(player: Player): boolean
 		}
 		for _, landmarkName in ipairs(surfaceGuiLandmarks) do
 			local landmark = Workspace:FindFirstChild(landmarkName, true)
-			assert(landmark ~= nil, string.format("Workspace.%s fehlt für SurfaceGui-Check", landmarkName))
+			assert(
+				landmark ~= nil,
+				string.format("Workspace.%s fehlt für SurfaceGui-Check", landmarkName)
+			)
 			local foundGui = false
 			for _, desc in ipairs(landmark:GetDescendants()) do
 				if desc:IsA("SurfaceGui") then
@@ -643,16 +808,26 @@ function AdminTestService.runCombatLoopSmokeTest(player: Player): boolean
 			o49AssetCount += 1
 			assert(
 				type(val) == "string" and #val > 0,
-				string.format("O49 AssetRegistry.NAMES.%s ist kein nicht-leerer String", tostring(key))
+				string.format(
+					"O49 AssetRegistry.NAMES.%s ist kein nicht-leerer String",
+					tostring(key)
+				)
 			)
 			assert(
 				string.find(val, forbiddenSchemeO49, 1, true) == nil,
-				string.format("O49 AssetRegistry.NAMES.%s enthält verbotenes Asset-Schema", tostring(key))
+				string.format(
+					"O49 AssetRegistry.NAMES.%s enthält verbotenes Asset-Schema",
+					tostring(key)
+				)
 			)
 		end
-		assert(o49AssetCount >= 100, string.format("O49 AssetRegistry.NAMES Count < 100 (ist %d)", o49AssetCount))
+		assert(
+			o49AssetCount >= 100,
+			string.format("O49 AssetRegistry.NAMES Count < 100 (ist %d)", o49AssetCount)
+		)
 
-		local voidPullSound = AsphaltAudioAssets.resolveSoundId("VoidPull", "rbxasset://sounds/bass.wav")
+		local voidPullSound =
+			AsphaltAudioAssets.resolveSoundId("VoidPull", "rbxasset://sounds/bass.wav")
 		assert(
 			type(voidPullSound) == "string" and #voidPullSound > 0,
 			"AsphaltAudioAssets.resolveSoundId('VoidPull', ...) liefert keinen nicht-leeren String"
@@ -783,7 +958,10 @@ function AdminTestService.runCombatLoopSmokeTest(player: Player): boolean
 		local weatherDmgNum = if type(weatherDmgAttr) == "number" then weatherDmgAttr else 0
 		assert(
 			weatherDmgNum >= 1.15,
-			string.format("WeatherDamageMult nach IonStorm < 1.15 (ist %s)", tostring(weatherDmgAttr))
+			string.format(
+				"WeatherDamageMult nach IonStorm < 1.15 (ist %s)",
+				tostring(weatherDmgAttr)
+			)
 		)
 
 		WeatherService.resetWeatherSynergyState()
@@ -812,10 +990,74 @@ function AdminTestService.runCombatLoopSmokeTest(player: Player): boolean
 		local masteryTotalNum = if type(masteryTotalAttr) == "number" then masteryTotalAttr else 0
 		assert(
 			masteryTotalNum >= 1,
-			string.format("MutationMasteryTotal nach recordMutationMasteryForTest < 1 (ist %s)", tostring(masteryTotalAttr))
+			string.format(
+				"MutationMasteryTotal nach recordMutationMasteryForTest < 1 (ist %s)",
+				tostring(masteryTotalAttr)
+			)
 		)
 
 		MutationMasteryService.resetMutationMasteryState()
+
+		-- Schritt 0s: Overhaul 54 5 World Zones, Lethal Hazard Kill-Volumes & 100%% Boundary Enclosure prüfen
+		assert(
+			Workspace:GetAttribute("ActiveZoneCount") == 5,
+			string.format(
+				"Workspace.ActiveZoneCount ~= 5 (ist %s)",
+				tostring(Workspace:GetAttribute("ActiveZoneCount"))
+			)
+		)
+		local zonesFolder = Workspace:FindFirstChild("ScrapTitanZones")
+		assert(
+			zonesFolder ~= nil and zonesFolder:IsA("Folder"),
+			"Workspace.ScrapTitanZones fehlt oder ist kein Folder"
+		)
+
+		local zoneVolumes = CollectionService:GetTagged("WorldZoneVolume")
+		local foundZoneIds: { [string]: boolean } = {}
+		for _, vol in ipairs(zoneVolumes) do
+			local zId = vol:GetAttribute("ZoneId")
+			if type(zId) == "string" then
+				foundZoneIds[zId] = true
+			end
+		end
+		for _, expectedZone in ipairs({
+			"SalvageCitadel",
+			"RustCanyon",
+			"MoltenFoundry",
+			"ReactorCore",
+			"AbyssalGraveyard",
+		}) do
+			assert(
+				foundZoneIds[expectedZone] == true,
+				string.format("WorldZoneVolume '%s' fehlt", expectedZone)
+			)
+		end
+
+		local lavaCount, voltageCount = WorldHazardBoundaryService.getCachedHazardCounts()
+		assert(lavaCount >= 1, string.format("LethalLava cached count < 1 (ist %d)", lavaCount))
+		assert(
+			voltageCount >= 1,
+			string.format("LethalVoltage cached count < 1 (ist %d)", voltageCount)
+		)
+		assert(
+			WorldHazardBoundaryService.isPositionInPitLavaTrench(Vector3.new(135, -3, 0)) == true,
+			"Pit Lava Trench Check bei (135, -3, 0) ~= true"
+		)
+		assert(
+			WorldHazardBoundaryService.isPositionInPitLavaTrench(Vector3.new(0, 5, 0)) == false,
+			"Pit Lava Trench Check bei (0, 5, 0) ~= false"
+		)
+
+		assert(
+			WorldHazardBoundaryService.isBoundaryActive() == true,
+			"WorldHazardBoundaryService.isBoundaryActive() ~= true"
+		)
+		assert(
+			Workspace:GetAttribute("MapBoundaryActive") == true,
+			"Workspace.MapBoundaryActive ~= true"
+		)
+		assert(#CollectionService:GetTagged("MapBoundaryWall") >= 4, "MapBoundaryWall Tags < 4")
+		assert(Remotes.get("HazardDeathFx") ~= nil, "Remotes.HazardDeathFx fehlt")
 
 		-- Schritt 1: Aerial-Fenster-Verlängerung
 		SalvageService.extendAerialWindow(player, 2.2, "BoosterRing")
@@ -843,7 +1085,10 @@ function AdminTestService.runCombatLoopSmokeTest(player: Player): boolean
 
 		-- Schritt 5: Sauberer Reset
 		OverloadPhaseService.setForcedOverload(false)
-		assert(OverloadPhaseService.isActive() == false, "OverloadPhaseService.isActive() nach Reset ~= false")
+		assert(
+			OverloadPhaseService.isActive() == false,
+			"OverloadPhaseService.isActive() nach Reset ~= false"
+		)
 		assert(
 			Workspace:GetAttribute("MagneticSurgeState") == "Idle",
 			"Workspace.MagneticSurgeState nach Reset ~= Idle"
@@ -891,6 +1136,7 @@ function AdminTestService.runCombatLoopSmokeTest(player: Player): boolean
 	print("O51_SMOKE_PASS")
 	print("O52_SMOKE_PASS")
 	print("O53_SMOKE_PASS")
+	print("O54_SMOKE_PASS")
 	return true
 end
 

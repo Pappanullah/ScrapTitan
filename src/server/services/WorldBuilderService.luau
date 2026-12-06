@@ -410,8 +410,10 @@ type ArenaFloodlightEntry = {
 }
 local _arenaFloodlights: { ArenaFloodlightEntry } = {}
 local _arenaFloodlightToken = 0
-local FLOODLIGHT_HEAD_TWEEN_INFO = TweenInfo.new(0.45, Enum.EasingStyle.Cubic, Enum.EasingDirection.Out)
-local FLOODLIGHT_LIGHT_TWEEN_INFO = TweenInfo.new(0.35, Enum.EasingStyle.Quad, Enum.EasingDirection.Out)
+local FLOODLIGHT_HEAD_TWEEN_INFO =
+	TweenInfo.new(0.45, Enum.EasingStyle.Cubic, Enum.EasingDirection.Out)
+local FLOODLIGHT_LIGHT_TWEEN_INFO =
+	TweenInfo.new(0.35, Enum.EasingStyle.Quad, Enum.EasingDirection.Out)
 
 local function _cancelFloodlightTweens(entry: ArenaFloodlightEntry): ()
 	if entry.headTween then
@@ -464,7 +466,13 @@ local function _makePart(props: {
 	return p
 end
 
-local function _addSign(parent: Instance, text: string, size: UDim2, offset: Vector3, color: Color3): ()
+local function _addSign(
+	parent: Instance,
+	text: string,
+	size: UDim2,
+	offset: Vector3,
+	color: Color3
+): ()
 	local bb = Instance.new("BillboardGui")
 	bb.Size = size
 	bb.StudsOffset = offset
@@ -547,7 +555,9 @@ local function _buildJumpPad(arena: Folder, pos: Vector3, idx: number): ()
 
 	-- 2 angewinkelte Hydraulik-Stoßdämpferzylinder (links & rechts)
 	for _, side in ipairs({ -1, 1 }) do
-		local shockCF = baseCF * CFrame.new(side * 3.55, 0.65, 0.35) * CFrame.Angles(math.rad(-18), 0, math.rad(side * 16))
+		local shockCF = baseCF
+			* CFrame.new(side * 3.55, 0.65, 0.35)
+			* CFrame.Angles(math.rad(-18), 0, math.rad(side * 16))
 		local cylinder = _makePart({
 			name = if side < 0 then "HydraulicShockL" else "HydraulicShockR",
 			size = Vector3.new(1.85, 0.65, 0.65),
@@ -587,7 +597,9 @@ local function _buildJumpPad(arena: Folder, pos: Vector3, idx: number): ()
 			local chevron = _makePart({
 				name = "DirectionChevron",
 				size = Vector3.new(1.7, 0.08, 0.34),
-				cf = baseCF * CFrame.new(side * 0.68, 0.43, cz) * CFrame.Angles(0, math.rad(side * -34), 0),
+				cf = baseCF
+					* CFrame.new(side * 0.68, 0.43, cz)
+					* CFrame.Angles(0, math.rad(side * -34), 0),
 				color = Color3.fromRGB(215, 252, 255),
 				material = Enum.Material.Neon,
 				parent = visualModel,
@@ -604,7 +616,13 @@ local function _buildJumpPad(arena: Folder, pos: Vector3, idx: number): ()
 	padLight.Brightness = 2
 	padLight.Parent = pad
 
-	_addSign(pad, "JUMP PAD", UDim2.fromOffset(110, 30), Vector3.new(0, 3.2, 0), Color3.fromRGB(115, 240, 255))
+	_addSign(
+		pad,
+		"JUMP PAD",
+		UDim2.fromOffset(110, 30),
+		Vector3.new(0, 3.2, 0),
+		Color3.fromRGB(115, 240, 255)
+	)
 
 	if AssetRegistry.cloneVisual(AssetRegistry.NAMES.IndustrialJumpPad, baseCF, padModel) then
 		pad.Transparency = 1
@@ -651,7 +669,13 @@ local function _buildJumpPad(arena: Folder, pos: Vector3, idx: number): ()
 		})
 		beaconRing.CanQuery = false
 
-		if AssetRegistry.cloneVisual(AssetRegistry.NAMES.PitEmergencyJumpPad, emergencyCF, emergencyModel) then
+		if
+			AssetRegistry.cloneVisual(
+				AssetRegistry.NAMES.PitEmergencyJumpPad,
+				emergencyCF,
+				emergencyModel
+			)
+		then
 			_hideModelParts(procEmergency)
 		end
 	end
@@ -741,7 +765,10 @@ local function _addScaffoldGuardrail(
 		_makePart({
 			name = namePrefix .. "_Rail_" .. tostring(math.floor(heightOffset * 10)),
 			size = Vector3.new(0.24, 0.24, len),
-			cf = CFrame.lookAt(mid + Vector3.new(0, heightOffset, 0), worldEnd + Vector3.new(0, heightOffset, 0)),
+			cf = CFrame.lookAt(
+				mid + Vector3.new(0, heightOffset, 0),
+				worldEnd + Vector3.new(0, heightOffset, 0)
+			),
 			color = railColor,
 			material = Enum.Material.Metal,
 			parent = parent,
@@ -839,19 +866,85 @@ local function _buildScaffolding(arena: Folder, angleRad: number, idx: number): 
 	})
 
 	-- Sicherheitsgeländer um Deck_Mid (Z-Seiten voll, -X/+X mit Rampenöffnung in der Mitte)
-	_addScaffoldGuardrail(procedural, cf, Vector3.new(-6.8, 8.4, -6.8), Vector3.new(6.8, 8.4, -6.8), "GuardMid_N")
-	_addScaffoldGuardrail(procedural, cf, Vector3.new(-6.8, 8.4, 6.8), Vector3.new(6.8, 8.4, 6.8), "GuardMid_S")
-	_addScaffoldGuardrail(procedural, cf, Vector3.new(-6.8, 8.4, -6.8), Vector3.new(-6.8, 8.4, -3.2), "GuardMid_W1")
-	_addScaffoldGuardrail(procedural, cf, Vector3.new(-6.8, 8.4, 3.2), Vector3.new(-6.8, 8.4, 6.8), "GuardMid_W2")
-	_addScaffoldGuardrail(procedural, cf, Vector3.new(6.8, 8.4, -6.8), Vector3.new(6.8, 8.4, -3.2), "GuardMid_E1")
-	_addScaffoldGuardrail(procedural, cf, Vector3.new(6.8, 8.4, 3.2), Vector3.new(6.8, 8.4, 6.8), "GuardMid_E2")
+	_addScaffoldGuardrail(
+		procedural,
+		cf,
+		Vector3.new(-6.8, 8.4, -6.8),
+		Vector3.new(6.8, 8.4, -6.8),
+		"GuardMid_N"
+	)
+	_addScaffoldGuardrail(
+		procedural,
+		cf,
+		Vector3.new(-6.8, 8.4, 6.8),
+		Vector3.new(6.8, 8.4, 6.8),
+		"GuardMid_S"
+	)
+	_addScaffoldGuardrail(
+		procedural,
+		cf,
+		Vector3.new(-6.8, 8.4, -6.8),
+		Vector3.new(-6.8, 8.4, -3.2),
+		"GuardMid_W1"
+	)
+	_addScaffoldGuardrail(
+		procedural,
+		cf,
+		Vector3.new(-6.8, 8.4, 3.2),
+		Vector3.new(-6.8, 8.4, 6.8),
+		"GuardMid_W2"
+	)
+	_addScaffoldGuardrail(
+		procedural,
+		cf,
+		Vector3.new(6.8, 8.4, -6.8),
+		Vector3.new(6.8, 8.4, -3.2),
+		"GuardMid_E1"
+	)
+	_addScaffoldGuardrail(
+		procedural,
+		cf,
+		Vector3.new(6.8, 8.4, 3.2),
+		Vector3.new(6.8, 8.4, 6.8),
+		"GuardMid_E2"
+	)
 
 	-- Sicherheitsgeländer um Deck_Top (-X/-Z/+Z voll, +X mit Öffnung für RampHigh)
-	_addScaffoldGuardrail(procedural, cf, Vector3.new(-6.8, 16.4, -6.8), Vector3.new(6.8, 16.4, -6.8), "GuardTop_N")
-	_addScaffoldGuardrail(procedural, cf, Vector3.new(-6.8, 16.4, 6.8), Vector3.new(6.8, 16.4, 6.8), "GuardTop_S")
-	_addScaffoldGuardrail(procedural, cf, Vector3.new(-6.8, 16.4, -6.8), Vector3.new(-6.8, 16.4, 6.8), "GuardTop_W")
-	_addScaffoldGuardrail(procedural, cf, Vector3.new(6.8, 16.4, -6.8), Vector3.new(6.8, 16.4, -3.2), "GuardTop_E1")
-	_addScaffoldGuardrail(procedural, cf, Vector3.new(6.8, 16.4, 3.2), Vector3.new(6.8, 16.4, 6.8), "GuardTop_E2")
+	_addScaffoldGuardrail(
+		procedural,
+		cf,
+		Vector3.new(-6.8, 16.4, -6.8),
+		Vector3.new(6.8, 16.4, -6.8),
+		"GuardTop_N"
+	)
+	_addScaffoldGuardrail(
+		procedural,
+		cf,
+		Vector3.new(-6.8, 16.4, 6.8),
+		Vector3.new(6.8, 16.4, 6.8),
+		"GuardTop_S"
+	)
+	_addScaffoldGuardrail(
+		procedural,
+		cf,
+		Vector3.new(-6.8, 16.4, -6.8),
+		Vector3.new(-6.8, 16.4, 6.8),
+		"GuardTop_W"
+	)
+	_addScaffoldGuardrail(
+		procedural,
+		cf,
+		Vector3.new(6.8, 16.4, -6.8),
+		Vector3.new(6.8, 16.4, -3.2),
+		"GuardTop_E1"
+	)
+	_addScaffoldGuardrail(
+		procedural,
+		cf,
+		Vector3.new(6.8, 16.4, 3.2),
+		Vector3.new(6.8, 16.4, 6.8),
+		"GuardTop_E2"
+	)
 
 	-- Gelb-schwarze Warnmarkierungs-Streifen entlang der Außenkanten von Deck_Mid & Deck_Top
 	for _, deckInfo in ipairs({ { tag = "Mid", y = 8.44 }, { tag = "Top", y = 16.44 } }) do
@@ -1044,7 +1137,10 @@ local function _rideZipline(player: Player, startPos: Vector3, endPos: Vector3):
 			conn:Disconnect()
 			_ziplineActive[player] = nil
 			if hrp.Parent then
-				hrp.CFrame = CFrame.lookAt(endPos, Vector3.new(endPos.X, endPos.Y, endPos.Z) + (endPos - startPos))
+				hrp.CFrame = CFrame.lookAt(
+					endPos,
+					Vector3.new(endPos.X, endPos.Y, endPos.Z) + (endPos - startPos)
+				)
 				hrp.Anchored = false
 				hrp.AssemblyLinearVelocity = Vector3.new(0, 10, 0)
 			end
@@ -1074,10 +1170,13 @@ local function _addZiplinePylonRig(
 	rigVisuals.Name = "ZiplineRigVisual_" .. tag .. "_" .. tostring(idx)
 	rigVisuals.Parent = arena
 
-	local orientedCF = CFrame.lookAt(pylonCF.Position, Vector3.new(lookTarget.X, pylonCF.Position.Y, lookTarget.Z))
+	local orientedCF =
+		CFrame.lookAt(pylonCF.Position, Vector3.new(lookTarget.X, pylonCF.Position.Y, lookTarget.Z))
 	for sideIdx, sideX in ipairs({ -1.35, 1.35 }) do
 		local strut = _makePart({
-			name = "ZiplineTensionBrace_" .. tag .. "_" .. tostring(idx) .. "_" .. tostring(sideIdx),
+			name = "ZiplineTensionBrace_" .. tag .. "_" .. tostring(idx) .. "_" .. tostring(
+				sideIdx
+			),
 			size = Vector3.new(0.32, 4.4, 0.32),
 			cf = orientedCF * CFrame.new(sideX, -0.8, 1.1) * CFrame.Angles(math.rad(-24), 0, 0),
 			color = Color3.fromRGB(58, 64, 74),
@@ -1111,7 +1210,11 @@ end
 
 local function _buildZipline(arena: Folder, angleRad: number, idx: number): ()
 	local startPos = Vector3.new(math.cos(angleRad) * 62, 6, math.sin(angleRad) * 62)
-	local endPos = Vector3.new(math.cos(angleRad) * 114, TitanConfig.DOCK_HEIGHT + 2.5, math.sin(angleRad) * 114)
+	local endPos = Vector3.new(
+		math.cos(angleRad) * 114,
+		TitanConfig.DOCK_HEIGHT + 2.5,
+		math.sin(angleRad) * 114
+	)
 	local delta = endPos - startPos
 
 	local startPylon = _makePart({
@@ -1137,7 +1240,10 @@ local function _buildZipline(arena: Folder, angleRad: number, idx: number): ()
 	_makePart({
 		name = "ZiplineCable_" .. tostring(idx),
 		size = Vector3.new(0.35, 0.35, delta.Magnitude),
-		cf = CFrame.lookAt(startPos:Lerp(endPos, 0.5) + Vector3.new(0, 2, 0), endPos + Vector3.new(0, 2, 0)),
+		cf = CFrame.lookAt(
+			startPos:Lerp(endPos, 0.5) + Vector3.new(0, 2, 0),
+			endPos + Vector3.new(0, 2, 0)
+		),
 		color = Color3.fromRGB(0, 240, 255),
 		material = Enum.Material.Neon,
 		parent = arena,
@@ -1152,7 +1258,13 @@ local function _buildZipline(arena: Folder, angleRad: number, idx: number): ()
 	prompt.RequiresLineOfSight = false
 	prompt.Parent = startPylon
 
-	_addSign(startPylon, "ZIPLINE [E]", UDim2.fromOffset(120, 32), Vector3.new(0, 5.5, 0), Color3.fromRGB(0, 240, 255))
+	_addSign(
+		startPylon,
+		"ZIPLINE [E]",
+		UDim2.fromOffset(120, 32),
+		Vector3.new(0, 5.5, 0),
+		Color3.fromRGB(0, 240, 255)
+	)
 
 	prompt.Triggered:Connect(function(player: Player)
 		if not SecurityAudit.isAlive(player) then
@@ -1279,7 +1391,8 @@ local function _buildCanopyBay(
 	})
 
 	local roofTilt = math.rad(-9)
-	local roofCF = CFrame.new(centerX, hubTopY + pillarHeight - 0.1, midZ) * CFrame.Angles(roofTilt, 0, 0)
+	local roofCF = CFrame.new(centerX, hubTopY + pillarHeight - 0.1, midZ)
+		* CFrame.Angles(roofTilt, 0, 0)
 	_makePart({
 		name = "CorrugatedRoofDeck",
 		size = Vector3.new(width + 1.4, 0.45, 14.8),
@@ -1376,7 +1489,8 @@ local function _buildHubHoloProjector(
 		local plinth = _makePart({
 			name = "HoloStandPlinth",
 			size = Vector3.new(0.45, 2.8, 2.8),
-			cf = CFrame.new(emitterPos.X, hubTopY + 0.225, emitterPos.Z) * CFrame.Angles(0, 0, math.rad(90)),
+			cf = CFrame.new(emitterPos.X, hubTopY + 0.225, emitterPos.Z)
+				* CFrame.Angles(0, 0, math.rad(90)),
 			color = Color3.fromRGB(36, 40, 48),
 			material = Enum.Material.DiamondPlate,
 			parent = visualModel,
@@ -1388,7 +1502,8 @@ local function _buildHubHoloProjector(
 		local column = _makePart({
 			name = "HoloStandColumn",
 			size = Vector3.new(standHeight, 1.15, 1.15),
-			cf = CFrame.new(emitterPos.X, hubTopY + standHeight * 0.5, emitterPos.Z) * CFrame.Angles(0, 0, math.rad(90)),
+			cf = CFrame.new(emitterPos.X, hubTopY + standHeight * 0.5, emitterPos.Z)
+				* CFrame.Angles(0, 0, math.rad(90)),
 			color = Color3.fromRGB(54, 60, 72),
 			material = Enum.Material.Metal,
 			parent = visualModel,
@@ -1444,7 +1559,9 @@ local function _buildHubHoloProjector(
 	emitterLight.Range = 11
 	emitterLight.Parent = pad
 
-	if AssetRegistry.cloneVisual(AssetRegistry.NAMES.HubHoloProjector, CFrame.new(emitterPos), hub) then
+	if
+		AssetRegistry.cloneVisual(AssetRegistry.NAMES.HubHoloProjector, CFrame.new(emitterPos), hub)
+	then
 		pad.Transparency = 1
 		_hideModelParts(visualModel)
 	end
@@ -1466,15 +1583,31 @@ local function _buildBlackMarketHub(arena: Folder): ()
 	local brassAccent = Color3.fromRGB(212, 155, 75)
 	local amberLight = Color3.fromRGB(255, 188, 86)
 
-	-- Hauptplattform (72 x 2 x 48)
+	-- Hauptplattform (90 x 2 x 54, deckt PodiumStageDeck + ArenaStatusPylons + TelemetryConsole voll ab)
 	_makePart({
 		name = "HubFloor",
-		size = Vector3.new(72, 2, 48),
-		cf = CFrame.new(hubPos),
+		size = Vector3.new(90, 2, 54),
+		cf = CFrame.new(hubPos + Vector3.new(0, 0, 1)),
 		color = Color3.fromRGB(44, 48, 56),
 		material = Enum.Material.Slate,
 		parent = hub,
 	})
+
+	-- Geerdete Stahl-Fundamentpfeiler unter dem HubFloor bis ins Terrain (Y = -10)
+	for _, px in ipairs({ -36, 0, 36 }) do
+		for _, pz in ipairs({ TitanConfig.HUB_Z - 18, TitanConfig.HUB_Z + 18 }) do
+			local pierH = TitanConfig.HUB_HEIGHT - -10
+			_makePart({
+				name = string.format("HubFoundationPier_%d_%d", px, math.abs(pz)),
+				size = Vector3.new(pierH, 4.8, 4.8),
+				cf = CFrame.new(px, -10 + pierH * 0.5, pz) * CFrame.Angles(0, 0, math.rad(90)),
+				color = Color3.fromRGB(40, 46, 54),
+				material = Enum.Material.Metal,
+				parent = hub,
+				shape = Enum.PartType.Cylinder,
+			})
+		end
+	end
 
 	-- Metallische DiamondPlate-Laufwege (Runways) über das Hub-Deck
 	local entryRunway = _makePart({
@@ -1706,7 +1839,9 @@ local function _buildBlackMarketHub(arena: Folder): ()
 				local strut = _makePart({
 					name = string.format("GateXBrace_%d_%d", bayIdx, diagIdx),
 					size = Vector3.new(braceLen, 0.34, 0.34),
-					cf = gateCF * CFrame.new(bayX, 14.1, 0) * CFrame.Angles(0, 0, sign * braceAngle),
+					cf = gateCF
+						* CFrame.new(bayX, 14.1, 0)
+						* CFrame.Angles(0, 0, sign * braceAngle),
 					color = steelMid,
 					material = Enum.Material.Metal,
 					parent = procGateArch,
@@ -1830,7 +1965,13 @@ local function _buildBlackMarketHub(arena: Folder): ()
 		masterArchLight.Range = 22
 		masterArchLight.Parent = archHeader
 
-		if AssetRegistry.cloneVisual(AssetRegistry.NAMES.HubMasterControlArch, masterArchCF, masterArchModel) then
+		if
+			AssetRegistry.cloneVisual(
+				AssetRegistry.NAMES.HubMasterControlArch,
+				masterArchCF,
+				masterArchModel
+			)
+		then
 			_hideModelParts(procMasterArch)
 		end
 	end
@@ -1897,7 +2038,13 @@ local function _buildBlackMarketHub(arena: Folder): ()
 		})
 		serviceRail.CanQuery = false
 
-		if AssetRegistry.cloneVisual(AssetRegistry.NAMES.DockRepairGantry, repairGantryCF, gantryModel) then
+		if
+			AssetRegistry.cloneVisual(
+				AssetRegistry.NAMES.DockRepairGantry,
+				repairGantryCF,
+				gantryModel
+			)
+		then
 			_hideModelParts(procGantry)
 		end
 	end
@@ -2092,7 +2239,14 @@ local function _buildBlackMarketHub(arena: Folder): ()
 			if not _telemetryConsoleLimiter.consume(player) then
 				return
 			end
-			if not SecurityAudit.isWithinDistance(player, consoleDesk.Position, 16, "TelemetryConsole") then
+			if
+				not SecurityAudit.isWithinDistance(
+					player,
+					consoleDesk.Position,
+					16,
+					"TelemetryConsole"
+				)
+			then
 				return
 			end
 			if _telemetryConsoleHandler then
@@ -2357,7 +2511,13 @@ local function _buildBlackMarketHub(arena: Folder): ()
 			coopStroke = coopStroke,
 		}
 
-		if AssetRegistry.cloneVisual(AssetRegistry.NAMES.ArenaTelemetryConsole, consoleCF, consoleModel) then
+		if
+			AssetRegistry.cloneVisual(
+				AssetRegistry.NAMES.ArenaTelemetryConsole,
+				consoleCF,
+				consoleModel
+			)
+		then
 			_hideModelParts(procConsole)
 		end
 
@@ -2438,12 +2598,14 @@ local function _buildBlackMarketHub(arena: Folder): ()
 		holoEmitterLight.Range = 12
 		holoEmitterLight.Parent = holoLightAnchor
 
-		if AssetRegistry.cloneVisual(
-			AssetRegistry.NAMES.TelemetryHoloProjector,
-			holoProjectorCF,
-			holoProjectorModel,
-			{ anchored = true, canCollide = false }
-		) then
+		if
+			AssetRegistry.cloneVisual(
+				AssetRegistry.NAMES.TelemetryHoloProjector,
+				holoProjectorCF,
+				holoProjectorModel,
+				{ anchored = true, canCollide = false }
+			)
+		then
 			_hideModelParts(procHolo)
 		end
 	end
@@ -2492,7 +2654,9 @@ local function _buildBlackMarketHub(arena: Folder): ()
 
 		-- Dual-PA-Horn-Lautsprecher-Einheiten oben auf dem Mast
 		for hornIdx, hornY in ipairs({ 9.0, 10.9 }) do
-			local hornCF = speakerCF * CFrame.new(0, hornY, -0.45) * CFrame.Angles(math.rad(-10), 0, 0)
+			local hornCF = speakerCF
+				* CFrame.new(0, hornY, -0.45)
+				* CFrame.Angles(math.rad(-10), 0, 0)
 			_makePart({
 				name = "SpeakerCabinet_" .. tostring(hornIdx),
 				size = Vector3.new(2.8, 1.55, 1.8),
@@ -2515,14 +2679,22 @@ local function _buildBlackMarketHub(arena: Folder): ()
 				name = "SpeakerLedBar_" .. tostring(hornIdx),
 				size = Vector3.new(2.2, 0.14, 0.14),
 				cf = hornCF * CFrame.new(0, 0.62, -0.96),
-				color = if hornIdx == 1 then Color3.fromRGB(255, 188, 56) else Color3.fromRGB(0, 228, 255),
+				color = if hornIdx == 1
+					then Color3.fromRGB(255, 188, 56)
+					else Color3.fromRGB(0, 228, 255),
 				material = Enum.Material.Neon,
 				parent = speakerVisual,
 				canCollide = false,
 			})
 		end
 
-		if AssetRegistry.cloneVisual(AssetRegistry.NAMES.DockAudioSpeakerTower, speakerCF, speakerTower) then
+		if
+			AssetRegistry.cloneVisual(
+				AssetRegistry.NAMES.DockAudioSpeakerTower,
+				speakerCF,
+				speakerTower
+			)
+		then
 			_hideModelParts(speakerVisual)
 		end
 	end
@@ -2641,7 +2813,8 @@ local function _buildBlackMarketHub(arena: Folder): ()
 	local anvilHorn = Instance.new("WedgePart")
 	anvilHorn.Name = "AnvilHorn"
 	anvilHorn.Size = Vector3.new(1.1, 0.65, 1.35)
-	anvilHorn.CFrame = CFrame.new(anvilX - 1.95, hubTopY + 5.48, smithPos.Z + 0.4) * CFrame.Angles(0, math.rad(-90), 0)
+	anvilHorn.CFrame = CFrame.new(anvilX - 1.95, hubTopY + 5.48, smithPos.Z + 0.4)
+		* CFrame.Angles(0, math.rad(-90), 0)
 	anvilHorn.Anchored = true
 	anvilHorn.CanCollide = false
 	anvilHorn.Material = Enum.Material.Metal
@@ -2684,14 +2857,22 @@ local function _buildBlackMarketHub(arena: Folder): ()
 			name = "RackToolHead_" .. tostring(toolIdx),
 			size = Vector3.new(0.75, 0.38, 0.34),
 			cf = CFrame.new(tx, hubTopY + 6.1, smithPos.Z - 2.15),
-			color = if toolIdx % 2 == 0 then Color3.fromRGB(255, 165, 65) else Color3.fromRGB(130, 140, 152),
+			color = if toolIdx % 2 == 0
+				then Color3.fromRGB(255, 165, 65)
+				else Color3.fromRGB(130, 140, 152),
 			material = if toolIdx % 2 == 0 then Enum.Material.Neon else Enum.Material.Metal,
 			parent = forgeVisual,
 			canCollide = false,
 		})
 	end
 
-	if AssetRegistry.cloneVisual(AssetRegistry.NAMES.HubForgeStation, CFrame.new(smithPos.X, hubTopY, smithPos.Z), hub) then
+	if
+		AssetRegistry.cloneVisual(
+			AssetRegistry.NAMES.HubForgeStation,
+			CFrame.new(smithPos.X, hubTopY, smithPos.Z),
+			hub
+		)
+	then
 		smith.Transparency = 1
 		smith.CanCollide = false
 		_hideModelParts(forgeVisual)
@@ -2706,7 +2887,13 @@ local function _buildBlackMarketHub(arena: Folder): ()
 		false
 	)
 
-	_addSign(smith, "TOOL-SCHMIEDE\n(Cutter-Upgrade)", UDim2.fromOffset(170, 46), Vector3.new(0, 6.2, 0), Color3.fromRGB(255, 180, 95))
+	_addSign(
+		smith,
+		"TOOL-SCHMIEDE\n(Cutter-Upgrade)",
+		UDim2.fromOffset(170, 46),
+		Vector3.new(0, 6.2, 0),
+		Color3.fromRGB(255, 180, 95)
+	)
 	local smithPrompt = Instance.new("ProximityPrompt")
 	smithPrompt.ActionText = "Cutter upgraden"
 	smithPrompt.ObjectText = "Tool-Schmiede"
@@ -2726,18 +2913,30 @@ local function _buildBlackMarketHub(arena: Folder): ()
 		local lvl = PlayerDataService.getUpgradeLevel(player, "CutterPower")
 		local cost = Upgrades.getNextCost("CutterPower", lvl)
 		if not cost then
-			PlayerDataService.sendToast(player, "Cutter bereits auf Max-Level!", Color3.fromRGB(255, 210, 90))
+			PlayerDataService.sendToast(
+				player,
+				"Cutter bereits auf Max-Level!",
+				Color3.fromRGB(255, 210, 90)
+			)
 			return
 		end
 		if not PlayerDataService.spendCash(player, cost) then
-			PlayerDataService.sendToast(player, string.format("Nicht genug Cash ($%d nötig)!", cost), Color3.fromRGB(255, 95, 95))
+			PlayerDataService.sendToast(
+				player,
+				string.format("Nicht genug Cash ($%d nötig)!", cost),
+				Color3.fromRGB(255, 95, 95)
+			)
 			return
 		end
 		PlayerDataService.setUpgradeLevel(player, "CutterPower", lvl + 1)
 		ToolVisualService.refreshTool(player)
 		AnalyticsService.logEconomySink(player, cost, "HubUpgrade", "CutterPower")
 		PlayerDataService.sync(player)
-		PlayerDataService.sendToast(player, string.format("Schmiede: Cutter auf Lv.%d!", lvl + 1), Color3.fromRGB(110, 255, 145))
+		PlayerDataService.sendToast(
+			player,
+			string.format("Schmiede: Cutter auf Lv.%d!", lvl + 1),
+			Color3.fromRGB(110, 255, 145)
+		)
 	end)
 
 	-- Stand 2: Gadget-Händler (Carry-Upgrade) — Taktische Dunkelstahl-Werkbank, gekippte Cyan-Monitore & Kisten
@@ -2876,7 +3075,13 @@ local function _buildBlackMarketHub(arena: Folder): ()
 		false
 	)
 
-	_addSign(gadget, "GADGET-HÄNDLER\n(Carry-Upgrade)", UDim2.fromOffset(170, 46), Vector3.new(0, 6.2, 0), Color3.fromRGB(95, 235, 255))
+	_addSign(
+		gadget,
+		"GADGET-HÄNDLER\n(Carry-Upgrade)",
+		UDim2.fromOffset(170, 46),
+		Vector3.new(0, 6.2, 0),
+		Color3.fromRGB(95, 235, 255)
+	)
 	local gadgetPrompt = Instance.new("ProximityPrompt")
 	gadgetPrompt.ActionText = "Carry upgraden"
 	gadgetPrompt.ObjectText = "Gadget-Händler"
@@ -2896,18 +3101,30 @@ local function _buildBlackMarketHub(arena: Folder): ()
 		local lvl = PlayerDataService.getUpgradeLevel(player, "CarryCapacity")
 		local cost = Upgrades.getNextCost("CarryCapacity", lvl)
 		if not cost then
-			PlayerDataService.sendToast(player, "Carry bereits auf Max-Level!", Color3.fromRGB(255, 210, 90))
+			PlayerDataService.sendToast(
+				player,
+				"Carry bereits auf Max-Level!",
+				Color3.fromRGB(255, 210, 90)
+			)
 			return
 		end
 		if not PlayerDataService.spendCash(player, cost) then
-			PlayerDataService.sendToast(player, string.format("Nicht genug Cash ($%d nötig)!", cost), Color3.fromRGB(255, 95, 95))
+			PlayerDataService.sendToast(
+				player,
+				string.format("Nicht genug Cash ($%d nötig)!", cost),
+				Color3.fromRGB(255, 95, 95)
+			)
 			return
 		end
 		PlayerDataService.setUpgradeLevel(player, "CarryCapacity", lvl + 1)
 		CarryService.recalculateWalkSpeed(player)
 		AnalyticsService.logEconomySink(player, cost, "HubUpgrade", "CarryCapacity")
 		PlayerDataService.sync(player)
-		PlayerDataService.sendToast(player, string.format("Händler: Carry auf Lv.%d!", lvl + 1), Color3.fromRGB(110, 255, 145))
+		PlayerDataService.sendToast(
+			player,
+			string.format("Händler: Carry auf Lv.%d!", lvl + 1),
+			Color3.fromRGB(110, 255, 145)
+		)
 	end)
 
 	-- Stand 3: Kern-Fusions-Reaktor — Multi-Ring-Containment-Gehäuse + ForceField-Röhre + innerer Plasma-Kern
@@ -2930,7 +3147,8 @@ local function _buildBlackMarketHub(arena: Folder): ()
 	_makePart({
 		name = "ReactorBottomPlinth",
 		size = Vector3.new(1.3, 8.2, 8.2),
-		cf = CFrame.new(reactorBasePos + Vector3.new(0, 0.65, 0)) * CFrame.Angles(0, 0, math.rad(90)),
+		cf = CFrame.new(reactorBasePos + Vector3.new(0, 0.65, 0))
+			* CFrame.Angles(0, 0, math.rad(90)),
 		color = steelDark,
 		material = Enum.Material.Metal,
 		parent = reactorVisual,
@@ -2939,7 +3157,8 @@ local function _buildBlackMarketHub(arena: Folder): ()
 	_makePart({
 		name = "ReactorBottomCollar",
 		size = Vector3.new(0.75, 6.8, 6.8),
-		cf = CFrame.new(reactorBasePos + Vector3.new(0, 1.55, 0)) * CFrame.Angles(0, 0, math.rad(90)),
+		cf = CFrame.new(reactorBasePos + Vector3.new(0, 1.55, 0))
+			* CFrame.Angles(0, 0, math.rad(90)),
 		color = steelMid,
 		material = Enum.Material.DiamondPlate,
 		parent = reactorVisual,
@@ -2948,7 +3167,8 @@ local function _buildBlackMarketHub(arena: Folder): ()
 	_makePart({
 		name = "ReactorBottomRingAccent",
 		size = Vector3.new(0.24, 7.2, 7.2),
-		cf = CFrame.new(reactorBasePos + Vector3.new(0, 1.98, 0)) * CFrame.Angles(0, 0, math.rad(90)),
+		cf = CFrame.new(reactorBasePos + Vector3.new(0, 1.98, 0))
+			* CFrame.Angles(0, 0, math.rad(90)),
 		color = Color3.fromRGB(0, 225, 255),
 		material = Enum.Material.Neon,
 		parent = reactorVisual,
@@ -2959,7 +3179,8 @@ local function _buildBlackMarketHub(arena: Folder): ()
 	_makePart({
 		name = "ReactorTopCollar",
 		size = Vector3.new(1.1, 7.2, 7.2),
-		cf = CFrame.new(reactorBasePos + Vector3.new(0, 7.45, 0)) * CFrame.Angles(0, 0, math.rad(90)),
+		cf = CFrame.new(reactorBasePos + Vector3.new(0, 7.45, 0))
+			* CFrame.Angles(0, 0, math.rad(90)),
 		color = steelDark,
 		material = Enum.Material.Metal,
 		parent = reactorVisual,
@@ -2968,7 +3189,8 @@ local function _buildBlackMarketHub(arena: Folder): ()
 	_makePart({
 		name = "ReactorTopCap",
 		size = Vector3.new(0.65, 5.2, 5.2),
-		cf = CFrame.new(reactorBasePos + Vector3.new(0, 8.25, 0)) * CFrame.Angles(0, 0, math.rad(90)),
+		cf = CFrame.new(reactorBasePos + Vector3.new(0, 8.25, 0))
+			* CFrame.Angles(0, 0, math.rad(90)),
 		color = brassAccent,
 		material = Enum.Material.Metal,
 		parent = reactorVisual,
@@ -2977,7 +3199,8 @@ local function _buildBlackMarketHub(arena: Folder): ()
 	_makePart({
 		name = "ReactorTopRingAccent",
 		size = Vector3.new(0.24, 7.35, 7.35),
-		cf = CFrame.new(reactorBasePos + Vector3.new(0, 6.85, 0)) * CFrame.Angles(0, 0, math.rad(90)),
+		cf = CFrame.new(reactorBasePos + Vector3.new(0, 6.85, 0))
+			* CFrame.Angles(0, 0, math.rad(90)),
 		color = Color3.fromRGB(165, 110, 255),
 		material = Enum.Material.Neon,
 		parent = reactorVisual,
@@ -2988,8 +3211,10 @@ local function _buildBlackMarketHub(arena: Folder): ()
 	-- 4 dunkle vertikale Stahl-Streben rund um die Kammer + Mittelring
 	for sIdx = 1, 4 do
 		local ang = ((sIdx - 0.5) / 4) * math.pi * 2
-		local strutPos = reactorBasePos + Vector3.new(math.cos(ang) * 3.25, 4.5, math.sin(ang) * 3.25)
-		local strutCF = CFrame.lookAt(strutPos, Vector3.new(reactorBasePos.X, strutPos.Y, reactorBasePos.Z))
+		local strutPos = reactorBasePos
+			+ Vector3.new(math.cos(ang) * 3.25, 4.5, math.sin(ang) * 3.25)
+		local strutCF =
+			CFrame.lookAt(strutPos, Vector3.new(reactorBasePos.X, strutPos.Y, reactorBasePos.Z))
 		_makePart({
 			name = "ReactorStrut_" .. tostring(sIdx),
 			size = Vector3.new(0.75, 5.8, 0.95),
@@ -3002,7 +3227,8 @@ local function _buildBlackMarketHub(arena: Folder): ()
 	_makePart({
 		name = "ReactorMidBand",
 		size = Vector3.new(0.45, 7.1, 7.1),
-		cf = CFrame.new(reactorBasePos + Vector3.new(0, 4.5, 0)) * CFrame.Angles(0, 0, math.rad(90)),
+		cf = CFrame.new(reactorBasePos + Vector3.new(0, 4.5, 0))
+			* CFrame.Angles(0, 0, math.rad(90)),
 		color = steelMid,
 		material = Enum.Material.Metal,
 		parent = reactorVisual,
@@ -3015,7 +3241,8 @@ local function _buildBlackMarketHub(arena: Folder): ()
 	_makePart({
 		name = "ReactorContainmentTube",
 		size = Vector3.new(5.1, 5.2, 5.2),
-		cf = CFrame.new(reactorBasePos + Vector3.new(0, 4.5, 0)) * CFrame.Angles(0, 0, math.rad(90)),
+		cf = CFrame.new(reactorBasePos + Vector3.new(0, 4.5, 0))
+			* CFrame.Angles(0, 0, math.rad(90)),
 		color = Color3.fromRGB(115, 165, 255),
 		material = Enum.Material.ForceField,
 		parent = reactorVisual,
@@ -3038,7 +3265,8 @@ local function _buildBlackMarketHub(arena: Folder): ()
 	_makePart({
 		name = "ReactorCoreHalo",
 		size = Vector3.new(0.28, 3.8, 3.8),
-		cf = CFrame.new(reactorBasePos + Vector3.new(0, 4.5, 0)) * CFrame.Angles(math.rad(28), 0, math.rad(68)),
+		cf = CFrame.new(reactorBasePos + Vector3.new(0, 4.5, 0))
+			* CFrame.Angles(math.rad(28), 0, math.rad(68)),
 		color = Color3.fromRGB(45, 235, 255),
 		material = Enum.Material.Neon,
 		parent = reactorVisual,
@@ -3052,7 +3280,13 @@ local function _buildBlackMarketHub(arena: Folder): ()
 	coreLight.Range = 20
 	coreLight.Parent = plasmaCore
 
-	if AssetRegistry.cloneVisual(AssetRegistry.NAMES.HubFusionReactor, CFrame.new(reactorBasePos), hub) then
+	if
+		AssetRegistry.cloneVisual(
+			AssetRegistry.NAMES.HubFusionReactor,
+			CFrame.new(reactorBasePos),
+			hub
+		)
+	then
 		_hideModelParts(reactorVisual)
 	end
 
@@ -3065,7 +3299,13 @@ local function _buildBlackMarketHub(arena: Folder): ()
 		true
 	)
 
-	_addSign(reactor, "KERN-FUSIONS-REAKTOR\n(Kern aufwerten: $400)", UDim2.fromOffset(200, 48), Vector3.new(0, 5.8, 0), Color3.fromRGB(175, 210, 255))
+	_addSign(
+		reactor,
+		"KERN-FUSIONS-REAKTOR\n(Kern aufwerten: $400)",
+		UDim2.fromOffset(200, 48),
+		Vector3.new(0, 5.8, 0),
+		Color3.fromRGB(175, 210, 255)
+	)
 	local reactorPrompt = Instance.new("ProximityPrompt")
 	reactorPrompt.ActionText = "Kern überladen ($400)"
 	reactorPrompt.ObjectText = "Fusions-Reaktor"
@@ -3094,11 +3334,19 @@ local function _buildBlackMarketHub(arena: Folder): ()
 			end
 		end
 		if not targetCore then
-			PlayerDataService.sendToast(player, "Bringe einen Titan-Kern zum Reaktor!", Color3.fromRGB(255, 195, 85))
+			PlayerDataService.sendToast(
+				player,
+				"Bringe einen Titan-Kern zum Reaktor!",
+				Color3.fromRGB(255, 195, 85)
+			)
 			return
 		end
 		if not PlayerDataService.spendCash(player, 400) then
-			PlayerDataService.sendToast(player, "Nicht genug Cash ($400 nötig)!", Color3.fromRGB(255, 95, 95))
+			PlayerDataService.sendToast(
+				player,
+				"Nicht genug Cash ($400 nötig)!",
+				Color3.fromRGB(255, 95, 95)
+			)
 			return
 		end
 		targetCore.passiveCashPerSec = math.ceil(targetCore.passiveCashPerSec * 1.5)
@@ -3237,7 +3485,8 @@ local function _buildBlackMarketHub(arena: Folder): ()
 	-- Overhaul 39: BazaarHoloLeaderboard (am Leaderboard-Standort mit AssetRegistry + prozeduralem Fallback)
 	do
 		local holoBoardPos = Vector3.new(26, hubTopY, TitanConfig.HUB_Z - 3.0)
-		local holoBoardCF = CFrame.lookAt(holoBoardPos, Vector3.new(26, hubTopY, TitanConfig.HUB_Z + 18))
+		local holoBoardCF =
+			CFrame.lookAt(holoBoardPos, Vector3.new(26, hubTopY, TitanConfig.HUB_Z + 18))
 
 		local holoBoardModel = Instance.new("Model")
 		holoBoardModel.Name = "BazaarHoloLeaderboard"
@@ -3292,7 +3541,13 @@ local function _buildBlackMarketHub(arena: Folder): ()
 		holoBoardLight.Range = 16
 		holoBoardLight.Parent = holoPane
 
-		if AssetRegistry.cloneVisual(AssetRegistry.NAMES.BazaarHoloLeaderboard, holoBoardCF, holoBoardModel) then
+		if
+			AssetRegistry.cloneVisual(
+				AssetRegistry.NAMES.BazaarHoloLeaderboard,
+				holoBoardCF,
+				holoBoardModel
+			)
+		then
 			_hideModelParts(procHoloBoard)
 		end
 	end
@@ -3348,7 +3603,13 @@ local function _buildBlackMarketHub(arena: Folder): ()
 		})
 		crusherBeacon.CanQuery = false
 
-		if AssetRegistry.cloneVisual(AssetRegistry.NAMES.TitanDebrisCrusher, crusherCF, crusherModel) then
+		if
+			AssetRegistry.cloneVisual(
+				AssetRegistry.NAMES.TitanDebrisCrusher,
+				crusherCF,
+				crusherModel
+			)
+		then
 			_hideModelParts(procCrusher)
 		end
 	end
@@ -3356,7 +3617,8 @@ local function _buildBlackMarketHub(arena: Folder): ()
 	-- Overhaul 40: ScrapTitanMonumentStatue (80-Asset-Meilenstein-Wahrzeichen auf Sockel im Zentrum des Bazaar Hub)
 	do
 		local monumentPos = Vector3.new(0, hubTopY, TitanConfig.HUB_Z + 2)
-		local monumentCF = CFrame.lookAt(monumentPos, Vector3.new(0, hubTopY, TitanConfig.HUB_Z + 28))
+		local monumentCF =
+			CFrame.lookAt(monumentPos, Vector3.new(0, hubTopY, TitanConfig.HUB_Z + 28))
 
 		local monumentModel = Instance.new("Model")
 		monumentModel.Name = "ScrapTitanMonumentStatue"
@@ -3436,7 +3698,13 @@ local function _buildBlackMarketHub(arena: Folder): ()
 		})
 		coreEmblem.CanQuery = false
 
-		if AssetRegistry.cloneVisual(AssetRegistry.NAMES.ScrapTitanMonumentStatue, statueCF, monumentModel) then
+		if
+			AssetRegistry.cloneVisual(
+				AssetRegistry.NAMES.ScrapTitanMonumentStatue,
+				statueCF,
+				monumentModel
+			)
+		then
 			_hideModelParts(procStatue)
 		end
 
@@ -3454,7 +3722,14 @@ local function _buildBlackMarketHub(arena: Folder): ()
 			if not SecurityAudit.isAlive(player) then
 				return
 			end
-			if not SecurityAudit.isWithinDistance(player, pedestal.Position, 16, "MonumentPrestige") then
+			if
+				not SecurityAudit.isWithinDistance(
+					player,
+					pedestal.Position,
+					16,
+					"MonumentPrestige"
+				)
+			then
 				return
 			end
 			if _monumentPrestigeHandler then
@@ -3501,7 +3776,13 @@ local function _buildBlackMarketHub(arena: Folder): ()
 			})
 			brassCollar.CanQuery = false
 
-			if AssetRegistry.cloneVisual(AssetRegistry.NAMES.BazaarPrestigePedestal, pedCF, pedModel) then
+			if
+				AssetRegistry.cloneVisual(
+					AssetRegistry.NAMES.BazaarPrestigePedestal,
+					pedCF,
+					pedModel
+				)
+			then
 				_hideModelParts(procPed)
 			end
 
@@ -3621,14 +3902,22 @@ local function _buildBlackMarketHub(arena: Folder): ()
 				name = "NeonBannerTrim",
 				size = Vector3.new(5.4, 2.7, 0.18),
 				cf = bannerCF * CFrame.new(0, 5.8, 0.02),
-				color = if bannerIdx == 1 then Color3.fromRGB(0, 235, 255) else Color3.fromRGB(255, 175, 45),
+				color = if bannerIdx == 1
+					then Color3.fromRGB(0, 235, 255)
+					else Color3.fromRGB(255, 175, 45),
 				material = Enum.Material.Neon,
 				parent = procBanner,
 				canCollide = false,
 			})
 			neonTrim.CanQuery = false
 
-			if AssetRegistry.cloneVisual(AssetRegistry.NAMES.BazaarNeonSignBanner, bannerCF, bannerModel) then
+			if
+				AssetRegistry.cloneVisual(
+					AssetRegistry.NAMES.BazaarNeonSignBanner,
+					bannerCF,
+					bannerModel
+				)
+			then
 				_hideModelParts(procBanner)
 			end
 
@@ -3645,7 +3934,9 @@ local function _buildBlackMarketHub(arena: Folder): ()
 
 			local bannerLight = Instance.new("PointLight")
 			bannerLight.Name = "BazaarNeonBannerLight"
-			bannerLight.Color = if bannerIdx == 1 then Color3.fromRGB(0, 235, 255) else Color3.fromRGB(255, 175, 45)
+			bannerLight.Color = if bannerIdx == 1
+				then Color3.fromRGB(0, 235, 255)
+				else Color3.fromRGB(255, 175, 45)
 			bannerLight.Brightness = 1.4
 			bannerLight.Range = 16
 			bannerLight.Parent = bannerScreen
@@ -3670,7 +3961,9 @@ local function _buildBlackMarketHub(arena: Folder): ()
 			bannerLbl.BackgroundTransparency = 1
 			bannerLbl.Font = Enum.Font.GothamBlack
 			bannerLbl.TextScaled = true
-			bannerLbl.TextColor3 = if bannerIdx == 1 then Color3.fromRGB(95, 240, 255) else Color3.fromRGB(255, 205, 80)
+			bannerLbl.TextColor3 = if bannerIdx == 1
+				then Color3.fromRGB(95, 240, 255)
+				else Color3.fromRGB(255, 205, 80)
 			bannerLbl.Text = if bannerIdx == 1 then "⚡ BAZAAR HUB" else "★ SCRAP & UPGRADES"
 			bannerLbl.Parent = bannerFrame
 		end
@@ -3773,7 +4066,13 @@ local function _buildBlackMarketHub(arena: Folder): ()
 			trophyCyanLight.Range = 14
 			trophyCyanLight.Parent = trophyCyanAnchor
 
-			if AssetRegistry.cloneVisual(AssetRegistry.NAMES.ScrapTitanApexTrophyCore, trophyCoreCF, trophyModel) then
+			if
+				AssetRegistry.cloneVisual(
+					AssetRegistry.NAMES.ScrapTitanApexTrophyCore,
+					trophyCoreCF,
+					trophyModel
+				)
+			then
 				_hideModelParts(procTrophy)
 			end
 		end
@@ -3781,7 +4080,8 @@ local function _buildBlackMarketHub(arena: Folder): ()
 		-- Overhaul 49: 100. Hero-Asset ScrapTitanCenturyCore am Bazaar/Arena-Overlook (ohne Kollision mit ApexTrophyCore)
 		do
 			local centuryBasePos = Vector3.new(18.0, hubTopY, TitanConfig.HUB_Z + 18.0)
-			local centuryBaseCF = CFrame.lookAt(centuryBasePos, Vector3.new(18.0, hubTopY, TitanConfig.HUB_Z + 32.0))
+			local centuryBaseCF =
+				CFrame.lookAt(centuryBasePos, Vector3.new(18.0, hubTopY, TitanConfig.HUB_Z + 32.0))
 			local centuryModel = Instance.new("Model")
 			centuryModel.Name = "ScrapTitanCenturyCore"
 			centuryModel.Parent = hub
@@ -3847,7 +4147,9 @@ local function _buildBlackMarketHub(arena: Folder): ()
 			end
 			for finIdx = 1, 4 do
 				local finAngle = ((finIdx - 1) / 4) * math.pi * 2
-				local finCF = centuryCoreCF * CFrame.Angles(0, finAngle, 0) * CFrame.new(0, 2.2, 1.25)
+				local finCF = centuryCoreCF
+					* CFrame.Angles(0, finAngle, 0)
+					* CFrame.new(0, 2.2, 1.25)
 				_makePart({
 					name = "CenturyCoolingFin_" .. tostring(finIdx),
 					size = Vector3.new(0.28, 3.2, 0.58),
@@ -3877,7 +4179,13 @@ local function _buildBlackMarketHub(arena: Folder): ()
 			centuryCyanLight.Range = 16
 			centuryCyanLight.Parent = centuryCyanAnchor
 
-			if AssetRegistry.cloneVisual(AssetRegistry.NAMES.ScrapTitanCenturyCore, centuryCoreCF, centuryModel) then
+			if
+				AssetRegistry.cloneVisual(
+					AssetRegistry.NAMES.ScrapTitanCenturyCore,
+					centuryCoreCF,
+					centuryModel
+				)
+			then
 				_hideModelParts(procCore)
 			end
 
@@ -3885,7 +4193,9 @@ local function _buildBlackMarketHub(arena: Folder): ()
 			local centuryScreen = _makePart({
 				name = "Screen",
 				size = Vector3.new(3.4, 1.4, 0.14),
-				cf = centuryBaseCF * CFrame.new(0, 1.05, -2.25) * CFrame.Angles(math.rad(-14), 0, 0),
+				cf = centuryBaseCF
+					* CFrame.new(0, 1.05, -2.25)
+					* CFrame.Angles(math.rad(-14), 0, 0),
 				color = Color3.fromRGB(14, 18, 26),
 				material = Enum.Material.SmoothPlastic,
 				parent = centuryModel,
@@ -4076,7 +4386,14 @@ local function _buildBlackMarketHub(arena: Folder): ()
 		if not _hubBoothLimiter.consume(player) then
 			return
 		end
-		if not SecurityAudit.isWithinDistance(player, terminalScreen.Position, 16, "ContractTerminal") then
+		if
+			not SecurityAudit.isWithinDistance(
+				player,
+				terminalScreen.Position,
+				16,
+				"ContractTerminal"
+			)
+		then
 			return
 		end
 		Remotes.get("OpenContractBoard"):FireClient(player)
@@ -4085,7 +4402,8 @@ local function _buildBlackMarketHub(arena: Folder): ()
 	-- Overhaul 37: BazaarContractTerminal (neben Booth_Leaderboard mit Live-SurfaceGui & ProximityPrompt)
 	do
 		local bazaarTermPos = Vector3.new(16.8, hubTopY, TitanConfig.HUB_Z + 0.5)
-		local bazaarTermCF = CFrame.lookAt(bazaarTermPos, Vector3.new(16.8, hubTopY, TitanConfig.HUB_Z + 18))
+		local bazaarTermCF =
+			CFrame.lookAt(bazaarTermPos, Vector3.new(16.8, hubTopY, TitanConfig.HUB_Z + 18))
 
 		local bazaarTermModel = Instance.new("Model")
 		bazaarTermModel.Name = "BazaarContractTerminal"
@@ -4112,7 +4430,9 @@ local function _buildBlackMarketHub(arena: Folder): ()
 			parent = procBazaarTerm,
 		})
 
-		local screenMountCF = bazaarTermCF * CFrame.new(0, 4.9, -0.15) * CFrame.Angles(math.rad(-14), 0, 0)
+		local screenMountCF = bazaarTermCF
+			* CFrame.new(0, 4.9, -0.15)
+			* CFrame.Angles(math.rad(-14), 0, 0)
 		_makePart({
 			name = "BazaarTerminalBezel",
 			size = Vector3.new(5.6, 3.9, 0.55),
@@ -4296,7 +4616,14 @@ local function _buildBlackMarketHub(arena: Folder): ()
 			if not _contractTerminalLimiter.consume(player) then
 				return
 			end
-			if not SecurityAudit.isWithinDistance(player, bazaarScreen.Position, 16, "ContractTerminal") then
+			if
+				not SecurityAudit.isWithinDistance(
+					player,
+					bazaarScreen.Position,
+					16,
+					"ContractTerminal"
+				)
+			then
 				return
 			end
 			if _contractTerminalHandler then
@@ -4304,7 +4631,13 @@ local function _buildBlackMarketHub(arena: Folder): ()
 			end
 		end)
 
-		if AssetRegistry.cloneVisual(AssetRegistry.NAMES.BazaarContractTerminal, bazaarTermCF, bazaarTermModel) then
+		if
+			AssetRegistry.cloneVisual(
+				AssetRegistry.NAMES.BazaarContractTerminal,
+				bazaarTermCF,
+				bazaarTermModel
+			)
+		then
 			_hideModelParts(procBazaarTerm)
 		end
 	end
@@ -4312,7 +4645,8 @@ local function _buildBlackMarketHub(arena: Folder): ()
 	-- Overhaul 46: BazaarPrestigeSeasonTerminal (Top-5 Prestige Season Board + Boss-Rush Status)
 	do
 		local prestigeTermPos = Vector3.new(-14.5, hubTopY, TitanConfig.HUB_Z + 0.5)
-		local prestigeTermCF = CFrame.lookAt(prestigeTermPos, Vector3.new(-14.5, hubTopY, TitanConfig.HUB_Z + 18))
+		local prestigeTermCF =
+			CFrame.lookAt(prestigeTermPos, Vector3.new(-14.5, hubTopY, TitanConfig.HUB_Z + 18))
 
 		local prestigeModel = Instance.new("Model")
 		prestigeModel.Name = "BazaarPrestigeSeasonTerminal"
@@ -4339,7 +4673,9 @@ local function _buildBlackMarketHub(arena: Folder): ()
 			parent = procPrestige,
 		})
 
-		local screenMountCF = prestigeTermCF * CFrame.new(0, 5.2, -0.15) * CFrame.Angles(math.rad(-12), 0, 0)
+		local screenMountCF = prestigeTermCF
+			* CFrame.new(0, 5.2, -0.15)
+			* CFrame.Angles(math.rad(-12), 0, 0)
 		_makePart({
 			name = "PrestigeBezel",
 			size = Vector3.new(6.2, 4.4, 0.55),
@@ -4540,7 +4876,9 @@ local function _buildBlackMarketHub(arena: Folder): ()
 			if not _prestigeSeasonLimiter.consume(player) then
 				return
 			end
-			if not SecurityAudit.isWithinDistance(player, anchorPos, 16, "PrestigeSeasonTerminal") then
+			if
+				not SecurityAudit.isWithinDistance(player, anchorPos, 16, "PrestigeSeasonTerminal")
+			then
 				return
 			end
 			if _prestigeSeasonCallback then
@@ -4548,7 +4886,13 @@ local function _buildBlackMarketHub(arena: Folder): ()
 			end
 		end)
 
-		if AssetRegistry.cloneVisual(AssetRegistry.NAMES.PrestigeSeasonObelisk, prestigeTermCF, prestigeModel) then
+		if
+			AssetRegistry.cloneVisual(
+				AssetRegistry.NAMES.PrestigeSeasonObelisk,
+				prestigeTermCF,
+				prestigeModel
+			)
+		then
 			_hideModelParts(procPrestige)
 		end
 	end
@@ -4583,7 +4927,9 @@ local function _buildBlackMarketHub(arena: Folder): ()
 			parent = procKiosk,
 		})
 
-		local kioskScreenMountCF = kioskCF * CFrame.new(0, 4.7, -0.15) * CFrame.Angles(math.rad(-12), 0, 0)
+		local kioskScreenMountCF = kioskCF
+			* CFrame.new(0, 4.7, -0.15)
+			* CFrame.Angles(math.rad(-12), 0, 0)
 		_makePart({
 			name = "FlashDealBezel",
 			size = Vector3.new(5.4, 3.6, 0.5),
@@ -4719,7 +5065,9 @@ local function _buildBlackMarketHub(arena: Folder): ()
 			end
 		end)
 
-		if AssetRegistry.cloneVisual(AssetRegistry.NAMES.BazaarFlashDealKiosk, kioskCF, kioskModel) then
+		if
+			AssetRegistry.cloneVisual(AssetRegistry.NAMES.BazaarFlashDealKiosk, kioskCF, kioskModel)
+		then
 			_hideModelParts(procKiosk)
 		end
 	end
@@ -4897,7 +5245,10 @@ local function _buildBlackMarketHub(arena: Folder): ()
 		end)
 
 		local codexAssetName = (AssetRegistry.NAMES :: any).BazaarMutationCodexWall
-		if type(codexAssetName) == "string" and AssetRegistry.cloneVisual(codexAssetName, codexCF, codexModel) then
+		if
+			type(codexAssetName) == "string"
+			and AssetRegistry.cloneVisual(codexAssetName, codexCF, codexModel)
+		then
 			_hideModelParts(procCodex)
 		end
 	end
@@ -4920,7 +5271,8 @@ local function _hideDefaultBaseplate(): ()
 	local defaultSpawn = Workspace:FindFirstChild("SpawnLocation")
 	if defaultSpawn and defaultSpawn:IsA("SpawnLocation") then
 		local safeRimPos = Vector3.new(0, TitanConfig.DOCK_HEIGHT + 0.6, TitanConfig.PIT_RADIUS + 8)
-		defaultSpawn.CFrame = CFrame.lookAt(safeRimPos, Vector3.new(0, TitanConfig.DOCK_HEIGHT + 0.6, 0))
+		defaultSpawn.CFrame =
+			CFrame.lookAt(safeRimPos, Vector3.new(0, TitanConfig.DOCK_HEIGHT + 0.6, 0))
 		defaultSpawn.Anchored = true
 		defaultSpawn.CanCollide = false
 		defaultSpawn.Transparency = 1
@@ -4972,10 +5324,22 @@ local function _buildSmoothTerrainCanyon(): ()
 		local cosA = math.cos(ang)
 		local sinA = math.sin(ang)
 
-		-- Prüfen ob dieser Winkel im Nord-Korridor des Black Market Hubs liegt
+		-- Prüfen ob dieser Winkel im Nord-Korridor (Hub) oder in den 4 Outer-Zone-Brückenkorridoren liegt
 		local probeX = cosA * 185
 		local probeZ = sinA * 185
 		if probeZ < -136 and math.abs(probeX) < 52 then
+			continue
+		end
+		if probeX < -130 and math.abs(probeZ) < 28 then
+			continue
+		end
+		if probeX > 130 and math.abs(probeZ) < 28 then
+			continue
+		end
+		if probeX < -85 and probeZ > 85 and math.abs(probeX + probeZ) < 34 then
+			continue
+		end
+		if probeX > 85 and probeZ > 85 and math.abs(probeX - probeZ) < 34 then
 			continue
 		end
 
@@ -4985,14 +5349,14 @@ local function _buildSmoothTerrainCanyon(): ()
 
 		-- Stufe 1: Innerer Basalt-Absatz (R = 166..184, Y = -12..18..25)
 		local top1 = math.clamp(18 + wave1, 12, 26)
-		local h1 = top1 - (-12)
+		local h1 = top1 - -12
 		local p1 = Vector3.new(cosA * 175, -12 + h1 * 0.5, sinA * 175)
 		local cf1 = CFrame.lookAt(p1, Vector3.new(0, p1.Y, 0))
 		terrain:FillBlock(cf1, Vector3.new(29, h1, 18), Enum.Material.Basalt)
 
 		-- Stufe 2: Mittlere abgestufte Basalt/Rock-Klippe (R = 182..206, Y = -12..34..46)
 		local top2 = math.clamp(38 + wave2, 28, 48)
-		local h2 = top2 - (-12)
+		local h2 = top2 - -12
 		local p2 = Vector3.new(cosA * 194, -12 + h2 * 0.5, sinA * 194)
 		local cf2 = CFrame.lookAt(p2, Vector3.new(0, p2.Y, 0))
 		local mat2 = if i % 3 == 0 then Enum.Material.Rock else Enum.Material.Basalt
@@ -5000,7 +5364,7 @@ local function _buildSmoothTerrainCanyon(): ()
 
 		-- Stufe 3: Äußerer hoher Canyon-Grat (R = 204..228, Y = -12..50..62)
 		local top3 = math.clamp(52 + wave3, 44, 62)
-		local h3 = top3 - (-12)
+		local h3 = top3 - -12
 		local p3 = Vector3.new(cosA * 216, -12 + h3 * 0.5, sinA * 216)
 		local cf3 = CFrame.lookAt(p3, Vector3.new(0, p3.Y, 0))
 		local mat3 = if i % 2 == 0 then Enum.Material.Rock else Enum.Material.Basalt
@@ -5136,7 +5500,10 @@ local function _buildDockBridgeSpans(arena: Folder): ()
 	for i = 1, 4 do
 		local ang = ((i - 1) / 4) * math.pi * 2 + math.pi * 0.125
 		local dir = Vector3.new(math.cos(ang), 0, math.sin(ang))
-		local bridgeCF = CFrame.lookAt(dir * bridgeRadius + Vector3.new(0, bridgeY, 0), Vector3.new(0, bridgeY, 0))
+		local bridgeCF = CFrame.lookAt(
+			dir * bridgeRadius + Vector3.new(0, bridgeY, 0),
+			Vector3.new(0, bridgeY, 0)
+		)
 
 		local bridgeModel = Instance.new("Model")
 		bridgeModel.Name = "DockBridgeSpan_" .. tostring(i)
@@ -5231,7 +5598,9 @@ local function _buildDockBridgeSpans(arena: Folder): ()
 					local diag = _makePart({
 						name = string.format("TrussDiagonal_%d_%d", sideIdx, postIdx),
 						size = Vector3.new(0.24, 0.24, spanLength * 0.26),
-						cf = bridgeCF * CFrame.new(railX, 1.85, diagZ) * CFrame.Angles(math.rad(if postIdx % 2 == 0 then 28 else -28), 0, 0),
+						cf = bridgeCF
+							* CFrame.new(railX, 1.85, diagZ)
+							* CFrame.Angles(math.rad(if postIdx % 2 == 0 then 28 else -28), 0, 0),
 						color = midSteel,
 						material = Enum.Material.Metal,
 						parent = procBridge,
@@ -5263,7 +5632,8 @@ local function _buildOverheadCableGantries(arena: Folder): ()
 	for i = 1, 4 do
 		local ang = ((i - 1) / 4) * math.pi * 2
 		local dir = Vector3.new(math.cos(ang), 0, math.sin(ang))
-		local gantryCF = CFrame.lookAt(dir * gantryRadius + Vector3.new(0, baseY, 0), Vector3.new(0, baseY, 0))
+		local gantryCF =
+			CFrame.lookAt(dir * gantryRadius + Vector3.new(0, baseY, 0), Vector3.new(0, baseY, 0))
 
 		local gantryModel = Instance.new("Model")
 		gantryModel.Name = "OverheadCableGantry_" .. tostring(i)
@@ -5358,7 +5728,9 @@ local function _buildOverheadCableGantries(arena: Folder): ()
 				local cable = _makePart({
 					name = string.format("HangingPowerCable_%d_%d", cableIdx, segIdx),
 					size = Vector3.new(3.0, 0.28, 0.28),
-					cf = gantryCF * CFrame.new(xPos, archHeight - 1.25 - sag, zOff) * CFrame.Angles(0, 0, tilt),
+					cf = gantryCF
+						* CFrame.new(xPos, archHeight - 1.25 - sag, zOff)
+						* CFrame.Angles(0, 0, tilt),
 					color = cableDark,
 					material = Enum.Material.Metal,
 					parent = procGantry,
@@ -5368,7 +5740,13 @@ local function _buildOverheadCableGantries(arena: Folder): ()
 			end
 		end
 
-		if AssetRegistry.cloneVisual(AssetRegistry.NAMES.OverheadCableGantry, gantryCF, gantryModel) then
+		if
+			AssetRegistry.cloneVisual(
+				AssetRegistry.NAMES.OverheadCableGantry,
+				gantryCF,
+				gantryModel
+			)
+		then
 			_hideModelParts(procGantry)
 		end
 	end
@@ -5514,7 +5892,9 @@ local function _buildArenaFloodlightTowers(arena: Folder): ()
 			lensTween = nil,
 		})
 
-		if AssetRegistry.cloneVisual(AssetRegistry.NAMES.ArenaFloodlightTower, baseCF, towerModel) then
+		if
+			AssetRegistry.cloneVisual(AssetRegistry.NAMES.ArenaFloodlightTower, baseCF, towerModel)
+		then
 			_hideModelParts(procTower)
 		end
 	end
@@ -5548,7 +5928,8 @@ local function _buildPitMutatorBeacons(arena: Folder): ()
 		for legIdx = 1, 3 do
 			local legAng = ((legIdx - 1) / 3) * math.pi * 2
 			local footLocal = Vector3.new(math.cos(legAng) * 2.5, 0.15, math.sin(legAng) * 2.5)
-			local topLocal = Vector3.new(math.cos(legAng) * 0.7, hubHeight - 0.3, math.sin(legAng) * 0.7)
+			local topLocal =
+				Vector3.new(math.cos(legAng) * 0.7, hubHeight - 0.3, math.sin(legAng) * 0.7)
 			local footWorld = baseCF:PointToWorldSpace(footLocal)
 			local topWorld = baseCF:PointToWorldSpace(topLocal)
 			local legLen = (topWorld - footWorld).Magnitude
@@ -5626,7 +6007,9 @@ local function _buildPitMutatorBeacons(arena: Folder): ()
 		beaconLight.Parent = crystal
 		table.insert(_mutatorBeaconLights, beaconLight)
 
-		if AssetRegistry.cloneVisual(AssetRegistry.NAMES.TitanMutatorBeacon, baseCF, beaconModel) then
+		if
+			AssetRegistry.cloneVisual(AssetRegistry.NAMES.TitanMutatorBeacon, baseCF, beaconModel)
+		then
 			_hideModelParts(tripodVisual)
 		end
 	end
@@ -5943,7 +6326,9 @@ local function _buildWorld(): ()
 	reactorLight.Brightness = 1.6
 	reactorLight.Parent = reactorEnergyRing
 
-	if AssetRegistry.cloneVisual(AssetRegistry.NAMES.TitanPitPedestal, pedestalCF, pedestalModel) then
+	if
+		AssetRegistry.cloneVisual(AssetRegistry.NAMES.TitanPitPedestal, pedestalCF, pedestalModel)
+	then
 		_hideModelParts(procPedestal)
 	end
 	AssetRegistry.cloneVisual(
@@ -5978,7 +6363,8 @@ local function _buildWorld(): ()
 			material = Enum.Material.Metal,
 			parent = procGrate,
 			canCollide = false,
-		}).CanQuery = false
+		}).CanQuery =
+			false
 
 		local plasmaGlow = _makePart({
 			name = "CoolingPlasmaGlow",
@@ -6073,11 +6459,14 @@ local function _buildWorld(): ()
 				name = "ClampHazardStripe_" .. tostring(stripeIdx),
 				size = Vector3.new(1.8, 0.32, 0.65),
 				cf = aCF * CFrame.new(stripeIdx * 1.9, 0.92, -2.1),
-				color = if isAmber then Color3.fromRGB(245, 185, 32) else Color3.fromRGB(24, 28, 34),
+				color = if isAmber
+					then Color3.fromRGB(245, 185, 32)
+					else Color3.fromRGB(24, 28, 34),
 				material = Enum.Material.Metal,
 				parent = clampModel,
 				canCollide = false,
-			}).CanQuery = false
+			}).CanQuery =
+				false
 		end
 		local amberLens = _makePart({
 			name = "ClampAmberBeacon",
@@ -6147,7 +6536,11 @@ local function _buildWorld(): ()
 	table.clear(_geyserPositions)
 	table.clear(_geyserGlowRings)
 	for i, gAng in ipairs(STEAM_GEYSER_ANGLES) do
-		local gPos = Vector3.new(math.cos(gAng) * STEAM_GEYSER_RADIUS, STEAM_GEYSER_Y, math.sin(gAng) * STEAM_GEYSER_RADIUS)
+		local gPos = Vector3.new(
+			math.cos(gAng) * STEAM_GEYSER_RADIUS,
+			STEAM_GEYSER_Y,
+			math.sin(gAng) * STEAM_GEYSER_RADIUS
+		)
 		table.insert(_geyserPositions, gPos)
 
 		local gCenter = Vector3.new(gPos.X, 0.78, gPos.Z)
@@ -6199,13 +6592,17 @@ local function _buildWorld(): ()
 		-- 8 abgeschrägte Stahl-Düsenklammern rund um den Kragen für industrielles Profil
 		for lugIdx = 1, 8 do
 			local lugAng = ((lugIdx - 1) / 8) * math.pi * 2
-			local lugPos = gPos + Vector3.new(math.cos(lugAng) * 3.85, 0.12, math.sin(lugAng) * 3.85)
-			local lugCF = CFrame.lookAt(lugPos, Vector3.new(gPos.X, lugPos.Y + 0.12, gPos.Z)) * CFrame.Angles(math.rad(-18), 0, 0)
+			local lugPos = gPos
+				+ Vector3.new(math.cos(lugAng) * 3.85, 0.12, math.sin(lugAng) * 3.85)
+			local lugCF = CFrame.lookAt(lugPos, Vector3.new(gPos.X, lugPos.Y + 0.12, gPos.Z))
+				* CFrame.Angles(math.rad(-18), 0, 0)
 			local lug = _makePart({
 				name = "NozzleBevelLug_" .. tostring(lugIdx),
 				size = Vector3.new(1.35, 0.85, 0.95),
 				cf = lugCF,
-				color = if lugIdx % 2 == 0 then Color3.fromRGB(196, 138, 48) else Color3.fromRGB(62, 68, 78),
+				color = if lugIdx % 2 == 0
+					then Color3.fromRGB(196, 138, 48)
+					else Color3.fromRGB(62, 68, 78),
 				material = Enum.Material.Metal,
 				parent = nozzleCollarModel,
 				canCollide = false,
@@ -6229,14 +6626,21 @@ local function _buildWorld(): ()
 		glowRing:SetAttribute("GeyserIndex", i)
 		_geyserGlowRings[i] = glowRing
 
-		if AssetRegistry.cloneVisual(AssetRegistry.NAMES.SteamGeyserNozzle, CFrame.new(gPos), arena) then
+		if
+			AssetRegistry.cloneVisual(
+				AssetRegistry.NAMES.SteamGeyserNozzle,
+				CFrame.new(gPos),
+				arena
+			)
+		then
 			nozzleRing.Transparency = 1
 			_hideModelParts(nozzleCollarModel)
 		end
 
 		local steam = Instance.new("ParticleEmitter")
 		steam.Name = "PitSteamEmitter"
-		steam.Color = ColorSequence.new(Color3.fromRGB(210, 220, 230), Color3.fromRGB(155, 165, 175))
+		steam.Color =
+			ColorSequence.new(Color3.fromRGB(210, 220, 230), Color3.fromRGB(155, 165, 175))
 		steam.Size = NumberSequence.new({
 			NumberSequenceKeypoint.new(0, 1.3),
 			NumberSequenceKeypoint.new(0.5, 3.0),
@@ -6256,7 +6660,11 @@ local function _buildWorld(): ()
 		steam.Parent = ventWell
 
 		-- Schwebender Aerial Booster Guide Ring über jedem Dampf-Geysir (R = 46, Y = 18)
-		local ringPos = Vector3.new(math.cos(gAng) * STEAM_GEYSER_RADIUS, 18, math.sin(gAng) * STEAM_GEYSER_RADIUS)
+		local ringPos = Vector3.new(
+			math.cos(gAng) * STEAM_GEYSER_RADIUS,
+			18,
+			math.sin(gAng) * STEAM_GEYSER_RADIUS
+		)
 		local ringCF = CFrame.lookAt(ringPos, Vector3.new(0, 18, 0))
 		local boosterModel = Instance.new("Model")
 		boosterModel.Name = "AerialBoosterRing_" .. tostring(i)
@@ -6288,9 +6696,15 @@ local function _buildWorld(): ()
 		for fin = 1, 4 do
 			local finAng = ((fin - 1) / 4) * math.pi * 2 + (math.pi * 0.25)
 			local isCyan = (fin % 2 == 1)
-			local baseColor = if isCyan then Color3.fromRGB(65, 225, 255) else Color3.fromRGB(255, 175, 55)
+			local baseColor = if isCyan
+				then Color3.fromRGB(65, 225, 255)
+				else Color3.fromRGB(255, 175, 55)
 			local finCF = ringCF
-				* CFrame.new(math.cos(finAng) * (ringRadius + 0.55), 0.35, math.sin(finAng) * (ringRadius + 0.55))
+				* CFrame.new(
+					math.cos(finAng) * (ringRadius + 0.55),
+					0.35,
+					math.sin(finAng) * (ringRadius + 0.55)
+				)
 				* CFrame.Angles(0, -finAng, math.rad(20))
 			local finPart = _makePart({
 				name = "BoosterGuideFin_" .. tostring(fin),
@@ -6347,7 +6761,9 @@ local function _buildWorld(): ()
 			_boosterRingDebounce[player] = now
 
 			local toTitan = Vector3.new(0, 18, 0) - hrp.Position
-			local forwardDir = if toTitan.Magnitude > 0.1 then toTitan.Unit else Vector3.new(0, 0, -1)
+			local forwardDir = if toTitan.Magnitude > 0.1
+				then toTitan.Unit
+				else Vector3.new(0, 0, -1)
 			local boostVel = Vector3.new(0, 14, 0) + forwardDir * 46
 
 			local att = Instance.new("Attachment")
@@ -6516,7 +6932,11 @@ local function _buildWorld(): ()
 	local rimSegments = 24
 	for i = 1, rimSegments do
 		local ang = ((i - 0.5) / rimSegments) * math.pi * 2
-		local pos = Vector3.new(math.cos(ang) * (TitanConfig.PIT_RADIUS + 11), TitanConfig.DOCK_HEIGHT * 0.5, math.sin(ang) * (TitanConfig.PIT_RADIUS + 11))
+		local pos = Vector3.new(
+			math.cos(ang) * (TitanConfig.PIT_RADIUS + 11),
+			TitanConfig.DOCK_HEIGHT * 0.5,
+			math.sin(ang) * (TitanConfig.PIT_RADIUS + 11)
+		)
 		_makePart({
 			name = "PitRim_" .. tostring(i),
 			size = Vector3.new(32, TitanConfig.DOCK_HEIGHT, 24),
@@ -6529,7 +6949,8 @@ local function _buildWorld(): ()
 
 	local rampLength = 48
 	local rampSlopeAngle = math.atan2(TitanConfig.DOCK_HEIGHT, rampLength)
-	local rampHypotenuse = math.sqrt(rampLength * rampLength + TitanConfig.DOCK_HEIGHT * TitanConfig.DOCK_HEIGHT)
+	local rampHypotenuse =
+		math.sqrt(rampLength * rampLength + TitanConfig.DOCK_HEIGHT * TitanConfig.DOCK_HEIGHT)
 	local rampSteel = Color3.fromRGB(115, 122, 132)
 	local rampRailSteel = Color3.fromRGB(48, 54, 64)
 	local hazardYellow = Color3.fromRGB(245, 190, 35)
@@ -6539,7 +6960,8 @@ local function _buildWorld(): ()
 	for i = 1, 4 do
 		local ang = ((i - 1) / 4) * math.pi * 2
 		local dir = Vector3.new(math.cos(ang), 0, math.sin(ang))
-		local pos = dir * (TitanConfig.PIT_RADIUS - 12) + Vector3.new(0, TitanConfig.DOCK_HEIGHT * 0.5, 0)
+		local pos = dir * (TitanConfig.PIT_RADIUS - 12)
+			+ Vector3.new(0, TitanConfig.DOCK_HEIGHT * 0.5, 0)
 		local rampCF = CFrame.lookAt(pos, Vector3.new(0, pos.Y, 0))
 		local slopeCF = rampCF * CFrame.Angles(-rampSlopeAngle, 0, 0)
 
@@ -6647,8 +7069,16 @@ local function _buildWorld(): ()
 	for i = 1, TitanConfig.DOCK_COUNT do
 		local a1 = ((i - 1) / TitanConfig.DOCK_COUNT) * math.pi * 2
 		local a2 = (i / TitanConfig.DOCK_COUNT) * math.pi * 2
-		local p1 = Vector3.new(math.cos(a1) * TitanConfig.DOCK_RADIUS, TitanConfig.DOCK_HEIGHT - 0.5, math.sin(a1) * TitanConfig.DOCK_RADIUS)
-		local p2 = Vector3.new(math.cos(a2) * TitanConfig.DOCK_RADIUS, TitanConfig.DOCK_HEIGHT - 0.5, math.sin(a2) * TitanConfig.DOCK_RADIUS)
+		local p1 = Vector3.new(
+			math.cos(a1) * TitanConfig.DOCK_RADIUS,
+			TitanConfig.DOCK_HEIGHT - 0.5,
+			math.sin(a1) * TitanConfig.DOCK_RADIUS
+		)
+		local p2 = Vector3.new(
+			math.cos(a2) * TitanConfig.DOCK_RADIUS,
+			TitanConfig.DOCK_HEIGHT - 0.5,
+			math.sin(a2) * TitanConfig.DOCK_RADIUS
+		)
 		_makePart({
 			name = "DockBridge_" .. tostring(i),
 			size = Vector3.new(7, 0.8, (p2 - p1).Magnitude - 14),
@@ -6745,7 +7175,9 @@ local function _buildWorld(): ()
 		podLight.Range = 14
 		podLight.Parent = podLightAnchor
 
-		if AssetRegistry.cloneVisual(AssetRegistry.NAMES.TitanCoreExtractionPod, podCF, podModel) then
+		if
+			AssetRegistry.cloneVisual(AssetRegistry.NAMES.TitanCoreExtractionPod, podCF, podModel)
+		then
 			_hideModelParts(procPod)
 		end
 
@@ -6857,7 +7289,13 @@ local function _buildWorld(): ()
 		})
 		chuteStrip.CanQuery = false
 
-		if AssetRegistry.cloneVisual(AssetRegistry.NAMES.DockScrapConveyorChute, chuteCF, chuteModel) then
+		if
+			AssetRegistry.cloneVisual(
+				AssetRegistry.NAMES.DockScrapConveyorChute,
+				chuteCF,
+				chuteModel
+			)
+		then
 			_hideModelParts(procChute)
 		end
 	end
@@ -6894,7 +7332,10 @@ local function _buildWorld(): ()
 			_makePart({
 				name = "ShieldGenLeg_" .. tostring(legIdx),
 				size = Vector3.new(0.8, 3.8, 1.1),
-				cf = genCF * CFrame.Angles(0, legAng, 0) * CFrame.new(0, 2.2, 1.4) * CFrame.Angles(math.rad(-18), 0, 0),
+				cf = genCF
+					* CFrame.Angles(0, legAng, 0)
+					* CFrame.new(0, 2.2, 1.4)
+					* CFrame.Angles(math.rad(-18), 0, 0),
 				color = Color3.fromRGB(54, 60, 72),
 				material = Enum.Material.Metal,
 				parent = procGen,
@@ -6940,7 +7381,9 @@ local function _buildWorld(): ()
 		genLight.Range = 18
 		genLight.Parent = genLightAnchor
 
-		if AssetRegistry.cloneVisual(AssetRegistry.NAMES.TitanOverloadShieldGen, genCF, genModel) then
+		if
+			AssetRegistry.cloneVisual(AssetRegistry.NAMES.TitanOverloadShieldGen, genCF, genModel)
+		then
 			_hideModelParts(procGen)
 		end
 
@@ -7019,7 +7462,9 @@ local function _buildWorld(): ()
 		sirenLight.Range = 22
 		sirenLight.Parent = sirenLightAnchor
 
-		if AssetRegistry.cloneVisual(AssetRegistry.NAMES.PitHazardSirenBeacon, sirenCF, sirenModel) then
+		if
+			AssetRegistry.cloneVisual(AssetRegistry.NAMES.PitHazardSirenBeacon, sirenCF, sirenModel)
+		then
 			_hideModelParts(procSiren)
 		end
 
@@ -7187,7 +7632,9 @@ local function _buildWorld(): ()
 		craneLight.Range = 28
 		craneLight.Parent = craneBeacon
 
-		if AssetRegistry.cloneVisual(AssetRegistry.NAMES.ArenaSkyCraneBoom, craneCF, craneModel) then
+		if
+			AssetRegistry.cloneVisual(AssetRegistry.NAMES.ArenaSkyCraneBoom, craneCF, craneModel)
+		then
 			_hideModelParts(procCrane)
 		end
 	end
@@ -7197,11 +7644,7 @@ local function _buildWorld(): ()
 	_steamManifoldMode = "Idle"
 	for mIdx = 1, 4 do
 		local mAng = ((mIdx - 1) / 4) * math.pi * 2
-		local mPos = Vector3.new(
-			math.cos(mAng) * 48.5,
-			STEAM_GEYSER_Y,
-			math.sin(mAng) * 48.5
-		)
+		local mPos = Vector3.new(math.cos(mAng) * 48.5, STEAM_GEYSER_Y, math.sin(mAng) * 48.5)
 		local mCF = CFrame.lookAt(mPos, Vector3.new(0, STEAM_GEYSER_Y, 0))
 
 		local manifoldModel = Instance.new("Model")
@@ -7271,7 +7714,9 @@ local function _buildWorld(): ()
 		manifoldLight.Range = 18
 		manifoldLight.Parent = manifoldLightAnchor
 
-		if AssetRegistry.cloneVisual(AssetRegistry.NAMES.PitSteamPipeManifold, mCF, manifoldModel) then
+		if
+			AssetRegistry.cloneVisual(AssetRegistry.NAMES.PitSteamPipeManifold, mCF, manifoldModel)
+		then
 			_hideModelParts(procManifold)
 		end
 
@@ -7360,7 +7805,9 @@ local function _buildWorld(): ()
 			material = Enum.Material.Concrete,
 			parent = tower,
 		})
-		if AssetRegistry.cloneVisual(AssetRegistry.NAMES.SmokestackTower, towerBase.CFrame, tower) then
+		if
+			AssetRegistry.cloneVisual(AssetRegistry.NAMES.SmokestackTower, towerBase.CFrame, tower)
+		then
 			towerBase.Transparency = 1
 			towerBase.CanCollide = false
 		end
@@ -7490,7 +7937,8 @@ local function _buildWorld(): ()
 		godray.Name = "TowerGodray_" .. tostring(i)
 		godray.Attachment0 = towerTopAttachments[i]
 		godray.Attachment1 = godrayTargetAtt
-		godray.Color = ColorSequence.new(Color3.fromRGB(255, 198, 120), Color3.fromRGB(95, 225, 255))
+		godray.Color =
+			ColorSequence.new(Color3.fromRGB(255, 198, 120), Color3.fromRGB(95, 225, 255))
 		godray.FaceCamera = true
 		godray.LightEmission = 0.9
 		godray.Width0 = 3
@@ -7527,17 +7975,25 @@ local function _buildWorld(): ()
 	-- Leuchtende Industrie-Rohrleitungen rund um den Rim
 	for i = 1, 12 do
 		local ang = ((i - 1) / 12) * math.pi * 2
-		local pPos = Vector3.new(math.cos(ang) * 120, TitanConfig.DOCK_HEIGHT + 0.8, math.sin(ang) * 120)
+		local pPos =
+			Vector3.new(math.cos(ang) * 120, TitanConfig.DOCK_HEIGHT + 0.8, math.sin(ang) * 120)
 		local conduitPipe = _makePart({
 			name = "ConduitPipe_" .. tostring(i),
 			size = Vector3.new(1.2, 1.2, 22),
-			cf = CFrame.lookAt(pPos, Vector3.new(0, pPos.Y, 0)) * CFrame.Angles(0, math.pi * 0.5, 0),
+			cf = CFrame.lookAt(pPos, Vector3.new(0, pPos.Y, 0))
+				* CFrame.Angles(0, math.pi * 0.5, 0),
 			color = if i % 2 == 0 then Color3.fromRGB(0, 225, 255) else Color3.fromRGB(95, 235, 70),
 			material = Enum.Material.Neon,
 			parent = arena,
 			canCollide = false,
 		})
-		if AssetRegistry.cloneVisual(AssetRegistry.NAMES.AcidPipeSegment, conduitPipe.CFrame, arena) then
+		if
+			AssetRegistry.cloneVisual(
+				AssetRegistry.NAMES.AcidPipeSegment,
+				conduitPipe.CFrame,
+				arena
+			)
+		then
 			conduitPipe.Transparency = 1
 		end
 	end
@@ -7549,7 +8005,8 @@ local function _buildWorld(): ()
 	local beaconAlert = Color3.fromRGB(255, 95, 35)
 	for i = 1, barrierCount do
 		local ang = ((i - 0.5) / barrierCount) * math.pi * 2
-		local rPos = Vector3.new(math.cos(ang) * 104.2, TitanConfig.DOCK_HEIGHT, math.sin(ang) * 104.2)
+		local rPos =
+			Vector3.new(math.cos(ang) * 104.2, TitanConfig.DOCK_HEIGHT, math.sin(ang) * 104.2)
 		local rCF = CFrame.lookAt(rPos, Vector3.new(0, rPos.Y, 0))
 
 		local barrierModel = Instance.new("Model")
@@ -7604,7 +8061,9 @@ local function _buildWorld(): ()
 				_makePart({
 					name = "BarrierHazardStripe_" .. tostring(rowIdx) .. "_" .. tostring(segIdx),
 					size = Vector3.new(1.45, 0.42, 0.52),
-					cf = rCF * CFrame.new(segIdx * 1.65, rowY, 0) * CFrame.Angles(math.rad(-12), 0, math.rad(18)),
+					cf = rCF
+						* CFrame.new(segIdx * 1.65, rowY, 0)
+						* CFrame.Angles(math.rad(-12), 0, math.rad(18)),
 					color = if isAmber then hazardAmber else Color3.fromRGB(24, 28, 34),
 					material = if isAmber then Enum.Material.Neon else Enum.Material.Metal,
 					parent = procVisual,
@@ -7659,7 +8118,8 @@ local function _buildWorld(): ()
 
 	for i = 1, 4 do
 		local ang = ((i - 1) / 4) * math.pi * 2
-		local nodePos = Vector3.new(math.cos(ang) * 68, TitanConfig.PIT_CENTER.Y, math.sin(ang) * 68)
+		local nodePos =
+			Vector3.new(math.cos(ang) * 68, TitanConfig.PIT_CENTER.Y, math.sin(ang) * 68)
 		local nodeCF = CFrame.lookAt(nodePos, TitanConfig.PIT_CENTER)
 
 		local nodeModel = Instance.new("Model")
@@ -7752,7 +8212,9 @@ local function _buildWorld(): ()
 		rLbl.Font = Enum.Font.GothamBold
 		rLbl.Parent = rGui
 
-		if AssetRegistry.cloneVisual(AssetRegistry.NAMES.StaggerResonanceNode, nodeCF, nodeModel) then
+		if
+			AssetRegistry.cloneVisual(AssetRegistry.NAMES.StaggerResonanceNode, nodeCF, nodeModel)
+		then
 			_hideModelParts(procNode)
 		end
 
@@ -7768,7 +8230,8 @@ local function _buildWorld(): ()
 	-- Leuchtende Säure-Kanal-Gitter (Acid-Channel Grates) rund um den Rim
 	for i = 1, 12 do
 		local ang = ((i - 0.5) / 12) * math.pi * 2
-		local gPos = Vector3.new(math.cos(ang) * 111, TitanConfig.DOCK_HEIGHT + 0.08, math.sin(ang) * 111)
+		local gPos =
+			Vector3.new(math.cos(ang) * 111, TitanConfig.DOCK_HEIGHT + 0.08, math.sin(ang) * 111)
 		local gCF = CFrame.lookAt(gPos, Vector3.new(0, gPos.Y, 0))
 		local glow = _makePart({
 			name = "AcidChannelGlow_" .. tostring(i),
@@ -7821,7 +8284,12 @@ local function _buildWorld(): ()
 		canCollide = false,
 		transparency = 0.35,
 	})
-	for _, face in ipairs({ Enum.NormalId.Front, Enum.NormalId.Back, Enum.NormalId.Left, Enum.NormalId.Right }) do
+	for _, face in ipairs({
+		Enum.NormalId.Front,
+		Enum.NormalId.Back,
+		Enum.NormalId.Left,
+		Enum.NormalId.Right,
+	}) do
 		local sg = Instance.new("SurfaceGui")
 		sg.Face = face
 		sg.SizingMode = Enum.SurfaceGuiSizingMode.PixelsPerStud
@@ -7928,7 +8396,11 @@ local function _buildWorld(): ()
 		bankLight.Range = 24
 		bankLight.Parent = lightAnchor
 
-		local clonedBank = AssetRegistry.cloneVisual(AssetRegistry.NAMES.PitRailgunCapacitorBank, bankCF, bankModel)
+		local clonedBank = AssetRegistry.cloneVisual(
+			AssetRegistry.NAMES.PitRailgunCapacitorBank,
+			bankCF,
+			bankModel
+		)
 		if clonedBank then
 			_hideModelParts(procBank)
 			for _, desc in ipairs(clonedBank:GetDescendants()) do
@@ -7958,7 +8430,10 @@ local function _buildWorld(): ()
 			counterNodeY,
 			TitanConfig.PIT_CENTER.Z + math.sin(ang) * counterNodeRadius
 		)
-		local nodeCF = CFrame.lookAt(nodePos, Vector3.new(TitanConfig.PIT_CENTER.X, counterNodeY, TitanConfig.PIT_CENTER.Z))
+		local nodeCF = CFrame.lookAt(
+			nodePos,
+			Vector3.new(TitanConfig.PIT_CENTER.X, counterNodeY, TitanConfig.PIT_CENTER.Z)
+		)
 
 		local nodeModel = Instance.new("Model")
 		nodeModel.Name = "PitEndgameCounterNode_" .. tostring(i)
@@ -8084,7 +8559,9 @@ local function _buildWorld(): ()
 			end
 		end)
 
-		if AssetRegistry.cloneVisual(AssetRegistry.NAMES.PitEndgameCounterNode, nodeCF, nodeModel) then
+		if
+			AssetRegistry.cloneVisual(AssetRegistry.NAMES.PitEndgameCounterNode, nodeCF, nodeModel)
+		then
 			_hideModelParts(procNode)
 		end
 
@@ -8177,7 +8654,8 @@ local function _buildWorld(): ()
 		gateLight.Parent = crownEmitter
 		table.insert(gateLights, gateLight)
 
-		local clonedGate = AssetRegistry.cloneVisual(AssetRegistry.NAMES.ApexBossRushGate, gateCF, gateModel)
+		local clonedGate =
+			AssetRegistry.cloneVisual(AssetRegistry.NAMES.ApexBossRushGate, gateCF, gateModel)
 		if clonedGate then
 			_hideModelParts(procGate)
 			for _, desc in ipairs(clonedGate:GetDescendants()) do
@@ -8246,7 +8724,8 @@ local function _buildWorld(): ()
 		beaconLight.Parent = beaconEmitters[#beaconEmitters]
 		table.insert(beaconLights, beaconLight)
 
-		local clonedBeacon = AssetRegistry.cloneVisual(AssetRegistry.NAMES.BossRushBeacon, beaconCF, beaconModel)
+		local clonedBeacon =
+			AssetRegistry.cloneVisual(AssetRegistry.NAMES.BossRushBeacon, beaconCF, beaconModel)
 		if clonedBeacon then
 			_hideModelParts(procBeacon)
 			for _, desc in ipairs(clonedBeacon:GetDescendants()) do
@@ -8276,7 +8755,10 @@ local function _buildWorld(): ()
 			chainPylonY,
 			TitanConfig.PIT_CENTER.Z + math.sin(ang) * chainPylonRadius
 		)
-		local pylonCF = CFrame.lookAt(pylonPos, Vector3.new(TitanConfig.PIT_CENTER.X, chainPylonY, TitanConfig.PIT_CENTER.Z))
+		local pylonCF = CFrame.lookAt(
+			pylonPos,
+			Vector3.new(TitanConfig.PIT_CENTER.X, chainPylonY, TitanConfig.PIT_CENTER.Z)
+		)
 
 		local pylonModel = Instance.new("Model")
 		pylonModel.Name = "PitChainResonancePylon_" .. tostring(i)
@@ -8382,7 +8864,13 @@ local function _buildWorld(): ()
 		statusLabel.Font = Enum.Font.GothamBold
 		statusLabel.Parent = bg
 
-		if AssetRegistry.cloneVisual(AssetRegistry.NAMES.PitChainResonancePylon, pylonCF, pylonModel) then
+		if
+			AssetRegistry.cloneVisual(
+				AssetRegistry.NAMES.PitChainResonancePylon,
+				pylonCF,
+				pylonModel
+			)
+		then
 			_hideModelParts(procPylon)
 		end
 		_applyCarbonAlloyVariant(procPylon)
@@ -8410,7 +8898,10 @@ local function _buildWorld(): ()
 			sensorY,
 			TitanConfig.PIT_CENTER.Z + math.sin(ang) * sensorRadius
 		)
-		local sensorCF = CFrame.lookAt(sensorPos, Vector3.new(TitanConfig.PIT_CENTER.X, sensorY, TitanConfig.PIT_CENTER.Z))
+		local sensorCF = CFrame.lookAt(
+			sensorPos,
+			Vector3.new(TitanConfig.PIT_CENTER.X, sensorY, TitanConfig.PIT_CENTER.Z)
+		)
 
 		local sensorModel = Instance.new("Model")
 		sensorModel.Name = "PitWeatherSensorArray_" .. tostring(i)
@@ -8523,7 +9014,10 @@ local function _buildWorld(): ()
 		bonusLabel.Parent = bg
 
 		local sensorAssetName = (AssetRegistry.NAMES :: any).PitWeatherSensorArray
-		if type(sensorAssetName) == "string" and AssetRegistry.cloneVisual(sensorAssetName, sensorCF, sensorModel) then
+		if
+			type(sensorAssetName) == "string"
+			and AssetRegistry.cloneVisual(sensorAssetName, sensorCF, sensorModel)
+		then
 			_hideModelParts(procSensor)
 		end
 
@@ -8546,7 +9040,11 @@ function WorldBuilderService.setTelemetryConsoleHandler(handler: ((Player) -> ()
 	_telemetryConsoleHandler = handler
 end
 
-function WorldBuilderService.updatePitHologram(title: string, subtitle: string, accentColor: Color3): ()
+function WorldBuilderService.updatePitHologram(
+	title: string,
+	subtitle: string,
+	accentColor: Color3
+): ()
 	if _pitHoloRing and _pitHoloRing.Parent then
 		_pitHoloRing.Color = accentColor
 	end
@@ -8584,7 +9082,11 @@ function WorldBuilderService.getSteamGeyserPositions(): { Vector3 }
 		for _, gAng in ipairs(STEAM_GEYSER_ANGLES) do
 			table.insert(
 				fallback,
-				Vector3.new(math.cos(gAng) * STEAM_GEYSER_RADIUS, STEAM_GEYSER_Y, math.sin(gAng) * STEAM_GEYSER_RADIUS)
+				Vector3.new(
+					math.cos(gAng) * STEAM_GEYSER_RADIUS,
+					STEAM_GEYSER_Y,
+					math.sin(gAng) * STEAM_GEYSER_RADIUS
+				)
 			)
 		end
 		return fallback
@@ -8616,7 +9118,11 @@ function WorldBuilderService.getDroneLandingPadPosition(dockIndex: number): Vect
 	return positions[dockIndex]
 end
 
-function WorldBuilderService.setGeyserRingState(telegraph: boolean, active: boolean, geyserIndices: { number }?): ()
+function WorldBuilderService.setGeyserRingState(
+	telegraph: boolean,
+	active: boolean,
+	geyserIndices: { number }?
+): ()
 	local activeSet: { [number]: boolean }? = nil
 	if geyserIndices and #geyserIndices > 0 then
 		local map: { [number]: boolean } = {}
@@ -8758,7 +9264,11 @@ function WorldBuilderService.setArenaStatusPylonPriority(
 	accentColor: Color3,
 	durationSec: number
 ): ()
-	if mode == "Stagger" and _arenaPylonLockMode == "Execution" and os.clock() < _arenaPylonLockUntil then
+	if
+		mode == "Stagger"
+		and _arenaPylonLockMode == "Execution"
+		and os.clock() < _arenaPylonLockUntil
+	then
 		return
 	end
 	_arenaPylonLockMode = mode
@@ -8773,7 +9283,11 @@ function WorldBuilderService.clearArenaStatusPylonPriority(mode: ("Stagger" | "E
 	end
 end
 
-function WorldBuilderService.updateArenaStatusPylons(title: string, detail: string, accentColor: Color3): ()
+function WorldBuilderService.updateArenaStatusPylons(
+	title: string,
+	detail: string,
+	accentColor: Color3
+): ()
 	if WorldBuilderService.isArenaStatusPylonPriorityActive() then
 		return
 	end
@@ -8995,7 +9509,8 @@ function WorldBuilderService.updateTelemetryConsoleDisplay(snapshot: TelemetryCo
 		refs.titanNameLabel.Text = string.upper(state.titanName)
 		refs.titanTierLabel.Text = string.upper(state.rarityLabel)
 		refs.hpTextLabel.Text = string.format("%d%% HP", hpPct)
-		refs.partsLabel.Text = string.format("TEILE: %d/%d", state.remainingBreakGroups, state.totalBreakGroups)
+		refs.partsLabel.Text =
+			string.format("TEILE: %d/%d", state.remainingBreakGroups, state.totalBreakGroups)
 		if state.coreHarvested then
 			refs.coreLabel.Text = "KERN: GEERNTET"
 			refs.coreLabel.TextColor3 = Color3.fromRGB(110, 240, 170)
@@ -9078,9 +9593,18 @@ function WorldBuilderService.updateTelemetryConsoleDisplay(snapshot: TelemetryCo
 	local eStr = if state.railgunEastReady then "OK" else "--"
 	local rgColor = if state.railgunWestReady and state.railgunEastReady
 		then Color3.fromRGB(0, 225, 255)
-		elseif state.railgunWestReady or state.railgunEastReady then Color3.fromRGB(255, 195, 55)
+		elseif state.railgunWestReady or state.railgunEastReady then Color3.fromRGB(
+			255,
+			195,
+			55
+		)
 		else Color3.fromRGB(255, 90, 90)
-	_applyBadgeVisual(refs.railgunBadge, refs.railgunStroke, string.format("RG W:%s · O:%s", wStr, eStr), rgColor)
+	_applyBadgeVisual(
+		refs.railgunBadge,
+		refs.railgunStroke,
+		string.format("RG W:%s · O:%s", wStr, eStr),
+		rgColor
+	)
 
 	local coopText: string
 	local coopColor: Color3
@@ -9133,7 +9657,10 @@ local function _applyCapacitorBankVisual(
 	end
 end
 
-function WorldBuilderService.setRailgunCapacitorState(state: RailgunCapacitorState, side: ("West" | "East")?): ()
+function WorldBuilderService.setRailgunCapacitorState(
+	state: RailgunCapacitorState,
+	side: ("West" | "East")?
+): ()
 	for bankSide, entry in pairs(_railgunCapacitorBanks) do
 		if not side or bankSide == side then
 			entry.state = state
@@ -9222,7 +9749,11 @@ function WorldBuilderService.setMonumentPrestigeHandler(fn: ((Player) -> ())?): 
 	_monumentPrestigeHandler = fn
 end
 
-function WorldBuilderService.updateMonumentPrestigeDisplay(kills: number, buffActive: boolean, remainingSec: number): ()
+function WorldBuilderService.updateMonumentPrestigeDisplay(
+	kills: number,
+	buffActive: boolean,
+	remainingSec: number
+): ()
 	local milestoneProgress = kills % 3
 	for _, ref in ipairs(_monumentPrestigeDisplays) do
 		if ref.killLabel.Parent then
@@ -9287,7 +9818,9 @@ function WorldBuilderService.updateContractTerminalDisplay(entries: { ContractTe
 	end
 
 	if refs.light.Parent then
-		refs.light.Color = if hasReady then Color3.fromRGB(255, 215, 75) else Color3.fromRGB(55, 225, 255)
+		refs.light.Color = if hasReady
+			then Color3.fromRGB(255, 215, 75)
+			else Color3.fromRGB(55, 225, 255)
 	end
 end
 
@@ -9422,7 +9955,9 @@ function WorldBuilderService.setEndgameCounterNodeState(mode: EndgameCounterNode
 		end
 		if entry.statusLabel.Parent then
 			entry.statusLabel.Text = statusText
-			entry.statusLabel.TextColor3 = if mode == "Idle" then Color3.fromRGB(185, 220, 240) else color
+			entry.statusLabel.TextColor3 = if mode == "Idle"
+				then Color3.fromRGB(185, 220, 240)
+				else color
 		end
 		if entry.stroke.Parent then
 			entry.stroke.Color = color
@@ -9441,7 +9976,11 @@ function WorldBuilderService.setFlashDealCallback(cb: ((Player) -> ())?): ()
 	_flashDealCallback = cb
 end
 
-function WorldBuilderService.updateFlashDealDisplay(title: string, bonusText: string, remainingText: string): ()
+function WorldBuilderService.updateFlashDealDisplay(
+	title: string,
+	bonusText: string,
+	remainingText: string
+): ()
 	local refs = _flashDealRefs
 	if not refs then
 		return
@@ -9461,7 +10000,11 @@ function WorldBuilderService.setMutationCodexCallback(cb: ((Player) -> ())?): ()
 	_mutationCodexCallback = cb
 end
 
-function WorldBuilderService.updateMutationCodexDisplay(leader: string, total: number, bonusPct: number): ()
+function WorldBuilderService.updateMutationCodexDisplay(
+	leader: string,
+	total: number,
+	bonusPct: number
+): ()
 	local refs = _mutationCodexRefs
 	if not refs then
 		return
@@ -9477,7 +10020,10 @@ function WorldBuilderService.updateMutationCodexDisplay(leader: string, total: n
 	end
 end
 
-function WorldBuilderService.updatePrestigeSeasonBoard(entries: { PrestigeSeasonEntry }, rushStatus: string?): ()
+function WorldBuilderService.updatePrestigeSeasonBoard(
+	entries: { PrestigeSeasonEntry },
+	rushStatus: string?
+): ()
 	local refs = _prestigeSeasonRefs
 	if not refs then
 		return
@@ -9577,7 +10123,11 @@ function WorldBuilderService.setFinisherChainPylonState(count: number): ()
 
 	local statusText = if clamped >= 5
 		then "★ APEX CHAIN ×5"
-		elseif clamped >= 1 then string.format("⚡ CHAIN ×%d/5 (+%d%%)", clamped, clamped * 8)
+		elseif clamped >= 1 then string.format(
+			"⚡ CHAIN ×%d/5 (+%d%%)",
+			clamped,
+			clamped * 8
+		)
 		else "⚡ CHAIN ×0/5"
 
 	local brightness = if clamped <= 0 then 0.8 else 1.6 + clamped * 0.4
@@ -9732,7 +10282,10 @@ function WorldBuilderService.init(): ()
 				end
 			end
 		end
-		if _endgameCounterNodeMode == "VoidPull" or _endgameCounterNodeMode == "SolarFlareSweep" then
+		if
+			_endgameCounterNodeMode == "VoidPull"
+			or _endgameCounterNodeMode == "SolarFlareSweep"
+		then
 			local alpha = 0.5 + 0.5 * math.sin(os.clock() * 9)
 			local baseColor = if _endgameCounterNodeMode == "VoidPull"
 				then COUNTER_NODE_VOID_COLOR
@@ -9749,8 +10302,14 @@ function WorldBuilderService.init(): ()
 				end
 			end
 		end
-		if _bossRushWorldMode == "Stage1" or _bossRushWorldMode == "Stage2" or _bossRushWorldMode == "Stage3" then
-			local alpha = 0.5 + 0.5 * math.sin(os.clock() * (if _bossRushWorldMode == "Stage3" then 10 else 6))
+		if
+			_bossRushWorldMode == "Stage1"
+			or _bossRushWorldMode == "Stage2"
+			or _bossRushWorldMode == "Stage3"
+		then
+			local alpha = 0.5
+				+ 0.5
+					* math.sin(os.clock() * (if _bossRushWorldMode == "Stage3" then 10 else 6))
 			local baseColor = if _bossRushWorldMode == "Stage2"
 				then BOSS_RUSH_STAGE2_COLOR
 				elseif _bossRushWorldMode == "Stage3" then BOSS_RUSH_STAGE3_COLOR
@@ -9818,8 +10377,14 @@ function WorldBuilderService.init(): ()
 				local hrp = if char then char:FindFirstChild("HumanoidRootPart") else nil
 				local hum = if char then char:FindFirstChildOfClass("Humanoid") else nil
 				if hrp and hrp:IsA("BasePart") and hum and hum.Health > 0 then
-					if hrp.Position.Magnitude <= TitanConfig.PIT_RADIUS and hrp.Position.Y < _acidY + 1.5 then
-						if not _acidDamageCooldown[player] or now - _acidDamageCooldown[player] >= 0.8 then
+					if
+						hrp.Position.Magnitude <= TitanConfig.PIT_RADIUS
+						and hrp.Position.Y < _acidY + 1.5
+					then
+						if
+							not _acidDamageCooldown[player]
+							or now - _acidDamageCooldown[player] >= 0.8
+						then
 							_acidDamageCooldown[player] = now
 							hum:TakeDamage(TitanConfig.ACID_DAMAGE_PER_TICK)
 							PlayerDataService.sendToast(
@@ -9856,7 +10421,10 @@ function WorldBuilderService.init(): ()
 				local lines = { "TOP SAMMLER" }
 				for idx = 1, math.min(5, #entries) do
 					local e = entries[idx]
-					table.insert(lines, string.format("#%d %s — $%d (+$%d/s)", idx, e.name, e.cash, e.passive))
+					table.insert(
+						lines,
+						string.format("#%d %s — $%d (+$%d/s)", idx, e.name, e.cash, e.passive)
+					)
 				end
 				local boardText = table.concat(lines, "\n")
 				for _, lbl in ipairs(_leaderboardLabels) do

@@ -13,7 +13,7 @@ local UiTheme = require(script.Parent:WaitForChild("UiTheme"))
 local MinimapHud = {}
 
 local RADAR_SIZE = 132
-local WORLD_HALF_EXTENT = 180
+local WORLD_HALF_EXTENT = 260
 local MAX_RADAR_RADIUS_SCALE = 0.44
 local UPDATE_INTERVAL_SEC = 0.1
 
@@ -30,7 +30,13 @@ local function _worldToRadar(pos: Vector3): UDim2
 	return UDim2.fromScale(u, v)
 end
 
-local function _createDot(parent: Instance, name: string, sizePx: number, color: Color3, zIndex: number): Frame
+local function _createDot(
+	parent: Instance,
+	name: string,
+	sizePx: number,
+	color: Color3,
+	zIndex: number
+): Frame
 	local dot = Instance.new("Frame")
 	dot.Name = name
 	dot.Size = UDim2.fromOffset(sizePx, sizePx)
@@ -74,7 +80,9 @@ local function _findDockPos(dockIndex: number): Vector3?
 	end
 	local dockName = "Dock_" .. tostring(dockIndex)
 	local arena = Workspace:FindFirstChild("ScrapTitanArena")
-	local dockObj = if arena then arena:FindFirstChild(dockName) else Workspace:FindFirstChild(dockName)
+	local dockObj = if arena
+		then arena:FindFirstChild(dockName)
+		else Workspace:FindFirstChild(dockName)
 	if dockObj then
 		if dockObj:IsA("Model") then
 			return dockObj:GetPivot().Position
@@ -83,7 +91,44 @@ local function _findDockPos(dockIndex: number): Vector3?
 		end
 	end
 	local ang = ((dockIndex - 1) / TitanConfig.DOCK_COUNT) * math.pi * 2
-	return Vector3.new(math.cos(ang) * TitanConfig.DOCK_RADIUS, TitanConfig.DOCK_HEIGHT, math.sin(ang) * TitanConfig.DOCK_RADIUS)
+	return Vector3.new(
+		math.cos(ang) * TitanConfig.DOCK_RADIUS,
+		TitanConfig.DOCK_HEIGHT,
+		math.sin(ang) * TitanConfig.DOCK_RADIUS
+	)
+end
+
+local function _createZoneMarker(
+	parent: Instance,
+	name: string,
+	labelText: string,
+	worldPos: Vector3,
+	color: Color3
+): TextLabel
+	local marker = Instance.new("TextLabel")
+	marker.Name = "ZoneMarker_" .. name
+	marker.Size = UDim2.fromOffset(24, 12)
+	marker.AnchorPoint = Vector2.new(0.5, 0.5)
+	marker.Position = _worldToRadar(worldPos)
+	marker.BackgroundColor3 = UiTheme.COLORS.BG_VOID
+	marker.BackgroundTransparency = 0.25
+	marker.Text = labelText
+	marker.TextColor3 = color
+	marker.Font = Enum.Font.GothamBlack
+	marker.TextSize = 8
+	marker.TextScaled = false
+	marker.ZIndex = 12
+	marker.Parent = parent
+	Instance.new("UICorner", marker).CornerRadius = UDim.new(0, 3)
+
+	local stroke = Instance.new("UIStroke")
+	stroke.Color = color
+	stroke.Thickness = 1
+	stroke.Transparency = 0.45
+	stroke.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+	stroke.Parent = marker
+
+	return marker
 end
 
 function MinimapHud.init(parent: Instance): ()
@@ -144,7 +189,8 @@ function MinimapHud.init(parent: Instance): ()
 	vLine.Parent = radar
 
 	-- Pit ring
-	local pitDiameterScale = (TitanConfig.PIT_RADIUS / WORLD_HALF_EXTENT) * (MAX_RADAR_RADIUS_SCALE * 2)
+	local pitDiameterScale = (TitanConfig.PIT_RADIUS / WORLD_HALF_EXTENT)
+		* (MAX_RADAR_RADIUS_SCALE * 2)
 	local pitRing = Instance.new("Frame")
 	pitRing.Name = "PitRing"
 	pitRing.Size = UDim2.fromScale(pitDiameterScale, pitDiameterScale)
@@ -159,6 +205,19 @@ function MinimapHud.init(parent: Instance): ()
 	pitStroke.Thickness = 1
 	pitStroke.Transparency = 0.55
 	pitStroke.Parent = pitRing
+
+	-- 5-Zone tactical radar markers
+	_createZoneMarker(
+		radar,
+		"HUB",
+		"HUB",
+		Vector3.new(0, 0, TitanConfig.HUB_Z),
+		UiTheme.COLORS.ACCENT_CYAN
+	)
+	_createZoneMarker(radar, "Z1", "Z1", Vector3.new(-200, 0, 0), UiTheme.COLORS.ACCENT_AMBER)
+	_createZoneMarker(radar, "Z2", "Z2", Vector3.new(200, 0, 0), Color3.fromRGB(255, 110, 48))
+	_createZoneMarker(radar, "Z3", "Z3", Vector3.new(-110, 0, 195), Color3.fromRGB(64, 224, 255))
+	_createZoneMarker(radar, "Z4", "Z4", Vector3.new(110, 0, 195), UiTheme.COLORS.ACCENT_MAGENTA)
 
 	-- Core markers
 	local dockDot = _createDot(radar, "DockDot", 8, UiTheme.COLORS.CYAN, 13)
@@ -214,7 +273,8 @@ function MinimapHud.init(parent: Instance): ()
 				local pulse = 0.5 + 0.5 * math.sin(os.clock() * 6)
 				local sz = math.round(9 + pulse * 4)
 				titanDot.Size = UDim2.fromOffset(sz, sz)
-				titanDot.BackgroundColor3 = UiTheme.COLORS.OCHRE:Lerp(UiTheme.COLORS.PURPLE, pulse * 0.65)
+				titanDot.BackgroundColor3 =
+					UiTheme.COLORS.OCHRE:Lerp(UiTheme.COLORS.PURPLE, pulse * 0.65)
 				titanStroke.Transparency = 0.15 + (1 - pulse) * 0.5
 			else
 				titanDot.Visible = false
@@ -227,12 +287,20 @@ function MinimapHud.init(parent: Instance): ()
 					local bounty = plr:GetAttribute("BountyAmount")
 					if type(bounty) == "number" and bounty > 0 then
 						local pChar = plr.Character
-						local pRoot = if pChar then pChar:FindFirstChild("HumanoidRootPart") else nil
+						local pRoot = if pChar
+							then pChar:FindFirstChild("HumanoidRootPart")
+							else nil
 						if pRoot and pRoot:IsA("BasePart") then
 							activeIds[plr.UserId] = true
 							local bDot = bountyDots[plr.UserId]
 							if not bDot then
-								bDot = _createDot(radar, "Bounty_" .. tostring(plr.UserId), 7, Color3.fromRGB(255, 215, 65), 15)
+								bDot = _createDot(
+									radar,
+									"Bounty_" .. tostring(plr.UserId),
+									7,
+									Color3.fromRGB(255, 215, 65),
+									15
+								)
 								bountyDots[plr.UserId] = bDot
 							end
 							bDot.Position = _worldToRadar(pRoot.Position)

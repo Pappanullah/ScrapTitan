@@ -36,6 +36,7 @@ loc: 276
 - [[TitanSpawnerService]]
 - [[WorldBuilderService]]
 - [[WorldEventService]]
+- [[WorldZonesService]]
 
 ## Client Consumers
 

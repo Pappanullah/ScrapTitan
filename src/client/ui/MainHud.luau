@@ -204,7 +204,8 @@ local function _initMagneticSurgeBanner(screenGui: ScreenGui, onLayoutNeeded: ()
 	end
 
 	_syncMagneticSurgeBanner()
-	_magneticSurgeConn = Workspace:GetAttributeChangedSignal("MagneticSurgeState"):Connect(_syncMagneticSurgeBanner)
+	_magneticSurgeConn = Workspace:GetAttributeChangedSignal("MagneticSurgeState")
+		:Connect(_syncMagneticSurgeBanner)
 end
 
 local _endgameAttackBanner: TextLabel? = nil
@@ -288,7 +289,10 @@ local function _initEndgameAttackBanner(screenGui: ScreenGui, onLayoutNeeded: ((
 		local nextUntil = 0
 		local rem = 0
 
-		if (kindAttr == "VoidPull" or kindAttr == "SolarFlareSweep") and type(untilAttr) == "number" then
+		if
+			(kindAttr == "VoidPull" or kindAttr == "SolarFlareSweep")
+			and type(untilAttr) == "number"
+		then
 			local attackRem = _getRemaining(untilAttr)
 			if attackRem > 0 then
 				nextMode = kindAttr
@@ -359,7 +363,8 @@ local function _initEndgameAttackBanner(screenGui: ScreenGui, onLayoutNeeded: ((
 	)
 	table.insert(
 		_endgameAttackConns,
-		Workspace:GetAttributeChangedSignal("EndgameAttackCounterUntil"):Connect(_syncEndgameAttackBanner)
+		Workspace:GetAttributeChangedSignal("EndgameAttackCounterUntil")
+			:Connect(_syncEndgameAttackBanner)
 	)
 	table.insert(
 		_endgameAttackConns,
@@ -451,7 +456,9 @@ local function _initBossRushBanner(screenGui: ScreenGui, onLayoutNeeded: (() -> 
 		local untilAttr = Workspace:GetAttribute("BossRushUntil")
 
 		local nextState = if type(stateAttr) == "string" then stateAttr else ""
-		local nextStage = if type(stageAttr) == "number" then math.clamp(math.floor(stageAttr), 1, 3) else 1
+		local nextStage = if type(stageAttr) == "number"
+			then math.clamp(math.floor(stageAttr), 1, 3)
+			else 1
 		local nextUntil = if type(untilAttr) == "number" then untilAttr else 0
 
 		local wasVisible = banner.Visible
@@ -473,14 +480,22 @@ local function _initBossRushBanner(screenGui: ScreenGui, onLayoutNeeded: (() -> 
 			end
 
 			if nextState == "Active" then
-				local accent = if nextStage == 2 then UiTheme.COLORS.ACCENT_MAGENTA else UiTheme.COLORS.ACCENT_GOLD
+				local accent = if nextStage == 2
+					then UiTheme.COLORS.ACCENT_MAGENTA
+					else UiTheme.COLORS.ACCENT_GOLD
 				banner.TextColor3 = accent
 				stroke.Color = accent
 				if nextStage >= 3 then
 					stroke.Transparency = 0.06
 					local tw = TweenService:Create(
 						stroke,
-						TweenInfo.new(0.6, Enum.EasingStyle.Sine, Enum.EasingDirection.InOut, -1, true),
+						TweenInfo.new(
+							0.6,
+							Enum.EasingStyle.Sine,
+							Enum.EasingDirection.InOut,
+							-1,
+							true
+						),
 						{ Transparency = 0.42 }
 					)
 					_bossRushPulseTween = tw
@@ -514,9 +529,18 @@ local function _initBossRushBanner(screenGui: ScreenGui, onLayoutNeeded: (() -> 
 	end
 
 	_syncBossRushBanner()
-	table.insert(_bossRushConns, Workspace:GetAttributeChangedSignal("BossRushState"):Connect(_syncBossRushBanner))
-	table.insert(_bossRushConns, Workspace:GetAttributeChangedSignal("BossRushStage"):Connect(_syncBossRushBanner))
-	table.insert(_bossRushConns, Workspace:GetAttributeChangedSignal("BossRushUntil"):Connect(_syncBossRushBanner))
+	table.insert(
+		_bossRushConns,
+		Workspace:GetAttributeChangedSignal("BossRushState"):Connect(_syncBossRushBanner)
+	)
+	table.insert(
+		_bossRushConns,
+		Workspace:GetAttributeChangedSignal("BossRushStage"):Connect(_syncBossRushBanner)
+	)
+	table.insert(
+		_bossRushConns,
+		Workspace:GetAttributeChangedSignal("BossRushUntil"):Connect(_syncBossRushBanner)
+	)
 	table.insert(
 		_bossRushConns,
 		RunService.Heartbeat:Connect(function()
@@ -594,9 +618,17 @@ local function _initFinisherChainBadge(screenGui: ScreenGui, onLayoutNeeded: (()
 
 	local function _formatBadgeText(count: number, rem: number): string
 		if count >= 5 then
-			return string.format("★ APEX FINISHER CHAIN ×5 (+40%% CRIT | %.1fs)", math.max(0, rem))
+			return string.format(
+				"★ APEX FINISHER CHAIN ×5 (+40%% CRIT | %.1fs)",
+				math.max(0, rem)
+			)
 		end
-		return string.format("⚡ FINISHER CHAIN ×%d (+%d%% CRIT | %.1fs)", count, count * 8, math.max(0, rem))
+		return string.format(
+			"⚡ FINISHER CHAIN ×%d (+%d%% CRIT | %.1fs)",
+			count,
+			count * 8,
+			math.max(0, rem)
+		)
 	end
 
 	local function _syncFinisherChainBadge(): ()
@@ -607,7 +639,9 @@ local function _initFinisherChainBadge(screenGui: ScreenGui, onLayoutNeeded: (()
 		local countAttr = Workspace:GetAttribute("FinisherChainCount")
 		local untilAttr = Workspace:GetAttribute("FinisherChainUntil")
 
-		local nextCount = if type(countAttr) == "number" then math.clamp(math.floor(countAttr), 0, 5) else 0
+		local nextCount = if type(countAttr) == "number"
+			then math.clamp(math.floor(countAttr), 0, 5)
+			else 0
 		local nextUntil = if type(untilAttr) == "number" then untilAttr else 0
 		local rem = _getRemaining(nextUntil)
 		local isActive = nextCount >= 1 and rem > 0
@@ -636,7 +670,13 @@ local function _initFinisherChainBadge(screenGui: ScreenGui, onLayoutNeeded: (()
 					stroke.Transparency = 0.06
 					local tw = TweenService:Create(
 						stroke,
-						TweenInfo.new(0.55, Enum.EasingStyle.Sine, Enum.EasingDirection.InOut, -1, true),
+						TweenInfo.new(
+							0.55,
+							Enum.EasingStyle.Sine,
+							Enum.EasingDirection.InOut,
+							-1,
+							true
+						),
 						{ Transparency = 0.42 }
 					)
 					_finisherChainPulseTween = tw
@@ -847,6 +887,455 @@ local function _initFlashDealTicker(screenGui: ScreenGui): ()
 			end
 		end)
 	)
+end
+
+-- O54: Gekapselte Helper außerhalb MainHud.init() (schützt Luau 200-Register-Limit)
+local _lastDisplayedCash: number? = nil
+
+local function _updateCashLabel(cashLabel: TextLabel, cash: number, passiveIncomePerSec: number): ()
+	local prev = _lastDisplayedCash
+	_lastDisplayedCash = cash
+	if prev == nil or prev == cash then
+		cashLabel.Text = string.format("$%d  (+$%d/s)", cash, passiveIncomePerSec)
+		return
+	end
+	UiTheme.animateCounter(cashLabel, prev, cash, function(val: number): string
+		return string.format("$%d  (+$%d/s)", math.round(val), passiveIncomePerSec)
+	end, 0.35)
+end
+
+type ZoneMeta = {
+	id: string,
+	name: string,
+	shortLabel: string,
+	subtitle: string,
+	accent: Color3,
+}
+
+local ZONE_METAS: { [string]: ZoneMeta } = {
+	CITADEL = {
+		id = "CITADEL",
+		name = "SALVAGE CITADEL",
+		shortLabel = "◈ HUB // CITADEL",
+		subtitle = "SICHERE BASIS // DOCKS & BAZAAR",
+		accent = UiTheme.COLORS.ACCENT_CYAN,
+	},
+	ZONE1 = {
+		id = "ZONE1",
+		name = "ZONE 1 // RUST CANYON",
+		shortLabel = "◈ Z1 // RUST CANYON",
+		subtitle = "GEFAHR: SCHROTT-STURZ & ROST-SCHLUCHT",
+		accent = UiTheme.COLORS.ACCENT_AMBER,
+	},
+	ZONE2 = {
+		id = "ZONE2",
+		name = "ZONE 2 // MOLTEN FOUNDRY",
+		shortLabel = "◈ Z2 // MOLTEN FOUNDRY",
+		subtitle = "GEFAHR: SCHMELZTIEGEL & GLUTHITZE",
+		accent = Color3.fromRGB(255, 110, 48),
+	},
+	ZONE3 = {
+		id = "ZONE3",
+		name = "ZONE 3 // REACTOR CORE",
+		shortLabel = "◈ Z3 // REACTOR CORE",
+		subtitle = "GEFAHR: HOCHSPANNUNG & PLASMA-LICHTBOGEN",
+		accent = Color3.fromRGB(64, 224, 255),
+	},
+	ZONE4 = {
+		id = "ZONE4",
+		name = "ZONE 4 // ABYSSAL GRAVEYARD",
+		shortLabel = "◈ Z4 // ABYSSAL GRAVEYARD",
+		subtitle = "GEFAHR: ABGRUND & VOID-ANOMALIEN",
+		accent = UiTheme.COLORS.ACCENT_MAGENTA,
+	},
+	PIT = {
+		id = "PIT",
+		name = "THE DEEP PIT // TITAN ARENA",
+		shortLabel = "◈ ARENA // DEEP PIT",
+		subtitle = "KAMPFZONE: TITAN-ZERLEGUNG & SAEURE",
+		accent = UiTheme.COLORS.ACCENT_GOLD,
+	},
+}
+
+local function _resolveZoneMeta(pos: Vector3): ZoneMeta
+	if pos.Z < -130 then
+		return ZONE_METAS.CITADEL
+	elseif pos.X < -155 and pos.Z <= 130 then
+		return ZONE_METAS.ZONE1
+	elseif pos.X > 155 and pos.Z <= 130 then
+		return ZONE_METAS.ZONE2
+	elseif pos.X < 0 and pos.Z > 145 then
+		return ZONE_METAS.ZONE3
+	elseif pos.X >= 0 and pos.Z > 145 then
+		return ZONE_METAS.ZONE4
+	end
+	return ZONE_METAS.PIT
+end
+
+local function _initZoneBannerHud(screenGui: ScreenGui): ()
+	-- Compact non-overlapping Zone Indicator Pill directly below NavTileGrid (Y=412..438, safe on 1920x1080 & 1920x477)
+	local pill = Instance.new("Frame")
+	pill.Name = "ZoneIndicatorPill"
+	pill.Size = UDim2.fromOffset(182, 26)
+	pill.Position = UDim2.fromOffset(14, 412)
+	pill.BackgroundColor3 = UiTheme.COLORS.BG_GLASS
+	pill.BackgroundTransparency = 0.08
+	pill.ZIndex = 12
+	pill.Parent = screenGui
+	Instance.new("UICorner", pill).CornerRadius = UiTheme.RADII.SM
+
+	local pillStroke = Instance.new("UIStroke")
+	pillStroke.Color = UiTheme.COLORS.ACCENT_CYAN
+	pillStroke.Thickness = UiTheme.STROKES.HAIRLINE
+	pillStroke.Transparency = 0.2
+	pillStroke.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+	pillStroke.Parent = pill
+
+	local pillLabel = Instance.new("TextLabel")
+	pillLabel.Name = "ZonePillLabel"
+	pillLabel.Size = UDim2.new(1, -14, 1, 0)
+	pillLabel.Position = UDim2.fromOffset(7, 0)
+	pillLabel.BackgroundTransparency = 1
+	pillLabel.Font = Enum.Font.GothamBold
+	pillLabel.TextSize = 11
+	pillLabel.TextScaled = false
+	pillLabel.TextXAlignment = Enum.TextXAlignment.Left
+	pillLabel.TextTruncate = Enum.TextTruncate.AtEnd
+	pillLabel.TextColor3 = UiTheme.COLORS.ACCENT_CYAN
+	pillLabel.Text = ZONE_METAS.CITADEL.shortLabel
+	pillLabel.ZIndex = 13
+	pillLabel.Parent = pill
+
+	-- Sleek animated slide-in Zone Banner on zone transition
+	local banner = Instance.new("Frame")
+	banner.Name = "ZoneTransitionBanner"
+	banner.Size = UDim2.fromOffset(420, 56)
+	banner.Position = UDim2.new(0.5, -210, 1, -195)
+	banner.BackgroundColor3 = UiTheme.COLORS.BG_DARK
+	banner.BackgroundTransparency = 0.06
+	banner.Visible = false
+	banner.ZIndex = 24
+	banner.Parent = screenGui
+	UiTheme.stylePanel(banner, UiTheme.COLORS.ACCENT_CYAN, 10)
+
+	local bannerScale = Instance.new("UIScale")
+	bannerScale.Scale = 0.92
+	bannerScale.Parent = banner
+
+	local bannerStroke = banner:FindFirstChildOfClass("UIStroke")
+
+	local titleLbl = Instance.new("TextLabel")
+	titleLbl.Name = "ZoneTitle"
+	titleLbl.Size = UDim2.new(1, -24, 0, 24)
+	titleLbl.Position = UDim2.fromOffset(12, 6)
+	titleLbl.BackgroundTransparency = 1
+	titleLbl.Font = Enum.Font.GothamBlack
+	titleLbl.TextSize = 16
+	titleLbl.TextScaled = false
+	titleLbl.TextColor3 = UiTheme.COLORS.ACCENT_CYAN
+	titleLbl.Text = ""
+	titleLbl.TextTruncate = Enum.TextTruncate.AtEnd
+	titleLbl.ZIndex = 25
+	titleLbl.Parent = banner
+
+	local subLbl = Instance.new("TextLabel")
+	subLbl.Name = "ZoneSubtitle"
+	subLbl.Size = UDim2.new(1, -24, 0, 18)
+	subLbl.Position = UDim2.fromOffset(12, 31)
+	subLbl.BackgroundTransparency = 1
+	subLbl.Font = Enum.Font.GothamBold
+	subLbl.TextSize = 11
+	subLbl.TextScaled = false
+	subLbl.TextColor3 = UiTheme.COLORS.TEXT_DIM
+	subLbl.Text = ""
+	subLbl.TextTruncate = Enum.TextTruncate.AtEnd
+	subLbl.ZIndex = 25
+	subLbl.Parent = banner
+
+	local currentZoneId = ""
+	local bannerToken = 0
+
+	local function _showZoneBanner(meta: ZoneMeta): ()
+		bannerToken += 1
+		local myToken = bannerToken
+
+		pillLabel.Text = meta.shortLabel
+		pillLabel.TextColor3 = meta.accent
+		pillStroke.Color = meta.accent
+
+		titleLbl.Text = "◈ " .. meta.name
+		titleLbl.TextColor3 = meta.accent
+		subLbl.Text = meta.subtitle
+		if bannerStroke then
+			bannerStroke.Color = meta.accent
+		end
+
+		banner.Position = UDim2.new(0.5, -210, 1, -170)
+		banner.BackgroundTransparency = 0.35
+		bannerScale.Scale = 0.92
+		banner.Visible = true
+
+		TweenService
+			:Create(banner, TweenInfo.new(0.28, Enum.EasingStyle.Back, Enum.EasingDirection.Out), {
+				Position = UDim2.new(0.5, -210, 1, -195),
+				BackgroundTransparency = 0.06,
+			})
+			:Play()
+		TweenService
+			:Create(
+				bannerScale,
+				TweenInfo.new(0.26, Enum.EasingStyle.Back, Enum.EasingDirection.Out),
+				{
+					Scale = 1.0,
+				}
+			)
+			:Play()
+
+		task.delay(2.6, function()
+			if bannerToken ~= myToken or not banner.Parent then
+				return
+			end
+			local outTween = TweenService:Create(
+				banner,
+				TweenInfo.new(0.24, Enum.EasingStyle.Quad, Enum.EasingDirection.In),
+				{
+					Position = UDim2.new(0.5, -210, 1, -170),
+					BackgroundTransparency = 1,
+				}
+			)
+			outTween:Play()
+			outTween.Completed:Once(function()
+				if bannerToken == myToken then
+					banner.Visible = false
+				end
+			end)
+		end)
+	end
+
+	task.spawn(function()
+		while screenGui.Parent do
+			local char = _localPlayer.Character
+			local hrp = if char then char:FindFirstChild("HumanoidRootPart") else nil
+			if hrp and hrp:IsA("BasePart") then
+				local meta = _resolveZoneMeta(hrp.Position)
+				if meta.id ~= currentZoneId then
+					local wasEmpty = currentZoneId == ""
+					currentZoneId = meta.id
+					if wasEmpty then
+						pillLabel.Text = meta.shortLabel
+						pillLabel.TextColor3 = meta.accent
+						pillStroke.Color = meta.accent
+					else
+						_showZoneBanner(meta)
+					end
+				end
+			end
+			task.wait(0.25)
+		end
+	end)
+end
+
+local function _resolveHazardDeathInfo(payload: any): (string, Color3)
+	local raw = ""
+	if type(payload) == "string" then
+		raw = payload
+	elseif type(payload) == "table" then
+		raw = tostring(payload.kind or payload.reason or payload.label or "")
+	end
+	local lower = string.lower(raw)
+	if
+		string.find(lower, "molten", 1, true)
+		or string.find(lower, "slag", 1, true)
+		or string.find(lower, "lava", 1, true)
+		or string.find(lower, "verbrannt", 1, true)
+	then
+		return "VERBRANNT IN MOLTEN SLAG", Color3.fromRGB(255, 92, 36)
+	elseif
+		string.find(lower, "volt", 1, true)
+		or string.find(lower, "electric", 1, true)
+		or string.find(lower, "spannung", 1, true)
+		or string.find(lower, "reactor", 1, true)
+	then
+		return "HOCHSPANNUNGS-SCHLAG", Color3.fromRGB(64, 224, 255)
+	elseif
+		string.find(lower, "barrier", 1, true)
+		or string.find(lower, "sicherheits", 1, true)
+		or string.find(lower, "laser", 1, true)
+	then
+		return "SICHERHEITSBARRIERE", Color3.fromRGB(245, 68, 78)
+	elseif
+		string.find(lower, "acid", 1, true)
+		or string.find(lower, "saeure", 1, true)
+		or string.find(lower, "toxic", 1, true)
+	then
+		return "SAEURE-TOD", Color3.fromRGB(110, 240, 85)
+	end
+	return "ABGRUND", UiTheme.COLORS.ACCENT_MAGENTA
+end
+
+local function _initHazardDeathOverlay(screenGui: ScreenGui): ()
+	local vignette = Instance.new("Frame")
+	vignette.Name = "HazardDeathVignette"
+	vignette.Size = UDim2.fromScale(1, 1)
+	vignette.BackgroundColor3 = Color3.fromRGB(220, 40, 40)
+	vignette.BackgroundTransparency = 1
+	vignette.BorderSizePixel = 0
+	vignette.Visible = false
+	vignette.ZIndex = 48
+	vignette.Parent = screenGui
+
+	local card = Instance.new("Frame")
+	card.Name = "HazardDeathBanner"
+	card.Size = UDim2.fromOffset(460, 74)
+	card.Position = UDim2.fromScale(0.5, 0.42)
+	card.AnchorPoint = Vector2.new(0.5, 0.5)
+	card.BackgroundColor3 = UiTheme.COLORS.BG_VOID
+	card.BackgroundTransparency = 0.08
+	card.Visible = false
+	card.ZIndex = 49
+	card.Parent = screenGui
+	UiTheme.stylePanel(card, UiTheme.COLORS.ACCENT_DANGER, 12)
+
+	local cardScale = Instance.new("UIScale")
+	cardScale.Scale = 0.86
+	cardScale.Parent = card
+
+	local cardStroke = card:FindFirstChildOfClass("UIStroke")
+
+	local deathTitle = Instance.new("TextLabel")
+	deathTitle.Name = "DeathTitle"
+	deathTitle.Size = UDim2.new(1, -24, 0, 32)
+	deathTitle.Position = UDim2.fromOffset(12, 10)
+	deathTitle.BackgroundTransparency = 1
+	deathTitle.Font = Enum.Font.GothamBlack
+	deathTitle.TextSize = 20
+	deathTitle.TextScaled = false
+	deathTitle.TextColor3 = UiTheme.COLORS.ACCENT_DANGER
+	deathTitle.Text = "⚡ GEFAHRENTOD"
+	deathTitle.TextTruncate = Enum.TextTruncate.AtEnd
+	deathTitle.ZIndex = 50
+	deathTitle.Parent = card
+
+	local deathSub = Instance.new("TextLabel")
+	deathSub.Name = "DeathSub"
+	deathSub.Size = UDim2.new(1, -24, 0, 18)
+	deathSub.Position = UDim2.fromOffset(12, 44)
+	deathSub.BackgroundTransparency = 1
+	deathSub.Font = Enum.Font.GothamBold
+	deathSub.TextSize = 12
+	deathSub.TextScaled = false
+	deathSub.TextColor3 = UiTheme.COLORS.TEXT_DIM
+	deathSub.Text = "NOTFALL-TELEPORT ZURUECK ZUM DOCK..."
+	deathSub.TextTruncate = Enum.TextTruncate.AtEnd
+	deathSub.ZIndex = 50
+	deathSub.Parent = card
+
+	local deathToken = 0
+
+	local function _fadeOutOverlay(): ()
+		if not vignette.Visible and not card.Visible then
+			return
+		end
+		deathToken += 1
+		local myToken = deathToken
+		local vTween = TweenService:Create(
+			vignette,
+			TweenInfo.new(0.35, Enum.EasingStyle.Quad, Enum.EasingDirection.Out),
+			{
+				BackgroundTransparency = 1,
+			}
+		)
+		vTween:Play()
+		local cTween = TweenService:Create(
+			card,
+			TweenInfo.new(0.28, Enum.EasingStyle.Quad, Enum.EasingDirection.In),
+			{
+				BackgroundTransparency = 1,
+			}
+		)
+		cTween:Play()
+		TweenService
+			:Create(
+				cardScale,
+				TweenInfo.new(0.28, Enum.EasingStyle.Quad, Enum.EasingDirection.In),
+				{
+					Scale = 0.92,
+				}
+			)
+			:Play()
+		cTween.Completed:Once(function()
+			if deathToken == myToken then
+				vignette.Visible = false
+				card.Visible = false
+			end
+		end)
+	end
+
+	local function _triggerOverlay(payload: any): ()
+		deathToken += 1
+		local myToken = deathToken
+		local titleText, accent = _resolveHazardDeathInfo(payload)
+
+		vignette.BackgroundColor3 = accent
+		vignette.BackgroundTransparency = 0.42
+		vignette.Visible = true
+
+		deathTitle.Text = "⚡ " .. titleText
+		deathTitle.TextColor3 = accent
+		if cardStroke then
+			cardStroke.Color = accent
+		end
+		card.BackgroundTransparency = 0.08
+		cardScale.Scale = 0.85
+		card.Visible = true
+
+		TweenService
+			:Create(
+				vignette,
+				TweenInfo.new(0.65, Enum.EasingStyle.Quad, Enum.EasingDirection.Out),
+				{
+					BackgroundTransparency = 0.72,
+				}
+			)
+			:Play()
+		TweenService
+			:Create(
+				cardScale,
+				TweenInfo.new(0.24, Enum.EasingStyle.Back, Enum.EasingDirection.Out),
+				{
+					Scale = 1.0,
+				}
+			)
+			:Play()
+
+		task.delay(3.5, function()
+			if deathToken == myToken then
+				_fadeOutOverlay()
+			end
+		end)
+	end
+
+	_localPlayer.CharacterAdded:Connect(function()
+		_fadeOutOverlay()
+	end)
+
+	task.spawn(function()
+		local remotesFolder = ReplicatedStorage:WaitForChild("Remotes", 10)
+		if not remotesFolder then
+			return
+		end
+		local function _hookRemote(inst: Instance): ()
+			if inst.Name == "HazardDeathFx" and inst:IsA("RemoteEvent") then
+				inst.OnClientEvent:Connect(_triggerOverlay)
+			end
+		end
+		local existing = remotesFolder:FindFirstChild("HazardDeathFx")
+		if existing then
+			_hookRemote(existing)
+		else
+			remotesFolder.ChildAdded:Connect(_hookRemote)
+		end
+	end)
 end
 
 function MainHud.init(
@@ -1088,7 +1577,8 @@ function MainHud.init(
 		if type(payload.resetLabel) == "string" and payload.resetLabel ~= "" then
 			contractsHeaderInfo.Text = string.format("◈ %s", payload.resetLabel)
 		else
-			contractsHeaderInfo.Text = "◈ Wöchentliche Bazaar-Aufträge — Cash & exklusive Titel"
+			contractsHeaderInfo.Text =
+				"◈ Wöchentliche Bazaar-Aufträge — Cash & exklusive Titel"
 		end
 
 		local anyClaimable = false
@@ -1108,7 +1598,9 @@ function MainHud.init(
 			end
 
 			local hasRewardTitle = type(entry.rewardTitle) == "string" and entry.rewardTitle ~= ""
-			local isTrophyUnlocked = (hasRewardTitle and _unlockedTrophies[entry.rewardTitle] == true) or isClaimed
+			local isTrophyUnlocked = (
+				hasRewardTitle and _unlockedTrophies[entry.rewardTitle] == true
+			) or isClaimed
 			if isTrophyUnlocked then
 				unlockedTrophyCount += 1
 			end
@@ -1134,8 +1626,15 @@ function MainHud.init(
 			titleLbl.Font = Enum.Font.GothamBold
 			titleLbl.TextSize = 14
 			titleLbl.TextXAlignment = Enum.TextXAlignment.Left
-			titleLbl.TextColor3 = if isClaimed then UiTheme.COLORS.TEXT_DIM else UiTheme.COLORS.TEXT_MAIN
-			titleLbl.Text = string.format("%s  (%d / %d)", entry.title, math.min(progressVal, targetVal), targetVal)
+			titleLbl.TextColor3 = if isClaimed
+				then UiTheme.COLORS.TEXT_DIM
+				else UiTheme.COLORS.TEXT_MAIN
+			titleLbl.Text = string.format(
+				"%s  (%d / %d)",
+				entry.title,
+				math.min(progressVal, targetVal),
+				targetVal
+			)
 			titleLbl.TextTruncate = Enum.TextTruncate.AtEnd
 			titleLbl.ZIndex = 35
 			titleLbl.Parent = card
@@ -1154,7 +1653,11 @@ function MainHud.init(
 			descLbl.Parent = card
 
 			local rewardText = if hasRewardTitle
-				then string.format("Belohnung: $%d + Titel: %s", entry.rewardCash, entry.rewardTitle)
+				then string.format(
+					"Belohnung: $%d + Titel: %s",
+					entry.rewardCash,
+					entry.rewardTitle
+				)
 				else string.format("Belohnung: $%d", entry.rewardCash)
 
 			local rewardLbl = Instance.new("TextLabel")
@@ -1164,7 +1667,9 @@ function MainHud.init(
 			rewardLbl.Font = Enum.Font.GothamBold
 			rewardLbl.TextSize = 11
 			rewardLbl.TextXAlignment = Enum.TextXAlignment.Left
-			rewardLbl.TextColor3 = if isClaimed then UiTheme.COLORS.TEXT_DIM else UiTheme.COLORS.OCHRE
+			rewardLbl.TextColor3 = if isClaimed
+				then UiTheme.COLORS.TEXT_DIM
+				else UiTheme.COLORS.OCHRE
 			rewardLbl.Text = rewardText
 			rewardLbl.TextTruncate = Enum.TextTruncate.AtEnd
 			rewardLbl.ZIndex = 35
@@ -1276,9 +1781,11 @@ function MainHud.init(
 		end
 
 		local totalContracts = #payload.contracts
-		weeklyProgressBadge.Text = string.format("✓ %d / %d", claimedContractCount, totalContracts)
+		weeklyProgressBadge.Text =
+			string.format("✓ %d / %d", claimedContractCount, totalContracts)
 		local totalSlots = math.max(4, totalContracts)
-		local displayUnlocked = math.min(totalSlots, math.max(unlockedTrophyCount, _countUnlockedTrophiesFromMap()))
+		local displayUnlocked =
+			math.min(totalSlots, math.max(unlockedTrophyCount, _countUnlockedTrophiesFromMap()))
 		trophySummaryPill.Text = string.format("★ %d/%d DOCK", displayUnlocked, totalSlots)
 
 		if contractsBtnDot then
@@ -1342,7 +1849,9 @@ function MainHud.init(
 			end
 		end
 
-		local unlockedList = if type(payload.unlockedTrophies) == "table" then payload.unlockedTrophies else {}
+		local unlockedList = if type(payload.unlockedTrophies) == "table"
+			then payload.unlockedTrophies
+			else {}
 		local unlockedSet: { [string]: boolean } = {}
 		for _, title in ipairs(unlockedList) do
 			if type(title) == "string" and title ~= "" then
@@ -1367,7 +1876,9 @@ function MainHud.init(
 			card.Name = "InspectTrophyCard_" .. tostring(idx)
 			card.LayoutOrder = idx
 			card.Size = UDim2.new(1, 0, 0, 64)
-			card.BackgroundColor3 = if isUnlocked then Color3.fromRGB(24, 38, 36) else UiTheme.COLORS.BG_CARD
+			card.BackgroundColor3 = if isUnlocked
+				then Color3.fromRGB(24, 38, 36)
+				else UiTheme.COLORS.BG_CARD
 			card.ZIndex = 34
 			card.Parent = inspectCardsFrame
 			UiTheme.stylePanel(
@@ -1384,7 +1895,9 @@ function MainHud.init(
 			titleLabel.Font = Enum.Font.GothamBlack
 			titleLabel.TextSize = 15
 			titleLabel.TextXAlignment = Enum.TextXAlignment.Left
-			titleLabel.TextColor3 = if isUnlocked then Color3.fromRGB(255, 232, 148) else UiTheme.COLORS.TEXT_MAIN
+			titleLabel.TextColor3 = if isUnlocked
+				then Color3.fromRGB(255, 232, 148)
+				else UiTheme.COLORS.TEXT_MAIN
 			titleLabel.Text = trophyTitle
 			titleLabel.TextTruncate = Enum.TextTruncate.AtEnd
 			titleLabel.ZIndex = 35
@@ -1504,11 +2017,15 @@ function MainHud.init(
 		local function _applyAudioMute(): ()
 			_localPlayer:SetAttribute("MuteAudio", isAudioMuted)
 			audioBtn.Text = if isAudioMuted then "■ STUMM" else "✓ AN"
-			audioBtn.BackgroundColor3 = if isAudioMuted then UiTheme.COLORS.ACCENT_DANGER else UiTheme.COLORS.ACCENT_SUCCESS
+			audioBtn.BackgroundColor3 = if isAudioMuted
+				then UiTheme.COLORS.ACCENT_DANGER
+				else UiTheme.COLORS.ACCENT_SUCCESS
 			audioBtn.TextColor3 = UiTheme.COLORS.BG_VOID
 			local stroke = audioBtn:FindFirstChildOfClass("UIStroke")
 			if stroke then
-				stroke.Color = if isAudioMuted then UiTheme.COLORS.ACCENT_DANGER else UiTheme.COLORS.ACCENT_SUCCESS
+				stroke.Color = if isAudioMuted
+					then UiTheme.COLORS.ACCENT_DANGER
+					else UiTheme.COLORS.ACCENT_SUCCESS
 				stroke.Thickness = UiTheme.STROKES.HAIRLINE
 				stroke.Transparency = 0.2
 			end
@@ -1674,7 +2191,9 @@ function MainHud.init(
 			titanLabel.Size = UDim2.new(1, -16, 0, 22)
 			return
 		end
-		local accent = if tier >= 5 then UiTheme.COLORS.ACCENT_GOLD else UiTheme.COLORS.ACCENT_MAGENTA
+		local accent = if tier >= 5
+			then UiTheme.COLORS.ACCENT_GOLD
+			else UiTheme.COLORS.ACCENT_MAGENTA
 		tierBadge.Text = if tier >= 5 then "★ TIER V" else "◆ TIER IV"
 		tierBadge.TextColor3 = accent
 		tierBadge.BackgroundColor3 = UiTheme.COLORS.BG_CARD:Lerp(accent, 0.2)
@@ -1716,7 +2235,11 @@ function MainHud.init(
 		stroke: UIStroke,
 	}
 
-	local function _createCannonPill(name: string, xOffset: number, defaultText: string): CannonPillRefs
+	local function _createCannonPill(
+		name: string,
+		xOffset: number,
+		defaultText: string
+	): CannonPillRefs
 		local pill = Instance.new("Frame")
 		pill.Name = name
 		pill.Position = UDim2.fromOffset(xOffset, 0)
@@ -2175,7 +2698,9 @@ function MainHud.init(
 
 	local function _layoutTopBanners(): ()
 		local guiWidth, guiHeight = _getGuiMetrics()
-		local titanW = if guiWidth < 1080 then math.clamp(math.floor(guiWidth - 660), 260, 440) else 440
+		local titanW = if guiWidth < 1080
+			then math.clamp(math.floor(guiWidth - 660), 260, 440)
+			else 440
 		titanFrame.Size = UDim2.fromOffset(titanW, 42)
 		titanFrame.Position = UDim2.new(0.5, -math.floor(titanW * 0.5), 0, 8)
 
@@ -2236,7 +2761,12 @@ function MainHud.init(
 			else 440
 		local sideY = 112
 		local comboBanner = screenGui:FindFirstChild("ComboBannerPill")
-		if comboBanner and comboBanner:IsA("GuiObject") and comboBanner.Visible and sideDockRight then
+		if
+			comboBanner
+			and comboBanner:IsA("GuiObject")
+			and comboBanner.Visible
+			and sideDockRight
+		then
 			if math.max(196, nextY + 4) + 44 > guiHeight - 148 then
 				sideY = 162
 			end
@@ -2250,12 +2780,8 @@ function MainHud.init(
 				sideY += 28
 			else
 				_magneticSurgeBanner.Size = UDim2.fromOffset(440, 24)
-				_magneticSurgeBanner.Position = UDim2.new(
-					0.5,
-					-220,
-					0,
-					math.min(nextY, math.max(112, centerBottomLimitY - 24))
-				)
+				_magneticSurgeBanner.Position =
+					UDim2.new(0.5, -220, 0, math.min(nextY, math.max(112, centerBottomLimitY - 24)))
 				nextY += 28
 			end
 		end
@@ -2267,12 +2793,8 @@ function MainHud.init(
 				sideY += 28
 			else
 				_endgameAttackBanner.Size = UDim2.fromOffset(440, 24)
-				_endgameAttackBanner.Position = UDim2.new(
-					0.5,
-					-220,
-					0,
-					math.min(nextY, math.max(112, centerBottomLimitY - 24))
-				)
+				_endgameAttackBanner.Position =
+					UDim2.new(0.5, -220, 0, math.min(nextY, math.max(112, centerBottomLimitY - 24)))
 				nextY += 28
 			end
 		end
@@ -2284,12 +2806,8 @@ function MainHud.init(
 				sideY += 28
 			else
 				_bossRushBanner.Size = UDim2.fromOffset(440, 24)
-				_bossRushBanner.Position = UDim2.new(
-					0.5,
-					-220,
-					0,
-					math.min(nextY, math.max(112, centerBottomLimitY - 24))
-				)
+				_bossRushBanner.Position =
+					UDim2.new(0.5, -220, 0, math.min(nextY, math.max(112, centerBottomLimitY - 24)))
 				nextY += 28
 			end
 		end
@@ -2301,12 +2819,8 @@ function MainHud.init(
 				sideY += 28
 			else
 				_finisherChainBadge.Size = UDim2.fromOffset(440, 24)
-				_finisherChainBadge.Position = UDim2.new(
-					0.5,
-					-220,
-					0,
-					math.min(nextY, math.max(112, centerBottomLimitY - 24))
-				)
+				_finisherChainBadge.Position =
+					UDim2.new(0.5, -220, 0, math.min(nextY, math.max(112, centerBottomLimitY - 24)))
 				nextY += 28
 			end
 		end
@@ -2317,7 +2831,8 @@ function MainHud.init(
 			if comboTopY + 44 > bottomLimitY and guiWidth >= 1420 then
 				comboBanner.Position = UDim2.new(0.5, 224, 0, 112)
 			else
-				comboBanner.Position = UDim2.new(0.5, -170, 0, math.min(comboTopY, math.max(112, bottomLimitY - 46)))
+				comboBanner.Position =
+					UDim2.new(0.5, -170, 0, math.min(comboTopY, math.max(112, bottomLimitY - 46)))
 			end
 		end
 
@@ -2396,6 +2911,8 @@ function MainHud.init(
 		end
 	end)
 	_initFlashDealTicker(screenGui)
+	_initZoneBannerHud(screenGui)
+	_initHazardDeathOverlay(screenGui)
 
 	-- 2. Top Left: Player Card (Cash, Combo, Gewicht, Schild, Drop) — unterhalb Roblox Topbar
 	local statsFrame = Instance.new("Frame")
@@ -2560,7 +3077,8 @@ function MainHud.init(
 	}
 	local railHoverTween = TweenInfo.new(0.12, Enum.EasingStyle.Quad, Enum.EasingDirection.Out)
 	for idx, r in ipairs(railItems) do
-		local tile = UiTheme.createNavTile(railFrame, "NavTile_" .. r.id, r.glyph, r.label, r.color, idx)
+		local tile =
+			UiTheme.createNavTile(railFrame, "NavTile_" .. r.id, r.glyph, r.label, r.color, idx)
 		navTiles[r.id] = tile
 
 		local btn = tile.button
@@ -3028,7 +3546,8 @@ function MainHud.init(
 	keybindLbl.TextSize = 11
 	keybindLbl.TextColor3 = UiTheme.COLORS.TEXT_DIM
 	keybindLbl.RichText = true
-	keybindLbl.Text = "[R] Overdrive • [V] Hoverboard • [Q] Dash • [C] Slide • [G] Emote • [P] Clean-Clip"
+	keybindLbl.Text =
+		"[R] Overdrive • [V] Hoverboard • [Q] Dash • [C] Slide • [G] Emote • [P] Clean-Clip"
 	keybindLbl.TextTruncate = Enum.TextTruncate.AtEnd
 	keybindLbl.ZIndex = 13
 	keybindLbl.Parent = keybindStrip
@@ -3037,11 +3556,13 @@ function MainHud.init(
 	local function _updateHoverboardGlow(): ()
 		local active = _localPlayer:GetAttribute("HoverboardActive") == true
 		if active then
-			keybindLbl.Text = "[R] Overdrive • <font color=\"#00E4FF\"><b>[V] Hoverboard AN</b></font> • [Q] Dash • [C] Slide • [G] Emote • [P] Clean-Clip"
+			keybindLbl.Text =
+				'[R] Overdrive • <font color="#00E4FF"><b>[V] Hoverboard AN</b></font> • [Q] Dash • [C] Slide • [G] Emote • [P] Clean-Clip'
 			keybindLbl.TextColor3 = Color3.fromRGB(205, 224, 238)
 			hoverDot.Visible = true
 			TweenService:Create(hoverDot, hoverGlowTweenInfo, { BackgroundTransparency = 0 }):Play()
-			TweenService:Create(hoverGlowBar, hoverGlowTweenInfo, { BackgroundTransparency = 0.1 }):Play()
+			TweenService:Create(hoverGlowBar, hoverGlowTweenInfo, { BackgroundTransparency = 0.1 })
+				:Play()
 			TweenService:Create(keybindStrip, hoverGlowTweenInfo, {
 				BackgroundColor3 = Color3.fromRGB(14, 34, 46),
 				BackgroundTransparency = 0.08,
@@ -3054,11 +3575,13 @@ function MainHud.init(
 				}):Play()
 			end
 		else
-			keybindLbl.Text = "[R] Overdrive • [V] Hoverboard • [Q] Dash • [C] Slide • [G] Emote • [P] Clean-Clip"
+			keybindLbl.Text =
+				"[R] Overdrive • [V] Hoverboard • [Q] Dash • [C] Slide • [G] Emote • [P] Clean-Clip"
 			keybindLbl.TextColor3 = UiTheme.COLORS.TEXT_DIM
 			hoverDot.Visible = false
 			hoverDot.BackgroundTransparency = 1
-			TweenService:Create(hoverGlowBar, hoverGlowTweenInfo, { BackgroundTransparency = 1 }):Play()
+			TweenService:Create(hoverGlowBar, hoverGlowTweenInfo, { BackgroundTransparency = 1 })
+				:Play()
 			TweenService:Create(keybindStrip, hoverGlowTweenInfo, {
 				BackgroundColor3 = UiTheme.COLORS.BG_GLASS,
 				BackgroundTransparency = 0.08,
@@ -3280,16 +3803,32 @@ function MainHud.init(
 		if worldEventPill.Visible then
 			topSafeY = math.max(topSafeY, worldEventPill.Position.Y.Offset + 30)
 		end
-		if _magneticSurgeBanner and _magneticSurgeBanner.Visible and _magneticSurgeBanner.Position.X.Offset < 100 then
+		if
+			_magneticSurgeBanner
+			and _magneticSurgeBanner.Visible
+			and _magneticSurgeBanner.Position.X.Offset < 100
+		then
 			topSafeY = math.max(topSafeY, _magneticSurgeBanner.Position.Y.Offset + 30)
 		end
-		if _endgameAttackBanner and _endgameAttackBanner.Visible and _endgameAttackBanner.Position.X.Offset < 100 then
+		if
+			_endgameAttackBanner
+			and _endgameAttackBanner.Visible
+			and _endgameAttackBanner.Position.X.Offset < 100
+		then
 			topSafeY = math.max(topSafeY, _endgameAttackBanner.Position.Y.Offset + 30)
 		end
-		if _bossRushBanner and _bossRushBanner.Visible and _bossRushBanner.Position.X.Offset < 100 then
+		if
+			_bossRushBanner
+			and _bossRushBanner.Visible
+			and _bossRushBanner.Position.X.Offset < 100
+		then
 			topSafeY = math.max(topSafeY, _bossRushBanner.Position.Y.Offset + 30)
 		end
-		if _finisherChainBadge and _finisherChainBadge.Visible and _finisherChainBadge.Position.X.Offset < 100 then
+		if
+			_finisherChainBadge
+			and _finisherChainBadge.Visible
+			and _finisherChainBadge.Position.X.Offset < 100
+		then
 			topSafeY = math.max(topSafeY, _finisherChainBadge.Position.Y.Offset + 30)
 		end
 		local idealBottomOffset = if bossWarnPill.Visible
@@ -3299,7 +3838,9 @@ function MainHud.init(
 		local pillHeight = 28
 		local pillTopY = guiHeight + idealBottomOffset - pillHeight
 
-		local finisherNeedsRoom = _isFinisherBannerVisible ~= nil and _isFinisherBannerVisible() and (pillTopY - topSafeY) < 82
+		local finisherNeedsRoom = _isFinisherBannerVisible ~= nil
+			and _isFinisherBannerVisible()
+			and (pillTopY - topSafeY) < 82
 		local availableRightWidth = (guiWidth - 262) - (guiWidth * 0.5 + 222)
 		if (pillTopY < topSafeY or finisherNeedsRoom) and availableRightWidth >= 220 then
 			-- Ultra-flat/wide viewport with active top banners or finisher: dock cleanly right of the hotbar
@@ -3373,16 +3914,32 @@ function MainHud.init(
 		if worldEventPill.Visible then
 			topSafeY = math.max(topSafeY, worldEventPill.Position.Y.Offset + 30)
 		end
-		if _magneticSurgeBanner and _magneticSurgeBanner.Visible and _magneticSurgeBanner.Position.X.Offset < 100 then
+		if
+			_magneticSurgeBanner
+			and _magneticSurgeBanner.Visible
+			and _magneticSurgeBanner.Position.X.Offset < 100
+		then
 			topSafeY = math.max(topSafeY, _magneticSurgeBanner.Position.Y.Offset + 30)
 		end
-		if _endgameAttackBanner and _endgameAttackBanner.Visible and _endgameAttackBanner.Position.X.Offset < 100 then
+		if
+			_endgameAttackBanner
+			and _endgameAttackBanner.Visible
+			and _endgameAttackBanner.Position.X.Offset < 100
+		then
 			topSafeY = math.max(topSafeY, _endgameAttackBanner.Position.Y.Offset + 30)
 		end
-		if _bossRushBanner and _bossRushBanner.Visible and _bossRushBanner.Position.X.Offset < 100 then
+		if
+			_bossRushBanner
+			and _bossRushBanner.Visible
+			and _bossRushBanner.Position.X.Offset < 100
+		then
 			topSafeY = math.max(topSafeY, _bossRushBanner.Position.Y.Offset + 30)
 		end
-		if _finisherChainBadge and _finisherChainBadge.Visible and _finisherChainBadge.Position.X.Offset < 100 then
+		if
+			_finisherChainBadge
+			and _finisherChainBadge.Visible
+			and _finisherChainBadge.Position.X.Offset < 100
+		then
 			topSafeY = math.max(topSafeY, _finisherChainBadge.Position.Y.Offset + 30)
 		end
 
@@ -3400,7 +3957,10 @@ function MainHud.init(
 		local trayHeight = 28
 		local pillTopY = guiHeight + stackOffset - trayHeight
 		if pillTopY < topSafeY and guiWidth >= 1160 then
-			local leftDockY = if overheatZonePill.Visible and overheatZonePill.AnchorPoint.X == 1 then -76 else -44
+			local leftDockY = if overheatZonePill.Visible
+					and overheatZonePill.AnchorPoint.X == 1
+				then -76
+				else -44
 			local trayTopInLeftDock = guiHeight + leftDockY - trayHeight
 			local leftMargin = if trayTopInLeftDock < 412 then 208 else 12
 			local availableLeftWidth = math.max(160, (guiWidth * 0.5) - 222 - leftMargin)
@@ -3426,7 +3986,9 @@ function MainHud.init(
 	local _layoutFinisherBanner: (() -> ())? = nil
 	_onViewportResize = function(): ()
 		local guiWidth, _ = _getGuiMetrics()
-		local stripW = if guiWidth < 1040 then math.clamp(math.floor(guiWidth - 520), 260, 520) else 520
+		local stripW = if guiWidth < 1040
+			then math.clamp(math.floor(guiWidth - 520), 260, 520)
+			else 520
 		keybindStrip.Size = UDim2.fromOffset(stripW, 22)
 		keybindStrip.Position = UDim2.new(0.5, -math.floor(stripW * 0.5), 1, -26)
 		_layoutTopBanners()
@@ -3486,80 +4048,88 @@ function MainHud.init(
 
 	local bossWarnToken = 0
 	local bossWarnTween: Tween? = nil
-	Remotes.get("BossAttackTelegraph").OnClientEvent:Connect(function(payload: Remotes.BossAttackTelegraphPayload)
-		if type(payload) ~= "table" then
-			return
-		end
-		bossWarnToken += 1
-		local myToken = bossWarnToken
-
-		if bossWarnTween then
-			bossWarnTween:Cancel()
-			bossWarnTween = nil
-		end
-
-		local accent = payload.accentColor or UiTheme.COLORS.RED
-		local duration = math.max(0.25, payload.duration or 1.2)
-		local cue = BOSS_WARN_CUES[payload.kind] or "⚡ TITAN-ANGRIFF — AUSWEICHEN!"
-
-		bossWarnLbl.Text = cue
-		bossWarnPill.BackgroundColor3 = UiTheme.COLORS.BG_DARK:Lerp(accent, 0.16)
-		bossWarnFill.BackgroundColor3 = accent
-		bossWarnFill.Size = UDim2.fromScale(1, 1)
-		if bossWarnStroke then
-			bossWarnStroke.Color = accent
-		end
-		bossWarnPill.Visible = true
-		_layoutBottomPills()
-
-		local tw = TweenService:Create(
-			bossWarnFill,
-			TweenInfo.new(duration, Enum.EasingStyle.Linear),
-			{ Size = UDim2.fromScale(0, 1) }
-		)
-		bossWarnTween = tw
-		tw:Play()
-
-		task.delay(duration, function()
-			if bossWarnToken == myToken then
-				bossWarnPill.Visible = false
-				bossWarnTween = nil
-				_layoutBottomPills()
+	Remotes.get("BossAttackTelegraph").OnClientEvent
+		:Connect(function(payload: Remotes.BossAttackTelegraphPayload)
+			if type(payload) ~= "table" then
+				return
 			end
+			bossWarnToken += 1
+			local myToken = bossWarnToken
+
+			if bossWarnTween then
+				bossWarnTween:Cancel()
+				bossWarnTween = nil
+			end
+
+			local accent = payload.accentColor or UiTheme.COLORS.RED
+			local duration = math.max(0.25, payload.duration or 1.2)
+			local cue = BOSS_WARN_CUES[payload.kind] or "⚡ TITAN-ANGRIFF — AUSWEICHEN!"
+
+			bossWarnLbl.Text = cue
+			bossWarnPill.BackgroundColor3 = UiTheme.COLORS.BG_DARK:Lerp(accent, 0.16)
+			bossWarnFill.BackgroundColor3 = accent
+			bossWarnFill.Size = UDim2.fromScale(1, 1)
+			if bossWarnStroke then
+				bossWarnStroke.Color = accent
+			end
+			bossWarnPill.Visible = true
+			_layoutBottomPills()
+
+			local tw = TweenService:Create(
+				bossWarnFill,
+				TweenInfo.new(duration, Enum.EasingStyle.Linear),
+				{ Size = UDim2.fromScale(0, 1) }
+			)
+			bossWarnTween = tw
+			tw:Play()
+
+			task.delay(duration, function()
+				if bossWarnToken == myToken then
+					bossWarnPill.Visible = false
+					bossWarnTween = nil
+					_layoutBottomPills()
+				end
+			end)
 		end)
-	end)
 
 	local coopPulseTween: Tween? = nil
-	Remotes.get("CoopSynergyState").OnClientEvent:Connect(function(payload: Remotes.CoopSynergyPayload)
-		local isActive = type(payload) == "table" and payload.active == true
-		if isActive then
-			local playerCount = payload.playerCount or 2
-			local mult = payload.multiplier or 1.0
-			coopSynergyPill.Text = string.format(
-				"⚡ KOOP-SYNERGIE (%d SPIELER) — %.1f× SCHNITT & +LUCK!",
-				playerCount,
-				mult
-			)
-			coopSynergyPill.Visible = true
-			if not coopPulseTween and coopStroke then
-				coopStroke.Transparency = 0.05
-				local tw = TweenService:Create(
-					coopStroke,
-					TweenInfo.new(0.85, Enum.EasingStyle.Sine, Enum.EasingDirection.InOut, -1, true),
-					{ Transparency = 0.4 }
+	Remotes.get("CoopSynergyState").OnClientEvent
+		:Connect(function(payload: Remotes.CoopSynergyPayload)
+			local isActive = type(payload) == "table" and payload.active == true
+			if isActive then
+				local playerCount = payload.playerCount or 2
+				local mult = payload.multiplier or 1.0
+				coopSynergyPill.Text = string.format(
+					"⚡ KOOP-SYNERGIE (%d SPIELER) — %.1f× SCHNITT & +LUCK!",
+					playerCount,
+					mult
 				)
-				coopPulseTween = tw
-				tw:Play()
+				coopSynergyPill.Visible = true
+				if not coopPulseTween and coopStroke then
+					coopStroke.Transparency = 0.05
+					local tw = TweenService:Create(
+						coopStroke,
+						TweenInfo.new(
+							0.85,
+							Enum.EasingStyle.Sine,
+							Enum.EasingDirection.InOut,
+							-1,
+							true
+						),
+						{ Transparency = 0.4 }
+					)
+					coopPulseTween = tw
+					tw:Play()
+				end
+			else
+				coopSynergyPill.Visible = false
+				if coopPulseTween then
+					coopPulseTween:Cancel()
+					coopPulseTween = nil
+				end
 			end
-		else
-			coopSynergyPill.Visible = false
-			if coopPulseTween then
-				coopPulseTween:Cancel()
-				coopPulseTween = nil
-			end
-		end
-		_layoutBottomPills()
-	end)
+			_layoutBottomPills()
+		end)
 
 	local toastToken = 0
 	local toastStroke = toastLbl:FindFirstChildOfClass("UIStroke")
@@ -3584,7 +4154,10 @@ function MainHud.init(
 		_showToast(payload.text, payload.color, nil)
 	end)
 
-	local function _pulseModalStationHighlight(shell: UiTheme.ModalHandle, targetTabMatch: string?): ()
+	local function _pulseModalStationHighlight(
+		shell: UiTheme.ModalHandle,
+		targetTabMatch: string?
+	): ()
 		local rootStroke = shell.root:FindFirstChildOfClass("UIStroke")
 		if rootStroke then
 			local origColor = rootStroke.Color
@@ -3603,18 +4176,27 @@ function MainHud.init(
 		for _, child in ipairs(shell.body:GetChildren()) do
 			if child:IsA("Frame") then
 				for _, btn in ipairs(child:GetChildren()) do
-					if btn:IsA("TextButton") and (btn.Text == targetTabMatch or btn.Name == targetTabMatch) then
+					if
+						btn:IsA("TextButton")
+						and (btn.Text == targetTabMatch or btn.Name == targetTabMatch)
+					then
 						local existingStroke = btn:FindFirstChildOfClass("UIStroke")
 						if existingStroke then
 							local origColor = existingStroke.Color
 							local origThickness = existingStroke.Thickness
 							existingStroke.Color = UiTheme.COLORS.CYAN
 							existingStroke.Thickness = 2.6
-							TweenService:Create(
-								existingStroke,
-								TweenInfo.new(0.9, Enum.EasingStyle.Quad, Enum.EasingDirection.Out),
-								{ Color = origColor, Thickness = origThickness }
-							):Play()
+							TweenService
+								:Create(
+									existingStroke,
+									TweenInfo.new(
+										0.9,
+										Enum.EasingStyle.Quad,
+										Enum.EasingDirection.Out
+									),
+									{ Color = origColor, Thickness = origThickness }
+								)
+								:Play()
 						else
 							local tempStroke = Instance.new("UIStroke")
 							tempStroke.Color = UiTheme.COLORS.CYAN
@@ -3622,11 +4204,17 @@ function MainHud.init(
 							tempStroke.Transparency = 0
 							tempStroke.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
 							tempStroke.Parent = btn
-							TweenService:Create(
-								tempStroke,
-								TweenInfo.new(0.9, Enum.EasingStyle.Quad, Enum.EasingDirection.Out),
-								{ Transparency = 1 }
-							):Play()
+							TweenService
+								:Create(
+									tempStroke,
+									TweenInfo.new(
+										0.9,
+										Enum.EasingStyle.Quad,
+										Enum.EasingDirection.Out
+									),
+									{ Transparency = 1 }
+								)
+								:Play()
 							task.delay(0.95, function()
 								if tempStroke.Parent then
 									tempStroke:Destroy()
@@ -3640,28 +4228,35 @@ function MainHud.init(
 		end
 	end
 
-	Remotes.get("OpenHubStation").OnClientEvent:Connect(function(payload: Remotes.OpenHubStationPayload)
-		if type(payload) ~= "table" then
-			return
-		end
-		local stationId = payload.stationId
-		local npcName = if type(payload.npcName) == "string" and payload.npcName ~= "" then payload.npcName else "Bazaar-Station"
+	Remotes.get("OpenHubStation").OnClientEvent
+		:Connect(function(payload: Remotes.OpenHubStationPayload)
+			if type(payload) ~= "table" then
+				return
+			end
+			local stationId = payload.stationId
+			local npcName = if type(payload.npcName) == "string" and payload.npcName ~= ""
+				then payload.npcName
+				else "Bazaar-Station"
 
-		if stationId == "Forge" then
-			_openExclusive("Shop")
-			_pulseModalStationHighlight(shop.shell, "Tools & Upgrades")
-		elseif stationId == "Gadgets" then
-			_openExclusive("Shop")
-			_pulseModalStationHighlight(shop.shell, "Gadgets")
-		elseif stationId == "Fusion" then
-			_openExclusive("Pass")
-			_pulseModalStationHighlight(seasonPassModal.shell, "RelicsTab")
-		else
-			return
-		end
+			if stationId == "Forge" then
+				_openExclusive("Shop")
+				_pulseModalStationHighlight(shop.shell, "Tools & Upgrades")
+			elseif stationId == "Gadgets" then
+				_openExclusive("Shop")
+				_pulseModalStationHighlight(shop.shell, "Gadgets")
+			elseif stationId == "Fusion" then
+				_openExclusive("Pass")
+				_pulseModalStationHighlight(seasonPassModal.shell, "RelicsTab")
+			else
+				return
+			end
 
-		_showToast(npcName .. ": Willkommen an der Station!", UiTheme.COLORS.CYAN, UiTheme.COLORS.CYAN)
-	end)
+			_showToast(
+				npcName .. ": Willkommen an der Station!",
+				UiTheme.COLORS.CYAN,
+				UiTheme.COLORS.CYAN
+			)
+		end)
 
 	-- Dock-Kompass Render-Loop
 	local currentDockIndex = 0
@@ -3676,7 +4271,11 @@ function MainHud.init(
 			return
 		end
 		local ang = ((currentDockIndex - 1) / TitanConfig.DOCK_COUNT) * math.pi * 2
-		local dockPos = Vector3.new(math.cos(ang) * TitanConfig.DOCK_RADIUS, TitanConfig.DOCK_HEIGHT, math.sin(ang) * TitanConfig.DOCK_RADIUS)
+		local dockPos = Vector3.new(
+			math.cos(ang) * TitanConfig.DOCK_RADIUS,
+			TitanConfig.DOCK_HEIGHT,
+			math.sin(ang) * TitanConfig.DOCK_RADIUS
+		)
 		local toDock = dockPos - hrp.Position
 		local dist = math.round(toDock.Magnitude)
 		compassText.Text = string.format("DOCK #%d\n%dm", currentDockIndex, dist)
@@ -3693,13 +4292,21 @@ function MainHud.init(
 	-- StateSync
 	Remotes.get("StateSync").OnClientEvent:Connect(function(payload: Remotes.PlayerStatePayload)
 		currentDockIndex = payload.dockIndex
-		cashLabel.Text = string.format("$%d  (+$%d/s)", payload.cash, payload.passiveIncomePerSec)
-		comboLabel.Text = string.format("Combo: %.1f× | Dock #%d | Index +%d%%", payload.comboMultiplier or 1.0, payload.dockIndex, payload.indexBonusPercent or 0)
-		weightLabel.Text = string.format("Traglast: %d / %d kg", payload.currentWeight, payload.maxWeight)
+		_updateCashLabel(cashLabel, payload.cash, payload.passiveIncomePerSec)
+		comboLabel.Text = string.format(
+			"Combo: %.1f× | Dock #%d | Index +%d%%",
+			payload.comboMultiplier or 1.0,
+			payload.dockIndex,
+			payload.indexBonusPercent or 0
+		)
+		weightLabel.Text =
+			string.format("Traglast: %d / %d kg", payload.currentWeight, payload.maxWeight)
 
 		local ratio = math.clamp(payload.currentWeight / math.max(1, payload.maxWeight), 0, 1)
 		TweenService:Create(wFill, TweenInfo.new(0.2), { Size = UDim2.fromScale(ratio, 1) }):Play()
-		wFill.BackgroundColor3 = if ratio > 0.85 then UiTheme.COLORS.ACCENT_DANGER else UiTheme.COLORS.ACCENT_CYAN
+		wFill.BackgroundColor3 = if ratio > 0.85
+			then UiTheme.COLORS.ACCENT_DANGER
+			else UiTheme.COLORS.ACCENT_CYAN
 
 		if payload.shieldOutageRemaining > 0 then
 			shieldBtn.Text = string.format("AUSFALL (%ds)", payload.shieldOutageRemaining)
@@ -3759,7 +4366,13 @@ function MainHud.init(
 					dailyDotScale.Scale = 1
 					local tw = TweenService:Create(
 						dailyDotScale,
-						TweenInfo.new(0.55, Enum.EasingStyle.Sine, Enum.EasingDirection.InOut, -1, true),
+						TweenInfo.new(
+							0.55,
+							Enum.EasingStyle.Sine,
+							Enum.EasingDirection.InOut,
+							-1,
+							true
+						),
 						{ Scale = 1.25 }
 					)
 					dailyDotPulseTween = tw
@@ -3789,7 +4402,8 @@ function MainHud.init(
 
 		local _, curXp, needXp = SeasonPassConfig.getTierFromXp(payload.seasonXp or 0)
 		local xpRatio = math.clamp(curXp / math.max(1, needXp), 0, 1)
-		TweenService:Create(xpFill, TweenInfo.new(0.25), { Size = UDim2.fromScale(xpRatio, 1) }):Play()
+		TweenService:Create(xpFill, TweenInfo.new(0.25), { Size = UDim2.fromScale(xpRatio, 1) })
+			:Play()
 
 		shop.updateState(payload)
 		crate.updateState(payload)
@@ -3808,7 +4422,11 @@ function MainHud.init(
 		if _latestDailyCanClaim and _latestOnboardingStep >= 4 and not _dailyAutoScheduled then
 			_dailyAutoScheduled = true
 			task.delay(4.5, function()
-				if _latestDailyCanClaim and _latestOnboardingStep >= 4 and not _isAnyModalOpen() then
+				if
+					_latestDailyCanClaim
+					and _latestOnboardingStep >= 4
+					and not _isAnyModalOpen()
+				then
 					_openExclusive("Daily")
 				end
 			end)
@@ -3827,28 +4445,30 @@ function MainHud.init(
 		_renderContractsModal()
 	end)
 
-	Remotes.get("TrophyShowcaseSync").OnClientEvent:Connect(function(payload: Remotes.TrophyShowcasePayload)
-		if type(payload) ~= "table" then
-			return
-		end
-		table.clear(_unlockedTrophies)
-		if type(payload.unlockedTrophies) == "table" then
-			for _, trophyTitle in ipairs(payload.unlockedTrophies) do
-				if type(trophyTitle) == "string" and trophyTitle ~= "" then
-					_unlockedTrophies[trophyTitle] = true
+	Remotes.get("TrophyShowcaseSync").OnClientEvent
+		:Connect(function(payload: Remotes.TrophyShowcasePayload)
+			if type(payload) ~= "table" then
+				return
+			end
+			table.clear(_unlockedTrophies)
+			if type(payload.unlockedTrophies) == "table" then
+				for _, trophyTitle in ipairs(payload.unlockedTrophies) do
+					if type(trophyTitle) == "string" and trophyTitle ~= "" then
+						_unlockedTrophies[trophyTitle] = true
+					end
 				end
 			end
-		end
-		_renderContractsModal()
-	end)
+			_renderContractsModal()
+		end)
 
-	Remotes.get("InspectDockShowcase").OnClientEvent:Connect(function(payload: Remotes.InspectDockShowcasePayload)
-		if type(payload) ~= "table" then
-			return
-		end
-		_renderInspectShowcaseModal(payload)
-		_openExclusive("InspectShowcase")
-	end)
+	Remotes.get("InspectDockShowcase").OnClientEvent
+		:Connect(function(payload: Remotes.InspectDockShowcasePayload)
+			if type(payload) ~= "table" then
+				return
+			end
+			_renderInspectShowcaseModal(payload)
+			_openExclusive("InspectShowcase")
+		end)
 
 	local _aerialToken = 0
 	local _aerialTween: Tween? = nil
@@ -3862,114 +4482,116 @@ function MainHud.init(
 			_aerialPulseTween = nil
 		end
 	end
-	Remotes.get("AerialBoostState").OnClientEvent:Connect(function(payload: Remotes.AerialBoostPayload)
-		if type(payload) ~= "table" then
-			return
-		end
-		_aerialToken += 1
-		local myToken = _aerialToken
-		if _aerialTween then
-			_aerialTween:Cancel()
-			_aerialTween = nil
-		end
-		if not payload.active then
-			_aerialWasActive = false
-			_aerialLastChain = 0
-			_stopAerialPulse()
-			if _aerialScaleTween then
-				_aerialScaleTween:Cancel()
-				_aerialScaleTween = nil
-			end
-			aerialPillScale.Scale = 1
-			aerialStroke.Thickness = 1.6
-			aerialStroke.Transparency = 0.08
-			aerialReadyPill.BackgroundColor3 = UiTheme.COLORS.BG_DARK
-			aerialReadyPill.Visible = false
-			_layoutBottomPills()
-			return
-		end
-		local chain = payload.chainCount or 1
-		local mult = payload.multiplier or 1.6
-		local tierText: string
-		local tierColor: Color3
-		_stopAerialPulse()
-		if chain >= 3 then
-			tierText = string.format("★ MAX AERIAL ×3 — %.1f× · BREACH READY!", mult)
-			tierColor = Color3.fromRGB(255, 195, 70)
-			aerialStroke.Thickness = 2.6
-			aerialStroke.Transparency = 0.02
-			aerialReadyPill.BackgroundColor3 = UiTheme.COLORS.BG_DARK:Lerp(Color3.fromRGB(255, 85, 235), 0.14)
-			local pulseTween = TweenService:Create(
-				aerialStroke,
-				TweenInfo.new(0.45, Enum.EasingStyle.Sine, Enum.EasingDirection.InOut, -1, true),
-				{ Color = Color3.fromRGB(255, 85, 235), Thickness = 3.0 }
-			)
-			_aerialPulseTween = pulseTween
-			pulseTween:Play()
-		elseif chain == 2 then
-			tierText = string.format("◆ AERIAL CHAIN ×2 — %.1f× CUT-BONUS!", mult)
-			tierColor = Color3.fromRGB(255, 210, 65)
-			aerialStroke.Thickness = 1.6
-			aerialStroke.Transparency = 0.08
-			aerialReadyPill.BackgroundColor3 = UiTheme.COLORS.BG_DARK
-		else
-			tierText = string.format("◆ AERIAL READY — %.1f× CUT-BONUS!", mult)
-			tierColor = Color3.fromRGB(85, 240, 255)
-			aerialStroke.Thickness = 1.6
-			aerialStroke.Transparency = 0.08
-			aerialReadyPill.BackgroundColor3 = UiTheme.COLORS.BG_DARK
-		end
-		aerialLabel.Text = tierText
-		aerialStroke.Color = tierColor
-		aerialBarFill.BackgroundColor3 = tierColor
-
-		local shouldPop = (not _aerialWasActive) or (chain > _aerialLastChain)
-		_aerialWasActive = true
-		_aerialLastChain = chain
-		if shouldPop then
-			if _aerialScaleTween then
-				_aerialScaleTween:Cancel()
-				_aerialScaleTween = nil
-			end
-			aerialPillScale.Scale = 1.12
-			local popTween = TweenService:Create(
-				aerialPillScale,
-				TweenInfo.new(0.16, Enum.EasingStyle.Back, Enum.EasingDirection.Out),
-				{ Scale = 1 }
-			)
-			_aerialScaleTween = popTween
-			popTween:Play()
-		end
-
-		local rawRemaining = if payload.expiresAt then (payload.expiresAt - os.clock()) else 4.5
-		local duration = if rawRemaining > 0.25 and rawRemaining <= 8.0
-			then math.clamp(rawRemaining, 1.0, 6.5)
-			else 4.5
-		aerialBarFill.Size = UDim2.fromScale(1, 1)
-		aerialReadyPill.Visible = true
-		_layoutBottomPills()
-		local tween = TweenService:Create(
-			aerialBarFill,
-			TweenInfo.new(duration, Enum.EasingStyle.Linear, Enum.EasingDirection.Out),
-			{ Size = UDim2.fromScale(0, 1) }
-		)
-		_aerialTween = tween
-		tween:Play()
-		task.delay(duration, function()
-			if _aerialToken ~= myToken then
+	Remotes.get("AerialBoostState").OnClientEvent
+		:Connect(function(payload: Remotes.AerialBoostPayload)
+			if type(payload) ~= "table" then
 				return
 			end
-			_aerialWasActive = false
-			_aerialLastChain = 0
+			_aerialToken += 1
+			local myToken = _aerialToken
+			if _aerialTween then
+				_aerialTween:Cancel()
+				_aerialTween = nil
+			end
+			if not payload.active then
+				_aerialWasActive = false
+				_aerialLastChain = 0
+				_stopAerialPulse()
+				if _aerialScaleTween then
+					_aerialScaleTween:Cancel()
+					_aerialScaleTween = nil
+				end
+				aerialPillScale.Scale = 1
+				aerialStroke.Thickness = 1.6
+				aerialStroke.Transparency = 0.08
+				aerialReadyPill.BackgroundColor3 = UiTheme.COLORS.BG_DARK
+				aerialReadyPill.Visible = false
+				_layoutBottomPills()
+				return
+			end
+			local chain = payload.chainCount or 1
+			local mult = payload.multiplier or 1.6
+			local tierText: string
+			local tierColor: Color3
 			_stopAerialPulse()
-			aerialPillScale.Scale = 1
-			aerialStroke.Thickness = 1.6
-			aerialStroke.Transparency = 0.08
-			aerialReadyPill.BackgroundColor3 = UiTheme.COLORS.BG_DARK
-			aerialReadyPill.Visible = false
+			if chain >= 3 then
+				tierText = string.format("★ MAX AERIAL ×3 — %.1f× · BREACH READY!", mult)
+				tierColor = Color3.fromRGB(255, 195, 70)
+				aerialStroke.Thickness = 2.6
+				aerialStroke.Transparency = 0.02
+				aerialReadyPill.BackgroundColor3 =
+					UiTheme.COLORS.BG_DARK:Lerp(Color3.fromRGB(255, 85, 235), 0.14)
+				local pulseTween = TweenService:Create(
+					aerialStroke,
+					TweenInfo.new(0.45, Enum.EasingStyle.Sine, Enum.EasingDirection.InOut, -1, true),
+					{ Color = Color3.fromRGB(255, 85, 235), Thickness = 3.0 }
+				)
+				_aerialPulseTween = pulseTween
+				pulseTween:Play()
+			elseif chain == 2 then
+				tierText = string.format("◆ AERIAL CHAIN ×2 — %.1f× CUT-BONUS!", mult)
+				tierColor = Color3.fromRGB(255, 210, 65)
+				aerialStroke.Thickness = 1.6
+				aerialStroke.Transparency = 0.08
+				aerialReadyPill.BackgroundColor3 = UiTheme.COLORS.BG_DARK
+			else
+				tierText = string.format("◆ AERIAL READY — %.1f× CUT-BONUS!", mult)
+				tierColor = Color3.fromRGB(85, 240, 255)
+				aerialStroke.Thickness = 1.6
+				aerialStroke.Transparency = 0.08
+				aerialReadyPill.BackgroundColor3 = UiTheme.COLORS.BG_DARK
+			end
+			aerialLabel.Text = tierText
+			aerialStroke.Color = tierColor
+			aerialBarFill.BackgroundColor3 = tierColor
+
+			local shouldPop = (not _aerialWasActive) or (chain > _aerialLastChain)
+			_aerialWasActive = true
+			_aerialLastChain = chain
+			if shouldPop then
+				if _aerialScaleTween then
+					_aerialScaleTween:Cancel()
+					_aerialScaleTween = nil
+				end
+				aerialPillScale.Scale = 1.12
+				local popTween = TweenService:Create(
+					aerialPillScale,
+					TweenInfo.new(0.16, Enum.EasingStyle.Back, Enum.EasingDirection.Out),
+					{ Scale = 1 }
+				)
+				_aerialScaleTween = popTween
+				popTween:Play()
+			end
+
+			local rawRemaining = if payload.expiresAt then (payload.expiresAt - os.clock()) else 4.5
+			local duration = if rawRemaining > 0.25 and rawRemaining <= 8.0
+				then math.clamp(rawRemaining, 1.0, 6.5)
+				else 4.5
+			aerialBarFill.Size = UDim2.fromScale(1, 1)
+			aerialReadyPill.Visible = true
 			_layoutBottomPills()
+			local tween = TweenService:Create(
+				aerialBarFill,
+				TweenInfo.new(duration, Enum.EasingStyle.Linear, Enum.EasingDirection.Out),
+				{ Size = UDim2.fromScale(0, 1) }
+			)
+			_aerialTween = tween
+			tween:Play()
+			task.delay(duration, function()
+				if _aerialToken ~= myToken then
+					return
+				end
+				_aerialWasActive = false
+				_aerialLastChain = 0
+				_stopAerialPulse()
+				aerialPillScale.Scale = 1
+				aerialStroke.Thickness = 1.6
+				aerialStroke.Transparency = 0.08
+				aerialReadyPill.BackgroundColor3 = UiTheme.COLORS.BG_DARK
+				aerialReadyPill.Visible = false
+				_layoutBottomPills()
+			end)
 		end)
-	end)
 
 	-- Dramatic Zero-Overlap Titan Collapse Finisher Banner
 	local finisherBanner = Instance.new("Frame")
@@ -4099,7 +4721,11 @@ function MainHud.init(
 		if _bossRushBanner and _bossRushBanner.Visible then
 			topSafeY = math.max(topSafeY, _bossRushBanner.Position.Y.Offset + 28)
 		end
-		if _finisherChainBadge and _finisherChainBadge.Visible and _finisherChainBadge.Position.X.Offset < 100 then
+		if
+			_finisherChainBadge
+			and _finisherChainBadge.Visible
+			and _finisherChainBadge.Position.X.Offset < 100
+		then
 			topSafeY = math.max(topSafeY, _finisherChainBadge.Position.Y.Offset + 28)
 		end
 		topSafeY += 8
@@ -4115,7 +4741,8 @@ function MainHud.init(
 			bottomSafeY = math.min(bottomSafeY, guiHeight + bossWarnPill.Position.Y.Offset - 28)
 		end
 		if combatStatusPillTray.Visible and combatStatusPillTray.AnchorPoint.X == 0.5 then
-			bottomSafeY = math.min(bottomSafeY, guiHeight + combatStatusPillTray.Position.Y.Offset - 28)
+			bottomSafeY =
+				math.min(bottomSafeY, guiHeight + combatStatusPillTray.Position.Y.Offset - 28)
 		end
 		bottomSafeY -= 8
 
@@ -4138,7 +4765,8 @@ function MainHud.init(
 	local finisherBannerToken = 0
 	local finisherActiveTweens: { Tween } = {}
 	local finisherInTweenInfo = TweenInfo.new(0.22, Enum.EasingStyle.Back, Enum.EasingDirection.Out)
-	local finisherPopTweenInfo = TweenInfo.new(0.26, Enum.EasingStyle.Quad, Enum.EasingDirection.Out)
+	local finisherPopTweenInfo =
+		TweenInfo.new(0.26, Enum.EasingStyle.Quad, Enum.EasingDirection.Out)
 	local finisherFadeInInfo = TweenInfo.new(0.22, Enum.EasingStyle.Quad, Enum.EasingDirection.Out)
 	local finisherOutTweenInfo = TweenInfo.new(0.35, Enum.EasingStyle.Quad, Enum.EasingDirection.In)
 
@@ -4149,203 +4777,239 @@ function MainHud.init(
 		table.clear(finisherActiveTweens)
 	end
 
-	Remotes.get("TitanCollapseFinisher").OnClientEvent:Connect(function(payload: Remotes.TitanCollapseFinisherPayload)
-		if type(payload) ~= "table" then
-			return
-		end
-		finisherBannerToken += 1
-		local myToken = finisherBannerToken
-		_cancelFinisherTweens()
-
-		local titanName = if type(payload.titanName) == "string" and payload.titanName ~= ""
-			then payload.titanName
-			else "TITAN"
-		local harvesterName = if type(payload.harvesterName) == "string" and payload.harvesterName ~= ""
-			then payload.harvesterName
-			else "Spieler"
-		local holdDuration = math.clamp(payload.duration or 2.4, 0.5, 8.0)
-		local isStaggerExecution = payload.isStaggerExecution == true
-
-		if isStaggerExecution then
-			local bonusPercent = if type(payload.bonusPercent) == "number" then payload.bonusPercent else 35
-			finisherTitle.Text = string.format("⚡ STAGGER EXECUTION! +%d%% BONUS-LOOT!", bonusPercent)
-			finisherSubtitle.Text = "Kern gesichert durch " .. harvesterName .. " — Stagger-Bonus aktiv!"
-			finisherTitle.TextColor3 = Color3.fromRGB(255, 255, 255)
-			finisherTitleGrad.Enabled = true
-			finisherStroke.Color = Color3.fromRGB(255, 255, 255)
-			finisherStroke.Thickness = 3.4
-			finisherStrokeGrad.Color = FINISHER_STAGGER_GRAD
-		else
-			finisherTitle.Text = "★ TITAN-KOLLAPS: " .. titanName
-			finisherSubtitle.Text = "Kern gesichert durch " .. harvesterName .. " — Kettenexplosion!"
-			finisherTitle.TextColor3 = Color3.fromRGB(255, 224, 118)
-			finisherTitleGrad.Enabled = false
-			finisherStroke.Color = Color3.fromRGB(255, 196, 66)
-			finisherStroke.Thickness = 2.4
-			finisherStrokeGrad.Color = FINISHER_GOLD_GRAD
-		end
-
-		local accent = payload.accentColor
-		if isStaggerExecution then
-			finisherBanner.BackgroundColor3 = Color3.fromRGB(16, 24, 34)
-		elseif typeof(accent) == "Color3" then
-			finisherBanner.BackgroundColor3 = Color3.fromRGB(14, 16, 24):Lerp(accent, 0.12)
-		else
-			finisherBanner.BackgroundColor3 = Color3.fromRGB(14, 16, 24)
-		end
-
-		finisherScale.Scale = if isStaggerExecution then 1.15 else 0.85
-		finisherBanner.BackgroundTransparency = 1
-		finisherStroke.Transparency = 1
-		finisherTitle.TextTransparency = 1
-		finisherTitle.TextStrokeTransparency = 1
-		finisherSubtitle.TextTransparency = 1
-		finisherSubtitle.TextStrokeTransparency = 1
-		finisherBanner.Visible = true
-		_layoutBottomPills()
-		if _layoutFinisherBanner then
-			_layoutFinisherBanner()
-		end
-
-		local inScale = TweenService:Create(
-			finisherScale,
-			if isStaggerExecution then finisherPopTweenInfo else finisherInTweenInfo,
-			{ Scale = 1 }
-		)
-		local inBg = TweenService:Create(finisherBanner, finisherFadeInInfo, { BackgroundTransparency = 0.08 })
-		local inStroke = TweenService:Create(finisherStroke, finisherFadeInInfo, { Transparency = 0.05 })
-		local inTitle = TweenService:Create(finisherTitle, finisherFadeInInfo, {
-			TextTransparency = 0,
-			TextStrokeTransparency = 0.45,
-		})
-		local inSub = TweenService:Create(finisherSubtitle, finisherFadeInInfo, {
-			TextTransparency = 0,
-			TextStrokeTransparency = 0.55,
-		})
-		table.insert(finisherActiveTweens, inScale)
-		table.insert(finisherActiveTweens, inBg)
-		table.insert(finisherActiveTweens, inStroke)
-		table.insert(finisherActiveTweens, inTitle)
-		table.insert(finisherActiveTweens, inSub)
-		inScale:Play()
-		inBg:Play()
-		inStroke:Play()
-		inTitle:Play()
-		inSub:Play()
-
-		task.delay(0.22 + holdDuration, function()
-			if finisherBannerToken ~= myToken then
+	Remotes.get("TitanCollapseFinisher").OnClientEvent
+		:Connect(function(payload: Remotes.TitanCollapseFinisherPayload)
+			if type(payload) ~= "table" then
 				return
 			end
+			finisherBannerToken += 1
+			local myToken = finisherBannerToken
 			_cancelFinisherTweens()
-			local outScale = TweenService:Create(finisherScale, finisherOutTweenInfo, { Scale = 0.94 })
-			local outBg = TweenService:Create(finisherBanner, finisherOutTweenInfo, { BackgroundTransparency = 1 })
-			local outStroke = TweenService:Create(finisherStroke, finisherOutTweenInfo, { Transparency = 1 })
-			local outTitle = TweenService:Create(finisherTitle, finisherOutTweenInfo, {
-				TextTransparency = 1,
-				TextStrokeTransparency = 1,
-			})
-			local outSub = TweenService:Create(finisherSubtitle, finisherOutTweenInfo, {
-				TextTransparency = 1,
-				TextStrokeTransparency = 1,
-			})
-			table.insert(finisherActiveTweens, outScale)
-			table.insert(finisherActiveTweens, outBg)
-			table.insert(finisherActiveTweens, outStroke)
-			table.insert(finisherActiveTweens, outTitle)
-			table.insert(finisherActiveTweens, outSub)
-			outScale:Play()
-			outBg:Play()
-			outStroke:Play()
-			outTitle:Play()
-			outSub:Play()
 
-			task.delay(0.35, function()
-				if finisherBannerToken == myToken then
-					finisherBanner.Visible = false
-					finisherScale.Scale = 1
-					_cancelFinisherTweens()
-					_layoutBottomPills()
+			local titanName = if type(payload.titanName) == "string"
+					and payload.titanName ~= ""
+				then payload.titanName
+				else "TITAN"
+			local harvesterName = if type(payload.harvesterName) == "string"
+					and payload.harvesterName ~= ""
+				then payload.harvesterName
+				else "Spieler"
+			local holdDuration = math.clamp(payload.duration or 2.4, 0.5, 8.0)
+			local isStaggerExecution = payload.isStaggerExecution == true
+
+			if isStaggerExecution then
+				local bonusPercent = if type(payload.bonusPercent) == "number"
+					then payload.bonusPercent
+					else 35
+				finisherTitle.Text =
+					string.format("⚡ STAGGER EXECUTION! +%d%% BONUS-LOOT!", bonusPercent)
+				finisherSubtitle.Text = "Kern gesichert durch "
+					.. harvesterName
+					.. " — Stagger-Bonus aktiv!"
+				finisherTitle.TextColor3 = Color3.fromRGB(255, 255, 255)
+				finisherTitleGrad.Enabled = true
+				finisherStroke.Color = Color3.fromRGB(255, 255, 255)
+				finisherStroke.Thickness = 3.4
+				finisherStrokeGrad.Color = FINISHER_STAGGER_GRAD
+			else
+				finisherTitle.Text = "★ TITAN-KOLLAPS: " .. titanName
+				finisherSubtitle.Text = "Kern gesichert durch "
+					.. harvesterName
+					.. " — Kettenexplosion!"
+				finisherTitle.TextColor3 = Color3.fromRGB(255, 224, 118)
+				finisherTitleGrad.Enabled = false
+				finisherStroke.Color = Color3.fromRGB(255, 196, 66)
+				finisherStroke.Thickness = 2.4
+				finisherStrokeGrad.Color = FINISHER_GOLD_GRAD
+			end
+
+			local accent = payload.accentColor
+			if isStaggerExecution then
+				finisherBanner.BackgroundColor3 = Color3.fromRGB(16, 24, 34)
+			elseif typeof(accent) == "Color3" then
+				finisherBanner.BackgroundColor3 = Color3.fromRGB(14, 16, 24):Lerp(accent, 0.12)
+			else
+				finisherBanner.BackgroundColor3 = Color3.fromRGB(14, 16, 24)
+			end
+
+			finisherScale.Scale = if isStaggerExecution then 1.15 else 0.85
+			finisherBanner.BackgroundTransparency = 1
+			finisherStroke.Transparency = 1
+			finisherTitle.TextTransparency = 1
+			finisherTitle.TextStrokeTransparency = 1
+			finisherSubtitle.TextTransparency = 1
+			finisherSubtitle.TextStrokeTransparency = 1
+			finisherBanner.Visible = true
+			_layoutBottomPills()
+			if _layoutFinisherBanner then
+				_layoutFinisherBanner()
+			end
+
+			local inScale = TweenService:Create(
+				finisherScale,
+				if isStaggerExecution then finisherPopTweenInfo else finisherInTweenInfo,
+				{ Scale = 1 }
+			)
+			local inBg = TweenService:Create(
+				finisherBanner,
+				finisherFadeInInfo,
+				{ BackgroundTransparency = 0.08 }
+			)
+			local inStroke =
+				TweenService:Create(finisherStroke, finisherFadeInInfo, { Transparency = 0.05 })
+			local inTitle = TweenService:Create(finisherTitle, finisherFadeInInfo, {
+				TextTransparency = 0,
+				TextStrokeTransparency = 0.45,
+			})
+			local inSub = TweenService:Create(finisherSubtitle, finisherFadeInInfo, {
+				TextTransparency = 0,
+				TextStrokeTransparency = 0.55,
+			})
+			table.insert(finisherActiveTweens, inScale)
+			table.insert(finisherActiveTweens, inBg)
+			table.insert(finisherActiveTweens, inStroke)
+			table.insert(finisherActiveTweens, inTitle)
+			table.insert(finisherActiveTweens, inSub)
+			inScale:Play()
+			inBg:Play()
+			inStroke:Play()
+			inTitle:Play()
+			inSub:Play()
+
+			task.delay(0.22 + holdDuration, function()
+				if finisherBannerToken ~= myToken then
+					return
 				end
+				_cancelFinisherTweens()
+				local outScale =
+					TweenService:Create(finisherScale, finisherOutTweenInfo, { Scale = 0.94 })
+				local outBg = TweenService:Create(
+					finisherBanner,
+					finisherOutTweenInfo,
+					{ BackgroundTransparency = 1 }
+				)
+				local outStroke =
+					TweenService:Create(finisherStroke, finisherOutTweenInfo, { Transparency = 1 })
+				local outTitle = TweenService:Create(finisherTitle, finisherOutTweenInfo, {
+					TextTransparency = 1,
+					TextStrokeTransparency = 1,
+				})
+				local outSub = TweenService:Create(finisherSubtitle, finisherOutTweenInfo, {
+					TextTransparency = 1,
+					TextStrokeTransparency = 1,
+				})
+				table.insert(finisherActiveTweens, outScale)
+				table.insert(finisherActiveTweens, outBg)
+				table.insert(finisherActiveTweens, outStroke)
+				table.insert(finisherActiveTweens, outTitle)
+				table.insert(finisherActiveTweens, outSub)
+				outScale:Play()
+				outBg:Play()
+				outStroke:Play()
+				outTitle:Play()
+				outSub:Play()
+
+				task.delay(0.35, function()
+					if finisherBannerToken == myToken then
+						finisherBanner.Visible = false
+						finisherScale.Scale = 1
+						_cancelFinisherTweens()
+						_layoutBottomPills()
+					end
+				end)
 			end)
 		end)
-	end)
 
 	Remotes.get("OpenContractBoard").OnClientEvent:Connect(function()
 		_openExclusive("Contracts")
 	end)
 
-	Remotes.get("TitanMutatorSync").OnClientEvent:Connect(function(payload: Remotes.TitanMutatorPayload)
-		if type(payload) ~= "table" or type(payload.id) ~= "string" or payload.id == "" then
-			mutatorBadgePill.Visible = false
+	Remotes.get("TitanMutatorSync").OnClientEvent
+		:Connect(function(payload: Remotes.TitanMutatorPayload)
+			if type(payload) ~= "table" or type(payload.id) ~= "string" or payload.id == "" then
+				mutatorBadgePill.Visible = false
+				_layoutTopBanners()
+				return
+			end
+			local accent = payload.accentColor or UiTheme.COLORS.OCHRE
+			local baseLabel = if type(payload.badgeText) == "string"
+					and payload.badgeText ~= ""
+				then payload.badgeText
+				else payload.displayName
+			local cashBonus = payload.cashBonusPct or 0
+			local luckBonus = payload.luckBonusPct or 0
+			if not string.find(baseLabel, "%", 1, true) and (cashBonus > 0 or luckBonus > 0) then
+				local parts: { string } = {}
+				if cashBonus > 0 then
+					table.insert(parts, string.format("+%d%% Cash", cashBonus))
+				end
+				if luckBonus > 0 then
+					table.insert(parts, string.format("+%d%% Luck", luckBonus))
+				end
+				baseLabel = string.format("%s (%s)", baseLabel, table.concat(parts, " • "))
+			end
+			mutatorBadgePill.Text = baseLabel
+			mutatorBadgePill.TextColor3 = accent:Lerp(Color3.fromRGB(255, 255, 255), 0.35)
+			mutatorBadgePill.BackgroundColor3 = UiTheme.COLORS.BG_DARK:Lerp(accent, 0.16)
+			mutatorBadgeStroke.Color = accent
+			mutatorBadgePill.Visible = true
 			_layoutTopBanners()
-			return
-		end
-		local accent = payload.accentColor or UiTheme.COLORS.OCHRE
-		local baseLabel = if type(payload.badgeText) == "string" and payload.badgeText ~= ""
-			then payload.badgeText
-			else payload.displayName
-		local cashBonus = payload.cashBonusPct or 0
-		local luckBonus = payload.luckBonusPct or 0
-		if not string.find(baseLabel, "%", 1, true) and (cashBonus > 0 or luckBonus > 0) then
-			local parts: { string } = {}
-			if cashBonus > 0 then
-				table.insert(parts, string.format("+%d%% Cash", cashBonus))
-			end
-			if luckBonus > 0 then
-				table.insert(parts, string.format("+%d%% Luck", luckBonus))
-			end
-			baseLabel = string.format("%s (%s)", baseLabel, table.concat(parts, " • "))
-		end
-		mutatorBadgePill.Text = baseLabel
-		mutatorBadgePill.TextColor3 = accent:Lerp(Color3.fromRGB(255, 255, 255), 0.35)
-		mutatorBadgePill.BackgroundColor3 = UiTheme.COLORS.BG_DARK:Lerp(accent, 0.16)
-		mutatorBadgeStroke.Color = accent
-		mutatorBadgePill.Visible = true
-		_layoutTopBanners()
-	end)
+		end)
 
 	Remotes.get("CrewUpdate").OnClientEvent:Connect(function(payload: Remotes.CrewUpdatePayload)
 		tradeModal.updateCrew(payload)
 	end)
 
-	Remotes.get("AuctionUpdate").OnClientEvent:Connect(function(payload: Remotes.AuctionUpdatePayload)
-		auctionFrame.Visible = payload.active
-		if payload.active then
-			auctionLbl.Text = string.format(
-				"%s (+$%d/s)\nGebot: $%d (%s) | %ds",
-				payload.itemName,
-				payload.passiveCashPerSec,
-				payload.highestBid,
-				payload.highestBidderName,
-				payload.remainingSeconds
-			)
-			auctionLbl.TextColor3 = payload.accentColor
-		end
-	end)
+	Remotes.get("AuctionUpdate").OnClientEvent
+		:Connect(function(payload: Remotes.AuctionUpdatePayload)
+			auctionFrame.Visible = payload.active
+			if payload.active then
+				auctionLbl.Text = string.format(
+					"%s (+$%d/s)\nGebot: $%d (%s) | %ds",
+					payload.itemName,
+					payload.passiveCashPerSec,
+					payload.highestBid,
+					payload.highestBidderName,
+					payload.remainingSeconds
+				)
+				auctionLbl.TextColor3 = payload.accentColor
+			end
+		end)
 
 	Remotes.get("SpinResult").OnClientEvent:Connect(function(payload: Remotes.SpinResultPayload)
 		crate.playResult(payload)
 	end)
 
-	Remotes.get("WorldEventState").OnClientEvent:Connect(function(payload: Remotes.WorldEventStatePayload)
-		if payload.active then
-			worldEventPill.Text = string.format("EVENT: %s (%ds) — %s", payload.displayName, payload.remainingSeconds, payload.subtitle)
-			worldEventPill.TextColor3 = payload.accentColor
-			local st = worldEventPill:FindFirstChildOfClass("UIStroke")
-			if st then
-				st.Color = payload.accentColor
+	Remotes.get("WorldEventState").OnClientEvent
+		:Connect(function(payload: Remotes.WorldEventStatePayload)
+			if payload.active then
+				worldEventPill.Text = string.format(
+					"EVENT: %s (%ds) — %s",
+					payload.displayName,
+					payload.remainingSeconds,
+					payload.subtitle
+				)
+				worldEventPill.TextColor3 = payload.accentColor
+				local st = worldEventPill:FindFirstChildOfClass("UIStroke")
+				if st then
+					st.Color = payload.accentColor
+				end
+				worldEventPill.Visible = true
+			else
+				worldEventPill.Visible = false
 			end
-			worldEventPill.Visible = true
-		else
-			worldEventPill.Visible = false
-		end
-		_layoutTopBanners()
-	end)
+			_layoutTopBanners()
+		end)
 
 	local cannonBarTweenInfo = TweenInfo.new(0.18, Enum.EasingStyle.Quad, Enum.EasingDirection.Out)
 	local mortarPulseTween: Tween? = nil
-	local function _updateCannonPill(refs: CannonPillRefs, prefix: string, hp: number, maxHp: number, alive: boolean): ()
+	local function _updateCannonPill(
+		refs: CannonPillRefs,
+		prefix: string,
+		hp: number,
+		maxHp: number,
+		alive: boolean
+	): ()
 		if alive then
 			local ratio = math.clamp(hp / math.max(1, maxHp), 0, 1)
 			local pct = math.clamp(math.round(ratio * 100), 0, 100)
@@ -4355,7 +5019,8 @@ function MainHud.init(
 			refs.fill.BackgroundTransparency = 0.18
 			refs.stroke.Color = Color3.fromRGB(245, 118, 48)
 			refs.stroke.Transparency = 0.18
-			TweenService:Create(refs.fill, cannonBarTweenInfo, { Size = UDim2.fromScale(ratio, 1) }):Play()
+			TweenService:Create(refs.fill, cannonBarTweenInfo, { Size = UDim2.fromScale(ratio, 1) })
+				:Play()
 		else
 			refs.label.Text = string.format("%s [ZERSTÖRT]", prefix)
 			refs.label.TextColor3 = Color3.fromRGB(186, 134, 140)
@@ -4363,41 +5028,63 @@ function MainHud.init(
 			refs.fill.BackgroundTransparency = 0.35
 			refs.stroke.Color = Color3.fromRGB(115, 76, 82)
 			refs.stroke.Transparency = 0.35
-			TweenService:Create(refs.fill, cannonBarTweenInfo, { Size = UDim2.fromScale(1, 1) }):Play()
+			TweenService:Create(refs.fill, cannonBarTweenInfo, { Size = UDim2.fromScale(1, 1) })
+				:Play()
 		end
 	end
 
-	Remotes.get("CannonStateSync").OnClientEvent:Connect(function(payload: Remotes.CannonStatePayload)
-		if type(payload) ~= "table" then
-			return
-		end
-		_updateCannonPill(leftCannonPill, "L-KANONE", payload.leftHp or 0, payload.leftMaxHp or 1, payload.leftAlive == true)
-		_updateCannonPill(rightCannonPill, "R-KANONE", payload.rightHp or 0, payload.rightMaxHp or 1, payload.rightAlive == true)
-
-		local mortarDisabled = payload.mortarDisabled == true
-		leftCannonPill.frame.Visible = not mortarDisabled
-		rightCannonPill.frame.Visible = not mortarDisabled
-		mortarDisabledPill.Visible = mortarDisabled
-
-		if mortarDisabled then
-			if not mortarPulseTween then
-				mortarDisabledStroke.Transparency = 0.08
-				local tw = TweenService:Create(
-					mortarDisabledStroke,
-					TweenInfo.new(0.9, Enum.EasingStyle.Sine, Enum.EasingDirection.InOut, -1, true),
-					{ Transparency = 0.42 }
-				)
-				mortarPulseTween = tw
-				tw:Play()
+	Remotes.get("CannonStateSync").OnClientEvent
+		:Connect(function(payload: Remotes.CannonStatePayload)
+			if type(payload) ~= "table" then
+				return
 			end
-		elseif mortarPulseTween then
-			mortarPulseTween:Cancel()
-			mortarPulseTween = nil
-		end
-	end)
+			_updateCannonPill(
+				leftCannonPill,
+				"L-KANONE",
+				payload.leftHp or 0,
+				payload.leftMaxHp or 1,
+				payload.leftAlive == true
+			)
+			_updateCannonPill(
+				rightCannonPill,
+				"R-KANONE",
+				payload.rightHp or 0,
+				payload.rightMaxHp or 1,
+				payload.rightAlive == true
+			)
 
-	local overloadRevealTweenInfo = TweenInfo.new(0.18, Enum.EasingStyle.Quad, Enum.EasingDirection.Out)
-	local overloadBarTweenInfo = TweenInfo.new(0.15, Enum.EasingStyle.Quad, Enum.EasingDirection.Out)
+			local mortarDisabled = payload.mortarDisabled == true
+			leftCannonPill.frame.Visible = not mortarDisabled
+			rightCannonPill.frame.Visible = not mortarDisabled
+			mortarDisabledPill.Visible = mortarDisabled
+
+			if mortarDisabled then
+				if not mortarPulseTween then
+					mortarDisabledStroke.Transparency = 0.08
+					local tw = TweenService:Create(
+						mortarDisabledStroke,
+						TweenInfo.new(
+							0.9,
+							Enum.EasingStyle.Sine,
+							Enum.EasingDirection.InOut,
+							-1,
+							true
+						),
+						{ Transparency = 0.42 }
+					)
+					mortarPulseTween = tw
+					tw:Play()
+				end
+			elseif mortarPulseTween then
+				mortarPulseTween:Cancel()
+				mortarPulseTween = nil
+			end
+		end)
+
+	local overloadRevealTweenInfo =
+		TweenInfo.new(0.18, Enum.EasingStyle.Quad, Enum.EasingDirection.Out)
+	local overloadBarTweenInfo =
+		TweenInfo.new(0.15, Enum.EasingStyle.Quad, Enum.EasingDirection.Out)
 	local overloadVisible = false
 	local overloadVisibilityToken = 0
 	local overloadPulseTween: Tween? = nil
@@ -4435,13 +5122,22 @@ function MainHud.init(
 			overloadPhasePill.Visible = true
 			_layoutTopBanners()
 
-			local tScale = TweenService:Create(overloadPhaseScale, overloadRevealTweenInfo, { Scale = 1 })
-			local tBg = TweenService:Create(overloadPhasePill, overloadRevealTweenInfo, { BackgroundTransparency = 0.1 })
+			local tScale =
+				TweenService:Create(overloadPhaseScale, overloadRevealTweenInfo, { Scale = 1 })
+			local tBg = TweenService:Create(
+				overloadPhasePill,
+				overloadRevealTweenInfo,
+				{ BackgroundTransparency = 0.1 }
+			)
 			local tLbl = TweenService:Create(overloadPhaseLabel, overloadRevealTweenInfo, {
 				TextTransparency = 0,
 				TextStrokeTransparency = 0.55,
 			})
-			local tStroke = TweenService:Create(overloadPhaseStroke, overloadRevealTweenInfo, { Transparency = 0.05 })
+			local tStroke = TweenService:Create(
+				overloadPhaseStroke,
+				overloadRevealTweenInfo,
+				{ Transparency = 0.05 }
+			)
 			table.insert(overloadRevealTweens, tScale)
 			table.insert(overloadRevealTweens, tBg)
 			table.insert(overloadRevealTweens, tLbl)
@@ -4451,7 +5147,11 @@ function MainHud.init(
 			tLbl:Play()
 			tStroke:Play()
 			if overloadVentFill.Visible then
-				local tFill = TweenService:Create(overloadVentFill, overloadRevealTweenInfo, { BackgroundTransparency = 0.14 })
+				local tFill = TweenService:Create(
+					overloadVentFill,
+					overloadRevealTweenInfo,
+					{ BackgroundTransparency = 0.14 }
+				)
 				table.insert(overloadRevealTweens, tFill)
 				tFill:Play()
 			end
@@ -4461,7 +5161,13 @@ function MainHud.init(
 					overloadPhaseStroke.Transparency = 0.05
 					local pulse = TweenService:Create(
 						overloadPhaseStroke,
-						TweenInfo.new(0.75, Enum.EasingStyle.Sine, Enum.EasingDirection.InOut, -1, true),
+						TweenInfo.new(
+							0.75,
+							Enum.EasingStyle.Sine,
+							Enum.EasingDirection.InOut,
+							-1,
+							true
+						),
 						{ Transparency = 0.48 }
 					)
 					overloadPulseTween = pulse
@@ -4469,13 +5175,22 @@ function MainHud.init(
 				end
 			end)
 		else
-			local tScale = TweenService:Create(overloadPhaseScale, overloadRevealTweenInfo, { Scale = 0.9 })
-			local tBg = TweenService:Create(overloadPhasePill, overloadRevealTweenInfo, { BackgroundTransparency = 1 })
+			local tScale =
+				TweenService:Create(overloadPhaseScale, overloadRevealTweenInfo, { Scale = 0.9 })
+			local tBg = TweenService:Create(
+				overloadPhasePill,
+				overloadRevealTweenInfo,
+				{ BackgroundTransparency = 1 }
+			)
 			local tLbl = TweenService:Create(overloadPhaseLabel, overloadRevealTweenInfo, {
 				TextTransparency = 1,
 				TextStrokeTransparency = 1,
 			})
-			local tStroke = TweenService:Create(overloadPhaseStroke, overloadRevealTweenInfo, { Transparency = 1 })
+			local tStroke = TweenService:Create(
+				overloadPhaseStroke,
+				overloadRevealTweenInfo,
+				{ Transparency = 1 }
+			)
 			table.insert(overloadRevealTweens, tScale)
 			table.insert(overloadRevealTweens, tBg)
 			table.insert(overloadRevealTweens, tLbl)
@@ -4485,7 +5200,11 @@ function MainHud.init(
 			tLbl:Play()
 			tStroke:Play()
 			if overloadVentFill.Visible then
-				local tFill = TweenService:Create(overloadVentFill, overloadRevealTweenInfo, { BackgroundTransparency = 1 })
+				local tFill = TweenService:Create(
+					overloadVentFill,
+					overloadRevealTweenInfo,
+					{ BackgroundTransparency = 1 }
+				)
 				table.insert(overloadRevealTweens, tFill)
 				tFill:Play()
 			end
@@ -4501,8 +5220,10 @@ function MainHud.init(
 		end
 	end
 
-	local overheatPopTweenInfo = TweenInfo.new(0.22, Enum.EasingStyle.Back, Enum.EasingDirection.Out)
-	local overheatFadeTweenInfo = TweenInfo.new(0.18, Enum.EasingStyle.Quad, Enum.EasingDirection.Out)
+	local overheatPopTweenInfo =
+		TweenInfo.new(0.22, Enum.EasingStyle.Back, Enum.EasingDirection.Out)
+	local overheatFadeTweenInfo =
+		TweenInfo.new(0.18, Enum.EasingStyle.Quad, Enum.EasingDirection.Out)
 	local overheatVisible = false
 	local overheatVisibilityToken = 0
 	local overheatPulseTween: Tween? = nil
@@ -4541,13 +5262,22 @@ function MainHud.init(
 				_layoutFinisherBanner()
 			end
 
-			local tScale = TweenService:Create(overheatZoneScale, overheatPopTweenInfo, { Scale = 1 })
-			local tBg = TweenService:Create(overheatZonePill, overheatFadeTweenInfo, { BackgroundTransparency = 0.1 })
+			local tScale =
+				TweenService:Create(overheatZoneScale, overheatPopTweenInfo, { Scale = 1 })
+			local tBg = TweenService:Create(
+				overheatZonePill,
+				overheatFadeTweenInfo,
+				{ BackgroundTransparency = 0.1 }
+			)
 			local tLbl = TweenService:Create(overheatZoneLabel, overheatFadeTweenInfo, {
 				TextTransparency = 0,
 				TextStrokeTransparency = 0.5,
 			})
-			local tStroke = TweenService:Create(overheatZoneStroke, overheatFadeTweenInfo, { Transparency = 0.05 })
+			local tStroke = TweenService:Create(
+				overheatZoneStroke,
+				overheatFadeTweenInfo,
+				{ Transparency = 0.05 }
+			)
 			table.insert(overheatRevealTweens, tScale)
 			table.insert(overheatRevealTweens, tBg)
 			table.insert(overheatRevealTweens, tLbl)
@@ -4562,7 +5292,13 @@ function MainHud.init(
 					overheatZoneStroke.Transparency = 0.05
 					local pulse = TweenService:Create(
 						overheatZoneStroke,
-						TweenInfo.new(0.75, Enum.EasingStyle.Sine, Enum.EasingDirection.InOut, -1, true),
+						TweenInfo.new(
+							0.75,
+							Enum.EasingStyle.Sine,
+							Enum.EasingDirection.InOut,
+							-1,
+							true
+						),
 						{ Transparency = 0.45 }
 					)
 					overheatPulseTween = pulse
@@ -4570,13 +5306,19 @@ function MainHud.init(
 				end
 			end)
 		else
-			local tScale = TweenService:Create(overheatZoneScale, overheatFadeTweenInfo, { Scale = 0.88 })
-			local tBg = TweenService:Create(overheatZonePill, overheatFadeTweenInfo, { BackgroundTransparency = 1 })
+			local tScale =
+				TweenService:Create(overheatZoneScale, overheatFadeTweenInfo, { Scale = 0.88 })
+			local tBg = TweenService:Create(
+				overheatZonePill,
+				overheatFadeTweenInfo,
+				{ BackgroundTransparency = 1 }
+			)
 			local tLbl = TweenService:Create(overheatZoneLabel, overheatFadeTweenInfo, {
 				TextTransparency = 1,
 				TextStrokeTransparency = 1,
 			})
-			local tStroke = TweenService:Create(overheatZoneStroke, overheatFadeTweenInfo, { Transparency = 1 })
+			local tStroke =
+				TweenService:Create(overheatZoneStroke, overheatFadeTweenInfo, { Transparency = 1 })
 			table.insert(overheatRevealTweens, tScale)
 			table.insert(overheatRevealTweens, tBg)
 			table.insert(overheatRevealTweens, tLbl)
@@ -4600,49 +5342,52 @@ function MainHud.init(
 		end
 	end
 
-	Remotes.get("OverloadPhaseState").OnClientEvent:Connect(function(payload: Remotes.OverloadPhasePayload)
-		if type(payload) ~= "table" then
-			return
-		end
-
-		local isActive = payload.active == true
-		_setOverheatZonePillVisible(isActive)
-		if not isActive then
-			_setOverloadPillVisible(false)
-			return
-		end
-
-		if payload.ventOpen == true then
-			local remSec = math.max(0, math.ceil(payload.ventRemaining or 0))
-			overloadPhaseLabel.Text = string.format(
-				"⚡ OVERLOAD-PHASE · 3× HITZEVENT OFFEN (%ds) — JETZT SCHNEIDEN!",
-				remSec
-			)
-			local ventRatio = math.clamp((payload.ventHp or 0) / math.max(1, payload.ventMaxHp or 1), 0, 1)
-			overloadVentFill.BackgroundTransparency = 0.14
-			if not overloadVentFill.Visible then
-				overloadVentFill.Size = UDim2.fromScale(ventRatio, 1)
-				overloadVentFill.Visible = true
-			else
-				TweenService:Create(
-					overloadVentFill,
-					overloadBarTweenInfo,
-					{ Size = UDim2.fromScale(ventRatio, 1) }
-				):Play()
+	Remotes.get("OverloadPhaseState").OnClientEvent
+		:Connect(function(payload: Remotes.OverloadPhasePayload)
+			if type(payload) ~= "table" then
+				return
 			end
-		elseif payload.geyserActive == true then
-			overloadPhaseLabel.Text = "◈ OVERLOAD-PHASE · DAMPFGEYSIRE AKTIV — NUTZE DEN KATAPULT-BOOST!"
-			overloadVentFill.Visible = false
-		elseif payload.geyserTelegraph == true then
-			overloadPhaseLabel.Text = "⚡ OVERLOAD-PHASE · GEYSIRE ZÜNDEN GLEICH!"
-			overloadVentFill.Visible = false
-		else
-			overloadPhaseLabel.Text = "⚡ OVERLOAD-PHASE (<40%) — HITZEVENT & GEYSIRE AKTIV!"
-			overloadVentFill.Visible = false
-		end
 
-		_setOverloadPillVisible(true)
-	end)
+			local isActive = payload.active == true
+			_setOverheatZonePillVisible(isActive)
+			if not isActive then
+				_setOverloadPillVisible(false)
+				return
+			end
+
+			if payload.ventOpen == true then
+				local remSec = math.max(0, math.ceil(payload.ventRemaining or 0))
+				overloadPhaseLabel.Text = string.format(
+					"⚡ OVERLOAD-PHASE · 3× HITZEVENT OFFEN (%ds) — JETZT SCHNEIDEN!",
+					remSec
+				)
+				local ventRatio =
+					math.clamp((payload.ventHp or 0) / math.max(1, payload.ventMaxHp or 1), 0, 1)
+				overloadVentFill.BackgroundTransparency = 0.14
+				if not overloadVentFill.Visible then
+					overloadVentFill.Size = UDim2.fromScale(ventRatio, 1)
+					overloadVentFill.Visible = true
+				else
+					TweenService:Create(
+						overloadVentFill,
+						overloadBarTweenInfo,
+						{ Size = UDim2.fromScale(ventRatio, 1) }
+					):Play()
+				end
+			elseif payload.geyserActive == true then
+				overloadPhaseLabel.Text =
+					"◈ OVERLOAD-PHASE · DAMPFGEYSIRE AKTIV — NUTZE DEN KATAPULT-BOOST!"
+				overloadVentFill.Visible = false
+			elseif payload.geyserTelegraph == true then
+				overloadPhaseLabel.Text = "⚡ OVERLOAD-PHASE · GEYSIRE ZÜNDEN GLEICH!"
+				overloadVentFill.Visible = false
+			else
+				overloadPhaseLabel.Text = "⚡ OVERLOAD-PHASE (<40%) — HITZEVENT & GEYSIRE AKTIV!"
+				overloadVentFill.Visible = false
+			end
+
+			_setOverloadPillVisible(true)
+		end)
 
 	local staggerToken = 0
 	local staggerPopTween: Tween? = nil
@@ -4661,7 +5406,9 @@ function MainHud.init(
 			staggerFillTween = nil
 		end
 		breachLinkEndsAt = 0
-		local changed = titanStaggerBar.Visible or breachLinkPill.Visible or railgunOverchargePill.Visible
+		local changed = titanStaggerBar.Visible
+			or breachLinkPill.Visible
+			or railgunOverchargePill.Visible
 		titanStaggerBar.Visible = false
 		titanStaggerScale.Scale = 1
 		breachLinkPill.Visible = false
@@ -4742,24 +5489,27 @@ function MainHud.init(
 	end
 
 	_syncSynergyOverdriveFromWorkspace()
-	Workspace:GetAttributeChangedSignal("SynergyOverdriveUntil"):Connect(_syncSynergyOverdriveFromWorkspace)
+	Workspace:GetAttributeChangedSignal("SynergyOverdriveUntil")
+		:Connect(_syncSynergyOverdriveFromWorkspace)
 
 	local function _hookTitanShieldStateRemote(remote: Instance?): ()
 		if remote and remote:IsA("RemoteEvent") then
-			remote.OnClientEvent:Connect(function(payload: { shieldBreakActive: boolean?, shieldBreakUntil: number? })
-				if type(payload) ~= "table" then
-					return
-				end
-				if type(payload.shieldBreakUntil) == "number" then
-					_applyShieldBreakUntil(payload.shieldBreakUntil)
-				elseif type(payload.shieldBreakActive) == "boolean" then
-					if payload.shieldBreakActive then
-						_applyShieldBreakUntil(Workspace:GetServerTimeNow() + 6.0)
-					else
-						_applyShieldBreakUntil(nil)
+			remote.OnClientEvent:Connect(
+				function(payload: { shieldBreakActive: boolean?, shieldBreakUntil: number? })
+					if type(payload) ~= "table" then
+						return
+					end
+					if type(payload.shieldBreakUntil) == "number" then
+						_applyShieldBreakUntil(payload.shieldBreakUntil)
+					elseif type(payload.shieldBreakActive) == "boolean" then
+						if payload.shieldBreakActive then
+							_applyShieldBreakUntil(Workspace:GetServerTimeNow() + 6.0)
+						else
+							_applyShieldBreakUntil(nil)
+						end
 					end
 				end
-			end)
+			)
 		end
 	end
 	local remotesFolder = ReplicatedStorage:FindFirstChild("Remotes")
@@ -4805,90 +5555,94 @@ function MainHud.init(
 				synergyOverdriveLabel.Text = "⚡ SYNERGY OVERDRIVE +25%"
 				synergyOverdrivePill.Visible = false
 			else
-				synergyOverdriveLabel.Text = string.format("⚡ SYNERGY OVERDRIVE +25%% (%.1fs)", remaining)
+				synergyOverdriveLabel.Text =
+					string.format("⚡ SYNERGY OVERDRIVE +25%% (%.1fs)", remaining)
 			end
 		end
 	end)
 
-	Remotes.get("TitanStaggerState").OnClientEvent:Connect(function(payload: Remotes.TitanStaggerPayload)
-		if type(payload) ~= "table" then
-			return
-		end
-		staggerToken += 1
-		local myToken = staggerToken
+	Remotes.get("TitanStaggerState").OnClientEvent
+		:Connect(function(payload: Remotes.TitanStaggerPayload)
+			if type(payload) ~= "table" then
+				return
+			end
+			staggerToken += 1
+			local myToken = staggerToken
 
-		if staggerPopTween then
-			staggerPopTween:Cancel()
-			staggerPopTween = nil
-		end
-		if staggerFillTween then
-			staggerFillTween:Cancel()
-			staggerFillTween = nil
-		end
+			if staggerPopTween then
+				staggerPopTween:Cancel()
+				staggerPopTween = nil
+			end
+			if staggerFillTween then
+				staggerFillTween:Cancel()
+				staggerFillTween = nil
+			end
 
-		if payload.active == true then
-			breachLinkPill.Visible = false
-			breachLinkEndsAt = 0
+			if payload.active == true then
+				breachLinkPill.Visible = false
+				breachLinkEndsAt = 0
 
-			local duration = math.clamp(payload.duration or 3.0, 0.5, 15.0)
-			local mult = if type(payload.multiplier) == "number" and payload.multiplier > 1
-				then payload.multiplier
-				else 1.5
-			local coopSuffix = if payload.isCoop == true then " [CO-OP]" else ""
-			titanStaggerLabel.Text = string.format("⚡ TITAN STAGGERED — %.1f× SCHADEN!%s", mult, coopSuffix)
-			titanStaggerFill.Size = UDim2.fromScale(1, 1)
-			titanStaggerScale.Scale = 1.12
-			titanStaggerBar.Visible = true
-			railgunOverchargePill.Visible = true
+				local duration = math.clamp(payload.duration or 3.0, 0.5, 15.0)
+				local mult = if type(payload.multiplier) == "number"
+						and payload.multiplier > 1
+					then payload.multiplier
+					else 1.5
+				local coopSuffix = if payload.isCoop == true then " [CO-OP]" else ""
+				titanStaggerLabel.Text =
+					string.format("⚡ TITAN STAGGERED — %.1f× SCHADEN!%s", mult, coopSuffix)
+				titanStaggerFill.Size = UDim2.fromScale(1, 1)
+				titanStaggerScale.Scale = 1.12
+				titanStaggerBar.Visible = true
+				railgunOverchargePill.Visible = true
+				_layoutTopBanners()
+				_layoutBottomPills()
+
+				local popTw = TweenService:Create(
+					titanStaggerScale,
+					TweenInfo.new(0.22, Enum.EasingStyle.Back, Enum.EasingDirection.Out),
+					{ Scale = 1 }
+				)
+				staggerPopTween = popTw
+				popTw:Play()
+
+				local fillTw = TweenService:Create(
+					titanStaggerFill,
+					TweenInfo.new(duration, Enum.EasingStyle.Linear),
+					{ Size = UDim2.fromScale(0, 1) }
+				)
+				staggerFillTween = fillTw
+				fillTw:Play()
+
+				task.delay(duration, function()
+					if staggerToken == myToken and titanStaggerBar.Visible then
+						titanStaggerBar.Visible = false
+						titanStaggerScale.Scale = 1
+						railgunOverchargePill.Visible = false
+						staggerFillTween = nil
+						_layoutTopBanners()
+						_layoutBottomPills()
+					end
+				end)
+				return
+			end
+
+			titanStaggerBar.Visible = false
+			titanStaggerScale.Scale = 1
+			railgunOverchargePill.Visible = false
+			if payload.linkCount == 1 then
+				local linkDur = math.clamp(payload.duration or 3.5, 0.5, 15.0)
+				breachLinkDuration = linkDur
+				breachLinkEndsAt = os.clock() + linkDur
+				breachLinkLabel.Text = string.format("⚡ BREACH LINK — 1/2 (%.1fs)", linkDur)
+				breachLinkFill.Size = UDim2.fromScale(1, 1)
+				breachLinkPill.Visible = true
+			else
+				breachLinkEndsAt = 0
+				breachLinkPill.Visible = false
+			end
 			_layoutTopBanners()
 			_layoutBottomPills()
-
-			local popTw = TweenService:Create(
-				titanStaggerScale,
-				TweenInfo.new(0.22, Enum.EasingStyle.Back, Enum.EasingDirection.Out),
-				{ Scale = 1 }
-			)
-			staggerPopTween = popTw
-			popTw:Play()
-
-			local fillTw = TweenService:Create(
-				titanStaggerFill,
-				TweenInfo.new(duration, Enum.EasingStyle.Linear),
-				{ Size = UDim2.fromScale(0, 1) }
-			)
-			staggerFillTween = fillTw
-			fillTw:Play()
-
-			task.delay(duration, function()
-				if staggerToken == myToken and titanStaggerBar.Visible then
-					titanStaggerBar.Visible = false
-					titanStaggerScale.Scale = 1
-					railgunOverchargePill.Visible = false
-					staggerFillTween = nil
-					_layoutTopBanners()
-					_layoutBottomPills()
-				end
-			end)
-			return
-		end
-
-		titanStaggerBar.Visible = false
-		titanStaggerScale.Scale = 1
-		railgunOverchargePill.Visible = false
-		if payload.linkCount == 1 then
-			local linkDur = math.clamp(payload.duration or 3.5, 0.5, 15.0)
-			breachLinkDuration = linkDur
-			breachLinkEndsAt = os.clock() + linkDur
-			breachLinkLabel.Text = string.format("⚡ BREACH LINK — 1/2 (%.1fs)", linkDur)
-			breachLinkFill.Size = UDim2.fromScale(1, 1)
-			breachLinkPill.Visible = true
-		else
-			breachLinkEndsAt = 0
-			breachLinkPill.Visible = false
-		end
-		_layoutTopBanners()
-		_layoutBottomPills()
-	end)
+		end)
 
 	Remotes.get("TitanStateSync").OnClientEvent:Connect(function(payload: Remotes.TitanStatePayload)
 		cannonSubBarRow.Visible = payload.active
@@ -4913,15 +5667,25 @@ function MainHud.init(
 				{ Size = UDim2.fromScale(math.clamp(payload.integrityPercent / 100, 0, 1), 1) }
 			):Play()
 			if payload.collapseCountdown > 0 then
-				titanLabel.Text = string.format("EINSTURZ IN %ds! (%s)", payload.collapseCountdown, payload.titanName)
+				titanLabel.Text = string.format(
+					"EINSTURZ IN %ds! (%s)",
+					payload.collapseCountdown,
+					payload.titanName
+				)
 				titanLabel.TextColor3 = UiTheme.COLORS.RED
 				titanBarFill.BackgroundColor3 = UiTheme.COLORS.RED
 			elseif payload.coreExposed then
-				titanLabel.Text = string.format("CORE EXPOSED! %s [%s]", payload.titanName, payload.rarityLabel)
+				titanLabel.Text =
+					string.format("CORE EXPOSED! %s [%s]", payload.titanName, payload.rarityLabel)
 				titanLabel.TextColor3 = UiTheme.COLORS.CYAN
 				titanBarFill.BackgroundColor3 = UiTheme.COLORS.CYAN
 			else
-				titanLabel.Text = string.format("%s [%s] — %d%%", payload.titanName, payload.rarityLabel, payload.integrityPercent)
+				titanLabel.Text = string.format(
+					"%s [%s] — %d%%",
+					payload.titanName,
+					payload.rarityLabel,
+					payload.integrityPercent
+				)
 				titanLabel.TextColor3 = UiTheme.COLORS.TEXT_MAIN
 				titanBarFill.BackgroundColor3 = UiTheme.COLORS.OCHRE
 			end
@@ -4932,7 +5696,10 @@ function MainHud.init(
 		end
 
 		if payload.acidRising then
-			alarmBanner.Text = string.format("SÄURE STEIGT (Y=%.1f)! HOCH AUF GERÜSTE / ZIPLINES!", payload.acidLevel)
+			alarmBanner.Text = string.format(
+				"SÄURE STEIGT (Y=%.1f)! HOCH AUF GERÜSTE / ZIPLINES!",
+				payload.acidLevel
+			)
 			alarmBanner.BackgroundColor3 = Color3.fromRGB(35, 130, 45)
 			alarmBanner.Visible = true
 		elseif payload.coreExposed then
@@ -4943,265 +5710,275 @@ function MainHud.init(
 			alarmBanner.Visible = false
 		end
 		_layoutTopBanners()
-	end)
-
-	;(function()
+	end);
+	(function()
 		local _activeExternalBannerCount = 0
 		local _tutorialDesiredVisible: boolean? = nil
-	local _suppressTutorialHook = false
+		local _suppressTutorialHook = false
 
-	local function _getTutorialBanner(): GuiObject?
-		local tutGui = playerGui:FindFirstChild("ScrapTitanTutorialGui")
-		local banner = if tutGui then tutGui:FindFirstChild("TutorialBanner") else nil
-		if banner and banner:IsA("GuiObject") then
-			return banner
-		end
-		return nil
-	end
-
-	local function _syncTutorialBannerForExternalOverlay(): ()
-		local tutBanner = _getTutorialBanner()
-		if not tutBanner then
-			return
-		end
-		if _activeExternalBannerCount > 0 then
-			if _tutorialDesiredVisible == nil then
-				_tutorialDesiredVisible = tutBanner.Visible
+		local function _getTutorialBanner(): GuiObject?
+			local tutGui = playerGui:FindFirstChild("ScrapTitanTutorialGui")
+			local banner = if tutGui then tutGui:FindFirstChild("TutorialBanner") else nil
+			if banner and banner:IsA("GuiObject") then
+				return banner
 			end
-			if tutBanner.Visible then
-				_suppressTutorialHook = true
-				tutBanner.Visible = false
-				_suppressTutorialHook = false
-			end
-		else
-			if _tutorialDesiredVisible ~= nil then
-				local restoreVisible = _tutorialDesiredVisible
-				_tutorialDesiredVisible = nil
-				if tutBanner.Visible ~= restoreVisible then
-					_suppressTutorialHook = true
-					tutBanner.Visible = restoreVisible
-					_suppressTutorialHook = false
-				end
-			end
-		end
-		if _onViewportResize then
-			_onViewportResize()
-		end
-	end
-
-	local function _computeSafeBossIntroY(): number
-		local topInset = if screenGui.AbsolutePosition.Y > 0 then screenGui.AbsolutePosition.Y else 58
-		local hudBottom = if cannonSubBarRow.Visible then 80 else 54
-		if mutatorBadgePill.Visible then
-			hudBottom += 24
-		end
-		if titanStaggerBar.Visible then
-			hudBottom += 30
-		elseif breachLinkPill.Visible then
-			hudBottom += 26
-		end
-		if titanShieldPill.Visible then
-			hudBottom += 28
-		end
-		if overloadPhasePill.Visible then
-			hudBottom += 28
-		end
-		if alarmBanner.Visible then
-			hudBottom += 30
-		end
-		if worldEventPill.Visible then
-			hudBottom += 28
-		end
-		if _magneticSurgeBanner and _magneticSurgeBanner.Visible then
-			if _magneticSurgeBanner.Position.X.Offset < 100 then
-				hudBottom += 28
-			else
-				hudBottom = math.max(hudBottom, _magneticSurgeBanner.Position.Y.Offset + 28)
-			end
-		end
-		if _endgameAttackBanner and _endgameAttackBanner.Visible then
-			if _endgameAttackBanner.Position.X.Offset < 100 then
-				hudBottom += 28
-			else
-				hudBottom = math.max(hudBottom, _endgameAttackBanner.Position.Y.Offset + 28)
-			end
-		end
-		if _bossRushBanner and _bossRushBanner.Visible then
-			if _bossRushBanner.Position.X.Offset < 100 then
-				hudBottom += 28
-			else
-				hudBottom = math.max(hudBottom, _bossRushBanner.Position.Y.Offset + 28)
-			end
-		end
-		if _finisherChainBadge and _finisherChainBadge.Visible then
-			if _finisherChainBadge.Position.X.Offset < 100 then
-				hudBottom += 28
-			else
-				hudBottom = math.max(hudBottom, _finisherChainBadge.Position.Y.Offset + 28)
-			end
-		end
-		local comboBanner = screenGui:FindFirstChild("ComboBannerPill")
-		if comboBanner and comboBanner:IsA("GuiObject") and comboBanner.Visible and comboBanner.Position.X.Offset == -170 then
-			hudBottom = math.max(hudBottom, comboBanner.Position.Y.Offset + 48)
-		end
-		return math.max(178, topInset + hudBottom + 8)
-	end
-
-	local function _hookFeedbackBanner(banner: Instance): ()
-		if not banner:IsA("Frame") then
-			return
-		end
-		-- Global banners from FeedbackController.showGlobalBanner are 440x66 Frames
-		if banner.Size.X.Offset < 360 or banner.Size.Y.Offset < 50 then
-			return
-		end
-		_activeExternalBannerCount += 1
-		_syncTutorialBannerForExternalOverlay()
-
-		local safeY = _computeSafeBossIntroY()
-		local isExiting = false
-		task.defer(function()
-			if banner.Parent and not isExiting then
-				TweenService:Create(
-					banner,
-					TweenInfo.new(0.35, Enum.EasingStyle.Back, Enum.EasingDirection.Out),
-					{ Position = UDim2.new(0.5, 0, 0, safeY) }
-				):Play()
-			end
-		end)
-
-		banner:GetPropertyChangedSignal("Position"):Connect(function()
-			if isExiting then
-				return
-			end
-			local yOff = banner.Position.Y.Offset
-			if yOff < -20 then
-				-- Exit tween started by FeedbackController
-				isExiting = true
-			end
-		end)
-
-		banner.AncestryChanged:Connect(function(_, parent)
-			if not parent then
-				_activeExternalBannerCount = math.max(0, _activeExternalBannerCount - 1)
-				_syncTutorialBannerForExternalOverlay()
-			end
-		end)
-	end
-
-	local function _hookFeedbackGui(gui: Instance): ()
-		if gui.Name ~= "ScrapTitanFeedbackGui" then
-			return
-		end
-		for _, child in ipairs(gui:GetChildren()) do
-			_hookFeedbackBanner(child)
-		end
-		gui.ChildAdded:Connect(_hookFeedbackBanner)
-	end
-
-	local function _hookBossIntroContainer(container: Instance): ()
-		if container.Name ~= "BossIntroContainer" then
-			return
-		end
-		_activeExternalBannerCount += 1
-		_syncTutorialBannerForExternalOverlay()
-
-		local titleGroup = container:FindFirstChild("BossTitleGroup")
-		if titleGroup and titleGroup:IsA("GuiObject") then
-			local _, guiHeight = _getGuiMetrics()
-			local topInset = if screenGui.AbsolutePosition.Y > 0 then screenGui.AbsolutePosition.Y else 58
-			local vpHeight = topInset + guiHeight
-			local safeY = _computeSafeBossIntroY()
-			local bottomLimitY = math.max(safeY + 64, vpHeight - 98)
-			local availableH = bottomLimitY - safeY
-			local groupScale = if availableH < 114 then math.clamp(availableH / 118, 0.52, 1) else 1
-			if groupScale < 1 then
-				local existingScale = titleGroup:FindFirstChildOfClass("UIScale")
-				local uiS = if existingScale then existingScale else Instance.new("UIScale")
-				uiS.Scale = groupScale
-				uiS.Parent = titleGroup
-			end
-			local halfH = math.ceil(57 * groupScale)
-			local minCenterY = safeY + halfH
-			local maxCenterY = math.max(minCenterY, bottomLimitY - halfH)
-			local idealCenterY = math.round(0.36 * vpHeight)
-			local targetCenterY = math.clamp(idealCenterY, minCenterY, maxCenterY)
-			if targetCenterY ~= idealCenterY or groupScale < 1 then
-				titleGroup.Position = UDim2.new(0.5, 0, 0, targetCenterY)
-			end
+			return nil
 		end
 
-		container.AncestryChanged:Connect(function(_, parent)
-			if not parent then
-				_activeExternalBannerCount = math.max(0, _activeExternalBannerCount - 1)
-				_syncTutorialBannerForExternalOverlay()
-			end
-		end)
-	end
-
-	local function _hookBossIntroGui(gui: Instance): ()
-		if gui.Name ~= "ScrapTitanBossIntroGui" then
-			return
-		end
-		for _, child in ipairs(gui:GetChildren()) do
-			_hookBossIntroContainer(child)
-		end
-		gui.ChildAdded:Connect(_hookBossIntroContainer)
-	end
-
-	local function _hookTutorialBanner(banner: Instance): ()
-		if not banner:IsA("GuiObject") then
-			return
-		end
-		banner:GetPropertyChangedSignal("Visible"):Connect(function()
-			if _suppressTutorialHook then
+		local function _syncTutorialBannerForExternalOverlay(): ()
+			local tutBanner = _getTutorialBanner()
+			if not tutBanner then
 				return
 			end
 			if _activeExternalBannerCount > 0 then
-				_tutorialDesiredVisible = banner.Visible
-				if banner.Visible then
+				if _tutorialDesiredVisible == nil then
+					_tutorialDesiredVisible = tutBanner.Visible
+				end
+				if tutBanner.Visible then
 					_suppressTutorialHook = true
-					banner.Visible = false
+					tutBanner.Visible = false
 					_suppressTutorialHook = false
 				end
-				return
+			else
+				if _tutorialDesiredVisible ~= nil then
+					local restoreVisible = _tutorialDesiredVisible
+					_tutorialDesiredVisible = nil
+					if tutBanner.Visible ~= restoreVisible then
+						_suppressTutorialHook = true
+						tutBanner.Visible = restoreVisible
+						_suppressTutorialHook = false
+					end
+				end
 			end
 			if _onViewportResize then
 				_onViewportResize()
 			end
-		end)
-		if _activeExternalBannerCount > 0 then
-			_syncTutorialBannerForExternalOverlay()
 		end
-	end
 
-	local function _hookTutorialGui(gui: Instance): ()
-		if gui.Name ~= "ScrapTitanTutorialGui" then
-			return
-		end
-		local existingBanner = gui:FindFirstChild("TutorialBanner")
-		if existingBanner then
-			_hookTutorialBanner(existingBanner)
-		end
-		gui.ChildAdded:Connect(function(child)
-			if child.Name == "TutorialBanner" then
-				_hookTutorialBanner(child)
+		local function _computeSafeBossIntroY(): number
+			local topInset = if screenGui.AbsolutePosition.Y > 0
+				then screenGui.AbsolutePosition.Y
+				else 58
+			local hudBottom = if cannonSubBarRow.Visible then 80 else 54
+			if mutatorBadgePill.Visible then
+				hudBottom += 24
 			end
-		end)
-	end
+			if titanStaggerBar.Visible then
+				hudBottom += 30
+			elseif breachLinkPill.Visible then
+				hudBottom += 26
+			end
+			if titanShieldPill.Visible then
+				hudBottom += 28
+			end
+			if overloadPhasePill.Visible then
+				hudBottom += 28
+			end
+			if alarmBanner.Visible then
+				hudBottom += 30
+			end
+			if worldEventPill.Visible then
+				hudBottom += 28
+			end
+			if _magneticSurgeBanner and _magneticSurgeBanner.Visible then
+				if _magneticSurgeBanner.Position.X.Offset < 100 then
+					hudBottom += 28
+				else
+					hudBottom = math.max(hudBottom, _magneticSurgeBanner.Position.Y.Offset + 28)
+				end
+			end
+			if _endgameAttackBanner and _endgameAttackBanner.Visible then
+				if _endgameAttackBanner.Position.X.Offset < 100 then
+					hudBottom += 28
+				else
+					hudBottom = math.max(hudBottom, _endgameAttackBanner.Position.Y.Offset + 28)
+				end
+			end
+			if _bossRushBanner and _bossRushBanner.Visible then
+				if _bossRushBanner.Position.X.Offset < 100 then
+					hudBottom += 28
+				else
+					hudBottom = math.max(hudBottom, _bossRushBanner.Position.Y.Offset + 28)
+				end
+			end
+			if _finisherChainBadge and _finisherChainBadge.Visible then
+				if _finisherChainBadge.Position.X.Offset < 100 then
+					hudBottom += 28
+				else
+					hudBottom = math.max(hudBottom, _finisherChainBadge.Position.Y.Offset + 28)
+				end
+			end
+			local comboBanner = screenGui:FindFirstChild("ComboBannerPill")
+			if
+				comboBanner
+				and comboBanner:IsA("GuiObject")
+				and comboBanner.Visible
+				and comboBanner.Position.X.Offset == -170
+			then
+				hudBottom = math.max(hudBottom, comboBanner.Position.Y.Offset + 48)
+			end
+			return math.max(178, topInset + hudBottom + 8)
+		end
 
-	local existingTutGui = playerGui:FindFirstChild("ScrapTitanTutorialGui")
-	if existingTutGui then
-		_hookTutorialGui(existingTutGui)
-	end
-	local existingFeedbackGui = playerGui:FindFirstChild("ScrapTitanFeedbackGui")
-	if existingFeedbackGui then
-		_hookFeedbackGui(existingFeedbackGui)
-	end
-	local existingBossIntroGui = playerGui:FindFirstChild("ScrapTitanBossIntroGui")
-	if existingBossIntroGui then
-		_hookBossIntroGui(existingBossIntroGui)
-	end
+		local function _hookFeedbackBanner(banner: Instance): ()
+			if not banner:IsA("Frame") then
+				return
+			end
+			-- Global banners from FeedbackController.showGlobalBanner are 440x66 Frames
+			if banner.Size.X.Offset < 360 or banner.Size.Y.Offset < 50 then
+				return
+			end
+			_activeExternalBannerCount += 1
+			_syncTutorialBannerForExternalOverlay()
+
+			local safeY = _computeSafeBossIntroY()
+			local isExiting = false
+			task.defer(function()
+				if banner.Parent and not isExiting then
+					TweenService:Create(
+						banner,
+						TweenInfo.new(0.35, Enum.EasingStyle.Back, Enum.EasingDirection.Out),
+						{ Position = UDim2.new(0.5, 0, 0, safeY) }
+					):Play()
+				end
+			end)
+
+			banner:GetPropertyChangedSignal("Position"):Connect(function()
+				if isExiting then
+					return
+				end
+				local yOff = banner.Position.Y.Offset
+				if yOff < -20 then
+					-- Exit tween started by FeedbackController
+					isExiting = true
+				end
+			end)
+
+			banner.AncestryChanged:Connect(function(_, parent)
+				if not parent then
+					_activeExternalBannerCount = math.max(0, _activeExternalBannerCount - 1)
+					_syncTutorialBannerForExternalOverlay()
+				end
+			end)
+		end
+
+		local function _hookFeedbackGui(gui: Instance): ()
+			if gui.Name ~= "ScrapTitanFeedbackGui" then
+				return
+			end
+			for _, child in ipairs(gui:GetChildren()) do
+				_hookFeedbackBanner(child)
+			end
+			gui.ChildAdded:Connect(_hookFeedbackBanner)
+		end
+
+		local function _hookBossIntroContainer(container: Instance): ()
+			if container.Name ~= "BossIntroContainer" then
+				return
+			end
+			_activeExternalBannerCount += 1
+			_syncTutorialBannerForExternalOverlay()
+
+			local titleGroup = container:FindFirstChild("BossTitleGroup")
+			if titleGroup and titleGroup:IsA("GuiObject") then
+				local _, guiHeight = _getGuiMetrics()
+				local topInset = if screenGui.AbsolutePosition.Y > 0
+					then screenGui.AbsolutePosition.Y
+					else 58
+				local vpHeight = topInset + guiHeight
+				local safeY = _computeSafeBossIntroY()
+				local bottomLimitY = math.max(safeY + 64, vpHeight - 98)
+				local availableH = bottomLimitY - safeY
+				local groupScale = if availableH < 114
+					then math.clamp(availableH / 118, 0.52, 1)
+					else 1
+				if groupScale < 1 then
+					local existingScale = titleGroup:FindFirstChildOfClass("UIScale")
+					local uiS = if existingScale then existingScale else Instance.new("UIScale")
+					uiS.Scale = groupScale
+					uiS.Parent = titleGroup
+				end
+				local halfH = math.ceil(57 * groupScale)
+				local minCenterY = safeY + halfH
+				local maxCenterY = math.max(minCenterY, bottomLimitY - halfH)
+				local idealCenterY = math.round(0.36 * vpHeight)
+				local targetCenterY = math.clamp(idealCenterY, minCenterY, maxCenterY)
+				if targetCenterY ~= idealCenterY or groupScale < 1 then
+					titleGroup.Position = UDim2.new(0.5, 0, 0, targetCenterY)
+				end
+			end
+
+			container.AncestryChanged:Connect(function(_, parent)
+				if not parent then
+					_activeExternalBannerCount = math.max(0, _activeExternalBannerCount - 1)
+					_syncTutorialBannerForExternalOverlay()
+				end
+			end)
+		end
+
+		local function _hookBossIntroGui(gui: Instance): ()
+			if gui.Name ~= "ScrapTitanBossIntroGui" then
+				return
+			end
+			for _, child in ipairs(gui:GetChildren()) do
+				_hookBossIntroContainer(child)
+			end
+			gui.ChildAdded:Connect(_hookBossIntroContainer)
+		end
+
+		local function _hookTutorialBanner(banner: Instance): ()
+			if not banner:IsA("GuiObject") then
+				return
+			end
+			banner:GetPropertyChangedSignal("Visible"):Connect(function()
+				if _suppressTutorialHook then
+					return
+				end
+				if _activeExternalBannerCount > 0 then
+					_tutorialDesiredVisible = banner.Visible
+					if banner.Visible then
+						_suppressTutorialHook = true
+						banner.Visible = false
+						_suppressTutorialHook = false
+					end
+					return
+				end
+				if _onViewportResize then
+					_onViewportResize()
+				end
+			end)
+			if _activeExternalBannerCount > 0 then
+				_syncTutorialBannerForExternalOverlay()
+			end
+		end
+
+		local function _hookTutorialGui(gui: Instance): ()
+			if gui.Name ~= "ScrapTitanTutorialGui" then
+				return
+			end
+			local existingBanner = gui:FindFirstChild("TutorialBanner")
+			if existingBanner then
+				_hookTutorialBanner(existingBanner)
+			end
+			gui.ChildAdded:Connect(function(child)
+				if child.Name == "TutorialBanner" then
+					_hookTutorialBanner(child)
+				end
+			end)
+		end
+
+		local existingTutGui = playerGui:FindFirstChild("ScrapTitanTutorialGui")
+		if existingTutGui then
+			_hookTutorialGui(existingTutGui)
+		end
+		local existingFeedbackGui = playerGui:FindFirstChild("ScrapTitanFeedbackGui")
+		if existingFeedbackGui then
+			_hookFeedbackGui(existingFeedbackGui)
+		end
+		local existingBossIntroGui = playerGui:FindFirstChild("ScrapTitanBossIntroGui")
+		if existingBossIntroGui then
+			_hookBossIntroGui(existingBossIntroGui)
+		end
 		playerGui.ChildAdded:Connect(function(child)
 			_hookTutorialGui(child)
 			_hookFeedbackGui(child)

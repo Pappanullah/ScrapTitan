@@ -3,15 +3,16 @@ tags: [client, controller]
 layer: client
 status: active
 source: src/client/controllers/CutterController.luau
-loc: 357
+loc: 369
 ---
 
 # CutterController
 
-> **Layer:** Client Controller | **Source:** `src/client/controllers/CutterController.luau` | **LOC:** 357 | **Dashboard:** [[00_Dashboard]]
+> **Layer:** Client Controller | **Source:** `src/client/controllers/CutterController.luau` | **LOC:** 369 | **Dashboard:** [[00_Dashboard]]
 
 ## Dependencies (`require`)
 
+- [[FeedbackController]]
 - `Remotes`
 - [[TitanConfig]]
 

@@ -5,7 +5,8 @@ local RunService = game:GetService("RunService")
 local TweenService = game:GetService("TweenService")
 local Workspace = game:GetService("Workspace")
 
-local FeedbackController = require(script.Parent.Parent:WaitForChild("controllers"):WaitForChild("FeedbackController"))
+local FeedbackController =
+	require(script.Parent.Parent:WaitForChild("controllers"):WaitForChild("FeedbackController"))
 
 export type ModalHandle = {
 	backdrop: Frame,
@@ -81,44 +82,181 @@ function UiTheme.stylePanel(frame: GuiObject, accentColor: Color3?, radius: numb
 	corner.CornerRadius = UDim.new(0, radius or 10)
 	corner.Parent = frame
 
+	local resolvedAccent = accentColor or Color3.fromRGB(62, 72, 90)
+
 	local stroke = Instance.new("UIStroke")
-	stroke.Color = accentColor or Color3.fromRGB(62, 72, 90)
+	stroke.Color = resolvedAccent
 	stroke.Thickness = 1.6
-	stroke.Transparency = 0.2
+	stroke.Transparency = 0.16
+	stroke.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
 	stroke.Parent = frame
 
 	local grad = Instance.new("UIGradient")
 	grad.Rotation = 90
 	grad.Color = ColorSequence.new({
 		ColorSequenceKeypoint.new(0, Color3.fromRGB(255, 255, 255)),
-		ColorSequenceKeypoint.new(1, Color3.fromRGB(210, 215, 225)),
+		ColorSequenceKeypoint.new(0.35, Color3.fromRGB(238, 242, 248)),
+		ColorSequenceKeypoint.new(1, Color3.fromRGB(185, 194, 210)),
 	})
 	grad.Parent = frame
+
+	-- Layered cyber-industrial inner bevel & subtle top highlight without colliding with child layouts
+	local innerBevel = Instance.new("Frame")
+	innerBevel.Name = "_CyberInnerBevel"
+	innerBevel.Size = UDim2.new(1, -4, 1, -4)
+	innerBevel.Position = UDim2.fromOffset(2, 2)
+	innerBevel.BackgroundTransparency = 1
+	innerBevel.ZIndex = frame.ZIndex
+	innerBevel.Parent = frame
+
+	local innerCorner = Instance.new("UICorner")
+	innerCorner.CornerRadius = UDim.new(0, math.max(2, (radius or 10) - 2))
+	innerCorner.Parent = innerBevel
+
+	local innerStroke = Instance.new("UIStroke")
+	innerStroke.Color = Color3.fromRGB(255, 255, 255):Lerp(resolvedAccent, 0.35)
+	innerStroke.Thickness = 1
+	innerStroke.Transparency = 0.84
+	innerStroke.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+	innerStroke.Parent = innerBevel
+
+	local bottomShadow = Instance.new("Frame")
+	bottomShadow.Name = "_CyberBottomShadow"
+	bottomShadow.Size = UDim2.new(1, -12, 0, 2)
+	bottomShadow.Position = UDim2.new(0, 6, 1, -2)
+	bottomShadow.BackgroundColor3 = Color3.fromRGB(4, 6, 10)
+	bottomShadow.BackgroundTransparency = 0.45
+	bottomShadow.BorderSizePixel = 0
+	bottomShadow.ZIndex = frame.ZIndex
+	bottomShadow.Parent = frame
 end
 
 function UiTheme.addButtonJuice(button: TextButton): ()
-	local uiScale = Instance.new("UIScale")
-	uiScale.Scale = 1
-	uiScale.Parent = button
+	local uiScale = button:FindFirstChildOfClass("UIScale")
+	if not uiScale then
+		uiScale = Instance.new("UIScale")
+		uiScale.Scale = 1
+		uiScale.Parent = button
+	end
+	local scaleObj = uiScale :: UIScale
+
+	local existingStroke = button:FindFirstChildOfClass("UIStroke")
+	local baseStrokeTransparency = if existingStroke then existingStroke.Transparency else 0.25
+	local baseStrokeThickness = if existingStroke then existingStroke.Thickness else 1.5
+	local isHovering = false
 
 	button.MouseEnter:Connect(function()
-		TweenService:Create(uiScale, TweenInfo.new(0.1, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), { Scale = 1.04 }):Play()
+		isHovering = true
+		TweenService:Create(
+			scaleObj,
+			TweenInfo.new(0.12, Enum.EasingStyle.Back, Enum.EasingDirection.Out),
+			{ Scale = 1.05 }
+		):Play()
+		if existingStroke then
+			TweenService:Create(
+				existingStroke,
+				TweenInfo.new(0.12, Enum.EasingStyle.Quad, Enum.EasingDirection.Out),
+				{
+					Transparency = math.max(0, baseStrokeTransparency - 0.18),
+					Thickness = baseStrokeThickness + 0.5,
+				}
+			):Play()
+		end
 	end)
 	button.MouseLeave:Connect(function()
-		TweenService:Create(uiScale, TweenInfo.new(0.1, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), { Scale = 1.0 }):Play()
+		isHovering = false
+		TweenService:Create(
+			scaleObj,
+			TweenInfo.new(0.14, Enum.EasingStyle.Quad, Enum.EasingDirection.Out),
+			{ Scale = 1.0 }
+		):Play()
+		if existingStroke then
+			TweenService:Create(
+				existingStroke,
+				TweenInfo.new(0.14, Enum.EasingStyle.Quad, Enum.EasingDirection.Out),
+				{
+					Transparency = baseStrokeTransparency,
+					Thickness = baseStrokeThickness,
+				}
+			):Play()
+		end
 	end)
 	button.MouseButton1Down:Connect(function()
-		TweenService:Create(uiScale, TweenInfo.new(0.06, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), { Scale = 0.95 }):Play()
+		TweenService:Create(
+			scaleObj,
+			TweenInfo.new(0.06, Enum.EasingStyle.Quad, Enum.EasingDirection.Out),
+			{ Scale = 0.93 }
+		):Play()
 	end)
 	button.MouseButton1Up:Connect(function()
-		TweenService:Create(uiScale, TweenInfo.new(0.08, Enum.EasingStyle.Back, Enum.EasingDirection.Out), { Scale = 1.04 }):Play()
+		local targetScale = if isHovering then 1.05 else 1.0
+		TweenService:Create(
+			scaleObj,
+			TweenInfo.new(0.14, Enum.EasingStyle.Back, Enum.EasingDirection.Out),
+			{ Scale = targetScale }
+		):Play()
 	end)
 	button.Activated:Connect(function()
 		FeedbackController.playSfx("UI_CLICK")
 	end)
 end
 
-function UiTheme.createModalShell(parent: Instance, title: string, accent: Color3, size: UDim2?): ModalHandle
+local _activeCounters: { [TextLabel]: number } = {}
+
+function UiTheme.animateCounter(
+	label: TextLabel,
+	fromVal: number,
+	toVal: number,
+	formatter: (number) -> string,
+	duration: number?
+): ()
+	local token = (_activeCounters[label] or 0) + 1
+	_activeCounters[label] = token
+
+	if math.abs(toVal - fromVal) < 0.01 then
+		label.Text = formatter(toVal)
+		return
+	end
+
+	local dur = math.max(0.08, duration or 0.35)
+	local uiScale = label:FindFirstChildOfClass("UIScale")
+	if not uiScale then
+		uiScale = Instance.new("UIScale")
+		uiScale.Scale = 1
+		uiScale.Parent = label
+	end
+	local scaleObj = uiScale :: UIScale
+	scaleObj.Scale = 1.08
+	TweenService:Create(
+		scaleObj,
+		TweenInfo.new(0.22, Enum.EasingStyle.Back, Enum.EasingDirection.Out),
+		{ Scale = 1.0 }
+	):Play()
+
+	task.spawn(function()
+		local elapsed = 0
+		while elapsed < dur do
+			if _activeCounters[label] ~= token or not label.Parent then
+				return
+			end
+			local alpha = math.clamp(elapsed / dur, 0, 1)
+			local eased = 1 - (1 - alpha) ^ 3
+			local current = fromVal + (toVal - fromVal) * eased
+			label.Text = formatter(current)
+			elapsed += task.wait()
+		end
+		if _activeCounters[label] == token and label.Parent then
+			label.Text = formatter(toVal)
+		end
+	end)
+end
+
+function UiTheme.createModalShell(
+	parent: Instance,
+	title: string,
+	accent: Color3,
+	size: UDim2?
+): ModalHandle
 	local backdrop = Instance.new("Frame")
 	backdrop.Name = title .. "_Backdrop"
 	backdrop.Size = UDim2.fromScale(1, 1)
@@ -190,13 +328,55 @@ function UiTheme.createModalShell(parent: Instance, title: string, accent: Color
 	body.ZIndex = 32
 	body.Parent = root
 
+	local modalToken = 0
 	local function setVisible(visible: boolean): ()
-		backdrop.Visible = visible
+		modalToken += 1
+		local myToken = modalToken
 		if visible then
-			modalScale.Scale = 0.92
-			TweenService:Create(modalScale, TweenInfo.new(0.18, Enum.EasingStyle.Back, Enum.EasingDirection.Out), { Scale = 1 }):Play()
+			backdrop.BackgroundTransparency = 1
+			backdrop.Visible = true
+			modalScale.Scale = 0.88
+			TweenService:Create(
+				backdrop,
+				TweenInfo.new(0.18, Enum.EasingStyle.Quad, Enum.EasingDirection.Out),
+				{
+					BackgroundTransparency = 0.4,
+				}
+			):Play()
+			TweenService:Create(
+				modalScale,
+				TweenInfo.new(0.24, Enum.EasingStyle.Back, Enum.EasingDirection.Out),
+				{
+					Scale = 1.0,
+				}
+			):Play()
 		else
-			modalScale.Scale = 1
+			if not backdrop.Visible then
+				return
+			end
+			TweenService
+				:Create(
+					backdrop,
+					TweenInfo.new(0.14, Enum.EasingStyle.Quad, Enum.EasingDirection.In),
+					{
+						BackgroundTransparency = 1,
+					}
+				)
+				:Play()
+			local closeTween = TweenService:Create(
+				modalScale,
+				TweenInfo.new(0.14, Enum.EasingStyle.Quad, Enum.EasingDirection.In),
+				{
+					Scale = 0.9,
+				}
+			)
+			closeTween:Play()
+			closeTween.Completed:Once(function()
+				if modalToken == myToken then
+					backdrop.Visible = false
+					modalScale.Scale = 1.0
+				end
+			end)
 		end
 	end
 

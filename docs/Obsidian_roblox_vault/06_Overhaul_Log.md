@@ -4,9 +4,14 @@ layer: docs
 status: active
 ---
 
-# ScrapTitan Overhaul Log (18–53)
+# ScrapTitan Overhaul Log (18–54)
 
-> Chronological architecture log of AAA Overhauls 18 through 53. Return to [[00_Dashboard]].
+> Chronological architecture log of AAA Overhauls 18 through 54. Return to [[00_Dashboard]].
+
+## Overhaul 54 — Frontpage Design Bible, 5-Zone World & Hazard Perimeter, UI/Lighting/Combat Juice & 113 Blender PBR Assets
+- **Frontpage Design Bible & 5-Zone World:** Created `docs/FRONTPAGE_DESIGN_BIBLE.md` (Top-10 Roblox 2026 Benchmark, Hook & USP, Core Loop, 5-Zone Map Blueprint). Added [[WorldZonesService]] (`SalvageCitadel`, `RustCanyon`, `MoltenFoundry`, `ReactorCore`, `AbyssalGraveyard` in `Workspace.ScrapTitanZones`), [[WorldHazardBoundaryService]] (`LethalLava`, `LethalVoltage`, void/OOB watchdog, `ScrapTitanBoundary`, `HazardDeathFx` remote in `Remotes`), expanded `HubFloor` piers in [[WorldBuilderService]], and added `O54_SMOKE_PASS` (`21/21`) in [[AdminTestService]].
+- **UI, Lighting & Combat Juice:** Upgraded [[UiTheme]] (`stylePanel`, `addButtonJuice`, `createModalShell`, `animateCounter`), [[MainHud]] (`_initZoneBannerHud`, `_initHazardDeathOverlay`), [[MinimapHud]] (`WORLD_HALF_EXTENT = 260`, zone badges), [[TutorialController]] (instant 3D guide beam & distance marker), [[LightingController]] (5-zone dynamic atmosphere/color-grading), [[FeedbackController]] (`impactPunch`, `playComboHitSfx`, `triggerHazardDeathFeedback`), and [[CombatVfxController]] / [[CutterController]] (`MAX_HIT_SPARK_BURSTS = 16 <= 24`).
+- **113 Blender PBR Assets:** Exported `RustCanyonMechHand.fbx`, `MoltenFoundryCrucible.fbx`, and `AbyssalTitanRibArch.fbx` via headless Blender 5.3 (`113` `.fbx` total, 113/113 parity in [[AssetRegistry]] & `docs/ASSET_IMPORT_MAP.md`).
 
 ## Overhaul 53 — Weekly Mutation Mastery Codex, 11-Check Lune Suite, Luau-LSP Sweep & 110 Blender PBR Assets
 - **Weekly Mutation Mastery Codex:** Added [[MutationMasteryService]] (`Verrostet`, `Radioaktiv`, `Ueberladen`, `Abyssal`, `+5%..+20%` Mastery Bonus, `0` schema changes), diegetic `BazaarMutationCodexWall` (`MutationCodexGui` `LightInfluence = 0`, `MutationCodexPrompt` with `SecurityAudit` & `_mutationCodexLimiter`) + `SecurityAudit` hardening on 5 legacy prompts in [[WorldBuilderService]], live `MutationMasteryBar` in [[IndexModal]], and `O53_SMOKE_PASS` (`20/20`) in [[AdminTestService]].

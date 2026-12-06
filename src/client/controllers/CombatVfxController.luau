@@ -129,11 +129,41 @@ type FinisherDetonationSpec = {
 }
 
 local FINISHER_DETONATIONS: { FinisherDetonationSpec } = {
-	{ delaySec = 0.50, offset = Vector3.new(0, 10.5, 1.0), blastDiameter = 17, ringDiameter = 28, shakeIntensity = 0.85 },
-	{ delaySec = 0.76, offset = Vector3.new(-8.5, 13.0, 0.5), blastDiameter = 15, ringDiameter = 24, shakeIntensity = 0.75 },
-	{ delaySec = 1.02, offset = Vector3.new(8.5, 13.0, -0.5), blastDiameter = 15, ringDiameter = 24, shakeIntensity = 0.75 },
-	{ delaySec = 1.28, offset = Vector3.new(-6.0, 4.5, 1.5), blastDiameter = 16, ringDiameter = 26, shakeIntensity = 0.8 },
-	{ delaySec = 1.55, offset = Vector3.new(6.0, 5.5, 1.0), blastDiameter = 18, ringDiameter = 30, shakeIntensity = 0.9 },
+	{
+		delaySec = 0.50,
+		offset = Vector3.new(0, 10.5, 1.0),
+		blastDiameter = 17,
+		ringDiameter = 28,
+		shakeIntensity = 0.85,
+	},
+	{
+		delaySec = 0.76,
+		offset = Vector3.new(-8.5, 13.0, 0.5),
+		blastDiameter = 15,
+		ringDiameter = 24,
+		shakeIntensity = 0.75,
+	},
+	{
+		delaySec = 1.02,
+		offset = Vector3.new(8.5, 13.0, -0.5),
+		blastDiameter = 15,
+		ringDiameter = 24,
+		shakeIntensity = 0.75,
+	},
+	{
+		delaySec = 1.28,
+		offset = Vector3.new(-6.0, 4.5, 1.5),
+		blastDiameter = 16,
+		ringDiameter = 26,
+		shakeIntensity = 0.8,
+	},
+	{
+		delaySec = 1.55,
+		offset = Vector3.new(6.0, 5.5, 1.0),
+		blastDiameter = 18,
+		ringDiameter = 30,
+		shakeIntensity = 0.9,
+	},
 }
 
 local GEYSER_COUNT = 4
@@ -209,7 +239,8 @@ local _aerialAtt0: Attachment? = nil
 local _aerialAtt1: Attachment? = nil
 
 local function _isLowVfx(): boolean
-	return _localPlayer:GetAttribute("LowVfxMode") == true or Workspace:GetAttribute("LowVfxMode") == true
+	return _localPlayer:GetAttribute("LowVfxMode") == true
+		or Workspace:GetAttribute("LowVfxMode") == true
 end
 
 local function _isAudioMuted(): boolean
@@ -271,7 +302,8 @@ local function _spawnRingTelegraph(payload: Remotes.BossAttackTelegraphPayload):
 	local duration = math.max(0.15, payload.duration)
 	local targetDiameter = math.max(2, payload.radius * 2)
 	local startDiameter = targetDiameter * 0.25
-	local ringCFrame = CFrame.new(center + Vector3.new(0, 0.15, 0)) * CFrame.Angles(0, 0, math.rad(90))
+	local ringCFrame = CFrame.new(center + Vector3.new(0, 0.15, 0))
+		* CFrame.Angles(0, 0, math.rad(90))
 
 	local ring = Instance.new("Part")
 	ring.Name = "TelegraphRing_" .. payload.kind
@@ -369,7 +401,9 @@ local function _spawnLaserSweepTelegraph(payload: Remotes.BossAttackTelegraphPay
 		elapsed += dt
 		local alpha = math.clamp(elapsed / duration, 0, 1)
 		local angle = alpha * math.pi * 2
-		beam.CFrame = CFrame.new(origin) * CFrame.Angles(0, angle, 0) * CFrame.new(length * 0.5, 0, 0)
+		beam.CFrame = CFrame.new(origin)
+			* CFrame.Angles(0, angle, 0)
+			* CFrame.new(length * 0.5, 0, 0)
 
 		if alpha >= 1 then
 			sweepConn:Disconnect()
@@ -483,7 +517,8 @@ local function _spawnMortarImpactBurst(targetPos: Vector3, radius: number, accen
 			drop.CastShadow = false
 			drop.Position = floorPos + Vector3.new(0, 1.2, 0)
 			drop.Parent = folder
-			drop.AssemblyLinearVelocity = dir * _rng:NextNumber(14, 28) + Vector3.new(0, _rng:NextNumber(18, 32), 0)
+			drop.AssemblyLinearVelocity = dir * _rng:NextNumber(14, 28)
+				+ Vector3.new(0, _rng:NextNumber(18, 32), 0)
 			task.delay(0.85, function()
 				if drop.Parent then
 					drop:Destroy()
@@ -776,11 +811,7 @@ local function _spawnExpandingRing(
 	ring.Transparency = 0.08
 	ring.Size = Vector3.new(0.16, startDiameter, startDiameter)
 	ring.CFrame = CFrame.new(position)
-		* CFrame.Angles(
-			_rng:NextNumber(-0.35, 0.35),
-			_rng:NextNumber(0, math.pi * 2),
-			math.rad(90)
-		)
+		* CFrame.Angles(_rng:NextNumber(-0.35, 0.35), _rng:NextNumber(0, math.pi * 2), math.rad(90))
 	ring.Parent = folder
 
 	local ringLight = Instance.new("PointLight")
@@ -825,7 +856,15 @@ local function _triggerImpactJuiceKick(payload: Remotes.DamageNumberPayload): ()
 	local ringColor = if payload.isCrit
 		then Color3.fromRGB(255, 215, 70)
 		else Color3.fromRGB(80, 245, 255)
-	_spawnExpandingRing("ImpactJuiceRing", payload.position, ringColor, ringColor, 1.2, 6.2, IMPACT_RING_DURATION)
+	_spawnExpandingRing(
+		"ImpactJuiceRing",
+		payload.position,
+		ringColor,
+		ringColor,
+		1.2,
+		6.2,
+		IMPACT_RING_DURATION
+	)
 end
 
 local function _triggerAerialImpactKick(payload: Remotes.DamageNumberPayload, chain: number): ()
@@ -903,7 +942,10 @@ local function _handleDamageNumber(payload: Remotes.DamageNumberPayload): ()
 		end
 	end
 
-	if _localPlayer:GetAttribute("HideDamageNumbers") == true or _activeDamageNumbers >= MAX_DAMAGE_NUMBERS then
+	if
+		_localPlayer:GetAttribute("HideDamageNumbers") == true
+		or _activeDamageNumbers >= MAX_DAMAGE_NUMBERS
+	then
 		return
 	end
 	_activeDamageNumbers += 1
@@ -986,24 +1028,26 @@ local function _handleDamageNumber(payload: Remotes.DamageNumberPayload): ()
 
 	if isBreach then
 		local gradient = Instance.new("UIGradient")
-		gradient.Color = ColorSequence.new(
-			Color3.fromRGB(255, 215, 70),
-			Color3.fromRGB(255, 75, 225)
-		)
+		gradient.Color =
+			ColorSequence.new(Color3.fromRGB(255, 215, 70), Color3.fromRGB(255, 75, 225))
 		gradient.Rotation = 15
 		gradient.Parent = label
 
-		TweenService:Create(
-			billboard,
-			TweenInfo.new(0.14, Enum.EasingStyle.Back, Enum.EasingDirection.Out),
-			{ Size = if isOverheatZone then UDim2.fromOffset(280, 62) else UDim2.fromOffset(235, 58) }
-		):Play()
+		TweenService
+			:Create(
+				billboard,
+				TweenInfo.new(0.14, Enum.EasingStyle.Back, Enum.EasingDirection.Out),
+				{
+					Size = if isOverheatZone
+						then UDim2.fromOffset(280, 62)
+						else UDim2.fromOffset(235, 58),
+				}
+			)
+			:Play()
 	elseif isOverheatZone then
 		local gradient = Instance.new("UIGradient")
-		gradient.Color = ColorSequence.new(
-			Color3.fromRGB(255, 220, 85),
-			Color3.fromRGB(255, 105, 25)
-		)
+		gradient.Color =
+			ColorSequence.new(Color3.fromRGB(255, 220, 85), Color3.fromRGB(255, 105, 25))
 		gradient.Rotation = 12
 		gradient.Parent = label
 
@@ -1014,7 +1058,8 @@ local function _handleDamageNumber(payload: Remotes.DamageNumberPayload): ()
 		):Play()
 	end
 
-	local tweenInfo = TweenInfo.new(DAMAGE_NUMBER_DURATION, Enum.EasingStyle.Quad, Enum.EasingDirection.Out)
+	local tweenInfo =
+		TweenInfo.new(DAMAGE_NUMBER_DURATION, Enum.EasingStyle.Quad, Enum.EasingDirection.Out)
 	TweenService:Create(anchor, tweenInfo, {
 		Position = startPos + Vector3.new(0, 3.6, 0),
 	}):Play()
@@ -1059,11 +1104,12 @@ local function _spawnMetalShard(origin: Vector3, beamColor: Color3): ()
 	shard.Anchored = false
 	shard.CanCollide = true
 	shard.CanQuery = false
-	shard.CFrame = CFrame.new(origin) * CFrame.Angles(
-		_rng:NextNumber(0, math.pi * 2),
-		_rng:NextNumber(0, math.pi * 2),
-		_rng:NextNumber(0, math.pi * 2)
-	)
+	shard.CFrame = CFrame.new(origin)
+		* CFrame.Angles(
+			_rng:NextNumber(0, math.pi * 2),
+			_rng:NextNumber(0, math.pi * 2),
+			_rng:NextNumber(0, math.pi * 2)
+		)
 	shard.Parent = folder
 
 	local outward = Vector3.new(
@@ -1072,11 +1118,8 @@ local function _spawnMetalShard(origin: Vector3, beamColor: Color3): ()
 		_rng:NextNumber(-1, 1)
 	).Unit
 	shard.AssemblyLinearVelocity = outward * _rng:NextNumber(22, 42)
-	shard.AssemblyAngularVelocity = Vector3.new(
-		_rng:NextNumber(-14, 14),
-		_rng:NextNumber(-14, 14),
-		_rng:NextNumber(-14, 14)
-	)
+	shard.AssemblyAngularVelocity =
+		Vector3.new(_rng:NextNumber(-14, 14), _rng:NextNumber(-14, 14), _rng:NextNumber(-14, 14))
 
 	local att0 = Instance.new("Attachment")
 	att0.Position = Vector3.new(0, 0.1, 0)
@@ -1255,11 +1298,7 @@ local function _spawnBreachRing(
 	ring.Transparency = 0.05
 	ring.Size = Vector3.new(0.18, startDiameter, startDiameter)
 	ring.CFrame = CFrame.new(position)
-		* CFrame.Angles(
-			_rng:NextNumber(-0.35, 0.35),
-			_rng:NextNumber(0, math.pi * 2),
-			math.rad(90)
-		)
+		* CFrame.Angles(_rng:NextNumber(-0.35, 0.35), _rng:NextNumber(0, math.pi * 2), math.rad(90))
 	ring.Parent = folder
 
 	local ringLight = Instance.new("PointLight")
@@ -1304,9 +1343,30 @@ local function _triggerOverchargeBreachImpact(hitPos: Vector3): ()
 	end
 
 	if not _isLowVfx() then
-		_spawnBreachRing(hitPos, Color3.fromRGB(255, 220, 75), Color3.fromRGB(255, 75, 215), 1.6, 9.0, 0.24)
-		_spawnBreachRing(hitPos, Color3.fromRGB(255, 75, 215), Color3.fromRGB(255, 215, 70), 2.6, 13.5, 0.30)
-		_spawnBreachRing(hitPos, Color3.fromRGB(255, 240, 150), Color3.fromRGB(220, 45, 255), 3.8, 18.5, 0.36)
+		_spawnBreachRing(
+			hitPos,
+			Color3.fromRGB(255, 220, 75),
+			Color3.fromRGB(255, 75, 215),
+			1.6,
+			9.0,
+			0.24
+		)
+		_spawnBreachRing(
+			hitPos,
+			Color3.fromRGB(255, 75, 215),
+			Color3.fromRGB(255, 215, 70),
+			2.6,
+			13.5,
+			0.30
+		)
+		_spawnBreachRing(
+			hitPos,
+			Color3.fromRGB(255, 240, 150),
+			Color3.fromRGB(220, 45, 255),
+			3.8,
+			18.5,
+			0.36
+		)
 	end
 
 	if _localPlayer:GetAttribute("DisableCameraShake") ~= true then
@@ -1333,15 +1393,28 @@ local function _handleCutVfx(payload: Remotes.CutVfxPayload): ()
 	if type(payload) ~= "table" or typeof(payload.hitPos) ~= "Vector3" then
 		return
 	end
+	local hitBurstFn = (CombatVfxController :: any)._triggerSalvageHitBurst
+	if type(hitBurstFn) == "function" then
+		hitBurstFn(payload)
+	end
 	if payload.isBreach == true then
 		_triggerOverchargeBreachImpact(payload.hitPos)
 	end
 
+	local beamColor = if typeof(payload.beamColor) == "Color3" then payload.beamColor else nil
 	if payload.detached ~= true then
+		if not _isLowVfx() and _activeDebrisCount < MAX_DEBRIS_SHARDS then
+			local shardCount = if payload.isCrit then 2 else 1
+			for _ = 1, shardCount do
+				if _activeDebrisCount >= MAX_DEBRIS_SHARDS then
+					break
+				end
+				_spawnMetalShard(payload.hitPos, beamColor)
+			end
+		end
 		return
 	end
 
-	local beamColor = if typeof(payload.beamColor) == "Color3" then payload.beamColor else nil
 	for _ = 1, SHARDS_PER_DETACH do
 		if _activeDebrisCount >= MAX_DEBRIS_SHARDS then
 			break
@@ -1368,7 +1441,11 @@ local _spawnStaggerShockwaveRing: (
 ) -> ()
 
 local function _handleRailgunFireVfx(payload: Remotes.RailgunFirePayload): ()
-	if type(payload) ~= "table" or typeof(payload.origin) ~= "Vector3" or typeof(payload.target) ~= "Vector3" then
+	if
+		type(payload) ~= "table"
+		or typeof(payload.origin) ~= "Vector3"
+		or typeof(payload.target) ~= "Vector3"
+	then
 		return
 	end
 	local folder = _ensureVfxFolder()
@@ -1379,9 +1456,13 @@ local function _handleRailgunFireVfx(payload: Remotes.RailgunFirePayload): ()
 		then payload.color
 		else Color3.fromRGB(0, 235, 255)
 	local goldColor = Color3.fromRGB(255, 205, 65)
-	local fadeInfo = TweenInfo.new(RAILGUN_VFX_DURATION, Enum.EasingStyle.Quad, Enum.EasingDirection.Out)
+	local fadeInfo =
+		TweenInfo.new(RAILGUN_VFX_DURATION, Enum.EasingStyle.Quad, Enum.EasingDirection.Out)
 
-	FeedbackController.shake(if isOvercharged then 0.9 else 0.65, if isOvercharged then 0.42 else 0.35)
+	FeedbackController.shake(
+		if isOvercharged then 0.9 else 0.65,
+		if isOvercharged then 0.42 else 0.35
+	)
 	FeedbackController.playSfx("TITAN_IMPACT")
 	local audioEngine = _getAudioEngine()
 	if audioEngine then
@@ -1471,7 +1552,11 @@ local function _handleRailgunFireVfx(payload: Remotes.RailgunFirePayload): ()
 
 		local coreTween = TweenService:Create(
 			core,
-			TweenInfo.new(RAILGUN_VFX_DURATION * 0.65, Enum.EasingStyle.Quad, Enum.EasingDirection.Out),
+			TweenInfo.new(
+				RAILGUN_VFX_DURATION * 0.65,
+				Enum.EasingStyle.Quad,
+				Enum.EasingDirection.Out
+			),
 			{
 				Size = Vector3.new(dist, 0.08, 0.08),
 				Transparency = 1,
@@ -1490,7 +1575,9 @@ local function _handleRailgunFireVfx(payload: Remotes.RailgunFirePayload): ()
 	muzzle.Name = "RailgunMuzzleFlash"
 	muzzle.Shape = Enum.PartType.Ball
 	muzzle.Material = Enum.Material.Neon
-	muzzle.Color = if isOvercharged then Color3.fromRGB(255, 240, 180) else Color3.fromRGB(220, 250, 255)
+	muzzle.Color = if isOvercharged
+		then Color3.fromRGB(255, 240, 180)
+		else Color3.fromRGB(220, 250, 255)
 	muzzle.Anchored = true
 	muzzle.CanCollide = false
 	muzzle.CanQuery = false
@@ -1562,14 +1649,7 @@ local function _handleRailgunFireVfx(payload: Remotes.RailgunFirePayload): ()
 	end)
 
 	if isOvercharged then
-		_spawnStaggerShockwaveRing(
-			target,
-			goldColor,
-			Color3.fromRGB(0, 235, 255),
-			4.0,
-			34.0,
-			0.55
-		)
+		_spawnStaggerShockwaveRing(target, goldColor, Color3.fromRGB(0, 235, 255), 4.0, 34.0, 0.55)
 	end
 end
 
@@ -1590,7 +1670,8 @@ local function _ensureGeyserAssembly(index: number): GeyserAssembly
 	local basePos = _geyserPositions[index]
 	if not basePos then
 		local ang = GEYSER_ANGLES[index] or ((index - 1) * math.pi * 0.5 + math.pi * 0.25)
-		basePos = Vector3.new(math.cos(ang) * GEYSER_RADIUS, GEYSER_BASE_Y, math.sin(ang) * GEYSER_RADIUS)
+		basePos =
+			Vector3.new(math.cos(ang) * GEYSER_RADIUS, GEYSER_BASE_Y, math.sin(ang) * GEYSER_RADIUS)
 		_geyserPositions[index] = basePos
 	end
 
@@ -1609,7 +1690,8 @@ local function _ensureGeyserAssembly(index: number): GeyserAssembly
 	warningRing.CastShadow = false
 	warningRing.Transparency = 1
 	warningRing.Size = Vector3.new(0.28, 12.5, 12.5)
-	warningRing.CFrame = CFrame.new(basePos + Vector3.new(0, 0.2, 0)) * CFrame.Angles(0, 0, math.rad(90))
+	warningRing.CFrame = CFrame.new(basePos + Vector3.new(0, 0.2, 0))
+		* CFrame.Angles(0, 0, math.rad(90))
 	warningRing.Parent = root
 
 	local warningLight = Instance.new("PointLight")
@@ -1630,7 +1712,8 @@ local function _ensureGeyserAssembly(index: number): GeyserAssembly
 	launchFlashRing.CastShadow = false
 	launchFlashRing.Transparency = 1
 	launchFlashRing.Size = Vector3.new(0.35, 10, 10)
-	launchFlashRing.CFrame = CFrame.new(basePos + Vector3.new(0, 0.4, 0)) * CFrame.Angles(0, 0, math.rad(90))
+	launchFlashRing.CFrame = CFrame.new(basePos + Vector3.new(0, 0.4, 0))
+		* CFrame.Angles(0, 0, math.rad(90))
 	launchFlashRing.Parent = root
 
 	local columnCore = Instance.new("Part")
@@ -1644,7 +1727,8 @@ local function _ensureGeyserAssembly(index: number): GeyserAssembly
 	columnCore.CastShadow = false
 	columnCore.Transparency = 1
 	columnCore.Size = Vector3.new(1, 3.2, 3.2)
-	columnCore.CFrame = CFrame.new(basePos + Vector3.new(0, 0.5, 0)) * CFrame.Angles(0, 0, math.rad(90))
+	columnCore.CFrame = CFrame.new(basePos + Vector3.new(0, 0.5, 0))
+		* CFrame.Angles(0, 0, math.rad(90))
 	columnCore.Parent = root
 
 	local columnSheath = Instance.new("Part")
@@ -1658,7 +1742,8 @@ local function _ensureGeyserAssembly(index: number): GeyserAssembly
 	columnSheath.CastShadow = false
 	columnSheath.Transparency = 1
 	columnSheath.Size = Vector3.new(1, 7.2, 7.2)
-	columnSheath.CFrame = CFrame.new(basePos + Vector3.new(0, 0.5, 0)) * CFrame.Angles(0, 0, math.rad(90))
+	columnSheath.CFrame = CFrame.new(basePos + Vector3.new(0, 0.5, 0))
+		* CFrame.Angles(0, 0, math.rad(90))
 	columnSheath.Parent = root
 
 	local emitterBase = Instance.new("Part")
@@ -1674,7 +1759,8 @@ local function _ensureGeyserAssembly(index: number): GeyserAssembly
 
 	local telegraphEmitter = Instance.new("ParticleEmitter")
 	telegraphEmitter.Name = "TelegraphHiss"
-	telegraphEmitter.Color = ColorSequence.new(Color3.fromRGB(255, 200, 120), Color3.fromRGB(215, 225, 235))
+	telegraphEmitter.Color =
+		ColorSequence.new(Color3.fromRGB(255, 200, 120), Color3.fromRGB(215, 225, 235))
 	telegraphEmitter.Size = NumberSequence.new({
 		NumberSequenceKeypoint.new(0, 1.2),
 		NumberSequenceKeypoint.new(1, 3.4),
@@ -1692,7 +1778,8 @@ local function _ensureGeyserAssembly(index: number): GeyserAssembly
 
 	local eruptionEmitter = Instance.new("ParticleEmitter")
 	eruptionEmitter.Name = "EruptionSteam"
-	eruptionEmitter.Color = ColorSequence.new(Color3.fromRGB(235, 252, 255), Color3.fromRGB(130, 225, 255))
+	eruptionEmitter.Color =
+		ColorSequence.new(Color3.fromRGB(235, 252, 255), Color3.fromRGB(130, 225, 255))
 	eruptionEmitter.Size = NumberSequence.new({
 		NumberSequenceKeypoint.new(0, 2.2),
 		NumberSequenceKeypoint.new(0.6, 5.0),
@@ -1711,7 +1798,8 @@ local function _ensureGeyserAssembly(index: number): GeyserAssembly
 
 	local sparkEmitter = Instance.new("ParticleEmitter")
 	sparkEmitter.Name = "OverloadSparks"
-	sparkEmitter.Color = ColorSequence.new(Color3.fromRGB(255, 210, 90), Color3.fromRGB(255, 110, 35))
+	sparkEmitter.Color =
+		ColorSequence.new(Color3.fromRGB(255, 210, 90), Color3.fromRGB(255, 110, 35))
 	sparkEmitter.Size = NumberSequence.new({
 		NumberSequenceKeypoint.new(0, 0.35),
 		NumberSequenceKeypoint.new(1, 0),
@@ -1752,7 +1840,8 @@ local function _setGeyserMode(assembly: GeyserAssembly, mode: GeyserVisualMode):
 	_cancelGeyserTweens(assembly)
 
 	local lowVfx = _isLowVfx()
-	local baseCF = CFrame.new(assembly.basePos + Vector3.new(0, 0.5, 0)) * CFrame.Angles(0, 0, math.rad(90))
+	local baseCF = CFrame.new(assembly.basePos + Vector3.new(0, 0.5, 0))
+		* CFrame.Angles(0, 0, math.rad(90))
 	local fullCF = CFrame.new(assembly.basePos + Vector3.new(0, GEYSER_COLUMN_HEIGHT * 0.5, 0))
 		* CFrame.Angles(0, 0, math.rad(90))
 
@@ -1989,19 +2078,26 @@ local function _updateLockOnPulseLoop(): ()
 					stillActive = true
 					local scalePulse = if shakeAllowed then (0.92 + pulseWave * 0.22) else 1.0
 					local outerDiameter = entry.baseSize * scalePulse
-					local innerDiameter = entry.baseSize * (if shakeAllowed then (0.68 + (1 - pulseWave) * 0.14) else 0.72)
+					local innerDiameter = entry.baseSize
+						* (if shakeAllowed then (0.68 + (1 - pulseWave) * 0.14) else 0.72)
 					local spinAngle = if shakeAllowed then (_lockOnPulseTime * 2.2 + i * 0.4) else 0
-					local tiltAngle = if shakeAllowed then (math.sin(_lockOnPulseTime * 2.8 + i) * 0.16) else 0
+					local tiltAngle = if shakeAllowed
+						then (math.sin(_lockOnPulseTime * 2.8 + i) * 0.16)
+						else 0
 					local ringCFrame = CFrame.new(target.Position)
 						* CFrame.Angles(tiltAngle, spinAngle, math.rad(90))
 
 					entry.outerRing.Size = Vector3.new(0.24, outerDiameter, outerDiameter)
 					entry.outerRing.CFrame = ringCFrame
-					entry.outerRing.Transparency = if shakeAllowed then (0.16 + pulseWave * 0.28) else 0.24
+					entry.outerRing.Transparency = if shakeAllowed
+						then (0.16 + pulseWave * 0.28)
+						else 0.24
 
 					entry.innerRing.Size = Vector3.new(0.32, innerDiameter, innerDiameter)
 					entry.innerRing.CFrame = ringCFrame
-					entry.innerRing.Transparency = if shakeAllowed then (0.20 + (1 - pulseWave) * 0.26) else 0.26
+					entry.innerRing.Transparency = if shakeAllowed
+						then (0.20 + (1 - pulseWave) * 0.26)
+						else 0.26
 
 					entry.light.Brightness = if entry.isCore
 						then (if shakeAllowed then (3.5 + pulseWave * 3.0) else 3.5)
@@ -2043,7 +2139,8 @@ local function _refreshLockOnIndicators(): ()
 		end
 		if desc:IsA("BasePart") and not seen[desc] then
 			local isCore = desc:GetAttribute("IsTitanCore") == true
-			local isWeak = desc:GetAttribute("IsCritWeakpoint") == true or desc:GetAttribute("IsWeakpoint") == true
+			local isWeak = desc:GetAttribute("IsCritWeakpoint") == true
+				or desc:GetAttribute("IsWeakpoint") == true
 			if isCore or isWeak then
 				seen[desc] = true
 				table.insert(targets, { part = desc, isCore = isCore })
@@ -2065,7 +2162,8 @@ local function _refreshLockOnIndicators(): ()
 			local maxDim = math.max(sizeVec.X, sizeVec.Y, sizeVec.Z)
 			entry.target = targetInfo.part
 			entry.isCore = targetInfo.isCore
-			entry.baseSize = math.clamp(maxDim * (if targetInfo.isCore then 1.55 else 1.35), 4.5, 18)
+			entry.baseSize =
+				math.clamp(maxDim * (if targetInfo.isCore then 1.55 else 1.35), 4.5, 18)
 			entry.active = true
 			entry.outerRing.Color = if targetInfo.isCore
 				then Color3.fromRGB(48, 240, 255)
@@ -2272,14 +2370,21 @@ local function _activateRailgunChargeBeams(): ()
 
 		_railgunChargePulseTime += dt
 		local shakeAllowed = _localPlayer:GetAttribute("DisableCameraShake") ~= true
-		local pulseWave = if shakeAllowed then 0.5 + 0.5 * math.sin(_railgunChargePulseTime * 7.5) else 0.5
+		local pulseWave = if shakeAllowed
+			then 0.5 + 0.5 * math.sin(_railgunChargePulseTime * 7.5)
+			else 0.5
 		local stillActive = false
 
 		for _, entry in ipairs(_railgunChargeBeamPool) do
 			if entry.active then
 				local sourceModel = entry.sourceModel
 				local targetModel = entry.targetModel
-				if not sourceModel or not sourceModel.Parent or not targetModel or not targetModel.Parent then
+				if
+					not sourceModel
+					or not sourceModel.Parent
+					or not targetModel
+					or not targetModel.Parent
+				then
 					entry.active = false
 					entry.sourceModel = nil
 					entry.sourcePart = nil
@@ -2307,19 +2412,26 @@ local function _activateRailgunChargeBeams(): ()
 					if dist >= 0.1 then
 						stillActive = true
 						local mid = (originPos + targetPos) * 0.5
-						local beamCFrame = CFrame.lookAt(mid, targetPos) * CFrame.Angles(0, math.rad(90), 0)
+						local beamCFrame = CFrame.lookAt(mid, targetPos)
+							* CFrame.Angles(0, math.rad(90), 0)
 						local outerWidth = if shakeAllowed then (0.30 + pulseWave * 0.14) else 0.32
 						local innerWidth = if shakeAllowed then (0.12 + pulseWave * 0.06) else 0.13
 
 						entry.outerBeam.Size = Vector3.new(dist, outerWidth, outerWidth)
 						entry.outerBeam.CFrame = beamCFrame
-						entry.outerBeam.Transparency = if shakeAllowed then (0.58 + (1 - pulseWave) * 0.18) else 0.64
+						entry.outerBeam.Transparency = if shakeAllowed
+							then (0.58 + (1 - pulseWave) * 0.18)
+							else 0.64
 
 						entry.innerBeam.Size = Vector3.new(dist, innerWidth, innerWidth)
 						entry.innerBeam.CFrame = beamCFrame
-						entry.innerBeam.Transparency = if shakeAllowed then (0.36 + (1 - pulseWave) * 0.16) else 0.44
+						entry.innerBeam.Transparency = if shakeAllowed
+							then (0.36 + (1 - pulseWave) * 0.16)
+							else 0.44
 
-						entry.muzzleLight.Brightness = if shakeAllowed then (1.4 + pulseWave * 1.2) else 1.5
+						entry.muzzleLight.Brightness = if shakeAllowed
+							then (1.4 + pulseWave * 1.2)
+							else 1.5
 					end
 				end
 			end
@@ -2474,20 +2586,22 @@ local function _spawnSmelterPayoutSparks(position: Vector3): ()
 		spark.Transparency = 0.05
 		local sizeVal = _rng:NextNumber(0.24, 0.48)
 		spark.Size = Vector3.new(sizeVal, sizeVal, sizeVal)
-		local startPos = position + Vector3.new(
-			_rng:NextNumber(-1.4, 1.4),
-			_rng:NextNumber(0.3, 1.2),
-			_rng:NextNumber(-1.4, 1.4)
-		)
+		local startPos = position
+			+ Vector3.new(
+				_rng:NextNumber(-1.4, 1.4),
+				_rng:NextNumber(0.3, 1.2),
+				_rng:NextNumber(-1.4, 1.4)
+			)
 		spark.Position = startPos
 		spark.Parent = folder
 
 		local lifetime = _rng:NextNumber(0.38, 0.65)
-		local targetPos = startPos + Vector3.new(
-			_rng:NextNumber(-5.5, 5.5),
-			_rng:NextNumber(3.5, 8.5),
-			_rng:NextNumber(-5.5, 5.5)
-		)
+		local targetPos = startPos
+			+ Vector3.new(
+				_rng:NextNumber(-5.5, 5.5),
+				_rng:NextNumber(3.5, 8.5),
+				_rng:NextNumber(-5.5, 5.5)
+			)
 
 		local released = false
 		local function releaseSpark(): ()
@@ -2516,7 +2630,11 @@ local function _spawnSmelterPayoutSparks(position: Vector3): ()
 	end
 end
 
-local function _handleTitanStaggerState(payload: { active: boolean, duration: number?, linkCount: number? }): ()
+local function _handleTitanStaggerState(payload: {
+	active: boolean,
+	duration: number?,
+	linkCount: number?,
+}): ()
 	if type(payload) ~= "table" then
 		return
 	end
@@ -2766,7 +2884,8 @@ local function _startExtractionBeamLoop(): ()
 					local delta = entry.targetPos - entry.origin
 					local dist = math.max(0.5, delta.Magnitude)
 					local mid = (entry.origin + entry.targetPos) * 0.5
-					local beamCFrame = CFrame.lookAt(mid, entry.targetPos) * CFrame.Angles(0, math.rad(90), 0)
+					local beamCFrame = CFrame.lookAt(mid, entry.targetPos)
+						* CFrame.Angles(0, math.rad(90), 0)
 
 					local widthScale = math.sin(math.clamp(alpha, 0, 1) * math.pi)
 					local outerWidth = 0.55 + widthScale * 1.45
@@ -2850,7 +2969,11 @@ local function _handleStateSync(payload: Remotes.StateSyncPayload): ()
 	local newlyExtracted = false
 
 	for idx, coreItem in pairs(payload.socketCores) do
-		if type(idx) == "number" and type(coreItem) == "table" and type(coreItem.id) == "string" then
+		if
+			type(idx) == "number"
+			and type(coreItem) == "table"
+			and type(coreItem.id) == "string"
+		then
 			nextIds[idx] = coreItem.id
 			if _socketCoreSnapshotInitialized and _lastSocketCoreIds[idx] == nil then
 				newlyExtracted = true
@@ -3053,11 +3176,12 @@ local function _spawnScorchedDebrisShard(origin: Vector3, accentColor: Color3): 
 	shard.CanCollide = false
 	shard.CanQuery = false
 	shard.CastShadow = false
-	shard.CFrame = CFrame.new(origin) * CFrame.Angles(
-		_rng:NextNumber(0, math.pi * 2),
-		_rng:NextNumber(0, math.pi * 2),
-		_rng:NextNumber(0, math.pi * 2)
-	)
+	shard.CFrame = CFrame.new(origin)
+		* CFrame.Angles(
+			_rng:NextNumber(0, math.pi * 2),
+			_rng:NextNumber(0, math.pi * 2),
+			_rng:NextNumber(0, math.pi * 2)
+		)
 	shard.Parent = folder
 	_trackFinisherPart(shard)
 
@@ -3067,11 +3191,8 @@ local function _spawnScorchedDebrisShard(origin: Vector3, accentColor: Color3): 
 		_rng:NextNumber(-1, 1)
 	).Unit
 	shard.AssemblyLinearVelocity = outward * _rng:NextNumber(26, 52)
-	shard.AssemblyAngularVelocity = Vector3.new(
-		_rng:NextNumber(-18, 18),
-		_rng:NextNumber(-18, 18),
-		_rng:NextNumber(-18, 18)
-	)
+	shard.AssemblyAngularVelocity =
+		Vector3.new(_rng:NextNumber(-18, 18), _rng:NextNumber(-18, 18), _rng:NextNumber(-18, 18))
 
 	local att0 = Instance.new("Attachment")
 	att0.Position = Vector3.new(0, 0.16, 0)
@@ -3173,11 +3294,7 @@ local function _spawnFinisherChainDetonation(
 	ring.Transparency = 0.1
 	ring.Size = Vector3.new(0.38, 3.2, 3.2)
 	ring.CFrame = CFrame.new(pos)
-		* CFrame.Angles(
-			_rng:NextNumber(-0.32, 0.32),
-			_rng:NextNumber(0, math.pi * 2),
-			math.rad(90)
-		)
+		* CFrame.Angles(_rng:NextNumber(-0.32, 0.32), _rng:NextNumber(0, math.pi * 2), math.rad(90))
 	ring.Parent = folder
 	_trackFinisherPart(ring)
 
@@ -3500,11 +3617,13 @@ local function _handleTitanCollapseFinisher(payload: Remotes.TitanCollapseFinish
 				_activeFovTween:Cancel()
 				_activeFovTween = nil
 			end
-			local fovIn = _trackFinisherTween(TweenService:Create(
-				camera,
-				TweenInfo.new(0.5, Enum.EasingStyle.Quad, Enum.EasingDirection.In),
-				{ FieldOfView = FINISHER_ANTICIPATION_FOV }
-			))
+			local fovIn = _trackFinisherTween(
+				TweenService:Create(
+					camera,
+					TweenInfo.new(0.5, Enum.EasingStyle.Quad, Enum.EasingDirection.In),
+					{ FieldOfView = FINISHER_ANTICIPATION_FOV }
+				)
+			)
 			_activeFovTween = fovIn
 			fovIn:Play()
 		end
@@ -3545,8 +3664,12 @@ local function _handleTitanCollapseFinisher(payload: Remotes.TitanCollapseFinish
 					_activeFovTween:Cancel()
 					_activeFovTween = nil
 				end
-				local hitstopFov = if isStaggerExecution then EXECUTION_HITSTOP_FOV else FINISHER_HITSTOP_FOV
-				local hitstopDuration = if isStaggerExecution then EXECUTION_HITSTOP_DURATION else FINISHER_HITSTOP_DURATION
+				local hitstopFov = if isStaggerExecution
+					then EXECUTION_HITSTOP_FOV
+					else FINISHER_HITSTOP_FOV
+				local hitstopDuration = if isStaggerExecution
+					then EXECUTION_HITSTOP_DURATION
+					else FINISHER_HITSTOP_DURATION
 				camera.FieldOfView = hitstopFov
 				task.delay(hitstopDuration, function()
 					if _finisherToken ~= token then
@@ -3589,12 +3712,16 @@ local function _handleTitanCollapseFinisher(payload: Remotes.TitanCollapseFinish
 					_activeFovTween:Cancel()
 					_activeFovTween = nil
 				end
-				local aftermathFov = if isStaggerExecution then EXECUTION_AFTERMATH_FOV else FINISHER_AFTERMATH_FOV
-				local kickOut = _trackFinisherTween(TweenService:Create(
-					camera,
-					TweenInfo.new(0.14, Enum.EasingStyle.Quad, Enum.EasingDirection.Out),
-					{ FieldOfView = aftermathFov }
-				))
+				local aftermathFov = if isStaggerExecution
+					then EXECUTION_AFTERMATH_FOV
+					else FINISHER_AFTERMATH_FOV
+				local kickOut = _trackFinisherTween(
+					TweenService:Create(
+						camera,
+						TweenInfo.new(0.14, Enum.EasingStyle.Quad, Enum.EasingDirection.Out),
+						{ FieldOfView = aftermathFov }
+					)
+				)
 				_activeFovTween = kickOut
 				kickOut:Play()
 
@@ -3610,11 +3737,13 @@ local function _handleTitanCollapseFinisher(payload: Remotes.TitanCollapseFinish
 						_activeFovTween:Cancel()
 						_activeFovTween = nil
 					end
-					local settleFov = _trackFinisherTween(TweenService:Create(
-						cam,
-						TweenInfo.new(0.44, Enum.EasingStyle.Sine, Enum.EasingDirection.Out),
-						{ FieldOfView = DEFAULT_FOV }
-					))
+					local settleFov = _trackFinisherTween(
+						TweenService:Create(
+							cam,
+							TweenInfo.new(0.44, Enum.EasingStyle.Sine, Enum.EasingDirection.Out),
+							{ FieldOfView = DEFAULT_FOV }
+						)
+					)
 					_activeFovTween = settleFov
 					settleFov:Play()
 				end)
@@ -3839,7 +3968,8 @@ local function _startShieldBreakRingLoop(): ()
 				else
 					anyActive = true
 					local eased = 1 - (1 - alpha) * (1 - alpha)
-					local outerDia = entry.startDiameter + (entry.endDiameter - entry.startDiameter) * eased
+					local outerDia = entry.startDiameter
+						+ (entry.endDiameter - entry.startDiameter) * eased
 					local innerDia = outerDia * 0.72
 					local thickness = math.max(0.10, 0.36 * (1 - alpha * 0.65))
 					local ringCFrame = CFrame.new(entry.origin) * CFrame.Angles(0, 0, math.rad(90))
@@ -4127,10 +4257,12 @@ local function _startSynergyRingLoop(): ()
 				else
 					anyActive = true
 					local eased = 1 - (1 - alpha) * (1 - alpha)
-					local outerDia = entry.startDiameter + (entry.endDiameter - entry.startDiameter) * eased
+					local outerDia = entry.startDiameter
+						+ (entry.endDiameter - entry.startDiameter) * eased
 					local innerDia = outerDia * 0.70
 					local thickness = math.max(0.10, 0.34 * (1 - alpha * 0.6))
-					local ringCFrame = CFrame.new(entry.origin + Vector3.new(0, alpha * 1.8, 0)) * CFrame.Angles(0, 0, math.rad(90))
+					local ringCFrame = CFrame.new(entry.origin + Vector3.new(0, alpha * 1.8, 0))
+						* CFrame.Angles(0, 0, math.rad(90))
 
 					entry.outerRing.Size = Vector3.new(thickness, outerDia, outerDia)
 					entry.outerRing.CFrame = ringCFrame
@@ -4427,11 +4559,13 @@ local function _startEndgameAuraLoop(): ()
 				else
 					anyActive = true
 					local eased = 1 - (1 - alpha) * (1 - alpha)
-					local outerDia = entry.startDiameter + (entry.endDiameter - entry.startDiameter) * eased
+					local outerDia = entry.startDiameter
+						+ (entry.endDiameter - entry.startDiameter) * eased
 					local innerDia = outerDia * 0.68
 					local thickness = math.max(0.14, 0.55 * (1 - alpha * 0.55))
-					local ringCFrame = CFrame.new(entry.origin + Vector3.new(0, alpha * entry.riseHeight, 0))
-						* CFrame.Angles(0, 0, math.rad(90))
+					local ringCFrame = CFrame.new(
+						entry.origin + Vector3.new(0, alpha * entry.riseHeight, 0)
+					) * CFrame.Angles(0, 0, math.rad(90))
 
 					entry.outerRing.Size = Vector3.new(thickness, outerDia, outerDia)
 					entry.outerRing.CFrame = ringCFrame
@@ -4518,10 +4652,18 @@ local function _triggerEndgameSpawnAuraVfx(tier: number): ()
 	if not _isLowVfx() then
 		local origin = _resolveActiveTitanOrigin()
 		local isSolar = tier >= 5
-		local outerStart = if isSolar then Color3.fromRGB(255, 206, 78) else Color3.fromRGB(195, 75, 255)
-		local outerEnd = if isSolar then Color3.fromRGB(255, 136, 36) else Color3.fromRGB(120, 45, 210)
-		local innerStart = if isSolar then Color3.fromRGB(255, 240, 175) else Color3.fromRGB(225, 130, 255)
-		local innerEnd = if isSolar then Color3.fromRGB(255, 206, 78) else Color3.fromRGB(170, 95, 255)
+		local outerStart = if isSolar
+			then Color3.fromRGB(255, 206, 78)
+			else Color3.fromRGB(195, 75, 255)
+		local outerEnd = if isSolar
+			then Color3.fromRGB(255, 136, 36)
+			else Color3.fromRGB(120, 45, 210)
+		local innerStart = if isSolar
+			then Color3.fromRGB(255, 240, 175)
+			else Color3.fromRGB(225, 130, 255)
+		local innerEnd = if isSolar
+			then Color3.fromRGB(255, 206, 78)
+			else Color3.fromRGB(170, 95, 255)
 
 		-- Ground shockwave + rising aura crown
 		_spawnEndgameAuraRing(
@@ -4728,11 +4870,13 @@ local function _startPrestigePulseLoop(): ()
 				else
 					anyActive = true
 					local eased = 1 - (1 - alpha) * (1 - alpha)
-					local outerDia = entry.startDiameter + (entry.endDiameter - entry.startDiameter) * eased
+					local outerDia = entry.startDiameter
+						+ (entry.endDiameter - entry.startDiameter) * eased
 					local innerDia = outerDia * 0.68
 					local thickness = math.max(0.14, 0.50 * (1 - alpha * 0.55))
-					local ringCFrame = CFrame.new(entry.origin + Vector3.new(0, alpha * entry.riseHeight, 0))
-						* CFrame.Angles(0, 0, math.rad(90))
+					local ringCFrame = CFrame.new(
+						entry.origin + Vector3.new(0, alpha * entry.riseHeight, 0)
+					) * CFrame.Angles(0, 0, math.rad(90))
 
 					entry.outerRing.Size = Vector3.new(thickness, outerDia, outerDia)
 					entry.outerRing.CFrame = ringCFrame
@@ -5044,8 +5188,13 @@ local function _startMagneticArcLoop(): ()
 				else
 					anyActive = true
 					local eased = 1 - (1 - alpha) * (1 - alpha)
-					local jitterWave = math.sin(now * 44 + entry.phaseOffset) * entry.jitterAmplitude * (1 - alpha)
-					local jitterLift = math.cos(now * 38 + entry.phaseOffset * 1.7) * entry.jitterAmplitude * 0.65 * (1 - alpha)
+					local jitterWave = math.sin(now * 44 + entry.phaseOffset)
+						* entry.jitterAmplitude
+						* (1 - alpha)
+					local jitterLift = math.cos(now * 38 + entry.phaseOffset * 1.7)
+						* entry.jitterAmplitude
+						* 0.65
+						* (1 - alpha)
 					local jitterVec = Vector3.new(jitterWave, jitterLift, -jitterWave * 0.75)
 
 					local p0 = entry.startPos + jitterVec * 0.35
@@ -5166,7 +5315,8 @@ local function _triggerMagneticSurgeVfx(stage: "Charging" | "Surge"): ()
 			end
 			for i = 1, 4 do
 				local angle = (i - 1) * (math.pi * 0.5)
-				local skyPos = titanOrigin + Vector3.new(math.cos(angle) * 28, 32, math.sin(angle) * 28)
+				local skyPos = titanOrigin
+					+ Vector3.new(math.cos(angle) * 28, 32, math.sin(angle) * 28)
 				_spawnMagneticArc(apexPos, skyPos, 0.90, 1.65, MAGNETIC_ARC_SURGE_DURATION)
 			end
 		end
@@ -5360,18 +5510,28 @@ local function _startEndgameAttackRingLoop(): ()
 				else
 					anyActive = true
 					local isCollapsing = entry.startDiameter > entry.endDiameter
-					local eased = if isCollapsing then alpha * alpha else 1 - (1 - alpha) * (1 - alpha)
-					local outerDia = math.max(1.5, entry.startDiameter + (entry.endDiameter - entry.startDiameter) * eased)
+					local eased = if isCollapsing
+						then alpha * alpha
+						else 1 - (1 - alpha) * (1 - alpha)
+					local outerDia = math.max(
+						1.5,
+						entry.startDiameter + (entry.endDiameter - entry.startDiameter) * eased
+					)
 					local innerDia = math.max(0.8, outerDia * 0.72)
 					local thickness = math.max(0.16, 0.56 * (1 - alpha * 0.45))
-					local ringCFrame = CFrame.new(entry.origin + Vector3.new(0, alpha * entry.riseHeight, 0))
-						* CFrame.Angles(0, 0, math.rad(90))
+					local ringCFrame = CFrame.new(
+						entry.origin + Vector3.new(0, alpha * entry.riseHeight, 0)
+					) * CFrame.Angles(0, 0, math.rad(90))
 					local pulse = 0.5 + 0.5 * math.sin(elapsed * entry.pulseSpeed)
 
 					entry.outerRing.Size = Vector3.new(thickness, outerDia, outerDia)
 					entry.outerRing.CFrame = ringCFrame
 					entry.outerRing.Color = entry.outerStartColor:Lerp(entry.outerEndColor, eased)
-					entry.outerRing.Transparency = math.clamp(0.10 + 0.78 * (alpha * alpha) + pulse * 0.12 * (1 - alpha), 0.05, 1)
+					entry.outerRing.Transparency = math.clamp(
+						0.10 + 0.78 * (alpha * alpha) + pulse * 0.12 * (1 - alpha),
+						0.05,
+						1
+					)
 
 					entry.innerRing.Size = Vector3.new(thickness * 0.82, innerDia, innerDia)
 					entry.innerRing.CFrame = ringCFrame * CFrame.new(0, 0.24, 0)
@@ -5514,7 +5674,8 @@ _spawnSolarFlareSweepTelegraph = function(payload: Remotes.BossAttackTelegraphPa
 		return
 	end
 
-	local origin = (payload.origin or payload.targetPos or _resolveActiveTitanOrigin()) + Vector3.new(0, 0.45, 0)
+	local origin = (payload.origin or payload.targetPos or _resolveActiveTitanOrigin())
+		+ Vector3.new(0, 0.45, 0)
 	local duration = math.max(0.35, payload.duration)
 	local targetDiameter = math.max(24, payload.radius * 2)
 	local accent = payload.accentColor or Color3.fromRGB(255, 185, 45)
@@ -5666,8 +5827,7 @@ local function _handleEndgameAttackCounterAttributeChanged(): ()
 	_lastEndgameAttackCounterUntil = rawUntil
 	_triggerEndgameCounterShockwaveVfx()
 end
-
-;(function(): ()
+(function(): ()
 	local MAX_BOSS_RUSH_RINGS = 8
 	local BOSS_RUSH_RING_DURATION = 0.76
 	local BOSS_RUSH_VICTORY_RING_DURATION = 0.92
@@ -5801,21 +5961,31 @@ end
 					else
 						anyActive = true
 						local eased = 1 - (1 - alpha) * (1 - alpha)
-						local outerDia = math.max(1.5, entry.startDiameter + (entry.endDiameter - entry.startDiameter) * eased)
+						local outerDia = math.max(
+							1.5,
+							entry.startDiameter + (entry.endDiameter - entry.startDiameter) * eased
+						)
 						local innerDia = math.max(0.8, outerDia * 0.72)
 						local thickness = math.max(0.16, 0.58 * (1 - alpha * 0.48))
-						local ringCFrame = CFrame.new(entry.origin + Vector3.new(0, alpha * entry.riseHeight, 0))
-							* CFrame.Angles(0, 0, math.rad(90))
+						local ringCFrame = CFrame.new(
+							entry.origin + Vector3.new(0, alpha * entry.riseHeight, 0)
+						) * CFrame.Angles(0, 0, math.rad(90))
 						local pulse = 0.5 + 0.5 * math.sin(elapsed * entry.pulseSpeed)
 
 						entry.outerRing.Size = Vector3.new(thickness, outerDia, outerDia)
 						entry.outerRing.CFrame = ringCFrame
-						entry.outerRing.Color = entry.outerStartColor:Lerp(entry.outerEndColor, eased)
-						entry.outerRing.Transparency = math.clamp(0.08 + 0.80 * (alpha * alpha) + pulse * 0.12 * (1 - alpha), 0.04, 1)
+						entry.outerRing.Color =
+							entry.outerStartColor:Lerp(entry.outerEndColor, eased)
+						entry.outerRing.Transparency = math.clamp(
+							0.08 + 0.80 * (alpha * alpha) + pulse * 0.12 * (1 - alpha),
+							0.04,
+							1
+						)
 
 						entry.innerRing.Size = Vector3.new(thickness * 0.82, innerDia, innerDia)
 						entry.innerRing.CFrame = ringCFrame * CFrame.new(0, 0.24, 0)
-						entry.innerRing.Color = entry.innerStartColor:Lerp(entry.innerEndColor, eased)
+						entry.innerRing.Color =
+							entry.innerStartColor:Lerp(entry.innerEndColor, eased)
 						entry.innerRing.Transparency = math.clamp(0.16 + 0.84 * alpha, 0.08, 1)
 
 						entry.ringLight.Brightness = 8.0 * (1 - alpha * 0.85)
@@ -5885,7 +6055,11 @@ end
 		startBossRushPulseLoop()
 	end
 
-	local function pulseBossRushCamera(shakeIntensity: number, shakeDuration: number, kickFov: number): ()
+	local function pulseBossRushCamera(
+		shakeIntensity: number,
+		shakeDuration: number,
+		kickFov: number
+	): ()
 		if _localPlayer:GetAttribute("DisableCameraShake") == true then
 			return
 		end
@@ -6065,8 +6239,14 @@ end
 			end
 		end
 
-		local shakeIntensity = if clampedStage >= 3 then 0.68 elseif clampedStage == 2 then 0.56 else 0.44
-		local kickFov = if clampedStage >= 3 then BOSS_RUSH_KICK_FOV + 1.0 elseif clampedStage == 2 then BOSS_RUSH_KICK_FOV else BOSS_RUSH_KICK_FOV - 1.0
+		local shakeIntensity = if clampedStage >= 3
+			then 0.68
+			elseif clampedStage == 2 then 0.56
+			else 0.44
+		local kickFov = if clampedStage >= 3
+			then BOSS_RUSH_KICK_FOV + 1.0
+			elseif clampedStage == 2 then BOSS_RUSH_KICK_FOV
+			else BOSS_RUSH_KICK_FOV - 1.0
 		pulseBossRushCamera(shakeIntensity, 0.24, kickFov)
 	end
 
@@ -6129,7 +6309,9 @@ end
 		local rawState = Workspace:GetAttribute("BossRushState")
 		local state = if type(rawState) == "string" then rawState else ""
 		local rawStage = Workspace:GetAttribute("BossRushStage")
-		local stage = if type(rawStage) == "number" then math.clamp(math.floor(rawStage), 1, 3) else 1
+		local stage = if type(rawStage) == "number"
+			then math.clamp(math.floor(rawStage), 1, 3)
+			else 1
 
 		if state == "Active" then
 			if lastBossRushState ~= "Active" then
@@ -6153,10 +6335,12 @@ end
 
 	(CombatVfxController :: any)._bossRushInit = function(): ()
 		if not bossRushStateAttrConn then
-			bossRushStateAttrConn = Workspace:GetAttributeChangedSignal("BossRushState"):Connect(handleBossRushAttributeChanged)
+			bossRushStateAttrConn = Workspace:GetAttributeChangedSignal("BossRushState")
+				:Connect(handleBossRushAttributeChanged)
 		end
 		if not bossRushStageAttrConn then
-			bossRushStageAttrConn = Workspace:GetAttributeChangedSignal("BossRushStage"):Connect(handleBossRushAttributeChanged)
+			bossRushStageAttrConn = Workspace:GetAttributeChangedSignal("BossRushStage")
+				:Connect(handleBossRushAttributeChanged)
 		end
 	end
 
@@ -6191,9 +6375,8 @@ end
 		end
 		bossRushPulseCursor = 0
 	end
-end)()
-
-;(function(): ()
+end)();
+(function(): ()
 	local MAX_FINISHER_CHAIN_RINGS = 8
 	local FINISHER_CHAIN_RING_DURATION = 0.62
 
@@ -6321,21 +6504,31 @@ end)()
 					else
 						anyActive = true
 						local eased = 1 - (1 - alpha) * (1 - alpha)
-						local outerDia = math.max(1.5, entry.startDiameter + (entry.endDiameter - entry.startDiameter) * eased)
+						local outerDia = math.max(
+							1.5,
+							entry.startDiameter + (entry.endDiameter - entry.startDiameter) * eased
+						)
 						local innerDia = math.max(0.8, outerDia * 0.72)
 						local thickness = math.max(0.16, 0.54 * (1 - alpha * 0.45))
-						local ringCFrame = CFrame.new(entry.origin + Vector3.new(0, alpha * entry.riseHeight, 0))
-							* CFrame.Angles(0, 0, math.rad(90))
+						local ringCFrame = CFrame.new(
+							entry.origin + Vector3.new(0, alpha * entry.riseHeight, 0)
+						) * CFrame.Angles(0, 0, math.rad(90))
 						local pulse = 0.5 + 0.5 * math.sin(elapsed * entry.pulseSpeed)
 
 						entry.outerRing.Size = Vector3.new(thickness, outerDia, outerDia)
 						entry.outerRing.CFrame = ringCFrame
-						entry.outerRing.Color = entry.outerStartColor:Lerp(entry.outerEndColor, eased)
-						entry.outerRing.Transparency = math.clamp(0.08 + 0.82 * (alpha * alpha) + pulse * 0.10 * (1 - alpha), 0.04, 1)
+						entry.outerRing.Color =
+							entry.outerStartColor:Lerp(entry.outerEndColor, eased)
+						entry.outerRing.Transparency = math.clamp(
+							0.08 + 0.82 * (alpha * alpha) + pulse * 0.10 * (1 - alpha),
+							0.04,
+							1
+						)
 
 						entry.innerRing.Size = Vector3.new(thickness * 0.80, innerDia, innerDia)
 						entry.innerRing.CFrame = ringCFrame * CFrame.new(0, 0.22, 0)
-						entry.innerRing.Color = entry.innerStartColor:Lerp(entry.innerEndColor, eased)
+						entry.innerRing.Color =
+							entry.innerStartColor:Lerp(entry.innerEndColor, eased)
 						entry.innerRing.Transparency = math.clamp(0.16 + 0.84 * alpha, 0.08, 1)
 
 						entry.ringLight.Brightness = 6.5 * (1 - alpha * 0.85)
@@ -6521,7 +6714,9 @@ end)()
 
 	local function handleFinisherChainAttributeChanged(): ()
 		local rawCount = Workspace:GetAttribute("FinisherChainCount")
-		local count = if type(rawCount) == "number" then math.clamp(math.floor(rawCount), 0, 5) else 0
+		local count = if type(rawCount) == "number"
+			then math.clamp(math.floor(rawCount), 0, 5)
+			else 0
 		if count >= 1 and count > lastFinisherChainCount then
 			lastFinisherChainCount = count
 			triggerFinisherChainVfx(count)
@@ -6532,9 +6727,12 @@ end)()
 
 	(CombatVfxController :: any)._finisherChainInit = function(): ()
 		local rawCount = Workspace:GetAttribute("FinisherChainCount")
-		lastFinisherChainCount = if type(rawCount) == "number" then math.clamp(math.floor(rawCount), 0, 5) else 0
+		lastFinisherChainCount = if type(rawCount) == "number"
+			then math.clamp(math.floor(rawCount), 0, 5)
+			else 0
 		if not finisherChainAttrConn then
-			finisherChainAttrConn = Workspace:GetAttributeChangedSignal("FinisherChainCount"):Connect(handleFinisherChainAttributeChanged)
+			finisherChainAttrConn = Workspace:GetAttributeChangedSignal("FinisherChainCount")
+				:Connect(handleFinisherChainAttributeChanged)
 		end
 	end
 
@@ -6564,9 +6762,8 @@ end)()
 		end
 		finisherChainCursor = 0
 	end
-end)()
-
-;(function(): ()
+end)();
+(function(): ()
 	local MAX_WEATHER_SYNERGY_RINGS = 8
 	local WEATHER_SYNERGY_RING_DURATION = 0.78
 
@@ -6730,21 +6927,31 @@ end)()
 					else
 						anyActive = true
 						local eased = 1 - (1 - alpha) * (1 - alpha)
-						local outerDia = math.max(1.5, entry.startDiameter + (entry.endDiameter - entry.startDiameter) * eased)
+						local outerDia = math.max(
+							1.5,
+							entry.startDiameter + (entry.endDiameter - entry.startDiameter) * eased
+						)
 						local innerDia = math.max(0.8, outerDia * 0.74)
 						local thickness = math.max(0.18, 0.58 * (1 - alpha * 0.45))
-						local ringCFrame = CFrame.new(entry.origin + Vector3.new(0, alpha * entry.riseHeight, 0))
-							* CFrame.Angles(0, 0, math.rad(90))
+						local ringCFrame = CFrame.new(
+							entry.origin + Vector3.new(0, alpha * entry.riseHeight, 0)
+						) * CFrame.Angles(0, 0, math.rad(90))
 						local pulse = 0.5 + 0.5 * math.sin(elapsed * entry.pulseSpeed)
 
 						entry.outerRing.Size = Vector3.new(thickness, outerDia, outerDia)
 						entry.outerRing.CFrame = ringCFrame
-						entry.outerRing.Color = entry.outerStartColor:Lerp(entry.outerEndColor, eased)
-						entry.outerRing.Transparency = math.clamp(0.10 + 0.80 * (alpha * alpha) + pulse * 0.10 * (1 - alpha), 0.05, 1)
+						entry.outerRing.Color =
+							entry.outerStartColor:Lerp(entry.outerEndColor, eased)
+						entry.outerRing.Transparency = math.clamp(
+							0.10 + 0.80 * (alpha * alpha) + pulse * 0.10 * (1 - alpha),
+							0.05,
+							1
+						)
 
 						entry.innerRing.Size = Vector3.new(thickness * 0.78, innerDia, innerDia)
 						entry.innerRing.CFrame = ringCFrame * CFrame.new(0, 0.24, 0)
-						entry.innerRing.Color = entry.innerStartColor:Lerp(entry.innerEndColor, eased)
+						entry.innerRing.Color =
+							entry.innerStartColor:Lerp(entry.innerEndColor, eased)
 						entry.innerRing.Transparency = math.clamp(0.18 + 0.82 * alpha, 0.08, 1)
 
 						entry.ringLight.Brightness = 6.0 * (1 - alpha * 0.85)
@@ -6859,7 +7066,8 @@ end)()
 		local rawMode = Workspace:GetAttribute("WeatherSynergyMode")
 		lastWeatherSynergyMode = if type(rawMode) == "string" then rawMode else ""
 		if not weatherSynergyAttrConn then
-			weatherSynergyAttrConn = Workspace:GetAttributeChangedSignal("WeatherSynergyMode"):Connect(handleWeatherSynergyAttributeChanged)
+			weatherSynergyAttrConn = Workspace:GetAttributeChangedSignal("WeatherSynergyMode")
+				:Connect(handleWeatherSynergyAttributeChanged)
 		end
 	end
 
@@ -6911,7 +7119,9 @@ local function _handleTitanShieldState(payload: any): ()
 		return
 	end
 	local isActive = payload.shieldBreakActive == true
-	local untilVal = if type(payload.shieldBreakUntil) == "number" then payload.shieldBreakUntil else 0
+	local untilVal = if type(payload.shieldBreakUntil) == "number"
+		then payload.shieldBreakUntil
+		else 0
 	if isActive then
 		if untilVal > 0 and untilVal <= _lastShieldBreakUntil then
 			return
@@ -7028,23 +7238,51 @@ function CombatVfxController.init(): ()
 
 	_ensureVfxFolder()
 
-	table.insert(_remoteConns, Remotes.get("BossAttackTelegraph").OnClientEvent:Connect(_handleBossAttackTelegraph))
-	table.insert(_remoteConns, Remotes.get("DamageNumber").OnClientEvent:Connect(_handleDamageNumber))
+	table.insert(
+		_remoteConns,
+		Remotes.get("BossAttackTelegraph").OnClientEvent:Connect(_handleBossAttackTelegraph)
+	)
+	table.insert(
+		_remoteConns,
+		Remotes.get("DamageNumber").OnClientEvent:Connect(_handleDamageNumber)
+	)
 	table.insert(_remoteConns, Remotes.get("CutVfx").OnClientEvent:Connect(_handleCutVfx))
-	table.insert(_remoteConns, Remotes.get("RailgunFireVfx").OnClientEvent:Connect(_handleRailgunFireVfx))
-	table.insert(_remoteConns, Remotes.get("OverloadPhaseState").OnClientEvent:Connect(_handleOverloadPhaseState))
-	table.insert(_remoteConns, Remotes.get("WorldEventPulse").OnClientEvent:Connect(_handleWorldEventPulse))
-	table.insert(_remoteConns, Remotes.get("TitanCollapseFinisher").OnClientEvent:Connect(_handleTitanCollapseFinisher))
-	table.insert(_remoteConns, Remotes.get("AerialBoostState").OnClientEvent:Connect(_handleAerialBoostState))
+	table.insert(
+		_remoteConns,
+		Remotes.get("RailgunFireVfx").OnClientEvent:Connect(_handleRailgunFireVfx)
+	)
+	table.insert(
+		_remoteConns,
+		Remotes.get("OverloadPhaseState").OnClientEvent:Connect(_handleOverloadPhaseState)
+	)
+	table.insert(
+		_remoteConns,
+		Remotes.get("WorldEventPulse").OnClientEvent:Connect(_handleWorldEventPulse)
+	)
+	table.insert(
+		_remoteConns,
+		Remotes.get("TitanCollapseFinisher").OnClientEvent:Connect(_handleTitanCollapseFinisher)
+	)
+	table.insert(
+		_remoteConns,
+		Remotes.get("AerialBoostState").OnClientEvent:Connect(_handleAerialBoostState)
+	)
 	_titanStateSyncConn = Remotes.get("TitanStateSync").OnClientEvent:Connect(_handleTitanStateSync)
-	_staggerRemoteConn = Remotes.get("TitanStaggerState").OnClientEvent:Connect(_handleTitanStaggerState)
+	_staggerRemoteConn = Remotes.get("TitanStaggerState").OnClientEvent
+		:Connect(_handleTitanStaggerState)
 	_stateSyncConn = Remotes.get("StateSync").OnClientEvent:Connect(_handleStateSync)
-	_shieldBreakAttrConn = Workspace:GetAttributeChangedSignal("ShieldBreakUntil"):Connect(_handleShieldBreakAttributeChanged)
-	_synergyAttrConn = Workspace:GetAttributeChangedSignal("SynergyOverdriveUntil"):Connect(_handleSynergyOverdriveAttributeChanged)
-	_endgameTierAttrConn = Workspace:GetAttributeChangedSignal("TitanEndgameTier"):Connect(_handleEndgameTierAttributeChanged)
-	_monumentBuffAttrConn = Workspace:GetAttributeChangedSignal("MonumentBuffUntil"):Connect(_handleMonumentBuffAttributeChanged)
-	_magneticSurgeAttrConn = Workspace:GetAttributeChangedSignal("MagneticSurgeState"):Connect(_handleMagneticSurgeAttributeChanged)
-	_endgameAttackCounterAttrConn = Workspace:GetAttributeChangedSignal("EndgameAttackCounterUntil"):Connect(_handleEndgameAttackCounterAttributeChanged)
+	_shieldBreakAttrConn = Workspace:GetAttributeChangedSignal("ShieldBreakUntil")
+		:Connect(_handleShieldBreakAttributeChanged)
+	_synergyAttrConn = Workspace:GetAttributeChangedSignal("SynergyOverdriveUntil")
+		:Connect(_handleSynergyOverdriveAttributeChanged)
+	_endgameTierAttrConn = Workspace:GetAttributeChangedSignal("TitanEndgameTier")
+		:Connect(_handleEndgameTierAttributeChanged)
+	_monumentBuffAttrConn = Workspace:GetAttributeChangedSignal("MonumentBuffUntil")
+		:Connect(_handleMonumentBuffAttributeChanged)
+	_magneticSurgeAttrConn = Workspace:GetAttributeChangedSignal("MagneticSurgeState")
+		:Connect(_handleMagneticSurgeAttributeChanged)
+	_endgameAttackCounterAttrConn = Workspace:GetAttributeChangedSignal("EndgameAttackCounterUntil")
+		:Connect(_handleEndgameAttackCounterAttributeChanged)
 	local bossRushInit = (CombatVfxController :: any)._bossRushInit
 	if type(bossRushInit) == "function" then
 		bossRushInit()
@@ -7061,7 +7299,10 @@ function CombatVfxController.init(): ()
 			if triggeringPlayer ~= _localPlayer then
 				return
 			end
-			if prompt.Name == "TelemetryConsolePrompt" or prompt.Name == "ContractTerminalPrompt" then
+			if
+				prompt.Name == "TelemetryConsolePrompt"
+				or prompt.Name == "ContractTerminalPrompt"
+			then
 				local audioEngine = _getAudioEngine()
 				if audioEngine and audioEngine.playTelemetryPing then
 					audioEngine.playTelemetryPing()
@@ -7309,5 +7550,88 @@ function CombatVfxController.init(): ()
 		_activeExpandingRings = 0
 	end)
 end
+(function(): ()
+	local MAX_HIT_SPARK_BURSTS = 16
+	local activeHitSparkBursts = 0
+	local hitCombo = 0
+	local lastHitTime = 0
+	(CombatVfxController :: any)._triggerSalvageHitBurst = function(
+		payload: Remotes.CutVfxPayload
+	): ()
+		if payload.cutterPlayer == _localPlayer then
+			local now = os.clock()
+			if now - lastHitTime > 2.5 then
+				hitCombo = 1
+			else
+				hitCombo += 1
+			end
+			lastHitTime = now
+			FeedbackController.impactPunch(
+				if payload.isCrit or payload.isBreach then 1.05 else 0.55
+			)
+			FeedbackController.playComboHitSfx(hitCombo)
+		end
+
+		if _isLowVfx() or activeHitSparkBursts >= MAX_HIT_SPARK_BURSTS then
+			return
+		end
+
+		activeHitSparkBursts += 1
+		local folder = _ensureVfxFolder()
+		local dir = Vector3.new(0, 1, 0)
+		local cutterChar = if payload.cutterPlayer then payload.cutterPlayer.Character else nil
+		local cutterHrp = if cutterChar then cutterChar:FindFirstChild("HumanoidRootPart") else nil
+		if cutterHrp and cutterHrp:IsA("BasePart") then
+			local delta = cutterHrp.Position - payload.hitPos
+			if delta.Magnitude > 0.1 then
+				dir = delta.Unit
+			end
+		end
+
+		local anchor = Instance.new("Part")
+		anchor.Name = "HitSparkBurstAnchor"
+		anchor.Size = Vector3.new(0.25, 0.25, 0.25)
+		anchor.CFrame = CFrame.lookAt(payload.hitPos, payload.hitPos + dir)
+		anchor.Anchored = true
+		anchor.CanCollide = false
+		anchor.CanQuery = false
+		anchor.CastShadow = false
+		anchor.Transparency = 1
+		anchor.Parent = folder
+
+		local sparkColor = if payload.isCrit
+			then Color3.fromRGB(255, 225, 95)
+			elseif typeof(payload.beamColor) == "Color3" then payload.beamColor
+			else Color3.fromRGB(255, 175, 65)
+
+		local emitter = Instance.new("ParticleEmitter")
+		emitter.Name = "DirectionalHitSparks"
+		emitter.Color = ColorSequence.new(Color3.fromRGB(255, 250, 220), sparkColor)
+		emitter.LightEmission = 1
+		emitter.EmissionDirection = Enum.NormalId.Front
+		emitter.SpreadAngle = Vector2.new(55, 55)
+		emitter.Size = NumberSequence.new({
+			NumberSequenceKeypoint.new(0, 0.24),
+			NumberSequenceKeypoint.new(1, 0.03),
+		})
+		emitter.Transparency = NumberSequence.new({
+			NumberSequenceKeypoint.new(0, 0.05),
+			NumberSequenceKeypoint.new(1, 1),
+		})
+		emitter.Lifetime = NumberRange.new(0.16, 0.34)
+		emitter.Speed = NumberRange.new(16, 32)
+		emitter.Acceleration = Vector3.new(0, -30, 0)
+		emitter.Rate = 0
+		emitter.Parent = anchor
+		emitter:Emit(if payload.isCrit then 14 else 8)
+
+		task.delay(0.42, function()
+			if anchor.Parent then
+				anchor:Destroy()
+			end
+			activeHitSparkBursts = math.max(0, activeHitSparkBursts - 1)
+		end)
+	end
+end)()
 
 return CombatVfxController

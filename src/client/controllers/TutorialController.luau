@@ -23,7 +23,10 @@ local _beam: Beam? = nil
 local _att0: Attachment? = nil
 local _att1: Attachment? = nil
 local _targetPart: Part? = nil
+local _targetMarkerLabel: TextLabel? = nil
+local _targetMarkerGui: BillboardGui? = nil
 local _time = 0
+local _lastStepText = ""
 
 local function _ensureBeamTarget(): (Part, Attachment)
 	if _targetPart and _targetPart.Parent and _att1 and _att1.Parent then
@@ -40,23 +43,74 @@ local function _ensureBeamTarget(): (Part, Attachment)
 
 	local a1 = Instance.new("Attachment")
 	a1.Parent = p
+
+	local bb = Instance.new("BillboardGui")
+	bb.Name = "TutorialTargetMarker"
+	bb.Size = UDim2.fromOffset(124, 28)
+	bb.StudsOffset = Vector3.new(0, 3.5, 0)
+	bb.AlwaysOnTop = true
+	bb.LightInfluence = 0
+	bb.MaxDistance = 450
+	bb.Adornee = p
+	bb.Parent = p
+
+	local lbl = Instance.new("TextLabel")
+	lbl.Size = UDim2.fromScale(1, 1)
+	lbl.BackgroundColor3 = Color3.fromRGB(12, 16, 24)
+	lbl.BackgroundTransparency = 0.15
+	lbl.Font = Enum.Font.GothamBlack
+	lbl.TextSize = 12
+	lbl.TextScaled = false
+	lbl.TextColor3 = Color3.fromRGB(0, 235, 255)
+	lbl.Text = "◈ ZIEL"
+	lbl.Parent = bb
+	Instance.new("UICorner", lbl).CornerRadius = UDim.new(0, 6)
+
+	local bbStroke = Instance.new("UIStroke")
+	bbStroke.Color = Color3.fromRGB(0, 235, 255)
+	bbStroke.Thickness = 1.5
+	bbStroke.Parent = lbl
+
 	_targetPart = p
 	_att1 = a1
+	_targetMarkerGui = bb
+	_targetMarkerLabel = lbl
 	return p, a1
 end
 
-local function _setBeamEnabled(enabled: boolean, targetPos: Vector3?, color: Color3?): ()
+local function _setBeamEnabled(
+	enabled: boolean,
+	targetPos: Vector3?,
+	color: Color3?,
+	markerText: string?
+): ()
 	local char = _localPlayer.Character
 	local hrp = if char then char:FindFirstChild("HumanoidRootPart") else nil
 	if not enabled or not targetPos or not hrp or not hrp:IsA("BasePart") then
 		if _beam then
 			_beam.Enabled = false
 		end
+		if _targetMarkerGui then
+			_targetMarkerGui.Enabled = false
+		end
 		return
 	end
 
 	local targetPart, a1 = _ensureBeamTarget()
 	targetPart.Position = targetPos
+	if _targetMarkerGui then
+		_targetMarkerGui.Enabled = true
+	end
+	if _targetMarkerLabel then
+		_targetMarkerLabel.Text = markerText or "◈ ZIEL"
+		if color then
+			_targetMarkerLabel.TextColor3 = color
+			local st = _targetMarkerLabel:FindFirstChildOfClass("UIStroke")
+			if st then
+				st.Color = color
+			end
+		end
+	end
 
 	if not _att0 or _att0.Parent ~= hrp then
 		if _att0 then
@@ -64,7 +118,7 @@ local function _setBeamEnabled(enabled: boolean, targetPos: Vector3?, color: Col
 		end
 		local a0 = Instance.new("Attachment")
 		a0.Name = "TutorialBeamOrigin"
-		a0.Position = Vector3.new(0, -1.8, 0)
+		a0.Position = Vector3.new(0, -1.6, 0)
 		a0.Parent = hrp
 		_att0 = a0
 	end
@@ -74,11 +128,18 @@ local function _setBeamEnabled(enabled: boolean, targetPos: Vector3?, color: Col
 		b.Name = "TutorialGuideBeam"
 		b.FaceCamera = true
 		b.LightEmission = 1
+		b.LightInfluence = 0
+		b.Brightness = 2.2
 		b.Texture = "rbxasset://textures/particles/sparkles_main.dds"
-		b.TextureLength = 4
-		b.TextureSpeed = 2.5
-		b.Width0 = 1.1
-		b.Width1 = 1.4
+		b.TextureLength = 3.5
+		b.TextureSpeed = 3.2
+		b.Transparency = NumberSequence.new({
+			NumberSequenceKeypoint.new(0, 0.05),
+			NumberSequenceKeypoint.new(0.85, 0.1),
+			NumberSequenceKeypoint.new(1, 0.25),
+		})
+		b.Width0 = 1.4
+		b.Width1 = 1.8
 		b.Parent = Workspace
 		_beam = b
 	end
@@ -90,9 +151,9 @@ local function _setBeamEnabled(enabled: boolean, targetPos: Vector3?, color: Col
 	if color then
 		b.Color = ColorSequence.new(color)
 	end
-	local pulse = 1.0 + math.sin(_time * 5) * 0.25
-	b.Width0 = 1.0 * pulse
-	b.Width1 = 1.3 * pulse
+	local pulse = 1.0 + math.sin(_time * 6) * 0.28
+	b.Width0 = 1.35 * pulse
+	b.Width1 = 1.75 * pulse
 end
 
 local function _findNearestDropPos(fromPos: Vector3): Vector3?
@@ -203,14 +264,32 @@ function TutorialController.init(): ()
 
 	local banner = Instance.new("Frame")
 	banner.Name = "TutorialBanner"
-	banner.Size = UDim2.fromOffset(500, 52)
-	banner.Position = UDim2.new(0.5, -250, 0, 112)
+	banner.Size = UDim2.fromOffset(520, 56)
+	banner.Position = UDim2.new(0.5, -260, 0, 112)
 	banner.BackgroundColor3 = UiTheme.COLORS.BG_DARK
-	banner.BackgroundTransparency = 0.08
-	banner.Visible = false
+	banner.BackgroundTransparency = 0.06
+	banner.Visible = true
 	banner.Parent = gui
 	UiTheme.stylePanel(banner, UiTheme.COLORS.CYAN, 10)
 	_bannerFrame = banner
+
+	local bannerScale = Instance.new("UIScale")
+	bannerScale.Scale = 0.9
+	bannerScale.Parent = banner
+	TweenService
+		:Create(bannerScale, TweenInfo.new(0.28, Enum.EasingStyle.Back, Enum.EasingDirection.Out), {
+			Scale = 1.0,
+		})
+		:Play()
+
+	local bannerStroke = banner:FindFirstChildOfClass("UIStroke")
+	if bannerStroke then
+		TweenService:Create(
+			bannerStroke,
+			TweenInfo.new(0.9, Enum.EasingStyle.Sine, Enum.EasingDirection.InOut, -1, true),
+			{ Transparency = 0.02 }
+		):Play()
+	end
 
 	local label = Instance.new("TextLabel")
 	label.Size = UDim2.new(1, -124, 1, -8)
@@ -249,14 +328,18 @@ function TutorialController.init(): ()
 
 	local skipHoverTween = TweenInfo.new(0.12, Enum.EasingStyle.Quad, Enum.EasingDirection.Out)
 	skipBtn.MouseEnter:Connect(function()
-		TweenService:Create(skipBtn, skipHoverTween, { BackgroundColor3 = Color3.fromRGB(56, 70, 94) }):Play()
+		TweenService
+			:Create(skipBtn, skipHoverTween, { BackgroundColor3 = Color3.fromRGB(56, 70, 94) })
+			:Play()
 		TweenService:Create(skipStroke, skipHoverTween, {
 			Color = Color3.fromRGB(130, 215, 245),
 			Transparency = 0,
 		}):Play()
 	end)
 	skipBtn.MouseLeave:Connect(function()
-		TweenService:Create(skipBtn, skipHoverTween, { BackgroundColor3 = Color3.fromRGB(43, 53, 72) }):Play()
+		TweenService
+			:Create(skipBtn, skipHoverTween, { BackgroundColor3 = Color3.fromRGB(43, 53, 72) })
+			:Play()
 		TweenService:Create(skipStroke, skipHoverTween, {
 			Color = Color3.fromRGB(98, 152, 184),
 			Transparency = 0.15,
@@ -267,7 +350,7 @@ function TutorialController.init(): ()
 	skipBtn.Activated:Connect(function()
 		Remotes.get("SkipTutorial"):FireServer()
 		banner.Visible = false
-		_setBeamEnabled(false, nil, nil)
+		_setBeamEnabled(false, nil, nil, nil)
 	end)
 
 	Remotes.get("StateSync").OnClientEvent:Connect(function(payload: Remotes.PlayerStatePayload)
@@ -280,20 +363,20 @@ function TutorialController.init(): ()
 		if _bannerFrame then
 			_bannerFrame.Visible = false
 		end
-		_setBeamEnabled(false, nil, nil)
+		_setBeamEnabled(false, nil, nil, nil)
 	end)
 
 	RunService.RenderStepped:Connect(function(dt: number)
 		_time += dt
-		local state = _latestState
-		if not state or not _bannerFrame or not _stepLabel then
+		if not _bannerFrame or not _stepLabel then
 			return
 		end
 
-		local step = state.onboardingStep or 0
+		local state = _latestState
+		local step = if state then (state.onboardingStep or 0) else 0
 		if step >= 4 then
 			_bannerFrame.Visible = false
-			_setBeamEnabled(false, nil, nil)
+			_setBeamEnabled(false, nil, nil, nil)
 			return
 		end
 
@@ -302,22 +385,61 @@ function TutorialController.init(): ()
 		local hrp = if char then char:FindFirstChild("HumanoidRootPart") else nil
 		local playerPos = if hrp and hrp:IsA("BasePart") then hrp.Position else Vector3.zero
 
+		local nextText = ""
 		if step < 2 then
-			_stepLabel.Text = "SCHRITT 1/3: Folge dem Strahl zum Titan — halte [E] bis ein Teil abfällt!"
-			_setBeamEnabled(true, _findActiveTitanPos(), Color3.fromRGB(0, 235, 255))
+			local titanPos = _findActiveTitanPos()
+			local dist = math.round((titanPos - playerPos).Magnitude)
+			nextText = string.format(
+				"◈ ZIEL 1/3 (%dm): Folge dem Strahl zum Titan — halte [E] zum Schneiden!",
+				dist
+			)
+			_setBeamEnabled(
+				true,
+				titanPos,
+				Color3.fromRGB(0, 235, 255),
+				string.format("◈ TITAN (%dm)", dist)
+			)
 		elseif step == 2 then
-			if state.currentWeight <= 0 then
-				_stepLabel.Text = "SCHRITT 2/3: Hebe den abgetrennten Schrott am Boden auf!"
+			if state and state.currentWeight <= 0 then
 				local dropPos = _findNearestDropPos(playerPos) or _findActiveTitanPos()
-				_setBeamEnabled(true, dropPos, Color3.fromRGB(255, 195, 55))
+				local dist = math.round((dropPos - playerPos).Magnitude)
+				nextText = string.format(
+					"◈ ZIEL 2/3 (%dm): Hebe den abgetrennten Schrott am Boden auf!",
+					dist
+				)
+				_setBeamEnabled(
+					true,
+					dropPos,
+					Color3.fromRGB(255, 195, 55),
+					string.format("◈ SCHROTT (%dm)", dist)
+				)
 			else
-				_stepLabel.Text = "SCHRITT 2/3: Folge dem grünen Strahl zurück zu deiner SELL SCRAP Zone!"
-				local sellPos = _findSellZonePos(state.dockIndex)
-				_setBeamEnabled(sellPos ~= nil, sellPos, Color3.fromRGB(70, 255, 120))
+				local sellPos = if state then _findSellZonePos(state.dockIndex) else nil
+				if sellPos then
+					local dist = math.round((sellPos - playerPos).Magnitude)
+					nextText = string.format(
+						"◈ ZIEL 2/3 (%dm): Folge dem grünen Strahl zurück zu deiner SELL ZONE!",
+						dist
+					)
+					_setBeamEnabled(
+						true,
+						sellPos,
+						Color3.fromRGB(70, 255, 120),
+						string.format("◈ SELL (%dm)", dist)
+					)
+				else
+					nextText = "◈ ZIEL 2/3: Bringe deinen Schrott zurück zur SELL SCRAP Zone!"
+					_setBeamEnabled(false, nil, nil, nil)
+				end
 			end
 		elseif step == 3 then
-			_stepLabel.Text = "SCHRITT 3/3: Öffne SHOP links & kaufe dein erstes Upgrade (Cutter Lv.2)!"
-			_setBeamEnabled(false, nil, nil)
+			nextText = "◈ ZIEL 3/3: Öffne SHOP links & kaufe dein erstes Upgrade (Cutter Lv.2)!"
+			_setBeamEnabled(false, nil, nil, nil)
+		end
+
+		if nextText ~= _lastStepText then
+			_lastStepText = nextText
+			_stepLabel.Text = nextText
 		end
 	end)
 end

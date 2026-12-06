@@ -3,12 +3,12 @@ tags: [client, controller]
 layer: client
 status: active
 source: src/client/controllers/TutorialController.luau
-loc: 326
+loc: 448
 ---
 
 # TutorialController
 
-> **Layer:** Client Controller | **Source:** `src/client/controllers/TutorialController.luau` | **LOC:** 326 | **Dashboard:** [[00_Dashboard]]
+> **Layer:** Client Controller | **Source:** `src/client/controllers/TutorialController.luau` | **LOC:** 448 | **Dashboard:** [[00_Dashboard]]
 
 ## Dependencies (`require`)
 

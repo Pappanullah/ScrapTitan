@@ -3,12 +3,12 @@ tags: [client, controller]
 layer: client
 status: active
 source: src/client/controllers/FeedbackController.luau
-loc: 371
+loc: 505
 ---
 
 # FeedbackController
 
-> **Layer:** Client Controller | **Source:** `src/client/controllers/FeedbackController.luau` | **LOC:** 371 | **Dashboard:** [[00_Dashboard]]
+> **Layer:** Client Controller | **Source:** `src/client/controllers/FeedbackController.luau` | **LOC:** 505 | **Dashboard:** [[00_Dashboard]]
 
 ## Dependencies (`require`)
 
@@ -20,6 +20,7 @@ loc: 371
 - [[BossCinematicController]]
 - [[CombatVfxController]]
 - [[CrateRouletteModal]]
+- [[CutterController]]
 - [[CutterVfxController]]
 - [[GadgetController]]
 - [[HoverboardController]]
@@ -49,6 +50,9 @@ loc: 371
 - `FeedbackController.setVolumeMultiplier()`
 - `FeedbackController.getVolumeMultiplier()`
 - `FeedbackController.playSfx()`
+- `FeedbackController.impactPunch()`
+- `FeedbackController.playComboHitSfx()`
+- `FeedbackController.triggerHazardDeathFeedback()`
 - `FeedbackController.shake()`
 - `FeedbackController.flashPart()`
 - `FeedbackController.spawnCashPopup()`
