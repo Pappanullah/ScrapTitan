@@ -4066,13 +4066,13 @@ local function _buildBlackMarketHub(arena: Folder): ()
 			trophyCyanLight.Range = 14
 			trophyCyanLight.Parent = trophyCyanAnchor
 
-			if
-				AssetRegistry.cloneVisual(
-					AssetRegistry.NAMES.ScrapTitanApexTrophyCore,
-					trophyCoreCF,
-					trophyModel
-				)
-			then
+			local clonedTrophy = AssetRegistry.cloneVisual(
+				AssetRegistry.NAMES.ScrapTitanApexTrophyCore,
+				trophyCoreCF,
+				trophyModel
+			)
+			if clonedTrophy then
+				clonedTrophy.Name = "Mesh_ScrapTitanApexTrophyCore"
 				_hideModelParts(procTrophy)
 			end
 		end

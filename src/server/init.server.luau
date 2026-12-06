@@ -64,6 +64,7 @@ local OverloadPhaseService = require(ServicesFolder:WaitForChild("OverloadPhaseS
 local ContractService = require(ServicesFolder:WaitForChild("ContractService"))
 local BossRushService = require(ServicesFolder:WaitForChild("BossRushService"))
 local PbrMaterialService = require(ServicesFolder:WaitForChild("PbrMaterialService"))
+local AssetHydratorService = require(ServicesFolder:WaitForChild("AssetHydratorService"))
 local FinisherChainService = require(ServicesFolder:WaitForChild("FinisherChainService"))
 local FlashDealService = require(ServicesFolder:WaitForChild("FlashDealService"))
 local MutationMasteryService = require(ServicesFolder:WaitForChild("MutationMasteryService"))
@@ -93,6 +94,7 @@ CoreAlarmService.setOnAlarmChanged(function(active: boolean, anomalySpeed: numbe
 end)
 
 PbrMaterialService.init()
+AssetHydratorService.init()
 WorldBuilderService.init()
 WorldZonesService.init()
 WorldHazardBoundaryService.init()

@@ -5,6 +5,7 @@ on:
     branches: [ main ]
   pull_request:
     branches: [ main ]
+  workflow_dispatch:
 
 jobs:
   build-and-lint:
@@ -17,6 +18,9 @@ jobs:
       - name: Setup Rokit toolchain
         uses: rojo-rbx/setup-rokit@v1
 
+      - name: Check formatting (StyLua)
+        run: stylua --check src/
+
       - name: Run Selene linter
         run: selene src/
 
@@ -25,3 +29,24 @@ jobs:
 
       - name: Run Lune test suite
         run: lune run tests/run_all.luau
+
+  publish-staging:
+    if: github.event_name == 'workflow_dispatch'
+    needs: build-and-lint
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Rokit toolchain
+        uses: rojo-rbx/setup-rokit@v1
+
+      - name: Build Roblox place file
+        run: rojo build default.project.json -o ScrapTitan.rbxl
+
+      - name: Publish to Roblox Staging
+        if: ${{ secrets.RBXCLOUD_API_KEY != '' }}
+        env:
+          RBXCLOUD_API_KEY: ${{ secrets.RBXCLOUD_API_KEY }}
+        run: rbxcloud experience publish -u 10779612178 -p 99730574901198 -f ScrapTitan.rbxl -t saved

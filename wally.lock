@@ -8,6 +8,11 @@ version = "3.5.0"
 dependencies = []
 
 [[package]]
+name = "chabba100/zone"
+version = "5.0.6"
+dependencies = []
+
+[[package]]
 name = "evaera/cmdr"
 version = "1.13.1"
 dependencies = []
@@ -15,4 +20,14 @@ dependencies = []
 [[package]]
 name = "rami/scrap-titan"
 version = "0.1.0"
-dependencies = [["Cmdr", "evaera/cmdr@1.13.1"], ["TopbarPlus", "1foreverhd/topbarplus@3.5.0"]]
+dependencies = [["Cmdr", "evaera/cmdr@1.13.1"], ["Signal", "sleitnick/signal@2.0.3"], ["TopbarPlus", "1foreverhd/topbarplus@3.5.0"], ["Trove", "sleitnick/trove@1.8.0"], ["Zone", "chabba100/zone@5.0.6"]]
+
+[[package]]
+name = "sleitnick/signal"
+version = "2.0.3"
+dependencies = []
+
+[[package]]
+name = "sleitnick/trove"
+version = "1.8.0"
+dependencies = []

@@ -18,3 +18,5 @@ Permanent workspace rules enforced by `tools/release_gate.ps1` and CI.
    - Only Windows/Gotham-safe glyphs allowed: `⚙ ■ ◈ ✓ ⇄ ⚡ ★ ◆ X`.
    - `SCHEMA_VERSION == 6` in `src/server/services/DataService.luau`.
    - Windows PowerShell 5.1 only (`;` and `if ($LASTEXITCODE -ne 0)` — never `&&` or `||`).
+8. **Automatic Asset Sync & Studio Hydration:**
+   - Whenever any `.fbx`, `.png`, or `.ogg` asset is added or modified, run `tools/sync_all.ps1` (or `tools/sync_fbx_assets.ps1`) and hydrate `ReplicatedStorage.Assets` in Studio `Edit` mode + `save_place`.

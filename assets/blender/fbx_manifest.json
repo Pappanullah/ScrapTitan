@@ -1,0 +1,478 @@
+﻿{
+    "AbyssalMutationVat":  {
+                               "sha256":  "1590497f5a412a409af763f2c8a988e86e82ba306ee4a2c65f5fda6b19d52b7d",
+                               "assetId":  "116778173758265"
+                           },
+    "AbyssalTitanRibArch":  {
+                                "sha256":  "c53f79fa5a704066cde58d3a06938f59c0ff787c6d515466c0aed1e8af47cc2a",
+                                "assetId":  "118715273349218"
+                            },
+    "AbyssalVoidEmitter":  {
+                               "sha256":  "c75cef20228cd4e12b4d38c3d7d3da8c7862318b9cc76ffd52b4f45f2010d0c6",
+                               "assetId":  "104387965348083"
+                           },
+    "AcidPipeSegment":  {
+                            "sha256":  "6dbb92582fabc2fdbcf4a456fca7c86456bdf42aa45ea8d9f1ff33e915e00cef",
+                            "assetId":  "90831327443644"
+                        },
+    "AerialBoosterRing":  {
+                              "sha256":  "2d4183b143ad876556caddcccc705dbf3a2d2e85055c3db7ce2ff02d42b3c235",
+                              "assetId":  "115883185595295"
+                          },
+    "AerialComboBeacon":  {
+                              "sha256":  "1a3203288a87ab2f86277b40fc91414458b75fa752f05827a0c907268dd705c2",
+                              "assetId":  "83665197542981"
+                          },
+    "ApexBossRushGate":  {
+                             "sha256":  "f9030ae5a18374b6e52c526c4d6f6aee77d2a2078df40d8c75bb1effe5586aa6",
+                             "assetId":  "86663459929305"
+                         },
+    "ApexExoPackUnit":  {
+                            "sha256":  "e8640e43abb6b6eaee8359b1a3fd2adb5671a6a0b9748d188ae3e0e60ea12fca",
+                            "assetId":  "94933556669938"
+                        },
+    "ArenaFloodlightGantry":  {
+                                  "sha256":  "a98aad65d7e6b78f3d59a2947a7f5ca841c4a60a27ed63c22601067e5d342fd5",
+                                  "assetId":  "96072301966783"
+                              },
+    "ArenaFloodlightTower":  {
+                                 "sha256":  "aa30978317369bf71e14e9b29ed7eb88141eebff60af1264513b4d49fed333f8",
+                                 "assetId":  "91028511070755"
+                             },
+    "ArenaSkyCraneBoom":  {
+                              "sha256":  "1021d25d2a356b02aa854eba85cf39cb2b55ac7672962287df11a04eafa60d8d",
+                              "assetId":  "133980929500977"
+                          },
+    "ArenaStatusPylon":  {
+                             "sha256":  "4417840717e3e0b55ed7589d0abc39f4f9832a73ba683e962bb380e8ec0a1258",
+                             "assetId":  "139026296499586"
+                         },
+    "ArenaTelemetryConsole":  {
+                                  "sha256":  "0337d02a6a045c49bd5d9cb56367e9969c31b004741e7bed0f99fc224a090b03",
+                                  "assetId":  "96134391842307"
+                              },
+    "BazaarContractTerminal":  {
+                                   "sha256":  "2f2e9c39652951e8befd09978b27d52612c2ece0146a90d8a7e4d4514b9fefd9",
+                                   "assetId":  "99778209003943"
+                               },
+    "BazaarFlashDealKiosk":  {
+                                 "sha256":  "febecb0d9da9f519d6777b802d5bd75ba4a66dd2e3607f0b4125e0b8fc2ffeea",
+                                 "assetId":  "101320621139422"
+                             },
+    "BazaarGateArch":  {
+                           "sha256":  "a94678877ad00b35807279f283384c1b9059db7af37dce112e77872aece59094",
+                           "assetId":  "100044258875228"
+                       },
+    "BazaarHoloLeaderboard":  {
+                                  "sha256":  "3522e85176d202e76adb9ee2b69103f56006458d7d1674e7ce47a63404a65a11",
+                                  "assetId":  "135536665511332"
+                              },
+    "BazaarMutationCodexWall":  {
+                                    "sha256":  "a41ca08bff7d85b81d39af6105c465ce2a23b724eb252b115b3d867c14a87ff7",
+                                    "assetId":  "97934444873715"
+                                },
+    "BazaarNeonSignBanner":  {
+                                 "sha256":  "7e716fd4d47d7c63625069bd44c6fd2c3616edcd9f1af8e2ea59444ff05ffd67",
+                                 "assetId":  "105892380165453"
+                             },
+    "BazaarPrestigePedestal":  {
+                                   "sha256":  "73deff85121210ea0925f26821d0afc7a8a056d5ace5c8eef97f74dfec9e02d2",
+                                   "assetId":  "111631759872317"
+                               },
+    "BlackMarketBooth":  {
+                             "sha256":  "c618e0c67f6ad3f73e9d2eda9f72e8ded4b1fe9d2dfcac819c4e7533338a791e",
+                             "assetId":  "131623877832867"
+                         },
+    "BossRushBeacon":  {
+                           "sha256":  "eba3a0bdd0e8bdd63ffe20ff95131ee9631c5844dc00ae511cd15363ff40cdd3",
+                           "assetId":  "84389142865768"
+                       },
+    "CannonWeaponModule":  {
+                               "sha256":  "9f479d3dd6c104b6887f4d51421b251bd3931fa46d2e0db577ab7468f703ef40",
+                               "assetId":  "99287467534198"
+                           },
+    "CarbonAlloyChassisRack":  {
+                                   "sha256":  "5055a841772692db972e869b93f1c966b5a4d3958f7e5ad9f9f89d0224d90485",
+                                   "assetId":  "122402996168473"
+                               },
+    "ColossusBossWeakpointCore":  {
+                                      "sha256":  "c36f1ee67afa1891d8a58de8d3cfaeb4858844eedce565493e37568e13017c74",
+                                      "assetId":  "88092155028335"
+                                  },
+    "CoreAbyssal":  {
+                        "sha256":  "77b563ccde2f513fa48447c7a0bc8c8ee92908ce299c7c65a1bd5845fc8cc6c0",
+                        "assetId":  "120459014486584"
+                    },
+    "CoreStandard":  {
+                         "sha256":  "a06124bfd2b4d45fac66c141e893d80c88bdd895372eec6c4502528e4d07fb8f",
+                         "assetId":  "112668282768111"
+                     },
+    "Cutter_T1_RustTorch":  {
+                                "sha256":  "c84ad499c121e627adce2c5676d189bb1c3cc866bf242a65c8abb3853af91b32",
+                                "assetId":  "89744275931460"
+                            },
+    "Cutter_T3_LaserLance":  {
+                                 "sha256":  "aff7c7317611f6d7f0b5461c01e9975ce7529b0d06aed74e5817d1b807906cd2",
+                                 "assetId":  "86100423937233"
+                             },
+    "Cutter_T5_AbyssalReaper":  {
+                                    "sha256":  "052da1749ee7174a924e0f4c0ec6782857ff58b42546a428181e58fcc25afc6b",
+                                    "assetId":  "74725935537286"
+                                },
+    "DockAudioSpeakerTower":  {
+                                  "sha256":  "3934c6dae4783a4ca1735721a6ae1a28eb326774d1fe89f85fcb15da1daaa5b8",
+                                  "assetId":  "129018107272712"
+                              },
+    "DockBridgeSpan":  {
+                           "sha256":  "090a592b6618c2abb5d442b18a94f863a4e13aa476d4d5935935c64d6c14b981",
+                           "assetId":  "87767000580126"
+                       },
+    "DockControlConsole":  {
+                               "sha256":  "e35097f2d9f2a3b31a1079197c547397c38a81d98e3477b55b42e3be9be34377",
+                               "assetId":  "72885464850016"
+                           },
+    "DockCraneBoom":  {
+                          "sha256":  "2342878395e2ed0322ff096d5385d1a67705a0f3ed127fc924a4e124eb38a917",
+                          "assetId":  "124597927212548"
+                      },
+    "DockCraneGantry":  {
+                            "sha256":  "55600b39eb6e04326639c8673491ed9eabebe6883c1dba74894b593b063cc17d",
+                            "assetId":  "98953663992064"
+                        },
+    "DockDroneLandingPad":  {
+                                "sha256":  "11415587a7533629cef9c6e0c99d62ffe029d73abe7e0377a1567c7055191728",
+                                "assetId":  "88264182494291"
+                            },
+    "DockPrestigeTrophyPedestal":  {
+                                       "sha256":  "e6d6c5b0e4131ae05d08087f849701337cd16466be5f3fed220ef26789e0dbb0",
+                                       "assetId":  "115827733667520"
+                                   },
+    "DockRepairGantry":  {
+                             "sha256":  "fdd10c180cdce3e75bd9809fd8b1557f9340df5cf3d6aa850c9f2094c81ff39c",
+                             "assetId":  "105323548676388"
+                         },
+    "DockScrapConveyorChute":  {
+                                   "sha256":  "ecf6c33616e8c3b80e2edf262ef2f46a690afbde842290f4b88c20612244c093",
+                                   "assetId":  "110345718407162"
+                               },
+    "DockUpgradeWorkbench":  {
+                                 "sha256":  "2b99960a23ed8cf5c5e66dd13d6a6d3c28f4a74caf95a2e346c730fb19521085",
+                                 "assetId":  "101535367619610"
+                             },
+    "HangarShowcaseTerminal":  {
+                                   "sha256":  "03413fce14d82260943dbb0ffd10e760af0b28d935876119b964a1a64b4e892f",
+                                   "assetId":  "74200680385582"
+                               },
+    "HubContractTerminal":  {
+                                "sha256":  "b941bb4d97b8b3b908b8c45040aa8b34e2bafaa986c2d36be53e1c1119d5054d",
+                                "assetId":  "105384599239926"
+                            },
+    "HubForgeStation":  {
+                            "sha256":  "0252d2adea2ba8f085d6832e87a6982a3fcbefcd5d85dd5e9e3f41d03428fd3e",
+                            "assetId":  "107621521476372"
+                        },
+    "HubFusionReactor":  {
+                             "sha256":  "7c7ee81e07662ee4a22a18643a622cca4b7b9e061508f0ae76e63c5d07beb91b",
+                             "assetId":  "103699195625211"
+                         },
+    "HubHoloProjector":  {
+                             "sha256":  "0e57126e4ba7db509a0836fea4bf81754d07644885826ed0852ed129fea3fde9",
+                             "assetId":  "85363194332838"
+                         },
+    "HubMasterControlArch":  {
+                                 "sha256":  "9bbae164fa0cb989f0b547e22db4e500fafcda4ba5cd61bad101be89c16d080a",
+                                 "assetId":  "108392893680311"
+                             },
+    "IndustrialFan":  {
+                          "sha256":  "2dbfcfa29e620ace5b5df28ec40bac193760279ab7997e749733102d56f48ff6",
+                          "assetId":  "74463483734570"
+                      },
+    "IndustrialJumpPad":  {
+                              "sha256":  "08fa4ffcbcd80b8f658d0d0f461d214ad5ccc6989a12bdb5234f8ca347ba7de1",
+                              "assetId":  "110189388739608"
+                          },
+    "MarketNpcBot":  {
+                         "sha256":  "b18041a38443100ae9f1cb4ca4017a0b32ebf4b21c2e4375485a07c95721638a",
+                         "assetId":  "132206414898502"
+                     },
+    "MilestoneFiftyArch":  {
+                               "sha256":  "78025e774806f98e06f37d672310ef7fb11a13a66f1a6d326ec4d6b58bfbc8e4",
+                               "assetId":  "121252351771376"
+                           },
+    "MoltenFoundryCrucible":  {
+                                  "sha256":  "906619b39c82559d59018016f0462d96e424f9d73ffd6bd59602bf422f21a42b",
+                                  "assetId":  "77551399200689"
+                              },
+    "OverchargeBreachCore":  {
+                                 "sha256":  "7889872f600534ab68eb36a45ebc67182c300b7e1e33ec12a9e001c1e7a44286",
+                                 "assetId":  "79737511230864"
+                             },
+    "OverheadCableGantry":  {
+                                "sha256":  "2da65782b6aafff78773b5f77f2a5df4e3846e3b5787dcd444df78ea6203ff74",
+                                "assetId":  "89206657934565"
+                            },
+    "OverloadHeatVent":  {
+                             "sha256":  "277c99bd6c3a89f6b82ee3212e97962b03ee5dc93d428844524c1fa4f3ec2f2b",
+                             "assetId":  "110397591978951"
+                         },
+    "PbrMaterialFoundry":  {
+                               "sha256":  "9bb71de6276ff9014370201ada37d5646b91536d12b92621549fce5575f34ea4",
+                               "assetId":  "81775856854780"
+                           },
+    "PitAerialRingPylon":  {
+                               "sha256":  "8508e16d71ba7b665c220ca1ac7f40cd494448541ad3fc6ad37f3993fc38dffd",
+                               "assetId":  "100731183345058"
+                           },
+    "PitChainResonancePylon":  {
+                                   "sha256":  "3ef09576aef5c313f61965fd26752233f6b8a8196b0287fc4ef879f0566b8a1b",
+                                   "assetId":  "83368506711045"
+                               },
+    "PitCoolingGrate":  {
+                            "sha256":  "642d74bfa6bace31562095cbff53a16eeadeaba032954dfbfbe3c86d5c69ab41",
+                            "assetId":  "113371934368340"
+                        },
+    "PitEmergencyCatwalkGate":  {
+                                    "sha256":  "b73cbd5da4e8ad3cc1e114ae8c272cba585ecf86f491106cc96b9f7dc60399fd",
+                                    "assetId":  "75755889575722"
+                                },
+    "PitEmergencyJumpPad":  {
+                                "sha256":  "0659c3edceb57106589b2167354d109ad43dc47cf4c1470e701621f42197a42b",
+                                "assetId":  "72444856960550"
+                            },
+    "PitEndgameCounterNode":  {
+                                  "sha256":  "9cafc5569fa68df339d8b9c1d6eaae8464bc95cbf69edf3151b49173b35be606",
+                                  "assetId":  "112391747224690"
+                              },
+    "PitEntryRamp":  {
+                         "sha256":  "5b50132f17d247633cf9981e9c2de8fcaaa61096d4ae07f7324bc7ec8a3ae178",
+                         "assetId":  "100807197613617"
+                     },
+    "PitHazardBarrier":  {
+                             "sha256":  "c400ccc78d505b35ca0cc6b4b84421237fea267423f81654b0c7236a87d45f9f",
+                             "assetId":  "125963501025072"
+                         },
+    "PitHazardSirenBeacon":  {
+                                 "sha256":  "7ab09bde1d2b46c645ece9c40e1afd02f694cc46e7d2190405942c0548e70a44",
+                                 "assetId":  "82135390190029"
+                             },
+    "PitMagneticArcCoil":  {
+                               "sha256":  "4d3462b0cc05b637d24c74df225489b64513222dc0015979972944fe32242027",
+                               "assetId":  "94795323972320"
+                           },
+    "PitPowerConduit":  {
+                            "sha256":  "13d74b73fde157b7d74cb1468db519e4b2ee93551643d8da46a87b6944bd67eb",
+                            "assetId":  "80575247398457"
+                        },
+    "PitRailgunCapacitorBank":  {
+                                    "sha256":  "656e04385c98f4503b9e2c094c46f8e513eb044a174f621888467f640455eda0",
+                                    "assetId":  "135164009661774"
+                                },
+    "PitRailgunTurret":  {
+                             "sha256":  "ab914edc184cf79f657a35a4831df9f948465b055ae4653492bb284cfb2384da",
+                             "assetId":  "140590397690111"
+                         },
+    "PitSteamPipeManifold":  {
+                                 "sha256":  "2dfe42bd45ad2cc8d41d92150697b723a7477bb4e680e990652e34e16bb4a970",
+                                 "assetId":  "118025181847871"
+                             },
+    "PitWeatherSensorArray":  {
+                                  "sha256":  "e993282149c67627362d8cdf9ff44e84407c3a659b53ba64e271f8d981162a3b",
+                                  "assetId":  "87997680367938"
+                              },
+    "PlasmaCutterTool":  {
+                             "sha256":  "89d92cab294daf3be83e58deb3a42516dc0c333c1128ba9bc688ca2f31aca87b",
+                             "assetId":  "87917358676978"
+                         },
+    "PlayerDockPlatform":  {
+                               "sha256":  "44297d048d6830afd7adaeded1b7990398a82a8c95df62042350075131c5c983",
+                               "assetId":  "96520078247180"
+                           },
+    "PrestigeSeasonObelisk":  {
+                                  "sha256":  "7b5eda2f3182f267aea9f7c5d78d30b5ea6c9c8e90503f8a368312e091b95432",
+                                  "assetId":  "116117996409614"
+                              },
+    "RailgunOverchargeCoil":  {
+                                  "sha256":  "1d4da64572fc7ab4daa4b3e729b995d5003e573f5fb78afef20d555a258c547b",
+                                  "assetId":  "82670085159332"
+                              },
+    "ReactorOverheatCore":  {
+                                "sha256":  "3908e9537aed1c9489f9ee61ef732d9561850a94d862f819a05abbe340f09db0",
+                                "assetId":  "70739253246840"
+                            },
+    "ReactorPlasmaTurbine":  {
+                                 "sha256":  "44e7e27db9d24fef34b35ebe17a52fc2d999324151c2e45f88d1ebd8000b54c8",
+                                 "assetId":  "122419037203549"
+                             },
+    "RustCanyonMechHand":  {
+                               "sha256":  "cfa57c3b1c490e118b8994a1ddfe93dc326974c44eb4c58fe81d081925f069b4",
+                               "assetId":  "78042689064163"
+                           },
+    "ScaffoldCatwalkTower":  {
+                                 "sha256":  "27fc1962086e113d3d69b11bb0a3c42aad2974d7b0abddc69ab342ecb59b8e61",
+                                 "assetId":  "136900657535645"
+                             },
+    "ScrapCoil":  {
+                      "sha256":  "4f8682522998dc52fdfc1ab27139b5647e4a0bc14c9feb738be1d0dddc51c954",
+                      "assetId":  "79720692335642"
+                  },
+    "ScrapCrawler":  {
+                         "sha256":  "e46e02dc5f6b07aef7f6f16e1e3e4535f590af0c3ac861f8cb6bb9671ea996a0",
+                         "assetId":  "87701222997086"
+                     },
+    "ScrapFuelPod":  {
+                         "sha256":  "c2768bf369930d69cf6fd370e6c6059dcc439946af629f0547a7f09facec443f",
+                         "assetId":  "70616458025177"
+                     },
+    "ScrapPlate":  {
+                       "sha256":  "d06c0fbef01a90c9ffe0f22c0ae687e2cc2738bd121e76429b90d6cb7e7fe880",
+                       "assetId":  "111136155011091"
+                   },
+    "ScrapSmelterHopper":  {
+                               "sha256":  "89c2f382fbc6f9bcf88b81717dd67a2b57deccf4361a125dc5cd897cad890899",
+                               "assetId":  "136909029322676"
+                           },
+    "ScrapTitanApexTrophyCore":  {
+                                     "sha256":  "9cab6cfdd340dd78b2c03d22443b9a0784d04149d11be990ecc0126ef4fd5d9f",
+                                     "assetId":  "71990736275601"
+                                 },
+    "ScrapTitanCenturyCore":  {
+                                  "sha256":  "dfbc2b4971292caadc4bdaba208765b16520ba3b718759c23bd5f0b92934b5cb",
+                                  "assetId":  "134830050308588"
+                              },
+    "ScrapTitanMonumentStatue":  {
+                                     "sha256":  "89e6f8efac764d3e376588029e1d8b14c1631f3f2e92e7cc8193466714070207",
+                                     "assetId":  "76144623932533"
+                                 },
+    "ScrapTitanOverlordBanner":  {
+                                     "sha256":  "9bb6dac53868c708caea86d7a9e8c2872e62029673bf776630647eb855f0d306",
+                                     "assetId":  "92120918671326"
+                                 },
+    "SmokestackTower":  {
+                            "sha256":  "20648f9204278b99de37b291c1e024ad9654f4d37b76970405f97467fe25dce9",
+                            "assetId":  "129800172351142"
+                        },
+    "SolarEclipseDish":  {
+                             "sha256":  "369e577ad5199bd2cb2fc3e63d17a7bf2554df916d3c2dd00cf896fe71fd08e6",
+                             "assetId":  "111917857455213"
+                         },
+    "SolarFlarePylon":  {
+                            "sha256":  "1582b6bb479434e7e5f3eae87b2b03a2a1fd3f976996e3aed64144822a864a45",
+                            "assetId":  "94267094501522"
+                        },
+    "StaggerResonanceNode":  {
+                                 "sha256":  "e955f637c50346cf29a82db28b9bf8e35ee06936887bd34e67337d334183f4c2",
+                                 "assetId":  "128890489966204"
+                             },
+    "SteamGeyserNozzle":  {
+                              "sha256":  "7f621c37bad6e583a36fbe6d48acd2f2276fb5e92d0b774539637d2d3dc59c4d",
+                              "assetId":  "85881656306484"
+                          },
+    "TelemetryHoloProjector":  {
+                                   "sha256":  "71216f7ee8ff9a8e2c008d8bedce29b3744183cde4bfc7f4b0b7e0519f958bce",
+                                   "assetId":  "135988277087431"
+                               },
+    "TitanAbyssalPauldron":  {
+                                 "sha256":  "0ebe4e394df1d08594f63c064c6fb8e7d8873bca3799ea2e55fe816023a95fd6",
+                                 "assetId":  "106243202054265"
+                             },
+    "TitanCoolingTower":  {
+                              "sha256":  "078a0b1b3777b8d26f32cd694eb83f0f8c34b7e9b810c5efd19cf4a2ccb8669c",
+                              "assetId":  "93305461764438"
+                          },
+    "TitanCoreExtractionPod":  {
+                                   "sha256":  "95c9b26a362dadcb9b4d253bccf078963beaba7421fd569414103d060c5e5068",
+                                   "assetId":  "96217745480515"
+                               },
+    "TitanDebrisCrusher":  {
+                               "sha256":  "fcdb3395c278bb7a7553aa97af8c0254e38055c9227b76c3734093b13546fb01",
+                               "assetId":  "121997068525109"
+                           },
+    "TitanHead_MK1_Krake":  {
+                                "sha256":  "5078586e77666f0599339edb5b2883b27fb58e02ddfdd0a579ef82877e1dac7a",
+                                "assetId":  "111396995115833"
+                            },
+    "TitanHead_MK2_Engel":  {
+                                "sha256":  "628423459e9e3f54ddc64dfd1b26ebbf515ae4b1e27d12bced5f28982d13d587",
+                                "assetId":  "84019414183609"
+                            },
+    "TitanHead_MK3_Abyssal":  {
+                                  "sha256":  "e42ce9136a1ad62acea3b3057903a3123d8c77ccdb835d257d997aae872c7261",
+                                  "assetId":  "94877273115656"
+                              },
+    "TitanHeadChest":  {
+                           "sha256":  "ff9a81d87e42cb517d327955bed86464c2703bc78bd8628d02911fdfa7b455a0",
+                           "assetId":  "100582320329127"
+                       },
+    "TitanLegArmor":  {
+                          "sha256":  "cbf23cd1b56f2bbfcd9bb5db897db9c2f575efbebeb5d1c051cf778502563bd8",
+                          "assetId":  "100081004391277"
+                      },
+    "TitanMutatorBeacon":  {
+                               "sha256":  "0bfa970c67c0fd2a7462e1696f3ce19d79a0e015fb4e1519c69775f11b024af5",
+                               "assetId":  "115779374542306"
+                           },
+    "TitanOverloadShieldGen":  {
+                                   "sha256":  "bb1adb5ec62f2a85518ee87f1ea651ebfe2b774aa2087e0db04bf2dd2c85185f",
+                                   "assetId":  "106171083923286"
+                               },
+    "TitanPitPedestal":  {
+                             "sha256":  "525e5378171d7a0ecd38e72bcff5b32f586a55593f9f66edd64093d53ba8ad12",
+                             "assetId":  "88920368279736"
+                         },
+    "TitanRebuildBayGantry":  {
+                                  "sha256":  "8b9dd54ec697070d46c0fc07068b290dd6ce59873b2b0084ad0526f03d099c85",
+                                  "assetId":  "104157836356216"
+                              },
+    "TitanSalvageCraneHook":  {
+                                  "sha256":  "1a696d7c5d07aae3945b09db07fe80a3c9a8e15dd30b9328d95d7ee8f5aa0d08",
+                                  "assetId":  "106749054864518"
+                              },
+    "TitanShoulderCannon":  {
+                                "sha256":  "a0f8bacfe5cb9c7caff8e2536ed98a55a99f050e93702631e0e124541509b3fb",
+                                "assetId":  "88669682359431"
+                            },
+    "TitanSolarCoreReactor":  {
+                                  "sha256":  "becb3c3bb8d3d96f738047c3a9b50275cdf42a94bf544b0bdce532fa7ca7b827",
+                                  "assetId":  "86061732497288"
+                              },
+    "TitanTorsoArmor":  {
+                            "sha256":  "5b707046804fe783b8b423a65ccef94c2572ff00f6c49322ab0bcb4e35f78f6e",
+                            "assetId":  "73049380866662"
+                        },
+    "TrophyAerialAce":  {
+                            "sha256":  "641550f25590dcc94ec1bff84917681902fdce2f2650a42724000aa77b5300d7",
+                            "assetId":  "117709572317071"
+                        },
+    "TrophyBazaarContractor":  {
+                                   "sha256":  "6552ffc7eedfaa7f542bee8cbc5b8418e2922258d5c6cc33c9e27054f39440e7",
+                                   "assetId":  "124686084235593"
+                               },
+    "TrophyCannonSlayer":  {
+                               "sha256":  "e7f9dd735d1f797c5c7032a82c6da7dbe33516be87d8fd2f9da3b906c4cd7dd6",
+                               "assetId":  "83279774143071"
+                           },
+    "TrophyOverloadBreaker":  {
+                                  "sha256":  "93eb919a015487be4113d9e4370de0218946a8323115a1a1ffa55027f93a6ee8",
+                                  "assetId":  "137285720611057"
+                              },
+    "Turret_StunLaser":  {
+                             "sha256":  "b00f05dc79d0a46714af23262d0b063811d6a5d046736c57f27ebb90c26fe016",
+                             "assetId":  "110692692821961"
+                         },
+    "Turret_TripLaserPylon":  {
+                                  "sha256":  "7bc4bf26ef6ddc66051834e38e92453b6807d409387e8f1f6181337f791c86fb",
+                                  "assetId":  "129494549867533"
+                              },
+    "ZiplineAnchorRig":  {
+                             "sha256":  "32787144126cc86e74303ed1e99af380a994dd4b21b8d6bb2796f4b6b9ddfb07",
+                             "assetId":  "117894058474761"
+                         },
+    "ZiplinePylon":  {
+                         "sha256":  "4366668b30330eeefbc147cd56adee949a96f680fcaa3570634f4c5d4da8ed76",
+                         "assetId":  "82520498268742"
+                     },
+    "ZonePortalArchway":  {
+                              "sha256":  "0d1e067af9f66a0b25913256488f502043cb44a88309ae131c3568972ff007cd",
+                              "assetId":  "93790037802886"
+                          }
+}

@@ -216,6 +216,7 @@ function AssetRegistry.cloneVisual(
 		clone:PivotTo(cf)
 	end
 
+	clone.Name = "Mesh_" .. name
 	clone.Parent = parent
 	return clone
 end
@@ -319,6 +320,7 @@ function AssetRegistry.attachToHand(
 		return nil
 	end
 
+	clone.Name = "Mesh_" .. name
 	clone.Parent = parent
 	return clone
 end
