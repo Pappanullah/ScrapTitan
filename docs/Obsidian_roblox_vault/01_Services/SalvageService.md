@@ -3,14 +3,14 @@ tags: [service, server]
 layer: server
 status: active
 source: src/server/services/SalvageService.luau
-loc: 1175
+loc: 1273
 security_audit: true
 player_removing_cleanup: true
 ---
 
 # SalvageService
 
-> **Layer:** Server Service | **Source:** `src/server/services/SalvageService.luau` | **LOC:** 1175 | **Dashboard:** [[00_Dashboard]]
+> **Layer:** Server Service | **Source:** `src/server/services/SalvageService.luau` | **LOC:** 1273 | **Dashboard:** [[00_Dashboard]]
 
 ## Security & Lifecycle
 
@@ -37,6 +37,7 @@ player_removing_cleanup: true
 - [[Upgrades]]
 - [[WorldBuilderService]]
 - [[WorldEventService]]
+- [[ZoneGameplayService]]
 
 ## Referenced By
 
@@ -50,6 +51,7 @@ player_removing_cleanup: true
 - [[CutFeedback]] (`FireClient`)
 - [[CutVfx]] (`FireAllClients`)
 - [[DamageNumber]] (`FireClient`)
+- [[LootOrbBurst]] (`FireClient`)
 - [[TitanCollapseFinisher]] (`FireAllClients`)
 - [[TitanStaggerState]] (`FireAllClients`)
 

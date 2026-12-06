@@ -48,6 +48,7 @@ player_removing_cleanup: true
 - [[DockService]]
 - [[DockSkinService]]
 - [[DockTrophyService]]
+- [[DockVisualProgressionService]]
 - [[EmoteService]]
 - [[FlashDealService]]
 - [[GadgetService]]
@@ -73,6 +74,7 @@ player_removing_cleanup: true
 - [[UpgradeService]]
 - [[WorldBuilderService]]
 - [[WorldEventService]]
+- [[ZoneGameplayService]]
 
 ## Remotes Fired
 

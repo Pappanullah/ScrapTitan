@@ -52,6 +52,7 @@ player_removing_cleanup: true
 - [[TutorialService]]
 - [[UpgradeService]]
 - [[WorldBuilderService]]
+- [[ZoneGameplayService]]
 
 ## Remotes Fired
 

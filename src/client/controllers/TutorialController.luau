@@ -264,8 +264,8 @@ function TutorialController.init(): ()
 
 	local banner = Instance.new("Frame")
 	banner.Name = "TutorialBanner"
-	banner.Size = UDim2.fromOffset(520, 56)
-	banner.Position = UDim2.new(0.5, -260, 0, 112)
+	banner.Size = UDim2.fromOffset(440, 36)
+	banner.Position = UDim2.new(0.5, -220, 0, 96)
 	banner.BackgroundColor3 = UiTheme.COLORS.BG_DARK
 	banner.BackgroundTransparency = 0.06
 	banner.Visible = true
@@ -292,13 +292,14 @@ function TutorialController.init(): ()
 	end
 
 	local label = Instance.new("TextLabel")
-	label.Size = UDim2.new(1, -124, 1, -8)
-	label.Position = UDim2.fromOffset(12, 4)
+	label.Size = UDim2.new(1, -46, 1, -4)
+	label.Position = UDim2.fromOffset(12, 2)
 	label.BackgroundTransparency = 1
 	label.Font = Enum.Font.GothamBold
 	label.TextScaled = false
-	label.TextSize = 13
-	label.TextWrapped = true
+	label.TextSize = 12
+	label.TextWrapped = false
+	label.TextTruncate = Enum.TextTruncate.AtEnd
 	label.TextXAlignment = Enum.TextXAlignment.Left
 	label.TextColor3 = UiTheme.COLORS.TEXT_MAIN
 	label.Text = ""
@@ -307,17 +308,18 @@ function TutorialController.init(): ()
 
 	local skipBtn = Instance.new("TextButton")
 	skipBtn.Name = "SkipButton"
-	skipBtn.Size = UDim2.fromOffset(102, 32)
-	skipBtn.Position = UDim2.new(1, -110, 0.5, -16)
+	skipBtn.Size = UDim2.fromOffset(26, 26)
+	skipBtn.Position = UDim2.new(1, -32, 0.5, -13)
 	skipBtn.BackgroundColor3 = Color3.fromRGB(43, 53, 72)
 	skipBtn.AutoButtonColor = false
-	skipBtn.Font = Enum.Font.GothamBold
+	skipBtn.Font = Enum.Font.GothamBlack
 	skipBtn.TextScaled = false
 	skipBtn.TextSize = 12
+	skipBtn.TextTruncate = Enum.TextTruncate.AtEnd
 	skipBtn.TextColor3 = Color3.fromRGB(238, 243, 255)
-	skipBtn.Text = "Überspringen"
+	skipBtn.Text = "X"
 	skipBtn.Parent = banner
-	Instance.new("UICorner", skipBtn).CornerRadius = UDim.new(0, 7)
+	Instance.new("UICorner", skipBtn).CornerRadius = UDim.new(0, 6)
 
 	local skipStroke = Instance.new("UIStroke")
 	skipStroke.Color = Color3.fromRGB(98, 152, 184)
@@ -389,10 +391,7 @@ function TutorialController.init(): ()
 		if step < 2 then
 			local titanPos = _findActiveTitanPos()
 			local dist = math.round((titanPos - playerPos).Magnitude)
-			nextText = string.format(
-				"◈ ZIEL 1/3 (%dm): Folge dem Strahl zum Titan — halte [E] zum Schneiden!",
-				dist
-			)
+			nextText = string.format("◆ ZIEL 1/3 (%dm) — [E] SCHNEIDEN", dist)
 			_setBeamEnabled(
 				true,
 				titanPos,
@@ -403,10 +402,7 @@ function TutorialController.init(): ()
 			if state and state.currentWeight <= 0 then
 				local dropPos = _findNearestDropPos(playerPos) or _findActiveTitanPos()
 				local dist = math.round((dropPos - playerPos).Magnitude)
-				nextText = string.format(
-					"◈ ZIEL 2/3 (%dm): Hebe den abgetrennten Schrott am Boden auf!",
-					dist
-				)
+				nextText = string.format("◆ ZIEL 2/3 (%dm) — SCHROTT AUFHEBEN", dist)
 				_setBeamEnabled(
 					true,
 					dropPos,
@@ -417,10 +413,7 @@ function TutorialController.init(): ()
 				local sellPos = if state then _findSellZonePos(state.dockIndex) else nil
 				if sellPos then
 					local dist = math.round((sellPos - playerPos).Magnitude)
-					nextText = string.format(
-						"◈ ZIEL 2/3 (%dm): Folge dem grünen Strahl zurück zu deiner SELL ZONE!",
-						dist
-					)
+					nextText = string.format("◆ ZIEL 2/3 (%dm) — ZUR SELL ZONE", dist)
 					_setBeamEnabled(
 						true,
 						sellPos,
@@ -428,12 +421,12 @@ function TutorialController.init(): ()
 						string.format("◈ SELL (%dm)", dist)
 					)
 				else
-					nextText = "◈ ZIEL 2/3: Bringe deinen Schrott zurück zur SELL SCRAP Zone!"
+					nextText = "◆ ZIEL 2/3 — ZUR SELL SCRAP ZONE"
 					_setBeamEnabled(false, nil, nil, nil)
 				end
 			end
 		elseif step == 3 then
-			nextText = "◈ ZIEL 3/3: Öffne SHOP links & kaufe dein erstes Upgrade (Cutter Lv.2)!"
+			nextText = "◆ ZIEL 3/3 — SHOP: CUTTER LV.2 KAUFEN"
 			_setBeamEnabled(false, nil, nil, nil)
 		end
 

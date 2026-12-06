@@ -48,6 +48,7 @@ local function _isValidTarget(part: Instance?): boolean
 		part:GetAttribute("IsBreakGroup") == true
 		or part:GetAttribute("IsCrawler") == true
 		or part:GetAttribute("IsShieldPylon") == true
+		or part:GetAttribute("IsZoneWreck") == true
 	then
 		return true
 	end
@@ -67,6 +68,7 @@ local function _findBestTarget(): BasePart?
 	local titan = Workspace:FindFirstChild("ActiveTitan")
 	local pylons = Workspace:FindFirstChild("TitanShieldPylons")
 	local crawlers = Workspace:FindFirstChild("ActiveCrawlers")
+	local zoneWrecks = Workspace:FindFirstChild("ZoneWrecks")
 
 	local filterInstances: { Instance } = {}
 	if titan then
@@ -77,6 +79,9 @@ local function _findBestTarget(): BasePart?
 	end
 	if crawlers then
 		table.insert(filterInstances, crawlers)
+	end
+	if zoneWrecks then
+		table.insert(filterInstances, zoneWrecks)
 	end
 	if #filterInstances == 0 then
 		return nil
@@ -103,34 +108,8 @@ local function _findBestTarget(): BasePart?
 	local bestPart: BasePart? = nil
 	local bestDist = TitanConfig.MAX_CUT_REACH
 
-	if titan then
-		for _, desc in ipairs(titan:GetDescendants()) do
-			if _isValidTarget(desc) then
-				local candidate = desc :: BasePart
-				local dist = (hrp.Position - candidate.Position).Magnitude
-				if dist <= bestDist then
-					bestDist = dist
-					bestPart = candidate
-				end
-			end
-		end
-	end
-
-	if pylons then
-		for _, desc in ipairs(pylons:GetDescendants()) do
-			if _isValidTarget(desc) then
-				local candidate = desc :: BasePart
-				local dist = (hrp.Position - candidate.Position).Magnitude
-				if dist <= bestDist then
-					bestDist = dist
-					bestPart = candidate
-				end
-			end
-		end
-	end
-
-	if crawlers then
-		for _, desc in ipairs(crawlers:GetDescendants()) do
+	for _, container in ipairs(filterInstances) do
+		for _, desc in ipairs(container:GetDescendants()) do
 			if _isValidTarget(desc) then
 				local candidate = desc :: BasePart
 				local dist = (hrp.Position - candidate.Position).Magnitude

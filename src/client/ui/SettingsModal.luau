@@ -54,7 +54,11 @@ function SettingsModal.create(parent: Instance)
 	padding.PaddingBottom = UDim.new(0, 4)
 	padding.Parent = body
 
-	local function createSettingRow(order: number, labelText: string, description: string): TextButton
+	local function createSettingRow(
+		order: number,
+		labelText: string,
+		description: string
+	): TextButton
 		local row = UiTheme.createRarityCard(
 			body,
 			"SettingRow_" .. tostring(order),
@@ -146,7 +150,8 @@ function SettingsModal.create(parent: Instance)
 
 	-- 2. Low-GFX-Modus (AUS / AN)
 	local lowGfxEnabled = false
-	local lowGfxBtn = createSettingRow(2, "Low-GFX-Modus", "Reduziert Schatten & Partikel für mehr FPS")
+	local lowGfxBtn =
+		createSettingRow(2, "Low-GFX-Modus", "Reduziert Schatten & Partikel für mehr FPS")
 	local function applyLowGfx(): ()
 		local setLowGfx = (LightingController :: any).setLowGfx
 		if type(setLowGfx) == "function" then
@@ -287,7 +292,9 @@ function SettingsModal.create(parent: Instance)
 			end
 		end
 		local isPbrActive = activeCount > 0
-		local accentColor = if isPbrActive then UiTheme.COLORS.ACCENT_SUCCESS else UiTheme.COLORS.ACCENT_CYAN
+		local accentColor = if isPbrActive
+			then UiTheme.COLORS.ACCENT_SUCCESS
+			else UiTheme.COLORS.ACCENT_CYAN
 		pbrTitleLbl.Text = if isPbrActive
 			then string.format("◈ AAA PBR MATERIALS: AKTIV (%d SETS)", activeCount)
 			else "◈ AAA PBR MATERIALS: STANDARD"

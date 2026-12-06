@@ -7477,6 +7477,9 @@ function CombatVfxController.init(): ()
 		if type((CombatVfxController :: any)._weatherSynergyDestroy) == "function" then
 			(CombatVfxController :: any)._weatherSynergyDestroy()
 		end
+		if type((CombatVfxController :: any)._lootOrbDestroy) == "function" then
+			(CombatVfxController :: any)._lootOrbDestroy()
+		end
 		_socketCoreSnapshotInitialized = false
 		table.clear(_lastSocketCoreIds)
 		_lastSocketPromptPos = nil
@@ -7631,6 +7634,239 @@ end
 			end
 			activeHitSparkBursts = math.max(0, activeHitSparkBursts - 1)
 		end)
+	end
+end)();
+(function(): ()
+	local MAX_LOOT_ORBS = 20
+	local POP_DURATION = 0.22
+	local ARC_DURATION = 0.44
+	local PARK_CF = CFrame.new(0, -500, 0)
+	local RARITY_COLORS: { [string]: Color3 } = {
+		Mythic = Color3.fromRGB(220, 90, 255),
+		Epic = Color3.fromRGB(0, 240, 255),
+		Rare = Color3.fromRGB(80, 175, 255),
+		Uncommon = Color3.fromRGB(85, 235, 130),
+		Common = Color3.fromRGB(255, 210, 75),
+	}
+
+	type LootOrbEntry = {
+		part: Part,
+		light: PointLight,
+		active: boolean,
+		idx: number,
+		elapsed: number,
+		stagger: number,
+		origin: Vector3,
+		popApex: Vector3,
+		ctrlOffset: Vector3,
+	}
+
+	local orbPool: { LootOrbEntry } = {}
+	local orbCursor = 0
+	local orbHeartbeat: RBXScriptConnection? = nil
+	local orbRng = Random.new()
+
+	local function _getOrCreateOrb(): LootOrbEntry
+		if #orbPool < MAX_LOOT_ORBS then
+			local part = Instance.new("Part")
+			part.Name = "LootMagnetOrb"
+			part.Shape = Enum.PartType.Ball
+			part.Size = Vector3.new(0.72, 0.72, 0.72)
+			part.Material = Enum.Material.Neon
+			part.Anchored = true
+			part.CanCollide = false
+			part.CanQuery = false
+			part.CastShadow = false
+			part.Transparency = 1
+			part.CFrame = PARK_CF
+			part.Parent = _ensureVfxFolder()
+
+			local light = Instance.new("PointLight")
+			light.Range = 6
+			light.Brightness = 1.6
+			light.Enabled = false
+			light.Parent = part
+
+			local entry: LootOrbEntry = {
+				part = part,
+				light = light,
+				active = false,
+				idx = #orbPool + 1,
+				elapsed = 0,
+				stagger = 0,
+				origin = Vector3.zero,
+				popApex = Vector3.zero,
+				ctrlOffset = Vector3.zero,
+			}
+			table.insert(orbPool, entry)
+			return entry
+		end
+
+		orbCursor = (orbCursor % MAX_LOOT_ORBS) + 1
+		return orbPool[orbCursor]
+	end
+
+	local function _stopOrbLoopIfIdle(): ()
+		for _, entry in ipairs(orbPool) do
+			if entry.active then
+				return
+			end
+		end
+		if orbHeartbeat then
+			orbHeartbeat:Disconnect()
+			orbHeartbeat = nil
+		end
+	end
+
+	local function _stepOrbs(dt: number): ()
+		local character = _localPlayer.Character
+		local hrp = if character then character:FindFirstChild("HumanoidRootPart") else nil
+		local targetPos = if hrp and hrp:IsA("BasePart") then hrp.Position else nil
+
+		for _, entry in ipairs(orbPool) do
+			if entry.active then
+				entry.elapsed += dt
+				local tLocal = entry.elapsed - entry.stagger
+				if tLocal < 0 then
+					continue
+				end
+
+				if tLocal < POP_DURATION then
+					local u = math.clamp(tLocal / POP_DURATION, 0, 1)
+					local eased = 1 - (1 - u) * (1 - u)
+					local pos = entry.origin:Lerp(entry.popApex, eased)
+					entry.part.CFrame = CFrame.new(pos)
+					local s = 0.45 + 0.35 * eased
+					entry.part.Size = Vector3.new(s, s, s)
+				else
+					local arcU = math.clamp((tLocal - POP_DURATION) / ARC_DURATION, 0, 1)
+					if arcU >= 1 or not targetPos then
+						entry.active = false
+						entry.part.Transparency = 1
+						entry.part.CFrame = PARK_CF
+						entry.light.Enabled = false
+						if targetPos then
+							FeedbackController.playOrbPickupChime(entry.idx)
+						end
+					else
+						local eased = arcU * arcU
+						local p0 = entry.popApex
+						local p2 = targetPos
+						local p1 = (p0 + p2) * 0.5 + entry.ctrlOffset
+						local inv = 1 - eased
+						local pos = (inv * inv) * p0 + (2 * inv * eased) * p1 + (eased * eased) * p2
+						entry.part.CFrame = CFrame.new(pos)
+						local s = 0.8 * (1 - 0.35 * eased)
+						entry.part.Size = Vector3.new(s, s, s)
+					end
+				end
+			end
+		end
+
+		_stopOrbLoopIfIdle()
+	end
+
+	local function _spawnLootOrbBurst(payload: unknown): ()
+		local data = if type(payload) == "table" then payload :: { [string]: any } else {}
+		local lowVfx = _isLowVfx()
+
+		local character = _localPlayer.Character
+		local hrp = if character then character:FindFirstChild("HumanoidRootPart") else nil
+		local fallbackOrigin = if hrp and hrp:IsA("BasePart")
+			then hrp.Position + Vector3.new(0, 2, 0)
+			else Vector3.new(0, 10, 0)
+
+		local origin = if typeof(data.position) == "Vector3"
+			then data.position
+			elseif typeof(data.origin) == "Vector3" then data.origin
+			else fallbackOrigin
+
+		local rawCount = if type(data.count) == "number" then math.floor(data.count) else 8
+		local count = math.clamp(rawCount, 1, if lowVfx then 6 else MAX_LOOT_ORBS)
+
+		local orbColor = Color3.fromRGB(255, 210, 75)
+		if typeof(data.color) == "Color3" then
+			orbColor = data.color
+		elseif typeof(data.rarityColor) == "Color3" then
+			orbColor = data.rarityColor
+		elseif type(data.rarity) == "string" and RARITY_COLORS[data.rarity] then
+			orbColor = RARITY_COLORS[data.rarity]
+		end
+
+		for i = 1, count do
+			local entry = _getOrCreateOrb()
+			entry.active = true
+			entry.idx = i
+			entry.elapsed = 0
+			entry.stagger = (i - 1) * 0.025
+			entry.origin = origin
+			entry.popApex = origin
+				+ Vector3.new(
+					orbRng:NextNumber(-4.5, 4.5),
+					orbRng:NextNumber(3.5, 6.5),
+					orbRng:NextNumber(-4.5, 4.5)
+				)
+			entry.ctrlOffset = Vector3.new(
+				orbRng:NextNumber(-5.0, 5.0),
+				orbRng:NextNumber(3.0, 7.0),
+				orbRng:NextNumber(-5.0, 5.0)
+			)
+			entry.part.Color = orbColor
+			entry.part.Transparency = 0.08
+			entry.part.CFrame = CFrame.new(origin)
+			entry.part.Parent = _ensureVfxFolder()
+			entry.light.Color = orbColor
+			entry.light.Enabled = not lowVfx
+		end
+
+		if not orbHeartbeat then
+			orbHeartbeat = RunService.Heartbeat:Connect(_stepOrbs)
+		end
+	end
+
+	local function _connectLootOrbBurst(remote: Instance): ()
+		if remote:IsA("RemoteEvent") then
+			remote.OnClientEvent:Connect(_spawnLootOrbBurst)
+		end
+	end
+
+	local getEventFn = (Remotes :: any).getEvent
+	if type(getEventFn) == "function" then
+		local ok, remote = pcall(getEventFn, "LootOrbBurst")
+		if ok and typeof(remote) == "Instance" then
+			_connectLootOrbBurst(remote)
+		end
+	else
+		task.spawn(function()
+			local remotesFolder = ReplicatedStorage:WaitForChild("Remotes", 15)
+			if not remotesFolder then
+				return
+			end
+			local existing = remotesFolder:FindFirstChild("LootOrbBurst")
+			if existing then
+				_connectLootOrbBurst(existing)
+			else
+				remotesFolder.ChildAdded:Connect(function(child: Instance)
+					if child.Name == "LootOrbBurst" then
+						_connectLootOrbBurst(child)
+					end
+				end)
+			end
+		end)
+	end
+	(CombatVfxController :: any)._lootOrbDestroy = function(): ()
+		if orbHeartbeat then
+			orbHeartbeat:Disconnect()
+			orbHeartbeat = nil
+		end
+		for i, entry in ipairs(orbPool) do
+			entry.active = false
+			if entry.part.Parent then
+				entry.part:Destroy()
+			end
+			orbPool[i] = nil :: any
+		end
+		orbCursor = 0
 	end
 end)()
 

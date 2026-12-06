@@ -143,6 +143,28 @@ function FeedbackController.playComboHitSfx(comboCount: number): ()
 	_playRawSfx(soundId, 0.36, pitch)
 end
 
+function FeedbackController.playOrbPickupChime(idx: number): ()
+	if _localPlayer:GetAttribute("MuteAudio") == true then
+		return
+	end
+	local t = math.clamp(math.max(0, idx - 1) / 19, 0, 1)
+	local pitch = 1.0 + t * 0.55
+	_playRawSfx("rbxasset://sounds/electronicpingshort.wav", 0.34, pitch)
+end
+
+function FeedbackController.triggerHangarUpgradeFeedback(): ()
+	if _localPlayer:GetAttribute("MuteAudio") ~= true then
+		_playRawSfx("rbxasset://sounds/electronicpingshort.wav", 0.55, 1.0)
+		task.delay(0.09, function()
+			_playRawSfx("rbxasset://sounds/electronicpingshort.wav", 0.6, 1.25)
+		end)
+		task.delay(0.18, function()
+			_playRawSfx("rbxasset://sounds/electronicpingshort.wav", 0.7, 1.5)
+		end)
+	end
+	FeedbackController.impactPunch(4)
+end
+
 function FeedbackController.triggerHazardDeathFeedback(kind: string): ()
 	FeedbackController.shake(1.35, 0.75)
 	FeedbackController.impactPunch(1.8)
@@ -486,6 +508,14 @@ function FeedbackController.init(): ()
 		end
 	end
 
+	local function _connectHangarUpgradeFx(remote: Instance): ()
+		if remote:IsA("RemoteEvent") then
+			remote.OnClientEvent:Connect(function()
+				FeedbackController.triggerHangarUpgradeFeedback()
+			end)
+		end
+	end
+
 	local remotesFolder = ReplicatedStorage:FindFirstChild("Remotes")
 	if remotesFolder then
 		local existingHazard = remotesFolder:FindFirstChild("HazardDeathFx")
@@ -495,6 +525,17 @@ function FeedbackController.init(): ()
 			remotesFolder.ChildAdded:Connect(function(child: Instance)
 				if child.Name == "HazardDeathFx" then
 					_connectHazardDeathFx(child)
+				end
+			end)
+		end
+
+		local existingUpgrade = remotesFolder:FindFirstChild("HangarUpgradeFx")
+		if existingUpgrade then
+			_connectHangarUpgradeFx(existingUpgrade)
+		else
+			remotesFolder.ChildAdded:Connect(function(child: Instance)
+				if child.Name == "HangarUpgradeFx" then
+					_connectHangarUpgradeFx(child)
 				end
 			end)
 		end

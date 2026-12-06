@@ -20,24 +20,132 @@ type IndexEntry = {
 }
 
 local ENTRIES: { IndexEntry } = {
-	{ key = "Mut_Normal", name = "Normal Mutation", category = "Mutation", color = MutationConfig.DEFINITIONS.Normal.color, kind = "Scrap" },
-	{ key = "Mut_Verrostet", name = "Verrostet (1.2×)", category = "Mutation", color = MutationConfig.DEFINITIONS.Verrostet.color, kind = "Scrap" },
-	{ key = "Mut_Ueberladen", name = "Überladen (1.8×)", category = "Mutation", color = MutationConfig.DEFINITIONS.Ueberladen.color, kind = "Scrap" },
-	{ key = "Mut_Radioaktiv", name = "Radioaktiv (2.5×)", category = "Mutation", color = MutationConfig.DEFINITIONS.Radioaktiv.color, kind = "Scrap" },
-	{ key = "Mut_Abyssal", name = "Abyssal (4.0×)", category = "Mutation", color = MutationConfig.DEFINITIONS.Abyssal.color, kind = "Core" },
-	{ key = "TitanCore_MK1_RostKrake", name = "MK-I Krake Kern", category = "Kern", color = Color3.fromRGB(212, 155, 75), kind = "Core" },
-	{ key = "TitanCore_MK2_UhrwerkEngel", name = "MK-II Engel Kern", category = "Kern", color = Color3.fromRGB(245, 200, 65), kind = "Core" },
-	{ key = "TitanCore_MK3_AbyssalColossus", name = "MK-III Abyssal Kern", category = "Kern", color = Color3.fromRGB(190, 55, 255), kind = "Core" },
-	{ key = "TitanCore_MK4_AbyssalJuggernaut", name = "MK-IV ABYSSAL JUGGERNAUT", category = "◆ TIER IV", color = UiTheme.COLORS.ACCENT_MAGENTA, kind = "Core" },
-	{ key = "TitanCore_MK5_SolarBehemoth", name = "MK-V SOLAR BEHEMOTH", category = "★ TIER V", color = UiTheme.COLORS.ACCENT_GOLD, kind = "Core" },
-	{ key = "LegArmor_L", name = "Beinpanzerung", category = "Schrott", color = Color3.fromRGB(140, 145, 152), kind = "Scrap" },
-	{ key = "KneeCoil_L", name = "Knie-Spule", category = "Schrott", color = Color3.fromRGB(205, 130, 60), kind = "Scrap" },
-	{ key = "FuelTank_BL", name = "Treibstofftank", category = "Schrott", color = Color3.fromRGB(185, 85, 55), kind = "Scrap" },
-	{ key = "ShoulderPod_L", name = "Schulter-Reaktor", category = "Schrott", color = Color3.fromRGB(215, 160, 50), kind = "Scrap" },
-	{ key = "VentModule_T", name = "Kühler-Modul", category = "Schrott", color = Color3.fromRGB(95, 145, 175), kind = "Scrap" },
-	{ key = "GoldWing_L", name = "Goldene Schwinge", category = "MK-II", color = Color3.fromRGB(245, 200, 65), kind = "Scrap" },
-	{ key = "AbyssalDrum_L", name = "Reaktor-Trommel", category = "MK-III", color = Color3.fromRGB(100, 255, 95), kind = "Scrap" },
-	{ key = "Fused_Abyssal", name = "Fusions-Abyssal-Kern", category = "Craft", color = Color3.fromRGB(195, 50, 255), kind = "Core" },
+	{
+		key = "Mut_Normal",
+		name = "Normal Mutation",
+		category = "Mutation",
+		color = MutationConfig.DEFINITIONS.Normal.color,
+		kind = "Scrap",
+	},
+	{
+		key = "Mut_Verrostet",
+		name = "Verrostet (1.2×)",
+		category = "Mutation",
+		color = MutationConfig.DEFINITIONS.Verrostet.color,
+		kind = "Scrap",
+	},
+	{
+		key = "Mut_Ueberladen",
+		name = "Überladen (1.8×)",
+		category = "Mutation",
+		color = MutationConfig.DEFINITIONS.Ueberladen.color,
+		kind = "Scrap",
+	},
+	{
+		key = "Mut_Radioaktiv",
+		name = "Radioaktiv (2.5×)",
+		category = "Mutation",
+		color = MutationConfig.DEFINITIONS.Radioaktiv.color,
+		kind = "Scrap",
+	},
+	{
+		key = "Mut_Abyssal",
+		name = "Abyssal (4.0×)",
+		category = "Mutation",
+		color = MutationConfig.DEFINITIONS.Abyssal.color,
+		kind = "Core",
+	},
+	{
+		key = "TitanCore_MK1_RostKrake",
+		name = "MK-I Krake Kern",
+		category = "Kern",
+		color = Color3.fromRGB(212, 155, 75),
+		kind = "Core",
+	},
+	{
+		key = "TitanCore_MK2_UhrwerkEngel",
+		name = "MK-II Engel Kern",
+		category = "Kern",
+		color = Color3.fromRGB(245, 200, 65),
+		kind = "Core",
+	},
+	{
+		key = "TitanCore_MK3_AbyssalColossus",
+		name = "MK-III Abyssal Kern",
+		category = "Kern",
+		color = Color3.fromRGB(190, 55, 255),
+		kind = "Core",
+	},
+	{
+		key = "TitanCore_MK4_AbyssalJuggernaut",
+		name = "MK-IV ABYSSAL JUGGERNAUT",
+		category = "◆ TIER IV",
+		color = UiTheme.COLORS.ACCENT_MAGENTA,
+		kind = "Core",
+	},
+	{
+		key = "TitanCore_MK5_SolarBehemoth",
+		name = "MK-V SOLAR BEHEMOTH",
+		category = "★ TIER V",
+		color = UiTheme.COLORS.ACCENT_GOLD,
+		kind = "Core",
+	},
+	{
+		key = "LegArmor_L",
+		name = "Beinpanzerung",
+		category = "Schrott",
+		color = Color3.fromRGB(140, 145, 152),
+		kind = "Scrap",
+	},
+	{
+		key = "KneeCoil_L",
+		name = "Knie-Spule",
+		category = "Schrott",
+		color = Color3.fromRGB(205, 130, 60),
+		kind = "Scrap",
+	},
+	{
+		key = "FuelTank_BL",
+		name = "Treibstofftank",
+		category = "Schrott",
+		color = Color3.fromRGB(185, 85, 55),
+		kind = "Scrap",
+	},
+	{
+		key = "ShoulderPod_L",
+		name = "Schulter-Reaktor",
+		category = "Schrott",
+		color = Color3.fromRGB(215, 160, 50),
+		kind = "Scrap",
+	},
+	{
+		key = "VentModule_T",
+		name = "Kühler-Modul",
+		category = "Schrott",
+		color = Color3.fromRGB(95, 145, 175),
+		kind = "Scrap",
+	},
+	{
+		key = "GoldWing_L",
+		name = "Goldene Schwinge",
+		category = "MK-II",
+		color = Color3.fromRGB(245, 200, 65),
+		kind = "Scrap",
+	},
+	{
+		key = "AbyssalDrum_L",
+		name = "Reaktor-Trommel",
+		category = "MK-III",
+		color = Color3.fromRGB(100, 255, 95),
+		kind = "Scrap",
+	},
+	{
+		key = "Fused_Abyssal",
+		name = "Fusions-Abyssal-Kern",
+		category = "Craft",
+		color = Color3.fromRGB(195, 50, 255),
+		kind = "Core",
+	},
 }
 
 function IndexModal.create(parent: Instance)
@@ -68,7 +176,7 @@ function IndexModal.create(parent: Instance)
 	milestoneLbl.Position = UDim2.fromOffset(8, 0)
 	milestoneLbl.BackgroundTransparency = 1
 	milestoneLbl.Text = string.format(
-		"Entdeckt: 0/%d (0%%) | Meilensteine: 25%% (+10%%) • 50%% (+25%%) • 100%% (+50%%)",
+		"Entdeckt: 0/%d (0%%) | Meilensteine: 25%% (+10%%) | 50%% (+25%%) | 100%% (+50%%)",
 		#ENTRIES
 	)
 	milestoneLbl.TextColor3 = UiTheme.COLORS.ACCENT_CYAN
@@ -111,7 +219,9 @@ function IndexModal.create(parent: Instance)
 		local bonusRaw = Workspace:GetAttribute("MutationMasteryBonusPct")
 		local bonusPct = if typeof(bonusRaw) == "number" then math.floor(bonusRaw) else 0
 		local leaderRaw = Workspace:GetAttribute("MutationMasteryLeader")
-		local leader = if typeof(leaderRaw) == "string" and leaderRaw ~= "" then leaderRaw else "—"
+		local leader = if typeof(leaderRaw) == "string" and leaderRaw ~= ""
+			then leaderRaw
+			else "—"
 
 		masteryLbl.Text = string.format(
 			"◆ MUTATION MASTERY: %d GEBROCHEN (+%d%% DMG | TOP: %s)",
@@ -119,7 +229,9 @@ function IndexModal.create(parent: Instance)
 			bonusPct,
 			leader
 		)
-		masteryLbl.TextColor3 = if bonusPct > 0 then UiTheme.COLORS.ACCENT_GOLD else UiTheme.COLORS.ACCENT_MAGENTA
+		masteryLbl.TextColor3 = if bonusPct > 0
+			then UiTheme.COLORS.ACCENT_GOLD
+			else UiTheme.COLORS.ACCENT_MAGENTA
 	end
 
 	Workspace:GetAttributeChangedSignal("MutationMasteryTotal"):Connect(_updateMastery)
@@ -161,7 +273,9 @@ function IndexModal.create(parent: Instance)
 			end
 		end
 
-		local discovered = if latestState and latestState.discoveredIndex then latestState.discoveredIndex else {}
+		local discovered = if latestState and latestState.discoveredIndex
+			then latestState.discoveredIndex
+			else {}
 		local foundCount = 0
 
 		for _, entry in ipairs(ENTRIES) do
@@ -177,7 +291,9 @@ function IndexModal.create(parent: Instance)
 				UDim2.fromOffset(166, 124)
 			)
 			card.ClipsDescendants = true
-			card.BackgroundColor3 = if isFound then UiTheme.COLORS.BG_CARD else UiTheme.COLORS.BG_GLASS
+			card.BackgroundColor3 = if isFound
+				then UiTheme.COLORS.BG_CARD
+				else UiTheme.COLORS.BG_GLASS
 
 			local vp = UiTheme.create3DPreview(
 				card,
@@ -192,7 +308,9 @@ function IndexModal.create(parent: Instance)
 			nameLbl.Position = UDim2.fromOffset(10, 76)
 			nameLbl.BackgroundTransparency = 1
 			nameLbl.Text = if isFound then entry.name else "???"
-			nameLbl.TextColor3 = if isFound then UiTheme.COLORS.TEXT_MAIN else UiTheme.COLORS.TEXT_DIM
+			nameLbl.TextColor3 = if isFound
+				then UiTheme.COLORS.TEXT_MAIN
+				else UiTheme.COLORS.TEXT_DIM
 			nameLbl.TextSize = 13
 			nameLbl.TextTruncate = Enum.TextTruncate.AtEnd
 			nameLbl.Font = Enum.Font.GothamBlack
@@ -215,7 +333,7 @@ function IndexModal.create(parent: Instance)
 		local pct = math.round((foundCount / #ENTRIES) * 100)
 		local bonus = if latestState then latestState.indexBonusPercent else 0
 		milestoneLbl.Text = string.format(
-			"Entdeckt: %d/%d (%d%%) | Aktiver Index-Bonus: +%d%% Cash (25%%→+10%% • 50%%→+25%% • 100%%→+50%%)",
+			"Entdeckt: %d/%d (%d%%) | Aktiver Index-Bonus: +%d%% Cash (25%% -> +10%% | 50%% -> +25%% | 100%% -> +50%%)",
 			foundCount,
 			#ENTRIES,
 			pct,

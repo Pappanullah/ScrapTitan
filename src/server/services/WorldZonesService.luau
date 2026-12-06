@@ -654,6 +654,7 @@ local function _buildRustCanyon(root: Folder): ()
 			color = Color3.fromRGB(255, 160, 40),
 			material = Enum.Material.Neon,
 			parent = model,
+			tag = "AnimWarningBeacon",
 		})
 		_addPointLight(beacon, Color3.fromRGB(255, 160, 45), 1.8, 36)
 		local dust = Instance.new("ParticleEmitter")
@@ -814,7 +815,7 @@ local function _buildMoltenFoundry(root: Folder): ()
 			parent = model,
 			shape = Enum.PartType.Cylinder,
 		})
-		_makePart({
+		local magmaStream = _makePart({
 			name = "FoundryMagmaStream_" .. tostring(idx),
 			size = Vector3.new(2.6, 36, 2.6),
 			cf = CFrame.new(cx + 3, 22, cz),
@@ -822,8 +823,10 @@ local function _buildMoltenFoundry(root: Folder): ()
 			material = Enum.Material.Neon,
 			parent = model,
 			canCollide = false,
-			tag = "LethalLava",
+			tag = "AnimMagmaCascade",
 		})
+		CollectionService:AddTag(magmaStream, "LethalLava")
+		_addPointLight(magmaStream, Color3.fromRGB(255, 110, 24), 1.8, 38)
 		_addZoneSignGui(
 			gantry,
 			Enum.NormalId.Left,
@@ -868,7 +871,7 @@ local function _buildReactorCore(root: Folder): ()
 		name = "ReactorDeckRing",
 		size = Vector3.new(210, 14, 200),
 		cf = CFrame.new(center.X, 0, center.Z),
-		color = Color3.fromRGB(32, 38, 48),
+		color = Color3.fromRGB(72, 84, 102),
 		material = Enum.Material.Metal,
 		materialVariant = "ScrapCarbonAlloy",
 		parent = model,
@@ -894,15 +897,18 @@ local function _buildReactorCore(root: Folder): ()
 		local r = 64
 		local pos = Vector3.new(center.X + math.cos(ang) * r, 18, center.Z + math.sin(ang) * r)
 		local cf = CFrame.lookAt(pos, Vector3.new(center.X, 18, center.Z))
-		_makePart({
+		local catwalk = _makePart({
 			name = "ReactorCatwalkSeg_" .. tostring(seg),
 			size = Vector3.new(36, 1.8, 16),
 			cf = cf,
-			color = Color3.fromRGB(54, 62, 74),
+			color = Color3.fromRGB(78, 90, 108),
 			material = Enum.Material.Metal,
 			materialVariant = "ScrapIndustrialGrate",
 			parent = model,
 		})
+		if seg % 3 == 1 then
+			_addPointLight(catwalk, Color3.fromRGB(115, 195, 255), 1.4, 44)
+		end
 		_addGroundedPier(
 			model,
 			"ReactorCatwalkPier_" .. tostring(seg),
@@ -928,11 +934,12 @@ local function _buildReactorCore(root: Folder): ()
 			name = "ReactorPylonRib_" .. tostring(i),
 			size = Vector3.new(5.5, 5.5, len),
 			cf = CFrame.lookAt(mid, topPos),
-			color = Color3.fromRGB(46, 54, 66),
+			color = Color3.fromRGB(72, 84, 102),
 			material = Enum.Material.Metal,
 			materialVariant = "ScrapCarbonAlloy",
 			parent = model,
 		})
+		_addPointLight(pylon, Color3.fromRGB(100, 210, 255), 1.5, 46)
 		_addGroundedPier(
 			model,
 			"ReactorPylonBase_" .. tostring(i),
@@ -951,6 +958,7 @@ local function _buildReactorCore(root: Folder): ()
 			material = Enum.Material.Neon,
 			parent = model,
 			shape = Enum.PartType.Ball,
+			tag = "AnimWarningBeacon",
 		})
 		local att = Instance.new("Attachment")
 		att.Parent = tip
@@ -985,14 +993,14 @@ local function _buildReactorCore(root: Folder): ()
 		name = "ReactorCoreColumn",
 		size = Vector3.new(80, 14, 14),
 		cf = CFrame.new(center.X, 34, center.Z) * CFrame.Angles(0, 0, math.rad(90)),
-		color = Color3.fromRGB(36, 44, 56),
+		color = Color3.fromRGB(72, 84, 102),
 		material = Enum.Material.Metal,
 		materialVariant = "ScrapGunmetal",
 		parent = model,
 		shape = Enum.PartType.Cylinder,
 	})
 	for ringIdx, ry in ipairs({ 26, 40, 54 }) do
-		_makePart({
+		local ring = _makePart({
 			name = "ReactorTurbineRing_" .. tostring(ringIdx),
 			size = Vector3.new(2.5, 28, 28),
 			cf = CFrame.new(center.X, ry, center.Z) * CFrame.Angles(0, 0, math.rad(90)),
@@ -1000,7 +1008,9 @@ local function _buildReactorCore(root: Folder): ()
 			material = Enum.Material.Neon,
 			parent = model,
 			shape = Enum.PartType.Cylinder,
+			tag = "AnimTurbineRing",
 		})
+		_addPointLight(ring, Color3.fromRGB(0, 230, 255), 2.0, 52)
 	end
 
 	_addZoneVolume(
@@ -1033,12 +1043,12 @@ local function _buildAbyssalGraveyard(root: Folder): ()
 
 	local center = Vector3.new(205, 18, 282)
 
-	-- Dark crater floor grounded deep
+	-- Readable slate crater floor grounded deep
 	_makePart({
 		name = "GraveyardCraterFloor",
 		size = Vector3.new(260, 26, 225),
 		cf = CFrame.new(center.X, 4, center.Z),
-		color = Color3.fromRGB(24, 20, 30),
+		color = Color3.fromRGB(72, 66, 88),
 		material = Enum.Material.Basalt,
 		materialVariant = "ScrapMoltenSlag",
 		parent = model,
@@ -1049,7 +1059,7 @@ local function _buildAbyssalGraveyard(root: Folder): ()
 		local rz = center.Z - 55 + (ribIdx - 1) * 28
 		for _, side in ipairs({ -1, 1 }) do
 			local ribPos = Vector3.new(center.X + side * 44, 34, rz)
-			_makeWedge(
+			local rib = _makeWedge(
 				string.format("GraveyardTitanRib_%d_%d", ribIdx, side),
 				Vector3.new(6, 48, 18),
 				CFrame.new(ribPos)
@@ -1058,11 +1068,14 @@ local function _buildAbyssalGraveyard(root: Folder): ()
 						if side > 0 then math.rad(90) else math.rad(-90),
 						math.rad(side * -18)
 					),
-				Color3.fromRGB(48, 42, 58),
+				Color3.fromRGB(78, 70, 96),
 				Enum.Material.Metal,
 				"ScrapCarbonAlloy",
 				model
 			)
+			if ribIdx % 2 == 1 then
+				_addPointLight(rib, Color3.fromRGB(190, 125, 255), 1.4, 44)
+			end
 			_addGroundedPier(
 				model,
 				string.format("GraveyardRibPier_%d_%d", ribIdx, side),
@@ -1078,15 +1091,16 @@ local function _buildAbyssalGraveyard(root: Folder): ()
 	-- Fallen Titan skull/chassis monolith
 	local monolithPos = Vector3.new(center.X + 46, 26, center.Z + 52)
 	local monolithCF = CFrame.new(monolithPos) * CFrame.Angles(math.rad(-14), math.rad(-35), 0)
-	_makePart({
+	local monolith = _makePart({
 		name = "GraveyardSkullMonolith",
 		size = Vector3.new(26, 22, 24),
 		cf = monolithCF,
-		color = Color3.fromRGB(42, 38, 52),
+		color = Color3.fromRGB(78, 70, 96),
 		material = Enum.Material.Metal,
 		materialVariant = "ScrapCarbonAlloy",
 		parent = model,
 	})
+	_addPointLight(monolith, Color3.fromRGB(195, 145, 255), 1.8, 52)
 	_addGroundedPier(model, "GraveyardSkullAnchor", monolithPos.X, 18, monolithPos.Z, 4.0, -10)
 	for _, eyeOff in ipairs({ -5.5, 5.5 }) do
 		local eye = _makePart({
@@ -1102,16 +1116,17 @@ local function _buildAbyssalGraveyard(root: Folder): ()
 
 	-- Elevated Boss Arena Shrine
 	local shrinePos = Vector3.new(center.X, 20, center.Z)
-	_makePart({
+	local shrineBase = _makePart({
 		name = "GraveyardBossShrineBase",
 		size = Vector3.new(4.5, 58, 58),
 		cf = CFrame.new(shrinePos) * CFrame.Angles(0, 0, math.rad(90)),
-		color = Color3.fromRGB(36, 32, 46),
+		color = Color3.fromRGB(78, 70, 96),
 		material = Enum.Material.DiamondPlate,
 		materialVariant = "ScrapHazardStripes",
 		parent = model,
 		shape = Enum.PartType.Cylinder,
 	})
+	_addPointLight(shrineBase, Color3.fromRGB(205, 130, 255), 1.8, 56)
 	_makePart({
 		name = "GraveyardShrineRing",
 		size = Vector3.new(0.8, 52, 52),
@@ -1123,11 +1138,26 @@ local function _buildAbyssalGraveyard(root: Folder): ()
 		canCollide = false,
 	})
 
+	for cIdx = 1, 6 do
+		local ang = ((cIdx - 1) / 6) * math.pi * 2
+		local cPos = Vector3.new(center.X + math.cos(ang) * 34, 21.5, center.Z + math.sin(ang) * 34)
+		local crystal = _makePart({
+			name = "GraveyardAbyssalCrystal_" .. tostring(cIdx),
+			size = Vector3.new(3.2, 8.5, 3.2),
+			cf = CFrame.new(cPos) * CFrame.Angles(math.rad(12), ang, math.rad(8)),
+			color = Color3.fromRGB(205, 75, 255),
+			material = Enum.Material.Neon,
+			parent = model,
+			tag = "AnimAbyssalCrystal",
+		})
+		_addPointLight(crystal, Color3.fromRGB(205, 75, 255), 1.8, 36)
+	end
+
 	local shrineSign = _makePart({
 		name = "GraveyardShrineSign",
 		size = Vector3.new(18, 5, 1.2),
 		cf = CFrame.new(center.X, 28, center.Z + 32),
-		color = Color3.fromRGB(26, 22, 34),
+		color = Color3.fromRGB(78, 70, 96),
 		material = Enum.Material.Metal,
 		materialVariant = "ScrapCarbonAlloy",
 		parent = model,

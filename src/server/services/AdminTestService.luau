@@ -20,6 +20,8 @@ local CarryService = require(script.Parent:WaitForChild("CarryService"))
 local DataService = require(script.Parent:WaitForChild("DataService"))
 local DockService = require(script.Parent:WaitForChild("DockService"))
 local DockTrophyService = require(script.Parent:WaitForChild("DockTrophyService"))
+local DockVisualProgressionService =
+	require(script.Parent:WaitForChild("DockVisualProgressionService"))
 local FinisherChainService = require(script.Parent:WaitForChild("FinisherChainService"))
 local FlashDealService = require(script.Parent:WaitForChild("FlashDealService"))
 local MutationMasteryService = require(script.Parent:WaitForChild("MutationMasteryService"))
@@ -34,6 +36,7 @@ local WeatherService = require(script.Parent:WaitForChild("WeatherService"))
 local WorldBuilderService = require(script.Parent:WaitForChild("WorldBuilderService"))
 local WorldEventService = require(script.Parent:WaitForChild("WorldEventService"))
 local WorldHazardBoundaryService = require(script.Parent:WaitForChild("WorldHazardBoundaryService"))
+local ZoneGameplayService = require(script.Parent:WaitForChild("ZoneGameplayService"))
 
 local AdminTestService = {}
 
@@ -1108,6 +1111,31 @@ function AdminTestService.runCombatLoopSmokeTest(player: Player): boolean
 		pcall(MutationMasteryService.resetMutationMasteryState)
 		pcall(WeatherService.resetWeatherSynergyState)
 		updatePylons("ARENA STANDBY", "SYSTEMS NOMINAL", Color3.fromRGB(0, 235, 255))
+
+		-- O55: ZoneGameplayService, Remotes & DockVisualProgressionService
+		assert(
+			ZoneGameplayService.getWreckCount() >= 12,
+			"ZoneGameplayService.getWreckCount() < 12"
+		)
+		assert(
+			ZoneGameplayService.getPortalCount() >= 3,
+			"ZoneGameplayService.getPortalCount() < 3"
+		)
+		assert(Remotes.get("LootOrbBurst") ~= nil, "LootOrbBurst remote missing")
+		assert(Remotes.get("RareDropBanner") ~= nil, "RareDropBanner remote missing")
+		assert(Remotes.get("HangarUpgradeFx") ~= nil, "HangarUpgradeFx remote missing")
+		local baseHangarTier = DockVisualProgressionService.getTierForPlayer(player)
+		assert(
+			baseHangarTier >= 1 and baseHangarTier <= 4,
+			"DockVisualProgressionService.getTierForPlayer out of range"
+		)
+		DockVisualProgressionService.setPreviewTierForTest(player, 4)
+		assert(
+			DockVisualProgressionService.getTierForPlayer(player) == 4,
+			"DockVisualProgressionService preview tier 4 failed"
+		)
+		player:SetAttribute("ForceHangarTier", nil)
+		DockVisualProgressionService.refreshPlayerHangar(player)
 	end)
 
 	if not ok then
@@ -1137,6 +1165,7 @@ function AdminTestService.runCombatLoopSmokeTest(player: Player): boolean
 	print("O52_SMOKE_PASS")
 	print("O53_SMOKE_PASS")
 	print("O54_SMOKE_PASS")
+	print("O55_SMOKE_PASS")
 	return true
 end
 

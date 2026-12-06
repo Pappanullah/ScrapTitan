@@ -34,7 +34,13 @@ local function _applyGlassSurface(frame: Frame, accent: Color3, transparency: nu
 	stroke.Parent = frame
 end
 
-local function _setButtonVisual(btn: TextButton, bg: Color3, textCol: Color3, borderCol: Color3, label: string): ()
+local function _setButtonVisual(
+	btn: TextButton,
+	bg: Color3,
+	textCol: Color3,
+	borderCol: Color3,
+	label: string
+): ()
 	btn.BackgroundColor3 = bg
 	btn.TextColor3 = textCol
 	btn.Text = label
@@ -44,7 +50,13 @@ local function _setButtonVisual(btn: TextButton, bg: Color3, textCol: Color3, bo
 	end
 end
 
-local function _setNodeCardVisual(card: Frame, bg: Color3, borderCol: Color3, thickness: number, transparency: number): ()
+local function _setNodeCardVisual(
+	card: Frame,
+	bg: Color3,
+	borderCol: Color3,
+	thickness: number,
+	transparency: number
+): ()
 	card.BackgroundColor3 = bg
 	local stroke = card:FindFirstChildOfClass("UIStroke")
 	if stroke then
@@ -117,6 +129,7 @@ function SkillTreeModal.create(parent: Instance): SkillTreeModalHandle
 	spLabel.Font = Enum.Font.GothamBlack
 	spLabel.TextSize = 14
 	spLabel.TextXAlignment = Enum.TextXAlignment.Center
+	spLabel.TextTruncate = Enum.TextTruncate.AtEnd
 	spLabel.TextColor3 = UiTheme.COLORS.ACCENT_GOLD
 	spLabel.Text = "Skill-Punkte: 0 SP"
 	spLabel.ZIndex = 35
@@ -145,11 +158,35 @@ function SkillTreeModal.create(parent: Instance): SkillTreeModalHandle
 		treeFrame.Visible = tabName == "Tree"
 		rebirthFrame.Visible = tabName == "Rebirth"
 		if tabName == "Tree" then
-			_setButtonVisual(tabSkillBtn, UiTheme.COLORS.ACCENT_CYAN, UiTheme.COLORS.BG_VOID, UiTheme.COLORS.ACCENT_CYAN, "SKILL-TREE")
-			_setButtonVisual(tabRebirthBtn, UiTheme.COLORS.BG_ELEVATED, UiTheme.COLORS.TEXT_MAIN, UiTheme.COLORS.ACCENT_MAGENTA, "LIZENZ-REBIRTH")
+			_setButtonVisual(
+				tabSkillBtn,
+				UiTheme.COLORS.ACCENT_CYAN,
+				UiTheme.COLORS.BG_VOID,
+				UiTheme.COLORS.ACCENT_CYAN,
+				"SKILL-TREE"
+			)
+			_setButtonVisual(
+				tabRebirthBtn,
+				UiTheme.COLORS.BG_ELEVATED,
+				UiTheme.COLORS.TEXT_MAIN,
+				UiTheme.COLORS.ACCENT_MAGENTA,
+				"LIZENZ-REBIRTH"
+			)
 		else
-			_setButtonVisual(tabSkillBtn, UiTheme.COLORS.BG_ELEVATED, UiTheme.COLORS.TEXT_MAIN, UiTheme.COLORS.ACCENT_CYAN, "SKILL-TREE")
-			_setButtonVisual(tabRebirthBtn, UiTheme.COLORS.ACCENT_MAGENTA, UiTheme.COLORS.TEXT_MAIN, UiTheme.COLORS.ACCENT_MAGENTA, "LIZENZ-REBIRTH")
+			_setButtonVisual(
+				tabSkillBtn,
+				UiTheme.COLORS.BG_ELEVATED,
+				UiTheme.COLORS.TEXT_MAIN,
+				UiTheme.COLORS.ACCENT_CYAN,
+				"SKILL-TREE"
+			)
+			_setButtonVisual(
+				tabRebirthBtn,
+				UiTheme.COLORS.ACCENT_MAGENTA,
+				UiTheme.COLORS.TEXT_MAIN,
+				UiTheme.COLORS.ACCENT_MAGENTA,
+				"LIZENZ-REBIRTH"
+			)
 		end
 	end
 
@@ -196,6 +233,7 @@ function SkillTreeModal.create(parent: Instance): SkillTreeModalHandle
 		header.BackgroundTransparency = 1
 		header.Font = Enum.Font.GothamBlack
 		header.TextSize = 14
+		header.TextTruncate = Enum.TextTruncate.AtEnd
 		header.TextColor3 = accent
 		header.Text = string.upper(pathName)
 		header.ZIndex = 34
@@ -216,7 +254,12 @@ function SkillTreeModal.create(parent: Instance): SkillTreeModalHandle
 
 		for _, node in ipairs(SkillTreeConfig.NODES) do
 			if node.path == pathName then
-				local card = UiTheme.createRarityCard(listFrame, "Node_" .. node.id, accent, UDim2.new(1, 0, 0, 78))
+				local card = UiTheme.createRarityCard(
+					listFrame,
+					"Node_" .. node.id,
+					accent,
+					UDim2.new(1, 0, 0, 78)
+				)
 				card.LayoutOrder = node.tier
 				card.BackgroundColor3 = UiTheme.COLORS.BG_ELEVATED
 
@@ -253,7 +296,7 @@ function SkillTreeModal.create(parent: Instance): SkillTreeModalHandle
 					"FREISCHALTEN (1 SP)",
 					accent,
 					UiTheme.COLORS.BG_VOID,
-					UDim2.new(1, -20, 0, 24),
+					UDim2.new(1, -24, 0, 24),
 					accent
 				)
 				unlockBtn.Position = UDim2.fromOffset(12, 49)
@@ -352,8 +395,10 @@ function SkillTreeModal.create(parent: Instance): SkillTreeModalHandle
 	detailsLbl.TextSize = 13
 	detailsLbl.TextWrapped = true
 	detailsLbl.TextYAlignment = Enum.TextYAlignment.Top
+	detailsLbl.TextTruncate = Enum.TextTruncate.AtEnd
 	detailsLbl.TextColor3 = UiTheme.COLORS.TEXT_MAIN
-	detailsLbl.Text = "BELOHNUNG PRO REBIRTH:\n• +35% permanenter Cash-Multiplikator\n• +2 Skill-Punkte für den Skill-Tree\n• Wachsende Mini-Titan-Statue auf deinem Dock + Rang-Tag + Cutter-Aura!\n\nBEHALTEN: Gadgets, Dock-Defenses, Gamepasses, Index, Sockel-Kerne & Skills.\nZURÜCKGESETZT: Cash ($0) & Basis-Upgrades (Stufe 1)."
+	detailsLbl.Text =
+		"BELOHNUNG PRO REBIRTH:\n◆ +35% permanenter Cash-Multiplikator\n◆ +2 Skill-Punkte für den Skill-Tree\n◆ Wachsende Mini-Titan-Statue auf deinem Dock + Rang-Tag + Cutter-Aura!\n\nBEHALTEN: Gadgets, Dock-Defenses, Gamepasses, Index, Sockel-Kerne & Skills.\nZURÜCKGESETZT: Cash ($0) & Basis-Upgrades (Stufe 1)."
 	detailsLbl.ZIndex = 35
 	detailsLbl.Parent = detailsPanel
 
@@ -363,6 +408,7 @@ function SkillTreeModal.create(parent: Instance): SkillTreeModalHandle
 	nextCostLbl.BackgroundTransparency = 1
 	nextCostLbl.Font = Enum.Font.GothamBlack
 	nextCostLbl.TextSize = 16
+	nextCostLbl.TextTruncate = Enum.TextTruncate.AtEnd
 	nextCostLbl.TextColor3 = UiTheme.COLORS.ACCENT_SUCCESS
 	nextCostLbl.Text = "Nächster Rebirth: $5,000"
 	nextCostLbl.ZIndex = 34
@@ -398,22 +444,75 @@ function SkillTreeModal.create(parent: Instance): SkillTreeModalHandle
 			local accent = PATH_COLORS[w.node.path] or UiTheme.COLORS.ACCENT_AMBER
 
 			if isUnlocked then
-				_setButtonVisual(w.btn, UiTheme.COLORS.ACCENT_SUCCESS, UiTheme.COLORS.BG_VOID, UiTheme.COLORS.ACCENT_SUCCESS, "AKTIV ✓")
-				_setNodeCardVisual(w.card, UiTheme.COLORS.BG_ELEVATED, UiTheme.COLORS.ACCENT_SUCCESS, UiTheme.STROKES.PANEL, 0.15)
+				_setButtonVisual(
+					w.btn,
+					UiTheme.COLORS.ACCENT_SUCCESS,
+					UiTheme.COLORS.BG_VOID,
+					UiTheme.COLORS.ACCENT_SUCCESS,
+					"AKTIV ✓"
+				)
+				_setNodeCardVisual(
+					w.card,
+					UiTheme.COLORS.BG_ELEVATED,
+					UiTheme.COLORS.ACCENT_SUCCESS,
+					UiTheme.STROKES.PANEL,
+					0.15
+				)
 			elseif not prereqMet then
-				_setButtonVisual(w.btn, UiTheme.COLORS.BG_GLASS, UiTheme.COLORS.TEXT_DIM, UiTheme.COLORS.BG_CARD, "GESPERRT")
-				_setNodeCardVisual(w.card, UiTheme.COLORS.BG_DARK, UiTheme.COLORS.BG_CARD, UiTheme.STROKES.HAIRLINE, 0.45)
+				_setButtonVisual(
+					w.btn,
+					UiTheme.COLORS.BG_GLASS,
+					UiTheme.COLORS.TEXT_DIM,
+					UiTheme.COLORS.BG_CARD,
+					"GESPERRT"
+				)
+				_setNodeCardVisual(
+					w.card,
+					UiTheme.COLORS.BG_DARK,
+					UiTheme.COLORS.BG_CARD,
+					UiTheme.STROKES.HAIRLINE,
+					0.45
+				)
 			elseif sp >= w.node.cost then
-				_setButtonVisual(w.btn, accent, UiTheme.COLORS.BG_VOID, UiTheme.COLORS.ACCENT_CYAN, "FREISCHALTEN (1 SP)")
-				_setNodeCardVisual(w.card, UiTheme.COLORS.BG_ELEVATED, accent, UiTheme.STROKES.ACCENT, 0.05)
+				_setButtonVisual(
+					w.btn,
+					accent,
+					UiTheme.COLORS.BG_VOID,
+					UiTheme.COLORS.ACCENT_CYAN,
+					"FREISCHALTEN (1 SP)"
+				)
+				_setNodeCardVisual(
+					w.card,
+					UiTheme.COLORS.BG_ELEVATED,
+					accent,
+					UiTheme.STROKES.ACCENT,
+					0.05
+				)
 			else
-				_setButtonVisual(w.btn, UiTheme.COLORS.BG_PANEL, UiTheme.COLORS.ACCENT_DANGER, UiTheme.COLORS.ACCENT_DANGER, "ZU WENIG SP")
-				_setNodeCardVisual(w.card, UiTheme.COLORS.BG_CARD, UiTheme.COLORS.ACCENT_DANGER, UiTheme.STROKES.HAIRLINE, 0.35)
+				_setButtonVisual(
+					w.btn,
+					UiTheme.COLORS.BG_PANEL,
+					UiTheme.COLORS.ACCENT_DANGER,
+					UiTheme.COLORS.ACCENT_DANGER,
+					"ZU WENIG SP"
+				)
+				_setNodeCardVisual(
+					w.card,
+					UiTheme.COLORS.BG_CARD,
+					UiTheme.COLORS.ACCENT_DANGER,
+					UiTheme.STROKES.HAIRLINE,
+					0.35
+				)
 			end
 		end
 
 		local rankLabel = if rebirths > 0 then SkillTreeConfig.getRankLabel(rebirths) else "KEINE"
-		rankTitle.Text = string.format("AKTUELLE LIZENZ: %s (%d/%d)", rankLabel, rebirths, SkillTreeConfig.MAX_REBIRTH)
+		rankTitle.Text = string.format(
+			"AKTUELLE LIZENZ: %s (%d/%d)",
+			rankLabel,
+			rebirths,
+			SkillTreeConfig.MAX_REBIRTH
+		)
 		bonusInfo.Text = string.format(
 			"Aktueller Rebirth-Multi: %.2fx | Dock Mini-Titan: Stufe %d",
 			1 + rebirths * 0.35,
@@ -423,7 +522,13 @@ function SkillTreeModal.create(parent: Instance): SkillTreeModalHandle
 		if rebirths >= SkillTreeConfig.MAX_REBIRTH then
 			nextCostLbl.Text = "MAXIMALE LIZENZ X ERREICHT!"
 			nextCostLbl.TextColor3 = UiTheme.COLORS.ACCENT_GOLD
-			_setButtonVisual(rebirthBtn, UiTheme.COLORS.BG_PANEL, UiTheme.COLORS.TEXT_DIM, UiTheme.COLORS.BG_CARD, "MAXIMAL-RANG")
+			_setButtonVisual(
+				rebirthBtn,
+				UiTheme.COLORS.BG_PANEL,
+				UiTheme.COLORS.TEXT_DIM,
+				UiTheme.COLORS.BG_CARD,
+				"MAXIMAL-RANG"
+			)
 		else
 			local cost = SkillTreeConfig.getRebirthCost(rebirths)
 			nextCostLbl.Text = string.format("Nächster Rebirth: $%d Cash", cost)

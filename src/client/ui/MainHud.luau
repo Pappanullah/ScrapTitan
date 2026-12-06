@@ -765,8 +765,8 @@ local function _initFlashDealTicker(screenGui: ScreenGui): ()
 
 	local tickerPill = Instance.new("Frame")
 	tickerPill.Name = "FlashDealTickerPill"
-	tickerPill.Position = UDim2.fromOffset(274, 58)
-	tickerPill.Size = UDim2.fromOffset(380, 28)
+	tickerPill.Position = UDim2.new(1, -294, 0, 58)
+	tickerPill.Size = UDim2.fromOffset(280, 26)
 	tickerPill.BackgroundColor3 = UiTheme.COLORS.BG_GLASS
 	tickerPill.BackgroundTransparency = 0.08
 	tickerPill.Visible = false
@@ -887,6 +887,190 @@ local function _initFlashDealTicker(screenGui: ScreenGui): ()
 			end
 		end)
 	)
+end
+
+local _rareDropConns: { RBXScriptConnection } = {}
+
+local function _initRareDropBanner(screenGui: ScreenGui): ()
+	for _, conn in ipairs(_rareDropConns) do
+		conn:Disconnect()
+	end
+	table.clear(_rareDropConns)
+
+	local banner = Instance.new("Frame")
+	banner.Name = "RareDropBanner"
+	banner.Size = UDim2.fromOffset(420, 56)
+	banner.Position = UDim2.new(0.5, -210, 1, -258)
+	banner.BackgroundColor3 = UiTheme.COLORS.BG_DARK
+	banner.BackgroundTransparency = 0.06
+	banner.Visible = false
+	banner.ZIndex = 25
+	banner.Parent = screenGui
+	UiTheme.stylePanel(banner, UiTheme.COLORS.ACCENT_GOLD, 10)
+
+	local bannerScale = Instance.new("UIScale")
+	bannerScale.Scale = 0.88
+	bannerScale.Parent = banner
+
+	local bannerStroke = banner:FindFirstChildOfClass("UIStroke")
+
+	local titleLbl = Instance.new("TextLabel")
+	titleLbl.Name = "RareDropTitle"
+	titleLbl.Size = UDim2.new(1, -24, 0, 24)
+	titleLbl.Position = UDim2.fromOffset(12, 6)
+	titleLbl.BackgroundTransparency = 1
+	titleLbl.Font = Enum.Font.GothamBlack
+	titleLbl.TextSize = 15
+	titleLbl.TextScaled = false
+	titleLbl.TextColor3 = UiTheme.COLORS.ACCENT_GOLD
+	titleLbl.Text = ""
+	titleLbl.TextTruncate = Enum.TextTruncate.AtEnd
+	titleLbl.ZIndex = 26
+	titleLbl.Parent = banner
+
+	local subLbl = Instance.new("TextLabel")
+	subLbl.Name = "RareDropSubtitle"
+	subLbl.Size = UDim2.new(1, -24, 0, 18)
+	subLbl.Position = UDim2.fromOffset(12, 31)
+	subLbl.BackgroundTransparency = 1
+	subLbl.Font = Enum.Font.GothamBold
+	subLbl.TextSize = 11
+	subLbl.TextScaled = false
+	subLbl.TextColor3 = UiTheme.COLORS.TEXT_MAIN
+	subLbl.Text = ""
+	subLbl.TextTruncate = Enum.TextTruncate.AtEnd
+	subLbl.ZIndex = 26
+	subLbl.Parent = banner
+
+	local showToken = 0
+	local function _showCelebration(titleText: string, subText: string, accent: Color3): ()
+		if not banner.Parent then
+			return
+		end
+		showToken += 1
+		local myToken = showToken
+
+		titleLbl.Text = titleText
+		titleLbl.TextColor3 = accent
+		subLbl.Text = subText
+		if bannerStroke then
+			bannerStroke.Color = accent
+		end
+
+		banner.Position = UDim2.new(0.5, -210, 1, -236)
+		banner.BackgroundTransparency = 0.35
+		bannerScale.Scale = 0.86
+		banner.Visible = true
+
+		TweenService
+			:Create(banner, TweenInfo.new(0.32, Enum.EasingStyle.Back, Enum.EasingDirection.Out), {
+				Position = UDim2.new(0.5, -210, 1, -258),
+				BackgroundTransparency = 0.06,
+			})
+			:Play()
+		TweenService
+			:Create(
+				bannerScale,
+				TweenInfo.new(0.3, Enum.EasingStyle.Back, Enum.EasingDirection.Out),
+				{
+					Scale = 1.0,
+				}
+			)
+			:Play()
+
+		task.delay(3.0, function()
+			if showToken ~= myToken or not banner.Parent then
+				return
+			end
+			local outTween = TweenService:Create(
+				banner,
+				TweenInfo.new(0.24, Enum.EasingStyle.Quad, Enum.EasingDirection.In),
+				{
+					Position = UDim2.new(0.5, -210, 1, -236),
+					BackgroundTransparency = 1,
+				}
+			)
+			outTween:Play()
+			outTween.Completed:Once(function()
+				if showToken == myToken then
+					banner.Visible = false
+				end
+			end)
+		end)
+	end
+
+	local function _bindRemoteSafe(remoteName: string, handler: (...any) -> ()): ()
+		task.spawn(function()
+			local folder = ReplicatedStorage:FindFirstChild("Remotes")
+			if not folder then
+				folder = ReplicatedStorage:WaitForChild("Remotes", 10)
+			end
+			if not folder or not banner.Parent then
+				return
+			end
+			local remote = folder:FindFirstChild(remoteName)
+			if not remote then
+				remote = folder:WaitForChild(remoteName, 10)
+			end
+			if remote and remote:IsA("RemoteEvent") and banner.Parent then
+				table.insert(_rareDropConns, remote.OnClientEvent:Connect(handler))
+			end
+		end)
+	end
+
+	_bindRemoteSafe("RareDropBanner", function(payload: any)
+		local title = "★ SELTENER FUND!"
+		local subtitle = "NEUER TITAN-KERN GEBORGEN"
+		local accent = UiTheme.COLORS.ACCENT_GOLD
+		if type(payload) == "string" and payload ~= "" then
+			title = "★ " .. string.upper(payload)
+		elseif type(payload) == "table" then
+			local itemName =
+				tostring(payload.title or payload.itemName or payload.name or "TITAN KERN")
+			title = "★ SELTENER FUND: " .. string.upper(itemName)
+			if type(payload.subtitle) == "string" and payload.subtitle ~= "" then
+				subtitle = payload.subtitle
+			elseif type(payload.rarity) == "string" then
+				local val = if type(payload.value) == "number"
+					then string.format(" · +%d$", math.floor(payload.value))
+					else ""
+				subtitle = string.upper(payload.rarity) .. val
+			end
+			if typeof(payload.color) == "Color3" then
+				accent = payload.color
+			end
+		end
+		_showCelebration(title, subtitle, accent)
+	end)
+
+	_bindRemoteSafe("HangarUpgradeFx", function(payload: any)
+		local title = "⚡ HANGAR-UPGRADE AKTIV!"
+		local subtitle = "SYSTEME VERBESSERT — BEREIT FÜR DEN TITAN"
+		local accent = UiTheme.COLORS.ACCENT_CYAN
+		if type(payload) == "string" and payload ~= "" then
+			title = "⚡ " .. string.upper(payload)
+		elseif type(payload) == "table" then
+			if type(payload.title) == "string" and payload.title ~= "" then
+				title = payload.title
+			elseif payload.upgradeName then
+				local lvl = tonumber(payload.level) or 1
+				title = string.format(
+					"⚡ HANGAR-UPGRADE: %s LV.%d",
+					string.upper(tostring(payload.upgradeName)),
+					lvl
+				)
+			elseif type(payload.label) == "string" and payload.label ~= "" then
+				title = "⚡ " .. payload.label
+			end
+			if type(payload.subtitle) == "string" and payload.subtitle ~= "" then
+				subtitle = payload.subtitle
+			end
+			if typeof(payload.color) == "Color3" then
+				accent = payload.color
+			end
+		end
+		_showCelebration(title, subtitle, accent)
+	end)
 end
 
 -- O54: Gekapselte Helper außerhalb MainHud.init() (schützt Luau 200-Register-Limit)
@@ -2139,15 +2323,15 @@ function MainHud.init(
 	-- 1. Top Center: Titan Boss-Balken + Schulterkanonen + Schild/Alarm-Banner
 	local titanFrame = Instance.new("Frame")
 	titanFrame.Name = "TitanBossFrame"
-	titanFrame.Size = UDim2.fromOffset(440, 42)
-	titanFrame.Position = UDim2.new(0.5, -220, 0, 8)
+	titanFrame.Size = UDim2.fromOffset(440, 38)
+	titanFrame.Position = UDim2.new(0.5, -220, 0, 6)
 	titanFrame.BackgroundColor3 = UiTheme.COLORS.BG_DARK
 	titanFrame.BackgroundTransparency = 0.14
 	titanFrame.Parent = screenGui
 	UiTheme.stylePanel(titanFrame, UiTheme.COLORS.OCHRE, 10)
 
 	local titanLabel = Instance.new("TextLabel")
-	titanLabel.Size = UDim2.new(1, -16, 0, 22)
+	titanLabel.Size = UDim2.new(1, -16, 0, 20)
 	titanLabel.Position = UDim2.fromOffset(8, 2)
 	titanLabel.BackgroundTransparency = 1
 	titanLabel.Text = "ROST-KOLOSS — 100%"
@@ -2188,7 +2372,7 @@ function MainHud.init(
 		local tier = if type(rawTier) == "number" then rawTier else 0
 		if not _isTitanActiveForTierBadge or tier < 4 then
 			tierBadge.Visible = false
-			titanLabel.Size = UDim2.new(1, -16, 0, 22)
+			titanLabel.Size = UDim2.new(1, -16, 0, 20)
 			return
 		end
 		local accent = if tier >= 5
@@ -2199,14 +2383,14 @@ function MainHud.init(
 		tierBadge.BackgroundColor3 = UiTheme.COLORS.BG_CARD:Lerp(accent, 0.2)
 		tierBadgeStroke.Color = accent
 		tierBadge.Visible = true
-		titanLabel.Size = UDim2.new(1, -102, 0, 22)
+		titanLabel.Size = UDim2.new(1, -102, 0, 20)
 	end
 	_updateEndgameTierBadge()
 	Workspace:GetAttributeChangedSignal("TitanEndgameTier"):Connect(_updateEndgameTierBadge)
 
 	local barBg = Instance.new("Frame")
-	barBg.Size = UDim2.new(1, -18, 0, 10)
-	barBg.Position = UDim2.fromOffset(9, 27)
+	barBg.Size = UDim2.new(1, -18, 0, 8)
+	barBg.Position = UDim2.fromOffset(9, 24)
 	barBg.BackgroundColor3 = UiTheme.COLORS.BG_CARD
 	barBg.Parent = titanFrame
 	Instance.new("UICorner", barBg).CornerRadius = UDim.new(0, 4)
@@ -2217,12 +2401,12 @@ function MainHud.init(
 	titanBarFill.Parent = barBg
 	Instance.new("UICorner", titanBarFill).CornerRadius = UDim.new(0, 4)
 
-	-- 1b. Twin Destructible Shoulder Cannon Sub-Bars (Y = 54..76)
+	-- 1b. Twin Destructible Shoulder Cannon Sub-Bars (Y = 48..68)
 	local cannonSubBarRow = Instance.new("Frame")
 	cannonSubBarRow.Name = "CannonSubBarRow"
 	cannonSubBarRow.AnchorPoint = Vector2.new(0.5, 0)
-	cannonSubBarRow.Position = UDim2.new(0.5, 0, 0, 54)
-	cannonSubBarRow.Size = UDim2.fromOffset(390, 22)
+	cannonSubBarRow.Position = UDim2.new(0.5, 0, 0, 48)
+	cannonSubBarRow.Size = UDim2.fromOffset(390, 20)
 	cannonSubBarRow.BackgroundTransparency = 1
 	cannonSubBarRow.ZIndex = 11
 	cannonSubBarRow.Visible = true
@@ -2243,7 +2427,7 @@ function MainHud.init(
 		local pill = Instance.new("Frame")
 		pill.Name = name
 		pill.Position = UDim2.fromOffset(xOffset, 0)
-		pill.Size = UDim2.fromOffset(188, 22)
+		pill.Size = UDim2.fromOffset(188, 20)
 		pill.BackgroundColor3 = UiTheme.COLORS.BG_DARK
 		pill.BackgroundTransparency = 0.14
 		pill.ClipsDescendants = true
@@ -2305,7 +2489,7 @@ function MainHud.init(
 	mortarDisabledPill.Name = "MortarDisabledPill"
 	mortarDisabledPill.AnchorPoint = Vector2.new(0.5, 0)
 	mortarDisabledPill.Position = UDim2.fromScale(0.5, 0)
-	mortarDisabledPill.Size = UDim2.fromOffset(310, 22)
+	mortarDisabledPill.Size = UDim2.fromOffset(310, 20)
 	mortarDisabledPill.BackgroundColor3 = Color3.fromRGB(16, 42, 32)
 	mortarDisabledPill.BackgroundTransparency = 0.1
 	mortarDisabledPill.Font = Enum.Font.GothamBold
@@ -2338,8 +2522,8 @@ function MainHud.init(
 	local mutatorBadgePill = Instance.new("TextLabel")
 	mutatorBadgePill.Name = "MutatorBadgePill"
 	mutatorBadgePill.AnchorPoint = Vector2.new(0.5, 0)
-	mutatorBadgePill.Size = UDim2.fromOffset(360, 20)
-	mutatorBadgePill.Position = UDim2.new(0.5, 0, 0, 80)
+	mutatorBadgePill.Size = UDim2.fromOffset(360, 18)
+	mutatorBadgePill.Position = UDim2.new(0.5, 0, 0, 72)
 	mutatorBadgePill.BackgroundColor3 = UiTheme.COLORS.BG_DARK
 	mutatorBadgePill.BackgroundTransparency = 0.12
 	mutatorBadgePill.Font = Enum.Font.GothamBold
@@ -2654,7 +2838,7 @@ function MainHud.init(
 			local height = tutBanner.Size.Y.Offset
 			return true, topY, topY + height
 		end
-		return false, 112, 164
+		return false, 96, 132
 	end
 
 	local function _avoidTutorialY(y: number, height: number): number
@@ -2701,13 +2885,13 @@ function MainHud.init(
 		local titanW = if guiWidth < 1080
 			then math.clamp(math.floor(guiWidth - 660), 260, 440)
 			else 440
-		titanFrame.Size = UDim2.fromOffset(titanW, 42)
-		titanFrame.Position = UDim2.new(0.5, -math.floor(titanW * 0.5), 0, 8)
+		titanFrame.Size = UDim2.fromOffset(titanW, 38)
+		titanFrame.Position = UDim2.new(0.5, -math.floor(titanW * 0.5), 0, 6)
 
-		local nextY = if cannonSubBarRow.Visible then 80 else 54
+		local nextY = if cannonSubBarRow.Visible then 72 else 48
 		if mutatorBadgePill.Visible then
 			mutatorBadgePill.Position = UDim2.new(0.5, 0, 0, nextY)
-			nextY += 24
+			nextY += 20
 		end
 		if titanStaggerBar.Visible then
 			titanStaggerBar.Position = UDim2.new(0.5, 0, 0, nextY)
@@ -2720,10 +2904,9 @@ function MainHud.init(
 		local tutGui = playerGui:FindFirstChild("ScrapTitanTutorialGui")
 		local tutBanner = if tutGui then tutGui:FindFirstChild("TutorialBanner") else nil
 		if tutBanner and tutBanner:IsA("GuiObject") then
-			local tutTopY = if (titanStaggerBar.Visible or breachLinkPill.Visible)
-				then math.max(112, nextY + 2)
-				else 112
-			tutBanner.Position = UDim2.new(0.5, -250, 0, tutTopY)
+			local tutTopY = math.max(96, nextY + 2)
+			tutBanner.Position =
+				UDim2.new(0.5, -math.floor(tutBanner.Size.X.Offset * 0.5), 0, tutTopY)
 			if tutBanner.Visible then
 				nextY = math.max(nextY, tutTopY + tutBanner.Size.Y.Offset + 4)
 			end
@@ -2911,6 +3094,7 @@ function MainHud.init(
 		end
 	end)
 	_initFlashDealTicker(screenGui)
+	_initRareDropBanner(screenGui)
 	_initZoneBannerHud(screenGui)
 	_initHazardDeathOverlay(screenGui)
 
@@ -4684,9 +4868,9 @@ function MainHud.init(
 			then (screenGui.AbsoluteSize.X / scale)
 			else (vpSize.X / scale)
 
-		local topSafeY = if cannonSubBarRow.Visible then 82 else 56
+		local topSafeY = if cannonSubBarRow.Visible then 74 else 50
 		if mutatorBadgePill.Visible then
-			topSafeY = math.max(topSafeY, mutatorBadgePill.Position.Y.Offset + 24)
+			topSafeY = math.max(topSafeY, mutatorBadgePill.Position.Y.Offset + 22)
 		end
 		if titanStaggerBar.Visible then
 			topSafeY = math.max(topSafeY, titanStaggerBar.Position.Y.Offset + 30)

@@ -24,6 +24,7 @@ local TitanShieldService = require(script.Parent:WaitForChild("TitanShieldServic
 local TitanSpawnerService = require(script.Parent:WaitForChild("TitanSpawnerService"))
 local WorldBuilderService = require(script.Parent:WaitForChild("WorldBuilderService"))
 local WorldEventService = require(script.Parent:WaitForChild("WorldEventService"))
+local ZoneGameplayService = require(script.Parent:WaitForChild("ZoneGameplayService"))
 
 local SalvageService = {}
 local _limiter = SecurityAudit.createLimiter("CutBreakGroup", 4, 3.5)
@@ -115,7 +116,10 @@ local function _syncRailgunCapacitorsForStagger(staggerActive: boolean): ()
 				ready = prompt.Enabled
 			end
 		end
-		local state = if not ready then "Charging" elseif staggerActive then "Overcharged" else "Ready"
+		local state = if not ready
+			then "Charging"
+			elseif staggerActive then "Overcharged"
+			else "Ready"
 		(WorldBuilderService :: any).setRailgunCapacitorState(state, entry.side)
 	end
 end
@@ -138,7 +142,13 @@ local function _setArenaStatusPylonPriority(
 	durationSec: number
 ): ()
 	if type((WorldBuilderService :: any).setArenaStatusPylonPriority) == "function" then
-		(WorldBuilderService :: any).setArenaStatusPylonPriority(mode, title, subtitle, color, durationSec)
+		(WorldBuilderService :: any).setArenaStatusPylonPriority(
+			mode,
+			title,
+			subtitle,
+			color,
+			durationSec
+		)
 	elseif type((WorldBuilderService :: any).updateArenaStatusPylons) == "function" then
 		(WorldBuilderService :: any).updateArenaStatusPylons(title, subtitle, color)
 	end
@@ -146,7 +156,9 @@ end
 
 local function _restoreArenaStatusPylons(clearAll: boolean?): ()
 	if type((WorldBuilderService :: any).clearArenaStatusPylonPriority) == "function" then
-		(WorldBuilderService :: any).clearArenaStatusPylonPriority(if clearAll then nil else "Stagger")
+		(WorldBuilderService :: any).clearArenaStatusPylonPriority(
+			if clearAll then nil else "Stagger"
+		)
 	end
 	if type((TitanSpawnerService :: any).refreshStatusPylons) == "function" then
 		(TitanSpawnerService :: any).refreshStatusPylons()
@@ -264,11 +276,16 @@ function SalvageService.resetMonumentPrestigeBuff(): ()
 				return
 			end
 			if kills > 0 and kills % 3 == 0 then
-				SalvageService.triggerMonumentPrestigeBuff("Monument-Segen durch " .. player.DisplayName)
+				SalvageService.triggerMonumentPrestigeBuff(
+					"Monument-Segen durch " .. player.DisplayName
+				)
 			else
 				PlayerDataService.sendToast(
 					player,
-					string.format("Monument-Meilenstein: %d/3 Titan-Kills bis zum Server-Segen!", kills % 3),
+					string.format(
+						"Monument-Meilenstein: %d/3 Titan-Kills bis zum Server-Segen!",
+						kills % 3
+					),
 					Color3.fromRGB(255, 205, 95)
 				)
 			end
@@ -284,7 +301,11 @@ function SalvageService.triggerMonumentPrestigeBuff(reason: string?): boolean
 	Workspace:SetAttribute("MonumentBuffUntil", _monumentBuffUntil)
 
 	if type((WorldBuilderService :: any).updateMonumentPrestigeDisplay) == "function" then
-		WorldBuilderService.updateMonumentPrestigeDisplay(_serverTitanKills, true, MONUMENT_BUFF_DURATION)
+		WorldBuilderService.updateMonumentPrestigeDisplay(
+			_serverTitanKills,
+			true,
+			MONUMENT_BUFF_DURATION
+		)
 	end
 
 	Remotes.get("ActionFeed"):FireAllClients({
@@ -303,7 +324,11 @@ function SalvageService.triggerMonumentPrestigeBuff(reason: string?): boolean
 				break
 			end
 			if type((WorldBuilderService :: any).updateMonumentPrestigeDisplay) == "function" then
-				WorldBuilderService.updateMonumentPrestigeDisplay(_serverTitanKills, true, remaining)
+				WorldBuilderService.updateMonumentPrestigeDisplay(
+					_serverTitanKills,
+					true,
+					remaining
+				)
 			end
 			task.wait(math.min(1.0, remaining))
 		end
@@ -409,17 +434,23 @@ function SalvageService.damageTitanPartWithExecution(
 	local staggerExecEligible = isCoreTarget
 		and SalvageService.isStaggerActive()
 		and targetPart:GetAttribute("CoreLocked") ~= true
-	local origCoreVal = (targetPart:GetAttribute("Value") :: number?) or TitanConfig.CORE_CONFIG.value
+	local origCoreVal = (targetPart:GetAttribute("Value") :: number?)
+		or TitanConfig.CORE_CONFIG.value
 	if staggerExecEligible then
 		targetPart:SetAttribute("Value", math.round(origCoreVal * 1.35))
 	end
 
 	local effectiveDamage = damage
-	if isCoreTarget and targetPart:GetAttribute("CoreLocked") ~= true and _endgameCoreBonusPct > 0 then
+	if
+		isCoreTarget
+		and targetPart:GetAttribute("CoreLocked") ~= true
+		and _endgameCoreBonusPct > 0
+	then
 		effectiveDamage *= (1 + _endgameCoreBonusPct)
 	end
 
-	local hitAccepted, detached, hpRatio, isCrit = TitanSpawnerService.damagePart(player, targetPart, effectiveDamage)
+	local hitAccepted, detached, hpRatio, isCrit =
+		TitanSpawnerService.damagePart(player, targetPart, effectiveDamage)
 	if hitAccepted and detached then
 		FinisherChainService.recordWeakpointBreak(player)
 	end
@@ -462,8 +493,11 @@ function SalvageService.damageTitanPartWithExecution(
 			PlayerDataService.sync(player)
 
 			local activeTitan = Workspace:FindFirstChild("ActiveTitan")
-			local classIdAttr = if activeTitan then activeTitan:GetAttribute("TitanClassId") else nil
-			local classDef = if type(classIdAttr) == "string" and TitanConfig.TITAN_CLASSES[classIdAttr]
+			local classIdAttr = if activeTitan
+				then activeTitan:GetAttribute("TitanClassId")
+				else nil
+			local classDef = if type(classIdAttr) == "string"
+					and TitanConfig.TITAN_CLASSES[classIdAttr]
 				then TitanConfig.TITAN_CLASSES[classIdAttr]
 				else TitanConfig.TITAN_CLASSES.MK1_RostKrake
 
@@ -536,7 +570,10 @@ function SalvageService.triggerRailgunOvercharge(player: Player, targetPos: Vect
 					else
 						table.insert(regulars, desc)
 					end
-				elseif desc:GetAttribute("IsTitanCore") == true and desc:GetAttribute("CoreLocked") ~= true then
+				elseif
+					desc:GetAttribute("IsTitanCore") == true
+					and desc:GetAttribute("CoreLocked") ~= true
+				then
 					unlockedCore = desc
 				end
 			end
@@ -714,11 +751,16 @@ function SalvageService.init(): ()
 				return
 			end
 			if kills > 0 and kills % 3 == 0 then
-				SalvageService.triggerMonumentPrestigeBuff("Monument-Segen durch " .. player.DisplayName)
+				SalvageService.triggerMonumentPrestigeBuff(
+					"Monument-Segen durch " .. player.DisplayName
+				)
 			else
 				PlayerDataService.sendToast(
 					player,
-					string.format("Monument-Meilenstein: %d/3 Titan-Kills bis zum Server-Segen!", kills % 3),
+					string.format(
+						"Monument-Meilenstein: %d/3 Titan-Kills bis zum Server-Segen!",
+						kills % 3
+					),
 					Color3.fromRGB(255, 205, 95)
 				)
 			end
@@ -729,9 +771,11 @@ function SalvageService.init(): ()
 		SalvageService.triggerSynergyOverdrive(string.format("%d Spieler Co-op", playerCount))
 	end)
 	if type((WorldBuilderService :: any).setAerialBoosterRingHandler) == "function" then
-		(WorldBuilderService :: any).setAerialBoosterRingHandler(function(player: Player, _ringPart: BasePart)
-			SalvageService.extendAerialWindow(player, 2.2, "BoosterRing")
-		end)
+		(WorldBuilderService :: any).setAerialBoosterRingHandler(
+			function(player: Player, _ringPart: BasePart)
+				SalvageService.extendAerialWindow(player, 2.2, "BoosterRing")
+			end
+		)
 	end
 	if type((WorldBuilderService :: any).setTelemetryConsoleHandler) == "function" then
 		WorldBuilderService.setTelemetryConsoleHandler(function(player: Player)
@@ -740,7 +784,10 @@ function SalvageService.init(): ()
 			if not snap.active then
 				PlayerDataService.sendToast(
 					player,
-					string.format("📡 TELEMETRIE: Kein Titan aktiv · Respawn in %ds", snap.nextSpawnIn),
+					string.format(
+						"📡 TELEMETRIE: Kein Titan aktiv · Respawn in %ds",
+						snap.nextSpawnIn
+					),
 					Color3.fromRGB(130, 185, 225)
 				)
 				return
@@ -769,7 +816,9 @@ function SalvageService.init(): ()
 			)
 			local toastColor = if SalvageService.isStaggerActive()
 				then Color3.fromRGB(90, 245, 255)
-				elseif OverloadPhaseService.isActive() or snap.integrityPercent < 40 then Color3.fromRGB(255, 115, 45)
+				elseif
+					OverloadPhaseService.isActive() or snap.integrityPercent < 40
+				then Color3.fromRGB(255, 115, 45)
 				else Color3.fromRGB(70, 230, 255)
 			PlayerDataService.sendToast(player, msg, toastColor)
 		end)
@@ -815,7 +864,14 @@ function SalvageService.init(): ()
 		end
 
 		local surfaceReach = TitanConfig.MAX_CUT_REACH + 5 + targetPart.Size.Magnitude * 0.45
-		if not SecurityAudit.isWithinDistance(player, targetPart.Position, surfaceReach, "CutBreakGroup") then
+		if
+			not SecurityAudit.isWithinDistance(
+				player,
+				targetPart.Position,
+				surfaceReach,
+				"CutBreakGroup"
+			)
+		then
 			return
 		end
 
@@ -842,7 +898,10 @@ function SalvageService.init(): ()
 		local hum = if char then char:FindFirstChildOfClass("Humanoid") else nil
 		local hrp = if char then char:FindFirstChild("HumanoidRootPart") else nil
 		local isFloorAir = hum ~= nil and hum.FloorMaterial == Enum.Material.Air
-		local boostUntil = math.max(_airborneBoostUntil[player] or 0, (player:GetAttribute("AirborneBoostUntil") :: number?) or 0)
+		local boostUntil = math.max(
+			_airborneBoostUntil[player] or 0,
+			(player:GetAttribute("AirborneBoostUntil") :: number?) or 0
+		)
 		local isAerial = isFloorAir or now < boostUntil
 		local aerialChain: number? = nil
 		local aerialMult = 1.0
@@ -874,7 +933,12 @@ function SalvageService.init(): ()
 			or targetPart.Name == "OverloadHeatVent"
 			or targetPart:GetAttribute("PartType") == "HeatVent"
 		local isBreach = false
-		if isAerial and (aerialChain or 0) >= 3 and isWeakpoint and now >= (_breachCooldown[player] or 0) then
+		if
+			isAerial
+			and (aerialChain or 0) >= 3
+			and isWeakpoint
+			and now >= (_breachCooldown[player] or 0)
+		then
 			isBreach = true
 			damage *= 1.25
 			detachBonusPct += 0.25
@@ -885,9 +949,14 @@ function SalvageService.init(): ()
 		local hitAccepted, detached, hpRatio, isCrit = false, false, 1, false
 		local isOverheatZone = false
 		if targetPart:GetAttribute("IsCrawler") == true then
-			hitAccepted, detached, hpRatio = CrawlerAiService.damageCrawler(player, targetPart, damage)
+			hitAccepted, detached, hpRatio =
+				CrawlerAiService.damageCrawler(player, targetPart, damage)
 		elseif targetPart:GetAttribute("IsShieldPylon") == true then
-			hitAccepted, detached, hpRatio = TitanShieldService.damagePylon(player, targetPart, damage)
+			hitAccepted, detached, hpRatio =
+				TitanShieldService.damagePylon(player, targetPart, damage)
+		elseif targetPart:GetAttribute("IsZoneWreck") == true then
+			hitAccepted, detached, hpRatio =
+				ZoneGameplayService.handleZoneWreckCut(player, targetPart, damage)
 		else
 			if now < _staggerActiveUntil then
 				damage *= 1.5
@@ -914,7 +983,14 @@ function SalvageService.init(): ()
 			end
 			if
 				Workspace:GetAttribute("MagneticSurgeState") == "Surge"
-				and (isAerial or (hrp ~= nil and hrp:IsA("BasePart") and hrp.Position.Y >= (TitanConfig.DOCK_HEIGHT - 2)))
+				and (
+					isAerial
+					or (
+						hrp ~= nil
+						and hrp:IsA("BasePart")
+						and hrp.Position.Y >= (TitanConfig.DOCK_HEIGHT - 2)
+					)
+				)
 			then
 				damage *= 1.20
 			end
@@ -953,6 +1029,23 @@ function SalvageService.init(): ()
 			end
 
 			if detached then
+				if
+					targetPart:GetAttribute("IsZoneWreck") ~= true
+					and targetPart:GetAttribute("IsCrawler") ~= true
+					and targetPart:GetAttribute("IsShieldPylon") ~= true
+				then
+					local orbColor = if isCrit
+						then Color3.fromRGB(255, 195, 55)
+						else Color3.fromRGB(0, 235, 255)
+					local orbPayload: Remotes.LootOrbBurstPayload = {
+						origin = targetPart.Position,
+						count = if isCrit then 8 else 5,
+						color = orbColor,
+						cashAmount = (targetPart:GetAttribute("Value") :: number?) or 20,
+						rarityLabel = if isCrit then "KRITISCH" else "SCHROTT",
+					}
+					Remotes.get("LootOrbBurst"):FireClient(player, orbPayload)
+				end
 				PlayerDataService.addCombo(player)
 				PlayerDataService.addSeasonXp(player, 12)
 				QuestService.recordProgress(player, "CutParts8", 1)
@@ -960,7 +1053,8 @@ function SalvageService.init(): ()
 				local monumentActive = SalvageService.isMonumentBuffActive()
 				local chainCashMult = FinisherChainService.getCashMultiplier()
 				local weatherCashMultAttr = Workspace:GetAttribute("WeatherCashMult")
-				local weatherCashMult = if type(weatherCashMultAttr) == "number" and weatherCashMultAttr > 1.0
+				local weatherCashMult = if type(weatherCashMultAttr) == "number"
+						and weatherCashMultAttr > 1.0
 					then weatherCashMultAttr
 					else 1.0
 				if synergyActive then
@@ -985,7 +1079,8 @@ function SalvageService.init(): ()
 				end
 				if weatherCashMult > 1.0 then
 					local partVal = (targetPart:GetAttribute("Value") :: number?) or 20
-					local weatherCashBonus = math.max(1, math.round(partVal * (weatherCashMult - 1.0)))
+					local weatherCashBonus =
+						math.max(1, math.round(partVal * (weatherCashMult - 1.0)))
 					PlayerDataService.addCash(player, weatherCashBonus)
 				end
 				if isAerial then
@@ -1115,7 +1210,10 @@ function SalvageService.init(): ()
 						Remotes.get("TitanStaggerState"):FireAllClients(linkPayload)
 					end
 				end
-				if not staggerTriggered and type((WorldBuilderService :: any).updatePitHologram) == "function" then
+				if
+					not staggerTriggered
+					and type((WorldBuilderService :: any).updatePitHologram) == "function"
+				then
 					WorldBuilderService.updatePitHologram(
 						"OVERCHARGE BREACH!",
 						player.DisplayName .. " — +25% WEAKPOINT DMG!",

@@ -14,6 +14,8 @@ local PlayerDataService = require(script.Parent:WaitForChild("PlayerDataService"
 local CarryService = require(script.Parent:WaitForChild("CarryService"))
 local CoreAlarmService = require(script.Parent:WaitForChild("CoreAlarmService"))
 local DockTrophyService = require(script.Parent:WaitForChild("DockTrophyService"))
+local DockVisualProgressionService =
+	require(script.Parent:WaitForChild("DockVisualProgressionService"))
 local CrewService = require(script.Parent:WaitForChild("CrewService"))
 local QuestService = require(script.Parent:WaitForChild("QuestService"))
 local SecurityAudit = require(script.Parent:WaitForChild("SecurityAudit"))
@@ -123,7 +125,8 @@ local function _refreshSocketVisual(dock: DockSlot, socketIndex: number, player:
 		socket.coreMesh = corePart
 
 		socket.prompt.ActionText = "Kern aufnehmen"
-		socket.prompt.ObjectText = string.format("%s (+$%d/s)", coreItem.name, coreItem.passiveCashPerSec)
+		socket.prompt.ObjectText =
+			string.format("%s (+$%d/s)", coreItem.name, coreItem.passiveCashPerSec)
 		socket.label.Text = string.format("S%d · +$%d/s", socketIndex, coreItem.passiveCashPerSec)
 		socket.label.TextColor3 = Color3.fromRGB(80, 255, 255)
 	else
@@ -182,13 +185,18 @@ local function _handleSellTouch(dock: DockSlot, hit: BasePart): ()
 	end
 
 	session.carriedItems = remainingCores
-	local finalCash = math.floor(soldValue * PlayerDataService.getCashMultiplier(player) * WorldEventService.getActiveCashMultiplier())
+	local finalCash = math.floor(
+		soldValue
+			* PlayerDataService.getCashMultiplier(player)
+			* WorldEventService.getActiveCashMultiplier()
+	)
 	PlayerDataService.addCash(player, finalCash)
 	AnalyticsService.logEconomySource(player, finalCash, "ScrapSale", "DockSell")
 	AnalyticsService.logOnboardingStep(player, 3, "FirstScrapSold")
 	PlayerDataService.addSeasonXp(player, 8)
 	CarryService.updateCarryVisuals(player)
 	CarryService.recalculateWalkSpeed(player)
+	DockVisualProgressionService.refreshPlayerHangar(player)
 	PlayerDataService.sync(player)
 	if dock.sellSparkEmitter and dock.sellSparkEmitter.Parent then
 		dock.sellSparkEmitter:Emit(32)
@@ -199,7 +207,11 @@ local function _handleSellTouch(dock: DockSlot, hit: BasePart): ()
 		dock.sellGlowLight.Brightness = 4.5
 		dock.sellGlowLight.Range = 20
 		task.delay(0.45, function()
-			if dock.sellFlashToken == token and dock.sellGlowLight and dock.sellGlowLight.Parent then
+			if
+				dock.sellFlashToken == token
+				and dock.sellGlowLight
+				and dock.sellGlowLight.Parent
+			then
 				dock.sellGlowLight.Brightness = 2.2
 				dock.sellGlowLight.Range = 14
 			end
@@ -209,7 +221,11 @@ local function _handleSellTouch(dock: DockSlot, hit: BasePart): ()
 		dock.sellFlashLabel.Text = string.format("SCRAP SMELTER\n+$%d", finalCash)
 		dock.sellFlashLabel.TextColor3 = Color3.fromRGB(130, 255, 145)
 		task.delay(1.6, function()
-			if dock.sellFlashToken == token and dock.sellFlashLabel and dock.sellFlashLabel.Parent then
+			if
+				dock.sellFlashToken == token
+				and dock.sellFlashLabel
+				and dock.sellFlashLabel.Parent
+			then
 				dock.sellFlashLabel.Text = "SCRAP SMELTER\nBEREIT"
 				dock.sellFlashLabel.TextColor3 = Color3.fromRGB(255, 195, 95)
 			end
@@ -232,11 +248,19 @@ local function _handleSocketPrompt(dock: DockSlot, socketIndex: number, player: 
 	if dock.owner ~= nil and dock.owner ~= player then
 		local owner = dock.owner :: Player
 		if CrewService.areCrewmates(owner, player) then
-			PlayerDataService.sendToast(player, "Crew-Mitglieder können nicht bestohlen werden!", Color3.fromRGB(110, 255, 145))
+			PlayerDataService.sendToast(
+				player,
+				"Crew-Mitglieder können nicht bestohlen werden!",
+				Color3.fromRGB(110, 255, 145)
+			)
 			return
 		end
 		if PlayerDataService.isDockShieldActive(owner) then
-			PlayerDataService.sendToast(player, "Dock-Schild aktiv! Kein Diebstahl möglich.", Color3.fromRGB(255, 100, 100))
+			PlayerDataService.sendToast(
+				player,
+				"Dock-Schild aktiv! Kein Diebstahl möglich.",
+				Color3.fromRGB(255, 100, 100)
+			)
 			return
 		end
 
@@ -248,7 +272,11 @@ local function _handleSocketPrompt(dock: DockSlot, socketIndex: number, player: 
 
 		local targetCore = ownerSession.socketCores[socketIndex]
 		if not targetCore then
-			PlayerDataService.sendToast(player, "Dieser Sockel ist leer!", Color3.fromRGB(255, 195, 80))
+			PlayerDataService.sendToast(
+				player,
+				"Dieser Sockel ist leer!",
+				Color3.fromRGB(255, 195, 80)
+			)
 			return
 		end
 
@@ -265,27 +293,41 @@ local function _handleSocketPrompt(dock: DockSlot, socketIndex: number, player: 
 
 		-- Tresor-Sockel (+3s Vorwarnzeit bevor Diebstahl durchgeht; -50% mit Tresor-Knacker)
 		if PlayerDataService.ownsDefense(owner, "VaultSocket") then
-			local breachTime = if PlayerDataService.hasSkill(player, "Phan_VaultBreak") then 1.5 else 3.0
+			local breachTime = if PlayerDataService.hasSkill(player, "Phan_VaultBreak")
+				then 1.5
+				else 3.0
 			local breachAttr = "VaultBreach_" .. tostring(player.UserId)
-			local breachAt = (dock.sockets[socketIndex].pedestal:GetAttribute(breachAttr) :: number?) or 0
+			local breachAt = (
+				dock.sockets[socketIndex].pedestal:GetAttribute(breachAttr) :: number?
+			) or 0
 			local nowTime = os.clock()
 			if breachAt == 0 or nowTime - breachAt > 8 then
 				dock.sockets[socketIndex].pedestal:SetAttribute(breachAttr, nowTime)
 				PlayerDataService.sendToast(
 					player,
-					string.format("Tresor-Sockel! Warte %.1fs und drücke erneut zum Klauen!", breachTime),
+					string.format(
+						"Tresor-Sockel! Warte %.1fs und drücke erneut zum Klauen!",
+						breachTime
+					),
 					Color3.fromRGB(245, 200, 65)
 				)
 				PlayerDataService.sendToast(
 					owner,
-					string.format("TRESOR-ALARM! %s knackt Sockel %d!", player.DisplayName, socketIndex),
+					string.format(
+						"TRESOR-ALARM! %s knackt Sockel %d!",
+						player.DisplayName,
+						socketIndex
+					),
 					Color3.fromRGB(255, 85, 85)
 				)
 				return
 			elseif nowTime - breachAt < breachTime then
 				PlayerDataService.sendToast(
 					player,
-					string.format("Tresor wird geknackt... noch %.1fs!", breachTime - (nowTime - breachAt)),
+					string.format(
+						"Tresor wird geknackt... noch %.1fs!",
+						breachTime - (nowTime - breachAt)
+					),
 					Color3.fromRGB(245, 200, 65)
 				)
 				return
@@ -318,6 +360,7 @@ local function _handleSocketPrompt(dock: DockSlot, socketIndex: number, player: 
 		end
 
 		_refreshSocketVisual(dock, socketIndex, owner)
+		DockVisualProgressionService.refreshPlayerHangar(owner)
 		CarryService.updateCarryVisuals(player)
 		CarryService.recalculateWalkSpeed(player)
 		CoreAlarmService.refreshCoreCarriers()
@@ -327,7 +370,11 @@ local function _handleSocketPrompt(dock: DockSlot, socketIndex: number, player: 
 
 		Remotes.get("SabotageFeedback"):FireClient(owner, {
 			isDockAlarm = true,
-			alarmText = string.format("ALARM! %s hat deinen Kern von Sockel %d gestohlen!", player.DisplayName, socketIndex),
+			alarmText = string.format(
+				"ALARM! %s hat deinen Kern von Sockel %d gestohlen!",
+				player.DisplayName,
+				socketIndex
+			),
 		})
 		CrewService.notifyCrewDockAlarm(owner, player.DisplayName, socketIndex)
 		PlayerDataService.sendToast(
@@ -344,7 +391,11 @@ local function _handleSocketPrompt(dock: DockSlot, socketIndex: number, player: 
 	end
 
 	if dock.owner ~= player then
-		PlayerDataService.sendToast(player, "Dieses Dock gehört niemandem!", Color3.fromRGB(255, 100, 100))
+		PlayerDataService.sendToast(
+			player,
+			"Dieses Dock gehört niemandem!",
+			Color3.fromRGB(255, 100, 100)
+		)
 		return
 	end
 
@@ -373,11 +424,16 @@ local function _handleSocketPrompt(dock: DockSlot, socketIndex: number, player: 
 			return true
 		end)
 		_refreshSocketVisual(dock, socketIndex, player)
+		DockVisualProgressionService.refreshPlayerHangar(player)
 		CarryService.updateCarryVisuals(player)
 		CarryService.recalculateWalkSpeed(player)
 		CoreAlarmService.refreshCoreCarriers()
 		PlayerDataService.sync(player)
-		PlayerDataService.sendToast(player, "Kern vom Sockel genommen.", Color3.fromRGB(160, 235, 255))
+		PlayerDataService.sendToast(
+			player,
+			"Kern vom Sockel genommen.",
+			Color3.fromRGB(160, 235, 255)
+		)
 		return
 	end
 
@@ -412,6 +468,7 @@ local function _handleSocketPrompt(dock: DockSlot, socketIndex: number, player: 
 	WorldBuilderService.triggerCoreExtractionPodPulse(dock.index)
 	_refreshSocketVisual(dock, socketIndex, player)
 	_updateDockShieldVisual(dock)
+	DockVisualProgressionService.refreshPlayerHangar(player)
 	CarryService.updateCarryVisuals(player)
 	CarryService.recalculateWalkSpeed(player)
 	CoreAlarmService.refreshCoreCarriers()
@@ -497,14 +554,30 @@ local function _buildDockGantryCrane(dockModel: Model, dockCF: CFrame): ()
 	end
 
 	-- Fachwerk-Trägerbrücke oben
-	_makeDockPart("GantryBridgeLower", Vector3.new(9.2, 0.75, 1.3), dockCF * CFrame.new(-6.1, topY, centerZ), steelAmber, Enum.Material.Metal, proc)
-	_makeDockPart("GantryBridgeUpper", Vector3.new(9.2, 0.5, 1.1), dockCF * CFrame.new(-6.1, topY + 1.35, centerZ), steelDark, Enum.Material.Metal, proc)
+	_makeDockPart(
+		"GantryBridgeLower",
+		Vector3.new(9.2, 0.75, 1.3),
+		dockCF * CFrame.new(-6.1, topY, centerZ),
+		steelAmber,
+		Enum.Material.Metal,
+		proc
+	)
+	_makeDockPart(
+		"GantryBridgeUpper",
+		Vector3.new(9.2, 0.5, 1.1),
+		dockCF * CFrame.new(-6.1, topY + 1.35, centerZ),
+		steelDark,
+		Enum.Material.Metal,
+		proc
+	)
 	for t = -3, 3 do
 		local tx = -6.1 + t * 1.2
 		_makeDockPart(
 			"GantryTrussStrut_" .. tostring(t + 4),
 			Vector3.new(0.28, 1.35, 0.28),
-			dockCF * CFrame.new(tx, topY + 0.68, centerZ) * CFrame.Angles(0, 0, math.rad(if t % 2 == 0 then 28 else -28)),
+			dockCF
+				* CFrame.new(tx, topY + 0.68, centerZ)
+				* CFrame.Angles(0, 0, math.rad(if t % 2 == 0 then 28 else -28)),
 			steelAmber,
 			Enum.Material.Metal,
 			proc,
@@ -513,13 +586,53 @@ local function _buildDockGantryCrane(dockModel: Model, dockCF: CFrame): ()
 	end
 
 	-- Laufkatze, Seil & Hakenblock
-	_makeDockPart("GantryTrolley", Vector3.new(2.2, 0.9, 1.8), dockCF * CFrame.new(-5.5, topY - 0.65, centerZ), steelDark, Enum.Material.Metal, proc, false)
-	_makeDockPart("GantryCable", Vector3.new(0.22, 4.4, 0.22), dockCF * CFrame.new(-5.5, topY - 3.2, centerZ), Color3.fromRGB(36, 40, 48), Enum.Material.Metal, proc, false)
-	local hookBlock = _makeDockPart("GantryHookBlock", Vector3.new(1.2, 1.3, 0.9), dockCF * CFrame.new(-5.5, topY - 5.7, centerZ), Color3.fromRGB(232, 180, 42), Enum.Material.Metal, proc, false)
-	_makeDockPart("GantryHookTip", Vector3.new(0.45, 0.9, 0.45), hookBlock.CFrame * CFrame.new(0, -0.95, 0), steelDark, Enum.Material.Metal, proc, false)
+	_makeDockPart(
+		"GantryTrolley",
+		Vector3.new(2.2, 0.9, 1.8),
+		dockCF * CFrame.new(-5.5, topY - 0.65, centerZ),
+		steelDark,
+		Enum.Material.Metal,
+		proc,
+		false
+	)
+	_makeDockPart(
+		"GantryCable",
+		Vector3.new(0.22, 4.4, 0.22),
+		dockCF * CFrame.new(-5.5, topY - 3.2, centerZ),
+		Color3.fromRGB(36, 40, 48),
+		Enum.Material.Metal,
+		proc,
+		false
+	)
+	local hookBlock = _makeDockPart(
+		"GantryHookBlock",
+		Vector3.new(1.2, 1.3, 0.9),
+		dockCF * CFrame.new(-5.5, topY - 5.7, centerZ),
+		Color3.fromRGB(232, 180, 42),
+		Enum.Material.Metal,
+		proc,
+		false
+	)
+	_makeDockPart(
+		"GantryHookTip",
+		Vector3.new(0.45, 0.9, 0.45),
+		hookBlock.CFrame * CFrame.new(0, -0.95, 0),
+		steelDark,
+		Enum.Material.Metal,
+		proc,
+		false
+	)
 
 	-- Leuchtende Amber-Warnleuchte + PointLight
-	local beacon = _makeDockPart("GantryWarningBeacon", Vector3.new(0.95, 0.95, 0.95), dockCF * CFrame.new(-6.1, topY + 2.05, centerZ), Color3.fromRGB(255, 175, 40), Enum.Material.Neon, proc, false)
+	local beacon = _makeDockPart(
+		"GantryWarningBeacon",
+		Vector3.new(0.95, 0.95, 0.95),
+		dockCF * CFrame.new(-6.1, topY + 2.05, centerZ),
+		Color3.fromRGB(255, 175, 40),
+		Enum.Material.Neon,
+		proc,
+		false
+	)
 	beacon.Shape = Enum.PartType.Ball
 	local beaconLight = Instance.new("PointLight")
 	beaconLight.Color = Color3.fromRGB(255, 175, 40)
@@ -527,12 +640,21 @@ local function _buildDockGantryCrane(dockModel: Model, dockCF: CFrame): ()
 	beaconLight.Brightness = 2
 	beaconLight.Parent = beacon
 
-	if AssetRegistry.cloneVisual(AssetRegistry.NAMES.DockCraneGantry, dockCF * CFrame.new(-6.1, 6.5, centerZ), gantryModel) then
+	if
+		AssetRegistry.cloneVisual(
+			AssetRegistry.NAMES.DockCraneGantry,
+			dockCF * CFrame.new(-6.1, 6.5, centerZ),
+			gantryModel
+		)
+	then
 		_hideProceduralModel(proc)
 	end
 end
 
-local function _buildScrapSmelterHopper(dockModel: Model, dockCF: CFrame): (BasePart, TextLabel, ParticleEmitter, PointLight)
+local function _buildScrapSmelterHopper(
+	dockModel: Model,
+	dockCF: CFrame
+): (BasePart, TextLabel, ParticleEmitter, PointLight)
 	local hopperModel = Instance.new("Model")
 	hopperModel.Name = "ScrapSmelterHopper"
 	hopperModel.Parent = dockModel
@@ -544,7 +666,15 @@ local function _buildScrapSmelterHopper(dockModel: Model, dockCF: CFrame): (Base
 	local centerCF = dockCF * CFrame.new(-5.5, 0.7, -4.5)
 
 	-- Glühendes Neon-Schmelzbett + PointLight
-	local glowBed = _makeDockPart("SmelterGlowBed", Vector3.new(5.4, 0.35, 5.4), centerCF * CFrame.new(0, 0.18, 0), Color3.fromRGB(255, 115, 30), Enum.Material.Neon, proc, false)
+	local glowBed = _makeDockPart(
+		"SmelterGlowBed",
+		Vector3.new(5.4, 0.35, 5.4),
+		centerCF * CFrame.new(0, 0.18, 0),
+		Color3.fromRGB(255, 115, 30),
+		Enum.Material.Neon,
+		proc,
+		false
+	)
 	local glowLight = Instance.new("PointLight")
 	glowLight.Color = Color3.fromRGB(255, 130, 40)
 	glowLight.Range = 14
@@ -553,13 +683,36 @@ local function _buildScrapSmelterHopper(dockModel: Model, dockCF: CFrame): (Base
 
 	-- 4 abgeschrägte dunkelstählerne Trichterwände
 	local wallDefs = {
-		{ name = "HopperWall_N", offset = CFrame.new(0, 0.85, -3.1) * CFrame.Angles(math.rad(-26), 0, 0), size = Vector3.new(6.8, 1.5, 0.45) },
-		{ name = "HopperWall_S", offset = CFrame.new(0, 0.85, 3.1) * CFrame.Angles(math.rad(26), 0, 0), size = Vector3.new(6.8, 1.5, 0.45) },
-		{ name = "HopperWall_W", offset = CFrame.new(-3.1, 0.85, 0) * CFrame.Angles(0, 0, math.rad(26)), size = Vector3.new(0.45, 1.5, 6.8) },
-		{ name = "HopperWall_E", offset = CFrame.new(3.1, 0.85, 0) * CFrame.Angles(0, 0, math.rad(-26)), size = Vector3.new(0.45, 1.5, 6.8) },
+		{
+			name = "HopperWall_N",
+			offset = CFrame.new(0, 0.85, -3.1) * CFrame.Angles(math.rad(-26), 0, 0),
+			size = Vector3.new(6.8, 1.5, 0.45),
+		},
+		{
+			name = "HopperWall_S",
+			offset = CFrame.new(0, 0.85, 3.1) * CFrame.Angles(math.rad(26), 0, 0),
+			size = Vector3.new(6.8, 1.5, 0.45),
+		},
+		{
+			name = "HopperWall_W",
+			offset = CFrame.new(-3.1, 0.85, 0) * CFrame.Angles(0, 0, math.rad(26)),
+			size = Vector3.new(0.45, 1.5, 6.8),
+		},
+		{
+			name = "HopperWall_E",
+			offset = CFrame.new(3.1, 0.85, 0) * CFrame.Angles(0, 0, math.rad(-26)),
+			size = Vector3.new(0.45, 1.5, 6.8),
+		},
 	}
 	for _, wd in ipairs(wallDefs) do
-		_makeDockPart(wd.name, wd.size, centerCF * wd.offset, Color3.fromRGB(36, 40, 48), Enum.Material.DiamondPlate, proc)
+		_makeDockPart(
+			wd.name,
+			wd.size,
+			centerCF * wd.offset,
+			Color3.fromRGB(36, 40, 48),
+			Enum.Material.DiamondPlate,
+			proc
+		)
 	end
 
 	-- Gelb-schwarzer Warnstreifen-Rand
@@ -569,12 +722,30 @@ local function _buildScrapSmelterHopper(dockModel: Model, dockCF: CFrame): (Base
 		{ pos = CFrame.new(-3.45, 1.55, 0), size = Vector3.new(0.45, 0.24, 7.2) },
 		{ pos = CFrame.new(3.45, 1.55, 0), size = Vector3.new(0.45, 0.24, 7.2) },
 	}) do
-		local color = if sideIdx % 2 == 1 then Color3.fromRGB(245, 190, 32) else Color3.fromRGB(26, 30, 36)
-		_makeDockPart("HopperHazardRim_" .. tostring(sideIdx), edge.size, centerCF * edge.pos, color, Enum.Material.Metal, proc, false)
+		local color = if sideIdx % 2 == 1
+			then Color3.fromRGB(245, 190, 32)
+			else Color3.fromRGB(26, 30, 36)
+		_makeDockPart(
+			"HopperHazardRim_" .. tostring(sideIdx),
+			edge.size,
+			centerCF * edge.pos,
+			color,
+			Enum.Material.Metal,
+			proc,
+			false
+		)
 	end
 
 	-- Diegetisches SurfaceGui (LightInfluence = 0) an der Vorderseite (+Z Richtung SpawnPad)
-	local displayPlate = _makeDockPart("SmelterDisplayPlate", Vector3.new(4.8, 1.3, 0.25), centerCF * CFrame.new(0, 1.0, 3.55), Color3.fromRGB(20, 24, 30), Enum.Material.SmoothPlastic, hopperModel, false)
+	local displayPlate = _makeDockPart(
+		"SmelterDisplayPlate",
+		Vector3.new(4.8, 1.3, 0.25),
+		centerCF * CFrame.new(0, 1.0, 3.55),
+		Color3.fromRGB(20, 24, 30),
+		Enum.Material.SmoothPlastic,
+		hopperModel,
+		false
+	)
 	local smelterGui = Instance.new("SurfaceGui")
 	smelterGui.Name = "SmelterSurfaceGui"
 	smelterGui.Face = Enum.NormalId.Back
@@ -683,7 +854,11 @@ local function _buildArena(): ()
 		statusBoard.Color = Color3.fromRGB(20, 24, 32)
 		statusBoard.Parent = dockModel
 
-		local consoleVis = AssetRegistry.cloneVisual(AssetRegistry.NAMES.DockControlConsole, statusBoard.CFrame, dockModel)
+		local consoleVis = AssetRegistry.cloneVisual(
+			AssetRegistry.NAMES.DockControlConsole,
+			statusBoard.CFrame,
+			dockModel
+		)
 		if consoleVis then
 			statusBoard.Transparency = 1
 			statusBoard.CanCollide = false
@@ -726,7 +901,8 @@ local function _buildArena(): ()
 			42
 		)
 
-		local sellZone, sellFlashLabel, sellSparkEmitter, sellGlowLight = _buildScrapSmelterHopper(dockModel, dockCF)
+		local sellZone, sellFlashLabel, sellSparkEmitter, sellGlowLight =
+			_buildScrapSmelterHopper(dockModel, dockCF)
 
 		local sockets: { SocketVisual } = {}
 		for s = 1, TitanConfig.SOCKET_COUNT + 1 do
@@ -847,19 +1023,22 @@ _updateDockShieldVisual = function(dock: DockSlot): ()
 		dock.shieldBarrier.Transparency = 1
 		dock.warningBeacon.Transparency = 0
 		dock.warningBeacon.Color = Color3.fromRGB(255, 50, 50)
-		dock.statusBoardLabel.Text = string.format("%s\nSCHILD: OFFLINE (RAUB!)\n+$%d/s", owner.DisplayName, passive)
+		dock.statusBoardLabel.Text =
+			string.format("%s\nSCHILD: OFFLINE (RAUB!)\n+$%d/s", owner.DisplayName, passive)
 		dock.statusBoardLabel.TextColor3 = Color3.fromRGB(255, 75, 75)
 	elseif session.shieldVoluntaryOff then
 		dock.shieldBarrier.Transparency = 1
 		dock.warningBeacon.Transparency = 0
 		dock.warningBeacon.Color = Color3.fromRGB(255, 215, 45)
-		dock.statusBoardLabel.Text = string.format("%s\nOVERCHARGE 2× (OFFEN)\n+$%d/s", owner.DisplayName, passive)
+		dock.statusBoardLabel.Text =
+			string.format("%s\nOVERCHARGE 2× (OFFEN)\n+$%d/s", owner.DisplayName, passive)
 		dock.statusBoardLabel.TextColor3 = Color3.fromRGB(255, 215, 65)
 	else
 		dock.shieldBarrier.Transparency = 0.55
 		dock.warningBeacon.Transparency = 0.65
 		dock.warningBeacon.Color = Color3.fromRGB(70, 210, 255)
-		dock.statusBoardLabel.Text = string.format("%s\nSCHILD: ONLINE\n+$%d/s", owner.DisplayName, passive)
+		dock.statusBoardLabel.Text =
+			string.format("%s\nSCHILD: ONLINE\n+$%d/s", owner.DisplayName, passive)
 		dock.statusBoardLabel.TextColor3 = Color3.fromRGB(85, 235, 255)
 	end
 end
@@ -881,7 +1060,9 @@ function DockService.refreshBonusSocket(player: Player): ()
 
 	local unlocked = PlayerDataService.hasSkill(player, "Tyc_BonusSocket")
 	bonusSocket.pedestal.Transparency = if unlocked then 0 else 0.72
-	bonusSocket.pedestal.Color = if unlocked then Color3.fromRGB(165, 130, 40) else Color3.fromRGB(30, 35, 42)
+	bonusSocket.pedestal.Color = if unlocked
+		then Color3.fromRGB(165, 130, 40)
+		else Color3.fromRGB(30, 35, 42)
 	bonusSocket.prompt.Enabled = unlocked
 
 	if not unlocked and session.socketCores[bonusIdx] then
@@ -894,6 +1075,7 @@ function DockService.refreshBonusSocket(player: Player): ()
 
 	_refreshSocketVisual(dock, bonusIdx, player)
 	_updateDockShieldVisual(dock)
+	DockVisualProgressionService.refreshPlayerHangar(player)
 end
 
 function DockService.refreshDockShieldVisual(player: Player): ()
@@ -915,7 +1097,10 @@ function DockService.triggerKoShieldOutage(player: Player): ()
 	PlayerDataService.sync(player)
 	PlayerDataService.sendToast(
 		player,
-		string.format("K.O.! Dein Dock-Schild ist %ds ausgefallen!", TitanConfig.DOCK_KO_SHIELD_OUTAGE),
+		string.format(
+			"K.O.! Dein Dock-Schild ist %ds ausgefallen!",
+			TitanConfig.DOCK_KO_SHIELD_OUTAGE
+		),
 		Color3.fromRGB(255, 70, 70)
 	)
 
@@ -944,6 +1129,7 @@ local function _assignDock(player: Player): ()
 			end
 			DockService.refreshBonusSocket(player)
 			DockTrophyService.refreshTrophy(player)
+			DockVisualProgressionService.refreshPlayerHangar(player)
 			_updateDockShieldVisual(dock)
 			PlayerDataService.sync(player)
 			return
@@ -987,6 +1173,7 @@ local function _releaseDock(player: Player): ()
 				bonusSocket.prompt.Enabled = false
 			end
 			DockTrophyService.clearDock(dock.index)
+			DockVisualProgressionService.clearPlayerHangar(player)
 			_updateDockShieldVisual(dock)
 		end
 	end
@@ -994,6 +1181,7 @@ end
 
 function DockService.init(): ()
 	_buildArena()
+	DockVisualProgressionService.init()
 
 	Remotes.get("ToggleDockShield").OnServerEvent:Connect(function(player: Player)
 		if not _toggleShieldLimiter:consume(player.UserId) then
@@ -1004,7 +1192,11 @@ function DockService.init(): ()
 			return
 		end
 		if os.clock() < session.shieldOutageUntil then
-			PlayerDataService.sendToast(player, "Schild im K.O.-Ausfall!", Color3.fromRGB(255, 85, 85))
+			PlayerDataService.sendToast(
+				player,
+				"Schild im K.O.-Ausfall!",
+				Color3.fromRGB(255, 85, 85)
+			)
 			return
 		end
 
@@ -1018,7 +1210,11 @@ function DockService.init(): ()
 				Color3.fromRGB(255, 215, 50)
 			)
 		else
-			PlayerDataService.sendToast(player, "Dock-Schild wieder AKTIV (1× Cash).", Color3.fromRGB(80, 230, 255))
+			PlayerDataService.sendToast(
+				player,
+				"Dock-Schild wieder AKTIV (1× Cash).",
+				Color3.fromRGB(80, 230, 255)
+			)
 		end
 	end)
 

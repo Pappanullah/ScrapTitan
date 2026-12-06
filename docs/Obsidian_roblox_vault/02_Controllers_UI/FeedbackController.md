@@ -3,12 +3,12 @@ tags: [client, controller]
 layer: client
 status: active
 source: src/client/controllers/FeedbackController.luau
-loc: 505
+loc: 546
 ---
 
 # FeedbackController
 
-> **Layer:** Client Controller | **Source:** `src/client/controllers/FeedbackController.luau` | **LOC:** 505 | **Dashboard:** [[00_Dashboard]]
+> **Layer:** Client Controller | **Source:** `src/client/controllers/FeedbackController.luau` | **LOC:** 546 | **Dashboard:** [[00_Dashboard]]
 
 ## Dependencies (`require`)
 
@@ -52,6 +52,8 @@ loc: 505
 - `FeedbackController.playSfx()`
 - `FeedbackController.impactPunch()`
 - `FeedbackController.playComboHitSfx()`
+- `FeedbackController.playOrbPickupChime()`
+- `FeedbackController.triggerHangarUpgradeFeedback()`
 - `FeedbackController.triggerHazardDeathFeedback()`
 - `FeedbackController.shake()`
 - `FeedbackController.flashPart()`

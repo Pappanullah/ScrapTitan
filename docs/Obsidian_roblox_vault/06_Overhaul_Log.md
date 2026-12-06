@@ -4,9 +4,15 @@ layer: docs
 status: active
 ---
 
-# ScrapTitan Overhaul Log (18–54)
+# ScrapTitan Overhaul Log (18–56)
 
-> Chronological architecture log of AAA Overhauls 18 through 54. Return to [[00_Dashboard]].
+> Chronological architecture log of AAA Overhauls 18 through 56. Return to [[00_Dashboard]].
+
+## Overhaul 55 & 56 — Living World, Visible 4-Tier Hangar Rebuild, Magnet-Loot-Orbs, Zero-Clutter HUD & 116 Blender PBR Assets
+- **Living 5-Zone World & Zone Gameplay:** Added [[ZoneGameplayService]] (`Workspace.ZoneWrecks` with 13 grounded multi-part wrecks across Zones 1–4, `LightInfluence = 0` HP bars, `18s` respawn & mutation rolls; 3 monumental `ZonePortal`s `ZoneGate_MoltenFoundry` `1.8x`, `ZoneGate_ReactorCore` `2.5x`, `ZoneGate_AbyssalGraveyard` `3.5x`; 10 grounded Express `JumpPad`s), upgraded Zone 3/4 materials, fill/rim lights & CollectionService tags in [[WorldZonesService]], integrated `ZoneWrecks` targeting in [[CutterController]] & [[SalvageService]], and added `O55_SMOKE_PASS` (`22/22`) in [[AdminTestService]].
+- **Visible 4-Tier Hangar Rebuild:** Added [[DockVisualProgressionService]] (`Workspace.DockVisualProgression` 4-tier Titan-Rebuild & Hangar assemblies from T1 Rookie Scrap Bay to T4 Apex Overlord Hangar with `LightInfluence = 0` nameplate and [[HangarUpgradeFx]] remote) wired into [[DockService]].
+- **World Animator, Magnet-Loot-Orbs & Lighting:** Added [[WorldAnimatorController]] (`CollectionService`-driven `AnimTurbineRing`, `AnimMagmaCascade`, `AnimAbyssalCrystal`, `AnimWarningBeacon`, `0 GetDescendants()` in `Heartbeat`, `LowVfxMode`-guarded), upgraded `ReactorCore` & `AbyssalGraveyard` atmosphere in [[LightingController]], and added Magnet-Loot-Orbs (`MAX_LOOT_ORBS = 20 <= 24`, quadratic Bezier arc via [[LootOrbBurst]]) + `playOrbPickupChime` in [[CombatVfxController]] & [[FeedbackController]].
+- **Zero-Clutter HUD & 116 Blender PBR Assets:** Tightened Top-Center Bossbar stack (`90px <= 92px`), moved `FlashDealTickerPill` Top-Right, added `_initRareDropBanner` ([[RareDropBanner]]) in [[MainHud]], compacted `TutorialBanner` in [[TutorialController]], audited glyphs/`TextTruncate.AtEnd` across modals, and exported `TitanRebuildBayGantry.fbx`, `ReactorPlasmaTurbine.fbx`, and `ZonePortalArchway.fbx` via Blender 5.3 (`116` `.fbx` total, 116/116 parity in [[AssetRegistry]] & `docs/ASSET_IMPORT_MAP.md`).
 
 ## Overhaul 54 — Frontpage Design Bible, 5-Zone World & Hazard Perimeter, UI/Lighting/Combat Juice & 113 Blender PBR Assets
 - **Frontpage Design Bible & 5-Zone World:** Created `docs/FRONTPAGE_DESIGN_BIBLE.md` (Top-10 Roblox 2026 Benchmark, Hook & USP, Core Loop, 5-Zone Map Blueprint). Added [[WorldZonesService]] (`SalvageCitadel`, `RustCanyon`, `MoltenFoundry`, `ReactorCore`, `AbyssalGraveyard` in `Workspace.ScrapTitanZones`), [[WorldHazardBoundaryService]] (`LethalLava`, `LethalVoltage`, void/OOB watchdog, `ScrapTitanBoundary`, `HazardDeathFx` remote in `Remotes`), expanded `HubFloor` piers in [[WorldBuilderService]], and added `O54_SMOKE_PASS` (`21/21`) in [[AdminTestService]].

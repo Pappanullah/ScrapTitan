@@ -19,6 +19,9 @@ local WorldBuilderService = require(ServicesFolder:WaitForChild("WorldBuilderSer
 local WorldZonesService = require(ServicesFolder:WaitForChild("WorldZonesService"))
 local WorldHazardBoundaryService =
 	require(ServicesFolder:WaitForChild("WorldHazardBoundaryService"))
+local ZoneGameplayService = require(ServicesFolder:WaitForChild("ZoneGameplayService"))
+local DockVisualProgressionService =
+	require(ServicesFolder:WaitForChild("DockVisualProgressionService"))
 local NpcHubService = require(ServicesFolder:WaitForChild("NpcHubService"))
 local WorldEventService = require(ServicesFolder:WaitForChild("WorldEventService"))
 local CrawlerAiService = require(ServicesFolder:WaitForChild("CrawlerAiService"))
@@ -92,6 +95,8 @@ PbrMaterialService.init()
 WorldBuilderService.init()
 WorldZonesService.init()
 WorldHazardBoundaryService.init()
+ZoneGameplayService.init()
+DockVisualProgressionService.init()
 NpcHubService.init()
 WorldEventService.init()
 CrawlerAiService.init()
@@ -143,7 +148,7 @@ MutationMasteryService.init()
 
 print(
 	string.format(
-		"[ScrapTitan/Server] %s v%s — Overhaul 54 World Zones, Lethal Hazard Kill-Volumes & 100%% Escape-Proof Perimeter bereit.",
+		"[ScrapTitan/Server] %s v%s — Overhaul 55/56 Living World, Zone Wrecks, 4-Tier Hangar & 100%% Escape-Proof Perimeter bereit.",
 		GameInfo.NAME,
 		GameInfo.VERSION
 	)

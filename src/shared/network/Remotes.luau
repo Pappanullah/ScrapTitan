@@ -373,6 +373,27 @@ export type HazardDeathFxPayload = {
 	position: Vector3,
 }
 
+export type LootOrbBurstPayload = {
+	origin: Vector3,
+	count: number,
+	color: Color3,
+	cashAmount: number?,
+	rarityLabel: string?,
+}
+
+export type RareDropBannerPayload = {
+	title: string,
+	subtitle: string,
+	accentColor: Color3,
+	rarityLabel: string?,
+}
+
+export type HangarUpgradeFxPayload = {
+	tier: number,
+	tierName: string,
+	accentColor: Color3?,
+}
+
 local REMOTE_NAMES: { string } = {
 	"CutBreakGroup",
 	"PickupScrap",
@@ -446,6 +467,9 @@ local REMOTE_NAMES: { string } = {
 	"InspectDockShowcase",
 	"TitanStaggerState",
 	"HazardDeathFx",
+	"LootOrbBurst",
+	"RareDropBanner",
+	"HangarUpgradeFx",
 }
 
 local Remotes = {}

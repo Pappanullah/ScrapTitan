@@ -125,6 +125,9 @@ AssetRegistry.NAMES = table.freeze({
 	RustCanyonMechHand = "RustCanyonMechHand",
 	MoltenFoundryCrucible = "MoltenFoundryCrucible",
 	AbyssalTitanRibArch = "AbyssalTitanRibArch",
+	TitanRebuildBayGantry = "TitanRebuildBayGantry",
+	ReactorPlasmaTurbine = "ReactorPlasmaTurbine",
+	ZonePortalArchway = "ZonePortalArchway",
 })
 
 export type CloneVisualOptions = {

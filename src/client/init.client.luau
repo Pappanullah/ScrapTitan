@@ -26,6 +26,7 @@ local HoverboardController = require(ControllersFolder:WaitForChild("HoverboardC
 local BossCinematicController = require(ControllersFolder:WaitForChild("BossCinematicController"))
 local TitanRigAnimator = require(ControllersFolder:WaitForChild("TitanRigAnimator"))
 local BazaarHubAnimator = require(ControllersFolder:WaitForChild("BazaarHubAnimator"))
+local WorldAnimatorController = require(ControllersFolder:WaitForChild("WorldAnimatorController"))
 local MainHud = require(UIFolder:WaitForChild("MainHud"))
 
 LightingController.init()
@@ -45,6 +46,7 @@ HoverboardController.init()
 BossCinematicController.init()
 TitanRigAnimator.init()
 BazaarHubAnimator.init()
+WorldAnimatorController.init()
 MainHud.init(function(active: boolean)
 	CutterController.setMobileCutting(active)
 end, function()
@@ -57,7 +59,7 @@ end)
 
 print(
 	string.format(
-		"[ScrapTitan/Client] %s v%s — Overhaul 54 5-Zone Dynamic Lighting, Impact Punch, Combo SFX & Hazard Juice bereit.",
+		"[ScrapTitan/Client] %s v%s — Overhaul 55/56 World Animator, Anti-Crush Lighting, Magnet Loot Orbs & ZoneWrecks bereit.",
 		GameInfo.NAME,
 		GameInfo.VERSION
 	)

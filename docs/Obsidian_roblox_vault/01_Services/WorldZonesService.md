@@ -3,14 +3,14 @@ tags: [service, server]
 layer: server
 status: active
 source: src/server/services/WorldZonesService.luau
-loc: 1190
+loc: 1223
 security_audit: false
 player_removing_cleanup: false
 ---
 
 # WorldZonesService
 
-> **Layer:** Server Service | **Source:** `src/server/services/WorldZonesService.luau` | **LOC:** 1190 | **Dashboard:** [[00_Dashboard]]
+> **Layer:** Server Service | **Source:** `src/server/services/WorldZonesService.luau` | **LOC:** 1223 | **Dashboard:** [[00_Dashboard]]
 
 ## Security & Lifecycle
 

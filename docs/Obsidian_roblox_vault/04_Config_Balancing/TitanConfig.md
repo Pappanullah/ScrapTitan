@@ -25,6 +25,7 @@ loc: 276
 - [[DockDefenseService]]
 - [[DockService]]
 - [[DockTrophyService]]
+- [[DockVisualProgressionService]]
 - [[LeaderboardService]]
 - [[NpcHubService]]
 - [[OverloadPhaseService]]

@@ -101,7 +101,8 @@ function ShopModal.create(parent: Instance)
 		badge: string?,
 		onClick: () -> ()
 	): ()
-		local card = UiTheme.createRarityCard(scroll, "ShopCard", accentColor, UDim2.new(1, 0, 0, 82))
+		local card =
+			UiTheme.createRarityCard(scroll, "ShopCard", accentColor, UDim2.new(1, 0, 0, 82))
 
 		local vp = UiTheme.create3DPreview(card, previewColor, previewKind)
 		vp.Position = UDim2.fromOffset(12, 9)
@@ -202,7 +203,9 @@ function ShopModal.create(parent: Instance)
 		elseif activeTab == "Gadgets" then
 			for _, gId in ipairs(GadgetConfig.GADGET_ORDER) do
 				local def = GadgetConfig.GADGETS[gId]
-				local owned = state ~= nil and state.ownedGadgets and state.ownedGadgets[gId] == true
+				local owned = state ~= nil
+					and state.ownedGadgets
+					and state.ownedGadgets[gId] == true
 				_makeCard(
 					string.format("[%s] %s", def.hotkey, def.displayName),
 					string.format("Cooldown: %ds | Reichweite: %d Studs", def.cooldown, def.range),
@@ -225,7 +228,9 @@ function ShopModal.create(parent: Instance)
 		elseif activeTab == "Defense" then
 			for _, dId in ipairs(GadgetConfig.DEFENSE_ORDER) do
 				local def = GadgetConfig.DEFENSES[dId]
-				local owned = state ~= nil and state.ownedDefenses and state.ownedDefenses[dId] == true
+				local owned = state ~= nil
+					and state.ownedDefenses
+					and state.ownedDefenses[dId] == true
 				_makeCard(
 					def.displayName,
 					def.description,
@@ -271,10 +276,26 @@ function ShopModal.create(parent: Instance)
 			)
 		elseif activeTab == "Robux" then
 			local passes = {
-				{ def = Monetization.GAMEPASSES.DoubleCarrySpeed, badge = "BEST VALUE", color = UiTheme.COLORS.ACCENT_CYAN },
-				{ def = Monetization.GAMEPASSES.VIP, badge = "BELIEBT", color = UiTheme.COLORS.ACCENT_GOLD },
-				{ def = Monetization.GAMEPASSES.AutoMagnet, badge = nil, color = UiTheme.COLORS.ACCENT_SUCCESS },
-				{ def = Monetization.GAMEPASSES.DoubleLuck, badge = "LUCK", color = UiTheme.COLORS.ACCENT_MAGENTA },
+				{
+					def = Monetization.GAMEPASSES.DoubleCarrySpeed,
+					badge = "BEST VALUE",
+					color = UiTheme.COLORS.ACCENT_CYAN,
+				},
+				{
+					def = Monetization.GAMEPASSES.VIP,
+					badge = "BELIEBT",
+					color = UiTheme.COLORS.ACCENT_GOLD,
+				},
+				{
+					def = Monetization.GAMEPASSES.AutoMagnet,
+					badge = nil,
+					color = UiTheme.COLORS.ACCENT_SUCCESS,
+				},
+				{
+					def = Monetization.GAMEPASSES.DoubleLuck,
+					badge = "LUCK",
+					color = UiTheme.COLORS.ACCENT_MAGENTA,
+				},
 			}
 			for _, entry in ipairs(passes) do
 				_makeCard(
@@ -335,7 +356,12 @@ function ShopModal.create(parent: Instance)
 					end
 				)
 			end
-			for _, giftKey in ipairs({ "Gift_VIP", "Gift_DoubleCarrySpeed", "Gift_AutoMagnet", "Gift_DoubleLuck" }) do
+			for _, giftKey in ipairs({
+				"Gift_VIP",
+				"Gift_DoubleCarrySpeed",
+				"Gift_AutoMagnet",
+				"Gift_DoubleLuck",
+			}) do
 				local prod = Monetization.DEV_PRODUCTS[giftKey]
 				_makeCard(
 					prod.displayName,
@@ -384,8 +410,12 @@ function ShopModal.create(parent: Instance)
 			activeTab = t.id
 			for id, otherBtn in pairs(tabButtons) do
 				local sel = id == activeTab
-				otherBtn.BackgroundColor3 = if sel then UiTheme.COLORS.ACCENT_AMBER else UiTheme.COLORS.BG_ELEVATED
-				otherBtn.TextColor3 = if sel then UiTheme.COLORS.BG_VOID else UiTheme.COLORS.TEXT_MAIN
+				otherBtn.BackgroundColor3 = if sel
+					then UiTheme.COLORS.ACCENT_AMBER
+					else UiTheme.COLORS.BG_ELEVATED
+				otherBtn.TextColor3 = if sel
+					then UiTheme.COLORS.BG_VOID
+					else UiTheme.COLORS.TEXT_MAIN
 				local st = otherBtn:FindFirstChildOfClass("UIStroke")
 				if st then
 					st.Color = if sel then UiTheme.COLORS.ACCENT_GOLD else UiTheme.COLORS.BG_CARD

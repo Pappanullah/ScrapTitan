@@ -1,13 +1,13 @@
-# SCRAP TITAN — Agent Master Handoff (Stand nach Overhaul 54)
+# SCRAP TITAN — Agent Master Handoff (Stand nach Overhaul 55 & 56)
 
-> **Zweck:** Vollständiger, token-effizienter Projekt-Kontext für nahtloses Weiterarbeiten in einer neuen Conversation ab **Overhaul 55+**. Enthält den verifizierten Ist-Stand, alle Architektur-Gesetze, gelernten Fallstricke und den verbindlichen 6-Stufen-Swarm-Workflow.
+> **Zweck:** Vollständiger, token-effizienter Projekt-Kontext für nahtloses Weiterarbeiten in einer neuen Conversation ab **Overhaul 57+**. Enthält den verifizierten Ist-Stand, alle Architektur-Gesetze, gelernten Fallstricke und den verbindlichen 6-Stufen-Swarm-Workflow.
 
 ---
 
-## 1. Verifizierter Projekt-Stand (Baseline nach Overhaul 53)
+## 1. Verifizierter Projekt-Stand (Baseline nach Overhaul 55 & 56)
 
 - **Repository:** `C:\Dev\Roblox\ScrapTitan` (`origin/main` = `https://github.com/Pappanullah/ScrapTitan.git`)
-- **Letzte Commits (O37 → O54):**
+- **Letzte Commits (O37 → O56):**
   - `2e78691` — Overhaul 37: Core Extraction Pods, Live Contract Terminal, Status Pill Tray & 73 Blender PBR Assets
   - `f4fe261` — Overhaul 38: Shield Generator Break +20%, Hazard Siren Beacons & 76 Blender PBR Assets
   - `67df61f` — Overhaul 39: Co-op Synergy Overdrive, Steam Manifold Sync & 79 Blender PBR Assets
@@ -25,19 +25,20 @@
   - `5e58c3c` — Overhaul 51: Bazaar Flash-Deal Live-Ops Kiosk, 9-Check Lune Suite & 104 Blender PBR Assets
   - `c4cb1a3` — Overhaul 52: Asphalt PBR Wave 2 (6 Sets), Weather-Hazard Synergies, Figma/Blender MCP Sync & 107 PBR Assets
   - `O53` — Overhaul 53: Weekly Mutation Mastery Codex, 11-Check Lune Suite, Luau-LSP Sweep & 110 Blender PBR Assets
-  - `HEAD` — Overhaul 54: Frontpage Design Bible (`docs/FRONTPAGE_DESIGN_BIBLE.md`), 5-Zone World (`WorldZonesService`, `WorldHazardBoundaryService`), 5-Zone Dynamic Lighting & Hit-Juice, UI/Onboarding Polish & 113 Blender PBR Assets
+  - `O54` — Frontpage Design Bible (`docs/FRONTPAGE_DESIGN_BIBLE.md`), 5-Zone World (`WorldZonesService`, `WorldHazardBoundaryService`), 5-Zone Dynamic Lighting & Hit-Juice, UI/Onboarding Polish & 113 Blender PBR Assets
+  - `HEAD` — Overhaul 55 & 56: Living World & Zone Gameplay (`ZoneGameplayService`: 13 grounded `ZoneWrecks`, 3 `ZonePortal`s, 10 Express `JumpPad`s), Visible 4-Tier Hangar Rebuild (`DockVisualProgressionService`), `WorldAnimatorController` (`CollectionService` loops), Magnet-Loot-Orbs (`LootOrbBurst` + quadratic Bezier + pitch chime), Zero-Clutter HUD (`FlashDealTickerPill` Top-Right, `<= 92px` Top-Center, `RareDropBanner`, compact `TutorialBanner`, glyph/truncate audit) & 116 Blender PBR Assets
 - **Codebase-Metriken:**
-  - `LUAU_COUNT = 109` `.luau`-Dateien unter `src/` (`100 % --!strict`, `MISSING_STRICT = 0`, `RBXASSETID_HITS = 0` außerhalb der Asphalt-Whitelist `AsphaltPbrAssets.luau` & `AsphaltAudioAssets.luau`, `selene` `0 errors / 0 warnings / 0 parse errors`).
+  - `LUAU_COUNT = 112` `.luau`-Dateien unter `src/` (`100 % --!strict`, `MISSING_STRICT = 0`, `RBXASSETID_HITS = 0` außerhalb der Asphalt-Whitelist `AsphaltPbrAssets.luau` & `AsphaltAudioAssets.luau`, `selene` `0 errors / 0 warnings / 0 parse errors`).
   - `SCHEMA_VERSION = 6` in `src/server/services/DataService.luau` (**NIEMALS** ungefragt ändern).
   - Release-Gate, Tests & CI: `tools/release_gate.ps1`, `lune run tests/run_all.luau` (`11 passed, 0 failed`), `.agents/rules/scraptitan-laws.md`, `.github/workflows/ci.yml`.
 - **Smoke-Test-Kette (`AdminTestService.runCombatLoopSmokeTest(player)`):**
-  - `21` aktive Flags (`0` DataStore-Writes): `O32_SMOKE_PASS`, `O33_SMOKE_PASS`, `O36_SMOKE_PASS`, `O37_SMOKE_PASS`, `O38_SMOKE_PASS`, `O39_SMOKE_PASS`, `O40_SMOKE_PASS`, `O41_SMOKE_PASS`, `O42_SMOKE_PASS`, `O43_SMOKE_PASS`, `O44_SMOKE_PASS`, `O45_SMOKE_PASS`, `O46_SMOKE_PASS`, `O47_SMOKE_PASS`, `O48_SMOKE_PASS`, `O49_SMOKE_PASS`, `O50_SMOKE_PASS`, `O51_SMOKE_PASS`, `O52_SMOKE_PASS`, `O53_SMOKE_PASS`, `O54_SMOKE_PASS`.
+  - `22` aktive Flags (`0` DataStore-Writes): `O32_SMOKE_PASS`, `O33_SMOKE_PASS`, `O36_SMOKE_PASS`, `O37_SMOKE_PASS`, `O38_SMOKE_PASS`, `O39_SMOKE_PASS`, `O40_SMOKE_PASS`, `O41_SMOKE_PASS`, `O42_SMOKE_PASS`, `O43_SMOKE_PASS`, `O44_SMOKE_PASS`, `O45_SMOKE_PASS`, `O46_SMOKE_PASS`, `O47_SMOKE_PASS`, `O48_SMOKE_PASS`, `O49_SMOKE_PASS`, `O50_SMOKE_PASS`, `O51_SMOKE_PASS`, `O52_SMOKE_PASS`, `O53_SMOKE_PASS`, `O54_SMOKE_PASS`, `O55_SMOKE_PASS`.
 - **Blender 5.3 PBR Assets:**
-  - `FBX_COUNT = 113` unter `assets/blender/exports/` (`25/113` in Studio importiert, `88/113` ausstehend; `113/113` Registry-Parität in `src/shared/config/AssetRegistry.luau` & `docs/ASSET_IMPORT_MAP.md`).
+  - `FBX_COUNT = 116` unter `assets/blender/exports/` (`25/116` in Studio importiert, `91/116` ausstehend; `116/116` Registry-Parität in `src/shared/config/AssetRegistry.luau` & `docs/ASSET_IMPORT_MAP.md` — neu: `TitanRebuildBayGantry.fbx`, `ReactorPlasmaTurbine.fbx`, `ZonePortalArchway.fbx`).
 - **Frontpage Strategy & Design Bible:**
-  - `docs/FRONTPAGE_DESIGN_BIBLE.md` (Top-10 Roblox 2026 Market Benchmark, SCRAP TITAN 1-Sentence Hook & USP, 0–30s / 10m / 10h+ Core Loop, 5-Zone Map Blueprint).
+  - `docs/FRONTPAGE_DESIGN_BIBLE.md` (Top-10 Roblox 2026 Market Benchmark, SCRAP TITAN 1-Sentence Hook & USP, 0–30s / 10m / 10h+ Core Loop, 5-Zone Map Blueprint, Overhaul 55/56 Living World & Visible Hangar Rebuild).
 - **Obsidian Knowledge Graph:**
-  - `docs/Obsidian_roblox_vault/` (`OBSIDIAN_MD_COUNT = 181`, `Broken [[WikiLinks]] = 0`).
+  - `docs/Obsidian_roblox_vault/` (`OBSIDIAN_MD_COUNT = 187`, `Broken [[WikiLinks]] = 0`).
   - Generator: `tools/generate_obsidian_vault.ps1`.
 - **Figma MCP:**
   - Design System File Key: `HEEPobDMouKhQzOJZkfeWI` (`SCRAP TITAN — Industrial Cyber-Salvage Design System`, `21` `UiTheme`-Variables + `1920×1080` & `1920×477` HUD-Specs).
@@ -51,11 +52,11 @@
 - **Theme-Master (`src/client/ui/UiTheme.luau`):**
   - Tokens: `BG_VOID`, `BG_DARK`, `BG_PANEL`, `BG_ELEVATED`, `BG_CARD`, `BG_GLASS`, `ACCENT_AMBER`, `ACCENT_GOLD`, `ACCENT_CYAN`, `ACCENT_DANGER`, `ACCENT_SUCCESS`, `ACCENT_MAGENTA`, `RADII` (`SM`/`MD`/`LG`/`PILL`), `STROKES` (`HAIRLINE`/`PANEL`/`ACCENT`).
   - Factory-Helper: `createNavTile`, `createTacticalButton` (inkl. `TextTruncate.AtEnd`), `createRarityCard`, `createModalShell` (`2px` Header-Accent-Line, `X`-Close-Button, `UIScale`-Reset).
-- **HUD (`src/client/ui/MainHud.luau`, `MinimapHud.luau`, `ActionFeedHud.luau`, `ComboBannerHud.luau`):**
+- **HUD (`src/client/ui/MainHud.luau`, `MinimapHud.luau`, `ActionFeedHud.luau`, `ComboBannerHud.luau`, `TutorialController.luau`):**
   - Links: Top-Left `StatsCard` + `2×4` `NavTileGrid` (`SHOP`, `CRATE`, `INDEX`, `QUESTS`, `SOCIAL`, `SKILLS`, `DAILY`, `PASS`).
-  - Oben Mitte: Bossbar + `EndgameTierBadge` (`◆ TIER IV` / `★ TIER V`) + Kanonen + Mutator + `TutorialBanner` + `_initMagneticSurgeBanner` + Zero-Overlap `BossIntroContainer`.
-  - Oben Rechts: `◆ STYLE`, `⚙`, `DOCK #1` (`46px` `BG_GLASS`) + `ActionFeedFrame` (`Y = 76`, oberhalb `TacticalRadar`).
-  - Unten Mitte: `CombatStatusPillTray` (4 gleichzeitige Pills: `RailgunOverchargePill`, `ShieldBreakPill`, `SynergyOverdrivePill`, `MonumentPrestigePill` mit dynamischem `combatTrayScale` + Left-Dock-Fallback auf `1920×477`) über `GadgetHotbar` & `KeybindSeasonXpStrip`.
+  - Oben Mitte: Bossbar + `EndgameTierBadge` (`◆ TIER IV` / `★ TIER V`) + Kanonen + Mutator (`<= 92px` Gesamthöhe, Zero-Clutter `90px`) + kompakter `TutorialBanner` (`440×36` Chip mit `◆ ZIEL ...` & `X` Skip) + `_initMagneticSurgeBanner` + Zero-Overlap `BossIntroContainer`.
+  - Oben Rechts: `◆ STYLE`, `⚙`, `DOCK #1` (`46px` `BG_GLASS`), `FlashDealTickerPill` (`UDim2.new(1,-294,0,58)`, `280×26`) + `ActionFeedFrame` (`Y = 76`, oberhalb `TacticalRadar`).
+  - Unten Mitte: `RareDropBanner` (`_initRareDropBanner`, hört auf `RareDropBanner` & `HangarUpgradeFx`) + `CombatStatusPillTray` (4 gleichzeitige Pills: `RailgunOverchargePill`, `ShieldBreakPill`, `SynergyOverdrivePill`, `MonumentPrestigePill` mit dynamischem `combatTrayScale` + Left-Dock-Fallback auf `1920×477`) über `GadgetHotbar` & `KeybindSeasonXpStrip`.
   - Unten Rechts: `MinimapHud` (`TacticalRadar`) + `BOOST [SHIFT]`, `MAGNET [F]`, `CUT [E]`.
 - **Modals (10/10 vereinheitlicht):**
   - `ShopModal`, `CrateRouletteModal`, `IndexModal` (inkl. Tier 4–5), `QuestAndCodesModal`, `TradeModal`, `SkillTreeModal`, `DailyRewardModal`, `SeasonPassModal`, `CustomizationModal`, `SettingsModal` (`RarityStrip`-Text-Padding gefixt).
@@ -68,11 +69,14 @@
   - `SynergyOverdriveUntil`: `12.0s` `+25 %` Schaden/Salvage-Speed + `+15 %` Cash (`20.0s` Cooldown) bei Co-op-Cut/Co-op-Extraction oder Solo `MAX AERIAL ×3` in `OVERLOAD` (`SalvageService` + `CoopExtractionService` + `PitSteamPipeManifold_1..4`).
   - `MonumentBuffUntil`: `45.0s` `+15 %` Cash + `+10 %` Salvage-Speed alle 3 Titan-Kills / Monument-Interaktion (`BazaarPrestigePedestal_1..2` + `MonumentPrestigeGui`).
   - `MagneticSurgeState` (`"Idle" | "Charging" | "Surge"`): periodisch in `OVERLOAD`, `+20 %` Luft-/Catwalk-Schaden während `"Surge"` (`PitMagneticArcCoil_1..4` + `OverloadPhaseService` + `SalvageService`).
-- **Welt-Landmarks & Terminals (`WorldBuilderService.luau`):**
+- **Welt-Landmarks, Living-World-Gameplay & Hangar-Rebuild (`WorldBuilderService.luau`, `WorldZonesService.luau`, `ZoneGameplayService.luau`, `DockVisualProgressionService.luau`):**
   - `ArenaTelemetryConsole` (`TelemetryConsoleGui`, `LightInfluence = 0`, 3-Zonen-Live-Dashboard, `TelemetryConsolePrompt`), `BazaarContractTerminal` (`ContractTerminalGui`, `LightInfluence = 0`, `ContractTerminalPrompt`), `ArenaStatusPylon_1..2`, `PitRailgunCapacitorBank_West/East` (`setRailgunCapacitorState`), `TelemetryHoloProjector`, `DockRepairGantry`, `TitanCoreExtractionPod_1..12` (`triggerCoreExtractionPodPulse`), `PitAerialRingPylon_1..4`, `DockUpgradeWorkbench`, `BazaarHoloLeaderboard`, `TitanDebrisCrusher`, `TitanCoolingTower_1..2`, `DockDroneLandingPad_1..12` (gekoppelt an `CompanionDroneService`), `PitEmergencyCatwalkGate_1..4`, `ScrapTitanMonumentStatue`, `DockScrapConveyorChute_1..12`, `BazaarNeonSignBanner_1..2`, `ArenaSkyCraneBoom_1..2`, `PitEmergencyJumpPad_1..4`, `HubMasterControlArch`, `ScrapTitanApexTrophyCore`.
+  - **5-Zone Living World (`ZoneGameplayService` + `WorldZonesService` + `CutterController` + `SalvageService`):** `Workspace.ZoneWrecks` (13 geerdete Multi-Part-Wracks in Zonen 1–4 mit `-2` Stud Sockeln, `LightInfluence = 0` HP-Bars, `18s` Respawn, Mutation-Rolls, `LootOrbBurst` & `RareDropBanner`), 3 monumentale `ZonePortal`s (`ZoneGate_MoltenFoundry` `1.8x`, `ZoneGate_ReactorCore` `2.5x`, `ZoneGate_AbyssalGraveyard` `3.5x`), 10 Express `JumpPad`s und CollectionService-Tags (`AnimTurbineRing`, `AnimMagmaCascade`, `AnimAbyssalCrystal`, `AnimWarningBeacon`).
+  - **Visible 4-Tier Hangar Rebuild (`DockVisualProgressionService` + `DockService`):** `Workspace.DockVisualProgression` baut auf jedem geclaimten Dock 4 physische Ausbaustufen (T1 Rookie Scrap Bay → T2 Automated Foundry Dock → T3 Cyber-Titan Drydock → T4 Apex Overlord Hangar mit `LightInfluence = 0` Nameplate) und feuert `HangarUpgradeFx` bei Tier-Up.
 
-### Client-VFX & Audio (`CombatVfxController.luau`, `AudioEngineController.luau`)
-- **15 VFX-Pools strikt `<= 24`:** `MAX_DEBRIS_SHARDS=24`, `MAX_BREACH_RINGS=24`, `MAX_STAGGER_RINGS=24`, `MAX_SMELTER_SPARKS=24`, `MAX_EXECUTION_RINGS=24`, `MAX_LOCKON_RINGS=24`, `MAX_RAILGUN_CHARGE_BEAMS=4`, `MAX_EXTRACTION_BEAMS=8`, `MAX_SHIELD_BREAK_RINGS=8`, `MAX_SYNERGY_RINGS=12`, `MAX_ENDGAME_AURA_RINGS=8`, `MAX_PRESTIGE_PULSES=8`, `MAX_MAGNETIC_ARCS=8`, `MAX_DAMAGE_NUMBERS=24`, `MAX_EXPANDING_RINGS=24`.
+### Client-VFX, World-Animation & Audio (`CombatVfxController.luau`, `WorldAnimatorController.luau`, `LightingController.luau`, `FeedbackController.luau`, `AudioEngineController.luau`)
+- **15+ VFX-Pools strikt `<= 24`:** `MAX_DEBRIS_SHARDS=24`, `MAX_BREACH_RINGS=24`, `MAX_STAGGER_RINGS=24`, `MAX_SMELTER_SPARKS=24`, `MAX_EXECUTION_RINGS=24`, `MAX_LOCKON_RINGS=24`, `MAX_RAILGUN_CHARGE_BEAMS=4`, `MAX_EXTRACTION_BEAMS=8`, `MAX_SHIELD_BREAK_RINGS=8`, `MAX_SYNERGY_RINGS=12`, `MAX_ENDGAME_AURA_RINGS=8`, `MAX_PRESTIGE_PULSES=8`, `MAX_MAGNETIC_ARCS=8`, `MAX_DAMAGE_NUMBERS=24`, `MAX_EXPANDING_RINGS=24`, plus IIFE-gekapselte **Magnet-Loot-Orbs** (`MAX_LOOT_ORBS=20`, `LootOrbBurst` mit `0.22s` Pop + quadratischer Bezier-Kurve zum `HumanoidRootPart` + `FeedbackController.playOrbPickupChime(idx)`).
+- **World Animation & Lighting:** `WorldAnimatorController` animiert `AnimTurbineRing`, `AnimMagmaCascade`, `AnimAbyssalCrystal` & `AnimWarningBeacon` über `CollectionService` (`0 GetDescendants()` in `Heartbeat`, `LowVfxMode`-guarded); `LightingController` liefert aufgehellte 5-Zonen-Atmosphäre (`ReactorCore` & `AbyssalGraveyard` Fill/Rim-Upgrades).
 - **Audio:** Ausschließlich `rbxasset://sounds/` (`bass.wav`, `action_footsteps_plastic.mp3`, `electronicpingshort.wav`, `Launching rocket.wav`, `collide.wav`), `MuteAudio`- & `_running`-guarded.
 
 ---

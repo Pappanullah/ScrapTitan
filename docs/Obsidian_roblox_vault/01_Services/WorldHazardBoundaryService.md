@@ -3,14 +3,14 @@ tags: [service, server]
 layer: server
 status: active
 source: src/server/services/WorldHazardBoundaryService.luau
-loc: 397
+loc: 417
 security_audit: false
 player_removing_cleanup: true
 ---
 
 # WorldHazardBoundaryService
 
-> **Layer:** Server Service | **Source:** `src/server/services/WorldHazardBoundaryService.luau` | **LOC:** 397 | **Dashboard:** [[00_Dashboard]]
+> **Layer:** Server Service | **Source:** `src/server/services/WorldHazardBoundaryService.luau` | **LOC:** 417 | **Dashboard:** [[00_Dashboard]]
 
 ## Security & Lifecycle
 
