@@ -22,6 +22,8 @@ local DockService = require(script.Parent:WaitForChild("DockService"))
 local DockTrophyService = require(script.Parent:WaitForChild("DockTrophyService"))
 local DockVisualProgressionService =
 	require(script.Parent:WaitForChild("DockVisualProgressionService"))
+local DroneFusionService = require(script.Parent:WaitForChild("DroneFusionService"))
+local ExoCutterVisualService = require(script.Parent:WaitForChild("ExoCutterVisualService"))
 local ExoVisualService = require(script.Parent:WaitForChild("ExoVisualService"))
 local FinisherChainService = require(script.Parent:WaitForChild("FinisherChainService"))
 local FlashDealService = require(script.Parent:WaitForChild("FlashDealService"))
@@ -31,6 +33,7 @@ local PlayerDataService = require(script.Parent:WaitForChild("PlayerDataService"
 local RaidRewardService = require(script.Parent:WaitForChild("RaidRewardService"))
 local RebirthService = require(script.Parent:WaitForChild("RebirthService"))
 local SalvageService = require(script.Parent:WaitForChild("SalvageService"))
+local ServerOverdriveService = require(script.Parent:WaitForChild("ServerOverdriveService"))
 local TitanBossAttackService = require(script.Parent:WaitForChild("TitanBossAttackService"))
 local TitanSpawnerService = require(script.Parent:WaitForChild("TitanSpawnerService"))
 local ToolVisualService = require(script.Parent:WaitForChild("ToolVisualService"))
@@ -1200,6 +1203,69 @@ function AdminTestService.runCombatLoopSmokeTest(player: Player): boolean
 			hydratedCount >= 119,
 			string.format("HydratedAssetCount < 119 (got %d)", hydratedCount)
 		)
+
+		-- O61: Exo-Cutter Visuals, Drone Fusion, Server Overdrive & 125/125 Asset Parity
+		assert(Remotes.get("CutterBeamFx") ~= nil, "CutterBeamFx remote missing")
+		assert(Remotes.get("RequestDroneFusion") ~= nil, "RequestDroneFusion remote missing")
+		assert(Remotes.get("DroneFusionFx") ~= nil, "DroneFusionFx remote missing")
+		assert(Remotes.get("ServerOverdriveFx") ~= nil, "ServerOverdriveFx remote missing")
+
+		ExoCutterVisualService.refreshCutter(player)
+		local exoCutterTier = player:GetAttribute("ExoCutterTier")
+		assert(
+			type(exoCutterTier) == "number" and exoCutterTier >= 1,
+			"ExoCutterTier < 1 after refreshCutter"
+		)
+		local pChar = player.Character
+		if pChar then
+			assert(
+				pChar:FindFirstChild("CutterNozzleAttachment", true) ~= nil,
+				"CutterNozzleAttachment missing on character"
+			)
+		end
+
+		local droneTier = DroneFusionService.getTier(player)
+		assert(type(droneTier) == "number" and droneTier >= 0, "DroneFusionService.getTier invalid")
+		assert(
+			DroneFusionService.getSalvageSpeedMult(player) >= 1.0,
+			"DroneFusionService.getSalvageSpeedMult < 1.0"
+		)
+		assert(
+			DroneFusionService.getMutationLuckBonus(player) >= 0,
+			"DroneFusionService.getMutationLuckBonus < 0"
+		)
+
+		assert(
+			Workspace:FindFirstChild("ServerOverdriveBeaconStation") ~= nil,
+			"Workspace.ServerOverdriveBeaconStation missing"
+		)
+		ServerOverdriveService.activateForTest(player)
+		local odUntil = Workspace:GetAttribute("ServerOverdriveUntil")
+		assert(
+			type(odUntil) == "number" and odUntil > os.clock(),
+			"ServerOverdriveUntil <= os.clock() after activateForTest"
+		)
+		assert(
+			Workspace:GetAttribute("ServerOverdriveActivator") == player.Name,
+			"ServerOverdriveActivator ~= player.Name after activateForTest"
+		)
+
+		assert(
+			AssetRegistry.NAMES.PlasmaExoCutterRig == "PlasmaExoCutterRig",
+			"AssetRegistry.NAMES.PlasmaExoCutterRig missing"
+		)
+		assert(
+			AssetRegistry.NAMES.FusionDroneCorePod == "FusionDroneCorePod",
+			"AssetRegistry.NAMES.FusionDroneCorePod missing"
+		)
+		assert(
+			AssetRegistry.NAMES.ServerOverdriveBeacon == "ServerOverdriveBeacon",
+			"AssetRegistry.NAMES.ServerOverdriveBeacon missing"
+		)
+		assert(
+			hydratedCount >= 125,
+			string.format("HydratedAssetCount < 125 (got %d)", hydratedCount)
+		)
 	end)
 
 	if not ok then
@@ -1232,6 +1298,7 @@ function AdminTestService.runCombatLoopSmokeTest(player: Player): boolean
 	print("O55_SMOKE_PASS")
 	print("O57_SMOKE_PASS")
 	print("O59_SMOKE_PASS")
+	print("O61_SMOKE_PASS")
 	return true
 end
 

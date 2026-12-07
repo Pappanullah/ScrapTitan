@@ -163,6 +163,10 @@
                                     "sha256":  "31f578c98d45bbfb948882c4b8dbd3484b0ba892356ef2cd5204bbbeb98b01f6",
                                     "assetId":  "115768475376892"
                                 },
+    "FusionDroneCorePod":  {
+                               "sha256":  "0a559f6116ea3019f01c8a36bef7a0e8e19d21be21e116cf469e61efa1039df7",
+                               "assetId":  "82268160560424"
+                           },
     "HangarShowcaseTerminal":  {
                                    "sha256":  "03413fce14d82260943dbb0ffd10e760af0b28d935876119b964a1a64b4e892f",
                                    "assetId":  "74200680385582"
@@ -291,6 +295,10 @@
                              "sha256":  "89d92cab294daf3be83e58deb3a42516dc0c333c1128ba9bc688ca2f31aca87b",
                              "assetId":  "87917358676978"
                          },
+    "PlasmaExoCutterRig":  {
+                               "sha256":  "ae59696bdbe7567fd64bc6ca37d742917024fc49896eedb142b40613a3d1e65e",
+                               "assetId":  "94894857417344"
+                           },
     "PlayerDockPlatform":  {
                                "sha256":  "44297d048d6830afd7adaeded1b7990398a82a8c95df62042350075131c5c983",
                                "assetId":  "96520078247180"
@@ -359,6 +367,10 @@
                                      "sha256":  "9bb6dac53868c708caea86d7a9e8c2872e62029673bf776630647eb855f0d306",
                                      "assetId":  "92120918671326"
                                  },
+    "ServerOverdriveBeacon":  {
+                                  "sha256":  "5f54d60030c072971ba6af454ce44db09786b1ae425f8c11996c997924169d2d",
+                                  "assetId":  "96312506396143"
+                              },
     "SmokestackTower":  {
                             "sha256":  "20648f9204278b99de37b291c1e024ad9654f4d37b76970405f97467fe25dce9",
                             "assetId":  "129800172351142"

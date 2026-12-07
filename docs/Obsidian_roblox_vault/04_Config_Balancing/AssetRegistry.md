@@ -3,12 +3,12 @@ tags: [config, balancing]
 layer: shared
 status: active
 source: src/shared/config/AssetRegistry.luau
-loc: 531
+loc: 537
 ---
 
 # AssetRegistry
 
-> **Layer:** Shared Config / Balancing | **Source:** `src/shared/config/AssetRegistry.luau` | **LOC:** 531 | **Dashboard:** [[00_Dashboard]]
+> **Layer:** Shared Config / Balancing | **Source:** `src/shared/config/AssetRegistry.luau` | **LOC:** 537 | **Dashboard:** [[00_Dashboard]]
 
 ## Dependencies (`require`)
 
@@ -23,9 +23,12 @@ loc: 531
 - [[DockService]]
 - [[DockTrophyService]]
 - [[DockVisualProgressionService]]
+- [[DroneFusionService]]
+- [[ExoCutterVisualService]]
 - [[ExoVisualService]]
 - [[OverloadPhaseService]]
 - [[PitRailgunService]]
+- [[ServerOverdriveService]]
 - [[TitanSpawnerService]]
 - [[ToolVisualService]]
 - [[WorldBuilderService]]

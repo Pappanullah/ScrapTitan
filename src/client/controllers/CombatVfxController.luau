@@ -8870,6 +8870,742 @@ end)();
 			mvpPool[i] = nil :: any
 		end
 	end)
+end)(); -- Overhaul 61/62: CutterBeamFx (MAX_CUTTER_BEAMS = 12)
+(function(): ()
+	local MAX_CUTTER_BEAMS = 12
+	local BEAM_DURATION = 0.2
+
+	type CutterBeamEntry = {
+		active: boolean,
+		elapsed: number,
+		duration: number,
+		baseBrightness: number,
+		hitPart: Part,
+		att1: Attachment,
+		outerBeam: Beam,
+		coreBeam: Beam,
+		light: PointLight,
+		sparks: ParticleEmitter,
+	}
+
+	local beamPool: { CutterBeamEntry } = {}
+	local cursor = 0
+	local heartbeatConn: RBXScriptConnection? = nil
+	local remoteConn: RBXScriptConnection? = nil
+	local childAddedConn: RBXScriptConnection? = nil
+	local charAddedConn: RBXScriptConnection? = nil
+	local fovTweenIn: Tween? = nil
+	local fovTweenOut: Tween? = nil
+
+	local function _makeEntry(idx: number): CutterBeamEntry
+		local hitPart = Instance.new("Part")
+		hitPart.Name = "CutterBeamHit_" .. tostring(idx)
+		hitPart.Size = Vector3.new(0.3, 0.3, 0.3)
+		hitPart.Anchored = true
+		hitPart.CanCollide = false
+		hitPart.CanQuery = false
+		hitPart.Transparency = 1
+
+		local att1 = Instance.new("Attachment")
+		att1.Name = "BeamHitAtt"
+		att1.Parent = hitPart
+
+		local outerBeam = Instance.new("Beam")
+		outerBeam.Name = "CutterOuterBeam"
+		outerBeam.Attachment1 = att1
+		outerBeam.LightEmission = 1
+		outerBeam.FaceCamera = true
+		outerBeam.Transparency = NumberSequence.new(0.15)
+		outerBeam.Enabled = false
+		outerBeam.Parent = hitPart
+
+		local coreBeam = Instance.new("Beam")
+		coreBeam.Name = "CutterCoreBeam"
+		coreBeam.Attachment1 = att1
+		coreBeam.Color = ColorSequence.new(Color3.fromRGB(255, 255, 255))
+		coreBeam.LightEmission = 1
+		coreBeam.FaceCamera = true
+		coreBeam.Enabled = false
+		coreBeam.Parent = hitPart
+
+		local light = Instance.new("PointLight")
+		light.Range = 14
+		light.Brightness = 0
+		light.Enabled = false
+		light.Parent = hitPart
+
+		local sparks = Instance.new("ParticleEmitter")
+		sparks.LightEmission = 1
+		sparks.Size = NumberSequence.new(0.24, 0.03)
+		sparks.Lifetime = NumberRange.new(0.14, 0.28)
+		sparks.Speed = NumberRange.new(10, 24)
+		sparks.SpreadAngle = Vector2.new(80, 80)
+		sparks.Acceleration = Vector3.new(0, -30, 0)
+		sparks.Rate = 0
+		sparks.Parent = hitPart
+
+		return {
+			active = false,
+			elapsed = 0,
+			duration = BEAM_DURATION,
+			baseBrightness = 2.0,
+			hitPart = hitPart,
+			att1 = att1,
+			outerBeam = outerBeam,
+			coreBeam = coreBeam,
+			light = light,
+			sparks = sparks,
+		}
+	end
+
+	local function _getBeamEntry(): CutterBeamEntry
+		for _, entry in ipairs(beamPool) do
+			if not entry.active then
+				return entry
+			end
+		end
+		if #beamPool < MAX_CUTTER_BEAMS then
+			local entry = _makeEntry(#beamPool + 1)
+			table.insert(beamPool, entry)
+			return entry
+		end
+		cursor = (cursor % #beamPool) + 1
+		return beamPool[cursor]
+	end
+
+	local function _resolveNozzleAttachment(player: Player): Attachment?
+		local char = player.Character
+		if not char then
+			return nil
+		end
+		local exoRig = char:FindFirstChild("ExoCutterRig")
+		if exoRig then
+			local att = exoRig:FindFirstChild("CutterNozzleAttachment", true)
+			if att and att:IsA("Attachment") then
+				return att
+			end
+		end
+		local equipped = char:FindFirstChild("EquippedCutter")
+		if equipped then
+			local att = equipped:FindFirstChild("NozzleAttachment", true)
+			if att and att:IsA("Attachment") then
+				return att
+			end
+		end
+		local fallbackPart = char:FindFirstChild("RightHand")
+			or char:FindFirstChild("Right Arm")
+			or char:FindFirstChild("HumanoidRootPart")
+		if fallbackPart and fallbackPart:IsA("BasePart") then
+			local existing = fallbackPart:FindFirstChild("FallbackBeamNozzleAtt")
+			if existing and existing:IsA("Attachment") then
+				return existing
+			end
+			local att = Instance.new("Attachment")
+			att.Name = "FallbackBeamNozzleAtt"
+			att.Parent = fallbackPart
+			return att
+		end
+		return nil
+	end
+
+	local function _triggerFovKick(): ()
+		if _localPlayer:GetAttribute("DisableCameraShake") == true or _isLowVfx() then
+			return
+		end
+		local camera = Workspace.CurrentCamera
+		if not camera then
+			return
+		end
+		if fovTweenIn then
+			fovTweenIn:Cancel()
+			fovTweenIn = nil
+		end
+		if fovTweenOut then
+			fovTweenOut:Cancel()
+			fovTweenOut = nil
+		end
+		local targetFov = DEFAULT_FOV + 2.2
+		local tIn = TweenService:Create(
+			camera,
+			TweenInfo.new(0.045, Enum.EasingStyle.Quad, Enum.EasingDirection.Out),
+			{ FieldOfView = targetFov }
+		)
+		local tOut = TweenService:Create(
+			camera,
+			TweenInfo.new(0.14, Enum.EasingStyle.Quad, Enum.EasingDirection.Out),
+			{ FieldOfView = DEFAULT_FOV }
+		)
+		fovTweenIn = tIn
+		fovTweenOut = tOut
+		tIn.Completed:Connect(function()
+			if fovTweenOut == tOut then
+				tOut:Play()
+			end
+		end)
+		tIn:Play()
+	end
+
+	local function _stepBeams(dt: number): ()
+		local anyActive = false
+		for _, entry in ipairs(beamPool) do
+			if entry.active then
+				entry.elapsed += dt
+				local u = math.clamp(entry.elapsed / entry.duration, 0, 1)
+				if u >= 1 then
+					entry.active = false
+					entry.outerBeam.Enabled = false
+					entry.coreBeam.Enabled = false
+					entry.outerBeam.Attachment0 = nil
+					entry.coreBeam.Attachment0 = nil
+					entry.light.Enabled = false
+					entry.hitPart.Parent = nil
+				else
+					anyActive = true
+					entry.light.Brightness = entry.baseBrightness * (1 - u)
+				end
+			end
+		end
+		if not anyActive and heartbeatConn then
+			heartbeatConn:Disconnect()
+			heartbeatConn = nil
+		end
+	end
+
+	local function _handleCutterBeamFx(payload: unknown): ()
+		if type(payload) ~= "table" then
+			return
+		end
+		local data = payload :: { [string]: any }
+		local cutterPlayer = data.cutterPlayer
+		local targetPos = data.targetPos
+		if typeof(cutterPlayer) ~= "Instance" or not cutterPlayer:IsA("Player") then
+			return
+		end
+		if typeof(targetPos) ~= "Vector3" then
+			return
+		end
+
+		local beamColor = if typeof(data.beamColor) == "Color3"
+			then data.beamColor
+			else Color3.fromRGB(255, 168, 46)
+		local tier = if type(data.tier) == "number" then math.clamp(data.tier, 1, 4) else 1
+		local isCrit = data.isCrit == true
+		local lowVfx = _isLowVfx()
+
+		local folder = _ensureVfxFolder()
+		local entry = _getBeamEntry()
+		local att0 = _resolveNozzleAttachment(cutterPlayer)
+
+		entry.active = true
+		entry.elapsed = 0
+		entry.duration = BEAM_DURATION
+		entry.baseBrightness = if isCrit then 3.2 else 2.0
+		entry.hitPart.Position = targetPos
+		entry.hitPart.Parent = folder
+
+		local widthBoost = 0.04 * (tier - 1) + (if isCrit then 0.08 else 0)
+		entry.outerBeam.Color = ColorSequence.new(beamColor)
+		entry.outerBeam.Width0 = 0.2 + widthBoost
+		entry.outerBeam.Width1 = 0.36 + widthBoost
+		entry.coreBeam.Width0 = 0.07 + widthBoost * 0.3
+		entry.coreBeam.Width1 = 0.12 + widthBoost * 0.3
+
+		if att0 then
+			entry.outerBeam.Attachment0 = att0
+			entry.coreBeam.Attachment0 = att0
+			entry.outerBeam.Enabled = true
+			entry.coreBeam.Enabled = true
+		else
+			entry.outerBeam.Enabled = false
+			entry.coreBeam.Enabled = false
+		end
+
+		entry.light.Color = beamColor
+		entry.light.Brightness = entry.baseBrightness
+		entry.light.Enabled = true
+
+		entry.sparks.Color = ColorSequence.new(Color3.new(1, 1, 1), beamColor)
+		entry.sparks:Emit(if lowVfx then 6 elseif isCrit then 18 else 11)
+
+		if cutterPlayer == _localPlayer then
+			_triggerFovKick()
+		end
+
+		if not heartbeatConn then
+			heartbeatConn = RunService.Heartbeat:Connect(_stepBeams)
+		end
+	end
+
+	local function _connectRemote(remote: Instance): ()
+		if not (remote:IsA("RemoteEvent") or remote:IsA("UnreliableRemoteEvent")) then
+			return
+		end
+		if remote.Name == "CutterBeamFx" then
+			if remoteConn then
+				remoteConn:Disconnect()
+			end
+			remoteConn = (remote :: RemoteEvent).OnClientEvent:Connect(_handleCutterBeamFx)
+		end
+	end
+
+	task.spawn(function()
+		local remotesFolder = ReplicatedStorage:WaitForChild("Remotes", 15)
+		if not remotesFolder then
+			return
+		end
+		local existing = remotesFolder:FindFirstChild("CutterBeamFx")
+		if existing then
+			_connectRemote(existing)
+		end
+		childAddedConn = remotesFolder.ChildAdded:Connect(function(child: Instance)
+			if child.Name == "CutterBeamFx" then
+				_connectRemote(child)
+			end
+		end)
+	end)
+
+	charAddedConn = _localPlayer.CharacterAdded:Connect(function()
+		if fovTweenIn then
+			fovTweenIn:Cancel()
+			fovTweenIn = nil
+		end
+		if fovTweenOut then
+			fovTweenOut:Cancel()
+			fovTweenOut = nil
+		end
+	end)
+
+	Players.PlayerRemoving:Connect(function(player: Player)
+		if player ~= _localPlayer then
+			return
+		end
+		if heartbeatConn then
+			heartbeatConn:Disconnect()
+			heartbeatConn = nil
+		end
+		if remoteConn then
+			remoteConn:Disconnect()
+			remoteConn = nil
+		end
+		if childAddedConn then
+			childAddedConn:Disconnect()
+			childAddedConn = nil
+		end
+		if charAddedConn then
+			charAddedConn:Disconnect()
+			charAddedConn = nil
+		end
+		for i, entry in ipairs(beamPool) do
+			entry.active = false
+			if entry.hitPart.Parent then
+				entry.hitPart:Destroy()
+			end
+			beamPool[i] = nil :: any
+		end
+	end)
+end)(); -- Overhaul 61/62: DroneFusionFx (MAX_DRONE_FUSION_RINGS = 8)
+(function(): ()
+	local MAX_DRONE_FUSION_RINGS = 8
+	local FUSION_RING_DURATION = 0.68
+	local FLAT_ROT = CFrame.Angles(0, 0, math.rad(90))
+
+	type FusionRingEntry = {
+		active: boolean,
+		elapsed: number,
+		duration: number,
+		stagger: number,
+		emitted: boolean,
+		origin: Vector3,
+		maxRadius: number,
+		ring: Part,
+		light: PointLight,
+		sparks: ParticleEmitter,
+	}
+
+	local fusionPool: { FusionRingEntry } = {}
+	local cursor = 0
+	local heartbeatConn: RBXScriptConnection? = nil
+	local remoteConn: RBXScriptConnection? = nil
+	local childAddedConn: RBXScriptConnection? = nil
+
+	local function _makeEntry(idx: number): FusionRingEntry
+		local ring = Instance.new("Part")
+		ring.Name = "DroneFusionRing_" .. tostring(idx)
+		ring.Shape = Enum.PartType.Cylinder
+		ring.Material = Enum.Material.Neon
+		ring.Anchored = true
+		ring.CanCollide = false
+		ring.CanQuery = false
+		ring.Size = Vector3.new(0.35, 2, 2)
+
+		local light = Instance.new("PointLight")
+		light.Range = 18
+		light.Brightness = 2.6
+		light.Parent = ring
+
+		local sparks = Instance.new("ParticleEmitter")
+		sparks.LightEmission = 1
+		sparks.Size = NumberSequence.new(0.35, 0.05)
+		sparks.Lifetime = NumberRange.new(0.3, 0.55)
+		sparks.Speed = NumberRange.new(12, 26)
+		sparks.SpreadAngle = Vector2.new(180, 180)
+		sparks.Rate = 0
+		sparks.Parent = ring
+
+		return {
+			active = false,
+			elapsed = 0,
+			duration = FUSION_RING_DURATION,
+			stagger = 0,
+			emitted = false,
+			origin = Vector3.zero,
+			maxRadius = 10,
+			ring = ring,
+			light = light,
+			sparks = sparks,
+		}
+	end
+
+	local function _getEntry(): FusionRingEntry
+		for _, entry in ipairs(fusionPool) do
+			if not entry.active then
+				return entry
+			end
+		end
+		if #fusionPool < MAX_DRONE_FUSION_RINGS then
+			local entry = _makeEntry(#fusionPool + 1)
+			table.insert(fusionPool, entry)
+			return entry
+		end
+		cursor = (cursor % #fusionPool) + 1
+		return fusionPool[cursor]
+	end
+
+	local function _stepFusion(dt: number): ()
+		local anyActive = false
+		for _, entry in ipairs(fusionPool) do
+			if entry.active then
+				entry.elapsed += dt
+				if entry.elapsed < entry.stagger then
+					anyActive = true
+					entry.ring.Transparency = 1
+				else
+					local u = math.clamp((entry.elapsed - entry.stagger) / entry.duration, 0, 1)
+					if u >= 1 then
+						entry.active = false
+						entry.ring.Parent = nil
+					else
+						anyActive = true
+						if not entry.emitted then
+							entry.emitted = true
+							entry.sparks:Emit(if _isLowVfx() then 10 else 24)
+						end
+						local eased = 1 - (1 - u) ^ 2
+						local diam = 2 + (entry.maxRadius * 2 - 2) * eased
+						entry.ring.Size = Vector3.new(0.35, diam, diam)
+						entry.ring.CFrame = CFrame.new(
+							entry.origin + Vector3.new(0, 4.5 * eased, 0)
+						) * FLAT_ROT
+						entry.ring.Transparency = 0.1 + 0.9 * u
+						entry.light.Brightness = 2.6 * (1 - u)
+					end
+				end
+			end
+		end
+		if not anyActive and heartbeatConn then
+			heartbeatConn:Disconnect()
+			heartbeatConn = nil
+		end
+	end
+
+	local function _handleDroneFusionFx(payload: unknown): ()
+		if type(payload) ~= "table" then
+			return
+		end
+		local data = payload :: { [string]: any }
+		local pos = if typeof(data.position) == "Vector3"
+			then data.position
+			else Vector3.new(0, 8, 0)
+		local accentColor = if typeof(data.accentColor) == "Color3"
+			then data.accentColor
+			else Color3.fromRGB(0, 235, 255)
+		local lowVfx = _isLowVfx()
+		local ringCount = if lowVfx then 1 else 2
+		local folder = _ensureVfxFolder()
+
+		for i = 1, ringCount do
+			local entry = _getEntry()
+			entry.active = true
+			entry.elapsed = 0
+			entry.duration = FUSION_RING_DURATION
+			entry.stagger = (i - 1) * 0.1
+			entry.emitted = false
+			entry.origin = pos + Vector3.new(0, (i - 1) * 1.4, 0)
+			entry.maxRadius = 8 + (i - 1) * 3.5
+			entry.ring.Color = accentColor
+			entry.light.Color = accentColor
+			entry.sparks.Color = ColorSequence.new(Color3.new(1, 1, 1), accentColor)
+			entry.ring.Parent = folder
+		end
+
+		if not heartbeatConn then
+			heartbeatConn = RunService.Heartbeat:Connect(_stepFusion)
+		end
+	end
+
+	local function _connectRemote(remote: Instance): ()
+		if not (remote:IsA("RemoteEvent") or remote:IsA("UnreliableRemoteEvent")) then
+			return
+		end
+		if remote.Name == "DroneFusionFx" then
+			if remoteConn then
+				remoteConn:Disconnect()
+			end
+			remoteConn = (remote :: RemoteEvent).OnClientEvent:Connect(_handleDroneFusionFx)
+		end
+	end
+
+	task.spawn(function()
+		local remotesFolder = ReplicatedStorage:WaitForChild("Remotes", 15)
+		if not remotesFolder then
+			return
+		end
+		local existing = remotesFolder:FindFirstChild("DroneFusionFx")
+		if existing then
+			_connectRemote(existing)
+		end
+		childAddedConn = remotesFolder.ChildAdded:Connect(function(child: Instance)
+			if child.Name == "DroneFusionFx" then
+				_connectRemote(child)
+			end
+		end)
+	end)
+
+	Players.PlayerRemoving:Connect(function(player: Player)
+		if player ~= _localPlayer then
+			return
+		end
+		if heartbeatConn then
+			heartbeatConn:Disconnect()
+			heartbeatConn = nil
+		end
+		if remoteConn then
+			remoteConn:Disconnect()
+			remoteConn = nil
+		end
+		if childAddedConn then
+			childAddedConn:Disconnect()
+			childAddedConn = nil
+		end
+		for i, entry in ipairs(fusionPool) do
+			entry.active = false
+			if entry.ring.Parent then
+				entry.ring:Destroy()
+			end
+			fusionPool[i] = nil :: any
+		end
+	end)
+end)(); -- Overhaul 61/62: ServerOverdriveFx (MAX_OVERDRIVE_BEAMS = 4)
+(function(): ()
+	local MAX_OVERDRIVE_BEAMS = 4
+	local SKYBEAM_HEIGHT = 240
+	local GOLD_COL = Color3.fromRGB(255, 215, 72)
+	local CYAN_COL = Color3.fromRGB(0, 235, 255)
+	local UPRIGHT_ROT = CFrame.Angles(0, 0, math.rad(90))
+
+	type OverdriveBeamEntry = {
+		active: boolean,
+		elapsed: number,
+		remaining: number,
+		beaconPos: Vector3,
+		column: Part,
+		core: Part,
+		light: PointLight,
+	}
+
+	local overdrivePool: { OverdriveBeamEntry } = {}
+	local cursor = 0
+	local heartbeatConn: RBXScriptConnection? = nil
+	local remoteConn: RBXScriptConnection? = nil
+	local childAddedConn: RBXScriptConnection? = nil
+
+	local function _makeEntry(idx: number): OverdriveBeamEntry
+		local column = Instance.new("Part")
+		column.Name = "ServerOverdriveSkybeam_" .. tostring(idx)
+		column.Shape = Enum.PartType.Cylinder
+		column.Material = Enum.Material.Neon
+		column.Color = GOLD_COL
+		column.Transparency = 0.45
+		column.Anchored = true
+		column.CanCollide = false
+		column.CanQuery = false
+		column.Size = Vector3.new(SKYBEAM_HEIGHT, 7, 7)
+
+		local core = Instance.new("Part")
+		core.Name = "Core"
+		core.Shape = Enum.PartType.Cylinder
+		core.Material = Enum.Material.Neon
+		core.Color = CYAN_COL
+		core.Transparency = 0.2
+		core.Anchored = true
+		core.CanCollide = false
+		core.CanQuery = false
+		core.Size = Vector3.new(SKYBEAM_HEIGHT, 2.8, 2.8)
+		core.Parent = column
+
+		local light = Instance.new("PointLight")
+		light.Color = GOLD_COL
+		light.Range = 42
+		light.Brightness = 3.0
+		light.Parent = column
+
+		return {
+			active = false,
+			elapsed = 0,
+			remaining = 0,
+			beaconPos = Vector3.zero,
+			column = column,
+			core = core,
+			light = light,
+		}
+	end
+
+	local function _getEntry(): OverdriveBeamEntry
+		for _, entry in ipairs(overdrivePool) do
+			if not entry.active then
+				return entry
+			end
+		end
+		if #overdrivePool < MAX_OVERDRIVE_BEAMS then
+			local entry = _makeEntry(#overdrivePool + 1)
+			table.insert(overdrivePool, entry)
+			return entry
+		end
+		cursor = (cursor % #overdrivePool) + 1
+		return overdrivePool[cursor]
+	end
+
+	local function _stepOverdrive(dt: number): ()
+		local anyActive = false
+		local lowVfx = _isLowVfx()
+		for _, entry in ipairs(overdrivePool) do
+			if entry.active then
+				entry.elapsed += dt
+				entry.remaining -= dt
+				if entry.remaining <= 0 then
+					entry.active = false
+					entry.column.Parent = nil
+				else
+					anyActive = true
+					local pulse = if lowVfx then 0 else math.sin(entry.elapsed * 4.5) * 0.8
+					local outerDiam = 7 + pulse
+					local innerDiam = 2.8 + pulse * 0.4
+					local cf = CFrame.new(entry.beaconPos + Vector3.new(0, SKYBEAM_HEIGHT * 0.5, 0))
+						* UPRIGHT_ROT
+					entry.column.Size = Vector3.new(SKYBEAM_HEIGHT, outerDiam, outerDiam)
+					entry.column.CFrame = cf
+					entry.core.Size = Vector3.new(SKYBEAM_HEIGHT, innerDiam, innerDiam)
+					entry.core.CFrame = cf
+				end
+			end
+		end
+		if not anyActive and heartbeatConn then
+			heartbeatConn:Disconnect()
+			heartbeatConn = nil
+		end
+	end
+
+	local function _handleServerOverdriveFx(payload: unknown): ()
+		if type(payload) ~= "table" then
+			return
+		end
+		local data = payload :: { [string]: any }
+		if data.active ~= true then
+			for _, entry in ipairs(overdrivePool) do
+				entry.active = false
+				entry.column.Parent = nil
+			end
+			if heartbeatConn then
+				heartbeatConn:Disconnect()
+				heartbeatConn = nil
+			end
+			return
+		end
+
+		local beaconPos = if typeof(data.beaconPos) == "Vector3"
+			then data.beaconPos
+			else Vector3.new(0, 6, 0)
+		local remaining = if type(data.remainingSeconds) == "number"
+			then math.max(1, data.remainingSeconds)
+			else 180
+
+		local entry = overdrivePool[1]
+		if not entry or not entry.active then
+			entry = _getEntry()
+		end
+		entry.active = true
+		entry.elapsed = 0
+		entry.remaining = remaining
+		entry.beaconPos = beaconPos
+		entry.column.Parent = _ensureVfxFolder()
+
+		if not heartbeatConn then
+			heartbeatConn = RunService.Heartbeat:Connect(_stepOverdrive)
+		end
+	end
+
+	local function _connectRemote(remote: Instance): ()
+		if not (remote:IsA("RemoteEvent") or remote:IsA("UnreliableRemoteEvent")) then
+			return
+		end
+		if remote.Name == "ServerOverdriveFx" then
+			if remoteConn then
+				remoteConn:Disconnect()
+			end
+			remoteConn = (remote :: RemoteEvent).OnClientEvent:Connect(_handleServerOverdriveFx)
+		end
+	end
+
+	task.spawn(function()
+		local remotesFolder = ReplicatedStorage:WaitForChild("Remotes", 15)
+		if not remotesFolder then
+			return
+		end
+		local existing = remotesFolder:FindFirstChild("ServerOverdriveFx")
+		if existing then
+			_connectRemote(existing)
+		end
+		childAddedConn = remotesFolder.ChildAdded:Connect(function(child: Instance)
+			if child.Name == "ServerOverdriveFx" then
+				_connectRemote(child)
+			end
+		end)
+	end)
+
+	Players.PlayerRemoving:Connect(function(player: Player)
+		if player ~= _localPlayer then
+			return
+		end
+		if heartbeatConn then
+			heartbeatConn:Disconnect()
+			heartbeatConn = nil
+		end
+		if remoteConn then
+			remoteConn:Disconnect()
+			remoteConn = nil
+		end
+		if childAddedConn then
+			childAddedConn:Disconnect()
+			childAddedConn = nil
+		end
+		for i, entry in ipairs(overdrivePool) do
+			entry.active = false
+			if entry.column.Parent then
+				entry.column:Destroy()
+			end
+			overdrivePool[i] = nil :: any
+		end
+	end)
 end)()
 
 return CombatVfxController

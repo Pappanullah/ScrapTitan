@@ -292,12 +292,20 @@ type WeatherPreset = {
 	atmoOffset: number,
 }
 
-type ZoneId = "SalvageCitadel" | "RustCanyon" | "MoltenFoundry" | "ReactorCore" | "AbyssalGraveyard"
+type ZoneId =
+	"SalvageCitadel"
+	| "DeepPit"
+	| "RustCanyon"
+	| "MoltenFoundry"
+	| "ReactorCore"
+	| "AbyssalGraveyard"
 
 type ZoneMoodPreset = {
-	ambient: Color3?,
-	outdoorAmbient: Color3?,
-	brightness: number?,
+	ambient: Color3,
+	outdoorAmbient: Color3,
+	brightness: number,
+	environmentDiffuseScale: number,
+	environmentSpecularScale: number,
 	atmoColor: Color3,
 	atmoDecay: Color3,
 	atmoDensity: number,
@@ -314,8 +322,18 @@ type ZoneMoodPreset = {
 	sunRaysSpread: number,
 }
 
+local MIN_BLACKOUT_BRIGHTNESS = 1.25
+local MIN_BLACKOUT_AMBIENT = Color3.fromRGB(82, 94, 116)
+local MIN_BLACKOUT_OUTDOOR_AMBIENT = Color3.fromRGB(98, 112, 136)
+local MIN_BLACKOUT_FOG_END = 240
+
 local ZONE_PRESETS: { [ZoneId]: ZoneMoodPreset } = {
 	SalvageCitadel = {
+		ambient = Color3.fromRGB(122, 132, 150),
+		outdoorAmbient = Color3.fromRGB(174, 162, 146),
+		brightness = 2.75,
+		environmentDiffuseScale = 0.95,
+		environmentSpecularScale = 1.0,
 		atmoColor = Color3.fromRGB(228, 204, 174),
 		atmoDecay = Color3.fromRGB(178, 152, 126),
 		atmoDensity = 0.15,
@@ -331,7 +349,33 @@ local ZONE_PRESETS: { [ZoneId]: ZoneMoodPreset } = {
 		sunRaysIntensity = 0.16,
 		sunRaysSpread = 0.72,
 	},
+	DeepPit = {
+		ambient = Color3.fromRGB(114, 124, 144),
+		outdoorAmbient = Color3.fromRGB(152, 150, 156),
+		brightness = 2.55,
+		environmentDiffuseScale = 0.95,
+		environmentSpecularScale = 1.0,
+		atmoColor = Color3.fromRGB(214, 194, 168),
+		atmoDecay = Color3.fromRGB(156, 136, 114),
+		atmoDensity = 0.17,
+		atmoOffset = 0.23,
+		atmoGlare = 0.24,
+		atmoHaze = 0.65,
+		ccTint = Color3.fromRGB(250, 242, 232),
+		ccContrast = 0.16,
+		ccSaturation = 0.14,
+		bloomIntensity = 0.36,
+		bloomSize = 22,
+		bloomThreshold = 1.14,
+		sunRaysIntensity = 0.14,
+		sunRaysSpread = 0.68,
+	},
 	RustCanyon = {
+		ambient = Color3.fromRGB(126, 118, 108),
+		outdoorAmbient = Color3.fromRGB(176, 148, 118),
+		brightness = 2.65,
+		environmentDiffuseScale = 0.95,
+		environmentSpecularScale = 1.0,
 		atmoColor = Color3.fromRGB(225, 178, 112),
 		atmoDecay = Color3.fromRGB(162, 116, 62),
 		atmoDensity = 0.23,
@@ -348,25 +392,32 @@ local ZONE_PRESETS: { [ZoneId]: ZoneMoodPreset } = {
 		sunRaysSpread = 0.75,
 	},
 	MoltenFoundry = {
+		ambient = Color3.fromRGB(132, 102, 88),
+		outdoorAmbient = Color3.fromRGB(174, 126, 94),
+		brightness = 2.50,
+		environmentDiffuseScale = 0.95,
+		environmentSpecularScale = 1.0,
 		atmoColor = Color3.fromRGB(242, 118, 52),
 		atmoDecay = Color3.fromRGB(152, 52, 24),
-		atmoDensity = 0.26,
+		atmoDensity = 0.24,
 		atmoOffset = 0.18,
 		atmoGlare = 0.42,
-		atmoHaze = 1.15,
-		ccTint = Color3.fromRGB(255, 206, 178),
-		ccContrast = 0.22,
-		ccSaturation = 0.24,
-		bloomIntensity = 0.56,
-		bloomSize = 28,
-		bloomThreshold = 1.05,
+		atmoHaze = 1.05,
+		ccTint = Color3.fromRGB(255, 214, 188),
+		ccContrast = 0.20,
+		ccSaturation = 0.22,
+		bloomIntensity = 0.52,
+		bloomSize = 26,
+		bloomThreshold = 1.08,
 		sunRaysIntensity = 0.10,
 		sunRaysSpread = 0.60,
 	},
 	ReactorCore = {
-		ambient = Color3.fromRGB(98, 118, 148),
-		outdoorAmbient = Color3.fromRGB(118, 142, 174),
+		ambient = Color3.fromRGB(108, 128, 158),
+		outdoorAmbient = Color3.fromRGB(132, 156, 188),
 		brightness = 2.55,
+		environmentDiffuseScale = 0.95,
+		environmentSpecularScale = 1.0,
 		atmoColor = Color3.fromRGB(96, 218, 250),
 		atmoDecay = Color3.fromRGB(52, 92, 165),
 		atmoDensity = 0.20,
@@ -383,15 +434,17 @@ local ZONE_PRESETS: { [ZoneId]: ZoneMoodPreset } = {
 		sunRaysSpread = 0.60,
 	},
 	AbyssalGraveyard = {
-		ambient = Color3.fromRGB(110, 96, 138),
-		outdoorAmbient = Color3.fromRGB(124, 110, 154),
+		ambient = Color3.fromRGB(116, 108, 148),
+		outdoorAmbient = Color3.fromRGB(134, 124, 166),
 		brightness = 2.45,
+		environmentDiffuseScale = 0.95,
+		environmentSpecularScale = 1.0,
 		atmoColor = Color3.fromRGB(152, 108, 218),
 		atmoDecay = Color3.fromRGB(72, 50, 118),
 		atmoDensity = 0.22,
 		atmoOffset = 0.18,
 		atmoGlare = 0.26,
-		atmoHaze = 1.20,
+		atmoHaze = 1.10,
 		ccTint = Color3.fromRGB(232, 218, 255),
 		ccContrast = 0.16,
 		ccSaturation = 0.16,
@@ -415,15 +468,15 @@ local function _detectZoneId(pos: Vector3): ZoneId
 	elseif pos.X >= 0 and pos.Z > 145 then
 		return "AbyssalGraveyard"
 	end
-	return "SalvageCitadel"
+	return "DeepPit"
 end
 
 local WEATHER_PRESETS: { [WeatherId]: WeatherPreset } = {
 	IndustrialSunset = {
 		clockTime = 16.2,
-		brightness = 2.8,
-		ambient = Color3.fromRGB(115, 124, 142),
-		outdoorAmbient = Color3.fromRGB(172, 158, 142),
+		brightness = 2.75,
+		ambient = Color3.fromRGB(122, 132, 150),
+		outdoorAmbient = Color3.fromRGB(174, 162, 146),
 		exposureCompensation = 0.28,
 		atmoColor = Color3.fromRGB(228, 204, 174),
 		atmoDecay = Color3.fromRGB(178, 152, 126),
@@ -432,24 +485,24 @@ local WEATHER_PRESETS: { [WeatherId]: WeatherPreset } = {
 	},
 	NeonSmogNight = {
 		clockTime = 21.8,
-		brightness = 1.6,
-		ambient = Color3.fromRGB(75, 96, 125),
-		outdoorAmbient = Color3.fromRGB(108, 140, 175),
-		exposureCompensation = 0.2,
+		brightness = 2.20,
+		ambient = Color3.fromRGB(96, 114, 142),
+		outdoorAmbient = Color3.fromRGB(128, 152, 184),
+		exposureCompensation = 0.24,
 		atmoColor = Color3.fromRGB(95, 160, 200),
 		atmoDecay = Color3.fromRGB(58, 86, 118),
-		atmoDensity = 0.22,
+		atmoDensity = 0.20,
 		atmoOffset = 0.22,
 	},
 	IonStorm = {
 		clockTime = 18.8,
-		brightness = 1.8,
-		ambient = Color3.fromRGB(92, 96, 136),
-		outdoorAmbient = Color3.fromRGB(122, 125, 172),
-		exposureCompensation = 0.2,
+		brightness = 2.25,
+		ambient = Color3.fromRGB(106, 112, 148),
+		outdoorAmbient = Color3.fromRGB(134, 138, 180),
+		exposureCompensation = 0.24,
 		atmoColor = Color3.fromRGB(138, 132, 212),
 		atmoDecay = Color3.fromRGB(86, 82, 140),
-		atmoDensity = 0.24,
+		atmoDensity = 0.22,
 		atmoOffset = 0.2,
 	},
 }
@@ -469,11 +522,11 @@ local function _applyZoneMood(zoneId: ZoneId, duration: number?): ()
 
 	local weatherFallback = WEATHER_PRESETS[_currentWeather] or WEATHER_PRESETS.IndustrialSunset
 	TweenService:Create(Lighting, tweenInfo, {
-		Brightness = zonePreset.brightness or weatherFallback.brightness,
+		Brightness = math.clamp(zonePreset.brightness or weatherFallback.brightness, 2.2, 2.8),
 		Ambient = zonePreset.ambient or weatherFallback.ambient,
 		OutdoorAmbient = zonePreset.outdoorAmbient or weatherFallback.outdoorAmbient,
-		EnvironmentDiffuseScale = 0.95,
-		EnvironmentSpecularScale = 1.0,
+		EnvironmentDiffuseScale = zonePreset.environmentDiffuseScale,
+		EnvironmentSpecularScale = zonePreset.environmentSpecularScale,
 	}):Play()
 
 	TweenService:Create(atmo, tweenInfo, {
@@ -676,10 +729,13 @@ function LightingController.setAlarmMode(alarmActive: boolean): ()
 		_setFlickerLoop("Horror")
 		TweenService:Create(Lighting, tweenInfo, {
 			ClockTime = 21.0,
-			Brightness = 1.6,
-			Ambient = Color3.fromRGB(96, 36, 42),
-			OutdoorAmbient = Color3.fromRGB(128, 46, 50),
-			ExposureCompensation = 0.2,
+			Brightness = 1.85,
+			Ambient = Color3.fromRGB(112, 52, 58),
+			OutdoorAmbient = Color3.fromRGB(142, 64, 68),
+			EnvironmentDiffuseScale = 0.9,
+			EnvironmentSpecularScale = 0.95,
+			ExposureCompensation = 0.22,
+			FogEnd = math.max(Lighting.FogEnd, MIN_BLACKOUT_FOG_END),
 		}):Play()
 		TweenService:Create(atmo, tweenInfo, {
 			Density = 0.28,
@@ -725,13 +781,13 @@ function LightingController.init(): ()
 	local hubZone = ZONE_PRESETS.SalvageCitadel
 
 	Lighting.GlobalShadows = not lowVfx
-	Lighting.Brightness = 2.8
+	Lighting.Brightness = hubZone.brightness
 	Lighting.ClockTime = 16.2
-	Lighting.Ambient = Color3.fromRGB(115, 124, 142)
-	Lighting.OutdoorAmbient = Color3.fromRGB(172, 158, 142)
+	Lighting.Ambient = hubZone.ambient
+	Lighting.OutdoorAmbient = hubZone.outdoorAmbient
 	Lighting.ExposureCompensation = 0.28
-	Lighting.EnvironmentDiffuseScale = 0.95
-	Lighting.EnvironmentSpecularScale = 1.0
+	Lighting.EnvironmentDiffuseScale = hubZone.environmentDiffuseScale
+	Lighting.EnvironmentSpecularScale = hubZone.environmentSpecularScale
 
 	atmo.Density = hubZone.atmoDensity
 	atmo.Offset = hubZone.atmoOffset
@@ -804,16 +860,19 @@ function LightingController.init(): ()
 				end
 				TweenService:Create(Lighting, tw, {
 					ClockTime = 22.5,
-					Brightness = 0.55,
-					Ambient = Color3.fromRGB(48, 56, 72),
-					OutdoorAmbient = Color3.fromRGB(64, 74, 94),
-					ExposureCompensation = 0.15,
+					Brightness = MIN_BLACKOUT_BRIGHTNESS,
+					Ambient = MIN_BLACKOUT_AMBIENT,
+					OutdoorAmbient = MIN_BLACKOUT_OUTDOOR_AMBIENT,
+					EnvironmentDiffuseScale = 0.85,
+					EnvironmentSpecularScale = 0.9,
+					ExposureCompensation = 0.2,
+					FogEnd = math.max(Lighting.FogEnd, MIN_BLACKOUT_FOG_END),
 				}):Play()
 				TweenService:Create(eventAtmo, tw, {
-					Density = 0.45,
-					Offset = 0.12,
-					Color = Color3.fromRGB(58, 68, 88),
-					Decay = Color3.fromRGB(36, 42, 58),
+					Density = 0.32,
+					Offset = 0.16,
+					Color = Color3.fromRGB(78, 92, 118),
+					Decay = Color3.fromRGB(48, 56, 76),
 				}):Play()
 			elseif payload.active and payload.eventId == "GoldenAcid" then
 				TweenService:Create(eventAtmo, tw, {

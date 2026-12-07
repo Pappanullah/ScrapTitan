@@ -1,29 +1,101 @@
 --!strict
 
 local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
 local Workspace = game:GetService("Workspace")
+
+local Shared = ReplicatedStorage:WaitForChild("Shared")
+local Remotes = require(Shared:WaitForChild("network"):WaitForChild("Remotes"))
 
 local CarryService = require(script.Parent:WaitForChild("CarryService"))
 local PlayerDataService = require(script.Parent:WaitForChild("PlayerDataService"))
 local WorldBuilderService = require(script.Parent:WaitForChild("WorldBuilderService"))
 
 local SCAN_INTERVAL = 1.5
-local SCAN_RADIUS = 16
+local BASE_SCAN_RADIUS = 16
 local PICKUP_PULL_THRESHOLD = 13.5
 local DOCK_REST_RADIUS = 14
 local SHOULDER_OFFSET = Vector3.new(2.2, 2.8, 1.5)
 local FALLBACK_LANDING_PAD_POS = Vector3.new(136, 19.4, 0)
-local DRONE_COLOR = Color3.fromRGB(0, 240, 255)
+local SUPPORT_LASER_COOLDOWN = 1.2
+
+type TierVisualSpec = {
+	color: Color3,
+	size: Vector3,
+	lightRange: number,
+	lightBrightness: number,
+	magnetMult: number,
+	hasSupportLaser: boolean,
+	hasGoldAura: boolean,
+}
+
+local TIER_VISUALS: { [number]: TierVisualSpec } = {
+	[1] = {
+		color = Color3.fromRGB(0, 240, 255),
+		size = Vector3.new(1.1, 1.1, 1.1),
+		lightRange = 8,
+		lightBrightness = 1.1,
+		magnetMult = 1.10,
+		hasSupportLaser = false,
+		hasGoldAura = false,
+	},
+	[2] = {
+		color = Color3.fromRGB(255, 175, 55),
+		size = Vector3.new(1.3, 1.3, 1.3),
+		lightRange = 10,
+		lightBrightness = 1.4,
+		magnetMult = 1.10,
+		hasSupportLaser = true,
+		hasGoldAura = false,
+	},
+	[3] = {
+		color = Color3.fromRGB(220, 80, 255),
+		size = Vector3.new(1.5, 1.5, 1.5),
+		lightRange = 12,
+		lightBrightness = 1.8,
+		magnetMult = 1.15,
+		hasSupportLaser = true,
+		hasGoldAura = false,
+	},
+	[4] = {
+		color = Color3.fromRGB(255, 215, 70),
+		size = Vector3.new(1.75, 1.75, 1.75),
+		lightRange = 15,
+		lightBrightness = 2.4,
+		magnetMult = 1.25,
+		hasSupportLaser = true,
+		hasGoldAura = true,
+	},
+}
 
 local CompanionDroneService = {}
 
 local _initialized = false
 local _drones: { [Player]: Part } = {}
 local _diedConns: { [Player]: RBXScriptConnection } = {}
+local _tierConns: { [Player]: RBXScriptConnection } = {}
 local _removingConn: RBXScriptConnection? = nil
+local _addedConn: RBXScriptConnection? = nil
+local _cutConn: RBXScriptConnection? = nil
 local _heartbeatConn: RBXScriptConnection? = nil
 local _landingPadPositions: { Vector3 } = {}
+local _lastCutAt: { [Player]: number } = {}
+local _lastCutPos: { [Player]: Vector3 } = {}
+local _lastLaserTickAt: { [Player]: number } = {}
+
+local function _getFusionTier(player: Player): number
+	local attr = player:GetAttribute("DroneFusionTier")
+	if typeof(attr) == "number" and attr >= 1 then
+		return math.clamp(math.floor(attr), 1, 4)
+	end
+	return 0
+end
+
+local function _getTierVisualSpec(tier: number): TierVisualSpec
+	local clamped = math.clamp(tier, 1, 4)
+	return TIER_VISUALS[clamped]
+end
 
 local function _getLandingPadPositions(): { Vector3 }
 	if #_landingPadPositions == 0 then
@@ -79,7 +151,8 @@ local function _destroyDrone(player: Player): ()
 end
 
 local function _isEligible(player: Player): boolean
-	return PlayerDataService.getRebirths(player) >= 1
+	return _getFusionTier(player) >= 1
+		or PlayerDataService.getRebirths(player) >= 1
 		or PlayerDataService.ownsGadget(player, "MagnetDrone")
 end
 
@@ -96,9 +169,50 @@ local function _getAliveCharacterParts(player: Player): (BasePart?, Humanoid?)
 	return hrp, humanoid
 end
 
+local function _applyTierVisuals(player: Player, drone: Part): ()
+	local tier = math.max(1, _getFusionTier(player))
+	local spec = _getTierVisualSpec(tier)
+
+	drone.Size = spec.size
+	drone.Color = spec.color
+	drone:SetAttribute("DroneFusionTier", tier)
+
+	local light = drone:FindFirstChildOfClass("PointLight")
+	if not light then
+		light = Instance.new("PointLight")
+		light.Parent = drone
+	end
+	light.Color = spec.color
+	light.Range = spec.lightRange
+	light.Brightness = spec.lightBrightness
+
+	local aura = drone:FindFirstChild("ApexGoldAura")
+	if spec.hasGoldAura then
+		if not aura or not aura:IsA("ParticleEmitter") then
+			local emitter = Instance.new("ParticleEmitter")
+			emitter.Name = "ApexGoldAura"
+			emitter.Color =
+				ColorSequence.new(Color3.fromRGB(255, 225, 90), Color3.fromRGB(0, 240, 255))
+			emitter.Size = NumberSequence.new({
+				NumberSequenceKeypoint.new(0, 0.25),
+				NumberSequenceKeypoint.new(1, 0),
+			})
+			emitter.Lifetime = NumberRange.new(0.45, 0.85)
+			emitter.Rate = 18
+			emitter.Speed = NumberRange.new(1.2, 2.6)
+			emitter.SpreadAngle = Vector2.new(180, 180)
+			emitter.LightEmission = 1
+			emitter.Parent = drone
+		end
+	elseif aura then
+		aura:Destroy()
+	end
+end
+
 local function _ensureDrone(player: Player, hrp: BasePart, humanoid: Humanoid): Part
 	local existing = _drones[player]
 	if existing and existing.Parent then
+		_applyTierVisuals(player, existing)
 		return existing
 	end
 
@@ -107,9 +221,7 @@ local function _ensureDrone(player: Player, hrp: BasePart, humanoid: Humanoid): 
 	local drone = Instance.new("Part")
 	drone.Name = "CompanionDrone"
 	drone.Shape = Enum.PartType.Ball
-	drone.Size = Vector3.new(1.1, 1.1, 1.1)
 	drone.Material = Enum.Material.Neon
-	drone.Color = DRONE_COLOR
 	drone.Anchored = true
 	drone.CanCollide = false
 	drone.CanQuery = false
@@ -118,6 +230,7 @@ local function _ensureDrone(player: Player, hrp: BasePart, humanoid: Humanoid): 
 	drone.Position = if padDist <= DOCK_REST_RADIUS
 		then nearestPad + Vector3.new(0, 0.75, 0)
 		else hrp.Position + SHOULDER_OFFSET
+	_applyTierVisuals(player, drone)
 	drone.Parent = _getDronesFolder()
 
 	_drones[player] = drone
@@ -149,13 +262,17 @@ local function _tryCollectNearbyDrop(player: Player, hrp: BasePart): ()
 		return
 	end
 
+	local tier = math.max(1, _getFusionTier(player))
+	local spec = _getTierVisualSpec(tier)
+	local scanRadius = BASE_SCAN_RADIUS * spec.magnetMult
+
 	local carriedWeight = PlayerDataService.getCarriedWeight(player)
 	local maxWeight = PlayerDataService.getMaxWeight(player)
 
 	for _, child in ipairs(dropsFolder:GetChildren()) do
 		if child:IsA("BasePart") and child.Parent then
 			local dist = (child.Position - hrp.Position).Magnitude
-			if dist <= SCAN_RADIUS then
+			if dist <= scanRadius then
 				local dropId = child:GetAttribute("DropId")
 				if typeof(dropId) == "string" then
 					local dropWeight = _getDropWeight(child)
@@ -173,6 +290,52 @@ local function _tryCollectNearbyDrop(player: Player, hrp: BasePart): ()
 	end
 end
 
+local function _trySupportLaserTick(player: Player, hrp: BasePart): ()
+	local tier = _getFusionTier(player)
+	if tier < 2 then
+		return
+	end
+	local now = os.clock()
+	local lastCut = _lastCutAt[player]
+	local targetPos = _lastCutPos[player]
+	if not lastCut or not targetPos or (now - lastCut) > 1.5 then
+		return
+	end
+	if (targetPos - hrp.Position).Magnitude > 48 then
+		return
+	end
+	local lastTick = _lastLaserTickAt[player] or 0
+	if (now - lastTick) < SUPPORT_LASER_COOLDOWN then
+		return
+	end
+	_lastLaserTickAt[player] = now
+
+	local spec = _getTierVisualSpec(tier)
+	local ok, beamRemote = pcall(Remotes.getEvent, "CutterBeamFx")
+	if ok and beamRemote and beamRemote:IsA("RemoteEvent") then
+		beamRemote:FireAllClients({
+			cutterPlayer = player,
+			targetPos = targetPos,
+			beamColor = spec.color,
+			tier = tier,
+			isCrit = (tier >= 4),
+		})
+	end
+end
+
+local function _watchPlayerTier(player: Player): ()
+	if _tierConns[player] then
+		_tierConns[player]:Disconnect()
+		_tierConns[player] = nil
+	end
+	_tierConns[player] = player:GetAttributeChangedSignal("DroneFusionTier"):Connect(function()
+		local drone = _drones[player]
+		if drone and drone.Parent then
+			_applyTierVisuals(player, drone)
+		end
+	end)
+end
+
 function CompanionDroneService.getNearestLandingPadPosition(position: Vector3): Vector3
 	local padPos = _findNearestLandingPad(position)
 	return padPos
@@ -184,9 +347,34 @@ function CompanionDroneService.init(): ()
 	end
 	_initialized = true
 
+	for _, player in ipairs(Players:GetPlayers()) do
+		_watchPlayerTier(player)
+	end
+
+	_addedConn = Players.PlayerAdded:Connect(function(player: Player)
+		_watchPlayerTier(player)
+	end)
+
 	_removingConn = Players.PlayerRemoving:Connect(function(player: Player)
 		_destroyDrone(player)
+		if _tierConns[player] then
+			_tierConns[player]:Disconnect()
+			_tierConns[player] = nil
+		end
+		_lastCutAt[player] = nil
+		_lastCutPos[player] = nil
+		_lastLaserTickAt[player] = nil
 	end)
+
+	local okCut, cutRemote = pcall(Remotes.getEvent, "CutBreakGroup")
+	if okCut and cutRemote and cutRemote:IsA("RemoteEvent") then
+		_cutConn = cutRemote.OnServerEvent:Connect(function(player: Player, targetPart: unknown)
+			if typeof(targetPart) == "Instance" and targetPart:IsA("BasePart") then
+				_lastCutAt[player] = os.clock()
+				_lastCutPos[player] = targetPart.Position
+			end
+		end)
+	end
 
 	_heartbeatConn = RunService.Heartbeat:Connect(function(dt: number)
 		local t = os.clock()
@@ -234,6 +422,7 @@ function CompanionDroneService.init(): ()
 
 				_ensureDrone(player, hrp, humanoid)
 				_tryCollectNearbyDrop(player, hrp)
+				_trySupportLaserTick(player, hrp)
 			end
 			task.wait(SCAN_INTERVAL)
 		end

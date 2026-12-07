@@ -134,7 +134,16 @@ AssetRegistry.NAMES = table.freeze({
 	FastTravelTeleporterPad = "FastTravelTeleporterPad",
 	RaidMvpTrophyHolo = "RaidMvpTrophyHolo",
 	PhaseTwoEnrageCore = "PhaseTwoEnrageCore",
+	PlasmaExoCutterRig = "PlasmaExoCutterRig",
+	FusionDroneCorePod = "FusionDroneCorePod",
+	ServerOverdriveBeacon = "ServerOverdriveBeacon",
 })
+
+local namesSet: { [string]: boolean } = {}
+for _, assetName in pairs(AssetRegistry.NAMES) do
+	namesSet[assetName] = true
+end
+AssetRegistry.NAMES_SET = table.freeze(namesSet)
 
 export type CloneVisualOptions = {
 	anchored: boolean?,

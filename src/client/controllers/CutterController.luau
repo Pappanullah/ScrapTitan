@@ -34,6 +34,14 @@ local _jamUntil = 0
 local _flashUntil = 0
 local _flashText = ""
 local _flashColor = Color3.fromRGB(60, 235, 255)
+local _cutPulseUntil = 0
+
+local TIER_OUTLINE_COLORS: { [number]: Color3 } = {
+	[1] = Color3.fromRGB(255, 195, 70),
+	[2] = Color3.fromRGB(255, 155, 50),
+	[3] = Color3.fromRGB(80, 240, 255),
+	[4] = Color3.fromRGB(235, 95, 255),
+}
 
 local _heatButton: TextButton? = nil
 local _heatFill: Frame? = nil
@@ -138,6 +146,19 @@ local function _updateHighlight(target: BasePart?): ()
 
 	local h = _highlight :: Highlight
 	if target then
+		local now = os.clock()
+		local pulsing = now < _cutPulseUntil
+		local tierAttr = _localPlayer:GetAttribute("ExoCutterTier")
+		local tier = if typeof(tierAttr) == "number"
+			then math.clamp(math.floor(tierAttr), 1, 4)
+			else 1
+		local inSweetspot = _heat >= SWEETSPOT_MIN and _heat <= SWEETSPOT_MAX
+		local outlineCol = if inSweetspot
+			then Color3.fromRGB(80, 235, 255)
+			else (TIER_OUTLINE_COLORS[tier] or TIER_OUTLINE_COLORS[1])
+		h.OutlineColor = outlineCol
+		h.FillColor = outlineCol
+		h.FillTransparency = if pulsing then 0.35 else 0.65
 		h.Adornee = target
 		h.Enabled = true
 	else
@@ -336,7 +357,9 @@ function CutterController.init(): ()
 					_hitComboCount += 1
 				end
 				_lastHitComboTime = now
-				FeedbackController.impactPunch(0.45)
+				_cutPulseUntil = now + 0.11
+				local inSweetspot = _heat >= SWEETSPOT_MIN and _heat <= SWEETSPOT_MAX
+				FeedbackController.impactPunch(if inSweetspot then 0.58 else 0.45)
 				FeedbackController.playComboHitSfx(_hitComboCount)
 				cutRemote:FireServer(target)
 			end

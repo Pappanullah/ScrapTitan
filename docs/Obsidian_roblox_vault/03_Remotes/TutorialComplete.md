@@ -16,5 +16,6 @@ source: src/shared/network/Remotes.luau
 
 ## Listeners
 
+- [[FtueGuideController]] (`OnClientEvent`)
 - [[TutorialController]] (`OnClientEvent`)
 

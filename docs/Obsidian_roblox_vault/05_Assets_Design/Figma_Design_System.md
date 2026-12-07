@@ -53,8 +53,8 @@ figma_file: JuubDfACDqANXvU8ZThQgF
 
 ## Related Design Notes
 
-- [[Blender_Assets_Overview]] — 3D PBR Blender pipeline (122 `.fbx` hero assets)
-- [[06_Overhaul_Log]] — Visual & UI evolution across Overhauls 18–60
+- [[Blender_Assets_Overview]] — 3D PBR Blender pipeline (125 `.fbx` hero assets)
+- [[06_Overhaul_Log]] — Visual & UI evolution across Overhauls 18–62
 
 ## Overhaul 35 — Full Modal Suite & Tactical Radar Polish
 
@@ -148,4 +148,9 @@ figma_file: JuubDfACDqANXvU8ZThQgF
 
 - **6-Destination Fast Travel Modal:** Added [[FastTravelModal]] (`SalvageCitadel`, `DeepPit`, `RustCanyon`, `MoltenFoundry`, `ReactorCore`, `AbyssalGraveyard`) wired to [[ZoneFastTravelService]] via [[RequestFastTravel]] and [[FastTravelFx]].
 - **Co-op Raid MVP Banner & BillboardGui Audit:** Added [[RaidMvpBanner]] in [[MainHud]] / [[RaidRewardService]] and enforced `100%` `BillboardGui` `LightInfluence = 0` compliance across all 5 lighting zones.
+
+## Overhaul 61 & 62 — DroneFusionModal, FtueGuideController & 5-Zone Lighting Clarity
+
+- **Drone Fusion Modal & Fleet UI:** Added [[DroneFusionModal]] wired to [[DroneFusionService]] via [[RequestDroneFusion]] and [[DroneFusionFx]].
+- **0–30s Golden Path & 5-Zone Lighting Clarity:** Added [[FtueGuideController]] for first-30-seconds onboarding and upgraded 5-zone lighting clarity in [[LightingController]].
 

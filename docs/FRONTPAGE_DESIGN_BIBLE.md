@@ -138,3 +138,18 @@
 * **6-Destination Fast Travel & Storefront Pack (`ZoneFastTravelService` + `FastTravelModal`):**
   * **6-Zone Instant Navigation:** `FastTravelModal` + `ZoneFastTravelService` (`RequestFastTravel` / `FastTravelFx`) connect `SalvageCitadel`, `DeepPit`, `RustCanyon`, `MoltenFoundry`, `ReactorCore`, and `AbyssalGraveyard` via grounded `ZoneFastTravelPads` (`SecurityAudit`-guarded, blocked while `CarryingCore`).
   * **Storefront Pack & 122/122 Open Cloud Parity:** Adds 3 new Blender PBR hero assets (`FastTravelTeleporterPad.fbx`, `PhaseTwoEnrageCore.fbx`, `RaidMvpTrophyHolo.fbx` — `122/122` synced to Open Cloud & hydrated in Studio) alongside `O59_SMOKE_PASS` (`24/24` smoke flags).
+
+---
+
+## 8. Overhaul 61/62 — Plasma Exo-Cutter Combat Feel, Drone Fusion Fleet, 0–30s Golden Path & Server Overdrive Spectacle
+
+* **Plasma Exo-Cutter Combat Feel (`ExoCutterVisualService` + `CutterBeamFx` + `PlasmaExoCutterRig`):**
+  * **3D Rig & Live Plasma Beam Feedback:** `ExoCutterVisualService` equips players with the `PlasmaExoCutterRig` visual assembly, while `CutterBeamFx` drives responsive plasma beam, spark, and impact feedback so every cut feels tactile and high-impact.
+* **Drone Fusion Fleet (`DroneFusionService` + `DroneFusionModal` + `RequestDroneFusion` / `DroneFusionFx` + `FusionDroneCorePod`):**
+  * **Tiered Companion Progression:** Players fuse companion drones via `DroneFusionModal` (`RequestDroneFusion` → `DroneFusionService` → `DroneFusionFx`), backed by the `FusionDroneCorePod` Blender PBR asset, turning duplicate/mid-tier drones into a clear long-term fleet goal.
+* **0–30s Golden Path (`FtueGuideController`):**
+  * **Frictionless First-30-Seconds Onboarding:** `FtueGuideController` guides new players smoothly through the opening loop (claim/equip → cut Titan/wreck → collect Magnet-Loot-Orbs → extract/bank) without cluttering the HUD.
+* **Server Overdrive Spectacle & 5-Zone Lighting Clarity (`ServerOverdriveService` + `ServerOverdriveFx` + `ServerOverdriveBeacon` + `LightingController`):**
+  * **Server-Wide Spectacle:** `ServerOverdriveService` + `ServerOverdriveFx` + `ServerOverdriveBeacon` power a visible server-wide overdrive event that rallies players into the pit together.
+  * **5-Zone Lighting Clarity Upgrade:** `LightingController` refines atmospheric contrast and silhouette readability across all 5 zones (`SalvageCitadel`, `RustCanyon`, `MoltenFoundry`, `ReactorCore`, `AbyssalGraveyard`) while preserving `100%` `BillboardGui` `LightInfluence = 0` compliance.
+  * **125 Blender PBR Assets & `O61_SMOKE_PASS`:** Adds 3 new Blender PBR hero assets (`PlasmaExoCutterRig.fbx`, `FusionDroneCorePod.fbx`, `ServerOverdriveBeacon.fbx` — `125` `.fbx` total) alongside `O61_SMOKE_PASS` (`25/25` active smoke flags).

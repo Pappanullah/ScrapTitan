@@ -29,6 +29,7 @@ local MinimapHud = require(script.Parent:WaitForChild("MinimapHud"))
 local ComboBannerHud = require(script.Parent:WaitForChild("ComboBannerHud"))
 local CustomizationModal = require(script.Parent:WaitForChild("CustomizationModal"))
 local FastTravelModal = require(script.Parent:WaitForChild("FastTravelModal"))
+local DroneFusionModal = require(script.Parent:WaitForChild("DroneFusionModal"))
 
 local MainHud = {}
 local _localPlayer = Players.LocalPlayer
@@ -1883,6 +1884,177 @@ local function _initFastTravelHud(screenGui: ScreenGui, openExclusive: (string) 
 	)
 end
 
+local _droneFusionModal: { shell: UiTheme.ModalHandle, open: () -> () }? = nil
+
+local function _initDroneFusionHud(screenGui: ScreenGui, openExclusive: (string) -> ()): ()
+	_droneFusionModal = DroneFusionModal.create(screenGui)
+
+	local droneBtn = Instance.new("TextButton")
+	droneBtn.Name = "DroneFusionBtn"
+	droneBtn.Size = UDim2.fromOffset(90, 26)
+	droneBtn.Position = UDim2.new(1, -392, 0, 58)
+	droneBtn.BackgroundColor3 = UiTheme.COLORS.BG_GLASS
+	droneBtn.BackgroundTransparency = 0.12
+	droneBtn.AutoButtonColor = false
+	droneBtn.Text = "◆ DRONE"
+	droneBtn.TextSize = 12
+	droneBtn.TextColor3 = UiTheme.COLORS.ACCENT_GOLD
+	droneBtn.Font = Enum.Font.GothamBlack
+	droneBtn.TextTruncate = Enum.TextTruncate.AtEnd
+	droneBtn.ZIndex = 12
+	droneBtn.Parent = screenGui
+	Instance.new("UICorner", droneBtn).CornerRadius = UiTheme.RADII.MD
+
+	local droneStroke = Instance.new("UIStroke")
+	droneStroke.Color = UiTheme.COLORS.ACCENT_GOLD
+	droneStroke.Thickness = UiTheme.STROKES.HAIRLINE
+	droneStroke.Transparency = 0.25
+	droneStroke.Parent = droneBtn
+	UiTheme.addButtonJuice(droneBtn)
+
+	droneBtn.Activated:Connect(function()
+		if _droneFusionModal and _droneFusionModal.shell.isVisible() then
+			_droneFusionModal.shell.setVisible(false)
+		else
+			openExclusive("DroneFusion")
+		end
+	end)
+end
+
+local _serverOverdriveConn: RBXScriptConnection? = nil
+local _serverOverdriveTickConn: RBXScriptConnection? = nil
+
+local function _initServerOverdriveHud(screenGui: ScreenGui): ()
+	if _serverOverdriveConn then
+		_serverOverdriveConn:Disconnect()
+		_serverOverdriveConn = nil
+	end
+	if _serverOverdriveTickConn then
+		_serverOverdriveTickConn:Disconnect()
+		_serverOverdriveTickConn = nil
+	end
+
+	local banner = Instance.new("Frame")
+	banner.Name = "ServerOverdriveBanner"
+	banner.AnchorPoint = Vector2.new(0.5, 0)
+	banner.Position = UDim2.new(0.5, 0, 0, 52)
+	banner.Size = UDim2.fromOffset(490, 38)
+	banner.BackgroundColor3 = Color3.fromRGB(14, 20, 30)
+	banner.BackgroundTransparency = 0.06
+	banner.Visible = false
+	banner.ZIndex = 24
+	banner.Parent = screenGui
+	Instance.new("UICorner", banner).CornerRadius = UiTheme.RADII.MD
+
+	local bannerGrad = Instance.new("UIGradient")
+	bannerGrad.Color = ColorSequence.new(Color3.fromRGB(36, 30, 14), Color3.fromRGB(12, 34, 46))
+	bannerGrad.Parent = banner
+
+	local bannerStroke = Instance.new("UIStroke")
+	bannerStroke.Color = UiTheme.COLORS.ACCENT_GOLD
+	bannerStroke.Thickness = UiTheme.STROKES.ACCENT
+	bannerStroke.Transparency = 0.1
+	bannerStroke.Parent = banner
+
+	local bannerLabel = Instance.new("TextLabel")
+	bannerLabel.Name = "BannerLabel"
+	bannerLabel.Size = UDim2.new(1, -24, 1, 0)
+	bannerLabel.Position = UDim2.fromOffset(12, 0)
+	bannerLabel.BackgroundTransparency = 1
+	bannerLabel.Font = Enum.Font.GothamBlack
+	bannerLabel.TextSize = 14
+	bannerLabel.TextColor3 = UiTheme.COLORS.ACCENT_GOLD
+	bannerLabel.Text = "★ SERVER OVERDRIVE! +50%% LUCK"
+	bannerLabel.TextTruncate = Enum.TextTruncate.AtEnd
+	bannerLabel.ZIndex = 25
+	bannerLabel.Parent = banner
+
+	local pill = Instance.new("Frame")
+	pill.Name = "ServerOverdrivePill"
+	pill.AnchorPoint = Vector2.new(0, 1)
+	pill.Size = UDim2.fromOffset(230, 26)
+	pill.Position = UDim2.new(0, 224, 1, -14)
+	pill.BackgroundColor3 = UiTheme.COLORS.BG_GLASS
+	pill.BackgroundTransparency = 0.08
+	pill.Visible = false
+	pill.ZIndex = 13
+	pill.Parent = screenGui
+	Instance.new("UICorner", pill).CornerRadius = UiTheme.RADII.MD
+
+	local pillStroke = Instance.new("UIStroke")
+	pillStroke.Color = UiTheme.COLORS.ACCENT_CYAN
+	pillStroke.Thickness = UiTheme.STROKES.ACCENT
+	pillStroke.Transparency = 0.15
+	pillStroke.Parent = pill
+
+	local pillLabel = Instance.new("TextLabel")
+	pillLabel.Name = "PillLabel"
+	pillLabel.Size = UDim2.new(1, -16, 1, 0)
+	pillLabel.Position = UDim2.fromOffset(8, 0)
+	pillLabel.BackgroundTransparency = 1
+	pillLabel.Font = Enum.Font.GothamBlack
+	pillLabel.TextSize = 12
+	pillLabel.TextColor3 = UiTheme.COLORS.ACCENT_GOLD
+	pillLabel.Text = "★ OVERDRIVE +50%% LUCK"
+	pillLabel.TextTruncate = Enum.TextTruncate.AtEnd
+	pillLabel.ZIndex = 14
+	pillLabel.Parent = pill
+
+	local overdriveEndsAt = 0
+	local bannerHideAt = 0
+
+	local okRemote, overdriveRemote = pcall(Remotes.getEvent, "ServerOverdriveFx")
+	if okRemote and overdriveRemote and overdriveRemote:IsA("RemoteEvent") then
+		_serverOverdriveConn = overdriveRemote.OnClientEvent:Connect(function(payload: any)
+			if type(payload) ~= "table" then
+				return
+			end
+			if payload.active == true then
+				local remaining = if type(payload.remainingSeconds) == "number"
+					then math.max(1, payload.remainingSeconds)
+					else 30
+				local activator = if type(payload.activatorName) == "string"
+						and payload.activatorName ~= ""
+					then payload.activatorName
+					else "SPIELER"
+				overdriveEndsAt = os.clock() + remaining
+				bannerHideAt = os.clock() + 5.0
+				bannerLabel.Text = string.format(
+					"★ %s AKTIVIERTE SERVER OVERDRIVE! +50%% LUCK",
+					string.upper(activator)
+				)
+				banner.Visible = true
+				pillLabel.Text = string.format("★ OVERDRIVE +50%% LUCK (%.0fs)", remaining)
+				pill.Visible = true
+			else
+				overdriveEndsAt = 0
+				bannerHideAt = 0
+				banner.Visible = false
+				pill.Visible = false
+			end
+		end)
+	end
+
+	_serverOverdriveTickConn = RunService.Heartbeat:Connect(function()
+		if not screenGui.Parent then
+			return
+		end
+		local now = os.clock()
+		if banner.Visible and now >= bannerHideAt then
+			banner.Visible = false
+		end
+		if pill.Visible then
+			local remaining = overdriveEndsAt - now
+			if remaining <= 0 then
+				pill.Visible = false
+				overdriveEndsAt = 0
+			else
+				pillLabel.Text = string.format("★ OVERDRIVE +50%% LUCK (%.0fs)", remaining)
+			end
+		end
+	end)
+end
+
 local function _initRaidTrackerHud(screenGui: ScreenGui, onLayoutNeeded: (() -> ())?): ()
 	for _, conn in ipairs(_raidTrackerConns) do
 		conn:Disconnect()
@@ -1891,8 +2063,8 @@ local function _initRaidTrackerHud(screenGui: ScreenGui, onLayoutNeeded: (() -> 
 
 	local frame = Instance.new("Frame")
 	frame.Name = "RaidTrackerFrame"
-	frame.Size = UDim2.fromOffset(240, 64)
-	frame.Position = UDim2.new(1, -254, 0, 166)
+	frame.Size = UDim2.fromOffset(240, 54)
+	frame.Position = UDim2.new(1, -254, 0, 152)
 	frame.BackgroundColor3 = UiTheme.COLORS.BG_GLASS
 	frame.BackgroundTransparency = 0.08
 	frame.Visible = false
@@ -2859,6 +3031,7 @@ function MainHud.init(
 			or contractsShell.isVisible()
 			or inspectShowcaseShell.isVisible()
 			or (_fastTravelModal ~= nil and _fastTravelModal.shell.isVisible())
+			or (_droneFusionModal ~= nil and _droneFusionModal.shell.isVisible())
 	end
 
 	local function _openExclusive(target: string): ()
@@ -2876,6 +3049,9 @@ function MainHud.init(
 		inspectShowcaseShell.setVisible(false)
 		if _fastTravelModal then
 			_fastTravelModal.shell.setVisible(false)
+		end
+		if _droneFusionModal then
+			_droneFusionModal.shell.setVisible(false)
 		end
 		if target == "Shop" then
 			shop.open()
@@ -2905,6 +3081,10 @@ function MainHud.init(
 		elseif target == "FastTravel" then
 			if _fastTravelModal then
 				_fastTravelModal.open()
+			end
+		elseif target == "DroneFusion" then
+			if _droneFusionModal then
+				_droneFusionModal.open()
 			end
 		end
 	end
@@ -3749,6 +3929,8 @@ function MainHud.init(
 		end
 	end)
 	_initFastTravelHud(screenGui, _openExclusive)
+	_initDroneFusionHud(screenGui, _openExclusive)
+	_initServerOverdriveHud(screenGui)
 	_initRaidTrackerHud(screenGui, function()
 		if _onViewportResize then
 			_onViewportResize()

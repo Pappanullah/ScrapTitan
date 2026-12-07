@@ -3,14 +3,14 @@ tags: [service, server]
 layer: server
 status: active
 source: src/server/services/RaidRewardService.luau
-loc: 206
+loc: 204
 security_audit: false
 player_removing_cleanup: true
 ---
 
 # RaidRewardService
 
-> **Layer:** Server Service | **Source:** `src/server/services/RaidRewardService.luau` | **LOC:** 206 | **Dashboard:** [[00_Dashboard]]
+> **Layer:** Server Service | **Source:** `src/server/services/RaidRewardService.luau` | **LOC:** 204 | **Dashboard:** [[00_Dashboard]]
 
 ## Security & Lifecycle
 

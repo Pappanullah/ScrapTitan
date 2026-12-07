@@ -3,14 +3,14 @@ tags: [service, server]
 layer: server
 status: active
 source: src/server/services/CompanionDroneService.luau
-loc: 244
+loc: 432
 security_audit: false
 player_removing_cleanup: true
 ---
 
 # CompanionDroneService
 
-> **Layer:** Server Service | **Source:** `src/server/services/CompanionDroneService.luau` | **LOC:** 244 | **Dashboard:** [[00_Dashboard]]
+> **Layer:** Server Service | **Source:** `src/server/services/CompanionDroneService.luau` | **LOC:** 432 | **Dashboard:** [[00_Dashboard]]
 
 ## Security & Lifecycle
 
@@ -21,6 +21,7 @@ player_removing_cleanup: true
 
 - [[CarryService]]
 - [[PlayerDataService]]
+- `Remotes`
 - [[WorldBuilderService]]
 
 ## Referenced By

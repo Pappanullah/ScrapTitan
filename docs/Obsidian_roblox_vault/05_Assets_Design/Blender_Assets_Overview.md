@@ -2,9 +2,9 @@
 tags: [asset, blender, design]
 layer: assets
 status: active
-fbx_count: 122
+fbx_count: 125
 imported_count: 25
-pending_count: 100
+pending_count: 103
 ---
 
 # Blender Assets Overview
@@ -15,10 +15,10 @@ pending_count: 100
 
 | Metric | Count |
 | :--- | ---: |
-| Total `.fbx` Files on Disk | **122** |
-| Mapped in `docs/ASSET_IMPORT_MAP.md` | **125** |
+| Total `.fbx` Files on Disk | **125** |
+| Mapped in `docs/ASSET_IMPORT_MAP.md` | **128** |
 | Imported into Roblox Studio | **25** |
-| Pending Batch Import | **100** |
+| Pending Batch Import | **103** |
 
 ## Asset Import Table
 
@@ -145,7 +145,10 @@ pending_count: 100
 | `HangarShowcaseTerminal.fbx` | `HangarShowcaseTerminal` | [[DockVisualProgressionService]] / [[WorldBuilderService]] | Industrielles Hangar-Showcase-Terminal auf Oktogon-Podest mit Holo-Display, Bedienpult & Spotlights | ? Batch-Import ausstehend (97/122) |
 | `FastTravelTeleporterPad.fbx` | `FastTravelTeleporterPad` | [[WorldBuilderService]] / [[ZoneGameplayService]] | Hexagonaler Schnellreise-Teleporter-Pad mit Energie-Ringen & 3 Pylonen | ? Batch-Import ausstehend (97/122) |
 | `RaidMvpTrophyHolo.fbx` | `RaidMvpTrophyHolo` | [[DockTrophyService]] / [[WorldBuilderService]] | Monumentales Raid-MVP-Trophäen-Podest mit schwebendem Holo-Kronen-Kern & Orbit-Ringen | ? Batch-Import ausstehend (97/122) |
-| `PhaseTwoEnrageCore.fbx` | `PhaseTwoEnrageCore` | [[TitanSpawnerService]] / [[OverloadPhaseService]] | Frakturierter Phase-2-Enrage-Plasmakern mit 4 Kupfer-Kühlrippen & 4 Arc-Streben | ? Batch-Import ausstehend (97/122) |
+| `PhaseTwoEnrageCore.fbx` | `PhaseTwoEnrageCore` | [[TitanSpawnerService]] / [[OverloadPhaseService]] | Frakturierter Phase-2-Enrage-Plasmakern mit 4 Kupfer-Kühlrippen & 4 Arc-Streben | ? Batch-Import ausstehend (100/125) |
+| `PlasmaExoCutterRig.fbx` | `PlasmaExoCutterRig` | [[ToolVisualService]] / `PlayerVisualService` | Kompakter industrieller Plasma-Cutter-Rig mit Zwillings-Energiezellen, Kühlrippen & Plasmadüse | ? Batch-Import ausstehend (100/125) |
+| `FusionDroneCorePod.fbx` | `FusionDroneCorePod` | [[WorldBuilderService]] / `DroneService` | Futuristische Drohnen-Fusionskammer mit Oktagon-Sockel, 3 geschwungenen Armen, Fusionsring & Emitter-Kuppel | ? Batch-Import ausstehend (100/125) |
+| `ServerOverdriveBeacon.fbx` | `ServerOverdriveBeacon` | [[WorldBuilderService]] / `OverdriveService` | Monumentaler 3-Stufen-Energieturm mit Pylon-Streben, 3 gekippten Feldringen & Skybeam-Projektor | ? Batch-Import ausstehend (100/125) |
 | `ReactorOverheatCore.fbx` | `ReactorOverheatCore` | Unmapped | Procedural | Pending Import |
 | `ScrapTitanOverlordBanner.fbx` | `ScrapTitanOverlordBanner` | Unmapped | Procedural | Pending Import |
 | `TitanSalvageCraneHook.fbx` | `TitanSalvageCraneHook` | Unmapped | Procedural | Pending Import |

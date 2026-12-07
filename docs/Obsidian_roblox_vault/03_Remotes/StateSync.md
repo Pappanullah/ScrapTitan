@@ -20,6 +20,7 @@ source: src/shared/network/Remotes.luau
 - [[CombatVfxController]] (`OnClientEvent`)
 - [[ComboBannerHud]] (`OnClientEvent`)
 - [[FeedbackController]] (`OnClientEvent`)
+- [[FtueGuideController]] (`OnClientEvent`)
 - [[GadgetController]] (`OnClientEvent`)
 - [[MainHud]] (`OnClientEvent`)
 - [[MinimapHud]] (`OnClientEvent`)

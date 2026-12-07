@@ -27,6 +27,7 @@ local BossCinematicController = require(ControllersFolder:WaitForChild("BossCine
 local TitanRigAnimator = require(ControllersFolder:WaitForChild("TitanRigAnimator"))
 local BazaarHubAnimator = require(ControllersFolder:WaitForChild("BazaarHubAnimator"))
 local WorldAnimatorController = require(ControllersFolder:WaitForChild("WorldAnimatorController"))
+local FtueGuideController = require(ControllersFolder:WaitForChild("FtueGuideController"))
 local MainHud = require(UIFolder:WaitForChild("MainHud"))
 
 LightingController.init()
@@ -47,6 +48,7 @@ BossCinematicController.init()
 TitanRigAnimator.init()
 BazaarHubAnimator.init()
 WorldAnimatorController.init()
+FtueGuideController.init()
 MainHud.init(function(active: boolean)
 	CutterController.setMobileCutting(active)
 end, function()
@@ -59,7 +61,7 @@ end)
 
 print(
 	string.format(
-		"[ScrapTitan/Client] %s v%s — Overhaul 59/60 Boss Choreography, Fast-Travel VFX, Raid MVP & 100%% PBR bereit.",
+		"[ScrapTitan/Client] %s v%s — Overhaul 61/62 Exo-Cutter Beam VFX, Drone Fusion & FTUE Guide 100%% bereit.",
 		GameInfo.NAME,
 		GameInfo.VERSION
 	)

@@ -3,14 +3,14 @@ tags: [service, server]
 layer: server
 status: active
 source: src/server/services/DockService.luau
-loc: 1262
+loc: 1263
 security_audit: true
 player_removing_cleanup: true
 ---
 
 # DockService
 
-> **Layer:** Server Service | **Source:** `src/server/services/DockService.luau` | **LOC:** 1262 | **Dashboard:** [[00_Dashboard]]
+> **Layer:** Server Service | **Source:** `src/server/services/DockService.luau` | **LOC:** 1263 | **Dashboard:** [[00_Dashboard]]
 
 ## Security & Lifecycle
 

@@ -21,6 +21,7 @@ loc: 625
 - [[CrateRouletteModal]]
 - [[CustomizationModal]]
 - [[DailyRewardModal]]
+- [[DroneFusionModal]]
 - [[EmoteController]]
 - [[FastTravelModal]]
 - [[IndexModal]]

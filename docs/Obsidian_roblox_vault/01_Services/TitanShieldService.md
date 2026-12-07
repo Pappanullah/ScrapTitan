@@ -3,14 +3,14 @@ tags: [service, server]
 layer: server
 status: active
 source: src/server/services/TitanShieldService.luau
-loc: 460
+loc: 484
 security_audit: false
 player_removing_cleanup: true
 ---
 
 # TitanShieldService
 
-> **Layer:** Server Service | **Source:** `src/server/services/TitanShieldService.luau` | **LOC:** 460 | **Dashboard:** [[00_Dashboard]]
+> **Layer:** Server Service | **Source:** `src/server/services/TitanShieldService.luau` | **LOC:** 484 | **Dashboard:** [[00_Dashboard]]
 
 ## Security & Lifecycle
 

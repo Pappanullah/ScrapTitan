@@ -4,9 +4,15 @@ layer: docs
 status: active
 ---
 
-# ScrapTitan Overhaul Log (18–60)
+# ScrapTitan Overhaul Log (18–62)
 
-> Chronological architecture log of AAA Overhauls 18 through 60. Return to [[00_Dashboard]].
+> Chronological architecture log of AAA Overhauls 18 through 62. Return to [[00_Dashboard]].
+
+## Overhaul 61 & 62 — Plasma Exo-Cutter Combat Feel, Drone Fusion Fleet, 0–30s Golden Path, Server Overdrive Spectacle & 125 Blender PBR Assets
+- **Plasma Exo-Cutter Combat Feel:** Added [[ExoCutterVisualService]] and [[CutterBeamFx]] for responsive plasma cutter rig and beam VFX feedback.
+- **Drone Fusion Fleet:** Added [[DroneFusionService]] and [[DroneFusionModal]] wired via [[RequestDroneFusion]] and [[DroneFusionFx]].
+- **0–30s Golden Path & 5-Zone Lighting Clarity:** Added [[FtueGuideController]] for 0–30s onboarding and upgraded 5-zone atmospheric clarity in [[LightingController]].
+- **Server Overdrive Spectacle & 125 Blender PBR Assets:** Added [[ServerOverdriveService]] + [[ServerOverdriveFx]], `O61_SMOKE_PASS` (`25/25`) in [[AdminTestService]], and 3 new Blender PBR assets (`PlasmaExoCutterRig.fbx`, `FusionDroneCorePod.fbx`, `ServerOverdriveBeacon.fbx` — `125` `.fbx` total).
 
 ## Overhaul 59 & 60 — AAA Mesh Polish, Boss Choreography, Co-op Raid MVP, 6-Zone Fast Travel & 122 Blender PBR Assets
 - **AAA Mesh Polish & PBR Auto-Mapping:** Extended [[AssetRegistry]] (`applyIndustrialPbrMaterials` + `alignBottom` / `maxExtent` in `cloneVisual`) and audited `100%` `BillboardGui` `LightInfluence = 0` compliance across world and UI.

@@ -31,7 +31,15 @@ local SalvageService = {}
 local _limiter = SecurityAudit.createLimiter("CutBreakGroup", 4, 3.5)
 local _overdriveLimiter = SecurityAudit.createLimiter("CutterOverdrive", 3, 0.5)
 local _lastCutAt: { [Player]: number } = {}
+local _lastBeamFxAt: { [Player]: number } = {}
 local _overdriveCooldownUntil: { [Player]: number } = {}
+
+local EXO_CUTTER_COLORS: { [number]: Color3 } = {
+	[1] = Color3.fromRGB(0, 225, 255),
+	[2] = Color3.fromRGB(90, 255, 165),
+	[3] = Color3.fromRGB(255, 185, 55),
+	[4] = Color3.fromRGB(210, 95, 255),
+}
 local _overdriveUntil: { [Player]: number } = {}
 local _airborneBoostUntil: { [Player]: number } = {}
 local _aerialChainCount: { [Player]: number } = {}
@@ -347,6 +355,7 @@ end
 
 function SalvageService.recordServerTitanKill(harvesterName: string?): number
 	_serverTitanKills += 1
+	Workspace:SetAttribute("ServerTitanKills", _serverTitanKills)
 	if _serverTitanKills % MONUMENT_KILL_MILESTONE == 0 then
 		local reason = string.format(
 			"%d. Titan besiegt%s",
@@ -850,12 +859,17 @@ function SalvageService.init(): ()
 
 		local now = os.clock()
 		local bossRushActive = Workspace:GetAttribute("BossRushState") == "Active"
+		local droneFusionAttr = player:GetAttribute("DroneFusionTier")
+		local droneFusionTier = if type(droneFusionAttr) == "number" then droneFusionAttr else 0
 		local speedDiv = 1.0
 		if SalvageService.isMonumentBuffActive() then
 			speedDiv *= 1.10
 		end
 		if bossRushActive then
 			speedDiv *= 1.25
+		end
+		if droneFusionTier >= 1 then
+			speedDiv *= (1 + math.min(droneFusionTier, 5) * 0.06)
 		end
 		local effectiveCooldown = (TitanConfig.CUT_COOLDOWN / speedDiv) - 0.05
 		if _lastCutAt[player] and now - _lastCutAt[player] < effectiveCooldown then
@@ -1037,6 +1051,23 @@ function SalvageService.init(): ()
 				SalvageService.triggerSynergyOverdrive("Solo Overload Aerial ×3")
 			end
 
+			local serverOverdriveUntil = Workspace:GetAttribute("ServerOverdriveUntil")
+			local serverOverdriveActive = type(serverOverdriveUntil) == "number"
+				and serverOverdriveUntil > now
+			local serverOverdriveMultAttr = Workspace:GetAttribute("ServerOverdriveMult")
+			local _serverOverdriveMult = if serverOverdriveActive
+					and type(serverOverdriveMultAttr) == "number"
+				then serverOverdriveMultAttr
+				else 1.0
+			if serverOverdriveActive then
+				player:SetAttribute("ServerOverdriveLuckBonus", 0.50)
+			else
+				player:SetAttribute("ServerOverdriveLuckBonus", 0)
+			end
+			if droneFusionTier >= 1 then
+				player:SetAttribute("DroneFusionLuckBonus", math.min(droneFusionTier, 5) * 0.08)
+			end
+
 			if detached then
 				if
 					targetPart:GetAttribute("IsZoneWreck") ~= true
@@ -1051,14 +1082,22 @@ function SalvageService.init(): ()
 							and bossCounterUntilAttr > now
 						then 6
 						else 0
+					local overdriveBonusOrbs = if serverOverdriveActive then 2 else 0
 					local orbPayload: Remotes.LootOrbBurstPayload = {
 						origin = targetPart.Position,
-						count = (if isCrit then 8 else 5) + bossCounterBonusOrbs,
+						count = (if isCrit then 8 else 5)
+							+ bossCounterBonusOrbs
+							+ overdriveBonusOrbs,
 						color = orbColor,
 						cashAmount = (targetPart:GetAttribute("Value") :: number?) or 20,
 						rarityLabel = if isCrit then "KRITISCH" else "SCHROTT",
 					}
 					Remotes.get("LootOrbBurst"):FireClient(player, orbPayload)
+				end
+				if serverOverdriveActive then
+					local partVal = (targetPart:GetAttribute("Value") :: number?) or 20
+					local overdriveCashBonus = math.max(2, math.round(partVal * 0.25))
+					PlayerDataService.addCash(player, overdriveCashBonus)
 				end
 				PlayerDataService.addCombo(player)
 				PlayerDataService.addSeasonXp(player, 12)
@@ -1261,6 +1300,21 @@ function SalvageService.init(): ()
 				aerialChain = aerialChain,
 				isBreach = isBreach,
 			})
+			local lastBeamAt = _lastBeamFxAt[player] or 0
+			if (now - lastBeamAt) >= 0.08 then
+				_lastBeamFxAt[player] = now
+				local exoTierAttr = player:GetAttribute("ExoCutterTier")
+				local exoTier = if type(exoTierAttr) == "number" then exoTierAttr else 1
+				local exoColor = EXO_CUTTER_COLORS[exoTier] or tierDef.beamColor
+				local beamPayload: Remotes.CutterBeamFxPayload = {
+					cutterPlayer = player,
+					targetPos = targetPart.Position,
+					beamColor = exoColor,
+					tier = exoTier,
+					isCrit = isCrit,
+				}
+				Remotes.get("CutterBeamFx"):FireAllClients(beamPayload)
+			end
 		end
 	end)
 
@@ -1268,6 +1322,7 @@ function SalvageService.init(): ()
 		_limiter.clear(player)
 		_overdriveLimiter.clear(player)
 		_lastCutAt[player] = nil
+		_lastBeamFxAt[player] = nil
 		_overdriveCooldownUntil[player] = nil
 		_overdriveUntil[player] = nil
 		_airborneBoostUntil[player] = nil

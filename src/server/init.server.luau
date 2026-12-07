@@ -70,6 +70,9 @@ local FlashDealService = require(ServicesFolder:WaitForChild("FlashDealService")
 local MutationMasteryService = require(ServicesFolder:WaitForChild("MutationMasteryService"))
 local RaidRewardService = require(ServicesFolder:WaitForChild("RaidRewardService"))
 local ZoneFastTravelService = require(ServicesFolder:WaitForChild("ZoneFastTravelService"))
+local ExoCutterVisualService = require(ServicesFolder:WaitForChild("ExoCutterVisualService"))
+local DroneFusionService = require(ServicesFolder:WaitForChild("DroneFusionService"))
+local ServerOverdriveService = require(ServicesFolder:WaitForChild("ServerOverdriveService"))
 
 Remotes.initServer()
 SecurityAudit.init()
@@ -121,6 +124,7 @@ UpgradeService.init()
 SabotageService.init()
 ToolVisualService.init()
 ExoVisualService.init()
+ExoCutterVisualService.init()
 DockTrophyService.init()
 SkillTreeService.setBonusSocketCallback(DockService.refreshBonusSocket)
 SkillTreeService.init()
@@ -140,6 +144,8 @@ LeaderboardService.init()
 HoverboardService.init()
 BountyService.init()
 CompanionDroneService.init()
+DroneFusionService.init()
+ServerOverdriveService.init()
 WeatherService.init()
 AchievementService.init()
 DockSkinService.init()
@@ -156,7 +162,7 @@ MutationMasteryService.init()
 
 print(
 	string.format(
-		"[ScrapTitan/Server] %s v%s — Overhaul 59/60 Boss Raid MVP, 6-Zone Fast Travel & 100%% Escape-Proof Perimeter bereit.",
+		"[ScrapTitan/Server] %s v%s — Overhaul 61/62 Exo-Cutter, Drone Fusion, Server Overdrive & 100%% Escape-Proof Perimeter bereit.",
 		GameInfo.NAME,
 		GameInfo.VERSION
 	)

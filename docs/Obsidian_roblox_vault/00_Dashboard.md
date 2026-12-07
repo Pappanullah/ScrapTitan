@@ -1,7 +1,7 @@
 ---
 tags: [dashboard, overview]
 project: ScrapTitan
-overhaul: 60
+overhaul: 62
 status: active
 ---
 
@@ -13,13 +13,13 @@ status: active
 
 | Metric | Value | Notes |
 | :--- | ---: | :--- |
-| Total `.luau` Source Files | **118** | Includes server/client bootstraps, services, controllers, UI, shared configs & network |
-| Server Services (`01_Services`) | **61** | 32 with [[SecurityAudit]], 46 with `PlayerRemoving` cleanup |
-| Client Controllers & UI (`02_Controllers_UI`) | **34** | 18 Controllers + 16 UI Modules |
-| Network Remotes (`03_Remotes`) | **81** | Declared in `src/shared/network/Remotes.luau` |
+| Total `.luau` Source Files | **124** | Includes server/client bootstraps, services, controllers, UI, shared configs & network |
+| Server Services (`01_Services`) | **64** | 34 with [[SecurityAudit]], 49 with `PlayerRemoving` cleanup |
+| Client Controllers & UI (`02_Controllers_UI`) | **36** | 19 Controllers + 17 UI Modules |
+| Network Remotes (`03_Remotes`) | **85** | Declared in `src/shared/network/Remotes.luau` |
 | Shared Configs (`04_Config_Balancing`) | **19** | Balancing, cosmetics, audio & asset registry |
-| Blender `.fbx` Assets (`05_Assets_Design`) | **122** | 25 imported in Studio, 100 pending batch import |
-| Total Vault Notes | **199** | 100% automated cross-linked knowledge graph |
+| Blender `.fbx` Assets (`05_Assets_Design`) | **125** | 25 imported in Studio, 103 pending batch import |
+| Total Vault Notes | **208** | 100% automated cross-linked knowledge graph |
 
 ## Core Gameplay Loop
 
@@ -43,20 +43,20 @@ flowchart LR
 ## Vault Navigation (All 6 Sections)
 
 ### 1. Server Services (`01_Services/`)
-Core entry points (61 modules, bootstrapped by `src/server/init.server.luau` with 63 requires):
+Core entry points (64 modules, bootstrapped by `src/server/init.server.luau` with 66 requires):
 - **Core Gameplay:** [[TitanSpawnerService]], [[SalvageService]], [[CarryService]], [[DockService]], [[CoreAlarmService]], [[OverloadPhaseService]]
 - **Data & Security:** [[DataService]], [[PlayerDataService]], [[SecurityAudit]], [[AnalyticsService]], [[MonetizationService]]
-- **World & Endgame:** [[WorldBuilderService]], [[WorldZonesService]], [[ZoneGameplayService]], [[ZoneFastTravelService]], [[RaidRewardService]], [[DockVisualProgressionService]], [[ExoVisualService]], [[WorldEventService]], [[ContractService]], [[DockTrophyService]], [[SkillTreeService]], [[RebirthService]]
+- **World & Endgame:** [[WorldBuilderService]], [[WorldZonesService]], [[ZoneGameplayService]], [[ZoneFastTravelService]], [[RaidRewardService]], [[DockVisualProgressionService]], [[ExoVisualService]], [[ExoCutterVisualService]], [[DroneFusionService]], [[ServerOverdriveService]], [[WorldEventService]], [[ContractService]], [[DockTrophyService]], [[SkillTreeService]], [[RebirthService]]
 
 ### 2. Client Controllers & UI (`02_Controllers_UI/`)
-Client runtime (18 controllers + 16 UI modules, bootstrapped by `src/client/init.client.luau` with 21 requires):
-- **Controllers:** [[CutterController]], [[SabotageController]], [[BossCinematicController]], [[AudioEngineController]], [[TitanRigAnimator]], [[BazaarHubAnimator]], [[WorldAnimatorController]]
-- **HUD & Modals:** [[MainHud]], [[UiTheme]], [[ShopModal]], [[SkillTreeModal]], [[QuestAndCodesModal]], [[CustomizationModal]], [[FastTravelModal]], [[MinimapHud]]
+Client runtime (19 controllers + 17 UI modules, bootstrapped by `src/client/init.client.luau` with 22 requires):
+- **Controllers:** [[CutterController]], [[SabotageController]], [[BossCinematicController]], [[AudioEngineController]], [[TitanRigAnimator]], [[BazaarHubAnimator]], [[WorldAnimatorController]], [[FtueGuideController]]
+- **HUD & Modals:** [[MainHud]], [[UiTheme]], [[ShopModal]], [[SkillTreeModal]], [[QuestAndCodesModal]], [[CustomizationModal]], [[FastTravelModal]], [[DroneFusionModal]], [[MinimapHud]]
 
 ### 3. Network Remotes (`03_Remotes/`)
-All **81** RemoteEvents declared in `src/shared/network/Remotes.luau`:
+All **85** RemoteEvents declared in `src/shared/network/Remotes.luau`:
 - **High-Frequency Sync:** [[StateSync]], [[TitanStateSync]], [[CutBreakGroup]], [[CutVfx]], [[DamageNumber]], [[ActionFeed]]
-- **Overhaul 23–60 Remotes:** [[OverloadPhaseState]], [[ContractSync]], [[TitanMutatorSync]], [[TitanCollapseFinisher]], [[TrophyShowcaseSync]], [[LootOrbBurst]], [[RareDropBanner]], [[HangarUpgradeFx]], [[BossTelegraphFx]], [[CoreExtractionCelebration]], [[HangarHypeFx]], [[RaidMvpBanner]], [[RequestFastTravel]], [[FastTravelFx]]
+- **Overhaul 23–62 Remotes:** [[OverloadPhaseState]], [[ContractSync]], [[TitanMutatorSync]], [[TitanCollapseFinisher]], [[TrophyShowcaseSync]], [[LootOrbBurst]], [[RareDropBanner]], [[HangarUpgradeFx]], [[BossTelegraphFx]], [[CoreExtractionCelebration]], [[HangarHypeFx]], [[RaidMvpBanner]], [[RequestFastTravel]], [[FastTravelFx]], [[CutterBeamFx]], [[RequestDroneFusion]], [[DroneFusionFx]], [[ServerOverdriveFx]]
 
 ### 4. Config & Balancing (`04_Config_Balancing/`)
 All **19** shared configuration modules:
@@ -68,5 +68,5 @@ All **19** shared configuration modules:
 - [[Figma_Design_System]] — UI/UX design tokens & Figma frames `01`..`10` (`JuubDfACDqANXvU8ZThQgF`)
 
 ### 6. Overhaul Chronicle
-- [[06_Overhaul_Log]] — Milestones & architectural changes across Overhauls 18–60
+- [[06_Overhaul_Log]] — Milestones & architectural changes across Overhauls 18–62
 

@@ -3,14 +3,14 @@ tags: [service, server]
 layer: server
 status: active
 source: src/server/services/SalvageService.luau
-loc: 1287
+loc: 1340
 security_audit: true
 player_removing_cleanup: true
 ---
 
 # SalvageService
 
-> **Layer:** Server Service | **Source:** `src/server/services/SalvageService.luau` | **LOC:** 1287 | **Dashboard:** [[00_Dashboard]]
+> **Layer:** Server Service | **Source:** `src/server/services/SalvageService.luau` | **LOC:** 1340 | **Dashboard:** [[00_Dashboard]]
 
 ## Security & Lifecycle
 
@@ -50,6 +50,7 @@ player_removing_cleanup: true
 - [[ActionFeed]] (`FireAllClients`)
 - [[AerialBoostState]] (`FireClient`)
 - [[CutFeedback]] (`FireClient`)
+- [[CutterBeamFx]] (`FireAllClients`)
 - [[CutVfx]] (`FireAllClients`)
 - [[DamageNumber]] (`FireClient`)
 - [[LootOrbBurst]] (`FireClient`)

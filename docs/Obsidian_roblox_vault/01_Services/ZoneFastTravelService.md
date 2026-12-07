@@ -3,14 +3,14 @@ tags: [service, server]
 layer: server
 status: active
 source: src/server/services/ZoneFastTravelService.luau
-loc: 265
+loc: 263
 security_audit: true
 player_removing_cleanup: true
 ---
 
 # ZoneFastTravelService
 
-> **Layer:** Server Service | **Source:** `src/server/services/ZoneFastTravelService.luau` | **LOC:** 265 | **Dashboard:** [[00_Dashboard]]
+> **Layer:** Server Service | **Source:** `src/server/services/ZoneFastTravelService.luau` | **LOC:** 263 | **Dashboard:** [[00_Dashboard]]
 
 ## Security & Lifecycle
 

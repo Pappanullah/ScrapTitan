@@ -3,12 +3,12 @@ tags: [client, ui]
 layer: client
 status: active
 source: src/client/ui/MainHud.luau
-loc: 6846
+loc: 7032
 ---
 
 # MainHud
 
-> **Layer:** Client UI Module | **Source:** `src/client/ui/MainHud.luau` | **LOC:** 6846 | **Dashboard:** [[00_Dashboard]]
+> **Layer:** Client UI Module | **Source:** `src/client/ui/MainHud.luau` | **LOC:** 7032 | **Dashboard:** [[00_Dashboard]]
 
 ## Dependencies (`require`)
 
@@ -17,6 +17,7 @@ loc: 6846
 - [[CrateRouletteModal]]
 - [[CustomizationModal]]
 - [[DailyRewardModal]]
+- [[DroneFusionModal]]
 - [[FastTravelModal]]
 - [[GadgetConfig]]
 - [[IndexModal]]

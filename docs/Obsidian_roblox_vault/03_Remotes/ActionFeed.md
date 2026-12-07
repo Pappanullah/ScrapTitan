@@ -21,6 +21,7 @@ source: src/shared/network/Remotes.luau
 - [[OverloadPhaseService]] (`FireAllClients`)
 - [[PitRailgunService]] (`FireAllClients`)
 - [[SalvageService]] (`FireAllClients`)
+- [[ServerOverdriveService]] (`FireAllClients`)
 - [[SupplyDropService]] (`FireAllClients`)
 - [[TitanBossAttackService]] (`FireAllClients`)
 - [[TitanShieldService]] (`FireAllClients`)

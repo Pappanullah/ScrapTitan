@@ -455,6 +455,29 @@ export type FastTravelFxPayload = {
 	accentColor: Color3,
 }
 
+export type CutterBeamFxPayload = {
+	cutterPlayer: Player,
+	targetPos: Vector3,
+	beamColor: Color3,
+	tier: number,
+	isCrit: boolean?,
+}
+
+export type DroneFusionFxPayload = {
+	player: Player,
+	tier: number,
+	tierName: string,
+	accentColor: Color3,
+	position: Vector3,
+}
+
+export type ServerOverdriveFxPayload = {
+	active: boolean,
+	activatorName: string,
+	remainingSeconds: number,
+	beaconPos: Vector3,
+}
+
 local REMOTE_NAMES: { string } = {
 	"CutBreakGroup",
 	"PickupScrap",
@@ -537,6 +560,10 @@ local REMOTE_NAMES: { string } = {
 	"RaidMvpBanner",
 	"RequestFastTravel",
 	"FastTravelFx",
+	"CutterBeamFx",
+	"RequestDroneFusion",
+	"DroneFusionFx",
+	"ServerOverdriveFx",
 }
 
 local Remotes = {}
