@@ -6,7 +6,7 @@ Sobald ein Modell in Roblox Studio unter **`ReplicatedStorage.Assets`** mit dem 
 **Studio-Import-Fortschritt:** `? Importiert (25/122)` � `? Batch-Import ausstehend (97/122)`  
 **Verifiziertes Live-Inventar (`ReplicatedStorage/Assets`, 25/119):** `AcidPipeSegment`, `BlackMarketBooth`, `CoreAbyssal`, `CoreStandard`, `Cutter_T1_RustTorch`, `Cutter_T3_LaserLance`, `Cutter_T5_AbyssalReaper`, `DockControlConsole`, `DockCraneBoom`, `IndustrialFan`, `MarketNpcBot`, `PlasmaCutterTool`, `PlayerDockPlatform`, `ScrapCoil`, `ScrapCrawler`, `ScrapFuelPod`, `ScrapPlate`, `SmokestackTower`, `TitanHeadChest`, `TitanHead_MK1_Krake`, `TitanHead_MK2_Engel`, `TitanHead_MK3_Abyssal`, `Turret_StunLaser`, `Turret_TripLaserPylon`, `ZiplinePylon`.
 
-## 1:1 Mapping-Tabelle (125 `.fbx`-Dateien)
+## 1:1 Mapping-Tabelle (128 `.fbx`-Dateien)
 
 | `.fbx`-Datei (`assets/blender/exports/`) | Name unter `ReplicatedStorage.Assets` | Verwendet von | Prozeduraler Fallback | Studio-Import-Status |
 | :--- | :--- | :--- | :--- | :--- |
@@ -144,8 +144,11 @@ Sobald ein Modell in Roblox Studio unter **`ReplicatedStorage.Assets`** mit dem 
 | `PlasmaExoCutterRig.fbx` | `PlasmaExoCutterRig` | `ToolVisualService` / `PlayerVisualService` | Kompakter industrieller Plasma-Cutter-Rig mit Zwillings-Energiezellen, Kühlrippen & Plasmadüse | ? Batch-Import ausstehend (100/125) |
 | `FusionDroneCorePod.fbx` | `FusionDroneCorePod` | `WorldBuilderService` / `DroneService` | Futuristische Drohnen-Fusionskammer mit Oktagon-Sockel, 3 geschwungenen Armen, Fusionsring & Emitter-Kuppel | ? Batch-Import ausstehend (100/125) |
 | `ServerOverdriveBeacon.fbx` | `ServerOverdriveBeacon` | `WorldBuilderService` / `OverdriveService` | Monumentaler 3-Stufen-Energieturm mit Pylon-Streben, 3 gekippten Feldringen & Skybeam-Projektor | ? Batch-Import ausstehend (100/125) |
+| `ZoneExtractionPodRig.fbx` | `ZoneExtractionPodRig` | `ZoneGameplayService` / `WorldBuilderService` | Gepanzerte Extraktionskapsel auf Oktagon-Plattform mit 4 Hydraulikbeinen, offener Ladebucht, Plasmakern, 2 Warn-Beacons & Uplift-Emitter-Ring | ? Batch-Import ausstehend (103/128) |
+| `TitanArmorPlateDebris.fbx` | `TitanArmorPlateDebris` | `TitanSpawnerService` / `WorldBuilderService` | Abgescherte abgeschrägte Titan-Panzerplatte mit Mehrschicht-Stahlhülle, Verstärkungsrippen, Nieten, Bruchkanten & glühender Schnittkante | ? Batch-Import ausstehend (103/128) |
+| `ServerBountyHoloBoard.fbx` | `ServerBountyHoloBoard` | `WorldBuilderService` / `BazaarService` | Monumentales Bounty-Hologramm-Terminal mit schwerem Sockel, gebogenem Stahlrahmen, 2 Antennen-Pylonen & Holo-Emitter-Projektor | ? Batch-Import ausstehend (103/128) |
 
-## Prioritized Studio Bulk-Import Checklist (100/125 ausstehend)
+## Prioritized Studio Bulk-Import Checklist (103/128 ausstehend)
 
 Alle `.fbx`-Dateien aus `assets/blender/exports/` per Drag-and-Drop in den Roblox Studio **Asset Manager / 3D Importer** ziehen und als `Model` unter **`ReplicatedStorage/Assets`** mit dem exakten Zielnamen (ohne `.fbx`) ablegen:
 
@@ -262,6 +265,9 @@ Alle `.fbx`-Dateien aus `assets/blender/exports/` per Drag-and-Drop in den Roblo
 | `PlasmaExoCutterRig.fbx` | `PlasmaExoCutterRig` |
 | `FusionDroneCorePod.fbx` | `FusionDroneCorePod` |
 | `ServerOverdriveBeacon.fbx` | `ServerOverdriveBeacon` |
+| `ZoneExtractionPodRig.fbx` | `ZoneExtractionPodRig` |
+| `TitanArmorPlateDebris.fbx` | `TitanArmorPlateDebris` |
+| `ServerBountyHoloBoard.fbx` | `ServerBountyHoloBoard` |
 
 ## Studio-Import-Checkliste (Roblox 3D Importer)
 1. **Ordner anlegen:** In `ReplicatedStorage` einen `Folder` namens **`Assets`** erstellen.

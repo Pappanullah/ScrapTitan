@@ -3,14 +3,14 @@ tags: [service, server]
 layer: server
 status: active
 source: src/server/services/AdminTestService.luau
-loc: 1322
+loc: 1362
 security_audit: false
 player_removing_cleanup: false
 ---
 
 # AdminTestService
 
-> **Layer:** Server Service | **Source:** `src/server/services/AdminTestService.luau` | **LOC:** 1322 | **Dashboard:** [[00_Dashboard]]
+> **Layer:** Server Service | **Source:** `src/server/services/AdminTestService.luau` | **LOC:** 1362 | **Dashboard:** [[00_Dashboard]]
 
 ## Security & Lifecycle
 
@@ -31,6 +31,7 @@ player_removing_cleanup: false
 - [[DroneFusionService]]
 - [[ExoCutterVisualService]]
 - [[ExoVisualService]]
+- [[ExtractionRiskService]]
 - [[FinisherChainService]]
 - [[FlashDealService]]
 - [[MutationMasteryService]]
@@ -40,6 +41,7 @@ player_removing_cleanup: false
 - [[RebirthService]]
 - `Remotes`
 - [[SalvageService]]
+- [[ServerBountyService]]
 - [[ServerOverdriveService]]
 - [[TitanBossAttackService]]
 - [[TitanConfig]]

@@ -73,6 +73,8 @@ local ZoneFastTravelService = require(ServicesFolder:WaitForChild("ZoneFastTrave
 local ExoCutterVisualService = require(ServicesFolder:WaitForChild("ExoCutterVisualService"))
 local DroneFusionService = require(ServicesFolder:WaitForChild("DroneFusionService"))
 local ServerOverdriveService = require(ServicesFolder:WaitForChild("ServerOverdriveService"))
+local ExtractionRiskService = require(ServicesFolder:WaitForChild("ExtractionRiskService"))
+local ServerBountyService = require(ServicesFolder:WaitForChild("ServerBountyService"))
 
 Remotes.initServer()
 SecurityAudit.init()
@@ -159,10 +161,17 @@ BossRushService.init()
 FinisherChainService.init()
 FlashDealService.init()
 MutationMasteryService.init()
+ExtractionRiskService.init()
+ServerBountyService.init()
+ExtractionRiskService.setOnExtractedCallback(function(player: Player, payout: number)
+	ServerBountyService.recordProgress("VolatileExtractor", payout, player)
+end)
+SalvageService.setOnVolatileCargoCallback(ExtractionRiskService.addVolatileCargo)
+SalvageService.setOnBountyProgressCallback(ServerBountyService.recordProgress)
 
 print(
 	string.format(
-		"[ScrapTitan/Server] %s v%s — Overhaul 61/62 Exo-Cutter, Drone Fusion, Server Overdrive & 100%% Escape-Proof Perimeter bereit.",
+		"[ScrapTitan/Server] %s v%s — Overhaul 63/64 Extraction Risk, Server Bounties, Armor Shear & Squad-Link 100%% bereit.",
 		GameInfo.NAME,
 		GameInfo.VERSION
 	)

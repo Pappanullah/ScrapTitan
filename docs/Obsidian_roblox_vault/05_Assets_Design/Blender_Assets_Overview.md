@@ -2,9 +2,9 @@
 tags: [asset, blender, design]
 layer: assets
 status: active
-fbx_count: 125
+fbx_count: 128
 imported_count: 25
-pending_count: 103
+pending_count: 106
 ---
 
 # Blender Assets Overview
@@ -15,10 +15,10 @@ pending_count: 103
 
 | Metric | Count |
 | :--- | ---: |
-| Total `.fbx` Files on Disk | **125** |
-| Mapped in `docs/ASSET_IMPORT_MAP.md` | **128** |
+| Total `.fbx` Files on Disk | **128** |
+| Mapped in `docs/ASSET_IMPORT_MAP.md` | **131** |
 | Imported into Roblox Studio | **25** |
-| Pending Batch Import | **103** |
+| Pending Batch Import | **106** |
 
 ## Asset Import Table
 
@@ -149,6 +149,9 @@ pending_count: 103
 | `PlasmaExoCutterRig.fbx` | `PlasmaExoCutterRig` | [[ToolVisualService]] / `PlayerVisualService` | Kompakter industrieller Plasma-Cutter-Rig mit Zwillings-Energiezellen, Kühlrippen & Plasmadüse | ? Batch-Import ausstehend (100/125) |
 | `FusionDroneCorePod.fbx` | `FusionDroneCorePod` | [[WorldBuilderService]] / `DroneService` | Futuristische Drohnen-Fusionskammer mit Oktagon-Sockel, 3 geschwungenen Armen, Fusionsring & Emitter-Kuppel | ? Batch-Import ausstehend (100/125) |
 | `ServerOverdriveBeacon.fbx` | `ServerOverdriveBeacon` | [[WorldBuilderService]] / `OverdriveService` | Monumentaler 3-Stufen-Energieturm mit Pylon-Streben, 3 gekippten Feldringen & Skybeam-Projektor | ? Batch-Import ausstehend (100/125) |
+| `ZoneExtractionPodRig.fbx` | `ZoneExtractionPodRig` | [[ZoneGameplayService]] / [[WorldBuilderService]] | Gepanzerte Extraktionskapsel auf Oktagon-Plattform mit 4 Hydraulikbeinen, offener Ladebucht, Plasmakern, 2 Warn-Beacons & Uplift-Emitter-Ring | ? Batch-Import ausstehend (103/128) |
+| `TitanArmorPlateDebris.fbx` | `TitanArmorPlateDebris` | [[TitanSpawnerService]] / [[WorldBuilderService]] | Abgescherte abgeschrägte Titan-Panzerplatte mit Mehrschicht-Stahlhülle, Verstärkungsrippen, Nieten, Bruchkanten & glühender Schnittkante | ? Batch-Import ausstehend (103/128) |
+| `ServerBountyHoloBoard.fbx` | `ServerBountyHoloBoard` | [[WorldBuilderService]] / `BazaarService` | Monumentales Bounty-Hologramm-Terminal mit schwerem Sockel, gebogenem Stahlrahmen, 2 Antennen-Pylonen & Holo-Emitter-Projektor | ? Batch-Import ausstehend (103/128) |
 | `ReactorOverheatCore.fbx` | `ReactorOverheatCore` | Unmapped | Procedural | Pending Import |
 | `ScrapTitanOverlordBanner.fbx` | `ScrapTitanOverlordBanner` | Unmapped | Procedural | Pending Import |
 | `TitanSalvageCraneHook.fbx` | `TitanSalvageCraneHook` | Unmapped | Procedural | Pending Import |

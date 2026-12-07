@@ -4,9 +4,15 @@ layer: docs
 status: active
 ---
 
-# ScrapTitan Overhaul Log (18–62)
+# ScrapTitan Overhaul Log (18–64)
 
-> Chronological architecture log of AAA Overhauls 18 through 62. Return to [[00_Dashboard]].
+> Chronological architecture log of AAA Overhauls 18 through 64. Return to [[00_Dashboard]].
+
+## Overhaul 63 & 64 — Volatile Extraction Greed Engine, Armor-Shear Destruction, Live Server Bounties, Squad-Link, 14-Check QA Fortress & 128 Blender PBR Assets
+- **Volatile Extraction Greed Engine:** Added [[ExtractionRiskService]] (3D `VolatileCargoTank`, 4 `ZoneExtractionPods`, [[ExtractionJackpotFx]]) and `VolatileCargoChip` in [[MainHud]].
+- **Live Server Bounties & Squad-Link:** Added [[ServerBountyService]] (`ServerBountyBoardStation`, [[ServerBountySync]], `ServerBountyChip` in [[MainHud]]) and [[SquadLinkFx]] co-op tether VFX.
+- **Armor-Shear Destruction & Speedline Juice:** Added [[ArmorShearFx]], [[TitanCollapseFx]], and `SpeedlineVfx` (`MAX_SPEEDLINE_BARS = 12`) in [[CombatVfxController]].
+- **14-Check QA Fortress & 128 Blender PBR Assets:** Expanded `tests/run_all.luau` to 14 checks (Checks 12–14: `Packages.Trove`, `UiTheme.COLORS.*`, tofu-box glyph whitelist), added `O63_SMOKE_PASS` (`26/26`) in [[AdminTestService]], and added 3 Blender PBR assets (`ZoneExtractionPodRig.fbx`, `TitanArmorPlateDebris.fbx`, `ServerBountyHoloBoard.fbx` — `128` `.fbx` total).
 
 ## Overhaul 61 & 62 — Plasma Exo-Cutter Combat Feel, Drone Fusion Fleet, 0–30s Golden Path, Server Overdrive Spectacle & 125 Blender PBR Assets
 - **Plasma Exo-Cutter Combat Feel:** Added [[ExoCutterVisualService]] and [[CutterBeamFx]] for responsive plasma cutter rig and beam VFX feedback.

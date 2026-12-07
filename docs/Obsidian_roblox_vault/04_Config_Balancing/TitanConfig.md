@@ -33,6 +33,7 @@ loc: 276
 - [[PlayerDataService]]
 - [[SabotageService]]
 - [[SalvageService]]
+- [[ServerBountyService]]
 - [[ServerOverdriveService]]
 - [[TitanBossAttackService]]
 - [[TitanShieldService]]

@@ -221,6 +221,39 @@ function FeedbackController.playHypeFanfare(): ()
 	end)
 end
 
+function FeedbackController.playArmorShearSfx(isWeakpoint: boolean): ()
+	if _localPlayer:GetAttribute("MuteAudio") == true then
+		return
+	end
+	_playRawSfx("rbxasset://sounds/swoosh.wav", 0.5, if isWeakpoint then 1.65 else 1.35)
+	_playRawSfx(
+		"rbxasset://sounds/collide.wav",
+		if isWeakpoint then 0.65 else 0.52,
+		if isWeakpoint then 1.35 else 1.05
+	)
+	if isWeakpoint then
+		task.delay(0.04, function()
+			_playRawSfx("rbxasset://sounds/electronicpingshort.wav", 0.48, 1.55)
+		end)
+	end
+end
+
+function FeedbackController.playExtractionJackpotSfx(): ()
+	if _localPlayer:GetAttribute("MuteAudio") == true then
+		return
+	end
+	_playRawSfx("rbxasset://sounds/electronicpingshort.wav", 0.5, 1.05)
+	task.delay(0.08, function()
+		_playRawSfx("rbxasset://sounds/electronicpingshort.wav", 0.56, 1.32)
+	end)
+	task.delay(0.16, function()
+		_playRawSfx("rbxasset://sounds/electronicpingshort.wav", 0.62, 1.6)
+	end)
+	task.delay(0.25, function()
+		_playRawSfx("rbxasset://sounds/electronicpingshort.wav", 0.68, 1.95)
+	end)
+end
+
 function FeedbackController.triggerHazardDeathFeedback(kind: string): ()
 	FeedbackController.shake(1.35, 0.75)
 	FeedbackController.impactPunch(1.8)

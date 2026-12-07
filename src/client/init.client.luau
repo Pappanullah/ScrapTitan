@@ -61,7 +61,7 @@ end)
 
 print(
 	string.format(
-		"[ScrapTitan/Client] %s v%s — Overhaul 61/62 Exo-Cutter Beam VFX, Drone Fusion & FTUE Guide 100%% bereit.",
+		"[ScrapTitan/Client] %s v%s — Overhaul 63/64 Armor Shear, Squad-Link, Extraction Risk & Server Bounties 100%% bereit.",
 		GameInfo.NAME,
 		GameInfo.VERSION
 	)

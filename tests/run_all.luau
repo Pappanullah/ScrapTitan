@@ -766,6 +766,141 @@ do
 	end
 end
 
+-- 12. 0 occurrences of ReplicatedStorage.Packages.Trove or Packages.Trove in src/**/*.luau
+do
+	local checkName = "12. 0 Packages.Trove references"
+	local hits: { string } = {}
+	for _, path in luauFiles do
+		local content = fs.readFile(path)
+		if
+			string.find(content, "ReplicatedStorage.Packages.Trove", 1, true) ~= nil
+			or string.find(content, "Packages.Trove", 1, true) ~= nil
+		then
+			table.insert(hits, path)
+		end
+	end
+	if #hits > 0 then
+		recordFail(
+			checkName,
+			string.format(
+				"%d file(s) reference Packages.Trove: %s",
+				#hits,
+				table.concat(hits, ", ")
+			)
+		)
+	else
+		recordPass(
+			checkName,
+			string.format("0 Packages.Trove occurrences across %d files", #luauFiles)
+		)
+	end
+end
+
+-- 13. UiTheme.COLORS.* token validator across src/client/**/*.luau
+local clientLuauFiles: { string } = {}
+collectLuauFiles("src/client", clientLuauFiles)
+
+do
+	local checkName = "13. UiTheme.COLORS.* token validator"
+	local uiThemePath = "src/client/ui/UiTheme.luau"
+	if not fs.isFile(uiThemePath) then
+		recordFail(checkName, "Missing " .. uiThemePath)
+	else
+		local themeSrc = fs.readFile(uiThemePath)
+		local colorsBlock =
+			string.match(themeSrc, "UiTheme%.COLORS%s*=%s*table%.freeze%({(.-)}%)")
+		if not colorsBlock then
+			recordFail(checkName, "Could not parse UiTheme.COLORS block")
+		else
+			local validColors: { [string]: boolean } = {}
+			local validColorCount = 0
+			for key in string.gmatch(colorsBlock, "([%w_]+)%s*=%s*Color3%.") do
+				if not validColors[key] then
+					validColors[key] = true
+					validColorCount += 1
+				end
+			end
+
+			local badRefs: { string } = {}
+			local checkedRefs = 0
+			for _, path in clientLuauFiles do
+				local src = fs.readFile(path)
+				local lineNum = 0
+				for rawLine in string.gmatch(src .. "\n", "([^\r\n]*)\r?\n") do
+					lineNum += 1
+					local codePart = string.match(rawLine, "^(.-)%-%-.*$") or rawLine
+					for token in string.gmatch(codePart, "UiTheme%.COLORS%.([%w_]+)") do
+						checkedRefs += 1
+						if not validColors[token] then
+							table.insert(
+								badRefs,
+								string.format("%s:%d (UiTheme.COLORS.%s)", path, lineNum, token)
+							)
+						end
+					end
+				end
+			end
+
+			if validColorCount == 0 then
+				recordFail(checkName, "No keys parsed from UiTheme.COLORS")
+			elseif #badRefs > 0 then
+				recordFail(
+					checkName,
+					string.format(
+						"%d invalid UiTheme.COLORS token(s): %s",
+						#badRefs,
+						table.concat(badRefs, ", ")
+					)
+				)
+			else
+				recordPass(
+					checkName,
+					string.format(
+						"All %d UiTheme.COLORS.* refs valid across %d client files (%d palette keys)",
+						checkedRefs,
+						#clientLuauFiles,
+						validColorCount
+					)
+				)
+			end
+		end
+	end
+end
+
+-- 14. 0 forbidden tofu-box glyphs in src/client/**/*.luau
+do
+	local checkName = "14. 0 forbidden tofu-box glyphs in src/client/"
+	local forbiddenGlyphs = { "⬢", "✦", "✕", "🏆", "🔒", "🔥", "💀" }
+	local hits: { string } = {}
+	for _, path in clientLuauFiles do
+		local src = fs.readFile(path)
+		local lineNum = 0
+		for rawLine in string.gmatch(src .. "\n", "([^\r\n]*)\r?\n") do
+			lineNum += 1
+			for _, glyph in forbiddenGlyphs do
+				if string.find(rawLine, glyph, 1, true) ~= nil then
+					table.insert(hits, string.format("%s:%d (%s)", path, lineNum, glyph))
+				end
+			end
+		end
+	end
+	if #hits > 0 then
+		recordFail(
+			checkName,
+			string.format(
+				"%d forbidden glyph(s) found: %s",
+				#hits,
+				table.concat(hits, ", ")
+			)
+		)
+	else
+		recordPass(
+			checkName,
+			string.format("0 forbidden glyphs across %d client files", #clientLuauFiles)
+		)
+	end
+end
+
 stdio.write(string.format("\nSummary: %d passed, %d failed\n", passed, failed))
 if failed > 0 then
 	process.exit(1)

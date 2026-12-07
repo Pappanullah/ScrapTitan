@@ -3,14 +3,14 @@ tags: [service, server]
 layer: server
 status: active
 source: src/server/services/ExoCutterVisualService.luau
-loc: 427
+loc: 432
 security_audit: false
 player_removing_cleanup: true
 ---
 
 # ExoCutterVisualService
 
-> **Layer:** Server Service | **Source:** `src/server/services/ExoCutterVisualService.luau` | **LOC:** 427 | **Dashboard:** [[00_Dashboard]]
+> **Layer:** Server Service | **Source:** `src/server/services/ExoCutterVisualService.luau` | **LOC:** 432 | **Dashboard:** [[00_Dashboard]]
 
 ## Security & Lifecycle
 

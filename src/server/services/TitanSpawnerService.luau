@@ -1456,6 +1456,13 @@ function TitanSpawnerService.damagePart(
 				harvesterName = player.DisplayName,
 			}
 			Remotes.get("TitanCollapseFinisher"):FireAllClients(finisherPayload)
+			local collapseFxPayload: Remotes.TitanCollapseFxPayload = {
+				position = TitanConfig.PIT_CENTER,
+				titanName = _currentClass.displayName,
+				tier = _currentClass.tier,
+				accentColor = _currentClass.accentColor,
+			}
+			Remotes.get("TitanCollapseFx"):FireAllClients(collapseFxPayload)
 			_fireTitanAnimEvent("CollapseFinisher", finisherDuration, 1.0, nil)
 
 			local mut = MutationConfig.roll(_getPlayerLuck(player), _currentClass.minCoreMutation)

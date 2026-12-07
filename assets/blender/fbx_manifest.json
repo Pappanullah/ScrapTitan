@@ -367,6 +367,10 @@
                                      "sha256":  "9bb6dac53868c708caea86d7a9e8c2872e62029673bf776630647eb855f0d306",
                                      "assetId":  "92120918671326"
                                  },
+    "ServerBountyHoloBoard":  {
+                                  "sha256":  "399757188318724916454e7eb5e21aa70b103c3f8478ac2caa5ba757c09333f6",
+                                  "assetId":  "120531274239339"
+                              },
     "ServerOverdriveBeacon":  {
                                   "sha256":  "5f54d60030c072971ba6af454ce44db09786b1ae425f8c11996c997924169d2d",
                                   "assetId":  "96312506396143"
@@ -399,6 +403,10 @@
                                  "sha256":  "0ebe4e394df1d08594f63c064c6fb8e7d8873bca3799ea2e55fe816023a95fd6",
                                  "assetId":  "106243202054265"
                              },
+    "TitanArmorPlateDebris":  {
+                                  "sha256":  "5d4c59d73fc8cf9808d53c6015f0c013af31e5c268cf9f9dfd61168ba2917a79",
+                                  "assetId":  "107713200420772"
+                              },
     "TitanCoolingTower":  {
                               "sha256":  "078a0b1b3777b8d26f32cd694eb83f0f8c34b7e9b810c5efd19cf4a2ccb8669c",
                               "assetId":  "93305461764438"
@@ -495,6 +503,10 @@
                          "sha256":  "4366668b30330eeefbc147cd56adee949a96f680fcaa3570634f4c5d4da8ed76",
                          "assetId":  "82520498268742"
                      },
+    "ZoneExtractionPodRig":  {
+                                 "sha256":  "453fa39e6594e933dd3d0e61fdf46c45aa8a2ee599ba7977b3c3e02d00443be2",
+                                 "assetId":  "108947203707736"
+                             },
     "ZonePortalArchway":  {
                               "sha256":  "0d1e067af9f66a0b25913256488f502043cb44a88309ae131c3568972ff007cd",
                               "assetId":  "93790037802886"

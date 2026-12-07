@@ -3,12 +3,12 @@ tags: [client, controller]
 layer: client
 status: active
 source: src/client/controllers/FeedbackController.luau
-loc: 629
+loc: 662
 ---
 
 # FeedbackController
 
-> **Layer:** Client Controller | **Source:** `src/client/controllers/FeedbackController.luau` | **LOC:** 629 | **Dashboard:** [[00_Dashboard]]
+> **Layer:** Client Controller | **Source:** `src/client/controllers/FeedbackController.luau` | **LOC:** 662 | **Dashboard:** [[00_Dashboard]]
 
 ## Dependencies (`require`)
 
@@ -58,6 +58,8 @@ loc: 629
 - `FeedbackController.playBossTelegraphSiren()`
 - `FeedbackController.playCounterWindowPunch()`
 - `FeedbackController.playHypeFanfare()`
+- `FeedbackController.playArmorShearSfx()`
+- `FeedbackController.playExtractionJackpotSfx()`
 - `FeedbackController.triggerHazardDeathFeedback()`
 - `FeedbackController.shake()`
 - `FeedbackController.flashPart()`

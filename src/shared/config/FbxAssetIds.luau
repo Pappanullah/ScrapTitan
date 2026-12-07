@@ -96,6 +96,7 @@ FbxAssetIds.IDS = table.freeze({
 	ScrapTitanCenturyCore = 134830050308588,
 	ScrapTitanMonumentStatue = 76144623932533,
 	ScrapTitanOverlordBanner = 92120918671326,
+	ServerBountyHoloBoard = 120531274239339,
 	ServerOverdriveBeacon = 96312506396143,
 	SmokestackTower = 129800172351142,
 	SolarEclipseDish = 111917857455213,
@@ -104,6 +105,7 @@ FbxAssetIds.IDS = table.freeze({
 	SteamGeyserNozzle = 85881656306484,
 	TelemetryHoloProjector = 135988277087431,
 	TitanAbyssalPauldron = 106243202054265,
+	TitanArmorPlateDebris = 107713200420772,
 	TitanCoolingTower = 93305461764438,
 	TitanCoreExtractionPod = 96217745480515,
 	TitanDebrisCrusher = 121997068525109,
@@ -128,6 +130,7 @@ FbxAssetIds.IDS = table.freeze({
 	Turret_TripLaserPylon = 129494549867533,
 	ZiplineAnchorRig = 117894058474761,
 	ZiplinePylon = 82520498268742,
+	ZoneExtractionPodRig = 108947203707736,
 	ZonePortalArchway = 93790037802886,
 })
 

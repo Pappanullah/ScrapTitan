@@ -3,12 +3,12 @@ tags: [client, controller]
 layer: client
 status: active
 source: src/client/controllers/CutterController.luau
-loc: 369
+loc: 371
 ---
 
 # CutterController
 
-> **Layer:** Client Controller | **Source:** `src/client/controllers/CutterController.luau` | **LOC:** 369 | **Dashboard:** [[00_Dashboard]]
+> **Layer:** Client Controller | **Source:** `src/client/controllers/CutterController.luau` | **LOC:** 371 | **Dashboard:** [[00_Dashboard]]
 
 ## Dependencies (`require`)
 

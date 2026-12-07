@@ -478,6 +478,45 @@ export type ServerOverdriveFxPayload = {
 	beaconPos: Vector3,
 }
 
+export type ArmorShearFxPayload = {
+	position: Vector3,
+	normal: Vector3,
+	accentColor: Color3,
+	isWeakpoint: boolean,
+	plateCount: number,
+}
+
+export type TitanCollapseFxPayload = {
+	position: Vector3,
+	titanName: string,
+	tier: number,
+	accentColor: Color3,
+}
+
+export type ExtractionJackpotFxPayload = {
+	player: Player,
+	amount: number,
+	multiplier: number,
+	position: Vector3,
+}
+
+export type ServerBountySyncPayload = {
+	id: string,
+	title: string,
+	progress: number,
+	target: number,
+	rewardCash: number,
+	remainingSeconds: number,
+	completed: boolean,
+}
+
+export type SquadLinkFxPayload = {
+	playerA: Player,
+	playerB: Player,
+	accentColor: Color3,
+	duration: number,
+}
+
 local REMOTE_NAMES: { string } = {
 	"CutBreakGroup",
 	"PickupScrap",
@@ -564,6 +603,11 @@ local REMOTE_NAMES: { string } = {
 	"RequestDroneFusion",
 	"DroneFusionFx",
 	"ServerOverdriveFx",
+	"ArmorShearFx",
+	"TitanCollapseFx",
+	"ExtractionJackpotFx",
+	"ServerBountySync",
+	"SquadLinkFx",
 }
 
 local Remotes = {}

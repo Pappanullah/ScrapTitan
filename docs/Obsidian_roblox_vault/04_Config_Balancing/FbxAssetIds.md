@@ -3,12 +3,12 @@ tags: [config, balancing]
 layer: shared
 status: active
 source: src/shared/config/FbxAssetIds.luau
-loc: 135
+loc: 138
 ---
 
 # FbxAssetIds
 
-> **Layer:** Shared Config / Balancing | **Source:** `src/shared/config/FbxAssetIds.luau` | **LOC:** 135 | **Dashboard:** [[00_Dashboard]]
+> **Layer:** Shared Config / Balancing | **Source:** `src/shared/config/FbxAssetIds.luau` | **LOC:** 138 | **Dashboard:** [[00_Dashboard]]
 
 ## Dependencies (`require`)
 

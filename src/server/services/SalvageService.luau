@@ -70,6 +70,27 @@ local MONUMENT_KILL_MILESTONE = 3
 local _monumentBuffUntil = 0
 local _monumentBuffToken = 0
 local _serverTitanKills = 0
+local _lastTitanCutPlayer: Player? = nil
+local _lastTitanCutAt = 0
+local _squadLinkLastFxAt: { [string]: number } = {}
+local _onVolatileCargo: ((player: Player, baseAmount: number, zoneId: string?) -> ())? = nil
+local _onBountyProgress: ((kind: string, amount: number, contributor: Player?) -> ())? = nil
+
+function SalvageService.setOnVolatileCargoCallback(fn: (
+	player: Player,
+	baseAmount: number,
+	zoneId: string?
+) -> ()): ()
+	_onVolatileCargo = fn
+end
+
+function SalvageService.setOnBountyProgressCallback(fn: (
+	kind: string,
+	amount: number,
+	contributor: Player?
+) -> ()): ()
+	_onBountyProgress = fn
+end
 
 local function _setSteamManifoldState(mode: "Idle" | "Overdrive"): ()
 	if type((WorldBuilderService :: any).setSteamManifoldState) == "function" then
@@ -1029,8 +1050,36 @@ function SalvageService.init(): ()
 			if type(bossCounterUntilAttr) == "number" and bossCounterUntilAttr > now then
 				damage *= 2.5
 			end
+			if
+				_lastTitanCutPlayer ~= nil
+				and _lastTitanCutPlayer ~= player
+				and _lastTitanCutPlayer.Parent == Players
+				and (now - _lastTitanCutAt) <= 4.0
+			then
+				damage *= 1.25
+				local otherPlayer = _lastTitanCutPlayer :: Player
+				local aId = player.UserId
+				local bId = otherPlayer.UserId
+				local pairKey = if aId < bId
+					then string.format("%d_%d", aId, bId)
+					else string.format("%d_%d", bId, aId)
+				if (now - (_squadLinkLastFxAt[pairKey] or 0)) >= 2.0 then
+					_squadLinkLastFxAt[pairKey] = now
+					local squadPayload: Remotes.SquadLinkFxPayload = {
+						playerA = player,
+						playerB = otherPlayer,
+						accentColor = Color3.fromRGB(0, 235, 255),
+						duration = 2.2,
+					}
+					Remotes.get("SquadLinkFx"):FireAllClients(squadPayload)
+				end
+			end
 			hitAccepted, detached, hpRatio, isCrit =
 				SalvageService.damageTitanPartWithExecution(player, targetPart, damage)
+			if hitAccepted then
+				_lastTitanCutPlayer = player
+				_lastTitanCutAt = now
+			end
 		end
 		isCrit = isCrit or skillCrit
 
@@ -1067,13 +1116,55 @@ function SalvageService.init(): ()
 			if droneFusionTier >= 1 then
 				player:SetAttribute("DroneFusionLuckBonus", math.min(droneFusionTier, 5) * 0.08)
 			end
+			if _onBountyProgress then
+				_onBountyProgress("OverdriveRaider", math.max(1, math.round(damage)), player)
+			end
 
 			if detached then
-				if
-					targetPart:GetAttribute("IsZoneWreck") ~= true
-					and targetPart:GetAttribute("IsCrawler") ~= true
+				if targetPart:GetAttribute("IsZoneWreck") == true then
+					if _onBountyProgress then
+						_onBountyProgress("ZoneWreckSweeper", 1, player)
+					end
+				elseif
+					targetPart:GetAttribute("IsCrawler") ~= true
 					and targetPart:GetAttribute("IsShieldPylon") ~= true
 				then
+					local normal = Vector3.yAxis
+					local activeTitan = Workspace:FindFirstChild("ActiveTitan")
+					if activeTitan and activeTitan:IsA("Model") and activeTitan.PrimaryPart then
+						local delta = targetPart.Position - activeTitan.PrimaryPart.Position
+						if delta.Magnitude > 0.05 then
+							normal = delta.Unit
+						end
+					end
+					local isWp = isWeakpoint or targetPart:GetAttribute("IsCritWeakpoint") == true
+					local shearColor = if isWp
+						then Color3.fromRGB(255, 200, 60)
+						else tierDef.beamColor
+					local shearPayload: Remotes.ArmorShearFxPayload = {
+						position = targetPart.Position,
+						normal = normal,
+						accentColor = shearColor,
+						isWeakpoint = isWp,
+						plateCount = if isWp then 5 else 3,
+					}
+					Remotes.get("ArmorShearFx"):FireAllClients(shearPayload)
+
+					local partVal = (targetPart:GetAttribute("Value") :: number?) or 20
+					local volatileAmount =
+						math.max(15, math.round(partVal * (if isWp then 0.65 else 0.35)))
+					local zoneIdAttr = targetPart:GetAttribute("ZoneId")
+					local playerZoneAttr = player:GetAttribute("CurrentZone")
+					local zoneId: string? = if type(zoneIdAttr) == "string"
+						then zoneIdAttr
+						elseif type(playerZoneAttr) == "string" then playerZoneAttr
+						else nil
+					if _onVolatileCargo then
+						_onVolatileCargo(player, volatileAmount, zoneId)
+					end
+					if isWp and _onBountyProgress then
+						_onBountyProgress("WeakpointHunter", 1, player)
+					end
 					local orbColor = if isCrit
 						then Color3.fromRGB(255, 195, 55)
 						else Color3.fromRGB(0, 235, 255)
@@ -1334,6 +1425,16 @@ function SalvageService.init(): ()
 			_lastBreachPlayer = nil
 			_lastBreachName = nil
 			_lastBreachAt = 0
+		end
+		if _lastTitanCutPlayer == player then
+			_lastTitanCutPlayer = nil
+			_lastTitanCutAt = 0
+		end
+		local uidStr = tostring(player.UserId)
+		for pairKey in pairs(_squadLinkLastFxAt) do
+			if string.find(pairKey, uidStr, 1, true) ~= nil then
+				_squadLinkLastFxAt[pairKey] = nil
+			end
 		end
 	end)
 end

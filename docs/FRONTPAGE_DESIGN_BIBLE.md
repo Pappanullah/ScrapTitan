@@ -153,3 +153,19 @@
   * **Server-Wide Spectacle:** `ServerOverdriveService` + `ServerOverdriveFx` + `ServerOverdriveBeacon` power a visible server-wide overdrive event that rallies players into the pit together.
   * **5-Zone Lighting Clarity Upgrade:** `LightingController` refines atmospheric contrast and silhouette readability across all 5 zones (`SalvageCitadel`, `RustCanyon`, `MoltenFoundry`, `ReactorCore`, `AbyssalGraveyard`) while preserving `100%` `BillboardGui` `LightInfluence = 0` compliance.
   * **125 Blender PBR Assets & `O61_SMOKE_PASS`:** Adds 3 new Blender PBR hero assets (`PlasmaExoCutterRig.fbx`, `FusionDroneCorePod.fbx`, `ServerOverdriveBeacon.fbx` — `125` `.fbx` total) alongside `O61_SMOKE_PASS` (`25/25` active smoke flags).
+
+---
+
+## 9. Overhaul 63/64 — Volatile Extraction Greed Engine, Armor-Shear Destruction, Live Server Bounties, Squad-Link & 14-Check QA Fortress
+
+* **Volatile Extraction Greed Engine (`ExtractionRiskService` + `VolatileCargoTank` + `ZoneExtractionPods` + `ExtractionJackpotFx` + `VolatileCargoChip`):**
+  * **3D Volatile Cargo & Zone Extraction Pods:** `ExtractionRiskService` attaches a diegetic 3D `VolatileCargoTank` to players carrying unbanked salvage and places 4 `ZoneExtractionPods` (`ZoneExtractionPodRig.fbx`) across combat zones, forcing high-tension "one more cut vs. bank now" greed decisions.
+  * **Jackpot Payout & Live HUD Telemetry:** Successful high-risk extraction triggers `ExtractionJackpotFx` celebration bursts, while `VolatileCargoChip` in `MainHud` surfaces real-time volatile multiplier and risk status.
+* **Armor-Shear Destruction, Titan Collapse & Speedline Juice (`ArmorShearFx` + `TitanCollapseFx` + `SpeedlineVfx` + `TitanArmorPlateDebris`):**
+  * **Physical Armor-Plate Shearing & Collapse Spectacle:** `ArmorShearFx` blasts off physical armor debris (`TitanArmorPlateDebris.fbx`) on structural breaks, followed by `TitanCollapseFx` on Titan takedown and `SpeedlineVfx` (`MAX_SPEEDLINE_BARS = 12`) in `CombatVfxController` during high-speed grapple/boost/extraction dashes.
+* **Live Server Bounties & Squad-Link (`ServerBountyService` + `ServerBountyBoardStation` + `ServerBountySync` + `ServerBountyChip` + `SquadLinkFx`):**
+  * **Diegetic Bounty Board & HUD Chip:** `ServerBountyService` runs a live `ServerBountyBoardStation` (`ServerBountyHoloBoard.fbx`) broadcasting rotating server-wide targets via `ServerBountySync` to `ServerBountyChip` in `MainHud`.
+  * **Co-op Squad-Link Feedback:** `SquadLinkFx` renders active co-op tether/synergy feedback between nearby teammates to reinforce cooperative Titan dismantling.
+* **14-Check QA Fortress, `O63_SMOKE_PASS` & 128 Blender PBR Assets:**
+  * **Expanded Lune QA Suite (`tests/run_all.luau`):** Adds Checks 12–14 (`0 Packages.Trove` references, `UiTheme.COLORS.*` token validation, and `0` forbidden tofu-box glyphs in `src/client/`) for `14 passed, 0 failed`.
+  * **26 Smoke Flags & 128 PBR Assets:** Adds `O63_SMOKE_PASS` (`26/26` active smoke flags in `AdminTestService`) and 3 new Blender PBR hero assets (`ZoneExtractionPodRig.fbx`, `TitanArmorPlateDebris.fbx`, `ServerBountyHoloBoard.fbx` — `128` `.fbx` total).

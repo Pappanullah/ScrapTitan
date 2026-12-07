@@ -3,14 +3,14 @@ tags: [service, server]
 layer: server
 status: active
 source: src/server/services/DroneFusionService.luau
-loc: 355
+loc: 356
 security_audit: true
 player_removing_cleanup: true
 ---
 
 # DroneFusionService
 
-> **Layer:** Server Service | **Source:** `src/server/services/DroneFusionService.luau` | **LOC:** 355 | **Dashboard:** [[00_Dashboard]]
+> **Layer:** Server Service | **Source:** `src/server/services/DroneFusionService.luau` | **LOC:** 356 | **Dashboard:** [[00_Dashboard]]
 
 ## Security & Lifecycle
 

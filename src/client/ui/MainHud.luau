@@ -2003,7 +2003,7 @@ local function _initServerOverdriveHud(screenGui: ScreenGui): ()
 	local overdriveEndsAt = 0
 	local bannerHideAt = 0
 
-	local okRemote, overdriveRemote = pcall(Remotes.getEvent, "ServerOverdriveFx")
+	local okRemote, overdriveRemote = pcall(Remotes.get, "ServerOverdriveFx")
 	if okRemote and overdriveRemote and overdriveRemote:IsA("RemoteEvent") then
 		_serverOverdriveConn = overdriveRemote.OnClientEvent:Connect(function(payload: any)
 			if type(payload) ~= "table" then
@@ -2053,6 +2053,336 @@ local function _initServerOverdriveHud(screenGui: ScreenGui): ()
 			end
 		end
 	end)
+end
+
+local _volatileHudConns: { RBXScriptConnection } = {}
+local _serverBountyHudConns: { RBXScriptConnection } = {}
+
+local function _initVolatileCargoHud(screenGui: ScreenGui): ()
+	for _, conn in ipairs(_volatileHudConns) do
+		conn:Disconnect()
+	end
+	table.clear(_volatileHudConns)
+
+	local chip = Instance.new("Frame")
+	chip.Name = "VolatileCargoChip"
+	chip.AnchorPoint = Vector2.new(0, 0)
+	chip.Position = UDim2.fromOffset(220, 258)
+	chip.Size = UDim2.fromOffset(196, 30)
+	chip.BackgroundColor3 = UiTheme.COLORS.BG_GLASS
+	chip.BackgroundTransparency = 0.08
+	chip.Visible = false
+	chip.ZIndex = 13
+	chip.Parent = screenGui
+	Instance.new("UICorner", chip).CornerRadius = UiTheme.RADII.MD
+
+	local chipStroke = Instance.new("UIStroke")
+	chipStroke.Color = UiTheme.COLORS.ACCENT_CYAN
+	chipStroke.Thickness = UiTheme.STROKES.ACCENT
+	chipStroke.Transparency = 0.15
+	chipStroke.Parent = chip
+
+	local chipLabel = Instance.new("TextLabel")
+	chipLabel.Name = "ChipLabel"
+	chipLabel.Size = UDim2.new(1, -16, 1, 0)
+	chipLabel.Position = UDim2.fromOffset(8, 0)
+	chipLabel.BackgroundTransparency = 1
+	chipLabel.Font = Enum.Font.GothamBlack
+	chipLabel.TextSize = 12
+	chipLabel.TextColor3 = UiTheme.COLORS.ACCENT_CYAN
+	chipLabel.Text = "⚡ VOLATILE: $0 (1.0×)"
+	chipLabel.TextTruncate = Enum.TextTruncate.AtEnd
+	chipLabel.ZIndex = 14
+	chipLabel.Parent = chip
+
+	local banner = Instance.new("Frame")
+	banner.Name = "ExtractionJackpotBanner"
+	banner.AnchorPoint = Vector2.new(0.5, 0)
+	banner.Position = UDim2.new(0.5, 0, 0, 154)
+	banner.Size = UDim2.fromOffset(470, 40)
+	banner.BackgroundColor3 = UiTheme.COLORS.BG_PANEL
+	banner.BackgroundTransparency = 0.06
+	banner.Visible = false
+	banner.ZIndex = 24
+	banner.Parent = screenGui
+	Instance.new("UICorner", banner).CornerRadius = UiTheme.RADII.MD
+
+	local bannerStroke = Instance.new("UIStroke")
+	bannerStroke.Color = UiTheme.COLORS.ACCENT_GOLD
+	bannerStroke.Thickness = UiTheme.STROKES.ACCENT
+	bannerStroke.Transparency = 0.1
+	bannerStroke.Parent = banner
+
+	local bannerLabel = Instance.new("TextLabel")
+	bannerLabel.Name = "BannerLabel"
+	bannerLabel.Size = UDim2.new(1, -24, 1, 0)
+	bannerLabel.Position = UDim2.fromOffset(12, 0)
+	bannerLabel.BackgroundTransparency = 1
+	bannerLabel.Font = Enum.Font.GothamBlack
+	bannerLabel.TextSize = 14
+	bannerLabel.TextColor3 = UiTheme.COLORS.ACCENT_GOLD
+	bannerLabel.Text = "★ EXTRAHIERT! +$0 (1.00×)!"
+	bannerLabel.TextTruncate = Enum.TextTruncate.AtEnd
+	bannerLabel.ZIndex = 25
+	bannerLabel.Parent = banner
+
+	local function _refreshChip(): ()
+		local cash = (_localPlayer:GetAttribute("VolatileCargoCash") :: number?) or 0
+		local mult = (_localPlayer:GetAttribute("VolatileZoneMult") :: number?)
+			or (_localPlayer:GetAttribute("VolatileCargoMult") :: number?)
+			or 1.0
+		local qaForce = _localPlayer:GetAttribute("QAForceVolatileHud") == true
+		local show = cash > 0 or qaForce
+		chip.Visible = show
+		if not show then
+			return
+		end
+
+		local accent = UiTheme.COLORS.ACCENT_CYAN
+		if mult >= 2.0 or cash >= 1000 then
+			accent = UiTheme.COLORS.ACCENT_GOLD
+		elseif mult >= 1.5 or cash >= 500 then
+			accent = UiTheme.COLORS.ACCENT_MAGENTA
+		elseif mult >= 1.2 or cash >= 200 then
+			accent = UiTheme.COLORS.ACCENT_AMBER
+		end
+
+		chipStroke.Color = accent
+		chipLabel.TextColor3 = accent
+		chipLabel.Text = string.format("⚡ VOLATILE: $%d (%.1f×)", math.floor(cash), mult)
+	end
+
+	_refreshChip()
+	table.insert(
+		_volatileHudConns,
+		_localPlayer:GetAttributeChangedSignal("VolatileCargoCash"):Connect(_refreshChip)
+	)
+	table.insert(
+		_volatileHudConns,
+		_localPlayer:GetAttributeChangedSignal("VolatileZoneMult"):Connect(_refreshChip)
+	)
+	table.insert(
+		_volatileHudConns,
+		_localPlayer:GetAttributeChangedSignal("QAForceVolatileHud"):Connect(_refreshChip)
+	)
+
+	local bannerHideAt = 0
+	local okRemote, jackpotRemote = pcall(Remotes.get, "ExtractionJackpotFx")
+	if okRemote and jackpotRemote and jackpotRemote:IsA("RemoteEvent") then
+		table.insert(
+			_volatileHudConns,
+			jackpotRemote.OnClientEvent:Connect(function(payload: any)
+				if type(payload) ~= "table" then
+					return
+				end
+				if payload.player ~= nil and payload.player ~= _localPlayer then
+					return
+				end
+				local amount = if type(payload.amount) == "number"
+					then math.floor(payload.amount)
+					else 0
+				local mult = if type(payload.multiplier) == "number"
+					then payload.multiplier
+					else 1.0
+				bannerLabel.Text = string.format("★ EXTRAHIERT! +$%d (%.2f×)!", amount, mult)
+				bannerHideAt = os.clock() + 4.2
+				banner.Visible = true
+			end)
+		)
+	end
+
+	table.insert(
+		_volatileHudConns,
+		RunService.Heartbeat:Connect(function()
+			if not screenGui.Parent then
+				return
+			end
+			if banner.Visible and os.clock() >= bannerHideAt then
+				banner.Visible = false
+			end
+		end)
+	)
+end
+
+local function _initServerBountyHud(screenGui: ScreenGui): ()
+	for _, conn in ipairs(_serverBountyHudConns) do
+		conn:Disconnect()
+	end
+	table.clear(_serverBountyHudConns)
+
+	local chip = Instance.new("Frame")
+	chip.Name = "ServerBountyChip"
+	chip.AnchorPoint = Vector2.new(0, 0)
+	chip.Position = UDim2.fromOffset(220, 206)
+	chip.Size = UDim2.fromOffset(196, 46)
+	chip.BackgroundColor3 = UiTheme.COLORS.BG_GLASS
+	chip.BackgroundTransparency = 0.08
+	chip.Visible = false
+	chip.ZIndex = 13
+	chip.Parent = screenGui
+	Instance.new("UICorner", chip).CornerRadius = UiTheme.RADII.MD
+
+	local chipStroke = Instance.new("UIStroke")
+	chipStroke.Color = UiTheme.COLORS.ACCENT_GOLD
+	chipStroke.Thickness = UiTheme.STROKES.ACCENT
+	chipStroke.Transparency = 0.15
+	chipStroke.Parent = chip
+
+	local line1 = Instance.new("TextLabel")
+	line1.Name = "HeaderLabel"
+	line1.Size = UDim2.new(1, -16, 0, 16)
+	line1.Position = UDim2.fromOffset(8, 3)
+	line1.BackgroundTransparency = 1
+	line1.Font = Enum.Font.GothamBlack
+	line1.TextSize = 11
+	line1.TextXAlignment = Enum.TextXAlignment.Left
+	line1.TextColor3 = UiTheme.COLORS.ACCENT_GOLD
+	line1.Text = "★ SERVER BOUNTY · +$650"
+	line1.TextTruncate = Enum.TextTruncate.AtEnd
+	line1.ZIndex = 14
+	line1.Parent = chip
+
+	local line2 = Instance.new("TextLabel")
+	line2.Name = "ProgressLabel"
+	line2.Size = UDim2.new(1, -16, 0, 15)
+	line2.Position = UDim2.fromOffset(8, 19)
+	line2.BackgroundTransparency = 1
+	line2.Font = Enum.Font.GothamBold
+	line2.TextSize = 11
+	line2.TextXAlignment = Enum.TextXAlignment.Left
+	line2.TextColor3 = UiTheme.COLORS.TEXT_MAIN
+	line2.Text = "Bounty (0/6)"
+	line2.TextTruncate = Enum.TextTruncate.AtEnd
+	line2.ZIndex = 14
+	line2.Parent = chip
+
+	local barBg = Instance.new("Frame")
+	barBg.Name = "ProgressBarBg"
+	barBg.Size = UDim2.new(1, -16, 0, 4)
+	barBg.Position = UDim2.fromOffset(8, 36)
+	barBg.BackgroundColor3 = UiTheme.COLORS.BG_CARD
+	barBg.BorderSizePixel = 0
+	barBg.ZIndex = 14
+	barBg.Parent = chip
+	Instance.new("UICorner", barBg).CornerRadius = UiTheme.RADII.SM
+
+	local barFill = Instance.new("Frame")
+	barFill.Name = "ProgressBarFill"
+	barFill.Size = UDim2.fromScale(0, 1)
+	barFill.BackgroundColor3 = UiTheme.COLORS.ACCENT_CYAN
+	barFill.BorderSizePixel = 0
+	barFill.ZIndex = 15
+	barFill.Parent = barBg
+	Instance.new("UICorner", barFill).CornerRadius = UiTheme.RADII.SM
+
+	local banner = Instance.new("Frame")
+	banner.Name = "ServerBountyBanner"
+	banner.AnchorPoint = Vector2.new(0.5, 0)
+	banner.Position = UDim2.new(0.5, 0, 0, 154)
+	banner.Size = UDim2.fromOffset(470, 40)
+	banner.BackgroundColor3 = UiTheme.COLORS.BG_PANEL
+	banner.BackgroundTransparency = 0.06
+	banner.Visible = false
+	banner.ZIndex = 24
+	banner.Parent = screenGui
+	Instance.new("UICorner", banner).CornerRadius = UiTheme.RADII.MD
+
+	local bannerStroke = Instance.new("UIStroke")
+	bannerStroke.Color = UiTheme.COLORS.ACCENT_SUCCESS
+	bannerStroke.Thickness = UiTheme.STROKES.ACCENT
+	bannerStroke.Transparency = 0.1
+	bannerStroke.Parent = banner
+
+	local bannerLabel = Instance.new("TextLabel")
+	bannerLabel.Name = "BannerLabel"
+	bannerLabel.Size = UDim2.new(1, -24, 1, 0)
+	bannerLabel.Position = UDim2.fromOffset(12, 0)
+	bannerLabel.BackgroundTransparency = 1
+	bannerLabel.Font = Enum.Font.GothamBlack
+	bannerLabel.TextSize = 14
+	bannerLabel.TextColor3 = UiTheme.COLORS.ACCENT_GOLD
+	bannerLabel.Text = "★ SERVER BOUNTY ERFÜLLT! +$650"
+	bannerLabel.TextTruncate = Enum.TextTruncate.AtEnd
+	bannerLabel.ZIndex = 25
+	bannerLabel.Parent = banner
+
+	local bannerHideAt = 0
+
+	local function _applyState(
+		title: string,
+		progress: number,
+		target: number,
+		rewardCash: number,
+		completed: boolean
+	): ()
+		if title == "" or target <= 0 then
+			chip.Visible = false
+			return
+		end
+		chip.Visible = true
+		line1.Text = string.format("★ SERVER BOUNTY · +$%d", math.floor(rewardCash))
+		line2.Text = string.format("%s (%d/%d)", title, math.floor(progress), math.floor(target))
+		local ratio = math.clamp(progress / math.max(1, target), 0, 1)
+		barFill.Size = UDim2.fromScale(ratio, 1)
+		barFill.BackgroundColor3 = if completed
+			then UiTheme.COLORS.ACCENT_SUCCESS
+			else UiTheme.COLORS.ACCENT_CYAN
+		chipStroke.Color = if completed
+			then UiTheme.COLORS.ACCENT_SUCCESS
+			else UiTheme.COLORS.ACCENT_GOLD
+
+		if completed then
+			bannerLabel.Text =
+				string.format("★ BOUNTY ERFÜLLT: %s (+$%d)!", title, math.floor(rewardCash))
+			bannerHideAt = os.clock() + 4.2
+			banner.Visible = true
+		end
+	end
+
+	local initialTitle = Workspace:GetAttribute("ServerBountyTitle")
+	local initialProgress = Workspace:GetAttribute("ServerBountyProgress")
+	local initialTarget = Workspace:GetAttribute("ServerBountyTarget")
+	local initialReward = Workspace:GetAttribute("ServerBountyReward")
+	if
+		type(initialTitle) == "string"
+		and type(initialProgress) == "number"
+		and type(initialTarget) == "number"
+		and type(initialReward) == "number"
+	then
+		_applyState(initialTitle, initialProgress, initialTarget, initialReward, false)
+	end
+
+	local okRemote, bountyRemote = pcall(Remotes.get, "ServerBountySync")
+	if okRemote and bountyRemote and bountyRemote:IsA("RemoteEvent") then
+		table.insert(
+			_serverBountyHudConns,
+			bountyRemote.OnClientEvent:Connect(function(payload: any)
+				if type(payload) ~= "table" then
+					return
+				end
+				local title = if type(payload.title) == "string" then payload.title else ""
+				local progress = if type(payload.progress) == "number" then payload.progress else 0
+				local target = if type(payload.target) == "number" then payload.target else 1
+				local rewardCash = if type(payload.rewardCash) == "number"
+					then payload.rewardCash
+					else 0
+				local completed = payload.completed == true
+				_applyState(title, progress, target, rewardCash, completed)
+			end)
+		)
+	end
+
+	table.insert(
+		_serverBountyHudConns,
+		RunService.Heartbeat:Connect(function()
+			if not screenGui.Parent then
+				return
+			end
+			if banner.Visible and os.clock() >= bannerHideAt then
+				banner.Visible = false
+			end
+		end)
+	)
 end
 
 local function _initRaidTrackerHud(screenGui: ScreenGui, onLayoutNeeded: (() -> ())?): ()
@@ -3931,6 +4261,8 @@ function MainHud.init(
 	_initFastTravelHud(screenGui, _openExclusive)
 	_initDroneFusionHud(screenGui, _openExclusive)
 	_initServerOverdriveHud(screenGui)
+	_initVolatileCargoHud(screenGui)
+	_initServerBountyHud(screenGui)
 	_initRaidTrackerHud(screenGui, function()
 		if _onViewportResize then
 			_onViewportResize()

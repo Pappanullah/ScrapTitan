@@ -25,6 +25,7 @@ local DockVisualProgressionService =
 local DroneFusionService = require(script.Parent:WaitForChild("DroneFusionService"))
 local ExoCutterVisualService = require(script.Parent:WaitForChild("ExoCutterVisualService"))
 local ExoVisualService = require(script.Parent:WaitForChild("ExoVisualService"))
+local ExtractionRiskService = require(script.Parent:WaitForChild("ExtractionRiskService"))
 local FinisherChainService = require(script.Parent:WaitForChild("FinisherChainService"))
 local FlashDealService = require(script.Parent:WaitForChild("FlashDealService"))
 local MutationMasteryService = require(script.Parent:WaitForChild("MutationMasteryService"))
@@ -33,6 +34,7 @@ local PlayerDataService = require(script.Parent:WaitForChild("PlayerDataService"
 local RaidRewardService = require(script.Parent:WaitForChild("RaidRewardService"))
 local RebirthService = require(script.Parent:WaitForChild("RebirthService"))
 local SalvageService = require(script.Parent:WaitForChild("SalvageService"))
+local ServerBountyService = require(script.Parent:WaitForChild("ServerBountyService"))
 local ServerOverdriveService = require(script.Parent:WaitForChild("ServerOverdriveService"))
 local TitanBossAttackService = require(script.Parent:WaitForChild("TitanBossAttackService"))
 local TitanSpawnerService = require(script.Parent:WaitForChild("TitanSpawnerService"))
@@ -1266,6 +1268,43 @@ function AdminTestService.runCombatLoopSmokeTest(player: Player): boolean
 			hydratedCount >= 125,
 			string.format("HydratedAssetCount < 125 (got %d)", hydratedCount)
 		)
+
+		-- O63/O64: Extraction Risk, Server Bounties, Armor Shear, Squad-Link & 128/128 Asset Parity
+		assert(Remotes.get("ArmorShearFx") ~= nil, "ArmorShearFx remote missing")
+		assert(Remotes.get("TitanCollapseFx") ~= nil, "TitanCollapseFx remote missing")
+		assert(Remotes.get("ExtractionJackpotFx") ~= nil, "ExtractionJackpotFx remote missing")
+		assert(Remotes.get("ServerBountySync") ~= nil, "ServerBountySync remote missing")
+		assert(Remotes.get("SquadLinkFx") ~= nil, "SquadLinkFx remote missing")
+
+		local podsFolder = Workspace:FindFirstChild("ZoneExtractionPods")
+		assert(
+			podsFolder ~= nil and #podsFolder:GetChildren() >= 4,
+			"Workspace.ZoneExtractionPods missing or < 4 children"
+		)
+		ExtractionRiskService.simulateForTest(player)
+
+		assert(
+			Workspace:FindFirstChild("ServerBountyBoardStation") ~= nil,
+			"Workspace.ServerBountyBoardStation missing"
+		)
+		ServerBountyService.simulateForTest(player)
+
+		assert(
+			AssetRegistry.NAMES.ZoneExtractionPodRig == "ZoneExtractionPodRig",
+			"AssetRegistry.NAMES.ZoneExtractionPodRig missing"
+		)
+		assert(
+			AssetRegistry.NAMES.TitanArmorPlateDebris == "TitanArmorPlateDebris",
+			"AssetRegistry.NAMES.TitanArmorPlateDebris missing"
+		)
+		assert(
+			AssetRegistry.NAMES.ServerBountyHoloBoard == "ServerBountyHoloBoard",
+			"AssetRegistry.NAMES.ServerBountyHoloBoard missing"
+		)
+		assert(
+			hydratedCount >= 128,
+			string.format("HydratedAssetCount < 128 (got %d)", hydratedCount)
+		)
 	end)
 
 	if not ok then
@@ -1299,6 +1338,7 @@ function AdminTestService.runCombatLoopSmokeTest(player: Player): boolean
 	print("O57_SMOKE_PASS")
 	print("O59_SMOKE_PASS")
 	print("O61_SMOKE_PASS")
+	print("O63_SMOKE_PASS")
 	return true
 end
 

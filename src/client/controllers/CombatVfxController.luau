@@ -1002,13 +1002,13 @@ local function _handleDamageNumber(payload: Remotes.DamageNumberPayload): ()
 		textColor = Color3.fromRGB(105, 248, 255)
 	end
 	if isBreach and isOverheatZone then
-		prefix = "💥 BREACH +25% 🔥 OVERHEAT +25% " .. prefix
+		prefix = "💥 BREACH +25% ⚡ OVERHEAT +25% " .. prefix
 		textColor = Color3.new(1, 1, 1)
 	elseif isBreach then
 		prefix = "💥 BREACH +25% " .. prefix
 		textColor = Color3.new(1, 1, 1)
 	elseif isOverheatZone then
-		prefix = "🔥 OVERHEAT +25% " .. prefix
+		prefix = "⚡ OVERHEAT +25% " .. prefix
 		textColor = Color3.new(1, 1, 1)
 	end
 
@@ -9604,6 +9604,1166 @@ end)(); -- Overhaul 61/62: ServerOverdriveFx (MAX_OVERDRIVE_BEAMS = 4)
 				entry.column:Destroy()
 			end
 			overdrivePool[i] = nil :: any
+		end
+	end)
+end)(); -- Overhaul 63/64 IIFE 1: ArmorShearFx (MAX_ARMOR_PLATES = 18)
+(function(): ()
+	local MAX_ARMOR_PLATES = 18
+	local PLATE_LIFETIME = 1.25
+	local GRAVITY = -65
+
+	type ArmorPlateEntry = {
+		active: boolean,
+		elapsed: number,
+		position: Vector3,
+		velocity: Vector3,
+		rotSpeed: Vector3,
+		rotation: Vector3,
+		visual: Model,
+		primary: BasePart,
+		sparks: ParticleEmitter?,
+	}
+
+	local platePool: { ArmorPlateEntry } = {}
+	local cursor = 0
+	local heartbeatConn: RBXScriptConnection? = nil
+	local remoteConn: RBXScriptConnection? = nil
+	local childAddedConn: RBXScriptConnection? = nil
+
+	local function _buildFallbackPlate(accentColor: Color3): (Model, BasePart, ParticleEmitter)
+		local model = Instance.new("Model")
+		model.Name = "ArmorPlateDebrisFallback"
+
+		local body = Instance.new("Part")
+		body.Name = "PlateBody"
+		body.Size = Vector3.new(2.1, 0.32, 1.55)
+		body.Material = Enum.Material.Metal
+		body.Color = Color3.fromRGB(46, 52, 62)
+		body.Anchored = true
+		body.CanCollide = false
+		body.CanQuery = false
+		body.Parent = model
+
+		local cutEdge = Instance.new("Part")
+		cutEdge.Name = "NeonCutEdge"
+		cutEdge.Size = Vector3.new(2.14, 0.14, 0.22)
+		cutEdge.Material = Enum.Material.Neon
+		cutEdge.Color = accentColor
+		cutEdge.Anchored = true
+		cutEdge.CanCollide = false
+		cutEdge.CanQuery = false
+		cutEdge.CFrame = CFrame.new(0, 0, 0.72)
+		cutEdge.Parent = model
+
+		local sparks = Instance.new("ParticleEmitter")
+		sparks.Name = "ShearSparks"
+		sparks.Color = ColorSequence.new(accentColor, Color3.fromRGB(255, 225, 130))
+		sparks.Size = NumberSequence.new(0.28, 0.05)
+		sparks.Lifetime = NumberRange.new(0.18, 0.38)
+		sparks.Speed = NumberRange.new(4, 12)
+		sparks.Rate = 0
+		sparks.Parent = body
+
+		model.PrimaryPart = body
+		return model, body, sparks
+	end
+
+	local function _createPlateEntry(idx: number): ArmorPlateEntry
+		local assets = ReplicatedStorage:FindFirstChild("Assets")
+		local template = if assets then assets:FindFirstChild("TitanArmorPlateDebris") else nil
+		local model: Model
+		local primary: BasePart? = nil
+		local sparks: ParticleEmitter? = nil
+
+		if template and template:IsA("Model") then
+			local cloned = template:Clone()
+			cloned.Name = "ArmorPlateDebris_" .. tostring(idx)
+			for _, desc in ipairs(cloned:GetDescendants()) do
+				if desc:IsA("BasePart") then
+					desc.Anchored = true
+					desc.CanCollide = false
+					desc.CanQuery = false
+					if not primary then
+						primary = desc
+					end
+				end
+			end
+			if primary then
+				if not cloned.PrimaryPart then
+					cloned.PrimaryPart = primary
+				end
+				local emitter = Instance.new("ParticleEmitter")
+				emitter.Name = "ShearSparks"
+				emitter.Color =
+					ColorSequence.new(Color3.fromRGB(255, 175, 65), Color3.fromRGB(255, 235, 150))
+				emitter.Size = NumberSequence.new(0.28, 0.05)
+				emitter.Lifetime = NumberRange.new(0.18, 0.35)
+				emitter.Speed = NumberRange.new(4, 12)
+				emitter.Rate = 0
+				emitter.Parent = primary
+				sparks = emitter
+				model = cloned
+			else
+				cloned:Destroy()
+				model, primary, sparks = _buildFallbackPlate(Color3.fromRGB(255, 145, 45))
+			end
+		elseif template and template:IsA("BasePart") then
+			local wrapper = Instance.new("Model")
+			wrapper.Name = "ArmorPlateDebris_" .. tostring(idx)
+			local clonedPart = template:Clone()
+			clonedPart.Anchored = true
+			clonedPart.CanCollide = false
+			clonedPart.CanQuery = false
+			clonedPart.Parent = wrapper
+			wrapper.PrimaryPart = clonedPart
+
+			local emitter = Instance.new("ParticleEmitter")
+			emitter.Name = "ShearSparks"
+			emitter.Color =
+				ColorSequence.new(Color3.fromRGB(255, 175, 65), Color3.fromRGB(255, 235, 150))
+			emitter.Size = NumberSequence.new(0.28, 0.05)
+			emitter.Lifetime = NumberRange.new(0.18, 0.35)
+			emitter.Speed = NumberRange.new(4, 12)
+			emitter.Rate = 0
+			emitter.Parent = clonedPart
+
+			model = wrapper
+			primary = clonedPart
+			sparks = emitter
+		else
+			model, primary, sparks = _buildFallbackPlate(Color3.fromRGB(255, 145, 45))
+		end
+
+		return {
+			active = false,
+			elapsed = 0,
+			position = Vector3.zero,
+			velocity = Vector3.zero,
+			rotSpeed = Vector3.zero,
+			rotation = Vector3.zero,
+			visual = model,
+			primary = primary :: BasePart,
+			sparks = sparks,
+		}
+	end
+
+	local function _getPlateEntry(): ArmorPlateEntry
+		for _, entry in ipairs(platePool) do
+			if not entry.active then
+				return entry
+			end
+		end
+		if #platePool < MAX_ARMOR_PLATES then
+			local entry = _createPlateEntry(#platePool + 1)
+			table.insert(platePool, entry)
+			return entry
+		end
+		cursor = (cursor % #platePool) + 1
+		return platePool[cursor]
+	end
+
+	local function _stepPlates(dt: number): ()
+		local anyActive = false
+		for _, entry in ipairs(platePool) do
+			if entry.active then
+				entry.elapsed += dt
+				if entry.elapsed >= PLATE_LIFETIME then
+					entry.active = false
+					if entry.sparks then
+						entry.sparks.Rate = 0
+					end
+					entry.visual.Parent = nil
+				else
+					anyActive = true
+					entry.velocity += Vector3.new(0, GRAVITY * dt, 0)
+					entry.position += entry.velocity * dt
+					entry.rotation += entry.rotSpeed * dt
+					local cf = CFrame.new(entry.position)
+						* CFrame.Angles(entry.rotation.X, entry.rotation.Y, entry.rotation.Z)
+					entry.visual:PivotTo(cf)
+				end
+			end
+		end
+		if not anyActive and heartbeatConn then
+			heartbeatConn:Disconnect()
+			heartbeatConn = nil
+		end
+	end
+
+	local function _handleArmorShearFx(payload: unknown): ()
+		if type(payload) ~= "table" then
+			return
+		end
+		local data = payload :: { [string]: any }
+		local pos = if typeof(data.position) == "Vector3"
+			then data.position
+			else Vector3.new(0, 8, 0)
+		local normal = if typeof(data.normal) == "Vector3" and data.normal.Magnitude > 0.01
+			then data.normal.Unit
+			else Vector3.new(0, 1, 0)
+		local accent = if typeof(data.accentColor) == "Color3"
+			then data.accentColor
+			else Color3.fromRGB(255, 145, 45)
+		local isWeakpoint = data.isWeakpoint == true
+		local rawCount = if type(data.plateCount) == "number"
+			then math.round(data.plateCount)
+			else 4
+		local lowVfx = _isLowVfx()
+		local count = if lowVfx then 2 else math.clamp(rawCount, 3, 5)
+
+		FeedbackController.playArmorShearSfx(isWeakpoint)
+		if _localPlayer:GetAttribute("DisableCameraShake") ~= true and not lowVfx then
+			FeedbackController.shake(if isWeakpoint then 0.55 else 0.32, 0.18)
+		end
+
+		local folder = _ensureVfxFolder()
+		for _ = 1, count do
+			local entry = _getPlateEntry()
+			entry.active = true
+			entry.elapsed = 0
+			entry.position = pos
+				+ Vector3.new(
+					_rng:NextNumber(-1.2, 1.2),
+					_rng:NextNumber(-0.5, 0.8),
+					_rng:NextNumber(-1.2, 1.2)
+				)
+			local spread = Vector3.new(
+				_rng:NextNumber(-14, 14),
+				_rng:NextNumber(14, 28),
+				_rng:NextNumber(-14, 14)
+			)
+			entry.velocity = normal * _rng:NextNumber(22, 38) + spread
+			entry.rotSpeed =
+				Vector3.new(_rng:NextNumber(-9, 9), _rng:NextNumber(-9, 9), _rng:NextNumber(-9, 9))
+			entry.rotation = Vector3.new(
+				_rng:NextNumber(0, math.pi),
+				_rng:NextNumber(0, math.pi),
+				_rng:NextNumber(0, math.pi)
+			)
+			if entry.sparks then
+				entry.sparks.Color = ColorSequence.new(accent, Color3.fromRGB(255, 235, 150))
+				entry.sparks.Rate = if lowVfx then 0 else 22
+				if not lowVfx then
+					entry.sparks:Emit(6)
+				end
+			end
+			entry.visual:PivotTo(
+				CFrame.new(entry.position)
+					* CFrame.Angles(entry.rotation.X, entry.rotation.Y, entry.rotation.Z)
+			)
+			entry.visual.Parent = folder
+		end
+
+		if not heartbeatConn then
+			heartbeatConn = RunService.Heartbeat:Connect(_stepPlates)
+		end
+	end
+
+	local function _connectRemote(remote: Instance): ()
+		if not (remote:IsA("RemoteEvent") or remote:IsA("UnreliableRemoteEvent")) then
+			return
+		end
+		if remote.Name == "ArmorShearFx" then
+			if remoteConn then
+				remoteConn:Disconnect()
+			end
+			remoteConn = (remote :: RemoteEvent).OnClientEvent:Connect(_handleArmorShearFx)
+		end
+	end
+
+	task.spawn(function()
+		local remotesFolder = ReplicatedStorage:WaitForChild("Remotes", 15)
+		if not remotesFolder then
+			return
+		end
+		local existing = remotesFolder:FindFirstChild("ArmorShearFx")
+		if existing then
+			_connectRemote(existing)
+		end
+		childAddedConn = remotesFolder.ChildAdded:Connect(function(child: Instance)
+			if child.Name == "ArmorShearFx" then
+				_connectRemote(child)
+			end
+		end)
+	end)
+
+	Players.PlayerRemoving:Connect(function(player: Player)
+		if player ~= _localPlayer then
+			return
+		end
+		if heartbeatConn then
+			heartbeatConn:Disconnect()
+			heartbeatConn = nil
+		end
+		if remoteConn then
+			remoteConn:Disconnect()
+			remoteConn = nil
+		end
+		if childAddedConn then
+			childAddedConn:Disconnect()
+			childAddedConn = nil
+		end
+		for i, entry in ipairs(platePool) do
+			entry.active = false
+			if entry.visual.Parent then
+				entry.visual:Destroy()
+			end
+			platePool[i] = nil :: any
+		end
+	end)
+end)(); -- Overhaul 63/64 IIFE 2: TitanCollapseFx (MAX_COLLAPSE_SHOCKWAVES = 4)
+(function(): ()
+	local MAX_COLLAPSE_SHOCKWAVES = 4
+	local COLLAPSE_DURATION = 2.5
+	local UPRIGHT_ROT = CFrame.Angles(0, 0, math.rad(90))
+	local GOLD_COL = Color3.fromRGB(255, 215, 72)
+	local CYAN_COL = Color3.fromRGB(0, 235, 255)
+
+	type CollapseEntry = {
+		active: boolean,
+		elapsed: number,
+		position: Vector3,
+		tier: number,
+		accent: Color3,
+		root: Folder,
+		ringOuter: Part,
+		ringInner: Part,
+		dome: Part,
+		column: Part,
+		sparks: ParticleEmitter,
+	}
+
+	local collapsePool: { CollapseEntry } = {}
+	local cursor = 0
+	local heartbeatConn: RBXScriptConnection? = nil
+	local remoteConn: RBXScriptConnection? = nil
+	local childAddedConn: RBXScriptConnection? = nil
+
+	local function _makeCollapseEntry(idx: number): CollapseEntry
+		local root = Instance.new("Folder")
+		root.Name = "TitanCollapseFx_" .. tostring(idx)
+
+		local ringOuter = Instance.new("Part")
+		ringOuter.Name = "RingOuter"
+		ringOuter.Shape = Enum.PartType.Cylinder
+		ringOuter.Material = Enum.Material.Neon
+		ringOuter.Color = GOLD_COL
+		ringOuter.Anchored = true
+		ringOuter.CanCollide = false
+		ringOuter.CanQuery = false
+		ringOuter.Parent = root
+
+		local ringInner = Instance.new("Part")
+		ringInner.Name = "RingInner"
+		ringInner.Shape = Enum.PartType.Cylinder
+		ringInner.Material = Enum.Material.Neon
+		ringInner.Color = CYAN_COL
+		ringInner.Anchored = true
+		ringInner.CanCollide = false
+		ringInner.CanQuery = false
+		ringInner.Parent = root
+
+		local dome = Instance.new("Part")
+		dome.Name = "EnergyDome"
+		dome.Shape = Enum.PartType.Ball
+		dome.Material = Enum.Material.Neon
+		dome.Color = CYAN_COL
+		dome.Anchored = true
+		dome.CanCollide = false
+		dome.CanQuery = false
+		dome.Parent = root
+
+		local column = Instance.new("Part")
+		column.Name = "SupernovaColumn"
+		column.Shape = Enum.PartType.Cylinder
+		column.Material = Enum.Material.Neon
+		column.Color = GOLD_COL
+		column.Anchored = true
+		column.CanCollide = false
+		column.CanQuery = false
+		column.Parent = root
+
+		local sparks = Instance.new("ParticleEmitter")
+		sparks.Name = "CollapseSparks"
+		sparks.Color = ColorSequence.new(GOLD_COL, CYAN_COL)
+		sparks.Size = NumberSequence.new(0.85, 0.1)
+		sparks.Lifetime = NumberRange.new(0.8, 1.6)
+		sparks.Speed = NumberRange.new(26, 62)
+		sparks.SpreadAngle = Vector2.new(180, 180)
+		sparks.Rate = 0
+		sparks.Parent = dome
+
+		return {
+			active = false,
+			elapsed = 0,
+			position = Vector3.zero,
+			tier = 1,
+			accent = GOLD_COL,
+			root = root,
+			ringOuter = ringOuter,
+			ringInner = ringInner,
+			dome = dome,
+			column = column,
+			sparks = sparks,
+		}
+	end
+
+	local function _getCollapseEntry(): CollapseEntry
+		for _, entry in ipairs(collapsePool) do
+			if not entry.active then
+				return entry
+			end
+		end
+		if #collapsePool < MAX_COLLAPSE_SHOCKWAVES then
+			local entry = _makeCollapseEntry(#collapsePool + 1)
+			table.insert(collapsePool, entry)
+			return entry
+		end
+		cursor = (cursor % #collapsePool) + 1
+		return collapsePool[cursor]
+	end
+
+	local function _stepCollapse(dt: number): ()
+		local anyActive = false
+		local lowVfx = _isLowVfx()
+		for _, entry in ipairs(collapsePool) do
+			if entry.active then
+				entry.elapsed += dt
+				if entry.elapsed >= COLLAPSE_DURATION then
+					entry.active = false
+					entry.root.Parent = nil
+				else
+					anyActive = true
+					local alpha = math.clamp(entry.elapsed / COLLAPSE_DURATION, 0, 1)
+					local ease = 1 - math.pow(1 - alpha, 3)
+					local maxDiam = 84 + entry.tier * 12
+
+					local outerDiam = 6 + ease * maxDiam
+					entry.ringOuter.Size = Vector3.new(0.9, outerDiam, outerDiam)
+					entry.ringOuter.CFrame = CFrame.new(entry.position + Vector3.new(0, 0.6, 0))
+						* UPRIGHT_ROT
+					entry.ringOuter.Transparency = 0.15 + alpha * 0.85
+
+					local innerAlpha = math.clamp((alpha - 0.12) / 0.88, 0, 1)
+					local innerEase = 1 - math.pow(1 - innerAlpha, 2)
+					local innerDiam = 4 + innerEase * (maxDiam * 0.72)
+					entry.ringInner.Size = Vector3.new(0.7, innerDiam, innerDiam)
+					entry.ringInner.CFrame = CFrame.new(entry.position + Vector3.new(0, 1.4, 0))
+						* UPRIGHT_ROT
+					entry.ringInner.Transparency = if innerAlpha <= 0
+						then 1
+						else 0.2 + innerAlpha * 0.8
+
+					local domeDiam = 5 + ease * (if lowVfx then 34 else 52)
+					entry.dome.Size = Vector3.new(domeDiam, domeDiam, domeDiam)
+					entry.dome.Position = entry.position
+					entry.dome.Transparency = 0.28 + alpha * 0.72
+
+					local colHeight = 190
+					local colDiam = (1 - alpha * 0.65) * (if lowVfx then 6 else 11)
+					entry.column.Size = Vector3.new(colHeight, colDiam, colDiam)
+					entry.column.CFrame = CFrame.new(
+						entry.position + Vector3.new(0, colHeight * 0.5, 0)
+					) * UPRIGHT_ROT
+					entry.column.Transparency = 0.2 + alpha * 0.8
+				end
+			end
+		end
+		if not anyActive and heartbeatConn then
+			heartbeatConn:Disconnect()
+			heartbeatConn = nil
+		end
+	end
+
+	local function _handleTitanCollapseFx(payload: unknown): ()
+		if type(payload) ~= "table" then
+			return
+		end
+		local data = payload :: { [string]: any }
+		local pos = if typeof(data.position) == "Vector3"
+			then data.position
+			else Vector3.new(0, 4, 0)
+		local tier = if type(data.tier) == "number" then math.max(1, data.tier) else 1
+		local accent = if typeof(data.accentColor) == "Color3" then data.accentColor else GOLD_COL
+		local lowVfx = _isLowVfx()
+
+		local entry = _getCollapseEntry()
+		entry.active = true
+		entry.elapsed = 0
+		entry.position = pos
+		entry.tier = tier
+		entry.accent = accent
+		entry.ringOuter.Color = accent
+		entry.dome.Color = CYAN_COL
+		entry.column.Color = GOLD_COL
+		entry.root.Parent = _ensureVfxFolder()
+
+		if not lowVfx then
+			entry.sparks:Emit(20)
+		else
+			entry.sparks:Emit(5)
+		end
+
+		if _localPlayer:GetAttribute("DisableCameraShake") ~= true and not lowVfx then
+			FeedbackController.shake(0.85, 0.45)
+		end
+
+		if not heartbeatConn then
+			heartbeatConn = RunService.Heartbeat:Connect(_stepCollapse)
+		end
+	end
+
+	local function _connectRemote(remote: Instance): ()
+		if not (remote:IsA("RemoteEvent") or remote:IsA("UnreliableRemoteEvent")) then
+			return
+		end
+		if remote.Name == "TitanCollapseFx" then
+			if remoteConn then
+				remoteConn:Disconnect()
+			end
+			remoteConn = (remote :: RemoteEvent).OnClientEvent:Connect(_handleTitanCollapseFx)
+		end
+	end
+
+	task.spawn(function()
+		local remotesFolder = ReplicatedStorage:WaitForChild("Remotes", 15)
+		if not remotesFolder then
+			return
+		end
+		local existing = remotesFolder:FindFirstChild("TitanCollapseFx")
+		if existing then
+			_connectRemote(existing)
+		end
+		childAddedConn = remotesFolder.ChildAdded:Connect(function(child: Instance)
+			if child.Name == "TitanCollapseFx" then
+				_connectRemote(child)
+			end
+		end)
+	end)
+
+	Players.PlayerRemoving:Connect(function(player: Player)
+		if player ~= _localPlayer then
+			return
+		end
+		if heartbeatConn then
+			heartbeatConn:Disconnect()
+			heartbeatConn = nil
+		end
+		if remoteConn then
+			remoteConn:Disconnect()
+			remoteConn = nil
+		end
+		if childAddedConn then
+			childAddedConn:Disconnect()
+			childAddedConn = nil
+		end
+		for i, entry in ipairs(collapsePool) do
+			entry.active = false
+			if entry.root.Parent then
+				entry.root:Destroy()
+			end
+			collapsePool[i] = nil :: any
+		end
+	end)
+end)(); -- Overhaul 63/64 IIFE 3: ExtractionJackpotFx (MAX_EXTRACTION_JACKPOTS = 6)
+(function(): ()
+	local MAX_EXTRACTION_JACKPOTS = 6
+	local JACKPOT_DURATION = 1.65
+	local BEAM_HEIGHT = 78
+	local UPRIGHT_ROT = CFrame.Angles(0, 0, math.rad(90))
+	local GOLD_COL = Color3.fromRGB(255, 215, 72)
+	local CYAN_COL = Color3.fromRGB(0, 235, 255)
+
+	type JackpotEntry = {
+		active: boolean,
+		elapsed: number,
+		position: Vector3,
+		root: Folder,
+		beam: Part,
+		halo1: Part,
+		halo2: Part,
+	}
+
+	local jackpotPool: { JackpotEntry } = {}
+	local cursor = 0
+	local heartbeatConn: RBXScriptConnection? = nil
+	local remoteConn: RBXScriptConnection? = nil
+	local childAddedConn: RBXScriptConnection? = nil
+
+	local function _makeJackpotEntry(idx: number): JackpotEntry
+		local root = Instance.new("Folder")
+		root.Name = "ExtractionJackpotFx_" .. tostring(idx)
+
+		local beam = Instance.new("Part")
+		beam.Name = "UpliftBeam"
+		beam.Shape = Enum.PartType.Cylinder
+		beam.Material = Enum.Material.Neon
+		beam.Color = GOLD_COL
+		beam.Anchored = true
+		beam.CanCollide = false
+		beam.CanQuery = false
+		beam.Parent = root
+
+		local halo1 = Instance.new("Part")
+		halo1.Name = "HaloRingGold"
+		halo1.Shape = Enum.PartType.Cylinder
+		halo1.Material = Enum.Material.Neon
+		halo1.Color = GOLD_COL
+		halo1.Anchored = true
+		halo1.CanCollide = false
+		halo1.CanQuery = false
+		halo1.Parent = root
+
+		local halo2 = Instance.new("Part")
+		halo2.Name = "HaloRingCyan"
+		halo2.Shape = Enum.PartType.Cylinder
+		halo2.Material = Enum.Material.Neon
+		halo2.Color = CYAN_COL
+		halo2.Anchored = true
+		halo2.CanCollide = false
+		halo2.CanQuery = false
+		halo2.Parent = root
+
+		return {
+			active = false,
+			elapsed = 0,
+			position = Vector3.zero,
+			root = root,
+			beam = beam,
+			halo1 = halo1,
+			halo2 = halo2,
+		}
+	end
+
+	local function _getJackpotEntry(): JackpotEntry
+		for _, entry in ipairs(jackpotPool) do
+			if not entry.active then
+				return entry
+			end
+		end
+		if #jackpotPool < MAX_EXTRACTION_JACKPOTS then
+			local entry = _makeJackpotEntry(#jackpotPool + 1)
+			table.insert(jackpotPool, entry)
+			return entry
+		end
+		cursor = (cursor % #jackpotPool) + 1
+		return jackpotPool[cursor]
+	end
+
+	local function _stepJackpots(dt: number): ()
+		local anyActive = false
+		local lowVfx = _isLowVfx()
+		for _, entry in ipairs(jackpotPool) do
+			if entry.active then
+				entry.elapsed += dt
+				if entry.elapsed >= JACKPOT_DURATION then
+					entry.active = false
+					entry.root.Parent = nil
+				else
+					anyActive = true
+					local alpha = math.clamp(entry.elapsed / JACKPOT_DURATION, 0, 1)
+					local ease = 1 - math.pow(1 - alpha, 2)
+
+					local beamDiam = 5.5 * (1 - alpha * 0.55)
+					entry.beam.Size = Vector3.new(BEAM_HEIGHT, beamDiam, beamDiam)
+					entry.beam.CFrame = CFrame.new(
+						entry.position + Vector3.new(0, BEAM_HEIGHT * 0.5, 0)
+					) * UPRIGHT_ROT
+					entry.beam.Transparency = 0.2 + alpha * 0.8
+
+					local h1Diam = 7 + ease * 18
+					entry.halo1.Size = Vector3.new(0.55, h1Diam, h1Diam)
+					entry.halo1.CFrame = CFrame.new(
+						entry.position + Vector3.new(0, 1.5 + ease * 26, 0)
+					) * UPRIGHT_ROT
+					entry.halo1.Transparency = 0.15 + alpha * 0.85
+
+					if lowVfx then
+						entry.halo2.Transparency = 1
+					else
+						local h2Alpha = math.clamp((alpha - 0.15) / 0.85, 0, 1)
+						local h2Diam = 5 + h2Alpha * 22
+						entry.halo2.Size = Vector3.new(0.45, h2Diam, h2Diam)
+						entry.halo2.CFrame = CFrame.new(
+							entry.position + Vector3.new(0, 2.0 + h2Alpha * 34, 0)
+						) * UPRIGHT_ROT
+						entry.halo2.Transparency = if h2Alpha <= 0 then 1 else 0.15 + h2Alpha * 0.85
+					end
+				end
+			end
+		end
+		if not anyActive and heartbeatConn then
+			heartbeatConn:Disconnect()
+			heartbeatConn = nil
+		end
+	end
+
+	local function _handleExtractionJackpotFx(payload: unknown): ()
+		if type(payload) ~= "table" then
+			return
+		end
+		local data = payload :: { [string]: any }
+		local pos = if typeof(data.position) == "Vector3"
+			then data.position
+			else Vector3.new(0, 4, 0)
+
+		FeedbackController.playExtractionJackpotSfx()
+
+		local entry = _getJackpotEntry()
+		entry.active = true
+		entry.elapsed = 0
+		entry.position = pos
+		entry.root.Parent = _ensureVfxFolder()
+
+		if not heartbeatConn then
+			heartbeatConn = RunService.Heartbeat:Connect(_stepJackpots)
+		end
+	end
+
+	local function _connectRemote(remote: Instance): ()
+		if not (remote:IsA("RemoteEvent") or remote:IsA("UnreliableRemoteEvent")) then
+			return
+		end
+		if remote.Name == "ExtractionJackpotFx" then
+			if remoteConn then
+				remoteConn:Disconnect()
+			end
+			remoteConn = (remote :: RemoteEvent).OnClientEvent:Connect(_handleExtractionJackpotFx)
+		end
+	end
+
+	task.spawn(function()
+		local remotesFolder = ReplicatedStorage:WaitForChild("Remotes", 15)
+		if not remotesFolder then
+			return
+		end
+		local existing = remotesFolder:FindFirstChild("ExtractionJackpotFx")
+		if existing then
+			_connectRemote(existing)
+		end
+		childAddedConn = remotesFolder.ChildAdded:Connect(function(child: Instance)
+			if child.Name == "ExtractionJackpotFx" then
+				_connectRemote(child)
+			end
+		end)
+	end)
+
+	Players.PlayerRemoving:Connect(function(player: Player)
+		if player ~= _localPlayer then
+			return
+		end
+		if heartbeatConn then
+			heartbeatConn:Disconnect()
+			heartbeatConn = nil
+		end
+		if remoteConn then
+			remoteConn:Disconnect()
+			remoteConn = nil
+		end
+		if childAddedConn then
+			childAddedConn:Disconnect()
+			childAddedConn = nil
+		end
+		for i, entry in ipairs(jackpotPool) do
+			entry.active = false
+			if entry.root.Parent then
+				entry.root:Destroy()
+			end
+			jackpotPool[i] = nil :: any
+		end
+	end)
+end)(); -- Overhaul 63/64 IIFE 4: SquadLinkFx (MAX_SQUAD_LINKS = 6)
+(function(): ()
+	local MAX_SQUAD_LINKS = 6
+	local DEFAULT_LINK_DURATION = 2.2
+	local GOLD_COL = Color3.fromRGB(255, 215, 72)
+
+	type SquadLinkEntry = {
+		active: boolean,
+		elapsed: number,
+		duration: number,
+		playerA: Player?,
+		playerB: Player?,
+		attA: Attachment,
+		attB: Attachment,
+		beam: Beam,
+	}
+
+	local linkPool: { SquadLinkEntry } = {}
+	local cursor = 0
+	local heartbeatConn: RBXScriptConnection? = nil
+	local remoteConn: RBXScriptConnection? = nil
+	local childAddedConn: RBXScriptConnection? = nil
+
+	local function _resolveAnchorPart(player: Player?): BasePart?
+		if not player or not player.Parent then
+			return nil
+		end
+		local char = player.Character
+		if not char then
+			return nil
+		end
+		local hand = char:FindFirstChild("RightHand")
+		if hand and hand:IsA("BasePart") then
+			return hand
+		end
+		local root = char:FindFirstChild("HumanoidRootPart")
+		if root and root:IsA("BasePart") then
+			return root
+		end
+		return nil
+	end
+
+	local function _makeLinkEntry(idx: number): SquadLinkEntry
+		local attA = Instance.new("Attachment")
+		attA.Name = "SquadLinkAttA_" .. tostring(idx)
+
+		local attB = Instance.new("Attachment")
+		attB.Name = "SquadLinkAttB_" .. tostring(idx)
+
+		local beam = Instance.new("Beam")
+		beam.Name = "SquadLinkBeam_" .. tostring(idx)
+		beam.Attachment0 = attA
+		beam.Attachment1 = attB
+		beam.LightEmission = 1
+		beam.FaceCamera = true
+		beam.Width0 = 0.55
+		beam.Width1 = 0.55
+		beam.Segments = 12
+		beam.CurveSize0 = 1.5
+		beam.CurveSize1 = -1.5
+		beam.Enabled = false
+		beam.Parent = attA
+
+		return {
+			active = false,
+			elapsed = 0,
+			duration = DEFAULT_LINK_DURATION,
+			playerA = nil,
+			playerB = nil,
+			attA = attA,
+			attB = attB,
+			beam = beam,
+		}
+	end
+
+	local function _deactivateLink(entry: SquadLinkEntry): ()
+		entry.active = false
+		entry.playerA = nil
+		entry.playerB = nil
+		entry.beam.Enabled = false
+		entry.attA.Parent = nil
+		entry.attB.Parent = nil
+	end
+
+	local function _getLinkEntry(): SquadLinkEntry
+		for _, entry in ipairs(linkPool) do
+			if not entry.active then
+				return entry
+			end
+		end
+		if #linkPool < MAX_SQUAD_LINKS then
+			local entry = _makeLinkEntry(#linkPool + 1)
+			table.insert(linkPool, entry)
+			return entry
+		end
+		cursor = (cursor % #linkPool) + 1
+		return linkPool[cursor]
+	end
+
+	local function _stepLinks(dt: number): ()
+		local anyActive = false
+		local lowVfx = _isLowVfx()
+		for _, entry in ipairs(linkPool) do
+			if entry.active then
+				entry.elapsed += dt
+				local partA = _resolveAnchorPart(entry.playerA)
+				local partB = _resolveAnchorPart(entry.playerB)
+				if entry.elapsed >= entry.duration or not partA or not partB then
+					_deactivateLink(entry)
+				else
+					anyActive = true
+					if entry.attA.Parent ~= partA then
+						entry.attA.Parent = partA
+					end
+					if entry.attB.Parent ~= partB then
+						entry.attB.Parent = partB
+					end
+					local alpha = math.clamp(entry.elapsed / entry.duration, 0, 1)
+					local pulse = if lowVfx then 0 else math.sin(entry.elapsed * 14) * 0.22
+					local width = math.max(0.15, (0.65 + pulse) * (1 - alpha * 0.4))
+					entry.beam.Width0 = width
+					entry.beam.Width1 = width
+					entry.beam.Transparency = NumberSequence.new(0.1 + alpha * 0.85)
+				end
+			end
+		end
+		if not anyActive and heartbeatConn then
+			heartbeatConn:Disconnect()
+			heartbeatConn = nil
+		end
+	end
+
+	local function _handleSquadLinkFx(payload: unknown): ()
+		if type(payload) ~= "table" then
+			return
+		end
+		local data = payload :: { [string]: any }
+		local pA = if typeof(data.playerA) == "Instance" and data.playerA:IsA("Player")
+			then data.playerA
+			else nil
+		local pB = if typeof(data.playerB) == "Instance" and data.playerB:IsA("Player")
+			then data.playerB
+			else nil
+		if not pA or not pB then
+			return
+		end
+		local partA = _resolveAnchorPart(pA)
+		local partB = _resolveAnchorPart(pB)
+		if not partA or not partB then
+			return
+		end
+
+		local accent = if typeof(data.accentColor) == "Color3"
+			then data.accentColor
+			else Color3.fromRGB(0, 235, 255)
+		local duration = if type(data.duration) == "number"
+			then math.clamp(data.duration, 0.5, 5.0)
+			else DEFAULT_LINK_DURATION
+
+		local entry = _getLinkEntry()
+		entry.active = true
+		entry.elapsed = 0
+		entry.duration = duration
+		entry.playerA = pA
+		entry.playerB = pB
+		entry.attA.Parent = partA
+		entry.attB.Parent = partB
+		entry.beam.Color = ColorSequence.new(accent, GOLD_COL)
+		entry.beam.Transparency = NumberSequence.new(0.1)
+		entry.beam.Enabled = true
+
+		if not heartbeatConn then
+			heartbeatConn = RunService.Heartbeat:Connect(_stepLinks)
+		end
+	end
+
+	local function _connectRemote(remote: Instance): ()
+		if not (remote:IsA("RemoteEvent") or remote:IsA("UnreliableRemoteEvent")) then
+			return
+		end
+		if remote.Name == "SquadLinkFx" then
+			if remoteConn then
+				remoteConn:Disconnect()
+			end
+			remoteConn = (remote :: RemoteEvent).OnClientEvent:Connect(_handleSquadLinkFx)
+		end
+	end
+
+	task.spawn(function()
+		local remotesFolder = ReplicatedStorage:WaitForChild("Remotes", 15)
+		if not remotesFolder then
+			return
+		end
+		local existing = remotesFolder:FindFirstChild("SquadLinkFx")
+		if existing then
+			_connectRemote(existing)
+		end
+		childAddedConn = remotesFolder.ChildAdded:Connect(function(child: Instance)
+			if child.Name == "SquadLinkFx" then
+				_connectRemote(child)
+			end
+		end)
+	end)
+
+	Players.PlayerRemoving:Connect(function(player: Player)
+		for _, entry in ipairs(linkPool) do
+			if entry.active and (entry.playerA == player or entry.playerB == player) then
+				_deactivateLink(entry)
+			end
+		end
+		if player ~= _localPlayer then
+			return
+		end
+		if heartbeatConn then
+			heartbeatConn:Disconnect()
+			heartbeatConn = nil
+		end
+		if remoteConn then
+			remoteConn:Disconnect()
+			remoteConn = nil
+		end
+		if childAddedConn then
+			childAddedConn:Disconnect()
+			childAddedConn = nil
+		end
+		for i, entry in ipairs(linkPool) do
+			_deactivateLink(entry)
+			entry.beam:Destroy()
+			entry.attA:Destroy()
+			entry.attB:Destroy()
+			linkPool[i] = nil :: any
+		end
+	end)
+end)(); -- Overhaul 63/64 IIFE 5: SpeedlineVfx (MAX_SPEEDLINE_BARS = 12)
+(function(): ()
+	local MAX_SPEEDLINE_BARS = 12
+	local SPEED_THRESHOLD = 34
+
+	type SpeedBarEntry = {
+		frame: Frame,
+		baseX: number,
+		baseY: number,
+		isHorizontal: boolean,
+		baseOpacity: number,
+		phase: number,
+	}
+
+	local bars: { SpeedBarEntry } = {}
+	local gui: ScreenGui? = nil
+	local rootPart: BasePart? = nil
+	local alpha = 0
+	local elapsed = 0
+	local heartbeatConn: RBXScriptConnection? = nil
+	local charAddedConn: RBXScriptConnection? = nil
+
+	local function _ensureSpeedlineGui(): ScreenGui
+		if gui and gui.Parent then
+			return gui
+		end
+		local playerGui = _localPlayer:WaitForChild("PlayerGui")
+		local screenGui = Instance.new("ScreenGui")
+		screenGui.Name = "SpeedlineVfxGui"
+		screenGui.IgnoreGuiInset = true
+		screenGui.DisplayOrder = 2
+		screenGui.ResetOnSpawn = false
+		screenGui.Enabled = false
+		screenGui.Parent = playerGui
+
+		local whiteCol = Color3.fromRGB(245, 250, 255)
+		local cyanCol = Color3.fromRGB(0, 235, 255)
+
+		for i = 1, MAX_SPEEDLINE_BARS do
+			local bar = Instance.new("Frame")
+			bar.Name = "SpeedBar_" .. tostring(i)
+			bar.BorderSizePixel = 0
+			bar.AnchorPoint = Vector2.new(0.5, 0.5)
+			bar.BackgroundColor3 = if i % 2 == 0 then cyanCol else whiteCol
+			bar.BackgroundTransparency = 1
+			bar.ZIndex = 1
+
+			local isHorizontal = i <= 6
+			local baseX: number
+			local baseY: number
+			if isHorizontal then
+				local side = if i % 2 == 0 then 0.94 else 0.06
+				local slot = math.ceil(i / 2)
+				baseX = side
+				baseY = 0.16 + (slot - 1) * 0.34
+				bar.Size = UDim2.fromScale(0.11, 0.005)
+			else
+				local idx = i - 6
+				local sideY = if idx % 2 == 0 then 0.94 else 0.06
+				local slot = math.ceil(idx / 2)
+				baseX = 0.18 + (slot - 1) * 0.32
+				baseY = sideY
+				bar.Size = UDim2.fromScale(0.004, 0.12)
+			end
+			bar.Position = UDim2.fromScale(baseX, baseY)
+			bar.Parent = screenGui
+
+			table.insert(bars, {
+				frame = bar,
+				baseX = baseX,
+				baseY = baseY,
+				isHorizontal = isHorizontal,
+				baseOpacity = if i % 2 == 0 then 0.42 else 0.35,
+				phase = i * 0.85,
+			})
+		end
+
+		gui = screenGui
+		return screenGui
+	end
+
+	local function _bindCharacter(char: Model?): ()
+		rootPart = nil
+		if not char then
+			return
+		end
+		local hrp = char:FindFirstChild("HumanoidRootPart")
+		if hrp and hrp:IsA("BasePart") then
+			rootPart = hrp
+		else
+			task.spawn(function()
+				local awaited = char:WaitForChild("HumanoidRootPart", 5)
+				if awaited and awaited:IsA("BasePart") and _localPlayer.Character == char then
+					rootPart = awaited
+				end
+			end)
+		end
+	end
+
+	local function _stepSpeedlines(dt: number): ()
+		local active = false
+		if not _isLowVfx() then
+			if _localPlayer:GetAttribute("IsBoosting") == true then
+				active = true
+			elseif rootPart and rootPart.Parent then
+				local vel = rootPart.AssemblyLinearVelocity
+				local horizSpeed = Vector3.new(vel.X, 0, vel.Z).Magnitude
+				if horizSpeed > SPEED_THRESHOLD then
+					active = true
+				end
+			end
+		end
+
+		local target = if active then 1 else 0
+		alpha = alpha + (target - alpha) * math.min(1, dt * 8)
+
+		local screenGui = _ensureSpeedlineGui()
+		if alpha <= 0.01 then
+			alpha = 0
+			screenGui.Enabled = false
+			return
+		end
+
+		elapsed += dt
+		screenGui.Enabled = true
+		for _, entry in ipairs(bars) do
+			local flicker = 0.78 + 0.22 * math.sin(elapsed * 22 + entry.phase)
+			local jitter = math.sin(elapsed * 26 + entry.phase) * 0.012
+			entry.frame.BackgroundTransparency = 1 - (alpha * entry.baseOpacity * flicker)
+			if entry.isHorizontal then
+				entry.frame.Position = UDim2.fromScale(entry.baseX + jitter, entry.baseY)
+			else
+				entry.frame.Position = UDim2.fromScale(entry.baseX, entry.baseY + jitter)
+			end
+		end
+	end
+
+	_ensureSpeedlineGui()
+	_bindCharacter(_localPlayer.Character)
+	charAddedConn = _localPlayer.CharacterAdded:Connect(_bindCharacter)
+	heartbeatConn = RunService.Heartbeat:Connect(_stepSpeedlines)
+
+	Players.PlayerRemoving:Connect(function(player: Player)
+		if player ~= _localPlayer then
+			return
+		end
+		if heartbeatConn then
+			heartbeatConn:Disconnect()
+			heartbeatConn = nil
+		end
+		if charAddedConn then
+			charAddedConn:Disconnect()
+			charAddedConn = nil
+		end
+		rootPart = nil
+		table.clear(bars)
+		if gui then
+			gui:Destroy()
+			gui = nil
 		end
 	end)
 end)()

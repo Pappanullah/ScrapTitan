@@ -53,8 +53,8 @@ figma_file: JuubDfACDqANXvU8ZThQgF
 
 ## Related Design Notes
 
-- [[Blender_Assets_Overview]] — 3D PBR Blender pipeline (125 `.fbx` hero assets)
-- [[06_Overhaul_Log]] — Visual & UI evolution across Overhauls 18–62
+- [[Blender_Assets_Overview]] — 3D PBR Blender pipeline (128 `.fbx` hero assets)
+- [[06_Overhaul_Log]] — Visual & UI evolution across Overhauls 18–64
 
 ## Overhaul 35 — Full Modal Suite & Tactical Radar Polish
 
@@ -153,4 +153,9 @@ figma_file: JuubDfACDqANXvU8ZThQgF
 
 - **Drone Fusion Modal & Fleet UI:** Added [[DroneFusionModal]] wired to [[DroneFusionService]] via [[RequestDroneFusion]] and [[DroneFusionFx]].
 - **0–30s Golden Path & 5-Zone Lighting Clarity:** Added [[FtueGuideController]] for first-30-seconds onboarding and upgraded 5-zone lighting clarity in [[LightingController]].
+
+## Overhaul 63 & 64 — VolatileCargoChip, ServerBountyChip & 14-Check QA Fortress
+
+- **Volatile Extraction & Server Bounty HUD Chips:** Added `VolatileCargoChip` (wired to [[ExtractionRiskService]] & [[ExtractionJackpotFx]]) and `ServerBountyChip` (wired to [[ServerBountyService]] & [[ServerBountySync]]) in [[MainHud]].
+- **14-Check QA Fortress:** Extended `tests/run_all.luau` with Checks 12–14 (`0 Packages.Trove` references, `UiTheme.COLORS.*` token validator, and `src/client/` tofu-box glyph whitelist).
 
