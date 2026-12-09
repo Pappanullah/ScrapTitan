@@ -20,6 +20,7 @@ source: src/shared/network/Remotes.luau
 - [[FinisherChainService]] (`FireAllClients`)
 - [[OverloadPhaseService]] (`FireAllClients`)
 - [[PitRailgunService]] (`FireAllClients`)
+- [[RaidRewardService]] (`FireAllClients`)
 - [[SalvageService]] (`FireAllClients`)
 - [[ServerBountyService]] (`FireAllClients`)
 - [[ServerOverdriveService]] (`FireAllClients`)

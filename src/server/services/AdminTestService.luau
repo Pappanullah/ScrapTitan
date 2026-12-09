@@ -12,6 +12,7 @@ local Shared = ReplicatedStorage:WaitForChild("Shared")
 local AsphaltAudioAssets = require(Shared:WaitForChild("config"):WaitForChild("AsphaltAudioAssets"))
 local AssetRegistry = require(Shared:WaitForChild("config"):WaitForChild("AssetRegistry"))
 local BossPhaseConfig = require(Shared:WaitForChild("config"):WaitForChild("BossPhaseConfig"))
+local CoopEventConfig = require(Shared:WaitForChild("config"):WaitForChild("CoopEventConfig"))
 local EconomyConfig = require(Shared:WaitForChild("config"):WaitForChild("EconomyConfig"))
 local Remotes = require(Shared:WaitForChild("network"):WaitForChild("Remotes"))
 local TitanConfig = require(Shared:WaitForChild("config"):WaitForChild("TitanConfig"))
@@ -20,6 +21,7 @@ local Upgrades = require(Shared:WaitForChild("config"):WaitForChild("Upgrades"))
 local AuctionService = require(script.Parent:WaitForChild("AuctionService"))
 local BossRushService = require(script.Parent:WaitForChild("BossRushService"))
 local CarryService = require(script.Parent:WaitForChild("CarryService"))
+local CrewService = require(script.Parent:WaitForChild("CrewService"))
 local DataService = require(script.Parent:WaitForChild("DataService"))
 local DockService = require(script.Parent:WaitForChild("DockService"))
 local DockTrophyService = require(script.Parent:WaitForChild("DockTrophyService"))
@@ -1355,6 +1357,21 @@ function AdminTestService.runCombatLoopSmokeTest(player: Player): boolean
 			math.abs(BossPhaseConfig.computeWeakpointComboMult(3) - 1.36) < 0.001,
 			"computeWeakpointComboMult(3) ~= 1.36"
 		)
+
+		-- O68: Social Co-op (0 DataStore-Writes)
+		assert(CoopEventConfig.computeSquadSynergyMult(1) == 1.0, "SquadSynergy(1) ~= 1.0")
+		assert(CoopEventConfig.computeSquadSynergyMult(2) == 1.15, "SquadSynergy(2) ~= 1.15")
+		assert(CoopEventConfig.computeSquadSynergyMult(3) == 1.30, "SquadSynergy(3) ~= 1.30")
+		assert(CoopEventConfig.computeSquadSynergyMult(4) == 1.40, "SquadSynergy(4) ~= 1.40")
+		assert(#CoopEventConfig.RAID_MILESTONES == 3, "RAID_MILESTONES ~= 3")
+		assert(
+			CrewService.getSquadSynergyMultiplier(player) >= 1.0,
+			"getSquadSynergyMultiplier < 1"
+		)
+		assert(
+			RaidRewardService.simulateMilestonesForTest(player),
+			"simulateMilestonesForTest failed"
+		)
 	end)
 
 	if not ok then
@@ -1392,6 +1409,7 @@ function AdminTestService.runCombatLoopSmokeTest(player: Player): boolean
 	print("O65_SMOKE_PASS")
 	print("O66_SMOKE_PASS")
 	print("O67_SMOKE_PASS")
+	print("O68_SMOKE_PASS")
 	return true
 end
 

@@ -171,7 +171,7 @@ SalvageService.setOnBountyProgressCallback(ServerBountyService.recordProgress)
 
 print(
 	string.format(
-		"[ScrapTitan/Server] %s v%s — Overhaul 67 — Responsive Modal UIScale, Boss-Phase HUD Chip & Weakpoint Combo Damage 100%% bereit.",
+		"[ScrapTitan/Server] %s v%s — Overhaul 68 — Social Co-op Raid Milestones, Squad Synergy & Rare Titan Broadcasts 100%% bereit.",
 		GameInfo.NAME,
 		GameInfo.VERSION
 	)

@@ -3,14 +3,14 @@ tags: [service, server]
 layer: server
 status: active
 source: src/server/services/CrewService.luau
-loc: 266
+loc: 281
 security_audit: true
 player_removing_cleanup: true
 ---
 
 # CrewService
 
-> **Layer:** Server Service | **Source:** `src/server/services/CrewService.luau` | **LOC:** 266 | **Dashboard:** [[00_Dashboard]]
+> **Layer:** Server Service | **Source:** `src/server/services/CrewService.luau` | **LOC:** 281 | **Dashboard:** [[00_Dashboard]]
 
 ## Security & Lifecycle
 
@@ -19,12 +19,14 @@ player_removing_cleanup: true
 
 ## Dependencies (`require`)
 
+- [[CoopEventConfig]]
 - [[PlayerDataService]]
 - `Remotes`
 - [[SecurityAudit]]
 
 ## Referenced By
 
+- [[AdminTestService]]
 - [[DockService]]
 - [[SalvageService]]
 
@@ -39,6 +41,7 @@ player_removing_cleanup: true
 
 ## Public API
 
+- `CrewService.getSquadSynergyMultiplier()`
 - `CrewService.areCrewmates()`
 - `CrewService.notifyCrewDockAlarm()`
 - `CrewService.recordTitanCut()`

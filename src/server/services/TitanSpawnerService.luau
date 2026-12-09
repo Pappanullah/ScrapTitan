@@ -8,6 +8,7 @@ local Workspace = game:GetService("Workspace")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local AssetRegistry = require(Shared:WaitForChild("config"):WaitForChild("AssetRegistry"))
+local CoopEventConfig = require(Shared:WaitForChild("config"):WaitForChild("CoopEventConfig"))
 local MutationConfig = require(Shared:WaitForChild("config"):WaitForChild("MutationConfig"))
 local TitanConfig = require(Shared:WaitForChild("config"):WaitForChild("TitanConfig"))
 local Remotes = require(Shared:WaitForChild("network"):WaitForChild("Remotes"))
@@ -92,6 +93,7 @@ local _lastHitFlinchAt = 0
 local _rng = Random.new()
 local _onTitanRespawnHandler: (() -> ())? = nil
 local _lastPylonThresholdKey: string? = nil
+local _lastRareAnnounceAt = 0
 
 export type TitanTelemetrySnapshot = {
 	active: boolean,
@@ -678,6 +680,21 @@ function TitanSpawnerService.spawnTitan(forcedClassId: TitanConfig.TitanClassId?
 	_lastPylonThresholdKey = nil
 	_spawnTimestamp = os.clock()
 	_nextSpawnAt = 0
+	if
+		classDef.cashMultiplier >= 1.5
+		and os.clock() - _lastRareAnnounceAt >= CoopEventConfig.RARE_TITAN_ANNOUNCE_COOLDOWN_SEC
+	then
+		_lastRareAnnounceAt = os.clock()
+		Remotes.get("ActionFeed"):FireAllClients({
+			text = CoopEventConfig.formatRareTitanBanner(
+				classDef.displayName,
+				classDef.rarityLabel,
+				classDef.cashMultiplier
+			),
+			color = Color3.fromRGB(255, 210, 60),
+		})
+		Workspace:SetAttribute("LastRareTitanAnnounced", classDef.displayName)
+	end
 	if _onTitanRespawnHandler then
 		_onTitanRespawnHandler()
 	end

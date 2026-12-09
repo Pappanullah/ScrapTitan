@@ -3,14 +3,14 @@ tags: [service, server]
 layer: server
 status: active
 source: src/server/services/TitanSpawnerService.luau
-loc: 1584
+loc: 1601
 security_audit: false
 player_removing_cleanup: false
 ---
 
 # TitanSpawnerService
 
-> **Layer:** Server Service | **Source:** `src/server/services/TitanSpawnerService.luau` | **LOC:** 1584 | **Dashboard:** [[00_Dashboard]]
+> **Layer:** Server Service | **Source:** `src/server/services/TitanSpawnerService.luau` | **LOC:** 1601 | **Dashboard:** [[00_Dashboard]]
 
 ## Security & Lifecycle
 
@@ -22,6 +22,7 @@ player_removing_cleanup: false
 - [[AssetRegistry]]
 - [[CarryService]]
 - [[ContractService]]
+- [[CoopEventConfig]]
 - [[CoopExtractionService]]
 - [[CoreAlarmService]]
 - [[MutationConfig]]

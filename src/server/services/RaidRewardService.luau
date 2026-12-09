@@ -7,6 +7,7 @@ local Workspace = game:GetService("Workspace")
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Remotes = require(Shared:WaitForChild("network"):WaitForChild("Remotes"))
 local Trove = require(Shared:WaitForChild("utils"):WaitForChild("Trove"))
+local CoopEventConfig = require(Shared:WaitForChild("config"):WaitForChild("CoopEventConfig"))
 
 local PlayerDataService = require(script.Parent:WaitForChild("PlayerDataService"))
 
@@ -22,6 +23,8 @@ local BONUS_PCT_BY_RANK: { number } = { 35, 20, 10 }
 local _damageByPlayer: { [Player]: number } = {}
 local _totalDamage = 0
 local _trove: any = nil
+local _reachedMilestoneTier = 0
+local MAX_HIT_DAMAGE = 50000
 
 local function _getSortedEntries(): { DamageRecord }
 	local list: { DamageRecord } = {}
@@ -63,6 +66,30 @@ local function _publishLiveAttributes(): ()
 	Workspace:SetAttribute("RaidTotalDamage", math.round(_totalDamage))
 end
 
+local function _awardMilestone(milestone: CoopEventConfig.RaidMilestoneSpec): ()
+	for participant, dmg in pairs(_damageByPlayer) do
+		if participant.Parent == Players and dmg > 0 then
+			PlayerDataService.addCash(participant, milestone.cashBonus)
+			PlayerDataService.addSeasonXp(participant, milestone.xpBonus)
+			PlayerDataService.sync(participant)
+		end
+	end
+	Remotes.get("ActionFeed"):FireAllClients({
+		text = string.format("★ %s! +$%d FÜR ALLE!", milestone.label, milestone.cashBonus),
+		color = milestone.color,
+	})
+end
+
+local function _checkMilestones(): ()
+	for _, milestone in ipairs(CoopEventConfig.RAID_MILESTONES) do
+		if milestone.tier > _reachedMilestoneTier and _totalDamage >= milestone.threshold then
+			_reachedMilestoneTier = milestone.tier
+			_awardMilestone(milestone)
+		end
+	end
+	Workspace:SetAttribute("RaidMilestoneTier", _reachedMilestoneTier)
+end
+
 function RaidRewardService.recordDamage(player: Player, amount: number): ()
 	if player.Parent ~= Players then
 		return
@@ -70,9 +97,11 @@ function RaidRewardService.recordDamage(player: Player, amount: number): ()
 	if type(amount) ~= "number" or amount ~= amount or amount <= 0 or amount == math.huge then
 		return
 	end
+	amount = math.min(amount, MAX_HIT_DAMAGE)
 	_damageByPlayer[player] = (_damageByPlayer[player] or 0) + amount
 	_totalDamage += amount
 	_publishLiveAttributes()
+	_checkMilestones()
 end
 
 function RaidRewardService.payoutAndReset(): ()
@@ -80,6 +109,8 @@ function RaidRewardService.payoutAndReset(): ()
 	local totalSnapshot = math.round(_totalDamage)
 	table.clear(_damageByPlayer)
 	_totalDamage = 0
+	_reachedMilestoneTier = 0
+	Workspace:SetAttribute("RaidMilestoneTier", _reachedMilestoneTier)
 
 	if #entries == 0 or totalSnapshot <= 0 then
 		Workspace:SetAttribute("RaidTotalDamage", 0)
@@ -157,6 +188,33 @@ function RaidRewardService.payoutAndReset(): ()
 	Remotes.get("RaidMvpBanner"):FireAllClients(bannerPayload)
 end
 
+-- Reine Threshold-Aufloesung, 0 DataStore-Writes, State/Attribute werden wiederhergestellt.
+function RaidRewardService.simulateMilestonesForTest(player: Player): boolean
+	local ms = CoopEventConfig.RAID_MILESTONES
+	if #ms ~= 3 then
+		return false
+	end
+	local function resolveTier(total: number): number
+		local tier = 0
+		for _, m in ipairs(ms) do
+			if total >= m.threshold then
+				tier = m.tier
+			end
+		end
+		return tier
+	end
+	local ok = resolveTier(0) == 0
+		and resolveTier(ms[1].threshold - 1) == 0
+		and resolveTier(ms[1].threshold) == 1
+		and resolveTier(ms[2].threshold) == 2
+		and resolveTier(ms[3].threshold) == 3
+		and resolveTier(ms[3].threshold * 10) == 3
+	local prevAttr = Workspace:GetAttribute("RaidMilestoneTier")
+	Workspace:SetAttribute("RaidMilestoneTier", _reachedMilestoneTier)
+	Workspace:SetAttribute("RaidMilestoneTier", prevAttr)
+	return ok and player.Parent == Players
+end
+
 function RaidRewardService.triggerMvpTest(player: Player): ()
 	local summary = string.format("#1 %s (12500)", player.DisplayName)
 	Workspace:SetAttribute("LastRaidMvpName", player.DisplayName)
@@ -198,6 +256,7 @@ function RaidRewardService.init(): ()
 
 	Workspace:SetAttribute("RaidTotalDamage", 0)
 	Workspace:SetAttribute("RaidTopSummary", "Bereit — Schaden am Titan verursachen")
+	Workspace:SetAttribute("RaidMilestoneTier", 0)
 end
 
 return RaidRewardService

@@ -3,14 +3,14 @@ tags: [service, server]
 layer: server
 status: active
 source: src/server/services/RaidRewardService.luau
-loc: 204
+loc: 263
 security_audit: false
 player_removing_cleanup: true
 ---
 
 # RaidRewardService
 
-> **Layer:** Server Service | **Source:** `src/server/services/RaidRewardService.luau` | **LOC:** 204 | **Dashboard:** [[00_Dashboard]]
+> **Layer:** Server Service | **Source:** `src/server/services/RaidRewardService.luau` | **LOC:** 263 | **Dashboard:** [[00_Dashboard]]
 
 ## Security & Lifecycle
 
@@ -19,6 +19,7 @@ player_removing_cleanup: true
 
 ## Dependencies (`require`)
 
+- [[CoopEventConfig]]
 - [[PlayerDataService]]
 - `Remotes`
 - `Trove`
@@ -31,6 +32,7 @@ player_removing_cleanup: true
 
 ## Remotes Fired
 
+- [[ActionFeed]] (`FireAllClients`)
 - [[LootOrbBurst]] (`FireClient`)
 - [[RaidMvpBanner]] (`FireAllClients`)
 
@@ -42,6 +44,7 @@ player_removing_cleanup: true
 
 - `RaidRewardService.recordDamage()`
 - `RaidRewardService.payoutAndReset()`
+- `RaidRewardService.simulateMilestonesForTest()`
 - `RaidRewardService.triggerMvpTest()`
 - `RaidRewardService.init()`
 

@@ -6,6 +6,8 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Remotes = require(Shared:WaitForChild("network"):WaitForChild("Remotes"))
 
+local CoopEventConfig = require(Shared:WaitForChild("config"):WaitForChild("CoopEventConfig"))
+
 local PlayerDataService = require(script.Parent:WaitForChild("PlayerDataService"))
 local SecurityAudit = require(script.Parent:WaitForChild("SecurityAudit"))
 
@@ -61,6 +63,13 @@ local function _syncBadge(player: Player): ()
 	end
 end
 
+function CrewService.getSquadSynergyMultiplier(player: Player): number
+	local leaderId = _playerCrewLeaderId[player]
+	local crew = if leaderId then _crewsByLeaderId[leaderId] else nil
+	local size = if crew then #crew.members else 1
+	return CoopEventConfig.computeSquadSynergyMult(size)
+end
+
 local function _broadcastAll(): ()
 	local summaries: { Remotes.CrewSummary } = {}
 	for leaderId, crew in pairs(_crewsByLeaderId) do
@@ -88,6 +97,7 @@ local function _broadcastAll(): ()
 		}
 		Remotes.get("CrewUpdate"):FireClient(player, payload)
 		_syncBadge(player)
+		player:SetAttribute("SquadSynergyMult", CrewService.getSquadSynergyMultiplier(player))
 	end
 end
 
@@ -245,7 +255,12 @@ function CrewService.init(): ()
 			end
 		end)
 
+	for _, existing in ipairs(Players:GetPlayers()) do
+		existing:SetAttribute("SquadSynergyMult", CrewService.getSquadSynergyMultiplier(existing))
+	end
+
 	Players.PlayerAdded:Connect(function(player: Player)
+		player:SetAttribute("SquadSynergyMult", CrewService.getSquadSynergyMultiplier(player))
 		player.CharacterAdded:Connect(function()
 			task.defer(function()
 				_syncBadge(player)

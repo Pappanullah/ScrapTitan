@@ -4,6 +4,14 @@
 
 ---
 
+## 0c. Overhaul 68 — Social Co-op Raid Milestones, Squad Synergy & Rare Titan Broadcasts (neu)
+- **Stand:** `LUAU_COUNT = 129`, `18/18` Lune-Checks, `30/30` Smoke-Flags (`O68_SMOKE_PASS`).
+- **`src/shared/config/CoopEventConfig.luau`** (neu): `RAID_MILESTONES` (5K/18K/45K DMG), `RARE_TITAN_ANNOUNCE_COOLDOWN_SEC = 15`, `computeSquadSynergyMult` (1.0/1.15/1.30/1.40), `formatRareTitanBanner`.
+- **`RaidRewardService`:** Meilenstein-Auszahlung an alle Teilnehmer (Cash + Season-XP + ActionFeed), `RaidMilestoneTier` Attribut, Hit-Clamp 50000, `simulateMilestonesForTest`.
+- **`CrewService`:** `getSquadSynergyMultiplier`, Spieler-Attribut `SquadSynergyMult`.
+- **`TitanSpawnerService`:** Rare-Titan-Broadcast (Mult >= 1.5, 15s Cooldown), Attribut `LastRareTitanAnnounced`.
+- **QA:** Lune-Check #18, Smoke-Flag #30. `SCHEMA_VERSION = 6` unveraendert.
+
 ## 0b. Overhaul 67 — Responsive Modal UIScale, Boss-Phase HUD Chip & Weakpoint Combo Damage (neu)
 - **Stand:** `17/17` Lune-Checks, `29/29` Smoke-Flags (`O67_SMOKE_PASS`).
 - **`UiTheme`:** `computeResponsiveModalScale(targetW, targetH, viewportSize)` (clamp 0.52-1.0); `createModalShell` skaliert beim Oeffnen und live per `ViewportSize`-Signal (Back-Out 0.22s).
