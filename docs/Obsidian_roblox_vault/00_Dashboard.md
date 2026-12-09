@@ -13,13 +13,13 @@ status: active
 
 | Metric | Value | Notes |
 | :--- | ---: | :--- |
-| Total `.luau` Source Files | **126** | Includes server/client bootstraps, services, controllers, UI, shared configs & network |
+| Total `.luau` Source Files | **127** | Includes server/client bootstraps, services, controllers, UI, shared configs & network |
 | Server Services (`01_Services`) | **66** | 36 with [[SecurityAudit]], 51 with `PlayerRemoving` cleanup |
 | Client Controllers & UI (`02_Controllers_UI`) | **36** | 19 Controllers + 17 UI Modules |
 | Network Remotes (`03_Remotes`) | **90** | Declared in `src/shared/network/Remotes.luau` |
-| Shared Configs (`04_Config_Balancing`) | **19** | Balancing, cosmetics, audio & asset registry |
+| Shared Configs (`04_Config_Balancing`) | **20** | Balancing, cosmetics, audio & asset registry |
 | Blender `.fbx` Assets (`05_Assets_Design`) | **128** | 25 imported in Studio, 106 pending batch import |
-| Total Vault Notes | **215** | 100% automated cross-linked knowledge graph |
+| Total Vault Notes | **216** | 100% automated cross-linked knowledge graph |
 
 ## Core Gameplay Loop
 
@@ -59,7 +59,7 @@ All **90** RemoteEvents declared in `src/shared/network/Remotes.luau`:
 - **Overhaul 23–64 Remotes:** [[OverloadPhaseState]], [[ContractSync]], [[TitanMutatorSync]], [[TitanCollapseFinisher]], [[TrophyShowcaseSync]], [[LootOrbBurst]], [[RareDropBanner]], [[HangarUpgradeFx]], [[BossTelegraphFx]], [[CoreExtractionCelebration]], [[HangarHypeFx]], [[RaidMvpBanner]], [[RequestFastTravel]], [[FastTravelFx]], [[CutterBeamFx]], [[RequestDroneFusion]], [[DroneFusionFx]], [[ServerOverdriveFx]], [[ArmorShearFx]], [[TitanCollapseFx]], [[ExtractionJackpotFx]], [[ServerBountySync]], [[SquadLinkFx]]
 
 ### 4. Config & Balancing (`04_Config_Balancing/`)
-All **19** shared configuration modules:
+All **20** shared configuration modules:
 - [[GameInfo]], [[TitanConfig]], [[ToolTiers]], [[Upgrades]], [[MutationConfig]], [[AssetRegistry]], [[Sounds]], [[Monetization]]
 - [[GadgetConfig]], [[SkillTreeConfig]], [[RelicConfig]], [[SeasonPassConfig]], [[DailyRewardConfig]], [[AchievementConfig]], [[DockSkinConfig]], [[WorldEventConfig]]
 

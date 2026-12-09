@@ -1,0 +1,42 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(powershell *)",
+      "Bash(git status*)",
+      "Bash(git diff*)",
+      "Bash(git log*)",
+      "Bash(selene *)",
+      "Bash(stylua *)",
+      "Bash(lune *)",
+      "Bash(rojo *)"
+    ],
+    "deny": [
+      "Read(**/.env*)",
+      "Bash(*ASPHALT_API_KEY*)",
+      "Bash(*RBXCLOUD_API_KEY*)"
+    ]
+  },
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "powershell -NoProfile -ExecutionPolicy Bypass -File C:\\Dev\\Roblox\\ScrapTitan\\tools\\claude_post_edit_hook.ps1"
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "powershell -NoProfile -ExecutionPolicy Bypass -File C:\\Dev\\Roblox\\ScrapTitan\\tools\\claude_stop_gate_hook.ps1"
+          }
+        ]
+      }
+    ]
+  }
+}

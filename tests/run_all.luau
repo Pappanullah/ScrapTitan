@@ -807,8 +807,7 @@ do
 		recordFail(checkName, "Missing " .. uiThemePath)
 	else
 		local themeSrc = fs.readFile(uiThemePath)
-		local colorsBlock =
-			string.match(themeSrc, "UiTheme%.COLORS%s*=%s*table%.freeze%({(.-)}%)")
+		local colorsBlock = string.match(themeSrc, "UiTheme%.COLORS%s*=%s*table%.freeze%({(.-)}%)")
 		if not colorsBlock then
 			recordFail(checkName, "Could not parse UiTheme.COLORS block")
 		else
@@ -887,17 +886,59 @@ do
 	if #hits > 0 then
 		recordFail(
 			checkName,
-			string.format(
-				"%d forbidden glyph(s) found: %s",
-				#hits,
-				table.concat(hits, ", ")
-			)
+			string.format("%d forbidden glyph(s) found: %s", #hits, table.concat(hits, ", "))
 		)
 	else
 		recordPass(
 			checkName,
 			string.format("0 forbidden glyphs across %d client files", #clientLuauFiles)
 		)
+	end
+end
+
+-- 15. EconomyConfig & Upgrades Lv.8 invariants
+do
+	local checkName = "15. EconomyConfig & Upgrades Lv.8 invariants"
+	local economyPath = "src/shared/config/EconomyConfig.luau"
+	local upgradesPath = "src/shared/config/Upgrades.luau"
+	local consumers = {
+		"src/server/services/ExtractionRiskService.luau",
+		"src/server/services/ZoneGameplayService.luau",
+	}
+	local problems: { string } = {}
+
+	if not fs.isFile(economyPath) then
+		table.insert(problems, "Missing " .. economyPath)
+	else
+		local firstLine = string.match(fs.readFile(economyPath), "^([^\r\n]*)") or ""
+		if firstLine ~= "--!strict" then
+			table.insert(problems, economyPath .. " missing --!strict on line 1")
+		end
+	end
+
+	if not fs.isFile(upgradesPath) then
+		table.insert(problems, "Missing " .. upgradesPath)
+	else
+		local upgSrc = fs.readFile(upgradesPath)
+		for _, cost in { "8500", "9200", "10000", "11500" } do
+			if string.find(upgSrc, cost, 1, true) == nil then
+				table.insert(problems, "Upgrades.luau missing Lv.8 cost " .. cost)
+			end
+		end
+	end
+
+	for _, path in consumers do
+		if not fs.isFile(path) then
+			table.insert(problems, "Missing " .. path)
+		elseif string.find(fs.readFile(path), "EconomyConfig", 1, true) == nil then
+			table.insert(problems, basename(path) .. " does not reference EconomyConfig")
+		end
+	end
+
+	if #problems > 0 then
+		recordFail(checkName, table.concat(problems, "; "))
+	else
+		recordPass(checkName, "EconomyConfig strict, Upgrades Lv.8 costs present, services wired")
 	end
 end
 

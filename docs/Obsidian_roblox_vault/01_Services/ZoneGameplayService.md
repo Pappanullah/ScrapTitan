@@ -19,6 +19,7 @@ player_removing_cleanup: true
 
 ## Dependencies (`require`)
 
+- [[EconomyConfig]]
 - [[PlayerDataService]]
 - `Remotes`
 - [[SecurityAudit]]

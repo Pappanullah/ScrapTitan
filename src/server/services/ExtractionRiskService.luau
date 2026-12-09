@@ -6,6 +6,7 @@ local Workspace = game:GetService("Workspace")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local AssetRegistry = require(Shared:WaitForChild("config"):WaitForChild("AssetRegistry"))
+local EconomyConfig = require(Shared:WaitForChild("config"):WaitForChild("EconomyConfig"))
 local Remotes = require(Shared:WaitForChild("network"):WaitForChild("Remotes"))
 local Trove = require(Shared:WaitForChild("utils"):WaitForChild("Trove"))
 
@@ -28,17 +29,8 @@ type TankParts = {
 }
 
 local POD_INTERACT_DISTANCE = 16
-local KO_LOSS_RATIO = 0.35
-local OVERLOAD_GREED_BONUS = 0.75
-
-local ZONE_MULTIPLIERS: { [string]: number } = {
-	SalvageCitadel = 1.0,
-	DeepPit = 1.0,
-	RustCanyon = 1.0,
-	MoltenFoundry = 1.6,
-	ReactorCore = 2.4,
-	AbyssalGraveyard = 3.8,
-}
+local KO_LOSS_RATIO = EconomyConfig.KO_LOSS_RATIO
+local OVERLOAD_GREED_BONUS = EconomyConfig.OVERLOAD_GREED_BONUS
 
 local POD_SPECS: { PodSpec } = {
 	{
@@ -91,9 +83,7 @@ end
 
 local function _computeMultiplier(zoneId: string?): number
 	local resolvedZone = if zoneId and zoneId ~= "" then zoneId else "SalvageCitadel"
-	local baseMult = ZONE_MULTIPLIERS[resolvedZone] or 1.0
-	local greedBonus = if _isOverloadActive() then OVERLOAD_GREED_BONUS else 0
-	return baseMult + greedBonus
+	return EconomyConfig.getZoneExtractionMultiplier(resolvedZone, _isOverloadActive())
 end
 
 local function _getPlayerMultiplier(player: Player): number
@@ -223,7 +213,10 @@ local function _onPlayerDied(player: Player): ()
 
 	PlayerDataService.sendToast(
 		player,
-		string.format("◆ K.O.! %d%% VOLATILE CARGO VERLOREN — NUTZE EXTRACTION PODS!", 35),
+		string.format(
+			"◆ K.O.! %d%% VOLATILE CARGO VERLOREN — NUTZE EXTRACTION PODS!",
+			math.round(KO_LOSS_RATIO * 100)
+		),
 		Color3.fromRGB(255, 95, 85)
 	)
 end
@@ -426,7 +419,7 @@ local function _buildExtractionPods(): ()
 		subLabel.Text = string.format(
 			"◈ %s (%.1f× RISK-MULT)",
 			spec.displayName,
-			ZONE_MULTIPLIERS[spec.zoneId] or 1.0
+			EconomyConfig.getZoneExtractionMultiplier(spec.zoneId, false)
 		)
 		subLabel.Parent = bg
 
@@ -581,19 +574,22 @@ function ExtractionRiskService.simulateForTest(player: Player): ()
 	local greed = if _isOverloadActive() then OVERLOAD_GREED_BONUS else 0
 
 	assert(
-		math.abs(_computeMultiplier("RustCanyon") - (1.0 + greed)) < 0.001,
+		math.abs(_computeMultiplier("RustCanyon") - EconomyConfig.applySoftCap(1.0 + greed)) < 0.001,
 		"RustCanyon mult mismatch"
 	)
 	assert(
-		math.abs(_computeMultiplier("MoltenFoundry") - (1.6 + greed)) < 0.001,
+		math.abs(_computeMultiplier("MoltenFoundry") - EconomyConfig.applySoftCap(1.6 + greed))
+			< 0.001,
 		"MoltenFoundry mult mismatch"
 	)
 	assert(
-		math.abs(_computeMultiplier("ReactorCore") - (2.4 + greed)) < 0.001,
+		math.abs(_computeMultiplier("ReactorCore") - EconomyConfig.applySoftCap(2.4 + greed))
+			< 0.001,
 		"ReactorCore mult mismatch"
 	)
 	assert(
-		math.abs(_computeMultiplier("AbyssalGraveyard") - (3.8 + greed)) < 0.001,
+		math.abs(_computeMultiplier("AbyssalGraveyard") - EconomyConfig.applySoftCap(3.8 + greed))
+			< 0.001,
 		"AbyssalGraveyard mult mismatch"
 	)
 
@@ -603,8 +599,10 @@ function ExtractionRiskService.simulateForTest(player: Player): ()
 
 	assert(player:GetAttribute("VolatileCargoCash") == 1250, "VolatileCargoCash attribute mismatch")
 	assert(
-		math.abs(((player:GetAttribute("VolatileZoneMult") :: number?) or 0) - (2.4 + greed))
-			< 0.001,
+		math.abs(
+			((player:GetAttribute("VolatileZoneMult") :: number?) or 0)
+				- EconomyConfig.applySoftCap(2.4 + greed)
+		) < 0.001,
 		"VolatileZoneMult attribute mismatch"
 	)
 

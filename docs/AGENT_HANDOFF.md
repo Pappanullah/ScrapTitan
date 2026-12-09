@@ -4,6 +4,14 @@
 
 ---
 
+## 0. Overhaul 65 — Core-Loop & Economy-Balancing (neu)
+- **Stand:** `LUAU_COUNT = 127`, `15/15` Lune-Checks, `27/27` Smoke-Flags (`O65_SMOKE_PASS`), `selene 0/0/0`.
+- **`src/shared/config/EconomyConfig.luau`** (neu): Single Source of Truth fuer `ZONE_PROFILES` (6 Zonen), `KO_LOSS_RATIO = 0.35`, `OVERLOAD_GREED_BONUS = 0.75`, Soft-Cap (`applySoftCap`: linear bis 6.0, danach glatte Daempfung bis 18.0), `getRebirthCashBonus`, `getZoneExtractionMultiplier`, `getZoneWreckMultiplier`, `simulateProgressionSnapshot`.
+- **`Upgrades.luau`:** alle 4 Upgrades auf 8 Stufen (Lv. 7-8 = Mid-/Endgame-Sink, max. Kosten 8500 / 9200 / 10000 / 11500).
+- **Einbindung:** `ExtractionRiskService` (Zonen-Multiplikator, KO-Verlust, Greed-Bonus) und `ZoneGameplayService` (Wreck-Payout-Multiplikator mit `applySoftCap`) nutzen `EconomyConfig`.
+- **QA:** Lune-Check #15, Smoke-Flag #27 in `AdminTestService.runCombatLoopSmokeTest`.
+- `SCHEMA_VERSION = 6` unveraendert.
+
 ## 1. Verifizierter Projekt-Stand (Baseline nach Overhaul 63 & 64)
 
 - **Repository:** `C:\Dev\Roblox\ScrapTitan` (`origin/main` = `https://github.com/Pappanullah/ScrapTitan.git`)

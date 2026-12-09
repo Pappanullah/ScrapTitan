@@ -61,7 +61,7 @@ end)
 
 print(
 	string.format(
-		"[ScrapTitan/Client] %s v%s — Overhaul 63/64 Armor Shear, Squad-Link, Extraction Risk & Server Bounties 100%% bereit.",
+		"[ScrapTitan/Client] %s v%s — Overhaul 65 — EconomyConfig Single Source of Truth, Lv.8 Upgrades & Anti-Inflation Soft-Cap 100%% bereit.",
 		GameInfo.NAME,
 		GameInfo.VERSION
 	)

@@ -171,7 +171,7 @@ SalvageService.setOnBountyProgressCallback(ServerBountyService.recordProgress)
 
 print(
 	string.format(
-		"[ScrapTitan/Server] %s v%s — Overhaul 63/64 Extraction Risk, Server Bounties, Armor Shear & Squad-Link 100%% bereit.",
+		"[ScrapTitan/Server] %s v%s — Overhaul 65 — EconomyConfig Single Source of Truth, Lv.8 Upgrades & Anti-Inflation Soft-Cap 100%% bereit.",
 		GameInfo.NAME,
 		GameInfo.VERSION
 	)

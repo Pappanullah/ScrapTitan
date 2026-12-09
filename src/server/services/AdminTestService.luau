@@ -11,8 +11,10 @@ local Workspace = game:GetService("Workspace")
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local AsphaltAudioAssets = require(Shared:WaitForChild("config"):WaitForChild("AsphaltAudioAssets"))
 local AssetRegistry = require(Shared:WaitForChild("config"):WaitForChild("AssetRegistry"))
+local EconomyConfig = require(Shared:WaitForChild("config"):WaitForChild("EconomyConfig"))
 local Remotes = require(Shared:WaitForChild("network"):WaitForChild("Remotes"))
 local TitanConfig = require(Shared:WaitForChild("config"):WaitForChild("TitanConfig"))
+local Upgrades = require(Shared:WaitForChild("config"):WaitForChild("Upgrades"))
 
 local AuctionService = require(script.Parent:WaitForChild("AuctionService"))
 local BossRushService = require(script.Parent:WaitForChild("BossRushService"))
@@ -1305,6 +1307,18 @@ function AdminTestService.runCombatLoopSmokeTest(player: Player): boolean
 			hydratedCount >= 128,
 			string.format("HydratedAssetCount < 128 (got %d)", hydratedCount)
 		)
+
+		-- O65: EconomyConfig Single Source of Truth, Lv.8 Upgrades & Anti-Inflation Soft-Cap (0 DataStore-Writes)
+		assert(EconomyConfig.applySoftCap(1) == 1, "applySoftCap(1) ~= 1")
+		assert(EconomyConfig.applySoftCap(6) == 6, "applySoftCap(6) ~= 6")
+		local cappedHuge = EconomyConfig.applySoftCap(100)
+		assert(cappedHuge <= 18 and cappedHuge > 6, "applySoftCap(100) out of (6, 18]")
+		assert(Upgrades.getNextCost("CutterPower", 7) == 8500, "CutterPower Lv.8 cost ~= 8500")
+		assert(Upgrades.getNextCost("CutterPower", 8) == nil, "CutterPower has a Lv.9")
+		assert(
+			EconomyConfig.simulateProgressionSnapshot().zoneCount == 6,
+			"EconomyConfig zoneCount ~= 6"
+		)
 	end)
 
 	if not ok then
@@ -1339,6 +1353,7 @@ function AdminTestService.runCombatLoopSmokeTest(player: Player): boolean
 	print("O59_SMOKE_PASS")
 	print("O61_SMOKE_PASS")
 	print("O63_SMOKE_PASS")
+	print("O65_SMOKE_PASS")
 	return true
 end
 

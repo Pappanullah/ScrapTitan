@@ -5,6 +5,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Workspace = game:GetService("Workspace")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
+local EconomyConfig = require(Shared:WaitForChild("config"):WaitForChild("EconomyConfig"))
 local Remotes = require(Shared:WaitForChild("network"):WaitForChild("Remotes"))
 
 local PlayerDataService = require(script.Parent:WaitForChild("PlayerDataService"))
@@ -692,10 +693,9 @@ function ZoneGameplayService.handleZoneWreckCut(
 
 	local mutation = _rollMutation(record.spec.zoneId)
 	local playerMult = PlayerDataService.getCashMultiplier(player)
-	local totalCash = math.max(
-		5,
-		math.round(record.spec.baseCash * record.spec.zoneMult * mutation.cashMult * playerMult)
-	)
+	local zoneMult = EconomyConfig.getZoneWreckMultiplier(record.spec.zoneId)
+	local payoutMult = EconomyConfig.applySoftCap(zoneMult * mutation.cashMult * playerMult)
+	local totalCash = math.max(5, math.round(record.spec.baseCash * payoutMult))
 
 	PlayerDataService.addCash(player, totalCash)
 	PlayerDataService.sync(player)
