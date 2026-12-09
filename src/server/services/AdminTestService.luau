@@ -11,6 +11,7 @@ local Workspace = game:GetService("Workspace")
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local AsphaltAudioAssets = require(Shared:WaitForChild("config"):WaitForChild("AsphaltAudioAssets"))
 local AssetRegistry = require(Shared:WaitForChild("config"):WaitForChild("AssetRegistry"))
+local BossPhaseConfig = require(Shared:WaitForChild("config"):WaitForChild("BossPhaseConfig"))
 local EconomyConfig = require(Shared:WaitForChild("config"):WaitForChild("EconomyConfig"))
 local Remotes = require(Shared:WaitForChild("network"):WaitForChild("Remotes"))
 local TitanConfig = require(Shared:WaitForChild("config"):WaitForChild("TitanConfig"))
@@ -39,6 +40,7 @@ local SalvageService = require(script.Parent:WaitForChild("SalvageService"))
 local ServerBountyService = require(script.Parent:WaitForChild("ServerBountyService"))
 local ServerOverdriveService = require(script.Parent:WaitForChild("ServerOverdriveService"))
 local TitanBossAttackService = require(script.Parent:WaitForChild("TitanBossAttackService"))
+local TitanShieldService = require(script.Parent:WaitForChild("TitanShieldService"))
 local TitanSpawnerService = require(script.Parent:WaitForChild("TitanSpawnerService"))
 local ToolVisualService = require(script.Parent:WaitForChild("ToolVisualService"))
 local WeatherService = require(script.Parent:WaitForChild("WeatherService"))
@@ -1319,6 +1321,33 @@ function AdminTestService.runCombatLoopSmokeTest(player: Player): boolean
 			EconomyConfig.simulateProgressionSnapshot().zoneCount == 6,
 			"EconomyConfig zoneCount ~= 6"
 		)
+
+		-- O66: Interactive Boss Phases & Destructible Shield Nodes (0 DataStore-Writes)
+		assert(BossPhaseConfig.resolvePhase(0.9).index == 1, "resolvePhase(0.9) ~= 1")
+		assert(BossPhaseConfig.resolvePhase(0.5).index == 2, "resolvePhase(0.5) ~= 2")
+		assert(BossPhaseConfig.resolvePhase(0.1).index == 3, "resolvePhase(0.1) ~= 3")
+		assert(
+			math.abs(BossPhaseConfig.computeWeakpointComboMult(5) - 1.6) < 0.001,
+			"computeWeakpointComboMult(5) ~= 1.6"
+		)
+		assert(
+			AssetRegistry.NAMES.BossShieldGeneratorNode == "BossShieldGeneratorNode",
+			"AssetRegistry.NAMES.BossShieldGeneratorNode missing"
+		)
+		assert(
+			AssetRegistry.NAMES.TitanPhaseCoreEmitter == "TitanPhaseCoreEmitter",
+			"AssetRegistry.NAMES.TitanPhaseCoreEmitter missing"
+		)
+		assert(
+			AssetRegistry.NAMES.WeakpointResonanceRelay == "WeakpointResonanceRelay",
+			"AssetRegistry.NAMES.WeakpointResonanceRelay missing"
+		)
+		assert(
+			hydratedCount >= 131,
+			string.format("HydratedAssetCount < 131 (got %d)", hydratedCount)
+		)
+		TitanShieldService.simulateForTest()
+		TitanBossAttackService.simulatePhaseTransitionForTest()
 	end)
 
 	if not ok then
@@ -1354,6 +1383,7 @@ function AdminTestService.runCombatLoopSmokeTest(player: Player): boolean
 	print("O61_SMOKE_PASS")
 	print("O63_SMOKE_PASS")
 	print("O65_SMOKE_PASS")
+	print("O66_SMOKE_PASS")
 	return true
 end
 

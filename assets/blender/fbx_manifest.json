@@ -87,6 +87,10 @@
                            "sha256":  "eba3a0bdd0e8bdd63ffe20ff95131ee9631c5844dc00ae511cd15363ff40cdd3",
                            "assetId":  "84389142865768"
                        },
+    "BossShieldGeneratorNode":  {
+                                    "sha256":  "c37f105cf8773c81c2d5924d53de6da2d062583fbb72918f281022d4f572a98e",
+                                    "assetId":  "130473250053368"
+                                },
     "CannonWeaponModule":  {
                                "sha256":  "9f479d3dd6c104b6887f4d51421b251bd3931fa46d2e0db577ab7468f703ef40",
                                "assetId":  "99287467534198"
@@ -447,6 +451,10 @@
                                    "sha256":  "bb1adb5ec62f2a85518ee87f1ea651ebfe2b774aa2087e0db04bf2dd2c85185f",
                                    "assetId":  "106171083923286"
                                },
+    "TitanPhaseCoreEmitter":  {
+                                  "sha256":  "3dc24fb777aec0dec0c9553179b14213dad83d99a57abf49de37b3694491c6cb",
+                                  "assetId":  "121262044453849"
+                              },
     "TitanPitPedestal":  {
                              "sha256":  "525e5378171d7a0ecd38e72bcff5b32f586a55593f9f66edd64093d53ba8ad12",
                              "assetId":  "88920368279736"
@@ -495,6 +503,10 @@
                                   "sha256":  "7bc4bf26ef6ddc66051834e38e92453b6807d409387e8f1f6181337f791c86fb",
                                   "assetId":  "129494549867533"
                               },
+    "WeakpointResonanceRelay":  {
+                                    "sha256":  "4d7f4eb7fe0fcf8835915e3c14f8202b6ba4062e56c4707cd78193624d0cfa3a",
+                                    "assetId":  "132496470359371"
+                                },
     "ZiplineAnchorRig":  {
                              "sha256":  "32787144126cc86e74303ed1e99af380a994dd4b21b8d6bb2796f4b6b9ddfb07",
                              "assetId":  "117894058474761"

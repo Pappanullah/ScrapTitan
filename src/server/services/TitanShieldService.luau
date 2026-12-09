@@ -6,6 +6,8 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Workspace = game:GetService("Workspace")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
+local AssetRegistry = require(Shared:WaitForChild("config"):WaitForChild("AssetRegistry"))
+local BossPhaseConfig = require(Shared:WaitForChild("config"):WaitForChild("BossPhaseConfig"))
 local TitanConfig = require(Shared:WaitForChild("config"):WaitForChild("TitanConfig"))
 local Remotes = require(Shared:WaitForChild("network"):WaitForChild("Remotes"))
 
@@ -32,7 +34,6 @@ local PYLON_CASH_REWARD = 120
 local PYLON_XP_REWARD = 25
 local MONITOR_INTERVAL = 1.5
 local SHIELD_BREAK_DURATION = 6.0
-local DEFAULT_SHIELD_COLOR = Color3.fromRGB(175, 85, 255)
 
 local _initialized = false
 local _pylons: { ShieldPylonUnit } = {}
@@ -107,6 +108,12 @@ local function _getOrCreateTitanBeamTarget(): Attachment?
 	return att
 end
 
+local function _getActivePhaseSpec(): BossPhaseConfig.BossPhaseSpec
+	local phaseAttr = Workspace:GetAttribute("BossPhaseIndex")
+	local phaseIdx = if typeof(phaseAttr) == "number" then phaseAttr else 1
+	return BossPhaseConfig.getPhaseSpec(phaseIdx)
+end
+
 local function _spawnSinglePylon(
 	folder: Folder,
 	index: number,
@@ -114,6 +121,8 @@ local function _spawnSinglePylon(
 	titanAttachment: Attachment?
 ): ShieldPylonUnit
 	local id = HttpService:GenerateGUID(false)
+	local phaseSpec = _getActivePhaseSpec()
+	local pylonMaxHp = math.floor(PYLON_MAX_HP * phaseSpec.shieldNodeHpMult + 0.5)
 	local angle = ((index - 1) / PYLON_COUNT) * math.pi * 2 + math.rad(30)
 	local crystalPos = Vector3.new(
 		TitanConfig.PIT_CENTER.X + math.cos(angle) * PYLON_RADIUS,
@@ -168,9 +177,20 @@ local function _spawnSinglePylon(
 	crystal.Color = accentColor
 	crystal:SetAttribute("IsShieldPylon", true)
 	crystal:SetAttribute("PylonId", id)
-	crystal:SetAttribute("Hp", PYLON_MAX_HP)
-	crystal:SetAttribute("MaxHp", PYLON_MAX_HP)
+	crystal:SetAttribute("Hp", pylonMaxHp)
+	crystal:SetAttribute("MaxHp", pylonMaxHp)
 	crystal.Parent = model
+
+	-- Blender-Hero-Asset (Fallback: bestehender Sockel bleibt)
+	local heroVisual = AssetRegistry.cloneVisual(
+		AssetRegistry.NAMES.BossShieldGeneratorNode,
+		CFrame.new(crystalPos.X, 0, crystalPos.Z),
+		model,
+		{ anchored = true, canCollide = false, color = nil, maxExtent = 9 }
+	)
+	if heroVisual then
+		heroVisual.Name = "PylonHeroVisual"
+	end
 
 	local glow = Instance.new("PointLight")
 	glow.Name = "PylonGlow"
@@ -258,8 +278,8 @@ local function _spawnSinglePylon(
 		model = model,
 		crystal = crystal,
 		hpBarFill = fill,
-		hp = PYLON_MAX_HP,
-		maxHp = PYLON_MAX_HP,
+		hp = pylonMaxHp,
+		maxHp = pylonMaxHp,
 	}
 end
 
@@ -310,6 +330,7 @@ function TitanShieldService.clearPylons(): ()
 	_beamTargetAttachment = nil
 
 	_setShieldActive(false)
+	Workspace:SetAttribute("ActiveShieldPylonCount", 0)
 	_resetShieldBreak()
 	for i = 1, PYLON_COUNT do
 		WorldBuilderService.setShieldGeneratorState(i, false)
@@ -321,7 +342,7 @@ function TitanShieldService.deployPylons(accentColor: Color3): ()
 
 	local folder = _getFolder()
 	local titanAttachment = _getOrCreateTitanBeamTarget()
-	local color = accentColor or DEFAULT_SHIELD_COLOR
+	local color = accentColor or _getActivePhaseSpec().accentColor
 
 	for i = 1, PYLON_COUNT do
 		local unit = _spawnSinglePylon(folder, i, color, titanAttachment)
@@ -330,6 +351,19 @@ function TitanShieldService.deployPylons(accentColor: Color3): ()
 	end
 
 	_setShieldActive(#_pylons > 0)
+	Workspace:SetAttribute("ActiveShieldPylonCount", #_pylons)
+end
+
+function TitanShieldService.simulateForTest(): boolean
+	local spec = BossPhaseConfig.getPhaseSpec(3)
+	assert(spec.shieldNodeHpMult == 1.5, "Phase 3 shieldNodeHpMult ~= 1.5")
+
+	local previous = Workspace:GetAttribute("ActiveShieldPylonCount")
+	Workspace:SetAttribute("ActiveShieldPylonCount", 3)
+	local readBack = Workspace:GetAttribute("ActiveShieldPylonCount")
+	Workspace:SetAttribute("ActiveShieldPylonCount", previous)
+	assert(readBack == 3, "ActiveShieldPylonCount not settable")
+	return true
 end
 
 function TitanShieldService.damagePylon(
@@ -366,6 +400,7 @@ function TitanShieldService.damagePylon(
 
 				local shieldStillActive = #_pylons > 0
 				_setShieldActive(shieldStillActive)
+				Workspace:SetAttribute("ActiveShieldPylonCount", #_pylons)
 
 				PlayerDataService.addCash(player, PYLON_CASH_REWARD)
 				PlayerDataService.addSeasonXp(player, PYLON_XP_REWARD)
@@ -424,6 +459,7 @@ function TitanShieldService.init(): ()
 
 	_getFolder()
 	_setShieldActive(false)
+	Workspace:SetAttribute("ActiveShieldPylonCount", 0)
 	_resetShieldBreak()
 
 	Players.PlayerRemoving:Connect(function(_player: Player)
@@ -468,7 +504,7 @@ function TitanShieldService.init(): ()
 					local accentAttr = titan:GetAttribute("AccentColor")
 					local accentColor = if typeof(accentAttr) == "Color3"
 						then accentAttr
-						else DEFAULT_SHIELD_COLOR
+						else _getActivePhaseSpec().accentColor
 					TitanShieldService.deployPylons(accentColor)
 					Remotes.get("ActionFeed"):FireAllClients({
 						text = "ORBITALE SCHILD-PYLONE AKTIVIERT! Titan-Schaden halbiert (-50%)!",

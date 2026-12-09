@@ -4,6 +4,13 @@
 
 ---
 
+## 0a. Overhaul 66 — Interactive Boss Phases & Destructible Shield Nodes (neu)
+- **Stand:** `LUAU_COUNT = 128`, `FBX_COUNT = 131`, `16/16` Lune-Checks, `28/28` Smoke-Flags (`O66_SMOKE_PASS`).
+- **`src/shared/config/BossPhaseConfig.luau`** (neu): 3 Phasen (`ArmoredSiege` >= 0.65, `OverchargeSurge` >= 0.30, `AbyssalMeltdown`), `resolvePhase`, `getPhaseSpec`, `computeWeakpointComboMult` (max. 5 Stacks, +12% je Stack).
+- **`TitanBossAttackService`:** pflegt `Workspace` Attribute `BossPhaseIndex`/`BossPhaseLabel` (HP-Ratio aus `TitanHpRatio`, Fallback `IntegrityPercent/100`), skaliert Angriffs-Intervall mit `attackCooldownMult`, ActionFeed bei Phasenwechsel; `getCurrentPhaseIndex`, `simulatePhaseTransitionForTest`.
+- **`TitanShieldService`:** Pylon-HP skaliert mit `shieldNodeHpMult`, Phasen-Akzentfarbe, Hero-Asset `BossShieldGeneratorNode` (Fallback Sockel), `ActiveShieldPylonCount`, `simulateForTest`.
+- **QA:** Lune-Check #16, Smoke-Flag #28 in `AdminTestService.runCombatLoopSmokeTest`. `SCHEMA_VERSION = 6` unveraendert.
+
 ## 0. Overhaul 65 — Core-Loop & Economy-Balancing (neu)
 - **Stand:** `LUAU_COUNT = 127`, `15/15` Lune-Checks, `27/27` Smoke-Flags (`O65_SMOKE_PASS`), `selene 0/0/0`.
 - **`src/shared/config/EconomyConfig.luau`** (neu): Single Source of Truth fuer `ZONE_PROFILES` (6 Zonen), `KO_LOSS_RATIO = 0.35`, `OVERLOAD_GREED_BONUS = 0.75`, Soft-Cap (`applySoftCap`: linear bis 6.0, danach glatte Daempfung bis 18.0), `getRebirthCashBonus`, `getZoneExtractionMultiplier`, `getZoneWreckMultiplier`, `simulateProgressionSnapshot`.

@@ -2,9 +2,9 @@
 tags: [asset, blender, design]
 layer: assets
 status: active
-fbx_count: 128
+fbx_count: 131
 imported_count: 25
-pending_count: 106
+pending_count: 109
 ---
 
 # Blender Assets Overview
@@ -15,10 +15,10 @@ pending_count: 106
 
 | Metric | Count |
 | :--- | ---: |
-| Total `.fbx` Files on Disk | **128** |
-| Mapped in `docs/ASSET_IMPORT_MAP.md` | **131** |
+| Total `.fbx` Files on Disk | **131** |
+| Mapped in `docs/ASSET_IMPORT_MAP.md` | **134** |
 | Imported into Roblox Studio | **25** |
-| Pending Batch Import | **106** |
+| Pending Batch Import | **109** |
 
 ## Asset Import Table
 
@@ -152,6 +152,9 @@ pending_count: 106
 | `ZoneExtractionPodRig.fbx` | `ZoneExtractionPodRig` | [[ZoneGameplayService]] / [[WorldBuilderService]] | Gepanzerte Extraktionskapsel auf Oktagon-Plattform mit 4 Hydraulikbeinen, offener Ladebucht, Plasmakern, 2 Warn-Beacons & Uplift-Emitter-Ring | ? Batch-Import ausstehend (103/128) |
 | `TitanArmorPlateDebris.fbx` | `TitanArmorPlateDebris` | [[TitanSpawnerService]] / [[WorldBuilderService]] | Abgescherte abgeschrägte Titan-Panzerplatte mit Mehrschicht-Stahlhülle, Verstärkungsrippen, Nieten, Bruchkanten & glühender Schnittkante | ? Batch-Import ausstehend (103/128) |
 | `ServerBountyHoloBoard.fbx` | `ServerBountyHoloBoard` | [[WorldBuilderService]] / `BazaarService` | Monumentales Bounty-Hologramm-Terminal mit schwerem Sockel, gebogenem Stahlrahmen, 2 Antennen-Pylonen & Holo-Emitter-Projektor | ? Batch-Import ausstehend (103/128) |
+| `BossShieldGeneratorNode.fbx` | `BossShieldGeneratorNode` | [[TitanShieldService]] | Gepanzerter Dreibein-Schildgenerator mit zentralem Energiekristall, 2 Feldringen & Kühlrippen | ✓ Open Cloud Sync (131/131) |
+| `TitanPhaseCoreEmitter.fbx` | `TitanPhaseCoreEmitter` | [[TitanSpawnerService]] / [[TitanBossAttackService]] | Mehrstufiger Boss-Phase-Overdrive-Kern mit 3 gekippten Gyro-Ringen & Plasma-Leitungen | ✓ Open Cloud Sync (131/131) |
+| `WeakpointResonanceRelay.fbx` | `WeakpointResonanceRelay` | [[WorldBuilderService]] / [[TitanBossAttackService]] | Industrieller Ziel-Relay-Pylon mit Parabol-Sensor, Warnleuchten & Streben | ✓ Open Cloud Sync (131/131) |
 | `ReactorOverheatCore.fbx` | `ReactorOverheatCore` | Unmapped | Procedural | Pending Import |
 | `ScrapTitanOverlordBanner.fbx` | `ScrapTitanOverlordBanner` | Unmapped | Procedural | Pending Import |
 | `TitanSalvageCraneHook.fbx` | `TitanSalvageCraneHook` | Unmapped | Procedural | Pending Import |

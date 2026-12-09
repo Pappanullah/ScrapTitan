@@ -140,6 +140,9 @@ AssetRegistry.NAMES = table.freeze({
 	ZoneExtractionPodRig = "ZoneExtractionPodRig",
 	TitanArmorPlateDebris = "TitanArmorPlateDebris",
 	ServerBountyHoloBoard = "ServerBountyHoloBoard",
+	BossShieldGeneratorNode = "BossShieldGeneratorNode",
+	TitanPhaseCoreEmitter = "TitanPhaseCoreEmitter",
+	WeakpointResonanceRelay = "WeakpointResonanceRelay",
 })
 
 local namesSet: { [string]: boolean } = {}

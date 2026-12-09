@@ -5,6 +5,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Workspace = game:GetService("Workspace")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
+local BossPhaseConfig = require(Shared:WaitForChild("config"):WaitForChild("BossPhaseConfig"))
 local TitanConfig = require(Shared:WaitForChild("config"):WaitForChild("TitanConfig"))
 local Remotes = require(Shared:WaitForChild("network"):WaitForChild("Remotes"))
 
@@ -48,6 +49,67 @@ local _activeEndgameToken = 0
 local _endgameDisrupted = false
 local _endgameCounterToken = 0
 local _bossCounterWindowToken = 0
+
+local _currentPhaseIndex = 1
+
+local function _readTitanHpRatio(): number
+	local ratioAttr = Workspace:GetAttribute("TitanHpRatio")
+	if type(ratioAttr) == "number" then
+		return math.clamp(ratioAttr, 0, 1)
+	end
+	local titan = Workspace:FindFirstChild("ActiveTitan")
+	if titan then
+		local integrity = titan:GetAttribute("IntegrityPercent")
+		if type(integrity) == "number" then
+			return math.clamp(integrity / 100, 0, 1)
+		end
+	end
+	return 1.0
+end
+
+local function _announcePhase(spec: BossPhaseConfig.BossPhaseSpec): ()
+	Remotes.get("ActionFeed"):FireAllClients({
+		text = "⚡ " .. spec.label .. "!",
+		color = spec.accentColor,
+	})
+end
+
+-- Aktualisiert Workspace-Attribute und feuert bei Phasenwechsel (aufwaerts) ein ActionFeed-Event.
+local function _refreshPhase(hpRatio: number): BossPhaseConfig.BossPhaseSpec
+	local spec = BossPhaseConfig.resolvePhase(hpRatio)
+	if spec.index > _currentPhaseIndex and _currentPhaseIndex >= 1 and spec.index >= 2 then
+		_announcePhase(spec)
+	end
+	_currentPhaseIndex = spec.index
+	Workspace:SetAttribute("BossPhaseIndex", spec.index)
+	Workspace:SetAttribute("BossPhaseLabel", spec.label)
+	return spec
+end
+
+function TitanBossAttackService.getCurrentPhaseIndex(): number
+	return _currentPhaseIndex
+end
+
+function TitanBossAttackService.simulatePhaseTransitionForTest(): boolean
+	local prevIndex = Workspace:GetAttribute("BossPhaseIndex")
+	local prevLabel = Workspace:GetAttribute("BossPhaseLabel")
+	local prevLocal = _currentPhaseIndex
+
+	_currentPhaseIndex = 1
+	local s1 = _refreshPhase(0.9)
+	local s2 = _refreshPhase(0.5)
+	local mid = _currentPhaseIndex
+	local s3 = _refreshPhase(0.1)
+	local last = Workspace:GetAttribute("BossPhaseIndex")
+
+	_currentPhaseIndex = prevLocal
+	Workspace:SetAttribute("BossPhaseIndex", prevIndex)
+	Workspace:SetAttribute("BossPhaseLabel", prevLabel)
+
+	assert(s1.index == 1 and s2.index == 2 and s3.index == 3, "Phase resolve 1->2->3 failed")
+	assert(mid == 2 and last == 3, "Phase attributes not updated during transition")
+	return true
+end
 
 local function _openBossCounterWindow(durationSec: number): ()
 	local untilTime = os.clock() + durationSec
@@ -504,6 +566,10 @@ function TitanBossAttackService.init(): ()
 	end
 	_initialized = true
 
+	_currentPhaseIndex = 1
+	Workspace:SetAttribute("BossPhaseIndex", 1)
+	Workspace:SetAttribute("BossPhaseLabel", BossPhaseConfig.getPhaseSpec(1).label)
+
 	Workspace:SetAttribute("EndgameAttackKind", "")
 	Workspace:SetAttribute("EndgameAttackUntil", 0)
 	Workspace:SetAttribute("EndgameAttackCounterUntil", 0)
@@ -515,13 +581,18 @@ function TitanBossAttackService.init(): ()
 
 	task.spawn(function()
 		while true do
-			local delaySeconds = 11 + math.random() * 3
+			local phaseBefore = BossPhaseConfig.resolvePhase(_readTitanHpRatio())
+			local delaySeconds = (11 + math.random() * 3) * phaseBefore.attackCooldownMult
 			task.wait(delaySeconds)
 
 			local activeTitan = Workspace:FindFirstChild("ActiveTitan")
 			if not activeTitan then
+				_currentPhaseIndex = 1
+				Workspace:SetAttribute("BossPhaseIndex", 1)
+				Workspace:SetAttribute("BossPhaseLabel", BossPhaseConfig.getPhaseSpec(1).label)
 				continue
 			end
+			_refreshPhase(_readTitanHpRatio())
 
 			local pitPlayers = _getAlivePlayersNear(TitanConfig.PIT_CENTER, PIT_CHECK_RADIUS)
 			if #pitPlayers == 0 then

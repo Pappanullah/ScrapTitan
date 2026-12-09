@@ -6,7 +6,7 @@ Sobald ein Modell in Roblox Studio unter **`ReplicatedStorage.Assets`** mit dem 
 **Studio-Import-Fortschritt:** `? Importiert (25/122)` � `? Batch-Import ausstehend (97/122)`  
 **Verifiziertes Live-Inventar (`ReplicatedStorage/Assets`, 25/119):** `AcidPipeSegment`, `BlackMarketBooth`, `CoreAbyssal`, `CoreStandard`, `Cutter_T1_RustTorch`, `Cutter_T3_LaserLance`, `Cutter_T5_AbyssalReaper`, `DockControlConsole`, `DockCraneBoom`, `IndustrialFan`, `MarketNpcBot`, `PlasmaCutterTool`, `PlayerDockPlatform`, `ScrapCoil`, `ScrapCrawler`, `ScrapFuelPod`, `ScrapPlate`, `SmokestackTower`, `TitanHeadChest`, `TitanHead_MK1_Krake`, `TitanHead_MK2_Engel`, `TitanHead_MK3_Abyssal`, `Turret_StunLaser`, `Turret_TripLaserPylon`, `ZiplinePylon`.
 
-## 1:1 Mapping-Tabelle (128 `.fbx`-Dateien)
+## 1:1 Mapping-Tabelle (131 `.fbx`-Dateien)
 
 | `.fbx`-Datei (`assets/blender/exports/`) | Name unter `ReplicatedStorage.Assets` | Verwendet von | Prozeduraler Fallback | Studio-Import-Status |
 | :--- | :--- | :--- | :--- | :--- |
@@ -147,6 +147,9 @@ Sobald ein Modell in Roblox Studio unter **`ReplicatedStorage.Assets`** mit dem 
 | `ZoneExtractionPodRig.fbx` | `ZoneExtractionPodRig` | `ZoneGameplayService` / `WorldBuilderService` | Gepanzerte Extraktionskapsel auf Oktagon-Plattform mit 4 Hydraulikbeinen, offener Ladebucht, Plasmakern, 2 Warn-Beacons & Uplift-Emitter-Ring | ? Batch-Import ausstehend (103/128) |
 | `TitanArmorPlateDebris.fbx` | `TitanArmorPlateDebris` | `TitanSpawnerService` / `WorldBuilderService` | Abgescherte abgeschrägte Titan-Panzerplatte mit Mehrschicht-Stahlhülle, Verstärkungsrippen, Nieten, Bruchkanten & glühender Schnittkante | ? Batch-Import ausstehend (103/128) |
 | `ServerBountyHoloBoard.fbx` | `ServerBountyHoloBoard` | `WorldBuilderService` / `BazaarService` | Monumentales Bounty-Hologramm-Terminal mit schwerem Sockel, gebogenem Stahlrahmen, 2 Antennen-Pylonen & Holo-Emitter-Projektor | ? Batch-Import ausstehend (103/128) |
+| `BossShieldGeneratorNode.fbx` | `BossShieldGeneratorNode` | `TitanShieldService` | Gepanzerter Dreibein-Schildgenerator mit zentralem Energiekristall, 2 Feldringen & Kühlrippen | ✓ Open Cloud Sync (131/131) |
+| `TitanPhaseCoreEmitter.fbx` | `TitanPhaseCoreEmitter` | `TitanSpawnerService` / `TitanBossAttackService` | Mehrstufiger Boss-Phase-Overdrive-Kern mit 3 gekippten Gyro-Ringen & Plasma-Leitungen | ✓ Open Cloud Sync (131/131) |
+| `WeakpointResonanceRelay.fbx` | `WeakpointResonanceRelay` | `WorldBuilderService` / `TitanBossAttackService` | Industrieller Ziel-Relay-Pylon mit Parabol-Sensor, Warnleuchten & Streben | ✓ Open Cloud Sync (131/131) |
 
 ## Prioritized Studio Bulk-Import Checklist (103/128 ausstehend)
 

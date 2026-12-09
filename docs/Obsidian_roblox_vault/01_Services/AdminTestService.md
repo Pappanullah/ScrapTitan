@@ -3,14 +3,14 @@ tags: [service, server]
 layer: server
 status: active
 source: src/server/services/AdminTestService.luau
-loc: 1377
+loc: 1407
 security_audit: false
 player_removing_cleanup: false
 ---
 
 # AdminTestService
 
-> **Layer:** Server Service | **Source:** `src/server/services/AdminTestService.luau` | **LOC:** 1377 | **Dashboard:** [[00_Dashboard]]
+> **Layer:** Server Service | **Source:** `src/server/services/AdminTestService.luau` | **LOC:** 1407 | **Dashboard:** [[00_Dashboard]]
 
 ## Security & Lifecycle
 
@@ -22,6 +22,7 @@ player_removing_cleanup: false
 - [[AsphaltAudioAssets]]
 - [[AssetRegistry]]
 - [[AuctionService]]
+- [[BossPhaseConfig]]
 - [[BossRushService]]
 - [[CarryService]]
 - [[DataService]]
@@ -46,6 +47,7 @@ player_removing_cleanup: false
 - [[ServerOverdriveService]]
 - [[TitanBossAttackService]]
 - [[TitanConfig]]
+- [[TitanShieldService]]
 - [[TitanSpawnerService]]
 - [[ToolVisualService]]
 - [[Upgrades]]
