@@ -986,6 +986,31 @@ do
 	end
 end
 
+-- 17. Responsive Modal Scale & Weakpoint Combo wiring
+do
+	local checkName = "17. Responsive Modal Scale & Weakpoint Combo wiring"
+	local problems: { string } = {}
+	local needles: { { string } } = {
+		{ "src/client/ui/UiTheme.luau", "computeResponsiveModalScale" },
+		{ "src/client/ui/MainHud.luau", "_initBossPhaseHud" },
+		{ "src/server/services/SalvageService.luau", "computeWeakpointComboMult" },
+		{ "src/server/services/AdminTestService.luau", "O67_SMOKE_PASS" },
+	}
+	for _, entry in needles do
+		local path, needle = entry[1], entry[2]
+		if not fs.isFile(path) then
+			table.insert(problems, "Missing " .. path)
+		elseif string.find(fs.readFile(path), needle, 1, true) == nil then
+			table.insert(problems, basename(path) .. " missing " .. needle)
+		end
+	end
+	if #problems > 0 then
+		recordFail(checkName, table.concat(problems, "; "))
+	else
+		recordPass(checkName, "modal scale, boss phase chip, weakpoint combo, O67 smoke present")
+	end
+end
+
 stdio.write(string.format("\nSummary: %d passed, %d failed\n", passed, failed))
 if failed > 0 then
 	process.exit(1)

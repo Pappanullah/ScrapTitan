@@ -4,6 +4,13 @@
 
 ---
 
+## 0b. Overhaul 67 — Responsive Modal UIScale, Boss-Phase HUD Chip & Weakpoint Combo Damage (neu)
+- **Stand:** `17/17` Lune-Checks, `29/29` Smoke-Flags (`O67_SMOKE_PASS`).
+- **`UiTheme`:** `computeResponsiveModalScale(targetW, targetH, viewportSize)` (clamp 0.52-1.0); `createModalShell` skaliert beim Oeffnen und live per `ViewportSize`-Signal (Back-Out 0.22s).
+- **`MainHud`:** Modul-Helper `_initBossPhaseHud` -> `BossPhaseChip` (196x26 @ 220,294) mit Phasenfarbe + Pulse bei `BossPhaseIndex`.
+- **`SalvageService`:** Weakpoint-Combo pro Spieler (Fenster 4.5s, `PlayerRemoving`-Cleanup), Schaden x `computeWeakpointComboMult`, Attribut `WeakpointComboStacks`, `getWeakpointComboStacks`.
+- **QA:** Lune-Check #17, Smoke-Flag #29. `SCHEMA_VERSION = 6` unveraendert.
+
 ## 0a. Overhaul 66 — Interactive Boss Phases & Destructible Shield Nodes (neu)
 - **Stand:** `LUAU_COUNT = 128`, `FBX_COUNT = 131`, `16/16` Lune-Checks, `28/28` Smoke-Flags (`O66_SMOKE_PASS`).
 - **`src/shared/config/BossPhaseConfig.luau`** (neu): 3 Phasen (`ArmoredSiege` >= 0.65, `OverchargeSurge` >= 0.30, `AbyssalMeltdown`), `resolvePhase`, `getPhaseSpec`, `computeWeakpointComboMult` (max. 5 Stacks, +12% je Stack).

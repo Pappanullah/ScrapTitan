@@ -17,10 +17,11 @@ loc: 72
 ## Server Consumers
 
 - [[AdminTestService]]
+- [[SalvageService]]
 - [[TitanBossAttackService]]
 - [[TitanShieldService]]
 
 ## Client Consumers
 
-- *None*
+- [[MainHud]]
 

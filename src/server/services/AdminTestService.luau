@@ -1348,6 +1348,13 @@ function AdminTestService.runCombatLoopSmokeTest(player: Player): boolean
 		)
 		TitanShieldService.simulateForTest()
 		TitanBossAttackService.simulatePhaseTransitionForTest()
+
+		-- O67: Weakpoint Combo Damage (0 DataStore-Writes)
+		assert(SalvageService.getWeakpointComboStacks(player) >= 0, "getWeakpointComboStacks < 0")
+		assert(
+			math.abs(BossPhaseConfig.computeWeakpointComboMult(3) - 1.36) < 0.001,
+			"computeWeakpointComboMult(3) ~= 1.36"
+		)
 	end)
 
 	if not ok then
@@ -1384,6 +1391,7 @@ function AdminTestService.runCombatLoopSmokeTest(player: Player): boolean
 	print("O63_SMOKE_PASS")
 	print("O65_SMOKE_PASS")
 	print("O66_SMOKE_PASS")
+	print("O67_SMOKE_PASS")
 	return true
 end
 

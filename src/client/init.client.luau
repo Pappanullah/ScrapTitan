@@ -61,7 +61,7 @@ end)
 
 print(
 	string.format(
-		"[ScrapTitan/Client] %s v%s — Overhaul 66 — Interactive Boss Phases, Destructible Shield Nodes & 131/131 PBR Hero Assets 100%% bereit.",
+		"[ScrapTitan/Client] %s v%s — Overhaul 67 — Responsive Modal UIScale, Boss-Phase HUD Chip & Weakpoint Combo Damage 100%% bereit.",
 		GameInfo.NAME,
 		GameInfo.VERSION
 	)

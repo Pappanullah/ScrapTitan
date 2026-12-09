@@ -12,6 +12,7 @@ local Shared = ReplicatedStorage:WaitForChild("Shared")
 local GadgetConfig = require(Shared:WaitForChild("config"):WaitForChild("GadgetConfig"))
 local SeasonPassConfig = require(Shared:WaitForChild("config"):WaitForChild("SeasonPassConfig"))
 local TitanConfig = require(Shared:WaitForChild("config"):WaitForChild("TitanConfig"))
+local BossPhaseConfig = require(Shared:WaitForChild("config"):WaitForChild("BossPhaseConfig"))
 local Remotes = require(Shared:WaitForChild("network"):WaitForChild("Remotes"))
 
 local UiTheme = require(script.Parent:WaitForChild("UiTheme"))
@@ -2641,6 +2642,75 @@ local function _initRaidMvpBanner(screenGui: ScreenGui): ()
 	end)
 end
 
+local _bossPhaseHudConns: { RBXScriptConnection } = {}
+local BOSS_PHASE_CHIP_TEXT: { string } = {
+	"⚡ PHASE 1 // SIEGE",
+	"⚡ PHASE 2 // SURGE",
+	"⚡ PHASE 3 // MELTDOWN",
+}
+
+local function _initBossPhaseHud(screenGui: ScreenGui): ()
+	for _, conn in ipairs(_bossPhaseHudConns) do
+		conn:Disconnect()
+	end
+	table.clear(_bossPhaseHudConns)
+
+	local chip = Instance.new("Frame")
+	chip.Name = "BossPhaseChip"
+	chip.AnchorPoint = Vector2.new(0, 0)
+	chip.Position = UDim2.fromOffset(220, 294)
+	chip.Size = UDim2.fromOffset(196, 26)
+	chip.BackgroundColor3 = UiTheme.COLORS.BG_GLASS
+	chip.BackgroundTransparency = 0.08
+	chip.ZIndex = 13
+	chip.Parent = screenGui
+	Instance.new("UICorner", chip).CornerRadius = UiTheme.RADII.MD
+
+	local chipStroke = Instance.new("UIStroke")
+	chipStroke.Thickness = UiTheme.STROKES.ACCENT
+	chipStroke.Transparency = 0.15
+	chipStroke.Parent = chip
+
+	local chipScale = Instance.new("UIScale")
+	chipScale.Parent = chip
+
+	local chipLabel = Instance.new("TextLabel")
+	chipLabel.Name = "ChipLabel"
+	chipLabel.Size = UDim2.new(1, -16, 1, 0)
+	chipLabel.Position = UDim2.fromOffset(8, 0)
+	chipLabel.BackgroundTransparency = 1
+	chipLabel.Font = Enum.Font.GothamBlack
+	chipLabel.TextSize = 12
+	chipLabel.TextTruncate = Enum.TextTruncate.AtEnd
+	chipLabel.ZIndex = 14
+	chipLabel.Parent = chip
+
+	local function _refresh(pulse: boolean): ()
+		local raw = Workspace:GetAttribute("BossPhaseIndex")
+		local phaseIdx = if type(raw) == "number" then raw else 1
+		local spec = BossPhaseConfig.getPhaseSpec(phaseIdx)
+		chipStroke.Color = spec.accentColor
+		chipLabel.TextColor3 = spec.accentColor
+		chipLabel.Text = BOSS_PHASE_CHIP_TEXT[spec.index] or BOSS_PHASE_CHIP_TEXT[1]
+		if pulse then
+			chipScale.Scale = 1.14
+			TweenService:Create(
+				chipScale,
+				TweenInfo.new(0.28, Enum.EasingStyle.Back, Enum.EasingDirection.Out),
+				{ Scale = 1.0 }
+			):Play()
+		end
+	end
+
+	_refresh(false)
+	table.insert(
+		_bossPhaseHudConns,
+		Workspace:GetAttributeChangedSignal("BossPhaseIndex"):Connect(function()
+			_refresh(true)
+		end)
+	)
+end
+
 function MainHud.init(
 	onCutHoldChanged: (boolean) -> (),
 	onSnatchPressed: () -> (),
@@ -4262,6 +4332,7 @@ function MainHud.init(
 	_initDroneFusionHud(screenGui, _openExclusive)
 	_initServerOverdriveHud(screenGui)
 	_initVolatileCargoHud(screenGui)
+	_initBossPhaseHud(screenGui)
 	_initServerBountyHud(screenGui)
 	_initRaidTrackerHud(screenGui, function()
 		if _onViewportResize then

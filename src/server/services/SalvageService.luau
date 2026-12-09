@@ -8,6 +8,7 @@ local Shared = ReplicatedStorage:WaitForChild("Shared")
 local TitanConfig = require(Shared:WaitForChild("config"):WaitForChild("TitanConfig"))
 local ToolTiers = require(Shared:WaitForChild("config"):WaitForChild("ToolTiers"))
 local Upgrades = require(Shared:WaitForChild("config"):WaitForChild("Upgrades"))
+local BossPhaseConfig = require(Shared:WaitForChild("config"):WaitForChild("BossPhaseConfig"))
 local Remotes = require(Shared:WaitForChild("network"):WaitForChild("Remotes"))
 
 local AnalyticsService = require(script.Parent:WaitForChild("AnalyticsService"))
@@ -62,6 +63,7 @@ local _synergyOverdriveUntil = 0
 local _synergyOverdriveCooldownUntil = 0
 local _synergyOverdriveToken = 0
 local _recentCutPlayers: { [Player]: number } = {}
+local _weakpointCombo: { [Player]: { stacks: number, expiresAt: number } } = {}
 local _endgameWeakpointsDestroyed = 0
 local _endgameCoreBonusPct = 0
 
@@ -259,6 +261,14 @@ function SalvageService.resetEndgameCoreBonus(): ()
 	_endgameWeakpointsDestroyed = 0
 	_endgameCoreBonusPct = 0
 	Workspace:SetAttribute("TitanEndgameCoreBonusPct", 0)
+end
+
+function SalvageService.getWeakpointComboStacks(player: Player): number
+	local entry = _weakpointCombo[player]
+	if entry == nil or os.clock() > entry.expiresAt then
+		return 0
+	end
+	return entry.stacks
 end
 
 function SalvageService.recordEndgameWeakpointDestroyed(tier: number): number
@@ -501,7 +511,7 @@ function SalvageService.damageTitanPartWithExecution(
 			if newPct > prevPct then
 				Remotes.get("ActionFeed"):FireAllClients({
 					text = string.format(
-						"🔥 ENDGAME WEAKPOINT! %s erhöht Core-Expose-Bonus auf +%d%% (Max +45%%)!",
+						"⚡ ENDGAME WEAKPOINT! %s erhöht Core-Expose-Bonus auf +%d%% (Max +45%%)!",
 						player.DisplayName,
 						newPct
 					),
@@ -1074,6 +1084,16 @@ function SalvageService.init(): ()
 					Remotes.get("SquadLinkFx"):FireAllClients(squadPayload)
 				end
 			end
+			if isWeakpoint or targetPart:GetAttribute("IsCritWeakpoint") == true then
+				local prev = SalvageService.getWeakpointComboStacks(player)
+				local stacks = math.min(prev + 1, BossPhaseConfig.WEAKPOINT_COMBO_MAX_STACKS)
+				_weakpointCombo[player] = {
+					stacks = stacks,
+					expiresAt = now + BossPhaseConfig.WEAKPOINT_COMBO_WINDOW_SEC,
+				}
+				player:SetAttribute("WeakpointComboStacks", stacks)
+				damage *= BossPhaseConfig.computeWeakpointComboMult(stacks)
+			end
 			hitAccepted, detached, hpRatio, isCrit =
 				SalvageService.damageTitanPartWithExecution(player, targetPart, damage)
 			if hitAccepted then
@@ -1421,6 +1441,7 @@ function SalvageService.init(): ()
 		_aerialChainExpiresAt[player] = nil
 		_breachCooldown[player] = nil
 		_recentCutPlayers[player] = nil
+		_weakpointCombo[player] = nil
 		if _lastBreachPlayer == player then
 			_lastBreachPlayer = nil
 			_lastBreachName = nil

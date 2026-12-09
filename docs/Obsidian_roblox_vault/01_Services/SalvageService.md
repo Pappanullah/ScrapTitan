@@ -3,14 +3,14 @@ tags: [service, server]
 layer: server
 status: active
 source: src/server/services/SalvageService.luau
-loc: 1443
+loc: 1464
 security_audit: true
 player_removing_cleanup: true
 ---
 
 # SalvageService
 
-> **Layer:** Server Service | **Source:** `src/server/services/SalvageService.luau` | **LOC:** 1443 | **Dashboard:** [[00_Dashboard]]
+> **Layer:** Server Service | **Source:** `src/server/services/SalvageService.luau` | **LOC:** 1464 | **Dashboard:** [[00_Dashboard]]
 
 ## Security & Lifecycle
 
@@ -20,6 +20,7 @@ player_removing_cleanup: true
 ## Dependencies (`require`)
 
 - [[AnalyticsService]]
+- [[BossPhaseConfig]]
 - [[ContractService]]
 - [[CoopExtractionService]]
 - [[CrawlerAiService]]
@@ -71,6 +72,7 @@ player_removing_cleanup: true
 - `SalvageService.getEndgameCoreBonusPercent()`
 - `SalvageService.getEndgameCoreBonusMultiplier()`
 - `SalvageService.resetEndgameCoreBonus()`
+- `SalvageService.getWeakpointComboStacks()`
 - `SalvageService.recordEndgameWeakpointDestroyed()`
 - `SalvageService.isSynergyOverdriveActive()`
 - `SalvageService.isMonumentBuffActive()`

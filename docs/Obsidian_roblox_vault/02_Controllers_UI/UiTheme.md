@@ -3,12 +3,12 @@ tags: [client, ui]
 layer: client
 status: active
 source: src/client/ui/UiTheme.luau
-loc: 625
+loc: 670
 ---
 
 # UiTheme
 
-> **Layer:** Client UI Module | **Source:** `src/client/ui/UiTheme.luau` | **LOC:** 625 | **Dashboard:** [[00_Dashboard]]
+> **Layer:** Client UI Module | **Source:** `src/client/ui/UiTheme.luau` | **LOC:** 670 | **Dashboard:** [[00_Dashboard]]
 
 ## Dependencies (`require`)
 
@@ -52,6 +52,7 @@ loc: 625
 - `UiTheme.stylePanel()`
 - `UiTheme.addButtonJuice()`
 - `UiTheme.animateCounter()`
+- `UiTheme.computeResponsiveModalScale()`
 - `UiTheme.createModalShell()`
 - `UiTheme.create3DPreview()`
 - `UiTheme.createNavTile()`

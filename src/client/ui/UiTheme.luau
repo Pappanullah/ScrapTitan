@@ -251,6 +251,21 @@ function UiTheme.animateCounter(
 	end)
 end
 
+function UiTheme.computeResponsiveModalScale(
+	targetW: number,
+	targetH: number,
+	viewportSize: Vector2
+): number
+	return math.clamp(
+		math.min(
+			(viewportSize.X - 32) / math.max(1, targetW),
+			(viewportSize.Y - 28) / math.max(1, targetH)
+		),
+		0.52,
+		1.0
+	)
+end
+
 function UiTheme.createModalShell(
 	parent: Instance,
 	title: string,
@@ -328,6 +343,34 @@ function UiTheme.createModalShell(
 	body.ZIndex = 32
 	body.Parent = root
 
+	local function computeTargetScale(): number
+		local cam = workspace.CurrentCamera
+		local vp = if cam then cam.ViewportSize else Vector2.new(1920, 1080)
+		return UiTheme.computeResponsiveModalScale(root.Size.X.Offset, root.Size.Y.Offset, vp)
+	end
+
+	local viewportConn: RBXScriptConnection? = nil
+	local function bindViewport(): ()
+		if viewportConn then
+			return
+		end
+		local cam = workspace.CurrentCamera
+		if not cam then
+			return
+		end
+		viewportConn = cam:GetPropertyChangedSignal("ViewportSize"):Connect(function()
+			if backdrop.Visible then
+				modalScale.Scale = computeTargetScale()
+			end
+		end)
+	end
+	backdrop.Destroying:Once(function()
+		if viewportConn then
+			viewportConn:Disconnect()
+			viewportConn = nil
+		end
+	end)
+
 	local modalToken = 0
 	local function setVisible(visible: boolean): ()
 		modalToken += 1
@@ -335,7 +378,9 @@ function UiTheme.createModalShell(
 		if visible then
 			backdrop.BackgroundTransparency = 1
 			backdrop.Visible = true
-			modalScale.Scale = 0.88
+			bindViewport()
+			local targetScale = computeTargetScale()
+			modalScale.Scale = targetScale * 0.88
 			TweenService:Create(
 				backdrop,
 				TweenInfo.new(0.18, Enum.EasingStyle.Quad, Enum.EasingDirection.Out),
@@ -345,9 +390,9 @@ function UiTheme.createModalShell(
 			):Play()
 			TweenService:Create(
 				modalScale,
-				TweenInfo.new(0.24, Enum.EasingStyle.Back, Enum.EasingDirection.Out),
+				TweenInfo.new(0.22, Enum.EasingStyle.Back, Enum.EasingDirection.Out),
 				{
-					Scale = 1.0,
+					Scale = targetScale,
 				}
 			):Play()
 		else
@@ -367,14 +412,14 @@ function UiTheme.createModalShell(
 				modalScale,
 				TweenInfo.new(0.14, Enum.EasingStyle.Quad, Enum.EasingDirection.In),
 				{
-					Scale = 0.9,
+					Scale = computeTargetScale() * 0.9,
 				}
 			)
 			closeTween:Play()
 			closeTween.Completed:Once(function()
 				if modalToken == myToken then
 					backdrop.Visible = false
-					modalScale.Scale = 1.0
+					modalScale.Scale = computeTargetScale()
 				end
 			end)
 		end
