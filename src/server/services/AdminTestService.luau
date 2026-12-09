@@ -1388,6 +1388,9 @@ function AdminTestService.runCombatLoopSmokeTest(player: Player): boolean
 			"getEffectiveCashReward(6,7) ~= 1800"
 		)
 		assert(TutorialService.simulateForTest(player), "TutorialService.simulateForTest failed")
+
+		-- O70: Cash-Multiplikator-Sanity (0 DataStore-Writes)
+		assert(PlayerDataService.getCashMultiplier(player) >= 1.0, "getCashMultiplier < 1.0")
 	end)
 
 	if not ok then
@@ -1427,6 +1430,7 @@ function AdminTestService.runCombatLoopSmokeTest(player: Player): boolean
 	print("O67_SMOKE_PASS")
 	print("O68_SMOKE_PASS")
 	print("O69_SMOKE_PASS")
+	print("O70_SMOKE_PASS")
 	return true
 end
 

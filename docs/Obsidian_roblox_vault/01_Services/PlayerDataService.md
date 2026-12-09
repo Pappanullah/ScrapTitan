@@ -3,14 +3,14 @@ tags: [service, server]
 layer: server
 status: active
 source: src/server/services/PlayerDataService.luau
-loc: 491
+loc: 509
 security_audit: false
 player_removing_cleanup: true
 ---
 
 # PlayerDataService
 
-> **Layer:** Server Service | **Source:** `src/server/services/PlayerDataService.luau` | **LOC:** 491 | **Dashboard:** [[00_Dashboard]]
+> **Layer:** Server Service | **Source:** `src/server/services/PlayerDataService.luau` | **LOC:** 509 | **Dashboard:** [[00_Dashboard]]
 
 ## Security & Lifecycle
 

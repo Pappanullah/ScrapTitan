@@ -1977,8 +1977,9 @@ local function _handleBossTelegraphFx(payload: Remotes.BossTelegraphFxPayload): 
 	_bossPhaseFired = false
 	_clearChargeFlares()
 	_setEyeBlaze(false)
+	local animKind: string = kind
 	_activeAnim = {
-		kind = kind,
+		kind = animKind,
 		startTime = os.clock(),
 		duration = windup + followThrough,
 		intensity = 1.0,

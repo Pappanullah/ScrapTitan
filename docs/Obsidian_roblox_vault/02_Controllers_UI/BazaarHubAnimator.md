@@ -3,12 +3,12 @@ tags: [client, controller]
 layer: client
 status: active
 source: src/client/controllers/BazaarHubAnimator.luau
-loc: 1569
+loc: 1854
 ---
 
 # BazaarHubAnimator
 
-> **Layer:** Client Controller | **Source:** `src/client/controllers/BazaarHubAnimator.luau` | **LOC:** 1569 | **Dashboard:** [[00_Dashboard]]
+> **Layer:** Client Controller | **Source:** `src/client/controllers/BazaarHubAnimator.luau` | **LOC:** 1854 | **Dashboard:** [[00_Dashboard]]
 
 ## Dependencies (`require`)
 

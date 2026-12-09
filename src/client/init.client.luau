@@ -61,7 +61,7 @@ end)
 
 print(
 	string.format(
-		"[ScrapTitan/Client] %s v%s — Overhaul 69 — 0–60s OnboardingConfig, Daily Streak Multiplier & Live 3D Guide 100%% bereit.",
+		"[ScrapTitan/Client] %s v%s — Overhaul 70 — Luau-LSP Type Hardening, Performance & Cleanup Audit 100%% bereit.",
 		GameInfo.NAME,
 		GameInfo.VERSION
 	)

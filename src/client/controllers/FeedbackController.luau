@@ -139,7 +139,7 @@ function FeedbackController.playComboHitSfx(comboCount: number): ()
 	end
 	local t = math.clamp(math.max(0, comboCount) / 24, 0, 1)
 	local pitch = 1.0 + t * 0.48
-	local cutSpec = Sounds.SLOTS.CUT_TICK
+	local cutSpec: Sounds.SoundSpec? = Sounds.SLOTS["CUT_TICK" :: Sounds.SoundKey]
 	local soundId = if cutSpec then cutSpec.id else "rbxasset://sounds/collide.wav"
 	_playRawSfx(soundId, 0.36, pitch)
 end

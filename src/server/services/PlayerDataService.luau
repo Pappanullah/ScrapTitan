@@ -271,7 +271,11 @@ function PlayerDataService.getCashMultiplier(player: Player): number
 	local indexMult = 1 + (PlayerDataService.getIndexBonusPercent(player) / 100)
 	local rebirthMult = 1 + (PlayerDataService.getRebirths(player) * 0.35)
 	local relicMult = 1 + PlayerDataService.getRelicBonus(player, "cashMult")
-	local mult = AnalyticsService.getFriendMultiplier(player) * comboMult * indexMult * rebirthMult * relicMult
+	local mult = AnalyticsService.getFriendMultiplier(player)
+		* comboMult
+		* indexMult
+		* rebirthMult
+		* relicMult
 	if PlayerDataService.ownsPass(player, "VIP") then
 		mult *= Monetization.VIP_CASH_MULTIPLIER
 	end
@@ -313,7 +317,11 @@ function PlayerDataService.setUpgradeLevel(player: Player, id: UpgradeId, level:
 	session.profile.upgrades[id] = level
 end
 
-function PlayerDataService.persistSocketCore(player: Player, socketIndex: number, coreItem: CarriedItem?): ()
+function PlayerDataService.persistSocketCore(
+	player: Player,
+	socketIndex: number,
+	coreItem: CarriedItem?
+): ()
 	local session = PlayerDataService.ensureSession(player)
 	session.socketCores[socketIndex] = coreItem
 	session.profile.socketCores[tostring(socketIndex)] = coreItem
@@ -396,7 +404,9 @@ function PlayerDataService.getPassiveIncome(player: Player): number
 		total *= (1 + PlayerDataService.getRelicBonus(player, "passiveMult"))
 	end
 	if total > 0 and PlayerDataService.isOverchargeActive(player) then
-		local overMult = if PlayerDataService.hasSkill(player, "Tyc_Overcharge") then 2.5 else TitanConfig.DOCK_OVERCHARGE_MULTIPLIER
+		local overMult = if PlayerDataService.hasSkill(player, "Tyc_Overcharge")
+			then 2.5
+			else TitanConfig.DOCK_OVERCHARGE_MULTIPLIER
 		total *= overMult
 	end
 	if total > 0 and _getServerEventUntil and os.clock() < _getServerEventUntil() then
@@ -411,14 +421,20 @@ function PlayerDataService.sync(player: Player): ()
 		return
 	end
 
-	local upgradesPayload = table.clone(session.upgrades) :: { [string]: number }
+	-- selene: allow(manual_table_clone)
+	local upgradesPayload: { [string]: number } = {}
+	for upgradeId, level in pairs(session.upgrades) do
+		upgradesPayload[upgradeId] = level
+	end
 
 	local now = os.clock()
 	local eventUntil = if _getServerEventUntil then _getServerEventUntil() else 0
 	local comboCount, comboMult = PlayerDataService.getComboMultiplier(player)
 
 	local questsPayload: { [string]: Remotes.QuestStatus } = {}
-	for _, qId in ipairs(GadgetConfig.QUEST_ORDER) do
+	local questOrder = GadgetConfig.QUEST_ORDER
+	for questIdx = 1, #questOrder do
+		local qId: GadgetConfig.QuestId = questOrder[questIdx]
 		local qDef = GadgetConfig.QUESTS[qId]
 		questsPayload[qId] = {
 			progress = session.profile.questProgress[qId] or 0,
@@ -468,7 +484,9 @@ function PlayerDataService.sync(player: Player): ()
 		equippedRelics = table.clone(session.profile.equippedRelics or {}),
 		unlockedAchievements = table.clone(session.profile.unlockedAchievements or {}),
 		equippedTitle = session.profile.equippedTitle or "",
-		ownedDockSkins = table.clone(session.profile.ownedDockSkins or { IndustrialDefault = true }),
+		ownedDockSkins = table.clone(
+			session.profile.ownedDockSkins or { IndustrialDefault = true }
+		),
 		equippedDockSkin = session.profile.equippedDockSkin or "IndustrialDefault",
 	}
 	local dailyStreak, dailyCanClaim, dailyNextDay = PlayerDataService.getDailyStatus(player)

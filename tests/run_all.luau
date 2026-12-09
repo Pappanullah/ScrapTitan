@@ -1101,6 +1101,44 @@ do
 	end
 end
 
+do
+	local checkName = "20. O70 Luau-LSP Hardening & Smoke Flag"
+	local adminPath = "src/server/services/AdminTestService.luau"
+	local configs = {
+		"src/shared/config/EconomyConfig.luau",
+		"src/shared/config/BossPhaseConfig.luau",
+		"src/shared/config/CoopEventConfig.luau",
+		"src/shared/config/OnboardingConfig.luau",
+	}
+	local problems: { string } = {}
+
+	if not fs.isFile(adminPath) then
+		table.insert(problems, "Missing " .. adminPath)
+	elseif string.find(fs.readFile(adminPath), "O70_SMOKE_PASS", 1, true) == nil then
+		table.insert(problems, "AdminTestService.luau missing O70_SMOKE_PASS")
+	end
+
+	for _, path in configs do
+		if not fs.isFile(path) then
+			table.insert(problems, "Missing " .. path)
+		else
+			local _, anyCasts = string.gsub(fs.readFile(path), ":: any", "")
+			if anyCasts > 0 then
+				table.insert(
+					problems,
+					string.format("%s has %d ':: any' casts", basename(path), anyCasts)
+				)
+			end
+		end
+	end
+
+	if #problems > 0 then
+		recordFail(checkName, table.concat(problems, "; "))
+	else
+		recordPass(checkName, "O70 smoke present, 0 ':: any' in 4 shared configs")
+	end
+end
+
 stdio.write(string.format("\nSummary:%d passed, %d failed\n", passed, failed))
 if failed > 0 then
 	process.exit(1)

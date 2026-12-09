@@ -46,10 +46,26 @@ local GEYSER_MIN_DIST = 12
 local GEYSER_MAX_DIST = 85
 
 local GEYSER_POSITIONS: { Vector3 } = {
-	Vector3.new(math.cos(math.pi * 0.25) * GEYSER_RADIUS, GEYSER_HEIGHT, math.sin(math.pi * 0.25) * GEYSER_RADIUS),
-	Vector3.new(math.cos(math.pi * 0.75) * GEYSER_RADIUS, GEYSER_HEIGHT, math.sin(math.pi * 0.75) * GEYSER_RADIUS),
-	Vector3.new(math.cos(math.pi * 1.25) * GEYSER_RADIUS, GEYSER_HEIGHT, math.sin(math.pi * 1.25) * GEYSER_RADIUS),
-	Vector3.new(math.cos(math.pi * 1.75) * GEYSER_RADIUS, GEYSER_HEIGHT, math.sin(math.pi * 1.75) * GEYSER_RADIUS),
+	Vector3.new(
+		math.cos(math.pi * 0.25) * GEYSER_RADIUS,
+		GEYSER_HEIGHT,
+		math.sin(math.pi * 0.25) * GEYSER_RADIUS
+	),
+	Vector3.new(
+		math.cos(math.pi * 0.75) * GEYSER_RADIUS,
+		GEYSER_HEIGHT,
+		math.sin(math.pi * 0.75) * GEYSER_RADIUS
+	),
+	Vector3.new(
+		math.cos(math.pi * 1.25) * GEYSER_RADIUS,
+		GEYSER_HEIGHT,
+		math.sin(math.pi * 1.25) * GEYSER_RADIUS
+	),
+	Vector3.new(
+		math.cos(math.pi * 1.75) * GEYSER_RADIUS,
+		GEYSER_HEIGHT,
+		math.sin(math.pi * 1.75) * GEYSER_RADIUS
+	),
 }
 
 local ZONE_DOCK = "DOCK / HUB"
@@ -187,7 +203,12 @@ local function _updateAdaptiveMix(): ()
 	end
 end
 
-local function _getOrCreateStem(group: SoundGroup, name: string, soundId: string, pitch: number): Sound
+local function _getOrCreateStem(
+	group: SoundGroup,
+	name: string,
+	soundId: string,
+	pitch: number
+): Sound
 	local existing = group:FindFirstChild(name)
 	local sound: Sound
 	if existing and existing:IsA("Sound") then
@@ -367,7 +388,12 @@ local function _playOneShot2DSound(
 	end)
 end
 
-local function _pulseProximityHaptic(origin: Vector3, maxRange: number, maxIntensity: number, duration: number): ()
+local function _pulseProximityHaptic(
+	origin: Vector3,
+	maxRange: number,
+	maxIntensity: number,
+	duration: number
+): ()
 	local pos = _getPlayerHorizontalPosition()
 	if not pos then
 		return
@@ -382,12 +408,21 @@ end
 
 local function _playGeyserTelegraphAudio(): ()
 	for _, geyserPos in ipairs(GEYSER_POSITIONS) do
-		_playSpatial3DSound(geyserPos, SOUND_PING, 0.22, 1.35, GEYSER_MIN_DIST, GEYSER_MAX_DIST, 1.8, {
-			endPitch = 1.95,
-			endVolume = 0.36,
-			tweenDuration = 1.3,
-			reverbWetLevel = -10,
-		})
+		_playSpatial3DSound(
+			geyserPos,
+			SOUND_PING,
+			0.22,
+			1.35,
+			GEYSER_MIN_DIST,
+			GEYSER_MAX_DIST,
+			1.8,
+			{
+				endPitch = 1.95,
+				endVolume = 0.36,
+				tweenDuration = 1.3,
+				reverbWetLevel = -10,
+			}
+		)
 	end
 end
 
@@ -396,10 +431,19 @@ local function _playGeyserEruptionAudio(): ()
 	local closestDist = math.huge
 
 	for _, geyserPos in ipairs(GEYSER_POSITIONS) do
-		_playSpatial3DSound(geyserPos, SOUND_ROCKET, 0.48, 0.68, GEYSER_MIN_DIST, GEYSER_MAX_DIST, 2.4, {
-			distortionLevel = 0.2,
-			reverbWetLevel = -8,
-		})
+		_playSpatial3DSound(
+			geyserPos,
+			SOUND_ROCKET,
+			0.48,
+			0.68,
+			GEYSER_MIN_DIST,
+			GEYSER_MAX_DIST,
+			2.4,
+			{
+				distortionLevel = 0.2,
+				reverbWetLevel = -8,
+			}
+		)
 
 		if playerPos then
 			local dist = (playerPos - geyserPos).Magnitude
@@ -428,23 +472,25 @@ local function _setupAudioMix(): ()
 	end
 	_soundGroup = group
 
-	local eq = group:FindFirstChildOfClass("EqualizerSoundEffect")
+	local eq: EqualizerSoundEffect? = group:FindFirstChildOfClass("EqualizerSoundEffect")
 	if not eq then
-		eq = Instance.new("EqualizerSoundEffect")
-		eq.Name = "MixEqualizer"
-		eq.MidGain = 0
-		eq.Parent = group
+		local newEq = Instance.new("EqualizerSoundEffect")
+		newEq.Name = "MixEqualizer"
+		newEq.MidGain = 0
+		newEq.Parent = group
+		eq = newEq
 	end
 	_equalizer = eq
 
-	local reverb = group:FindFirstChildOfClass("ReverbSoundEffect")
+	local reverb: ReverbSoundEffect? = group:FindFirstChildOfClass("ReverbSoundEffect")
 	if not reverb then
-		reverb = Instance.new("ReverbSoundEffect")
-		reverb.Name = "MixReverb"
-		reverb.DecayTime = 1.4
-		reverb.Density = 0.8
-		reverb.Diffusion = 0.8
-		reverb.Parent = group
+		local newReverb = Instance.new("ReverbSoundEffect")
+		newReverb.Name = "MixReverb"
+		newReverb.DecayTime = 1.4
+		newReverb.Density = 0.8
+		newReverb.Diffusion = 0.8
+		newReverb.Parent = group
+		reverb = newReverb
 	end
 	_reverb = reverb
 
@@ -485,7 +531,8 @@ local function _setupAudioMix(): ()
 	end
 	_pitStem = pitStem
 
-	local overloadStem = _getOrCreateStem(group, "OverloadAlarmStem", SOUND_ROCKET, OVERLOAD_STEM_PITCH)
+	local overloadStem =
+		_getOrCreateStem(group, "OverloadAlarmStem", SOUND_ROCKET, OVERLOAD_STEM_PITCH)
 	if not overloadStem:FindFirstChildOfClass("DistortionSoundEffect") then
 		local overloadDist = Instance.new("DistortionSoundEffect")
 		overloadDist.Name = "OverloadDistortion"
@@ -605,7 +652,8 @@ local function _playTitanCollapseFinisherAudio(payload: Remotes.TitanCollapseFin
 			local angle = (idx - 1) * (math.pi * 2 / #chainDelays)
 			local radius = 8 + (idx % 2) * 5
 			local height = 3 + idx * 2.2
-			local detPos = origin + Vector3.new(math.cos(angle) * radius, height, math.sin(angle) * radius)
+			local detPos = origin
+				+ Vector3.new(math.cos(angle) * radius, height, math.sin(angle) * radius)
 
 			local collidePitch = 0.55 - (idx - 1) * 0.032
 			local collideVolume = 0.44 + (idx - 1) * 0.03
@@ -687,7 +735,11 @@ function AudioEngineController.pulseHaptic(intensity: number, duration: number):
 	local token = _hapticToken
 
 	pcall(function()
-		HapticService:SetMotor(Enum.UserInputType.Gamepad1, Enum.VibrationMotor.Large, clampedIntensity)
+		HapticService:SetMotor(
+			Enum.UserInputType.Gamepad1,
+			Enum.VibrationMotor.Large,
+			clampedIntensity
+		)
 	end)
 
 	task.delay(clampedDuration, function()
@@ -930,9 +982,18 @@ function AudioEngineController.playOverchargedRailgun(position: Vector3?): ()
 			reverbWetLevel = -4,
 		})
 	else
-		_playTweened2DSound("OverchargedRailgunDischarge", SOUND_PING, 0.42, 2.55, 1.45, 0.22, 1.0, {
-			reverbWetLevel = -6,
-		})
+		_playTweened2DSound(
+			"OverchargedRailgunDischarge",
+			SOUND_PING,
+			0.42,
+			2.55,
+			1.45,
+			0.22,
+			1.0,
+			{
+				reverbWetLevel = -6,
+			}
+		)
 		_playTweened2DSound("OverchargedRailgunBeam", SOUND_ROCKET, 0.48, 1.35, 0.72, 0.45, 1.5, {
 			distortionLevel = 0.28,
 			reverbWetLevel = -5,
@@ -1004,8 +1065,20 @@ function AudioEngineController.playSpotlightSweep(mode: string): ()
 	local isOverload = mode == "Overload"
 
 	-- Mechanical relay clack + deep spotlight servo/sub-sweep (built-in rbxasset://sounds/ only)
-	_playOneShot2DSound(SOUND_FOOTSTEPS, if isOverload then 0.34 else 0.28, if isOverload then 1.85 else 1.55, 0.35, 0.12)
-	_playOneShot2DSound(SOUND_COLLIDE, if isOverload then 0.26 else 0.22, if isOverload then 2.45 else 2.15, 0.35, 0.18)
+	_playOneShot2DSound(
+		SOUND_FOOTSTEPS,
+		if isOverload then 0.34 else 0.28,
+		if isOverload then 1.85 else 1.55,
+		0.35,
+		0.12
+	)
+	_playOneShot2DSound(
+		SOUND_COLLIDE,
+		if isOverload then 0.26 else 0.22,
+		if isOverload then 2.45 else 2.15,
+		0.35,
+		0.18
+	)
 
 	_playTweened2DSound(
 		"SpotlightServoSweep",
@@ -1436,9 +1509,18 @@ function AudioEngineController.playBossRushStart(stage: number): ()
 	local soundId = AsphaltAudioAssets.resolveSoundId("BossRushHorn", SOUND_BASS)
 	if soundId ~= SOUND_BASS then
 		local hornPitch = 0.96 + (clampedStage - 1) * 0.06
-		_playTweened2DSound("BossRushStartHorn", soundId, 0.68, hornPitch, hornPitch * 0.94, 1.6, 2.7, {
-			reverbWetLevel = -4,
-		})
+		_playTweened2DSound(
+			"BossRushStartHorn",
+			soundId,
+			0.68,
+			hornPitch,
+			hornPitch * 0.94,
+			1.6,
+			2.7,
+			{
+				reverbWetLevel = -4,
+			}
+		)
 		return
 	end
 
@@ -1448,15 +1530,33 @@ function AudioEngineController.playBossRushStart(stage: number): ()
 	local rocketStartPitch = 0.72 + (clampedStage - 1) * 0.20
 	local rocketEndPitch = 1.28 + (clampedStage - 1) * 0.24
 
-	_playTweened2DSound("BossRushStartBass", SOUND_BASS, 0.62, bassStartPitch, bassEndPitch, 0.85, 1.75, {
-		distortionLevel = 0.24,
-		pitchOctave = 0.65 + (clampedStage - 1) * 0.08,
-		reverbWetLevel = -4,
-	})
-	_playTweened2DSound("BossRushStartRocket", SOUND_ROCKET, 0.44, rocketStartPitch, rocketEndPitch, 0.75, 1.50, {
-		distortionLevel = 0.16,
-		reverbWetLevel = -5,
-	})
+	_playTweened2DSound(
+		"BossRushStartBass",
+		SOUND_BASS,
+		0.62,
+		bassStartPitch,
+		bassEndPitch,
+		0.85,
+		1.75,
+		{
+			distortionLevel = 0.24,
+			pitchOctave = 0.65 + (clampedStage - 1) * 0.08,
+			reverbWetLevel = -4,
+		}
+	)
+	_playTweened2DSound(
+		"BossRushStartRocket",
+		SOUND_ROCKET,
+		0.44,
+		rocketStartPitch,
+		rocketEndPitch,
+		0.75,
+		1.50,
+		{
+			distortionLevel = 0.16,
+			reverbWetLevel = -5,
+		}
+	)
 end
 
 function AudioEngineController.playBossRushStageEscalation(stage: number): ()
@@ -1473,13 +1573,31 @@ function AudioEngineController.playBossRushStageEscalation(stage: number): ()
 	local pingStartPitch = 1.35 + (clampedStage - 1) * 0.25
 	local pingEndPitch = 2.10 + (clampedStage - 1) * 0.28
 
-	_playTweened2DSound("BossRushEscalationRocket", SOUND_ROCKET, 0.46, rocketStartPitch, rocketEndPitch, 0.62, 1.35, {
-		distortionLevel = 0.18,
-		reverbWetLevel = -5,
-	})
-	_playTweened2DSound("BossRushEscalationPing", SOUND_PING, 0.38, pingStartPitch, pingEndPitch, 0.32, 0.90, {
-		reverbWetLevel = -4,
-	})
+	_playTweened2DSound(
+		"BossRushEscalationRocket",
+		SOUND_ROCKET,
+		0.46,
+		rocketStartPitch,
+		rocketEndPitch,
+		0.62,
+		1.35,
+		{
+			distortionLevel = 0.18,
+			reverbWetLevel = -5,
+		}
+	)
+	_playTweened2DSound(
+		"BossRushEscalationPing",
+		SOUND_PING,
+		0.38,
+		pingStartPitch,
+		pingEndPitch,
+		0.32,
+		0.90,
+		{
+			reverbWetLevel = -4,
+		}
+	)
 
 	task.delay(0.14, function()
 		if _isAudioMuted() or not _running then
@@ -1618,91 +1736,109 @@ function AudioEngineController.init(): ()
 
 	table.insert(
 		_connections,
-		Remotes.get("CoreAlarmState").OnClientEvent:Connect(function(payload: Remotes.CoreAlarmPayload)
-			_coreAlarmActive = payload.active == true
-			_applyAlarmMix(_coreAlarmActive or _overloadActive)
-			_updateAdaptiveMix()
-		end)
+		Remotes.get("CoreAlarmState").OnClientEvent
+			:Connect(function(payload: Remotes.CoreAlarmPayload)
+				_coreAlarmActive = payload.active == true
+				_applyAlarmMix(_coreAlarmActive or _overloadActive)
+				_updateAdaptiveMix()
+			end)
 	)
 
 	table.insert(
 		_connections,
-		Remotes.get("OverloadPhaseState").OnClientEvent:Connect(function(payload: Remotes.OverloadPhasePayload)
-			_overloadActive = payload.active == true
-			_applyAlarmMix(_coreAlarmActive or _overloadActive)
-			_updateAdaptiveMix()
+		Remotes.get("OverloadPhaseState").OnClientEvent
+			:Connect(function(payload: Remotes.OverloadPhasePayload)
+				_overloadActive = payload.active == true
+				_applyAlarmMix(_coreAlarmActive or _overloadActive)
+				_updateAdaptiveMix()
 
-			local telegraphNow = payload.geyserTelegraph == true
-			if telegraphNow and not _lastGeyserTelegraph then
-				_playGeyserTelegraphAudio()
-			end
-			_lastGeyserTelegraph = telegraphNow
-
-			local activeNow = payload.geyserActive == true
-			if activeNow and not _lastGeyserActive then
-				_playGeyserEruptionAudio()
-			end
-			_lastGeyserActive = activeNow
-		end)
-	)
-
-	table.insert(
-		_connections,
-		Remotes.get("TitanAnimEvent").OnClientEvent:Connect(function(payload: Remotes.TitanAnimEventPayload)
-			if payload.animKind == "CannonDestroyed" then
-				local volume = math.clamp(0.36 + (payload.intensity or 1) * 0.08, 0.3, 0.55)
-				_playOneShot2DSound(SOUND_COLLIDE, volume, 0.45, 2.2, 0.22)
-				AudioEngineController.pulseHaptic(0.85, 0.28)
-			elseif payload.animKind == "StompImpact" then
-				local volume = math.clamp(0.3 + (payload.intensity or 1) * 0.08, 0.25, 0.5)
-				_playOneShot2DSound(SOUND_COLLIDE, volume, 0.45, 2.0, 0.16)
-				AudioEngineController.pulseHaptic(0.72, 0.24)
-			end
-		end)
-	)
-
-	table.insert(
-		_connections,
-		Remotes.get("WorldEventPulse").OnClientEvent:Connect(function(payload: Remotes.WorldEventPulsePayload)
-			if payload.kind == "OverloadVentBurst" or payload.kind == "CannonExplosion" then
-				local maxRange = math.max(95, (payload.radius or 30) * 2.5)
-				_playSpatial3DSound(payload.position, SOUND_COLLIDE, 0.56, 0.42, 16, maxRange, 2.5, {
-					distortionLevel = 0.25,
-					reverbWetLevel = -6,
-					pitchOctave = 0.72,
-				})
-				_pulseProximityHaptic(payload.position, maxRange, 0.78, 0.26)
-			end
-		end)
-	)
-
-	table.insert(
-		_connections,
-		Remotes.get("DamageNumber").OnClientEvent:Connect(function(payload: Remotes.DamageNumberPayload)
-			local chain = payload.aerialChain or (if payload.isAerial == true then 1 else 0)
-			if chain > 0 then
-				if not _isAudioMuted() then
-					local pitch = if chain >= 3 then 2.20 elseif chain == 2 then 1.95 else 1.75
-					_playOneShot2DSound(SOUND_PING, 0.22, pitch, 0.65)
+				local telegraphNow = payload.geyserTelegraph == true
+				if telegraphNow and not _lastGeyserTelegraph then
+					_playGeyserTelegraphAudio()
 				end
-				local hapticIntensity = if chain >= 3 then 0.80 elseif chain == 2 then 0.60 else 0.45
-				AudioEngineController.pulseHaptic(hapticIntensity, 0.09)
-			end
-			if payload.isOverdrive then
-				AudioEngineController.pulseHaptic(0.55, 0.1)
-			elseif payload.isCrit then
-				AudioEngineController.pulseHaptic(0.35, 0.08)
-			end
-		end)
+				_lastGeyserTelegraph = telegraphNow
+
+				local activeNow = payload.geyserActive == true
+				if activeNow and not _lastGeyserActive then
+					_playGeyserEruptionAudio()
+				end
+				_lastGeyserActive = activeNow
+			end)
 	)
 
 	table.insert(
 		_connections,
-		Remotes.get("AerialBoostState").OnClientEvent:Connect(function(payload: Remotes.AerialBoostPayload)
-			if payload.active == true and not _isAudioMuted() then
-				_playOneShot2DSound(SOUND_ROCKET, 0.24, 1.45, 1.1)
-			end
-		end)
+		Remotes.get("TitanAnimEvent").OnClientEvent
+			:Connect(function(payload: Remotes.TitanAnimEventPayload)
+				if payload.animKind == "CannonDestroyed" then
+					local volume = math.clamp(0.36 + (payload.intensity or 1) * 0.08, 0.3, 0.55)
+					_playOneShot2DSound(SOUND_COLLIDE, volume, 0.45, 2.2, 0.22)
+					AudioEngineController.pulseHaptic(0.85, 0.28)
+				elseif payload.animKind == "StompImpact" then
+					local volume = math.clamp(0.3 + (payload.intensity or 1) * 0.08, 0.25, 0.5)
+					_playOneShot2DSound(SOUND_COLLIDE, volume, 0.45, 2.0, 0.16)
+					AudioEngineController.pulseHaptic(0.72, 0.24)
+				end
+			end)
+	)
+
+	table.insert(
+		_connections,
+		Remotes.get("WorldEventPulse").OnClientEvent
+			:Connect(function(payload: Remotes.WorldEventPulsePayload)
+				if payload.kind == "OverloadVentBurst" or payload.kind == "CannonExplosion" then
+					local maxRange = math.max(95, (payload.radius or 30) * 2.5)
+					_playSpatial3DSound(
+						payload.position,
+						SOUND_COLLIDE,
+						0.56,
+						0.42,
+						16,
+						maxRange,
+						2.5,
+						{
+							distortionLevel = 0.25,
+							reverbWetLevel = -6,
+							pitchOctave = 0.72,
+						}
+					)
+					_pulseProximityHaptic(payload.position, maxRange, 0.78, 0.26)
+				end
+			end)
+	)
+
+	table.insert(
+		_connections,
+		Remotes.get("DamageNumber").OnClientEvent
+			:Connect(function(payload: Remotes.DamageNumberPayload)
+				local chain = payload.aerialChain or (if payload.isAerial == true then 1 else 0)
+				if chain > 0 then
+					if not _isAudioMuted() then
+						local pitch = if chain >= 3 then 2.20 elseif chain == 2 then 1.95 else 1.75
+						_playOneShot2DSound(SOUND_PING, 0.22, pitch, 0.65)
+					end
+					local hapticIntensity = if chain >= 3
+						then 0.80
+						elseif chain == 2 then 0.60
+						else 0.45
+					AudioEngineController.pulseHaptic(hapticIntensity, 0.09)
+				end
+				if payload.isOverdrive then
+					AudioEngineController.pulseHaptic(0.55, 0.1)
+				elseif payload.isCrit then
+					AudioEngineController.pulseHaptic(0.35, 0.08)
+				end
+			end)
+	)
+
+	table.insert(
+		_connections,
+		Remotes.get("AerialBoostState").OnClientEvent
+			:Connect(function(payload: Remotes.AerialBoostPayload)
+				if payload.active == true and not _isAudioMuted() then
+					_playOneShot2DSound(SOUND_ROCKET, 0.24, 1.45, 1.1)
+				end
+			end)
 	)
 
 	table.insert(
@@ -1716,35 +1852,38 @@ function AudioEngineController.init(): ()
 
 	table.insert(
 		_connections,
-		Remotes.get("TitanImpact").OnClientEvent:Connect(function(_payload: Remotes.TitanImpactPayload)
-			AudioEngineController.pulseHaptic(0.9, 0.35)
-		end)
+		Remotes.get("TitanImpact").OnClientEvent
+			:Connect(function(_payload: Remotes.TitanImpactPayload)
+				AudioEngineController.pulseHaptic(0.9, 0.35)
+			end)
 	)
 
 	table.insert(
 		_connections,
-		Remotes.get("TitanCollapseFinisher").OnClientEvent:Connect(function(payload: Remotes.TitanCollapseFinisherPayload)
-			if type(payload) ~= "table" then
-				return
-			end
-			_playTitanCollapseFinisherAudio(payload)
-		end)
+		Remotes.get("TitanCollapseFinisher").OnClientEvent
+			:Connect(function(payload: Remotes.TitanCollapseFinisherPayload)
+				if type(payload) ~= "table" then
+					return
+				end
+				_playTitanCollapseFinisherAudio(payload)
+			end)
 	)
 
 	table.insert(
 		_connections,
-		Remotes.get("BossAttackTelegraph").OnClientEvent:Connect(function(payload: Remotes.BossAttackTelegraphPayload)
-			if type(payload) ~= "table" then
-				return
-			end
-			local kind: string = tostring(payload.kind)
-			local pos = payload.targetPos or payload.origin
-			if kind == "VoidPull" then
-				AudioEngineController.playVoidPullTelegraph(pos)
-			elseif kind == "SolarFlareSweep" then
-				AudioEngineController.playSolarFlareSweepTelegraph(pos)
-			end
-		end)
+		Remotes.get("BossAttackTelegraph").OnClientEvent
+			:Connect(function(payload: Remotes.BossAttackTelegraphPayload)
+				if type(payload) ~= "table" then
+					return
+				end
+				local kind: string = tostring(payload.kind)
+				local pos = payload.targetPos or payload.origin
+				if kind == "VoidPull" then
+					AudioEngineController.playVoidPullTelegraph(pos)
+				elseif kind == "SolarFlareSweep" then
+					AudioEngineController.playSolarFlareSweepTelegraph(pos)
+				end
+			end)
 	)
 
 	table.insert(
@@ -1769,7 +1908,9 @@ function AudioEngineController.init(): ()
 		local rawState = Workspace:GetAttribute("BossRushState")
 		local state = if type(rawState) == "string" then rawState else ""
 		local rawStage = Workspace:GetAttribute("BossRushStage")
-		local stage = if type(rawStage) == "number" then math.clamp(math.floor(rawStage), 1, 3) else 1
+		local stage = if type(rawStage) == "number"
+			then math.clamp(math.floor(rawStage), 1, 3)
+			else 1
 
 		if state == "Active" then
 			if _lastBossRushState ~= "Active" then
@@ -1804,7 +1945,9 @@ function AudioEngineController.init(): ()
 		_connections,
 		Workspace:GetAttributeChangedSignal("FinisherChainCount"):Connect(function()
 			local rawCount = Workspace:GetAttribute("FinisherChainCount")
-			local count = if type(rawCount) == "number" then math.clamp(math.floor(rawCount), 0, 5) else 0
+			local count = if type(rawCount) == "number"
+				then math.clamp(math.floor(rawCount), 0, 5)
+				else 0
 			if count <= 0 then
 				_lastFinisherChainCount = 0
 				return
@@ -1835,7 +1978,8 @@ function AudioEngineController.init(): ()
 
 	table.insert(
 		_connections,
-		Workspace:GetAttributeChangedSignal("WeatherSynergyMode"):Connect(onWeatherSynergyModeChanged)
+		Workspace:GetAttributeChangedSignal("WeatherSynergyMode")
+			:Connect(onWeatherSynergyModeChanged)
 	)
 
 	table.insert(

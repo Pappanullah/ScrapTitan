@@ -135,7 +135,8 @@ local _dockTrophyList: { DockTrophyEntry } = {}
 local _dockTrophyCounter = 0
 
 local function _isLowVfx(): boolean
-	return _localPlayer:GetAttribute("LowVfxMode") == true or Workspace:GetAttribute("LowVfxMode") == true
+	return _localPlayer:GetAttribute("LowVfxMode") == true
+		or Workspace:GetAttribute("LowVfxMode") == true
 end
 
 local function _ensureHoloFolder(): Folder
@@ -176,20 +177,33 @@ local function _recomputeHubCenter(): ()
 	end
 end
 
-local function _inferStationRole(model: Model): StationKey?
-	local roleAttr = model:GetAttribute("NpcRole")
-	if roleAttr == "Forge" or roleAttr == "Gadgets" or roleAttr == "Fusion" then
-		return roleAttr :: StationKey
+local function _toStationKey(value: unknown): StationKey?
+	if value == "Forge" then
+		return "Forge"
+	elseif value == "Gadgets" then
+		return "Gadgets"
+	elseif value == "Fusion" then
+		return "Fusion"
 	end
-	local stationAttr = model:GetAttribute("NpcStationId")
-	if stationAttr == "Forge" or stationAttr == "Gadgets" or stationAttr == "Fusion" then
-		return stationAttr :: StationKey
+	return nil
+end
+
+local function _inferStationRole(model: Model): StationKey?
+	local roleKey = _toStationKey(model:GetAttribute("NpcRole"))
+	if roleKey then
+		return roleKey :: StationKey
+	end
+	local stationKey = _toStationKey(model:GetAttribute("NpcStationId"))
+	if stationKey then
+		return stationKey :: StationKey
 	end
 
 	local lowerName = string.lower(model.Name)
 	if string.find(lowerName, "klang", 1, true) or string.find(lowerName, "forge", 1, true) then
 		return "Forge"
-	elseif string.find(lowerName, "spark", 1, true) or string.find(lowerName, "gadget", 1, true) then
+	elseif
+		string.find(lowerName, "spark", 1, true) or string.find(lowerName, "gadget", 1, true)
+	then
 		return "Gadgets"
 	elseif string.find(lowerName, "vex", 1, true) or string.find(lowerName, "fusion", 1, true) then
 		return "Fusion"
@@ -200,13 +214,9 @@ end
 local function _inferProjectorStation(inst: Instance): StationKey?
 	local mapped = PROJECTOR_NAME_TO_STATION[inst.Name]
 	if mapped then
-		return mapped
+		return mapped :: StationKey
 	end
-	local stationAttr = inst:GetAttribute("HoloStation")
-	if stationAttr == "Forge" or stationAttr == "Gadgets" or stationAttr == "Fusion" then
-		return stationAttr :: StationKey
-	end
-	return nil
+	return _toStationKey(inst:GetAttribute("HoloStation"))
 end
 
 local function _getProjectorBasePart(inst: Instance): BasePart?
@@ -234,7 +244,7 @@ local function _createHoloPart(
 	material: Enum.Material,
 	transparency: number,
 	shape: Enum.PartType?
-): Part
+): BasePart
 	local part = Instance.new("Part")
 	part.Name = name
 	if shape then
@@ -282,36 +292,114 @@ local function _addSegmentedRing(
 	end
 end
 
-local function _buildForgeHologram(model: Model, bodyParts: { HoloPartEntry }, ringAParts: { HoloPartEntry }): ()
+local function _buildForgeHologram(
+	model: Model,
+	bodyParts: { HoloPartEntry },
+	ringAParts: { HoloPartEntry }
+): ()
 	local orange = Color3.fromRGB(255, 145, 42)
 	local brightGold = Color3.fromRGB(255, 205, 80)
 	local cyan = Color3.fromRGB(60, 235, 255)
 	local tilt = CFrame.Angles(math.rad(-22), 0, math.rad(16))
 
 	-- Plasma Cutter Torch Grip & Housing
-	local grip = _createHoloPart(model, "TorchGrip", Vector3.new(0.42, 1.35, 0.42), orange, Enum.Material.ForceField, 0.22, nil)
-	table.insert(bodyParts, { part = grip, localCF = tilt * CFrame.new(0, -1.05, -0.32) * CFrame.Angles(math.rad(-18), 0, 0) })
+	local grip = _createHoloPart(
+		model,
+		"TorchGrip",
+		Vector3.new(0.42, 1.35, 0.42),
+		orange,
+		Enum.Material.ForceField,
+		0.22,
+		nil
+	)
+	table.insert(
+		bodyParts,
+		{
+			part = grip,
+			localCF = tilt * CFrame.new(0, -1.05, -0.32) * CFrame.Angles(math.rad(-18), 0, 0),
+		}
+	)
 
-	local housing = _createHoloPart(model, "TorchHousing", Vector3.new(0.85, 0.72, 1.85), orange, Enum.Material.ForceField, 0.18, nil)
+	local housing = _createHoloPart(
+		model,
+		"TorchHousing",
+		Vector3.new(0.85, 0.72, 1.85),
+		orange,
+		Enum.Material.ForceField,
+		0.18,
+		nil
+	)
 	table.insert(bodyParts, { part = housing, localCF = tilt * CFrame.new(0, -0.15, 0.15) })
 
 	-- Energy Core Cylinder inside Torch
-	local core = _createHoloPart(model, "PlasmaCore", Vector3.new(1.15, 0.48, 0.48), cyan, Enum.Material.Neon, 0.15, Enum.PartType.Cylinder)
-	table.insert(bodyParts, { part = core, localCF = tilt * CFrame.new(0, -0.12, 0.12) * CFrame.Angles(0, math.rad(90), 0) })
+	local core = _createHoloPart(
+		model,
+		"PlasmaCore",
+		Vector3.new(1.15, 0.48, 0.48),
+		cyan,
+		Enum.Material.Neon,
+		0.15,
+		Enum.PartType.Cylinder
+	)
+	table.insert(
+		bodyParts,
+		{
+			part = core,
+			localCF = tilt * CFrame.new(0, -0.12, 0.12) * CFrame.Angles(0, math.rad(90), 0),
+		}
+	)
 
 	-- Twin Cyan Emitter Prongs
-	local prongL = _createHoloPart(model, "EmitterProngL", Vector3.new(0.16, 0.22, 1.2), cyan, Enum.Material.Neon, 0.12, nil)
+	local prongL = _createHoloPart(
+		model,
+		"EmitterProngL",
+		Vector3.new(0.16, 0.22, 1.2),
+		cyan,
+		Enum.Material.Neon,
+		0.12,
+		nil
+	)
 	table.insert(bodyParts, { part = prongL, localCF = tilt * CFrame.new(-0.32, 0.05, 1.25) })
 
-	local prongR = _createHoloPart(model, "EmitterProngR", Vector3.new(0.16, 0.22, 1.2), cyan, Enum.Material.Neon, 0.12, nil)
+	local prongR = _createHoloPart(
+		model,
+		"EmitterProngR",
+		Vector3.new(0.16, 0.22, 1.2),
+		cyan,
+		Enum.Material.Neon,
+		0.12,
+		nil
+	)
 	table.insert(bodyParts, { part = prongR, localCF = tilt * CFrame.new(0.32, 0.05, 1.25) })
 
 	-- Glowing Plasma Cutter Blade (tapered multi-segment energy blade)
-	local bladeBase = _createHoloPart(model, "PlasmaBladeBase", Vector3.new(0.12, 0.62, 1.95), brightGold, Enum.Material.Neon, 0.1, nil)
+	local bladeBase = _createHoloPart(
+		model,
+		"PlasmaBladeBase",
+		Vector3.new(0.12, 0.62, 1.95),
+		brightGold,
+		Enum.Material.Neon,
+		0.1,
+		nil
+	)
 	table.insert(bodyParts, { part = bladeBase, localCF = tilt * CFrame.new(0, 0.16, 1.65) })
 
-	local bladeTip = _createHoloPart(model, "PlasmaBladeTip", Vector3.new(0.08, 0.36, 1.1), cyan, Enum.Material.Neon, 0.08, nil)
-	table.insert(bodyParts, { part = bladeTip, localCF = tilt * CFrame.new(0, 0.24, 2.75) * CFrame.Angles(math.rad(-8), 0, 0) })
+	local bladeTip = _createHoloPart(
+		model,
+		"PlasmaBladeTip",
+		Vector3.new(0.08, 0.36, 1.1),
+		cyan,
+		Enum.Material.Neon,
+		0.08,
+		nil
+	)
+	table.insert(
+		bodyParts,
+		{
+			part = bladeTip,
+			localCF = tilt * CFrame.new(0, 0.24, 2.75) * CFrame.Angles(math.rad(-8), 0, 0),
+		}
+	)
 
 	-- Floating Outer Ring
 	_addSegmentedRing(
@@ -327,36 +415,108 @@ local function _buildForgeHologram(model: Model, bodyParts: { HoloPartEntry }, r
 	)
 end
 
-local function _buildGadgetsHologram(model: Model, bodyParts: { HoloPartEntry }, ringAParts: { HoloPartEntry }): ()
+local function _buildGadgetsHologram(
+	model: Model,
+	bodyParts: { HoloPartEntry },
+	ringAParts: { HoloPartEntry }
+): ()
 	local cyan = Color3.fromRGB(0, 225, 255)
 	local iceCyan = Color3.fromRGB(165, 250, 255)
 	local steelCyan = Color3.fromRGB(35, 155, 215)
 
 	-- Tactical Drone Chassis
-	local hull = _createHoloPart(model, "DroneChassis", Vector3.new(1.55, 0.65, 1.8), cyan, Enum.Material.ForceField, 0.18, nil)
+	local hull = _createHoloPart(
+		model,
+		"DroneChassis",
+		Vector3.new(1.55, 0.65, 1.8),
+		cyan,
+		Enum.Material.ForceField,
+		0.18,
+		nil
+	)
 	table.insert(bodyParts, { part = hull, localCF = CFrame.new(0, 0.05, 0) })
 
-	local dome = _createHoloPart(model, "DroneOpticDome", Vector3.new(0.9, 0.9, 0.9), iceCyan, Enum.Material.Neon, 0.15, Enum.PartType.Ball)
+	local dome = _createHoloPart(
+		model,
+		"DroneOpticDome",
+		Vector3.new(0.9, 0.9, 0.9),
+		iceCyan,
+		Enum.Material.Neon,
+		0.15,
+		Enum.PartType.Ball
+	)
 	table.insert(bodyParts, { part = dome, localCF = CFrame.new(0, 0.12, 0.62) })
 
 	-- Twin Wing Pods & Grapple Claws
 	for _, sign in ipairs({ -1, 1 }) do
 		local suffix = if sign < 0 then "L" else "R"
-		local wing = _createHoloPart(model, "DroneWing_" .. suffix, Vector3.new(1.1, 0.16, 0.85), steelCyan, Enum.Material.ForceField, 0.2, nil)
-		table.insert(bodyParts, { part = wing, localCF = CFrame.new(sign * 1.25, 0.18, -0.1) * CFrame.Angles(0, 0, math.rad(sign * -14)) })
+		local wing = _createHoloPart(
+			model,
+			"DroneWing_" .. suffix,
+			Vector3.new(1.1, 0.16, 0.85),
+			steelCyan,
+			Enum.Material.ForceField,
+			0.2,
+			nil
+		)
+		table.insert(
+			bodyParts,
+			{
+				part = wing,
+				localCF = CFrame.new(sign * 1.25, 0.18, -0.1)
+					* CFrame.Angles(0, 0, math.rad(sign * -14)),
+			}
+		)
 
-		local rotor = _createHoloPart(model, "DroneThruster_" .. suffix, Vector3.new(0.18, 0.72, 0.72), cyan, Enum.Material.Neon, 0.14, Enum.PartType.Cylinder)
-		table.insert(bodyParts, { part = rotor, localCF = CFrame.new(sign * 1.75, 0.32, -0.1) * CFrame.Angles(0, 0, math.rad(90)) })
+		local rotor = _createHoloPart(
+			model,
+			"DroneThruster_" .. suffix,
+			Vector3.new(0.18, 0.72, 0.72),
+			cyan,
+			Enum.Material.Neon,
+			0.14,
+			Enum.PartType.Cylinder
+		)
+		table.insert(
+			bodyParts,
+			{
+				part = rotor,
+				localCF = CFrame.new(sign * 1.75, 0.32, -0.1) * CFrame.Angles(0, 0, math.rad(90)),
+			}
+		)
 
-		local claw = _createHoloPart(model, "GrappleClaw_" .. suffix, Vector3.new(0.16, 0.16, 0.95), iceCyan, Enum.Material.Neon, 0.12, nil)
-		table.insert(bodyParts, { part = claw, localCF = CFrame.new(sign * 0.45, -0.38, 0.85) * CFrame.Angles(math.rad(18), math.rad(sign * -14), 0) })
+		local claw = _createHoloPart(
+			model,
+			"GrappleClaw_" .. suffix,
+			Vector3.new(0.16, 0.16, 0.95),
+			iceCyan,
+			Enum.Material.Neon,
+			0.12,
+			nil
+		)
+		table.insert(
+			bodyParts,
+			{
+				part = claw,
+				localCF = CFrame.new(sign * 0.45, -0.38, 0.85)
+					* CFrame.Angles(math.rad(18), math.rad(sign * -14), 0),
+			}
+		)
 	end
 
 	-- Scanning Ring + Cross-Scan Bar
 	local scanTilt = CFrame.Angles(math.rad(20), 0, math.rad(12))
 	_addSegmentedRing(model, ringAParts, "GadgetScanRing", 2.4, 12, 0.1, cyan, 0.16, scanTilt)
 
-	local scanBar = _createHoloPart(model, "GadgetScanBar", Vector3.new(4.4, 0.06, 0.12), iceCyan, Enum.Material.Neon, 0.22, nil)
+	local scanBar = _createHoloPart(
+		model,
+		"GadgetScanBar",
+		Vector3.new(4.4, 0.06, 0.12),
+		iceCyan,
+		Enum.Material.Neon,
+		0.22,
+		nil
+	)
 	table.insert(ringAParts, { part = scanBar, localCF = scanTilt })
 end
 
@@ -371,19 +531,71 @@ local function _buildFusionHologram(
 	local magenta = Color3.fromRGB(230, 110, 255)
 
 	-- Octahedral Abyssal Core (interlocked diamond-rotated crystal prisms + glowing inner nucleus)
-	local crystalA = _createHoloPart(model, "OctaCoreA", Vector3.new(1.55, 1.55, 1.55), violet, Enum.Material.ForceField, 0.18, nil)
-	table.insert(bodyParts, { part = crystalA, localCF = CFrame.Angles(math.rad(45), math.rad(45), 0) })
+	local crystalA = _createHoloPart(
+		model,
+		"OctaCoreA",
+		Vector3.new(1.55, 1.55, 1.55),
+		violet,
+		Enum.Material.ForceField,
+		0.18,
+		nil
+	)
+	table.insert(
+		bodyParts,
+		{ part = crystalA, localCF = CFrame.Angles(math.rad(45), math.rad(45), 0) }
+	)
 
-	local crystalB = _createHoloPart(model, "OctaCoreB", Vector3.new(1.55, 1.55, 1.55), magenta, Enum.Material.ForceField, 0.24, nil)
-	table.insert(bodyParts, { part = crystalB, localCF = CFrame.Angles(math.rad(-45), math.rad(45), math.rad(45)) })
+	local crystalB = _createHoloPart(
+		model,
+		"OctaCoreB",
+		Vector3.new(1.55, 1.55, 1.55),
+		magenta,
+		Enum.Material.ForceField,
+		0.24,
+		nil
+	)
+	table.insert(
+		bodyParts,
+		{ part = crystalB, localCF = CFrame.Angles(math.rad(-45), math.rad(45), math.rad(45)) }
+	)
 
-	local spireTop = _createHoloPart(model, "OctaSpireTop", Vector3.new(0.52, 1.15, 0.52), cyan, Enum.Material.Neon, 0.12, nil)
-	table.insert(bodyParts, { part = spireTop, localCF = CFrame.new(0, 1.05, 0) * CFrame.Angles(0, math.rad(45), 0) })
+	local spireTop = _createHoloPart(
+		model,
+		"OctaSpireTop",
+		Vector3.new(0.52, 1.15, 0.52),
+		cyan,
+		Enum.Material.Neon,
+		0.12,
+		nil
+	)
+	table.insert(
+		bodyParts,
+		{ part = spireTop, localCF = CFrame.new(0, 1.05, 0) * CFrame.Angles(0, math.rad(45), 0) }
+	)
 
-	local spireBot = _createHoloPart(model, "OctaSpireBot", Vector3.new(0.52, 1.15, 0.52), cyan, Enum.Material.Neon, 0.12, nil)
-	table.insert(bodyParts, { part = spireBot, localCF = CFrame.new(0, -1.05, 0) * CFrame.Angles(0, math.rad(45), 0) })
+	local spireBot = _createHoloPart(
+		model,
+		"OctaSpireBot",
+		Vector3.new(0.52, 1.15, 0.52),
+		cyan,
+		Enum.Material.Neon,
+		0.12,
+		nil
+	)
+	table.insert(
+		bodyParts,
+		{ part = spireBot, localCF = CFrame.new(0, -1.05, 0) * CFrame.Angles(0, math.rad(45), 0) }
+	)
 
-	local nucleus = _createHoloPart(model, "AbyssalNucleus", Vector3.new(0.95, 0.95, 0.95), cyan, Enum.Material.Neon, 0.05, Enum.PartType.Ball)
+	local nucleus = _createHoloPart(
+		model,
+		"AbyssalNucleus",
+		Vector3.new(0.95, 0.95, 0.95),
+		cyan,
+		Enum.Material.Neon,
+		0.05,
+		Enum.PartType.Ball
+	)
 	table.insert(bodyParts, { part = nucleus, localCF = CFrame.identity })
 
 	-- Dual Orbital Gyroscopic Rings
@@ -413,8 +625,9 @@ end
 
 local function _updateHoloBeamCFrame(holo: HoloAssembly): ()
 	if holo.beamPart.Parent then
-		holo.beamPart.CFrame = CFrame.new(holo.anchorPos - Vector3.new(0, holo.beamHeight * 0.5 + 0.35, 0))
-			* CFrame.Angles(0, 0, math.rad(90))
+		holo.beamPart.CFrame = CFrame.new(
+			holo.anchorPos - Vector3.new(0, holo.beamHeight * 0.5 + 0.35, 0)
+		) * CFrame.Angles(0, 0, math.rad(90))
 	end
 end
 
@@ -535,8 +748,10 @@ local function _updateSingleHologram(holo: HoloAssembly, t: number): ()
 end
 
 local function _ensureAllHolograms(): ()
-	local stations: { StationKey } = { "Forge", "Gadgets", "Fusion" }
-	for _, station in ipairs(stations) do
+	local stations: { StationKey } =
+		{ "Forge" :: StationKey, "Gadgets" :: StationKey, "Fusion" :: StationKey }
+	for stationIdx = 1, #stations do
+		local station: StationKey = stations[stationIdx]
 		local projector = _projectorParts[station]
 		local pos = if projector and projector.Parent
 			then projector.Position + Vector3.new(0, HOLO_PROJECTOR_Y_OFFSET, 0)
@@ -557,10 +772,11 @@ local function _ensureAllHolograms(): ()
 end
 
 local function _registerProjector(inst: Instance): ()
-	local station = _inferProjectorStation(inst)
-	if not station then
+	local stationOpt = _inferProjectorStation(inst)
+	if stationOpt == nil then
 		return
 	end
+	local station: StationKey = stationOpt :: StationKey
 	local basePart = _getProjectorBasePart(inst)
 	if not basePart then
 		return
@@ -677,10 +893,11 @@ local function _cacheNpcModel(model: Model): ()
 	if _cachedNpcs[model] then
 		return
 	end
-	local role = _inferStationRole(model)
-	if not role then
+	local roleOpt = _inferStationRole(model)
+	if roleOpt == nil then
 		return
 	end
+	local role: StationKey = roleOpt :: StationKey
 	local torsoInst = model:FindFirstChild("Torso")
 	if not (torsoInst and torsoInst:IsA("BasePart")) then
 		return
@@ -691,30 +908,54 @@ local function _cacheNpcModel(model: Model): ()
 
 	local headInst = model:FindFirstChild("Head")
 	local head: BasePart? = if headInst and headInst:IsA("BasePart") then headInst else nil
-	local headRelTorso = if head then restTorsoCF:ToObjectSpace(head.CFrame) else CFrame.new(0, 2.3, 0)
+	local headRelTorso = if head
+		then restTorsoCF:ToObjectSpace(head.CFrame)
+		else CFrame.new(0, 2.3, 0)
 
 	local visorInst = model:FindFirstChild("Visor")
 	local visor: BasePart? = if visorInst and visorInst:IsA("BasePart") then visorInst else nil
 	local visorRestColor = if visor then visor.Color else Color3.fromRGB(0, 235, 255)
-	local visorRelHead = if visor and head then head.CFrame:ToObjectSpace(visor.CFrame) else CFrame.new(0, 0.1, 0.78)
+	local visorRelHead = if visor and head
+		then head.CFrame:ToObjectSpace(visor.CFrame)
+		else CFrame.new(0, 0.1, 0.78)
 
 	local leftArmInst = model:FindFirstChild("LeftArm")
-	local leftArm: BasePart? = if leftArmInst and leftArmInst:IsA("BasePart") then leftArmInst else nil
-	local leftArmRelTorso = if leftArm then restTorsoCF:ToObjectSpace(leftArm.CFrame) else CFrame.new(-1.55, 0, 0)
-	local leftArmShoulderOffset = if leftArm then Vector3.new(0, leftArm.Size.Y * 0.42, 0) else Vector3.new(0, 0.9, 0)
+	local leftArm: BasePart? = if leftArmInst and leftArmInst:IsA("BasePart")
+		then leftArmInst
+		else nil
+	local leftArmRelTorso = if leftArm
+		then restTorsoCF:ToObjectSpace(leftArm.CFrame)
+		else CFrame.new(-1.55, 0, 0)
+	local leftArmShoulderOffset = if leftArm
+		then Vector3.new(0, leftArm.Size.Y * 0.42, 0)
+		else Vector3.new(0, 0.9, 0)
 
 	local rightArmInst = model:FindFirstChild("RightArm")
-	local rightArm: BasePart? = if rightArmInst and rightArmInst:IsA("BasePart") then rightArmInst else nil
-	local rightArmRelTorso = if rightArm then restTorsoCF:ToObjectSpace(rightArm.CFrame) else CFrame.new(1.55, 0, 0)
-	local rightArmShoulderOffset = if rightArm then Vector3.new(0, rightArm.Size.Y * 0.42, 0) else Vector3.new(0, 0.9, 0)
+	local rightArm: BasePart? = if rightArmInst and rightArmInst:IsA("BasePart")
+		then rightArmInst
+		else nil
+	local rightArmRelTorso = if rightArm
+		then restTorsoCF:ToObjectSpace(rightArm.CFrame)
+		else CFrame.new(1.55, 0, 0)
+	local rightArmShoulderOffset = if rightArm
+		then Vector3.new(0, rightArm.Size.Y * 0.42, 0)
+		else Vector3.new(0, 0.9, 0)
 
 	local leftLegInst = model:FindFirstChild("LeftLeg")
-	local leftLeg: BasePart? = if leftLegInst and leftLegInst:IsA("BasePart") then leftLegInst else nil
-	local leftLegRelTorso = if leftLeg then restTorsoCF:ToObjectSpace(leftLeg.CFrame) else CFrame.new(-0.55, -2.2, 0)
+	local leftLeg: BasePart? = if leftLegInst and leftLegInst:IsA("BasePart")
+		then leftLegInst
+		else nil
+	local leftLegRelTorso = if leftLeg
+		then restTorsoCF:ToObjectSpace(leftLeg.CFrame)
+		else CFrame.new(-0.55, -2.2, 0)
 
 	local rightLegInst = model:FindFirstChild("RightLeg")
-	local rightLeg: BasePart? = if rightLegInst and rightLegInst:IsA("BasePart") then rightLegInst else nil
-	local rightLegRelTorso = if rightLeg then restTorsoCF:ToObjectSpace(rightLeg.CFrame) else CFrame.new(0.55, -2.2, 0)
+	local rightLeg: BasePart? = if rightLegInst and rightLegInst:IsA("BasePart")
+		then rightLegInst
+		else nil
+	local rightLegRelTorso = if rightLeg
+		then restTorsoCF:ToObjectSpace(rightLeg.CFrame)
+		else CFrame.new(0.55, -2.2, 0)
 
 	local anchoredToolParts: { RelativePartEntry } = {}
 	local toolGlowParts: { BasePart } = {}
@@ -746,7 +987,9 @@ local function _cacheNpcModel(model: Model): ()
 	if (role == "Gadgets" or role == "Fusion") and toolRoot then
 		local light = Instance.new("PointLight")
 		light.Name = "BazaarToolGlowLight"
-		light.Color = if role == "Fusion" then Color3.fromRGB(185, 70, 255) else Color3.fromRGB(40, 235, 255)
+		light.Color = if role == "Fusion"
+			then Color3.fromRGB(185, 70, 255)
+			else Color3.fromRGB(40, 235, 255)
 		light.Brightness = 2.0
 		light.Range = 12
 		light.Parent = toolRoot
@@ -809,7 +1052,7 @@ local function _cacheNpcModel(model: Model): ()
 
 	local entry: CachedNpc = {
 		model = model,
-		role = role,
+		role = role :: StationKey,
 		basePos = restTorsoCF.Position,
 		restTorsoCF = restTorsoCF,
 		torso = torso,
@@ -1051,7 +1294,13 @@ local function _applyToolTransform(entry: CachedNpc, rightArmCF: CFrame): ()
 	end
 end
 
-local function _animateKlang(entry: CachedNpc, t: number, dt: number, lookTarget: Vector3?, lowVfx: boolean): ()
+local function _animateKlang(
+	entry: CachedNpc,
+	t: number,
+	dt: number,
+	lookTarget: Vector3?,
+	lowVfx: boolean
+): ()
 	local cycleCount = math.floor(t / KLANG_CYCLE_PERIOD)
 	local phase = (t % KLANG_CYCLE_PERIOD) / KLANG_CYCLE_PERIOD
 
@@ -1087,12 +1336,19 @@ local function _animateKlang(entry: CachedNpc, t: number, dt: number, lookTarget
 
 	local head = entry.head
 	if head and head.Parent then
-		local rawYaw, rawPitch = _computeClampedHeadAngles(entry.restTorsoCF * entry.headRelTorso, lookTarget, 0.65, 0.24)
+		local rawYaw, rawPitch = _computeClampedHeadAngles(
+			entry.restTorsoCF * entry.headRelTorso,
+			lookTarget,
+			0.65,
+			0.24
+		)
 		local lerpAlpha = math.min(1, dt * 6)
 		entry.smoothYaw += (rawYaw - entry.smoothYaw) * lerpAlpha
 		entry.smoothPitch += (rawPitch - entry.smoothPitch) * lerpAlpha
 		local strikeNod = -torsoLean * 0.45
-		local headCF = torsoCF * entry.headRelTorso * CFrame.Angles(entry.smoothPitch + strikeNod, entry.smoothYaw, 0)
+		local headCF = torsoCF
+			* entry.headRelTorso
+			* CFrame.Angles(entry.smoothPitch + strikeNod, entry.smoothYaw, 0)
 		head.CFrame = headCF
 		if entry.visor and entry.visor.Parent and entry.visor.Anchored then
 			entry.visor.CFrame = headCF * entry.visorRelHead
@@ -1125,7 +1381,8 @@ local function _animateKlang(entry: CachedNpc, t: number, dt: number, lookTarget
 		entry.lastStrikeCycle = cycleCount
 		if not lowVfx and entry.sparkEmitter and entry.sparkAnchor and entry.sparkAnchor.Parent then
 			if entry.toolRoot and entry.toolRoot.Parent then
-				entry.sparkAnchor.CFrame = CFrame.new(entry.toolRoot.Position + Vector3.new(0, -0.35, 0))
+				entry.sparkAnchor.CFrame =
+					CFrame.new(entry.toolRoot.Position + Vector3.new(0, -0.35, 0))
 			end
 			entry.sparkEmitter:Emit(14)
 			entry.sparkFlashUntil = t + 0.14
@@ -1150,14 +1407,23 @@ local function _animateSpark(entry: CachedNpc, t: number, dt: number, lookTarget
 
 	local head = entry.head
 	if head and head.Parent then
-		local rawYaw, rawPitch = _computeClampedHeadAngles(entry.restTorsoCF * entry.headRelTorso, lookTarget, 0.78, 0.28)
+		local rawYaw, rawPitch = _computeClampedHeadAngles(
+			entry.restTorsoCF * entry.headRelTorso,
+			lookTarget,
+			0.78,
+			0.28
+		)
 		local scanGlance = math.sin(t * 1.35) * 0.12
 		local lerpAlpha = math.min(1, dt * 7)
 		entry.smoothYaw += (rawYaw - entry.smoothYaw) * lerpAlpha
 		entry.smoothPitch += (rawPitch - entry.smoothPitch) * lerpAlpha
 		local headCF = torsoCF
 			* entry.headRelTorso
-			* CFrame.Angles(entry.smoothPitch, entry.smoothYaw + scanGlance * 0.45, math.sin(t * 1.1) * 0.04)
+			* CFrame.Angles(
+				entry.smoothPitch,
+				entry.smoothYaw + scanGlance * 0.45,
+				math.sin(t * 1.1) * 0.04
+			)
 		head.CFrame = headCF
 		if entry.visor and entry.visor.Parent and entry.visor.Anchored then
 			entry.visor.CFrame = headCF * entry.visorRelHead
@@ -1167,7 +1433,8 @@ local function _animateSpark(entry: CachedNpc, t: number, dt: number, lookTarget
 	-- Cyan visor glow pulse
 	local visorPulse = 0.5 + 0.5 * math.sin(t * 4.4)
 	if entry.visor and entry.visor.Parent then
-		entry.visor.Color = Color3.fromRGB(0, 145, 210):Lerp(Color3.fromRGB(130, 250, 255), visorPulse)
+		entry.visor.Color = Color3.fromRGB(0, 145, 210)
+			:Lerp(Color3.fromRGB(130, 250, 255), visorPulse)
 	end
 	if entry.visorLight and entry.visorLight.Parent then
 		entry.visorLight.Brightness = 1.1 + visorPulse * 1.9
@@ -1213,15 +1480,24 @@ local function _animateVex(entry: CachedNpc, t: number, dt: number, lookTarget: 
 
 	-- Hovering legs drift gently beneath Vex
 	if entry.leftLeg and entry.leftLeg.Parent and entry.leftLeg.Anchored then
-		entry.leftLeg.CFrame = torsoCF * entry.leftLegRelTorso * CFrame.Angles(math.sin(t * 2.1) * 0.1 + 0.08, 0, 0.04)
+		entry.leftLeg.CFrame = torsoCF
+			* entry.leftLegRelTorso
+			* CFrame.Angles(math.sin(t * 2.1) * 0.1 + 0.08, 0, 0.04)
 	end
 	if entry.rightLeg and entry.rightLeg.Parent and entry.rightLeg.Anchored then
-		entry.rightLeg.CFrame = torsoCF * entry.rightLegRelTorso * CFrame.Angles(math.cos(t * 2.1) * 0.1 + 0.08, 0, -0.04)
+		entry.rightLeg.CFrame = torsoCF
+			* entry.rightLegRelTorso
+			* CFrame.Angles(math.cos(t * 2.1) * 0.1 + 0.08, 0, -0.04)
 	end
 
 	local head = entry.head
 	if head and head.Parent then
-		local rawYaw, rawPitch = _computeClampedHeadAngles(entry.restTorsoCF * entry.headRelTorso, lookTarget, 0.62, 0.22)
+		local rawYaw, rawPitch = _computeClampedHeadAngles(
+			entry.restTorsoCF * entry.headRelTorso,
+			lookTarget,
+			0.62,
+			0.22
+		)
 		local lerpAlpha = math.min(1, dt * 5)
 		entry.smoothYaw += (rawYaw - entry.smoothYaw) * lerpAlpha
 		entry.smoothPitch += (rawPitch - entry.smoothPitch) * lerpAlpha
@@ -1373,7 +1649,10 @@ local function _bindDockTrophiesFolder(folder: Instance): ()
 
 	-- ONE-TIME initial scan outside RenderStepped/Heartbeat
 	for _, desc in ipairs(folder:GetDescendants()) do
-		if (desc:IsA("Model") or desc:IsA("BasePart")) and desc:GetAttribute("IsAnimatedDockTrophy") == true then
+		if
+			(desc:IsA("Model") or desc:IsA("BasePart"))
+			and desc:GetAttribute("IsAnimatedDockTrophy") == true
+		then
 			_cacheDockTrophy(desc)
 		end
 	end
@@ -1383,11 +1662,17 @@ local function _bindDockTrophiesFolder(folder: Instance): ()
 			if not child.Parent then
 				return
 			end
-			if (child:IsA("Model") or child:IsA("BasePart")) and child:GetAttribute("IsAnimatedDockTrophy") == true then
+			if
+				(child:IsA("Model") or child:IsA("BasePart"))
+				and child:GetAttribute("IsAnimatedDockTrophy") == true
+			then
 				_cacheDockTrophy(child)
 			else
 				for _, desc in ipairs(child:GetDescendants()) do
-					if (desc:IsA("Model") or desc:IsA("BasePart")) and desc:GetAttribute("IsAnimatedDockTrophy") == true then
+					if
+						(desc:IsA("Model") or desc:IsA("BasePart"))
+						and desc:GetAttribute("IsAnimatedDockTrophy") == true
+					then
 						_cacheDockTrophy(desc)
 					end
 				end

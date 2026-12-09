@@ -4,6 +4,12 @@
 
 ---
 
+## 0e. Overhaul 70 — Luau-LSP Type Hardening, Performance & Cleanup Audit (neu)
+- **Stand:** `20/20` Lune-Checks, `32/32` Smoke-Flags (`O70_SMOKE_PASS`).
+- **Type-Hardening:** `luau-lsp analyze` 0 Errors in `FeedbackController`, `AudioEngineController`, `BazaarHubAnimator`, `TitanRigAnimator`, `PlayerDataService`. Fallstrick: Literal-Union-Keys (`StationKey`, `QuestId`) verlieren in `ipairs`/Truthiness-Refinement ihre Singleton-Typen — numerische `for` mit `local k: Key = list[i]` bzw. `if x == nil` + `:: Key`-Rebind nutzen.
+- **`AdminTestService`:** `getCashMultiplier(player) >= 1.0` (0 DataStore-Writes), Flag #32.
+- **QA:** Lune-Check #20 (`O70_SMOKE_PASS`, 0 `:: any` in Economy/BossPhase/CoopEvent/Onboarding-Config). `SCHEMA_VERSION = 6` unveraendert.
+
 ## 0d. Overhaul 69 — 0–60s OnboardingConfig, Daily Streak Multiplier & Live 3D Guide (neu)
 - **Stand:** `LUAU_COUNT = 130`, `19/19` Lune-Checks, `31/31` Smoke-Flags (`O69_SMOKE_PASS`).
 - **`src/shared/config/OnboardingConfig.luau`** (neu): `FTUE_STEPS` (4 Schritte, Cash 40/55/75/150), `STARTER_COMPLETION_BONUS = 150`, `getStepSpec` (clamp 1..4), `getDailyStreakBonusMult` (1.0/1.15/1.30/1.50).

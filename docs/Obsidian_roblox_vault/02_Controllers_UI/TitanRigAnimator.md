@@ -3,12 +3,12 @@ tags: [client, controller]
 layer: client
 status: active
 source: src/client/controllers/TitanRigAnimator.luau
-loc: 2107
+loc: 2108
 ---
 
 # TitanRigAnimator
 
-> **Layer:** Client Controller | **Source:** `src/client/controllers/TitanRigAnimator.luau` | **LOC:** 2107 | **Dashboard:** [[00_Dashboard]]
+> **Layer:** Client Controller | **Source:** `src/client/controllers/TitanRigAnimator.luau` | **LOC:** 2108 | **Dashboard:** [[00_Dashboard]]
 
 ## Dependencies (`require`)
 
