@@ -1139,6 +1139,36 @@ do
 	end
 end
 
+do
+	local checkName = "21. O71 Launch-Readiness Checklist & RC1 Version"
+	local checklistPath = "docs/LAUNCH_CHECKLIST.md"
+	local gameInfoPath = "src/shared/config/GameInfo.luau"
+	local adminPath = "src/server/services/AdminTestService.luau"
+	local problems: { string } = {}
+
+	if not fs.isFile(checklistPath) then
+		table.insert(problems, "Missing " .. checklistPath)
+	end
+
+	if not fs.isFile(gameInfoPath) then
+		table.insert(problems, "Missing " .. gameInfoPath)
+	elseif string.find(fs.readFile(gameInfoPath), "1.0.0-rc1", 1, true) == nil then
+		table.insert(problems, "GameInfo.luau missing 1.0.0-rc1")
+	end
+
+	if not fs.isFile(adminPath) then
+		table.insert(problems, "Missing " .. adminPath)
+	elseif string.find(fs.readFile(adminPath), "O71_SMOKE_PASS", 1, true) == nil then
+		table.insert(problems, "AdminTestService.luau missing O71_SMOKE_PASS")
+	end
+
+	if #problems > 0 then
+		recordFail(checkName, table.concat(problems, "; "))
+	else
+		recordPass(checkName, "LAUNCH_CHECKLIST present, RC1 version, O71 smoke present")
+	end
+end
+
 stdio.write(string.format("\nSummary:%d passed, %d failed\n", passed, failed))
 if failed > 0 then
 	process.exit(1)

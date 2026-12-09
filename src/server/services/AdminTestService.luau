@@ -15,6 +15,8 @@ local BossPhaseConfig = require(Shared:WaitForChild("config"):WaitForChild("Boss
 local CoopEventConfig = require(Shared:WaitForChild("config"):WaitForChild("CoopEventConfig"))
 local DailyRewardConfig = require(Shared:WaitForChild("config"):WaitForChild("DailyRewardConfig"))
 local EconomyConfig = require(Shared:WaitForChild("config"):WaitForChild("EconomyConfig"))
+local GameInfo = require(Shared:WaitForChild("config"):WaitForChild("GameInfo"))
+local Monetization = require(Shared:WaitForChild("config"):WaitForChild("Monetization"))
 local OnboardingConfig = require(Shared:WaitForChild("config"):WaitForChild("OnboardingConfig"))
 local Remotes = require(Shared:WaitForChild("network"):WaitForChild("Remotes"))
 local TitanConfig = require(Shared:WaitForChild("config"):WaitForChild("TitanConfig"))
@@ -1391,6 +1393,10 @@ function AdminTestService.runCombatLoopSmokeTest(player: Player): boolean
 
 		-- O70: Cash-Multiplikator-Sanity (0 DataStore-Writes)
 		assert(PlayerDataService.getCashMultiplier(player) >= 1.0, "getCashMultiplier < 1.0")
+
+		-- O71: RC1-Version & Monetization-Sanity (0 DataStore-Writes)
+		assert(GameInfo.VERSION == "1.0.0-rc1", "GameInfo.VERSION ~= 1.0.0-rc1")
+		assert(Monetization.GAMEPASSES.VIP ~= nil, "Monetization.GAMEPASSES.VIP missing")
 	end)
 
 	if not ok then
@@ -1431,6 +1437,7 @@ function AdminTestService.runCombatLoopSmokeTest(player: Player): boolean
 	print("O68_SMOKE_PASS")
 	print("O69_SMOKE_PASS")
 	print("O70_SMOKE_PASS")
+	print("O71_SMOKE_PASS")
 	return true
 end
 

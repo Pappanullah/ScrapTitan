@@ -61,7 +61,7 @@ end)
 
 print(
 	string.format(
-		"[ScrapTitan/Client] %s v%s — Overhaul 70 — Luau-LSP Type Hardening, Performance & Cleanup Audit 100%% bereit.",
+		"[ScrapTitan/Client] %s v%s — Overhaul 71 (v1.0.0-rc1) — Final Launch-Readiness 100%% bereit.",
 		GameInfo.NAME,
 		GameInfo.VERSION
 	)

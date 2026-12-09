@@ -7,7 +7,7 @@ export type GameInfo = {
 
 local GameInfo: GameInfo = table.freeze({
 	NAME = "SCRAP TITAN",
-	VERSION = "0.1.0-phase1",
+	VERSION = "1.0.0-rc1",
 })
 
 return GameInfo

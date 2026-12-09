@@ -16,6 +16,7 @@ loc: 183
 
 ## Server Consumers
 
+- [[AdminTestService]]
 - [[CarryService]]
 - [[MonetizationService]]
 - [[PlayerDataService]]

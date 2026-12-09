@@ -4,6 +4,13 @@
 
 ---
 
+## 0f. Overhaul 71 — Final Launch-Readiness `v1.0.0-rc1` (neu, 7-Tage-Sprint-Abschluss O65–O71)
+- **Stand:** `v1.0.0-rc1`, `21/21` Lune-Checks, `33/33` Smoke-Flags (`O71_SMOKE_PASS`), `SCHEMA_VERSION = 6` unveraendert.
+- **Sprint O65–O71:** O65 Weakpoints/Shield-Nodes, O66 Boss-Phasen + 3 PBR-Assets (131/131), O67 Responsive Modals/Boss-HUD-Chip, O68 Co-op-Raid-Meilensteine, O69 FTUE/Daily-Streak, O70 Luau-LSP-Hardening, O71 Launch-Readiness.
+- **`docs/LAUNCH_CHECKLIST.md`** (neu): 4 Gamepasses, 9 DevProducts (IDs in `Monetization.luau` noch `0` — im Creator Hub anlegen), Storefront-Copy DE/EN, RC1-Metriken, Pre-Publish-Liste.
+- **`GameInfo.VERSION = "1.0.0-rc1"`**; `AdminTestService` prueft VERSION + `GAMEPASSES.VIP` (0 DataStore-Writes), Flag #33.
+- **QA:** Lune-Check #21 (Checklist, RC1-Version, `O71_SMOKE_PASS`).
+
 ## 0e. Overhaul 70 — Luau-LSP Type Hardening, Performance & Cleanup Audit (neu)
 - **Stand:** `20/20` Lune-Checks, `32/32` Smoke-Flags (`O70_SMOKE_PASS`).
 - **Type-Hardening:** `luau-lsp analyze` 0 Errors in `FeedbackController`, `AudioEngineController`, `BazaarHubAnimator`, `TitanRigAnimator`, `PlayerDataService`. Fallstrick: Literal-Union-Keys (`StationKey`, `QuestId`) verlieren in `ipairs`/Truthiness-Refinement ihre Singleton-Typen — numerische `for` mit `local k: Key = list[i]` bzw. `if x == nil` + `:: Key`-Rebind nutzen.

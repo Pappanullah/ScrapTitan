@@ -16,6 +16,7 @@ loc: 14
 
 ## Server Consumers
 
+- [[AdminTestService]]
 - `src/server/init.server.luau`
 
 ## Client Consumers

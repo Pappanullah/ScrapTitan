@@ -3,14 +3,14 @@ tags: [service, server]
 layer: server
 status: active
 source: src/server/services/AdminTestService.luau
-loc: 1454
+loc: 1461
 security_audit: false
 player_removing_cleanup: false
 ---
 
 # AdminTestService
 
-> **Layer:** Server Service | **Source:** `src/server/services/AdminTestService.luau` | **LOC:** 1454 | **Dashboard:** [[00_Dashboard]]
+> **Layer:** Server Service | **Source:** `src/server/services/AdminTestService.luau` | **LOC:** 1461 | **Dashboard:** [[00_Dashboard]]
 
 ## Security & Lifecycle
 
@@ -39,6 +39,8 @@ player_removing_cleanup: false
 - [[ExtractionRiskService]]
 - [[FinisherChainService]]
 - [[FlashDealService]]
+- [[GameInfo]]
+- [[Monetization]]
 - [[MutationMasteryService]]
 - [[OnboardingConfig]]
 - [[OverloadPhaseService]]
