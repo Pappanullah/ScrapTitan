@@ -4,6 +4,14 @@
 
 ---
 
+## 0d. Overhaul 69 — 0–60s OnboardingConfig, Daily Streak Multiplier & Live 3D Guide (neu)
+- **Stand:** `LUAU_COUNT = 130`, `19/19` Lune-Checks, `31/31` Smoke-Flags (`O69_SMOKE_PASS`).
+- **`src/shared/config/OnboardingConfig.luau`** (neu): `FTUE_STEPS` (4 Schritte, Cash 40/55/75/150), `STARTER_COMPLETION_BONUS = 150`, `getStepSpec` (clamp 1..4), `getDailyStreakBonusMult` (1.0/1.15/1.30/1.50).
+- **`TutorialService`:** Starter-Bonus aus Config, Attribute `TutorialComplete`/`TutorialSkipped`/`FtueStepIndex`/`FtueStepLabel`, `syncStepAttributes`, `simulateForTest`.
+- **`DailyRewardConfig`:** `getEffectiveCashReward(day, streakDays)`.
+- **`FtueGuideController`:** `STEP_COLORS` aus `OnboardingConfig`.
+- **QA:** Lune-Check #19, Smoke-Flag #31. `SCHEMA_VERSION = 6` unveraendert.
+
 ## 0c. Overhaul 68 — Social Co-op Raid Milestones, Squad Synergy & Rare Titan Broadcasts (neu)
 - **Stand:** `LUAU_COUNT = 129`, `18/18` Lune-Checks, `30/30` Smoke-Flags (`O68_SMOKE_PASS`).
 - **`src/shared/config/CoopEventConfig.luau`** (neu): `RAID_MILESTONES` (5K/18K/45K DMG), `RARE_TITAN_ANNOUNCE_COOLDOWN_SEC = 15`, `computeSquadSynergyMult` (1.0/1.15/1.30/1.40), `formatRareTitanBanner`.

@@ -1056,6 +1056,51 @@ do
 	end
 end
 
+-- 19. OnboardingConfig & O69 FTUE/Streak wiring
+do
+	local checkName = "19. OnboardingConfig & O69 FTUE/Streak wiring"
+	local configPath = "src/shared/config/OnboardingConfig.luau"
+	local consumers = {
+		"src/server/services/TutorialService.luau",
+		"src/shared/config/DailyRewardConfig.luau",
+		"src/client/controllers/FtueGuideController.luau",
+	}
+	local adminPath = "src/server/services/AdminTestService.luau"
+	local problems: { string } = {}
+
+	if not fs.isFile(configPath) then
+		table.insert(problems, "Missing " .. configPath)
+	else
+		local firstLine = string.match(fs.readFile(configPath), "^([^\r\n]*)") or ""
+		if firstLine ~= "--!strict" then
+			table.insert(problems, configPath .. " missing --!strict on line 1")
+		end
+	end
+
+	for _, path in consumers do
+		if not fs.isFile(path) then
+			table.insert(problems, "Missing " .. path)
+		elseif string.find(fs.readFile(path), "OnboardingConfig", 1, true) == nil then
+			table.insert(problems, basename(path) .. " does not use OnboardingConfig")
+		end
+	end
+
+	if not fs.isFile(adminPath) then
+		table.insert(problems, "Missing " .. adminPath)
+	elseif string.find(fs.readFile(adminPath), "O69_SMOKE_PASS", 1, true) == nil then
+		table.insert(problems, "AdminTestService.luau missing O69_SMOKE_PASS")
+	end
+
+	if #problems > 0 then
+		recordFail(checkName, table.concat(problems, "; "))
+	else
+		recordPass(
+			checkName,
+			"OnboardingConfig strict, tutorial/daily/guide wired, O69 smoke present"
+		)
+	end
+end
+
 stdio.write(string.format("\nSummary:%d passed, %d failed\n", passed, failed))
 if failed > 0 then
 	process.exit(1)

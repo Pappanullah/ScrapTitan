@@ -13,7 +13,9 @@ local AsphaltAudioAssets = require(Shared:WaitForChild("config"):WaitForChild("A
 local AssetRegistry = require(Shared:WaitForChild("config"):WaitForChild("AssetRegistry"))
 local BossPhaseConfig = require(Shared:WaitForChild("config"):WaitForChild("BossPhaseConfig"))
 local CoopEventConfig = require(Shared:WaitForChild("config"):WaitForChild("CoopEventConfig"))
+local DailyRewardConfig = require(Shared:WaitForChild("config"):WaitForChild("DailyRewardConfig"))
 local EconomyConfig = require(Shared:WaitForChild("config"):WaitForChild("EconomyConfig"))
+local OnboardingConfig = require(Shared:WaitForChild("config"):WaitForChild("OnboardingConfig"))
 local Remotes = require(Shared:WaitForChild("network"):WaitForChild("Remotes"))
 local TitanConfig = require(Shared:WaitForChild("config"):WaitForChild("TitanConfig"))
 local Upgrades = require(Shared:WaitForChild("config"):WaitForChild("Upgrades"))
@@ -44,6 +46,7 @@ local ServerOverdriveService = require(script.Parent:WaitForChild("ServerOverdri
 local TitanBossAttackService = require(script.Parent:WaitForChild("TitanBossAttackService"))
 local TitanShieldService = require(script.Parent:WaitForChild("TitanShieldService"))
 local TitanSpawnerService = require(script.Parent:WaitForChild("TitanSpawnerService"))
+local TutorialService = require(script.Parent:WaitForChild("TutorialService"))
 local ToolVisualService = require(script.Parent:WaitForChild("ToolVisualService"))
 local WeatherService = require(script.Parent:WaitForChild("WeatherService"))
 local WorldBuilderService = require(script.Parent:WaitForChild("WorldBuilderService"))
@@ -1372,6 +1375,19 @@ function AdminTestService.runCombatLoopSmokeTest(player: Player): boolean
 			RaidRewardService.simulateMilestonesForTest(player),
 			"simulateMilestonesForTest failed"
 		)
+
+		-- O69: Onboarding / Daily Streak (0 DataStore-Writes)
+		assert(OnboardingConfig.getStepSpec(1).step == 1, "getStepSpec(1).step ~= 1")
+		assert(
+			OnboardingConfig.getStepSpec(4).rewardCash == 150,
+			"getStepSpec(4).rewardCash ~= 150"
+		)
+		assert(OnboardingConfig.getDailyStreakBonusMult(7) == 1.5, "StreakMult(7) ~= 1.5")
+		assert(
+			DailyRewardConfig.getEffectiveCashReward(6, 7) == 1800,
+			"getEffectiveCashReward(6,7) ~= 1800"
+		)
+		assert(TutorialService.simulateForTest(player), "TutorialService.simulateForTest failed")
 	end)
 
 	if not ok then
@@ -1410,6 +1426,7 @@ function AdminTestService.runCombatLoopSmokeTest(player: Player): boolean
 	print("O66_SMOKE_PASS")
 	print("O67_SMOKE_PASS")
 	print("O68_SMOKE_PASS")
+	print("O69_SMOKE_PASS")
 	return true
 end
 

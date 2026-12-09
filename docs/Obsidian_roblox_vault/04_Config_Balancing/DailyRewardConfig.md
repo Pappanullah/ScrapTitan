@@ -3,19 +3,20 @@ tags: [config, balancing]
 layer: shared
 status: active
 source: src/shared/config/DailyRewardConfig.luau
-loc: 90
+loc: 100
 ---
 
 # DailyRewardConfig
 
-> **Layer:** Shared Config / Balancing | **Source:** `src/shared/config/DailyRewardConfig.luau` | **LOC:** 90 | **Dashboard:** [[00_Dashboard]]
+> **Layer:** Shared Config / Balancing | **Source:** `src/shared/config/DailyRewardConfig.luau` | **LOC:** 100 | **Dashboard:** [[00_Dashboard]]
 
 ## Dependencies (`require`)
 
-- *Standalone configuration module*
+- [[OnboardingConfig]]
 
 ## Server Consumers
 
+- [[AdminTestService]]
 - [[DailyRewardService]]
 - [[EmoteService]]
 

@@ -61,7 +61,7 @@ end)
 
 print(
 	string.format(
-		"[ScrapTitan/Client] %s v%s — Overhaul 68 — Social Co-op Raid Milestones, Squad Synergy & Rare Titan Broadcasts 100%% bereit.",
+		"[ScrapTitan/Client] %s v%s — Overhaul 69 — 0–60s OnboardingConfig, Daily Streak Multiplier & Live 3D Guide 100%% bereit.",
 		GameInfo.NAME,
 		GameInfo.VERSION
 	)

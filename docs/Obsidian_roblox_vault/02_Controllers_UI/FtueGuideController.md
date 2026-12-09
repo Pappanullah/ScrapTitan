@@ -3,15 +3,16 @@ tags: [client, controller]
 layer: client
 status: active
 source: src/client/controllers/FtueGuideController.luau
-loc: 459
+loc: 460
 ---
 
 # FtueGuideController
 
-> **Layer:** Client Controller | **Source:** `src/client/controllers/FtueGuideController.luau` | **LOC:** 459 | **Dashboard:** [[00_Dashboard]]
+> **Layer:** Client Controller | **Source:** `src/client/controllers/FtueGuideController.luau` | **LOC:** 460 | **Dashboard:** [[00_Dashboard]]
 
 ## Dependencies (`require`)
 
+- [[OnboardingConfig]]
 - `Remotes`
 - `Trove`
 

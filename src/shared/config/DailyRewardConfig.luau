@@ -1,5 +1,7 @@
 --!strict
 
+local OnboardingConfig = require(script.Parent:WaitForChild("OnboardingConfig"))
+
 local DailyRewardConfig = {}
 
 export type DailyRewardDef = {
@@ -80,6 +82,14 @@ DailyRewardConfig.EMOTE_IDS = {
 local _validEmotes: { [string]: boolean } = {}
 for _, id in ipairs(DailyRewardConfig.EMOTE_IDS) do
 	_validEmotes[id] = true
+end
+
+function DailyRewardConfig.getEffectiveCashReward(day: number, streakDays: number): number
+	local def = DailyRewardConfig.DAYS[math.clamp(math.floor(day), 1, #DailyRewardConfig.DAYS)]
+	if def.kind ~= "Cash" then
+		return 0
+	end
+	return math.round(def.amount * OnboardingConfig.getDailyStreakBonusMult(streakDays))
 end
 
 function DailyRewardConfig.isValidEmoteId(id: string): boolean

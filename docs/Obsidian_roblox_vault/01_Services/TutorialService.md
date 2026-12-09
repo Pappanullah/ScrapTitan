@@ -3,14 +3,14 @@ tags: [service, server]
 layer: server
 status: active
 source: src/server/services/TutorialService.luau
-loc: 60
+loc: 96
 security_audit: true
 player_removing_cleanup: true
 ---
 
 # TutorialService
 
-> **Layer:** Server Service | **Source:** `src/server/services/TutorialService.luau` | **LOC:** 60 | **Dashboard:** [[00_Dashboard]]
+> **Layer:** Server Service | **Source:** `src/server/services/TutorialService.luau` | **LOC:** 96 | **Dashboard:** [[00_Dashboard]]
 
 ## Security & Lifecycle
 
@@ -21,12 +21,14 @@ player_removing_cleanup: true
 
 - [[AnalyticsService]]
 - [[DataService]]
+- [[OnboardingConfig]]
 - [[PlayerDataService]]
 - `Remotes`
 - [[SecurityAudit]]
 
 ## Referenced By
 
+- [[AdminTestService]]
 - [[UpgradeService]]
 
 ## Remotes Fired
@@ -39,6 +41,8 @@ player_removing_cleanup: true
 
 ## Public API
 
+- `TutorialService.syncStepAttributes()`
+- `TutorialService.simulateForTest()`
 - `TutorialService.checkCompletionReward()`
 - `TutorialService.init()`
 

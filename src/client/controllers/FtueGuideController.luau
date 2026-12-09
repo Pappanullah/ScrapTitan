@@ -8,15 +8,16 @@ local Workspace = game:GetService("Workspace")
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Remotes = require(Shared:WaitForChild("network"):WaitForChild("Remotes"))
 local Trove = require(Shared:WaitForChild("utils"):WaitForChild("Trove"))
+local OnboardingConfig = require(Shared:WaitForChild("config"):WaitForChild("OnboardingConfig"))
 
 local FtueGuideController = {}
 
 local TARGET_REFRESH_INTERVAL = 0.5
 
 local STEP_COLORS = {
-	[1] = Color3.fromRGB(0, 235, 255), -- Cyan: Titan weakpoint / ZoneWrecks
-	[2] = Color3.fromRGB(255, 195, 55), -- Amber: Free Scrap / ActiveScrap pickup
-	[3] = Color3.fromRGB(70, 255, 120), -- Green: Dock / Extraction Pod bank
+	[1] = OnboardingConfig.getStepSpec(1).accentColor, -- Cyan: Titan weakpoint / ZoneWrecks
+	[2] = OnboardingConfig.getStepSpec(2).accentColor, -- Amber: Free Scrap / ActiveScrap pickup
+	[3] = OnboardingConfig.getStepSpec(3).accentColor, -- Green: Dock / Extraction Pod bank
 }
 
 local _localPlayer = Players.LocalPlayer
