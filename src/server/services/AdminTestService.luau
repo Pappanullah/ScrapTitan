@@ -18,6 +18,7 @@ local EconomyConfig = require(Shared:WaitForChild("config"):WaitForChild("Econom
 local GameInfo = require(Shared:WaitForChild("config"):WaitForChild("GameInfo"))
 local Monetization = require(Shared:WaitForChild("config"):WaitForChild("Monetization"))
 local OnboardingConfig = require(Shared:WaitForChild("config"):WaitForChild("OnboardingConfig"))
+local Overhaul72Config = require(Shared:WaitForChild("config"):WaitForChild("Overhaul72Config"))
 local Remotes = require(Shared:WaitForChild("network"):WaitForChild("Remotes"))
 local TitanConfig = require(Shared:WaitForChild("config"):WaitForChild("TitanConfig"))
 local Upgrades = require(Shared:WaitForChild("config"):WaitForChild("Upgrades"))
@@ -25,6 +26,7 @@ local Upgrades = require(Shared:WaitForChild("config"):WaitForChild("Upgrades"))
 local AuctionService = require(script.Parent:WaitForChild("AuctionService"))
 local BossRushService = require(script.Parent:WaitForChild("BossRushService"))
 local CarryService = require(script.Parent:WaitForChild("CarryService"))
+local CatapultService = require(script.Parent:WaitForChild("CatapultService"))
 local CrewService = require(script.Parent:WaitForChild("CrewService"))
 local DataService = require(script.Parent:WaitForChild("DataService"))
 local DockService = require(script.Parent:WaitForChild("DockService"))
@@ -38,6 +40,8 @@ local ExtractionRiskService = require(script.Parent:WaitForChild("ExtractionRisk
 local FinisherChainService = require(script.Parent:WaitForChild("FinisherChainService"))
 local FlashDealService = require(script.Parent:WaitForChild("FlashDealService"))
 local MutationMasteryService = require(script.Parent:WaitForChild("MutationMasteryService"))
+local TitanCannonService = require(script.Parent:WaitForChild("TitanCannonService"))
+local WorldPerfAuditService = require(script.Parent:WaitForChild("WorldPerfAuditService"))
 local OverloadPhaseService = require(script.Parent:WaitForChild("OverloadPhaseService"))
 local PlayerDataService = require(script.Parent:WaitForChild("PlayerDataService"))
 local RaidRewardService = require(script.Parent:WaitForChild("RaidRewardService"))
@@ -1397,6 +1401,25 @@ function AdminTestService.runCombatLoopSmokeTest(player: Player): boolean
 		-- O71: RC1-Version & Monetization-Sanity (0 DataStore-Writes)
 		assert(GameInfo.VERSION == "1.0.0-rc1", "GameInfo.VERSION ~= 1.0.0-rc1")
 		assert(Monetization.GAMEPASSES.VIP ~= nil, "Monetization.GAMEPASSES.VIP missing")
+
+		-- O72: Catapult, Titan-Cannon, Friend-Bonus, Pitch-Range, Perf-Audit (0 DataStore-Writes)
+		assert(CatapultService.isBuilt(), "Workspace.HubCatapult (Pad + Prompt) fehlt")
+		local launchVel, landing = CatapultService.simulateLaunchForTest()
+		assert(launchVel.Y > 0, "Catapult-Launch ohne Aufwaertskomponente")
+		local landingPlanar = Vector3.new(landing.X, 0, landing.Z).Magnitude
+		assert(landingPlanar <= TitanConfig.PIT_RADIUS, "Catapult-Landepunkt ausserhalb Pit-Radius")
+		local cannonOk, cannonMult = TitanCannonService.simulateForTest(player)
+		assert(cannonOk, "TitanCannonService.simulateForTest fehlgeschlagen")
+		assert(cannonMult == Overhaul72Config.CANNON_DAMAGE_MULT, "Titan-Cannon Mult ~= 1.75")
+		assert(Overhaul72Config.computeFriendBonusPercent(1) == 15, "Friend-Bonus(1) ~= 15")
+		assert(Overhaul72Config.computeFriendBonusPercent(9) == 40, "Friend-Bonus Cap ~= 40")
+		for _ = 1, 40 do
+			local p = Overhaul72Config.randomPitch(1)
+			assert(p >= 0.92 and p <= 1.08, "randomPitch ausserhalb 0.92..1.08")
+		end
+		local auditModels = WorldPerfAuditService.run()
+		assert(auditModels >= 0, "WorldPerfAuditService.run fehlgeschlagen")
+		assert(Remotes.get("KoLossOffer") ~= nil, "KoLossOffer remote missing")
 	end)
 
 	if not ok then
@@ -1438,6 +1461,7 @@ function AdminTestService.runCombatLoopSmokeTest(player: Player): boolean
 	print("O69_SMOKE_PASS")
 	print("O70_SMOKE_PASS")
 	print("O71_SMOKE_PASS")
+	print("O72_SMOKE_PASS")
 	return true
 end
 

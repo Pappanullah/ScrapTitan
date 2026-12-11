@@ -9,6 +9,7 @@ local Workspace = game:GetService("Workspace")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local AsphaltAudioAssets = require(Shared:WaitForChild("config"):WaitForChild("AsphaltAudioAssets"))
+local Overhaul72Config = require(Shared:WaitForChild("config"):WaitForChild("Overhaul72Config"))
 local Sounds = require(Shared:WaitForChild("config"):WaitForChild("Sounds"))
 local Remotes = require(Shared:WaitForChild("network"):WaitForChild("Remotes"))
 
@@ -26,6 +27,20 @@ local _volumeMultiplier = 1.0
 local _fovPunchToken = 0
 local _activeFovPunchTween: Tween? = nil
 local DEFAULT_FOV = 70
+
+-- Overhaul 72: wiederholte Hit-/Pickup-/UI-SFX bekommen 0.92..1.08 Pitch-Faktor (Anti-Fatigue)
+local PITCH_RANDOMIZED_KEYS: { [string]: boolean } = {
+	CUT_TICK = true,
+	PART_DETACH = true,
+	SCRAP_PICKUP = true,
+	CASH_SELL = true,
+	ANOMALY_HIT = true,
+	CRIT_HIT = true,
+	CRAWLER_DESTROY = true,
+	TITAN_IMPACT = true,
+	JUMP_PAD_BOUNCE = true,
+	UI_CLICK = true,
+}
 
 function FeedbackController.setVolumeMultiplier(mult: number): ()
 	_volumeMultiplier = math.clamp(mult, 0, 1.5)
@@ -80,8 +95,19 @@ function FeedbackController.playSfx(key: Sounds.SoundKey): ()
 	if not spec then
 		return
 	end
-	local pitch = math.max(0.25, spec.pitch + _rng:NextNumber(-spec.jitter, spec.jitter))
-	_playRawSfx(spec.id, spec.volume, pitch)
+	local pitch = if PITCH_RANDOMIZED_KEYS[key]
+		then Overhaul72Config.randomPitch(spec.pitch)
+		else spec.pitch + _rng:NextNumber(-spec.jitter, spec.jitter)
+	_playRawSfx(spec.id, spec.volume, math.max(0.25, pitch))
+end
+
+-- Overhaul 72: Katapult-Launch-Whoosh (0.92..1.08 Pitch, MuteAudio-guarded)
+function FeedbackController.playCatapultLaunch(): ()
+	if _localPlayer:GetAttribute("MuteAudio") == true then
+		return
+	end
+	local spec = Sounds.SLOTS.JUMP_PAD_BOUNCE
+	_playRawSfx(spec.id, spec.volume * 1.4, Overhaul72Config.randomPitch(0.8))
 end
 
 function FeedbackController.impactPunch(intensity: number?): ()

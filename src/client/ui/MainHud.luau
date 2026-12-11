@@ -4334,6 +4334,7 @@ function MainHud.init(
 	_initVolatileCargoHud(screenGui)
 	_initBossPhaseHud(screenGui)
 	_initServerBountyHud(screenGui)
+	require(script.Parent:WaitForChild("Overhaul72Hud")).init(screenGui) -- O72: 0 neue Locals
 	_initRaidTrackerHud(screenGui, function()
 		if _onViewportResize then
 			_onViewportResize()

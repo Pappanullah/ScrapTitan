@@ -461,6 +461,7 @@ export type CutterBeamFxPayload = {
 	beamColor: Color3,
 	tier: number,
 	isCrit: boolean?,
+	golden: boolean?,
 }
 
 export type DroneFusionFxPayload = {
@@ -515,6 +516,29 @@ export type SquadLinkFxPayload = {
 	playerB: Player,
 	accentColor: Color3,
 	duration: number,
+}
+
+export type CatapultLaunchFxPayload = {
+	origin: Vector3,
+	target: Vector3,
+	flightTime: number,
+}
+
+export type TitanCannonStatePayload = {
+	active: boolean,
+	untilTime: number,
+	durationSec: number,
+}
+
+export type FriendCoopBonusPayload = {
+	bonusPct: number,
+	friendNames: { string },
+	isJoinEvent: boolean,
+}
+
+export type KoLossOfferPayload = {
+	lostCash: number,
+	expiresIn: number,
 }
 
 local REMOTE_NAMES: { string } = {
@@ -608,6 +632,10 @@ local REMOTE_NAMES: { string } = {
 	"ExtractionJackpotFx",
 	"ServerBountySync",
 	"SquadLinkFx",
+	"CatapultLaunchFx",
+	"TitanCannonState",
+	"FriendCoopBonusSync",
+	"KoLossOffer",
 }
 
 local Remotes = {}

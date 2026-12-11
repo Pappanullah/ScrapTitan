@@ -6,11 +6,14 @@ local RunService = game:GetService("RunService")
 local Workspace = game:GetService("Workspace")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
+local Overhaul72Config = require(Shared:WaitForChild("config"):WaitForChild("Overhaul72Config"))
 local Remotes = require(Shared:WaitForChild("network"):WaitForChild("Remotes"))
 
 local CarryService = require(script.Parent:WaitForChild("CarryService"))
 local PlayerDataService = require(script.Parent:WaitForChild("PlayerDataService"))
 local WorldBuilderService = require(script.Parent:WaitForChild("WorldBuilderService"))
+
+local _lastAutoHaulToastAt: { [Player]: number } = {}
 
 local SCAN_INTERVAL = 1.5
 local BASE_SCAN_RADIUS = 16
@@ -135,6 +138,9 @@ local function _getDronesFolder(): Folder
 end
 
 local function _destroyDrone(player: Player): ()
+	if player.Parent then
+		player:SetAttribute("CompanionDroneActive", nil)
+	end
 	local diedConn = _diedConns[player]
 	if diedConn then
 		diedConn:Disconnect()
@@ -234,6 +240,7 @@ local function _ensureDrone(player: Player, hrp: BasePart, humanoid: Humanoid): 
 	drone.Parent = _getDronesFolder()
 
 	_drones[player] = drone
+	player:SetAttribute("CompanionDroneActive", math.max(1, _getFusionTier(player)))
 	_diedConns[player] = humanoid.Died:Connect(function()
 		_destroyDrone(player)
 	end)
@@ -254,6 +261,29 @@ local function _getDropWeight(dropPart: BasePart): number
 		end
 	end
 	return 0
+end
+
+-- Overhaul 72: Auto-Haul-Bonus = Prozentsatz des Drohnen-Pickup-Werts als Sofort-Cash
+local function _grantAutoHaulBonus(player: Player, gainedValue: number): ()
+	if gainedValue <= 0 then
+		return
+	end
+	local bonus = math.floor(gainedValue * Overhaul72Config.DRONE_AUTO_BANK_PCT)
+	if bonus <= 0 then
+		return
+	end
+	PlayerDataService.addCash(player, bonus)
+	local now = os.clock()
+	if
+		now - (_lastAutoHaulToastAt[player] or 0) >= Overhaul72Config.DRONE_AUTO_BANK_COOLDOWN_SEC
+	then
+		_lastAutoHaulToastAt[player] = now
+		PlayerDataService.sendToast(
+			player,
+			string.format("⚙ AUTO-HAUL +$%d (Drohne)", bonus),
+			Color3.fromRGB(110, 235, 150)
+		)
+	end
 end
 
 local function _tryCollectNearbyDrop(player: Player, hrp: BasePart): ()
@@ -280,7 +310,12 @@ local function _tryCollectNearbyDrop(player: Player, hrp: BasePart): ()
 						if dist > PICKUP_PULL_THRESHOLD then
 							child.CFrame = child.CFrame:Lerp(hrp.CFrame, 0.45)
 						end
+						local valueBefore = PlayerDataService.getCarriedValue(player)
 						if CarryService.tryPickup(player, dropId) then
+							_grantAutoHaulBonus(
+								player,
+								PlayerDataService.getCarriedValue(player) - valueBefore
+							)
 							break
 						end
 					end
@@ -364,6 +399,7 @@ function CompanionDroneService.init(): ()
 		_lastCutAt[player] = nil
 		_lastCutPos[player] = nil
 		_lastLaserTickAt[player] = nil
+		_lastAutoHaulToastAt[player] = nil
 	end)
 
 	local okCut, cutRemote = pcall(Remotes.getEvent, "CutBreakGroup")

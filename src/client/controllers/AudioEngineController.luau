@@ -9,7 +9,13 @@ local Workspace = game:GetService("Workspace")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local AsphaltAudioAssets = require(Shared:WaitForChild("config"):WaitForChild("AsphaltAudioAssets"))
+local Overhaul72Config = require(Shared:WaitForChild("config"):WaitForChild("Overhaul72Config"))
 local Remotes = require(Shared:WaitForChild("network"):WaitForChild("Remotes"))
+
+-- Overhaul 72: Anti-Fatigue Pitch-Faktor 0.92..1.08 fuer wiederholte Einzel-SFX (Cut/Ping/Lock-On)
+local function _rp(basePitch: number): number
+	return Overhaul72Config.randomPitch(basePitch)
+end
 
 local AudioEngineController = {}
 
@@ -1033,27 +1039,45 @@ function AudioEngineController.playOverheatCut(position: Vector3?): ()
 
 	-- Subtle reactor-heat / plasma-crackle accent (built-in rbxasset://sounds/ only)
 	if position then
-		_playSpatial3DSound(position, SOUND_ROCKET, 0.18, 2.15, 10, 120, 0.55, {
+		_playSpatial3DSound(position, SOUND_ROCKET, 0.18, _rp(2.15), 10, 120, 0.55, {
 			endPitch = 1.45,
 			endVolume = 0.03,
 			tweenDuration = 0.32,
 			distortionLevel = 0.22,
 			reverbWetLevel = -12,
 		})
-		_playSpatial3DSound(position, SOUND_PING, 0.14, 2.40, 10, 110, 0.45, {
+		_playSpatial3DSound(position, SOUND_PING, 0.14, _rp(2.40), 10, 110, 0.45, {
 			endPitch = 2.95,
 			endVolume = 0.02,
 			tweenDuration = 0.18,
 			reverbWetLevel = -10,
 		})
 	else
-		_playTweened2DSound("OverheatCutThermalHiss", SOUND_ROCKET, 0.16, 2.15, 1.45, 0.32, 0.55, {
-			distortionLevel = 0.22,
-			reverbWetLevel = -12,
-		})
-		_playTweened2DSound("OverheatCutPlasmaCrackle", SOUND_PING, 0.12, 2.40, 2.95, 0.18, 0.45, {
-			reverbWetLevel = -10,
-		})
+		_playTweened2DSound(
+			"OverheatCutThermalHiss",
+			SOUND_ROCKET,
+			0.16,
+			_rp(2.15),
+			1.45,
+			0.32,
+			0.55,
+			{
+				distortionLevel = 0.22,
+				reverbWetLevel = -12,
+			}
+		)
+		_playTweened2DSound(
+			"OverheatCutPlasmaCrackle",
+			SOUND_PING,
+			0.12,
+			_rp(2.40),
+			2.95,
+			0.18,
+			0.45,
+			{
+				reverbWetLevel = -10,
+			}
+		)
 	end
 end
 
@@ -1117,7 +1141,7 @@ function AudioEngineController.playCoreLockOn(): ()
 	AudioEngineController.pulseHaptic(0.38, 0.10)
 
 	-- Crisp dual-stage target lock-on chirp + mechanical relay click (built-in rbxasset://sounds/ only)
-	_playOneShot2DSound(SOUND_FOOTSTEPS, 0.20, 2.10, 0.25, 0.08)
+	_playOneShot2DSound(SOUND_FOOTSTEPS, 0.20, _rp(2.10), 0.25, 0.08)
 	_playTweened2DSound("CoreLockOnChirp", SOUND_PING, 0.32, 1.55, 2.35, 0.16, 0.55, {
 		reverbWetLevel = -8,
 	})
@@ -1125,7 +1149,7 @@ function AudioEngineController.playCoreLockOn(): ()
 		if _isAudioMuted() or not _running then
 			return
 		end
-		_playOneShot2DSound(SOUND_PING, 0.28, 2.65, 0.45)
+		_playOneShot2DSound(SOUND_PING, 0.28, _rp(2.65), 0.45)
 	end)
 end
 
@@ -1155,12 +1179,12 @@ function AudioEngineController.playTelemetryPing(): ()
 	AudioEngineController.pulseHaptic(0.22, 0.06)
 
 	-- Clean electronic terminal-confirm beep (built-in rbxasset://sounds/ only)
-	_playOneShot2DSound(SOUND_PING, 0.32, 1.85, 0.40)
+	_playOneShot2DSound(SOUND_PING, 0.32, _rp(1.85), 0.40)
 	task.delay(0.07, function()
 		if _isAudioMuted() or not _running then
 			return
 		end
-		_playOneShot2DSound(SOUND_PING, 0.24, 2.40, 0.40)
+		_playOneShot2DSound(SOUND_PING, 0.24, _rp(2.40), 0.40)
 	end)
 end
 

@@ -9085,8 +9085,9 @@ end)(); -- Overhaul 61/62: CutterBeamFx (MAX_CUTTER_BEAMS = 12)
 			return
 		end
 
-		local beamColor = if typeof(data.beamColor) == "Color3"
-			then data.beamColor
+		local beamColor = if data.golden == true
+			then Color3.fromRGB(255, 205, 70)
+			elseif typeof(data.beamColor) == "Color3" then data.beamColor
 			else Color3.fromRGB(255, 168, 46)
 		local tier = if type(data.tier) == "number" then math.clamp(data.tier, 1, 4) else 1
 		local isCrit = data.isCrit == true
@@ -10764,6 +10765,57 @@ end)(); -- Overhaul 63/64 IIFE 5: SpeedlineVfx (MAX_SPEEDLINE_BARS = 12)
 		if gui then
 			gui:Destroy()
 			gui = nil
+		end
+	end)
+end)(); -- Overhaul 72 IIFE: CatapultLaunchFx (FOV-Kick + Whoosh; Speedlines laufen ueber SpeedlineVfx)
+(function(): ()
+	local CATAPULT_FOV_KICK = 12
+	local baseFov = 70
+	local fovToken = 0
+
+	local function _handleCatapultLaunch(payload: unknown): ()
+		if type(payload) ~= "table" then
+			return
+		end
+		FeedbackController.playCatapultLaunch()
+		if _localPlayer:GetAttribute("DisableCameraShake") == true or _isLowVfx() then
+			return
+		end
+		local camera = Workspace.CurrentCamera
+		if not camera then
+			return
+		end
+		fovToken += 1
+		local token = fovToken
+		baseFov = if camera.FieldOfView < 90 then camera.FieldOfView else baseFov
+		TweenService:Create(
+			camera,
+			TweenInfo.new(0.16, Enum.EasingStyle.Quad, Enum.EasingDirection.Out),
+			{ FieldOfView = baseFov + CATAPULT_FOV_KICK }
+		):Play()
+		task.delay(0.9, function()
+			if token ~= fovToken then
+				return
+			end
+			local cam = Workspace.CurrentCamera
+			if cam then
+				TweenService:Create(
+					cam,
+					TweenInfo.new(0.5, Enum.EasingStyle.Sine, Enum.EasingDirection.Out),
+					{ FieldOfView = baseFov }
+				):Play()
+			end
+		end)
+	end
+
+	task.spawn(function()
+		local remotesFolder = ReplicatedStorage:WaitForChild("Remotes", 15)
+		if not remotesFolder then
+			return
+		end
+		local remote = remotesFolder:WaitForChild("CatapultLaunchFx", 15)
+		if remote and remote:IsA("RemoteEvent") then
+			remote.OnClientEvent:Connect(_handleCatapultLaunch)
 		end
 	end)
 end)()

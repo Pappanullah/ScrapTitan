@@ -75,6 +75,9 @@ local DroneFusionService = require(ServicesFolder:WaitForChild("DroneFusionServi
 local ServerOverdriveService = require(ServicesFolder:WaitForChild("ServerOverdriveService"))
 local ExtractionRiskService = require(ServicesFolder:WaitForChild("ExtractionRiskService"))
 local ServerBountyService = require(ServicesFolder:WaitForChild("ServerBountyService"))
+local CatapultService = require(ServicesFolder:WaitForChild("CatapultService"))
+local TitanCannonService = require(ServicesFolder:WaitForChild("TitanCannonService"))
+local WorldPerfAuditService = require(ServicesFolder:WaitForChild("WorldPerfAuditService"))
 
 Remotes.initServer()
 SecurityAudit.init()
@@ -163,6 +166,9 @@ FlashDealService.init()
 MutationMasteryService.init()
 ExtractionRiskService.init()
 ServerBountyService.init()
+CatapultService.init()
+TitanCannonService.init()
+WorldPerfAuditService.init()
 ExtractionRiskService.setOnExtractedCallback(function(player: Player, payout: number)
 	ServerBountyService.recordProgress("VolatileExtractor", payout, player)
 end)
@@ -171,7 +177,7 @@ SalvageService.setOnBountyProgressCallback(ServerBountyService.recordProgress)
 
 print(
 	string.format(
-		"[ScrapTitan/Server] %s v%s — Overhaul 71 (v1.0.0-rc1) — Final Launch-Readiness 100%% bereit.",
+		"[ScrapTitan/Server] %s v%s — Overhaul 72 (v1.0.0-rc1) — Oddblock Instant Action + Wave-2 Polish 100%% bereit.",
 		GameInfo.NAME,
 		GameInfo.VERSION
 	)

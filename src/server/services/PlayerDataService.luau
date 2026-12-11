@@ -6,6 +6,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local GadgetConfig = require(Shared:WaitForChild("config"):WaitForChild("GadgetConfig"))
 local Monetization = require(Shared:WaitForChild("config"):WaitForChild("Monetization"))
+local Overhaul72Config = require(Shared:WaitForChild("config"):WaitForChild("Overhaul72Config"))
 local SeasonPassConfig = require(Shared:WaitForChild("config"):WaitForChild("SeasonPassConfig"))
 local TitanConfig = require(Shared:WaitForChild("config"):WaitForChild("TitanConfig"))
 local Upgrades = require(Shared:WaitForChild("config"):WaitForChild("Upgrades"))
@@ -342,11 +343,28 @@ function PlayerDataService.getCarriedWeight(player: Player): number
 	return total
 end
 
+function PlayerDataService.getCarriedValue(player: Player): number
+	local session = _sessions[player]
+	if not session then
+		return 0
+	end
+	local total = 0
+	for _, item in ipairs(session.carriedItems) do
+		total += item.value
+	end
+	return total
+end
+
 function PlayerDataService.getMaxWeight(player: Player): number
 	local level = PlayerDataService.getUpgradeLevel(player, "CarryCapacity")
 	local base = Upgrades.getValue("CarryCapacity", level)
 	if PlayerDataService.ownsPass(player, "DoubleCarrySpeed") then
 		base *= Monetization.PASS_CARRY_MULTIPLIER
+	end
+	-- Overhaul 72: aktive Companion Drone (Attribut = Fusion-Tier) erhoeht Tragekapazitaet
+	local droneTier = player:GetAttribute("CompanionDroneActive")
+	if type(droneTier) == "number" and droneTier > 0 then
+		base *= Overhaul72Config.computeDroneCarryMult(droneTier)
 	end
 	return base
 end

@@ -19,6 +19,7 @@ local ContractService = require(script.Parent:WaitForChild("ContractService"))
 local CoopExtractionService = require(script.Parent:WaitForChild("CoopExtractionService"))
 local CoreAlarmService = require(script.Parent:WaitForChild("CoreAlarmService"))
 local RaidRewardService = require(script.Parent:WaitForChild("RaidRewardService"))
+local TitanCannonService = require(script.Parent:WaitForChild("TitanCannonService"))
 local WorldBuilderService = require(script.Parent:WaitForChild("WorldBuilderService"))
 
 type PartHealthUI = {
@@ -1309,6 +1310,7 @@ function TitanSpawnerService.damagePart(
 				local modulePos = partWorldPos
 					+ Vector3.new(if side == "L" then -2.5 else 2.5, 2.5, 2.5)
 				CarryService.spawnDropAtPosition(weaponModule, modulePos)
+				TitanCannonService.spawnDrop(side, partWorldPos)
 
 				local sideLabel = if side == "L" then "Linke" else "Rechte"
 				PlayerDataService.sendToast(

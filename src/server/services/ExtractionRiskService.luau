@@ -7,6 +7,7 @@ local Workspace = game:GetService("Workspace")
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local AssetRegistry = require(Shared:WaitForChild("config"):WaitForChild("AssetRegistry"))
 local EconomyConfig = require(Shared:WaitForChild("config"):WaitForChild("EconomyConfig"))
+local Overhaul72Config = require(Shared:WaitForChild("config"):WaitForChild("Overhaul72Config"))
 local Remotes = require(Shared:WaitForChild("network"):WaitForChild("Remotes"))
 local Trove = require(Shared:WaitForChild("utils"):WaitForChild("Trove"))
 
@@ -64,6 +65,7 @@ local _podLimiter = SecurityAudit.createLimiter("ZoneExtractionPod", 2, 1.0)
 
 local _volatileCash: { [Player]: number } = {}
 local _playerZoneId: { [Player]: string } = {}
+local _lastKoOfferAt: { [Player]: number } = {}
 local _playerTroves: { [Player]: Trove.Trove } = {}
 local _charTroves: { [Player]: Trove.Trove } = {}
 local _tankTroves: { [Player]: Trove.Trove } = {}
@@ -219,6 +221,17 @@ local function _onPlayerDied(player: Player): ()
 		),
 		Color3.fromRGB(255, 95, 85)
 	)
+
+	-- Overhaul 72: kontextuelles Emergency-Save-Loot-Offer nur bei echtem Verlust (lost > 0), nie bei Join
+	local now = os.clock()
+	if now - (_lastKoOfferAt[player] or -math.huge) >= Overhaul72Config.KO_OFFER_COOLDOWN_SEC then
+		_lastKoOfferAt[player] = now
+		local offer: Remotes.KoLossOfferPayload = {
+			lostCash = lost,
+			expiresIn = 8,
+		}
+		Remotes.get("KoLossOffer"):FireClient(player, offer)
+	end
 end
 
 local function _setupCharacter(player: Player, character: Model): ()
@@ -290,6 +303,7 @@ local function _cleanupPlayer(player: Player): ()
 	_volatileCash[player] = nil
 	_playerZoneId[player] = nil
 	_podLimiter.clear(player)
+	_lastKoOfferAt[player] = nil
 end
 
 local function _buildPodFallback(podModel: Model, spec: PodSpec): ()

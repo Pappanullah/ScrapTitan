@@ -1169,6 +1169,102 @@ do
 	end
 end
 
+do
+	local checkName = "22. O72 Instant Action & Wave-2 Polish"
+	local problems: { string } = {}
+	local newFiles = {
+		"src/shared/config/Overhaul72Config.luau",
+		"src/server/services/CatapultService.luau",
+		"src/server/services/TitanCannonService.luau",
+		"src/server/services/WorldPerfAuditService.luau",
+		"src/client/ui/Overhaul72Hud.luau",
+	}
+	for _, path in ipairs(newFiles) do
+		if not fs.isFile(path) then
+			table.insert(problems, "Missing " .. path)
+		else
+			local src = fs.readFile(path)
+			local firstLine = string.match(src, "^([^\r\n]*)")
+			if firstLine ~= "--!strict" then
+				table.insert(problems, path .. " missing --!strict on line 1")
+			end
+			if string.find(src, "Packages.Trove", 1, true) ~= nil then
+				table.insert(problems, path .. " uses Packages.Trove")
+			end
+			if string.find(src, "rbxassetid://", 1, true) ~= nil then
+				table.insert(problems, path .. " contains rbxassetid://")
+			end
+		end
+	end
+
+	local configPath = "src/shared/config/Overhaul72Config.luau"
+	if fs.isFile(configPath) then
+		local cfg = fs.readFile(configPath)
+		if
+			string.find(cfg, "PITCH_MIN = 0.92", 1, true) == nil
+			or string.find(cfg, "PITCH_MAX = 1.08", 1, true) == nil
+		then
+			table.insert(problems, "Overhaul72Config pitch range not 0.92..1.08")
+		end
+		if string.find(cfg, "CANNON_DAMAGE_MULT = 1.75", 1, true) == nil then
+			table.insert(problems, "Overhaul72Config CANNON_DAMAGE_MULT ~= 1.75")
+		end
+	end
+
+	local adminPath = "src/server/services/AdminTestService.luau"
+	if
+		fs.isFile(adminPath)
+		and string.find(fs.readFile(adminPath), "O72_SMOKE_PASS", 1, true) == nil
+	then
+		table.insert(problems, "AdminTestService.luau missing O72_SMOKE_PASS")
+	end
+
+	local hudPath = "src/client/ui/MainHud.luau"
+	if fs.isFile(hudPath) then
+		local _, refs = string.gsub(fs.readFile(hudPath), "Overhaul72Hud", "")
+		if refs ~= 1 then
+			table.insert(
+				problems,
+				"MainHud.luau must reference Overhaul72Hud exactly once (found "
+					.. tostring(refs)
+					.. ")"
+			)
+		end
+	end
+
+	local remotesPath = "src/shared/network/Remotes.luau"
+	if fs.isFile(remotesPath) then
+		local remotesSrc = fs.readFile(remotesPath)
+		for _, name in ipairs({
+			"CatapultLaunchFx",
+			"TitanCannonState",
+			"FriendCoopBonusSync",
+			"KoLossOffer",
+		}) do
+			if string.find(remotesSrc, '"' .. name .. '"', 1, true) == nil then
+				table.insert(problems, "Remotes.luau missing " .. name)
+			end
+		end
+	end
+
+	local dataPath = "src/server/services/DataService.luau"
+	if
+		fs.isFile(dataPath)
+		and string.match(fs.readFile(dataPath), "local%s+SCHEMA_VERSION%s*=%s*6%f[%D]") == nil
+	then
+		table.insert(problems, "SCHEMA_VERSION ~= 6")
+	end
+
+	if #problems > 0 then
+		recordFail(checkName, table.concat(problems, "; "))
+	else
+		recordPass(
+			checkName,
+			"O72 files strict, pitch 0.92..1.08, cannon 1.75, remotes, 1 HUD ref, smoke present"
+		)
+	end
+end
+
 stdio.write(string.format("\nSummary:%d passed, %d failed\n", passed, failed))
 if failed > 0 then
 	process.exit(1)

@@ -1,6 +1,7 @@
 --!strict
 
 local Lighting = game:GetService("Lighting")
+local Players = game:GetService("Players")
 local RunService = game:GetService("RunService")
 local TweenService = game:GetService("TweenService")
 local Workspace = game:GetService("Workspace")
@@ -131,6 +132,117 @@ function UiTheme.stylePanel(frame: GuiObject, accentColor: Color3?, radius: numb
 	bottomShadow.Parent = frame
 end
 
+-- Overhaul 72 (@phoxik.dev): Micro-Animations. Alle respektieren LowVfxMode / LowGraphics.
+local ICON_JUMP_TILES: { [string]: boolean } = {
+	NavTile_Shop = true,
+	NavTile_Index = true,
+	NavTile_Settings = true,
+}
+
+local function _microFxAllowed(): boolean
+	if _lowGraphics then
+		return false
+	end
+	local lp = Players.LocalPlayer
+	return lp == nil or lp:GetAttribute("LowVfxMode") ~= true
+end
+
+-- Hover-Lean/Tilt: +-2 Grad, Richtung deterministisch pro Button-Name
+function UiTheme.addHoverLean(button: GuiButton): ()
+	local baseRotation = button.Rotation
+	local sum = 0
+	for i = 1, #button.Name do
+		sum += string.byte(button.Name, i)
+	end
+	local leanDeg = if sum % 2 == 0 then 2 else -2
+	button.MouseEnter:Connect(function()
+		if not _microFxAllowed() then
+			return
+		end
+		TweenService:Create(
+			button,
+			TweenInfo.new(0.14, Enum.EasingStyle.Back, Enum.EasingDirection.Out),
+			{ Rotation = baseRotation + leanDeg }
+		):Play()
+	end)
+	button.MouseLeave:Connect(function()
+		TweenService:Create(
+			button,
+			TweenInfo.new(0.16, Enum.EasingStyle.Quad, Enum.EasingDirection.Out),
+			{ Rotation = baseRotation }
+		):Play()
+	end)
+end
+
+-- Icon-Jump: Glyph huepft beim Hover 4px nach oben (Shop/Index/Settings)
+function UiTheme.addIconJump(trigger: GuiButton, icon: GuiObject): ()
+	local rest = icon.Position
+	trigger.MouseEnter:Connect(function()
+		if not _microFxAllowed() then
+			return
+		end
+		TweenService:Create(
+			icon,
+			TweenInfo.new(0.16, Enum.EasingStyle.Back, Enum.EasingDirection.Out),
+			{ Position = rest - UDim2.fromOffset(0, 4) }
+		):Play()
+	end)
+	trigger.MouseLeave:Connect(function()
+		TweenService:Create(
+			icon,
+			TweenInfo.new(0.14, Enum.EasingStyle.Quad, Enum.EasingDirection.Out),
+			{ Position = rest }
+		):Play()
+	end)
+end
+
+-- Gleam-Sweep: weisser Glanzstreifen laeuft einmal ueber die Karte/den Button
+function UiTheme.playGleamSweep(target: GuiObject): ()
+	if not _microFxAllowed() or not target.Parent then
+		return
+	end
+	local mask = target:FindFirstChild("GleamMask")
+	if not mask then
+		local newMask = Instance.new("Frame")
+		newMask.Name = "GleamMask"
+		newMask.Size = UDim2.fromScale(1, 1)
+		newMask.BackgroundTransparency = 1
+		newMask.ClipsDescendants = true
+		newMask.Active = false
+		newMask.ZIndex = target.ZIndex + 6
+		newMask.Parent = target
+		Instance.new("UICorner", newMask).CornerRadius = UiTheme.RADII.MD
+		local streak = Instance.new("Frame")
+		streak.Name = "Streak"
+		streak.AnchorPoint = Vector2.new(0.5, 0.5)
+		streak.Size = UDim2.fromScale(0.22, 1.6)
+		streak.Position = UDim2.fromScale(-0.3, 0.5)
+		streak.Rotation = 18
+		streak.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+		streak.BackgroundTransparency = 0.82
+		streak.BorderSizePixel = 0
+		streak.ZIndex = newMask.ZIndex
+		streak.Parent = newMask
+		mask = newMask
+	end
+	local streakFrame = (mask :: Instance):FindFirstChild("Streak") :: Frame?
+	if not streakFrame then
+		return
+	end
+	streakFrame.Position = UDim2.fromScale(-0.3, 0.5)
+	TweenService:Create(
+		streakFrame,
+		TweenInfo.new(0.55, Enum.EasingStyle.Sine, Enum.EasingDirection.InOut),
+		{ Position = UDim2.fromScale(1.3, 0.5) }
+	):Play()
+end
+
+function UiTheme.addGleamOnHover(button: GuiButton): ()
+	button.MouseEnter:Connect(function()
+		UiTheme.playGleamSweep(button)
+	end)
+end
+
 function UiTheme.addButtonJuice(button: TextButton): ()
 	local uiScale = button:FindFirstChildOfClass("UIScale")
 	if not uiScale then
@@ -199,6 +311,7 @@ function UiTheme.addButtonJuice(button: TextButton): ()
 	button.Activated:Connect(function()
 		FeedbackController.playSfx("UI_CLICK")
 	end)
+	UiTheme.addHoverLean(button)
 end
 
 local _activeCounters: { [TextLabel]: number } = {}
@@ -581,6 +694,10 @@ function UiTheme.createNavTile(
 	badgeLbl.Parent = badge
 
 	UiTheme.addButtonJuice(tile)
+	UiTheme.addGleamOnHover(tile)
+	if ICON_JUMP_TILES[name] then
+		UiTheme.addIconJump(tile, iconLbl)
+	end
 
 	local function setBadge(count: number): ()
 		if count > 0 then
@@ -629,6 +746,7 @@ function UiTheme.createTacticalButton(
 	stroke.Parent = btn
 
 	UiTheme.addButtonJuice(btn)
+	UiTheme.addGleamOnHover(btn)
 	return btn
 end
 
@@ -662,6 +780,12 @@ function UiTheme.createRarityCard(
 	leftBar.ZIndex = 35
 	leftBar.Parent = card
 	Instance.new("UICorner", leftBar).CornerRadius = UiTheme.RADII.SM
+
+	task.delay(0.2, function()
+		if card.Parent then
+			UiTheme.playGleamSweep(card)
+		end
+	end)
 
 	return card
 end

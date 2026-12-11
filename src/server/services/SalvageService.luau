@@ -22,6 +22,7 @@ local PlayerDataService = require(script.Parent:WaitForChild("PlayerDataService"
 local QuestService = require(script.Parent:WaitForChild("QuestService"))
 local RaidRewardService = require(script.Parent:WaitForChild("RaidRewardService"))
 local SecurityAudit = require(script.Parent:WaitForChild("SecurityAudit"))
+local TitanCannonService = require(script.Parent:WaitForChild("TitanCannonService"))
 local TitanShieldService = require(script.Parent:WaitForChild("TitanShieldService"))
 local TitanSpawnerService = require(script.Parent:WaitForChild("TitanSpawnerService"))
 local WorldBuilderService = require(script.Parent:WaitForChild("WorldBuilderService"))
@@ -932,6 +933,7 @@ function SalvageService.init(): ()
 			* CrewService.getCoopCutMultiplier(player)
 			* CoopExtractionService.getSynergyMultiplier(player)
 			* (1 + PlayerDataService.getRelicBonus(player, "cutDamageMult"))
+			* TitanCannonService.getCutDamageMult(player)
 		if PlayerDataService.hasSkill(player, "Scav_CutSpeed") then
 			damage *= 1.15
 		end
@@ -1423,6 +1425,7 @@ function SalvageService.init(): ()
 					beamColor = exoColor,
 					tier = exoTier,
 					isCrit = isCrit,
+					golden = TitanCannonService.isActive(player),
 				}
 				Remotes.get("CutterBeamFx"):FireAllClients(beamPayload)
 			end
