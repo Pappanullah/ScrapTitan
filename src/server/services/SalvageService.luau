@@ -9,6 +9,8 @@ local TitanConfig = require(Shared:WaitForChild("config"):WaitForChild("TitanCon
 local ToolTiers = require(Shared:WaitForChild("config"):WaitForChild("ToolTiers"))
 local Upgrades = require(Shared:WaitForChild("config"):WaitForChild("Upgrades"))
 local BossPhaseConfig = require(Shared:WaitForChild("config"):WaitForChild("BossPhaseConfig"))
+local DuoChallengeService = require(script.Parent:WaitForChild("DuoChallengeService"))
+local Overhaul73Config = require(Shared:WaitForChild("config"):WaitForChild("Overhaul73Config"))
 local Remotes = require(Shared:WaitForChild("network"):WaitForChild("Remotes"))
 
 local AnalyticsService = require(script.Parent:WaitForChild("AnalyticsService"))
@@ -1086,6 +1088,10 @@ function SalvageService.init(): ()
 					Remotes.get("SquadLinkFx"):FireAllClients(squadPayload)
 				end
 			end
+			damage = math.min(
+				damage,
+				Overhaul73Config.computeCutDamageCap(Upgrades.getValue("CutterPower", cutterLevel))
+			)
 			if isWeakpoint or targetPart:GetAttribute("IsCritWeakpoint") == true then
 				local prev = SalvageService.getWeakpointComboStacks(player)
 				local stacks = math.min(prev + 1, BossPhaseConfig.WEAKPOINT_COMBO_MAX_STACKS)
@@ -1101,6 +1107,7 @@ function SalvageService.init(): ()
 			if hitAccepted then
 				_lastTitanCutPlayer = player
 				_lastTitanCutAt = now
+				DuoChallengeService.recordCut(player)
 			end
 		end
 		isCrit = isCrit or skillCrit

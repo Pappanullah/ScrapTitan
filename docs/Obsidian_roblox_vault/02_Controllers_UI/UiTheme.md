@@ -3,12 +3,12 @@ tags: [client, ui]
 layer: client
 status: active
 source: src/client/ui/UiTheme.luau
-loc: 670
+loc: 794
 ---
 
 # UiTheme
 
-> **Layer:** Client UI Module | **Source:** `src/client/ui/UiTheme.luau` | **LOC:** 670 | **Dashboard:** [[00_Dashboard]]
+> **Layer:** Client UI Module | **Source:** `src/client/ui/UiTheme.luau` | **LOC:** 794 | **Dashboard:** [[00_Dashboard]]
 
 ## Dependencies (`require`)
 
@@ -18,6 +18,7 @@ loc: 670
 
 - [[ActionFeedHud]]
 - [[ComboBannerHud]]
+- [[ContextOfferHud]]
 - [[CrateRouletteModal]]
 - [[CustomizationModal]]
 - [[DailyRewardModal]]
@@ -27,6 +28,7 @@ loc: 670
 - [[IndexModal]]
 - [[MainHud]]
 - [[MinimapHud]]
+- [[Overhaul72Hud]]
 - [[QuestAndCodesModal]]
 - [[SeasonPassModal]]
 - [[SettingsModal]]
@@ -50,6 +52,10 @@ loc: 670
 - `UiTheme.setLowGraphics()`
 - `UiTheme.isLowGraphics()`
 - `UiTheme.stylePanel()`
+- `UiTheme.addHoverLean()`
+- `UiTheme.addIconJump()`
+- `UiTheme.playGleamSweep()`
+- `UiTheme.addGleamOnHover()`
 - `UiTheme.addButtonJuice()`
 - `UiTheme.animateCounter()`
 - `UiTheme.computeResponsiveModalScale()`

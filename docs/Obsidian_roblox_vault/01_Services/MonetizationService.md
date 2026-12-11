@@ -3,14 +3,14 @@ tags: [service, server]
 layer: server
 status: active
 source: src/server/services/MonetizationService.luau
-loc: 340
+loc: 353
 security_audit: true
 player_removing_cleanup: true
 ---
 
 # MonetizationService
 
-> **Layer:** Server Service | **Source:** `src/server/services/MonetizationService.luau` | **LOC:** 340 | **Dashboard:** [[00_Dashboard]]
+> **Layer:** Server Service | **Source:** `src/server/services/MonetizationService.luau` | **LOC:** 353 | **Dashboard:** [[00_Dashboard]]
 
 ## Security & Lifecycle
 
@@ -22,6 +22,7 @@ player_removing_cleanup: true
 - [[AnalyticsService]]
 - [[DataService]]
 - [[Monetization]]
+- [[Overhaul73Config]]
 - [[PlayerDataService]]
 - `Remotes`
 - [[SecurityAudit]]

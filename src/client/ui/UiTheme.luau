@@ -209,7 +209,7 @@ function UiTheme.playGleamSweep(target: GuiObject): ()
 		newMask.BackgroundTransparency = 1
 		newMask.ClipsDescendants = true
 		newMask.Active = false
-		newMask.ZIndex = target.ZIndex + 6
+		newMask.ZIndex = target.ZIndex -- gleiche Ebene wie die Karte: Kinder (Text/Icons) liegen darueber
 		newMask.Parent = target
 		Instance.new("UICorner", newMask).CornerRadius = UiTheme.RADII.MD
 		local streak = Instance.new("Frame")

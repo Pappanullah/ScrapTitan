@@ -6,11 +6,12 @@ local RunService = game:GetService("RunService")
 local Workspace = game:GetService("Workspace")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
-local Overhaul72Config = require(Shared:WaitForChild("config"):WaitForChild("Overhaul72Config"))
+local Overhaul73Config = require(Shared:WaitForChild("config"):WaitForChild("Overhaul73Config"))
 local Remotes = require(Shared:WaitForChild("network"):WaitForChild("Remotes"))
 
 local CarryService = require(script.Parent:WaitForChild("CarryService"))
 local PlayerDataService = require(script.Parent:WaitForChild("PlayerDataService"))
+local SecurityAudit = require(script.Parent:WaitForChild("SecurityAudit"))
 local WorldBuilderService = require(script.Parent:WaitForChild("WorldBuilderService"))
 
 local _lastAutoHaulToastAt: { [Player]: number } = {}
@@ -263,27 +264,57 @@ local function _getDropWeight(dropPart: BasePart): number
 	return 0
 end
 
--- Overhaul 72: Auto-Haul-Bonus = Prozentsatz des Drohnen-Pickup-Werts als Sofort-Cash
-local function _grantAutoHaulBonus(player: Player, gainedValue: number): ()
-	if gainedValue <= 0 then
-		return
-	end
-	local bonus = math.floor(gainedValue * Overhaul72Config.DRONE_AUTO_BANK_PCT)
-	if bonus <= 0 then
-		return
-	end
-	PlayerDataService.addCash(player, bonus)
+-- Overhaul 73: echter Auto-Haul. Steht der Spieler am Landing-Pad, liefert die Drohne
+-- ~25 % des Nicht-Core-Carry-Werts atomar ab (Items werden entfernt, Cash gutgeschrieben).
+local function _tryAutoHaul(player: Player, hrp: BasePart): ()
 	local now = os.clock()
 	if
-		now - (_lastAutoHaulToastAt[player] or 0) >= Overhaul72Config.DRONE_AUTO_BANK_COOLDOWN_SEC
+		now - (_lastAutoHaulToastAt[player] or -math.huge) < Overhaul73Config.AUTOHAUL_COOLDOWN_SEC
 	then
-		_lastAutoHaulToastAt[player] = now
-		PlayerDataService.sendToast(
-			player,
-			string.format("⚙ AUTO-HAUL +$%d (Drohne)", bonus),
-			Color3.fromRGB(110, 235, 150)
-		)
+		return
 	end
+	local _, padDist = _findNearestLandingPad(hrp.Position)
+	if padDist > Overhaul73Config.AUTOHAUL_PAD_RADIUS then
+		return
+	end
+	local session = PlayerDataService.get(player)
+	if not session or #session.carriedItems == 0 then
+		return
+	end
+
+	local okLock, result = SecurityAudit.withTransferLock(
+		player,
+		function(): { count: number, value: number }
+			local indices, total = Overhaul73Config.selectHaulItems(
+				session.carriedItems :: any,
+				Overhaul73Config.AUTOHAUL_PCT
+			)
+			if #indices == 0 or total <= 0 then
+				return { count = 0, value = 0 }
+			end
+			for _, idx in ipairs(indices) do
+				table.remove(session.carriedItems, idx)
+			end
+			local payout = math.floor(total * PlayerDataService.getCashMultiplier(player))
+			PlayerDataService.addCash(player, payout)
+			return { count = #indices, value = payout }
+		end
+	)
+	if not okLock or not result or result.count <= 0 then
+		return
+	end
+
+	_lastAutoHaulToastAt[player] = now
+	CarryService.updateCarryVisuals(player)
+	CarryService.recalculateWalkSpeed(player)
+	PlayerDataService.sync(player)
+	local fx: Remotes.DroneHaulFxPayload = { amount = result.value, itemCount = result.count }
+	Remotes.get("DroneHaulFx"):FireClient(player, fx)
+	PlayerDataService.sendToast(
+		player,
+		string.format("⚙ AUTO-HAUL +$%d (%d Teile)", result.value, result.count),
+		Color3.fromRGB(110, 235, 150)
+	)
 end
 
 local function _tryCollectNearbyDrop(player: Player, hrp: BasePart): ()
@@ -310,12 +341,7 @@ local function _tryCollectNearbyDrop(player: Player, hrp: BasePart): ()
 						if dist > PICKUP_PULL_THRESHOLD then
 							child.CFrame = child.CFrame:Lerp(hrp.CFrame, 0.45)
 						end
-						local valueBefore = PlayerDataService.getCarriedValue(player)
 						if CarryService.tryPickup(player, dropId) then
-							_grantAutoHaulBonus(
-								player,
-								PlayerDataService.getCarriedValue(player) - valueBefore
-							)
 							break
 						end
 					end
@@ -458,6 +484,7 @@ function CompanionDroneService.init(): ()
 
 				_ensureDrone(player, hrp, humanoid)
 				_tryCollectNearbyDrop(player, hrp)
+				_tryAutoHaul(player, hrp)
 				_trySupportLaserTick(player, hrp)
 			end
 			task.wait(SCAN_INTERVAL)

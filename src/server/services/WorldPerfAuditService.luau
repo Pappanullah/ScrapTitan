@@ -9,6 +9,7 @@ local Workspace = game:GetService("Workspace")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Overhaul72Config = require(Shared:WaitForChild("config"):WaitForChild("Overhaul72Config"))
+local Overhaul73Config = require(Shared:WaitForChild("config"):WaitForChild("Overhaul73Config"))
 
 local WorldPerfAuditService = {}
 
@@ -36,6 +37,44 @@ local function _isInteractive(part: BasePart): boolean
 		end
 	end
 	return false
+end
+
+-- O73: reiner Messpass (keine Mutation). Zaehlt Parts je Top-Level-Kind von Workspace und
+-- schreibt Gesamtzahl, Top-5-Gruppen und Budget-Ueberschreitungen als Workspace-Attribute.
+function WorldPerfAuditService.measure(): (number, { { name: string, parts: number } })
+	local groups: { { name: string, parts: number } } = {}
+	local total = 0
+	for _, child in ipairs(Workspace:GetChildren()) do
+		local count = if child:IsA("BasePart") then 1 else 0
+		for _, d in ipairs(child:GetDescendants()) do
+			if d:IsA("BasePart") then
+				count += 1
+			end
+		end
+		if count > 0 then
+			total += count
+			table.insert(groups, { name = child.Name, parts = count })
+		end
+	end
+	table.sort(groups, function(a, b)
+		return a.parts > b.parts
+	end)
+
+	local top: { string } = {}
+	local overBudget = 0
+	for i, g in ipairs(groups) do
+		if i <= 5 then
+			table.insert(top, string.format("%s=%d", g.name, g.parts))
+		end
+		if g.parts > Overhaul73Config.PERF_PART_BUDGET_PER_MODEL * 10 then
+			overBudget += 1
+		end
+	end
+	Workspace:SetAttribute("PerfAuditTotalParts", total)
+	Workspace:SetAttribute("PerfAuditTopGroups", table.concat(top, ", "))
+	Workspace:SetAttribute("PerfAuditOverBudget", overBudget)
+	Workspace:SetAttribute("PerfAuditTotalWarn", total > Overhaul73Config.PERF_TOTAL_PART_WARN)
+	return total, groups
 end
 
 -- Liefert (auditierte Modelle, Parts mit CastShadow=false)
@@ -70,9 +109,10 @@ function WorldPerfAuditService.run(): (number, number)
 					d.CastShadow = false
 					shadowOff += 1
 				end
-				-- Kollisionskosten nur dort senken, wo nichts kollidiert (kein Gameplay-/Optik-Effekt)
-				if d:IsA("MeshPart") and not d.CanCollide then
-					d.CollisionFidelity = Enum.CollisionFidelity.Box
+				-- Live-Fund O73: CollisionFidelity ist zur Laufzeit nicht schreibbar
+				-- (Capability PluginOrOpenCloud). Nicht-kollidierende Deko wird per CanTouch entlastet.
+				if not d.CanCollide then
+					d.CanTouch = false
 				end
 			end
 		end
@@ -87,6 +127,7 @@ function WorldPerfAuditService.init(): ()
 	-- Welt/FBX-Hydration abwarten, dann einmalig auditieren
 	task.delay(6, function()
 		WorldPerfAuditService.run()
+		WorldPerfAuditService.measure()
 	end)
 end
 

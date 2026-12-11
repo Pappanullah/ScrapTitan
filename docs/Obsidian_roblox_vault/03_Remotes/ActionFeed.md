@@ -13,6 +13,7 @@ source: src/shared/network/Remotes.luau
 ## Senders
 
 - [[AchievementService]] (`FireAllClients`)
+- [[AnalyticsService]] (`FireClient`)
 - [[BossRushService]] (`FireAllClients`)
 - [[BountyService]] (`FireAllClients`)
 - [[ContractService]] (`FireAllClients`)

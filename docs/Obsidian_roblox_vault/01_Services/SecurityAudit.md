@@ -26,6 +26,8 @@ player_removing_cleanup: true
 
 - [[AchievementService]]
 - [[AuctionService]]
+- [[CatapultService]]
+- [[CompanionDroneService]]
 - [[ContractService]]
 - [[CoopExtractionService]]
 - [[CraftingService]]
@@ -53,6 +55,7 @@ player_removing_cleanup: true
 - [[ServerBountyService]]
 - [[ServerOverdriveService]]
 - [[SkillTreeService]]
+- [[TitanCannonService]]
 - [[TradeService]]
 - [[TutorialService]]
 - [[UpgradeService]]

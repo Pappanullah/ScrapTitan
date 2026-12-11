@@ -16,5 +16,6 @@ source: src/shared/network/Remotes.luau
 
 ## Listeners
 
+- [[AudioEngineController]] (`OnClientEvent`)
 - [[TitanRigAnimator]] (`OnClientEvent`)
 

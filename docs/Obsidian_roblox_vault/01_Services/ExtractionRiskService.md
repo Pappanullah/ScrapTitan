@@ -3,14 +3,14 @@ tags: [service, server]
 layer: server
 status: active
 source: src/server/services/ExtractionRiskService.luau
-loc: 656
+loc: 674
 security_audit: true
 player_removing_cleanup: true
 ---
 
 # ExtractionRiskService
 
-> **Layer:** Server Service | **Source:** `src/server/services/ExtractionRiskService.luau` | **LOC:** 656 | **Dashboard:** [[00_Dashboard]]
+> **Layer:** Server Service | **Source:** `src/server/services/ExtractionRiskService.luau` | **LOC:** 674 | **Dashboard:** [[00_Dashboard]]
 
 ## Security & Lifecycle
 
@@ -20,6 +20,7 @@ player_removing_cleanup: true
 ## Dependencies (`require`)
 
 - [[AssetRegistry]]
+- [[ContextOfferService]]
 - [[EconomyConfig]]
 - [[PlayerDataService]]
 - `Remotes`
@@ -33,6 +34,7 @@ player_removing_cleanup: true
 ## Remotes Fired
 
 - [[ExtractionJackpotFx]] (`FireAllClients`)
+- [[KoLossOffer]] (`FireClient`)
 - [[LootOrbBurst]] (`FireClient`)
 
 ## Remotes Handled

@@ -3,14 +3,14 @@ tags: [service, server]
 layer: server
 status: active
 source: src/server/services/AnalyticsService.luau
-loc: 106
+loc: 196
 security_audit: false
 player_removing_cleanup: true
 ---
 
 # AnalyticsService
 
-> **Layer:** Server Service | **Source:** `src/server/services/AnalyticsService.luau` | **LOC:** 106 | **Dashboard:** [[00_Dashboard]]
+> **Layer:** Server Service | **Source:** `src/server/services/AnalyticsService.luau` | **LOC:** 196 | **Dashboard:** [[00_Dashboard]]
 
 ## Security & Lifecycle
 
@@ -20,6 +20,8 @@ player_removing_cleanup: true
 ## Dependencies (`require`)
 
 - [[DataService]]
+- [[Overhaul72Config]]
+- `Remotes`
 
 ## Referenced By
 
@@ -43,7 +45,8 @@ player_removing_cleanup: true
 
 ## Remotes Fired
 
-- *None*
+- [[ActionFeed]] (`FireClient`)
+- [[FriendCoopBonusSync]] (`FireClient`)
 
 ## Remotes Handled
 
@@ -51,6 +54,7 @@ player_removing_cleanup: true
 
 ## Public API
 
+- `AnalyticsService.logFriendCoopJoin()`
 - `AnalyticsService.getFriendBonusPercent()`
 - `AnalyticsService.getFriendMultiplier()`
 - `AnalyticsService.logOnboardingStep()`

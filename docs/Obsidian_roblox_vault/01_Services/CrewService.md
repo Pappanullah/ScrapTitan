@@ -28,6 +28,7 @@ player_removing_cleanup: true
 
 - [[AdminTestService]]
 - [[DockService]]
+- [[DuoChallengeService]]
 - [[SalvageService]]
 
 ## Remotes Fired

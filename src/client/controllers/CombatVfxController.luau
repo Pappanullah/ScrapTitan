@@ -10817,6 +10817,14 @@ end)(); -- Overhaul 72 IIFE: CatapultLaunchFx (FOV-Kick + Whoosh; Speedlines lau
 		if remote and remote:IsA("RemoteEvent") then
 			remote.OnClientEvent:Connect(_handleCatapultLaunch)
 		end
+		-- O73: Landing-Feedback (Impact-Punch + Sound; Punch respektiert DisableCameraShake selbst)
+		local landRemote = remotesFolder:WaitForChild("CatapultLandFx", 15)
+		if landRemote and landRemote:IsA("RemoteEvent") then
+			landRemote.OnClientEvent:Connect(function()
+				FeedbackController.impactPunch(1.2)
+				FeedbackController.playSfx("TITAN_IMPACT")
+			end)
+		end
 	end)
 end)()
 

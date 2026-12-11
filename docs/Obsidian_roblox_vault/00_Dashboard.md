@@ -13,13 +13,13 @@ status: active
 
 | Metric | Value | Notes |
 | :--- | ---: | :--- |
-| Total `.luau` Source Files | **130** | Includes server/client bootstraps, services, controllers, UI, shared configs & network |
-| Server Services (`01_Services`) | **66** | 36 with [[SecurityAudit]], 51 with `PlayerRemoving` cleanup |
-| Client Controllers & UI (`02_Controllers_UI`) | **36** | 19 Controllers + 17 UI Modules |
-| Network Remotes (`03_Remotes`) | **90** | Declared in `src/shared/network/Remotes.luau` |
-| Shared Configs (`04_Config_Balancing`) | **23** | Balancing, cosmetics, audio & asset registry |
+| Total `.luau` Source Files | **140** | Includes server/client bootstraps, services, controllers, UI, shared configs & network |
+| Server Services (`01_Services`) | **71** | 39 with [[SecurityAudit]], 55 with `PlayerRemoving` cleanup |
+| Client Controllers & UI (`02_Controllers_UI`) | **39** | 19 Controllers + 20 UI Modules |
+| Network Remotes (`03_Remotes`) | **98** | Declared in `src/shared/network/Remotes.luau` |
+| Shared Configs (`04_Config_Balancing`) | **25** | Balancing, cosmetics, audio & asset registry |
 | Blender `.fbx` Assets (`05_Assets_Design`) | **131** | 25 imported in Studio, 109 pending batch import |
-| Total Vault Notes | **219** | 100% automated cross-linked knowledge graph |
+| Total Vault Notes | **237** | 100% automated cross-linked knowledge graph |
 
 ## Core Gameplay Loop
 
@@ -43,23 +43,23 @@ flowchart LR
 ## Vault Navigation (All 6 Sections)
 
 ### 1. Server Services (`01_Services/`)
-Core entry points (66 modules, bootstrapped by `src/server/init.server.luau` with 68 requires):
+Core entry points (71 modules, bootstrapped by `src/server/init.server.luau` with 73 requires):
 - **Core Gameplay:** [[TitanSpawnerService]], [[SalvageService]], [[CarryService]], [[DockService]], [[CoreAlarmService]], [[OverloadPhaseService]]
 - **Data & Security:** [[DataService]], [[PlayerDataService]], [[SecurityAudit]], [[AnalyticsService]], [[MonetizationService]]
 - **World & Endgame:** [[WorldBuilderService]], [[WorldZonesService]], [[ZoneGameplayService]], [[ZoneFastTravelService]], [[RaidRewardService]], [[DockVisualProgressionService]], [[ExoVisualService]], [[ExoCutterVisualService]], [[DroneFusionService]], [[ServerOverdriveService]], [[ExtractionRiskService]], [[ServerBountyService]], [[WorldEventService]], [[ContractService]], [[DockTrophyService]], [[SkillTreeService]], [[RebirthService]]
 
 ### 2. Client Controllers & UI (`02_Controllers_UI/`)
-Client runtime (19 controllers + 17 UI modules, bootstrapped by `src/client/init.client.luau` with 22 requires):
+Client runtime (19 controllers + 20 UI modules, bootstrapped by `src/client/init.client.luau` with 22 requires):
 - **Controllers:** [[CutterController]], [[SabotageController]], [[BossCinematicController]], [[AudioEngineController]], [[TitanRigAnimator]], [[BazaarHubAnimator]], [[WorldAnimatorController]], [[FtueGuideController]]
 - **HUD & Modals:** [[MainHud]], [[UiTheme]], [[ShopModal]], [[SkillTreeModal]], [[QuestAndCodesModal]], [[CustomizationModal]], [[FastTravelModal]], [[DroneFusionModal]], [[MinimapHud]]
 
 ### 3. Network Remotes (`03_Remotes/`)
-All **90** RemoteEvents declared in `src/shared/network/Remotes.luau`:
+All **98** RemoteEvents declared in `src/shared/network/Remotes.luau`:
 - **High-Frequency Sync:** [[StateSync]], [[TitanStateSync]], [[CutBreakGroup]], [[CutVfx]], [[DamageNumber]], [[ActionFeed]]
 - **Overhaul 23–64 Remotes:** [[OverloadPhaseState]], [[ContractSync]], [[TitanMutatorSync]], [[TitanCollapseFinisher]], [[TrophyShowcaseSync]], [[LootOrbBurst]], [[RareDropBanner]], [[HangarUpgradeFx]], [[BossTelegraphFx]], [[CoreExtractionCelebration]], [[HangarHypeFx]], [[RaidMvpBanner]], [[RequestFastTravel]], [[FastTravelFx]], [[CutterBeamFx]], [[RequestDroneFusion]], [[DroneFusionFx]], [[ServerOverdriveFx]], [[ArmorShearFx]], [[TitanCollapseFx]], [[ExtractionJackpotFx]], [[ServerBountySync]], [[SquadLinkFx]]
 
 ### 4. Config & Balancing (`04_Config_Balancing/`)
-All **23** shared configuration modules:
+All **25** shared configuration modules:
 - [[GameInfo]], [[TitanConfig]], [[ToolTiers]], [[Upgrades]], [[MutationConfig]], [[AssetRegistry]], [[Sounds]], [[Monetization]]
 - [[GadgetConfig]], [[SkillTreeConfig]], [[RelicConfig]], [[SeasonPassConfig]], [[DailyRewardConfig]], [[AchievementConfig]], [[DockSkinConfig]], [[WorldEventConfig]]
 

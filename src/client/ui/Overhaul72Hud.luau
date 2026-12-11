@@ -300,6 +300,9 @@ function Overhaul72Hud.init(screenGui: ScreenGui): ()
 	_initTitanCannonChip(screenGui, trove)
 	_initCoopBonusChip(screenGui, trove)
 	_initKoSaveLootOffer(screenGui, trove)
+	-- O73: Kontext-Offers, Duo-Chip, Auto-Haul-Pop
+	require(script.Parent:WaitForChild("ContextOfferHud")).init(screenGui, trove)
+	require(script.Parent:WaitForChild("ChipStack")).init(screenGui, trove)
 
 	trove:Connect(Players.PlayerRemoving, function(player: Player)
 		if player == _localPlayer and _trove then

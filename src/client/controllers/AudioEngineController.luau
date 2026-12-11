@@ -10,6 +10,7 @@ local Workspace = game:GetService("Workspace")
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local AsphaltAudioAssets = require(Shared:WaitForChild("config"):WaitForChild("AsphaltAudioAssets"))
 local Overhaul72Config = require(Shared:WaitForChild("config"):WaitForChild("Overhaul72Config"))
+local Overhaul73Config = require(Shared:WaitForChild("config"):WaitForChild("Overhaul73Config"))
 local Remotes = require(Shared:WaitForChild("network"):WaitForChild("Remotes"))
 
 -- Overhaul 72: Anti-Fatigue Pitch-Faktor 0.92..1.08 fuer wiederholte Einzel-SFX (Cut/Ping/Lock-On)
@@ -108,6 +109,8 @@ local _lastBossRushState = ""
 local _lastBossRushStage = 0
 local _lastFinisherChainCount = 0
 local _lastWeatherSynergyMode = ""
+local _duckMult = 1.0 -- O73: Ambient-Ducking (Boss-Telegraph)
+local _duckToken = 0
 local _currentZoneLabel = ZONE_DOCK
 
 local function _isAudioMuted(): boolean
@@ -181,7 +184,7 @@ local function _tweenStemVolume(stem: Sound?, targetVolume: number): ()
 	end
 
 	local tween = TweenService:Create(stem, CROSSFADE_TWEEN_INFO, {
-		Volume = targetVolume,
+		Volume = targetVolume * _duckMult,
 	})
 	_stemTweens[stem] = tween
 	tween:Play()
@@ -717,6 +720,26 @@ local function _cleanup(): ()
 		_spatialFolder:Destroy()
 	end
 	_spatialFolder = nil
+end
+
+-- O73: Ambient-Stems kurz absenken (z. B. Boss-Telegraph), Hierarchie Boss > Hit > Pickup > UI > Ambient.
+function AudioEngineController.duckAmbient(seconds: number): ()
+	if not _running then
+		return
+	end
+	_duckToken += 1
+	local token = _duckToken
+	_duckMult = Overhaul73Config.AUDIO_DUCK_MULT
+	table.clear(_stemTargets)
+	_updateAdaptiveMix()
+	task.delay(math.clamp(seconds, 0.5, 6), function()
+		if token ~= _duckToken then
+			return
+		end
+		_duckMult = 1.0
+		table.clear(_stemTargets)
+		_updateAdaptiveMix()
+	end)
 end
 
 function AudioEngineController.getCurrentZoneLabel(): string
@@ -1755,6 +1778,20 @@ function AudioEngineController.init(): ()
 		_connections,
 		_localPlayer:GetAttributeChangedSignal("MuteAudio"):Connect(function()
 			_syncMuteVolume()
+		end)
+	)
+
+	table.insert(
+		_connections,
+		Remotes.get("BossTelegraphFx").OnClientEvent:Connect(function(payload: unknown)
+			local windup = 1.8
+			if type(payload) == "table" then
+				local w = (payload :: any).windupSec
+				if type(w) == "number" then
+					windup = w
+				end
+			end
+			AudioEngineController.duckAmbient(windup + 0.6)
 		end)
 	)
 

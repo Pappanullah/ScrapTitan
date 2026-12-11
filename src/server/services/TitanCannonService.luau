@@ -3,6 +3,7 @@
 -- Overhaul 72 Pillar 2: Dropped Titan-Cannon (15s Super-Weapon).
 -- Requiret keine Gameplay-Services (Zyklus-Gesetz); SalvageService/TitanSpawnerService rufen dieses Modul einseitig.
 
+local CollectionService = game:GetService("CollectionService")
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Workspace = game:GetService("Workspace")
@@ -253,6 +254,23 @@ function TitanCannonService.spawnDrop(side: string, worldPos: Vector3): ()
 	part.Position = _groundPosition(worldPos)
 	part:SetAttribute("CannonSide", side)
 	part.Parent = _getDropsFolder()
+	CollectionService:AddTag(part, "AnimTitanCannonDrop")
+
+	-- Fernsicht-Beacon (statisch, Kind des Drops -> verschwindet mit ihm)
+	local beacon = Instance.new("Part")
+	beacon.Name = "DropBeacon"
+	beacon.Size = Vector3.new(0.7, 70, 0.7)
+	beacon.CFrame = CFrame.new(part.Position + Vector3.new(0, 35, 0))
+	beacon.Anchored = true
+	beacon.CanCollide = false
+	beacon.CanQuery = false
+	beacon.CanTouch = false
+	beacon.Massless = true
+	beacon.CastShadow = false
+	beacon.Material = Enum.Material.Neon
+	beacon.Color = GOLD
+	beacon.Transparency = 0.55
+	beacon.Parent = part
 
 	local light = Instance.new("PointLight")
 	light.Color = GOLD

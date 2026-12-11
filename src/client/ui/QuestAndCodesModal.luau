@@ -12,6 +12,7 @@ local UiTheme = require(script.Parent:WaitForChild("UiTheme"))
 
 local QuestAndCodesModal = {}
 local _localPlayer = Players.LocalPlayer
+local _lastInvitePromptAt = -math.huge
 
 function QuestAndCodesModal.create(parent: Instance)
 	local shell = UiTheme.createModalShell(
@@ -319,8 +320,21 @@ function QuestAndCodesModal.create(parent: Instance)
 			friendBtn.TextTruncate = Enum.TextTruncate.AtEnd
 			friendBtn.ZIndex = 35
 			friendBtn.Activated:Connect(function()
-				pcall(function()
-					SocialService:PromptGameInvite(_localPlayer)
+				-- O73: Invite nur wenn erlaubt (CanSendGameInviteAsync), 5-s-Cooldown
+				local nowClock = os.clock()
+				if nowClock - _lastInvitePromptAt < 5 then
+					return
+				end
+				_lastInvitePromptAt = nowClock
+				task.spawn(function()
+					local okCan, canInvite = pcall(function()
+						return SocialService:CanSendGameInviteAsync(_localPlayer)
+					end)
+					if okCan and canInvite then
+						pcall(function()
+							SocialService:PromptGameInvite(_localPlayer)
+						end)
+					end
 				end)
 			end)
 		elseif activeTab == "Codes" then

@@ -8,6 +8,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Monetization = require(Shared:WaitForChild("config"):WaitForChild("Monetization"))
+local Overhaul73Config = require(Shared:WaitForChild("config"):WaitForChild("Overhaul73Config"))
 local Remotes = require(Shared:WaitForChild("network"):WaitForChild("Remotes"))
 
 local AnalyticsService = require(script.Parent:WaitForChild("AnalyticsService"))
@@ -202,8 +203,20 @@ local function _processReceipt(receiptInfo: { [string]: any }): Enum.ProductPurc
 		end
 		_grantCrateReward(player, 5)
 	elseif key == "EmergencySaveLoot" then
-		PlayerDataService.addCash(player, 150)
-		PlayerDataService.sendToast(player, "Emergency Save-Loot aktiviert (+$150)!", Color3.fromRGB(110, 255, 145))
+		local lostAttr = player:GetAttribute("KoLastLossCash")
+		local lostAt = player:GetAttribute("KoLastLossAt")
+		local refund = 150
+		if
+			type(lostAttr) == "number"
+			and type(lostAt) == "number"
+			and (os.time() - lostAt) <= Overhaul73Config.REFUND_TTL_SEC
+		then
+			refund = math.max(refund, Overhaul73Config.computeRefund(lostAttr))
+			player:SetAttribute("KoLastLossCash", nil)
+			player:SetAttribute("KoLastLossAt", nil)
+		end
+		PlayerDataService.addCash(player, refund)
+		PlayerDataService.sendToast(player, string.format("Emergency Save-Loot aktiviert (+$%d)!", refund), Color3.fromRGB(110, 255, 145))
 	elseif productDef.grantsPass then
 		local targetUserId = _pendingGiftTarget[player]
 		local target = if targetUserId then Players:GetPlayerByUserId(targetUserId) else player

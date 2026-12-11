@@ -49,9 +49,19 @@ Overhaul72Config.AUDIT_DECO_PREFIXES = table.freeze({
 })
 Overhaul72Config.AUDIT_TOP_N = 10
 
+local _lastPitchFactor = 1.0
+
+-- Anti-Repeat (O73): neuer Faktor weicht mindestens 0.015 vom letzten ab.
 function Overhaul72Config.randomPitch(base: number?): number
-	local factor = Overhaul72Config.PITCH_MIN
-		+ math.random() * (Overhaul72Config.PITCH_MAX - Overhaul72Config.PITCH_MIN)
+	local range = Overhaul72Config.PITCH_MAX - Overhaul72Config.PITCH_MIN
+	local factor = Overhaul72Config.PITCH_MIN + math.random() * range
+	for _ = 1, 4 do
+		if math.abs(factor - _lastPitchFactor) >= 0.015 then
+			break
+		end
+		factor = Overhaul72Config.PITCH_MIN + math.random() * range
+	end
+	_lastPitchFactor = factor
 	return (base or 1.0) * factor
 end
 

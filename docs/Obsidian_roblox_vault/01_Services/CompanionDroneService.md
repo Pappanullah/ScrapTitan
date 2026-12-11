@@ -3,25 +3,27 @@ tags: [service, server]
 layer: server
 status: active
 source: src/server/services/CompanionDroneService.luau
-loc: 433
-security_audit: false
+loc: 496
+security_audit: true
 player_removing_cleanup: true
 ---
 
 # CompanionDroneService
 
-> **Layer:** Server Service | **Source:** `src/server/services/CompanionDroneService.luau` | **LOC:** 433 | **Dashboard:** [[00_Dashboard]]
+> **Layer:** Server Service | **Source:** `src/server/services/CompanionDroneService.luau` | **LOC:** 496 | **Dashboard:** [[00_Dashboard]]
 
 ## Security & Lifecycle
 
-- **SecurityAudit:** Not directly referenced
+- **SecurityAudit:** Active (`withTransferLock`)
 - **PlayerRemoving Cleanup:** Yes (`Players.PlayerRemoving` connected)
 
 ## Dependencies (`require`)
 
 - [[CarryService]]
+- [[Overhaul73Config]]
 - [[PlayerDataService]]
 - `Remotes`
+- [[SecurityAudit]]
 - [[WorldBuilderService]]
 
 ## Referenced By
@@ -30,7 +32,7 @@ player_removing_cleanup: true
 
 ## Remotes Fired
 
-- *None*
+- [[DroneHaulFx]] (`FireClient`)
 
 ## Remotes Handled
 

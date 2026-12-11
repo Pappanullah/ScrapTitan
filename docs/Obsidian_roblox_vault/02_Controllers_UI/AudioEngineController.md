@@ -3,16 +3,18 @@ tags: [client, controller]
 layer: client
 status: active
 source: src/client/controllers/AudioEngineController.luau
-loc: 2006
+loc: 2067
 ---
 
 # AudioEngineController
 
-> **Layer:** Client Controller | **Source:** `src/client/controllers/AudioEngineController.luau` | **LOC:** 2006 | **Dashboard:** [[00_Dashboard]]
+> **Layer:** Client Controller | **Source:** `src/client/controllers/AudioEngineController.luau` | **LOC:** 2067 | **Dashboard:** [[00_Dashboard]]
 
 ## Dependencies (`require`)
 
 - [[AsphaltAudioAssets]]
+- [[Overhaul72Config]]
+- [[Overhaul73Config]]
 - `Remotes`
 
 ## Referenced By
@@ -27,6 +29,7 @@ loc: 2006
 
 - [[AerialBoostState]] (`OnClientEvent`)
 - [[BossAttackTelegraph]] (`OnClientEvent`)
+- [[BossTelegraphFx]] (`OnClientEvent`)
 - [[CoreAlarmState]] (`OnClientEvent`)
 - [[CutVfx]] (`OnClientEvent`)
 - [[DamageNumber]] (`OnClientEvent`)
@@ -38,6 +41,7 @@ loc: 2006
 
 ## Public API
 
+- `AudioEngineController.duckAmbient()`
 - `AudioEngineController.getCurrentZoneLabel()`
 - `AudioEngineController.pulseHaptic()`
 - `AudioEngineController.playOverchargeBreach()`

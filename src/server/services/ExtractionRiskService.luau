@@ -7,10 +7,10 @@ local Workspace = game:GetService("Workspace")
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local AssetRegistry = require(Shared:WaitForChild("config"):WaitForChild("AssetRegistry"))
 local EconomyConfig = require(Shared:WaitForChild("config"):WaitForChild("EconomyConfig"))
-local Overhaul72Config = require(Shared:WaitForChild("config"):WaitForChild("Overhaul72Config"))
 local Remotes = require(Shared:WaitForChild("network"):WaitForChild("Remotes"))
 local Trove = require(Shared:WaitForChild("utils"):WaitForChild("Trove"))
 
+local ContextOfferService = require(script.Parent:WaitForChild("ContextOfferService"))
 local PlayerDataService = require(script.Parent:WaitForChild("PlayerDataService"))
 local SecurityAudit = require(script.Parent:WaitForChild("SecurityAudit"))
 
@@ -65,7 +65,6 @@ local _podLimiter = SecurityAudit.createLimiter("ZoneExtractionPod", 2, 1.0)
 
 local _volatileCash: { [Player]: number } = {}
 local _playerZoneId: { [Player]: string } = {}
-local _lastKoOfferAt: { [Player]: number } = {}
 local _playerTroves: { [Player]: Trove.Trove } = {}
 local _charTroves: { [Player]: Trove.Trove } = {}
 local _tankTroves: { [Player]: Trove.Trove } = {}
@@ -212,6 +211,9 @@ local function _onPlayerDied(player: Player): ()
 	local remaining = math.max(0, current - lost)
 	_volatileCash[player] = remaining
 	_syncTankVisual(player)
+	-- Overhaul 73: Verlust fuer fairen EmergencySaveLoot-Refund merken (Attribute, 0 Persistenz)
+	player:SetAttribute("KoLastLossCash", lost)
+	player:SetAttribute("KoLastLossAt", os.time())
 
 	PlayerDataService.sendToast(
 		player,
@@ -223,9 +225,8 @@ local function _onPlayerDied(player: Player): ()
 	)
 
 	-- Overhaul 72: kontextuelles Emergency-Save-Loot-Offer nur bei echtem Verlust (lost > 0), nie bei Join
-	local now = os.clock()
-	if now - (_lastKoOfferAt[player] or -math.huge) >= Overhaul72Config.KO_OFFER_COOLDOWN_SEC then
-		_lastKoOfferAt[player] = now
+	-- O73: globale Offer-Fairness (1 Offer/90 s, Join-Grace, Boss-Telegraph) via ContextOfferService
+	if ContextOfferService.tryReserve(player) then
 		local offer: Remotes.KoLossOfferPayload = {
 			lostCash = lost,
 			expiresIn = 8,
@@ -303,7 +304,10 @@ local function _cleanupPlayer(player: Player): ()
 	_volatileCash[player] = nil
 	_playerZoneId[player] = nil
 	_podLimiter.clear(player)
-	_lastKoOfferAt[player] = nil
+	if player.Parent then
+		player:SetAttribute("KoLastLossCash", nil)
+		player:SetAttribute("KoLastLossAt", nil)
+	end
 end
 
 local function _buildPodFallback(podModel: Model, spec: PodSpec): ()

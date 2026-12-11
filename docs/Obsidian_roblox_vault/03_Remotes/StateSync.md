@@ -24,5 +24,6 @@ source: src/shared/network/Remotes.luau
 - [[GadgetController]] (`OnClientEvent`)
 - [[MainHud]] (`OnClientEvent`)
 - [[MinimapHud]] (`OnClientEvent`)
+- [[Overhaul72Hud]] (`OnClientEvent`)
 - [[TutorialController]] (`OnClientEvent`)
 

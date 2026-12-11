@@ -19,6 +19,8 @@ local GameInfo = require(Shared:WaitForChild("config"):WaitForChild("GameInfo"))
 local Monetization = require(Shared:WaitForChild("config"):WaitForChild("Monetization"))
 local OnboardingConfig = require(Shared:WaitForChild("config"):WaitForChild("OnboardingConfig"))
 local Overhaul72Config = require(Shared:WaitForChild("config"):WaitForChild("Overhaul72Config"))
+local Overhaul73Config = require(Shared:WaitForChild("config"):WaitForChild("Overhaul73Config"))
+local ContextOfferService = require(script.Parent:WaitForChild("ContextOfferService"))
 local Remotes = require(Shared:WaitForChild("network"):WaitForChild("Remotes"))
 local TitanConfig = require(Shared:WaitForChild("config"):WaitForChild("TitanConfig"))
 local Upgrades = require(Shared:WaitForChild("config"):WaitForChild("Upgrades"))
@@ -791,6 +793,14 @@ function AdminTestService.runCombatLoopSmokeTest(player: Player): boolean
 				variant ~= nil and variant:IsA("MaterialVariant"),
 				string.format("MaterialService.%s fehlt oder ist kein MaterialVariant", variantName)
 			)
+			-- O73-Fund: Script-Kontext darf MaterialVariant-Maps nicht lesen (Capability Plugin).
+			-- Dann nur Existenz pruefen; die Map-Inhalte prueft Lune-Check (Asphalt-Whitelist).
+			local canReadMaps = pcall(function()
+				return variant.ColorMap
+			end)
+			if not canReadMaps then
+				continue
+			end
 			assert(
 				type(variant.ColorMap) == "string" and #variant.ColorMap > 0,
 				string.format("%s.ColorMap ist leer", variantName)
@@ -1420,6 +1430,70 @@ function AdminTestService.runCombatLoopSmokeTest(player: Player): boolean
 		local auditModels = WorldPerfAuditService.run()
 		assert(auditModels >= 0, "WorldPerfAuditService.run fehlgeschlagen")
 		assert(Remotes.get("KoLossOffer") ~= nil, "KoLossOffer remote missing")
+
+		-- O73: Cut-Cap, Refund, Anti-Repeat-Pitch, Landing-Remote (0 DataStore-Writes)
+		assert(
+			Overhaul73Config.computeCutDamageCap(10) == 10 * Overhaul73Config.CUT_MULT_CAP,
+			"Cut-Cap"
+		)
+		assert(Overhaul73Config.computeRefund(0) == 0, "Refund(0) ~= 0")
+		assert(Overhaul73Config.computeRefund(10000) == Overhaul73Config.REFUND_MAX, "Refund-Max")
+		assert(Overhaul73Config.computeRefund(10) == Overhaul73Config.REFUND_MIN, "Refund-Min")
+		local lastPitch = 0
+		for _ = 1, 40 do
+			local p = Overhaul72Config.randomPitch(1)
+			assert(p >= 0.92 and p <= 1.08, "randomPitch Range")
+			assert(math.abs(p - lastPitch) >= 0.0149 or lastPitch == 0, "Pitch-Anti-Repeat")
+			lastPitch = p
+		end
+		assert(Remotes.get("CatapultLandFx") ~= nil, "CatapultLandFx remote missing")
+
+		-- O73 Saeule 4-6: Auto-Haul-Auswahl, Party-Check, Offer-Remotes (0 DataStore-Writes)
+		local haulItems = {
+			{ value = 10, isCore = false },
+			{ value = 100, isCore = true },
+			{ value = 30, isCore = false },
+			{ value = 60, isCore = false },
+		}
+		local haulIdx, haulSum =
+			Overhaul73Config.selectHaulItems(haulItems, Overhaul73Config.AUTOHAUL_PCT)
+		assert(#haulIdx == 1 and haulIdx[1] == 1 and haulSum == 10, "Auto-Haul Auswahl")
+		for _, idx in ipairs(haulIdx) do
+			assert(not haulItems[idx].isCore, "Auto-Haul darf nie Cores liefern")
+		end
+		local coreOnlyIdx = Overhaul73Config.selectHaulItems({ { value = 500, isCore = true } }, 1)
+		assert(#coreOnlyIdx == 0, "Core-only Haul muss leer sein")
+		assert(
+			Overhaul73Config.isSameParty("p1", "p1") and not Overhaul73Config.isSameParty("", ""),
+			"isSameParty"
+		)
+		assert(not Overhaul73Config.isSameParty(nil, nil), "isSameParty nil")
+		assert(
+			ContextOfferService.hasPassDef("DoubleCarrySpeed"),
+			"Offer-Pass fehlt in Monetization"
+		)
+		for _, remoteName in ipairs({ "DroneHaulFx", "ContextOffer", "DuoChallengeSync" }) do
+			assert(Remotes.get(remoteName) ~= nil, remoteName .. " remote missing")
+		end
+
+		-- O73 Saeule 7-9: Audio-Mix-Hierarchie, Duck-Faktor, Perf-Budgets (0 DataStore-Writes)
+		local mix = Overhaul73Config.AUDIO_MIX
+		assert(
+			mix.Boss > mix.Hit
+				and mix.Hit > mix.Pickup
+				and mix.Pickup > mix.UI
+				and mix.UI > mix.Ambient,
+			"AUDIO_MIX Hierarchie"
+		)
+		assert(
+			Overhaul73Config.AUDIO_DUCK_MULT > 0 and Overhaul73Config.AUDIO_DUCK_MULT < 1,
+			"AUDIO_DUCK_MULT"
+		)
+		local measuredTotal = WorldPerfAuditService.measure()
+		assert(
+			measuredTotal > 0 and Workspace:GetAttribute("PerfAuditTotalParts") == measuredTotal,
+			"Perf-Measure"
+		)
 	end)
 
 	if not ok then
@@ -1462,6 +1536,7 @@ function AdminTestService.runCombatLoopSmokeTest(player: Player): boolean
 	print("O70_SMOKE_PASS")
 	print("O71_SMOKE_PASS")
 	print("O72_SMOKE_PASS")
+	print("O73_SMOKE_PASS")
 	return true
 end
 

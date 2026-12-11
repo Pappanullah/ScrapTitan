@@ -23,7 +23,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "powershell -NoProfile -ExecutionPolicy Bypass -File C:\\Dev\\Roblox\\ScrapTitan\\tools\\claude_post_edit_hook.ps1"
+            "command": "powershell -NoProfile -ExecutionPolicy Bypass -File C:/Dev/Roblox/ScrapTitan/tools/claude_post_edit_hook.ps1"
           }
         ]
       }
@@ -33,7 +33,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "powershell -NoProfile -ExecutionPolicy Bypass -File C:\\Dev\\Roblox\\ScrapTitan\\tools\\claude_stop_gate_hook.ps1"
+            "command": "powershell -NoProfile -ExecutionPolicy Bypass -File C:/Dev/Roblox/ScrapTitan/tools/claude_stop_gate_hook.ps1"
           }
         ]
       }

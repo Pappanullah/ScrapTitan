@@ -3,14 +3,14 @@ tags: [service, server]
 layer: server
 status: active
 source: src/server/services/PlayerDataService.luau
-loc: 509
+loc: 527
 security_audit: false
 player_removing_cleanup: true
 ---
 
 # PlayerDataService
 
-> **Layer:** Server Service | **Source:** `src/server/services/PlayerDataService.luau` | **LOC:** 509 | **Dashboard:** [[00_Dashboard]]
+> **Layer:** Server Service | **Source:** `src/server/services/PlayerDataService.luau` | **LOC:** 527 | **Dashboard:** [[00_Dashboard]]
 
 ## Security & Lifecycle
 
@@ -23,6 +23,7 @@ player_removing_cleanup: true
 - [[DataService]]
 - [[GadgetConfig]]
 - [[Monetization]]
+- [[Overhaul72Config]]
 - `Remotes`
 - [[SeasonPassConfig]]
 - [[TitanConfig]]
@@ -37,7 +38,9 @@ player_removing_cleanup: true
 - [[BossRushService]]
 - [[BountyService]]
 - [[CarryService]]
+- [[CatapultService]]
 - [[CompanionDroneService]]
+- [[ContextOfferService]]
 - [[ContractService]]
 - [[CoreAlarmService]]
 - [[CraftingService]]
@@ -50,6 +53,7 @@ player_removing_cleanup: true
 - [[DockTrophyService]]
 - [[DockVisualProgressionService]]
 - [[DroneFusionService]]
+- [[DuoChallengeService]]
 - [[EmoteService]]
 - [[ExoCutterVisualService]]
 - [[ExoVisualService]]
@@ -73,6 +77,7 @@ player_removing_cleanup: true
 - [[ServerOverdriveService]]
 - [[SkillTreeService]]
 - [[SupplyDropService]]
+- [[TitanCannonService]]
 - [[TitanShieldService]]
 - [[TitanSpawnerService]]
 - [[ToolVisualService]]
@@ -121,6 +126,7 @@ player_removing_cleanup: true
 - `PlayerDataService.setUpgradeLevel()`
 - `PlayerDataService.persistSocketCore()`
 - `PlayerDataService.getCarriedWeight()`
+- `PlayerDataService.getCarriedValue()`
 - `PlayerDataService.getMaxWeight()`
 - `PlayerDataService.isCarryingCore()`
 - `PlayerDataService.isDockShieldActive()`

@@ -4592,6 +4592,7 @@ function MainHud.init(
 	settingsStroke.Transparency = 0.25
 	settingsStroke.Parent = settingsBtn
 	UiTheme.addButtonJuice(settingsBtn)
+	UiTheme.addIconJump(settingsBtn, settingsBtn) -- O73: Settings-Zahnrad huepft (0 neue Locals)
 	settingsBtn.Activated:Connect(function()
 		_openExclusive("Settings")
 	end)

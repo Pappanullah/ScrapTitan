@@ -541,6 +541,28 @@ export type KoLossOfferPayload = {
 	expiresIn: number,
 }
 
+export type DroneHaulFxPayload = {
+	amount: number,
+	itemCount: number,
+}
+
+export type ContextOfferPayload = {
+	kind: string,
+	title: string,
+	sub: string,
+	productKind: string?, -- "pass" | "product" | nil (reiner Hinweis)
+	productKey: string?,
+	expiresIn: number,
+}
+
+export type DuoChallengeSyncPayload = {
+	active: boolean,
+	progress: number,
+	target: number,
+	partnerName: string,
+	remaining: number,
+}
+
 local REMOTE_NAMES: { string } = {
 	"CutBreakGroup",
 	"PickupScrap",
@@ -633,9 +655,13 @@ local REMOTE_NAMES: { string } = {
 	"ServerBountySync",
 	"SquadLinkFx",
 	"CatapultLaunchFx",
+	"CatapultLandFx",
 	"TitanCannonState",
 	"FriendCoopBonusSync",
 	"KoLossOffer",
+	"DroneHaulFx",
+	"ContextOffer",
+	"DuoChallengeSync",
 }
 
 local Remotes = {}

@@ -3,14 +3,14 @@ tags: [service, server]
 layer: server
 status: active
 source: src/server/services/SalvageService.luau
-loc: 1464
+loc: 1474
 security_audit: true
 player_removing_cleanup: true
 ---
 
 # SalvageService
 
-> **Layer:** Server Service | **Source:** `src/server/services/SalvageService.luau` | **LOC:** 1464 | **Dashboard:** [[00_Dashboard]]
+> **Layer:** Server Service | **Source:** `src/server/services/SalvageService.luau` | **LOC:** 1474 | **Dashboard:** [[00_Dashboard]]
 
 ## Security & Lifecycle
 
@@ -25,13 +25,16 @@ player_removing_cleanup: true
 - [[CoopExtractionService]]
 - [[CrawlerAiService]]
 - [[CrewService]]
+- [[DuoChallengeService]]
 - [[FinisherChainService]]
+- [[Overhaul73Config]]
 - [[OverloadPhaseService]]
 - [[PlayerDataService]]
 - [[QuestService]]
 - [[RaidRewardService]]
 - `Remotes`
 - [[SecurityAudit]]
+- [[TitanCannonService]]
 - [[TitanConfig]]
 - [[TitanShieldService]]
 - [[TitanSpawnerService]]

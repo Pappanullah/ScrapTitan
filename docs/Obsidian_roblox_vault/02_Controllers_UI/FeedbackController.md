@@ -3,16 +3,17 @@ tags: [client, controller]
 layer: client
 status: active
 source: src/client/controllers/FeedbackController.luau
-loc: 662
+loc: 688
 ---
 
 # FeedbackController
 
-> **Layer:** Client Controller | **Source:** `src/client/controllers/FeedbackController.luau` | **LOC:** 662 | **Dashboard:** [[00_Dashboard]]
+> **Layer:** Client Controller | **Source:** `src/client/controllers/FeedbackController.luau` | **LOC:** 688 | **Dashboard:** [[00_Dashboard]]
 
 ## Dependencies (`require`)
 
 - [[AsphaltAudioAssets]]
+- [[Overhaul72Config]]
 - `Remotes`
 - [[Sounds]]
 
@@ -51,6 +52,7 @@ loc: 662
 - `FeedbackController.setVolumeMultiplier()`
 - `FeedbackController.getVolumeMultiplier()`
 - `FeedbackController.playSfx()`
+- `FeedbackController.playCatapultLaunch()`
 - `FeedbackController.impactPunch()`
 - `FeedbackController.playComboHitSfx()`
 - `FeedbackController.playOrbPickupChime()`

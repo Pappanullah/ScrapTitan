@@ -55,6 +55,13 @@
 - `33/33` Smoke-Flags
 - `SCHEMA_VERSION = 6`
 
+## 4b. Overhaul 73 Ergaenzungen (Stand: lokal + Live-Smoke gruen, Version bleibt `rc1`)
+- `140` `.luau`-Dateien, `23/23` Lune-Checks, `35` Smoke-Flags (live in Studio verifiziert)
+- Offers laufen ohne Produkt-ID als "DEV PREVIEW": **IDs in `Monetization.luau` eintragen** (`DoubleCarrySpeed`, `EmergencySaveLoot`)
+- **5 Thumbnail-Varianten (A/B-Test, je 7 Tage / min. 1000 Impressions):** (A) Titan-Kanone goldener Beam, (B) Katapult-Flug ueber den Pit, (C) Squad vor Boss-Telegraph, (D) Loot-Haul mit Drohne, (E) K.O.-Moment mit Volatile-Cargo-Explosion
+- **Funnel-Plan:** Join -> FirstCut (Ziel < 30 s) -> FirstPickup -> FirstBank -> FirstUpgrade -> Session 2 (D1); Metriken ueber vorhandene `AnalyticsService`-Onboarding-Steps und `LogCustomEvent("FriendCoopJoin")`
+- Vor Publish noch messen: MicroProfiler (Hub/Pit/Boss-Phase 3), Mobile + Netzwerk-Simulation, 2-Client-Duo-Test
+
 ## 5. Pre-Publish
 - [ ] DataStore-/API-Access im Creator Hub aktivieren
 - [ ] Gamepass-/DevProduct-IDs in `Monetization.luau` eintragen

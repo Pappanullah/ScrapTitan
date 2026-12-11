@@ -3,12 +3,12 @@ tags: [client, ui]
 layer: client
 status: active
 source: src/client/ui/QuestAndCodesModal.luau
-loc: 491
+loc: 505
 ---
 
 # QuestAndCodesModal
 
-> **Layer:** Client UI Module | **Source:** `src/client/ui/QuestAndCodesModal.luau` | **LOC:** 491 | **Dashboard:** [[00_Dashboard]]
+> **Layer:** Client UI Module | **Source:** `src/client/ui/QuestAndCodesModal.luau` | **LOC:** 505 | **Dashboard:** [[00_Dashboard]]
 
 ## Dependencies (`require`)
 

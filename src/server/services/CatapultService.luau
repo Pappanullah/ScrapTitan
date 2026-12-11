@@ -9,6 +9,7 @@ local Workspace = game:GetService("Workspace")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Overhaul72Config = require(Shared:WaitForChild("config"):WaitForChild("Overhaul72Config"))
+local Overhaul73Config = require(Shared:WaitForChild("config"):WaitForChild("Overhaul73Config"))
 local Remotes = require(Shared:WaitForChild("network"):WaitForChild("Remotes"))
 
 local PlayerDataService = require(script.Parent:WaitForChild("PlayerDataService"))
@@ -20,6 +21,7 @@ local ACCENT = Color3.fromRGB(255, 165, 48)
 
 local _cooldowns: { [Player]: number } = {}
 local _promptLimiter = SecurityAudit.createLimiter("CatapultLaunch", 2, 0.5)
+local _dwelling: { [Player]: boolean } = {}
 local _root: Model? = nil
 
 local function _makePart(
@@ -102,6 +104,19 @@ local function _tryLaunch(player: Player): boolean
 		flightTime = flight,
 	}
 	Remotes.get("CatapultLaunchFx"):FireClient(player, payload)
+
+	-- O73: Landing-Feedback nach Flugzeit (Position = tatsaechliche HRP-Position)
+	task.delay(flight + Overhaul73Config.CATAPULT_LAND_FX_DELAY_SEC, function()
+		local stillAlive, landHrp = SecurityAudit.isAlive(player)
+		if player.Parent and stillAlive and landHrp then
+			local landPayload: Remotes.CatapultLaunchFxPayload = {
+				origin = landHrp.Position,
+				target = landHrp.Position,
+				flightTime = 0,
+			}
+			Remotes.get("CatapultLandFx"):FireClient(player, landPayload)
+		end
+	end)
 	return true
 end
 
@@ -195,16 +210,35 @@ local function _buildCatapult(): ()
 		_tryLaunch(player)
 	end)
 
-	-- Touch-Pad (Mobile): Beruehrung loest denselben validierten Pfad aus
+	-- Touch-Pad: nur nach kurzer Stehzeit (O73: kein Auto-Launch beim Vorbeilaufen)
 	pad.Touched:Connect(function(hit: BasePart)
 		local character = hit.Parent
 		if not character then
 			return
 		end
 		local player = Players:GetPlayerFromCharacter(character)
-		if player then
-			_tryLaunch(player)
+		if not player or _dwelling[player] then
+			return
 		end
+		_dwelling[player] = true
+		task.delay(Overhaul73Config.CATAPULT_DWELL_SEC, function()
+			_dwelling[player] = nil
+			if not player.Parent then
+				return
+			end
+			local alive, hrp = SecurityAudit.isAlive(player)
+			if not alive or not hrp then
+				return
+			end
+			local planar = Vector3.new(
+				hrp.Position.X - Overhaul72Config.CATAPULT_PAD_POS.X,
+				0,
+				hrp.Position.Z - Overhaul72Config.CATAPULT_PAD_POS.Z
+			).Magnitude
+			if planar <= Overhaul73Config.CATAPULT_DWELL_RADIUS then
+				_tryLaunch(player)
+			end
+		end)
 	end)
 
 	local billboard = Instance.new("BillboardGui")
@@ -258,6 +292,7 @@ function CatapultService.init(): ()
 	_buildCatapult()
 	Players.PlayerRemoving:Connect(function(player: Player)
 		_cooldowns[player] = nil
+		_dwelling[player] = nil
 		_promptLimiter.clear(player)
 	end)
 end

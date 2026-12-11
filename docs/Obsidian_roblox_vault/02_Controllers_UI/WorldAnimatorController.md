@@ -3,12 +3,12 @@ tags: [client, controller]
 layer: client
 status: active
 source: src/client/controllers/WorldAnimatorController.luau
-loc: 233
+loc: 248
 ---
 
 # WorldAnimatorController
 
-> **Layer:** Client Controller | **Source:** `src/client/controllers/WorldAnimatorController.luau` | **LOC:** 233 | **Dashboard:** [[00_Dashboard]]
+> **Layer:** Client Controller | **Source:** `src/client/controllers/WorldAnimatorController.luau` | **LOC:** 248 | **Dashboard:** [[00_Dashboard]]
 
 ## Dependencies (`require`)
 

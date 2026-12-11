@@ -3,12 +3,12 @@ tags: [client, ui]
 layer: client
 status: active
 source: src/client/ui/MainHud.luau
-loc: 7434
+loc: 7436
 ---
 
 # MainHud
 
-> **Layer:** Client UI Module | **Source:** `src/client/ui/MainHud.luau` | **LOC:** 7434 | **Dashboard:** [[00_Dashboard]]
+> **Layer:** Client UI Module | **Source:** `src/client/ui/MainHud.luau` | **LOC:** 7436 | **Dashboard:** [[00_Dashboard]]
 
 ## Dependencies (`require`)
 
@@ -23,6 +23,7 @@ loc: 7434
 - [[GadgetConfig]]
 - [[IndexModal]]
 - [[MinimapHud]]
+- [[Overhaul72Hud]]
 - [[QuestAndCodesModal]]
 - `Remotes`
 - [[SeasonPassConfig]]

@@ -1265,6 +1265,109 @@ do
 	end
 end
 
+do
+	local checkName = "23. O73 Live-Haertung (Cut-Cap, Refund, Catapult-Dwell, Perf-Audit-Fix)"
+	local problems: { string } = {}
+
+	local configPath = "src/shared/config/Overhaul73Config.luau"
+	if not fs.isFile(configPath) then
+		table.insert(problems, "Missing " .. configPath)
+	else
+		local cfg = fs.readFile(configPath)
+		if string.match(cfg, "^([^\r\n]*)") ~= "--!strict" then
+			table.insert(problems, configPath .. " missing --!strict")
+		end
+		for _, needle in ipairs({ "CUT_MULT_CAP", "REFUND_PCT", "CATAPULT_DWELL_SEC" }) do
+			if string.find(cfg, needle, 1, true) == nil then
+				table.insert(problems, "Overhaul73Config missing " .. needle)
+			end
+		end
+	end
+
+	local salvagePath = "src/server/services/SalvageService.luau"
+	if
+		fs.isFile(salvagePath)
+		and string.find(fs.readFile(salvagePath), "computeCutDamageCap", 1, true) == nil
+	then
+		table.insert(problems, "SalvageService missing Cut-Cap")
+	end
+
+	local auditPath = "src/server/services/WorldPerfAuditService.luau"
+	if fs.isFile(auditPath) then
+		local audit = fs.readFile(auditPath)
+		if string.find(audit, "CollisionFidelity =", 1, true) ~= nil then
+			table.insert(problems, "WorldPerfAuditService writes CollisionFidelity (runtime error)")
+		end
+	end
+
+	for _, newFile in ipairs({
+		"src/server/services/ContextOfferService.luau",
+		"src/server/services/DuoChallengeService.luau",
+		"src/client/ui/ContextOfferHud.luau",
+	}) do
+		if not fs.isFile(newFile) then
+			table.insert(problems, "Missing " .. newFile)
+		elseif string.match(fs.readFile(newFile), "^([^\r\n]*)") ~= "--!strict" then
+			table.insert(problems, newFile .. " missing --!strict")
+		end
+	end
+	for _, uiFile in ipairs({ "src/client/ui/ChipStack.luau" }) do
+		if not fs.isFile(uiFile) then
+			table.insert(problems, "Missing " .. uiFile)
+		elseif string.match(fs.readFile(uiFile), "^([^\r\n]*)") ~= "--!strict" then
+			table.insert(problems, uiFile .. " missing --!strict")
+		end
+	end
+	local audioSrc = "src/client/controllers/AudioEngineController.luau"
+	if
+		fs.isFile(audioSrc)
+		and string.find(fs.readFile(audioSrc), "duckAmbient", 1, true) == nil
+	then
+		table.insert(problems, "AudioEngineController missing duckAmbient")
+	end
+	local droneSrc = "src/server/services/CompanionDroneService.luau"
+	if
+		fs.isFile(droneSrc)
+		and string.find(fs.readFile(droneSrc), "withTransferLock", 1, true) == nil
+	then
+		table.insert(problems, "CompanionDroneService Auto-Haul ohne withTransferLock")
+	end
+	for _, remoteName in ipairs({ "DroneHaulFx", "ContextOffer", "DuoChallengeSync" }) do
+		local remotesFile = "src/shared/network/Remotes.luau"
+		if
+			fs.isFile(remotesFile)
+			and string.find(fs.readFile(remotesFile), '"' .. remoteName .. '"', 1, true) == nil
+		then
+			table.insert(problems, "Remotes.luau missing " .. remoteName)
+		end
+	end
+
+	local adminPath = "src/server/services/AdminTestService.luau"
+	if
+		fs.isFile(adminPath)
+		and string.find(fs.readFile(adminPath), "O73_SMOKE_PASS", 1, true) == nil
+	then
+		table.insert(problems, "AdminTestService.luau missing O73_SMOKE_PASS")
+	end
+
+	local remotesPath = "src/shared/network/Remotes.luau"
+	if
+		fs.isFile(remotesPath)
+		and string.find(fs.readFile(remotesPath), '"CatapultLandFx"', 1, true) == nil
+	then
+		table.insert(problems, "Remotes.luau missing CatapultLandFx")
+	end
+
+	if #problems > 0 then
+		recordFail(checkName, table.concat(problems, "; "))
+	else
+		recordPass(
+			checkName,
+			"Overhaul73Config strict, Cut-Cap wired, no CollisionFidelity write, O73 smoke present"
+		)
+	end
+end
+
 stdio.write(string.format("\nSummary:%d passed, %d failed\n", passed, failed))
 if failed > 0 then
 	process.exit(1)

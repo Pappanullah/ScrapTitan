@@ -26,12 +26,14 @@ local TAG_TURBINE_RING = "AnimTurbineRing"
 local TAG_MAGMA_CASCADE = "AnimMagmaCascade"
 local TAG_ABYSSAL_CRYSTAL = "AnimAbyssalCrystal"
 local TAG_WARNING_BEACON = "AnimWarningBeacon"
+local TAG_CANNON_DROP = "AnimTitanCannonDrop"
 
 local ALL_TAGS = {
 	TAG_TURBINE_RING,
 	TAG_MAGMA_CASCADE,
 	TAG_ABYSSAL_CRYSTAL,
 	TAG_WARNING_BEACON,
+	TAG_CANNON_DROP,
 }
 
 local _entriesByTag: { [string]: { [Instance]: AnimatedEntry } } = {
@@ -39,6 +41,7 @@ local _entriesByTag: { [string]: { [Instance]: AnimatedEntry } } = {
 	[TAG_MAGMA_CASCADE] = {},
 	[TAG_ABYSSAL_CRYSTAL] = {},
 	[TAG_WARNING_BEACON] = {},
+	[TAG_CANNON_DROP] = {},
 }
 
 local _initialized = false
@@ -152,6 +155,18 @@ local function _stepAnimation(dt: number): ()
 			local spin = _elapsed * 0.85 + entry.phase
 			local targetCF = CFrame.new(0, bobY, 0) * entry.restCF * CFrame.Angles(0, spin, 0)
 			_applyTransform(entry, targetCF)
+		end
+	end
+
+	-- O73: Titan-Cannon-Drop schwebt und rotiert (Bob/Spin, nur Client)
+	for _, entry in pairs(_entriesByTag[TAG_CANNON_DROP]) do
+		if entry.instance.Parent then
+			local bobY = math.sin(_elapsed * 2.6 + entry.phase) * 0.5
+			local spin = _elapsed * 1.4 + entry.phase
+			_applyTransform(
+				entry,
+				CFrame.new(0, bobY, 0) * entry.restCF * CFrame.Angles(0, spin, 0)
+			)
 		end
 	end
 
