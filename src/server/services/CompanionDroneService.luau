@@ -325,17 +325,20 @@ local function _trySupportLaserTick(player: Player, hrp: BasePart): ()
 	end
 	_lastLaserTickAt[player] = now
 
-	local spec = _getTierVisualSpec(tier)
-	local ok, beamRemote = pcall(Remotes.getEvent, "CutterBeamFx")
-	if ok and beamRemote and beamRemote:IsA("RemoteEvent") then
-		beamRemote:FireAllClients({
-			cutterPlayer = player,
-			targetPos = targetPos,
-			beamColor = spec.color,
-			tier = tier,
-			isCrit = (tier >= 4),
-		})
+	local drone = _drones[player]
+	if not drone or not drone.Parent then
+		return
 	end
+
+	local spec = _getTierVisualSpec(tier)
+	Remotes.get("CutterBeamFx"):FireAllClients({
+		cutterPlayer = player,
+		targetPos = targetPos,
+		beamColor = spec.color,
+		tier = tier,
+		isCrit = (tier >= 4),
+		drone = drone,
+	})
 end
 
 local function _watchPlayerTier(player: Player): ()
@@ -382,15 +385,12 @@ function CompanionDroneService.init(): ()
 		_lastAutoHaulToastAt[player] = nil
 	end)
 
-	local okCut, cutRemote = pcall(Remotes.getEvent, "CutBreakGroup")
-	if okCut and cutRemote and cutRemote:IsA("RemoteEvent") then
-		_cutConn = cutRemote.OnServerEvent:Connect(function(player: Player, targetPart: unknown)
-			if typeof(targetPart) == "Instance" and targetPart:IsA("BasePart") then
-				_lastCutAt[player] = os.clock()
-				_lastCutPos[player] = targetPart.Position
-			end
-		end)
-	end
+	_cutConn = Remotes.get("CutBreakGroup").OnServerEvent:Connect(function(player: Player, targetPart: unknown)
+		if typeof(targetPart) == "Instance" and targetPart:IsA("BasePart") then
+			_lastCutAt[player] = os.clock()
+			_lastCutPos[player] = targetPart.Position
+		end
+	end)
 
 	_heartbeatConn = RunService.Heartbeat:Connect(function(dt: number)
 		local t = os.clock()

@@ -464,6 +464,7 @@ export type CutterBeamFxPayload = {
 	tier: number,
 	isCrit: boolean?,
 	golden: boolean?,
+	drone: BasePart?, -- gesetzt: Strahl der Helfer-Drohne statt des Werkzeugs
 }
 
 export type DroneFusionFxPayload = {

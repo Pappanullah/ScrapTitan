@@ -9101,13 +9101,15 @@ end)(); -- Overhaul 61/62: CutterBeamFx (MAX_CUTTER_BEAMS = 12)
 	end
 
 	local function _handleCutterBeamFx(payload: unknown): ()
-		if require(game:GetService("ReplicatedStorage").Shared.config.FeatureFlags).NEW_CUT then
-			return
-		end
 		if type(payload) ~= "table" then
 			return
 		end
 		local data = payload :: { [string]: any }
+		local drone = if typeof(data.drone) == "Instance" and data.drone:IsA("BasePart") then data.drone else nil
+		-- Den eigenen Schneidstrahl zeichnet NEW_CUT selbst, den Drohnenstrahl nicht
+		if not drone and require(game:GetService("ReplicatedStorage").Shared.config.FeatureFlags).NEW_CUT then
+			return
+		end
 		local cutterPlayer = data.cutterPlayer
 		local targetPos = data.targetPos
 		if typeof(cutterPlayer) ~= "Instance" or not cutterPlayer:IsA("Player") then
@@ -9127,7 +9129,18 @@ end)(); -- Overhaul 61/62: CutterBeamFx (MAX_CUTTER_BEAMS = 12)
 
 		local folder = _ensureVfxFolder()
 		local entry = _getBeamEntry()
-		local att0 = _resolveNozzleAttachment(cutterPlayer)
+		local att0: Attachment?
+		if drone then
+			local nozzle = drone:FindFirstChild("BeamNozzle") :: Attachment?
+			if not nozzle then
+				nozzle = Instance.new("Attachment")
+				nozzle.Name = "BeamNozzle"
+				nozzle.Parent = drone
+			end
+			att0 = nozzle
+		else
+			att0 = _resolveNozzleAttachment(cutterPlayer)
+		end
 
 		entry.active = true
 		entry.elapsed = 0
@@ -9160,7 +9173,7 @@ end)(); -- Overhaul 61/62: CutterBeamFx (MAX_CUTTER_BEAMS = 12)
 		entry.sparks.Color = ColorSequence.new(Color3.new(1, 1, 1), beamColor)
 		entry.sparks:Emit(if lowVfx then 6 elseif isCrit then 18 else 11)
 
-		if cutterPlayer == _localPlayer then
+		if cutterPlayer == _localPlayer and not drone then
 			_triggerFovKick()
 		end
 

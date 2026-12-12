@@ -108,7 +108,7 @@ local function _restoreTier(player: Player): ()
 end
 
 local function _fireOptionalRemote(remoteName: string, payload: any): ()
-	local ok, remote = pcall(Remotes.getEvent, remoteName)
+	local ok, remote = pcall(Remotes.get, remoteName)
 	if ok and remote and remote:IsA("RemoteEvent") then
 		remote:FireAllClients(payload)
 	end

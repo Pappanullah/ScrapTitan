@@ -74,7 +74,7 @@ local function _getCurrentTier(): number
 end
 
 local function _getRequestRemote(): RemoteEvent?
-	local ok, remote = pcall(Remotes.getEvent, "RequestDroneFusion")
+	local ok, remote = pcall(Remotes.get, "RequestDroneFusion")
 	if ok and remote and remote:IsA("RemoteEvent") then
 		return remote
 	end
@@ -279,7 +279,7 @@ function DroneFusionModal.create(parent: Instance): { shell: UiTheme.ModalHandle
 
 	trove:Connect(_localPlayer:GetAttributeChangedSignal("DroneFusionTier"), _refresh)
 
-	local okFx, fxRemote = pcall(Remotes.getEvent, "DroneFusionFx")
+	local okFx, fxRemote = pcall(Remotes.get, "DroneFusionFx")
 	if okFx and fxRemote and fxRemote:IsA("RemoteEvent") then
 		trove:Connect(fxRemote.OnClientEvent, function(payload: any)
 			if type(payload) == "table" and payload.player == _localPlayer then
