@@ -11,6 +11,7 @@ export type CarriedItem = {
 	passiveCashPerSec: number,
 	mutationId: string?,
 	mutationColor: Color3?,
+	fused: boolean?,
 }
 
 export type QuestStatus = {

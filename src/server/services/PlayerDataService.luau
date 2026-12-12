@@ -118,7 +118,8 @@ function PlayerDataService.ensureSession(player: Player): PlayerSession
 		session.profile.lastVisitDay = today
 		session.profile.visitCount += 1
 	end
-	if not _sessions[player] then
+	-- wer waehrend des Ladens gegangen ist, bekommt keine Sitzung mehr
+	if not _sessions[player] and player.Parent == Players then
 		_sessions[player] = session
 	end
 	_loadingSessions[player] = nil

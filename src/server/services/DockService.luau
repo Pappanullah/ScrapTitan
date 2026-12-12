@@ -1089,6 +1089,24 @@ function DockService.refreshBonusSocket(player: Player): ()
 	DockVisualProgressionService.refreshPlayerHangar(player)
 end
 
+-- Legt einen Kern in den ersten freien Sockel; false, wenn keiner frei ist
+function DockService.storeCore(player: Player, core: CarryService.CarriedItem): boolean
+	local session = PlayerDataService.get(player)
+	local dock = session and _docks[session.dockIndex]
+	if not session or not dock then
+		return false
+	end
+	for index = 1, TitanConfig.SOCKET_COUNT do
+		if not session.socketCores[index] then
+			PlayerDataService.persistSocketCore(player, index, core)
+			_refreshSocketVisual(dock, index, player)
+			DockVisualProgressionService.refreshPlayerHangar(player)
+			return true
+		end
+	end
+	return false
+end
+
 function DockService.refreshDockShieldVisual(player: Player): ()
 	for _, dock in ipairs(_docks) do
 		if dock.owner == player then
@@ -1125,8 +1143,16 @@ end
 
 local function _assignDock(player: Player): ()
 	local session = PlayerDataService.ensureSession(player)
-	if session.dockIndex > 0 then
+	if session.dockIndex > 0 or player.Parent ~= Players then
 		return
+	end
+
+	-- Kerne aus dem Lager (alte Sockel-4-Faelle) zurueck in freie Sockel
+	local stored = session.profile.coreInventory
+	for index = 1, TitanConfig.SOCKET_COUNT do
+		if #stored > 0 and not session.socketCores[index] then
+			PlayerDataService.persistSocketCore(player, index, table.remove(stored))
+		end
 	end
 
 	for _, dock in ipairs(_docks) do

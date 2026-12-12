@@ -184,6 +184,11 @@ local function _processReceipt(receiptInfo: { [string]: any }): Enum.ProductPurc
 		return Enum.ProductPurchaseDecision.PurchaseGranted
 	end
 
+	-- Ohne gelesenen Spielstand waere der Kauf nach dem Verlassen weg: spaeter erneut
+	if not DataService.canPersist(player) then
+		return Enum.ProductPurchaseDecision.NotProcessedYet
+	end
+
 	local productDef = Monetization.findProductById(receiptInfo.ProductId)
 	if not productDef then
 		return Enum.ProductPurchaseDecision.NotProcessedYet
@@ -231,6 +236,7 @@ local function _processReceipt(receiptInfo: { [string]: any }): Enum.ProductPurc
 		local recipient = target or player
 		local recipientSession = PlayerDataService.ensureSession(recipient)
 		recipientSession.profile.ownedPasses[productDef.grantsPass] = true
+		_pendingGiftTarget[player] = nil
 		PlayerDataService.sync(recipient)
 		for _, p in ipairs(Players:GetPlayers()) do
 			PlayerDataService.sendToast(

@@ -3330,7 +3330,12 @@ local function _buildBlackMarketHub(arena: Folder): ()
 		end
 		local targetCore: PlayerDataService.CarriedItem? = nil
 		for _, item in ipairs(session.carriedItems) do
-			if item.isCore then
+			-- jeder Kern darf nur einmal verschmolzen werden
+			if
+				item.isCore
+				and not (item :: any).fused
+				and not string.find(item.name, "[FUSION]", 1, true)
+			then
 				targetCore = item
 				break
 			end
@@ -3353,7 +3358,8 @@ local function _buildBlackMarketHub(arena: Folder): ()
 		end
 		targetCore.passiveCashPerSec = math.ceil(targetCore.passiveCashPerSec * 1.5)
 		targetCore.value = math.ceil(targetCore.value * 1.5)
-		targetCore.mutationColor = Color3.fromRGB(195, 50, 255)
+		targetCore.mutationColor = Color3.fromRGB(195, 50, 255);
+		(targetCore :: any).fused = true
 		if not string.find(targetCore.name, "FUSION") then
 			targetCore.name = "[FUSION] " .. targetCore.name
 		end

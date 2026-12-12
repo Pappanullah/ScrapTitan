@@ -11,6 +11,7 @@ local Remotes = require(Shared:WaitForChild("network"):WaitForChild("Remotes"))
 local AnalyticsService = require(script.Parent:WaitForChild("AnalyticsService"))
 local CarryService = require(script.Parent:WaitForChild("CarryService"))
 local DataService = require(script.Parent:WaitForChild("DataService"))
+local DockService = require(script.Parent:WaitForChild("DockService"))
 local PlayerDataService = require(script.Parent:WaitForChild("PlayerDataService"))
 local SecurityAudit = require(script.Parent:WaitForChild("SecurityAudit"))
 
@@ -48,7 +49,12 @@ function DailyRewardService.init(): ()
 
 		if def.kind == "Cash" then
 			PlayerDataService.addCash(player, def.amount)
-			AnalyticsService.logEconomySource(player, def.amount, "DailyReward", "Day" .. tostring(nextDay))
+			AnalyticsService.logEconomySource(
+				player,
+				def.amount,
+				"DailyReward",
+				"Day" .. tostring(nextDay)
+			)
 		elseif def.kind == "FreeSpins" then
 			session.profile.freeSpins = (session.profile.freeSpins or 0) + def.amount
 		elseif def.kind == "Core" then
@@ -62,10 +68,13 @@ function DailyRewardService.init(): ()
 				mutationId = "Overcharged",
 				mutationColor = Color3.fromRGB(0, 240, 255),
 			}
-			table.insert(session.carriedItems, streakCore)
+			-- direkt ins Dock (wird gespeichert); nur wenn alles voll ist, auf den Ruecken
+			if not DockService.storeCore(player, streakCore) then
+				table.insert(session.carriedItems, streakCore)
+				CarryService.updateCarryVisuals(player)
+				CarryService.recalculateWalkSpeed(player)
+			end
 			session.profile.discoveredIndex["StreakCore_Day7"] = true
-			CarryService.updateCarryVisuals(player)
-			CarryService.recalculateWalkSpeed(player)
 		end
 
 		DataService.savePlayer(player)

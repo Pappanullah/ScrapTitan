@@ -6,6 +6,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local SkillTreeConfig = require(Shared:WaitForChild("config"):WaitForChild("SkillTreeConfig"))
 local Remotes = require(Shared:WaitForChild("network"):WaitForChild("Remotes"))
+local TitanConfig = require(Shared:WaitForChild("config"):WaitForChild("TitanConfig"))
 
 local DataService = require(script.Parent:WaitForChild("DataService"))
 local PlayerDataService = require(script.Parent:WaitForChild("PlayerDataService"))
@@ -37,18 +38,30 @@ function SkillTreeService.init(): ()
 
 		local session = PlayerDataService.ensureSession(player)
 		if session.profile.unlockedSkills[skillId] then
-			PlayerDataService.sendToast(player, "Skill bereits freigeschaltet.", Color3.fromRGB(255, 200, 90))
+			PlayerDataService.sendToast(
+				player,
+				"Skill bereits freigeschaltet.",
+				Color3.fromRGB(255, 200, 90)
+			)
 			return
 		end
 
 		if node.prereq and not session.profile.unlockedSkills[node.prereq] then
-			PlayerDataService.sendToast(player, "Vorheriger Skill im Pfad benoetigt!", Color3.fromRGB(255, 110, 110))
+			PlayerDataService.sendToast(
+				player,
+				"Vorheriger Skill im Pfad benoetigt!",
+				Color3.fromRGB(255, 110, 110)
+			)
 			return
 		end
 
 		local sp = session.profile.skillPoints or 0
 		if sp < node.cost then
-			PlayerDataService.sendToast(player, "Nicht genug Skill-Punkte!", Color3.fromRGB(255, 110, 110))
+			PlayerDataService.sendToast(
+				player,
+				"Nicht genug Skill-Punkte!",
+				Color3.fromRGB(255, 110, 110)
+			)
 			return
 		end
 
@@ -61,7 +74,11 @@ function SkillTreeService.init(): ()
 
 		PlayerDataService.sync(player)
 		DataService.savePlayer(player)
-		PlayerDataService.sendToast(player, "Skill freigeschaltet: " .. node.name, Color3.fromRGB(110, 240, 150))
+		PlayerDataService.sendToast(
+			player,
+			"Skill freigeschaltet: " .. node.name,
+			Color3.fromRGB(110, 240, 150)
+		)
 	end)
 
 	Remotes.get("RespecSkills").OnServerEvent:Connect(function(player: Player)
@@ -70,6 +87,14 @@ function SkillTreeService.init(): ()
 		end
 
 		local session = PlayerDataService.ensureSession(player)
+		if session.socketCores[TitanConfig.SOCKET_COUNT + 1] then
+			PlayerDataService.sendToast(
+				player,
+				"Erst den Kern aus Sockel 4 nehmen.",
+				Color3.fromRGB(255, 200, 90)
+			)
+			return
+		end
 		local refund = 0
 		for skillId, unlocked in pairs(session.profile.unlockedSkills) do
 			if unlocked then
@@ -79,7 +104,11 @@ function SkillTreeService.init(): ()
 		end
 
 		if refund <= 0 then
-			PlayerDataService.sendToast(player, "Keine Skills zum Zuruecksetzen vorhanden.", Color3.fromRGB(255, 200, 90))
+			PlayerDataService.sendToast(
+				player,
+				"Keine Skills zum Zuruecksetzen vorhanden.",
+				Color3.fromRGB(255, 200, 90)
+			)
 			return
 		end
 

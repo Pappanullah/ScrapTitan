@@ -2,6 +2,7 @@
 
 local DataStoreService = game:GetService("DataStoreService")
 local Players = game:GetService("Players")
+local RunService = game:GetService("RunService")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
@@ -53,6 +54,8 @@ export type ProfileData = {
 
 type SessionWrapper = {
 	data: ProfileData,
+	-- false = der alte Stand wurde nie gelesen: dann wird auch nie geschrieben
+	persistent: boolean,
 	save: () -> (),
 	release: () -> (),
 }
@@ -60,6 +63,10 @@ type SessionWrapper = {
 local STORE_NAME = "ScrapTitan_Prod_v1"
 local SCHEMA_VERSION = 6
 local SAVE_MIN_INTERVAL = 6
+local AUTOSAVE_INTERVAL = 60 -- kleiner als die Sperrzeit, haelt die Sperre frisch
+local LOCK_STALE_AFTER = 90
+local LOAD_ATTEMPTS = 4
+local LOAD_RETRY_WAIT = 7
 
 local DataService = {}
 local _sessions: { [Player]: SessionWrapper } = {}
@@ -70,6 +77,7 @@ local _useProfileStore = false
 local _profileStoreObj: any = nil
 local _fallbackStore: DataStore? = nil
 local _apiUnavailable = false
+local _pendingReleases = 0
 
 local function _isApiUnavailableError(err: unknown): boolean
 	local msg = tostring(err)
@@ -134,11 +142,48 @@ local function _createTemplate(): ProfileData
 	}
 end
 
-local function _migrateProfile(raw: { [string]: any }?): ProfileData
+-- DataStores koennen keine Color3 speichern (Kern-Farbe, Relikt-Farbe). Ohne diese Umwandlung
+-- schlug nach dem ersten farbigen Kern jedes weitere Speichern fehl.
+local function _encode(value: any): any
+	if typeof(value) == "Color3" then
+		return { __c3 = { value.R, value.G, value.B } }
+	end
+	if type(value) ~= "table" then
+		return value
+	end
+	local copy = {}
+	for k, v in value do
+		copy[k] = _encode(v)
+	end
+	return copy
+end
+
+local function _decode(value: any): any
+	if type(value) ~= "table" then
+		return value
+	end
+	local c = value.__c3
+	if
+		type(c) == "table"
+		and type(c[1]) == "number"
+		and type(c[2]) == "number"
+		and type(c[3]) == "number"
+	then
+		return Color3.new(c[1], c[2], c[3])
+	end
+	local copy = {}
+	for k, v in value do
+		copy[k] = _decode(v)
+	end
+	return copy
+end
+
+local function _migrateProfile(stored: { [string]: any }?): ProfileData
 	local template = _createTemplate()
-	if type(raw) ~= "table" then
+	if type(stored) ~= "table" then
 		return template
 	end
+	local raw = _decode(stored)
 
 	local data = template
 	if type(raw.cash) == "number" and raw.cash == raw.cash then
@@ -268,7 +313,10 @@ local function _migrateProfile(raw: { [string]: any }?): ProfileData
 	end
 	if type(raw.settings) == "table" then
 		for k, v in pairs(raw.settings) do
-			if type(k) == "string" and (type(v) == "boolean" or type(v) == "number" or type(v) == "string") then
+			if
+				type(k) == "string"
+				and (type(v) == "boolean" or type(v) == "number" or type(v) == "string")
+			then
 				data.settings[k] = v
 			end
 		end
@@ -317,6 +365,7 @@ local function _loadViaProfileStore(player: Player): SessionWrapper?
 
 	return {
 		data = profile.Data :: ProfileData,
+		persistent = true,
 		save = function()
 			profile:Save()
 		end,
@@ -326,25 +375,34 @@ local function _loadViaProfileStore(player: Player): SessionWrapper?
 	}
 end
 
+local function _isForeignLock(old: any, jobId: string): boolean
+	if type(old) ~= "table" or not old._lockJobId or old._lockJobId == jobId then
+		return false
+	end
+	return os.time() - (tonumber(old._lockTime) or 0) < LOCK_STALE_AFTER
+end
+
 local function _loadViaFallbackDataStore(player: Player): SessionWrapper
 	local key = "Player_" .. tostring(player.UserId)
 	local loadedData = _createTemplate()
 	local jobId = if game.JobId ~= "" then game.JobId else "StudioSession"
+	local read = false
 
-	if _fallbackStore and not _apiUnavailable then
+	for attempt = 1, LOAD_ATTEMPTS do
+		if not _fallbackStore or _apiUnavailable then
+			break
+		end
 		local store = _fallbackStore :: DataStore
 		local ok, err = pcall(function()
 			store:UpdateAsync(key, function(old: any)
-				if type(old) == "table" and old._lockJobId and old._lockJobId ~= jobId then
-					local lockAge = os.time() - (tonumber(old._lockTime) or 0)
-					if lockAge < 90 then
-						-- Session-Lock noch aktiv
-						return nil
-					end
+				read = false
+				if _isForeignLock(old, jobId) then
+					return nil
 				end
 				local migrated = _migrateProfile(old)
 				loadedData = migrated
-				local record = table.clone(migrated :: any)
+				read = true
+				local record = _encode(migrated)
 				record._lockJobId = jobId
 				record._lockTime = os.time()
 				return record
@@ -353,42 +411,51 @@ local function _loadViaFallbackDataStore(player: Player): SessionWrapper
 		if not ok then
 			if _isApiUnavailableError(err) then
 				_markApiUnavailable()
-			else
-				warn(
-					string.format(
-						"[DataService/WARN] DataStore unavailable (%s), nutze Memory-Fallback.",
-						tostring(err)
-					)
-				)
+				break
 			end
+			warn(string.format("[DataService] Laden fehlgeschlagen (%s)", tostring(err)))
 		end
+		if read or attempt == LOAD_ATTEMPTS or player.Parent ~= Players then
+			break
+		end
+		task.wait(LOAD_RETRY_WAIT)
 	end
 
+	local released = false
 	local function _flush(unlock: boolean): ()
-		if not _fallbackStore or _apiUnavailable then
+		-- Ohne gelesenen Stand nie schreiben: sonst ueberschreibt ein leeres Profil den echten
+		if not read or released or not _fallbackStore or _apiUnavailable then
 			return
+		end
+		if unlock then
+			released = true
 		end
 		local store = _fallbackStore :: DataStore
 		local ok, err = pcall(function()
-			store:UpdateAsync(key, function()
-				local record = table.clone(loadedData :: any)
-				if unlock then
-					record._lockJobId = nil
-					record._lockTime = nil
-				else
+			store:UpdateAsync(key, function(old: any)
+				if _isForeignLock(old, jobId) then
+					return nil
+				end
+				local record = _encode(loadedData)
+				if not unlock then
 					record._lockJobId = jobId
 					record._lockTime = os.time()
 				end
 				return record
 			end)
 		end)
-		if not ok and _isApiUnavailableError(err) then
-			_markApiUnavailable()
+		if not ok then
+			if _isApiUnavailableError(err) then
+				_markApiUnavailable()
+			else
+				warn(string.format("[DataService] Speichern fehlgeschlagen (%s)", tostring(err)))
+			end
 		end
 	end
 
 	return {
 		data = loadedData,
+		persistent = read,
 		save = function()
 			_flush(false)
 		end,
@@ -414,6 +481,10 @@ function DataService.loadForPlayer(player: Player): ProfileData
 		end
 	end
 
+	if player.Parent ~= Players then
+		return _createTemplate()
+	end
+
 	_loadingPlayers[player] = true
 	local wrapper: SessionWrapper? = nil
 	if _useProfileStore then
@@ -429,9 +500,34 @@ function DataService.loadForPlayer(player: Player): ProfileData
 		wrapper = _loadViaFallbackDataStore(player)
 	end
 
-	_sessions[player] = wrapper :: SessionWrapper
+	local loaded = wrapper :: SessionWrapper
 	_loadingPlayers[player] = nil
-	return (wrapper :: SessionWrapper).data
+	if player.Parent ~= Players then
+		-- waehrend des Ladens gegangen: Sperre gleich wieder freigeben
+		loaded.release()
+		return loaded.data
+	end
+	if
+		not loaded.persistent
+		and not _apiUnavailable
+		and _fallbackStore
+		and not RunService:IsStudio()
+	then
+		player:Kick(
+			"Dein Spielstand ist gerade nicht erreichbar. Bitte in einer Minute neu beitreten."
+		)
+	end
+	_sessions[player] = loaded
+	return loaded.data
+end
+
+-- Darf ein Kauf als gespeichert gelten?
+function DataService.canPersist(player: Player): boolean
+	if RunService:IsStudio() then
+		return true
+	end
+	local wrapper = _sessions[player]
+	return wrapper ~= nil and wrapper.persistent and not _apiUnavailable
 end
 
 function DataService.getData(player: Player): ProfileData?
@@ -474,7 +570,13 @@ function DataService.releasePlayer(player: Player): ()
 	local wrapper = _sessions[player]
 	if wrapper then
 		_sessions[player] = nil
-		wrapper.release()
+		-- BindToClose wartet, bis alle laufenden Schreibvorgaenge fertig sind
+		_pendingReleases += 1
+		local ok, err = pcall(wrapper.release)
+		_pendingReleases -= 1
+		if not ok then
+			warn(string.format("[DataService] Freigeben fehlgeschlagen (%s)", tostring(err)))
+		end
 	end
 end
 
@@ -513,7 +615,21 @@ function DataService.init(): ()
 
 	game:BindToClose(function()
 		for player, _ in pairs(_sessions) do
-			DataService.releasePlayer(player)
+			task.spawn(DataService.releasePlayer, player)
+		end
+		local deadline = os.clock() + 25
+		while _pendingReleases > 0 and os.clock() < deadline do
+			task.wait(0.1)
+		end
+	end)
+
+	task.spawn(function()
+		while true do
+			task.wait(AUTOSAVE_INTERVAL)
+			for _, player in Players:GetPlayers() do
+				DataService.savePlayer(player)
+				task.wait(0.5)
+			end
 		end
 	end)
 end

@@ -75,7 +75,11 @@ local function _isAuthorized(player: Player): boolean
 	if RunService:IsStudio() then
 		return true
 	end
-	if game.CreatorId > 0 and player.UserId == game.CreatorId then
+	if
+		game.CreatorType == Enum.CreatorType.User
+		and game.CreatorId > 0
+		and player.UserId == game.CreatorId
+	then
 		return true
 	end
 	return CREATOR_USER_IDS[player.UserId] == true
