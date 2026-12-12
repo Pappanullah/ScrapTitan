@@ -122,3 +122,14 @@ Siehe `O76_MAENGEL.md`.
 ## Paket B2 "Welt" (erste Stufe)
 - Neu: Klippen, gestufte Hügel zwischen den Docks, drei Baumarten, Felsen, Blumen, bauschige Wolken, vier Fernziele (Riesenkopf, Kran, Rakete, Zahnrad). Kran, Zahnrad und Wolken bewegen sich. Bilder: `docs/o76/b2/`.
 - Offen: Stationen als richtige Gebäude mit Bewegung, neue Docks.
+
+## Endspurt "Fertig zum Veröffentlichen" (Stand 12.12.2026)
+- A–C: Gebäude, Titan-Details, sichtbarer Sturz, Ankunft, Beuteregen, lesbare Teile-Schilder.
+- D: ein Ereignis, ein Ton. Neue Ton-Vorschläge wurden nicht gesucht, die früher gewählten Klänge bleiben.
+- E: Ziel-Zeile mit Fortschritt nach der Anleitung, niedriger Verkaufstrichter.
+- F: Drohnen-Kauf repariert (Stufe wird gespeichert), gekaufte Kerne werden gespeichert, Starter-Paket ohne Zufall, Gamepass wirkt ohne Neustart, Boss-Angriffe nur in der Arena, winzige Deko ohne Schatten.
+- G: `docs/o76/end/g/` (3 Titelbilder, 2 Symbole, Werbeplan).
+- Geprüft: Release-Gate 25/25, Kampf-Test 36/36, PC (59 FPS, 5 Lichter, Fenster ca. 16 ms), Handy 844×390.
+- Nicht geprüft: echtes Handy, Tablet, 1334×750, Speichern über Neustart (Studio ohne DataStore-Zugriff), Robux-Käufe (alle Produkt-IDs sind 0).
+- Offen: Kauf-Bestätigung wartet nicht auf sicheres Speichern, Geschenk-Kauf kann beim Falschen landen (beides vor dem Scharfschalten von Robux fixen), Overdrive-Hitze nur im Client, Drohnen-Strahl stumm, alle Titanen gleich groß.
+- Noten: Aussehen 7, Verständnis 7, Spaß 6, Wiederkehr 6, Leistung 6.
