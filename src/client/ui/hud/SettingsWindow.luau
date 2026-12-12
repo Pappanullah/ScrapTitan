@@ -7,6 +7,7 @@ local Players = game:GetService("Players")
 local ui = script.Parent.Parent
 local controllers = ui.Parent:WaitForChild("controllers")
 local SettingsController = require(controllers:WaitForChild("SettingsController"))
+local LanguageController = require(controllers:WaitForChild("LanguageController"))
 local UiTheme = require(ui:WaitForChild("UiTheme"))
 local WindowKit = require(script.Parent:WaitForChild("WindowKit"))
 
@@ -36,10 +37,31 @@ function SettingsWindow.create(parent: Instance)
 		parent,
 		"OPTIONEN",
 		UiTheme.COLORS.ACCENT_CYAN,
-		UDim2.fromOffset(660, 322)
+		UDim2.fromOffset(660, 384)
 	)
 	local player = Players.LocalPlayer
 	local repaint: { () -> () } = {}
+
+	-- Sprache: ein grosser Knopf, der zwischen Deutsch und English wechselt
+	local languageRow = WindowKit.row(shell.body, "Sprache")
+	languageRow.Position = UDim2.fromOffset(4, 2 + 4 * 62)
+	languageRow.Size = UDim2.new(1, -8, 0, 56)
+	local choose = WindowKit.button(languageRow, "", UiTheme.COLORS.ACCENT_CYAN)
+	choose.AnchorPoint = Vector2.new(1, 0.5)
+	choose.Position = UDim2.new(1, -10, 0.5, 0)
+	choose.Size = UDim2.fromOffset(170, 42)
+	choose.ZIndex = 39
+	local function paintLanguage(): ()
+		choose.Text = if LanguageController.current() == "de" then "Deutsch" else "English"
+	end
+	choose.Activated:Connect(function()
+		SettingsController.set(
+			"Language",
+			if LanguageController.current() == "de" then "en" else "de"
+		)
+		paintLanguage()
+	end)
+	table.insert(repaint, paintLanguage)
 
 	for index, entry in ipairs(ENTRIES) do
 		local row = WindowKit.row(shell.body, entry.title)

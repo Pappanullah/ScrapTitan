@@ -48,7 +48,7 @@ export type ProfileData = {
 	titanCount: number,
 	visitCount: number,
 	lastVisitDay: number,
-	settings: { [string]: boolean | number },
+	settings: { [string]: boolean | number | string },
 }
 
 type SessionWrapper = {
@@ -268,7 +268,7 @@ local function _migrateProfile(raw: { [string]: any }?): ProfileData
 	end
 	if type(raw.settings) == "table" then
 		for k, v in pairs(raw.settings) do
-			if type(k) == "string" and (type(v) == "boolean" or type(v) == "number") then
+			if type(k) == "string" and (type(v) == "boolean" or type(v) == "number" or type(v) == "string") then
 				data.settings[k] = v
 			end
 		end

@@ -291,7 +291,7 @@ function WindowKit.confirmClick(button: TextButton, action: () -> ()): ()
 		local text = button.Text
 		button.Text = "Sicher? Nochmal"
 		task.delay(3, function()
-			if button.Text == "Sicher? Nochmal" then
+			if armed <= os.clock() + 0.1 and armed ~= 0 then
 				button.Text = text
 			end
 		end)

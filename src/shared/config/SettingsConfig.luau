@@ -13,16 +13,26 @@ SettingsConfig.DEFAULTS = {
 	HideDamageNumbers = false,
 	HideDrone = false,
 	ReducedMotion = false,
-} :: { [string]: boolean | number }
+	Language = "",
+} :: { [string]: boolean | number | string }
+
+-- Texte sind nur mit diesen Werten erlaubt ("" = Sprache von Roblox uebernehmen)
+SettingsConfig.CHOICES = {
+	Language = { [""] = true, de = true, en = true },
+} :: { [string]: { [string]: boolean } }
 
 -- Gibt den gueltigen Wert zurueck oder nil, wenn Schluessel oder Art nicht passen.
-function SettingsConfig.clean(key: unknown, value: unknown): (boolean | number)?
+function SettingsConfig.clean(key: unknown, value: unknown): (boolean | number | string)?
 	if type(key) ~= "string" then
 		return nil
 	end
 	local default = SettingsConfig.DEFAULTS[key]
 	if default == nil or type(value) ~= type(default) then
 		return nil
+	end
+	if type(value) == "string" then
+		local choices = SettingsConfig.CHOICES[key]
+		return if choices and choices[value] then value else nil
 	end
 	if type(value) == "number" then
 		if value ~= value then

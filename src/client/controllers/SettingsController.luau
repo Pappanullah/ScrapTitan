@@ -56,7 +56,7 @@ local APPLY: { [string]: () -> () } = {
 }
 
 -- Sofort hier anwenden und zum Speichern an den Server schicken.
-function SettingsController.set(key: string, value: boolean | number): ()
+function SettingsController.set(key: string, value: boolean | number | string): ()
 	_player:SetAttribute(key, value)
 	Remotes.get("UpdateSetting"):FireServer(key, value)
 end

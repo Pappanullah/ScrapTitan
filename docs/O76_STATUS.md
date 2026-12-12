@@ -101,3 +101,9 @@ Siehe `O76_MAENGEL.md`.
 - Aus: alte doppelte Schneide-Effekte, Überlast-Phase (`OVERLOAD_PHASE = false`).
 - Titan Stufe 1: doppelte Teil-Leben.
 - Geprüft: selene 0/0/0, Release-Gate 25/25, Kampf-Smoke 36/36, PC- und Handy-Ansicht (844×390). Bilder in `docs/o76/c/`.
+
+## Paket D "Fenster und Anzeigen" (Schalter `NEW_UI_KIT`)
+- Alle Fenster im neuen Rahmen (blau, heller Rand, Streifen, Zeichen, rotes X).
+- Optionen: Schalter, Regler, Sprache. Gespeichert im neuen Profil-Feld `settings` (`SCHEMA_VERSION` bleibt 6).
+- Englisch: `Translations.luau` + `LanguageController` (läuft nur bei Englisch). Texte im alten HUD und seltene Meldungen sind noch nicht alle übersetzt.
+- Geprüft: Release-Gate 25/25, Kampf-Smoke 36/36, Handy 844×390. Speichern über einen Neustart hinweg ist in Studio nicht prüfbar (kein DataStore-Zugriff).
