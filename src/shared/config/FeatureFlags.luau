@@ -25,6 +25,7 @@ local FeatureFlags = {
 	NEW_TITAN = true,
 	-- O76 Paket C: neues Schneide-Gefuehl (ein Effekt statt fuenf, neues Werkzeug)
 	NEW_CUT = true,
+	NEW_UI_KIT = true,
 	OVERLOAD_PHASE = false,
 }
 

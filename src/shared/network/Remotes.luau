@@ -608,6 +608,7 @@ local REMOTE_NAMES: { string } = {
 	"SkipTutorial",
 	"TutorialComplete",
 	"ClaimDailyReward",
+	"UpdateSetting",
 	"PlayEmote",
 	"BossAttackTelegraph",
 	"CutterOverdrive",

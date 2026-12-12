@@ -111,6 +111,7 @@ local _lastFinisherChainCount = 0
 local _lastWeatherSynergyMode = ""
 local _duckMult = 1.0 -- O73: Ambient-Ducking (Boss-Telegraph)
 local _duckToken = 0
+local _musicMult = 1.0 -- O76: Regler "Musik" in den Optionen
 local _currentZoneLabel = ZONE_DOCK
 
 local function _isAudioMuted(): boolean
@@ -184,7 +185,7 @@ local function _tweenStemVolume(stem: Sound?, targetVolume: number): ()
 	end
 
 	local tween = TweenService:Create(stem, CROSSFADE_TWEEN_INFO, {
-		Volume = targetVolume * _duckMult,
+		Volume = targetVolume * _duckMult * _musicMult,
 	})
 	_stemTweens[stem] = tween
 	tween:Play()
@@ -1761,6 +1762,13 @@ function AudioEngineController.playWeatherSynergyCue(mode: string): ()
 			return
 		end
 		_playOneShot2DSound(SOUND_BASS, 0.36, 0.52, 1.6, 0.16)
+	end
+end
+
+function AudioEngineController.setMusicVolume(mult: number): ()
+	_musicMult = math.clamp(mult, 0, 1)
+	if _initialized then
+		_updateAdaptiveMix()
 	end
 end
 

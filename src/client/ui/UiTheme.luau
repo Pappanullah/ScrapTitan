@@ -4,6 +4,12 @@ local Lighting = game:GetService("Lighting")
 local Players = game:GetService("Players")
 local RunService = game:GetService("RunService")
 local TweenService = game:GetService("TweenService")
+local FeatureFlags = require(
+	game:GetService("ReplicatedStorage")
+		:WaitForChild("Shared")
+		:WaitForChild("config")
+		:WaitForChild("FeatureFlags")
+)
 local Workspace = game:GetService("Workspace")
 
 local FeedbackController =
@@ -410,6 +416,83 @@ function UiTheme.computeResponsiveModalScale(
 	)
 end
 
+-- O76 D: blaues Fenster mit hellem Rand, Streifen im Kopf und rundem Zeichen.
+local KIT_GLYPHS: { [string]: string } = {
+	OPTIONEN = "⚙",
+	SHOP = "◆",
+	MEHR = "◈",
+	AUFGABEN = "✓",
+	GESCHENK = "★",
+	SAMMLUNG = "★",
+	SKILLS = "⚡",
+	STIL = "◈",
+	DROHNEN = "⚡",
+}
+
+local function _kitFrame(root: Frame, header: Frame, titleLbl: TextLabel, title: string): ()
+	root.BackgroundColor3 = Color3.fromRGB(38, 108, 188)
+
+	local rim = Instance.new("Frame")
+	rim.Name = "KitRim"
+	rim.BackgroundTransparency = 1
+	rim.Position = UDim2.fromOffset(5, 5)
+	rim.Size = UDim2.new(1, -10, 1, -10)
+	rim.ZIndex = 31
+	rim.Parent = root
+	Instance.new("UICorner", rim).CornerRadius = UDim.new(0, 12)
+	local rimStroke = Instance.new("UIStroke")
+	rimStroke.Color = Color3.fromRGB(168, 224, 255)
+	rimStroke.Thickness = 5
+	rimStroke.Parent = rim
+
+	header.BackgroundColor3 = Color3.fromRGB(72, 178, 255)
+	header.Position = UDim2.fromOffset(6, 6)
+	header.Size = UDim2.new(1, -12, 0, 48)
+
+	local stripes = Instance.new("Frame")
+	stripes.Name = "KitStripes"
+	stripes.BackgroundColor3 = Color3.new(1, 1, 1)
+	stripes.BorderSizePixel = 0
+	stripes.Size = UDim2.fromScale(1, 1)
+	stripes.ZIndex = 32
+	stripes.Parent = header
+	Instance.new("UICorner", stripes).CornerRadius = UiTheme.RADII.LG
+	local points = {}
+	for i = 0, 3 do
+		local start = i / 4
+		table.insert(points, NumberSequenceKeypoint.new(start, 0.8))
+		table.insert(points, NumberSequenceKeypoint.new(start + 0.12, 0.8))
+		table.insert(points, NumberSequenceKeypoint.new(start + 0.121, 1))
+		table.insert(points, NumberSequenceKeypoint.new(if i == 3 then 1 else start + 0.249, 1))
+	end
+	local gradient = Instance.new("UIGradient")
+	gradient.Rotation = 20
+	gradient.Transparency = NumberSequence.new(points)
+	gradient.Parent = stripes
+
+	local badge = Instance.new("TextLabel")
+	badge.Name = "KitBadge"
+	badge.Size = UDim2.fromOffset(40, 40)
+	badge.Position = UDim2.fromOffset(6, 4)
+	badge.BackgroundColor3 = Color3.fromRGB(255, 196, 46)
+	badge.Font = Enum.Font.GothamBlack
+	badge.Text = KIT_GLYPHS[title] or "★"
+	badge.TextSize = 24
+	badge.TextColor3 = Color3.new(1, 1, 1)
+	badge.TextStrokeTransparency = 0.3
+	badge.ZIndex = 33
+	badge.Parent = header
+	Instance.new("UICorner", badge).CornerRadius = UDim.new(1, 0)
+	local badgeStroke = Instance.new("UIStroke")
+	badgeStroke.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+	badgeStroke.Color = UiTheme.COLORS.OUTLINE
+	badgeStroke.Thickness = 3
+	badgeStroke.Parent = badge
+
+	titleLbl.Position = UDim2.fromOffset(56, 0)
+	titleLbl.Size = UDim2.new(1, -120, 1, 0)
+end
+
 function UiTheme.createModalShell(
 	parent: Instance,
 	title: string,
@@ -480,6 +563,10 @@ function UiTheme.createModalShell(
 	_addLip(closeBtn, UiTheme.COLORS.ACCENT_DANGER, 4)
 	_outlineText(closeBtn, closeBtn.TextColor3)
 	UiTheme.addButtonJuice(closeBtn)
+
+	if FeatureFlags.NEW_UI_KIT then
+		_kitFrame(root, header, titleLbl, title)
+	end
 
 	local body = Instance.new("Frame")
 	body.Size = UDim2.new(1, -24, 1, -66)

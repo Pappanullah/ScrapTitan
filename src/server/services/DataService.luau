@@ -48,6 +48,7 @@ export type ProfileData = {
 	titanCount: number,
 	visitCount: number,
 	lastVisitDay: number,
+	settings: { [string]: boolean | number },
 }
 
 type SessionWrapper = {
@@ -129,6 +130,7 @@ local function _createTemplate(): ProfileData
 		titanCount = 0,
 		visitCount = 0,
 		lastVisitDay = 0,
+		settings = {},
 	}
 end
 
@@ -262,6 +264,13 @@ local function _migrateProfile(raw: { [string]: any }?): ProfileData
 		local value = raw[key]
 		if type(value) == "number" and value == value then
 			(data :: any)[key] = math.max(0, math.floor(value))
+		end
+	end
+	if type(raw.settings) == "table" then
+		for k, v in pairs(raw.settings) do
+			if type(k) == "string" and (type(v) == "boolean" or type(v) == "number") then
+				data.settings[k] = v
+			end
 		end
 	end
 	-- Spielstaende von vor den Freischaltungen: wer schon weit ist, bekommt nichts weggesperrt

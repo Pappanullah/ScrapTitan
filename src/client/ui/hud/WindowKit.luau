@@ -2,6 +2,9 @@
 
 -- O76 P6: gemeinsamer Baukasten der neuen Fenster (dicke Rander, grosse Karten, gruene Knopfe).
 
+local TweenService = game:GetService("TweenService")
+local UserInputService = game:GetService("UserInputService")
+
 local UiTheme = require(script.Parent.Parent:WaitForChild("UiTheme"))
 
 local WindowKit = {}
@@ -62,6 +65,161 @@ function WindowKit.button(parent: Instance, text: string, color: Color3): TextBu
 	WindowKit.outline(button)
 	UiTheme.addButtonJuice(button)
 	return button
+end
+
+-- Eine Einstellungszeile: Name links, Bedienung rechts.
+function WindowKit.row(parent: Instance, title: string): Frame
+	local row = WindowKit.box(parent, Color3.fromRGB(24, 62, 120))
+	row.Name = "Row"
+	WindowKit.outline(row)
+	local label = WindowKit.label(row, title, 20, 0, 0)
+	label.Position = UDim2.fromOffset(12, 0)
+	label.Size = UDim2.new(1, -150, 1, 0)
+	label.TextXAlignment = Enum.TextXAlignment.Left
+	label.TextStrokeTransparency = 0.3
+	return row
+end
+
+-- Schiebeschalter: gruen AN, pink AUS. Die ganze Zeile ist die Trefferflaeche.
+function WindowKit.toggle(row: Frame, read: () -> boolean, flip: () -> ()): () -> ()
+	local track = WindowKit.box(row, Color3.new(1, 1, 1))
+	track.AnchorPoint = Vector2.new(1, 0.5)
+	track.Position = UDim2.new(1, -10, 0.5, 0)
+	track.Size = UDim2.fromOffset(96, 40)
+	Instance.new("UICorner", track).CornerRadius = UDim.new(1, 0)
+	WindowKit.outline(track)
+
+	local state = WindowKit.label(track, "", 18, 0, 40)
+	state.TextStrokeTransparency = 0.2
+
+	local knob = WindowKit.box(track, Color3.new(1, 1, 1))
+	knob.Size = UDim2.fromOffset(32, 32)
+	knob.ZIndex = 36
+	Instance.new("UICorner", knob).CornerRadius = UDim.new(1, 0)
+	WindowKit.outline(knob)
+
+	local hit = Instance.new("TextButton")
+	hit.Name = "Hit"
+	hit.BackgroundTransparency = 1
+	hit.Text = ""
+	hit.Size = UDim2.fromScale(1, 1)
+	hit.ZIndex = 38
+	hit.Parent = row
+
+	local function paint(animate: boolean?): ()
+		local on = read()
+		track.BackgroundColor3 = if on
+			then UiTheme.COLORS.ACCENT_SUCCESS
+			else Color3.fromRGB(255, 92, 140)
+		state.Text = if on then "AN" else "AUS"
+		state.TextXAlignment = if on then Enum.TextXAlignment.Left else Enum.TextXAlignment.Right
+		state.Position = UDim2.fromOffset(if on then 12 else -4, 0)
+		local goal = UDim2.fromOffset(if on then 60 else 4, 4)
+		if animate then
+			TweenService
+				:Create(knob, TweenInfo.new(0.16, Enum.EasingStyle.Quad), { Position = goal })
+				:Play()
+		else
+			knob.Position = goal
+		end
+	end
+	hit.Activated:Connect(function()
+		flip()
+		paint(true)
+	end)
+	paint()
+	return function()
+		paint()
+	end
+end
+
+-- Regler 0 bis 100 %. Gemeldet wird beim Ziehen, gespeichert erst beim Loslassen.
+function WindowKit.slider(
+	row: Frame,
+	read: () -> number,
+	change: (value: number, done: boolean) -> ()
+): () -> ()
+	local hit = Instance.new("TextButton")
+	hit.Name = "Hit"
+	hit.BackgroundTransparency = 1
+	hit.Text = ""
+	hit.AnchorPoint = Vector2.new(1, 0.5)
+	hit.Position = UDim2.new(1, -62, 0.5, 0)
+	hit.Size = UDim2.new(0, 110, 1, 0)
+	hit.ZIndex = 38
+	hit.Parent = row
+
+	local track = WindowKit.box(hit, Color3.fromRGB(12, 30, 64))
+	track.AnchorPoint = Vector2.new(0, 0.5)
+	track.Position = UDim2.fromScale(0, 0.5)
+	track.Size = UDim2.new(1, 0, 0, 16)
+	WindowKit.outline(track)
+
+	local fill = WindowKit.box(track, UiTheme.COLORS.ACCENT_SUCCESS)
+	fill.ZIndex = 35
+
+	local knob = WindowKit.box(track, Color3.new(1, 1, 1))
+	knob.AnchorPoint = Vector2.new(0.5, 0.5)
+	knob.Size = UDim2.fromOffset(30, 30)
+	knob.ZIndex = 36
+	Instance.new("UICorner", knob).CornerRadius = UDim.new(1, 0)
+	WindowKit.outline(knob)
+
+	local percent = WindowKit.label(row, "", 17, 0, 0)
+	percent.AnchorPoint = Vector2.new(1, 0)
+	percent.Position = UDim2.new(1, -2, 0, 0)
+	percent.Size = UDim2.new(0, 48, 1, 0)
+
+	local value = read()
+	local function paint(): ()
+		fill.Size = UDim2.fromScale(value, 1)
+		knob.Position = UDim2.fromScale(value, 0.5)
+		percent.Text = string.format("%d%%", math.floor(value * 100 + 0.5))
+	end
+
+	local dragging: InputObject? = nil
+	local function follow(x: number): ()
+		value = math.clamp((x - track.AbsolutePosition.X) / math.max(1, track.AbsoluteSize.X), 0, 1)
+		value = math.floor(value * 20 + 0.5) / 20
+		paint()
+		change(value, false)
+	end
+	hit.InputBegan:Connect(function(input: InputObject)
+		if
+			input.UserInputType == Enum.UserInputType.MouseButton1
+			or input.UserInputType == Enum.UserInputType.Touch
+		then
+			dragging = input
+			follow(input.Position.X)
+		end
+	end)
+	UserInputService.InputChanged:Connect(function(input: InputObject)
+		local active = dragging
+		if not active then
+			return
+		end
+		if
+			input == active
+			or (
+				active.UserInputType == Enum.UserInputType.MouseButton1
+				and input.UserInputType == Enum.UserInputType.MouseMovement
+			)
+		then
+			follow(input.Position.X)
+		end
+	end)
+	UserInputService.InputEnded:Connect(function(input: InputObject)
+		if dragging and input.UserInputType == dragging.UserInputType then
+			dragging = nil
+			change(value, true)
+		end
+	end)
+
+	paint()
+	return function()
+		value = read()
+		paint()
+	end
 end
 
 -- Preisknopf: gruen wenn bezahlbar, sonst bleibt er farbig und der Balken zeigt wie weit man ist.
