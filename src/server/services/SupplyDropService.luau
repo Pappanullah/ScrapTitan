@@ -5,6 +5,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Workspace = game:GetService("Workspace")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
+local FeatureFlags = require(Shared:WaitForChild("config"):WaitForChild("FeatureFlags"))
 local Remotes = require(Shared:WaitForChild("network"):WaitForChild("Remotes"))
 
 local AnalyticsService = require(script.Parent:WaitForChild("AnalyticsService"))
@@ -205,6 +206,11 @@ function SupplyDropService.init(): ()
 		return
 	end
 	_initialized = true
+
+	-- O76: keine Abwuerfe mehr, sie lenken von der Kernschleife ab
+	if FeatureFlags.NEW_ISLAND then
+		return
+	end
 
 	task.spawn(function()
 		task.wait(FIRST_DROP_DELAY_SECONDS)

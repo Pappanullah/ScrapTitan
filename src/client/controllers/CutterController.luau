@@ -7,6 +7,7 @@ local UserInputService = game:GetService("UserInputService")
 local Workspace = game:GetService("Workspace")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
+local FeatureFlags = require(Shared:WaitForChild("config"):WaitForChild("FeatureFlags"))
 local TitanConfig = require(Shared:WaitForChild("config"):WaitForChild("TitanConfig"))
 local Remotes = require(Shared:WaitForChild("network"):WaitForChild("Remotes"))
 local FeedbackController = require(script.Parent:WaitForChild("FeedbackController"))
@@ -282,7 +283,8 @@ local function _updateHeatUi(now: number): ()
 
 	local isFlashing = now < _flashUntil
 	local isJammed = now < _jamUntil
-	barBtn.Visible = _heat > 0.5 or _currentTarget ~= nil or isFlashing or isJammed
+	barBtn.Visible = not FeatureFlags.NEW_HUD
+		and (_heat > 0.5 or _currentTarget ~= nil or isFlashing or isJammed)
 
 	fill.Size = UDim2.fromScale(math.clamp(_heat / 100, 0, 1), 1)
 
@@ -333,7 +335,8 @@ function CutterController.init(): ()
 		_currentTarget = target
 		_updateHighlight(target)
 
-		if CutterController.isCutting() then
+		-- O76: Knopf halten schneidet durch, ohne Ueberhitzen
+		if CutterController.isCutting() and not FeatureFlags.NEW_HUD then
 			_heat = math.min(100, _heat + HEAT_RISE_PER_SEC * clampedDt)
 			if _heat >= 100 then
 				_heat = 100

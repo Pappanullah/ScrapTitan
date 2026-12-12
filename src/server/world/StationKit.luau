@@ -60,12 +60,11 @@ function StationKit.sign(
 ): ()
 	local sign = Instance.new("BillboardGui")
 	sign.Name = "StationSign"
-	sign.Size = UDim2.fromScale(11, 2.6)
+	-- feste Pixelgroesse: aus der Naehe wird das Schild nicht riesig
+	sign.Size = UDim2.fromOffset(190, 46)
 	sign.StudsOffsetWorldSpace = Vector3.new(0, height, 0)
 	sign.LightInfluence = 0
 	sign.MaxDistance = maxDistance
-	-- aus der Naehe nicht weiter wachsen, sonst deckt das Schild das halbe Bild zu
-	sign.DistanceLowerLimit = 40
 	sign.Parent = adornee
 
 	local label = Instance.new("TextLabel")

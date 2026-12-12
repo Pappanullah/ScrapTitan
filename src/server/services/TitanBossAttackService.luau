@@ -6,6 +6,7 @@ local Workspace = game:GetService("Workspace")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local BossPhaseConfig = require(Shared:WaitForChild("config"):WaitForChild("BossPhaseConfig"))
+local FeatureFlags = require(Shared:WaitForChild("config"):WaitForChild("FeatureFlags"))
 local TitanConfig = require(Shared:WaitForChild("config"):WaitForChild("TitanConfig"))
 local Remotes = require(Shared:WaitForChild("network"):WaitForChild("Remotes"))
 
@@ -51,6 +52,16 @@ local _endgameCounterToken = 0
 local _bossCounterWindowToken = 0
 
 local _currentPhaseIndex = 1
+
+-- O76: die ersten Titanen schlagen sanfter und seltener zu
+local function _beginnerEase(): number
+	if not FeatureFlags.NEW_ISLAND then
+		return 1
+	end
+	local tierAttr = Workspace:GetAttribute("TitanEndgameTier")
+	local tier = if type(tierAttr) == "number" then tierAttr else 1
+	return if tier <= 1 then 0.5 elseif tier == 2 then 0.75 else 1
+end
 
 local function _readTitanHpRatio(): number
 	local ratioAttr = Workspace:GetAttribute("TitanHpRatio")
@@ -400,7 +411,7 @@ local function _executeAttack(kind: AttackKind, pitPlayers: { PitPlayer }, alive
 				end
 			end
 			if hitZonePos then
-				entry.humanoid:TakeDamage(24)
+				entry.humanoid:TakeDamage(24 * _beginnerEase())
 				local pushDir = _flatDirection(hitZonePos, hrp.Position)
 				hrp.AssemblyLinearVelocity = pushDir * 34 + Vector3.new(0, 22, 0)
 			end
@@ -417,44 +428,44 @@ local function _executeAttack(kind: AttackKind, pitPlayers: { PitPlayer }, alive
 
 		if kind == "SeismicSlam" then
 			if hrp.Position.Y <= 6.5 then
-				humanoid:TakeDamage(22)
+				humanoid:TakeDamage(22 * _beginnerEase())
 				hrp.AssemblyLinearVelocity =
 					Vector3.new(hrp.AssemblyLinearVelocity.X, 32, hrp.AssemblyLinearVelocity.Z)
 			end
 		elseif kind == "SlagMortar" then
-			humanoid:TakeDamage(mortarDamage)
+			humanoid:TakeDamage(mortarDamage * _beginnerEase())
 			local pushDir = _flatDirection(targetPos, hrp.Position)
 			hrp.AssemblyLinearVelocity = pushDir * 36 + Vector3.new(0, 22, 0)
 		elseif kind == "MagnetPulse" then
-			humanoid:TakeDamage(12)
+			humanoid:TakeDamage(12 * _beginnerEase())
 			local dir = _flatDirection(TitanConfig.PIT_CENTER, hrp.Position) * pulseDirSign
 			hrp.AssemblyLinearVelocity = dir * 42 + Vector3.new(0, 18, 0)
 		elseif kind == "LaserSweep" then
 			if hrp.Position.Y <= 7.0 then
-				humanoid:TakeDamage(24)
+				humanoid:TakeDamage(24 * _beginnerEase())
 				local pushDir = _flatDirection(TitanConfig.PIT_CENTER, hrp.Position)
 				hrp.AssemblyLinearVelocity = pushDir * 36 + Vector3.new(0, 18, 0)
 			end
 		elseif kind == "VoidPull" then
 			if hrp.Position.Y <= 7.0 then
-				humanoid:TakeDamage(24)
+				humanoid:TakeDamage(24 * _beginnerEase())
 				local pullDir = _flatDirection(hrp.Position, TitanConfig.PIT_CENTER)
 				hrp.AssemblyLinearVelocity = pullDir * 44 + Vector3.new(0, 14, 0)
 			end
 		elseif kind == "SolarFlareSweep" then
 			if hrp.Position.Y <= 7.5 then
-				humanoid:TakeDamage(28)
+				humanoid:TakeDamage(28 * _beginnerEase())
 				local sweepDir = _flatDirection(TitanConfig.PIT_CENTER, hrp.Position)
 				hrp.AssemblyLinearVelocity = sweepDir * 40 + Vector3.new(0, 20, 0)
 			end
 		elseif kind == "MoltenSlagSlam" then
 			if hrp.Position.Y < origin.Y + 6 then
-				humanoid:TakeDamage(28)
+				humanoid:TakeDamage(28 * _beginnerEase())
 				local slamDir = _flatDirection(origin, hrp.Position)
 				hrp.AssemblyLinearVelocity = slamDir * 38 + Vector3.new(0, 28, 0)
 			end
 		elseif kind == "AbyssalCorePulse" then
-			humanoid:TakeDamage(30)
+			humanoid:TakeDamage(30 * _beginnerEase())
 			local pulseDir = _flatDirection(origin, hrp.Position)
 			hrp.AssemblyLinearVelocity = pulseDir * 44 + Vector3.new(0, 20, 0)
 		end
@@ -582,7 +593,9 @@ function TitanBossAttackService.init(): ()
 	task.spawn(function()
 		while true do
 			local phaseBefore = BossPhaseConfig.resolvePhase(_readTitanHpRatio())
-			local delaySeconds = (11 + math.random() * 3) * phaseBefore.attackCooldownMult
+			local delaySeconds = (11 + math.random() * 3)
+				* phaseBefore.attackCooldownMult
+				/ _beginnerEase()
 			task.wait(delaySeconds)
 
 			local activeTitan = Workspace:FindFirstChild("ActiveTitan")

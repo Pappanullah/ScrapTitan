@@ -17,8 +17,6 @@ local WorldBuilderService = require(script.Parent:WaitForChild("WorldBuilderServ
 local _lastAutoHaulToastAt: { [Player]: number } = {}
 
 local SCAN_INTERVAL = 1.5
-local BASE_SCAN_RADIUS = 16
-local PICKUP_PULL_THRESHOLD = 13.5
 local DOCK_REST_RADIUS = 14
 local SHOULDER_OFFSET = Vector3.new(2.2, 2.8, 1.5)
 local FALLBACK_LANDING_PAD_POS = Vector3.new(136, 19.4, 0)
@@ -249,23 +247,6 @@ local function _ensureDrone(player: Player, hrp: BasePart, humanoid: Humanoid): 
 	return drone
 end
 
-local function _getDropWeight(dropPart: BasePart): number
-	local attrWeight = dropPart:GetAttribute("Weight")
-	if typeof(attrWeight) == "number" then
-		return attrWeight
-	end
-	local prompt = dropPart:FindFirstChild("PickupPrompt")
-	if prompt and prompt:IsA("ProximityPrompt") then
-		local parsed = string.match(prompt.ObjectText, "%((%d+)kg")
-		if parsed then
-			return tonumber(parsed) or 0
-		end
-	end
-	return 0
-end
-
--- Overhaul 73: echter Auto-Haul. Steht der Spieler am Landing-Pad, liefert die Drohne
--- ~25 % des Nicht-Core-Carry-Werts atomar ab (Items werden entfernt, Cash gutgeschrieben).
 local function _tryAutoHaul(player: Player, hrp: BasePart): ()
 	local now = os.clock()
 	if
@@ -320,40 +301,6 @@ local function _tryAutoHaul(player: Player, hrp: BasePart): ()
 		string.format("⚙ AUTO-HAUL +$%d (%d Teile)", result.value, result.count),
 		Color3.fromRGB(110, 235, 150)
 	)
-end
-
-local function _tryCollectNearbyDrop(player: Player, hrp: BasePart): ()
-	local dropsFolder = Workspace:FindFirstChild("WorldDrops")
-	if not dropsFolder then
-		return
-	end
-
-	local tier = math.max(1, _getFusionTier(player))
-	local spec = _getTierVisualSpec(tier)
-	local scanRadius = BASE_SCAN_RADIUS * spec.magnetMult
-
-	local carriedWeight = PlayerDataService.getCarriedWeight(player)
-	local maxWeight = PlayerDataService.getMaxWeight(player)
-
-	for _, child in ipairs(dropsFolder:GetChildren()) do
-		if child:IsA("BasePart") and child.Parent then
-			local dist = (child.Position - hrp.Position).Magnitude
-			if dist <= scanRadius then
-				local dropId = child:GetAttribute("DropId")
-				if typeof(dropId) == "string" then
-					local dropWeight = _getDropWeight(child)
-					if carriedWeight + dropWeight <= maxWeight then
-						if dist > PICKUP_PULL_THRESHOLD then
-							child.CFrame = child.CFrame:Lerp(hrp.CFrame, 0.45)
-						end
-						if CarryService.tryPickup(player, dropId) then
-							break
-						end
-					end
-				end
-			end
-		end
-	end
 end
 
 local function _trySupportLaserTick(player: Player, hrp: BasePart): ()
@@ -488,7 +435,6 @@ function CompanionDroneService.init(): ()
 				end
 
 				_ensureDrone(player, hrp, humanoid)
-				_tryCollectNearbyDrop(player, hrp)
 				_tryAutoHaul(player, hrp)
 				_trySupportLaserTick(player, hrp)
 			end

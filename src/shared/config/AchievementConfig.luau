@@ -79,7 +79,7 @@ AchievementConfig.LIST = {
 	{
 		id = "IndexHalf",
 		name = "Sammler",
-		desc = "8+ Index-Einträge",
+		desc = "14 verschiedene Teile gefunden",
 		titleReward = "<SAMMLER>",
 		cashReward = 1200,
 		spReward = 1,

@@ -107,3 +107,8 @@ Quellen: deine 9 Bilder, meine Bilder in `docs/o76/`, Messungen im Spiel. "offen
 - Schmiede-Schild liegt am Handy halb hinter dem Knopf MEHR (P3).
 - Stations-Fenster sind englisch und voller Fachwörter (P6).
 - Freunde-Station: Einlade-Fenster im Studio nicht prüfbar.
+
+## Neu nach P4
+- Gelbe Durchsicht-Kästen am Titan sehen wie Fehler aus (P5).
+- Türkise Drohnen-Kugel ist groß und läuft durchs Bild (P5).
+- Weltschilder verdecken von nahem die Zielzeile nicht mehr geprüft (P5).

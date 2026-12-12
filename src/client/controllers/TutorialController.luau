@@ -394,7 +394,11 @@ function TutorialController.init(): ()
 		if step < 2 then
 			local titanPos = _findActiveTitanPos()
 			local dist = math.round((titanPos - playerPos).Magnitude)
-			nextText = string.format("◆ ZIEL 1/3 (%dm) — 1. SCHNEIDE [E]", dist)
+			local key = if game:GetService("UserInputService").PreferredInput
+					== Enum.PreferredInput.Touch
+				then ""
+				else " [E]"
+			nextText = string.format("◆ ZIEL 1/3 (%dm) — 1. SCHNEIDE%s", dist, key)
 			_setBeamEnabled(
 				true,
 				titanPos,
@@ -416,20 +420,20 @@ function TutorialController.init(): ()
 				local sellPos = if state then _findSellZonePos(state.dockIndex) else nil
 				if sellPos then
 					local dist = math.round((sellPos - playerPos).Magnitude)
-					nextText = string.format("◆ ZIEL 3/3 (%dm) — 3. LIEFERE AM DOCK AB", dist)
+					nextText = string.format("◆ ZIEL 3/3 (%dm) — 3. BRING ES ZUM VERKAUF", dist)
 					_setBeamEnabled(
 						true,
 						sellPos,
 						Color3.fromRGB(70, 255, 120),
-						string.format("◈ DOCK (%dm)", dist)
+						string.format("◈ VERKAUF (%dm)", dist)
 					)
 				else
-					nextText = "◆ ZIEL 3/3 — 3. LIEFERE AM DOCK AB"
+					nextText = "◆ ZIEL 3/3 — 3. BRING ES ZUM VERKAUF"
 					_setBeamEnabled(false, nil, nil, nil)
 				end
 			end
 		elseif step == 3 then
-			nextText = "◆ ZIEL 3/3 — 3. LIEFERE AM DOCK AB / SHOP"
+			nextText = "◆ KAUF EIN UPGRADE IM SHOP"
 			_setBeamEnabled(false, nil, nil, nil)
 		end
 

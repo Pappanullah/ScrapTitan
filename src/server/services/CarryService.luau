@@ -6,6 +6,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Workspace = game:GetService("Workspace")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
+local FeatureFlags = require(Shared:WaitForChild("config"):WaitForChild("FeatureFlags"))
 local Monetization = require(Shared:WaitForChild("config"):WaitForChild("Monetization"))
 local MutationConfig = require(Shared:WaitForChild("config"):WaitForChild("MutationConfig"))
 local TitanConfig = require(Shared:WaitForChild("config"):WaitForChild("TitanConfig"))
@@ -25,6 +26,14 @@ type DropRecord = {
 
 local MAX_PICKUP_REACH = 14
 local DROP_LIFETIME = 120
+-- erst fallen sehen, dann zieht der Magnet; selbst verlorene Teile bleiben laenger liegen
+local MAGNET_DELAY = 0.9
+local MAGNET_DELAY_LOST = 4
+local BAG_COLORS = {
+	Color3.fromRGB(255, 138, 31),
+	Color3.fromRGB(30, 167, 255),
+	Color3.fromRGB(237, 234, 224),
+}
 
 local CarryService = {}
 local _drops: { [string]: DropRecord } = {}
@@ -299,19 +308,19 @@ function CarryService.updateCarryVisuals(player: Player): ()
 			continue
 		end
 		blockIdx += 1
-		if blockIdx > 6 then
+		if blockIdx > 8 then
 			break
 		end
 		local block = Instance.new("Part")
 		block.Name = "CarryBlock_" .. tostring(blockIdx)
-		block.Size = Vector3.new(1.3, 0.7, 1.3)
-		block.Color = item.mutationColor or Color3.fromRGB(205, 135, 65)
-		block.Material = if item.mutationColor then Enum.Material.Neon else Enum.Material.Metal
+		block.Size = Vector3.new(1.9, 0.75, 1.2)
+		block.Color = item.mutationColor or BAG_COLORS[(blockIdx - 1) % #BAG_COLORS + 1]
+		block.Material = Enum.Material.SmoothPlastic
 		block.CanCollide = false
 		block.CanQuery = false
 		block.Anchored = false
 		block.Massless = true
-		block.CFrame = hrp.CFrame * CFrame.new(0, -0.4 + (blockIdx - 1) * 0.85, 1.4)
+		block.CFrame = hrp.CFrame * CFrame.new(0, -0.6 + (blockIdx - 1) * 0.8, 1.3)
 		block.Parent = folder
 
 		local weld = Instance.new("WeldConstraint")
@@ -321,12 +330,14 @@ function CarryService.updateCarryVisuals(player: Player): ()
 	end
 end
 
-function CarryService.registerDrop(part: BasePart, item: CarriedItem): string
+function CarryService.registerDrop(part: BasePart, item: CarriedItem, magnetDelay: number?): string
 	local dropId = HttpService:GenerateGUID(false)
 	part.Name = "Drop_" .. dropId
 	part.Anchored = false
 	part.CanCollide = true
 	part:SetAttribute("DropId", dropId)
+	part:SetAttribute("DropWeight", item.weight)
+	part:SetAttribute("MagnetAt", os.clock() + (magnetDelay or MAGNET_DELAY))
 	part.Parent = _getDropsFolder()
 
 	local oldGui = part:FindFirstChildOfClass("BillboardGui")
@@ -341,6 +352,8 @@ function CarryService.registerDrop(part: BasePart, item: CarriedItem): string
 	prompt.MaxActivationDistance = 10
 	prompt.HoldDuration = 0
 	prompt.RequiresLineOfSight = false
+	-- Magnet sammelt selbst ein; der Prompt laege sonst auf der Schneide-Taste E
+	prompt.Enabled = not FeatureFlags.NEW_ISLAND
 	prompt.Parent = part
 
 	_drops[dropId] = {
@@ -422,7 +435,11 @@ function CarryService.tryPickup(player: Player, dropId: string): boolean
 	return true
 end
 
-function CarryService.spawnDropAtPosition(item: CarriedItem, position: Vector3): ()
+function CarryService.spawnDropAtPosition(
+	item: CarriedItem,
+	position: Vector3,
+	magnetDelay: number?
+): ()
 	local part = Instance.new("Part")
 	part.Size = if item.isCore then Vector3.new(2.6, 2.6, 2.6) else Vector3.new(2.2, 1.5, 2.2)
 	part.Color = item.mutationColor
@@ -432,7 +449,7 @@ function CarryService.spawnDropAtPosition(item: CarriedItem, position: Vector3):
 	if item.mutationId then
 		MutationConfig.applyVisuals(part, MutationConfig.get(item.mutationId))
 	end
-	CarryService.registerDrop(part, item)
+	CarryService.registerDrop(part, item, magnetDelay)
 end
 
 function CarryService.dropLastItem(player: Player): ()
@@ -457,7 +474,7 @@ function CarryService.dropLastItem(player: Player): ()
 	end
 
 	local dropPos = hrp.Position + hrp.CFrame.LookVector * 4 + Vector3.new(0, 1.5, 0)
-	CarryService.spawnDropAtPosition(item, dropPos)
+	CarryService.spawnDropAtPosition(item, dropPos, MAGNET_DELAY_LOST)
 
 	_suppressDelivery[player] = true
 	CarryService.updateCarryVisuals(player)
@@ -539,7 +556,7 @@ function CarryService.knockDropCarriedItems(player: Player, impulseDir: Vector3)
 			else Color3.fromRGB(205, 135, 65)
 		part.Material = if item.isCore then Enum.Material.Neon else Enum.Material.Metal
 		part.Position = basePos + spread
-		CarryService.registerDrop(part, item)
+		CarryService.registerDrop(part, item, MAGNET_DELAY_LOST)
 		part.AssemblyLinearVelocity = impulseDir * 24 + Vector3.new(0, 14, 0)
 	end
 

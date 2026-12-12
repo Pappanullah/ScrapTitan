@@ -1,9 +1,9 @@
 # O76 Status
 
 ## Jetzt
-- **Paket:** P3 im Kern fertig (Insel, Verkauf, 4 Stationen, Katapult). Offen aus P3: ferne gesperrte Inseln, Docks neu gestalten.
-- **Nächster Schritt:** P4 (Titan und Kernschleife): Schneide-Knopf halten, Teile fallen sichtbar, Magnet, Rucksack wächst, Titan greift mit Vorwarnung an.
-- P1 offen: Prüfung auf echtem Handy.
+- **Paket:** P4 Kernschleife läuft: schneiden, Teil fällt, Magnet, Rucksack, verkaufen.
+- **Nächster Schritt:** P5 (Gefühl): Treffer spürbar machen, Geld fliegt zur Anzeige, Ton beim Einsammeln, Ziel-Markierung am Titan schöner, Drohnen-Kugel kleiner.
+- P1 offen: Prüfung auf echtem Handy. P3 offen: ferne gesperrte Inseln, Docks neu gestalten.
 
 ## P3-Plan (aus den Entwürfen)
 - Runde Insel, Radius ca. 170 Studs, Geländer, Wolken darunter. Titan bei 0, Verkauf bei 75, Spawn bei 100.
@@ -32,6 +32,7 @@
 ## Erledigt
 | Was | Beleg |
 |---|---|
+| P4: Teile fallen, Magnet, bunter Rucksack, sanfter erster Titan, ehrliches Startgeld | `o76/p4_*.jpg`; Tasche voll nach 9 s, verkauft nach 16 s, $374; Halten mit Maus 4 s schneidet mehrere Teile; Gate 25/25, 36 Smoke-Flags |
 | P3.2: Schmiede, Drohnen, Sammlung, Freunde, Katapult | `o76/p3_stationen_*.jpg`; Shop, Sammelbuch, Drohnen-Fenster öffnen; Katapult fliegt und landet; Gate 25/25, 36 Smoke-Flags |
 | P3.1: Insel, ein Verkaufstrichter, Start mit Blick auf den Titan | `o76/p3_spawn.jpg`, `o76/p3_oben.jpg`; Testteil verkauft (+100 $), Gate 25/25, 36 Smoke-Flags |
 | Anleitung zeigt auf den echten Titan (vorher auf ein Gerät am Dock) | im Spiel: 100 m |
@@ -47,6 +48,11 @@
 Siehe `O76_MAENGEL.md`.
 
 ## Entscheidungen
+- Magnet hat feste Reichweite (16, eigene Schnitte 45, Drohnenstufe +1,5). Eine eigene Magnet-Karte im Shop kommt mit den Fenstern (P6).
+- Überhitzen und Overdrive-Taste sind im neuen Spiel aus: Knopf halten genügt.
+- Versorgungs-Abwürfe sind aus. Der erste Titan eines Servers ist immer der kleinste, der zweite der nächste.
+- Titan Stufe 1 macht halben Schaden und greift halb so oft an, Stufe 2 drei Viertel.
+- Erfolg "Sammler" braucht 14 echte Teile statt 8 Einträge ($1200 kamen nach 10 s).
 - Stations-Knöpfe entstehen nur auf dem Gerät des Spielers und öffnen nur Fenster: kein Server-Auslöser, deshalb keine `SecurityAudit`-Prüfung nötig. Das Katapult läuft über die geprüfte Server-Logik.
 - Stationen öffnen mit F, weil E der Schneide-Knopf ist.
 - Katapult ist sofort nutzbar; die Freischaltung nach dem ersten Titan kommt in P7.

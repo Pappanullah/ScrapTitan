@@ -70,7 +70,14 @@ local function checkMilestone(session: PlayerDataService.PlayerSession, id: stri
 	elseif id == "SeasonTier10" then
 		return SeasonPassConfig.getTierFromXp(profile.seasonXp or 0) >= 10
 	elseif id == "IndexHalf" then
-		return countTrueEntries(profile.discoveredIndex) >= 8
+		-- nur echte Teile zaehlen, Farbvarianten ("Mut_") kommen sonst in Sekunden zusammen
+		local parts = 0
+		for key, found in pairs(profile.discoveredIndex) do
+			if found and string.sub(key, 1, 4) ~= "Mut_" then
+				parts += 1
+			end
+		end
+		return parts >= 14
 	end
 	return false
 end

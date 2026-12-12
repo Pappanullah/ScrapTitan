@@ -666,6 +666,8 @@ local function _getPlayerLuck(player: Player): number
 	return luck
 end
 
+local _serverKills = 0
+
 function TitanSpawnerService.spawnTitan(forcedClassId: TitanConfig.TitanClassId?): ()
 	CoreAlarmService.stopAlarm()
 	RaidRewardService.payoutAndReset()
@@ -1408,6 +1410,29 @@ function TitanSpawnerService.damagePart(
 				else AssetRegistry.NAMES.ScrapPlate
 			AssetRegistry.attachVisualToPart(assetName, part, { color = mut.color })
 			CarryService.registerDrop(part, dropItem)
+			-- Teil springt auf den Schneidenden zu, damit man es fallen sieht und es nicht wegrollt
+			local character = player.Character
+			local hrp = if character then character:FindFirstChild("HumanoidRootPart") else nil
+			local toward = if hrp and hrp:IsA("BasePart")
+				then Vector3.new(
+					hrp.Position.X - partWorldPos.X,
+					0,
+					hrp.Position.Z - partWorldPos.Z
+				)
+				else Vector3.zero
+			local distance = toward.Magnitude
+			local direction = if distance > 0.5 then toward.Unit else Vector3.zAxis
+			-- etwas aus dem Titan heraus, sonst prallt es an den Nachbarteilen ab
+			part.CFrame += direction * math.min(distance, 4) + Vector3.new(0, 2, 0)
+			part:SetAttribute("CutterId", player.UserId)
+			part:SetNetworkOwner(nil)
+			task.defer(function()
+				if part.Parent and not part.Anchored then
+					part.AssemblyLinearVelocity = direction * math.clamp(distance, 6, 14)
+						+ Vector3.new(0, 48, 0)
+					part.AssemblyAngularVelocity = Vector3.new(2, 1, 2)
+				end
+			end)
 
 			if PlayerDataService.hasSkill(player, "Scav_DoubleDrop") and math.random() < 0.10 then
 				local bonusPart = part:Clone()
@@ -1592,7 +1617,10 @@ function TitanSpawnerService.damagePart(
 			end)
 
 			task.delay(TitanConfig.COLLAPSE_RESPAWN_DELAY, function()
-				TitanSpawnerService.spawnTitan()
+				_serverKills += 1
+				TitanSpawnerService.spawnTitan(
+					if _serverKills == 1 then "MK2_UhrwerkEngel" else nil
+				)
 			end)
 		end
 
@@ -1603,7 +1631,8 @@ function TitanSpawnerService.damagePart(
 end
 
 function TitanSpawnerService.init(): ()
-	TitanSpawnerService.spawnTitan()
+	-- O76: ein frischer Server beginnt mit dem kleinsten Titan, nicht per Zufall
+	TitanSpawnerService.spawnTitan("MK1_RostKrake")
 
 	Players.PlayerAdded:Connect(function(player: Player)
 		task.defer(function()

@@ -2134,7 +2134,7 @@ local function _initVolatileCargoHud(screenGui: ScreenGui): ()
 			or (_localPlayer:GetAttribute("VolatileCargoMult") :: number?)
 			or 1.0
 		local qaForce = _localPlayer:GetAttribute("QAForceVolatileHud") == true
-		local show = cash > 0 or qaForce
+		local show = (cash > 0 and not FeatureFlags.NEW_HUD) or qaForce
 		chip.Visible = show
 		if not show then
 			return
@@ -3413,7 +3413,9 @@ function MainHud.init(
 
 	ActionFeedHud.init(screenGui)
 	MinimapHud.init(screenGui)
-	ComboBannerHud.init(screenGui)
+	if not FeatureFlags.NEW_HUD then
+		ComboBannerHud.init(screenGui)
+	end
 	local _dailyAutoScheduled = false
 	local _latestDailyCanClaim = false
 	local _latestOnboardingStep = 0
