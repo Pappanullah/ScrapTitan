@@ -22,7 +22,7 @@ Quellen: deine 9 Bilder, meine Bilder in `docs/o76/`, Messungen im Spiel. "offen
 17. Titan ist vom Spawn aus nicht zu erkennen: **behoben P3.1**
 18. Verkaufsstation ist nicht als solche erkennbar: **behoben P3.1**
 19. 24 Docks mit je eigener Verkaufsstation im Kreis (Radius ~131): kein gemeinsamer Ort: **behoben P3.1**
-20. Hub hat keinen Blickfang und keine Ordnung (P3)
+20. Hub hat keinen Blickfang und keine Ordnung: **behoben P3.2**
 21. Rauchwolken aus dem Nichts (P3)
 22. 6624 Teile in der Welt (gemessen), Optik und Leistung leiden (P3/P9)
 23. 1271 Neon-Teile (gemessen), Ziel unter 3 % der Bildfläche: **große Flächen weg (P2)**, noch 996 kleine Teile (P3)
@@ -103,4 +103,7 @@ Quellen: deine 9 Bilder, meine Bilder in `docs/o76/`, Messungen im Spiel. "offen
 - Docks am Rand sehen noch alt aus und sind klein.
 - Cyan-Kugel neben der Figur (vermutlich die Drohne).
 - Boden und Himmel sind sehr hell, wenig Tiefe.
-- Schmiede und Katapult fehlen in der Welt, Upgrades nur über den Shop-Knopf.
+- Schmiede und Katapult: **behoben P3.2**.
+- Schmiede-Schild liegt am Handy halb hinter dem Knopf MEHR (P3).
+- Stations-Fenster sind englisch und voller Fachwörter (P6).
+- Freunde-Station: Einlade-Fenster im Studio nicht prüfbar.

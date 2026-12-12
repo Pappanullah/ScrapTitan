@@ -9,6 +9,9 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local TitanConfig = require(Shared:WaitForChild("config"):WaitForChild("TitanConfig"))
 
+local Kit = require(script.Parent:WaitForChild("StationKit"))
+local HubBuilder = require(script.Parent:WaitForChild("HubBuilder"))
+
 local IslandBuilder = {}
 
 -- Alte Weltordner; Titan, Schildmasten, Gegner und Docks bleiben sichtbar
@@ -37,44 +40,13 @@ local FUNNEL = Vector3.new(22, TOP, 70)
 
 local GROUND = Color3.fromRGB(167, 180, 212)
 local ARENA = Color3.fromRGB(138, 152, 188)
-local PATH = Color3.fromRGB(255, 233, 176) -- #FFE9B0
-local METAL = Color3.fromRGB(143, 160, 189) -- #8FA0BD
+local PATH = Kit.PATH
+local METAL = Kit.METAL
 local ROCK = Color3.fromRGB(196, 146, 108)
 local ROCK_DARK = Color3.fromRGB(180, 130, 96)
 local CLOUD = Color3.fromRGB(232, 244, 252)
-local MONEY = Color3.fromRGB(53, 201, 74) -- #35C94A
-local OUTLINE = Color3.fromRGB(20, 24, 36) -- #141824
-
-local function _part(parent: Instance, name: string, size: Vector3, cf: CFrame, color: Color3): Part
-	local part = Instance.new("Part")
-	part.Name = name
-	part.Size = size
-	part.CFrame = cf
-	part.Color = color
-	part.Material = Enum.Material.SmoothPlastic
-	part.TopSurface = Enum.SurfaceType.Smooth
-	part.BottomSurface = Enum.SurfaceType.Smooth
-	part.Anchored = true
-	part.Parent = parent
-	return part
-end
-
--- Flache Scheibe, deren Oberseite auf der Hoehe "top" liegt
-local function _disc(
-	parent: Instance,
-	name: string,
-	radius: number,
-	thickness: number,
-	center: Vector3,
-	top: number,
-	color: Color3
-): Part
-	local cf = CFrame.new(center.X, top - thickness / 2, center.Z)
-		* CFrame.Angles(0, 0, math.pi / 2)
-	local part = _part(parent, name, Vector3.new(thickness, radius * 2, radius * 2), cf, color)
-	part.Shape = Enum.PartType.Cylinder
-	return part
-end
+local MONEY = Kit.MONEY
+local OUTLINE = Kit.OUTLINE
 
 local function _hide(instance: Instance): ()
 	if instance:IsA("BasePart") then
@@ -126,19 +98,19 @@ local function _hideLegacyWorld(): ()
 end
 
 local function _buildGround(island: Folder): ()
-	_disc(island, "IslandGround", RADIUS, 4, Vector3.zero, TOP, GROUND)
-	_disc(island, "IslandRockUpper", RADIUS * 0.82, 14, Vector3.zero, TOP - 4, ROCK)
-	_disc(island, "IslandRockMiddle", RADIUS * 0.55, 18, Vector3.zero, TOP - 18, ROCK_DARK)
-	_disc(island, "IslandRockTip", RADIUS * 0.25, 20, Vector3.zero, TOP - 36, ROCK)
-	_disc(island, "ArenaFloor", 44, 0.1, Vector3.zero, TOP + 0.04, ARENA)
+	Kit.disc(island, "IslandGround", RADIUS, 4, Vector3.zero, TOP, GROUND)
+	Kit.disc(island, "IslandRockUpper", RADIUS * 0.82, 14, Vector3.zero, TOP - 4, ROCK)
+	Kit.disc(island, "IslandRockMiddle", RADIUS * 0.55, 18, Vector3.zero, TOP - 18, ROCK_DARK)
+	Kit.disc(island, "IslandRockTip", RADIUS * 0.25, 20, Vector3.zero, TOP - 36, ROCK)
+	Kit.disc(island, "ArenaFloor", 44, 0.1, Vector3.zero, TOP + 0.04, ARENA)
 
 	local pathStart = SPAWN.Z + 10
 	local pathEnd = 40
 	local pathCf = CFrame.new(0, TOP + 0.04, (pathStart + pathEnd) / 2)
-	_part(island, "HomePath", Vector3.new(18, 0.12, pathStart - pathEnd), pathCf, PATH).CanCollide =
+	Kit.part(island, "HomePath", Vector3.new(18, 0.12, pathStart - pathEnd), pathCf, PATH).CanCollide =
 		false
 	local branchCf = CFrame.new(FUNNEL.X / 2, TOP + 0.03, FUNNEL.Z)
-	_part(island, "SellPath", Vector3.new(FUNNEL.X, 0.1, 12), branchCf, PATH).CanCollide = false
+	Kit.part(island, "SellPath", Vector3.new(FUNNEL.X, 0.1, 12), branchCf, PATH).CanCollide = false
 end
 
 local function _buildRailing(island: Folder): ()
@@ -148,15 +120,15 @@ local function _buildRailing(island: Folder): ()
 		local angle = (i / segments) * math.pi * 2
 		local pos = Vector3.new(math.cos(angle), 0, math.sin(angle)) * (RADIUS - 2)
 		local cf = CFrame.lookAt(pos + Vector3.new(0, TOP, 0), Vector3.new(0, TOP, 0))
-		_part(island, "RailPost", Vector3.new(2, 4, 2), cf * CFrame.new(length / 2, 2, 0), METAL)
-		_part(
+		Kit.part(island, "RailPost", Vector3.new(2, 4, 2), cf * CFrame.new(length / 2, 2, 0), METAL)
+		Kit.part(
 			island,
 			"RailBar",
 			Vector3.new(length + 1, 1.2, 1.2),
 			cf * CFrame.new(0, 3.6, 0),
 			PATH
 		)
-		local wall = _part(
+		local wall = Kit.part(
 			island,
 			"RailWall",
 			Vector3.new(length + 1, 40, 1),
@@ -176,7 +148,7 @@ local function _buildClouds(island: Folder): ()
 		local distance = RADIUS + rng:NextNumber(20, 110)
 		local pos = Vector3.new(math.cos(angle) * distance, -45, math.sin(angle) * distance)
 		local size = Vector3.new(rng:NextNumber(60, 110), rng:NextNumber(14, 22), 50)
-		local cloud = _part(island, "Cloud", size, CFrame.new(pos), CLOUD)
+		local cloud = Kit.part(island, "Cloud", size, CFrame.new(pos), CLOUD)
 		cloud.CanCollide = false
 		cloud.CanQuery = false
 		cloud.CastShadow = false
@@ -188,17 +160,17 @@ end
 
 local function _buildFunnel(island: Folder, onSellTouch: (BasePart) -> ()): ()
 	local base = CFrame.new(FUNNEL)
-	_disc(island, "FunnelBase", 8, 0.6, FUNNEL, TOP + 0.6, OUTLINE)
+	Kit.disc(island, "FunnelBase", 8, 0.6, FUNNEL, TOP + 0.6, OUTLINE)
 	for side = 0, 3 do
 		local turn = base * CFrame.Angles(0, side * math.pi / 2, 0)
 		local wallCf = turn * CFrame.new(0, 3.4, -5.6) * CFrame.Angles(math.rad(-28), 0, 0)
-		_part(island, "FunnelWall", Vector3.new(11, 5, 1.2), wallCf, MONEY).CanCollide = false
+		Kit.part(island, "FunnelWall", Vector3.new(11, 5, 1.2), wallCf, MONEY).CanCollide = false
 		local rimCf = turn * CFrame.new(0, 5.7, -6.8)
-		_part(island, "FunnelRim", Vector3.new(14.8, 1.2, 1.2), rimCf, PATH).CanCollide = false
+		Kit.part(island, "FunnelRim", Vector3.new(14.8, 1.2, 1.2), rimCf, PATH).CanCollide = false
 	end
 
 	local pad =
-		_part(island, "SellPad", Vector3.new(11, 6, 11), base * CFrame.new(0, 3.6, 0), MONEY)
+		Kit.part(island, "SellPad", Vector3.new(11, 6, 11), base * CFrame.new(0, 3.6, 0), MONEY)
 	pad.Transparency = 1
 	pad.CanCollide = false
 	pad.CanQuery = false
@@ -210,6 +182,7 @@ local function _buildFunnel(island: Folder, onSellTouch: (BasePart) -> ()): ()
 	sign.StudsOffset = Vector3.new(0, 7, 0)
 	sign.LightInfluence = 0
 	sign.MaxDistance = 120
+	sign.DistanceLowerLimit = 40
 	sign.Parent = pad
 
 	local label = Instance.new("TextLabel")
@@ -227,7 +200,7 @@ local function _buildFunnel(island: Folder, onSellTouch: (BasePart) -> ()): ()
 end
 
 local function _placeSpawn(island: Folder): ()
-	_disc(island, "SpawnPadRing", 7, 0.3, SPAWN, TOP + 0.2, METAL)
+	Kit.disc(island, "SpawnPadRing", 7, 0.3, SPAWN, TOP + 0.2, METAL)
 	local spawnLocation = Workspace:FindFirstChild("SpawnLocation")
 	if spawnLocation and spawnLocation:IsA("SpawnLocation") then
 		local pos = SPAWN + Vector3.new(0, 0.6, 0)
@@ -236,7 +209,7 @@ local function _placeSpawn(island: Folder): ()
 end
 
 -- Nach allen alten Weltbauern aufrufen
-function IslandBuilder.init(onSellTouch: (BasePart) -> ()): ()
+function IslandBuilder.init(onSellTouch: (BasePart) -> (), onCatapultTouch: (BasePart) -> ()): ()
 	_hideLegacyWorld()
 
 	local island = Instance.new("Folder")
@@ -245,6 +218,7 @@ function IslandBuilder.init(onSellTouch: (BasePart) -> ()): ()
 	_buildRailing(island)
 	_buildClouds(island)
 	_buildFunnel(island, onSellTouch)
+	HubBuilder.build(island, TOP, onCatapultTouch)
 	_placeSpawn(island)
 	island.Parent = Workspace
 end

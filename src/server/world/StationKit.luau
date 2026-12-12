@@ -1,0 +1,85 @@
+--!strict
+-- O76 P3: gemeinsame Bausteine fuer Insel und Stationen
+
+local StationKit = {}
+
+StationKit.OUTLINE = Color3.fromRGB(20, 24, 36) -- #141824
+StationKit.METAL = Color3.fromRGB(143, 160, 189) -- #8FA0BD
+StationKit.WOOD = Color3.fromRGB(216, 154, 91) -- #D89A5B
+StationKit.PATH = Color3.fromRGB(255, 233, 176) -- #FFE9B0
+StationKit.ORANGE = Color3.fromRGB(255, 138, 31) -- #FF8A1F
+StationKit.BLUE = Color3.fromRGB(30, 167, 255) -- #1EA7FF
+StationKit.MONEY = Color3.fromRGB(53, 201, 74) -- #35C94A
+StationKit.LIGHT = Color3.fromRGB(237, 232, 218) -- #EDE8DA
+
+function StationKit.part(
+	parent: Instance,
+	name: string,
+	size: Vector3,
+	cf: CFrame,
+	color: Color3
+): Part
+	local part = Instance.new("Part")
+	part.Name = name
+	part.Size = size
+	part.CFrame = cf
+	part.Color = color
+	part.Material = Enum.Material.SmoothPlastic
+	part.TopSurface = Enum.SurfaceType.Smooth
+	part.BottomSurface = Enum.SurfaceType.Smooth
+	part.Anchored = true
+	part.Parent = parent
+	return part
+end
+
+-- Flache Scheibe, deren Oberseite auf der Hoehe "top" liegt
+function StationKit.disc(
+	parent: Instance,
+	name: string,
+	radius: number,
+	thickness: number,
+	center: Vector3,
+	top: number,
+	color: Color3
+): Part
+	local cf = CFrame.new(center.X, top - thickness / 2, center.Z)
+		* CFrame.Angles(0, 0, math.pi / 2)
+	local size = Vector3.new(thickness, radius * 2, radius * 2)
+	local part = StationKit.part(parent, name, size, cf, color)
+	part.Shape = Enum.PartType.Cylinder
+	return part
+end
+
+-- Ein Schild je Station: Symbol und ein Wort, nur in der Naehe sichtbar
+function StationKit.sign(
+	adornee: BasePart,
+	text: string,
+	color: Color3,
+	height: number,
+	maxDistance: number
+): ()
+	local sign = Instance.new("BillboardGui")
+	sign.Name = "StationSign"
+	sign.Size = UDim2.fromScale(11, 2.6)
+	sign.StudsOffsetWorldSpace = Vector3.new(0, height, 0)
+	sign.LightInfluence = 0
+	sign.MaxDistance = maxDistance
+	-- aus der Naehe nicht weiter wachsen, sonst deckt das Schild das halbe Bild zu
+	sign.DistanceLowerLimit = 40
+	sign.Parent = adornee
+
+	local label = Instance.new("TextLabel")
+	label.Size = UDim2.fromScale(1, 1)
+	label.BackgroundColor3 = StationKit.OUTLINE
+	label.Text = text
+	label.TextColor3 = color
+	label.TextScaled = true
+	label.Font = Enum.Font.GothamBlack
+	label.Parent = sign
+
+	local corner = Instance.new("UICorner")
+	corner.CornerRadius = UDim.new(0.3, 0)
+	corner.Parent = label
+end
+
+return StationKit

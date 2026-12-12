@@ -179,7 +179,17 @@ DuoChallengeService.init()
 ArtDirectionService.init()
 if FeatureFlags.NEW_ISLAND then
 	local worldFolder = script:WaitForChild("world")
-	require(worldFolder:WaitForChild("IslandBuilder")).init(DockService.handleFunnelTouch)
+	require(worldFolder:WaitForChild("IslandBuilder")).init(
+		DockService.handleFunnelTouch,
+		function(hit: BasePart)
+			-- Abschuss links vom Weg, Landung am Rand der Arena
+			CatapultService.launchFromIslandPad(
+				hit,
+				Vector3.new(-20, 4, 48),
+				Vector3.new(-8, 5, 22)
+			)
+		end
+	)
 end
 TitanWindowService.init()
 WorldPerfAuditService.init()

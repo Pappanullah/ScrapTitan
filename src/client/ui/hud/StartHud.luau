@@ -4,6 +4,10 @@
 
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local UserInputService = game:GetService("UserInputService")
+local Players = game:GetService("Players")
+local ProximityPromptService = game:GetService("ProximityPromptService")
+local SocialService = game:GetService("SocialService")
+local Workspace = game:GetService("Workspace")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Remotes = require(Shared:WaitForChild("network"):WaitForChild("Remotes"))
@@ -213,7 +217,62 @@ local function _buildMenus(screenGui: ScreenGui, openWindow: (string) -> ()): ()
 	end
 end
 
+local function _inviteFriends(): ()
+	local player = Players.LocalPlayer
+	task.spawn(function()
+		local ok, canInvite = pcall(function()
+			return SocialService:CanSendGameInviteAsync(player)
+		end)
+		if ok and canInvite then
+			pcall(function()
+				SocialService:PromptGameInvite(player)
+			end)
+		end
+	end)
+end
+
+-- Stationen auf der Insel oeffnen nur Fenster auf diesem Geraet, der Server tut dabei nichts
+local function _bindStations(openWindow: (string) -> ()): ()
+	local function attach(instance: Instance): ()
+		if not instance:IsA("BasePart") or not instance:GetAttribute("OpensWindow") then
+			return
+		end
+		local prompt = Instance.new("ProximityPrompt")
+		prompt.Name = "StationPrompt"
+		prompt.ObjectText = (instance:GetAttribute("StationTitle") :: string?) or ""
+		prompt.ActionText = "Öffnen"
+		prompt.KeyboardKeyCode = Enum.KeyCode.F
+		prompt.MaxActivationDistance = 12
+		prompt.RequiresLineOfSight = false
+		prompt.Parent = instance
+	end
+
+	task.spawn(function()
+		local island = Workspace:WaitForChild("ScrapIsland", 60)
+		if not island then
+			return
+		end
+		island.DescendantAdded:Connect(attach)
+		for _, instance in ipairs(island:GetDescendants()) do
+			attach(instance)
+		end
+	end)
+
+	ProximityPromptService.PromptTriggered:Connect(function(prompt: ProximityPrompt)
+		local pad = prompt.Parent
+		local window = pad and pad:GetAttribute("OpensWindow")
+		if window == "Invite" then
+			_inviteFriends()
+		elseif type(window) == "string" then
+			openWindow(window)
+		end
+	end)
+end
+
 function StartHud.init(screenGui: ScreenGui, openWindow: (string) -> ()): ()
+	if FeatureFlags.NEW_ISLAND then
+		_bindStations(openWindow)
+	end
 	local store = Instance.new("Frame")
 	store.Name = "LegacyHudStore"
 	store.Size = UDim2.fromScale(1, 1)

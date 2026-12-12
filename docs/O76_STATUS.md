@@ -1,8 +1,8 @@
 # O76 Status
 
 ## Jetzt
-- **Paket:** P3 Schritt 1 fertig (Insel, Geländer, Weg, Verkaufstrichter). `FeatureFlags.NEW_ISLAND` schaltet zurück.
-- **Nächster Schritt:** P3 Schritt 2: die Stationen Schmiede, Drohnen, Sammlung, Freunde und das Katapult.
+- **Paket:** P3 im Kern fertig (Insel, Verkauf, 4 Stationen, Katapult). Offen aus P3: ferne gesperrte Inseln, Docks neu gestalten.
+- **Nächster Schritt:** P4 (Titan und Kernschleife): Schneide-Knopf halten, Teile fallen sichtbar, Magnet, Rucksack wächst, Titan greift mit Vorwarnung an.
 - P1 offen: Prüfung auf echtem Handy.
 
 ## P3-Plan (aus den Entwürfen)
@@ -32,6 +32,7 @@
 ## Erledigt
 | Was | Beleg |
 |---|---|
+| P3.2: Schmiede, Drohnen, Sammlung, Freunde, Katapult | `o76/p3_stationen_*.jpg`; Shop, Sammelbuch, Drohnen-Fenster öffnen; Katapult fliegt und landet; Gate 25/25, 36 Smoke-Flags |
 | P3.1: Insel, ein Verkaufstrichter, Start mit Blick auf den Titan | `o76/p3_spawn.jpg`, `o76/p3_oben.jpg`; Testteil verkauft (+100 $), Gate 25/25, 36 Smoke-Flags |
 | Anleitung zeigt auf den echten Titan (vorher auf ein Gerät am Dock) | im Spiel: 100 m |
 | Start-HUD (Geld, Tasche, Zahnrad, Shop, Mehr, Schneiden) | `o76/p1_hud_mehr.jpg`, Commit 290ebf5 |
@@ -46,6 +47,9 @@
 Siehe `O76_MAENGEL.md`.
 
 ## Entscheidungen
+- Stations-Knöpfe entstehen nur auf dem Gerät des Spielers und öffnen nur Fenster: kein Server-Auslöser, deshalb keine `SecurityAudit`-Prüfung nötig. Das Katapult läuft über die geprüfte Server-Logik.
+- Stationen öffnen mit F, weil E der Schneide-Knopf ist.
+- Katapult ist sofort nutzbar; die Freischaltung nach dem ersten Titan kommt in P7.
 - Die alte Welt wird nur unsichtbar geschaltet, weil Services und Tests ihre Objekte noch suchen. Sie kostet weiter Leistung, bis sie abgelöst ist.
 - Reisen in alte Zonen ist auf der Insel gesperrt, sonst fiele man ins Leere.
 - Alle Zonen haben jetzt dasselbe Tageslicht: die Zonen-Färbung machte alles cyan und rosa.

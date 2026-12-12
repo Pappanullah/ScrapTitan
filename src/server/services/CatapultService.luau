@@ -126,10 +126,14 @@ end
 type PadSpec = {
 	padPos: Vector3,
 	isReturn: boolean,
+	fixed: { pos: Vector3, flight: number, label: string }?,
 }
 
 -- Liefert Ziel und Flugzeit fuer diesen Pad (Hub: Spieler-Index; Rueckkehr: festes Ziel)
 local function _resolveTarget(player: Player, spec: PadSpec): (Vector3, number, string)
+	if spec.fixed then
+		return spec.fixed.pos, spec.fixed.flight, spec.fixed.label
+	end
 	if spec.isReturn then
 		return Overhaul74Config.RETURN_TARGET, Overhaul74Config.RETURN_FLIGHT, "HUB"
 	end
@@ -225,6 +229,23 @@ local function _tryLaunch(player: Player, spec: PadSpec): boolean
 		end)
 	end)
 	return true
+end
+
+-- O76: Katapult auf der Insel; gleiche Pruefungen wie die alten Katapulte
+function CatapultService.launchFromIslandPad(hit: BasePart, padPos: Vector3, target: Vector3): ()
+	local character = hit.Parent
+	if not character or not character:IsA("Model") or hit.Name ~= "HumanoidRootPart" then
+		return
+	end
+	local player = Players:GetPlayerFromCharacter(character)
+	if not player then
+		return
+	end
+	_tryLaunch(player, {
+		padPos = padPos,
+		isReturn = false,
+		fixed = { pos = target, flight = 1.3, label = "TITAN" },
+	})
 end
 
 local function _buildCatapult(
