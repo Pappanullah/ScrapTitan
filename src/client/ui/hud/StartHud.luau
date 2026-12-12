@@ -33,6 +33,8 @@ local HIDDEN_NAMES: { [string]: boolean } = {
 	KeybindSeasonXpStrip = true,
 	MagnetButton = true,
 	BoostButton = true,
+	ServerOverdriveBanner = true,
+	ServerOverdrivePill = true,
 }
 
 local MENU_ITEMS = {
