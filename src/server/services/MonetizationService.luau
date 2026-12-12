@@ -11,6 +11,7 @@ local Monetization = require(Shared:WaitForChild("config"):WaitForChild("Monetiz
 local Overhaul73Config = require(Shared:WaitForChild("config"):WaitForChild("Overhaul73Config"))
 local Remotes = require(Shared:WaitForChild("network"):WaitForChild("Remotes"))
 local FeatureFlags = require(Shared:WaitForChild("config"):WaitForChild("FeatureFlags"))
+local TitanConfig = require(Shared:WaitForChild("config"):WaitForChild("TitanConfig"))
 
 local AnalyticsService = require(script.Parent:WaitForChild("AnalyticsService"))
 local DataService = require(script.Parent:WaitForChild("DataService"))
@@ -93,7 +94,21 @@ local function _grantCrateReward(player: Player, count: number): ()
 				isCore = true,
 				passiveCashPerSec = reward.corePassivePerSec,
 			}
-			table.insert(session.carriedItems, coreItem)
+			-- gespeichert ablegen: ins freie Dock-Sockel, sonst ins Lager
+			local placed = false
+			local dockIndex = session.dockIndex
+			if dockIndex > 0 then
+				for index = 1, TitanConfig.SOCKET_COUNT do
+					if not session.socketCores[index] then
+						PlayerDataService.persistSocketCore(player, index, coreItem)
+						placed = true
+						break
+					end
+				end
+			end
+			if not placed then
+				table.insert(session.profile.coreInventory, coreItem)
+			end
 			session.profile.discoveredIndex[reward.tier .. "_Core"] = true
 		end
 
@@ -197,8 +212,8 @@ local function _processReceipt(receiptInfo: { [string]: any }): Enum.ProductPurc
 	local key = productDef.key
 	if key == "StarterPack" then
 		session.profile.starterPackClaimed = true
+		-- fester Inhalt: Zufallsartikel sind in manchen Laendern gesperrt
 		PlayerDataService.addCash(player, Monetization.STARTER_PACK_CASH)
-		_grantCrateReward(player, 1)
 	elseif key == "ServerWideEvent" then
 		_activateServerEvent(player.DisplayName)
 	elseif key == "SpinWheel1x" then
@@ -264,6 +279,27 @@ function MonetizationService.init(): ()
 	end)
 
 	MarketplaceService.ProcessReceipt = _processReceipt
+
+	-- Gamepass sofort freischalten; das Signal ist faelschbar, darum Besitz nachpruefen
+	MarketplaceService.PromptGamePassPurchaseFinished:Connect(
+		function(player: Player, passId: number, purchased: boolean)
+			if not purchased then
+				return
+			end
+			for passKey, def in pairs(Monetization.GAMEPASSES) do
+				if def.id > 0 and def.id == passId then
+					local ok, owns = pcall(function()
+						return MarketplaceService:UserOwnsGamePassAsync(player.UserId, passId)
+					end)
+					if ok and owns and player.Parent == Players then
+						local session = PlayerDataService.ensureSession(player)
+						session.profile.ownedPasses[passKey] = true
+						PlayerDataService.sync(player)
+					end
+				end
+			end
+		end
+	)
 
 	Remotes.get("RequestSpin").OnServerEvent:Connect(function(player: Player, mode: unknown)
 		if not FeatureFlags.CRATES then

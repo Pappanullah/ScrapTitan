@@ -23,7 +23,7 @@ local DRONES = {
 	},
 	{
 		name = "Laser",
-		effect = "Schneidet mit, du schneller",
+		effect = "Du schneidest schneller",
 		cost = 750,
 		color = UiTheme.COLORS.ACCENT_AMBER,
 	},
@@ -77,7 +77,7 @@ function DroneWindow.create(parent: Instance)
 		button.Activated:Connect(function()
 			local tier = math.max(1, (player:GetAttribute("DroneFusionTier") :: number?) or 1)
 			if index == tier + 1 then
-				Remotes.getEvent("RequestDroneFusion"):FireServer()
+				Remotes.get("RequestDroneFusion"):FireServer()
 			end
 		end)
 		cards[index] = { button = button, state = state, setPrice = setPrice }

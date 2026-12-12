@@ -36,6 +36,8 @@ export type ProfileData = {
 	dailyStreak: number,
 	lastDailyClaimDay: number,
 	freeSpins: number,
+	-- O76: gekaufte Drohnenstufe (optional, altes Schema bleibt lesbar)
+	droneTier: number?,
 	tutorialRewardClaimed: boolean,
 	seasonXp: number,
 	claimedPassTiers: { [string]: boolean },
@@ -125,6 +127,7 @@ local function _createTemplate(): ProfileData
 		dailyStreak = 0,
 		lastDailyClaimDay = 0,
 		freeSpins = 0,
+		droneTier = 1,
 		tutorialRewardClaimed = false,
 		seasonXp = 0,
 		claimedPassTiers = {},
@@ -264,6 +267,9 @@ local function _migrateProfile(stored: { [string]: any }?): ProfileData
 	end
 	if type(raw.freeSpins) == "number" and raw.freeSpins == raw.freeSpins then
 		data.freeSpins = math.max(0, math.floor(raw.freeSpins))
+	end
+	if type(raw.droneTier) == "number" and raw.droneTier == raw.droneTier then
+		data.droneTier = math.clamp(math.floor(raw.droneTier), 1, 4)
 	end
 	if type(raw.tutorialRewardClaimed) == "boolean" then
 		data.tutorialRewardClaimed = raw.tutorialRewardClaimed

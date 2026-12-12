@@ -97,6 +97,16 @@ local function _syncPlayerAttributes(player: Player, tier: number): ()
 	player:SetAttribute("DroneFusionBonusPct", def.bonusPct)
 end
 
+-- gekaufte Stufe aus dem Spielstand holen, sobald er geladen ist
+local function _restoreTier(player: Player): ()
+	task.spawn(function()
+		local session = PlayerDataService.ensureSession(player)
+		if player.Parent then
+			_syncPlayerAttributes(player, session.profile.droneTier or 1)
+		end
+	end)
+end
+
 local function _fireOptionalRemote(remoteName: string, payload: any): ()
 	local ok, remote = pcall(Remotes.getEvent, remoteName)
 	if ok and remote and remote:IsA("RemoteEvent") then
@@ -110,7 +120,9 @@ local function _tryFuseDrone(player: Player, fxOrigin: Vector3?): boolean
 		return false
 	end
 
-	local currentTier = DroneFusionService.getTier(player)
+	local session = PlayerDataService.ensureSession(player)
+	-- erst die gespeicherte Stufe, damit niemand doppelt bezahlt
+	local currentTier = math.max(DroneFusionService.getTier(player), session.profile.droneTier or 1)
 	if currentTier >= #DRONE_TIERS then
 		PlayerDataService.sendToast(
 			player,
@@ -134,7 +146,9 @@ local function _tryFuseDrone(player: Player, fxOrigin: Vector3?): boolean
 		end
 	end
 
+	session.profile.droneTier = nextTier
 	_syncPlayerAttributes(player, nextTier)
+	PlayerDataService.sync(player)
 
 	local burstPos = fxOrigin or (hrp.Position + Vector3.new(0, 2.5, 0))
 	_fireOptionalRemote("DroneFusionFx", {
@@ -153,7 +167,7 @@ local function _tryFuseDrone(player: Player, fxOrigin: Vector3?): boolean
 
 	PlayerDataService.sendToast(
 		player,
-		string.format("★ DRONE FUSION: %s (Tier %d) aktiviert!", nextDef.name, nextTier),
+		"★ Neue Drohne aktiv!",
 		nextDef.accentColor
 	)
 	return true
@@ -324,10 +338,12 @@ function DroneFusionService.init(): ()
 		else
 			_syncPlayerAttributes(player, player:GetAttribute("DroneFusionTier") :: number)
 		end
+		_restoreTier(player)
 	end
 
 	_trove:Connect(Players.PlayerAdded, function(player: Player)
 		_syncPlayerAttributes(player, 1)
+		_restoreTier(player)
 	end)
 
 	_trove:Connect(Players.PlayerRemoving, function(player: Player)
@@ -336,18 +352,15 @@ function DroneFusionService.init(): ()
 		_promptLimiter.clear(player)
 	end)
 
-	local ok, requestRemote = pcall(Remotes.getEvent, "RequestDroneFusion")
-	if ok and requestRemote and requestRemote:IsA("RemoteEvent") then
-		_trove:Connect(requestRemote.OnServerEvent, function(player: Player)
-			if not _fusionLimiter.consume(player) then
-				return
-			end
-			if not SecurityAudit.isAlive(player) then
-				return
-			end
-			_tryFuseDrone(player, nil)
-		end)
-	end
+	_trove:Connect(Remotes.get("RequestDroneFusion").OnServerEvent, function(player: Player)
+		if not _fusionLimiter.consume(player) then
+			return
+		end
+		if not SecurityAudit.isAlive(player) then
+			return
+		end
+		_tryFuseDrone(player, nil)
+	end)
 
 	DroneFusionService.spawnStation()
 end

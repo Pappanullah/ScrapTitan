@@ -5,6 +5,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Remotes = require(Shared:WaitForChild("network"):WaitForChild("Remotes"))
+local FeatureFlags = require(Shared:WaitForChild("config"):WaitForChild("FeatureFlags"))
 
 local DataService = require(script.Parent:WaitForChild("DataService"))
 local DockTrophyService = require(script.Parent:WaitForChild("DockTrophyService"))
@@ -209,6 +210,10 @@ function ContractService.init(): ()
 	end)
 
 	Remotes.get("ClaimContract").OnServerEvent:Connect(function(player: Player, contractId: unknown)
+		-- ohne Fenster in der neuen Oberflaeche gibt es hier nichts abzuholen
+		if FeatureFlags.NEW_HUD then
+			return
+		end
 		if not _claimLimiter.consume(player) then
 			return
 		end

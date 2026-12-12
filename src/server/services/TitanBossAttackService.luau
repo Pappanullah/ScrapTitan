@@ -43,7 +43,8 @@ local ATTACK_KINDS: { AttackKind } = {
 local TELEGRAPH_DURATION = 1.8
 local ENDGAME_TELEGRAPH_DURATION = 2.6
 local ENDGAME_COUNTER_BUFF_DURATION = 8.0
-local PIT_CHECK_RADIUS = 95
+-- nur die Sandarena (Radius 44): Verkauf und Stationen bleiben sicher
+local PIT_CHECK_RADIUS = 55
 local _initialized = false
 local _activeEndgameAttack: EndgameAttackKind? = nil
 local _activeEndgameToken = 0

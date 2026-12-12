@@ -5420,6 +5420,12 @@ function MainHud.init(
 			if type(payload) ~= "table" then
 				return
 			end
+			-- ausserhalb der Arena droht nichts, also keine Warnung
+			local character = game:GetService("Players").LocalPlayer.Character
+			local root = character and character:FindFirstChild("HumanoidRootPart") :: BasePart?
+			if root and Vector2.new(root.Position.X, root.Position.Z).Magnitude > 58 then
+				return
+			end
 			bossWarnToken += 1
 			local myToken = bossWarnToken
 

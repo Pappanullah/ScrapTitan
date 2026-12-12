@@ -58,7 +58,7 @@ local devProducts: { [string]: DevProductDef } = {
 	StarterPack = table.freeze({
 		key = "StarterPack",
 		id = 0,
-		displayName = "Starter-Pack (+$500 & 1× Spin)",
+		displayName = "Starter-Pack (+$1500)",
 		priceRobux = 79,
 	}),
 	EmergencySaveLoot = table.freeze({
@@ -121,7 +121,7 @@ Monetization.PASS_CARRY_MULTIPLIER = 2.0
 Monetization.PASS_SPEED_MULTIPLIER = 1.20
 Monetization.AUTO_MAGNET_RADIUS = 18
 Monetization.STARTER_PACK_DELAY_SEC = 300
-Monetization.STARTER_PACK_CASH = 500
+Monetization.STARTER_PACK_CASH = 1500
 Monetization.SERVER_EVENT_DURATION_SEC = 900
 
 local crateRewards: { CrateTier } = {
