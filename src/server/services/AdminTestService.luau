@@ -8,6 +8,8 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
 local Workspace = game:GetService("Workspace")
 
+local LegacyWorld = require(script.Parent.Parent:WaitForChild("world"):WaitForChild("LegacyWorld"))
+
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local AsphaltAudioAssets = require(Shared:WaitForChild("config"):WaitForChild("AsphaltAudioAssets"))
 local AssetRegistry = require(Shared:WaitForChild("config"):WaitForChild("AssetRegistry"))
@@ -342,14 +344,14 @@ function AdminTestService.runCombatLoopSmokeTest(player: Player): boolean
 
 		-- Schritt 0: Workspace-Präsenzcheck (Overhaul 33 / 35 / 36 Props)
 		assert(
-			workspace:FindFirstChild("DockBridgeSpan_1", true) ~= nil,
+			LegacyWorld.find("DockBridgeSpan_1") ~= nil,
 			"Workspace.DockBridgeSpan_1 fehlt"
 		)
 		assert(
-			workspace:FindFirstChild("OverheadCableGantry_1", true) ~= nil,
+			LegacyWorld.find("OverheadCableGantry_1") ~= nil,
 			"Workspace.OverheadCableGantry_1 fehlt"
 		)
-		local telemetryConsole = workspace:FindFirstChild("ArenaTelemetryConsole", true)
+		local telemetryConsole = LegacyWorld.find("ArenaTelemetryConsole")
 		assert(telemetryConsole ~= nil, "Workspace.ArenaTelemetryConsole fehlt")
 		local telemetryGui = telemetryConsole:FindFirstChild("TelemetryConsoleGui", true)
 		assert(
@@ -359,34 +361,34 @@ function AdminTestService.runCombatLoopSmokeTest(player: Player): boolean
 			"TelemetryConsoleGui fehlt oder LightInfluence ~= 0"
 		)
 		assert(
-			workspace:FindFirstChild("PitRailgunCapacitorBank_West", true) ~= nil,
+			LegacyWorld.find("PitRailgunCapacitorBank_West") ~= nil,
 			"Workspace.PitRailgunCapacitorBank_West fehlt"
 		)
 		assert(
-			workspace:FindFirstChild("PitRailgunCapacitorBank_East", true) ~= nil,
+			LegacyWorld.find("PitRailgunCapacitorBank_East") ~= nil,
 			"Workspace.PitRailgunCapacitorBank_East fehlt"
 		)
 		assert(
-			workspace:FindFirstChild("TelemetryHoloProjector", true) ~= nil,
+			LegacyWorld.find("TelemetryHoloProjector") ~= nil,
 			"Workspace.TelemetryHoloProjector fehlt"
 		)
 		assert(
-			workspace:FindFirstChild("DockRepairGantry", true) ~= nil,
+			LegacyWorld.find("DockRepairGantry") ~= nil,
 			"Workspace.DockRepairGantry fehlt"
 		)
 
 		-- Schritt 0b: Overhaul 37 Workspace-Präsenzcheck
 		assert(
-			workspace:FindFirstChild("TitanCoreExtractionPod_1", true) ~= nil,
+			LegacyWorld.find("TitanCoreExtractionPod_1") ~= nil,
 			"Workspace.TitanCoreExtractionPod_1 fehlt"
 		)
 		for i = 1, 4 do
 			assert(
-				workspace:FindFirstChild("PitAerialRingPylon_" .. tostring(i), true) ~= nil,
+				LegacyWorld.find("PitAerialRingPylon_" .. tostring(i)) ~= nil,
 				"Workspace.PitAerialRingPylon_" .. tostring(i) .. " fehlt"
 			)
 		end
-		local bazaarTerminal = workspace:FindFirstChild("BazaarContractTerminal", true)
+		local bazaarTerminal = LegacyWorld.find("BazaarContractTerminal")
 		assert(bazaarTerminal ~= nil, "Workspace.BazaarContractTerminal fehlt")
 		local contractGui = bazaarTerminal:FindFirstChild("ContractTerminalGui", true)
 		assert(
@@ -403,18 +405,18 @@ function AdminTestService.runCombatLoopSmokeTest(player: Player): boolean
 		-- Schritt 0c: Overhaul 38 Workspace-Präsenzcheck & API-Probe
 		for i = 1, 3 do
 			assert(
-				workspace:FindFirstChild("TitanOverloadShieldGen_" .. tostring(i), true) ~= nil,
+				LegacyWorld.find("TitanOverloadShieldGen_" .. tostring(i)) ~= nil,
 				"Workspace.TitanOverloadShieldGen_" .. tostring(i) .. " fehlt"
 			)
 		end
 		for i = 1, 4 do
 			assert(
-				workspace:FindFirstChild("PitHazardSirenBeacon_" .. tostring(i), true) ~= nil,
+				LegacyWorld.find("PitHazardSirenBeacon_" .. tostring(i)) ~= nil,
 				"Workspace.PitHazardSirenBeacon_" .. tostring(i) .. " fehlt"
 			)
 		end
 		assert(
-			workspace:FindFirstChild("DockUpgradeWorkbench", true) ~= nil,
+			LegacyWorld.find("DockUpgradeWorkbench") ~= nil,
 			"Workspace.DockUpgradeWorkbench fehlt"
 		)
 		setShieldGenState(1, true)
@@ -426,16 +428,16 @@ function AdminTestService.runCombatLoopSmokeTest(player: Player): boolean
 		-- Schritt 0d: Overhaul 39 Workspace-Präsenzcheck & Synergy-Overdrive-Probe
 		for i = 1, 4 do
 			assert(
-				workspace:FindFirstChild("PitSteamPipeManifold_" .. tostring(i), true) ~= nil,
+				LegacyWorld.find("PitSteamPipeManifold_" .. tostring(i)) ~= nil,
 				"Workspace.PitSteamPipeManifold_" .. tostring(i) .. " fehlt"
 			)
 		end
 		assert(
-			workspace:FindFirstChild("BazaarHoloLeaderboard", true) ~= nil,
+			LegacyWorld.find("BazaarHoloLeaderboard") ~= nil,
 			"Workspace.BazaarHoloLeaderboard fehlt"
 		)
 		assert(
-			workspace:FindFirstChild("TitanDebrisCrusher", true) ~= nil,
+			LegacyWorld.find("TitanDebrisCrusher") ~= nil,
 			"Workspace.TitanDebrisCrusher fehlt"
 		)
 		setSteamManifoldState("Overdrive")
@@ -457,23 +459,23 @@ function AdminTestService.runCombatLoopSmokeTest(player: Player): boolean
 		-- Schritt 0e: Overhaul 40 Workspace-Präsenzcheck & Drone-Pad-API-Probe
 		for i = 1, 2 do
 			assert(
-				workspace:FindFirstChild("TitanCoolingTower_" .. tostring(i), true) ~= nil,
+				LegacyWorld.find("TitanCoolingTower_" .. tostring(i)) ~= nil,
 				"Workspace.TitanCoolingTower_" .. tostring(i) .. " fehlt"
 			)
 		end
 		assert(
-			workspace:FindFirstChild("DockDroneLandingPad_1", true) ~= nil
-				or workspace:FindFirstChild("DockDroneLandingPad", true) ~= nil,
+			LegacyWorld.find("DockDroneLandingPad_1") ~= nil
+				or LegacyWorld.find("DockDroneLandingPad") ~= nil,
 			"Workspace.DockDroneLandingPad fehlt"
 		)
 		for i = 1, 4 do
 			assert(
-				workspace:FindFirstChild("PitEmergencyCatwalkGate_" .. tostring(i), true) ~= nil,
+				LegacyWorld.find("PitEmergencyCatwalkGate_" .. tostring(i)) ~= nil,
 				"Workspace.PitEmergencyCatwalkGate_" .. tostring(i) .. " fehlt"
 			)
 		end
 		assert(
-			workspace:FindFirstChild("ScrapTitanMonumentStatue", true) ~= nil,
+			LegacyWorld.find("ScrapTitanMonumentStatue") ~= nil,
 			"Workspace.ScrapTitanMonumentStatue fehlt"
 		)
 		local getDronePads = (WorldBuilderService :: any).getDroneLandingPadPositions
@@ -553,7 +555,7 @@ function AdminTestService.runCombatLoopSmokeTest(player: Player): boolean
 		-- Schritt 0g: Overhaul 42 Monument Prestige Pedestal & Server Milestone Buff (0 DataStore-Writes)
 		for pedIdx = 1, 2 do
 			local ped =
-				workspace:FindFirstChild("BazaarPrestigePedestal_" .. tostring(pedIdx), true)
+				LegacyWorld.find("BazaarPrestigePedestal_" .. tostring(pedIdx))
 			assert(ped ~= nil, "Workspace.BazaarPrestigePedestal_" .. tostring(pedIdx) .. " fehlt")
 			local prestigeGui = ped:FindFirstChild("MonumentPrestigeGui", true)
 			assert(
@@ -564,7 +566,7 @@ function AdminTestService.runCombatLoopSmokeTest(player: Player): boolean
 					.. tostring(pedIdx)
 			)
 		end
-		local monumentPrompt = workspace:FindFirstChild("MonumentPrestigePrompt", true)
+		local monumentPrompt = LegacyWorld.find("MonumentPrestigePrompt")
 		assert(
 			monumentPrompt ~= nil and monumentPrompt:IsA("ProximityPrompt"),
 			"MonumentPrestigePrompt fehlt"
@@ -598,17 +600,17 @@ function AdminTestService.runCombatLoopSmokeTest(player: Player): boolean
 		-- Schritt 0h: Overhaul 43 Magnetic Arc Coils, Conveyor Chutes & Bazaar Neon Sign Banners (0 DataStore-Writes)
 		for coilIdx = 1, 4 do
 			assert(
-				workspace:FindFirstChild("PitMagneticArcCoil_" .. tostring(coilIdx), true) ~= nil,
+				LegacyWorld.find("PitMagneticArcCoil_" .. tostring(coilIdx)) ~= nil,
 				"Workspace.PitMagneticArcCoil_" .. tostring(coilIdx) .. " fehlt"
 			)
 		end
 		assert(
-			workspace:FindFirstChild("DockScrapConveyorChute_1", true) ~= nil,
+			LegacyWorld.find("DockScrapConveyorChute_1") ~= nil,
 			"Workspace.DockScrapConveyorChute_1 fehlt"
 		)
 		for bannerIdx = 1, 2 do
 			assert(
-				workspace:FindFirstChild("BazaarNeonSignBanner_" .. tostring(bannerIdx), true)
+				LegacyWorld.find("BazaarNeonSignBanner_" .. tostring(bannerIdx))
 					~= nil,
 				"Workspace.BazaarNeonSignBanner_" .. tostring(bannerIdx) .. " fehlt"
 			)
@@ -625,21 +627,21 @@ function AdminTestService.runCombatLoopSmokeTest(player: Player): boolean
 		-- Schritt 0i: Overhaul 44 Sky Crane Landmarks, Emergency Jump Pads, Master Control Arch & 90-Asset Apex Trophy Core (0 DataStore-Writes)
 		for craneIdx = 1, 2 do
 			assert(
-				workspace:FindFirstChild("ArenaSkyCraneBoom_" .. tostring(craneIdx), true) ~= nil,
+				LegacyWorld.find("ArenaSkyCraneBoom_" .. tostring(craneIdx)) ~= nil,
 				"Workspace.ArenaSkyCraneBoom_" .. tostring(craneIdx) .. " fehlt"
 			)
 		end
 		for padIdx = 1, 4 do
 			assert(
-				workspace:FindFirstChild("PitEmergencyJumpPad_" .. tostring(padIdx), true) ~= nil,
+				LegacyWorld.find("PitEmergencyJumpPad_" .. tostring(padIdx)) ~= nil,
 				"Workspace.PitEmergencyJumpPad_" .. tostring(padIdx) .. " fehlt"
 			)
 		end
 		assert(
-			workspace:FindFirstChild("HubMasterControlArch", true) ~= nil,
+			LegacyWorld.find("HubMasterControlArch") ~= nil,
 			"Workspace.HubMasterControlArch fehlt"
 		)
-		local apexTrophy = workspace:FindFirstChild("ScrapTitanApexTrophyCore", true)
+		local apexTrophy = LegacyWorld.find("ScrapTitanApexTrophyCore")
 		assert(apexTrophy ~= nil, "Workspace.ScrapTitanApexTrophyCore fehlt")
 		assert(
 			apexTrophy:FindFirstChildWhichIsA("PointLight", true) ~= nil,
@@ -649,7 +651,7 @@ function AdminTestService.runCombatLoopSmokeTest(player: Player): boolean
 		-- Schritt 0j: Overhaul 45 Endgame Counter-Nodes & Boss Attack Counter-Strike (0 DataStore-Writes)
 		for nodeIdx = 1, 4 do
 			local counterNode =
-				workspace:FindFirstChild("PitEndgameCounterNode_" .. tostring(nodeIdx), true)
+				LegacyWorld.find("PitEndgameCounterNode_" .. tostring(nodeIdx))
 			assert(
 				counterNode ~= nil,
 				"Workspace.PitEndgameCounterNode_" .. tostring(nodeIdx) .. " fehlt"
@@ -685,7 +687,7 @@ function AdminTestService.runCombatLoopSmokeTest(player: Player): boolean
 		)
 
 		-- Schritt 0k: Overhaul 46 Boss-Rush Event, Prestige Season Terminal & Arena Portal Landmarks (0 DataStore-Writes)
-		local prestigeTerm = workspace:FindFirstChild("BazaarPrestigeSeasonTerminal", true)
+		local prestigeTerm = LegacyWorld.find("BazaarPrestigeSeasonTerminal")
 		assert(prestigeTerm ~= nil, "Workspace.BazaarPrestigeSeasonTerminal fehlt")
 		local prestigeGui = prestigeTerm:FindFirstChild("PrestigeSeasonGui", true)
 		assert(
@@ -693,15 +695,15 @@ function AdminTestService.runCombatLoopSmokeTest(player: Player): boolean
 			"PrestigeSeasonGui fehlt oder LightInfluence ~= 0"
 		)
 		assert(
-			workspace:FindFirstChild("PitBossRushBeacon_1", true) ~= nil,
+			LegacyWorld.find("PitBossRushBeacon_1") ~= nil,
 			"Workspace.PitBossRushBeacon_1 fehlt"
 		)
 		assert(
-			workspace:FindFirstChild("PitBossRushBeacon_2", true) ~= nil,
+			LegacyWorld.find("PitBossRushBeacon_2") ~= nil,
 			"Workspace.PitBossRushBeacon_2 fehlt"
 		)
 		assert(
-			workspace:FindFirstChild("ApexBossRushGate", true) ~= nil,
+			LegacyWorld.find("ApexBossRushGate") ~= nil,
 			"Workspace.ApexBossRushGate fehlt"
 		)
 		BossRushService.triggerBossRushForTest()
@@ -757,7 +759,7 @@ function AdminTestService.runCombatLoopSmokeTest(player: Player): boolean
 		}
 		for _, landmarkName in ipairs(requiredLandmarks) do
 			assert(
-				Workspace:FindFirstChild(landmarkName, true) ~= nil,
+				LegacyWorld.find(landmarkName) ~= nil,
 				string.format("Workspace.%s fehlt", landmarkName)
 			)
 		end
@@ -769,7 +771,7 @@ function AdminTestService.runCombatLoopSmokeTest(player: Player): boolean
 			"BazaarPrestigeSeasonTerminal",
 		}
 		for _, landmarkName in ipairs(surfaceGuiLandmarks) do
-			local landmark = Workspace:FindFirstChild(landmarkName, true)
+			local landmark = LegacyWorld.find(landmarkName)
 			assert(
 				landmark ~= nil,
 				string.format("Workspace.%s fehlt für SurfaceGui-Check", landmarkName)
@@ -876,7 +878,7 @@ function AdminTestService.runCombatLoopSmokeTest(player: Player): boolean
 			"AsphaltAudioAssets.resolveSoundId('VoidPull', ...) liefert keinen nicht-leeren String"
 		)
 
-		local centuryCore = Workspace:FindFirstChild("ScrapTitanCenturyCore", true)
+		local centuryCore = LegacyWorld.find("ScrapTitanCenturyCore")
 		assert(
 			centuryCore ~= nil and centuryCore:IsA("Model"),
 			"Workspace.ScrapTitanCenturyCore fehlt oder ist kein Model"
@@ -892,7 +894,7 @@ function AdminTestService.runCombatLoopSmokeTest(player: Player): boolean
 		-- Schritt 0o: Overhaul 50 PitChainResonancePylon_1..2 & FinisherChainService prüfen
 		for pylonIdx = 1, 2 do
 			local pylonName = "PitChainResonancePylon_" .. tostring(pylonIdx)
-			local pylonModel = Workspace:FindFirstChild(pylonName, true)
+			local pylonModel = LegacyWorld.find(pylonName)
 			assert(
 				pylonModel ~= nil and pylonModel:IsA("Model"),
 				string.format("Workspace.%s fehlt oder ist kein Model", pylonName)
@@ -939,7 +941,7 @@ function AdminTestService.runCombatLoopSmokeTest(player: Player): boolean
 		)
 
 		-- Schritt 0p: Overhaul 51 BazaarFlashDealKiosk & FlashDealService prüfen
-		local flashKiosk = Workspace:FindFirstChild("BazaarFlashDealKiosk", true)
+		local flashKiosk = LegacyWorld.find("BazaarFlashDealKiosk")
 		assert(
 			flashKiosk ~= nil and flashKiosk:IsA("Model"),
 			"Workspace.BazaarFlashDealKiosk fehlt oder ist kein Model"
@@ -984,7 +986,7 @@ function AdminTestService.runCombatLoopSmokeTest(player: Player): boolean
 
 		for sensorIdx = 1, 2 do
 			local sensorName = "PitWeatherSensorArray_" .. tostring(sensorIdx)
-			local sensorModel = Workspace:FindFirstChild(sensorName, true)
+			local sensorModel = LegacyWorld.find(sensorName)
 			assert(
 				sensorModel ~= nil and sensorModel:IsA("Model"),
 				string.format("Workspace.%s fehlt oder ist kein Model", sensorName)
@@ -1017,7 +1019,7 @@ function AdminTestService.runCombatLoopSmokeTest(player: Player): boolean
 		)
 
 		-- Schritt 0r: Overhaul 53 BazaarMutationCodexWall & MutationMasteryService prüfen
-		local codexWall = Workspace:FindFirstChild("BazaarMutationCodexWall", true)
+		local codexWall = LegacyWorld.find("BazaarMutationCodexWall")
 		assert(
 			codexWall ~= nil and codexWall:IsA("Model"),
 			"Workspace.BazaarMutationCodexWall fehlt oder ist kein Model"
@@ -1310,7 +1312,7 @@ function AdminTestService.runCombatLoopSmokeTest(player: Player): boolean
 
 		local podsFolder = Workspace:FindFirstChild("ZoneExtractionPods")
 		assert(
-			podsFolder ~= nil and #podsFolder:GetChildren() >= 4,
+			podsFolder ~= nil and LegacyWorld.childCount("ZoneExtractionPods") >= 4,
 			"Workspace.ZoneExtractionPods missing or < 4 children"
 		)
 		ExtractionRiskService.simulateForTest(player)

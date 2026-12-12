@@ -652,11 +652,22 @@ local function _buildDockGantryCrane(dockModel: Model, dockCF: CFrame): ()
 	if
 		AssetRegistry.cloneVisual(
 			AssetRegistry.NAMES.DockCraneGantry,
-			dockCF * CFrame.new(-6.1, 6.5, centerZ),
+			dockCF * CFrame.new(-6.1, 0.7, centerZ), -- Modell-Ursprung liegt unten: Fuesse auf die Plattform
 			gantryModel
 		)
 	then
 		_hideProceduralModel(proc)
+		-- Kopfplatten verbinden Beine und Bruecke, sonst klafft dazwischen ein Spalt
+		for _, x in { -9.3, -2.9 } do
+			_makeDockPart(
+				"GantryHeadPlate",
+				Vector3.new(1, 0.4, 2.9),
+				dockCF * CFrame.new(x, 6.9, centerZ),
+				steelDark,
+				Enum.Material.Metal,
+				gantryModel
+			)
+		end
 	end
 end
 
@@ -749,7 +760,7 @@ local function _buildScrapSmelterHopper(
 	local displayPlate = _makeDockPart(
 		"SmelterDisplayPlate",
 		Vector3.new(4.8, 1.3, 0.25),
-		centerCF * CFrame.new(0, 1.0, 3.55),
+		centerCF * CFrame.new(0, 0.65, 3.55),
 		Color3.fromRGB(20, 24, 30),
 		Enum.Material.SmoothPlastic,
 		hopperModel,
@@ -867,7 +878,7 @@ local function _buildArena(): ()
 
 		local consoleVis = AssetRegistry.cloneVisual(
 			AssetRegistry.NAMES.DockControlConsole,
-			statusBoard.CFrame,
+			statusBoard.CFrame * CFrame.new(0, -2.5, 0), -- Ursprung unten: steht auf der Plattform
 			dockModel
 		)
 		if consoleVis then
@@ -981,6 +992,16 @@ local function _buildArena(): ()
 		warningBeacon.Color = Color3.fromRGB(70, 210, 255)
 		warningBeacon.Transparency = 0.7
 		warningBeacon.Parent = dockModel
+
+		local beaconPost = Instance.new("Part")
+		beaconPost.Name = "BeaconPost"
+		beaconPost.Size = Vector3.new(0.35, 2, 0.35)
+		beaconPost.CFrame = dockCF * CFrame.new(8.5, 1.7, 8.5)
+		beaconPost.Anchored = true
+		beaconPost.CanCollide = false
+		beaconPost.Material = Enum.Material.Metal
+		beaconPost.Color = Color3.fromRGB(48, 54, 64)
+		beaconPost.Parent = dockModel
 
 		local dockSlot: DockSlot = {
 			index = i,

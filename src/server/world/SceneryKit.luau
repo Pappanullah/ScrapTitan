@@ -212,6 +212,7 @@ end
 function SceneryKit.cloud(folder: Instance, at: Vector3, scale: number, rng: Random): ()
 	local model = Instance.new("Model")
 	model.Name = "Cloud"
+	model:SetAttribute("SchwebtGewollt", true)
 	for i, offset in
 		{
 			Vector3.new(0, 0, 0),

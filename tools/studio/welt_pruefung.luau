@@ -77,7 +77,10 @@ local count = 0
 for _, d in workspace:GetDescendants() do
 	if d:IsA("BasePart") and not d:IsA("Terrain") and not isCharacter(d) then
 		if d.Transparency >= 0.95 then
-			if d.CanCollide then
+			-- gewollte Waende tragen (selbst oder am Vorfahren) das Attribut "GewollteWand"
+			local meant = d:GetAttribute("GewollteWand")
+				or d:FindFirstAncestorWhichIsA("Model") and (d:FindFirstAncestorWhichIsA("Model") :: Model):GetAttribute("GewollteWand")
+			if d.CanCollide and not meant then
 				table.insert(invisibleWalls, path(d))
 			end
 			continue

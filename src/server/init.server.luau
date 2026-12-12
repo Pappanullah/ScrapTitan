@@ -180,6 +180,9 @@ TitanCannonService.init()
 ContextOfferService.init()
 DuoChallengeService.init()
 -- O75: nach allen Weltbauern, damit jedes erzeugte Teil erfasst wird
+if FeatureFlags.NEW_ISLAND then
+	require(script:WaitForChild("world"):WaitForChild("LegacyWorld")).park()
+end
 ArtDirectionService.init()
 if FeatureFlags.NEW_ISLAND then
 	local worldFolder = script:WaitForChild("world")

@@ -748,6 +748,10 @@ local function _updateSingleHologram(holo: HoloAssembly, t: number): ()
 end
 
 local function _ensureAllHolograms(): ()
+	-- Auf der Insel gibt es den alten Basar nicht: die Hologramme schwebten im Nichts
+	if require(game:GetService("ReplicatedStorage").Shared.config.FeatureFlags).NEW_ISLAND then
+		return
+	end
 	local stations: { StationKey } =
 		{ "Forge" :: StationKey, "Gadgets" :: StationKey, "Fusion" :: StationKey }
 	for stationIdx = 1, #stations do
@@ -779,6 +783,9 @@ local function _registerProjector(inst: Instance): ()
 	local station: StationKey = stationOpt :: StationKey
 	local basePart = _getProjectorBasePart(inst)
 	if not basePart then
+		return
+	end
+	if require(game:GetService("ReplicatedStorage").Shared.config.FeatureFlags).NEW_ISLAND then
 		return
 	end
 	_projectorParts[station] = basePart

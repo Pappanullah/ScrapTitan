@@ -101,15 +101,15 @@ local function _hills(folder: Folder, top: number, radius: number, rng: Random):
 			continue
 		end
 		local angle = math.rad(i * 30 + 15)
-		local at = Vector3.new(math.cos(angle), 0, math.sin(angle)) * (radius - 30)
+		local at = Vector3.new(math.cos(angle), 0, math.sin(angle)) * (radius - 33)
 		local side = CFrame.lookAt(at, Vector3.zero).RightVector
 		local big = i % 3 == 0
 		local height = if big then 5 else 3.8
-		_mound(folder, mounds, top, at, if big then 44 else 36, height, Scenery.GRASS_DARK)
+		_mound(folder, mounds, top, at, if big then 34 else 28, height, Scenery.GRASS_DARK)
 		local flank = if i % 2 == 0 then 1 else -1
-		_mound(folder, mounds, top, at + side * (10 * flank), 24, 2.8, Scenery.GRASS)
+		_mound(folder, mounds, top, at + side * (6 * flank), 18, 2.8, Scenery.GRASS)
 		if big then
-			_mound(folder, mounds, top, at - side * (10 * flank), 18, 2.2, Scenery.GRASS_LIGHT)
+			_mound(folder, mounds, top, at - side * (6 * flank), 14, 2.2, Scenery.GRASS_LIGHT)
 		end
 
 		local peak = Vector3.new(at.X, _surface(mounds, top, at.X, at.Z) - 0.2, at.Z)

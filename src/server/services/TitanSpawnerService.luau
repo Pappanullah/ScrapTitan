@@ -727,6 +727,7 @@ function TitanSpawnerService.spawnTitan(forcedClassId: TitanConfig.TitanClassId?
 
 	local model = Instance.new("Model")
 	model.Name = "ActiveTitan"
+	model:SetAttribute("GewollteWand", true) -- unsichtbare Trefferkoerper unter den Meshes
 	model:SetAttribute("TitanClassId", classDef.id)
 	model:SetAttribute("TitanTier", classDef.tier)
 	model:SetAttribute("TitanEndgameTier", classDef.tier)

@@ -5,6 +5,10 @@
 -- Lokale Achsen je Station: -Z ist vorn (Knopf, Blick zum Startplatz), Haus dahinter.
 -- Neon-Teile bleiben <= 3 Studs, sonst macht ArtDirectionService sie matt.
 
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+
+local TitanConfig = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("config"):WaitForChild("TitanConfig"))
+
 local Kit = require(script.Parent:WaitForChild("StationKit"))
 local Scenery = require(script.Parent:WaitForChild("SceneryKit"))
 
@@ -259,6 +263,7 @@ local function _forge(island: Folder, at: Vector3): ()
 		)
 		puff.Transparency = 0.2
 		puff.CastShadow = false
+		puff:SetAttribute("SchwebtGewollt", true) -- Rauch steigt aus dem Schornstein
 		Scenery.ride(puff, Vector3.new(0.8, 3.2, 0), 2.7, i / 3)
 	end
 
@@ -362,6 +367,8 @@ local function _droneGarage(island: Folder, at: Vector3): ()
 
 	-- Rotoren stehen still in der Hoehe (drehen), der Rumpf wippt darunter leicht
 	local center = landing * CFrame.new(0, 4.4, 0)
+	-- Ladesaeule: daran haengt die Drohne sichtbar
+	_box(folder, "ChargingPost", Vector3.new(0.4, 3, 0.4), landing * CFrame.new(0, 2.1, 0), Kit.OUTLINE)
 	local drone = _group(folder, "Drone", center)
 	Scenery.ball(drone, "DroneBody", 2.4, center.Position, Kit.LIGHT)
 	_lamp(drone, "DroneEye", 0.9, center * CFrame.new(0, 0, -1.1), RED)
@@ -498,11 +505,14 @@ local function _balloon(folder: Instance, at: CFrame, color: Color3, seconds: nu
 	local balloon = _group(folder, "Balloon", at)
 	Scenery.ball(balloon, "BalloonSkin", 2.4, at.Position, color)
 	_box(balloon, "BalloonKnot", Vector3.new(0.5, 0.5, 0.5), at * CFrame.new(0, -1.3, 0), color)
+	-- Die Schnur reicht bis zum Boden, der Ballon ist angebunden
+	-- etwas in den Boden, damit sie auch beim Wippen unten bleibt
+	local length = math.max(1, at.Position.Y - 0.7 - TitanConfig.ISLAND_TOP)
 	_box(
 		balloon,
 		"BalloonString",
-		Vector3.new(0.15, 4, 0.15),
-		at * CFrame.new(0, -3.4, 0),
+		Vector3.new(0.15, length, 0.15),
+		at * CFrame.new(0, -1.4 - length / 2, 0),
 		Kit.OUTLINE
 	)
 	Scenery.bob(balloon, 0.6, seconds)

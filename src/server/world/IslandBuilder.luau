@@ -140,6 +140,7 @@ local function _buildRailing(island: Folder): ()
 		wall.Transparency = 1
 		wall.CanQuery = false
 		wall.CastShadow = false
+		wall:SetAttribute("GewollteWand", true) -- niemand faellt von der Insel
 	end
 end
 
