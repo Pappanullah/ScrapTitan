@@ -143,6 +143,27 @@ AssetRegistry.NAMES = table.freeze({
 	BossShieldGeneratorNode = "BossShieldGeneratorNode",
 	TitanPhaseCoreEmitter = "TitanPhaseCoreEmitter",
 	WeakpointResonanceRelay = "WeakpointResonanceRelay",
+
+	-- O76: neuer Titan (TitanVisuals)
+	TitanV2_Head = "TitanV2_Head",
+	TitanV2_Chest = "TitanV2_Chest",
+	TitanV2_Pelvis = "TitanV2_Pelvis",
+	TitanV2_LegCore_L = "TitanV2_LegCore_L",
+	TitanV2_LegCore_R = "TitanV2_LegCore_R",
+	TitanV2_RibPlate_FL = "TitanV2_RibPlate_FL",
+	TitanV2_RibPlate_FR = "TitanV2_RibPlate_FR",
+	TitanV2_ShoulderPod_L = "TitanV2_ShoulderPod_L",
+	TitanV2_ShoulderPod_R = "TitanV2_ShoulderPod_R",
+	TitanV2_Forearm_L = "TitanV2_Forearm_L",
+	TitanV2_Forearm_R = "TitanV2_Forearm_R",
+	TitanV2_KneeCoil_L = "TitanV2_KneeCoil_L",
+	TitanV2_KneeCoil_R = "TitanV2_KneeCoil_R",
+	TitanV2_LegArmor_L = "TitanV2_LegArmor_L",
+	TitanV2_LegArmor_R = "TitanV2_LegArmor_R",
+	TitanV2_FuelTank_BL = "TitanV2_FuelTank_BL",
+	TitanV2_FuelTank_BR = "TitanV2_FuelTank_BR",
+	TitanV2_ChestHatch_F = "TitanV2_ChestHatch_F",
+	TitanV2_VentModule_T = "TitanV2_VentModule_T",
 })
 
 local namesSet: { [string]: boolean } = {}

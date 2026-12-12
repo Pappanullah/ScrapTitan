@@ -1,5 +1,7 @@
 param(
-    [switch]$ForceAll
+    [switch]$ForceAll,
+    # Nur passende Dateinamen hochladen, z. B. -Only "TitanV2_*"
+    [string]$Only = "*"
 )
 
 $ErrorActionPreference = "Stop"
@@ -40,7 +42,8 @@ if (Test-Path $ManifestPath) {
     }
 }
 
-$fbxFiles = Get-ChildItem -Path $ExportsDir -Filter "*.fbx" | Sort-Object Name
+$allFbx = @(Get-ChildItem -Path $ExportsDir -Filter "*.fbx")
+$fbxFiles = $allFbx | Where-Object { $_.BaseName -like $Only } | Sort-Object Name
 $uploadedCount = 0
 $skippedCount = 0
 $failedList = New-Object System.Collections.Generic.List[string]
@@ -153,7 +156,7 @@ $utf8NoBom = New-Object System.Text.UTF8Encoding($false)
 
 # Update docs/ASSET_IMPORT_MAP.md header count if present
 if (Test-Path $ImportMapPath) {
-    $totalFbx = $fbxFiles.Count
+    $totalFbx = $allFbx.Count
     $readyCount = $manifest.Count
     $mapText = Get-Content -Path $ImportMapPath -Raw -Encoding UTF8
     $mapText = $mapText -replace '\d+/\d+ in Studio importiert \(\d+/\d+ ausstehend\)', "$readyCount/$totalFbx via Open Cloud synchronisiert"

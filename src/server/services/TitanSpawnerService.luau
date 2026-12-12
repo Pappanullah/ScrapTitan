@@ -8,6 +8,7 @@ local Workspace = game:GetService("Workspace")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local FeatureFlags = require(Shared:WaitForChild("config"):WaitForChild("FeatureFlags"))
+local TitanVisuals = require(script.Parent:WaitForChild("TitanVisuals"))
 local AssetRegistry = require(Shared:WaitForChild("config"):WaitForChild("AssetRegistry"))
 local CoopEventConfig = require(Shared:WaitForChild("config"):WaitForChild("CoopEventConfig"))
 local MutationConfig = require(Shared:WaitForChild("config"):WaitForChild("MutationConfig"))
@@ -738,6 +739,7 @@ function TitanSpawnerService.spawnTitan(forcedClassId: TitanConfig.TitanClassId?
 
 	local origin = TitanConfig.PIT_CENTER
 	local dropOffset = Vector3.new(0, 140, 0)
+	local newLook = FeatureFlags.NEW_TITAN and TitanVisuals.isAvailable()
 
 	local frameSpecs = {
 		{ name = "LeftLegCore", pos = Vector3.new(-6, 3.5, 0), size = Vector3.new(3.2, 7, 3.2) },
@@ -764,7 +766,8 @@ function TitanSpawnerService.spawnTitan(forcedClassId: TitanConfig.TitanClassId?
 		if spec.name == "BackSpine" then
 			backSpinePart = framePart
 			if
-				AssetRegistry.cloneVisual(
+				not newLook
+				and AssetRegistry.cloneVisual(
 					AssetRegistry.NAMES.TitanTorsoArmor,
 					framePart.CFrame,
 					model,
@@ -775,7 +778,8 @@ function TitanSpawnerService.spawnTitan(forcedClassId: TitanConfig.TitanClassId?
 			end
 		elseif spec.name == "LeftLegCore" or spec.name == "RightLegCore" then
 			if
-				AssetRegistry.cloneVisual(
+				not newLook
+				and AssetRegistry.cloneVisual(
 					AssetRegistry.NAMES.TitanLegArmor,
 					framePart.CFrame,
 					model,
@@ -795,7 +799,8 @@ function TitanSpawnerService.spawnTitan(forcedClassId: TitanConfig.TitanClassId?
 				then headAsset
 				else AssetRegistry.NAMES.TitanHeadChest
 			if
-				AssetRegistry.cloneVisual(
+				not newLook
+				and AssetRegistry.cloneVisual(
 					chosenHead,
 					framePart.CFrame,
 					model,
@@ -832,90 +837,96 @@ function TitanSpawnerService.spawnTitan(forcedClassId: TitanConfig.TitanClassId?
 		return p
 	end
 
-	local trimDark = Color3.fromRGB(40, 44, 52)
-	local pistonChrome = Color3.fromRGB(185, 195, 208)
+	if newLook then
+		TitanVisuals.dressFrame(model, origin + dropOffset, classDef)
+	else
+		local trimDark = Color3.fromRGB(40, 44, 52)
+		local pistonChrome = Color3.fromRGB(185, 195, 208)
 
-	-- Gestaffelte Panzer-Trimmplatten (Pelvis, TopBridge, Schultern, BackSpine)
-	_makeTitanDecor(
-		"ArmorTrim_PelvisFront",
-		Vector3.new(12.6, 1.4, 0.8),
-		CFrame.new(origin + Vector3.new(0, 6.4, 3.65) + dropOffset),
-		trimDark,
-		Enum.Material.DiamondPlate,
-		nil
-	)
-	_makeTitanDecor(
-		"ArmorTrim_ChestCrest",
-		Vector3.new(10.8, 1.2, 1.1),
-		CFrame.new(origin + Vector3.new(0, 14.2, 3.35) + dropOffset),
-		classDef.accentColor,
-		Enum.Material.Metal,
-		nil
-	)
-	for _, sx in ipairs({ -5.6, 5.6 }) do
+		-- Gestaffelte Panzer-Trimmplatten (Pelvis, TopBridge, Schultern, BackSpine)
 		_makeTitanDecor(
-			"ArmorTrim_ShoulderPlate",
-			Vector3.new(3.4, 1.3, 6.8),
-			CFrame.new(origin + Vector3.new(sx, 15.1, 0) + dropOffset)
-				* CFrame.Angles(0, 0, math.rad(if sx < 0 then 12 else -12)),
+			"ArmorTrim_PelvisFront",
+			Vector3.new(12.6, 1.4, 0.8),
+			CFrame.new(origin + Vector3.new(0, 6.4, 3.65) + dropOffset),
 			trimDark,
 			Enum.Material.DiamondPlate,
 			nil
 		)
-	end
-	for ribIdx = 0, 2 do
 		_makeTitanDecor(
-			"ArmorTrim_SpineRib_" .. tostring(ribIdx + 1),
-			Vector3.new(7.2, 0.85, 2.8),
-			CFrame.new(origin + Vector3.new(0, 8.2 + ribIdx * 2.1, -2.9) + dropOffset),
-			trimDark,
-			Enum.Material.Metal,
-			nil
-		)
-	end
-
-	-- Leuchtende Energie-Leitungen entlang Spine & Beinen
-	for _, sx in ipairs({ -1.7, 1.7 }) do
-		_makeTitanDecor(
-			"SpineEnergyConduit",
-			Vector3.new(0.45, 7.2, 0.45),
-			CFrame.new(origin + Vector3.new(sx, 10.5, -4.15) + dropOffset),
+			"ArmorTrim_ChestCrest",
+			Vector3.new(10.8, 1.2, 1.1),
+			CFrame.new(origin + Vector3.new(0, 14.2, 3.35) + dropOffset),
 			classDef.accentColor,
-			Enum.Material.Neon,
+			Enum.Material.Metal,
 			nil
 		)
-	end
-	for _, legX in ipairs({ -6, 6 }) do
-		_makeTitanDecor(
-			"LegEnergyConduit",
-			Vector3.new(0.4, 6.4, 0.4),
-			CFrame.new(
-				origin + Vector3.new(legX + (if legX < 0 then -1.65 else 1.65), 3.5, 0) + dropOffset
-			),
-			classDef.accentColor,
-			Enum.Material.Neon,
-			nil
-		)
+		for _, sx in ipairs({ -5.6, 5.6 }) do
+			_makeTitanDecor(
+				"ArmorTrim_ShoulderPlate",
+				Vector3.new(3.4, 1.3, 6.8),
+				CFrame.new(origin + Vector3.new(sx, 15.1, 0) + dropOffset)
+					* CFrame.Angles(0, 0, math.rad(if sx < 0 then 12 else -12)),
+				trimDark,
+				Enum.Material.DiamondPlate,
+				nil
+			)
+		end
+		for ribIdx = 0, 2 do
+			_makeTitanDecor(
+				"ArmorTrim_SpineRib_" .. tostring(ribIdx + 1),
+				Vector3.new(7.2, 0.85, 2.8),
+				CFrame.new(origin + Vector3.new(0, 8.2 + ribIdx * 2.1, -2.9) + dropOffset),
+				trimDark,
+				Enum.Material.Metal,
+				nil
+			)
+		end
 
-		-- Hydraulische Knie-Zylinder (Gehäuse + Chrom-Kolbenstange)
-		_makeTitanDecor(
-			"HydraulicKneeHousing",
-			Vector3.new(2.8, 1.35, 1.35),
-			CFrame.new(origin + Vector3.new(legX, 4.4, 1.85) + dropOffset)
-				* CFrame.Angles(0, 0, math.rad(90)),
-			trimDark,
-			Enum.Material.Metal,
-			Enum.PartType.Cylinder
-		)
-		_makeTitanDecor(
-			"HydraulicKneePiston",
-			Vector3.new(3.6, 0.72, 0.72),
-			CFrame.new(origin + Vector3.new(legX, 2.7, 1.85) + dropOffset)
-				* CFrame.Angles(0, 0, math.rad(90)),
-			pistonChrome,
-			Enum.Material.Metal,
-			Enum.PartType.Cylinder
-		)
+		-- Leuchtende Energie-Leitungen entlang Spine & Beinen
+		for _, sx in ipairs({ -1.7, 1.7 }) do
+			_makeTitanDecor(
+				"SpineEnergyConduit",
+				Vector3.new(0.45, 7.2, 0.45),
+				CFrame.new(origin + Vector3.new(sx, 10.5, -4.15) + dropOffset),
+				classDef.accentColor,
+				Enum.Material.Neon,
+				nil
+			)
+		end
+		for _, legX in ipairs({ -6, 6 }) do
+			_makeTitanDecor(
+				"LegEnergyConduit",
+				Vector3.new(0.4, 6.4, 0.4),
+				CFrame.new(
+					origin
+						+ Vector3.new(legX + (if legX < 0 then -1.65 else 1.65), 3.5, 0)
+						+ dropOffset
+				),
+				classDef.accentColor,
+				Enum.Material.Neon,
+				nil
+			)
+
+			-- Hydraulische Knie-Zylinder (Gehäuse + Chrom-Kolbenstange)
+			_makeTitanDecor(
+				"HydraulicKneeHousing",
+				Vector3.new(2.8, 1.35, 1.35),
+				CFrame.new(origin + Vector3.new(legX, 4.4, 1.85) + dropOffset)
+					* CFrame.Angles(0, 0, math.rad(90)),
+				trimDark,
+				Enum.Material.Metal,
+				Enum.PartType.Cylinder
+			)
+			_makeTitanDecor(
+				"HydraulicKneePiston",
+				Vector3.new(3.6, 0.72, 0.72),
+				CFrame.new(origin + Vector3.new(legX, 2.7, 1.85) + dropOffset)
+					* CFrame.Angles(0, 0, math.rad(90)),
+				pistonChrome,
+				Enum.Material.Metal,
+				Enum.PartType.Cylinder
+			)
+		end
 	end
 
 	-- Abgas-Rauch-Emitter am BackSpine
@@ -1012,6 +1023,11 @@ function TitanSpawnerService.spawnTitan(forcedClassId: TitanConfig.TitanClassId?
 		eye.Name = "TitanEye"
 		eye.Size = Vector3.new(1.1, 0.8, 0.5)
 		eye.Position = origin + Vector3.new(xEye, 17.3, 3.35) + dropOffset
+		if newLook then
+			eye.Size = Vector3.new(1.6, 0.62, 0.25)
+			eye.CFrame = CFrame.new(origin + Vector3.new(xEye, 17.66, 3.9) + dropOffset)
+				* CFrame.Angles(0, 0, math.rad(if xEye < 0 then -16 else 16))
+		end
 		eye.Anchored = true
 		eye.Material = Enum.Material.Neon
 		eye.Color = if classDef.instantHorrorAlarm
@@ -1044,6 +1060,9 @@ function TitanSpawnerService.spawnTitan(forcedClassId: TitanConfig.TitanClassId?
 		part:SetAttribute("Weight", cfg.weight)
 		part.Parent = model
 
+		local dressed = newLook
+			and TitanVisuals.dressBreakGroup(part, cfg.id, origin + dropOffset, classDef)
+
 		if isCannonCfg then
 			local side = if cfg.id == "ShoulderPod_L" then "L" else "R"
 			part:SetAttribute("IsShoulderCannon", true)
@@ -1056,12 +1075,14 @@ function TitanSpawnerService.spawnTitan(forcedClassId: TitanConfig.TitanClassId?
 				_cannonMaxHp.R = partMaxHp
 			end
 
-			local cannonVis = AssetRegistry.cloneVisual(
-				AssetRegistry.NAMES.TitanShoulderCannon,
-				part.CFrame,
-				part,
-				{ anchored = true, canCollide = false }
-			)
+			local cannonVis = if dressed
+				then nil
+				else AssetRegistry.cloneVisual(
+					AssetRegistry.NAMES.TitanShoulderCannon,
+					part.CFrame,
+					part,
+					{ anchored = true, canCollide = false }
+				)
 			if cannonVis then
 				cannonVis.Name = "BreakGroupVisual"
 				part.Transparency = 1
@@ -1094,6 +1115,16 @@ function TitanSpawnerService.spawnTitan(forcedClassId: TitanConfig.TitanClassId?
 			muzzleRing.Material = Enum.Material.Neon
 			muzzleRing.Color = Color3.fromRGB(255, 95, 30)
 			muzzleRing.Parent = barrel
+
+			if dressed then
+				-- Rohr steckt im Mesh; die alten Teile bleiben nur als Muendungspunkt
+				local sideX = if side == "L" then -8 else 8
+				barrel.CFrame = CFrame.new(origin + Vector3.new(sideX, 16.1, 1.4) + dropOffset)
+					* CFrame.Angles(0, math.rad(90), 0)
+				barrel.Transparency = 1
+				muzzleRing.CFrame = CFrame.new(origin + Vector3.new(sideX, 16.1, 3.5) + dropOffset)
+					* CFrame.Angles(0, math.rad(90), 0)
+			end
 		end
 
 		_partUIs[part] = _attachPartGui(part, cfg.name, partMaxHp, partMaxHp)
@@ -1289,7 +1320,8 @@ function TitanSpawnerService.damagePart(
 				end
 			end
 			local bgVis = part:FindFirstChild("BreakGroupVisual")
-			if bgVis then
+			local keepMesh = bgVis ~= nil and bgVis:GetAttribute("TitanMesh") == true
+			if bgVis and not keepMesh then
 				bgVis:Destroy()
 				part.Transparency = 0
 			end
@@ -1411,7 +1443,9 @@ function TitanSpawnerService.damagePart(
 					string.find(bgId, "Fuel") or string.find(bgId, "Shoulder")
 				then AssetRegistry.NAMES.ScrapFuelPod
 				else AssetRegistry.NAMES.ScrapPlate
-			AssetRegistry.attachVisualToPart(assetName, part, { color = mut.color })
+			if not (keepMesh and TitanVisuals.detach(part)) then
+				AssetRegistry.attachVisualToPart(assetName, part, { color = mut.color })
+			end
 			CarryService.registerDrop(part, dropItem)
 			-- Teil springt auf den Schneidenden zu, damit man es fallen sieht und es nicht wegrollt
 			local character = player.Character

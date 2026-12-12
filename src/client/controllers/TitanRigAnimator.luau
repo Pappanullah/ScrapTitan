@@ -1048,6 +1048,24 @@ local function _cacheTitanRig(model: Model): ()
 			continue
 		end
 
+		-- Meshes des neuen Titans sagen selbst, wozu sie gehoeren
+		local rigGroup = desc:GetAttribute("RigGroup")
+		if rigGroup == "Head" then
+			addPart(headParts, headPivot, desc, false)
+			continue
+		elseif rigGroup == "Torso" then
+			addPart(torsoParts, torsoPivot, desc, false)
+			continue
+		elseif rigGroup == "LeftLeg" then
+			addPart(leftLegParts, leftHipPivot, desc, false)
+			continue
+		elseif rigGroup == "RightLeg" then
+			addPart(rightLegParts, rightHipPivot, desc, false)
+			continue
+		elseif rigGroup == "Static" then
+			continue
+		end
+
 		-- Skip other break groups and core so only structured rig parts + cannons animate
 		if
 			desc:GetAttribute("IsBreakGroup") == true

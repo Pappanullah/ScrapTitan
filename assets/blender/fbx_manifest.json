@@ -479,6 +479,82 @@
                             "sha256":  "5b707046804fe783b8b423a65ccef94c2572ff00f6c49322ab0bcb4e35f78f6e",
                             "assetId":  "73049380866662"
                         },
+    "TitanV2_Chest":  {
+                          "sha256":  "c868574022e8c794d309d9f8710d41e123cc9a089c596c767450286857edaedc",
+                          "assetId":  "93285345606216"
+                      },
+    "TitanV2_ChestHatch_F":  {
+                                 "sha256":  "1992bf126eacfb094285e76ccf05cfaeafdc5a3d34a4f0fc923a36a3fd098888",
+                                 "assetId":  "88969773026286"
+                             },
+    "TitanV2_Forearm_L":  {
+                              "sha256":  "4297b6d6f27e6c9e95873bfd0b819d02d96e3f5db666e22b2c2c7da8f64574a9",
+                              "assetId":  "93173775521365"
+                          },
+    "TitanV2_Forearm_R":  {
+                              "sha256":  "d9aefe2f56747b7b71f20c1023a7b9cf533064dd35d819675e93c783ce4f4924",
+                              "assetId":  "89439592519791"
+                          },
+    "TitanV2_FuelTank_BL":  {
+                                "sha256":  "e4fa60dd2b8ee0e1f60917576c83b4818f0a6a8560d9d38535de0994e10dd2d3",
+                                "assetId":  "95363873837572"
+                            },
+    "TitanV2_FuelTank_BR":  {
+                                "sha256":  "8b3bd5d00fde2d45e864b138fdd1dcad8e5a95583dd03f488d14974bcd75a205",
+                                "assetId":  "120006536189090"
+                            },
+    "TitanV2_Head":  {
+                         "sha256":  "320d9134181a93fa858e0509fc6ed904a9dddaea166182d610a104bae356d1be",
+                         "assetId":  "140565517908808"
+                     },
+    "TitanV2_KneeCoil_L":  {
+                               "sha256":  "6a86a8b27b6f3523e70f908fb3ae28dd4de3bbea0f67295e147fa737aab68f0f",
+                               "assetId":  "139147193006557"
+                           },
+    "TitanV2_KneeCoil_R":  {
+                               "sha256":  "70ee8ac843217b997849901354fe1135295317e4a419bb28c34350c25a477564",
+                               "assetId":  "134855973347010"
+                           },
+    "TitanV2_LegArmor_L":  {
+                               "sha256":  "6677c4223d606fadff6988220c8e3c9f176c70df5d15a50c65b58cd73a75fac7",
+                               "assetId":  "113665192795580"
+                           },
+    "TitanV2_LegArmor_R":  {
+                               "sha256":  "64ee7125d774eb0415b184f0ce0d2439cce2c3bf70d98bcbff27c9e1faa2cb29",
+                               "assetId":  "135512193001501"
+                           },
+    "TitanV2_LegCore_L":  {
+                              "sha256":  "ea6a9b91d82fc1243a1156117e1dc4565eff9ca15fee20fc5827e1ecb32a677e",
+                              "assetId":  "77178922521564"
+                          },
+    "TitanV2_LegCore_R":  {
+                              "sha256":  "bc9a55f49d3c62d21264e35b65299299fa8aececba983ad1e9e13deaba36f8c0",
+                              "assetId":  "135632697842103"
+                          },
+    "TitanV2_Pelvis":  {
+                           "sha256":  "3e11623af5be08fa2e0b174b74d086052ede053f6cd0bd0d88f52ffb1f15f95a",
+                           "assetId":  "126691422333103"
+                       },
+    "TitanV2_RibPlate_FL":  {
+                                "sha256":  "f5222120f212fce29ec7bce590a5e7972aaf3460be6f7314533fdef89911a51f",
+                                "assetId":  "92723238577938"
+                            },
+    "TitanV2_RibPlate_FR":  {
+                                "sha256":  "57f6db998dafb0f66c1407892a75f8a2dfd0b011ba29344979ef64fa2109628f",
+                                "assetId":  "95337884185907"
+                            },
+    "TitanV2_ShoulderPod_L":  {
+                                  "sha256":  "c281d3ae5857f722e57acb50d11a0a2b8232bcdd2545b0184317242fb4bc8a1b",
+                                  "assetId":  "90918894540976"
+                              },
+    "TitanV2_ShoulderPod_R":  {
+                                  "sha256":  "f0f1184f1f8c1c1aedcf650ae7191484fa9f9a0dbfb06bf55b4edf07ac624ec7",
+                                  "assetId":  "102592730606780"
+                              },
+    "TitanV2_VentModule_T":  {
+                                 "sha256":  "61f7847c61af864926d2380026f7cd8d6007edcba4245eb972e2ba27c2576174",
+                                 "assetId":  "120374352119553"
+                             },
     "TrophyAerialAce":  {
                             "sha256":  "641550f25590dcc94ec1bff84917681902fdce2f2650a42724000aa77b5300d7",
                             "assetId":  "117709572317071"

@@ -21,6 +21,8 @@ local FeatureFlags = {
 	NEW_HUD = true,
 	-- O76 P3: runde Insel statt der alten Grube
 	NEW_ISLAND = true,
+	-- neuer MK-Titan aus eigenen Meshes; false = altes Aussehen
+	NEW_TITAN = true,
 }
 
 return table.freeze(FeatureFlags)

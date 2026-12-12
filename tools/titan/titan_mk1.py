@@ -251,8 +251,8 @@ preview(OUT + "/titan_seite.png", (38, 17, 34), (0, 10.3, 0), 52)
 
 if "--export" in ARGS:
     # Ein FBX pro Modul und Farbe: die Farbe setzt das Spiel, keine Textur noetig.
-    deps = bpy.context.evaluated_depsgraph_get()
     tris = 0
+    layout = []
     for module, objs in MODULES.items():
         bpy.ops.object.select_all(action="DESELECT")
         by_color = {}
@@ -268,6 +268,7 @@ if "--export" in ARGS:
             if len(group) > 1:
                 bpy.ops.object.join()
             res = bpy.context.view_layer.objects.active
+            bpy.ops.object.transform_apply(location=False, rotation=True, scale=True)
             res.name = "TitanV2_" + module + "__" + color
             res.data.calc_loop_triangles()
             tris += len(res.data.loop_triangles)
@@ -275,5 +276,13 @@ if "--export" in ARGS:
         bpy.ops.object.select_all(action="DESELECT")
         for o in merged:
             o.select_set(True)
+        bpy.context.view_layer.update()
+        pts = [o.matrix_world @ Vector(c) for o in merged for c in o.bound_box]
+        lo = [min(p[i] for p in pts) for i in range(3)]
+        hi = [max(p[i] for p in pts) for i in range(3)]
+        # Blender (x, y, z) -> Roblox (x, z, -y)
+        layout.append((module, ((lo[0] + hi[0]) / 2, (lo[2] + hi[2]) / 2, -(lo[1] + hi[1]) / 2), (hi[0] - lo[0], hi[2] - lo[2], hi[1] - lo[1])))
         bpy.ops.export_scene.fbx(filepath=OUT + "/TitanV2_" + module + ".fbx", use_selection=True, axis_forward="-Z", axis_up="Y")
     print("TRIANGLES", tris, "MODULES", len(MODULES))
+    for name, c, s in layout:
+        print("LAYOUT %s = { center = Vector3.new(%.3f, %.3f, %.3f), size = Vector3.new(%.3f, %.3f, %.3f) }," % ((name,) + c + s))
