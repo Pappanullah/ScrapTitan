@@ -6135,7 +6135,11 @@ function MainHud.init(
 		local minCenterY = topSafeY + halfVisualH
 		local maxCenterY = bottomSafeY - halfVisualH
 		local centerY = if minCenterY <= maxCenterY
-			then math.clamp(math.round(guiHeight * 0.56), minCenterY, maxCenterY)
+			then math.clamp(
+				math.round(guiHeight * (if FeatureFlags.NEW_HUD then 0.24 else 0.56)),
+				minCenterY,
+				maxCenterY
+			)
 			else math.round((topSafeY + bottomSafeY) * 0.5)
 
 		finisherBanner.Size = UDim2.fromOffset(bannerWidth, bannerHeight)

@@ -112,3 +112,4 @@ Siehe `O76_MAENGEL.md`.
 - Fertig: nur noch eine Ankunfts-Karte; Stufen-Farben Orange, Blau, Grün, Lila, Gold.
 - Eigene Formen für Stufe 2–5 sind im Spiel (22 Meshes, `tools/titan/titan_extras.py`), alte Leuchtklötze entfallen.
 - Offen: Ankunft, Fall-Finale und Beute-Regen ansehen; mehr Oberflächen-Details am Grundkörper.
+- Kollaps-Kasten sitzt oben, Beute-Meldung kommt erst nach dem Fall, Ankunfts-Banner 1,6 s. Lage in der Aufnahme gesehen; der Fall selbst mit 3D-Welt noch nicht neu angesehen (Studio zeichnete die Welt nicht).

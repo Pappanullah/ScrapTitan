@@ -490,7 +490,8 @@ end
 function FeedbackController.showGlobalBanner(
 	title: string,
 	subtitle: string,
-	accentColor: Color3
+	accentColor: Color3,
+	holdSeconds: number?
 ): ()
 	local gui = _ensureFxGui()
 
@@ -537,7 +538,7 @@ function FeedbackController.showGlobalBanner(
 		{ Position = UDim2.new(0.5, 0, 0, 96) }
 	):Play()
 
-	task.delay(3.5, function()
+	task.delay(holdSeconds or 3.5, function()
 		if not banner.Parent then
 			return
 		end
@@ -667,7 +668,8 @@ function FeedbackController.init(): ()
 		FeedbackController.showGlobalBanner(
 			string.format("NEUER TITAN: %s", string.upper(payload.titanName)),
 			string.format("Klasse: %s — Ab in die Grube!", payload.rarityLabel),
-			payload.accentColor
+			payload.accentColor,
+			1.6
 		)
 
 		-- Schockwellen-Ring & Staubwolke am Einschlagpunkt

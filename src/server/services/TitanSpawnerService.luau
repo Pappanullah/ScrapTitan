@@ -1637,15 +1637,18 @@ function TitanSpawnerService.damagePart(
 				PlayerDataService.addProgress(p, "titanCount")
 				QuestService.recordProgress(p, "DefeatTitan1", 1)
 				PlayerDataService.sync(p)
-				PlayerDataService.sendToast(
-					p,
-					string.format(
-						"%s ABGETRENNT (+$%d/s)! Schnapp ihn dir!",
-						coreDrop.name,
-						coreDrop.passiveCashPerSec
-					),
-					mut.color
-				)
+				-- O76: erst nach dem Fall, sonst verdeckt der Kasten den Titanen
+				task.delay(finisherDuration, function()
+					PlayerDataService.sendToast(
+						p,
+						string.format(
+							"%s ABGETRENNT (+$%d/s)! Schnapp ihn dir!",
+							coreDrop.name,
+							coreDrop.passiveCashPerSec
+						),
+						mut.color
+					)
+				end)
 			end
 
 			_broadcastTitanState()
