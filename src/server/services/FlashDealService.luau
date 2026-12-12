@@ -5,6 +5,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Workspace = game:GetService("Workspace")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
+local FeatureFlags = require(Shared:WaitForChild("config"):WaitForChild("FeatureFlags"))
 local Remotes = require(Shared:WaitForChild("network"):WaitForChild("Remotes"))
 
 local PlayerDataService = require(script.Parent:WaitForChild("PlayerDataService"))
@@ -80,7 +81,11 @@ local function _pushDisplay(deal: FlashDealDef?): ()
 		WorldBuilderService.updateFlashDealDisplay(deal.title, deal.bonusText, formatted)
 	else
 		_lastFormattedTimer = "--:--"
-		WorldBuilderService.updateFlashDealDisplay("KEIN AKTIVER DEAL", "Nächste Rotation folgt...", "--:--")
+		WorldBuilderService.updateFlashDealDisplay(
+			"KEIN AKTIVER DEAL",
+			"Nächste Rotation folgt...",
+			"--:--"
+		)
 	end
 end
 
@@ -107,12 +112,20 @@ end
 
 local function _handleClaim(player: Player): ()
 	if _dealIndex < 1 or _dealIndex > #FLASH_DEALS or os.clock() >= _dealUntil then
-		PlayerDataService.sendToast(player, "◈ Kein aktiver Flash-Deal verfügbar.", Color3.fromRGB(255, 165, 80))
+		PlayerDataService.sendToast(
+			player,
+			"◈ Kein aktiver Flash-Deal verfügbar.",
+			Color3.fromRGB(255, 165, 80)
+		)
 		return
 	end
 
 	if _claimedPlayers[player] then
-		PlayerDataService.sendToast(player, "◈ Flash-Deal in dieser Rotation bereits abgeholt!", Color3.fromRGB(255, 195, 75))
+		PlayerDataService.sendToast(
+			player,
+			"◈ Flash-Deal in dieser Rotation bereits abgeholt!",
+			Color3.fromRGB(255, 195, 75)
+		)
 		return
 	end
 
@@ -132,7 +145,12 @@ local function _handleClaim(player: Player): ()
 	local ok, actionFeed = pcall(Remotes.get, "ActionFeed")
 	if ok and actionFeed then
 		actionFeed:FireAllClients({
-			text = string.format("◈ %s hat %s (+$%d) beansprucht!", player.DisplayName, deal.title, deal.cashBonus),
+			text = string.format(
+				"◈ %s hat %s (+$%d) beansprucht!",
+				player.DisplayName,
+				deal.title,
+				deal.cashBonus
+			),
 			color = GOLD_COLOR,
 		})
 	end
@@ -157,12 +175,18 @@ function FlashDealService.init(): ()
 	end
 	_initialized = true
 
-	WorldBuilderService.setFlashDealCallback(_handleClaim)
+	if FeatureFlags.FLASH_DEAL then
+		WorldBuilderService.setFlashDealCallback(_handleClaim)
+	end
 	_activateNextDeal(false)
 
 	Players.PlayerRemoving:Connect(function(player: Player)
 		_claimedPlayers[player] = nil
 	end)
+
+	if not FeatureFlags.FLASH_DEAL then
+		return
+	end
 
 	task.spawn(function()
 		while true do
@@ -176,7 +200,11 @@ function FlashDealService.init(): ()
 					if formatted ~= _lastFormattedTimer then
 						_lastFormattedTimer = formatted
 						local deal = FLASH_DEALS[_dealIndex]
-						WorldBuilderService.updateFlashDealDisplay(deal.title, deal.bonusText, formatted)
+						WorldBuilderService.updateFlashDealDisplay(
+							deal.title,
+							deal.bonusText,
+							formatted
+						)
 					end
 				end
 			end

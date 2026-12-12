@@ -6,6 +6,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local SeasonPassConfig = require(Shared:WaitForChild("config"):WaitForChild("SeasonPassConfig"))
 local Remotes = require(Shared:WaitForChild("network"):WaitForChild("Remotes"))
+local FeatureFlags = require(Shared:WaitForChild("config"):WaitForChild("FeatureFlags"))
 
 local AnalyticsService = require(script.Parent:WaitForChild("AnalyticsService"))
 local CarryService = require(script.Parent:WaitForChild("CarryService"))
@@ -18,11 +19,18 @@ local _claimLimiter = SecurityAudit.createLimiter("ClaimPassTier", 5, 2)
 
 function SeasonPassService.init(): ()
 	Remotes.get("ClaimPassTier").OnServerEvent:Connect(function(player: Player, tier: unknown)
+		if not FeatureFlags.SEASON_PASS then
+			return
+		end
 		if not _claimLimiter.consume(player) then
 			return
 		end
 
-		if type(tier) ~= "number" or not SecurityAudit.isValidFiniteNumber(tier, 1, SeasonPassConfig.MAX_TIER) or tier ~= math.floor(tier) then
+		if
+			type(tier) ~= "number"
+			or not SecurityAudit.isValidFiniteNumber(tier, 1, SeasonPassConfig.MAX_TIER)
+			or tier ~= math.floor(tier)
+		then
 			SecurityAudit.logViolation(player, "ClaimPassTier", "InvalidTier")
 			return
 		end
@@ -34,7 +42,11 @@ function SeasonPassService.init(): ()
 
 		local currentTier = SeasonPassConfig.getTierFromXp(session.profile.seasonXp or 0)
 		if tier > currentTier then
-			PlayerDataService.sendToast(player, "Tier noch nicht freigeschaltet!", Color3.fromRGB(255, 195, 85))
+			PlayerDataService.sendToast(
+				player,
+				"Tier noch nicht freigeschaltet!",
+				Color3.fromRGB(255, 195, 85)
+			)
 			return
 		end
 
@@ -50,7 +62,12 @@ function SeasonPassService.init(): ()
 
 		if reward.kind == "Cash" then
 			PlayerDataService.addCash(player, reward.amount)
-			AnalyticsService.logEconomySource(player, reward.amount, "SeasonPass", string.format("Tier_%d", tier))
+			AnalyticsService.logEconomySource(
+				player,
+				reward.amount,
+				"SeasonPass",
+				string.format("Tier_%d", tier)
+			)
 		elseif reward.kind == "FreeSpins" then
 			session.profile.freeSpins = (session.profile.freeSpins or 0) + reward.amount
 		elseif reward.kind == "SkillPoints" then

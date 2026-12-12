@@ -9,6 +9,7 @@ local AssetRegistry = require(Shared:WaitForChild("config"):WaitForChild("AssetR
 local GadgetConfig = require(Shared:WaitForChild("config"):WaitForChild("GadgetConfig"))
 local TitanConfig = require(Shared:WaitForChild("config"):WaitForChild("TitanConfig"))
 local Remotes = require(Shared:WaitForChild("network"):WaitForChild("Remotes"))
+local FeatureFlags = require(Shared:WaitForChild("config"):WaitForChild("FeatureFlags"))
 
 local AnalyticsService = require(script.Parent:WaitForChild("AnalyticsService"))
 local CarryService = require(script.Parent:WaitForChild("CarryService"))
@@ -116,8 +117,16 @@ function DockDefenseService.refreshDockDefenses(player: Player): ()
 		laser.Parent = folder
 		rig.tripLaser = laser
 		if AssetRegistry.has(AssetRegistry.NAMES.Turret_TripLaserPylon) then
-			AssetRegistry.cloneVisual(AssetRegistry.NAMES.Turret_TripLaserPylon, dockCF * CFrame.new(-9, 1.8, 9.5), folder)
-			AssetRegistry.cloneVisual(AssetRegistry.NAMES.Turret_TripLaserPylon, dockCF * CFrame.new(9, 1.8, 9.5), folder)
+			AssetRegistry.cloneVisual(
+				AssetRegistry.NAMES.Turret_TripLaserPylon,
+				dockCF * CFrame.new(-9, 1.8, 9.5),
+				folder
+			)
+			AssetRegistry.cloneVisual(
+				AssetRegistry.NAMES.Turret_TripLaserPylon,
+				dockCF * CFrame.new(9, 1.8, 9.5),
+				folder
+			)
 		end
 
 		laser.Touched:Connect(function(hit: BasePart)
@@ -146,7 +155,11 @@ function DockDefenseService.refreshDockDefenses(player: Player): ()
 					else Vector3.new(0, 0, 1)
 				hrp.AssemblyLinearVelocity = flat * 42 + Vector3.new(0, 20, 0)
 			end
-			PlayerDataService.sendToast(intruder, "STOLPER-LASER AUSGELÖST!", Color3.fromRGB(255, 65, 65))
+			PlayerDataService.sendToast(
+				intruder,
+				"STOLPER-LASER AUSGELÖST!",
+				Color3.fromRGB(255, 65, 65)
+			)
 			PlayerDataService.sendToast(
 				rig.owner,
 				string.format("STOLPER-ALARM! %s ist auf deinem Dock!", intruder.DisplayName),
@@ -174,7 +187,11 @@ function DockDefenseService.refreshDockDefenses(player: Player): ()
 	_rigs[player] = rig
 end
 
-function DockDefenseService.empDisableInRadius(center: Vector3, radius: number, duration: number): number
+function DockDefenseService.empDisableInRadius(
+	center: Vector3,
+	radius: number,
+	duration: number
+): number
 	local count = 0
 	local untilTime = os.clock() + duration
 	for _, rig in pairs(_rigs) do
@@ -209,6 +226,9 @@ end
 
 function DockDefenseService.init(): ()
 	Remotes.get("BuyDockDefense").OnServerEvent:Connect(function(player: Player, defenseId: unknown)
+		if not FeatureFlags.DOCK_DEFENSE then
+			return
+		end
 		if not _buyLimiter.consume(player) then
 			return
 		end
@@ -219,7 +239,11 @@ function DockDefenseService.init(): ()
 
 		local typedId = defenseId :: GadgetConfig.DefenseId
 		if PlayerDataService.ownsDefense(player, typedId) then
-			PlayerDataService.sendToast(player, "Bereits auf deinem Dock installiert!", Color3.fromRGB(255, 210, 90))
+			PlayerDataService.sendToast(
+				player,
+				"Bereits auf deinem Dock installiert!",
+				Color3.fromRGB(255, 210, 90)
+			)
 			return
 		end
 
@@ -277,8 +301,13 @@ function DockDefenseService.init(): ()
 					for _, candidate in ipairs(Players:GetPlayers()) do
 						if candidate ~= owner then
 							local alive, hrp = SecurityAudit.isAlive(candidate)
-							if alive and hrp and (hrp.Position - dockPos).Magnitude <= turretRange then
-								local hum = candidate.Character and candidate.Character:FindFirstChildOfClass("Humanoid")
+							if
+								alive
+								and hrp
+								and (hrp.Position - dockPos).Magnitude <= turretRange
+							then
+								local hum = candidate.Character
+									and candidate.Character:FindFirstChildOfClass("Humanoid")
 								if hum then
 									hum.WalkSpeed = 9
 									task.delay(slowDur, function()

@@ -1,0 +1,24 @@
+--!strict
+-- O76 (Abschnitt 6.9): Systeme, die die Kernschleife stoeren, sind abgeschaltet.
+-- Nichts wird geloescht, gespeicherte Daten bleiben unberuehrt. true = wieder an.
+
+local FeatureFlags = {
+	FLASH_DEAL = false,
+	SERVER_BOUNTY = false,
+	RAID_CARD = false,
+	TITAN_MUTATORS = false,
+	ACID_RISE = false,
+	CORE_ALARM = false,
+	GADGETS = false,
+	WORLD_EVENTS = false,
+	CRATES = false,
+	AUCTION = false,
+	TRADE = false,
+	SEASON_PASS = false,
+	SABOTAGE = false,
+	DOCK_DEFENSE = false,
+	-- neues, aufgeraeumtes Start-HUD; false = altes HUD
+	NEW_HUD = true,
+}
+
+return table.freeze(FeatureFlags)

@@ -43,19 +43,19 @@ end
 local function _ensureSky(): Sky
 	local existing = Lighting:FindFirstChildOfClass("Sky")
 	if existing then
-		existing.Name = "ScrapTitanSky"
-		existing.CelestialBodiesShown = true
-		existing.SunAngularSize = 21
-		existing.MoonAngularSize = 11
-		existing.StarCount = 1800
-		return existing
+		if existing.Name == "ScrapTitanSky" then
+			return existing
+		end
+		-- Alter Himmel aus der Place-Datei (Sterne bei Tag): zur Laufzeit ersetzen.
+		existing:Destroy()
 	end
+	-- Ein neues Sky-Objekt bringt Robloxs blauen Standard-Himmel mit.
 	local sky = Instance.new("Sky")
 	sky.Name = "ScrapTitanSky"
 	sky.CelestialBodiesShown = true
-	sky.SunAngularSize = 21
+	sky.SunAngularSize = 11
 	sky.MoonAngularSize = 11
-	sky.StarCount = 1800
+	sky.StarCount = 0
 	sky.Parent = Lighting
 	return sky
 end

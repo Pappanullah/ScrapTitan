@@ -8,6 +8,7 @@ local Workspace = game:GetService("Workspace")
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local GadgetConfig = require(Shared:WaitForChild("config"):WaitForChild("GadgetConfig"))
 local Remotes = require(Shared:WaitForChild("network"):WaitForChild("Remotes"))
+local FeatureFlags = require(Shared:WaitForChild("config"):WaitForChild("FeatureFlags"))
 
 local AnalyticsService = require(script.Parent:WaitForChild("AnalyticsService"))
 local CarryService = require(script.Parent:WaitForChild("CarryService"))
@@ -57,7 +58,9 @@ local function _useGrapple(player: Player, hrp: BasePart, aimPos: Vector3): bool
 	params.FilterDescendantsInstances = { player.Character :: Instance }
 
 	local result = Workspace:Raycast(hrp.Position, dir.Unit * def.range, params)
-	local targetPos = if result then result.Position else hrp.Position + dir.Unit * math.min(def.range, 48)
+	local targetPos = if result
+		then result.Position
+		else hrp.Position + dir.Unit * math.min(def.range, 48)
 	local pullDir = targetPos - hrp.Position
 	if pullDir.Magnitude < 2 then
 		return false
@@ -77,7 +80,9 @@ end
 local function _useEmp(player: Player, hrp: BasePart, aimPos: Vector3): boolean
 	local def = GadgetConfig.GADGETS.EmpGrenade
 	local delta = aimPos - hrp.Position
-	local impactPos = if delta.Magnitude <= def.range then aimPos else hrp.Position + delta.Unit * def.range
+	local impactPos = if delta.Magnitude <= def.range
+		then aimPos
+		else hrp.Position + delta.Unit * def.range
 
 	Remotes.get("GadgetVfx"):FireAllClients({
 		kind = "Emp",
@@ -97,7 +102,11 @@ local function _useEmp(player: Player, hrp: BasePart, aimPos: Vector3): boolean
 				if hum then
 					hum.WalkSpeed = 8
 					slowedEnemies += 1
-					PlayerDataService.sendToast(other, "EMP-TREFFER! 6s verlangsamt!", Color3.fromRGB(70, 215, 255))
+					PlayerDataService.sendToast(
+						other,
+						"EMP-TREFFER! 6s verlangsamt!",
+						Color3.fromRGB(70, 215, 255)
+					)
 					task.delay(def.duration, function()
 						if other.Parent == Players then
 							CarryService.recalculateWalkSpeed(other)
@@ -118,7 +127,8 @@ end
 
 local function _useSmoke(player: Player, hrp: BasePart): boolean
 	local def = GadgetConfig.GADGETS.SmokeLauncher
-	local duration = def.duration + (if PlayerDataService.hasSkill(player, "Phan_StealthDur") then 3 else 0)
+	local duration = def.duration
+		+ (if PlayerDataService.hasSkill(player, "Phan_StealthDur") then 3 else 0)
 	local cloud = Instance.new("Part")
 	cloud.Name = "SmokeCloud"
 	cloud.Shape = Enum.PartType.Ball
@@ -153,7 +163,8 @@ end
 
 local function _useHoloDecoy(player: Player, hrp: BasePart): boolean
 	local def = GadgetConfig.GADGETS.HoloDecoy
-	local duration = def.duration + (if PlayerDataService.hasSkill(player, "Phan_StealthDur") then 3 else 0)
+	local duration = def.duration
+		+ (if PlayerDataService.hasSkill(player, "Phan_StealthDur") then 3 else 0)
 	local decoy = Instance.new("Part")
 	decoy.Name = "HoloDecoy"
 	decoy.Size = Vector3.new(2.5, 5.2, 2.5)
@@ -223,7 +234,8 @@ local function _useMagnetDrone(player: Player, hrp: BasePart): boolean
 		end
 
 		local angle = now * 3.5
-		drone.Position = curHrp.Position + Vector3.new(math.cos(angle) * 3, 3.6 + math.sin(now * 5) * 0.4, math.sin(angle) * 3)
+		drone.Position = curHrp.Position
+			+ Vector3.new(math.cos(angle) * 3, 3.6 + math.sin(now * 5) * 0.4, math.sin(angle) * 3)
 
 		if now - lastScan >= 0.45 then
 			lastScan = now
@@ -232,7 +244,10 @@ local function _useMagnetDrone(player: Player, hrp: BasePart): boolean
 				for _, child in ipairs(dropsFolder:GetChildren()) do
 					if child:IsA("BasePart") then
 						local dropId = child:GetAttribute("DropId")
-						if typeof(dropId) == "string" and (child.Position - curHrp.Position).Magnitude <= def.range then
+						if
+							typeof(dropId) == "string"
+							and (child.Position - curHrp.Position).Magnitude <= def.range
+						then
 							CarryService.tryPickup(player, dropId)
 							break
 						end
@@ -248,6 +263,9 @@ function GadgetService.init(): ()
 	_getGadgetsFolder()
 
 	Remotes.get("BuyGadget").OnServerEvent:Connect(function(player: Player, gadgetId: unknown)
+		if not FeatureFlags.GADGETS then
+			return
+		end
 		if not _buyLimiter.consume(player) then
 			return
 		end
@@ -258,7 +276,11 @@ function GadgetService.init(): ()
 
 		local typedId = gadgetId :: GadgetConfig.GadgetId
 		if PlayerDataService.ownsGadget(player, typedId) then
-			PlayerDataService.sendToast(player, "Gadget bereits freigeschaltet!", Color3.fromRGB(255, 210, 90))
+			PlayerDataService.sendToast(
+				player,
+				"Gadget bereits freigeschaltet!",
+				Color3.fromRGB(255, 210, 90)
+			)
 			return
 		end
 
@@ -282,67 +304,77 @@ function GadgetService.init(): ()
 		)
 	end)
 
-	Remotes.get("UseGadget").OnServerEvent:Connect(function(player: Player, gadgetId: unknown, aimPos: unknown)
-		if not _useLimiter.consume(player) then
-			return
-		end
-		if typeof(gadgetId) ~= "string" or not GadgetConfig.isValidGadgetId(gadgetId) then
-			SecurityAudit.logViolation(player, "UseGadget", "InvalidGadgetId")
-			return
-		end
-		if not _isValidVector3(aimPos) then
-			SecurityAudit.logViolation(player, "UseGadget", "InvalidAimPos")
-			return
-		end
-
-		local typedId = gadgetId :: GadgetConfig.GadgetId
-		if not PlayerDataService.ownsGadget(player, typedId) then
-			return
-		end
-
-		local alive, hrp = SecurityAudit.isAlive(player)
-		if not alive or not hrp then
-			return
-		end
-
-		local playerCooldowns = _cooldowns[player]
-		if not playerCooldowns then
-			playerCooldowns = {}
-			_cooldowns[player] = playerCooldowns
-		end
-
-		local now = os.clock()
-		local readyAt = playerCooldowns[typedId] or 0
-		if now < readyAt then
-			PlayerDataService.sendToast(
-				player,
-				string.format("%s Cooldown: %ds", GadgetConfig.GADGETS[typedId].displayName, math.ceil(readyAt - now)),
-				Color3.fromRGB(255, 195, 85)
-			)
-			return
-		end
-
-		local ok = false
-		if typedId == "GrappleHook" then
-			ok = _useGrapple(player, hrp, aimPos :: Vector3)
-		elseif typedId == "EmpGrenade" then
-			ok = _useEmp(player, hrp, aimPos :: Vector3)
-		elseif typedId == "SmokeLauncher" then
-			ok = _useSmoke(player, hrp)
-		elseif typedId == "HoloDecoy" then
-			ok = _useHoloDecoy(player, hrp)
-		elseif typedId == "MagnetDrone" then
-			ok = _useMagnetDrone(player, hrp)
-		end
-
-		if ok then
-			local cd = GadgetConfig.GADGETS[typedId].cooldown
-			if typedId == "GrappleHook" and PlayerDataService.hasSkill(player, "Phan_Cooldown") then
-				cd *= 0.75
+	Remotes.get("UseGadget").OnServerEvent
+		:Connect(function(player: Player, gadgetId: unknown, aimPos: unknown)
+			if not FeatureFlags.GADGETS then
+				return
 			end
-			playerCooldowns[typedId] = now + cd
-		end
-	end)
+			if not _useLimiter.consume(player) then
+				return
+			end
+			if typeof(gadgetId) ~= "string" or not GadgetConfig.isValidGadgetId(gadgetId) then
+				SecurityAudit.logViolation(player, "UseGadget", "InvalidGadgetId")
+				return
+			end
+			if not _isValidVector3(aimPos) then
+				SecurityAudit.logViolation(player, "UseGadget", "InvalidAimPos")
+				return
+			end
+
+			local typedId = gadgetId :: GadgetConfig.GadgetId
+			if not PlayerDataService.ownsGadget(player, typedId) then
+				return
+			end
+
+			local alive, hrp = SecurityAudit.isAlive(player)
+			if not alive or not hrp then
+				return
+			end
+
+			local playerCooldowns = _cooldowns[player]
+			if not playerCooldowns then
+				playerCooldowns = {}
+				_cooldowns[player] = playerCooldowns
+			end
+
+			local now = os.clock()
+			local readyAt = playerCooldowns[typedId] or 0
+			if now < readyAt then
+				PlayerDataService.sendToast(
+					player,
+					string.format(
+						"%s Cooldown: %ds",
+						GadgetConfig.GADGETS[typedId].displayName,
+						math.ceil(readyAt - now)
+					),
+					Color3.fromRGB(255, 195, 85)
+				)
+				return
+			end
+
+			local ok = false
+			if typedId == "GrappleHook" then
+				ok = _useGrapple(player, hrp, aimPos :: Vector3)
+			elseif typedId == "EmpGrenade" then
+				ok = _useEmp(player, hrp, aimPos :: Vector3)
+			elseif typedId == "SmokeLauncher" then
+				ok = _useSmoke(player, hrp)
+			elseif typedId == "HoloDecoy" then
+				ok = _useHoloDecoy(player, hrp)
+			elseif typedId == "MagnetDrone" then
+				ok = _useMagnetDrone(player, hrp)
+			end
+
+			if ok then
+				local cd = GadgetConfig.GADGETS[typedId].cooldown
+				if
+					typedId == "GrappleHook" and PlayerDataService.hasSkill(player, "Phan_Cooldown")
+				then
+					cd *= 0.75
+				end
+				playerCooldowns[typedId] = now + cd
+			end
+		end)
 
 	Players.PlayerRemoving:Connect(function(player: Player)
 		_cooldowns[player] = nil

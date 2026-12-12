@@ -10,6 +10,7 @@ local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Monetization = require(Shared:WaitForChild("config"):WaitForChild("Monetization"))
 local Overhaul73Config = require(Shared:WaitForChild("config"):WaitForChild("Overhaul73Config"))
 local Remotes = require(Shared:WaitForChild("network"):WaitForChild("Remotes"))
+local FeatureFlags = require(Shared:WaitForChild("config"):WaitForChild("FeatureFlags"))
 
 local AnalyticsService = require(script.Parent:WaitForChild("AnalyticsService"))
 local DataService = require(script.Parent:WaitForChild("DataService"))
@@ -53,7 +54,7 @@ local function _rollCrateTier(player: Player): Monetization.CrateTier
 	local weighted: { { tier: Monetization.CrateTier, w: number } } = {}
 	local totalWeight = 0
 	for _, r in ipairs(rewards) do
-		local w = if (r.tier == "Epic" or r.tier == "Mythic") then r.weight * luckMult else r.weight
+		local w = if r.tier == "Epic" or r.tier == "Mythic" then r.weight * luckMult else r.weight
 		totalWeight += w
 		table.insert(weighted, { tier = r, w = w })
 	end
@@ -124,7 +125,10 @@ local function _activateServerEvent(triggeredBy: string): ()
 	for _, p in ipairs(Players:GetPlayers()) do
 		PlayerDataService.sendToast(
 			p,
-			string.format("SERVER EVENT! %s hat 2× Luck & 2× Overcharge (15 Min) gezündet!", triggeredBy),
+			string.format(
+				"SERVER EVENT! %s hat 2× Luck & 2× Overcharge (15 Min) gezündet!",
+				triggeredBy
+			),
 			Color3.fromRGB(255, 215, 65)
 		)
 		PlayerDataService.sync(p)
@@ -216,7 +220,11 @@ local function _processReceipt(receiptInfo: { [string]: any }): Enum.ProductPurc
 			player:SetAttribute("KoLastLossAt", nil)
 		end
 		PlayerDataService.addCash(player, refund)
-		PlayerDataService.sendToast(player, string.format("Emergency Save-Loot aktiviert (+$%d)!", refund), Color3.fromRGB(110, 255, 145))
+		PlayerDataService.sendToast(
+			player,
+			string.format("Emergency Save-Loot aktiviert (+$%d)!", refund),
+			Color3.fromRGB(110, 255, 145)
+		)
 	elseif productDef.grantsPass then
 		local targetUserId = _pendingGiftTarget[player]
 		local target = if targetUserId then Players:GetPlayerByUserId(targetUserId) else player
@@ -227,7 +235,12 @@ local function _processReceipt(receiptInfo: { [string]: any }): Enum.ProductPurc
 		for _, p in ipairs(Players:GetPlayers()) do
 			PlayerDataService.sendToast(
 				p,
-				string.format("GIFT! %s hat %s an %s verschenkt!", player.DisplayName, productDef.grantsPass, recipient.DisplayName),
+				string.format(
+					"GIFT! %s hat %s an %s verschenkt!",
+					player.DisplayName,
+					productDef.grantsPass,
+					recipient.DisplayName
+				),
 				Color3.fromRGB(255, 215, 70)
 			)
 		end
@@ -247,6 +260,9 @@ function MonetizationService.init(): ()
 	MarketplaceService.ProcessReceipt = _processReceipt
 
 	Remotes.get("RequestSpin").OnServerEvent:Connect(function(player: Player, mode: unknown)
+		if not FeatureFlags.CRATES then
+			return
+		end
 		if not _spinLimiter.consume(player) then
 			return
 		end
@@ -267,9 +283,16 @@ function MonetizationService.init(): ()
 				return
 			end
 			if Monetization.DEV_PRODUCTS.SpinWheel1x.id > 0 then
-				MarketplaceService:PromptProductPurchase(player, Monetization.DEV_PRODUCTS.SpinWheel1x.id)
+				MarketplaceService:PromptProductPurchase(
+					player,
+					Monetization.DEV_PRODUCTS.SpinWheel1x.id
+				)
 			else
-				PlayerDataService.sendToast(player, "DevProduct-ID noch nicht im Creator Hub gesetzt.", Color3.fromRGB(255, 200, 90))
+				PlayerDataService.sendToast(
+					player,
+					"DevProduct-ID noch nicht im Creator Hub gesetzt.",
+					Color3.fromRGB(255, 200, 90)
+				)
 			end
 			return
 		end
@@ -277,14 +300,22 @@ function MonetizationService.init(): ()
 		if (session.profile.freeSpins or 0) > 0 then
 			session.profile.freeSpins -= 1
 			DataService.savePlayer(player)
-			PlayerDataService.sendToast(player, "Gratis-Spin aus Daily Streak genutzt!", Color3.fromRGB(190, 105, 255))
+			PlayerDataService.sendToast(
+				player,
+				"Gratis-Spin aus Daily Streak genutzt!",
+				Color3.fromRGB(190, 105, 255)
+			)
 			_grantCrateReward(player, 1)
 			return
 		end
 
 		local cost = Monetization.CRATE_CONFIG.CASH_SPIN_COST
 		if not PlayerDataService.spendCash(player, cost) then
-			PlayerDataService.sendToast(player, string.format("Nicht genug Cash ($%d nötig)!", cost), Color3.fromRGB(255, 95, 95))
+			PlayerDataService.sendToast(
+				player,
+				string.format("Nicht genug Cash ($%d nötig)!", cost),
+				Color3.fromRGB(255, 95, 95)
+			)
 			return
 		end
 		AnalyticsService.logEconomySink(player, cost, "CrateSpin", "CashSpin")
@@ -309,7 +340,11 @@ function MonetizationService.init(): ()
 
 		local session = PlayerDataService.ensureSession(player)
 		if session.profile.redeemedCodes[code] then
-			PlayerDataService.sendToast(player, "Code bereits eingelöst!", Color3.fromRGB(255, 195, 85))
+			PlayerDataService.sendToast(
+				player,
+				"Code bereits eingelöst!",
+				Color3.fromRGB(255, 195, 85)
+			)
 			return
 		end
 
@@ -317,22 +352,27 @@ function MonetizationService.init(): ()
 		PlayerDataService.addCash(player, rewardCash)
 		AnalyticsService.logEconomySource(player, rewardCash, "PromoCode", code)
 		PlayerDataService.sync(player)
-		PlayerDataService.sendToast(player, string.format("Code %s eingelöst: +$%d!", code, rewardCash), Color3.fromRGB(100, 255, 140))
+		PlayerDataService.sendToast(
+			player,
+			string.format("Code %s eingelöst: +$%d!", code, rewardCash),
+			Color3.fromRGB(100, 255, 140)
+		)
 	end)
 
-	Remotes.get("SetGiftTarget").OnServerEvent:Connect(function(player: Player, targetUserId: unknown)
-		if not _giftLimiter.consume(player) then
-			return
-		end
-		if not SecurityAudit.isValidFiniteNumber(targetUserId, 1, nil) then
-			SecurityAudit.logViolation(player, "SetGiftTarget", "InvalidUserId")
-			return
-		end
-		local target = Players:GetPlayerByUserId(math.floor(targetUserId :: number))
-		if target then
-			_pendingGiftTarget[player] = target.UserId
-		end
-	end)
+	Remotes.get("SetGiftTarget").OnServerEvent
+		:Connect(function(player: Player, targetUserId: unknown)
+			if not _giftLimiter.consume(player) then
+				return
+			end
+			if not SecurityAudit.isValidFiniteNumber(targetUserId, 1, nil) then
+				SecurityAudit.logViolation(player, "SetGiftTarget", "InvalidUserId")
+				return
+			end
+			local target = Players:GetPlayerByUserId(math.floor(targetUserId :: number))
+			if target then
+				_pendingGiftTarget[player] = target.UserId
+			end
+		end)
 
 	Players.PlayerAdded:Connect(function(player: Player)
 		task.spawn(_loadPlayerPoliciesAndPasses, player)

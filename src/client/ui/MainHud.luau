@@ -14,6 +14,7 @@ local SeasonPassConfig = require(Shared:WaitForChild("config"):WaitForChild("Sea
 local TitanConfig = require(Shared:WaitForChild("config"):WaitForChild("TitanConfig"))
 local BossPhaseConfig = require(Shared:WaitForChild("config"):WaitForChild("BossPhaseConfig"))
 local Remotes = require(Shared:WaitForChild("network"):WaitForChild("Remotes"))
+local FeatureFlags = require(Shared:WaitForChild("config"):WaitForChild("FeatureFlags"))
 
 local UiTheme = require(script.Parent:WaitForChild("UiTheme"))
 local ShopModal = require(script.Parent:WaitForChild("ShopModal"))
@@ -4118,9 +4119,7 @@ function MainHud.init(
 			nextY += height + 4
 		end
 
-		claim(alarmBanner, 26, UDim2.new(0.5, -220, 0, nextY))
-		claim(overloadPhasePill, 24, UDim2.new(0.5, 0, 0, nextY + 12))
-
+		-- Das Ziel hat immer Vorrang und verschwindet nie
 		if tutBanner and tutBanner:IsA("GuiObject") then
 			claim(
 				tutBanner,
@@ -4128,6 +4127,9 @@ function MainHud.init(
 				UDim2.new(0.5, -math.floor(tutBanner.Size.X.Offset * 0.5), 0, nextY)
 			)
 		end
+
+		claim(alarmBanner, 26, UDim2.new(0.5, -220, 0, nextY))
+		claim(overloadPhasePill, 24, UDim2.new(0.5, 0, 0, nextY + 12))
 
 		if overheatZonePill.Visible and not _layoutOverheatZonePill() then
 			claim(overheatZonePill, 24, UDim2.new(0.5, 0, 0, nextY + 12))
@@ -4436,8 +4438,8 @@ function MainHud.init(
 
 		local btn = tile.button
 		local railStroke = btn:FindFirstChildOfClass("UIStroke")
-		local baseBg = UiTheme.COLORS.BG_PANEL
-		local hoverBg = baseBg:Lerp(r.color, 0.2)
+		local baseBg = btn.BackgroundColor3
+		local hoverBg = baseBg:Lerp(Color3.new(1, 1, 1), 0.18)
 
 		btn.MouseEnter:Connect(function()
 			TweenService:Create(btn, railHoverTween, { BackgroundColor3 = hoverBg }):Play()
@@ -7057,13 +7059,10 @@ function MainHud.init(
 		end
 
 		if payload.acidRising then
-			alarmBanner.Text = string.format(
-				"SÄURE STEIGT (Y=%.1f)! HOCH AUF GERÜSTE / ZIPLINES!",
-				payload.acidLevel
-			)
+			alarmBanner.Text = "SÄURE STEIGT! AB NACH OBEN!"
 			alarmBanner.BackgroundColor3 = Color3.fromRGB(35, 130, 45)
 			alarmBanner.Visible = true
-		elseif payload.coreExposed then
+		elseif payload.coreExposed and FeatureFlags.CORE_ALARM then
 			alarmBanner.Text = "CORE ALARM AKTIV — WÄCHTER & KLAU-CHAOS!"
 			alarmBanner.BackgroundColor3 = UiTheme.COLORS.RED
 			alarmBanner.Visible = true
@@ -7353,6 +7352,12 @@ function MainHud.init(
 			_hookBossIntroGui(child)
 		end)
 	end)()
+	if FeatureFlags.NEW_HUD then
+		require(script.Parent:WaitForChild("hud"):WaitForChild("StartHud")).init(
+			screenGui,
+			_openExclusive
+		)
+	end
 end
 
 return MainHud

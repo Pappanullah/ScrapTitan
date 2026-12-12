@@ -5,6 +5,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Workspace = game:GetService("Workspace")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
+local FeatureFlags = require(Shared:WaitForChild("config"):WaitForChild("FeatureFlags"))
 local AssetRegistry = require(Shared:WaitForChild("config"):WaitForChild("AssetRegistry"))
 local TitanConfig = require(Shared:WaitForChild("config"):WaitForChild("TitanConfig"))
 local Remotes = require(Shared:WaitForChild("network"):WaitForChild("Remotes"))
@@ -529,7 +530,9 @@ function ServerBountyService.init(): ()
 		_limiter.clear(player)
 	end)
 
-	_startCycleLoop()
+	if FeatureFlags.SERVER_BOUNTY then
+		_startCycleLoop()
+	end
 end
 
 return ServerBountyService

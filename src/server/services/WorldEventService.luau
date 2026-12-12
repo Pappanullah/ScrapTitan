@@ -5,6 +5,7 @@ local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
+local FeatureFlags = require(Shared:WaitForChild("config"):WaitForChild("FeatureFlags"))
 local MutationConfig = require(Shared:WaitForChild("config"):WaitForChild("MutationConfig"))
 local TitanConfig = require(Shared:WaitForChild("config"):WaitForChild("TitanConfig"))
 local WorldEventConfig = require(Shared:WaitForChild("config"):WaitForChild("WorldEventConfig"))
@@ -196,9 +197,15 @@ function WorldEventService.startEvent(forcedId: WorldEventConfig.WorldEventId?):
 					if hrp and hrp:IsA("BasePart") and hrp.Position.Magnitude <= 75 then
 						if hrp.Position.Y < 5.5 and hrp.AssemblyLinearVelocity.Y < 8 then
 							local away = Vector3.new(hrp.Position.X, 0, hrp.Position.Z)
-							local dir = if away.Magnitude > 0.1 then away.Unit else Vector3.new(1, 0, 0)
+							local dir = if away.Magnitude > 0.1
+								then away.Unit
+								else Vector3.new(1, 0, 0)
 							hrp.AssemblyLinearVelocity = dir * 38 + Vector3.new(0, 22, 0)
-							PlayerDataService.sendToast(p, "REAKTOR-SCHOCKWELLE! Spring rechtzeitig!", Color3.fromRGB(0, 235, 255))
+							PlayerDataService.sendToast(
+								p,
+								"REAKTOR-SCHOCKWELLE! Spring rechtzeitig!",
+								Color3.fromRGB(0, 235, 255)
+							)
 						end
 					end
 				end
@@ -232,11 +239,16 @@ function WorldEventService.init(): ()
 	end)
 
 	-- Automatischer Event-Scheduler (erstes Event nach 90s, dann alle 3,5-4,5 Min)
+	if not FeatureFlags.WORLD_EVENTS then
+		return
+	end
+
 	task.spawn(function()
 		task.wait(WorldEventConfig.FIRST_EVENT_DELAY)
 		while true do
 			WorldEventService.startEvent(nil)
-			local waitSec = _rng:NextInteger(WorldEventConfig.MIN_INTERVAL, WorldEventConfig.MAX_INTERVAL)
+			local waitSec =
+				_rng:NextInteger(WorldEventConfig.MIN_INTERVAL, WorldEventConfig.MAX_INTERVAL)
 			task.wait(waitSec)
 		end
 	end)

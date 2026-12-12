@@ -4,13 +4,16 @@ local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
+local FeatureFlags = require(Shared:WaitForChild("config"):WaitForChild("FeatureFlags"))
 local Remotes = require(Shared:WaitForChild("network"):WaitForChild("Remotes"))
 
 local PlayerDataService = require(script.Parent:WaitForChild("PlayerDataService"))
 
 local CoreAlarmService = {}
 
+local ALARM_MAX_SECONDS = 30
 local _alarmActive = false
+local _alarmToken = 0
 local _onAlarmChanged: ((boolean, number?) -> ())? = nil
 
 local function _getCarrierUserIds(): { number }
@@ -70,10 +73,17 @@ function CoreAlarmService.refreshCoreCarriers(): ()
 end
 
 function CoreAlarmService.startAlarm(anomalySpeed: number?): ()
-	if _alarmActive then
+	if _alarmActive or not FeatureFlags.CORE_ALARM then
 		return
 	end
 	_alarmActive = true
+	_alarmToken += 1
+	local token = _alarmToken
+	task.delay(ALARM_MAX_SECONDS, function()
+		if token == _alarmToken then
+			CoreAlarmService.stopAlarm()
+		end
+	end)
 	if _onAlarmChanged then
 		_onAlarmChanged(true, anomalySpeed)
 	end

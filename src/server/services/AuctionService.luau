@@ -5,6 +5,7 @@ local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
+local FeatureFlags = require(Shared:WaitForChild("config"):WaitForChild("FeatureFlags"))
 local Remotes = require(Shared:WaitForChild("network"):WaitForChild("Remotes"))
 
 local AnalyticsService = require(script.Parent:WaitForChild("AnalyticsService"))
@@ -76,7 +77,12 @@ function AuctionService.startAuction(): ()
 	for _, p in ipairs(Players:GetPlayers()) do
 		PlayerDataService.sendToast(
 			p,
-			string.format("SCHWARZMARKT-AUKTION: %s (+$%d/s) — Startgebot $%d!", _currentLot.name, _currentLot.passiveCashPerSec, _highestBid),
+			string.format(
+				"SCHWARZMARKT-AUKTION: %s (+$%d/s) — Startgebot $%d!",
+				_currentLot.name,
+				_currentLot.passiveCashPerSec,
+				_highestBid
+			),
 			_currentLot.color
 		)
 	end
@@ -115,13 +121,22 @@ function AuctionService.startAuction(): ()
 			for _, p in ipairs(Players:GetPlayers()) do
 				PlayerDataService.sendToast(
 					p,
-					string.format("AUKTION GEWONNEN! %s erhält %s für $%d!", winner.DisplayName, _currentLot.name, _highestBid),
+					string.format(
+						"AUKTION GEWONNEN! %s erhält %s für $%d!",
+						winner.DisplayName,
+						_currentLot.name,
+						_highestBid
+					),
 					_currentLot.color
 				)
 			end
 		else
 			for _, p in ipairs(Players:GetPlayers()) do
-				PlayerDataService.sendToast(p, "Auktion beendet — kein Gebot abgegeben.", Color3.fromRGB(185, 195, 210))
+				PlayerDataService.sendToast(
+					p,
+					"Auktion beendet — kein Gebot abgegeben.",
+					Color3.fromRGB(185, 195, 210)
+				)
 			end
 		end
 
@@ -143,13 +158,21 @@ function AuctionService.init(): ()
 			return
 		end
 		if _highestBidder == player then
-			PlayerDataService.sendToast(player, "Du bist bereits Höchstbietender!", Color3.fromRGB(255, 200, 90))
+			PlayerDataService.sendToast(
+				player,
+				"Du bist bereits Höchstbietender!",
+				Color3.fromRGB(255, 200, 90)
+			)
 			return
 		end
 
 		local newBid = _highestBid + (increment :: number)
 		if not PlayerDataService.spendCash(player, newBid) then
-			PlayerDataService.sendToast(player, string.format("Nicht genug Cash ($%d nötig)!", newBid), Color3.fromRGB(255, 95, 95))
+			PlayerDataService.sendToast(
+				player,
+				string.format("Nicht genug Cash ($%d nötig)!", newBid),
+				Color3.fromRGB(255, 95, 95)
+			)
 			return
 		end
 
@@ -159,7 +182,12 @@ function AuctionService.init(): ()
 			PlayerDataService.sync(_highestBidder)
 			PlayerDataService.sendToast(
 				_highestBidder,
-				string.format("Überboten! $%d erstattet — %s bietet $%d!", _highestBid, player.DisplayName, newBid),
+				string.format(
+					"Überboten! $%d erstattet — %s bietet $%d!",
+					_highestBid,
+					player.DisplayName,
+					newBid
+				),
 				Color3.fromRGB(255, 195, 85)
 			)
 		end
@@ -172,7 +200,11 @@ function AuctionService.init(): ()
 		if _endAt - os.clock() <= 5 then
 			_endAt = os.clock() + 5
 			for _, p in ipairs(Players:GetPlayers()) do
-				PlayerDataService.sendToast(p, "AUKTION VERLÄNGERT (+5s)! Going once, going twice...", Color3.fromRGB(255, 215, 70))
+				PlayerDataService.sendToast(
+					p,
+					"AUKTION VERLÄNGERT (+5s)! Going once, going twice...",
+					Color3.fromRGB(255, 215, 70)
+				)
 			end
 		end
 
@@ -194,6 +226,10 @@ function AuctionService.init(): ()
 	end)
 
 	-- Scheduler: Erste Auktion nach 120s, danach alle 6 Minuten (360s)
+	if not FeatureFlags.AUCTION then
+		return
+	end
+
 	task.spawn(function()
 		task.wait(120)
 		while true do

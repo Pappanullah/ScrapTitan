@@ -1,0 +1,235 @@
+--!strict
+-- O76 Start-HUD: Geld + Rucksack, Zahnrad, Shop + Mehr, grosser Schneide-Knopf.
+-- Alte Dauer-Elemente wandern in einen unsichtbaren Container (nichts wird geloescht).
+
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local UserInputService = game:GetService("UserInputService")
+
+local Shared = ReplicatedStorage:WaitForChild("Shared")
+local Remotes = require(Shared:WaitForChild("network"):WaitForChild("Remotes"))
+
+local UiTheme = require(script.Parent.Parent:WaitForChild("UiTheme"))
+
+local StartHud = {}
+
+local HIDDEN_NAMES: { [string]: boolean } = {
+	ActionFeedFrame = true,
+	TacticalRadar = true,
+	CannonSubBarRow = true,
+	MutatorBadgePill = true,
+	FlashDealTickerPill = true,
+	ZoneIndicatorPill = true,
+	FastTravelMapBtn = true,
+	DroneFusionBtn = true,
+	BossPhaseChip = true,
+	ServerBountyChip = true,
+	RaidTrackerFrame = true,
+	StatsCard = true,
+	NavTileGrid = true,
+	StyleTopBtn = true,
+	SettingsTopBtn = true,
+	DockCompassPill = true,
+	GadgetHotbar = true,
+	KeybindSeasonXpStrip = true,
+	MagnetButton = true,
+	BoostButton = true,
+}
+
+local MENU_ITEMS = {
+	{ id = "FastTravel", text = "■ KARTE" },
+	{ id = "Index", text = "◈ SAMMLUNG" },
+	{ id = "Quests", text = "✓ AUFGABEN" },
+	{ id = "Daily", text = "★ GESCHENK" },
+	{ id = "Style", text = "◆ STIL" },
+	{ id = "Skills", text = "⚡ SKILLS" },
+}
+
+local function _shortNumber(value: number): string
+	local function withComma(n: number, suffix: string): string
+		local text = string.format("%.1f", math.floor(n * 10) / 10)
+		return (string.gsub(text, "%.", ",")) .. suffix
+	end
+	if value >= 1e6 then
+		return withComma(value / 1e6, " Mio.")
+	elseif value >= 1e4 then
+		return withComma(value / 1e3, " Tsd.")
+	end
+	return tostring(math.floor(value))
+end
+
+local function _button(parent: Instance, name: string, text: string, color: Color3): TextButton
+	local btn = UiTheme.createTacticalButton(
+		parent,
+		name,
+		text,
+		color,
+		UiTheme.COLORS.TEXT_MAIN,
+		UDim2.fromOffset(110, 52),
+		UiTheme.COLORS.OUTLINE
+	)
+	btn.TextSize = 18
+	return btn
+end
+
+local function _buildMoneyCard(screenGui: ScreenGui): ()
+	local card = Instance.new("Frame")
+	card.Name = "StartMoneyCard"
+	card.Size = UDim2.fromOffset(210, 68)
+	-- unter Robloxs eigener Leiste oben links
+	card.Position = UDim2.fromOffset(10, 66)
+	card.BackgroundColor3 = UiTheme.COLORS.BG_PANEL
+	card.Parent = screenGui
+	UiTheme.stylePanel(card, UiTheme.COLORS.ACCENT_SUCCESS)
+
+	local money = Instance.new("TextLabel")
+	money.Name = "Money"
+	money.BackgroundTransparency = 1
+	money.Position = UDim2.fromOffset(12, 4)
+	money.Size = UDim2.new(1, -24, 0, 34)
+	money.Font = Enum.Font.FredokaOne
+	money.TextSize = 30
+	money.TextXAlignment = Enum.TextXAlignment.Left
+	money.TextColor3 = UiTheme.COLORS.ACCENT_SUCCESS
+	money.Text = "$0"
+	money.Parent = card
+
+	local bar = Instance.new("Frame")
+	bar.Name = "Bag"
+	bar.Position = UDim2.fromOffset(12, 42)
+	bar.Size = UDim2.new(1, -24, 0, 18)
+	bar.BackgroundColor3 = UiTheme.COLORS.BG_VOID
+	bar.BorderSizePixel = 0
+	bar.Parent = card
+	Instance.new("UICorner", bar).CornerRadius = UDim.new(1, 0)
+
+	local fill = Instance.new("Frame")
+	fill.Name = "Fill"
+	fill.Size = UDim2.fromScale(0, 1)
+	fill.BackgroundColor3 = UiTheme.COLORS.ACCENT_AMBER
+	fill.BorderSizePixel = 0
+	fill.Parent = bar
+	Instance.new("UICorner", fill).CornerRadius = UDim.new(1, 0)
+
+	local bagText = Instance.new("TextLabel")
+	bagText.Name = "BagText"
+	bagText.BackgroundTransparency = 1
+	bagText.Size = UDim2.fromScale(1, 1)
+	bagText.ZIndex = 3
+	bagText.Font = Enum.Font.GothamBold
+	bagText.TextSize = 14
+	bagText.TextColor3 = UiTheme.COLORS.TEXT_MAIN
+	bagText.TextStrokeTransparency = 0.3
+	bagText.Text = "Tasche"
+	bagText.Parent = bar
+
+	local shownCash = 0
+	Remotes.get("StateSync").OnClientEvent:Connect(function(payload: Remotes.PlayerStatePayload)
+		UiTheme.animateCounter(money, shownCash, payload.cash, function(v: number): string
+			return "$" .. _shortNumber(v)
+		end)
+		shownCash = payload.cash
+
+		local ratio = math.clamp(payload.currentWeight / math.max(1, payload.maxWeight), 0, 1)
+		fill.Size = UDim2.fromScale(ratio, 1)
+		bagText.Text = if ratio >= 1
+			then "VOLL! Ab nach Hause"
+			else string.format(
+				"Tasche %d / %d",
+				math.floor(payload.currentWeight),
+				math.floor(payload.maxWeight)
+			)
+	end)
+end
+
+local function _buildMenus(screenGui: ScreenGui, openWindow: (string) -> ()): ()
+	local touch = UserInputService.PreferredInput == Enum.PreferredInput.Touch
+
+	local row = Instance.new("Frame")
+	row.Name = "StartMenuRow"
+	row.BackgroundTransparency = 1
+	row.Size = UDim2.fromOffset(228, 52)
+	-- Touch: unten links liegt der Bewegungs-Stick, deshalb dort unter der Geld-Karte.
+	row.Position = if touch then UDim2.fromOffset(10, 142) else UDim2.new(0, 10, 1, -64)
+	row.Parent = screenGui
+
+	local shopBtn = _button(row, "StartShopBtn", "⚙ SHOP", UiTheme.COLORS.ACCENT_AMBER)
+	local moreBtn = _button(row, "StartMoreBtn", "◆ MEHR", UiTheme.COLORS.ACCENT_CYAN)
+	moreBtn.Position = UDim2.fromOffset(118, 0)
+
+	local menu = Instance.new("Frame")
+	menu.Name = "StartMoreMenu"
+	menu.Size = UDim2.fromOffset(252, 186)
+	menu.Position = if touch then UDim2.fromOffset(10, 202) else UDim2.new(0, 10, 1, -258)
+	menu.BackgroundColor3 = UiTheme.COLORS.BG_PANEL
+	menu.Visible = false
+	menu.ZIndex = 30
+	menu.Parent = screenGui
+	UiTheme.stylePanel(menu, UiTheme.COLORS.ACCENT_CYAN)
+
+	for index, item in ipairs(MENU_ITEMS) do
+		local btn = _button(menu, "Menu_" .. item.id, item.text, UiTheme.COLORS.BG_ELEVATED)
+		local column = (index - 1) % 2
+		local line = (index - 1) // 2
+		btn.Position = UDim2.fromOffset(8 + column * 122, 8 + line * 60)
+		btn.Size = UDim2.fromOffset(114, 52)
+		btn.TextSize = 14
+		btn.ZIndex = 31
+		btn.Activated:Connect(function()
+			menu.Visible = false
+			openWindow(item.id)
+		end)
+	end
+
+	shopBtn.Activated:Connect(function()
+		menu.Visible = false
+		openWindow("Shop")
+	end)
+	moreBtn.Activated:Connect(function()
+		menu.Visible = not menu.Visible
+	end)
+
+	local gear = _button(screenGui, "StartSettingsBtn", "⚙", UiTheme.COLORS.BG_PANEL)
+	gear.Size = UDim2.fromOffset(52, 52)
+	gear.Position = UDim2.new(1, -62, 0, 8)
+	gear.TextSize = 26
+	gear.Activated:Connect(function()
+		menu.Visible = false
+		openWindow("Settings")
+	end)
+
+	local cut = screenGui:FindFirstChild("CutButton")
+	if cut and cut:IsA("TextButton") then
+		cut.Size = UDim2.fromOffset(160, 68)
+		-- Touch: rechts unten sitzt Robloxs Sprungknopf, deshalb daneben.
+		cut.Position = if touch then UDim2.new(1, -300, 1, -82) else UDim2.new(1, -174, 1, -82)
+		cut.Text = if touch then "SCHNEIDEN" else "SCHNEIDEN [E]"
+		cut.TextSize = 19
+	end
+end
+
+function StartHud.init(screenGui: ScreenGui, openWindow: (string) -> ()): ()
+	local store = Instance.new("Frame")
+	store.Name = "LegacyHudStore"
+	store.Size = UDim2.fromScale(1, 1)
+	store.BackgroundTransparency = 1
+	store.Visible = false
+	store.Parent = screenGui
+
+	local function stash(child: Instance)
+		if HIDDEN_NAMES[child.Name] and child:IsA("GuiObject") then
+			child.Parent = store
+		end
+	end
+	for _, child in ipairs(screenGui:GetChildren()) do
+		stash(child)
+	end
+	-- Manche Module haengen ihre Chips erst spaeter an.
+	screenGui.ChildAdded:Connect(function(child: Instance)
+		task.defer(stash, child)
+	end)
+
+	_buildMoneyCard(screenGui)
+	_buildMenus(screenGui, openWindow)
+end
+
+return StartHud

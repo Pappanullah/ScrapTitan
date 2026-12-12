@@ -7,6 +7,7 @@ local RunService = game:GetService("RunService")
 local Workspace = game:GetService("Workspace")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
+local FeatureFlags = require(Shared:WaitForChild("config"):WaitForChild("FeatureFlags"))
 local AssetRegistry = require(Shared:WaitForChild("config"):WaitForChild("AssetRegistry"))
 local CoopEventConfig = require(Shared:WaitForChild("config"):WaitForChild("CoopEventConfig"))
 local MutationConfig = require(Shared:WaitForChild("config"):WaitForChild("MutationConfig"))
@@ -75,7 +76,16 @@ local TitanSpawnerService = {}
 
 local _activeTitanModel: Model? = nil
 local _currentClass: TitanConfig.TitanClassDef = TitanConfig.TITAN_CLASSES.MK1_RostKrake
-local _currentMutator: TitanMutatorDef = TITAN_MUTATORS[1]
+-- O76: ohne Mutatoren traegt jeder Titan diesen neutralen Eintrag
+local NEUTRAL_MUTATOR: TitanMutatorDef = {
+	id = "KEINER",
+	displayName = "",
+	badgeText = "",
+	accentColor = Color3.fromRGB(255, 255, 255),
+	cashBonusPct = 0,
+	luckBonusPct = 0,
+}
+local _currentMutator: TitanMutatorDef = NEUTRAL_MUTATOR
 local _partUIs: { [BasePart]: PartHealthUI } = {}
 local _titanActive = false
 local _totalBreakGroups = 14
@@ -662,7 +672,9 @@ function TitanSpawnerService.spawnTitan(forcedClassId: TitanConfig.TitanClassId?
 		then TitanConfig.TITAN_CLASSES[forcedClassId]
 		else TitanConfig.pickRandomClass()
 	_currentClass = classDef
-	_currentMutator = TITAN_MUTATORS[_rng:NextInteger(1, #TITAN_MUTATORS)]
+	_currentMutator = if FeatureFlags.TITAN_MUTATORS
+		then TITAN_MUTATORS[_rng:NextInteger(1, #TITAN_MUTATORS)]
+		else NEUTRAL_MUTATOR
 	_totalBreakGroups = #classDef.breakGroups
 
 	table.clear(_partUIs)

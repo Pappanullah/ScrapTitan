@@ -10,6 +10,7 @@ local Monetization = require(Shared:WaitForChild("config"):WaitForChild("Monetiz
 local ToolTiers = require(Shared:WaitForChild("config"):WaitForChild("ToolTiers"))
 local Upgrades = require(Shared:WaitForChild("config"):WaitForChild("Upgrades"))
 local Remotes = require(Shared:WaitForChild("network"):WaitForChild("Remotes"))
+local FeatureFlags = require(Shared:WaitForChild("config"):WaitForChild("FeatureFlags"))
 
 local UiTheme = require(script.Parent:WaitForChild("UiTheme"))
 
@@ -250,25 +251,27 @@ function ShopModal.create(parent: Instance)
 				)
 			end
 		elseif activeTab == "Defense" then
-			for _, dId in ipairs(GadgetConfig.DEFENSE_ORDER) do
-				local def = GadgetConfig.DEFENSES[dId]
-				local owned = state ~= nil
-					and state.ownedDefenses
-					and state.ownedDefenses[dId] == true
-				_makeCard(
-					def.displayName,
-					def.description,
-					if owned then "INSTALLIERT" else string.format("BAUEN $%d", def.cost),
-					if owned then UiTheme.COLORS.ACCENT_SUCCESS else UiTheme.COLORS.ACCENT_AMBER,
-					UiTheme.COLORS.BG_VOID,
-					UiTheme.COLORS.ACCENT_CYAN,
-					"Turret",
-					if owned then UiTheme.COLORS.ACCENT_SUCCESS else UiTheme.COLORS.ACCENT_CYAN,
-					"SLOT " .. tostring(def.slot),
-					function()
-						Remotes.get("BuyDockDefense"):FireServer(dId)
-					end
-				)
+			if FeatureFlags.DOCK_DEFENSE then
+				for _, dId in ipairs(GadgetConfig.DEFENSE_ORDER) do
+					local def = GadgetConfig.DEFENSES[dId]
+					local owned = state ~= nil
+						and state.ownedDefenses
+						and state.ownedDefenses[dId] == true
+					_makeCard(
+						def.displayName,
+						def.description,
+						if owned then "INSTALLIERT" else string.format("BAUEN $%d", def.cost),
+						if owned then UiTheme.COLORS.ACCENT_SUCCESS else UiTheme.COLORS.ACCENT_AMBER,
+						UiTheme.COLORS.BG_VOID,
+						UiTheme.COLORS.ACCENT_CYAN,
+						"Turret",
+						if owned then UiTheme.COLORS.ACCENT_SUCCESS else UiTheme.COLORS.ACCENT_CYAN,
+						"SLOT " .. tostring(def.slot),
+						function()
+							Remotes.get("BuyDockDefense"):FireServer(dId)
+						end
+					)
+				end
 			end
 			_makeCard(
 				"3× Kern-Fusion",
@@ -410,12 +413,17 @@ function ShopModal.create(parent: Instance)
 
 	local tabs = {
 		{ id = "Tools", label = "Tools & Upgrades" },
-		{ id = "Gadgets", label = "Gadgets" },
-		{ id = "Defense", label = "Defense & Fusion" },
+		{
+			id = "Defense",
+			label = if FeatureFlags.DOCK_DEFENSE then "Defense & Fusion" else "Fusion",
+		},
 		{ id = "Robux", label = "Robux Passes" },
 		{ id = "Gifts", label = "Gift-Shop" },
 	}
 	local tabButtons: { [string]: TextButton } = {}
+	if FeatureFlags.GADGETS then
+		table.insert(tabs, 2, { id = "Gadgets", label = "Gadgets" })
+	end
 	for _, t in ipairs(tabs) do
 		local isActive = t.id == activeTab
 		local b = UiTheme.createTacticalButton(

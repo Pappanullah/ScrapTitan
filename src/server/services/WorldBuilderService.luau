@@ -7,6 +7,7 @@ local TweenService = game:GetService("TweenService")
 local Workspace = game:GetService("Workspace")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
+local FeatureFlags = require(Shared:WaitForChild("config"):WaitForChild("FeatureFlags"))
 local AssetRegistry = require(Shared:WaitForChild("config"):WaitForChild("AssetRegistry"))
 local TitanConfig = require(Shared:WaitForChild("config"):WaitForChild("TitanConfig"))
 local Upgrades = require(Shared:WaitForChild("config"):WaitForChild("Upgrades"))
@@ -9151,7 +9152,7 @@ function WorldBuilderService.setGeyserRingState(
 end
 
 function WorldBuilderService.setAcidRising(rising: boolean): ()
-	_acidRising = rising
+	_acidRising = rising and FeatureFlags.ACID_RISE
 end
 
 function WorldBuilderService.setAcidOverride(color: Color3?, minHeight: number?): ()

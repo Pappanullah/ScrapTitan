@@ -5,6 +5,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Remotes = require(Shared:WaitForChild("network"):WaitForChild("Remotes"))
+local FeatureFlags = require(Shared:WaitForChild("config"):WaitForChild("FeatureFlags"))
 
 local CarryService = require(script.Parent:WaitForChild("CarryService"))
 local DataService = require(script.Parent:WaitForChild("DataService"))
@@ -43,8 +44,12 @@ local function _sendUpdateFor(player: Player, trade: TradeSession?): ()
 			theirCoreNames = {},
 			theirLocked = false,
 			countdown = 0,
-			pendingFromUserId = if _pendingRequests[player] then _pendingRequests[player].UserId else nil,
-			pendingFromName = if _pendingRequests[player] then _pendingRequests[player].DisplayName else nil,
+			pendingFromUserId = if _pendingRequests[player]
+				then _pendingRequests[player].UserId
+				else nil,
+			pendingFromName = if _pendingRequests[player]
+				then _pendingRequests[player].DisplayName
+				else nil,
 		})
 		return
 	end
@@ -173,11 +178,27 @@ local function _executeAtomicSwap(trade: TradeSession): ()
 		DataService.savePlayer(p2)
 		PlayerDataService.sync(p1)
 		PlayerDataService.sync(p2)
-		PlayerDataService.sendToast(p1, "Trade erfolgreich abgeschlossen!", Color3.fromRGB(110, 255, 145))
-		PlayerDataService.sendToast(p2, "Trade erfolgreich abgeschlossen!", Color3.fromRGB(110, 255, 145))
+		PlayerDataService.sendToast(
+			p1,
+			"Trade erfolgreich abgeschlossen!",
+			Color3.fromRGB(110, 255, 145)
+		)
+		PlayerDataService.sendToast(
+			p2,
+			"Trade erfolgreich abgeschlossen!",
+			Color3.fromRGB(110, 255, 145)
+		)
 	else
-		PlayerDataService.sendToast(p1, "Trade fehlgeschlagen (Cash/Items geändert).", Color3.fromRGB(255, 95, 95))
-		PlayerDataService.sendToast(p2, "Trade fehlgeschlagen (Cash/Items geändert).", Color3.fromRGB(255, 95, 95))
+		PlayerDataService.sendToast(
+			p1,
+			"Trade fehlgeschlagen (Cash/Items geändert).",
+			Color3.fromRGB(255, 95, 95)
+		)
+		PlayerDataService.sendToast(
+			p2,
+			"Trade fehlgeschlagen (Cash/Items geändert).",
+			Color3.fromRGB(255, 95, 95)
+		)
 	end
 end
 
@@ -211,110 +232,136 @@ local function _maybeStartCountdown(trade: TradeSession): ()
 end
 
 function TradeService.init(): ()
-	Remotes.get("TradeAction").OnServerEvent:Connect(function(player: Player, action: unknown, arg: unknown)
-		if not _limiter.consume(player) then
-			return
-		end
-		if typeof(action) ~= "string" then
-			SecurityAudit.logViolation(player, "TradeAction", "InvalidAction")
-			return
-		end
+	Remotes.get("TradeAction").OnServerEvent
+		:Connect(function(player: Player, action: unknown, arg: unknown)
+			if not FeatureFlags.TRADE then
+				return
+			end
+			if not _limiter.consume(player) then
+				return
+			end
+			if typeof(action) ~= "string" then
+				SecurityAudit.logViolation(player, "TradeAction", "InvalidAction")
+				return
+			end
 
-		if action == "Request" then
-			if not SecurityAudit.isValidFiniteNumber(arg, 1, nil) then
-				return
-			end
-			local target = Players:GetPlayerByUserId(math.floor(arg :: number))
-			if not target or target == player or _activeTrades[target] or _activeTrades[player] then
-				PlayerDataService.sendToast(player, "Spieler ist gerade beschäftigt!", Color3.fromRGB(255, 195, 85))
-				return
-			end
-			_pendingRequests[target] = player
-			_sendUpdateFor(target, nil)
-			PlayerDataService.sendToast(player, string.format("Trade-Anfrage an %s gesendet.", target.DisplayName), Color3.fromRGB(140, 225, 255))
-			PlayerDataService.sendToast(target, string.format("%s möchte mit dir traden!", player.DisplayName), Color3.fromRGB(140, 225, 255))
-		elseif action == "Accept" then
-			local requester = _pendingRequests[player]
-			_pendingRequests[player] = nil
-			if not requester or requester.Parent ~= Players or _activeTrades[requester] or _activeTrades[player] then
-				_sendUpdateFor(player, nil)
-				return
-			end
-			local trade: TradeSession = {
-				p1 = requester,
-				p2 = player,
-				offers = {
-					[requester] = { cash = 0, coreIds = {}, locked = false },
-					[player] = { cash = 0, coreIds = {}, locked = false },
-				},
-				countdown = 0,
-				token = 1,
-			}
-			_activeTrades[requester] = trade
-			_activeTrades[player] = trade
-			_sendUpdateFor(requester, trade)
-			_sendUpdateFor(player, trade)
-		elseif action == "Decline" then
-			_pendingRequests[player] = nil
-			_sendUpdateFor(player, nil)
-		elseif action == "Cancel" then
-			local trade = _activeTrades[player]
-			if trade then
-				_closeTrade(trade, "Trade abgebrochen.")
-			end
-		elseif action == "SetCash" then
-			local trade = _activeTrades[player]
-			if not trade or not SecurityAudit.isValidFiniteNumber(arg, 0, nil) then
-				return
-			end
-			local session = PlayerDataService.get(player)
-			if not session then
-				return
-			end
-			local amount = math.clamp(math.floor(arg :: number), 0, session.cash)
-			_resetLocksAndCountdown(trade)
-			trade.offers[player].cash = amount
-			_sendUpdateFor(trade.p1, trade)
-			_sendUpdateFor(trade.p2, trade)
-		elseif action == "ToggleCore" then
-			local trade = _activeTrades[player]
-			if not trade or not SecurityAudit.isValidString(arg, 64) then
-				return
-			end
-			local coreId = arg :: string
-			local session = PlayerDataService.get(player)
-			if not session then
-				return
-			end
-			local ownsCore = false
-			for _, item in ipairs(session.carriedItems) do
-				if item.isCore and item.id == coreId then
-					ownsCore = true
-					break
+			if action == "Request" then
+				if not SecurityAudit.isValidFiniteNumber(arg, 1, nil) then
+					return
 				end
+				local target = Players:GetPlayerByUserId(math.floor(arg :: number))
+				if
+					not target
+					or target == player
+					or _activeTrades[target]
+					or _activeTrades[player]
+				then
+					PlayerDataService.sendToast(
+						player,
+						"Spieler ist gerade beschäftigt!",
+						Color3.fromRGB(255, 195, 85)
+					)
+					return
+				end
+				_pendingRequests[target] = player
+				_sendUpdateFor(target, nil)
+				PlayerDataService.sendToast(
+					player,
+					string.format("Trade-Anfrage an %s gesendet.", target.DisplayName),
+					Color3.fromRGB(140, 225, 255)
+				)
+				PlayerDataService.sendToast(
+					target,
+					string.format("%s möchte mit dir traden!", player.DisplayName),
+					Color3.fromRGB(140, 225, 255)
+				)
+			elseif action == "Accept" then
+				local requester = _pendingRequests[player]
+				_pendingRequests[player] = nil
+				if
+					not requester
+					or requester.Parent ~= Players
+					or _activeTrades[requester]
+					or _activeTrades[player]
+				then
+					_sendUpdateFor(player, nil)
+					return
+				end
+				local trade: TradeSession = {
+					p1 = requester,
+					p2 = player,
+					offers = {
+						[requester] = { cash = 0, coreIds = {}, locked = false },
+						[player] = { cash = 0, coreIds = {}, locked = false },
+					},
+					countdown = 0,
+					token = 1,
+				}
+				_activeTrades[requester] = trade
+				_activeTrades[player] = trade
+				_sendUpdateFor(requester, trade)
+				_sendUpdateFor(player, trade)
+			elseif action == "Decline" then
+				_pendingRequests[player] = nil
+				_sendUpdateFor(player, nil)
+			elseif action == "Cancel" then
+				local trade = _activeTrades[player]
+				if trade then
+					_closeTrade(trade, "Trade abgebrochen.")
+				end
+			elseif action == "SetCash" then
+				local trade = _activeTrades[player]
+				if not trade or not SecurityAudit.isValidFiniteNumber(arg, 0, nil) then
+					return
+				end
+				local session = PlayerDataService.get(player)
+				if not session then
+					return
+				end
+				local amount = math.clamp(math.floor(arg :: number), 0, session.cash)
+				_resetLocksAndCountdown(trade)
+				trade.offers[player].cash = amount
+				_sendUpdateFor(trade.p1, trade)
+				_sendUpdateFor(trade.p2, trade)
+			elseif action == "ToggleCore" then
+				local trade = _activeTrades[player]
+				if not trade or not SecurityAudit.isValidString(arg, 64) then
+					return
+				end
+				local coreId = arg :: string
+				local session = PlayerDataService.get(player)
+				if not session then
+					return
+				end
+				local ownsCore = false
+				for _, item in ipairs(session.carriedItems) do
+					if item.isCore and item.id == coreId then
+						ownsCore = true
+						break
+					end
+				end
+				if not ownsCore then
+					return
+				end
+				_resetLocksAndCountdown(trade)
+				trade.offers[player].coreIds[coreId] = not trade.offers[player].coreIds[coreId]
+				_sendUpdateFor(trade.p1, trade)
+				_sendUpdateFor(trade.p2, trade)
+			elseif action == "ToggleLock" then
+				local trade = _activeTrades[player]
+				if not trade then
+					return
+				end
+				trade.offers[player].locked = not trade.offers[player].locked
+				if not trade.offers[player].locked then
+					trade.countdown = 0
+					trade.token += 1
+				end
+				_sendUpdateFor(trade.p1, trade)
+				_sendUpdateFor(trade.p2, trade)
+				_maybeStartCountdown(trade)
 			end
-			if not ownsCore then
-				return
-			end
-			_resetLocksAndCountdown(trade)
-			trade.offers[player].coreIds[coreId] = not trade.offers[player].coreIds[coreId]
-			_sendUpdateFor(trade.p1, trade)
-			_sendUpdateFor(trade.p2, trade)
-		elseif action == "ToggleLock" then
-			local trade = _activeTrades[player]
-			if not trade then
-				return
-			end
-			trade.offers[player].locked = not trade.offers[player].locked
-			if not trade.offers[player].locked then
-				trade.countdown = 0
-				trade.token += 1
-			end
-			_sendUpdateFor(trade.p1, trade)
-			_sendUpdateFor(trade.p2, trade)
-			_maybeStartCountdown(trade)
-		end
-	end)
+		end)
 
 	Players.PlayerRemoving:Connect(function(player: Player)
 		_limiter.clear(player)
