@@ -7,6 +7,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local DailyRewardConfig = require(Shared:WaitForChild("config"):WaitForChild("DailyRewardConfig"))
 local Remotes = require(Shared:WaitForChild("network"):WaitForChild("Remotes"))
+local FeatureFlags = require(Shared:WaitForChild("config"):WaitForChild("FeatureFlags"))
 
 local ui = script.Parent.Parent
 local UiTheme = require(ui:WaitForChild("UiTheme"))
@@ -73,7 +74,8 @@ function DailyWindow.create(parent: Instance, openCrate: () -> ())
 				elseif taken then UiTheme.COLORS.ACCENT_SUCCESS
 				else UiTheme.COLORS.BG_CARD
 		end
-		local spins = if state then state.freeSpins or 0 else 0
+		-- ohne Kisten gibt es auch keinen Kisten-Knopf (der Server wuerde nichts tun)
+		local spins = if state and FeatureFlags.CRATES then state.freeSpins or 0 else 0
 		spin.Visible = spins > 0
 		spin.Text = string.format("Kiste öffnen (%d)", spins)
 		claim.Size = if spins > 0 then UDim2.new(0.5, -8, 0, 58) else UDim2.new(1, -8, 0, 58)

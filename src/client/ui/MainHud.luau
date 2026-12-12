@@ -7060,17 +7060,13 @@ function MainHud.init(
 				titanLabel.TextColor3 = UiTheme.COLORS.RED
 				titanBarFill.BackgroundColor3 = UiTheme.COLORS.RED
 			elseif payload.coreExposed then
-				titanLabel.Text =
-					string.format("CORE EXPOSED! %s [%s]", payload.titanName, payload.rarityLabel)
+				titanLabel.Text = string.format("KERN OFFEN! %s", payload.titanName)
 				titanLabel.TextColor3 = UiTheme.COLORS.CYAN
 				titanBarFill.BackgroundColor3 = UiTheme.COLORS.CYAN
 			else
-				titanLabel.Text = string.format(
-					"%s [%s] — %d%%",
-					payload.titanName,
-					payload.rarityLabel,
-					payload.integrityPercent
-				)
+				-- ohne Klassen-Text: sonst wird der Name oben abgeschnitten
+				titanLabel.Text =
+					string.format("%s — %d%%", payload.titanName, payload.integrityPercent)
 				titanLabel.TextColor3 = UiTheme.COLORS.TEXT_MAIN
 				titanBarFill.BackgroundColor3 = UiTheme.COLORS.OCHRE
 			end

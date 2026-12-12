@@ -32,11 +32,11 @@ DailyRewardConfig.DAYS = {
 	},
 	{
 		day = 3,
-		kind = "FreeSpins",
-		amount = 1,
-		title = "1× Gratis-Spin",
-		subtitle = "Titan Crate",
-		color = Color3.fromRGB(190, 105, 255),
+		kind = "Cash",
+		amount = 450,
+		title = "$450",
+		subtitle = "Schrott-Bonus",
+		color = Color3.fromRGB(110, 235, 145),
 	},
 	{
 		day = 4,
@@ -48,11 +48,11 @@ DailyRewardConfig.DAYS = {
 	},
 	{
 		day = 5,
-		kind = "FreeSpins",
-		amount = 2,
-		title = "2× Gratis-Spins",
-		subtitle = "2× Titan Crate",
-		color = Color3.fromRGB(190, 105, 255),
+		kind = "Cash",
+		amount = 900,
+		title = "$900",
+		subtitle = "Doppel-Bonus",
+		color = Color3.fromRGB(110, 235, 145),
 	},
 	{
 		day = 6,
