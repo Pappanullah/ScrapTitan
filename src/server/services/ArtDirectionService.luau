@@ -1,59 +1,40 @@
 --!strict
--- O75 "Bright Scrapyard Neon" (docs/VISUAL_BIBLE_O75.md): ein zentraler Farb- und Material-Pass
--- ueber die generierte Welt. Abschalten = den Aufruf in init.server.luau entfernen.
+-- O76 "Spielzeug-Schrottplatz am Sommertag": ein Farb-, Material- und Licht-Pass ueber die
+-- alte Welt. Uebergangsloesung, bis die neue Insel (P3) ihre Farben selbst mitbringt.
 
+local MaterialService = game:GetService("MaterialService")
 local Workspace = game:GetService("Workspace")
 
 local ArtDirectionService = {}
 
--- Ab dieser Flaeche (Studs^2) wird Metall/Gestein zu glattem Cartoon-Material
-local BIG_SURFACE = 60
--- Neon-Flaechen ab dieser Groesse ueberstrahlen den Bildschirm
-local BIG_NEON = 250
-local MAX_LABEL_DISTANCE = 90
+local GROUND = Color3.fromRGB(151, 164, 196) -- #97A4C4
+local GROUND_EDGE = Color3.fromRGB(122, 134, 168)
+local METAL = Color3.fromRGB(143, 160, 189) -- #8FA0BD
+local ROCK = Color3.fromRGB(196, 146, 108)
+local ROCK_DARK = Color3.fromRGB(166, 122, 98)
+-- Titan: helle Panzerung, dunkle Gelenke, damit er sich vom Boden abhebt
+local TITAN_ARMOR = Color3.fromRGB(237, 232, 218) -- #EDE8DA
+local TITAN_JOINT = Color3.fromRGB(59, 63, 74) -- #3B3F4A
+local TITAN_ACCENT = Color3.fromRGB(255, 138, 31) -- #FF8A1F
+local DANGER = Color3.fromRGB(255, 59, 48) -- #FF3B30
 
-local DULL_MATERIALS: { [Enum.Material]: boolean } = {
-	[Enum.Material.Metal] = true,
-	[Enum.Material.CorrodedMetal] = true,
-	[Enum.Material.Basalt] = true,
-	[Enum.Material.Slate] = true,
-	[Enum.Material.Concrete] = true,
+local MAX_LABEL_DISTANCE = 90
+-- Kleine Leuchtpunkte bleiben Neon, alles Groessere wird glatt
+local MAX_NEON_EDGE = 3
+
+local KEEP_MATERIALS: { [Enum.Material]: boolean } = {
+	[Enum.Material.Neon] = true,
+	[Enum.Material.Glass] = true,
+	[Enum.Material.ForceField] = true,
+	[Enum.Material.SmoothPlastic] = true,
 }
 
--- Zonenfarben, Grenzen wie in LightingController._detectZoneId
-local function _zoneColor(pos: Vector3): Color3
-	if pos.Z < -130 then
-		return Color3.fromRGB(70, 150, 235) -- Hub: Blau
-	elseif pos.X < -155 and pos.Z <= 130 then
-		return Color3.fromRGB(235, 140, 55) -- Rust Canyon: Orange
-	elseif pos.X > 155 and pos.Z <= 130 then
-		return Color3.fromRGB(230, 70, 100) -- Foundry: Rot-Pink
-	elseif pos.X < 0 and pos.Z > 145 then
-		return Color3.fromRGB(135, 90, 235) -- Reaktor: Violett
-	elseif pos.X >= 0 and pos.Z > 145 then
-		return Color3.fromRGB(130, 200, 70) -- Friedhof: Limette
-	end
-	return Color3.fromRGB(60, 190, 180) -- Grube: Tuerkis
-end
+local DECOR_BEAMS = { "^TowerGodray", "^SkylineCable" }
 
-local function _brighten(part: BasePart): ()
-	local color = part.Color
-	local hue, saturation, value = color:ToHSV()
-	if value >= 0.55 then
-		return
-	end
-	local lifted = Color3.fromHSV(hue, saturation, 0.45 + value * 0.6)
-	-- Graue Flaechen bekommen die Zonenfarbe, bunte behalten ihren Ton
-	if saturation < 0.35 then
-		lifted = lifted:Lerp(_zoneColor(part.Position), 0.45)
-	end
-	part.Color = lifted
-end
-
-local function _isCharacterPart(instance: Instance): boolean
+local function _hasModelAncestor(instance: Instance, predicate: (Model) -> boolean): boolean
 	local model = instance:FindFirstAncestorOfClass("Model")
 	while model do
-		if model:FindFirstChildOfClass("Humanoid") then
+		if predicate(model) then
 			return true
 		end
 		model = model:FindFirstAncestorOfClass("Model")
@@ -61,10 +42,63 @@ local function _isCharacterPart(instance: Instance): boolean
 	return false
 end
 
+local function _isCharacterPart(instance: Instance): boolean
+	return _hasModelAncestor(instance, function(model: Model): boolean
+		return model:FindFirstChildOfClass("Humanoid") ~= nil
+	end)
+end
+
+local function _isTitanPart(instance: Instance): boolean
+	return _hasModelAncestor(instance, function(model: Model): boolean
+		return model.Name == "ActiveTitan"
+	end)
+end
+
+local function _recolorTitan(part: BasePart): ()
+	local hue, saturation, value = part.Color:ToHSV()
+	if saturation < 0.35 then
+		part.Color = if value >= 0.3 then TITAN_ARMOR else TITAN_JOINT
+	elseif hue < 0.03 or hue > 0.95 then
+		part.Color = DANGER
+	else
+		part.Color = TITAN_ACCENT
+	end
+end
+
+local function _recolor(part: BasePart): ()
+	local name = part.Name
+	if name == "PitFloor" then
+		part.Color = GROUND
+		return
+	elseif string.find(name, "^PitRim") then
+		part.Color = GROUND_EDGE
+		return
+	end
+
+	local hue, saturation, value = part.Color:ToHSV()
+	if value >= 0.7 then
+		return
+	end
+	if saturation < 0.35 then
+		part.Color = METAL:Lerp(Color3.new(0, 0, 0), math.clamp((0.3 - value) * 0.5, 0, 0.15))
+	else
+		part.Color = Color3.fromHSV(hue, math.min(saturation, 0.75), 0.7 + value * 0.25)
+	end
+end
+
+local function _styleNeon(part: BasePart): ()
+	local size = part.Size
+	if math.max(size.X, size.Y, size.Z) <= MAX_NEON_EDGE or _isTitanPart(part) then
+		return
+	end
+	part.Material = Enum.Material.SmoothPlastic
+	local hue, saturation, value = part.Color:ToHSV()
+	part.Color = Color3.fromHSV(hue, math.min(saturation, 0.7), math.min(value, 0.85))
+end
+
 local function _style(instance: Instance): ()
 	if instance:IsA("BillboardGui") then
 		if not _isCharacterPart(instance) then
-			-- Schilder nicht mehr durch Waende und ueber die halbe Karte zeigen
 			instance.AlwaysOnTop = false
 			if instance.MaxDistance <= 0 or instance.MaxDistance > MAX_LABEL_DISTANCE then
 				instance.MaxDistance = MAX_LABEL_DISTANCE
@@ -72,51 +106,103 @@ local function _style(instance: Instance): ()
 		end
 		return
 	end
+	if instance:IsA("Light") then
+		-- Sonne und Umgebungslicht reichen; nur der Titan leuchtet selbst
+		if not _isCharacterPart(instance) and not _isTitanPart(instance) then
+			instance.Enabled = false
+		end
+		return
+	end
+	if instance:IsA("Beam") then
+		for _, pattern in ipairs(DECOR_BEAMS) do
+			if string.find(instance.Name, pattern) then
+				instance.Enabled = false
+			end
+		end
+		return
+	end
+	if instance:IsA("ParticleEmitter") then
+		if instance.Name == "AmbientSmoke" then
+			instance.Enabled = false
+		end
+		return
+	end
+	if instance:IsA("SurfaceAppearance") then
+		-- Fotoreale Texturen machen die Spielzeug-Formen dunkel und unruhig
+		if not _isCharacterPart(instance) then
+			instance:Destroy()
+		end
+		return
+	end
 	if not instance:IsA("BasePart") or instance:IsA("Terrain") or _isCharacterPart(instance) then
+		return
+	end
+	if instance.Name == "PitHologramRing" then
+		instance.Transparency = 1
 		return
 	end
 	if instance.Transparency >= 0.9 then
 		return
 	end
 
-	local size = instance.Size
-	local area = math.max(size.X * size.Y, size.X * size.Z, size.Y * size.Z)
+	if instance:IsA("MeshPart") then
+		instance.TextureID = ""
+	end
 
 	if instance.Material == Enum.Material.Neon then
-		local hue, saturation, value = instance.Color:ToHSV()
-		if area >= BIG_NEON then
-			instance.Material = Enum.Material.SmoothPlastic
-		else
-			instance.Color = Color3.fromHSV(hue, saturation, value * 0.82)
-		end
+		_styleNeon(instance)
 		return
 	end
 
-	if area >= BIG_SURFACE and DULL_MATERIALS[instance.Material] then
+	if not KEEP_MATERIALS[instance.Material] then
 		instance.Material = Enum.Material.SmoothPlastic
 	end
-	_brighten(instance)
+	instance.MaterialVariant = ""
+	if _isTitanPart(instance) then
+		_recolorTitan(instance)
+	else
+		_recolor(instance)
+	end
 end
 
 local function _paintTerrain(): ()
 	local terrain = Workspace.Terrain
-	terrain:SetMaterialColor(Enum.Material.Rock, Color3.fromRGB(196, 132, 92))
-	terrain:SetMaterialColor(Enum.Material.Basalt, Color3.fromRGB(122, 98, 150))
-	terrain:SetMaterialColor(Enum.Material.Slate, Color3.fromRGB(130, 150, 186))
-	terrain:SetMaterialColor(Enum.Material.Ground, Color3.fromRGB(196, 158, 96))
-	terrain:SetMaterialColor(Enum.Material.Asphalt, Color3.fromRGB(104, 118, 156))
-	terrain:SetMaterialColor(Enum.Material.Concrete, Color3.fromRGB(178, 190, 214))
-	terrain:SetMaterialColor(Enum.Material.Mud, Color3.fromRGB(150, 108, 76))
+	local colors: { [Enum.Material]: Color3 } = {
+		[Enum.Material.Rock] = ROCK,
+		[Enum.Material.Sandstone] = ROCK,
+		[Enum.Material.Limestone] = ROCK,
+		[Enum.Material.Basalt] = ROCK_DARK,
+		[Enum.Material.Slate] = ROCK_DARK,
+		[Enum.Material.CrackedLava] = ROCK_DARK,
+		[Enum.Material.Ground] = ROCK,
+		[Enum.Material.Mud] = ROCK_DARK,
+		[Enum.Material.Asphalt] = GROUND_EDGE,
+		[Enum.Material.Concrete] = GROUND,
+	}
+	for material, color in pairs(colors) do
+		terrain:SetMaterialColor(material, color)
+	end
+end
+
+local function _isStyled(instance: Instance): boolean
+	return instance:IsA("BasePart")
+		or instance:IsA("BillboardGui")
+		or instance:IsA("Light")
+		or instance:IsA("Beam")
+		or instance:IsA("ParticleEmitter")
+		or instance:IsA("SurfaceAppearance")
 end
 
 -- Einmaliger Pass nach dem Weltaufbau, spaeter erzeugte Objekte einzeln
 function ArtDirectionService.init(): ()
+	-- Die Basalt-Ueberschreibung ist fast schwarz und machte die Felswaende zu Loechern
+	MaterialService:SetBaseMaterialOverride(Enum.Material.Basalt, "Basalt")
 	_paintTerrain()
 	for _, instance in ipairs(Workspace:GetDescendants()) do
 		_style(instance)
 	end
 	Workspace.DescendantAdded:Connect(function(instance: Instance)
-		if instance:IsA("BasePart") or instance:IsA("BillboardGui") then
+		if _isStyled(instance) then
 			-- defer: der Erzeuger setzt Farbe und Material oft erst nach dem Parenten
 			task.defer(_style, instance)
 		end

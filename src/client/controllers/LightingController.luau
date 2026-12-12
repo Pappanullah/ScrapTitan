@@ -60,6 +60,22 @@ local function _ensureSky(): Sky
 	return sky
 end
 
+local function _prepareSummerSky(): ()
+	for _, child in ipairs(Lighting:GetChildren()) do
+		if child:IsA("DepthOfFieldEffect") then
+			child:Destroy()
+		end
+	end
+	local terrain = Workspace.Terrain
+	if not terrain:FindFirstChildOfClass("Clouds") then
+		local clouds = Instance.new("Clouds")
+		clouds.Cover = 0.55
+		clouds.Density = 0.5
+		clouds.Color = Color3.fromRGB(245, 250, 255)
+		clouds.Parent = terrain
+	end
+end
+
 local function _ensureAtmosphere(): Atmosphere
 	local existing = Lighting:FindFirstChildOfClass("Atmosphere")
 	if existing then
@@ -327,133 +343,37 @@ local MIN_BLACKOUT_AMBIENT = Color3.fromRGB(82, 94, 116)
 local MIN_BLACKOUT_OUTDOOR_AMBIENT = Color3.fromRGB(98, 112, 136)
 local MIN_BLACKOUT_FOG_END = 240
 
+-- O76: ein neutraler Sommertag fuer alle Zonen. Zonen unterscheiden sich durch ihre
+-- Objektfarben, nicht durch Farbfilter.
+local DAY: ZoneMoodPreset = {
+	ambient = Color3.fromRGB(128, 134, 150),
+	outdoorAmbient = Color3.fromRGB(148, 156, 176),
+	brightness = 2.0,
+	environmentDiffuseScale = 0.4,
+	environmentSpecularScale = 0.2,
+	atmoColor = Color3.fromRGB(189, 232, 255), -- #BDE8FF
+	atmoDecay = Color3.fromRGB(120, 176, 240),
+	atmoDensity = 0.24,
+	atmoOffset = 0.1,
+	atmoGlare = 0,
+	atmoHaze = 1,
+	ccTint = Color3.fromRGB(255, 255, 255),
+	ccContrast = 0.04,
+	ccSaturation = 0.08,
+	bloomIntensity = 0.08,
+	bloomSize = 12,
+	bloomThreshold = 2.4,
+	sunRaysIntensity = 0.02,
+	sunRaysSpread = 0.6,
+}
+
 local ZONE_PRESETS: { [ZoneId]: ZoneMoodPreset } = {
-	SalvageCitadel = {
-		ambient = Color3.fromRGB(150, 165, 200),
-		outdoorAmbient = Color3.fromRGB(196, 204, 224),
-		brightness = 2.6,
-		environmentDiffuseScale = 0.95,
-		environmentSpecularScale = 1.0,
-		atmoColor = Color3.fromRGB(176, 218, 255),
-		atmoDecay = Color3.fromRGB(96, 160, 230),
-		atmoDensity = 0.16,
-		atmoOffset = 0.1,
-		atmoGlare = 0.1,
-		atmoHaze = 0.8,
-		ccTint = Color3.fromRGB(255, 250, 242),
-		ccContrast = 0.06,
-		ccSaturation = 0.24,
-		bloomIntensity = 0.16,
-		bloomSize = 14,
-		bloomThreshold = 2.1,
-		sunRaysIntensity = 0.04,
-		sunRaysSpread = 0.72,
-	},
-	DeepPit = {
-		ambient = Color3.fromRGB(140, 170, 188),
-		outdoorAmbient = Color3.fromRGB(186, 212, 220),
-		brightness = 2.6,
-		environmentDiffuseScale = 0.95,
-		environmentSpecularScale = 1.0,
-		atmoColor = Color3.fromRGB(168, 226, 240),
-		atmoDecay = Color3.fromRGB(80, 170, 200),
-		atmoDensity = 0.16,
-		atmoOffset = 0.1,
-		atmoGlare = 0.1,
-		atmoHaze = 0.8,
-		ccTint = Color3.fromRGB(246, 252, 255),
-		ccContrast = 0.06,
-		ccSaturation = 0.24,
-		bloomIntensity = 0.16,
-		bloomSize = 14,
-		bloomThreshold = 2.1,
-		sunRaysIntensity = 0.04,
-		sunRaysSpread = 0.68,
-	},
-	RustCanyon = {
-		ambient = Color3.fromRGB(188, 150, 120),
-		outdoorAmbient = Color3.fromRGB(228, 188, 146),
-		brightness = 2.6,
-		environmentDiffuseScale = 0.95,
-		environmentSpecularScale = 1.0,
-		atmoColor = Color3.fromRGB(255, 206, 150),
-		atmoDecay = Color3.fromRGB(236, 140, 70),
-		atmoDensity = 0.16,
-		atmoOffset = 0.1,
-		atmoGlare = 0.1,
-		atmoHaze = 0.8,
-		ccTint = Color3.fromRGB(255, 240, 220),
-		ccContrast = 0.06,
-		ccSaturation = 0.24,
-		bloomIntensity = 0.16,
-		bloomSize = 14,
-		bloomThreshold = 2.1,
-		sunRaysIntensity = 0.04,
-		sunRaysSpread = 0.75,
-	},
-	MoltenFoundry = {
-		ambient = Color3.fromRGB(186, 126, 140),
-		outdoorAmbient = Color3.fromRGB(222, 158, 164),
-		brightness = 2.6,
-		environmentDiffuseScale = 0.95,
-		environmentSpecularScale = 1.0,
-		atmoColor = Color3.fromRGB(255, 160, 150),
-		atmoDecay = Color3.fromRGB(220, 70, 90),
-		atmoDensity = 0.2,
-		atmoOffset = 0.1,
-		atmoGlare = 0.1,
-		atmoHaze = 0.8,
-		ccTint = Color3.fromRGB(255, 232, 230),
-		ccContrast = 0.06,
-		ccSaturation = 0.24,
-		bloomIntensity = 0.16,
-		bloomSize = 14,
-		bloomThreshold = 2.1,
-		sunRaysIntensity = 0.04,
-		sunRaysSpread = 0.60,
-	},
-	ReactorCore = {
-		ambient = Color3.fromRGB(146, 128, 200),
-		outdoorAmbient = Color3.fromRGB(182, 166, 232),
-		brightness = 2.6,
-		environmentDiffuseScale = 0.95,
-		environmentSpecularScale = 1.0,
-		atmoColor = Color3.fromRGB(196, 170, 255),
-		atmoDecay = Color3.fromRGB(110, 80, 220),
-		atmoDensity = 0.16,
-		atmoOffset = 0.1,
-		atmoGlare = 0.1,
-		atmoHaze = 0.8,
-		ccTint = Color3.fromRGB(240, 234, 255),
-		ccContrast = 0.06,
-		ccSaturation = 0.24,
-		bloomIntensity = 0.16,
-		bloomSize = 14,
-		bloomThreshold = 2.1,
-		sunRaysIntensity = 0.04,
-		sunRaysSpread = 0.60,
-	},
-	AbyssalGraveyard = {
-		ambient = Color3.fromRGB(142, 174, 128),
-		outdoorAmbient = Color3.fromRGB(184, 214, 160),
-		brightness = 2.6,
-		environmentDiffuseScale = 0.95,
-		environmentSpecularScale = 1.0,
-		atmoColor = Color3.fromRGB(200, 244, 160),
-		atmoDecay = Color3.fromRGB(110, 180, 80),
-		atmoDensity = 0.16,
-		atmoOffset = 0.1,
-		atmoGlare = 0.1,
-		atmoHaze = 0.8,
-		ccTint = Color3.fromRGB(244, 255, 236),
-		ccContrast = 0.06,
-		ccSaturation = 0.24,
-		bloomIntensity = 0.16,
-		bloomSize = 14,
-		bloomThreshold = 2.1,
-		sunRaysIntensity = 0.04,
-		sunRaysSpread = 0.56,
-	},
+	SalvageCitadel = DAY,
+	DeepPit = DAY,
+	RustCanyon = DAY,
+	MoltenFoundry = DAY,
+	ReactorCore = DAY,
+	AbyssalGraveyard = DAY,
 }
 
 local function _detectZoneId(pos: Vector3): ZoneId
@@ -471,40 +391,22 @@ local function _detectZoneId(pos: Vector3): ZoneId
 	return "DeepPit"
 end
 
+local NOON: WeatherPreset = {
+	clockTime = 14,
+	brightness = DAY.brightness,
+	ambient = DAY.ambient,
+	outdoorAmbient = DAY.outdoorAmbient,
+	exposureCompensation = -0.05,
+	atmoColor = DAY.atmoColor,
+	atmoDecay = DAY.atmoDecay,
+	atmoDensity = DAY.atmoDensity,
+	atmoOffset = DAY.atmoOffset,
+}
+
 local WEATHER_PRESETS: { [WeatherId]: WeatherPreset } = {
-	IndustrialSunset = {
-		clockTime = 13.8,
-		brightness = 2.6,
-		ambient = Color3.fromRGB(150, 165, 200),
-		outdoorAmbient = Color3.fromRGB(196, 204, 224),
-		exposureCompensation = 0.1,
-		atmoColor = Color3.fromRGB(176, 218, 255),
-		atmoDecay = Color3.fromRGB(96, 160, 230),
-		atmoDensity = 0.16,
-		atmoOffset = 0.1,
-	},
-	NeonSmogNight = {
-		clockTime = 17.1,
-		brightness = 2.4,
-		ambient = Color3.fromRGB(156, 140, 200),
-		outdoorAmbient = Color3.fromRGB(196, 176, 232),
-		exposureCompensation = 0.1,
-		atmoColor = Color3.fromRGB(230, 180, 255),
-		atmoDecay = Color3.fromRGB(150, 100, 220),
-		atmoDensity = 0.18,
-		atmoOffset = 0.1,
-	},
-	IonStorm = {
-		clockTime = 16.4,
-		brightness = 2.35,
-		ambient = Color3.fromRGB(128, 156, 206),
-		outdoorAmbient = Color3.fromRGB(170, 196, 236),
-		exposureCompensation = 0.08,
-		atmoColor = Color3.fromRGB(150, 196, 255),
-		atmoDecay = Color3.fromRGB(80, 110, 220),
-		atmoDensity = 0.2,
-		atmoOffset = 0.1,
-	},
+	IndustrialSunset = NOON,
+	NeonSmogNight = NOON,
+	IonStorm = NOON,
 }
 
 local function _applyZoneMood(zoneId: ZoneId, duration: number?): ()
@@ -522,7 +424,7 @@ local function _applyZoneMood(zoneId: ZoneId, duration: number?): ()
 
 	local weatherFallback = WEATHER_PRESETS[_currentWeather] or WEATHER_PRESETS.IndustrialSunset
 	TweenService:Create(Lighting, tweenInfo, {
-		Brightness = math.clamp(zonePreset.brightness or weatherFallback.brightness, 2.2, 2.8),
+		Brightness = zonePreset.brightness or weatherFallback.brightness,
 		Ambient = zonePreset.ambient or weatherFallback.ambient,
 		OutdoorAmbient = zonePreset.outdoorAmbient or weatherFallback.outdoorAmbient,
 		EnvironmentDiffuseScale = zonePreset.environmentDiffuseScale,
@@ -771,6 +673,7 @@ end
 
 function LightingController.init(): ()
 	_ensureSky()
+	_prepareSummerSky()
 	local atmo = _ensureAtmosphere()
 	local bloom = _ensureBloom()
 	local cc = _ensureColorCorrection()

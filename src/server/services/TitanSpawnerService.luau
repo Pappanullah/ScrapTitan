@@ -130,7 +130,9 @@ local function _attachPartGui(
 	maxHp: number
 ): PartHealthUI
 	local bb = Instance.new("BillboardGui")
-	bb.Size = UDim2.fromOffset(135, 36)
+	bb.Size = UDim2.fromOffset(110, 28)
+	-- erst beim ersten Treffer zeigen, sonst verdecken die Schilder den ganzen Titan
+	bb.Enabled = false
 	bb.StudsOffset = Vector3.new(0, part.Size.Y * 0.5 + 1.8, 0)
 	bb.AlwaysOnTop = false
 	bb.LightInfluence = 0
@@ -502,7 +504,11 @@ local function _exposeCore(): ()
 		_corePart.Material = Enum.Material.Neon
 		local ui = _partUIs[_corePart]
 		if ui then
-			ui.text.Text = "CORE EXPOSED! [E]"
+			ui.text.Text = "KERN OFFEN!"
+			local billboard = ui.text:FindFirstAncestorOfClass("BillboardGui")
+			if billboard then
+				billboard.Enabled = true
+			end
 			ui.text.TextColor3 = Color3.fromRGB(90, 255, 255)
 			ui.fill.BackgroundColor3 = Color3.fromRGB(0, 235, 255)
 		end
@@ -1255,6 +1261,10 @@ function TitanSpawnerService.damagePart(
 		local ui = _partUIs[part]
 		if ui then
 			ui.fill.Size = UDim2.fromScale(hpRatio, 1)
+			local billboard = ui.fill:FindFirstAncestorOfClass("BillboardGui")
+			if billboard then
+				billboard.Enabled = true
+			end
 		end
 
 		local detached = newHp <= 0
@@ -1462,6 +1472,10 @@ function TitanSpawnerService.damagePart(
 		local ui = _partUIs[part]
 		if ui then
 			ui.fill.Size = UDim2.fromScale(hpRatio, 1)
+			local billboard = ui.fill:FindFirstAncestorOfClass("BillboardGui")
+			if billboard then
+				billboard.Enabled = true
+			end
 		end
 
 		local detached = newHp <= 0

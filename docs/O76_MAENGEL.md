@@ -1,14 +1,14 @@
-# O76 Mängelliste (Stand P1)
+# O76 Mängelliste (Stand P2)
 
 Quellen: deine 9 Bilder, meine Bilder in `docs/o76/`, Messungen im Spiel. "offen Px" = Paket, in dem es behoben wird.
 
 ## Welt
 1. Bodenfläche reicht endlos bis zum Horizont (P3)
 2. Karte wirkt wie eine kleine Platte in einer Farbsuppe (P3)
-3. Boden leuchtet komplett Cyan, nahe Spawn Rosa: Zonen-Farbstich (P2)
+3. Boden leuchtet komplett Cyan, nahe Spawn Rosa: Zonen-Farbstich: **Farbstich weg (P2)**, Boden noch hell und bläulich (P3)
 4. Felsen und Berge wirken schmutzig-fotoecht neben Klötzen (P3)
-5. Kräne sind fast schwarze Silhouetten (P2)
-6. Kisten am Dock sind fast schwarz (P2)
+5. Kräne fast schwarz: **behoben P2**, jetzt aber blau wie der Boden (P3)
+6. Kisten am Dock fast schwarz: **behoben P2**
 7. Warnstreifen großflächig am Dock und an den Kränen (P3)
 8. Cyan-Kugeln schweben ohne Zweck (P3)
 9. Cyan-Plattformen schweben am Dock (P3)
@@ -25,9 +25,9 @@ Quellen: deine 9 Bilder, meine Bilder in `docs/o76/`, Messungen im Spiel. "offen
 20. Hub hat keinen Blickfang und keine Ordnung (P3)
 21. Rauchwolken aus dem Nichts (P3)
 22. 6624 Teile in der Welt (gemessen), Optik und Leistung leiden (P3/P9)
-23. 1271 Neon-Teile (gemessen), Ziel unter 3 % der Bildfläche (P2)
-24. 163 aktive Lichter (gemessen), Ziel höchstens 12 (P2)
-25. Überstrahlte Stellen in Cyan, Grün, Gelb (P2)
+23. 1271 Neon-Teile (gemessen), Ziel unter 3 % der Bildfläche: **große Flächen weg (P2)**, noch 996 kleine Teile (P3)
+24. 163 aktive Lichter (gemessen), Ziel höchstens 12: **behoben P2** (5)
+25. Überstrahlte Stellen: **weitgehend behoben P2**, Cyan-Deko noch grell (P3)
 26. Zonenfarben laufen ineinander (P2/P3)
 27. Riesige rote und cyan Strahlen ohne Zweck (P3)
 28. Gelbe Kästen und Hologramm-Ringe schweben (P3)

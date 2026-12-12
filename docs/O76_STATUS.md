@@ -1,8 +1,8 @@
 # O76 Status
 
 ## Jetzt
-- **Paket:** P1 fertig bis auf Handy-Prüfung. P0 offen: 7 von 8 Vorher-Bildern fehlen.
-- **Nächster Schritt:** Studio-Fenster wiederherstellen lassen, dann Kameras 2–8 aufnehmen, dann P2 (Himmel und Licht).
+- **Paket:** P0 fertig, P2 (Himmel und Licht) fertig. P1 offen: Handy-Prüfung.
+- **Nächster Schritt:** P3 beginnen mit Entwürfen für Insel, HUD und Shop (dir zeigen, ohne Widerspruch bauen).
 
 ## So sehe ich die Welt
 - Gerätesimulator 1366×768 setzen (Edit-Modus), Play starten, `screen_capture` **ohne** Kamera-Koordinaten.
@@ -13,13 +13,13 @@
 | Nr | Ort | Position | Blick | Vorher-Bild |
 |---|---|---|---|---|
 | 1 | Spawn (normale Spielerkamera am Dock) | Spielerkamera | | `o76/vorher_kamera1_spawn.jpg` |
-| 2 | Hub von oben | 0, 330, 1 | 0, 0, 0 | fehlt |
-| 3 | Hub Augenhöhe | 0, 24, 112 | 0, 20, 0 | fehlt |
-| 4 | Titan nah | 26, 18, 34 | 0, 15, 0 | fehlt |
-| 5 | Titan fern | 95, 45, 95 | 0, 12, 0 | fehlt |
-| 6 | Verkauf | 116, 30, 24 | 132, 19, 4 | fehlt |
-| 7 | Arena-Rand | -70, 24, 0 | 0, 6, 0 | fehlt |
-| 8 | Horizont | 0, 90, -150 | 0, 80, -600 | fehlt |
+| 2 | Hub von oben | 0, 330, 1 | 0, 0, 0 | `o76/vorher_kamera2.jpg` |
+| 3 | Hub Augenhöhe | 0, 24, 112 | 0, 20, 0 | `o76/vorher_kamera3.jpg` |
+| 4 | Titan nah | 26, 18, 34 | 0, 15, 0 | `o76/vorher_kamera4.jpg` |
+| 5 | Titan fern | 95, 45, 95 | 0, 12, 0 | `o76/vorher_kamera5.jpg` |
+| 6 | Verkauf | 116, 30, 24 | 132, 19, 4 | `o76/vorher_kamera6.jpg` |
+| 7 | Arena-Rand | -70, 24, 0 | 0, 6, 0 | `o76/vorher_kamera7.jpg` |
+| 8 | Horizont | 0, 90, -150 | 0, 80, -600 | `o76/vorher_kamera8.jpg` |
 
 ## Erledigt
 | Was | Beleg |
@@ -28,11 +28,16 @@
 | Störsysteme per `FeatureFlags` aus | Commit 290ebf5 |
 | Bugs B1–B5 | Commit 290ebf5; B1/B4 nur per Code geprüft |
 | Tests | Gate EXIT 0, 25/25, 36 Smoke-Flags `res=true` |
+| P2: Mittagslicht, neuer Himmel, ruhige Farben, Titan hell | `o76/p2_vergleich.jpg`, `o76/p2_kamera1-8.jpg` |
+| P2: aktive Lichter 163 -> 5, Neon-Teile 1271 -> 996 | im Spiel gezählt |
+| P2: Teile-Schilder am Titan erst nach dem ersten Treffer | im Spiel: beim Start kein Schild |
 
 ## Offen / kaputt
 Siehe `O76_MAENGEL.md`.
 
 ## Entscheidungen
+- Alle Zonen haben jetzt dasselbe Tageslicht: die Zonen-Färbung machte alles cyan und rosa.
+- Die fast schwarze Basalt-Textur ist durch die normale ersetzt: Felswände sahen aus wie Löcher.
 - Alte HUD-Teile werden in einen unsichtbaren Container verschoben statt gelöscht: ein Schalter (`NEW_HUD`) bringt alles zurück.
 - Auf Touch liegen Shop/Mehr oben links statt unten links: unten links sitzt der Bewegungs-Stick.
 - Ohne Mutatoren trägt der Titan einen neutralen Eintrag: kein Bonus, keine Leiste.
