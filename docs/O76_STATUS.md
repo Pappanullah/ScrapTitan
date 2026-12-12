@@ -1,10 +1,11 @@
 # O76 Status
 
 ## Jetzt
-- **Paket:** P6 Fenster fertig (Shop, Mehr, Sammlung, Aufgaben, Geschenk, Stil, Skills, Drohnen, Optionen).
-- **Nächster Schritt:** P7 Fortschritt: Menüs erst nach und nach freischalten; Aufgaben so ändern, dass man sie allein schaffen kann.
+- **Paket:** P7 Fortschritt: Freischaltungen und allein schaffbare Aufgaben fertig.
+- **Nächster Schritt:** P8 Außenwirkung: Vorschaubilder, Icon, Beschreibung der Spielseite (nichts veröffentlichen ohne OK).
 - P1 offen: Prüfung auf echtem Handy. P3 offen: ferne gesperrte Inseln, Docks neu gestalten. P5 offen: Klang anhören.
-- P6 Reste: Kisten-Fenster (nur über Gratis-Dreh erreichbar) noch im alten Stil; Aufgaben "Klaue 1 Kern" und "Überlebe 1 Alarm" brauchen andere Spieler.
+- P6 Rest: Kisten-Fenster noch im alten Stil.
+- P7 offen: Titan-Sieg und Besuch am zweiten Tag sind nur im Code geprüft, nicht durchgespielt.
 
 ## Muss der Besitzer selbst tun (Robux)
 - Game-Pässe im Creator-Dashboard anlegen und die Nummern in `Monetization.luau` eintragen lassen. Solange alle 0 sind, zeigt der Shop keinen Robux-Reiter.
@@ -36,6 +37,7 @@
 ## Erledigt
 | Was | Beleg |
 |---|---|
+| P7: Menüs gehen nach und nach auf; Aufgaben allein schaffbar; Katapult erst nach dem ersten Titan | `o76/p7_mehr_gesperrt.jpg`; echter Verkauf 2→3, Station erst zu, dann offen; Gate 25/25, 36 Smoke-Flags |
 | P6 Teil 3: Aufgaben, Geschenk, Stil, Skills neu; Geschenk geht nicht mehr von selbst auf, roter Punkt stattdessen | `o76/p6_aufgaben/geschenk/stil/skills_handy.jpg`; Geschenk abgeholt (+$150); Gate 25/25, 36 Smoke-Flags |
 | P6 Teil 2: Mehr, Sammlung, Drohnen, Optionen neu; Fenster unter der Roblox-Leiste, Schliessen 51 px | `o76/p6_*_handy.jpg`; Reiter und Ton-Schalter geklickt; Gate 25/25, 36 Smoke-Flags |
 | P6 Teil 1: neuer Shop, Magnet-Upgrade | `o76/p6_shop_handy.jpg` (844x390); Magnet und Stärke per Klick gekauft; Gate 25/25, 36 Smoke-Flags |
@@ -56,6 +58,9 @@
 Siehe `O76_MAENGEL.md`.
 
 ## Entscheidungen
+- Freischaltungen: Mehr 1. Verkauf, Aufgaben 2, Drohnen 3, Stil 5, Katapult und Skills 1. Titan, Sammlung seltenes Teil oder 8 Verkäufe, Geschenk 2. Besuchstag. Es gibt keine Spieler-Stufe, deshalb zählen Verkäufe statt "Level".
+- Gesperrtes bleibt sichtbar und sagt, was fehlt.
+- Neue Zähler `salesCount`, `titanCount`, `visitCount`; `SCHEMA_VERSION` bleibt 6. Alte Spielstände mit Fortschritt bekommen alles offen.
 - Shop zeigt nur Stärke, Tasche, Tempo, Magnet. Kern-Fusion, Geschenke und Gadgets sind dort raus; der Schild-Wert bleibt im Spielstand.
 - Magnet-Stufe erhöht Reichweite (16 bis 46) und Flugtempo. Neues Feld `MagnetRadius`, `SCHEMA_VERSION` bleibt 6.
 - Robux-Reiter erscheint erst mit echten Pass-Nummern. Der Pass "Riesen-Magnet" wirkt jetzt (+18 Reichweite).

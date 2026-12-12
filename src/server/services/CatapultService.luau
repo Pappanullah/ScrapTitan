@@ -19,7 +19,16 @@ local Remotes = require(Shared:WaitForChild("network"):WaitForChild("Remotes"))
 local PlayerDataService = require(script.Parent:WaitForChild("PlayerDataService"))
 local SecurityAudit = require(script.Parent:WaitForChild("SecurityAudit"))
 
+local Unlocks = require(
+	game:GetService("ReplicatedStorage")
+		:WaitForChild("Shared")
+		:WaitForChild("config")
+		:WaitForChild("Unlocks")
+)
+
 local CatapultService = {}
+
+local _lockedHintAt: { [Player]: number } = setmetatable({}, { __mode = "k" }) :: any
 
 local ACCENT = Color3.fromRGB(255, 165, 48)
 local RETURN_ACCENT = Color3.fromRGB(0, 235, 255)
@@ -239,6 +248,19 @@ function CatapultService.launchFromIslandPad(hit: BasePart, padPos: Vector3, tar
 	end
 	local player = Players:GetPlayerFromCharacter(character)
 	if not player then
+		return
+	end
+	local session = PlayerDataService.get(player)
+	if not session or not Unlocks.compute(session.profile).Catapult then
+		local now = os.clock()
+		if now - (_lockedHintAt[player] or 0) > 4 then
+			_lockedHintAt[player] = now
+			PlayerDataService.sendToast(
+				player,
+				"Erst 1 Titan besiegen!",
+				Color3.fromRGB(255, 190, 90)
+			)
+		end
 		return
 	end
 	_tryLaunch(player, {

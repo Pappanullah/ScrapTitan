@@ -14,6 +14,7 @@ local Remotes = require(Shared:WaitForChild("network"):WaitForChild("Remotes"))
 
 local UiTheme = require(script.Parent.Parent:WaitForChild("UiTheme"))
 local WindowKit = require(script.Parent:WaitForChild("WindowKit"))
+local Unlocks = require(Shared:WaitForChild("config"):WaitForChild("Unlocks"))
 local FeatureFlags = require(Shared:WaitForChild("config"):WaitForChild("FeatureFlags"))
 
 local StartHud = {}
@@ -51,6 +52,17 @@ local MENU_ITEMS = {
 	{ id = "Skills", glyph = "⚡", text = "Skills", color = UiTheme.COLORS.ACCENT_CYAN },
 	{ id = "Invite", glyph = "⇄", text = "Freunde", color = UiTheme.COLORS.ACCENT_DANGER },
 }
+
+-- kommt mit jedem Spielstand vom Server
+local _unlocks: { [string]: boolean } = {}
+
+local function _lockedBy(window: string): string?
+	local id = if window == "Catapult" then "Catapult" else Unlocks.WINDOWS[window]
+	if id and not _unlocks[id] then
+		return Unlocks.HINTS[id]
+	end
+	return nil
+end
 
 local function _shortNumber(value: number): string
 	local function withComma(n: number, suffix: string): string
@@ -178,6 +190,7 @@ local function _buildMenus(screenGui: ScreenGui, openWindow: (string) -> ()): ()
 	local shopBtn = _button(row, "StartShopBtn", "⚙ SHOP", UiTheme.COLORS.ACCENT_AMBER)
 	local moreBtn = _button(row, "StartMoreBtn", "◆ MEHR", UiTheme.COLORS.ACCENT_CYAN)
 	moreBtn.Position = UDim2.fromOffset(118, 0)
+	moreBtn.Visible = false -- geht nach dem ersten Verkauf auf
 
 	-- Mehr: ein Fenster mit sechs grossen Kacheln statt einer Liste ueber dem Bewegungs-Stick
 	local more = UiTheme.createModalShell(
@@ -193,8 +206,13 @@ local function _buildMenus(screenGui: ScreenGui, openWindow: (string) -> ()): ()
 		btn.Position = UDim2.new(((index - 1) % 3) / 3, 5, ((index - 1) // 3) / 2, 4)
 		btn.Size = UDim2.new(1 / 3, -10, 0.5, -10)
 		WindowKit.label(btn, item.glyph, 48, 14, 52)
-		WindowKit.label(btn, item.text, 22, 72, 28).TextStrokeTransparency = 0.2
+		local caption = WindowKit.label(btn, item.text, 22, 68, 44)
+		caption.Name = "Caption"
+		caption.TextStrokeTransparency = 0.2
 		btn.Activated:Connect(function()
+			if _lockedBy(item.id) then
+				return
+			end
 			more.setVisible(false)
 			if item.id == "Invite" then
 				_inviteFriends()
@@ -218,8 +236,18 @@ local function _buildMenus(screenGui: ScreenGui, openWindow: (string) -> ()): ()
 		table.insert(dots, dot)
 	end
 	Remotes.get("StateSync").OnClientEvent:Connect(function(payload: Remotes.PlayerStatePayload)
+		_unlocks = payload.unlocks or {}
+		moreBtn.Visible = _unlocks.More == true
+		for _, item in MENU_ITEMS do
+			local tile = more.body:FindFirstChild("Menu_" .. item.id) :: TextButton
+			local caption = tile:FindFirstChild("Caption") :: TextLabel
+			local hint = _lockedBy(item.id)
+			tile.BackgroundColor3 = if hint then UiTheme.COLORS.BG_ELEVATED else item.color
+			caption.Text = hint or item.text
+			caption.TextSize = if hint then 17 else 22
+		end
 		for _, dot in dots do
-			dot.Visible = payload.dailyCanClaim == true
+			dot.Visible = payload.dailyCanClaim == true and _unlocks.Daily == true
 		end
 	end)
 
@@ -283,7 +311,10 @@ local function _bindStations(openWindow: (string) -> ()): ()
 		local window = pad and pad:GetAttribute("OpensWindow")
 		if window == "Invite" then
 			_inviteFriends()
+		elseif type(window) == "string" and _lockedBy(window) then
+			prompt.ObjectText = "Noch zu: " .. (_lockedBy(window) :: string)
 		elseif type(window) == "string" then
+			prompt.ObjectText = (pad:GetAttribute("StationTitle") :: string?) or ""
 			openWindow(window)
 		end
 	end)

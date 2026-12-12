@@ -44,6 +44,10 @@ export type ProfileData = {
 	equippedTitle: string,
 	ownedDockSkins: { [string]: boolean },
 	equippedDockSkin: string,
+	salesCount: number,
+	titanCount: number,
+	visitCount: number,
+	lastVisitDay: number,
 }
 
 type SessionWrapper = {
@@ -121,6 +125,10 @@ local function _createTemplate(): ProfileData
 		equippedTitle = "",
 		ownedDockSkins = { IndustrialDefault = true },
 		equippedDockSkin = "IndustrialDefault",
+		salesCount = 0,
+		titanCount = 0,
+		visitCount = 0,
+		lastVisitDay = 0,
 	}
 end
 
@@ -248,6 +256,22 @@ local function _migrateProfile(raw: { [string]: any }?): ProfileData
 	end
 	if type(raw.equippedDockSkin) == "string" then
 		data.equippedDockSkin = raw.equippedDockSkin
+	end
+
+	for _, key in { "salesCount", "titanCount", "visitCount", "lastVisitDay" } do
+		local value = raw[key]
+		if type(value) == "number" and value == value then
+			(data :: any)[key] = math.max(0, math.floor(value))
+		end
+	end
+	-- Spielstaende von vor den Freischaltungen: wer schon weit ist, bekommt nichts weggesperrt
+	if
+		raw.salesCount == nil
+		and (data.rebirths > 0 or data.onboardingStep >= 4 or data.cash >= 500)
+	then
+		data.salesCount = 8
+		data.titanCount = 1
+		data.visitCount = math.max(data.visitCount, 1)
 	end
 
 	data.schemaVersion = SCHEMA_VERSION

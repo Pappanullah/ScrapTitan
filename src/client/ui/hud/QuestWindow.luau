@@ -16,8 +16,8 @@ local QuestWindow = {}
 
 local TEXTS: { [string]: { string } } = {
 	CutParts8 = { "⚡", "Schneide 8 Teile" },
-	StealCore1 = { "◆", "Klaue 1 Kern" },
-	SurviveAlarm1 = { "★", "Überlebe 1 Alarm" },
+	SellCargo3 = { "⇄", "Verkaufe 3-mal" },
+	DefeatTitan1 = { "★", "Besiege 1 Titan" },
 }
 local COLORS =
 	{ UiTheme.COLORS.ACCENT_CYAN, UiTheme.COLORS.ACCENT_MAGENTA, UiTheme.COLORS.ACCENT_AMBER }

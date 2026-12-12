@@ -2,7 +2,7 @@
 
 export type GadgetId = "GrappleHook" | "EmpGrenade" | "SmokeLauncher" | "HoloDecoy" | "MagnetDrone"
 export type DefenseId = "StunTurret" | "TripLaser" | "VaultSocket"
-export type QuestId = "CutParts8" | "StealCore1" | "SurviveAlarm1"
+export type QuestId = "CutParts8" | "StealCore1" | "SurviveAlarm1" | "SellCargo3" | "DefeatTitan1"
 
 export type GadgetDef = {
 	id: GadgetId,
@@ -128,9 +128,10 @@ GadgetConfig.DEFENSES = table.freeze({
 }) :: { [DefenseId]: DefenseDef }
 
 local questOrder: { QuestId } = {
+	-- O76: alles allein schaffbar (Kern klauen und Alarm brauchen andere Spieler)
 	"CutParts8",
-	"StealCore1",
-	"SurviveAlarm1",
+	"SellCargo3",
+	"DefeatTitan1",
 }
 GadgetConfig.QUEST_ORDER = table.freeze(questOrder)
 
@@ -140,6 +141,18 @@ GadgetConfig.QUESTS = table.freeze({
 		displayName = "Trenne 8 Teile ab",
 		target = 8,
 		rewardCash = 180,
+	}),
+	SellCargo3 = table.freeze({
+		id = "SellCargo3",
+		displayName = "Verkaufe 3-mal",
+		target = 3,
+		rewardCash = 150,
+	}),
+	DefeatTitan1 = table.freeze({
+		id = "DefeatTitan1",
+		displayName = "Besiege 1 Titan",
+		target = 1,
+		rewardCash = 350,
 	}),
 	StealCore1 = table.freeze({
 		id = "StealCore1",

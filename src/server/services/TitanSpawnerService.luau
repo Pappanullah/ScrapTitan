@@ -15,6 +15,7 @@ local TitanConfig = require(Shared:WaitForChild("config"):WaitForChild("TitanCon
 local Remotes = require(Shared:WaitForChild("network"):WaitForChild("Remotes"))
 
 local PlayerDataService = require(script.Parent:WaitForChild("PlayerDataService"))
+local QuestService = require(script.Parent:WaitForChild("QuestService"))
 local CarryService = require(script.Parent:WaitForChild("CarryService"))
 local ContractService = require(script.Parent:WaitForChild("ContractService"))
 local CoopExtractionService = require(script.Parent:WaitForChild("CoopExtractionService"))
@@ -1595,6 +1596,9 @@ function TitanSpawnerService.damagePart(
 			)
 
 			for _, p in ipairs(Players:GetPlayers()) do
+				PlayerDataService.addProgress(p, "titanCount")
+				QuestService.recordProgress(p, "DefeatTitan1", 1)
+				PlayerDataService.sync(p)
 				PlayerDataService.sendToast(
 					p,
 					string.format(

@@ -5,6 +5,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local GadgetConfig = require(Shared:WaitForChild("config"):WaitForChild("GadgetConfig"))
+local Unlocks = require(Shared:WaitForChild("config"):WaitForChild("Unlocks"))
 local Monetization = require(Shared:WaitForChild("config"):WaitForChild("Monetization"))
 local Overhaul72Config = require(Shared:WaitForChild("config"):WaitForChild("Overhaul72Config"))
 local SeasonPassConfig = require(Shared:WaitForChild("config"):WaitForChild("SeasonPassConfig"))
@@ -112,6 +113,11 @@ function PlayerDataService.ensureSession(player: Player): PlayerSession
 	end
 	_loadingSessions[player] = true
 	local session = _hydrateSession(player)
+	local today = os.time() // 86400
+	if session.profile.lastVisitDay ~= today then
+		session.profile.lastVisitDay = today
+		session.profile.visitCount += 1
+	end
 	if not _sessions[player] then
 		_sessions[player] = session
 	end
@@ -214,6 +220,30 @@ function PlayerDataService.getSkillPoints(player: Player): number
 		return 0
 	end
 	return session.profile.skillPoints or 0
+end
+
+-- Zaehlt Verkaeufe und Titanen und meldet, was dadurch neu aufgeht.
+function PlayerDataService.addProgress(player: Player, key: "salesCount" | "titanCount"): ()
+	local session = _sessions[player]
+	if not session then
+		return
+	end
+	local before = Unlocks.compute(session.profile)
+	session.profile[key] += 1
+	local after = Unlocks.compute(session.profile)
+	local fresh = {}
+	for _, id in Unlocks.ORDER do
+		if after[id] and not before[id] and id ~= "More" then
+			table.insert(fresh, Unlocks.NAMES[id])
+		end
+	end
+	if #fresh > 0 then
+		PlayerDataService.sendToast(
+			player,
+			"Neu: " .. table.concat(fresh, ", ") .. "!",
+			Color3.fromRGB(255, 215, 70)
+		)
+	end
 end
 
 function PlayerDataService.addSkillPoints(player: Player, amount: number): ()
@@ -491,6 +521,7 @@ function PlayerDataService.sync(player: Player): ()
 		skillPoints = session.profile.skillPoints or 0,
 		unlockedSkills = table.clone(session.profile.unlockedSkills),
 		onboardingStep = session.profile.onboardingStep or 0,
+		unlocks = Unlocks.compute(session.profile),
 		tutorialRewardClaimed = session.profile.tutorialRewardClaimed == true,
 		dailyStreak = 0,
 		dailyCanClaim = false,
