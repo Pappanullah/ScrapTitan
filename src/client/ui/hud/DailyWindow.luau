@@ -1,0 +1,101 @@
+--!strict
+
+-- O76 P6: sieben Tage als Karten, ein grosser Knopf.
+
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+
+local Shared = ReplicatedStorage:WaitForChild("Shared")
+local DailyRewardConfig = require(Shared:WaitForChild("config"):WaitForChild("DailyRewardConfig"))
+local Remotes = require(Shared:WaitForChild("network"):WaitForChild("Remotes"))
+
+local ui = script.Parent.Parent
+local UiTheme = require(ui:WaitForChild("UiTheme"))
+local WindowKit = require(script.Parent:WaitForChild("WindowKit"))
+
+local DailyWindow = {}
+
+local function _reward(def: DailyRewardConfig.DailyRewardDef): string
+	if def.kind == "Cash" then
+		return "$" .. tostring(def.amount)
+	elseif def.kind == "FreeSpins" then
+		return tostring(def.amount) .. "x Kiste"
+	end
+	return "★ Kern"
+end
+
+function DailyWindow.create(parent: Instance, openCrate: () -> ())
+	local shell = UiTheme.createModalShell(
+		parent,
+		"GESCHENK",
+		UiTheme.COLORS.ACCENT_GOLD,
+		UDim2.fromOffset(640, 350)
+	)
+	local body = shell.body
+
+	local cards = {}
+	for day, def in ipairs(DailyRewardConfig.DAYS) do
+		-- oben vier Tage, unten drei
+		local column = (day - 1) % 4
+		local row = (day - 1) // 4
+		local card = WindowKit.box(body, UiTheme.COLORS.BG_CARD)
+		card.Position = UDim2.new(column * 0.25, if row == 0 then 4 else 84, 0, 4 + row * 104)
+		card.Size = UDim2.new(0.25, -8, 0, 96)
+		WindowKit.outline(card)
+		WindowKit.label(card, "Tag " .. tostring(day), 17, 6, 20)
+		WindowKit.label(card, _reward(def), 26, 30, 34).TextStrokeTransparency = 0.2
+		cards[day] = { card = card, state = WindowKit.label(card, "", 17, 70, 20) }
+	end
+
+	local claim = WindowKit.button(body, "", UiTheme.COLORS.ACCENT_SUCCESS)
+	claim.Position = UDim2.new(0, 4, 1, -62)
+	claim.Size = UDim2.new(1, -8, 0, 58)
+	claim.Activated:Connect(function()
+		Remotes.get("ClaimDailyReward"):FireServer()
+	end)
+
+	local spin = WindowKit.button(body, "", UiTheme.COLORS.ACCENT_MAGENTA)
+	spin.Position = UDim2.new(0.5, 4, 1, -62)
+	spin.Size = UDim2.new(0.5, -8, 0, 58)
+	spin.Activated:Connect(openCrate)
+
+	local latest: Remotes.PlayerStatePayload? = nil
+	local function render(): ()
+		local state = latest
+		local canClaim = state ~= nil and state.dailyCanClaim == true
+		local nextDay = if state then state.dailyNextDay or 1 else 1
+		local streak = if state then state.dailyStreak or 0 else 0
+		for day, entry in cards do
+			local today = canClaim and day == nextDay
+			local taken = if canClaim then day < nextDay else day <= streak
+			entry.state.Text = if today then "HEUTE" elseif taken then "✓" else ""
+			entry.card.BackgroundColor3 = if today
+				then UiTheme.COLORS.ACCENT_AMBER
+				elseif taken then UiTheme.COLORS.ACCENT_SUCCESS
+				else UiTheme.COLORS.BG_CARD
+		end
+		local spins = if state then state.freeSpins or 0 else 0
+		spin.Visible = spins > 0
+		spin.Text = string.format("Kiste öffnen (%d)", spins)
+		claim.Size = if spins > 0 then UDim2.new(0.5, -8, 0, 58) else UDim2.new(1, -8, 0, 58)
+		claim.Text = if canClaim then "Abholen!" else "Morgen wieder"
+		claim.BackgroundColor3 = if canClaim
+			then UiTheme.COLORS.ACCENT_SUCCESS
+			else UiTheme.COLORS.BG_ELEVATED
+	end
+
+	return {
+		shell = shell,
+		updateState = function(state: Remotes.PlayerStatePayload): ()
+			latest = state
+			if shell.isVisible() then
+				render()
+			end
+		end,
+		open = function(): ()
+			render()
+			shell.setVisible(true)
+		end,
+	}
+end
+
+return DailyWindow

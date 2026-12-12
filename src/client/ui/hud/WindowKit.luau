@@ -120,4 +120,24 @@ function WindowKit.tabs(
 	return choose
 end
 
+-- Erst beim zweiten Druck (innerhalb von 3 s) passiert es: fuer Dinge, die man nicht zurueckholen kann.
+function WindowKit.confirmClick(button: TextButton, action: () -> ()): ()
+	local armed = 0
+	button.Activated:Connect(function()
+		if armed > os.clock() then
+			armed = 0
+			action()
+			return
+		end
+		armed = os.clock() + 3
+		local text = button.Text
+		button.Text = "Sicher? Nochmal"
+		task.delay(3, function()
+			if button.Text == "Sicher? Nochmal" then
+				button.Text = text
+			end
+		end)
+	end)
+end
+
 return WindowKit

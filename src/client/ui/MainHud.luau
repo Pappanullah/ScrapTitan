@@ -3492,10 +3492,13 @@ function MainHud.init(
 		end
 	end
 	_qaOpenExclusiveFn = _openExclusive
+	DailyRewardModal.onOpenCrate = function()
+		_openExclusive("Crate")
+	end
 	_initQaModalListener()
 
 	-- Inject "WEEKLY CONTRACTS" quick-switch button into Quests modal header
-	do
+	if not FeatureFlags.NEW_HUD then
 		for _, child in ipairs(questsModal.shell.root:GetChildren()) do
 			if child:IsA("Frame") and child ~= questsModal.shell.body then
 				local contractsQuickBtn = Instance.new("TextButton")
@@ -5777,7 +5780,13 @@ function MainHud.init(
 		_latestOnboardingStep = payload.onboardingStep or 0
 		_layoutTopBanners()
 
-		if _latestDailyCanClaim and _latestOnboardingStep >= 4 and not _dailyAutoScheduled then
+		-- O76: im neuen HUD geht kein Fenster von selbst auf (roter Punkt am Mehr-Knopf statt dessen)
+		if
+			not FeatureFlags.NEW_HUD
+			and _latestDailyCanClaim
+			and _latestOnboardingStep >= 4
+			and not _dailyAutoScheduled
+		then
 			_dailyAutoScheduled = true
 			task.delay(4.5, function()
 				if

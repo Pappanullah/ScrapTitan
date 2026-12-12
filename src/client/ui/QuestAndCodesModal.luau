@@ -8,13 +8,24 @@ local Shared = ReplicatedStorage:WaitForChild("Shared")
 local GadgetConfig = require(Shared:WaitForChild("config"):WaitForChild("GadgetConfig"))
 local Remotes = require(Shared:WaitForChild("network"):WaitForChild("Remotes"))
 
+local FeatureFlags = require(
+	game:GetService("ReplicatedStorage")
+		:WaitForChild("Shared")
+		:WaitForChild("config")
+		:WaitForChild("FeatureFlags")
+)
 local UiTheme = require(script.Parent:WaitForChild("UiTheme"))
+
+local QuestWindow = require(script.Parent:WaitForChild("hud"):WaitForChild("QuestWindow"))
 
 local QuestAndCodesModal = {}
 local _localPlayer = Players.LocalPlayer
 local _lastInvitePromptAt = -math.huge
 
 function QuestAndCodesModal.create(parent: Instance)
+	if FeatureFlags.NEW_HUD then
+		return QuestWindow.create(parent) :: any
+	end
 	local shell = UiTheme.createModalShell(
 		parent,
 		"QUESTS, CODES & SETTINGS",
@@ -242,7 +253,12 @@ function QuestAndCodesModal.create(parent: Instance)
 					elseif ready then UiTheme.COLORS.ACCENT_SUCCESS
 					else UiTheme.COLORS.ACCENT_CYAN
 
-				local row = UiTheme.createRarityCard(content, "Quest_" .. qId, rowAccent, UDim2.new(1, 0, 0, 76))
+				local row = UiTheme.createRarityCard(
+					content,
+					"Quest_" .. qId,
+					rowAccent,
+					UDim2.new(1, 0, 0, 76)
+				)
 				row.LayoutOrder = idx
 
 				local titleLbl = Instance.new("TextLabel")
@@ -250,7 +266,13 @@ function QuestAndCodesModal.create(parent: Instance)
 				titleLbl.Position = UDim2.fromOffset(16, 10)
 				titleLbl.BackgroundTransparency = 1
 				titleLbl.TextXAlignment = Enum.TextXAlignment.Left
-				titleLbl.Text = string.format("%s (%d / %d) — Belohnung: +$%d", def.displayName, prog, def.target, def.rewardCash)
+				titleLbl.Text = string.format(
+					"%s (%d / %d) — Belohnung: +$%d",
+					def.displayName,
+					prog,
+					def.target,
+					def.rewardCash
+				)
 				titleLbl.TextColor3 = UiTheme.COLORS.TEXT_MAIN
 				titleLbl.TextSize = 14
 				titleLbl.TextTruncate = Enum.TextTruncate.AtEnd
@@ -273,7 +295,9 @@ function QuestAndCodesModal.create(parent: Instance)
 
 				local fill = Instance.new("Frame")
 				fill.Size = UDim2.fromScale(math.clamp(prog / def.target, 0, 1), 1)
-				fill.BackgroundColor3 = if claimed then UiTheme.COLORS.TEXT_DIM else UiTheme.COLORS.ACCENT_SUCCESS
+				fill.BackgroundColor3 = if claimed
+					then UiTheme.COLORS.TEXT_DIM
+					else UiTheme.COLORS.ACCENT_SUCCESS
 				fill.BorderSizePixel = 0
 				fill.ZIndex = 36
 				fill.Parent = barBg
@@ -283,8 +307,13 @@ function QuestAndCodesModal.create(parent: Instance)
 					then UiTheme.COLORS.BG_PANEL
 					elseif ready then UiTheme.COLORS.ACCENT_SUCCESS
 					else UiTheme.COLORS.BG_ELEVATED
-				local claimTxtColor = if ready then UiTheme.COLORS.BG_VOID else UiTheme.COLORS.TEXT_DIM
-				local claimText = if claimed then "✓ ABGEHOLT" elseif ready then "★ ABHOLEN!" else "◆ IN ARBEIT"
+				local claimTxtColor = if ready
+					then UiTheme.COLORS.BG_VOID
+					else UiTheme.COLORS.TEXT_DIM
+				local claimText = if claimed
+					then "✓ ABGEHOLT"
+					elseif ready then "★ ABHOLEN!"
+					else "◆ IN ARBEIT"
 
 				local claimBtn = UiTheme.createTacticalButton(
 					row,
@@ -341,7 +370,8 @@ function QuestAndCodesModal.create(parent: Instance)
 			local info = Instance.new("TextLabel")
 			info.Size = UDim2.new(1, 0, 0, 36)
 			info.BackgroundTransparency = 1
-			info.Text = "Gib Promo-Codes aus TikTok & Launch-Clips ein (z. B. LAUNCH100, TIKTOK250):"
+			info.Text =
+				"Gib Promo-Codes aus TikTok & Launch-Clips ein (z. B. LAUNCH100, TIKTOK250):"
 			info.TextColor3 = UiTheme.COLORS.TEXT_DIM
 			info.TextSize = 13
 			info.TextWrapped = true
@@ -399,7 +429,8 @@ function QuestAndCodesModal.create(parent: Instance)
 			local sfxLbl = Instance.new("TextLabel")
 			sfxLbl.Size = UDim2.new(1, 0, 0, 28)
 			sfxLbl.BackgroundTransparency = 1
-			sfxLbl.Text = string.format("SFX-Lautstärke: %d%%", math.round(UiTheme.getSfxVolume() * 100))
+			sfxLbl.Text =
+				string.format("SFX-Lautstärke: %d%%", math.round(UiTheme.getSfxVolume() * 100))
 			sfxLbl.TextColor3 = UiTheme.COLORS.TEXT_MAIN
 			sfxLbl.TextSize = 15
 			sfxLbl.TextTruncate = Enum.TextTruncate.AtEnd
@@ -474,7 +505,9 @@ function QuestAndCodesModal.create(parent: Instance)
 			activeTab = t.id
 			for id, btn in pairs(tabBtns) do
 				local sel = id == activeTab
-				btn.BackgroundColor3 = if sel then UiTheme.COLORS.ACCENT_SUCCESS else UiTheme.COLORS.BG_ELEVATED
+				btn.BackgroundColor3 = if sel
+					then UiTheme.COLORS.ACCENT_SUCCESS
+					else UiTheme.COLORS.BG_ELEVATED
 				btn.TextColor3 = if sel then UiTheme.COLORS.BG_VOID else UiTheme.COLORS.TEXT_MAIN
 				local st = btn:FindFirstChildOfClass("UIStroke")
 				if st then

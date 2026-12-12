@@ -6,11 +6,28 @@ local Shared = ReplicatedStorage:WaitForChild("Shared")
 local DailyRewardConfig = require(Shared:WaitForChild("config"):WaitForChild("DailyRewardConfig"))
 local Remotes = require(Shared:WaitForChild("network"):WaitForChild("Remotes"))
 
+local FeatureFlags = require(
+	game:GetService("ReplicatedStorage")
+		:WaitForChild("Shared")
+		:WaitForChild("config")
+		:WaitForChild("FeatureFlags")
+)
 local UiTheme = require(script.Parent:WaitForChild("UiTheme"))
+
+local DailyWindow = require(script.Parent:WaitForChild("hud"):WaitForChild("DailyWindow"))
 
 local DailyRewardModal = {}
 
-local function _setCardState(cardFrame: Frame, bgColor: Color3, borderColor: Color3, thickness: number, transparency: number): ()
+-- MainHud traegt hier ein, wie die Kisten-Ansicht aufgeht
+DailyRewardModal.onOpenCrate = nil :: (() -> ())?
+
+local function _setCardState(
+	cardFrame: Frame,
+	bgColor: Color3,
+	borderColor: Color3,
+	thickness: number,
+	transparency: number
+): ()
 	cardFrame.BackgroundColor3 = bgColor
 	local stroke = cardFrame:FindFirstChildOfClass("UIStroke")
 	if stroke then
@@ -25,6 +42,13 @@ local function _setCardState(cardFrame: Frame, bgColor: Color3, borderColor: Col
 end
 
 function DailyRewardModal.create(parent: Instance)
+	if FeatureFlags.NEW_HUD then
+		return DailyWindow.create(parent, function()
+			if DailyRewardModal.onOpenCrate then
+				DailyRewardModal.onOpenCrate()
+			end
+		end) :: any
+	end
 	local shell = UiTheme.createModalShell(
 		parent,
 		"7-TAGE DAILY STREAK",
@@ -57,7 +81,8 @@ function DailyRewardModal.create(parent: Instance)
 	infoLbl.TextTruncate = Enum.TextTruncate.AtEnd
 	infoLbl.TextXAlignment = Enum.TextXAlignment.Left
 	infoLbl.TextColor3 = UiTheme.COLORS.TEXT_DIM
-	infoLbl.Text = "Komm jeden Tag (UTC) zurück für stärkere Belohnungen & den exklusiven Tag-7-Kern!"
+	infoLbl.Text =
+		"Komm jeden Tag (UTC) zurück für stärkere Belohnungen & den exklusiven Tag-7-Kern!"
 	infoLbl.ZIndex = 34
 	infoLbl.Parent = infoBanner
 
@@ -148,7 +173,8 @@ function DailyRewardModal.create(parent: Instance)
 
 	-- Tag 7 Hero-Karte
 	local def7 = DailyRewardConfig.DAYS[7]
-	local heroCard = UiTheme.createRarityCard(body, "Day_7_Hero", def7.color, UDim2.new(1, 0, 0, 86))
+	local heroCard =
+		UiTheme.createRarityCard(body, "Day_7_Hero", def7.color, UDim2.new(1, 0, 0, 86))
 	heroCard.Position = UDim2.fromOffset(0, 218)
 	heroCard.BackgroundColor3 = UiTheme.COLORS.BG_ELEVATED
 	heroCard.ZIndex = 33

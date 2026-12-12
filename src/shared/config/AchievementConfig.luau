@@ -16,7 +16,7 @@ AchievementConfig.LIST = {
 	{
 		id = "Cash10k",
 		name = "Schrott-Händler",
-		desc = "$10.000 Cash",
+		desc = "$10.000 haben",
 		titleReward = "<HÄNDLER>",
 		cashReward = 500,
 		spReward = 1,
@@ -25,7 +25,7 @@ AchievementConfig.LIST = {
 	{
 		id = "Cash100k",
 		name = "Schrott-Tycoon",
-		desc = "$100.000 Cash",
+		desc = "$100.000 haben",
 		titleReward = "<TYCOON>",
 		cashReward = 2500,
 		spReward = 2,
@@ -34,7 +34,7 @@ AchievementConfig.LIST = {
 	{
 		id = "Rebirth1",
 		name = "Lizenz-Neuling",
-		desc = "Rebirth I erreichen",
+		desc = "1 Neustart",
 		titleReward = "<VETERAN>",
 		cashReward = 1000,
 		spReward = 1,
@@ -43,7 +43,7 @@ AchievementConfig.LIST = {
 	{
 		id = "Rebirth5",
 		name = "Abyssal-Lizenz",
-		desc = "Rebirth V erreichen",
+		desc = "5 Neustarts",
 		titleReward = "<LEGENDE>",
 		cashReward = 5000,
 		spReward = 3,

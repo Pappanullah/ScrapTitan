@@ -1,9 +1,10 @@
 # O76 Status
 
 ## Jetzt
-- **Paket:** P6 Fenster: Shop, Mehr, Sammlung, Drohnen, Optionen sind neu.
-- **Nächster Schritt:** P6 Rest: Aufgaben, Geschenk, Stil, Skills (noch im alten Stil).
+- **Paket:** P6 Fenster fertig (Shop, Mehr, Sammlung, Aufgaben, Geschenk, Stil, Skills, Drohnen, Optionen).
+- **Nächster Schritt:** P7 Fortschritt: Menüs erst nach und nach freischalten; Aufgaben so ändern, dass man sie allein schaffen kann.
 - P1 offen: Prüfung auf echtem Handy. P3 offen: ferne gesperrte Inseln, Docks neu gestalten. P5 offen: Klang anhören.
+- P6 Reste: Kisten-Fenster (nur über Gratis-Dreh erreichbar) noch im alten Stil; Aufgaben "Klaue 1 Kern" und "Überlebe 1 Alarm" brauchen andere Spieler.
 
 ## Muss der Besitzer selbst tun (Robux)
 - Game-Pässe im Creator-Dashboard anlegen und die Nummern in `Monetization.luau` eintragen lassen. Solange alle 0 sind, zeigt der Shop keinen Robux-Reiter.
@@ -35,6 +36,7 @@
 ## Erledigt
 | Was | Beleg |
 |---|---|
+| P6 Teil 3: Aufgaben, Geschenk, Stil, Skills neu; Geschenk geht nicht mehr von selbst auf, roter Punkt stattdessen | `o76/p6_aufgaben/geschenk/stil/skills_handy.jpg`; Geschenk abgeholt (+$150); Gate 25/25, 36 Smoke-Flags |
 | P6 Teil 2: Mehr, Sammlung, Drohnen, Optionen neu; Fenster unter der Roblox-Leiste, Schliessen 51 px | `o76/p6_*_handy.jpg`; Reiter und Ton-Schalter geklickt; Gate 25/25, 36 Smoke-Flags |
 | P6 Teil 1: neuer Shop, Magnet-Upgrade | `o76/p6_shop_handy.jpg` (844x390); Magnet und Stärke per Klick gekauft; Gate 25/25, 36 Smoke-Flags |
 | P5: Münzflug, Sammel-Ton, ruhige Schwachstellen, kleine Drohne | `o76/p5_*.jpg`; Münzen im Spiel gesehen, Ton `snap.wav` je Teil gestartet; Gate 25/25, 36 Smoke-Flags |

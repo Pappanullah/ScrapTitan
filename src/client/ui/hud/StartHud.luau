@@ -204,6 +204,25 @@ local function _buildMenus(screenGui: ScreenGui, openWindow: (string) -> ()): ()
 		end)
 	end
 
+	-- roter Punkt statt Fenster, das von selbst aufgeht: ein Geschenk wartet
+	local dots: { Frame } = {}
+	for _, target in { moreBtn :: GuiObject, more.body:FindFirstChild("Menu_Daily") :: GuiObject } do
+		local dot = WindowKit.box(target, UiTheme.COLORS.ACCENT_DANGER)
+		dot.Name = "GiftDot"
+		dot.AnchorPoint = Vector2.new(1, 0)
+		dot.Position = UDim2.new(1, 2, 0, -2)
+		dot.Size = UDim2.fromOffset(18, 18)
+		dot.ZIndex = 40
+		dot.Visible = false
+		WindowKit.outline(dot)
+		table.insert(dots, dot)
+	end
+	Remotes.get("StateSync").OnClientEvent:Connect(function(payload: Remotes.PlayerStatePayload)
+		for _, dot in dots do
+			dot.Visible = payload.dailyCanClaim == true
+		end
+	end)
+
 	shopBtn.Activated:Connect(function()
 		more.setVisible(false)
 		openWindow("Shop")

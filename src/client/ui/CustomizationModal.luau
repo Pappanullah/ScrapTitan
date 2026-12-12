@@ -7,7 +7,15 @@ local AchievementConfig = require(Shared:WaitForChild("config"):WaitForChild("Ac
 local DockSkinConfig = require(Shared:WaitForChild("config"):WaitForChild("DockSkinConfig"))
 local Remotes = require(Shared:WaitForChild("network"):WaitForChild("Remotes"))
 
+local FeatureFlags = require(
+	game:GetService("ReplicatedStorage")
+		:WaitForChild("Shared")
+		:WaitForChild("config")
+		:WaitForChild("FeatureFlags")
+)
 local UiTheme = require(script.Parent:WaitForChild("UiTheme"))
+
+local StyleWindow = require(script.Parent:WaitForChild("hud"):WaitForChild("StyleWindow"))
 
 local CustomizationModal = {}
 
@@ -50,7 +58,8 @@ local function _formatAchievementReward(ach: { [string]: any }): string
 	end
 
 	local parts: { string } = {}
-	local titleReward = _readString(ach, { "titleReward", "title", "rewardTitle", "prestigeTitle" }, "")
+	local titleReward =
+		_readString(ach, { "titleReward", "title", "rewardTitle", "prestigeTitle" }, "")
 	if titleReward ~= "" then
 		table.insert(parts, "Titel: " .. titleReward)
 	end
@@ -94,6 +103,9 @@ local function _setTacticalBtnState(
 end
 
 function CustomizationModal.create(parent: Instance)
+	if FeatureFlags.NEW_HUD then
+		return StyleWindow.create(parent) :: any
+	end
 	local shell = UiTheme.createModalShell(
 		parent,
 		"◈ DOCK-SKINS & PRESTIGE-TITEL",
@@ -151,11 +163,15 @@ function CustomizationModal.create(parent: Instance)
 	local function _updateTabStyles(): ()
 		for id, btn in pairs(tabButtons) do
 			local isSelected = id == activeTab
-			btn.BackgroundColor3 = if isSelected then UiTheme.COLORS.ACCENT_MAGENTA else UiTheme.COLORS.BG_ELEVATED
+			btn.BackgroundColor3 = if isSelected
+				then UiTheme.COLORS.ACCENT_MAGENTA
+				else UiTheme.COLORS.BG_ELEVATED
 			btn.TextColor3 = if isSelected then UiTheme.COLORS.BG_VOID else UiTheme.COLORS.TEXT_MAIN
 			local stroke = btn:FindFirstChildOfClass("UIStroke")
 			if stroke then
-				stroke.Color = if isSelected then UiTheme.COLORS.ACCENT_MAGENTA else UiTheme.COLORS.BG_ELEVATED
+				stroke.Color = if isSelected
+					then UiTheme.COLORS.ACCENT_MAGENTA
+					else UiTheme.COLORS.BG_ELEVATED
 				stroke.Thickness = UiTheme.STROKES.HAIRLINE
 				stroke.Transparency = if isSelected then 0.15 else 0.4
 			end
@@ -163,8 +179,12 @@ function CustomizationModal.create(parent: Instance)
 	end
 
 	local function _renderSkinsTab(state: Remotes.PlayerStatePayload?): ()
-		local ownedSkins: { [string]: boolean } = if state and state.ownedDockSkins then state.ownedDockSkins else {}
-		local equippedSkin = if state and state.equippedDockSkin then state.equippedDockSkin else "IndustrialDefault"
+		local ownedSkins: { [string]: boolean } = if state and state.ownedDockSkins
+			then state.ownedDockSkins
+			else {}
+		local equippedSkin = if state and state.equippedDockSkin
+			then state.equippedDockSkin
+			else "IndustrialDefault"
 
 		local scroll = Instance.new("ScrollingFrame")
 		scroll.Name = "SkinsScroll"
@@ -195,15 +215,28 @@ function CustomizationModal.create(parent: Instance)
 		for idx, skin in ipairs(list) do
 			local skinId = _readString(skin, { "id" }, "Skin_" .. tostring(idx))
 			local skinName = _readString(skin, { "name", "displayName", "title" }, skinId)
-			local skinDesc = _readString(skin, { "description", "desc", "subtitle" }, "Taktisches Dock-Design & Kran-Finish")
+			local skinDesc = _readString(
+				skin,
+				{ "description", "desc", "subtitle" },
+				"Taktisches Dock-Design & Kran-Finish"
+			)
 			local skinCost = _readNumber(skin, { "cost", "price" }, 0)
-			local accent = _readColor(skin, { "accentColor", "color", "primaryColor" }, UiTheme.COLORS.ACCENT_MAGENTA)
+			local accent = _readColor(
+				skin,
+				{ "accentColor", "color", "primaryColor" },
+				UiTheme.COLORS.ACCENT_MAGENTA
+			)
 
 			local isOwned = ownedSkins[skinId] == true or skinCost <= 0
 			local isEquipped = equippedSkin == skinId
 			local cardBorder = if isEquipped then UiTheme.COLORS.ACCENT_SUCCESS else accent
 
-			local card = UiTheme.createRarityCard(scroll, skinId .. "_Card", cardBorder, UDim2.fromOffset(224, 146))
+			local card = UiTheme.createRarityCard(
+				scroll,
+				skinId .. "_Card",
+				cardBorder,
+				UDim2.fromOffset(224, 146)
+			)
 			card.LayoutOrder = idx
 			card.BackgroundColor3 = UiTheme.COLORS.BG_ELEVATED
 			card.BackgroundTransparency = 0.04
@@ -306,7 +339,9 @@ function CustomizationModal.create(parent: Instance)
 	end
 
 	local function _renderAchievementsTab(state: Remotes.PlayerStatePayload?): ()
-		local unlocked: { [string]: boolean } = if state and state.unlockedAchievements then state.unlockedAchievements else {}
+		local unlocked: { [string]: boolean } = if state and state.unlockedAchievements
+			then state.unlockedAchievements
+			else {}
 		local equippedTitle = if state and state.equippedTitle then state.equippedTitle else ""
 
 		local scroll = Instance.new("ScrollingFrame")
@@ -339,8 +374,10 @@ function CustomizationModal.create(parent: Instance)
 			local achId = _readString(ach, { "id" }, "Achievement_" .. tostring(idx))
 			local achName = _readString(ach, { "name", "displayName", "title" }, achId)
 			local achDesc = _readString(ach, { "description", "desc", "requirementText" }, "")
-			local titleKey = _readString(ach, { "titleId", "titleReward", "title", "rewardTitle" }, achId)
-			local achColor = _readColor(ach, { "color", "accentColor" }, UiTheme.COLORS.ACCENT_MAGENTA)
+			local titleKey =
+				_readString(ach, { "titleId", "titleReward", "title", "rewardTitle" }, achId)
+			local achColor =
+				_readColor(ach, { "color", "accentColor" }, UiTheme.COLORS.ACCENT_MAGENTA)
 			local isUnlocked = unlocked[achId] == true
 			local isEquipped = isUnlocked and (equippedTitle == achId or equippedTitle == titleKey)
 
@@ -349,9 +386,16 @@ function CustomizationModal.create(parent: Instance)
 				elseif isUnlocked then achColor
 				else UiTheme.COLORS.BG_ELEVATED
 
-			local row = UiTheme.createRarityCard(scroll, achId .. "_Row", cardBorder, UDim2.new(1, 0, 0, 82))
+			local row = UiTheme.createRarityCard(
+				scroll,
+				achId .. "_Row",
+				cardBorder,
+				UDim2.new(1, 0, 0, 82)
+			)
 			row.LayoutOrder = idx
-			row.BackgroundColor3 = if isUnlocked then UiTheme.COLORS.BG_ELEVATED else UiTheme.COLORS.BG_GLASS
+			row.BackgroundColor3 = if isUnlocked
+				then UiTheme.COLORS.BG_ELEVATED
+				else UiTheme.COLORS.BG_GLASS
 			row.BackgroundTransparency = if isUnlocked then 0.04 else 0.14
 			row.ZIndex = 33
 
@@ -370,7 +414,9 @@ function CustomizationModal.create(parent: Instance)
 			titleLbl.TextSize = 14
 			titleLbl.TextXAlignment = Enum.TextXAlignment.Left
 			titleLbl.TextTruncate = Enum.TextTruncate.AtEnd
-			titleLbl.TextColor3 = if isUnlocked then UiTheme.COLORS.TEXT_MAIN else UiTheme.COLORS.TEXT_DIM
+			titleLbl.TextColor3 = if isUnlocked
+				then UiTheme.COLORS.TEXT_MAIN
+				else UiTheme.COLORS.TEXT_DIM
 			titleLbl.Text = (if isUnlocked then "★ " else "■ ") .. achName
 			titleLbl.ZIndex = 34
 			titleLbl.Parent = row
@@ -383,7 +429,9 @@ function CustomizationModal.create(parent: Instance)
 			statusLbl.TextSize = 11
 			statusLbl.TextXAlignment = Enum.TextXAlignment.Right
 			statusLbl.TextTruncate = Enum.TextTruncate.AtEnd
-			statusLbl.TextColor3 = if isUnlocked then UiTheme.COLORS.ACCENT_SUCCESS else UiTheme.COLORS.TEXT_DIM
+			statusLbl.TextColor3 = if isUnlocked
+				then UiTheme.COLORS.ACCENT_SUCCESS
+				else UiTheme.COLORS.TEXT_DIM
 			statusLbl.Text = if isUnlocked then "✓ FREIGESCHALTET" else "■ GESPERRT"
 			statusLbl.ZIndex = 34
 			statusLbl.Parent = row

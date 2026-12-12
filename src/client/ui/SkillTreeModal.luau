@@ -6,7 +6,15 @@ local Shared = ReplicatedStorage:WaitForChild("Shared")
 local SkillTreeConfig = require(Shared:WaitForChild("config"):WaitForChild("SkillTreeConfig"))
 local Remotes = require(Shared:WaitForChild("network"):WaitForChild("Remotes"))
 
+local FeatureFlags = require(
+	game:GetService("ReplicatedStorage")
+		:WaitForChild("Shared")
+		:WaitForChild("config")
+		:WaitForChild("FeatureFlags")
+)
 local UiTheme = require(script.Parent:WaitForChild("UiTheme"))
+
+local SkillWindow = require(script.Parent:WaitForChild("hud"):WaitForChild("SkillWindow"))
 
 local SkillTreeModal = {}
 
@@ -71,6 +79,9 @@ local function _setNodeCardVisual(
 end
 
 function SkillTreeModal.create(parent: Instance): SkillTreeModalHandle
+	if FeatureFlags.NEW_HUD then
+		return SkillWindow.create(parent) :: any
+	end
 	local shell = UiTheme.createModalShell(
 		parent,
 		"SKILLS & LIZENZ-REBIRTH",

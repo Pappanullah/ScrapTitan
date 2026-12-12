@@ -72,7 +72,7 @@ function DailyRewardService.init(): ()
 		PlayerDataService.sync(player)
 		PlayerDataService.sendToast(
 			player,
-			string.format("DAILY TAG %d: %s erhalten!", nextDay, def.title),
+			string.format("Tag %d: %s erhalten!", nextDay, def.title),
 			def.color
 		)
 	end)
