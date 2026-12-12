@@ -235,7 +235,14 @@ local function _onPickup(player: Player, side: string, record: DropRecord): ()
 	-- Atomares Claim: zuerst Flag + Drop entfernen, dann Buff
 	record.claimed = true
 	_removeDrop(side)
-	_applyBuff(player)
+	if _applyBuff(player) then
+		-- O74: Pickup-Banner fuer alle (Social Proof, Streamer-Moment)
+		local feed: Remotes.ActionFeedPayload = {
+			text = string.format("◆ %s hat die TITAN CANNON!", player.DisplayName),
+			color = GOLD,
+		}
+		Remotes.get("ActionFeed"):FireAllClients(feed)
+	end
 end
 
 function TitanCannonService.spawnDrop(side: string, worldPos: Vector3): ()

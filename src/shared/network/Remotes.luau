@@ -522,6 +522,7 @@ export type CatapultLaunchFxPayload = {
 	origin: Vector3,
 	target: Vector3,
 	flightTime: number,
+	telegraphSec: number?,
 }
 
 export type TitanCannonStatePayload = {

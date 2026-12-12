@@ -9,6 +9,7 @@ local AssetRegistry = require(Shared:WaitForChild("config"):WaitForChild("AssetR
 local TitanConfig = require(Shared:WaitForChild("config"):WaitForChild("TitanConfig"))
 local Remotes = require(Shared:WaitForChild("network"):WaitForChild("Remotes"))
 
+local ContextOfferService = require(script.Parent:WaitForChild("ContextOfferService"))
 local PlayerDataService = require(script.Parent:WaitForChild("PlayerDataService"))
 local SecurityAudit = require(script.Parent:WaitForChild("SecurityAudit"))
 
@@ -1162,6 +1163,7 @@ function DockVisualProgressionService.refreshPlayerHangar(player: Player): ()
 
 	if oldTier ~= nil and newTier > oldTier then
 		_fireHangarUpgradeFx(player, oldTier, newTier, session.dockIndex)
+		ContextOfferService.offerTierUp(player, newTier)
 	end
 end
 

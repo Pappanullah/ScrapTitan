@@ -20,7 +20,10 @@ local Monetization = require(Shared:WaitForChild("config"):WaitForChild("Monetiz
 local OnboardingConfig = require(Shared:WaitForChild("config"):WaitForChild("OnboardingConfig"))
 local Overhaul72Config = require(Shared:WaitForChild("config"):WaitForChild("Overhaul72Config"))
 local Overhaul73Config = require(Shared:WaitForChild("config"):WaitForChild("Overhaul73Config"))
+local Overhaul74Config = require(Shared:WaitForChild("config"):WaitForChild("Overhaul74Config"))
 local ContextOfferService = require(script.Parent:WaitForChild("ContextOfferService"))
+local DuoChallengeService = require(script.Parent:WaitForChild("DuoChallengeService"))
+local TitanWindowService = require(script.Parent:WaitForChild("TitanWindowService"))
 local Remotes = require(Shared:WaitForChild("network"):WaitForChild("Remotes"))
 local TitanConfig = require(Shared:WaitForChild("config"):WaitForChild("TitanConfig"))
 local Upgrades = require(Shared:WaitForChild("config"):WaitForChild("Upgrades"))
@@ -1494,6 +1497,75 @@ function AdminTestService.runCombatLoopSmokeTest(player: Player): boolean
 			measuredTotal > 0 and Workspace:GetAttribute("PerfAuditTotalParts") == measuredTotal,
 			"Perf-Measure"
 		)
+
+		-- O74: Katapult-Whitelist, Titan-Fenster, Assist, Perfect Landing, Leak-Zaehler (0 DataStore-Writes)
+		assert(#Overhaul74Config.CATAPULT_TARGETS == 3, "3 Katapult-Ziele erwartet")
+		assert(
+			Overhaul74Config.nextTargetIndex(3) == 1 and Overhaul74Config.nextTargetIndex(1) == 2,
+			"nextTargetIndex"
+		)
+		assert(
+			Overhaul74Config.getTarget(99).id == "RustCanyon"
+				and Overhaul74Config.getTarget(-5).id == "PitCenter",
+			"getTarget clamp"
+		)
+		local arcEnd =
+			Overhaul74Config.arcPoint(Vector3.new(0, 0, 0), Vector3.new(100, 10, 0), 2, 196.2, 2)
+		assert((arcEnd - Vector3.new(100, 10, 0)).Magnitude < 0.01, "arcPoint Endpunkt")
+		local arcsOk, arcFail = CatapultService.verifyAllArcs()
+		assert(arcsOk, "Katapult-Bogen blockiert: " .. arcFail)
+		assert(
+			Overhaul74Config.isPerfectLanding(
+				Vector3.new(-20, 3, -45 + 5),
+				Vector3.new(-20, 3, -45)
+			),
+			"Perfect 5 Studs"
+		)
+		assert(
+			not Overhaul74Config.isPerfectLanding(
+				Vector3.new(-20, 3, -45 + 9),
+				Vector3.new(-20, 3, -45)
+			),
+			"Perfect 9 Studs"
+		)
+		assert(Overhaul74Config.canStartTitanWindow(1000, 0, 2, false), "Titan-Fenster Start")
+		assert(
+			not Overhaul74Config.canStartTitanWindow(1000, 500, 2, false),
+			"Titan-Fenster Abstand"
+		)
+		assert(
+			not Overhaul74Config.canStartTitanWindow(1000, 0, 1, false),
+			"Titan-Fenster Spielerzahl"
+		)
+		assert(not Overhaul74Config.canStartTitanWindow(1000, 0, 2, true), "Titan-Fenster aktiv")
+		assert(
+			Overhaul74Config.isValidAssist(5, 20)
+				and not Overhaul74Config.isValidAssist(9, 20)
+				and not Overhaul74Config.isValidAssist(5, 50),
+			"isValidAssist"
+		)
+		TitanWindowService.forceStartForTest()
+		assert(
+			TitanWindowService.getCutMult() == Overhaul74Config.TITAN_WINDOW_CUT_MULT,
+			"Fenster-Cutmult"
+		)
+		assert(TitanWindowService.getDuoRewardMult() == 2, "Fenster-Duo x2")
+		assert(Workspace:GetAttribute("TitanWindowUntil") ~= nil, "TitanWindowUntil gesetzt")
+		TitanWindowService.forceEndForTest()
+		assert(
+			TitanWindowService.getCutMult() == 1.0 and TitanWindowService.getDuoRewardMult() == 1,
+			"Fenster beendet"
+		)
+		assert(Workspace:GetAttribute("TitanWindowUntil") == nil, "TitanWindowUntil geloescht")
+		for _, counts in ipairs({
+			CatapultService.getDebugCounts(),
+			DuoChallengeService.getDebugCounts(),
+			ContextOfferService.getDebugCounts(),
+		}) do
+			for key, value in pairs(counts) do
+				assert(type(value) == "number", "DebugCounts " .. key)
+			end
+		end
 	end)
 
 	if not ok then
@@ -1537,6 +1609,7 @@ function AdminTestService.runCombatLoopSmokeTest(player: Player): boolean
 	print("O71_SMOKE_PASS")
 	print("O72_SMOKE_PASS")
 	print("O73_SMOKE_PASS")
+	print("O74_SMOKE_PASS")
 	return true
 end
 

@@ -10773,12 +10773,184 @@ end)(); -- Overhaul 72 IIFE: CatapultLaunchFx (FOV-Kick + Whoosh; Speedlines lau
 	local baseFov = 70
 	local fovToken = 0
 
+	local MAX_CATAPULT_TRAIL = 12
+	local armRest: { [BasePart]: CFrame } = {}
+
+	-- O74: Arm des naechstgelegenen Katapults schwingt waehrend des Telegraphs
+	local function _swingCatapultArm(origin: Vector3, telegraph: number): ()
+		local bestArm: BasePart? = nil
+		local bestDist = 60
+		for _, modelName in ipairs({ "HubCatapult", "PitReturnCatapult" }) do
+			local model = Workspace:FindFirstChild(modelName)
+			local arm = model and model:FindFirstChild("CatapultArm")
+			if arm and arm:IsA("BasePart") then
+				local dist = (arm.Position - origin).Magnitude
+				if dist < bestDist then
+					bestDist = dist
+					bestArm = arm
+				end
+			end
+		end
+		if not bestArm or _isLowVfx() then
+			return
+		end
+		local arm: BasePart = bestArm
+		local rest = armRest[arm]
+		if not rest then
+			rest = arm.CFrame
+			armRest[arm] = rest
+		end
+		TweenService:Create(
+			arm,
+			TweenInfo.new(math.max(telegraph, 0.1), Enum.EasingStyle.Quad, Enum.EasingDirection.In),
+			{ CFrame = rest * CFrame.Angles(math.rad(55), 0, 0) }
+		):Play()
+		task.delay(math.max(telegraph, 0.1) + 0.05, function()
+			if arm.Parent then
+				TweenService:Create(
+					arm,
+					TweenInfo.new(0.6, Enum.EasingStyle.Sine, Enum.EasingDirection.Out),
+					{ CFrame = rest }
+				):Play()
+			end
+		end)
+	end
+
+	-- O74: Ghost-Trail entlang des Bogens (max. 12 Neon-Punkte, LowVfx -> aus)
+	local function _spawnCatapultTrail(origin: Vector3, target: Vector3, flight: number): ()
+		if _isLowVfx() or flight <= 0 then
+			return
+		end
+		local gravity = Workspace.Gravity
+		local vx = (target.X - origin.X) / flight
+		local vz = (target.Z - origin.Z) / flight
+		local vy = ((target.Y - origin.Y) + 0.5 * gravity * flight * flight) / flight
+		for i = 1, MAX_CATAPULT_TRAIL do
+			task.delay((i - 1) * 0.04, function()
+				local t = flight * i / MAX_CATAPULT_TRAIL
+				local ghost = Instance.new("Part")
+				ghost.Name = "CatapultGhost"
+				ghost.Shape = Enum.PartType.Ball
+				ghost.Size = Vector3.new(1.6, 1.6, 1.6)
+				ghost.Material = Enum.Material.Neon
+				ghost.Color = Color3.fromRGB(255, 165, 48)
+				ghost.Anchored = true
+				ghost.CanCollide = false
+				ghost.CanQuery = false
+				ghost.CanTouch = false
+				ghost.Massless = true
+				ghost.CastShadow = false
+				ghost.Transparency = 0.3
+				ghost.Position = Vector3.new(
+					origin.X + vx * t,
+					origin.Y + vy * t - 0.5 * gravity * t * t,
+					origin.Z + vz * t
+				)
+				ghost.Parent = Workspace
+				local fade = TweenService:Create(
+					ghost,
+					TweenInfo.new(0.7, Enum.EasingStyle.Quad, Enum.EasingDirection.Out),
+					{ Transparency = 1, Size = Vector3.new(0.4, 0.4, 0.4) }
+				)
+				fade.Completed:Once(function()
+					ghost:Destroy()
+				end)
+				fade:Play()
+			end)
+		end
+	end
+
+	local flightConn: RBXScriptConnection? = nil
+	local CatapultArc = require(Shared:WaitForChild("config"):WaitForChild("Overhaul74Config"))
+
+	local function _guideFlight(origin: Vector3, target: Vector3, flight: number): ()
+		local character = _localPlayer.Character
+		local humanoid = if character then character:FindFirstChildOfClass("Humanoid") else nil
+		local root = if character then character:FindFirstChild("HumanoidRootPart") else nil
+		if
+			flight <= 0
+			or not humanoid
+			or not root
+			or not root:IsA("BasePart")
+			or humanoid.Health <= 0
+		then
+			return
+		end
+		if flightConn then
+			flightConn:Disconnect()
+		end
+		local hrp: BasePart = root
+		local gravity = Workspace.Gravity
+		local rotation = hrp.CFrame.Rotation
+		local elapsed = 0
+		humanoid.PlatformStand = true
+		local function finish(): ()
+			if flightConn then
+				flightConn:Disconnect()
+				flightConn = nil
+			end
+			if humanoid.Parent then
+				humanoid.PlatformStand = false
+			end
+		end
+		flightConn = RunService.Heartbeat:Connect(function(dt: number)
+			if not hrp.Parent or humanoid.Health <= 0 then
+				finish()
+				return
+			end
+			elapsed = math.min(elapsed + dt, flight)
+			local point = CatapultArc.arcPoint(origin, target, flight, gravity, elapsed)
+			local ahead = CatapultArc.arcPoint(
+				origin,
+				target,
+				flight,
+				gravity,
+				math.min(elapsed + 0.05, flight)
+			)
+			hrp.CFrame = CFrame.new(point) * rotation
+			hrp.AssemblyLinearVelocity = if elapsed < flight
+				then (ahead - point) / 0.05
+				else Vector3.zero
+			if elapsed >= flight then
+				finish()
+			end
+		end)
+	end
+
 	local function _handleCatapultLaunch(payload: unknown): ()
 		if type(payload) ~= "table" then
 			return
 		end
+		local data = payload :: any
+		local telegraph = if type(data.telegraphSec) == "number" then data.telegraphSec else 0
+		if typeof(data.origin) == "Vector3" then
+			_swingCatapultArm(data.origin, telegraph)
+		end
+		if telegraph > 0 then
+			task.wait(telegraph)
+		end
+		if
+			typeof(data.origin) == "Vector3"
+			and typeof(data.target) == "Vector3"
+			and type(data.flightTime) == "number"
+		then
+			_spawnCatapultTrail(data.origin, data.target, data.flightTime)
+		end
+		-- O74: Flug deterministisch entlang des (serverseitig per Raycast geprueften) Bogens fuehren.
+		-- Reine Physik streifte je nach Koerperlage Kanten (live: 0 bis 40 Studs Abweichung).
+		if
+			typeof(data.origin) == "Vector3"
+			and typeof(data.target) == "Vector3"
+			and type(data.flightTime) == "number"
+		then
+			_guideFlight(data.origin, data.target, data.flightTime)
+		end
 		FeedbackController.playCatapultLaunch()
-		if _localPlayer:GetAttribute("DisableCameraShake") == true or _isLowVfx() then
+		if
+			_localPlayer:GetAttribute("DisableCameraShake") == true
+			or _localPlayer:GetAttribute("ReducedMotion") == true
+			or _isLowVfx()
+		then
 			return
 		end
 		local camera = Workspace.CurrentCamera

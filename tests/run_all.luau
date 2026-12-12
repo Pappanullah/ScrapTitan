@@ -1368,6 +1368,92 @@ do
 	end
 end
 
+do
+	local checkName = "24. O74 Katapult 2.0, Titan-Fenster, Assist, Reduced-Motion"
+	local problems: { string } = {}
+
+	for _, newFile in ipairs({
+		"src/shared/config/Overhaul74Config.luau",
+		"src/server/services/TitanWindowService.luau",
+	}) do
+		if not fs.isFile(newFile) then
+			table.insert(problems, "Missing " .. newFile)
+		else
+			local text = fs.readFile(newFile)
+			if string.match(text, "^([^\r\n]*)") ~= "--!strict" then
+				table.insert(problems, newFile .. " missing --!strict")
+			end
+			if
+				string.find(text, "Packages.Trove", 1, true) ~= nil
+				or string.find(text, "rbxassetid://", 1, true) ~= nil
+			then
+				table.insert(problems, newFile .. " enthaelt Packages.Trove oder rbxassetid")
+			end
+		end
+	end
+
+	local cfgPath = "src/shared/config/Overhaul74Config.luau"
+	if fs.isFile(cfgPath) then
+		local cfg = fs.readFile(cfgPath)
+		local _, targetCount = string.gsub(cfg, 'id = "', "")
+		if targetCount ~= 3 then
+			table.insert(
+				problems,
+				"Overhaul74Config: genau 3 Katapult-Ziele erwartet (gefunden " .. targetCount .. ")"
+			)
+		end
+		for _, needle in ipairs({
+			"RETURN_PAD_POS",
+			"PERFECT_COOLDOWN_SEC",
+			"TITAN_WINDOW_CUT_MULT",
+			"ASSIST_WINDOW_SEC",
+		}) do
+			if string.find(cfg, needle, 1, true) == nil then
+				table.insert(problems, "Overhaul74Config missing " .. needle)
+			end
+		end
+	end
+
+	local function _fileHas(path: string, needle: string): boolean
+		return fs.isFile(path) and string.find(fs.readFile(path), needle, 1, true) ~= nil
+	end
+	if not _fileHas("src/server/services/SalvageService.luau", "TitanWindowService.getCutMult") then
+		table.insert(problems, "SalvageService: Titan-Fenster-Multiplikator fehlt")
+	end
+	if not _fileHas("src/server/services/DuoChallengeService.luau", "recordKo") then
+		table.insert(problems, "DuoChallengeService: Assist (recordKo) fehlt")
+	end
+	if not _fileHas("src/server/services/CatapultService.luau", "_arcClear") then
+		table.insert(problems, "CatapultService: Bogen-Verifikation fehlt")
+	end
+	if not _fileHas("src/client/ui/SettingsModal.luau", "ReducedMotion") then
+		table.insert(problems, "SettingsModal: Reduced-Motion-Schalter fehlt")
+	end
+	if not _fileHas("src/client/ui/ChipStack.luau", "TitanWindowChip") then
+		table.insert(problems, "ChipStack: TitanWindowChip fehlt")
+	end
+	if
+		not _fileHas("src/client/controllers/CombatVfxController.luau", "MAX_CATAPULT_TRAIL = 12")
+	then
+		table.insert(problems, "CombatVfxController: MAX_CATAPULT_TRAIL <= 24 erwartet")
+	end
+	if not _fileHas("src/server/services/DataService.luau", "SCHEMA_VERSION = 6") then
+		table.insert(problems, "DataService: SCHEMA_VERSION ~= 6")
+	end
+	if not _fileHas("src/server/services/AdminTestService.luau", "O74_SMOKE_PASS") then
+		table.insert(problems, "AdminTestService.luau missing O74_SMOKE_PASS")
+	end
+
+	if #problems > 0 then
+		recordFail(checkName, table.concat(problems, "; "))
+	else
+		recordPass(
+			checkName,
+			"3 Ziele, Return-Pad, Titan-Fenster im Cut, Assist, Reduced-Motion, SCHEMA 6, O74 smoke present"
+		)
+	end
+end
+
 stdio.write(string.format("\nSummary:%d passed, %d failed\n", passed, failed))
 if failed > 0 then
 	process.exit(1)

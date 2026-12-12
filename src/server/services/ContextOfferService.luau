@@ -6,6 +6,7 @@
 -- Carry >= 95 % (-> 2x Carry Pass), Upgrade fast bezahlbar (reiner Hinweis).
 
 local Players = game:GetService("Players")
+local RobloxAnalytics = game:GetService("AnalyticsService")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Workspace = game:GetService("Workspace")
 
@@ -59,6 +60,10 @@ end
 
 local function _send(player: Player, payload: Remotes.ContextOfferPayload): ()
 	Remotes.get("ContextOffer"):FireClient(player, payload)
+	-- O74: Telemetrie (nur Analytics, keine Persistenz) fuer spaeteres Live-Tuning der Schwellen
+	pcall(function()
+		RobloxAnalytics:LogCustomEvent(player, "OfferShown_" .. payload.kind, 1)
+	end)
 end
 
 local function _scanPlayer(player: Player): ()
@@ -111,9 +116,40 @@ local function _scanPlayer(player: Player): ()
 	end
 end
 
+-- O74: Hangar-Tier-Up als Hinweis-Offer (unterliegt denselben Fairness-Regeln)
+function ContextOfferService.offerTierUp(player: Player, newTier: number): boolean
+	if not ContextOfferService.tryReserve(player) then
+		return false
+	end
+	_send(player, {
+		kind = "TierUp",
+		title = "★ HANGAR TIER " .. tostring(newTier),
+		sub = "Dein Hangar leuchtet jetzt fuer alle Spieler",
+		productKind = nil,
+		productKey = nil,
+		expiresIn = Overhaul73Config.OFFER_EXPIRE_SEC,
+	})
+	return true
+end
+
 -- Liefert die Produkt-Definition fuer Smoke-Tests (Pass muss in der Config existieren).
 function ContextOfferService.hasPassDef(key: string): boolean
 	return (Monetization.GAMEPASSES :: any)[key] ~= nil
+end
+
+function ContextOfferService.getDebugCounts(): { [string]: number }
+	local function count(t: { [any]: any }): number
+		local n = 0
+		for _ in pairs(t) do
+			n += 1
+		end
+		return n
+	end
+	return {
+		joinedAt = count(_joinedAt),
+		lastOfferAt = count(_lastOfferAt),
+		lastNudgeKey = count(_lastNudgeKey),
+	}
 end
 
 function ContextOfferService.resetForTest(player: Player): ()

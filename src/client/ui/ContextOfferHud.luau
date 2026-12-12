@@ -7,6 +7,7 @@ local MarketplaceService = game:GetService("MarketplaceService")
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local TweenService = game:GetService("TweenService")
+local Workspace = game:GetService("Workspace")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Monetization = require(Shared:WaitForChild("config"):WaitForChild("Monetization"))
@@ -284,7 +285,88 @@ local function _initHaulPop(screenGui: ScreenGui, trove: Trove.Trove): ()
 	end)
 end
 
+-- O74: Attribut-getriebene Chips (kein Remote): Drohnen-Haul-Cooldown (Spieler-Attribut) und
+-- Titan-Fenster (Workspace-Attribut). Beide nutzen GetServerTimeNow().
+local function _initAttributeChip(
+	screenGui: ScreenGui,
+	trove: Trove.Trove,
+	name: string,
+	accent: Color3,
+	getUntil: () -> number?,
+	format: (remaining: number) -> string
+): ()
+	local chip = Instance.new("Frame")
+	chip.Name = name
+	chip.Position = UDim2.fromOffset(220, 422)
+	chip.Size = UDim2.fromOffset(196, 26)
+	chip.BackgroundColor3 = UiTheme.COLORS.BG_GLASS
+	chip.BackgroundTransparency = 0.08
+	chip.Visible = false
+	chip.ZIndex = 13
+	chip.Parent = screenGui
+	trove:Add(chip)
+	Instance.new("UICorner", chip).CornerRadius = UiTheme.RADII.MD
+	local stroke = Instance.new("UIStroke")
+	stroke.Color = accent
+	stroke.Thickness = UiTheme.STROKES.ACCENT
+	stroke.Transparency = 0.15
+	stroke.Parent = chip
+	local label = _makeLabel(
+		chip,
+		"ChipLabel",
+		UDim2.fromOffset(8, 0),
+		UDim2.new(1, -16, 1, 0),
+		Enum.Font.GothamBlack,
+		12,
+		accent,
+		14
+	)
+	local running = true
+	trove:Add(function()
+		running = false
+	end)
+	task.spawn(function()
+		while running do
+			local untilAt = getUntil()
+			local remaining = if untilAt then untilAt - Workspace:GetServerTimeNow() else 0
+			if remaining > 0 then
+				label.Text = format(remaining)
+				chip.Visible = true
+			else
+				chip.Visible = false
+			end
+			task.wait(0.5)
+		end
+	end)
+end
+
 function ContextOfferHud.init(screenGui: ScreenGui, trove: Trove.Trove): ()
+	_initAttributeChip(
+		screenGui,
+		trove,
+		"DroneHaulChip",
+		UiTheme.COLORS.ACCENT_SUCCESS,
+		function(): number?
+			local v = _localPlayer:GetAttribute("DroneNextHaulAt")
+			return if type(v) == "number" then v else nil
+		end,
+		function(remaining: number): string
+			return string.format("⚙ DRONE: Haul in %ds", math.ceil(remaining))
+		end
+	)
+	_initAttributeChip(
+		screenGui,
+		trove,
+		"TitanWindowChip",
+		UiTheme.COLORS.ACCENT_GOLD,
+		function(): number?
+			local v = Workspace:GetAttribute("TitanWindowUntil")
+			return if type(v) == "number" then v else nil
+		end,
+		function(remaining: number): string
+			return string.format("⚡ TITAN WANKT x1.3: %ds", math.ceil(remaining))
+		end
+	)
 	_initOfferCard(screenGui, trove)
 	_initDuoChip(screenGui, trove)
 	_initHaulPop(screenGui, trove)

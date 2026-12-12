@@ -19,6 +19,8 @@ local ORDER: { string } = {
 	"TitanCannonChip",
 	"CoopBonusChip",
 	"DuoChallengeChip",
+	"DroneHaulChip",
+	"TitanWindowChip",
 }
 local START_Y = 206
 local GAP = 6

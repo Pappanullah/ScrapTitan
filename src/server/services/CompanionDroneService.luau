@@ -305,6 +305,11 @@ local function _tryAutoHaul(player: Player, hrp: BasePart): ()
 	end
 
 	_lastAutoHaulToastAt[player] = now
+	-- O74: Cooldown-Anzeige fuer den Client-Chip (Server-Zeitbasis)
+	player:SetAttribute(
+		"DroneNextHaulAt",
+		Workspace:GetServerTimeNow() + Overhaul73Config.AUTOHAUL_COOLDOWN_SEC
+	)
 	CarryService.updateCarryVisuals(player)
 	CarryService.recalculateWalkSpeed(player)
 	PlayerDataService.sync(player)

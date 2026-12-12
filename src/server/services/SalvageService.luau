@@ -10,6 +10,7 @@ local ToolTiers = require(Shared:WaitForChild("config"):WaitForChild("ToolTiers"
 local Upgrades = require(Shared:WaitForChild("config"):WaitForChild("Upgrades"))
 local BossPhaseConfig = require(Shared:WaitForChild("config"):WaitForChild("BossPhaseConfig"))
 local DuoChallengeService = require(script.Parent:WaitForChild("DuoChallengeService"))
+local TitanWindowService = require(script.Parent:WaitForChild("TitanWindowService"))
 local Overhaul73Config = require(Shared:WaitForChild("config"):WaitForChild("Overhaul73Config"))
 local Remotes = require(Shared:WaitForChild("network"):WaitForChild("Remotes"))
 
@@ -936,6 +937,7 @@ function SalvageService.init(): ()
 			* CoopExtractionService.getSynergyMultiplier(player)
 			* (1 + PlayerDataService.getRelicBonus(player, "cutDamageMult"))
 			* TitanCannonService.getCutDamageMult(player)
+			* TitanWindowService.getCutMult()
 		if PlayerDataService.hasSkill(player, "Scav_CutSpeed") then
 			damage *= 1.15
 		end

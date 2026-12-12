@@ -11,6 +11,7 @@ local Remotes = require(Shared:WaitForChild("network"):WaitForChild("Remotes"))
 local Trove = require(Shared:WaitForChild("utils"):WaitForChild("Trove"))
 
 local ContextOfferService = require(script.Parent:WaitForChild("ContextOfferService"))
+local DuoChallengeService = require(script.Parent:WaitForChild("DuoChallengeService"))
 local PlayerDataService = require(script.Parent:WaitForChild("PlayerDataService"))
 local SecurityAudit = require(script.Parent:WaitForChild("SecurityAudit"))
 
@@ -211,6 +212,7 @@ local function _onPlayerDied(player: Player): ()
 	local remaining = math.max(0, current - lost)
 	_volatileCash[player] = remaining
 	_syncTankVisual(player)
+	DuoChallengeService.recordKo(player) -- O74: Assist-Fenster fuer Mates
 	-- Overhaul 73: Verlust fuer fairen EmergencySaveLoot-Refund merken (Attribute, 0 Persistenz)
 	player:SetAttribute("KoLastLossCash", lost)
 	player:SetAttribute("KoLastLossAt", os.time())

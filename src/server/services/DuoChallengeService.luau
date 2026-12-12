@@ -9,10 +9,13 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Overhaul73Config = require(Shared:WaitForChild("config"):WaitForChild("Overhaul73Config"))
+local Overhaul74Config = require(Shared:WaitForChild("config"):WaitForChild("Overhaul74Config"))
 local Remotes = require(Shared:WaitForChild("network"):WaitForChild("Remotes"))
 
 local CrewService = require(script.Parent:WaitForChild("CrewService"))
 local PlayerDataService = require(script.Parent:WaitForChild("PlayerDataService"))
+local SecurityAudit = require(script.Parent:WaitForChild("SecurityAudit"))
+local TitanWindowService = require(script.Parent:WaitForChild("TitanWindowService"))
 
 local DuoChallengeService = {}
 
@@ -26,6 +29,8 @@ type PairState = {
 
 local _initialized = false
 local _lastCutAt: { [Player]: number } = {}
+local _koAt: { [Player]: number } = {}
+local _lastAssistAt: { [Player]: number } = {}
 local _pairs: { [string]: PairState } = {}
 
 local function _pairKey(a: Player, b: Player): string
@@ -65,15 +70,57 @@ local function _sync(player: Player, partner: Player, state: PairState, now: num
 end
 
 local function _reward(a: Player, b: Player): ()
+	local rewardMult = TitanWindowService.getDuoRewardMult()
+	local cash = Overhaul73Config.DUO_REWARD_CASH * rewardMult
 	for _, p in ipairs({ a, b }) do
-		PlayerDataService.addCash(p, Overhaul73Config.DUO_REWARD_CASH)
-		PlayerDataService.addSeasonXp(p, Overhaul73Config.DUO_REWARD_XP)
+		PlayerDataService.addCash(p, cash)
+		PlayerDataService.addSeasonXp(p, Overhaul73Config.DUO_REWARD_XP * rewardMult)
 		PlayerDataService.sendToast(
 			p,
-			string.format("◆ DUO-CHALLENGE geschafft! +$%d", Overhaul73Config.DUO_REWARD_CASH),
+			string.format("◆ DUO-CHALLENGE geschafft! +$%d", cash),
 			Color3.fromRGB(255, 205, 70)
 		)
 		PlayerDataService.sync(p)
+	end
+end
+
+-- O74: K.O. eines Spielers merken (Assist-Fenster fuer Crew-/Party-Mates)
+function DuoChallengeService.recordKo(player: Player): ()
+	_koAt[player] = os.clock()
+end
+
+-- O74: Mate war kuerzlich K.O. und dieser Spieler schneidet in der Naehe -> kleiner Assist-Bonus
+local function _tryAssist(helper: Player, now: number): ()
+	if now - (_lastAssistAt[helper] or -math.huge) < Overhaul74Config.ASSIST_COOLDOWN_SEC then
+		return
+	end
+	local alive, helperHrp = SecurityAudit.isAlive(helper)
+	if not alive or not helperHrp then
+		return
+	end
+	for _, mate in ipairs(Players:GetPlayers()) do
+		local koAt = _koAt[mate]
+		if mate ~= helper and koAt and _areMates(helper, mate) then
+			local mateRoot = if mate.Character
+				then mate.Character:FindFirstChild("HumanoidRootPart")
+				else nil
+			local distance = if mateRoot and mateRoot:IsA("BasePart")
+				then (mateRoot.Position - helperHrp.Position).Magnitude
+				else math.huge
+			if Overhaul74Config.isValidAssist(now - koAt, distance) then
+				_lastAssistAt[helper] = now
+				_koAt[mate] = nil
+				PlayerDataService.addCash(helper, Overhaul74Config.ASSIST_CASH)
+				local feed: Remotes.ActionFeedPayload = {
+					text = string.format("◆ %s raecht %s!", helper.DisplayName, mate.DisplayName),
+					color = Color3.fromRGB(0, 235, 255),
+				}
+				Remotes.get("ActionFeed"):FireClient(helper, feed)
+				Remotes.get("ActionFeed"):FireClient(mate, feed)
+				PlayerDataService.sync(helper)
+				return
+			end
+		end
 	end
 end
 
@@ -82,6 +129,7 @@ end
 function DuoChallengeService.recordCut(player: Player): boolean
 	local now = os.clock()
 	_lastCutAt[player] = now
+	_tryAssist(player, now)
 	for _, other in ipairs(Players:GetPlayers()) do
 		if other ~= player and other.Parent == Players then
 			local otherAt = _lastCutAt[other]
@@ -135,6 +183,22 @@ function DuoChallengeService.getPairProgress(a: Player, b: Player): number
 	return if state then state.progress else 0
 end
 
+function DuoChallengeService.getDebugCounts(): { [string]: number }
+	local function count(t: { [any]: any }): number
+		local n = 0
+		for _ in pairs(t) do
+			n += 1
+		end
+		return n
+	end
+	return {
+		lastCutAt = count(_lastCutAt),
+		koAt = count(_koAt),
+		lastAssistAt = count(_lastAssistAt),
+		pairs = count(_pairs),
+	}
+end
+
 function DuoChallengeService.init(): ()
 	if _initialized then
 		return
@@ -142,6 +206,8 @@ function DuoChallengeService.init(): ()
 	_initialized = true
 	Players.PlayerRemoving:Connect(function(player: Player)
 		_lastCutAt[player] = nil
+		_koAt[player] = nil
+		_lastAssistAt[player] = nil
 		local prefix = string.format("%d", player.UserId)
 		for key in pairs(_pairs) do
 			local first, second = string.match(key, "^(%d+)_(%d+)$")

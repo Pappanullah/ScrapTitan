@@ -332,6 +332,35 @@ function SettingsModal.create(parent: Instance)
 	end
 	updatePbrStatus()
 
+	-- 6. Reduced Motion (O74): schaltet Hover-Lean, Icon-Jump, Gleam und FOV-Kick ab (Attribut ReducedMotion)
+	local reducedMotion = localPlayer:GetAttribute("ReducedMotion") == true
+	local motionBtn = createSettingRow(6, "Reduzierte Bewegung", "Weniger UI-Animation & FOV-Kick")
+	local function applyReducedMotion(): ()
+		localPlayer:SetAttribute("ReducedMotion", reducedMotion)
+		if reducedMotion then
+			_setButtonVisual(
+				motionBtn,
+				"✓ AN",
+				UiTheme.COLORS.ACCENT_SUCCESS,
+				UiTheme.COLORS.BG_VOID,
+				UiTheme.COLORS.ACCENT_SUCCESS
+			)
+		else
+			_setButtonVisual(
+				motionBtn,
+				"■ AUS",
+				UiTheme.COLORS.ACCENT_DANGER,
+				UiTheme.COLORS.BG_VOID,
+				UiTheme.COLORS.ACCENT_DANGER
+			)
+		end
+	end
+	applyReducedMotion()
+	motionBtn.Activated:Connect(function()
+		reducedMotion = not reducedMotion
+		applyReducedMotion()
+	end)
+
 	return {
 		shell = shell,
 		open = function(): ()

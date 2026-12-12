@@ -81,6 +81,12 @@ local function _initTitanCannonChip(screenGui: ScreenGui, trove: Trove.Trove): (
 			return
 		end
 		label.Text = string.format("⚡ TITAN CANNON: %ds", math.ceil(remaining))
+		-- O74: letzte 3 Sekunden pulsieren (nicht bei ReducedMotion)
+		if remaining <= 3 and _localPlayer:GetAttribute("ReducedMotion") ~= true then
+			chip.BackgroundTransparency = 0.08 + 0.3 * (0.5 + 0.5 * math.sin(os.clock() * 10))
+		else
+			chip.BackgroundTransparency = 0.08
+		end
 	end
 
 	trove:Add(_stop)

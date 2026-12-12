@@ -144,7 +144,7 @@ local function _microFxAllowed(): boolean
 		return false
 	end
 	local lp = Players.LocalPlayer
-	return lp == nil or lp:GetAttribute("LowVfxMode") ~= true
+	return lp == nil or (lp:GetAttribute("LowVfxMode") ~= true and lp:GetAttribute("ReducedMotion") ~= true)
 end
 
 -- Hover-Lean/Tilt: +-2 Grad, Richtung deterministisch pro Button-Name
