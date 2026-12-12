@@ -137,7 +137,7 @@ local function _initOfferCard(screenGui: ScreenGui, trove: Trove.Trove): ()
 		local id = _resolveProductId(activeKind, activeKey)
 		local kind = activeKind
 		_hide()
-		-- Nur bei echter Produkt-ID kaufen; ohne ID (Studio) passiert nichts (DEV PREVIEW).
+		-- Nur bei echter Produkt-ID kaufen.
 		if id > 0 then
 			if kind == "pass" then
 				MarketplaceService:PromptGamePassPurchase(_localPlayer, id)
@@ -159,13 +159,17 @@ local function _initOfferCard(screenGui: ScreenGui, trove: Trove.Trove): ()
 		activeKind = payload.productKind
 		activeKey = payload.productKey
 		local id = _resolveProductId(activeKind, activeKey)
+		-- Kein Angebot ohne echtes Produkt: Spieler duerfen nie einen Platzhalter sehen
+		if activeKind ~= nil and id <= 0 then
+			return
+		end
 		title.Text = payload.title
 		if activeKind == nil then
 			buyBtn.Visible = false
 			sub.Text = payload.sub
 		else
 			buyBtn.Visible = true
-			buyBtn.Text = if id > 0 then "KAUFEN" else "DEV PREVIEW"
+			buyBtn.Text = "KAUFEN"
 			sub.Text = payload.sub
 		end
 		card.Visible = true

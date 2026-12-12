@@ -17,6 +17,8 @@ local CutterController = {}
 local _localPlayer = Players.LocalPlayer
 local _keyCutting = false
 local _mobileCutting = false
+-- ein ganz kurzes Antippen zaehlt bis zu diesem Zeitpunkt als ein Schnitt
+local _tapUntil = 0
 local _currentTarget: BasePart? = nil
 local _lastCutSent = 0
 local _hitComboCount = 0
@@ -170,6 +172,9 @@ end
 
 function CutterController.setMobileCutting(active: boolean): ()
 	_mobileCutting = active
+	if active then
+		_tapUntil = os.clock() + 0.25
+	end
 end
 
 function CutterController.getCurrentTarget(): BasePart?
@@ -351,9 +356,10 @@ function CutterController.init(): ()
 
 		_updateHeatUi(now)
 
-		if now >= _jamUntil and (_keyCutting or _mobileCutting) and target then
+		if now >= _jamUntil and (_keyCutting or _mobileCutting or now < _tapUntil) and target then
 			if now - _lastCutSent >= TitanConfig.CUT_COOLDOWN then
 				_lastCutSent = now
+				_tapUntil = 0
 				if now - _lastHitComboTime > 2.5 then
 					_hitComboCount = 1
 				else

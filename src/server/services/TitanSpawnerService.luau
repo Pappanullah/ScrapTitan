@@ -132,10 +132,11 @@ local function _attachPartGui(
 	maxHp: number
 ): PartHealthUI
 	local bb = Instance.new("BillboardGui")
-	bb.Size = UDim2.fromOffset(110, 28)
+	bb.Size = UDim2.fromOffset(150, 32)
 	-- erst beim ersten Treffer zeigen, sonst verdecken die Schilder den ganzen Titan
 	bb.Enabled = false
-	bb.StudsOffset = Vector3.new(0, part.Size.Y * 0.5 + 1.8, 0)
+	-- StudsOffset dreht sich mit der Kamera: Z holt das Schild vor das Bauteil.
+	bb.StudsOffset = Vector3.new(0, 0, math.max(part.Size.X, part.Size.Z) * 0.5 + 3)
 	bb.AlwaysOnTop = false
 	bb.LightInfluence = 0
 	bb.MaxDistance = 75
@@ -1300,6 +1301,12 @@ function TitanSpawnerService.damagePart(
 
 		local ui = _partUIs[part]
 		if ui then
+			-- erst beim Treffer rechnen: beim Bauen haengt der Titan noch hoch in der Luft.
+			-- Hohe Teile bekommen ihr Schild auf Augenhoehe, sonst liegt es hinter der Titan-Leiste.
+			local board = ui.text:FindFirstAncestorOfClass("BillboardGui")
+			if board then
+				board.StudsOffsetWorldSpace = Vector3.new(0, math.min(0, 7 - part.Position.Y), 0)
+			end
 			ui.fill.Size = UDim2.fromScale(hpRatio, 1)
 			local billboard = ui.fill:FindFirstAncestorOfClass("BillboardGui")
 			if billboard then
