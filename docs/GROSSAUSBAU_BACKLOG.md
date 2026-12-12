@@ -1,0 +1,349 @@
+# Aufgabenstapel Großausbau (Paket 0)
+
+331 Aufgaben, sortiert nach Wirkung (5 = am wichtigsten). Quelle in Klammern. Doppelte Meldungen aus verschiedenen Rollen bleiben stehen und werden beim Abhaken zusammen erledigt. Befunde aus Code und Bildern vor einer Änderung von zweiter Stelle bestätigen.
+
+## Wirkung 5
+
+- [ ] 1. Lesbarkeit — Schild „VERKAUF“ steckt hinter dem Markisendach und ist vom Spawn aus nicht lesbar (16_spawn_blick, 13_verkauf). _(Kritik)_
+- [ ] 2. Schwebt — Zwei große hellblaue Platten hängen mitten im Dock frei in der Luft und verdecken die Slots (15_rand_180, 09_rand_90). _(Kritik)_
+- [ ] 3. Durchdringung — Grüne Hügelkugeln stoßen unten aus der Hauptinsel heraus (10_unter_insel). _(Kritik)_
+- [ ] 4. Schwebt — Schwarze Mini-Figur oder Teile stehen frei am Himmel (08_mittel_90, 20_weit_sued, 23_mittel_315). _(Kritik)_
+- [ ] 5. Hässlich — Die Rückseite der Sammlung ist eine riesige nackte violette Fläche (03_sammlung_hinten). _(Kritik)_
+- [ ] 6. Klotz — Die Drohnenstation ist von hinten und seitlich ein kahler blauer Kasten ohne erkennbare Drohne (02_drohnen_hinten, 09_drohnen). _(Kritik)_
+- [ ] 7. Klotz — Vier „Tor“-Gestelle aus Riesenquadern mit bunten Würfeln haben keine erkennbare Funktion (08_mittel_90, 15_oben_mitte). _(Kritik)_
+- [ ] 8. Figur — Die Spielerfigur ist eine fast rein schwarze Silhouette und geht optisch unter (16_spawn_blick, 17_spawn_zurueck). _(Kritik)_
+- [ ] 9. Boden — Riesige einfarbig neongrüne Flächen ohne Gras, Muster oder Kleinkram (17_spawn_zurueck, 11_freunde). _(Kritik)_
+- [ ] 10. Größe — Der Titan wirkt vom Spawn aus kaum größer als die Häuser, kein Staunen (16_spawn_blick). _(Kritik)_
+- [ ] 11. Größe — Aus mittlerer Entfernung ist er ein Spielzeug in einer viel zu großen leeren Scheibe (08_mittel_90). _(Kritik)_
+- [ ] 12. Welt — Die ganze Welt ist eine kleine runde Scheibe, die man mit einem Blick erfasst (14_oben_gesamt, 18_weit_nord). _(Kritik)_
+- [ ] 13. Wiederholung — Zwölf fast identische Docks bilden den gesamten Rand (14_oben_gesamt, _uebersicht_3 in welt). _(Kritik)_
+- [ ] 14. Führung — Vom Spawn aus gibt es keinen Pfeil, kein Ziel und kein Zeichen, dass man den Titan schneiden soll (16_spawn_blick). _(Kritik)_
+- [ ] 15. Thema — Ein Schrotthafen ist nicht erkennbar, die Wirkung ist Spielwiese mit Bäumen statt Schrott, Containern und Hafen (14_oben_gesamt, 17_spawn_zurueck). _(Kritik)_
+- [ ] 16. Auftrag — "ZIEL 1/3 (100m) — 1. SCHNEIDE" bricht inhaltlich ab; stattdessen Bild vom Titan-Teil plus "Schneide den Arm!" (13_hud). _(Kind/Nörgler)_
+- [ ] 17. Führung — Nur ein dünner weißer Strich zeigt den Weg; stattdessen dicke, leuchtende Pfeile am Boden bis zum Titan (13_hud 844x390). _(Kind/Nörgler)_
+- [ ] 18. Titan — Keine Schwachstelle und keine Schnittlinie markiert; stattdessen ein blinkendes erstes Teil mit Finger-Symbol (13_hud, titan_front). _(Kind/Nörgler)_
+- [ ] 19. Figur — Die Spielfigur ist eine fast schwarze Silhouette; stattdessen eine bunte Weste und ein Helm (13_hud alle, spawn_blick). _(Kind/Nörgler)_
+- [ ] 20. Shop-Bilder — Stärke, Tasche, Tempo und Magnet zeigen Blitz, weißes Quadrat, Pfeile und Raute; stattdessen Brenner, Rucksack, Schuh, Magnet (01_shop). _(Kind/Nörgler)_
+- [ ] 21. Freunde — Das Fenster ist komplett leer; stattdessen Freunde-Bilder mit Einladen-Knopf oder das Fenster nicht anbieten (10_freunde). _(Kind/Nörgler)_
+- [ ] 22. Aufträge — Eine Textwand in Mini-Schrift; stattdessen je Auftrag Bild, Balken und ein großer Preis (12_auftraege). _(Kind/Nörgler)_
+- [ ] 23. Welt — Eine einzige runde Wiese, die man von oben komplett sieht; stattdessen Gebiete mit sichtbaren Toren (oben_gesamt, weit_nord). _(Kind/Nörgler)_
+- [ ] 24. Horizont — Rundum leeres Blau ohne Ziel; stattdessen riesige Wahrzeichen in der Ferne (rand_0, dock_9 bis dock_12). _(Kind/Nörgler)_
+- [ ] 25. Titan — Kaum größer als Häuser und aus der Ferne ein Spielzeug; stattdessen mindestens dreimal so hoch (13_hud, titan_front, titan_seite). _(Kind/Nörgler)_
+- [ ] 26. Belohnung — Vom Start aus sind weder nächstes Upgrade noch Beute zu sehen, nur "$0"; stattdessen "nächstes: stärkerer Brenner" mit Bild und Balken (13_hud). _(Kind/Nörgler)_
+- [ ] 27. Kisten-Geld — "SPIN (99 R$)" steht einem neuen Spieler ohne Spielinhalt gegenüber und das Fenster soll aus sein; stattdessen ausblenden (09_kiste). _(Kind/Nörgler)_
+- [ ] 28. Kampf — Titan-HP skalieren, Zielkampfzeit 90 bis 180 s: MK1 3.000, MK2 8.000, MK3 20.000, MK4 45.000, MK5 100.000. _(Design)_
+- [ ] 29. Kampf — HP je weiterem Spieler +60 %, Beute je Teilnehmer voll (persönliche Drops). _(Design)_
+- [ ] 30. Schneiden — Schwachlinie je Teil (2 bis 4 Punkte); wer ihr folgt, macht 2-fach Schaden. _(Design)_
+- [ ] 31. Schneiden — Hitze zurück: 0 bis 100, Gold bei 60 bis 85 gibt +30 %, bei 100 sind 1,5 s Pause. _(Design)_
+- [ ] 32. Schneiden — Teil fällt, liegt 1,2 s, zerspringt in 5 bis 8 Beutestücke (Pool höchstens 24). _(Design)_
+- [ ] 33. Größe — MK1 14, MK2 22, MK3 32, MK4 45, MK5 65 Studs hoch. _(Design)_
+- [ ] 34. Phasen — 3 Phasen bei 65 % und 30 % mit sichtbarer Veränderung (Panzer ab, Kern offen, Raserei). _(Design)_
+- [ ] 35. RostKrake — 8 Arme einzeln abtrennbar, zappeln 6 s weiter. _(Design)_
+- [ ] 36. Gieß-Golem — 3 Wasserventile öffnen, 20 s Kühlfenster, vorher nur 20 % Schaden. _(Design)_
+- [ ] 37. Plan — Tabelle und Simulation für Gelegenheit, Normal, Vielspieler; Ziel 15 Std, erste Stunde alle 3 Min Neues. _(Design)_
+- [ ] 38. Upgrades — 25 statt 8 Stufen, Kosten 50 x 1,45^Stufe, Stärke nur +12 % je Stufe. _(Design)_
+- [ ] 39. Werkzeuge — 20 Stück (500 $ bis 5 Mio $) mit je einer Besonderheit; heute 5 Stufen (ToolTiers.luau). _(Design)_
+- [ ] 40. Gebiete — Freischaltung über Kerne und Geld: 0 / 25k / 120k / 500k / 2 Mio / 8 Mio $. _(Design)_
+- [ ] 41. Material — je Titan eigenes Teilematerial; teure Käufe brauchen zum Beispiel 30 Eiskerne. _(Design)_
+- [ ] 42. Sammeln — 60 Sammelteile in 6 Seltenheiten: 55/25/12/5/2,5/0,5 %. _(Design)_
+- [ ] 43. Rucksäcke — 15 sichtbare Modelle, 30 bis 3.000 kg, füllen sich in 4 Stufen. _(Design)_
+- [ ] 44. Werkstatt — Sockel von 3 auf 8 ausbaubar (5k bis 2 Mio $), von anderen besuchbar. _(Design)_
+- [ ] 45. Skills — die 5 toten Knoten ersetzen: Kettenblitz, Doppelsprung, Bombe +1, Beutesog, Schwachlinien-Sicht. _(Design)_
+- [ ] 46. Rebirth — je Stufe 1 neue Fähigkeit (Doppelsprung, 2. Drohne, Werkzeugslot, Gleiter, Gebiet 7). _(Design)_
+- [ ] 47. Ereignisse — alle 4 Min eines: Schrottregen, Meteorit, Magnetsturm, Goldtitan, Nachtschicht, Mini-Welle (je 60 bis 90 s). _(Design)_
+- [ ] 48. Server-Ziel — "5.000 Teile schneiden", Balken sichtbar, Belohnung Ur-Titan. _(Design)_
+- [ ] 49. Wochenziel — 25 Titanen oder 500 Teile, Belohnung exklusiver Anbau. _(Design)_
+- [ ] 50. Führung — Leuchtpfeil und vormachende Drohne statt Text, Anleitung ohne Lesen. _(Design)_
+- [ ] 51. Tempo — 9 Käufe in 58 s sind zu viel: höchstens 3 bis 4 bis Sekunde 60, erster bei etwa 40 s. _(Design)_
+- [ ] 52. Erster Titan — nicht nach 38 s tot: 100 bis 120 s, mit 2 sichtbaren Teilabbrüchen in den ersten 30 s. _(Design)_
+- [ ] 53. Neues Ziel vor Minute 5 — Tor zu Gebiet 2 mit sichtbarem Wahrzeichen und Balken "2 Kerne". _(Design)_
+- [ ] 54. Unsichtbare Gatling-Ladestrahlen abstellen: beim Stagger entstehen Beams von den versteckten PitRailguns (±78) zum Titan (VFX:2316-2360, 2688). _(Code)_
+- [ ] 55. Resonanz-Beams: WBS:9176-9179 schaltet Beam.Enabled wieder ein (SalvageService:1338), sichtbar aus versteckter Welt. Nur bei NEW_ISLAND=false einschalten. _(Code)_
+- [ ] 56. Schwebende Client-Hologramme bei HUB_Z (ca. y 37, z -185, außerhalb der Insel mit Radius 165): BazaarHubAnimator:750-772, 1806-1807 baut sie auch mit Fallback-Positionen. _(Code)_
+- [ ] 57. Remotes.getEvent gibt es nicht: CompanionDroneService:329 (Drohnenstrahl CutterBeamFx) ist still tot, auf Remotes.get umstellen. _(Code)_
+- [ ] 58. Parken nach Plan A (kleinster Weg). _(Code)_
+- [ ] 59. CutterController:336 ruft jeden Frame _findBestTarget, ohne Treffer mit GetDescendants über Titan, Wracks, Crawler, Pylone (:121-132). Teileliste cachen, 10 Hz. _(Code)_
+- [ ] 60. Weltprüfung — 751 von 2267 sichtbaren Teilen haben keine Berührungskette zum Boden (40 Objekte); Ziel 0 oder sichtbare Ursache _(Eigene)_
+- [ ] 61. Weltprüfung — Alle 12 Docks haben je 6 bis 15 Teile ohne Halt _(Eigene)_
+- [ ] 62. Testspiel — Erster Titan ist nach 38 s tot, danach alle 10 s Kampf und 9 s Warten: viel länger und abwechslungsreicher _(Eigene)_
+- [ ] 63. Testspiel — Nach 234 s sind alle Upgrades maximal; ab da gibt es nichts mehr zu kaufen (Testspieler ohne Laufwege-Pausen) _(Eigene)_
+- [ ] 64. Testspiel — Nach 6 Minuten liegen über 120.000 $ ungenutzt herum: neue Ausgaben ab Minute 4 _(Eigene)_
+
+## Wirkung 4
+
+- [ ] 65. Lesbarkeit — Die Katapult-Fahne verdeckt das Schild „SCHMIEDE“, nur „DE“ bleibt lesbar (12_katapult). _(Kritik)_
+- [ ] 66. Lesbarkeit — Slot-Etiketten „S1/S2/S3 · LEER“ überlappen sich und sind halb verdeckt (15_rand_180, 09_rand_90). _(Kritik)_
+- [ ] 67. Symbole — Stationsschilder nutzen dünne Schriftzeichen (Zahnrad, Raute, Stern, Blitz, $) statt Bildsymbole (16_spawn_blick, 17_spawn_zurueck). _(Kritik)_
+- [ ] 68. Schwebt — Große Neonringe mit Balken schweben ohne sichtbare Ursache über der Insel (20_weit_sued, 15_rand_180). _(Kritik)_
+- [ ] 69. Schwebt — Weiße Lampenkugeln hängen ohne Halter neben Dachpfosten und Säulen (13_verkauf, 10_sammlung, 04_freunde_hinten). _(Kritik)_
+- [ ] 70. Durchdringung — Blauer Würfelstapel steckt im orangefarbenen Rohrbogen (07_boden_nah_grass, 05_mittel_45). _(Kritik)_
+- [ ] 71. Durchdringung — Graue Felsklötze stecken schräg halb in den Hügeln (06_rand_45). _(Kritik)_
+- [ ] 72. Durchdringung — In der Schmiede stecken Figur, Amboss, Ofen und Pfosten ineinander (08_schmiede, 01_schmiede_hinten). _(Kritik)_
+- [ ] 73. Klotz — Die Schmiede ist von hinten und seitlich nur eine dunkelrote Platte mit Dach (23_mittel_315, 01_schmiede_hinten). _(Kritik)_
+- [ ] 74. Klotz — Die bunten Würfelstapel neben Rohren und Toren sind nackte Quader ohne Fase oder Detail (11_mittel_135). _(Kritik)_
+- [ ] 75. Klotz — Die Docks bestehen nur aus flacher Platte, zwei Banden und drei gleichen Würfeln (15_rand_180). _(Kritik)_
+- [ ] 76. Klotz — Felsen sind graublaue Kisten mit aufgesetzter Pyramide und wirken wie Grafikfehler (06_rand_45). _(Kritik)_
+- [ ] 77. Figuren — NPCs sind gesichtslose Klotzfiguren mit zwei Punktaugen, ohne Roboter-Charakter (11_freunde, 04_freunde_hinten). _(Kritik)_
+- [ ] 78. Verständnis — Das Katapult hat keinen Wurfarm und keine Schale, es sieht wie ein Karren aus (12_katapult). _(Kritik)_
+- [ ] 79. Silhouette — Reifenstapel und Maschinenteile sind tiefschwarze Flecken ohne Form (23_mittel_315, 03_sammlung_hinten). _(Kritik)_
+- [ ] 80. Boden — Hellere und dunklere Kreise mit harten Kanten wirken wie Flecken (15_oben_mitte, 05_mittel_45). _(Kritik)_
+- [ ] 81. Boden — Die Titan-Arena ist eine glatte beige Scheibe ohne Rand, Schrott, Spuren oder Stufen (01_nah_0, 24_titan_hinten). _(Kritik)_
+- [ ] 82. Wege — Es gibt nur einen Weg vom Spawn zum Titan, Sammlung, Drohnen und Docks haben keinen (15_oben_mitte). _(Kritik)_
+- [ ] 83. Titan — Von der Seite ist er schmal und wirkt wie ein loser Stapel Teile (23_titan_seite). _(Kritik)_
+- [ ] 84. Titan — Keine sichtbaren Schwachstellen, Schnittkanten oder Schäden, nur der gelbe Brustkreis fällt auf (22_titan_front). _(Kritik)_
+- [ ] 85. Leere — Unbenutzte Docks zeigen nur „FREI“ und dieselben Kisten, der Rand wirkt tot (dock_9 bis dock_12). _(Kritik)_
+- [ ] 86. Wiederholung — Norden, Osten, Süden und Westen sehen gleich aus, keine Orientierung (18_weit_nord bis 21_weit_west). _(Kritik)_
+- [ ] 87. Wiederholung — Vier gleiche Tore und vier ähnliche Rohr-Zahnrad-Haufen sind spiegelsymmetrisch verteilt (15_oben_mitte). _(Kritik)_
+- [ ] 88. Leere — Hinter dem Spawn liegt zwischen Freunde, Dock und Sammlung eine große tote Fläche (17_spawn_zurueck). _(Kritik)_
+- [ ] 89. Sichtachse — Riesige glatte Hügel füllen den Blick komplett, zumindest an diesem Kamerapunkt (01_dock_6). _(Kritik)_
+- [ ] 90. Welt — Die Nebeninseln sind unerreichbare Scheiben ohne Weg, Brücke oder Tor (10_unter_insel, 14_oben_gesamt). _(Kritik)_
+- [ ] 91. Unterseite — Die Hauptinsel hat unten lose Kästen und glatte Zylinder statt Fels (10_unter_insel). _(Kritik)_
+- [ ] 92. Verständnis — Bunte Pillen und Kugeln liegen verstreut und sind weder als Beute noch als Deko erkennbar (02_drohnen_hinten, 07_boden_nah_grass). _(Kritik)_
+- [ ] 93. Verständnis — Der Freunde-Pavillon sieht wie ein Karussell aus und erklärt keinen Nutzen (11_freunde). _(Kritik)_
+- [ ] 94. Leben — Außer dem Titan-Rauch zeigen die Bilder kaum Bewegungsquellen, keine Bewohner oder Förderbänder mit Fracht (18_weit_nord; aus Standbildern nur begrenzt beurteilbar). _(Kritik)_
+- [ ] 95. Sichtfehler — Das Bild ist fast vollständig dunkelrot, die Kamera steckt in einem Objekt; prüfen, ob Spieler dort hineingeraten (05_katapult_hinten). _(Kritik)_
+- [ ] 96. Sichtfehler — Riesige türkise Neonflächen füllen das Bild; prüfen, welches Objekt das ist und ob seine Flächen so groß sichtbar sein dürfen (09_himmel_fern). _(Kritik)_
+- [ ] 97. Werkzeug — In der Hand hängt ein gelber Klotz wie eine Handtasche; stattdessen ein klar erkennbarer Schneidbrenner mit Flamme (13_hud 2560x1440). _(Kind/Nörgler)_
+- [ ] 98. Kugel — Eine türkise Kugel schwebt unerklärt neben der Figur; stattdessen eine Drohne mit Augen und Propeller (13_hud). _(Kind/Nörgler)_
+- [ ] 99. Knopf — "SCHNEIDEN" leuchtet schon weit vom Titan entfernt; stattdessen grau mit Pfeil "näher ran", nah am Ziel pulsierend (13_hud). _(Kind/Nörgler)_
+- [ ] 100. Tasche — "Tasche 0 / 30" ist kleiner Text; stattdessen Rucksack-Symbol mit Füllbalken (13_hud). _(Kind/Nörgler)_
+- [ ] 101. Symbole — SHOP, Optionen und Schmiede nutzen dasselbe Zahnrad; stattdessen Einkaufskorb, Zahnrad und Hammer (13_hud 1920x1080). _(Kind/Nörgler)_
+- [ ] 102. Shop-Knopf — "noch $50" liest sich wie ein Preis oder Rabatt; stattdessen Preis mit Münze und darunter ein Sparbalken (01_shop). _(Kind/Nörgler)_
+- [ ] 103. Drohnen — Vier gleiche Rauten, keine einzige Drohne zu sehen; stattdessen vier verschiedene Drohnenbilder (07_drohnen). _(Kind/Nörgler)_
+- [ ] 104. Sperre — Ein weißes Quadrat mit "später" sieht wie ein Schriftfehler aus; stattdessen Schloss-Bild plus Bedingung (06_skills, 07_drohnen). _(Kind/Nörgler)_
+- [ ] 105. Skills — Die Karten zeigen nur die Ziffern 1 bis 4; stattdessen je ein Bild der Fähigkeit (06_skills). _(Kind/Nörgler)_
+- [ ] 106. Skills — "Punkte: 0", aber "1 Punkt" sieht kaufbar aus; stattdessen ausgrauen und zeigen, wie man Punkte bekommt (06_skills). _(Kind/Nörgler)_
+- [ ] 107. Sammlung — Sieben gleiche "?"-Karten ohne Hinweis; stattdessen Schattenumrisse der Teile und das Bild des Titans, der sie fallen lässt (02_sammlung). _(Kind/Nörgler)_
+- [ ] 108. Kiste — Sechs leere Felder mit "CRATE"; stattdessen Bilder der möglichen Gewinne in Seltenheitsfarben (09_kiste). _(Kind/Nörgler)_
+- [ ] 109. Kiste — "Pity", "Mythic", "Spins" in winziger Schrift; stattdessen Sternenbalken "noch 10 bis lila" (09_kiste). _(Kind/Nörgler)_
+- [ ] 110. Pass — Der Reiter "SCRAP-PASS (1-30)" ist ein unlesbarer schwarzer Fleck; stattdessen weiße Schrift in ausreichender Größe (11_pass). _(Kind/Nörgler)_
+- [ ] 111. Verkaufen — Das Schild über dem Stand ist vom Dach verdeckt ("ERKA"); stattdessen über das Dach setzen (13_hud 1920x1080). _(Kind/Nörgler)_
+- [ ] 112. Arena — Der Titan steht auf einer nackten Sandscheibe; stattdessen Trümmer, Gerüste, Kran und Funken (nah_0 bis nah_315). _(Kind/Nörgler)_
+- [ ] 113. Docks — Reihenweise identische graue Plattformen; stattdessen Werkstätten mit Maschinen, Trophäen und Farbe (dock_1 bis dock_12). _(Kind/Nörgler)_
+- [ ] 114. Leerer Server — Überall "FREI", das wirkt verlassen; stattdessen dekorierte Beispielwerkstatt oder Roboter-Bewohner (dock-Bilder). _(Kind/Nörgler)_
+- [ ] 115. Boden — Eine grelle, einfarbige grüne Fläche; stattdessen Wege, Schrotthaufen, Schienen und Farbwechsel (boden_nah_grass, spawn_zurueck). _(Kind/Nörgler)_
+- [ ] 116. Deko — Bunte Quader liegen sinnlos herum; stattdessen Container, Förderbänder und Schrottberge mit Form (mittel_90, mittel_180, mittel_270). _(Kind/Nörgler)_
+- [ ] 117. Sicht — Ein Hügel füllt fast das ganze Bild; stattdessen verkleinern oder versetzen, am Spielerstandpunkt prüfen (dock_6). _(Kind/Nörgler)_
+- [ ] 118. HUD — Geschenk, Aufgaben und Sammlung haben keinen sichtbaren Knopf; stattdessen kleine Symbole mit rotem Punkt (13_hud). _(Kind/Nörgler)_
+- [ ] 119. Halbfertig — Kiste, Freunde, Pass und Aufträge sehen völlig anders aus als der Rest; ausblenden oder im neuen Baukasten bauen (09 bis 12). _(Kind/Nörgler)_
+- [ ] 120. Sprache — "WEEKLY CONTRACTS", "BAZAAR", "TITAN CRATE", "SOCIAL – TRADING", "Tier", "Cash", "Skills" mitten im Deutschen; durchgehend übersetzen (06, 09 bis 12). _(Kind/Nörgler)_
+- [ ] 121. Großer Bildschirm — Fenster sind winzig und kaum lesbar; mit der Bildhöhe mitskalieren (2560x1440 und 1920x1080, _uebersicht_1/2). _(Kind/Nörgler)_
+- [ ] 122. Gefühl — Letzter Schnitt eines großen Teils: 0,35 s Zeitlupe-Optik und FOV minus 6, abschaltbar. _(Design)_
+- [ ] 123. Gefühl — Sichtbarer Kombo-Zähler bis x25, verfällt nach 4 s, je 5 Stufen +10 % Beute. _(Design)_
+- [ ] 124. Gefühl — Kritisch 10 % Grundchance, 2-fach, große goldene Zahl und eigener Klang. _(Design)_
+- [ ] 125. Handy — Zielhilfe: nächstes Teil im 25-Grad-Kegel, ein Daumen reicht. _(Design)_
+- [ ] 126. Werkzeug — Haftbombe: 6-facher Grundschaden, Abklingzeit 20 s, ab 1. Titan. _(Design)_
+- [ ] 127. Zusammen — Zwei halten einen Arm 3 s, der Dritte schneidet; alle +25 % Beute. _(Design)_
+- [ ] 128. Kristallkäfer — läuft mit 8 st/s, Front spiegelt, nur Flanke und Heck zählen. _(Design)_
+- [ ] 129. Frostwal — schwimmt 20 Studs hoch, 4 Sprungfelder auf den Rücken. _(Design)_
+- [ ] 130. Wolkenlibelle — 4 Flügel, Flug in Schleifen, Landefenster alle 25 s für 10 s. _(Design)_
+- [ ] 131. Uhrwerk-Koloss — kletterbar, 3 drehende Zahnräder als Aufstieg. _(Design)_
+- [ ] 132. Minis — 6 Mini-Titanen (300 bis 1.500 HP), alle 60 bis 90 s zwischen den Großen. _(Design)_
+- [ ] 133. Varianten — Gold 1:20 (5-fach Beute), Schatten 1:100 (eigenes Sammelteil). _(Design)_
+- [ ] 134. Album — 10 Seiten zu 6 Teilen, je Seite +5 % und ein Anbau; Bonus nicht mehr aus Teil-IDs. _(Design)_
+- [ ] 135. Kombo/Verkauf — Kombo nicht mehr auf den Verkaufswert anwenden oder auf x1,5 deckeln. _(Design)_
+- [ ] 136. Passiv — Kern-Einkommen auf höchstens 30 % des aktiven Einkommens deckeln. _(Design)_
+- [ ] 137. Drohnen — 15 Helfer mit Namen und je 10 Stufen, Stützstrahl sichtbar. _(Design)_
+- [ ] 138. Anbauten — 30 Stück (Helme, Brillen, Spuren, Gesten) aus Erfolgen und Albumseiten. _(Design)_
+- [ ] 139. Werkstatt — Veredler: 10 Schrott werden in 5 Min zu 1 Barren mit 3-fachem Wert, läuft offline bis 4 Std. _(Design)_
+- [ ] 140. Trophäen — Titan-Kopf beim ersten Sieg und beim 25. Sieg in Gold. _(Design)_
+- [ ] 141. Skills — 36 Knoten, 3 Pfade mit je 2 Entweder-oder-Wahlen, Respec 750 $ beim ersten Mal frei. _(Design)_
+- [ ] 142. Aufträge — 40 Stück von 12 Robotern in den Gebieten, Ketten zu 3 bis 5. _(Design)_
+- [ ] 143. Erfolge — von 8 auf 80 in Bronze, Silber, Gold; Titel über dem Kopf. _(Design)_
+- [ ] 144. Teilnahme — Sieg, Aufgabe und Zähler nur ab 3 % Schaden werten. _(Design)_
+- [ ] 145. Tageswechsel — 8 Min Tag, 3 Min Abend, 4 Min Nacht; nachts +25 % Seltenes. _(Design)_
+- [ ] 146. Tagesaufgaben — 3 pro Tag, je 2.000 bis 10.000 $ nach Fortschritt. _(Design)_
+- [ ] 147. Tagesgeschenk — an das Gebiet koppeln (10 Min Einkommen), Tag 7 Sammelteil; Serie pausiert statt zurückzusetzen. _(Design)_
+- [ ] 148. Tagesgeschenk — Serien-Bonus 1,15 / 1,3 / 1,5 wirklich auszahlen. _(Design)_
+- [ ] 149. Sichtbares Upgrade — erster Kauf ändert Werkzeugmodell und Strahlfarbe. _(Design)_
+- [ ] 150. Wow bei Minute 2 bis 3 — Titan stürzt, 40 Münzen, Kern fliegt zum Sockel. _(Design)_
+- [ ] 151. Zielanzeige — NextGoalPill zeigt auch Gebiet, Werkzeug und Album, nicht nur die billigste Stufe (client/ui/hud/NextGoalPill.luau). _(Design)_
+- [ ] 152. Gleicher Fehler: CompanionDroneService:385 (CutBreakGroup-Lauscher) wird nie verbunden, die Drohne kennt das letzte Schnittziel nicht. _(Code)_
+- [ ] 153. Gleicher Fehler: DroneFusionService:111, DroneFusionFx wird nie gesendet (kein Kauf-Effekt). _(Code)_
+- [ ] 154. Alte Zonen-Banner auf der Insel: MainHud:1149-1161 schaltet ab |x|>155, z>145, z<-130; ZoneTransitionBanner fehlt in HIDDEN_NAMES (hud/StartHud.luau). Docks liegen bei Radius 146. _(Code)_
+- [ ] 155. DockDefense baut für Alt-Profile Türme an alte Positionen (Radius 136, y 18) in die Arena, nach dem Verstecken, also sichtbar schwebend (DockDefenseService:55-200, 262-274; Flag sperrt nur den Kauf, :229). _(Code)_
+- [ ] 156. Dock-Skin wirkt nicht: IslandDock.luau:377-397 überschreibt Platform- und Geländerfarbe jede Sekunde (DockService:1240-1264). _(Code)_
+- [ ] 157. Drohnen-Landeplätze liegen an den alten Docks (WBS:7206-7251, 9111; DOCK_RADIUS 136 statt ISLAND 146, y 18 statt 1): aus den Insel-Docks berechnen. _(Code)_
+- [ ] 158. Kampftest-Suchfunktion für LegacyWorld ergänzen (Voraussetzung für 14). _(Code)_
+- [ ] 159. AssetHydratorService:42-55 lädt bis zu 172 Assets nacheinander mit InsertService vor dem Weltaufbau. Sicherstellen, dass sie im Place gespeichert sind, sonst parallel laden. _(Code)_
+- [ ] 160. WBS-Heartbeat (:10223-10410) animiert nur versteckte Sirenen, Spulen, Kondensatoren, Säure: bei NEW_ISLAND nicht verbinden. _(Code)_
+- [ ] 161. DockVisualProgression:1218-1232 färbt Teile serverseitig mit 12,5 Hz (ständige Replikation): Puls auf den Client. _(Code)_
+- [ ] 162. Versteckte Alt-HUD-Teile (HIDDEN_NAMES) bei NEW_HUD gar nicht erst bauen, inkl. ihrer Heartbeats (MainHud:103, 376, 551, 732, 874, 2040, 2198, 2379, 6916). Register-Limit beachten. _(Code)_
+- [ ] 163. Studio-Prüfskript (Paket 1) um die Regel ergänzen: kein Teil, Beam oder Emitter aus alten Ordnern darf nach Stagger/Overload sichtbar sein. _(Code)_
+- [ ] 164. Weltprüfung — Titan: PlasmaConduit_L und _R (je 9 Teile) hängen ohne Verbindung am Rumpf _(Eigene)_
+- [ ] 165. Weltprüfung — Drohnenstation (12 Teile), Freunde-Pavillon (6) und Schmiede (3) haben lose Teile _(Eigene)_
+- [ ] 166. Weltprüfung — 252 Deko-Teile ausserhalb der Insel und 80 Wolkenteile ohne Ursache (Ketten, Ballons oder Propeller zeigen) _(Eigene)_
+- [ ] 167. Weltprüfung — Arena-Reste schweben sichtbar: PitChainResonancePylon 1-2, PitRailgunCapacitorBank Ost/West, TitanOverloadShieldGen 1-3 _(Eigene)_
+- [ ] 168. Weltprüfung — 3 BazaarHologramme (68 Teile) schweben bei z = -175 hinter dem Inselrand _(Eigene)_
+- [ ] 169. Weltprüfung — 67 Stellen mit deckungsgleichen Flächen (Flackern): Drohnenstation-Wände, Zahnrad-Speichen, Grasflecken, Förderband _(Eigene)_
+- [ ] 170. Testspiel — 9 Upgrades in den ersten 58 Sekunden: keine Vorfreude; Preise steiler und weniger Käufe _(Eigene)_
+- [ ] 171. Leistung — Bildrate im Studio zuletzt 15 (Fenster vermutlich im Hintergrund, nicht belastbar): am Handy und mit Fenster vorne messen _(Eigene)_
+- [ ] 172. Oberfläche — Mindestens 80 Bild-Symbole aus eigenen Modellen rendern (ein Stil) und alle Schriftzeichen ersetzen _(Eigene)_
+- [ ] 173. Oberfläche — Neuer Ladebildschirm mit Spielbild und Fortschritt _(Eigene)_
+- [ ] 174. Oberfläche — Weltkarte mit Gebieten, Schloss und Schnellreise _(Eigene)_
+- [ ] 175. Oberfläche — Belohnungs-Feier als eigener Baustein für Kauf, Fund, Sieg _(Eigene)_
+- [ ] 176. Reisen — Katapult, Seilbahn, Förderbänder, Schnellreise; kein Weg länger als 20 s ohne Abkürzung _(Eigene)_
+- [ ] 177. Welt — Lageplan zeichnen: Heimatinsel plus 6 Gebiete, mindestens 428.000 Studs² begehbar (heute rund 85.500) _(Eigene)_
+- [ ] 178. Schrotthafen — Gebiet bauen: Wahrzeichen Hafenkran, 40 Objekte, 8 Bewegungen, 3 Geheimnisse, 2 Roboter mit Aufgaben _(Eigene)_
+- [ ] 179. Giesserei — Gebiet bauen: Wahrzeichen Schmelzturm, fliessendes Metall, Parcours, 3 Geheimnisse _(Eigene)_
+- [ ] 180. Kristallbruch — Gebiet bauen: Wahrzeichen Riesenkristall, Loren, Höhle, 3 Geheimnisse _(Eigene)_
+
+## Wirkung 3
+
+- [ ] 181. Lesbarkeit — Schild „DROHNEN“ wird vom Verkaufsstand abgeschnitten (13_verkauf). _(Kritik)_
+- [ ] 182. Lesbarkeit — Schild „SAMMLUNG“ verschwindet von hinten halb im Dach (03_sammlung_hinten). _(Kritik)_
+- [ ] 183. Lesbarkeit — Die Etiketten „LEER“ sagen nicht, was in die Slots gehört oder was man tun soll (06_rand_45). _(Kritik)_
+- [ ] 184. Symbole — Das Freunde-Zeichen ist eine leere Raute und sieht wie ein fehlendes Zeichen aus (11_freunde). _(Kritik)_
+- [ ] 185. Lesbarkeit — Bestenschild hängt ohne Halterung in der Luft, Ringe und Balken laufen durch Name und Geldbetrag (20_weit_sued). _(Kritik)_
+- [ ] 186. Schwebt — Gelbe Kugel sitzt lose über der Zahnradmaschine (13_verkauf, 06_verkauf_hinten). _(Kritik)_
+- [ ] 187. Schwebt — Markisenrand besteht aus einzelnen ovalen Scheiben, die nicht am Dach anschließen (05_mittel_45, 02_mittel_0). _(Kritik)_
+- [ ] 188. Schwebt — Türkise Leuchtkugeln hängen an den Dock-Ecken in der Luft (06_rand_45, 10_sammlung). _(Kritik)_
+- [ ] 189. Durchdringung — Große Zahnräder sind bis zur Nabe im Boden versenkt und wirken abgeschnitten (12_katapult, 17_mittel_225). _(Kritik)_
+- [ ] 190. Durchdringung — Türkiser Balken oder Ring schneidet quer durch das Titanbein (25_titan_unten, 22_titan_front). _(Kritik)_
+- [ ] 191. Ausrichtung — Der Sammlungstempel sitzt schief auf seiner runden Scheibe, eine Kante hängt über (10_sammlung, 03_sammlung_hinten). _(Kritik)_
+- [ ] 192. Klotz — Der Dockkran besteht aus dünnen einfarbigen Stäben mit Würfel am Faden (10_sammlung, 15_rand_180). _(Kritik)_
+- [ ] 193. Klotz — Pokale in der Sammlung sind Würfel auf roten Würfeln (17_spawn_zurueck). _(Kritik)_
+- [ ] 194. Klotz — Der Verkaufsstand hat vier rohe Vierkantpfosten und eine leere Wanne ohne Waren oder Händler (13_verkauf). _(Kritik)_
+- [ ] 195. Klotz — Das Windrad ist ein flacher Stern aus Latten um einen roten Würfel (22_titan_front, 01_dock_6). _(Kritik)_
+- [ ] 196. Wege — Der cremefarbene Weg ist eine flache Platte mit harten Ecken und Aussparung (13_verkauf, 12_katapult). _(Kritik)_
+- [ ] 197. Licht — Flaches Einheitslicht, kaum Schatten, Objekte wirken wie aufgeklebt (17_spawn_zurueck, 09_drohnen). _(Kritik)_
+- [ ] 198. Farbe — Alles ist gleich grell, dadurch hebt sich nichts Wichtiges ab (16_spawn_blick). _(Kritik)_
+- [ ] 199. Himmel/Wasser — Unter der Insel liegt eine eintönige blaue Fläche ohne Wellen, Wolkenschicht oder Fernziele (18_weit_nord, 10_unter_insel). _(Kritik)_
+- [ ] 200. Wolken — Wolken sind harte Ellipsoid-Klumpen, die wie Eier oder Kissen aussehen (10_unter_insel). _(Kritik)_
+- [ ] 201. Effekt — Titanrauch besteht aus sichtbar sternförmigen schwarzen Flecken (24_titan_hinten, 23_titan_seite). _(Kritik)_
+- [ ] 202. Titan — Zwischen Rumpf, Hüfte und Beinen klaffen Lücken ohne sichtbare Gelenke (24_titan_hinten, 25_titan_unten). _(Kritik)_
+- [ ] 203. Titan — Die Hände sind Blöcke mit Zylinderfingern (25_titan_unten). _(Kritik)_
+- [ ] 204. Titan — Die Rückseite ist eine glatte dunkelblaue Platte mit zwei gleichen Fässern (24_titan_hinten). _(Kritik)_
+- [ ] 205. Titan — Starre spiegelgleiche Haltung ohne Bedrohung, kein Podest oder Kampfplatz (22_titan_front). _(Kritik)_
+- [ ] 206. Größe — Schmiede und Tempel sind kleine Puppenhäuser, kaum größer als die Figuren darin (08_schmiede, 17_spawn_zurueck). _(Kritik)_
+- [ ] 207. Wiederholung — Nur zwei Baumarten aus Kugeln auf Vierkantstamm mit Klotzfuß (06_rand_45, 16_spawn_blick). _(Kritik)_
+- [ ] 208. Hügel — Die Hügel sind sich schneidende Halbkugeln mit harten Kanten (09_rand_90, 01_dock_6). _(Kritik)_
+- [ ] 209. Wiederholung — Die Nebeninseln haben denselben Unterbau aus gestapelten Scheiben (10_unter_insel). _(Kritik)_
+- [ ] 210. Verständnis — Die Luftballons stehen wie Lollis auf schwarzen Stangen im Boden oder Pavillon (04_freunde_hinten, 11_freunde). _(Kritik)_
+- [ ] 211. Wahrzeichen — Kran, Containerturm, Rakete und Windrad sind winzig und gehen am Horizont unter (18_weit_nord, 22_titan_front). _(Kritik)_
+- [ ] 212. Knopf — "SCHNEIDEN" hat nur Text; stattdessen ein großes Brenner-Symbol (13_hud). _(Kind/Nörgler)_
+- [ ] 213. Geld — "$0" hat kein Münzbild; stattdessen eine große Münze neben der Zahl (13_hud). _(Kind/Nörgler)_
+- [ ] 214. Optionen — Das graue Zahnrad wirkt abgeschaltet; stattdessen heller Knopf (13_hud 844x390). _(Kind/Nörgler)_
+- [ ] 215. Shop-Werte — "16 » 18 Laufen" und "16 » 19 Reichweite" sagen nichts; stattdessen Vorher/Nachher als Balken oder Bild (01_shop). _(Kind/Nörgler)_
+- [ ] 216. Skills — Die Beschreibungen sind zweizeilig und kleben am Knopf; stattdessen Symbol plus "+15% Tempo" (06_skills 932x430). _(Kind/Nörgler)_
+- [ ] 217. Sammlung — Die untere Kartenreihe ist angeschnitten und wirkt kaputt; stattdessen ganze Karten oder ein deutlicher Scroll-Pfeil (02_sammlung). _(Kind/Nörgler)_
+- [ ] 218. Aufgaben — "Läuft" sieht wie ein Knopf aus; stattdessen ein Fortschrittsbalken (03_aufgaben). _(Kind/Nörgler)_
+- [ ] 219. Aufgaben — Ein Blitz steht für "Schneide", Tauschpfeile für "Verkaufe"; stattdessen Bilder von Teil, Münze und Titan (03_aufgaben). _(Kind/Nörgler)_
+- [ ] 220. Geschenk — "Tag 7 ★ Kern" versteht man nicht; stattdessen ein leuchtendes Kern-Bild (04_geschenk). _(Kind/Nörgler)_
+- [ ] 221. Geschenk — Die Tage zeigen nur Zahlen; stattdessen wachsende Geldhaufen und am Ende eine Schatzkiste (04_geschenk). _(Kind/Nörgler)_
+- [ ] 222. Stil — Farbklötze zeigen nicht, was sich ändert, und "Dock" ist ein fremdes Wort; stattdessen Vorschaubild der eigenen Werkstatt (05_stil). _(Kind/Nörgler)_
+- [ ] 223. Pass — Eine Textliste mit "GESPERRT"; stattdessen Belohnungsbilder auf einer Leiste (11_pass). _(Kind/Nörgler)_
+- [ ] 224. Aufträge — Graue "0%"-Kästen sehen wie tote Knöpfe aus; stattdessen Balken über die ganze Karte (12_auftraege). _(Kind/Nörgler)_
+- [ ] 225. Wörter — "Overload-Hitzevent (<40%)", "(Crit/Schrott)", "Bazaar-Kontraktor" sind unverständlich; stattdessen Alltagswörter (12_auftraege). _(Kind/Nörgler)_
+- [ ] 226. Verkaufen — Die große Münze zeigt ein Zeichen, das wie ein verdrehtes "$" aussieht; stattdessen ein richtig herum lesbares Münzbild (13_hud 2560x1440). _(Kind/Nörgler)_
+- [ ] 227. Katapult — Sieht wie ein Spielzeugwagen aus; stattdessen Wurfarm, Zielkreis und Flugbahn (13_hud, katapult). _(Kind/Nörgler)_
+- [ ] 228. Figuren — Die Klotzfiguren stehen ohne Zeichen da; stattdessen Ausrufezeichen und Winken (spawn_zurueck). _(Kind/Nörgler)_
+- [ ] 229. Titan-Leiste — Nur "MK-I ... 100%"; stattdessen Titan-Kopf als Bild und drei Phasen-Abschnitte (13_hud). _(Kind/Nörgler)_
+- [ ] 230. Eigenes Dock — Nur Torbogen mit Name und "$ 0"; stattdessen sichtbare Beute und ein nächster Bauplatz (rand_90, dock_4). _(Kind/Nörgler)_
+- [ ] 231. Deko — Riesige lose Zahnräder, Rohre und Stangen wirken wie abgestellte Bauteile; stattdessen zu Maschinen verbinden (mittel_45, mittel_225, mittel_315). _(Kind/Nörgler)_
+- [ ] 232. Hügel — Glatte grüne Blasen mit Weißfleck; stattdessen gefaste Hügel mit Gras und Steinen (rand_45, dock_2, dock_8). _(Kind/Nörgler)_
+- [ ] 233. Kamera — Das Bild ist vollflächig rot, die Kamera steckt offenbar im Objekt; im Spiel nachprüfen (katapult_hinten). _(Kind/Nörgler)_
+- [ ] 234. Kamera — Türkise Flächen verdecken fast alles; im Spiel nachprüfen und Kamera durchlassen (himmel_fern). _(Kind/Nörgler)_
+- [ ] 235. Rückseiten — Sammlung ist hinten eine glatte lila Wand, Drohnenstand ein blauer Kasten; stattdessen Rundum-Details (sammlung_hinten, drohnen_hinten). _(Kind/Nörgler)_
+- [ ] 236. Schweben — Bestenschild "#1" und türkise Ringe hängen ohne Halt in der Luft; stattdessen Mast oder Ballon (weit_sued). _(Kind/Nörgler)_
+- [ ] 237. Schweben — Eine kleine schwarze Figur und Krümel hängen am Himmel neben dem Titan; Ursache klären oder sichtbar tragen (13_hud 1920x1080). _(Kind/Nörgler)_
+- [ ] 238. Inseln — Nebeninseln schweben ohne Brücke; stattdessen Seilbahn oder Katapultziel zeigen (unter_insel, weit_ost). _(Kind/Nörgler)_
+- [ ] 239. Pass — Bietet "1× Gratis-Spin" und 30 Stufen bei 0 XP, ohne zu sagen, wie man XP bekommt; Quelle anzeigen (11_pass). _(Kind/Nörgler)_
+- [ ] 240. Kaufen — Im Shop ist kein einziger Knopf grün und man sieht nicht, wie man Geld verdient; "Erst verkaufen" mit Wegpfeil anbieten (01_shop). _(Kind/Nörgler)_
+- [ ] 241. Shop — Nur vier Zahlen-Upgrades; stattdessen sichtbare Werkzeuge und Rucksäcke mit Vorschaubild (01_shop). _(Kind/Nörgler)_
+- [ ] 242. Preise — Stil verlangt bis $15000 bei Tagesgeschenk $150; erreichbares nächstes Ziel hervorheben (05_stil, 04_geschenk). _(Kind/Nörgler)_
+- [ ] 243. Neustart — Ein Reiter "NEUSTART" neben "GELD" klingt nach Spielstand löschen; stattdessen "Wiedergeburt" mit Bonusbild (06_skills). _(Kind/Nörgler)_
+- [ ] 244. Fensterüberdeckung — Fenster verdecken den Kontostand, man sieht beim Kaufen sein Geld nicht; Geld in die Kopfzeile (01_shop, 06_skills, 07_drohnen). _(Kind/Nörgler)_
+- [ ] 245. Großer Bildschirm — Titanleiste, Zielzeile und Geld sind Krümel; HUD mitskalieren (13_hud 2560x1440). _(Kind/Nörgler)_
+- [ ] 246. Zielzeile — Kleine Schrift, "1/3" und "1." doppelt, dazu ein X zum Wegklicken; größer, eine Zahl, erst nach Erfüllen verschwinden (13_hud). _(Kind/Nörgler)_
+- [ ] 247. Licht — Laternen und gelbe Punkte überstrahlen als weiße Bälle; Leuchtstärke senken (13_hud 2560x1440, verkauf). _(Kind/Nörgler)_
+- [ ] 248. Werkzeug — Greifhaken auf Rücken und Schultern, 8 s Abklingzeit. _(Design)_
+- [ ] 249. Werkzeug — Magnetanker hält ein Teil 6 s, +50 % Schaden für alle. _(Design)_
+- [ ] 250. Angriffe — 3 je Titan, rote Bodenmarke 1,2 s vorher, höchstens 35 Schaden. _(Design)_
+- [ ] 251. Auftritt — je Titan 4 s Ankunft und 5 s Ende mit eigenem Klang. _(Design)_
+- [ ] 252. Erfolge — RelicCollector und SeasonTier10 erreichbar machen oder ersetzen. _(Design)_
+- [ ] 253. Spielzeit — Geschenke bei 5, 10, 20, 30, 45 Min. _(Design)_
+- [ ] 254. Offline — Werkstatt sammelt 25 % Einkommen, höchstens 8 Std. _(Design)_
+- [ ] 255. Freunde — Gesten, gemeinsames Feiern 6 s, +10 % je Freund bis 30 %. _(Design)_
+- [ ] 256. Heimat — 3 Statuen und Bestenliste für Titanen, Teile, Album. _(Design)_
+- [ ] 257. Fairness — Kern-Diebstahl durch Leihen ersetzen: der Besitzer verliert nichts. _(Design)_
+- [ ] 258. Sechs Gebiete — je 3 Geheimnisse (18 Belohnungen von 1.000 bis 100.000 $). _(Design)_
+- [ ] 259. Ruhepause — Schrott-Angeln, Fang alle 8 bis 15 s, eigene 10 Sammelteile. _(Design)_
+- [ ] 260. Nicht-Kampf — je Gebiet ein Parcours, Belohnung alle 10 Min. _(Design)_
+- [ ] 261. Freischaltungen — alle 2 bis 3 Min ein Fenster mit Feier statt nach Verkaufszahl gebündelt (Unlocks.luau). _(Design)_
+- [ ] 262. Kind-Test — Tasche zeigt Bild und Balken, "Zu schwer!" führt mit Pfeil zum Verkauf. _(Design)_
+- [ ] 263. Messen — Zeitstempel für Schnitt, Verkauf, Titan, Gebiet 2 und Abbruchpunkt in Analytics. _(Design)_
+- [ ] 264. Feier-Effekt an falscher Stelle: VFX:8496-8505 rechnet mit DOCK_RADIUS/HEIGHT alt. _(Code)_
+- [ ] 265. Fallback-Dockpositionen alt: DockDefense:34-42, DockTrophy:73-79, DockVisualProgression:77-83, VFX:8229, MinimapHud:94. Eine gemeinsame Funktion getDockCFrame(index). _(Code)_
+- [ ] 266. ZoneJumpPads, FastTravelPads, LeaderboardStatues, DroneForge-Station gar nicht mehr bauen (keine Leser außer Zählern). _(Code)_
+- [ ] 267. Terrain-Canyon nicht mehr erzeugen: WBS:5296-5390 baut, Island:101 löscht sofort wieder. _(Code)_
+- [ ] 268. WBS-cloneVisual (62 Stellen) bei NEW_ISLAND überspringen: unsichtbare Meshes werden sonst geklont und repliziert. _(Code)_
+- [ ] 269. ReplicatedStorage.Assets auf das beschränken, was der Client braucht; reine Server-Vorlagen nach ServerStorage (vorher Client-cloneVisual-Aufrufe inventarisieren). _(Code)_
+- [ ] 270. StreamingEnabled in Studio prüfen: default.project.json setzt nichts, der Place liegt nicht im Repo. _(Code)_
+- [ ] 271. Speicher messen (Stats:GetMemoryUsageMbForTag, Server und Client getrennt, veröffentlichter Testserver), erst dann Ziele festlegen. _(Code)_
+- [ ] 272. WBS-Rangliste alle 3 s (:10411) für versteckte Tafeln abschalten. _(Code)_
+- [ ] 273. WBS-Flutlicht-Tweens und 12-Hz-Puls (:9305-9397) für versteckte Lampen überspringen. _(Code)_
+- [ ] 274. CompanionDroneService:395-420 setzt drone.Position serverseitig jeden Frame: AlignPosition oder Client-Darstellung. _(Code)_
+- [ ] 275. DockService:1342-1353 sendet jede Sekunde den kompletten Spielstand (PlayerDataService:468ff, inkl. Aufträge): nur Cash-Delta oder Attribut. _(Code)_
+- [ ] 276. AnimationController:283-328 bindet und animiert die versteckte Arena (nach 14 auf Docks beschränken). _(Code)_
+- [ ] 277. BazaarHubAnimator:1727-1752 samt versteckten NPCs bei NEW_ISLAND nicht initialisieren. _(Code)_
+- [ ] 278. MainHud:5636 Dock-Kompass läuft per RenderStepped, obwohl DockCompassPill versteckt ist. _(Code)_
+- [ ] 279. ArtDirection:242-256 hängt dauerhaft an Workspace.DescendantAdded und stylt jeden Effekt und Loot nach: auf alte Ordner begrenzen oder abschalten. _(Code)_
+- [ ] 280. VFX (über 11000 Zeilen): Alt-Effekte für versteckte Landmarken (Ladestrahlen, Resonanz, Prestige) hinter NEW_ISLAND legen. _(Code)_
+- [ ] 281. Lune-Check gegen "Remotes.getEvent" (würde 4-6 dauerhaft verhindern). _(Code)_
+- [ ] 282. Weltprüfung — TitanRigDebris fällt bis y = -77 und bleibt liegen: aufräumen _(Eigene)_
+- [ ] 283. Weltprüfung — 36 tiefe Durchdringungen zwischen Objekten (Docks 3,5,6,8,9,11 mit Deko bis 3,1 Studs, Geländer, Trichter) _(Eigene)_
+- [ ] 284. Testspiel — Zwischen Titan-Tod und neuem Titan passiert 9 bis 10 s nichts: Aufräum- und Sammelphase mit Belohnung _(Eigene)_
+- [ ] 285. Leistung — 8192 Teile, davon 5663 in der alten Arena: parken und neu zählen _(Eigene)_
+- [ ] 286. Audio — Musik je Gebiet mit weichem Übergang (nur lizenzierte oder selbst erzeugte Dateien) _(Eigene)_
+- [ ] 287. Audio — Eigener Klang je Aktion (Schnitt, Krit, Bruch, Einsammeln, Verkauf, Kauf) mit leichter Tonhöhen-Streuung _(Eigene)_
+- [ ] 288. Audio — Umgebungsklang je Gebiet: Möwen, Ofen, Wind, Ticken _(Eigene)_
+- [ ] 289. Audio — Kauf-zu-teuer und gesperrte Knöpfe brauchen einen eigenen leisen Klang _(Eigene)_
+- [ ] 290. Audio — Titan-Ankunft und Titan-Sturz mit grossem Klang und kurzer Musikpause _(Eigene)_
+- [ ] 291. Oberfläche — Gebietskarte beim Betreten (Name, Bild, Geheimnisse gefunden) _(Eigene)_
+- [ ] 292. Oberfläche — Optionen: Grafik sparsam, Kamerastoss aus, Zeitlupe aus, Sprache, Ton getrennt _(Eigene)_
+- [ ] 293. Stil — Stil-Bibel schreiben: Farben je Gebiet, Fasen, Materialien, Umrissstärke, Schriftgrössen _(Eigene)_
+- [ ] 294. Stil — 10 feste Referenz-Standpunkte mit Vorher/Nachher _(Eigene)_
+- [ ] 295. Sicherheit — Kauf erst nach sicherem Speichern bestätigen (MonetizationService) _(Eigene)_
+- [ ] 296. Sicherheit — Geschenk darf nicht beim Käufer landen (MonetizationService) _(Eigene)_
+- [ ] 297. Stabilität — Konsolenfehler ContentId rbxassetid 203785492 finden und abstellen _(Eigene)_
+- [ ] 298. Aussen — 5 Titelbilder, 3 Symbole, Beschreibung Deutsch und Englisch vorbereiten _(Eigene)_
+- [ ] 299. Eiswerft — Gebiet bauen: Wahrzeichen Eisbrecher, Rutschbahn, Frostnebel, 3 Geheimnisse _(Eigene)_
+- [ ] 300. Wolkenfabrik — Gebiet bauen: Wahrzeichen Propellerturm, schwebende Stege mit sichtbarer Ursache, 3 Geheimnisse _(Eigene)_
+- [ ] 301. Uhrwerk-Tiefe — Gebiet bauen: Wahrzeichen Uhrenschacht, Zahnrad-Aufzüge, 3 Geheimnisse _(Eigene)_
+
+## Wirkung 2
+
+- [ ] 302. Lesbarkeit — Namenstor am eigenen Dock zeigt nur Name und „$ 0“, kein Fortschritt und kein Ziel (09_rand_90). _(Kritik)_
+- [ ] 303. Bauqualität — Die Flanschringe der Rohre sitzen schief und versetzt (07_boden_nah_grass). _(Kritik)_
+- [ ] 304. Ausrichtung — Die Dock-Bodenplatte hat vorn eine versetzte Kante, zwei Platten liegen nicht bündig (15_rand_180 Einzelbild in welt, welt/15). _(Kritik)_
+- [ ] 305. Klotz — Die Katapult-Fahne besteht aus drei gestapelten Balken am Stab (12_katapult). _(Kritik)_
+- [ ] 306. Klotz — Die Rakete auf der Nebeninsel ist ein schräg eingesteckter Zylinder mit Würfelspitze (01_dock_6). _(Kritik)_
+- [ ] 307. Effekt — Der weiße Leuchtstreifen auf dem Weg sieht wie ein Bildfehler aus und erklärt nichts (12_katapult, 01_nah_0). _(Kritik)_
+- [ ] 308. Effekt — Schornsteinrauch ist eine Kette weißer Kugeln (08_schmiede, 23_mittel_315). _(Kritik)_
+- [ ] 309. Rand — Das Geländer ist ein dünner cremefarbener Strich auf Klötzchen (06_rand_45, 18_weit_nord). _(Kritik)_
+- [ ] 310. Titan-Name — "Rost-Krake" ist ein Roboter auf zwei Beinen ohne Tentakel; stattdessen Körper oder Name anpassen (titan_front). _(Kind/Nörgler)_
+- [ ] 311. Rauch — Titan-Rauch besteht aus schwarzen Punkten wie Dreck; stattdessen weiche Wolken mit Funken (13_hud 1920x1080, titan_hinten). _(Kind/Nörgler)_
+- [ ] 312. Fensterüberdeckung — Hinter den Fenstern ragen "DEN", "HNEIDEN" und SHOP hervor; HUD beim Öffnen ausblenden (09 bis 12). _(Kind/Nörgler)_
+- [ ] 313. Großer Bildschirm — SHOP springt von links oben (Handy) nach links unten; feste Lage wählen (13_hud 844x390 gegen 1920x1080). _(Kind/Nörgler)_
+- [ ] 314. Wolken — Kleine Klumpenwolken tief über Titan und Dock sehen wie Fehlobjekte aus; höher und größer setzen (13_hud, spawn_zurueck). _(Kind/Nörgler)_
+- [ ] 315. LightingController:380-392 wertet dieselben alten Zonen aus (alle Presets sind DAY); Polling abschalten. _(Code)_
+- [ ] 316. ArtDirection _paintTerrain (:217-232) entfällt dann ebenfalls. _(Code)_
+- [ ] 317. ZoneWrecks aus diesem Ziel-Filter nehmen. _(Code)_
+- [ ] 318. DockService:1331-1337 aktualisiert alle 12 Docks jede Sekunde: nur bei Änderung. _(Code)_
+- [ ] 319. NpcHubService-Schleife (:494) und NPC-Bau bei NEW_ISLAND abschalten. _(Code)_
+- [ ] 320. TutorialController:384-430 baut pro Frame Texte; auf 5-10 Hz. _(Code)_
+- [ ] 321. SignController:90-95 macht alle 0,15 s je Schild 6 GUI-Abfragen: nur nahe Schilder, 0,3 s. _(Code)_
+- [ ] 322. WorldPerfAuditService:154-160 durchsucht 6 s nach Start die ganze Welt: auf sichtbare Ordner begrenzen. _(Code)_
+- [ ] 323. UiTheme.setLowGraphics (:75-83) schaltet beim Ausschalten auch bewusst deaktivierte Emitter ein und erfasst neue nicht: Zustand je Emitter merken. _(Code)_
+- [ ] 324. Messpunkte für Teilezahl und Ladezeit als Workspace-Attribute, je Paket vergleichen (PERF_TOTAL_PART_WARN ist schon vorhanden). _(Code)_
+- [ ] 325. Weltprüfung — Prüfskript: gewollte Randwände (65 RailWall) markieren, damit sie nicht als Fehler zählen _(Eigene)_
+- [ ] 326. Audio — Getrennte Regler Musik, Effekte, Umgebung _(Eigene)_
+- [ ] 327. Sicherheit — Überhitzung serverseitig prüfen, nicht nur im Client _(Eigene)_
+- [ ] 328. Messen — Analytics-Punkte: wo hören Spieler auf (Start, Schnitt, Verkauf, Upgrade, Titan, Gebiet 2) _(Eigene)_
+- [ ] 329. Aussen — 15 Kurzvideo-Ideen, 2-Wochen-Plan, 8 Wochen Update-Ideen _(Eigene)_
+
+## Nachträge
+
+- [ ] 330. Licht — Verkaufsstand überstrahlt aus der Nähe fast das ganze Bild: Leuchten dämpfen _(Testspiel)_
+- [ ] 331. Führung — Getragener Kern: deutlicher Pfeil zum eigenen Sockel, am Verkaufsstand erklären, warum er nicht verkauft wird _(Testspiel)_
