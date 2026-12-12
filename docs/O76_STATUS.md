@@ -118,3 +118,7 @@ Siehe `O76_MAENGEL.md`.
 - Eingebaut: ruhige Musik, Kampfmusik (Grube), Sieg-Klang, Schneiden, Teil bricht ab, Verkaufen (APM / Pro Sound Effects).
 - `tests/run_all.luau` Check 10 hat eine enge Ausnahme für genau diese sechs Creator-Store-Nummern.
 - Offen: Gehör-Probe durch den Besitzer, Lautstärken.
+
+## Paket B2 "Welt" (erste Stufe)
+- Neu: Klippen, gestufte Hügel zwischen den Docks, drei Baumarten, Felsen, Blumen, bauschige Wolken, vier Fernziele (Riesenkopf, Kran, Rakete, Zahnrad). Kran, Zahnrad und Wolken bewegen sich. Bilder: `docs/o76/b2/`.
+- Offen: Stationen als richtige Gebäude mit Bewegung, neue Docks.

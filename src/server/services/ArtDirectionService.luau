@@ -70,6 +70,9 @@ local function _recolorTitan(part: BasePart): ()
 end
 
 local function _recolor(part: BasePart): ()
+	if part:GetAttribute("KeepColor") == true then
+		return
+	end
 	local name = part.Name
 	if name == "PitFloor" then
 		part.Color = GROUND

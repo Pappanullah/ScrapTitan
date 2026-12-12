@@ -3,14 +3,13 @@
 -- Nur Optik aus einfachen Teilen; Wege, Stationen, Arena und Docks bleiben frei.
 
 local Kit = require(script.Parent:WaitForChild("StationKit"))
+local Scenery = require(script.Parent:WaitForChild("SceneryKit"))
+local Landmarks = require(script.Parent:WaitForChild("IslandLandmarks"))
 
 local IslandDecor = {}
 
 local GRASS_DARK = Color3.fromRGB(78, 146, 70)
 local GRASS_LIGHT = Color3.fromRGB(116, 186, 92)
-local LEAF = Color3.fromRGB(46, 150, 74)
-local TRUNK = Color3.fromRGB(150, 98, 58)
-local ROCK = Color3.fromRGB(196, 146, 108)
 local RUST = Color3.fromRGB(196, 92, 44)
 local TIRE = Color3.fromRGB(44, 48, 58)
 
@@ -27,13 +26,6 @@ local function _deco(parent: Instance, name: string, size: Vector3, cf: CFrame, 
 	part.CanQuery = false
 	part.CanTouch = false
 	return part
-end
-
-local function _round(part: Part): ()
-	local mesh = Instance.new("SpecialMesh")
-	mesh.MeshType = Enum.MeshType.Sphere
-	mesh.Parent = part
-	part.CanCollide = false
 end
 
 local function _ground(part: Part): ()
@@ -55,32 +47,6 @@ local function _patches(folder: Folder, top: number, radius: number, rng: Random
 				Kit.disc(folder, "GrassPatch", size, 0.1, Vector3.new(x, 0, z), top + lift, color)
 			)
 		end
-	end
-end
-
-local function _tree(folder: Folder, at: Vector3, scale: number): ()
-	local base = CFrame.new(at)
-	_deco(
-		folder,
-		"Trunk",
-		Vector3.new(1.6, 6, 1.6) * scale,
-		base * CFrame.new(0, 3 * scale, 0),
-		TRUNK
-	)
-	for i, offset in ipairs({
-		Vector3.new(0, 8, 0),
-		Vector3.new(2.2, 6.6, 0.8),
-		Vector3.new(-1.8, 6.8, -1),
-	}) do
-		local size = (if i == 1 then 7 else 4.8) * scale
-		local crown = _deco(
-			folder,
-			"Leaves",
-			Vector3.new(size, size, size),
-			base * CFrame.new(offset * scale),
-			LEAF
-		)
-		_round(crown)
 	end
 end
 
@@ -129,12 +95,40 @@ local function _neighbours(folder: Folder, radius: number, rng: Random): ()
 			rng:NextNumber(-24, 14),
 			math.sin(angle) * distance
 		)
-		local size = rng:NextNumber(18, 30)
-		local grass = Kit.disc(folder, "SmallIsland", size, 4, at, at.Y, GRASS_LIGHT)
-		local rock = Kit.disc(folder, "SmallIslandRock", size * 0.65, 12, at, at.Y - 4, ROCK)
-		grass.CanCollide = false
-		rock.CanCollide = false
-		_tree(folder, at, size / 16)
+		local size = rng:NextNumber(16, 26)
+		Scenery.islet(folder, at, size)
+		Scenery.tree(folder, at, size / 16, i)
+		Scenery.rock(folder, at + Vector3.new(size * 0.45, 0, size * 0.2), size / 22, rng)
+	end
+end
+
+-- Gestufte Huegel am Rand, genau zwischen den zwoelf Docks
+local function _hills(folder: Folder, top: number, radius: number, rng: Random): ()
+	for i = 0, 11 do
+		local angle = math.rad(i * 30 + 16)
+		local at = Vector3.new(math.cos(angle), 0, math.sin(angle)) * (radius - 15)
+		local height = if i % 3 == 0 then 3.2 else 2.2
+		Scenery.disc(folder, "Hill", 12, height, at, top + height, Scenery.GRASS_DARK)
+		Scenery.disc(folder, "HillTop", 8, height, at, top + height * 2, Scenery.GRASS_LIGHT)
+		local peak = at + Vector3.new(0, top + height * 2, 0)
+		Scenery.tree(folder, peak, rng:NextNumber(1, 1.5), i)
+		local side = CFrame.lookAt(at, Vector3.zero).RightVector
+		Scenery.rock(folder, at + side * 9 + Vector3.new(0, top + height, 0), 0.8, rng)
+	end
+end
+
+local function _meadow(folder: Folder, top: number, radius: number, rng: Random): ()
+	for i = 1, 44 do
+		local angle = rng:NextNumber(0, math.pi * 2)
+		local distance = rng:NextNumber(52, radius - 42)
+		local x, z = math.cos(angle) * distance, math.sin(angle) * distance
+		if _isFree(x, z) then
+			if i % 4 == 0 then
+				Scenery.rock(folder, Vector3.new(x, top, z), rng:NextNumber(0.5, 0.9), rng)
+			else
+				Scenery.flowers(folder, Vector3.new(x, top, z), rng)
+			end
+		end
 	end
 end
 
@@ -144,19 +138,23 @@ function IslandDecor.build(island: Folder, top: number, radius: number): ()
 	local rng = Random.new(761)
 
 	_patches(folder, top, radius, rng)
-	for i = 1, 16 do
-		local angle = math.rad(i * 22.5 + 9)
-		local distance = if i % 2 == 0 then radius - 46 else radius - 62
+	for i = 1, 20 do
+		local angle = math.rad(i * 18 + 9)
+		local distance = if i % 2 == 0 then radius - 46 else radius - 64
 		local x, z = math.cos(angle) * distance, math.sin(angle) * distance
 		if _isFree(x, z) then
-			if i % 3 == 0 then
+			if i % 5 == 0 then
 				_scrapPile(folder, Vector3.new(x, top, z), rng)
 			else
-				_tree(folder, Vector3.new(x, top, z), rng:NextNumber(0.9, 1.4))
+				Scenery.tree(folder, Vector3.new(x, top, z), rng:NextNumber(0.9, 1.4), i)
 			end
 		end
 	end
+	_hills(folder, top, radius, rng)
+	_meadow(folder, top, radius, rng)
+	Scenery.cliffs(folder, top, radius, rng)
 	_neighbours(folder, radius, rng)
+	Landmarks.build(folder, rng)
 	folder.Parent = island
 end
 

@@ -12,6 +12,7 @@ local TitanConfig = require(Shared:WaitForChild("config"):WaitForChild("TitanCon
 local Kit = require(script.Parent:WaitForChild("StationKit"))
 local HubBuilder = require(script.Parent:WaitForChild("HubBuilder"))
 local IslandDecor = require(script.Parent:WaitForChild("IslandDecor"))
+local Scenery = require(script.Parent:WaitForChild("SceneryKit"))
 
 local IslandBuilder = {}
 
@@ -46,7 +47,6 @@ local PATH = Kit.PATH
 local METAL = Kit.METAL
 local ROCK = Color3.fromRGB(196, 146, 108)
 local ROCK_DARK = Color3.fromRGB(180, 130, 96)
-local CLOUD = Color3.fromRGB(232, 244, 252)
 local MONEY = Kit.MONEY
 local OUTLINE = Kit.OUTLINE
 
@@ -145,18 +145,13 @@ end
 
 local function _buildClouds(island: Folder): ()
 	local rng = Random.new(76)
-	for i = 1, 14 do
-		local angle = (i / 14) * math.pi * 2
-		local distance = RADIUS + rng:NextNumber(20, 110)
-		local pos = Vector3.new(math.cos(angle) * distance, -45, math.sin(angle) * distance)
-		local size = Vector3.new(rng:NextNumber(60, 110), rng:NextNumber(14, 22), 50)
-		local cloud = Kit.part(island, "Cloud", size, CFrame.new(pos), CLOUD)
-		cloud.CanCollide = false
-		cloud.CanQuery = false
-		cloud.CastShadow = false
-		local mesh = Instance.new("SpecialMesh")
-		mesh.MeshType = Enum.MeshType.Sphere
-		mesh.Parent = cloud
+	for i = 1, 16 do
+		local angle = (i / 16) * math.pi * 2 + rng:NextNumber(-0.1, 0.1)
+		local high = i % 4 == 0
+		local distance = RADIUS + (if high then rng:NextNumber(230, 320) else rng:NextNumber(40, 190))
+		local y = if high then rng:NextNumber(70, 130) else rng:NextNumber(-75, -35)
+		local pos = Vector3.new(math.cos(angle) * distance, y, math.sin(angle) * distance)
+		Scenery.cloud(island, pos, rng:NextNumber(0.9, 1.7), rng)
 	end
 end
 

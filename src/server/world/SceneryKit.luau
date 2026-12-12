@@ -1,0 +1,252 @@
+--!strict
+-- O76 Paket B2: Spielzeug-Natur fuer die Insel (Baeume, Felsen, Blumen, Wolken, Klippen).
+-- Nur Optik aus einfachen Teilen.
+
+local CollectionService = game:GetService("CollectionService")
+
+local Kit = require(script.Parent:WaitForChild("StationKit"))
+
+local SceneryKit = {}
+
+SceneryKit.GRASS = Color3.fromRGB(94, 165, 82)
+SceneryKit.GRASS_DARK = Color3.fromRGB(78, 146, 70)
+SceneryKit.GRASS_LIGHT = Color3.fromRGB(128, 200, 96)
+SceneryKit.ROCK = Color3.fromRGB(196, 146, 108)
+SceneryKit.ROCK_DARK = Color3.fromRGB(164, 114, 86)
+
+local LEAF = Color3.fromRGB(46, 150, 74)
+local LEAF_LIGHT = Color3.fromRGB(88, 184, 78)
+local PINE = Color3.fromRGB(32, 126, 92)
+local TRUNK = Color3.fromRGB(150, 98, 58)
+local STONE = Color3.fromRGB(170, 178, 196)
+local STONE_DARK = Color3.fromRGB(134, 142, 164)
+local CLOUD = Color3.fromRGB(246, 251, 255)
+local FLOWERS = {
+	Color3.fromRGB(255, 214, 64),
+	Color3.fromRGB(255, 120, 170),
+	Color3.fromRGB(255, 255, 255),
+	Color3.fromRGB(150, 130, 255),
+}
+
+-- Deko: nicht anklickbar, nicht beruehrbar
+function SceneryKit.deco(
+	parent: Instance,
+	name: string,
+	size: Vector3,
+	cf: CFrame,
+	color: Color3
+): Part
+	local part = Kit.part(parent, name, size, cf, color)
+	part.CanQuery = false
+	part.CanTouch = false
+	-- ArtDirectionService soll diese Farben nicht umrechnen
+	part:SetAttribute("KeepColor", true)
+	return part
+end
+
+function SceneryKit.ball(
+	parent: Instance,
+	name: string,
+	diameter: number,
+	at: Vector3,
+	color: Color3
+): Part
+	local part = SceneryKit.deco(parent, name, Vector3.one * diameter, CFrame.new(at), color)
+	part.Shape = Enum.PartType.Ball
+	part.CanCollide = false
+	return part
+end
+
+function SceneryKit.disc(
+	parent: Instance,
+	name: string,
+	radius: number,
+	thickness: number,
+	center: Vector3,
+	top: number,
+	color: Color3
+): Part
+	local part = Kit.disc(parent, name, radius, thickness, center, top, color)
+	part.CanQuery = false
+	part.CanTouch = false
+	part:SetAttribute("KeepColor", true)
+	return part
+end
+
+-- Der Client dreht bzw. wiegt alles mit diesen Tags (SceneryController)
+function SceneryKit.spin(target: Instance, axis: Vector3): ()
+	target:SetAttribute("SpinAxis", axis)
+	CollectionService:AddTag(target, "ScenerySpin")
+end
+
+function SceneryKit.bob(target: Instance, height: number, seconds: number): ()
+	target:SetAttribute("BobHeight", height)
+	target:SetAttribute("BobSeconds", seconds)
+	CollectionService:AddTag(target, "SceneryBob")
+end
+
+local function _trunk(folder: Instance, base: CFrame, height: number, scale: number): ()
+	SceneryKit.deco(
+		folder,
+		"TrunkFoot",
+		Vector3.new(2.4, 1.4, 2.4) * scale,
+		base * CFrame.new(0, 0.7 * scale, 0),
+		TRUNK
+	)
+	SceneryKit.deco(
+		folder,
+		"Trunk",
+		Vector3.new(1.4 * scale, height, 1.4 * scale),
+		base * CFrame.new(0, height / 2, 0),
+		TRUNK
+	)
+end
+
+local function _roundTree(folder: Instance, at: Vector3, scale: number): ()
+	_trunk(folder, CFrame.new(at), 6 * scale, scale)
+	local crowns = {
+		{ Vector3.new(0, 8.4, 0), 7, LEAF },
+		{ Vector3.new(2.4, 7, 0.9), 4.8, LEAF },
+		{ Vector3.new(-2.1, 7.2, -1.1), 4.8, LEAF },
+		{ Vector3.new(-0.8, 10.6, 0.9), 4.4, LEAF_LIGHT },
+	}
+	for _, crown in crowns do
+		SceneryKit.ball(
+			folder,
+			"Leaves",
+			(crown[2] :: number) * scale,
+			at + (crown[1] :: Vector3) * scale,
+			crown[3] :: Color3
+		)
+	end
+end
+
+local function _pineTree(folder: Instance, at: Vector3, scale: number): ()
+	_trunk(folder, CFrame.new(at), 4 * scale, scale)
+	for level = 1, 4 do
+		local y = at.Y + (2.4 + level * 2.1) * scale
+		local disc = SceneryKit.disc(
+			folder,
+			"PineTier",
+			(5.2 - level * 0.95) * scale,
+			2.2 * scale,
+			at,
+			y,
+			if level % 2 == 0 then LEAF else PINE
+		)
+		disc.CanCollide = false
+	end
+	SceneryKit.ball(folder, "PineTip", 1.5 * scale, at + Vector3.new(0, 11.4 * scale, 0), LEAF_LIGHT)
+end
+
+local function _bush(folder: Instance, at: Vector3, scale: number): ()
+	SceneryKit.ball(folder, "Bush", 3.6 * scale, at + Vector3.new(0, 1.2, 0) * scale, LEAF)
+	SceneryKit.ball(folder, "Bush", 2.6 * scale, at + Vector3.new(2, 0.8, 0.6) * scale, LEAF_LIGHT)
+	SceneryKit.ball(folder, "Bush", 2.4 * scale, at + Vector3.new(-1.8, 0.7, -0.4) * scale, LEAF_LIGHT)
+end
+
+-- kind 1 = rund, 2 = Tanne, 3 = Busch
+function SceneryKit.tree(folder: Instance, at: Vector3, scale: number, kind: number): ()
+	if kind % 3 == 1 then
+		_roundTree(folder, at, scale)
+	elseif kind % 3 == 2 then
+		_pineTree(folder, at, scale)
+	else
+		_bush(folder, at, scale)
+	end
+end
+
+function SceneryKit.rock(folder: Instance, at: Vector3, scale: number, rng: Random): ()
+	for i = 1, 3 do
+		local size = Vector3.new(
+			rng:NextNumber(2.6, 4.4),
+			rng:NextNumber(2, 3.6),
+			rng:NextNumber(2.4, 4)
+		) * scale * (if i == 1 then 1.3 else 0.75)
+		local offset = if i == 1
+			then Vector3.zero
+			else Vector3.new(rng:NextNumber(-3, 3), -0.3, rng:NextNumber(-3, 3)) * scale
+		SceneryKit.deco(
+			folder,
+			"Rock",
+			size,
+			CFrame.new(at + offset + Vector3.new(0, size.Y * 0.3, 0))
+				* CFrame.Angles(
+					rng:NextNumber(-0.35, 0.35),
+					rng:NextNumber(0, math.pi),
+					rng:NextNumber(-0.35, 0.35)
+				),
+			if i == 2 then STONE_DARK else STONE
+		)
+	end
+end
+
+function SceneryKit.flowers(folder: Instance, at: Vector3, rng: Random): ()
+	local color = FLOWERS[rng:NextInteger(1, #FLOWERS)]
+	for _ = 1, 4 do
+		local pos = at + Vector3.new(rng:NextNumber(-2.5, 2.5), 0.5, rng:NextNumber(-2.5, 2.5))
+		local head = SceneryKit.ball(folder, "Flower", rng:NextNumber(0.7, 1.1), pos, color)
+		head.CastShadow = false
+	end
+end
+
+-- Bauschige Wolke aus mehreren Kugeln, wiegt sich langsam
+function SceneryKit.cloud(folder: Instance, at: Vector3, scale: number, rng: Random): ()
+	local model = Instance.new("Model")
+	model.Name = "Cloud"
+	for i, offset in
+		{
+			Vector3.new(0, 0, 0),
+			Vector3.new(13, -2, 2),
+			Vector3.new(-12, -3, -1),
+			Vector3.new(5, 5, -3),
+			Vector3.new(-5, 3, 4),
+		}
+	do
+		local size = (if i == 1 then 22 else rng:NextNumber(12, 17)) * scale
+		local puff = SceneryKit.ball(model, "Puff", size, at + offset * scale, CLOUD)
+		puff.CastShadow = false
+	end
+	model.WorldPivot = CFrame.new(at)
+	model.ModelStreamingMode = Enum.ModelStreamingMode.Persistent
+	model.Parent = folder
+	SceneryKit.bob(model, rng:NextNumber(1.5, 3.5), rng:NextNumber(9, 16))
+end
+
+-- Felsige Kante rund um die Insel: unregelmaessige Bloecke unter der Graskante
+function SceneryKit.cliffs(folder: Instance, top: number, radius: number, rng: Random): ()
+	local count = 44
+	for i = 1, count do
+		local angle = (i / count) * math.pi * 2
+		local outward = Vector3.new(math.cos(angle), 0, math.sin(angle))
+		local height = rng:NextNumber(9, 24)
+		local width = 2 * math.pi * radius / count
+		local pos = outward * (radius - rng:NextNumber(3, 6))
+		local block = SceneryKit.deco(
+			folder,
+			"Cliff",
+			Vector3.new(width * rng:NextNumber(0.8, 1.1), height, rng:NextNumber(9, 13)),
+			CFrame.lookAt(
+				pos + Vector3.new(0, top - 3 - height / 2, 0),
+				Vector3.new(0, top - 3 - height / 2, 0)
+			) * CFrame.Angles(0, rng:NextNumber(-0.18, 0.18), rng:NextNumber(-0.08, 0.08)),
+			if i % 2 == 0 then SceneryKit.ROCK else SceneryKit.ROCK_DARK
+		)
+		block.CastShadow = false
+	end
+end
+
+-- Schwebende Nebeninsel mit Grasdeckel und spitzem Felsboden
+function SceneryKit.islet(folder: Instance, at: Vector3, radius: number): ()
+	SceneryKit.disc(folder, "IsletGrass", radius, 4, at, at.Y, SceneryKit.GRASS_LIGHT)
+	local y = at.Y - 4
+	for i, factor in { 0.85, 0.6, 0.36, 0.16 } do
+		local thickness = radius * 0.28
+		local color = if i % 2 == 0 then SceneryKit.ROCK_DARK else SceneryKit.ROCK
+		local layer = SceneryKit.disc(folder, "IsletRock", radius * factor, thickness, at, y, color)
+		layer.CastShadow = false
+		y -= thickness
+	end
+end
+
+return SceneryKit
