@@ -1,8 +1,16 @@
 # O76 Status
 
 ## Jetzt
-- **Paket:** P0 fertig, P2 (Himmel und Licht) fertig. P1 offen: Handy-Prüfung.
-- **Nächster Schritt:** P3 beginnen mit Entwürfen für Insel, HUD und Shop (dir zeigen, ohne Widerspruch bauen).
+- **Paket:** P0 und P2 fertig. P3 begonnen: Entwürfe für Insel, HUD und Shop gezeigt.
+- **Nächster Schritt:** Ohne Widerspruch die Insel bauen (`src/server/world/`), zuerst Boden, Rand, Weg, Verkaufstrichter.
+- P1 offen: Handy-Prüfung.
+
+## P3-Plan (aus den Entwürfen)
+- Runde Insel, Radius ca. 170 Studs, Geländer, Wolken darunter. Titan bei 0, Verkauf bei 75, Spawn bei 100.
+- 5 Stationen: Verkauf, Schmiede, Drohnen, Sammlung, Freunde. Dazu ein Katapult, keine Kanone.
+- Ein gemeinsamer Verkaufstrichter. Docks auf einem tieferen Außenring.
+- Ferne Inseln zeigen gesperrte Zonen.
+- Shop: 4 große Upgrade-Karten, Robux in eigenem Reiter.
 
 ## So sehe ich die Welt
 - Gerätesimulator 1366×768 setzen (Edit-Modus), Play starten, `screen_capture` **ohne** Kamera-Koordinaten.
