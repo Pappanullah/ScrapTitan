@@ -179,7 +179,7 @@ local function _buildFunnel(island: Folder, onSellTouch: (BasePart) -> ()): ()
 	sign.Name = "SellSign"
 	-- feste Pixelgroesse: aus der Naehe wird das Schild nicht riesig
 	sign.Size = UDim2.fromOffset(170, 42)
-	sign.StudsOffset = Vector3.new(0, 11, 0)
+	sign.StudsOffsetWorldSpace = Vector3.new(0, 7.5, 9) -- vor dem Stand, unter der Markise
 	sign.LightInfluence = 0
 	sign.MaxDistance = 55
 	sign.Parent = pad

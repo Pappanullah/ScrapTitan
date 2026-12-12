@@ -204,6 +204,16 @@ local function _groundPosition(pos: Vector3): Vector3
 	local params = RaycastParams.new()
 	params.FilterType = Enum.RaycastFilterType.Exclude
 	params.FilterDescendantsInstances = { _getDropsFolder() }
+	-- Auf der Insel zaehlt nur deren Boden: sonst bleibt die Kanone auf dem Titan in der Luft liegen
+	local island = Workspace:FindFirstChild("ScrapIsland")
+	if island then
+		params.FilterType = Enum.RaycastFilterType.Include
+		params.FilterDescendantsInstances = { island }
+		local flat = Vector3.new(pos.X, 0, pos.Z)
+		if flat.Magnitude > 0.1 and flat.Magnitude < 17 then
+			pos = flat.Unit * 17 + Vector3.new(0, pos.Y, 0)
+		end
+	end
 	local result = Workspace:Raycast(pos + Vector3.new(0, 4, 0), Vector3.new(0, -80, 0), params)
 	if result then
 		return result.Position + Vector3.new(0, 2, 0)

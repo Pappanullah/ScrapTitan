@@ -3891,7 +3891,7 @@ function MainHud.init(
 	titanShieldPill.Position = UDim2.new(0.5, -240, 0, 80)
 	titanShieldPill.BackgroundColor3 = Color3.fromRGB(28, 16, 44)
 	titanShieldPill.BackgroundTransparency = 0.12
-	titanShieldPill.Text = "⚡ TITAN-SCHILD AKTIV (50%) — ZERSTÖRE PYLONE ODER NUTZE RAILGUNS!"
+	titanShieldPill.Text = "⚡ TITAN-SCHILD AKTIV (50%) — ZERSTÖRE DIE PYLONEN!"
 	titanShieldPill.TextColor3 = Color3.fromRGB(238, 198, 255)
 	titanShieldPill.TextScaled = false
 	titanShieldPill.TextSize = 12

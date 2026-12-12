@@ -1069,6 +1069,28 @@ function TitanSpawnerService.spawnTitan(forcedClassId: TitanConfig.TitanClassId?
 		local dressed = newLook
 			and TitanVisuals.dressBreakGroup(part, cfg.id, origin + dropOffset, classDef)
 
+		-- Die Brustluke haengt an zwei Scharnieren an der Brust, sonst schwebt sie,
+		-- sobald die Rippenplatten ab sind
+		if cfg.id == "ChestHatch_F" and dressed then
+			for _, x in { -1.8, 1.8 } do
+				local hinge = Instance.new("Part")
+				hinge.Name = "HatchHinge"
+				hinge.Size = Vector3.new(0.7, 0.7, 2.4)
+				hinge.CFrame = part.CFrame * CFrame.new(x, 0, -1.6)
+				hinge.Material = Enum.Material.Metal
+				hinge.Color = Color3.fromRGB(48, 54, 64)
+				hinge.CanCollide = false
+				hinge.CanQuery = false
+				hinge.CanTouch = false
+				hinge.Massless = true
+				hinge.Parent = part
+				local weld = Instance.new("WeldConstraint")
+				weld.Part0 = part
+				weld.Part1 = hinge
+				weld.Parent = hinge
+			end
+		end
+
 		if isCannonCfg then
 			local side = if cfg.id == "ShoulderPod_L" then "L" else "R"
 			part:SetAttribute("IsShoulderCannon", true)

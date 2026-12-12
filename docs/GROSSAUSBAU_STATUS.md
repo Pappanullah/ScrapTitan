@@ -3,24 +3,40 @@
 Auftrag: `docs/AUFTRAG_GROSSAUSBAU.md`. Zweig: `overhaul-77`. Stapel: `docs/GROSSAUSBAU_BACKLOG.md`.
 
 ## Fertig
-- Paket 0 Bestandsaufnahme:
-  - 64 Welt-Standpunkte `docs/o77/p0/welt*`, alle 13 Fenster in 6 Auflösungen `docs/o77/p0/fenster/`
-  - 15-Minuten-Testspiel (Testspieler-Skript) `docs/o77/p0/spielprotokoll.md`
-  - Weltprüfung: 2267 sichtbare Teile, 751 schweben (40 Objekte), 56 versunken, 36 Durchdringungen, 67 Flacker-Stellen, 0 Löcher
-  - Messwerte Studio PC: 8192 Teile (5663 in der alten Arena), 2560 Meshes, 2987 MB, Client geladen 0,8 s. Bildrate 15 und damit nicht belastbar (Fenster vermutlich im Hintergrund)
-  - 331 Aufgaben im Stapel
+- Paket 0 Bestandsaufnahme: Bilder `docs/o77/p0/`, Testspiel `docs/o77/p0/spielprotokoll.md`, 331 Aufgaben
+- Paket 1, sichtbar besser:
+  1. Alte unsichtbare Welt liegt geparkt in ServerStorage.LegacyWorld (Client-Teile 8192 -> rund 2550)
+  2. Dock-Kräne, Pulte, Warnleuchten und Schmelzer stehen auf den Docks
+  3. Helfer-Drohne: sichtbarer Strahl; sechs tote `Remotes.getEvent`-Aufrufe repariert
+  4. Drohnenstation und Ballons sind am Boden festgemacht
+  5. Geister-Hologramme und schwebende Bestenlisten-Figuren weg
+  6. Hügel ragen nicht mehr in die Docks
+  7. Flackern an Werkzeugkiste, Dockecken, Rasenflecken, Zahnradspeichen, Drohnengarage behoben
+  8. Schild VERKAUF vom Start aus lesbar
+  9. Titan: Brustluke hängt an Scharnieren statt zu schweben
+  10. Titan-Kanone landet am Boden statt in der Luft
+  11. Schild-Hinweis nennt keine nicht vorhandenen Railguns mehr
+  - Kampftest 36/36, Gate 25/25
+
+## Offen aus Paket 1
+- Weltprüfung: 2 Objekte "schwebend" (fliegende Drohne ohne Rotor; Deko-Inseln im Hintergrund, kommen mit Paket 2)
+- Rund 21 Flacker-Stellen, meist innerhalb der Titan-Modelle (mit den neuen Titanen, Paket 3) und im Hangar-Terminal
+- Durchdringungen an Geländerstößen, Trichter und Titan-Gelenken prüfen (bauartbedingt, noch nicht bewertet)
+- Deshalb noch NICHT nach main übernommen
 
 ## In Arbeit
-- Paket 1 (nichts schwebt, nichts ist kaputt)
+- Erste Scheibe: ein Gebiet (Schrotthafen), ein Titan, neue Oberfläche, neues Schneiden in Endqualität
 
 ## Als Nächstes
-1. Unsichtbare alte Welt parken (nach ServerStorage), Kampftest-Suche anpassen. Prüfbericht liegt vor, zweite Bestätigung offen
-2. Fehler `Remotes.getEvent` (Drohnenstrahl tot)
-3. Schwebendes und Durchdringungen, bis `tools/studio/welt_pruefung.luau` 0 meldet
-4. Danach erste Scheibe: ein Gebiet, ein Titan, neue Oberfläche, neues Schneiden
+1. Lageplan große Welt (Heimatinsel + 6 Gebiete)
+2. Stil-Bibel (Farben, Fasen, Materialien), damit alle Bauleute gleich bauen
+3. Erste Scheibe bauen, Bilder zeigen, weitermachen
 
 ## Offene Fragen an den Nutzer
 - keine
 
 ## Noch nicht gemessen
 - Bildrate und Ladezeit auf einem echten Handy
+
+## Hilfsmittel
+- `tools/studio/welt_pruefung.luau` läuft im Spiel als temporäres ModuleScript `ReplicatedStorage.TmpWeltPruefung` (vor Paketende aus dem Place entfernen)
