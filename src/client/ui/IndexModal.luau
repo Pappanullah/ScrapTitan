@@ -7,7 +7,15 @@ local Shared = ReplicatedStorage:WaitForChild("Shared")
 local MutationConfig = require(Shared:WaitForChild("config"):WaitForChild("MutationConfig"))
 local Remotes = require(Shared:WaitForChild("network"):WaitForChild("Remotes"))
 
+local FeatureFlags = require(
+	game:GetService("ReplicatedStorage")
+		:WaitForChild("Shared")
+		:WaitForChild("config")
+		:WaitForChild("FeatureFlags")
+)
 local UiTheme = require(script.Parent:WaitForChild("UiTheme"))
+
+local IndexWindow = require(script.Parent:WaitForChild("hud"):WaitForChild("IndexWindow"))
 
 local IndexModal = {}
 
@@ -149,6 +157,9 @@ local ENTRIES: { IndexEntry } = {
 }
 
 function IndexModal.create(parent: Instance)
+	if FeatureFlags.NEW_HUD then
+		return IndexWindow.create(parent, ENTRIES) :: any
+	end
 	local shell = UiTheme.createModalShell(
 		parent,
 		"SAMMELBUCH — INDEX & MEILENSTEINE",

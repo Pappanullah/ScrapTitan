@@ -1,8 +1,8 @@
 # O76 Status
 
 ## Jetzt
-- **Paket:** P6 Fenster: Shop fertig (4 Karten, Magnet als Upgrade).
-- **Nächster Schritt:** P6 Rest: Mehr-Menü, Sammelbuch, Drohnen, Einstellungen im gleichen Stil und auf Deutsch.
+- **Paket:** P6 Fenster: Shop, Mehr, Sammlung, Drohnen, Optionen sind neu.
+- **Nächster Schritt:** P6 Rest: Aufgaben, Geschenk, Stil, Skills (noch im alten Stil).
 - P1 offen: Prüfung auf echtem Handy. P3 offen: ferne gesperrte Inseln, Docks neu gestalten. P5 offen: Klang anhören.
 
 ## Muss der Besitzer selbst tun (Robux)
@@ -35,6 +35,7 @@
 ## Erledigt
 | Was | Beleg |
 |---|---|
+| P6 Teil 2: Mehr, Sammlung, Drohnen, Optionen neu; Fenster unter der Roblox-Leiste, Schliessen 51 px | `o76/p6_*_handy.jpg`; Reiter und Ton-Schalter geklickt; Gate 25/25, 36 Smoke-Flags |
 | P6 Teil 1: neuer Shop, Magnet-Upgrade | `o76/p6_shop_handy.jpg` (844x390); Magnet und Stärke per Klick gekauft; Gate 25/25, 36 Smoke-Flags |
 | P5: Münzflug, Sammel-Ton, ruhige Schwachstellen, kleine Drohne | `o76/p5_*.jpg`; Münzen im Spiel gesehen, Ton `snap.wav` je Teil gestartet; Gate 25/25, 36 Smoke-Flags |
 | P4: Teile fallen, Magnet, bunter Rucksack, sanfter erster Titan, ehrliches Startgeld | `o76/p4_*.jpg`; Tasche voll nach 9 s, verkauft nach 16 s, $374; Halten mit Maus 4 s schneidet mehrere Teile; Gate 25/25, 36 Smoke-Flags |

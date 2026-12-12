@@ -13,6 +13,7 @@ local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Remotes = require(Shared:WaitForChild("network"):WaitForChild("Remotes"))
 
 local UiTheme = require(script.Parent.Parent:WaitForChild("UiTheme"))
+local WindowKit = require(script.Parent:WaitForChild("WindowKit"))
 local FeatureFlags = require(Shared:WaitForChild("config"):WaitForChild("FeatureFlags"))
 
 local StartHud = {}
@@ -43,16 +44,13 @@ local HIDDEN_NAMES: { [string]: boolean } = {
 }
 
 local MENU_ITEMS = {
-	{ id = "Index", text = "◈ SAMMLUNG" },
-	{ id = "Quests", text = "✓ AUFGABEN" },
-	{ id = "Daily", text = "★ GESCHENK" },
-	{ id = "Style", text = "◆ STIL" },
-	{ id = "Skills", text = "⚡ SKILLS" },
+	{ id = "Index", glyph = "★", text = "Sammlung", color = UiTheme.COLORS.ACCENT_GOLD },
+	{ id = "Quests", glyph = "✓", text = "Aufgaben", color = UiTheme.COLORS.ACCENT_SUCCESS },
+	{ id = "Daily", glyph = "◆", text = "Geschenk", color = UiTheme.COLORS.ACCENT_MAGENTA },
+	{ id = "Style", glyph = "◈", text = "Stil", color = UiTheme.COLORS.ACCENT_AMBER },
+	{ id = "Skills", glyph = "⚡", text = "Skills", color = UiTheme.COLORS.ACCENT_CYAN },
+	{ id = "Invite", glyph = "⇄", text = "Freunde", color = UiTheme.COLORS.ACCENT_DANGER },
 }
--- Die Karte reist in die alten Zonen; die gibt es auf der Insel noch nicht
-if not FeatureFlags.NEW_ISLAND then
-	table.insert(MENU_ITEMS, 1, { id = "FastTravel", text = "■ KARTE" })
-end
 
 local function _shortNumber(value: number): string
 	local function withComma(n: number, suffix: string): string
@@ -151,72 +149,6 @@ local function _buildMoneyCard(screenGui: ScreenGui): ()
 	end)
 end
 
-local function _buildMenus(screenGui: ScreenGui, openWindow: (string) -> ()): ()
-	local touch = UserInputService.PreferredInput == Enum.PreferredInput.Touch
-
-	local row = Instance.new("Frame")
-	row.Name = "StartMenuRow"
-	row.BackgroundTransparency = 1
-	row.Size = UDim2.fromOffset(228, 52)
-	-- Touch: unten links liegt der Bewegungs-Stick, deshalb dort unter der Geld-Karte.
-	row.Position = if touch then UDim2.fromOffset(10, 142) else UDim2.new(0, 10, 1, -64)
-	row.Parent = screenGui
-
-	local shopBtn = _button(row, "StartShopBtn", "⚙ SHOP", UiTheme.COLORS.ACCENT_AMBER)
-	local moreBtn = _button(row, "StartMoreBtn", "◆ MEHR", UiTheme.COLORS.ACCENT_CYAN)
-	moreBtn.Position = UDim2.fromOffset(118, 0)
-
-	local menu = Instance.new("Frame")
-	menu.Name = "StartMoreMenu"
-	menu.Size = UDim2.fromOffset(252, 186)
-	menu.Position = if touch then UDim2.fromOffset(10, 202) else UDim2.new(0, 10, 1, -258)
-	menu.BackgroundColor3 = UiTheme.COLORS.BG_PANEL
-	menu.Visible = false
-	menu.ZIndex = 30
-	menu.Parent = screenGui
-	UiTheme.stylePanel(menu, UiTheme.COLORS.ACCENT_CYAN)
-
-	for index, item in ipairs(MENU_ITEMS) do
-		local btn = _button(menu, "Menu_" .. item.id, item.text, UiTheme.COLORS.BG_ELEVATED)
-		local column = (index - 1) % 2
-		local line = (index - 1) // 2
-		btn.Position = UDim2.fromOffset(8 + column * 122, 8 + line * 60)
-		btn.Size = UDim2.fromOffset(114, 52)
-		btn.TextSize = 14
-		btn.ZIndex = 31
-		btn.Activated:Connect(function()
-			menu.Visible = false
-			openWindow(item.id)
-		end)
-	end
-
-	shopBtn.Activated:Connect(function()
-		menu.Visible = false
-		openWindow("Shop")
-	end)
-	moreBtn.Activated:Connect(function()
-		menu.Visible = not menu.Visible
-	end)
-
-	local gear = _button(screenGui, "StartSettingsBtn", "⚙", UiTheme.COLORS.BG_PANEL)
-	gear.Size = UDim2.fromOffset(52, 52)
-	gear.Position = UDim2.new(1, -62, 0, 8)
-	gear.TextSize = 26
-	gear.Activated:Connect(function()
-		menu.Visible = false
-		openWindow("Settings")
-	end)
-
-	local cut = screenGui:FindFirstChild("CutButton")
-	if cut and cut:IsA("TextButton") then
-		cut.Size = UDim2.fromOffset(160, 68)
-		-- Touch: rechts unten sitzt Robloxs Sprungknopf, deshalb daneben.
-		cut.Position = if touch then UDim2.new(1, -300, 1, -82) else UDim2.new(1, -174, 1, -82)
-		cut.Text = if touch then "SCHNEIDEN" else "SCHNEIDEN [E]"
-		cut.TextSize = 19
-	end
-end
-
 local function _inviteFriends(): ()
 	local player = Players.LocalPlayer
 	task.spawn(function()
@@ -232,6 +164,75 @@ local function _inviteFriends(): ()
 end
 
 -- Stationen auf der Insel oeffnen nur Fenster auf diesem Geraet, der Server tut dabei nichts
+local function _buildMenus(screenGui: ScreenGui, openWindow: (string) -> ()): ()
+	local touch = UserInputService.PreferredInput == Enum.PreferredInput.Touch
+
+	local row = Instance.new("Frame")
+	row.Name = "StartMenuRow"
+	row.BackgroundTransparency = 1
+	row.Size = UDim2.fromOffset(228, 52)
+	-- Touch: unten links liegt der Bewegungs-Stick, deshalb dort unter der Geld-Karte.
+	row.Position = if touch then UDim2.fromOffset(10, 142) else UDim2.new(0, 10, 1, -64)
+	row.Parent = screenGui
+
+	local shopBtn = _button(row, "StartShopBtn", "⚙ SHOP", UiTheme.COLORS.ACCENT_AMBER)
+	local moreBtn = _button(row, "StartMoreBtn", "◆ MEHR", UiTheme.COLORS.ACCENT_CYAN)
+	moreBtn.Position = UDim2.fromOffset(118, 0)
+
+	-- Mehr: ein Fenster mit sechs grossen Kacheln statt einer Liste ueber dem Bewegungs-Stick
+	local more = UiTheme.createModalShell(
+		screenGui,
+		"MEHR",
+		UiTheme.COLORS.ACCENT_CYAN,
+		UDim2.fromOffset(520, 340)
+	)
+	more.body.Parent.Parent.Name = "StartMoreMenu"
+	for index, item in ipairs(MENU_ITEMS) do
+		local btn = WindowKit.button(more.body, "", item.color)
+		btn.Name = "Menu_" .. item.id
+		btn.Position = UDim2.new(((index - 1) % 3) / 3, 5, ((index - 1) // 3) / 2, 4)
+		btn.Size = UDim2.new(1 / 3, -10, 0.5, -10)
+		WindowKit.label(btn, item.glyph, 48, 14, 52)
+		WindowKit.label(btn, item.text, 22, 72, 28).TextStrokeTransparency = 0.2
+		btn.Activated:Connect(function()
+			more.setVisible(false)
+			if item.id == "Invite" then
+				_inviteFriends()
+			else
+				openWindow(item.id)
+			end
+		end)
+	end
+
+	shopBtn.Activated:Connect(function()
+		more.setVisible(false)
+		openWindow("Shop")
+	end)
+	moreBtn.Activated:Connect(function()
+		local show = not more.isVisible()
+		openWindow("None") -- schliesst alle anderen Fenster
+		more.setVisible(show)
+	end)
+
+	local gear = _button(screenGui, "StartSettingsBtn", "⚙", UiTheme.COLORS.BG_PANEL)
+	gear.Size = UDim2.fromOffset(52, 52)
+	gear.Position = UDim2.new(1, -62, 0, 8)
+	gear.TextSize = 26
+	gear.Activated:Connect(function()
+		more.setVisible(false)
+		openWindow("Settings")
+	end)
+
+	local cut = screenGui:FindFirstChild("CutButton")
+	if cut and cut:IsA("TextButton") then
+		cut.Size = UDim2.fromOffset(160, 68)
+		-- Touch: rechts unten sitzt Robloxs Sprungknopf, deshalb daneben.
+		cut.Position = if touch then UDim2.new(1, -300, 1, -82) else UDim2.new(1, -174, 1, -82)
+		cut.Text = if touch then "SCHNEIDEN" else "SCHNEIDEN [E]"
+		cut.TextSize = 19
+	end
+end
+
 local function _bindStations(openWindow: (string) -> ()): ()
 	local function attach(instance: Instance): ()
 		if not instance:IsA("BasePart") or not instance:GetAttribute("OpensWindow") then

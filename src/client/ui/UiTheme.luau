@@ -491,7 +491,16 @@ function UiTheme.createModalShell(
 	local function computeTargetScale(): number
 		local cam = workspace.CurrentCamera
 		local vp = if cam then cam.ViewportSize else Vector2.new(1920, 1080)
-		return UiTheme.computeResponsiveModalScale(root.Size.X.Offset, root.Size.Y.Offset, vp)
+		-- flache Handys: unter die Roblox-Leiste (58 px) ruecken, sonst liegen ihre Knoepfe auf dem Titel
+		local low = vp.Y < 500
+		local usable = if low then Vector2.new(vp.X, vp.Y - 34) else vp
+		-- das HUD verkleinert die ganze Oberflaeche auf Handys zusaetzlich; sonst wird das Fenster doppelt kleiner
+		local gui = root:FindFirstAncestorWhichIsA("ScreenGui")
+		local guiScale = if gui then gui:FindFirstChildOfClass("UIScale") else nil
+		local outer = if guiScale then math.max(0.5, guiScale.Scale) else 1
+		root.Position = UDim2.new(0.5, 0, 0.5, if low then math.round(28 / outer) else 0)
+		return UiTheme.computeResponsiveModalScale(root.Size.X.Offset, root.Size.Y.Offset, usable)
+			/ outer
 	end
 
 	local viewportConn: RBXScriptConnection? = nil

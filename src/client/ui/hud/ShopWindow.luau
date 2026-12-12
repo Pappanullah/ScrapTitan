@@ -13,6 +13,7 @@ local Upgrades = require(Shared:WaitForChild("config"):WaitForChild("Upgrades"))
 local Remotes = require(Shared:WaitForChild("network"):WaitForChild("Remotes"))
 
 local UiTheme = require(script.Parent.Parent:WaitForChild("UiTheme"))
+local WindowKit = require(script.Parent:WaitForChild("WindowKit"))
 local FeedbackController = require(
 	script.Parent.Parent.Parent:WaitForChild("controllers"):WaitForChild("FeedbackController")
 )
@@ -32,8 +33,8 @@ type Card = {
 	level: TextLabel,
 	values: TextLabel,
 	button: TextButton,
-	fill: Frame,
-	price: TextLabel,
+	maxed: TextLabel,
+	setPrice: (cash: number, cost: number) -> (),
 }
 
 local CARDS: { CardSpec } = {
@@ -74,71 +75,6 @@ local PASSES: { { id: string, name: string } } = {
 	{ id = "DoubleLuck", name = "2× Glück" },
 }
 
-local function _label(
-	parent: Instance,
-	text: string,
-	size: number,
-	y: number,
-	height: number
-): TextLabel
-	local label = Instance.new("TextLabel")
-	label.BackgroundTransparency = 1
-	label.Position = UDim2.fromOffset(4, y)
-	label.Size = UDim2.new(1, -8, 0, height)
-	label.Font = Enum.Font.FredokaOne
-	label.Text = text
-	label.TextSize = size
-	label.TextColor3 = UiTheme.COLORS.TEXT_MAIN
-	label.ZIndex = 35
-	label.Parent = parent
-	return label
-end
-
-local function _box(parent: Instance, color: Color3): Frame
-	local frame = Instance.new("Frame")
-	frame.BackgroundColor3 = color
-	frame.BorderSizePixel = 0
-	frame.ZIndex = 34
-	frame.Parent = parent
-	Instance.new("UICorner", frame).CornerRadius = UDim.new(0, 14)
-	return frame
-end
-
-local function _outline(target: GuiObject): ()
-	local stroke = Instance.new("UIStroke")
-	stroke.Thickness = 3
-	stroke.Color = UiTheme.COLORS.OUTLINE
-	stroke.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
-	stroke.Parent = target
-end
-
-local function _greenButton(parent: Instance): (TextButton, Frame, TextLabel)
-	local button = Instance.new("TextButton")
-	button.AutoButtonColor = false
-	button.Text = ""
-	button.BackgroundColor3 = UiTheme.COLORS.ACCENT_SUCCESS
-	button.ClipsDescendants = true
-	button.ZIndex = 35
-	button.Parent = parent
-	Instance.new("UICorner", button).CornerRadius = UDim.new(0, 14)
-	_outline(button)
-	UiTheme.addButtonJuice(button)
-
-	local fill = Instance.new("Frame")
-	fill.BackgroundColor3 = UiTheme.COLORS.ACCENT_SUCCESS
-	fill.BorderSizePixel = 0
-	fill.Size = UDim2.fromScale(0, 1)
-	fill.ZIndex = 36
-	fill.Parent = button
-	Instance.new("UICorner", fill).CornerRadius = UDim.new(0, 14)
-
-	local price = _label(button, "", 22, 0, 0)
-	price.Size = UDim2.new(1, -8, 1, 0)
-	price.TextStrokeTransparency = 0.2
-	price.ZIndex = 37
-	return button, fill, price
-end
-
 function ShopWindow.create(parent: Instance)
 	local shell = UiTheme.createModalShell(
 		parent,
@@ -169,29 +105,33 @@ function ShopWindow.create(parent: Instance)
 	local cards: { [string]: Card } = {}
 
 	for index, spec in ipairs(CARDS) do
-		local card = _box(upgradePage, UiTheme.COLORS.BG_CARD)
+		local card = WindowKit.box(upgradePage, UiTheme.COLORS.BG_CARD)
 		card.Name = "Card_" .. spec.id
 		card.Position = UDim2.new((index - 1) * 0.25, 4, 0, 0)
 		card.Size = UDim2.new(0.25, -8, 1, -4)
-		_outline(card)
+		WindowKit.outline(card)
 
-		local head = _box(card, spec.color)
+		local head = WindowKit.box(card, spec.color)
 		head.Position = UDim2.fromOffset(8, 8)
 		head.Size = UDim2.new(1, -16, 0, 96)
-		_label(head, spec.glyph, 56, 6, 60)
-		local title = _label(head, spec.name, 24, 62, 30)
+		WindowKit.label(head, spec.glyph, 56, 6, 60)
+		local title = WindowKit.label(head, spec.name, 24, 62, 30)
 		title.TextStrokeTransparency = 0.2
 
-		local level = _label(card, "", 16, 112, 20)
+		local level = WindowKit.label(card, "", 16, 112, 20)
 		level.TextColor3 = UiTheme.COLORS.TEXT_DIM
-		local values = _label(card, "", 30, 140, 40)
-		local unit = _label(card, spec.unit, 16, 182, 20)
+		local values = WindowKit.label(card, "", 30, 140, 40)
+		local unit = WindowKit.label(card, spec.unit, 16, 182, 20)
 		unit.TextColor3 = UiTheme.COLORS.TEXT_DIM
 
-		local button, fill, price = _greenButton(card)
+		local button, setPrice = WindowKit.priceButton(card)
 		button.Name = "Buy"
 		button.Position = UDim2.new(0, 8, 1, -68)
 		button.Size = UDim2.new(1, -16, 0, 60)
+		local maxed = WindowKit.label(card, "MAX", 26, 0, 0)
+		maxed.Position = button.Position
+		maxed.Size = button.Size
+		maxed.TextColor3 = UiTheme.COLORS.ACCENT_GOLD
 		button.Activated:Connect(function()
 			Remotes.get("BuyUpgrade"):FireServer(spec.id)
 		end)
@@ -201,8 +141,8 @@ function ShopWindow.create(parent: Instance)
 			level = level,
 			values = values,
 			button = button,
-			fill = fill,
-			price = price,
+			maxed = maxed,
+			setPrice = setPrice,
 		}
 	end
 
@@ -235,25 +175,14 @@ function ShopWindow.create(parent: Instance)
 				celebrate(card.root)
 			end
 			shownLevels[spec.id] = lvl
+			card.button.Visible = cost ~= nil
+			card.maxed.Visible = cost == nil
 			if not cost then
 				card.values.Text = tostring(now)
-				card.button.BackgroundColor3 = UiTheme.COLORS.ACCENT_GOLD
-				card.fill.Visible = false
-				card.price.Text = "MAX"
 				continue
 			end
 			card.values.Text = string.format("%d » %d", now, Upgrades.getValue(spec.id, lvl + 1))
-			if cash >= cost then
-				card.button.BackgroundColor3 = UiTheme.COLORS.ACCENT_SUCCESS
-				card.fill.Visible = false
-				card.price.Text = "$" .. tostring(cost)
-			else
-				-- zu teuer: bleibt farbig, der Balken zeigt wie weit man ist
-				card.button.BackgroundColor3 = UiTheme.COLORS.BG_ELEVATED
-				card.fill.Visible = true
-				card.fill.Size = UDim2.fromScale(math.clamp(cash / cost, 0, 1), 1)
-				card.price.Text = "noch $" .. tostring(cost - cash)
-			end
+			card.setPrice(cash, cost)
 		end
 	end
 
@@ -269,17 +198,19 @@ function ShopWindow.create(parent: Instance)
 
 		local player = Players.LocalPlayer
 		for index, entry in ipairs(passes) do
-			local card = _box(robuxPage, UiTheme.COLORS.BG_CARD)
+			local card = WindowKit.box(robuxPage, UiTheme.COLORS.BG_CARD)
 			card.Position = UDim2.new((index - 1) * 0.25, 4, 0, 0)
 			card.Size = UDim2.new(0.25, -8, 1, -4)
-			_outline(card)
-			local name = _label(card, entry.name, 22, 40, 80)
+			WindowKit.outline(card)
+			local name = WindowKit.label(card, entry.name, 22, 40, 80)
 			name.TextWrapped = true
-			local button, fill, price = _greenButton(card)
-			fill.Visible = false
+			local button = WindowKit.button(
+				card,
+				string.format("%d R$", entry.def.priceRobux),
+				UiTheme.COLORS.ACCENT_SUCCESS
+			)
 			button.Position = UDim2.new(0, 8, 1, -68)
 			button.Size = UDim2.new(1, -16, 0, 60)
-			price.Text = string.format("%d R$", entry.def.priceRobux)
 			button.Activated:Connect(function()
 				MarketplaceService:PromptGamePassPurchase(player, entry.def.id)
 			end)
@@ -297,7 +228,7 @@ function ShopWindow.create(parent: Instance)
 			button.ZIndex = 35
 			button.Parent = body
 			Instance.new("UICorner", button).CornerRadius = UDim.new(0, 14)
-			_outline(button)
+			WindowKit.outline(button)
 			button.Activated:Connect(function()
 				upgradePage.Visible = tab[2] == upgradePage
 				robuxPage.Visible = tab[2] == robuxPage

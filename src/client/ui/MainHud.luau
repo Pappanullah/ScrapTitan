@@ -3329,7 +3329,7 @@ function MainHud.init(
 	end
 
 	-- Inject Audio Mute Toggle into existing Settings Modal (MuteAudio attribute -> AudioEngineController)
-	do
+	if not FeatureFlags.NEW_HUD then
 		settingsModal.shell.root.Size = UDim2.fromOffset(460, 426)
 		local audioRow = UiTheme.createRarityCard(
 			settingsModal.shell.body,

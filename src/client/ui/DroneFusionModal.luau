@@ -7,7 +7,15 @@ local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Remotes = require(Shared:WaitForChild("network"):WaitForChild("Remotes"))
 local Trove = require(Shared:WaitForChild("utils"):WaitForChild("Trove"))
 
+local FeatureFlags = require(
+	game:GetService("ReplicatedStorage")
+		:WaitForChild("Shared")
+		:WaitForChild("config")
+		:WaitForChild("FeatureFlags")
+)
 local UiTheme = require(script.Parent:WaitForChild("UiTheme"))
+
+local DroneWindow = require(script.Parent:WaitForChild("hud"):WaitForChild("DroneWindow"))
 
 local DroneFusionModal = {}
 
@@ -74,6 +82,9 @@ local function _getRequestRemote(): RemoteEvent?
 end
 
 function DroneFusionModal.create(parent: Instance): { shell: UiTheme.ModalHandle, open: () -> () }
+	if FeatureFlags.NEW_HUD then
+		return DroneWindow.create(parent) :: any
+	end
 	local trove = Trove.new()
 	local shell = UiTheme.createModalShell(
 		parent,

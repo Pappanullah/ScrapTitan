@@ -179,7 +179,7 @@ local function _buildFunnel(island: Folder, onSellTouch: (BasePart) -> ()): ()
 	local sign = Instance.new("BillboardGui")
 	sign.Name = "SellSign"
 	-- feste Pixelgroesse: aus der Naehe wird das Schild nicht riesig
-	sign.Size = UDim2.fromOffset(220, 54)
+	sign.Size = UDim2.fromOffset(170, 42)
 	sign.StudsOffset = Vector3.new(0, 7, 0)
 	sign.LightInfluence = 0
 	sign.MaxDistance = 120

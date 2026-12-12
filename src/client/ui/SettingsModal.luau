@@ -6,7 +6,15 @@ local Players = game:GetService("Players")
 local controllersFolder = script.Parent.Parent:WaitForChild("controllers")
 local FeedbackController = require(controllersFolder:WaitForChild("FeedbackController"))
 local LightingController = require(controllersFolder:WaitForChild("LightingController"))
+local FeatureFlags = require(
+	game:GetService("ReplicatedStorage")
+		:WaitForChild("Shared")
+		:WaitForChild("config")
+		:WaitForChild("FeatureFlags")
+)
 local UiTheme = require(script.Parent:WaitForChild("UiTheme"))
+
+local SettingsWindow = require(script.Parent:WaitForChild("hud"):WaitForChild("SettingsWindow"))
 
 local SettingsModal = {}
 
@@ -35,6 +43,9 @@ local function _setButtonVisual(
 end
 
 function SettingsModal.create(parent: Instance)
+	if FeatureFlags.NEW_HUD then
+		return SettingsWindow.create(parent) :: any
+	end
 	local shell = UiTheme.createModalShell(
 		parent,
 		"⚙ SYSTEM-EINSTELLUNGEN",
