@@ -160,9 +160,10 @@ local function _buildFunnel(island: Folder, onSellTouch: (BasePart) -> ()): ()
 	Kit.disc(island, "FunnelBase", 8, 0.6, FUNNEL, TOP + 0.6, OUTLINE)
 	for side = 0, 3 do
 		local turn = base * CFrame.Angles(0, side * math.pi / 2, 0)
-		local wallCf = turn * CFrame.new(0, 3.4, -5.6) * CFrame.Angles(math.rad(-28), 0, 0)
-		Kit.part(island, "FunnelWall", Vector3.new(11, 5, 1.2), wallCf, MONEY).CanCollide = false
-		local rimCf = turn * CFrame.new(0, 5.7, -6.8)
+		-- niedrig halten: die Figur soll beim Verkaufen zu sehen sein
+		local wallCf = turn * CFrame.new(0, 2, -5.6) * CFrame.Angles(math.rad(-28), 0, 0)
+		Kit.part(island, "FunnelWall", Vector3.new(11, 2.6, 1.2), wallCf, MONEY).CanCollide = false
+		local rimCf = turn * CFrame.new(0, 3.1, -6.3)
 		Kit.part(island, "FunnelRim", Vector3.new(14.8, 1.2, 1.2), rimCf, PATH).CanCollide = false
 	end
 

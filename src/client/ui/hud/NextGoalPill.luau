@@ -1,0 +1,87 @@
+--!strict
+
+-- O76 Endspurt E: nach der Anleitung steht unten immer das naechste Ziel mit Fortschritt.
+
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+
+local Shared = ReplicatedStorage:WaitForChild("Shared")
+local Upgrades = require(Shared:WaitForChild("config"):WaitForChild("Upgrades"))
+local Remotes = require(Shared:WaitForChild("network"):WaitForChild("Remotes"))
+
+local UiTheme = require(script.Parent.Parent:WaitForChild("UiTheme"))
+
+local NextGoalPill = {}
+
+-- erst ab diesem Schritt ist die Anleitung fertig
+local TUTORIAL_DONE_STEP = 4
+
+local NAMES: { { id: Upgrades.UpgradeId, name: string } } = {
+	{ id = "CutterPower", name = "Stärke" },
+	{ id = "CarryCapacity", name = "Tasche" },
+	{ id = "WalkSpeed", name = "Tempo" },
+	{ id = "MagnetRadius", name = "Magnet" },
+}
+
+function NextGoalPill.init(screenGui: ScreenGui, openShop: () -> ()): ()
+	local pill = Instance.new("TextButton")
+	pill.Name = "NextGoalPill"
+	pill.AnchorPoint = Vector2.new(0.5, 1)
+	pill.Position = UDim2.new(0.5, 0, 1, -14)
+	pill.Size = UDim2.fromOffset(330, 44)
+	pill.BackgroundColor3 = UiTheme.COLORS.BG_PANEL
+	pill.AutoButtonColor = false
+	pill.Text = ""
+	pill.Visible = false
+	pill.ZIndex = 12
+	pill.Parent = screenGui
+	Instance.new("UICorner", pill).CornerRadius = UDim.new(0, 12)
+
+	local outline = Instance.new("UIStroke")
+	outline.Thickness = 2
+	outline.Color = UiTheme.COLORS.OUTLINE
+	outline.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+	outline.Parent = pill
+
+	local bar = Instance.new("Frame")
+	bar.Name = "Progress"
+	bar.BackgroundColor3 = UiTheme.COLORS.ACCENT_SUCCESS
+	bar.BorderSizePixel = 0
+	bar.Size = UDim2.fromScale(0, 1)
+	bar.ZIndex = 12
+	bar.Parent = pill
+	Instance.new("UICorner", bar).CornerRadius = UDim.new(0, 12)
+
+	local label = Instance.new("TextLabel")
+	label.BackgroundTransparency = 1
+	label.Position = UDim2.fromOffset(10, 0)
+	label.Size = UDim2.new(1, -20, 1, 0)
+	label.Font = Enum.Font.FredokaOne
+	label.TextSize = 19
+	label.TextColor3 = UiTheme.COLORS.TEXT_MAIN
+	label.TextStrokeColor3 = UiTheme.COLORS.OUTLINE
+	label.TextStrokeTransparency = 0.2
+	label.ZIndex = 13
+	label.Parent = pill
+
+	pill.Activated:Connect(openShop)
+
+	Remotes.get("StateSync").OnClientEvent:Connect(function(state: Remotes.PlayerStatePayload)
+		local bestName, bestCost = "", math.huge
+		for _, entry in NAMES do
+			local cost = Upgrades.getNextCost(entry.id, state.upgrades[entry.id] or 1)
+			if cost and cost < bestCost then
+				bestName, bestCost = entry.name, cost
+			end
+		end
+		pill.Visible = state.onboardingStep >= TUTORIAL_DONE_STEP and bestCost < math.huge
+		if not pill.Visible then
+			return
+		end
+		bar.Size = UDim2.fromScale(math.clamp(state.cash / math.max(1, bestCost), 0, 1), 1)
+		label.Text = if state.cash >= bestCost
+			then string.format("★ Kaufe jetzt: %s", bestName)
+			else string.format("Ziel: %s — noch $%d", bestName, bestCost - state.cash)
+	end)
+end
+
+return NextGoalPill

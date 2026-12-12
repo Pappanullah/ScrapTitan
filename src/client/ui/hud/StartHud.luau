@@ -14,6 +14,7 @@ local Remotes = require(Shared:WaitForChild("network"):WaitForChild("Remotes"))
 
 local UiTheme = require(script.Parent.Parent:WaitForChild("UiTheme"))
 local WindowKit = require(script.Parent:WaitForChild("WindowKit"))
+local NextGoalPill = require(script.Parent:WaitForChild("NextGoalPill"))
 local Unlocks = require(Shared:WaitForChild("config"):WaitForChild("Unlocks"))
 local FeatureFlags = require(Shared:WaitForChild("config"):WaitForChild("FeatureFlags"))
 
@@ -346,6 +347,9 @@ function StartHud.init(screenGui: ScreenGui, openWindow: (string) -> ()): ()
 
 	_buildMoneyCard(screenGui)
 	_buildMenus(screenGui, openWindow)
+	NextGoalPill.init(screenGui, function()
+		openWindow("Shop")
+	end)
 end
 
 return StartHud
