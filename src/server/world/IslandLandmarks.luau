@@ -130,7 +130,7 @@ local function _gear(folder: Instance, cf: CFrame): ()
 	local onWheel = _builder(wheel, hub)
 	for i = 0, 5 do
 		local turn = CFrame.Angles(0, 0, math.rad(i * 30))
-		onWheel("Spoke", Vector3.new(44, 6, 3), turn, if i % 2 == 0 then GOLD else Kit.ORANGE)
+		onWheel("Spoke", Vector3.new(44, 6, 3 + i * 0.05), turn, if i % 2 == 0 then GOLD else Kit.ORANGE)
 		onWheel("Tooth", Vector3.new(7, 8, 3.4), turn * CFrame.new(24, 0, 0), GOLD)
 		onWheel("Tooth", Vector3.new(7, 8, 3.4), turn * CFrame.new(-24, 0, 0), GOLD)
 	end

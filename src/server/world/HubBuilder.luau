@@ -338,7 +338,7 @@ local function _droneGarage(island: Folder, at: Vector3): ()
 		_box(
 			folder,
 			"SideWall",
-			Vector3.new(0.8, springLine, 7),
+			Vector3.new(0.8, springLine, 6.8),
 			cf * CFrame.new(side * radius, springLine / 2 + 0.4, 3.3),
 			Kit.LIGHT,
 			true

@@ -152,7 +152,9 @@ local function coplanar(a: Box, b: Box): boolean
 					local outward = n * side
 					local faceA = a.c:Dot(outward) + a.half[i]
 					local faceB = b.c:Dot(outward) + b.half[j]
-					if math.abs(faceA - faceB) < COPLANAR then
+					-- Unterseiten auf Bodenhoehe sieht niemand, dort flackert nichts
+					local onFloor = outward.Y < -0.99 and -faceA <= 1.9
+					if math.abs(faceA - faceB) < COPLANAR and not onFloor then
 						local areaOk = true
 						for k = 1, 3 do
 							if k ~= i then

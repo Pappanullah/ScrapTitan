@@ -860,7 +860,7 @@ local function _buildArena(): ()
 		local toolbox = Instance.new("Part")
 		toolbox.Name = "ToolboxProp"
 		toolbox.Size = Vector3.new(2.4, 1.3, 1.4)
-		toolbox.CFrame = dockCF * CFrame.new(-9.2, 1.35, -3.5)
+		toolbox.CFrame = dockCF * CFrame.new(-9.2, 1.35, 3) -- neben dem Kranbein, nicht darin
 		toolbox.Anchored = true
 		toolbox.Material = Enum.Material.Metal
 		toolbox.Color = Color3.fromRGB(196, 90, 50)

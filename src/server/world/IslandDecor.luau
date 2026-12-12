@@ -29,6 +29,7 @@ local function _ground(part: Part): ()
 end
 
 local function _patches(folder: Folder, top: number, radius: number, rng: Random): ()
+	local patches: { Vector3 } = {}
 	for i = 1, 22 do
 		local angle = (i / 22) * math.pi * 2 + rng:NextNumber(-0.1, 0.1)
 		local distance = rng:NextNumber(58, radius - 40)
@@ -37,9 +38,19 @@ local function _patches(folder: Folder, top: number, radius: number, rng: Random
 			local color = if i % 2 == 0 then GRASS_DARK else GRASS_LIGHT
 			local size = rng:NextNumber(8, 17)
 			local lift = 0.03 + (i % 5) * 0.012
-			_ground(
-				Kit.disc(folder, "GrassPatch", size, 0.1, Vector3.new(x, 0, z), top + lift, color)
-			)
+			-- Flecken duerfen sich nicht ueberlappen, sonst flackern sie
+			local free = true
+			for _, other in patches do
+				if (Vector2.new(x, z) - Vector2.new(other.X, other.Y)).Magnitude < (size + other.Z) / 2 then
+					free = false
+				end
+			end
+			if free then
+				table.insert(patches, Vector3.new(x, z, size))
+				_ground(
+					Kit.disc(folder, "GrassPatch", size, 0.1, Vector3.new(x, 0, z), top + lift, color)
+				)
+			end
 		end
 	end
 end

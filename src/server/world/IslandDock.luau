@@ -141,7 +141,7 @@ local function _buildTrim(ctx: Ctx): ()
 			_box(
 				ctx,
 				"TrimCorner",
-				Vector3.new(1.8, 0.35, 1.8),
+				Vector3.new(1.9, 0.35, 1.9), -- ragt ueber die Leiste, sonst flackern die Kanten
 				Vector3.new(side * 11.1, 0.175, depth * 11.1),
 				WHITE
 			)
