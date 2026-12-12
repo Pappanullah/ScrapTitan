@@ -87,6 +87,8 @@ local function _mound(
 	local part = Scenery.deco(folder, "Hill", Vector3.one * diameter, CFrame.new(center), color)
 	part.Shape = Enum.PartType.Ball
 	part.CastShadow = false
+	-- matt, sonst spiegeln die Kuppen wie Plastik
+	part.Material = Enum.Material.Grass
 	table.insert(mounds, { x = center.X, z = center.Z, y = center.Y, radius = radius })
 end
 

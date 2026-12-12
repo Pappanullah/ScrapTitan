@@ -185,9 +185,11 @@ local function _buildFunnel(island: Folder, onSellTouch: (BasePart) -> ()): ()
 
 	local label = Instance.new("TextLabel")
 	label.Size = UDim2.fromScale(1, 1)
-	label.BackgroundColor3 = OUTLINE
+	label.BackgroundColor3 = MONEY
 	label.Text = "$ VERKAUF"
-	label.TextColor3 = MONEY
+	label.TextColor3 = Color3.new(1, 1, 1)
+	label.TextStrokeColor3 = OUTLINE
+	label.TextStrokeTransparency = 0
 	label.TextScaled = true
 	label.Font = Enum.Font.GothamBlack
 	label.Parent = sign
@@ -195,6 +197,12 @@ local function _buildFunnel(island: Folder, onSellTouch: (BasePart) -> ()): ()
 	local corner = Instance.new("UICorner")
 	corner.CornerRadius = UDim.new(0.3, 0)
 	corner.Parent = label
+
+	local border = Instance.new("UIStroke")
+	border.Thickness = 3
+	border.Color = OUTLINE
+	border.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+	border.Parent = label
 end
 
 local function _placeSpawn(island: Folder): ()

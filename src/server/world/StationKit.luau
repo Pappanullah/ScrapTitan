@@ -72,9 +72,12 @@ function StationKit.sign(
 
 	local label = Instance.new("TextLabel")
 	label.Size = UDim2.fromScale(1, 1)
-	label.BackgroundColor3 = StationKit.OUTLINE
+	-- Schild in der Stationsfarbe mit dunklem Rand statt schwarzem Kasten
+	label.BackgroundColor3 = color
 	label.Text = text
-	label.TextColor3 = color
+	label.TextColor3 = Color3.new(1, 1, 1)
+	label.TextStrokeColor3 = StationKit.OUTLINE
+	label.TextStrokeTransparency = 0
 	label.TextScaled = true
 	label.Font = Enum.Font.GothamBlack
 	label.Parent = sign
@@ -82,6 +85,19 @@ function StationKit.sign(
 	local corner = Instance.new("UICorner")
 	corner.CornerRadius = UDim.new(0.3, 0)
 	corner.Parent = label
+
+	local border = Instance.new("UIStroke")
+	border.Thickness = 3
+	border.Color = StationKit.OUTLINE
+	border.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+	border.Parent = label
+
+	local inset = Instance.new("UIPadding")
+	inset.PaddingLeft = UDim.new(0.06, 0)
+	inset.PaddingRight = UDim.new(0.06, 0)
+	inset.PaddingTop = UDim.new(0.12, 0)
+	inset.PaddingBottom = UDim.new(0.12, 0)
+	inset.Parent = label
 end
 
 return StationKit

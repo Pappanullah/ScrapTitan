@@ -42,8 +42,9 @@ local function _isCovered(playerGui: PlayerGui, camera: Camera, sign: BillboardG
 	if not onScreen then
 		return false
 	end
-	local halfW = sign.Size.X.Offset / 2
-	local halfH = sign.Size.Y.Offset / 2
+	-- etwas Abstand, damit ein Schild die Anzeigen auch nicht beruehrt
+	local halfW = sign.Size.X.Offset / 2 + 8
+	local halfH = sign.Size.Y.Offset / 2 + 8
 	for _, dx in { -halfW, 0, halfW } do
 		for _, dy in { -halfH, halfH } do
 			if _isHudAt(playerGui, point.X + dx, point.Y + dy) then

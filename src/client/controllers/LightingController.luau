@@ -346,9 +346,10 @@ local MIN_BLACKOUT_FOG_END = 240
 -- O76: ein neutraler Sommertag fuer alle Zonen. Zonen unterscheiden sich durch ihre
 -- Objektfarben, nicht durch Farbfilter.
 local DAY: ZoneMoodPreset = {
-	ambient = Color3.fromRGB(104, 104, 118),
-	outdoorAmbient = Color3.fromRGB(122, 126, 142),
-	brightness = 2.1,
+	-- etwas dunklere Schattenseiten und vollere Farben: Spielzeug statt Pastell
+	ambient = Color3.fromRGB(92, 96, 122),
+	outdoorAmbient = Color3.fromRGB(108, 116, 146),
+	brightness = 2.3,
 	environmentDiffuseScale = 0.4,
 	environmentSpecularScale = 0.2,
 	atmoColor = Color3.fromRGB(189, 232, 255), -- #BDE8FF
@@ -358,11 +359,11 @@ local DAY: ZoneMoodPreset = {
 	atmoGlare = 0,
 	atmoHaze = 0.4,
 	ccTint = Color3.fromRGB(255, 255, 255),
-	ccContrast = 0.12,
-	ccSaturation = 0.12,
-	bloomIntensity = 0.08,
-	bloomSize = 12,
-	bloomThreshold = 2.4,
+	ccContrast = 0.16,
+	ccSaturation = 0.24,
+	bloomIntensity = 0.3,
+	bloomSize = 16,
+	bloomThreshold = 1.7,
 	sunRaysIntensity = 0.02,
 	sunRaysSpread = 0.6,
 }
