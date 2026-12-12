@@ -849,6 +849,9 @@ local function _spawnExpandingRing(
 end
 
 local function _triggerImpactJuiceKick(payload: Remotes.DamageNumberPayload): ()
+	if require(game:GetService("ReplicatedStorage").Shared.config.FeatureFlags).NEW_CUT then
+		return
+	end
 	-- Subtle FOV pulse (70 -> 73.5 -> 70), respecting DisableCameraShake
 	_pulseFov(IMPACT_PULSE_FOV)
 
@@ -1405,6 +1408,9 @@ local function _triggerOverchargeBreachImpact(hitPos: Vector3): ()
 end
 
 local function _handleCutVfx(payload: Remotes.CutVfxPayload): ()
+	if require(game:GetService("ReplicatedStorage").Shared.config.FeatureFlags).NEW_CUT then
+		return
+	end
 	if type(payload) ~= "table" or typeof(payload.hitPos) ~= "Vector3" then
 		return
 	end
@@ -6614,6 +6620,9 @@ end)();
 	end
 
 	local function triggerFinisherChainVfx(count: number): ()
+		if require(game:GetService("ReplicatedStorage").Shared.config.FeatureFlags).NEW_CUT then
+			return
+		end
 		local clampedCount = math.clamp(math.floor(count), 1, 5)
 
 		if not _isLowVfx() then
@@ -9087,6 +9096,9 @@ end)(); -- Overhaul 61/62: CutterBeamFx (MAX_CUTTER_BEAMS = 12)
 	end
 
 	local function _handleCutterBeamFx(payload: unknown): ()
+		if require(game:GetService("ReplicatedStorage").Shared.config.FeatureFlags).NEW_CUT then
+			return
+		end
 		if type(payload) ~= "table" then
 			return
 		end

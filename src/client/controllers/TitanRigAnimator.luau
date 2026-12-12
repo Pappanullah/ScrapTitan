@@ -9,6 +9,7 @@ local Workspace = game:GetService("Workspace")
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local TitanConfig = require(Shared:WaitForChild("config"):WaitForChild("TitanConfig"))
 local Remotes = require(Shared:WaitForChild("network"):WaitForChild("Remotes"))
+local FeatureFlags = require(Shared:WaitForChild("config"):WaitForChild("FeatureFlags"))
 
 local FeedbackController = require(script.Parent:WaitForChild("FeedbackController"))
 local AudioEngineController = require(script.Parent:WaitForChild("AudioEngineController"))
@@ -735,8 +736,8 @@ local function _spawnCannonDestroyedDebris(side: string?): ()
 
 	local light = Instance.new("PointLight")
 	light.Color = Color3.fromRGB(255, 145, 50)
-	light.Brightness = 12
-	light.Range = 42
+	light.Brightness = 3
+	light.Range = 18
 	light.Parent = flash
 
 	local twInfo = TweenInfo.new(0.42, Enum.EasingStyle.Quad, Enum.EasingDirection.Out)
@@ -1920,7 +1921,7 @@ local function _handleTitanCollapseFinisher(payload: Remotes.TitanCollapseFinish
 end
 
 local function _handleCutVfx(payload: Remotes.CutVfxPayload): ()
-	if payload.detached ~= true or _isLowVfx() then
+	if FeatureFlags.NEW_CUT or payload.detached ~= true or _isLowVfx() then
 		return
 	end
 

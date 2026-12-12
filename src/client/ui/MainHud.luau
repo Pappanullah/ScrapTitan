@@ -649,7 +649,7 @@ local function _initFinisherChainBadge(screenGui: ScreenGui, onLayoutNeeded: (()
 			else 0
 		local nextUntil = if type(untilAttr) == "number" then untilAttr else 0
 		local rem = _getRemaining(nextUntil)
-		local isActive = nextCount >= 1 and rem > 0
+		local isActive = nextCount >= 1 and rem > 0 and not FeatureFlags.NEW_CUT
 
 		local wasVisible = badge.Visible
 

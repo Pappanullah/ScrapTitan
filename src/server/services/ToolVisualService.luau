@@ -6,6 +6,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local AssetRegistry = require(Shared:WaitForChild("config"):WaitForChild("AssetRegistry"))
 local ToolTiers = require(Shared:WaitForChild("config"):WaitForChild("ToolTiers"))
+local FeatureFlags = require(Shared:WaitForChild("config"):WaitForChild("FeatureFlags"))
 
 local PlayerDataService = require(script.Parent:WaitForChild("PlayerDataService"))
 
@@ -71,6 +72,9 @@ function ToolVisualService.refreshTool(player: Player): ()
 	local existing = character:FindFirstChild("EquippedCutter")
 	if existing then
 		existing:Destroy()
+	end
+	if FeatureFlags.NEW_CUT then
+		return -- nur noch ein Werkzeug: ExoCutterVisualService
 	end
 
 	local cutterLevel = PlayerDataService.getUpgradeLevel(player, "CutterPower")

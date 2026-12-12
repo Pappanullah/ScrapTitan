@@ -22,6 +22,8 @@ local _shakeAmplitude = 0
 local _shakeEndTime = 0
 local _shakeDuration = 0.01
 local _lastKnownCash: number? = nil
+local _lastCarried = 0
+local _soldAt = 0
 local _lastKnownWeight: number? = nil
 local _wasAlarmActive = false
 local _fxGui: ScreenGui? = nil
@@ -403,6 +405,46 @@ local function _flyCoins(gui: ScreenGui, delta: number): ()
 	end
 end
 
+-- O76: grosser Stempel, wenn die Tasche geleert und bezahlt wurde
+local function _showSold(delta: number): ()
+	_soldAt = os.clock()
+	local gui = _ensureFxGui()
+	local stamp = Instance.new("TextLabel")
+	stamp.Name = "SoldStamp"
+	stamp.AnchorPoint = Vector2.new(0.5, 0.5)
+	stamp.Position = UDim2.fromScale(0.5, 0.26)
+	stamp.Size = UDim2.fromOffset(270, 86)
+	stamp.Rotation = -6
+	stamp.BackgroundColor3 = Color3.fromRGB(46, 196, 92)
+	stamp.Font = Enum.Font.FredokaOne
+	stamp.Text = string.format("VERKAUFT!\n+$%d", math.floor(delta))
+	stamp.TextSize = 30
+	stamp.TextColor3 = Color3.fromRGB(255, 255, 255)
+	stamp.ZIndex = 45
+	Instance.new("UICorner", stamp).CornerRadius = UDim.new(0, 18)
+	local border = Instance.new("UIStroke")
+	border.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+	border.Thickness = 5
+	border.Color = Color3.fromRGB(20, 24, 36)
+	border.Parent = stamp
+	local outline = Instance.new("UIStroke")
+	outline.Thickness = 2
+	outline.Color = Color3.fromRGB(20, 24, 36)
+	outline.Parent = stamp
+	local scale = Instance.new("UIScale")
+	scale.Scale = 1.8
+	scale.Parent = stamp
+	stamp.Parent = gui
+	TweenService:Create(scale, TweenInfo.new(0.22, Enum.EasingStyle.Back), { Scale = 1 }):Play()
+	task.delay(1.1, function()
+		local out = TweenService:Create(scale, TweenInfo.new(0.18), { Scale = 0 })
+		out.Completed:Once(function()
+			stamp:Destroy()
+		end)
+		out:Play()
+	end)
+end
+
 function FeedbackController.spawnCashPopup(delta: number): ()
 	if delta <= 0 then
 		return
@@ -410,6 +452,11 @@ function FeedbackController.spawnCashPopup(delta: number): ()
 	local gui = _ensureFxGui()
 	if FeatureFlags.NEW_HUD and _localPlayer:GetAttribute("LowVfxMode") ~= true then
 		_flyCoins(gui, delta)
+	end
+
+	-- beim Verkauf steht der Betrag schon gross im Stempel
+	if os.clock() - _soldAt < 0.5 then
+		return
 	end
 
 	local popup = Instance.new("TextLabel")
@@ -534,6 +581,9 @@ function FeedbackController.init(): ()
 	)
 
 	Remotes.get("CutFeedback").OnClientEvent:Connect(function(targetPart: unknown)
+		if FeatureFlags.NEW_CUT then
+			return
+		end
 		FeedbackController.playSfx("CUT_TICK")
 		FeedbackController.shake(0.16, 0.12)
 		if typeof(targetPart) == "Instance" and targetPart:IsA("BasePart") then
@@ -551,6 +601,17 @@ function FeedbackController.init(): ()
 	end)
 
 	Remotes.get("StateSync").OnClientEvent:Connect(function(payload: Remotes.PlayerStatePayload)
+		local carried = #payload.carriedItems
+		if
+			FeatureFlags.NEW_CUT
+			and _lastCarried > 0
+			and carried == 0
+			and _lastKnownCash ~= nil
+			and payload.cash > _lastKnownCash
+		then
+			_showSold(payload.cash - _lastKnownCash)
+		end
+		_lastCarried = carried
 		if _lastKnownCash ~= nil then
 			local delta = payload.cash - _lastKnownCash
 			if delta >= 15 then

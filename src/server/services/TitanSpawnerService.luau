@@ -1043,6 +1043,10 @@ function TitanSpawnerService.spawnTitan(forcedClassId: TitanConfig.TitanClassId?
 		local partMaxHp = if isCannonCfg and _currentMutator.id == "GEPANZERT"
 			then math.round(cfg.maxHp * 1.2)
 			else cfg.maxHp
+		-- O76: der kleinste Titan haelt 4-5 Treffer je Teil aus, damit man Risse sieht
+		if FeatureFlags.NEW_CUT and classDef.tier == 1 then
+			partMaxHp *= 2
+		end
 
 		local part = Instance.new("Part")
 		part.Name = cfg.id

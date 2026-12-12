@@ -95,3 +95,9 @@ Siehe `O76_MAENGEL.md`.
 3. Unten links **Mehr**, dann **Aufgaben** anklicken: geht ein Fenster auf?
 4. **Shop** öffnen und mit **X** schließen.
 5. Zum Titan laufen und **E** halten: kommt eine rote Fehlermeldung?
+
+## Großauftrag – Paket C "Schneiden und Beute" (Schalter `NEW_CUT`)
+- Neu: `CutFeelController` (Strahl, Funken, Risse, Bruch, Lichtsäule an Beute, Arm zielt per IKControl), klobiges Werkzeug, kompakter Rucksack, Stempel "VERKAUFT!".
+- Aus: alte doppelte Schneide-Effekte, Überlast-Phase (`OVERLOAD_PHASE = false`).
+- Titan Stufe 1: doppelte Teil-Leben.
+- Geprüft: selene 0/0/0, Release-Gate 25/25, Kampf-Smoke 36/36, PC- und Handy-Ansicht (844×390). Bilder in `docs/o76/c/`.

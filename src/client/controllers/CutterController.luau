@@ -159,7 +159,7 @@ local function _updateHighlight(target: BasePart?): ()
 			else (TIER_OUTLINE_COLORS[tier] or TIER_OUTLINE_COLORS[1])
 		h.OutlineColor = outlineCol
 		h.FillColor = outlineCol
-		h.FillTransparency = if pulsing then 0.55 else 0.88
+		h.FillTransparency = if FeatureFlags.NEW_CUT then 1 elseif pulsing then 0.55 else 0.88
 		h.Adornee = target
 		h.Enabled = true
 	else
@@ -362,8 +362,10 @@ function CutterController.init(): ()
 				_lastHitComboTime = now
 				_cutPulseUntil = now + 0.11
 				local inSweetspot = _heat >= SWEETSPOT_MIN and _heat <= SWEETSPOT_MAX
-				FeedbackController.impactPunch(if inSweetspot then 0.58 else 0.45)
-				FeedbackController.playComboHitSfx(_hitComboCount)
+				if not FeatureFlags.NEW_CUT then
+					FeedbackController.impactPunch(if inSweetspot then 0.58 else 0.45)
+					FeedbackController.playComboHitSfx(_hitComboCount)
+				end
 				cutRemote:FireServer(target)
 			end
 		end

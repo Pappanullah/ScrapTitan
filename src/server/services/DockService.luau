@@ -241,11 +241,14 @@ local function _handleSellTouch(dock: DockSlot, hit: BasePart): ()
 		radius = 6,
 		color = Color3.fromRGB(255, 165, 45),
 	})
-	PlayerDataService.sendToast(
-		player,
-		string.format("+$%d (%d× Schrott verkauft!)", finalCash, soldCount),
-		Color3.fromRGB(100, 255, 130)
-	)
+	-- O76: der Client zeigt selbst den Stempel "VERKAUFT!"
+	if not FeatureFlags.NEW_CUT then
+		PlayerDataService.sendToast(
+			player,
+			string.format("+$%d (%d× Schrott verkauft!)", finalCash, soldCount),
+			Color3.fromRGB(100, 255, 130)
+		)
+	end
 end
 
 local function _handleSocketPrompt(dock: DockSlot, socketIndex: number, player: Player): ()

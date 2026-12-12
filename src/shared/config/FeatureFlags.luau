@@ -23,6 +23,9 @@ local FeatureFlags = {
 	NEW_ISLAND = true,
 	-- neuer MK-Titan aus eigenen Meshes; false = altes Aussehen
 	NEW_TITAN = true,
+	-- O76 Paket C: neues Schneide-Gefuehl (ein Effekt statt fuenf, neues Werkzeug)
+	NEW_CUT = true,
+	OVERLOAD_PHASE = false,
 }
 
 return table.freeze(FeatureFlags)

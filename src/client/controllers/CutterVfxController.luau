@@ -7,6 +7,7 @@ local Workspace = game:GetService("Workspace")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Remotes = require(Shared:WaitForChild("network"):WaitForChild("Remotes"))
+local FeatureFlags = require(Shared:WaitForChild("config"):WaitForChild("FeatureFlags"))
 
 local FeedbackController = require(script.Parent:WaitForChild("FeedbackController"))
 
@@ -40,6 +41,9 @@ local function _findNozzleAttachment(player: Player): Attachment?
 end
 
 local function _spawnCutBeamAndSparks(payload: Remotes.CutVfxPayload): ()
+	if FeatureFlags.NEW_CUT then
+		return -- CutFeelController uebernimmt
+	end
 	local att0 = _findNozzleAttachment(payload.cutterPlayer)
 
 	local hitAnchor = Instance.new("Part")

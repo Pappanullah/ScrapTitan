@@ -7,6 +7,7 @@ local TweenService = game:GetService("TweenService")
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local AssetRegistry = require(Shared:WaitForChild("config"):WaitForChild("AssetRegistry"))
 local Trove = require(Shared:WaitForChild("utils"):WaitForChild("Trove"))
+local FeatureFlags = require(Shared:WaitForChild("config"):WaitForChild("FeatureFlags"))
 
 local PlayerDataService = require(script.Parent:WaitForChild("PlayerDataService"))
 
@@ -248,6 +249,105 @@ local function _cleanCharacterVisual(player: Player): ()
 	end
 end
 
+-- O76 Paket C: grosses, buntes Schneidwerkzeug. Lauf zeigt entlang des Arms nach vorn.
+local TOOL_SCALE = 1.4
+
+local function _buildChunkyCutter(model: Model, hand: BasePart, tierDef: ExoCutterTierDef): ()
+	local grip = CFrame.new(0, -0.2, 0)
+	local axis = Vector3.new(0, -1, -0.35).Unit
+	local barrel = grip * CFrame.lookAt(Vector3.zero, axis)
+	local orange = tierDef.accentColor
+	local cream = Color3.fromRGB(236, 228, 208)
+	local dark = Color3.fromRGB(44, 48, 60)
+	local plastic = Enum.Material.SmoothPlastic
+	local cylinder = CFrame.Angles(0, math.rad(90), 0)
+
+	local function add(
+		name: string,
+		size: Vector3,
+		offset: CFrame,
+		color: Color3,
+		material: Enum.Material,
+		shape: Enum.PartType?
+	): Part
+		-- groesser als die Hand, damit man das Werkzeug auf dem Handy erkennt
+		local scaled = offset.Rotation + offset.Position * TOOL_SCALE
+		return _addProceduralPart(
+			model,
+			hand,
+			name,
+			size * TOOL_SCALE,
+			barrel * scaled,
+			color,
+			material,
+			shape
+		)
+	end
+
+	add("Grip", Vector3.new(0.3, 0.3, 0.55), CFrame.new(0, 0, 0.1), dark, plastic, nil)
+	add("Body", Vector3.new(0.78, 0.72, 1.05), CFrame.new(0, 0.12, -0.62), orange, plastic, nil)
+	add("TopPlate", Vector3.new(0.5, 0.18, 0.8), CFrame.new(0, 0.56, -0.62), cream, plastic, nil)
+	add(
+		"Tank",
+		Vector3.new(0.9, 0.42, 0.42),
+		CFrame.new(0, 0.12, 0.1) * cylinder,
+		tierDef.beamColor,
+		Enum.Material.Neon,
+		Enum.PartType.Cylinder
+	)
+	add(
+		"Collar",
+		Vector3.new(0.22, 0.66, 0.66),
+		CFrame.new(0, 0.12, -1.24) * cylinder,
+		cream,
+		plastic,
+		Enum.PartType.Cylinder
+	)
+	add(
+		"Barrel",
+		Vector3.new(0.62, 0.4, 0.4),
+		CFrame.new(0, 0.12, -1.62) * cylinder,
+		dark,
+		plastic,
+		Enum.PartType.Cylinder
+	)
+	add(
+		"FinLeft",
+		Vector3.new(0.12, 0.34, 0.9),
+		CFrame.new(-0.44, 0.12, -1.55),
+		cream,
+		plastic,
+		nil
+	)
+	add(
+		"FinRight",
+		Vector3.new(0.12, 0.34, 0.9),
+		CFrame.new(0.44, 0.12, -1.55),
+		cream,
+		plastic,
+		nil
+	)
+	local tip = add(
+		"Tip",
+		Vector3.new(0.34, 0.34, 0.34),
+		CFrame.new(0, 0.12, -2.05),
+		tierDef.beamColor,
+		Enum.Material.Neon,
+		Enum.PartType.Ball
+	)
+
+	local att = Instance.new("Attachment")
+	att.Name = "CutterNozzleAttachment"
+	att.Parent = tip
+
+	local light = Instance.new("PointLight")
+	light.Name = "ExoCutterGlow"
+	light.Color = tierDef.beamColor
+	light.Range = 6
+	light.Brightness = 0.6
+	light.Parent = tip
+end
+
 function ExoCutterVisualService.refreshCutter(player: Player): ()
 	_cleanCharacterVisual(player)
 
@@ -281,6 +381,11 @@ function ExoCutterVisualService.refreshCutter(player: Player): ()
 	model:SetAttribute("ExoCutterTierName", tierDef.name)
 	model.Parent = character
 	charTrove:Add(model)
+
+	if FeatureFlags.NEW_CUT then
+		_buildChunkyCutter(model, hand, tierDef)
+		return
+	end
 
 	local baseOffset = CFrame.new(0, -0.18, -0.42)
 	local cloned =

@@ -9,6 +9,7 @@ local Shared = ReplicatedStorage:WaitForChild("Shared")
 local AssetRegistry = require(Shared:WaitForChild("config"):WaitForChild("AssetRegistry"))
 local MutationConfig = require(Shared:WaitForChild("config"):WaitForChild("MutationConfig"))
 local TitanConfig = require(Shared:WaitForChild("config"):WaitForChild("TitanConfig"))
+local FeatureFlags = require(Shared:WaitForChild("config"):WaitForChild("FeatureFlags"))
 local Remotes = require(Shared:WaitForChild("network"):WaitForChild("Remotes"))
 
 local CarryService = require(script.Parent:WaitForChild("CarryService"))
@@ -593,7 +594,13 @@ local function _step(now: number): ()
 		_trackedTitan = titan
 	end
 
+	-- O76: Ueberlast-Phase (grelles Licht, vier Banner) ist aus; Tests erzwingen sie weiterhin
 	local shouldActive = _shouldBeActive(titan)
+		and (
+			FeatureFlags.OVERLOAD_PHASE
+			or _forcedOverload
+			or Workspace:GetAttribute("ForceOverloadPhase") == true
+		)
 	if shouldActive and not _active and titan then
 		_activate(titan, now)
 		return
