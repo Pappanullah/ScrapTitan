@@ -2,7 +2,9 @@
 
 ## Next-Level-Auftrag (12.12.2026)
 - Analyse, VizzBees-Prompt, Werkzeuge: `docs/o76/next/`. Entwurf für zwei Fenster wurde im Chat gezeigt.
-- Nächster Schritt: Paket A Titan (vorher FPS messen, Studio darf nicht minimiert sein).
+- Vorschaubild (VizzBees) und 3 Symbole: `docs/o76/p8/`. Wasserzeichen bleibt; erst veröffentlichen, wenn der Titan im Spiel so aussieht.
+- Paket A: neuer MK-I-Titan als Blender-Skript `tools/titan/titan_mk1.py` (19 Module, 19448 Dreiecke). Wartet auf OK zum Hochladen zu Roblox, danach Einbau (Augen-Teile an neuen Kopf anpassen).
+- Messung vorher (Studio im Hintergrund, nicht belastbar): 15 FPS, 6867 Teile, 49 Titan-Teile, 9 Lichter, 46782 Dreiecke, 139 Zeichenaufrufe.
 - P8-Bilder folgen nach Paket A und B.
 
 ## Jetzt
