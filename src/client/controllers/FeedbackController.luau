@@ -69,7 +69,12 @@ local function _ensureFxGui(): ScreenGui
 	return gui
 end
 
-local function _playRawSfx(soundId: string, volume: number, playbackSpeed: number): ()
+local function _playRawSfx(
+	soundId: string,
+	volume: number,
+	playbackSpeed: number,
+	maxSeconds: number?
+): ()
 	if _localPlayer:GetAttribute("MuteAudio") == true then
 		return
 	end
@@ -84,7 +89,7 @@ local function _playRawSfx(soundId: string, volume: number, playbackSpeed: numbe
 	sound.Ended:Connect(function()
 		sound:Destroy()
 	end)
-	task.delay(4, function()
+	task.delay(maxSeconds or 4, function()
 		if sound.Parent then
 			sound:Destroy()
 		end
@@ -102,7 +107,7 @@ function FeedbackController.playSfx(key: Sounds.SoundKey): ()
 	local pitch = if PITCH_RANDOMIZED_KEYS[key]
 		then Overhaul72Config.randomPitch(spec.pitch)
 		else spec.pitch + _rng:NextNumber(-spec.jitter, spec.jitter)
-	_playRawSfx(spec.id, spec.volume, math.max(0.25, pitch))
+	_playRawSfx(spec.id, spec.volume, math.max(0.25, pitch), spec.maxSeconds)
 end
 
 -- Overhaul 72: Katapult-Launch-Whoosh (0.92..1.08 Pitch, MuteAudio-guarded)
@@ -171,7 +176,7 @@ function FeedbackController.playComboHitSfx(comboCount: number): ()
 	local pitch = 1.0 + t * 0.48
 	local cutSpec: Sounds.SoundSpec? = Sounds.SLOTS["CUT_TICK" :: Sounds.SoundKey]
 	local soundId = if cutSpec then cutSpec.id else "rbxasset://sounds/collide.wav"
-	_playRawSfx(soundId, 0.36, pitch)
+	_playRawSfx(soundId, 0.36, pitch, if cutSpec then cutSpec.maxSeconds else nil)
 end
 
 function FeedbackController.playOrbPickupChime(idx: number): ()

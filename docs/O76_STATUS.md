@@ -113,3 +113,8 @@ Siehe `O76_MAENGEL.md`.
 - Eigene Formen für Stufe 2–5 sind im Spiel (22 Meshes, `tools/titan/titan_extras.py`), alte Leuchtklötze entfallen.
 - Offen: Ankunft, Fall-Finale und Beute-Regen ansehen; mehr Oberflächen-Details am Grundkörper.
 - Kollaps-Kasten sitzt oben, Beute-Meldung kommt erst nach dem Fall, Ankunfts-Banner 1,6 s. Lage in der Aufnahme gesehen; der Fall selbst mit 3D-Welt noch nicht neu angesehen (Studio zeichnete die Welt nicht).
+
+## Paket F "Ton" (erste Stufe)
+- Eingebaut: ruhige Musik, Kampfmusik (Grube), Sieg-Klang, Schneiden, Teil bricht ab, Verkaufen (APM / Pro Sound Effects).
+- `tests/run_all.luau` Check 10 hat eine enge Ausnahme für genau diese sechs Creator-Store-Nummern.
+- Offen: Gehör-Probe durch den Besitzer, Lautstärken.

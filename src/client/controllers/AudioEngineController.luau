@@ -33,8 +33,8 @@ local PIT_RADIUS_STUDS = 92
 local CROSSFADE_INTERVAL_SEC = 0.4
 local CROSSFADE_TWEEN_INFO = TweenInfo.new(0.36, Enum.EasingStyle.Sine, Enum.EasingDirection.Out)
 
-local DOCK_STEM_PITCH = 0.36
-local PIT_STEM_PITCH = 0.62
+local DOCK_STEM_PITCH = 1
+local PIT_STEM_PITCH = 1
 local OVERLOAD_STEM_PITCH = 0.45
 
 local BASE_EQ_LOW_GAIN = 0
@@ -197,17 +197,16 @@ local function _updateAdaptiveMix(): ()
 	local zoneLabel = _computeZoneLabel()
 	_currentZoneLabel = zoneLabel
 
-	local inPit = _isPlayerInPit()
 	if zoneLabel == ZONE_OVERLOAD then
-		_tweenStemVolume(_dockStem, 0.02)
-		_tweenStemVolume(_pitStem, if inPit then 0.05 else 0)
-		_tweenStemVolume(_overloadStem, 0.11)
+		_tweenStemVolume(_dockStem, 0)
+		_tweenStemVolume(_pitStem, 0.3)
+		_tweenStemVolume(_overloadStem, 0.05)
 	elseif zoneLabel == ZONE_PIT then
-		_tweenStemVolume(_dockStem, 0.025)
-		_tweenStemVolume(_pitStem, 0.095)
+		_tweenStemVolume(_dockStem, 0)
+		_tweenStemVolume(_pitStem, 0.3)
 		_tweenStemVolume(_overloadStem, 0)
 	else
-		_tweenStemVolume(_dockStem, 0.075)
+		_tweenStemVolume(_dockStem, 0.25)
 		_tweenStemVolume(_pitStem, 0)
 		_tweenStemVolume(_overloadStem, 0)
 	end
@@ -513,32 +512,20 @@ local function _setupAudioMix(): ()
 		legacyAmbient:Destroy()
 	end
 
-	local dockStem = _getOrCreateStem(group, "DockPulseStem", SOUND_BASS, DOCK_STEM_PITCH)
-	if not dockStem:FindFirstChildOfClass("EqualizerSoundEffect") then
-		local dockEq = Instance.new("EqualizerSoundEffect")
-		dockEq.Name = "DockWarmEQ"
-		dockEq.LowGain = 3
-		dockEq.MidGain = -2
-		dockEq.HighGain = -6
-		dockEq.Parent = dockStem
-	end
+	local dockStem = _getOrCreateStem(
+		group,
+		"DockPulseStem",
+		AsphaltAudioAssets.resolveSoundId("MusicCalm", SOUND_BASS),
+		DOCK_STEM_PITCH
+	)
 	_dockStem = dockStem
 
-	local pitStem = _getOrCreateStem(group, "PitCombatStem", SOUND_FOOTSTEPS, PIT_STEM_PITCH)
-	if not pitStem:FindFirstChildOfClass("EqualizerSoundEffect") then
-		local pitEq = Instance.new("EqualizerSoundEffect")
-		pitEq.Name = "PitPunchEQ"
-		pitEq.LowGain = 4
-		pitEq.MidGain = 5
-		pitEq.HighGain = -4
-		pitEq.Parent = pitStem
-	end
-	if not pitStem:FindFirstChildOfClass("PitchShiftSoundEffect") then
-		local pitShift = Instance.new("PitchShiftSoundEffect")
-		pitShift.Name = "PitSubShift"
-		pitShift.Octave = 0.78
-		pitShift.Parent = pitStem
-	end
+	local pitStem = _getOrCreateStem(
+		group,
+		"PitCombatStem",
+		AsphaltAudioAssets.resolveSoundId("MusicFight", SOUND_FOOTSTEPS),
+		PIT_STEM_PITCH
+	)
 	_pitStem = pitStem
 
 	local overloadStem =
@@ -1786,6 +1773,22 @@ function AudioEngineController.init(): ()
 		_connections,
 		_localPlayer:GetAttributeChangedSignal("MuteAudio"):Connect(function()
 			_syncMuteVolume()
+		end)
+	)
+
+	-- O76: Sieg-Klang beim Zusammenbruch, Musik tritt solange zurueck
+	table.insert(
+		_connections,
+		Remotes.get("TitanCollapseFinisher").OnClientEvent:Connect(function()
+			AudioEngineController.duckAmbient(9)
+			if not _isAudioMuted() then
+				_playOneShot2DSound(
+					AsphaltAudioAssets.resolveSoundId("VictorySting", SOUND_PING),
+					0.6,
+					1,
+					10.5
+				)
+			end
 		end)
 	)
 

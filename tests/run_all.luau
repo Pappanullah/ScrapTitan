@@ -601,6 +601,17 @@ do
 		local staleHits: { string } = {}
 		local checkedCount = 0
 
+		-- O76: Audio aus dem Creator Store (nicht selbst hochgeladen). Jede Nummer wurde
+		-- in Studio geladen (TimeLength > 0). Nur fuer AsphaltAudioAssets.
+		local creatorStoreAudio: { [string]: boolean } = {
+			["rbxassetid://1839578771"] = true, -- APM: Charming View Ukulele
+			["rbxassetid://1845999518"] = true, -- APM: Action Pulse C
+			["rbxassetid://1836473422"] = true, -- APM: Victory Fanfare Sting
+			["rbxassetid://9119992532"] = true, -- Pro Sound Effects: Tesla Coil 3
+			["rbxassetid://9120256647"] = true, -- Pro Sound Effects: Trash Can Kick 9
+			["rbxassetid://9117243937"] = true, -- Pro Sound Effects: Pay Phone Dimes 7
+		}
+
 		for _, cfgPath in configPaths do
 			if not fs.isFile(cfgPath) then
 				recordFail(checkName, "Missing " .. cfgPath)
@@ -610,7 +621,8 @@ do
 			local cfgSrc = fs.readFile(cfgPath)
 			for id in string.gmatch(cfgSrc, "rbxassetid://[%w_]+") do
 				checkedCount += 1
-				if not validIds[id] then
+				local fromStore = creatorStoreAudio[id] and basename(cfgPath) == "AsphaltAudioAssets.luau"
+				if not validIds[id] and not fromStore then
 					table.insert(staleHits, string.format("%s (%s)", id, basename(cfgPath)))
 				end
 			end

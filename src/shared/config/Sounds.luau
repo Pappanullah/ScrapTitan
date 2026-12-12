@@ -26,22 +26,26 @@ export type SoundSpec = {
 	volume: number,
 	pitch: number,
 	jitter: number,
+	maxSeconds: number?,
 }
+
+local AsphaltAudioAssets = require(script.Parent:WaitForChild("AsphaltAudioAssets"))
 
 local Sounds = {}
 
 -- Eingebaute Roblox Studio/Client-Sounds (0 Asset-Permission-Fehler)
 Sounds.SLOTS = table.freeze({
 	CUT_TICK = table.freeze({
-		id = "rbxasset://sounds/collide.wav",
+		id = AsphaltAudioAssets.resolveSoundId("CutSpark", "rbxasset://sounds/collide.wav"),
 		volume = 0.3,
-		pitch = 1.8,
+		pitch = 1.1,
 		jitter = 0.12,
+		maxSeconds = 0.35,
 	}),
 	PART_DETACH = table.freeze({
-		id = "rbxasset://sounds/impact_explosion_03.mp3",
-		volume = 0.45,
-		pitch = 1.45,
+		id = AsphaltAudioAssets.resolveSoundId("PartBreak", "rbxasset://sounds/impact_explosion_03.mp3"),
+		volume = 0.6,
+		pitch = 1.05,
 		jitter = 0.08,
 	}),
 	SCRAP_PICKUP = table.freeze({
@@ -51,9 +55,9 @@ Sounds.SLOTS = table.freeze({
 		jitter = 0.1,
 	}),
 	CASH_SELL = table.freeze({
-		id = "rbxasset://sounds/electronicpingshort.wav",
-		volume = 0.5,
-		pitch = 1.35,
+		id = AsphaltAudioAssets.resolveSoundId("SellCoins", "rbxasset://sounds/electronicpingshort.wav"),
+		volume = 0.6,
+		pitch = 1.05,
 		jitter = 0.05,
 	}),
 	UPGRADE_BUY = table.freeze({

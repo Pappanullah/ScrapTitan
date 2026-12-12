@@ -14,6 +14,12 @@ export type AudioKey =
 	| "BossTelegraph"
 	| "OrbPickupChime"
 	| "HangarTierUp"
+	| "MusicCalm"
+	| "MusicFight"
+	| "VictorySting"
+	| "CutSpark"
+	| "PartBreak"
+	| "SellCoins"
 
 type SoundIdMap = {
 	VoidPull: string,
@@ -29,6 +35,12 @@ type SoundIdMap = {
 	BossTelegraph: string,
 	OrbPickupChime: string,
 	HangarTierUp: string,
+	MusicCalm: string,
+	MusicFight: string,
+	VictorySting: string,
+	CutSpark: string,
+	PartBreak: string,
+	SellCoins: string,
 }
 
 local SOUND_IDS: SoundIdMap = table.freeze({
@@ -45,6 +57,13 @@ local SOUND_IDS: SoundIdMap = table.freeze({
 	BossTelegraph = "rbxassetid://75867142472033",
 	OrbPickupChime = "rbxassetid://107251337824690",
 	HangarTierUp = "rbxassetid://90563946095266",
+	-- O76: Creator Store, APM Music und Pro Sound Effects
+	MusicCalm = "rbxassetid://1839578771",
+	MusicFight = "rbxassetid://1845999518",
+	VictorySting = "rbxassetid://1836473422",
+	CutSpark = "rbxassetid://9119992532",
+	PartBreak = "rbxassetid://9120256647",
+	SellCoins = "rbxassetid://9117243937",
 })
 
 local AsphaltAudioAssets = {
@@ -61,6 +80,12 @@ local AsphaltAudioAssets = {
 	BossTelegraph = SOUND_IDS.BossTelegraph,
 	OrbPickupChime = SOUND_IDS.OrbPickupChime,
 	HangarTierUp = SOUND_IDS.HangarTierUp,
+	MusicCalm = SOUND_IDS.MusicCalm,
+	MusicFight = SOUND_IDS.MusicFight,
+	VictorySting = SOUND_IDS.VictorySting,
+	CutSpark = SOUND_IDS.CutSpark,
+	PartBreak = SOUND_IDS.PartBreak,
+	SellCoins = SOUND_IDS.SellCoins,
 }
 
 function AsphaltAudioAssets.resolveSoundId(key: AudioKey, fallbackBuiltIn: string): string
