@@ -1226,14 +1226,66 @@ local function _applyLegBucketTransform(
 	end
 end
 
+-- O76 Endspurt B: beim Sieg kippt der ganze Titan sichtbar zur Seite um
+local FALL_SECONDS = 1.5
+local FALL_ANGLE = math.rad(84)
+
+type Fall = { model: Model, start: number, pivot: CFrame, parts: { [BasePart]: CFrame } }
+local _fall: Fall? = nil
+
+local function _startFall(model: Model): ()
+	local camera = Workspace.CurrentCamera
+	local look = if camera then camera.CFrame.LookVector else Vector3.zAxis
+	local flat = Vector3.new(look.X, 0, look.Z)
+	local axis = if flat.Magnitude > 0.1 then flat.Unit else Vector3.zAxis
+	local boxCf, size = model:GetBoundingBox()
+	local ground = Vector3.new(boxCf.Position.X, boxCf.Position.Y - size.Y / 2, boxCf.Position.Z)
+	local parts: { [BasePart]: CFrame } = {}
+	for _, child in model:GetDescendants() do
+		if child:IsA("BasePart") and child.Anchored then
+			parts[child] = child.CFrame
+		end
+	end
+	-- Kipp-Achse zeigt zur Kamera: so sieht man den Sturz von der Seite
+	_fall = {
+		model = model,
+		start = os.clock(),
+		pivot = CFrame.lookAt(ground, ground + axis),
+		parts = parts,
+	}
+end
+
+local function _stepFall(fall: Fall): ()
+	local alpha = math.clamp((os.clock() - fall.start) / FALL_SECONDS, 0, 1)
+	-- beschleunigt wie ein echter Sturz, am Ende ein kleiner Rueckprall
+	local angle = FALL_ANGLE * alpha * alpha
+	local bounce = math.clamp((os.clock() - fall.start - FALL_SECONDS) / 0.35, 0, 1)
+	angle -= math.sin(bounce * math.pi) * math.rad(5)
+	local turn = fall.pivot * CFrame.Angles(0, 0, angle) * fall.pivot:Inverse()
+	for part, base in fall.parts do
+		if part.Parent then
+			part.CFrame = turn * base
+		end
+	end
+end
+
 local function _onRenderStepped(dt: number): ()
 	local rig = _rig
 	if not rig then
+		_fall = nil
 		return
 	end
 	if not rig.model.Parent then
+		_fall = nil
 		_clearRigCache()
 		return
+	end
+	if _fall then
+		if _fall.model == rig.model then
+			_stepFall(_fall)
+			return
+		end
+		_fall = nil
 	end
 
 	local now = os.clock()
@@ -1904,7 +1956,11 @@ local function _handleTitanAnimEvent(payload: Remotes.TitanAnimEventPayload): ()
 		AudioEngineController.pulseHaptic(0.9, 0.35)
 	elseif kind == "CollapseFinisher" then
 		_isFinisherCollapsed = false
-		_updateOverloadGlow(Color3.fromRGB(255, 242, 185), 11)
+		_updateOverloadGlow(Color3.fromRGB(255, 242, 185), 4)
+		local current = _rig
+		if current and (not _fall or _fall.model ~= current.model) then
+			_startFall(current.model)
+		end
 	end
 end
 

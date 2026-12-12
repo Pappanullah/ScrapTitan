@@ -3262,47 +3262,59 @@ local function _spawnFinisherChainDetonation(
 	local folder = _ensureVfxFolder()
 	local fieryColor = Color3.fromRGB(255, 118, 36):Lerp(accentColor, 0.25)
 
-	-- Expanding fiery neon blast sphere + PointLight
-	local blast = Instance.new("Part")
-	blast.Name = "FinisherChainBlast"
-	blast.Shape = Enum.PartType.Ball
-	blast.Material = Enum.Material.Neon
-	blast.Color = Color3.fromRGB(255, 230, 140)
-	blast.Anchored = true
-	blast.CanCollide = false
-	blast.CanQuery = false
-	blast.CastShadow = false
-	blast.Transparency = 0.04
-	blast.Size = Vector3.new(2.4, 2.4, 2.4)
-	blast.Position = pos
-	blast.Parent = folder
-	_trackFinisherPart(blast)
+	-- O76: nichts Deckendes vor dem Titanen, nur Funken und Staub an den Fuessen
+	local lowVfx = _isLowVfx()
+	local feet = Vector3.new(
+		pos.X + spec.offset.X * 0.6 + _rng:NextNumber(-3, 3),
+		pos.Y - spec.offset.Y - 0.2,
+		pos.Z + _rng:NextNumber(-7, 7)
+	)
 
-	local blastLight = Instance.new("PointLight")
-	blastLight.Name = "FinisherBlastLight"
-	blastLight.Color = fieryColor
-	blastLight.Brightness = 14
-	blastLight.Range = 44
-	blastLight.Parent = blast
+	local puff = Instance.new("Part")
+	puff.Name = "FinisherFootPuff"
+	puff.Size = Vector3.new(3, 0.2, 3)
+	puff.Position = feet
+	puff.Anchored = true
+	puff.CanCollide = false
+	puff.CanQuery = false
+	puff.CastShadow = false
+	puff.Transparency = 1
+	puff.Parent = folder
+	_trackFinisherPart(puff)
 
-	local blastInfo = TweenInfo.new(0.42, Enum.EasingStyle.Quad, Enum.EasingDirection.Out)
-	_trackFinisherTween(TweenService:Create(blastLight, blastInfo, {
-		Brightness = 0,
-		Range = 6,
-	})):Play()
-	local blastTween = _trackFinisherTween(TweenService:Create(blast, blastInfo, {
-		Size = Vector3.new(spec.blastDiameter, spec.blastDiameter, spec.blastDiameter),
-		Color = fieryColor,
-		Transparency = 1,
-	}))
-	blastTween:Play()
-	blastTween.Completed:Connect(function()
-		if blast.Parent then
-			blast:Destroy()
+	local dust = Instance.new("ParticleEmitter")
+	dust.Name = "FinisherFootDust"
+	dust.Texture = "rbxasset://textures/particles/smoke_main.dds"
+	dust.Color = ColorSequence.new(Color3.fromRGB(176, 160, 138))
+	dust.Size = NumberSequence.new(2, 5.5)
+	dust.Transparency = NumberSequence.new(0.45, 1)
+	dust.Lifetime = NumberRange.new(0.5, 0.9)
+	dust.Speed = NumberRange.new(6, 14)
+	dust.SpreadAngle = Vector2.new(80, 80)
+	dust.Rate = 0
+	dust.Parent = puff
+	dust:Emit(if lowVfx then 3 else math.floor(spec.blastDiameter * 0.5))
+
+	local sparks = Instance.new("ParticleEmitter")
+	sparks.Name = "FinisherFootSparks"
+	sparks.Color = ColorSequence.new(Color3.fromRGB(255, 232, 140), fieryColor)
+	sparks.LightEmission = 1
+	sparks.Size = NumberSequence.new(0.5, 0.05)
+	sparks.Lifetime = NumberRange.new(0.35, 0.7)
+	sparks.Speed = NumberRange.new(16, 34)
+	sparks.SpreadAngle = Vector2.new(65, 65)
+	sparks.Acceleration = Vector3.new(0, -40, 0)
+	sparks.Rate = 0
+	sparks.Parent = puff
+	sparks:Emit(if lowVfx then 5 else 16)
+
+	task.delay(1.2, function()
+		if puff.Parent then
+			puff:Destroy()
 		end
 	end)
 
-	-- Shockwave ring tilted slightly around detonation point
+	-- Flacher Bodenring
 	local ring = Instance.new("Part")
 	ring.Name = "FinisherChainRing"
 	ring.Shape = Enum.PartType.Cylinder
@@ -3312,16 +3324,15 @@ local function _spawnFinisherChainDetonation(
 	ring.CanCollide = false
 	ring.CanQuery = false
 	ring.CastShadow = false
-	ring.Transparency = 0.1
-	ring.Size = Vector3.new(0.38, 3.2, 3.2)
-	ring.CFrame = CFrame.new(pos)
-		* CFrame.Angles(_rng:NextNumber(-0.32, 0.32), _rng:NextNumber(0, math.pi * 2), math.rad(90))
+	ring.Transparency = 0.55
+	ring.Size = Vector3.new(0.12, 3.2, 3.2)
+	ring.CFrame = CFrame.new(feet) * CFrame.Angles(0, 0, math.rad(90))
 	ring.Parent = folder
 	_trackFinisherPart(ring)
 
 	local ringInfo = TweenInfo.new(0.46, Enum.EasingStyle.Quad, Enum.EasingDirection.Out)
 	local ringTween = _trackFinisherTween(TweenService:Create(ring, ringInfo, {
-		Size = Vector3.new(0.16, spec.ringDiameter, spec.ringDiameter),
+		Size = Vector3.new(0.08, spec.ringDiameter * 0.7, spec.ringDiameter * 0.7),
 		Transparency = 1,
 	}))
 	ringTween:Play()
@@ -3332,12 +3343,12 @@ local function _spawnFinisherChainDetonation(
 	end)
 
 	-- Pooled tumbling scorched debris shards (respects MAX_DEBRIS_SHARDS & LowVfxMode)
-	if not _isLowVfx() then
-		for _ = 1, 5 do
+	if not lowVfx then
+		for _ = 1, 3 do
 			if _activeDebrisCount >= MAX_DEBRIS_SHARDS then
 				break
 			end
-			_spawnScorchedDebrisShard(pos, accentColor)
+			_spawnScorchedDebrisShard(feet + Vector3.new(0, 0.6, 0), accentColor)
 		end
 	end
 
@@ -3356,7 +3367,7 @@ end
 
 local function _spawnFinisherAftermathFinale(basePos: Vector3, accentColor: Color3): ()
 	local folder = _ensureVfxFolder()
-	local floorPos = basePos + Vector3.new(0, 0.25, 0)
+	local floorPos = basePos + Vector3.new(0, -0.2, 0)
 	local goldAmber = Color3.fromRGB(255, 198, 65):Lerp(accentColor, 0.15)
 	local targetDiameter = FINISHER_FINAL_RING_RADIUS * 2
 
@@ -3370,8 +3381,8 @@ local function _spawnFinisherAftermathFinale(basePos: Vector3, accentColor: Colo
 	finalRing.CanCollide = false
 	finalRing.CanQuery = false
 	finalRing.CastShadow = false
-	finalRing.Transparency = 0.06
-	finalRing.Size = Vector3.new(0.6, 8, 8)
+	finalRing.Transparency = 0.55
+	finalRing.Size = Vector3.new(0.14, 8, 8)
 	finalRing.CFrame = CFrame.new(floorPos) * CFrame.Angles(0, 0, math.rad(90))
 	finalRing.Parent = folder
 	_trackFinisherPart(finalRing)
@@ -3379,8 +3390,8 @@ local function _spawnFinisherAftermathFinale(basePos: Vector3, accentColor: Colo
 	local ringLight = Instance.new("PointLight")
 	ringLight.Name = "FinisherFinalLight"
 	ringLight.Color = goldAmber
-	ringLight.Brightness = 16
-	ringLight.Range = 60
+	ringLight.Brightness = 3
+	ringLight.Range = 30
 	ringLight.Parent = finalRing
 
 	local ringInfo = TweenInfo.new(0.6, Enum.EasingStyle.Quad, Enum.EasingDirection.Out)
@@ -3389,7 +3400,7 @@ local function _spawnFinisherAftermathFinale(basePos: Vector3, accentColor: Colo
 		Range = 8,
 	})):Play()
 	local ringTween = _trackFinisherTween(TweenService:Create(finalRing, ringInfo, {
-		Size = Vector3.new(0.18, targetDiameter, targetDiameter),
+		Size = Vector3.new(0.08, targetDiameter, targetDiameter),
 		Transparency = 1,
 	}))
 	ringTween:Play()
@@ -3481,8 +3492,8 @@ local function _spawnExecutionShockwaveRing(
 	ring.CanCollide = false
 	ring.CanQuery = false
 	ring.CastShadow = false
-	ring.Transparency = 0.05
-	ring.Size = Vector3.new(0.36, startDiameter, startDiameter)
+	ring.Transparency = 0.55
+	ring.Size = Vector3.new(0.12, startDiameter, startDiameter)
 	ring.CFrame = CFrame.new(position) * CFrame.Angles(0, 0, math.rad(90))
 	ring.Parent = folder
 	_trackFinisherPart(ring)
@@ -3490,8 +3501,8 @@ local function _spawnExecutionShockwaveRing(
 	local ringLight = Instance.new("PointLight")
 	ringLight.Name = "ExecutionShockwaveLight"
 	ringLight.Color = startColor
-	ringLight.Brightness = 10
-	ringLight.Range = 36
+	ringLight.Brightness = 3
+	ringLight.Range = 24
 	ringLight.Parent = ring
 
 	local released = false
@@ -3513,7 +3524,7 @@ local function _spawnExecutionShockwaveRing(
 	})):Play()
 
 	local ringTween = _trackFinisherTween(TweenService:Create(ring, ringInfo, {
-		Size = Vector3.new(0.14, endDiameter, endDiameter),
+		Size = Vector3.new(0.08, endDiameter, endDiameter),
 		Color = endColor,
 		Transparency = 1,
 	}))
@@ -3595,40 +3606,31 @@ local function _handleTitanCollapseFinisher(payload: Remotes.TitanCollapseFinish
 		end
 	end
 
-	-- Stage 1 — Anticipation (0.0-0.5s): Contracting neon implosion sphere + FOV sweep 70 -> 61
-	local implosionPos = basePos + Vector3.new(0, 11, 0)
-	local implosionSphere = Instance.new("Part")
-	implosionSphere.Name = "FinisherImplosionSphere"
-	implosionSphere.Shape = Enum.PartType.Ball
-	implosionSphere.Material = Enum.Material.Neon
-	implosionSphere.Color = Color3.fromRGB(255, 240, 175):Lerp(accentColor, 0.25)
-	implosionSphere.Anchored = true
-	implosionSphere.CanCollide = false
-	implosionSphere.CanQuery = false
-	implosionSphere.CastShadow = false
-	implosionSphere.Transparency = 0.28
-	implosionSphere.Size = Vector3.new(14, 14, 14)
-	implosionSphere.Position = implosionPos
-	implosionSphere.Parent = folder
-	_trackFinisherPart(implosionSphere)
+	-- O76: TitanStateSync(active=false) kommt direkt danach und darf den Finisher nicht abraeumen
+	(CombatVfxController :: any)._finisherBusyUntil = os.clock() + 2.9
 
-	local implosionLight = Instance.new("PointLight")
-	implosionLight.Name = "FinisherImplosionLight"
-	implosionLight.Color = Color3.fromRGB(255, 225, 130)
-	implosionLight.Brightness = 14
-	implosionLight.Range = 48
-	implosionLight.Parent = implosionSphere
+	-- Stage 1 — Anticipation (0.0-0.5s): zusammenziehender Bodenring + FOV sweep 70 -> 61
+	local chargeRing = Instance.new("Part")
+	chargeRing.Name = "FinisherChargeRing"
+	chargeRing.Shape = Enum.PartType.Cylinder
+	chargeRing.Material = Enum.Material.Neon
+	chargeRing.Color = Color3.fromRGB(255, 240, 175):Lerp(accentColor, 0.25)
+	chargeRing.Anchored = true
+	chargeRing.CanCollide = false
+	chargeRing.CanQuery = false
+	chargeRing.CastShadow = false
+	chargeRing.Transparency = 0.85
+	chargeRing.Size = Vector3.new(0.1, 44, 44)
+	chargeRing.CFrame = CFrame.new(basePos + Vector3.new(0, -0.3, 0))
+		* CFrame.Angles(0, 0, math.rad(90))
+	chargeRing.Parent = folder
+	_trackFinisherPart(chargeRing)
 
 	local shrinkInfo = TweenInfo.new(0.5, Enum.EasingStyle.Quad, Enum.EasingDirection.In)
-	_trackFinisherTween(TweenService:Create(implosionLight, shrinkInfo, {
-		Brightness = 22,
-		Range = 22,
+	_trackFinisherTween(TweenService:Create(chargeRing, shrinkInfo, {
+		Size = Vector3.new(0.1, 10, 10),
+		Transparency = 0.45,
 	})):Play()
-	local shrinkTween = _trackFinisherTween(TweenService:Create(implosionSphere, shrinkInfo, {
-		Size = Vector3.new(1.5, 1.5, 1.5),
-		Transparency = 0.02,
-	}))
-	shrinkTween:Play()
 
 	if shakeAllowed then
 		local camera = Workspace.CurrentCamera
@@ -3650,13 +3652,13 @@ local function _handleTitanCollapseFinisher(payload: Remotes.TitanCollapseFinish
 		end
 	end
 
-	-- 0.06s (or 0.07s on StaggerExecution) micro-hitstop FOV snap at t = 0.5s + implosion sphere removal
+	-- 0.06s (or 0.07s on StaggerExecution) micro-hitstop FOV snap at t = 0.5s + charge ring removal
 	task.delay(0.5, function()
 		if _finisherToken ~= token then
 			return
 		end
-		if implosionSphere.Parent then
-			implosionSphere:Destroy()
+		if chargeRing.Parent then
+			chargeRing:Destroy()
 		end
 		if isStaggerExecution then
 			local ringPos = basePos + Vector3.new(0, 0.35, 0)
@@ -7226,7 +7228,10 @@ local function _resetTitanCombatVfx(): ()
 
 	_aerialTrailToken += 1
 	_cleanupAerialTrail()
-	_cleanupFinisherVfx(true)
+	local busyUntil = (CombatVfxController :: any)._finisherBusyUntil
+	if type(busyUntil) ~= "number" or os.clock() >= busyUntil then
+		_cleanupFinisherVfx(true)
+	end
 
 	if _geyserPulseConn then
 		_geyserPulseConn:Disconnect()
@@ -9956,8 +9961,8 @@ end)(); -- Overhaul 63/64 IIFE 2: TitanCollapseFx (MAX_COLLAPSE_SHOCKWAVES = 4)
 		root: Folder,
 		ringOuter: Part,
 		ringInner: Part,
-		dome: Part,
-		column: Part,
+		sparkAnchor: Part,
+		beams: { Part },
 		sparks: ParticleEmitter,
 	}
 
@@ -9979,6 +9984,7 @@ end)(); -- Overhaul 63/64 IIFE 2: TitanCollapseFx (MAX_COLLAPSE_SHOCKWAVES = 4)
 		ringOuter.Anchored = true
 		ringOuter.CanCollide = false
 		ringOuter.CanQuery = false
+		ringOuter.CastShadow = false
 		ringOuter.Parent = root
 
 		local ringInner = Instance.new("Part")
@@ -9989,27 +9995,34 @@ end)(); -- Overhaul 63/64 IIFE 2: TitanCollapseFx (MAX_COLLAPSE_SHOCKWAVES = 4)
 		ringInner.Anchored = true
 		ringInner.CanCollide = false
 		ringInner.CanQuery = false
+		ringInner.CastShadow = false
 		ringInner.Parent = root
 
-		local dome = Instance.new("Part")
-		dome.Name = "EnergyDome"
-		dome.Shape = Enum.PartType.Ball
-		dome.Material = Enum.Material.Neon
-		dome.Color = CYAN_COL
-		dome.Anchored = true
-		dome.CanCollide = false
-		dome.CanQuery = false
-		dome.Parent = root
+		local sparkAnchor = Instance.new("Part")
+		sparkAnchor.Name = "SparkAnchor"
+		sparkAnchor.Size = Vector3.new(14, 0.2, 14)
+		sparkAnchor.Transparency = 1
+		sparkAnchor.Anchored = true
+		sparkAnchor.CanCollide = false
+		sparkAnchor.CanQuery = false
+		sparkAnchor.CastShadow = false
+		sparkAnchor.Parent = root
 
-		local column = Instance.new("Part")
-		column.Name = "SupernovaColumn"
-		column.Shape = Enum.PartType.Cylinder
-		column.Material = Enum.Material.Neon
-		column.Color = GOLD_COL
-		column.Anchored = true
-		column.CanCollide = false
-		column.CanQuery = false
-		column.Parent = root
+		-- duenne Lichtstrahlen HINTER dem Titanen
+		local beams: { Part } = {}
+		for i = 1, 3 do
+			local beam = Instance.new("Part")
+			beam.Name = "RearBeam_" .. tostring(i)
+			beam.Shape = Enum.PartType.Cylinder
+			beam.Material = Enum.Material.Neon
+			beam.Color = GOLD_COL
+			beam.Anchored = true
+			beam.CanCollide = false
+			beam.CanQuery = false
+			beam.CastShadow = false
+			beam.Parent = root
+			beams[i] = beam
+		end
 
 		local sparks = Instance.new("ParticleEmitter")
 		sparks.Name = "CollapseSparks"
@@ -10017,9 +10030,11 @@ end)(); -- Overhaul 63/64 IIFE 2: TitanCollapseFx (MAX_COLLAPSE_SHOCKWAVES = 4)
 		sparks.Size = NumberSequence.new(0.85, 0.1)
 		sparks.Lifetime = NumberRange.new(0.8, 1.6)
 		sparks.Speed = NumberRange.new(26, 62)
-		sparks.SpreadAngle = Vector2.new(180, 180)
+		sparks.SpreadAngle = Vector2.new(75, 75)
+		sparks.Acceleration = Vector3.new(0, -50, 0)
+		sparks.LightEmission = 1
 		sparks.Rate = 0
-		sparks.Parent = dome
+		sparks.Parent = sparkAnchor
 
 		return {
 			active = false,
@@ -10030,8 +10045,8 @@ end)(); -- Overhaul 63/64 IIFE 2: TitanCollapseFx (MAX_COLLAPSE_SHOCKWAVES = 4)
 			root = root,
 			ringOuter = ringOuter,
 			ringInner = ringInner,
-			dome = dome,
-			column = column,
+			sparkAnchor = sparkAnchor,
+			beams = beams,
 			sparks = sparks,
 		}
 	end
@@ -10067,33 +10082,26 @@ end)(); -- Overhaul 63/64 IIFE 2: TitanCollapseFx (MAX_COLLAPSE_SHOCKWAVES = 4)
 					local maxDiam = 84 + entry.tier * 12
 
 					local outerDiam = 6 + ease * maxDiam
-					entry.ringOuter.Size = Vector3.new(0.9, outerDiam, outerDiam)
-					entry.ringOuter.CFrame = CFrame.new(entry.position + Vector3.new(0, 0.6, 0))
+					entry.ringOuter.Size = Vector3.new(0.14, outerDiam, outerDiam)
+					entry.ringOuter.CFrame = CFrame.new(entry.position + Vector3.new(0, -0.35, 0))
 						* UPRIGHT_ROT
-					entry.ringOuter.Transparency = 0.15 + alpha * 0.85
+					entry.ringOuter.Transparency = 0.55 + alpha * 0.45
 
 					local innerAlpha = math.clamp((alpha - 0.12) / 0.88, 0, 1)
 					local innerEase = 1 - math.pow(1 - innerAlpha, 2)
 					local innerDiam = 4 + innerEase * (maxDiam * 0.72)
-					entry.ringInner.Size = Vector3.new(0.7, innerDiam, innerDiam)
-					entry.ringInner.CFrame = CFrame.new(entry.position + Vector3.new(0, 1.4, 0))
+					entry.ringInner.Size = Vector3.new(0.1, innerDiam, innerDiam)
+					entry.ringInner.CFrame = CFrame.new(entry.position + Vector3.new(0, -0.15, 0))
 						* UPRIGHT_ROT
 					entry.ringInner.Transparency = if innerAlpha <= 0
 						then 1
-						else 0.2 + innerAlpha * 0.8
+						else 0.6 + innerAlpha * 0.4
 
-					local domeDiam = 5 + ease * (if lowVfx then 34 else 52)
-					entry.dome.Size = Vector3.new(domeDiam, domeDiam, domeDiam)
-					entry.dome.Position = entry.position
-					entry.dome.Transparency = 0.28 + alpha * 0.72
-
-					local colHeight = 190
-					local colDiam = (1 - alpha * 0.65) * (if lowVfx then 6 else 11)
-					entry.column.Size = Vector3.new(colHeight, colDiam, colDiam)
-					entry.column.CFrame = CFrame.new(
-						entry.position + Vector3.new(0, colHeight * 0.5, 0)
-					) * UPRIGHT_ROT
-					entry.column.Transparency = 0.2 + alpha * 0.8
+					for _, beam in ipairs(entry.beams) do
+						local width = (1 - alpha * 0.65) * 1.1
+						beam.Size = Vector3.new(beam.Size.X, width, width)
+						beam.Transparency = if lowVfx then 1 else 0.45 + alpha * 0.55
+					end
 				end
 			end
 		end
@@ -10122,8 +10130,22 @@ end)(); -- Overhaul 63/64 IIFE 2: TitanCollapseFx (MAX_COLLAPSE_SHOCKWAVES = 4)
 		entry.tier = tier
 		entry.accent = accent
 		entry.ringOuter.Color = accent
-		entry.dome.Color = CYAN_COL
-		entry.column.Color = GOLD_COL
+		entry.sparkAnchor.Position = pos
+
+		-- "hinten" aus Sicht der Kamera, damit nichts vor dem Titanen steht
+		local camera = Workspace.CurrentCamera
+		local look = if camera then camera.CFrame.LookVector else Vector3.new(0, 0, -1)
+		local flat = Vector3.new(look.X, 0, look.Z)
+		local back = if flat.Magnitude > 0.05 then flat.Unit else Vector3.new(0, 0, -1)
+		local side = Vector3.new(-back.Z, 0, back.X)
+		for i, beam in ipairs(entry.beams) do
+			local height = if i == 2 then 80 else 55
+			beam.Size = Vector3.new(height, 1.1, 1.1)
+			beam.Transparency = 1
+			beam.CFrame = CFrame.new(
+				pos + back * 18 + side * ((i - 2) * 12) + Vector3.new(0, height * 0.5, 0)
+			) * UPRIGHT_ROT
+		end
 		entry.root.Parent = _ensureVfxFolder()
 
 		if not lowVfx then
@@ -11023,6 +11045,229 @@ end)(); -- Overhaul 72 IIFE: CatapultLaunchFx (FOV-Kick + Whoosh; Speedlines lau
 				FeedbackController.impactPunch(1.2)
 				FeedbackController.playSfx("TITAN_IMPACT")
 			end)
+		end
+	end)
+end)();
+
+(function(): ()
+	local MAX_LOOT_RAIN = 24
+	local LOW_VFX_LOOT = 8
+	local RAIN_DELAY = 2.4
+	local RAIN_LIFETIME = 5.2
+	local FADE_SECONDS = 0.6
+	local MAGNET_AGE = 2.2
+	local GRAVITY = 70
+	local PEDESTAL_RADIUS = 28
+	local PEDESTAL_TOP = 1.3
+	local FLOOR_TOP = 0.75
+	local FLAT = CFrame.Angles(0, 0, math.rad(90))
+	local TitanConfigRain = require(Shared:WaitForChild("config"):WaitForChild("TitanConfig"))
+
+	type LootBit = {
+		part: Part,
+		size: Vector3,
+		isCoin: boolean,
+		active: boolean,
+		age: number,
+		position: Vector3,
+		velocity: Vector3,
+		spin: Vector3,
+		angle: Vector3,
+	}
+
+	local pool: { LootBit } = {}
+	local folder: Folder? = nil
+	local stepConn: RBXScriptConnection? = nil
+	local rainToken = 0
+
+	local function getFolder(): Folder
+		local current = folder
+		if current and current.Parent then
+			return current
+		end
+		local created = Instance.new("Folder")
+		created.Name = "TitanLootRain"
+		created.Parent = _ensureVfxFolder()
+		folder = created
+		return created
+	end
+
+	local function getBit(index: number): LootBit
+		local bit = pool[index]
+		if bit then
+			return bit
+		end
+		-- zwei von drei sind Muenzen, der Rest bunte Schrottstuecke
+		local isCoin = index % 3 ~= 0
+		local part = Instance.new("Part")
+		part.Name = "LootRainBit_" .. tostring(index)
+		part.Anchored = true
+		part.CanCollide = false
+		part.CanQuery = false
+		part.CanTouch = false
+		part.CastShadow = false
+		local size: Vector3
+		if isCoin then
+			part.Shape = Enum.PartType.Cylinder
+			part.Material = Enum.Material.Neon
+			part.Color = Color3.fromRGB(255, 200, 40)
+			size = Vector3.new(0.5, 2.6, 2.6)
+		else
+			part.Material = Enum.Material.SmoothPlastic
+			local colors = {
+				Color3.fromRGB(0, 215, 255),
+				Color3.fromRGB(255, 80, 190),
+				Color3.fromRGB(110, 235, 80),
+				Color3.fromRGB(255, 135, 40),
+			}
+			part.Color = colors[(index // 3 - 1) % #colors + 1]
+			size = Vector3.new(1.7, 1, 1.4)
+		end
+		part.Size = size
+		local created: LootBit = {
+			part = part,
+			size = size,
+			isCoin = isCoin,
+			active = false,
+			age = 0,
+			position = Vector3.zero,
+			velocity = Vector3.zero,
+			spin = Vector3.zero,
+			angle = Vector3.zero,
+		}
+		pool[index] = created
+		return created
+	end
+
+	local function stop(): ()
+		if stepConn then
+			stepConn:Disconnect()
+			stepConn = nil
+		end
+		for _, bit in ipairs(pool) do
+			bit.active = false
+			bit.part.Parent = nil
+		end
+	end
+
+	local function step(dt: number): ()
+		local anyActive = false
+		local delta = math.min(dt, 1 / 20)
+		for _, bit in ipairs(pool) do
+			if not bit.active then
+				continue
+			end
+			bit.age += delta
+			-- negatives Alter = wartet noch auf seinen Einsatz
+			if bit.age < 0 then
+				anyActive = true
+				continue
+			end
+			if bit.age >= RAIN_LIFETIME then
+				bit.active = false
+				bit.part.Parent = nil
+				continue
+			end
+			anyActive = true
+			if not bit.part.Parent then
+				bit.part.Parent = getFolder()
+			end
+
+			-- nach kurzem Liegen fliegt die Beute zur eigenen Figur
+			local character = _localPlayer.Character
+			local root = if character then character:FindFirstChild("HumanoidRootPart") else nil
+			if bit.age >= MAGNET_AGE and root and root:IsA("BasePart") then
+				local offset = root.Position - bit.position
+				local travel = (40 + (bit.age - MAGNET_AGE) * 160) * delta
+				if offset.Magnitude <= math.max(travel, 2) then
+					bit.active = false
+					bit.part.Parent = nil
+					continue
+				end
+				bit.position += offset.Unit * travel
+				bit.angle += bit.spin * delta
+				bit.part.CFrame = CFrame.new(bit.position)
+					* CFrame.Angles(bit.angle.X, bit.angle.Y, bit.angle.Z)
+				continue
+			end
+
+			local velocity = bit.velocity - Vector3.new(0, GRAVITY * delta, 0)
+			local position = bit.position + velocity * delta
+			local center = TitanConfigRain.PIT_CENTER
+			local radius = Vector2.new(position.X - center.X, position.Z - center.Z).Magnitude
+			local floorY = if radius < PEDESTAL_RADIUS then PEDESTAL_TOP else FLOOR_TOP
+			local restY = floorY + (if bit.isCoin then 0.2 else 0.4)
+			local resting = false
+			if position.Y <= restY and velocity.Y < 0 then
+				position = Vector3.new(position.X, restY, position.Z)
+				if velocity.Y > -8 then
+					velocity = Vector3.zero
+					resting = true
+				else
+					velocity = Vector3.new(velocity.X * 0.7, -velocity.Y * 0.5, velocity.Z * 0.7)
+				end
+			end
+			bit.velocity = velocity
+			bit.position = position
+
+			local rotation: CFrame
+			if resting then
+				rotation = CFrame.Angles(0, bit.angle.Y, 0)
+				if bit.isCoin then
+					rotation *= FLAT
+				end
+			else
+				bit.angle += bit.spin * delta
+				rotation = CFrame.Angles(bit.angle.X, bit.angle.Y, bit.angle.Z)
+			end
+			bit.part.CFrame = CFrame.new(position) * rotation
+
+			local fade = math.clamp((RAIN_LIFETIME - bit.age) / FADE_SECONDS, 0, 1)
+			bit.part.Size = bit.size * math.max(0.05, fade)
+		end
+		if not anyActive then
+			stop()
+		end
+	end
+
+	local function startRain(): ()
+		stop()
+		local count = if _isLowVfx() then LOW_VFX_LOOT else MAX_LOOT_RAIN
+		local center = TitanConfigRain.PIT_CENTER
+		for index = 1, count do
+			local bit = getBit(index)
+			local angle = (index / count) * math.pi * 2 + _rng:NextNumber(-0.2, 0.2)
+			local radius = _rng:NextNumber(6, 24)
+			local outward = Vector3.new(math.cos(angle), 0, math.sin(angle))
+			bit.active = true
+			bit.age = -_rng:NextNumber(0, 1.2)
+			bit.position = center + outward * radius + Vector3.new(0, _rng:NextNumber(20, 34), 0)
+			bit.velocity = outward * _rng:NextNumber(1, 7)
+				+ Vector3.new(0, _rng:NextNumber(-4, 8), 0)
+			bit.angle = Vector3.new(0, _rng:NextNumber(0, math.pi * 2), 0)
+			bit.spin =
+				Vector3.new(_rng:NextNumber(-9, 9), _rng:NextNumber(-9, 9), _rng:NextNumber(-9, 9))
+		end
+		FeedbackController.playSfx("CASH_SELL")
+		stepConn = RunService.Heartbeat:Connect(step)
+	end
+
+	task.spawn(function()
+		Remotes.get("TitanCollapseFinisher").OnClientEvent:Connect(function()
+			rainToken += 1
+			local token = rainToken
+			task.delay(RAIN_DELAY, function()
+				if token == rainToken then
+					startRain()
+				end
+			end)
+		end)
+	end)
+
+	Players.PlayerRemoving:Connect(function(player: Player)
+		if player == _localPlayer then
+			rainToken += 1
+			stop()
 		end
 	end)
 end)()

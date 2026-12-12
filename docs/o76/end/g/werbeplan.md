@@ -14,7 +14,7 @@ Zerlege einen RIESEN-Schrottroboter mitten auf der Insel!
 ■ Trag sie in deiner Tasche zum Stand und verkaufe sie
 ◈ Verbessere in der Schmiede Cutter, Tasche, Tempo und Magnet
 ■ Dein eigenes Dock wächst mit
-★ Titanen in 5 Größen
+★ 5 verschiedene Titanen
 ★ Sammelbuch, Drohnen und ein tägliches Geschenk
 ⇄ Spiel mit Freunden und bekomm mehr Geld
 
@@ -29,7 +29,7 @@ Cut apart a GIANT scrap robot in the middle of the island!
 ■ Carry them in your bag to the stall and sell them for cash
 ◈ Upgrade cutter, bag, speed and magnet at the smithy
 ■ Your own dock grows with you
-★ Titans in 5 sizes
+★ 5 different Titans
 ★ Collection book, drones and a daily gift
 ⇄ Play with friends and earn a cash bonus
 
@@ -50,7 +50,7 @@ Alle Videos: hochkant, 10 bis 15 Sekunden, nur echte Aufnahmen aus dem Spiel. De
 | 4 | Geteiltes Bild: links schwacher Cutter, rechts ausgebauter Cutter, gleiches Teil | "Level 1 vs upgraded" | Beide Schnitte bis zum Ende zeigen. Nur den echten Unterschied, nicht beschleunigen |
 | 5 | Dock am Anfang, sehr kurz und von oben | "My dock on day 1" | Harter Schnitt: dasselbe Dock ausgebaut, einmal rundherum |
 | 6 | Zwei oder mehr Spieler schneiden gleichzeitig am Titan | "Better with friends" | Teile verkaufen, den Freunde-Bonus auf dem Bildschirm zeigen |
-| 7 | Zwei Titanen verschiedener Größe nacheinander, gleicher Kamerawinkel | "Small Titan... then THIS" | Ein paar Schnitte am großen Titan |
+| 7 | Zwei verschiedene Titanen nacheinander, gleicher Kamerawinkel | "Small Titan... then THIS" | Ein paar Schnitte am großen Titan |
 | 8 | Sammelbuch ist offen, man sieht noch leere Plätze | "Can you find them all?" | Ein Teil abschneiden, danach den Eintrag im Buch zeigen |
 | 9 | Die Drohne fliegt neben der Spielfigur | "I got a drone" | Zeigen, was die Drohne im Spiel wirklich tut |
 | 10 | Figur steht auf dem Katapult und fliegt los | "Fastest way to the Titan" | Landung, sofort losschneiden |

@@ -689,7 +689,7 @@ function FeedbackController.init(): ()
 		ring.CanQuery = false
 		ring.Material = Enum.Material.Neon
 		ring.Color = payload.accentColor
-		ring.Transparency = 0.25
+		ring.Transparency = 0.65
 		ring.Parent = Workspace
 
 		local dust = Instance.new("ParticleEmitter")
@@ -704,7 +704,7 @@ function FeedbackController.init(): ()
 		local t = TweenService:Create(
 			ring,
 			TweenInfo.new(0.75, Enum.EasingStyle.Quad, Enum.EasingDirection.Out),
-			{ Size = Vector3.new(0.4, 95, 95), Transparency = 1 }
+			{ Size = Vector3.new(0.4, 70, 70), Transparency = 1 }
 		)
 		t:Play()
 		t.Completed:Connect(function()

@@ -9,6 +9,7 @@ local Workspace = game:GetService("Workspace")
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Remotes = require(Shared:WaitForChild("network"):WaitForChild("Remotes"))
 local FeatureFlags = require(Shared:WaitForChild("config"):WaitForChild("FeatureFlags"))
+local TitanConfig = require(Shared:WaitForChild("config"):WaitForChild("TitanConfig"))
 local FeedbackController = require(script.Parent:WaitForChild("FeedbackController"))
 
 local BossCinematicController = {}
@@ -19,6 +20,12 @@ local INTRO_IN_SECONDS = 0.32
 local INTRO_OUT_SECONDS = 0.36
 local DEFAULT_FOV = 70
 local INTRO_ZOOM_FOV = 63
+local TITAN_FALL_SECONDS = 0.95
+local SHADOW_WARNING_SECONDS = 3
+local SHADOW_TIMEOUT_SECONDS = 8
+local SHADOW_Y = 1.45
+local MAX_DUST_PUFFS = 20
+local LOW_VFX_DUST_PUFFS = 8
 
 local _localPlayer = Players.LocalPlayer
 local _initialized = false
@@ -32,6 +39,11 @@ local _activeBeams: { Beam } = {}
 local _activeAttachments: { Attachment } = {}
 local _synergyHeartbeat: RBXScriptConnection? = nil
 local _synergyMembers: { [Player]: boolean } = {}
+
+local _arrivalShadow: Part? = nil
+local _arrivalShadowTween: Tween? = nil
+local _arrivalToken = 0
+local _dustPuffs: { Part } = {}
 
 local function _ensureIntroGui(): ScreenGui
 	if _introGui and _introGui.Parent then
@@ -289,7 +301,8 @@ local function _handleBossIntro(payload: Remotes.BossIntroPayload): ()
 		if token ~= _introToken or not container.Parent then
 			return
 		end
-		local outInfo = TweenInfo.new(INTRO_OUT_SECONDS, Enum.EasingStyle.Quad, Enum.EasingDirection.In)
+		local outInfo =
+			TweenInfo.new(INTRO_OUT_SECONDS, Enum.EasingStyle.Quad, Enum.EasingDirection.In)
 		TweenService:Create(topBar, outInfo, {
 			Position = UDim2.fromOffset(0, -LETTERBOX_HEIGHT),
 			BackgroundTransparency = 1,
@@ -410,8 +423,13 @@ local function _handleCoopSynergyState(payload: Remotes.CoopSynergyPayload): ()
 		local pulseWidth = 0.42 + 0.12 * math.sin(elapsed * 6.5)
 		local anyInvalid = false
 		for _, beam in ipairs(_activeBeams) do
-			if not beam.Parent or not beam.Attachment0 or not beam.Attachment1
-				or not beam.Attachment0.Parent or not beam.Attachment1.Parent then
+			if
+				not beam.Parent
+				or not beam.Attachment0
+				or not beam.Attachment1
+				or not beam.Attachment0.Parent
+				or not beam.Attachment1.Parent
+			then
 				anyInvalid = true
 				break
 			end
@@ -422,6 +440,130 @@ local function _handleCoopSynergyState(payload: Remotes.CoopSynergyPayload): ()
 			_clearSynergyBeams()
 		end
 	end)
+end
+
+local function _clearArrivalShadow(): ()
+	_arrivalToken += 1
+	if _arrivalShadowTween then
+		_arrivalShadowTween:Cancel()
+		_arrivalShadowTween = nil
+	end
+	if _arrivalShadow then
+		_arrivalShadow:Destroy()
+		_arrivalShadow = nil
+	end
+end
+
+local function _makeFloorPart(name: string): Part
+	local part = Instance.new("Part")
+	part.Name = name
+	part.Anchored = true
+	part.CanCollide = false
+	part.CanQuery = false
+	part.CanTouch = false
+	part.CastShadow = false
+	return part
+end
+
+-- Wachsender Schatten in der Grube: "da kommt was von oben"
+local function _startArrivalShadow(growSeconds: number): ()
+	if _arrivalShadow then
+		return
+	end
+	_clearArrivalShadow()
+	local token = _arrivalToken
+	local center = TitanConfig.PIT_CENTER
+
+	local shadow = _makeFloorPart("TitanArrivalShadow")
+	shadow.Shape = Enum.PartType.Cylinder
+	shadow.Material = Enum.Material.SmoothPlastic
+	shadow.Color = Color3.new(0, 0, 0)
+	shadow.Transparency = 0.85
+	shadow.Size = Vector3.new(0.12, 6, 6)
+	shadow.CFrame = CFrame.new(center.X, SHADOW_Y, center.Z) * CFrame.Angles(0, 0, math.rad(90))
+	shadow.Parent = Workspace
+	_arrivalShadow = shadow
+
+	local tween = TweenService:Create(
+		shadow,
+		TweenInfo.new(growSeconds, Enum.EasingStyle.Quad, Enum.EasingDirection.In),
+		{ Size = Vector3.new(0.12, 44, 44), Transparency = 0.3 }
+	)
+	_arrivalShadowTween = tween
+	tween:Play()
+
+	-- Sicherheitsnetz, falls nie ein Einschlag gemeldet wird
+	task.delay(SHADOW_TIMEOUT_SECONDS, function()
+		if token == _arrivalToken then
+			_clearArrivalShadow()
+		end
+	end)
+end
+
+local function _getDustPuff(index: number): Part
+	local existing = _dustPuffs[index]
+	if existing then
+		return existing
+	end
+	local puff = _makeFloorPart("TitanArrivalDust_" .. tostring(index))
+	puff.Size = Vector3.new(4, 0.2, 4)
+	puff.Transparency = 1
+
+	local dust = Instance.new("ParticleEmitter")
+	dust.Name = "Dust"
+	dust.Texture = "rbxasset://textures/particles/smoke_main.dds"
+	dust.Color = ColorSequence.new(Color3.fromRGB(186, 170, 148))
+	dust.Size = NumberSequence.new(3, 9)
+	dust.Transparency = NumberSequence.new(0.4, 1)
+	dust.Lifetime = NumberRange.new(0.7, 1.3)
+	dust.Speed = NumberRange.new(5, 11)
+	dust.SpreadAngle = Vector2.new(30, 30)
+	dust.Drag = 2
+	dust.Rate = 0
+	dust.Parent = puff
+
+	_dustPuffs[index] = puff
+	return puff
+end
+
+-- Staubring aus kleinen Wolken um den Einschlag (Kamerawackeln macht der FeedbackController)
+local function _playImpactDust(position: Vector3): ()
+	local lowVfx = _localPlayer:GetAttribute("LowVfxMode") == true
+		or Workspace:GetAttribute("LowVfxMode") == true
+	local count = if lowVfx then LOW_VFX_DUST_PUFFS else MAX_DUST_PUFFS
+	for index = 1, count do
+		local angle = (index / count) * math.pi * 2
+		local outward = Vector3.new(math.cos(angle), 0, math.sin(angle))
+		local puff = _getDustPuff(index)
+		-- Oberseite zeigt schraeg nach aussen, so rollt der Staub vom Titanen weg
+		local base = Vector3.new(position.X, SHADOW_Y, position.Z) + outward * 16
+		puff.CFrame = CFrame.lookAt(base, base + outward) * CFrame.Angles(math.rad(-65), 0, 0)
+		puff.Parent = Workspace
+		local dust = puff:FindFirstChild("Dust")
+		if dust and dust:IsA("ParticleEmitter") then
+			dust:Emit(if lowVfx then 2 else 5)
+		end
+	end
+end
+
+local function _handleTitanImpact(payload: Remotes.TitanImpactPayload): ()
+	_clearArrivalShadow()
+	if type(payload) == "table" and typeof(payload.position) == "Vector3" then
+		_playImpactDust(payload.position)
+	end
+end
+
+local function _handleArrivalStateSync(payload: Remotes.TitanStatePayload): ()
+	if type(payload) ~= "table" or payload.active then
+		return
+	end
+	local nextSpawnIn = payload.nextSpawnIn
+	if type(nextSpawnIn) ~= "number" then
+		return
+	end
+	if nextSpawnIn > 0 and nextSpawnIn <= SHADOW_WARNING_SECONDS then
+		_startArrivalShadow(nextSpawnIn + TITAN_FALL_SECONDS)
+	end
 end
 
 function BossCinematicController.init(): ()
@@ -435,10 +577,22 @@ function BossCinematicController.init(): ()
 
 	Remotes.get("BossIntroEvent").OnClientEvent:Connect(_handleBossIntro)
 	Remotes.get("CoopSynergyState").OnClientEvent:Connect(_handleCoopSynergyState)
+	Remotes.get("TitanStateSync").OnClientEvent:Connect(_handleArrivalStateSync)
+	Remotes.get("TitanImpact").OnClientEvent:Connect(_handleTitanImpact)
+
+	-- Spawns ohne Countdown (Zeitablauf, Boss Rush): Schatten waehrend des Falls
+	Workspace.ChildAdded:Connect(function(child: Instance)
+		if child.Name == "ActiveTitan" then
+			_startArrivalShadow(TITAN_FALL_SECONDS)
+		end
+	end)
 
 	Players.PlayerRemoving:Connect(function(player: Player)
 		if player == _localPlayer or _synergyMembers[player] then
 			_clearSynergyBeams()
+		end
+		if player == _localPlayer then
+			_clearArrivalShadow()
 		end
 	end)
 end

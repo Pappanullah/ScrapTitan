@@ -6136,7 +6136,7 @@ function MainHud.init(
 		local maxCenterY = bottomSafeY - halfVisualH
 		local centerY = if minCenterY <= maxCenterY
 			then math.clamp(
-				math.round(guiHeight * (if FeatureFlags.NEW_HUD then 0.24 else 0.56)),
+				if FeatureFlags.NEW_HUD then minCenterY else math.round(guiHeight * 0.56),
 				minCenterY,
 				maxCenterY
 			)
@@ -6169,6 +6169,7 @@ function MainHud.init(
 			finisherBannerToken += 1
 			local myToken = finisherBannerToken
 			_cancelFinisherTweens()
+			titanShieldPill.Visible = false
 
 			local titanName = if type(payload.titanName) == "string"
 					and payload.titanName ~= ""
