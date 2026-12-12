@@ -1197,8 +1197,8 @@ local function _initZoneBannerHud(screenGui: ScreenGui): ()
 	-- Sleek animated slide-in Zone Banner on zone transition
 	local banner = Instance.new("Frame")
 	banner.Name = "ZoneTransitionBanner"
-	banner.Size = UDim2.fromOffset(420, 56)
-	banner.Position = UDim2.new(0.5, -210, 1, -195)
+	banner.Size = UDim2.fromOffset(320, 50)
+	banner.Position = UDim2.new(0.5, -160, 0, 132)
 	banner.BackgroundColor3 = UiTheme.COLORS.BG_DARK
 	banner.BackgroundTransparency = 0.06
 	banner.Visible = false
@@ -1258,14 +1258,14 @@ local function _initZoneBannerHud(screenGui: ScreenGui): ()
 			bannerStroke.Color = meta.accent
 		end
 
-		banner.Position = UDim2.new(0.5, -210, 1, -170)
+		banner.Position = UDim2.new(0.5, -160, 0, 112)
 		banner.BackgroundTransparency = 0.35
 		bannerScale.Scale = 0.92
 		banner.Visible = true
 
 		TweenService
 			:Create(banner, TweenInfo.new(0.28, Enum.EasingStyle.Back, Enum.EasingDirection.Out), {
-				Position = UDim2.new(0.5, -210, 1, -195),
+				Position = UDim2.new(0.5, -160, 0, 132),
 				BackgroundTransparency = 0.06,
 			})
 			:Play()
@@ -1279,7 +1279,7 @@ local function _initZoneBannerHud(screenGui: ScreenGui): ()
 			)
 			:Play()
 
-		task.delay(2.6, function()
+		task.delay(1.8, function()
 			if bannerToken ~= myToken or not banner.Parent then
 				return
 			end
@@ -1287,7 +1287,7 @@ local function _initZoneBannerHud(screenGui: ScreenGui): ()
 				banner,
 				TweenInfo.new(0.24, Enum.EasingStyle.Quad, Enum.EasingDirection.In),
 				{
-					Position = UDim2.new(0.5, -210, 1, -170),
+					Position = UDim2.new(0.5, -160, 0, 112),
 					BackgroundTransparency = 1,
 				}
 			)

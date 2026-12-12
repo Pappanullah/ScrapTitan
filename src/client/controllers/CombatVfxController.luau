@@ -1015,7 +1015,7 @@ local function _handleDamageNumber(payload: Remotes.DamageNumberPayload): ()
 	local label = Instance.new("TextLabel")
 	label.Size = UDim2.fromScale(1, 1)
 	label.BackgroundTransparency = 1
-	label.Font = Enum.Font.GothamBlack
+	label.Font = Enum.Font.FredokaOne
 	label.TextScaled = true
 	label.Text = prefix .. tostring(payload.amount)
 	label.TextColor3 = textColor
@@ -1023,8 +1023,23 @@ local function _handleDamageNumber(payload: Remotes.DamageNumberPayload): ()
 		then Color3.fromRGB(38, 10, 36)
 		elseif isOverheatZone then Color3.fromRGB(48, 16, 4)
 		else Color3.fromRGB(12, 14, 18)
-	label.TextStrokeTransparency = 0.15
+	label.TextStrokeTransparency = 0
 	label.Parent = billboard
+
+	-- O75: Zahl ploppt auf (nicht bei reduzierter Bewegung)
+	if
+		not isBreach
+		and not isOverheatZone
+		and _localPlayer:GetAttribute("ReducedMotion") ~= true
+	then
+		local fullSize = billboard.Size
+		billboard.Size = UDim2.fromOffset(fullSize.X.Offset * 0.4, fullSize.Y.Offset * 0.4)
+		TweenService:Create(
+			billboard,
+			TweenInfo.new(0.18, Enum.EasingStyle.Back, Enum.EasingDirection.Out),
+			{ Size = fullSize }
+		):Play()
+	end
 
 	if isBreach then
 		local gradient = Instance.new("UIGradient")
