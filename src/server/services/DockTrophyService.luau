@@ -482,7 +482,7 @@ local function _buildContractShowcase(
 			halo.Brightness = 1.4
 			halo.Parent = lightHost
 
-			_attachPlaqueGui(plinth, "🏆 " .. slot.titleName, slot.primaryColor, true)
+			_attachPlaqueGui(plinth, "★ " .. slot.titleName, slot.primaryColor, true)
 		else
 			_makePart(
 				showcaseModel,

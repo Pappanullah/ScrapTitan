@@ -224,11 +224,11 @@ local function _executeAttack(kind: AttackKind, pitPlayers: { PitPlayer }, alive
 		if aliveCannons == 1 then
 			radius = 9
 			mortarDamage = 13
-			warningText = "🔥 TITAN: Geschwächter Mörser (1 Kanone)!"
+			warningText = "⚡ TITAN: Geschwächter Mörser (1 Kanone)!"
 		else
 			radius = 14
 			mortarDamage = 26
-			warningText = "🔥 TITAN: Schlacke-Mörser im Anflug!"
+			warningText = "⚡ TITAN: Schlacke-Mörser im Anflug!"
 		end
 	elseif kind == "MagnetPulse" then
 		radius = 48

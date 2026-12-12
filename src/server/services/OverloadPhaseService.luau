@@ -202,7 +202,7 @@ local function _attachVentBillboard(vent: BasePart): Frame
 	title.Size = UDim2.new(1, -8, 0.55, 0)
 	title.Position = UDim2.fromOffset(4, 1)
 	title.BackgroundTransparency = 1
-	title.Text = "🔥 OVERLOAD HITZEVENT [3×]"
+	title.Text = "⚡ OVERLOAD HITZEVENT [3×]"
 	title.TextColor3 = Color3.fromRGB(255, 224, 130)
 	title.TextScaled = true
 	title.Font = Enum.Font.GothamBold
@@ -248,7 +248,7 @@ local function _openHeatVent(titan: Model, now: number): ()
 	vent:SetAttribute("IsBreakGroup", true)
 	vent:SetAttribute("IsOverloadVent", true)
 	vent:SetAttribute("BreakGroupId", "OverloadHeatVent")
-	vent:SetAttribute("DisplayName", "🔥 OVERLOAD HITZEVENT [3×]")
+	vent:SetAttribute("DisplayName", "⚡ OVERLOAD HITZEVENT [3×]")
 	vent:SetAttribute("Hp", VENT_MAX_HP)
 	vent:SetAttribute("MaxHp", VENT_MAX_HP)
 	vent:SetAttribute("Value", VENT_VALUE)
@@ -343,7 +343,7 @@ _onHeatVentDestroyed = function(now: number): ()
 	Remotes.get("TitanAnimEvent"):FireAllClients(animPayload)
 
 	local feedPayload: Remotes.ActionFeedPayload = {
-		text = "🔥 OVERLOAD-HITZEVENT ZERSTÖRT — 3× BONUS-LOOT!",
+		text = "⚡ OVERLOAD-HITZEVENT ZERSTÖRT — 3× BONUS-LOOT!",
 		color = Color3.fromRGB(255, 155, 45),
 	}
 	Remotes.get("ActionFeed"):FireAllClients(feedPayload)

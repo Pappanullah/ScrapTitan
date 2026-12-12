@@ -56,7 +56,7 @@ local TITAN_MUTATORS: { TitanMutatorDef } = {
 	{
 		id = "UEBERLADEN",
 		displayName = "ÜBERLADEN",
-		badgeText = "🔥 ÜBERLADEN (Overload ab 55%, +30% Cash)",
+		badgeText = "⚡ ÜBERLADEN (Overload ab 55%, +30% Cash)",
 		accentColor = Color3.fromRGB(255, 95, 45),
 		cashBonusPct = 30,
 		luckBonusPct = 20,
