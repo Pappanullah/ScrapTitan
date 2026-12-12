@@ -64,7 +64,8 @@ function StationKit.sign(
 	sign.Size = UDim2.fromOffset(140, 34)
 	sign.StudsOffsetWorldSpace = Vector3.new(0, height, 0)
 	sign.LightInfluence = 0
-	sign.MaxDistance = maxDistance
+	-- nur in der Naehe, damit die Schilder den Titan nicht verdecken
+	sign.MaxDistance = math.min(maxDistance, 55)
 	sign.Parent = adornee
 
 	local label = Instance.new("TextLabel")

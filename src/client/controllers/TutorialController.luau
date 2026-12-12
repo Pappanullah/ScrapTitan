@@ -12,6 +12,12 @@ local Remotes = require(Shared:WaitForChild("network"):WaitForChild("Remotes"))
 
 local FeedbackController = require(script.Parent:WaitForChild("FeedbackController"))
 local UiTheme = require(script.Parent.Parent:WaitForChild("ui"):WaitForChild("UiTheme"))
+local FeatureFlags = require(
+	game:GetService("ReplicatedStorage")
+		:WaitForChild("Shared")
+		:WaitForChild("config")
+		:WaitForChild("FeatureFlags")
+)
 
 local TutorialController = {}
 
@@ -268,6 +274,11 @@ function TutorialController.init(): ()
 	banner.Name = "TutorialBanner"
 	banner.Size = UDim2.fromOffset(440, 36)
 	banner.Position = UDim2.new(0.5, -220, 0, 96)
+	if FeatureFlags.NEW_HUD then
+		-- unten zwischen Stick und Knoepfen, damit der Titan frei bleibt
+		banner.Size = UDim2.fromOffset(320, 36)
+		banner.Position = UDim2.new(0.5, -186, 1, -58)
+	end
 	banner.BackgroundColor3 = UiTheme.COLORS.BG_DARK
 	banner.BackgroundTransparency = 0.06
 	banner.Visible = true

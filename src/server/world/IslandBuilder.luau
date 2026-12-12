@@ -11,6 +11,7 @@ local TitanConfig = require(Shared:WaitForChild("config"):WaitForChild("TitanCon
 
 local Kit = require(script.Parent:WaitForChild("StationKit"))
 local HubBuilder = require(script.Parent:WaitForChild("HubBuilder"))
+local IslandDecor = require(script.Parent:WaitForChild("IslandDecor"))
 
 local IslandBuilder = {}
 
@@ -38,8 +39,9 @@ local RADIUS = TitanConfig.ISLAND_RADIUS
 local SPAWN = TitanConfig.ISLAND_SPAWN
 local FUNNEL = Vector3.new(22, TOP, 70)
 
-local GROUND = Color3.fromRGB(167, 180, 212)
-local ARENA = Color3.fromRGB(138, 152, 188)
+-- Gruen gegen blauen Himmel und warmer Sandplatz gegen den hellen Titan
+local GROUND = Color3.fromRGB(94, 165, 82)
+local ARENA = Color3.fromRGB(214, 158, 92)
 local PATH = Kit.PATH
 local METAL = Kit.METAL
 local ROCK = Color3.fromRGB(196, 146, 108)
@@ -182,7 +184,7 @@ local function _buildFunnel(island: Folder, onSellTouch: (BasePart) -> ()): ()
 	sign.Size = UDim2.fromOffset(170, 42)
 	sign.StudsOffset = Vector3.new(0, 7, 0)
 	sign.LightInfluence = 0
-	sign.MaxDistance = 120
+	sign.MaxDistance = 55
 	sign.Parent = pad
 
 	local label = Instance.new("TextLabel")
@@ -217,6 +219,7 @@ function IslandBuilder.init(onSellTouch: (BasePart) -> (), onCatapultTouch: (Bas
 	_buildGround(island)
 	_buildRailing(island)
 	_buildClouds(island)
+	IslandDecor.build(island, TOP, RADIUS)
 	_buildFunnel(island, onSellTouch)
 	HubBuilder.build(island, TOP, onCatapultTouch)
 	_placeSpawn(island)

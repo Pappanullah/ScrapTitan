@@ -4046,7 +4046,13 @@ function MainHud.init(
 	local function _getTutorialBannerBounds(): (boolean, number, number)
 		local tutGui = playerGui:FindFirstChild("ScrapTitanTutorialGui")
 		local tutBanner = if tutGui then tutGui:FindFirstChild("TutorialBanner") else nil
-		if tutBanner and tutBanner:IsA("GuiObject") and tutBanner.Visible then
+		-- neues HUD: das Ziel steht unten und braucht oben keinen Platz
+		if
+			not FeatureFlags.NEW_HUD
+			and tutBanner
+			and tutBanner:IsA("GuiObject")
+			and tutBanner.Visible
+		then
 			local topY = tutBanner.Position.Y.Offset
 			local height = tutBanner.Size.Y.Offset
 			return true, topY, topY + height
@@ -4125,7 +4131,7 @@ function MainHud.init(
 		end
 
 		-- Das Ziel hat immer Vorrang und verschwindet nie
-		if tutBanner and tutBanner:IsA("GuiObject") then
+		if not FeatureFlags.NEW_HUD and tutBanner and tutBanner:IsA("GuiObject") then
 			claim(
 				tutBanner,
 				tutBanner.Size.Y.Offset,

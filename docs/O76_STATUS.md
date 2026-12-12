@@ -5,7 +5,8 @@
 - Vorschaubild (VizzBees) und 3 Symbole: `docs/o76/p8/`. Wasserzeichen bleibt; erst veröffentlichen, wenn der Titan im Spiel so aussieht.
 - **Paket A Titan: eingebaut** (`FeatureFlags.NEW_TITAN`, `TitanVisuals.luau`). Belege `docs/o76/next/titan_spiel_*.jpg`, 36/36 Kampftests.
 - Offen A: Zusatzteile ab MK-II sind noch Kloetze; obere Ziel-Leiste verdeckt den Kopf; Farben im Spiel sehr hell (kommt mit Paket B Welt).
-- Naechster Schritt: Paket B Welt (Farben, Kontrast, Insel mit Tiefe).
+- **Paket B Welt: erste Runde** (gruene Insel, Sandplatz, Deko, kraeftigeres Licht, Ziel-Leiste unten, Schilder nur nah). Belege `docs/o76/next/welt_*.jpg`.
+- Naechster Schritt: Paket C Schneiden und Beute, danach Paket D Fenster mit echten Schaltern (Entwurf wurde gezeigt).
 
 ## Jetzt
 - **Paket:** P7 Fortschritt: Freischaltungen und allein schaffbare Aufgaben fertig.
