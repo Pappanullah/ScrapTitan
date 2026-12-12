@@ -1,0 +1,17 @@
+Create a Roblox game thumbnail, 16:9, 1920x1080, bright glossy 3D cartoon render, toy-like, thick dark outline around the character and the robot.
+
+CAMERA: low angle from just above the ground, wide lens, looking up. Strong sense of scale: the robot is about 8 times taller than the player.
+
+FOREGROUND (lower left, about 45% of image height): one blocky Roblox-style avatar, seen from behind at a three-quarter angle, head turned so the face is visible, excited determined grin, big eyes. Reddish-brown spiky hair, dark navy jumpsuit, black backpack with one glowing yellow stripe. Both block hands grip a chunky handheld cutting torch: rust-orange body, charcoal grip, small yellow-ochre gas canister, glowing red-orange nozzle firing a short thick flame cutter beam. Legs in a wide, braced stance.
+
+MIDDLE (center and right, fills 70% of image height): one giant blocky salvage robot. Cream-white armor plates (#EDE8DA), dark navy-grey frame and joints (#3B3F4A), bright orange accents (#FF8A1F) on shoulder pods, knee coils and fuel tanks, gold chest core (#D49B4B). Wide square head with TWO large glowing amber-yellow eyes (#FFB941) looking down angrily at the player. Two short shoulder cannons. The whole head and both eyes must be fully inside the frame.
+
+THE MOMENT: the torch beam is slicing through the robot's forearm; the cream armor forearm is breaking off and falling toward the viewer, with a glowing orange-hot cut edge, a big burst of yellow sparks, flying bolts and small metal chunks, and a few shiny gold coins spilling out.
+
+BACKGROUND: clear saturated sky blue (#35B4F0) with a few soft white clouds, a round floating platform island edge with a simple railing. Simple and uncluttered. Keep the top-left area as empty sky for a title added later.
+
+LIGHT: warm sun from upper right, strong rim light on character and robot, warm orange glow from the cut on the character's face, high contrast, vivid colors.
+
+READABILITY: at phone-thumbnail size the viewer must still instantly see: huge robot face, small hero, bright cut with sparks.
+
+AVOID: any text, letters, numbers, logos or watermarks; real brands; known game or movie characters; wrenches, swords or guns; rusty brown robot; deformed or five-finger hands (use simple Roblox block hands); cropped head of robot or hero; muddy or grey colors; dark background; extra characters; clutter; photorealism.

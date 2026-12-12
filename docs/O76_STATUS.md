@@ -1,5 +1,10 @@
 # O76 Status
 
+## Next-Level-Auftrag (12.12.2026)
+- Analyse, VizzBees-Prompt, Werkzeuge: `docs/o76/next/`. Entwurf für zwei Fenster wurde im Chat gezeigt.
+- Nächster Schritt: Paket A Titan (vorher FPS messen, Studio darf nicht minimiert sein).
+- P8-Bilder folgen nach Paket A und B.
+
 ## Jetzt
 - **Paket:** P7 Fortschritt: Freischaltungen und allein schaffbare Aufgaben fertig.
 - **Nächster Schritt:** P8 Außenwirkung: Vorschaubilder, Icon, Beschreibung der Spielseite (nichts veröffentlichen ohne OK).
