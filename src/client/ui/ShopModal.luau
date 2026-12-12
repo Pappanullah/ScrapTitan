@@ -14,11 +14,16 @@ local FeatureFlags = require(Shared:WaitForChild("config"):WaitForChild("Feature
 
 local UiTheme = require(script.Parent:WaitForChild("UiTheme"))
 
+local ShopWindow = require(script.Parent:WaitForChild("hud"):WaitForChild("ShopWindow"))
+
 local ShopModal = {}
 
 local _localPlayer = Players.LocalPlayer
 
 function ShopModal.create(parent: Instance)
+	if FeatureFlags.NEW_HUD then
+		return ShopWindow.create(parent) :: any
+	end
 	local shell = UiTheme.createModalShell(
 		parent,
 		"SCRAP TITAN — ARMORY & SHOP",

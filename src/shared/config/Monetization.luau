@@ -43,7 +43,7 @@ Monetization.GAMEPASSES = table.freeze({
 	AutoMagnet = table.freeze({
 		key = "AutoMagnet",
 		id = 0,
-		displayName = "Auto-Magnet (18 Studs)",
+		displayName = "Riesen-Magnet (+18 Studs)",
 		priceRobux = 149,
 	}),
 	DoubleLuck = table.freeze({

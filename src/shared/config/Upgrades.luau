@@ -1,6 +1,11 @@
 --!strict
 
-export type UpgradeId = "CutterPower" | "CarryCapacity" | "WalkSpeed" | "DockShieldDuration"
+export type UpgradeId =
+	"CutterPower"
+	| "CarryCapacity"
+	| "WalkSpeed"
+	| "DockShieldDuration"
+	| "MagnetRadius"
 
 export type UpgradeDefinition = {
 	id: UpgradeId,
@@ -15,30 +20,38 @@ local ORDER_LIST: { UpgradeId } = {
 	"CarryCapacity",
 	"WalkSpeed",
 	"DockShieldDuration",
+	"MagnetRadius",
 }
 local UPGRADE_ORDER: { UpgradeId } = table.freeze(ORDER_LIST)
 
 local DEFINITIONS: { [UpgradeId]: UpgradeDefinition } = table.freeze({
 	CutterPower = table.freeze({
 		id = "CutterPower",
-		displayName = "Cutter",
+		displayName = "Stärke",
 		unit = "DMG",
 		values = table.freeze({ 25, 40, 60, 90, 130, 185, 260, 360 }),
 		costs = table.freeze({ 0, 50, 140, 320, 700, 1500, 3600, 8500 }),
 	}),
 	CarryCapacity = table.freeze({
 		id = "CarryCapacity",
-		displayName = "Carry",
+		displayName = "Tasche",
 		unit = "kg",
 		values = table.freeze({ 30, 50, 75, 110, 160, 230, 320, 440 }),
 		costs = table.freeze({ 0, 60, 160, 380, 820, 1750, 4000, 9200 }),
 	}),
 	WalkSpeed = table.freeze({
 		id = "WalkSpeed",
-		displayName = "Speed",
+		displayName = "Tempo",
 		unit = "st/s",
 		values = table.freeze({ 16, 18, 20, 22, 24, 27, 29, 31 }),
 		costs = table.freeze({ 0, 75, 190, 420, 900, 1900, 4400, 10000 }),
+	}),
+	MagnetRadius = table.freeze({
+		id = "MagnetRadius",
+		displayName = "Magnet",
+		unit = "studs",
+		values = table.freeze({ 16, 19, 22, 26, 30, 35, 40, 46 }),
+		costs = table.freeze({ 0, 60, 150, 340, 720, 1500, 3400, 7800 }),
 	}),
 	DockShieldDuration = table.freeze({
 		id = "DockShieldDuration",

@@ -117,6 +117,7 @@ function RebirthService.init(): ()
 		PlayerDataService.setUpgradeLevel(player, "CarryCapacity", 1)
 		PlayerDataService.setUpgradeLevel(player, "WalkSpeed", 1)
 		PlayerDataService.setUpgradeLevel(player, "DockShieldDuration", 1)
+		PlayerDataService.setUpgradeLevel(player, "MagnetRadius", 1)
 
 		RebirthService.applyRankTag(player, player.Character)
 		DockTrophyService.refreshTrophy(player)

@@ -1,9 +1,12 @@
 # O76 Status
 
 ## Jetzt
-- **Paket:** P5 Gefühl: Münzen fliegen zur Anzeige, Ton und Hüpfen beim Einsammeln, Schwachstellen nur als Rand, Drohne klein.
-- **Nächster Schritt:** P6 (Fenster): neues Shop-Fenster mit 4 Karten (Stärke, Tasche, Tempo, Magnet), Deutsch, Robux getrennt.
-- P1 offen: Prüfung auf echtem Handy. P3 offen: ferne gesperrte Inseln, Docks neu gestalten. P5 offen: Klang mit Lautsprecher anhören.
+- **Paket:** P6 Fenster: Shop fertig (4 Karten, Magnet als Upgrade).
+- **Nächster Schritt:** P6 Rest: Mehr-Menü, Sammelbuch, Drohnen, Einstellungen im gleichen Stil und auf Deutsch.
+- P1 offen: Prüfung auf echtem Handy. P3 offen: ferne gesperrte Inseln, Docks neu gestalten. P5 offen: Klang anhören.
+
+## Muss der Besitzer selbst tun (Robux)
+- Game-Pässe im Creator-Dashboard anlegen und die Nummern in `Monetization.luau` eintragen lassen. Solange alle 0 sind, zeigt der Shop keinen Robux-Reiter.
 
 ## P3-Plan (aus den Entwürfen)
 - Runde Insel, Radius ca. 170 Studs, Geländer, Wolken darunter. Titan bei 0, Verkauf bei 75, Spawn bei 100.
@@ -32,6 +35,7 @@
 ## Erledigt
 | Was | Beleg |
 |---|---|
+| P6 Teil 1: neuer Shop, Magnet-Upgrade | `o76/p6_shop_handy.jpg` (844x390); Magnet und Stärke per Klick gekauft; Gate 25/25, 36 Smoke-Flags |
 | P5: Münzflug, Sammel-Ton, ruhige Schwachstellen, kleine Drohne | `o76/p5_*.jpg`; Münzen im Spiel gesehen, Ton `snap.wav` je Teil gestartet; Gate 25/25, 36 Smoke-Flags |
 | P4: Teile fallen, Magnet, bunter Rucksack, sanfter erster Titan, ehrliches Startgeld | `o76/p4_*.jpg`; Tasche voll nach 9 s, verkauft nach 16 s, $374; Halten mit Maus 4 s schneidet mehrere Teile; Gate 25/25, 36 Smoke-Flags |
 | P3.2: Schmiede, Drohnen, Sammlung, Freunde, Katapult | `o76/p3_stationen_*.jpg`; Shop, Sammelbuch, Drohnen-Fenster öffnen; Katapult fliegt und landet; Gate 25/25, 36 Smoke-Flags |
@@ -49,6 +53,9 @@
 Siehe `O76_MAENGEL.md`.
 
 ## Entscheidungen
+- Shop zeigt nur Stärke, Tasche, Tempo, Magnet. Kern-Fusion, Geschenke und Gadgets sind dort raus; der Schild-Wert bleibt im Spielstand.
+- Magnet-Stufe erhöht Reichweite (16 bis 46) und Flugtempo. Neues Feld `MagnetRadius`, `SCHEMA_VERSION` bleibt 6.
+- Robux-Reiter erscheint erst mit echten Pass-Nummern. Der Pass "Riesen-Magnet" wirkt jetzt (+18 Reichweite).
 - Magnet hat feste Reichweite (16, eigene Schnitte 45, Drohnenstufe +1,5). Eine eigene Magnet-Karte im Shop kommt mit den Fenstern (P6).
 - Überhitzen und Overdrive-Taste sind im neuen Spiel aus: Knopf halten genügt.
 - Versorgungs-Abwürfe sind aus. Der erste Titan eines Servers ist immer der kleinste, der zweite der nächste.

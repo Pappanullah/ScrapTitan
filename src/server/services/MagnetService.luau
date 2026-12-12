@@ -3,19 +3,25 @@
 -- O76 P4: Magnet. Abgeschnittene Teile fallen erst sichtbar, dann fliegen sie zum Spieler.
 
 local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
 local Workspace = game:GetService("Workspace")
 
 local CarryService = require(script.Parent:WaitForChild("CarryService"))
 local PlayerDataService = require(script.Parent:WaitForChild("PlayerDataService"))
 
-local BASE_RADIUS = 16
+local Shared = ReplicatedStorage:WaitForChild("Shared")
+local Upgrades = require(Shared:WaitForChild("config"):WaitForChild("Upgrades"))
+
+local PASS_BONUS = 18
 local RADIUS_PER_DRONE_TIER = 1.5
 -- selbst abgeschnittene Teile holt der Magnet auch von weiter weg
-local OWN_CUT_RADIUS = 45
+local OWN_CUT_FACTOR = 2.5
 local PICKUP_DISTANCE = 4
 local START_SPEED = 20
 local ACCELERATION = 140
+-- je Magnet-Stufe fliegen die Teile schneller
+local ACCELERATION_PER_LEVEL = 30
 local FULL_TOAST_INTERVAL = 20
 
 type Pull = { player: Player, speed: number }
@@ -43,10 +49,15 @@ local function _findCollector(part: BasePart, weight: number): Player?
 			continue
 		end
 		local tier = player:GetAttribute("DroneFusionTier")
-		local radius = BASE_RADIUS
-			+ RADIUS_PER_DRONE_TIER * (if type(tier) == "number" then tier else 0)
+		local radius = Upgrades.getValue(
+			"MagnetRadius",
+			PlayerDataService.getUpgradeLevel(player, "MagnetRadius")
+		) + RADIUS_PER_DRONE_TIER * (if type(tier) == "number" then tier else 0)
+		if PlayerDataService.ownsPass(player, "AutoMagnet") then
+			radius += PASS_BONUS
+		end
 		if part:GetAttribute("CutterId") == player.UserId then
-			radius = math.max(radius, OWN_CUT_RADIUS)
+			radius *= OWN_CUT_FACTOR
 		end
 		local dist = (part.Position - hrp.Position).Magnitude
 		if dist > radius or dist >= bestDist then
@@ -111,7 +122,8 @@ local function _step(dt: number): ()
 			_release(child)
 			continue
 		end
-		active.speed += ACCELERATION * dt
+		local level = PlayerDataService.getUpgradeLevel(active.player, "MagnetRadius")
+		active.speed += (ACCELERATION + ACCELERATION_PER_LEVEL * (level - 1)) * dt
 		local delta = hrp.Position - child.Position
 		local step = math.min(delta.Magnitude, active.speed * dt)
 		if delta.Magnitude - step <= PICKUP_DISTANCE then

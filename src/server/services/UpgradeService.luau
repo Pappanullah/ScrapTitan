@@ -12,6 +12,7 @@ local CarryService = require(script.Parent:WaitForChild("CarryService"))
 local PlayerDataService = require(script.Parent:WaitForChild("PlayerDataService"))
 local SecurityAudit = require(script.Parent:WaitForChild("SecurityAudit"))
 local ToolVisualService = require(script.Parent:WaitForChild("ToolVisualService"))
+local FeatureFlags = require(Shared:WaitForChild("config"):WaitForChild("FeatureFlags"))
 local TutorialService = require(script.Parent:WaitForChild("TutorialService"))
 
 local UpgradeService = {}
@@ -32,7 +33,11 @@ function UpgradeService.init(): ()
 		local currentLevel = PlayerDataService.getUpgradeLevel(player, typedId)
 		local nextCost = Upgrades.getNextCost(typedId, currentLevel)
 		if not nextCost then
-			PlayerDataService.sendToast(player, "Upgrade bereits auf Max-Level!", Color3.fromRGB(255, 210, 90))
+			PlayerDataService.sendToast(
+				player,
+				"Upgrade bereits auf Max-Level!",
+				Color3.fromRGB(255, 210, 90)
+			)
 			return
 		end
 
@@ -56,12 +61,15 @@ function UpgradeService.init(): ()
 		TutorialService.checkCompletionReward(player)
 		PlayerDataService.sync(player)
 
-		local def = Upgrades.DEFINITIONS[typedId]
-		PlayerDataService.sendToast(
-			player,
-			string.format("%s auf Lv.%d verbessert!", def.displayName, newLevel),
-			Color3.fromRGB(110, 255, 145)
-		)
+		-- O76: im neuen Shop zeigt die Karte den Kauf, ein Text laege ueber den Knoepfen
+		if not FeatureFlags.NEW_HUD then
+			local def = Upgrades.DEFINITIONS[typedId]
+			PlayerDataService.sendToast(
+				player,
+				string.format("%s auf Lv.%d verbessert!", def.displayName, newLevel),
+				Color3.fromRGB(110, 255, 145)
+			)
+		end
 	end)
 
 	Players.PlayerRemoving:Connect(function(player: Player)

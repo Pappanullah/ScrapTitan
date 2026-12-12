@@ -88,6 +88,7 @@ local function _createTemplate(): ProfileData
 			CarryCapacity = 1,
 			WalkSpeed = 1,
 			DockShieldDuration = 1,
+			MagnetRadius = 1,
 		},
 		coreInventory = {},
 		socketCores = {},
@@ -200,7 +201,10 @@ local function _migrateProfile(raw: { [string]: any }?): ProfileData
 	if type(raw.dailyStreak) == "number" and raw.dailyStreak == raw.dailyStreak then
 		data.dailyStreak = math.clamp(math.floor(raw.dailyStreak), 0, 7)
 	end
-	if type(raw.lastDailyClaimDay) == "number" and raw.lastDailyClaimDay == raw.lastDailyClaimDay then
+	if
+		type(raw.lastDailyClaimDay) == "number"
+		and raw.lastDailyClaimDay == raw.lastDailyClaimDay
+	then
 		data.lastDailyClaimDay = math.max(0, math.floor(raw.lastDailyClaimDay))
 	end
 	if type(raw.freeSpins) == "number" and raw.freeSpins == raw.freeSpins then
@@ -317,7 +321,12 @@ local function _loadViaFallbackDataStore(player: Player): SessionWrapper
 			if _isApiUnavailableError(err) then
 				_markApiUnavailable()
 			else
-				warn(string.format("[DataService/WARN] DataStore unavailable (%s), nutze Memory-Fallback.", tostring(err)))
+				warn(
+					string.format(
+						"[DataService/WARN] DataStore unavailable (%s), nutze Memory-Fallback.",
+						tostring(err)
+					)
+				)
 			end
 		end
 	end

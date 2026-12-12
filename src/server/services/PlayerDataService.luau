@@ -59,6 +59,7 @@ local function _hydrateSession(player: Player): PlayerSession
 		CarryCapacity = profile.upgrades.CarryCapacity or 1,
 		WalkSpeed = profile.upgrades.WalkSpeed or 1,
 		DockShieldDuration = profile.upgrades.DockShieldDuration or 1,
+		MagnetRadius = profile.upgrades.MagnetRadius or 1,
 	}
 
 	return {
