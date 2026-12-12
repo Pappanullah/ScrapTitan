@@ -229,6 +229,15 @@ function IslandBuilder.init(onSellTouch: (BasePart) -> (), onCatapultTouch: (Bas
 	HubBuilder.build(island, TOP, onCatapultTouch)
 	HubBuilder.buildSellShop(island, FUNNEL, TOP)
 	_placeSpawn(island)
+	-- winzige Deko braucht keinen Schatten (schwache Handys)
+	for _, instance in island:GetDescendants() do
+		if instance:IsA("BasePart") then
+			local size = instance.Size
+			if math.max(size.X, size.Y, size.Z) < 3 then
+				instance.CastShadow = false
+			end
+		end
+	end
 	island.Parent = Workspace
 end
 
