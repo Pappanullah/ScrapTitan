@@ -9,6 +9,7 @@ local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Remotes = require(Shared:WaitForChild("network"):WaitForChild("Remotes"))
 
 local UiTheme = require(script.Parent.Parent:WaitForChild("UiTheme"))
+local FeatureFlags = require(Shared:WaitForChild("config"):WaitForChild("FeatureFlags"))
 
 local StartHud = {}
 
@@ -38,13 +39,16 @@ local HIDDEN_NAMES: { [string]: boolean } = {
 }
 
 local MENU_ITEMS = {
-	{ id = "FastTravel", text = "■ KARTE" },
 	{ id = "Index", text = "◈ SAMMLUNG" },
 	{ id = "Quests", text = "✓ AUFGABEN" },
 	{ id = "Daily", text = "★ GESCHENK" },
 	{ id = "Style", text = "◆ STIL" },
 	{ id = "Skills", text = "⚡ SKILLS" },
 }
+-- Die Karte reist in die alten Zonen; die gibt es auf der Insel noch nicht
+if not FeatureFlags.NEW_ISLAND then
+	table.insert(MENU_ITEMS, 1, { id = "FastTravel", text = "■ KARTE" })
+end
 
 local function _shortNumber(value: number): string
 	local function withComma(n: number, suffix: string): string

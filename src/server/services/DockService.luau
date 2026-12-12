@@ -7,6 +7,7 @@ local Shared = ReplicatedStorage:WaitForChild("Shared")
 local AssetRegistry = require(Shared:WaitForChild("config"):WaitForChild("AssetRegistry"))
 local MutationConfig = require(Shared:WaitForChild("config"):WaitForChild("MutationConfig"))
 local TitanConfig = require(Shared:WaitForChild("config"):WaitForChild("TitanConfig"))
+local FeatureFlags = require(Shared:WaitForChild("config"):WaitForChild("FeatureFlags"))
 local Remotes = require(Shared:WaitForChild("network"):WaitForChild("Remotes"))
 local RateLimiter = require(Shared:WaitForChild("utils"):WaitForChild("RateLimiter"))
 local AnalyticsService = require(script.Parent:WaitForChild("AnalyticsService"))
@@ -801,11 +802,13 @@ local function _buildArena(): ()
 	table.clear(_docks)
 	for i = 1, TitanConfig.DOCK_COUNT do
 		local angle = ((i - 1) / TitanConfig.DOCK_COUNT) * math.pi * 2
-		local pos = Vector3.new(
-			math.cos(angle) * TitanConfig.DOCK_RADIUS,
-			TitanConfig.DOCK_HEIGHT - 0.5,
-			math.sin(angle) * TitanConfig.DOCK_RADIUS
-		)
+		local radius = if FeatureFlags.NEW_ISLAND
+			then TitanConfig.ISLAND_DOCK_RADIUS
+			else TitanConfig.DOCK_RADIUS
+		local height = if FeatureFlags.NEW_ISLAND
+			then TitanConfig.ISLAND_DOCK_HEIGHT
+			else TitanConfig.DOCK_HEIGHT - 0.5
+		local pos = Vector3.new(math.cos(angle) * radius, height, math.sin(angle) * radius)
 		local dockCF = CFrame.lookAt(pos, Vector3.new(0, pos.Y, 0))
 
 		local dockModel = Instance.new("Model")
@@ -1138,6 +1141,20 @@ local function _assignDock(player: Player): ()
 	end
 end
 
+-- O76: gemeinsamer Trichter auf der Insel, verkauft fuer das Dock des Spielers
+function DockService.handleFunnelTouch(hit: BasePart): ()
+	local character = hit.Parent
+	if not character or not character:IsA("Model") then
+		return
+	end
+	local player = Players:GetPlayerFromCharacter(character)
+	local session = player and PlayerDataService.get(player)
+	local dock = session and _docks[session.dockIndex]
+	if dock then
+		_handleSellTouch(dock, hit)
+	end
+end
+
 local function _teleportToDock(player: Player, character: Model): ()
 	local session = PlayerDataService.ensureSession(player)
 	if session.dockIndex <= 0 then
@@ -1151,7 +1168,13 @@ local function _teleportToDock(player: Player, character: Model): ()
 	task.defer(function()
 		local hrp = character:WaitForChild("HumanoidRootPart", 5)
 		if hrp and hrp:IsA("BasePart") then
-			character:PivotTo(dock.spawnPad.CFrame * CFrame.new(0, 3.5, 0))
+			if FeatureFlags.NEW_ISLAND then
+				-- Alle starten am selben Platz und schauen auf den Titan
+				local at = TitanConfig.ISLAND_SPAWN + Vector3.new(0, 4, 0)
+				character:PivotTo(CFrame.lookAt(at, Vector3.new(0, at.Y, 0)))
+			else
+				character:PivotTo(dock.spawnPad.CFrame * CFrame.new(0, 3.5, 0))
+			end
 		end
 	end)
 end

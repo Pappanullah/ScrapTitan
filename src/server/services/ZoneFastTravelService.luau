@@ -10,6 +10,7 @@ local Trove = require(Shared:WaitForChild("utils"):WaitForChild("Trove"))
 
 local PlayerDataService = require(script.Parent:WaitForChild("PlayerDataService"))
 local SecurityAudit = require(script.Parent:WaitForChild("SecurityAudit"))
+local FeatureFlags = require(Shared:WaitForChild("config"):WaitForChild("FeatureFlags"))
 
 local ZoneFastTravelService = {}
 
@@ -252,6 +253,16 @@ function ZoneFastTravelService.init(): ()
 
 		if not SecurityAudit.isValidString(destId, 48) then
 			SecurityAudit.logViolation(player, "FastTravel", "InvalidDestPayload")
+			return
+		end
+
+		-- O76: auf der Insel gibt es die alten Zonen nicht, eine Reise endete im Leeren
+		if FeatureFlags.NEW_ISLAND then
+			PlayerDataService.sendToast(
+				player,
+				"Neue Inseln kommen bald!",
+				Color3.fromRGB(100, 235, 255)
+			)
 			return
 		end
 

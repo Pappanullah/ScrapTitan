@@ -15,6 +15,7 @@ local CarryService = require(ServicesFolder:WaitForChild("CarryService"))
 local MonetizationService = require(ServicesFolder:WaitForChild("MonetizationService"))
 local CoreAlarmService = require(ServicesFolder:WaitForChild("CoreAlarmService"))
 local AnomalyService = require(ServicesFolder:WaitForChild("AnomalyService"))
+local FeatureFlags = require(Shared:WaitForChild("config"):WaitForChild("FeatureFlags"))
 local WorldBuilderService = require(ServicesFolder:WaitForChild("WorldBuilderService"))
 local WorldZonesService = require(ServicesFolder:WaitForChild("WorldZonesService"))
 local WorldHazardBoundaryService =
@@ -176,6 +177,10 @@ ContextOfferService.init()
 DuoChallengeService.init()
 -- O75: nach allen Weltbauern, damit jedes erzeugte Teil erfasst wird
 ArtDirectionService.init()
+if FeatureFlags.NEW_ISLAND then
+	local worldFolder = script:WaitForChild("world")
+	require(worldFolder:WaitForChild("IslandBuilder")).init(DockService.handleFunnelTouch)
+end
 TitanWindowService.init()
 WorldPerfAuditService.init()
 ExtractionRiskService.setOnExtractedCallback(function(player: Player, payout: number)

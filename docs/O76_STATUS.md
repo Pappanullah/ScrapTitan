@@ -1,9 +1,9 @@
 # O76 Status
 
 ## Jetzt
-- **Paket:** P0 und P2 fertig. P3 begonnen: Entwürfe für Insel, HUD und Shop gezeigt.
-- **Nächster Schritt:** Ohne Widerspruch die Insel bauen (`src/server/world/`), zuerst Boden, Rand, Weg, Verkaufstrichter.
-- P1 offen: Handy-Prüfung.
+- **Paket:** P3 Schritt 1 fertig (Insel, Geländer, Weg, Verkaufstrichter). `FeatureFlags.NEW_ISLAND` schaltet zurück.
+- **Nächster Schritt:** P3 Schritt 2: die Stationen Schmiede, Drohnen, Sammlung, Freunde und das Katapult.
+- P1 offen: Prüfung auf echtem Handy.
 
 ## P3-Plan (aus den Entwürfen)
 - Runde Insel, Radius ca. 170 Studs, Geländer, Wolken darunter. Titan bei 0, Verkauf bei 75, Spawn bei 100.
@@ -32,6 +32,8 @@
 ## Erledigt
 | Was | Beleg |
 |---|---|
+| P3.1: Insel, ein Verkaufstrichter, Start mit Blick auf den Titan | `o76/p3_spawn.jpg`, `o76/p3_oben.jpg`; Testteil verkauft (+100 $), Gate 25/25, 36 Smoke-Flags |
+| Anleitung zeigt auf den echten Titan (vorher auf ein Gerät am Dock) | im Spiel: 100 m |
 | Start-HUD (Geld, Tasche, Zahnrad, Shop, Mehr, Schneiden) | `o76/p1_hud_mehr.jpg`, Commit 290ebf5 |
 | Störsysteme per `FeatureFlags` aus | Commit 290ebf5 |
 | Bugs B1–B5 | Commit 290ebf5; B1/B4 nur per Code geprüft |
@@ -44,6 +46,8 @@
 Siehe `O76_MAENGEL.md`.
 
 ## Entscheidungen
+- Die alte Welt wird nur unsichtbar geschaltet, weil Services und Tests ihre Objekte noch suchen. Sie kostet weiter Leistung, bis sie abgelöst ist.
+- Reisen in alte Zonen ist auf der Insel gesperrt, sonst fiele man ins Leere.
 - Alle Zonen haben jetzt dasselbe Tageslicht: die Zonen-Färbung machte alles cyan und rosa.
 - Die fast schwarze Basalt-Textur ist durch die normale ersetzt: Felswände sahen aus wie Löcher.
 - Alte HUD-Teile werden in einen unsichtbaren Container verschoben statt gelöscht: ein Schalter (`NEW_HUD`) bringt alles zurück.

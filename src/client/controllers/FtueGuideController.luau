@@ -243,7 +243,12 @@ local function _resolveGoldenPathTarget(fromPos: Vector3): (number, BasePart?)
 
 	-- Step 3: Bank scrap/core at player's Dock or Extraction Pod
 	if carryingCore or currentWeight > 0 or onboardingStep == 3 then
-		local dockPart = _findDockTargetPart(fromPos)
+		-- O76: Schrott wird am gemeinsamen Trichter verkauft, Kerne weiter am Dock
+		local island = Workspace:FindFirstChild("ScrapIsland")
+		local funnel = if island and not carryingCore then island:FindFirstChild("SellPad") else nil
+		local dockPart = if funnel and funnel:IsA("BasePart")
+			then funnel
+			else _findDockTargetPart(fromPos)
 		if dockPart then
 			return 3, dockPart
 		end

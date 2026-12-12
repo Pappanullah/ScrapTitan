@@ -176,19 +176,21 @@ local function _findNearestDropPos(fromPos: Vector3): Vector3?
 end
 
 local function _findActiveTitanPos(): Vector3
-	local arena = Workspace:FindFirstChild("ScrapTitanArena")
-	if arena then
-		for _, child in ipairs(arena:GetChildren()) do
-			if child:IsA("Model") and string.find(child.Name, "Titan", 1, true) then
-				local pivot = child:GetPivot()
-				return pivot.Position
-			end
-		end
+	-- Nur das echte Titan-Modell: "TitanCoreExtractionPod" am Dock heisst aehnlich
+	local titan = Workspace:FindFirstChild("ActiveTitan")
+	if titan and titan:IsA("Model") then
+		return titan:GetPivot().Position
 	end
 	return TitanConfig.PIT_CENTER + Vector3.new(0, 6, 0)
 end
 
 local function _findSellZonePos(dockIndex: number): Vector3?
+	-- O76: gemeinsamer Trichter auf der Insel
+	local island = Workspace:FindFirstChild("ScrapIsland")
+	local funnel = island and island:FindFirstChild("SellPad")
+	if funnel and funnel:IsA("BasePart") then
+		return funnel.Position
+	end
 	local arena = Workspace:FindFirstChild("ScrapTitanArena")
 	if not arena or dockIndex <= 0 then
 		return nil

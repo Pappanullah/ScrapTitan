@@ -19,6 +19,8 @@ local FeatureFlags = {
 	DOCK_DEFENSE = false,
 	-- neues, aufgeraeumtes Start-HUD; false = altes HUD
 	NEW_HUD = true,
+	-- O76 P3: runde Insel statt der alten Grube
+	NEW_ISLAND = true,
 }
 
 return table.freeze(FeatureFlags)
