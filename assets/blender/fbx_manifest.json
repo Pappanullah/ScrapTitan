@@ -479,6 +479,22 @@
                             "sha256":  "5b707046804fe783b8b423a65ccef94c2572ff00f6c49322ab0bcb4e35f78f6e",
                             "assetId":  "73049380866662"
                         },
+    "TitanV2_AbyssalDrum_L":  {
+                                  "sha256":  "4fe0164d0113dd884faa370bea4e1c067e70e14625dd96c425c016c6f0597d97",
+                                  "assetId":  "118410500698336"
+                              },
+    "TitanV2_AbyssalDrum_R":  {
+                                  "sha256":  "05c8851a7bb18ed6e9da75d14b1768622002b478856e2c8c44924bd7591e9cd2",
+                                  "assetId":  "118886804733878"
+                              },
+    "TitanV2_AbyssalFocus_L":  {
+                                   "sha256":  "4d040c6d34e49ef28ee3505dcd8368d2f30ed533256279218131d7c206d062c8",
+                                   "assetId":  "106644680637054"
+                               },
+    "TitanV2_AbyssalFocus_R":  {
+                                   "sha256":  "cc1ac6813e516dcd09b793484e8716023d5cabdd46c83a0e9b0bc57b4f68d6fb",
+                                   "assetId":  "75620334441341"
+                               },
     "TitanV2_Chest":  {
                           "sha256":  "c868574022e8c794d309d9f8710d41e123cc9a089c596c767450286857edaedc",
                           "assetId":  "93285345606216"
@@ -487,6 +503,26 @@
                                  "sha256":  "1992bf126eacfb094285e76ccf05cfaeafdc5a3d34a4f0fc923a36a3fd098888",
                                  "assetId":  "88969773026286"
                              },
+    "TitanV2_ClockGear_B":  {
+                                "sha256":  "f685a7e47ca545473d7f7105ba4f3c14e336efb05754a71372d7bce4b211faed",
+                                "assetId":  "117980569534544"
+                            },
+    "TitanV2_CoreShield_F":  {
+                                 "sha256":  "62aa62fecd0051303784db3b7efdb233c78a77f2dd692bead2284b63b373eb3a",
+                                 "assetId":  "115472668281048"
+                             },
+    "TitanV2_CraneBeacon_T":  {
+                                  "sha256":  "fc2f3eb9bd54bbe1402be7204cc14c0ef3f6d5ec5283ce687ba8b872558e7707",
+                                  "assetId":  "111413704783717"
+                              },
+    "TitanV2_DrillPod_L":  {
+                               "sha256":  "0a694a0e31a7bdc6b3edfd7c1a57100e984a7c4e6e56fd1d67fc8f03050014e6",
+                               "assetId":  "122383726167664"
+                           },
+    "TitanV2_DrillPod_R":  {
+                               "sha256":  "c39bea4e210996898721ab5d330fc24a95943edb27a95f88b341499abed4b827",
+                               "assetId":  "138171288867079"
+                           },
     "TitanV2_Forearm_L":  {
                               "sha256":  "4297b6d6f27e6c9e95873bfd0b819d02d96e3f5db666e22b2c2c7da8f64574a9",
                               "assetId":  "93173775521365"
@@ -503,10 +539,34 @@
                                 "sha256":  "8b3bd5d00fde2d45e864b138fdd1dcad8e5a95583dd03f488d14974bcd75a205",
                                 "assetId":  "120006536189090"
                             },
+    "TitanV2_GoldWing_L":  {
+                               "sha256":  "f83a643e46c67fe5153ba82f29d46270f194d136579c676a9bd2045caf27766e",
+                               "assetId":  "72449974114471"
+                           },
+    "TitanV2_GoldWing_R":  {
+                               "sha256":  "a8d82c6828de58b50bd0705b0c11326a7bec68b14eff21aeafe49a0b6eea4576",
+                               "assetId":  "108557170206810"
+                           },
+    "TitanV2_HaloCondenser":  {
+                                  "sha256":  "9a49b672d2ccfca02331072b1b7ef7bf8638266967d8649804a0fcd8f305f695",
+                                  "assetId":  "72632962304125"
+                              },
     "TitanV2_Head":  {
                          "sha256":  "320d9134181a93fa858e0509fc6ed904a9dddaea166182d610a104bae356d1be",
                          "assetId":  "140565517908808"
                      },
+    "TitanV2_HeliosCrown_T":  {
+                                  "sha256":  "3adb39a3eecb488f002ce38b26c536ca0f13c480d5ca68ce25a5d0fdfd652238",
+                                  "assetId":  "81070149066500"
+                              },
+    "TitanV2_JuggernautChest_C":  {
+                                      "sha256":  "c44aea83acec4fce7f9dbe4bbd4f4062c0202635e6c03da9d0e5565fda5993d7",
+                                      "assetId":  "80846690706958"
+                                  },
+    "TitanV2_JuggernautCrown":  {
+                                    "sha256":  "e3d628b251bf1259dd3a35c71da6220a61eb1f22a12953d18043a32e24727735",
+                                    "assetId":  "127897301259593"
+                                },
     "TitanV2_KneeCoil_L":  {
                                "sha256":  "6a86a8b27b6f3523e70f908fb3ae28dd4de3bbea0f67295e147fa737aab68f0f",
                                "assetId":  "139147193006557"
@@ -535,6 +595,14 @@
                            "sha256":  "3e11623af5be08fa2e0b174b74d086052ede053f6cd0bd0d88f52ffb1f15f95a",
                            "assetId":  "126691422333103"
                        },
+    "TitanV2_PlasmaConduit_L":  {
+                                    "sha256":  "3f3619920f02d2fb53a5986cb8176665662e7057c96acd82bab29057c8c91408",
+                                    "assetId":  "126231115182007"
+                                },
+    "TitanV2_PlasmaConduit_R":  {
+                                    "sha256":  "d90a58d64880c9201c9b759bc71edc51fc2073ba59d3d7a54076a3d1ccccf96e",
+                                    "assetId":  "110163521518656"
+                                },
     "TitanV2_RibPlate_FL":  {
                                 "sha256":  "f5222120f212fce29ec7bce590a5e7972aaf3460be6f7314533fdef89911a51f",
                                 "assetId":  "92723238577938"
@@ -551,6 +619,26 @@
                                   "sha256":  "f0f1184f1f8c1c1aedcf650ae7191484fa9f9a0dbfb06bf55b4edf07ac624ec7",
                                   "assetId":  "102592730606780"
                               },
+    "TitanV2_SolarAegis_F":  {
+                                 "sha256":  "ed5e47f1008c0f22346e9f4f3399159b11b98b885c0e17ff0eff46d247f4b24a",
+                                 "assetId":  "83661990158574"
+                             },
+    "TitanV2_SolarReactor_L":  {
+                                   "sha256":  "95cd4bbd15bf99218950a589e1da0db265ff77454ad15e7a6ff0bf3cd0bfb977",
+                                   "assetId":  "130772668459881"
+                               },
+    "TitanV2_SolarReactor_R":  {
+                                   "sha256":  "d71bd8e3712f7b418323746b978dd91e5df294eec56a8e4051fd70afa08b4c34",
+                                   "assetId":  "84373664210610"
+                               },
+    "TitanV2_SolarWing_L":  {
+                                "sha256":  "74257eefba4c616a6064bb5396c1c6371fd88640b80b526f6ffcd711873702e4",
+                                "assetId":  "89588410871352"
+                            },
+    "TitanV2_SolarWing_R":  {
+                                "sha256":  "745bd918417e975d4452cb13a8fe5a3c78ae56cca259437c6aea7d3ad7104756",
+                                "assetId":  "121497850429920"
+                            },
     "TitanV2_VentModule_T":  {
                                  "sha256":  "61f7847c61af864926d2380026f7cd8d6007edcba4245eb972e2ba27c2576174",
                                  "assetId":  "120374352119553"

@@ -954,8 +954,8 @@ function TitanSpawnerService.spawnTitan(forcedClassId: TitanConfig.TitanClassId?
 		exhaustSmoke.Parent = backSpinePart
 	end
 
-	-- Klassen-spezifische Silhouette-Akzente
-	if classDef.id == "MK2_UhrwerkEngel" then
+	-- Klassen-spezifische Silhouette-Akzente (nur ohne Meshes; sonst machen das die abschneidbaren Teile)
+	if not newLook and classDef.id == "MK2_UhrwerkEngel" then
 		for _, sx in ipairs({ -12, 12 }) do
 			local strut = Instance.new("Part")
 			strut.Name = "WingStrut"
@@ -967,7 +967,7 @@ function TitanSpawnerService.spawnTitan(forcedClassId: TitanConfig.TitanClassId?
 			strut.Color = classDef.accentColor
 			strut.Parent = model
 		end
-	elseif classDef.id == "MK3_AbyssalColossus" then
+	elseif not newLook and classDef.id == "MK3_AbyssalColossus" then
 		local spire = Instance.new("Part")
 		spire.Name = "AbyssalSpire"
 		spire.Size = Vector3.new(3.5, 7, 3.5)
@@ -976,7 +976,7 @@ function TitanSpawnerService.spawnTitan(forcedClassId: TitanConfig.TitanClassId?
 		spire.Material = Enum.Material.Neon
 		spire.Color = classDef.accentColor
 		spire.Parent = model
-	elseif classDef.id == "MK4_AbyssalJuggernaut" then
+	elseif not newLook and classDef.id == "MK4_AbyssalJuggernaut" then
 		local spire = Instance.new("Part")
 		spire.Name = "AbyssalJuggernautSpire"
 		spire.Size = Vector3.new(4, 8, 4)
@@ -996,7 +996,7 @@ function TitanSpawnerService.spawnTitan(forcedClassId: TitanConfig.TitanClassId?
 			horn.Color = classDef.accentColor
 			horn.Parent = model
 		end
-	elseif classDef.id == "MK5_SolarBehemoth" then
+	elseif not newLook and classDef.id == "MK5_SolarBehemoth" then
 		local halo = Instance.new("Part")
 		halo.Name = "SolarHaloRing"
 		halo.Size = Vector3.new(10.5, 1.4, 1.4)

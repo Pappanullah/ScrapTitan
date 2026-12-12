@@ -38,6 +38,32 @@ local SLOTS: { [string]: Slot } = {
 	VentModule_T = { center = Vector3.new(0, 15.4, -3.75), width = 6.0, rig = "Static" },
 }
 
+-- Zusatzteile ab MK-II (Ausgabe von titan_extras.py). Eigene Tabelle: MK-I braucht sie nicht.
+local EXTRA_SLOTS: { [string]: Slot } = {
+	GoldWing_L = { center = Vector3.new(-11.843, 15.901, -3.340), width = 11.486, rig = "Static" },
+	GoldWing_R = { center = Vector3.new(11.843, 15.901, -3.340), width = 11.486, rig = "Static" },
+	ClockGear_B = { center = Vector3.new(0, 11.5, -6), width = 8.5, rig = "Static" },
+	HaloCondenser = { center = Vector3.new(0, 23.4, 0), width = 6.48, rig = "Static" },
+	DrillPod_L = { center = Vector3.new(-12.459, 5.346, 4), width = 4.119, rig = "Static" },
+	DrillPod_R = { center = Vector3.new(12.459, 5.346, 4), width = 4.119, rig = "Static" },
+	AbyssalDrum_L = { center = Vector3.new(-8.6, 16.775, -4), width = 5.2, rig = "Static" },
+	AbyssalDrum_R = { center = Vector3.new(8.6, 16.775, -4), width = 5.2, rig = "Static" },
+	CraneBeacon_T = { center = Vector3.new(0, 22.925, -2.6), width = 6.388, rig = "Static" },
+	CoreShield_F = { center = Vector3.new(0, 6.5, 6.825), width = 4.677, rig = "Static" },
+	AbyssalFocus_L = { center = Vector3.new(-12.6, 11.385, 4.15), width = 3.86, rig = "Static" },
+	AbyssalFocus_R = { center = Vector3.new(12.6, 11.385, 4.15), width = 3.86, rig = "Static" },
+	PlasmaConduit_L = { center = Vector3.new(-7.82, 18.15, -4.5), width = 4.84, rig = "Static" },
+	PlasmaConduit_R = { center = Vector3.new(7.82, 18.15, -4.5), width = 4.84, rig = "Static" },
+	JuggernautChest_C = { center = Vector3.new(0, 7.597, 7.425), width = 8.427, rig = "Static" },
+	JuggernautCrown = { center = Vector3.new(0, 22.875, -0.725), width = 9.277, rig = "Static" },
+	SolarReactor_L = { center = Vector3.new(-12.905, 11, 3.5), width = 5.01, rig = "Static" },
+	SolarReactor_R = { center = Vector3.new(12.905, 11, 3.5), width = 5.01, rig = "Static" },
+	SolarWing_L = { center = Vector3.new(-13.644, 16.96, -3.6), width = 13.688, rig = "Static" },
+	SolarWing_R = { center = Vector3.new(13.644, 16.96, -3.6), width = 13.688, rig = "Static" },
+	SolarAegis_F = { center = Vector3.new(0, 8, 7.3), width = 8.2, rig = "Static" },
+	HeliosCrown_T = { center = Vector3.new(0, 21.735, -1.02), width = 9.981, rig = "Static" },
+}
+
 local FRAME_SLOTS = { "Head", "Chest", "Pelvis", "LegCore_L", "LegCore_R" }
 
 -- Gerueste, die unter den Meshes unsichtbar werden
@@ -91,7 +117,7 @@ local function _place(
 	origin: Vector3,
 	colors: { [string]: Color3 }
 ): Model?
-	local slot = SLOTS[slotName]
+	local slot = SLOTS[slotName] or EXTRA_SLOTS[slotName]
 	local template = _template(slotName)
 	if not slot or not template then
 		return nil

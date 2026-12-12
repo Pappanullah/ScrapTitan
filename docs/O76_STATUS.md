@@ -110,5 +110,5 @@ Siehe `O76_MAENGEL.md`.
 
 ## Paket A2 "Titanen" (in Arbeit)
 - Fertig: nur noch eine Ankunfts-Karte; Stufen-Farben Orange, Blau, Grün, Lila, Gold.
-- Entwurf: eigene Formen für Stufe 2–5 (`tools/titan/titan_extras.py`, Bild `docs/o76/a2/titanen_entwurf.jpg`).
-- Offen: 22 FBX hochladen (erst nach Freigabe), Slots in `TitanVisuals` eintragen.
+- Eigene Formen für Stufe 2–5 sind im Spiel (22 Meshes, `tools/titan/titan_extras.py`), alte Leuchtklötze entfallen.
+- Offen: Ankunft, Fall-Finale und Beute-Regen ansehen; mehr Oberflächen-Details am Grundkörper.

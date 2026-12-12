@@ -55,6 +55,10 @@ local function _isTitanPart(instance: Instance): boolean
 end
 
 local function _recolorTitan(part: BasePart): ()
+	-- O76: Titan-Meshes haben schon ihre Stufenfarbe (TitanVisuals)
+	if part:GetAttribute("RigGroup") ~= nil then
+		return
+	end
 	local hue, saturation, value = part.Color:ToHSV()
 	if saturation < 0.35 then
 		part.Color = if value >= 0.3 then TITAN_ARMOR else TITAN_JOINT
