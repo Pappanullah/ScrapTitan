@@ -1,9 +1,9 @@
 # O76 Status
 
 ## Jetzt
-- **Paket:** P4 Kernschleife läuft: schneiden, Teil fällt, Magnet, Rucksack, verkaufen.
-- **Nächster Schritt:** P5 (Gefühl): Treffer spürbar machen, Geld fliegt zur Anzeige, Ton beim Einsammeln, Ziel-Markierung am Titan schöner, Drohnen-Kugel kleiner.
-- P1 offen: Prüfung auf echtem Handy. P3 offen: ferne gesperrte Inseln, Docks neu gestalten.
+- **Paket:** P5 Gefühl: Münzen fliegen zur Anzeige, Ton und Hüpfen beim Einsammeln, Schwachstellen nur als Rand, Drohne klein.
+- **Nächster Schritt:** P6 (Fenster): neues Shop-Fenster mit 4 Karten (Stärke, Tasche, Tempo, Magnet), Deutsch, Robux getrennt.
+- P1 offen: Prüfung auf echtem Handy. P3 offen: ferne gesperrte Inseln, Docks neu gestalten. P5 offen: Klang mit Lautsprecher anhören.
 
 ## P3-Plan (aus den Entwürfen)
 - Runde Insel, Radius ca. 170 Studs, Geländer, Wolken darunter. Titan bei 0, Verkauf bei 75, Spawn bei 100.
@@ -32,6 +32,7 @@
 ## Erledigt
 | Was | Beleg |
 |---|---|
+| P5: Münzflug, Sammel-Ton, ruhige Schwachstellen, kleine Drohne | `o76/p5_*.jpg`; Münzen im Spiel gesehen, Ton `snap.wav` je Teil gestartet; Gate 25/25, 36 Smoke-Flags |
 | P4: Teile fallen, Magnet, bunter Rucksack, sanfter erster Titan, ehrliches Startgeld | `o76/p4_*.jpg`; Tasche voll nach 9 s, verkauft nach 16 s, $374; Halten mit Maus 4 s schneidet mehrere Teile; Gate 25/25, 36 Smoke-Flags |
 | P3.2: Schmiede, Drohnen, Sammlung, Freunde, Katapult | `o76/p3_stationen_*.jpg`; Shop, Sammelbuch, Drohnen-Fenster öffnen; Katapult fliegt und landet; Gate 25/25, 36 Smoke-Flags |
 | P3.1: Insel, ein Verkaufstrichter, Start mit Blick auf den Titan | `o76/p3_spawn.jpg`, `o76/p3_oben.jpg`; Testteil verkauft (+100 $), Gate 25/25, 36 Smoke-Flags |

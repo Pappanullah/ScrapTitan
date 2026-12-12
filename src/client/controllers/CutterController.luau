@@ -159,7 +159,7 @@ local function _updateHighlight(target: BasePart?): ()
 			else (TIER_OUTLINE_COLORS[tier] or TIER_OUTLINE_COLORS[1])
 		h.OutlineColor = outlineCol
 		h.FillColor = outlineCol
-		h.FillTransparency = if pulsing then 0.35 else 0.65
+		h.FillTransparency = if pulsing then 0.55 else 0.88
 		h.Adornee = target
 		h.Enabled = true
 	else

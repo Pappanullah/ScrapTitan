@@ -109,12 +109,14 @@ local function _spawnCutBeamAndSparks(payload: Remotes.CutVfxPayload): ()
 			local h = Instance.new("Highlight")
 			h.Name = "CutHeatGlow"
 			h.OutlineColor = Color3.fromRGB(255, 235, 160)
+			h.DepthMode = Enum.HighlightDepthMode.Occluded
 			h.Parent = payload.targetPart
 			glow = h
 		end
 		local heatHighlight = glow :: Highlight
 		local heat = 1 - math.clamp(payload.hpRatio, 0, 1)
-		heatHighlight.FillColor = Color3.fromRGB(255, 110, 35):Lerp(Color3.fromRGB(255, 245, 210), heat)
+		heatHighlight.FillColor = Color3.fromRGB(255, 110, 35)
+			:Lerp(Color3.fromRGB(255, 245, 210), heat)
 		heatHighlight.FillTransparency = math.clamp(0.8 - heat * 0.55, 0.2, 0.85)
 		heatHighlight.OutlineTransparency = math.clamp(0.6 - heat * 0.5, 0.05, 0.6)
 	end
@@ -122,7 +124,8 @@ local function _spawnCutBeamAndSparks(payload: Remotes.CutVfxPayload): ()
 	-- Abtrenn-Burst (Metall-Bruch, Rauchwolke, Hitstop-FOV-Kick)
 	if payload.detached then
 		local debris = Instance.new("ParticleEmitter")
-		debris.Color = ColorSequence.new(Color3.fromRGB(255, 195, 95), Color3.fromRGB(110, 115, 125))
+		debris.Color =
+			ColorSequence.new(Color3.fromRGB(255, 195, 95), Color3.fromRGB(110, 115, 125))
 		debris.LightEmission = 0.8
 		debris.Size = NumberSequence.new(0.55, 0.1)
 		debris.Lifetime = NumberRange.new(0.4, 0.75)

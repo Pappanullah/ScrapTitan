@@ -8,6 +8,7 @@ local TweenService = game:GetService("TweenService")
 local Workspace = game:GetService("Workspace")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
+local FeatureFlags = require(Shared:WaitForChild("config"):WaitForChild("FeatureFlags"))
 local AsphaltAudioAssets = require(Shared:WaitForChild("config"):WaitForChild("AsphaltAudioAssets"))
 local Overhaul72Config = require(Shared:WaitForChild("config"):WaitForChild("Overhaul72Config"))
 local Sounds = require(Shared:WaitForChild("config"):WaitForChild("Sounds"))
@@ -21,6 +22,7 @@ local _shakeAmplitude = 0
 local _shakeEndTime = 0
 local _shakeDuration = 0.01
 local _lastKnownCash: number? = nil
+local _lastKnownWeight: number? = nil
 local _wasAlarmActive = false
 local _fxGui: ScreenGui? = nil
 local _volumeMultiplier = 1.0
@@ -331,11 +333,84 @@ function FeedbackController.flashPart(part: BasePart): ()
 	end)
 end
 
+local MAX_FLYING_COINS = 18
+local _flyingCoins = 0
+
+local function _findHud(name: string): GuiObject?
+	local playerGui = _localPlayer:FindFirstChildOfClass("PlayerGui")
+	local hud = if playerGui then playerGui:FindFirstChild("ScrapTitanMainHud") else nil
+	local found = if hud then hud:FindFirstChild(name, true) else nil
+	return if found and found:IsA("GuiObject") then found else nil
+end
+
+local function _bump(target: GuiObject, peak: number): ()
+	local scale = target:FindFirstChild("Bump") :: UIScale?
+	if not scale then
+		local created = Instance.new("UIScale")
+		created.Name = "Bump"
+		created.Parent = target
+		scale = created
+	end
+	local active = scale :: UIScale
+	active.Scale = peak
+	TweenService:Create(active, TweenInfo.new(0.25, Enum.EasingStyle.Back), { Scale = 1 }):Play()
+end
+
+-- O76: Muenzen fliegen von der Figur zur Geld-Anzeige
+local function _flyCoins(gui: ScreenGui, delta: number): ()
+	local card = _findHud("StartMoneyCard")
+	if not card then
+		return
+	end
+	local target = card.AbsolutePosition
+		+ Vector2.new(34, card.AbsoluteSize.Y * 0.3)
+		- gui.AbsolutePosition
+	local start = gui.AbsoluteSize * Vector2.new(0.5, 0.62)
+	local count = math.clamp(math.floor(delta / 25) + 3, 3, 8)
+	for i = 1, count do
+		if _flyingCoins >= MAX_FLYING_COINS then
+			break
+		end
+		_flyingCoins += 1
+		local coin = Instance.new("Frame")
+		coin.Name = "FlyingCoin"
+		coin.AnchorPoint = Vector2.new(0.5, 0.5)
+		coin.Size = UDim2.fromOffset(24, 24)
+		coin.Position = UDim2.fromOffset(
+			start.X + _rng:NextInteger(-70, 70),
+			start.Y + _rng:NextInteger(-50, 50)
+		)
+		coin.BackgroundColor3 = Color3.fromRGB(255, 204, 51)
+		coin.ZIndex = 40
+		Instance.new("UICorner", coin).CornerRadius = UDim.new(1, 0)
+		local stroke = Instance.new("UIStroke")
+		stroke.Thickness = 3
+		stroke.Color = Color3.fromRGB(20, 24, 36)
+		stroke.Parent = coin
+		coin.Parent = gui
+
+		local tween = TweenService:Create(
+			coin,
+			TweenInfo.new(0.55, Enum.EasingStyle.Quad, Enum.EasingDirection.In, 0, false, i * 0.05),
+			{ Position = UDim2.fromOffset(target.X, target.Y), Size = UDim2.fromOffset(16, 16) }
+		)
+		tween.Completed:Once(function()
+			_flyingCoins -= 1
+			coin:Destroy()
+			_bump(card :: GuiObject, 1.08)
+		end)
+		tween:Play()
+	end
+end
+
 function FeedbackController.spawnCashPopup(delta: number): ()
 	if delta <= 0 then
 		return
 	end
 	local gui = _ensureFxGui()
+	if FeatureFlags.NEW_HUD and _localPlayer:GetAttribute("LowVfxMode") ~= true then
+		_flyCoins(gui, delta)
+	end
 
 	local popup = Instance.new("TextLabel")
 	popup.Size = UDim2.fromOffset(180, 36)
@@ -484,6 +559,15 @@ function FeedbackController.init(): ()
 			end
 		end
 		_lastKnownCash = payload.cash
+		-- O76: jedes eingesammelte Teil klingt und laesst den Rucksack-Balken huepfen
+		if _lastKnownWeight ~= nil and payload.currentWeight > _lastKnownWeight then
+			FeedbackController.playSfx("SCRAP_PICKUP")
+			local bag = _findHud("Bag")
+			if bag then
+				_bump(bag, 1.18)
+			end
+		end
+		_lastKnownWeight = payload.currentWeight
 	end)
 
 	Remotes.get("SpinResult").OnClientEvent:Connect(function(payload: Remotes.SpinResultPayload)

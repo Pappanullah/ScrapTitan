@@ -18,7 +18,8 @@ local _lastAutoHaulToastAt: { [Player]: number } = {}
 
 local SCAN_INTERVAL = 1.5
 local DOCK_REST_RADIUS = 14
-local SHOULDER_OFFSET = Vector3.new(2.2, 2.8, 1.5)
+-- O76: klein, neben der Schulter und eher vorn, damit sie nicht vor der Kamera schwebt
+local SHOULDER_OFFSET = Vector3.new(2.8, 1.6, -0.8)
 local FALLBACK_LANDING_PAD_POS = Vector3.new(136, 19.4, 0)
 local SUPPORT_LASER_COOLDOWN = 1.2
 
@@ -178,7 +179,7 @@ local function _applyTierVisuals(player: Player, drone: Part): ()
 	local tier = math.max(1, _getFusionTier(player))
 	local spec = _getTierVisualSpec(tier)
 
-	drone.Size = spec.size
+	drone.Size = spec.size * 0.65
 	drone.Color = spec.color
 	drone:SetAttribute("DroneFusionTier", tier)
 
@@ -190,6 +191,7 @@ local function _applyTierVisuals(player: Player, drone: Part): ()
 	light.Color = spec.color
 	light.Range = spec.lightRange
 	light.Brightness = spec.lightBrightness
+	light.Enabled = false
 
 	local aura = drone:FindFirstChild("ApexGoldAura")
 	if spec.hasGoldAura then
@@ -226,7 +228,7 @@ local function _ensureDrone(player: Player, hrp: BasePart, humanoid: Humanoid): 
 	local drone = Instance.new("Part")
 	drone.Name = "CompanionDrone"
 	drone.Shape = Enum.PartType.Ball
-	drone.Material = Enum.Material.Neon
+	drone.Material = Enum.Material.SmoothPlastic
 	drone.Anchored = true
 	drone.CanCollide = false
 	drone.CanQuery = false

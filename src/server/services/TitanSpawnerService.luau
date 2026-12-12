@@ -579,8 +579,10 @@ local function _assignCritWeakpoints(): ()
 		local hl = Instance.new("Highlight")
 		hl.Name = "CritWeakpointFX"
 		hl.FillColor = Color3.fromRGB(255, 215, 65)
-		hl.FillTransparency = 0.45
-		hl.OutlineColor = Color3.fromRGB(255, 255, 190)
+		-- nur ein Hauch Farbe mit Rand, und nicht durch den Titan hindurch
+		hl.FillTransparency = 0.82
+		hl.OutlineColor = Color3.fromRGB(255, 196, 40)
+		hl.DepthMode = Enum.HighlightDepthMode.Occluded
 		hl.Parent = chosen
 		local ui = _partUIs[chosen]
 		if ui then
