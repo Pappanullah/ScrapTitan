@@ -179,10 +179,14 @@ function FeedbackController.playComboHitSfx(comboCount: number): ()
 	_playRawSfx(soundId, 0.36, pitch, if cutSpec then cutSpec.maxSeconds else nil)
 end
 
+local _lastOrbChime = 0
+
 function FeedbackController.playOrbPickupChime(idx: number): ()
-	if _localPlayer:GetAttribute("MuteAudio") == true then
+	-- hoechstens ein Klang je Zehntelsekunde, sonst wird aus einem Schwarm ein Krach
+	if _localPlayer:GetAttribute("MuteAudio") == true or os.clock() - _lastOrbChime < 0.1 then
 		return
 	end
+	_lastOrbChime = os.clock()
 	local t = math.clamp(math.max(0, idx - 1) / 19, 0, 1)
 	local pitch = 1.0 + t * 0.55
 	local soundId = AsphaltAudioAssets.resolveSoundId(
@@ -257,7 +261,8 @@ function FeedbackController.playHypeFanfare(): ()
 end
 
 function FeedbackController.playArmorShearSfx(isWeakpoint: boolean): ()
-	if _localPlayer:GetAttribute("MuteAudio") == true then
+	-- neues Schneiden: das Abfallen hat schon genau einen Ton (PART_DETACH)
+	if FeatureFlags.NEW_CUT or _localPlayer:GetAttribute("MuteAudio") == true then
 		return
 	end
 	_playRawSfx("rbxasset://sounds/swoosh.wav", 0.5, if isWeakpoint then 1.65 else 1.35)

@@ -1703,6 +1703,10 @@ function AudioEngineController.playFinisherChainStep(chainCount: number): ()
 	end
 
 	AudioEngineController.pulseHaptic(0.45 + (clamped - 1) * 0.10, 0.14)
+	-- ein Teil, ein Ton: die Zwischenstufen der Kette klingen nicht mehr extra, nur die fuenfte
+	if clamped < 5 then
+		return
+	end
 	local pitch = 0.92 + (clamped - 1) * 0.08
 	local hitId = AsphaltAudioAssets.resolveSoundId("ChainHit", SOUND_PING)
 	if hitId ~= SOUND_PING then
