@@ -74,14 +74,14 @@ local ENTRIES: { IndexEntry } = {
 		key = "TitanCore_MK2_UhrwerkEngel",
 		name = "MK-II Engel Kern",
 		category = "Kern",
-		color = Color3.fromRGB(245, 200, 65),
+		color = Color3.fromRGB(70, 165, 255),
 		kind = "Core",
 	},
 	{
 		key = "TitanCore_MK3_AbyssalColossus",
 		name = "MK-III Abyssal Kern",
 		category = "Kern",
-		color = Color3.fromRGB(190, 55, 255),
+		color = Color3.fromRGB(92, 214, 64),
 		kind = "Core",
 	},
 	{
@@ -137,7 +137,7 @@ local ENTRIES: { IndexEntry } = {
 		key = "GoldWing_L",
 		name = "Goldene Schwinge",
 		category = "MK-II",
-		color = Color3.fromRGB(245, 200, 65),
+		color = Color3.fromRGB(70, 165, 255),
 		kind = "Scrap",
 	},
 	{

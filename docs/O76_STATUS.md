@@ -107,3 +107,8 @@ Siehe `O76_MAENGEL.md`.
 - Optionen: Schalter, Regler, Sprache. Gespeichert im neuen Profil-Feld `settings` (`SCHEMA_VERSION` bleibt 6).
 - Englisch: `Translations.luau` + `LanguageController` (läuft nur bei Englisch). Texte im alten HUD und seltene Meldungen sind noch nicht alle übersetzt.
 - Geprüft: Release-Gate 25/25, Kampf-Smoke 36/36, Handy 844×390. Speichern über einen Neustart hinweg ist in Studio nicht prüfbar (kein DataStore-Zugriff).
+
+## Paket A2 "Titanen" (in Arbeit)
+- Fertig: nur noch eine Ankunfts-Karte; Stufen-Farben Orange, Blau, Grün, Lila, Gold.
+- Entwurf: eigene Formen für Stufe 2–5 (`tools/titan/titan_extras.py`, Bild `docs/o76/a2/titanen_entwurf.jpg`).
+- Offen: 22 FBX hochladen (erst nach Freigabe), Slots in `TitanVisuals` eintragen.

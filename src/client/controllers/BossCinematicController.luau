@@ -8,6 +8,7 @@ local Workspace = game:GetService("Workspace")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Remotes = require(Shared:WaitForChild("network"):WaitForChild("Remotes"))
+local FeatureFlags = require(Shared:WaitForChild("config"):WaitForChild("FeatureFlags"))
 local FeedbackController = require(script.Parent:WaitForChild("FeedbackController"))
 
 local BossCinematicController = {}
@@ -158,6 +159,11 @@ local function _handleBossIntro(payload: Remotes.BossIntroPayload): ()
 	FeedbackController.shake(0.55, 0.45)
 	FeedbackController.playSfx("TITAN_IMPACT")
 	_playFovSweep(token)
+
+	-- O76: nur eine Ankunfts-Karte (FeedbackController), sonst sieht man den Titanen nicht
+	if FeatureFlags.NEW_HUD then
+		return
+	end
 
 	local container = Instance.new("Frame")
 	container.Name = "BossIntroContainer"
