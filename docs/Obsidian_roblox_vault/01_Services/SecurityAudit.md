@@ -39,6 +39,7 @@ player_removing_cleanup: true
 - [[DockTrophyService]]
 - [[DockVisualProgressionService]]
 - [[DroneFusionService]]
+- [[DuoChallengeService]]
 - [[EmoteService]]
 - [[ExtractionRiskService]]
 - [[GadgetService]]

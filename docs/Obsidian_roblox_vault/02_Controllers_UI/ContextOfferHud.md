@@ -3,12 +3,12 @@ tags: [client, ui]
 layer: client
 status: active
 source: src/client/ui/ContextOfferHud.luau
-loc: 294
+loc: 376
 ---
 
 # ContextOfferHud
 
-> **Layer:** Client UI Module | **Source:** `src/client/ui/ContextOfferHud.luau` | **LOC:** 294 | **Dashboard:** [[00_Dashboard]]
+> **Layer:** Client UI Module | **Source:** `src/client/ui/ContextOfferHud.luau` | **LOC:** 376 | **Dashboard:** [[00_Dashboard]]
 
 ## Dependencies (`require`)
 

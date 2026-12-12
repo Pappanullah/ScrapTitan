@@ -1454,6 +1454,55 @@ do
 	end
 end
 
+do
+	local checkName = "25. O75 UI-Kontrast (Text >= 4.5:1 auf allen Panel-Farben)"
+	local theme = fs.readFile("src/client/ui/UiTheme.luau")
+	local function _color(key: string): { number }?
+		local r, g, b =
+			string.match(theme, "\n\t" .. key .. " = Color3%.fromRGB%((%d+), (%d+), (%d+)%)")
+		if not r then
+			return nil
+		end
+		return { tonumber(r) :: number, tonumber(g) :: number, tonumber(b) :: number }
+	end
+	local function _lum(c: { number }): number
+		local function lin(v: number): number
+			local x = v / 255
+			return if x <= 0.03928 then x / 12.92 else ((x + 0.055) / 1.055) ^ 2.4
+		end
+		return 0.2126 * lin(c[1]) + 0.7152 * lin(c[2]) + 0.0722 * lin(c[3])
+	end
+	local problems: { string } = {}
+	local worst = 99
+	for _, textKey in ipairs({ "TEXT_MAIN", "TEXT_DIM" }) do
+		for _, bgKey in ipairs({
+			"BG_VOID",
+			"BG_DARK",
+			"BG_PANEL",
+			"BG_ELEVATED",
+			"BG_CARD",
+			"BG_GLASS",
+		}) do
+			local fg, bg = _color(textKey), _color(bgKey)
+			if not fg or not bg then
+				table.insert(problems, "Token fehlt: " .. textKey .. "/" .. bgKey)
+				continue
+			end
+			local a, b = _lum(fg), _lum(bg)
+			local ratio = (math.max(a, b) + 0.05) / (math.min(a, b) + 0.05)
+			worst = math.min(worst, ratio)
+			if ratio < 4.5 then
+				table.insert(problems, string.format("%s auf %s nur %.2f:1", textKey, bgKey, ratio))
+			end
+		end
+	end
+	if #problems > 0 then
+		recordFail(checkName, table.concat(problems, "; "))
+	else
+		recordPass(checkName, string.format("12 Paare geprueft, schlechtestes %.1f:1", worst))
+	end
+end
+
 stdio.write(string.format("\nSummary:%d passed, %d failed\n", passed, failed))
 if failed > 0 then
 	process.exit(1)

@@ -202,7 +202,7 @@ local function _executeAttack(kind: AttackKind, pitPlayers: { PitPlayer }, alive
 	local mortarDamage = 26
 	local telegraphDuration = TELEGRAPH_DURATION
 	local accentColor = Color3.fromRGB(255, 130, 50)
-	local warningText = "⚠️ TITAN: Seismischer Schlag! Springen!"
+	local warningText = "⚡ TITAN: Seismischer Schlag! Springen!"
 	local isEndgameAttack = kind == "VoidPull" or kind == "SolarFlareSweep"
 	local endgameToken = 0
 
@@ -233,7 +233,7 @@ local function _executeAttack(kind: AttackKind, pitPlayers: { PitPlayer }, alive
 	elseif kind == "MagnetPulse" then
 		radius = 48
 		accentColor = Color3.fromRGB(95, 200, 255)
-		warningText = "🧲 TITAN: Magnet-Impuls!"
+		warningText = "◈ TITAN: Magnet-Impuls!"
 	elseif kind == "LaserSweep" then
 		radius = 52
 		accentColor = Color3.fromRGB(255, 55, 85)

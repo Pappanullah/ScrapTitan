@@ -497,7 +497,7 @@ local function _activate(titan: Model, now: number): ()
 	_setArenaFloodlightMode("Overload")
 	_setHazardSirensActive(_resolveActiveSirenMode(titan))
 	_updateArenaStatusPylons(
-		"⚠ OVERLOAD-PHASE",
+		"⚡ OVERLOAD-PHASE",
 		"REAKTOR-HITZE +25% · GEYSIRE AKTIV",
 		Color3.fromRGB(255, 105, 32)
 	)
@@ -575,7 +575,7 @@ local function _processGeyserLaunches(now: number): ()
 				Remotes.get("AerialBoostState"):FireClient(player, boostPayload)
 				PlayerDataService.sendToast(
 					player,
-					"💨 DAMPFGEYSIR-BOOST! High-Ground-Cut aktiv!",
+					"◆ DAMPFGEYSIR-BOOST! High-Ground-Cut aktiv!",
 					Color3.fromRGB(95, 240, 255)
 				)
 				break

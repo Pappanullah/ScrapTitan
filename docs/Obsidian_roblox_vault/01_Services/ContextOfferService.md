@@ -3,14 +3,14 @@ tags: [service, server]
 layer: server
 status: active
 source: src/server/services/ContextOfferService.luau
-loc: 156
+loc: 192
 security_audit: false
 player_removing_cleanup: true
 ---
 
 # ContextOfferService
 
-> **Layer:** Server Service | **Source:** `src/server/services/ContextOfferService.luau` | **LOC:** 156 | **Dashboard:** [[00_Dashboard]]
+> **Layer:** Server Service | **Source:** `src/server/services/ContextOfferService.luau` | **LOC:** 192 | **Dashboard:** [[00_Dashboard]]
 
 ## Security & Lifecycle
 
@@ -28,6 +28,7 @@ player_removing_cleanup: true
 ## Referenced By
 
 - [[AdminTestService]]
+- [[DockVisualProgressionService]]
 - [[ExtractionRiskService]]
 
 ## Remotes Fired
@@ -41,7 +42,9 @@ player_removing_cleanup: true
 ## Public API
 
 - `ContextOfferService.tryReserve()`
+- `ContextOfferService.offerTierUp()`
 - `ContextOfferService.hasPassDef()`
+- `ContextOfferService.getDebugCounts()`
 - `ContextOfferService.resetForTest()`
 - `ContextOfferService.init()`
 

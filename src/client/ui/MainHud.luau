@@ -769,7 +769,7 @@ local function _initFlashDealTicker(screenGui: ScreenGui): ()
 
 	local tickerPill = Instance.new("Frame")
 	tickerPill.Name = "FlashDealTickerPill"
-	tickerPill.Position = UDim2.new(1, -294, 0, 58)
+	tickerPill.Position = UDim2.new(1, -294, 0, 66)
 	tickerPill.Size = UDim2.fromOffset(280, 26)
 	tickerPill.BackgroundColor3 = UiTheme.COLORS.BG_GLASS
 	tickerPill.BackgroundTransparency = 0.08
@@ -1893,7 +1893,7 @@ local function _initDroneFusionHud(screenGui: ScreenGui, openExclusive: (string)
 	local droneBtn = Instance.new("TextButton")
 	droneBtn.Name = "DroneFusionBtn"
 	droneBtn.Size = UDim2.fromOffset(90, 26)
-	droneBtn.Position = UDim2.new(1, -392, 0, 58)
+	droneBtn.Position = UDim2.new(1, -392, 0, 66)
 	droneBtn.BackgroundColor3 = UiTheme.COLORS.BG_GLASS
 	droneBtn.BackgroundTransparency = 0.12
 	droneBtn.AutoButtonColor = false
@@ -4048,14 +4048,6 @@ function MainHud.init(
 		return false, 96, 132
 	end
 
-	local function _avoidTutorialY(y: number, height: number): number
-		local tutVisible, tutTop, tutBottom = _getTutorialBannerBounds()
-		if tutVisible and y + height > tutTop - 4 and y < tutBottom + 4 then
-			return tutBottom + 6
-		end
-		return y
-	end
-
 	local function _layoutOverheatZonePill(): boolean
 		local cam = Workspace.CurrentCamera
 		local vpSize = if cam then cam.ViewportSize else Vector2.new(1280, 720)
@@ -4110,123 +4102,54 @@ function MainHud.init(
 
 		local tutGui = playerGui:FindFirstChild("ScrapTitanTutorialGui")
 		local tutBanner = if tutGui then tutGui:FindFirstChild("TutorialBanner") else nil
+
+		-- O75: ein einziger Meldungs-Slot unter der Titan-Leiste (hoechstens 2 Elemente oben Mitte)
+		local slotTaken = false
+		local function claim(obj: GuiObject?, height: number, position: UDim2): ()
+			if not obj or not obj.Visible then
+				return
+			end
+			if slotTaken then
+				obj.Position = UDim2.new(0.5, position.X.Offset, -1, 0)
+				return
+			end
+			slotTaken = true
+			obj.Position = position
+			nextY += height + 4
+		end
+
+		claim(alarmBanner, 26, UDim2.new(0.5, -220, 0, nextY))
+		claim(overloadPhasePill, 24, UDim2.new(0.5, 0, 0, nextY + 12))
+
 		if tutBanner and tutBanner:IsA("GuiObject") then
-			local tutTopY = math.max(96, nextY + 2)
-			tutBanner.Position =
-				UDim2.new(0.5, -math.floor(tutBanner.Size.X.Offset * 0.5), 0, tutTopY)
-			if tutBanner.Visible then
-				nextY = math.max(nextY, tutTopY + tutBanner.Size.Y.Offset + 4)
-			end
+			claim(
+				tutBanner,
+				tutBanner.Size.Y.Offset,
+				UDim2.new(0.5, -math.floor(tutBanner.Size.X.Offset * 0.5), 0, nextY)
+			)
 		end
 
-		if titanShieldPill.Visible then
-			nextY = _avoidTutorialY(nextY, 24)
-			titanShieldPill.Position = UDim2.new(0.5, -240, 0, nextY)
-			nextY += 28
-		end
-		if overloadPhasePill.Visible then
-			nextY = _avoidTutorialY(nextY, 24)
-			overloadPhasePill.Position = UDim2.new(0.5, 0, 0, nextY + 12)
-			nextY += 28
-		end
 		if overheatZonePill.Visible and not _layoutOverheatZonePill() then
-			nextY = _avoidTutorialY(nextY, 24)
-			overheatZonePill.Position = UDim2.new(0.5, 0, 0, nextY + 12)
-			nextY += 28
+			claim(overheatZonePill, 24, UDim2.new(0.5, 0, 0, nextY + 12))
 		end
-		if alarmBanner.Visible then
-			nextY = _avoidTutorialY(nextY, 26)
-			alarmBanner.Position = UDim2.new(0.5, -220, 0, nextY)
-			nextY += 30
-		end
-		if worldEventPill.Visible then
-			nextY = _avoidTutorialY(nextY, 24)
-			worldEventPill.Position = UDim2.new(0.5, -220, 0, nextY)
-			nextY += 28
-		end
-		local centerBottomLimitY = guiHeight - 96
-		local sideDockRight = guiWidth >= 1420
-		local sideWidth = if sideDockRight
-			then math.min(440, math.max(220, math.floor((guiWidth - 266) - (guiWidth * 0.5 + 224))))
-			else 440
-		local sideY = 112
-		local comboBanner = screenGui:FindFirstChild("ComboBannerPill")
-		if
-			comboBanner
-			and comboBanner:IsA("GuiObject")
-			and comboBanner.Visible
-			and sideDockRight
-		then
-			if math.max(196, nextY + 4) + 44 > guiHeight - 148 then
-				sideY = 162
+		claim(titanShieldPill, 24, UDim2.new(0.5, -240, 0, nextY))
+		local eventBanners: { GuiObject? } = {
+			_bossCounterBanner,
+			_bossRushBanner,
+			_endgameAttackBanner,
+			_magneticSurgeBanner,
+			_finisherChainBadge,
+		}
+		for i = 1, 5 do
+			local banner = eventBanners[i]
+			if banner then
+				banner.Size = UDim2.fromOffset(440, 24)
+				claim(banner, 24, UDim2.new(0.5, -220, 0, nextY))
 			end
 		end
+		claim(worldEventPill, 24, UDim2.new(0.5, -220, 0, nextY))
 
-		if _magneticSurgeBanner and _magneticSurgeBanner.Visible then
-			nextY = _avoidTutorialY(nextY, 24)
-			if sideDockRight and nextY + 24 > centerBottomLimitY then
-				_magneticSurgeBanner.Size = UDim2.fromOffset(sideWidth, 24)
-				_magneticSurgeBanner.Position = UDim2.new(0.5, 224, 0, sideY)
-				sideY += 28
-			else
-				_magneticSurgeBanner.Size = UDim2.fromOffset(440, 24)
-				_magneticSurgeBanner.Position =
-					UDim2.new(0.5, -220, 0, math.min(nextY, math.max(112, centerBottomLimitY - 24)))
-				nextY += 28
-			end
-		end
-		if _endgameAttackBanner and _endgameAttackBanner.Visible then
-			nextY = _avoidTutorialY(nextY, 24)
-			if sideDockRight and nextY + 24 > centerBottomLimitY then
-				_endgameAttackBanner.Size = UDim2.fromOffset(sideWidth, 24)
-				_endgameAttackBanner.Position = UDim2.new(0.5, 224, 0, sideY)
-				sideY += 28
-			else
-				_endgameAttackBanner.Size = UDim2.fromOffset(440, 24)
-				_endgameAttackBanner.Position =
-					UDim2.new(0.5, -220, 0, math.min(nextY, math.max(112, centerBottomLimitY - 24)))
-				nextY += 28
-			end
-		end
-		if _bossRushBanner and _bossRushBanner.Visible then
-			nextY = _avoidTutorialY(nextY, 24)
-			if sideDockRight and nextY + 24 > centerBottomLimitY then
-				_bossRushBanner.Size = UDim2.fromOffset(sideWidth, 24)
-				_bossRushBanner.Position = UDim2.new(0.5, 224, 0, sideY)
-				sideY += 28
-			else
-				_bossRushBanner.Size = UDim2.fromOffset(440, 24)
-				_bossRushBanner.Position =
-					UDim2.new(0.5, -220, 0, math.min(nextY, math.max(112, centerBottomLimitY - 24)))
-				nextY += 28
-			end
-		end
-		if _finisherChainBadge and _finisherChainBadge.Visible then
-			nextY = _avoidTutorialY(nextY, 24)
-			if sideDockRight and nextY + 24 > centerBottomLimitY then
-				_finisherChainBadge.Size = UDim2.fromOffset(sideWidth, 24)
-				_finisherChainBadge.Position = UDim2.new(0.5, 224, 0, sideY)
-				sideY += 28
-			else
-				_finisherChainBadge.Size = UDim2.fromOffset(440, 24)
-				_finisherChainBadge.Position =
-					UDim2.new(0.5, -220, 0, math.min(nextY, math.max(112, centerBottomLimitY - 24)))
-				nextY += 28
-			end
-		end
-		if _bossCounterBanner and _bossCounterBanner.Visible then
-			nextY = _avoidTutorialY(nextY, 24)
-			if sideDockRight and nextY + 24 > centerBottomLimitY then
-				_bossCounterBanner.Size = UDim2.fromOffset(sideWidth, 24)
-				_bossCounterBanner.Position = UDim2.new(0.5, 224, 0, sideY)
-				sideY += 28
-			else
-				_bossCounterBanner.Size = UDim2.fromOffset(440, 24)
-				_bossCounterBanner.Position =
-					UDim2.new(0.5, -220, 0, math.min(nextY, math.max(112, centerBottomLimitY - 24)))
-				nextY += 28
-			end
-		end
+		local comboBanner = screenGui:FindFirstChild("ComboBannerPill")
 
 		if comboBanner and comboBanner:IsA("GuiObject") then
 			local comboTopY = math.max(196, nextY + 4)
@@ -4501,7 +4424,7 @@ function MainHud.init(
 		{ id = "Index", glyph = "◈", label = "INDEX", color = UiTheme.COLORS.ACCENT_CYAN },
 		{ id = "Quests", glyph = "✓", label = "QUESTS", color = UiTheme.COLORS.ACCENT_SUCCESS },
 		{ id = "Social", glyph = "⇄", label = "SOCIAL", color = Color3.fromRGB(115, 200, 255) },
-		{ id = "Skills", glyph = "⚡", label = "SKILLS", color = UiTheme.COLORS.ACCENT_GOLD },
+		{ id = "Skills", glyph = "⚡", label = "SKILLS", color = UiTheme.COLORS.ACCENT_DANGER },
 		{ id = "Daily", glyph = "★", label = "DAILY", color = UiTheme.COLORS.ACCENT_SUCCESS },
 		{ id = "Pass", glyph = "◆", label = "PASS", color = UiTheme.COLORS.ACCENT_CYAN },
 	}

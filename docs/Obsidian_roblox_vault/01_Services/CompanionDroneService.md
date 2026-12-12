@@ -3,14 +3,14 @@ tags: [service, server]
 layer: server
 status: active
 source: src/server/services/CompanionDroneService.luau
-loc: 496
+loc: 501
 security_audit: true
 player_removing_cleanup: true
 ---
 
 # CompanionDroneService
 
-> **Layer:** Server Service | **Source:** `src/server/services/CompanionDroneService.luau` | **LOC:** 496 | **Dashboard:** [[00_Dashboard]]
+> **Layer:** Server Service | **Source:** `src/server/services/CompanionDroneService.luau` | **LOC:** 501 | **Dashboard:** [[00_Dashboard]]
 
 ## Security & Lifecycle
 

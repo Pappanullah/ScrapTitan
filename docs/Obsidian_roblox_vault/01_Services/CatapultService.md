@@ -3,14 +3,14 @@ tags: [service, server]
 layer: server
 status: active
 source: src/server/services/CatapultService.luau
-loc: 301
+loc: 505
 security_audit: true
 player_removing_cleanup: true
 ---
 
 # CatapultService
 
-> **Layer:** Server Service | **Source:** `src/server/services/CatapultService.luau` | **LOC:** 301 | **Dashboard:** [[00_Dashboard]]
+> **Layer:** Server Service | **Source:** `src/server/services/CatapultService.luau` | **LOC:** 505 | **Dashboard:** [[00_Dashboard]]
 
 ## Security & Lifecycle
 
@@ -21,6 +21,7 @@ player_removing_cleanup: true
 
 - [[Overhaul72Config]]
 - [[Overhaul73Config]]
+- [[Overhaul74Config]]
 - [[PlayerDataService]]
 - `Remotes`
 - [[SecurityAudit]]
@@ -41,6 +42,9 @@ player_removing_cleanup: true
 ## Public API
 
 - `CatapultService.simulateLaunchForTest()`
+- `CatapultService.verifyAllArcs()`
+- `CatapultService.setTargetForTest()`
+- `CatapultService.getDebugCounts()`
 - `CatapultService.isBuilt()`
 - `CatapultService.init()`
 

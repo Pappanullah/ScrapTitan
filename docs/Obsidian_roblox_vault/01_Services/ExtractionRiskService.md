@@ -3,14 +3,14 @@ tags: [service, server]
 layer: server
 status: active
 source: src/server/services/ExtractionRiskService.luau
-loc: 674
+loc: 676
 security_audit: true
 player_removing_cleanup: true
 ---
 
 # ExtractionRiskService
 
-> **Layer:** Server Service | **Source:** `src/server/services/ExtractionRiskService.luau` | **LOC:** 674 | **Dashboard:** [[00_Dashboard]]
+> **Layer:** Server Service | **Source:** `src/server/services/ExtractionRiskService.luau` | **LOC:** 676 | **Dashboard:** [[00_Dashboard]]
 
 ## Security & Lifecycle
 
@@ -21,6 +21,7 @@ player_removing_cleanup: true
 
 - [[AssetRegistry]]
 - [[ContextOfferService]]
+- [[DuoChallengeService]]
 - [[EconomyConfig]]
 - [[PlayerDataService]]
 - `Remotes`

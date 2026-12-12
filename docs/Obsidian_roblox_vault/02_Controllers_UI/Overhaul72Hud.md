@@ -3,12 +3,12 @@ tags: [client, ui]
 layer: client
 status: active
 source: src/client/ui/Overhaul72Hud.luau
-loc: 316
+loc: 322
 ---
 
 # Overhaul72Hud
 
-> **Layer:** Client UI Module | **Source:** `src/client/ui/Overhaul72Hud.luau` | **LOC:** 316 | **Dashboard:** [[00_Dashboard]]
+> **Layer:** Client UI Module | **Source:** `src/client/ui/Overhaul72Hud.luau` | **LOC:** 322 | **Dashboard:** [[00_Dashboard]]
 
 ## Dependencies (`require`)
 

@@ -19,31 +19,33 @@ export type ModalHandle = {
 
 local UiTheme = {}
 
+-- O75 "Bright Scrapyard Neon" (docs/VISUAL_BIBLE_O75.md)
 UiTheme.COLORS = table.freeze({
-	BG_VOID = Color3.fromRGB(10, 12, 17),
-	BG_DARK = Color3.fromRGB(16, 19, 25),
-	BG_PANEL = Color3.fromRGB(24, 29, 38),
-	BG_ELEVATED = Color3.fromRGB(30, 36, 48),
-	BG_CARD = Color3.fromRGB(34, 40, 52),
-	BG_GLASS = Color3.fromRGB(18, 22, 30),
-	OCHRE = Color3.fromRGB(235, 170, 58),
-	ACCENT_AMBER = Color3.fromRGB(235, 170, 58),
-	ACCENT_GOLD = Color3.fromRGB(255, 206, 78),
-	CYAN = Color3.fromRGB(0, 228, 255),
-	ACCENT_CYAN = Color3.fromRGB(0, 228, 255),
-	RED = Color3.fromRGB(245, 68, 78),
-	ACCENT_DANGER = Color3.fromRGB(245, 68, 78),
-	GREEN = Color3.fromRGB(85, 235, 130),
-	ACCENT_SUCCESS = Color3.fromRGB(85, 235, 130),
-	PURPLE = Color3.fromRGB(195, 75, 255),
-	ACCENT_MAGENTA = Color3.fromRGB(195, 75, 255),
-	TEXT_MAIN = Color3.fromRGB(242, 245, 250),
-	TEXT_DIM = Color3.fromRGB(168, 178, 195),
+	BG_VOID = Color3.fromRGB(16, 19, 38),
+	BG_DARK = Color3.fromRGB(24, 30, 56),
+	BG_PANEL = Color3.fromRGB(28, 35, 64),
+	BG_ELEVATED = Color3.fromRGB(38, 47, 84),
+	BG_CARD = Color3.fromRGB(44, 54, 95),
+	BG_GLASS = Color3.fromRGB(24, 30, 56),
+	OCHRE = Color3.fromRGB(255, 176, 32),
+	ACCENT_AMBER = Color3.fromRGB(255, 176, 32),
+	ACCENT_GOLD = Color3.fromRGB(255, 210, 63),
+	CYAN = Color3.fromRGB(30, 200, 255),
+	ACCENT_CYAN = Color3.fromRGB(30, 200, 255),
+	RED = Color3.fromRGB(255, 72, 62),
+	ACCENT_DANGER = Color3.fromRGB(255, 72, 62),
+	GREEN = Color3.fromRGB(67, 217, 89),
+	ACCENT_SUCCESS = Color3.fromRGB(67, 217, 89),
+	PURPLE = Color3.fromRGB(188, 104, 255),
+	ACCENT_MAGENTA = Color3.fromRGB(188, 104, 255),
+	TEXT_MAIN = Color3.fromRGB(255, 255, 255),
+	TEXT_DIM = Color3.fromRGB(196, 206, 232),
+	OUTLINE = Color3.fromRGB(14, 17, 30),
 })
 
 UiTheme.RADII = table.freeze({
-	SM = UDim.new(0, 6),
-	MD = UDim.new(0, 10),
+	SM = UDim.new(0, 8),
+	MD = UDim.new(0, 12),
 	LG = UDim.new(0, 14),
 	PILL = UDim.new(1, 0),
 })
@@ -78,6 +80,34 @@ function UiTheme.isLowGraphics(): boolean
 	return _lowGraphics
 end
 
+-- O75: dunkle 3D-Lippe am unteren Rand (Buttons, Kacheln, Kopfzeilen)
+local function _addLip(target: GuiObject, fill: Color3, height: number): Frame
+	local lip = Instance.new("Frame")
+	lip.Name = "_Lip"
+	lip.Size = UDim2.new(1, 0, 0, height)
+	lip.Position = UDim2.new(0, 0, 1, -height)
+	lip.BackgroundColor3 = fill:Lerp(Color3.new(0, 0, 0), 0.32)
+	lip.BorderSizePixel = 0
+	lip.ZIndex = target.ZIndex
+	lip.Parent = target
+	Instance.new("UICorner", lip).CornerRadius = UDim.new(0, height)
+	return lip
+end
+
+-- O75: heller Text bekommt einen harten dunklen Rand, dunkler Text bleibt ohne
+local function _outlineText(label: GuiObject, textColor: Color3): ()
+	local luminance = 0.299 * textColor.R + 0.587 * textColor.G + 0.114 * textColor.B
+	if luminance < 0.55 then
+		return
+	end
+	local textStroke = Instance.new("UIStroke")
+	textStroke.Name = "_TextOutline"
+	textStroke.ApplyStrokeMode = Enum.ApplyStrokeMode.Contextual
+	textStroke.Color = UiTheme.COLORS.OUTLINE
+	textStroke.Thickness = 1.6
+	textStroke.Parent = label
+end
+
 function UiTheme.stylePanel(frame: GuiObject, accentColor: Color3?, radius: number?): ()
 	local corner = Instance.new("UICorner")
 	corner.CornerRadius = UDim.new(0, radius or 10)
@@ -86,9 +116,9 @@ function UiTheme.stylePanel(frame: GuiObject, accentColor: Color3?, radius: numb
 	local resolvedAccent = accentColor or Color3.fromRGB(62, 72, 90)
 
 	local stroke = Instance.new("UIStroke")
-	stroke.Color = resolvedAccent
-	stroke.Thickness = 1.6
-	stroke.Transparency = 0.16
+	stroke.Color = UiTheme.COLORS.OUTLINE
+	stroke.Thickness = 3
+	stroke.Transparency = 0
 	stroke.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
 	stroke.Parent = frame
 
@@ -115,9 +145,9 @@ function UiTheme.stylePanel(frame: GuiObject, accentColor: Color3?, radius: numb
 	innerCorner.Parent = innerBevel
 
 	local innerStroke = Instance.new("UIStroke")
-	innerStroke.Color = Color3.fromRGB(255, 255, 255):Lerp(resolvedAccent, 0.35)
-	innerStroke.Thickness = 1
-	innerStroke.Transparency = 0.84
+	innerStroke.Color = resolvedAccent
+	innerStroke.Thickness = 2
+	innerStroke.Transparency = 0.2
 	innerStroke.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
 	innerStroke.Parent = innerBevel
 
@@ -144,7 +174,8 @@ local function _microFxAllowed(): boolean
 		return false
 	end
 	local lp = Players.LocalPlayer
-	return lp == nil or (lp:GetAttribute("LowVfxMode") ~= true and lp:GetAttribute("ReducedMotion") ~= true)
+	return lp == nil
+		or (lp:GetAttribute("LowVfxMode") ~= true and lp:GetAttribute("ReducedMotion") ~= true)
 end
 
 -- Hover-Lean/Tilt: +-2 Grad, Richtung deterministisch pro Button-Name
@@ -409,19 +440,12 @@ function UiTheme.createModalShell(
 
 	local header = Instance.new("Frame")
 	header.Size = UDim2.new(1, 0, 0, 50)
-	header.BackgroundColor3 = UiTheme.COLORS.BG_PANEL
+	header.BackgroundColor3 = accent:Lerp(Color3.new(0, 0, 0), 0.12)
 	header.ZIndex = 32
 	header.Parent = root
 	Instance.new("UICorner", header).CornerRadius = UiTheme.RADII.LG
 
-	local accentLine = Instance.new("Frame")
-	accentLine.Name = "AccentLine"
-	accentLine.Size = UDim2.new(1, -24, 0, 2)
-	accentLine.Position = UDim2.new(0, 12, 1, -2)
-	accentLine.BackgroundColor3 = accent
-	accentLine.BorderSizePixel = 0
-	accentLine.ZIndex = 33
-	accentLine.Parent = header
+	_addLip(header, accent, 6)
 
 	local titleLbl = Instance.new("TextLabel")
 	titleLbl.Size = UDim2.new(1, -64, 1, 0)
@@ -429,16 +453,17 @@ function UiTheme.createModalShell(
 	titleLbl.BackgroundTransparency = 1
 	titleLbl.TextXAlignment = Enum.TextXAlignment.Left
 	titleLbl.Text = title
-	titleLbl.TextColor3 = accent
-	titleLbl.TextSize = 20
-	titleLbl.Font = Enum.Font.GothamBlack
+	titleLbl.TextColor3 = UiTheme.COLORS.TEXT_MAIN
+	titleLbl.TextSize = 24
+	titleLbl.Font = Enum.Font.FredokaOne
 	titleLbl.TextTruncate = Enum.TextTruncate.AtEnd
 	titleLbl.ZIndex = 33
 	titleLbl.Parent = header
+	_outlineText(titleLbl, UiTheme.COLORS.TEXT_MAIN)
 
 	local closeBtn = Instance.new("TextButton")
-	closeBtn.Size = UDim2.fromOffset(34, 34)
-	closeBtn.Position = UDim2.new(1, -42, 0.5, -17)
+	closeBtn.Size = UDim2.fromOffset(44, 44)
+	closeBtn.Position = UDim2.new(1, -48, 0.5, -23)
 	closeBtn.BackgroundColor3 = UiTheme.COLORS.ACCENT_DANGER
 	closeBtn.Text = "X"
 	closeBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
@@ -447,6 +472,13 @@ function UiTheme.createModalShell(
 	closeBtn.ZIndex = 33
 	closeBtn.Parent = header
 	Instance.new("UICorner", closeBtn).CornerRadius = UiTheme.RADII.SM
+	local closeStroke = Instance.new("UIStroke")
+	closeStroke.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+	closeStroke.Color = UiTheme.COLORS.OUTLINE
+	closeStroke.Thickness = 2.5
+	closeStroke.Parent = closeBtn
+	_addLip(closeBtn, UiTheme.COLORS.ACCENT_DANGER, 4)
+	_outlineText(closeBtn, closeBtn.TextColor3)
 	UiTheme.addButtonJuice(closeBtn)
 
 	local body = Instance.new("Frame")
@@ -624,8 +656,8 @@ function UiTheme.createNavTile(
 	local tile = Instance.new("TextButton")
 	tile.Name = name
 	tile.Size = UDim2.fromOffset(88, 42)
-	tile.BackgroundColor3 = UiTheme.COLORS.BG_PANEL
-	tile.BackgroundTransparency = 0.08
+	tile.BackgroundColor3 = accent:Lerp(Color3.new(0, 0, 0), 0.12)
+	tile.BackgroundTransparency = 0
 	tile.AutoButtonColor = false
 	tile.Text = ""
 	tile.LayoutOrder = layoutOrder
@@ -634,19 +666,12 @@ function UiTheme.createNavTile(
 	Instance.new("UICorner", tile).CornerRadius = UiTheme.RADII.MD
 
 	local stroke = Instance.new("UIStroke")
-	stroke.Color = accent
-	stroke.Thickness = UiTheme.STROKES.HAIRLINE
-	stroke.Transparency = 0.35
+	stroke.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+	stroke.Color = UiTheme.COLORS.OUTLINE
+	stroke.Thickness = 2.5
 	stroke.Parent = tile
 
-	local topBar = Instance.new("Frame")
-	topBar.Name = "TopAccent"
-	topBar.Size = UDim2.new(1, -12, 0, 2)
-	topBar.Position = UDim2.fromOffset(6, 0)
-	topBar.BackgroundColor3 = accent
-	topBar.BorderSizePixel = 0
-	topBar.ZIndex = 13
-	topBar.Parent = tile
+	_addLip(tile, accent, 4)
 
 	local iconLbl = Instance.new("TextLabel")
 	iconLbl.Name = "Glyph"
@@ -654,9 +679,9 @@ function UiTheme.createNavTile(
 	iconLbl.Position = UDim2.fromOffset(0, 4)
 	iconLbl.BackgroundTransparency = 1
 	iconLbl.Text = glyph
-	iconLbl.TextColor3 = accent
-	iconLbl.Font = Enum.Font.GothamBlack
-	iconLbl.TextSize = 14
+	iconLbl.TextColor3 = UiTheme.COLORS.TEXT_MAIN
+	iconLbl.Font = Enum.Font.FredokaOne
+	iconLbl.TextSize = 17
 	iconLbl.ZIndex = 13
 	iconLbl.Parent = tile
 
@@ -667,11 +692,13 @@ function UiTheme.createNavTile(
 	textLbl.BackgroundTransparency = 1
 	textLbl.Text = label
 	textLbl.TextColor3 = UiTheme.COLORS.TEXT_MAIN
-	textLbl.Font = Enum.Font.GothamBold
-	textLbl.TextSize = 11
+	textLbl.Font = Enum.Font.FredokaOne
+	textLbl.TextSize = 12
 	textLbl.TextTruncate = Enum.TextTruncate.AtEnd
 	textLbl.ZIndex = 13
 	textLbl.Parent = tile
+	_outlineText(iconLbl, UiTheme.COLORS.TEXT_MAIN)
+	_outlineText(textLbl, UiTheme.COLORS.TEXT_MAIN)
 
 	local badge = Instance.new("Frame")
 	badge.Name = "Badge"
@@ -732,18 +759,22 @@ function UiTheme.createTacticalButton(
 	btn.AutoButtonColor = false
 	btn.Text = text
 	btn.TextColor3 = textColor
-	btn.Font = Enum.Font.GothamBlack
-	btn.TextSize = 14
+	btn.Font = Enum.Font.FredokaOne
+	btn.TextSize = 15
 	btn.TextTruncate = Enum.TextTruncate.AtEnd
 	btn.ZIndex = 14
 	btn.Parent = parent
 	Instance.new("UICorner", btn).CornerRadius = UiTheme.RADII.MD
 
 	local stroke = Instance.new("UIStroke")
-	stroke.Color = accentBorder or bgColor
-	stroke.Thickness = UiTheme.STROKES.PANEL
-	stroke.Transparency = 0.25
+	stroke.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+	stroke.Color = UiTheme.COLORS.OUTLINE
+	stroke.Thickness = 2.5
+	stroke.Transparency = 0
 	stroke.Parent = btn
+
+	_addLip(btn, accentBorder or bgColor, 4)
+	_outlineText(btn, textColor)
 
 	UiTheme.addButtonJuice(btn)
 	UiTheme.addGleamOnHover(btn)
@@ -766,14 +797,14 @@ function UiTheme.createRarityCard(
 	Instance.new("UICorner", card).CornerRadius = UiTheme.RADII.MD
 
 	local stroke = Instance.new("UIStroke")
-	stroke.Color = rarityColor
-	stroke.Thickness = UiTheme.STROKES.HAIRLINE
-	stroke.Transparency = 0.25
+	stroke.Color = UiTheme.COLORS.OUTLINE
+	stroke.Thickness = 2.5
+	stroke.Transparency = 0
 	stroke.Parent = card
 
 	local leftBar = Instance.new("Frame")
 	leftBar.Name = "RarityStrip"
-	leftBar.Size = UDim2.new(0, 4, 1, -12)
+	leftBar.Size = UDim2.new(0, 7, 1, -12)
 	leftBar.Position = UDim2.fromOffset(0, 6)
 	leftBar.BackgroundColor3 = rarityColor
 	leftBar.BorderSizePixel = 0

@@ -3,12 +3,12 @@ tags: [client, ui]
 layer: client
 status: active
 source: src/client/ui/ChipStack.luau
-loc: 73
+loc: 75
 ---
 
 # ChipStack
 
-> **Layer:** Client UI Module | **Source:** `src/client/ui/ChipStack.luau` | **LOC:** 73 | **Dashboard:** [[00_Dashboard]]
+> **Layer:** Client UI Module | **Source:** `src/client/ui/ChipStack.luau` | **LOC:** 75 | **Dashboard:** [[00_Dashboard]]
 
 ## Dependencies (`require`)
 

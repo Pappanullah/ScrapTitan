@@ -564,7 +564,7 @@ function SalvageService.damageTitanPartWithExecution(
 			_setArenaFloodlightMode("Execution")
 			_setArenaStatusPylonPriority(
 				"Execution",
-				"💥 STAGGER EXECUTION",
+				"⚡ STAGGER EXECUTION",
 				"+35% BONUS-LOOT GESICHERT",
 				Color3.fromRGB(255, 215, 75),
 				2.4
@@ -834,7 +834,7 @@ function SalvageService.init(): ()
 				PlayerDataService.sendToast(
 					player,
 					string.format(
-						"📡 TELEMETRIE: Kein Titan aktiv · Respawn in %ds",
+						"◈ TELEMETRIE: Kein Titan aktiv · Respawn in %ds",
 						snap.nextSpawnIn
 					),
 					Color3.fromRGB(130, 185, 225)
@@ -844,8 +844,8 @@ function SalvageService.init(): ()
 
 			local phaseLabel = if SalvageService.isStaggerActive()
 				then "⚡ STAGGER (1.5×)"
-				elseif OverloadPhaseService.isActive() then "⚠ OVERLOAD"
-				elseif snap.integrityPercent <= 15 then "🚨 KRITISCH"
+				elseif OverloadPhaseService.isActive() then "⚡ OVERLOAD"
+				elseif snap.integrityPercent <= 15 then "⚡ KRITISCH"
 				else "NOMINAL"
 
 			local coreLabel = if snap.coreHarvested
@@ -854,7 +854,7 @@ function SalvageService.init(): ()
 				else "KERN VERSIEGELT"
 
 			local msg = string.format(
-				"📡 %s (%s) · %d%% HP · %s · Teile %d/%d · %s",
+				"◈ %s (%s) · %d%% HP · %s · Teile %d/%d · %s",
 				snap.titanName,
 				snap.rarityLabel,
 				snap.integrityPercent,
@@ -1295,7 +1295,7 @@ function SalvageService.init(): ()
 					else
 						Remotes.get("ActionFeed"):FireAllClients({
 							text = string.format(
-								"✈️ %s landet AERIAL CHAIN ×%d (%.1f× | +$%d)!",
+								"◆ %s landet AERIAL CHAIN ×%d (%.1f× | +$%d)!",
 								player.DisplayName,
 								chain,
 								aerialMult,
@@ -1311,7 +1311,7 @@ function SalvageService.init(): ()
 			if isBreach then
 				_breachCooldown[player] = now + 4.0
 				Remotes.get("ActionFeed"):FireAllClients({
-					text = "💥 " .. player.DisplayName .. " zündet OVERCHARGE BREACH!",
+					text = "⚡ " .. player.DisplayName .. " zündet OVERCHARGE BREACH!",
 					color = Color3.fromRGB(255, 140, 230),
 				})
 				local staggerTriggered = false

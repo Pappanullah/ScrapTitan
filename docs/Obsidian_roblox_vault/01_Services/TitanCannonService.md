@@ -3,14 +3,14 @@ tags: [service, server]
 layer: server
 status: active
 source: src/server/services/TitanCannonService.luau
-loc: 367
+loc: 374
 security_audit: true
 player_removing_cleanup: true
 ---
 
 # TitanCannonService
 
-> **Layer:** Server Service | **Source:** `src/server/services/TitanCannonService.luau` | **LOC:** 367 | **Dashboard:** [[00_Dashboard]]
+> **Layer:** Server Service | **Source:** `src/server/services/TitanCannonService.luau` | **LOC:** 374 | **Dashboard:** [[00_Dashboard]]
 
 ## Security & Lifecycle
 
@@ -33,6 +33,7 @@ player_removing_cleanup: true
 
 ## Remotes Fired
 
+- [[ActionFeed]] (`FireAllClients`)
 - [[TitanCannonState]] (`FireClient`)
 
 ## Remotes Handled

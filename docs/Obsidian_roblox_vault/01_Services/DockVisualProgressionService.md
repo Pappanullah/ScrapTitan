@@ -3,14 +3,14 @@ tags: [service, server]
 layer: server
 status: active
 source: src/server/services/DockVisualProgressionService.luau
-loc: 1234
+loc: 1236
 security_audit: true
 player_removing_cleanup: true
 ---
 
 # DockVisualProgressionService
 
-> **Layer:** Server Service | **Source:** `src/server/services/DockVisualProgressionService.luau` | **LOC:** 1234 | **Dashboard:** [[00_Dashboard]]
+> **Layer:** Server Service | **Source:** `src/server/services/DockVisualProgressionService.luau` | **LOC:** 1236 | **Dashboard:** [[00_Dashboard]]
 
 ## Security & Lifecycle
 
@@ -20,6 +20,7 @@ player_removing_cleanup: true
 ## Dependencies (`require`)
 
 - [[AssetRegistry]]
+- [[ContextOfferService]]
 - [[PlayerDataService]]
 - `Remotes`
 - [[SecurityAudit]]

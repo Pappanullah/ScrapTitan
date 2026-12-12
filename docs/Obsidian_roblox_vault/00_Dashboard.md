@@ -13,13 +13,13 @@ status: active
 
 | Metric | Value | Notes |
 | :--- | ---: | :--- |
-| Total `.luau` Source Files | **140** | Includes server/client bootstraps, services, controllers, UI, shared configs & network |
-| Server Services (`01_Services`) | **71** | 39 with [[SecurityAudit]], 55 with `PlayerRemoving` cleanup |
+| Total `.luau` Source Files | **142** | Includes server/client bootstraps, services, controllers, UI, shared configs & network |
+| Server Services (`01_Services`) | **72** | 40 with [[SecurityAudit]], 55 with `PlayerRemoving` cleanup |
 | Client Controllers & UI (`02_Controllers_UI`) | **39** | 19 Controllers + 20 UI Modules |
 | Network Remotes (`03_Remotes`) | **98** | Declared in `src/shared/network/Remotes.luau` |
-| Shared Configs (`04_Config_Balancing`) | **25** | Balancing, cosmetics, audio & asset registry |
+| Shared Configs (`04_Config_Balancing`) | **26** | Balancing, cosmetics, audio & asset registry |
 | Blender `.fbx` Assets (`05_Assets_Design`) | **131** | 25 imported in Studio, 109 pending batch import |
-| Total Vault Notes | **237** | 100% automated cross-linked knowledge graph |
+| Total Vault Notes | **239** | 100% automated cross-linked knowledge graph |
 
 ## Core Gameplay Loop
 
@@ -43,7 +43,7 @@ flowchart LR
 ## Vault Navigation (All 6 Sections)
 
 ### 1. Server Services (`01_Services/`)
-Core entry points (71 modules, bootstrapped by `src/server/init.server.luau` with 73 requires):
+Core entry points (72 modules, bootstrapped by `src/server/init.server.luau` with 74 requires):
 - **Core Gameplay:** [[TitanSpawnerService]], [[SalvageService]], [[CarryService]], [[DockService]], [[CoreAlarmService]], [[OverloadPhaseService]]
 - **Data & Security:** [[DataService]], [[PlayerDataService]], [[SecurityAudit]], [[AnalyticsService]], [[MonetizationService]]
 - **World & Endgame:** [[WorldBuilderService]], [[WorldZonesService]], [[ZoneGameplayService]], [[ZoneFastTravelService]], [[RaidRewardService]], [[DockVisualProgressionService]], [[ExoVisualService]], [[ExoCutterVisualService]], [[DroneFusionService]], [[ServerOverdriveService]], [[ExtractionRiskService]], [[ServerBountyService]], [[WorldEventService]], [[ContractService]], [[DockTrophyService]], [[SkillTreeService]], [[RebirthService]]
@@ -59,7 +59,7 @@ All **98** RemoteEvents declared in `src/shared/network/Remotes.luau`:
 - **Overhaul 23–64 Remotes:** [[OverloadPhaseState]], [[ContractSync]], [[TitanMutatorSync]], [[TitanCollapseFinisher]], [[TrophyShowcaseSync]], [[LootOrbBurst]], [[RareDropBanner]], [[HangarUpgradeFx]], [[BossTelegraphFx]], [[CoreExtractionCelebration]], [[HangarHypeFx]], [[RaidMvpBanner]], [[RequestFastTravel]], [[FastTravelFx]], [[CutterBeamFx]], [[RequestDroneFusion]], [[DroneFusionFx]], [[ServerOverdriveFx]], [[ArmorShearFx]], [[TitanCollapseFx]], [[ExtractionJackpotFx]], [[ServerBountySync]], [[SquadLinkFx]]
 
 ### 4. Config & Balancing (`04_Config_Balancing/`)
-All **25** shared configuration modules:
+All **26** shared configuration modules:
 - [[GameInfo]], [[TitanConfig]], [[ToolTiers]], [[Upgrades]], [[MutationConfig]], [[AssetRegistry]], [[Sounds]], [[Monetization]]
 - [[GadgetConfig]], [[SkillTreeConfig]], [[RelicConfig]], [[SeasonPassConfig]], [[DailyRewardConfig]], [[AchievementConfig]], [[DockSkinConfig]], [[WorldEventConfig]]
 

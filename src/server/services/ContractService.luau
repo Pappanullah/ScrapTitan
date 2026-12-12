@@ -260,7 +260,7 @@ function ContractService.init(): ()
 
 			local feedPayload: Remotes.ActionFeedPayload = {
 				text = string.format(
-					"📜 %s hat Auftrag „%s“ abgeschlossen (+$%d, Titel: %s)!",
+					"■ %s hat Auftrag „%s“ abgeschlossen (+$%d, Titel: %s)!",
 					player.DisplayName,
 					def.title,
 					def.rewardCash,

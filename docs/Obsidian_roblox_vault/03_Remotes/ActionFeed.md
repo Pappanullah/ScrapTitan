@@ -18,6 +18,7 @@ source: src/shared/network/Remotes.luau
 - [[BountyService]] (`FireAllClients`)
 - [[ContractService]] (`FireAllClients`)
 - [[CoopExtractionService]] (`FireAllClients`)
+- [[DuoChallengeService]] (`FireClient`)
 - [[FinisherChainService]] (`FireAllClients`)
 - [[OverloadPhaseService]] (`FireAllClients`)
 - [[PitRailgunService]] (`FireAllClients`)
@@ -27,8 +28,10 @@ source: src/shared/network/Remotes.luau
 - [[ServerOverdriveService]] (`FireAllClients`)
 - [[SupplyDropService]] (`FireAllClients`)
 - [[TitanBossAttackService]] (`FireAllClients`)
+- [[TitanCannonService]] (`FireAllClients`)
 - [[TitanShieldService]] (`FireAllClients`)
 - [[TitanSpawnerService]] (`FireAllClients`)
+- [[TitanWindowService]] (`FireAllClients`)
 - [[WeatherService]] (`FireAllClients`)
 
 ## Listeners

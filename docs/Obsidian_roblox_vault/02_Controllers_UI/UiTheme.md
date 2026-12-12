@@ -3,12 +3,12 @@ tags: [client, ui]
 layer: client
 status: active
 source: src/client/ui/UiTheme.luau
-loc: 794
+loc: 825
 ---
 
 # UiTheme
 
-> **Layer:** Client UI Module | **Source:** `src/client/ui/UiTheme.luau` | **LOC:** 794 | **Dashboard:** [[00_Dashboard]]
+> **Layer:** Client UI Module | **Source:** `src/client/ui/UiTheme.luau` | **LOC:** 825 | **Dashboard:** [[00_Dashboard]]
 
 ## Dependencies (`require`)
 
