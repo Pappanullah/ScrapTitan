@@ -1,17 +1,18 @@
 --!strict
--- Deko und Tiefe fuer die Schrottinsel: Grashuegel, Schrotthaufen, Baeume, kleine Nachbarinseln.
+-- Deko und Tiefe fuer die Schrottinsel: Grashuegel, Schrottplatz, Baeume, kleine Nachbarinseln.
 -- Nur Optik aus einfachen Teilen; Wege, Stationen, Arena und Docks bleiben frei.
 
 local Kit = require(script.Parent:WaitForChild("StationKit"))
 local Scenery = require(script.Parent:WaitForChild("SceneryKit"))
 local Landmarks = require(script.Parent:WaitForChild("IslandLandmarks"))
+local ScrapProps = require(script.Parent:WaitForChild("ScrapProps"))
 
 local IslandDecor = {}
 
 local GRASS_DARK = Color3.fromRGB(78, 146, 70)
 local GRASS_LIGHT = Color3.fromRGB(116, 186, 92)
-local RUST = Color3.fromRGB(196, 92, 44)
-local TIRE = Color3.fromRGB(44, 48, 58)
+
+type Mound = { x: number, z: number, y: number, radius: number }
 
 -- Winkelbereiche (Grad, 90 = Richtung Startpunkt), die frei bleiben
 local function _isFree(x: number, z: number): boolean
@@ -19,13 +20,6 @@ local function _isFree(x: number, z: number): boolean
 		return false
 	end
 	return true
-end
-
-local function _deco(parent: Instance, name: string, size: Vector3, cf: CFrame, color: Color3): Part
-	local part = Kit.part(parent, name, size, cf, color)
-	part.CanQuery = false
-	part.CanTouch = false
-	return part
 end
 
 local function _ground(part: Part): ()
@@ -50,42 +44,6 @@ local function _patches(folder: Folder, top: number, radius: number, rng: Random
 	end
 end
 
-local function _scrapPile(folder: Folder, at: Vector3, rng: Random): ()
-	local base = CFrame.new(at)
-	for i = 1, 3 do
-		local turn = CFrame.Angles(0, rng:NextNumber(0, math.pi), rng:NextNumber(-0.25, 0.25))
-		local offset = Vector3.new(rng:NextNumber(-3, 3), 0.8 + i * 0.5, rng:NextNumber(-3, 3))
-		local color = ({ RUST, Kit.METAL, Kit.ORANGE })[i]
-		_deco(
-			folder,
-			"ScrapBeam",
-			Vector3.new(7, 1.4, 1.6),
-			base * CFrame.new(offset) * turn,
-			color
-		)
-	end
-	for i = 1, 2 do
-		local tire = _deco(
-			folder,
-			"ScrapTire",
-			Vector3.new(1.2, 4.4, 4.4),
-			base
-				* CFrame.new(if i == 1 then -3.5 else 3, 2.2, if i == 1 then 2 else -2.5)
-				* CFrame.Angles(0, rng:NextNumber(0, math.pi), 0),
-			TIRE
-		)
-		tire.Shape = Enum.PartType.Cylinder
-	end
-	local barrel = _deco(
-		folder,
-		"ScrapBarrel",
-		Vector3.new(4, 2.8, 2.8),
-		base * CFrame.new(0, 2, 3.5) * CFrame.Angles(0, 0, math.pi / 2),
-		Kit.BLUE
-	)
-	barrel.Shape = Enum.PartType.Cylinder
-end
-
 local function _neighbours(folder: Folder, radius: number, rng: Random): ()
 	for i = 1, 6 do
 		local angle = math.rad(i * 60 + 12)
@@ -102,31 +60,82 @@ local function _neighbours(folder: Folder, radius: number, rng: Random): ()
 	end
 end
 
--- Gestufte Huegel am Rand, genau zwischen den zwoelf Docks
-local function _hills(folder: Folder, top: number, radius: number, rng: Random): ()
-	for i = 0, 11 do
-		local angle = math.rad(i * 30 + 16)
-		local at = Vector3.new(math.cos(angle), 0, math.sin(angle)) * (radius - 15)
-		local height = if i % 3 == 0 then 3.2 else 2.2
-		Scenery.disc(folder, "Hill", 12, height, at, top + height, Scenery.GRASS_DARK)
-		Scenery.disc(folder, "HillTop", 8, height, at, top + height * 2, Scenery.GRASS_LIGHT)
-		local peak = at + Vector3.new(0, top + height * 2, 0)
-		Scenery.tree(folder, peak, rng:NextNumber(1, 1.5), i)
-		local side = CFrame.lookAt(at, Vector3.zero).RightVector
-		Scenery.rock(folder, at + side * 9 + Vector3.new(0, top + height, 0), 0.8, rng)
+-- Hoehe der Oberflaeche (Boden oder Kuppe) an einer Stelle
+local function _surface(mounds: { Mound }, top: number, x: number, z: number): number
+	local height = top
+	for _, mound in mounds do
+		local rest = mound.radius ^ 2 - (x - mound.x) ^ 2 - (z - mound.z) ^ 2
+		if rest > 0 then
+			height = math.max(height, mound.y + math.sqrt(rest))
+		end
 	end
+	return height
 end
 
-local function _meadow(folder: Folder, top: number, radius: number, rng: Random): ()
+-- Grosse Kugel, tief versenkt: nur eine sanfte, begehbare Kuppe schaut heraus
+local function _mound(
+	folder: Folder,
+	mounds: { Mound },
+	top: number,
+	at: Vector3,
+	diameter: number,
+	height: number,
+	color: Color3
+): ()
+	local radius = diameter / 2
+	local center = Vector3.new(at.X, top + height - radius, at.Z)
+	local part = Scenery.deco(folder, "Hill", Vector3.one * diameter, CFrame.new(center), color)
+	part.Shape = Enum.PartType.Ball
+	part.CastShadow = false
+	table.insert(mounds, { x = center.X, z = center.Z, y = center.Y, radius = radius })
+end
+
+-- Runde Huegel am Rand, genau zwischen den zwoelf Docks
+local function _hills(folder: Folder, top: number, radius: number, rng: Random): { Mound }
+	local mounds: { Mound } = {}
+	for i = 0, 11 do
+		-- bei 75 und 105 Grad stehen Stationen
+		if i == 2 or i == 3 then
+			continue
+		end
+		local angle = math.rad(i * 30 + 15)
+		local at = Vector3.new(math.cos(angle), 0, math.sin(angle)) * (radius - 30)
+		local side = CFrame.lookAt(at, Vector3.zero).RightVector
+		local big = i % 3 == 0
+		local height = if big then 5 else 3.8
+		_mound(folder, mounds, top, at, if big then 44 else 36, height, Scenery.GRASS_DARK)
+		local flank = if i % 2 == 0 then 1 else -1
+		_mound(folder, mounds, top, at + side * (10 * flank), 24, 2.8, Scenery.GRASS)
+		if big then
+			_mound(folder, mounds, top, at - side * (10 * flank), 18, 2.2, Scenery.GRASS_LIGHT)
+		end
+
+		local peak = Vector3.new(at.X, _surface(mounds, top, at.X, at.Z) - 0.2, at.Z)
+		Scenery.tree(folder, peak, rng:NextNumber(1, 1.5), i)
+		local spot = at - side * (8 * flank)
+		local ground = _surface(mounds, top, spot.X, spot.Z) - 0.3
+		Scenery.rock(folder, Vector3.new(spot.X, ground, spot.Z), 0.8, rng)
+	end
+	return mounds
+end
+
+local function _meadow(
+	folder: Folder,
+	mounds: { Mound },
+	top: number,
+	radius: number,
+	rng: Random
+): ()
 	for i = 1, 44 do
 		local angle = rng:NextNumber(0, math.pi * 2)
 		local distance = rng:NextNumber(52, radius - 42)
 		local x, z = math.cos(angle) * distance, math.sin(angle) * distance
-		if _isFree(x, z) then
+		if _isFree(x, z) and not ScrapProps.occupies(x, z) then
+			local at = Vector3.new(x, _surface(mounds, top, x, z), z)
 			if i % 4 == 0 then
-				Scenery.rock(folder, Vector3.new(x, top, z), rng:NextNumber(0.5, 0.9), rng)
+				Scenery.rock(folder, at, rng:NextNumber(0.5, 0.9), rng)
 			else
-				Scenery.flowers(folder, Vector3.new(x, top, z), rng)
+				Scenery.flowers(folder, at, rng)
 			end
 		end
 	end
@@ -138,20 +147,18 @@ function IslandDecor.build(island: Folder, top: number, radius: number): ()
 	local rng = Random.new(761)
 
 	_patches(folder, top, radius, rng)
+	local mounds = _hills(folder, top, radius, rng)
 	for i = 1, 20 do
 		local angle = math.rad(i * 18 + 9)
 		local distance = if i % 2 == 0 then radius - 46 else radius - 64
 		local x, z = math.cos(angle) * distance, math.sin(angle) * distance
 		if _isFree(x, z) then
-			if i % 5 == 0 then
-				_scrapPile(folder, Vector3.new(x, top, z), rng)
-			else
-				Scenery.tree(folder, Vector3.new(x, top, z), rng:NextNumber(0.9, 1.4), i)
-			end
+			local at = Vector3.new(x, _surface(mounds, top, x, z) - 0.2, z)
+			Scenery.tree(folder, at, rng:NextNumber(0.9, 1.4), i)
 		end
 	end
-	_hills(folder, top, radius, rng)
-	_meadow(folder, top, radius, rng)
+	_meadow(folder, mounds, top, radius, rng)
+	ScrapProps.build(folder, top)
 	Scenery.cliffs(folder, top, radius, rng)
 	_neighbours(folder, radius, rng)
 	Landmarks.build(folder, rng)

@@ -62,6 +62,14 @@ local _trophyFolder: Folder? = nil
 local _inspectLimiter = SecurityAudit.createLimiter("InspectDockShowcase", 4, 2)
 
 local function _getDockCFrame(dockIndex: number): CFrame
+	-- O76: dem echten Dock folgen (auf der Insel liegt es tiefer als frueher)
+	local arena = Workspace:FindFirstChild("ScrapTitanArena")
+	local dockModel = arena and arena:FindFirstChild("Dock_" .. tostring(dockIndex))
+	local platform = dockModel and dockModel:FindFirstChild("Platform")
+	if platform and platform:IsA("BasePart") then
+		return platform.CFrame
+	end
+
 	local angle = ((dockIndex - 1) / TitanConfig.DOCK_COUNT) * math.pi * 2
 	local pos = Vector3.new(
 		math.cos(angle) * TitanConfig.DOCK_RADIUS,

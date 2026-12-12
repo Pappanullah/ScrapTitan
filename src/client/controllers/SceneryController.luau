@@ -11,6 +11,8 @@ local SceneryController = {}
 local _localPlayer = Players.LocalPlayer
 local _spinning: { [PVInstance]: CFrame } = {}
 local _bobbing: { [PVInstance]: CFrame } = {}
+local _swinging: { [PVInstance]: CFrame } = {}
+local _riding: { [PVInstance]: CFrame } = {}
 local _initialized = false
 
 local function _track(tag: string, list: { [PVInstance]: CFrame }): ()
@@ -48,6 +50,32 @@ local function _step(): ()
 			target:PivotTo(base + Vector3.new(0, lift, 0))
 		end
 	end
+	for target, base in _swinging do
+		local degrees = target:GetAttribute("SwingDegrees")
+		local seconds = target:GetAttribute("SwingSeconds")
+		local phase = target:GetAttribute("SwingPhase")
+		if
+			typeof(degrees) == "Vector3"
+			and type(seconds) == "number"
+			and type(phase) == "number"
+		then
+			local wave = math.sin((now / seconds + phase) * math.pi * 2)
+			local turn = degrees * math.rad(1) * wave
+			target:PivotTo(base * CFrame.Angles(turn.X, turn.Y, turn.Z))
+		end
+	end
+	for target, base in _riding do
+		local offset = target:GetAttribute("RideOffset")
+		local seconds = target:GetAttribute("RideSeconds")
+		local phase = target:GetAttribute("RidePhase")
+		if
+			typeof(offset) == "Vector3"
+			and type(seconds) == "number"
+			and type(phase) == "number"
+		then
+			target:PivotTo(base + offset * ((now / seconds + phase) % 1))
+		end
+	end
 end
 
 function SceneryController.init(): ()
@@ -57,6 +85,8 @@ function SceneryController.init(): ()
 	_initialized = true
 	_track("ScenerySpin", _spinning)
 	_track("SceneryBob", _bobbing)
+	_track("ScenerySwing", _swinging)
+	_track("SceneryRide", _riding)
 	RunService.RenderStepped:Connect(_step)
 end
 

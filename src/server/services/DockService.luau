@@ -18,6 +18,8 @@ local DockTrophyService = require(script.Parent:WaitForChild("DockTrophyService"
 local DockVisualProgressionService =
 	require(script.Parent:WaitForChild("DockVisualProgressionService"))
 local CrewService = require(script.Parent:WaitForChild("CrewService"))
+-- O76: Spielzeug-Docks auf der Insel (nur Optik)
+local IslandDock = require(script.Parent.Parent:WaitForChild("world"):WaitForChild("IslandDock"))
 local QuestService = require(script.Parent:WaitForChild("QuestService"))
 local SecurityAudit = require(script.Parent:WaitForChild("SecurityAudit"))
 local WorldBuilderService = require(script.Parent:WaitForChild("WorldBuilderService"))
@@ -1208,6 +1210,34 @@ local function _releaseDock(player: Player): ()
 	end
 end
 
+-- Die Docks zeigen Name, Ausbau-Stufe und Verdienst ihres Besitzers
+local function _updateIslandDocks(): ()
+	for _, dock in ipairs(_docks) do
+		local model = dock.platform.Parent
+		local owner = dock.owner
+		local session = owner and PlayerDataService.get(owner)
+		if model and model:IsA("Model") then
+			model:SetAttribute("OwnerUserId", if owner then owner.UserId else 0)
+			-- Name und Verdienst stehen am Torbogen: alte Doppel-Schilder aus
+			local oldSign = dock.ownerLabel:FindFirstAncestorOfClass("BillboardGui")
+			if oldSign then
+				oldSign.Enabled = false
+			end
+			local board = model:FindFirstChild("DockStatusBoard")
+			local boardGui = board and board:FindFirstChildOfClass("SurfaceGui")
+			if boardGui then
+				boardGui.Enabled = false
+			end
+			IslandDock.update(model, {
+				ownerName = if owner then owner.DisplayName else nil,
+				stage = if owner then DockVisualProgressionService.getTierForPlayer(owner) else 1,
+				cash = if session then session.cash else 0,
+				passivePerSec = if owner then PlayerDataService.getPassiveIncome(owner) else 0,
+			})
+		end
+	end
+end
+
 function DockService.init(): ()
 	_buildArena()
 	DockVisualProgressionService.init()
@@ -1271,6 +1301,15 @@ function DockService.init(): ()
 		_sellDebounce[player] = nil
 		_releaseDock(player)
 	end)
+
+	if FeatureFlags.NEW_ISLAND then
+		task.spawn(function()
+			while true do
+				_updateIslandDocks()
+				task.wait(1)
+			end
+		end)
+	end
 
 	-- Passives Einkommen jede Sekunde auszahlen
 	task.spawn(function()

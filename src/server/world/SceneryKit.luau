@@ -73,7 +73,7 @@ function SceneryKit.disc(
 	return part
 end
 
--- Der Client dreht bzw. wiegt alles mit diesen Tags (SceneryController)
+-- Der Client bewegt alles mit diesen Tags (SceneryController)
 function SceneryKit.spin(target: Instance, axis: Vector3): ()
 	target:SetAttribute("SpinAxis", axis)
 	CollectionService:AddTag(target, "ScenerySpin")
@@ -83,6 +83,22 @@ function SceneryKit.bob(target: Instance, height: number, seconds: number): ()
 	target:SetAttribute("BobHeight", height)
 	target:SetAttribute("BobSeconds", seconds)
 	CollectionService:AddTag(target, "SceneryBob")
+end
+
+-- Pendelt um den Pivot; degrees = groesster Ausschlag je Achse
+function SceneryKit.swing(target: Instance, degrees: Vector3, seconds: number, phase: number?): ()
+	target:SetAttribute("SwingDegrees", degrees)
+	target:SetAttribute("SwingSeconds", seconds)
+	target:SetAttribute("SwingPhase", phase or 0)
+	CollectionService:AddTag(target, "ScenerySwing")
+end
+
+-- Faehrt immer wieder vom Startpunkt um "offset" weiter (Foerderband, Rauch)
+function SceneryKit.ride(target: Instance, offset: Vector3, seconds: number, phase: number?): ()
+	target:SetAttribute("RideOffset", offset)
+	target:SetAttribute("RideSeconds", seconds)
+	target:SetAttribute("RidePhase", phase or 0)
+	CollectionService:AddTag(target, "SceneryRide")
 end
 
 local function _trunk(folder: Instance, base: CFrame, height: number, scale: number): ()
@@ -122,21 +138,23 @@ local function _roundTree(folder: Instance, at: Vector3, scale: number): ()
 end
 
 local function _pineTree(folder: Instance, at: Vector3, scale: number): ()
-	_trunk(folder, CFrame.new(at), 4 * scale, scale)
-	for level = 1, 4 do
-		local y = at.Y + (2.4 + level * 2.1) * scale
-		local disc = SceneryKit.disc(
+	_trunk(folder, CFrame.new(at), 5 * scale, scale)
+	-- hohe Krone aus drei einfarbigen Ballen, leicht versetzt: kein Tortenstapel
+	for _, puff in
+		{
+			{ Vector3.new(0, 6.4, 0), 6.6 },
+			{ Vector3.new(0.5, 9.6, 0.3), 5 },
+			{ Vector3.new(-0.2, 12.2, -0.2), 3.2 },
+		}
+	do
+		SceneryKit.ball(
 			folder,
-			"PineTier",
-			(5.2 - level * 0.95) * scale,
-			2.2 * scale,
-			at,
-			y,
-			if level % 2 == 0 then LEAF else PINE
+			"PinePuff",
+			(puff[2] :: number) * scale,
+			at + (puff[1] :: Vector3) * scale,
+			PINE
 		)
-		disc.CanCollide = false
 	end
-	SceneryKit.ball(folder, "PineTip", 1.5 * scale, at + Vector3.new(0, 11.4 * scale, 0), LEAF_LIGHT)
 end
 
 local function _bush(folder: Instance, at: Vector3, scale: number): ()

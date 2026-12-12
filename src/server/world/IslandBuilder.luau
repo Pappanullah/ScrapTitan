@@ -177,10 +177,11 @@ local function _buildFunnel(island: Folder, onSellTouch: (BasePart) -> ()): ()
 	sign.Name = "SellSign"
 	-- feste Pixelgroesse: aus der Naehe wird das Schild nicht riesig
 	sign.Size = UDim2.fromOffset(170, 42)
-	sign.StudsOffset = Vector3.new(0, 7, 0)
+	sign.StudsOffset = Vector3.new(0, 11, 0)
 	sign.LightInfluence = 0
 	sign.MaxDistance = 55
 	sign.Parent = pad
+	sign:AddTag("WorldSign")
 
 	local label = Instance.new("TextLabel")
 	label.Size = UDim2.fromScale(1, 1)
@@ -217,6 +218,7 @@ function IslandBuilder.init(onSellTouch: (BasePart) -> (), onCatapultTouch: (Bas
 	IslandDecor.build(island, TOP, RADIUS)
 	_buildFunnel(island, onSellTouch)
 	HubBuilder.build(island, TOP, onCatapultTouch)
+	HubBuilder.buildSellShop(island, FUNNEL, TOP)
 	_placeSpawn(island)
 	island.Parent = Workspace
 end

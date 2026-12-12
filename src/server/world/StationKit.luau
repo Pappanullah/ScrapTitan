@@ -67,6 +67,8 @@ function StationKit.sign(
 	-- nur in der Naehe, damit die Schilder den Titan nicht verdecken
 	sign.MaxDistance = math.min(maxDistance, 55)
 	sign.Parent = adornee
+	-- SignController blendet verdeckte Schilder aus
+	sign:AddTag("WorldSign")
 
 	local label = Instance.new("TextLabel")
 	label.Size = UDim2.fromScale(1, 1)
