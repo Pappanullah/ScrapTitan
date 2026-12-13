@@ -660,9 +660,9 @@ local function _startSlam(crab: Crab, target: Vector3, now: number): ()
 	mark.Shape = Enum.PartType.Cylinder
 	mark.Size = Vector3.new(0.2, SLAM_RADIUS * 2, SLAM_RADIUS * 2)
 	mark.CFrame = CFrame.new(crab.slamPos) * UPRIGHT
-	mark.Color = Color3.fromRGB(255, 50, 40)
+	mark.Color = Color3.fromRGB(255, 0, 60)
 	mark.Material = Enum.Material.Neon
-	mark.Transparency = 0.65
+	mark.Transparency = 0.3
 	mark.Anchored = true
 	mark.CanCollide = false
 	mark.CanQuery = false
