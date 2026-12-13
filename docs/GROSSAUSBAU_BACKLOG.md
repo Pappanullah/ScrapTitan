@@ -27,7 +27,7 @@
 - [ ] 21. Freunde — Das Fenster ist komplett leer; stattdessen Freunde-Bilder mit Einladen-Knopf oder das Fenster nicht anbieten (10_freunde). _(Kind/Nörgler)_
 - [ ] 22. Aufträge — Eine Textwand in Mini-Schrift; stattdessen je Auftrag Bild, Balken und ein großer Preis (12_auftraege). _(Kind/Nörgler)_
 - [ ] 23. Welt — Eine einzige runde Wiese, die man von oben komplett sieht; stattdessen Gebiete mit sichtbaren Toren (oben_gesamt, weit_nord). _(Kind/Nörgler)_
-- [ ] 24. Horizont — Rundum leeres Blau ohne Ziel; stattdessen riesige Wahrzeichen in der Ferne (rand_0, dock_9 bis dock_12). _(Kind/Nörgler)_
+- [x] 24. Horizont — Rundum leeres Blau ohne Ziel; stattdessen riesige Wahrzeichen in der Ferne (rand_0, dock_9 bis dock_12). _(Kind/Nörgler)_
 - [ ] 25. Titan — Kaum größer als Häuser und aus der Ferne ein Spielzeug; stattdessen mindestens dreimal so hoch (13_hud, titan_front, titan_seite). _(Kind/Nörgler)_
 - [ ] 26. Belohnung — Vom Start aus sind weder nächstes Upgrade noch Beute zu sehen, nur "$0"; stattdessen "nächstes: stärkerer Brenner" mit Bild und Balken (13_hud). _(Kind/Nörgler)_
 - [ ] 27. Kisten-Geld — "SPIN (99 R$)" steht einem neuen Spieler ohne Spielinhalt gegenüber und das Fenster soll aus sein; stattdessen ausblenden (09_kiste). _(Kind/Nörgler)_

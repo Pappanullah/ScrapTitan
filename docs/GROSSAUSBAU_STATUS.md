@@ -113,3 +113,6 @@ Auftrag: `docs/AUFTRAG_GROSSAUSBAU.md`. Zweig: `overhaul-77`. Stapel: `docs/GROS
 - Goldregen alle 4 Min (erster nach 100 s): 24 Zahnraeder a 20 $ um den Titan
 - Banner fuer wichtige Ansagen (vorher unsichtbar: Gold-Krabbe, Blechflitzer)
 - Offen: 47 nur mit einem Ereignis statt sieben; kein Ton
+
+## Runde 14
+- Fernziele rundum: Leuchtturm, Riesenrad, schlafender Roboter; alle sechs 1,4-fach
