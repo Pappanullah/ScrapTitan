@@ -23,7 +23,7 @@
 - [x] 17. Führung — Nur ein dünner weißer Strich zeigt den Weg; stattdessen dicke, leuchtende Pfeile am Boden bis zum Titan (13_hud 844x390). _(Kind/Nörgler)_
 - [ ] 18. Titan — Keine Schwachstelle und keine Schnittlinie markiert; stattdessen ein blinkendes erstes Teil mit Finger-Symbol (13_hud, titan_front). _(Kind/Nörgler)_
 - [ ] 19. Figur — Die Spielfigur ist eine fast schwarze Silhouette; stattdessen eine bunte Weste und ein Helm (13_hud alle, spawn_blick). _(Kind/Nörgler)_
-- [ ] 20. Shop-Bilder — Stärke, Tasche, Tempo und Magnet zeigen Blitz, weißes Quadrat, Pfeile und Raute; stattdessen Brenner, Rucksack, Schuh, Magnet (01_shop). _(Kind/Nörgler)_
+- [x] 20. Shop-Bilder — Stärke, Tasche, Tempo und Magnet zeigen Blitz, weißes Quadrat, Pfeile und Raute; stattdessen Brenner, Rucksack, Schuh, Magnet (01_shop). _(Kind/Nörgler)_
 - [ ] 21. Freunde — Das Fenster ist komplett leer; stattdessen Freunde-Bilder mit Einladen-Knopf oder das Fenster nicht anbieten (10_freunde). _(Kind/Nörgler)_
 - [ ] 22. Aufträge — Eine Textwand in Mini-Schrift; stattdessen je Auftrag Bild, Balken und ein großer Preis (12_auftraege). _(Kind/Nörgler)_
 - [ ] 23. Welt — Eine einzige runde Wiese, die man von oben komplett sieht; stattdessen Gebiete mit sichtbaren Toren (oben_gesamt, weit_nord). _(Kind/Nörgler)_

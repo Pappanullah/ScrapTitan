@@ -14,6 +14,7 @@ local Remotes = require(Shared:WaitForChild("network"):WaitForChild("Remotes"))
 
 local UiTheme = require(script.Parent.Parent:WaitForChild("UiTheme"))
 local WindowKit = require(script.Parent:WaitForChild("WindowKit"))
+local ShopIcons = require(script.Parent:WaitForChild("ShopIcons"))
 local FeedbackController = require(
 	script.Parent.Parent.Parent:WaitForChild("controllers"):WaitForChild("FeedbackController")
 )
@@ -114,7 +115,9 @@ function ShopWindow.create(parent: Instance)
 		local head = WindowKit.box(card, spec.color)
 		head.Position = UDim2.fromOffset(8, 8)
 		head.Size = UDim2.new(1, -16, 0, 96)
-		WindowKit.label(head, spec.glyph, 56, 6, 60)
+		if not ShopIcons.draw(head, spec.id, 6) then
+			WindowKit.label(head, spec.glyph, 56, 6, 60)
+		end
 		local title = WindowKit.label(head, spec.name, 24, 62, 30)
 		title.TextStrokeTransparency = 0.2
 

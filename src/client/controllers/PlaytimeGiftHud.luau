@@ -10,7 +10,7 @@ local function _build(): (ScreenGui, TextLabel)
 	local gui = Instance.new("ScreenGui")
 	gui.Name = "PlaytimeGiftGui"
 	gui.ResetOnSpawn = false
-	gui.DisplayOrder = 2
+	gui.DisplayOrder = -1
 
 	local label = Instance.new("TextLabel")
 	label.AnchorPoint = Vector2.new(1, 0)

@@ -96,3 +96,7 @@ Auftrag: `docs/AUFTRAG_GROSSAUSBAU.md`. Zweig: `overhaul-77`. Stapel: `docs/GROS
 ## Runde 9
 - Rost-Krake 1,6-fach (nur Krake); Animation vermisst erst den gelandeten Titan (Arme haengen nicht mehr in der Luft)
 - Offen: Kopf am Handy oben abgeschnitten aus der Naehe; hoehere Titanen unveraendert
+
+## Runde 10
+- Sieg ueber die grosse Krake samt Kern-Ernte geprueft
+- Shop zeigt Bilder (Saege, Rucksack, Schuh, Magnet); Geschenk-Anzeige liegt hinter Fenstern
