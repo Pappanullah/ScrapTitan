@@ -80,7 +80,7 @@ J = Ja, N = Nein (Mangel), O = offen. A gemessen, B im Spiel gesehen, C Handy-Si
 | TX-33 | O | - | Geräte-Sprache nicht getestet |
 | TX-34 | J | D | Schrift sind Textfelder, keine Bilder |
 
-## Katalog 22 Zugänglichkeit: 26 von 32 beantwortet (81 %), 16 Ja, 10 Nein
+## Katalog 22 Zugänglichkeit: 26 von 32 beantwortet (81 %), 17 Ja, 9 Nein
 
 | Frage | Antwort | Stufe | Notiz |
 |---|---|---|---|
@@ -96,7 +96,7 @@ J = Ja, N = Nein (Mangel), O = offen. A gemessen, B im Spiel gesehen, C Handy-Si
 | ZG-10 | J | B | alles ohne Hören bedient und verstanden |
 | ZG-11 | N | B | Ziele und Schlösser brauchen Lesen |
 | ZG-12 | J | B | Zahnrad, ein Klick |
-| ZG-13 | N | D | Einstellungen nur auf dem Gerät gesetzt, nie gespeichert |
+| ZG-13 | J | D | im Spielstand gespeichert (berichtigt in Runde 2) |
 | ZG-14 | J | B | Sprache wechselt sofort |
 | ZG-15 | J | C | Handy-Simulation: Stick, Schneiden, Sprung |
 | ZG-16 | J | B | Schneiden durch Halten |

@@ -105,7 +105,7 @@ Beweisstufen A–E siehe Skill. Nummern werden nie neu vergeben.
 | M-0099 | SY-04 | Mehr-Fenster | Grünes Zeichen auf grüner, gelbes auf gelber Kachel -> **heller Kreis dahinter** | K | offen | B, Runde 1 |
 | M-0100 | TX-02 | Bossbalken | „MK-I“ versteht kein Kind -> **„Stufe 1“** | K | behoben | B, „Stufe 1“, Runde 1 |
 | M-0101 | HUD-11 | Titanwechsel | Drei Meldungen stapeln sich gleichzeitig (Schild, Luftschiff-Paket, neuer Titan) und verdecken die Mitte -> **höchstens eine große Meldung** | M | offen | B, Runde 1 |
-| M-0102 | ZG-13 | Optionen | Einstellungen (Ton aus, Sprache) sind nach dem Neustart weg -> **speichern** | S | offen | D, Runde 1 |
+| M-0102 | ZG-13 | Optionen | Einstellungen (Ton aus, Sprache) sind nach dem Neustart weg -> **speichern** | S | widerlegt | D, Runde 2: PlayerSettingsService speichert und lädt sie |
 | M-0103 | TX-07 | Schnellreise, Tod, Katapult | ZURUECK, WAEHLE, OEFFNEN, SAEURE -> **Umlaute** | M | behoben | D, Runde 1 |
 | M-0104 | TX-04 | Englische Fassung | Reiter, Sammlung und „erst …“ halb deutsch -> **ganz englisch** | M | behoben | B, Runde 1 |
 | M-0105 | TX-03 | Textbestand | SCRAP SMELTER / BEREIT, CLEAN-CLIP, TIN SPRINTER in der deutschen Fassung -> **deutsch oder entfernen** | M | offen | D, Runde 1 |

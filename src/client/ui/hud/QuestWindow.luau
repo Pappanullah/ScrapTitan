@@ -202,6 +202,7 @@ function QuestWindow.create(parent: Instance)
 				elseif ready then "Abholen!"
 				else "noch nicht"
 			card.button.BackgroundTransparency = if ready or claimed then 0 else 1
+			card.button.Interactable = ready
 			for _, part in card.button:GetDescendants() do
 				if part:IsA("UIStroke") then
 					part.Enabled = ready or claimed

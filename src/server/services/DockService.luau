@@ -228,7 +228,7 @@ local function _handleSellTouch(dock: DockSlot, hit: BasePart): ()
 		end)
 	end
 	if dock.sellFlashLabel and dock.sellFlashLabel.Parent then
-		dock.sellFlashLabel.Text = string.format("SCRAP SMELTER\n+$%d", finalCash)
+		dock.sellFlashLabel.Text = string.format("SCHMELZE\n+$%d", finalCash)
 		dock.sellFlashLabel.TextColor3 = Color3.fromRGB(130, 255, 145)
 		task.delay(1.6, function()
 			if
@@ -236,7 +236,7 @@ local function _handleSellTouch(dock: DockSlot, hit: BasePart): ()
 				and dock.sellFlashLabel
 				and dock.sellFlashLabel.Parent
 			then
-				dock.sellFlashLabel.Text = "SCRAP SMELTER\nBEREIT"
+				dock.sellFlashLabel.Text = "SCHMELZE\nBEREIT"
 				dock.sellFlashLabel.TextColor3 = Color3.fromRGB(255, 195, 95)
 			end
 		end)
@@ -782,7 +782,7 @@ local function _buildScrapSmelterHopper(
 	flashLabel.Size = UDim2.fromScale(1, 1)
 	flashLabel.BackgroundColor3 = Color3.fromRGB(18, 22, 28)
 	flashLabel.BackgroundTransparency = 0.08
-	flashLabel.Text = "SCRAP SMELTER\nBEREIT"
+	flashLabel.Text = "SCHMELZE\nBEREIT"
 	flashLabel.TextColor3 = Color3.fromRGB(255, 195, 95)
 	flashLabel.TextScaled = true
 	flashLabel.Font = Enum.Font.GothamBold

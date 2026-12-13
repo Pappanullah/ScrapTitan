@@ -96,7 +96,12 @@ local function _gear(folder: Instance, cf: CFrame): ()
 	local onWheel = _builder(wheel, hub)
 	for i = 0, 5 do
 		local turn = CFrame.Angles(0, 0, math.rad(i * 30))
-		onWheel("Spoke", Vector3.new(44, 6, 3 + i * 0.05), turn, if i % 2 == 0 then GOLD else Kit.ORANGE)
+		onWheel(
+			"Spoke",
+			Vector3.new(44, 6, 3 + i * 0.05),
+			turn,
+			if i % 2 == 0 then GOLD else Kit.ORANGE
+		)
 		onWheel("Tooth", Vector3.new(7, 8, 3.4), turn * CFrame.new(24, 0, 0), GOLD)
 		onWheel("Tooth", Vector3.new(7, 8, 3.4), turn * CFrame.new(-24, 0, 0), GOLD)
 	end
@@ -126,9 +131,18 @@ local function _lighthouse(folder: Instance, cf: CFrame): ()
 	local top = cf * CFrame.new(0, 72, 0)
 	local lamp = _model(folder, "LightBeam", top)
 	for _, side in { -1, 1 } do
-		local beam = _builder(lamp, top)("Beam", Vector3.new(60, 3, 3), CFrame.new(side * 34, 0, 0), GOLD)
-		_glow(beam)
-		beam.Transparency = 0.6
+		local build = _builder(lamp, top)
+		for step = 1, 3 do
+			local beam = build(
+				"Beam",
+				Vector3.new(14, step * 4, step * 4),
+				CFrame.new(side * (step * 14 - 3), 0, 0),
+				GOLD
+			)
+			_glow(beam)
+			beam.Shape = Enum.PartType.Cylinder
+			beam.Transparency = 0.6 + step * 0.1
+		end
 	end
 	Scenery.spin(lamp, Vector3.new(0, 30, 0))
 end
@@ -165,7 +179,14 @@ local function _sleeper(folder: Instance, cf: CFrame): ()
 	local box = _builder(folder, cf)
 	box("Chest", Vector3.new(40, 30, 20), CFrame.new(0, 8, 0), RUST)
 	box("ChestPlate", Vector3.new(24, 16, 2), CFrame.new(0, 10, 11), NAVY)
-	_glow(box("Heart", Vector3.new(7, 7, 1), CFrame.new(0, 10, 12.4) * CFrame.Angles(0, 0, math.rad(45)), CYAN))
+	_glow(
+		box(
+			"Heart",
+			Vector3.new(7, 7, 1),
+			CFrame.new(0, 10, 12.4) * CFrame.Angles(0, 0, math.rad(45)),
+			CYAN
+		)
+	)
 	for _, side in { -1, 1 } do
 		box("Shoulder", Vector3.new(16, 14, 16), CFrame.new(side * 28, 18, 0), Kit.ORANGE)
 		box("Arm", Vector3.new(9, 30, 10), CFrame.new(side * 32, -2, 4), Kit.METAL)
@@ -201,11 +222,8 @@ function IslandLandmarks.build(parent: Instance, rng: Random): ()
 	for _, spot in spots do
 		local angle = math.rad(spot[1] :: number)
 		local distance = spot[2] :: number
-		local at = Vector3.new(
-			math.cos(angle) * distance,
-			spot[3] :: number,
-			math.sin(angle) * distance
-		)
+		local at =
+			Vector3.new(math.cos(angle) * distance, spot[3] :: number, math.sin(angle) * distance)
 		local radius = spot[4] :: number
 		local model = _model(folder, "Landmark", CFrame.new(at))
 		Scenery.islet(model, at, radius)

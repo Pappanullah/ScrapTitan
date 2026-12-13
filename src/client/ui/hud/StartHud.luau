@@ -107,6 +107,11 @@ local function _buildMoneyCard(screenGui: ScreenGui): ()
 	card.BackgroundColor3 = UiTheme.COLORS.BG_PANEL
 	card.Parent = screenGui
 	UiTheme.stylePanel(card, UiTheme.COLORS.ACCENT_SUCCESS)
+	card.BackgroundTransparency = 0.2
+	local rim = card:FindFirstChildOfClass("UIStroke")
+	if rim then
+		rim.Thickness = 1.5
+	end
 
 	local money = Instance.new("TextLabel")
 	money.Name = "Money"
@@ -270,6 +275,17 @@ local function _buildMenus(screenGui: ScreenGui, openWindow: (string) -> ()): ()
 		btn.Name = "Menu_" .. item.id
 		btn.Position = UDim2.new(((index - 1) % 3) / 3, 5, ((index - 1) // 3) / 2, 4)
 		btn.Size = UDim2.new(1 / 3, -10, 0.5, -10)
+		local halo = WindowKit.box(btn, UiTheme.COLORS.TEXT_MAIN)
+		halo.Name = "Halo"
+		halo.AnchorPoint = Vector2.new(0.5, 0)
+		halo.Position = UDim2.new(0.5, 0, 0, 6)
+		halo.Size = UDim2.fromOffset(64, 64)
+		halo.BackgroundTransparency = 0.45
+		for _, child in halo:GetChildren() do
+			if child:IsA("UICorner") then
+				child.CornerRadius = UDim.new(1, 0)
+			end
+		end
 		if not ShopIcons.draw(btn, item.id, 8) then
 			WindowKit.label(btn, item.glyph, 48, 14, 52)
 		end
@@ -350,9 +366,9 @@ local function _buildMenus(screenGui: ScreenGui, openWindow: (string) -> ()): ()
 			local hint = _lockedBy(item.id)
 			tile.BackgroundColor3 = if hint then UiTheme.COLORS.BG_ELEVATED else item.color
 			caption.Text = hint or item.text
-			caption.TextSize = if hint then 16 else 22
-			caption.Position = UDim2.fromOffset(6, if hint then 92 else 68)
-			caption.Size = UDim2.new(1, -12, 0, if hint then 38 else 44)
+			caption.TextSize = if hint then 17 else 22
+			caption.Position = UDim2.fromOffset(6, if hint then 90 else 68)
+			caption.Size = UDim2.new(1, -12, 0, if hint then 44 else 44)
 			-- auch gesperrt steht da, was man bekommt
 			local title = tile:FindFirstChild("LockedName") :: TextLabel
 			title.Visible = hint ~= nil
@@ -364,19 +380,37 @@ local function _buildMenus(screenGui: ScreenGui, openWindow: (string) -> ()): ()
 		end
 	end)
 
-	shopBtn.Activated:Connect(function()
+	local function openShop(): ()
 		more.setVisible(false)
 		openWindow("Shop")
-	end)
-	moreBtn.Activated:Connect(function()
+	end
+	local function toggleMore(): ()
 		local show = not more.isVisible()
 		openWindow("None") -- schliesst alle anderen Fenster
 		more.setVisible(show)
+	end
+	shopBtn.Activated:Connect(openShop)
+	moreBtn.Activated:Connect(toggleMore)
+	if not touch then
+		shopBtn.Text = "⇄ SHOP [B]"
+		moreBtn.Text = "◆ MEHR [N]"
+		shopBtn.TextSize = 16
+		moreBtn.TextSize = 16
+	end
+	UserInputService.InputBegan:Connect(function(input: InputObject, processed: boolean)
+		if processed then
+			return
+		end
+		if input.KeyCode == Enum.KeyCode.B then
+			openShop()
+		elseif input.KeyCode == Enum.KeyCode.N and moreBtn.Visible then
+			toggleMore()
+		end
 	end)
 
 	local gear = _button(screenGui, "StartSettingsBtn", "⚙", UiTheme.COLORS.BG_PANEL)
 	gear.Size = UDim2.fromOffset(52, 52)
-	gear.Position = UDim2.new(1, -62, 0, 8)
+	gear.Position = UDim2.new(1, -62, 0, 10)
 	gear.TextSize = 26
 	gear.Activated:Connect(function()
 		more.setVisible(false)

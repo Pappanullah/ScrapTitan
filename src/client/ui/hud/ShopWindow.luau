@@ -135,8 +135,17 @@ function ShopWindow.create(parent: Instance)
 		maxed.Position = button.Position
 		maxed.Size = button.Size
 		maxed.TextColor3 = UiTheme.COLORS.ACCENT_GOLD
+		-- zwei schnelle Druecke sollen nicht zwei Stufen kaufen
+		local waiting = false
 		button.Activated:Connect(function()
+			if waiting then
+				return
+			end
+			waiting = true
 			Remotes.get("BuyUpgrade"):FireServer(spec.id)
+			task.delay(0.5, function()
+				waiting = false
+			end)
 		end)
 
 		cards[spec.id] = {

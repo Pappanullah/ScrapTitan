@@ -51,7 +51,7 @@ function IndexWindow.create(parent: Instance, entries: { Entry })
 	scroll.Parent = body
 
 	local grid = Instance.new("UIGridLayout")
-	grid.CellSize = UDim2.new(0.25, -12, 0, 116)
+	grid.CellSize = UDim2.new(0.25, -12, 0, 92)
 	grid.CellPadding = UDim2.fromOffset(10, 10)
 	grid.SortOrder = Enum.SortOrder.LayoutOrder
 	grid.Parent = scroll
@@ -81,16 +81,16 @@ function IndexWindow.create(parent: Instance, entries: { Entry })
 				continue
 			end
 			local card = WindowKit.box(scroll, UiTheme.COLORS.BG_CARD)
-			card.LayoutOrder = order
+			card.LayoutOrder = if has then order else 1000 + order
 			WindowKit.outline(card)
 			local icon =
 				WindowKit.box(card, if has then entry.color else UiTheme.COLORS.BG_ELEVATED)
-			icon.Position = UDim2.new(0.5, -28, 0, 8)
-			icon.Size = UDim2.fromOffset(56, 56)
+			icon.Position = UDim2.new(0.5, -23, 0, 6)
+			icon.Size = UDim2.fromOffset(46, 46)
 			if not has then
-				WindowKit.label(icon, "?", 34, 0, 56)
+				WindowKit.label(icon, "?", 30, 0, 46)
 			end
-			WindowKit.label(card, if has then entry.name else "Noch offen", 15, 70, 42)
+			WindowKit.label(card, if has then entry.name else "Noch offen", 15, 54, 38)
 		end
 
 		local share = found / math.max(1, #entries)
@@ -105,7 +105,9 @@ function IndexWindow.create(parent: Instance, entries: { Entry })
 				break
 			end
 		end
-		progress.Text = string.format("%d / %d gefunden%s", found, #entries, goal)
+		progress.Text = if found == 0
+			then "Schneide den Titan und finde Teile!"
+			else string.format("%d / %d gefunden%s", found, #entries, goal)
 	end
 
 	local chooseTab = WindowKit.tabs(

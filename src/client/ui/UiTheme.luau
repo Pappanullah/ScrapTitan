@@ -724,13 +724,20 @@ function UiTheme.createModalShell(
 		end
 		local from, extent = root.AbsolutePosition, root.AbsoluteSize
 		local at = input.Position
-		if at.X < from.X or at.Y < from.Y or at.X > from.X + extent.X or at.Y > from.Y + extent.Y then
+		if
+			at.X < from.X
+			or at.Y < from.Y
+			or at.X > from.X + extent.X
+			or at.Y > from.Y + extent.Y
+		then
+			FeedbackController.playSfx("UI_CLICK")
 			setVisible(false)
 		end
 	end)
 
 	local backKey = UserInputService.InputBegan:Connect(function(input: InputObject)
 		if input.KeyCode == Enum.KeyCode.ButtonB and backdrop.Visible then
+			FeedbackController.playSfx("UI_CLICK")
 			setVisible(false)
 		end
 	end)

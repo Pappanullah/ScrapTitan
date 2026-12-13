@@ -19,7 +19,7 @@ local STEP = 10
 local MAX_TARGET = 80
 local REWARD = 150
 -- neben dem Weg, mit Blick zum Startpunkt
-local SIGN_AT = Vector3.new(-15, 0.75, 82)
+local SIGN_AT = Vector3.new(-23, 0.75, 82)
 local SIGN_FACES = Vector3.new(-4, 0.75, 104)
 
 local BOARD = Color3.fromRGB(34, 44, 86)
@@ -102,6 +102,10 @@ local function _buildSign(): ()
 	_fill = fill
 
 	_text(gui, 0.77, 0.19, GREEN).Text = string.format("Goldregen + $%d", REWARD)
+
+	-- kleiner als das eigentliche Ziel, vom Boden aus skaliert
+	model.WorldPivot = base
+	model:ScaleTo(0.75)
 
 	model.Parent = Workspace
 	_render()

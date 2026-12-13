@@ -118,13 +118,15 @@ local function _trunk(folder: Instance, base: CFrame, height: number, scale: num
 	)
 end
 
-local function _roundTree(folder: Instance, at: Vector3, scale: number): ()
+local function _roundTree(folder: Instance, at: Vector3, scale: number, tint: Color3?): ()
 	_trunk(folder, CFrame.new(at), 6 * scale, scale)
+	local main = tint or LEAF
+	local light = if tint then tint:Lerp(Color3.new(1, 1, 1), 0.35) else LEAF_LIGHT
 	local crowns = {
-		{ Vector3.new(0, 8.4, 0), 7, LEAF },
-		{ Vector3.new(2.4, 7, 0.9), 4.8, LEAF },
-		{ Vector3.new(-2.1, 7.2, -1.1), 4.8, LEAF },
-		{ Vector3.new(-0.8, 10.6, 0.9), 4.4, LEAF_LIGHT },
+		{ Vector3.new(0, 8.4, 0), 7, main },
+		{ Vector3.new(2.4, 7, 0.9), 4.8, main },
+		{ Vector3.new(-2.1, 7.2, -1.1), 4.8, main },
+		{ Vector3.new(-0.8, 10.6, 0.9), 4.4, light },
 	}
 	for _, crown in crowns do
 		SceneryKit.ball(
@@ -169,14 +171,19 @@ local function _bush(folder: Instance, at: Vector3, scale: number): ()
 	)
 end
 
--- kind 1 = rund, 2 = Tanne, 3 = Busch
+local BLOSSOM = Color3.fromRGB(255, 140, 185)
+local AUTUMN = Color3.fromRGB(255, 160, 50)
+
+-- kind 1 = rund, 2 = Tanne, 3 = Busch, 4 = Bluetenbaum (rosa oder orange)
 function SceneryKit.tree(folder: Instance, at: Vector3, scale: number, kind: number): ()
-	if kind % 3 == 1 then
+	if kind % 4 == 1 then
 		_roundTree(folder, at, scale)
-	elseif kind % 3 == 2 then
+	elseif kind % 4 == 2 then
 		_pineTree(folder, at, scale)
-	else
+	elseif kind % 4 == 3 then
 		_bush(folder, at, scale)
+	else
+		_roundTree(folder, at, scale, if kind % 8 == 0 then BLOSSOM else AUTUMN)
 	end
 end
 

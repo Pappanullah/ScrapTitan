@@ -125,8 +125,13 @@ end
 
 local function _buildFree(ctx: Ctx): ()
 	_box(ctx, "FreePost", Vector3.new(0.6, 3.6, 0.6), Vector3.new(8.25, 1.8, -11.3), DARK)
-	local board =
-		_box(ctx, "SignBoard", Vector3.new(4.6, 1.8, 0.4), Vector3.new(8.25, 4.5, -11.3), FREE_RAIL)
+	local board = _box(
+		ctx,
+		"SignBoard",
+		Vector3.new(4.6, 1.8, 0.4),
+		Vector3.new(8.25, 4.5, -11.3),
+		ctx.accent:Lerp(DARK, 0.25)
+	)
 	for _, face in { Enum.NormalId.Front, Enum.NormalId.Back } do
 		_label(_gui(board, face), "NameText", 0.1, 0.8, WHITE).Text = "FREI"
 	end
@@ -374,12 +379,13 @@ local function _updateTexts(folder: Instance, info: DockInfo): ()
 	end
 end
 
-local function _paint(dockModel: Model, platform: BasePart, accent: Color3?): ()
-	platform.Color = if accent then accent:Lerp(WHITE, 0.6) else FREE_PLATFORM
+-- auch freie Docks tragen ihre Farbe, nur blasser: so sehen die zwoelf nicht gleich aus
+local function _paint(dockModel: Model, platform: BasePart, accent: Color3, owned: boolean): ()
+	platform.Color = if owned then accent:Lerp(WHITE, 0.6) else accent:Lerp(FREE_PLATFORM, 0.55)
 	platform:SetAttribute("KeepColor", true)
 	for _, child in dockModel:GetChildren() do
 		if child.Name == "SafetyRail" and child:IsA("BasePart") then
-			child.Color = accent or FREE_RAIL
+			child.Color = if owned then accent else accent:Lerp(FREE_RAIL, 0.3)
 			child:SetAttribute("KeepColor", true)
 		end
 	end
@@ -394,7 +400,7 @@ function IslandDock.update(dockModel: Model, info: DockInfo): ()
 	local accent = ACCENTS[(index - 1) % #ACCENTS + 1]
 	local owner = info.ownerName
 	local stage = if owner then math.clamp(math.floor(info.stage), 1, 4) else 0
-	_paint(dockModel, platform, if owner then accent else nil)
+	_paint(dockModel, platform, accent, owner ~= nil)
 
 	local folder = dockModel:FindFirstChild(DECOR_NAME)
 	if

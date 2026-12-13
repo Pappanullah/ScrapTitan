@@ -105,10 +105,34 @@ local function _spawnOre(position: Vector3): ()
 	part.CFrame = CFrame.new(position + Vector3.new(0, 1.2, 0))
 		* CFrame.Angles(0, math.random() * 6, 0)
 	_shard(part, Vector3.new(1.7, 1.3, 1.6), CFrame.Angles(0.7, 0.8, 0.4), ROCK, false)
-	_shard(part, Vector3.new(1.4, 1.1, 1.5), CFrame.new(0.7, -0.2, 0.3) * CFrame.Angles(0.3, 0.5, 0.9), ROCK, false)
-	_shard(part, Vector3.new(0.55, 1.9, 0.55), CFrame.new(-0.3, 0.9, 0.1) * CFrame.Angles(0.2, 0.8, 0.35), LAVA, true)
-	_shard(part, Vector3.new(0.45, 1.4, 0.45), CFrame.new(0.55, 0.7, -0.35) * CFrame.Angles(-0.5, 0.2, -0.5), GLOW, true)
-	_shard(part, Vector3.new(0.35, 1.1, 0.35), CFrame.new(0.15, 0.7, 0.65) * CFrame.Angles(0.7, 0, -0.2), LAVA, true)
+	_shard(
+		part,
+		Vector3.new(1.4, 1.1, 1.5),
+		CFrame.new(0.7, -0.2, 0.3) * CFrame.Angles(0.3, 0.5, 0.9),
+		ROCK,
+		false
+	)
+	_shard(
+		part,
+		Vector3.new(0.55, 1.9, 0.55),
+		CFrame.new(-0.3, 0.9, 0.1) * CFrame.Angles(0.2, 0.8, 0.35),
+		LAVA,
+		true
+	)
+	_shard(
+		part,
+		Vector3.new(0.45, 1.4, 0.45),
+		CFrame.new(0.55, 0.7, -0.35) * CFrame.Angles(-0.5, 0.2, -0.5),
+		GLOW,
+		true
+	)
+	_shard(
+		part,
+		Vector3.new(0.35, 1.1, 0.35),
+		CFrame.new(0.15, 0.7, 0.65) * CFrame.Angles(0.7, 0, -0.2),
+		LAVA,
+		true
+	)
 	local light = Instance.new("PointLight")
 	light.Color = LAVA
 	light.Range = 7
@@ -180,7 +204,11 @@ local function _smelt(player: Player): ()
 		end
 	end
 	if sum <= 0 then
-		PlayerDataService.sendToast(player, "Erst Glutbrocken sammeln!", GLOW)
+		local now = os.clock()
+		if now - ((player:GetAttribute("SmeltHintAt") :: number?) or -10) >= 10 then
+			player:SetAttribute("SmeltHintAt", now)
+			PlayerDataService.sendToast(player, "Erst Glutbrocken sammeln!", GLOW)
+		end
 		return
 	end
 	local pay = math.floor(sum * SMELT_FACTOR * PlayerDataService.getCashMultiplier(player))

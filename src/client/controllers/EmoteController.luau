@@ -194,7 +194,7 @@ local function _buildEmoteWheel(): ()
 	title.Font = Enum.Font.GothamBlack
 	title.TextSize = 14
 	title.TextColor3 = UiTheme.COLORS.CYAN
-	title.Text = "FLEX-EMOTES [G] | CLEAN-CLIP [P]"
+	title.Text = "JUBELN [G] | FOTO [P]"
 	title.Parent = panel
 
 	local emotes = {

@@ -138,6 +138,20 @@ local function _hills(folder: Folder, top: number, radius: number, rng: Random):
 			_mound(folder, mounds, top, at - side * (6 * flank), 14, 2.2, Scenery.GRASS_LIGHT)
 		end
 
+		-- Steine und Blumen an der Flanke: kein glatter gruener Ball mehr
+		local stone = at + side * (5 * flank) - at.Unit * 6
+		Scenery.rock(
+			folder,
+			Vector3.new(stone.X, _surface(mounds, top, stone.X, stone.Z) - 0.8, stone.Z),
+			0.6,
+			rng
+		)
+		local bloom = at - side * (4 * flank) - at.Unit * 9
+		Scenery.flowers(
+			folder,
+			Vector3.new(bloom.X, _surface(mounds, top, bloom.X, bloom.Z) - 0.2, bloom.Z),
+			rng
+		)
 		local peak = Vector3.new(at.X, _surface(mounds, top, at.X, at.Z) - 0.2, at.Z)
 		Scenery.tree(folder, peak, rng:NextNumber(1, 1.5), i)
 		local spot = at - side * (8 * flank)
