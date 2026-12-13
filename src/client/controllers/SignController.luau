@@ -9,6 +9,9 @@ local SignController = {}
 
 local TAG = "WorldSign"
 
+local ShopIcons =
+	require(script.Parent.Parent:WaitForChild("ui"):WaitForChild("hud"):WaitForChild("ShopIcons"))
+
 local _localPlayer = Players.LocalPlayer
 local _signs: { [BillboardGui]: boolean } = {}
 local _initialized = false
@@ -37,6 +40,31 @@ type Rect = { left: number, top: number, right: number, bottom: number }
 -- Die Pixelgroesse, mit der das Schild gebaut wurde (auf kleinen Schirmen wird sie verkleinert)
 local _baseSizes: { [BillboardGui]: UDim2 } = {}
 
+-- Stationsschild mit Bild links neben dem Wort
+local function _decorate(sign: BillboardGui): ()
+	local icon = sign:GetAttribute("Icon")
+	local label = sign:FindFirstChildOfClass("TextLabel")
+	if type(icon) ~= "string" or not label or label:FindFirstChild("IconHolder") then
+		return
+	end
+	local inset = label:FindFirstChildOfClass("UIPadding")
+	if inset then
+		inset.PaddingLeft = UDim.new(0.3, 0)
+	end
+	local holder = Instance.new("Frame")
+	holder.Name = "IconHolder"
+	holder.AnchorPoint = Vector2.new(0.5, 0.5)
+	holder.Size = UDim2.fromOffset(60, 56)
+	holder.BackgroundColor3 = Color3.fromRGB(24, 31, 61)
+	holder.ZIndex = 35
+	Instance.new("UICorner", holder).CornerRadius = UDim.new(0.3, 0)
+	Instance.new("UIScale", holder).Name = "Fit"
+	-- Padding des Labels verschiebt Kinder mit: deshalb am Schild selbst befestigen
+	holder.Position = UDim2.new(0, 16, 0.5, 0)
+	holder.Parent = sign
+	ShopIcons.draw(holder, icon, 0)
+end
+
 local function _fit(sign: BillboardGui, camera: Camera): ()
 	local base = _baseSizes[sign]
 	if not base then
@@ -44,6 +72,11 @@ local function _fit(sign: BillboardGui, camera: Camera): ()
 		_baseSizes[sign] = base
 	end
 	local factor = if camera.ViewportSize.Y < 500 then 0.72 else 1
+	local holder = sign:FindFirstChild("IconHolder")
+	local scale = holder and holder:FindFirstChild("Fit")
+	if scale and scale:IsA("UIScale") then
+		scale.Scale = 0.7 * factor
+	end
 	local wanted =
 		UDim2.fromOffset(math.round(base.X.Offset * factor), math.round(base.Y.Offset * factor))
 	if sign.Size ~= wanted then
@@ -147,6 +180,7 @@ function SignController.init(): ()
 	local function add(instance: Instance): ()
 		if instance:IsA("BillboardGui") then
 			_signs[instance] = true
+			_decorate(instance)
 		end
 	end
 	CollectionService:GetInstanceAddedSignal(TAG):Connect(add)

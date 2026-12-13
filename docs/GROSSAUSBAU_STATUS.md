@@ -116,3 +116,7 @@ Auftrag: `docs/AUFTRAG_GROSSAUSBAU.md`. Zweig: `overhaul-77`. Stapel: `docs/GROS
 
 ## Runde 14
 - Fernziele rundum: Leuchtturm, Riesenrad, schlafender Roboter; alle sechs 1,4-fach
+
+## Runde 15
+- Stationsschilder mit Bildern statt Schriftzeichen; leere Dock-Sockel nicht mehr beschriftet
+- Offen: Schilder im Schrotthafen (Kran, Container) nutzen noch Zeichen

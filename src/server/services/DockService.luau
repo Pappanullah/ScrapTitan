@@ -133,11 +133,14 @@ local function _refreshSocketVisual(dock: DockSlot, socketIndex: number, player:
 			string.format("%s (+$%d/s)", coreItem.name, coreItem.passiveCashPerSec)
 		socket.label.Text = string.format("S%d · +$%d/s", socketIndex, coreItem.passiveCashPerSec)
 		socket.label.TextColor3 = Color3.fromRGB(80, 255, 255)
+		socket.label.Visible = true
 	else
 		socket.prompt.ActionText = "Kern platzieren"
 		socket.prompt.ObjectText = string.format("Sockel %d (Leer)", socketIndex)
 		socket.label.Text = string.format("S%d · LEER", socketIndex)
 		socket.label.TextColor3 = Color3.fromRGB(190, 210, 220)
+		-- leere Sockel nicht beschriften: die drei Schilder lagen uebereinander
+		socket.label.Visible = false
 	end
 end
 
@@ -962,6 +965,8 @@ local function _buildArena(): ()
 				Color3.fromRGB(190, 210, 220),
 				22
 			)
+
+			socketLabel.Visible = false
 
 			table.insert(sockets, {
 				pedestal = pedestal,

@@ -208,7 +208,8 @@ local function _station(
 	position: Vector3,
 	color: Color3,
 	text: string,
-	window: string?
+	window: string?,
+	icon: string?
 ): (Folder, CFrame)
 	local folder = Instance.new("Folder")
 	folder.Name = name
@@ -226,14 +227,14 @@ local function _station(
 		pad:SetAttribute("OpensWindow", window)
 		pad:SetAttribute("StationTitle", text)
 	end
-	Kit.sign(pad, text, color, 12, 70)
+	Kit.sign(pad, text, color, 12, 70, icon)
 
 	return folder, facing
 end
 
 -- Schmiede: Satteldach, hoher Schornstein mit Rauch, Glutofen, Amboss, Roboter-Schmied
 local function _forge(island: Folder, at: Vector3): ()
-	local folder, cf = _station(island, "Forge", at, Kit.ORANGE, "⚙ SCHMIEDE", "Shop")
+	local folder, cf = _station(island, "Forge", at, Kit.ORANGE, "SCHMIEDE", "Shop", "CutterPower")
 	local function box(
 		name: string,
 		size: Vector3,
@@ -311,7 +312,7 @@ end
 
 -- Hangar: runde Halle, Landeplatz, schwebende Drohne, drehende Radarschuessel
 local function _droneGarage(island: Folder, at: Vector3): ()
-	local folder, cf = _station(island, "DroneGarage", at, Kit.BLUE, "◈ DROHNEN", "DroneFusion")
+	local folder, cf = _station(island, "DroneGarage", at, Kit.BLUE, "DROHNEN", "DroneFusion", "Drone")
 
 	local radius, springLine, segments = 6.8, 2.2, 9
 	local width = 2 * radius * math.sin(math.pi / segments / 2) + 0.35
@@ -457,7 +458,7 @@ end
 
 -- Museum: Saeulen, Dreiecksgiebel, Goldstern, Pokale auf Sockeln
 local function _collection(island: Folder, at: Vector3): ()
-	local folder, cf = _station(island, "Collection", at, Kit.WOOD, "★ SAMMLUNG", "Index")
+	local folder, cf = _station(island, "Collection", at, Kit.WOOD, "SAMMLUNG", "Index", "Index")
 	local function box(
 		name: string,
 		size: Vector3,
@@ -520,7 +521,7 @@ end
 
 -- Party-Pavillon: gestreiftes Kegeldach, zwei Figuren, wippende Ballons
 local function _friends(island: Folder, at: Vector3): ()
-	local folder, cf = _station(island, "Friends", at, Kit.LIGHT, "◆ FREUNDE", "Invite")
+	local folder, cf = _station(island, "Friends", at, Kit.LIGHT, "FREUNDE", "Invite", "Invite")
 	local round = cf * CFrame.new(0, 0, 1.2)
 	_disc(folder, "DanceFloor", 5.8, 0.2, round, 0.55, PURPLE)
 
@@ -653,7 +654,7 @@ local function _catapult(island: Folder, at: Vector3, onTouch: (BasePart) -> ())
 	pad.CanCollide = false
 	pad.CanQuery = false
 	pad.Touched:Connect(onTouch)
-	Kit.sign(pad, "⚡ KATAPULT", Kit.BLUE, 7, 90)
+	Kit.sign(pad, "KATAPULT", Kit.BLUE, 7, 90, "Phan_Cooldown")
 end
 
 -- Zahnrad; die Drehachse ist die lokale X-Achse von "pivot"

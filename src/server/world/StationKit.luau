@@ -56,7 +56,8 @@ function StationKit.sign(
 	text: string,
 	color: Color3,
 	height: number,
-	maxDistance: number
+	maxDistance: number,
+	icon: string?
 ): ()
 	local sign = Instance.new("BillboardGui")
 	sign.Name = "StationSign"
@@ -69,6 +70,8 @@ function StationKit.sign(
 	sign.Parent = adornee
 	-- SignController blendet verdeckte Schilder aus
 	sign:AddTag("WorldSign")
+	-- das Bild dazu zeichnet der Client (SignController)
+	sign:SetAttribute("Icon", icon)
 
 	local label = Instance.new("TextLabel")
 	label.Size = UDim2.fromScale(1, 1)

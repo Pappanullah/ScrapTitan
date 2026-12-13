@@ -200,6 +200,16 @@ DRAW.Invite = function(box: Frame)
 	end
 end
 
+DRAW.Drone = function(box: Frame)
+	for _, x in { 12, 48 } do
+		_shape(box, x, 18, 22, 6, STEEL, 3)
+		_shape(box, x, 25, 6, 12, DARK, 2)
+	end
+	_shape(box, 30, 32, 44, 10, BLUE, 5)
+	_shape(box, 30, 36, 26, 24, BLUE, 10)
+	_shape(box, 30, 36, 12, 12, YELLOW, 6)
+end
+
 --- Zeichnet das Bild mittig oben in die Karte. false, wenn es keins gibt.
 function ShopIcons.draw(parent: GuiObject, id: string, y: number): boolean
 	local draw = DRAW[id]

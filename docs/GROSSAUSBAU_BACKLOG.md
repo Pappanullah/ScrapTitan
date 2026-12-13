@@ -72,8 +72,8 @@
 ## Wirkung 4
 
 - [ ] 65. Lesbarkeit — Die Katapult-Fahne verdeckt das Schild „SCHMIEDE“, nur „DE“ bleibt lesbar (12_katapult). _(Kritik)_
-- [ ] 66. Lesbarkeit — Slot-Etiketten „S1/S2/S3 · LEER“ überlappen sich und sind halb verdeckt (15_rand_180, 09_rand_90). _(Kritik)_
-- [ ] 67. Symbole — Stationsschilder nutzen dünne Schriftzeichen (Zahnrad, Raute, Stern, Blitz, $) statt Bildsymbole (16_spawn_blick, 17_spawn_zurueck). _(Kritik)_
+- [x] 66. Lesbarkeit — Slot-Etiketten „S1/S2/S3 · LEER“ überlappen sich und sind halb verdeckt (15_rand_180, 09_rand_90). _(Kritik)_
+- [x] 67. Symbole — Stationsschilder nutzen dünne Schriftzeichen (Zahnrad, Raute, Stern, Blitz, $) statt Bildsymbole (16_spawn_blick, 17_spawn_zurueck). _(Kritik)_
 - [ ] 68. Schwebt — Große Neonringe mit Balken schweben ohne sichtbare Ursache über der Insel (20_weit_sued, 15_rand_180). _(Kritik)_
 - [ ] 69. Schwebt — Weiße Lampenkugeln hängen ohne Halter neben Dachpfosten und Säulen (13_verkauf, 10_sammlung, 04_freunde_hinten). _(Kritik)_
 - [ ] 70. Durchdringung — Blauer Würfelstapel steckt im orangefarbenen Rohrbogen (07_boden_nah_grass, 05_mittel_45). _(Kritik)_
