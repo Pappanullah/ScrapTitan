@@ -24,7 +24,7 @@ type AuctionLot = {
 
 local LOTS: { AuctionLot } = {
 	{
-		name = "[ABYSSAL] Auktions-Kern",
+		name = "[TIEFSEE] Auktions-Kern",
 		passiveCashPerSec = 32,
 		startBid = 400,
 		mutationId = "Abyssal",

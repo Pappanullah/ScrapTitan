@@ -277,7 +277,10 @@ function TutorialController.init(): ()
 	if FeatureFlags.NEW_HUD then
 		-- unten zwischen Stick und Knoepfen, damit der Titan frei bleibt
 		banner.Size = UDim2.fromOffset(320, 36)
-		banner.Position = UDim2.new(0.5, -186, 1, -58)
+		-- am PC liegen SHOP und MEHR unten links: Zeile darueber, damit nichts verdeckt wird
+		local touch = game:GetService("UserInputService").PreferredInput
+			== Enum.PreferredInput.Touch
+		banner.Position = UDim2.new(0.5, -186, 1, if touch then -58 else -100)
 	end
 	banner.BackgroundColor3 = UiTheme.COLORS.BG_DARK
 	banner.BackgroundTransparency = 0.06
