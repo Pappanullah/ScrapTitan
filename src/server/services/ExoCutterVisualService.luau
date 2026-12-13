@@ -284,53 +284,60 @@ local function _buildChunkyCutter(model: Model, hand: BasePart, tierDef: ExoCutt
 		)
 	end
 
-	add("Grip", Vector3.new(0.3, 0.3, 0.55), CFrame.new(0, 0, 0.1), dark, plastic, nil)
-	add("Body", Vector3.new(0.78, 0.72, 1.05), CFrame.new(0, 0.12, -0.62), orange, plastic, nil)
-	add("TopPlate", Vector3.new(0.5, 0.18, 0.8), CFrame.new(0, 0.56, -0.62), cream, plastic, nil)
+	local steel = Color3.fromRGB(190, 200, 215)
+	local red = Color3.fromRGB(230, 60, 60)
+	add("Grip", Vector3.new(0.24, 0.26, 0.5), CFrame.new(0, 0, 0.1), dark, plastic, nil)
+	add("Body", Vector3.new(0.4, 0.4, 0.9), CFrame.new(0, 0.1, -0.5), orange, plastic, nil)
 	add(
-		"Tank",
-		Vector3.new(0.9, 0.42, 0.42),
-		CFrame.new(0, 0.12, 0.1) * cylinder,
+		"Bottle",
+		Vector3.new(0.8, 0.38, 0.38),
+		CFrame.new(0, -0.24, -0.55) * cylinder,
+		red,
+		plastic,
+		Enum.PartType.Cylinder
+	)
+	add(
+		"BottleCap",
+		Vector3.new(0.14, 0.22, 0.22),
+		CFrame.new(0, -0.24, -0.08) * cylinder,
+		cream,
+		plastic,
+		Enum.PartType.Cylinder
+	)
+	add(
+		"Neck",
+		Vector3.new(0.9, 0.18, 0.18),
+		CFrame.new(0, 0.1, -1.35) * cylinder,
+		steel,
+		plastic,
+		Enum.PartType.Cylinder
+	)
+	-- Saegeblatt steht senkrecht an der Spitze: so erkennt man das Werkzeug sofort
+	local disc = CFrame.new(0, 0.1, -1.95)
+	add("Blade", Vector3.new(0.09, 1.05, 1.05), disc, cream, plastic, Enum.PartType.Cylinder)
+	add(
+		"Hub",
+		Vector3.new(0.18, 0.4, 0.4),
+		disc,
 		tierDef.beamColor,
 		Enum.Material.Neon,
 		Enum.PartType.Cylinder
 	)
-	add(
-		"Collar",
-		Vector3.new(0.22, 0.66, 0.66),
-		CFrame.new(0, 0.12, -1.24) * cylinder,
-		cream,
-		plastic,
-		Enum.PartType.Cylinder
-	)
-	add(
-		"Barrel",
-		Vector3.new(0.62, 0.4, 0.4),
-		CFrame.new(0, 0.12, -1.62) * cylinder,
-		dark,
-		plastic,
-		Enum.PartType.Cylinder
-	)
-	add(
-		"FinLeft",
-		Vector3.new(0.12, 0.34, 0.9),
-		CFrame.new(-0.44, 0.12, -1.55),
-		cream,
-		plastic,
-		nil
-	)
-	add(
-		"FinRight",
-		Vector3.new(0.12, 0.34, 0.9),
-		CFrame.new(0.44, 0.12, -1.55),
-		cream,
-		plastic,
-		nil
-	)
+	for i = 0, 7 do
+		local turn = CFrame.Angles(math.rad(i * 45), 0, 0)
+		add(
+			"Tooth" .. tostring(i),
+			Vector3.new(0.08, 0.2, 0.2),
+			disc * turn * CFrame.new(0, 0.55, 0) * CFrame.Angles(math.rad(45), 0, 0),
+			steel,
+			plastic,
+			nil
+		)
+	end
 	local tip = add(
 		"Tip",
-		Vector3.new(0.34, 0.34, 0.34),
-		CFrame.new(0, 0.12, -2.05),
+		Vector3.new(0.26, 0.26, 0.26),
+		CFrame.new(0, 0.1, -2.62),
 		tierDef.beamColor,
 		Enum.Material.Neon,
 		Enum.PartType.Ball

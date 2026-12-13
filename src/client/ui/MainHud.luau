@@ -4219,6 +4219,7 @@ function MainHud.init(
 	local shieldPulseTween: Tween? = nil
 	local function _updateTitanShieldPill(): ()
 		local isActive = Workspace:GetAttribute("TitanShieldActive") == true
+			and Workspace:GetAttribute("TitanCoreExposed") ~= true
 		titanShieldPill.Visible = isActive
 		if shieldPulseTween then
 			shieldPulseTween:Cancel()
@@ -4238,6 +4239,7 @@ function MainHud.init(
 	end
 	_updateTitanShieldPill()
 	Workspace:GetAttributeChangedSignal("TitanShieldActive"):Connect(_updateTitanShieldPill)
+	Workspace:GetAttributeChangedSignal("TitanCoreExposed"):Connect(_updateTitanShieldPill)
 
 	_initMagneticSurgeBanner(screenGui, function()
 		if _onViewportResize then
@@ -5102,14 +5104,21 @@ function MainHud.init(
 	-- 7b. Boss Attack Warning Countdown Pill (Bottom Center, zero overlap with Hotbar or Tutorial)
 	local bossWarnPill = Instance.new("Frame")
 	bossWarnPill.Name = "BossWarnPill"
-	bossWarnPill.AnchorPoint = Vector2.new(0.5, 1)
-	bossWarnPill.Position = UDim2.new(0.5, 0, 1, -152)
-	bossWarnPill.Size = UDim2.fromOffset(340, 28)
+	-- Lebensgefahr gehoert gross nach oben, unter die Titan-Leiste
+	bossWarnPill.AnchorPoint = Vector2.new(0.5, 0)
+	bossWarnPill.Position = UDim2.new(0.5, 0, 0, 48)
+	-- Anteil der Breite: auf schmalen Schirmen bleibt das Geld-Feld frei
+	bossWarnPill.Size = UDim2.new(0.34, 0, 0, 44)
 	bossWarnPill.BackgroundColor3 = Color3.fromRGB(24, 16, 26)
 	bossWarnPill.BackgroundTransparency = 0.08
 	bossWarnPill.ZIndex = 16
 	bossWarnPill.Visible = false
 	bossWarnPill.Parent = screenGui
+	do
+		local limit = Instance.new("UISizeConstraint")
+		limit.MaxSize = Vector2.new(460, 44)
+		limit.Parent = bossWarnPill
+	end
 	UiTheme.stylePanel(bossWarnPill, UiTheme.COLORS.RED, 8)
 
 	local bossWarnStroke = bossWarnPill:FindFirstChildOfClass("UIStroke")
@@ -5216,9 +5225,7 @@ function MainHud.init(
 		then
 			topSafeY = math.max(topSafeY, _finisherChainBadge.Position.Y.Offset + 30)
 		end
-		local idealBottomOffset = if bossWarnPill.Visible
-			then -188
-			elseif coopSynergyPill.Visible then -142
+		local idealBottomOffset = if coopSynergyPill.Visible then -142
 			else -102
 		local pillHeight = 28
 		local pillTopY = guiHeight + idealBottomOffset - pillHeight
@@ -5332,9 +5339,6 @@ function MainHud.init(
 		if coopSynergyPill.Visible then
 			stackOffset = math.min(stackOffset, -142)
 		end
-		if bossWarnPill.Visible then
-			stackOffset = math.min(stackOffset, -188)
-		end
 		if aerialReadyPill.Visible and aerialReadyPill.AnchorPoint.X == 0.5 then
 			stackOffset = math.min(stackOffset, aerialReadyPill.Position.Y.Offset - 36)
 		end
@@ -5387,9 +5391,7 @@ function MainHud.init(
 	local function _layoutBottomPills(): ()
 		_layoutAerialReadyPill()
 		_layoutCombatStatusPillTray()
-		local toastOffsetY = if bossWarnPill.Visible
-			then -222
-			elseif coopSynergyPill.Visible then -172
+		local toastOffsetY = if coopSynergyPill.Visible then -172
 			elseif aerialReadyPill.Visible and aerialReadyPill.AnchorPoint.X == 0.5 then -138
 			else -134
 		if combatStatusPillTray.Visible and combatStatusPillTray.AnchorPoint.X == 0.5 then
@@ -6140,9 +6142,6 @@ function MainHud.init(
 		end
 		if coopSynergyPill.Visible then
 			bottomSafeY = math.min(bottomSafeY, guiHeight + coopSynergyPill.Position.Y.Offset)
-		end
-		if bossWarnPill.Visible then
-			bottomSafeY = math.min(bottomSafeY, guiHeight + bossWarnPill.Position.Y.Offset - 28)
 		end
 		if combatStatusPillTray.Visible and combatStatusPillTray.AnchorPoint.X == 0.5 then
 			bottomSafeY =

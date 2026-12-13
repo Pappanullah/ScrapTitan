@@ -503,6 +503,7 @@ local function _exposeCore(): ()
 
 	if _corePart and _corePart.Parent then
 		_corePart:SetAttribute("CoreLocked", false)
+		Workspace:SetAttribute("TitanCoreExposed", true)
 		_corePart.Color = Color3.fromRGB(0, 235, 255)
 		_corePart.Material = Enum.Material.Neon
 		local ui = _partUIs[_corePart]
@@ -770,6 +771,7 @@ function TitanSpawnerService.spawnTitan(forcedClassId: TitanConfig.TitanClassId?
 	model:SetAttribute("IntegrityPercent", 100)
 	model:SetAttribute("AccentColor", classDef.accentColor)
 	model:SetAttribute("CoreHarvested", false)
+	Workspace:SetAttribute("TitanCoreExposed", false)
 	model.Parent = Workspace
 	Workspace:SetAttribute("TitanEndgameTier", classDef.tier)
 

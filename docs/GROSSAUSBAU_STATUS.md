@@ -49,3 +49,8 @@ Auftrag: `docs/AUFTRAG_GROSSAUSBAU.md`. Zweig: `overhaul-77`. Stapel: `docs/GROS
 - Hafen: 3 Kisten, Parcours und 2 Roboter geben Belohnung/Hinweise (im Spiel geprüft, $2150 ausgezahlt)
 - Krake hat festen Körper, Schneiden aus 9 Studs geprüft, Kampftest grün
 - Offen: Kamera an der Krake weiter weg; Teil-Schild/Schwachpunkte; Beute-Meldung und Angriffswarnung übereinander; volle Weltprüfung im Hafen; Förderband und Parcours-Sprünge von Hand; Kritikrunde mit 40 Punkten
+
+## Runde 1, Teil 2 (13.12.)
+- Kritik mit 43 Punkten: docs/o77/kritik_runde1.md (Noten: Aussehen 5, Verstaendlichkeit 3, Spass 4, Inhalt 4)
+- Erledigt: Kamera weiter weg, Werkzeug mit Saegeblatt, Rucksack schmaler, Warnung oben, Schild-Hinweis nicht mehr bei offenem Kern, Warnflaechen am Boden blasser (letzteres noch nicht im Bild gesehen)
+- Naechstes: sichtbarer Schnitt und wegkrachende Teile (Punkt 5), Krake lebendiger (6), Belohnung groesser (Cash $2-6 wirkt winzig), roter enger Raum im Hafen (1)

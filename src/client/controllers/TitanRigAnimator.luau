@@ -645,14 +645,14 @@ local function _spawnMagnetPulseRing(center: Vector3): ()
 	ring.CanCollide = false
 	ring.CanQuery = false
 	ring.CastShadow = false
-	ring.Transparency = 0.12
+	ring.Transparency = 0.65
 	ring.Size = Vector3.new(0.65, 8, 8)
 	ring.CFrame = CFrame.new(pulsePos) * CFrame.Angles(0, 0, math.rad(90))
 	ring.Parent = folder
 
 	local light = Instance.new("PointLight")
 	light.Color = cyan
-	light.Brightness = 9
+	light.Brightness = 3
 	light.Range = 34
 	light.Parent = ring
 

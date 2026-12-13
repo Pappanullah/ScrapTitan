@@ -228,7 +228,7 @@ local function _dress(player: Player, character: Model): ()
 			torso,
 			"Rail",
 			Vector3.new(0.2, 2.3, 0.24),
-			CFrame.new(side * 0.98, 0.2, d * 0.5 + 1.28),
+			CFrame.new(side * 0.72, 0.2, d * 0.5 + 1.28),
 			STEEL
 		)
 		_piece(
@@ -236,7 +236,7 @@ local function _dress(player: Player, character: Model): ()
 			torso,
 			"RailKnob",
 			Vector3.one * 0.34,
-			CFrame.new(side * 0.98, 1.42, d * 0.5 + 1.28),
+			CFrame.new(side * 0.72, 1.42, d * 0.5 + 1.28),
 			palette.helmet,
 			Enum.PartType.Ball
 		)
@@ -246,7 +246,7 @@ local function _dress(player: Player, character: Model): ()
 		folder,
 		torso,
 		"PackTray",
-		Vector3.new(2.15, 0.2, 1.15),
+		Vector3.new(1.6, 0.2, 1.05),
 		CFrame.new(0, -0.98, d * 0.5 + 0.85),
 		OUTLINE
 	)

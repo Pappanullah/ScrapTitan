@@ -324,8 +324,8 @@ function CarryService.updateCarryVisuals(player: Player): ()
 			-- O76: kompakter Rucksack in zwei Spalten, hoechstens bis zur Schulter
 			local column = (blockIdx - 1) % 2
 			local row = (blockIdx - 1) // 2
-			block.Size = Vector3.new(0.82, 0.58, 0.7)
-			block.CFrame = hrp.CFrame * CFrame.new(column * 0.9 - 0.45, -0.15 + row * 0.62, 1.5)
+			block.Size = Vector3.new(0.58, 0.5, 0.6)
+			block.CFrame = hrp.CFrame * CFrame.new(column * 0.62 - 0.31, -0.15 + row * 0.54, 1.45)
 		else
 			block.CFrame = hrp.CFrame * CFrame.new(0, -0.6 + (blockIdx - 1) * 0.8, 1.3)
 		end

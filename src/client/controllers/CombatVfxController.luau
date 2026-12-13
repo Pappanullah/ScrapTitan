@@ -314,7 +314,9 @@ local function _spawnRingTelegraph(payload: Remotes.BossAttackTelegraphPayload):
 	ring.CanCollide = false
 	ring.CanQuery = false
 	ring.CastShadow = false
-	ring.Transparency = 0.45
+	-- grosse Flaechen blass halten, sonst ueberfluten sie das ganze Bild
+	local base = if targetDiameter > 30 then 0.8 else 0.45
+	ring.Transparency = base
 	ring.Size = Vector3.new(0.22, startDiameter, startDiameter)
 	ring.CFrame = ringCFrame
 	ring.Parent = folder
@@ -324,7 +326,7 @@ local function _spawnRingTelegraph(payload: Remotes.BossAttackTelegraphPayload):
 		TweenInfo.new(duration, Enum.EasingStyle.Quad, Enum.EasingDirection.Out),
 		{
 			Size = Vector3.new(0.22, targetDiameter, targetDiameter),
-			Transparency = 0.2,
+			Transparency = base,
 		}
 	)
 	growTween:Play()
@@ -342,7 +344,7 @@ local function _spawnRingTelegraph(payload: Remotes.BossAttackTelegraphPayload):
 			return
 		end
 		local pulse = 0.5 + 0.5 * math.sin(elapsed * 18)
-		ring.Transparency = 0.2 + pulse * 0.35
+		ring.Transparency = base + pulse * 0.12
 	end)
 
 	task.delay(duration, function()
@@ -353,7 +355,7 @@ local function _spawnRingTelegraph(payload: Remotes.BossAttackTelegraphPayload):
 			return
 		end
 		ring.Color = Color3.new(1, 1, 1)
-		ring.Transparency = 0.05
+		ring.Transparency = base - 0.25
 		local flashTween = TweenService:Create(
 			ring,
 			TweenInfo.new(0.16, Enum.EasingStyle.Quad, Enum.EasingDirection.Out),

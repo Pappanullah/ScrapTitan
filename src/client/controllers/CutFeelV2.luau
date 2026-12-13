@@ -759,6 +759,9 @@ function CutFeelV2.isJammed(): boolean
 end
 
 function CutFeelV2.init(onHold: (boolean) -> ()): ()
+	-- Kamera etwas weiter weg: sonst fuellen Titan und Figur das ganze Bild
+	_localPlayer.CameraMaxZoomDistance = 48
+	_localPlayer.CameraMinZoomDistance = 17
 	if not FeatureFlags.CUT_V2 then
 		return
 	end
