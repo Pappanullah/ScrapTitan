@@ -21,6 +21,94 @@ local TAB_NAMES = { "TEILE", "KERNE", "FARBEN" }
 -- Geld-Bonus je Anteil, wie ihn der Server vergibt
 local MILESTONES = { { 0.25, 10 }, { 0.5, 25 }, { 1, 50 } }
 
+-- Jedes Teil hat eine eigene Form aus wenigen Bausteinen: { x, y, Breite, Hoehe, Rundung, Drehung, hell }
+type Shape = { { number } }
+local CORE: Shape = {
+	{ 3, 3, 40, 40, 0.5, 0, 0 },
+	{ 12, 12, 22, 22, 0.15, 45, 1 },
+	{ 18, 18, 10, 10, 0.5, 0, 0 },
+}
+local DROP: Shape = {
+	{ 15, 9, 16, 16, 0.1, 45, 0 },
+	{ 9, 15, 28, 28, 0.5, 0, 0 },
+	{ 15, 23, 7, 9, 0.5, 30, 1 },
+}
+local SHAPES: { [string]: Shape } = {
+	LegArmor_L = {
+		{ 10, 3, 26, 26, 0.2, 0, 0 },
+		{ 14, 26, 18, 18, 0.35, 0, 0 },
+		{ 10, 13, 26, 5, 0, 0, 1 },
+	},
+	KneeCoil_L = {
+		{ 19, 2, 8, 42, 0.4, 0, 0 },
+		{ 7, 7, 32, 7, 0.5, 8, 1 },
+		{ 7, 17, 32, 7, 0.5, 8, 1 },
+		{ 7, 27, 32, 7, 0.5, 8, 1 },
+		{ 7, 37, 32, 7, 0.5, 8, 1 },
+	},
+	FuelTank_BL = {
+		{ 17, 1, 12, 8, 0.2, 0, 1 },
+		{ 10, 7, 26, 37, 0.35, 0, 0 },
+		{ 10, 21, 26, 7, 0, 0, 1 },
+	},
+	ShoulderPod_L = {
+		{ 4, 14, 38, 28, 0.45, 0, 0 },
+		{ 11, 4, 24, 24, 0.5, 0, 0 },
+		{ 16, 9, 14, 14, 0.5, 0, 1 },
+		{ 8, 32, 30, 6, 0.3, 0, 1 },
+	},
+	VentModule_T = {
+		{ 4, 6, 38, 34, 0.15, 0, 0 },
+		{ 9, 12, 28, 5, 0.5, 0, 1 },
+		{ 9, 21, 28, 5, 0.5, 0, 1 },
+		{ 9, 30, 28, 5, 0.5, 0, 1 },
+	},
+	GoldWing_L = {
+		{ 4, 8, 40, 9, 0.5, -18, 0 },
+		{ 4, 19, 34, 9, 0.5, -8, 1 },
+		{ 5, 30, 26, 9, 0.5, 4, 0 },
+		{ 2, 12, 10, 26, 0.5, 0, 0 },
+	},
+	AbyssalDrum_L = {
+		{ 6, 10, 34, 27, 0.2, 0, 0 },
+		{ 2, 8, 8, 31, 0.3, 0, 1 },
+		{ 36, 8, 8, 31, 0.3, 0, 1 },
+		{ 17, 17, 13, 13, 0.5, 0, 1 },
+	},
+}
+local SHADOW = Color3.fromRGB(10, 12, 24)
+
+local function _icon(card: Instance, entry: Entry, has: boolean): ()
+	local holder = Instance.new("Frame")
+	holder.Name = "Icon"
+	holder.BackgroundTransparency = 1
+	holder.Position = UDim2.new(0.5, -23, 0, 6)
+	holder.Size = UDim2.fromOffset(46, 46)
+	holder.ZIndex = 34
+	holder.Parent = card
+	local shape = SHAPES[entry.key] or (if entry.category == "Mutation" then DROP else CORE)
+	for index, piece in ipairs(shape) do
+		local color = if not has
+			then SHADOW
+			elseif piece[7] == 1 then entry.color:Lerp(Color3.new(1, 1, 1), 0.5)
+			else entry.color
+		local block = Instance.new("Frame")
+		block.BackgroundColor3 = color
+		block.BorderSizePixel = 0
+		block.AnchorPoint = Vector2.new(0.5, 0.5)
+		block.Position = UDim2.fromOffset(piece[1] + piece[3] / 2, piece[2] + piece[4] / 2)
+		block.Size = UDim2.fromOffset(piece[3], piece[4])
+		block.Rotation = piece[6]
+		block.ZIndex = 34 + index
+		block.Parent = holder
+		Instance.new("UICorner", block).CornerRadius = UDim.new(piece[5], 0)
+	end
+	if not has then
+		local mark = WindowKit.label(holder, "?", 26, 0, 46)
+		mark.ZIndex = 45
+	end
+end
+
 local function _tabOf(entry: Entry): number
 	if entry.category == "Mutation" then
 		return 3
@@ -83,13 +171,7 @@ function IndexWindow.create(parent: Instance, entries: { Entry })
 			local card = WindowKit.box(scroll, UiTheme.COLORS.BG_CARD)
 			card.LayoutOrder = if has then order else 1000 + order
 			WindowKit.outline(card)
-			local icon =
-				WindowKit.box(card, if has then entry.color else UiTheme.COLORS.BG_ELEVATED)
-			icon.Position = UDim2.new(0.5, -23, 0, 6)
-			icon.Size = UDim2.fromOffset(46, 46)
-			if not has then
-				WindowKit.label(icon, "?", 30, 0, 46)
-			end
+			_icon(card, entry, has)
 			WindowKit.label(card, if has then entry.name else "Noch offen", 15, 54, 38)
 		end
 
