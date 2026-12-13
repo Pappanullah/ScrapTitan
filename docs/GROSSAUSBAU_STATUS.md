@@ -82,3 +82,7 @@ Auftrag: `docs/AUFTRAG_GROSSAUSBAU.md`. Zweig: `overhaul-77`. Stapel: `docs/GROS
 - Welt-Schilder: am Handy kleiner, nie uebereinander oder angeschnitten
 - Geldkasten zeigt Beute-Wert; Hitze-Balken sagt "LOSLASSEN!"
 - Offen: Hitze-Hinweis nicht im Bild gesehen, abgetrennte Arme als Haufen, zweiter Gegnertyp, Handy-Bildrate
+
+## Runde 6
+- Dritter Gegner: Blechflitzer (goldene Aufzieh-Maus, flieht, Atempause, 8 Goldzahnraeder + $100)
+- Offen: am Handy noch nicht gesehen, Balance

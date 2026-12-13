@@ -21,6 +21,7 @@ local ContractService = require(script.Parent:WaitForChild("ContractService"))
 local CoopExtractionService = require(script.Parent:WaitForChild("CoopExtractionService"))
 local CrawlerAiService = require(script.Parent:WaitForChild("CrawlerAiService"))
 local HarbourCrabService = require(script.Parent:WaitForChild("HarbourCrabService"))
+local ScrapSprinterService = require(script.Parent:WaitForChild("ScrapSprinterService"))
 local CrewService = require(script.Parent:WaitForChild("CrewService"))
 local FinisherChainService = require(script.Parent:WaitForChild("FinisherChainService"))
 local OverloadPhaseService = require(script.Parent:WaitForChild("OverloadPhaseService"))
@@ -1043,6 +1044,7 @@ function SalvageService.init(): ()
 			if
 				targetPart:GetAttribute("IsCrawler") == true
 				or targetPart:GetAttribute("IsHarbourBoss") == true
+				or targetPart:GetAttribute("IsSprinter") == true
 				or targetPart:GetAttribute("IsShieldPylon") == true
 				or targetPart:GetAttribute("IsZoneWreck") == true
 			then
@@ -1055,6 +1057,9 @@ function SalvageService.init(): ()
 		elseif targetPart:GetAttribute("IsHarbourBoss") == true then
 			hitAccepted, detached, hpRatio =
 				HarbourCrabService.damage(player, targetPart, damage)
+		elseif targetPart:GetAttribute("IsSprinter") == true then
+			hitAccepted, detached, hpRatio =
+				ScrapSprinterService.damage(player, targetPart, damage)
 		elseif targetPart:GetAttribute("IsShieldPylon") == true then
 			hitAccepted, detached, hpRatio =
 				TitanShieldService.damagePylon(player, targetPart, damage)

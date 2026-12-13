@@ -60,6 +60,7 @@ local function _isValidTarget(part: Instance?): boolean
 		part:GetAttribute("IsBreakGroup") == true
 		or part:GetAttribute("IsCrawler") == true
 		or part:GetAttribute("IsHarbourBoss") == true
+		or part:GetAttribute("IsSprinter") == true
 		or part:GetAttribute("IsShieldPylon") == true
 		or part:GetAttribute("IsZoneWreck") == true
 	then
@@ -75,7 +76,7 @@ end
 local CANDIDATE_REFRESH = 0.25
 local _candidates: { BasePart } = {}
 local TARGET_CONTAINERS =
-	{ "ActiveTitan", "TitanShieldPylons", "ActiveCrawlers", "ZoneWrecks", "HarbourBoss" }
+	{ "ActiveTitan", "TitanShieldPylons", "ActiveCrawlers", "ZoneWrecks", "HarbourBoss", "ScrapSprinter" }
 
 local function _refreshCandidates(): ()
 	local list: { BasePart } = {}
