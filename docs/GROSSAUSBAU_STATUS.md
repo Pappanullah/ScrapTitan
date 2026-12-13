@@ -152,3 +152,7 @@ Auftrag: `docs/AUFTRAG_GROSSAUSBAU.md`. Zweig: `overhaul-77`. Stapel: `docs/GROS
 
 ## Runde 24
 - Abtrennen: Funken und grosses AB mit Wert (DetachBurst, Remote PartBurst)
+
+## Runde 25
+- Gebiet 2 Giesserei (erste Fassung, 209 Teile): Seilbahn ab 2 Titanen, 16 Glutbrocken (40, 4 kg, neu nach 25 s)
+- Offen aus Lageplan: Kauf 25.000, Radius 150, Aufgaben/Geheimnisse, Minispiel

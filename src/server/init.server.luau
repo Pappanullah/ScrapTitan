@@ -49,6 +49,7 @@ local HarbourCrabService = require(ServicesFolder:WaitForChild("HarbourCrabServi
 local PlaytimeGiftService = require(ServicesFolder:WaitForChild("PlaytimeGiftService"))
 local ScrapSprinterService = require(ServicesFolder:WaitForChild("ScrapSprinterService"))
 local ScrapRainService = require(ServicesFolder:WaitForChild("ScrapRainService"))
+local FoundryService = require(ServicesFolder:WaitForChild("FoundryService"))
 local DockTrophyService = require(ServicesFolder:WaitForChild("DockTrophyService"))
 local SkillTreeService = require(ServicesFolder:WaitForChild("SkillTreeService"))
 local RebirthService = require(ServicesFolder:WaitForChild("RebirthService"))
@@ -212,6 +213,7 @@ PlaytimeGiftService.init()
 if FeatureFlags.NEW_ISLAND then
 	ScrapSprinterService.init()
 	ScrapRainService.init()
+	FoundryService.init()
 end
 TitanWindowService.init()
 WorldPerfAuditService.init()
