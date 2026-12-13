@@ -11,6 +11,7 @@ local FeatureFlags = require(Shared:WaitForChild("config"):WaitForChild("Feature
 local TitanConfig = require(Shared:WaitForChild("config"):WaitForChild("TitanConfig"))
 local Remotes = require(Shared:WaitForChild("network"):WaitForChild("Remotes"))
 local FeedbackController = require(script.Parent:WaitForChild("FeedbackController"))
+local CutFeelV2 = require(script.Parent:WaitForChild("CutFeelV2"))
 
 local CutterController = {}
 
@@ -69,6 +70,30 @@ local function _isValidTarget(part: Instance?): boolean
 	return false
 end
 
+-- Die Zielliste wird abseits der Bild-Schleife gesammelt (kein GetDescendants in RenderStepped).
+local CANDIDATE_REFRESH = 0.25
+local _candidates: { BasePart } = {}
+local TARGET_CONTAINERS = { "ActiveTitan", "TitanShieldPylons", "ActiveCrawlers", "ZoneWrecks" }
+
+local function _refreshCandidates(): ()
+	local list: { BasePart } = {}
+	for _, name in TARGET_CONTAINERS do
+		local container = Workspace:FindFirstChild(name)
+		if container then
+			for _, desc in container:GetDescendants() do
+				if _isValidTarget(desc) then
+					table.insert(list, desc :: BasePart)
+				end
+			end
+		end
+	end
+	_candidates = list
+end
+
+local function _inReach(part: BasePart, from: Vector3): boolean
+	return (from - part.Position).Magnitude <= TitanConfig.MAX_CUT_REACH
+end
+
 local function _findBestTarget(): BasePart?
 	local character = _localPlayer.Character
 	local hrp = if character then character:FindFirstChild("HumanoidRootPart") else nil
@@ -76,23 +101,18 @@ local function _findBestTarget(): BasePart?
 		return nil
 	end
 
-	local titan = Workspace:FindFirstChild("ActiveTitan")
-	local pylons = Workspace:FindFirstChild("TitanShieldPylons")
-	local crawlers = Workspace:FindFirstChild("ActiveCrawlers")
-	local zoneWrecks = Workspace:FindFirstChild("ZoneWrecks")
+	-- wer gerade auf einen Schwachpunkt drueckt, bleibt auf diesem Teil
+	local locked = if FeatureFlags.CUT_V2 then CutFeelV2.getLockedTarget() else nil
+	if locked and _isValidTarget(locked) and _inReach(locked, hrp.Position) then
+		return locked
+	end
 
 	local filterInstances: { Instance } = {}
-	if titan then
-		table.insert(filterInstances, titan)
-	end
-	if pylons then
-		table.insert(filterInstances, pylons)
-	end
-	if crawlers then
-		table.insert(filterInstances, crawlers)
-	end
-	if zoneWrecks then
-		table.insert(filterInstances, zoneWrecks)
+	for _, name in TARGET_CONTAINERS do
+		local container = Workspace:FindFirstChild(name)
+		if container then
+			table.insert(filterInstances, container)
+		end
 	end
 	if #filterInstances == 0 then
 		return nil
@@ -115,19 +135,28 @@ local function _findBestTarget(): BasePart?
 		end
 	end
 
+	-- Zielhilfe: beim bisherigen Teil bleiben, damit die Schwachpunkte nicht springen
+	local current = _currentTarget
+	if
+		FeatureFlags.CUT_V2
+		and current
+		and current:IsDescendantOf(Workspace)
+		and _isValidTarget(current)
+		and _inReach(current, hrp.Position)
+	then
+		return current
+	end
+
 	-- Fallback: nächstgelegenes gültiges Teil in Reichweite
 	local bestPart: BasePart? = nil
 	local bestDist = TitanConfig.MAX_CUT_REACH
 
-	for _, container in ipairs(filterInstances) do
-		for _, desc in ipairs(container:GetDescendants()) do
-			if _isValidTarget(desc) then
-				local candidate = desc :: BasePart
-				local dist = (hrp.Position - candidate.Position).Magnitude
-				if dist <= bestDist then
-					bestDist = dist
-					bestPart = candidate
-				end
+	for _, candidate in _candidates do
+		if candidate:IsDescendantOf(Workspace) and _isValidTarget(candidate) then
+			local dist = (hrp.Position - candidate.Position).Magnitude
+			if dist <= bestDist then
+				bestDist = dist
+				bestPart = candidate
 			end
 		end
 	end
@@ -181,11 +210,18 @@ function CutterController.getCurrentTarget(): BasePart?
 	return _currentTarget
 end
 
+local function _isJammed(now: number): boolean
+	return now < _jamUntil or (FeatureFlags.CUT_V2 and CutFeelV2.isJammed())
+end
+
 function CutterController.isCutting(): boolean
-	return os.clock() >= _jamUntil and (_keyCutting or _mobileCutting) and _currentTarget ~= nil
+	return not _isJammed(os.clock()) and (_keyCutting or _mobileCutting) and _currentTarget ~= nil
 end
 
 local function _tryTriggerOverdrive(): ()
+	if FeatureFlags.CUT_V2 then
+		return
+	end
 	local now = os.clock()
 	if now < _jamUntil then
 		return
@@ -289,6 +325,7 @@ local function _updateHeatUi(now: number): ()
 	local isFlashing = now < _flashUntil
 	local isJammed = now < _jamUntil
 	barBtn.Visible = not FeatureFlags.NEW_HUD
+		and not FeatureFlags.CUT_V2
 		and (_heat > 0.5 or _currentTarget ~= nil or isFlashing or isJammed)
 
 	fill.Size = UDim2.fromScale(math.clamp(_heat / 100, 0, 1), 1)
@@ -315,6 +352,15 @@ end
 function CutterController.init(): ()
 	local cutRemote = Remotes.get("CutBreakGroup")
 	_ensureHeatGui()
+	CutFeelV2.init(function(active: boolean)
+		CutterController.setMobileCutting(active)
+	end)
+	task.spawn(function()
+		while true do
+			_refreshCandidates()
+			task.wait(CANDIDATE_REFRESH)
+		end
+	end)
 
 	UserInputService.InputBegan:Connect(function(input: InputObject, gameProcessed: boolean)
 		if gameProcessed then
@@ -339,9 +385,16 @@ function CutterController.init(): ()
 		local target = _findBestTarget()
 		_currentTarget = target
 		_updateHighlight(target)
+		if FeatureFlags.CUT_V2 then
+			CutFeelV2.setTarget(target)
+		end
 
 		-- O76: Knopf halten schneidet durch, ohne Ueberhitzen
-		if CutterController.isCutting() and not FeatureFlags.NEW_HUD then
+		if
+			CutterController.isCutting()
+			and not FeatureFlags.NEW_HUD
+			and not FeatureFlags.CUT_V2
+		then
 			_heat = math.min(100, _heat + HEAT_RISE_PER_SEC * clampedDt)
 			if _heat >= 100 then
 				_heat = 100
@@ -356,7 +409,7 @@ function CutterController.init(): ()
 
 		_updateHeatUi(now)
 
-		if now >= _jamUntil and (_keyCutting or _mobileCutting or now < _tapUntil) and target then
+		if not _isJammed(now) and (_keyCutting or _mobileCutting or now < _tapUntil) and target then
 			if now - _lastCutSent >= TitanConfig.CUT_COOLDOWN then
 				_lastCutSent = now
 				_tapUntil = 0
@@ -372,7 +425,10 @@ function CutterController.init(): ()
 					FeedbackController.impactPunch(if inSweetspot then 0.58 else 0.45)
 					FeedbackController.playComboHitSfx(_hitComboCount)
 				end
-				cutRemote:FireServer(target)
+				cutRemote:FireServer(
+					target,
+					if FeatureFlags.CUT_V2 then CutFeelV2.getAimSpot() else nil
+				)
 			end
 		end
 	end)

@@ -40,3 +40,8 @@ Auftrag: `docs/AUFTRAG_GROSSAUSBAU.md`. Zweig: `overhaul-77`. Stapel: `docs/GROS
 
 ## Hilfsmittel
 - `tools/studio/welt_pruefung.luau` läuft im Spiel als temporäres ModuleScript `ReplicatedStorage.TmpWeltPruefung` (vor Paketende aus dem Place entfernen)
+
+## Angefangen, noch nicht gesichert (Stand 13.12.)
+- Neues Zerlegen (CUT_V2): gebaut, im Spiel nur die Anzeigen gesehen (3D blieb dunkel)
+- Neue Rostkrake: 19 Modelle hochgeladen und in AssetRegistry eingetragen; Einbau beim Limit abgebrochen, Stand unter src/ prüfen (Anleitung docs/o77/rostkrake.md)
+- Schrotthafen: src/server/world/areas/ beim Limit abgebrochen, unvollständig, noch nicht eingebunden

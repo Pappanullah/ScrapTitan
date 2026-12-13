@@ -58,6 +58,30 @@ local TitanConfig = {}
 -- Overhaul 1: 350x350 3-Ebenen-Welt
 TitanConfig.MAX_CUT_REACH = 18
 TitanConfig.CUT_COOLDOWN = 0.35
+
+-- Paket 4 (FeatureFlags.CUT_V2): der Server rechnet damit, der Client zeigt es nur an
+TitanConfig.CUT_V2 = table.freeze({
+	WEAKSPOT_MULT = 2,
+	SPOT_WEAK_HITS = 2, -- nach so vielen Volltreffern wandert der Punkt
+	SPOT_MAX_HITS = 6, -- spaetestens nach so vielen Treffern
+	SPOT_GRACE = 0.35, -- alter Punkt zaehlt noch kurz (Laufzeit im Netz)
+	HEAT_PER_HIT = 9,
+	HEAT_COOL_PER_SEC = 14,
+	GOLD_MIN = 60,
+	GOLD_MAX = 85,
+	GOLD_MULT = 1.3,
+	JAM_SECONDS = 1.5,
+	HEAT_AFTER_JAM = 30,
+	COMBO_MAX = 25,
+	COMBO_WINDOW = 4,
+	COMBO_DAMAGE_STEP = 0.01,
+	CRIT_CHANCE = 0.1,
+	CRIT_MULT = 2,
+})
+
+function TitanConfig.getWeakSpotCount(size: Vector3): number
+	return math.clamp(math.floor(math.max(size.X, size.Y, size.Z) / 2), 2, 4)
+end
 TitanConfig.CORE_EXPOSE_RATIO = 0.70
 TitanConfig.MAX_TITAN_LIFETIME = 240
 TitanConfig.COLLAPSE_WARNING_SECONDS = 20

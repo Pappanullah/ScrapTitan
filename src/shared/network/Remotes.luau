@@ -202,6 +202,20 @@ export type CutVfxPayload = {
 	isOverheatZone: boolean?,
 }
 
+-- CUT_V2: nur an den Schneidenden, nur vom Server
+export type CutV2Payload = {
+	heat: number,
+	jamRemaining: number,
+	combo: number,
+	weakHit: boolean,
+	crit: boolean,
+	gold: boolean,
+	amount: number,
+	position: Vector3,
+	detached: boolean,
+	color: Color3,
+}
+
 export type TitanStaggerPayload = {
 	active: boolean,
 	duration: number,
@@ -667,6 +681,7 @@ local REMOTE_NAMES: { string } = {
 	"DroneHaulFx",
 	"ContextOffer",
 	"DuoChallengeSync",
+	"CutV2State",
 }
 
 local Remotes = {}

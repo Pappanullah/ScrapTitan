@@ -5,10 +5,12 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Workspace = game:GetService("Workspace")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
+local FeatureFlags = require(Shared:WaitForChild("config"):WaitForChild("FeatureFlags"))
 local TitanConfig = require(Shared:WaitForChild("config"):WaitForChild("TitanConfig"))
 local ToolTiers = require(Shared:WaitForChild("config"):WaitForChild("ToolTiers"))
 local Upgrades = require(Shared:WaitForChild("config"):WaitForChild("Upgrades"))
 local BossPhaseConfig = require(Shared:WaitForChild("config"):WaitForChild("BossPhaseConfig"))
+local CutRules = require(script.Parent:WaitForChild("CutRulesService"))
 local DuoChallengeService = require(script.Parent:WaitForChild("DuoChallengeService"))
 local TitanWindowService = require(script.Parent:WaitForChild("TitanWindowService"))
 local Overhaul73Config = require(Shared:WaitForChild("config"):WaitForChild("Overhaul73Config"))
@@ -876,6 +878,10 @@ function SalvageService.init(): ()
 		if not _overdriveLimiter.consume(player) then
 			return
 		end
+		-- CUT_V2: die Hitze gehoert dem Server, der alte 3x-Knopf (nur client-geprueft) entfaellt
+		if FeatureFlags.CUT_V2 then
+			return
+		end
 		if not SecurityAudit.isAlive(player) then
 			return
 		end
@@ -887,8 +893,12 @@ function SalvageService.init(): ()
 		_overdriveUntil[player] = now + 3.0
 	end)
 
-	Remotes.get("CutBreakGroup").OnServerEvent:Connect(function(player: Player, targetPart: unknown)
+	local cut = Remotes.get("CutBreakGroup")
+	cut.OnServerEvent:Connect(function(player: Player, targetPart: unknown, aim: unknown)
 		if not _limiter.consume(player) then
+			return
+		end
+		if FeatureFlags.CUT_V2 and CutRules.isJammed(player) then
 			return
 		end
 
@@ -942,7 +952,11 @@ function SalvageService.init(): ()
 			damage *= 1.15
 		end
 		local skillCrit = false
-		if PlayerDataService.hasSkill(player, "Scav_CritChance") and math.random() < 0.20 then
+		if
+			not FeatureFlags.CUT_V2
+			and PlayerDataService.hasSkill(player, "Scav_CritChance")
+			and math.random() < 0.20
+		then
 			damage *= 2.0
 			skillCrit = true
 		end
@@ -1004,6 +1018,26 @@ function SalvageService.init(): ()
 
 		local hitAccepted, detached, hpRatio, isCrit = false, false, 1, false
 		local isOverheatZone = false
+		-- vor dem Treffer merken: ein abgetrenntes Teil springt sofort weg
+		local cutPosition = targetPart.Position
+		local cutColor = targetPart.Color
+		local roll: CutRules.Roll? = nil
+		if FeatureFlags.CUT_V2 then
+			local critBonus = if PlayerDataService.hasSkill(player, "Scav_CritChance")
+				then 0.2
+				else 0
+			local made = CutRules.roll(player, targetPart, aim, critBonus)
+			roll = made
+			skillCrit = made.crit
+			-- Kriecher, Pylone und Wracks haben keine Schadensdeckelung
+			if
+				targetPart:GetAttribute("IsCrawler") == true
+				or targetPart:GetAttribute("IsShieldPylon") == true
+				or targetPart:GetAttribute("IsZoneWreck") == true
+			then
+				damage *= made.mult
+			end
+		end
 		if targetPart:GetAttribute("IsCrawler") == true then
 			hitAccepted, detached, hpRatio =
 				CrawlerAiService.damageCrawler(player, targetPart, damage)
@@ -1104,6 +1138,10 @@ function SalvageService.init(): ()
 				player:SetAttribute("WeakpointComboStacks", stacks)
 				damage *= BossPhaseConfig.computeWeakpointComboMult(stacks)
 			end
+			-- nach dem Deckel, sonst waere "Schwachpunkt 2-fach" mit Boni wirkungslos
+			if roll then
+				damage *= roll.mult
+			end
 			hitAccepted, detached, hpRatio, isCrit =
 				SalvageService.damageTitanPartWithExecution(player, targetPart, damage)
 			if hitAccepted then
@@ -1115,6 +1153,22 @@ function SalvageService.init(): ()
 		isCrit = isCrit or skillCrit
 
 		if hitAccepted then
+			if roll then
+				local outcome = CutRules.commit(player, roll, detached)
+				local statePayload: Remotes.CutV2Payload = {
+					heat = outcome.heat,
+					jamRemaining = outcome.jamRemaining,
+					combo = roll.combo,
+					weakHit = roll.weakHit,
+					crit = roll.crit,
+					gold = roll.gold,
+					amount = math.round(damage),
+					position = cutPosition,
+					detached = detached,
+					color = cutColor,
+				}
+				Remotes.get("CutV2State"):FireClient(player, statePayload)
+			end
 			AnalyticsService.logOnboardingStep(player, 2, "FirstCut")
 			_recentCutPlayers[player] = now
 			local activeCutters = 0
@@ -1214,7 +1268,10 @@ function SalvageService.init(): ()
 						cashAmount = (targetPart:GetAttribute("Value") :: number?) or 20,
 						rarityLabel = if isCrit then "KRITISCH" else "SCHROTT",
 					}
-					Remotes.get("LootOrbBurst"):FireClient(player, orbPayload)
+					-- CUT_V2 zeigt stattdessen die zersprungenen Beutestuecke
+					if not FeatureFlags.CUT_V2 then
+						Remotes.get("LootOrbBurst"):FireClient(player, orbPayload)
+					end
 				end
 				if serverOverdriveActive then
 					local partVal = (targetPart:GetAttribute("Value") :: number?) or 20
@@ -1400,16 +1457,19 @@ function SalvageService.init(): ()
 				end
 			end
 			Remotes.get("CutFeedback"):FireClient(player, targetPart)
-			Remotes.get("DamageNumber"):FireClient(player, {
-				position = targetPart.Position,
-				amount = math.round(damage),
-				isCrit = isCrit,
-				isOverdrive = isOverdrive,
-				isAerial = isAerial,
-				aerialChain = aerialChain,
-				isBreach = isBreach,
-				isOverheatZone = isOverheatZone,
-			})
+			-- CUT_V2: kritische Treffer zeichnet der Client selbst gross und golden
+			if not (roll and roll.crit) then
+				Remotes.get("DamageNumber"):FireClient(player, {
+					position = targetPart.Position,
+					amount = math.round(damage),
+					isCrit = isCrit,
+					isOverdrive = isOverdrive,
+					isAerial = isAerial,
+					aerialChain = aerialChain,
+					isBreach = isBreach,
+					isOverheatZone = isOverheatZone,
+				})
+			end
 			Remotes.get("CutVfx"):FireAllClients({
 				cutterPlayer = player,
 				targetPart = targetPart,
@@ -1443,6 +1503,7 @@ function SalvageService.init(): ()
 
 	Players.PlayerRemoving:Connect(function(player: Player)
 		_limiter.clear(player)
+		CutRules.clear(player)
 		_overdriveLimiter.clear(player)
 		_lastCutAt[player] = nil
 		_lastBeamFxAt[player] = nil
