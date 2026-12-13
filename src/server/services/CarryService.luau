@@ -113,8 +113,8 @@ local function _attachCarriedCoreVisual(
 	local light = Instance.new("PointLight")
 	light.Name = "CoreGlow"
 	light.Color = coreColor
-	light.Brightness = 2.6
-	light.Range = 14
+	light.Brightness = 0.8
+	light.Range = 8
 	light.Parent = sphere
 
 	local emitter = Instance.new("ParticleEmitter")

@@ -134,8 +134,8 @@ local function _syncTankVisual(player: Player): ()
 	if existing and existing.core.Parent and existing.core:IsDescendantOf(character) then
 		existing.core.Color = tierColor
 		existing.light.Color = tierColor
-		existing.light.Brightness = brightness
-		existing.light.Range = 10 + brightness * 2
+		existing.light.Brightness = brightness * 0.3
+		existing.light.Range = 8
 		return
 	end
 
@@ -191,8 +191,8 @@ local function _syncTankVisual(player: Player): ()
 
 	local light = Instance.new("PointLight")
 	light.Color = tierColor
-	light.Brightness = brightness
-	light.Range = 10 + brightness * 2
+	light.Brightness = brightness * 0.3
+	light.Range = 8
 	light.Parent = core
 
 	_tankParts[player] = {
@@ -437,7 +437,7 @@ local function _buildExtractionPods(): ()
 		subLabel.TextScaled = true
 		subLabel.TextColor3 = Color3.fromRGB(220, 230, 245)
 		subLabel.Text = string.format(
-			"◈ %s (%.1f× RISK-MULT)",
+			"◆ %s (%.1f× RISK-MULT)",
 			spec.displayName,
 			EconomyConfig.getZoneExtractionMultiplier(spec.zoneId, false)
 		)

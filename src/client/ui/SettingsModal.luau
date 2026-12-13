@@ -328,8 +328,8 @@ function SettingsModal.create(parent: Instance)
 			then UiTheme.COLORS.ACCENT_SUCCESS
 			else UiTheme.COLORS.ACCENT_CYAN
 		pbrTitleLbl.Text = if isPbrActive
-			then string.format("◈ AAA PBR MATERIALS: AKTIV (%d/6)", activeCount)
-			else "◈ AAA PBR MATERIALS: STANDARD"
+			then string.format("◆ AAA PBR MATERIALS: AKTIV (%d/6)", activeCount)
+			else "◆ AAA PBR MATERIALS: STANDARD"
 		pbrTitleLbl.TextColor3 = accentColor
 		pbrSetsBadge.Text = if isPbrActive then "✓ 6 SETS" else "6 SETS"
 		pbrSetsBadge.TextColor3 = accentColor

@@ -21,9 +21,9 @@ export type PulseEntry = {
 }
 
 local TIER_TITLES: { [number]: string } = {
-	[1] = "◈ TIER I · ROOKIE SCRAP BAY",
-	[2] = "◈ TIER II · AUTOMATED FOUNDRY DOCK",
-	[3] = "◈ TIER III · CYBER-TITAN DRYDOCK",
+	[1] = "◆ TIER I · ROOKIE SCRAP BAY",
+	[2] = "◆ TIER II · AUTOMATED FOUNDRY DOCK",
+	[3] = "◆ TIER III · CYBER-TITAN DRYDOCK",
 	[4] = "★ TIER IV · APEX OVERLORD HANGAR",
 }
 
@@ -958,7 +958,7 @@ local function _buildShowcaseTerminal(
 		"TierLabel",
 		UDim2.fromScale(0.06, 0.26),
 		UDim2.fromScale(0.88, 0.17),
-		string.format("◈ HANGAR TIER %d/4", tier),
+		string.format("◆ HANGAR TIER %d/4", tier),
 		accent,
 		Enum.Font.GothamBold
 	)

@@ -838,7 +838,7 @@ function SalvageService.init(): ()
 				PlayerDataService.sendToast(
 					player,
 					string.format(
-						"◈ TELEMETRIE: Kein Titan aktiv · Respawn in %ds",
+						"◆ TELEMETRIE: Kein Titan aktiv · Respawn in %ds",
 						snap.nextSpawnIn
 					),
 					Color3.fromRGB(130, 185, 225)
@@ -858,7 +858,7 @@ function SalvageService.init(): ()
 				else "KERN VERSIEGELT"
 
 			local msg = string.format(
-				"◈ %s (%s) · %d%% HP · %s · Teile %d/%d · %s",
+				"◆ %s (%s) · %d%% HP · %s · Teile %d/%d · %s",
 				snap.titanName,
 				snap.rarityLabel,
 				snap.integrityPercent,

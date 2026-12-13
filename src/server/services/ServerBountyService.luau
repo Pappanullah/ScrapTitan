@@ -310,7 +310,7 @@ local function _buildStation(): ()
 	headerLabel.TextScaled = true
 	headerLabel.TextXAlignment = Enum.TextXAlignment.Left
 	headerLabel.TextColor3 = Color3.fromRGB(255, 205, 70)
-	headerLabel.Text = "◈ SERVER BOUNTY BOARD"
+	headerLabel.Text = "◆ SERVER BOUNTY BOARD"
 	headerLabel.Parent = bg
 
 	local countdownLabel = Instance.new("TextLabel")

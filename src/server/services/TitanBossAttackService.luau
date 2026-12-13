@@ -279,7 +279,7 @@ local function _executeAttack(kind: AttackKind, pitPlayers: { PitPlayer }, alive
 	elseif kind == "MagnetPulse" then
 		radius = 48
 		accentColor = Color3.fromRGB(95, 200, 255)
-		warningText = "◈ TITAN: Magnet-Impuls!"
+		warningText = "◆ TITAN: Magnet-Impuls!"
 	elseif kind == "LaserSweep" then
 		radius = 52
 		accentColor = Color3.fromRGB(255, 55, 85)

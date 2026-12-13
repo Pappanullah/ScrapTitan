@@ -5001,7 +5001,7 @@ local function _buildBlackMarketHub(arena: Folder): ()
 		headerLbl.Position = UDim2.fromScale(0.03, 0.05)
 		headerLbl.BackgroundTransparency = 1
 		headerLbl.Font = Enum.Font.GothamBlack
-		headerLbl.Text = "◈ BAZAAR FLASH DEAL"
+		headerLbl.Text = "◆ BAZAAR FLASH DEAL"
 		headerLbl.TextColor3 = Color3.fromRGB(255, 205, 65)
 		headerLbl.TextScaled = true
 		headerLbl.Parent = rootBg
@@ -5036,7 +5036,7 @@ local function _buildBlackMarketHub(arena: Folder): ()
 		timerLbl.Position = UDim2.fromScale(0.04, 0.77)
 		timerLbl.BackgroundTransparency = 1
 		timerLbl.Font = Enum.Font.GothamBold
-		timerLbl.Text = "◈ RESTZEIT: --:--"
+		timerLbl.Text = "◆ RESTZEIT: --:--"
 		timerLbl.TextColor3 = Color3.fromRGB(255, 205, 65)
 		timerLbl.TextScaled = true
 		timerLbl.Parent = rootBg
@@ -8993,7 +8993,7 @@ local function _buildWorld(): ()
 		titleLabel.Size = UDim2.fromScale(0.94, 0.28)
 		titleLabel.Position = UDim2.fromScale(0.03, 0.05)
 		titleLabel.BackgroundTransparency = 1
-		titleLabel.Text = "◈ WETTER-SENSOR"
+		titleLabel.Text = "◆ WETTER-SENSOR"
 		titleLabel.TextColor3 = WEATHER_SENSOR_IDLE_COLOR
 		titleLabel.TextScaled = true
 		titleLabel.Font = Enum.Font.GothamBold
@@ -9004,7 +9004,7 @@ local function _buildWorld(): ()
 		modeLabel.Size = UDim2.fromScale(0.94, 0.34)
 		modeLabel.Position = UDim2.fromScale(0.03, 0.33)
 		modeLabel.BackgroundTransparency = 1
-		modeLabel.Text = "◈ STANDBY"
+		modeLabel.Text = "◆ STANDBY"
 		modeLabel.TextColor3 = WEATHER_SENSOR_IDLE_COLOR
 		modeLabel.TextScaled = true
 		modeLabel.Font = Enum.Font.GothamBold
@@ -10000,7 +10000,7 @@ function WorldBuilderService.updateFlashDealDisplay(
 		refs.bonusLabel.Text = bonusText
 	end
 	if refs.timerLabel.Parent then
-		refs.timerLabel.Text = "◈ RESTZEIT: " .. remainingText
+		refs.timerLabel.Text = "◆ RESTZEIT: " .. remainingText
 	end
 end
 
@@ -10169,7 +10169,7 @@ end
 
 function WorldBuilderService.setWeatherSensorState(mode: string, bonusText: string): ()
 	local activeColor = WEATHER_SENSOR_IDLE_COLOR
-	local modeText = "◈ STANDBY"
+	local modeText = "◆ STANDBY"
 	local brightness = 1.0
 
 	if mode == "IonStorm" then

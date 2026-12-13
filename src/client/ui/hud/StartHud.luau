@@ -55,7 +55,7 @@ local MENU_ITEMS = {
 	{ id = "Index", glyph = "★", text = "Sammlung", color = UiTheme.COLORS.ACCENT_GOLD },
 	{ id = "Quests", glyph = "✓", text = "Aufgaben", color = UiTheme.COLORS.ACCENT_SUCCESS },
 	{ id = "Daily", glyph = "◆", text = "Geschenk", color = UiTheme.COLORS.ACCENT_MAGENTA },
-	{ id = "Style", glyph = "◈", text = "Stil", color = UiTheme.COLORS.ACCENT_AMBER },
+	{ id = "Style", glyph = "◆", text = "Stil", color = UiTheme.COLORS.ACCENT_AMBER },
 	{ id = "Skills", glyph = "⚡", text = "Skills", color = UiTheme.COLORS.ACCENT_CYAN },
 	{ id = "Invite", glyph = "⇄", text = "Freunde", color = Color3.fromRGB(70, 130, 255) },
 }

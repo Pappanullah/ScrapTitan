@@ -833,9 +833,9 @@ local function _initFlashDealTicker(screenGui: ScreenGui): ()
 		local secs = wholeSecs % 60
 		local timerStr = string.format("%02d:%02d", mins, secs)
 		if bonusText ~= "" then
-			return string.format("◈ FLASH DEAL: %s — %s (%s)", title, bonusText, timerStr)
+			return string.format("◆ FLASH DEAL: %s — %s (%s)", title, bonusText, timerStr)
 		end
-		return string.format("◈ FLASH DEAL: %s (%s)", title, timerStr)
+		return string.format("◆ FLASH DEAL: %s (%s)", title, timerStr)
 	end
 
 	local function _syncFlashDealTicker(): ()
@@ -1127,42 +1127,42 @@ local ZONE_METAS: { [string]: ZoneMeta } = {
 	CITADEL = {
 		id = "CITADEL",
 		name = "SALVAGE CITADEL",
-		shortLabel = "◈ HUB // CITADEL",
+		shortLabel = "◆ HUB // CITADEL",
 		subtitle = "SICHERE BASIS // DOCKS & BAZAAR",
 		accent = UiTheme.COLORS.ACCENT_CYAN,
 	},
 	ZONE1 = {
 		id = "ZONE1",
 		name = "ZONE 1 // RUST CANYON",
-		shortLabel = "◈ Z1 // RUST CANYON",
+		shortLabel = "◆ Z1 // RUST CANYON",
 		subtitle = "GEFAHR: SCHROTT-STURZ & ROST-SCHLUCHT",
 		accent = UiTheme.COLORS.ACCENT_AMBER,
 	},
 	ZONE2 = {
 		id = "ZONE2",
 		name = "ZONE 2 // MOLTEN FOUNDRY",
-		shortLabel = "◈ Z2 // MOLTEN FOUNDRY",
+		shortLabel = "◆ Z2 // MOLTEN FOUNDRY",
 		subtitle = "GEFAHR: SCHMELZTIEGEL & GLUTHITZE",
 		accent = Color3.fromRGB(255, 110, 48),
 	},
 	ZONE3 = {
 		id = "ZONE3",
 		name = "ZONE 3 // REACTOR CORE",
-		shortLabel = "◈ Z3 // REACTOR CORE",
+		shortLabel = "◆ Z3 // REACTOR CORE",
 		subtitle = "GEFAHR: HOCHSPANNUNG & PLASMA-LICHTBOGEN",
 		accent = Color3.fromRGB(64, 224, 255),
 	},
 	ZONE4 = {
 		id = "ZONE4",
 		name = "ZONE 4 // ABYSSAL GRAVEYARD",
-		shortLabel = "◈ Z4 // ABYSSAL GRAVEYARD",
+		shortLabel = "◆ Z4 // ABYSSAL GRAVEYARD",
 		subtitle = "GEFAHR: ABGRUND & VOID-ANOMALIEN",
 		accent = UiTheme.COLORS.ACCENT_MAGENTA,
 	},
 	PIT = {
 		id = "PIT",
 		name = "THE DEEP PIT // TITAN ARENA",
-		shortLabel = "◈ ARENA // DEEP PIT",
+		shortLabel = "◆ ARENA // DEEP PIT",
 		subtitle = "KAMPFZONE: TITAN-ZERLEGUNG & SÄURE",
 		accent = UiTheme.COLORS.ACCENT_GOLD,
 	},
@@ -1174,7 +1174,7 @@ local function _resolveZoneMeta(pos: Vector3): ZoneMeta
 			return {
 				id = "HAFEN",
 				name = "SCHROTTHAFEN",
-				shortLabel = "◈ SCHROTTHAFEN",
+				shortLabel = "◆ SCHROTTHAFEN",
 				subtitle = "KRANE, SCHIFFE UND VERSTECKE",
 				accent = UiTheme.COLORS.ACCENT_CYAN,
 			}
@@ -1182,7 +1182,7 @@ local function _resolveZoneMeta(pos: Vector3): ZoneMeta
 		return {
 			id = "HEIMAT",
 			name = "HEIMATINSEL",
-			shortLabel = "◈ HEIMATINSEL",
+			shortLabel = "◆ HEIMATINSEL",
 			subtitle = "HIER WARTET DIE ROSTKRAKE",
 			accent = UiTheme.COLORS.ACCENT_GOLD,
 		}
@@ -1292,7 +1292,7 @@ local function _initZoneBannerHud(screenGui: ScreenGui): ()
 		pillLabel.TextColor3 = meta.accent
 		pillStroke.Color = meta.accent
 
-		titleLbl.Text = "◈ " .. meta.name
+		titleLbl.Text = "◆ " .. meta.name
 		titleLbl.TextColor3 = meta.accent
 		subLbl.Text = meta.subtitle
 		if bannerStroke then
@@ -1638,8 +1638,12 @@ local function _initCoreExtractionHud(screenGui: ScreenGui): ()
 
 	local pill = Instance.new("Frame")
 	pill.Name = "CoreExtractionPill"
-	pill.Size = UDim2.fromOffset(360, 34)
-	pill.Position = UDim2.new(0.5, -180, 1, -318)
+	pill.Size = UDim2.fromOffset(240, 30)
+	-- links unter Geld (PC) bzw. unter den Knoepfen (Handy), die Mitte bleibt frei
+	pill.Position = UDim2.fromOffset(
+		10,
+		if UserInputService.PreferredInput == Enum.PreferredInput.Touch then 258 else 142
+	)
 	pill.BackgroundColor3 = Color3.fromRGB(14, 24, 34)
 	pill.BackgroundTransparency = 0.06
 	pill.Visible = false
@@ -1659,11 +1663,15 @@ local function _initCoreExtractionHud(screenGui: ScreenGui): ()
 	label.Position = UDim2.fromOffset(9, 0)
 	label.BackgroundTransparency = 1
 	label.Font = Enum.Font.GothamBlack
-	label.TextScaled = false
-	label.TextSize = 12
-	label.TextTruncate = Enum.TextTruncate.AtEnd
+	label.TextScaled = true
 	label.TextColor3 = UiTheme.COLORS.ACCENT_GOLD
-	label.Text = "◈ KERN EXTRAKTION"
+	label.Text = "◆ KERN EXTRAKTION"
+	do
+		local limit = Instance.new("UITextSizeConstraint")
+		limit.MaxTextSize = 12
+		limit.MinTextSize = 9
+		limit.Parent = label
+	end
 	label.ZIndex = 25
 	label.Parent = pill
 
@@ -1713,7 +1721,7 @@ local function _initCoreExtractionHud(screenGui: ScreenGui): ()
 			then string.format("DOCK #%d%s", dockIndex, distText)
 			else "ZUM DOCK"
 		label.Text =
-			string.format("◈ KERN EXTRAKTION — %s | +$%s", dockStr, _formatCashDot(coreValue))
+			string.format("◆ KERN EXTRAKTION — %s | +$%s", dockStr, _formatCashDot(coreValue))
 
 		if not pill.Visible then
 			pill.Visible = true
@@ -2870,7 +2878,7 @@ function MainHud.init(
 	contractsHeaderInfo.TextSize = 11
 	contractsHeaderInfo.TextXAlignment = Enum.TextXAlignment.Left
 	contractsHeaderInfo.TextColor3 = UiTheme.COLORS.TEXT_DIM
-	contractsHeaderInfo.Text = "◈ Wöchentliche Bazaar-Aufträge — Cash & exklusive Titel"
+	contractsHeaderInfo.Text = "◆ Wöchentliche Bazaar-Aufträge — Cash & exklusive Titel"
 	contractsHeaderInfo.TextTruncate = Enum.TextTruncate.AtEnd
 	contractsHeaderInfo.ZIndex = 34
 	contractsHeaderInfo.Parent = contractsStatusHeader
@@ -2981,7 +2989,7 @@ function MainHud.init(
 			local mapCount = math.min(4, _countUnlockedTrophiesFromMap())
 			weeklyProgressBadge.Text = "✓ 0 / 0"
 			trophySummaryPill.Text = string.format("★ %d/4 DOCK", mapCount)
-			contractsHeaderInfo.Text = "◈ Warte auf Server-Sync..."
+			contractsHeaderInfo.Text = "◆ Warte auf Server-Sync..."
 			local emptyLbl = Instance.new("TextLabel")
 			emptyLbl.LayoutOrder = 1
 			emptyLbl.Size = UDim2.new(1, 0, 0, 72)
@@ -2998,10 +3006,10 @@ function MainHud.init(
 		end
 
 		if type(payload.resetLabel) == "string" and payload.resetLabel ~= "" then
-			contractsHeaderInfo.Text = string.format("◈ %s", payload.resetLabel)
+			contractsHeaderInfo.Text = string.format("◆ %s", payload.resetLabel)
 		else
 			contractsHeaderInfo.Text =
-				"◈ Wöchentliche Bazaar-Aufträge — Cash & exklusive Titel"
+				"◆ Wöchentliche Bazaar-Aufträge — Cash & exklusive Titel"
 		end
 
 		local anyClaimable = false
@@ -3599,9 +3607,13 @@ function MainHud.init(
 	titanLabel.BackgroundTransparency = 1
 	titanLabel.Text = "ROST-KOLOSS — 100%"
 	titanLabel.TextColor3 = UiTheme.COLORS.TEXT_MAIN
-	titanLabel.TextScaled = false
-	titanLabel.TextSize = 15
-	titanLabel.TextTruncate = Enum.TextTruncate.AtEnd
+	titanLabel.TextScaled = true
+	do
+		local limit = Instance.new("UITextSizeConstraint")
+		limit.MaxTextSize = 15
+		limit.MinTextSize = 10
+		limit.Parent = titanLabel
+	end
 	titanLabel.Font = Enum.Font.GothamBold
 	titanLabel.Parent = titanFrame
 
@@ -4189,13 +4201,21 @@ function MainHud.init(
 			)
 		end
 
+		claim(
+			screenGui:FindFirstChild("BossWarnPill") :: GuiObject?,
+			44,
+			UDim2.new(0.5, 0, 0, nextY)
+		)
 		claim(alarmBanner, 26, UDim2.new(0.5, -220, 0, nextY))
 		claim(overloadPhasePill, 24, UDim2.new(0.5, 0, 0, nextY + 12))
 
 		if overheatZonePill.Visible and not _layoutOverheatZonePill() then
 			claim(overheatZonePill, 24, UDim2.new(0.5, 0, 0, nextY + 12))
 		end
-		claim(titanShieldPill, 24, UDim2.new(0.5, -240, 0, nextY))
+		-- schmal genug, dass Geld-Feld und Bonus frei bleiben
+		local shieldW = math.clamp(math.floor(guiWidth - 520), 290, 480)
+		titanShieldPill.Size = UDim2.fromOffset(shieldW, titanShieldPill.Size.Y.Offset)
+		claim(titanShieldPill, 24, UDim2.new(0.5, -math.floor(shieldW / 2), 0, nextY))
 		local eventBanners: { GuiObject? } = {
 			_bossCounterBanner,
 			_bossRushBanner,
@@ -4247,6 +4267,14 @@ function MainHud.init(
 			end
 		end
 	end
+
+	screenGui.ChildAdded:Connect(function(child: Instance)
+		if child.Name == "BossWarnPill" and child:IsA("GuiObject") then
+			child:GetPropertyChangedSignal("Visible"):Connect(function()
+				task.defer(_layoutTopBanners)
+			end)
+		end
+	end)
 
 	local shieldPulseTween: Tween? = nil
 	local function _updateTitanShieldPill(): ()
@@ -4486,7 +4514,7 @@ function MainHud.init(
 	local railItems = {
 		{ id = "Shop", glyph = "⚙", label = "SHOP", color = UiTheme.COLORS.ACCENT_AMBER },
 		{ id = "Crate", glyph = "■", label = "CRATE", color = UiTheme.COLORS.ACCENT_MAGENTA },
-		{ id = "Index", glyph = "◈", label = "INDEX", color = UiTheme.COLORS.ACCENT_CYAN },
+		{ id = "Index", glyph = "◆", label = "INDEX", color = UiTheme.COLORS.ACCENT_CYAN },
 		{ id = "Quests", glyph = "✓", label = "QUESTS", color = UiTheme.COLORS.ACCENT_SUCCESS },
 		{ id = "Social", glyph = "⇄", label = "SOCIAL", color = Color3.fromRGB(115, 200, 255) },
 		{ id = "Skills", glyph = "⚡", label = "SKILLS", color = UiTheme.COLORS.ACCENT_DANGER },
@@ -4542,7 +4570,7 @@ function MainHud.init(
 	styleBtn.BackgroundColor3 = UiTheme.COLORS.BG_GLASS
 	styleBtn.BackgroundTransparency = 0.12
 	styleBtn.AutoButtonColor = false
-	styleBtn.Text = "◈ STYLE"
+	styleBtn.Text = "◆ STYLE"
 	styleBtn.TextSize = 12
 	styleBtn.TextColor3 = UiTheme.COLORS.ACCENT_MAGENTA
 	styleBtn.Font = Enum.Font.GothamBlack
@@ -5461,7 +5489,7 @@ function MainHud.init(
 	local BOSS_WARN_CUES: { [string]: string } = {
 		SeismicSlam = "⚡ SEISMISCHER SCHLAG — SPRINGEN!",
 		SlagMortar = "◆ MÖRSER-SALVE — AUSWEICHEN!",
-		MagnetPulse = "◈ MAGNET-IMPULS!",
+		MagnetPulse = "◆ MAGNET-IMPULS!",
 		LaserSweep = "⚡ LASER-FEGER — SPRINGEN!",
 	}
 
@@ -5575,6 +5603,10 @@ function MainHud.init(
 		toastLbl.Position = if UiTheme.isWindowOpen()
 			then UDim2.new(0.5, half, 0, 4)
 			else UDim2.new(0.5, half, 1, if touch then -108 else -156)
+		local aerial = screenGui:FindFirstChild("AerialReadyPill")
+		if touch and aerial and aerial:IsA("GuiObject") and aerial.Visible then
+			toastLbl.Position = UDim2.new(0.5, half, 0, aerial.AbsolutePosition.Y / uiScale.Scale - 40)
+		end
 		toastLbl.Visible = true
 		task.delay(2.5, function()
 			if toastToken == t then
@@ -6824,7 +6856,7 @@ function MainHud.init(
 				end
 			elseif payload.geyserActive == true then
 				overloadPhaseLabel.Text =
-					"◈ OVERLOAD-PHASE · DAMPFGEYSIRE AKTIV — NUTZE DEN KATAPULT-BOOST!"
+					"◆ OVERLOAD-PHASE · DAMPFGEYSIRE AKTIV — NUTZE DEN KATAPULT-BOOST!"
 				overloadVentFill.Visible = false
 			elseif payload.geyserTelegraph == true then
 				overloadPhaseLabel.Text = "⚡ OVERLOAD-PHASE · GEYSIRE ZÜNDEN GLEICH!"

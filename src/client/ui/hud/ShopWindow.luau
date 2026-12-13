@@ -62,7 +62,7 @@ local CARDS: { CardSpec } = {
 	},
 	{
 		id = "MagnetRadius",
-		glyph = "◈",
+		glyph = "◆",
 		name = "Magnet",
 		unit = "Zieh-Weite",
 		color = UiTheme.COLORS.ACCENT_MAGENTA,

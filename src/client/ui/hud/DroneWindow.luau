@@ -62,7 +62,7 @@ function DroneWindow.create(parent: Instance)
 		local head = WindowKit.box(card, drone.color)
 		head.Position = UDim2.fromOffset(8, 8)
 		head.Size = UDim2.new(1, -16, 0, 96)
-		WindowKit.label(head, "◈", 56, 6, 60)
+		WindowKit.label(head, "◆", 56, 6, 60)
 		WindowKit.label(head, drone.name, 24, 62, 30).TextStrokeTransparency = 0.2
 		WindowKit.label(card, drone.effect, 18, 118, 66)
 

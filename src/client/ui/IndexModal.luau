@@ -198,7 +198,7 @@ function IndexModal.create(parent: Instance)
 	milestoneLbl.Position = UDim2.fromOffset(8, 0)
 	milestoneLbl.BackgroundTransparency = 1
 	milestoneLbl.Text = string.format(
-		"◈ INDEX: 0/%d (0%%) | +0%% CASH (25%% -> +10%% | 50%% -> +25%% | 100%% -> +50%%)",
+		"◆ INDEX: 0/%d (0%%) | +0%% CASH (25%% -> +10%% | 50%% -> +25%% | 100%% -> +50%%)",
 		#ENTRIES
 	)
 	milestoneLbl.TextColor3 = UiTheme.COLORS.ACCENT_CYAN
@@ -371,7 +371,7 @@ function IndexModal.create(parent: Instance)
 		local bonus = if latestState then latestState.indexBonusPercent else 0
 		milestoneFill.Size = UDim2.fromScale(math.clamp(foundCount / #ENTRIES, 0, 1), 1)
 		milestoneLbl.Text = string.format(
-			"◈ INDEX: %d/%d (%d%%) | +%d%% CASH (25%% -> +10%% | 50%% -> +25%% | 100%% -> +50%%)",
+			"◆ INDEX: %d/%d (%d%%) | +%d%% CASH (25%% -> +10%% | 50%% -> +25%% | 100%% -> +50%%)",
 			foundCount,
 			#ENTRIES,
 			pct,

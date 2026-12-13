@@ -146,7 +146,7 @@ function FastTravelModal.create(parent: Instance)
 	infoLabel.TextSize = 11
 	infoLabel.TextXAlignment = Enum.TextXAlignment.Left
 	infoLabel.TextColor3 = UiTheme.COLORS.TEXT_DIM
-	infoLabel.Text = "◈ WÄHLE EIN ZIEL — SCHNELLREISE PER [M] ÖFFNEN"
+	infoLabel.Text = "◆ WÄHLE EIN ZIEL — SCHNELLREISE PER [M] ÖFFNEN"
 	infoLabel.TextTruncate = Enum.TextTruncate.AtEnd
 	infoLabel.ZIndex = 34
 	infoLabel.Parent = infoStrip
@@ -296,7 +296,7 @@ function FastTravelModal.create(parent: Instance)
 			infoLabel.TextColor3 = UiTheme.COLORS.ACCENT_AMBER
 			infoStroke.Color = UiTheme.COLORS.ACCENT_AMBER
 		else
-			infoLabel.Text = "◈ WÄHLE EIN ZIEL — SCHNELLREISE PER [M] ÖFFNEN"
+			infoLabel.Text = "◆ WÄHLE EIN ZIEL — SCHNELLREISE PER [M] ÖFFNEN"
 			infoLabel.TextColor3 = UiTheme.COLORS.TEXT_DIM
 			infoStroke.Color = UiTheme.COLORS.ACCENT_CYAN
 		end

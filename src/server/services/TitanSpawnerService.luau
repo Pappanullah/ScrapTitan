@@ -719,8 +719,8 @@ local _serverKills = 0
 local TITAN_SCALE = 1.6
 -- jeder dritte Titan ist golden: doppeltes Geld, etwas zaeher
 local GOLDEN_EVERY = 3
-local GOLD = Color3.fromRGB(255, 198, 40)
-local GOLD_DARK = Color3.fromRGB(250, 146, 30)
+local GOLD = Color3.fromRGB(222, 164, 34)
+local GOLD_DARK = Color3.fromRGB(170, 104, 26)
 local GOLD_SHADOW = Color3.fromRGB(78, 44, 110)
 local _spawnNumber = 0
 

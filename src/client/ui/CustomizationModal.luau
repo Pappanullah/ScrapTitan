@@ -108,7 +108,7 @@ function CustomizationModal.create(parent: Instance)
 	end
 	local shell = UiTheme.createModalShell(
 		parent,
-		"◈ DOCK-SKINS & PRESTIGE-TITEL",
+		"◆ DOCK-SKINS & PRESTIGE-TITEL",
 		UiTheme.COLORS.ACCENT_MAGENTA,
 		UDim2.fromOffset(740, 410)
 	)
@@ -520,7 +520,7 @@ function CustomizationModal.create(parent: Instance)
 	end
 
 	local tabDefs: { { id: TabId, label: string } } = {
-		{ id = "Skins", label = "◈ DOCK-SKINS" },
+		{ id = "Skins", label = "◆ DOCK-SKINS" },
 		{ id = "Achievements", label = "★ ERFOLGE & TITEL" },
 	}
 

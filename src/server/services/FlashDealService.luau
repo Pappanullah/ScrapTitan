@@ -103,7 +103,7 @@ local function _activateNextDeal(announce: boolean): ()
 		local ok, actionFeed = pcall(Remotes.get, "ActionFeed")
 		if ok and actionFeed then
 			actionFeed:FireAllClients({
-				text = string.format("◈ FLASH DEAL: %s (%s)", deal.title, deal.bonusText),
+				text = string.format("◆ FLASH DEAL: %s (%s)", deal.title, deal.bonusText),
 				color = GOLD_COLOR,
 			})
 		end
@@ -114,7 +114,7 @@ local function _handleClaim(player: Player): ()
 	if _dealIndex < 1 or _dealIndex > #FLASH_DEALS or os.clock() >= _dealUntil then
 		PlayerDataService.sendToast(
 			player,
-			"◈ Kein aktiver Flash-Deal verfügbar.",
+			"◆ Kein aktiver Flash-Deal verfügbar.",
 			Color3.fromRGB(255, 165, 80)
 		)
 		return
@@ -123,7 +123,7 @@ local function _handleClaim(player: Player): ()
 	if _claimedPlayers[player] then
 		PlayerDataService.sendToast(
 			player,
-			"◈ Flash-Deal in dieser Rotation bereits abgeholt!",
+			"◆ Flash-Deal in dieser Rotation bereits abgeholt!",
 			Color3.fromRGB(255, 195, 75)
 		)
 		return
@@ -138,7 +138,7 @@ local function _handleClaim(player: Player): ()
 	PlayerDataService.sync(player)
 	PlayerDataService.sendToast(
 		player,
-		string.format("◈ %s: +$%d Cash erhalten!", deal.title, deal.cashBonus),
+		string.format("◆ %s: +$%d Cash erhalten!", deal.title, deal.cashBonus),
 		TEAL_COLOR
 	)
 
@@ -146,7 +146,7 @@ local function _handleClaim(player: Player): ()
 	if ok and actionFeed then
 		actionFeed:FireAllClients({
 			text = string.format(
-				"◈ %s hat %s (+$%d) beansprucht!",
+				"◆ %s hat %s (+$%d) beansprucht!",
 				player.DisplayName,
 				deal.title,
 				deal.cashBonus

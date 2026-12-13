@@ -68,7 +68,7 @@ local function _updateDisplay(): ()
 				or "Server"
 			_subLabel.Text = string.format("★ %s | +50%% LUCK | +25%% CASH | +2 ORBS", activator)
 		else
-			_subLabel.Text = "◈ +50%% MUTATION-LUCK | +25%% CASH | +2 LOOT-ORBS"
+			_subLabel.Text = "◆ +50%% MUTATION-LUCK | +25%% CASH | +2 LOOT-ORBS"
 		end
 	end
 
@@ -262,7 +262,7 @@ local function _buildStation(): ()
 	sub.Font = Enum.Font.GothamMedium
 	sub.TextScaled = true
 	sub.TextColor3 = Color3.fromRGB(215, 225, 240)
-	sub.Text = "◈ +50% MUTATION-LUCK | +25% CASH | +2 LOOT-ORBS"
+	sub.Text = "◆ +50% MUTATION-LUCK | +25% CASH | +2 LOOT-ORBS"
 	sub.Parent = bg
 	_subLabel = sub
 

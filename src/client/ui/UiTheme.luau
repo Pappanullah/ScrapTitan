@@ -424,12 +424,12 @@ end
 local KIT_GLYPHS: { [string]: string } = {
 	OPTIONEN = "⚙",
 	SHOP = "◆",
-	MEHR = "◈",
+	MEHR = "◆",
 	AUFGABEN = "✓",
 	GESCHENK = "★",
 	SAMMLUNG = "★",
 	SKILLS = "⚡",
-	STIL = "◈",
+	STIL = "◆",
 	DROHNEN = "⚡",
 }
 

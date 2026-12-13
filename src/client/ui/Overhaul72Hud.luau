@@ -9,6 +9,7 @@ local MarketplaceService = game:GetService("MarketplaceService")
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
+local UserInputService = game:GetService("UserInputService")
 local TweenService = game:GetService("TweenService")
 local Workspace = game:GetService("Workspace")
 
@@ -32,7 +33,10 @@ local function _makeChip(
 ): (Frame, TextLabel)
 	local chip = Instance.new("Frame")
 	chip.Name = name
-	chip.Position = UDim2.fromOffset(220, yOffset)
+	-- am Handy links unter den Knoepfen, sonst liegt es auf der Ziel-Leiste
+	chip.Position = if UserInputService.PreferredInput == Enum.PreferredInput.Touch
+		then UDim2.fromOffset(10, yOffset - 32)
+		else UDim2.fromOffset(220, yOffset)
 	chip.Size = UDim2.fromOffset(196, 26)
 	chip.BackgroundColor3 = UiTheme.COLORS.BG_GLASS
 	chip.BackgroundTransparency = 0.08

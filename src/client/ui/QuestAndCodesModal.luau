@@ -168,7 +168,7 @@ function QuestAndCodesModal.create(parent: Instance)
 			headerSub.TextSize = 11
 			headerSub.TextColor3 = UiTheme.COLORS.TEXT_DIM
 			headerSub.Text = string.format(
-				"◈ %d / %d abgeschlossen • %d abholbereit",
+				"◆ %d / %d abgeschlossen • %d abholbereit",
 				claimedCount,
 				totalQuests,
 				readyCount
@@ -482,7 +482,7 @@ function QuestAndCodesModal.create(parent: Instance)
 
 	local tabs = {
 		{ id = "Quests", label = "★ Daily Quests" },
-		{ id = "Codes", label = "◈ Promo-Codes" },
+		{ id = "Codes", label = "◆ Promo-Codes" },
 		{ id = "Settings", label = "⚙ Settings" },
 	}
 	local tabBtns: { [string]: TextButton } = {}

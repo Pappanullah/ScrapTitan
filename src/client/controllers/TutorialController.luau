@@ -69,7 +69,7 @@ local function _ensureBeamTarget(): (Part, Attachment)
 	lbl.TextSize = 12
 	lbl.TextScaled = false
 	lbl.TextColor3 = Color3.fromRGB(0, 235, 255)
-	lbl.Text = "◈ ZIEL"
+	lbl.Text = "◆ ZIEL"
 	lbl.Parent = bb
 	Instance.new("UICorner", lbl).CornerRadius = UDim.new(0, 6)
 
@@ -110,7 +110,7 @@ local function _setBeamEnabled(
 		_targetMarkerGui.Enabled = true
 	end
 	if _targetMarkerLabel then
-		_targetMarkerLabel.Text = markerText or "◈ ZIEL"
+		_targetMarkerLabel.Text = markerText or "◆ ZIEL"
 		if color then
 			_targetMarkerLabel.TextColor3 = color
 			local st = _targetMarkerLabel:FindFirstChildOfClass("UIStroke")
@@ -225,13 +225,13 @@ local function _foundryGoal(
 		return string.format("◆ AB ZUM SCHMELZEN! (%dm)", dist),
 			pad.Position,
 			Color3.fromRGB(255, 160, 50),
-			string.format("◈ SCHMELZEN (%dm)", dist)
+			string.format("◆ SCHMELZEN (%dm)", dist)
 	elseif drop and total < 0.8 then
 		local dist = math.round((drop - playerPos).Magnitude)
 		return string.format("◆ SAMMLE GLUTBROCKEN! (%dm)", dist),
 			drop,
 			Color3.fromRGB(255, 195, 55),
-			string.format("◈ GLUT (%dm)", dist)
+			string.format("◆ GLUT (%dm)", dist)
 	end
 	return nil, none, Color3.new(), ""
 end
@@ -498,7 +498,7 @@ function TutorialController.init(): ()
 				true,
 				pylonPos,
 				Color3.fromRGB(190, 110, 255),
-				string.format("◈ KRISTALL (%dm)", dist)
+				string.format("◆ KRISTALL (%dm)", dist)
 			)
 			if _stepLabel.Text ~= goal then
 				_stepLabel.Text = goal
@@ -532,7 +532,7 @@ function TutorialController.init(): ()
 				true,
 				titanPos,
 				Color3.fromRGB(0, 235, 255),
-				string.format("◈ TITAN (%dm)", dist)
+				string.format("◆ TITAN (%dm)", dist)
 			)
 		elseif step == 2 then
 			-- erst bei fast voller Tasche zum Verkauf schicken
@@ -549,7 +549,7 @@ function TutorialController.init(): ()
 					true,
 					dropPos,
 					Color3.fromRGB(255, 195, 55),
-					string.format("◈ LOOT (%dm)", dist)
+					string.format("◆ LOOT (%dm)", dist)
 				)
 			else
 				local sellPos = if state then _findSellZonePos(state.dockIndex) else nil
@@ -563,7 +563,7 @@ function TutorialController.init(): ()
 						true,
 						sellPos,
 						Color3.fromRGB(70, 255, 120),
-						string.format("◈ VERKAUF (%dm)", dist)
+						string.format("◆ VERKAUF (%dm)", dist)
 					)
 				else
 					nextText = "◆ AB ZUM VERKAUF!"
