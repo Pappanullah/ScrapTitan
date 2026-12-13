@@ -199,13 +199,29 @@ local function _spawnSinglePylon(
 	glow.Range = 24
 	glow.Parent = crystal
 
+	-- Lichtsaeule: man sieht die Kristalle auch hinter dem Titan
+	local pillar = Instance.new("Part")
+	pillar.Name = "PylonPillar"
+	pillar.Shape = Enum.PartType.Cylinder
+	pillar.Size = Vector3.new(60, 2.8, 2.8)
+	pillar.CFrame = CFrame.new(crystalPos + Vector3.new(0, 33, 0)) * CFrame.Angles(0, 0, math.rad(90))
+	pillar.Color = accentColor
+	pillar.Material = Enum.Material.Neon
+	pillar.Transparency = 0.25
+	pillar.Anchored = true
+	pillar.CanCollide = false
+	pillar.CanQuery = false
+	pillar.CanTouch = false
+	pillar.CastShadow = false
+	pillar.Parent = model
+
 	-- BillboardGui mit Lebensbalken
 	local bb = Instance.new("BillboardGui")
 	bb.Name = "PylonBillboard"
-	bb.Size = UDim2.fromOffset(144, 38)
-	bb.StudsOffset = Vector3.new(0, 4.4, 0)
-	bb.AlwaysOnTop = false
-	bb.MaxDistance = 65
+	bb.Size = UDim2.fromOffset(112, 30)
+	bb.StudsOffset = Vector3.new(0, 7, 0)
+	bb.AlwaysOnTop = true
+	bb.MaxDistance = 260
 	bb.LightInfluence = 0
 	bb.Parent = crystal
 
@@ -228,7 +244,7 @@ local function _spawnSinglePylon(
 	title.Size = UDim2.new(1, -6, 0.55, 0)
 	title.Position = UDim2.fromOffset(3, 1)
 	title.BackgroundTransparency = 1
-	title.Text = "SCHILD-PYLON [E]"
+	title.Text = "★ HIER SCHNEIDEN"
 	title.TextColor3 = Color3.fromRGB(240, 225, 255)
 	title.TextScaled = true
 	title.Font = Enum.Font.GothamBold

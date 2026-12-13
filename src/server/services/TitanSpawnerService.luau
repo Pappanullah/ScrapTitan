@@ -1745,6 +1745,11 @@ function TitanSpawnerService.damagePart(
 			)
 
 			for _, p in ipairs(Players:GetPlayers()) do
+				-- nur Helfer: Zuschauer und AFK-Spieler zaehlen nicht
+				local cutAt = p:GetAttribute("LastTitanCutAt")
+				if p ~= player and not (type(cutAt) == "number" and os.clock() - cutAt < 600) then
+					continue
+				end
 				PlayerDataService.addProgress(p, "titanCount")
 				QuestService.recordProgress(p, "DefeatTitan1", 1)
 				PlayerDataService.sync(p)

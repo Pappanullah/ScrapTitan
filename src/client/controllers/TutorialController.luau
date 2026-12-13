@@ -194,6 +194,26 @@ local function _findNearestDropPos(fromPos: Vector3): Vector3?
 	return bestPos
 end
 
+-- waehrend der Schild an ist, zaehlt nur eins: die Kristalle
+local function _findNearestPylonPos(fromPos: Vector3): Vector3?
+	local folder = Workspace:FindFirstChild("TitanShieldPylons")
+	if not folder or fromPos.Z < -340 then
+		return nil
+	end
+	local best: Vector3? = nil
+	local bestDist = math.huge
+	for _, model in folder:GetChildren() do
+		local crystal = model:FindFirstChild("PylonCrystal")
+		if crystal and crystal:IsA("BasePart") then
+			local d = (crystal.Position - fromPos).Magnitude
+			if d < bestDist then
+				best, bestDist = crystal.Position, d
+			end
+		end
+	end
+	return best
+end
+
 local function _findActiveTitanPos(): Vector3
 	-- Nur das echte Titan-Modell: "TitanCoreExtractionPod" am Dock heisst aehnlich
 	local titan = Workspace:FindFirstChild("ActiveTitan")
@@ -326,7 +346,7 @@ function TutorialController.init(): ()
 	label.BackgroundTransparency = 1
 	label.Font = Enum.Font.GothamBold
 	label.TextScaled = false
-	label.TextSize = 12
+	label.TextSize = 15
 	label.TextWrapped = false
 	label.TextTruncate = Enum.TextTruncate.AtEnd
 	label.TextXAlignment = Enum.TextXAlignment.Left
@@ -405,16 +425,32 @@ function TutorialController.init(): ()
 
 		local state = _latestState
 		local step = if state then (state.onboardingStep or 0) else 0
-		if step >= 4 then
+		local char = _localPlayer.Character
+		local hrp = if char then char:FindFirstChild("HumanoidRootPart") else nil
+		local playerPos = if hrp and hrp:IsA("BasePart") then hrp.Position else Vector3.zero
+		local pylonPos = _findNearestPylonPos(playerPos)
+
+		if step >= 4 and not pylonPos then
 			_bannerFrame.Visible = false
 			_setBeamEnabled(false, nil, nil, nil)
 			return
 		end
 
 		_bannerFrame.Visible = true
-		local char = _localPlayer.Character
-		local hrp = if char then char:FindFirstChild("HumanoidRootPart") else nil
-		local playerPos = if hrp and hrp:IsA("BasePart") then hrp.Position else Vector3.zero
+		if pylonPos then
+			local dist = math.round((pylonPos - playerPos).Magnitude)
+			local goal = string.format("◆ SCHNEIDE DIE KRISTALLE! (%dm)", dist)
+			_setBeamEnabled(
+				true,
+				pylonPos,
+				Color3.fromRGB(190, 110, 255),
+				string.format("◈ KRISTALL (%dm)", dist)
+			)
+			if _stepLabel.Text ~= goal then
+				_stepLabel.Text = goal
+			end
+			return
+		end
 
 		local nextText = ""
 		local carryingCore = _localPlayer:GetAttribute("CarryingCore") == true

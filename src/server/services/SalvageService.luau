@@ -1062,6 +1062,8 @@ function SalvageService.init(): ()
 			hitAccepted, detached, hpRatio =
 				ZoneGameplayService.handleZoneWreckCut(player, targetPart, damage)
 		else
+			-- wer mitgeschnitten hat, bekommt beim Sieg den Titan angerechnet
+			player:SetAttribute("LastTitanCutAt", os.clock())
 			if now < _staggerActiveUntil then
 				damage *= 1.5
 			end

@@ -277,7 +277,7 @@ local BASE_14_GROUPS: { BreakGroupConfig } = {
 local KRAKE_GROUPS: { BreakGroupConfig } = {
 	{
 		id = "KrakeArm1A",
-		name = "Fangarm 1 Wurzel",
+		name = "Fangarm 1",
 		offset = Vector3.new(7.979, 6.969, 7.961),
 		size = Vector3.new(6.5, 9.5, 6.5),
 		color = Color3.fromRGB(242, 116, 31),
@@ -297,7 +297,7 @@ local KRAKE_GROUPS: { BreakGroupConfig } = {
 	},
 	{
 		id = "KrakeArm2A",
-		name = "Fangarm 2 Wurzel",
+		name = "Fangarm 2",
 		offset = Vector3.new(11.894, 7.169, 0.344),
 		size = Vector3.new(6.5, 9.5, 5),
 		color = Color3.fromRGB(242, 116, 31),
@@ -317,7 +317,7 @@ local KRAKE_GROUPS: { BreakGroupConfig } = {
 	},
 	{
 		id = "KrakeArm3A",
-		name = "Fangarm 3 Wurzel",
+		name = "Fangarm 3",
 		offset = Vector3.new(9.738, 6.969, -5.701),
 		size = Vector3.new(6.5, 9.5, 6.5),
 		color = Color3.fromRGB(242, 116, 31),
@@ -337,7 +337,7 @@ local KRAKE_GROUPS: { BreakGroupConfig } = {
 	},
 	{
 		id = "KrakeArm4A",
-		name = "Fangarm 4 Wurzel",
+		name = "Fangarm 4",
 		offset = Vector3.new(3.137, 7.08, -11.201),
 		size = Vector3.new(5.5, 9.5, 6.5),
 		color = Color3.fromRGB(242, 116, 31),
@@ -357,7 +357,7 @@ local KRAKE_GROUPS: { BreakGroupConfig } = {
 	},
 	{
 		id = "KrakeArm5A",
-		name = "Fangarm 5 Wurzel",
+		name = "Fangarm 5",
 		offset = Vector3.new(-3.736, 7.1, -11.044),
 		size = Vector3.new(6.5, 9.5, 6.5),
 		color = Color3.fromRGB(242, 116, 31),
@@ -377,7 +377,7 @@ local KRAKE_GROUPS: { BreakGroupConfig } = {
 	},
 	{
 		id = "KrakeArm6A",
-		name = "Fangarm 6 Wurzel",
+		name = "Fangarm 6",
 		offset = Vector3.new(-9.561, 6.996, -6.216),
 		size = Vector3.new(6.5, 9.5, 6.5),
 		color = Color3.fromRGB(242, 116, 31),
@@ -397,7 +397,7 @@ local KRAKE_GROUPS: { BreakGroupConfig } = {
 	},
 	{
 		id = "KrakeArm7A",
-		name = "Fangarm 7 Wurzel",
+		name = "Fangarm 7",
 		offset = Vector3.new(-11.85, 7.168, 0.974),
 		size = Vector3.new(6.5, 9.5, 5.5),
 		color = Color3.fromRGB(242, 116, 31),
@@ -417,7 +417,7 @@ local KRAKE_GROUPS: { BreakGroupConfig } = {
 	},
 	{
 		id = "KrakeArm8A",
-		name = "Fangarm 8 Wurzel",
+		name = "Fangarm 8",
 		offset = Vector3.new(-8.46, 7.003, 7.599),
 		size = Vector3.new(7, 9.5, 6.5),
 		color = Color3.fromRGB(242, 116, 31),
