@@ -38,6 +38,7 @@ Translations.EXACT = {
 	["Geschenk"] = "Gift",
 	["Stil"] = "Style",
 	["Freunde"] = "Friends",
+	["Einladen geht gerade nicht."] = "Inviting does not work right now.",
 	["Drohnen"] = "Drones",
 	["Mehr"] = "More",
 	["Katapult"] = "Catapult",

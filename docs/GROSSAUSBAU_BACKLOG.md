@@ -106,7 +106,7 @@
 - [ ] 97. Werkzeug — In der Hand hängt ein gelber Klotz wie eine Handtasche; stattdessen ein klar erkennbarer Schneidbrenner mit Flamme (13_hud 2560x1440). _(Kind/Nörgler)_
 - [ ] 98. Kugel — Eine türkise Kugel schwebt unerklärt neben der Figur; stattdessen eine Drohne mit Augen und Propeller (13_hud). _(Kind/Nörgler)_
 - [ ] 99. Knopf — "SCHNEIDEN" leuchtet schon weit vom Titan entfernt; stattdessen grau mit Pfeil "näher ran", nah am Ziel pulsierend (13_hud). _(Kind/Nörgler)_
-- [ ] 100. Tasche — "Tasche 0 / 30" ist kleiner Text; stattdessen Rucksack-Symbol mit Füllbalken (13_hud). _(Kind/Nörgler)_
+- [x] 100. Tasche — "Tasche 0 / 30" ist kleiner Text; stattdessen Rucksack-Symbol mit Füllbalken (13_hud). _(Kind/Nörgler)_
 - [ ] 101. Symbole — SHOP, Optionen und Schmiede nutzen dasselbe Zahnrad; stattdessen Einkaufskorb, Zahnrad und Hammer (13_hud 1920x1080). _(Kind/Nörgler)_
 - [ ] 102. Shop-Knopf — "noch $50" liest sich wie ein Preis oder Rabatt; stattdessen Preis mit Münze und darunter ein Sparbalken (01_shop). _(Kind/Nörgler)_
 - [ ] 103. Drohnen — Vier gleiche Rauten, keine einzige Drohne zu sehen; stattdessen vier verschiedene Drohnenbilder (07_drohnen). _(Kind/Nörgler)_

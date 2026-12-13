@@ -7,6 +7,7 @@ local UserInputService = game:GetService("UserInputService")
 local Players = game:GetService("Players")
 local ProximityPromptService = game:GetService("ProximityPromptService")
 local SocialService = game:GetService("SocialService")
+local StarterGui = game:GetService("StarterGui")
 local Workspace = game:GetService("Workspace")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
@@ -115,6 +116,17 @@ local function _buildMoneyCard(screenGui: ScreenGui): ()
 	money.Text = "$0"
 	money.Parent = card
 
+	-- Rucksack neben dem Geld: die Leiste darunter ist die Tasche
+	local bagIcon = Instance.new("Frame")
+	bagIcon.Name = "BagIcon"
+	bagIcon.AnchorPoint = Vector2.new(1, 0)
+	bagIcon.Position = UDim2.new(1, -8, 0, 3)
+	bagIcon.Size = UDim2.fromOffset(60, 56)
+	bagIcon.BackgroundTransparency = 1
+	bagIcon.Parent = card
+	Instance.new("UIScale", bagIcon).Scale = 0.62
+	ShopIcons.draw(bagIcon, "CarryCapacity", 0)
+
 	local bar = Instance.new("Frame")
 	bar.Name = "Bag"
 	bar.Position = UDim2.fromOffset(12, 42)
@@ -182,9 +194,19 @@ local function _inviteFriends(): ()
 		local ok, canInvite = pcall(function()
 			return SocialService:CanSendGameInviteAsync(player)
 		end)
-		if ok and canInvite then
-			pcall(function()
+		local shown = ok
+			and canInvite
+			and pcall(function()
 				SocialService:PromptGameInvite(player)
+			end)
+		if not shown then
+			-- der Knopf darf nie einfach nichts tun
+			pcall(function()
+				StarterGui:SetCore("SendNotification", {
+					Title = "Freunde",
+					Text = "Einladen geht gerade nicht.",
+					Duration = 4,
+				})
 			end)
 		end
 	end)

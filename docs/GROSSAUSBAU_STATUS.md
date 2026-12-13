@@ -103,3 +103,4 @@ Auftrag: `docs/AUFTRAG_GROSSAUSBAU.md`. Zweig: `overhaul-77`. Stapel: `docs/GROS
 
 ## Runde 11
 - Bilder statt Zeichen/Zahlen im Menue MEHR und auf allen 12 Skills; Beschreibung nicht mehr vom Knopf abgeschnitten
+- Rucksack-Bild neben dem Geld; Einladen-Knopf meldet sich, wenn Einladen nicht geht
