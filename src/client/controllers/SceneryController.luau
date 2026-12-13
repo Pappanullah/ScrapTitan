@@ -33,10 +33,12 @@ local _spinning: List = {}
 local _bobbing: List = {}
 local _swinging: List = {}
 local _riding: List = {}
+local _orbiting: List = {}
+local _lowVfx = false
 local _links: { [Instance]: { RBXScriptConnection } } = {}
 local _count = 0
 
-local TAGS = { "ScenerySpin", "SceneryBob", "ScenerySwing", "SceneryRide" }
+local TAGS = { "ScenerySpin", "SceneryBob", "ScenerySwing", "SceneryRide", "SceneryOrbit" }
 
 -- Teile eines eigens bewegten Kindes (Rauch am Schiff) gehoeren nur diesem Kind
 local function _ownedBy(part: Instance, owner: Instance): boolean
@@ -103,6 +105,9 @@ local function _due(entry: Entry, eye: CFrame, slow: number): boolean
 	if entry.target:GetAttribute("AlwaysMove") == true then
 		return (_frame + entry.slot) % slow == 0
 	end
+	if _lowVfx then
+		return false
+	end
 	local offset = entry.base.Position - eye.Position
 	local distance = offset.Magnitude
 	-- ausserhalb des Bildes und nicht direkt nebenan: nicht zu sehen. 0.3 sind gut
@@ -122,9 +127,8 @@ local function _push(entry: Entry, pivot: CFrame): ()
 end
 
 local function _step(): ()
-	if _localPlayer:GetAttribute("LowVfxMode") == true then
-		return
-	end
+	-- im Sparmodus laeuft nur, womit man mitfahren kann oder was weit kreist
+	_lowVfx = _localPlayer:GetAttribute("LowVfxMode") == true
 	local camera = Workspace.CurrentCamera
 	if not camera then
 		return
@@ -134,6 +138,8 @@ local function _step(): ()
 	-- am Handy halb so oft, man sieht es kaum
 	local slow = if UserInputService.PreferredInput == Enum.PreferredInput.Touch then 2 else 1
 	local now = os.clock()
+	-- Serverzeit: alle sehen Rad und Gondeln an derselben Stelle
+	local shared = Workspace:GetServerTimeNow()
 	table.clear(_moveParts)
 	table.clear(_moveFrames)
 
@@ -143,7 +149,7 @@ local function _step(): ()
 		end
 		local axis = instance:GetAttribute("SpinAxis")
 		if typeof(axis) == "Vector3" then
-			local turn = axis * math.rad(1) * now
+			local turn = axis * math.rad(1) * shared
 			_push(entry, entry.base * CFrame.Angles(turn.X, turn.Y, turn.Z))
 		end
 	end
@@ -191,6 +197,30 @@ local function _step(): ()
 		end
 	end
 
+	for instance, entry in _orbiting do
+		if not _due(entry, eye, slow) then
+			continue
+		end
+		local hub = instance:GetAttribute("OrbitHub")
+		local right = instance:GetAttribute("OrbitRight")
+		local radius = instance:GetAttribute("OrbitRadius")
+		local speed = instance:GetAttribute("OrbitSpeed")
+		local phase = instance:GetAttribute("OrbitPhase")
+		if
+			typeof(hub) == "Vector3"
+			and typeof(right) == "Vector3"
+			and type(radius) == "number"
+			and type(speed) == "number"
+			and type(phase) == "number"
+		then
+			local angle = math.rad((phase + speed * shared) % 360)
+			local at = hub
+				+ right * (math.sin(angle) * radius)
+				+ Vector3.new(0, math.cos(angle) * radius, 0)
+			_push(entry, entry.base.Rotation + at)
+		end
+	end
+
 	if #_moveParts > 0 then
 		Workspace:BulkMoveTo(_moveParts, _moveFrames, Enum.BulkMoveMode.FireCFrameChanged)
 	end
@@ -205,6 +235,7 @@ function SceneryController.init(): ()
 	_track("SceneryBob", _bobbing)
 	_track("ScenerySwing", _swinging)
 	_track("SceneryRide", _riding)
+	_track("SceneryOrbit", _orbiting)
 	RunService.RenderStepped:Connect(_step)
 end
 

@@ -29,6 +29,7 @@ Translations.EXACT = {
 	["SKILLS"] = "SKILLS",
 	["SHOP"] = "SHOP",
 	["SHOP [B]"] = "SHOP [B]",
+	["RIESENRAD"] = "FERRIS WHEEL",
 	["MEHR [N]"] = "MORE [N]",
 	["Bonus: lauf los!"] = "Bonus: start moving!",
 	["⚙ SHOP"] = "⚙ SHOP",

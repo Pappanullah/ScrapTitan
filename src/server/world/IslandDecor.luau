@@ -5,6 +5,7 @@
 local Kit = require(script.Parent:WaitForChild("StationKit"))
 local Scenery = require(script.Parent:WaitForChild("SceneryKit"))
 local Landmarks = require(script.Parent:WaitForChild("IslandLandmarks"))
+local FerrisWheel = require(script.Parent:WaitForChild("FerrisWheel"))
 local ScrapProps = require(script.Parent:WaitForChild("ScrapProps"))
 local Kenney = require(script.Parent:WaitForChild("KenneyProps"))
 
@@ -16,7 +17,14 @@ local GRASS_LIGHT = Color3.fromRGB(116, 186, 92)
 type Mound = { x: number, z: number, y: number, radius: number }
 
 -- Winkelbereiche (Grad, 90 = Richtung Startpunkt), die frei bleiben
+local function _atWheel(x: number, z: number): boolean
+	return (x - FerrisWheel.X) ^ 2 + (z - FerrisWheel.Z) ^ 2 < 24 ^ 2
+end
+
 local function _isFree(x: number, z: number): boolean
+	if _atWheel(x, z) then
+		return false
+	end
 	if math.abs(x) < 52 and z > 20 and z < 145 then
 		return false
 	end
@@ -214,7 +222,7 @@ local function _openGrass(x: number, z: number, radius: number): boolean
 			return false
 		end
 	end
-	return not ScrapProps.occupies(x, z)
+	return not ScrapProps.occupies(x, z) and not _atWheel(x, z)
 end
 
 -- Fundstuecke auf der Wiese: Name, Hoehe, Haeufigkeit je Runde
@@ -318,6 +326,7 @@ function IslandDecor.build(island: Folder, top: number, radius: number): ()
 	Scenery.cliffs(folder, top, radius, rng)
 	_neighbours(folder, radius, rng)
 	Landmarks.build(folder, rng)
+	FerrisWheel.build(folder, top)
 	folder.Parent = island
 end
 
