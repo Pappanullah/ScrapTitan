@@ -10,6 +10,7 @@ local Trove = require(Shared:WaitForChild("utils"):WaitForChild("Trove"))
 local CoopEventConfig = require(Shared:WaitForChild("config"):WaitForChild("CoopEventConfig"))
 
 local PlayerDataService = require(script.Parent:WaitForChild("PlayerDataService"))
+local BadgeAwardService = require(script.Parent:WaitForChild("BadgeAwardService"))
 
 local RaidRewardService = {}
 
@@ -116,6 +117,11 @@ function RaidRewardService.payoutAndReset(): ()
 		Workspace:SetAttribute("RaidTotalDamage", 0)
 		Workspace:SetAttribute("RaidTopSummary", "Bereit — Schaden am Titan verursachen")
 		return
+	end
+
+	-- jeder, der mitgeschnitten hat, nicht nur die ersten drei
+	for _, entry in entries do
+		BadgeAwardService.titanDefeated(entry.player)
 	end
 
 	local basePool = math.clamp(math.round(totalSnapshot * 0.18), 120, 20000)

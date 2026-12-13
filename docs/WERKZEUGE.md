@@ -10,7 +10,7 @@ Bewertet wird nur, was nachgesehen wurde. „Ungeprüft“ heißt: nicht darauf 
 | Rojo 7.6.1, Rokit 1.2.0 | Code nach Studio, Werkzeugversionen | genutzt | in Ordnung |
 | Selene 0.30.1, StyLua 2.4.1 | Fehlersuche, Format | genutzt | Format war in 35 Dateien uneinheitlich, behoben |
 | Lune 0.11.2 + `tools/release_gate.ps1` | 25 Prüfungen vor jedem Sichern | genutzt | in Ordnung |
-| GitHub-Prüfung `.github/workflows/ci.yml` | prüft jeden Stand auf main | **war defekt** | 229 rote Läufe. Datei und Pakete repariert; Baustein `rojo-rbx/setup-rokit` existiert nicht, Ersatz braucht dein Ja |
+| GitHub-Prüfung `.github/workflows/ci.yml` | prüft jeden Stand auf main | **war defekt** | 229 rote Läufe, repariert; erster grüner Lauf 233 (Rokit über `CompeyDev/setup-rokit`, fest auf geprüfte Version) |
 | Wally 0.3.2 | Zusatzpakete | schlecht | TopbarPlus, Cmdr, Signal, Zone werden vom Spiel nicht benutzt |
 | darklua, luau-lsp, wally-package-types | Code verdichten, Typen | nicht benutzt | schaden nicht |
 | asphalt 2.0.2, rbxcloud 0.17.0 | Hochladen, Open Cloud | selten | Schlüssel nie anzeigen |
@@ -28,7 +28,7 @@ Bewertet wird nur, was nachgesehen wurde. „Ungeprüft“ heißt: nicht darauf 
 | MicroProfiler | Ruckler | ungenutzt | braucht Studio im Vordergrund |
 | Analytics | Trichter, Geldflüsse | **verbessert** | vorher nur 10 von rund 35 Geldquellen erfasst |
 | ConfigService | Werte ändern ohne Neustart, A/B-Test | fehlt | Liste A |
-| Abzeichen | Sammeln, Wiederkommen | fehlt | Liste B |
+| Abzeichen | Sammeln, Wiederkommen | im Spiel eingebaut | Anlegen wartet auf zwei Freigaben (Ordner `assets/badges`, Berechtigung Abzeichen) |
 | Neue Audio-Schnittstelle, Input Action System | Ton, Eingaben | alt selbstgebaut | Umbau groß, kaum sichtbar |
 
 ## 2. Bewertung
@@ -36,14 +36,14 @@ Bewertet wird nur, was nachgesehen wurde. „Ungeprüft“ heißt: nicht darauf 
 A) Sofort (kostenlos, sicher)
 - Geldflüsse vollständig messen — **erledigt**
 - Zwei-Spieler-Test — **erledigt**
-- GitHub-Prüfung reparieren — **halb erledigt**, wartet auf dein Ja zum Rokit-Baustein
+- GitHub-Prüfung reparieren — **erledigt**
 - Titan-Netze in Blender vereinfachen (weniger Dreiecke am Handy)
 - ConfigService für Münz- und Belohnungswerte
 - Netzwerk-Simulator: Münzen geprüft und verbessert — Kampf und Käufe noch offen
 - Fünf Vorschaubilder aus dem Spiel erzeugen (Ideen stehen in `LAUNCH_CHECKLIST.md`)
 
 B) Später (braucht Vorbereitung oder dein Ja)
-- Abzeichen: 5 pro Tag kostenlos, jedes weitere 100 Robux
+- Abzeichen: freigegeben; 5 pro Tag kostenlos. Nummern danach in `src/shared/config/Badges.luau`
 - Vorschaubild-Personalisierung: 2 bis 5 Bilder aktivieren (im Creator-Dashboard)
 - UIBlur (Studio-Beta): unscharfer Hintergrund hinter Fenstern
 - Ungenutzte Pakete entfernen
