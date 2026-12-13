@@ -1,0 +1,37 @@
+# Katalog 11: Effekte (Kürzel EF)
+Ja = erfüllt, Nein = Mangel.
+
+- EF-01 Hat der Schnitt Bild, Ton und Zahl?
+- EF-02 Hat das Abfallen eines Teils Bild, Ton und Zahl?
+- EF-03 Hat das Einsammeln Bild, Ton und Zahl?
+- EF-04 Hat der Verkauf Bild, Ton und Zahl?
+- EF-05 Hat der Kauf Bild, Ton und Zahl?
+- EF-06 Hat der Aufstieg Bild, Ton und Zahl?
+- EF-07 Hat die Ankunft in einem Gebiet Bild und Ton?
+- EF-08 Hat der Sieg über den Titan Bild, Ton und Zahl?
+- EF-09 Hat ein seltener Fund einen deutlich größeren Effekt als ein gewöhnlicher?
+- EF-10 Verdeckt kein Effekt die eigene Figur?
+- EF-11 Verdeckt kein Effekt das Ziel oder eine Gefahr?
+- EF-12 Verdeckt kein Effekt eine Anzeige?
+- EF-13 Verschwindet jeder Effekt nach höchstens 3 Sekunden?
+- EF-14 Bleiben keine Teile, Lichter oder Schilder liegen?
+- EF-15 Hat jeder Effekt-Vorrat eine Obergrenze von höchstens 24?
+- EF-16 Gibt es einen Sparmodus, der spürbar weniger zeigt?
+- EF-17 Bleibt im Sparmodus alles Wichtige erkennbar?
+- EF-18 Lässt sich Kamerawackeln abschalten?
+- EF-19 Lassen sich Schadenszahlen abschalten?
+- EF-20 Gibt es kein grelles Blitzen (mehr als 3 pro Sekunde)?
+- EF-21 Fühlt sich der hundertste Schnitt noch gut an?
+- EF-22 Variieren häufige Effekte leicht?
+- EF-23 Unterscheiden sich kritische Treffer klar?
+- EF-24 Sind Gefahren-Effekte anders als Belohnungs-Effekte?
+- EF-25 Sieht man Effekte bei hellem Licht?
+- EF-26 Sieht man Effekte anderer Spieler, ohne dass sie stören?
+- EF-27 Kostet ein Kampf mit 12 Spielern durch Effekte höchstens 10 Bilder je Sekunde?
+- EF-28 Ist jeder Effekt an seinem Ort und nicht versetzt?
+- EF-29 Folgt ein Effekt an einem bewegten Ding der Bewegung?
+- EF-30 Gibt es keine Rechtecke oder harten Kanten in Partikeln?
+- EF-31 Passt die Farbe des Effekts zur Sache (Gold für Gold)?
+- EF-32 Kommt der Effekt sofort, nicht erst nach der Serverantwort mit spürbarer Verzögerung?
+- EF-33 Wird nach einem abgelehnten Vorgang kein Erfolgseffekt gezeigt?
+- EF-34 Gibt es keine Handlung ohne jede Rückmeldung?

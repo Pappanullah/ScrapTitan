@@ -1,0 +1,37 @@
+# Katalog 14: Titanen und Gegner (Kürzel TI)
+Ja = erfüllt, Nein = Mangel. Jede Titan-Klasse einzeln.
+
+- TI-01 Hat jede Klasse eine eigene Körperform, nicht nur andere Farben?
+- TI-02 Erkennt man die Klasse am schwarzen Umriss?
+- TI-03 Hat jede Klasse eine eigene Kampfweise?
+- TI-04 Wird jeder Angriff sichtbar angekündigt?
+- TI-05 Kommt die Ankündigung mindestens 1,2 Sekunden vor dem Treffer?
+- TI-06 Ist die Trefferfläche am Boden markiert?
+- TI-07 Ist jeder Angriff durch eine klare Handlung vermeidbar?
+- TI-08 Ist er auch bei 200 ms Verzögerung vermeidbar?
+- TI-09 Trifft nie ein Angriff, den man sichtbar vermieden hat?
+- TI-10 Trifft nie ein Angriff außerhalb der Markierung?
+- TI-11 Gibt es mindestens zwei Phasen mit sichtbarem Wechsel?
+- TI-12 Sieht man den Schaden am Körper?
+- TI-13 Sieht man den Gesamtfortschritt?
+- TI-14 Gibt es Schwachpunkte, die sich verändern?
+- TI-15 Ist der Tod spektakulär?
+- TI-16 Ist die Beute danach klar sichtbar und einsammelbar?
+- TI-17 Weiß jeder Spieler, was er bekommen hat und warum?
+- TI-18 Stimmen die Zahlen in der Siegesmeldung?
+- TI-19 Ist der Aufbau des nächsten Titanen angekündigt?
+- TI-20 Ist die Pause zwischen zwei Titanen unter 30 Sekunden oder gefüllt?
+- TI-21 Unterscheidet sich der zehnte Kampf vom ersten?
+- TI-22 Gibt es seltene Varianten, die man am Aussehen erkennt?
+- TI-23 Gibt es kleine Gegner zusätzlich zum großen?
+- TI-24 Ragt kein Titan in Gebäude oder den Boden?
+- TI-25 Steht kein Teil nach dem Abtrennen in der Luft?
+- TI-26 Kann man nicht im Titanen stecken bleiben?
+- TI-27 Kann man ihn nicht aus sicherer Stelle ohne Gegenwehr abbauen?
+- TI-28 Skaliert er sinnvoll von 1 bis 12 Spielern?
+- TI-29 Kann ein Anfänger bei einem starken Titan noch mithelfen und bekommt etwas?
+- TI-30 Bleibt kein Kampf hängen (keine schneidbaren Teile, aber nicht tot)?
+- TI-31 Verschwindet beim neuen Titan jeder Rest des alten?
+- TI-32 Ist der Name lesbar und passend übersetzt?
+- TI-33 Passt seine Stärke zur Belohnung?
+- TI-34 Würde man Freunden davon erzählen?

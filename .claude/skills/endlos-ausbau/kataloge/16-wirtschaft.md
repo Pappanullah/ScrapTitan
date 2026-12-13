@@ -1,0 +1,37 @@
+# Katalog 16: Fortschritt und Wirtschaft (Kürzel WI)
+Ja = erfüllt, Nein = Mangel. Vorher Tabelle aller Quellen und Ausgaben mit $/Minute, gemessen (Testlauf), nicht geschätzt.
+
+- WI-01 Gibt es eine vollständige Tabelle aller Geldquellen mit gemessenem $/Minute?
+- WI-02 Gibt es eine vollständige Tabelle aller Ausgaben mit Preisen je Stufe?
+- WI-03 Ist notiert, was man nach Minute 1 leisten kann, und ist es mindestens eine Aufwertung?
+- WI-04 Kann man sich nach Minute 5 mindestens drei verschiedene Dinge leisten?
+- WI-05 Kann man sich nach Minute 15 etwas Großes, Sichtbares leisten?
+- WI-06 Gibt es nach Minute 60 noch ungekaufte Ziele?
+- WI-07 Gibt es nach Stunde 5 noch ungekaufte Ziele?
+- WI-08 Gibt es nach Stunde 20 noch ein sichtbares Ziel?
+- WI-09 Liefert keine Quelle mehr als das Dreifache der Haupttätigkeit?
+- WI-10 Ist die Haupttätigkeit (Titan zerlegen) die lohnendste aktive Quelle?
+- WI-11 Lohnt sich jede Quelle noch, nachdem man die nächste freigeschaltet hat, oder wird sie ersetzt?
+- WI-12 Kann keine Quelle endlos ohne Zutun ausgenutzt werden?
+- WI-13 Kann man durch Verlassen und Wiederkommen nichts doppelt holen?
+- WI-14 Kann man durch zwei Server nichts verdoppeln?
+- WI-15 Gibt es nie mehr als 3 Minuten ohne Belohnung?
+- WI-16 Steigen Preise stetig, ohne Sprung über Faktor 3 zwischen zwei Stufen ohne neue Quelle?
+- WI-17 Ist keine Aufwertung wertlos (ohne messbare Wirkung)?
+- WI-18 Ist keine Aufwertung eine versteckte Pflicht (ohne sie kein Fortschritt und nicht erkennbar)?
+- WI-19 Stimmt die angezeigte Wirkung mit der gemessenen überein?
+- WI-20 Gibt es eine Geldsenke für Reiche?
+- WI-21 Hat Rebirth oder Neustart einen spürbaren Gewinn?
+- WI-22 Weiß der Spieler vor dem Rebirth, was er verliert und bekommt?
+- WI-23 Bleiben Aufgaben trotz Ereignis-Belohnungen sinnvoll?
+- WI-24 Haben Multiplikatoren eine Obergrenze?
+- WI-25 Laufen Zahlen bei sehr viel Geld nicht über oder falsch?
+- WI-26 Wird Geld nie negativ?
+- WI-27 Geht beim Kaufen bei Serverfehler nie Geld ohne Ware verloren?
+- WI-28 Prüft der Server jeden Preis selbst?
+- WI-29 Ist jede Zufallsbelohnung mit Wahrscheinlichkeiten angezeigt, wo Roblox es verlangt?
+- WI-30 Ist kein Fortschritt nur mit Robux erreichbar?
+- WI-31 Ist ein Kauf mit Robux nie nötig, um Spaß zu haben?
+- WI-32 Sind Offline-Einnahmen (falls vorhanden) gedeckelt und erklärt?
+- WI-33 Gibt es zu jeder Zeit ein nächstes Ziel, das in unter 5 Minuten erreichbar ist?
+- WI-34 Gibt es zu jeder Zeit ein fernes Ziel, das man sehen kann?

@@ -1,0 +1,37 @@
+# Katalog 03: Symbole (Kürzel SY)
+Ja = erfüllt, Nein = Mangel.
+
+- SY-01 Ist jedes Symbol ein echtes Bild (Bild-Asset oder gezeichnete Form) und kein Schriftzeichen?
+- SY-02 Haben alle Symbole denselben Zeichenstil?
+- SY-03 Erkennt man jedes bei 24×24 Pixeln ohne Beschriftung?
+- SY-04 Erkennt man jedes bei 48×48 Pixeln auf hellem und dunklem Grund?
+- SY-05 Haben alle dieselbe Konturstärke?
+- SY-06 Kommt das Licht bei allen aus derselben Richtung?
+- SY-07 Stammen alle Farben aus derselben Palette?
+- SY-08 Haben alle denselben Anschnitt und Innenabstand?
+- SY-09 Sind alle mittig in ihrem Feld?
+- SY-10 Ist keines unscharf?
+- SY-11 Ist keines verzerrt (Seitenverhältnis)?
+- SY-12 Ist keines abgeschnitten?
+- SY-13 Hat keines einen sichtbaren Kasten oder Saum dahinter?
+- SY-14 Gibt es für dieselbe Sache überall dasselbe Symbol?
+- SY-15 Steht dasselbe Symbol nie für zwei verschiedene Sachen?
+- SY-16 Unterscheiden sich ähnliche Symbole auch in der Form, nicht nur in der Farbe?
+- SY-17 Hat jeder kaufbare Gegenstand ein eigenes Vorschaubild?
+- SY-18 Hat jede Aufwertung ein eigenes Vorschaubild?
+- SY-19 Hat jeder Sammelgegenstand ein eigenes Vorschaubild?
+- SY-20 Hat jedes Gebiet ein eigenes Zeichen?
+- SY-21 Hat jede Beuteart ein eigenes Zeichen?
+- SY-22 Zeigen Vorschaubilder genau das Ding, das man bekommt?
+- SY-23 Sind Vorschaubilder alle aus demselben Blickwinkel?
+- SY-24 Sind Vorschaubilder alle gleich groß im Feld?
+- SY-25 Haben gesperrte Dinge einen erkennbaren Schloss-Zustand statt nur Grau?
+- SY-26 Ist „neu“ mit einem Zeichen markiert?
+- SY-27 Sind Symbole auf Welt-Schildern dieselben wie im Menü?
+- SY-28 Passt jedes Symbol zum Wort daneben?
+- SY-29 Versteht ein Kind das Geld-Zeichen ohne Erklärung?
+- SY-30 Ist kein Emoji oder Sonderzeichen als Ersatzsymbol im Einsatz?
+- SY-31 Zeigt keines eine leere Box (fehlende Glyphe)?
+- SY-32 Laden alle Bild-Assets ohne Fehler in der Konsole?
+- SY-33 Bleibt das Feld sinnvoll gefüllt, wenn ein Bild noch lädt?
+- SY-34 Sind alle Symbole eigene Arbeit und nicht aus fremden Spielen?

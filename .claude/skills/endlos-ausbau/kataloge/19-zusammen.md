@@ -1,0 +1,35 @@
+# Katalog 19: Zusammen spielen (Kürzel ZU)
+Ja = erfüllt, Nein = Mangel. Mit 1, 2, 6 und 12 Spielern; ohne echte Spieler per Testclient, sonst „ungeprüft“.
+
+- ZU-01 Ist mit 1 Spieler geprüft?
+- ZU-02 Ist mit 2 Spielern geprüft?
+- ZU-03 Ist mit 6 Spielern geprüft?
+- ZU-04 Ist mit 12 Spielern geprüft?
+- ZU-05 Sieht man die anderen Spieler und was sie tun?
+- ZU-06 Sieht man ihre Erfolge (Ansage, Effekt)?
+- ZU-07 Sieht man ihre Ausrüstung und Helfer?
+- ZU-08 Lohnt es sich, gemeinsam am selben Ziel zu arbeiten?
+- ZU-09 Bekommt jeder Helfer eine Belohnung?
+- ZU-10 Gibt es etwas, das zu zweit besser geht?
+- ZU-11 Gibt es gemeinsame Server-Ziele mit sichtbarem Stand?
+- ZU-12 Gibt es regelmäßig Server-Ereignisse?
+- ZU-13 Kann keiner einem anderen die Beute wegnehmen, die ihm gehört?
+- ZU-14 Kann keiner einen anderen blockieren oder einsperren?
+- ZU-15 Kann keiner einen anderen dauerhaft schädigen?
+- ZU-16 Ist Stehlen oder Stören, falls Teil des Spiels, abwählbar oder fair angekündigt?
+- ZU-17 Bekommt ein Beitretender mitten im Ereignis den richtigen Stand?
+- ZU-18 Bricht nichts, wenn jemand mitten im Ereignis geht?
+- ZU-19 Bricht nichts, wenn der Letzte geht?
+- ZU-20 Wird bei voller Beteiligung nichts überfüllt (Meldungen, Effekte)?
+- ZU-21 Gibt es genug Platz am Ziel für alle?
+- ZU-22 Hat jeder Spieler einen eigenen Bereich, der eindeutig ist?
+- ZU-23 Gibt es einen Freunde-Bonus, und ist er sichtbar?
+- ZU-24 Kann man Freunde in höchstens zwei Klicks einladen?
+- ZU-25 Kann man sich ohne Tippen mitteilen (Gesten, Zeichen)?
+- ZU-26 Gibt es eine Rangliste auf dem Server?
+- ZU-27 Wird Teamarbeit am Ende gezeigt (Anteil jedes Helfers)?
+- ZU-28 Stimmen die gezeigten Anteile?
+- ZU-29 Laufen Zähler bei gleichzeitigen Aktionen richtig?
+- ZU-30 Wird eine Belohnung nie zweimal ausgezahlt, wenn zwei gleichzeitig auslösen?
+- ZU-31 Bleibt die Bildrate mit 12 Spielern am Handy über 30?
+- ZU-32 Macht das Spiel allein trotzdem Spaß?

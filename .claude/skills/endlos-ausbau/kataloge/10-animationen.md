@@ -1,0 +1,37 @@
+# Katalog 10: Animationen (Kürzel AN)
+Ja = erfüllt, Nein = Mangel. Jede Bewegung per Video oder mindestens 4 Bildern in Folge prüfen; ein Standbild zählt nicht.
+
+- AN-01 Steht nichts steif, das leben sollte?
+- AN-02 Bewegt sich die Figur beim Schneiden sichtbar?
+- AN-03 Hat das Werkzeug eine eigene Bewegung?
+- AN-04 Bewegt sich jeder Gegner auch im Ruhezustand?
+- AN-05 Bewegen sich Helfer und Begleiter lebendig?
+- AN-06 Öffnen sich Truhen und Pakete mit Bewegung?
+- AN-07 Federn Knöpfe?
+- AN-08 Zählen Zahlen hoch?
+- AN-09 Federn Fenster?
+- AN-10 Gibt es vor jeder großen Aktion ein Ausholen?
+- AN-11 Gibt es einen klaren Treffer-Moment?
+- AN-12 Gibt es ein Nachschwingen?
+- AN-13 Sind Übergänge weich, ohne Sprünge?
+- AN-14 Zittert nichts?
+- AN-15 Gleitet nichts über den Boden, das laufen sollte?
+- AN-16 Schwebt nichts beim Laufen über dem Boden oder sinkt ein?
+- AN-17 Passen Ton, Effekt und Bewegung auf unter 0,1 Sekunden zusammen?
+- AN-18 Läuft jede Bewegung bei 30 Bildern genauso schnell wie bei 60?
+- AN-19 Läuft sie bei allen Spielern sichtbar gleich?
+- AN-20 Bricht eine Bewegung bei Tod sauber ab?
+- AN-21 Bleibt kein Teil nach einer Bewegung an falscher Stelle?
+- AN-22 Dreht sich Drehendes um die richtige Achse?
+- AN-23 Haben Titanen eine Ankunftsszene?
+- AN-24 Haben Titanen eine Sterbeszene?
+- AN-25 Hat jeder Angriff eine eigene Vorbereitung?
+- AN-26 Reagieren getroffene Teile sichtbar?
+- AN-27 Gibt es eine Freuden-Bewegung bei Sieg oder Aufstieg?
+- AN-28 Blickt oder dreht sich ein Begleiter zur Laufrichtung?
+- AN-29 Bewegt sich die Welt auch, wenn der Spieler stillsteht?
+- AN-30 Gibt es keine Bewegung, die so häufig oder schnell ist, dass sie nervt?
+- AN-31 Kann man lange Szenen abbrechen oder stören sie die Steuerung nicht?
+- AN-32 Sind Bewegungen außerhalb der Sicht oder weit weg abgeschaltet?
+- AN-33 Kostet keine Bewegung messbar Bildrate?
+- AN-34 Zeigt jede Bewegung etwas an (Zustand, Richtung, Belohnung) oder belebt sichtbar die Szene?

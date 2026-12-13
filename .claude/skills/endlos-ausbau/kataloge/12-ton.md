@@ -1,0 +1,37 @@
+# Katalog 12: Ton (Kürzel TO)
+Ja = erfüllt, Nein = Mangel. Du kannst nicht hören: Alles, was Hören braucht, ist „ungeprüft“ und kommt mit Tonname und Auslöser nach `nutzer-tests.md`. Per Skript prüfbar sind Vorhandensein, Laden, Lautstärke-Werte, Gleichzeitigkeit.
+
+- TO-01 Gibt es eine vollständige Liste aller Töne mit Auslöser und Lautstärke?
+- TO-02 Laden alle Töne ohne Fehler (IsLoaded, TimeLength > 0)?
+- TO-03 Hat der Schnitt einen Ton?
+- TO-04 Hat das Abfallen einen Ton?
+- TO-05 Hat das Einsammeln einen Ton?
+- TO-06 Hat der Verkauf einen Ton?
+- TO-07 Hat jeder Kauf einen Ton?
+- TO-08 Hat jeder Knopfdruck einen Ton?
+- TO-09 Hat jeder abgelehnte Vorgang einen Ton?
+- TO-10 Hat jeder Titan-Angriff eine hörbare Ankündigung?
+- TO-11 Hat der Sieg einen eigenen Ton?
+- TO-12 Hat jedes Ereignis einen eigenen Ton?
+- TO-13 Variieren häufige Töne in Tonhöhe oder Aufnahme?
+- TO-14 Hat jedes Gebiet eigene Musik?
+- TO-15 Wechselt Musik mit weichem Übergang?
+- TO-16 Gibt es Umgebungsgeräusche je Gebiet?
+- TO-17 Gibt es getrennte Regler für Musik und Geräusche?
+- TO-18 Werden die Regler gespeichert?
+- TO-19 Schaltet „stumm“ wirklich alles ab?
+- TO-20 Spielt derselbe Ton nie doppelt gleichzeitig am selben Ort?
+- TO-21 Ist die Zahl gleichzeitiger Töne begrenzt?
+- TO-22 Liegen die Lautstärke-Werte gleichartiger Töne nah beieinander?
+- TO-23 Ist Musik leiser eingestellt als Belohnungstöne?
+- TO-24 Werden entfernte Ereignisse leiser (räumlich)?
+- TO-25 Sind Töne anderer Spieler leiser als die eigenen?
+- TO-26 Endet jede Schleife, wenn ihr Anlass endet?
+- TO-27 Laufen nach Tod oder Teleport keine alten Schleifen weiter?
+- TO-28 Vom Nutzer bestätigt: Kein Ton ist abgehackt?
+- TO-29 Vom Nutzer bestätigt: Kein Ton ist viel zu laut?
+- TO-30 Vom Nutzer bestätigt: Kein Ton nervt nach 10 Minuten?
+- TO-31 Vom Nutzer bestätigt: Die Musik passt zum Gebiet?
+- TO-32 Vom Nutzer bestätigt: Der Schnitt klingt wuchtig?
+- TO-33 Sind alle Töne lizenziert oder eigene?
+- TO-34 Liegen `rbxassetid`-Verweise nur in den erlaubten Asset-Dateien?

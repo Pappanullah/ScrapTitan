@@ -1,0 +1,39 @@
+# Katalog 05: Fenster (Kürzel FE)
+Ja = erfüllt, Nein = Mangel. Für jedes Fenster aus `docs/qualitaet/standpunkte.md` einzeln beantworten.
+
+- FE-01 Öffnet es federnd in unter 0,25 Sekunden?
+- FE-02 Schließt es in unter 0,25 Sekunden?
+- FE-03 Schließt es mit X?
+- FE-04 Schließt es mit Tippen daneben?
+- FE-05 Schließt es mit Zurück-Taste (Gamepad B, Esc-Ersatz)?
+- FE-06 Ist am Handy 844×390 alles ohne Rollen sichtbar, oder ist Rollbarkeit unübersehbar?
+- FE-07 Ist kein Element am unteren Rand halb abgeschnitten ohne Rollhinweis?
+- FE-08 Sind nie zwei Fenster übereinander offen?
+- FE-09 Ersetzt ein neues Fenster das alte sauber?
+- FE-10 Sieht es aus wie ein Spielzeug (große Bilder, runde Formen, Farbe) statt wie ein Formular?
+- FE-11 Ist der leere Zustand gestaltet und sagt, was zu tun ist?
+- FE-12 Ist der volle Zustand (alles gekauft, alles gesammelt) gestaltet?
+- FE-13 Ist der gesperrte Zustand gestaltet?
+- FE-14 Ist der Ladezustand gestaltet?
+- FE-15 Passt es bei 667×375?
+- FE-16 Passt es bei 844×390?
+- FE-17 Passt es bei 932×430?
+- FE-18 Passt es auf dem Tablet?
+- FE-19 Passt es bei 1920×1080?
+- FE-20 Passt es auf Ultrabreit?
+- FE-21 Hat es einen Titel mit Zeichen?
+- FE-22 Ist in 2 Sekunden klar, wofür es da ist?
+- FE-23 Zeigt es höchstens sieben gleichrangige Wahlmöglichkeiten auf einmal?
+- FE-24 Ist das Wichtigste oben links oder in der Mitte?
+- FE-25 Aktualisiert es sich, während es offen ist (Geld, Fortschritt, Zeit)?
+- FE-26 Zeigt es beim erneuten Öffnen den aktuellen Stand?
+- FE-27 Merkt es sich keinen verwirrenden alten Reiter?
+- FE-28 Ist der aktive Reiter eindeutig?
+- FE-29 Liegt keine Meldung unlesbar über oder unter dem Fenster?
+- FE-30 Ist der Hintergrund abgedunkelt, sodass das Fenster klar vorne steht?
+- FE-31 Sind Joystick und Sprungknopf währenddessen weg und danach wieder da?
+- FE-32 Schließt es sinnvoll bei Tod, Teleport und Bosswarnung, oder stört es dabei nicht?
+- FE-33 Bleibt das Spiel flüssig beim Öffnen (kein Ruckler)?
+- FE-34 Gibt es beim Öffnen und Schließen einen Ton?
+- FE-35 Ist kein Rest (Abdunklung, unsichtbare Sperre) nach dem Schließen übrig?
+- FE-36 Erreicht man es in höchstens zwei Klicks?

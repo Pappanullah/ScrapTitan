@@ -1,0 +1,37 @@
+# Katalog 20: Leistung (Kürzel LE)
+Ja = erfüllt, Nein = Mangel. Immer mit Zahl, Gerät und Situation. Ungemessen heißt „ungeprüft“.
+
+- LE-01 Hat das Handy (echtes Gerät) mindestens 30 Bilder je Sekunde im Kampf?
+- LE-02 Hat das Handy mindestens 30 beim Laufen durch die dichteste Stelle?
+- LE-03 Hat der PC mindestens 60 im Kampf?
+- LE-04 Hat der PC mindestens 60 bei einem Server-Ereignis?
+- LE-05 Ist die schlimmste Situation benannt und gemessen?
+- LE-06 Ist die Ladezeit unter 10 Sekunden?
+- LE-07 Ist der Speicher am Start gemessen und notiert?
+- LE-08 Ist der Speicher nach 30 Minuten höchstens 10 % höher?
+- LE-09 Ist die Gesamtzahl der Teile gemessen und notiert?
+- LE-10 Ist die Zahl der Instanzen nach 30 Minuten nicht gewachsen?
+- LE-11 Wächst die Zahl der Verbindungen nicht?
+- LE-12 Ist das Netzwerk je Sekunde gemessen und unter 50 KB/s je Spieler?
+- LE-13 Ist die Skriptzeit je Bild gemessen und unter 8 ms?
+- LE-14 Ist die Serverzeit je Takt unter 16 ms?
+- LE-15 Gibt es keine GetDescendants in RenderStepped oder Heartbeat?
+- LE-16 Gibt es keine Schleife je Bild über viele Objekte ohne Abstandsprüfung?
+- LE-17 Laufen dauerhafte Schleifen mit sinnvoller Pause statt je Bild?
+- LE-18 Sind Effekt-Vorräte auf höchstens 24 begrenzt?
+- LE-19 Werden weit entfernte Animationen abgeschaltet?
+- LE-20 Ist Streaming an, und fehlt dadurch nichts Wichtiges?
+- LE-21 Sind dauerhaft geladene Modelle begründet?
+- LE-22 Sind Schatten nur an großen Dingen?
+- LE-23 Sind Dekoteile ohne Kollision, Berührung und Abfrage?
+- LE-24 Ist die Zahl der Lichter begrenzt?
+- LE-25 Ist die Zahl der SurfaceGui und BillboardGui notiert und begründet?
+- LE-26 Sind Texturgrößen angemessen?
+- LE-27 Gibt es keine Ruckler beim Titan-Wechsel?
+- LE-28 Gibt es keine Ruckler beim Öffnen von Fenstern?
+- LE-29 Gibt es keine Ruckler beim Gebietswechsel?
+- LE-30 Nennt diese Runde, was jede neue Sache an Teilen und Bildrate gekostet hat?
+- LE-31 Wird nach Spieler-Austritt alles freigegeben?
+- LE-32 Bleibt die Leistung mit 12 Spielern über den Grenzen?
+- LE-33 Gibt es einen Sparmodus, der sich auf schwachen Geräten anbietet?
+- LE-34 Bleibt das Gerät nach 10 Minuten laut Nutzer kühl?

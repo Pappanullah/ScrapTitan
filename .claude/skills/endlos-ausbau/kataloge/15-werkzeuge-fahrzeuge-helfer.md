@@ -1,0 +1,37 @@
+# Katalog 15: Werkzeuge, Fahrzeuge, Helfer (Kürzel WF)
+Ja = erfüllt, Nein = Mangel.
+
+- WF-01 Hat jedes Werkzeug ein eigenes Modell?
+- WF-02 Hat jedes einen eigenen Klang?
+- WF-03 Hat jedes einen eigenen Effekt?
+- WF-04 Hat jedes ein spürbar eigenes Gefühl, nicht nur andere Zahlen?
+- WF-05 Hat jedes Werkzeug sichtbare Ausbaustufen?
+- WF-06 Sieht man jede Aufwertung sofort am Körper?
+- WF-07 Sehen andere Spieler die Aufwertung?
+- WF-08 Sitzt jedes Werkzeug richtig in der Hand?
+- WF-09 Schwebt oder durchdringt kein Ausrüstungsteil die Figur?
+- WF-10 Passt die Ausrüstung zu verschiedenen Avatar-Größen?
+- WF-11 Bleibt Ausrüstung nach Tod erhalten und genau einmal sichtbar?
+- WF-12 Kann man Werkzeuge in höchstens zwei Klicks wechseln, wenn es mehrere gibt?
+- WF-13 Macht jedes Reisemittel Spaß (man erlebt die Fahrt), statt nur zu teleportieren?
+- WF-14 Ist jede Fahrt unter 10 Sekunden oder überspringbar?
+- WF-15 Kann man während der Fahrt nicht herausfallen oder stecken bleiben?
+- WF-16 Funktioniert ein Reisemittel mit mehreren Spielern gleichzeitig?
+- WF-17 Gibt es mindestens ein selbst steuerbares Fahrzeug?
+- WF-18 Sind Reisemittel an beiden Enden erkennbar?
+- WF-19 Folgen Helfer ohne Zittern?
+- WF-20 Folgen sie ohne Hängenbleiben?
+- WF-21 Stehen sie nie im Weg der Sicht oder der Knöpfe?
+- WF-22 Kommen sie nach Teleport und Tod sofort mit?
+- WF-23 Sinken sie nicht in den Boden und schweben nicht grundlos?
+- WF-24 Hat jeder Helfer einen Nutzen, den man bemerkt?
+- WF-25 Sieht man, was der Helfer gerade tut?
+- WF-26 Kann man Helfer aufwerten?
+- WF-27 Kann man Helfer ausblenden oder wählen?
+- WF-28 Sehen andere Spieler die Helfer richtig?
+- WF-29 Kosten 12 Spieler mit Helfern höchstens 3 Bilder je Sekunde?
+- WF-30 Verschwinden Helfer und Ausrüstung beim Verlassen?
+- WF-31 Werden Belohnungen (selbst verdient oder gekauft) angesagt?
+- WF-32 Ist jeder Kauf in der Welt sofort wirksam?
+- WF-33 Gibt es etwas zum Sammeln oder Anpassen am Aussehen (Farben, Skins)?
+- WF-34 Ist die Auswahl beim nächsten Besuch noch da?

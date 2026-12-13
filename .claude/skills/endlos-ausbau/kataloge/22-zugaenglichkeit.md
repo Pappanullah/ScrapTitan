@@ -1,0 +1,35 @@
+# Katalog 22: Zugänglichkeit (Kürzel ZG)
+Ja = erfüllt, Nein = Mangel.
+
+- ZG-01 Ist jede Schrift auch bei kleiner Darstellung lesbar (mindestens 14 Pixel)?
+- ZG-02 Hat jede Schrift mindestens 4,5:1 Kontrast zum Hintergrund oder eine Umrandung?
+- ZG-03 Ist alles Wichtige bei voller Sonne erkennbar (kräftige Kontraste)?
+- ZG-04 Ist Farbe nie der einzige Hinweis?
+- ZG-05 Sind Rot-Grün-Unterscheidungen zusätzlich durch Form oder Text erkennbar?
+- ZG-06 Ist Kamerawackeln abschaltbar?
+- ZG-07 Sind Blitze abschaltbar oder vermieden?
+- ZG-08 Sind Schadenszahlen abschaltbar?
+- ZG-09 Ist Ton abschaltbar, getrennt nach Musik und Geräusch?
+- ZG-10 Ist alles Wichtige auch ohne Ton verständlich?
+- ZG-11 Ist alles Wichtige auch ohne Lesen verständlich (Bild oder Zeichen)?
+- ZG-12 Sind die Einstellungen in höchstens zwei Klicks erreichbar?
+- ZG-13 Werden Einstellungen gespeichert?
+- ZG-14 Wirken Einstellungen sofort?
+- ZG-15 Geht alles mit zwei Daumen?
+- ZG-16 Ist Dauerdrücken statt Dauertippen möglich?
+- ZG-17 Gibt es keine Pflicht zu schnellem Tippen?
+- ZG-18 Geht alles mit Maus allein?
+- ZG-19 Gehen die Hauptaktionen mit Tastatur?
+- ZG-20 Geht alles mit Gamepad?
+- ZG-21 Ist die Gamepad-Auswahl immer sichtbar?
+- ZG-22 Ist die Kamera nie lange gegen den Willen gesperrt?
+- ZG-23 Gibt es keine erzwungenen Kamerafahrten über 3 Sekunden?
+- ZG-24 Gibt es kein starkes Flackern der Umgebung?
+- ZG-25 Bleibt Text bei größerer Roblox-Textgröße im Feld?
+- ZG-26 Sind wichtige Warnungen mindestens 1,5 Sekunden sichtbar?
+- ZG-27 Kann man eine verpasste Meldung nachvollziehen (Zustand bleibt sichtbar)?
+- ZG-28 Ist die Sprache einfach (kurze Sätze)?
+- ZG-29 Sind Ziele auch für jemanden auffindbar, der langsam reagiert?
+- ZG-30 Setzt keine Aufgabe Hören voraus?
+- ZG-31 Setzt keine Aufgabe Farbsehen voraus?
+- ZG-32 Bietet der Sparmodus auch weniger Bewegung?

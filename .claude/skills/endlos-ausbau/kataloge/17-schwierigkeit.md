@@ -1,0 +1,35 @@
+# Katalog 17: Schwierigkeit (Kürzel SW)
+Ja = erfüllt, Nein = Mangel.
+
+- SW-01 Schafft ein Kind das erste Titan-Teil ohne Scheitern?
+- SW-02 Schafft ein Kind jede Pflichtaufgabe?
+- SW-03 Gibt es für Geübte etwas, das sie nicht beim ersten Mal schaffen?
+- SW-04 Steigt die Schwierigkeit in erkennbaren Stufen?
+- SW-05 Gibt es keine plötzliche Mauer (Lebenspunkte oder Kosten mehr als verdoppelt ohne neue Mittel)?
+- SW-06 Kann man eine schwerere Stufe erkennen, bevor man sie angeht?
+- SW-07 Darf man sie aussuchen?
+- SW-08 Lohnt sich die schwerere Stufe messbar mehr?
+- SW-09 Kostet ein Tod höchstens 5 Sekunden?
+- SW-10 Behält man nach dem Tod sein Geld?
+- SW-11 Ist Verlorenes zurückholbar?
+- SW-12 Kommt man nach dem Tod in die Nähe des Geschehens?
+- SW-13 Ist bei jedem Scheitern klar, warum?
+- SW-14 Wird nach dreimaligem Scheitern geholfen?
+- SW-15 Ist man nach dem Wiedereinstieg kurz geschützt?
+- SW-16 Kann man am Startpunkt nicht angegriffen werden?
+- SW-17 Sind Zeitlimits (falls vorhanden) auch für Kinder schaffbar?
+- SW-18 Verlangt nichts eine Genauigkeit, die am Handy nicht geht?
+- SW-19 Verlangt nichts gleichzeitiges Zielen, Laufen und Springen ohne Hilfe?
+- SW-20 Sind Sprungstrecken (falls vorhanden) mit Daumen schaffbar?
+- SW-21 Wird der Kampf mit besserer Ausrüstung spürbar leichter?
+- SW-22 Bleibt er trotzdem nicht völlig ohne Anspruch?
+- SW-23 Hängt Schwierigkeit nicht von der Verbindung ab?
+- SW-24 Hängt sie nicht von der Bildrate ab?
+- SW-25 Sind Neulinge in vollen Servern nicht abgehängt?
+- SW-26 Ist alleine alles Wichtige schaffbar?
+- SW-27 Ist jede Aufgabe allein lösbar oder klar als Team-Aufgabe markiert?
+- SW-28 Sind Geheimnisse gestuft (leicht, mittel, schwer)?
+- SW-29 Gibt es für Schweres eine sichtbare Auszeichnung?
+- SW-30 Kann man eine Herausforderung jederzeit ohne Strafe abbrechen?
+- SW-31 Gibt es keine Stelle, an der Warten die einzige Möglichkeit ist?
+- SW-32 Würde ein Elternteil den Frustfaktor als niedrig bewerten (Prüfer ELTERNTEIL mit Grund)?

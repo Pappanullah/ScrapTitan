@@ -1,0 +1,37 @@
+# Katalog 09: 3D-Modelle (Kürzel MO)
+Ja = erfüllt, Nein = Mangel. Jedes wichtige Modell von 6 Seiten ansehen.
+
+- MO-01 Ist nirgends ein nackter Quader als fertiges Ding zu sehen?
+- MO-02 Ist nirgends ein nackter Zylinder als fertiges Ding zu sehen?
+- MO-03 Ist nirgends eine nackte Kugel als fertiges Ding zu sehen?
+- MO-04 Haben sichtbare Kanten Abschrägungen oder Rahmenteile?
+- MO-05 Gibt es Details in drei Größen (groß, mittel, klein)?
+- MO-06 Ist die Silhouette aus 100 Studs erkennbar?
+- MO-07 Ist sie als schwarzer Umriss erkennbar?
+- MO-08 Passt der Maßstab zur Figur?
+- MO-09 Passt er zu Türen und Fahrzeugen?
+- MO-10 Hat es mindestens drei Farbtöne mit Kontrast?
+- MO-11 Verschwimmt keine Fläche einfarbig mit dem Nachbarteil?
+- MO-12 Gibt es keine Löcher?
+- MO-13 Gibt es keine verdrehten oder fehlenden Flächen?
+- MO-14 Gibt es keine falschen oder gestreckten Texturen?
+- MO-15 Gibt es keine sichtbaren Innenseiten?
+- MO-16 Stecken die Einzelteile ohne Spalt zusammen?
+- MO-17 Sieht es von vorne fertig aus?
+- MO-18 Sieht es von hinten fertig aus?
+- MO-19 Sieht es von den Seiten fertig aus?
+- MO-20 Sieht es von oben fertig aus?
+- MO-21 Sieht es von unten fertig aus, wenn man es von unten sieht (Fliegendes)?
+- MO-22 Ist die Zahl der Teile oder Dreiecke gezählt und notiert?
+- MO-23 Liegt ein Modell unter 250 Teilen oder 10.000 Dreiecken, oder ist mehr begründet?
+- MO-24 Haben Modelle eine vereinfachte Kollision?
+- MO-25 Hat jedes Gebiet eine eigene Formensprache?
+- MO-26 Sieht man nirgends dasselbe Modell mehrfach nebeneinander ohne Variation?
+- MO-27 Erkennt ein Kind, was es darstellen soll?
+- MO-28 Passt der Stil zum Rest (spielzeughaft, rund, bunt)?
+- MO-29 Sind bewegliche Teile als eigene Teile gebaut?
+- MO-30 Ist der Drehpunkt richtig (dreht sich um die Achse, nicht daneben)?
+- MO-31 Ist jede Aufwertungsstufe in der Form unterscheidbar, nicht nur in der Farbe?
+- MO-32 Ist Blender verfügbar: Wurde jedes wichtige Modell dort gebaut und vor dem Hochladen von allen Seiten angesehen?
+- MO-33 Sind alle Modelle eigene Arbeit?
+- MO-34 Steht in `AssetRegistry` jedes genutzte Modell, und lädt jedes ohne Fehler?

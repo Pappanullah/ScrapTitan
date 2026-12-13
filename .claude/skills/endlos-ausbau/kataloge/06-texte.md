@@ -1,0 +1,37 @@
+# Katalog 06: Texte und Sprache (Kürzel TX)
+Ja = erfüllt, Nein = Mangel. Alle sichtbaren Texte per Skript sammeln und in beiden Sprachen lesen.
+
+- TX-01 Versteht ein Zehnjähriger jedes Wort?
+- TX-02 Gibt es keine Fachwörter (z. B. „Prestige“, „Multiplikator“, „Cooldown“) ohne Erklärung?
+- TX-03 Ist Deutsch vollständig, ohne englische Reste?
+- TX-04 Ist Englisch vollständig, ohne deutsche Reste?
+- TX-05 Gibt es keine gemischte Sprache in einem Satz?
+- TX-06 Gibt es keine Tippfehler?
+- TX-07 Gibt es keine falschen oder fehlenden Umlaute (ae, oe, ue)?
+- TX-08 Gibt es keine Entwicklerwörter (O76, Smoke, Test, Debug, Probe, ID)?
+- TX-09 Gibt es keine Testtexte oder Platzhalter?
+- TX-10 Gibt es keine internen Namen (Klassennamen, Schlüssel mit Unterstrich)?
+- TX-11 Gibt es höchstens eine große Meldung gleichzeitig?
+- TX-12 Steht keine Meldung länger als 4 Sekunden?
+- TX-13 Steht keine so kurz, dass ein Kind sie nicht lesen kann (unter 1,5 Sekunden je drei Wörter)?
+- TX-14 Hat keine Meldung mehr als acht Wörter?
+- TX-15 Passt der längste deutsche Text in sein Feld?
+- TX-16 Passt der längste englische Text in sein Feld?
+- TX-17 Passt ein langer Spielername (20 Zeichen) überall?
+- TX-18 Passen Milliardenbeträge überall?
+- TX-19 Heißt dieselbe Sache überall gleich?
+- TX-20 Heißen verschiedene Sachen nie gleich?
+- TX-21 Sagt jede Fehlermeldung, was man tun kann?
+- TX-22 Spricht das Spiel den Spieler überall gleich an (du)?
+- TX-23 Ist die Zeichensetzung einheitlich (Ausrufezeichen sparsam)?
+- TX-24 Sind Einheiten immer dabei ($, kg, m, s)?
+- TX-25 Stimmen Einzahl und Mehrzahl (1 Titan, 2 Titanen)?
+- TX-26 Stimmen die genannten Zahlen mit dem Verhalten überein?
+- TX-27 Gibt es keine Sätze, die etwas versprechen, das es nicht gibt?
+- TX-28 Gibt es keine Schrift in der Welt, die spiegelverkehrt oder halb verdeckt ist?
+- TX-29 Sind Schilder in der Welt aus 40 Studs lesbar?
+- TX-30 Wird Text von Spielern, falls vorhanden, gefiltert?
+- TX-31 Sind alle Texte jugendfrei und freundlich?
+- TX-32 Gibt es keine Meldung, die sich innerhalb von 10 Sekunden wortgleich wiederholt?
+- TX-33 Wechselt die Sprache vollständig mit der Geräte-Einstellung?
+- TX-34 Ist kein Text nur in einem Bild eingebacken und damit unübersetzt?

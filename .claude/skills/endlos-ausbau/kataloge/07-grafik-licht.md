@@ -1,0 +1,37 @@
+# Katalog 07: Grafik und Licht (Kürzel GR)
+Ja = erfüllt, Nein = Mangel. An jedem Standpunkt.
+
+- GR-01 Hat jedes Gebiet eine klare, eigene Farbstimmung?
+- GR-02 Erkennt man das Gebiet an einem 100×50 Pixel kleinen Bild?
+- GR-03 Sieht man Vordergrund, Mittelgrund und Hintergrund?
+- GR-04 Werfen große Dinge Schatten?
+- GR-05 Geben Schatten Tiefe, ohne Flächen schwarz zu machen?
+- GR-06 Hat die Fernsicht Tiefe (Dunst, Staffelung)?
+- GR-07 Ist nirgends etwas überstrahlt (Details in Weiß verloren)?
+- GR-08 Ist nirgends etwas zu dunkel?
+- GR-09 Wirkt keine Fläche flach oder grau?
+- GR-10 Ist keine große Fläche einfarbig ohne Muster oder Detail?
+- GR-11 Flimmert nichts?
+- GR-12 Gibt es kein Z-Fighting?
+- GR-13 Hat der Himmel keine harten Kanten?
+- GR-14 Gibt es keine sichtbaren Nähte im Boden?
+- GR-15 Bewegen sich Wolken?
+- GR-16 Bewegt sich das Wasser?
+- GR-17 Bewegen sich Pflanzen?
+- GR-18 Bewegen sich Rauch und Feuer?
+- GR-19 Bewegen sich Fahnen und Planen?
+- GR-20 Hebt sich die eigene Figur überall klar vom Hintergrund ab?
+- GR-21 Hebt sich das Ziel klar ab?
+- GR-22 Hebt sich Beute klar vom Boden ab?
+- GR-23 Heben sich Gefahrenzonen klar ab?
+- GR-24 Sieht man den Titan aus jeder Entfernung als Ganzes und nicht als Farbklumpen?
+- GR-25 Leuchtet nur, was Bedeutung hat?
+- GR-26 Sind Leuchtflächen nicht so groß, dass sie alles überstrahlen?
+- GR-27 Sind Materialien passend (Metall sieht nach Metall aus, Holz nach Holz)?
+- GR-28 Gibt es nirgends fehlende oder graue Standard-Texturen?
+- GR-29 Ploppt beim Laufen nichts sichtbar auf oder weg?
+- GR-30 Sieht die niedrigste Grafikstufe noch gut aus?
+- GR-31 Bleibt bei niedriger Grafikstufe alles Wichtige sichtbar?
+- GR-32 Gibt es Abwechslung über die Zeit (Tageslicht, Wetter, Ereignisstimmung)?
+- GR-33 Ist der Stil überall derselbe (bunt, spielzeughaft), ohne Fremdkörper?
+- GR-34 Würde man an diesem Standpunkt freiwillig ein Bildschirmfoto machen?
