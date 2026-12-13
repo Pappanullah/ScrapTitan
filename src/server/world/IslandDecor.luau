@@ -6,6 +6,7 @@ local Kit = require(script.Parent:WaitForChild("StationKit"))
 local Scenery = require(script.Parent:WaitForChild("SceneryKit"))
 local Landmarks = require(script.Parent:WaitForChild("IslandLandmarks"))
 local FerrisWheel = require(script.Parent:WaitForChild("FerrisWheel"))
+local Playground = require(script.Parent:WaitForChild("Playground"))
 local ScrapProps = require(script.Parent:WaitForChild("ScrapProps"))
 local Kenney = require(script.Parent:WaitForChild("KenneyProps"))
 
@@ -19,6 +20,7 @@ type Mound = { x: number, z: number, y: number, radius: number }
 -- Winkelbereiche (Grad, 90 = Richtung Startpunkt), die frei bleiben
 local function _atWheel(x: number, z: number): boolean
 	return (x - FerrisWheel.X) ^ 2 + (z - FerrisWheel.Z) ^ 2 < 24 ^ 2
+		or (x - Playground.X) ^ 2 + (z - Playground.Z) ^ 2 < 20 ^ 2
 end
 
 local function _isFree(x: number, z: number): boolean
@@ -327,6 +329,7 @@ function IslandDecor.build(island: Folder, top: number, radius: number): ()
 	_neighbours(folder, radius, rng)
 	Landmarks.build(folder, rng)
 	FerrisWheel.build(folder, top)
+	Playground.build(folder, top)
 	folder.Parent = island
 end
 

@@ -94,18 +94,7 @@ local function _buildExit(): ()
 	_exitGui = gui
 end
 
--- Muenze oben: ausblenden, solange sie fuer mich eingesammelt ist
-local function _showCoin(): ()
-	local coin = CollectionService:GetTagged("FerrisCoin")[1]
-	if coin and coin:IsA("BasePart") then
-		coin.LocalTransparencyModifier = if _localPlayer:GetAttribute("FerrisCoinTaken")
-			then 1
-			else 0
-	end
-end
-
 local function _step(): ()
-	_showCoin()
 	local humanoid, root = _character()
 	local station = _station()
 	if not humanoid or not root or not station then

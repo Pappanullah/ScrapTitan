@@ -5,6 +5,7 @@
 local CollectionService = game:GetService("CollectionService")
 
 local Scenery = require(script.Parent:WaitForChild("SceneryKit"))
+local Playground = require(script.Parent:WaitForChild("Playground"))
 
 local FerrisWheel = {}
 
@@ -162,22 +163,8 @@ function FerrisWheel.build(folder: Instance, top: number): ()
 		CollectionService:AddTag(gondola, "FerrisGondola")
 	end
 
-	-- Goldmuenze auf der Hoehe der obersten Gondel (FerrisRewardService)
-	local coin = Scenery.disc(
-		root,
-		"Muenze",
-		1.8,
-		0.6,
-		hubAt + up * (RADIUS - HANG + 0.5),
-		hubAt.Y + RADIUS - HANG + 0.8,
-		YELLOW
-	)
-	coin.CFrame = CFrame.lookAt(coin.Position, coin.Position + back)
-		* CFrame.Angles(0, math.rad(90), 0)
-	coin.Material = Enum.Material.Neon
-	coin.CanCollide = false
-	Scenery.spin(coin, Vector3.new(0, 90, 0))
-	CollectionService:AddTag(coin, "FerrisCoin")
+	-- Goldmuenze auf der Hoehe der obersten Gondel
+	Playground.coin(root, "Riesenrad", 50, hubAt + up * (RADIUS - HANG + 0.5), back)
 
 	-- Einstieg: flacher Steg unter dem Rad
 	local station = Scenery.disc(root, "Einstieg", 5.5, 0.8, ground, top + 0.7, YELLOW)
