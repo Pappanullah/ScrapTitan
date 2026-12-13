@@ -24,7 +24,8 @@ Bewertet wird nur, was nachgesehen wurde. „Ungeprüft“ heißt: nicht darauf 
 | Szenen-Analyse (eingebaut) | Dreiecke, Speicher, Lecks | **neu genutzt** | Titan 124.000, Hafen 119.000 von 388.000 Dreiecken |
 | StudioTestService (eingebaut) | Test mit mehreren Spielern | **neu genutzt** | `tools/studio/zweispieler.luau` |
 | Geräte-Simulator | Handy-Ansicht | genutzt | in Ordnung |
-| Netzwerk-Simulator, MicroProfiler | langsames Netz, Ruckler | ungenutzt | nächste Runde |
+| Netzwerk-Simulator (eingebaut) | langsames Netz | **neu genutzt** | bei 400 ms: Münzen reagierten erst nach 1 s, jetzt nach 0,09 s |
+| MicroProfiler | Ruckler | ungenutzt | braucht Studio im Vordergrund |
 | Analytics | Trichter, Geldflüsse | **verbessert** | vorher nur 10 von rund 35 Geldquellen erfasst |
 | ConfigService | Werte ändern ohne Neustart, A/B-Test | fehlt | Liste A |
 | Abzeichen | Sammeln, Wiederkommen | fehlt | Liste B |
@@ -38,7 +39,7 @@ A) Sofort (kostenlos, sicher)
 - GitHub-Prüfung reparieren — **halb erledigt**, wartet auf dein Ja zum Rokit-Baustein
 - Titan-Netze in Blender vereinfachen (weniger Dreiecke am Handy)
 - ConfigService für Münz- und Belohnungswerte
-- Netzwerk-Simulator: Spiel bei schlechtem Netz prüfen
+- Netzwerk-Simulator: Münzen geprüft und verbessert — Kampf und Käufe noch offen
 - Fünf Vorschaubilder aus dem Spiel erzeugen (Ideen stehen in `LAUNCH_CHECKLIST.md`)
 
 B) Später (braucht Vorbereitung oder dein Ja)
@@ -54,7 +55,7 @@ C) Nein
 - Zusätzliche Plugins: ungeprüfte Plugins können Hintertüren enthalten, derzeit fehlt nichts
 
 ## 3. Fristen von Roblox
-- 12.01.2027: `Workspace.RejectCharacterDeletions` Stufe 3 — noch nicht geprüft
+- 12.01.2027: `Workspace.RejectCharacterDeletions` Stufe 3 — Textsuche: kein Gerät-Code löscht Figurteile
 - 21.01.2027: `GetProductInfoAsync` ohne `ProductId` bei Spielpässen — wir benutzen die Funktion nicht
 
 ## Quellen

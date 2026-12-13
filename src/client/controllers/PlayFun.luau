@@ -19,6 +19,11 @@ local _chain = 0
 local _lastBounce = 0
 local _airSeconds = 0
 
+local REACH = 6 -- wie beim Server (BonusCoinService)
+local CONFIRM_SECONDS = 3
+-- selbst beruehrt: sofort ausblenden, auch wenn der Server erst spaeter antwortet
+local _grabbedAt: { [string]: number } = {}
+
 local function _bounce(humanoid: Humanoid, root: BasePart, speed: number): ()
 	humanoid:ChangeState(Enum.HumanoidStateType.Jumping)
 	local velocity = root.AssemblyLinearVelocity
@@ -67,13 +72,31 @@ local function _step(): ()
 end
 
 local function _showCoins(): ()
+	local character = _localPlayer.Character
+	local root = character and character:FindFirstChild("HumanoidRootPart")
+	local now = os.clock()
 	for _, coin in CollectionService:GetTagged("BonusCoin") do
 		local id = coin:GetAttribute("CoinId")
-		if coin:IsA("BasePart") and type(id) == "string" then
-			coin.LocalTransparencyModifier = if _localPlayer:GetAttribute("Coin_" .. id)
-				then 1
-				else 0
+		if not coin:IsA("BasePart") or type(id) ~= "string" then
+			continue
 		end
+		local taken = _localPlayer:GetAttribute("Coin_" .. id) == true
+		local near = root ~= nil
+			and root:IsA("BasePart")
+			and (root.Position - coin.Position).Magnitude <= REACH
+		local grabbed = _grabbedAt[id]
+		if near and not taken and not grabbed then
+			grabbed = now
+			_grabbedAt[id] = now
+			FeedbackController.playSfx("SCRAP_PICKUP")
+		elseif grabbed and not near and now - grabbed > CONFIRM_SECONDS then
+			-- erst wieder scharf, wenn man weg ist
+			_grabbedAt[id] = nil
+			grabbed = nil
+		end
+		-- kam keine Bestaetigung, erscheint die Muenze wieder
+		local hidden = taken or (grabbed ~= nil and now - grabbed < CONFIRM_SECONDS)
+		coin.LocalTransparencyModifier = if hidden then 1 else 0
 	end
 end
 
