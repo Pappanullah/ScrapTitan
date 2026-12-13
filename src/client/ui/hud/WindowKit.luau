@@ -223,6 +223,20 @@ function WindowKit.slider(
 end
 
 -- Preisknopf: gruen wenn bezahlbar, sonst bleibt er farbig und der Balken zeigt wie weit man ist.
+-- grosse Preise kurz: 20 Tsd. statt 20000 (aufgerundet, damit nie zu wenig dasteht)
+local function _money(value: number): string
+	local unit, suffix = 1, ""
+	if value >= 1e6 then
+		unit, suffix = 1e6, " Mio."
+	elseif value >= 1e4 then
+		unit, suffix = 1e3, " Tsd."
+	else
+		return tostring(math.ceil(value))
+	end
+	local text = string.format("%.1f", math.ceil(value / unit * 10) / 10)
+	return (string.gsub(string.gsub(text, "%.0$", ""), "%.", ",")) .. suffix
+end
+
 function WindowKit.priceButton(parent: Instance): (TextButton, (cash: number, cost: number) -> ())
 	local button = WindowKit.button(parent, "", UiTheme.COLORS.ACCENT_SUCCESS)
 
@@ -247,7 +261,7 @@ function WindowKit.priceButton(parent: Instance): (TextButton, (cash: number, co
 				else UiTheme.COLORS.BG_ELEVATED
 			fill.Visible = not enough
 			fill.Size = UDim2.fromScale(math.clamp(cash / math.max(1, cost), 0, 1), 1)
-			price.Text = if enough then "$" .. tostring(cost) else "noch $" .. tostring(cost - cash)
+			price.Text = if enough then "$" .. _money(cost) else "noch $" .. _money(cost - cash)
 		end
 end
 

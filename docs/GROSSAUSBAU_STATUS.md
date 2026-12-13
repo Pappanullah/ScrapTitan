@@ -104,3 +104,7 @@ Auftrag: `docs/AUFTRAG_GROSSAUSBAU.md`. Zweig: `overhaul-77`. Stapel: `docs/GROS
 ## Runde 11
 - Bilder statt Zeichen/Zahlen im Menue MEHR und auf allen 12 Skills; Beschreibung nicht mehr vom Knopf abgeschnitten
 - Rucksack-Bild neben dem Geld; Einladen-Knopf meldet sich, wenn Einladen nicht geht
+
+## Runde 12
+- Upgrades 8 -> 16 Stufen (bis 1 Mio), alte Staende bleiben; grosse Preise gekuerzt
+- Offen: Balance der neuen Stufen nicht durchgespielt

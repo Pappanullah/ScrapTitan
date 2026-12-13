@@ -66,7 +66,7 @@
 - [ ] 60. Weltprüfung — 751 von 2267 sichtbaren Teilen haben keine Berührungskette zum Boden (40 Objekte); Ziel 0 oder sichtbare Ursache _(Eigene)_
 - [ ] 61. Weltprüfung — Alle 12 Docks haben je 6 bis 15 Teile ohne Halt _(Eigene)_
 - [ ] 62. Testspiel — Erster Titan ist nach 38 s tot, danach alle 10 s Kampf und 9 s Warten: viel länger und abwechslungsreicher _(Eigene)_
-- [ ] 63. Testspiel — Nach 234 s sind alle Upgrades maximal; ab da gibt es nichts mehr zu kaufen (Testspieler ohne Laufwege-Pausen) _(Eigene)_
+- [x] 63. Testspiel — Nach 234 s sind alle Upgrades maximal; ab da gibt es nichts mehr zu kaufen (Testspieler ohne Laufwege-Pausen) _(Eigene)_
 - [ ] 64. Testspiel — Nach 6 Minuten liegen über 120.000 $ ungenutzt herum: neue Ausgaben ab Minute 4 _(Eigene)_
 
 ## Wirkung 4
