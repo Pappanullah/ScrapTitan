@@ -156,3 +156,10 @@ Auftrag: `docs/AUFTRAG_GROSSAUSBAU.md`. Zweig: `overhaul-77`. Stapel: `docs/GROS
 ## Runde 25
 - Gebiet 2 Giesserei (erste Fassung, 209 Teile): Seilbahn ab 2 Titanen, 16 Glutbrocken (20, 4 kg, neu nach 25 s)
 - Offen aus Lageplan: Kauf 25.000, Radius 150, Aufgaben/Geheimnisse, Minispiel
+
+## Runde 26: Gießerei lebt
+- Schmelzofen vor dem Ofentor: Glutbrocken und Glutkerne zahlen doppelt.
+- Alle 45 s Ofen-Ausbruch (nur wenn jemand drüben ist): 3 Glutkerne (60, 6 kg, 35 s) fliegen aus dem Ofen.
+- Zielpfeil auf der Insel: Sammeln bzw. Schmelzen statt Titan in 516 m.
+- Geprüft: Schmelzen 7 Teile (140 → +400 $ mit Spielerbonus), Ausbruch und Ziel im Handy-Format gesehen, Kampftest ok, 0 Fehler.
+- Offen: Ton zum Ausbruch fehlt; Balance nicht durchgespielt; Spielermeldung "Ab zum Verkauf" nennt den Ofen noch nicht.

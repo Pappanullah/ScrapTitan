@@ -198,6 +198,43 @@ local function _findNearestDropPos(fromPos: Vector3): Vector3?
 	return bestPos
 end
 
+-- in der Giesserei zeigen die Ziele auf Brocken und Schmelzofen statt auf den fernen Titan
+local function _foundryGoal(
+	playerPos: Vector3,
+	state: Remotes.PlayerStatePayload?
+): (string?, Vector3, Color3, string)
+	local area = Workspace:FindFirstChild("Giesserei")
+	local pad = area and area:FindFirstChild("SmeltPad")
+	local none = Vector3.zero
+	if not pad or not pad:IsA("BasePart") or (pad.Position - playerPos).Magnitude > 100 then
+		return nil, none, Color3.new(), ""
+	end
+	local ore, total = 0, 0
+	if state then
+		for _, item in state.carriedItems do
+			if item.name == "Glutbrocken" or item.name == "Glutkern" then
+				ore += 1
+			end
+		end
+		total = state.currentWeight / math.max(state.maxWeight, 1)
+	end
+	local drop = _findNearestDropPos(playerPos)
+	if (ore > 0 and total >= 0.8) or (ore > 0 and not drop) then
+		local dist = math.round((pad.Position - playerPos).Magnitude)
+		return string.format("◆ AB ZUM SCHMELZEN! (%dm)", dist),
+			pad.Position,
+			Color3.fromRGB(255, 160, 50),
+			string.format("◈ SCHMELZEN (%dm)", dist)
+	elseif drop and total < 0.8 then
+		local dist = math.round((drop - playerPos).Magnitude)
+		return string.format("◆ SAMMLE GLUTBROCKEN! (%dm)", dist),
+			drop,
+			Color3.fromRGB(255, 195, 55),
+			string.format("◈ GLUT (%dm)", dist)
+	end
+	return nil, none, Color3.new(), ""
+end
+
 -- waehrend der Schild an ist, zaehlt nur eins: die Kristalle
 local function _findNearestPylonPos(fromPos: Vector3): Vector3?
 	local folder = Workspace:FindFirstChild("TitanShieldPylons")
@@ -432,6 +469,15 @@ function TutorialController.init(): ()
 		local char = _localPlayer.Character
 		local hrp = if char then char:FindFirstChild("HumanoidRootPart") else nil
 		local playerPos = if hrp and hrp:IsA("BasePart") then hrp.Position else Vector3.zero
+		local foundryText, foundryPos, foundryColor, foundryLabel = _foundryGoal(playerPos, state)
+		if foundryText then
+			_bannerFrame.Visible = true
+			_setBeamEnabled(true, foundryPos, foundryColor, foundryLabel)
+			if _stepLabel.Text ~= foundryText then
+				_stepLabel.Text = foundryText
+			end
+			return
+		end
 		local pylonPos = _findNearestPylonPos(playerPos)
 
 		if step >= 4 and not pylonPos then
@@ -472,7 +518,9 @@ function TutorialController.init(): ()
 				then ""
 				else " [E]"
 			nextText = string.format(
-				if crabPos then "◆ SCHNEIDE DIE KRABBE!%s (%dm)" else "◆ SCHNEIDE DEN TITAN!%s (%dm)",
+				if crabPos
+					then "◆ SCHNEIDE DIE KRABBE!%s (%dm)"
+					else "◆ SCHNEIDE DEN TITAN!%s (%dm)",
 				key,
 				dist
 			)

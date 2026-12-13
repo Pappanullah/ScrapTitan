@@ -1,13 +1,15 @@
 --!strict
--- Seilbahn zur Giesserei (ab zwei besiegten Titanen) und Glutbrocken zum Sammeln.
+-- Giesserei: Seilbahn (ab zwei besiegten Titanen), Glutbrocken, Schmelzofen und Ausbrueche.
 
 local HttpService = game:GetService("HttpService")
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local TweenService = game:GetService("TweenService")
 local Workspace = game:GetService("Workspace")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local FeatureFlags = require(Shared:WaitForChild("config"):WaitForChild("FeatureFlags"))
+local Remotes = require(Shared:WaitForChild("network"):WaitForChild("Remotes"))
 
 local areas = script.Parent.Parent:WaitForChild("world"):WaitForChild("areas")
 local Giesserei = require(areas:WaitForChild("Giesserei"))
@@ -23,6 +25,14 @@ local ORE_VALUE = 20
 local ORE_WEIGHT = 4
 local ORE_RESPAWN = 25
 local LAVA = Color3.fromRGB(255, 128, 28)
+local GLOW = Color3.fromRGB(255, 214, 90)
+-- Schmelzen lohnt sich: doppelt so viel wie der Trichter
+local SMELT_FACTOR = 2
+local ERUPT_EVERY = 45
+local CORE_COUNT = 3
+local CORE_VALUE = 60
+local CORE_WEIGHT = 6
+local CORE_LIFETIME = 35
 
 local _lastTouch: { [Player]: number } = {}
 local _initialized = false
@@ -85,6 +95,163 @@ local function _spawnOre(position: Vector3): ()
 	end)
 end
 
+local function _glow(name: string, size: number, at: Vector3, color: Color3): Part
+	local ball = Instance.new("Part")
+	ball.Name = name
+	ball.Shape = Enum.PartType.Ball
+	ball.Size = Vector3.one * size
+	ball.Position = at
+	ball.Color = color
+	ball.Material = Enum.Material.Neon
+	ball.Anchored = true
+	ball.CanCollide = false
+	ball.CanQuery = false
+	ball.CanTouch = false
+	ball.CastShadow = false
+	ball:SetAttribute("KeepColor", true)
+	ball.Parent = Workspace
+	return ball
+end
+
+-- Stichflamme: Kugel waechst und verblasst
+local function _flare(at: Vector3, size: number): ()
+	local ball = _glow("Flare", 3, at, GLOW)
+	local tween = TweenService:Create(
+		ball,
+		TweenInfo.new(0.9, Enum.EasingStyle.Quad, Enum.EasingDirection.Out),
+		{ Size = Vector3.one * size, Transparency = 1, Color = LAVA }
+	)
+	tween.Completed:Once(function()
+		ball:Destroy()
+	end)
+	tween:Play()
+end
+
+local function _isOre(name: string): boolean
+	return name == "Glutbrocken" or name == "Glutkern"
+end
+
+local function _smelt(player: Player): ()
+	local session = PlayerDataService.get(player)
+	if not session then
+		return
+	end
+	local sum = 0
+	for index = #session.carriedItems, 1, -1 do
+		local item = session.carriedItems[index]
+		if _isOre(item.name) then
+			sum += item.value
+			table.remove(session.carriedItems, index)
+		end
+	end
+	if sum <= 0 then
+		PlayerDataService.sendToast(player, "Erst Glutbrocken sammeln!", GLOW)
+		return
+	end
+	local pay = math.floor(sum * SMELT_FACTOR * PlayerDataService.getCashMultiplier(player))
+	PlayerDataService.addCash(player, pay)
+	CarryService.updateCarryVisuals(player)
+	CarryService.recalculateWalkSpeed(player)
+	PlayerDataService.sync(player)
+	Remotes.get("ActionFeed"):FireClient(player, {
+		text = string.format("★ Geschmolzen! +$%d", pay),
+		color = GLOW,
+	})
+	_flare(Giesserei.SMELT_PAD + Vector3.new(0, 4, 0), 18)
+end
+
+local function _visitors(): { Player }
+	local found: { Player } = {}
+	for _, player in Players:GetPlayers() do
+		local character = player.Character
+		local root = character and character:FindFirstChild("HumanoidRootPart")
+		if
+			root
+			and root:IsA("BasePart")
+			and (root.Position - Giesserei.CENTER).Magnitude < Giesserei.RADIUS
+		then
+			table.insert(found, player)
+		end
+	end
+	return found
+end
+
+local function _dropCore(at: Vector3): ()
+	local part = Instance.new("Part")
+	part.Shape = Enum.PartType.Ball
+	part.Size = Vector3.one * 3
+	part.Color = GLOW
+	part.Material = Enum.Material.Neon
+	part.Position = at
+	part:SetAttribute("KeepColor", true)
+	CarryService.registerDrop(part, {
+		id = HttpService:GenerateGUID(false),
+		name = "Glutkern",
+		value = CORE_VALUE,
+		weight = CORE_WEIGHT,
+		isCore = false,
+		passiveCashPerSec = 0,
+		mutationId = "Normal",
+		mutationColor = GLOW,
+	}, 0.6)
+	task.delay(CORE_LIFETIME, function()
+		if part.Parent then
+			part:Destroy()
+		end
+	end)
+end
+
+-- Ein Kern fliegt im Bogen aus dem Ofen und bleibt als Beute liegen
+local function _launchCore(to: Vector3): ()
+	local from = Giesserei.FURNACE_TOP
+	local ball = _glow("FlyingCore", 3.4, from, GLOW)
+	local apex = from:Lerp(to, 0.45) + Vector3.new(0, 26, 0)
+	local up = TweenService:Create(
+		ball,
+		TweenInfo.new(0.8, Enum.EasingStyle.Quad, Enum.EasingDirection.Out),
+		{ Position = apex }
+	)
+	up.Completed:Once(function()
+		local down = TweenService:Create(
+			ball,
+			TweenInfo.new(0.9, Enum.EasingStyle.Quad, Enum.EasingDirection.In),
+			{ Position = to }
+		)
+		down.Completed:Once(function()
+			ball:Destroy()
+			_flare(to, 9)
+			_dropCore(to)
+		end)
+		down:Play()
+	end)
+	up:Play()
+end
+
+local function _erupt(rng: Random): ()
+	local visitors = _visitors()
+	if #visitors == 0 then
+		return
+	end
+	for _, player in visitors do
+		Remotes.get("ActionFeed"):FireClient(player, {
+			text = "★ OFEN-AUSBRUCH!",
+			color = LAVA,
+		})
+	end
+	_flare(Giesserei.FURNACE_TOP, 30)
+	task.wait(0.8)
+	for _ = 1, CORE_COUNT do
+		-- Landeplatz vor dem Ofen, auf der Seite zur Seilbahn
+		local angle = rng:NextNumber(0, math.pi * 2)
+		local reach = rng:NextNumber(4, 24)
+		local to = Giesserei.CENTER
+			+ Vector3.new(math.cos(angle) * reach, 2, math.sin(angle) * reach)
+		_flare(Giesserei.FURNACE_TOP, 16)
+		_launchCore(to)
+		task.wait(0.5)
+	end
+end
+
 function FoundryService.init(): ()
 	if _initialized or not FeatureFlags.NEW_ISLAND then
 		return
@@ -111,6 +278,16 @@ function FoundryService.init(): ()
 	end)
 	_pad(model, Giesserei.AREA_PAD, "ZUM TITAN", function(player: Player)
 		_ride(player, Giesserei.HOME_ARRIVAL, Vector3.zero)
+	end)
+
+	_pad(model, Giesserei.SMELT_PAD, "SCHMELZEN x2", _smelt)
+
+	task.spawn(function()
+		local eruptions = Random.new()
+		while true do
+			task.wait(ERUPT_EVERY)
+			_erupt(eruptions)
+		end
 	end)
 
 	local rng = Random.new(21)

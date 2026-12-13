@@ -20,6 +20,10 @@ Giesserei.AREA_PAD = Giesserei.CENTER + TOWARD_HOME * 56
 Giesserei.HOME_ARRIVAL = Giesserei.HOME_PAD + TOWARD_HOME * 11 + Vector3.new(0, 4, 0)
 Giesserei.AREA_ARRIVAL = Giesserei.AREA_PAD + OUT * 11 + Vector3.new(0, 4, 0)
 
+-- Schmelzofen vor dem Ofentor, Ofenmund als Startpunkt der Ausbrueche
+Giesserei.SMELT_PAD = Giesserei.CENTER + OUT * 12
+Giesserei.FURNACE_TOP = Giesserei.CENTER + OUT * 34 + Vector3.new(0, 52, 0)
+
 local GROUND = Color3.fromRGB(96, 74, 84)
 local ROCK = Color3.fromRGB(70, 52, 62)
 local BRICK = Color3.fromRGB(176, 70, 52)
@@ -233,6 +237,9 @@ function Giesserei.build(parent: Instance): Model
 	local wallFace = CFrame.lookAt(center, center + OUT)
 	_gear(model, wallFace * CFrame.new(24, 12, -34), 18, Kit.ORANGE, 25)
 	_gear(model, wallFace * CFrame.new(-26, 9, -30), 12, GLOW, -40)
+	local smelt = Giesserei.SMELT_PAD
+	Kit.disc(model, "SmeltRim", 7.5, 0.3, smelt, smelt.Y + 0.3, IRON).CanCollide = false
+	Kit.disc(model, "SmeltPad", 6, 0.45, smelt, smelt.Y + 0.45, LAVA).CanCollide = false
 	_gondola(model, Giesserei.AREA_PAD, TOWARD_HOME)
 	_gondola(model, Giesserei.HOME_PAD, OUT)
 
