@@ -13,10 +13,10 @@ Teil 1: Bestandsaufnahme. Teil 2: erste Behebungen.
 
 ## Zahlen (Abschnitt 8)
 1. neue Mängel: 101 (Soll 60): Ja
-2. behoben: 14 (Soll 30): Nein
-3. davon schwer: 10 (Soll 10): Ja
+2. behoben: 30 (Soll 30): Ja
+3. davon schwer: 11 (Soll 10): Ja
 4. Wow oder Neubau: Nein
-5. Bereiche angefasst: Oberfläche, Spielgefühl, Verständlichkeit (3 von 5): Nein
+5. Bereiche angefasst: Oberfläche, Spielgefühl, Verständlichkeit, Modelle (4 von 5): Nein
 6. Kataloge vollständig: 0 von 22 (Soll 6): Nein
 7. eigene Ideen: 0 (Soll 5): Nein
 8. neue Aufgaben: 100 (Soll 50): Ja
@@ -28,4 +28,4 @@ Teil 1: Bestandsaufnahme. Teil 2: erste Behebungen.
 - Mehr-Kacheln blieben nach Testskript gesperrt: das Skript schickte keinen neuen Stand. Nach normalem Kauf richtig.
 
 ## Nächster Schritt
-Die schweren Mängel M-0001 ff. in dieser Reihenfolge: Handy-Skalierung, „Näher ran“, Meldungen über Fenstern, Einsturz-Erklärung, Zustände „zu teuer“/„gesperrt“.
+Offen für die Runde: 1 Wow oder Neubau, 1 weiterer Bereich (Welt: einfarbige Böden), 6 vollständige Kataloge, 5 eigene Ideen. Danach Prüferrollen.

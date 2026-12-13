@@ -434,7 +434,7 @@ function CutterController.init(): ()
 		if gameProcessed then
 			return
 		end
-		if input.KeyCode == Enum.KeyCode.E then
+		if input.KeyCode == Enum.KeyCode.E or input.KeyCode == Enum.KeyCode.ButtonR2 then
 			_keyCutting = true
 			_denyNoTarget()
 		elseif input.KeyCode == Enum.KeyCode.R then
@@ -443,7 +443,7 @@ function CutterController.init(): ()
 	end)
 
 	UserInputService.InputEnded:Connect(function(input: InputObject)
-		if input.KeyCode == Enum.KeyCode.E then
+		if input.KeyCode == Enum.KeyCode.E or input.KeyCode == Enum.KeyCode.ButtonR2 then
 			_keyCutting = false
 		end
 	end)

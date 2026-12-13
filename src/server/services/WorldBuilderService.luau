@@ -5230,7 +5230,7 @@ local function _buildBlackMarketHub(arena: Folder): ()
 
 		local codexPrompt = Instance.new("ProximityPrompt")
 		codexPrompt.Name = "MutationCodexPrompt"
-		codexPrompt.ActionText = "Codex inspizieren"
+		codexPrompt.ActionText = "Buch ansehen"
 		codexPrompt.ObjectText = "Bazaar Mutation Codex Wall"
 		codexPrompt.MaxActivationDistance = 12
 		codexPrompt.HoldDuration = 0

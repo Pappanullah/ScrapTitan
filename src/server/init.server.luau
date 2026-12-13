@@ -231,7 +231,7 @@ SalvageService.setOnBountyProgressCallback(ServerBountyService.recordProgress)
 
 print(
 	string.format(
-		"[ScrapTitan/Server] %s v%s — Overhaul 72 (v1.0.0-rc1) — Oddblock Instant Action + Wave-2 Polish 100%% bereit.",
+		"[ScrapTitan/Server] %s v%s — Overhaul 77 (v1.0.0-rc1) — Server 100%% bereit.",
 		GameInfo.NAME,
 		GameInfo.VERSION
 	)

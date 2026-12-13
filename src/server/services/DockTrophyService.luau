@@ -522,8 +522,8 @@ local function _buildContractShowcase(
 
 	local inspectPrompt = Instance.new("ProximityPrompt")
 	inspectPrompt.Name = "InspectShowcasePrompt"
-	inspectPrompt.ActionText = "Trophäen inspizieren"
-	inspectPrompt.ObjectText = ownerPlayer.DisplayName .. " — Prestige-Showcase"
+	inspectPrompt.ActionText = "Pokale ansehen"
+	inspectPrompt.ObjectText = ownerPlayer.DisplayName .. " — Pokale"
 	inspectPrompt.MaxActivationDistance = 10
 	inspectPrompt.HoldDuration = 0
 	inspectPrompt.RequiresLineOfSight = false

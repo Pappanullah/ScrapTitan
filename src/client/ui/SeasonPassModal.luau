@@ -16,7 +16,7 @@ type TabId = "Pass" | "Relics"
 function SeasonPassModal.create(parent: Instance)
 	local shell = UiTheme.createModalShell(
 		parent,
-		"SCRAP-PASS & RELIKT-SCHMIEDE",
+		"PASS & SCHMIEDE",
 		UiTheme.COLORS.ACCENT_CYAN,
 		UDim2.fromOffset(740, 500)
 	)

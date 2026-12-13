@@ -56,7 +56,9 @@ function PlaytimeGiftHud.init(): ()
 				-- zwischen den Server-Werten (alle 5 s) selbst weiterzaehlen
 				local elapsed = if running then math.min(5, os.clock() - readAt) else 0
 				local seconds = math.max(0, math.ceil(left - elapsed))
-				label.Text = string.format("★ Geschenk %d:%02d", seconds // 60, seconds % 60)
+				label.Text = if running or seconds == 0
+					then string.format("★ Bonus %d:%02d", seconds // 60, seconds % 60)
+					else "★ Bonus: lauf los!"
 			end
 		end
 	end)

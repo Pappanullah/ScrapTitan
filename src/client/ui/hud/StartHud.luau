@@ -9,11 +9,15 @@ local ProximityPromptService = game:GetService("ProximityPromptService")
 local SocialService = game:GetService("SocialService")
 local StarterGui = game:GetService("StarterGui")
 local Workspace = game:GetService("Workspace")
+local TweenService = game:GetService("TweenService")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Remotes = require(Shared:WaitForChild("network"):WaitForChild("Remotes"))
 
 local UiTheme = require(script.Parent.Parent:WaitForChild("UiTheme"))
+local FeedbackController = require(
+	script.Parent.Parent.Parent:WaitForChild("controllers"):WaitForChild("FeedbackController")
+)
 local WindowKit = require(script.Parent:WaitForChild("WindowKit"))
 local ShopIcons = require(script.Parent:WaitForChild("ShopIcons"))
 local NextGoalPill = require(script.Parent:WaitForChild("NextGoalPill"))
@@ -53,7 +57,7 @@ local MENU_ITEMS = {
 	{ id = "Daily", glyph = "◆", text = "Geschenk", color = UiTheme.COLORS.ACCENT_MAGENTA },
 	{ id = "Style", glyph = "◈", text = "Stil", color = UiTheme.COLORS.ACCENT_AMBER },
 	{ id = "Skills", glyph = "⚡", text = "Skills", color = UiTheme.COLORS.ACCENT_CYAN },
-	{ id = "Invite", glyph = "⇄", text = "Freunde", color = UiTheme.COLORS.ACCENT_DANGER },
+	{ id = "Invite", glyph = "⇄", text = "Freunde", color = Color3.fromRGB(70, 130, 255) },
 }
 
 -- kommt mit jedem Spielstand vom Server
@@ -175,13 +179,13 @@ local function _buildMoneyCard(screenGui: ScreenGui): ()
 		bagText.Text = if ratio >= 1
 			then "VOLL! Verkaufe $" .. _shortNumber(worth)
 			elseif worth > 0 then string.format(
-				"%d/%d kg = $%s",
+				"Tasche %d/%d kg · $%s",
 				math.floor(payload.currentWeight),
 				math.floor(payload.maxWeight),
 				_shortNumber(worth)
 			)
 			else string.format(
-				"Tasche %d / %d",
+				"Tasche %d/%d kg",
 				math.floor(payload.currentWeight),
 				math.floor(payload.maxWeight)
 			)
@@ -224,10 +228,34 @@ local function _buildMenus(screenGui: ScreenGui, openWindow: (string) -> ()): ()
 	row.Position = if touch then UDim2.fromOffset(10, 142) else UDim2.new(0, 10, 1, -64)
 	row.Parent = screenGui
 
-	local shopBtn = _button(row, "StartShopBtn", "⚙ SHOP", UiTheme.COLORS.ACCENT_AMBER)
+	local shopBtn = _button(row, "StartShopBtn", "⇄ SHOP", UiTheme.COLORS.ACCENT_AMBER)
 	local moreBtn = _button(row, "StartMoreBtn", "◆ MEHR", UiTheme.COLORS.ACCENT_CYAN)
 	moreBtn.Position = UDim2.fromOffset(118, 0)
 	moreBtn.Visible = false -- geht nach dem ersten Verkauf auf
+
+	local here = Instance.new("TextLabel")
+	here.Name = "HereBubble"
+	here.AnchorPoint = Vector2.new(0.5, 1)
+	here.Position = if touch then UDim2.fromOffset(65, 236) else UDim2.new(0, 65, 1, -70)
+	here.Size = UDim2.fromOffset(96, 34)
+	here.BackgroundColor3 = UiTheme.COLORS.ACCENT_GOLD
+	here.Font = Enum.Font.FredokaOne
+	here.TextSize = 20
+	here.TextColor3 = UiTheme.COLORS.BG_VOID
+	here.Text = "HIER!"
+	here.Visible = false
+	here.Parent = screenGui
+	Instance.new("UICorner", here).CornerRadius = UDim.new(0, 12)
+	local bounce = Instance.new("UIScale")
+	bounce.Parent = here
+	TweenService:Create(
+		bounce,
+		TweenInfo.new(0.45, Enum.EasingStyle.Sine, Enum.EasingDirection.InOut, -1, true),
+		{ Scale = 1.2 }
+	):Play()
+	Remotes.get("StateSync").OnClientEvent:Connect(function(payload: Remotes.PlayerStatePayload)
+		here.Visible = payload.onboardingStep == 3
+	end)
 
 	-- Mehr: ein Fenster mit sechs grossen Kacheln statt einer Liste ueber dem Bewegungs-Stick
 	local more = UiTheme.createModalShell(
@@ -252,8 +280,43 @@ local function _buildMenus(screenGui: ScreenGui, openWindow: (string) -> ()): ()
 		lockedName.Name = "LockedName"
 		lockedName.TextColor3 = item.color
 		lockedName.Visible = false
+		-- gezeichnetes Schloss oben rechts
+		local lock = Instance.new("Frame")
+		lock.Name = "Lock"
+		lock.BackgroundTransparency = 1
+		lock.Position = UDim2.new(1, -36, 0, 6)
+		lock.Size = UDim2.fromOffset(28, 32)
+		lock.ZIndex = 38
+		lock.Visible = false
+		lock.Parent = btn
+		local shackle = WindowKit.box(lock, UiTheme.COLORS.TEXT_MAIN)
+		shackle.BackgroundTransparency = 1
+		shackle.Position = UDim2.fromOffset(6, 2)
+		shackle.Size = UDim2.fromOffset(16, 20)
+		shackle.ZIndex = 38
+		local ring = Instance.new("UIStroke")
+		ring.Thickness = 3
+		ring.Color = UiTheme.COLORS.ACCENT_GOLD
+		ring.Parent = shackle
+		local box = WindowKit.box(lock, UiTheme.COLORS.ACCENT_GOLD)
+		box.Position = UDim2.fromOffset(2, 14)
+		box.Size = UDim2.fromOffset(24, 18)
+		box.ZIndex = 39
+		local answering = false
 		btn.Activated:Connect(function()
-			if _lockedBy(item.id) then
+			local hint = _lockedBy(item.id)
+			if hint then
+				if not answering then
+					answering = true
+					FeedbackController.playSfx("UI_CLICK")
+					caption.Text = "Noch zu! " .. hint
+					caption.TextColor3 = UiTheme.COLORS.ACCENT_GOLD
+					task.delay(1.6, function()
+						answering = false
+						caption.TextColor3 = UiTheme.COLORS.TEXT_MAIN
+						caption.Text = _lockedBy(item.id) or item.text
+					end)
+				end
 				return
 			end
 			more.setVisible(false)
@@ -293,6 +356,8 @@ local function _buildMenus(screenGui: ScreenGui, openWindow: (string) -> ()): ()
 			-- auch gesperrt steht da, was man bekommt
 			local title = tile:FindFirstChild("LockedName") :: TextLabel
 			title.Visible = hint ~= nil
+			local lock = tile:FindFirstChild("Lock") :: Frame
+			lock.Visible = hint ~= nil
 		end
 		for _, dot in dots do
 			dot.Visible = payload.dailyCanClaim == true and _unlocks.Daily == true

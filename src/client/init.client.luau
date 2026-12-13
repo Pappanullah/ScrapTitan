@@ -91,7 +91,7 @@ end)
 
 print(
 	string.format(
-		"[ScrapTitan/Client] %s v%s — Overhaul 73 (v1.0.0-rc1) — Live-Proof + Retention 100%% bereit.",
+		"[ScrapTitan/Client] %s v%s — Overhaul 77 (v1.0.0-rc1) — Client 100%% bereit.",
 		GameInfo.NAME,
 		GameInfo.VERSION
 	)

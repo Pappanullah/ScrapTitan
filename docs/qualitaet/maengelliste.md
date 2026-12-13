@@ -15,27 +15,27 @@ Beweisstufen A–E siehe Skill. Nummern werden nie neu vergeben.
 | M-0009 | TI-17 | Titan-Einsturz | Nach Ablauf steht wieder 100 %, 10 s später kein sichtbares Ergebnis oder Lohn-Erklärung -> **Abschlussmeldung mit Beute** | S | in Arbeit | B, Meldung da, Beute-Übersicht fehlt, Runde 1 |
 | M-0010 | EM-23 | Schneiden-Knopf | Knopf leuchtet auch, wenn nichts in Reichweite ist -> **gedimmt mit „näher ran“** | S | behoben | B, PC+Handy, Runde 1 |
 | M-0011 | HUD-33 | Handy, Geldkarte und Balken | Taschentext am Handy etwa 10 Pixel hoch -> **mindestens 14** | S | behoben | B, 14 px, Runde 1 |
-| M-0012 | MO-01 | Gießerei | Glutbrocken sind nackte gelbe Würfel -> **Brocken mit Form und Glut** | S | offen | B, Runde 1 |
+| M-0012 | MO-01 | Gießerei | Glutbrocken sind nackte gelbe Würfel -> **Brocken mit Form und Glut** | S | behoben | B, Fels mit Kristallen, Runde 1 |
 | M-0013 | KN-52 | Skills, Neustart | Knopf „Skills zurück $750“ direkt unter Neustart, Bestätigung nicht geprüft -> **Nachfrage** | S | widerlegt | D, WindowKit.confirmClick fragt nach, Runde 1 |
-| M-0014 | KN-13 | Mehr-Fenster | Gesperrte Kacheln ohne Schloss, nur dunkler -> **Schloss-Bild und Fortschritt** | M | offen | B, Runde 1 |
-| M-0015 | KN-41 | Mehr-Fenster | Antippen einer gesperrten Kachel wackelt nur, keine Antwort -> **Erklärung mit Ton** | M | offen | B, Runde 1 |
+| M-0014 | KN-13 | Mehr-Fenster | Gesperrte Kacheln ohne Schloss, nur dunkler -> **Schloss-Bild und Fortschritt** | M | in Arbeit | B, Schloss da, Fortschrittszahl fehlt, Runde 1 |
+| M-0015 | KN-41 | Mehr-Fenster | Antippen einer gesperrten Kachel wackelt nur, keine Antwort -> **Erklärung mit Ton** | M | behoben | B, „Noch zu!“ mit Ton, Runde 1 |
 | M-0016 | KN-14 | Skills | „1 Punkt“ sieht bei 0 Punkten antippbar aus -> **gesperrter Zustand** | M | behoben | B, Fenster Skills, Runde 1 |
 | M-0017 | KN-38 | Skills | „später“ sagt nicht, was fehlt -> **„erst Flinke Säge“** | M | behoben | B, Fenster Skills, Runde 1 |
 | M-0018 | TX-21 | Skills | „Punkte: 0“ ohne Hinweis, woher Punkte kommen -> **„Titan besiegen = Punkt“** | M | behoben | B, Fenster Skills, Runde 1 |
 | M-0019 | HUD-34 | Stil, Neustart | Zahlen ohne Trennzeichen ($15000, $4776) -> **15.000** | M | in Arbeit | B, ab 10.000 kurz; darunter noch ohne Punkt, Runde 1 |
 | M-0020 | TX-07 | Katapult | „Rueckkehr-Katapult“ -> **„Rückkehr-Katapult“** | M | behoben | B, Prompt-Wert, Runde 1 |
-| M-0021 | TX-05 | Dock-Aufforderungen | „HYPE / SALUTE“, „Prestige-Showcase“ gemischt englisch -> **deutsch** | M | offen | D, Runde 1 |
-| M-0022 | TX-05 | Alte Fenster | Titel wie „TITAN CRATE — ROULETTE“, „SOCIAL — TRADING“, „WEEKLY CONTRACTS“ -> **deutsch oder Fenster entfernen (Erreichbarkeit noch prüfen)** | M | offen | D, Runde 1 |
+| M-0021 | TX-05 | Dock-Aufforderungen | „HYPE / SALUTE“, „Prestige-Showcase“ gemischt englisch -> **deutsch** | M | behoben | B, Aufforderungen im Spiel, Runde 1 |
+| M-0022 | TX-05 | Alte Fenster | Titel wie „TITAN CRATE — ROULETTE“, „SOCIAL — TRADING“, „WEEKLY CONTRACTS“ -> **deutsch oder Fenster entfernen (Erreichbarkeit noch prüfen)** | M | behoben | B, Fensternamen, Runde 1 |
 | M-0023 | ST-56 | Fenster-System | Alte und neue Fenster werden beide gebaut (ui/*Modal und ui/hud/*Window) -> **alte entfernen** | M | offen | D, Runde 1 |
-| M-0024 | FE-04 | alle Fenster | Tippen neben das Fenster schließt nicht -> **schließt** | M | offen | D, Runde 1 |
-| M-0025 | FE-05 | alle Fenster | Gamepad B schließt nicht -> **schließt** | M | offen | D, Runde 1 |
-| M-0026 | TX-20 | Geschenk | „Geschenk 4:52“ oben und Kachel „Geschenk – morgen“ sind zwei Dinge mit einem Namen -> **„Spielzeit-Bonus“** | M | offen | B, Runde 1 |
-| M-0027 | HUD-49 | Geschenk-Uhr | Uhr steht nach 60 s Stillstand, ohne „Pause“ zu zeigen -> **„Lauf los!“** | M | offen | B, Runde 1 |
+| M-0024 | FE-04 | alle Fenster | Tippen neben das Fenster schließt nicht -> **schließt** | M | behoben | B, Klick daneben schließt, Runde 1 |
+| M-0025 | FE-05 | alle Fenster | Gamepad B schließt nicht -> **schließt** | M | behoben | B, Gamepad-Taste in Studio, Runde 1 |
+| M-0026 | TX-20 | Geschenk | „Geschenk 4:52“ oben und Kachel „Geschenk – morgen“ sind zwei Dinge mit einem Namen -> **„Spielzeit-Bonus“** | M | behoben | B, heißt Bonus, Runde 1 |
+| M-0027 | HUD-49 | Geschenk-Uhr | Uhr steht nach 60 s Stillstand, ohne „Pause“ zu zeigen -> **„Lauf los!“** | M | behoben | B, „lauf los!“ nach 70 s, Runde 1 |
 | M-0028 | HUD-11 | Handy, Start | Geschenk-Feld liegt über dem Verkaufsschild -> **Platz ohne Verdeckung** | M | offen | B, Runde 1 |
-| M-0029 | SY-15 | HUD | Zahnrad steht für SHOP und für Einstellungen -> **Shop bekommt eigenes Bild** | M | offen | B, Runde 1 |
+| M-0029 | SY-15 | HUD | Zahnrad steht für SHOP und für Einstellungen -> **Shop bekommt eigenes Bild** | M | behoben | B, Tauschzeichen, Runde 1 |
 | M-0030 | SY-15 | Skills, Sammlung, Aufgaben | Fast gleiche Blumen/Sonnen für Skills, Sammlung, Volltreffer, „Besiege Titan“ -> **vier verschiedene Formen** | M | offen | B, Runde 1 |
 | M-0031 | SY-01 | HUD | Schriftzeichen ⚙ ◆ ★ als Symbole -> **Bild-Symbole (Erlaubnis E3)** | M | offen | B, Runde 1 |
-| M-0032 | KN-49 | Aufgaben | „Läuft“ sieht wie Knopf aus und tut nichts -> **flache Statuszeile** | M | offen | B, Runde 1 |
+| M-0032 | KN-49 | Aufgaben | „Läuft“ sieht wie Knopf aus und tut nichts -> **flache Statuszeile** | M | behoben | B, flache Zeile, Runde 1 |
 | M-0033 | SY-22 | Stil | Farbkästen statt Vorschau des Docks -> **Bild des Docks in der Farbe** | M | offen | B, Runde 1 |
 | M-0034 | FE-07 | Sammlung | Zweite Kachelreihe unten halb abgeschnitten -> **ganze Reihen** | M | offen | B, Runde 1 |
 | M-0035 | SY-19 | Sammlung | Nur „?“ ohne Umrisse -> **Schattenbild je Teil** | M | offen | B, Runde 1 |
@@ -66,14 +66,14 @@ Beweisstufen A–E siehe Skill. Nummern werden nie neu vergeben.
 | M-0060 | GR-07 | Verkaufsstand | Verkaufswanne leuchtet grün-cyan, Figur geht darin unter -> **matter** | M | offen | B, Runde 1 |
 | M-0061 | WE-30 | Verkaufsstand | Kamera hängt im Dach und in den Pfosten -> **Dach höher, Pfosten durchsichtig** | M | offen | B, Runde 1 |
 | M-0062 | TX-29 | Schrotthafen | Ortsschild „Hafenkran“ wird vom Laternenpfahl zerschnitten -> **Schild vor den Pfahl** | M | offen | B, Runde 1 |
-| M-0063 | EM-42 | Nach erstem Verkauf | „KAUF EIN UPGRADE IM SHOP“ ohne Pfeil auf den SHOP-Knopf -> **Knopf blinkt mit Pfeil** | M | offen | B, Runde 1 |
+| M-0063 | EM-42 | Nach erstem Verkauf | „KAUF EIN UPGRADE IM SHOP“ ohne Pfeil auf den SHOP-Knopf -> **Knopf blinkt mit Pfeil** | M | behoben | B, „HIER!“-Blase statt Pfeil, Runde 1 |
 | M-0064 | HUD-24 | HUD | Vier verschiedene Feldstile (Geld, Ziel, Geschenk, Hitze) -> **ein Stil** | M | offen | B, Runde 1 |
 | M-0065 | EM-22 | Schneiden-Knopf | Nur Wort, kein Bild -> **Sägenbild** | M | offen | B, Runde 1 |
 | M-0066 | TX-08 | Docks | 48 Aufforderungen „Sockel (Leer)“, „Bonus-Sockel 4 (Tycoon-Skill)“ -> **erst zeigen, wenn man einen Kern trägt** | M | offen | D, Runde 1 |
-| M-0067 | HUD-29 | Mehr-Fenster | „Freunde“ ist rot wie Gefahr/Schließen -> **andere Farbe** | M | offen | B, Runde 1 |
+| M-0067 | HUD-29 | Mehr-Fenster | „Freunde“ ist rot wie Gefahr/Schließen -> **andere Farbe** | M | behoben | B, blau, Runde 1 |
 | M-0068 | FE-10 | Code-Reiter, Neustart | Sieht wie ein Formular aus, viel leere Fläche -> **Bild und große Belohnung** | M | offen | B, Runde 1 |
 | M-0069 | TO-14 | Musik | Nur zwei Musikstücke (ruhig/Kampf), keine je Gebiet -> **je Gebiet eines** | M | offen | D, Runde 1 |
-| M-0070 | SG-33 | Gamepad | Schneiden nur auf Taste E/R und Knopf, keine Gamepad-Taste -> **R2** | M | offen | D, Runde 1 |
+| M-0070 | SG-33 | Gamepad | Schneiden nur auf Taste E/R und Knopf, keine Gamepad-Taste -> **R2** | M | behoben | B, R2 reagiert; echtes Gamepad ungeprüft, Runde 1 |
 | M-0071 | ZG-21 | Gamepad | Keine Auswahl-Steuerung für Fenster -> **sichtbare Auswahl** | M | offen | D, Runde 1 |
 | M-0072 | LE-03 | PC in Studio | 44 Bilder/s beim Stehen am Verkauf (6196 Teile, 93 Billboard-, 77 Flächenschilder, 47 Lichter) -> **mindestens 60** | M | offen | C, Runde 1 |
 | M-0073 | WI-01 | Wirtschaft | Keine gemessene Tabelle $/Minute trotz Regen, Schmelze, Team-Ziel, Paketen, Schrauben -> **messen** | M | offen | D, Runde 1 |
@@ -84,7 +84,7 @@ Beweisstufen A–E siehe Skill. Nummern werden nie neu vergeben.
 | M-0078 | WE-54 | Gießerei | Keine Figur, Maschine oder Tier, das arbeitet -> **Kräne, Arbeiter-Roboter** | M | offen | B, Runde 1 |
 | M-0079 | HUD-35 | Geldkarte und Fenster | Zwei Zahlenformate („Tsd.“ oben, roh in Fenstern) -> **eines** | K | offen | D, Runde 1 |
 | M-0080 | TX-02 | Zielzeile, Meldungen, Menü | „Upgrade“, „Tutorial“, „Skills“ -> **Kinderwörter** | K | offen | B, Runde 1 |
-| M-0081 | TX-24 | Taschenbalken | Wechselt von „Tasche 0/33“ zu „29/33 kg = $94“ -> **eine Schreibweise** | K | offen | B, Runde 1 |
+| M-0081 | TX-24 | Taschenbalken | Wechselt von „Tasche 0/33“ zu „29/33 kg = $94“ -> **eine Schreibweise** | K | behoben | B, eine Schreibweise, Runde 1 |
 | M-0082 | WE-09 | Start | Schild „SCHMIEDE“ überdeckt das Team-Ziel-Schild -> **versetzen** | K | offen | B, Runde 1 |
 | M-0083 | MO-27 | Gießerei | Große flache Scheiben mit Loch, unklar was sie sind -> **erkennbares Ding** | K | offen | B, Runde 1 |
 | M-0084 | MO-03 | Himmel und Schlote | Wolken und Rauch sind gestapelte weiße Kugeln -> **weiche Formen** | K | offen | B, Runde 1 |
@@ -98,10 +98,10 @@ Beweisstufen A–E siehe Skill. Nummern werden nie neu vergeben.
 | M-0092 | TX-01 | Optionen | „Ruhige Bilder“, „Wackeln“, „Sparmodus“ unklar -> **mit kleinem Bild erklären** | K | offen | B, Runde 1 |
 | M-0093 | ZG-09 | Töne | Ton-Liste mit Auslösern fehlt -> **Liste für Nutzer-Test** | K | offen | D, Runde 1 |
 | M-0094 | ST-07 | Konsole | Versions-Banner und Analyse-Zeilen im Normalbetrieb -> **aus** | K | offen | B, Runde 1 |
-| M-0095 | TX-08 | Konsole | Server meldet „Overhaul 72“, Client „Overhaul 73“ -> **eine Version** | K | offen | B, Runde 1 |
+| M-0095 | TX-08 | Konsole | Server meldet „Overhaul 72“, Client „Overhaul 73“ -> **eine Version** | K | behoben | B, Konsole, Runde 1 |
 | M-0096 | AN-01 | Drohnen-Station | Station zeigt keine Drohne (in Runde davor gesehen) -> **Drohne kreist** | K | offen | B, Runde 1 |
 | M-0097 | MO-05 | Gold-Titan | Kuppel fast ohne Details (in Runde davor gesehen) -> **Nieten und Fenster** | K | offen | B, Runde 1 |
 | M-0098 | TX-01 | Geldkarte | Beim Schneiden tröpfelt Geld ($2, $6) ohne sichtbaren Grund -> **kleine Münze an der Stelle** | K | offen | B, Runde 1 |
 | M-0099 | SY-04 | Mehr-Fenster | Grünes Zeichen auf grüner, gelbes auf gelber Kachel -> **heller Kreis dahinter** | K | offen | B, Runde 1 |
-| M-0100 | TX-02 | Bossbalken | „MK-I“ versteht kein Kind -> **„Stufe 1“** | K | offen | B, Runde 1 |
+| M-0100 | TX-02 | Bossbalken | „MK-I“ versteht kein Kind -> **„Stufe 1“** | K | behoben | B, „Stufe 1“, Runde 1 |
 | M-0101 | HUD-11 | Titanwechsel | Drei Meldungen stapeln sich gleichzeitig (Schild, Luftschiff-Paket, neuer Titan) und verdecken die Mitte -> **höchstens eine große Meldung** | M | offen | B, Runde 1 |

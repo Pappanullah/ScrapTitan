@@ -102,6 +102,17 @@ Translations.EXACT = {
 	["Sammler"] = "Collector",
 	["Du schneidest schneller"] = "You cut faster",
 	["noch nicht"] = "not yet",
+	["★ Bonus: lauf los!"] = "★ Bonus: start moving!",
+	["HIER!"] = "HERE!",
+	["Pokale ansehen"] = "View trophies",
+	["★ Bejubeln"] = "★ Cheer",
+	["Buch ansehen"] = "Open book",
+	["POKALE"] = "TROPHIES",
+	["GLÜCKSRAD"] = "LUCKY SPIN",
+	["TAUSCH & TEAM"] = "TRADE & TEAM",
+	["PASS & SCHMIEDE"] = "PASS & FORGE",
+	["WOCHEN-AUFTRÄGE"] = "WEEKLY CONTRACTS",
+	["⚡ SCHNELLREISE"] = "⚡ FAST TRAVEL",
 	["fehlt 1 Punkt"] = "need 1 point",
 	["Punkte: 0 – hol einen Titan-Kern!"] = "Points: 0 – grab a titan core!",
 	["Zeit um! Ein neuer Titan ist da."] = "Time's up! A new titan is here.",
@@ -224,7 +235,9 @@ Translations.PARTS = {
 
 -- Lua-Muster fuer Texte mit Zahlen oder Namen
 Translations.PATTERNS = {
-	{ "^Tasche (%d+) / (%d+)$", "Bag %1 / %2" },
+	{ "^Tasche (%d+)/(%d+) kg$", "Bag %1/%2 kg" },
+	{ "^Tasche (%d+)/(%d+) kg · %$(.+)$", "Bag %1/%2 kg · $%3" },
+	{ "^Noch zu! (.+)$", "Locked! %1" },
 	{ "^Stufe (.+)$", "Level %1" },
 	{ "^Tag (%d+)$", "Day %1" },
 	{ "^(%d+)x Kiste$", "%1x Crate" },

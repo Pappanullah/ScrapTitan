@@ -5,6 +5,7 @@ local Lighting = game:GetService("Lighting")
 local Players = game:GetService("Players")
 local RunService = game:GetService("RunService")
 local TweenService = game:GetService("TweenService")
+local UserInputService = game:GetService("UserInputService")
 local FeatureFlags = require(
 	game:GetService("ReplicatedStorage")
 		:WaitForChild("Shared")
@@ -711,6 +712,30 @@ function UiTheme.createModalShell(
 
 	closeBtn.Activated:Connect(function()
 		setVisible(false)
+	end)
+
+	-- neben das Fenster tippen schliesst es
+	backdrop.InputBegan:Connect(function(input: InputObject)
+		if
+			input.UserInputType ~= Enum.UserInputType.MouseButton1
+			and input.UserInputType ~= Enum.UserInputType.Touch
+		then
+			return
+		end
+		local from, extent = root.AbsolutePosition, root.AbsoluteSize
+		local at = input.Position
+		if at.X < from.X or at.Y < from.Y or at.X > from.X + extent.X or at.Y > from.Y + extent.Y then
+			setVisible(false)
+		end
+	end)
+
+	local backKey = UserInputService.InputBegan:Connect(function(input: InputObject)
+		if input.KeyCode == Enum.KeyCode.ButtonB and backdrop.Visible then
+			setVisible(false)
+		end
+	end)
+	backdrop.Destroying:Once(function()
+		backKey:Disconnect()
 	end)
 
 	return {

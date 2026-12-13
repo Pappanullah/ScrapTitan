@@ -115,7 +115,7 @@ function FastTravelModal.create(parent: Instance)
 
 	local shell = UiTheme.createModalShell(
 		parent,
-		"⚡ SCHNELLREISE // ZONE MAP",
+		"⚡ SCHNELLREISE",
 		UiTheme.COLORS.ACCENT_CYAN,
 		UDim2.fromOffset(760, 422)
 	)

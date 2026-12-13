@@ -72,13 +72,48 @@ local function _pad(parent: Instance, at: Vector3, text: string, onTouch: (Playe
 	end)
 end
 
+local ROCK = Color3.fromRGB(112, 84, 96)
+
+-- Gesteinsstueck oder Kristall, haengt am Brocken und wandert mit
+local function _shard(root: Part, size: Vector3, offset: CFrame, color: Color3, glows: boolean): ()
+	local shard = Instance.new("Part")
+	shard.Name = "Shard"
+	shard.Size = size
+	shard.Color = color
+	shard.Material = if glows then Enum.Material.Neon else Enum.Material.Slate
+	shard.CFrame = root.CFrame * offset
+	shard.Anchored = false
+	shard.Massless = true
+	shard.CanCollide = false
+	shard.CanQuery = false
+	shard.CanTouch = false
+	shard.CastShadow = false
+	shard:SetAttribute("KeepColor", true)
+	local weld = Instance.new("WeldConstraint")
+	weld.Part0 = root
+	weld.Part1 = shard
+	weld.Parent = shard
+	shard.Parent = root
+end
+
 local function _spawnOre(position: Vector3): ()
 	local part = Instance.new("Part")
-	part.Size = Vector3.new(2.4, 2, 2.2)
-	part.Color = LAVA
-	part.Material = Enum.Material.Neon
-	part.CFrame = CFrame.new(position + Vector3.new(0, 1.5, 0))
-		* CFrame.Angles(0.4, math.random() * 6, 0.3)
+	part.Size = Vector3.new(2.1, 1.5, 1.9)
+	part.Color = ROCK
+	part.Material = Enum.Material.Slate
+	part:SetAttribute("KeepColor", true)
+	part.CFrame = CFrame.new(position + Vector3.new(0, 1.2, 0))
+		* CFrame.Angles(0, math.random() * 6, 0)
+	_shard(part, Vector3.new(1.7, 1.3, 1.6), CFrame.Angles(0.7, 0.8, 0.4), ROCK, false)
+	_shard(part, Vector3.new(1.4, 1.1, 1.5), CFrame.new(0.7, -0.2, 0.3) * CFrame.Angles(0.3, 0.5, 0.9), ROCK, false)
+	_shard(part, Vector3.new(0.55, 1.9, 0.55), CFrame.new(-0.3, 0.9, 0.1) * CFrame.Angles(0.2, 0.8, 0.35), LAVA, true)
+	_shard(part, Vector3.new(0.45, 1.4, 0.45), CFrame.new(0.55, 0.7, -0.35) * CFrame.Angles(-0.5, 0.2, -0.5), GLOW, true)
+	_shard(part, Vector3.new(0.35, 1.1, 0.35), CFrame.new(0.15, 0.7, 0.65) * CFrame.Angles(0.7, 0, -0.2), LAVA, true)
+	local light = Instance.new("PointLight")
+	light.Color = LAVA
+	light.Range = 7
+	light.Brightness = 1.2
+	light.Parent = part
 	CarryService.registerDrop(part, {
 		id = HttpService:GenerateGUID(false),
 		name = "Glutbrocken",

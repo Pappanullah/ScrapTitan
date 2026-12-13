@@ -200,7 +200,15 @@ function QuestWindow.create(parent: Instance)
 			card.button.Text = if claimed
 				then "✓ Fertig"
 				elseif ready then "Abholen!"
-				else "Läuft"
+				else "noch nicht"
+			card.button.BackgroundTransparency = if ready or claimed then 0 else 1
+			for _, part in card.button:GetDescendants() do
+				if part:IsA("UIStroke") then
+					part.Enabled = ready or claimed
+				elseif part:IsA("Frame") then
+					part.Visible = ready or claimed
+				end
+			end
 			card.button.BackgroundColor3 = if ready
 				then UiTheme.COLORS.ACCENT_SUCCESS
 				else UiTheme.COLORS.BG_ELEVATED

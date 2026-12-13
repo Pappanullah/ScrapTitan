@@ -60,7 +60,7 @@ end
 function TradeModal.create(parent: Instance)
 	local shell = UiTheme.createModalShell(
 		parent,
-		"SOCIAL — TRADING & 3-SPIELER-CREWS",
+		"TAUSCH & TEAM",
 		UiTheme.COLORS.ACCENT_CYAN,
 		UDim2.fromOffset(740, 480)
 	)

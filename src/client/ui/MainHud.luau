@@ -2814,7 +2814,7 @@ function MainHud.init(
 	-- Weekly Contracts Modal ("WEEKLY CONTRACTS — BAZAAR AUFTRÄGE")
 	local contractsShell = UiTheme.createModalShell(
 		screenGui,
-		"WEEKLY CONTRACTS — BAZAAR AUFTRÄGE",
+		"WOCHEN-AUFTRÄGE",
 		UiTheme.COLORS.OCHRE,
 		UDim2.fromOffset(620, 456)
 	)
@@ -3226,7 +3226,7 @@ function MainHud.init(
 
 	local inspectShowcaseShell = UiTheme.createModalShell(
 		screenGui,
-		"DOCK-PRESTIGE-SHOWCASE",
+		"POKALE",
 		UiTheme.COLORS.OCHRE,
 		UDim2.fromOffset(580, 408)
 	)
@@ -7108,6 +7108,10 @@ function MainHud.init(
 			_applySynergyOverdriveUntil(nil)
 		end
 
+		local shownName = payload.titanName
+		for _, pair in { { "MK%-III", "Stufe 3" }, { "MK%-II", "Stufe 2" }, { "MK%-I", "Stufe 1" } } do
+			shownName = (string.gsub(shownName, pair[1], pair[2]))
+		end
 		if payload.active then
 			TweenService:Create(
 				titanBarFill,
@@ -7118,18 +7122,18 @@ function MainHud.init(
 				titanLabel.Text = string.format(
 					"Neuer Titan in %d s (%s)",
 					payload.collapseCountdown,
-					payload.titanName
+					shownName
 				)
 				titanLabel.TextColor3 = UiTheme.COLORS.TEXT_MAIN
 				titanBarFill.BackgroundColor3 = UiTheme.COLORS.RED
 			elseif payload.coreExposed then
-				titanLabel.Text = string.format("KERN OFFEN! %s", payload.titanName)
+				titanLabel.Text = string.format("KERN OFFEN! %s", shownName)
 				titanLabel.TextColor3 = UiTheme.COLORS.CYAN
 				titanBarFill.BackgroundColor3 = UiTheme.COLORS.CYAN
 			else
 				-- ohne Klassen-Text: sonst wird der Name oben abgeschnitten
 				titanLabel.Text =
-					string.format("%s — %d%%", payload.titanName, payload.integrityPercent)
+					string.format("%s — %d%%", shownName, payload.integrityPercent)
 				titanLabel.TextColor3 = UiTheme.COLORS.TEXT_MAIN
 				titanBarFill.BackgroundColor3 = UiTheme.COLORS.OCHRE
 			end

@@ -23,7 +23,7 @@ local TIER_COLORS: { [string]: Color3 } = {
 function CrateRouletteModal.create(parent: Instance)
 	local shell = UiTheme.createModalShell(
 		parent,
-		"TITAN CRATE — ROULETTE",
+		"GLÜCKSRAD",
 		UiTheme.COLORS.ACCENT_MAGENTA,
 		UDim2.fromOffset(680, 418)
 	)

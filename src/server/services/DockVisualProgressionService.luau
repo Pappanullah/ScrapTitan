@@ -821,7 +821,7 @@ local function _performHype(
 
 	local label = _playerHypeLabels[owner]
 	if label and label.Parent then
-		label.Text = string.format("★ HYPES: %d", nextCount)
+		label.Text = string.format("★ JUBEL: %d", nextCount)
 	end
 
 	_fireHangarHypeFx(owner, triggerPlayer, dockIndex, position, nextCount)
@@ -985,7 +985,7 @@ local function _buildShowcaseTerminal(
 		"HypeCountLabel",
 		UDim2.fromScale(0.06, 0.8),
 		UDim2.fromScale(0.88, 0.16),
-		string.format("★ HYPES: %d", hypeCount),
+		string.format("★ JUBEL: %d", hypeCount),
 		Color3.fromRGB(255, 208, 64),
 		Enum.Font.GothamBlack
 	)
@@ -999,7 +999,7 @@ local function _buildShowcaseTerminal(
 
 	local prompt = Instance.new("ProximityPrompt")
 	prompt.Name = "HangarHypePrompt"
-	prompt.ActionText = "★ HYPE / SALUTE"
+	prompt.ActionText = "★ Bejubeln"
 	prompt.ObjectText = string.format("%s · TIER %d/4", owner.DisplayName, tier)
 	prompt.HoldDuration = 0
 	prompt.MaxActivationDistance = 12
@@ -1185,7 +1185,7 @@ function DockVisualProgressionService.triggerHypeForTest(player: Player): number
 			local gui = if screen then screen:FindFirstChild("HangarShowcaseGui") else nil
 			local lbl = if gui then gui:FindFirstChild("HypeCountLabel", true) else nil
 			if lbl and lbl:IsA("TextLabel") then
-				lbl.Text = string.format("★ HYPES: %d", count)
+				lbl.Text = string.format("★ JUBEL: %d", count)
 			end
 		end
 	end
