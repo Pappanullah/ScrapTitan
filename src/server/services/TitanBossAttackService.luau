@@ -10,6 +10,7 @@ local FeatureFlags = require(Shared:WaitForChild("config"):WaitForChild("Feature
 local TitanConfig = require(Shared:WaitForChild("config"):WaitForChild("TitanConfig"))
 local Remotes = require(Shared:WaitForChild("network"):WaitForChild("Remotes"))
 
+local PlayerDataService = require(script.Parent:WaitForChild("PlayerDataService"))
 local TitanSpawnerService = require(script.Parent:WaitForChild("TitanSpawnerService"))
 local WorldBuilderService = require(script.Parent:WaitForChild("WorldBuilderService"))
 
@@ -41,6 +42,8 @@ local ATTACK_KINDS: { AttackKind } = {
 }
 
 local TELEGRAPH_DURATION = 1.8
+local JUMP_GRACE_BEFORE = 0.4
+local JUMP_GRACE_AFTER = 0.3
 local ENDGAME_TELEGRAPH_DURATION = 2.6
 local ENDGAME_COUNTER_BUFF_DURATION = 8.0
 -- nur die Sandarena (Radius 44): Verkauf und Stationen bleiben sicher
@@ -207,6 +210,37 @@ local function _flatDirection(fromPos: Vector3, toPos: Vector3): Vector3
 	return Vector3.new(1, 0, 0)
 end
 
+-- so hoch muss man beim Einschlag sein, um dem Angriff zu entgehen
+local DODGE_HEIGHT: { [string]: number } = { SeismicSlam = 6.5, LaserSweep = 7 }
+local DODGE_REWARD = 15
+
+-- Wer rechtzeitig springt, bekommt sofort eine kleine Belohnung
+local function _rewardDodge(
+	kind: string,
+	targets: { PitPlayer },
+	origin: Vector3,
+	peaks: { [BasePart]: number }
+): ()
+	local height = DODGE_HEIGHT[kind]
+	if kind == "MoltenSlagSlam" then
+		height = origin.Y + 6
+	end
+	if not height then
+		return
+	end
+	for _, entry in targets do
+		-- nur die Hoehe zaehlt: den Bodenkontakt meldet der Client dem Server nicht zuverlaessig
+		if (peaks[entry.hrp] or entry.hrp.Position.Y) > height then
+			PlayerDataService.addCash(entry.player, DODGE_REWARD)
+			PlayerDataService.sync(entry.player)
+			Remotes.get("ActionFeed"):FireClient(entry.player, {
+				text = string.format("★ Ausgewichen! +$%d", DODGE_REWARD),
+				color = Color3.fromRGB(110, 255, 145),
+			})
+		end
+	end
+end
+
 local function _executeAttack(kind: AttackKind, pitPlayers: { PitPlayer }, aliveCannons: number): ()
 	local origin = TitanConfig.PIT_CENTER + Vector3.new(0, 1.5, 0)
 	local targetPos = TitanConfig.PIT_CENTER
@@ -365,7 +399,20 @@ local function _executeAttack(kind: AttackKind, pitPlayers: { PitPlayer }, alive
 		_fireAnimEvent("MagnetPulse", telegraphDuration, 1.3, nil)
 	end
 
-	task.wait(telegraphDuration)
+	-- hoechster Punkt kurz vor und nach dem Einschlag: der Server sieht Spruenge etwas verspaetet
+	local peaks: { [BasePart]: number } = {}
+	if isEndgameAttack then
+		task.wait(telegraphDuration)
+	else
+		task.wait(telegraphDuration - JUMP_GRACE_BEFORE)
+		local untilTime = os.clock() + JUMP_GRACE_BEFORE + JUMP_GRACE_AFTER
+		while os.clock() < untilTime do
+			for _, entry in _getAlivePlayersNear(TitanConfig.PIT_CENTER, 80) do
+				peaks[entry.hrp] = math.max(peaks[entry.hrp] or 0, entry.hrp.Position.Y)
+			end
+			task.wait()
+		end
+	end
 
 	if isEndgameAttack then
 		if _activeEndgameToken ~= endgameToken or _endgameDisrupted then
@@ -421,6 +468,7 @@ local function _executeAttack(kind: AttackKind, pitPlayers: { PitPlayer }, alive
 	end
 
 	local targets = _getAlivePlayersNear(targetPos, radius)
+	_rewardDodge(kind, targets, origin, peaks)
 	local pulseDirSign = if math.random() < 0.5 then 1 else -1
 
 	for _, entry in ipairs(targets) do
@@ -428,7 +476,7 @@ local function _executeAttack(kind: AttackKind, pitPlayers: { PitPlayer }, alive
 		local humanoid = entry.humanoid
 
 		if kind == "SeismicSlam" then
-			if hrp.Position.Y <= 6.5 then
+			if (peaks[hrp] or hrp.Position.Y) <= 6.5 then
 				humanoid:TakeDamage(22 * _beginnerEase())
 				hrp.AssemblyLinearVelocity =
 					Vector3.new(hrp.AssemblyLinearVelocity.X, 32, hrp.AssemblyLinearVelocity.Z)
@@ -442,7 +490,7 @@ local function _executeAttack(kind: AttackKind, pitPlayers: { PitPlayer }, alive
 			local dir = _flatDirection(TitanConfig.PIT_CENTER, hrp.Position) * pulseDirSign
 			hrp.AssemblyLinearVelocity = dir * 42 + Vector3.new(0, 18, 0)
 		elseif kind == "LaserSweep" then
-			if hrp.Position.Y <= 7.0 then
+			if (peaks[hrp] or hrp.Position.Y) <= 7.0 then
 				humanoid:TakeDamage(24 * _beginnerEase())
 				local pushDir = _flatDirection(TitanConfig.PIT_CENTER, hrp.Position)
 				hrp.AssemblyLinearVelocity = pushDir * 36 + Vector3.new(0, 18, 0)
@@ -460,7 +508,7 @@ local function _executeAttack(kind: AttackKind, pitPlayers: { PitPlayer }, alive
 				hrp.AssemblyLinearVelocity = sweepDir * 40 + Vector3.new(0, 20, 0)
 			end
 		elseif kind == "MoltenSlagSlam" then
-			if hrp.Position.Y < origin.Y + 6 then
+			if (peaks[hrp] or hrp.Position.Y) < origin.Y + 6 then
 				humanoid:TakeDamage(28 * _beginnerEase())
 				local slamDir = _flatDirection(origin, hrp.Position)
 				hrp.AssemblyLinearVelocity = slamDir * 38 + Vector3.new(0, 28, 0)

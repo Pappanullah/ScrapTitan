@@ -59,7 +59,21 @@ function AnnounceBanner.init(): ()
 		if type(payload) ~= "table" or type(payload.text) ~= "string" then
 			return
 		end
-		if string.sub(payload.text, 1, #"★") ~= "★" then
+		local text = payload.text
+		local seconds = SECONDS
+		if string.find(text, "TITAN:", 1, true) then
+			-- Angriffswarnung in zwei Woertern, nur fuer Spieler nahe am Titan
+			local character = Players.LocalPlayer.Character
+			local root = character and character:FindFirstChild("HumanoidRootPart")
+			if not root or not root:IsA("BasePart") or root.Position.Magnitude > 58 then
+				return
+			end
+			local jump = string.find(text, "Spring", 1, true)
+				or string.find(text, "SPRING", 1, true)
+				or string.find(text, "SLAM", 1, true)
+			text = if jump then "⚡ SPRING!" else "⚡ LAUF WEG!"
+			seconds = 1.8
+		elseif string.sub(text, 1, #"★") ~= "★" then
 			return
 		end
 		local color = if typeof(payload.color) == "Color3"
@@ -67,13 +81,13 @@ function AnnounceBanner.init(): ()
 			else Color3.fromRGB(255, 215, 70)
 		shown += 1
 		local token = shown
-		label.Text = payload.text
+		label.Text = text
 		label.TextColor3 = color
 		outline.Color = color
 		label.Visible = true
 		scale.Scale = 0.6
 		TweenService:Create(scale, TweenInfo.new(0.35, Enum.EasingStyle.Back), { Scale = 1 }):Play()
-		task.delay(SECONDS, function()
+		task.delay(seconds, function()
 			if token == shown then
 				label.Visible = false
 			end

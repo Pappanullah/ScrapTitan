@@ -134,3 +134,7 @@ Auftrag: `docs/AUFTRAG_GROSSAUSBAU.md`. Zweig: `overhaul-77`. Stapel: `docs/GROS
 
 ## Runde 19
 - Wiese mit Grasbuescheln und Blumen; Wege, Arena, Stationen frei
+
+## Runde 20
+- Angriffswarnung als grosses Banner (SPRING / LAUF WEG), vorher unsichtbar
+- Ausweichen belohnt (+$15); Sprung zaehlt 0,4 s vor bis 0,3 s nach dem Einschlag
