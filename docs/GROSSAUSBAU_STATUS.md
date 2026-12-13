@@ -170,3 +170,8 @@ Auftrag: `docs/AUFTRAG_GROSSAUSBAU.md`. Zweig: `overhaul-77`. Stapel: `docs/GROS
 - "Tasche voll" nennt in der Giesserei den Ofen; Ausbruch hat einen Knall (nicht gehört).
 - Geprüft: alle 10 eingesammelt (+2700 für die letzten 7), kein Doppelzahlen, Reiter per Klick am PC, Schraube im Handy-Format gesehen, Kampftest ok.
 - Offen: Speichern über Neustart nicht prüfbar (Studio ohne Datenzugriff); Reiter SUCHE nicht in Handy-Ansicht gesehen.
+
+## Runde 28: Server-Ziel
+- Tafel am Start "TEAM-ZIEL x/30 Teile"; voll: +$150 fuer alle und Goldregen, naechstes Ziel +10 (bis 80). Gilt je Server, nicht gespeichert.
+- Geprueft: Titan-Schnitte zaehlen, Belohnung und Regen ausgeloest, Tafel im Handy-Format gesehen, Kampftest ok, 0 Fehler. Nicht mit zwei Spielern.
+- Offen: beim Titan-Sieg/Kampftest stapeln sich viele Meldungen uebereinander; "TITAN MVP ... 0% DMG! +$0" pruefen.

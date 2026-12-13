@@ -18,6 +18,7 @@ local Remotes = require(Shared:WaitForChild("network"):WaitForChild("Remotes"))
 local PlayerDataService = require(script.Parent:WaitForChild("PlayerDataService"))
 local QuestService = require(script.Parent:WaitForChild("QuestService"))
 local CarryService = require(script.Parent:WaitForChild("CarryService"))
+local TeamGoalService = require(script.Parent:WaitForChild("TeamGoalService"))
 local ContractService = require(script.Parent:WaitForChild("ContractService"))
 local CoopExtractionService = require(script.Parent:WaitForChild("CoopExtractionService"))
 local CoreAlarmService = require(script.Parent:WaitForChild("CoreAlarmService"))
@@ -1608,6 +1609,7 @@ function TitanSpawnerService.damagePart(
 				AssetRegistry.attachVisualToPart(assetName, part, { color = mut.color })
 			end
 			CarryService.registerDrop(part, dropItem)
+			TeamGoalService.record()
 			Remotes.get("PartBurst"):FireAllClients({
 				position = partWorldPos,
 				color = _currentClass.accentColor,

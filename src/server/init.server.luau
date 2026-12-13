@@ -51,6 +51,7 @@ local ScrapSprinterService = require(ServicesFolder:WaitForChild("ScrapSprinterS
 local ScrapRainService = require(ServicesFolder:WaitForChild("ScrapRainService"))
 local FoundryService = require(ServicesFolder:WaitForChild("FoundryService"))
 local GoldScrewService = require(ServicesFolder:WaitForChild("GoldScrewService"))
+local TeamGoalService = require(ServicesFolder:WaitForChild("TeamGoalService"))
 local DockTrophyService = require(ServicesFolder:WaitForChild("DockTrophyService"))
 local SkillTreeService = require(ServicesFolder:WaitForChild("SkillTreeService"))
 local RebirthService = require(ServicesFolder:WaitForChild("RebirthService"))
@@ -216,6 +217,7 @@ if FeatureFlags.NEW_ISLAND then
 	ScrapRainService.init()
 	FoundryService.init()
 	GoldScrewService.init()
+	TeamGoalService.init()
 end
 TitanWindowService.init()
 WorldPerfAuditService.init()

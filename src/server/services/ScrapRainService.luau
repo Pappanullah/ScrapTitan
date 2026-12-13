@@ -140,6 +140,18 @@ local function _rain(): ()
 	end
 end
 
+local _raining = false
+
+-- Regen auf Wunsch (Team-Ziel); nie zwei gleichzeitig
+function ScrapRainService.rainNow(): ()
+	if _raining then
+		return
+	end
+	_raining = true
+	_rain()
+	_raining = false
+end
+
 function ScrapRainService.init(): ()
 	if _initialized then
 		return
@@ -149,7 +161,7 @@ function ScrapRainService.init(): ()
 		task.wait(FIRST_AFTER)
 		while true do
 			if #Players:GetPlayers() > 0 then
-				_rain()
+				ScrapRainService.rainNow()
 			end
 			task.wait(EVERY)
 		end
