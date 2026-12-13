@@ -4,17 +4,17 @@ Beweisstufen A–E siehe Skill. Nummern werden nie neu vergeben.
 
 | Nr. | Frage | Ort | Was falsch ist → wie richtig (= Messlatte) | S | Status | Beleg |
 |---|---|---|---|---|---|---|
-| M-0001 | KN-01 | Handy, alle HUD-Knöpfe | Ganzes HUD wird auf 75 % verkleinert (MainHud.luau:2790): SHOP 82x39, Zahnrad 39x39 -> **alle mindestens 48x48** | S | offen | B, Runde 1 |
-| M-0002 | KN-01 | Zielzeile unten | Schließen-X nur 19x19 am Handy, 26x26 am PC -> **mindestens 48x48** | S | offen | B, Runde 1 |
-| M-0003 | KN-26 | Schneiden aus 26 m | Knopf 8 s gehalten, nichts passiert, keine Erklärung, Ziel zeigt weiter „SCHNEIDE DEN TITAN“ -> **Ton, Wackeln, „Näher ran“** | S | offen | B, Runde 1 |
-| M-0004 | FE-29 | Shop und Mehr | Große Meldungen („Tutorial abgeschlossen“, „Neu: Katapult“) legen sich quer über offene Fenster und verdecken Inhalt -> **Meldung wartet oder sitzt außerhalb** | S | offen | B, Runde 1 |
+| M-0001 | KN-01 | Handy, alle HUD-Knöpfe | Ganzes HUD wird auf 75 % verkleinert (MainHud.luau:2790): SHOP 82x39, Zahnrad 39x39 -> **alle mindestens 48x48** | S | behoben | B, Handy-Simulation, Runde 1 |
+| M-0002 | KN-01 | Zielzeile unten | Schließen-X nur 19x19 am Handy, 26x26 am PC -> **mindestens 48x48** | S | behoben | B, 48x48, Runde 1 |
+| M-0003 | KN-26 | Schneiden aus 26 m | Knopf 8 s gehalten, nichts passiert, keine Erklärung, Ziel zeigt weiter „SCHNEIDE DEN TITAN“ -> **Ton, Wackeln, „Näher ran“** | S | behoben | B, PC+Handy, Runde 1 |
+| M-0004 | FE-29 | Shop und Mehr | Große Meldungen („Tutorial abgeschlossen“, „Neu: Katapult“) legen sich quer über offene Fenster und verdecken Inhalt -> **Meldung wartet oder sitzt außerhalb** | S | behoben | B, Toast; große Banner ungeprüft, Runde 1 |
 | M-0005 | KN-14 | Stil | Unbezahlbare Preise ($15000 bei $224) sehen aus wie kaufbare -> **eigener Zustand „zu teuer“ wie im Shop** | S | offen | B, Runde 1 |
 | M-0006 | SY-31 | Skills | „■ später“ mit schwarzem Kasten wirkt wie fehlendes Zeichen -> **Schloss-Bild** | S | offen | B, Runde 1 |
-| M-0007 | TX-03 | Katapult-Aufforderung | „LAUNCH“ auf Englisch in deutscher Oberfläche -> **„START“** | S | offen | D, Runde 1 |
+| M-0007 | TX-03 | Katapult-Aufforderung | „LAUNCH“ auf Englisch in deutscher Oberfläche -> **„START“** | S | behoben | B, Prompt-Wert, Runde 1 |
 | M-0008 | ZG-02 | Bossbalken | „EINSTURZ IN 17s!“ rot auf dunkelblau, schwer lesbar und unerklärt -> **heller Text, „Titan fällt um in 17 s“** | S | offen | B, Runde 1 |
 | M-0009 | TI-17 | Titan-Einsturz | Nach Ablauf steht wieder 100 %, 10 s später kein sichtbares Ergebnis oder Lohn-Erklärung -> **Abschlussmeldung mit Beute** | S | offen | B, Runde 1 |
-| M-0010 | EM-23 | Schneiden-Knopf | Knopf leuchtet auch, wenn nichts in Reichweite ist -> **gedimmt mit „näher ran“** | S | offen | B, Runde 1 |
-| M-0011 | HUD-33 | Handy, Geldkarte und Balken | Taschentext am Handy etwa 10 Pixel hoch -> **mindestens 14** | S | offen | B, Runde 1 |
+| M-0010 | EM-23 | Schneiden-Knopf | Knopf leuchtet auch, wenn nichts in Reichweite ist -> **gedimmt mit „näher ran“** | S | behoben | B, PC+Handy, Runde 1 |
+| M-0011 | HUD-33 | Handy, Geldkarte und Balken | Taschentext am Handy etwa 10 Pixel hoch -> **mindestens 14** | S | behoben | B, 14 px, Runde 1 |
 | M-0012 | MO-01 | Gießerei | Glutbrocken sind nackte gelbe Würfel -> **Brocken mit Form und Glut** | S | offen | B, Runde 1 |
 | M-0013 | KN-52 | Skills, Neustart | Knopf „Skills zurück $750“ direkt unter Neustart, Bestätigung nicht geprüft -> **Nachfrage** | S | offen | D, Runde 1 |
 | M-0014 | KN-13 | Mehr-Fenster | Gesperrte Kacheln ohne Schloss, nur dunkler -> **Schloss-Bild und Fortschritt** | M | offen | B, Runde 1 |
@@ -23,7 +23,7 @@ Beweisstufen A–E siehe Skill. Nummern werden nie neu vergeben.
 | M-0017 | KN-38 | Skills | „später“ sagt nicht, was fehlt -> **„erst Flinke Säge“** | M | offen | B, Runde 1 |
 | M-0018 | TX-21 | Skills | „Punkte: 0“ ohne Hinweis, woher Punkte kommen -> **„Titan besiegen = Punkt“** | M | offen | B, Runde 1 |
 | M-0019 | HUD-34 | Stil, Neustart | Zahlen ohne Trennzeichen ($15000, $4776) -> **15.000** | M | offen | B, Runde 1 |
-| M-0020 | TX-07 | Katapult | „Rueckkehr-Katapult“ -> **„Rückkehr-Katapult“** | M | offen | D, Runde 1 |
+| M-0020 | TX-07 | Katapult | „Rueckkehr-Katapult“ -> **„Rückkehr-Katapult“** | M | behoben | B, Prompt-Wert, Runde 1 |
 | M-0021 | TX-05 | Dock-Aufforderungen | „HYPE / SALUTE“, „Prestige-Showcase“ gemischt englisch -> **deutsch** | M | offen | D, Runde 1 |
 | M-0022 | TX-05 | Alte Fenster | Titel wie „TITAN CRATE — ROULETTE“, „SOCIAL — TRADING“, „WEEKLY CONTRACTS“ -> **deutsch oder Fenster entfernen (Erreichbarkeit noch prüfen)** | M | offen | D, Runde 1 |
 | M-0023 | ST-56 | Fenster-System | Alte und neue Fenster werden beide gebaut (ui/*Modal und ui/hud/*Window) -> **alte entfernen** | M | offen | D, Runde 1 |

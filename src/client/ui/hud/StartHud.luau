@@ -321,8 +321,8 @@ local function _buildMenus(screenGui: ScreenGui, openWindow: (string) -> ()): ()
 	local cut = screenGui:FindFirstChild("CutButton")
 	if cut and cut:IsA("TextButton") then
 		cut.Size = UDim2.fromOffset(160, 68)
-		-- Touch: rechts unten sitzt Robloxs Sprungknopf, deshalb daneben.
-		cut.Position = if touch then UDim2.new(1, -300, 1, -82) else UDim2.new(1, -174, 1, -82)
+		-- Touch: rechts unten sitzt Robloxs Sprungknopf, deshalb darueber.
+		cut.Position = if touch then UDim2.new(1, -174, 1, -170) else UDim2.new(1, -174, 1, -82)
 		cut.Text = if touch then "SCHNEIDEN" else "SCHNEIDEN [E]"
 		cut.TextSize = 19
 	end

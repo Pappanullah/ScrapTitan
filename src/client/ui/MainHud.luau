@@ -2787,7 +2787,9 @@ function MainHud.init(
 	local function _updateScale(): ()
 		local cam = Workspace.CurrentCamera
 		local w = if cam then cam.ViewportSize.X else 1280
-		uiScale.Scale = if w < 820 then 0.75 elseif w < 1100 then 0.88 else 1.0
+		-- nie unter 1: sonst sind die Knoepfe am Handy kleiner als ein Daumen
+		uiScale.Scale = 1.0
+		local _ = w
 		if _onViewportResize then
 			_onViewportResize()
 		end
@@ -5565,6 +5567,10 @@ function MainHud.init(
 			toastStroke.Color = strokeColor or Color3.fromRGB(62, 72, 90)
 			toastStroke.Thickness = if strokeColor then 2.2 else 1.6
 		end
+		-- bei offenem Fenster ganz nach oben, sonst verdeckt sie dessen Inhalt
+		toastLbl.Position = if UiTheme.isWindowOpen()
+			then UDim2.new(0.5, -230, 0, 4)
+			else UDim2.new(0.5, -230, 1, -134)
 		toastLbl.Visible = true
 		task.delay(2.5, function()
 			if toastToken == t then

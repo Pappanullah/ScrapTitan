@@ -337,7 +337,8 @@ function TutorialController.init(): ()
 	local function _updateScale(): ()
 		local cam = Workspace.CurrentCamera
 		local w = if cam then cam.ViewportSize.X else 1280
-		uiScale.Scale = if w < 820 then 0.75 elseif w < 1100 then 0.88 else 1.0
+		uiScale.Scale = 1.0
+		local _ = w
 	end
 	_updateScale()
 	if Workspace.CurrentCamera then
@@ -346,15 +347,17 @@ function TutorialController.init(): ()
 
 	local banner = Instance.new("Frame")
 	banner.Name = "TutorialBanner"
-	banner.Size = UDim2.fromOffset(440, 36)
+	banner.Size = UDim2.fromOffset(440, 48)
 	banner.Position = UDim2.new(0.5, -220, 0, 96)
 	if FeatureFlags.NEW_HUD then
 		-- unten zwischen Stick und Knoepfen, damit der Titan frei bleibt
-		banner.Size = UDim2.fromOffset(320, 36)
+		banner.Size = UDim2.fromOffset(320, 48)
 		-- am PC liegen SHOP und MEHR unten links: Zeile darueber, damit nichts verdeckt wird
 		local touch = game:GetService("UserInputService").PreferredInput
 			== Enum.PreferredInput.Touch
-		banner.Position = UDim2.new(0.5, -186, 1, if touch then -58 else -100)
+		banner.Position = if touch
+			then UDim2.new(0.5, -160, 1, -66)
+			else UDim2.new(0.5, -186, 1, -112)
 	end
 	banner.BackgroundColor3 = UiTheme.COLORS.BG_DARK
 	banner.BackgroundTransparency = 0.06
@@ -382,7 +385,7 @@ function TutorialController.init(): ()
 	end
 
 	local label = Instance.new("TextLabel")
-	label.Size = UDim2.new(1, -46, 1, -4)
+	label.Size = UDim2.new(1, -64, 1, -4)
 	label.Position = UDim2.fromOffset(12, 2)
 	label.BackgroundTransparency = 1
 	label.Font = Enum.Font.GothamBold
@@ -398,13 +401,13 @@ function TutorialController.init(): ()
 
 	local skipBtn = Instance.new("TextButton")
 	skipBtn.Name = "SkipButton"
-	skipBtn.Size = UDim2.fromOffset(26, 26)
-	skipBtn.Position = UDim2.new(1, -32, 0.5, -13)
+	skipBtn.Size = UDim2.fromOffset(48, 48)
+	skipBtn.Position = UDim2.new(1, -48, 0.5, -24)
 	skipBtn.BackgroundColor3 = Color3.fromRGB(43, 53, 72)
 	skipBtn.AutoButtonColor = false
 	skipBtn.Font = Enum.Font.GothamBlack
 	skipBtn.TextScaled = false
-	skipBtn.TextSize = 12
+	skipBtn.TextSize = 18
 	skipBtn.TextTruncate = Enum.TextTruncate.AtEnd
 	skipBtn.TextColor3 = Color3.fromRGB(238, 243, 255)
 	skipBtn.Text = "X"

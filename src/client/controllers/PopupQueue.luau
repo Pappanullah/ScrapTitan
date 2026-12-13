@@ -1,6 +1,8 @@
 --!strict
 -- Grosse Meldungen (MVP, Bounty, Banner) erscheinen nacheinander statt uebereinander.
 
+local UiTheme = require(script.Parent.Parent:WaitForChild("ui"):WaitForChild("UiTheme"))
+
 local PopupQueue = {}
 
 local MAX_WAITING = 4
@@ -12,6 +14,12 @@ local _waiting: { Entry } = {}
 local _busy = false
 
 local function _next(): ()
+	-- nie quer ueber ein offenes Fenster legen
+	if _waiting[1] and UiTheme.isWindowOpen() then
+		_busy = true
+		task.delay(0.3, _next)
+		return
+	end
 	local entry = table.remove(_waiting, 1)
 	if not entry then
 		_busy = false

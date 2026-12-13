@@ -525,6 +525,10 @@ local function _trackOpenWindow(window: Instance, open: boolean): ()
 	GuiService.TouchControlsEnabled = next(_openWindows) == nil
 end
 
+function UiTheme.isWindowOpen(): boolean
+	return next(_openWindows) ~= nil
+end
+
 function UiTheme.createModalShell(
 	parent: Instance,
 	title: string,

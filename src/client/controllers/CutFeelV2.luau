@@ -424,7 +424,9 @@ local function _createHud(playerGui: Instance): ()
 	heat.Name = "Heat"
 	heat.AnchorPoint = Vector2.new(1, 1)
 	-- direkt ueber dem Schneide-Knopf, damit die Beute-Meldung in der Mitte frei bleibt
-	heat.Position = UDim2.new(1, -12, 1, -96)
+	-- am Handy sitzt der Knopf hoeher (ueber dem Sprungknopf)
+	local touch = UserInputService.PreferredInput == Enum.PreferredInput.Touch
+	heat.Position = if touch then UDim2.new(1, -8, 1, -178) else UDim2.new(1, -12, 1, -96)
 	heat.Size = UDim2.fromOffset(172, 24)
 	heat.Visible = false
 	_round(heat, UDim.new(0, 8))
@@ -447,7 +449,7 @@ local function _createHud(playerGui: Instance): ()
 	local combo = _frame(gui, COLORS.BG_DARK)
 	combo.Name = "Combo"
 	combo.AnchorPoint = Vector2.new(1, 0.5)
-	combo.Position = UDim2.new(1, -20, 0.4, 0)
+	combo.Position = UDim2.new(1, -20, if touch then 0.27 else 0.4, 0)
 	combo.Size = UDim2.fromOffset(130, 82)
 	combo.BackgroundTransparency = 1
 	combo.Visible = false

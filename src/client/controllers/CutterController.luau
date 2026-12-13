@@ -11,6 +11,7 @@ local FeatureFlags = require(Shared:WaitForChild("config"):WaitForChild("Feature
 local TitanConfig = require(Shared:WaitForChild("config"):WaitForChild("TitanConfig"))
 local Remotes = require(Shared:WaitForChild("network"):WaitForChild("Remotes"))
 local FeedbackController = require(script.Parent:WaitForChild("FeedbackController"))
+local UiTheme = require(script.Parent.Parent:WaitForChild("ui"):WaitForChild("UiTheme"))
 local CutFeelV2 = require(script.Parent:WaitForChild("CutFeelV2"))
 
 local CutterController = {}
@@ -75,8 +76,14 @@ end
 -- Die Zielliste wird abseits der Bild-Schleife gesammelt (kein GetDescendants in RenderStepped).
 local CANDIDATE_REFRESH = 0.25
 local _candidates: { BasePart } = {}
-local TARGET_CONTAINERS =
-	{ "ActiveTitan", "TitanShieldPylons", "ActiveCrawlers", "ZoneWrecks", "HarbourBoss", "ScrapSprinter" }
+local TARGET_CONTAINERS = {
+	"ActiveTitan",
+	"TitanShieldPylons",
+	"ActiveCrawlers",
+	"ZoneWrecks",
+	"HarbourBoss",
+	"ScrapSprinter",
+}
 
 local function _refreshCandidates(): ()
 	local list: { BasePart } = {}
@@ -202,7 +209,65 @@ local function _updateHighlight(target: BasePart?): ()
 	end
 end
 
+local _cutButton: TextButton? = nil
+local _cutDimmed: boolean? = nil
+local _denyUntil = 0
+
+local function _findCutButton(): TextButton?
+	if _cutButton and _cutButton.Parent then
+		return _cutButton
+	end
+	local hud = _localPlayer:FindFirstChild("PlayerGui")
+	hud = hud and hud:FindFirstChild("ScrapTitanMainHud")
+	local found = hud and hud:FindFirstChild("CutButton")
+	_cutButton = if found and found:IsA("TextButton") then found else nil
+	return _cutButton
+end
+
+local function _updateCutButton(hasTarget: boolean, now: number): ()
+	local button = _findCutButton()
+	if not button or now < _denyUntil then
+		return
+	end
+	local dimmed = not hasTarget
+	if _cutDimmed == dimmed then
+		return
+	end
+	_cutDimmed = dimmed
+	button.Text = if UserInputService.PreferredInput == Enum.PreferredInput.Touch
+		then "SCHNEIDEN"
+		else "SCHNEIDEN [E]"
+	button.BackgroundColor3 = if dimmed
+		then UiTheme.COLORS.ACCENT_AMBER:Lerp(UiTheme.COLORS.BG_PANEL, 0.55)
+		else UiTheme.COLORS.ACCENT_AMBER
+end
+
+-- Druecken ohne Teil in Reichweite darf nie stumm bleiben
+local function _denyNoTarget(): ()
+	local now = os.clock()
+	local button = _findCutButton()
+	if _currentTarget or not button or now < _denyUntil then
+		return
+	end
+	_denyUntil = now + 1.2
+	_cutDimmed = nil
+	button.Text = "NÄHER RAN!"
+	button.BackgroundColor3 = UiTheme.COLORS.ACCENT_DANGER
+	FeedbackController.playSfx("UI_CLICK")
+	local home = button.Position
+	for step = 1, 4 do
+		task.delay((step - 1) * 0.05, function()
+			button.Position = if step == 4
+				then home
+				else home + UDim2.fromOffset(if step % 2 == 1 then 8 else -8, 0)
+		end)
+	end
+end
+
 function CutterController.setMobileCutting(active: boolean): ()
+	if active then
+		_denyNoTarget()
+	end
 	_mobileCutting = active
 	if active then
 		_tapUntil = os.clock() + 0.25
@@ -371,6 +436,7 @@ function CutterController.init(): ()
 		end
 		if input.KeyCode == Enum.KeyCode.E then
 			_keyCutting = true
+			_denyNoTarget()
 		elseif input.KeyCode == Enum.KeyCode.R then
 			_tryTriggerOverdrive()
 		end
@@ -388,6 +454,7 @@ function CutterController.init(): ()
 		local target = _findBestTarget()
 		_currentTarget = target
 		_updateHighlight(target)
+		_updateCutButton(target ~= nil, now)
 		if FeatureFlags.CUT_V2 then
 			CutFeelV2.setTarget(target)
 		end

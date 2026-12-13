@@ -354,8 +354,8 @@ local function _buildCatapult(
 
 	local prompt = Instance.new("ProximityPrompt")
 	prompt.Name = "CatapultLaunchPrompt"
-	prompt.ActionText = "LAUNCH"
-	prompt.ObjectText = if spec.isReturn then "Rueckkehr-Katapult" else "Hub-Katapult"
+	prompt.ActionText = "START"
+	prompt.ObjectText = if spec.isReturn then "Rückkehr-Katapult" else "Katapult"
 	prompt.KeyboardKeyCode = Enum.KeyCode.E
 	prompt.HoldDuration = 0
 	prompt.MaxActivationDistance = 10
@@ -525,7 +525,7 @@ function CatapultService.init(): ()
 		{ padPos = Overhaul72Config.CATAPULT_PAD_POS, isReturn = false },
 		Overhaul72Config.CATAPULT_TARGET_POS,
 		ACCENT,
-		"⚡ [E] LAUNCH  ·  [F] ZIEL"
+		"⚡ [E] START  ·  [F] ZIEL"
 	)
 	_buildCatapult(
 		"PitReturnCatapult",
