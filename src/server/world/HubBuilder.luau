@@ -7,7 +7,9 @@
 
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
-local TitanConfig = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("config"):WaitForChild("TitanConfig"))
+local TitanConfig = require(
+	ReplicatedStorage:WaitForChild("Shared"):WaitForChild("config"):WaitForChild("TitanConfig")
+)
 
 local Kit = require(script.Parent:WaitForChild("StationKit"))
 local Scenery = require(script.Parent:WaitForChild("SceneryKit"))
@@ -202,6 +204,91 @@ local function _toy(parent: Instance, base: CFrame, color: Color3, arms: { numbe
 end
 
 -- Grundplatte mit Blick zum Startplatz; liefert das Teil, an dem Knopf und Schild haengen
+-- Zahnrad; die Drehachse ist die lokale X-Achse von "pivot"
+local function _gear(folder: Instance, pivot: CFrame, color: Color3, speed: number): ()
+	local gear = _group(folder, "Gear", pivot)
+	_cylinder(gear, "GearDisc", 1.3, 0.6, pivot, color)
+	for i = 0, 3 do
+		_box(
+			gear,
+			"GearTooth",
+			Vector3.new(0.45, 3.5, 0.6),
+			pivot * CFrame.Angles(i * math.pi / 4, 0, 0),
+			color
+		)
+	end
+	_cylinder(gear, "GearPin", 0.45, 0.9, pivot, Kit.OUTLINE)
+	Scenery.spin(gear, Vector3.new(speed, 0, 0))
+end
+
+-- Rueckseite einer Station: Fenster mit Markise, Zahnrad, Faesser und Kisten,
+-- damit man von hinten nicht auf eine nackte Platte schaut
+local function _backside(folder: Instance, cf: CFrame, z: number, width: number, accent: Color3): ()
+	local half = width / 2
+	_box(
+		folder,
+		"WindowFrame",
+		Vector3.new(3.6, 3, 0.3),
+		cf * CFrame.new(0, 3.6, z + 0.15),
+		Kit.OUTLINE
+	)
+	_glow(folder, "WindowPane", Vector3.new(3, 2.4, 0.2), cf * CFrame.new(0, 3.6, z + 0.3), GLOW)
+	_box(
+		folder,
+		"WindowBar",
+		Vector3.new(0.25, 2.4, 0.2),
+		cf * CFrame.new(0, 3.6, z + 0.45),
+		Kit.OUTLINE
+	)
+	_box(
+		folder,
+		"WindowBar",
+		Vector3.new(3, 0.25, 0.2),
+		cf * CFrame.new(0, 3.6, z + 0.45),
+		Kit.OUTLINE
+	)
+	for i = -2, 2 do
+		_box(
+			folder,
+			"Awning",
+			Vector3.new(0.9, 0.3, 1.6),
+			cf * CFrame.new(i * 0.9, 5.4, z + 0.7) * CFrame.Angles(math.rad(28), 0, 0),
+			if i % 2 == 0 then accent else Kit.LIGHT
+		)
+	end
+
+	_gear(
+		folder,
+		cf * CFrame.new(half - 2.2, 4.4, z + 0.45) * CFrame.Angles(0, math.pi / 2, 0),
+		accent,
+		40
+	)
+
+	for index, x in { -half + 1.4, -half + 3.3 } do
+		local height = if index == 1 then 2.8 else 2.2
+		local at = cf * CFrame.new(x, 0, z + 1.2)
+		_disc(folder, "Barrel", 0.9, height, at, 0.4 + height, accent)
+		_disc(folder, "BarrelRim", 1, 0.25, at, 0.4 + height, Kit.OUTLINE)
+		_disc(folder, "BarrelRim", 1, 0.25, at, 0.4 + height / 2, Kit.OUTLINE)
+	end
+	local crate = cf * CFrame.new(half - 2, 0, z + 1.2)
+	_box(folder, "Crate", Vector3.new(2, 1.8, 1.8), crate * CFrame.new(0, 1.3, 0), Kit.WOOD)
+	_box(
+		folder,
+		"CrateBand",
+		Vector3.new(2.1, 0.35, 1.9),
+		crate * CFrame.new(0, 1.3, 0),
+		Kit.OUTLINE
+	)
+	_box(
+		folder,
+		"Crate",
+		Vector3.new(1.3, 1.2, 1.3),
+		crate * CFrame.new(0.1, 2.8, 0) * CFrame.Angles(0, math.rad(20), 0),
+		GOLD
+	)
+end
+
 local function _station(
 	island: Folder,
 	name: string,
@@ -246,6 +333,7 @@ local function _forge(island: Folder, at: Vector3): ()
 	end
 
 	box("BackWall", Vector3.new(12, 7, 0.8), CFrame.new(0, 3.9, 6), BRICK, true)
+	_backside(folder, cf, 6.4, 12, Kit.ORANGE)
 	for _, side in { -1, 1 } do
 		box("Post", Vector3.new(0.9, 7, 0.9), CFrame.new(side * 6, 3.9, 0), Kit.WOOD, true)
 		box("Beam", Vector3.new(0.7, 0.7, 6.4), CFrame.new(side * 6, 7.1, 3), Kit.WOOD)
@@ -312,7 +400,8 @@ end
 
 -- Hangar: runde Halle, Landeplatz, schwebende Drohne, drehende Radarschuessel
 local function _droneGarage(island: Folder, at: Vector3): ()
-	local folder, cf = _station(island, "DroneGarage", at, Kit.BLUE, "DROHNEN", "DroneFusion", "Drone")
+	local folder, cf =
+		_station(island, "DroneGarage", at, Kit.BLUE, "DROHNEN", "DroneFusion", "Drone")
 
 	local radius, springLine, segments = 6.8, 2.2, 9
 	local width = 2 * radius * math.sin(math.pi / segments / 2) + 0.35
@@ -356,6 +445,7 @@ local function _droneGarage(island: Folder, at: Vector3): ()
 		Kit.METAL
 	)
 
+	_backside(folder, cf, 6.65, 11, Kit.ORANGE)
 	local landing = cf * CFrame.new(0, 0, 1.6)
 	_disc(folder, "LandingRing", 3.4, 0.2, landing, 0.55, GOLD)
 	_disc(folder, "LandingPad", 2.8, 0.2, landing, 0.65, Kit.OUTLINE)
@@ -369,7 +459,13 @@ local function _droneGarage(island: Folder, at: Vector3): ()
 	-- Rotoren stehen still in der Hoehe (drehen), der Rumpf wippt darunter leicht
 	local center = landing * CFrame.new(0, 4.4, 0)
 	-- Ladesaeule: daran haengt die Drohne sichtbar
-	_box(folder, "ChargingPost", Vector3.new(0.4, 3, 0.4), landing * CFrame.new(0, 2.1, 0), Kit.OUTLINE)
+	_box(
+		folder,
+		"ChargingPost",
+		Vector3.new(0.4, 3, 0.4),
+		landing * CFrame.new(0, 2.1, 0),
+		Kit.OUTLINE
+	)
 	local drone = _group(folder, "Drone", center)
 	Scenery.ball(drone, "DroneBody", 2.4, center.Position, Kit.LIGHT)
 	_lamp(drone, "DroneEye", 0.9, center * CFrame.new(0, 0, -1.1), RED)
@@ -471,6 +567,7 @@ local function _collection(island: Folder, at: Vector3): ()
 
 	box("Floor", Vector3.new(15, 0.4, 7), CFrame.new(0, 0.6, 3), Kit.LIGHT, true)
 	box("BackWall", Vector3.new(14, 7.2, 0.8), CFrame.new(0, 4.4, 6), PURPLE, true)
+	_backside(folder, cf, 6.4, 14, GOLD)
 	for _, x in { -6.6, -2.3, 2.3, 6.6 } do
 		local column = cf * CFrame.new(x, 0, 0.4)
 		box("ColumnFoot", Vector3.new(1.6, 0.5, 1.6), CFrame.new(x, 1.05, 0.4), Kit.METAL)
@@ -655,23 +752,6 @@ local function _catapult(island: Folder, at: Vector3, onTouch: (BasePart) -> ())
 	pad.CanQuery = false
 	pad.Touched:Connect(onTouch)
 	Kit.sign(pad, "KATAPULT", Kit.BLUE, 7, 90, "Phan_Cooldown")
-end
-
--- Zahnrad; die Drehachse ist die lokale X-Achse von "pivot"
-local function _gear(folder: Instance, pivot: CFrame, color: Color3, speed: number): ()
-	local gear = _group(folder, "Gear", pivot)
-	_cylinder(gear, "GearDisc", 1.3, 0.6, pivot, color)
-	for i = 0, 3 do
-		_box(
-			gear,
-			"GearTooth",
-			Vector3.new(0.45, 3.5, 0.6),
-			pivot * CFrame.Angles(i * math.pi / 4, 0, 0),
-			color
-		)
-	end
-	_cylinder(gear, "GearPin", 0.45, 0.9, pivot, Kit.OUTLINE)
-	Scenery.spin(gear, Vector3.new(speed, 0, 0))
 end
 
 -- Grosse drehende Muenze mit Dollar-Zeichen

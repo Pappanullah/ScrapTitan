@@ -8,7 +8,7 @@
 - [ ] 2. Schwebt — Zwei große hellblaue Platten hängen mitten im Dock frei in der Luft und verdecken die Slots (15_rand_180, 09_rand_90). _(Kritik)_
 - [ ] 3. Durchdringung — Grüne Hügelkugeln stoßen unten aus der Hauptinsel heraus (10_unter_insel). _(Kritik)_
 - [ ] 4. Schwebt — Schwarze Mini-Figur oder Teile stehen frei am Himmel (08_mittel_90, 20_weit_sued, 23_mittel_315). _(Kritik)_
-- [ ] 5. Hässlich — Die Rückseite der Sammlung ist eine riesige nackte violette Fläche (03_sammlung_hinten). _(Kritik)_
+- [x] 5. Hässlich — Die Rückseite der Sammlung ist eine riesige nackte violette Fläche (03_sammlung_hinten). _(Kritik)_
 - [ ] 6. Klotz — Die Drohnenstation ist von hinten und seitlich ein kahler blauer Kasten ohne erkennbare Drohne (02_drohnen_hinten, 09_drohnen). _(Kritik)_
 - [ ] 7. Klotz — Vier „Tor“-Gestelle aus Riesenquadern mit bunten Würfeln haben keine erkennbare Funktion (08_mittel_90, 15_oben_mitte). _(Kritik)_
 - [ ] 8. Figur — Die Spielerfigur ist eine fast rein schwarze Silhouette und geht optisch unter (16_spawn_blick, 17_spawn_zurueck). _(Kritik)_
@@ -79,7 +79,7 @@
 - [ ] 70. Durchdringung — Blauer Würfelstapel steckt im orangefarbenen Rohrbogen (07_boden_nah_grass, 05_mittel_45). _(Kritik)_
 - [ ] 71. Durchdringung — Graue Felsklötze stecken schräg halb in den Hügeln (06_rand_45). _(Kritik)_
 - [ ] 72. Durchdringung — In der Schmiede stecken Figur, Amboss, Ofen und Pfosten ineinander (08_schmiede, 01_schmiede_hinten). _(Kritik)_
-- [ ] 73. Klotz — Die Schmiede ist von hinten und seitlich nur eine dunkelrote Platte mit Dach (23_mittel_315, 01_schmiede_hinten). _(Kritik)_
+- [x] 73. Klotz — Die Schmiede ist von hinten und seitlich nur eine dunkelrote Platte mit Dach (23_mittel_315, 01_schmiede_hinten). _(Kritik)_
 - [ ] 74. Klotz — Die bunten Würfelstapel neben Rohren und Toren sind nackte Quader ohne Fase oder Detail (11_mittel_135). _(Kritik)_
 - [ ] 75. Klotz — Die Docks bestehen nur aus flacher Platte, zwei Banden und drei gleichen Würfeln (15_rand_180). _(Kritik)_
 - [ ] 76. Klotz — Felsen sind graublaue Kisten mit aufgesetzter Pyramide und wirken wie Grafikfehler (06_rand_45). _(Kritik)_

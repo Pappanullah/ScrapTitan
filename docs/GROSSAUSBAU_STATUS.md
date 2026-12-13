@@ -145,3 +145,7 @@ Auftrag: `docs/AUFTRAG_GROSSAUSBAU.md`. Zweig: `overhaul-77`. Stapel: `docs/GROS
 ## Runde 22
 - Fehler behoben: Aufgaben wurden nie erneuert, jetzt taeglich neu
 - Wochenziel: 10 Titanen, 2500 und 3 Skill-Punkte (Merker in questProgress, Schema bleibt 6)
+
+## Runde 23
+- Rueckseiten von Schmiede, Sammlung, Drohnenstation: Fenster, Markise, Zahnrad, Faesser, Kisten
+- Klickweg MEHR-Aufgaben-WOCHE und Shop-X am PC geprueft
