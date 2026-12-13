@@ -139,3 +139,10 @@ Beweisstufen A–E siehe Skill. Nummern werden nie neu vergeben.
 | M-0133 | TX-21 | Meldungen und Stationen | Über 20 Meldungen und Aufforderungen halb oder ganz Englisch („Upgrade Carry!“, „Supply Drop“) -> **Deutsch mit englischer Übersetzung** | S | behoben | D, Runde 6 |
 | M-0134 | EF-28 | Schneiden | Strahl sprang auf Teile außerhalb des Bildes -> **sichtbare Teile zuerst** | M | behoben | D, Runde 6 |
 | M-0135 | LE-03 | PC in Studio | 39 Bilder/s beim Stehen; Schatten sind nicht die Ursache (gemessen: 38 gegen 40) -> **auf echtem Gerät messen, dann gezielt senken** | M | offen | C, Runde 6 |
+| M-0136 | LE-04 | Handy (S24 Ultra, Nutzer) | Spiel ruckelt; Deko-Bewegung brauchte fast zwei Drittel der Skriptzeit -> **gebündelt bewegen, Fernes seltener** | S | behoben | C, Runde 7 |
+| M-0137 | TX-22 | Handy, Sprache Englisch | rund 300 Meldungen blieben Deutsch -> **übersetzt** | S | behoben | C, Runde 7 |
+| M-0138 | TX-23 | Meldungen | Kästchen statt Zeichen (KERN EXTRAKTION, KRISTALL) -> **sicheres Zeichen** | S | behoben | C, Runde 7 |
+| M-0139 | UI-31 | Handy oben | Sprung-Warnung, Schild und Kern-Anzeige lagen übereinander -> **ein Platz oben, Kern-Anzeige links** | S | behoben | D, Runde 7 |
+| M-0140 | UI-32 | Titan-Leiste | langer Titan-Name abgeschnitten -> **Schrift passt sich an** | M | behoben | B, Runde 7 |
+| M-0141 | GR-19 | Gold-Titan | überstrahlte das ganze Bild gelb -> **gedeckteres Gold, schwächere Lichter an der Figur** | S | behoben | B, Runde 7 |
+| M-0142 | UI-33 | Handy unten | „Bag full“ liegt am Rand des Schneide-Knopfs -> **schmaler oder höher** | M | offen | B, Runde 7 |
