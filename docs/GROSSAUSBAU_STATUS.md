@@ -86,3 +86,6 @@ Auftrag: `docs/AUFTRAG_GROSSAUSBAU.md`. Zweig: `overhaul-77`. Stapel: `docs/GROS
 ## Runde 6
 - Dritter Gegner: Blechflitzer (goldene Aufzieh-Maus, flieht, Atempause, 8 Goldzahnraeder + $100)
 - Offen: am Handy noch nicht gesehen, Balance
+
+## Runde 7
+- Blechflitzer sieht als Maus erkennbar aus (am Handy geprueft); abgetrennte Arme kleiner

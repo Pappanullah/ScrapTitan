@@ -13,7 +13,7 @@ local TitanVisuals = {}
 
 local VISUAL_NAME = "BreakGroupVisual"
 local DEBRIS_MAX_EXTENT = 4.2
-local KRAKE_DEBRIS_MAX_EXTENT = 9 -- Fangarme schrumpfen sonst zu Kruemeln
+local KRAKE_DEBRIS_MAX_EXTENT = 6 -- Fangarme schrumpfen sonst zu Kruemeln
 
 type Slot = { center: Vector3, width: number, rig: string }
 

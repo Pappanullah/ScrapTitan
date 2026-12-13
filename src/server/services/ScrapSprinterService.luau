@@ -189,44 +189,56 @@ local function _spawn(now: number): ()
 
 	local ball = Enum.PartType.Ball
 	local roll = Enum.PartType.Cylinder
-	local body = _part(model, root, Vector3.new(3.6, 3, 4.6), GOLD, CFrame.new(0, 0, 0))
-	local mesh = Instance.new("SpecialMesh")
-	mesh.MeshType = Enum.MeshType.Sphere
-	mesh.Parent = body
-	body.Name = "SprinterBody"
+	local function egg(name: string, size: Vector3, color: Color3, offset: CFrame): Part
+		local p = _part(model, root, size, color, offset)
+		p.Name = name
+		local mesh = Instance.new("SpecialMesh")
+		mesh.MeshType = Enum.MeshType.Sphere
+		mesh.Parent = p
+		return p
+	end
+	local body = egg("SprinterBody", Vector3.new(3.2, 2.8, 4.6), GOLD, CFrame.new(0, 0, 0.3))
 	body.CanQuery = true
 	body:SetAttribute("IsSprinter", true)
 	body:SetAttribute("LimbId", "Sprinter")
 	body:SetAttribute("DisplayName", "Blechflitzer")
 
-	_part(model, root, Vector3.new(2.4, 2.4, 2.4), GOLD, CFrame.new(0, 0.5, -2.4), ball)
-	_part(model, root, Vector3.new(0.7, 0.7, 0.7), PINK, CFrame.new(0, 0.4, -3.7), ball)
+	-- spitze Schnauze, rosa Nase, Schnurrhaare
+	egg("Head", Vector3.new(2.2, 2, 2.6), GOLD, CFrame.new(0, 0.2, -2.3))
+	egg("Snout", Vector3.new(1.2, 1, 2), GOLD_DARK, CFrame.new(0, -0.1, -3.5))
+	_part(model, root, Vector3.new(0.6, 0.6, 0.6), PINK, CFrame.new(0, 0, -4.5), ball)
 	for _, side in { -1, 1 } do
-		local ear = CFrame.new(side * 1.2, 2, -2.1) * CFrame.Angles(0, math.rad(90), 0)
-		_part(model, root, Vector3.new(0.4, 1.8, 1.8), GOLD_DARK, ear, roll)
-		_part(model, root, Vector3.new(0.5, 1.1, 1.1), PINK, ear * CFrame.new(0.05, 0, 0), roll)
+		for _, tilt in { -0.25, 0.2 } do
+			local whisker = CFrame.new(side * 1.1, tilt, -3.8) * CFrame.Angles(0, 0, side * tilt)
+			_part(model, root, Vector3.new(1.6, 0.08, 0.08), DARK, whisker)
+		end
+		-- grosse runde Ohren, hoch genug, um sie auch von hinten zu sehen
+		local ear = CFrame.new(side * 1.35, 2.2, -1.8) * CFrame.Angles(0, math.rad(90), 0)
+		_part(model, root, Vector3.new(0.35, 2.2, 2.2), GOLD_DARK, ear, roll)
+		_part(model, root, Vector3.new(0.5, 1.4, 1.4), PINK, ear, roll)
 		_part(
 			model,
 			root,
-			Vector3.new(0.45, 0.45, 0.45),
+			Vector3.new(0.5, 0.5, 0.5),
 			DARK,
-			CFrame.new(side * 0.55, 1, -3.3),
+			CFrame.new(side * 0.65, 0.9, -3.1),
 			ball
 		)
-		for _, z in { -1.3, 1.3 } do
+		for _, z in { -1.2, 1.5 } do
 			_part(
 				model,
 				root,
-				Vector3.new(0.8, 1.4, 1.4),
+				Vector3.new(0.7, 1.3, 1.3),
 				DARK,
-				CFrame.new(side * 1.8, -1.3, z),
+				CFrame.new(side * 1.6, -1.3, z),
 				roll
 			)
 		end
 	end
-	for i = 1, 3 do
-		local tail = CFrame.new(math.sin(i) * 0.35, -0.2 + i * 0.25, 2.2 + i * 0.7)
-		_part(model, root, Vector3.new(0.4, 0.4, 0.9), GOLD_DARK, tail)
+	-- langer rosa Ringelschwanz
+	for i = 1, 8 do
+		local tail = CFrame.new(math.sin(i * 0.9) * 0.6, -0.5 + i * 0.3, 2.3 + i * 0.55)
+		_part(model, root, Vector3.new(0.5, 0.5, 0.5), PINK, tail, ball)
 	end
 	-- Aufziehschluessel auf dem Ruecken
 	local _, key =
