@@ -11,6 +11,7 @@ local Remotes = require(Shared:WaitForChild("network"):WaitForChild("Remotes"))
 local ui = script.Parent.Parent
 local UiTheme = require(ui:WaitForChild("UiTheme"))
 local WindowKit = require(script.Parent:WaitForChild("WindowKit"))
+local ShopIcons = require(script.Parent:WaitForChild("ShopIcons"))
 
 local SkillWindow = {}
 
@@ -63,10 +64,12 @@ function SkillWindow.create(parent: Instance)
 			card.Position = UDim2.new((node.tier - 1) * 0.25, 4, 0, 0)
 			card.Size = UDim2.new(0.25, -8, 1, -4)
 			WindowKit.outline(card)
-			WindowKit.label(card, tostring(node.tier), 34, 8, 36).TextColor3 =
-				UiTheme.COLORS.ACCENT_CYAN
-			WindowKit.label(card, text[1], 20, 48, 46)
-			WindowKit.label(card, text[2], 16, 96, 44)
+			if not ShopIcons.draw(card, node.id, 6) then
+				WindowKit.label(card, tostring(node.tier), 34, 8, 36).TextColor3 =
+					UiTheme.COLORS.ACCENT_CYAN
+			end
+			WindowKit.label(card, text[1], 20, 62, 28)
+			WindowKit.label(card, text[2], 16, 92, 40)
 			local button = WindowKit.button(card, "", UiTheme.COLORS.BG_ELEVATED)
 			button.Position = UDim2.new(0, 8, 1, -60)
 			button.Size = UDim2.new(1, -16, 0, 52)

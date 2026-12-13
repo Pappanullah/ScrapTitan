@@ -1,7 +1,7 @@
 --!strict
 
--- Kleine Bilder fuer die vier Shop-Karten, aus Formen gebaut (kein Upload noetig):
--- Saege, Rucksack, Schuh, Magnet. Verstaendlich ohne Lesen.
+-- Kleine Bilder fuer Shop, Menue und Skills, aus Formen gebaut (kein Upload noetig).
+-- Verstaendlich ohne Lesen.
 
 local ShopIcons = {}
 
@@ -74,12 +74,131 @@ local DRAW: { [string]: (Frame) -> () } = {
 		_shape(box, 16, 34, 16, 28, RED, 0)
 		_shape(box, 44, 34, 16, 28, RED, 0)
 		-- Loch in der Mitte: Kartenfarbe nachgezeichnet
-		local hole = _shape(box, 30, 34, 12, 30, Color3.fromRGB(184, 104, 255), 6)
+		local behind = (box.Parent :: GuiObject).BackgroundColor3
+		local hole = _shape(box, 30, 34, 12, 30, behind, 6)
 		hole.ZIndex = 36
 		_shape(box, 16, 49, 16, 10, STEEL, 0).ZIndex = 37
 		_shape(box, 44, 49, 16, 10, STEEL, 0).ZIndex = 37
 	end,
 }
+
+local BLUE = Color3.fromRGB(62, 146, 255)
+local GREEN = Color3.fromRGB(70, 214, 110)
+local PINK = Color3.fromRGB(255, 120, 190)
+
+-- Muenze mit Glanz
+local function _coin(box: Frame, x: number, y: number, size: number)
+	_shape(box, x, y, size, size, YELLOW, size // 2)
+	_shape(box, x, y, size // 2, size // 2, Color3.fromRGB(255, 240, 150), size // 4)
+end
+
+-- Krabbe: Panzer, Augen, zwei Scheren
+local function _crab(box: Frame, color: Color3)
+	for _, side in { -1, 1 } do
+		_shape(box, 30 + side * 21, 18, 16, 16, color, 8)
+		_shape(box, 30 + side * 17, 30, 7, 18, color, 3, side * 35)
+		_shape(box, 30 + side * 16, 46, 7, 14, color, 3, side * -30)
+		_shape(box, 30 + side * 8, 20, 9, 9, WHITE, 5)
+	end
+	_shape(box, 30, 36, 38, 24, color, 12)
+end
+
+-- Fuenfzackiger Stern aus drei gedrehten Balken
+local function _star(box: Frame, x: number, y: number, size: number, color: Color3)
+	for i = 0, 3 do
+		_shape(box, x, y, size, size // 4, color, size // 8, i * 45)
+	end
+	_shape(box, x, y, size // 2, size // 2, color, size // 4)
+end
+
+DRAW.Scav_CutSpeed = DRAW.CutterPower
+DRAW.Phan_StealthDur = DRAW.MagnetRadius
+DRAW.Phan_CoreSpeed = DRAW.WalkSpeed
+DRAW.Scav_CritChance = function(box: Frame)
+	_star(box, 30, 28, 52, RED)
+	_star(box, 30, 28, 28, YELLOW)
+end
+DRAW.Scav_MutationLuck = function(box: Frame)
+	_shape(box, 36, 44, 6, 22, GREEN, 3, -35)
+	for _, leaf in { { 20, 18 }, { 40, 18 }, { 20, 36 }, { 40, 36 } } do
+		_shape(box, leaf[1], leaf[2], 22, 22, GREEN, 11)
+	end
+	_shape(box, 30, 27, 10, 10, YELLOW, 5)
+end
+DRAW.Scav_DoubleDrop = function(box: Frame)
+	_shape(box, 22, 22, 30, 30, BLUE, 6, -10)
+	_shape(box, 38, 36, 30, 30, YELLOW, 6, 8)
+	_shape(box, 38, 36, 30, 7, BROWN, 0, 8)
+end
+DRAW.Phan_Cooldown = function(box: Frame)
+	for i = 0, 1 do
+		local y = 18 + i * 20
+		_shape(box, 20, y, 30, 11, GREEN, 5, -40)
+		_shape(box, 40, y, 30, 11, GREEN, 5, 40)
+	end
+end
+DRAW.Phan_VaultBreak = function(box: Frame)
+	_crab(box, RED)
+end
+DRAW.Tyc_Overcharge = function(box: Frame)
+	_crab(box, YELLOW)
+end
+DRAW.Tyc_Passive = function(box: Frame)
+	for i = 0, 2 do
+		_shape(box, 22, 46 - i * 9, 34, 10, YELLOW, 5)
+	end
+	_coin(box, 42, 20, 28)
+end
+DRAW.Tyc_TurretPower = function(box: Frame)
+	_coin(box, 30, 28, 46)
+	_shape(box, 45, 13, 22, 8, GREEN, 3)
+	_shape(box, 45, 13, 8, 22, GREEN, 3)
+end
+DRAW.Tyc_BonusSocket = function(box: Frame)
+	_shape(box, 30, 30, 46, 46, BLUE, 12)
+	_shape(box, 30, 30, 28, 10, WHITE, 4)
+	_shape(box, 30, 30, 10, 28, WHITE, 4)
+end
+
+-- Menue-Kacheln
+DRAW.Index = function(box: Frame)
+	_shape(box, 30, 29, 44, 48, BLUE, 8)
+	_shape(box, 12, 29, 7, 48, WHITE, 3)
+	_star(box, 33, 28, 28, YELLOW)
+end
+DRAW.Quests = function(box: Frame)
+	_shape(box, 30, 30, 42, 50, TAN, 8)
+	_shape(box, 30, 32, 32, 40, WHITE, 4)
+	_shape(box, 30, 7, 20, 10, STEEL, 4)
+	for i = 0, 2 do
+		_shape(box, 20, 21 + i * 11, 7, 7, GREEN, 2)
+		_shape(box, 35, 21 + i * 11, 18, 5, DARK, 2)
+	end
+end
+DRAW.Daily = function(box: Frame)
+	_shape(box, 30, 38, 40, 30, PINK, 6)
+	_shape(box, 30, 22, 48, 13, PINK, 4)
+	_shape(box, 30, 34, 10, 38, YELLOW, 0)
+	_shape(box, 22, 11, 16, 12, YELLOW, 6, 25)
+	_shape(box, 38, 11, 16, 12, YELLOW, 6, -25)
+end
+DRAW.Style = function(box: Frame)
+	_shape(box, 38, 20, 12, 36, BROWN, 4, 45)
+	_shape(box, 24, 34, 18, 14, STEEL, 3, 45)
+	_shape(box, 16, 43, 22, 18, PINK, 9, 45)
+end
+DRAW.Skills = function(box: Frame)
+	_star(box, 30, 28, 52, YELLOW)
+	_shape(box, 30, 28, 14, 14, WHITE, 7)
+end
+DRAW.Invite = function(box: Frame)
+	for _, friend in { { 19, BLUE }, { 41, GREEN } } do
+		local x = friend[1] :: number
+		local color = friend[2] :: Color3
+		_shape(box, x, 40, 24, 24, color, 10)
+		_shape(box, x, 18, 20, 20, TAN, 10)
+	end
+end
 
 --- Zeichnet das Bild mittig oben in die Karte. false, wenn es keins gibt.
 function ShopIcons.draw(parent: GuiObject, id: string, y: number): boolean

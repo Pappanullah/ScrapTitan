@@ -100,3 +100,6 @@ Auftrag: `docs/AUFTRAG_GROSSAUSBAU.md`. Zweig: `overhaul-77`. Stapel: `docs/GROS
 ## Runde 10
 - Sieg ueber die grosse Krake samt Kern-Ernte geprueft
 - Shop zeigt Bilder (Saege, Rucksack, Schuh, Magnet); Geschenk-Anzeige liegt hinter Fenstern
+
+## Runde 11
+- Bilder statt Zeichen/Zahlen im Menue MEHR und auf allen 12 Skills; Beschreibung nicht mehr vom Knopf abgeschnitten

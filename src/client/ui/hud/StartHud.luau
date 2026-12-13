@@ -14,6 +14,7 @@ local Remotes = require(Shared:WaitForChild("network"):WaitForChild("Remotes"))
 
 local UiTheme = require(script.Parent.Parent:WaitForChild("UiTheme"))
 local WindowKit = require(script.Parent:WaitForChild("WindowKit"))
+local ShopIcons = require(script.Parent:WaitForChild("ShopIcons"))
 local NextGoalPill = require(script.Parent:WaitForChild("NextGoalPill"))
 local Unlocks = require(Shared:WaitForChild("config"):WaitForChild("Unlocks"))
 local FeatureFlags = require(Shared:WaitForChild("config"):WaitForChild("FeatureFlags"))
@@ -219,7 +220,9 @@ local function _buildMenus(screenGui: ScreenGui, openWindow: (string) -> ()): ()
 		btn.Name = "Menu_" .. item.id
 		btn.Position = UDim2.new(((index - 1) % 3) / 3, 5, ((index - 1) // 3) / 2, 4)
 		btn.Size = UDim2.new(1 / 3, -10, 0.5, -10)
-		WindowKit.label(btn, item.glyph, 48, 14, 52)
+		if not ShopIcons.draw(btn, item.id, 8) then
+			WindowKit.label(btn, item.glyph, 48, 14, 52)
+		end
 		local caption = WindowKit.label(btn, item.text, 22, 68, 44)
 		caption.Name = "Caption"
 		caption.TextStrokeTransparency = 0.2
