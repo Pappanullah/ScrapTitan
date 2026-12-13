@@ -590,7 +590,7 @@ local function _assignCritWeakpoints(): ()
 		hl.Parent = chosen
 		local ui = _partUIs[chosen]
 		if ui then
-			ui.text.Text = "[CRIT 2.5×] "
+			ui.text.Text = "KRIT! "
 				.. ((chosen:GetAttribute("DisplayName") :: string?) or chosen.Name)
 			ui.text.TextColor3 = Color3.fromRGB(255, 225, 85)
 		end

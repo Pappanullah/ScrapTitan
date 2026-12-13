@@ -26,6 +26,7 @@ local COLORS = UiTheme.COLORS
 local MAX_SPOTS = 4
 local MAX_SHARDS = 24
 local MAX_NUMBERS = 4
+local MAX_SLASHES = 4
 local SHARDS_PER_BREAK = 8
 local SHARD_HOVER = 0.45 -- so lange schweben die Stuecke (Zeitlupe)
 local SHARD_FLY = 0.45
@@ -581,8 +582,56 @@ local function _createShard(): Shard
 	}
 end
 
-local function _burst(position: Vector3, color: Color3, now: number): ()
-	local count = if _lowVfx() then 4 else SHARDS_PER_BREAK
+local _slashes: { { anchor: Attachment, bar: Frame } } = {}
+local _slashCursor = 0
+
+-- Heller Schnitt-Strich genau an der Trefferstelle, damit jeder Schlag sichtbar ist
+local function _slash(position: Vector3, crit: boolean): ()
+	local playerGui = _localPlayer:FindFirstChildOfClass("PlayerGui")
+	if _lowVfx() or not playerGui then
+		return
+	end
+	_slashCursor = _slashCursor % MAX_SLASHES + 1
+	local slash = _slashes[_slashCursor]
+	if not slash or not slash.bar:IsDescendantOf(playerGui) then
+		local anchor = Instance.new("Attachment")
+		anchor.Name = "CutSlashAnchor"
+		anchor.Parent = Workspace.Terrain
+		local gui = Instance.new("BillboardGui")
+		gui.Name = "CutSlash"
+		gui.Adornee = anchor
+		gui.Size = UDim2.fromScale(9, 9)
+		gui.AlwaysOnTop = true
+		gui.LightInfluence = 0
+		gui.ResetOnSpawn = false
+		gui.Parent = playerGui
+		local bar = _frame(gui, Color3.new(1, 1, 1))
+		bar.AnchorPoint = Vector2.new(0.5, 0.5)
+		bar.Position = UDim2.fromScale(0.5, 0.5)
+		_round(bar, UDim.new(1, 0))
+		_outline(bar, COLORS.ACCENT_GOLD, 3)
+		slash = { anchor = anchor, bar = bar }
+		_slashes[_slashCursor] = slash
+	end
+	slash.anchor.WorldPosition = position
+	local bar = slash.bar
+	local stroke = bar:FindFirstChildOfClass("UIStroke")
+	bar.Rotation = (if _slashCursor % 2 == 0 then 35 else -35) + _rng:NextNumber(-12, 12)
+	bar.Size = UDim2.fromScale(0.2, 0.09)
+	bar.BackgroundTransparency = 0
+	local out = TweenInfo.new(0.18, Enum.EasingStyle.Quad, Enum.EasingDirection.Out)
+	TweenService:Create(bar, out, {
+		Size = UDim2.fromScale(if crit then 1 else 0.75, 0.01),
+		BackgroundTransparency = 1,
+	}):Play()
+	if stroke then
+		stroke.Transparency = 0
+		TweenService:Create(stroke, out, { Transparency = 1 }):Play()
+	end
+end
+
+local function _burst(position: Vector3, color: Color3, now: number, amount: number): ()
+	local count = if _lowVfx() then math.min(amount, 4) else amount
 	for index = 1, count do
 		_shardCursor = _shardCursor % MAX_SHARDS + 1
 		local shard = _shards[_shardCursor]
@@ -722,9 +771,16 @@ local function _onState(payload: Remotes.CutV2Payload): ()
 		_popNumber(payload.position + Vector3.yAxis * 2, "x2", 110, COLORS.ACCENT_CYAN)
 	end
 
+	if payload.jamRemaining <= 0 then
+		_slash(payload.position, payload.crit)
+		if not payload.detached then
+			_burst(payload.position, payload.color, now, 2)
+		end
+	end
+
 	if payload.detached then
 		_lockPart = nil
-		_burst(payload.position, payload.color, now)
+		_burst(payload.position, payload.color, now, SHARDS_PER_BREAK)
 		_slowMotion()
 	end
 end
