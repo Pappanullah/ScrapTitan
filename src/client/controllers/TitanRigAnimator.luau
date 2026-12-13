@@ -39,6 +39,13 @@ type TitanStaggerPayload = {
 	linkCount: number?,
 }
 
+-- Fangarm der Krake: beide Glieder drehen um die Fassung am Koerper
+type ArmRig = {
+	pivot: CFrame,
+	phase: number,
+	parts: { CachedPart },
+}
+
 type RigCache = {
 	model: Model,
 	center: Vector3,
@@ -54,6 +61,7 @@ type RigCache = {
 	rightCannonParts: { CachedPart },
 	leftLegParts: { CachedPart },
 	rightLegParts: { CachedPart },
+	armRigs: { [string]: ArmRig },
 	eyeEntries: { EyeEntry },
 	conduitEntries: { EyeEntry },
 	leftMuzzlePart: BasePart?,
@@ -68,6 +76,9 @@ type RigCache = {
 local TitanRigAnimator = {}
 
 local DROP_SETTLE_DELAY = 1.15
+local ARM_SWAY_ANGLE = math.rad(3)
+local ARM_SOCKET_RATIO = 0.55 -- Fassung zwischen Mitte und Armwurzel
+local KRAKE_SINK = 1.5 -- derselbe Wert steht im TitanSpawnerService
 local MAX_POOLED_DEBRIS = 24
 local CUT_SHARD_LIFETIME = 1.2
 local CANNON_DEBRIS_LIFETIME = 1.25
@@ -1016,6 +1027,20 @@ local function _cacheTitanRig(model: Model): ()
 	local eyeLookup: { [BasePart]: EyeEntry } = {}
 	local conduitLookup: { [BasePart]: EyeEntry } = {}
 
+	local armRigs: { [string]: ArmRig } = {}
+	for _, cfg in ipairs(TitanConfig.TITAN_CLASSES.MK1_RostKrake.breakGroups) do
+		local index = string.match(cfg.id, "^KrakeArm(%d)A$")
+		if index then
+			armRigs["KrakeArm" .. index] = {
+				pivot = CFrame.new(
+					center + Vector3.new(cfg.offset.X, 0, cfg.offset.Z) * ARM_SOCKET_RATIO
+				),
+				phase = (tonumber(index) :: number) * 1.7,
+				parts = {},
+			}
+		end
+	end
+
 	local function addPart(
 		bucket: { CachedPart },
 		pivot: CFrame,
@@ -1064,6 +1089,10 @@ local function _cacheTitanRig(model: Model): ()
 			addPart(rightLegParts, rightHipPivot, desc, false)
 			continue
 		elseif rigGroup == "Static" then
+			continue
+		elseif type(rigGroup) == "string" and armRigs[rigGroup] then
+			local armRig = armRigs[rigGroup]
+			addPart(armRig.parts, armRig.pivot, desc, false)
 			continue
 		end
 
@@ -1154,6 +1183,7 @@ local function _cacheTitanRig(model: Model): ()
 		rightCannonParts = rightCannonParts,
 		leftLegParts = leftLegParts,
 		rightLegParts = rightLegParts,
+		armRigs = armRigs,
 		eyeEntries = eyeEntries,
 		conduitEntries = conduitEntries,
 		leftMuzzlePart = leftMuzzlePart,
@@ -1870,6 +1900,16 @@ local function _onRenderStepped(dt: number): ()
 		* CFrame.new(rightLegOffset)
 		* CFrame.Angles(rightLegPitch, 0, rightLegRoll)
 	_applyLegBucketTransform(rig.rightLegParts, rightLegWorldPivot, rightKneeBend)
+
+	-- Krake: nur seitlich schwingen, so bleiben die Spitzen auf dem Boden
+	local swayScale = if isFinisherActive or _isLowVfx() then 0 else 1
+	if swayScale > 0 or _isCollapsed then
+		local sink = Vector3.new(0, -KRAKE_SINK * _collapseBlend, 0)
+		for _, armRig in rig.armRigs do
+			local angle = math.sin(now * 1.3 + armRig.phase) * ARM_SWAY_ANGLE * swayScale
+			_applyBucketTransform(armRig.parts, armRig.pivot * CFrame.Angles(0, angle, 0) + sink)
+		end
+	end
 end
 
 local function _handleTitanAnimEvent(payload: Remotes.TitanAnimEventPayload): ()

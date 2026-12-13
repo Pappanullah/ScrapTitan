@@ -13,6 +13,7 @@ local TitanVisuals = {}
 
 local VISUAL_NAME = "BreakGroupVisual"
 local DEBRIS_MAX_EXTENT = 4.2
+local KRAKE_DEBRIS_MAX_EXTENT = 9 -- Fangarme schrumpfen sonst zu Kruemeln
 
 type Slot = { center: Vector3, width: number, rig: string }
 
@@ -65,7 +66,31 @@ local EXTRA_SLOTS: { [string]: Slot } = {
 	HeliosCrown_T = { center = Vector3.new(0, 21.735, -1.02), width = 9.981, rig = "Static" },
 }
 
+-- Rost-Krake (Ausgabe von rostkrake.py). Beide Glieder eines Arms wackeln in derselben Gruppe.
+local KRAKE_SLOTS: { [string]: Slot } = {
+	KrakeBody = { center = Vector3.new(0, 7.175, 0.011), width = 19, rig = "Static" },
+	KrakeHead = { center = Vector3.new(0, 23.027, -0.716), width = 25.6, rig = "Static" },
+	KrakeCore = { center = Vector3.new(0, 8.6, 9.01), width = 4.1, rig = "Static" },
+	KrakeArm1A = { center = Vector3.new(7.979, 6.969, 7.961), width = 8.495, rig = "KrakeArm1" },
+	KrakeArm1B = { center = Vector3.new(14.504, 7.73, 9.936), width = 9.194, rig = "KrakeArm1" },
+	KrakeArm2A = { center = Vector3.new(11.894, 7.169, 0.344), width = 8.441, rig = "KrakeArm2" },
+	KrakeArm2B = { center = Vector3.new(17.283, 3.754, 0.888), width = 7.651, rig = "KrakeArm2" },
+	KrakeArm3A = { center = Vector3.new(9.738, 6.969, -5.701), width = 8.101, rig = "KrakeArm3" },
+	KrakeArm3B = { center = Vector3.new(14.515, 5.135, -9.186), width = 7.564, rig = "KrakeArm3" },
+	KrakeArm4A = { center = Vector3.new(3.137, 7.08, -11.201), width = 7.045, rig = "KrakeArm4" },
+	KrakeArm4B = { center = Vector3.new(5.44, 3.908, -16.339), width = 5.366, rig = "KrakeArm4" },
+	KrakeArm5A = { center = Vector3.new(-3.736, 7.1, -11.044), width = 7.983, rig = "KrakeArm5" },
+	KrakeArm5B = { center = Vector3.new(-4.935, 3.881, -16.572), width = 4.488, rig = "KrakeArm5" },
+	KrakeArm6A = { center = Vector3.new(-9.561, 6.996, -6.216), width = 8.295, rig = "KrakeArm6" },
+	KrakeArm6B = { center = Vector3.new(-14.803, 5.132, -8.814), width = 7.974, rig = "KrakeArm6" },
+	KrakeArm7A = { center = Vector3.new(-11.85, 7.168, 0.974), width = 8.511, rig = "KrakeArm7" },
+	KrakeArm7B = { center = Vector3.new(-17.339, 3.742, 0.88), width = 7.704, rig = "KrakeArm7" },
+	KrakeArm8A = { center = Vector3.new(-8.46, 7.003, 7.599), width = 8.912, rig = "KrakeArm8" },
+	KrakeArm8B = { center = Vector3.new(-14.412, 7.729, 10.293), width = 9.076, rig = "KrakeArm8" },
+}
+
 local FRAME_SLOTS = { "Head", "Chest", "Pelvis", "LegCore_L", "LegCore_R" }
+local KRAKE_FRAME_SLOTS = { "KrakeBody", "KrakeHead" }
 
 -- Gerueste, die unter den Meshes unsichtbar werden
 local HIDDEN_FRAME = {
@@ -87,6 +112,17 @@ local GLOW = Color3.fromRGB(255, 200, 61)
 local RAGE = Color3.fromRGB(255, 30, 45)
 
 local function _palette(classDef: TitanConfig.TitanClassDef): { [string]: Color3 }
+	if classDef.rig == "Krake" then
+		return {
+			rost = Color3.fromRGB(226, 104, 30),
+			rostdunkel = Color3.fromRGB(176, 70, 30),
+			gelb = Color3.fromRGB(240, 190, 30),
+			dark = Color3.fromRGB(38, 48, 78),
+			stahl = Color3.fromRGB(135, 146, 166),
+			weiss = Color3.fromRGB(228, 224, 210),
+			glow = GLOW,
+		}
+	end
 	local colors =
 		{ cream = CREAM, navy = NAVY, dark = DARK, orange = ORANGE, gold = GOLD, glow = GLOW }
 	if classDef.tier >= 2 then
@@ -104,8 +140,8 @@ local function _template(slotName: string): Model?
 	return if found and found:IsA("Model") then found else nil
 end
 
-function TitanVisuals.isAvailable(): boolean
-	for name in SLOTS do
+function TitanVisuals.isAvailable(classDef: TitanConfig.TitanClassDef): boolean
+	for name in if classDef.rig == "Krake" then KRAKE_SLOTS else SLOTS do
 		if not _template(name) then
 			return false
 		end
@@ -533,7 +569,7 @@ local function _place(
 	origin: Vector3,
 	colors: { [string]: Color3 }
 ): Model?
-	local slot = SLOTS[slotName] or EXTRA_SLOTS[slotName]
+	local slot = SLOTS[slotName] or EXTRA_SLOTS[slotName] or KRAKE_SLOTS[slotName]
 	local template = _template(slotName)
 	if not slot or not template then
 		return nil
@@ -580,7 +616,7 @@ function TitanVisuals.dressFrame(
 			desc.Transparency = 1
 		end
 	end
-	for _, name in FRAME_SLOTS do
+	for _, name in if classDef.rig == "Krake" then KRAKE_FRAME_SLOTS else FRAME_SLOTS do
 		_place(name, model, origin, colors)
 	end
 	_watchRage(model)
@@ -603,6 +639,30 @@ function TitanVisuals.dressBreakGroup(
 	return true
 end
 
+-- Kern-Mesh der Krake: haengt am Trefferkoerper und faellt nach der Ernte mit ihm.
+function TitanVisuals.dressCore(core: BasePart, classDef: TitanConfig.TitanClassDef): boolean
+	if classDef.rig ~= "Krake" then
+		return false
+	end
+	local visual =
+		_place("KrakeCore", core, core.Position - KRAKE_SLOTS.KrakeCore.center, _palette(classDef))
+	if not visual then
+		return false
+	end
+	for _, desc in visual:GetDescendants() do
+		if desc:IsA("BasePart") then
+			desc.Anchored = false
+			desc.Massless = true
+			local weld = Instance.new("WeldConstraint")
+			weld.Part0 = core
+			weld.Part1 = desc
+			weld.Parent = desc
+		end
+	end
+	core.Transparency = 1
+	return true
+end
+
 -- Laesst das abgeschnittene Panzerstueck selbst herunterfallen statt eines Ersatzklotzes.
 function TitanVisuals.detach(part: BasePart): boolean
 	local visual = part:FindFirstChild(VISUAL_NAME)
@@ -612,8 +672,11 @@ function TitanVisuals.detach(part: BasePart): boolean
 	local boxCf, boxSize = visual:GetBoundingBox()
 	local longest = math.max(boxSize.X, boxSize.Y, boxSize.Z)
 	visual.WorldPivot = boxCf
-	if longest > DEBRIS_MAX_EXTENT then
-		visual:ScaleTo(visual:GetScale() * DEBRIS_MAX_EXTENT / longest)
+	local maxExtent = if string.find(part:GetAttribute("BreakGroupId") :: string? or "", "^Krake")
+		then KRAKE_DEBRIS_MAX_EXTENT
+		else DEBRIS_MAX_EXTENT
+	if longest > maxExtent then
+		visual:ScaleTo(visual:GetScale() * maxExtent / longest)
 	end
 	visual:PivotTo(part.CFrame)
 	for _, desc in visual:GetDescendants() do

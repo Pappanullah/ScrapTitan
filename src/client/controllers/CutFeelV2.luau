@@ -421,10 +421,10 @@ local function _createHud(playerGui: Instance): ()
 
 	local heat = _frame(gui, COLORS.BG_DARK)
 	heat.Name = "Heat"
-	heat.AnchorPoint = Vector2.new(0.5, 1)
-	-- ueber der Ziel-Pille (NextGoalPill sitzt unten in der Mitte)
-	heat.Position = UDim2.new(0.5, 0, 1, -66)
-	heat.Size = UDim2.fromOffset(210, 24)
+	heat.AnchorPoint = Vector2.new(1, 1)
+	-- direkt ueber dem Schneide-Knopf, damit die Beute-Meldung in der Mitte frei bleibt
+	heat.Position = UDim2.new(1, -12, 1, -96)
+	heat.Size = UDim2.fromOffset(172, 24)
 	heat.Visible = false
 	_round(heat, UDim.new(0, 8))
 	local heatStroke = _outline(heat, COLORS.OUTLINE, 2)

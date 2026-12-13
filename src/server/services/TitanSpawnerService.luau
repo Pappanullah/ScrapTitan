@@ -597,8 +597,70 @@ local function _assignCritWeakpoints(): ()
 	end
 end
 
+local KRAKE_SINK = 1.5 -- derselbe Wert steht im TitanRigAnimator
+
+-- Titan sackt ein, danach 3 Bonus-Drops
+local function _collapseTitan(toast: string, dropName: string, dropRadius: number): ()
+	_legsCollapsed = true
+	Remotes.get("WorldEventPulse"):FireAllClients({
+		kind = "TitanCollapse",
+		position = TitanConfig.PIT_CENTER,
+		radius = 55,
+		color = Color3.fromRGB(245, 195, 70),
+	})
+	_fireTitanAnimEvent("Collapse", 1.2, 1.0, nil)
+
+	for _, p in ipairs(Players:GetPlayers()) do
+		PlayerDataService.sendToast(p, toast, Color3.fromRGB(255, 215, 70))
+	end
+
+	for i = 1, 3 do
+		local mut = MutationConfig.roll(1.8, "Ueberladen")
+		local dropPos = TitanConfig.PIT_CENTER
+			+ Vector3.new(math.cos(i * 2.1) * dropRadius, 4, math.sin(i * 2.1) * dropRadius)
+		CarryService.spawnDropAtPosition({
+			id = HttpService:GenerateGUID(false),
+			name = mut.prefix .. dropName,
+			value = math.round(95 * mut.multiplier),
+			weight = 9,
+			isCore = false,
+			passiveCashPerSec = 0,
+			mutationId = mut.id,
+			mutationColor = mut.color,
+		}, dropPos)
+	end
+end
+
+-- Krake: sind alle 8 Spitzen ab, sackt sie gerade nach unten (kein Kippen, sonst steckt sie im Boden)
+local function _checkKrakeCollapse(detachedId: string): ()
+	local model = _activeTitanModel
+	if not model or not string.match(detachedId, "^KrakeArm%dB$") then
+		return
+	end
+	_detachedLegs[detachedId] = true
+	for arm = 1, 8 do
+		if not _detachedLegs[string.format("KrakeArm%dB", arm)] then
+			return
+		end
+	end
+	for _, desc in ipairs(model:GetDescendants()) do
+		if desc:IsA("BasePart") and desc.Anchored then
+			desc.CFrame -= Vector3.new(0, KRAKE_SINK, 0)
+		end
+	end
+	_collapseTitan(
+		"ALLE FANGARME GEKAPPT! Die Krake sackt ein — 3× BAUCH-TRESOR-DROPS!",
+		"Bauch-Tresor-Barren",
+		21
+	)
+end
+
 local function _checkFourLegCollapse(detachedId: string): ()
 	if _legsCollapsed or not _activeTitanModel then
+		return
+	end
+	if _currentClass.rig == "Krake" then
+		_checkKrakeCollapse(detachedId)
 		return
 	end
 	if
@@ -618,43 +680,15 @@ local function _checkFourLegCollapse(detachedId: string): ()
 		and _detachedLegs.KneeCoil_L
 		and _detachedLegs.KneeCoil_R
 	then
-		_legsCollapsed = true
 		local curPivot = _activeTitanModel:GetPivot()
 		_activeTitanModel:PivotTo(
 			curPivot * CFrame.new(0, -3.2, 0) * CFrame.Angles(math.rad(10), 0, math.rad(5))
 		)
-
-		Remotes.get("WorldEventPulse"):FireAllClients({
-			kind = "TitanCollapse",
-			position = TitanConfig.PIT_CENTER,
-			radius = 55,
-			color = Color3.fromRGB(245, 195, 70),
-		})
-		_fireTitanAnimEvent("Collapse", 1.2, 1.0, nil)
-
-		for _, p in ipairs(Players:GetPlayers()) do
-			PlayerDataService.sendToast(
-				p,
-				"BEINE ZERSTÖRT! Der Titan sackt ein — 3× BAUCH-TRESOR-DROPS!",
-				Color3.fromRGB(255, 215, 70)
-			)
-		end
-
-		for i = 1, 3 do
-			local mut = MutationConfig.roll(1.8, "Ueberladen")
-			local dropPos = TitanConfig.PIT_CENTER
-				+ Vector3.new(math.cos(i * 2.1) * 10, 4, math.sin(i * 2.1) * 10)
-			CarryService.spawnDropAtPosition({
-				id = HttpService:GenerateGUID(false),
-				name = mut.prefix .. "Bauch-Tresor-Barren",
-				value = math.round(95 * mut.multiplier),
-				weight = 9,
-				isCore = false,
-				passiveCashPerSec = 0,
-				mutationId = mut.id,
-				mutationColor = mut.color,
-			}, dropPos)
-		end
+		_collapseTitan(
+			"BEINE ZERSTÖRT! Der Titan sackt ein — 3× BAUCH-TRESOR-DROPS!",
+			"Bauch-Tresor-Barren",
+			10
+		)
 	end
 end
 
@@ -741,16 +775,35 @@ function TitanSpawnerService.spawnTitan(forcedClassId: TitanConfig.TitanClassId?
 
 	local origin = TitanConfig.PIT_CENTER
 	local dropOffset = Vector3.new(0, 140, 0)
-	local newLook = FeatureFlags.NEW_TITAN and TitanVisuals.isAvailable()
+	local newLook = FeatureFlags.NEW_TITAN and TitanVisuals.isAvailable(classDef)
+	local isKrake = classDef.rig == "Krake"
 
-	local frameSpecs = {
-		{ name = "LeftLegCore", pos = Vector3.new(-6, 3.5, 0), size = Vector3.new(3.2, 7, 3.2) },
-		{ name = "RightLegCore", pos = Vector3.new(6, 3.5, 0), size = Vector3.new(3.2, 7, 3.2) },
-		{ name = "Pelvis", pos = Vector3.new(0, 6.2, 0), size = Vector3.new(14, 2.4, 7) },
-		{ name = "BackSpine", pos = Vector3.new(0, 10.5, -2.8), size = Vector3.new(6, 7.5, 2.4) },
-		{ name = "TopBridge", pos = Vector3.new(0, 14, 0), size = Vector3.new(12, 2.2, 6.5) },
-		{ name = "Head", pos = Vector3.new(0, 17, 0.5), size = Vector3.new(5.5, 4.5, 5.5) },
-	}
+	-- Krake: nur Saeule und Kopf als unsichtbare Koerper, sie bewegen sich nicht mit
+	local frameSpecs = if isKrake
+		then {
+			{ name = "Pelvis", pos = Vector3.new(0, 6.6, 0), size = Vector3.new(12, 13, 12) },
+			{ name = "Head", pos = Vector3.new(0, 22, -0.6), size = Vector3.new(17, 18, 16) },
+		}
+		else {
+			{
+				name = "LeftLegCore",
+				pos = Vector3.new(-6, 3.5, 0),
+				size = Vector3.new(3.2, 7, 3.2),
+			},
+			{
+				name = "RightLegCore",
+				pos = Vector3.new(6, 3.5, 0),
+				size = Vector3.new(3.2, 7, 3.2),
+			},
+			{ name = "Pelvis", pos = Vector3.new(0, 6.2, 0), size = Vector3.new(14, 2.4, 7) },
+			{
+				name = "BackSpine",
+				pos = Vector3.new(0, 10.5, -2.8),
+				size = Vector3.new(6, 7.5, 2.4),
+			},
+			{ name = "TopBridge", pos = Vector3.new(0, 14, 0), size = Vector3.new(12, 2.2, 6.5) },
+			{ name = "Head", pos = Vector3.new(0, 17, 0.5), size = Vector3.new(5.5, 4.5, 5.5) },
+		}
 
 	local backSpinePart: BasePart? = nil
 	for idx, spec in ipairs(frameSpecs) do
@@ -761,6 +814,9 @@ function TitanSpawnerService.spawnTitan(forcedClassId: TitanConfig.TitanClassId?
 		framePart.Anchored = true
 		framePart.Material = Enum.Material.Concrete
 		framePart.Color = classDef.frameColor
+		if isKrake then
+			framePart:SetAttribute("RigGroup", "Static")
+		end
 		framePart.Parent = model
 		if idx == 1 then
 			model.PrimaryPart = framePart
@@ -790,6 +846,8 @@ function TitanSpawnerService.spawnTitan(forcedClassId: TitanConfig.TitanClassId?
 			then
 				framePart.Transparency = 1
 			end
+		elseif spec.name == "Head" and isKrake then
+			backSpinePart = framePart -- Abgas
 		elseif spec.name == "Head" then
 			local headAsset = if classDef.id == "MK1_RostKrake"
 				then AssetRegistry.NAMES.TitanHead_MK1_Krake
@@ -841,7 +899,7 @@ function TitanSpawnerService.spawnTitan(forcedClassId: TitanConfig.TitanClassId?
 
 	if newLook then
 		TitanVisuals.dressFrame(model, origin + dropOffset, classDef)
-	else
+	elseif not isKrake then
 		local trimDark = Color3.fromRGB(40, 44, 52)
 		local pistonChrome = Color3.fromRGB(185, 195, 208)
 
@@ -1020,7 +1078,9 @@ function TitanSpawnerService.spawnTitan(forcedClassId: TitanConfig.TitanClassId?
 		end
 	end
 
-	for _, xEye in ipairs({ -1.3, 1.3 }) do
+	-- die Krake traegt ihre Augen im Mesh
+	local eyeOffsets: { number } = if isKrake then {} else { -1.3, 1.3 }
+	for _, xEye in ipairs(eyeOffsets) do
 		local eye = Instance.new("Part")
 		eye.Name = "TitanEye"
 		eye.Size = Vector3.new(1.1, 0.8, 0.5)
@@ -1162,7 +1222,7 @@ function TitanSpawnerService.spawnTitan(forcedClassId: TitanConfig.TitanClassId?
 	local core = Instance.new("Part")
 	core.Name = "TitanCore"
 	core.Size = coreCfg.size
-	core.Position = origin + coreCfg.offset + dropOffset
+	core.Position = origin + (classDef.coreOffset or coreCfg.offset) + dropOffset
 	core.Anchored = true
 	core.Material = Enum.Material.ForceField
 	core.Color = classDef.accentColor
@@ -1181,12 +1241,15 @@ function TitanSpawnerService.spawnTitan(forcedClassId: TitanConfig.TitanClassId?
 	local coreAsset = if classDef.tier >= 3
 		then AssetRegistry.NAMES.CoreAbyssal
 		else AssetRegistry.NAMES.CoreStandard
-	local coreVis = AssetRegistry.cloneVisual(
-		coreAsset,
-		core.CFrame,
-		core,
-		{ anchored = false, canCollide = false }
-	)
+	local coreDressed = newLook and TitanVisuals.dressCore(core, classDef)
+	local coreVis = if coreDressed
+		then nil
+		else AssetRegistry.cloneVisual(
+			coreAsset,
+			core.CFrame,
+			core,
+			{ anchored = false, canCollide = false }
+		)
 	if coreVis then
 		core.Transparency = 1
 		if coreVis:IsA("BasePart") then
@@ -1543,6 +1606,20 @@ function TitanSpawnerService.damagePart(
 					_lastHitFlinchAt = now
 					_fireTitanAnimEvent("HitFlinch", 0.25, 0.4, nil)
 				end
+			end
+		end
+
+		-- Krake: ohne Wurzel haengt die Spitze in der Luft, also faellt sie mit (normal gutgeschrieben)
+		local arm = if detached
+			then string.match(
+				(part:GetAttribute("BreakGroupId") :: string?) or "",
+				"^KrakeArm(%d)A$"
+			)
+			else nil
+		if arm and _activeTitanModel then
+			local tip = _activeTitanModel:FindFirstChild("KrakeArm" .. arm .. "B")
+			if tip and tip:IsA("BasePart") and tip:GetAttribute("IsBreakGroup") == true then
+				TitanSpawnerService.damagePart(player, tip, math.huge)
 			end
 		end
 

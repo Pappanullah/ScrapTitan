@@ -27,6 +27,7 @@ local FeatureFlags = {
 	NEW_CUT = true,
 	-- Paket 4: Schwachpunkte, Server-Hitze, Kombo, Krit, Beuteflug; false = wie vorher
 	CUT_V2 = true,
+	SCRAP_OUTFIT = true,
 	NEW_UI_KIT = true,
 	OVERLOAD_PHASE = false,
 }
