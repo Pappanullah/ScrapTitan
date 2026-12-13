@@ -123,7 +123,73 @@ local function _flag(ctx: Ctx, foot: Vector3, side: number, color: Color3, phase
 	SceneryKit.swing(model, Vector3.new(0, 28, 0), 2.6, phase)
 end
 
-local function _buildFree(ctx: Ctx): ()
+-- freie Docks sind Werkstaetten, die auf jemanden warten: drei Aufbauten im Wechsel
+local function _round(ctx: Ctx, name: string, size: Vector3, at: Vector3, color: Color3): Part
+	local part = _box(ctx, name, size, at, color)
+	part.Shape = Enum.PartType.Cylinder
+	part.CFrame = part.CFrame * CFrame.Angles(0, 0, math.pi / 2)
+	return part
+end
+
+local function _freeCrane(ctx: Ctx): ()
+	local accent = ctx.accent
+	_box(ctx, "CraneFoot", Vector3.new(3, 0.8, 3), Vector3.new(8, 0.4, 8), DARK, true)
+	_box(ctx, "CraneMast", Vector3.new(1, 11, 1), Vector3.new(8, 5.9, 8), accent, true)
+	_box(ctx, "CraneArm", Vector3.new(9, 0.9, 0.9), Vector3.new(4.2, 11.4, 8), GOLD)
+	_box(ctx, "CraneCab", Vector3.new(2.2, 2, 2.2), Vector3.new(8, 12.4, 8), WHITE)
+	local hook = _rig(ctx, "CraneHook", Vector3.new(1, 11, 8))
+	local function piece(name: string, size: Vector3, at: Vector3, color: Color3): ()
+		_part(ctx, hook, name, size, CFrame.new(at), color)
+	end
+	piece("Rope", Vector3.new(0.15, 4.4, 0.15), Vector3.new(1, 8.8, 8), DARK)
+	piece("Load", Vector3.new(2.6, 2.2, 2.6), Vector3.new(1, 5.6, 8), accent)
+	piece("LoadBand", Vector3.new(2.8, 0.4, 2.8), Vector3.new(1, 5.6, 8), WHITE)
+	SceneryKit.swing(hook, Vector3.new(0, 0, 8), 3.4, 0)
+end
+
+local function _freeStack(ctx: Ctx): ()
+	local accent = ctx.accent
+	_box(ctx, "Crate", Vector3.new(3.4, 3.4, 3.4), Vector3.new(8.4, 1.7, 8.4), Kit.WOOD, true)
+	_box(ctx, "CrateLid", Vector3.new(3.8, 0.4, 3.8), Vector3.new(8.4, 3.6, 8.4), accent)
+	_box(ctx, "Crate", Vector3.new(2.4, 2.4, 2.4), Vector3.new(8.2, 5, 8.6), Kit.WOOD)
+	for i, spot in { Vector3.new(4.8, 1.5, 9.2), Vector3.new(8.8, 1.5, 4.6) } do
+		_round(ctx, "Barrel", Vector3.new(3, 2.4, 2.4), spot, if i == 1 then accent else GOLD)
+		_round(ctx, "BarrelBand", Vector3.new(0.4, 2.7, 2.7), spot, WHITE)
+	end
+	_box(ctx, "Bench", Vector3.new(6, 0.5, 2.4), Vector3.new(-7, 2.4, 9), WHITE, true)
+	for _, x in { -9.6, -4.4 } do
+		_box(ctx, "BenchLeg", Vector3.new(0.5, 2.2, 2), Vector3.new(x, 1.1, 9), DARK)
+	end
+	_box(ctx, "Toolbox", Vector3.new(2, 1.1, 1.2), Vector3.new(-7.8, 3.2, 9), accent)
+	_round(ctx, "SawBlade", Vector3.new(0.3, 1.8, 1.8), Vector3.new(-5.6, 2.9, 9), GOLD)
+end
+
+local function _freeRobot(ctx: Ctx): ()
+	local accent = ctx.accent
+	_round(ctx, "Stand", Vector3.new(0.8, 5.6, 5.6), Vector3.new(7.6, 0.4, 7.6), DARK)
+	for _, side in { -1, 1 } do
+		_box(ctx, "RobotLeg", Vector3.new(1, 2, 1), Vector3.new(7.6 + side, 1.8, 7.6), WHITE)
+		_box(
+			ctx,
+			"RobotArm",
+			Vector3.new(0.8, 2.8, 0.8),
+			Vector3.new(7.6 + side * 2.4, 4.4, 7.6),
+			DARK
+		)
+	end
+	_box(ctx, "RobotBody", Vector3.new(3.6, 3, 2.6), Vector3.new(7.6, 4.3, 7.6), accent, true)
+	_neon(ctx, ctx.folder, Vector3.new(1.2, 1.2, 0.3), Vector3.new(7.6, 4.5, 6.2), LAMP)
+	-- der Kopf liegt noch daneben: hier wird gebaut
+	_box(ctx, "RobotHead", Vector3.new(2.4, 2, 2.2), Vector3.new(3.2, 1, 8.6), WHITE)
+	_box(ctx, "RobotFace", Vector3.new(1.8, 1, 0.2), Vector3.new(3.2, 1.1, 7.4), DARK)
+	_round(ctx, "Gear", Vector3.new(0.6, 3, 3), Vector3.new(-7.5, 0.3, 8.5), GOLD)
+	_round(ctx, "GearHub", Vector3.new(0.9, 1.2, 1.2), Vector3.new(-7.5, 0.45, 8.5), accent)
+end
+
+local FREE_SETS: { (ctx: Ctx) -> () } = { _freeCrane, _freeStack, _freeRobot }
+
+local function _buildFree(ctx: Ctx, index: number): ()
+	FREE_SETS[(index - 1) % #FREE_SETS + 1](ctx)
 	_box(ctx, "FreePost", Vector3.new(0.6, 3.6, 0.6), Vector3.new(8.25, 1.8, -11.3), DARK)
 	local board = _box(
 		ctx,
@@ -328,10 +394,17 @@ local function _buildCrown(ctx: Ctx): ()
 	_box(ctx, "GoldRoofSign", Vector3.new(4, 1, 0.4), Vector3.new(8.6, 6.9, 4.2), GOLD)
 end
 
-local function _build(folder: Instance, base: CFrame, accent: Color3, name: string?, stage: number)
+local function _build(
+	folder: Instance,
+	base: CFrame,
+	accent: Color3,
+	name: string?,
+	stage: number,
+	index: number
+)
 	local ctx: Ctx = { folder = folder, base = base, accent = accent }
 	if not name then
-		_buildFree(ctx)
+		_buildFree(ctx, index)
 		return
 	end
 	_buildTrim(ctx)
@@ -350,11 +423,12 @@ end
 
 -- Kurzform mit deutschem Komma: 950, 12,3K, 4M
 local function _short(value: number): string
-	local units = { { 1e12, "T" }, { 1e9, "B" }, { 1e6, "M" }, { 1e3, "K" } }
+	local units = { { 1e12, " Bio." }, { 1e9, " Mrd." }, { 1e6, " Mio." }, { 1e4, " Tsd." } }
 	for _, unit in units do
 		local size = unit[1] :: number
 		if value >= size then
-			local text = string.format("%.1f", math.floor(value / size * 10) / 10)
+			local per = if size == 1e4 then 1e3 else size
+			local text = string.format("%.1f", math.floor(value / per * 10) / 10)
 			text = string.gsub(string.gsub(text, "%.0$", ""), "%.", ",")
 			return text .. (unit[2] :: string)
 		end
@@ -416,7 +490,7 @@ function IslandDock.update(dockModel: Model, info: DockInfo): ()
 		fresh:SetAttribute("BuiltOwner", owner or "")
 		fresh:SetAttribute("BuiltStage", stage)
 		local base = platform.CFrame * CFrame.new(0, platform.Size.Y / 2, 0)
-		_build(fresh, base, accent, owner, stage)
+		_build(fresh, base, accent, owner, stage, index)
 		fresh.Parent = dockModel
 		folder = fresh
 	end
