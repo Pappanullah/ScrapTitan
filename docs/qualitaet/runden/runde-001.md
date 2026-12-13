@@ -1,6 +1,6 @@
 # Runde 1: Bestandsaufnahme (Zwischenstand)
 
-Gebaut wurde nichts. Nur Spielcode gelesen, nicht geändert.
+Teil 1: Bestandsaufnahme. Teil 2: erste Behebungen.
 
 | Schritt | Beleg | Stand |
 |---|---|---|
@@ -12,11 +12,11 @@ Gebaut wurde nichts. Nur Spielcode gelesen, nicht geändert.
 | Angreifen, Vergleichen | entfällt, nichts gebaut | |
 
 ## Zahlen (Abschnitt 8)
-1. neue Mängel: 100 (Soll 60): Ja
-2. behoben: 0 (Soll 30): Nein
-3. davon schwer: 0 (Soll 10): Nein
+1. neue Mängel: 101 (Soll 60): Ja
+2. behoben: 14 (Soll 30): Nein
+3. davon schwer: 10 (Soll 10): Ja
 4. Wow oder Neubau: Nein
-5. Bereiche angefasst: 0 gebaut: Nein
+5. Bereiche angefasst: Oberfläche, Spielgefühl, Verständlichkeit (3 von 5): Nein
 6. Kataloge vollständig: 0 von 22 (Soll 6): Nein
 7. eigene Ideen: 0 (Soll 5): Nein
 8. neue Aufgaben: 100 (Soll 50): Ja

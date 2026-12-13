@@ -73,6 +73,7 @@ function SkillWindow.create(parent: Instance)
 			local button = WindowKit.button(card, "", UiTheme.COLORS.BG_ELEVATED)
 			button.Position = UDim2.new(0, 8, 1, -60)
 			button.Size = UDim2.new(1, -16, 0, 52)
+			button.TextSize = 17
 			button.Activated:Connect(function()
 				Remotes.get("UnlockSkill"):FireServer(node.id)
 			end)
@@ -108,15 +109,19 @@ function SkillWindow.create(parent: Instance)
 		local state = latest
 		local sp = if state then state.skillPoints or 0 else 0
 		local unlocked = if state and state.unlockedSkills then state.unlockedSkills else {}
-		points.Text = string.format("Punkte: %d", sp)
+		points.Text = if sp > 0
+			then string.format("Punkte: %d", sp)
+			else "Punkte: 0 – hol einen Titan-Kern!"
 		for id, entry in nodes do
 			local has = unlocked[id] == true
 			local open = entry.node.prereq == nil or unlocked[entry.node.prereq :: string] == true
 			local ready = not has and open and sp >= entry.node.cost
+			local before = entry.node.prereq and TEXTS[entry.node.prereq :: string]
 			entry.button.Text = if has
 				then "✓ Hast du"
-				elseif open then "1 Punkt"
-				else "■ später"
+				elseif ready then "1 Punkt"
+				elseif open then "fehlt 1 Punkt"
+				else "erst " .. (if before then before[1] else "davor")
 			entry.button.BackgroundColor3 = if ready
 				then UiTheme.COLORS.ACCENT_SUCCESS
 				else UiTheme.COLORS.BG_ELEVATED

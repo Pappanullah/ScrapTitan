@@ -5568,9 +5568,13 @@ function MainHud.init(
 			toastStroke.Thickness = if strokeColor then 2.2 else 1.6
 		end
 		-- bei offenem Fenster ganz nach oben, sonst verdeckt sie dessen Inhalt
+		local touch = UserInputService.PreferredInput == Enum.PreferredInput.Touch
+		-- am Handy schmaler, damit sie neben dem Schneide-Knopf bleibt
+		toastLbl.Size = UDim2.fromOffset(if touch then 400 else 460, 34)
+		local half = if touch then -200 else -230
 		toastLbl.Position = if UiTheme.isWindowOpen()
-			then UDim2.new(0.5, -230, 0, 4)
-			else UDim2.new(0.5, -230, 1, -134)
+			then UDim2.new(0.5, half, 0, 4)
+			else UDim2.new(0.5, half, 1, if touch then -108 else -156)
 		toastLbl.Visible = true
 		task.delay(2.5, function()
 			if toastToken == t then
@@ -7112,11 +7116,11 @@ function MainHud.init(
 			):Play()
 			if payload.collapseCountdown > 0 then
 				titanLabel.Text = string.format(
-					"EINSTURZ IN %ds! (%s)",
+					"Neuer Titan in %d s (%s)",
 					payload.collapseCountdown,
 					payload.titanName
 				)
-				titanLabel.TextColor3 = UiTheme.COLORS.RED
+				titanLabel.TextColor3 = UiTheme.COLORS.TEXT_MAIN
 				titanBarFill.BackgroundColor3 = UiTheme.COLORS.RED
 			elseif payload.coreExposed then
 				titanLabel.Text = string.format("KERN OFFEN! %s", payload.titanName)

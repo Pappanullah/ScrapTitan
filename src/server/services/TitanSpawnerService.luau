@@ -1909,6 +1909,9 @@ function TitanSpawnerService.init(): ()
 		while true do
 			task.wait(1)
 			if _titanActive and os.clock() - _spawnTimestamp >= TitanConfig.MAX_TITAN_LIFETIME then
+				for _, p in Players:GetPlayers() do
+					PlayerDataService.sendToast(p, "Zeit um! Ein neuer Titan ist da.")
+				end
 				TitanSpawnerService.spawnTitan()
 			else
 				_broadcastTitanState()
