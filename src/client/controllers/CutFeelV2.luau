@@ -415,6 +415,10 @@ end
 
 -- Hitze und Kombo -----------------------------------------------------------
 
+-- Die ersten Male steht in der Leiste, wozu der goldene Bereich gut ist
+local HEAT_HINT_SHOWS = 4
+local _heatShows = 0
+
 local function _createHud(playerGui: Instance): ()
 	local gui = Instance.new("ScreenGui")
 	gui.Name = "ScrapTitanCutV2Gui"
@@ -486,7 +490,11 @@ local function _updateHud(now: number): ()
 	local heat = if jammed
 		then 100
 		else math.max(0, _heat - RULES.HEAT_COOL_PER_SEC * math.max(0, now - _heatAt))
-	_heatPanel.Visible = heat > 0.5
+	local showHeat = heat > 0.5
+	if showHeat and not _heatPanel.Visible then
+		_heatShows += 1
+	end
+	_heatPanel.Visible = showHeat
 	_heatFill.Size = UDim2.fromScale(math.clamp(heat / 100, 0, 1), 1)
 	local gold = not jammed and heat >= RULES.GOLD_MIN and heat <= RULES.GOLD_MAX
 	if jammed then
@@ -503,7 +511,10 @@ local function _updateHud(now: number): ()
 			else COLORS.ACCENT_AMBER
 		_heatStroke.Color = COLORS.OUTLINE
 		-- zu heiss: sagen, was zu tun ist, statt nur die Farbe zu wechseln
-		_heatText.Text = if heat > RULES.GOLD_MAX then "LOSLASSEN!" else "HITZE"
+		_heatText.Text = if heat > RULES.GOLD_MAX
+			then "LOSLASSEN!"
+			elseif _heatShows <= HEAT_HINT_SHOWS then "GOLD = +30%"
+			else "HITZE"
 	end
 
 	local left = _comboUntil - now

@@ -105,8 +105,9 @@ local function _due(entry: Entry, eye: CFrame, slow: number): boolean
 	end
 	local offset = entry.base.Position - eye.Position
 	local distance = offset.Magnitude
-	-- hinter der Kamera und nicht direkt nebenan: nicht zu sehen
-	if distance > 60 and offset:Dot(eye.LookVector) < 0 then
+	-- ausserhalb des Bildes und nicht direkt nebenan: nicht zu sehen. 0.3 sind gut
+	-- 70 Grad zu jeder Seite, breiter als jeder Handy-Bildschirm
+	if distance > 60 and offset:Dot(eye.LookVector) < distance * 0.3 then
 		return false
 	end
 	local every = if distance > FAR_DISTANCE then 8 elseif distance > MID_DISTANCE then 3 else 1
@@ -137,21 +138,30 @@ local function _step(): ()
 	table.clear(_moveFrames)
 
 	for instance, entry in _spinning do
+		if not _due(entry, eye, slow) then
+			continue
+		end
 		local axis = instance:GetAttribute("SpinAxis")
-		if typeof(axis) == "Vector3" and _due(entry, eye, slow) then
+		if typeof(axis) == "Vector3" then
 			local turn = axis * math.rad(1) * now
 			_push(entry, entry.base * CFrame.Angles(turn.X, turn.Y, turn.Z))
 		end
 	end
 	for instance, entry in _bobbing do
+		if not _due(entry, eye, slow) then
+			continue
+		end
 		local height = instance:GetAttribute("BobHeight")
 		local seconds = instance:GetAttribute("BobSeconds")
-		if type(height) == "number" and type(seconds) == "number" and _due(entry, eye, slow) then
+		if type(height) == "number" and type(seconds) == "number" then
 			local lift = math.sin(now / seconds * math.pi * 2) * height
 			_push(entry, entry.base + Vector3.new(0, lift, 0))
 		end
 	end
 	for instance, entry in _swinging do
+		if not _due(entry, eye, slow) then
+			continue
+		end
 		local degrees = instance:GetAttribute("SwingDegrees")
 		local seconds = instance:GetAttribute("SwingSeconds")
 		local phase = instance:GetAttribute("SwingPhase")
@@ -159,7 +169,6 @@ local function _step(): ()
 			typeof(degrees) == "Vector3"
 			and type(seconds) == "number"
 			and type(phase) == "number"
-			and _due(entry, eye, slow)
 		then
 			local wave = math.sin((now / seconds + phase) * math.pi * 2)
 			local turn = degrees * math.rad(1) * wave
@@ -167,6 +176,9 @@ local function _step(): ()
 		end
 	end
 	for instance, entry in _riding do
+		if not _due(entry, eye, slow) then
+			continue
+		end
 		local offset = instance:GetAttribute("RideOffset")
 		local seconds = instance:GetAttribute("RideSeconds")
 		local phase = instance:GetAttribute("RidePhase")
@@ -174,7 +186,6 @@ local function _step(): ()
 			typeof(offset) == "Vector3"
 			and type(seconds) == "number"
 			and type(phase) == "number"
-			and _due(entry, eye, slow)
 		then
 			_push(entry, entry.base + offset * ((now / seconds + phase) % 1))
 		end
