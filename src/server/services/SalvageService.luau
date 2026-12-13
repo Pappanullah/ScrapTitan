@@ -20,6 +20,7 @@ local AnalyticsService = require(script.Parent:WaitForChild("AnalyticsService"))
 local ContractService = require(script.Parent:WaitForChild("ContractService"))
 local CoopExtractionService = require(script.Parent:WaitForChild("CoopExtractionService"))
 local CrawlerAiService = require(script.Parent:WaitForChild("CrawlerAiService"))
+local HarbourCrabService = require(script.Parent:WaitForChild("HarbourCrabService"))
 local CrewService = require(script.Parent:WaitForChild("CrewService"))
 local FinisherChainService = require(script.Parent:WaitForChild("FinisherChainService"))
 local OverloadPhaseService = require(script.Parent:WaitForChild("OverloadPhaseService"))
@@ -1032,6 +1033,7 @@ function SalvageService.init(): ()
 			-- Kriecher, Pylone und Wracks haben keine Schadensdeckelung
 			if
 				targetPart:GetAttribute("IsCrawler") == true
+				or targetPart:GetAttribute("IsHarbourBoss") == true
 				or targetPart:GetAttribute("IsShieldPylon") == true
 				or targetPart:GetAttribute("IsZoneWreck") == true
 			then
@@ -1041,6 +1043,9 @@ function SalvageService.init(): ()
 		if targetPart:GetAttribute("IsCrawler") == true then
 			hitAccepted, detached, hpRatio =
 				CrawlerAiService.damageCrawler(player, targetPart, damage)
+		elseif targetPart:GetAttribute("IsHarbourBoss") == true then
+			hitAccepted, detached, hpRatio =
+				HarbourCrabService.damage(player, targetPart, damage)
 		elseif targetPart:GetAttribute("IsShieldPylon") == true then
 			hitAccepted, detached, hpRatio =
 				TitanShieldService.damagePylon(player, targetPart, damage)

@@ -162,6 +162,19 @@ local function _setBeamEnabled(
 	b.Width1 = 1.75 * pulse
 end
 
+local function _findCrabPos(): Vector3?
+	local folder = Workspace:FindFirstChild("HarbourBoss")
+	local crab = folder and folder:FindFirstChild("SchrottKrabbe")
+	local root = crab and crab:FindFirstChild("Root")
+	return if root and root:IsA("BasePart") then root.Position else nil
+end
+
+local function _findHarbourSellPos(): Vector3?
+	local area = Workspace:FindFirstChild("Schrotthafen")
+	local pad = area and area:FindFirstChild("HafenVerkauf", true)
+	return if pad and pad:IsA("BasePart") then pad.Position else nil
+end
+
 local function _findNearestDropPos(fromPos: Vector3): Vector3?
 	local dropsFolder = Workspace:FindFirstChild("WorldDrops")
 	if not dropsFolder then
@@ -405,14 +418,24 @@ function TutorialController.init(): ()
 
 		local nextText = ""
 		local carryingCore = _localPlayer:GetAttribute("CarryingCore") == true
+		-- im Hafen zeigen die Ziele auf Krabbe und Hafen-Verkauf statt 500 Studs weit weg
+		local harbour = playerPos.Z < -340
 		if step < 2 then
 			local titanPos = _findActiveTitanPos()
+			local crabPos = if harbour then _findCrabPos() else nil
+			if crabPos then
+				titanPos = crabPos
+			end
 			local dist = math.round((titanPos - playerPos).Magnitude)
 			local key = if game:GetService("UserInputService").PreferredInput
 					== Enum.PreferredInput.Touch
 				then ""
 				else " [E]"
-			nextText = string.format("◆ SCHNEIDE DEN TITAN!%s (%dm)", key, dist)
+			nextText = string.format(
+				if crabPos then "◆ SCHNEIDE DIE KRABBE!%s (%dm)" else "◆ SCHNEIDE DEN TITAN!%s (%dm)",
+				key,
+				dist
+			)
 			_setBeamEnabled(
 				true,
 				titanPos,
@@ -438,6 +461,9 @@ function TutorialController.init(): ()
 				)
 			else
 				local sellPos = if state then _findSellZonePos(state.dockIndex) else nil
+				if harbour then
+					sellPos = _findHarbourSellPos() or sellPos
+				end
 				if sellPos then
 					local dist = math.round((sellPos - playerPos).Magnitude)
 					nextText = string.format("◆ AB ZUM VERKAUF! (%dm)", dist)

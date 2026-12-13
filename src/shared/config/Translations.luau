@@ -204,6 +204,7 @@ Translations.PATTERNS = {
 	{ "^Ziel: Magnet — noch %$(%d+)$", "Goal: Magnet — $%1 to go" },
 	{ "^EINSTURZ IN (%d+)s! (.+)$", "COLLAPSE IN %1s! %2" },
 	{ "^◆ SCHNEIDE DEN TITAN!(.-) %((%d+)m%)$", "◆ CUT THE TITAN!%1 (%2m)" },
+	{ "^◆ SCHNEIDE DIE KRABBE!(.-) %((%d+)m%)$", "◆ CUT THE CRAB!%1 (%2m)" },
 	{ "^◆ SAMMLE SCHROTT (%d+)/(%d+) %((%d+)m%)$", "◆ GRAB SCRAP %1/%2 (%3m)" },
 	{ "^◆ AB ZUM VERKAUF! %((%d+)m%)$", "◆ GO SELL IT! (%1m)" },
 	{ "^◆ AB ZUM VERKAUF!$", "◆ GO SELL IT!" },

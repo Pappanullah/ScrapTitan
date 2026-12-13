@@ -58,3 +58,8 @@ Auftrag: `docs/AUFTRAG_GROSSAUSBAU.md`. Zweig: `overhaul-77`. Stapel: `docs/GROS
 - Naechstes: Belohnung beim Schneiden groesser anzeigen, Weltpruefung, Foerderband/Parcours testen, zweites Gebiet mit eigenem Titan
 - 13.12. abends: klare Ziel-Saetze, Verkauf erst bei voller Tasche, kurze Beute-Meldung, Titan-Leiste nur nahe der Arena, Hafenboden dunkler. Weltpruefung Hafen (Server): sauber; Parcours 9/9 gesprungen; Foerderband traegt.
 - Offen: Runde 1 noch unter 30 Verbesserungen; zweites Gebiet mit eigenem Titan; Noten nach neuer Kritik; Handy-Bildrate; nach main uebernehmen (E4)
+
+## Runde 2 (13.12.)
+- NEU: Schrott-Krabbe in der Hafen-Arena (HarbourCrabService): 6 Beine + 2 Scheren abschneidbar, dann Panzer; angekuendigter Hieb; $600 Praemie; Wiederkehr nach 90 s. Im Spiel besiegt.
+- NEU: Verkaufsstand im Hafen, Ziel-Pfeil zeigt dort auf Krabbe und Stand
+- Offen: Krabbe auf dem Handy und zu zweit ansehen; Hieb-Markierung im Bild pruefen; Balance

@@ -45,6 +45,7 @@ local ToolVisualService = require(ServicesFolder:WaitForChild("ToolVisualService
 local ExoVisualService = require(ServicesFolder:WaitForChild("ExoVisualService"))
 local ScrapOutfitService = require(ServicesFolder:WaitForChild("ScrapOutfitService"))
 local HarbourService = require(ServicesFolder:WaitForChild("HarbourService"))
+local HarbourCrabService = require(ServicesFolder:WaitForChild("HarbourCrabService"))
 local DockTrophyService = require(ServicesFolder:WaitForChild("DockTrophyService"))
 local SkillTreeService = require(ServicesFolder:WaitForChild("SkillTreeService"))
 local RebirthService = require(ServicesFolder:WaitForChild("RebirthService"))
@@ -201,7 +202,8 @@ if FeatureFlags.NEW_ISLAND then
 		end
 	)
 	-- erst jetzt steht der Hafen
-	HarbourService.init()
+	HarbourService.init(DockService.handleFunnelTouch)
+	HarbourCrabService.init()
 end
 TitanWindowService.init()
 WorldPerfAuditService.init()

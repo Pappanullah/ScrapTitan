@@ -59,6 +59,7 @@ local function _isValidTarget(part: Instance?): boolean
 	if
 		part:GetAttribute("IsBreakGroup") == true
 		or part:GetAttribute("IsCrawler") == true
+		or part:GetAttribute("IsHarbourBoss") == true
 		or part:GetAttribute("IsShieldPylon") == true
 		or part:GetAttribute("IsZoneWreck") == true
 	then
@@ -73,7 +74,8 @@ end
 -- Die Zielliste wird abseits der Bild-Schleife gesammelt (kein GetDescendants in RenderStepped).
 local CANDIDATE_REFRESH = 0.25
 local _candidates: { BasePart } = {}
-local TARGET_CONTAINERS = { "ActiveTitan", "TitanShieldPylons", "ActiveCrawlers", "ZoneWrecks" }
+local TARGET_CONTAINERS =
+	{ "ActiveTitan", "TitanShieldPylons", "ActiveCrawlers", "ZoneWrecks", "HarbourBoss" }
 
 local function _refreshCandidates(): ()
 	local list: { BasePart } = {}

@@ -127,6 +127,59 @@ local function _bindRobot(body: BasePart): ()
 	end)
 end
 
+-- Verkaufsstand im Hafen, sonst laeuft man mit voller Tasche 580 Studs zurueck
+local function _buildStall(area: Instance, onSell: (BasePart) -> ()): ()
+	local model = Instance.new("Model")
+	model.Name = "HafenVerkaufsstand"
+	model.ModelStreamingMode = Enum.ModelStreamingMode.Persistent
+	local center = Vector3.new(34, 0.75, -489)
+	local green = Color3.fromRGB(56, 200, 96)
+	local navy = Color3.fromRGB(34, 40, 70)
+
+	local function add(name: string, size: Vector3, offset: Vector3, color: Color3): Part
+		local p = Instance.new("Part")
+		p.Name = name
+		p.Size = size
+		p.Position = center + offset
+		p.Color = color
+		p.Material = Enum.Material.SmoothPlastic
+		p.Anchored = true
+		p.TopSurface = Enum.SurfaceType.Smooth
+		p.Parent = model
+		return p
+	end
+
+	local pad = add("HafenVerkauf", Vector3.new(11, 0.4, 11), Vector3.new(0, 0.2, 0), green)
+	pad.Material = Enum.Material.Neon
+	pad.Transparency = 0.25
+	pad.CanCollide = false
+	pad.Touched:Connect(onSell)
+	for _, x in { -6, 6 } do
+		add("Post", Vector3.new(0.9, 9, 0.9), Vector3.new(x, 4.5, -6), navy)
+		add("Post", Vector3.new(0.9, 9, 0.9), Vector3.new(x, 4.5, 6), navy)
+	end
+	for i = 0, 6 do
+		local color = if i % 2 == 0 then green else Color3.fromRGB(246, 246, 240)
+		add("Roof", Vector3.new(2, 0.6, 14), Vector3.new(-6 + i * 2, 9.3, 0), color)
+	end
+
+	local gui = Instance.new("BillboardGui")
+	gui.Size = UDim2.fromScale(10, 3)
+	gui.StudsOffsetWorldSpace = Vector3.new(0, 12, 0)
+	gui.LightInfluence = 0
+	gui.MaxDistance = 250
+	gui.Parent = pad
+	local text = Instance.new("TextLabel")
+	text.Size = UDim2.fromScale(1, 1)
+	text.BackgroundColor3 = navy
+	text.Font = Enum.Font.GothamBlack
+	text.TextScaled = true
+	text.TextColor3 = green
+	text.Text = "$ VERKAUF"
+	text.Parent = gui
+	model.Parent = area
+end
+
 local function _bind(inst: Instance): ()
 	if not inst:IsA("BasePart") then
 		return
@@ -141,7 +194,7 @@ local function _bind(inst: Instance): ()
 	end
 end
 
-function HarbourService.init(): ()
+function HarbourService.init(onSell: (BasePart) -> ()): ()
 	local area = Workspace:FindFirstChild("Schrotthafen")
 	if not area then
 		return
@@ -149,6 +202,7 @@ function HarbourService.init(): ()
 	for _, inst in area:GetDescendants() do
 		_bind(inst)
 	end
+	_buildStall(area, onSell)
 	CollectionService:AddTag(area, "PlayArea")
 	Players.PlayerRemoving:Connect(function(player: Player)
 		_talkLimiter.clear(player)
