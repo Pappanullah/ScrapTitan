@@ -1340,13 +1340,15 @@ function AdminTestService.runCombatLoopSmokeTest(player: Player): boolean
 			string.format("HydratedAssetCount < 128 (got %d)", hydratedCount)
 		)
 
-		-- O65: EconomyConfig Single Source of Truth, Lv.8 Upgrades & Anti-Inflation Soft-Cap (0 DataStore-Writes)
+		-- O65: EconomyConfig Single Source of Truth, Upgrades (seit O77: 16 Stufen) & Anti-Inflation Soft-Cap (0 DataStore-Writes)
 		assert(EconomyConfig.applySoftCap(1) == 1, "applySoftCap(1) ~= 1")
 		assert(EconomyConfig.applySoftCap(6) == 6, "applySoftCap(6) ~= 6")
 		local cappedHuge = EconomyConfig.applySoftCap(100)
 		assert(cappedHuge <= 18 and cappedHuge > 6, "applySoftCap(100) out of (6, 18]")
 		assert(Upgrades.getNextCost("CutterPower", 7) == 8500, "CutterPower Lv.8 cost ~= 8500")
-		assert(Upgrades.getNextCost("CutterPower", 8) == nil, "CutterPower has a Lv.9")
+		assert(Upgrades.getNextCost("CutterPower", 8) == 20000, "CutterPower Lv.9 cost ~= 20000")
+		assert(Upgrades.getNextCost("CutterPower", 15) == 1000000, "CutterPower Lv.16 cost ~= 1e6")
+		assert(Upgrades.getNextCost("CutterPower", 16) == nil, "CutterPower has a Lv.17")
 		assert(
 			EconomyConfig.simulateProgressionSnapshot().zoneCount == 6,
 			"EconomyConfig zoneCount ~= 6"
