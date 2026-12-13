@@ -154,6 +154,66 @@ local function _meadow(
 	end
 end
 
+-- Wege, Arena, Stationen und Docks bleiben ohne Buesche
+local BUSY = {
+	{ -26, 71, 11 },
+	{ 22, 70, 11 },
+	{ 35, 98, 11 },
+	{ -26, 117, 11 },
+	{ 24, 124, 11 },
+}
+
+local function _openGrass(x: number, z: number, radius: number): boolean
+	local distance = math.sqrt(x * x + z * z)
+	if distance < 47 or distance > radius - 38 then
+		return false
+	end
+	if math.abs(x) < 12 and z > 0 then
+		return false
+	end
+	if x > 0 and x < 24 and math.abs(z - 70) < 9 then
+		return false
+	end
+	for _, spot in BUSY do
+		if (x - spot[1]) ^ 2 + (z - spot[2]) ^ 2 < spot[3] ^ 2 then
+			return false
+		end
+	end
+	return not ScrapProps.occupies(x, z)
+end
+
+-- Grasbueschel und vereinzelte Blumen, damit die Wiese nicht wie eine Platte aussieht
+local function _tufts(folder: Folder, mounds: { Mound }, top: number, radius: number): ()
+	local rng = Random.new(762)
+	local placed = 0
+	for _ = 1, 900 do
+		if placed >= 220 then
+			break
+		end
+		local x = rng:NextNumber(-radius, radius)
+		local z = rng:NextNumber(-radius, radius)
+		if not _openGrass(x, z, radius) then
+			continue
+		end
+		placed += 1
+		local at = Vector3.new(x, _surface(mounds, top, x, z), z)
+		if placed % 6 == 0 then
+			Scenery.flowers(folder, at, rng)
+			continue
+		end
+		local color = if placed % 2 == 0 then GRASS_DARK else GRASS_LIGHT
+		local turn = rng:NextNumber(0, math.pi)
+		for blade = -1, 1 do
+			local height = if blade == 0 then 2.4 else 1.7
+			local cf = CFrame.new(at)
+				* CFrame.Angles(0, turn, 0)
+				* CFrame.new(blade * 0.45, height * 0.4, 0)
+				* CFrame.Angles(0, 0, math.rad(-blade * 24))
+			_ground(Scenery.deco(folder, "Tuft", Vector3.new(0.45, height, 0.2), cf, color))
+		end
+	end
+end
+
 function IslandDecor.build(island: Folder, top: number, radius: number): ()
 	local folder = Instance.new("Folder")
 	folder.Name = "Decor"
@@ -171,6 +231,7 @@ function IslandDecor.build(island: Folder, top: number, radius: number): ()
 		end
 	end
 	_meadow(folder, mounds, top, radius, rng)
+	_tufts(folder, mounds, top, radius)
 	ScrapProps.build(folder, top)
 	Scenery.cliffs(folder, top, radius, rng)
 	_neighbours(folder, radius, rng)

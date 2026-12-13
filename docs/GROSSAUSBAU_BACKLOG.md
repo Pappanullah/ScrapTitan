@@ -12,7 +12,7 @@
 - [ ] 6. Klotz — Die Drohnenstation ist von hinten und seitlich ein kahler blauer Kasten ohne erkennbare Drohne (02_drohnen_hinten, 09_drohnen). _(Kritik)_
 - [ ] 7. Klotz — Vier „Tor“-Gestelle aus Riesenquadern mit bunten Würfeln haben keine erkennbare Funktion (08_mittel_90, 15_oben_mitte). _(Kritik)_
 - [ ] 8. Figur — Die Spielerfigur ist eine fast rein schwarze Silhouette und geht optisch unter (16_spawn_blick, 17_spawn_zurueck). _(Kritik)_
-- [ ] 9. Boden — Riesige einfarbig neongrüne Flächen ohne Gras, Muster oder Kleinkram (17_spawn_zurueck, 11_freunde). _(Kritik)_
+- [x] 9. Boden — Riesige einfarbig neongrüne Flächen ohne Gras, Muster oder Kleinkram (17_spawn_zurueck, 11_freunde). _(Kritik)_
 - [x] 10. Größe — Der Titan wirkt vom Spawn aus kaum größer als die Häuser, kein Staunen (16_spawn_blick). _(Kritik)_
 - [x] 11. Größe — Aus mittlerer Entfernung ist er ein Spielzeug in einer viel zu großen leeren Scheibe (08_mittel_90). _(Kritik)_
 - [ ] 12. Welt — Die ganze Welt ist eine kleine runde Scheibe, die man mit einem Blick erfasst (14_oben_gesamt, 18_weit_nord). _(Kritik)_

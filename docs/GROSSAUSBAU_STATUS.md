@@ -131,3 +131,6 @@ Auftrag: `docs/AUFTRAG_GROSSAUSBAU.md`. Zweig: `overhaul-77`. Stapel: `docs/GROS
 
 ## Runde 18
 - Ziel-Leiste unten mit Bild des naechsten Kaufs und kurzen Zahlen
+
+## Runde 19
+- Wiese mit Grasbuescheln und Blumen; Wege, Arena, Stationen frei
