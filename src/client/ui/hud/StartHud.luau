@@ -98,6 +98,23 @@ local function _button(parent: Instance, name: string, text: string, color: Colo
 	return btn
 end
 
+-- Bild links im Knopf statt eines Schriftzeichens
+local function _badge(btn: TextButton, id: string): ()
+	local padding = Instance.new("UIPadding")
+	padding.PaddingLeft = UDim.new(0, 30)
+	padding.Parent = btn
+	local holder = Instance.new("Frame")
+	holder.Name = "Badge"
+	holder.AnchorPoint = Vector2.new(0, 0.5)
+	holder.Position = UDim2.new(0, -27, 0.5, 0)
+	holder.Size = UDim2.fromOffset(60, 56)
+	holder.BackgroundTransparency = 1
+	-- der UIScale schrumpft um den Ankerpunkt: links mittig bleibt stehen
+	Instance.new("UIScale", holder).Scale = 0.55
+	holder.Parent = btn
+	ShopIcons.draw(holder, id, 0)
+end
+
 local function _buildMoneyCard(screenGui: ScreenGui): ()
 	local card = Instance.new("Frame")
 	card.Name = "StartMoneyCard"
@@ -233,8 +250,10 @@ local function _buildMenus(screenGui: ScreenGui, openWindow: (string) -> ()): ()
 	row.Position = if touch then UDim2.fromOffset(10, 142) else UDim2.new(0, 10, 1, -64)
 	row.Parent = screenGui
 
-	local shopBtn = _button(row, "StartShopBtn", "⇄ SHOP", UiTheme.COLORS.ACCENT_AMBER)
-	local moreBtn = _button(row, "StartMoreBtn", "◆ MEHR", UiTheme.COLORS.ACCENT_CYAN)
+	local shopBtn = _button(row, "StartShopBtn", "SHOP", UiTheme.COLORS.ACCENT_AMBER)
+	local moreBtn = _button(row, "StartMoreBtn", "MEHR", UiTheme.COLORS.ACCENT_CYAN)
+	_badge(shopBtn, "Shop")
+	_badge(moreBtn, "More")
 	moreBtn.Position = UDim2.fromOffset(118, 0)
 	moreBtn.Visible = false -- geht nach dem ersten Verkauf auf
 
@@ -392,8 +411,8 @@ local function _buildMenus(screenGui: ScreenGui, openWindow: (string) -> ()): ()
 	shopBtn.Activated:Connect(openShop)
 	moreBtn.Activated:Connect(toggleMore)
 	if not touch then
-		shopBtn.Text = "⇄ SHOP [B]"
-		moreBtn.Text = "◆ MEHR [N]"
+		shopBtn.Text = "SHOP [B]"
+		moreBtn.Text = "MEHR [N]"
 		shopBtn.TextSize = 16
 		moreBtn.TextSize = 16
 	end

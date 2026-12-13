@@ -242,6 +242,8 @@ local function _ensureDrone(player: Player, hrp: BasePart, humanoid: Humanoid): 
 
 	_drones[player] = drone
 	player:SetAttribute("CompanionDroneActive", math.max(1, _getFusionTier(player)))
+	-- die Drohne vergroessert die Tasche: Anzeige sofort nachziehen
+	PlayerDataService.sync(player)
 	_diedConns[player] = humanoid.Died:Connect(function()
 		_destroyDrone(player)
 	end)

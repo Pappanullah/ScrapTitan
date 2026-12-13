@@ -4,6 +4,9 @@
 
 local Players = game:GetService("Players")
 
+local ShopIcons =
+	require(script.Parent.Parent:WaitForChild("ui"):WaitForChild("hud"):WaitForChild("ShopIcons"))
+
 local PlaytimeGiftHud = {}
 
 local function _build(): (ScreenGui, TextLabel)
@@ -15,7 +18,7 @@ local function _build(): (ScreenGui, TextLabel)
 	local label = Instance.new("TextLabel")
 	label.AnchorPoint = Vector2.new(1, 0)
 	label.Position = UDim2.new(1, -12, 0, 6)
-	label.Size = UDim2.fromOffset(150, 30)
+	label.Size = UDim2.fromOffset(164, 30)
 	label.BackgroundColor3 = Color3.fromRGB(24, 31, 61)
 	label.Font = Enum.Font.FredokaOne
 	label.TextSize = 15
@@ -30,6 +33,19 @@ local function _build(): (ScreenGui, TextLabel)
 	outline.Color = Color3.fromRGB(16, 22, 46)
 	outline.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
 	outline.Parent = label
+
+	-- gezeichnetes Geschenk statt eines Schriftzeichens
+	local padding = Instance.new("UIPadding")
+	padding.PaddingLeft = UDim.new(0, 26)
+	padding.Parent = label
+	local holder = Instance.new("Frame")
+	holder.AnchorPoint = Vector2.new(0, 0.5)
+	holder.Position = UDim2.new(0, -23, 0.5, 0)
+	holder.Size = UDim2.fromOffset(60, 56)
+	holder.BackgroundTransparency = 1
+	Instance.new("UIScale", holder).Scale = 0.45
+	holder.Parent = label
+	ShopIcons.draw(holder, "Daily", 0)
 
 	gui.Parent = Players.LocalPlayer:WaitForChild("PlayerGui")
 	return gui, label
@@ -57,8 +73,8 @@ function PlaytimeGiftHud.init(): ()
 				local elapsed = if running then math.min(5, os.clock() - readAt) else 0
 				local seconds = math.max(0, math.ceil(left - elapsed))
 				label.Text = if running or seconds == 0
-					then string.format("★ Bonus %d:%02d", seconds // 60, seconds % 60)
-					else "★ Bonus: lauf los!"
+					then string.format("Bonus %d:%02d", seconds // 60, seconds % 60)
+					else "Bonus: lauf los!"
 			end
 		end
 	end)

@@ -220,6 +220,14 @@ DRAW.Drone = function(box: Frame)
 	_shape(box, 30, 36, 12, 12, YELLOW, 6)
 end
 
+DRAW.Shop = function(box: Frame)
+	-- Einkaufswagen
+	_shape(box, 10, 12, 18, 7, WHITE, 3)
+	_shape(box, 34, 26, 40, 26, WHITE, 7)
+	_shape(box, 34, 26, 26, 6, BLUE, 3)
+	_shape(box, 22, 46, 13, 13, STEEL, 7)
+	_shape(box, 45, 46, 13, 13, STEEL, 7)
+end
 DRAW.Gear = function(box: Frame)
 	for i = 0, 3 do
 		_shape(box, 30, 28, 52, 12, STEEL, 3, i * 45)
