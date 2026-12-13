@@ -280,6 +280,9 @@ function CrateRouletteModal.create(parent: Instance)
 	robuxBtn.TextSize = 15
 	robuxBtn.TextTruncate = Enum.TextTruncate.AtEnd
 	robuxBtn.ZIndex = 36
+	-- ohne angelegtes Produkt kann man nichts kaufen, also zeigt sich der Knopf nicht
+	local robuxReady = Monetization.DEV_PRODUCTS.SpinWheel1x.id > 0
+	robuxBtn.Visible = robuxReady
 
 	local _spinning = false
 	cashBtn.Activated:Connect(function()
@@ -373,7 +376,7 @@ function CrateRouletteModal.create(parent: Instance)
 				end
 			end
 			-- Roblox ToS Pflicht: Robux-Spin ausblenden wenn Region gesperrt
-			robuxBtn.Visible = not state.arePaidRandomItemsRestricted
+			robuxBtn.Visible = robuxReady and not state.arePaidRandomItemsRestricted
 		end,
 		open = function(): ()
 			shell.setVisible(true)

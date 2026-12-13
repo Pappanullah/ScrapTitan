@@ -148,6 +148,7 @@ export type TitanStatePayload = {
 	coreHarvested: boolean,
 	nextSpawnIn: number,
 	collapseCountdown: number,
+	timeLeft: number, -- Sekunden, bis der Titan von selbst geht
 	acidLevel: number,
 	acidRising: boolean,
 }

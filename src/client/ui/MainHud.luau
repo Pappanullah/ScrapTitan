@@ -3937,14 +3937,14 @@ function MainHud.init(
 	-- 1c. Titan Shield Banner (Y = 80..104)
 	local titanShieldPill = Instance.new("TextLabel")
 	titanShieldPill.Name = "TitanShieldPill"
-	titanShieldPill.Size = UDim2.fromOffset(480, 24)
+	titanShieldPill.Size = UDim2.fromOffset(480, 28)
 	titanShieldPill.Position = UDim2.new(0.5, -240, 0, 80)
 	titanShieldPill.BackgroundColor3 = Color3.fromRGB(28, 16, 44)
 	titanShieldPill.BackgroundTransparency = 0.12
 	titanShieldPill.Text = "⚡ SCHILD AN! Zerschneide die Kristalle!"
 	titanShieldPill.TextColor3 = Color3.fromRGB(238, 198, 255)
 	titanShieldPill.TextScaled = false
-	titanShieldPill.TextSize = 12
+	titanShieldPill.TextSize = 15
 	titanShieldPill.TextTruncate = Enum.TextTruncate.AtEnd
 	titanShieldPill.Font = Enum.Font.GothamBold
 	titanShieldPill.ZIndex = 12
@@ -7132,8 +7132,14 @@ function MainHud.init(
 				titanBarFill.BackgroundColor3 = UiTheme.COLORS.CYAN
 			else
 				-- ohne Klassen-Text: sonst wird der Name oben abgeschnitten
-				titanLabel.Text =
-					string.format("%s — %d%%", shownName, payload.integrityPercent)
+				-- die Uhr steht von Anfang an da, damit der Titan nicht ohne Grund umfaellt
+				titanLabel.Text = string.format(
+					"%s — %d%%  ·  %d:%02d",
+					shownName,
+					payload.integrityPercent,
+					payload.timeLeft // 60,
+					payload.timeLeft % 60
+				)
 				titanLabel.TextColor3 = UiTheme.COLORS.TEXT_MAIN
 				titanBarFill.BackgroundColor3 = UiTheme.COLORS.OCHRE
 			end

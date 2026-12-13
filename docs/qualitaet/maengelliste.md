@@ -40,7 +40,7 @@ Beweisstufen A–E siehe Skill. Nummern werden nie neu vergeben.
 | M-0034 | FE-07 | Sammlung | Zweite Kachelreihe unten halb abgeschnitten -> **ganze Reihen** | M | behoben | B, Runde 2 geprüft B |
 | M-0035 | SY-19 | Sammlung | Nur „?“ ohne Umrisse -> **Schattenbild je Teil** | M | offen | B, Runde 1 |
 | M-0036 | FE-24 | Sammlung | „1/18 gefunden“, der Fund ist nicht im sichtbaren Teil -> **Gefundenes zuerst** | M | behoben | B, Runde 2 geprüft D |
-| M-0037 | SW-13 | Titan | Fällt nach 240 s um, auch wenn man mitten dabei ist, ohne Erklärung warum -> **Uhr von Anfang an sichtbar erklärt** | M | offen | D, Runde 1 |
+| M-0037 | SW-13 | Titan | Fällt nach 240 s um, auch wenn man mitten dabei ist, ohne Erklärung warum -> **Uhr von Anfang an sichtbar erklärt** | M | behoben | Runde 3 geprüft B: Restzeit steht im Titanbalken |
 | M-0038 | HUD-11 | Kampf | Teil-Namensschild („Fangarm 8“) liegt über der Geldkarte -> **Sperrzone** | M | offen | B, Runde 1 |
 | M-0039 | EF-10 | Schneiden | Gelber Leuchtfleck überstrahlt die eigene Figur -> **kleiner, durchsichtiger** | M | offen | B, Runde 1 |
 | M-0040 | GR-20 | Vor dem Titan | Figur (blau, dunkel) hebt sich kaum ab -> **heller Umriss** | M | offen | B, Runde 1 |
@@ -69,7 +69,7 @@ Beweisstufen A–E siehe Skill. Nummern werden nie neu vergeben.
 | M-0063 | EM-42 | Nach erstem Verkauf | „KAUF EIN UPGRADE IM SHOP“ ohne Pfeil auf den SHOP-Knopf -> **Knopf blinkt mit Pfeil** | M | behoben | B, „HIER!“-Blase statt Pfeil, Runde 1 |
 | M-0064 | HUD-24 | HUD | Vier verschiedene Feldstile (Geld, Ziel, Geschenk, Hitze) -> **ein Stil** | M | offen | B, Runde 1 |
 | M-0065 | EM-22 | Schneiden-Knopf | Nur Wort, kein Bild -> **Sägenbild** | M | offen | B, Runde 1 |
-| M-0066 | TX-08 | Docks | 48 Aufforderungen „Sockel (Leer)“, „Bonus-Sockel 4 (Tycoon-Skill)“ -> **erst zeigen, wenn man einen Kern trägt** | M | offen | D, Runde 1 |
+| M-0066 | TX-08 | Docks | 48 Aufforderungen „Sockel (Leer)“, „Bonus-Sockel 4 (Tycoon-Skill)“ -> **erst zeigen, wenn man einen Kern trägt** | M | behoben | Runde 3 geprüft B: leere Sockel fragen nur mit Kern |
 | M-0067 | HUD-29 | Mehr-Fenster | „Freunde“ ist rot wie Gefahr/Schließen -> **andere Farbe** | M | behoben | B, blau, Runde 1 |
 | M-0068 | FE-10 | Code-Reiter, Neustart | Sieht wie ein Formular aus, viel leere Fläche -> **Bild und große Belohnung** | M | offen | B, Runde 1 |
 | M-0069 | TO-14 | Musik | Nur zwei Musikstücke (ruhig/Kampf), keine je Gebiet -> **je Gebiet eines** | M | offen | D, Runde 1 |
@@ -82,7 +82,7 @@ Beweisstufen A–E siehe Skill. Nummern werden nie neu vergeben.
 | M-0076 | TX-01 | Kombo | „x10 KOMBO“ sagt nicht, was es bringt -> **„x10 = mehr Geld“** | M | behoben | B, Runde 2 geprüft B |
 | M-0077 | WE-11 | Schrotthafen | Kram gleichmäßig verstreut wie ausgekippt -> **Gruppen und Gassen** | M | offen | B, Runde 1 |
 | M-0078 | WE-54 | Gießerei | Keine Figur, Maschine oder Tier, das arbeitet -> **Kräne, Arbeiter-Roboter** | M | behoben | B, Schmied, Pfanne, Band bewegen sich, Runde 1 |
-| M-0079 | HUD-35 | Geldkarte und Fenster | Zwei Zahlenformate („Tsd.“ oben, roh in Fenstern) -> **eines** | K | offen | D, Runde 1 |
+| M-0079 | HUD-35 | Geldkarte und Fenster | Zwei Zahlenformate („Tsd.“ oben, roh in Fenstern) -> **eines** | K | widerlegt | Runde 3: Fenster und Geldkarte kürzen beide ab 10 Tsd. |
 | M-0080 | TX-02 | Zielzeile, Meldungen, Menü | „Upgrade“, „Tutorial“, „Skills“ -> **Kinderwörter** | K | offen | B, Runde 1 |
 | M-0081 | TX-24 | Taschenbalken | Wechselt von „Tasche 0/33“ zu „29/33 kg = $94“ -> **eine Schreibweise** | K | behoben | B, eine Schreibweise, Runde 1 |
 | M-0082 | WE-09 | Start | Schild „SCHMIEDE“ überdeckt das Team-Ziel-Schild -> **versetzen** | K | behoben | B, Runde 2 geprüft B |
@@ -104,19 +104,19 @@ Beweisstufen A–E siehe Skill. Nummern werden nie neu vergeben.
 | M-0098 | TX-01 | Geldkarte | Beim Schneiden tröpfelt Geld ($2, $6) ohne sichtbaren Grund -> **kleine Münze an der Stelle** | K | offen | B, Runde 1 |
 | M-0099 | SY-04 | Mehr-Fenster | Grünes Zeichen auf grüner, gelbes auf gelber Kachel -> **heller Kreis dahinter** | K | behoben | B, Runde 2 geprüft B |
 | M-0100 | TX-02 | Bossbalken | „MK-I“ versteht kein Kind -> **„Stufe 1“** | K | behoben | B, „Stufe 1“, Runde 1 |
-| M-0101 | HUD-11 | Titanwechsel | Drei Meldungen stapeln sich gleichzeitig (Schild, Luftschiff-Paket, neuer Titan) und verdecken die Mitte -> **höchstens eine große Meldung** | M | offen | B, Runde 1 |
+| M-0101 | HUD-11 | Titanwechsel | Drei Meldungen stapeln sich gleichzeitig (Schild, Luftschiff-Paket, neuer Titan) und verdecken die Mitte -> **höchstens eine große Meldung** | M | behoben | Runde 3 geprüft B: Schild oben, Banner darunter, Meldung unten; Mitte frei |
 | M-0102 | ZG-13 | Optionen | Einstellungen (Ton aus, Sprache) sind nach dem Neustart weg -> **speichern** | S | widerlegt | D, Runde 2: PlayerSettingsService speichert und lädt sie |
 | M-0103 | TX-07 | Schnellreise, Tod, Katapult | ZURUECK, WAEHLE, OEFFNEN, SAEURE -> **Umlaute** | M | behoben | D, Runde 1 |
 | M-0104 | TX-04 | Englische Fassung | Reiter, Sammlung und „erst …“ halb deutsch -> **ganz englisch** | M | behoben | B, Runde 1 |
 | M-0105 | TX-03 | Textbestand | SCRAP SMELTER / BEREIT, CLEAN-CLIP, TIN SPRINTER in der deutschen Fassung -> **deutsch oder entfernen** | M | behoben | D, Runde 2 geprüft D |
-| M-0106 | TX-09 | Textbestand | Platzhalter „Label“ -> **Text oder entfernen** | K | offen | D, Runde 1 |
+| M-0106 | TX-09 | Textbestand | Platzhalter „Label“ -> **Text oder entfernen** | K | widerlegt | Runde 3: die Felder mit „Label“ liegen in ausgeblendeten Kästen |
 | M-0107 | TX-20 | Spielzeit-Meldung | Meldung heißt noch „Spielzeit-Geschenk“ -> **„Spielzeit-Bonus“** | K | behoben | D, Runde 1 |
 | M-0108 | TX-25 | Aufgaben | „Noch 1 Tage“ möglich -> **„Noch 1 Tag“** | K | widerlegt | D, Runde 2: bei 1 Tag steht „Endet heute“ |
 | M-0109 | TX-32 | Gießerei | „Erst Glutbrocken sammeln!“ wiederholt sich alle 2 Sekunden -> **einmal je 10 s** | K | behoben | D, Runde 2 geprüft D |
 | M-0110 | SY-20 | Gebiete | Gebiete ohne eigenes Zeichen -> **drei Zeichen** | K | offen | B, Runde 1 |
 | M-0111 | SY-26 | Mehr-Fenster | Neu Freigeschaltetes ohne Neu-Zeichen -> **Punkt „neu“** | K | offen | B, Runde 1 |
 | M-0112 | ZG-19 | Shop und Mehr | Keine Taste zum Öffnen -> **eigene Tasten** | K | behoben | D, Runde 2 geprüft B |
-| M-0113 | ST-07 | Workspace im Studio | Fremdes Beispielpaket „ReactiveUI“ liegt in der Welt -> **Nutzer entscheidet: behalten oder löschen** | K | offen | B, Runde 1 |
+| M-0113 | ST-07 | Workspace im Studio | Fremdes Beispielpaket „ReactiveUI“ liegt in der Welt -> **Nutzer entscheidet: behalten oder löschen** | K | behoben | Runde 3: drei Kopien entfernt, Nutzer hat die Wahl überlassen |
 | M-0114 | KN-43 | Shop | Zwei schnelle Drücke kaufen zwei Stufen -> **kurze Sperre je Karte** | M | behoben | D, Runde 2 geprüft B |
 | M-0115 | HUD-04 | Handy-HUD | Anzeigen bedecken 22,3 % des Bildes -> **höchstens 20 %** | K | offen | A, Runde 1 |
 | M-0116 | HUD-23 | HUD | Randabstände 6, 10 und 22 Pixel -> **ein Abstand** | K | offen | A, Runde 1 |
@@ -129,3 +129,6 @@ Beweisstufen A–E siehe Skill. Nummern werden nie neu vergeben.
 | M-0123 | TX-02 | Start-Bonus | „TUTORIAL ABGESCHLOSSEN“ -> **Kinderwörter** | K | behoben | D, Runde 2 |
 | M-0124 | TX-10 | Schrotthafen | Antenne des Roboters liegt vor dem Namensschild -> **Schild höher** | K | behoben | D, Runde 2 |
 | M-0125 | HUD-11 | Kampf | Teil-Schild mit Lebensbalken liegt hinter der Geldkarte und wird halb verdeckt -> **nicht unter Felder** | K | offen | B, Runde 2 |
+| M-0126 | HUD-33 | Kampf | Schild-Ansage mit 12 Pixel Schrift -> **mindestens 14** | K | behoben | D, Runde 3 |
+| M-0127 | KN-49 | Glücksrad | 99-R$-Knopf zeigt ohne angelegtes Produkt eine Entwickler-Meldung -> **Knopf verstecken** | M | behoben | D, Runde 3 |
+| M-0128 | ST-07 | Workspace im Studio | Drei Kopien eines Messwerkzeugs „MainModule“ liegen in der Welt -> **Nutzer entscheidet: behalten oder löschen** | K | offen | D, Runde 3 |

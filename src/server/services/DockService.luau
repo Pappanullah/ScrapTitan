@@ -128,6 +128,7 @@ local function _refreshSocketVisual(dock: DockSlot, socketIndex: number, player:
 		AssetRegistry.attachVisualToPart(coreAsset, corePart, { color = coreItem.mutationColor })
 		socket.coreMesh = corePart
 
+		socket.prompt:SetAttribute("EmptySocket", false)
 		socket.prompt.ActionText = "Kern aufnehmen"
 		socket.prompt.ObjectText =
 			string.format("%s (+$%d/s)", coreItem.name, coreItem.passiveCashPerSec)
@@ -135,6 +136,7 @@ local function _refreshSocketVisual(dock: DockSlot, socketIndex: number, player:
 		socket.label.TextColor3 = Color3.fromRGB(80, 255, 255)
 		socket.label.Visible = true
 	else
+		socket.prompt:SetAttribute("EmptySocket", true)
 		socket.prompt.ActionText = "Kern platzieren"
 		socket.prompt.ObjectText = string.format("Sockel %d (Leer)", socketIndex)
 		socket.label.Text = string.format("S%d · LEER", socketIndex)
@@ -947,6 +949,7 @@ local function _buildArena(): ()
 
 			local prompt = Instance.new("ProximityPrompt")
 			prompt.Name = "SocketPrompt"
+			prompt:SetAttribute("EmptySocket", true)
 			prompt.ActionText = "Kern platzieren"
 			prompt.ObjectText = if s <= TitanConfig.SOCKET_COUNT
 				then string.format("Sockel %d (Leer)", s)

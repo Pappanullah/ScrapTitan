@@ -343,6 +343,12 @@ local function _broadcastTitanState(): ()
 		coreHarvested = _coreHarvested,
 		nextSpawnIn = nextSpawnIn,
 		collapseCountdown = collapseCountdown,
+		timeLeft = if _titanActive
+			then math.max(
+				0,
+				math.ceil(TitanConfig.MAX_TITAN_LIFETIME - (os.clock() - _spawnTimestamp))
+			)
+			else 0,
 		acidLevel = acidLevel,
 		acidRising = acidRising,
 	}

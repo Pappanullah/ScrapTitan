@@ -467,7 +467,34 @@ local function _bindStations(openWindow: (string) -> ()): ()
 	end)
 end
 
+-- leere Sockel fragen erst, wenn man wirklich einen Kern traegt
+local function _bindSockets(): ()
+	local carrying = false
+	local hidden: { [ProximityPrompt]: boolean } = {}
+	ProximityPromptService.PromptShown:Connect(function(prompt: ProximityPrompt)
+		if not carrying and prompt:GetAttribute("EmptySocket") == true then
+			hidden[prompt] = true
+			prompt.Enabled = false
+		end
+	end)
+	Remotes.get("StateSync").OnClientEvent:Connect(function(payload: Remotes.PlayerStatePayload)
+		carrying = false
+		for _, item in payload.carriedItems do
+			if item.isCore then
+				carrying = true
+			end
+		end
+		if carrying then
+			for prompt in hidden do
+				prompt.Enabled = true
+			end
+			table.clear(hidden)
+		end
+	end)
+end
+
 function StartHud.init(screenGui: ScreenGui, openWindow: (string) -> ()): ()
+	_bindSockets()
 	if FeatureFlags.NEW_ISLAND then
 		_bindStations(openWindow)
 	end
