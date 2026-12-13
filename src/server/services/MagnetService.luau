@@ -14,6 +14,7 @@ local PlayerDataService = require(script.Parent:WaitForChild("PlayerDataService"
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Upgrades = require(Shared:WaitForChild("config"):WaitForChild("Upgrades"))
+local GoldScrews = require(Shared:WaitForChild("config"):WaitForChild("GoldScrews"))
 
 local PASS_BONUS = 18
 local RADIUS_PER_DRONE_TIER = 1.5
@@ -60,6 +61,11 @@ local function _findCollector(part: BasePart, weight: number): Player?
 		end
 		if PlayerDataService.ownsPass(player, "AutoMagnet") then
 			radius += PASS_BONUS
+		end
+		local screws = player:GetAttribute("Screws")
+		if type(screws) == "number" then
+			local petTier = GoldScrews.petTier(GoldScrews.countMask(screws))
+			radius += petTier * GoldScrews.PET_MAGNET
 		end
 		if part:GetAttribute("CutterId") == player.UserId then
 			radius *= OWN_CUT_FACTOR

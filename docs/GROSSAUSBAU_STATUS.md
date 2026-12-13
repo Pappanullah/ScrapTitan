@@ -186,3 +186,7 @@ Auftrag: `docs/AUFTRAG_GROSSAUSBAU.md`. Zweig: `overhaul-77`. Stapel: `docs/GROS
 - Alle 110 s Paket am Fallschirm mit Lichtsaeule; wer hinlaeuft, oeffnet es: +$120 fuer alle im Umkreis 26.
 - Geprueft: Schiff und gelandetes Paket im Handy-Format gesehen, +$120 erhalten, Kampftest ok, 0 Fehler.
 - Offen: Fallschirm im Fall nicht im Bild; Sicht vom Startpunkt am Handy und Balance nicht geprueft.
+
+## Runde 31: Roboter-Freund
+- Huepfender Begleiter ab 3/6/10 Goldschrauben (blau, pink, gold mit Krone), fuer alle sichtbar; je Stufe +3 Studs Magnet.
+- Geprueft: blau und gold im Handy-Format gesehen, alle 10 gesammelt, Kampftest ok, 0 Fehler. Pink nicht angesehen; mit zwei Spielern nicht geprueft.

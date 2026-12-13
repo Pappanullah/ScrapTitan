@@ -5,6 +5,30 @@ local GoldScrews = {}
 
 GoldScrews.REWARD = 100
 GoldScrews.ALL_REWARD = 2000
+-- ab so vielen Funden: Roboter-Freund in Blau, Pink, Gold
+GoldScrews.PET_AT = table.freeze({ 3, 6, 10 })
+-- jede Stufe zieht Beute von etwas weiter an
+GoldScrews.PET_MAGNET = 3
+
+function GoldScrews.petTier(found: number): number
+	local tier = 0
+	for i, need in GoldScrews.PET_AT do
+		if found >= need then
+			tier = i
+		end
+	end
+	return tier
+end
+
+function GoldScrews.countMask(mask: number): number
+	local found = 0
+	for i = 1, #GoldScrews.POSITIONS do
+		if bit32.btest(mask, bit32.lshift(1, i - 1)) then
+			found += 1
+		end
+	end
+	return found
+end
 
 GoldScrews.POSITIONS = table.freeze({
 	Vector3.new(-43, 3, 67), -- hinter der Schmiede

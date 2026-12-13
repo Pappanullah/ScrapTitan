@@ -144,7 +144,7 @@ function QuestWindow.create(parent: Instance)
 	local huntFill = WindowKit.box(huntTrack, UiTheme.COLORS.ACCENT_GOLD)
 	huntFill.Size = UDim2.fromScale(0, 1)
 	huntFill.ZIndex = huntTrack.ZIndex + 1
-	WindowKit.label(huntCard, "Such hinter den Häusern!", 20, 180, 26).TextColor3 =
+	WindowKit.label(huntCard, "3 Schrauben: Roboter-Freund!", 20, 180, 26).TextColor3 =
 		UiTheme.COLORS.TEXT_DIM
 
 	local box = Instance.new("TextBox")
