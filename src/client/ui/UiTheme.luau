@@ -23,6 +23,8 @@ export type ModalHandle = {
 	isVisible: () -> boolean,
 }
 
+local ShopIcons = require(script.Parent:WaitForChild("hud"):WaitForChild("ShopIcons"))
+
 local UiTheme = {}
 
 -- O75 "Bright Scrapyard Neon" (docs/VISUAL_BIBLE_O75.md)
@@ -429,6 +431,18 @@ local KIT_GLYPHS: { [string]: string } = {
 	DROHNEN = "⚡",
 }
 
+local KIT_ICONS: { [string]: string } = {
+	OPTIONEN = "Gear",
+	SHOP = "CarryCapacity",
+	MEHR = "More",
+	AUFGABEN = "Quests",
+	GESCHENK = "Daily",
+	SAMMLUNG = "Index",
+	SKILLS = "Skills",
+	STIL = "Style",
+	DROHNEN = "Drone",
+}
+
 local function _kitFrame(root: Frame, header: Frame, titleLbl: TextLabel, title: string): ()
 	root.BackgroundColor3 = Color3.fromRGB(38, 108, 188)
 
@@ -488,6 +502,15 @@ local function _kitFrame(root: Frame, header: Frame, titleLbl: TextLabel, title:
 	badgeStroke.Color = UiTheme.COLORS.OUTLINE
 	badgeStroke.Thickness = 3
 	badgeStroke.Parent = badge
+	if ShopIcons.draw(badge, KIT_ICONS[title] or "", 0) then
+		-- Bild statt Schriftzeichen, auf hellem Grund
+		badge.Text = ""
+		badge.BackgroundColor3 = Color3.new(1, 1, 1)
+		local icon = badge:FindFirstChild("Icon") :: Frame
+		icon.AnchorPoint = Vector2.new(0.5, 0.5)
+		icon.Position = UDim2.fromScale(0.5, 0.5)
+		Instance.new("UIScale", icon).Scale = 0.6
+	end
 
 	titleLbl.Position = UDim2.fromOffset(56, 0)
 	titleLbl.Size = UDim2.new(1, -120, 1, 0)

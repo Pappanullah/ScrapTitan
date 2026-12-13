@@ -210,6 +210,19 @@ DRAW.Drone = function(box: Frame)
 	_shape(box, 30, 36, 12, 12, YELLOW, 6)
 end
 
+DRAW.Gear = function(box: Frame)
+	for i = 0, 3 do
+		_shape(box, 30, 28, 52, 12, STEEL, 3, i * 45)
+	end
+	_shape(box, 30, 28, 38, 38, STEEL, 19)
+	_shape(box, 30, 28, 14, 14, DARK, 7)
+end
+DRAW.More = function(box: Frame)
+	for i, color in { RED, YELLOW, GREEN, BLUE } do
+		_shape(box, 18 + ((i - 1) % 2) * 24, 16 + ((i - 1) // 2) * 24, 20, 20, color, 6)
+	end
+end
+
 --- Zeichnet das Bild mittig oben in die Karte. false, wenn es keins gibt.
 function ShopIcons.draw(parent: GuiObject, id: string, y: number): boolean
 	local draw = DRAW[id]

@@ -11,6 +11,7 @@ local Remotes = require(Shared:WaitForChild("network"):WaitForChild("Remotes"))
 local ui = script.Parent.Parent
 local UiTheme = require(ui:WaitForChild("UiTheme"))
 local WindowKit = require(script.Parent:WaitForChild("WindowKit"))
+local ShopIcons = require(script.Parent:WaitForChild("ShopIcons"))
 
 local QuestWindow = {}
 
@@ -18,6 +19,11 @@ local TEXTS: { [string]: { string } } = {
 	CutParts8 = { "⚡", "Schneide 8 Teile" },
 	SellCargo3 = { "⇄", "Verkaufe 3-mal" },
 	DefeatTitan1 = { "★", "Besiege 1 Titan" },
+}
+local ICONS: { [string]: string } = {
+	CutParts8 = "CutterPower",
+	SellCargo3 = "Tyc_Passive",
+	DefeatTitan1 = "Scav_CritChance",
 }
 local COLORS =
 	{ UiTheme.COLORS.ACCENT_CYAN, UiTheme.COLORS.ACCENT_MAGENTA, UiTheme.COLORS.ACCENT_AMBER }
@@ -52,18 +58,26 @@ function QuestWindow.create(parent: Instance)
 		local head = WindowKit.box(card, COLORS[index] or UiTheme.COLORS.ACCENT_SUCCESS)
 		head.Position = UDim2.fromOffset(8, 8)
 		head.Size = UDim2.new(1, -16, 0, 52)
-		WindowKit.label(head, text[1], 36, 4, 44)
+		if not ShopIcons.draw(head, ICONS[questId] or "", -2) then
+			WindowKit.label(head, text[1], 36, 4, 44)
+		end
 		WindowKit.label(card, text[2], 19, 66, 26)
 		local progress = WindowKit.label(card, "", 24, 94, 28)
 		WindowKit.label(card, "$" .. tostring(def.rewardCash), 22, 124, 24).TextColor3 =
 			UiTheme.COLORS.ACCENT_SUCCESS
+		local track = WindowKit.box(card, UiTheme.COLORS.BG_VOID)
+		track.Position = UDim2.fromOffset(12, 152)
+		track.Size = UDim2.new(1, -24, 0, 12)
+		local fill = WindowKit.box(track, UiTheme.COLORS.ACCENT_SUCCESS)
+		fill.Size = UDim2.fromScale(0, 1)
+		fill.ZIndex = track.ZIndex + 1
 		local button = WindowKit.button(card, "", UiTheme.COLORS.BG_ELEVATED)
 		button.Position = UDim2.new(0, 8, 1, -56)
 		button.Size = UDim2.new(1, -16, 0, 50)
 		button.Activated:Connect(function()
 			Remotes.get("ClaimQuest"):FireServer(questId)
 		end)
-		cards[questId] = { progress = progress, button = button }
+		cards[questId] = { progress = progress, button = button, fill = fill }
 	end
 
 	local box = Instance.new("TextBox")
@@ -99,6 +113,8 @@ function QuestWindow.create(parent: Instance)
 			local claimed = status ~= nil and status.claimed
 			local ready = done >= def.target and not claimed
 			card.progress.Text = string.format("%d / %d", done, def.target)
+			card.fill.Size = UDim2.fromScale(math.clamp(done / math.max(1, def.target), 0, 1), 1)
+			card.fill.Visible = done > 0
 			card.button.Text = if claimed
 				then "✓ Fertig"
 				elseif ready then "Abholen!"

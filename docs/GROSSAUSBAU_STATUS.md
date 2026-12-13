@@ -120,3 +120,7 @@ Auftrag: `docs/AUFTRAG_GROSSAUSBAU.md`. Zweig: `overhaul-77`. Stapel: `docs/GROS
 ## Runde 15
 - Stationsschilder mit Bildern statt Schriftzeichen; leere Dock-Sockel nicht mehr beschriftet
 - Offen: Schilder im Schrotthafen (Kran, Container) nutzen noch Zeichen
+
+## Runde 16
+- Aufgaben-Fenster mit Bildern und Fortschrittsbalken; Bild statt Zeichen im Kopf aller Fenster
+- 59 war schon behoben (Zielliste 4x je Sekunde)

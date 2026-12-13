@@ -25,7 +25,7 @@
 - [ ] 19. Figur — Die Spielfigur ist eine fast schwarze Silhouette; stattdessen eine bunte Weste und ein Helm (13_hud alle, spawn_blick). _(Kind/Nörgler)_
 - [x] 20. Shop-Bilder — Stärke, Tasche, Tempo und Magnet zeigen Blitz, weißes Quadrat, Pfeile und Raute; stattdessen Brenner, Rucksack, Schuh, Magnet (01_shop). _(Kind/Nörgler)_
 - [ ] 21. Freunde — Das Fenster ist komplett leer; stattdessen Freunde-Bilder mit Einladen-Knopf oder das Fenster nicht anbieten (10_freunde). _(Kind/Nörgler)_
-- [ ] 22. Aufträge — Eine Textwand in Mini-Schrift; stattdessen je Auftrag Bild, Balken und ein großer Preis (12_auftraege). _(Kind/Nörgler)_
+- [x] 22. Aufträge — Eine Textwand in Mini-Schrift; stattdessen je Auftrag Bild, Balken und ein großer Preis (12_auftraege). _(Kind/Nörgler)_
 - [ ] 23. Welt — Eine einzige runde Wiese, die man von oben komplett sieht; stattdessen Gebiete mit sichtbaren Toren (oben_gesamt, weit_nord). _(Kind/Nörgler)_
 - [x] 24. Horizont — Rundum leeres Blau ohne Ziel; stattdessen riesige Wahrzeichen in der Ferne (rand_0, dock_9 bis dock_12). _(Kind/Nörgler)_
 - [ ] 25. Titan — Kaum größer als Häuser und aus der Ferne ein Spielzeug; stattdessen mindestens dreimal so hoch (13_hud, titan_front, titan_seite). _(Kind/Nörgler)_
@@ -62,7 +62,7 @@
 - [ ] 56. Schwebende Client-Hologramme bei HUB_Z (ca. y 37, z -185, außerhalb der Insel mit Radius 165): BazaarHubAnimator:750-772, 1806-1807 baut sie auch mit Fallback-Positionen. _(Code)_
 - [x] 57. Remotes.getEvent gibt es nicht: CompanionDroneService:329 (Drohnenstrahl CutterBeamFx) ist still tot, auf Remotes.get umstellen. _(Code)_
 - [ ] 58. Parken nach Plan A (kleinster Weg). _(Code)_
-- [ ] 59. CutterController:336 ruft jeden Frame _findBestTarget, ohne Treffer mit GetDescendants über Titan, Wracks, Crawler, Pylone (:121-132). Teileliste cachen, 10 Hz. _(Code)_
+- [x] 59. CutterController:336 ruft jeden Frame _findBestTarget, ohne Treffer mit GetDescendants über Titan, Wracks, Crawler, Pylone (:121-132). Teileliste cachen, 10 Hz. _(Code)_
 - [ ] 60. Weltprüfung — 751 von 2267 sichtbaren Teilen haben keine Berührungskette zum Boden (40 Objekte); Ziel 0 oder sichtbare Ursache _(Eigene)_
 - [ ] 61. Weltprüfung — Alle 12 Docks haben je 6 bis 15 Teile ohne Halt _(Eigene)_
 - [ ] 62. Testspiel — Erster Titan ist nach 38 s tot, danach alle 10 s Kampf und 9 s Warten: viel länger und abwechslungsreicher _(Eigene)_
