@@ -1111,10 +1111,13 @@ function TitanSpawnerService.spawnTitan(forcedClassId: TitanConfig.TitanClassId?
 		local partMaxHp = if isCannonCfg and _currentMutator.id == "GEPANZERT"
 			then math.round(cfg.maxHp * 1.2)
 			else cfg.maxHp
-		-- O76: der kleinste Titan haelt 4-5 Treffer je Teil aus, damit man Risse sieht
+		-- der erste Titan soll nicht nach einer halben Minute tot sein
 		if FeatureFlags.NEW_CUT and classDef.tier == 1 then
-			partMaxHp *= 2
+			partMaxHp *= 3
 		end
+		-- mehr Spieler, zaeherer Titan (gedaempft, die Beute wird geteilt)
+		local helpers = math.max(0, #game:GetService("Players"):GetPlayers() - 1)
+		partMaxHp = math.round(partMaxHp * (1 + 0.35 * helpers))
 
 		local part = Instance.new("Part")
 		part.Name = cfg.id

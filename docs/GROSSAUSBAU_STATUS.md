@@ -124,3 +124,7 @@ Auftrag: `docs/AUFTRAG_GROSSAUSBAU.md`. Zweig: `overhaul-77`. Stapel: `docs/GROS
 ## Runde 16
 - Aufgaben-Fenster mit Bildern und Fortschrittsbalken; Bild statt Zeichen im Kopf aller Fenster
 - 59 war schon behoben (Zielliste 4x je Sekunde)
+
+## Runde 17
+- Erste Krake: Teile 3-fach statt 2-fach, je weiterem Spieler +35 Prozent
+- Offen: ganze Kampfdauer nicht gestoppt, Mehrspieler ungeprueft
