@@ -1036,7 +1036,10 @@ local function _cacheTitanRig(model: Model): ()
 		if index then
 			armRigs["KrakeArm" .. index] = {
 				pivot = CFrame.new(
-					center + Vector3.new(cfg.offset.X, 0, cfg.offset.Z) * ARM_SOCKET_RATIO
+					center
+						+ Vector3.new(cfg.offset.X, 0, cfg.offset.Z)
+							* ARM_SOCKET_RATIO
+							* model:GetScale()
 				),
 				liftAxis = Vector3.new(cfg.offset.X, 0, cfg.offset.Z).Unit:Cross(Vector3.yAxis),
 				phase = (tonumber(index) :: number) * 1.7,
@@ -1223,6 +1226,18 @@ local function _bindTitanModel(model: Model, isInitialCheck: boolean): ()
 	end
 
 	task.delay(delaySec, function()
+		-- erst vermessen, wenn der Titan steht: mitten im Abwurf blieben Teile in der Luft haengen
+		local last = model:GetPivot().Position
+		local stable = 0
+		for _ = 1, 100 do
+			if stable >= 4 then
+				break
+			end
+			task.wait(0.1)
+			local now = model:GetPivot().Position
+			stable = if (now - last).Magnitude < 0.05 and model.PrimaryPart then stable + 1 else 0
+			last = now
+		end
 		if _cacheToken ~= token or _activeTitan ~= model or not model.Parent then
 			return
 		end

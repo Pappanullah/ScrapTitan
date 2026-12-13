@@ -92,3 +92,7 @@ Auftrag: `docs/AUFTRAG_GROSSAUSBAU.md`. Zweig: `overhaul-77`. Stapel: `docs/GROS
 
 ## Runde 8
 - Dicke Pfeile am Boden zum naechsten Ziel (Backlog 17); Backlog 57 war schon behoben
+
+## Runde 9
+- Rost-Krake 1,6-fach (nur Krake); Animation vermisst erst den gelandeten Titan (Arme haengen nicht mehr in der Luft)
+- Offen: Kopf am Handy oben abgeschnitten aus der Naehe; hoehere Titanen unveraendert

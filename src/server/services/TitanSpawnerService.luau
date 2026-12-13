@@ -708,6 +708,8 @@ end
 
 local _serverKills = 0
 
+local TITAN_SCALE = 1.6
+
 function TitanSpawnerService.spawnTitan(forcedClassId: TitanConfig.TitanClassId?): ()
 	CoreAlarmService.stopAlarm()
 	RaidRewardService.payoutAndReset()
@@ -1281,6 +1283,13 @@ function TitanSpawnerService.spawnTitan(forcedClassId: TitanConfig.TitanClassId?
 	_corePart = core
 	_activeTitanModel = model
 	_assignCritWeakpoints()
+
+	-- groesser, damit er schon vom Start aus staunen laesst; Drehpunkt am Boden
+	local primary = model.PrimaryPart
+	model.PrimaryPart = nil
+	model.WorldPivot = CFrame.new(origin + dropOffset)
+	model:ScaleTo(if isKrake then TITAN_SCALE else 1)
+	model.PrimaryPart = primary
 
 	-- Dramatische Abwurf-/Einschlag-Sequenz (1.0s)
 	task.spawn(function()
