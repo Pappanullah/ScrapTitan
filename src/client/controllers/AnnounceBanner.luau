@@ -1,0 +1,84 @@
+--!strict
+
+-- Grosses Banner fuer die wichtigen Ansagen des Servers (die mit ★ beginnen):
+-- Goldregen, Gold-Krabbe, Blechflitzer. Das alte Meldungsfeld ist im neuen HUD versteckt.
+
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local TweenService = game:GetService("TweenService")
+
+local Shared = ReplicatedStorage:WaitForChild("Shared")
+local Remotes = require(Shared:WaitForChild("network"):WaitForChild("Remotes"))
+
+local AnnounceBanner = {}
+
+local SECONDS = 4.5
+
+function AnnounceBanner.init(): ()
+	local gui = Instance.new("ScreenGui")
+	gui.Name = "AnnounceBannerGui"
+	gui.ResetOnSpawn = false
+	gui.DisplayOrder = -1
+
+	local label = Instance.new("TextLabel")
+	label.Name = "Banner"
+	label.AnchorPoint = Vector2.new(0.5, 0)
+	label.Position = UDim2.new(0.5, 0, 0, 56)
+	label.Size = UDim2.fromOffset(330, 40)
+	label.BackgroundColor3 = Color3.fromRGB(24, 31, 61)
+	label.Font = Enum.Font.FredokaOne
+	label.TextScaled = true
+	label.Text = ""
+	label.Visible = false
+	label.Parent = gui
+	Instance.new("UICorner", label).CornerRadius = UDim.new(0, 12)
+
+	local padding = Instance.new("UIPadding")
+	padding.PaddingLeft = UDim.new(0, 10)
+	padding.PaddingRight = UDim.new(0, 10)
+	padding.PaddingTop = UDim.new(0, 8)
+	padding.PaddingBottom = UDim.new(0, 8)
+	padding.Parent = label
+
+	local limit = Instance.new("UITextSizeConstraint")
+	limit.MaxTextSize = 20
+	limit.Parent = label
+
+	local outline = Instance.new("UIStroke")
+	outline.Thickness = 3
+	outline.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+	outline.Parent = label
+
+	local scale = Instance.new("UIScale")
+	scale.Parent = label
+
+	gui.Parent = Players.LocalPlayer:WaitForChild("PlayerGui")
+
+	local shown = 0
+	Remotes.get("ActionFeed").OnClientEvent:Connect(function(payload: Remotes.ActionFeedPayload)
+		if type(payload) ~= "table" or type(payload.text) ~= "string" then
+			return
+		end
+		if string.sub(payload.text, 1, #"★") ~= "★" then
+			return
+		end
+		local color = if typeof(payload.color) == "Color3"
+			then payload.color
+			else Color3.fromRGB(255, 215, 70)
+		shown += 1
+		local token = shown
+		label.Text = payload.text
+		label.TextColor3 = color
+		outline.Color = color
+		label.Visible = true
+		scale.Scale = 0.6
+		TweenService:Create(scale, TweenInfo.new(0.35, Enum.EasingStyle.Back), { Scale = 1 }):Play()
+		task.delay(SECONDS, function()
+			if token == shown then
+				label.Visible = false
+			end
+		end)
+	end)
+end
+
+return AnnounceBanner

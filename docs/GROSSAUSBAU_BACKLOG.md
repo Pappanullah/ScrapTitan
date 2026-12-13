@@ -50,7 +50,7 @@
 - [ ] 44. Werkstatt — Sockel von 3 auf 8 ausbaubar (5k bis 2 Mio $), von anderen besuchbar. _(Design)_
 - [x] 45. Skills — die 5 toten Knoten ersetzen: Kettenblitz, Doppelsprung, Bombe +1, Beutesog, Schwachlinien-Sicht. _(Design)_
 - [ ] 46. Rebirth — je Stufe 1 neue Fähigkeit (Doppelsprung, 2. Drohne, Werkzeugslot, Gleiter, Gebiet 7). _(Design)_
-- [ ] 47. Ereignisse — alle 4 Min eines: Schrottregen, Meteorit, Magnetsturm, Goldtitan, Nachtschicht, Mini-Welle (je 60 bis 90 s). _(Design)_
+- [x] 47. Ereignisse — alle 4 Min eines: Schrottregen, Meteorit, Magnetsturm, Goldtitan, Nachtschicht, Mini-Welle (je 60 bis 90 s). _(Design)_
 - [ ] 48. Server-Ziel — "5.000 Teile schneiden", Balken sichtbar, Belohnung Ur-Titan. _(Design)_
 - [ ] 49. Wochenziel — 25 Titanen oder 500 Teile, Belohnung exklusiver Anbau. _(Design)_
 - [ ] 50. Führung — Leuchtpfeil und vormachende Drohne statt Text, Anleitung ohne Lesen. _(Design)_

@@ -108,3 +108,8 @@ Auftrag: `docs/AUFTRAG_GROSSAUSBAU.md`. Zweig: `overhaul-77`. Stapel: `docs/GROS
 ## Runde 12
 - Upgrades 8 -> 16 Stufen (bis 1 Mio), alte Staende bleiben; grosse Preise gekuerzt
 - Offen: Balance der neuen Stufen nicht durchgespielt
+
+## Runde 13
+- Goldregen alle 4 Min (erster nach 100 s): 24 Zahnraeder a 20 $ um den Titan
+- Banner fuer wichtige Ansagen (vorher unsichtbar: Gold-Krabbe, Blechflitzer)
+- Offen: 47 nur mit einem Ereignis statt sieben; kein Ton
