@@ -1608,6 +1608,11 @@ function TitanSpawnerService.damagePart(
 				AssetRegistry.attachVisualToPart(assetName, part, { color = mut.color })
 			end
 			CarryService.registerDrop(part, dropItem)
+			Remotes.get("PartBurst"):FireAllClients({
+				position = partWorldPos,
+				color = _currentClass.accentColor,
+				value = dropItem.value,
+			})
 			-- Teil springt auf den Schneidenden zu, damit man es fallen sieht und es nicht wegrollt
 			local character = player.Character
 			local hrp = if character then character:FindFirstChild("HumanoidRootPart") else nil

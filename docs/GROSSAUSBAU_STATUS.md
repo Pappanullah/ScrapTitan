@@ -149,3 +149,6 @@ Auftrag: `docs/AUFTRAG_GROSSAUSBAU.md`. Zweig: `overhaul-77`. Stapel: `docs/GROS
 ## Runde 23
 - Rueckseiten von Schmiede, Sammlung, Drohnenstation: Fenster, Markise, Zahnrad, Faesser, Kisten
 - Klickweg MEHR-Aufgaben-WOCHE und Shop-X am PC geprueft
+
+## Runde 24
+- Abtrennen: Funken und grosses AB mit Wert (DetachBurst, Remote PartBurst)

@@ -605,6 +605,7 @@ local REMOTE_NAMES: { string } = {
 	"TitanImpact",
 	"WorldEventState",
 	"WorldEventPulse",
+	"PartBurst",
 	"CoreAlarmState",
 	"SabotageFeedback",
 	"CutFeedback",
