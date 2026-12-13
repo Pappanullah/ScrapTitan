@@ -19,7 +19,7 @@ local FoundryService = {}
 
 local NEED_TITANS = 2
 local ORE_COUNT = 16
-local ORE_VALUE = 40
+local ORE_VALUE = 20
 local ORE_WEIGHT = 4
 local ORE_RESPAWN = 25
 local LAVA = Color3.fromRGB(255, 128, 28)
