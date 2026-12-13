@@ -4,6 +4,7 @@ local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
 local TweenService = game:GetService("TweenService")
+local UserInputService = game:GetService("UserInputService")
 local Workspace = game:GetService("Workspace")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
@@ -1245,6 +1246,44 @@ local function _bindTitanModel(model: Model, isInitialCheck: boolean): ()
 	end)
 end
 
+-- Alle Teile eines Bildes werden in einem Aufruf bewegt: einzeln gesetzt war das
+-- am Handy fast ein Drittel der Skriptzeit.
+local _moveParts: { BasePart } = {}
+local _moveFrames: { CFrame } = {}
+local _poseFrame = 0
+
+local function _queue(part: BasePart, cf: CFrame): ()
+	table.insert(_moveParts, part)
+	table.insert(_moveFrames, cf)
+end
+
+local function _flushPose(): ()
+	if #_moveParts > 0 then
+		Workspace:BulkMoveTo(_moveParts, _moveFrames, Enum.BulkMoveMode.FireCFrameChanged)
+		table.clear(_moveParts)
+		table.clear(_moveFrames)
+	end
+end
+
+-- Nur fuer das ruhige Atmen: seltener, wenn es kaum jemand sieht
+local function _skipIdlePose(center: Vector3): boolean
+	_poseFrame += 1
+	local camera = Workspace.CurrentCamera
+	if not camera then
+		return false
+	end
+	local offset = center - camera.CFrame.Position
+	local distance = offset.Magnitude
+	if distance > 120 and offset:Dot(camera.CFrame.LookVector) < 0 then
+		return true
+	end
+	local every = if distance > 180 then 4 else 1
+	if UserInputService.PreferredInput == Enum.PreferredInput.Touch then
+		every *= 2
+	end
+	return _poseFrame % every ~= 0
+end
+
 local function _applyBucketTransform(bucket: { CachedPart }, worldPivot: CFrame): ()
 	for i = #bucket, 1, -1 do
 		local entry = bucket[i]
@@ -1252,7 +1291,7 @@ local function _applyBucketTransform(bucket: { CachedPart }, worldPivot: CFrame)
 		if not part.Parent or not part.Anchored then
 			table.remove(bucket, i)
 		else
-			part.CFrame = worldPivot * entry.relCFrame
+			_queue(part, worldPivot * entry.relCFrame)
 		end
 	end
 end
@@ -1268,9 +1307,9 @@ local function _applyLegBucketTransform(
 		if not part.Parent or not part.Anchored then
 			table.remove(bucket, i)
 		elseif entry.isKneeLower and kneeExtraDelta then
-			part.CFrame = hipWorldPivot * entry.relCFrame * kneeExtraDelta
+			_queue(part, hipWorldPivot * entry.relCFrame * kneeExtraDelta)
 		else
-			part.CFrame = hipWorldPivot * entry.relCFrame
+			_queue(part, hipWorldPivot * entry.relCFrame)
 		end
 	end
 end
@@ -1891,6 +1930,17 @@ local function _onRenderStepped(dt: number): ()
 		end
 	end
 
+	local busy = _activeAnim ~= nil
+		or _flinchDuration > 0
+		or _staggerBlend > 0.001
+		or _counterKneelBlend > 0.001
+		or _enrageActive
+		or _isCollapsed
+		or _isFinisherCollapsed
+	if not busy and _skipIdlePose(rig.center) then
+		return
+	end
+
 	-- Apply hierarchical pivot transforms (O(N) cached parts, zero GetDescendants)
 	local torsoDelta = CFrame.new(torsoOffset) * CFrame.Angles(torsoPitch, torsoYaw, torsoRoll)
 	local torsoWorldPivot = rig.torsoPivot * torsoDelta
@@ -1939,6 +1989,7 @@ local function _onRenderStepped(dt: number): ()
 			_applyBucketTransform(armRig.parts, armRig.pivot * turn + sink)
 		end
 	end
+	_flushPose()
 end
 
 local function _handleTitanAnimEvent(payload: Remotes.TitanAnimEventPayload): ()
