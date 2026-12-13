@@ -5598,8 +5598,8 @@ function MainHud.init(
 		-- bei offenem Fenster ganz nach oben, sonst verdeckt sie dessen Inhalt
 		local touch = UserInputService.PreferredInput == Enum.PreferredInput.Touch
 		-- am Handy schmaler, damit sie neben dem Schneide-Knopf bleibt
-		toastLbl.Size = UDim2.fromOffset(if touch then 400 else 460, 34)
-		local half = if touch then -200 else -230
+		toastLbl.Size = UDim2.fromOffset(if touch then 356 else 460, 34)
+		local half = if touch then -178 else -230
 		toastLbl.Position = if UiTheme.isWindowOpen()
 			then UDim2.new(0.5, half, 0, 4)
 			else UDim2.new(0.5, half, 1, if touch then -108 else -156)

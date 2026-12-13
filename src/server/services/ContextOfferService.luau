@@ -99,12 +99,15 @@ local function _scanPlayer(player: Player): ()
 		if cost and cost > 0 and session.cash < cost then
 			if session.cash >= cost * Overhaul73Config.UPGRADE_NUDGE_RATIO then
 				local key = string.format("%s_%d", upgradeId, level)
+				-- der Spieler sieht den Anzeigenamen, nicht den internen
+				local definition = (Upgrades.DEFINITIONS :: any)[upgradeId]
+				local shown = if definition then definition.displayName else upgradeId
 				if _lastNudgeKey[player] ~= key and ContextOfferService.tryReserve(player) then
 					_lastNudgeKey[player] = key
 					_send(player, {
 						kind = "UpgradeNudge",
 						title = "⚡ UPGRADE NAH",
-						sub = string.format("Noch $%d bis %s", cost - session.cash, upgradeId),
+						sub = string.format("Noch $%d bis %s", cost - session.cash, shown),
 						productKind = nil,
 						productKey = nil,
 						expiresIn = Overhaul73Config.OFFER_EXPIRE_SEC,
@@ -124,7 +127,7 @@ function ContextOfferService.offerTierUp(player: Player, newTier: number): boole
 	_send(player, {
 		kind = "TierUp",
 		title = "★ HANGAR TIER " .. tostring(newTier),
-		sub = "Dein Hangar leuchtet jetzt fuer alle Spieler",
+		sub = "Dein Hangar leuchtet jetzt für alle Spieler",
 		productKind = nil,
 		productKey = nil,
 		expiresIn = Overhaul73Config.OFFER_EXPIRE_SEC,

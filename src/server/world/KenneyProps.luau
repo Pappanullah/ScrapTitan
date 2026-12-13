@@ -15,7 +15,7 @@ export type Options = {
 	length: number?, -- oder: groesste Ausdehnung am Boden
 	solid: boolean?, -- man kann nicht hindurchlaufen
 	noShadow: boolean?,
-	tint: Color3?, -- ersetzt das Laub bei Baeumen
+	tint: Color3?, -- ersetzt das Laub bei Baeumen, die Blueten bei Blumen
 }
 
 -- Die Natur-Farben von Kenney sind sehr blass, deshalb eigene
@@ -115,14 +115,24 @@ local function _build(): { [string]: Model }
 			then ROCK
 			elseif string.sub(kind, 1, 7) == "nature_" then NATURE
 			else nil
-		local color = (palette and palette[hex]) or Color3.fromHex(hex)
-		part.Color = if string.sub(kind, 1, 8) == "factory_" then _factory(color) else color
+		local color: Color3 = (palette and palette[hex]) or Color3.fromHex(hex)
+		if string.sub(kind, 1, 8) == "factory_" then
+			color = _factory(color)
+		elseif kind == "pirate_tower_complete_small" and color.B > color.R then
+			-- blassblauer Turm: warmer Stein, damit er zum Hafen passt
+			local light = (color.R + color.G + color.B) / 3
+			color = Color3.fromRGB(236, 206, 164):Lerp(Color3.fromRGB(112, 76, 60), 1 - light)
+		end
+		part.Color = color
 		part.Material = Enum.Material.SmoothPlastic
 		part.Anchored = true
 		part.CanQuery = false
 		part.CanTouch = false
 		part:SetAttribute("KeepColor", true)
-		if LEAF_KEYS[hex] and string.find(kind, "nature_tree", 1, true) then
+		-- "Leaf" = darf umgefaerbt werden: Laub bei Baeumen, Bluete bei Blumen
+		local crown = LEAF_KEYS[hex] and string.find(kind, "nature_tree", 1, true) ~= nil
+		local blossom = not LEAF_KEYS[hex] and string.find(kind, "nature_flower", 1, true) ~= nil
+		if crown or blossom then
 			part:SetAttribute("Leaf", true)
 		end
 		part.Parent = model

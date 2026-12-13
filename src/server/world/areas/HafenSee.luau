@@ -188,6 +188,12 @@ local function _piraten(folder: Instance): ()
 	end
 	local lean = CFrame.new(0, -2.5, 0) * ALONG * CFrame.Angles(0, 0, math.rad(18))
 	Kenney.place(folder, "pirate_ship_wreck", _berth(2, 166) * lean, { length = 30 })
+	local quay = _berth(218, 166)
+	local house = H.model(folder, "Hausboot", quay)
+	local low = quay * CFrame.new(0, -0.8, 0) * ALONG
+	if Kenney.place(house, "watercraft_boat_house_a", low, { length = 18 }) then
+		Scenery.bob(house, 0.3, 6)
+	end
 	for i, degrees in { 182, 318 } do
 		local mooring = _berth(degrees, 166)
 		local sail = H.model(folder, "Segler", mooring)

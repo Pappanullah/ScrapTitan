@@ -263,8 +263,26 @@ function SceneryKit.rock(folder: Instance, at: Vector3, scale: number, rng: Rand
 	end
 end
 
+local function _meshFlowers(folder: Instance, at: Vector3, color: Color3, rng: Random): boolean
+	local name = if rng:NextInteger(1, 2) == 1
+		then "nature_flower_redA"
+		else "nature_flower_yellowA"
+	for _ = 1, 3 do
+		local foot = at + Vector3.new(rng:NextNumber(-2.5, 2.5), 0, rng:NextNumber(-2.5, 2.5))
+		local base = CFrame.new(foot) * CFrame.Angles(0, rng:NextNumber(0, math.pi * 2), 0)
+		local options = { height = rng:NextNumber(1.4, 2.1), tint = color, noShadow = true }
+		if not Kenney.place(folder, name, base, options) then
+			return false
+		end
+	end
+	return true
+end
+
 function SceneryKit.flowers(folder: Instance, at: Vector3, rng: Random): ()
 	local color = FLOWERS[rng:NextInteger(1, #FLOWERS)]
+	if _meshFlowers(folder, at, color, rng) then
+		return
+	end
 	for _ = 1, 3 do
 		local foot = at + Vector3.new(rng:NextNumber(-2.5, 2.5), 0, rng:NextNumber(-2.5, 2.5))
 		local height = rng:NextNumber(1.1, 1.8)

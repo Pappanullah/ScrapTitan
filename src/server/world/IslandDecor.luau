@@ -6,6 +6,7 @@ local Kit = require(script.Parent:WaitForChild("StationKit"))
 local Scenery = require(script.Parent:WaitForChild("SceneryKit"))
 local Landmarks = require(script.Parent:WaitForChild("IslandLandmarks"))
 local ScrapProps = require(script.Parent:WaitForChild("ScrapProps"))
+local Kenney = require(script.Parent:WaitForChild("KenneyProps"))
 
 local IslandDecor = {}
 
@@ -72,6 +73,7 @@ end
 
 local function _neighbours(folder: Folder, radius: number, rng: Random): ()
 	for i = 1, 6 do
+		-- eigener Zufall fuer die Palme, damit die Inseln bleiben, wo sie sind
 		local angle = math.rad(i * 60 + 12)
 		local distance = radius + rng:NextNumber(90, 160)
 		local at = Vector3.new(
@@ -82,6 +84,10 @@ local function _neighbours(folder: Folder, radius: number, rng: Random): ()
 		local size = rng:NextNumber(16, 26)
 		Scenery.islet(folder, at, size)
 		Scenery.tree(folder, at, size / 16, i)
+		if i % 2 == 0 then
+			local spot = CFrame.new(at + Vector3.new(-size * 0.4, 0, size * 0.35))
+			Kenney.place(folder, "pirate_palm_detailed_bend", spot, { height = size * 0.8 })
+		end
 		Scenery.rock(folder, at + Vector3.new(size * 0.45, 0, size * 0.2), size / 22, rng)
 	end
 end
@@ -211,12 +217,58 @@ local function _openGrass(x: number, z: number, radius: number): boolean
 	return not ScrapProps.occupies(x, z)
 end
 
+-- Fundstuecke auf der Wiese: Name, Hoehe, Haeufigkeit je Runde
+local WILD = {
+	{ "nature_mushroom_redGroup", 2.4 },
+	{ "nature_plant_bushLarge", 2.2 },
+	{ "nature_rock_smallA", 1.8 },
+	{ "nature_stump_round", 1.6 },
+	{ "nature_plant_bushDetailed", 2.8 },
+	{ "nature_log_stack", 2.4 },
+	{ "nature_mushroom_redGroup", 3.2 },
+	{ "nature_tree_plateau", 11 },
+}
+
+local function _wild(folder: Folder, mounds: { Mound }, top: number, radius: number): ()
+	local rng = Random.new(764)
+	local taken: { Vector2 } = {}
+	local placed = 0
+	for _ = 1, 1500 do
+		if placed >= 72 then
+			break
+		end
+		local x = rng:NextNumber(-radius, radius)
+		local z = rng:NextNumber(-radius, radius)
+		if not _openGrass(x, z, radius) or not _isFree(x, z) then
+			continue
+		end
+		local here = Vector2.new(x, z)
+		local crowded = false
+		for _, other in taken do
+			crowded = crowded or (here - other).Magnitude < 13
+		end
+		if crowded then
+			continue
+		end
+		local entry = WILD[placed % #WILD + 1]
+		local name = entry[1] :: string
+		local height = (entry[2] :: number) * rng:NextNumber(0.85, 1.25)
+		local at = Vector3.new(x, _surface(mounds, top, x, z) - 0.15, z)
+		local base = CFrame.new(at) * CFrame.Angles(0, rng:NextNumber(0, math.pi * 2), 0)
+		if not Kenney.place(folder, name, base, { height = height }) then
+			return
+		end
+		table.insert(taken, here)
+		placed += 1
+	end
+end
+
 -- Grasbueschel und vereinzelte Blumen, damit die Wiese nicht wie eine Platte aussieht
 local function _tufts(folder: Folder, mounds: { Mound }, top: number, radius: number): ()
 	local rng = Random.new(762)
 	local placed = 0
 	for _ = 1, 900 do
-		if placed >= 220 then
+		if placed >= 130 then
 			break
 		end
 		local x = rng:NextNumber(-radius, radius)
@@ -261,6 +313,7 @@ function IslandDecor.build(island: Folder, top: number, radius: number): ()
 	end
 	_meadow(folder, mounds, top, radius, rng)
 	_tufts(folder, mounds, top, radius)
+	_wild(folder, mounds, top, radius)
 	ScrapProps.build(folder, top)
 	Scenery.cliffs(folder, top, radius, rng)
 	_neighbours(folder, radius, rng)
