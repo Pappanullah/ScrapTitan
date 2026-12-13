@@ -44,3 +44,8 @@ Auftrag: `docs/AUFTRAG_GROSSAUSBAU.md`. Zweig: `overhaul-77`. Stapel: `docs/GROS
 
 ## Hilfsmittel
 - `tools/studio/welt_pruefung.luau` läuft im Spiel als temporäres ModuleScript `ReplicatedStorage.TmpWeltPruefung` (vor Paketende aus dem Place entfernen)
+
+## Nachtrag 13.12.
+- Hafen: 3 Kisten, Parcours und 2 Roboter geben Belohnung/Hinweise (im Spiel geprüft, $2150 ausgezahlt)
+- Krake hat festen Körper, Schneiden aus 9 Studs geprüft, Kampftest grün
+- Offen: Kamera an der Krake weiter weg; Teil-Schild/Schwachpunkte; Beute-Meldung und Angriffswarnung übereinander; volle Weltprüfung im Hafen; Förderband und Parcours-Sprünge von Hand; Kritikrunde mit 40 Punkten

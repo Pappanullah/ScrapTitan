@@ -781,7 +781,7 @@ function TitanSpawnerService.spawnTitan(forcedClassId: TitanConfig.TitanClassId?
 	-- Krake: nur Saeule und Kopf als unsichtbare Koerper, sie bewegen sich nicht mit
 	local frameSpecs = if isKrake
 		then {
-			{ name = "Pelvis", pos = Vector3.new(0, 6.6, 0), size = Vector3.new(12, 13, 12) },
+			{ name = "Pelvis", pos = Vector3.new(0, 6.6, 0), size = Vector3.new(17, 13, 17) },
 			{ name = "Head", pos = Vector3.new(0, 22, -0.6), size = Vector3.new(17, 18, 16) },
 		}
 		else {
