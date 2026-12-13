@@ -30,6 +30,8 @@ local SOUND_ROCKET = "rbxasset://sounds/Launching rocket.wav"
 local SOUND_COLLIDE = "rbxasset://sounds/collide.wav"
 
 local PIT_RADIUS_STUDS = 92
+-- ab hier beginnt der Schrotthafen (gleiche Grenze wie das Gebiets-Schild im HUD)
+local HARBOR_Z = -340
 local CROSSFADE_INTERVAL_SEC = 0.4
 local CROSSFADE_TWEEN_INFO = TweenInfo.new(0.36, Enum.EasingStyle.Sine, Enum.EasingDirection.Out)
 
@@ -77,6 +79,7 @@ local GEYSER_POSITIONS: { Vector3 } = {
 
 local ZONE_DOCK = "DOCK / HUB"
 local ZONE_PIT = "PIT COMBAT"
+local ZONE_HARBOR = "SCHROTTHAFEN"
 local ZONE_OVERLOAD = "OVERLOAD ALARM"
 
 local _localPlayer: Player = Players.LocalPlayer
@@ -92,6 +95,7 @@ local _spatialFolder: Folder? = nil
 local _dockStem: Sound? = nil
 local _pitStem: Sound? = nil
 local _overloadStem: Sound? = nil
+local _harborStem: Sound? = nil
 
 local _stemTargets: { [Sound]: number } = {}
 local _stemTweens: { [Sound]: Tween } = {}
@@ -154,6 +158,10 @@ local function _computeZoneLabel(): string
 	if _isPlayerInPit() then
 		return ZONE_PIT
 	end
+	local pos = _getPlayerHorizontalPosition()
+	if pos and pos.Z < HARBOR_Z then
+		return ZONE_HARBOR
+	end
 	return ZONE_DOCK
 end
 
@@ -197,7 +205,13 @@ local function _updateAdaptiveMix(): ()
 	local zoneLabel = _computeZoneLabel()
 	_currentZoneLabel = zoneLabel
 
-	if zoneLabel == ZONE_OVERLOAD then
+	_tweenStemVolume(_harborStem, if zoneLabel == ZONE_HARBOR then 0.25 else 0)
+
+	if zoneLabel == ZONE_HARBOR then
+		_tweenStemVolume(_dockStem, 0)
+		_tweenStemVolume(_pitStem, 0)
+		_tweenStemVolume(_overloadStem, 0)
+	elseif zoneLabel == ZONE_OVERLOAD then
 		_tweenStemVolume(_dockStem, 0)
 		_tweenStemVolume(_pitStem, 0.3)
 		_tweenStemVolume(_overloadStem, 0.05)
@@ -546,6 +560,15 @@ local function _setupAudioMix(): ()
 	end
 	_overloadStem = overloadStem
 
+	local harborStem = _getOrCreateStem(
+		group,
+		"HarborStem",
+		AsphaltAudioAssets.resolveSoundId("MusicHarbor", SOUND_BASS),
+		1
+	)
+	_harborStem = harborStem
+
+	_ensureStemPlaying(harborStem)
 	_ensureStemPlaying(dockStem)
 	_ensureStemPlaying(pitStem)
 	_ensureStemPlaying(overloadStem)

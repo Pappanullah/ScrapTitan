@@ -16,6 +16,7 @@ export type AudioKey =
 	| "HangarTierUp"
 	| "MusicCalm"
 	| "MusicFight"
+	| "MusicHarbor"
 	| "VictorySting"
 	| "CutSpark"
 	| "PartBreak"
@@ -37,6 +38,7 @@ type SoundIdMap = {
 	HangarTierUp: string,
 	MusicCalm: string,
 	MusicFight: string,
+	MusicHarbor: string,
 	VictorySting: string,
 	CutSpark: string,
 	PartBreak: string,
@@ -60,6 +62,8 @@ local SOUND_IDS: SoundIdMap = table.freeze({
 	-- O76: Creator Store, APM Music und Pro Sound Effects
 	MusicCalm = "rbxassetid://1839578771",
 	MusicFight = "rbxassetid://1845999518",
+	-- APM Music "Holiday Islands": Schrotthafen
+	MusicHarbor = "rbxassetid://1840125308",
 	VictorySting = "rbxassetid://1836473422",
 	CutSpark = "rbxassetid://9119992532",
 	PartBreak = "rbxassetid://9120256647",
@@ -82,6 +86,7 @@ local AsphaltAudioAssets = {
 	HangarTierUp = SOUND_IDS.HangarTierUp,
 	MusicCalm = SOUND_IDS.MusicCalm,
 	MusicFight = SOUND_IDS.MusicFight,
+	MusicHarbor = SOUND_IDS.MusicHarbor,
 	VictorySting = SOUND_IDS.VictorySting,
 	CutSpark = SOUND_IDS.CutSpark,
 	PartBreak = SOUND_IDS.PartBreak,

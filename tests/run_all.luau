@@ -606,6 +606,7 @@ do
 		local creatorStoreAudio: { [string]: boolean } = {
 			["rbxassetid://1839578771"] = true, -- APM: Charming View Ukulele
 			["rbxassetid://1845999518"] = true, -- APM: Action Pulse C
+			["rbxassetid://1840125308"] = true, -- APM: Holiday Islands (185 s geladen)
 			["rbxassetid://1836473422"] = true, -- APM: Victory Fanfare Sting
 			["rbxassetid://9119992532"] = true, -- Pro Sound Effects: Tesla Coil 3
 			["rbxassetid://9120256647"] = true, -- Pro Sound Effects: Trash Can Kick 9
