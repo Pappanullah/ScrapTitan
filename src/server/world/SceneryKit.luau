@@ -160,7 +160,13 @@ end
 local function _bush(folder: Instance, at: Vector3, scale: number): ()
 	SceneryKit.ball(folder, "Bush", 3.6 * scale, at + Vector3.new(0, 1.2, 0) * scale, LEAF)
 	SceneryKit.ball(folder, "Bush", 2.6 * scale, at + Vector3.new(2, 0.8, 0.6) * scale, LEAF_LIGHT)
-	SceneryKit.ball(folder, "Bush", 2.4 * scale, at + Vector3.new(-1.8, 0.7, -0.4) * scale, LEAF_LIGHT)
+	SceneryKit.ball(
+		folder,
+		"Bush",
+		2.4 * scale,
+		at + Vector3.new(-1.8, 0.7, -0.4) * scale,
+		LEAF_LIGHT
+	)
 end
 
 -- kind 1 = rund, 2 = Tanne, 3 = Busch
@@ -201,10 +207,39 @@ end
 
 function SceneryKit.flowers(folder: Instance, at: Vector3, rng: Random): ()
 	local color = FLOWERS[rng:NextInteger(1, #FLOWERS)]
-	for _ = 1, 4 do
-		local pos = at + Vector3.new(rng:NextNumber(-2.5, 2.5), 0.5, rng:NextNumber(-2.5, 2.5))
-		local head = SceneryKit.ball(folder, "Flower", rng:NextNumber(0.7, 1.1), pos, color)
-		head.CastShadow = false
+	for _ = 1, 3 do
+		local foot = at + Vector3.new(rng:NextNumber(-2.5, 2.5), 0, rng:NextNumber(-2.5, 2.5))
+		local height = rng:NextNumber(1.1, 1.8)
+		local width = rng:NextNumber(1.2, 1.7)
+		local stem = SceneryKit.deco(
+			folder,
+			"Stem",
+			Vector3.new(0.18, height, 0.18),
+			CFrame.new(foot + Vector3.new(0, height / 2, 0)),
+			LEAF
+		)
+		local turn = CFrame.new(foot + Vector3.new(0, height, 0))
+			* CFrame.Angles(0, rng:NextNumber(0, math.pi), 0)
+		local petals =
+			SceneryKit.deco(folder, "Petals", Vector3.new(width, 0.2, width * 0.45), turn, color)
+		local cross = SceneryKit.deco(
+			folder,
+			"Petals",
+			Vector3.new(width * 0.45, 0.2, width),
+			turn * CFrame.new(0, 0.01, 0),
+			color
+		)
+		local heart = SceneryKit.deco(
+			folder,
+			"Heart",
+			Vector3.new(0.45, 0.3, 0.45),
+			turn * CFrame.new(0, 0.1, 0),
+			Color3.fromRGB(255, 176, 40)
+		)
+		for _, part in { stem, petals, cross, heart } do
+			part.CanCollide = false
+			part.CastShadow = false
+		end
 	end
 end
 

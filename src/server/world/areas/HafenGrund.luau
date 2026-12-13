@@ -97,6 +97,33 @@ local function _plates(folder: Instance): ()
 	end
 end
 
+-- Oelflecken und Rost, damit die Platten benutzt aussehen
+local function _stains(folder: Instance): ()
+	local rng = Random.new(91)
+	local oil = Color3.fromRGB(70, 74, 92)
+	local rust = Color3.fromRGB(150, 104, 80)
+	for i = 1, 60 do
+		local angle = rng:NextNumber(0, math.pi * 2)
+		local distance = rng:NextNumber(50, RADIUS - 14)
+		local x, z = math.cos(angle) * distance, math.sin(angle) * distance - 20
+		if math.abs(x) > 16 or z < 10 then
+			local color = if i % 3 == 0 then rust else oil
+			local at = H.CENTER + Vector3.new(x, 0, z)
+			local spot = Scenery.disc(
+				folder,
+				"Stain",
+				rng:NextNumber(2, 6),
+				0.1,
+				at,
+				TOP + 0.02 + (i % 7) * 0.006,
+				color
+			)
+			spot.CanCollide = false
+			spot.CastShadow = false
+		end
+	end
+end
+
 -- Warnstreifen, Poller und Reifen-Puffer entlang der Kante
 local function _quay(folder: Instance): ()
 	local count = 60
@@ -206,6 +233,7 @@ function HafenGrund.build(parent: Instance): ()
 	_ground(folder)
 	_paint(folder)
 	_plates(folder)
+	_stains(folder)
 	_quay(folder)
 	_walls(folder)
 	_basin(folder)

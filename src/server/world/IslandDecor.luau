@@ -30,25 +30,40 @@ end
 
 local function _patches(folder: Folder, top: number, radius: number, rng: Random): ()
 	local patches: { Vector3 } = {}
-	for i = 1, 22 do
-		local angle = (i / 22) * math.pi * 2 + rng:NextNumber(-0.1, 0.1)
-		local distance = rng:NextNumber(58, radius - 40)
+	local tones =
+		{ GRASS_DARK, GRASS_LIGHT, Color3.fromRGB(128, 176, 74), Color3.fromRGB(136, 148, 82) }
+	for i = 1, 130 do
+		local angle = rng:NextNumber(0, math.pi * 2)
+		local distance = rng:NextNumber(50, radius - 34)
 		local x, z = math.cos(angle) * distance, math.sin(angle) * distance
-		if _isFree(x, z) then
-			local color = if i % 2 == 0 then GRASS_DARK else GRASS_LIGHT
-			local size = rng:NextNumber(8, 17)
+		-- Startweg (x um 0) und Weg zum Verkauf (z um 70) bleiben sauber
+		local onPath = math.abs(x) < 17 and z > 0 or (x > 0 and x < 30 and math.abs(z - 70) < 15)
+		if not onPath then
+			local color = tones[(i % #tones) + 1]
+			local size = rng:NextNumber(4, 11)
 			local lift = 0.03 + (i % 5) * 0.012
 			-- Flecken duerfen sich nicht ueberlappen, sonst flackern sie
 			local free = true
 			for _, other in patches do
-				if (Vector2.new(x, z) - Vector2.new(other.X, other.Y)).Magnitude < (size + other.Z) / 2 then
+				if
+					(Vector2.new(x, z) - Vector2.new(other.X, other.Y)).Magnitude
+					< (size + other.Z) / 2
+				then
 					free = false
 				end
 			end
 			if free then
 				table.insert(patches, Vector3.new(x, z, size))
 				_ground(
-					Kit.disc(folder, "GrassPatch", size, 0.1, Vector3.new(x, 0, z), top + lift, color)
+					Kit.disc(
+						folder,
+						"GrassPatch",
+						size,
+						0.1,
+						Vector3.new(x, 0, z),
+						top + lift,
+						color
+					)
 				)
 			end
 		end

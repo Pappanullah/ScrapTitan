@@ -50,13 +50,13 @@ Beweisstufen A–E siehe Skill. Nummern werden nie neu vergeben.
 | M-0044 | EM-44 | Start | Bossbalken verdeckt den Kopf des Titanen -> **Balken schmaler oder Kamera tiefer** | M | offen | B, Runde 1 |
 | M-0045 | GR-24 | Titan nah | Orange-blau-gelb ohne ruhige Flächen, wirkt als Farbklumpen -> **Grundfarbe und wenige Akzente** | M | offen | B, Runde 1 |
 | M-0046 | EM-20 | Start | Team-Ziel-Schild ist größer und auffälliger als das eigentliche Ziel -> **kleiner, zur Seite** | M | offen | B, Runde 1 |
-| M-0047 | GR-10 | Hauptinsel | Boden überall ein einziges Mintgrün -> **Flecken, Wege, Gras in zwei Tönen** | M | offen | B, Runde 1 |
-| M-0048 | GR-10 | Gießerei | Riesige einfarbig violette Fläche -> **Platten, Risse, Glutadern** | M | offen | B, Runde 1 |
-| M-0049 | GR-10 | Schrotthafen | Riesige einfarbig graue Fläche -> **Betonplatten, Ölflecken, Markierungen** | M | offen | B, Runde 1 |
-| M-0050 | WE-10 | Gießerei | Zwischen Rand und Ofen großflächig leer -> **Stationen und Deko** | M | offen | B, Runde 1 |
-| M-0051 | MO-01 | Gießerei | Schutt besteht aus nackten weißblauen Quadern -> **Schrottmodelle** | M | offen | B, Runde 1 |
-| M-0052 | MO-02 | Gießerei | Ofen und Schlote sind nackte Zylinder -> **Nieten, Ringe, Rohre** | M | offen | B, Runde 1 |
-| M-0053 | MO-03 | Wiese | Blaue, rosa und weiße Eier als Deko, wirken wie Platzhalter -> **Blumen oder Schrauben** | M | offen | B, Runde 1 |
+| M-0047 | GR-10 | Hauptinsel | Boden überall ein einziges Mintgrün -> **Flecken, Wege, Gras in zwei Tönen** | M | behoben | B, Flecken in vier Tönen, Runde 1 |
+| M-0048 | GR-10 | Gießerei | Riesige einfarbig violette Fläche -> **Platten, Risse, Glutadern** | M | behoben | B, Platten und Glutrisse, Runde 1 |
+| M-0049 | GR-10 | Schrotthafen | Riesige einfarbig graue Fläche -> **Betonplatten, Ölflecken, Markierungen** | M | behoben | B, Platten, Ölflecken, Runde 1 |
+| M-0050 | WE-10 | Gießerei | Zwischen Rand und Ofen großflächig leer -> **Stationen und Deko** | M | behoben | B, Kran, Band, Schmied, Runde 1 |
+| M-0051 | MO-01 | Gießerei | Schutt besteht aus nackten weißblauen Quadern -> **Schrottmodelle** | M | behoben | B, dunkle Schlacke, Runde 1 |
+| M-0052 | MO-02 | Gießerei | Ofen und Schlote sind nackte Zylinder -> **Nieten, Ringe, Rohre** | M | behoben | B, Nieten und Ringe, Runde 1 |
+| M-0053 | MO-03 | Wiese | Blaue, rosa und weiße Eier als Deko, wirken wie Platzhalter -> **Blumen oder Schrauben** | M | behoben | B, Blumen mit Stiel, Runde 1 |
 | M-0054 | MO-01 | Wiese | Hügel sind glatte grüne Halbkugeln -> **Büsche, Steine darauf** | M | offen | B, Runde 1 |
 | M-0055 | MO-26 | Wiese | Überall derselbe Baum -> **drei Baumarten** | M | offen | B, Runde 1 |
 | M-0056 | MO-01 | Docks | Leere Docks sind graublaue Platten mit Würfeln -> **gestaltete Werkstatt** | M | offen | B, Runde 1 |
@@ -81,12 +81,12 @@ Beweisstufen A–E siehe Skill. Nummern werden nie neu vergeben.
 | M-0075 | WI-19 | Taschenbalken | Fassungsvermögen sprang ohne Meldung von 30 auf 33 -> **Meldung, warum** | M | offen | B, Runde 1 |
 | M-0076 | TX-01 | Kombo | „x10 KOMBO“ sagt nicht, was es bringt -> **„x10 = mehr Geld“** | M | offen | B, Runde 1 |
 | M-0077 | WE-11 | Schrotthafen | Kram gleichmäßig verstreut wie ausgekippt -> **Gruppen und Gassen** | M | offen | B, Runde 1 |
-| M-0078 | WE-54 | Gießerei | Keine Figur, Maschine oder Tier, das arbeitet -> **Kräne, Arbeiter-Roboter** | M | offen | B, Runde 1 |
+| M-0078 | WE-54 | Gießerei | Keine Figur, Maschine oder Tier, das arbeitet -> **Kräne, Arbeiter-Roboter** | M | behoben | B, Schmied, Pfanne, Band bewegen sich, Runde 1 |
 | M-0079 | HUD-35 | Geldkarte und Fenster | Zwei Zahlenformate („Tsd.“ oben, roh in Fenstern) -> **eines** | K | offen | D, Runde 1 |
 | M-0080 | TX-02 | Zielzeile, Meldungen, Menü | „Upgrade“, „Tutorial“, „Skills“ -> **Kinderwörter** | K | offen | B, Runde 1 |
 | M-0081 | TX-24 | Taschenbalken | Wechselt von „Tasche 0/33“ zu „29/33 kg = $94“ -> **eine Schreibweise** | K | behoben | B, eine Schreibweise, Runde 1 |
 | M-0082 | WE-09 | Start | Schild „SCHMIEDE“ überdeckt das Team-Ziel-Schild -> **versetzen** | K | offen | B, Runde 1 |
-| M-0083 | MO-27 | Gießerei | Große flache Scheiben mit Loch, unklar was sie sind -> **erkennbares Ding** | K | offen | B, Runde 1 |
+| M-0083 | MO-27 | Gießerei | Große flache Scheiben mit Loch, unklar was sie sind -> **erkennbares Ding** | K | behoben | B, entfernt, Runde 1 |
 | M-0084 | MO-03 | Himmel und Schlote | Wolken und Rauch sind gestapelte weiße Kugeln -> **weiche Formen** | K | offen | B, Runde 1 |
 | M-0085 | TX-29 | Docks | „FREI“ und Spielernamen aus Entfernung unlesbar -> **größere Schilder mit Bild** | K | offen | B, Runde 1 |
 | M-0086 | MO-02 | Start | Startplatz ist eine blasse durchsichtige Scheibe -> **gestaltete Plattform** | K | offen | B, Runde 1 |
