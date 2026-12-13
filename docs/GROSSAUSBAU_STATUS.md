@@ -141,3 +141,7 @@ Auftrag: `docs/AUFTRAG_GROSSAUSBAU.md`. Zweig: `overhaul-77`. Stapel: `docs/GROS
 
 ## Runde 21
 - Gold-Titan: jeder dritte Titan ist golden (doppelte Werte, 30 Prozent mehr Leben, Banner)
+
+## Runde 22
+- Fehler behoben: Aufgaben wurden nie erneuert, jetzt taeglich neu
+- Wochenziel: 10 Titanen, 2500 und 3 Skill-Punkte (Merker in questProgress, Schema bleibt 6)

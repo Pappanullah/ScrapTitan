@@ -39,7 +39,8 @@ function QuestWindow.create(parent: Instance)
 
 	local questPage = Instance.new("Frame")
 	local codePage = Instance.new("Frame")
-	for _, page in { questPage, codePage } do
+	local weekPage = Instance.new("Frame")
+	for _, page in { questPage, weekPage, codePage } do
 		page.BackgroundTransparency = 1
 		page.Position = UDim2.fromOffset(0, 56)
 		page.Size = UDim2.new(1, 0, 1, -56)
@@ -80,6 +81,42 @@ function QuestWindow.create(parent: Instance)
 		cards[questId] = { progress = progress, button = button, fill = fill }
 	end
 
+	local weekDef = GadgetConfig.QUESTS.WeeklyTitan
+	local weekCard = WindowKit.box(weekPage, UiTheme.COLORS.BG_CARD)
+	weekCard.Position = UDim2.fromOffset(4, 0)
+	weekCard.Size = UDim2.new(1, -8, 1, -4)
+	WindowKit.outline(weekCard)
+	local weekHead = WindowKit.box(weekCard, UiTheme.COLORS.ACCENT_AMBER)
+	weekHead.Position = UDim2.fromOffset(8, 8)
+	weekHead.Size = UDim2.new(1, -16, 0, 52)
+	ShopIcons.draw(weekHead, "Scav_CritChance", -2)
+	WindowKit.label(weekCard, weekDef.displayName, 24, 66, 28)
+	local weekProgress = WindowKit.label(weekCard, "", 24, 96, 28)
+	WindowKit.label(
+		weekCard,
+		string.format("$%d + %d Skill-Punkte", weekDef.rewardCash, weekDef.skillPoints or 1),
+		22,
+		126,
+		24
+	).TextColor3 =
+		UiTheme.COLORS.ACCENT_SUCCESS
+	local weekTrack = WindowKit.box(weekCard, UiTheme.COLORS.BG_VOID)
+	weekTrack.Position = UDim2.fromOffset(12, 154)
+	weekTrack.Size = UDim2.new(1, -24, 0, 12)
+	local weekFill = WindowKit.box(weekTrack, UiTheme.COLORS.ACCENT_SUCCESS)
+	weekFill.Size = UDim2.fromScale(0, 1)
+	weekFill.ZIndex = weekTrack.ZIndex + 1
+	local weekLeft = WindowKit.label(weekHead, "", 20, 14, 24)
+	weekLeft.Position = UDim2.fromOffset(8, 14)
+	weekLeft.Size = UDim2.new(0.35, 0, 0, 24)
+	local weekButton = WindowKit.button(weekCard, "", UiTheme.COLORS.BG_ELEVATED)
+	weekButton.Position = UDim2.new(0.2, 0, 1, -54)
+	weekButton.Size = UDim2.new(0.6, 0, 0, 50)
+	weekButton.Activated:Connect(function()
+		Remotes.get("ClaimQuest"):FireServer("WeeklyTitan")
+	end)
+	cards.WeeklyTitan = { progress = weekProgress, button = weekButton, fill = weekFill }
+
 	local box = Instance.new("TextBox")
 	box.Position = UDim2.new(0.1, 0, 0, 20)
 	box.Size = UDim2.new(0.8, 0, 0, 60)
@@ -106,6 +143,10 @@ function QuestWindow.create(parent: Instance)
 
 	local latest: Remotes.PlayerStatePayload? = nil
 	local function render(): ()
+		local daysLeft = 7 - (math.floor(os.time() / 86400) + 3) % 7
+		weekLeft.Text = if daysLeft == 1
+			then "Endet heute"
+			else string.format("Noch %d Tage", daysLeft)
 		for questId, card in cards do
 			local def = GadgetConfig.QUESTS[questId]
 			local status = if latest and latest.quests then latest.quests[questId] else nil
@@ -127,11 +168,12 @@ function QuestWindow.create(parent: Instance)
 
 	local choose = WindowKit.tabs(
 		body,
-		{ "AUFGABEN", "CODE" },
+		{ "HEUTE", "WOCHE", "CODE" },
 		UiTheme.COLORS.ACCENT_SUCCESS,
 		function(index: number)
 			questPage.Visible = index == 1
-			codePage.Visible = index == 2
+			weekPage.Visible = index == 2
+			codePage.Visible = index == 3
 		end
 	)
 

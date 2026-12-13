@@ -10,6 +10,7 @@ local Remotes = require(Shared:WaitForChild("network"):WaitForChild("Remotes"))
 local AnalyticsService = require(script.Parent:WaitForChild("AnalyticsService"))
 local DataService = require(script.Parent:WaitForChild("DataService"))
 local PlayerDataService = require(script.Parent:WaitForChild("PlayerDataService"))
+local QuestRotation = require(script.Parent:WaitForChild("QuestRotation"))
 local SecurityAudit = require(script.Parent:WaitForChild("SecurityAudit"))
 
 local QuestService = {}
@@ -20,6 +21,7 @@ function QuestService.recordProgress(player: Player, questId: GadgetConfig.Quest
 	if not session then
 		return
 	end
+	QuestRotation.refresh(session.profile)
 	local def = GadgetConfig.QUESTS[questId]
 	local prev = session.profile.questProgress[questId] or 0
 	if prev >= def.target then
@@ -63,6 +65,7 @@ function QuestService.init(): ()
 			return
 		end
 
+		QuestRotation.refresh(session.profile)
 		if session.profile.questClaimed[typedId] then
 			return
 		end
@@ -76,14 +79,15 @@ function QuestService.init(): ()
 
 		session.profile.questClaimed[typedId] = true
 		PlayerDataService.addCash(player, def.rewardCash)
-		PlayerDataService.addSkillPoints(player, 1)
+		local points = def.skillPoints or 1
+		PlayerDataService.addSkillPoints(player, points)
 		PlayerDataService.addSeasonXp(player, 45)
 		AnalyticsService.logEconomySource(player, def.rewardCash, "QuestReward", typedId)
 		DataService.savePlayer(player)
 		PlayerDataService.sync(player)
 		PlayerDataService.sendToast(
 			player,
-			string.format("Quest-Belohnung: +$%d & +1 Skill-Punkt!", def.rewardCash),
+			string.format("Quest-Belohnung: +$%d & +%d Skill-Punkt!", def.rewardCash, points),
 			Color3.fromRGB(100, 255, 145)
 		)
 	end)

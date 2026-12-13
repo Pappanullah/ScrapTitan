@@ -2,7 +2,7 @@
 
 export type GadgetId = "GrappleHook" | "EmpGrenade" | "SmokeLauncher" | "HoloDecoy" | "MagnetDrone"
 export type DefenseId = "StunTurret" | "TripLaser" | "VaultSocket"
-export type QuestId = "CutParts8" | "StealCore1" | "SurviveAlarm1" | "SellCargo3" | "DefeatTitan1"
+export type QuestId = "CutParts8" | "StealCore1" | "SurviveAlarm1" | "SellCargo3" | "DefeatTitan1" | "WeeklyTitan"
 
 export type GadgetDef = {
 	id: GadgetId,
@@ -28,6 +28,7 @@ export type QuestDef = {
 	displayName: string,
 	target: number,
 	rewardCash: number,
+	skillPoints: number?,
 }
 
 local GadgetConfig = {}
@@ -153,6 +154,14 @@ GadgetConfig.QUESTS = table.freeze({
 		displayName = "Besiege 1 Titan",
 		target = 1,
 		rewardCash = 350,
+	}),
+	-- Wochenziel: bewusst nicht in QUEST_ORDER, es hat einen eigenen Reiter
+	WeeklyTitan = table.freeze({
+		id = "WeeklyTitan",
+		displayName = "Besiege 10 Titanen",
+		target = 10,
+		rewardCash = 2500,
+		skillPoints = 3,
 	}),
 	StealCore1 = table.freeze({
 		id = "StealCore1",

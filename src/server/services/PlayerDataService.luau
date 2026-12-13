@@ -5,6 +5,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local GadgetConfig = require(Shared:WaitForChild("config"):WaitForChild("GadgetConfig"))
+local QuestRotation = require(script.Parent:WaitForChild("QuestRotation"))
 local Unlocks = require(Shared:WaitForChild("config"):WaitForChild("Unlocks"))
 local Monetization = require(Shared:WaitForChild("config"):WaitForChild("Monetization"))
 local Overhaul72Config = require(Shared:WaitForChild("config"):WaitForChild("Overhaul72Config"))
@@ -484,7 +485,9 @@ function PlayerDataService.sync(player: Player): ()
 	local comboCount, comboMult = PlayerDataService.getComboMultiplier(player)
 
 	local questsPayload: { [string]: Remotes.QuestStatus } = {}
-	local questOrder = GadgetConfig.QUEST_ORDER
+	local questOrder = table.clone(GadgetConfig.QUEST_ORDER)
+	table.insert(questOrder, "WeeklyTitan")
+	QuestRotation.refresh(session.profile)
 	for questIdx = 1, #questOrder do
 		local qId: GadgetConfig.QuestId = questOrder[questIdx]
 		local qDef = GadgetConfig.QUESTS[qId]

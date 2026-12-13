@@ -1812,6 +1812,7 @@ function TitanSpawnerService.damagePart(
 				end
 				PlayerDataService.addProgress(p, "titanCount")
 				QuestService.recordProgress(p, "DefeatTitan1", 1)
+				QuestService.recordProgress(p, "WeeklyTitan", 1)
 				PlayerDataService.sync(p)
 				-- O76: erst nach dem Fall, sonst verdeckt der Kasten den Titanen
 				task.delay(finisherDuration, function()

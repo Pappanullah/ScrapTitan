@@ -52,7 +52,7 @@
 - [ ] 46. Rebirth — je Stufe 1 neue Fähigkeit (Doppelsprung, 2. Drohne, Werkzeugslot, Gleiter, Gebiet 7). _(Design)_
 - [x] 47. Ereignisse — alle 4 Min eines: Schrottregen, Meteorit, Magnetsturm, Goldtitan, Nachtschicht, Mini-Welle (je 60 bis 90 s). _(Design)_
 - [ ] 48. Server-Ziel — "5.000 Teile schneiden", Balken sichtbar, Belohnung Ur-Titan. _(Design)_
-- [ ] 49. Wochenziel — 25 Titanen oder 500 Teile, Belohnung exklusiver Anbau. _(Design)_
+- [x] 49. Wochenziel — 25 Titanen oder 500 Teile, Belohnung exklusiver Anbau. _(Design)_
 - [ ] 50. Führung — Leuchtpfeil und vormachende Drohne statt Text, Anleitung ohne Lesen. _(Design)_
 - [ ] 51. Tempo — 9 Käufe in 58 s sind zu viel: höchstens 3 bis 4 bis Sekunde 60, erster bei etwa 40 s. _(Design)_
 - [ ] 52. Erster Titan — nicht nach 38 s tot: 100 bis 120 s, mit 2 sichtbaren Teilabbrüchen in den ersten 30 s. _(Design)_
