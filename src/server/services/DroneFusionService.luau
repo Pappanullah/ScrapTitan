@@ -165,11 +165,7 @@ local function _tryFuseDrone(player: Player, fxOrigin: Vector3?): boolean
 		rarityLabel = nextDef.name,
 	})
 
-	PlayerDataService.sendToast(
-		player,
-		"★ Neue Drohne aktiv!",
-		nextDef.accentColor
-	)
+	PlayerDataService.sendToast(player, "★ Neue Drohne aktiv!", nextDef.accentColor)
 	return true
 end
 

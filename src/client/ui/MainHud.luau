@@ -637,10 +637,7 @@ local function _initFinisherChainBadge(screenGui: ScreenGui, onLayoutNeeded: (()
 
 	local function _formatBadgeText(count: number, rem: number): string
 		if count >= 5 then
-			return string.format(
-				"★ FÜNFER-KETTE (+40%% VOLLTREFFER | %.1fs)",
-				math.max(0, rem)
-			)
+			return string.format("★ FÜNFER-KETTE (+40%% VOLLTREFFER | %.1fs)", math.max(0, rem))
 		end
 		return string.format(
 			"⚡ FINISHER CHAIN ×%d (+%d%% CRIT | %.1fs)",
@@ -5605,7 +5602,8 @@ function MainHud.init(
 			else UDim2.new(0.5, half, 1, if touch then -108 else -156)
 		local aerial = screenGui:FindFirstChild("AerialReadyPill")
 		if touch and aerial and aerial:IsA("GuiObject") and aerial.Visible then
-			toastLbl.Position = UDim2.new(0.5, half, 0, aerial.AbsolutePosition.Y / uiScale.Scale - 40)
+			toastLbl.Position =
+				UDim2.new(0.5, half, 0, aerial.AbsolutePosition.Y / uiScale.Scale - 40)
 		end
 		toastLbl.Visible = true
 		task.delay(2.5, function()
@@ -7151,11 +7149,8 @@ function MainHud.init(
 				{ Size = UDim2.fromScale(math.clamp(payload.integrityPercent / 100, 0, 1), 1) }
 			):Play()
 			if payload.collapseCountdown > 0 then
-				titanLabel.Text = string.format(
-					"Neuer Titan in %d s (%s)",
-					payload.collapseCountdown,
-					shownName
-				)
+				titanLabel.Text =
+					string.format("Neuer Titan in %d s (%s)", payload.collapseCountdown, shownName)
 				titanLabel.TextColor3 = UiTheme.COLORS.TEXT_MAIN
 				titanBarFill.BackgroundColor3 = UiTheme.COLORS.RED
 			elseif payload.coreExposed then

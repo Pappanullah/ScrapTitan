@@ -67,7 +67,11 @@ function RelicService.init(): ()
 		PlayerDataService.sync(player)
 		PlayerDataService.sendToast(
 			player,
-			string.format("Relikt geschmiedet: %s (%s)!", relicName, RelicConfig.getPerkSummary(def.id, val)),
+			string.format(
+				"Relikt geschmiedet: %s (%s)!",
+				relicName,
+				RelicConfig.getPerkSummary(def.id, val)
+			),
 			col
 		)
 	end)
@@ -114,7 +118,10 @@ function RelicService.init(): ()
 			if #session.profile.equippedRelics >= RelicConfig.MAX_EQUIPPED then
 				PlayerDataService.sendToast(
 					player,
-					string.format("Maximal %d Relikte gleichzeitig ausrüstbar!", RelicConfig.MAX_EQUIPPED),
+					string.format(
+						"Maximal %d Relikte gleichzeitig ausrüstbar!",
+						RelicConfig.MAX_EQUIPPED
+					),
 					Color3.fromRGB(255, 195, 85)
 				)
 				return

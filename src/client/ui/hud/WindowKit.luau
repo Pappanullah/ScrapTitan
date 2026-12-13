@@ -261,7 +261,9 @@ function WindowKit.priceButton(parent: Instance): (TextButton, (cash: number, co
 				else UiTheme.COLORS.BG_ELEVATED
 			fill.Visible = not enough
 			fill.Size = UDim2.fromScale(math.clamp(cash / math.max(1, cost), 0, 1), 1)
-			price.Text = if enough then "$" .. WindowKit.money(cost) else "noch $" .. WindowKit.money(cost - cash)
+			price.Text = if enough
+				then "$" .. WindowKit.money(cost)
+				else "noch $" .. WindowKit.money(cost - cash)
 		end
 end
 

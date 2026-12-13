@@ -1055,11 +1055,9 @@ function SalvageService.init(): ()
 			hitAccepted, detached, hpRatio =
 				CrawlerAiService.damageCrawler(player, targetPart, damage)
 		elseif targetPart:GetAttribute("IsHarbourBoss") == true then
-			hitAccepted, detached, hpRatio =
-				HarbourCrabService.damage(player, targetPart, damage)
+			hitAccepted, detached, hpRatio = HarbourCrabService.damage(player, targetPart, damage)
 		elseif targetPart:GetAttribute("IsSprinter") == true then
-			hitAccepted, detached, hpRatio =
-				ScrapSprinterService.damage(player, targetPart, damage)
+			hitAccepted, detached, hpRatio = ScrapSprinterService.damage(player, targetPart, damage)
 		elseif targetPart:GetAttribute("IsShieldPylon") == true then
 			hitAccepted, detached, hpRatio =
 				TitanShieldService.damagePylon(player, targetPart, damage)

@@ -43,7 +43,10 @@ Sounds.SLOTS = table.freeze({
 		maxSeconds = 0.35,
 	}),
 	PART_DETACH = table.freeze({
-		id = AsphaltAudioAssets.resolveSoundId("PartBreak", "rbxasset://sounds/impact_explosion_03.mp3"),
+		id = AsphaltAudioAssets.resolveSoundId(
+			"PartBreak",
+			"rbxasset://sounds/impact_explosion_03.mp3"
+		),
 		volume = 0.6,
 		pitch = 1.05,
 		jitter = 0.08,
@@ -55,7 +58,10 @@ Sounds.SLOTS = table.freeze({
 		jitter = 0.1,
 	}),
 	CASH_SELL = table.freeze({
-		id = AsphaltAudioAssets.resolveSoundId("SellCoins", "rbxasset://sounds/electronicpingshort.wav"),
+		id = AsphaltAudioAssets.resolveSoundId(
+			"SellCoins",
+			"rbxasset://sounds/electronicpingshort.wav"
+		),
 		volume = 0.6,
 		pitch = 1.05,
 		jitter = 0.05,

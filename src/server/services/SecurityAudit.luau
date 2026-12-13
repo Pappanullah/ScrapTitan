@@ -44,7 +44,11 @@ function SecurityAudit.createLimiter(actionName: string, maxTokens: number, refi
 	}
 end
 
-function SecurityAudit.isValidFiniteNumber(value: unknown, minVal: number?, maxVal: number?): boolean
+function SecurityAudit.isValidFiniteNumber(
+	value: unknown,
+	minVal: number?,
+	maxVal: number?
+): boolean
 	if typeof(value) ~= "number" then
 		return false
 	end
@@ -83,7 +87,12 @@ function SecurityAudit.isAlive(player: Player): (boolean, BasePart?)
 	return true, hrp
 end
 
-function SecurityAudit.isWithinDistance(player: Player, targetPos: Vector3, maxDist: number, actionName: string): boolean
+function SecurityAudit.isWithinDistance(
+	player: Player,
+	targetPos: Vector3,
+	maxDist: number,
+	actionName: string
+): boolean
 	local alive, hrp = SecurityAudit.isAlive(player)
 	if not alive or not hrp then
 		return false
@@ -110,7 +119,13 @@ function SecurityAudit.withTransferLock<T>(player: Player, fn: () -> T): (boolea
 	local ok, result = pcall(fn)
 	_transferLocks[player] = nil
 	if not ok then
-		warn(string.format("[SecurityAudit/ERROR] TransferLock failed for %s: %s", player.Name, tostring(result)))
+		warn(
+			string.format(
+				"[SecurityAudit/ERROR] TransferLock failed for %s: %s",
+				player.Name,
+				tostring(result)
+			)
+		)
 		return false, nil
 	end
 	return true, result

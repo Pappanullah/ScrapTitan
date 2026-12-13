@@ -101,7 +101,9 @@ function MutationConfig.roll(luckMultiplier: number, minTier: MutationId?): Muta
 	for _, id: MutationId in MUTATION_ORDER do
 		local def = defs[id]
 		if TIER_RANK[id] >= minRank then
-			local w = if TIER_RANK[id] >= 3 then def.weight * math.max(1, luckMultiplier) else def.weight
+			local w = if TIER_RANK[id] >= 3
+				then def.weight * math.max(1, luckMultiplier)
+				else def.weight
 			total += w
 			table.insert(weighted, { def = def, w = w })
 		end
@@ -148,7 +150,8 @@ function MutationConfig.applyVisuals(part: BasePart, mutation: MutationDef): ()
 		part.Material = Enum.Material.Neon
 		local sparks = Instance.new("ParticleEmitter")
 		sparks.Name = "MutationFX"
-		sparks.Color = ColorSequence.new(Color3.fromRGB(80, 240, 255), Color3.fromRGB(255, 255, 255))
+		sparks.Color =
+			ColorSequence.new(Color3.fromRGB(80, 240, 255), Color3.fromRGB(255, 255, 255))
 		sparks.LightEmission = 1
 		sparks.Size = NumberSequence.new(0.35, 0.05)
 		sparks.Lifetime = NumberRange.new(0.25, 0.5)

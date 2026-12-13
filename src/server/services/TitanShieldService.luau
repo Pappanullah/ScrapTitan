@@ -204,7 +204,8 @@ local function _spawnSinglePylon(
 	pillar.Name = "PylonPillar"
 	pillar.Shape = Enum.PartType.Cylinder
 	pillar.Size = Vector3.new(60, 2.8, 2.8)
-	pillar.CFrame = CFrame.new(crystalPos + Vector3.new(0, 33, 0)) * CFrame.Angles(0, 0, math.rad(90))
+	pillar.CFrame = CFrame.new(crystalPos + Vector3.new(0, 33, 0))
+		* CFrame.Angles(0, 0, math.rad(90))
 	pillar.Color = accentColor
 	pillar.Material = Enum.Material.Neon
 	pillar.Transparency = 0.25

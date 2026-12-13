@@ -182,7 +182,13 @@ function AnomalyService.startPatrol(speedMultiplier: number?): ()
 				local char = player.Character
 				local hrp = if char then char:FindFirstChild("HumanoidRootPart") else nil
 				local hum = if char then char:FindFirstChildOfClass("Humanoid") else nil
-				if hrp and hrp:IsA("BasePart") and hum and hum.Health > 0 and not _isInsideSmoke(hrp.Position) then
+				if
+					hrp
+					and hrp:IsA("BasePart")
+					and hum
+					and hum.Health > 0
+					and not _isInsideSmoke(hrp.Position)
+				then
 					local d = (hrp.Position - orbitPos).Magnitude
 					if d < nearestDist then
 						nearestDist = d

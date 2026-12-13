@@ -112,22 +112,23 @@ function ComboBannerHud.init(parent: Instance): ()
 		lastCombo = combo
 	end)
 
-	Remotes.get("AerialBoostState").OnClientEvent:Connect(function(payload: Remotes.AerialBoostPayload)
-		if type(payload) ~= "table" or payload.active ~= true then
-			lastAerialChain = 0
-			return
-		end
-		local chain = payload.chainCount or 0
-		if chain > lastAerialChain and chain >= 2 then
-			local mult = payload.multiplier or 1.6
-			local accentColor = if chain >= 4
-				then UiTheme.COLORS.ACCENT_GOLD
-				elseif chain == 3 then UiTheme.COLORS.ACCENT_AMBER
-				else UiTheme.COLORS.ACCENT_CYAN
-			_showBanner(string.format("AERIAL CHAIN %d×  (%.1f×)", chain, mult), accentColor)
-		end
-		lastAerialChain = chain
-	end)
+	Remotes.get("AerialBoostState").OnClientEvent
+		:Connect(function(payload: Remotes.AerialBoostPayload)
+			if type(payload) ~= "table" or payload.active ~= true then
+				lastAerialChain = 0
+				return
+			end
+			local chain = payload.chainCount or 0
+			if chain > lastAerialChain and chain >= 2 then
+				local mult = payload.multiplier or 1.6
+				local accentColor = if chain >= 4
+					then UiTheme.COLORS.ACCENT_GOLD
+					elseif chain == 3 then UiTheme.COLORS.ACCENT_AMBER
+					else UiTheme.COLORS.ACCENT_CYAN
+				_showBanner(string.format("AERIAL CHAIN %d×  (%.1f×)", chain, mult), accentColor)
+			end
+			lastAerialChain = chain
+		end)
 end
 
 return ComboBannerHud

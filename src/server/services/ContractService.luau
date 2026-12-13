@@ -202,11 +202,7 @@ function ContractService.init(): ()
 				else string.format("%d/%d", entry.progress, def.target)
 			table.insert(parts, string.format("%s (%s)", def.title, status))
 		end
-		PlayerDataService.sendToast(
-			player,
-			"CONTRACTS: " .. table.concat(parts, " | "),
-			GOLD_COLOR
-		)
+		PlayerDataService.sendToast(player, "CONTRACTS: " .. table.concat(parts, " | "), GOLD_COLOR)
 	end)
 
 	Remotes.get("ClaimContract").OnServerEvent:Connect(function(player: Player, contractId: unknown)

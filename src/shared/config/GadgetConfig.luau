@@ -2,7 +2,13 @@
 
 export type GadgetId = "GrappleHook" | "EmpGrenade" | "SmokeLauncher" | "HoloDecoy" | "MagnetDrone"
 export type DefenseId = "StunTurret" | "TripLaser" | "VaultSocket"
-export type QuestId = "CutParts8" | "StealCore1" | "SurviveAlarm1" | "SellCargo3" | "DefeatTitan1" | "WeeklyTitan"
+export type QuestId =
+	"CutParts8"
+	| "StealCore1"
+	| "SurviveAlarm1"
+	| "SellCargo3"
+	| "DefeatTitan1"
+	| "WeeklyTitan"
 
 export type GadgetDef = {
 	id: GadgetId,

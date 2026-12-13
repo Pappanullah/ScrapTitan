@@ -126,8 +126,10 @@ local function _animateLocalCharacter(dt: number): ()
 	local cutting = CutterController.isCutting()
 	local carrying = _currentWeightRatio > 0.1
 
-	local rightShoulder = _getJoint(character, "RightShoulder") or _getJoint(character, "Right Shoulder")
-	local leftShoulder = _getJoint(character, "LeftShoulder") or _getJoint(character, "Left Shoulder")
+	local rightShoulder = _getJoint(character, "RightShoulder")
+		or _getJoint(character, "Right Shoulder")
+	local leftShoulder = _getJoint(character, "LeftShoulder")
+		or _getJoint(character, "Left Shoulder")
 	local waist = _getJoint(character, "Waist") or _getJoint(character, "RootJoint")
 
 	if sliding then
@@ -159,7 +161,12 @@ local function _animateLocalCharacter(dt: number): ()
 			local recoil = math.sin(_time * 28) * 0.11
 			targetC0 = baseC0 * CFrame.Angles(math.rad(72) + recoil, 0, math.rad(-10))
 		elseif carrying then
-			targetC0 = baseC0 * CFrame.Angles(math.rad(22 * _currentWeightRatio), 0, math.rad(-14 * _currentWeightRatio))
+			targetC0 = baseC0
+				* CFrame.Angles(
+					math.rad(22 * _currentWeightRatio),
+					0,
+					math.rad(-14 * _currentWeightRatio)
+				)
 		else
 			local breath = math.sin(_time * 2.2) * 0.025
 			targetC0 = baseC0 * CFrame.Angles(breath, 0, math.rad(-2))
@@ -172,7 +179,12 @@ local function _animateLocalCharacter(dt: number): ()
 		local baseC0 = _baseC0Cache[leftShoulder]
 		local targetC0 = baseC0
 		if carrying then
-			targetC0 = baseC0 * CFrame.Angles(math.rad(24 * _currentWeightRatio), 0, math.rad(14 * _currentWeightRatio))
+			targetC0 = baseC0
+				* CFrame.Angles(
+					math.rad(24 * _currentWeightRatio),
+					0,
+					math.rad(14 * _currentWeightRatio)
+				)
 		else
 			local breath = math.sin(_time * 2.2) * 0.02
 			targetC0 = baseC0 * CFrame.Angles(breath, 0, math.rad(2))
@@ -233,7 +245,8 @@ local function _animateActiveTitan(refPos: Vector3?): ()
 		return
 	end
 
-	local anchorPart = _cachedTitanHead or (if #_cachedTitanEyes > 0 then _cachedTitanEyes[1].part else nil)
+	local anchorPart = _cachedTitanHead
+		or (if #_cachedTitanEyes > 0 then _cachedTitanEyes[1].part else nil)
 	if anchorPart and refPos and (anchorPart.Position - refPos).Magnitude > TITAN_MAX_ANIM_DIST then
 		return
 	end
@@ -300,7 +313,9 @@ local function _animateWorldObjects(): ()
 		if kind == "SocketedCore" and part.Parent and part.Parent:IsA("BasePart") then
 			local ped = part.Parent :: BasePart
 			local bob = math.sin(_time * 2.5 + ped.Position.X) * 0.35
-			part.CFrame = ped.CFrame * CFrame.new(0, 2.3 + bob, 0) * CFrame.Angles(0, _time * 1.4, math.rad(15))
+			part.CFrame = ped.CFrame
+				* CFrame.new(0, 2.3 + bob, 0)
+				* CFrame.Angles(0, _time * 1.4, math.rad(15))
 		elseif kind == "Booth_FusionReactor" then
 			local pos = part.Position
 			part.CFrame = CFrame.new(pos) * CFrame.Angles(0, _time * 0.9, 0)
@@ -313,7 +328,8 @@ local function _animateWorldObjects(): ()
 			part.CFrame = CFrame.new(pos) * CFrame.Angles(0, _time * 0.45, 0)
 		elseif kind == "CraneHook" then
 			local pos = part.Position
-			part.CFrame = CFrame.new(pos) * CFrame.Angles(math.sin(_time * 1.8 + pos.X) * 0.08, _time * 0.6, 0)
+			part.CFrame = CFrame.new(pos)
+				* CFrame.Angles(math.sin(_time * 1.8 + pos.X) * 0.08, _time * 0.6, 0)
 		end
 	end
 end

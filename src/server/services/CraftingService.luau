@@ -92,7 +92,11 @@ local function _fuse3Cores(player: Player): boolean
 		CarryService.recalculateWalkSpeed(player)
 		DataService.savePlayer(player)
 		PlayerDataService.sync(player)
-		PlayerDataService.sendToast(player, "3× KERN FUSIONIERT! Stärkerer Kern erzeugt!", Color3.fromRGB(205, 85, 255))
+		PlayerDataService.sendToast(
+			player,
+			"3× KERN FUSIONIERT! Stärkerer Kern erzeugt!",
+			Color3.fromRGB(205, 85, 255)
+		)
 		return true
 	end
 
@@ -119,13 +123,21 @@ local function _rerollCoreMutation(player: Player): boolean
 	end
 
 	if not coreItem then
-		PlayerDataService.sendToast(player, "Trage zuerst einen Kern für den Reroll!", Color3.fromRGB(255, 195, 85))
+		PlayerDataService.sendToast(
+			player,
+			"Trage zuerst einen Kern für den Reroll!",
+			Color3.fromRGB(255, 195, 85)
+		)
 		return false
 	end
 
 	local cost = GadgetConfig.FUSION_REROLL_COST
 	if not PlayerDataService.spendCash(player, cost) then
-		PlayerDataService.sendToast(player, string.format("Nicht genug Cash ($%d nötig)!", cost), Color3.fromRGB(255, 95, 95))
+		PlayerDataService.sendToast(
+			player,
+			string.format("Nicht genug Cash ($%d nötig)!", cost),
+			Color3.fromRGB(255, 95, 95)
+		)
 		return false
 	end
 
@@ -146,7 +158,11 @@ local function _rerollCoreMutation(player: Player): boolean
 	PlayerDataService.sync(player)
 	PlayerDataService.sendToast(
 		player,
-		string.format("MUTATION-ALTAR: %s (+$%d/s)!", newMut.displayName, coreItem.passiveCashPerSec),
+		string.format(
+			"MUTATION-ALTAR: %s (+$%d/s)!",
+			newMut.displayName,
+			coreItem.passiveCashPerSec
+		),
 		newMut.color
 	)
 	return true

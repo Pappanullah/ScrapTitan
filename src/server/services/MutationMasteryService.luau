@@ -63,7 +63,12 @@ local function _handleCodexInteract(player: Player): ()
 	local leader, total, bonusPct = _computeSummary()
 	PlayerDataService.sendToast(
 		player,
-		string.format("◆ MUTATION-CODEX: %s | %d Zerstört (+%d%% Bonus)", leader, total, bonusPct),
+		string.format(
+			"◆ MUTATION-CODEX: %s | %d Zerstört (+%d%% Bonus)",
+			leader,
+			total,
+			bonusPct
+		),
 		MAGENTA_COLOR
 	)
 

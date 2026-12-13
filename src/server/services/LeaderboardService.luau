@@ -573,7 +573,8 @@ local function _refreshStatues(): ()
 
 		local entry = top3[i]
 		-- Auf der Insel stehen die alten Sockel nicht mehr: die Figuren haetten in der Luft gehangen
-		local island = require(ReplicatedStorage:WaitForChild("Shared").config.FeatureFlags).NEW_ISLAND
+		local island =
+			require(ReplicatedStorage:WaitForChild("Shared").config.FeatureFlags).NEW_ISLAND
 		if not entry or island then
 			continue
 		end

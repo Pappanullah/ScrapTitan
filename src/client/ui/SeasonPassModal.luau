@@ -56,11 +56,15 @@ function SeasonPassModal.create(parent: Instance)
 	local function _updateTabStyles(): ()
 		for id, btn in pairs(tabButtons) do
 			local isSelected = id == activeTab
-			btn.BackgroundColor3 = if isSelected then UiTheme.COLORS.ACCENT_CYAN else UiTheme.COLORS.BG_ELEVATED
+			btn.BackgroundColor3 = if isSelected
+				then UiTheme.COLORS.ACCENT_CYAN
+				else UiTheme.COLORS.BG_ELEVATED
 			btn.TextColor3 = if isSelected then UiTheme.COLORS.BG_VOID else UiTheme.COLORS.TEXT_MAIN
 			local stroke = btn:FindFirstChildOfClass("UIStroke")
 			if stroke then
-				stroke.Color = if isSelected then UiTheme.COLORS.ACCENT_CYAN else UiTheme.COLORS.BG_CARD
+				stroke.Color = if isSelected
+					then UiTheme.COLORS.ACCENT_CYAN
+					else UiTheme.COLORS.BG_CARD
 			end
 		end
 	end
@@ -121,7 +125,9 @@ function SeasonPassModal.create(parent: Instance)
 		local fillRatio = if isMaxTier then 1 else math.clamp(xpInTier / math.max(1, xpNeed), 0, 1)
 		local barFill = Instance.new("Frame")
 		barFill.Size = UDim2.fromScale(fillRatio, 1)
-		barFill.BackgroundColor3 = if isMaxTier then UiTheme.COLORS.ACCENT_GOLD else UiTheme.COLORS.ACCENT_CYAN
+		barFill.BackgroundColor3 = if isMaxTier
+			then UiTheme.COLORS.ACCENT_GOLD
+			else UiTheme.COLORS.ACCENT_CYAN
 		barFill.ZIndex = 35
 		barFill.Parent = barBg
 		Instance.new("UICorner", barFill).CornerRadius = UiTheme.RADII.PILL
@@ -176,7 +182,9 @@ function SeasonPassModal.create(parent: Instance)
 
 			local rowStroke = row:FindFirstChildOfClass("UIStroke")
 			if rowStroke then
-				rowStroke.Thickness = if canClaim then UiTheme.STROKES.PANEL else UiTheme.STROKES.HAIRLINE
+				rowStroke.Thickness = if canClaim
+					then UiTheme.STROKES.PANEL
+					else UiTheme.STROKES.HAIRLINE
 				rowStroke.Transparency = if canClaim then 0.05 elseif claimed then 0.25 else 0.55
 			end
 
@@ -212,7 +220,9 @@ function SeasonPassModal.create(parent: Instance)
 			rewardLbl.TextSize = 15
 			rewardLbl.TextXAlignment = Enum.TextXAlignment.Left
 			rewardLbl.TextTruncate = Enum.TextTruncate.AtEnd
-			rewardLbl.TextColor3 = if unlocked then UiTheme.COLORS.TEXT_MAIN else UiTheme.COLORS.TEXT_DIM
+			rewardLbl.TextColor3 = if unlocked
+				then UiTheme.COLORS.TEXT_MAIN
+				else UiTheme.COLORS.TEXT_DIM
 			rewardLbl.Text = reward.title
 			rewardLbl.ZIndex = 35
 			rewardLbl.Parent = row
@@ -298,7 +308,8 @@ function SeasonPassModal.create(parent: Instance)
 		equippedLbl.TextSize = 15
 		equippedLbl.TextXAlignment = Enum.TextXAlignment.Right
 		equippedLbl.TextColor3 = UiTheme.COLORS.ACCENT_CYAN
-		equippedLbl.Text = string.format("Ausgerüstet: %d/%d  ", equippedCount, RelicConfig.MAX_EQUIPPED)
+		equippedLbl.Text =
+			string.format("Ausgerüstet: %d/%d  ", equippedCount, RelicConfig.MAX_EQUIPPED)
 		equippedLbl.ZIndex = 34
 		equippedLbl.Parent = topBar
 
@@ -356,7 +367,9 @@ function SeasonPassModal.create(parent: Instance)
 				UDim2.fromOffset(224, 136)
 			)
 			card.LayoutOrder = idx
-			card.BackgroundColor3 = if isEquipped then UiTheme.COLORS.BG_ELEVATED else UiTheme.COLORS.BG_CARD
+			card.BackgroundColor3 = if isEquipped
+				then UiTheme.COLORS.BG_ELEVATED
+				else UiTheme.COLORS.BG_CARD
 
 			local rarityLbl = Instance.new("TextLabel")
 			rarityLbl.Size = UDim2.new(1, -22, 0, 18)

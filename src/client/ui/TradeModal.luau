@@ -126,7 +126,15 @@ function TradeModal.create(parent: Instance)
 		borderColor: Color3?,
 		onClick: () -> ()
 	): TextButton
-		local b = UiTheme.createTacticalButton(parentFrame, name, text, bgColor, textColor, size, borderColor)
+		local b = UiTheme.createTacticalButton(
+			parentFrame,
+			name,
+			text,
+			bgColor,
+			textColor,
+			size,
+			borderColor
+		)
 		b.Position = pos
 		b.TextSize = 12
 		b.ZIndex = 36
@@ -155,7 +163,8 @@ function TradeModal.create(parent: Instance)
 				lbl.BackgroundTransparency = 1
 				lbl.TextXAlignment = Enum.TextXAlignment.Left
 				lbl.TextTruncate = Enum.TextTruncate.AtEnd
-				lbl.Text = string.format("Trade-Anfrage von %s!", trade.pendingFromName or "Spieler")
+				lbl.Text =
+					string.format("Trade-Anfrage von %s!", trade.pendingFromName or "Spieler")
 				lbl.TextColor3 = UiTheme.COLORS.ACCENT_AMBER
 				lbl.TextSize = 15
 				lbl.Font = Enum.Font.GothamBlack
@@ -201,7 +210,9 @@ function TradeModal.create(parent: Instance)
 				Instance.new("UICorner", panel).CornerRadius = UiTheme.RADII.MD
 
 				local panelStroke = Instance.new("UIStroke")
-				panelStroke.Color = if trade.countdown > 0 then UiTheme.COLORS.ACCENT_SUCCESS else UiTheme.COLORS.ACCENT_CYAN
+				panelStroke.Color = if trade.countdown > 0
+					then UiTheme.COLORS.ACCENT_SUCCESS
+					else UiTheme.COLORS.ACCENT_CYAN
 				panelStroke.Thickness = UiTheme.STROKES.HAIRLINE
 				panelStroke.Transparency = 0.2
 				panelStroke.Parent = panel
@@ -211,9 +222,14 @@ function TradeModal.create(parent: Instance)
 				header.Position = UDim2.fromOffset(12, 8)
 				header.BackgroundTransparency = 1
 				header.Text = if trade.countdown > 0
-					then string.format("ABSCHLUSS IN %d... (Jede Änderung bricht Lock ab!)", trade.countdown)
+					then string.format(
+						"ABSCHLUSS IN %d... (Jede Änderung bricht Lock ab!)",
+						trade.countdown
+					)
 					else string.format("LIVE-TRADE MIT %s", string.upper(trade.partnerName))
-				header.TextColor3 = if trade.countdown > 0 then UiTheme.COLORS.ACCENT_SUCCESS else UiTheme.COLORS.ACCENT_CYAN
+				header.TextColor3 = if trade.countdown > 0
+					then UiTheme.COLORS.ACCENT_SUCCESS
+					else UiTheme.COLORS.ACCENT_CYAN
 				header.TextSize = 15
 				header.TextTruncate = Enum.TextTruncate.AtEnd
 				header.Font = Enum.Font.GothamBlack
@@ -244,7 +260,9 @@ function TradeModal.create(parent: Instance)
 						"%s ANGEBOT\nCash: $%d | Kerne: %s\n[%s]",
 						trade.partnerName,
 						trade.theirCash,
-						if #trade.theirCoreNames > 0 then table.concat(trade.theirCoreNames, ", ") else "0",
+						if #trade.theirCoreNames > 0
+							then table.concat(trade.theirCoreNames, ", ")
+							else "0",
 						if trade.theirLocked then "LOCKED ✓" else "OFFEN"
 					),
 					trade.theirLocked,
@@ -309,9 +327,13 @@ function TradeModal.create(parent: Instance)
 								(if inOffer then "[OK] " else "+ ") .. item.name,
 								UDim2.fromOffset(164, 34),
 								UDim2.fromOffset(xCore, 174),
-								if inOffer then UiTheme.COLORS.ACCENT_SUCCESS else UiTheme.COLORS.ACCENT_MAGENTA,
+								if inOffer
+									then UiTheme.COLORS.ACCENT_SUCCESS
+									else UiTheme.COLORS.ACCENT_MAGENTA,
 								if inOffer then UiTheme.COLORS.BG_VOID else UiTheme.COLORS.TEXT_MAIN,
-								if inOffer then UiTheme.COLORS.ACCENT_SUCCESS else UiTheme.COLORS.ACCENT_MAGENTA,
+								if inOffer
+									then UiTheme.COLORS.ACCENT_SUCCESS
+									else UiTheme.COLORS.ACCENT_MAGENTA,
 								function()
 									Remotes.get("TradeAction"):FireServer("ToggleCore", item.id)
 								end
@@ -330,9 +352,13 @@ function TradeModal.create(parent: Instance)
 					if trade.myLocked then "LOCK AUFHEBEN" else "ANGEBOT LOCKEN",
 					UDim2.fromOffset(220, 44),
 					UDim2.new(0.5, -225, 1, -56),
-					if trade.myLocked then UiTheme.COLORS.ACCENT_AMBER else UiTheme.COLORS.ACCENT_SUCCESS,
+					if trade.myLocked
+						then UiTheme.COLORS.ACCENT_AMBER
+						else UiTheme.COLORS.ACCENT_SUCCESS,
 					UiTheme.COLORS.BG_VOID,
-					if trade.myLocked then UiTheme.COLORS.ACCENT_AMBER else UiTheme.COLORS.ACCENT_GOLD,
+					if trade.myLocked
+						then UiTheme.COLORS.ACCENT_AMBER
+						else UiTheme.COLORS.ACCENT_GOLD,
 					function()
 						Remotes.get("TradeAction"):FireServer("ToggleLock")
 					end
@@ -415,9 +441,15 @@ function TradeModal.create(parent: Instance)
 			statusLbl.TextXAlignment = Enum.TextXAlignment.Left
 			statusLbl.TextWrapped = true
 			statusLbl.Text = if crew and crew.inCrew
-				then string.format("DEINE CREW (%s): %s\n+15%% Co-op Schnitt • Kein Dock-Diebstahl!", crew.leaderName, table.concat(crew.memberNames, ", "))
+				then string.format(
+					"DEINE CREW (%s): %s\n+15%% Co-op Schnitt • Kein Dock-Diebstahl!",
+					crew.leaderName,
+					table.concat(crew.memberNames, ", ")
+				)
 				else "Keine Crew — Gründe eine Crew (max. 3) für +15% Co-op Schnitt & Dock-Schutz!"
-			statusLbl.TextColor3 = if inCrew then UiTheme.COLORS.ACCENT_SUCCESS else UiTheme.COLORS.TEXT_MAIN
+			statusLbl.TextColor3 = if inCrew
+				then UiTheme.COLORS.ACCENT_SUCCESS
+				else UiTheme.COLORS.TEXT_MAIN
 			statusLbl.TextSize = 13
 			statusLbl.Font = Enum.Font.GothamBold
 			statusLbl.ZIndex = 35
@@ -470,7 +502,8 @@ function TradeModal.create(parent: Instance)
 					lbl.BackgroundTransparency = 1
 					lbl.TextXAlignment = Enum.TextXAlignment.Left
 					lbl.TextTruncate = Enum.TextTruncate.AtEnd
-					lbl.Text = string.format("Crew von %s (%d/3)", summary.leaderName, summary.count)
+					lbl.Text =
+						string.format("Crew von %s (%d/3)", summary.leaderName, summary.count)
 					lbl.TextColor3 = UiTheme.COLORS.TEXT_MAIN
 					lbl.TextSize = 14
 					lbl.Font = Enum.Font.GothamBold
@@ -519,11 +552,15 @@ function TradeModal.create(parent: Instance)
 			activeTab = t.id
 			for id, btn in pairs(tabBtns) do
 				local active = id == activeTab
-				btn.BackgroundColor3 = if active then UiTheme.COLORS.ACCENT_CYAN else UiTheme.COLORS.BG_ELEVATED
+				btn.BackgroundColor3 = if active
+					then UiTheme.COLORS.ACCENT_CYAN
+					else UiTheme.COLORS.BG_ELEVATED
 				btn.TextColor3 = if active then UiTheme.COLORS.BG_VOID else UiTheme.COLORS.TEXT_MAIN
 				local stroke = btn:FindFirstChildOfClass("UIStroke")
 				if stroke then
-					stroke.Color = if active then UiTheme.COLORS.ACCENT_CYAN else UiTheme.COLORS.BG_CARD
+					stroke.Color = if active
+						then UiTheme.COLORS.ACCENT_CYAN
+						else UiTheme.COLORS.BG_CARD
 				end
 			end
 			_render()

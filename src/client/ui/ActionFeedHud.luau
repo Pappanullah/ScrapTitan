@@ -116,7 +116,8 @@ function ActionFeedHud.init(parent: Instance): ()
 			if not pill.Parent then
 				return
 			end
-			local twInfo = TweenInfo.new(FADE_DURATION_SEC, Enum.EasingStyle.Quad, Enum.EasingDirection.Out)
+			local twInfo =
+				TweenInfo.new(FADE_DURATION_SEC, Enum.EasingStyle.Quad, Enum.EasingDirection.Out)
 			TweenService:Create(pillScale, twInfo, { Scale = 0.95 }):Play()
 			TweenService:Create(pill, twInfo, { BackgroundTransparency = 1 }):Play()
 			TweenService:Create(accentBar, twInfo, { BackgroundTransparency = 1 }):Play()
@@ -133,7 +134,9 @@ function ActionFeedHud.init(parent: Instance): ()
 		if type(payload) ~= "table" or type(payload.text) ~= "string" then
 			return
 		end
-		local accent = if typeof(payload.color) == "Color3" then payload.color else UiTheme.COLORS.ACCENT_CYAN
+		local accent = if typeof(payload.color) == "Color3"
+			then payload.color
+			else UiTheme.COLORS.ACCENT_CYAN
 		pushPill(payload.text, accent)
 	end)
 end

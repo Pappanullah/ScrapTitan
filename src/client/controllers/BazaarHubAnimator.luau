@@ -312,13 +312,10 @@ local function _buildForgeHologram(
 		0.22,
 		nil
 	)
-	table.insert(
-		bodyParts,
-		{
-			part = grip,
-			localCF = tilt * CFrame.new(0, -1.05, -0.32) * CFrame.Angles(math.rad(-18), 0, 0),
-		}
-	)
+	table.insert(bodyParts, {
+		part = grip,
+		localCF = tilt * CFrame.new(0, -1.05, -0.32) * CFrame.Angles(math.rad(-18), 0, 0),
+	})
 
 	local housing = _createHoloPart(
 		model,
@@ -341,13 +338,10 @@ local function _buildForgeHologram(
 		0.15,
 		Enum.PartType.Cylinder
 	)
-	table.insert(
-		bodyParts,
-		{
-			part = core,
-			localCF = tilt * CFrame.new(0, -0.12, 0.12) * CFrame.Angles(0, math.rad(90), 0),
-		}
-	)
+	table.insert(bodyParts, {
+		part = core,
+		localCF = tilt * CFrame.new(0, -0.12, 0.12) * CFrame.Angles(0, math.rad(90), 0),
+	})
 
 	-- Twin Cyan Emitter Prongs
 	local prongL = _createHoloPart(
@@ -393,13 +387,10 @@ local function _buildForgeHologram(
 		0.08,
 		nil
 	)
-	table.insert(
-		bodyParts,
-		{
-			part = bladeTip,
-			localCF = tilt * CFrame.new(0, 0.24, 2.75) * CFrame.Angles(math.rad(-8), 0, 0),
-		}
-	)
+	table.insert(bodyParts, {
+		part = bladeTip,
+		localCF = tilt * CFrame.new(0, 0.24, 2.75) * CFrame.Angles(math.rad(-8), 0, 0),
+	})
 
 	-- Floating Outer Ring
 	_addSegmentedRing(
@@ -459,14 +450,11 @@ local function _buildGadgetsHologram(
 			0.2,
 			nil
 		)
-		table.insert(
-			bodyParts,
-			{
-				part = wing,
-				localCF = CFrame.new(sign * 1.25, 0.18, -0.1)
-					* CFrame.Angles(0, 0, math.rad(sign * -14)),
-			}
-		)
+		table.insert(bodyParts, {
+			part = wing,
+			localCF = CFrame.new(sign * 1.25, 0.18, -0.1)
+				* CFrame.Angles(0, 0, math.rad(sign * -14)),
+		})
 
 		local rotor = _createHoloPart(
 			model,
@@ -477,13 +465,10 @@ local function _buildGadgetsHologram(
 			0.14,
 			Enum.PartType.Cylinder
 		)
-		table.insert(
-			bodyParts,
-			{
-				part = rotor,
-				localCF = CFrame.new(sign * 1.75, 0.32, -0.1) * CFrame.Angles(0, 0, math.rad(90)),
-			}
-		)
+		table.insert(bodyParts, {
+			part = rotor,
+			localCF = CFrame.new(sign * 1.75, 0.32, -0.1) * CFrame.Angles(0, 0, math.rad(90)),
+		})
 
 		local claw = _createHoloPart(
 			model,
@@ -494,14 +479,11 @@ local function _buildGadgetsHologram(
 			0.12,
 			nil
 		)
-		table.insert(
-			bodyParts,
-			{
-				part = claw,
-				localCF = CFrame.new(sign * 0.45, -0.38, 0.85)
-					* CFrame.Angles(math.rad(18), math.rad(sign * -14), 0),
-			}
-		)
+		table.insert(bodyParts, {
+			part = claw,
+			localCF = CFrame.new(sign * 0.45, -0.38, 0.85)
+				* CFrame.Angles(math.rad(18), math.rad(sign * -14), 0),
+		})
 	end
 
 	-- Scanning Ring + Cross-Scan Bar

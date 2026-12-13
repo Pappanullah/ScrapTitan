@@ -52,52 +52,53 @@ function DockSkinService.applySkin(player: Player): ()
 end
 
 function DockSkinService.init(): ()
-	Remotes.get("BuyOrEquipDockSkin").OnServerEvent:Connect(function(player: Player, skinId: unknown)
-		if not _limiter.consume(player) then
-			return
-		end
-
-		if not SecurityAudit.isValidString(skinId, 64) then
-			SecurityAudit.logViolation(player, "BuyOrEquipDockSkin", "InvalidSkinId")
-			return
-		end
-
-		local id = skinId :: string
-		local def = DockSkinConfig.get(id)
-		if not def then
-			SecurityAudit.logViolation(player, "BuyOrEquipDockSkin", "UnknownSkinId")
-			return
-		end
-
-		local session = PlayerDataService.get(player)
-		if not session then
-			return
-		end
-
-		local isOwned = session.profile.ownedDockSkins[id] == true or def.cost <= 0
-		if not isOwned then
-			if not PlayerDataService.spendCash(player, def.cost) then
-				PlayerDataService.sendToast(
-					player,
-					string.format("Zu wenig Cash ($%d benötigt)!", def.cost),
-					Color3.fromRGB(255, 100, 100)
-				)
+	Remotes.get("BuyOrEquipDockSkin").OnServerEvent
+		:Connect(function(player: Player, skinId: unknown)
+			if not _limiter.consume(player) then
 				return
 			end
-			AnalyticsService.logEconomySink(player, def.cost, "DockSkin", id)
-			session.profile.ownedDockSkins[id] = true
-		end
 
-		session.profile.equippedDockSkin = id
-		DockSkinService.applySkin(player)
-		DataService.savePlayer(player)
-		PlayerDataService.sync(player)
-		PlayerDataService.sendToast(
-			player,
-			string.format("Dock-Skin ausgerüstet: %s!", def.name),
-			def.accentColor
-		)
-	end)
+			if not SecurityAudit.isValidString(skinId, 64) then
+				SecurityAudit.logViolation(player, "BuyOrEquipDockSkin", "InvalidSkinId")
+				return
+			end
+
+			local id = skinId :: string
+			local def = DockSkinConfig.get(id)
+			if not def then
+				SecurityAudit.logViolation(player, "BuyOrEquipDockSkin", "UnknownSkinId")
+				return
+			end
+
+			local session = PlayerDataService.get(player)
+			if not session then
+				return
+			end
+
+			local isOwned = session.profile.ownedDockSkins[id] == true or def.cost <= 0
+			if not isOwned then
+				if not PlayerDataService.spendCash(player, def.cost) then
+					PlayerDataService.sendToast(
+						player,
+						string.format("Zu wenig Cash ($%d benötigt)!", def.cost),
+						Color3.fromRGB(255, 100, 100)
+					)
+					return
+				end
+				AnalyticsService.logEconomySink(player, def.cost, "DockSkin", id)
+				session.profile.ownedDockSkins[id] = true
+			end
+
+			session.profile.equippedDockSkin = id
+			DockSkinService.applySkin(player)
+			DataService.savePlayer(player)
+			PlayerDataService.sync(player)
+			PlayerDataService.sendToast(
+				player,
+				string.format("Dock-Skin ausgerüstet: %s!", def.name),
+				def.accentColor
+			)
+		end)
 
 	Players.PlayerAdded:Connect(function(player: Player)
 		task.delay(2, function()

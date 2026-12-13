@@ -343,10 +343,7 @@ function AdminTestService.runCombatLoopSmokeTest(player: Player): boolean
 		)
 
 		-- Schritt 0: Workspace-Präsenzcheck (Overhaul 33 / 35 / 36 Props)
-		assert(
-			LegacyWorld.find("DockBridgeSpan_1") ~= nil,
-			"Workspace.DockBridgeSpan_1 fehlt"
-		)
+		assert(LegacyWorld.find("DockBridgeSpan_1") ~= nil, "Workspace.DockBridgeSpan_1 fehlt")
 		assert(
 			LegacyWorld.find("OverheadCableGantry_1") ~= nil,
 			"Workspace.OverheadCableGantry_1 fehlt"
@@ -372,10 +369,7 @@ function AdminTestService.runCombatLoopSmokeTest(player: Player): boolean
 			LegacyWorld.find("TelemetryHoloProjector") ~= nil,
 			"Workspace.TelemetryHoloProjector fehlt"
 		)
-		assert(
-			LegacyWorld.find("DockRepairGantry") ~= nil,
-			"Workspace.DockRepairGantry fehlt"
-		)
+		assert(LegacyWorld.find("DockRepairGantry") ~= nil, "Workspace.DockRepairGantry fehlt")
 
 		-- Schritt 0b: Overhaul 37 Workspace-Präsenzcheck
 		assert(
@@ -436,10 +430,7 @@ function AdminTestService.runCombatLoopSmokeTest(player: Player): boolean
 			LegacyWorld.find("BazaarHoloLeaderboard") ~= nil,
 			"Workspace.BazaarHoloLeaderboard fehlt"
 		)
-		assert(
-			LegacyWorld.find("TitanDebrisCrusher") ~= nil,
-			"Workspace.TitanDebrisCrusher fehlt"
-		)
+		assert(LegacyWorld.find("TitanDebrisCrusher") ~= nil, "Workspace.TitanDebrisCrusher fehlt")
 		setSteamManifoldState("Overdrive")
 		assert(
 			SalvageService.triggerSynergyOverdrive("O39 Smoke Probe") == true,
@@ -554,8 +545,7 @@ function AdminTestService.runCombatLoopSmokeTest(player: Player): boolean
 
 		-- Schritt 0g: Overhaul 42 Monument Prestige Pedestal & Server Milestone Buff (0 DataStore-Writes)
 		for pedIdx = 1, 2 do
-			local ped =
-				LegacyWorld.find("BazaarPrestigePedestal_" .. tostring(pedIdx))
+			local ped = LegacyWorld.find("BazaarPrestigePedestal_" .. tostring(pedIdx))
 			assert(ped ~= nil, "Workspace.BazaarPrestigePedestal_" .. tostring(pedIdx) .. " fehlt")
 			local prestigeGui = ped:FindFirstChild("MonumentPrestigeGui", true)
 			assert(
@@ -610,8 +600,7 @@ function AdminTestService.runCombatLoopSmokeTest(player: Player): boolean
 		)
 		for bannerIdx = 1, 2 do
 			assert(
-				LegacyWorld.find("BazaarNeonSignBanner_" .. tostring(bannerIdx))
-					~= nil,
+				LegacyWorld.find("BazaarNeonSignBanner_" .. tostring(bannerIdx)) ~= nil,
 				"Workspace.BazaarNeonSignBanner_" .. tostring(bannerIdx) .. " fehlt"
 			)
 		end
@@ -650,8 +639,7 @@ function AdminTestService.runCombatLoopSmokeTest(player: Player): boolean
 
 		-- Schritt 0j: Overhaul 45 Endgame Counter-Nodes & Boss Attack Counter-Strike (0 DataStore-Writes)
 		for nodeIdx = 1, 4 do
-			local counterNode =
-				LegacyWorld.find("PitEndgameCounterNode_" .. tostring(nodeIdx))
+			local counterNode = LegacyWorld.find("PitEndgameCounterNode_" .. tostring(nodeIdx))
 			assert(
 				counterNode ~= nil,
 				"Workspace.PitEndgameCounterNode_" .. tostring(nodeIdx) .. " fehlt"
@@ -702,10 +690,7 @@ function AdminTestService.runCombatLoopSmokeTest(player: Player): boolean
 			LegacyWorld.find("PitBossRushBeacon_2") ~= nil,
 			"Workspace.PitBossRushBeacon_2 fehlt"
 		)
-		assert(
-			LegacyWorld.find("ApexBossRushGate") ~= nil,
-			"Workspace.ApexBossRushGate fehlt"
-		)
+		assert(LegacyWorld.find("ApexBossRushGate") ~= nil, "Workspace.ApexBossRushGate fehlt")
 		BossRushService.triggerBossRushForTest()
 		assert(
 			Workspace:GetAttribute("BossRushState") == "Active",

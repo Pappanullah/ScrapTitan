@@ -39,10 +39,8 @@ local DetachBurst = require(ControllersFolder:WaitForChild("DetachBurst"))
 local GoldScrewController = require(ControllersFolder:WaitForChild("GoldScrewController"))
 local AirshipController = require(ControllersFolder:WaitForChild("AirshipController"))
 local PetBotController = require(ControllersFolder:WaitForChild("PetBotController"))
-local DoubleJumpController =
-	require(ControllersFolder:WaitForChild("DoubleJumpController"))
-local HarbourLifeController =
-	require(ControllersFolder:WaitForChild("HarbourLifeController"))
+local DoubleJumpController = require(ControllersFolder:WaitForChild("DoubleJumpController"))
+local HarbourLifeController = require(ControllersFolder:WaitForChild("HarbourLifeController"))
 local BazaarHubAnimator = require(ControllersFolder:WaitForChild("BazaarHubAnimator"))
 local WorldAnimatorController = require(ControllersFolder:WaitForChild("WorldAnimatorController"))
 local FtueGuideController = require(ControllersFolder:WaitForChild("FtueGuideController"))

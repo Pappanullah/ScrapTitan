@@ -87,8 +87,7 @@ local function _build(): (Model, { { part: Part, offset: CFrame } })
 		_part(model, Vector3.new(0.5, 4, 0.5), o * CFrame.new(0, -10.5, z), DARK)
 	end
 	for _, side in { -1, 1 } do
-		local board =
-			_part(model, Vector3.new(0.4, 6, 26), o * CFrame.new(side * 12, 0, -1), CREAM)
+		local board = _part(model, Vector3.new(0.4, 6, 26), o * CFrame.new(side * 12, 0, -1), CREAM)
 		_sign(board, if side > 0 then Enum.NormalId.Right else Enum.NormalId.Left)
 	end
 	local blades: { { part: Part, offset: CFrame } } = {}

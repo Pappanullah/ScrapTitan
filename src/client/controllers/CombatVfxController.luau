@@ -9107,9 +9107,14 @@ end)(); -- Overhaul 61/62: CutterBeamFx (MAX_CUTTER_BEAMS = 12)
 			return
 		end
 		local data = payload :: { [string]: any }
-		local drone = if typeof(data.drone) == "Instance" and data.drone:IsA("BasePart") then data.drone else nil
+		local drone = if typeof(data.drone) == "Instance" and data.drone:IsA("BasePart")
+			then data.drone
+			else nil
 		-- Den eigenen Schneidstrahl zeichnet NEW_CUT selbst, den Drohnenstrahl nicht
-		if not drone and require(game:GetService("ReplicatedStorage").Shared.config.FeatureFlags).NEW_CUT then
+		if
+			not drone
+			and require(game:GetService("ReplicatedStorage").Shared.config.FeatureFlags).NEW_CUT
+		then
 			return
 		end
 		local cutterPlayer = data.cutterPlayer

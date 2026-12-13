@@ -16,7 +16,11 @@ local SecurityAudit = require(script.Parent:WaitForChild("SecurityAudit"))
 local QuestService = {}
 local _claimLimiter = SecurityAudit.createLimiter("ClaimQuest", 4, 2)
 
-function QuestService.recordProgress(player: Player, questId: GadgetConfig.QuestId, delta: number): ()
+function QuestService.recordProgress(
+	player: Player,
+	questId: GadgetConfig.QuestId,
+	delta: number
+): ()
 	local session = PlayerDataService.get(player)
 	if not session then
 		return
@@ -73,7 +77,11 @@ function QuestService.init(): ()
 		local def = GadgetConfig.QUESTS[typedId]
 		local progress = session.profile.questProgress[typedId] or 0
 		if progress < def.target then
-			PlayerDataService.sendToast(player, "Quest noch nicht abgeschlossen!", Color3.fromRGB(255, 195, 85))
+			PlayerDataService.sendToast(
+				player,
+				"Quest noch nicht abgeschlossen!",
+				Color3.fromRGB(255, 195, 85)
+			)
 			return
 		end
 

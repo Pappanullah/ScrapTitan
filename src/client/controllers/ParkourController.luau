@@ -155,7 +155,8 @@ local function _triggerPowerSlide(): ()
 	_isSliding = true
 
 	local look = hrp.CFrame.LookVector
-	hrp.AssemblyLinearVelocity = Vector3.new(look.X * SLIDE_SPEED, hrp.AssemblyLinearVelocity.Y, look.Z * SLIDE_SPEED)
+	hrp.AssemblyLinearVelocity =
+		Vector3.new(look.X * SLIDE_SPEED, hrp.AssemblyLinearVelocity.Y, look.Z * SLIDE_SPEED)
 
 	TweenService:Create(
 		humanoid,

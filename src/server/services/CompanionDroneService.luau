@@ -387,12 +387,13 @@ function CompanionDroneService.init(): ()
 		_lastAutoHaulToastAt[player] = nil
 	end)
 
-	_cutConn = Remotes.get("CutBreakGroup").OnServerEvent:Connect(function(player: Player, targetPart: unknown)
-		if typeof(targetPart) == "Instance" and targetPart:IsA("BasePart") then
-			_lastCutAt[player] = os.clock()
-			_lastCutPos[player] = targetPart.Position
-		end
-	end)
+	_cutConn = Remotes.get("CutBreakGroup").OnServerEvent
+		:Connect(function(player: Player, targetPart: unknown)
+			if typeof(targetPart) == "Instance" and targetPart:IsA("BasePart") then
+				_lastCutAt[player] = os.clock()
+				_lastCutPos[player] = targetPart.Position
+			end
+		end)
 
 	_heartbeatConn = RunService.Heartbeat:Connect(function(dt: number)
 		local t = os.clock()

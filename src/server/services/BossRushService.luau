@@ -47,7 +47,10 @@ local function _syncWorkspaceAttributes(): ()
 	Workspace:SetAttribute("BossRushState", _state)
 	Workspace:SetAttribute("BossRushStage", _stage)
 	Workspace:SetAttribute("BossRushUntil", _until)
-	Workspace:SetAttribute("BossRushBonusMult", if _state == "Active" then RUSH_CASH_BONUS_MULT else 1.0)
+	Workspace:SetAttribute(
+		"BossRushBonusMult",
+		if _state == "Active" then RUSH_CASH_BONUS_MULT else 1.0
+	)
 	Workspace:SetAttribute("BossRushNextAt", _nextAt)
 end
 
@@ -187,7 +190,9 @@ function BossRushService.startBossRush(): ()
 								"⚡ BOSS RUSH STUFE %d/3 — +35%% CASH & +25%% SPEED AKTIV!",
 								_stage
 							),
-							if _stage == 2 then Color3.fromRGB(205, 78, 255) else Color3.fromRGB(255, 216, 82)
+							if _stage == 2
+								then Color3.fromRGB(205, 78, 255)
+								else Color3.fromRGB(255, 216, 82)
 						)
 					else
 						_completeBossRush(nil, true)
@@ -256,18 +261,18 @@ local function _handlePrestigeTerminalInteract(player: Player): ()
 			local displayName = if player.DisplayName ~= "" then player.DisplayName else player.Name
 			for idx, entry in ipairs(snapshot) do
 				if entry.name == displayName or entry.name == player.Name then
-					rankText = string.format("Dein Prestige-Rang: #%d (%d PTS)", idx, math.floor(entry.score))
+					rankText = string.format(
+						"Dein Prestige-Rang: #%d (%d PTS)",
+						idx,
+						math.floor(entry.score)
+					)
 					break
 				end
 			end
 		end
 	end
 
-	PlayerDataService.sendToast(
-		player,
-		string.format("%s | %s", statusMsg, rankText),
-		toastColor
-	)
+	PlayerDataService.sendToast(player, string.format("%s | %s", statusMsg, rankText), toastColor)
 end
 
 function BossRushService.init(): ()

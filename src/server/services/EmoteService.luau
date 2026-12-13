@@ -44,7 +44,10 @@ function EmoteService.init(): ()
 		if not _emoteLimiter.consume(player) then
 			return
 		end
-		if type(emoteId) ~= "string" or (emoteId ~= "Stop" and not DailyRewardConfig.isValidEmoteId(emoteId)) then
+		if
+			type(emoteId) ~= "string"
+			or (emoteId ~= "Stop" and not DailyRewardConfig.isValidEmoteId(emoteId))
+		then
 			SecurityAudit.logViolation(player, "PlayEmote", "Ungueltige Emote-ID")
 			return
 		end
