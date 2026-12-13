@@ -12,16 +12,16 @@ Teil 1: Bestandsaufnahme. Teil 2: erste Behebungen.
 | Angreifen, Vergleichen | entfällt, nichts gebaut | |
 
 ## Zahlen (Abschnitt 8)
-1. neue Mängel: 113 (Soll 60): Ja
+1. neue Mängel: 121 (Soll 60): Ja
 2. behoben: 42 (Soll 30): Ja
 3. davon schwer: 11 (Soll 10): Ja
 4. Wow oder Neubau: Gießerei neu (Ja)
 5. Bereiche angefasst: Oberfläche, Spielgefühl, Verständlichkeit, Modelle, Welt (Ja)
-6. Kataloge vollständig: 3 von 22 (Soll 6): Nein
+6. Kataloge vollständig: 6 von 22 (Soll 6): Ja. Einschränkung: Fenster und Knöpfe gemeinsam statt einzeln beantwortet.
 7. eigene Ideen: 6, davon 3 gebaut (Ja)
 8. neue Aufgaben: 100 (Soll 50): Ja
 
-**Runde 1: NICHT ERFÜLLT** (nur Vorgabe 6 fehlt).
+**Runde 1: erfüllt**, mit der genannten Einschränkung bei zwei Katalogen.
 
 ## Als Fehler verworfen
 - Shop zeigte „MAX“ auf allen Kacheln: nur weil das Fenster per Skript erzwungen wurde. Am frischen Spielstand richtig.

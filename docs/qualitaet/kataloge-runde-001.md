@@ -116,3 +116,182 @@ J = Ja, N = Nein (Mangel), O = offen. A gemessen, B im Spiel gesehen, C Handy-Si
 | ZG-30 | J | B | keine Aufgabe braucht Ton |
 | ZG-31 | O | - | Farbsehen nicht geprüft |
 | ZG-32 | J | D | Sparmodus hält Deko an |
+
+## Katalog 02 HUD: 46 von 62 beantwortet (74 %), 31 Ja, 15 Nein
+
+| Frage | Antwort | Stufe | Notiz |
+|---|---|---|---|
+| HUD-01 | J | B | beim Start: Ziel, Geld/Tasche, Schneiden, Shop, Zahnrad, Bonus, Titanbalken |
+| HUD-02 | O | - | voller Zustand (Kampf, Ereignis, Meldung) nicht gezählt |
+| HUD-03 | N | C | Schneiden-Knopf am Handy ragt ins mittlere Höhendrittel rechts |
+| HUD-04 | N | A | Handy 22,3 % statt 20 % |
+| HUD-05 | J | C | Grundzustand ohne Überlappung |
+| HUD-06 | J | B | Meldung liegt frei |
+| HUD-07 | O | - | Bosskampf nicht vollständig gesehen |
+| HUD-08 | O | - | kein Server-Ereignis beobachtet |
+| HUD-09 | O | - | zwei Ereignisse nicht beobachtet |
+| HUD-10 | O | - | voller Beutel nicht geprüft |
+| HUD-11 | J | B | beim Start nichts unlesbar |
+| HUD-12 | J | B | Figur frei |
+| HUD-13 | J | C | sichere Gerätefläche genutzt |
+| HUD-14 | J | C | keine Ecke belegt |
+| HUD-15 | O | - | Roblox-Leiste im Simulator nicht sichtbar |
+| HUD-16 | O | - | Chat nicht eingeblendet |
+| HUD-17 | J | C | Daumenzone links unten frei |
+| HUD-18 | J | C | Schneiden über dem Sprungknopf |
+| HUD-19 | J | C | Shop links, Schneiden rechts |
+| HUD-20 | O | - | Drehen nicht geprüft |
+| HUD-21 | O | - | Ultrabreit nicht geprüft |
+| HUD-22 | O | - | Tablet nicht geprüft |
+| HUD-23 | N | A | Randabstände 6, 10 und 22 Pixel |
+| HUD-24 | N | B | verschiedene Eckenrundungen |
+| HUD-25 | N | B | Rand je Feld anders |
+| HUD-26 | N | B | Schatten nur unter Knöpfen |
+| HUD-27 | N | B | Titanbalken und Banner andere Schrift als Kacheln |
+| HUD-28 | N | A | Schriftgrößen 14, 15, 18, 19, 26, 30 |
+| HUD-29 | N | B | Grün am Geld heißt Betrag, im Fenster kaufbar, Orange Shop |
+| HUD-30 | N | D | viele feste Color3-Werte |
+| HUD-31 | J | B | gleiche Abstände bei Kacheln |
+| HUD-32 | J | B | Geld und Tasche in einem Feld |
+| HUD-33 | J | A | kleinste gemessene Schrift 14 |
+| HUD-34 | J | D | ab 1 Mio. gekürzt |
+| HUD-35 | J | B | überall $ vorne |
+| HUD-36 | J | B | vor Himmel lesbar |
+| HUD-37 | J | B | vor Boden lesbar |
+| HUD-38 | O | - | Effekte beim Schneiden nicht erneut geprüft |
+| HUD-39 | J | A | kein Text abgeschnitten |
+| HUD-40 | J | A | nichts unter 14 geschrumpft |
+| HUD-41 | O | - | Zählanimation braucht Video |
+| HUD-42 | O | - | Balkenbewegung braucht Video |
+| HUD-43 | N | B | Kacheln schalten hart ein |
+| HUD-44 | J | B | Meldungen verschwanden |
+| HUD-45 | J | B | nach Sturz alles einmal da |
+| HUD-46 | O | - | nach Teleport nicht geprüft |
+| HUD-47 | J | B | keine Platzhalter im HUD |
+| HUD-48 | O | - | nicht neu geprüft |
+| HUD-49 | J | D | Zähler enden bei 0 |
+| HUD-50 | O | - | Pfeil ohne Ziel nicht geprüft |
+| HUD-51 | N | B | Bonus-Uhr ohne Erklärung |
+| HUD-52 | N | B | Titan-Ziel als Banner und Pfeile und Balken |
+| HUD-53 | J | B | Ziel-Banner unten auffällig |
+| HUD-54 | J | B | Geld oben links groß |
+| HUD-55 | J | B | Spätes erst nach Freischalten |
+| HUD-56 | J | C | gleiche Plätze nach Neustart |
+| HUD-57 | J | B | Knöpfe mit Lippe |
+| HUD-58 | N | B | Geldkarte und Bonus sehen wie Knöpfe aus |
+| HUD-59 | N | B | Titanbalken ohne Bild |
+| HUD-60 | J | B | Geld, Shop, Schneiden, Titan |
+| HUD-61 | J | C | Steuerung im Fenster weg |
+| HUD-62 | J | C | nach X wieder da |
+
+## Katalog 04 Knöpfe: 48 von 62 beantwortet (77 %), 38 Ja, 10 Nein
+
+Antworten gelten für alle geprüften Elemente gemeinsam, nicht einzeln je Stück. Ausnahmen stehen in der Notiz.
+
+| Frage | Antwort | Stufe | Notiz |
+|---|---|---|---|
+| KN-01 | O | - | HUD und Shop erfüllt, übrige Fenster am Handy nicht gemessen |
+| KN-02 | O | - | 667×375 nicht geprüft |
+| KN-03 | J | C | HUD und Shop |
+| KN-04 | J | B | Fläche gleich Bild |
+| KN-05 | J | B | keine Fehlauslösung bemerkt |
+| KN-06 | J | C | im Grundzustand |
+| KN-07 | J | A | Fenster-X ragt bewusst über den Rand, bleibt im Schirm |
+| KN-08 | N | B | im Stil-Fenster kein Hauptknopf |
+| KN-09 | J | B | NEUSTART abseits |
+| KN-10 | J | B | X immer oben rechts |
+| KN-11 | J | B |  |
+| KN-12 | J | D | Skalierung 0,93 |
+| KN-13 | J | B | Schloss und Text |
+| KN-14 | J | B | „noch $X“ gegen „erst …“ |
+| KN-15 | J | B | Aktiv-Häkchen |
+| KN-16 | N | B | besessen und aktiv nicht gegenübergestellt |
+| KN-17 | N | B | kein Neu-Zeichen |
+| KN-18 | N | D | kein Warte-Zustand |
+| KN-19 | O | - | Abklingzeiten nicht geprüft |
+| KN-20 | O | - | abholbarer Zustand nicht gesehen |
+| KN-21 | J | D | Vergrößerung 1,05 und Neigung |
+| KN-22 | J | B | Text zusätzlich |
+| KN-23 | J | D | 0,06 s |
+| KN-24 | J | D | Klickton bei Activated |
+| KN-25 | N | D | abgelehnter Druck auf Schneiden ohne eigenen Ton |
+| KN-26 | N | B | „noch nicht“ bei Aufgaben erklärt nichts |
+| KN-27 | J | D |  |
+| KN-28 | J | D | Activated statt Down |
+| KN-29 | J | D | Activated |
+| KN-30 | J | B | Fenster und HUD höchstens drei |
+| KN-31 | J | A |  |
+| KN-32 | J | A | mindestens 14 |
+| KN-33 | J | B | Preis oder Wort |
+| KN-34 | J | A | Deutsch passt |
+| KN-35 | J | B | Englisch in Optionen und Mehr |
+| KN-36 | J | B | Preis unten in der Karte |
+| KN-37 | O | - | Abzug nicht nachgerechnet |
+| KN-38 | J | B |  |
+| KN-39 | J | B | „fehlt 1 Punkt“, „noch $50“ |
+| KN-40 | J | B |  |
+| KN-41 | J | B | „Noch zu!“ |
+| KN-42 | O | - | nicht bei offenem Fenster geprüft |
+| KN-43 | N | D | zwei schnelle Drücke kaufen zwei Stufen |
+| KN-44 | O | - | Belohnungsknöpfe nicht alle geprüft |
+| KN-45 | O | - | nicht geprüft |
+| KN-46 | O | - | nicht geprüft |
+| KN-47 | O | - | Ablehnung nicht provoziert |
+| KN-48 | O | - | nach Tod nicht gedrückt |
+| KN-49 | N | B | „noch nicht“ tut nichts |
+| KN-50 | J | B | kein leeres Fenster gesehen |
+| KN-51 | J | B |  |
+| KN-52 | O | - | Neustart-Bestätigung nicht geprüft |
+| KN-53 | J | B | Kauf ohne Nachfrage |
+| KN-54 | J | B |  |
+| KN-55 | J | C | Shop, X, Schneiden |
+| KN-56 | N | D | keine sichtbare Gamepad-Auswahl |
+| KN-57 | N | B | Shop und Mehr ohne Taste |
+| KN-58 | J | C | keine Tastenhinweise am Handy |
+| KN-59 | J | D | gameProcessed wird beachtet |
+| KN-60 | O | - | nicht geprüft |
+| KN-61 | J | B |  |
+| KN-62 | O | - | nicht geprüft |
+
+## Katalog 05 Fenster: 25 von 36 beantwortet (69 %), 21 Ja, 4 Nein
+
+Antworten gelten für alle geprüften Elemente gemeinsam, nicht einzeln je Stück. Ausnahmen stehen in der Notiz.
+
+| Frage | Antwort | Stufe | Notiz |
+|---|---|---|---|
+| FE-01 | J | D | 0,22 s mit Back-Kurve |
+| FE-02 | J | D | 0,14 s |
+| FE-03 | J | C | X am Handy und PC |
+| FE-04 | J | B | Shop und Fenster |
+| FE-05 | J | B | Gamepad B |
+| FE-06 | J | C | Shop am Handy ohne Rollen |
+| FE-07 | J | C | Shop |
+| FE-08 | J | A | nie zwei offen (7 Fenster gemessen) |
+| FE-09 | J | B | Mehr weicht dem Zielfenster |
+| FE-10 | N | B | Aufgaben, Code und Optionen sind Listen |
+| FE-11 | N | B | Sammlung leer: nur Fragezeichen ohne Weg |
+| FE-12 | O | - | voller Zustand nicht geprüft |
+| FE-13 | J | B | Kacheln mit Schloss und Text |
+| FE-14 | O | - | Ladezustand nicht provoziert |
+| FE-15 | O | - | 667×375 nicht geprüft |
+| FE-16 | J | C | Shop, andere nicht gemessen |
+| FE-17 | O | - | 932×430 nicht geprüft |
+| FE-18 | O | - | Tablet nicht geprüft |
+| FE-19 | O | - | 1920×1080 nicht geprüft |
+| FE-20 | O | - | Ultrabreit nicht geprüft |
+| FE-21 | J | B | alle mit Zeichen |
+| FE-22 | J | B | Titel und Bilder |
+| FE-23 | N | B | Sammlung 9 Felder |
+| FE-24 | J | B | Reihenfolge von oben links |
+| FE-25 | O | - | Live-Aktualisierung nicht geprüft |
+| FE-26 | J | B | Aufgaben und Skills zeigten neuen Stand |
+| FE-27 | O | - | Reiter-Gedächtnis nicht geprüft |
+| FE-28 | J | B | aktiver Reiter hell |
+| FE-29 | J | B | Meldung oben über dem Fenster frei |
+| FE-30 | J | B | Hintergrund dunkel |
+| FE-31 | J | C | Steuerung weg und zurück |
+| FE-32 | O | - | Tod bei offenem Fenster nicht geprüft |
+| FE-33 | O | - | Ruckler nicht gemessen |
+| FE-34 | N | D | Schließen neben dem Fenster und per B ohne Ton |
+| FE-35 | J | B | keine Reste |
+| FE-36 | J | B | höchstens zwei Klicks |

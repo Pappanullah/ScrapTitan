@@ -117,3 +117,11 @@ Beweisstufen A–E siehe Skill. Nummern werden nie neu vergeben.
 | M-0111 | SY-26 | Mehr-Fenster | Neu Freigeschaltetes ohne Neu-Zeichen -> **Punkt „neu“** | K | offen | B, Runde 1 |
 | M-0112 | ZG-19 | Shop und Mehr | Keine Taste zum Öffnen -> **eigene Tasten** | K | offen | D, Runde 1 |
 | M-0113 | ST-07 | Workspace im Studio | Fremdes Beispielpaket „ReactiveUI“ liegt in der Welt -> **Nutzer entscheidet: behalten oder löschen** | K | offen | B, Runde 1 |
+| M-0114 | KN-43 | Shop | Zwei schnelle Drücke kaufen zwei Stufen -> **kurze Sperre je Karte** | M | offen | D, Runde 1 |
+| M-0115 | HUD-04 | Handy-HUD | Anzeigen bedecken 22,3 % des Bildes -> **höchstens 20 %** | K | offen | A, Runde 1 |
+| M-0116 | HUD-23 | HUD | Randabstände 6, 10 und 22 Pixel -> **ein Abstand** | K | offen | A, Runde 1 |
+| M-0117 | HUD-28 | HUD | Sechs Schriftgrößen -> **drei** | K | offen | A, Runde 1 |
+| M-0118 | HUD-58 | Geldkarte, Bonus-Uhr | Sehen wie Knöpfe aus -> **flach, oder wirklich antippbar** | M | offen | B, Runde 1 |
+| M-0119 | FE-34 | Fenster | Schließen per Daneben-Tippen und B ohne Ton -> **Klickton** | K | offen | D, Runde 1 |
+| M-0120 | KN-26 | Aufgaben | „noch nicht“ tut beim Drücken nichts -> **Pfeil zum Ziel oder kein Knopf** | M | offen | B, Runde 1 |
+| M-0121 | KN-18 | Shop | Kein Zeichen zwischen Druck und Serverantwort -> **kurz drehen** | K | offen | D, Runde 1 |

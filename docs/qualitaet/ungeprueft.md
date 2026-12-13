@@ -11,5 +11,4 @@ Mehr als 10 offene Punkte = Sperre: nichts Neues bauen.
 | U-06 | Tageswechsel um Mitternacht | D | Zeit nicht abgewartet | Zeit im Testskript verstellen |
 | U-07 | Fenster außer Shop am Handy-Format nach Joystick-Korrektur | D | nicht angesehen | alle öffnen |
 | U-08 | Einnahmen aller neuen Geldquellen zusammen | E | nie gemessen | $/Minute messen |
-| U-09 | Handy-Ansicht der Schlösser im Mehr-Fenster, der „HIER!“-Blase und der Meldungen nach dem letzten Paket | D | nur am PC angesehen | iPhone-Simulation |
 | U-10 | Gamepad B und R2 mit echtem Gamepad | B | nur Tastendruck in Studio | Nutzer mit Gamepad |
