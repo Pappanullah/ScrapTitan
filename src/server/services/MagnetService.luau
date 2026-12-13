@@ -7,6 +7,8 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
 local Workspace = game:GetService("Workspace")
 
+local areas = script.Parent.Parent:WaitForChild("world"):WaitForChild("areas")
+local Giesserei = require(areas:WaitForChild("Giesserei"))
 local CarryService = require(script.Parent:WaitForChild("CarryService"))
 local PlayerDataService = require(script.Parent:WaitForChild("PlayerDataService"))
 
@@ -75,7 +77,10 @@ local function _findCollector(part: BasePart, weight: number): Player?
 				_lastFullToast[player] = now
 				PlayerDataService.sendToast(
 					player,
-					"Tasche voll! Ab zum Verkauf",
+					-- drueben in der Giesserei zahlt der Ofen doppelt
+					if (hrp.Position - Giesserei.CENTER).Magnitude < Giesserei.RADIUS
+						then "Tasche voll! Ab zum Schmelzen"
+						else "Tasche voll! Ab zum Verkauf",
 					Color3.fromRGB(255, 138, 31)
 				)
 			end

@@ -2,10 +2,12 @@
 
 -- O76 P6: drei Aufgaben als Karten, Codes auf einem zweiten Reiter.
 
+local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local GadgetConfig = require(Shared:WaitForChild("config"):WaitForChild("GadgetConfig"))
+local GoldScrews = require(Shared:WaitForChild("config"):WaitForChild("GoldScrews"))
 local Remotes = require(Shared:WaitForChild("network"):WaitForChild("Remotes"))
 
 local ui = script.Parent.Parent
@@ -40,7 +42,8 @@ function QuestWindow.create(parent: Instance)
 	local questPage = Instance.new("Frame")
 	local codePage = Instance.new("Frame")
 	local weekPage = Instance.new("Frame")
-	for _, page in { questPage, weekPage, codePage } do
+	local huntPage = Instance.new("Frame")
+	for _, page in { questPage, weekPage, huntPage, codePage } do
 		page.BackgroundTransparency = 1
 		page.Position = UDim2.fromOffset(0, 56)
 		page.Size = UDim2.new(1, 0, 1, -56)
@@ -117,6 +120,33 @@ function QuestWindow.create(parent: Instance)
 	end)
 	cards.WeeklyTitan = { progress = weekProgress, button = weekButton, fill = weekFill }
 
+	local huntCard = WindowKit.box(huntPage, UiTheme.COLORS.BG_CARD)
+	huntCard.Position = UDim2.fromOffset(4, 0)
+	huntCard.Size = UDim2.new(1, -8, 1, -4)
+	WindowKit.outline(huntCard)
+	local huntHead = WindowKit.box(huntCard, UiTheme.COLORS.ACCENT_GOLD)
+	huntHead.Position = UDim2.fromOffset(8, 8)
+	huntHead.Size = UDim2.new(1, -16, 0, 52)
+	WindowKit.label(huntHead, "★", 36, 4, 44)
+	WindowKit.label(huntCard, "Versteckte Goldschrauben", 24, 66, 28)
+	local huntProgress = WindowKit.label(huntCard, "", 24, 96, 28)
+	WindowKit.label(
+		huntCard,
+		string.format("$%d je Fund, $%d für alle", GoldScrews.REWARD, GoldScrews.ALL_REWARD),
+		22,
+		126,
+		24
+	).TextColor3 =
+		UiTheme.COLORS.ACCENT_SUCCESS
+	local huntTrack = WindowKit.box(huntCard, UiTheme.COLORS.BG_VOID)
+	huntTrack.Position = UDim2.fromOffset(12, 154)
+	huntTrack.Size = UDim2.new(1, -24, 0, 12)
+	local huntFill = WindowKit.box(huntTrack, UiTheme.COLORS.ACCENT_GOLD)
+	huntFill.Size = UDim2.fromScale(0, 1)
+	huntFill.ZIndex = huntTrack.ZIndex + 1
+	WindowKit.label(huntCard, "Such hinter den Häusern!", 20, 180, 26).TextColor3 =
+		UiTheme.COLORS.TEXT_DIM
+
 	local box = Instance.new("TextBox")
 	box.Position = UDim2.new(0.1, 0, 0, 20)
 	box.Size = UDim2.new(0.8, 0, 0, 60)
@@ -147,6 +177,17 @@ function QuestWindow.create(parent: Instance)
 		weekLeft.Text = if daysLeft == 1
 			then "Endet heute"
 			else string.format("Noch %d Tage", daysLeft)
+		local total = #GoldScrews.POSITIONS
+		local mask = Players.LocalPlayer:GetAttribute("Screws")
+		local found = 0
+		for i = 1, total do
+			if type(mask) == "number" and bit32.btest(mask, bit32.lshift(1, i - 1)) then
+				found += 1
+			end
+		end
+		huntProgress.Text = string.format("%d / %d", found, total)
+		huntFill.Size = UDim2.fromScale(found / total, 1)
+		huntFill.Visible = found > 0
 		for questId, card in cards do
 			local def = GadgetConfig.QUESTS[questId]
 			local status = if latest and latest.quests then latest.quests[questId] else nil
@@ -168,12 +209,13 @@ function QuestWindow.create(parent: Instance)
 
 	local choose = WindowKit.tabs(
 		body,
-		{ "HEUTE", "WOCHE", "CODE" },
+		{ "HEUTE", "WOCHE", "SUCHE", "CODE" },
 		UiTheme.COLORS.ACCENT_SUCCESS,
 		function(index: number)
 			questPage.Visible = index == 1
 			weekPage.Visible = index == 2
-			codePage.Visible = index == 3
+			huntPage.Visible = index == 3
+			codePage.Visible = index == 4
 		end
 	)
 

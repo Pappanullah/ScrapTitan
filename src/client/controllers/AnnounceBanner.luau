@@ -10,6 +10,8 @@ local TweenService = game:GetService("TweenService")
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Remotes = require(Shared:WaitForChild("network"):WaitForChild("Remotes"))
 
+local FeedbackController = require(script.Parent:WaitForChild("FeedbackController"))
+
 local AnnounceBanner = {}
 
 local SECONDS = 4.5
@@ -75,6 +77,9 @@ function AnnounceBanner.init(): ()
 			seconds = 1.8
 		elseif string.sub(text, 1, #"★") ~= "★" then
 			return
+		end
+		if payload.text == "★ OFEN-AUSBRUCH!" then
+			FeedbackController.playSfx("TITAN_IMPACT")
 		end
 		local color = if typeof(payload.color) == "Color3"
 			then payload.color

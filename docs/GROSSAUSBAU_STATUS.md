@@ -163,3 +163,10 @@ Auftrag: `docs/AUFTRAG_GROSSAUSBAU.md`. Zweig: `overhaul-77`. Stapel: `docs/GROS
 - Zielpfeil auf der Insel: Sammeln bzw. Schmelzen statt Titan in 516 m.
 - Geprüft: Schmelzen 7 Teile (140 → +400 $ mit Spielerbonus), Ausbruch und Ziel im Handy-Format gesehen, Kampftest ok, 0 Fehler.
 - Offen: Ton zum Ausbruch fehlt; Balance nicht durchgespielt; Spielermeldung "Ab zum Verkauf" nennt den Ofen noch nicht.
+
+## Runde 27: Goldschrauben
+- 10 versteckte Goldschrauben (Insel, Hafen, Giesserei), je $100, alle zehn +$2000; Zähler im Aufgabenfenster, Reiter SUCHE.
+- Gespeichert in questProgress._screws (SCHEMA_VERSION bleibt 6).
+- "Tasche voll" nennt in der Giesserei den Ofen; Ausbruch hat einen Knall (nicht gehört).
+- Geprüft: alle 10 eingesammelt (+2700 für die letzten 7), kein Doppelzahlen, Reiter per Klick am PC, Schraube im Handy-Format gesehen, Kampftest ok.
+- Offen: Speichern über Neustart nicht prüfbar (Studio ohne Datenzugriff); Reiter SUCHE nicht in Handy-Ansicht gesehen.
