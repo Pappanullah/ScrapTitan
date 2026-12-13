@@ -62,7 +62,10 @@ type SessionWrapper = {
 	release: () -> (),
 }
 
-local STORE_NAME = "ScrapTitan_Prod_v1"
+-- Studio schreibt nie in die echten Spielstaende, auch nicht mit "API Services" an
+local STORE_NAME = if RunService:IsStudio()
+	then "ScrapTitan_StudioTest_v1"
+	else "ScrapTitan_Prod_v1"
 local SCHEMA_VERSION = 6
 local SAVE_MIN_INTERVAL = 6
 local AUTOSAVE_INTERVAL = 60 -- kleiner als die Sperrzeit, haelt die Sperre frisch

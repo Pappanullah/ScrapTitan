@@ -31,8 +31,10 @@ type PedestalSlot = {
 	statueModel: Model?,
 }
 
-local ORDERED_STORE_NAME = "ScrapTitan_TopCash_v1"
-local PRESTIGE_ORDERED_STORE_NAME = "ScrapTitan_PrestigeSeason_v1"
+-- Teststaende aus Studio gehoeren nicht in die echten Ranglisten
+local STORE_SUFFIX = if game:GetService("RunService"):IsStudio() then "_StudioTest" else ""
+local ORDERED_STORE_NAME = "ScrapTitan_TopCash_v1" .. STORE_SUFFIX
+local PRESTIGE_ORDERED_STORE_NAME = "ScrapTitan_PrestigeSeason_v1" .. STORE_SUFFIX
 local REFRESH_INTERVAL_SECONDS = 90
 local INITIAL_DELAY_SECONDS = 6
 local PEDESTAL_X: { number } = { -38, -28, -18 }
