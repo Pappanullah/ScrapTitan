@@ -137,7 +137,7 @@ local function _robot(folder: Instance, cf: CFrame, id: string, name: string, co
 	onHead("Antenna", Vector3.new(0.2, 1.2, 0.2), CFrame.new(0, 2.3, 0), H.STEEL, false)
 	H.lamp(head, Vector3.one * 0.6, cf * CFrame.new(0, 10.3, 0), H.RED)
 	Scenery.swing(head, Vector3.new(0, 30, 0), 5)
-	Kit.sign(skull, name, color, 3.6, 55)
+	Kit.sign(skull, name, color, 4.8, 55)
 end
 
 function HafenSpiel.build(parent: Instance): ()

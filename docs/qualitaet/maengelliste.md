@@ -37,19 +37,19 @@ Beweisstufen A–E siehe Skill. Nummern werden nie neu vergeben.
 | M-0031 | SY-01 | HUD | Schriftzeichen ⚙ ◆ ★ als Symbole -> **Bild-Symbole (Erlaubnis E3)** | M | offen | B, Runde 1 |
 | M-0032 | KN-49 | Aufgaben | „Läuft“ sieht wie Knopf aus und tut nichts -> **flache Statuszeile** | M | behoben | B, flache Zeile, Runde 1 |
 | M-0033 | SY-22 | Stil | Farbkästen statt Vorschau des Docks -> **Bild des Docks in der Farbe** | M | offen | B, Runde 1 |
-| M-0034 | FE-07 | Sammlung | Zweite Kachelreihe unten halb abgeschnitten -> **ganze Reihen** | M | offen | B, Runde 1 |
+| M-0034 | FE-07 | Sammlung | Zweite Kachelreihe unten halb abgeschnitten -> **ganze Reihen** | M | behoben | B, Runde 2 geprüft B |
 | M-0035 | SY-19 | Sammlung | Nur „?“ ohne Umrisse -> **Schattenbild je Teil** | M | offen | B, Runde 1 |
-| M-0036 | FE-24 | Sammlung | „1/18 gefunden“, der Fund ist nicht im sichtbaren Teil -> **Gefundenes zuerst** | M | offen | B, Runde 1 |
+| M-0036 | FE-24 | Sammlung | „1/18 gefunden“, der Fund ist nicht im sichtbaren Teil -> **Gefundenes zuerst** | M | behoben | B, Runde 2 geprüft D |
 | M-0037 | SW-13 | Titan | Fällt nach 240 s um, auch wenn man mitten dabei ist, ohne Erklärung warum -> **Uhr von Anfang an sichtbar erklärt** | M | offen | D, Runde 1 |
 | M-0038 | HUD-11 | Kampf | Teil-Namensschild („Fangarm 8“) liegt über der Geldkarte -> **Sperrzone** | M | offen | B, Runde 1 |
 | M-0039 | EF-10 | Schneiden | Gelber Leuchtfleck überstrahlt die eigene Figur -> **kleiner, durchsichtiger** | M | offen | B, Runde 1 |
 | M-0040 | GR-20 | Vor dem Titan | Figur (blau, dunkel) hebt sich kaum ab -> **heller Umriss** | M | offen | B, Runde 1 |
 | M-0041 | HUD-03 | Kampf | Große „AB! $36“-Texte und „x10 KOMBO“ liegen auf Titan und Bildmitte -> **kleiner, zum Rand** | M | offen | B, Runde 1 |
-| M-0042 | TX-01 | Hitzebalken | „HITZE“ ohne Erklärung, was passiert -> **Bild und „gleich Pause!“** | M | offen | B, Runde 1 |
-| M-0043 | ZG-01 | Handy, Mehr-Fenster | Hinweise auf den Kacheln etwa 10 Pixel hoch -> **mindestens 14** | M | offen | B, Runde 1 |
+| M-0042 | TX-01 | Hitzebalken | „HITZE“ ohne Erklärung, was passiert -> **Bild und „gleich Pause!“** | M | widerlegt | B, Runde 2: Balken zeigt schon „LOSLASSEN!“, „GOLD +30%“, „ÜBERHITZT!“ |
+| M-0043 | ZG-01 | Handy, Mehr-Fenster | Hinweise auf den Kacheln etwa 10 Pixel hoch -> **mindestens 14** | M | behoben | B, Runde 2 geprüft B |
 | M-0044 | EM-44 | Start | Bossbalken verdeckt den Kopf des Titanen -> **Balken schmaler oder Kamera tiefer** | M | offen | B, Runde 1 |
 | M-0045 | GR-24 | Titan nah | Orange-blau-gelb ohne ruhige Flächen, wirkt als Farbklumpen -> **Grundfarbe und wenige Akzente** | M | offen | B, Runde 1 |
-| M-0046 | EM-20 | Start | Team-Ziel-Schild ist größer und auffälliger als das eigentliche Ziel -> **kleiner, zur Seite** | M | offen | B, Runde 1 |
+| M-0046 | EM-20 | Start | Team-Ziel-Schild ist größer und auffälliger als das eigentliche Ziel -> **kleiner, zur Seite** | M | behoben | B, Runde 2 geprüft B |
 | M-0047 | GR-10 | Hauptinsel | Boden überall ein einziges Mintgrün -> **Flecken, Wege, Gras in zwei Tönen** | M | behoben | B, Flecken in vier Tönen, Runde 1 |
 | M-0048 | GR-10 | Gießerei | Riesige einfarbig violette Fläche -> **Platten, Risse, Glutadern** | M | behoben | B, Platten und Glutrisse, Runde 1 |
 | M-0049 | GR-10 | Schrotthafen | Riesige einfarbig graue Fläche -> **Betonplatten, Ölflecken, Markierungen** | M | behoben | B, Platten, Ölflecken, Runde 1 |
@@ -58,14 +58,14 @@ Beweisstufen A–E siehe Skill. Nummern werden nie neu vergeben.
 | M-0052 | MO-02 | Gießerei | Ofen und Schlote sind nackte Zylinder -> **Nieten, Ringe, Rohre** | M | behoben | B, Nieten und Ringe, Runde 1 |
 | M-0053 | MO-03 | Wiese | Blaue, rosa und weiße Eier als Deko, wirken wie Platzhalter -> **Blumen oder Schrauben** | M | behoben | B, Blumen mit Stiel, Runde 1 |
 | M-0054 | MO-01 | Wiese | Hügel sind glatte grüne Halbkugeln -> **Büsche, Steine darauf** | M | offen | B, Runde 1 |
-| M-0055 | MO-26 | Wiese | Überall derselbe Baum -> **drei Baumarten** | M | offen | B, Runde 1 |
+| M-0055 | MO-26 | Wiese | Überall derselbe Baum -> **drei Baumarten** | M | behoben | B, Runde 2 geprüft B |
 | M-0056 | MO-01 | Docks | Leere Docks sind graublaue Platten mit Würfeln -> **gestaltete Werkstatt** | M | offen | B, Runde 1 |
-| M-0057 | WE-11 | Dockring | 12 gleiche Docks im Kreis -> **Farbe und Aufbau je Dock** | M | offen | B, Runde 1 |
+| M-0057 | WE-11 | Dockring | 12 gleiche Docks im Kreis -> **Farbe und Aufbau je Dock** | M | behoben | B, Runde 2 geprüft B |
 | M-0058 | EF-28 | Schneiden | Gelber Strahl kommt von außerhalb des Bildes, nicht sichtbar vom Werkzeug -> **beginnt am Werkzeug** | M | offen | B, Runde 1 |
 | M-0059 | GR-07 | Verkaufsstand | Grellweiße Leuchtflecken an Lampen und Dach -> **Leuchten dämpfen** | M | offen | B, Runde 1 |
 | M-0060 | GR-07 | Verkaufsstand | Verkaufswanne leuchtet grün-cyan, Figur geht darin unter -> **matter** | M | offen | B, Runde 1 |
 | M-0061 | WE-30 | Verkaufsstand | Kamera hängt im Dach und in den Pfosten -> **Dach höher, Pfosten durchsichtig** | M | offen | B, Runde 1 |
-| M-0062 | TX-29 | Schrotthafen | Ortsschild „Hafenkran“ wird vom Laternenpfahl zerschnitten -> **Schild vor den Pfahl** | M | offen | B, Runde 1 |
+| M-0062 | TX-29 | Schrotthafen | Ortsschild „Hafenkran“ wird vom Laternenpfahl zerschnitten -> **Schild vor den Pfahl** | M | behoben | B, Runde 2 geprüft B |
 | M-0063 | EM-42 | Nach erstem Verkauf | „KAUF EIN UPGRADE IM SHOP“ ohne Pfeil auf den SHOP-Knopf -> **Knopf blinkt mit Pfeil** | M | behoben | B, „HIER!“-Blase statt Pfeil, Runde 1 |
 | M-0064 | HUD-24 | HUD | Vier verschiedene Feldstile (Geld, Ziel, Geschenk, Hitze) -> **ein Stil** | M | offen | B, Runde 1 |
 | M-0065 | EM-22 | Schneiden-Knopf | Nur Wort, kein Bild -> **Sägenbild** | M | offen | B, Runde 1 |
@@ -79,18 +79,18 @@ Beweisstufen A–E siehe Skill. Nummern werden nie neu vergeben.
 | M-0073 | WI-01 | Wirtschaft | Keine gemessene Tabelle $/Minute trotz Regen, Schmelze, Team-Ziel, Paketen, Schrauben -> **messen** | M | offen | D, Runde 1 |
 | M-0074 | TX-01 | Shop | „16 » 18 Laufen“, „16 » 19 Reichweite“ sagen einem Kind nichts -> **Balken oder „schneller!“** | M | offen | B, Runde 1 |
 | M-0075 | WI-19 | Taschenbalken | Fassungsvermögen sprang ohne Meldung von 30 auf 33 -> **Meldung, warum** | M | offen | B, Runde 1 |
-| M-0076 | TX-01 | Kombo | „x10 KOMBO“ sagt nicht, was es bringt -> **„x10 = mehr Geld“** | M | offen | B, Runde 1 |
+| M-0076 | TX-01 | Kombo | „x10 KOMBO“ sagt nicht, was es bringt -> **„x10 = mehr Geld“** | M | behoben | B, Runde 2 geprüft B |
 | M-0077 | WE-11 | Schrotthafen | Kram gleichmäßig verstreut wie ausgekippt -> **Gruppen und Gassen** | M | offen | B, Runde 1 |
 | M-0078 | WE-54 | Gießerei | Keine Figur, Maschine oder Tier, das arbeitet -> **Kräne, Arbeiter-Roboter** | M | behoben | B, Schmied, Pfanne, Band bewegen sich, Runde 1 |
 | M-0079 | HUD-35 | Geldkarte und Fenster | Zwei Zahlenformate („Tsd.“ oben, roh in Fenstern) -> **eines** | K | offen | D, Runde 1 |
 | M-0080 | TX-02 | Zielzeile, Meldungen, Menü | „Upgrade“, „Tutorial“, „Skills“ -> **Kinderwörter** | K | offen | B, Runde 1 |
 | M-0081 | TX-24 | Taschenbalken | Wechselt von „Tasche 0/33“ zu „29/33 kg = $94“ -> **eine Schreibweise** | K | behoben | B, eine Schreibweise, Runde 1 |
-| M-0082 | WE-09 | Start | Schild „SCHMIEDE“ überdeckt das Team-Ziel-Schild -> **versetzen** | K | offen | B, Runde 1 |
+| M-0082 | WE-09 | Start | Schild „SCHMIEDE“ überdeckt das Team-Ziel-Schild -> **versetzen** | K | behoben | B, Runde 2 geprüft B |
 | M-0083 | MO-27 | Gießerei | Große flache Scheiben mit Loch, unklar was sie sind -> **erkennbares Ding** | K | behoben | B, entfernt, Runde 1 |
 | M-0084 | MO-03 | Himmel und Schlote | Wolken und Rauch sind gestapelte weiße Kugeln -> **weiche Formen** | K | offen | B, Runde 1 |
 | M-0085 | TX-29 | Docks | „FREI“ und Spielernamen aus Entfernung unlesbar -> **größere Schilder mit Bild** | K | offen | B, Runde 1 |
 | M-0086 | MO-02 | Start | Startplatz ist eine blasse durchsichtige Scheibe -> **gestaltete Plattform** | K | offen | B, Runde 1 |
-| M-0087 | MO-27 | Leuchtturm | Schräger Balken oben sieht wie ein kaputtes Rotorblatt aus -> **Lichtkegel** | K | offen | B, Runde 1 |
+| M-0087 | MO-27 | Leuchtturm | Schräger Balken oben sieht wie ein kaputtes Rotorblatt aus -> **Lichtkegel** | K | behoben | B, Runde 2 geprüft B |
 | M-0088 | GR-09 | Horizont | Harte Kante zwischen Himmel und Ferne, unten nur flaches Blau -> **Dunst und Wolkenmeer** | K | offen | B, Runde 1 |
 | M-0089 | WE-42 | Himmel | Dunkle Seilbahn-Linie endet für das Auge im Nichts -> **sichtbare Masten** | K | offen | B, Runde 1 |
 | M-0090 | TX-28 | Verkaufsstand | Katapult-Schild halb verdeckt („ATAPULT“) -> **frei stellen** | K | offen | B, Runde 1 |
@@ -102,26 +102,30 @@ Beweisstufen A–E siehe Skill. Nummern werden nie neu vergeben.
 | M-0096 | AN-01 | Drohnen-Station | Station zeigt keine Drohne (in Runde davor gesehen) -> **Drohne kreist** | K | offen | B, Runde 1 |
 | M-0097 | MO-05 | Gold-Titan | Kuppel fast ohne Details (in Runde davor gesehen) -> **Nieten und Fenster** | K | offen | B, Runde 1 |
 | M-0098 | TX-01 | Geldkarte | Beim Schneiden tröpfelt Geld ($2, $6) ohne sichtbaren Grund -> **kleine Münze an der Stelle** | K | offen | B, Runde 1 |
-| M-0099 | SY-04 | Mehr-Fenster | Grünes Zeichen auf grüner, gelbes auf gelber Kachel -> **heller Kreis dahinter** | K | offen | B, Runde 1 |
+| M-0099 | SY-04 | Mehr-Fenster | Grünes Zeichen auf grüner, gelbes auf gelber Kachel -> **heller Kreis dahinter** | K | behoben | B, Runde 2 geprüft B |
 | M-0100 | TX-02 | Bossbalken | „MK-I“ versteht kein Kind -> **„Stufe 1“** | K | behoben | B, „Stufe 1“, Runde 1 |
 | M-0101 | HUD-11 | Titanwechsel | Drei Meldungen stapeln sich gleichzeitig (Schild, Luftschiff-Paket, neuer Titan) und verdecken die Mitte -> **höchstens eine große Meldung** | M | offen | B, Runde 1 |
 | M-0102 | ZG-13 | Optionen | Einstellungen (Ton aus, Sprache) sind nach dem Neustart weg -> **speichern** | S | widerlegt | D, Runde 2: PlayerSettingsService speichert und lädt sie |
 | M-0103 | TX-07 | Schnellreise, Tod, Katapult | ZURUECK, WAEHLE, OEFFNEN, SAEURE -> **Umlaute** | M | behoben | D, Runde 1 |
 | M-0104 | TX-04 | Englische Fassung | Reiter, Sammlung und „erst …“ halb deutsch -> **ganz englisch** | M | behoben | B, Runde 1 |
-| M-0105 | TX-03 | Textbestand | SCRAP SMELTER / BEREIT, CLEAN-CLIP, TIN SPRINTER in der deutschen Fassung -> **deutsch oder entfernen** | M | offen | D, Runde 1 |
+| M-0105 | TX-03 | Textbestand | SCRAP SMELTER / BEREIT, CLEAN-CLIP, TIN SPRINTER in der deutschen Fassung -> **deutsch oder entfernen** | M | behoben | D, Runde 2 geprüft D |
 | M-0106 | TX-09 | Textbestand | Platzhalter „Label“ -> **Text oder entfernen** | K | offen | D, Runde 1 |
 | M-0107 | TX-20 | Spielzeit-Meldung | Meldung heißt noch „Spielzeit-Geschenk“ -> **„Spielzeit-Bonus“** | K | behoben | D, Runde 1 |
-| M-0108 | TX-25 | Aufgaben | „Noch 1 Tage“ möglich -> **„Noch 1 Tag“** | K | offen | D, Runde 1 |
-| M-0109 | TX-32 | Gießerei | „Erst Glutbrocken sammeln!“ wiederholt sich alle 2 Sekunden -> **einmal je 10 s** | K | offen | D, Runde 1 |
+| M-0108 | TX-25 | Aufgaben | „Noch 1 Tage“ möglich -> **„Noch 1 Tag“** | K | widerlegt | D, Runde 2: bei 1 Tag steht „Endet heute“ |
+| M-0109 | TX-32 | Gießerei | „Erst Glutbrocken sammeln!“ wiederholt sich alle 2 Sekunden -> **einmal je 10 s** | K | behoben | D, Runde 2 geprüft D |
 | M-0110 | SY-20 | Gebiete | Gebiete ohne eigenes Zeichen -> **drei Zeichen** | K | offen | B, Runde 1 |
 | M-0111 | SY-26 | Mehr-Fenster | Neu Freigeschaltetes ohne Neu-Zeichen -> **Punkt „neu“** | K | offen | B, Runde 1 |
-| M-0112 | ZG-19 | Shop und Mehr | Keine Taste zum Öffnen -> **eigene Tasten** | K | offen | D, Runde 1 |
+| M-0112 | ZG-19 | Shop und Mehr | Keine Taste zum Öffnen -> **eigene Tasten** | K | behoben | D, Runde 2 geprüft B |
 | M-0113 | ST-07 | Workspace im Studio | Fremdes Beispielpaket „ReactiveUI“ liegt in der Welt -> **Nutzer entscheidet: behalten oder löschen** | K | offen | B, Runde 1 |
-| M-0114 | KN-43 | Shop | Zwei schnelle Drücke kaufen zwei Stufen -> **kurze Sperre je Karte** | M | offen | D, Runde 1 |
+| M-0114 | KN-43 | Shop | Zwei schnelle Drücke kaufen zwei Stufen -> **kurze Sperre je Karte** | M | behoben | D, Runde 2 geprüft B |
 | M-0115 | HUD-04 | Handy-HUD | Anzeigen bedecken 22,3 % des Bildes -> **höchstens 20 %** | K | offen | A, Runde 1 |
 | M-0116 | HUD-23 | HUD | Randabstände 6, 10 und 22 Pixel -> **ein Abstand** | K | offen | A, Runde 1 |
 | M-0117 | HUD-28 | HUD | Sechs Schriftgrößen -> **drei** | K | offen | A, Runde 1 |
-| M-0118 | HUD-58 | Geldkarte, Bonus-Uhr | Sehen wie Knöpfe aus -> **flach, oder wirklich antippbar** | M | offen | B, Runde 1 |
-| M-0119 | FE-34 | Fenster | Schließen per Daneben-Tippen und B ohne Ton -> **Klickton** | K | offen | D, Runde 1 |
-| M-0120 | KN-26 | Aufgaben | „noch nicht“ tut beim Drücken nichts -> **Pfeil zum Ziel oder kein Knopf** | M | offen | B, Runde 1 |
+| M-0118 | HUD-58 | Geldkarte, Bonus-Uhr | Sehen wie Knöpfe aus -> **flach, oder wirklich antippbar** | M | in Arbeit | B, Runde 1 |
+| M-0119 | FE-34 | Fenster | Schließen per Daneben-Tippen und B ohne Ton -> **Klickton** | K | behoben | D, Runde 2 geprüft D |
+| M-0120 | KN-26 | Aufgaben | „noch nicht“ tut beim Drücken nichts -> **Pfeil zum Ziel oder kein Knopf** | M | behoben | B, Runde 2 geprüft D |
 | M-0121 | KN-18 | Shop | Kein Zeichen zwischen Druck und Serverantwort -> **kurz drehen** | K | offen | D, Runde 1 |
+| M-0122 | EM-10 | Wegweiser | „SAMMLE SCHROTT (495m)“ schickt neue Spieler zu den Glutbrocken der fernen Gießerei -> **nur nahe Teile** | S | behoben | B, Runde 2 |
+| M-0123 | TX-02 | Start-Bonus | „TUTORIAL ABGESCHLOSSEN“ -> **Kinderwörter** | K | behoben | D, Runde 2 |
+| M-0124 | TX-10 | Schrotthafen | Antenne des Roboters liegt vor dem Namensschild -> **Schild höher** | K | behoben | D, Runde 2 |
+| M-0125 | HUD-11 | Kampf | Teil-Schild mit Lebensbalken liegt hinter der Geldkarte und wird halb verdeckt -> **nicht unter Felder** | K | offen | B, Runde 2 |

@@ -59,7 +59,7 @@ function TutorialService.checkCompletionReward(player: Player): ()
 	Remotes.get("TutorialComplete"):FireClient(player)
 	PlayerDataService.sendToast(
 		player,
-		"✓ TUTORIAL ABGESCHLOSSEN! +$150 Starter-Bonus!",
+		"✓ Geschafft! +$150 für den Start!",
 		Color3.fromRGB(110, 255, 145)
 	)
 end

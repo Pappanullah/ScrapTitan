@@ -185,7 +185,8 @@ local function _findNearestDropPos(fromPos: Vector3): Vector3?
 		return nil
 	end
 	local bestPos: Vector3? = nil
-	local bestDist = math.huge
+	-- nur, was in der Naehe liegt: die Brocken der fernen Giesserei sind kein Ziel
+	local bestDist = 150
 	for _, child in ipairs(dropsFolder:GetChildren()) do
 		if child:IsA("BasePart") then
 			local d = (child.Position - fromPos).Magnitude

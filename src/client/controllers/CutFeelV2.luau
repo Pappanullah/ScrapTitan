@@ -95,6 +95,7 @@ local _heatStroke: UIStroke
 local _comboPanel: Frame
 local _comboText: TextLabel
 local _comboTime: Frame
+local _comboCaption: TextLabel
 local _comboPop: UIScale
 local _flash: ColorCorrectionEffect? = nil
 
@@ -462,6 +463,7 @@ local function _createHud(playerGui: Instance): ()
 	caption.Position = UDim2.fromOffset(0, 52)
 	caption.Size = UDim2.new(1, 0, 0, 20)
 	caption.Text = "KOMBO"
+	_comboCaption = caption
 	local time = _frame(combo, COLORS.ACCENT_GOLD)
 	time.AnchorPoint = Vector2.new(0.5, 0)
 	time.Position = UDim2.new(0.5, 0, 0, 76)
@@ -758,6 +760,11 @@ local function _onState(payload: Remotes.CutV2Payload): ()
 	end
 
 	_comboText.Text = "x" .. tostring(payload.combo)
+	-- sagt, was die Kombo bringt
+	_comboCaption.Text = string.format(
+		"+%d%% KRAFT",
+		math.floor((payload.combo - 1) * RULES.COMBO_DAMAGE_STEP * 100 + 0.5)
+	)
 	_comboText.TextColor3 = if payload.combo >= RULES.COMBO_MAX
 		then COLORS.ACCENT_MAGENTA
 		else COLORS.ACCENT_GOLD
