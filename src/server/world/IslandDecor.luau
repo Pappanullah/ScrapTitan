@@ -107,11 +107,11 @@ end
 local function _hills(folder: Folder, top: number, radius: number, rng: Random): { Mound }
 	local mounds: { Mound } = {}
 	for i = 0, 11 do
-		-- bei 75 und 105 Grad stehen Stationen
-		if i == 2 or i == 3 then
+		-- bei 75 und 105 Grad stehen Stationen, bei 270 Grad beginnt der Pier
+		if i == 2 or i == 3 or i == 4 or i == 9 then
 			continue
 		end
-		local angle = math.rad(i * 30 + 15)
+		local angle = math.rad(i * 30)
 		local at = Vector3.new(math.cos(angle), 0, math.sin(angle)) * (radius - 33)
 		local side = CFrame.lookAt(at, Vector3.zero).RightVector
 		local big = i % 3 == 0

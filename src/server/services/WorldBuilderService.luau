@@ -7075,7 +7075,7 @@ local function _buildWorld(): ()
 
 	-- 12 Verbindungsbrücken zwischen den Docks auf Y=18
 	for i = 1, TitanConfig.DOCK_COUNT do
-		local a1 = ((i - 1) / TitanConfig.DOCK_COUNT) * math.pi * 2
+		local a1 = TitanConfig.dockAngle(i)
 		local a2 = (i / TitanConfig.DOCK_COUNT) * math.pi * 2
 		local p1 = Vector3.new(
 			math.cos(a1) * TitanConfig.DOCK_RADIUS,
@@ -7104,7 +7104,7 @@ local function _buildWorld(): ()
 	-- TitanCoreExtractionPod an jedem Spieler-Dock-Smelter (1..DOCK_COUNT)
 	table.clear(_coreExtractionPods)
 	for dockIdx = 1, TitanConfig.DOCK_COUNT do
-		local dAngle = ((dockIdx - 1) / TitanConfig.DOCK_COUNT) * math.pi * 2
+		local dAngle = TitanConfig.dockAngle(dockIdx)
 		local dPos = Vector3.new(
 			math.cos(dAngle) * TitanConfig.DOCK_RADIUS,
 			TitanConfig.DOCK_HEIGHT - 0.5,
@@ -7201,7 +7201,7 @@ local function _buildWorld(): ()
 	-- Overhaul 40: DockDroneLandingPad an jedem Spieler-Dock (1..DOCK_COUNT)
 	table.clear(_droneLandingPadPositions)
 	for dockIdx = 1, TitanConfig.DOCK_COUNT do
-		local dAngle = ((dockIdx - 1) / TitanConfig.DOCK_COUNT) * math.pi * 2
+		local dAngle = TitanConfig.dockAngle(dockIdx)
 		local dPos = Vector3.new(
 			math.cos(dAngle) * TitanConfig.DOCK_RADIUS,
 			TitanConfig.DOCK_HEIGHT - 0.5,
@@ -9106,7 +9106,7 @@ function WorldBuilderService.getDroneLandingPadPositions(): { Vector3 }
 	if #_droneLandingPadPositions == 0 then
 		local fallback: { Vector3 } = {}
 		for dockIdx = 1, TitanConfig.DOCK_COUNT do
-			local dAngle = ((dockIdx - 1) / TitanConfig.DOCK_COUNT) * math.pi * 2
+			local dAngle = TitanConfig.dockAngle(dockIdx)
 			local dPos = Vector3.new(
 				math.cos(dAngle) * TitanConfig.DOCK_RADIUS,
 				TitanConfig.DOCK_HEIGHT - 0.5,

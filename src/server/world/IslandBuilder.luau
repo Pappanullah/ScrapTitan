@@ -13,6 +13,7 @@ local Kit = require(script.Parent:WaitForChild("StationKit"))
 local HubBuilder = require(script.Parent:WaitForChild("HubBuilder"))
 local IslandDecor = require(script.Parent:WaitForChild("IslandDecor"))
 local Scenery = require(script.Parent:WaitForChild("SceneryKit"))
+local Schrotthafen = require(script.Parent:WaitForChild("areas"):WaitForChild("Schrotthafen"))
 
 local IslandBuilder = {}
 
@@ -119,6 +120,10 @@ local function _buildRailing(island: Folder): ()
 	local segments = 48
 	local length = 2 * math.pi * (RADIUS - 2) / segments
 	for i = 1, segments do
+		-- Luecke zum Pier in den Schrotthafen
+		if i >= 35 and i <= 37 then
+			continue
+		end
 		local angle = (i / segments) * math.pi * 2
 		local pos = Vector3.new(math.cos(angle), 0, math.sin(angle)) * (RADIUS - 2)
 		local cf = CFrame.lookAt(pos + Vector3.new(0, TOP, 0), Vector3.new(0, TOP, 0))
@@ -240,6 +245,7 @@ function IslandBuilder.init(onSellTouch: (BasePart) -> (), onCatapultTouch: (Bas
 		end
 	end
 	island.Parent = Workspace
+	Schrotthafen.build(Workspace)
 end
 
 return IslandBuilder

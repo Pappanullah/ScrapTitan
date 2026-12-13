@@ -32,7 +32,7 @@ local _buyLimiter = SecurityAudit.createLimiter("BuyDockDefense", 4, 2)
 local _tripCooldown: { [Player]: number } = {}
 
 local function _getDockCFrame(dockIndex: number): CFrame
-	local angle = ((dockIndex - 1) / TitanConfig.DOCK_COUNT) * math.pi * 2
+	local angle = TitanConfig.dockAngle(dockIndex)
 	local pos = Vector3.new(
 		math.cos(angle) * TitanConfig.DOCK_RADIUS,
 		TitanConfig.DOCK_HEIGHT - 0.5,

@@ -70,7 +70,7 @@ local function _getDockCFrame(dockIndex: number): CFrame
 		return platform.CFrame
 	end
 
-	local angle = ((dockIndex - 1) / TitanConfig.DOCK_COUNT) * math.pi * 2
+	local angle = TitanConfig.dockAngle(dockIndex)
 	local pos = Vector3.new(
 		math.cos(angle) * TitanConfig.DOCK_RADIUS,
 		TitanConfig.DOCK_HEIGHT - 0.5,

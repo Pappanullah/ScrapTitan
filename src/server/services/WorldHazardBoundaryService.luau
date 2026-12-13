@@ -9,20 +9,23 @@ local Workspace = game:GetService("Workspace")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Remotes = require(Shared:WaitForChild("network"):WaitForChild("Remotes"))
+local FeatureFlags = require(Shared:WaitForChild("config"):WaitForChild("FeatureFlags"))
 
 local WorldHazardBoundaryService = {}
 
-local BOUNDARY_MIN_X = -430
-local BOUNDARY_MAX_X = 430
-local BOUNDARY_MIN_Z = -290
-local BOUNDARY_MAX_Z = 440
+-- Die neue Inselwelt ist viel groesser als die alte Arena (Lageplan docs/o77/lageplan.md)
+local ISLAND = FeatureFlags.NEW_ISLAND
+local BOUNDARY_MIN_X = if ISLAND then -900 else -430
+local BOUNDARY_MAX_X = if ISLAND then 900 else 430
+local BOUNDARY_MIN_Z = if ISLAND then -900 else -290
+local BOUNDARY_MAX_Z = if ISLAND then 900 else 440
 local BOUNDARY_MIN_Y = -40
 local BOUNDARY_MAX_Y = 320
 
-local OOB_MIN_X = -425
-local OOB_MAX_X = 425
-local OOB_MIN_Z = -285
-local OOB_MAX_Z = 435
+local OOB_MIN_X = BOUNDARY_MIN_X + 5
+local OOB_MAX_X = BOUNDARY_MAX_X - 5
+local OOB_MIN_Z = BOUNDARY_MIN_Z + 5
+local OOB_MAX_Z = BOUNDARY_MAX_Z - 5
 local OOB_MAX_Y = 315
 local VOID_KILL_Y = -20
 
@@ -145,7 +148,9 @@ local function _bindHazardVolume(
 		local hum = model:FindFirstChildOfClass("Humanoid")
 		local hrp = model:FindFirstChild("HumanoidRootPart")
 		if hum and hrp and hrp:IsA("BasePart") then
-			_killPlayerWithHazard(player, hum, hrp, kind)
+			if not ISLAND then
+				_killPlayerWithHazard(player, hum, hrp, kind)
+			end
 		end
 	end)
 end
@@ -240,8 +245,8 @@ local function _buildPerimeter(): ()
 			nil,
 			1
 		)
-		-- Visible industrial blast wall (grounded to Y = -3)
-		_makeWallPart(
+		-- Visible industrial blast wall (grounded to Y = -3); auf der Insel gibt es keine sichtbare Mauer
+		local blast = _makeWallPart(
 			folder,
 			"BlastWall_" .. side.name,
 			side.visSize,
@@ -266,6 +271,10 @@ local function _buildPerimeter(): ()
 			0.15
 		)
 		laser.CanCollide = false
+		if ISLAND then
+			blast.Transparency = 1
+			laser.Transparency = 1
+		end
 	end
 
 	-- Invisible ceiling slab at Y = 320
@@ -328,6 +337,11 @@ local function _stepHeartbeat(): ()
 			or pos.Y > OOB_MAX_Y
 		then
 			_killPlayerWithHazard(player, hum, hrp, "OOB")
+			continue
+		end
+
+		-- Auf der Insel gibt es keine Lava und keine Stromfelder: sonst sterben Spieler an Unsichtbarem
+		if ISLAND then
 			continue
 		end
 

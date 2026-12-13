@@ -37,40 +37,6 @@ local function _model(parent: Instance, name: string, pivot: CFrame): Model
 	return model
 end
 
--- Halb versunkener Riesenroboter: Kopf mit Kuppel und eine Hand, die aus dem Boden greift
-local function _sleeper(folder: Instance, cf: CFrame): ()
-	local head = cf * CFrame.new(-7, 0, 0) * CFrame.Angles(0, 0, math.rad(12))
-	local box = _builder(folder, head)
-	box("Neck", Vector3.new(16, 6, 16), CFrame.new(0, 1, 0), NAVY)
-	box("Skull", Vector3.new(28, 20, 24), CFrame.new(0, 13, 0), CREAM)
-	local dome = box("Dome", Vector3.new(29, 18, 25), CFrame.new(0, 23, 0), CREAM)
-	local mesh = Instance.new("SpecialMesh")
-	mesh.MeshType = Enum.MeshType.Sphere
-	mesh.Parent = dome
-	box("Visor", Vector3.new(24, 9, 2), CFrame.new(0, 16, 12.2), NAVY)
-	for _, side in { -1, 1 } do
-		local tilt = CFrame.Angles(0, 0, math.rad(side * 16))
-		_glow(box("Eye", Vector3.new(8, 3.2, 1), CFrame.new(side * 6, 16, 13.4) * tilt, CYAN))
-		box("Bolt", Vector3.new(4, 9, 9), CFrame.new(side * 15.5, 13, 0), RUST)
-		box("Antenna", Vector3.new(1.4, 14, 1.4), CFrame.new(side * 9, 36, 0) * tilt, NAVY)
-		_glow(box("AntennaLight", Vector3.new(3.4, 3.4, 3.4), CFrame.new(side * 11, 43, 0), RED))
-	end
-	box("Mouth", Vector3.new(14, 6, 2), CFrame.new(0, 7, 12.2), NAVY)
-	for i = -1, 1 do
-		box("Grill", Vector3.new(1.6, 6, 0.6), CFrame.new(i * 3.6, 7, 13.4), GOLD)
-	end
-
-	local hand = cf * CFrame.new(23, 0, 8) * CFrame.Angles(0, 0, math.rad(-10))
-	local onHand = _builder(folder, hand)
-	onHand("Wrist", Vector3.new(7, 10, 7), CFrame.new(0, 4, 0), NAVY)
-	onHand("Palm", Vector3.new(12, 9, 6), CFrame.new(0, 12, 0), Kit.ORANGE)
-	for i = -1, 2 do
-		onHand("Finger", Vector3.new(2.4, 10, 3), CFrame.new(i * 3.1 - 1.5, 21, 0), CREAM)
-		onHand("Tip", Vector3.new(2.6, 3, 3.2), CFrame.new(i * 3.1 - 1.5, 27, 0), RUST)
-	end
-	onHand("Thumb", Vector3.new(3, 8, 3), CFrame.new(-8, 13, 0) * CFrame.Angles(0, 0, math.rad(40)), CREAM)
-end
-
 -- Schrottturm mit drehendem Kranarm und Magnet
 local function _crane(folder: Instance, cf: CFrame): ()
 	local box = _builder(folder, cf)
@@ -146,7 +112,6 @@ function IslandLandmarks.build(parent: Instance, rng: Random): ()
 	-- Winkel in Grad (270 = hinter dem Titanen), Abstand, Hoehe, Inselradius
 	local spots = {
 		{ 236, 330, -6, 34, _crane },
-		{ 262, 390, 10, 40, _sleeper },
 		{ 291, 350, -14, 30, _rocket },
 		{ 318, 330, 4, 28, _gear },
 	}

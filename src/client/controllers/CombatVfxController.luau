@@ -8225,7 +8225,7 @@ end)();
 				return dockObj.Position
 			end
 		end
-		local ang = ((dockIndex - 1) / TitanConfig.DOCK_COUNT) * math.pi * 2
+		local ang = TitanConfig.dockAngle(dockIndex)
 		return Vector3.new(
 			math.cos(ang) * TitanConfig.DOCK_RADIUS,
 			TitanConfig.DOCK_HEIGHT,
@@ -8498,7 +8498,7 @@ end)();
 			return data.position
 		end
 		if type(data.dockIndex) == "number" and data.dockIndex > 0 then
-			local ang = ((data.dockIndex - 1) / TitanConfig.DOCK_COUNT) * math.pi * 2
+			local ang = TitanConfig.dockAngle(data.dockIndex)
 			return Vector3.new(
 				math.cos(ang) * TitanConfig.DOCK_RADIUS,
 				TitanConfig.DOCK_HEIGHT + 4,

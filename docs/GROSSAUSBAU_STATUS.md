@@ -24,13 +24,17 @@ Auftrag: `docs/AUFTRAG_GROSSAUSBAU.md`. Zweig: `overhaul-77`. Stapel: `docs/GROS
 - Durchdringungen an Geländerstößen, Trichter und Titan-Gelenken prüfen (bauartbedingt, noch nicht bewertet)
 - Deshalb noch NICHT nach main übernommen
 
-## In Arbeit
-- Erste Scheibe: ein Gebiet (Schrotthafen), ein Titan, neue Oberfläche, neues Schneiden in Endqualität
+## Fertig (13.12., im Spiel gesehen)
+- Rostkrake: 8 Arme einzeln abtrennbar, Spitze fällt mit der Wurzel
+- Bunte Schrottsammler-Kluft mit Helm und Rucksack-Gestell
+- Neues Zerlegen: Kombo, Hitze, Schwachpunkte (Gold-Punkt noch zu unauffällig)
+- Schrotthafen mit Pier und Förderband; Docks um 15 Grad gedreht; alte Todeszonen auf der Insel aus
 
 ## Als Nächstes
-1. Lageplan große Welt (Heimatinsel + 6 Gebiete)
-2. Stil-Bibel (Farben, Fasen, Materialien), damit alle Bauleute gleich bauen
-3. Erste Scheibe bauen, Bilder zeigen, weitermachen
+1. Hafen ablaufen: Förderband, Parcours, Verstecke belohnen, Roboter-Aufgaben, Weltprüfung
+2. Kamera/Kampf an der Krake: Reichweite, Schwachpunkte sichtbarer, Teil-Schild kleiner
+3. Handy: "[E]" aus dem Ziel-Text, Hitzebalken prüfen
+4. Kritikrunde (KRITIKER, KIND, NÖRGLER)
 
 ## Offene Fragen an den Nutzer
 - keine
@@ -40,8 +44,3 @@ Auftrag: `docs/AUFTRAG_GROSSAUSBAU.md`. Zweig: `overhaul-77`. Stapel: `docs/GROS
 
 ## Hilfsmittel
 - `tools/studio/welt_pruefung.luau` läuft im Spiel als temporäres ModuleScript `ReplicatedStorage.TmpWeltPruefung` (vor Paketende aus dem Place entfernen)
-
-## Angefangen, noch nicht gesichert (Stand 13.12.)
-- Neues Zerlegen (CUT_V2): gebaut, im Spiel nur die Anzeigen gesehen (3D blieb dunkel)
-- Neue Rostkrake: 19 Modelle hochgeladen und in AssetRegistry eingetragen; Einbau beim Limit abgebrochen, Stand unter src/ prüfen (Anleitung docs/o77/rostkrake.md)
-- Schrotthafen: src/server/world/areas/ beim Limit abgebrochen, unvollständig, noch nicht eingebunden

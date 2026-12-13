@@ -819,7 +819,7 @@ local function _buildArena(): ()
 	-- 12 Spieler-Docks im Kreis auf Ebene 2 (Y = 18, Radius = 136)
 	table.clear(_docks)
 	for i = 1, TitanConfig.DOCK_COUNT do
-		local angle = ((i - 1) / TitanConfig.DOCK_COUNT) * math.pi * 2
+		local angle = TitanConfig.dockAngle(i)
 		local radius = if FeatureFlags.NEW_ISLAND
 			then TitanConfig.ISLAND_DOCK_RADIUS
 			else TitanConfig.DOCK_RADIUS

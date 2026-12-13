@@ -1147,6 +1147,24 @@ local ZONE_METAS: { [string]: ZoneMeta } = {
 }
 
 local function _resolveZoneMeta(pos: Vector3): ZoneMeta
+	if FeatureFlags.NEW_ISLAND then
+		if pos.Z < -340 then
+			return {
+				id = "HAFEN",
+				name = "SCHROTTHAFEN",
+				shortLabel = "◈ SCHROTTHAFEN",
+				subtitle = "KRANE, SCHIFFE UND VERSTECKE",
+				accent = UiTheme.COLORS.ACCENT_CYAN,
+			}
+		end
+		return {
+			id = "HEIMAT",
+			name = "HEIMATINSEL",
+			shortLabel = "◈ HEIMATINSEL",
+			subtitle = "HIER WARTET DIE ROSTKRAKE",
+			accent = UiTheme.COLORS.ACCENT_GOLD,
+		}
+	end
 	if pos.Z < -130 then
 		return ZONE_METAS.CITADEL
 	elseif pos.X < -155 and pos.Z <= 130 then
@@ -5643,7 +5661,7 @@ function MainHud.init(
 		if not hrp or not hrp:IsA("BasePart") or not cam then
 			return
 		end
-		local ang = ((currentDockIndex - 1) / TitanConfig.DOCK_COUNT) * math.pi * 2
+		local ang = TitanConfig.dockAngle(currentDockIndex)
 		local dockPos = Vector3.new(
 			math.cos(ang) * TitanConfig.DOCK_RADIUS,
 			TitanConfig.DOCK_HEIGHT,

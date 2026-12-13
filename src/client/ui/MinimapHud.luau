@@ -90,7 +90,7 @@ local function _findDockPos(dockIndex: number): Vector3?
 			return dockObj.Position
 		end
 	end
-	local ang = ((dockIndex - 1) / TitanConfig.DOCK_COUNT) * math.pi * 2
+	local ang = TitanConfig.dockAngle(dockIndex)
 	return Vector3.new(
 		math.cos(ang) * TitanConfig.DOCK_RADIUS,
 		TitanConfig.DOCK_HEIGHT,

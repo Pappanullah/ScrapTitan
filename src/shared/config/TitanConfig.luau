@@ -798,4 +798,9 @@ TitanConfig.CORE_CONFIG = table.freeze({
 	passiveCashPerSec = 8,
 }) :: CoreConfig
 
+-- Winkel eines Docks auf der Insel. Halbe Teilung versetzt, damit bei 270 Grad (Pier) keines steht.
+function TitanConfig.dockAngle(dockIndex: number): number
+	return ((dockIndex - 0.5) / TitanConfig.DOCK_COUNT) * math.pi * 2
+end
+
 return TitanConfig
