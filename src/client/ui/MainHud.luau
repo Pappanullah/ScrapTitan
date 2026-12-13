@@ -1059,7 +1059,11 @@ local function _initRareDropBanner(screenGui: ScreenGui): ()
 				accent = payload.color
 			end
 		end
-		_showCelebration(title, subtitle, accent)
+		local popups =
+			require(script.Parent.Parent:WaitForChild("controllers"):WaitForChild("PopupQueue"))
+		popups.push(3.2, function()
+			_showCelebration(title, subtitle, accent)
+		end)
 	end)
 
 	_bindRemoteSafe("HangarUpgradeFx", function(payload: any)
@@ -1088,7 +1092,11 @@ local function _initRareDropBanner(screenGui: ScreenGui): ()
 				accent = payload.color
 			end
 		end
-		_showCelebration(title, subtitle, accent)
+		local popups =
+			require(script.Parent.Parent:WaitForChild("controllers"):WaitForChild("PopupQueue"))
+		popups.push(3.2, function()
+			_showCelebration(title, subtitle, accent)
+		end)
 	end)
 end
 
@@ -2341,6 +2349,8 @@ local function _initServerBountyHud(screenGui: ScreenGui): ()
 	bannerLabel.Parent = banner
 
 	local bannerHideAt = 0
+	local popups =
+		require(script.Parent.Parent:WaitForChild("controllers"):WaitForChild("PopupQueue"))
 
 	local function _applyState(
 		title: string,
@@ -2366,10 +2376,12 @@ local function _initServerBountyHud(screenGui: ScreenGui): ()
 			else UiTheme.COLORS.ACCENT_GOLD
 
 		if completed then
-			bannerLabel.Text =
-				string.format("★ BOUNTY ERFÜLLT: %s (+$%d)!", title, math.floor(rewardCash))
-			bannerHideAt = os.clock() + 4.2
-			banner.Visible = true
+			popups.push(3.6, function()
+				bannerLabel.Text =
+					string.format("★ BOUNTY ERFÜLLT: %s (+$%d)!", title, math.floor(rewardCash))
+				bannerHideAt = os.clock() + 3.6
+				banner.Visible = true
+			end)
 		end
 	end
 
@@ -2642,20 +2654,18 @@ local function _initRaidMvpBanner(screenGui: ScreenGui): ()
 						local mvpName = tostring(
 							payload.mvpName or payload.name or payload.displayName or "TITAN JAEGER"
 						)
-						local dmgPct = tonumber(
-							payload.damagePercent
-								or payload.dmgPercent
-								or payload.sharePercent
-								or payload.percent
-						) or 0
-						local bonusCash = tonumber(
-							payload.bonusCash
-								or payload.cash
-								or payload.rewardCash
-								or payload.reward
-						) or 0
+						-- der Server schickt mvpDamage/totalDamage und die Praemie je Sieger
+						local total = tonumber(payload.totalDamage) or 0
+						local dmgPct = if total > 0
+							then 100 * (tonumber(payload.mvpDamage) or 0) / total
+							else 0
+						local winners = payload.winners
+						local first = if type(winners) == "table" then winners[1] else nil
+						local bonusCash = if type(first) == "table"
+							then tonumber(first.bonusCash) or 0
+							else 0
 						titleText = string.format(
-							"★ TITAN MVP: %s — %d%% DMG! +$%s",
+							"★ TITAN MVP: %s — %d%% Schaden! +$%s",
 							string.upper(mvpName),
 							math.round(dmgPct),
 							_formatCashDot(bonusCash)
@@ -2668,7 +2678,12 @@ local function _initRaidMvpBanner(screenGui: ScreenGui): ()
 							subText = payload.topSummary
 						end
 					end
-					_showMvpBanner(titleText, subText)
+					local popups = require(
+						script.Parent.Parent:WaitForChild("controllers"):WaitForChild("PopupQueue")
+					)
+					popups.push(3.9, function()
+						_showMvpBanner(titleText, subText)
+					end)
 				end)
 			)
 		end
@@ -5240,8 +5255,7 @@ function MainHud.init(
 		then
 			topSafeY = math.max(topSafeY, _finisherChainBadge.Position.Y.Offset + 30)
 		end
-		local idealBottomOffset = if coopSynergyPill.Visible then -142
-			else -102
+		local idealBottomOffset = if coopSynergyPill.Visible then -142 else -102
 		local pillHeight = 28
 		local pillTopY = guiHeight + idealBottomOffset - pillHeight
 
@@ -5406,7 +5420,8 @@ function MainHud.init(
 	local function _layoutBottomPills(): ()
 		_layoutAerialReadyPill()
 		_layoutCombatStatusPillTray()
-		local toastOffsetY = if coopSynergyPill.Visible then -172
+		local toastOffsetY = if coopSynergyPill.Visible
+			then -172
 			elseif aerialReadyPill.Visible and aerialReadyPill.AnchorPoint.X == 0.5 then -138
 			else -134
 		if combatStatusPillTray.Visible and combatStatusPillTray.AnchorPoint.X == 0.5 then

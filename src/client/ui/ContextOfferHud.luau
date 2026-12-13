@@ -172,6 +172,12 @@ local function _initOfferCard(screenGui: ScreenGui, trove: Trove.Trove): ()
 			buyBtn.Text = "KAUFEN"
 			sub.Text = payload.sub
 		end
+		-- erst zeigen, wenn die grossen Meldungen durch sind
+		local popups =
+			require(script.Parent.Parent:WaitForChild("controllers"):WaitForChild("PopupQueue"))
+		while popups.isBusy() do
+			task.wait(0.3)
+		end
 		card.Visible = true
 		token += 1
 		local myToken = token

@@ -175,3 +175,8 @@ Auftrag: `docs/AUFTRAG_GROSSAUSBAU.md`. Zweig: `overhaul-77`. Stapel: `docs/GROS
 - Tafel am Start "TEAM-ZIEL x/30 Teile"; voll: +$150 fuer alle und Goldregen, naechstes Ziel +10 (bis 80). Gilt je Server, nicht gespeichert.
 - Geprueft: Titan-Schnitte zaehlen, Belohnung und Regen ausgeloest, Tafel im Handy-Format gesehen, Kampftest ok, 0 Fehler. Nicht mit zwei Spielern.
 - Offen: beim Titan-Sieg/Kampftest stapeln sich viele Meldungen uebereinander; "TITAN MVP ... 0% DMG! +$0" pruefen.
+
+## Runde 29: Meldungen aufgeraeumt
+- PopupQueue: MVP-, Bounty-, Feier-, Banner-Meldungen nacheinander (max. 4 wartend); Angebotskarte wartet. Angriffswarnungen und kurze Toasts sofort.
+- Fehler behoben: MVP-Meldung zeigte bei jedem Titan-Sieg 0% und +$0.
+- Geprueft: MVP 100% +$750 (Testausloesung), danach Banner; Kampftest ok, Server/Client 0 Fehler, Handy-Format.

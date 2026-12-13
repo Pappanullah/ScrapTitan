@@ -252,6 +252,7 @@ Translations.PATTERNS = {
 	{ "^★ TEAM%-ZIEL GESCHAFFT! %+%$(%d+)$", "★ TEAM GOAL DONE! +$%1" },
 	{ "^(%d+)/(%d+) Teile$", "%1/%2 parts" },
 	{ "^Goldregen %+ %$(%d+)$", "Gold rain + $%1" },
+	{ "^★ TITAN MVP: (.-) — (%d+)%% Schaden! %+%$(.+)$", "★ TITAN MVP: %1 — %2%% damage! +$%3" },
 	{ "^%$(%d+) je Fund, %$(%d+) für alle$", "$%1 per find, $%2 for all" },
 	{ "^Noch (%d+) Tage$", "%1 days left" },
 	{ "^Erst (%d+) Titanen besiegen %((%d+)/(%d+)%)$", "Defeat %1 titans first (%2/%3)" },
