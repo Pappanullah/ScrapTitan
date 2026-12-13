@@ -30,6 +30,7 @@ Translations.EXACT = {
 	["SHOP"] = "SHOP",
 	["SHOP [B]"] = "SHOP [B]",
 	["RIESENRAD"] = "FERRIS WHEEL",
+	["AUSSTEIGEN"] = "GET OFF",
 	["MEHR [N]"] = "MORE [N]",
 	["Bonus: lauf los!"] = "Bonus: start moving!",
 	["⚙ SHOP"] = "⚙ SHOP",
@@ -546,6 +547,7 @@ Translations.PARTS = {
 
 -- Lua-Muster fuer Texte mit Zahlen oder Namen
 Translations.PATTERNS = {
+	{ "^Riesenrad%-Münze: %+%$(%d+)$", "Ferris wheel coin: +$%1" },
 	{ "^Tasche (%d+)/(%d+) kg$", "Bag %1/%2 kg" },
 	{ "^Tasche (%d+)/(%d+) kg · %$(.+)$", "Bag %1/%2 kg · $%3" },
 	{ "^Noch %$(%d+) bis (.+)$", "$%1 more for %2" },

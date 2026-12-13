@@ -79,11 +79,9 @@ end
 local function _sign(anchor: BasePart): ()
 	local gui = Instance.new("BillboardGui")
 	gui.Name = "FerrisSign"
-	gui.Size = UDim2.fromScale(20, 5)
-	gui.StudsOffsetWorldSpace = Vector3.new(0, 11, 0)
-	gui.MaxDistance = 130
-	-- die Gondeln wuerden es sonst dauernd verdecken
-	gui.AlwaysOnTop = true
+	gui.Size = UDim2.fromScale(16, 4)
+	gui.StudsOffsetWorldSpace = Vector3.new(0, 2.8, 0)
+	gui.MaxDistance = 220
 	gui.LightInfluence = 0
 	local label = Instance.new("TextLabel")
 	label.Size = UDim2.fromScale(1, 1)
@@ -164,11 +162,38 @@ function FerrisWheel.build(folder: Instance, top: number): ()
 		CollectionService:AddTag(gondola, "FerrisGondola")
 	end
 
+	-- Goldmuenze auf der Hoehe der obersten Gondel (FerrisRewardService)
+	local coin = Scenery.disc(
+		root,
+		"Muenze",
+		1.8,
+		0.6,
+		hubAt + up * (RADIUS - HANG + 0.5),
+		hubAt.Y + RADIUS - HANG + 0.8,
+		YELLOW
+	)
+	coin.CFrame = CFrame.lookAt(coin.Position, coin.Position + back)
+		* CFrame.Angles(0, math.rad(90), 0)
+	coin.Material = Enum.Material.Neon
+	coin.CanCollide = false
+	Scenery.spin(coin, Vector3.new(0, 90, 0))
+	CollectionService:AddTag(coin, "FerrisCoin")
+
 	-- Einstieg: flacher Steg unter dem Rad
 	local station = Scenery.disc(root, "Einstieg", 5.5, 0.8, ground, top + 0.7, YELLOW)
 	station:SetAttribute("Forward", hub.LookVector)
 	CollectionService:AddTag(station, "FerrisStation")
-	_sign(station)
+	-- Tor vor dem Steg: dort verdeckt keine Gondel das Schild
+	local gate = ground + hub.LookVector * 8
+	for _, side in { -1, 1 } do
+		local foot = gate + right * (side * 6.5)
+		_beam(root, "Torpfosten", foot, foot + up * 10, 1, RED)
+		local knob = _part(root, "Torkugel", Vector3.one * 2, CFrame.new(foot + up * 11), YELLOW)
+		knob.Shape = Enum.PartType.Ball
+	end
+	_sign(
+		_beam(root, "Torbalken", gate + up * 10 - right * 7, gate + up * 10 + right * 7, 1, WHITE)
+	)
 end
 
 return FerrisWheel

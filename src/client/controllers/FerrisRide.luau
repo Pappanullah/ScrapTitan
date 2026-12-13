@@ -7,6 +7,8 @@ local Players = game:GetService("Players")
 local RunService = game:GetService("RunService")
 local UserInputService = game:GetService("UserInputService")
 
+local UiTheme = require(script.Parent.Parent:WaitForChild("ui"):WaitForChild("UiTheme"))
+
 local FerrisRide = {}
 
 local ROUND_SECONDS = 40
@@ -18,6 +20,7 @@ local _gondola: Instance? = nil
 local _since = 0
 -- erst den Steg verlassen, bevor die naechste Fahrt beginnt
 local _mustLeave = false
+local _exitGui: ScreenGui? = nil
 
 local function _character(): (Humanoid?, BasePart?)
 	local character = _localPlayer.Character
@@ -43,10 +46,17 @@ local function _center(gondola: Instance): Vector3?
 	return if floor and floor:IsA("BasePart") then floor.Position + Vector3.new(0, 2.2, 0) else nil
 end
 
+local function _showExit(visible: boolean): ()
+	if _exitGui then
+		_exitGui.Enabled = visible
+	end
+end
+
 local function _leave(): ()
 	if not _gondola then
 		return
 	end
+	_showExit(false)
 	_gondola = nil
 	_mustLeave = true
 	local humanoid, root = _character()
@@ -62,11 +72,45 @@ local function _leave(): ()
 	end
 end
 
+-- Eigener Knopf: am Handy findet man so sicher wieder heraus
+local function _buildExit(): ()
+	local gui = Instance.new("ScreenGui")
+	gui.Name = "FerrisExitGui"
+	gui.ResetOnSpawn = false
+	gui.Enabled = false
+	local button = UiTheme.createTacticalButton(
+		gui,
+		"FerrisExit",
+		"AUSSTEIGEN",
+		UiTheme.COLORS.ACCENT_DANGER,
+		UiTheme.COLORS.TEXT_MAIN,
+		UDim2.fromOffset(150, 46),
+		UiTheme.COLORS.OUTLINE
+	)
+	button.AnchorPoint = Vector2.new(0, 0.5)
+	button.Position = UDim2.new(0, 10, 0.6, 0)
+	button.Activated:Connect(_leave)
+	gui.Parent = _localPlayer:WaitForChild("PlayerGui")
+	_exitGui = gui
+end
+
+-- Muenze oben: ausblenden, solange sie fuer mich eingesammelt ist
+local function _showCoin(): ()
+	local coin = CollectionService:GetTagged("FerrisCoin")[1]
+	if coin and coin:IsA("BasePart") then
+		coin.LocalTransparencyModifier = if _localPlayer:GetAttribute("FerrisCoinTaken")
+			then 1
+			else 0
+	end
+end
+
 local function _step(): ()
+	_showCoin()
 	local humanoid, root = _character()
 	local station = _station()
 	if not humanoid or not root or not station then
 		_gondola = nil
+		_showExit(false)
 		return
 	end
 
@@ -103,6 +147,7 @@ local function _step(): ()
 			if gap < 2.5 and at.Y - station.Position.Y < 6 then
 				_gondola = tagged
 				_since = os.clock()
+				_showExit(true)
 				return
 			end
 		end
@@ -114,6 +159,7 @@ function FerrisRide.init(): ()
 		return
 	end
 	_initialized = true
+	_buildExit()
 	RunService.Heartbeat:Connect(_step)
 	UserInputService.JumpRequest:Connect(function()
 		-- kurz warten: wer beim Einsteigen noch die Sprungtaste haelt, bleibt sitzen
