@@ -709,8 +709,35 @@ end
 local _serverKills = 0
 
 local TITAN_SCALE = 1.6
+-- jeder dritte Titan ist golden: doppeltes Geld, etwas zaeher
+local GOLDEN_EVERY = 3
+local GOLD = Color3.fromRGB(255, 198, 40)
+local GOLD_DARK = Color3.fromRGB(176, 118, 18)
+local _spawnNumber = 0
 
-function TitanSpawnerService.spawnTitan(forcedClassId: TitanConfig.TitanClassId?): ()
+local function _gild(model: Model): ()
+	for _, item in model:GetDescendants() do
+		if item:IsA("BasePart") and item.Material ~= Enum.Material.Neon then
+			local light = item.Color.R * 0.3 + item.Color.G * 0.6 + item.Color.B * 0.1
+			item.Color = GOLD_DARK:Lerp(GOLD, math.clamp(light * 1.8, 0, 1))
+			item.Material = Enum.Material.Metal
+			if item:IsA("MeshPart") then
+				item.TextureID = ""
+			end
+			local skin = item:FindFirstChildOfClass("SurfaceAppearance")
+			if skin then
+				skin:Destroy()
+			end
+		elseif item:IsA("SpecialMesh") then
+			item.TextureId = ""
+		end
+	end
+end
+
+function TitanSpawnerService.spawnTitan(
+	forcedClassId: TitanConfig.TitanClassId?,
+	forcedGolden: boolean?
+): ()
 	CoreAlarmService.stopAlarm()
 	RaidRewardService.payoutAndReset()
 	if _activeTitanModel then
@@ -721,6 +748,18 @@ function TitanSpawnerService.spawnTitan(forcedClassId: TitanConfig.TitanClassId?
 	local classDef = if forcedClassId and TitanConfig.TITAN_CLASSES[forcedClassId]
 		then TitanConfig.TITAN_CLASSES[forcedClassId]
 		else TitanConfig.pickRandomClass()
+	_spawnNumber += 1
+	local golden = forcedGolden == true
+		or (forcedClassId == nil and _spawnNumber % GOLDEN_EVERY == 0)
+	if golden then
+		local gilded = table.clone(classDef)
+		local renamed, hits = string.gsub(classDef.displayName, "Rost%-", "Gold-")
+		gilded.displayName = if hits > 0 then renamed else "Gold-" .. classDef.displayName
+		gilded.cashMultiplier = classDef.cashMultiplier * 2
+		gilded.accentColor = GOLD
+		gilded.frameColor = GOLD_DARK
+		classDef = gilded :: any
+	end
 	_currentClass = classDef
 	_currentMutator = if FeatureFlags.TITAN_MUTATORS
 		then TITAN_MUTATORS[_rng:NextInteger(1, #TITAN_MUTATORS)]
@@ -773,6 +812,7 @@ function TitanSpawnerService.spawnTitan(forcedClassId: TitanConfig.TitanClassId?
 	model:SetAttribute("IntegrityPercent", 100)
 	model:SetAttribute("AccentColor", classDef.accentColor)
 	model:SetAttribute("CoreHarvested", false)
+	model:SetAttribute("Golden", golden)
 	-- immer komplett beim Spieler, sonst richtet er die Animation mit halbem Titan ein
 	model.ModelStreamingMode = Enum.ModelStreamingMode.Persistent
 	Workspace:SetAttribute("TitanCoreExposed", false)
@@ -1117,7 +1157,7 @@ function TitanSpawnerService.spawnTitan(forcedClassId: TitanConfig.TitanClassId?
 		end
 		-- mehr Spieler, zaeherer Titan (gedaempft, die Beute wird geteilt)
 		local helpers = math.max(0, #game:GetService("Players"):GetPlayers() - 1)
-		partMaxHp = math.round(partMaxHp * (1 + 0.35 * helpers))
+		partMaxHp = math.round(partMaxHp * (1 + 0.35 * helpers) * (if golden then 1.3 else 1))
 
 		local part = Instance.new("Part")
 		part.Name = cfg.id
@@ -1286,6 +1326,14 @@ function TitanSpawnerService.spawnTitan(forcedClassId: TitanConfig.TitanClassId?
 	_corePart = core
 	_activeTitanModel = model
 	_assignCritWeakpoints()
+
+	if golden then
+		_gild(model)
+		Remotes.get("ActionFeed"):FireAllClients({
+			text = "★ GOLD-TITAN! Doppeltes Geld!",
+			color = GOLD,
+		})
+	end
 
 	-- groesser, damit er schon vom Start aus staunen laesst; Drehpunkt am Boden
 	local primary = model.PrimaryPart

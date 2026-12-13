@@ -138,3 +138,6 @@ Auftrag: `docs/AUFTRAG_GROSSAUSBAU.md`. Zweig: `overhaul-77`. Stapel: `docs/GROS
 ## Runde 20
 - Angriffswarnung als grosses Banner (SPRING / LAUF WEG), vorher unsichtbar
 - Ausweichen belohnt (+$15); Sprung zaehlt 0,4 s vor bis 0,3 s nach dem Einschlag
+
+## Runde 21
+- Gold-Titan: jeder dritte Titan ist golden (doppelte Werte, 30 Prozent mehr Leben, Banner)

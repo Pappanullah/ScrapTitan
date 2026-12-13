@@ -46,6 +46,7 @@ Translations.EXACT = {
 	["★ GOLDREGEN! Sammle die Goldzahnräder!"] = "★ GOLD RAIN! Grab the golden gears!",
 	["★ GOLDENE KRABBE im Schrotthafen!"] = "★ GOLDEN CRAB in the scrap harbour!",
 	["⚡ SPRING!"] = "⚡ JUMP!",
+	["★ GOLD-TITAN! Doppeltes Geld!"] = "★ GOLD TITAN! Double money!",
 	["⚡ LAUF WEG!"] = "⚡ RUN!",
 	["Drohnen"] = "Drones",
 	["Mehr"] = "More",
