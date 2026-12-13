@@ -88,8 +88,14 @@ local function _secrets(folder: Instance): ()
 	end
 	-- 3: offener Container, Oeffnung zeigt von der Arena weg
 	local container = H.cf(56, 0, -122, 62)
-	Bauten.container(folder, container, H.RUST_DARK, true)
-	local inside = container * CFrame.new(-6, 0.6, 0) * CFrame.Angles(0, math.pi / 2, 0)
+	local box = Bauten.container(folder, container, H.RUST_DARK, true)
+	-- ohne feste Decke: sonst klemmt die Kamera im Inneren und man sieht nur rote Waende
+	local roof = box:FindFirstChild("Roof")
+	if roof and roof:IsA("BasePart") then
+		roof.CanCollide = false
+		roof.Transparency = 0.55
+	end
+	local inside = container * CFrame.new(-4, 0.6, 0) * CFrame.Angles(0, math.pi / 2, 0)
 	_secret(folder, "hafen_3", inside)
 end
 
