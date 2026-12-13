@@ -56,3 +56,5 @@ Auftrag: `docs/AUFTRAG_GROSSAUSBAU.md`. Zweig: `overhaul-77`. Stapel: `docs/GROS
 - Naechstes: sichtbarer Schnitt und wegkrachende Teile (Punkt 5), Krake lebendiger (6), Belohnung groesser (Cash $2-6 wirkt winzig), roter enger Raum im Hafen (1)
 - 13.12. spaeter: Schnitt-Strich je Treffer, Ziel-Zeile verdeckt nichts mehr, Container ohne feste Decke, Krake hebt/senkt Arme. Wichtiger Fehler behoben: Titan war beim Beitreten starr (Streaming) -> Model Persistent + Binden nach game.Loaded.
 - Naechstes: Belohnung beim Schneiden groesser anzeigen, Weltpruefung, Foerderband/Parcours testen, zweites Gebiet mit eigenem Titan
+- 13.12. abends: klare Ziel-Saetze, Verkauf erst bei voller Tasche, kurze Beute-Meldung, Titan-Leiste nur nahe der Arena, Hafenboden dunkler. Weltpruefung Hafen (Server): sauber; Parcours 9/9 gesprungen; Foerderband traegt.
+- Offen: Runde 1 noch unter 30 Verbesserungen; zweites Gebiet mit eigenem Titan; Noten nach neuer Kritik; Handy-Bildrate; nach main uebernehmen (E4)

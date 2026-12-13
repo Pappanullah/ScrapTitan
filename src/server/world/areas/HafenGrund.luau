@@ -71,6 +71,32 @@ local function _paint(folder: Instance): ()
 	end
 end
 
+-- Betonplatten in zwei Toenen, damit der Boden keine leere Flaeche ist
+local function _plates(folder: Instance): ()
+	local light = Color3.fromRGB(152, 156, 162)
+	local dark = Color3.fromRGB(122, 127, 138)
+	local step, size = 26, 24
+	for i = -6, 6 do
+		for j = -6, 6 do
+			local x, z = i * step, j * step
+			local half = size / 2
+			local nearArena = Vector2.new(x, z + 20).Magnitude < 46 + half * 1.42
+			local onRoad = (math.abs(x) < 16 + half and z + half > 20)
+				or (math.abs(x) < 82 + half and z + half > 38 and z - half < 70)
+			if
+				(i + j) % 2 == 0
+				and not nearArena
+				and not onRoad
+				and Vector2.new(x, z).Magnitude < RADIUS - size
+			then
+				local color = if i % 2 == 0 then light else dark
+				local at = H.cf(x, -0.033, z)
+				H.part(folder, "DeckPlate", Vector3.new(size, 0.1, size), at, color, false)
+			end
+		end
+	end
+end
+
 -- Warnstreifen, Poller und Reifen-Puffer entlang der Kante
 local function _quay(folder: Instance): ()
 	local count = 60
@@ -179,6 +205,7 @@ function HafenGrund.build(parent: Instance): ()
 	folder.Parent = parent
 	_ground(folder)
 	_paint(folder)
+	_plates(folder)
 	_quay(folder)
 	_walls(folder)
 	_basin(folder)

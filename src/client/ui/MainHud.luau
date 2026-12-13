@@ -119,6 +119,20 @@ local _magneticSurgeConn: RBXScriptConnection? = nil
 local _magneticSurgePulseTween: Tween? = nil
 
 -- O43: Gekapselter Helper außerhalb MainHud.init() (schützt Luau 200-Register-Limit)
+-- Weit weg von der Arena (z.B. im Hafen) stoert die Titan-Leiste nur
+local function _hideFarFromArena(frame: GuiObject): ()
+	task.spawn(function()
+		while frame.Parent do
+			local character = Players.LocalPlayer.Character
+			local root = character and character:FindFirstChild("HumanoidRootPart")
+			if root and root:IsA("BasePart") then
+				frame.Visible = Vector2.new(root.Position.X, root.Position.Z).Magnitude < 220
+			end
+			task.wait(0.5)
+		end
+	end)
+end
+
 local function _initMagneticSurgeBanner(screenGui: ScreenGui, onLayoutNeeded: () -> ()): ()
 	if _magneticSurgeConn then
 		_magneticSurgeConn:Disconnect()
@@ -3559,6 +3573,7 @@ function MainHud.init(
 	titanFrame.BackgroundColor3 = UiTheme.COLORS.BG_DARK
 	titanFrame.BackgroundTransparency = 0.14
 	titanFrame.Parent = screenGui
+	_hideFarFromArena(titanFrame)
 	UiTheme.stylePanel(titanFrame, UiTheme.COLORS.OCHRE, 10)
 
 	local titanLabel = Instance.new("TextLabel")

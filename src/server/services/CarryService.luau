@@ -437,7 +437,7 @@ function CarryService.tryPickup(player: Player, dropId: string): boolean
 	PlayerDataService.sync(player)
 	PlayerDataService.sendToast(
 		player,
-		string.format("+%s (%dkg)", record.item.name, record.item.weight),
+		"+" .. (string.gsub(record.item.name, "%[.-%]%s*", "")),
 		Color3.fromRGB(140, 230, 255)
 	)
 

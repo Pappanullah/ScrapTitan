@@ -412,7 +412,7 @@ function TutorialController.init(): ()
 					== Enum.PreferredInput.Touch
 				then ""
 				else " [E]"
-			nextText = string.format("◆ ZIEL 1/3 (%dm) — 1. SCHNEIDE%s", dist, key)
+			nextText = string.format("◆ SCHNEIDE DEN TITAN!%s (%dm)", key, dist)
 			_setBeamEnabled(
 				true,
 				titanPos,
@@ -420,10 +420,16 @@ function TutorialController.init(): ()
 				string.format("◈ TITAN (%dm)", dist)
 			)
 		elseif step == 2 then
-			if (not carryingCore) and state and state.currentWeight <= 0 then
+			-- erst bei fast voller Tasche zum Verkauf schicken
+			if (not carryingCore) and state and state.currentWeight < state.maxWeight * 0.8 then
 				local dropPos = _findNearestDropPos(playerPos) or _findActiveTitanPos()
 				local dist = math.round((dropPos - playerPos).Magnitude)
-				nextText = string.format("◆ ZIEL 2/3 (%dm) — 2. SAMMLE LOOT/KERN", dist)
+				nextText = string.format(
+					"◆ SAMMLE SCHROTT %d/%d (%dm)",
+					math.floor(state.currentWeight),
+					math.floor(state.maxWeight),
+					dist
+				)
 				_setBeamEnabled(
 					true,
 					dropPos,
@@ -434,7 +440,7 @@ function TutorialController.init(): ()
 				local sellPos = if state then _findSellZonePos(state.dockIndex) else nil
 				if sellPos then
 					local dist = math.round((sellPos - playerPos).Magnitude)
-					nextText = string.format("◆ ZIEL 3/3 (%dm) — 3. BRING ES ZUM VERKAUF", dist)
+					nextText = string.format("◆ AB ZUM VERKAUF! (%dm)", dist)
 					_setBeamEnabled(
 						true,
 						sellPos,
@@ -442,7 +448,7 @@ function TutorialController.init(): ()
 						string.format("◈ VERKAUF (%dm)", dist)
 					)
 				else
-					nextText = "◆ ZIEL 3/3 — 3. BRING ES ZUM VERKAUF"
+					nextText = "◆ AB ZUM VERKAUF!"
 					_setBeamEnabled(false, nil, nil, nil)
 				end
 			end
