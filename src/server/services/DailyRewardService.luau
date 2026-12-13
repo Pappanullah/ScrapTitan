@@ -47,11 +47,14 @@ function DailyRewardService.init(): ()
 		session.profile.lastDailyClaimDay = today
 		session.profile.dailyStreak = nextDay
 
+		local paidCash = 0
 		if def.kind == "Cash" then
-			PlayerDataService.addCash(player, def.amount)
+			-- mit Serien-Bonus (ab Tag 3 +15 %, ab 5 +30 %, Tag 7 +50 %)
+			paidCash = DailyRewardConfig.getEffectiveCashReward(nextDay, nextDay)
+			PlayerDataService.addCash(player, paidCash)
 			AnalyticsService.logEconomySource(
 				player,
-				def.amount,
+				paidCash,
 				"DailyReward",
 				"Day" .. tostring(nextDay)
 			)
@@ -81,7 +84,9 @@ function DailyRewardService.init(): ()
 		PlayerDataService.sync(player)
 		PlayerDataService.sendToast(
 			player,
-			string.format("Tag %d: %s erhalten!", nextDay, def.title),
+			if paidCash > def.amount
+				then string.format("Tag %d: +$%d (Serien-Bonus!)", nextDay, paidCash)
+				else string.format("Tag %d: %s erhalten!", nextDay, def.title),
 			def.color
 		)
 	end)

@@ -72,11 +72,24 @@ type Crab = {
 	barFill: Frame,
 	barText: TextLabel,
 	helpers: { [number]: boolean },
+	golden: boolean,
+	shellMax: number,
+	limbMax: number,
 }
 
 local _crab: Crab? = nil
 local _folder: Folder? = nil
 local _accumulator = 0
+local _spawnCount = 0
+
+-- jede dritte Krabbe ist golden: zaeher, dafuer dreifache Praemie
+local GOLD_EVERY = 3
+local GOLD_SKIN: { [string]: Color3 } = {
+	[RED:ToHex()] = Color3.fromRGB(255, 200, 40),
+	[RED_DARK:ToHex()] = Color3.fromRGB(190, 130, 20),
+	[ORANGE:ToHex()] = Color3.fromRGB(255, 226, 90),
+	[YELLOW:ToHex()] = Color3.fromRGB(255, 250, 210),
+}
 
 local function _part(
 	parent: Instance,
@@ -429,6 +442,9 @@ local function _rootFrame(crab: Crab): CFrame
 end
 
 local function _spawn(): ()
+	_spawnCount += 1
+	local golden = _spawnCount % GOLD_EVERY == 0
+	local toughness = if golden then 1.6 else 1
 	local model = Instance.new("Model")
 	model.Name = "SchrottKrabbe"
 	model.ModelStreamingMode = Enum.ModelStreamingMode.Atomic
@@ -448,14 +464,38 @@ local function _spawn(): ()
 		table.insert(limbs, _buildClaw(model, root, side))
 	end
 	local fill, text = _buildBar(root)
+	if golden then
+		for _, desc in model:GetDescendants() do
+			if desc:IsA("BasePart") then
+				desc.Color = GOLD_SKIN[desc.Color:ToHex()] or desc.Color
+			end
+		end
+		text.TextColor3 = GOLD
+		text.Text = "★ GOLDENE KRABBE ★"
+	end
+	for _, limb in limbs do
+		limb.hp = LIMB_HP * toughness
+	end
 	model.Parent = _getFolder()
+	if _spawnCount > 1 then
+		local payload: Remotes.ActionFeedPayload = {
+			text = if golden
+				then "★ GOLDENE KRABBE im Schrotthafen!"
+				else "Die Krabbe ist zurück im Hafen!",
+			color = if golden then GOLD else ORANGE,
+		}
+		Remotes.get("ActionFeed"):FireAllClients(payload)
+	end
 
 	_crab = {
 		model = model,
 		root = root,
 		shell = shell,
 		limbs = limbs,
-		shellHp = SHELL_HP,
+		shellHp = SHELL_HP * toughness,
+		golden = golden,
+		shellMax = SHELL_HP * toughness,
+		limbMax = LIMB_HP * toughness,
 		position = HOME,
 		yaw = math.pi,
 		walkPhase = 0,
@@ -481,7 +521,7 @@ local function _limbsAlive(crab: Crab): number
 end
 
 local function _updateBar(crab: Crab): ()
-	local total = SHELL_HP + #crab.limbs * LIMB_HP
+	local total = crab.shellMax + #crab.limbs * crab.limbMax
 	local left = math.max(0, crab.shellHp)
 	for _, limb in crab.limbs do
 		left += if limb.alive then limb.hp else 0
@@ -489,7 +529,11 @@ local function _updateBar(crab: Crab): ()
 	crab.barFill.Size = UDim2.fromScale(math.clamp(left / total, 0, 1), 1)
 	local alive = _limbsAlive(crab)
 	crab.barText.Text = if alive > 0
-		then string.format("SCHROTT-KRABBE  (%d Teile)", alive)
+		then string.format(
+			"%s  (%d Teile)",
+			if crab.golden then "★ GOLD-KRABBE" else "SCHROTT-KRABBE",
+			alive
+		)
 		else "PANZER KNACKEN!"
 end
 
@@ -569,15 +613,16 @@ local function _defeat(crab: Crab): ()
 		end
 	end
 	Debris:AddItem(crab.model, 4)
+	local reward = if crab.golden then KILL_REWARD * 3 else KILL_REWARD
 	for userId in crab.helpers do
 		local player = Players:GetPlayerByUserId(userId)
 		if player then
-			PlayerDataService.addCash(player, KILL_REWARD)
+			PlayerDataService.addCash(player, reward)
 			PlayerDataService.sync(player)
 		end
 	end
 	local payload: Remotes.ActionFeedPayload = {
-		text = string.format("★ KRABBE ZERLEGT! +$%d für alle Helfer", KILL_REWARD),
+		text = string.format("★ KRABBE ZERLEGT! +$%d für alle Helfer", reward),
 		color = GOLD,
 	}
 	Remotes.get("ActionFeed"):FireAllClients(payload)
@@ -605,7 +650,7 @@ function HarbourCrabService.damage(
 			return true, true, 0
 		end
 		_updateBar(crab)
-		return true, false, math.clamp(crab.shellHp / SHELL_HP, 0, 1)
+		return true, false, math.clamp(crab.shellHp / crab.shellMax, 0, 1)
 	end
 
 	for _, limb in crab.limbs do
@@ -616,7 +661,7 @@ function HarbourCrabService.damage(
 				_detachLimb(crab, limb, player)
 			end
 			_updateBar(crab)
-			return true, detached, math.clamp(limb.hp / LIMB_HP, 0, 1)
+			return true, detached, math.clamp(limb.hp / crab.limbMax, 0, 1)
 		end
 	end
 	return false, false, 1

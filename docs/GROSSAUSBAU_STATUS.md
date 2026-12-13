@@ -63,3 +63,8 @@ Auftrag: `docs/AUFTRAG_GROSSAUSBAU.md`. Zweig: `overhaul-77`. Stapel: `docs/GROS
 - NEU: Schrott-Krabbe in der Hafen-Arena (HarbourCrabService): 6 Beine + 2 Scheren abschneidbar, dann Panzer; angekuendigter Hieb; $600 Praemie; Wiederkehr nach 90 s. Im Spiel besiegt.
 - NEU: Verkaufsstand im Hafen, Ziel-Pfeil zeigt dort auf Krabbe und Stand
 - Offen: Krabbe auf dem Handy und zu zweit ansehen; Hieb-Markierung im Bild pruefen; Balance
+
+## Runde 3 (13.12.)
+- Jede 3. Krabbe golden (zaeher, 3x Praemie, Ansage), Krabben-Geraeusche (Hieb, Sieg), Moewen ueber dem Hafen
+- Fehler behoben: Serien-Bonus der taeglichen Belohnung wurde nie ausgezahlt
+- Offen: Bildrate auf echtem Handy, 5 tote Skills, Monetization-Fehler, neue Kritikrunde mit Noten, E4 nach main
