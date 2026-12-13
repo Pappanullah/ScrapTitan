@@ -33,7 +33,7 @@ Beweisstufen A–E siehe Skill. Nummern werden nie neu vergeben.
 | M-0027 | HUD-49 | Geschenk-Uhr | Uhr steht nach 60 s Stillstand, ohne „Pause“ zu zeigen -> **„Lauf los!“** | M | behoben | B, „lauf los!“ nach 70 s, Runde 1 |
 | M-0028 | HUD-11 | Handy, Start | Geschenk-Feld liegt über dem Verkaufsschild -> **Platz ohne Verdeckung** | M | offen | B, Runde 1 |
 | M-0029 | SY-15 | HUD | Zahnrad steht für SHOP und für Einstellungen -> **Shop bekommt eigenes Bild** | M | behoben | B, Tauschzeichen, Runde 1 |
-| M-0030 | SY-15 | Skills, Sammlung, Aufgaben | Fast gleiche Blumen/Sonnen für Skills, Sammlung, Volltreffer, „Besiege Titan“ -> **vier verschiedene Formen** | M | offen | B, Runde 1 |
+| M-0030 | SY-15 | Skills, Sammlung, Aufgaben | Fast gleiche Blumen/Sonnen für Skills, Sammlung, Volltreffer, „Besiege Titan“ -> **vier verschiedene Formen** | M | behoben | Runde 6 geprüft B: Sammlung, Skills, Volltreffer haben eigene Formen |
 | M-0031 | SY-01 | HUD | Schriftzeichen ⚙ ◆ ★ als Symbole -> **Bild-Symbole (Erlaubnis E3)** | M | offen | B, Runde 1 |
 | M-0032 | KN-49 | Aufgaben | „Läuft“ sieht wie Knopf aus und tut nichts -> **flache Statuszeile** | M | behoben | B, flache Zeile, Runde 1 |
 | M-0033 | SY-22 | Stil | Farbkästen statt Vorschau des Docks -> **Bild des Docks in der Farbe** | M | offen | B, Runde 1 |
@@ -42,7 +42,7 @@ Beweisstufen A–E siehe Skill. Nummern werden nie neu vergeben.
 | M-0036 | FE-24 | Sammlung | „1/18 gefunden“, der Fund ist nicht im sichtbaren Teil -> **Gefundenes zuerst** | M | behoben | B, Runde 2 geprüft D |
 | M-0037 | SW-13 | Titan | Fällt nach 240 s um, auch wenn man mitten dabei ist, ohne Erklärung warum -> **Uhr von Anfang an sichtbar erklärt** | M | behoben | Runde 3 geprüft B: Restzeit steht im Titanbalken |
 | M-0038 | HUD-11 | Kampf | Teil-Namensschild („Fangarm 8“) liegt über der Geldkarte -> **Sperrzone** | M | offen | B, Runde 1 |
-| M-0039 | EF-10 | Schneiden | Gelber Leuchtfleck überstrahlt die eigene Figur -> **kleiner, durchsichtiger** | M | offen | B, Runde 1 |
+| M-0039 | EF-10 | Schneiden | Gelber Leuchtfleck überstrahlt die eigene Figur -> **kleiner, durchsichtiger** | M | in Arbeit | Runde 6: Umrandungen beim Schneiden ruhiger; Leuchtfleck nicht neu geprüft |
 | M-0040 | GR-20 | Vor dem Titan | Figur (blau, dunkel) hebt sich kaum ab -> **heller Umriss** | M | offen | B, Runde 1 |
 | M-0041 | HUD-03 | Kampf | Große „AB! $36“-Texte und „x10 KOMBO“ liegen auf Titan und Bildmitte -> **kleiner, zum Rand** | M | behoben | Runde 5: „AB!“ kleiner und seitlich; Kombo steht am rechten Rand |
 | M-0042 | TX-01 | Hitzebalken | „HITZE“ ohne Erklärung, was passiert -> **Bild und „gleich Pause!“** | M | widerlegt | B, Runde 2: Balken zeigt schon „LOSLASSEN!“, „GOLD +30%“, „ÜBERHITZT!“ |
@@ -136,3 +136,6 @@ Beweisstufen A–E siehe Skill. Nummern werden nie neu vergeben.
 | M-0130 | TX-21 | Sammlung | „Normal Mutation“ ist kein Deutsch -> **„Normal (1×)“** | K | behoben | D, Runde 4 |
 | M-0131 | HUD-19 | Docks | Kontostand am Dock kürzte mit K und M, die Fenster mit Tsd. und Mio. -> **überall gleich** | K | behoben | D, Runde 4 |
 | M-0132 | MO-31 | Freie Docks | Die drei blauen Klötze mitten auf dem Dock erklären sich nicht -> **als Sockel erkennbar machen** | M | behoben | Runde 5 geprüft B: Sockel tragen „KERN“ |
+| M-0133 | TX-21 | Meldungen und Stationen | Über 20 Meldungen und Aufforderungen halb oder ganz Englisch („Upgrade Carry!“, „Supply Drop“) -> **Deutsch mit englischer Übersetzung** | S | behoben | D, Runde 6 |
+| M-0134 | EF-28 | Schneiden | Strahl sprang auf Teile außerhalb des Bildes -> **sichtbare Teile zuerst** | M | behoben | D, Runde 6 |
+| M-0135 | LE-03 | PC in Studio | 39 Bilder/s beim Stehen; Schatten sind nicht die Ursache (gemessen: 38 gegen 40) -> **auf echtem Gerät messen, dann gezielt senken** | M | offen | C, Runde 6 |

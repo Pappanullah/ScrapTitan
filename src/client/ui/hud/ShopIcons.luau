@@ -115,8 +115,11 @@ DRAW.Scav_CutSpeed = DRAW.CutterPower
 DRAW.Phan_StealthDur = DRAW.MagnetRadius
 DRAW.Phan_CoreSpeed = DRAW.WalkSpeed
 DRAW.Scav_CritChance = function(box: Frame)
-	_star(box, 30, 28, 52, RED)
-	_star(box, 30, 28, 28, YELLOW)
+	-- Zielscheibe: Volltreffer
+	_shape(box, 30, 28, 50, 50, RED, 25)
+	_shape(box, 30, 28, 34, 34, WHITE, 17)
+	_shape(box, 30, 28, 18, 18, RED, 9)
+	_shape(box, 41, 17, 30, 6, YELLOW, 3, -45)
 end
 DRAW.Scav_MutationLuck = function(box: Frame)
 	_shape(box, 36, 44, 6, 22, GREEN, 3, -35)
@@ -164,7 +167,10 @@ end
 DRAW.Index = function(box: Frame)
 	_shape(box, 30, 29, 44, 48, BLUE, 8)
 	_shape(box, 12, 29, 7, 48, WHITE, 3)
-	_star(box, 33, 28, 28, YELLOW)
+	-- vier Sammelbilder, eins fehlt noch
+	for i, color in { YELLOW, GREEN, RED, DARK } do
+		_shape(box, 27 + ((i - 1) % 2) * 15, 21 + ((i - 1) // 2) * 17, 11, 13, color, 2)
+	end
 end
 DRAW.Quests = function(box: Frame)
 	_shape(box, 30, 30, 42, 50, TAN, 8)
@@ -188,8 +194,12 @@ DRAW.Style = function(box: Frame)
 	_shape(box, 16, 43, 22, 18, PINK, 9, 45)
 end
 DRAW.Skills = function(box: Frame)
-	_star(box, 30, 28, 52, YELLOW)
-	_shape(box, 30, 28, 14, 14, WHITE, 7)
+	-- kleiner Baum aus Punkten: Skillbaum
+	_shape(box, 21, 25, 6, 26, WHITE, 2, 38)
+	_shape(box, 39, 25, 6, 26, WHITE, 2, -38)
+	_shape(box, 30, 14, 22, 22, YELLOW, 11)
+	_shape(box, 13, 42, 20, 20, GREEN, 10)
+	_shape(box, 47, 42, 20, 20, BLUE, 10)
 end
 DRAW.Invite = function(box: Frame)
 	for _, friend in { { 19, BLUE }, { 41, GREEN } } do
