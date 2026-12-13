@@ -713,24 +713,56 @@ local TITAN_SCALE = 1.6
 -- jeder dritte Titan ist golden: doppeltes Geld, etwas zaeher
 local GOLDEN_EVERY = 3
 local GOLD = Color3.fromRGB(255, 198, 40)
-local GOLD_DARK = Color3.fromRGB(176, 118, 18)
+local GOLD_DARK = Color3.fromRGB(250, 146, 30)
+local GOLD_SHADOW = Color3.fromRGB(78, 44, 110)
 local _spawnNumber = 0
 
+-- Drei Toene entlang der Farbflaechen des Originals, sonst verschwimmt alles zu einem Gelb
 local function _gild(model: Model): ()
+	local parts: { BasePart } = {}
+	local shades: { [BasePart]: number } = {}
 	for _, item in model:GetDescendants() do
 		if item:IsA("BasePart") and item.Material ~= Enum.Material.Neon then
-			local light = item.Color.R * 0.3 + item.Color.G * 0.6 + item.Color.B * 0.1
-			item.Color = GOLD_DARK:Lerp(GOLD, math.clamp(light * 1.8, 0, 1))
-			item.Material = Enum.Material.Metal
-			if item:IsA("MeshPart") then
-				item.TextureID = ""
-			end
-			local skin = item:FindFirstChildOfClass("SurfaceAppearance")
-			if skin then
-				skin:Destroy()
-			end
+			table.insert(parts, item)
+			shades[item] = item.Color.R * 0.3 + item.Color.G * 0.6 + item.Color.B * 0.1
 		elseif item:IsA("SpecialMesh") then
 			item.TextureId = ""
+		end
+	end
+	-- die groessten Teile bleiben immer golden, die Toene liegen auf den Details
+	local function volume(part: BasePart): number
+		return part.Size.X * part.Size.Y * part.Size.Z
+	end
+	table.sort(parts, function(a: BasePart, b: BasePart): boolean
+		return volume(a) > volume(b)
+	end)
+	local details: { BasePart } = {}
+	for index, part in parts do
+		part.Color = GOLD
+		if index > #parts * 0.3 then
+			table.insert(details, part)
+		end
+	end
+	table.sort(details, function(a: BasePart, b: BasePart): boolean
+		return shades[a] < shades[b]
+	end)
+	for index, part in details do
+		local rank = index / #details
+		if rank <= 0.3 then
+			part.Color = GOLD_SHADOW
+		elseif rank <= 0.55 then
+			part.Color = GOLD_DARK
+		end
+	end
+	for _, part in parts do
+		part.Material = Enum.Material.Metal
+		part:SetAttribute("KeepColor", true)
+		if part:IsA("MeshPart") then
+			part.TextureID = ""
+		end
+		local skin = part:FindFirstChildOfClass("SurfaceAppearance")
+		if skin then
+			skin:Destroy()
 		end
 	end
 end

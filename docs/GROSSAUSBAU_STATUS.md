@@ -190,3 +190,8 @@ Auftrag: `docs/AUFTRAG_GROSSAUSBAU.md`. Zweig: `overhaul-77`. Stapel: `docs/GROS
 ## Runde 31: Roboter-Freund
 - Huepfender Begleiter ab 3/6/10 Goldschrauben (blau, pink, gold mit Krone), fuer alle sichtbar; je Stufe +3 Studs Magnet.
 - Geprueft: blau und gold im Handy-Format gesehen, alle 10 gesammelt, Kampftest ok, 0 Fehler. Pink nicht angesehen; mit zwei Spielern nicht geprueft.
+
+## Runde 32: Gold-Titan mit Kontrast
+- Grosse Teile Gold, Details in Kupfer und Violett (statt fast alles ein Gelb).
+- Goldschrauben-Speichern per Code geprueft (questProgress wird mitgespeichert, kein Rebirth-Reset); echter Neustart ungeprueft.
+- Geprueft: Gold-Krake am PC gesehen, Kampftest ok, 0 Fehler. Nicht in der Handy-Ansicht; andere Gold-Klassen nur per Farbwerte.
