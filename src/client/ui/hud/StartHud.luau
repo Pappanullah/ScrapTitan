@@ -152,8 +152,21 @@ local function _buildMoneyCard(screenGui: ScreenGui): ()
 
 		local ratio = math.clamp(payload.currentWeight / math.max(1, payload.maxWeight), 0, 1)
 		fill.Size = UDim2.fromScale(ratio, 1)
+		-- Beute-Wert: man sieht bei jedem Fund, dass es sich lohnt
+		local worth = 0
+		for _, item in payload.carriedItems do
+			if not item.isCore then
+				worth += item.value
+			end
+		end
 		bagText.Text = if ratio >= 1
-			then "VOLL! Ab nach Hause"
+			then "VOLL! Verkaufe $" .. _shortNumber(worth)
+			elseif worth > 0 then string.format(
+				"%d/%d kg = $%s",
+				math.floor(payload.currentWeight),
+				math.floor(payload.maxWeight),
+				_shortNumber(worth)
+			)
 			else string.format(
 				"Tasche %d / %d",
 				math.floor(payload.currentWeight),

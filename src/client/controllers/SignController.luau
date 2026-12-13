@@ -32,27 +32,66 @@ local function _isHudAt(playerGui: PlayerGui, x: number, y: number): boolean
 	return false
 end
 
-local function _isCovered(playerGui: PlayerGui, camera: Camera, sign: BillboardGui): boolean
+type Rect = { left: number, top: number, right: number, bottom: number }
+
+-- Die Pixelgroesse, mit der das Schild gebaut wurde (auf kleinen Schirmen wird sie verkleinert)
+local _baseSizes: { [BillboardGui]: UDim2 } = {}
+
+local function _fit(sign: BillboardGui, camera: Camera): ()
+	local base = _baseSizes[sign]
+	if not base then
+		base = sign.Size
+		_baseSizes[sign] = base
+	end
+	local factor = if camera.ViewportSize.Y < 500 then 0.72 else 1
+	local wanted =
+		UDim2.fromOffset(math.round(base.X.Offset * factor), math.round(base.Y.Offset * factor))
+	if sign.Size ~= wanted then
+		sign.Size = wanted
+	end
+end
+
+-- Platz des Schilds auf dem Schirm; nil, wenn es nicht zu sehen waere
+local function _screenRect(camera: Camera, sign: BillboardGui): (Rect?, number)
 	local parent = sign.Adornee or sign.Parent
 	if not parent or not parent:IsA("BasePart") then
-		return false
+		return nil, 0
 	end
 	local world = parent.Position + sign.StudsOffsetWorldSpace + sign.StudsOffset
+	local distance = (world - camera.CFrame.Position).Magnitude
+	if distance > sign.MaxDistance then
+		return nil, distance
+	end
 	local point, onScreen = camera:WorldToScreenPoint(world)
 	if not onScreen then
-		return false
+		return nil, distance
 	end
+	local halfW = sign.Size.X.Offset / 2
+	local halfH = sign.Size.Y.Offset / 2
+	return {
+		left = point.X - halfW,
+		top = point.Y - halfH,
+		right = point.X + halfW,
+		bottom = point.Y + halfH,
+	},
+		distance
+end
+
+local function _isCovered(playerGui: PlayerGui, rect: Rect): boolean
 	-- etwas Abstand, damit ein Schild die Anzeigen auch nicht beruehrt
-	local halfW = sign.Size.X.Offset / 2 + 8
-	local halfH = sign.Size.Y.Offset / 2 + 8
-	for _, dx in { -halfW, 0, halfW } do
-		for _, dy in { -halfH, halfH } do
-			if _isHudAt(playerGui, point.X + dx, point.Y + dy) then
+	local middle = (rect.left + rect.right) / 2
+	for _, x in { rect.left - 8, middle, rect.right + 8 } do
+		for _, y in { rect.top - 8, rect.bottom + 8 } do
+			if _isHudAt(playerGui, x, y) then
 				return true
 			end
 		end
 	end
 	return false
+end
+
+local function _overlaps(a: Rect, b: Rect): boolean
+	return a.left < b.right and b.left < a.right and a.top < b.bottom and b.top < a.bottom
 end
 
 local function _step(): ()
@@ -61,10 +100,41 @@ local function _step(): ()
 	if not camera or not playerGui then
 		return
 	end
+	local width = camera.ViewportSize.X
+	local visible: { { sign: BillboardGui, rect: Rect, distance: number } } = {}
 	for sign in _signs do
-		local enabled = not _isCovered(playerGui, camera, sign)
-		if sign.Enabled ~= enabled then
-			sign.Enabled = enabled
+		_fit(sign, camera)
+		local rect, distance = _screenRect(camera, sign)
+		if rect then
+			table.insert(visible, { sign = sign, rect = rect, distance = distance })
+		elseif not sign.Enabled then
+			sign.Enabled = true
+		end
+	end
+	-- das naechste Schild gewinnt, weiter entfernte weichen
+	table.sort(visible, function(a, b)
+		return a.distance < b.distance
+	end)
+	local taken: { Rect } = {}
+	for _, entry in visible do
+		local rect = entry.rect
+		local slack = (rect.right - rect.left) * 0.2
+		local enabled = rect.left > -slack
+			and rect.right < width + slack
+			and not _isCovered(playerGui, rect)
+		if enabled then
+			for _, other in taken do
+				if _overlaps(rect, other) then
+					enabled = false
+					break
+				end
+			end
+		end
+		if enabled then
+			table.insert(taken, rect)
+		end
+		if entry.sign.Enabled ~= enabled then
+			entry.sign.Enabled = enabled
 		end
 	end
 end
@@ -82,6 +152,7 @@ function SignController.init(): ()
 	CollectionService:GetInstanceAddedSignal(TAG):Connect(add)
 	CollectionService:GetInstanceRemovedSignal(TAG):Connect(function(instance: Instance)
 		_signs[instance :: any] = nil
+		_baseSizes[instance :: any] = nil
 	end)
 	for _, instance in CollectionService:GetTagged(TAG) do
 		add(instance)

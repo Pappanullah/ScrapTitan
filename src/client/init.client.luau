@@ -31,6 +31,7 @@ local AudioEngineController = require(ControllersFolder:WaitForChild("AudioEngin
 local HoverboardController = require(ControllersFolder:WaitForChild("HoverboardController"))
 local BossCinematicController = require(ControllersFolder:WaitForChild("BossCinematicController"))
 local TitanRigAnimator = require(ControllersFolder:WaitForChild("TitanRigAnimator"))
+local PlaytimeGiftHud = require(ControllersFolder:WaitForChild("PlaytimeGiftHud"))
 local DoubleJumpController =
 	require(ControllersFolder:WaitForChild("DoubleJumpController"))
 local HarbourLifeController =
@@ -64,6 +65,7 @@ BossCinematicController.init()
 TitanRigAnimator.init()
 HarbourLifeController.init()
 DoubleJumpController.init()
+PlaytimeGiftHud.init()
 BazaarHubAnimator.init()
 WorldAnimatorController.init()
 FtueGuideController.init()

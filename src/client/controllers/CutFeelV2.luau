@@ -498,7 +498,8 @@ local function _updateHud(now: number): ()
 			then COLORS.ACCENT_DANGER
 			else COLORS.ACCENT_AMBER
 		_heatStroke.Color = COLORS.OUTLINE
-		_heatText.Text = "HITZE"
+		-- zu heiss: sagen, was zu tun ist, statt nur die Farbe zu wechseln
+		_heatText.Text = if heat > RULES.GOLD_MAX then "LOSLASSEN!" else "HITZE"
 	end
 
 	local left = _comboUntil - now

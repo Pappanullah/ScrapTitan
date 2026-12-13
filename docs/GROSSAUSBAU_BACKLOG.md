@@ -262,7 +262,7 @@
 - [ ] 250. Angriffe — 3 je Titan, rote Bodenmarke 1,2 s vorher, höchstens 35 Schaden. _(Design)_
 - [ ] 251. Auftritt — je Titan 4 s Ankunft und 5 s Ende mit eigenem Klang. _(Design)_
 - [ ] 252. Erfolge — RelicCollector und SeasonTier10 erreichbar machen oder ersetzen. _(Design)_
-- [ ] 253. Spielzeit — Geschenke bei 5, 10, 20, 30, 45 Min. _(Design)_
+- [x] 253. Spielzeit — Geschenke bei 5, 10, 20, 30, 45 Min. _(Design)_
 - [ ] 254. Offline — Werkstatt sammelt 25 % Einkommen, höchstens 8 Std. _(Design)_
 - [ ] 255. Freunde — Gesten, gemeinsames Feiern 6 s, +10 % je Freund bis 30 %. _(Design)_
 - [ ] 256. Heimat — 3 Statuen und Bestenliste für Titanen, Teile, Album. _(Design)_

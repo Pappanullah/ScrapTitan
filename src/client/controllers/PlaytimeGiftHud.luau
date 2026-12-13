@@ -1,0 +1,65 @@
+--!strict
+
+-- Kleine Anzeige oben rechts: "naechstes Geschenk in 4:32". Immer ein nahes Ziel.
+
+local Players = game:GetService("Players")
+
+local PlaytimeGiftHud = {}
+
+local function _build(): (ScreenGui, TextLabel)
+	local gui = Instance.new("ScreenGui")
+	gui.Name = "PlaytimeGiftGui"
+	gui.ResetOnSpawn = false
+	gui.DisplayOrder = 2
+
+	local label = Instance.new("TextLabel")
+	label.AnchorPoint = Vector2.new(1, 0)
+	label.Position = UDim2.new(1, -12, 0, 6)
+	label.Size = UDim2.fromOffset(150, 30)
+	label.BackgroundColor3 = Color3.fromRGB(24, 31, 61)
+	label.Font = Enum.Font.FredokaOne
+	label.TextSize = 15
+	label.TextColor3 = Color3.fromRGB(255, 215, 70)
+	label.Text = ""
+	label.Visible = false
+	label.Parent = gui
+	Instance.new("UICorner", label).CornerRadius = UDim.new(0, 10)
+
+	local outline = Instance.new("UIStroke")
+	outline.Thickness = 2
+	outline.Color = Color3.fromRGB(16, 22, 46)
+	outline.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+	outline.Parent = label
+
+	gui.Parent = Players.LocalPlayer:WaitForChild("PlayerGui")
+	return gui, label
+end
+
+function PlaytimeGiftHud.init(): ()
+	local player = Players.LocalPlayer
+	local _, label = _build()
+	local left = -1
+	local readAt = os.clock()
+
+	player:GetAttributeChangedSignal("GiftSecondsLeft"):Connect(function()
+		local value = player:GetAttribute("GiftSecondsLeft")
+		left = if type(value) == "number" then value else -1
+		readAt = os.clock()
+	end)
+
+	task.spawn(function()
+		while true do
+			task.wait(0.5)
+			label.Visible = left >= 0
+			if left >= 0 then
+				local running = player:GetAttribute("GiftRunning") == true
+				-- zwischen den Server-Werten (alle 5 s) selbst weiterzaehlen
+				local elapsed = if running then math.min(5, os.clock() - readAt) else 0
+				local seconds = math.max(0, math.ceil(left - elapsed))
+				label.Text = string.format("★ Geschenk %d:%02d", seconds // 60, seconds % 60)
+			end
+		end
+	end)
+end
+
+return PlaytimeGiftHud

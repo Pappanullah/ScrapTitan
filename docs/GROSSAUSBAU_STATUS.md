@@ -76,3 +76,9 @@ Auftrag: `docs/AUFTRAG_GROSSAUSBAU.md`. Zweig: `overhaul-77`. Stapel: `docs/GROS
 - Nicht testbar: echter Kauf (Produkt-IDs sind noch 0, Studio ohne Datenspeicher)
 - Stand nach main uebernommen (E4)
 - Offen: neue Kritikrunde mit Noten, Handy-Bildrate, AFK-Spieler zaehlen beim Titan-Sieg
+
+## Runde 5
+- Spielzeit-Geschenke (5/10/20/30/45 Min, AFK zaehlt nicht) mit Countdown oben rechts
+- Welt-Schilder: am Handy kleiner, nie uebereinander oder angeschnitten
+- Geldkasten zeigt Beute-Wert; Hitze-Balken sagt "LOSLASSEN!"
+- Offen: Hitze-Hinweis nicht im Bild gesehen, abgetrennte Arme als Haufen, zweiter Gegnertyp, Handy-Bildrate
