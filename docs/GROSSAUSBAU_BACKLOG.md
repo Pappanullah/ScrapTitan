@@ -20,7 +20,7 @@
 - [ ] 14. Führung — Vom Spawn aus gibt es keinen Pfeil, kein Ziel und kein Zeichen, dass man den Titan schneiden soll (16_spawn_blick). _(Kritik)_
 - [ ] 15. Thema — Ein Schrotthafen ist nicht erkennbar, die Wirkung ist Spielwiese mit Bäumen statt Schrott, Containern und Hafen (14_oben_gesamt, 17_spawn_zurueck). _(Kritik)_
 - [ ] 16. Auftrag — "ZIEL 1/3 (100m) — 1. SCHNEIDE" bricht inhaltlich ab; stattdessen Bild vom Titan-Teil plus "Schneide den Arm!" (13_hud). _(Kind/Nörgler)_
-- [ ] 17. Führung — Nur ein dünner weißer Strich zeigt den Weg; stattdessen dicke, leuchtende Pfeile am Boden bis zum Titan (13_hud 844x390). _(Kind/Nörgler)_
+- [x] 17. Führung — Nur ein dünner weißer Strich zeigt den Weg; stattdessen dicke, leuchtende Pfeile am Boden bis zum Titan (13_hud 844x390). _(Kind/Nörgler)_
 - [ ] 18. Titan — Keine Schwachstelle und keine Schnittlinie markiert; stattdessen ein blinkendes erstes Teil mit Finger-Symbol (13_hud, titan_front). _(Kind/Nörgler)_
 - [ ] 19. Figur — Die Spielfigur ist eine fast schwarze Silhouette; stattdessen eine bunte Weste und ein Helm (13_hud alle, spawn_blick). _(Kind/Nörgler)_
 - [ ] 20. Shop-Bilder — Stärke, Tasche, Tempo und Magnet zeigen Blitz, weißes Quadrat, Pfeile und Raute; stattdessen Brenner, Rucksack, Schuh, Magnet (01_shop). _(Kind/Nörgler)_
@@ -60,7 +60,7 @@
 - [ ] 54. Unsichtbare Gatling-Ladestrahlen abstellen: beim Stagger entstehen Beams von den versteckten PitRailguns (±78) zum Titan (VFX:2316-2360, 2688). _(Code)_
 - [ ] 55. Resonanz-Beams: WBS:9176-9179 schaltet Beam.Enabled wieder ein (SalvageService:1338), sichtbar aus versteckter Welt. Nur bei NEW_ISLAND=false einschalten. _(Code)_
 - [ ] 56. Schwebende Client-Hologramme bei HUB_Z (ca. y 37, z -185, außerhalb der Insel mit Radius 165): BazaarHubAnimator:750-772, 1806-1807 baut sie auch mit Fallback-Positionen. _(Code)_
-- [ ] 57. Remotes.getEvent gibt es nicht: CompanionDroneService:329 (Drohnenstrahl CutterBeamFx) ist still tot, auf Remotes.get umstellen. _(Code)_
+- [x] 57. Remotes.getEvent gibt es nicht: CompanionDroneService:329 (Drohnenstrahl CutterBeamFx) ist still tot, auf Remotes.get umstellen. _(Code)_
 - [ ] 58. Parken nach Plan A (kleinster Weg). _(Code)_
 - [ ] 59. CutterController:336 ruft jeden Frame _findBestTarget, ohne Treffer mit GetDescendants über Titan, Wracks, Crawler, Pylone (:121-132). Teileliste cachen, 10 Hz. _(Code)_
 - [ ] 60. Weltprüfung — 751 von 2267 sichtbaren Teilen haben keine Berührungskette zum Boden (40 Objekte); Ziel 0 oder sichtbare Ursache _(Eigene)_

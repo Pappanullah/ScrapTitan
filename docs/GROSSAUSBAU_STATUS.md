@@ -89,3 +89,6 @@ Auftrag: `docs/AUFTRAG_GROSSAUSBAU.md`. Zweig: `overhaul-77`. Stapel: `docs/GROS
 
 ## Runde 7
 - Blechflitzer sieht als Maus erkennbar aus (am Handy geprueft); abgetrennte Arme kleiner
+
+## Runde 8
+- Dicke Pfeile am Boden zum naechsten Ziel (Backlog 17); Backlog 57 war schon behoben

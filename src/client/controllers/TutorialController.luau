@@ -11,6 +11,7 @@ local TitanConfig = require(Shared:WaitForChild("config"):WaitForChild("TitanCon
 local Remotes = require(Shared:WaitForChild("network"):WaitForChild("Remotes"))
 
 local FeedbackController = require(script.Parent:WaitForChild("FeedbackController"))
+local GoalArrows = require(script.Parent:WaitForChild("GoalArrows"))
 local UiTheme = require(script.Parent.Parent:WaitForChild("ui"):WaitForChild("UiTheme"))
 local FeatureFlags = require(
 	game:GetService("ReplicatedStorage")
@@ -99,6 +100,7 @@ local function _setBeamEnabled(
 		if _targetMarkerGui then
 			_targetMarkerGui.Enabled = false
 		end
+		GoalArrows.hide()
 		return
 	end
 
@@ -144,11 +146,13 @@ local function _setBeamEnabled(
 			NumberSequenceKeypoint.new(0.85, 0.1),
 			NumberSequenceKeypoint.new(1, 0.25),
 		})
-		b.Width0 = 1.4
-		b.Width1 = 1.8
+		b.Width0 = 0.3
+		b.Width1 = 0.4
 		b.Parent = Workspace
 		_beam = b
 	end
+
+	GoalArrows.show(hrp.Position, targetPos, color or Color3.fromRGB(0, 235, 255), _time)
 
 	local b = _beam :: Beam
 	b.Attachment0 = _att0
@@ -158,8 +162,8 @@ local function _setBeamEnabled(
 		b.Color = ColorSequence.new(color)
 	end
 	local pulse = 1.0 + math.sin(_time * 6) * 0.28
-	b.Width0 = 1.35 * pulse
-	b.Width1 = 1.75 * pulse
+	b.Width0 = 0.3 * pulse
+	b.Width1 = 0.4 * pulse
 end
 
 local function _findCrabPos(): Vector3?
