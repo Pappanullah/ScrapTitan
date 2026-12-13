@@ -58,7 +58,7 @@ type SessionWrapper = {
 	data: ProfileData,
 	-- false = der alte Stand wurde nie gelesen: dann wird auch nie geschrieben
 	persistent: boolean,
-	save: () -> (),
+	save: () -> boolean,
 	release: () -> (),
 }
 
@@ -374,6 +374,7 @@ local function _loadViaProfileStore(player: Player): SessionWrapper?
 		persistent = true,
 		save = function()
 			profile:Save()
+			return true
 		end,
 		release = function()
 			profile:EndSession()
@@ -428,17 +429,19 @@ local function _loadViaFallbackDataStore(player: Player): SessionWrapper
 	end
 
 	local released = false
-	local function _flush(unlock: boolean): ()
+	local function _flush(unlock: boolean): boolean
 		-- Ohne gelesenen Stand nie schreiben: sonst ueberschreibt ein leeres Profil den echten
 		if not read or released or not _fallbackStore or _apiUnavailable then
-			return
+			return false
 		end
 		if unlock then
 			released = true
 		end
 		local store = _fallbackStore :: DataStore
+		local written = false
 		local ok, err = pcall(function()
 			store:UpdateAsync(key, function(old: any)
+				written = false
 				if _isForeignLock(old, jobId) then
 					return nil
 				end
@@ -447,6 +450,7 @@ local function _loadViaFallbackDataStore(player: Player): SessionWrapper
 					record._lockJobId = jobId
 					record._lockTime = os.time()
 				end
+				written = true
 				return record
 			end)
 		end)
@@ -457,13 +461,14 @@ local function _loadViaFallbackDataStore(player: Player): SessionWrapper
 				warn(string.format("[DataService] Speichern fehlgeschlagen (%s)", tostring(err)))
 			end
 		end
+		return ok and written
 	end
 
 	return {
 		data = loadedData,
 		persistent = read,
 		save = function()
-			_flush(false)
+			return _flush(false)
 		end,
 		release = function()
 			_flush(true)
@@ -568,6 +573,19 @@ function DataService.savePlayer(player: Player): ()
 	_pendingSave[player] = nil
 	_lastSaveAt[player] = now
 	wrapper.save()
+end
+
+--- Speichert sofort und sagt, ob es wirklich geschrieben wurde (fuer Kaeufe).
+function DataService.savePlayerNow(player: Player): boolean
+	local wrapper = _sessions[player]
+	if not wrapper then
+		return false
+	end
+	_pendingSave[player] = nil
+	_lastSaveAt[player] = os.clock()
+	local written = wrapper.save()
+	-- im Studio ist der Datenspeicher oft aus: wie canPersist behandeln
+	return written or RunService:IsStudio()
 end
 
 function DataService.releasePlayer(player: Player): ()

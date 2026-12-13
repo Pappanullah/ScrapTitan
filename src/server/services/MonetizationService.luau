@@ -196,7 +196,10 @@ local function _processReceipt(receiptInfo: { [string]: any }): Enum.ProductPurc
 	local session = PlayerDataService.ensureSession(player)
 	local purchaseId = tostring(receiptInfo.PurchaseId)
 	if session.profile.processedReceipts[purchaseId] then
-		return Enum.ProductPurchaseDecision.PurchaseGranted
+		-- schon gutgeschrieben: erst bestaetigen, wenn es auch gespeichert ist
+		return if DataService.savePlayerNow(player)
+			then Enum.ProductPurchaseDecision.PurchaseGranted
+			else Enum.ProductPurchaseDecision.NotProcessedYet
 	end
 
 	-- Ohne gelesenen Spielstand waere der Kauf nach dem Verlassen weg: spaeter erneut
@@ -246,14 +249,32 @@ local function _processReceipt(receiptInfo: { [string]: any }): Enum.ProductPurc
 			Color3.fromRGB(110, 255, 145)
 		)
 	elseif productDef.grantsPass then
-		local targetUserId = _pendingGiftTarget[player]
-		local target = if targetUserId then Players:GetPlayerByUserId(targetUserId) else player
-		local recipient = target or player
+		-- nur Geschenk-Produkte gehen an andere; ein altes Ziel lenkt normale Kaeufe nicht um
+		local isGift = string.sub(key, 1, 5) == "Gift_"
+		local targetUserId = if isGift then _pendingGiftTarget[player] else nil
+		local recipient = player
+		if targetUserId then
+			local target = Players:GetPlayerByUserId(targetUserId)
+			if not target or not DataService.canPersist(target) then
+				PlayerDataService.sendToast(
+					player,
+					"Empfänger ist nicht mehr da. Wähle jemand anderen.",
+					Color3.fromRGB(255, 190, 90)
+				)
+				return Enum.ProductPurchaseDecision.NotProcessedYet
+			end
+			recipient = target
+		end
 		local recipientSession = PlayerDataService.ensureSession(recipient)
 		recipientSession.profile.ownedPasses[productDef.grantsPass] = true
-		_pendingGiftTarget[player] = nil
+		if isGift then
+			_pendingGiftTarget[player] = nil
+		end
 		PlayerDataService.sync(recipient)
-		for _, p in ipairs(Players:GetPlayers()) do
+		if recipient ~= player and not DataService.savePlayerNow(recipient) then
+			return Enum.ProductPurchaseDecision.NotProcessedYet
+		end
+		for _, p in ipairs(if isGift then Players:GetPlayers() else {}) do
 			PlayerDataService.sendToast(
 				p,
 				string.format(
@@ -268,8 +289,10 @@ local function _processReceipt(receiptInfo: { [string]: any }): Enum.ProductPurc
 	end
 
 	session.profile.processedReceipts[purchaseId] = true
-	DataService.savePlayer(player)
 	PlayerDataService.sync(player)
+	if not DataService.savePlayerNow(player) then
+		return Enum.ProductPurchaseDecision.NotProcessedYet
+	end
 	return Enum.ProductPurchaseDecision.PurchaseGranted
 end
 

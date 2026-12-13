@@ -68,3 +68,11 @@ Auftrag: `docs/AUFTRAG_GROSSAUSBAU.md`. Zweig: `overhaul-77`. Stapel: `docs/GROS
 - Jede 3. Krabbe golden (zaeher, 3x Praemie, Ansage), Krabben-Geraeusche (Hieb, Sieg), Moewen ueber dem Hafen
 - Fehler behoben: Serien-Bonus der taeglichen Belohnung wurde nie ausgezahlt
 - Offen: Bildrate auf echtem Handy, 5 tote Skills, Monetization-Fehler, neue Kritikrunde mit Noten, E4 nach main
+
+## Runde 3 (Fortsetzung)
+- 5 wirkungslose Skills ersetzt (IDs unveraendert): Doppelsprung, Beute-Sog, Boss-Jaeger, Haendler, Krabben-Praemie
+- Mehr-Fenster zeigt auch gesperrt, was man bekommt
+- Kaeufe werden erst nach gelungenem Speichern bestaetigt; Geschenk geht nie still an den Kaeufer
+- Nicht testbar: echter Kauf (Produkt-IDs sind noch 0, Studio ohne Datenspeicher)
+- Stand nach main uebernommen (E4)
+- Offen: neue Kritikrunde mit Noten, Handy-Bildrate, AFK-Spieler zaehlen beim Titan-Sieg

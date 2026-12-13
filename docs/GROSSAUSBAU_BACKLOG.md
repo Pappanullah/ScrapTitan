@@ -154,7 +154,7 @@
 - [ ] 145. Tageswechsel — 8 Min Tag, 3 Min Abend, 4 Min Nacht; nachts +25 % Seltenes. _(Design)_
 - [ ] 146. Tagesaufgaben — 3 pro Tag, je 2.000 bis 10.000 $ nach Fortschritt. _(Design)_
 - [ ] 147. Tagesgeschenk — an das Gebiet koppeln (10 Min Einkommen), Tag 7 Sammelteil; Serie pausiert statt zurückzusetzen. _(Design)_
-- [ ] 148. Tagesgeschenk — Serien-Bonus 1,15 / 1,3 / 1,5 wirklich auszahlen. _(Design)_
+- [x] 148. Tagesgeschenk — Serien-Bonus 1,15 / 1,3 / 1,5 wirklich auszahlen. _(Design)_
 - [ ] 149. Sichtbares Upgrade — erster Kauf ändert Werkzeugmodell und Strahlfarbe. _(Design)_
 - [ ] 150. Wow bei Minute 2 bis 3 — Titan stürzt, 40 Münzen, Kern fliegt zum Sockel. _(Design)_
 - [ ] 151. Zielanzeige — NextGoalPill zeigt auch Gebiet, Werkzeug und Album, nicht nur die billigste Stufe (client/ui/hud/NextGoalPill.luau). _(Design)_
@@ -304,8 +304,8 @@
 - [ ] 292. Oberfläche — Optionen: Grafik sparsam, Kamerastoss aus, Zeitlupe aus, Sprache, Ton getrennt _(Eigene)_
 - [ ] 293. Stil — Stil-Bibel schreiben: Farben je Gebiet, Fasen, Materialien, Umrissstärke, Schriftgrössen _(Eigene)_
 - [ ] 294. Stil — 10 feste Referenz-Standpunkte mit Vorher/Nachher _(Eigene)_
-- [ ] 295. Sicherheit — Kauf erst nach sicherem Speichern bestätigen (MonetizationService) _(Eigene)_
-- [ ] 296. Sicherheit — Geschenk darf nicht beim Käufer landen (MonetizationService) _(Eigene)_
+- [x] 295. Sicherheit — Kauf erst nach sicherem Speichern bestätigen (MonetizationService) _(Eigene)_
+- [x] 296. Sicherheit — Geschenk darf nicht beim Käufer landen (MonetizationService) _(Eigene)_
 - [ ] 297. Stabilität — Konsolenfehler ContentId rbxassetid 203785492 finden und abstellen _(Eigene)_
 - [ ] 298. Aussen — 5 Titelbilder, 3 Symbole, Beschreibung Deutsch und Englisch vorbereiten _(Eigene)_
 - [ ] 299. Eiswerft — Gebiet bauen: Wahrzeichen Eisbrecher, Rutschbahn, Frostnebel, 3 Geheimnisse _(Eigene)_
