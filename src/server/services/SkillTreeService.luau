@@ -106,7 +106,7 @@ function SkillTreeService.init(): ()
 		if refund <= 0 then
 			PlayerDataService.sendToast(
 				player,
-				"Keine Skills zum Zuruecksetzen vorhanden.",
+				"Keine Skills zum Zurücksetzen vorhanden.",
 				Color3.fromRGB(255, 200, 90)
 			)
 			return

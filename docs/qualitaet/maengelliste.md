@@ -105,3 +105,15 @@ Beweisstufen A–E siehe Skill. Nummern werden nie neu vergeben.
 | M-0099 | SY-04 | Mehr-Fenster | Grünes Zeichen auf grüner, gelbes auf gelber Kachel -> **heller Kreis dahinter** | K | offen | B, Runde 1 |
 | M-0100 | TX-02 | Bossbalken | „MK-I“ versteht kein Kind -> **„Stufe 1“** | K | behoben | B, „Stufe 1“, Runde 1 |
 | M-0101 | HUD-11 | Titanwechsel | Drei Meldungen stapeln sich gleichzeitig (Schild, Luftschiff-Paket, neuer Titan) und verdecken die Mitte -> **höchstens eine große Meldung** | M | offen | B, Runde 1 |
+| M-0102 | ZG-13 | Optionen | Einstellungen (Ton aus, Sprache) sind nach dem Neustart weg -> **speichern** | S | offen | D, Runde 1 |
+| M-0103 | TX-07 | Schnellreise, Tod, Katapult | ZURUECK, WAEHLE, OEFFNEN, SAEURE -> **Umlaute** | M | behoben | D, Runde 1 |
+| M-0104 | TX-04 | Englische Fassung | Reiter, Sammlung und „erst …“ halb deutsch -> **ganz englisch** | M | behoben | B, Runde 1 |
+| M-0105 | TX-03 | Textbestand | SCRAP SMELTER / BEREIT, CLEAN-CLIP, TIN SPRINTER in der deutschen Fassung -> **deutsch oder entfernen** | M | offen | D, Runde 1 |
+| M-0106 | TX-09 | Textbestand | Platzhalter „Label“ -> **Text oder entfernen** | K | offen | D, Runde 1 |
+| M-0107 | TX-20 | Spielzeit-Meldung | Meldung heißt noch „Spielzeit-Geschenk“ -> **„Spielzeit-Bonus“** | K | behoben | D, Runde 1 |
+| M-0108 | TX-25 | Aufgaben | „Noch 1 Tage“ möglich -> **„Noch 1 Tag“** | K | offen | D, Runde 1 |
+| M-0109 | TX-32 | Gießerei | „Erst Glutbrocken sammeln!“ wiederholt sich alle 2 Sekunden -> **einmal je 10 s** | K | offen | D, Runde 1 |
+| M-0110 | SY-20 | Gebiete | Gebiete ohne eigenes Zeichen -> **drei Zeichen** | K | offen | B, Runde 1 |
+| M-0111 | SY-26 | Mehr-Fenster | Neu Freigeschaltetes ohne Neu-Zeichen -> **Punkt „neu“** | K | offen | B, Runde 1 |
+| M-0112 | ZG-19 | Shop und Mehr | Keine Taste zum Öffnen -> **eigene Tasten** | K | offen | D, Runde 1 |
+| M-0113 | ST-07 | Workspace im Studio | Fremdes Beispielpaket „ReactiveUI“ liegt in der Welt -> **Nutzer entscheidet: behalten oder löschen** | K | offen | B, Runde 1 |

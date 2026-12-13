@@ -532,7 +532,7 @@ function CatapultService.init(): ()
 		{ padPos = Overhaul74Config.RETURN_PAD_POS, isReturn = true },
 		Overhaul74Config.RETURN_TARGET,
 		RETURN_ACCENT,
-		"⚡ [E] ZURUECK ZUM HUB"
+		"⚡ [E] ZURÜCK ZUR INSEL"
 	)
 	Players.PlayerRemoving:Connect(function(player: Player)
 		_cooldowns[player] = nil

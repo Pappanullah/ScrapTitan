@@ -65,7 +65,7 @@ local function _tick(player: Player): ()
 			PlayerDataService.sync(player)
 			PlayerDataService.sendToast(
 				player,
-				string.format("★ Spielzeit-Geschenk: +$%d", step.cash),
+				string.format("★ Spielzeit-Bonus: +$%d", step.cash),
 				Color3.fromRGB(255, 215, 70)
 			)
 			Workspace:SetAttribute("LastPlaytimeGift", player.UserId)

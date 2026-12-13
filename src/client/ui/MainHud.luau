@@ -1163,7 +1163,7 @@ local ZONE_METAS: { [string]: ZoneMeta } = {
 		id = "PIT",
 		name = "THE DEEP PIT // TITAN ARENA",
 		shortLabel = "◈ ARENA // DEEP PIT",
-		subtitle = "KAMPFZONE: TITAN-ZERLEGUNG & SAEURE",
+		subtitle = "KAMPFZONE: TITAN-ZERLEGUNG & SÄURE",
 		accent = UiTheme.COLORS.ACCENT_GOLD,
 	},
 }
@@ -1397,7 +1397,7 @@ local function _resolveHazardDeathInfo(payload: any): (string, Color3)
 		or string.find(lower, "saeure", 1, true)
 		or string.find(lower, "toxic", 1, true)
 	then
-		return "SAEURE-TOD", Color3.fromRGB(110, 240, 85)
+		return "SÄURE-TOD", Color3.fromRGB(110, 240, 85)
 	end
 	return "ABGRUND", UiTheme.COLORS.ACCENT_MAGENTA
 end
@@ -1454,7 +1454,7 @@ local function _initHazardDeathOverlay(screenGui: ScreenGui): ()
 	deathSub.TextSize = 12
 	deathSub.TextScaled = false
 	deathSub.TextColor3 = UiTheme.COLORS.TEXT_DIM
-	deathSub.Text = "NOTFALL-TELEPORT ZURUECK ZUM DOCK..."
+	deathSub.Text = "NOTFALL-TELEPORT ZURÜCK ZUM DOCK..."
 	deathSub.TextTruncate = Enum.TextTruncate.AtEnd
 	deathSub.ZIndex = 50
 	deathSub.Parent = card
