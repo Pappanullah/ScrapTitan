@@ -18,6 +18,11 @@ jobs:
       - name: Setup Rokit toolchain
         uses: rojo-rbx/setup-rokit@v1
 
+      - name: Install packages
+        run: |
+          wally install
+          mkdir -p Packages ServerPackages
+
       - name: Check formatting (StyLua)
         run: stylua --check src/
 
@@ -34,6 +39,8 @@ jobs:
     if: github.event_name == 'workflow_dispatch'
     needs: build-and-lint
     runs-on: ubuntu-latest
+    env:
+      RBXCLOUD_API_KEY: ${{ secrets.RBXCLOUD_API_KEY }}
 
     steps:
       - name: Checkout repository
@@ -42,11 +49,14 @@ jobs:
       - name: Setup Rokit toolchain
         uses: rojo-rbx/setup-rokit@v1
 
+      - name: Install packages
+        run: |
+          wally install
+          mkdir -p Packages ServerPackages
+
       - name: Build Roblox place file
         run: rojo build default.project.json -o ScrapTitan.rbxl
 
       - name: Publish to Roblox Staging
-        if: ${{ secrets.RBXCLOUD_API_KEY != '' }}
-        env:
-          RBXCLOUD_API_KEY: ${{ secrets.RBXCLOUD_API_KEY }}
+        if: env.RBXCLOUD_API_KEY != ''
         run: rbxcloud experience publish -u 10779612178 -p 99730574901198 -f ScrapTitan.rbxl -t saved
