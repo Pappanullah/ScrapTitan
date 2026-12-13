@@ -10,6 +10,9 @@ local Remotes = require(Shared:WaitForChild("network"):WaitForChild("Remotes"))
 
 local UiTheme = require(script.Parent.Parent:WaitForChild("UiTheme"))
 
+local ShopIcons = require(script.Parent:WaitForChild("ShopIcons"))
+local WindowKit = require(script.Parent:WaitForChild("WindowKit"))
+
 local NextGoalPill = {}
 
 -- erst ab diesem Schritt ist die Anleitung fertig
@@ -63,6 +66,26 @@ function NextGoalPill.init(screenGui: ScreenGui, openShop: () -> ()): ()
 	label.ZIndex = 13
 	label.Parent = pill
 
+	-- Bild des naechsten Kaufs links in der Leiste
+	local icons: { [string]: Frame } = {}
+	for _, entry in NAMES do
+		local holder = Instance.new("Frame")
+		holder.Name = "Icon_" .. entry.id
+		holder.AnchorPoint = Vector2.new(0, 0.5)
+		holder.Position = UDim2.new(0, 2, 0.5, 0)
+		holder.Size = UDim2.fromOffset(60, 56)
+		holder.BackgroundTransparency = 1
+		holder.BackgroundColor3 = UiTheme.COLORS.BG_PANEL
+		holder.Visible = false
+		holder.ZIndex = 13
+		holder.Parent = pill
+		Instance.new("UIScale", holder).Scale = 0.68
+		ShopIcons.draw(holder, entry.id, 0)
+		icons[entry.name] = holder
+	end
+	label.Position = UDim2.fromOffset(44, 0)
+	label.Size = UDim2.new(1, -54, 1, 0)
+
 	pill.Activated:Connect(openShop)
 
 	Remotes.get("StateSync").OnClientEvent:Connect(function(state: Remotes.PlayerStatePayload)
@@ -78,9 +101,12 @@ function NextGoalPill.init(screenGui: ScreenGui, openShop: () -> ()): ()
 			return
 		end
 		bar.Size = UDim2.fromScale(math.clamp(state.cash / math.max(1, bestCost), 0, 1), 1)
+		for name, holder in icons do
+			holder.Visible = name == bestName
+		end
 		label.Text = if state.cash >= bestCost
 			then string.format("★ Kaufe jetzt: %s", bestName)
-			else string.format("Ziel: %s — noch $%d", bestName, bestCost - state.cash)
+			else string.format("Ziel: %s — noch $%s", bestName, WindowKit.money(bestCost - state.cash))
 	end)
 end
 

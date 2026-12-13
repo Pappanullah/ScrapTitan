@@ -128,3 +128,6 @@ Auftrag: `docs/AUFTRAG_GROSSAUSBAU.md`. Zweig: `overhaul-77`. Stapel: `docs/GROS
 ## Runde 17
 - Erste Krake: Teile 3-fach statt 2-fach, je weiterem Spieler +35 Prozent
 - Offen: ganze Kampfdauer nicht gestoppt, Mehrspieler ungeprueft
+
+## Runde 18
+- Ziel-Leiste unten mit Bild des naechsten Kaufs und kurzen Zahlen

@@ -224,7 +224,7 @@ end
 
 -- Preisknopf: gruen wenn bezahlbar, sonst bleibt er farbig und der Balken zeigt wie weit man ist.
 -- grosse Preise kurz: 20 Tsd. statt 20000 (aufgerundet, damit nie zu wenig dasteht)
-local function _money(value: number): string
+function WindowKit.money(value: number): string
 	local unit, suffix = 1, ""
 	if value >= 1e6 then
 		unit, suffix = 1e6, " Mio."
@@ -261,7 +261,7 @@ function WindowKit.priceButton(parent: Instance): (TextButton, (cash: number, co
 				else UiTheme.COLORS.BG_ELEVATED
 			fill.Visible = not enough
 			fill.Size = UDim2.fromScale(math.clamp(cash / math.max(1, cost), 0, 1), 1)
-			price.Text = if enough then "$" .. _money(cost) else "noch $" .. _money(cost - cash)
+			price.Text = if enough then "$" .. WindowKit.money(cost) else "noch $" .. WindowKit.money(cost - cash)
 		end
 end
 
