@@ -35,6 +35,7 @@ local PlaytimeGiftHud = require(ControllersFolder:WaitForChild("PlaytimeGiftHud"
 local AnnounceBanner = require(ControllersFolder:WaitForChild("AnnounceBanner"))
 local DetachBurst = require(ControllersFolder:WaitForChild("DetachBurst"))
 local GoldScrewController = require(ControllersFolder:WaitForChild("GoldScrewController"))
+local AirshipController = require(ControllersFolder:WaitForChild("AirshipController"))
 local DoubleJumpController =
 	require(ControllersFolder:WaitForChild("DoubleJumpController"))
 local HarbourLifeController =
@@ -72,6 +73,7 @@ PlaytimeGiftHud.init()
 AnnounceBanner.init()
 DetachBurst.init()
 GoldScrewController.init()
+AirshipController.init()
 BazaarHubAnimator.init()
 WorldAnimatorController.init()
 FtueGuideController.init()

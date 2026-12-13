@@ -180,3 +180,9 @@ Auftrag: `docs/AUFTRAG_GROSSAUSBAU.md`. Zweig: `overhaul-77`. Stapel: `docs/GROS
 - PopupQueue: MVP-, Bounty-, Feier-, Banner-Meldungen nacheinander (max. 4 wartend); Angebotskarte wartet. Angriffswarnungen und kurze Toasts sofort.
 - Fehler behoben: MVP-Meldung zeigte bei jedem Titan-Sieg 0% und +$0.
 - Geprueft: MVP 100% +$750 (Testausloesung), danach Banner; Kampftest ok, Server/Client 0 Fehler, Handy-Format.
+
+## Runde 30: Luftschiff
+- Luftschiff "SCRAP TITAN" kreist (Radius 165, Hoehe 62, 100 s), Bahn nach Serverzeit.
+- Alle 110 s Paket am Fallschirm mit Lichtsaeule; wer hinlaeuft, oeffnet es: +$120 fuer alle im Umkreis 26.
+- Geprueft: Schiff und gelandetes Paket im Handy-Format gesehen, +$120 erhalten, Kampftest ok, 0 Fehler.
+- Offen: Fallschirm im Fall nicht im Bild; Sicht vom Startpunkt am Handy und Balance nicht geprueft.
