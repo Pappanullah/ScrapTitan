@@ -1,6 +1,7 @@
 --!strict
 
 local Players = game:GetService("Players")
+local RunService = game:GetService("RunService")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RobloxAnalytics = game:GetService("AnalyticsService")
 
@@ -120,52 +121,122 @@ function AnalyticsService.logOnboardingStep(
 	end)
 end
 
-function AnalyticsService.logEconomySource(
-	player: Player,
+type CashEvent = {
+	flow: Enum.AnalyticsEconomyFlowType,
 	amount: number,
-	transactionType: string,
-	itemSku: string
+	balance: number,
+	kind: string,
+	sku: string,
+	labelled: boolean,
+}
+
+-- Roblox verwirft zu viele Einzelmeldungen still, deshalb wird gesammelt
+local FLUSH_SECONDS = if RunService:IsStudio() then 15 else 60
+local _events: { [Player]: { CashEvent } } = {}
+
+local function _flush(player: Player): ()
+	local events = _events[player]
+	if not events then
+		return
+	end
+	_events[player] = nil
+	local sums: { [string]: CashEvent } = {}
+	for _, event in events do
+		local key = event.flow.Name .. "|" .. event.kind .. "|" .. event.sku
+		local sum = sums[key]
+		if sum then
+			sum.amount += event.amount
+			sum.balance = event.balance
+		else
+			sums[key] = event
+		end
+	end
+	for _, sum in sums do
+		if RunService:IsStudio() then
+			-- Studio-Tests zaehlt Roblox nicht mit; die Zeile zeigt, was live gemeldet wuerde
+			print(
+				string.format(
+					"[Analytics] %s %s/%s %d",
+					sum.flow.Name,
+					sum.kind,
+					sum.sku,
+					sum.amount
+				)
+			)
+		end
+		pcall(function()
+			RobloxAnalytics:LogEconomyEvent(
+				player,
+				sum.flow,
+				"Cash",
+				math.floor(sum.amount),
+				sum.balance,
+				sum.kind,
+				sum.sku
+			)
+		end)
+	end
+end
+
+-- jede Geldbewegung landet hier, damit keine Quelle vergessen werden kann
+function AnalyticsService.recordCash(
+	player: Player,
+	flow: Enum.AnalyticsEconomyFlowType,
+	amount: number,
+	balance: number,
+	source: string
 ): ()
 	if amount <= 0 then
 		return
 	end
-	local profile = DataService.getData(player)
-	local endingBalance = if profile then profile.cash else 0
-	pcall(function()
-		RobloxAnalytics:LogEconomyEvent(
-			player,
-			Enum.AnalyticsEconomyFlowType.Source,
-			"Cash",
-			math.floor(amount),
-			endingBalance,
-			transactionType,
-			itemSku
-		)
-	end)
+	local events = _events[player] or {}
+	_events[player] = events
+	table.insert(events, {
+		flow = flow,
+		amount = amount,
+		balance = balance,
+		kind = "Gameplay",
+		sku = source,
+		labelled = false,
+	})
+end
+
+-- benennt die zuletzt gebuchte Bewegung genauer (z. B. welcher Ausbau gekauft wurde)
+local function _label(
+	player: Player,
+	flow: Enum.AnalyticsEconomyFlowType,
+	kind: string,
+	sku: string
+): ()
+	local events = _events[player]
+	if not events then
+		return
+	end
+	for index = #events, 1, -1 do
+		local event = events[index]
+		if event.flow == flow and not event.labelled then
+			event.kind, event.sku, event.labelled = kind, sku, true
+			return
+		end
+	end
+end
+
+function AnalyticsService.logEconomySource(
+	player: Player,
+	_amount: number,
+	transactionType: string,
+	itemSku: string
+): ()
+	_label(player, Enum.AnalyticsEconomyFlowType.Source, transactionType, itemSku)
 end
 
 function AnalyticsService.logEconomySink(
 	player: Player,
-	amount: number,
+	_amount: number,
 	transactionType: string,
 	itemSku: string
 ): ()
-	if amount <= 0 then
-		return
-	end
-	local profile = DataService.getData(player)
-	local endingBalance = if profile then profile.cash else 0
-	pcall(function()
-		RobloxAnalytics:LogEconomyEvent(
-			player,
-			Enum.AnalyticsEconomyFlowType.Sink,
-			"Cash",
-			math.floor(amount),
-			endingBalance,
-			transactionType,
-			itemSku
-		)
-	end)
+	_label(player, Enum.AnalyticsEconomyFlowType.Sink, transactionType, itemSku)
 end
 
 function AnalyticsService.init(): ()
@@ -176,7 +247,17 @@ function AnalyticsService.init(): ()
 		end)
 	end)
 
+	task.spawn(function()
+		while true do
+			task.wait(FLUSH_SECONDS)
+			for player in _events do
+				_flush(player)
+			end
+		end
+	end)
+
 	Players.PlayerRemoving:Connect(function(player: Player)
+		_flush(player)
 		_friendCounts[player] = nil
 		local idStr = tostring(player.UserId)
 		for key in pairs(_pairCache) do

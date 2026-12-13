@@ -316,6 +316,11 @@ function PlayerDataService.getCashMultiplier(player: Player): number
 	return mult
 end
 
+-- Name des Dienstes, der gebucht hat ("...services.GoldScrewService" -> "GoldScrewService")
+local function _callerName(source: string?): string
+	return (source and string.match(source, "([%w_]+)$")) or "Unbekannt"
+end
+
 function PlayerDataService.addCash(player: Player, amount: number): ()
 	if amount <= 0 or amount ~= amount or amount == math.huge then
 		return
@@ -324,6 +329,13 @@ function PlayerDataService.addCash(player: Player, amount: number): ()
 	local rounded = math.floor(amount)
 	session.cash += rounded
 	session.profile.cash = session.cash
+	AnalyticsService.recordCash(
+		player,
+		Enum.AnalyticsEconomyFlowType.Source,
+		rounded,
+		session.cash,
+		_callerName(debug.info(2, "s"))
+	)
 end
 
 function PlayerDataService.spendCash(player: Player, amount: number): boolean
@@ -337,6 +349,13 @@ function PlayerDataService.spendCash(player: Player, amount: number): boolean
 	end
 	session.cash -= rounded
 	session.profile.cash = session.cash
+	AnalyticsService.recordCash(
+		player,
+		Enum.AnalyticsEconomyFlowType.Sink,
+		rounded,
+		session.cash,
+		_callerName(debug.info(2, "s"))
+	)
 	return true
 end
 
