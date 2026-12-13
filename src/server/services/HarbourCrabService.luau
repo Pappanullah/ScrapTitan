@@ -617,7 +617,10 @@ local function _defeat(crab: Crab): ()
 	for userId in crab.helpers do
 		local player = Players:GetPlayerByUserId(userId)
 		if player then
-			PlayerDataService.addCash(player, reward)
+			local paid = if PlayerDataService.hasSkill(player, "Tyc_Overcharge")
+				then math.floor(reward * 1.5)
+				else reward
+			PlayerDataService.addCash(player, paid)
 			PlayerDataService.sync(player)
 		end
 	end

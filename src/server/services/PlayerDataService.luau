@@ -470,6 +470,8 @@ function PlayerDataService.sync(player: Player): ()
 	if not session then
 		return
 	end
+	-- der Client braucht das fuer den zweiten Sprung
+	player:SetAttribute("SkillDoubleJump", session.profile.unlockedSkills.Phan_Cooldown == true)
 
 	-- selene: allow(manual_table_clone)
 	local upgradesPayload: { [string]: number } = {}

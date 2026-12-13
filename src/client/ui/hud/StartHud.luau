@@ -210,6 +210,10 @@ local function _buildMenus(screenGui: ScreenGui, openWindow: (string) -> ()): ()
 		local caption = WindowKit.label(btn, item.text, 22, 68, 44)
 		caption.Name = "Caption"
 		caption.TextStrokeTransparency = 0.2
+		local lockedName = WindowKit.label(btn, item.text, 22, 66, 26)
+		lockedName.Name = "LockedName"
+		lockedName.TextColor3 = item.color
+		lockedName.Visible = false
 		btn.Activated:Connect(function()
 			if _lockedBy(item.id) then
 				return
@@ -245,7 +249,12 @@ local function _buildMenus(screenGui: ScreenGui, openWindow: (string) -> ()): ()
 			local hint = _lockedBy(item.id)
 			tile.BackgroundColor3 = if hint then UiTheme.COLORS.BG_ELEVATED else item.color
 			caption.Text = hint or item.text
-			caption.TextSize = if hint then 17 else 22
+			caption.TextSize = if hint then 16 else 22
+			caption.Position = UDim2.fromOffset(6, if hint then 92 else 68)
+			caption.Size = UDim2.new(1, -12, 0, if hint then 38 else 44)
+			-- auch gesperrt steht da, was man bekommt
+			local title = tile:FindFirstChild("LockedName") :: TextLabel
+			title.Visible = hint ~= nil
 		end
 		for _, dot in dots do
 			dot.Visible = payload.dailyCanClaim == true and _unlocks.Daily == true

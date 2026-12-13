@@ -952,6 +952,15 @@ function SalvageService.init(): ()
 		if PlayerDataService.hasSkill(player, "Scav_CutSpeed") then
 			damage *= 1.15
 		end
+		if
+			PlayerDataService.hasSkill(player, "Phan_VaultBreak")
+			and (
+				targetPart:GetAttribute("IsHarbourBoss") == true
+				or targetPart:GetAttribute("IsCrawler") == true
+			)
+		then
+			damage *= 1.3
+		end
 		local skillCrit = false
 		if
 			not FeatureFlags.CUT_V2

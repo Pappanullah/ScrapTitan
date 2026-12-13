@@ -53,6 +53,9 @@ local function _findCollector(part: BasePart, weight: number): Player?
 			"MagnetRadius",
 			PlayerDataService.getUpgradeLevel(player, "MagnetRadius")
 		) + RADIUS_PER_DRONE_TIER * (if type(tier) == "number" then tier else 0)
+		if PlayerDataService.hasSkill(player, "Phan_StealthDur") then
+			radius += 8
+		end
 		if PlayerDataService.ownsPass(player, "AutoMagnet") then
 			radius += PASS_BONUS
 		end

@@ -48,7 +48,7 @@
 - [ ] 42. Sammeln — 60 Sammelteile in 6 Seltenheiten: 55/25/12/5/2,5/0,5 %. _(Design)_
 - [ ] 43. Rucksäcke — 15 sichtbare Modelle, 30 bis 3.000 kg, füllen sich in 4 Stufen. _(Design)_
 - [ ] 44. Werkstatt — Sockel von 3 auf 8 ausbaubar (5k bis 2 Mio $), von anderen besuchbar. _(Design)_
-- [ ] 45. Skills — die 5 toten Knoten ersetzen: Kettenblitz, Doppelsprung, Bombe +1, Beutesog, Schwachlinien-Sicht. _(Design)_
+- [x] 45. Skills — die 5 toten Knoten ersetzen: Kettenblitz, Doppelsprung, Bombe +1, Beutesog, Schwachlinien-Sicht. _(Design)_
 - [ ] 46. Rebirth — je Stufe 1 neue Fähigkeit (Doppelsprung, 2. Drohne, Werkzeugslot, Gleiter, Gebiet 7). _(Design)_
 - [ ] 47. Ereignisse — alle 4 Min eines: Schrottregen, Meteorit, Magnetsturm, Goldtitan, Nachtschicht, Mini-Welle (je 60 bis 90 s). _(Design)_
 - [ ] 48. Server-Ziel — "5.000 Teile schneiden", Balken sichtbar, Belohnung Ur-Titan. _(Design)_

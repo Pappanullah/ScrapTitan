@@ -193,6 +193,7 @@ local function _handleSellTouch(dock: DockSlot, hit: BasePart): ()
 		soldValue
 			* PlayerDataService.getCashMultiplier(player)
 			* WorldEventService.getActiveCashMultiplier()
+			* (if PlayerDataService.hasSkill(player, "Tyc_TurretPower") then 1.1 else 1)
 	)
 	PlayerDataService.addCash(player, finalCash)
 	AnalyticsService.logEconomySource(player, finalCash, "ScrapSale", "DockSell")
