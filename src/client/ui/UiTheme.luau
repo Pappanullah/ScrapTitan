@@ -661,6 +661,15 @@ function UiTheme.createModalShell(
 		modalToken += 1
 		local myToken = modalToken
 		if visible then
+			-- mit Controller braucht das Fenster eine sichtbare Auswahl (Inhalt entsteht erst nach dem Oeffnen)
+			task.delay(0.15, function()
+				if
+					modalToken == myToken
+					and UserInputService.PreferredInput == Enum.PreferredInput.Gamepad
+				then
+					GuiService:Select(root)
+				end
+			end)
 			backdrop.BackgroundTransparency = 1
 			backdrop.Visible = true
 			bindViewport()
@@ -683,6 +692,10 @@ function UiTheme.createModalShell(
 		else
 			if not backdrop.Visible then
 				return
+			end
+			local selected = GuiService.SelectedObject
+			if selected and selected:IsDescendantOf(root) then
+				GuiService.SelectedObject = nil
 			end
 			TweenService
 				:Create(

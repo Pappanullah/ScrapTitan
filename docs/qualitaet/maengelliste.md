@@ -44,7 +44,7 @@ Beweisstufen A–E siehe Skill. Nummern werden nie neu vergeben.
 | M-0038 | HUD-11 | Kampf | Teil-Namensschild („Fangarm 8“) liegt über der Geldkarte -> **Sperrzone** | M | offen | B, Runde 1 |
 | M-0039 | EF-10 | Schneiden | Gelber Leuchtfleck überstrahlt die eigene Figur -> **kleiner, durchsichtiger** | M | offen | B, Runde 1 |
 | M-0040 | GR-20 | Vor dem Titan | Figur (blau, dunkel) hebt sich kaum ab -> **heller Umriss** | M | offen | B, Runde 1 |
-| M-0041 | HUD-03 | Kampf | Große „AB! $36“-Texte und „x10 KOMBO“ liegen auf Titan und Bildmitte -> **kleiner, zum Rand** | M | offen | B, Runde 1 |
+| M-0041 | HUD-03 | Kampf | Große „AB! $36“-Texte und „x10 KOMBO“ liegen auf Titan und Bildmitte -> **kleiner, zum Rand** | M | behoben | Runde 5: „AB!“ kleiner und seitlich; Kombo steht am rechten Rand |
 | M-0042 | TX-01 | Hitzebalken | „HITZE“ ohne Erklärung, was passiert -> **Bild und „gleich Pause!“** | M | widerlegt | B, Runde 2: Balken zeigt schon „LOSLASSEN!“, „GOLD +30%“, „ÜBERHITZT!“ |
 | M-0043 | ZG-01 | Handy, Mehr-Fenster | Hinweise auf den Kacheln etwa 10 Pixel hoch -> **mindestens 14** | M | behoben | B, Runde 2 geprüft B |
 | M-0044 | EM-44 | Start | Bossbalken verdeckt den Kopf des Titanen -> **Balken schmaler oder Kamera tiefer** | M | offen | B, Runde 1 |
@@ -59,22 +59,22 @@ Beweisstufen A–E siehe Skill. Nummern werden nie neu vergeben.
 | M-0053 | MO-03 | Wiese | Blaue, rosa und weiße Eier als Deko, wirken wie Platzhalter -> **Blumen oder Schrauben** | M | behoben | B, Blumen mit Stiel, Runde 1 |
 | M-0054 | MO-01 | Wiese | Hügel sind glatte grüne Halbkugeln -> **Büsche, Steine darauf** | M | offen | B, Runde 1 |
 | M-0055 | MO-26 | Wiese | Überall derselbe Baum -> **drei Baumarten** | M | behoben | B, Runde 2 geprüft B |
-| M-0056 | MO-01 | Docks | Leere Docks sind graublaue Platten mit Würfeln -> **gestaltete Werkstatt** | M | offen | B, Runde 1 |
+| M-0056 | MO-01 | Docks | Leere Docks sind graublaue Platten mit Würfeln -> **gestaltete Werkstatt** | M | behoben | Runde 4: freie Docks sind Werkstätten |
 | M-0057 | WE-11 | Dockring | 12 gleiche Docks im Kreis -> **Farbe und Aufbau je Dock** | M | behoben | B, Runde 2 geprüft B |
-| M-0058 | EF-28 | Schneiden | Gelber Strahl kommt von außerhalb des Bildes, nicht sichtbar vom Werkzeug -> **beginnt am Werkzeug** | M | offen | B, Runde 1 |
-| M-0059 | GR-07 | Verkaufsstand | Grellweiße Leuchtflecken an Lampen und Dach -> **Leuchten dämpfen** | M | offen | B, Runde 1 |
-| M-0060 | GR-07 | Verkaufsstand | Verkaufswanne leuchtet grün-cyan, Figur geht darin unter -> **matter** | M | offen | B, Runde 1 |
+| M-0058 | EF-28 | Schneiden | Gelber Strahl kommt von außerhalb des Bildes, nicht sichtbar vom Werkzeug -> **beginnt am Werkzeug** | M | in Arbeit | Runde 5: 497-m-Wegweiser auf 150 Studs begrenzt; rote und gelbe Linien beim Schneiden noch offen |
+| M-0059 | GR-07 | Verkaufsstand | Grellweiße Leuchtflecken an Lampen und Dach -> **Leuchten dämpfen** | M | behoben | Runde 5 geprüft B: Lampen glatt, Dach dunkler |
+| M-0060 | GR-07 | Verkaufsstand | Verkaufswanne leuchtet grün-cyan, Figur geht darin unter -> **matter** | M | behoben | Runde 5 geprüft B: Wanne dunkler |
 | M-0061 | WE-30 | Verkaufsstand | Kamera hängt im Dach und in den Pfosten -> **Dach höher, Pfosten durchsichtig** | M | offen | B, Runde 1 |
 | M-0062 | TX-29 | Schrotthafen | Ortsschild „Hafenkran“ wird vom Laternenpfahl zerschnitten -> **Schild vor den Pfahl** | M | behoben | B, Runde 2 geprüft B |
 | M-0063 | EM-42 | Nach erstem Verkauf | „KAUF EIN UPGRADE IM SHOP“ ohne Pfeil auf den SHOP-Knopf -> **Knopf blinkt mit Pfeil** | M | behoben | B, „HIER!“-Blase statt Pfeil, Runde 1 |
 | M-0064 | HUD-24 | HUD | Vier verschiedene Feldstile (Geld, Ziel, Geschenk, Hitze) -> **ein Stil** | M | offen | B, Runde 1 |
-| M-0065 | EM-22 | Schneiden-Knopf | Nur Wort, kein Bild -> **Sägenbild** | M | offen | B, Runde 1 |
+| M-0065 | EM-22 | Schneiden-Knopf | Nur Wort, kein Bild -> **Sägenbild** | M | behoben | Runde 5 geprüft B: Sägenbild, PC und Handy-Ansicht |
 | M-0066 | TX-08 | Docks | 48 Aufforderungen „Sockel (Leer)“, „Bonus-Sockel 4 (Tycoon-Skill)“ -> **erst zeigen, wenn man einen Kern trägt** | M | behoben | Runde 3 geprüft B: leere Sockel fragen nur mit Kern |
 | M-0067 | HUD-29 | Mehr-Fenster | „Freunde“ ist rot wie Gefahr/Schließen -> **andere Farbe** | M | behoben | B, blau, Runde 1 |
 | M-0068 | FE-10 | Code-Reiter, Neustart | Sieht wie ein Formular aus, viel leere Fläche -> **Bild und große Belohnung** | M | offen | B, Runde 1 |
 | M-0069 | TO-14 | Musik | Nur zwei Musikstücke (ruhig/Kampf), keine je Gebiet -> **je Gebiet eines** | M | offen | D, Runde 1 |
 | M-0070 | SG-33 | Gamepad | Schneiden nur auf Taste E/R und Knopf, keine Gamepad-Taste -> **R2** | M | behoben | B, R2 reagiert; echtes Gamepad ungeprüft, Runde 1 |
-| M-0071 | ZG-21 | Gamepad | Keine Auswahl-Steuerung für Fenster -> **sichtbare Auswahl** | M | offen | D, Runde 1 |
+| M-0071 | ZG-21 | Gamepad | Keine Auswahl-Steuerung für Fenster -> **sichtbare Auswahl** | M | in Arbeit | Runde 5: Fenster wählen mit Controller selbst aus; nur Code, kein Controller vorhanden |
 | M-0072 | LE-03 | PC in Studio | 44 Bilder/s beim Stehen am Verkauf (6196 Teile, 93 Billboard-, 77 Flächenschilder, 47 Lichter) -> **mindestens 60** | M | offen | C, Runde 1 |
 | M-0073 | WI-01 | Wirtschaft | Keine gemessene Tabelle $/Minute trotz Regen, Schmelze, Team-Ziel, Paketen, Schrauben -> **messen** | M | offen | D, Runde 1 |
 | M-0074 | TX-01 | Shop | „16 » 18 Laufen“, „16 » 19 Reichweite“ sagen einem Kind nichts -> **Balken oder „schneller!“** | M | behoben | Runde 4 geprüft B: Tempo zeigt Prozent, Einheiten in Klartext |
@@ -135,4 +135,4 @@ Beweisstufen A–E siehe Skill. Nummern werden nie neu vergeben.
 | M-0129 | MO-30 | Freie Docks | Elf freie Docks sind fast leere farbige Platten -> **Werkstatt mit Kran, Kisten oder Roboter** | M | behoben | B, Runde 4 |
 | M-0130 | TX-21 | Sammlung | „Normal Mutation“ ist kein Deutsch -> **„Normal (1×)“** | K | behoben | D, Runde 4 |
 | M-0131 | HUD-19 | Docks | Kontostand am Dock kürzte mit K und M, die Fenster mit Tsd. und Mio. -> **überall gleich** | K | behoben | D, Runde 4 |
-| M-0132 | MO-31 | Freie Docks | Die drei blauen Klötze mitten auf dem Dock erklären sich nicht -> **als Sockel erkennbar machen** | M | offen | B, Runde 4 |
+| M-0132 | MO-31 | Freie Docks | Die drei blauen Klötze mitten auf dem Dock erklären sich nicht -> **als Sockel erkennbar machen** | M | behoben | Runde 5 geprüft B: Sockel tragen „KERN“ |

@@ -154,7 +154,8 @@ local function _buildClouds(island: Folder): ()
 	for i = 1, 16 do
 		local angle = (i / 16) * math.pi * 2 + rng:NextNumber(-0.1, 0.1)
 		local high = i % 4 == 0
-		local distance = RADIUS + (if high then rng:NextNumber(230, 320) else rng:NextNumber(40, 190))
+		local distance = RADIUS
+			+ (if high then rng:NextNumber(230, 320) else rng:NextNumber(40, 190))
 		local y = if high then rng:NextNumber(70, 130) else rng:NextNumber(-75, -35)
 		local pos = Vector3.new(math.cos(angle) * distance, y, math.sin(angle) * distance)
 		Scenery.cloud(island, pos, rng:NextNumber(0.9, 1.7), rng)
@@ -168,7 +169,8 @@ local function _buildFunnel(island: Folder, onSellTouch: (BasePart) -> ()): ()
 		local turn = base * CFrame.Angles(0, side * math.pi / 2, 0)
 		-- niedrig halten: die Figur soll beim Verkaufen zu sehen sein
 		local wallCf = turn * CFrame.new(0, 2, -5.6) * CFrame.Angles(math.rad(-28), 0, 0)
-		Kit.part(island, "FunnelWall", Vector3.new(11, 2.6, 1.2), wallCf, MONEY).CanCollide = false
+		Kit.part(island, "FunnelWall", Vector3.new(11, 2.6, 1.2), wallCf, MONEY:Lerp(OUTLINE, 0.25)).CanCollide =
+			false
 		local rimCf = turn * CFrame.new(0, 3.1, -6.3)
 		Kit.part(island, "FunnelRim", Vector3.new(14.8, 1.2, 1.2), rimCf, PATH).CanCollide = false
 	end

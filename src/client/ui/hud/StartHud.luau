@@ -424,6 +424,23 @@ local function _buildMenus(screenGui: ScreenGui, openWindow: (string) -> ()): ()
 		cut.Position = if touch then UDim2.new(1, -174, 1, -170) else UDim2.new(1, -174, 1, -82)
 		cut.Text = if touch then "SCHNEIDEN" else "SCHNEIDEN [E]"
 		cut.TextSize = 19
+		-- Bild links, Wort rechts: auch ohne Lesen klar
+		if not cut:FindFirstChild("SawIcon") then
+			local holder = Instance.new("Frame")
+			holder.Name = "SawIcon"
+			holder.BackgroundTransparency = 1
+			holder.AnchorPoint = Vector2.new(0, 0.5)
+			holder.Position = UDim2.new(0, -42, 0.5, 0)
+			holder.Size = UDim2.fromOffset(60, 56)
+			holder.Parent = cut
+			local scale = Instance.new("UIScale")
+			scale.Scale = 0.6
+			scale.Parent = holder
+			ShopIcons.draw(holder, "CutterPower", 0)
+			local padding = Instance.new("UIPadding")
+			padding.PaddingLeft = UDim.new(0, 34)
+			padding.Parent = cut
+		end
 	end
 end
 

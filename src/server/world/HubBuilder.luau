@@ -800,7 +800,10 @@ function HubBuilder.buildSellShop(island: Folder, center: Vector3, top: number):
 	for _, x in { -10, 10 } do
 		for _, z in { -10, 10 } do
 			box("Post", Vector3.new(1.1, 12.4, 1.1), CFrame.new(x, 6.2, z), Kit.WOOD, true)
-			_lamp(folder, "PostLamp", 1.2, cf * CFrame.new(x * 1.09, 11.2, z * 1.09), GLOW)
+			-- glatt statt leuchtend: die Neonkugeln blendeten beim Verkaufen
+			local lamp =
+				_lamp(folder, "PostLamp", 1, cf * CFrame.new(x * 1.09, 11.2, z * 1.09), GLOW)
+			lamp.Material = Enum.Material.SmoothPlastic
 		end
 	end
 
@@ -810,7 +813,7 @@ function HubBuilder.buildSellShop(island: Folder, center: Vector3, top: number):
 	local angle = math.atan(rise / half)
 	for i = 1, 8 do
 		local x = -half + (i - 0.5) * half / 4
-		local color = if i % 2 == 0 then Kit.LIGHT else Kit.MONEY
+		local color = if i % 2 == 0 then Kit.LIGHT else Kit.MONEY:Lerp(Color3.new(0, 0, 0), 0.2)
 		for _, side in { -1, 1 } do
 			box(
 				"Awning",

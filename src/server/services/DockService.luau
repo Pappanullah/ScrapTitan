@@ -947,6 +947,26 @@ local function _buildArena(): ()
 			pedestal.Transparency = if s <= TitanConfig.SOCKET_COUNT then 0 else 0.72
 			pedestal.Parent = dockModel
 
+			-- von oben lesbar: hier kommt ein Kern hin
+			if s <= TitanConfig.SOCKET_COUNT then
+				local top = Instance.new("SurfaceGui")
+				top.Face = Enum.NormalId.Top
+				top.SizingMode = Enum.SurfaceGuiSizingMode.PixelsPerStud
+				top.PixelsPerStud = 40
+				top.LightInfluence = 0
+				top.Parent = pedestal
+				local mark = Instance.new("TextLabel")
+				mark.Size = UDim2.fromScale(1, 1)
+				mark.BackgroundTransparency = 1
+				mark.Font = Enum.Font.FredokaOne
+				mark.Text = "◈\nKERN"
+				mark.TextColor3 = Color3.fromRGB(150, 245, 255)
+				mark.TextStrokeTransparency = 0
+				mark.TextScaled = true
+				mark.Rotation = -90 -- so steht das Wort von der Inselmitte aus aufrecht
+				mark.Parent = top
+			end
+
 			local prompt = Instance.new("ProximityPrompt")
 			prompt.Name = "SocketPrompt"
 			prompt:SetAttribute("EmptySocket", true)

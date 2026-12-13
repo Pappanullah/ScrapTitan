@@ -72,6 +72,10 @@ local function _popup(position: Vector3, value: number): ()
 	end
 	local view = camera.ViewportSize
 	local x = math.clamp(point.X / view.X, 0.22, 0.78)
+	-- die Bildmitte gehoert der Figur und dem Titan: der Text rueckt zur Seite
+	if x > 0.34 and x < 0.66 then
+		x = if x < 0.5 then 0.34 else 0.66
+	end
 	-- gleichzeitige Meldungen untereinander statt aufeinander
 	local y = math.clamp(point.Y / view.Y, 0.34, 0.5) + (_popups % 3) * 0.11
 	_popups += 1
@@ -92,12 +96,12 @@ local function _popup(position: Vector3, value: number): ()
 	label.Size = UDim2.fromOffset(200, 48)
 	label.BackgroundTransparency = 1
 	label.Font = Enum.Font.FredokaOne
-	label.TextSize = 36
+	label.TextSize = 26
 	label.TextColor3 = GOLD
 	label.Text = string.format("AB! $%d", value)
 	label.Parent = gui
 	local stroke = Instance.new("UIStroke")
-	stroke.Thickness = 4
+	stroke.Thickness = 3
 	stroke.Color = OUTLINE
 	stroke.Parent = label
 

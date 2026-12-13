@@ -412,6 +412,10 @@ function FtueGuideController.init(): ()
 			_refreshElapsed = 0
 			local step, targetPart = _resolveGoldenPathTarget(hrp.Position)
 			_cachedStep = step
+			-- weit entfernte Ziele (Schmelze, Abholstation) zogen eine Linie quer ueber die Insel
+			if targetPart and (targetPart.Position - hrp.Position).Magnitude > 150 then
+				targetPart = nil
+			end
 			_cachedTargetPart = targetPart
 		end
 
