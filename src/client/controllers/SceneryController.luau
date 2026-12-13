@@ -99,6 +99,10 @@ local function _track(tag: string, list: List): ()
 end
 
 local function _due(entry: Entry, eye: CFrame, slow: number): boolean
+	-- grosse Kreisfahrten: die Mitte sagt nichts darueber, ob man das Teil sieht
+	if entry.target:GetAttribute("AlwaysMove") == true then
+		return (_frame + entry.slot) % slow == 0
+	end
 	local offset = entry.base.Position - eye.Position
 	local distance = offset.Magnitude
 	-- hinter der Kamera und nicht direkt nebenan: nicht zu sehen

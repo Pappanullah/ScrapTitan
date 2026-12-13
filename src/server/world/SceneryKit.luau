@@ -5,6 +5,7 @@
 local CollectionService = game:GetService("CollectionService")
 
 local Kit = require(script.Parent:WaitForChild("StationKit"))
+local Kenney = require(script.Parent:WaitForChild("KenneyProps"))
 
 local SceneryKit = {}
 
@@ -175,7 +176,48 @@ local BLOSSOM = Color3.fromRGB(255, 140, 185)
 local AUTUMN = Color3.fromRGB(255, 160, 50)
 
 -- kind 1 = rund, 2 = Tanne, 3 = Busch, 4 = Bluetenbaum (rosa oder orange)
+local ROUND_TREES = { "nature_tree_oak", "nature_tree_default", "nature_tree_detailed" }
+
+local function _meshTree(folder: Instance, at: Vector3, scale: number, kind: number): boolean
+	-- feste Drehung je Standort, damit nicht alle gleich stehen
+	local base = CFrame.new(at) * CFrame.Angles(0, math.rad((at.X * 13 + at.Z * 7) % 360), 0)
+	local name = ROUND_TREES[kind % #ROUND_TREES + 1]
+	local height = 13 * scale
+	local tint: Color3? = nil
+	if kind % 4 == 2 then
+		name = if kind % 8 == 2 then "nature_tree_pineRoundA" else "nature_tree_pineRoundC"
+		height = 14 * scale
+	elseif kind % 4 == 3 then
+		name = "nature_plant_bushDetailed"
+		height = 3.4 * scale
+	elseif kind % 4 == 0 then
+		name = "nature_tree_fat"
+		tint = if kind % 8 == 0 then BLOSSOM else AUTUMN
+		height = 11 * scale
+	end
+	local placed = Kenney.place(folder, name, base, { height = height, tint = tint })
+	if not placed then
+		return false
+	end
+	if kind % 4 ~= 3 then
+		-- die Modelle selbst sind durchlaessig, nur der Stamm haelt auf
+		local trunk = SceneryKit.deco(
+			placed,
+			"TrunkBlock",
+			Vector3.new(1.6 * scale, 5 * scale, 1.6 * scale),
+			CFrame.new(at + Vector3.new(0, 2.5 * scale, 0)),
+			TRUNK
+		)
+		trunk.Transparency = 1
+		trunk.CastShadow = false
+	end
+	return true
+end
+
 function SceneryKit.tree(folder: Instance, at: Vector3, scale: number, kind: number): ()
+	if _meshTree(folder, at, scale, kind) then
+		return
+	end
 	if kind % 4 == 1 then
 		_roundTree(folder, at, scale)
 	elseif kind % 4 == 2 then
@@ -187,7 +229,16 @@ function SceneryKit.tree(folder: Instance, at: Vector3, scale: number, kind: num
 	end
 end
 
+local ROCKS = { "nature_rock_largeA", "nature_rock_largeC", "nature_rock_tallB" }
+
 function SceneryKit.rock(folder: Instance, at: Vector3, scale: number, rng: Random): ()
+	local turn = CFrame.new(at - Vector3.new(0, 0.3 * scale, 0))
+		* CFrame.Angles(0, rng:NextNumber(0, math.pi * 2), 0)
+	local name = ROCKS[rng:NextInteger(1, #ROCKS)]
+	local width = if name == "nature_rock_tallB" then 4.6 * scale else 6.6 * scale
+	if Kenney.place(folder, name, turn, { length = width, solid = true }) then
+		return
+	end
 	for i = 1, 3 do
 		local size = Vector3.new(
 			rng:NextNumber(2.6, 4.4),

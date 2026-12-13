@@ -3,6 +3,7 @@
 
 local Scenery = require(script.Parent.Parent:WaitForChild("SceneryKit"))
 local H = require(script.Parent:WaitForChild("HafenKit"))
+local Kenney = require(script.Parent.Parent:WaitForChild("KenneyProps"))
 
 local HafenKram = {}
 
@@ -23,6 +24,16 @@ end
 
 local function _barrels(folder: Instance, cf: CFrame, color: Color3): ()
 	local model = _prop(folder, "Faesser", cf)
+	local meshes = 0
+	for _, spot in { { 0, 0 }, { 3.5, 0.6 }, { 1.2, 3.5 } } do
+		local base = cf * CFrame.new(spot[1], 0, spot[2])
+		if Kenney.place(model, "pirate_barrel", base, { height = 4, solid = true }) then
+			meshes += 1
+		end
+	end
+	if meshes > 0 then
+		return
+	end
 	for i, spot in { { 0, 0 }, { 3.5, 0.6 }, { 1.2, 3.5 } } do
 		local foot = _point(cf, spot[1], 0, spot[2])
 		H.post(model, "Barrel", foot, 4, 3, if i == 2 then H.YELLOW else color, true)
@@ -33,7 +44,17 @@ local function _barrels(folder: Instance, cf: CFrame, color: Color3): ()
 end
 
 local function _crates(folder: Instance, cf: CFrame, color: Color3): ()
-	local _, build = _prop(folder, "Kisten", cf)
+	local model, build = _prop(folder, "Kisten", cf)
+	local meshes = 0
+	for _, spot in { { 0, 0, 0, 4 }, { 4.5, 0, 0.6, 3.4 }, { 0.5, 4, 0, 2.8 } } do
+		local base = cf * CFrame.new(spot[1], spot[2], spot[3])
+		if Kenney.place(model, "pirate_crate", base, { height = spot[4], solid = true }) then
+			meshes += 1
+		end
+	end
+	if meshes > 0 then
+		return
+	end
 	for _, spot in { { 0, 2, 0, 4 }, { 4.5, 1.7, 0.6, 3.4 }, { 0.5, 5.4, 0, 2.8 } } do
 		local size = spot[4]
 		local at = CFrame.new(spot[1], spot[2], spot[3])
@@ -318,6 +339,28 @@ local function _cargoNet(folder: Instance, cf: CFrame): ()
 	Scenery.swing(load, Vector3.new(0, 0, 9), 4)
 end
 
+-- Fertige Modelle als Blickfaenge: Werkhof, Ladezone und eine versteckte Truhe
+local function _models(folder: Instance): ()
+	local c = H.cf
+	for _, spot in
+		{
+			{ "factory_robot_arm_a", c(-72, 0, 72, 40), 16 },
+			{ "factory_machine", c(-48, 0, 48, 90), 9 },
+			{ "factory_hopper_round", c(48, 0, 72, 0), 12 },
+			{ "factory_piston_round", c(72, 0, 48, 0), 10 },
+			{ "factory_crane", c(72, 0, -72, -60), 20 },
+			{ "factory_scanner_high", c(-24, 0, -72, 90), 12 },
+			{ "watercraft_cargo_pile_a", c(48, 0, -48, 25), 8 },
+			{ "watercraft_cargo_pile_a", c(-96, 0, -24, -35), 7 },
+			{ "pirate_chest", c(-120, 0, -52, 35), 3.4 },
+			{ "pirate_tower_complete_small", c(118, 0, -64, 0), 30 },
+		}
+	do
+		local name = spot[1] :: string
+		Kenney.place(folder, name, spot[2] :: CFrame, { height = spot[3] :: number, solid = true })
+	end
+end
+
 function HafenKram.build(parent: Instance): ()
 	local folder = Instance.new("Folder")
 	folder.Name = "Kram"
@@ -394,6 +437,7 @@ function HafenKram.build(parent: Instance): ()
 	_flag(folder, c(128, 0, -46, 0), H.YELLOW, 0.8)
 	_cargoNet(folder, c(46, 0, 96, 30))
 	_cargoNet(folder, c(-108, 0, -26, 90))
+	_models(folder)
 end
 
 return HafenKram

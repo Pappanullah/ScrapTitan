@@ -3,10 +3,13 @@
 
 local Scenery = require(script.Parent.Parent:WaitForChild("SceneryKit"))
 local H = require(script.Parent:WaitForChild("HafenKit"))
+local Kenney = require(script.Parent.Parent:WaitForChild("KenneyProps"))
 
 local HafenSee = {}
 
 local WATER_Y = -3 -- Wasserspiegel relativ zum Deck
+-- Schiffsmodelle liegen mit der Laengsachse auf Z, die Liegeplaetze auf X
+local ALONG = CFrame.Angles(0, math.pi / 2, 0)
 
 -- Liegeplatz im Becken; lokales X laeuft parallel zur Kaikante
 local function _berth(degrees: number, radius: number): CFrame
@@ -53,6 +56,12 @@ end
 local function _freighter(folder: Instance): ()
 	local cf = _berth(270, 167)
 	local ship = H.model(folder, "Frachter", cf)
+	local base = cf * CFrame.new(0, -1, 0) * ALONG
+	if Kenney.place(ship, "watercraft_ship_cargo_a", base, { length = 58 }) then
+		_smoke(ship, (cf * CFrame.new(-20, 24, 0)).Position)
+		Scenery.bob(ship, 0.5, 7)
+		return
+	end
 	_hull(ship, cf, 48, 17, H.RED)
 	local build = H.builder(ship, cf)
 	build("Bridge", Vector3.new(10, 9, 12), CFrame.new(-16, 10.5, 0), H.WHITE, false)
@@ -75,6 +84,12 @@ end
 local function _tug(folder: Instance, degrees: number, color: Color3, seconds: number): ()
 	local cf = _berth(degrees, 165)
 	local ship = H.model(folder, "Schlepper", cf)
+	local base = cf * CFrame.new(0, -1.2, 0) * ALONG
+	if Kenney.place(ship, "watercraft_boat_tug_a", base, { length = 27 }) then
+		_smoke(ship, (cf * CFrame.new(-6, 15, 0)).Position)
+		Scenery.bob(ship, 0.45, seconds)
+		return
+	end
 	_hull(ship, cf, 26, 12, color)
 	local build = H.builder(ship, cf)
 	build("Wheelhouse", Vector3.new(8, 6, 7), CFrame.new(-2, 9, 0), H.WHITE, false)
@@ -89,6 +104,10 @@ end
 local function _rowboat(folder: Instance, degrees: number, color: Color3): ()
 	local cf = _berth(degrees, 158)
 	local boat = H.model(folder, "Ruderboot", cf)
+	if Kenney.place(boat, "pirate_boat_row_small", cf * ALONG, { length = 10 }) then
+		Scenery.bob(boat, 0.3, 4)
+		return
+	end
 	local build = H.builder(boat, cf)
 	build("BoatFloor", Vector3.new(8.1, 0.6, 3.6), CFrame.new(0, 0, 0), H.WOOD, false)
 	for _, side in { -1, 1 } do
@@ -106,6 +125,10 @@ local function _buoy(folder: Instance, degrees: number, color: Color3, seconds: 
 	local cf = _berth(degrees, 174)
 	local buoy = H.model(folder, "Boje", cf)
 	local foot = cf.Position - Vector3.yAxis
+	if Kenney.place(buoy, "watercraft_buoy_flag", CFrame.new(foot), { height = 8 }) then
+		Scenery.bob(buoy, 0.6, seconds)
+		return
+	end
 	H.post(buoy, "BuoyBody", foot, 2.6, 3.4, color, false)
 	H.post(buoy, "BuoyBand", foot + Vector3.yAxis * 1.4, 0.6, 3.7, H.WHITE, false)
 	H.post(buoy, "BuoyNeck", foot + Vector3.yAxis * 2.6, 2.2, 0.6, H.NAVY, false)
@@ -148,11 +171,38 @@ local function _gull(
 	Scenery.spin(gull, Vector3.new(0, speed, 0))
 end
 
+-- Fliegendes Piratenschiff: kreist hoch ueber dem Hafen; dazu ein Wrack und Segler im Becken
+local function _piraten(folder: Instance): ()
+	local pivot = CFrame.new(H.at(0, 92, 0))
+	local ship = H.model(folder, "Piratenschiff", pivot)
+	ship:SetAttribute("SchwebtGewollt", true)
+	ship:SetAttribute("AlwaysMove", true)
+	-- der Bug zeigt nach -Z, das ist bei positiver Drehung die Flugrichtung
+	local at = pivot * CFrame.new(172, 0, 0)
+	local flyer = Kenney.place(ship, "pirate_ship_pirate_medium", at, { length = 46 })
+	if flyer then
+		for _, part in flyer:GetChildren() do
+			part:SetAttribute("SchwebtGewollt", true)
+		end
+		Scenery.spin(ship, Vector3.new(0, 4, 0))
+	end
+	local lean = CFrame.new(0, -2.5, 0) * ALONG * CFrame.Angles(0, 0, math.rad(18))
+	Kenney.place(folder, "pirate_ship_wreck", _berth(2, 166) * lean, { length = 30 })
+	for i, degrees in { 182, 318 } do
+		local mooring = _berth(degrees, 166)
+		local sail = H.model(folder, "Segler", mooring)
+		if Kenney.place(sail, "watercraft_boat_sail_a", mooring * ALONG, { length = 20 }) then
+			Scenery.bob(sail, 0.5, 4.5 + i)
+		end
+	end
+end
+
 function HafenSee.build(parent: Instance): ()
 	local folder = Instance.new("Folder")
 	folder.Name = "See"
 	folder.Parent = parent
 	_freighter(folder)
+	_piraten(folder)
 	_tug(folder, 205, H.WATER, 5.2)
 	_tug(folder, 338, H.YELLOW, 6.1)
 	_rowboat(folder, 48, H.RED)
