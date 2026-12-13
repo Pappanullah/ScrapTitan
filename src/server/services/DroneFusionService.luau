@@ -300,8 +300,8 @@ function DroneFusionService.spawnStation(): Model
 
 	local prompt = Instance.new("ProximityPrompt")
 	prompt.Name = "DroneFusionPrompt"
-	prompt.ActionText = "Drone Fusionieren"
-	prompt.ObjectText = "Drone Fusion Forge"
+	prompt.ActionText = "Drohnen verschmelzen"
+	prompt.ObjectText = "Drohnen-Schmiede"
 	prompt.MaxActivationDistance = 12
 	prompt.HoldDuration = 0.35
 	prompt.RequiresLineOfSight = false

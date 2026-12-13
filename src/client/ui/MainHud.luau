@@ -638,7 +638,7 @@ local function _initFinisherChainBadge(screenGui: ScreenGui, onLayoutNeeded: (()
 	local function _formatBadgeText(count: number, rem: number): string
 		if count >= 5 then
 			return string.format(
-				"★ APEX FINISHER CHAIN ×5 (+40%% CRIT | %.1fs)",
+				"★ FÜNFER-KETTE (+40%% VOLLTREFFER | %.1fs)",
 				math.max(0, rem)
 			)
 		end
@@ -4382,7 +4382,7 @@ function MainHud.init(
 	comboLabel.Position = UDim2.fromOffset(10, 36)
 	comboLabel.BackgroundTransparency = 1
 	comboLabel.TextXAlignment = Enum.TextXAlignment.Left
-	comboLabel.Text = "Combo: 1.0× | Dock #-"
+	comboLabel.Text = "Kombo: 1.0× | Dock #-"
 	comboLabel.TextColor3 = UiTheme.COLORS.ACCENT_GOLD
 	comboLabel.TextSize = 12
 	comboLabel.TextTruncate = Enum.TextTruncate.AtEnd

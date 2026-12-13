@@ -122,7 +122,7 @@ local function _spawnCutBeamAndSparks(payload: Remotes.CutVfxPayload): ()
 		heatHighlight.FillColor = Color3.fromRGB(255, 110, 35)
 			:Lerp(Color3.fromRGB(255, 245, 210), heat)
 		heatHighlight.FillTransparency = math.clamp(0.8 - heat * 0.55, 0.2, 0.85)
-		heatHighlight.OutlineTransparency = math.clamp(0.6 - heat * 0.5, 0.05, 0.6)
+		heatHighlight.OutlineTransparency = 1 -- nur Glut-Farbe, den Rand zeigt das Zielfeld
 	end
 
 	-- Abtrenn-Burst (Metall-Bruch, Rauchwolke, Hitstop-FOV-Kick)

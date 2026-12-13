@@ -439,7 +439,7 @@ function TitanShieldService.damagePylon(
 				if not shieldStillActive then
 					_activateShieldBreak()
 					Remotes.get("ActionFeed"):FireAllClients({
-						text = "⚡ TITAN-SCHILD GEBROCHEN! 6.0s SHIELD BREAK (+20% SCHADEN)!",
+						text = "⚡ TITAN-SCHILD GEBROCHEN! 6 Sekunden +20% SCHADEN!",
 						color = Color3.fromRGB(95, 255, 165),
 						shieldBreakActive = true,
 						shieldBreakUntil = _shieldBreakUntil,

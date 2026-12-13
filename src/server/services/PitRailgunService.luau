@@ -496,7 +496,7 @@ local function _buildTurret(folder: Folder, name: string, turretPos: Vector3): R
 	local prompt = Instance.new("ProximityPrompt")
 	prompt.Name = "FireRailgunPrompt"
 	prompt.ActionText = "Railgun abfeuern"
-	prompt.ObjectText = "Pit Railgun"
+	prompt.ObjectText = "Gruben-Kanone"
 	prompt.HoldDuration = 0.4
 	prompt.MaxActivationDistance = 10
 	prompt.RequiresLineOfSight = false

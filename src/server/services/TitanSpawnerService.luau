@@ -534,7 +534,7 @@ local function _exposeCore(): ()
 	for _, player in ipairs(Players:GetPlayers()) do
 		PlayerDataService.sendToast(
 			player,
-			"CORE EXPOSED! Säure steigt — hoch auf Gerüste & Ziplines!",
+			"KERN OFFEN! Säure steigt — hoch auf die Gerüste!",
 			Color3.fromRGB(255, 90, 90)
 		)
 	end
@@ -593,6 +593,7 @@ local function _assignCritWeakpoints(): ()
 		-- nur ein Hauch Farbe mit Rand, und nicht durch den Titan hindurch
 		hl.FillTransparency = 0.82
 		hl.OutlineColor = Color3.fromRGB(255, 196, 40)
+		hl.OutlineTransparency = 1
 		hl.DepthMode = Enum.HighlightDepthMode.Occluded
 		hl.Parent = chosen
 		local ui = _partUIs[chosen]

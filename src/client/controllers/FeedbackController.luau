@@ -335,7 +335,7 @@ function FeedbackController.flashPart(part: BasePart): ()
 	flash.FillColor = Color3.fromRGB(255, 245, 190)
 	flash.FillTransparency = 0.25
 	flash.OutlineColor = Color3.fromRGB(255, 200, 75)
-	flash.OutlineTransparency = 0
+	flash.OutlineTransparency = 1
 	flash.Parent = part
 
 	task.delay(0.11, function()

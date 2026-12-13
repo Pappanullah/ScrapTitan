@@ -321,7 +321,7 @@ function TitanCannonService.spawnDrop(side: string, worldPos: Vector3): ()
 
 	local prompt = Instance.new("ProximityPrompt")
 	prompt.Name = "TitanCannonPickupPrompt"
-	prompt.ActionText = "GRAB"
+	prompt.ActionText = "Nehmen"
 	prompt.ObjectText = "Titan-Kanone"
 	prompt.KeyboardKeyCode = Enum.KeyCode.E
 	prompt.HoldDuration = 0

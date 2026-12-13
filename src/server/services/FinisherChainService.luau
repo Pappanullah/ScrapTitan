@@ -62,7 +62,7 @@ function FinisherChainService.recordWeakpointBreak(_player: Player?): ()
 
 	if _chainCount == MAX_CHAIN_STACKS and prevCount < MAX_CHAIN_STACKS then
 		Remotes.get("ActionFeed"):FireAllClients({
-			text = "⚡ APEX FINISHER CHAIN ×5! +40% CRIT",
+			text = "⚡ FÜNFER-KETTE! +40% VOLLTREFFER",
 			color = Color3.fromRGB(255, 210, 65),
 		})
 	end

@@ -138,7 +138,7 @@ local function _spawnSupplyDrop(): ()
 	local prompt = Instance.new("ProximityPrompt")
 	prompt.Name = "SupplyDropPrompt"
 	prompt.ActionText = "Öffnen"
-	prompt.ObjectText = "Supply Drop"
+	prompt.ObjectText = "Versorgungskiste"
 	prompt.HoldDuration = 1.2
 	prompt.MaxActivationDistance = 10
 	prompt.RequiresLineOfSight = false

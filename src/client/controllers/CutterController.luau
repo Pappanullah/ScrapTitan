@@ -104,6 +104,16 @@ local function _inReach(part: BasePart, from: Vector3): boolean
 	return (from - part.Position).Magnitude <= TitanConfig.MAX_CUT_REACH
 end
 
+-- Teile hinter dem Ruecken waehlen wir nur, wenn sonst nichts da ist: sonst schiesst der Strahl quer durchs Bild
+local function _inView(part: BasePart): boolean
+	local camera = Workspace.CurrentCamera
+	if not camera then
+		return true
+	end
+	local _, onScreen = camera:WorldToViewportPoint(part.Position)
+	return onScreen
+end
+
 local function _findBestTarget(): BasePart?
 	local character = _localPlayer.Character
 	local hrp = if character then character:FindFirstChild("HumanoidRootPart") else nil
@@ -153,19 +163,21 @@ local function _findBestTarget(): BasePart?
 		and current:IsDescendantOf(Workspace)
 		and _isValidTarget(current)
 		and _inReach(current, hrp.Position)
+		and _inView(current)
 	then
 		return current
 	end
 
 	-- Fallback: nächstgelegenes gültiges Teil in Reichweite
 	local bestPart: BasePart? = nil
-	local bestDist = TitanConfig.MAX_CUT_REACH
+	local bestDist = math.huge
 
 	for _, candidate in _candidates do
 		if candidate:IsDescendantOf(Workspace) and _isValidTarget(candidate) then
 			local dist = (hrp.Position - candidate.Position).Magnitude
-			if dist <= bestDist then
-				bestDist = dist
+			local score = if _inView(candidate) then dist else dist + 1000
+			if dist <= TitanConfig.MAX_CUT_REACH and score <= bestDist then
+				bestDist = score
 				bestPart = candidate
 			end
 		end
@@ -181,7 +193,7 @@ local function _updateHighlight(target: BasePart?): ()
 		h.FillColor = Color3.fromRGB(255, 195, 70)
 		h.FillTransparency = 0.65
 		h.OutlineColor = Color3.fromRGB(255, 235, 130)
-		h.OutlineTransparency = 0
+		h.OutlineTransparency = 0.45 -- voll deckend zog er Linien ueber das Bild
 		h.Parent = _localPlayer:WaitForChild("PlayerGui")
 		_highlight = h
 	end

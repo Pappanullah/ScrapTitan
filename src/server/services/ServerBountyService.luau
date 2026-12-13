@@ -393,8 +393,8 @@ local function _buildStation(): ()
 
 	local prompt = Instance.new("ProximityPrompt")
 	prompt.Name = "ServerBountyPrompt"
-	prompt.ObjectText = "SERVER BOUNTY BOARD"
-	prompt.ActionText = "★ BOUNTY STATUS PINGEN"
+	prompt.ObjectText = "KOPFGELD-TAFEL"
+	prompt.ActionText = "★ KOPFGELD ANSEHEN"
 	prompt.HoldDuration = 0.25
 	prompt.MaxActivationDistance = PROMPT_DISTANCE
 	prompt.RequiresLineOfSight = false

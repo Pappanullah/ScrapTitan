@@ -2897,7 +2897,7 @@ local function _buildBlackMarketHub(arena: Folder): ()
 		Color3.fromRGB(255, 180, 95)
 	)
 	local smithPrompt = Instance.new("ProximityPrompt")
-	smithPrompt.ActionText = "Cutter upgraden"
+	smithPrompt.ActionText = "Säge verbessern"
 	smithPrompt.ObjectText = "Tool-Schmiede"
 	smithPrompt.MaxActivationDistance = 12
 	smithPrompt.HoldDuration = 0
@@ -3085,7 +3085,7 @@ local function _buildBlackMarketHub(arena: Folder): ()
 		Color3.fromRGB(95, 235, 255)
 	)
 	local gadgetPrompt = Instance.new("ProximityPrompt")
-	gadgetPrompt.ActionText = "Carry upgraden"
+	gadgetPrompt.ActionText = "Tasche vergrößern"
 	gadgetPrompt.ObjectText = "Gadget-Händler"
 	gadgetPrompt.MaxActivationDistance = 12
 	gadgetPrompt.HoldDuration = 0
@@ -4382,7 +4382,7 @@ local function _buildBlackMarketHub(arena: Folder): ()
 
 	local contractPrompt = Instance.new("ProximityPrompt")
 	contractPrompt.ActionText = "Aufträge öffnen"
-	contractPrompt.ObjectText = "Weekly Contract Terminal"
+	contractPrompt.ObjectText = "Wochen-Aufträge"
 	contractPrompt.MaxActivationDistance = 12
 	contractPrompt.HoldDuration = 0
 	contractPrompt.RequiresLineOfSight = false
@@ -4612,7 +4612,7 @@ local function _buildBlackMarketHub(arena: Folder): ()
 		local bazaarPrompt = Instance.new("ProximityPrompt")
 		bazaarPrompt.Name = "ContractTerminalPrompt"
 		bazaarPrompt.ActionText = "Aufträge prüfen"
-		bazaarPrompt.ObjectText = "Contract-Terminal"
+		bazaarPrompt.ObjectText = "Auftrags-Tafel"
 		bazaarPrompt.MaxActivationDistance = 12
 		bazaarPrompt.HoldDuration = 0
 		bazaarPrompt.RequiresLineOfSight = false
@@ -4871,7 +4871,7 @@ local function _buildBlackMarketHub(arena: Folder): ()
 		local prestigePrompt = Instance.new("ProximityPrompt")
 		prestigePrompt.Name = "PrestigeSeasonPrompt"
 		prestigePrompt.ActionText = "Boss-Rush & Rang prüfen"
-		prestigePrompt.ObjectText = "Prestige Season Terminal"
+		prestigePrompt.ObjectText = "Saison-Terminal"
 		prestigePrompt.MaxActivationDistance = 12
 		prestigePrompt.HoldDuration = 0
 		prestigePrompt.RequiresLineOfSight = false
@@ -5052,7 +5052,7 @@ local function _buildBlackMarketHub(arena: Folder): ()
 		local flashPrompt = Instance.new("ProximityPrompt")
 		flashPrompt.Name = "FlashDealPrompt"
 		flashPrompt.ActionText = "Flash-Deal abholen"
-		flashPrompt.ObjectText = "Bazaar Flash-Deal Kiosk"
+		flashPrompt.ObjectText = "Blitzangebot-Kiosk"
 		flashPrompt.MaxActivationDistance = 12
 		flashPrompt.HoldDuration = 0
 		flashPrompt.RequiresLineOfSight = false
@@ -5231,7 +5231,7 @@ local function _buildBlackMarketHub(arena: Folder): ()
 		local codexPrompt = Instance.new("ProximityPrompt")
 		codexPrompt.Name = "MutationCodexPrompt"
 		codexPrompt.ActionText = "Buch ansehen"
-		codexPrompt.ObjectText = "Bazaar Mutation Codex Wall"
+		codexPrompt.ObjectText = "Farben-Buch"
 		codexPrompt.MaxActivationDistance = 12
 		codexPrompt.HoldDuration = 0
 		codexPrompt.RequiresLineOfSight = false
@@ -8542,7 +8542,7 @@ local function _buildWorld(): ()
 
 		local prompt = Instance.new("ProximityPrompt")
 		prompt.Name = "EndgameCounterPrompt"
-		prompt.ActionText = "Counter-Impuls"
+		prompt.ActionText = "Kontern"
 		prompt.ObjectText = string.format("Counter-Node #%d", i)
 		prompt.MaxActivationDistance = 12
 		prompt.HoldDuration = 0.2
@@ -9946,7 +9946,7 @@ function WorldBuilderService.setEndgameCounterNodeState(mode: EndgameCounterNode
 		brightness = 1.4
 		range = 20
 		statusText = "BEREITSCHAFT"
-		actionText = "Counter-Impuls"
+		actionText = "Kontern"
 	end
 
 	for _, entry in ipairs(_endgameCounterNodes) do

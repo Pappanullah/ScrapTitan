@@ -225,7 +225,7 @@ local function _initKoSaveLootOffer(screenGui: ScreenGui, trove: Trove.Trove): (
 	sub.TextXAlignment = Enum.TextXAlignment.Left
 	sub.TextColor3 = UiTheme.COLORS.TEXT_DIM
 	sub.TextTruncate = Enum.TextTruncate.AtEnd
-	sub.Text = "Emergency Save-Loot: +$150 sofort"
+	sub.Text = "Notrettung: +$150 sofort"
 	sub.ZIndex = 41
 	sub.Parent = card
 

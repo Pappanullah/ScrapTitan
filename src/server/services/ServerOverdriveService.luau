@@ -80,13 +80,13 @@ local function _updateDisplay(): ()
 
 	if _prompt then
 		if active then
-			_prompt.ActionText = "⚡ OVERDRIVE AKTIV"
+			_prompt.ActionText = "⚡ TURBO LÄUFT"
 		else
 			local kills = (Workspace:GetAttribute("ServerTitanKills") :: number?) or 0
 			if math.floor(kills / FREE_KILLS_INTERVAL) > _claimedFreeMilestones then
-				_prompt.ActionText = "⚡ SERVER OVERDRIVE (GRATIS!)"
+				_prompt.ActionText = "⚡ TURBO FÜR ALLE (GRATIS!)"
 			else
-				_prompt.ActionText = "⚡ SERVER OVERDRIVE ($2.500)"
+				_prompt.ActionText = "⚡ TURBO FÜR ALLE ($2.500)"
 			end
 		end
 	end
@@ -251,7 +251,7 @@ local function _buildStation(): ()
 	title.Font = Enum.Font.GothamBold
 	title.TextScaled = true
 	title.TextColor3 = Color3.fromRGB(0, 235, 255)
-	title.Text = "⚡ SERVER OVERDRIVE ($2.500)"
+	title.Text = "⚡ TURBO FÜR ALLE ($2.500)"
 	title.Parent = bg
 	_statusLabel = title
 
@@ -277,8 +277,8 @@ local function _buildStation(): ()
 
 	local prompt = Instance.new("ProximityPrompt")
 	prompt.Name = "ServerOverdrivePrompt"
-	prompt.ObjectText = "SALVAGE CITADEL"
-	prompt.ActionText = "⚡ SERVER OVERDRIVE ($2.500)"
+	prompt.ObjectText = "SCHROTT-BURG"
+	prompt.ActionText = "⚡ TURBO FÜR ALLE ($2.500)"
 	prompt.HoldDuration = 0.4
 	prompt.MaxActivationDistance = PROMPT_DISTANCE
 	prompt.RequiresLineOfSight = false

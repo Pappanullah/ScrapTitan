@@ -455,7 +455,7 @@ local function _buildExtractionPods(): ()
 		local prompt = Instance.new("ProximityPrompt")
 		prompt.Name = "ZoneExtractionPrompt"
 		prompt.ObjectText = spec.displayName
-		prompt.ActionText = "⚡ BANK VOLATILE CARGO"
+		prompt.ActionText = "⚡ LADUNG SICHERN"
 		prompt.HoldDuration = 0.4
 		prompt.MaxActivationDistance = POD_INTERACT_DISTANCE
 		prompt.RequiresLineOfSight = false
