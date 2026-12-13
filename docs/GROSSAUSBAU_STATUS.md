@@ -195,3 +195,7 @@ Auftrag: `docs/AUFTRAG_GROSSAUSBAU.md`. Zweig: `overhaul-77`. Stapel: `docs/GROS
 - Grosse Teile Gold, Details in Kupfer und Violett (statt fast alles ein Gelb).
 - Goldschrauben-Speichern per Code geprueft (questProgress wird mitgespeichert, kein Rebirth-Reset); echter Neustart ungeprueft.
 - Geprueft: Gold-Krake am PC gesehen, Kampftest ok, 0 Fehler. Nicht in der Handy-Ansicht; andere Gold-Klassen nur per Farbwerte.
+
+## Runde 33: Fehlersuche Handy
+- Behoben: Joystick und Sprungknopf lagen ueber offenen Fenstern (verdeckten den ersten Kaufknopf). Touch-Steuerung ist jetzt aus, solange ein Fenster offen ist.
+- Geprueft: Shop im Handy-Format vorher/nachher; nach Schliessen (PC-Klick) Steuerung wieder an; Kampftest ok, 0 Fehler. Echter Finger nicht geprueft.

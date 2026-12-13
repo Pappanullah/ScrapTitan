@@ -1,5 +1,6 @@
 --!strict
 
+local GuiService = game:GetService("GuiService")
 local Lighting = game:GetService("Lighting")
 local Players = game:GetService("Players")
 local RunService = game:GetService("RunService")
@@ -516,6 +517,14 @@ local function _kitFrame(root: Frame, header: Frame, titleLbl: TextLabel, title:
 	titleLbl.Size = UDim2.new(1, -120, 1, 0)
 end
 
+-- Solange ein Fenster offen ist, liegen Joystick und Sprungknopf nicht darueber
+local _openWindows: { [Instance]: boolean } = {}
+
+local function _trackOpenWindow(window: Instance, open: boolean): ()
+	_openWindows[window] = if open then true else nil
+	GuiService.TouchControlsEnabled = next(_openWindows) == nil
+end
+
 function UiTheme.createModalShell(
 	parent: Instance,
 	title: string,
@@ -633,6 +642,13 @@ function UiTheme.createModalShell(
 			viewportConn:Disconnect()
 			viewportConn = nil
 		end
+	end)
+
+	backdrop:GetPropertyChangedSignal("Visible"):Connect(function()
+		_trackOpenWindow(backdrop, backdrop.Visible)
+	end)
+	backdrop.Destroying:Once(function()
+		_trackOpenWindow(backdrop, false)
 	end)
 
 	local modalToken = 0
