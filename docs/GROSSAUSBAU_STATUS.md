@@ -54,3 +54,5 @@ Auftrag: `docs/AUFTRAG_GROSSAUSBAU.md`. Zweig: `overhaul-77`. Stapel: `docs/GROS
 - Kritik mit 43 Punkten: docs/o77/kritik_runde1.md (Noten: Aussehen 5, Verstaendlichkeit 3, Spass 4, Inhalt 4)
 - Erledigt: Kamera weiter weg, Werkzeug mit Saegeblatt, Rucksack schmaler, Warnung oben, Schild-Hinweis nicht mehr bei offenem Kern, Warnflaechen am Boden blasser (letzteres noch nicht im Bild gesehen)
 - Naechstes: sichtbarer Schnitt und wegkrachende Teile (Punkt 5), Krake lebendiger (6), Belohnung groesser (Cash $2-6 wirkt winzig), roter enger Raum im Hafen (1)
+- 13.12. spaeter: Schnitt-Strich je Treffer, Ziel-Zeile verdeckt nichts mehr, Container ohne feste Decke, Krake hebt/senkt Arme. Wichtiger Fehler behoben: Titan war beim Beitreten starr (Streaming) -> Model Persistent + Binden nach game.Loaded.
+- Naechstes: Belohnung beim Schneiden groesser anzeigen, Weltpruefung, Foerderband/Parcours testen, zweites Gebiet mit eigenem Titan

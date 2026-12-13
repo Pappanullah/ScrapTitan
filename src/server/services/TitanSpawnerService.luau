@@ -771,6 +771,8 @@ function TitanSpawnerService.spawnTitan(forcedClassId: TitanConfig.TitanClassId?
 	model:SetAttribute("IntegrityPercent", 100)
 	model:SetAttribute("AccentColor", classDef.accentColor)
 	model:SetAttribute("CoreHarvested", false)
+	-- immer komplett beim Spieler, sonst richtet er die Animation mit halbem Titan ein
+	model.ModelStreamingMode = Enum.ModelStreamingMode.Persistent
 	Workspace:SetAttribute("TitanCoreExposed", false)
 	model.Parent = Workspace
 	Workspace:SetAttribute("TitanEndgameTier", classDef.tier)

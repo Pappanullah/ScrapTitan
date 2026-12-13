@@ -42,6 +42,7 @@ type TitanStaggerPayload = {
 -- Fangarm der Krake: beide Glieder drehen um die Fassung am Koerper
 type ArmRig = {
 	pivot: CFrame,
+	liftAxis: Vector3,
 	phase: number,
 	parts: { CachedPart },
 }
@@ -76,7 +77,9 @@ type RigCache = {
 local TitanRigAnimator = {}
 
 local DROP_SETTLE_DELAY = 1.15
-local ARM_SWAY_ANGLE = math.rad(3)
+local ARM_SWAY_ANGLE = math.rad(5)
+local ARM_LIFT_ANGLE = math.rad(13)
+local ARM_SLAM_PERIOD = 8
 local ARM_SOCKET_RATIO = 0.55 -- Fassung zwischen Mitte und Armwurzel
 local KRAKE_SINK = 1.5 -- derselbe Wert steht im TitanSpawnerService
 local MAX_POOLED_DEBRIS = 24
@@ -1035,6 +1038,7 @@ local function _cacheTitanRig(model: Model): ()
 				pivot = CFrame.new(
 					center + Vector3.new(cfg.offset.X, 0, cfg.offset.Z) * ARM_SOCKET_RATIO
 				),
+				liftAxis = Vector3.new(cfg.offset.X, 0, cfg.offset.Z).Unit:Cross(Vector3.yAxis),
 				phase = (tonumber(index) :: number) * 1.7,
 				parts = {},
 			}
@@ -1907,7 +1911,17 @@ local function _onRenderStepped(dt: number): ()
 		local sink = Vector3.new(0, -KRAKE_SINK * _collapseBlend, 0)
 		for _, armRig in rig.armRigs do
 			local angle = math.sin(now * 1.3 + armRig.phase) * ARM_SWAY_ANGLE * swayScale
-			_applyBucketTransform(armRig.parts, armRig.pivot * CFrame.Angles(0, angle, 0) + sink)
+			-- reihum hebt sich ein Arm langsam und klatscht wieder auf den Boden
+			local beat = (now + armRig.phase) % ARM_SLAM_PERIOD
+			local lift = 0
+			if beat < 1.3 then
+				lift = math.sin(beat / 1.3 * math.pi / 2)
+			elseif beat < 1.6 then
+				lift = 1 - ((beat - 1.3) / 0.3) ^ 2
+			end
+			local raise = CFrame.fromAxisAngle(armRig.liftAxis, ARM_LIFT_ANGLE * lift * swayScale)
+			local turn = raise * CFrame.Angles(0, angle, 0)
+			_applyBucketTransform(armRig.parts, armRig.pivot * turn + sink)
 		end
 	end
 end
@@ -2178,10 +2192,16 @@ function TitanRigAnimator.init(): ()
 
 	_ensureVfxFolder()
 
-	local existing = Workspace:FindFirstChild("ActiveTitan")
-	if existing and existing:IsA("Model") then
-		_bindTitanModel(existing, true)
-	end
+	-- erst nach dem Laden, sonst fehlen beim Beitreten noch Teile und der Titan bleibt steif
+	task.spawn(function()
+		if not game:IsLoaded() then
+			game.Loaded:Wait()
+		end
+		local existing = Workspace:FindFirstChild("ActiveTitan")
+		if existing and existing:IsA("Model") and existing ~= _activeTitan then
+			_bindTitanModel(existing, true)
+		end
+	end)
 
 	_childAddedConn = Workspace.ChildAdded:Connect(function(child: Instance)
 		if child.Name == "ActiveTitan" and child:IsA("Model") then
