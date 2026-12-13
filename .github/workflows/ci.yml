@@ -7,6 +7,10 @@ on:
     branches: [ main ]
   workflow_dispatch:
 
+# nur lesen: der Ablauf darf am Repo nichts aendern
+permissions:
+  contents: read
+
 jobs:
   build-and-lint:
     runs-on: ubuntu-latest
@@ -16,7 +20,8 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Setup Rokit toolchain
-        uses: rojo-rbx/setup-rokit@v1
+        # fest auf die gepruefte Version v0.2.1
+        uses: CompeyDev/setup-rokit@1d9390883f7ebce19d48f5b8d006e11d387c92ab
 
       - name: Install packages
         run: |
@@ -47,7 +52,8 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Setup Rokit toolchain
-        uses: rojo-rbx/setup-rokit@v1
+        # fest auf die gepruefte Version v0.2.1
+        uses: CompeyDev/setup-rokit@1d9390883f7ebce19d48f5b8d006e11d387c92ab
 
       - name: Install packages
         run: |
