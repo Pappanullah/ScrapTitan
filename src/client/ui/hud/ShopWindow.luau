@@ -43,28 +43,28 @@ local CARDS: { CardSpec } = {
 		id = "CutterPower",
 		glyph = "⚡",
 		name = "Stärke",
-		unit = "Schaden",
+		unit = "Schnitt-Kraft",
 		color = UiTheme.COLORS.ACCENT_DANGER,
 	},
 	{
 		id = "CarryCapacity",
 		glyph = "■",
 		name = "Tasche",
-		unit = "Kilo",
+		unit = "Kilo tragen",
 		color = UiTheme.COLORS.ACCENT_AMBER,
 	},
 	{
 		id = "WalkSpeed",
 		glyph = "⇄",
 		name = "Tempo",
-		unit = "Laufen",
+		unit = "schneller laufen",
 		color = UiTheme.COLORS.ACCENT_CYAN,
 	},
 	{
 		id = "MagnetRadius",
 		glyph = "◈",
 		name = "Magnet",
-		unit = "Reichweite",
+		unit = "Zieh-Weite",
 		color = UiTheme.COLORS.ACCENT_MAGENTA,
 	},
 }
@@ -193,7 +193,11 @@ function ShopWindow.create(parent: Instance)
 				card.values.Text = tostring(now)
 				continue
 			end
-			card.values.Text = string.format("%d » %d", now, Upgrades.getValue(spec.id, lvl + 1))
+			local nextValue = Upgrades.getValue(spec.id, lvl + 1)
+			-- beim Tempo sagen rohe Zahlen nichts, deshalb der Gewinn in Prozent
+			card.values.Text = if spec.id == "WalkSpeed"
+				then string.format("+%d%%", math.round((nextValue / now - 1) * 100))
+				else string.format("%d » %d", now, nextValue)
 			card.setPrice(cash, cost)
 		end
 	end

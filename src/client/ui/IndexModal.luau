@@ -30,7 +30,7 @@ type IndexEntry = {
 local ENTRIES: { IndexEntry } = {
 	{
 		key = "Mut_Normal",
-		name = "Normal Mutation",
+		name = "Normal (1×)",
 		category = "Mutation",
 		color = MutationConfig.DEFINITIONS.Normal.color,
 		kind = "Scrap",

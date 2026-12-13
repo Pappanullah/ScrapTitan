@@ -38,7 +38,7 @@ Beweisstufen A–E siehe Skill. Nummern werden nie neu vergeben.
 | M-0032 | KN-49 | Aufgaben | „Läuft“ sieht wie Knopf aus und tut nichts -> **flache Statuszeile** | M | behoben | B, flache Zeile, Runde 1 |
 | M-0033 | SY-22 | Stil | Farbkästen statt Vorschau des Docks -> **Bild des Docks in der Farbe** | M | offen | B, Runde 1 |
 | M-0034 | FE-07 | Sammlung | Zweite Kachelreihe unten halb abgeschnitten -> **ganze Reihen** | M | behoben | B, Runde 2 geprüft B |
-| M-0035 | SY-19 | Sammlung | Nur „?“ ohne Umrisse -> **Schattenbild je Teil** | M | offen | B, Runde 1 |
+| M-0035 | SY-19 | Sammlung | Nur „?“ ohne Umrisse -> **Schattenbild je Teil** | M | behoben | Runde 4 geprüft B: eigene Form je Teil, fehlende als Schattenriss, PC und Handy-Ansicht |
 | M-0036 | FE-24 | Sammlung | „1/18 gefunden“, der Fund ist nicht im sichtbaren Teil -> **Gefundenes zuerst** | M | behoben | B, Runde 2 geprüft D |
 | M-0037 | SW-13 | Titan | Fällt nach 240 s um, auch wenn man mitten dabei ist, ohne Erklärung warum -> **Uhr von Anfang an sichtbar erklärt** | M | behoben | Runde 3 geprüft B: Restzeit steht im Titanbalken |
 | M-0038 | HUD-11 | Kampf | Teil-Namensschild („Fangarm 8“) liegt über der Geldkarte -> **Sperrzone** | M | offen | B, Runde 1 |
@@ -77,7 +77,7 @@ Beweisstufen A–E siehe Skill. Nummern werden nie neu vergeben.
 | M-0071 | ZG-21 | Gamepad | Keine Auswahl-Steuerung für Fenster -> **sichtbare Auswahl** | M | offen | D, Runde 1 |
 | M-0072 | LE-03 | PC in Studio | 44 Bilder/s beim Stehen am Verkauf (6196 Teile, 93 Billboard-, 77 Flächenschilder, 47 Lichter) -> **mindestens 60** | M | offen | C, Runde 1 |
 | M-0073 | WI-01 | Wirtschaft | Keine gemessene Tabelle $/Minute trotz Regen, Schmelze, Team-Ziel, Paketen, Schrauben -> **messen** | M | offen | D, Runde 1 |
-| M-0074 | TX-01 | Shop | „16 » 18 Laufen“, „16 » 19 Reichweite“ sagen einem Kind nichts -> **Balken oder „schneller!“** | M | offen | B, Runde 1 |
+| M-0074 | TX-01 | Shop | „16 » 18 Laufen“, „16 » 19 Reichweite“ sagen einem Kind nichts -> **Balken oder „schneller!“** | M | behoben | Runde 4 geprüft B: Tempo zeigt Prozent, Einheiten in Klartext |
 | M-0075 | WI-19 | Taschenbalken | Fassungsvermögen sprang ohne Meldung von 30 auf 33 -> **Meldung, warum** | M | offen | B, Runde 1 |
 | M-0076 | TX-01 | Kombo | „x10 KOMBO“ sagt nicht, was es bringt -> **„x10 = mehr Geld“** | M | behoben | B, Runde 2 geprüft B |
 | M-0077 | WE-11 | Schrotthafen | Kram gleichmäßig verstreut wie ausgekippt -> **Gruppen und Gassen** | M | offen | B, Runde 1 |
@@ -131,4 +131,8 @@ Beweisstufen A–E siehe Skill. Nummern werden nie neu vergeben.
 | M-0125 | HUD-11 | Kampf | Teil-Schild mit Lebensbalken liegt hinter der Geldkarte und wird halb verdeckt -> **nicht unter Felder** | K | offen | B, Runde 2 |
 | M-0126 | HUD-33 | Kampf | Schild-Ansage mit 12 Pixel Schrift -> **mindestens 14** | K | behoben | D, Runde 3 |
 | M-0127 | KN-49 | Glücksrad | 99-R$-Knopf zeigt ohne angelegtes Produkt eine Entwickler-Meldung -> **Knopf verstecken** | M | behoben | D, Runde 3 |
-| M-0128 | ST-07 | Workspace im Studio | Drei Kopien eines Messwerkzeugs „MainModule“ liegen in der Welt -> **Nutzer entscheidet: behalten oder löschen** | K | offen | D, Runde 3 |
+| M-0128 | ST-07 | Workspace im Studio | Drei Kopien eines Messwerkzeugs „MainModule“ liegen in der Welt -> **Nutzer entscheidet: behalten oder löschen** | K | behoben | Runde 4: Nutzer hat das Löschen erlaubt, drei Kopien entfernt |
+| M-0129 | MO-30 | Freie Docks | Elf freie Docks sind fast leere farbige Platten -> **Werkstatt mit Kran, Kisten oder Roboter** | M | behoben | B, Runde 4 |
+| M-0130 | TX-21 | Sammlung | „Normal Mutation“ ist kein Deutsch -> **„Normal (1×)“** | K | behoben | D, Runde 4 |
+| M-0131 | HUD-19 | Docks | Kontostand am Dock kürzte mit K und M, die Fenster mit Tsd. und Mio. -> **überall gleich** | K | behoben | D, Runde 4 |
+| M-0132 | MO-31 | Freie Docks | Die drei blauen Klötze mitten auf dem Dock erklären sich nicht -> **als Sockel erkennbar machen** | M | offen | B, Runde 4 |
