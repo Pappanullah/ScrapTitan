@@ -240,6 +240,6 @@ Beweisstufen A–E siehe Skill. Nummern werden nie neu vergeben.
 | M-0238 | TX-20 | Dock-Hinweis | „HANGAR TIER 4“, Wort unbekannt -> **„DOCK STUFE 4“** | M | gebaut-ungeprüft | D |
 | M-0239 | FE-22 | Geschenk | „Morgen wieder“ ohne Restzeit -> **Uhr zeigen** | K | offen | B, Runde 15 |
 | M-0240 | FE-16 | Aufgaben Woche | „Noch 7 Tage“ und Bild wirken verrutscht -> **mittig anordnen** | K | offen | B, Simulation |
-| M-0241 | ST-54 | Schneide-Regeln | Daten gegangener Spieler bleiben liegen -> **beim Verlassen löschen** | M | behoben | D, Code-Frage, CutRulesService |
+| M-0241 | ST-54 | Schneide-Regeln | Daten gegangener Spieler bleiben liegen -> **beim Verlassen löschen** | M | gebaut-ungeprüft | D, Code-Frage, CutRulesService |
 | M-0242 | FE-29 | Event-Banner Handy | Abgeschnitten, Geld-Feld liegt darauf -> **schmal, zweizeilig** | S | behoben | B, Simulation |
 | M-0243 | TX-04 | Englisch, Event | Event-Name und Untertitel blieben deutsch -> **übersetzt** | K | gebaut-ungeprüft | D |

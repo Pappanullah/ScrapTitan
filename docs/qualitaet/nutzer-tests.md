@@ -8,3 +8,6 @@
 | N-05 | Nach dem Veröffentlichen: Sind Geld, Käufe und Goldschrauben nach erneutem Beitreten noch da? | offen | |
 | N-06 | Mit einem Freund: Sieht jeder die Ausrüstung und Roboter des anderen? | offen | |
 | N-07 | Wird dein Handy nach 10 Minuten heiß? | offen | |
+| N-08 | Falls du einen sehr breiten Bildschirm hast: Passen Shop und Mehr ganz ins Bild? (FE-20) | offen | |
+| N-09 | Am Handy: Ruckelt es, wenn ein Fenster aufgeht? (FE-33) | offen | |
+| N-10 | Mit Ton: Macht jedes Fenster beim Öffnen und Schließen ein Geräusch? (FE-34) | offen | |
