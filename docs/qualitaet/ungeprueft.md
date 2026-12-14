@@ -24,3 +24,4 @@ Mehr als 10 offene Punkte = Sperre: nichts Neues bauen.
 | U-23 | Banner rückt unter „VOLLTREFFER“ (M-0345, M-0339) | D | nicht ausgelöst | im Kampf abwarten |
 | U-24 | Effekt-Scheiben, Säure-Meldung, „AB!“-Höhe, Team-Ziel-Text, Volle-Tasche-mit-Kern (M-0334/0344/0349/0354/0355/0356) | D | nach dem Umbau nicht erneut ausgelöst | ein Titan-Kampf am Handy |
 | U-25 | Vereinfachte Meldungen, Tausch-Reiter, Reiter-Schrift, Titan-Grube-Text (M-0363 bis 0365, 0369, 0373, 0374) | D/C | Meldungen brauchen die jeweilige Situation | im Spiel auslösen |
+| U-26 | Wegpfeile blau, Spring-Treffer-Text, schmalere Sieg-Tafel, Balken ab 10 %, „Freigeschaltet“ größer (M-0346, 0189, 0357, 0361, 0377) | D | nicht einzeln angesehen | Tutorial, Sprung und Sieg am Handy |

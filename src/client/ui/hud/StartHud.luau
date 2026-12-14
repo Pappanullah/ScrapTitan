@@ -199,6 +199,8 @@ local function _buildMoneyCard(screenGui: ScreenGui): ()
 
 		local ratio = math.clamp(payload.currentWeight / math.max(1, payload.maxWeight), 0, 1)
 		-- weich fuellen statt springen
+		-- unter einem Zehntel waere der Balken nur ein Punkt mitten im Wort
+		fill.Visible = ratio >= 0.1
 		TweenService:Create(fill, TweenInfo.new(0.25), { Size = UDim2.fromScale(ratio, 1) }):Play()
 		-- Beute-Wert: man sieht bei jedem Fund, dass es sich lohnt
 		local worth = 0

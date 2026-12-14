@@ -259,7 +259,7 @@ function FastTravelModal.create(parent: Instance)
 		statusLbl.Position = UDim2.fromOffset(0, 68)
 		statusLbl.BackgroundTransparency = 1
 		statusLbl.Font = Enum.Font.GothamBold
-		statusLbl.TextSize = 10
+		statusLbl.TextSize = 14
 		statusLbl.TextXAlignment = Enum.TextXAlignment.Left
 		statusLbl.TextColor3 = UiTheme.COLORS.ACCENT_SUCCESS
 		statusLbl.Text = "✓ BEREIT ZUR REISE"

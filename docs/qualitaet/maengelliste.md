@@ -192,10 +192,10 @@ Beweisstufen A–E siehe Skill. Nummern werden nie neu vergeben.
 | M-0186 | SG-08 | Schneiden | Sind die Teile in Reichweite weg, tut die gehaltene Taste nichts, ohne Hinweis -> **Pfeil zum nächsten Teil** | M | behoben | B, „NÄHER RAN!“ auch beim Halten, Runde 15 |
 | M-0187 | KN-09 | Schneide-Knopf, Handy | Sägen-Bild verdeckt den ersten Buchstaben von „NÄHER RAN!“ -> **Bild weiter nach außen** | M | behoben | B, Handy-Simulation, Runde 15 |
 | M-0188 | HUD-09 | Handy unten | Meldung beim Aufsammeln ragt in den Schneide-Knopf -> **schmaler** | M | behoben | B, Handy-Simulation, Runde 15 |
-| M-0189 | TX-03 | Sprung | „Luft-Schnitt: 1.6× Schaden“ versteht kein Kind -> **kurz und ohne Kommazahl** | K | offen | B, Runde 15 |
+| M-0189 | TX-03 | Sprung | „Luft-Schnitt: 1.6× Schaden“ versteht kein Kind -> **kurz und ohne Kommazahl** | K | gebaut-ungeprüft | D, „Spring-Treffer“, G2 |
 | M-0190 | HUD-14 | Geld-Feld | Schilder aus der Welt scheinen durch -> **deckend** | K | behoben | B, Runde 15 |
 | M-0191 | HUD-11 | Nach dem Verkauf | Altes Schild „SYSTEME VERBESSERT“ liegt über „VERKAUFT!“ und dem Geld -> **auf der Insel weg** | M | behoben | B, verkauft, nur „VERKAUFT!“, Runde 15 |
-| M-0192 | TX-03 | Teil abgeschnitten | „AB! $40“ liest sich wie „ab 40 Dollar“ -> **nur „+$40“** | K | offen | B, Runde 15 |
+| M-0192 | TX-03 | Teil abgeschnitten | „AB! $40“ liest sich wie „ab 40 Dollar“ -> **nur „+$40“** | K | behoben | B, Bild „AB! +$674“, G2 |
 | M-0193 | HUD-11 | Boss-Angriff, Handy | Warnung abgeschnitten („SEISMISCHER SCHLAG —…“), „SPRINGEN“ fehlt, Schrift 12 -> **zwei Wörter, groß** | S | behoben | B, Warnung „MAGNET!“ groß und ganz (Beben und Laser nicht erneut gesehen), Runde 15 |
 | M-0194 | TX-04 | Aufgabe geschafft | „QUEST FERTIG: …“ englisch, lang, zweizeilig klein -> **kurz: was es gibt und wo** | M | gebaut-ungeprüft | D, QuestService, Runde 15 |
 | M-0195 | HUD-11 | Boss-Angriff | Warnung liegt über der Paket-Meldung, deren Text schaut darunter hervor -> **Meldung solange weg** | K | offen | B, Runde 15 |
@@ -345,7 +345,7 @@ Beweisstufen A–E siehe Skill. Nummern werden nie neu vergeben.
 | M-0343 | WE-04 | Arena | Teile alter Titanen bleiben liegen -> **nach kurzer Zeit wegräumen** | mittel | offen | B, G2 |
 | M-0344 | TX-06 | Kern tragen | „Tasche voll! Ab zum Verkauf“, obwohl der Kern zum Dock soll -> **Meldung nennt das Dock** | mittel | gebaut-ungeprüft | D, G2 |
 | M-0345 | HUD-15 | Kampf | Zwei Banner lagen übereinander -> **Ansage rückt darunter** | schwer | gebaut-ungeprüft | D, G2 |
-| M-0346 | VE-02 | Insel | Lila Winkel auf dem Boden, Sinn nicht erkennbar -> **erklären oder entfernen** | klein | offen | B, G2 |
+| M-0346 | VE-02 | Insel | Lila Winkel auf dem Boden, Sinn nicht erkennbar -> **erklären oder entfernen** | klein | gebaut-ungeprüft | D, Wegpfeile immer blau, G2 |
 | M-0347 | HUD-16 | Dock | Tafel am Roboter wiederholt das Torschild -> **Tafel weg** | klein | offen | B, G2 |
 | M-0348 | TX-07 | Kern tragen | „KERN EXTRAKTION — ZUM DOCK“, klein und zweizeilig -> **„KERN! Bring ihn zum Dock“** | mittel | behoben | B, G2 |
 | M-0349 | TX-08 | Kampf | „BAUCH-TRESOR-DROPS“ versteht kein Kind -> **„3× Extra-Beute“** | klein | gebaut-ungeprüft | D, G2 |
@@ -356,11 +356,11 @@ Beweisstufen A–E siehe Skill. Nummern werden nie neu vergeben.
 | M-0354 | TX-09 | Kern offen | „Säure steigt — hoch auf die Gerüste!“, beides gibt es nicht -> **„Schneide ihn heraus!“** | schwer | gebaut-ungeprüft | D, G2 |
 | M-0355 | HUD-21 | Kampf, Handy | „AB! $“ lag auf dem Raid-Banner -> **tiefer** | schwer | gebaut-ungeprüft | D, G2 |
 | M-0356 | TX-10 | Kampf | „RAID MEILENSTEIN II — 18K DMG“, Englisch und Fachwort -> **„Team-Ziel 2 geschafft!“** | mittel | gebaut-ungeprüft | D, G2 |
-| M-0357 | HUD-22 | Sieg, Handy | Sieg-Tafel liegt am Rand auf dem Schneide-Knopf -> **schmaler** | klein | offen | B, G2 |
+| M-0357 | HUD-22 | Sieg, Handy | Sieg-Tafel liegt am Rand auf dem Schneide-Knopf -> **schmaler** | klein | gebaut-ungeprüft | D, Tafel am Handy 350 breit, G2 |
 | M-0358 | TX-11 | Meldungen | Pit-Kanone meldet „OVERCHARGED PIT RAILGUN (DMG)“ -> **einfaches Deutsch** | mittel | widerlegt | D + Spiel: Kanonen liegen im Lager, Workspace.PitRailguns leer, G2 |
 | M-0359 | FX-04 | Kampf, Handy | Große gelbe Raute verdeckt kurz die Bildmitte, Quelle noch unbekannt -> **kleiner oder weg** | schwer | offen | B, G2 |
 | M-0360 | HUD-23 | Handy | Ein Zeichen steckt halb hinter dem Bonus-Feld -> **Platz schaffen** | klein | offen | B, G2 |
-| M-0361 | HUD-24 | Handy | Bei wenig Füllung liegt der Balken-Punkt auf dem Wort „Tasche“ -> **Balken erst ab sichtbarer Breite** | klein | offen | B, G2 |
+| M-0361 | HUD-24 | Handy | Bei wenig Füllung liegt der Balken-Punkt auf dem Wort „Tasche“ -> **Balken erst ab sichtbarer Breite** | klein | gebaut-ungeprüft | D, Balken erst ab 10 %, G2 |
 | M-0362 | ST-04 | Tasche | Drohne startete vor ihrer Stufe: Tasche zeigte 638 statt 812 kg -> **Größe wird nachgezogen** | schwer | behoben | B, zwei Starts 812 kg, CompanionDroneService; viel Geld/Tasche sonst vom Nutzer selbst, G2 |
 | M-0363 | TX-03 | Meldungen | „Crew“, „Cooldown“, „Flash-Deal“, „Volatile Cargo“, „Salvage-Speed“ in Meldungen -> **einfaches Deutsch** | mittel | gebaut-ungeprüft | D, G2 |
 | M-0364 | TX-07 | Talente | „Skills zurueckgesetzt“ -> **„Talente zurückgesetzt“** | klein | gebaut-ungeprüft | D, G2 |
@@ -376,7 +376,7 @@ Beweisstufen A–E siehe Skill. Nummern werden nie neu vergeben.
 | M-0374 | TX-27 | Schnellreise | „Säure-Grube“, es gibt keine Säure -> **„Hier kämpfst du gegen den Titan“** | mittel | gebaut-ungeprüft | D, G2 |
 | M-0375 | TX-15 | altes Laden-Fenster | zwei Texte passen nicht ins Feld -> **kürzen oder Rest entfernen** | klein | offen | C, Skript, G2 |
 | M-0376 | KN-02 | Emote beenden | Knopf nur 34 Pixel hoch -> **48** | mittel | gebaut-ungeprüft | D, G2 |
-| M-0377 | TX-32 | Schnellreise, Handy | „Freigeschaltet“ winzig -> **größer** | klein | offen | B, Bild, G2 |
+| M-0377 | TX-32 | Schnellreise, Handy | „Freigeschaltet“ winzig -> **größer** | klein | gebaut-ungeprüft | D, Schrift 14, G2 |
 | M-0378 | TX-27 | Titan taumelt | Hinweis „Railgun bereit“, aber auf der Insel gibt es keine Kanone -> **ausgeblendet** | schwer | gebaut-ungeprüft | D, G2 |
 | M-0379 | TX-03 | Kampf-Banner | „Titan Staggered“, „Breach Link“, „Co-op“, „Resonance“ -> **einfaches Deutsch** | mittel | gebaut-ungeprüft | D, G2 |
 | M-0380 | TX-02 | Tausch & Team | „Lock“, „Trade“, „Crew“, „Cash“ -> **„Fertig“, „Tauschen“, „Team“, „Geld“** | mittel | behoben | C, Testdaten und Bild, G2 |

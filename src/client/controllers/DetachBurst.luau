@@ -66,7 +66,7 @@ local _token = 0
 
 local function _pop(label: TextLabel, value: number): ()
 	_total += value
-	label.Text = string.format("AB! $%d", _total)
+	label.Text = string.format("AB! +$%d", _total)
 	local scale = label:FindFirstChildOfClass("UIScale")
 	if scale then
 		scale.Scale = 0.6

@@ -71,7 +71,7 @@ function GoalArrows.hide(): ()
 	end
 end
 
-function GoalArrows.show(from: Vector3, to: Vector3, color: Color3, now: number): ()
+function GoalArrows.show(from: Vector3, to: Vector3, _color: Color3, now: number): ()
 	local folder = _ensure()
 	local flat = Vector3.new(to.X - from.X, 0, to.Z - from.Z)
 	local distance = flat.Magnitude
@@ -91,7 +91,8 @@ function GoalArrows.show(from: Vector3, to: Vector3, color: Color3, now: number)
 		arrow.left.CFrame = frame * CFrame.new(-1.05, 0, 0) * CFrame.Angles(0, math.rad(-42), 0)
 		arrow.right.CFrame = frame * CFrame.new(1.05, 0, 0) * CFrame.Angles(0, math.rad(42), 0)
 		for _, part in { arrow.left, arrow.right } do
-			part.Color = color:Lerp(Color3.fromRGB(0, 80, 220), 0.35)
+			-- immer dasselbe kraeftige Blau: gemischte Zielfarben wirkten lila wie Deko
+			part.Color = Color3.fromRGB(20, 110, 255)
 			part.Transparency = if visible then 0 else 1
 		end
 	end

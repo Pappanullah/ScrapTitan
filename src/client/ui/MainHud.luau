@@ -2542,7 +2542,7 @@ local function _initRaidMvpBanner(screenGui: ScreenGui): ()
 
 	local banner = Instance.new("Frame")
 	banner.Name = "RaidMvpBanner"
-	banner.Size = UDim2.fromOffset(420, 80)
+	banner.Size = UDim2.fromOffset(UiTheme.phoneSize(420, 350), 80)
 	banner.Position = UDim2.new(0.5, -210, 1, -258)
 	banner.BackgroundColor3 = UiTheme.COLORS.BG_DARK
 	banner.BackgroundTransparency = 0.06
@@ -4391,7 +4391,7 @@ function MainHud.init(
 	aerialLabel.TextSize = 12
 	aerialLabel.TextScaled = false
 	aerialLabel.TextColor3 = Color3.fromRGB(242, 250, 255)
-	aerialLabel.Text = "◆ Luft-Schnitt: 1.6× Schaden"
+	aerialLabel.Text = "◆ Spring-Treffer: stärker!"
 	aerialLabel.TextTruncate = Enum.TextTruncate.AtEnd
 	aerialLabel.ZIndex = 13
 	aerialLabel.Parent = aerialReadyPill
@@ -5676,7 +5676,7 @@ function MainHud.init(
 				aerialStroke.Transparency = 0.08
 				aerialReadyPill.BackgroundColor3 = UiTheme.COLORS.BG_DARK
 			else
-				tierText = string.format("◆ Luft-Schnitt: %.1f× Schaden", mult)
+				tierText = string.format("◆ Spring-Treffer: %.1f× stärker!", mult)
 				tierColor = Color3.fromRGB(85, 240, 255)
 				aerialStroke.Thickness = 1.6
 				aerialStroke.Transparency = 0.08
