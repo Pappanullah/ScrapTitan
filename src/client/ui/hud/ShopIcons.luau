@@ -111,9 +111,33 @@ local function _star(box: Frame, x: number, y: number, size: number, color: Colo
 	_shape(box, x, y, size // 2, size // 2, color, size // 4)
 end
 
-DRAW.Scav_CutSpeed = DRAW.CutterPower
-DRAW.Phan_StealthDur = DRAW.MagnetRadius
-DRAW.Phan_CoreSpeed = DRAW.WalkSpeed
+DRAW.Scav_CutSpeed = function(box: Frame)
+	-- Blitz ueber Saegeblatt: schneller schneiden
+	for i = 0, 3 do
+		_shape(box, 30, 30, 46, 10, STEEL, 3, i * 45)
+	end
+	_shape(box, 30, 30, 32, 32, STEEL, 16)
+	_shape(box, 35, 19, 12, 30, YELLOW, 2, 30)
+	_shape(box, 26, 39, 12, 30, YELLOW, 2, 30)
+end
+DRAW.Phan_StealthDur = function(box: Frame)
+	-- Wirbel: Ringe ziehen die Beute nach innen
+	_shape(box, 30, 30, 52, 52, BLUE, 26)
+	_shape(box, 30, 30, 38, 38, WHITE, 19)
+	_shape(box, 30, 30, 26, 26, BLUE, 13)
+	_shape(box, 30, 30, 14, 14, YELLOW, 7)
+	_shape(box, 49, 11, 14, 14, YELLOW, 3, 45)
+end
+DRAW.Phan_CoreSpeed = function(box: Frame)
+	-- Kern mit Fluegeln: tragen ohne Gewicht
+	for _, side in { -1, 1 } do
+		for i = 0, 2 do
+			_shape(box, 30 + side * (19 - i * 2), 17 + i * 10, 22 - i * 4, 8, WHITE, 4, side * -20)
+		end
+	end
+	_shape(box, 30, 34, 26, 26, GREEN, 13)
+	_shape(box, 30, 34, 12, 12, YELLOW, 6)
+end
 DRAW.Scav_CritChance = function(box: Frame)
 	-- Zielscheibe: Volltreffer
 	_shape(box, 30, 28, 50, 50, RED, 25)
@@ -141,10 +165,14 @@ DRAW.Phan_Cooldown = function(box: Frame)
 	end
 end
 DRAW.Phan_VaultBreak = function(box: Frame)
+	-- Krabbe mit Treffer-Stern
 	_crab(box, RED)
+	_star(box, 46, 15, 24, YELLOW)
 end
 DRAW.Tyc_Overcharge = function(box: Frame)
-	_crab(box, YELLOW)
+	-- Krabbe mit Muenze: Praemie
+	_crab(box, RED)
+	_coin(box, 44, 44, 28)
 end
 DRAW.Tyc_Passive = function(box: Frame)
 	for i = 0, 2 do

@@ -310,3 +310,4 @@ Beweisstufen A–E siehe Skill. Nummern werden nie neu vergeben.
 | M-0308 | EF-10 | Schneiden | „AB! $22“ dreimal übereinander auf der Figur, unlesbar -> **eine hochzählende Zahl** | mittel | behoben | B, „AB! $127“, Handy-Simulation, G2 |
 | M-0309 | SP-01 | Titan-Stufe | Nach dem ersten Sieg kam jede Stufe bis 5 zufällig, auch für Neue -> **eine Stufe je Sieg** | schwer | gebaut-ungeprüft | D, TitanSpawnerService |
 | M-0310 | ST-01 | Starterpaket | Angebot wird vom Server gesendet, nichts zeigt es an -> **Entscheidung des Nutzers: zeigen oder abschalten** | mittel | offen | D, Fernleitungs-Karte |
+| M-0311 | SY-01 | Talente | Vier Talente nutzten das Bild eines anderen Dings (Säge, Magnet, Schuh, zwei gleiche Krabben) -> **je ein eigenes Bild** | mittel | behoben | B, alle drei Reiter am Handy-Simulator, G2 |
