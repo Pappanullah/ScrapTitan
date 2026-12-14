@@ -333,3 +333,19 @@ Beweisstufen A–E siehe Skill. Nummern werden nie neu vergeben.
 | M-0331 | VE-01 | Dock | Nicht erkennbar, wohin ein Kern gehört und wozu -> **Schild „TITAN-KERN = GELD“ und gelbe Ringe** | mittel | behoben | B, G2 |
 | M-0332 | TX-03 | Dock, Verkaufsfeld | Schrift auf dem grünen Feld am Handy unlesbar -> **Zeichen größer oder Schild daneben** | klein | offen | B, G2 |
 | M-0333 | ST-03 | Konsole | Dreimal „Asset type does not match“ (Kennung 203785492) beim Start -> **Quelle finden und entfernen** | klein | offen | B, Konsole, G2 |
+| M-0334 | FX-02 | Kampf, Kern offen | Pinke Fläche verdeckt kurz ein Drittel des Bildschirms -> **Effekt kleiner oder durchsichtiger** | schwer | offen | B, G2 |
+| M-0335 | WE-03 | Dock, Kern tragen | Zielstrahl verdeckte Sockel und Schilder -> **dünner, am Dock ausgeblendet** | schwer | behoben | B, G2 |
+| M-0336 | FX-03 | Kern tragen | Eigene Figur leuchtete weiß durch alles -> **nur gelber Umriss** | mittel | behoben | B, G2 |
+| M-0337 | MO-01 | Dock, Sockel | Gewöhnlicher Kern war ein weißer Fleck -> **orange und größer** | schwer | behoben | B, G2 |
+| M-0338 | HUD-12 | Dock | „SCHILD AN!“ stand fern vom Titanen über den Schildern -> **nur an der Grube** | mittel | behoben | B, G2 |
+| M-0339 | TX-04 | Kampf | „CRITICAL BREACH“ auf Englisch -> **„VOLLTREFFER“** | mittel | gebaut-ungeprüft | D, G2 |
+| M-0340 | HUD-13 | Kern offen | Titan-Balken blieb leer -> **zeigt Leben des Kerns** | mittel | behoben | B, G2 |
+| M-0341 | TX-05 | Meldungen | Meldungen mit „+“ am Anfang waren gequetscht und abgeschnitten -> **nur kurze Zeilen klein** | schwer | behoben | B (Meldung per Testskript), G2 |
+| M-0342 | HUD-14 | Sieg | Zwei Sieg-Tafeln gleichzeitig -> **eine** | klein | offen | B, G2 |
+| M-0343 | WE-04 | Arena | Teile alter Titanen bleiben liegen -> **nach kurzer Zeit wegräumen** | mittel | offen | B, G2 |
+| M-0344 | TX-06 | Kern tragen | „Tasche voll! Ab zum Verkauf“, obwohl der Kern zum Dock soll -> **Meldung nennt das Dock** | mittel | offen | B, G2 |
+| M-0345 | HUD-15 | Kampf | Zwei Banner lagen übereinander -> **Ansage rückt darunter** | schwer | gebaut-ungeprüft | D, G2 |
+| M-0346 | VE-02 | Insel | Lila Winkel auf dem Boden, Sinn nicht erkennbar -> **erklären oder entfernen** | klein | offen | B, G2 |
+| M-0347 | HUD-16 | Dock | Tafel am Roboter wiederholt das Torschild -> **Tafel weg** | klein | offen | B, G2 |
+| M-0348 | TX-07 | Kern tragen | „KERN EXTRAKTION — ZUM DOCK“, klein und zweizeilig -> **„KERN! Bring ihn zum Dock“** | mittel | behoben | B, G2 |
+| M-0349 | TX-08 | Kampf | „BAUCH-TRESOR-DROPS“ versteht kein Kind -> **„3× Extra-Beute“** | klein | offen | B, G2 |

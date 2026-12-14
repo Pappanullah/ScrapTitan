@@ -1666,7 +1666,7 @@ local function _initCoreExtractionHud(screenGui: ScreenGui): ()
 	label.Font = Enum.Font.GothamBlack
 	label.TextScaled = true
 	label.TextColor3 = UiTheme.COLORS.ACCENT_GOLD
-	label.Text = "◆ KERN EXTRAKTION"
+	label.Text = "◆ KERN!"
 	do
 		local limit = Instance.new("UITextSizeConstraint")
 		limit.MaxTextSize = 12
@@ -1718,11 +1718,9 @@ local function _initCoreExtractionHud(screenGui: ScreenGui): ()
 			distText = string.format(" (%dm)", dist)
 		end
 
-		local dockStr = if dockIndex > 0
-			then string.format("DOCK #%d%s", dockIndex, distText)
-			else "ZUM DOCK"
+		local dockStr = if dockIndex > 0 then string.format("Dock%s", distText) else "Dock"
 		label.Text =
-			string.format("◆ KERN EXTRAKTION — %s | +$%s", dockStr, _formatCashDot(coreValue))
+			string.format("◆ KERN! Bring ihn zum %s · +$%s", dockStr, _formatCashDot(coreValue))
 
 		if not pill.Visible then
 			pill.Visible = true
@@ -5645,7 +5643,10 @@ function MainHud.init(
 	local toastStroke = toastLbl:FindFirstChildOfClass("UIStroke")
 	local function _showToast(text: string, color: Color3?, strokeColor: Color3?): ()
 		-- "+Teil" beim Einsammeln: klein, und nie ueber einem offenen Fenster
-		local pickup = string.sub(text, 1, 1) == "+" and not string.find(text, "$", 1, true)
+		-- nur kurze Zeilen: "+1 Talent-Punkt (...)" wurde sonst in das kleine Feld gequetscht
+		local pickup = string.sub(text, 1, 1) == "+"
+			and #text <= 24
+			and not string.find(text, "$", 1, true)
 		if pickup and UiTheme.isWindowOpen() then
 			return
 		end
@@ -5666,7 +5667,8 @@ function MainHud.init(
 		local touch = UserInputService.PreferredInput == Enum.PreferredInput.Touch
 		-- auf schmalen Schirmen schmaler, damit sie neben dem Schneide-Knopf bleibt
 		local narrow = touch or screenGui.AbsoluteSize.X < 900
-		toastLbl.Size = UDim2.fromOffset(if narrow then 290 else 460, 34)
+		-- zwei Zeilen Platz: laengere Meldungen waren unten abgeschnitten
+		toastLbl.Size = UDim2.fromOffset(if narrow then 290 else 460, 44)
 		local half = if narrow then -186 else -230
 		if pickup then
 			toastLbl.Size = UDim2.fromOffset(200, 24)
@@ -7281,7 +7283,15 @@ function MainHud.init(
 			TweenService:Create(
 				titanBarFill,
 				TweenInfo.new(0.25),
-				{ Size = UDim2.fromScale(math.clamp(payload.integrityPercent / 100, 0, 1), 1) }
+				-- bei offenem Kern sind alle Panzerteile ab: der Balken zeigt dann den Kern
+				{
+					Size = UDim2.fromScale(
+						if payload.coreExposed
+							then _coreHealth()
+							else math.clamp(payload.integrityPercent / 100, 0, 1),
+						1
+					),
+				}
 			):Play()
 			if payload.collapseCountdown > 0 then
 				titanLabel.Text =
@@ -7290,7 +7300,6 @@ function MainHud.init(
 				titanBarFill.BackgroundColor3 = UiTheme.COLORS.RED
 			elseif payload.coreExposed then
 				titanLabel.Text = string.format("KERN OFFEN! %s", shownName)
-				titanBarFill.Size = UDim2.fromScale(_coreHealth(), 1)
 				titanLabel.TextColor3 = UiTheme.COLORS.CYAN
 				titanBarFill.BackgroundColor3 = UiTheme.COLORS.CYAN
 			else

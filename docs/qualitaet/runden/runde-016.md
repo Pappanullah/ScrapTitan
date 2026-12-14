@@ -18,3 +18,13 @@ Geprüft (B, Studio-Gerätesimulation iphone_7 und 1080p): HUD, Kampf, Shop, Sam
 Talente, Optionen, Starterpaket, Verkaufen, Dock.
 
 Sperre: In `ungeprueft.md` stehen mehr als 10 Punkte. Nächster Schritt ist Prüfen, nichts Neues.
+
+## Prüfschritt: ein ganzer Titan-Kampf
+
+Ausgangslage per Testskript (Stufe C): Figur an jedes Teil gesetzt, gleicher Schneide-Befehl wie im Spiel.
+Kern, Sockel und Flucht normal ausgelöst (B).
+
+Belegt: Sieg, Abzeichen TITAN_DOWN (Konsole), Stufe 1 -> 2, Flucht 2 -> 1, Kern auf Sockel, „+$8/s“,
+Verkaufen auf dem Dock-Feld. U-05, U-12, U-13, U-19, U-22 gestrichen.
+
+Zwischenstand: 43 neue Mängel (Ziel 60), 27 behoben mit Stufe B (Ziel 30). Ergebnis weiter **NICHT ERFÜLLT**.

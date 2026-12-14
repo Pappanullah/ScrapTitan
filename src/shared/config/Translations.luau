@@ -128,7 +128,7 @@ Translations.EXACT = {
 	["HITZE"] = "HEAT",
 	["KERN OFFEN!"] = "CORE OPEN!",
 	["[MYTHIC] Saison-Titan-Kern"] = "[MYTHIC] Season titan core",
-	["◆ KERN EXTRAKTION"] = "◆ CORE RUN",
+	["◆ KERN!"] = "◆ CORE!",
 	["◆ Dock-Trophäe"] = "◆ Dock trophy",
 	["VOM WÄCHTER ERWISCHT! Beute fallen gelassen!"] = "CAUGHT BY THE GUARD! Loot dropped!",
 	["[TIEFSEE] Auktions-Kern"] = "[DEEP SEA] Auction core",
@@ -775,7 +775,7 @@ Translations.PATTERNS = {
 	},
 	{ "^Schneide ihn in Stücke!$", "Cut it to pieces!" },
 	{ "^★ FÜNFER%-KETTE %(%+40%% VOLLTREFFER | (.-)s%)$", "★ FIVE-CHAIN (+40%% CRIT | %1s)" },
-	{ "^◆ KERN EXTRAKTION — (.-) | %+%$(.-)$", "◆ CORE RUN — %1 | +$%2" },
+	{ "^◆ KERN! Bring ihn zum (.-) · %+%$(.-)$", "◆ CORE! Take it to your %1 · +$%2" },
 	{ "^★ BOUNTY ERFÜLLT: (.-) %(%+%$(.-)%)!$", "★ BOUNTY DONE: %1 (+$%2)!" },
 	{
 		"^★ TITAN MVP: (.-) — (.-)%% Schaden! %+%$(.-)$",
