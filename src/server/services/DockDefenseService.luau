@@ -257,7 +257,7 @@ function DockDefenseService.init(): ()
 		if not PlayerDataService.spendCash(player, def.cost) then
 			PlayerDataService.sendToast(
 				player,
-				string.format("Nicht genug Cash ($%d nötig)!", def.cost),
+				string.format("Nicht genug Geld ($%d nötig)!", def.cost),
 				Color3.fromRGB(255, 95, 95)
 			)
 			return

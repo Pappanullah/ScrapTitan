@@ -297,9 +297,14 @@ function UiTheme.addButtonJuice(button: TextButton): ()
 	local baseStrokeTransparency = if existingStroke then existingStroke.Transparency else 0.25
 	local baseStrokeThickness = if existingStroke then existingStroke.Thickness else 1.5
 	local isHovering = false
+	local isPressed = false
 
 	button.MouseEnter:Connect(function()
 		isHovering = true
+		-- am Touch-Schirm kommt "drueber" erst nach "gedrueckt": der Druck gewinnt
+		if isPressed then
+			return
+		end
 		TweenService:Create(
 			scaleObj,
 			TweenInfo.new(0.12, Enum.EasingStyle.Back, Enum.EasingDirection.Out),
@@ -318,6 +323,7 @@ function UiTheme.addButtonJuice(button: TextButton): ()
 	end)
 	button.MouseLeave:Connect(function()
 		isHovering = false
+		isPressed = false
 		TweenService:Create(
 			scaleObj,
 			TweenInfo.new(0.14, Enum.EasingStyle.Quad, Enum.EasingDirection.Out),
@@ -335,6 +341,7 @@ function UiTheme.addButtonJuice(button: TextButton): ()
 		end
 	end)
 	button.MouseButton1Down:Connect(function()
+		isPressed = true
 		TweenService:Create(
 			scaleObj,
 			TweenInfo.new(0.06, Enum.EasingStyle.Quad, Enum.EasingDirection.Out),
@@ -342,6 +349,7 @@ function UiTheme.addButtonJuice(button: TextButton): ()
 		):Play()
 	end)
 	button.MouseButton1Up:Connect(function()
+		isPressed = false
 		local targetScale = if isHovering then 1.05 else 1.0
 		TweenService:Create(
 			scaleObj,

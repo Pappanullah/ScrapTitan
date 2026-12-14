@@ -139,7 +139,7 @@ local function _tryFuseDrone(player: Player, fxOrigin: Vector3?): boolean
 		if not PlayerDataService.spendCash(player, nextDef.cost) then
 			PlayerDataService.sendToast(
 				player,
-				string.format("Zu wenig Cash! Benötigt: $%d für %s.", nextDef.cost, nextDef.name),
+				string.format("Nicht genug Geld! $%d nötig für %s.", nextDef.cost, nextDef.name),
 				Color3.fromRGB(255, 110, 90)
 			)
 			return false

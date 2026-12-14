@@ -80,7 +80,7 @@ function DockSkinService.init(): ()
 				if not PlayerDataService.spendCash(player, def.cost) then
 					PlayerDataService.sendToast(
 						player,
-						string.format("Zu wenig Cash ($%d benötigt)!", def.cost),
+						string.format("Nicht genug Geld ($%d nötig)!", def.cost),
 						Color3.fromRGB(255, 100, 100)
 					)
 					return

@@ -257,3 +257,11 @@ Beweisstufen A–E siehe Skill. Nummern werden nie neu vergeben.
 | M-0255 | TX-02 | Geschenk Tag 7 | „Titan-Kern“: was man damit macht, steht nirgends -> **ein Satz oder Geld-Wert** | K | behoben | B, „bringt Geld!“, hd_1080, Runde 15 |
 | M-0256 | FE-03 | Aufgaben | „noch nicht“ steht wie ein Knopf da, tut aber nichts -> **als Fortschritt zeigen, nicht als Knopf** | K | behoben | B, blasser Text ohne Rahmen, hd_1080, Runde 15 |
 | M-0257 | HUD-03 | Schneiden Handy | Der Zeit-Strich unter „SERIE!“ liegt neben der Hitze-Leiste und wirkt wie ein Teil davon -> **mehr Abstand** | K | offen | B, Handy-Simulation |
+| M-0258 | KN-12 | Handy, alle Knöpfe | Beim Drücken wird der Knopf größer statt einzusinken („drüber“ überschreibt „gedrückt“) -> **sinkt ein** | M | behoben | C, Maus im Handy-Format: Größe 0,93 beim Halten, Runde 15 |
+| M-0259 | TX-02 | Meldungen | „Zu wenig Cash“ mischt Englisch in deutsche Sätze -> **„Nicht genug Geld“** | M | behoben | B, Fenster Stil, Runde 15 |
+| M-0260 | KN-02 | Aufgaben Handy | „Abholen!“ nur 44 hoch -> **mindestens 48** | M | behoben | B, Handy-Simulation: 49,9 gemessen |
+| M-0261 | KN-03 | Aufgaben, Reiter | Nur 4 Pixel Abstand zwischen den Reitern -> **mindestens 8** | K | offen | B, Handy-Simulation |
+| M-0262 | KN-17 | Menüs | Neu dazugekommene Dinge haben kein „neu“-Zeichen -> **Punkt oder Wort** | K | offen | B, Handy-Simulation |
+| M-0263 | KN-18 | Kaufknöpfe | Nach dem Druck kein „wartet“-Zustand -> **kurz abgedunkelt** | K | offen | D, ShopWindow.luau |
+| M-0264 | KN-30 | Geschenk | Langer Satz im Knopf (5 Wörter) sieht drückbar aus -> **als Textzeile** | K | offen | B, hd_1080 |
+| M-0265 | KN-32 | Sammlung Handy | Namen nur 13,4 Pixel -> **mindestens 14** | K | gebaut-ungeprüft | D, Schrift 15 -> 16 |

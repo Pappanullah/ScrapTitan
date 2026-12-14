@@ -135,7 +135,7 @@ local function _rerollCoreMutation(player: Player): boolean
 	if not PlayerDataService.spendCash(player, cost) then
 		PlayerDataService.sendToast(
 			player,
-			string.format("Nicht genug Cash ($%d nötig)!", cost),
+			string.format("Nicht genug Geld ($%d nötig)!", cost),
 			Color3.fromRGB(255, 95, 95)
 		)
 		return false

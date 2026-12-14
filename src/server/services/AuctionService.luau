@@ -176,7 +176,7 @@ function AuctionService.init(): ()
 		if not PlayerDataService.spendCash(player, newBid) then
 			PlayerDataService.sendToast(
 				player,
-				string.format("Nicht genug Cash ($%d nötig)!", newBid),
+				string.format("Nicht genug Geld ($%d nötig)!", newBid),
 				Color3.fromRGB(255, 95, 95)
 			)
 			return

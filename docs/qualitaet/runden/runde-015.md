@@ -4,14 +4,14 @@
 
 | Vorgabe | Soll | Ist |
 |---|---|---|
-| Neue Mängel | 60 | 111 |
-| Behoben (Stufe B) | 30 | 70 |
+| Neue Mängel | 60 | 119 |
+| Behoben (Stufe B) | 30 | 72 |
 | Davon schwer/Blocker | 10 | 19 |
 | Wow oder Neubau | Neubau | 1 (Optionen-Fenster) |
 | Bereiche | 5 | 5 (Spielgefühl, Verständlichkeit, Oberfläche, Wirtschaft, Modelle) |
 | Kataloge | 6 | 1 (05); 21 zu 85 % beantwortet, noch Punkte offen |
 | Eigene Ideen | 5 | 5 |
-| Neue Aufgaben/Mängel | 50 | 111 |
+| Neue Aufgaben/Mängel | 50 | 119 |
 
 ## Neuling gespielt
 Frischer Test-Speicher, Handy-Simulation iPhone 13 (teils PC, weil die Simulation beim Neustart wegfiel), gelaufen und gedrückt wie ein Spieler.
@@ -90,3 +90,11 @@ Damit: ST-29 Ja (C), ST-32 Ja (C), ST-38 Ja (C).
 ## Neuer Spieler, zweiter Durchgang (Handy-Simulation, Profil per Testbefehl zurückgesetzt: C)
 Gesehen: erstes Ziel sofort sichtbar, erster Schnitt nach Hinlaufen, Verkauf, „HIER!“ am Shop, Schild-Phase mit Bodenpfeilen zu allen drei Kristallen.
 Gefunden: M-0244 bis M-0253. Zeiten nicht gestoppt (Werkzeug-Wartezeit).
+
+## Katalog 04 Knöpfe (Handy 667×375 und PC, teilweise)
+Gemessen: HUD, Mehr, Sammlung, Aufgaben, Shop, Stil, Optionen. Kleinster Knopf nach der Korrektur: 48 Pixel.
+- Ja (B): KN-02, KN-06, KN-07, KN-08, KN-10, KN-11, KN-13, KN-14, KN-15, KN-20, KN-21, KN-22, KN-25, KN-31, KN-33, KN-36, KN-38, KN-39, KN-41, KN-50, KN-51, KN-53, KN-57, KN-58
+- Ja (C): KN-01 (im kleineren Format gemessen), KN-04, KN-12, KN-23, KN-27, KN-29, KN-37, KN-43, KN-44, KN-54, KN-59
+- Nein: KN-03 (M-0261), KN-17 (M-0262), KN-18 (M-0263), KN-30 (M-0264), KN-32 (M-0265)
+- trifft nicht zu: KN-09 (kein gefährlicher Knopf in den Fenstern)
+- ungeprüft: KN-05, KN-28, KN-45, KN-46, KN-48, KN-60, KN-61, KN-62 (noch nicht versucht) · KN-16, KN-40, KN-42, KN-47, KN-49, KN-52 (Zustand nicht hergestellt) · KN-19 (Abklingzeit nicht gesehen) · KN-24 (Ton, Nutzer) · KN-26 (Freunde-Fenster erscheint in Studio nicht) · KN-34, KN-35 (Sprache nicht umgestellt) · KN-55, KN-56 (echter Finger und Gamepad, Nutzer)

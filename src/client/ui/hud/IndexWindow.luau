@@ -201,7 +201,7 @@ function IndexWindow.create(parent: Instance, entries: { Entry })
 				then "Schneide es ab!"
 				elseif tab == 2 then "Hol den Kern!"
 				else "Noch nie gefunden"
-			WindowKit.label(card, if has then entry.name else todo, 15, 48, 32)
+			WindowKit.label(card, if has then entry.name else todo, 16, 48, 32)
 		end
 
 		local goal = ""

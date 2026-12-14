@@ -312,7 +312,7 @@ Translations.EXACT = {
 	["KERN-FUSIONS-REAKTOR\n(Kern aufwerten: $400)"] = "CORE FUSION REACTOR\n(upgrade core: $400)",
 	["Kern überladen ($400)"] = "Charge core ($400)",
 	["Bringe einen Titan-Kern zum Reaktor!"] = "Bring a titan core to the reactor!",
-	["Nicht genug Cash ($400 nötig)!"] = "Not enough cash ($400 needed)!",
+	["Nicht genug Geld ($400 nötig)!"] = "Not enough cash ($400 needed)!",
 	["AUFTRAGS-TERMINAL\n3 WEEKLY CONTRACTS\n[E] ÖFFNEN"] = "TASK TERMINAL\n3 WEEKLY TASKS\n[E] OPEN",
 	["Aufträge öffnen"] = "Open tasks",
 	["LADE AUFTRÄGE..."] = "LOADING TASKS...",
@@ -703,7 +703,7 @@ Translations.PATTERNS = {
 	{ "^◆ SAMMLE GLUTBROCKEN!$", "◆ GRAB EMBER CHUNKS!" },
 	{ "^%+%$(%d+) %((%d+)× Schrott verkauft!%)$", "+$%1 (%2× scrap sold!)" },
 	{ "^(.-) auf Lv%.(%d+) verbessert!$", "%1 upgraded to Lv.%2!" },
-	{ "^Nicht genug Cash %(%$(%d+) nötig%)!$", "Not enough cash ($%1 needed)!" },
+	{ "^Nicht genug Geld %(%$(%d+) nötig%)!$", "Not enough cash ($%1 needed)!" },
 	{ "^Dein Anteil: (%d+)%%  ·  %+%$(%d+)$", "Your share: %1%% · +$%2" },
 	{ "^Dein Anteil: (%d+)%%$", "Your share: %1%%" },
 	{ "^Aufgabe: %+%$(%d+) und %+(%d+) Talent%-Punkt!$", "Task: +$%1 and +%2 talent point!" },
@@ -767,7 +767,7 @@ Translations.PATTERNS = {
 	},
 	{ "^%$(.-) je Fund, %$(.-) für alle$", "$%1 per find, $%2 for all" },
 	{ "Titel ausgerüstet: ", "Title equipped: " },
-	{ "^Zu wenig Cash! Benötigt: %$(.-) für (.-)%.$", "Not enough cash! Need $%1 for %2." },
+	{ "^Nicht genug Geld! %$(.-) nötig für (.-)%.$", "Not enough cash! Need $%1 for %2." },
 	{
 		"^SERVER EVENT! (.-) hat 2× Luck & 2× Overcharge %(15 Min%) gezündet!$",
 		"SERVER EVENT! %1 started 2× Luck & 2× Overcharge (15 min)!",
@@ -821,7 +821,7 @@ Translations.PATTERNS = {
 		"⚡ Server overdrive already on (%1s left)!",
 	},
 	{
-		"^Nicht genug Cash! Benötigt: %$(.-) %(oder (.-) Titan%-Kills%)%.$",
+		"^Nicht genug Geld! %$(.-) nötig %(oder (.-) Titan%-Siege%)%.$",
 		"Not enough cash! Need $%1 (or %2 titan kills).",
 	},
 	{
@@ -930,7 +930,6 @@ Translations.PATTERNS = {
 		"^K%.O%.! Dein Dock%-Schild ist (.-)s ausgefallen!$",
 		"K.O.! Your dock shield is down for %1s!",
 	},
-	{ "^Zu wenig Cash %(%$(.-) benötigt%)!$", "Not enough cash ($%1 needed)!" },
 	{ "^Dock%-Skin ausgerüstet: (.-)!$", "Dock skin equipped: %1!" },
 } :: { { string } }
 

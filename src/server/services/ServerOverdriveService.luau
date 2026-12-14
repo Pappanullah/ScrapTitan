@@ -330,7 +330,7 @@ local function _buildStation(): ()
 			PlayerDataService.sendToast(
 				player,
 				string.format(
-					"Nicht genug Cash! Benötigt: $%d (oder %d Titan-Kills).",
+					"Nicht genug Geld! $%d nötig (oder %d Titan-Siege).",
 					OVERDRIVE_COST,
 					FREE_KILLS_INTERVAL
 				),
