@@ -58,7 +58,7 @@ local CONTRACT_DEFS: { ContractDef } = {
 	{
 		id = "aerial_ace",
 		title = "Luft-Chirurg",
-		desc = "Trenne 3 Titan-Teile im Flug (Aerial Cut) ab",
+		desc = "Trenne 3 Titan-Teile im Flug ab",
 		target = 3,
 		rewardCash = 1400,
 		rewardTitle = "Luft-Chirurg",

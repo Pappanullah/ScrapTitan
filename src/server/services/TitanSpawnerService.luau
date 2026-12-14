@@ -803,8 +803,10 @@ function TitanSpawnerService.spawnTitan(
 		_activeTitanModel = nil
 	end
 
+	-- Anfaenger: solange noch keiner besiegt wurde, bleibt es bei der leichten Krake
 	local classDef = if forcedClassId and TitanConfig.TITAN_CLASSES[forcedClassId]
 		then TitanConfig.TITAN_CLASSES[forcedClassId]
+		elseif _serverKills == 0 then TitanConfig.TITAN_CLASSES.MK1_RostKrake
 		else TitanConfig.pickRandomClass()
 	_spawnNumber += 1
 	local golden = forcedGolden == true

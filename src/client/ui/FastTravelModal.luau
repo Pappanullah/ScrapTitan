@@ -292,7 +292,7 @@ function FastTravelModal.create(parent: Instance)
 	local function _refresh(): ()
 		local carryingCore = _localPlayer:GetAttribute("CarryingCore") == true
 		if carryingCore then
-			infoLabel.Text = "◆ KERN WIRD GETRAGEN — SCHNELLREISE VORUEBERGEHEND GESPERRT"
+			infoLabel.Text = "◆ KERN WIRD GETRAGEN — SCHNELLREISE VORÜBERGEHEND GESPERRT"
 			infoLabel.TextColor3 = UiTheme.COLORS.ACCENT_AMBER
 			infoStroke.Color = UiTheme.COLORS.ACCENT_AMBER
 		else

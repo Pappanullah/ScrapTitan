@@ -207,7 +207,7 @@ function IndexWindow.create(parent: Instance, entries: { Entry })
 		end
 		progress.Text = if found == 0
 			then "Schneide den Titan und finde Teile!"
-			else string.format("%d gefunden%s", found, goal)
+			else string.format("Alles zusammen: %d%s", found, goal)
 	end
 
 	local chooseTab = WindowKit.tabs(

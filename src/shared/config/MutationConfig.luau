@@ -68,7 +68,7 @@ MutationConfig.DEFINITIONS = table.freeze({
 	}),
 	Abyssal = table.freeze({
 		id = "Abyssal" :: MutationId,
-		displayName = "Abyssal",
+		displayName = "Tiefsee",
 		prefix = "[TIEFSEE] ",
 		multiplier = 4.0,
 		weight = 3,

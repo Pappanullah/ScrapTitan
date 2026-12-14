@@ -217,3 +217,15 @@ Beweisstufen A–E siehe Skill. Nummern werden nie neu vergeben.
 | M-0211 | TX-19 | Aufgaben-Lohn | „Quest-Belohnung“ im Fenster „Aufgaben“ -> **„Aufgabe: …“** | K | gebaut-ungeprüft | D, Runde 15 |
 | M-0212 | TX-23 | Gesperrter Knopf | „Noch zu! noch 2x verkaufen“ -> **„Erst noch 2x verkaufen!“** | K | gebaut-ungeprüft | D, Runde 15 |
 | M-0213 | HUD-11 | Fenster offen | Meldung nach dem Abholen liegt über der Titan-Leiste, zweizeilig -> **einzeilig, kurz** | K | offen | B, Runde 15 |
+| M-0214 | TX-26 | Sammlung | „25 gefunden“ stand auch bei KERNE, wo nichts gefunden war -> **„Alles zusammen: 25“** | M | gebaut-ungeprüft | D, IndexWindow, Runde 15 |
+| M-0215 | TX-04 | Englisch | Neue Übersetzungen standen in der falschen Liste und griffen nie -> **in die Muster-Liste** | S | behoben | B, Welt auf Englisch geprüft, Runde 15 |
+| M-0216 | TX-04 | Englisch, Welt | Teile-Namen, Docks und Orts-Schilder blieben deutsch -> **übersetzt** | M | behoben | B, Welt auf Englisch geprüft, Runde 15 |
+| M-0217 | TX-03 | Sammlung Farben | „Abyssal“ -> **„Tiefsee“** | K | gebaut-ungeprüft | D, MutationConfig, Runde 15 |
+| M-0218 | TX-02 | Sammlung Farben | „(1.2x)“ ohne Erklärung -> **„1,2× Geld“** | K | offen | B, Runde 15 |
+| M-0222 | TX-05 | Aufgabe | „(Aerial Cut)“ im deutschen Satz -> **gestrichen** | K | gebaut-ungeprüft | D, Runde 15 |
+| M-0223 | TX-04 | Englisch, Welt | „FREI“, „DEIN DOCK“, „KRAN 1“ noch deutsch -> **übersetzt** | K | gebaut-ungeprüft | D, Runde 15 |
+| M-0224 | TX-07 | Meldung | „VORUEBERGEHEND“ -> **„VORÜBERGEHEND“** | K | gebaut-ungeprüft | D, Runde 15 |
+| M-0226 | TX-20 | Überall | „Stufe“ heißt Titan-Stärke, Aufwertung und Dock -> **verschiedene Wörter** | K | offen | B, Runde 15 |
+| M-0227 | TX-23 | Meldungen | Fast jede Meldung endet mit „!“ -> **nur bei Gefahr und Erfolg** | K | offen | B, Runde 15 |
+| M-0228 | TX-24 | Shop | „16 » 19 Zieh-Weite“ ohne Einheit -> **Balken oder Einheit** | K | offen | B, Runde 15 |
+| M-0229 | TX-29 | Team-Ziel-Tafel | Vom Start aus nicht lesbar -> **größere Schrift** | K | offen | B, Runde 15 |

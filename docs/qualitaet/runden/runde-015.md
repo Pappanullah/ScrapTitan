@@ -4,14 +4,14 @@
 
 | Vorgabe | Soll | Ist |
 |---|---|---|
-| Neue Mängel | 60 | 71 |
-| Behoben (Stufe B) | 30 | 43 |
-| Davon schwer/Blocker | 10 | 13 |
+| Neue Mängel | 60 | 83 |
+| Behoben (Stufe B) | 30 | 45 |
+| Davon schwer/Blocker | 10 | 14 |
 | Wow oder Neubau | Neubau | 1 (Optionen-Fenster) |
 | Bereiche | 5 | 5 (Spielgefühl, Verständlichkeit, Oberfläche, Wirtschaft, Modelle) |
 | Kataloge | 6 | 0 |
 | Eigene Ideen | 5 | 5 |
-| Neue Aufgaben/Mängel | 50 | 71 |
+| Neue Aufgaben/Mängel | 50 | 83 |
 
 ## Neuling gespielt
 Frischer Test-Speicher, Handy-Simulation iPhone 13 (teils PC, weil die Simulation beim Neustart wegfiel), gelaufen und gedrückt wie ein Spieler.
@@ -77,3 +77,10 @@ Damit: ST-29 Ja (C), ST-32 Ja (C), ST-38 Ja (C).
 - Geschenk 3× schnell getippt: nur einmal gebucht (+150) – C
 - Aufgabe 2× schnell getippt: nur einmal gebucht, Knopf zeigt „Fertig“ – C
 - Gesperrten Knopf angetippt: Erklärung erscheint – C
+
+## Katalog 06 Texte (teilweise: 23 von 34 beantwortet, zählt noch nicht als vollständig)
+
+- Nein: TX-01 (M-0189, M-0207) · TX-02 (M-0218) · TX-03 (M-0217) · TX-04 (M-0223) · TX-05 (M-0222) · TX-07 (M-0224) · TX-11 (M-0195) · TX-20 (M-0226) · TX-23 (M-0227) · TX-24 (M-0228) · TX-26 (M-0214) · TX-29 (M-0229)
+- Ja (B): TX-06, TX-08, TX-09, TX-10, TX-15, TX-16 (Optionen, Shop, Aufgaben, Geschenk, Anzeige), TX-22, TX-25, TX-31, TX-34
+- Trifft nicht zu: TX-30 (kein freier Spielertext sichtbar)
+- ungeprüft: TX-12, TX-13, TX-32 (Dauer nicht gestoppt) · TX-14, TX-21 (nicht alle Meldungen ausgelöst) · TX-17, TX-18 (lange Namen, große Beträge nicht hergestellt) · TX-19, TX-27 · TX-28 (nicht aus allen Winkeln) · TX-33 (Geräte-Sprache nicht umstellbar)
