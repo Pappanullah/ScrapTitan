@@ -36,7 +36,7 @@ local DESTINATIONS: { DestinationDef } = {
 		id = "DeepPit",
 		title = "TITAN-GRUBE",
 		badge = "ARENA",
-		hazard = "TITAN-KAMPF & SÄURE-GRUBE",
+		hazard = "HIER KÄMPFST DU GEGEN DEN TITAN",
 		accent = UiTheme.COLORS.ACCENT_GOLD,
 		unlockRebirths = 0,
 	},

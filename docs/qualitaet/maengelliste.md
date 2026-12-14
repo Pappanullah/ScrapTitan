@@ -362,3 +362,18 @@ Beweisstufen A–E siehe Skill. Nummern werden nie neu vergeben.
 | M-0360 | HUD-23 | Handy | Ein Zeichen steckt halb hinter dem Bonus-Feld -> **Platz schaffen** | klein | offen | B, G2 |
 | M-0361 | HUD-24 | Handy | Bei wenig Füllung liegt der Balken-Punkt auf dem Wort „Tasche“ -> **Balken erst ab sichtbarer Breite** | klein | offen | B, G2 |
 | M-0362 | ST-04 | Tasche | Drohne startete vor ihrer Stufe: Tasche zeigte 638 statt 812 kg -> **Größe wird nachgezogen** | schwer | behoben | B, zwei Starts 812 kg, CompanionDroneService; viel Geld/Tasche sonst vom Nutzer selbst, G2 |
+| M-0363 | TX-03 | Meldungen | „Crew“, „Cooldown“, „Flash-Deal“, „Volatile Cargo“, „Salvage-Speed“ in Meldungen -> **einfaches Deutsch** | mittel | gebaut-ungeprüft | D, G2 |
+| M-0364 | TX-07 | Talente | „Skills zurueckgesetzt“ -> **„Talente zurückgesetzt“** | klein | gebaut-ungeprüft | D, G2 |
+| M-0365 | TX-25 | Titan | „ERST NOCH 1 TEILE“ möglich -> **Einzahl** | klein | gebaut-ungeprüft | D, G2 |
+| M-0366 | KN-02 | Pass & Schmiede, Handy | Knöpfe 21 bis 22 Pixel hoch -> **47 und mehr** | schwer | behoben | B, gemessen und Bild, G2 |
+| M-0367 | KN-02 | Schnellreise, Handy | Reisen-Knöpfe 25 Pixel -> **48** | schwer | behoben | B, gemessen und Bild, G2 |
+| M-0368 | KN-02 | Wochen-Aufträge, Handy | Abhol-Knöpfe 28 bis 41 Pixel -> **52** | schwer | behoben | B, gemessen, G2 |
+| M-0369 | KN-02 | Tausch & Team, Handy | Reiter 22 bis 37 Pixel -> **um 50** | schwer | gebaut-ungeprüft | C, Fensterhöhe geprüft, Knöpfe nicht nachgemessen, G2 |
+| M-0370 | KN-02 | Tausch & Team, Zeilen mit Mitspieler | Knöpfe in den Zeilen weiter klein -> **höhere Zeilen am Handy** | schwer | offen | D, TradeModal.luau, G2 |
+| M-0371 | TX-03 | Karte, Schilder, Schnellreise | Gebiete hießen auf Englisch -> **deutsche Namen** | mittel | behoben | B, G2 |
+| M-0372 | KN-58 | Schnellreise, Handy | Tastatur-Hinweis „[M]“ -> **weg** | mittel | behoben | B, G2 |
+| M-0373 | UI | Pass und Tausch, gewählter Reiter | dunkle Schrift mit dunklem Rand verschmiert -> **ohne Rand** | mittel | gebaut-ungeprüft | B gesehen, nach Umbau nicht geprüft, G2 |
+| M-0374 | TX-27 | Schnellreise | „Säure-Grube“, es gibt keine Säure -> **„Hier kämpfst du gegen den Titan“** | mittel | gebaut-ungeprüft | D, G2 |
+| M-0375 | TX-15 | altes Laden-Fenster | zwei Texte passen nicht ins Feld -> **kürzen oder Rest entfernen** | klein | offen | C, Skript, G2 |
+| M-0376 | KN-02 | Emote beenden | Knopf nur 34 Pixel hoch -> **48** | mittel | offen | B, gemessen, G2 |
+| M-0377 | TX-32 | Schnellreise, Handy | „Freigeschaltet“ winzig -> **größer** | klein | offen | B, Bild, G2 |

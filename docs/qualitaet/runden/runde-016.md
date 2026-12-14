@@ -35,3 +35,23 @@ Behoben: M-0342, M-0350 bis M-0353. Gebaut, nicht erneut ausgelöst: M-0334, M-0
 
 Zwischenstand: 56 neue Mängel (Ziel 60), 32 behoben mit Stufe B (Ziel 30, erreicht), davon 12 schwer (Ziel 10,
 erreicht), 1 Bereich neu (Dock), Kataloge 0 von 6, neue Ideen 0 von 5. Ergebnis weiter **NICHT ERFÜLLT**.
+
+## Knöpfe und Texte (Kataloge 04 und 06, TEILWEISE)
+
+Gemessen auf 666x374 (iphone_7): 421 Texte in 18 Menüs, nur 2 passen nicht; 4 Fenster hatten Knöpfe unter 48 Pixel.
+Ursache u. a.: Die Kamera meldet beim Start 1x1 Pixel, Handy-Abfragen beim Fensterbau galten deshalb als PC.
+
+Katalog 06: TX-01 Nein (M-0363), TX-03 Nein (M-0363, M-0371), TX-07 Ja (C, nach M-0364), TX-08 Ja (C), TX-09 Ja (C),
+TX-10 Ja (C), TX-15 Nein (M-0375), TX-27 Nein (M-0374). Alle übrigen TX: ungeprüft.
+Katalog 04: KN-02 Nein (M-0366 bis 0370, M-0376), KN-58 Nein (M-0372). Alle übrigen KN: ungeprüft.
+
+## Eigene Ideen (nicht gebaut, Sperre wegen Ungeprüft-Liste)
+1. Beim ersten Titan-Sieg ein Foto-Moment: Kamera fährt um den liegenden Kopf.
+2. Die Tasche wird sichtbar praller, je voller sie ist.
+3. Ein kleiner Wegpfeil am Boden zum eigenen Dock, solange man den Kern trägt.
+4. Fangarme, die man abschneidet, zappeln noch kurz weiter.
+5. Freunde im selben Spiel bekommen ein gemeinsames Team-Zeichen über dem Kopf.
+
+## Stand nach dieser Fortsetzung
+71 neue Mängel (Ziel 60, erreicht), 38 behoben mit Stufe B (Ziel 30), 16 davon schwer (Ziel 10), 1 Bereich neu,
+mehr als 5 Bereiche, Kataloge 0 von 6 vollständig (NICHT erreicht), 5 Ideen. Ergebnis **NICHT ERFÜLLT**.
