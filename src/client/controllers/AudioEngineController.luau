@@ -37,22 +37,15 @@ local CROSSFADE_TWEEN_INFO = TweenInfo.new(0.36, Enum.EasingStyle.Sine, Enum.Eas
 
 local DOCK_STEM_PITCH = 1
 local PIT_STEM_PITCH = 1
-local OVERLOAD_STEM_PITCH = 0.45
 
 local BASE_EQ_LOW_GAIN = 0
 local BASE_EQ_HIGH_GAIN = 0
 local BASE_REVERB_DRY_LEVEL = 0
 local BASE_REVERB_WET_LEVEL = -80
 
-local ALARM_EQ_LOW_GAIN = 4
-local ALARM_EQ_HIGH_GAIN = -3
-local ALARM_REVERB_DRY_LEVEL = -2
-local ALARM_REVERB_WET_LEVEL = -10
-
 local ZONE_DOCK = "DOCK / HUB"
 local ZONE_PIT = "PIT COMBAT"
 local ZONE_HARBOR = "SCHROTTHAFEN"
-local ZONE_OVERLOAD = "OVERLOAD ALARM"
 
 local _localPlayer: Player = Players.LocalPlayer
 local _initialized = false
@@ -66,7 +59,6 @@ local _spatialFolder: Folder? = nil
 
 local _dockStem: Sound? = nil
 local _pitStem: Sound? = nil
-local _overloadStem: Sound? = nil
 local _harborStem: Sound? = nil
 
 local _stemTargets: { [Sound]: number } = {}
@@ -76,8 +68,6 @@ local _finisherToken = 0
 local _finisherThreads: { thread } = {}
 local _finisherSounds: { Sound } = {}
 
-local _coreAlarmActive = false
-local _overloadActive = false
 local _lastEndgameAttackCounterUntil = 0
 local _lastBossRushState = ""
 local _lastBossRushStage = 0
@@ -122,9 +112,6 @@ local function _isPlayerInPit(): boolean
 end
 
 local function _computeZoneLabel(): string
-	if _overloadActive or _coreAlarmActive then
-		return ZONE_OVERLOAD
-	end
 	if _isPlayerInPit() then
 		return ZONE_PIT
 	end
@@ -133,18 +120,6 @@ local function _computeZoneLabel(): string
 		return ZONE_HARBOR
 	end
 	return ZONE_DOCK
-end
-
-local function _applyAlarmMix(active: boolean): ()
-	if _equalizer then
-		_equalizer.LowGain = if active then ALARM_EQ_LOW_GAIN else BASE_EQ_LOW_GAIN
-		_equalizer.HighGain = if active then ALARM_EQ_HIGH_GAIN else BASE_EQ_HIGH_GAIN
-	end
-
-	if _reverb then
-		_reverb.DryLevel = if active then ALARM_REVERB_DRY_LEVEL else BASE_REVERB_DRY_LEVEL
-		_reverb.WetLevel = if active then ALARM_REVERB_WET_LEVEL else BASE_REVERB_WET_LEVEL
-	end
 end
 
 local function _tweenStemVolume(stem: Sound?, targetVolume: number): ()
@@ -180,19 +155,12 @@ local function _updateAdaptiveMix(): ()
 	if zoneLabel == ZONE_HARBOR then
 		_tweenStemVolume(_dockStem, 0)
 		_tweenStemVolume(_pitStem, 0)
-		_tweenStemVolume(_overloadStem, 0)
-	elseif zoneLabel == ZONE_OVERLOAD then
-		_tweenStemVolume(_dockStem, 0)
-		_tweenStemVolume(_pitStem, 0.3)
-		_tweenStemVolume(_overloadStem, 0.05)
 	elseif zoneLabel == ZONE_PIT then
 		_tweenStemVolume(_dockStem, 0)
 		_tweenStemVolume(_pitStem, 0.3)
-		_tweenStemVolume(_overloadStem, 0)
 	else
 		_tweenStemVolume(_dockStem, 0.25)
 		_tweenStemVolume(_pitStem, 0)
-		_tweenStemVolume(_overloadStem, 0)
 	end
 end
 
@@ -434,7 +402,10 @@ local function _setupAudioMix(): ()
 	end
 	_reverb = reverb
 
-	_applyAlarmMix(false)
+	eq.LowGain = BASE_EQ_LOW_GAIN
+	eq.HighGain = BASE_EQ_HIGH_GAIN
+	reverb.DryLevel = BASE_REVERB_DRY_LEVEL
+	reverb.WetLevel = BASE_REVERB_WET_LEVEL
 
 	-- Clean up legacy single ambient hum if present from older runtime state
 	local legacyAmbient = group:FindFirstChild("IndustrialAmbientHum")
@@ -459,24 +430,6 @@ local function _setupAudioMix(): ()
 	)
 	_pitStem = pitStem
 
-	local overloadStem =
-		_getOrCreateStem(group, "OverloadAlarmStem", SOUND_ROCKET, OVERLOAD_STEM_PITCH)
-	if not overloadStem:FindFirstChildOfClass("DistortionSoundEffect") then
-		local overloadDist = Instance.new("DistortionSoundEffect")
-		overloadDist.Name = "OverloadDistortion"
-		overloadDist.Level = 0.24
-		overloadDist.Parent = overloadStem
-	end
-	if not overloadStem:FindFirstChildOfClass("ReverbSoundEffect") then
-		local overloadReverb = Instance.new("ReverbSoundEffect")
-		overloadReverb.Name = "OverloadReverb"
-		overloadReverb.DecayTime = 1.8
-		overloadReverb.DryLevel = -2
-		overloadReverb.WetLevel = -8
-		overloadReverb.Parent = overloadStem
-	end
-	_overloadStem = overloadStem
-
 	local harborStem = _getOrCreateStem(
 		group,
 		"HarborStem",
@@ -488,7 +441,6 @@ local function _setupAudioMix(): ()
 	_ensureStemPlaying(harborStem)
 	_ensureStemPlaying(dockStem)
 	_ensureStemPlaying(pitStem)
-	_ensureStemPlaying(overloadStem)
 
 	_ensureSpatialFolder()
 	_syncMuteVolume()
@@ -1748,16 +1700,6 @@ function AudioEngineController.init(): ()
 			end
 			AudioEngineController.duckAmbient(windup + 0.6)
 		end)
-	)
-
-	table.insert(
-		_connections,
-		Remotes.get("CoreAlarmState").OnClientEvent
-			:Connect(function(payload: Remotes.CoreAlarmPayload)
-				_coreAlarmActive = payload.active == true
-				_applyAlarmMix(_coreAlarmActive or _overloadActive)
-				_updateAdaptiveMix()
-			end)
 	)
 
 	table.insert(

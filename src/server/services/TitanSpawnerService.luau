@@ -20,7 +20,6 @@ local QuestService = require(script.Parent:WaitForChild("QuestService"))
 local CarryService = require(script.Parent:WaitForChild("CarryService"))
 local TeamGoalService = require(script.Parent:WaitForChild("TeamGoalService"))
 local CoopExtractionService = require(script.Parent:WaitForChild("CoopExtractionService"))
-local CoreAlarmService = require(script.Parent:WaitForChild("CoreAlarmService"))
 local RaidRewardService = require(script.Parent:WaitForChild("RaidRewardService"))
 local TitanCannonService = require(script.Parent:WaitForChild("TitanCannonService"))
 local WorldBuilderService = require(script.Parent:WaitForChild("WorldBuilderService"))
@@ -559,7 +558,6 @@ local function _exposeCore(): ()
 		)
 	end
 
-	CoreAlarmService.startAlarm(_currentClass.anomalySpeed)
 	_broadcastTitanState()
 	_broadcastCannonState()
 end
@@ -794,7 +792,6 @@ function TitanSpawnerService.spawnTitan(
 	forcedClassId: TitanConfig.TitanClassId?,
 	forcedGolden: boolean?
 ): ()
-	CoreAlarmService.stopAlarm()
 	RaidRewardService.payoutAndReset()
 	if _activeTitanModel then
 		_activeTitanModel:Destroy()
@@ -1428,9 +1425,6 @@ function TitanSpawnerService.spawnTitan(
 					tier = classDef.tier,
 				}
 				Remotes.get("BossIntroEvent"):FireAllClients(introPayload :: any)
-			end
-			if classDef.instantHorrorAlarm then
-				CoreAlarmService.startAlarm(classDef.anomalySpeed)
 			end
 		end
 	end)

@@ -18,7 +18,6 @@ local Remotes = require(Shared:WaitForChild("network"):WaitForChild("Remotes"))
 
 local AnalyticsService = require(script.Parent:WaitForChild("AnalyticsService"))
 local CoopExtractionService = require(script.Parent:WaitForChild("CoopExtractionService"))
-local CrawlerAiService = require(script.Parent:WaitForChild("CrawlerAiService"))
 local HarbourCrabService = require(script.Parent:WaitForChild("HarbourCrabService"))
 local ScrapSprinterService = require(script.Parent:WaitForChild("ScrapSprinterService"))
 local CrewService = require(script.Parent:WaitForChild("CrewService"))
@@ -949,10 +948,7 @@ function SalvageService.init(): ()
 		end
 		if
 			PlayerDataService.hasSkill(player, "Phan_VaultBreak")
-			and (
-				targetPart:GetAttribute("IsHarbourBoss") == true
-				or targetPart:GetAttribute("IsCrawler") == true
-			)
+			and targetPart:GetAttribute("IsHarbourBoss") == true
 		then
 			damage *= 1.3
 		end
@@ -1036,8 +1032,7 @@ function SalvageService.init(): ()
 			skillCrit = made.crit
 			-- Kriecher, Pylone und Wracks haben keine Schadensdeckelung
 			if
-				targetPart:GetAttribute("IsCrawler") == true
-				or targetPart:GetAttribute("IsHarbourBoss") == true
+				targetPart:GetAttribute("IsHarbourBoss") == true
 				or targetPart:GetAttribute("IsSprinter") == true
 				or targetPart:GetAttribute("IsShieldPylon") == true
 				or targetPart:GetAttribute("IsZoneWreck") == true
@@ -1045,10 +1040,7 @@ function SalvageService.init(): ()
 				damage *= made.mult
 			end
 		end
-		if targetPart:GetAttribute("IsCrawler") == true then
-			hitAccepted, detached, hpRatio =
-				CrawlerAiService.damageCrawler(player, targetPart, damage)
-		elseif targetPart:GetAttribute("IsHarbourBoss") == true then
+		if targetPart:GetAttribute("IsHarbourBoss") == true then
 			hitAccepted, detached, hpRatio = HarbourCrabService.damage(player, targetPart, damage)
 		elseif targetPart:GetAttribute("IsSprinter") == true then
 			hitAccepted, detached, hpRatio = ScrapSprinterService.damage(player, targetPart, damage)
@@ -1213,10 +1205,7 @@ function SalvageService.init(): ()
 					if _onBountyProgress then
 						_onBountyProgress("ZoneWreckSweeper", 1, player)
 					end
-				elseif
-					targetPart:GetAttribute("IsCrawler") ~= true
-					and targetPart:GetAttribute("IsShieldPylon") ~= true
-				then
+				elseif targetPart:GetAttribute("IsShieldPylon") ~= true then
 					local normal = Vector3.yAxis
 					local activeTitan = Workspace:FindFirstChild("ActiveTitan")
 					if activeTitan and activeTitan:IsA("Model") and activeTitan.PrimaryPart then

@@ -6,7 +6,6 @@ local FeatureFlags = {
 	SERVER_BOUNTY = false,
 	TITAN_MUTATORS = false,
 	ACID_RISE = false,
-	CORE_ALARM = false,
 	GADGETS = false,
 	WORLD_EVENTS = false,
 	CRATES = false,

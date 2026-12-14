@@ -6618,10 +6618,6 @@ function MainHud.init(
 			alarmBanner.Text = "SÄURE STEIGT! AB NACH OBEN!"
 			alarmBanner.BackgroundColor3 = Color3.fromRGB(35, 130, 45)
 			alarmBanner.Visible = true
-		elseif payload.coreExposed and FeatureFlags.CORE_ALARM then
-			alarmBanner.Text = "CORE ALARM AKTIV — WÄCHTER & KLAU-CHAOS!"
-			alarmBanner.BackgroundColor3 = UiTheme.COLORS.RED
-			alarmBanner.Visible = true
 		else
 			alarmBanner.Visible = false
 		end

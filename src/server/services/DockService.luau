@@ -13,7 +13,7 @@ local RateLimiter = require(Shared:WaitForChild("utils"):WaitForChild("RateLimit
 local AnalyticsService = require(script.Parent:WaitForChild("AnalyticsService"))
 local PlayerDataService = require(script.Parent:WaitForChild("PlayerDataService"))
 local CarryService = require(script.Parent:WaitForChild("CarryService"))
-local CoreAlarmService = require(script.Parent:WaitForChild("CoreAlarmService"))
+local CoreCarrierService = require(script.Parent:WaitForChild("CoreCarrierService"))
 local DockTrophyService = require(script.Parent:WaitForChild("DockTrophyService"))
 local DockVisualProgressionService =
 	require(script.Parent:WaitForChild("DockVisualProgressionService"))
@@ -403,7 +403,7 @@ local function _handleSocketPrompt(dock: DockSlot, socketIndex: number, player: 
 		DockVisualProgressionService.refreshPlayerHangar(owner)
 		CarryService.updateCarryVisuals(player)
 		CarryService.recalculateWalkSpeed(player)
-		CoreAlarmService.refreshCoreCarriers()
+		CoreCarrierService.refreshCoreCarriers()
 		QuestService.recordProgress(player, "StealCore1", 1)
 		PlayerDataService.sync(owner)
 		PlayerDataService.sync(player)
@@ -467,7 +467,7 @@ local function _handleSocketPrompt(dock: DockSlot, socketIndex: number, player: 
 		DockVisualProgressionService.refreshPlayerHangar(player)
 		CarryService.updateCarryVisuals(player)
 		CarryService.recalculateWalkSpeed(player)
-		CoreAlarmService.refreshCoreCarriers()
+		CoreCarrierService.refreshCoreCarriers()
 		PlayerDataService.sync(player)
 		PlayerDataService.sendToast(
 			player,
@@ -511,7 +511,7 @@ local function _handleSocketPrompt(dock: DockSlot, socketIndex: number, player: 
 	DockVisualProgressionService.refreshPlayerHangar(player)
 	CarryService.updateCarryVisuals(player)
 	CarryService.recalculateWalkSpeed(player)
-	CoreAlarmService.refreshCoreCarriers()
+	CoreCarrierService.refreshCoreCarriers()
 	PlayerDataService.sync(player)
 	PlayerDataService.sendToast(
 		player,

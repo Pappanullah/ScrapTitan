@@ -166,11 +166,6 @@ export type ToastPayload = {
 	color: Color3?,
 }
 
-export type CoreAlarmPayload = {
-	active: boolean,
-	carrierUserIds: { number },
-}
-
 export type SabotageFeedbackPayload = {
 	cooldownUntil: number?,
 	alarmText: string?,
@@ -564,7 +559,6 @@ local REMOTE_NAMES: { string } = {
 	"WorldEventState",
 	"WorldEventPulse",
 	"PartBurst",
-	"CoreAlarmState",
 	"SabotageFeedback",
 	"CutFeedback",
 	"CutVfx",

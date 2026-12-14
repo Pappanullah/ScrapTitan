@@ -25,7 +25,6 @@ local _lastKnownCash: number? = nil
 local _lastCarried = 0
 local _soldAt = 0
 local _lastKnownWeight: number? = nil
-local _wasAlarmActive = false
 local _fxGui: ScreenGui? = nil
 local _volumeMultiplier = 1.0
 local _fovPunchToken = 0
@@ -641,15 +640,6 @@ function FeedbackController.init(): ()
 		FeedbackController.shake(0.16, 0.12)
 		if typeof(targetPart) == "Instance" and targetPart:IsA("BasePart") then
 			FeedbackController.flashPart(targetPart)
-		end
-	end)
-
-	Remotes.get("CoreAlarmState").OnClientEvent:Connect(function(payload: Remotes.CoreAlarmPayload)
-		if payload.active and not _wasAlarmActive then
-			_wasAlarmActive = true
-			FeedbackController.shake(0.75, 0.9)
-		elseif not payload.active then
-			_wasAlarmActive = false
 		end
 	end)
 

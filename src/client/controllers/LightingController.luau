@@ -3,7 +3,6 @@
 local Lighting = game:GetService("Lighting")
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
-local RunService = game:GetService("RunService")
 local SoundService = game:GetService("SoundService")
 local TweenService = game:GetService("TweenService")
 local Workspace = game:GetService("Workspace")
@@ -13,21 +12,14 @@ local Remotes = require(Shared:WaitForChild("network"):WaitForChild("Remotes"))
 
 local LightingController = {}
 
-local _isAlarmActive = false
-local _isOverloadActive = false
 local _isBlackoutFogActive = false
 local _currentWeather: "IndustrialSunset" | "NeonSmogNight" | "IonStorm" = "IndustrialSunset"
 local _currentZone: "SalvageCitadel" | "RustCanyon" | "MoltenFoundry" | "ReactorCore" | "AbyssalGraveyard" =
 	"SalvageCitadel"
 local _zonePollRunning = false
 local _lowGfx = false
-local _ashPart: BasePart? = nil
-local _ashEmitter: ParticleEmitter? = nil
 local _dustPart: BasePart? = nil
 local _dustEmitter: ParticleEmitter? = nil
-local _flickerLight: PointLight? = nil
-local _flickerConn: RBXScriptConnection? = nil
-local _flickerTime = 0
 
 local function _isLowVfx(): boolean
 	if _lowGfx then
@@ -167,57 +159,6 @@ local function _ensurePitAmbientDust(): ParticleEmitter
 	return emitter
 end
 
-local function _ensureHorrorParticles(): (ParticleEmitter, PointLight)
-	if _ashEmitter and _flickerLight and _ashPart and _ashPart.Parent then
-		return _ashEmitter, _flickerLight
-	end
-
-	local part = Instance.new("Part")
-	part.Name = "HorrorLightEmitterRig"
-	part.Size = Vector3.new(90, 2, 90)
-	part.Position = Vector3.new(0, 28, 0)
-	part.Anchored = true
-	part.CanCollide = false
-	part.CanQuery = false
-	part.Transparency = 1
-	part.Parent = Workspace
-
-	local emitter = Instance.new("ParticleEmitter")
-	emitter.Name = "HorrorAshEmbers"
-	emitter.Color = ColorSequence.new({
-		ColorSequenceKeypoint.new(0, Color3.fromRGB(255, 75, 45)),
-		ColorSequenceKeypoint.new(1, Color3.fromRGB(255, 190, 70)),
-	})
-	emitter.LightEmission = 0.85
-	emitter.Size = NumberSequence.new({
-		NumberSequenceKeypoint.new(0, 0.25),
-		NumberSequenceKeypoint.new(1, 0.05),
-	})
-	emitter.Transparency = NumberSequence.new({
-		NumberSequenceKeypoint.new(0, 0.2),
-		NumberSequenceKeypoint.new(1, 1),
-	})
-	emitter.Lifetime = NumberRange.new(3, 6)
-	emitter.Rate = 45
-	emitter.Speed = NumberRange.new(2, 6)
-	emitter.Acceleration = Vector3.new(1.5, -2.5, -1)
-	emitter.Enabled = false
-	emitter.Parent = part
-
-	local light = Instance.new("PointLight")
-	light.Name = "AlarmFlickerLight"
-	light.Color = Color3.fromRGB(255, 45, 45)
-	light.Range = 60
-	light.Brightness = 0
-	light.Enabled = false
-	light.Parent = part
-
-	_ashPart = part
-	_ashEmitter = emitter
-	_flickerLight = light
-	return emitter, light
-end
-
 local function _playOneShotSound(soundId: string, volume: number, playbackSpeed: number): ()
 	local sound = Instance.new("Sound")
 	sound.SoundId = soundId
@@ -233,63 +174,6 @@ local function _playOneShotSound(soundId: string, volume: number, playbackSpeed:
 	task.delay(6, function()
 		if sound.Parent then
 			sound:Destroy()
-		end
-	end)
-end
-
-type FlickerMode = "Off" | "Horror" | "Overload"
-
-local function _setFlickerLoop(mode: FlickerMode): ()
-	if _flickerConn then
-		_flickerConn:Disconnect()
-		_flickerConn = nil
-	end
-
-	local emitter, light = _ensureHorrorParticles()
-	local lowVfx = _isLowVfx()
-
-	if mode == "Off" then
-		emitter.Enabled = false
-		light.Enabled = false
-		light.Brightness = 0
-		return
-	end
-
-	if mode == "Overload" then
-		emitter.Color = ColorSequence.new({
-			ColorSequenceKeypoint.new(0, Color3.fromRGB(255, 150, 38)),
-			ColorSequenceKeypoint.new(1, Color3.fromRGB(255, 224, 115)),
-		})
-		emitter.Rate = if lowVfx then 0 else 36
-		light.Color = Color3.fromRGB(255, 145, 35)
-	else
-		emitter.Color = ColorSequence.new({
-			ColorSequenceKeypoint.new(0, Color3.fromRGB(255, 75, 45)),
-			ColorSequenceKeypoint.new(1, Color3.fromRGB(255, 190, 70)),
-		})
-		emitter.Rate = if lowVfx then 0 else 45
-		light.Color = Color3.fromRGB(255, 45, 45)
-	end
-
-	emitter.Enabled = not lowVfx
-	light.Enabled = not lowVfx
-
-	if lowVfx then
-		light.Brightness = 0
-		return
-	end
-
-	_flickerTime = 0
-	_flickerConn = RunService.Heartbeat:Connect(function(dt: number)
-		_flickerTime += dt
-		if mode == "Overload" then
-			-- Pulsierendes industrielles Overload-Bernstein-Warnlicht
-			local wave = math.sin(_flickerTime * 5.2) * 0.65 + math.sin(_flickerTime * 11.5) * 0.25
-			light.Brightness = math.clamp(1.75 + wave * 1.15, 0.55, 3.0)
-		else
-			-- Organisches Industrie-Alarm-Flackern
-			local wave = math.sin(_flickerTime * 11) * 0.5 + math.sin(_flickerTime * 23) * 0.3
-			light.Brightness = math.clamp(1.6 + wave * 1.4, 0.3, 3.2)
 		end
 	end)
 end
@@ -470,7 +354,6 @@ local function _applyWeatherPreset(weatherId: WeatherId, duration: number?): ()
 	bloom.Enabled = not lowVfx
 	sunRays.Enabled = not lowVfx
 	dust.Enabled = not lowVfx
-	_setFlickerLoop("Off")
 
 	TweenService:Create(Lighting, tweenInfo, {
 		ClockTime = preset.clockTime,
@@ -512,53 +395,8 @@ local function _applyWeatherPreset(weatherId: WeatherId, duration: number?): ()
 	}):Play()
 end
 
-local function _applyOverloadAmberMood(): ()
-	_ensureSky()
-	local atmo = _ensureAtmosphere()
-	local bloom = _ensureBloom()
-	local cc = _ensureColorCorrection()
-	local sunRays = _ensureSunRays()
-	local dust = _ensurePitAmbientDust()
-	local lowVfx = _isLowVfx()
-	local tweenInfo = TweenInfo.new(1.8, Enum.EasingStyle.Sine, Enum.EasingDirection.Out)
-
-	bloom.Enabled = not lowVfx
-	sunRays.Enabled = not lowVfx
-	dust.Enabled = not lowVfx
-	_setFlickerLoop("Overload")
-
-	TweenService:Create(Lighting, tweenInfo, {
-		ClockTime = 17.6,
-		Brightness = 2.05,
-		Ambient = Color3.fromRGB(124, 74, 34),
-		OutdoorAmbient = Color3.fromRGB(172, 98, 40),
-		ExposureCompensation = 0.22,
-	}):Play()
-	TweenService:Create(atmo, tweenInfo, {
-		Density = 0.24,
-		Offset = 0.2,
-		Color = Color3.fromRGB(235, 138, 48),
-		Decay = Color3.fromRGB(145, 68, 24),
-		Glare = 0.34,
-		Haze = 0.85,
-	}):Play()
-	TweenService:Create(bloom, tweenInfo, {
-		Intensity = 0.44,
-		Size = 24,
-		Threshold = 1.12,
-	}):Play()
-	TweenService:Create(cc, tweenInfo, {
-		Contrast = 0.13,
-		Saturation = 0.16,
-		TintColor = Color3.fromRGB(255, 224, 186),
-	}):Play()
-	TweenService:Create(sunRays, tweenInfo, {
-		Intensity = 0.08,
-	}):Play()
-end
-
 local function _applyWeather(weatherId: WeatherId): ()
-	if _isAlarmActive or _isBlackoutFogActive or _isOverloadActive then
+	if _isBlackoutFogActive then
 		return
 	end
 	if not WEATHER_PRESETS[weatherId] then
@@ -579,93 +417,11 @@ local function _refreshLowVfxEffects(): ()
 
 	local dust = _ensurePitAmbientDust()
 	dust.Enabled = not lowVfx
-
-	if _isAlarmActive then
-		_setFlickerLoop("Horror")
-	elseif _isOverloadActive and not _isBlackoutFogActive then
-		_setFlickerLoop("Overload")
-	else
-		_setFlickerLoop("Off")
-	end
 end
 
 function LightingController.setLowGfx(enabled: boolean): ()
 	_lowGfx = enabled
 	_refreshLowVfxEffects()
-end
-
-function LightingController.setOverloadMode(overloadActive: boolean): ()
-	if _isOverloadActive == overloadActive then
-		return
-	end
-	_isOverloadActive = overloadActive
-
-	-- Horror-Alarm und Blackout-Nebel behalten Priorität
-	if _isAlarmActive or _isBlackoutFogActive then
-		return
-	end
-
-	if overloadActive then
-		_applyOverloadAmberMood()
-	else
-		_applyWeatherPreset(_currentWeather, 2.2)
-	end
-end
-
-function LightingController.setAlarmMode(alarmActive: boolean): ()
-	_isAlarmActive = alarmActive
-
-	_ensureSky()
-	local atmo = _ensureAtmosphere()
-	local bloom = _ensureBloom()
-	local cc = _ensureColorCorrection()
-	local sunRays = _ensureSunRays()
-	local dust = _ensurePitAmbientDust()
-	local lowVfx = _isLowVfx()
-	local tweenInfo = TweenInfo.new(2.0, Enum.EasingStyle.Sine, Enum.EasingDirection.Out)
-
-	bloom.Enabled = not lowVfx
-	sunRays.Enabled = not lowVfx
-	dust.Enabled = not lowVfx
-
-	if alarmActive then
-		_setFlickerLoop("Horror")
-		TweenService:Create(Lighting, tweenInfo, {
-			ClockTime = 21.0,
-			Brightness = 1.85,
-			Ambient = Color3.fromRGB(112, 52, 58),
-			OutdoorAmbient = Color3.fromRGB(142, 64, 68),
-			EnvironmentDiffuseScale = 0.9,
-			EnvironmentSpecularScale = 0.95,
-			ExposureCompensation = 0.22,
-			FogEnd = math.max(Lighting.FogEnd, MIN_BLACKOUT_FOG_END),
-		}):Play()
-		TweenService:Create(atmo, tweenInfo, {
-			Density = 0.28,
-			Offset = 0.18,
-			Color = Color3.fromRGB(185, 48, 48),
-			Decay = Color3.fromRGB(105, 28, 30),
-			Glare = 0.4,
-			Haze = 1.0,
-		}):Play()
-		TweenService:Create(bloom, tweenInfo, {
-			Intensity = 0.55,
-			Size = 26,
-			Threshold = 1.1,
-		}):Play()
-		TweenService:Create(cc, tweenInfo, {
-			Contrast = 0.12,
-			Saturation = 0.18,
-			TintColor = Color3.fromRGB(255, 218, 218),
-		}):Play()
-		TweenService:Create(sunRays, tweenInfo, {
-			Intensity = 0.05,
-		}):Play()
-	elseif _isOverloadActive and not _isBlackoutFogActive then
-		_applyOverloadAmberMood()
-	else
-		_applyWeatherPreset(_currentWeather, 2.0)
-	end
 end
 
 function LightingController.getCurrentZone(): ZoneId
@@ -714,9 +470,6 @@ function LightingController.init(): ()
 	sunRays.Spread = hubZone.sunRaysSpread
 
 	dust.Enabled = not lowVfx
-	_isAlarmActive = false
-	_isOverloadActive = false
-	_setFlickerLoop("Off")
 
 	local localPlayer = Players.LocalPlayer
 	if localPlayer then
@@ -724,15 +477,6 @@ function LightingController.init(): ()
 			_refreshLowVfxEffects()
 		end)
 	end
-
-	Remotes.get("CoreAlarmState").OnClientEvent:Connect(function(payload: Remotes.CoreAlarmPayload)
-		if payload.active and not _isAlarmActive then
-			LightingController.setAlarmMode(true)
-			_playOneShotSound("rbxasset://sounds/bass.wav", 0.7, 0.55)
-		elseif not payload.active and _isAlarmActive then
-			LightingController.setAlarmMode(false)
-		end
-	end)
 
 	Remotes.get("SabotageFeedback").OnClientEvent
 		:Connect(function(payload: Remotes.SabotageFeedbackPayload)
@@ -743,7 +487,7 @@ function LightingController.init(): ()
 
 	Remotes.get("WeatherState").OnClientEvent:Connect(function(payload: Remotes.WeatherStatePayload)
 		_currentWeather = payload.weatherId
-		if not _isAlarmActive and not _isBlackoutFogActive and not _isOverloadActive then
+		if not _isBlackoutFogActive then
 			_applyWeather(_currentWeather)
 		end
 	end)
@@ -754,9 +498,6 @@ function LightingController.init(): ()
 			local tw = TweenInfo.new(1.5, Enum.EasingStyle.Sine, Enum.EasingDirection.Out)
 			if payload.active and payload.eventId == "BlackoutFog" then
 				_isBlackoutFogActive = true
-				if not _isAlarmActive then
-					_setFlickerLoop("Off")
-				end
 				TweenService:Create(Lighting, tw, {
 					ClockTime = 22.5,
 					Brightness = MIN_BLACKOUT_BRIGHTNESS,
@@ -780,7 +521,7 @@ function LightingController.init(): ()
 				}):Play()
 			elseif not payload.active then
 				_isBlackoutFogActive = false
-				LightingController.setAlarmMode(_isAlarmActive)
+				_applyWeatherPreset(_currentWeather, 2.0)
 			end
 		end)
 
@@ -795,11 +536,7 @@ function LightingController.init(): ()
 					local detected = _detectZoneId(hrp.Position)
 					if detected ~= _currentZone then
 						_currentZone = detected
-						if
-							not _isAlarmActive
-							and not _isBlackoutFogActive
-							and not _isOverloadActive
-						then
+						if not _isBlackoutFogActive then
 							_applyZoneMood(detected, 1.25)
 						end
 					end
@@ -812,10 +549,6 @@ function LightingController.init(): ()
 	Players.PlayerRemoving:Connect(function(player: Player)
 		if player == Players.LocalPlayer then
 			_zonePollRunning = false
-			if _flickerConn then
-				_flickerConn:Disconnect()
-				_flickerConn = nil
-			end
 		end
 	end)
 end

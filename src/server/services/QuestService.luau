@@ -44,15 +44,6 @@ function QuestService.recordProgress(
 	PlayerDataService.sync(player)
 end
 
-function QuestService.recordAlarmSurvivedAll(): ()
-	for _, player in ipairs(Players:GetPlayers()) do
-		local alive = SecurityAudit.isAlive(player)
-		if alive then
-			QuestService.recordProgress(player, "SurviveAlarm1", 1)
-		end
-	end
-end
-
 function QuestService.init(): ()
 	Remotes.get("ClaimQuest").OnServerEvent:Connect(function(player: Player, questId: unknown)
 		if not _claimLimiter.consume(player) then
