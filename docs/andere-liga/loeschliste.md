@@ -1,6 +1,20 @@
 # Löschliste (Phase 3) – Stand 14.12.2026
 
-Noch ist **nichts** gelöscht. Entfernt wird nur über Git, Paket für Paket, danach alle Prüfungen und
+## Ausgeführt (Freigabe vom Nutzer: „Ja, lösche alles“)
+| Was | Stand |
+|---|---|
+| Paket 1, 2, 3, 5 | gelöscht, Prüfungen grün |
+| Sabotage, Blitzangebot, Auktion, Overload-Phase, Kern-Alarm mit Krabblern | gelöscht |
+| Kisten-Glücksspiel | **noch da (abgeschaltet)** – Rückfrage wegen „das Glücksrad soll bleiben“ |
+| Paket 4, Schritt 1: Schienenkanone, Server-Overdrive, Basar-Stationen, Schnellreise | gelöscht |
+| Paket 4, Schritt 2: alte Zonen und Wrack-Missionen | gelöscht |
+| Paket 4, Rest: alte Arena in `WorldBuilderService`, `BazaarHubAnimator` (noch 4.911 geparkte Teile) | **offen**, braucht Umbau |
+| `ServerBountyService` | **bleibt** – Fehler in der Liste unten: er zahlt noch Spielgeld aus |
+
+Beim Löschen mit geändert: Im Kampftest (`AdminTestService`) und in Prüfung 15 sind die Teile weg,
+die nur entfernte Funktionen geprüft haben (Overload, Schnellreise, Overdrive, alte Zonen samt Lava).
+
+## Ursprüngliche Liste (vor dem Löschen) Entfernt wird nur über Git, Paket für Paket, danach alle Prüfungen und
 ein Spielstart. Alles lässt sich zurückholen (Markierung `vor-andere-liga`).
 Nicht auf der Liste: Spielstände, Speicher-Felder, Lizenzdateien, deine ungesicherten Änderungen.
 Hochgeladene Modelle auf Roblox bleiben dort.
