@@ -4,7 +4,7 @@ Set-Location C:\Dev\Roblox\ScrapTitan
 
 $out = lune run tests/run_all.luau 2>&1
 if ($LASTEXITCODE -ne 0) {
-    Write-Error "[STOP-HOOK] Lune 14-Check QA fehlgeschlagen!`n$out"
+    Write-Error "[STOP-HOOK] Lune-QA fehlgeschlagen!`n$out"
     exit 2
 }
 exit 0
