@@ -1,6 +1,6 @@
 # Karte: Module
 
-222 Dateien, 103309 Zeilen.
+222 Dateien, 103376 Zeilen.
 
 ## Lade-Ringe
 
@@ -31,7 +31,7 @@ keine
 | server/services/DockVisualProgressionService | 1246 | 3 |
 | server/services/WorldZonesService | 1222 | 1 |
 | client/ui/UiTheme | 1019 | 36 |
-| shared/config/Translations | 997 | 1 |
+| shared/config/Translations | 999 | 1 |
 | server/services/ZoneGameplayService | 943 | 3 |
 | client/controllers/CutFeelV2 | 887 | 1 |
 | server/world/HubBuilder | 881 | 1 |

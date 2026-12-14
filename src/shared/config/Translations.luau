@@ -96,6 +96,7 @@ Translations.EXACT = {
 	["SCHNEIDEN"] = "CUT",
 	["SCHNEIDEN [E]"] = "CUT [E]",
 	["NÄHER RAN!"] = "GET CLOSER!",
+	["GEH HERUM!"] = "GO AROUND!",
 	["Rückkehr-Katapult"] = "Return catapult",
 	["Öffnen"] = "Open",
 	["Aufheben"] = "Pick up",

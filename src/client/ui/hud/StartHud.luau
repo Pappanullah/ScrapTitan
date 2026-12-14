@@ -207,7 +207,7 @@ local function _buildMoneyCard(screenGui: ScreenGui): ()
 			end
 		end
 		-- bei 32 von 33 kg passt nichts mehr hinein: auch das ist voll
-		bagText.Text = if ratio >= 0.95
+		bagText.Text = if ratio >= 0.85
 			then "VOLL! · $" .. _shortNumber(worth)
 			elseif worth > 0 then string.format(
 				"Tasche %d/%d kg · $%s",

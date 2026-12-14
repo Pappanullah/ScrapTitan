@@ -273,6 +273,19 @@ local function _findCutButton(): TextButton?
 	return _cutButton
 end
 
+-- wer schon am Titan steht, muss nicht naeher, sondern auf die naechste Seite
+local function _farText(): string
+	local character = _localPlayer.Character
+	local root = character and character:FindFirstChild("HumanoidRootPart")
+	if root and root:IsA("BasePart") then
+		local offset = root.Position - TitanConfig.PIT_CENTER
+		if Vector2.new(offset.X, offset.Z).Magnitude < 36 then
+			return "GEH HERUM!"
+		end
+	end
+	return "NÄHER RAN!"
+end
+
 local function _updateCutButton(hasTarget: boolean, now: number): ()
 	local button = _findCutButton()
 	if not button or now < _denyUntil then
@@ -289,7 +302,7 @@ local function _updateCutButton(hasTarget: boolean, now: number): ()
 	end
 	_cutState = state
 	if state == "far" then
-		button.Text = "NÄHER RAN!"
+		button.Text = _farText()
 		button.BackgroundColor3 = UiTheme.COLORS.ACCENT_DANGER
 		return
 	end
@@ -310,7 +323,7 @@ local function _denyNoTarget(): ()
 	end
 	_denyUntil = now + 1.2
 	_cutState = nil
-	button.Text = "NÄHER RAN!"
+	button.Text = _farText()
 	button.BackgroundColor3 = UiTheme.COLORS.ACCENT_DANGER
 	FeedbackController.playSfx("UI_CLICK")
 	local home = button.Position

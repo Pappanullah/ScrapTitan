@@ -314,3 +314,7 @@ Beweisstufen A–E siehe Skill. Nummern werden nie neu vergeben.
 | M-0312 | SY-01 | Aufgaben, Suche | Statt eines Bildes ein leerer gelber Balken mit Stern -> **gezeichnete Goldschraube auf dunklem Grund** | mittel | behoben | B, Handy-Simulator, G2 |
 | M-0313 | FB-01 | Geschenk, Quest, Kauf | Fenster und Geld änderten sich erst, nachdem der Spielstand geschrieben war; wirkte wie ein toter Knopf -> **erst anzeigen, dann speichern (15 Stellen)** | schwer | gebaut-ungeprüft | D, Reihenfolge in 11 Diensten |
 | M-0314 | FB-02 | Tagesgeschenk | Nach „Abholen!“ keine Meldung, was man bekam -> **Meldung „★ Geschenk! +$“** | mittel | gebaut-ungeprüft | D; Studio-Profil hat für heute schon abgeholt |
+| M-0315 | TX-01 | Stil, Titel | „14 verschiedene Teile gefunden“ abgeschnitten -> **„14 Teile gefunden“** | mittel | behoben | B, Handy-Simulator, G2 |
+| M-0316 | SP-02 | Stil, Titel | Titel für den abgeschalteten Scrap-Pass angeboten -> **ausblenden** | mittel | behoben | B, Handy-Simulator, G2 |
+| M-0317 | HUD-03 | Kampf | „Tasche voll!“ bei 29/33, Ziel-Leiste sagte „Kaufe jetzt: Tasche“ -> **ab 85 % „Ab zum Verkauf!“** | schwer | behoben | B, Handy-Simulator, G2 |
+| M-0318 | HUD-04 | Kampf | „NÄHER RAN!“, obwohl die Figur am Titan steht -> **„GEH HERUM!“** | mittel | behoben | B, Handy-Simulator, G2 |

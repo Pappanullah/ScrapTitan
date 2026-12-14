@@ -5,6 +5,7 @@
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
+local FeatureFlags = require(Shared:WaitForChild("config"):WaitForChild("FeatureFlags"))
 local AchievementConfig = require(Shared:WaitForChild("config"):WaitForChild("AchievementConfig"))
 local DockSkinConfig = require(Shared:WaitForChild("config"):WaitForChild("DockSkinConfig"))
 local Remotes = require(Shared:WaitForChild("network"):WaitForChild("Remotes"))
@@ -65,9 +66,15 @@ function StyleWindow.create(parent: Instance)
 	end
 
 	local titles = {}
-	for index, def in ipairs(AchievementConfig.LIST) do
+	local slot = 0
+	for _, def in ipairs(AchievementConfig.LIST) do
+		-- ein Titel fuer etwas, das abgeschaltet ist, waere nie erreichbar
+		if def.id == "SeasonTier10" and not FeatureFlags.SEASON_PASS then
+			continue
+		end
+		slot += 1
 		local card = WindowKit.box(titlePage, UiTheme.COLORS.BG_CARD)
-		card.Position = UDim2.new(((index - 1) % 4) * 0.25, 4, ((index - 1) // 4) * 0.5, 0)
+		card.Position = UDim2.new(((slot - 1) % 4) * 0.25, 4, ((slot - 1) // 4) * 0.5, 0)
 		card.Size = UDim2.new(0.25, -8, 0.5, -6)
 		WindowKit.outline(card)
 		WindowKit.label(card, def.name, 17, 4, 20).TextColor3 = def.color
