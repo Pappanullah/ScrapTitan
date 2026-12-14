@@ -19,7 +19,6 @@ local PlayerDataService = require(script.Parent:WaitForChild("PlayerDataService"
 local QuestService = require(script.Parent:WaitForChild("QuestService"))
 local CarryService = require(script.Parent:WaitForChild("CarryService"))
 local TeamGoalService = require(script.Parent:WaitForChild("TeamGoalService"))
-local ContractService = require(script.Parent:WaitForChild("ContractService"))
 local CoopExtractionService = require(script.Parent:WaitForChild("CoopExtractionService"))
 local CoreAlarmService = require(script.Parent:WaitForChild("CoreAlarmService"))
 local RaidRewardService = require(script.Parent:WaitForChild("RaidRewardService"))
@@ -1553,10 +1552,8 @@ function TitanSpawnerService.damagePart(
 			end
 
 			local bgId = (part:GetAttribute("BreakGroupId") :: string?) or part.Name
-			ContractService.recordPartDetached(player)
 			local isCannonBreak = bgId == "ShoulderPod_L" or bgId == "ShoulderPod_R"
 			if isCannonBreak then
-				ContractService.recordCannonDestroyed(player)
 				local side = cannonSide or (if bgId == "ShoulderPod_L" then "L" else "R")
 				if side == "L" then
 					_cannonParts.L = nil

@@ -17,7 +17,6 @@ local Overhaul73Config = require(Shared:WaitForChild("config"):WaitForChild("Ove
 local Remotes = require(Shared:WaitForChild("network"):WaitForChild("Remotes"))
 
 local AnalyticsService = require(script.Parent:WaitForChild("AnalyticsService"))
-local ContractService = require(script.Parent:WaitForChild("ContractService"))
 local CoopExtractionService = require(script.Parent:WaitForChild("CoopExtractionService"))
 local CrawlerAiService = require(script.Parent:WaitForChild("CrawlerAiService"))
 local HarbourCrabService = require(script.Parent:WaitForChild("HarbourCrabService"))
@@ -1380,7 +1379,6 @@ function SalvageService.init(): ()
 							color = Color3.fromRGB(95, 240, 255),
 						})
 					end
-					ContractService.recordAerialDetach(player)
 				end
 				PlayerDataService.sync(player)
 			end
@@ -1470,9 +1468,6 @@ function SalvageService.init(): ()
 						player.DisplayName .. " — +25% Schwachstellen-Schaden!",
 						Color3.fromRGB(255, 140, 230)
 					)
-				end
-				if type((ContractService :: any).recordAerialDetach) == "function" then
-					ContractService.recordAerialDetach(player)
 				end
 			end
 			Remotes.get("CutFeedback"):FireClient(player, targetPart)

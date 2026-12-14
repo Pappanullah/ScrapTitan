@@ -180,6 +180,7 @@
 4. **0 zirkuläre `require()`s (KRITISCH!):**
    - `WorldBuilderService.luau` darf **KEINE** Gameplay-Services (`SalvageService`, `TitanSpawnerService`, `PitRailgunService`, `OverloadPhaseService`, `ContractService`, `DockService`, `TitanShieldService`, `CoopExtractionService`, `CompanionDroneService`, `DockTrophyService`, `AdminTestService`) per `require()` laden — Kommunikation nur über Callback-Setter oder Push-Funktionen.
    - `DockTrophyService` darf `SalvageService` **NICHT** `require()`n (verursacht Zyklus `DockService -> DockTrophyService -> SalvageService -> ContractService -> DockService`).
+   - `ContractService` (Wochen-Aufträge) ist seit Dezember 2026 entfernt. Erspielte Trophäen-Titel bleiben im Spielstand (`unlockedTitles`). Die alten Terminals liegen nur noch im Lager `ServerStorage.LegacyWorld`.
 5. **Performance & Guards:**
    - `0 GetDescendants()` in `RenderStepped` oder `Heartbeat`.
    - Alle VFX-Pools `<= 24`; `LowVfxMode`, `DisableCameraShake`, `MuteAudio`, `HideDamageNumbers` respektieren; vollständiges `Players.PlayerRemoving`- & `TitanStateSync`-Cleanup.

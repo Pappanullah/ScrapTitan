@@ -463,7 +463,6 @@ Translations.EXACT = {
 	["GLÜCKSRAD"] = "LUCKY SPIN",
 	["TAUSCH & TEAM"] = "TRADE & TEAM",
 	["PASS & SCHMIEDE"] = "PASS & FORGE",
-	["WOCHEN-AUFTRÄGE"] = "WEEKLY CONTRACTS",
 	["⚡ SCHNELLREISE"] = "⚡ FAST TRAVEL",
 	["fehlt 1 Punkt"] = "need 1 point",
 	["Punkte: 0 – hol einen Titan-Kern!"] = "Points: 0 – grab a titan core!",

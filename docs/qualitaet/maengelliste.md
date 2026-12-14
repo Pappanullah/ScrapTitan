@@ -380,6 +380,6 @@ Beweisstufen A–E siehe Skill. Nummern werden nie neu vergeben.
 | M-0378 | TX-27 | Titan taumelt | Hinweis „Railgun bereit“, aber auf der Insel gibt es keine Kanone -> **ausgeblendet** | schwer | gebaut-ungeprüft | D, G2 |
 | M-0379 | TX-03 | Kampf-Banner | „Titan Staggered“, „Breach Link“, „Co-op“, „Resonance“ -> **einfaches Deutsch** | mittel | gebaut-ungeprüft | D, G2 |
 | M-0380 | TX-02 | Tausch & Team | „Lock“, „Trade“, „Crew“, „Cash“ -> **„Fertig“, „Tauschen“, „Team“, „Geld“** | mittel | behoben | C, Testdaten und Bild, G2 |
-| M-0381 | ST-21 | Wochen-Aufträge | Fortschritt wird nicht gespeichert; in der neuen Oberfläche auch nicht abholbar -> **Fenster entfernen oder wieder anschließen** | mittel | offen | D, ContractService.luau, G2 |
+| M-0381 | ST-21 | Wochen-Aufträge | Fortschritt wird nicht gespeichert; in der neuen Oberfläche auch nicht abholbar -> **Fenster entfernen oder wieder anschließen** | mittel | behoben | B, Fenster und Zählung entfernt (Nutzer: ja), Kampf ohne Fehler, G2 |
 | M-0382 | ST-20 | Spielstand | Erspielte Trophäen-Titel wurden gespeichert, aber beim Laden vergessen -> **werden geladen** | Blocker | behoben | B, Titel über Neustart behalten, DataService.luau, G2 |
 | M-0383 | TX-27 | Docks | Vier „GESPERRT“-Trophäen, die man nie freischalten kann -> **nicht mehr gebaut** | mittel | behoben | B, 0 Schilder im Spiel, G2 |

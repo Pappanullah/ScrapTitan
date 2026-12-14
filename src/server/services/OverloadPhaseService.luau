@@ -13,7 +13,6 @@ local FeatureFlags = require(Shared:WaitForChild("config"):WaitForChild("Feature
 local Remotes = require(Shared:WaitForChild("network"):WaitForChild("Remotes"))
 
 local CarryService = require(script.Parent:WaitForChild("CarryService"))
-local ContractService = require(script.Parent:WaitForChild("ContractService"))
 local PlayerDataService = require(script.Parent:WaitForChild("PlayerDataService"))
 local WorldBuilderService = require(script.Parent:WaitForChild("WorldBuilderService"))
 local SafeLoop = require(
@@ -354,20 +353,6 @@ _onHeatVentDestroyed = function(now: number): ()
 		color = Color3.fromRGB(255, 155, 45),
 	}
 	Remotes.get("ActionFeed"):FireAllClients(feedPayload)
-
-	for _, player in ipairs(Players:GetPlayers()) do
-		local character = player.Character
-		if not character then
-			continue
-		end
-		local hrp = character:FindFirstChild("HumanoidRootPart")
-		local hum = character:FindFirstChildOfClass("Humanoid")
-		if hrp and hrp:IsA("BasePart") and hum and hum.Health > 0 then
-			if (hrp.Position - burstPos).Magnitude <= 75 then
-				ContractService.recordOverloadVentDestroyed(player)
-			end
-		end
-	end
 
 	local ueberladen = MutationConfig.get("Ueberladen")
 	for i = 1, 2 do
