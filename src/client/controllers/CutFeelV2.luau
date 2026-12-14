@@ -431,8 +431,20 @@ local function _createHud(playerGui: Instance): ()
 	-- direkt ueber dem Schneide-Knopf, damit die Beute-Meldung in der Mitte frei bleibt
 	-- am Handy sitzt der Knopf hoeher (ueber dem Sprungknopf)
 	local touch = UserInputService.PreferredInput == Enum.PreferredInput.Touch
-	heat.Position = if touch then UDim2.new(1, -8, 1, -178) else UDim2.new(1, -12, 1, -96)
 	heat.Size = UDim2.fromOffset(172, 24)
+	-- der Schneide-Knopf waechst mit dem HUD und sitzt je nach Geraet anders hoch: mitziehen
+	local heatScale = Instance.new("UIScale")
+	heatScale.Parent = heat
+	local camera = workspace.CurrentCamera
+	local function place(): ()
+		local view = camera.ViewportSize
+		local grow = math.clamp(view.Y / 720, 1, 1.5)
+		local up = if not touch then 96 elseif math.min(view.X, view.Y) > 500 then 298 else 178
+		heatScale.Scale = grow
+		heat.Position = UDim2.new(1, -12 * grow, 1, -up * grow)
+	end
+	camera:GetPropertyChangedSignal("ViewportSize"):Connect(place)
+	place()
 	heat.Visible = false
 	_round(heat, UDim.new(0, 8))
 	local heatStroke = _outline(heat, COLORS.OUTLINE, 2)

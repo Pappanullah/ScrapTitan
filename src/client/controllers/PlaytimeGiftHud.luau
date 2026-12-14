@@ -58,7 +58,7 @@ local function _build(): (ScreenGui, TextLabel)
 	scale.Parent = label
 	local function resize(): ()
 		local camera = workspace.CurrentCamera
-		local grow = math.clamp((if camera then camera.ViewportSize.Y else 720) / 860, 1, 1.25)
+		local grow = math.clamp((if camera then camera.ViewportSize.Y else 720) / 720, 1, 1.5)
 		scale.Scale = grow
 		label.Position = UDim2.new(1, -12, 0, math.round(6 + (grow - 1) * 64))
 	end

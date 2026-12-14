@@ -319,6 +319,10 @@ Beweisstufen A–E siehe Skill. Nummern werden nie neu vergeben.
 | M-0317 | HUD-03 | Kampf | „Tasche voll!“ bei 29/33, Ziel-Leiste sagte „Kaufe jetzt: Tasche“ -> **ab 85 % „Ab zum Verkauf!“** | schwer | behoben | B, Handy-Simulator, G2 |
 | M-0318 | HUD-04 | Kampf | „NÄHER RAN!“, obwohl die Figur am Titan steht -> **„GEH HERUM!“** | mittel | behoben | B, Handy-Simulator, G2 |
 | M-0319 | HUD-05 | Starterpaket | Fenster blieb bei Taste B oder an einer Station unter dem neuen Fenster liegen -> **jedes Öffnen schließt es** | schwer | behoben | B, G2; eigener Fehler, vor dem Sichern gefunden |
-| M-0320 | HUD-06 | Handy, Schneiden | Geld-Zahl lag halb hinter dem Starterpaket-Knopf -> **Zahl weiter zur Mitte** | mittel | gebaut-ungeprüft | D, DetachBurst |
+| M-0320 | HUD-06 | Handy, Schneiden | Geld-Zahl lag halb hinter dem Starterpaket-Knopf -> **Zahl weiter zur Mitte** | mittel | behoben | B, Handy-Simulation: Zahl über der Figur, G2 |
 | M-0321 | ST-02 | Starterpaket | Ohne Artikel-Nummer kann niemand kaufen -> **Nutzer legt den Artikel an und nennt die Nummer** | mittel | offen | D, Monetization.StarterPack.id = 0 |
-| M-0322 | HUD-07 | 1080p | Titan-Leiste, Taschen-Zeile und Bonus sind am großen Bildschirm sehr klein -> **Anzeige mit der Bildschirmgröße mitwachsen lassen** | mittel | offen | B, Aufnahme 1920x1080, G2 |
+| M-0322 | HUD-07 | 1080p | Titan-Leiste, Taschen-Zeile und Bonus sind am großen Bildschirm sehr klein -> **Anzeige mit der Bildschirmgröße mitwachsen lassen** | mittel | behoben | B, 1920x1080: Geld-Karte, Knöpfe, Bonus größer (Faktor bis 1,5); Titan-Leiste siehe M-0326 |
+| M-0323 | HUD-08 | 1080p | Zahnrad überdeckte die Bonus-Zeile -> **Bonus-Zeile wächst mit** | schwer | behoben | B, G2; eigener Fehler durch M-0322 |
+| M-0324 | HUD-09 | 1080p, Schneiden | „TRIFF DAS GOLD“-Leiste lag auf dem Schneide-Knopf -> **wächst und wandert mit** | schwer | behoben | B, 1920x1080, G2 |
+| M-0325 | TX-02 | volle Tasche | „Zu schwer … größere Tasche im Shop“ widersprach „Ab zum Verkauf“ -> **„Tasche voll! Erst verkaufen.“** | mittel | behoben | B, G2 |
+| M-0326 | HUD-10 | 1080p | Schrift in der Titan-Leiste bleibt klein (etwa 14 px bei 1080p) -> **größere Schrift** | klein | offen | B, 1920x1080, G2 |

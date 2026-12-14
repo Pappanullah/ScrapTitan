@@ -433,11 +433,14 @@ function CarryService.tryPickup(player: Player, dropId: string): boolean
 	if currentWeight + record.item.weight > maxWeight then
 		PlayerDataService.sendToast(
 			player,
-			string.format(
-				"Zu schwer! (%d/%dkg) — größere Tasche im Shop!",
-				currentWeight,
-				maxWeight
-			),
+			-- fast volle Tasche: verkaufen. Sonst ist das eine Teil zu dick fuer die Tasche.
+			if currentWeight >= 0.85 * maxWeight
+				then "Tasche voll! Erst verkaufen."
+				else string.format(
+					"Zu schwer! (%d/%dkg) — größere Tasche im Shop!",
+					currentWeight,
+					maxWeight
+				),
 			Color3.fromRGB(255, 95, 95)
 		)
 		return false

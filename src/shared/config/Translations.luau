@@ -97,6 +97,7 @@ Translations.EXACT = {
 	["SCHNEIDEN [E]"] = "CUT [E]",
 	["NÄHER RAN!"] = "GET CLOSER!",
 	["GEH HERUM!"] = "GO AROUND!",
+	["Tasche voll! Erst verkaufen."] = "Bag full! Sell first.",
 	["STARTERPAKET"] = "STARTER PACK",
 	["★ Starterpaket"] = "★ Starter pack",
 	["Sofort auf dein Konto. Nur einmal!"] = "Straight to your wallet. Only once!",
