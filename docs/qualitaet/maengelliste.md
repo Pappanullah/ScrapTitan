@@ -173,3 +173,6 @@ Beweisstufen A–E siehe Skill. Nummern werden nie neu vergeben.
 | M-0167 | MO-01 | Wiese, bunte Bäume | Rosa und orange Bäume sahen aus wie Kristallklötze -> **Baum mit Ästen und Blätterbüscheln** | M | behoben | B, r15 Vorher/Nachher Hügel, Runde 15 |
 | M-0168 | WE-01 | Himmel | Flache goldene Scheiben schweben ohne erkennbaren Sinn -> **als Münzen erkennbar oder weg** | K | behoben | B, Münzen mit $ sichtbar, Runde 15 |
 | M-0169 | WE-01 | Wiese, Boden | Hellgrüne Kreise sehen aus wie Flecken -> **weicher Übergang oder Form** | K | offen | B, unregelmäßige Flecken gebaut, vorderer Kreis noch rund; Runde 15 |
+| M-0170 | KN-02 | Handy 667×375: Fenster-X (45), Sammlung-Reiter (43), Sprache (34), Schalter-Zeilen (46), Kauf-Feld (44) | Fenster werden auf 81–90 % verkleinert, Knöpfe fallen unter 48 Pixel -> **alle mindestens 48** | S | behoben | B, Messskript und Bild in der Handy-Simulation: X 51, Sprache 48, Zeilen 48, Kauf-Feld 48; Runde 15 |
+| M-0171 | KN-03 | Optionen am kleinen Handy | Zeilen als Trefferflächen nur 2 Pixel auseinander -> **8 Pixel oder nur der Schalter als Fläche** | K | offen | B, Messskript, Runde 15 |
+| M-0172 | FE-23 | Optionen | Neun gleichrangige Zeilen auf einmal -> **höchstens sieben oder zwei Gruppen** | K | offen | B, Runde 15 |

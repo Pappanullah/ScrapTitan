@@ -284,8 +284,8 @@ function WindowKit.tabs(
 	for i, name in ipairs(names) do
 		local button = WindowKit.button(body, name, UiTheme.COLORS.BG_ELEVATED)
 		button.Name = "Tab" .. tostring(i)
-		button.Position = UDim2.new((i - 1) / #names, 4, 0, 2)
-		button.Size = UDim2.new(1 / #names, -8, 0, 48)
+		button.Position = UDim2.new((i - 1) / #names, 4, 0, 0)
+		button.Size = UDim2.new(1 / #names, -8, 0, 54)
 		button.Activated:Connect(function()
 			choose(i)
 		end)

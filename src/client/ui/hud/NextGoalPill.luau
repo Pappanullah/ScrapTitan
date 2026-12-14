@@ -30,7 +30,7 @@ function NextGoalPill.init(screenGui: ScreenGui, openShop: () -> ()): ()
 	pill.Name = "NextGoalPill"
 	pill.AnchorPoint = Vector2.new(0.5, 1)
 	pill.Position = UDim2.new(0.5, 0, 1, -14)
-	pill.Size = UDim2.fromOffset(330, 44)
+	pill.Size = UDim2.fromOffset(330, 48)
 	pill.BackgroundColor3 = UiTheme.COLORS.BG_PANEL
 	pill.AutoButtonColor = false
 	pill.Text = ""

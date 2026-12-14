@@ -582,8 +582,10 @@ function UiTheme.createModalShell(
 	_outlineText(titleLbl, UiTheme.COLORS.TEXT_MAIN)
 
 	local closeBtn = Instance.new("TextButton")
-	closeBtn.Size = UDim2.fromOffset(50, 50)
-	closeBtn.Position = UDim2.new(1, -54, 0.5, -25)
+	-- 60: auch auf kleinen Handys (Fenster auf 81 % verkleinert) noch 48 Pixel; nach unten
+	-- in den freien Streifen, damit nichts ueber den Rahmen ragt
+	closeBtn.Size = UDim2.fromOffset(60, 60)
+	closeBtn.Position = UDim2.new(1, -62, 0, -9)
 	closeBtn.BackgroundColor3 = UiTheme.COLORS.ACCENT_DANGER
 	closeBtn.Text = "X"
 	closeBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
