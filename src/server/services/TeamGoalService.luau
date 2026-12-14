@@ -19,8 +19,8 @@ local STEP = 10
 local MAX_TARGET = 80
 local REWARD = 150
 -- neben dem Weg, mit Blick zum Startpunkt
-local SIGN_AT = Vector3.new(-23, 0.75, 82)
-local SIGN_FACES = Vector3.new(-4, 0.75, 104)
+local SIGN_AT = Vector3.new(-16, 0.75, 58)
+local SIGN_FACES = Vector3.new(-2, 0.75, 104)
 
 local BOARD = Color3.fromRGB(34, 44, 86)
 local POST = Color3.fromRGB(255, 160, 40)

@@ -505,8 +505,11 @@ function FeedbackController.showGlobalBanner(
 ): ()
 	local gui = _ensureFxGui()
 
+	-- am Handy kleiner und direkt unter der Titan-Leiste, damit Figur und Knoepfe frei bleiben
+	local camera = Workspace.CurrentCamera
+	local small = camera ~= nil and camera.ViewportSize.Y < 500
 	local banner = Instance.new("Frame")
-	banner.Size = UDim2.fromOffset(440, 66)
+	banner.Size = if small then UDim2.fromOffset(330, 48) else UDim2.fromOffset(440, 66)
 	banner.Position = UDim2.new(0.5, 0, 0, -80)
 	banner.AnchorPoint = Vector2.new(0.5, 0)
 	banner.BackgroundColor3 = Color3.fromRGB(18, 20, 26)
@@ -545,7 +548,7 @@ function FeedbackController.showGlobalBanner(
 	TweenService:Create(
 		banner,
 		TweenInfo.new(0.35, Enum.EasingStyle.Back, Enum.EasingDirection.Out),
-		{ Position = UDim2.new(0.5, 0, 0, 96) }
+		{ Position = UDim2.new(0.5, 0, 0, if small then 48 else 96) }
 	):Play()
 
 	task.delay(holdSeconds or 3.5, function()

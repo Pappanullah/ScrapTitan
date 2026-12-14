@@ -509,6 +509,11 @@ function TutorialController.init(): ()
 
 		local state = _latestState
 		local step = if state then (state.onboardingStep or 0) else 0
+		-- wegdruecken erst nach dem ersten Verkauf, sonst ist die einzige Anleitung weg
+		local skip = _bannerFrame:FindFirstChild("SkipButton")
+		if skip and skip:IsA("TextButton") then
+			skip.Visible = step >= 3
+		end
 		local char = _localPlayer.Character
 		local hrp = if char then char:FindFirstChild("HumanoidRootPart") else nil
 		local playerPos = if hrp and hrp:IsA("BasePart") then hrp.Position else Vector3.zero

@@ -278,7 +278,14 @@ local function _buildMenus(screenGui: ScreenGui, openWindow: (string) -> ()): ()
 		{ Scale = 1.2 }
 	):Play()
 	Remotes.get("StateSync").OnClientEvent:Connect(function(payload: Remotes.PlayerStatePayload)
-		here.Visible = payload.onboardingStep == 3
+		here:SetAttribute("Wanted", payload.onboardingStep == 3)
+	end)
+	-- neben einem offenen Fenster hat die Blase nichts verloren
+	task.spawn(function()
+		while here.Parent do
+			here.Visible = here:GetAttribute("Wanted") == true and not UiTheme.isWindowOpen()
+			task.wait(0.2)
+		end
 	end)
 
 	-- Mehr: ein Fenster mit sechs grossen Kacheln statt einer Liste ueber dem Bewegungs-Stick
