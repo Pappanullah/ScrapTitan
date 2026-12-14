@@ -733,6 +733,10 @@ local function _getPlayerLuck(player: Player): number
 end
 
 local _serverKills = 0
+-- Freigeschaltete Titan-Stufen: ein Sieg eine mehr, eine Flucht eine weniger. So waechst
+-- die Schwere nur, wenn die Spieler sie schaffen.
+local STAGE_COUNT = 5
+local _stage = 1
 
 local TITAN_SCALE = 1.6
 -- jeder dritte Titan ist golden: doppeltes Geld, etwas zaeher
@@ -803,11 +807,9 @@ function TitanSpawnerService.spawnTitan(
 		_activeTitanModel = nil
 	end
 
-	-- Anfaenger: solange noch keiner besiegt wurde, bleibt es bei der leichten Krake
 	local classDef = if forcedClassId and TitanConfig.TITAN_CLASSES[forcedClassId]
 		then TitanConfig.TITAN_CLASSES[forcedClassId]
-		elseif _serverKills == 0 then TitanConfig.TITAN_CLASSES.MK1_RostKrake
-		else TitanConfig.pickRandomClass()
+		else TitanConfig.pickRandomClass(_stage)
 	_spawnNumber += 1
 	local golden = forcedGolden == true
 		or (forcedClassId == nil and _spawnNumber % GOLDEN_EVERY == 0)
@@ -1904,6 +1906,7 @@ function TitanSpawnerService.damagePart(
 
 			task.delay(TitanConfig.COLLAPSE_RESPAWN_DELAY, function()
 				_serverKills += 1
+				_stage = math.min(STAGE_COUNT, _stage + 1)
 				TitanSpawnerService.spawnTitan(
 					if _serverKills == 1 then "MK2_UhrwerkEngel" else nil
 				)
@@ -1936,6 +1939,7 @@ function TitanSpawnerService.init(): ()
 					_titanActive
 					and os.clock() - _spawnTimestamp >= TitanConfig.MAX_TITAN_LIFETIME
 				then
+					_stage = math.max(1, _stage - 1)
 					TitanSpawnerService.spawnTitan()
 				else
 					_broadcastTitanState()

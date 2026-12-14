@@ -42,7 +42,7 @@ Beweisstufen A–E siehe Skill. Nummern werden nie neu vergeben.
 | M-0036 | FE-24 | Sammlung | „1/18 gefunden“, der Fund ist nicht im sichtbaren Teil -> **Gefundenes zuerst** | M | behoben | B, Runde 2 geprüft D |
 | M-0037 | SW-13 | Titan | Fällt nach 240 s um, auch wenn man mitten dabei ist, ohne Erklärung warum -> **Uhr von Anfang an sichtbar erklärt** | M | behoben | Runde 3 geprüft B: Restzeit steht im Titanbalken |
 | M-0038 | HUD-11 | Kampf | Teil-Namensschild („Fangarm 8“) liegt über der Geldkarte -> **Sperrzone** | M | offen | B, Runde 1 |
-| M-0039 | EF-10 | Schneiden | Gelber Leuchtfleck überstrahlt die eigene Figur -> **kleiner, durchsichtiger** | M | in Arbeit | Runde 6: Umrandungen beim Schneiden ruhiger; Leuchtfleck nicht neu geprüft |
+| M-0039 | EF-10 | Schneiden | Gelber Leuchtfleck überstrahlt die eigene Figur -> **kleiner, durchsichtiger** | M | behoben | B, Handy-Bild beim Schneiden: kein Leuchtfleck über der Figur, G2 |
 | M-0040 | GR-20 | Vor dem Titan | Figur (blau, dunkel) hebt sich kaum ab -> **heller Umriss** | M | offen | B, Runde 1 |
 | M-0041 | HUD-03 | Kampf | Große „AB! $36“-Texte und „x10 KOMBO“ liegen auf Titan und Bildmitte -> **kleiner, zum Rand** | M | behoben | Runde 5: „AB!“ kleiner und seitlich; Kombo steht am rechten Rand |
 | M-0042 | TX-01 | Hitzebalken | „HITZE“ ohne Erklärung, was passiert -> **Bild und „gleich Pause!“** | M | widerlegt | B, Runde 2: Balken zeigt schon „LOSLASSEN!“, „GOLD +30%“, „ÜBERHITZT!“ |
@@ -61,7 +61,7 @@ Beweisstufen A–E siehe Skill. Nummern werden nie neu vergeben.
 | M-0055 | MO-26 | Wiese | Überall derselbe Baum -> **drei Baumarten** | M | behoben | B, Runde 2 geprüft B |
 | M-0056 | MO-01 | Docks | Leere Docks sind graublaue Platten mit Würfeln -> **gestaltete Werkstatt** | M | behoben | Runde 4: freie Docks sind Werkstätten |
 | M-0057 | WE-11 | Dockring | 12 gleiche Docks im Kreis -> **Farbe und Aufbau je Dock** | M | behoben | B, Runde 2 geprüft B |
-| M-0058 | EF-28 | Schneiden | Gelber Strahl kommt von außerhalb des Bildes, nicht sichtbar vom Werkzeug -> **beginnt am Werkzeug** | M | in Arbeit | Runde 5: 497-m-Wegweiser auf 150 Studs begrenzt; rote und gelbe Linien beim Schneiden noch offen |
+| M-0058 | EF-28 | Schneiden | Gelber Strahl kommt von außerhalb des Bildes, nicht sichtbar vom Werkzeug -> **beginnt am Werkzeug** | M | behoben | B, Strahl beginnt am Werkzeug, G2 |
 | M-0059 | GR-07 | Verkaufsstand | Grellweiße Leuchtflecken an Lampen und Dach -> **Leuchten dämpfen** | M | behoben | Runde 5 geprüft B: Lampen glatt, Dach dunkler |
 | M-0060 | GR-07 | Verkaufsstand | Verkaufswanne leuchtet grün-cyan, Figur geht darin unter -> **matter** | M | behoben | Runde 5 geprüft B: Wanne dunkler |
 | M-0061 | WE-30 | Verkaufsstand | Kamera hängt im Dach und in den Pfosten -> **Dach höher, Pfosten durchsichtig** | M | behoben | B, in den Stand gelaufen, Kamera frei; Pfosten nicht mehr fest, Runde 15 |
@@ -211,7 +211,7 @@ Beweisstufen A–E siehe Skill. Nummern werden nie neu vergeben.
 | M-0205 | TX-02 | Treffer-Zahlen | „KRIT“ -> **„SUPER“** | K | gebaut-ungeprüft | D, Runde 15 |
 | M-0206 | TX-02 | Titan-Leiste | „TIER IV“ -> **„SELTEN“** | K | gebaut-ungeprüft | D, Runde 15 |
 | M-0207 | TX-01 | Bonus-Feld | „Bonus: lauf los!“ erklärt nicht, warum die Uhr steht -> **sagen, was zählt** | K | offen | B, Runde 15 |
-| M-0208 | SP-01 | Titan-Folge | Nach entkommenen Titanen kommt ein stärkerer; Anfänger schafft ihn nie -> **erst nach Sieg steigen** | M | offen | B, Stufe 4 bei frischem Spielstil, Runde 15 |
+| M-0208 | SP-01 | Titan-Folge | Nach entkommenen Titanen kommt ein stärkerer; Anfänger schafft ihn nie -> **erst nach Sieg steigen** | M | gebaut-ungeprüft | D, Stufe steigt nur nach Sieg, sinkt nach Flucht (G2) |
 | M-0209 | TX-03 | Geschenk | „Heutige Daily-Belohnung bereits abgeholt!“ -> **„Heute schon geholt!“** | M | gebaut-ungeprüft | D, Runde 15 |
 | M-0210 | TX-19 | Talente | Dieselbe Sache heißt „Skill-Punkt“ und „Talente“ -> **überall „Talent-Punkt“** | M | gebaut-ungeprüft | D, Runde 15 |
 | M-0211 | TX-19 | Aufgaben-Lohn | „Quest-Belohnung“ im Fenster „Aufgaben“ -> **„Aufgabe: …“** | K | gebaut-ungeprüft | D, Runde 15 |
@@ -299,10 +299,14 @@ Beweisstufen A–E siehe Skill. Nummern werden nie neu vergeben.
 | M-0297 | TX-19 | Kampf | Meldung „Schild-Pylon … Season-XP“, die Anzeige sagt „Kristalle“ -> **gleiches Wort** | klein | gebaut-ungeprüft | D, neue Meldung noch nicht ausgelöst |
 | M-0298 | TX-06 | Kampf | „[ÜBERLADEN] Titan-Kanonenmodul gedroppt!“: lang und halb Englisch -> **„Linke Kanone ab! Heb sie auf!“** | mittel | gebaut-ungeprüft | D, neue Meldung noch nicht ausgelöst |
 | M-0299 | HUD-04 | Anzeige | Am kleinen Handy bedecken die Anzeigen 31 % des Bildes -> **kleiner, höchstens 20 %** | mittel | offen | C, Messskript iphone_7 |
-| M-0300 | HUD-01 | Anzeige | Acht bis neun Dinge gleichzeitig -> **höchstens sieben** | mittel | offen | B, Handy-Simulation |
+| M-0300 | HUD-01 | Anzeige | Acht bis neun Dinge gleichzeitig -> **höchstens sieben** | mittel | behoben | B, am Dock sieben Dinge (Handy-Simulation); im Kampf noch mehr, siehe M-0307 |
 | M-0301 | HUD-23 | Anzeige | Randabstände 10, 12 und 14 Pixel -> **überall gleich** | klein | offen | C, Messskript |
 | M-0302 | HUD-24 | Anzeige | Eckenrundung 10 und 12, Randstärke 1,5 bis 3, fünf Schriftgrößen -> **eine Regel** | klein | offen | C, Messskript |
 | M-0303 | HUD-43 | Anzeige | Ereignis- und Kampf-Leisten schalten hart an und aus -> **kurz hereinfahren** | klein | offen | D, MainHud |
-| M-0304 | HUD-55 | Anzeige | Schneide-Knopf steht auch am Dock, wo es nichts zu schneiden gibt -> **dort ausblenden** | klein | offen | B, Handy-Simulation |
+| M-0304 | HUD-55 | Anzeige | Schneide-Knopf steht auch am Dock, wo es nichts zu schneiden gibt -> **dort ausblenden** | klein | behoben | B am Dock, C nahe am Titan (Teleport), Handy-Simulation, G2 |
 | M-0305 | HUD-59 | Ereignis | Ereignis-Anzeige hat nur Text, kein Bild -> **Zeichen oder Bild je Ereignis** | klein | offen | B, Handy-Simulation |
 | M-0306 | ST-01 | Konsole | Beim Start eine Warnung zu Asset 203785492 (falscher Typ), Herkunft nicht gefunden -> **Quelle finden** | K | offen | B, Konsole |
+| M-0307 | HUD-02 | Kampf | Im Kampf über sieben Dinge: Serie, Hitze-Leiste, Schneide-Knopf, Zahlen, Beute-Zeile -> **Serie und Zahlen zusammenlegen** | mittel | offen | B, Handy-Simulation, G2 |
+| M-0308 | EF-10 | Schneiden | „AB! $22“ dreimal übereinander auf der Figur, unlesbar -> **eine hochzählende Zahl** | mittel | behoben | B, „AB! $127“, Handy-Simulation, G2 |
+| M-0309 | SP-01 | Titan-Stufe | Nach dem ersten Sieg kam jede Stufe bis 5 zufällig, auch für Neue -> **eine Stufe je Sieg** | schwer | gebaut-ungeprüft | D, TitanSpawnerService |
+| M-0310 | ST-01 | Starterpaket | Angebot wird vom Server gesendet, nichts zeigt es an -> **Entscheidung des Nutzers: zeigen oder abschalten** | mittel | offen | D, Fernleitungs-Karte |

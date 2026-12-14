@@ -241,6 +241,24 @@ local function _updateHighlight(target: BasePart?): ()
 end
 
 local _cutButton: TextButton? = nil
+-- weiter weg vom Titan gibt es nichts zu schneiden: dann nimmt der Knopf keinen Platz weg
+local CUT_BUTTON_RANGE = 60
+local _cutNear: boolean? = nil
+
+local function _updateCutVisibility(button: TextButton, hasTarget: boolean): ()
+	local character = _localPlayer.Character
+	local root = character and character:FindFirstChild("HumanoidRootPart")
+	local near = hasTarget or _keyCutting or _mobileCutting
+	if not near and root and root:IsA("BasePart") then
+		local offset = root.Position - TitanConfig.PIT_CENTER
+		near = Vector2.new(offset.X, offset.Z).Magnitude < CUT_BUTTON_RANGE
+	end
+	-- nur beim Wechsel setzen: wer den Knopf sonst versteckt, behaelt das letzte Wort
+	if near ~= _cutNear then
+		_cutNear = near
+		button.Visible = near
+	end
+end
 local _cutState: string? = nil
 local _denyUntil = 0
 
@@ -260,6 +278,7 @@ local function _updateCutButton(hasTarget: boolean, now: number): ()
 	if not button or now < _denyUntil then
 		return
 	end
+	_updateCutVisibility(button, hasTarget)
 	-- wer zu weit weg drueckt, liest das, solange er drueckt
 	local state = if hasTarget
 		then "ready"

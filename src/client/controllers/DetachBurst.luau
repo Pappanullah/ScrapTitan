@@ -1,7 +1,6 @@
 --!strict
 -- Ein Teil ist ab: Funken, Zahnraeder und ein grosses "AB!" mit dem Wert.
 
-local Debris = game:GetService("Debris")
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local TweenService = game:GetService("TweenService")
@@ -18,7 +17,6 @@ local OUTLINE = Color3.fromRGB(24, 31, 61)
 local DetachBurst = {}
 
 local _live = 0
-local _popups = 0
 local _rng = Random.new()
 
 local function _piece(position: Vector3, color: Color3): ()
@@ -59,8 +57,41 @@ local function _piece(position: Vector3, color: Color3): ()
 	fly:Play()
 end
 
+-- Teile, die kurz nacheinander abfallen, zaehlen in EINER Zahl hoch: drei uebereinander
+-- gestapelte Zahlen verdeckten die Figur und waren nicht zu lesen.
+local COMBINE_SECONDS = 1.1
+local _gui: ScreenGui? = nil
+local _total = 0
+local _token = 0
+
+local function _pop(label: TextLabel, value: number): ()
+	_total += value
+	label.Text = string.format("AB! $%d", _total)
+	local scale = label:FindFirstChildOfClass("UIScale")
+	if scale then
+		scale.Scale = 0.6
+		TweenService:Create(scale, TweenInfo.new(0.25, Enum.EasingStyle.Back), { Scale = 1 }):Play()
+	end
+	_token += 1
+	local mine = _token
+	task.delay(COMBINE_SECONDS, function()
+		if mine == _token and _gui then
+			_gui:Destroy()
+			_gui = nil
+			_total = 0
+		end
+	end)
+end
+
 -- Auf dem Schirm statt in der Welt: so rutscht der Text bei hohen Teilen nie aus dem Bild
 local function _popup(position: Vector3, value: number): ()
+	if _gui and _gui.Parent then
+		local shown = _gui:FindFirstChildOfClass("TextLabel")
+		if shown then
+			_pop(shown, value)
+			return
+		end
+	end
 	local camera = Workspace.CurrentCamera
 	local playerGui = Players.LocalPlayer:FindFirstChildOfClass("PlayerGui")
 	if not camera or not playerGui then
@@ -76,16 +107,11 @@ local function _popup(position: Vector3, value: number): ()
 	if x > 0.34 and x < 0.66 then
 		x = if x < 0.5 then 0.34 else 0.66
 	end
-	-- gleichzeitige Meldungen untereinander statt aufeinander
-	local y = math.clamp(point.Y / view.Y, 0.43, 0.52) + (_popups % 3) * 0.11
+	local y = math.clamp(point.Y / view.Y, 0.43, 0.52)
 	-- am Handy ist rechts alles voll (Serie, Hitze, Schneiden): links unten ist Platz
 	if view.Y < 500 then
-		x, y = 0.34, 0.62 + (_popups % 3) * 0.08
+		x, y = 0.34, 0.66
 	end
-	_popups += 1
-	task.delay(1.5, function()
-		_popups -= 1
-	end)
 
 	local gui = Instance.new("ScreenGui")
 	gui.Name = "DetachPopupGui"
@@ -93,6 +119,8 @@ local function _popup(position: Vector3, value: number): ()
 	gui.IgnoreGuiInset = true
 	gui.DisplayOrder = -1
 	gui.Parent = playerGui
+	_gui = gui
+	_total = 0
 
 	local label = Instance.new("TextLabel")
 	label.AnchorPoint = Vector2.new(0.5, 0.5)
@@ -100,22 +128,18 @@ local function _popup(position: Vector3, value: number): ()
 	label.Size = UDim2.fromOffset(200, 48)
 	label.BackgroundTransparency = 1
 	label.Font = Enum.Font.FredokaOne
-	label.TextSize = 26
+	label.TextSize = 30
 	label.TextColor3 = GOLD
-	label.Text = string.format("AB! $%d", value)
 	label.Parent = gui
 	local stroke = Instance.new("UIStroke")
 	stroke.Thickness = 3
 	stroke.Color = OUTLINE
 	stroke.Parent = label
-
-	local scale = Instance.new("UIScale")
-	scale.Scale = 0.3
-	scale.Parent = label
-	TweenService:Create(scale, TweenInfo.new(0.25, Enum.EasingStyle.Back), { Scale = 1 }):Play()
-	TweenService:Create(label, TweenInfo.new(1.4), { Position = UDim2.fromScale(x, y - 0.1) })
+	local pop = Instance.new("UIScale")
+	pop.Parent = label
+	TweenService:Create(label, TweenInfo.new(1.4), { Position = UDim2.fromScale(x, y - 0.06) })
 		:Play()
-	Debris:AddItem(gui, 1.5)
+	_pop(label, value)
 end
 
 function DetachBurst.init(): ()

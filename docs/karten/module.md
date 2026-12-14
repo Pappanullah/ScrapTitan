@@ -1,6 +1,6 @@
 # Karte: Module
 
-222 Dateien, 103258 Zeilen.
+222 Dateien, 103309 Zeilen.
 
 ## Lade-Ringe
 
@@ -23,7 +23,7 @@ keine
 | client/ui/MainHud | 7582 | 1 |
 | client/controllers/TitanRigAnimator | 2308 | 1 |
 | client/controllers/AudioEngineController | 2104 | 3 |
-| server/services/TitanSpawnerService | 1948 | 6 |
+| server/services/TitanSpawnerService | 1952 | 6 |
 | client/controllers/BazaarHubAnimator | 1842 | 1 |
 | server/services/AdminTestService | 1626 | 1 |
 | server/services/SalvageService | 1555 | 3 |

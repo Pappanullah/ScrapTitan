@@ -765,7 +765,8 @@ TitanConfig.TITAN_CLASSES = table.freeze({
 
 local _classRng = Random.new()
 
-function TitanConfig.pickRandomClass(): TitanClassDef
+-- maxStage: so viele Stufen sind freigeschaltet (1 = nur die leichte Krake)
+function TitanConfig.pickRandomClass(maxStage: number?): TitanClassDef
 	local list: { TitanClassDef } = {
 		TitanConfig.TITAN_CLASSES.MK1_RostKrake,
 		TitanConfig.TITAN_CLASSES.MK2_UhrwerkEngel,
@@ -773,6 +774,9 @@ function TitanConfig.pickRandomClass(): TitanClassDef
 		TitanConfig.TITAN_CLASSES.MK4_AbyssalJuggernaut,
 		TitanConfig.TITAN_CLASSES.MK5_SolarBehemoth,
 	}
+	for index = #list, math.max(1, maxStage or #list) + 1, -1 do
+		table.remove(list, index)
+	end
 	local total = 0
 	for _, def in ipairs(list) do
 		total += def.spawnWeight
