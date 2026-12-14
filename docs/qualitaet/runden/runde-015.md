@@ -4,14 +4,14 @@
 
 | Vorgabe | Soll | Ist |
 |---|---|---|
-| Neue Mängel | 60 | 97 |
-| Behoben (Stufe B) | 30 | 53 |
-| Davon schwer/Blocker | 10 | 17 |
+| Neue Mängel | 60 | 107 |
+| Behoben (Stufe B) | 30 | 61 |
+| Davon schwer/Blocker | 10 | 19 |
 | Wow oder Neubau | Neubau | 1 (Optionen-Fenster) |
 | Bereiche | 5 | 5 (Spielgefühl, Verständlichkeit, Oberfläche, Wirtschaft, Modelle) |
 | Kataloge | 6 | 1 (05); 21 zu 85 % beantwortet, noch Punkte offen |
 | Eigene Ideen | 5 | 5 |
-| Neue Aufgaben/Mängel | 50 | 97 |
+| Neue Aufgaben/Mängel | 50 | 107 |
 
 ## Neuling gespielt
 Frischer Test-Speicher, Handy-Simulation iPhone 13 (teils PC, weil die Simulation beim Neustart wegfiel), gelaufen und gedrückt wie ein Spieler.
@@ -86,3 +86,7 @@ Damit: ST-29 Ja (C), ST-32 Ja (C), ST-38 Ja (C).
 - Ja (B): TX-06, TX-08, TX-09, TX-10, TX-15, TX-16 (Optionen, Shop, Aufgaben, Geschenk, Anzeige), TX-22, TX-25, TX-31, TX-34
 - Trifft nicht zu: TX-30 (kein freier Spielertext sichtbar)
 - ungeprüft: TX-12, TX-13, TX-32 (Dauer nicht gestoppt) · TX-14, TX-21 (nicht alle Meldungen ausgelöst) · TX-17, TX-18 (lange Namen, große Beträge nicht hergestellt) · TX-19, TX-27 · TX-28 (nicht aus allen Winkeln) · TX-33 (Geräte-Sprache nicht umstellbar)
+
+## Neuer Spieler, zweiter Durchgang (Handy-Simulation, Profil per Testbefehl zurückgesetzt: C)
+Gesehen: erstes Ziel sofort sichtbar, erster Schnitt nach Hinlaufen, Verkauf, „HIER!“ am Shop, Schild-Phase mit Bodenpfeilen zu allen drei Kristallen.
+Gefunden: M-0244 bis M-0253. Zeiten nicht gestoppt (Werkzeug-Wartezeit).
