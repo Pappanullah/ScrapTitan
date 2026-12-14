@@ -110,7 +110,7 @@ local function _popup(position: Vector3, value: number): ()
 	local y = math.clamp(point.Y / view.Y, 0.43, 0.52)
 	-- am Handy ist rechts alles voll (Serie, Hitze, Schneiden): links unten ist Platz
 	if view.Y < 500 then
-		x, y = 0.34, 0.66
+		x, y = 0.42, 0.66
 	end
 
 	local gui = Instance.new("ScreenGui")

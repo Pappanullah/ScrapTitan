@@ -3,6 +3,7 @@
 local HttpService = game:GetService("HttpService")
 local MarketplaceService = game:GetService("MarketplaceService")
 local Players = game:GetService("Players")
+local RunService = game:GetService("RunService")
 local PolicyService = game:GetService("PolicyService")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
@@ -174,8 +175,10 @@ local function _loadPlayerPoliciesAndPasses(player: Player): ()
 
 	PlayerDataService.sync(player)
 
-	-- Starter-Pack Angebot nach 5 Minuten
-	if not session.profile.starterPackClaimed then
+	-- Starter-Pack Angebot nach 5 Minuten. Ohne Artikel-Nummer nur als Vorschau in Studio:
+	-- echte Spieler bekommen nie einen Kaufknopf, der nichts tut.
+	local offerable = Monetization.DEV_PRODUCTS.StarterPack.id > 0 or RunService:IsStudio()
+	if offerable and not session.profile.starterPackClaimed then
 		task.delay(Monetization.STARTER_PACK_DELAY_SEC, function()
 			if player.Parent == Players and not session.profile.starterPackClaimed then
 				Remotes.get("StarterPackOffer"):FireClient(player)
@@ -214,6 +217,11 @@ local function _processReceipt(receiptInfo: { [string]: any }): Enum.ProductPurc
 		session.profile.starterPackClaimed = true
 		-- fester Inhalt: Zufallsartikel sind in manchen Laendern gesperrt
 		PlayerDataService.addCash(player, Monetization.STARTER_PACK_CASH)
+		PlayerDataService.sendToast(
+			player,
+			string.format("★ Starterpaket: +$%d", Monetization.STARTER_PACK_CASH),
+			Color3.fromRGB(255, 215, 70)
+		)
 	elseif key == "ServerWideEvent" then
 		_activateServerEvent(player.DisplayName)
 	elseif key == "SpinWheel1x" then

@@ -309,7 +309,7 @@ Beweisstufen A–E siehe Skill. Nummern werden nie neu vergeben.
 | M-0307 | HUD-02 | Kampf | Im Kampf über sieben Dinge: Serie, Hitze-Leiste, Schneide-Knopf, Zahlen, Beute-Zeile -> **Serie und Zahlen zusammenlegen** | mittel | offen | B, Handy-Simulation, G2 |
 | M-0308 | EF-10 | Schneiden | „AB! $22“ dreimal übereinander auf der Figur, unlesbar -> **eine hochzählende Zahl** | mittel | behoben | B, „AB! $127“, Handy-Simulation, G2 |
 | M-0309 | SP-01 | Titan-Stufe | Nach dem ersten Sieg kam jede Stufe bis 5 zufällig, auch für Neue -> **eine Stufe je Sieg** | schwer | gebaut-ungeprüft | D, TitanSpawnerService |
-| M-0310 | ST-01 | Starterpaket | Angebot wird vom Server gesendet, nichts zeigt es an -> **Entscheidung des Nutzers: zeigen oder abschalten** | mittel | offen | D, Fernleitungs-Karte |
+| M-0310 | ST-01 | Starterpaket | Angebot wird vom Server gesendet, nichts zeigt es an -> **Entscheidung des Nutzers: zeigen oder abschalten** | mittel | behoben | B, Vorschau in Studio (Handy-Simulation und 1080p); Nutzer: „Bau ein Fenster“. Echte Spieler erst mit Artikel-Nummer |
 | M-0311 | SY-01 | Talente | Vier Talente nutzten das Bild eines anderen Dings (Säge, Magnet, Schuh, zwei gleiche Krabben) -> **je ein eigenes Bild** | mittel | behoben | B, alle drei Reiter am Handy-Simulator, G2 |
 | M-0312 | SY-01 | Aufgaben, Suche | Statt eines Bildes ein leerer gelber Balken mit Stern -> **gezeichnete Goldschraube auf dunklem Grund** | mittel | behoben | B, Handy-Simulator, G2 |
 | M-0313 | FB-01 | Geschenk, Quest, Kauf | Fenster und Geld änderten sich erst, nachdem der Spielstand geschrieben war; wirkte wie ein toter Knopf -> **erst anzeigen, dann speichern (15 Stellen)** | schwer | gebaut-ungeprüft | D, Reihenfolge in 11 Diensten |
@@ -318,3 +318,7 @@ Beweisstufen A–E siehe Skill. Nummern werden nie neu vergeben.
 | M-0316 | SP-02 | Stil, Titel | Titel für den abgeschalteten Scrap-Pass angeboten -> **ausblenden** | mittel | behoben | B, Handy-Simulator, G2 |
 | M-0317 | HUD-03 | Kampf | „Tasche voll!“ bei 29/33, Ziel-Leiste sagte „Kaufe jetzt: Tasche“ -> **ab 85 % „Ab zum Verkauf!“** | schwer | behoben | B, Handy-Simulator, G2 |
 | M-0318 | HUD-04 | Kampf | „NÄHER RAN!“, obwohl die Figur am Titan steht -> **„GEH HERUM!“** | mittel | behoben | B, Handy-Simulator, G2 |
+| M-0319 | HUD-05 | Starterpaket | Fenster blieb bei Taste B oder an einer Station unter dem neuen Fenster liegen -> **jedes Öffnen schließt es** | schwer | behoben | B, G2; eigener Fehler, vor dem Sichern gefunden |
+| M-0320 | HUD-06 | Handy, Schneiden | Geld-Zahl lag halb hinter dem Starterpaket-Knopf -> **Zahl weiter zur Mitte** | mittel | gebaut-ungeprüft | D, DetachBurst |
+| M-0321 | ST-02 | Starterpaket | Ohne Artikel-Nummer kann niemand kaufen -> **Nutzer legt den Artikel an und nennt die Nummer** | mittel | offen | D, Monetization.StarterPack.id = 0 |
+| M-0322 | HUD-07 | 1080p | Titan-Leiste, Taschen-Zeile und Bonus sind am großen Bildschirm sehr klein -> **Anzeige mit der Bildschirmgröße mitwachsen lassen** | mittel | offen | B, Aufnahme 1920x1080, G2 |

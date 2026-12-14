@@ -64,7 +64,7 @@ ein "nein" heisst nachsehen, nicht automatisch Fehler (die Pruefung kann in eine
 | CrewUpdate | CrewService | MainHud |
 | SpinResult | MonetizationService | FeedbackController, MainHud |
 | ServerEventBanner | MonetizationService | FeedbackController |
-| StarterPackOffer | MonetizationService | **niemand** |
+| StarterPackOffer | MonetizationService | StarterPackWindow |
 | Toast | PlayerDataService | MainHud |
 | TutorialComplete | TutorialService | FtueGuideController, TutorialController |
 | PlayEmote | EmoteService | EmoteController |

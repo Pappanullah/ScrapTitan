@@ -97,6 +97,10 @@ Translations.EXACT = {
 	["SCHNEIDEN [E]"] = "CUT [E]",
 	["NÄHER RAN!"] = "GET CLOSER!",
 	["GEH HERUM!"] = "GO AROUND!",
+	["STARTERPAKET"] = "STARTER PACK",
+	["★ Starterpaket"] = "★ Starter pack",
+	["Sofort auf dein Konto. Nur einmal!"] = "Straight to your wallet. Only once!",
+	["Bald da"] = "Coming soon",
 	["Rückkehr-Katapult"] = "Return catapult",
 	["Öffnen"] = "Open",
 	["Aufheben"] = "Pick up",
@@ -638,6 +642,7 @@ Translations.PARTS = {
 
 -- Lua-Muster fuer Texte mit Zahlen oder Namen
 Translations.PATTERNS = {
+	{ "^★ Starterpaket: %+%$(%d+)$", "★ Starter pack: +$%1" },
 	{ "^★ Geschenk! %+%$(%d+)$", "★ Gift! +$%1" },
 	{
 		"^★ BOSS%-SERIE 1/3! Mehr Geld und Tempo %((.-)%)$",

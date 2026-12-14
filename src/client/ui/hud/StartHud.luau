@@ -21,6 +21,7 @@ local FeedbackController = require(
 local WindowKit = require(script.Parent:WaitForChild("WindowKit"))
 local ShopIcons = require(script.Parent:WaitForChild("ShopIcons"))
 local NextGoalPill = require(script.Parent:WaitForChild("NextGoalPill"))
+local StarterPackWindow = require(script.Parent:WaitForChild("StarterPackWindow"))
 local Unlocks = require(Shared:WaitForChild("config"):WaitForChild("Unlocks"))
 local FeatureFlags = require(Shared:WaitForChild("config"):WaitForChild("FeatureFlags"))
 
@@ -561,6 +562,7 @@ end
 
 function StartHud.init(screenGui: ScreenGui, openWindow: (string) -> ()): ()
 	_bindSockets()
+	openWindow = StarterPackWindow.init(screenGui, openWindow)
 	if FeatureFlags.NEW_ISLAND then
 		_bindStations(openWindow)
 	end
