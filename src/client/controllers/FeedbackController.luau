@@ -416,7 +416,26 @@ local function _flyCoins(gui: ScreenGui, delta: number): ()
 	end
 end
 
--- O76: grosser Stempel, wenn die Tasche geleert und bezahlt wurde
+-- O76: grosser Stempel, wenn die Tasche geleert und bezahlt wurde. Wird kurz hintereinander
+-- zweimal abgerechnet, zaehlt derselbe Stempel hoch: sonst deckt der kleine Rest die Summe zu.
+local _stamp: TextLabel? = nil
+local _stampTotal = 0
+local _stampToken = 0
+
+local function _closeStamp(stamp: TextLabel, scale: UIScale, token: number): ()
+	task.delay(1.1, function()
+		if token ~= _stampToken then
+			return
+		end
+		_stamp = nil
+		local out = TweenService:Create(scale, TweenInfo.new(0.18), { Scale = 0 })
+		out.Completed:Once(function()
+			stamp:Destroy()
+		end)
+		out:Play()
+	end)
+end
+
 local function _showSold(delta: number): ()
 	-- nicht ueber ein offenes Fenster stempeln (die Muenzen fliegen trotzdem)
 	-- erst hier laden: UiTheme laedt selbst dieses Modul
@@ -426,15 +445,33 @@ local function _showSold(delta: number): ()
 	end
 	_soldAt = os.clock()
 	local gui = _ensureFxGui()
+	local camera = Workspace.CurrentCamera
+	-- am Handy kleiner, damit Geld-Karte und Titan-Leiste lesbar bleiben
+	local rest = if camera and camera.ViewportSize.Y < 500 then 0.75 else 1
+	_stampToken += 1
+	local shown = _stamp
+	if shown and shown.Parent then
+		_stampTotal += math.floor(delta)
+		shown.Text = string.format("VERKAUFT!\n+$%d", _stampTotal)
+		local pop = shown:FindFirstChildOfClass("UIScale")
+		if pop then
+			pop.Scale = rest * 1.25
+			TweenService:Create(pop, TweenInfo.new(0.2, Enum.EasingStyle.Back), { Scale = rest })
+				:Play()
+			_closeStamp(shown, pop, _stampToken)
+		end
+		return
+	end
+	_stampTotal = math.floor(delta)
 	local stamp = Instance.new("TextLabel")
 	stamp.Name = "SoldStamp"
 	stamp.AnchorPoint = Vector2.new(0.5, 0.5)
-	stamp.Position = UDim2.fromScale(0.5, 0.26)
+	stamp.Position = UDim2.fromScale(0.5, 0.3)
 	stamp.Size = UDim2.fromOffset(270, 86)
 	stamp.Rotation = -6
 	stamp.BackgroundColor3 = Color3.fromRGB(46, 196, 92)
 	stamp.Font = Enum.Font.FredokaOne
-	stamp.Text = string.format("VERKAUFT!\n+$%d", math.floor(delta))
+	stamp.Text = string.format("VERKAUFT!\n+$%d", _stampTotal)
 	stamp.TextSize = 30
 	stamp.TextColor3 = Color3.fromRGB(255, 255, 255)
 	stamp.ZIndex = 45
@@ -449,17 +486,12 @@ local function _showSold(delta: number): ()
 	outline.Color = Color3.fromRGB(20, 24, 36)
 	outline.Parent = stamp
 	local scale = Instance.new("UIScale")
-	scale.Scale = 1.8
+	scale.Scale = rest * 1.8
 	scale.Parent = stamp
 	stamp.Parent = gui
-	TweenService:Create(scale, TweenInfo.new(0.22, Enum.EasingStyle.Back), { Scale = 1 }):Play()
-	task.delay(1.1, function()
-		local out = TweenService:Create(scale, TweenInfo.new(0.18), { Scale = 0 })
-		out.Completed:Once(function()
-			stamp:Destroy()
-		end)
-		out:Play()
-	end)
+	_stamp = stamp
+	TweenService:Create(scale, TweenInfo.new(0.22, Enum.EasingStyle.Back), { Scale = rest }):Play()
+	_closeStamp(stamp, scale, _stampToken)
 end
 
 function FeedbackController.spawnCashPopup(delta: number): ()

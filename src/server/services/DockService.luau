@@ -58,6 +58,10 @@ type DockSlot = {
 local DockService = {}
 local _docks: { DockSlot } = {}
 local _sellDebounce: { [Player]: number } = {}
+
+-- auf der Spielzeug-Insel ist das Dock ein flaches Feld statt einer Industrie-Schmelze
+local SELL_TITLE = if FeatureFlags.NEW_ISLAND then "VERKAUF" else "SCHMELZE"
+local SELL_IDLE = if FeatureFlags.NEW_ISLAND then "$\nVERKAUF" else "SCHMELZE\nBEREIT"
 local _toggleShieldLimiter = RateLimiter.new(4, 2)
 local _updateDockShieldVisual: (dock: DockSlot) -> ()
 
@@ -236,7 +240,7 @@ local function _handleSellTouch(dock: DockSlot, hit: BasePart): ()
 		end)
 	end
 	if dock.sellFlashLabel and dock.sellFlashLabel.Parent then
-		dock.sellFlashLabel.Text = string.format("SCHMELZE\n+$%d", finalCash)
+		dock.sellFlashLabel.Text = string.format("%s\n+$%d", SELL_TITLE, finalCash)
 		dock.sellFlashLabel.TextColor3 = Color3.fromRGB(130, 255, 145)
 		task.delay(1.6, function()
 			if
@@ -244,7 +248,7 @@ local function _handleSellTouch(dock: DockSlot, hit: BasePart): ()
 				and dock.sellFlashLabel
 				and dock.sellFlashLabel.Parent
 			then
-				dock.sellFlashLabel.Text = "SCHMELZE\nBEREIT"
+				dock.sellFlashLabel.Text = SELL_IDLE
 				dock.sellFlashLabel.TextColor3 = Color3.fromRGB(255, 195, 95)
 			end
 		end)
@@ -800,7 +804,7 @@ local function _buildScrapSmelterHopper(
 	flashLabel.Size = UDim2.fromScale(1, 1)
 	flashLabel.BackgroundColor3 = Color3.fromRGB(18, 22, 28)
 	flashLabel.BackgroundTransparency = 0.08
-	flashLabel.Text = "SCHMELZE\nBEREIT"
+	flashLabel.Text = SELL_IDLE
 	flashLabel.TextColor3 = Color3.fromRGB(255, 195, 95)
 	flashLabel.TextScaled = true
 	flashLabel.Font = Enum.Font.GothamBold
@@ -828,7 +832,32 @@ local function _buildScrapSmelterHopper(
 	sparks.LightEmission = 0.9
 	sparks.Parent = sellZone
 
-	if AssetRegistry.cloneVisual(AssetRegistry.NAMES.ScrapSmelterHopper, centerCF, hopperModel) then
+	if FeatureFlags.NEW_ISLAND then
+		_hideProceduralModel(proc)
+		local pad = _makeDockPart(
+			"SellDisc",
+			Vector3.new(0.3, 6.8, 6.8),
+			centerCF * CFrame.new(0, 0.15, 0) * CFrame.Angles(0, 0, math.pi / 2),
+			Color3.fromRGB(53, 201, 74),
+			Enum.Material.SmoothPlastic,
+			hopperModel,
+			false
+		)
+		pad.Shape = Enum.PartType.Cylinder
+		pad:SetAttribute("KeepColor", true)
+		-- die Anzeige liegt flach auf dem Feld, von der Inselmitte aus aufrecht
+		displayPlate.Size = Vector3.new(6, 0.1, 6)
+		displayPlate.CFrame = centerCF * CFrame.new(0, 0.36, 0)
+		displayPlate.Transparency = 1
+		smelterGui.Face = Enum.NormalId.Top
+		flashLabel.BackgroundTransparency = 1
+		flashLabel.Font = Enum.Font.FredokaOne
+		flashLabel.TextColor3 = Color3.fromRGB(255, 255, 255)
+		flashLabel.TextStrokeTransparency = 0
+		flashLabel.Rotation = -90
+	elseif
+		AssetRegistry.cloneVisual(AssetRegistry.NAMES.ScrapSmelterHopper, centerCF, hopperModel)
+	then
 		_hideProceduralModel(proc)
 	end
 
@@ -864,8 +893,10 @@ local function _buildArena(): ()
 		platform.Color = Color3.fromRGB(78, 84, 94)
 		platform.Parent = dockModel
 
-		-- Industrial Gantry Crane über der SellZone
-		_buildDockGantryCrane(dockModel, dockCF)
+		-- Kran und Werkzeugkiste nur im alten Hafen: auf der Insel verdeckten sie die Sockel
+		if not FeatureFlags.NEW_ISLAND then
+			_buildDockGantryCrane(dockModel, dockCF)
+		end
 
 		-- Detail-Geländer & Werkzeugkiste
 		for _, rx in ipairs({ -11.4, 11.4 }) do
@@ -886,7 +917,7 @@ local function _buildArena(): ()
 		toolbox.Anchored = true
 		toolbox.Material = Enum.Material.Metal
 		toolbox.Color = Color3.fromRGB(196, 90, 50)
-		toolbox.Parent = dockModel
+		toolbox.Parent = if FeatureFlags.NEW_ISLAND then nil else dockModel
 
 		-- Diegetische 3D-Status-Tafel (SurfaceGui)
 		local statusBoard = Instance.new("Part")
@@ -896,13 +927,16 @@ local function _buildArena(): ()
 		statusBoard.Anchored = true
 		statusBoard.Material = Enum.Material.SmoothPlastic
 		statusBoard.Color = Color3.fromRGB(20, 24, 32)
-		statusBoard.Parent = dockModel
+		-- auf der Insel zeigt das Torschild Name und Geld: die Tafel doppelt es nur
+		statusBoard.Parent = if FeatureFlags.NEW_ISLAND then nil else dockModel
 
-		local consoleVis = AssetRegistry.cloneVisual(
-			AssetRegistry.NAMES.DockControlConsole,
-			statusBoard.CFrame * CFrame.new(0, -2.5, 0), -- Ursprung unten: steht auf der Plattform
-			dockModel
-		)
+		local consoleVis = if FeatureFlags.NEW_ISLAND
+			then nil
+			else AssetRegistry.cloneVisual(
+				AssetRegistry.NAMES.DockControlConsole,
+				statusBoard.CFrame * CFrame.new(0, -2.5, 0), -- Ursprung unten: steht auf der Plattform
+				dockModel
+			)
 		if consoleVis then
 			statusBoard.Transparency = 1
 			statusBoard.CanCollide = false
@@ -1047,6 +1081,13 @@ local function _buildArena(): ()
 		beaconPost.Material = Enum.Material.Metal
 		beaconPost.Color = Color3.fromRGB(48, 54, 64)
 		beaconPost.Parent = dockModel
+
+		-- ohne Raubzuege sind Schutzkasten und Alarmlampe nur im Weg
+		if FeatureFlags.NEW_ISLAND and not FeatureFlags.DOCK_DEFENSE then
+			shieldBarrier.Parent = nil
+			warningBeacon.Parent = nil
+			beaconPost.Parent = nil
+		end
 
 		local dockSlot: DockSlot = {
 			index = i,

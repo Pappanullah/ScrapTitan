@@ -326,3 +326,10 @@ Beweisstufen A–E siehe Skill. Nummern werden nie neu vergeben.
 | M-0324 | HUD-09 | 1080p, Schneiden | „TRIFF DAS GOLD“-Leiste lag auf dem Schneide-Knopf -> **wächst und wandert mit** | schwer | behoben | B, 1920x1080, G2 |
 | M-0325 | TX-02 | volle Tasche | „Zu schwer … größere Tasche im Shop“ widersprach „Ab zum Verkauf“ -> **„Tasche voll! Erst verkaufen.“** | mittel | behoben | B, G2 |
 | M-0326 | HUD-10 | 1080p | Schrift in der Titan-Leiste bleibt klein (etwa 14 px bei 1080p) -> **größere Schrift** | klein | offen | B, 1920x1080, G2 |
+| M-0327 | FB-03 | Verkaufen | Banner zeigte „+$46“ statt der vollen Summe, zweites deckte erstes zu -> **eine hochzählende Summe** | schwer | behoben | B, „+$293“, Handy-Simulation, G2 |
+| M-0328 | HUD-11 | Verkaufen, Handy | „VERKAUFT!“ verdeckte Geld-Karte und Titan-Leiste -> **kleiner und tiefer** | mittel | behoben | B, G2 |
+| M-0329 | WE-01 | Dock | Kran, Kiste, Schaltpult, Lampe und Trichter verdeckten die Sockel -> **Dock neu: freie Fläche** | schwer | behoben | B, Vorher/Nachher vom selben Punkt, G2 |
+| M-0330 | WE-02 | Dock | Blauer Schutzkasten über den Sockeln, obwohl es keine Raubzüge gibt -> **entfernt** | schwer | behoben | B, G2 |
+| M-0331 | VE-01 | Dock | Nicht erkennbar, wohin ein Kern gehört und wozu -> **Schild „TITAN-KERN = GELD“ und gelbe Ringe** | mittel | behoben | B, G2 |
+| M-0332 | TX-03 | Dock, Verkaufsfeld | Schrift auf dem grünen Feld am Handy unlesbar -> **Zeichen größer oder Schild daneben** | klein | offen | B, G2 |
+| M-0333 | ST-03 | Konsole | Dreimal „Asset type does not match“ (Kennung 203785492) beim Start -> **Quelle finden und entfernen** | klein | offen | B, Konsole, G2 |

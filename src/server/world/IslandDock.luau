@@ -252,6 +252,21 @@ local function _buildArch(ctx: Ctx, ownerName: string): ()
 	end
 end
 
+-- Schild ueber den drei Sockeln: ohne Lesen klar, wohin ein Kern gehoert
+local function _buildCoreSign(ctx: Ctx): ()
+	for _, x in { 0.4, 6.8 } do
+		_box(ctx, "CorePost", Vector3.new(0.4, 6, 0.4), Vector3.new(x, 3, -3.4), WHITE)
+	end
+	local board =
+		_box(ctx, "CoreSign", Vector3.new(7.6, 3.4, 0.4), Vector3.new(3.6, 6.4, -3.4), Kit.OUTLINE)
+	for _, face in { Enum.NormalId.Front, Enum.NormalId.Back } do
+		_label(_gui(board, face), "CoreText", 0.06, 0.88, Color3.fromRGB(120, 240, 255))
+	end
+	for _, x in { 1.5, 5.3, 9.1 } do
+		_round(ctx, "CoreRing", Vector3.new(0.25, 4.2, 4.2), Vector3.new(x, 0.13, -5.5), GOLD)
+	end
+end
+
 -- Stufe 2: Garage hinten rechts (die Mitte gehoert dem Hangar) und Neonlampen
 local function _buildGarage(ctx: Ctx): ()
 	local accent = ctx.accent
@@ -409,6 +424,7 @@ local function _build(
 	end
 	_buildTrim(ctx)
 	_buildArch(ctx, name)
+	_buildCoreSign(ctx)
 	if stage >= 2 then
 		_buildGarage(ctx)
 	end
@@ -437,6 +453,18 @@ local function _short(value: number): string
 end
 
 local function _updateTexts(folder: Instance, info: DockInfo): ()
+	local core = folder:FindFirstChild("CoreSign")
+	if core then
+		local text = if info.passivePerSec > 0
+			then "KERNE\n+$" .. _short(math.max(1, info.passivePerSec)) .. "/s"
+			else "TITAN-KERN\n= GELD"
+		for _, gui in core:GetChildren() do
+			local label = gui:FindFirstChild("CoreText")
+			if label and label:IsA("TextLabel") then
+				label.Text = text
+			end
+		end
+	end
 	local board = folder:FindFirstChild("SignBoard")
 	if not board or not info.ownerName then
 		return
