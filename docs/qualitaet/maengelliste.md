@@ -305,3 +305,4 @@ Beweisstufen A–E siehe Skill. Nummern werden nie neu vergeben.
 | M-0303 | HUD-43 | Anzeige | Ereignis- und Kampf-Leisten schalten hart an und aus -> **kurz hereinfahren** | klein | offen | D, MainHud |
 | M-0304 | HUD-55 | Anzeige | Schneide-Knopf steht auch am Dock, wo es nichts zu schneiden gibt -> **dort ausblenden** | klein | offen | B, Handy-Simulation |
 | M-0305 | HUD-59 | Ereignis | Ereignis-Anzeige hat nur Text, kein Bild -> **Zeichen oder Bild je Ereignis** | klein | offen | B, Handy-Simulation |
+| M-0306 | ST-01 | Konsole | Beim Start eine Warnung zu Asset 203785492 (falscher Typ), Herkunft nicht gefunden -> **Quelle finden** | K | offen | B, Konsole |
