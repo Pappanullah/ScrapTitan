@@ -280,6 +280,19 @@ local function _getAudioEngine(): AudioEngineLike?
 	return _audioEngine
 end
 
+-- "Ringe" sind volle Scheiben: die grossen bleiben blass, sonst faerben sie das halbe Bild
+local function _paleBigDiscs(part: Instance): ()
+	if not part:IsA("Part") or part.Shape ~= Enum.PartType.Cylinder then
+		return
+	end
+	local function apply(): ()
+		local flat = part.Size.X < 1 and part.Size.Y > 8
+		part.LocalTransparencyModifier = if flat then 0.6 else 0
+	end
+	part:GetPropertyChangedSignal("Size"):Connect(apply)
+	apply()
+end
+
 local function _ensureVfxFolder(): Folder
 	if _vfxFolder and _vfxFolder.Parent then
 		return _vfxFolder
@@ -7268,7 +7281,11 @@ function CombatVfxController.init(): ()
 	end
 	_initialized = true
 
-	_ensureVfxFolder()
+	local discFolder = _ensureVfxFolder()
+	discFolder.DescendantAdded:Connect(_paleBigDiscs)
+	for _, part in discFolder:GetDescendants() do
+		_paleBigDiscs(part)
+	end
 
 	table.insert(
 		_remoteConns,

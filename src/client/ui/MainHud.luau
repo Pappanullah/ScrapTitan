@@ -5360,7 +5360,12 @@ function MainHud.init(
 			then math.min(-100, math.floor(topSafeY + pillHeight - guiHeight))
 			else idealBottomOffset
 		aerialReadyPill.AnchorPoint = Vector2.new(0.5, 1)
-		aerialReadyPill.Position = UDim2.new(0.5, 0, 1, safeBottomOffset)
+		-- schmaler Schirm: kleiner und nach links, sonst verschwindet sie unter dem Schneide-Knopf
+		local narrow = guiWidth < 800
+		if narrow then
+			aerialPillScale.Scale = 0.75
+		end
+		aerialReadyPill.Position = UDim2.new(0.5, if narrow then -50 else 0, 1, safeBottomOffset)
 	end
 	local function _measureVisibleTrayWidth(): (boolean, number)
 		local visibleCount = 0
@@ -5648,6 +5653,10 @@ function MainHud.init(
 			and #text <= 24
 			and not string.find(text, "$", 1, true)
 		if pickup and UiTheme.isWindowOpen() then
+			return
+		end
+		-- am Handy sagt "AB! $..." schon alles: die zweite Zeile lag quer darueber
+		if pickup and UserInputService.PreferredInput == Enum.PreferredInput.Touch then
 			return
 		end
 		-- und nie quer ueber der Sieg-Tafel
@@ -6402,6 +6411,11 @@ function MainHud.init(
 				else "Spieler"
 			local holdDuration = math.clamp(payload.duration or 2.4, 0.5, 8.0)
 			local isStaggerExecution = payload.isStaggerExecution == true
+			-- wer den Kern selbst holt, sieht nur "TITAN BESIEGT!": zwei Tafeln waren eine zu viel
+			if not isStaggerExecution and harvesterName == Players.LocalPlayer.DisplayName then
+				finisherBanner.Visible = false
+				return
+			end
 
 			if isStaggerExecution then
 				local bonusPercent = if type(payload.bonusPercent) == "number"

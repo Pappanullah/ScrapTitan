@@ -676,7 +676,7 @@ local function _checkKrakeCollapse(detachedId: string): ()
 		end
 	end
 	_collapseTitan(
-		"ALLE FANGARME GEKAPPT! Die Krake sackt ein — 3× BAUCH-TRESOR-DROPS!",
+		"ALLE FANGARME GEKAPPT! Die Krake sackt ein — 3× Extra-Beute!",
 		"Bauch-Tresor-Barren",
 		21
 	)
@@ -712,7 +712,7 @@ local function _checkFourLegCollapse(detachedId: string): ()
 			curPivot * CFrame.new(0, -3.2, 0) * CFrame.Angles(math.rad(10), 0, math.rad(5))
 		)
 		_collapseTitan(
-			"BEINE ZERSTÖRT! Der Titan sackt ein — 3× BAUCH-TRESOR-DROPS!",
+			"BEINE ZERSTÖRT! Der Titan sackt ein — 3× Extra-Beute!",
 			"Bauch-Tresor-Barren",
 			10
 		)

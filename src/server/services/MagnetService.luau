@@ -83,8 +83,11 @@ local function _findCollector(part: BasePart, weight: number): Player?
 				_lastFullToast[player] = now
 				PlayerDataService.sendToast(
 					player,
-					-- drueben in der Giesserei zahlt der Ofen doppelt
-					if (hrp.Position - Giesserei.CENTER).Magnitude < Giesserei.RADIUS
+					-- mit Kern ist das Dock das Ziel; drueben in der Giesserei zahlt der Ofen doppelt
+					if PlayerDataService.isCarryingCore(player)
+						then "Tasche voll! Bring den Kern zum Dock"
+						elseif
+							(hrp.Position - Giesserei.CENTER).Magnitude < Giesserei.RADIUS
 						then "Tasche voll! Ab zum Schmelzen"
 						else "Tasche voll! Ab zum Verkauf",
 					Color3.fromRGB(255, 138, 31)

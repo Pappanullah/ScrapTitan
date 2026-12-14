@@ -466,8 +466,8 @@ local function _createHud(playerGui: Instance): ()
 	local combo = _frame(gui, COLORS.BG_DARK)
 	combo.Name = "Combo"
 	combo.AnchorPoint = Vector2.new(1, 0.5)
-	-- am Handy steht rechts oben das Bonus-Feld: die Zahl rueckt links daneben
-	combo.Position = UDim2.new(1, if touch then -150 else -20, if touch then 0.27 else 0.4, 0)
+	-- am Handy ganz an den Rand unter das Bonus-Feld: links davon lag sie auf den Kampf-Bannern
+	combo.Position = UDim2.new(1, if touch then -4 else -20, if touch then 0.25 else 0.4, 0)
 	combo.Size = UDim2.fromOffset(130, 82)
 	combo.BackgroundTransparency = 1
 	combo.Visible = false
