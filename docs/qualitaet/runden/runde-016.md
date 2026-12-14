@@ -55,3 +55,18 @@ Katalog 04: KN-02 Nein (M-0366 bis 0370, M-0376), KN-58 Nein (M-0372). Alle übr
 ## Stand nach dieser Fortsetzung
 71 neue Mängel (Ziel 60, erreicht), 38 behoben mit Stufe B (Ziel 30), 16 davon schwer (Ziel 10), 1 Bereich neu,
 mehr als 5 Bereiche, Kataloge 0 von 6 vollständig (NICHT erreicht), 5 Ideen. Ergebnis **NICHT ERFÜLLT**.
+
+## Katalog 21: Stabilität, Speichern, Sicherheit (vollständig beantwortet: 50 von 62 mit Ja/Nein = 81 %, 12 ungeprüft)
+
+Angriffe: viermal gestorben (beim Schneiden, bei offenem Fenster, nach Reise-Befehl, zweimal direkt hintereinander):
+keine Skriptfehler auf Server oder Client, keine doppelte Drohne, keine doppelte Oberfläche.
+
+| Antwort | Nummern (Stufe) |
+|---|---|
+| Ja (B) | ST-01, 02, 03, 04, 06, 07, 08, 09, 10, 12, 13, 15, 18, 19, 20, 24 (nach M-0382), 29, 58, 59, 60, 62 |
+| Ja (C) | ST-30, 31, 32, 36, 38, 42 |
+| Ja (D, reine Code-Frage) | ST-16, 17, 25, 26, 27, 28 (DataService.luau), 39, 40, 41, 43, 44, 45, 46, 47, 48 (Dienste mit OnServerEvent/Triggered), 49 (AdminTestService.luau:76), 50, 51, 52 (MonetizationService.luau:190), 53, 55 (alle Server-Schleifen) |
+| Nein | ST-05 (M-0333), ST-21 (M-0381) |
+| ungeprüft | ST-11 (Kampftest nicht gelaufen), ST-14 (kein leerer Stand geladen), ST-22, ST-23 (nicht umgestellt und neu gestartet), ST-33, 34, 35, 37 (nicht auslösbar ohne zweiten Spieler oder Kauf), ST-54, 56, 57 (nicht einzeln geprüft), ST-61 |
+
+Summe: 48 Ja (21 B, 6 C, 21 D), 2 Nein, 12 ungeprüft. Nach Abschnitt 9 gilt der Katalog damit nur als teilweise, weil offene Punkte nicht in den Nutzer-Tests stehen.

@@ -51,6 +51,8 @@ export type ProfileData = {
 	equippedRelics: { string },
 	unlockedAchievements: { [string]: boolean },
 	equippedTitle: string,
+	-- erspielte Trophaeen-Titel (optional, altes Schema bleibt lesbar)
+	unlockedTitles: { [string]: boolean },
 	ownedDockSkins: { [string]: boolean },
 	equippedDockSkin: string,
 	salesCount: number,
@@ -144,6 +146,7 @@ local function _createTemplate(): ProfileData
 		equippedRelics = {},
 		unlockedAchievements = {},
 		equippedTitle = "",
+		unlockedTitles = {},
 		ownedDockSkins = { IndustrialDefault = true },
 		equippedDockSkin = "IndustrialDefault",
 		salesCount = 0,
@@ -313,6 +316,14 @@ local function _migrateProfile(stored: { [string]: any }?): ProfileData
 		for k, v in pairs(raw.ownedDockSkins) do
 			if type(k) == "string" and v == true then
 				data.ownedDockSkins[k] = true
+			end
+		end
+	end
+	-- wurde bisher gespeichert, aber beim Laden vergessen: Titel waren nach dem Neustart weg
+	if type(raw.unlockedTitles) == "table" then
+		for k, v in pairs(raw.unlockedTitles) do
+			if type(k) == "string" and v == true then
+				data.unlockedTitles[k] = true
 			end
 		end
 	end

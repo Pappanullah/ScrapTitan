@@ -5,6 +5,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Workspace = game:GetService("Workspace")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
+local FeatureFlags = require(Shared:WaitForChild("config"):WaitForChild("FeatureFlags"))
 local AssetRegistry = require(Shared:WaitForChild("config"):WaitForChild("AssetRegistry"))
 local SkillTreeConfig = require(Shared:WaitForChild("config"):WaitForChild("SkillTreeConfig"))
 local TitanConfig = require(Shared:WaitForChild("config"):WaitForChild("TitanConfig"))
@@ -404,6 +405,15 @@ local function _buildContractShowcase(
 	dockIndex: number,
 	rebirths: number
 ): { string }
+	-- in der neuen Oberflaeche kann man keine Auftraege abholen: keine Sockel zeigen,
+	-- die fuer immer GESPERRT waeren (schon erspielte bleiben)
+	local anyUnlocked = false
+	for _, slot in ipairs(TROPHY_SLOTS) do
+		anyUnlocked = anyUnlocked or _isTitleUnlocked(unlockedTitles, slot.titleName, slot.id)
+	end
+	if FeatureFlags.NEW_HUD and not anyUnlocked then
+		return {}
+	end
 	local showcaseModel = Instance.new("Model")
 	showcaseModel.Name = "ContractTrophyShowcase"
 	showcaseModel.Parent = parentModel
@@ -433,6 +443,9 @@ local function _buildContractShowcase(
 
 	for _, slot in ipairs(TROPHY_SLOTS) do
 		local unlocked = _isTitleUnlocked(unlockedTitles, slot.titleName, slot.id)
+		if FeatureFlags.NEW_HUD and not unlocked then
+			continue
+		end
 		local plinthCF = showcaseCF * CFrame.new(slot.offsetX, 0.28, 0)
 
 		local plinth = _makePart(
