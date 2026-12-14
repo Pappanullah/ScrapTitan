@@ -25,7 +25,6 @@ local FeatureFlags = {
 	CUT_V2 = true,
 	SCRAP_OUTFIT = true,
 	NEW_UI_KIT = true,
-	OVERLOAD_PHASE = false,
 }
 
 return table.freeze(FeatureFlags)

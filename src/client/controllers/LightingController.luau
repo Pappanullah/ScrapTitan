@@ -734,11 +734,6 @@ function LightingController.init(): ()
 		end
 	end)
 
-	Remotes.get("OverloadPhaseState").OnClientEvent
-		:Connect(function(payload: Remotes.OverloadPhasePayload)
-			LightingController.setOverloadMode(payload.active == true)
-		end)
-
 	Remotes.get("SabotageFeedback").OnClientEvent
 		:Connect(function(payload: Remotes.SabotageFeedbackPayload)
 			if payload.isDockAlarm then

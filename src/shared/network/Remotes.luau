@@ -300,17 +300,6 @@ export type TitanAnimEventPayload = {
 	side: string?,
 }
 
-export type OverloadPhasePayload = {
-	active: boolean,
-	ventOpen: boolean,
-	ventHp: number,
-	ventMaxHp: number,
-	ventRemaining: number,
-	geyserActive: boolean,
-	geyserTelegraph: boolean,
-	geyserIndices: { number },
-}
-
 export type OpenHubStationPayload = {
 	stationId: string,
 	npcName: string,
@@ -612,7 +601,6 @@ local REMOTE_NAMES: { string } = {
 	"BossIntroEvent",
 	"CannonStateSync",
 	"TitanAnimEvent",
-	"OverloadPhaseState",
 	"OpenHubStation",
 	"TitanMutatorSync",
 	"TitanCollapseFinisher",

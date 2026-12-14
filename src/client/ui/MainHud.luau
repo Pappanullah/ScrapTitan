@@ -6030,8 +6030,6 @@ function MainHud.init(
 
 	local overloadRevealTweenInfo =
 		TweenInfo.new(0.18, Enum.EasingStyle.Quad, Enum.EasingDirection.Out)
-	local overloadBarTweenInfo =
-		TweenInfo.new(0.15, Enum.EasingStyle.Quad, Enum.EasingDirection.Out)
 	local overloadVisible = false
 	local overloadVisibilityToken = 0
 	local overloadPulseTween: Tween? = nil
@@ -6288,53 +6286,6 @@ function MainHud.init(
 			end)
 		end
 	end
-
-	Remotes.get("OverloadPhaseState").OnClientEvent
-		:Connect(function(payload: Remotes.OverloadPhasePayload)
-			if type(payload) ~= "table" then
-				return
-			end
-
-			local isActive = payload.active == true
-			_setOverheatZonePillVisible(isActive)
-			if not isActive then
-				_setOverloadPillVisible(false)
-				return
-			end
-
-			if payload.ventOpen == true then
-				local remSec = math.max(0, math.ceil(payload.ventRemaining or 0))
-				overloadPhaseLabel.Text = string.format(
-					"⚡ OVERLOAD-PHASE · 3× HITZEVENT OFFEN (%ds) — JETZT SCHNEIDEN!",
-					remSec
-				)
-				local ventRatio =
-					math.clamp((payload.ventHp or 0) / math.max(1, payload.ventMaxHp or 1), 0, 1)
-				overloadVentFill.BackgroundTransparency = 0.14
-				if not overloadVentFill.Visible then
-					overloadVentFill.Size = UDim2.fromScale(ventRatio, 1)
-					overloadVentFill.Visible = true
-				else
-					TweenService:Create(
-						overloadVentFill,
-						overloadBarTweenInfo,
-						{ Size = UDim2.fromScale(ventRatio, 1) }
-					):Play()
-				end
-			elseif payload.geyserActive == true then
-				overloadPhaseLabel.Text =
-					"◆ OVERLOAD-PHASE · DAMPFGEYSIRE AKTIV — NUTZE DEN KATAPULT-BOOST!"
-				overloadVentFill.Visible = false
-			elseif payload.geyserTelegraph == true then
-				overloadPhaseLabel.Text = "⚡ OVERLOAD-PHASE · GEYSIRE ZÜNDEN GLEICH!"
-				overloadVentFill.Visible = false
-			else
-				overloadPhaseLabel.Text = "⚡ OVERLOAD-PHASE (<40%) — HITZEVENT & GEYSIRE AKTIV!"
-				overloadVentFill.Visible = false
-			end
-
-			_setOverloadPillVisible(true)
-		end)
 
 	local staggerToken = 0
 	local staggerPopTween: Tween? = nil

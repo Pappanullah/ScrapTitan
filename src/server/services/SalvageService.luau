@@ -23,7 +23,6 @@ local HarbourCrabService = require(script.Parent:WaitForChild("HarbourCrabServic
 local ScrapSprinterService = require(script.Parent:WaitForChild("ScrapSprinterService"))
 local CrewService = require(script.Parent:WaitForChild("CrewService"))
 local FinisherChainService = require(script.Parent:WaitForChild("FinisherChainService"))
-local OverloadPhaseService = require(script.Parent:WaitForChild("OverloadPhaseService"))
 local PlayerDataService = require(script.Parent:WaitForChild("PlayerDataService"))
 local QuestService = require(script.Parent:WaitForChild("QuestService"))
 local RaidRewardService = require(script.Parent:WaitForChild("RaidRewardService"))
@@ -122,7 +121,6 @@ local function _pushTelemetryConsoleState(): ()
 	end
 
 	WorldBuilderService.updateTelemetryConsoleDisplay({
-		overloadActive = OverloadPhaseService.isActive(),
 		staggerActive = now < _staggerActiveUntil,
 		executionActive = now < _executionActiveUntil,
 		coopSynergyActive = coopCount >= 2,
@@ -170,7 +168,7 @@ local function _setArenaFloodlightMode(mode: string): ()
 end
 
 local function _restoreFloodlightMode(): ()
-	_setArenaFloodlightMode(if OverloadPhaseService.isActive() then "Overload" else "Idle")
+	_setArenaFloodlightMode("Idle")
 end
 
 local function _setArenaStatusPylonPriority(
@@ -847,7 +845,6 @@ function SalvageService.init(): ()
 
 			local phaseLabel = if SalvageService.isStaggerActive()
 				then "⚡ WANKT (1.5×)"
-				elseif OverloadPhaseService.isActive() then "⚡ OVERLOAD"
 				elseif snap.integrityPercent <= 15 then "⚡ KRITISCH"
 				else "NOMINAL"
 
@@ -868,9 +865,7 @@ function SalvageService.init(): ()
 			)
 			local toastColor = if SalvageService.isStaggerActive()
 				then Color3.fromRGB(90, 245, 255)
-				elseif
-					OverloadPhaseService.isActive() or snap.integrityPercent < 40
-				then Color3.fromRGB(255, 115, 45)
+				elseif snap.integrityPercent < 40 then Color3.fromRGB(255, 115, 45)
 				else Color3.fromRGB(70, 230, 255)
 			PlayerDataService.sendToast(player, msg, toastColor)
 		end)
@@ -1081,14 +1076,6 @@ function SalvageService.init(): ()
 			if bossRushActive then
 				damage *= 1.25
 			end
-			if OverloadPhaseService.isActive() and hrp and hrp:IsA("BasePart") then
-				local dx = hrp.Position.X - TitanConfig.PIT_CENTER.X
-				local dz = hrp.Position.Z - TitanConfig.PIT_CENTER.Z
-				if (dx * dx + dz * dz) <= (22 * 22) then
-					isOverheatZone = true
-					damage *= 1.25
-				end
-			end
 			if
 				Workspace:GetAttribute("MagneticSurgeState") == "Surge"
 				and (
@@ -1199,8 +1186,6 @@ function SalvageService.init(): ()
 			end
 			if activeCutters >= 2 then
 				SalvageService.triggerSynergyOverdrive("Team-Schnitt")
-			elseif isAerial and (aerialChain or 0) >= 3 and OverloadPhaseService.isActive() then
-				SalvageService.triggerSynergyOverdrive("Solo Overload Aerial ×3")
 			end
 
 			local serverOverdriveUntil = Workspace:GetAttribute("ServerOverdriveUntil")

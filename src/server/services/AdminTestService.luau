@@ -47,7 +47,6 @@ local FinisherChainService = require(script.Parent:WaitForChild("FinisherChainSe
 local MutationMasteryService = require(script.Parent:WaitForChild("MutationMasteryService"))
 local TitanCannonService = require(script.Parent:WaitForChild("TitanCannonService"))
 local WorldPerfAuditService = require(script.Parent:WaitForChild("WorldPerfAuditService"))
-local OverloadPhaseService = require(script.Parent:WaitForChild("OverloadPhaseService"))
 local PlayerDataService = require(script.Parent:WaitForChild("PlayerDataService"))
 local RaidRewardService = require(script.Parent:WaitForChild("RaidRewardService"))
 local RebirthService = require(script.Parent:WaitForChild("RebirthService"))
@@ -248,7 +247,6 @@ function AdminTestService.runCombatLoopSmokeTest(player: Player): boolean
 	local setHazardSirensActive = (WorldBuilderService :: any).setHazardSirensActive
 	local setSteamManifoldState = (WorldBuilderService :: any).setSteamManifoldState
 	local function _resetState(): ()
-		pcall(OverloadPhaseService.setForcedOverload, false)
 		pcall(WorldBuilderService.setResonanceNodesActive, false)
 		pcall(SalvageService.resetSynergyOverdrive)
 		pcall(SalvageService.resetEndgameCoreBonus)
@@ -283,14 +281,6 @@ function AdminTestService.runCombatLoopSmokeTest(player: Player): boolean
 		assert(
 			type(SalvageService.extendAerialWindow) == "function",
 			"SalvageService.extendAerialWindow fehlt"
-		)
-		assert(
-			type(OverloadPhaseService.setForcedOverload) == "function",
-			"OverloadPhaseService.setForcedOverload fehlt"
-		)
-		assert(
-			type(OverloadPhaseService.isActive) == "function",
-			"OverloadPhaseService.isActive fehlt"
 		)
 		assert(
 			type(WorldBuilderService.setResonanceNodesActive) == "function",
@@ -1057,8 +1047,6 @@ function AdminTestService.runCombatLoopSmokeTest(player: Player): boolean
 		SalvageService.extendAerialWindow(player, 2.2, "BoosterRing")
 
 		-- Schritt 2: Erzwungene Overload-Phase + Aktiv-Assertion + Pylon-Telemetrie
-		OverloadPhaseService.setForcedOverload(true)
-		assert(OverloadPhaseService.isActive() == true, "OverloadPhaseService.isActive() ~= true")
 		assert(
 			Workspace:GetAttribute("MagneticSurgeState") == "Charging",
 			"Workspace.MagneticSurgeState bei Overload-Start ~= Charging"
@@ -1078,11 +1066,6 @@ function AdminTestService.runCombatLoopSmokeTest(player: Player): boolean
 		task.wait(0.15)
 
 		-- Schritt 5: Sauberer Reset
-		OverloadPhaseService.setForcedOverload(false)
-		assert(
-			OverloadPhaseService.isActive() == false,
-			"OverloadPhaseService.isActive() nach Reset ~= false"
-		)
 		assert(
 			Workspace:GetAttribute("MagneticSurgeState") == "Idle",
 			"Workspace.MagneticSurgeState nach Reset ~= Idle"

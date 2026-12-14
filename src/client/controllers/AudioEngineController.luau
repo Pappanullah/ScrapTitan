@@ -49,34 +49,6 @@ local ALARM_EQ_HIGH_GAIN = -3
 local ALARM_REVERB_DRY_LEVEL = -2
 local ALARM_REVERB_WET_LEVEL = -10
 
-local GEYSER_RADIUS = 46
-local GEYSER_HEIGHT = 1.5
-local GEYSER_MIN_DIST = 12
-local GEYSER_MAX_DIST = 85
-
-local GEYSER_POSITIONS: { Vector3 } = {
-	Vector3.new(
-		math.cos(math.pi * 0.25) * GEYSER_RADIUS,
-		GEYSER_HEIGHT,
-		math.sin(math.pi * 0.25) * GEYSER_RADIUS
-	),
-	Vector3.new(
-		math.cos(math.pi * 0.75) * GEYSER_RADIUS,
-		GEYSER_HEIGHT,
-		math.sin(math.pi * 0.75) * GEYSER_RADIUS
-	),
-	Vector3.new(
-		math.cos(math.pi * 1.25) * GEYSER_RADIUS,
-		GEYSER_HEIGHT,
-		math.sin(math.pi * 1.25) * GEYSER_RADIUS
-	),
-	Vector3.new(
-		math.cos(math.pi * 1.75) * GEYSER_RADIUS,
-		GEYSER_HEIGHT,
-		math.sin(math.pi * 1.75) * GEYSER_RADIUS
-	),
-}
-
 local ZONE_DOCK = "DOCK / HUB"
 local ZONE_PIT = "PIT COMBAT"
 local ZONE_HARBOR = "SCHROTTHAFEN"
@@ -106,8 +78,6 @@ local _finisherSounds: { Sound } = {}
 
 local _coreAlarmActive = false
 local _overloadActive = false
-local _lastGeyserTelegraph = false
-local _lastGeyserActive = false
 local _lastEndgameAttackCounterUntil = 0
 local _lastBossRushState = ""
 local _lastBossRushStage = 0
@@ -427,59 +397,6 @@ local function _pulseProximityHaptic(
 	end
 	local falloff = math.clamp(1 - (dist / maxRange), 0.12, 1)
 	AudioEngineController.pulseHaptic(maxIntensity * falloff, duration)
-end
-
-local function _playGeyserTelegraphAudio(): ()
-	for _, geyserPos in ipairs(GEYSER_POSITIONS) do
-		_playSpatial3DSound(
-			geyserPos,
-			SOUND_PING,
-			0.22,
-			1.35,
-			GEYSER_MIN_DIST,
-			GEYSER_MAX_DIST,
-			1.8,
-			{
-				endPitch = 1.95,
-				endVolume = 0.36,
-				tweenDuration = 1.3,
-				reverbWetLevel = -10,
-			}
-		)
-	end
-end
-
-local function _playGeyserEruptionAudio(): ()
-	local playerPos = _getPlayerHorizontalPosition()
-	local closestDist = math.huge
-
-	for _, geyserPos in ipairs(GEYSER_POSITIONS) do
-		_playSpatial3DSound(
-			geyserPos,
-			SOUND_ROCKET,
-			0.48,
-			0.68,
-			GEYSER_MIN_DIST,
-			GEYSER_MAX_DIST,
-			2.4,
-			{
-				distortionLevel = 0.2,
-				reverbWetLevel = -8,
-			}
-		)
-
-		if playerPos then
-			local dist = (playerPos - geyserPos).Magnitude
-			if dist < closestDist then
-				closestDist = dist
-			end
-		end
-	end
-
-	if closestDist <= GEYSER_MAX_DIST then
-		local intensity = math.clamp(1 - (closestDist / GEYSER_MAX_DIST), 0.15, 0.52)
-		AudioEngineController.pulseHaptic(intensity, 0.24)
-	end
 end
 
 local function _setupAudioMix(): ()
@@ -1840,28 +1757,6 @@ function AudioEngineController.init(): ()
 				_coreAlarmActive = payload.active == true
 				_applyAlarmMix(_coreAlarmActive or _overloadActive)
 				_updateAdaptiveMix()
-			end)
-	)
-
-	table.insert(
-		_connections,
-		Remotes.get("OverloadPhaseState").OnClientEvent
-			:Connect(function(payload: Remotes.OverloadPhasePayload)
-				_overloadActive = payload.active == true
-				_applyAlarmMix(_coreAlarmActive or _overloadActive)
-				_updateAdaptiveMix()
-
-				local telegraphNow = payload.geyserTelegraph == true
-				if telegraphNow and not _lastGeyserTelegraph then
-					_playGeyserTelegraphAudio()
-				end
-				_lastGeyserTelegraph = telegraphNow
-
-				local activeNow = payload.geyserActive == true
-				if activeNow and not _lastGeyserActive then
-					_playGeyserEruptionAudio()
-				end
-				_lastGeyserActive = activeNow
 			end)
 	)
 

@@ -166,7 +166,6 @@ local FINISHER_DETONATIONS: { FinisherDetonationSpec } = {
 	},
 }
 
-local GEYSER_COUNT = 4
 local GEYSER_RADIUS = 46
 local GEYSER_BASE_Y = 1.2
 local GEYSER_COLUMN_HEIGHT = 36
@@ -2478,59 +2477,6 @@ local function _activateRailgunChargeBeams(): ()
 			_deactivateRailgunChargeBeams()
 		end
 	end)
-end
-
-local function _handleOverloadPhaseState(payload: Remotes.OverloadPhasePayload): ()
-	if type(payload) ~= "table" then
-		return
-	end
-
-	local overloadActive = payload.active == true
-	if not _lastOverloadActive and overloadActive then
-		local audioEngine = _getAudioEngine()
-		if audioEngine then
-			if audioEngine.playSpotlightSweep then
-				audioEngine.playSpotlightSweep("Overload")
-			end
-			if audioEngine.playCoreLockOn then
-				audioEngine.playCoreLockOn()
-			end
-		end
-	end
-	_lastOverloadActive = overloadActive
-	_overloadLockOnActive = overloadActive
-
-	if overloadActive then
-		_refreshLockOnIndicators()
-	elseif not _staggerLockOnActive then
-		_deactivateLockOnIndicators()
-	end
-
-	local activeMap: { [number]: boolean } = {}
-	if type(payload.geyserIndices) == "table" then
-		for _, idx in ipairs(payload.geyserIndices) do
-			if type(idx) == "number" then
-				activeMap[idx] = true
-			end
-		end
-	end
-
-	local targetMode: GeyserVisualMode = "Idle"
-	if payload.active and payload.geyserActive then
-		targetMode = "Active"
-	elseif payload.active and payload.geyserTelegraph then
-		targetMode = "Telegraph"
-	end
-
-	for idx = 1, GEYSER_COUNT do
-		local assembly = _ensureGeyserAssembly(idx)
-		if targetMode ~= "Idle" and activeMap[idx] then
-			_setGeyserMode(assembly, targetMode)
-		else
-			_setGeyserMode(assembly, "Idle")
-		end
-	end
-	_updateGeyserPulseLoop()
 end
 
 _spawnStaggerShockwaveRing = function(
@@ -7299,10 +7245,6 @@ function CombatVfxController.init(): ()
 	table.insert(
 		_remoteConns,
 		Remotes.get("RailgunFireVfx").OnClientEvent:Connect(_handleRailgunFireVfx)
-	)
-	table.insert(
-		_remoteConns,
-		Remotes.get("OverloadPhaseState").OnClientEvent:Connect(_handleOverloadPhaseState)
 	)
 	table.insert(
 		_remoteConns,
