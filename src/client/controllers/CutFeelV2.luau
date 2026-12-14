@@ -504,7 +504,7 @@ local function _updateHud(now: number): ()
 	elseif gold then
 		_heatFill.BackgroundColor3 = COLORS.ACCENT_GOLD
 		_heatStroke.Color = COLORS.TEXT_MAIN
-		_heatText.Text = "GOLD +30%"
+		_heatText.Text = "SUPER! +30%"
 	else
 		_heatFill.BackgroundColor3 = if heat > RULES.GOLD_MAX
 			then COLORS.ACCENT_DANGER
@@ -513,7 +513,7 @@ local function _updateHud(now: number): ()
 		-- zu heiss: sagen, was zu tun ist, statt nur die Farbe zu wechseln
 		_heatText.Text = if heat > RULES.GOLD_MAX
 			then "LOSLASSEN!"
-			elseif _heatShows <= HEAT_HINT_SHOWS then "GOLD = +30%"
+			elseif _heatShows <= HEAT_HINT_SHOWS then "TRIFF DAS GOLD!"
 			else "HITZE"
 	end
 
@@ -772,10 +772,11 @@ local function _onState(payload: Remotes.CutV2Payload): ()
 
 	_comboText.Text = "x" .. tostring(payload.combo)
 	-- sagt, was die Kombo bringt
-	_comboCaption.Text = string.format(
-		"+%d%% KRAFT",
-		math.floor((payload.combo - 1) * RULES.COMBO_DAMAGE_STEP * 100 + 0.5)
-	)
+	local comboBonus = math.floor((payload.combo - 1) * RULES.COMBO_DAMAGE_STEP * 100 + 0.5)
+	-- kleine Zahlen sagen nichts, erst ab 10% lohnt sich die Angabe
+	_comboCaption.Text = if comboBonus >= 10
+		then string.format("+%d%% KRAFT", comboBonus)
+		else "SERIE!"
 	_comboText.TextColor3 = if payload.combo >= RULES.COMBO_MAX
 		then COLORS.ACCENT_MAGENTA
 		else COLORS.ACCENT_GOLD

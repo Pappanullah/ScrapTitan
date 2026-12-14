@@ -162,9 +162,11 @@ Beweisstufen A–E siehe Skill. Nummern werden nie neu vergeben.
 | M-0156 | EM-42 | Shop offen | „HIER!“-Blase bleibt neben dem offenen Shop stehen -> **beim Öffnen weg** | K | gebaut-ungeprüft | C, Blase bei offenem Shop weg, Runde 15 |
 | M-0157 | AN-01 | Nach dem Abschneiden | Abgeschnittenes Teil klebt seitlich an der Figur -> **fliegt in den Rucksack** | K | offen | C, Runde 15 |
 | M-0158 | SG-05 | Schneiden | Verdacht: erstes Halten des Knopfes bewirkte nichts, nicht wiederholbar -> **jeder Druck wirkt** | M | offen | E (Verdacht), Runde 15 |
-| M-0159 | TI-01 | Erster Schnitt | Ein Teil braucht rund 3 s Halten ohne sichtbare Lebensanzeige am Teil -> **Balken am Ziel** | M | offen | C, Runde 15 |
+| M-0159 | TI-01 | Erster Schnitt | Ein Teil braucht rund 3 s Halten ohne sichtbare Lebensanzeige am Teil -> **Balken am Ziel** | M | offen | Balken mit Name am Teil am PC gesehen (B), Handy ungeprüft; Runde 15 |
 | M-0160 | FE-24 | Sammlung, Reiter TEILE | Teile der Rost-Krake (erster Titan) standen nicht im Album, nur Teile eines alten Roboters -> **16 Krakenteile mit eigener Form** | S | behoben | B, Handy-Simulation: Fangarm-Kacheln farbig, Runde 15 |
 | M-0161 | WI-19 | Sammlung, Kopfzeile | „x / 18 gefunden“ und Bonus-Schwellen anders als beim Server (16) -> **gleich zählen** | S | behoben | B, „12 gefunden · noch 4 bis +50%“, Runde 15 |
 | M-0162 | FE-07 | Sammlung | Kein Hinweis, dass man scrollen kann; die Liste endet an der Fensterkante -> **halbe Reihe sichtbar oder Pfeil** | K | offen | C, Runde 15 |
 | M-0163 | FE-02 | Mehr-Fenster, Handy | Fenster reicht bis zur unteren Bildkante, Rand abgeschnitten -> **Abstand unten** | K | offen | C, Runde 15 |
 | M-0164 | TX-01 | Geschenk | „Tag 7 ★ Kern“ erklärt nicht, was man bekommt; Tage ohne Bild -> **Bild je Belohnung** | M | offen | C, Runde 15 |
+| M-0165 | TX-01 | Schneiden, Hitze-Anzeige | „GOLD = +30%“ versteht kein Kind -> **sagen, was zu tun ist** | M | gebaut-ungeprüft | D, CutFeelV2: „TRIFF DAS GOLD!“ / „SUPER! +30%“, Runde 15 |
+| M-0166 | TX-01 | Schneiden, Serien-Anzeige | „+2% KRAFT“ ist eine Zahl ohne Bedeutung -> **erst ab 10 % nennen, davor „SERIE!“** | K | gebaut-ungeprüft | D, CutFeelV2, Runde 15 |
