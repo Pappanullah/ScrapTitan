@@ -97,6 +97,7 @@ Translations.EXACT = {
 	["SCHNEIDEN [E]"] = "CUT [E]",
 	["NÄHER RAN!"] = "GET CLOSER!",
 	["GEH HERUM!"] = "GO AROUND!",
+	["⚡ VOLLTREFFER ×2.5!"] = "⚡ CRITICAL HIT ×2.5!",
 	["TITAN-KERN\n= GELD"] = "TITAN CORE\n= CASH",
 	["Tasche voll! Erst verkaufen."] = "Bag full! Sell first.",
 	["STARTERPAKET"] = "STARTER PACK",

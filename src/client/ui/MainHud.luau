@@ -1784,7 +1784,7 @@ local function _initBossCounterBanner(screenGui: ScreenGui, onLayoutNeeded: (() 
 	banner.Position = UDim2.new(0.5, -220, 0, 140)
 	banner.BackgroundColor3 = Color3.fromRGB(16, 36, 52)
 	banner.BackgroundTransparency = 0.08
-	banner.Text = "⚡ CRITICAL BREACH ×2.5!"
+	banner.Text = "⚡ VOLLTREFFER ×2.5!"
 	banner.TextColor3 = Color3.fromRGB(255, 224, 110)
 	banner.TextScaled = false
 	banner.TextSize = 12
@@ -1816,7 +1816,7 @@ local function _initBossCounterBanner(screenGui: ScreenGui, onLayoutNeeded: (() 
 		local untilClock = if typeof(untilRaw) == "number" then untilRaw else 0
 		local rem = untilClock - os.clock()
 		if rem > 0.05 then
-			banner.Text = string.format("⚡ CRITICAL BREACH ×2.5! (%.1fs)", rem)
+			banner.Text = string.format("⚡ VOLLTREFFER ×2.5! (%.1fs)", rem)
 			if not banner.Visible then
 				banner.Visible = true
 				if stroke and not _bossCounterPulseTween then
@@ -2774,6 +2774,28 @@ local function _initBossPhaseHud(screenGui: ScreenGui): ()
 			_refresh(true)
 		end)
 	)
+end
+
+-- Titan-Meldungen gehoeren nur in die Naehe der Grube
+local function _nearTitan(): boolean
+	local character = Players.LocalPlayer.Character
+	local root = if character then character:FindFirstChild("HumanoidRootPart") else nil
+	if not root or not root:IsA("BasePart") then
+		return false
+	end
+	local offset = (root.Position - TitanConfig.PIT_CENTER) * Vector3.new(1, 0, 1)
+	return offset.Magnitude < 75
+end
+
+local function _coreHealth(): number
+	local titan = Workspace:FindFirstChild("ActiveTitan")
+	local core = if titan then titan:FindFirstChild("TitanCore") else nil
+	local hp = if core then core:GetAttribute("Hp") else nil
+	local maxHp = if core then core:GetAttribute("MaxHp") else nil
+	if type(hp) == "number" and type(maxHp) == "number" and maxHp > 0 then
+		return math.clamp(hp / maxHp, 0, 1)
+	end
+	return 1
 end
 
 function MainHud.init(
@@ -4302,6 +4324,7 @@ function MainHud.init(
 	local function _updateTitanShieldPill(): ()
 		local isActive = Workspace:GetAttribute("TitanShieldActive") == true
 			and Workspace:GetAttribute("TitanCoreExposed") ~= true
+			and _nearTitan()
 		titanShieldPill.Visible = isActive
 		if shieldPulseTween then
 			shieldPulseTween:Cancel()
@@ -4319,6 +4342,17 @@ function MainHud.init(
 		end
 		_layoutTopBanners()
 	end
+	task.spawn(function()
+		while screenGui.Parent do
+			task.wait(0.5)
+			local active = Workspace:GetAttribute("TitanShieldActive") == true
+				and Workspace:GetAttribute("TitanCoreExposed") ~= true
+				and _nearTitan()
+			if active ~= titanShieldPill.Visible then
+				_updateTitanShieldPill()
+			end
+		end
+	end)
 	_updateTitanShieldPill()
 	Workspace:GetAttributeChangedSignal("TitanShieldActive"):Connect(_updateTitanShieldPill)
 	Workspace:GetAttributeChangedSignal("TitanCoreExposed"):Connect(_updateTitanShieldPill)
@@ -7256,6 +7290,7 @@ function MainHud.init(
 				titanBarFill.BackgroundColor3 = UiTheme.COLORS.RED
 			elseif payload.coreExposed then
 				titanLabel.Text = string.format("KERN OFFEN! %s", shownName)
+				titanBarFill.Size = UDim2.fromScale(_coreHealth(), 1)
 				titanLabel.TextColor3 = UiTheme.COLORS.CYAN
 				titanBarFill.BackgroundColor3 = UiTheme.COLORS.CYAN
 			else

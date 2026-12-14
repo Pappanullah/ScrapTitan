@@ -37,10 +37,15 @@ local function _syncCarrierHighlight(player: Player): ()
 		if not existing then
 			local h = Instance.new("Highlight")
 			h.Name = "CoreCarrierHighlight"
-			h.DepthMode = Enum.HighlightDepthMode.AlwaysOnTop
+			-- ohne Raubzuege muss niemand den Traeger durch Waende sehen
+			h.DepthMode = if FeatureFlags.DOCK_DEFENSE
+				then Enum.HighlightDepthMode.AlwaysOnTop
+				else Enum.HighlightDepthMode.Occluded
 			h.FillColor = Color3.fromRGB(0, 235, 255)
-			h.FillTransparency = 0.55
-			h.OutlineColor = Color3.fromRGB(255, 65, 65)
+			h.FillTransparency = if FeatureFlags.DOCK_DEFENSE then 0.55 else 0.92
+			h.OutlineColor = if FeatureFlags.DOCK_DEFENSE
+				then Color3.fromRGB(255, 65, 65)
+				else Color3.fromRGB(255, 200, 40)
 			h.OutlineTransparency = 0
 			h.Parent = character
 		end

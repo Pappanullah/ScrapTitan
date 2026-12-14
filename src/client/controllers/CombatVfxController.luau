@@ -8247,7 +8247,7 @@ end)();
 		outer.Shape = Enum.PartType.Cylinder
 		outer.Material = Enum.Material.Neon
 		outer.Color = Color3.fromRGB(0, 235, 255)
-		outer.Size = Vector3.new(PILLAR_HEIGHT, 7.5, 7.5)
+		outer.Size = Vector3.new(PILLAR_HEIGHT, 3, 3)
 		outer.Anchored = true
 		outer.CanCollide = false
 		outer.CanQuery = false
@@ -8261,7 +8261,7 @@ end)();
 		inner.Shape = Enum.PartType.Cylinder
 		inner.Material = Enum.Material.Neon
 		inner.Color = Color3.fromRGB(255, 215, 75)
-		inner.Size = Vector3.new(PILLAR_HEIGHT, 3.2, 3.2)
+		inner.Size = Vector3.new(PILLAR_HEIGHT, 1.2, 1.2)
 		inner.Anchored = true
 		inner.CanCollide = false
 		inner.CanQuery = false
@@ -8333,11 +8333,22 @@ end)();
 				pulseElapsed += dt
 				local lowVfx = _isLowVfx()
 				local wave = 0.5 + 0.5 * math.sin(pulseElapsed * 4.5)
-				outer.Transparency = if lowVfx then 0.65 else (0.45 + 0.25 * wave)
-				inner.Transparency = if lowVfx then 0.4 else (0.18 + 0.22 * (1 - wave))
+				-- der Strahl zeigt den Weg; am Dock selbst verdeckte er Sockel und Schilder
+				local character = _localPlayer.Character
+				local root = if character then character:FindFirstChild("HumanoidRootPart") else nil
+				local near = false
+				if root and root:IsA("BasePart") then
+					local flat = (root.Position - inner.Position) * Vector3.new(1, 0, 1)
+					near = flat.Magnitude < 45
+				end
+				outer.Transparency = if near then 1 elseif lowVfx then 0.7 else 0.55 + 0.2 * wave
+				inner.Transparency = if near
+					then 1
+					elseif lowVfx then 0.4
+					else 0.2 + 0.2 * (1 - wave)
 				local ringScale = 14 + 5 * wave
 				ring.Size = Vector3.new(0.4, ringScale, ringScale)
-				ring.Transparency = 0.25 + 0.35 * wave
+				ring.Transparency = if near then 1 else 0.25 + 0.35 * wave
 			end)
 		end
 	end

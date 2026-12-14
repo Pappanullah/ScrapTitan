@@ -446,7 +446,7 @@ local function _executeAttack(kind: AttackKind, pitPlayers: { PitPlayer }, alive
 	if kind == "AbyssalCorePulse" then
 		_openBossCounterWindow(4.0)
 		Remotes.get("ActionFeed"):FireAllClients({
-			text = "⚡ CRITICAL BREACH! 4.0s COUNTER-FENSTER (×2.5 SCHADEN)!",
+			text = "⚡ VOLLTREFFER-ZEIT! 4 Sekunden 2,5-facher Schaden!",
 			color = Color3.fromRGB(0, 245, 255),
 		})
 	end

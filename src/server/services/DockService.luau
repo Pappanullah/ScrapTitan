@@ -122,20 +122,25 @@ local function _refreshSocketVisual(dock: DockSlot, socketIndex: number, player:
 	if coreItem then
 		local corePart = Instance.new("Part")
 		corePart.Name = "SocketedCore"
-		corePart.Size = Vector3.new(2.2, 2.2, 2.2)
+		corePart.Size = Vector3.new(3, 3, 3)
 		corePart.Material = Enum.Material.Neon
-		corePart.Color = coreItem.mutationColor or Color3.fromRGB(0, 235, 255)
+		-- der gewoehnliche Kern ist grau und leuchtete als weisser Fleck: die Trophaee ist orange
+		local coreColor = if coreItem.mutationId == nil or coreItem.mutationId == "Normal"
+			then Color3.fromRGB(255, 150, 30)
+			else coreItem.mutationColor or Color3.fromRGB(0, 235, 255)
+		corePart.Color = coreColor
 		corePart.Anchored = true
 		corePart.CanCollide = false
 		corePart.CFrame = socket.pedestal.CFrame * CFrame.new(0, 2.2, 0)
 		corePart.Parent = socket.pedestal
 		if coreItem.mutationId then
 			MutationConfig.applyVisuals(corePart, MutationConfig.get(coreItem.mutationId))
+			corePart.Color = coreColor
 		end
 		local coreAsset = if coreItem.passiveCashPerSec >= 15
 			then AssetRegistry.NAMES.CoreAbyssal
 			else AssetRegistry.NAMES.CoreStandard
-		AssetRegistry.attachVisualToPart(coreAsset, corePart, { color = coreItem.mutationColor })
+		AssetRegistry.attachVisualToPart(coreAsset, corePart, { color = coreColor })
 		socket.coreMesh = corePart
 
 		socket.prompt:SetAttribute("EmptySocket", false)
