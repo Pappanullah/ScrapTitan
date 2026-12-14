@@ -4781,7 +4781,7 @@ function MainHud.init(
 	aerialLabel.TextSize = 12
 	aerialLabel.TextScaled = false
 	aerialLabel.TextColor3 = Color3.fromRGB(242, 250, 255)
-	aerialLabel.Text = "◆ AERIAL READY — 1.6× CUT-BONUS!"
+	aerialLabel.Text = "◆ Luft-Schnitt: 1.6× Schaden"
 	aerialLabel.TextTruncate = Enum.TextTruncate.AtEnd
 	aerialLabel.ZIndex = 13
 	aerialLabel.Parent = aerialReadyPill
@@ -5447,10 +5447,11 @@ function MainHud.init(
 	local function _layoutBottomPills(): ()
 		_layoutAerialReadyPill()
 		_layoutCombatStatusPillTray()
-		local toastOffsetY = if coopSynergyPill.Visible
-			then -172
-			elseif aerialReadyPill.Visible and aerialReadyPill.AnchorPoint.X == 0.5 then -138
-			else -134
+		local toastOffsetY = if coopSynergyPill.Visible then -172 else -134
+		-- Meldung immer ueber den Luft-Balken, nie darauf
+		if aerialReadyPill.Visible and aerialReadyPill.AnchorPoint.X == 0.5 then
+			toastOffsetY = math.min(toastOffsetY, aerialReadyPill.Position.Y.Offset - 68)
+		end
 		if combatStatusPillTray.Visible and combatStatusPillTray.AnchorPoint.X == 0.5 then
 			toastOffsetY = math.min(toastOffsetY, combatStatusPillTray.Position.Y.Offset - 36)
 		end
@@ -5604,6 +5605,15 @@ function MainHud.init(
 		if touch and aerial and aerial:IsA("GuiObject") and aerial.Visible then
 			toastLbl.Position =
 				UDim2.new(0.5, half, 0, aerial.AbsolutePosition.Y / uiScale.Scale - 40)
+		elseif
+			aerial
+			and aerial:IsA("GuiObject")
+			and aerial.Visible
+			and aerial.AnchorPoint.X == 0.5
+			and not UiTheme.isWindowOpen()
+		then
+			toastLbl.Position =
+				UDim2.new(0.5, half, 1, math.min(-156, aerial.Position.Y.Offset - 68))
 		end
 		toastLbl.Visible = true
 		task.delay(2.5, function()
@@ -5984,7 +5994,7 @@ function MainHud.init(
 			local tierColor: Color3
 			_stopAerialPulse()
 			if chain >= 3 then
-				tierText = string.format("★ MAX AERIAL ×3 — %.1f× · BREACH READY!", mult)
+				tierText = string.format("★ Luft-Serie ×3: %.1f× · Durchbruch bereit!", mult)
 				tierColor = Color3.fromRGB(255, 195, 70)
 				aerialStroke.Thickness = 2.6
 				aerialStroke.Transparency = 0.02
@@ -5998,13 +6008,13 @@ function MainHud.init(
 				_aerialPulseTween = pulseTween
 				pulseTween:Play()
 			elseif chain == 2 then
-				tierText = string.format("◆ AERIAL CHAIN ×2 — %.1f× CUT-BONUS!", mult)
+				tierText = string.format("◆ Luft-Serie ×2: %.1f× Schaden", mult)
 				tierColor = Color3.fromRGB(255, 210, 65)
 				aerialStroke.Thickness = 1.6
 				aerialStroke.Transparency = 0.08
 				aerialReadyPill.BackgroundColor3 = UiTheme.COLORS.BG_DARK
 			else
-				tierText = string.format("◆ AERIAL READY — %.1f× CUT-BONUS!", mult)
+				tierText = string.format("◆ Luft-Schnitt: %.1f× Schaden", mult)
 				tierColor = Color3.fromRGB(85, 240, 255)
 				aerialStroke.Thickness = 1.6
 				aerialStroke.Transparency = 0.08

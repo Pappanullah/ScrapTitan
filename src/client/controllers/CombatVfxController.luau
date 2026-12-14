@@ -997,13 +997,13 @@ local function _handleDamageNumber(payload: Remotes.DamageNumberPayload): ()
 		textColor = Color3.fromRGB(80, 245, 255)
 	end
 	if chain >= 3 then
-		prefix = "MAX AERIAL ×3 " .. prefix
+		prefix = "LUFT ×3 " .. prefix
 		textColor = Color3.fromRGB(255, 95, 240)
 	elseif chain == 2 then
-		prefix = "AERIAL ×2 " .. prefix
+		prefix = "LUFT ×2 " .. prefix
 		textColor = Color3.fromRGB(255, 215, 70)
 	elseif chain == 1 then
-		prefix = "AERIAL 1.6× " .. prefix
+		prefix = "LUFT 1.6× " .. prefix
 		textColor = Color3.fromRGB(105, 248, 255)
 	end
 	if isBreach and isOverheatZone then

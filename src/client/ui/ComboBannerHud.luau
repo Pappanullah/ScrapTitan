@@ -14,13 +14,13 @@ local BANNER_HOLD_SEC = 2.0
 
 local function _getComboMeta(comboCount: number): (string, Color3)
 	if comboCount >= 5 then
-		return "UNSTOPPABLE!", UiTheme.COLORS.ACCENT_MAGENTA
+		return "UNAUFHALTBAR!", UiTheme.COLORS.ACCENT_MAGENTA
 	elseif comboCount == 4 then
-		return "TITAN SLAYER!", UiTheme.COLORS.ACCENT_DANGER
+		return "TITAN-SCHRECK!", UiTheme.COLORS.ACCENT_DANGER
 	elseif comboCount == 3 then
-		return "OVERDRIVE RAMPAGE!", UiTheme.COLORS.ACCENT_AMBER
+		return "SCHROTT-RAUSCH!", UiTheme.COLORS.ACCENT_AMBER
 	else
-		return "DOUBLE SALVAGE!", UiTheme.COLORS.ACCENT_GOLD
+		return "DOPPEL-BEUTE!", UiTheme.COLORS.ACCENT_GOLD
 	end
 end
 
@@ -125,7 +125,7 @@ function ComboBannerHud.init(parent: Instance): ()
 					then UiTheme.COLORS.ACCENT_GOLD
 					elseif chain == 3 then UiTheme.COLORS.ACCENT_AMBER
 					else UiTheme.COLORS.ACCENT_CYAN
-				_showBanner(string.format("AERIAL CHAIN %d×  (%.1f×)", chain, mult), accentColor)
+				_showBanner(string.format("LUFT-SERIE %d×  (%.1f×)", chain, mult), accentColor)
 			end
 			lastAerialChain = chain
 		end)

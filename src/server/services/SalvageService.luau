@@ -1357,21 +1357,21 @@ function SalvageService.init(): ()
 					if chain >= 3 then
 						Remotes.get("ActionFeed"):FireAllClients({
 							text = string.format(
-								"⚡ %s erreicht MAX AERIAL CHAIN 2.2× (+$%d)!",
+								"⚡ %s schafft die volle Luft-Serie 2.2× (+$%d)!",
 								player.DisplayName,
 								aerialBonus
 							),
 							color = Color3.fromRGB(255, 85, 235),
 						})
 						WorldBuilderService.updatePitHologram(
-							"MAX AERIAL ×3!",
+							"LUFT-SERIE ×3!",
 							player.DisplayName .. " — 2.2× COMBO!",
 							Color3.fromRGB(255, 195, 55)
 						)
 					else
 						Remotes.get("ActionFeed"):FireAllClients({
 							text = string.format(
-								"◆ %s landet AERIAL CHAIN ×%d (%.1f× | +$%d)!",
+								"◆ %s landet Luft-Serie ×%d (%.1f× | +$%d)!",
 								player.DisplayName,
 								chain,
 								aerialMult,
