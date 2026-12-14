@@ -385,3 +385,11 @@ Beweisstufen A–E siehe Skill. Nummern werden nie neu vergeben.
 | M-0383 | TX-27 | Docks | Vier „GESPERRT“-Trophäen, die man nie freischalten kann -> **nicht mehr gebaut** | mittel | behoben | B, 0 Schilder im Spiel, G2 |
 | M-0384 | LE-01 | Handy, immer | Begleit-Drohne wurde vom Server jedes Bild bewegt, ruckelt über das Internet (Beschwerde des Nutzers) -> **auf dem Gerät bewegen** | schwer | behoben | B, Gerät bewegt sie in 30/30 Bildern, Server nur noch alle 1,5 s; Ruckeln am echten Handy offen (nutzer-tests), G2 |
 | M-0385 | LE-01 | Handy, Kampf | Angezogene Beute wurde vom Server geschoben, ruckelt über das Internet -> **auf dem Gerät fliegen lassen** | schwer | behoben | B, 7/7 eingesammelt, 150/150 Bilder bewegt; echtes Handy offen (nutzer-tests), G2 |
+| M-0386 | SY-26 | Aufgaben | Fertige Aufgabe mit Belohnung wird außen nirgends angezeigt -> **roter Punkt an „Mehr“ und „Aufgaben“** | mittel | behoben | B, Bild: Punkt am Knopf, Kachel-Punkt sichtbar, G2 |
+| M-0387 | TX-01 | Englisch | Geldzahlen mit deutschem Kürzel „Tsd.“ -> **K, M, B** | klein | behoben | B, „$46.3K“ / „$46,3 Tsd.“, G2 |
+| M-0388 | HUD-11 | Erste Minute, PC | Meldung „Tasche voll“ liegt quer über dem Hinweis-Feld -> **darüber setzen** | mittel | behoben | B, gemessen 493 gegen 509, G2 |
+| M-0389 | HUD-24 | Erste Minute | Hinweis-Feld links beschriftet, rechts große Leere -> **mittig oder schmaler** | klein | offen | B, Bild frischer Stand, G2 |
+| M-0390 | TX-03 | Titan-Leiste | Uhr „3:58“ ohne Erklärung, was passiert -> **Zeichen oder Wort dazu** | mittel | offen | B, G2 |
+| M-0391 | KN-58 | Tasche voll | Schneide-Knopf wird blass, ohne zu sagen warum -> **„Tasche voll“ auf den Knopf** | mittel | offen | B, G2 |
+| M-0392 | ST-61 | Studio-Place | Grundplatte, Startpunkt und Licht-Effekte liegen nur im Place, nicht im Repo -> **ins Projekt oder entfernen** | klein | offen | B, Edit-Ansicht ausgelesen, G2 |
+| M-0393 | HUD-11 | Erste Minute | Meldung „+$150 für den Start“ deckt die Titan-Leiste ab, während der Shop offen ist -> **daneben** | klein | offen | B, Bild, G2 |

@@ -23,6 +23,10 @@ local ShopIcons = require(script.Parent:WaitForChild("ShopIcons"))
 local NextGoalPill = require(script.Parent:WaitForChild("NextGoalPill"))
 local StarterPackWindow = require(script.Parent:WaitForChild("StarterPackWindow"))
 local Unlocks = require(Shared:WaitForChild("config"):WaitForChild("Unlocks"))
+local GadgetConfig = require(Shared:WaitForChild("config"):WaitForChild("GadgetConfig"))
+local LanguageController = require(
+	script.Parent.Parent.Parent:WaitForChild("controllers"):WaitForChild("LanguageController")
+)
 local FeatureFlags = require(Shared:WaitForChild("config"):WaitForChild("FeatureFlags"))
 
 local StartHud = {}
@@ -74,21 +78,37 @@ local function _lockedBy(window: string): string?
 end
 
 local function _shortNumber(value: number): string
-	local function withComma(n: number, suffix: string): string
+	local english = LanguageController.current() == "en"
+	local function withComma(n: number, german: string, short: string): string
 		local text = string.format("%.1f", math.floor(n * 10) / 10)
 		-- wie auf Schildern und Preisen: "10 Mio.", nicht "10,0 Mio."
-		return (string.gsub(string.gsub(text, "%.0$", ""), "%.", ",")) .. suffix
+		text = string.gsub(text, "%.0$", "")
+		if english then
+			return text .. short
+		end
+		return (string.gsub(text, "%.", ",")) .. german
 	end
 	if value >= 1e9 then
-		return withComma(value / 1e9, " Mrd.")
+		return withComma(value / 1e9, " Mrd.", "B")
 	elseif value >= 1e6 then
-		return withComma(value / 1e6, " Mio.")
+		return withComma(value / 1e6, " Mio.", "M")
 	elseif value >= 1e4 then
-		return withComma(value / 1e3, " Tsd.")
+		return withComma(value / 1e3, " Tsd.", "K")
 	end
 	local text = tostring(math.floor(value))
-	-- "4.776" statt "4776"
-	return (string.gsub(text, "^(%d+)(%d%d%d)$", "%1.%2"))
+	-- "4.776" statt "4776" (Englisch: "4,776")
+	return (string.gsub(text, "^(%d+)(%d%d%d)$", if english then "%1,%2" else "%1.%2"))
+end
+
+-- eine fertige Aufgabe liegt bereit: sonst sieht man das erst im Fenster
+local function _questReady(payload: Remotes.PlayerStatePayload): boolean
+	for questId, status in payload.quests or {} do
+		local def = GadgetConfig.QUESTS[questId]
+		if def and not status.claimed and status.progress >= def.target then
+			return true
+		end
+	end
+	return false
 end
 
 local function _button(parent: Instance, name: string, text: string, color: Color3): TextButton
@@ -382,9 +402,15 @@ local function _buildMenus(screenGui: ScreenGui, openWindow: (string) -> ()): ()
 		end)
 	end
 
-	-- roter Punkt statt Fenster, das von selbst aufgeht: ein Geschenk wartet
+	-- roter Punkt statt Fenster, das von selbst aufgeht: etwas wartet
 	local dots: { Frame } = {}
-	for _, target in { moreBtn :: GuiObject, more.body:FindFirstChild("Menu_Daily") :: GuiObject } do
+	for _, target in
+		{
+			moreBtn :: GuiObject,
+			more.body:FindFirstChild("Menu_Daily") :: GuiObject,
+			more.body:FindFirstChild("Menu_Quests") :: GuiObject,
+		}
+	do
 		local dot = WindowKit.box(target, UiTheme.COLORS.ACCENT_DANGER)
 		dot.Name = "GiftDot"
 		dot.AnchorPoint = Vector2.new(1, 0)
@@ -414,9 +440,12 @@ local function _buildMenus(screenGui: ScreenGui, openWindow: (string) -> ()): ()
 			local lock = tile:FindFirstChild("Lock") :: Frame
 			lock.Visible = hint ~= nil
 		end
-		for _, dot in dots do
-			dot.Visible = payload.dailyCanClaim == true and _unlocks.Daily == true
-		end
+		-- Geschenk oder fertige Aufgabe: beides liegt hinter "Mehr"
+		local gift = payload.dailyCanClaim == true and _unlocks.Daily == true
+		local quest = _questReady(payload) and _lockedBy("Quests") == nil
+		dots[1].Visible = gift or quest
+		dots[2].Visible = gift
+		dots[3].Visible = quest
 	end)
 
 	local function openShop(): ()

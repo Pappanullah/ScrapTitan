@@ -6,6 +6,9 @@ local TweenService = game:GetService("TweenService")
 local UserInputService = game:GetService("UserInputService")
 
 local UiTheme = require(script.Parent.Parent:WaitForChild("UiTheme"))
+local LanguageController = require(
+	script.Parent.Parent.Parent:WaitForChild("controllers"):WaitForChild("LanguageController")
+)
 
 local WindowKit = {}
 
@@ -225,16 +228,18 @@ end
 -- Preisknopf: gruen wenn bezahlbar, sonst bleibt er farbig und der Balken zeigt wie weit man ist.
 -- grosse Preise kurz: 20 Tsd. statt 20000 (aufgerundet, damit nie zu wenig dasteht)
 function WindowKit.money(value: number): string
+	local english = LanguageController.current() == "en"
 	local unit, suffix = 1, ""
 	if value >= 1e6 then
-		unit, suffix = 1e6, " Mio."
+		unit, suffix = 1e6, if english then "M" else " Mio."
 	elseif value >= 1e4 then
-		unit, suffix = 1e3, " Tsd."
+		unit, suffix = 1e3, if english then "K" else " Tsd."
 	else
 		return tostring(math.ceil(value))
 	end
 	local text = string.format("%.1f", math.ceil(value / unit * 10) / 10)
-	return (string.gsub(string.gsub(text, "%.0$", ""), "%.", ",")) .. suffix
+	text = string.gsub(text, "%.0$", "")
+	return (if english then text else (string.gsub(text, "%.", ","))) .. suffix
 end
 
 function WindowKit.priceButton(parent: Instance): (TextButton, (cash: number, cost: number) -> ())

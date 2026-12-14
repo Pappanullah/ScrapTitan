@@ -21,3 +21,4 @@
 | N-18 | Zeig jemandem ein Bildschirmfoto 3 Sekunden: Kann die Person sagen, was man tun soll? (HUD-60) | offen |  |
 
 | N-RUCKELN | Am Handy: laufen und den Titan schneiden. Schweben Drohne und Beute flüssig, ruckelt es noch? | offen |
+| N-ZWEI | Zu zweit: Einer verlässt beim Schneiden, während eines Ereignisses und während eines Kaufs. Läuft es beim anderen weiter? (ST-33, ST-34, ST-35) | offen |  |
