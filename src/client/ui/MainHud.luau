@@ -4101,6 +4101,7 @@ function MainHud.init(
 	Instance.new("UICorner", alarmBanner).CornerRadius = UDim.new(0, 6)
 
 	local worldEventPill = Instance.new("TextLabel")
+	worldEventPill.Name = "WorldEventPill"
 	worldEventPill.Size = UDim2.fromOffset(440, 24)
 	worldEventPill.Position = UDim2.new(0.5, -220, 0, 138)
 	worldEventPill.BackgroundColor3 = UiTheme.COLORS.BG_PANEL
@@ -4223,9 +4224,11 @@ function MainHud.init(
 			claim(overheatZonePill, 24, UDim2.new(0.5, 0, 0, nextY + 12))
 		end
 		-- schmal genug, dass Geld-Feld und Bonus frei bleiben
-		local shieldW = math.clamp(math.floor(guiWidth - 520), 290, 480)
-		titanShieldPill.Size = UDim2.fromOffset(shieldW, titanShieldPill.Size.Y.Offset)
-		claim(titanShieldPill, 24, UDim2.new(0.5, -math.floor(shieldW / 2), 0, nextY))
+		local shieldW = math.clamp(math.floor(guiWidth - 440), 230, 480)
+		local shieldH = if shieldW < 300 then 40 else 28
+		titanShieldPill.TextWrapped = true
+		titanShieldPill.Size = UDim2.fromOffset(shieldW, shieldH)
+		claim(titanShieldPill, shieldH, UDim2.new(0.5, -math.floor(shieldW / 2), 0, nextY))
 		local eventBanners: { GuiObject? } = {
 			_bossCounterBanner,
 			_bossRushBanner,

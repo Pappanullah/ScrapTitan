@@ -155,8 +155,8 @@ Beweisstufen A–E siehe Skill. Nummern werden nie neu vergeben.
 | M-0149 | HUD-11 | Kampf | Meldung „+Teil“ liegt auf dem Luft-Balken -> **darüber** | S | behoben | B, PC, 6 px Abstand |
 | M-0150 | HUD-11 | Handy, Start | Team-Ziel-Schild liegt halb hinter der Geldkarte -> **frei sichtbar** | M | behoben | B, Schild vom Start ganz sichtbar, Handy-Simulation, Runde 15 |
 | M-0151 | EM-20 | Start | Titan-Ansage verdeckt Figur, Weg und Knöpfe SHOP/MEHR -> **kleiner, weiter oben** | M | behoben | B, Ansage unter der Titan-Leiste, Figur frei, Runde 15 |
-| M-0152 | TX-02 | Zielzeile | Entfernung „(87m)“ sagt einem Kind nichts -> **Pfeil genügt oder „weit/nah“** | K | gebaut-ungeprüft | D, Entfernungsangaben aus allen Hinweisen entfernt, Runde 15 |
-| M-0153 | EM-23 | Zielzeile | X schließt die einzige Anleitung, ein Kind drückt es weg -> **erst nach dem ersten Verkauf schließbar** | M | gebaut-ungeprüft | C, frischer Stand: X erst nach dem Verkauf, Runde 15 |
+| M-0152 | TX-02 | Zielzeile | Entfernung „(87m)“ sagt einem Kind nichts -> **Pfeil genügt oder „weit/nah“** | K | behoben | B, Zielzeile beim neuen Spieler ohne Meter |
+| M-0153 | EM-23 | Zielzeile | X schließt die einzige Anleitung, ein Kind drückt es weg -> **erst nach dem ersten Verkauf schließbar** | M | behoben | B, neuer Spieler: kein X vor dem ersten Verkauf |
 | M-0154 | HUD-03 | Verkauf | Fliegende Münzen liegen auf der Geldkarte und verdecken Zahlen -> **hinter die Schrift** | K | gebaut-ungeprüft | D, Münzen fliegen zum Taschen-Bild, Runde 15 |
 | M-0155 | FE-07 | Shop | Rotes X ragt über den Fensterrand -> **bündig** | K | behoben | B, X innerhalb des Rahmens, Runde 15 |
 | M-0156 | EM-42 | Shop offen | „HIER!“-Blase bleibt neben dem offenen Shop stehen -> **beim Öffnen weg** | K | gebaut-ungeprüft | C, Blase bei offenem Shop weg, Runde 15 |
@@ -217,10 +217,10 @@ Beweisstufen A–E siehe Skill. Nummern werden nie neu vergeben.
 | M-0211 | TX-19 | Aufgaben-Lohn | „Quest-Belohnung“ im Fenster „Aufgaben“ -> **„Aufgabe: …“** | K | gebaut-ungeprüft | D, Runde 15 |
 | M-0212 | TX-23 | Gesperrter Knopf | „Noch zu! noch 2x verkaufen“ -> **„Erst noch 2x verkaufen!“** | K | gebaut-ungeprüft | D, Runde 15 |
 | M-0213 | HUD-11 | Fenster offen | Meldung nach dem Abholen liegt über der Titan-Leiste, zweizeilig -> **einzeilig, kurz** | K | offen | B, Runde 15 |
-| M-0214 | TX-26 | Sammlung | „25 gefunden“ stand auch bei KERNE, wo nichts gefunden war -> **„Alles zusammen: 25“** | M | gebaut-ungeprüft | D, IndexWindow, Runde 15 |
+| M-0214 | TX-26 | Sammlung | „25 gefunden“ stand auch bei KERNE, wo nichts gefunden war -> **„Alles zusammen: 25“** | M | behoben | B, Sammlung: „13 von 34“ gesehen |
 | M-0215 | TX-04 | Englisch | Neue Übersetzungen standen in der falschen Liste und griffen nie -> **in die Muster-Liste** | S | behoben | B, Welt auf Englisch geprüft, Runde 15 |
 | M-0216 | TX-04 | Englisch, Welt | Teile-Namen, Docks und Orts-Schilder blieben deutsch -> **übersetzt** | M | behoben | B, Welt auf Englisch geprüft, Runde 15 |
-| M-0217 | TX-03 | Sammlung Farben | „Abyssal“ -> **„Tiefsee“** | K | gebaut-ungeprüft | D, MutationConfig, Runde 15 |
+| M-0217 | TX-03 | Sammlung Farben | „Abyssal“ -> **„Tiefsee“** | K | behoben | B, Sammlung Farben: „Tiefsee“ gesehen |
 | M-0218 | TX-02 | Sammlung Farben | „(1.2x)“ ohne Erklärung -> **„1,2× Geld“** | K | behoben | B, Sammlung neu gesehen |
 | M-0222 | TX-05 | Aufgabe | „(Aerial Cut)“ im deutschen Satz -> **gestrichen** | K | gebaut-ungeprüft | D, Runde 15 |
 | M-0223 | TX-04 | Englisch, Welt | „FREI“, „DEIN DOCK“, „KRAN 1“ noch deutsch -> **übersetzt** | K | gebaut-ungeprüft | D, Runde 15 |
@@ -235,7 +235,7 @@ Beweisstufen A–E siehe Skill. Nummern werden nie neu vergeben.
 | M-0233 | TX-18 | Shop MAX | Tasche 2700, Anzeige 2970 -> **dieselbe Zahl** | M | behoben | B, Runde 15 |
 | M-0234 | TX-18 | Sammlung | „Alles zusammen: 61“ bei 34 Karten -> **„13 von 34“** | S | behoben | B, Runde 15 |
 | M-0235 | FE-11 | Sammlung Kerne | „Noch offen“ sagt nicht, was zu tun ist -> **„Hol den Kern!“** | M | behoben | B, Runde 15 |
-| M-0236 | FE-12 | Shop MAX | Tempo zeigt nackte „39“ -> **Gewinn in Prozent** | K | gebaut-ungeprüft | D |
+| M-0236 | FE-12 | Shop MAX | Tempo zeigt nackte „39“ -> **Gewinn in Prozent** | K | behoben | B, Shop MAX: „+144%“ |
 | M-0237 | ST-30 | Code-Feld | Einlösen bei leerem Feld tut nichts -> **Feld wird aktiv** | K | behoben | B, Fokus gemessen |
 | M-0238 | TX-20 | Dock-Hinweis | „HANGAR TIER 4“, Wort unbekannt -> **„DOCK STUFE 4“** | M | gebaut-ungeprüft | D |
 | M-0239 | FE-22 | Geschenk | „Morgen wieder“ ohne Restzeit -> **Uhr zeigen** | K | offen | B, Runde 15 |
@@ -243,3 +243,9 @@ Beweisstufen A–E siehe Skill. Nummern werden nie neu vergeben.
 | M-0241 | ST-54 | Schneide-Regeln | Daten gegangener Spieler bleiben liegen -> **beim Verlassen löschen** | M | gebaut-ungeprüft | D, Code-Frage, CutRulesService |
 | M-0242 | FE-29 | Event-Banner Handy | Abgeschnitten, Geld-Feld liegt darauf -> **schmal, zweizeilig** | S | behoben | B, Simulation |
 | M-0243 | TX-04 | Englisch, Event | Event-Name und Untertitel blieben deutsch -> **übersetzt** | K | gebaut-ungeprüft | D |
+| M-0244 | EM-23 | Schneide-Knopf | „Näher ran“ verschwindet nach 1 Sekunde, Halten bleibt dann stumm -> **steht, solange man drückt** | S | behoben | B, neuer Spieler am Start |
+| M-0245 | FE-29 | Meldungen Handy | Schild-Warnung und Goldregen liegen übereinander und auf der Geldkarte -> **untereinander und schmaler** | S | gebaut-ungeprüft | C, Meldungen per Testskript ausgelöst |
+| M-0246 | HUD-03 | Hinter dem Titan | Kamera steckt im Titan, Figur und Weg kaum zu sehen -> **Titan durchsichtig, wenn er die Sicht verdeckt** | S | offen | B, neuer Spieler beim dritten Kristall |
+| M-0247 | TX-02 | Schneiden | „+24% KRAFT · ÜBERHITZT!“ versteht ein Kind nicht -> **ein Bild oder ein Wort** | M | offen | B, neuer Spieler |
+| M-0248 | HUD-03 | Schneiden Handy | „AB! $36“ und Serien-Balken liegen über dem Bonus-Feld -> **tiefer und kleiner** | M | offen | B, neuer Spieler |
+| M-0249 | FE-29 | Goldregen | „+Goldzahnrad“ steht riesig vor der Figur -> **klein über der Geldkarte** | K | offen | B, neuer Spieler |

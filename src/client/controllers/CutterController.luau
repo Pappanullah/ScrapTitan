@@ -241,7 +241,7 @@ local function _updateHighlight(target: BasePart?): ()
 end
 
 local _cutButton: TextButton? = nil
-local _cutDimmed: boolean? = nil
+local _cutState: string? = nil
 local _denyUntil = 0
 
 local function _findCutButton(): TextButton?
@@ -260,15 +260,24 @@ local function _updateCutButton(hasTarget: boolean, now: number): ()
 	if not button or now < _denyUntil then
 		return
 	end
-	local dimmed = not hasTarget
-	if _cutDimmed == dimmed then
+	-- wer zu weit weg drueckt, liest das, solange er drueckt
+	local state = if hasTarget
+		then "ready"
+		elseif _keyCutting or _mobileCutting then "far"
+		else "idle"
+	if _cutState == state then
 		return
 	end
-	_cutDimmed = dimmed
+	_cutState = state
+	if state == "far" then
+		button.Text = "NÄHER RAN!"
+		button.BackgroundColor3 = UiTheme.COLORS.ACCENT_DANGER
+		return
+	end
 	button.Text = if UserInputService.PreferredInput == Enum.PreferredInput.Touch
 		then "SCHNEIDEN"
 		else "SCHNEIDEN [E]"
-	button.BackgroundColor3 = if dimmed
+	button.BackgroundColor3 = if state == "idle"
 		then UiTheme.COLORS.ACCENT_AMBER:Lerp(UiTheme.COLORS.BG_PANEL, 0.55)
 		else UiTheme.COLORS.ACCENT_AMBER
 end
@@ -281,7 +290,7 @@ local function _denyNoTarget(): ()
 		return
 	end
 	_denyUntil = now + 1.2
-	_cutDimmed = nil
+	_cutState = nil
 	button.Text = "NÄHER RAN!"
 	button.BackgroundColor3 = UiTheme.COLORS.ACCENT_DANGER
 	FeedbackController.playSfx("UI_CLICK")

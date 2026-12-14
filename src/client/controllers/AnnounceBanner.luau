@@ -16,6 +16,32 @@ local PopupQueue = require(script.Parent:WaitForChild("PopupQueue"))
 local AnnounceBanner = {}
 
 local SECONDS = 3.5
+-- Zeilen der Hauptanzeige, die oben in der Mitte stehen koennen
+local HUD_PILLS = { "TitanShieldPill", "WorldEventPill", "BossWarnPill" }
+
+-- rutscht unter eine sichtbare Zeile, statt sich darueberzulegen
+local function _placeBelowPills(label: TextLabel): ()
+	local gui = Players.LocalPlayer:FindFirstChild("PlayerGui")
+	local main = gui and gui:FindFirstChild("ScrapTitanMainHud")
+	local camera = workspace.CurrentCamera
+	-- am Handy schmaler, sonst liegt es auf dem Geld-Feld
+	local width = math.clamp(math.floor(camera.ViewportSize.X - 460), 207, 330)
+	label.Size = UDim2.fromOffset(width, 40)
+	label.Position = UDim2.new(0.5, 0, 0, 56)
+	if not main then
+		return
+	end
+	local bottom = 0
+	for _, name in HUD_PILLS do
+		local pill = main:FindFirstChild(name)
+		if pill and pill:IsA("GuiObject") and pill.Visible and pill.AbsolutePosition.Y >= 0 then
+			bottom = math.max(bottom, pill.AbsolutePosition.Y + pill.AbsoluteSize.Y + 6)
+		end
+	end
+	if bottom > label.AbsolutePosition.Y then
+		label.Position = UDim2.new(0.5, 0, 0, 56 + bottom - label.AbsolutePosition.Y)
+	end
+end
 
 function AnnounceBanner.init(): ()
 	local gui = Instance.new("ScreenGui")
@@ -72,6 +98,8 @@ function AnnounceBanner.init(): ()
 			label.TextColor3 = color
 			outline.Color = color
 			label.Visible = true
+			scale.Scale = 1
+			_placeBelowPills(label)
 			scale.Scale = 0.6
 			TweenService:Create(scale, TweenInfo.new(0.35, Enum.EasingStyle.Back), { Scale = 1 })
 				:Play()
