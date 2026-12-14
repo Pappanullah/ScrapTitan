@@ -18,8 +18,9 @@ export type Entry = {
 
 local TAB_NAMES = { "TEILE", "KERNE", "FARBEN" }
 
--- Geld-Bonus je Anteil, wie ihn der Server vergibt
-local MILESTONES = { { 0.25, 10 }, { 0.5, 25 }, { 1, 50 } }
+-- Geld-Bonus, wie ihn der Server vergibt (PlayerDataService.getIndexBonusPercent):
+-- alle Funde zaehlen, die volle Stufe liegt bei 16
+local MILESTONES = { { 4, 10 }, { 8, 25 }, { 16, 50 } }
 
 -- Jedes Teil hat eine eigene Form aus wenigen Bausteinen: { x, y, Breite, Hoehe, Rundung, Drehung, hell }
 type Shape = { { number } }
@@ -76,6 +77,19 @@ local SHAPES: { [string]: Shape } = {
 		{ 17, 17, 13, 13, 0.5, 0, 1 },
 	},
 }
+-- Fangarm (Wurzel) und Zange der Rost-Krake
+local ARM: Shape = {
+	{ 8, 2, 22, 22, 0.35, 20, 0 },
+	{ 17, 17, 18, 18, 0.35, 35, 0 },
+	{ 27, 29, 14, 14, 0.5, 0, 0 },
+	{ 14, 9, 8, 8, 0.5, 0, 1 },
+}
+local CLAW: Shape = {
+	{ 17, 22, 13, 22, 0.3, 0, 0 },
+	{ 6, 6, 12, 24, 0.5, -30, 0 },
+	{ 28, 6, 12, 24, 0.5, 30, 0 },
+	{ 18, 20, 10, 10, 0.5, 0, 1 },
+}
 local SHADOW = Color3.fromRGB(10, 12, 24)
 
 local function _icon(card: Instance, entry: Entry, has: boolean): ()
@@ -86,7 +100,13 @@ local function _icon(card: Instance, entry: Entry, has: boolean): ()
 	holder.Size = UDim2.fromOffset(46, 46)
 	holder.ZIndex = 34
 	holder.Parent = card
-	local shape = SHAPES[entry.key] or (if entry.category == "Mutation" then DROP else CORE)
+	local krake = if string.match(entry.key, "^KrakeArm%dA$")
+		then ARM
+		elseif string.match(entry.key, "^KrakeArm%dB$") then CLAW
+		else nil
+	local shape = SHAPES[entry.key]
+		or krake
+		or (if entry.category == "Mutation" then DROP else CORE)
 	for index, piece in ipairs(shape) do
 		local color = if not has
 			then SHADOW
@@ -160,11 +180,13 @@ function IndexWindow.create(parent: Instance, entries: { Entry })
 		end
 
 		local found = 0
-		for order, entry in ipairs(entries) do
-			local has = discovered[entry.key] == true
+		for _, has in discovered do
 			if has then
 				found += 1
 			end
+		end
+		for order, entry in ipairs(entries) do
+			local has = discovered[entry.key] == true
 			if _tabOf(entry) ~= tab then
 				continue
 			end
@@ -175,21 +197,16 @@ function IndexWindow.create(parent: Instance, entries: { Entry })
 			WindowKit.label(card, if has then entry.name else "Noch offen", 15, 54, 38)
 		end
 
-		local share = found / math.max(1, #entries)
 		local goal = ""
 		for _, step in ipairs(MILESTONES) do
-			if share < step[1] then
-				goal = string.format(
-					"  ·  noch %d bis +%d%% Geld",
-					math.ceil(step[1] * #entries) - found,
-					step[2]
-				)
+			if found < step[1] then
+				goal = string.format("  ·  noch %d bis +%d%% Geld", step[1] - found, step[2])
 				break
 			end
 		end
 		progress.Text = if found == 0
 			then "Schneide den Titan und finde Teile!"
-			else string.format("%d / %d gefunden%s", found, #entries, goal)
+			else string.format("%d gefunden%s", found, goal)
 	end
 
 	local chooseTab = WindowKit.tabs(

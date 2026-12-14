@@ -5,6 +5,7 @@ local Workspace = game:GetService("Workspace")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local MutationConfig = require(Shared:WaitForChild("config"):WaitForChild("MutationConfig"))
+local TitanConfig = require(Shared:WaitForChild("config"):WaitForChild("TitanConfig"))
 local Remotes = require(Shared:WaitForChild("network"):WaitForChild("Remotes"))
 
 local FeatureFlags = require(
@@ -155,6 +156,26 @@ local ENTRIES: { IndexEntry } = {
 		kind = "Core",
 	},
 }
+
+-- Die Teile der Rost-Krake (erster Titan jedes Spielers) stehen vorn bei den Schrott-Teilen
+do
+	local at = #ENTRIES + 1
+	for index, entry in ENTRIES do
+		if entry.key == "LegArmor_L" then
+			at = index
+			break
+		end
+	end
+	for offset, group in TitanConfig.TITAN_CLASSES.MK1_RostKrake.breakGroups do
+		table.insert(ENTRIES, at + offset - 1, {
+			key = group.id,
+			name = group.name,
+			category = "Schrott",
+			color = group.color,
+			kind = "Scrap",
+		})
+	end
+end
 
 function IndexModal.create(parent: Instance)
 	if FeatureFlags.NEW_HUD then

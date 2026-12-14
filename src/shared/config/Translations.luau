@@ -613,6 +613,11 @@ Translations.PATTERNS = {
 	{ "^Nicht genug Cash %(%$(%d+) nötig%)!$", "Not enough cash ($%1 needed)!" },
 	{ "^QUEST FERTIG: (.-) %(%+%$(%d+) abholen!%)$", "TASK DONE: %1 (claim +$%2!)" },
 	{
+		"^(%d+) gefunden  ·  noch (%d+) bis %+(%d+)%% Geld$",
+		"%1 found  ·  %2 more for +%3%% cash",
+	},
+	{ "^(%d+) gefunden$", "%1 found" },
+	{
 		"^(%d+) / (%d+) gefunden  ·  noch (%d+) bis %+(%d+)%% Geld$",
 		"%1 / %2 found  ·  %3 more for +%4%% cash",
 	},
