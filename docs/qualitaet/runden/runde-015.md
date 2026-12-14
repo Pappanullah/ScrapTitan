@@ -4,14 +4,14 @@
 
 | Vorgabe | Soll | Ist |
 |---|---|---|
-| Neue Mängel | 60 | 133 |
+| Neue Mängel | 60 | 132 |
 | Behoben (Stufe B) | 30 | 73 |
 | Davon schwer/Blocker | 10 | 19 |
 | Wow oder Neubau | Neubau | 1 (Optionen-Fenster) |
 | Bereiche | 5 | 5 (Spielgefühl, Verständlichkeit, Oberfläche, Wirtschaft, Modelle) |
 | Kataloge | 6 | 3 (05, 06, 21); 04 teilweise |
 | Eigene Ideen | 5 | 5 |
-| Neue Aufgaben/Mängel | 50 | 133 |
+| Neue Aufgaben/Mängel | 50 | 132 |
 
 ## Neuling gespielt
 Frischer Test-Speicher, Handy-Simulation iPhone 13 (teils PC, weil die Simulation beim Neustart wegfiel), gelaufen und gedrückt wie ein Spieler.
@@ -47,7 +47,7 @@ Alter Spieler, alle Standpunkte und Fenster, Angriffs-Liste, sechs Kataloge, zeh
 - Konsole: ST-01 Ja (B) · ST-02 Ja (B) · ST-03 Ja (B) · ST-04 Ja (B) · ST-05 Nein (M-0181) · ST-06 Ja (B) · ST-07 Ja (B)
 - Prüfungen: ST-08 Ja (Prüflauf) · ST-09 Ja (Prüflauf) · ST-10 Ja (Prüflauf) · ST-11 Ja (C, /smoketest: 36× PASS) · ST-12 Ja (Prüflauf) · ST-13 Ja (Prüflauf)
 - Speichern: ST-14 Ja (C) · ST-15 Ja (C, Lade-Funktion mit altem Stand) · ST-16 Nein (M-0273) · ST-17 Ja (D, DataService `_flush`) · ST-18 Ja (B, Test-Speicher) · ST-19 Ja (B) · ST-20 Ja (B) · ST-21 Ja (B) · ST-22 Ja (C, Goldschraube nach Neustart 1 von 10) · ST-23 Ja (B, Effekte 25 % nach Neustart) · ST-24 bis ST-28 Ja (D, DataService)
-- Mitten drin: ST-29 Nein (M-0278) · ST-30 Ja (C) · ST-31 Ja (C, Tod beim Abschuss und im Flug) · ST-32 bis ST-34 Ja (C) · ST-35 beim Nutzer (N-12) · ST-36 Ja (C) · ST-37 Nein (M-0275) · ST-38 Ja (C)
+- Mitten drin: ST-29 Nein (M-0278) · ST-30 Ja (C) · ST-31 Ja (C, Tod beim Abschuss und im Flug) · ST-32 bis ST-34 Ja (C) · ST-35 beim Nutzer (N-12) · ST-36 Ja (C) · ST-37 Ja (C) · ST-38 Ja (C)
 - Sicherheit: ST-39, ST-40 Ja (D) · ST-41 bis ST-43 Ja (D) · ST-44 Nein (M-0177) · ST-45 Nein (M-0176) · ST-46 Nein (M-0176) · ST-47 Ja (D) · ST-48 Ja (C) · ST-49 bis ST-52 Ja (D)
 - Technik: ST-53 Ja (B) · ST-54 Nein (M-0241, behoben) · ST-55 Nein (M-0180) · ST-56 Ja (C) · ST-57 Ja (C, Speicher absichtlich ausfallen lassen: Spiel läuft weiter) · ST-58 Ja (C) · ST-59 Ja (B) · ST-60 Ja (B) · ST-61 Ja (C) · ST-62 Ja (B)
 
@@ -72,6 +72,7 @@ Alter Spieler, alle Standpunkte und Fenster, Angriffs-Liste, sechs Kataloge, zeh
 Damit: ST-29 Ja (C), ST-32 Ja (C), ST-38 Ja (C).
 
 ## Eigene Fehler
+- M-0274 und M-0275 falsch gemeldet (Pfeil übersehen, Countdown missverstanden); beide widerlegt.
 - Ein Lade-Ring (FeedbackController → PopupQueue → UiTheme → FeedbackController) ließ im Test die ganze Anzeige verschwinden. Sofort behoben. Die Projekt-Prüfung findet so etwas nicht.
 
 ## Angriffe (Runde 15, Handy-Simulation)

@@ -20,3 +20,4 @@ Mehr als 10 offene Punkte = Sperre: nichts Neues bauen.
 | U-18 | Fehlerschutz der Dauerschleifen (M-0180) | D | kein Fehler zum Auslösen | Lune-Test ergänzen |
 | U-19 | Todes-Hinweis und Aufgaben-Meldung (M-0183, M-0194) | C | per Testskript hingestellt oder getötet | normal spielen bis Angriff |
 | U-20 | Beute schiebt die Figur nicht mehr (M-0278) | C | Tod per Testskript | normal spielen, mit voller Tasche sterben |
+| U-21 | Meldung weicht Fenster und Sieg-Tafel aus (M-0276, M-0277) | C | per Testbefehl ausgelöst | nach echtem Titan-Sieg ansehen |

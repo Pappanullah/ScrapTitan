@@ -5613,6 +5613,11 @@ function MainHud.init(
 		if pickup and UiTheme.isWindowOpen() then
 			return
 		end
+		-- und nie quer ueber der Sieg-Tafel
+		local banner = screenGui:FindFirstChild("RaidMvpBanner")
+		if pickup and banner and banner:IsA("GuiObject") and banner.Visible then
+			return
+		end
 		toastToken += 1
 		local t = toastToken
 		toastLbl.Text = text
@@ -5655,6 +5660,21 @@ function MainHud.init(
 				UDim2.new(0.5, half, 1, math.min(-156, aerial.Position.Y.Offset - 68))
 		end
 		toastLbl.Visible = true
+		-- geht erst danach ein Fenster auf, rueckt die Meldung nach oben statt darauf zu liegen
+		task.spawn(function()
+			while toastToken == t and toastLbl.Visible do
+				if UiTheme.isWindowOpen() and toastLbl.Position.Y.Scale == 1 then
+					if pickup then
+						toastLbl.Visible = false
+					else
+						toastLbl.Position = UDim2.new(0.5, toastLbl.Position.X.Offset, 0, 4)
+						toastLbl.BackgroundTransparency = 0
+						toastLbl.Size = UDim2.fromOffset(toastLbl.Size.X.Offset, 44)
+					end
+				end
+				task.wait(0.1)
+			end
+		end)
 		-- lange Meldungen bleiben laenger: halbe Sekunde je Wort, hoechstens 4
 		local _, spaces = string.gsub(text, " ", "")
 		task.delay(math.clamp((spaces + 1) * 0.5, 2.5, 4), function()
