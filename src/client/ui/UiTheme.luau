@@ -416,7 +416,8 @@ function UiTheme.computeResponsiveModalScale(
 			(viewportSize.Y - 28) / math.max(1, targetH)
 		),
 		0.52,
-		1.0
+		-- am grossen Bildschirm duerfen Fenster wachsen, sonst wirken sie winzig
+		math.clamp(viewportSize.Y / 760, 1, 1.45)
 	)
 end
 

@@ -25,6 +25,15 @@ local function _reward(def: DailyRewardConfig.DailyRewardDef): string
 	return "Titan-Kern"
 end
 
+-- der neue Tag beginnt fuer alle um Mitternacht UTC (so rechnet auch der Server)
+local function _untilNext(): string
+	local left = 86400 - os.time() % 86400
+	if left >= 3600 then
+		return string.format("Neues Geschenk in %d Std", math.ceil(left / 3600))
+	end
+	return string.format("Neues Geschenk in %d Min", math.max(1, math.ceil(left / 60)))
+end
+
 function DailyWindow.create(parent: Instance, openCrate: () -> ())
 	local shell = UiTheme.createModalShell(
 		parent,
@@ -92,7 +101,7 @@ function DailyWindow.create(parent: Instance, openCrate: () -> ())
 		spin.Visible = spins > 0
 		spin.Text = string.format("Kiste öffnen (%d)", spins)
 		claim.Size = if spins > 0 then UDim2.new(0.5, -8, 0, 58) else UDim2.new(1, -8, 0, 58)
-		claim.Text = if canClaim then "Abholen!" else "Morgen wieder"
+		claim.Text = if canClaim then "Abholen!" else _untilNext()
 		claim.BackgroundColor3 = if canClaim
 			then UiTheme.COLORS.ACCENT_SUCCESS
 			else UiTheme.COLORS.BG_ELEVATED

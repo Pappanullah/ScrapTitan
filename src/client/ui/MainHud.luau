@@ -5634,6 +5634,12 @@ function MainHud.init(
 		toastLbl.Position = if UiTheme.isWindowOpen()
 			then UDim2.new(0.5, half, 0, 4)
 			else UDim2.new(0.5, half, 1, if touch then -108 else -124)
+		-- oben liegt der Titan-Balken: die Meldung deckt ihn ganz ab, statt durchzuscheinen
+		local overBar = UiTheme.isWindowOpen() and not pickup
+		toastLbl.BackgroundTransparency = if overBar then 0 else 0.15
+		if overBar then
+			toastLbl.Size = UDim2.fromOffset(toastLbl.Size.X.Offset, 44)
+		end
 		local aerial = screenGui:FindFirstChild("AerialReadyPill")
 		if touch and aerial and aerial:IsA("GuiObject") and aerial.Visible then
 			toastLbl.Position =

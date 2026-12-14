@@ -454,7 +454,8 @@ local function _createHud(playerGui: Instance): ()
 	local combo = _frame(gui, COLORS.BG_DARK)
 	combo.Name = "Combo"
 	combo.AnchorPoint = Vector2.new(1, 0.5)
-	combo.Position = UDim2.new(1, -20, if touch then 0.27 else 0.4, 0)
+	-- am Handy steht rechts oben das Bonus-Feld: die Zahl rueckt links daneben
+	combo.Position = UDim2.new(1, if touch then -150 else -20, if touch then 0.27 else 0.4, 0)
 	combo.Size = UDim2.fromOffset(130, 82)
 	combo.BackgroundTransparency = 1
 	combo.Visible = false
@@ -500,7 +501,7 @@ local function _updateHud(now: number): ()
 	if jammed then
 		_heatFill.BackgroundColor3 = COLORS.ACCENT_DANGER
 		_heatStroke.Color = COLORS.ACCENT_DANGER
-		_heatText.Text = "ÜBERHITZT!"
+		_heatText.Text = "ZU HEISS!"
 	elseif gold then
 		_heatFill.BackgroundColor3 = COLORS.ACCENT_GOLD
 		_heatStroke.Color = COLORS.TEXT_MAIN
@@ -775,7 +776,7 @@ local function _onState(payload: Remotes.CutV2Payload): ()
 	local comboBonus = math.floor((payload.combo - 1) * RULES.COMBO_DAMAGE_STEP * 100 + 0.5)
 	-- kleine Zahlen sagen nichts, erst ab 10% lohnt sich die Angabe
 	_comboCaption.Text = if comboBonus >= 10
-		then string.format("+%d%% KRAFT", comboBonus)
+		then string.format("+%d%% STÄRKER", comboBonus)
 		else "SERIE!"
 	_comboText.TextColor3 = if payload.combo >= RULES.COMBO_MAX
 		then COLORS.ACCENT_MAGENTA

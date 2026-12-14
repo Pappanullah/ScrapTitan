@@ -216,7 +216,7 @@ Beweisstufen A–E siehe Skill. Nummern werden nie neu vergeben.
 | M-0210 | TX-19 | Talente | Dieselbe Sache heißt „Skill-Punkt“ und „Talente“ -> **überall „Talent-Punkt“** | M | gebaut-ungeprüft | D, Runde 15 |
 | M-0211 | TX-19 | Aufgaben-Lohn | „Quest-Belohnung“ im Fenster „Aufgaben“ -> **„Aufgabe: …“** | K | gebaut-ungeprüft | D, Runde 15 |
 | M-0212 | TX-23 | Gesperrter Knopf | „Noch zu! noch 2x verkaufen“ -> **„Erst noch 2x verkaufen!“** | K | gebaut-ungeprüft | D, Runde 15 |
-| M-0213 | HUD-11 | Fenster offen | Meldung nach dem Abholen liegt über der Titan-Leiste, zweizeilig -> **einzeilig, kurz** | K | offen | B, Runde 15 |
+| M-0213 | HUD-11 | Fenster offen | Meldung nach dem Abholen liegt über der Titan-Leiste, zweizeilig -> **einzeilig, kurz** | K | behoben | B, Handy-Simulation: Meldung deckt den Balken ganz ab, Runde 15 |
 | M-0214 | TX-26 | Sammlung | „25 gefunden“ stand auch bei KERNE, wo nichts gefunden war -> **„Alles zusammen: 25“** | M | behoben | B, Sammlung: „13 von 34“ gesehen |
 | M-0215 | TX-04 | Englisch | Neue Übersetzungen standen in der falschen Liste und griffen nie -> **in die Muster-Liste** | S | behoben | B, Welt auf Englisch geprüft, Runde 15 |
 | M-0216 | TX-04 | Englisch, Welt | Teile-Namen, Docks und Orts-Schilder blieben deutsch -> **übersetzt** | M | behoben | B, Welt auf Englisch geprüft, Runde 15 |
@@ -227,9 +227,9 @@ Beweisstufen A–E siehe Skill. Nummern werden nie neu vergeben.
 | M-0224 | TX-07 | Meldung | „VORUEBERGEHEND“ -> **„VORÜBERGEHEND“** | K | gebaut-ungeprüft | D, Runde 15 |
 | M-0226 | TX-20 | Überall | „Stufe“ heißt Titan-Stärke, Aufwertung und Dock -> **verschiedene Wörter** | K | offen | B, Runde 15 |
 | M-0227 | TX-23 | Meldungen | Fast jede Meldung endet mit „!“ -> **nur bei Gefahr und Erfolg** | K | offen | B, Runde 15 |
-| M-0228 | TX-24 | Shop | „16 » 19 Zieh-Weite“ ohne Einheit -> **Balken oder Einheit** | K | offen | B, Runde 15 |
+| M-0228 | TX-24 | Shop | „16 » 19 Zieh-Weite“ ohne Einheit -> **Balken oder Einheit** | K | behoben | B, „Meter Zieh-Weite“, hd_1080, Runde 15 |
 | M-0229 | TX-29 | Team-Ziel-Tafel | Vom Start aus nicht lesbar -> **größere Schrift** | K | offen | B, Runde 15 |
-| M-0230 | FE-19 | PC 1920×1080 | Anzeige und Fenster wirken winzig -> **mitwachsen** | M | offen | B, Simulation hd_1080 |
+| M-0230 | FE-19 | PC 1920×1080 | Anzeige und Fenster wirken winzig -> **mitwachsen** | M | in Arbeit | B, Fenster wachsen jetzt (hd_1080); Geld-Feld, Titan-Balken und Zielzeile noch klein |
 | M-0231 | FE-03 | Shop | B öffnet, schließt aber nicht -> **B schließt** | K | behoben | B, Runde 15 |
 | M-0232 | ST-48 | Abzeichen | „Titan besiegt“ auch beim Entkommen -> **nur bei Sieg** | S | behoben | B, Konsole nach Ablauf ohne Abzeichen |
 | M-0233 | TX-18 | Shop MAX | Tasche 2700, Anzeige 2970 -> **dieselbe Zahl** | M | behoben | B, Runde 15 |
@@ -238,18 +238,21 @@ Beweisstufen A–E siehe Skill. Nummern werden nie neu vergeben.
 | M-0236 | FE-12 | Shop MAX | Tempo zeigt nackte „39“ -> **Gewinn in Prozent** | K | behoben | B, Shop MAX: „+144%“ |
 | M-0237 | ST-30 | Code-Feld | Einlösen bei leerem Feld tut nichts -> **Feld wird aktiv** | K | behoben | B, Fokus gemessen |
 | M-0238 | TX-20 | Dock-Hinweis | „HANGAR TIER 4“, Wort unbekannt -> **„DOCK STUFE 4“** | M | gebaut-ungeprüft | D |
-| M-0239 | FE-22 | Geschenk | „Morgen wieder“ ohne Restzeit -> **Uhr zeigen** | K | offen | B, Runde 15 |
-| M-0240 | FE-16 | Aufgaben Woche | „Noch 7 Tage“ und Bild wirken verrutscht -> **mittig anordnen** | K | offen | B, Simulation |
+| M-0239 | FE-22 | Geschenk | „Morgen wieder“ ohne Restzeit -> **Uhr zeigen** | K | behoben | B, „Neues Geschenk in 10 Std“, Runde 15 |
+| M-0240 | FE-16 | Aufgaben Woche | „Noch 7 Tage“ und Bild wirken verrutscht -> **mittig anordnen** | K | behoben | B, Zeit links, Bild rechts, hd_1080, Runde 15 |
 | M-0241 | ST-54 | Schneide-Regeln | Daten gegangener Spieler bleiben liegen -> **beim Verlassen löschen** | M | gebaut-ungeprüft | D, Code-Frage, CutRulesService |
 | M-0242 | FE-29 | Event-Banner Handy | Abgeschnitten, Geld-Feld liegt darauf -> **schmal, zweizeilig** | S | behoben | B, Simulation |
 | M-0243 | TX-04 | Englisch, Event | Event-Name und Untertitel blieben deutsch -> **übersetzt** | K | gebaut-ungeprüft | D |
 | M-0244 | EM-23 | Schneide-Knopf | „Näher ran“ verschwindet nach 1 Sekunde, Halten bleibt dann stumm -> **steht, solange man drückt** | S | behoben | B, neuer Spieler am Start |
 | M-0245 | FE-29 | Meldungen Handy | Schild-Warnung und Goldregen liegen übereinander und auf der Geldkarte -> **untereinander und schmaler** | S | gebaut-ungeprüft | C, Meldungen per Testskript ausgelöst |
 | M-0246 | HUD-03 | Hinter dem Titan | Kamera steckt im Titan, Figur und Weg kaum zu sehen -> **Titan durchsichtig, wenn er die Sicht verdeckt** | S | gebaut-ungeprüft | C, Figur per Testskript hinter den Titan gestellt: Figur und Weg sichtbar |
-| M-0247 | TX-02 | Schneiden | „+24% KRAFT · ÜBERHITZT!“ versteht ein Kind nicht -> **ein Bild oder ein Wort** | M | offen | B, neuer Spieler |
-| M-0248 | HUD-03 | Schneiden Handy | „AB! $36“ und Serien-Balken liegen über dem Bonus-Feld -> **tiefer und kleiner** | M | offen | B, neuer Spieler |
+| M-0247 | TX-02 | Schneiden | „+24% KRAFT · ÜBERHITZT!“ versteht ein Kind nicht -> **ein Bild oder ein Wort** | M | gebaut-ungeprüft | B für „STÄRKER“; „ZU HEISS!“ noch nicht ausgelöst |
+| M-0248 | HUD-03 | Schneiden Handy | „AB! $36“ und Serien-Balken liegen über dem Bonus-Feld -> **tiefer und kleiner** | M | offen | B: Serien-Zahl liegt frei; „AB! $43“ liegt noch auf dem Bonus-Feld |
 | M-0249 | FE-29 | Goldregen | „+Goldzahnrad“ steht riesig vor der Figur -> **klein über der Geldkarte** | K | gebaut-ungeprüft | D, kleiner und nie über Fenstern |
 | M-0250 | FE-29 | Shop offen | „VERKAUFT!“ und „+Teil“ liegen über dem Fenster -> **nicht über Fenster legen** | M | behoben | B, Shop nach dem Schneiden |
 | M-0251 | FE-29 | Shop offen | Serien-Zahl und Hitze-Balken liegen quer über den Karten -> **bei offenem Fenster weg** | S | behoben | B, Shop direkt nach dem Schneiden |
 | M-0252 | TX-06 | Meldung | „Im Bazaar-Terminal abholen!“, das es nicht gibt -> **Meldung abschalten** | S | gebaut-ungeprüft | D, ContractService |
 | M-0253 | ST-07 | Test-Befehl | /resetprofile setzt den Magnet nicht zurück -> **auch Magnet** | K | gebaut-ungeprüft | D, nur für Tests |
+| M-0254 | FE-19 | Geschenk | Das Häkchen am abgeholten Tag ist winzig und blass -> **großes Häkchen** | K | offen | B, hd_1080 |
+| M-0255 | TX-02 | Geschenk Tag 7 | „Titan-Kern“: was man damit macht, steht nirgends -> **ein Satz oder Geld-Wert** | K | offen | B, hd_1080 |
+| M-0256 | FE-03 | Aufgaben | „noch nicht“ steht wie ein Knopf da, tut aber nichts -> **als Fortschritt zeigen, nicht als Knopf** | K | offen | B, hd_1080 |

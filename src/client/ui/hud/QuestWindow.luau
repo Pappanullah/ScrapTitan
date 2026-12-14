@@ -93,6 +93,11 @@ function QuestWindow.create(parent: Instance)
 	weekHead.Position = UDim2.fromOffset(8, 8)
 	weekHead.Size = UDim2.new(1, -16, 0, 52)
 	ShopIcons.draw(weekHead, "Scav_CritChance", -2)
+	-- Bild rechts, damit es die Restzeit links nicht bedraengt
+	local weekIcon = weekHead:FindFirstChild("Icon")
+	if weekIcon and weekIcon:IsA("GuiObject") then
+		weekIcon.Position = UDim2.new(1, -44, 0, -2)
+	end
 	WindowKit.label(weekCard, weekDef.displayName, 24, 66, 28)
 	local weekProgress = WindowKit.label(weekCard, "", 24, 96, 28)
 	WindowKit.label(
@@ -110,8 +115,9 @@ function QuestWindow.create(parent: Instance)
 	weekFill.Size = UDim2.fromScale(0, 1)
 	weekFill.ZIndex = weekTrack.ZIndex + 1
 	local weekLeft = WindowKit.label(weekHead, "", 20, 14, 24)
-	weekLeft.Position = UDim2.fromOffset(8, 14)
-	weekLeft.Size = UDim2.new(0.35, 0, 0, 24)
+	weekLeft.Position = UDim2.fromOffset(16, 14)
+	weekLeft.Size = UDim2.new(0.6, 0, 0, 24)
+	weekLeft.TextXAlignment = Enum.TextXAlignment.Left
 	local weekButton = WindowKit.button(weekCard, "", UiTheme.COLORS.BG_ELEVATED)
 	weekButton.Position = UDim2.new(0.2, 0, 1, -54)
 	weekButton.Size = UDim2.new(0.6, 0, 0, 50)

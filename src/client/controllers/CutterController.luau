@@ -517,7 +517,7 @@ function CutterController.init(): ()
 				_heat = 100
 				_jamUntil = now + JAM_DURATION
 				_flashUntil = now + JAM_DURATION
-				_flashText = "ÜBERHITZT!"
+				_flashText = "ZU HEISS!"
 				_flashColor = Color3.fromRGB(255, 65, 65)
 			end
 		else
