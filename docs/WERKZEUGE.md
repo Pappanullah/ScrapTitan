@@ -102,7 +102,7 @@ Quelle: https://create.roblox.com/docs/production/publishing/kids-and-select
 
 | Nr. | Was | Quelle | Größe | Kosten | Rechte | Nutzen |
 |---|---|---|---|---|---|---|
-| 1 | Blender-Verbindung aktualisieren (2.3 → 2.7) | `uvx mcp-for-blender update` | klein (Größe nicht angegeben) | 0 | ändert das Blender-Zusatzmodul und den Server | behebt die Versions-Warnung |
+| 1 | Blender einmal schließen und neu öffnen (Zusatz liegt schon neu auf der Platte, Blender nutzt noch den alten) | dein Klick | 0 | 0 | keine | beendet die Versions-Warnung |
 | 2 | (optional) Häkchen „Poly Haven“ in Blender | Blender-Seitenleiste | 0 bis Nutzung | 0 | lädt dann CC0-Dateien | Himmel und Texturen |
 
 ## Fristen von Roblox
