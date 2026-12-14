@@ -1440,8 +1440,8 @@ do
 	if not _fileHas("src/server/services/CatapultService.luau", "_arcClear") then
 		table.insert(problems, "CatapultService: Bogen-Verifikation fehlt")
 	end
-	if not _fileHas("src/client/ui/SettingsModal.luau", "ReducedMotion") then
-		table.insert(problems, "SettingsModal: Reduced-Motion-Schalter fehlt")
+	if not _fileHas("src/client/ui/hud/SettingsWindow.luau", "ReducedMotion") then
+		table.insert(problems, "SettingsWindow: Reduced-Motion-Schalter fehlt")
 	end
 	if not _fileHas("src/client/ui/ChipStack.luau", "TitanWindowChip") then
 		table.insert(problems, "ChipStack: TitanWindowChip fehlt")
