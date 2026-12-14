@@ -242,6 +242,18 @@ DRAW.More = function(box: Frame)
 end
 
 --- Zeichnet das Bild mittig oben in die Karte. false, wenn es keins gibt.
+DRAW.GiftCoin = function(box: Frame)
+	_coin(box, 30, 28, 44)
+end
+DRAW.GiftCoins = function(box: Frame)
+	_coin(box, 18, 34, 32)
+	_coin(box, 42, 34, 32)
+	_coin(box, 30, 20, 36)
+end
+DRAW.GiftCore = function(box: Frame)
+	_star(box, 30, 28, 50, YELLOW)
+end
+
 function ShopIcons.draw(parent: GuiObject, id: string, y: number): boolean
 	local draw = DRAW[id]
 	if not draw then

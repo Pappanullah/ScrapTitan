@@ -547,6 +547,7 @@ function PlayerDataService.sync(player: Player): ()
 		unlockedSkills = table.clone(session.profile.unlockedSkills),
 		onboardingStep = session.profile.onboardingStep or 0,
 		unlocks = Unlocks.compute(session.profile),
+		salesCount = session.profile.salesCount,
 		tutorialRewardClaimed = session.profile.tutorialRewardClaimed == true,
 		dailyStreak = 0,
 		dailyCanClaim = false,

@@ -159,7 +159,8 @@ function IndexWindow.create(parent: Instance, entries: { Entry })
 	scroll.Parent = body
 
 	local grid = Instance.new("UIGridLayout")
-	grid.CellSize = UDim2.new(0.25, -12, 0, 92)
+	-- 80 hoch: die dritte Reihe schaut unten hervor, man sieht, dass es weitergeht
+	grid.CellSize = UDim2.new(0.25, -12, 0, 80)
 	grid.CellPadding = UDim2.fromOffset(10, 10)
 	grid.SortOrder = Enum.SortOrder.LayoutOrder
 	grid.Parent = scroll
@@ -194,7 +195,7 @@ function IndexWindow.create(parent: Instance, entries: { Entry })
 			card.LayoutOrder = if has then order else 1000 + order
 			WindowKit.outline(card)
 			_icon(card, entry, has)
-			WindowKit.label(card, if has then entry.name else "Noch offen", 15, 54, 38)
+			WindowKit.label(card, if has then entry.name else "Noch offen", 15, 48, 32)
 		end
 
 		local goal = ""

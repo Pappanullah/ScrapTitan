@@ -215,7 +215,26 @@ local function _buildFunnel(island: Folder, onSellTouch: (BasePart) -> ()): ()
 end
 
 local function _placeSpawn(island: Folder): ()
-	Kit.disc(island, "SpawnPadRing", 7, 0.3, SPAWN, TOP + 0.2, METAL)
+	-- bunte Startplatte aus Ringen statt einer blassen Scheibe
+	for i, ring in
+		{
+			{ 8, Color3.fromRGB(44, 52, 82) },
+			{ 7.2, Color3.fromRGB(255, 208, 56) },
+			{ 5.8, Color3.fromRGB(62, 146, 255) },
+			{ 2.6, Color3.fromRGB(255, 255, 255) },
+			{ 1.6, Color3.fromRGB(255, 122, 48) },
+		}
+	do
+		Kit.disc(
+			island,
+			"SpawnPadRing",
+			ring[1] :: number,
+			0.3,
+			SPAWN,
+			TOP + 0.2 + i * 0.02,
+			ring[2] :: Color3
+		)
+	end
 	local spawnLocation = Workspace:FindFirstChild("SpawnLocation")
 	if spawnLocation and spawnLocation:IsA("SpawnLocation") then
 		local pos = SPAWN + Vector3.new(0, 0.6, 0)

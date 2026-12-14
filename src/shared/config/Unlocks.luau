@@ -58,14 +58,25 @@ local function _hasRare(index: { [string]: boolean }): boolean
 	return false
 end
 
+-- Verkaeufe bis zur Freischaltung; die Kachel zeigt, wie viele noch fehlen
+Unlocks.SALES_NEEDED = { Quests = 2, Drone = 3, Style = 5 }
+
+function Unlocks.hint(id: string, sales: number): string
+	local needed = (Unlocks.SALES_NEEDED :: { [string]: number })[id]
+	if needed and sales < needed then
+		return string.format("noch %dx verkaufen", needed - sales)
+	end
+	return (Unlocks.HINTS :: { [string]: string })[id]
+end
+
 function Unlocks.compute(progress: Progress): { [string]: boolean }
 	local sales = progress.salesCount
 	local titans = progress.titanCount
 	return {
 		More = sales >= 1,
-		Quests = sales >= 2,
-		Drone = sales >= 3,
-		Style = sales >= 5,
+		Quests = sales >= Unlocks.SALES_NEEDED.Quests,
+		Drone = sales >= Unlocks.SALES_NEEDED.Drone,
+		Style = sales >= Unlocks.SALES_NEEDED.Style,
 		Catapult = titans >= 1,
 		Skills = titans >= 1,
 		-- Rueckfall, falls lange nichts Seltenes faellt

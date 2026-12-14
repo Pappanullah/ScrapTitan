@@ -4,14 +4,14 @@
 
 | Vorgabe | Soll | Ist |
 |---|---|---|
-| Neue Mängel | 60 | 30 |
-| Behoben (Stufe B) | 30 | 15 |
+| Neue Mängel | 60 | 32 |
+| Behoben (Stufe B) | 30 | 20 |
 | Davon schwer/Blocker | 10 | 7 |
 | Wow oder Neubau | Neubau | 0 |
 | Bereiche | 5 | 5 (Spielgefühl, Verständlichkeit, Oberfläche, Wirtschaft, Modelle) |
 | Kataloge | 6 | 0 |
 | Eigene Ideen | 5 | 0 |
-| Neue Aufgaben/Mängel | 50 | 30 |
+| Neue Aufgaben/Mängel | 50 | 33 |
 
 ## Neuling gespielt
 Frischer Test-Speicher, Handy-Simulation iPhone 13 (teils PC, weil die Simulation beim Neustart wegfiel), gelaufen und gedrückt wie ein Spieler.

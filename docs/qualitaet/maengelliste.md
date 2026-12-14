@@ -17,7 +17,7 @@ Beweisstufen A–E siehe Skill. Nummern werden nie neu vergeben.
 | M-0011 | HUD-33 | Handy, Geldkarte und Balken | Taschentext am Handy etwa 10 Pixel hoch -> **mindestens 14** | S | behoben | B, 14 px, Runde 1 |
 | M-0012 | MO-01 | Gießerei | Glutbrocken sind nackte gelbe Würfel -> **Brocken mit Form und Glut** | S | behoben | B, Fels mit Kristallen, Runde 1 |
 | M-0013 | KN-52 | Skills, Neustart | Knopf „Skills zurück $750“ direkt unter Neustart, Bestätigung nicht geprüft -> **Nachfrage** | S | widerlegt | D, WindowKit.confirmClick fragt nach, Runde 1 |
-| M-0014 | KN-13 | Mehr-Fenster | Gesperrte Kacheln ohne Schloss, nur dunkler -> **Schloss-Bild und Fortschritt** | M | in Arbeit | B, Schloss da, Fortschrittszahl fehlt, Runde 1 |
+| M-0014 | KN-13 | Mehr-Fenster | Gesperrte Kacheln ohne Schloss, nur dunkler -> **Schloss-Bild und Fortschritt** | M | behoben | B, Schloss und "noch 4x verkaufen" in der Handy-Simulation gesehen, Runde 15 |
 | M-0015 | KN-41 | Mehr-Fenster | Antippen einer gesperrten Kachel wackelt nur, keine Antwort -> **Erklärung mit Ton** | M | behoben | B, „Noch zu!“ mit Ton, Runde 1 |
 | M-0016 | KN-14 | Skills | „1 Punkt“ sieht bei 0 Punkten antippbar aus -> **gesperrter Zustand** | M | behoben | B, Fenster Skills, Runde 1 |
 | M-0017 | KN-38 | Skills | „später“ sagt nicht, was fehlt -> **„erst Flinke Säge“** | M | behoben | B, Fenster Skills, Runde 1 |
@@ -64,7 +64,7 @@ Beweisstufen A–E siehe Skill. Nummern werden nie neu vergeben.
 | M-0058 | EF-28 | Schneiden | Gelber Strahl kommt von außerhalb des Bildes, nicht sichtbar vom Werkzeug -> **beginnt am Werkzeug** | M | in Arbeit | Runde 5: 497-m-Wegweiser auf 150 Studs begrenzt; rote und gelbe Linien beim Schneiden noch offen |
 | M-0059 | GR-07 | Verkaufsstand | Grellweiße Leuchtflecken an Lampen und Dach -> **Leuchten dämpfen** | M | behoben | Runde 5 geprüft B: Lampen glatt, Dach dunkler |
 | M-0060 | GR-07 | Verkaufsstand | Verkaufswanne leuchtet grün-cyan, Figur geht darin unter -> **matter** | M | behoben | Runde 5 geprüft B: Wanne dunkler |
-| M-0061 | WE-30 | Verkaufsstand | Kamera hängt im Dach und in den Pfosten -> **Dach höher, Pfosten durchsichtig** | M | offen | B, Runde 1 |
+| M-0061 | WE-30 | Verkaufsstand | Kamera hängt im Dach und in den Pfosten -> **Dach höher, Pfosten durchsichtig** | M | behoben | B, in den Stand gelaufen, Kamera frei; Pfosten nicht mehr fest, Runde 15 |
 | M-0062 | TX-29 | Schrotthafen | Ortsschild „Hafenkran“ wird vom Laternenpfahl zerschnitten -> **Schild vor den Pfahl** | M | behoben | B, Runde 2 geprüft B |
 | M-0063 | EM-42 | Nach erstem Verkauf | „KAUF EIN UPGRADE IM SHOP“ ohne Pfeil auf den SHOP-Knopf -> **Knopf blinkt mit Pfeil** | M | behoben | B, „HIER!“-Blase statt Pfeil, Runde 1 |
 | M-0064 | HUD-24 | HUD | Vier verschiedene Feldstile (Geld, Ziel, Geschenk, Hitze) -> **ein Stil** | M | offen | B, Runde 1 |
@@ -89,7 +89,7 @@ Beweisstufen A–E siehe Skill. Nummern werden nie neu vergeben.
 | M-0083 | MO-27 | Gießerei | Große flache Scheiben mit Loch, unklar was sie sind -> **erkennbares Ding** | K | behoben | B, entfernt, Runde 1 |
 | M-0084 | MO-03 | Himmel und Schlote | Wolken und Rauch sind gestapelte weiße Kugeln -> **weiche Formen** | K | offen | B, Runde 1 |
 | M-0085 | TX-29 | Docks | „FREI“ und Spielernamen aus Entfernung unlesbar -> **größere Schilder mit Bild** | K | offen | B, Runde 1 |
-| M-0086 | MO-02 | Start | Startplatz ist eine blasse durchsichtige Scheibe -> **gestaltete Plattform** | K | offen | B, Runde 1 |
+| M-0086 | MO-02 | Start | Startplatz ist eine blasse durchsichtige Scheibe -> **gestaltete Plattform** | K | behoben | B, bunte Ringplatte im Spiel gesehen, Runde 15 |
 | M-0087 | MO-27 | Leuchtturm | Schräger Balken oben sieht wie ein kaputtes Rotorblatt aus -> **Lichtkegel** | K | behoben | B, Runde 2 geprüft B |
 | M-0088 | GR-09 | Horizont | Harte Kante zwischen Himmel und Ferne, unten nur flaches Blau -> **Dunst und Wolkenmeer** | K | offen | B, Runde 1 |
 | M-0089 | WE-42 | Himmel | Dunkle Seilbahn-Linie endet für das Auge im Nichts -> **sichtbare Masten** | K | offen | B, Runde 1 |
@@ -165,9 +165,9 @@ Beweisstufen A–E siehe Skill. Nummern werden nie neu vergeben.
 | M-0159 | TI-01 | Erster Schnitt | Ein Teil braucht rund 3 s Halten ohne sichtbare Lebensanzeige am Teil -> **Balken am Ziel** | M | offen | Balken mit Name am Teil am PC gesehen (B), Handy ungeprüft; Runde 15 |
 | M-0160 | FE-24 | Sammlung, Reiter TEILE | Teile der Rost-Krake (erster Titan) standen nicht im Album, nur Teile eines alten Roboters -> **16 Krakenteile mit eigener Form** | S | behoben | B, Handy-Simulation: Fangarm-Kacheln farbig, Runde 15 |
 | M-0161 | WI-19 | Sammlung, Kopfzeile | „x / 18 gefunden“ und Bonus-Schwellen anders als beim Server (16) -> **gleich zählen** | S | behoben | B, „12 gefunden · noch 4 bis +50%“, Runde 15 |
-| M-0162 | FE-07 | Sammlung | Kein Hinweis, dass man scrollen kann; die Liste endet an der Fensterkante -> **halbe Reihe sichtbar oder Pfeil** | K | offen | C, Runde 15 |
+| M-0162 | FE-07 | Sammlung | Kein Hinweis, dass man scrollen kann; die Liste endet an der Fensterkante -> **halbe Reihe sichtbar oder Pfeil** | K | behoben | B, dritte Reihe schaut unten hervor (Handy-Simulation), Runde 15 |
 | M-0163 | FE-02 | Mehr-Fenster, Handy | Fenster reicht bis zur unteren Bildkante, Rand abgeschnitten -> **Abstand unten** | K | offen | C, Runde 15 |
-| M-0164 | TX-01 | Geschenk | „Tag 7 ★ Kern“ erklärt nicht, was man bekommt; Tage ohne Bild -> **Bild je Belohnung** | M | offen | C, Runde 15 |
+| M-0164 | TX-01 | Geschenk | „Tag 7 ★ Kern“ erklärt nicht, was man bekommt; Tage ohne Bild -> **Bild je Belohnung** | M | behoben | B, Bild je Tag und "Titan-Kern" (Handy-Simulation), Runde 15 |
 | M-0165 | TX-01 | Schneiden, Hitze-Anzeige | „GOLD = +30%“ versteht kein Kind -> **sagen, was zu tun ist** | M | gebaut-ungeprüft | D, CutFeelV2: „TRIFF DAS GOLD!“ / „SUPER! +30%“, Runde 15 |
 | M-0166 | TX-01 | Schneiden, Serien-Anzeige | „+2% KRAFT“ ist eine Zahl ohne Bedeutung -> **erst ab 10 % nennen, davor „SERIE!“** | K | gebaut-ungeprüft | D, CutFeelV2, Runde 15 |
 | M-0167 | MO-01 | Wiese, bunte Bäume | Rosa und orange Bäume sahen aus wie Kristallklötze -> **Baum mit Ästen und Blätterbüscheln** | M | behoben | B, r15 Vorher/Nachher Hügel, Runde 15 |
@@ -176,3 +176,6 @@ Beweisstufen A–E siehe Skill. Nummern werden nie neu vergeben.
 | M-0170 | KN-02 | Handy 667×375: Fenster-X (45), Sammlung-Reiter (43), Sprache (34), Schalter-Zeilen (46), Kauf-Feld (44) | Fenster werden auf 81–90 % verkleinert, Knöpfe fallen unter 48 Pixel -> **alle mindestens 48** | S | behoben | B, Messskript und Bild in der Handy-Simulation: X 51, Sprache 48, Zeilen 48, Kauf-Feld 48; Runde 15 |
 | M-0171 | KN-03 | Optionen am kleinen Handy | Zeilen als Trefferflächen nur 2 Pixel auseinander -> **8 Pixel oder nur der Schalter als Fläche** | K | offen | B, Messskript, Runde 15 |
 | M-0172 | FE-23 | Optionen | Neun gleichrangige Zeilen auf einmal -> **höchstens sieben oder zwei Gruppen** | K | offen | B, Runde 15 |
+| M-0173 | WE-12 | Startplatz | Unter der Zielscheibe ragt eine weiße rechteckige Wegplatte hervor -> **Weg endet rund oder hat Wegfarbe** | K | offen | B, Runde 15 |
+| M-0174 | SY-02 | Geschenk Tag 7 | Der Titan-Kern sieht wie eine gelbe Blume aus -> **eigenes Kern-Bild** | K | offen | B, Runde 15 |
+| M-0175 | WE-20 | Verkaufsstand | Man läuft durch die vier dünnen Pfosten hindurch -> **fest, aber von der Kamera ignoriert** | K | offen | D, HubBuilder.luau, Runde 15 |

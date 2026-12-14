@@ -62,11 +62,12 @@ local MENU_ITEMS = {
 
 -- kommt mit jedem Spielstand vom Server
 local _unlocks: { [string]: boolean } = {}
+local _sales = 0
 
 local function _lockedBy(window: string): string?
 	local id = if window == "Catapult" then "Catapult" else Unlocks.WINDOWS[window]
 	if id and not _unlocks[id] then
-		return Unlocks.HINTS[id]
+		return Unlocks.hint(id, _sales)
 	end
 	return nil
 end
@@ -385,6 +386,7 @@ local function _buildMenus(screenGui: ScreenGui, openWindow: (string) -> ()): ()
 	end
 	Remotes.get("StateSync").OnClientEvent:Connect(function(payload: Remotes.PlayerStatePayload)
 		_unlocks = payload.unlocks or {}
+		_sales = payload.salesCount or 0
 		moreBtn.Visible = _unlocks.More == true
 		for _, item in MENU_ITEMS do
 			local tile = more.body:FindFirstChild("Menu_" .. item.id) :: TextButton

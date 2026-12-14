@@ -50,6 +50,7 @@ export type PlayerStatePayload = {
 	unlockedSkills: { [string]: boolean },
 	onboardingStep: number,
 	unlocks: { [string]: boolean },
+	salesCount: number?,
 	tutorialRewardClaimed: boolean,
 	dailyStreak: number,
 	dailyCanClaim: boolean,

@@ -12,6 +12,7 @@ local FeatureFlags = require(Shared:WaitForChild("config"):WaitForChild("Feature
 local ui = script.Parent.Parent
 local UiTheme = require(ui:WaitForChild("UiTheme"))
 local WindowKit = require(script.Parent:WaitForChild("WindowKit"))
+local ShopIcons = require(script.Parent:WaitForChild("ShopIcons"))
 
 local DailyWindow = {}
 
@@ -21,7 +22,7 @@ local function _reward(def: DailyRewardConfig.DailyRewardDef): string
 	elseif def.kind == "FreeSpins" then
 		return tostring(def.amount) .. "x Kiste"
 	end
-	return "★ Kern"
+	return "Titan-Kern"
 end
 
 function DailyWindow.create(parent: Instance, openCrate: () -> ())
@@ -42,9 +43,21 @@ function DailyWindow.create(parent: Instance, openCrate: () -> ())
 		card.Position = UDim2.new(column * 0.25, if row == 0 then 4 else 84, 0, 4 + row * 104)
 		card.Size = UDim2.new(0.25, -8, 0, 96)
 		WindowKit.outline(card)
-		WindowKit.label(card, "Tag " .. tostring(day), 17, 6, 20)
-		WindowKit.label(card, _reward(def), 26, 30, 34).TextStrokeTransparency = 0.2
-		cards[day] = { card = card, state = WindowKit.label(card, "", 17, 70, 20) }
+		WindowKit.label(card, "Tag " .. tostring(day), 17, 2, 18)
+		-- Bild zur Belohnung: eine Muenze, ein Stapel oder ein Stern fuer den Kern
+		local icon = if def.kind ~= "Cash"
+			then "GiftCore"
+			elseif def.amount >= 600 then "GiftCoins"
+			else "GiftCoin"
+		ShopIcons.draw(card, icon, 20)
+		local picture = card:FindFirstChild("Icon")
+		if picture then
+			local shrink = Instance.new("UIScale")
+			shrink.Scale = 0.65
+			shrink.Parent = picture
+		end
+		WindowKit.label(card, _reward(def), 22, 56, 22).TextStrokeTransparency = 0.2
+		cards[day] = { card = card, state = WindowKit.label(card, "", 15, 77, 18) }
 	end
 
 	local claim = WindowKit.button(body, "", UiTheme.COLORS.ACCENT_SUCCESS)
