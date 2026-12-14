@@ -1,70 +1,118 @@
 # Werkzeuge für SCRAP TITAN
 
-Stand: 13.12.2026, Runde 1 der Werkzeug-Offensive.
-Bewertet wird nur, was nachgesehen wurde. „Ungeprüft“ heißt: nicht darauf verlassen.
+Stand: 14.12.2026 (Auftrag „Andere Liga“, Phase 2). Ersetzt die Liste vom 13.12.
+„Beweis“ nennt, was wirklich ausgeführt wurde. „–“ heißt: nicht getestet, nicht darauf verlassen.
+Spalten: Nutzen 1–10 · Kosten · Lizenz · Risiko · Entscheidung.
 
-## 1. Haben wir – nutzen wir – nutzen wir schlecht – fehlt
+## a) Claude selbst
 
-| Werkzeug | Wofür | Stand | Befund |
-|---|---|---|---|
-| Rojo 7.6.1, Rokit 1.2.0 | Code nach Studio, Werkzeugversionen | genutzt | in Ordnung |
-| Selene 0.30.1, StyLua 2.4.1 | Fehlersuche, Format | genutzt | Format war in 35 Dateien uneinheitlich, behoben |
-| Lune 0.11.2 + `tools/release_gate.ps1` | 25 Prüfungen vor jedem Sichern | genutzt | in Ordnung |
-| GitHub-Prüfung `.github/workflows/ci.yml` | prüft jeden Stand auf main | **war defekt** | 229 rote Läufe, repariert; erster grüner Lauf 233 (Rokit über `CompeyDev/setup-rokit`, fest auf geprüfte Version) |
-| Wally 0.3.2 | Zusatzpakete | schlecht | TopbarPlus, Cmdr, Signal, Zone werden vom Spiel nicht benutzt |
-| darklua, luau-lsp, wally-package-types | Code verdichten, Typen | nicht benutzt | schaden nicht |
-| asphalt 2.0.2, rbxcloud 0.17.0 | Hochladen, Open Cloud | selten | Schlüssel nie anzeigen |
-| Claude-Hooks (nach Änderung, beim Beenden) | Format, Fehler, Tests | genutzt | in Ordnung |
-| Eigene Skills | endlos-ausbau, combat-juice, ui-polish, viral-loop | teils | die letzten drei selten benutzt |
-| Roblox-Studio-Verbindung (MCP) | bauen, testen, messen | genutzt | wichtigstes Werkzeug |
-| Blender 5.3 + Verbindung | 3D-Modelle | genutzt | fremde Bibliotheken und KI-Erzeuger aus |
-| Figma, Canva, Browser | Entwürfe, Nachsehen | kaum | für Vorschaubilder möglich |
-| ffmpeg 9.1, Python 3.12, Node 24 | Video, Skripte | genutzt | in Ordnung |
-| Studio-Plugins | – | nur Rojo | weitere nicht nötig |
-| Szenen-Analyse (eingebaut) | Dreiecke, Speicher, Lecks | **neu genutzt** | Titan 124.000, Hafen 119.000 von 388.000 Dreiecken |
-| StudioTestService (eingebaut) | Test mit mehreren Spielern | **neu genutzt** | `tools/studio/zweispieler.luau` |
-| Geräte-Simulator | Handy-Ansicht | genutzt | in Ordnung |
-| Netzwerk-Simulator (eingebaut) | langsames Netz | **neu genutzt** | bei 400 ms: Münzen reagierten erst nach 1 s, jetzt nach 0,09 s |
-| MicroProfiler | Ruckler | ungenutzt | braucht Studio im Vordergrund |
-| Analytics | Trichter, Geldflüsse | **verbessert** | vorher nur 10 von rund 35 Geldquellen erfasst |
-| ConfigService | Werte ändern ohne Neustart, A/B-Test | fehlt | Liste A |
-| Abzeichen | Sammeln, Wiederkommen | **neu genutzt** | 5 angelegt am 14.12.2026, 0 Robux; wirken nach dem Veröffentlichen |
-| Neue Audio-Schnittstelle, Input Action System | Ton, Eingaben | alt selbstgebaut | Umbau groß, kaum sichtbar |
+| Name | Quelle | Wofür hier | Genutzt | Nutzen | Kosten | Lizenz | Risiko | Entscheidung | Beweis |
+|---|---|---|---|---|---|---|---|---|---|
+| Datei-, Shell-, Suchwerkzeuge | Claude Code | bauen, prüfen, sichern | ja | 10 | Abo | Anthropic | Shell kann alles | nutzen | laufend |
+| Unteragenten (max. 3) | Claude Code | Recherche, Prüfung, Gegenkritik | teilweise | 8 | viel Verbrauch | – | falsche Behauptungen | nutzen, immer nachrechnen | 3 Prüfberichte, 1 Befund nachgerechnet |
+| Workflows (viele Agenten) | Claude Code | Massenprüfung | nein | 3 | sehr viel Verbrauch | – | Kosten | weglassen (nicht erlaubt ohne deinen Wunsch) | – |
+| Skills endlos-ausbau, roblox-ui-polish, -combat-juice, -viral-loop | `.claude/skills` | wiederkehrende Arbeit | teilweise | 6 | 0 | eigen | teils veraltet | in Phase 4 erneuern, neue Skills bauen | Prüfbericht Phase 1 |
+| Skills design-kritik, Barrierefreiheit, frontend-design | Plugins (an) | Oberfläche beurteilen | nein | 6 | 0 | Anthropic | keins | in Phase 5/6 nutzen | installiert |
+| Plugin „figma“, „roblox-dev“ u. a. aus dem Katalog | Plugin-Katalog | zusätzliche Anleitungen | nein | 2 | 0 | fremd/Community | ungeprüfte Anweisungen | weglassen: Figma ist schon verbunden, eigene Skills genügen | Katalog durchsucht |
+| Hooks (nach Änderung, beim Beenden) | `.claude/settings.json` | Format, Fehler, Tests | ja | 8 | 0 | eigen | – | nutzen | Haken 1 war wirkungslos, repariert: schlechte Datei → Code 2 |
+| Berechtigungen | `.claude/settings.json` | was ohne Rückfrage läuft | ja | – | 0 | – | `Bash(powershell *)` erlaubt fast alles | **nur du** kannst das einschränken | gelesen |
+| Gedächtnis | Claude | Stand über Sitzungen | ja | 8 | 0 | – | veraltet schnell | nutzen | 7 Einträge |
+| Geplante Aufgaben | Desktop-App | Wiederholungen | nein | 2 | Verbrauch | – | läuft unbeaufsichtigt | weglassen | Liste leer |
+| Artifacts, Claude Docs, Diagramme | Claude | Berichte | nein | 3 | 0 | – | – | weglassen: Berichte liegen im Projekt | – |
+| Browser, Chrome, Bildschirmsteuerung | Claude | Roblox-Webseiten ansehen | teilweise | 5 | 0 | – | echtes Konto | nur lesen; Anmeldungen und Klicks mit Folgen bleiben bei dir | früher genutzt |
 
-## 2. Bewertung
+## b) Roblox Studio
 
-A) Sofort (kostenlos, sicher)
-- Geldflüsse vollständig messen — **erledigt**
-- Zwei-Spieler-Test — **erledigt**
-- GitHub-Prüfung reparieren — **erledigt**
-- Titan-Netze in Blender vereinfachen (weniger Dreiecke am Handy)
-- ConfigService für Münz- und Belohnungswerte
-- Netzwerk-Simulator: Münzen geprüft und verbessert — Kampf und Käufe noch offen
-- Fünf Vorschaubilder aus dem Spiel erzeugen (Ideen stehen in `LAUNCH_CHECKLIST.md`)
+| Name | Wofür hier | Genutzt | Nutzen | Kosten | Risiko | Entscheidung | Beweis |
+|---|---|---|---|---|---|---|---|
+| Studio-Verbindung (MCP) | bauen, spielen, Bilder, messen | ja | 10 | 0 | ändert die echte Datei | nutzen | Phase 1: 19 Bilder |
+| Geräte-Simulator | Handy klein/groß, Tablet | ja | 9 | 0 | zeigt Aussehen, nicht Leistung | nutzen | iphone_7, s25_ultra, ipad_10 |
+| Netzwerk-Simulator | langsames Netz | ja | 6 | 0 | – | nutzen (Phase 9) | früher gemessen |
+| MicroProfiler (LibMP) | Ruckler finden | ja | 8 | 0 | Aufnahme und Auswertung in einem Schritt trennt den Client | nutzen | früher gemessen |
+| Szenen-Analyse | Dreiecke, Speicher, Lecks | ja | 7 | 0 | – | nutzen | Titan 104.412 Dreiecke |
+| StudioTestService | Zwei-Spieler-Test | ja | 6 | 0 | – | nutzen | `tools/studio/zweispieler.luau` |
+| KI-Erzeuger (Mesh, Material, Textur, Animation, Szene) | schnelle Modelle und Texturen | nein | 5 | Roblox-Grenzen unbekannt | Stilbruch | erst ein Probestück in Phase 7 | – |
+| Creator Store | fremde Modelle und Töne | nein | 3 | 0 | **versteckte Schadskripte** | nur Töne/Bilder; Modelle nur nach Prüfung | – |
+| Plugins | Rojo | ja | 9 | 0 | fremde Plugins können Hintertüren haben | nur Rojo | Plugin-Ordner: nur Rojo |
+| Open Cloud | Bilder und Modelle hochladen | ja | 8 | frei bis Kontingent | Schlüssel | nur nach deinem Ja je Ladung | 39 Uploads |
+| UIShadow, Einzel-Ecken, bessere Verläufe, UI-Stile (voll veröffentlicht) | Oberfläche ohne Hochladen verschönern | nein | 9 | 0 | neu | **nutzen in Phase 5/6** | Ankündigungen (Quellen) |
+| UI-Partikel (veröffentlicht) | Belohnungen funkeln | nein | 7 | 0 | Leistung am Handy | Probe in Phase 6 | Ankündigung |
+| Neue Audio-Schnittstelle | Ton mit Schichten | nein (alt: `Sound`, 8 Stellen) | 6 | 0 | Umbau | Phase 7 prüfen | Roblox-Empfehlungsliste |
+| ConfigService | Werte live ändern, A/B-Test | nein | 7 | 0 | – | Phase 9/10 | – |
+| AnalyticsService | wo Spieler abspringen | ja | 8 | 0 | – | ergänzen (Trichter) | 22 Dateien |
+| Input Action System | Controller und Handy-Eingaben | nein | 5 | 0 | Umbau | Phase 9 | – |
+| Party-API, Freunde-Bestenliste | zusammen spielen | nein | 6 | 0 | – | Phase 8 | – |
+| UIBlur, AnimatedImage, neue Figur-Steuerung | – | nein | 3 | 0 | noch Beta | weglassen | Ankündigungen |
 
-B) Später (braucht Vorbereitung oder dein Ja)
-- Abzeichen: freigegeben; 5 pro Tag kostenlos. **erledigt** (Nummern in `src/shared/config/Badges.luau`)
-- Vorschaubild-Personalisierung: 2 bis 5 Bilder aktivieren (im Creator-Dashboard)
-- UIBlur (Studio-Beta): unscharfer Hintergrund hinter Fenstern
-- Ungenutzte Pakete entfernen
+## c) Design und Kunst
 
-C) Nein
-- Character Controller Library, High-Fidelity-Bewegung: Beta, Umbau des ganzen Spiels
-- Lute statt Lune: kein Gewinn für den Spieler
-- Netzwerk-Bibliotheken (Zap, Blink): kein gemessenes Netzproblem
-- Zusätzliche Plugins: ungeprüfte Plugins können Hintertüren enthalten, derzeit fehlt nichts
+| Name | Wofür hier | Genutzt | Nutzen | Kosten | Lizenz | Risiko | Entscheidung | Beweis |
+|---|---|---|---|---|---|---|---|---|
+| Figma (verbunden) | Design-System und jedes Fenster zuerst entwerfen | nein → ja | 9 | 0 (Team „student“, Sitz „View“) | eigene Inhalte | Lesen laut Figma nur wenige Male im Monat; Schreiben und Bilder im Schreibschritt gingen | **nutzen (Phase 5)** | Datei „SCRAP TITAN - Design-System“ angelegt, Test-Knopf mit Schrift Fredoka gezeichnet |
+| Canva (verbunden) | Spiel-Symbol, Vorschaubilder, Plakate | nein | 5 | frei mit Grenzen | Canva-Bedingungen: fertige Vorlagen-Elemente prüfen | fremde Elemente | Phase 10 | Verbindung antwortet |
+| Blender 5.3 + Verbindung | eigene 3D-Modelle | ja | 9 | 0 | GPL (Programm), Modelle eigen | Skripte laufen in Blender | nutzen; Zusatz veraltet (2.3, neu 2.7) | Szene mit 134 Netzen gelesen |
+| Poly Haven (in Blender) | Himmel, Texturen | nein | 4 | 0 | CC0 | – | optional, du müsstest ein Häkchen setzen | Status „off“ |
+| Sketchfab, Poly Pizza | fremde Modelle | nein | 2 | 0 | je Modell verschieden | Lizenz-Fehler, Stilbruch | weglassen | – |
+| KI-3D und Bild-Erzeuger in Blender | Modelle/Bilder aus Text | nein | 3 | **kostet Geld/Punkte** | unklar | Kosten | weglassen | Status „off“ |
+| Kenney (4 Pakete) | Deko | ja | 7 | 0 | CC0 | keins | nutzen | eingebaut |
 
-## 3. Fristen von Roblox
-- 12.01.2027: `Workspace.RejectCharacterDeletions` Stufe 3 — Textsuche: kein Gerät-Code löscht Figurteile
-- 21.01.2027: `GetProductInfoAsync` ohne `ProductId` bei Spielpässen — wir benutzen die Funktion nicht
+## d) Entwicklung
+
+| Name | Version | Wofür | Genutzt | Nutzen | Entscheidung | Beweis |
+|---|---|---|---|---|---|---|
+| Git / GitHub | 2.56.1 | Sicherung, Rückweg | ja | 10 | nutzen | Zweig und Markierung gesetzt |
+| GitHub Actions | `ci.yml` | prüft jeden Stand | ja | 7 | nutzen | früher repariert |
+| GitHub-Befehlszeile `gh` | fehlt | CI-Ergebnis lesen | nein | 3 | weglassen (Browser reicht) | `command -v` |
+| Rojo | 7.6.1 | Code ↔ Studio | ja | 10 | nutzen | läuft |
+| Rokit | 1.2.0 | Versionen | ja | 7 | nutzen | läuft |
+| Selene / StyLua | 0.30.1 / 2.4.1 | Fehler, Format | ja | 8 | nutzen | Haken-Test |
+| luau-lsp | 1.70.1 | **Typ-Prüfung** | **nein** | 8 | nutzen: in Phase 9 aufarbeiten und ins Gate | erster Lauf: 6 s, **1611 Meldungen**, Anteil echter Fehler ungeprüft |
+| Lune | 0.11.2 | 26 Prüfungen | ja | 8 | nutzen; prüft meist nur Texte, echte Verhaltens-Tests fehlen | 26/26 |
+| Wally | 0.3.2 | Fremdpakete | schlecht | 2 | 5 Pakete ungenutzt → Löschliste Phase 3 | Suche in src |
+| Darklua, wally-package-types | 0.19 / 1.7 | verdichten, Paket-Typen | nein | 1 | weglassen → Löschliste | – |
+| Asphalt | 2.0.2 | Bilder/Töne hochladen | selten | 5 | nur nach deinem Ja | 37 Kennungen in src |
+| rbxcloud | 0.17.0 | Staging-Stand | selten | 3 | behalten, nie veröffentlichen | Version |
+| ffmpeg, Python, Node | 9.1 / 3.12 / 24 | Video, Skripte | ja | 6 | nutzen | Version |
+
+## e) Wissen
+
+| Name | Wofür | Genutzt | Nutzen | Entscheidung | Beweis |
+|---|---|---|---|---|---|
+| Roblox-Doku (über Studio), Roblox-Skills, Empfehlungsliste | aktueller Stand statt Erinnerung | ja | 10 | vor jeder API-Arbeit nutzen | Liste vom 10.12.2026 und Kids-Seite gelesen |
+| Obsidian-Vault + Generator | Übersicht | teilweise | 4 | Phase 4: neu erzeugen oder entfernen (Generator überschreibt Handnotizen) | Prüfbericht |
+| Netz-Suche | Neuigkeiten | ja | 7 | nutzen | diese Liste |
+
+## f) Was es gibt und wir noch nicht haben
+- Keine neuen Programme nötig. Die größten Hebel sind **schon da und ungenutzt**: Figma, die neuen
+  UI-Funktionen von Roblox (Schatten, Verläufe, Stile, UI-Partikel), die Typ-Prüfung, ConfigService.
+- Netzwerk- und UI-Bibliotheken (Blink, ByteNet, Fusion, React-Lua): weggelassen. Großer Umbau,
+  für den Spieler unsichtbar, kein gemessenes Problem.
+
+## Was Claude nicht kann oder nur du darfst
+Veröffentlichen, Verkaufsartikel anlegen, bezahlen, Konto- und Ausweis-Prüfung, Passwörter,
+Creator-Dashboard-Schalter, echtes Handy testen, Ton hören.
+
+## Wichtig für die Veröffentlichung (Roblox-Regel, gelesen am 14.12.2026)
+Kinder unter 16 sehen ein Spiel erst, wenn: Konto ausweisgeprüft, 2-Faktor an, Fragebogen
+ausgefüllt (höchstens „Moderate“; für 5–8 Jahre „Mild“), dazu **Roblox Plus/Premium seit 2 Monaten
+oder eine einmalige, erstattbare Gebühr**, und **100 aktive Spieler ab 16 in 60 Tagen**.
+Quelle: https://create.roblox.com/docs/production/publishing/kids-and-select
+
+## Sammelliste: braucht dein Ja oder deinen Klick
+
+| Nr. | Was | Quelle | Größe | Kosten | Rechte | Nutzen |
+|---|---|---|---|---|---|---|
+| 1 | Blender-Verbindung aktualisieren (2.3 → 2.7) | `uvx mcp-for-blender update` | klein (Größe nicht angegeben) | 0 | ändert das Blender-Zusatzmodul und den Server | behebt die Versions-Warnung |
+| 2 | (optional) Häkchen „Poly Haven“ in Blender | Blender-Seitenleiste | 0 bis Nutzung | 0 | lädt dann CC0-Dateien | Himmel und Texturen |
+
+## Fristen von Roblox
+- 12.01.2027: `Workspace.RejectCharacterDeletions` Stufe 3 (kein Code bei uns löscht Figurteile; Textsuche)
+- 21.01.2027: `GetProductInfoAsync` ohne `ProductId` bei Spielpässen (benutzen wir nicht)
 
 ## Quellen
 - https://devforum.roblox.com/t/weekly-recap-december-7-december-11-2026/5027988
-- https://devforum.roblox.com/t/rdc26-what-we-announced/4865880
-- https://create.roblox.com/docs/production/publishing/badges.md
-- https://create.roblox.com/docs/production/publishing/thumbnails.md
-- https://create.roblox.com/docs/reference/engine/classes/StudioTestService.md
-
-## Angewendet am 14.12.2026
-
-- Blender: Titan (Rost-Krake) sparsamer gebaut und im Spiel eingetauscht. Gezählt im Studio: 155.720 → 104.412 Dreiecke (19 Modelle, 113 Netze, Größe und Lage höchstens 0,9 % anders). Probeschnitt: Spitze fällt, Beute kommt an. Handy-Bildrate nicht gemessen.
+- https://devforum.roblox.com/t/full-release-new-ui-capabilities-shadows-individual-corners/4636263
+- https://devforum.roblox.com/t/full-release-upgraded-ui-gradients/4846594
+- https://devforum.roblox.com/t/full-release-ui-styling-is-officially-released/4275082
+- https://developers.figma.com/docs/figma-mcp-server/rate-limits-access/
+- https://create.roblox.com/docs/production/publishing/kids-and-select
