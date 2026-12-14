@@ -290,7 +290,7 @@ local function _handleSocketPrompt(dock: DockSlot, socketIndex: number, player: 
 		if CrewService.areCrewmates(owner, player) then
 			PlayerDataService.sendToast(
 				player,
-				"Crew-Mitglieder können nicht bestohlen werden!",
+				"Dein Team kann man nicht bestehlen!",
 				Color3.fromRGB(110, 255, 145)
 			)
 			return

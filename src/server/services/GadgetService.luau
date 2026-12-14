@@ -343,7 +343,7 @@ function GadgetService.init(): ()
 				PlayerDataService.sendToast(
 					player,
 					string.format(
-						"%s Cooldown: %ds",
+						"%s: noch %ds warten",
 						GadgetConfig.GADGETS[typedId].displayName,
 						math.ceil(readyAt - now)
 					),

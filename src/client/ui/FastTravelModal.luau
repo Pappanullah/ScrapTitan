@@ -26,15 +26,15 @@ type DestinationDef = {
 local DESTINATIONS: { DestinationDef } = {
 	{
 		id = "SalvageCitadel",
-		title = "SALVAGE CITADEL",
+		title = "SCHROTTSTADT",
 		badge = "HUB",
-		hazard = "SICHERE BASIS // DOCKS & BAZAAR",
+		hazard = "SICHERE BASIS // DOCKS & MARKT",
 		accent = UiTheme.COLORS.ACCENT_CYAN,
 		unlockRebirths = 0,
 	},
 	{
 		id = "DeepPit",
-		title = "THE DEEP PIT",
+		title = "TITAN-GRUBE",
 		badge = "ARENA",
 		hazard = "TITAN-KAMPF & SÄURE-GRUBE",
 		accent = UiTheme.COLORS.ACCENT_GOLD,
@@ -42,7 +42,7 @@ local DESTINATIONS: { DestinationDef } = {
 	},
 	{
 		id = "RustCanyon",
-		title = "RUST CANYON",
+		title = "ROST-SCHLUCHT",
 		badge = "1.2x",
 		hazard = "ROST-SCHLUCHT & SCHROTT-STURZ",
 		accent = UiTheme.COLORS.ACCENT_AMBER,
@@ -50,7 +50,7 @@ local DESTINATIONS: { DestinationDef } = {
 	},
 	{
 		id = "MoltenFoundry",
-		title = "MOLTEN FOUNDRY",
+		title = "GLUT-GIESSEREI",
 		badge = "1.8x",
 		hazard = "SCHMELZTIEGEL & GLUTHITZE",
 		accent = Color3.fromRGB(255, 110, 48),
@@ -58,7 +58,7 @@ local DESTINATIONS: { DestinationDef } = {
 	},
 	{
 		id = "ReactorCore",
-		title = "REACTOR CORE",
+		title = "REAKTOR",
 		badge = "2.5x",
 		hazard = "HOCHSPANNUNG & PLASMA-BOGEN",
 		accent = Color3.fromRGB(64, 224, 255),
@@ -66,9 +66,9 @@ local DESTINATIONS: { DestinationDef } = {
 	},
 	{
 		id = "AbyssalGraveyard",
-		title = "ABYSSAL GRAVEYARD",
+		title = "TITAN-FRIEDHOF",
 		badge = "3.5x",
-		hazard = "ABGRUND & VOID-ANOMALIEN",
+		hazard = "ABGRUND & SCHWARZE LÖCHER",
 		accent = UiTheme.COLORS.ACCENT_MAGENTA,
 		unlockRebirths = 3,
 	},
@@ -117,7 +117,7 @@ function FastTravelModal.create(parent: Instance)
 		parent,
 		"⚡ SCHNELLREISE",
 		UiTheme.COLORS.ACCENT_CYAN,
-		UDim2.fromOffset(760, 422)
+		UDim2.fromOffset(760, UiTheme.phoneSize(422, 360))
 	)
 	local body = shell.body
 
@@ -146,12 +146,17 @@ function FastTravelModal.create(parent: Instance)
 	infoLabel.TextSize = 11
 	infoLabel.TextXAlignment = Enum.TextXAlignment.Left
 	infoLabel.TextColor3 = UiTheme.COLORS.TEXT_DIM
-	infoLabel.Text = "◆ WÄHLE EIN ZIEL — SCHNELLREISE PER [M] ÖFFNEN"
+	infoLabel.Text = "◆ WÄHLE EIN ZIEL"
 	infoLabel.TextTruncate = Enum.TextTruncate.AtEnd
 	infoLabel.ZIndex = 34
 	infoLabel.Parent = infoStrip
 
-	local gridFrame = Instance.new("Frame")
+	local gridFrame = Instance.new("ScrollingFrame")
+	gridFrame.BorderSizePixel = 0
+	gridFrame.ScrollBarThickness = 8
+	gridFrame.ScrollingDirection = Enum.ScrollingDirection.Y
+	gridFrame.CanvasSize = UDim2.fromScale(0, 0)
+	gridFrame.AutomaticCanvasSize = Enum.AutomaticSize.Y
 	gridFrame.Name = "DestinationsGrid"
 	gridFrame.Size = UDim2.new(1, 0, 1, -36)
 	gridFrame.Position = UDim2.fromOffset(0, 36)
@@ -160,7 +165,9 @@ function FastTravelModal.create(parent: Instance)
 	gridFrame.Parent = body
 
 	local gridLayout = Instance.new("UIGridLayout")
-	gridLayout.CellSize = UDim2.fromOffset(238, 154)
+	local cardH = UiTheme.phoneSize(154, 176)
+	local travelH = UiTheme.phoneSize(34, 58)
+	gridLayout.CellSize = UDim2.fromOffset(238, cardH)
 	gridLayout.CellPadding = UDim2.fromOffset(10, 10)
 	gridLayout.FillDirection = Enum.FillDirection.Horizontal
 	gridLayout.SortOrder = Enum.SortOrder.LayoutOrder
@@ -181,7 +188,7 @@ function FastTravelModal.create(parent: Instance)
 			gridFrame,
 			"ZoneCard_" .. dest.id,
 			dest.accent,
-			UDim2.fromOffset(238, 154)
+			UDim2.fromOffset(238, cardH)
 		)
 		card.LayoutOrder = idx
 		card.BackgroundColor3 = UiTheme.COLORS.BG_ELEVATED
@@ -266,10 +273,10 @@ function FastTravelModal.create(parent: Instance)
 			"⚡ REISEN",
 			dest.accent,
 			UiTheme.COLORS.BG_VOID,
-			UDim2.new(1, 0, 0, 34),
+			UDim2.new(1, 0, 0, travelH),
 			UiTheme.COLORS.TEXT_MAIN
 		)
-		travelBtn.Position = UDim2.new(0, 0, 1, -34)
+		travelBtn.Position = UDim2.new(0, 0, 1, -travelH)
 		travelBtn.TextSize = 13
 		travelBtn.ZIndex = 36
 
@@ -296,7 +303,7 @@ function FastTravelModal.create(parent: Instance)
 			infoLabel.TextColor3 = UiTheme.COLORS.ACCENT_AMBER
 			infoStroke.Color = UiTheme.COLORS.ACCENT_AMBER
 		else
-			infoLabel.Text = "◆ WÄHLE EIN ZIEL — SCHNELLREISE PER [M] ÖFFNEN"
+			infoLabel.Text = "◆ WÄHLE EIN ZIEL"
 			infoLabel.TextColor3 = UiTheme.COLORS.TEXT_DIM
 			infoStroke.Color = UiTheme.COLORS.ACCENT_CYAN
 		end

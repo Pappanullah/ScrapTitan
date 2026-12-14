@@ -210,13 +210,13 @@ function CrewService.init(): ()
 				_broadcastAll()
 				PlayerDataService.sendToast(
 					player,
-					"Crew gegründet (max. 3 Spieler)!",
+					"Team gegründet (höchstens 3 Spieler)!",
 					Color3.fromRGB(110, 255, 145)
 				)
 			elseif action == "Leave" then
 				_removeFromCrew(player)
 				_broadcastAll()
-				PlayerDataService.sendToast(player, "Crew verlassen.", Color3.fromRGB(255, 200, 90))
+				PlayerDataService.sendToast(player, "Team verlassen.", Color3.fromRGB(255, 200, 90))
 			elseif action == "Join" then
 				if not SecurityAudit.isValidFiniteNumber(arg, 1, nil) then
 					SecurityAudit.logViolation(player, "CrewAction", "InvalidLeaderId")
@@ -227,7 +227,7 @@ function CrewService.init(): ()
 				if not crew then
 					PlayerDataService.sendToast(
 						player,
-						"Crew existiert nicht mehr.",
+						"Dieses Team gibt es nicht mehr.",
 						Color3.fromRGB(255, 100, 100)
 					)
 					return
@@ -235,7 +235,7 @@ function CrewService.init(): ()
 				if #crew.members >= MAX_CREW_SIZE then
 					PlayerDataService.sendToast(
 						player,
-						"Crew ist bereits voll (3/3)!",
+						"Das Team ist voll (3/3)!",
 						Color3.fromRGB(255, 100, 100)
 					)
 					return
@@ -247,7 +247,7 @@ function CrewService.init(): ()
 				PlayerDataService.sendToast(
 					player,
 					string.format(
-						"Crew von %s beigetreten (+15%% Co-op Schnitt)!",
+						"Team von %s beigetreten (+15%% Schnittkraft)!",
 						crew.leader.DisplayName
 					),
 					Color3.fromRGB(110, 255, 145)

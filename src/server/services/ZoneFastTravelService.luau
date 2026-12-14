@@ -28,7 +28,7 @@ type DestinationDef = {
 local DESTINATIONS: { DestinationDef } = {
 	{
 		id = "SalvageCitadel",
-		title = "SALVAGE CITADEL",
+		title = "SCHROTTSTADT",
 		subtitle = "Hub",
 		multiplier = 1.0,
 		requiredCutterLevel = 0,
@@ -48,7 +48,7 @@ local DESTINATIONS: { DestinationDef } = {
 	},
 	{
 		id = "RustCanyon",
-		title = "RUST CANYON",
+		title = "ROST-SCHLUCHT",
 		subtitle = "1.2x",
 		multiplier = 1.2,
 		requiredCutterLevel = 0,
@@ -58,7 +58,7 @@ local DESTINATIONS: { DestinationDef } = {
 	},
 	{
 		id = "MoltenFoundry",
-		title = "MOLTEN FOUNDRY",
+		title = "GLUT-GIESSEREI",
 		subtitle = "1.8x",
 		multiplier = 1.8,
 		requiredCutterLevel = 3,
@@ -68,7 +68,7 @@ local DESTINATIONS: { DestinationDef } = {
 	},
 	{
 		id = "ReactorCore",
-		title = "REACTOR CORE",
+		title = "REAKTOR",
 		subtitle = "2.5x",
 		multiplier = 2.5,
 		requiredCutterLevel = 5,
@@ -78,7 +78,7 @@ local DESTINATIONS: { DestinationDef } = {
 	},
 	{
 		id = "AbyssalGraveyard",
-		title = "ABYSSAL GRAVEYARD",
+		title = "TITAN-FRIEDHOF",
 		subtitle = "3.5x",
 		multiplier = 3.5,
 		requiredCutterLevel = 8,

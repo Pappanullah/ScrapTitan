@@ -1127,42 +1127,42 @@ type ZoneMeta = {
 local ZONE_METAS: { [string]: ZoneMeta } = {
 	CITADEL = {
 		id = "CITADEL",
-		name = "SALVAGE CITADEL",
+		name = "SCHROTTSTADT",
 		shortLabel = "◆ HUB // CITADEL",
 		subtitle = "SICHERE BASIS // DOCKS & BAZAAR",
 		accent = UiTheme.COLORS.ACCENT_CYAN,
 	},
 	ZONE1 = {
 		id = "ZONE1",
-		name = "ZONE 1 // RUST CANYON",
-		shortLabel = "◆ Z1 // RUST CANYON",
+		name = "ZONE 1 // ROST-SCHLUCHT",
+		shortLabel = "◆ Z1 // ROST-SCHLUCHT",
 		subtitle = "GEFAHR: SCHROTT-STURZ & ROST-SCHLUCHT",
 		accent = UiTheme.COLORS.ACCENT_AMBER,
 	},
 	ZONE2 = {
 		id = "ZONE2",
-		name = "ZONE 2 // MOLTEN FOUNDRY",
-		shortLabel = "◆ Z2 // MOLTEN FOUNDRY",
+		name = "ZONE 2 // GLUT-GIESSEREI",
+		shortLabel = "◆ Z2 // GLUT-GIESSEREI",
 		subtitle = "GEFAHR: SCHMELZTIEGEL & GLUTHITZE",
 		accent = Color3.fromRGB(255, 110, 48),
 	},
 	ZONE3 = {
 		id = "ZONE3",
-		name = "ZONE 3 // REACTOR CORE",
-		shortLabel = "◆ Z3 // REACTOR CORE",
+		name = "ZONE 3 // REAKTOR",
+		shortLabel = "◆ Z3 // REAKTOR",
 		subtitle = "GEFAHR: HOCHSPANNUNG & PLASMA-LICHTBOGEN",
 		accent = Color3.fromRGB(64, 224, 255),
 	},
 	ZONE4 = {
 		id = "ZONE4",
-		name = "ZONE 4 // ABYSSAL GRAVEYARD",
-		shortLabel = "◆ Z4 // ABYSSAL GRAVEYARD",
+		name = "ZONE 4 // TITAN-FRIEDHOF",
+		shortLabel = "◆ Z4 // TITAN-FRIEDHOF",
 		subtitle = "GEFAHR: ABGRUND & VOID-ANOMALIEN",
 		accent = UiTheme.COLORS.ACCENT_MAGENTA,
 	},
 	PIT = {
 		id = "PIT",
-		name = "THE DEEP PIT // TITAN ARENA",
+		name = "TITAN-GRUBE // ARENA",
 		shortLabel = "◆ ARENA // DEEP PIT",
 		subtitle = "KAMPFZONE: TITAN-ZERLEGUNG & SÄURE",
 		accent = UiTheme.COLORS.ACCENT_GOLD,
@@ -2852,7 +2852,7 @@ function MainHud.init(
 		screenGui,
 		"WOCHEN-AUFTRÄGE",
 		UiTheme.COLORS.OCHRE,
-		UDim2.fromOffset(620, 456)
+		UDim2.fromOffset(620, UiTheme.phoneSize(456, 360))
 	)
 	local contractsBody = contractsShell.body
 
@@ -3208,8 +3208,8 @@ function MainHud.init(
 			_contractsProgressCache[entry.id] = ratio
 
 			local claimBtn = Instance.new("TextButton")
-			claimBtn.Size = UDim2.fromOffset(124, 42)
-			claimBtn.Position = UDim2.new(1, -138, 0.5, -21)
+			claimBtn.Size = UDim2.fromOffset(124, UiTheme.phoneSize(42, 60))
+			claimBtn.Position = UDim2.new(1, -138, 0.5, -UiTheme.phoneSize(42, 60) / 2)
 			claimBtn.Font = Enum.Font.GothamBlack
 			claimBtn.TextSize = 13
 			claimBtn.TextTruncate = Enum.TextTruncate.AtEnd

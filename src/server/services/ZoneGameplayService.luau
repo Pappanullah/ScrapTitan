@@ -817,7 +817,7 @@ function ZoneGameplayService.init(): ()
 		{
 			name = "ZoneGate_MoltenFoundry",
 			zoneId = "MoltenFoundry",
-			title = "MOLTEN FOUNDRY",
+			title = "GLUT-GIESSEREI",
 			multiplierText = "1.8x CASH",
 			hazardText = "GEFAHR: LAVA",
 			unlockText = "SCHNEIDER LVL 3",
@@ -829,7 +829,7 @@ function ZoneGameplayService.init(): ()
 		{
 			name = "ZoneGate_ReactorCore",
 			zoneId = "ReactorCore",
-			title = "REACTOR CORE",
+			title = "REAKTOR",
 			multiplierText = "2.5x CASH",
 			hazardText = "GEFAHR: SPANNUNG",
 			unlockText = "SCHNEIDER LVL 5",
@@ -841,7 +841,7 @@ function ZoneGameplayService.init(): ()
 		{
 			name = "ZoneGate_AbyssalGraveyard",
 			zoneId = "AbyssalGraveyard",
-			title = "ABYSSAL GRAVEYARD",
+			title = "TITAN-FRIEDHOF",
 			multiplierText = "3.5x CASH",
 			hazardText = "GEFAHR: ABYSSAL",
 			unlockText = "SCHNEIDER LVL 8",

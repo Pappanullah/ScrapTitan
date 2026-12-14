@@ -250,7 +250,7 @@ local function _processReceipt(receiptInfo: { [string]: any }): Enum.ProductPurc
 		PlayerDataService.addCash(player, refund)
 		PlayerDataService.sendToast(
 			player,
-			string.format("Emergency Save-Loot aktiviert (+$%d)!", refund),
+			string.format("Rettungs-Beute erhalten (+$%d)!", refund),
 			Color3.fromRGB(110, 255, 145)
 		)
 	elseif productDef.grantsPass then

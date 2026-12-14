@@ -403,14 +403,14 @@ local function _buildSalvageCitadel(root: Folder): ()
 	_addZoneSignGui(
 		archHeader,
 		Enum.NormalId.Front,
-		"SALVAGE CITADEL",
+		"SCHROTTSTADT",
 		"SECTOR 0 // CENTRAL COMMAND",
 		Color3.fromRGB(0, 225, 255)
 	)
 	_addZoneSignGui(
 		archHeader,
 		Enum.NormalId.Back,
-		"SALVAGE CITADEL",
+		"SCHROTTSTADT",
 		"GATEWAY TO OUTER ZONES",
 		Color3.fromRGB(255, 185, 55)
 	)
@@ -432,7 +432,7 @@ local function _buildSalvageCitadel(root: Folder): ()
 			dir = Vector3.new(-1, 0, 0.35),
 			len = 24,
 			color = Color3.fromRGB(255, 165, 45),
-			label = "ZONE 1: RUST CANYON",
+			label = "ZONE 1: ROST-SCHLUCHT",
 		},
 		{
 			name = "Guide_MoltenFoundry",
@@ -440,7 +440,7 @@ local function _buildSalvageCitadel(root: Folder): ()
 			dir = Vector3.new(1, 0, 0.35),
 			len = 24,
 			color = Color3.fromRGB(255, 88, 30),
-			label = "ZONE 2: MOLTEN FOUNDRY",
+			label = "ZONE 2: GLUT-GIESSEREI",
 		},
 		{
 			name = "Guide_ReactorCore",
@@ -448,7 +448,7 @@ local function _buildSalvageCitadel(root: Folder): ()
 			dir = Vector3.new(-0.7, 0, 0.7),
 			len = 22,
 			color = Color3.fromRGB(60, 240, 255),
-			label = "ZONE 3: REACTOR CORE",
+			label = "ZONE 3: REAKTOR",
 		},
 		{
 			name = "Guide_AbyssalGraveyard",
@@ -497,7 +497,7 @@ local function _buildSalvageCitadel(root: Folder): ()
 	_addZoneVolume(
 		model,
 		"SalvageCitadel",
-		"SALVAGE CITADEL",
+		"SCHROTTSTADT",
 		Vector3.new(0, topY + 12, -232),
 		Vector3.new(76, 32, 72)
 	)
@@ -626,7 +626,7 @@ local function _buildRustCanyon(root: Folder): ()
 	_addZoneSignGui(
 		craneBeam,
 		Enum.NormalId.Right,
-		"RUST CANYON",
+		"ROST-SCHLUCHT",
 		"SECTOR 1 // SCRAP EXCAVATION",
 		Color3.fromRGB(255, 175, 55)
 	)
@@ -674,7 +674,7 @@ local function _buildRustCanyon(root: Folder): ()
 	_addZoneVolume(
 		model,
 		"RustCanyon",
-		"RUST CANYON",
+		"ROST-SCHLUCHT",
 		Vector3.new(-272, 32, 0),
 		Vector3.new(215, 56, 220)
 	)
@@ -830,7 +830,7 @@ local function _buildMoltenFoundry(root: Folder): ()
 		_addZoneSignGui(
 			gantry,
 			Enum.NormalId.Left,
-			"MOLTEN FOUNDRY",
+			"GLUT-GIESSEREI",
 			"SECTOR 2 // LETHAL SLAG HAZARD",
 			Color3.fromRGB(255, 92, 28)
 		)
@@ -839,7 +839,7 @@ local function _buildMoltenFoundry(root: Folder): ()
 	_addZoneVolume(
 		model,
 		"MoltenFoundry",
-		"MOLTEN FOUNDRY",
+		"GLUT-GIESSEREI",
 		Vector3.new(282, 30, 0),
 		Vector3.new(235, 56, 220)
 	)
@@ -967,7 +967,7 @@ local function _buildReactorCore(root: Folder): ()
 			_addZoneSignGui(
 				pylon,
 				Enum.NormalId.Top,
-				"REACTOR CORE",
+				"REAKTOR",
 				"SECTOR 3 // LETHAL VOLTAGE",
 				Color3.fromRGB(0, 235, 255)
 			)
@@ -1016,7 +1016,7 @@ local function _buildReactorCore(root: Folder): ()
 	_addZoneVolume(
 		model,
 		"ReactorCore",
-		"HIGH-VOLTAGE REACTOR CORE",
+		"HOCHSPANNUNGS-REAKTOR",
 		Vector3.new(-180, 36, 272),
 		Vector3.new(240, 64, 215)
 	)
@@ -1167,7 +1167,7 @@ local function _buildAbyssalGraveyard(root: Folder): ()
 	_addZoneSignGui(
 		shrineSign,
 		Enum.NormalId.Front,
-		"ABYSSAL GRAVEYARD",
+		"TITAN-FRIEDHOF",
 		"SECTOR 4 // TITAN REMAINS",
 		Color3.fromRGB(205, 75, 255)
 	)

@@ -38,7 +38,7 @@ function SabotageService.init(): ()
 				local rem = math.ceil(attackerSession.snatchCooldownUntil - now)
 				PlayerDataService.sendToast(
 					attacker,
-					string.format("Magnet-Haken Cooldown: %ds", rem),
+					string.format("Magnet-Haken: noch %ds warten", rem),
 					Color3.fromRGB(255, 195, 85)
 				)
 				return

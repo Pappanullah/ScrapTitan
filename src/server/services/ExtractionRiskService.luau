@@ -37,25 +37,25 @@ local OVERLOAD_GREED_BONUS = EconomyConfig.OVERLOAD_GREED_BONUS
 local POD_SPECS: { PodSpec } = {
 	{
 		zoneId = "RustCanyon",
-		displayName = "RUST CANYON",
+		displayName = "ROST-SCHLUCHT",
 		pos = Vector3.new(-218, 18.0, 18),
 		accentColor = Color3.fromRGB(255, 165, 65),
 	},
 	{
 		zoneId = "MoltenFoundry",
-		displayName = "MOLTEN FOUNDRY",
+		displayName = "GLUT-GIESSEREI",
 		pos = Vector3.new(222, 18.0, 18),
 		accentColor = Color3.fromRGB(255, 95, 45),
 	},
 	{
 		zoneId = "ReactorCore",
-		displayName = "REACTOR CORE",
+		displayName = "REAKTOR",
 		pos = Vector3.new(-168, 18.4, 224),
 		accentColor = Color3.fromRGB(0, 225, 255),
 	},
 	{
 		zoneId = "AbyssalGraveyard",
-		displayName = "ABYSSAL GRAVEYARD",
+		displayName = "TITAN-FRIEDHOF",
 		pos = Vector3.new(192, 18.0, 246),
 		accentColor = Color3.fromRGB(220, 75, 255),
 	},
@@ -482,7 +482,7 @@ local function _buildExtractionPods(): ()
 			if (_volatileCash[player] or 0) <= 0 then
 				PlayerDataService.sendToast(
 					player,
-					"◆ Kein Volatile Cargo zum Banken!",
+					"◆ Du hast nichts zu sichern!",
 					Color3.fromRGB(255, 195, 75)
 				)
 				return

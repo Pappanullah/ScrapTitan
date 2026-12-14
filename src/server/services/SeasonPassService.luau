@@ -44,7 +44,7 @@ function SeasonPassService.init(): ()
 		if tier > currentTier then
 			PlayerDataService.sendToast(
 				player,
-				"Tier noch nicht freigeschaltet!",
+				"Diese Stufe ist noch gesperrt!",
 				Color3.fromRGB(255, 195, 85)
 			)
 			return

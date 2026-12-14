@@ -18,7 +18,7 @@ Overhaul74Config.CATAPULT_TARGETS = table.freeze({
 	table.freeze({ id = "PitEast", label = "PIT OST", pos = Vector3.new(50, 3, -30), flight = 1.6 }),
 	table.freeze({
 		id = "RustCanyon",
-		label = "RUST CANYON",
+		label = "ROST-SCHLUCHT",
 		pos = Vector3.new(-200, 19.5, 0),
 		flight = 1.9,
 	}),

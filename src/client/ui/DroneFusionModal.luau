@@ -44,7 +44,7 @@ local DRONE_TIERS: { DroneTierView } = {
 		name = "Overclocked Cutter",
 		cost = 750,
 		costLabel = "$750",
-		stats = "+15% Salvage-Speed + Support-Laser-Tick",
+		stats = "+15% Schneide-Tempo + Helfer-Laser",
 		accent = UiTheme.COLORS.ACCENT_AMBER,
 	},
 	{
@@ -52,7 +52,7 @@ local DRONE_TIERS: { DroneTierView } = {
 		name = "Neon Plasma Drone",
 		cost = 3500,
 		costLabel = "$3.500",
-		stats = "+25% Salvage-Speed + +15% Mutation-Luck",
+		stats = "+25% Schneide-Tempo + +15% Glück",
 		accent = UiTheme.COLORS.ACCENT_MAGENTA,
 	},
 	{
@@ -60,7 +60,7 @@ local DRONE_TIERS: { DroneTierView } = {
 		name = "Apex Solar Drone",
 		cost = 12000,
 		costLabel = "$12.000",
-		stats = "+40% Salvage-Speed + +25% Mutation-Luck + Gold-Aura",
+		stats = "+40% Schneide-Tempo + +25% Glück + Gold-Aura",
 		accent = UiTheme.COLORS.ACCENT_GOLD,
 	},
 }

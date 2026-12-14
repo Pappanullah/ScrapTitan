@@ -413,6 +413,25 @@ function UiTheme.animateCounter(
 	end)
 end
 
+-- flaches Handy: Fenster niedriger (dadurch weniger verkleinert), Knoepfe hoeher,
+-- sonst sind sie fuer Kinderfinger zu klein (unter 48 Pixel)
+function UiTheme.isSmallScreen(): boolean
+	local cam = workspace.CurrentCamera
+	if not cam then
+		return false
+	end
+	-- beim Spielstart meldet die Kamera erst 1 x 1: kurz warten, sonst gilt jedes Handy als PC
+	local started = os.clock()
+	while cam.ViewportSize.Y <= 1 and os.clock() - started < 8 do
+		task.wait()
+	end
+	return cam.ViewportSize.Y > 1 and cam.ViewportSize.Y < 500
+end
+
+function UiTheme.phoneSize(normal: number, phone: number): number
+	return if UiTheme.isSmallScreen() then phone else normal
+end
+
 function UiTheme.computeResponsiveModalScale(
 	targetW: number,
 	targetH: number,

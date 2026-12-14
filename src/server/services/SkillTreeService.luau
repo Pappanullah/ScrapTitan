@@ -132,7 +132,7 @@ function SkillTreeService.init(): ()
 		DataService.savePlayer(player)
 		PlayerDataService.sendToast(
 			player,
-			string.format("Skills zurueckgesetzt! +%d Talent-Punkte erstattet.", refund),
+			string.format("Talente zurückgesetzt! +%d Talent-Punkte erstattet.", refund),
 			Color3.fromRGB(100, 220, 255)
 		)
 	end)

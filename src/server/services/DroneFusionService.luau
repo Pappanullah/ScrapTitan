@@ -45,7 +45,7 @@ local DRONE_TIERS: { DroneTierDef } = {
 		mutationLuckBonus = 0.00,
 		magnetRadiusMult = 1.10,
 		bonusPct = 15,
-		summary = "+15%% Salvage-Speed + Support-Laser-Tick",
+		summary = "+15%% Schneide-Tempo + Helfer-Laser",
 		accentColor = Color3.fromRGB(255, 175, 55),
 	},
 	{
@@ -56,7 +56,7 @@ local DRONE_TIERS: { DroneTierDef } = {
 		mutationLuckBonus = 0.15,
 		magnetRadiusMult = 1.15,
 		bonusPct = 25,
-		summary = "+25%% Salvage-Speed + +15%% Mutation-Luck",
+		summary = "+25%% Schneide-Tempo + +15%% Glück",
 		accentColor = Color3.fromRGB(220, 80, 255),
 	},
 	{
@@ -67,7 +67,7 @@ local DRONE_TIERS: { DroneTierDef } = {
 		mutationLuckBonus = 0.25,
 		magnetRadiusMult = 1.25,
 		bonusPct = 40,
-		summary = "+40%% Salvage-Speed + +25%% Mutation-Luck + Gold-Aura",
+		summary = "+40%% Schneide-Tempo + +25%% Glück + Gold-Aura",
 		accentColor = Color3.fromRGB(255, 215, 70),
 	},
 }
@@ -126,7 +126,7 @@ local function _tryFuseDrone(player: Player, fxOrigin: Vector3?): boolean
 	if currentTier >= #DRONE_TIERS then
 		PlayerDataService.sendToast(
 			player,
-			"★ Apex Solar Drone bereits auf Max-Tier (Tier 4)!",
+			"★ Deine Drohne hat schon die höchste Stufe!",
 			DRONE_TIERS[#DRONE_TIERS].accentColor
 		)
 		return false

@@ -18,13 +18,14 @@ function SeasonPassModal.create(parent: Instance)
 		parent,
 		"PASS & SCHMIEDE",
 		UiTheme.COLORS.ACCENT_CYAN,
-		UDim2.fromOffset(740, 500)
+		UDim2.fromOffset(740, UiTheme.phoneSize(500, 360))
 	)
 	local body = shell.body
 
 	local tabBar = Instance.new("Frame")
 	tabBar.Name = "TabBar"
-	tabBar.Size = UDim2.new(1, 0, 0, 36)
+	local tabH = UiTheme.phoneSize(36, 58)
+	tabBar.Size = UDim2.new(1, 0, 0, tabH)
 	tabBar.BackgroundTransparency = 1
 	tabBar.ZIndex = 33
 	tabBar.Parent = body
@@ -37,8 +38,8 @@ function SeasonPassModal.create(parent: Instance)
 
 	local content = Instance.new("Frame")
 	content.Name = "Content"
-	content.Size = UDim2.new(1, 0, 1, -44)
-	content.Position = UDim2.fromOffset(0, 44)
+	content.Size = UDim2.new(1, 0, 1, -(tabH + 8))
+	content.Position = UDim2.fromOffset(0, tabH + 8)
 	content.BackgroundTransparency = 1
 	content.ZIndex = 33
 	content.Parent = body
@@ -60,6 +61,11 @@ function SeasonPassModal.create(parent: Instance)
 				then UiTheme.COLORS.ACCENT_CYAN
 				else UiTheme.COLORS.BG_ELEVATED
 			btn.TextColor3 = if isSelected then UiTheme.COLORS.BG_VOID else UiTheme.COLORS.TEXT_MAIN
+			-- dunkle Schrift braucht keinen dunklen Rand, sonst verschmiert sie
+			local outline = btn:FindFirstChild("_TextOutline")
+			if outline and outline:IsA("UIStroke") then
+				outline.Enabled = not isSelected
+			end
 			local stroke = btn:FindFirstChildOfClass("UIStroke")
 			if stroke then
 				stroke.Color = if isSelected
@@ -172,7 +178,7 @@ function SeasonPassModal.create(parent: Instance)
 				listScroll,
 				"Tier_" .. tostring(t),
 				rowAccent,
-				UDim2.new(1, 0, 0, 58)
+				UDim2.new(1, 0, 0, UiTheme.phoneSize(58, 68))
 			)
 			row.LayoutOrder = t
 			row.BackgroundColor3 = if canClaim
@@ -250,10 +256,10 @@ function SeasonPassModal.create(parent: Instance)
 				btnText,
 				btnBg,
 				btnTextCol,
-				UDim2.fromOffset(132, 36),
+				UDim2.fromOffset(132, UiTheme.phoneSize(36, 58)),
 				btnBorder
 			)
-			statusBtn.Position = UDim2.new(1, -142, 0.5, -18)
+			statusBtn.Position = UDim2.new(1, -142, 0.5, -UiTheme.phoneSize(36, 58) / 2)
 			statusBtn.TextSize = 13
 			statusBtn.ZIndex = 36
 
@@ -268,7 +274,7 @@ function SeasonPassModal.create(parent: Instance)
 	local function _renderRelicsTab(state: Remotes.PlayerStatePayload?): ()
 		local topBar = Instance.new("Frame")
 		topBar.Name = "RelicTopBar"
-		topBar.Size = UDim2.new(1, 0, 0, 54)
+		topBar.Size = UDim2.new(1, 0, 0, UiTheme.phoneSize(54, 62))
 		topBar.BackgroundColor3 = UiTheme.COLORS.BG_ELEVATED
 		topBar.ZIndex = 33
 		topBar.Parent = content
@@ -287,10 +293,10 @@ function SeasonPassModal.create(parent: Instance)
 			string.format("RELIKT SCHMIEDEN ($%d)", RelicConfig.CRAFT_COST),
 			if canAfford then UiTheme.COLORS.ACCENT_AMBER else UiTheme.COLORS.BG_PANEL,
 			if canAfford then UiTheme.COLORS.BG_VOID else UiTheme.COLORS.TEXT_DIM,
-			UDim2.fromOffset(254, 36),
+			UDim2.fromOffset(254, UiTheme.phoneSize(36, 58)),
 			if canAfford then UiTheme.COLORS.ACCENT_GOLD else UiTheme.COLORS.BG_CARD
 		)
-		craftBtn.Position = UDim2.fromOffset(10, 9)
+		craftBtn.Position = UDim2.fromOffset(10, UiTheme.phoneSize(9, 2))
 		craftBtn.TextSize = 14
 		craftBtn.ZIndex = 35
 		craftBtn.Activated:Connect(function()
@@ -450,7 +456,7 @@ function SeasonPassModal.create(parent: Instance)
 			def.label,
 			UiTheme.COLORS.BG_ELEVATED,
 			UiTheme.COLORS.TEXT_MAIN,
-			UDim2.fromOffset(220, 34),
+			UDim2.fromOffset(220, tabH),
 			UiTheme.COLORS.ACCENT_CYAN
 		)
 		btn.LayoutOrder = idx

@@ -196,7 +196,7 @@ function CrawlerAiService.damageCrawler(
 				}, dropPos)
 				PlayerDataService.sendToast(
 					player,
-					"Schrott-Krabbler zerlegt! Bonus-Loot!",
+					"Schrott-Krabbler zerlegt! Extra-Beute!",
 					Color3.fromRGB(255, 195, 75)
 				)
 			end

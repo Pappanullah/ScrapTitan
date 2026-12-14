@@ -120,7 +120,7 @@ local function _handleClaim(player: Player): ()
 	if _dealIndex < 1 or _dealIndex > #FLASH_DEALS or os.clock() >= _dealUntil then
 		PlayerDataService.sendToast(
 			player,
-			"◆ Kein aktiver Flash-Deal verfügbar.",
+			"◆ Gerade gibt es kein Blitz-Angebot.",
 			Color3.fromRGB(255, 165, 80)
 		)
 		return
@@ -129,7 +129,7 @@ local function _handleClaim(player: Player): ()
 	if _claimedPlayers[player] then
 		PlayerDataService.sendToast(
 			player,
-			"◆ Flash-Deal in dieser Rotation bereits abgeholt!",
+			"◆ Blitz-Angebot schon abgeholt!",
 			Color3.fromRGB(255, 195, 75)
 		)
 		return

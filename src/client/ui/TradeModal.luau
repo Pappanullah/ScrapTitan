@@ -62,13 +62,14 @@ function TradeModal.create(parent: Instance)
 		parent,
 		"TAUSCH & TEAM",
 		UiTheme.COLORS.ACCENT_CYAN,
-		UDim2.fromOffset(740, 480)
+		UDim2.fromOffset(740, UiTheme.phoneSize(480, 360))
 	)
 	local body = shell.body
 
 	local tabBar = Instance.new("Frame")
 	tabBar.Name = "TabBar"
-	tabBar.Size = UDim2.new(1, 0, 0, 36)
+	local tabH = UiTheme.phoneSize(36, 58)
+	tabBar.Size = UDim2.new(1, 0, 0, tabH)
 	tabBar.BackgroundTransparency = 1
 	tabBar.ZIndex = 33
 	tabBar.Parent = body
@@ -81,8 +82,8 @@ function TradeModal.create(parent: Instance)
 
 	local content = Instance.new("ScrollingFrame")
 	content.Name = "Content"
-	content.Size = UDim2.new(1, 0, 1, -44)
-	content.Position = UDim2.fromOffset(0, 44)
+	content.Size = UDim2.new(1, 0, 1, -(tabH + 8))
+	content.Position = UDim2.fromOffset(0, tabH + 8)
 	content.BackgroundTransparency = 1
 	content.BorderSizePixel = 0
 	content.ScrollBarThickness = 6
@@ -503,7 +504,7 @@ function TradeModal.create(parent: Instance)
 					lbl.TextXAlignment = Enum.TextXAlignment.Left
 					lbl.TextTruncate = Enum.TextTruncate.AtEnd
 					lbl.Text =
-						string.format("Crew von %s (%d/3)", summary.leaderName, summary.count)
+						string.format("Team von %s (%d/3)", summary.leaderName, summary.count)
 					lbl.TextColor3 = UiTheme.COLORS.TEXT_MAIN
 					lbl.TextSize = 14
 					lbl.Font = Enum.Font.GothamBold
@@ -541,7 +542,7 @@ function TradeModal.create(parent: Instance)
 			t.label,
 			if isSelected then UiTheme.COLORS.ACCENT_CYAN else UiTheme.COLORS.BG_ELEVATED,
 			if isSelected then UiTheme.COLORS.BG_VOID else UiTheme.COLORS.TEXT_MAIN,
-			UDim2.fromOffset(210, 34),
+			UDim2.fromOffset(210, UiTheme.phoneSize(34, 58)),
 			if isSelected then UiTheme.COLORS.ACCENT_CYAN else UiTheme.COLORS.BG_CARD
 		)
 		b.LayoutOrder = idx
@@ -556,6 +557,11 @@ function TradeModal.create(parent: Instance)
 					then UiTheme.COLORS.ACCENT_CYAN
 					else UiTheme.COLORS.BG_ELEVATED
 				btn.TextColor3 = if active then UiTheme.COLORS.BG_VOID else UiTheme.COLORS.TEXT_MAIN
+				-- dunkle Schrift braucht keinen dunklen Rand, sonst verschmiert sie
+				local outline = btn:FindFirstChild("_TextOutline")
+				if outline and outline:IsA("UIStroke") then
+					outline.Enabled = not active
+				end
 				local stroke = btn:FindFirstChildOfClass("UIStroke")
 				if stroke then
 					stroke.Color = if active

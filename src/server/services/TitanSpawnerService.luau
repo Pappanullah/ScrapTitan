@@ -678,11 +678,7 @@ local function _checkKrakeCollapse(detachedId: string): ()
 			desc.CFrame -= Vector3.new(0, KRAKE_SINK, 0)
 		end
 	end
-	_collapseTitan(
-		"ALLE FANGARME GEKAPPT! Die Krake sackt ein — 3× Extra-Beute!",
-		"Bauch-Tresor-Barren",
-		21
-	)
+	_collapseTitan("ALLE ARME AB! 3× Extra-Beute!", "Bauch-Tresor-Barren", 21)
 end
 
 local function _checkFourLegCollapse(detachedId: string): ()
@@ -714,11 +710,7 @@ local function _checkFourLegCollapse(detachedId: string): ()
 		_activeTitanModel:PivotTo(
 			curPivot * CFrame.new(0, -3.2, 0) * CFrame.Angles(math.rad(10), 0, math.rad(5))
 		)
-		_collapseTitan(
-			"BEINE ZERSTÖRT! Der Titan sackt ein — 3× Extra-Beute!",
-			"Bauch-Tresor-Barren",
-			10
-		)
+		_collapseTitan("BEINE KAPUTT! 3× Extra-Beute!", "Bauch-Tresor-Barren", 10)
 	end
 end
 
@@ -1384,7 +1376,7 @@ function TitanSpawnerService.spawnTitan(
 	local needed = math.ceil(_totalBreakGroups * TitanConfig.CORE_EXPOSE_RATIO)
 	_partUIs[core] = _attachPartGui(
 		core,
-		string.format("ERST NOCH %d TEILE!", needed),
+		if needed == 1 then "ERST NOCH 1 TEIL!" else string.format("ERST NOCH %d TEILE!", needed),
 		coreCfg.maxHp,
 		coreCfg.maxHp
 	)
@@ -1718,8 +1710,9 @@ function TitanSpawnerService.damagePart(
 
 			local needed = math.ceil(_totalBreakGroups * TitanConfig.CORE_EXPOSE_RATIO)
 			if not _coreExposed and _corePart and _partUIs[_corePart] then
-				_partUIs[_corePart].text.Text =
-					string.format("ERST NOCH %d TEILE!", math.max(needed - _detachedCount, 1))
+				_partUIs[_corePart].text.Text = if needed - _detachedCount <= 1
+					then "ERST NOCH 1 TEIL!"
+					else string.format("ERST NOCH %d TEILE!", needed - _detachedCount)
 			end
 
 			if _detachedCount >= needed then

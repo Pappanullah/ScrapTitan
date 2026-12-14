@@ -418,7 +418,7 @@ function SkillTreeModal.create(parent: Instance): SkillTreeModalHandle
 	detailsLbl.TextTruncate = Enum.TextTruncate.AtEnd
 	detailsLbl.TextColor3 = UiTheme.COLORS.TEXT_MAIN
 	detailsLbl.Text =
-		"BELOHNUNG PRO REBIRTH:\n◆ +35% permanenter Geld-Multiplikator\n◆ +2 Talent-Punkte für den Skill-Tree\n◆ Wachsende Mini-Titan-Statue auf deinem Dock + Rang-Tag + Cutter-Aura!\n\nBEHALTEN: Gadgets, Dock-Defenses, Gamepasses, Index, Sockel-Kerne & Skills.\nZURÜCKGESETZT: Geld ($0) & Basis-Upgrades (Stufe 1)."
+		"NEUSTART BRINGT:\n◆ +35% mehr Geld, für immer\n◆ +2 Talent-Punkte\n◆ Größere Titan-Figur auf deinem Dock\n\nDU BEHÄLTST: Geräte, Sammlung, Kerne und Talente.\nVON VORN: Geld und Ausbau-Stufen."
 	detailsLbl.ZIndex = 35
 	detailsLbl.Parent = detailsPanel
 
