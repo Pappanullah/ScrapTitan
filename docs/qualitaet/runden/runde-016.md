@@ -28,3 +28,10 @@ Belegt: Sieg, Abzeichen TITAN_DOWN (Konsole), Stufe 1 -> 2, Flucht 2 -> 1, Kern 
 Verkaufen auf dem Dock-Feld. U-05, U-12, U-13, U-19, U-22 gestrichen.
 
 Zwischenstand: 43 neue Mängel (Ziel 60), 27 behoben mit Stufe B (Ziel 30). Ergebnis weiter **NICHT ERFÜLLT**.
+
+## Kampf am Handy (Simulation iphone_7, Stufe B fürs Aussehen)
+
+Behoben: M-0342, M-0350 bis M-0353. Gebaut, nicht erneut ausgelöst: M-0334, M-0344, M-0349, M-0354, M-0355 (U-24).
+
+Zwischenstand: 56 neue Mängel (Ziel 60), 32 behoben mit Stufe B (Ziel 30, erreicht), davon 12 schwer (Ziel 10,
+erreicht), 1 Bereich neu (Dock), Kataloge 0 von 6, neue Ideen 0 von 5. Ergebnis weiter **NICHT ERFÜLLT**.

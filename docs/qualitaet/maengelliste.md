@@ -358,3 +358,7 @@ Beweisstufen A–E siehe Skill. Nummern werden nie neu vergeben.
 | M-0356 | TX-10 | Kampf | „RAID MEILENSTEIN II — 18K DMG“, Englisch und Fachwort -> **„Team-Ziel 2 geschafft!“** | mittel | gebaut-ungeprüft | D, G2 |
 | M-0357 | HUD-22 | Sieg, Handy | Sieg-Tafel liegt am Rand auf dem Schneide-Knopf -> **schmaler** | klein | offen | B, G2 |
 | M-0358 | TX-11 | Meldungen | Pit-Kanone meldet „OVERCHARGED PIT RAILGUN (DMG)“ -> **einfaches Deutsch** | mittel | offen | D, PitRailgunService.luau:210 |
+| M-0359 | FX-04 | Kampf, Handy | Große gelbe Raute verdeckt kurz die Bildmitte, Quelle noch unbekannt -> **kleiner oder weg** | schwer | offen | B, G2 |
+| M-0360 | HUD-23 | Handy | Ein Zeichen steckt halb hinter dem Bonus-Feld -> **Platz schaffen** | klein | offen | B, G2 |
+| M-0361 | HUD-24 | Handy | Bei wenig Füllung liegt der Balken-Punkt auf dem Wort „Tasche“ -> **Balken erst ab sichtbarer Breite** | klein | offen | B, G2 |
+| M-0362 | ST-04 | Tasche | Verdacht: Fassungsvermögen wechselt zwischen 638 und 812 kg ohne Kauf (Drohnen-Bonus?) -> **nachmessen** | schwer | Verdacht | E, G2 |
