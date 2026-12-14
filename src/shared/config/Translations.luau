@@ -387,6 +387,7 @@ Translations.EXACT = {
 	["VIP +20% Geld"] = "VIP +20% cash",
 	["Abholen!"] = "Claim!",
 	["Morgen wieder"] = "Back tomorrow",
+	["bringt Geld!"] = "Earns money!",
 	["★ Kern"] = "★ Core",
 	["Titan-Kern"] = "Titan core",
 	["Am schnellsten, viel Glück"] = "Fastest, very lucky",

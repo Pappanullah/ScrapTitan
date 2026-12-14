@@ -2803,10 +2803,10 @@ function MainHud.init(
 	local _onViewportResize: (() -> ())? = nil
 	local function _updateScale(): ()
 		local cam = Workspace.CurrentCamera
-		local w = if cam then cam.ViewportSize.X else 1280
-		-- nie unter 1: sonst sind die Knoepfe am Handy kleiner als ein Daumen
-		uiScale.Scale = 1.0
-		local _ = w
+		local h = if cam then cam.ViewportSize.Y else 720
+		-- nie unter 1: sonst sind die Knoepfe am Handy kleiner als ein Daumen.
+		-- Am grossen Bildschirm waechst alles mit, sonst wirkt es winzig.
+		uiScale.Scale = math.clamp(h / 860, 1, 1.25)
 		if _onViewportResize then
 			_onViewportResize()
 		end

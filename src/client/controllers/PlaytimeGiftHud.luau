@@ -53,6 +53,20 @@ local function _build(): (ScreenGui, TextLabel)
 	holder.Parent = label
 	ShopIcons.draw(holder, "Daily", 0)
 
+	-- waechst wie das uebrige HUD und bleibt unter dem Zahnrad
+	local scale = Instance.new("UIScale")
+	scale.Parent = label
+	local function resize(): ()
+		local camera = workspace.CurrentCamera
+		local grow = math.clamp((if camera then camera.ViewportSize.Y else 720) / 860, 1, 1.25)
+		scale.Scale = grow
+		label.Position = UDim2.new(1, -12, 0, math.round(6 + (grow - 1) * 64))
+	end
+	resize()
+	if workspace.CurrentCamera then
+		workspace.CurrentCamera:GetPropertyChangedSignal("ViewportSize"):Connect(resize)
+	end
+
 	gui.Parent = Players.LocalPlayer:WaitForChild("PlayerGui")
 	return gui, label
 end

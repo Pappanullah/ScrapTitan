@@ -77,7 +77,11 @@ local function _popup(position: Vector3, value: number): ()
 		x = if x < 0.5 then 0.34 else 0.66
 	end
 	-- gleichzeitige Meldungen untereinander statt aufeinander
-	local y = math.clamp(point.Y / view.Y, 0.34, 0.5) + (_popups % 3) * 0.11
+	local y = math.clamp(point.Y / view.Y, 0.43, 0.52) + (_popups % 3) * 0.11
+	-- am Handy ist rechts alles voll (Serie, Hitze, Schneiden): links unten ist Platz
+	if view.Y < 500 then
+		x, y = 0.34, 0.62 + (_popups % 3) * 0.08
+	end
 	_popups += 1
 	task.delay(1.5, function()
 		_popups -= 1

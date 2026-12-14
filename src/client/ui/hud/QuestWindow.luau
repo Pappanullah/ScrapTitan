@@ -212,6 +212,10 @@ function QuestWindow.create(parent: Instance)
 				else "noch nicht"
 			card.button.BackgroundTransparency = if ready or claimed then 0 else 1
 			card.button.Interactable = ready
+			-- blass, damit es nicht wie ein Knopf aussieht
+			card.button.TextColor3 = if ready or claimed
+				then UiTheme.COLORS.TEXT_MAIN
+				else UiTheme.COLORS.TEXT_DIM
 			for _, part in card.button:GetDescendants() do
 				if part:IsA("UIStroke") then
 					part.Enabled = ready or claimed

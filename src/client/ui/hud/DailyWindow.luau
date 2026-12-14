@@ -90,7 +90,14 @@ function DailyWindow.create(parent: Instance, openCrate: () -> ())
 		for day, entry in cards do
 			local today = canClaim and day == nextDay
 			local taken = if canClaim then day < nextDay else day <= streak
-			entry.state.Text = if today then "HEUTE" elseif taken then "✓" else ""
+			local core = DailyRewardConfig.DAYS[day].kind == "Core"
+			entry.state.Text = if today
+				then "HEUTE"
+				elseif taken then "✓"
+				elseif core then "bringt Geld!"
+				else ""
+			-- das Haekchen gross, damit man Geholtes sofort sieht
+			entry.state.TextSize = if taken then 30 else 15
 			entry.card.BackgroundColor3 = if today
 				then UiTheme.COLORS.ACCENT_AMBER
 				elseif taken then UiTheme.COLORS.ACCENT_SUCCESS
