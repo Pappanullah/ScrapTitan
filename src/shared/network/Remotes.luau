@@ -270,16 +270,6 @@ export type TradeUpdatePayload = {
 	pendingFromName: string?,
 }
 
-export type AuctionUpdatePayload = {
-	active: boolean,
-	itemName: string,
-	passiveCashPerSec: number,
-	highestBid: number,
-	highestBidderName: string,
-	remainingSeconds: number,
-	accentColor: Color3,
-}
-
 export type CrewSummary = {
 	leaderUserId: number,
 	leaderName: string,
@@ -578,7 +568,6 @@ local REMOTE_NAMES: { string } = {
 	"FuseCores",
 	"ClaimQuest",
 	"TradeAction",
-	"AuctionBid",
 	"CrewAction",
 	"StateSync",
 	"TitanStateSync",
@@ -593,7 +582,6 @@ local REMOTE_NAMES: { string } = {
 	"MagnetBeamVfx",
 	"GadgetVfx",
 	"TradeUpdate",
-	"AuctionUpdate",
 	"CrewUpdate",
 	"SpinResult",
 	"ServerEventBanner",

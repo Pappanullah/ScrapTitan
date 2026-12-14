@@ -30,7 +30,6 @@ local Remotes = require(Shared:WaitForChild("network"):WaitForChild("Remotes"))
 local TitanConfig = require(Shared:WaitForChild("config"):WaitForChild("TitanConfig"))
 local Upgrades = require(Shared:WaitForChild("config"):WaitForChild("Upgrades"))
 
-local AuctionService = require(script.Parent:WaitForChild("AuctionService"))
 local BossRushService = require(script.Parent:WaitForChild("BossRushService"))
 local CarryService = require(script.Parent:WaitForChild("CarryService"))
 local CatapultService = require(script.Parent:WaitForChild("CatapultService"))
@@ -124,13 +123,6 @@ local function _handleCommand(player: Player, rawMsg: string): ()
 			player,
 			"QA: World-Event gestartet (" .. (arg or "random") .. ")",
 			Color3.fromRGB(255, 200, 70)
-		)
-	elseif cmd == "/startauction" then
-		AuctionService.startAuction()
-		PlayerDataService.sendToast(
-			player,
-			"QA: Schwarzmarkt-Auktion gestartet!",
-			Color3.fromRGB(205, 110, 255)
 		)
 	elseif cmd == "/givecash" then
 		local amount = math.clamp(math.floor(tonumber(arg) or 5000), 1, 10000000)

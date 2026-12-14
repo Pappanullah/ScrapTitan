@@ -10,7 +10,6 @@ local FeatureFlags = {
 	GADGETS = false,
 	WORLD_EVENTS = false,
 	CRATES = false,
-	AUCTION = false,
 	TRADE = false,
 	SEASON_PASS = false,
 	DOCK_DEFENSE = false,
