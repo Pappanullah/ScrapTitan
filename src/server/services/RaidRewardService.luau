@@ -7,6 +7,12 @@ local Workspace = game:GetService("Workspace")
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Remotes = require(Shared:WaitForChild("network"):WaitForChild("Remotes"))
 local Trove = require(Shared:WaitForChild("utils"):WaitForChild("Trove"))
+local FeatureFlags = require(
+	game:GetService("ReplicatedStorage")
+		:WaitForChild("Shared")
+		:WaitForChild("config")
+		:WaitForChild("FeatureFlags")
+)
 local CoopEventConfig = require(Shared:WaitForChild("config"):WaitForChild("CoopEventConfig"))
 
 local PlayerDataService = require(script.Parent:WaitForChild("PlayerDataService"))
@@ -105,7 +111,7 @@ function RaidRewardService.recordDamage(player: Player, amount: number): ()
 	_checkMilestones()
 end
 
-function RaidRewardService.payoutAndReset(): ()
+function RaidRewardService.payoutAndReset(killed: boolean?): ()
 	local entries = _getSortedEntries()
 	local totalSnapshot = math.round(_totalDamage)
 	table.clear(_damageByPlayer)
@@ -133,7 +139,8 @@ function RaidRewardService.payoutAndReset(): ()
 		local targetPlayer = entry.player
 		local bonusPct = BONUS_PCT_BY_RANK[rank] or 10
 		local bonusCash = math.max(25, math.round(basePool * (bonusPct / 100)))
-		local freeSpinGranted = (rank == 1)
+		-- ohne Kisten gibt es auch keine Gratis-Kiste
+		local freeSpinGranted = rank == 1 and FeatureFlags.CRATES
 
 		PlayerDataService.addCash(targetPlayer, bonusCash)
 		if freeSpinGranted then
@@ -144,17 +151,10 @@ function RaidRewardService.payoutAndReset(): ()
 		end
 		PlayerDataService.sync(targetPlayer)
 
-		local toastMsg = if freeSpinGranted
-			then string.format(
-				"★ RAID MVP #1! +$%d (+%d%%) & +1 Crate-Spin!",
-				bonusCash,
-				bonusPct
-			)
-			else string.format("◆ RAID #%d! +$%d (+%d%% Bonus)", rank, bonusCash, bonusPct)
+		-- die Meldung uebernimmt das Abschluss-Schild weiter unten
 		local toastColor = if rank == 1
 			then Color3.fromRGB(255, 210, 60)
 			else Color3.fromRGB(0, 235, 255)
-		PlayerDataService.sendToast(targetPlayer, toastMsg, toastColor)
 
 		local char = targetPlayer.Character
 		local hrp = if char then char:FindFirstChild("HumanoidRootPart") else nil
@@ -184,14 +184,31 @@ function RaidRewardService.payoutAndReset(): ()
 	Workspace:SetAttribute("RaidTotalDamage", 0)
 	Workspace:SetAttribute("RaidTopSummary", "Bereit — Schaden am Titan verursachen")
 
-	local bannerPayload: Remotes.RaidMvpBannerPayload = {
-		mvpName = mvp.player.DisplayName,
-		mvpDamage = math.round(mvp.damage),
-		totalDamage = totalSnapshot,
-		winners = winners,
-		isTest = false,
-	}
-	Remotes.get("RaidMvpBanner"):FireAllClients(bannerPayload)
+	-- jeder Helfer sieht seine eigene Beute
+	for _, entry in entries do
+		if entry.player.Parent ~= Players then
+			continue
+		end
+		local cash = 0
+		for _, winner in winners do
+			if winner.userId == entry.player.UserId then
+				cash = winner.bonusCash
+			end
+		end
+		local share = math.clamp(math.round(entry.damage / totalSnapshot * 100), 1, 100)
+		local bannerPayload: Remotes.RaidMvpBannerPayload = {
+			mvpName = mvp.player.DisplayName,
+			mvpDamage = math.round(mvp.damage),
+			totalDamage = totalSnapshot,
+			winners = winners,
+			isTest = false,
+			title = if killed then "TITAN BESIEGT!" else "TITAN IST WEG!",
+			subtitle = if cash > 0
+				then string.format("Dein Anteil: %d%%  ·  +$%d", share, cash)
+				else string.format("Dein Anteil: %d%%", share),
+		}
+		Remotes.get("RaidMvpBanner"):FireClient(entry.player, bannerPayload)
+	end
 end
 
 -- Reine Threshold-Aufloesung, 0 DataStore-Writes, State/Attribute werden wiederhergestellt.

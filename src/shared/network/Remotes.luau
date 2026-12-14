@@ -458,6 +458,8 @@ export type RaidMvpBannerPayload = {
 	totalDamage: number,
 	winners: { RaidMvpEntry },
 	isTest: boolean?,
+	title: string?,
+	subtitle: string?,
 }
 
 export type RequestFastTravelPayload = {

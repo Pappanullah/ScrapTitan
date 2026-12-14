@@ -482,7 +482,7 @@ function NpcHubService.init(): ()
 			lines = {
 				"3 gleiche Kerne? Ab in den Reaktor zur Fusion!",
 				"Overcharge bringt 2× Cash — aber pass auf Diebe auf.",
-				"MK-III Abyssal Colossus weckt sofort den Wächter...",
+				"Der Tiefsee-Riese weckt sofort den Wächter...",
 			},
 		},
 	}

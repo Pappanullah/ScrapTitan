@@ -679,15 +679,20 @@ function FeedbackController.init(): ()
 	Remotes.get("TitanImpact").OnClientEvent:Connect(function(payload: Remotes.TitanImpactPayload)
 		FeedbackController.playSfx("TITAN_IMPACT")
 		FeedbackController.shake(1.15, 1.0)
-		FeedbackController.showGlobalBanner(
-			string.format(
-				"NEUER TITAN: %s",
-				(string.upper(payload.titanName):gsub("^MK%-[IVX]+ ", ""))
-			),
-			"Schneide ihn in Stücke!",
-			payload.accentColor,
-			1.6
-		)
+		-- wartet, bis die Beute-Uebersicht weg ist
+		-- erst hier laden: PopupQueue laedt UiTheme und UiTheme laedt dieses Modul
+		local popups = require(script.Parent:WaitForChild("PopupQueue")) :: any
+		popups.push(2, function()
+			FeedbackController.showGlobalBanner(
+				string.format(
+					"NEUER TITAN: %s",
+					(string.upper(payload.titanName):gsub("^MK%-[IVX]+ ", ""))
+				),
+				"Schneide ihn in Stücke!",
+				payload.accentColor,
+				1.6
+			)
+		end)
 
 		-- Schockwellen-Ring & Staubwolke am Einschlagpunkt
 		local ring = Instance.new("Part")

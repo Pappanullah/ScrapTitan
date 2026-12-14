@@ -52,17 +52,9 @@ function CoopEventConfig.computeSquadSynergyMult(activeSquadSize: number): numbe
 	return 1.40
 end
 
-function CoopEventConfig.formatRareTitanBanner(
-	titanName: string,
-	rarityLabel: string,
-	mult: number
-): string
-	return string.format(
-		"★ SELTENER TITAN GESPAWNT: %s [%s %.1f×]!",
-		titanName,
-		rarityLabel,
-		mult
-	)
+function CoopEventConfig.formatRareTitanBanner(mult: number): string
+	-- den Namen zeigt schon das Schild "NEUER TITAN"
+	return string.format("★ SELTEN! Gibt %.1f× Geld!", mult)
 end
 
 return CoopEventConfig

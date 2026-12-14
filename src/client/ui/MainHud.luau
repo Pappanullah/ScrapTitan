@@ -2545,7 +2545,7 @@ local function _initRaidMvpBanner(screenGui: ScreenGui): ()
 
 	local banner = Instance.new("Frame")
 	banner.Name = "RaidMvpBanner"
-	banner.Size = UDim2.fromOffset(420, 56)
+	banner.Size = UDim2.fromOffset(420, 80)
 	banner.Position = UDim2.new(0.5, -210, 1, -258)
 	banner.BackgroundColor3 = UiTheme.COLORS.BG_DARK
 	banner.BackgroundTransparency = 0.06
@@ -2560,11 +2560,11 @@ local function _initRaidMvpBanner(screenGui: ScreenGui): ()
 
 	local titleLbl = Instance.new("TextLabel")
 	titleLbl.Name = "RaidMvpTitle"
-	titleLbl.Size = UDim2.new(1, -24, 0, 24)
+	titleLbl.Size = UDim2.new(1, -24, 0, 34)
 	titleLbl.Position = UDim2.fromOffset(12, 6)
 	titleLbl.BackgroundTransparency = 1
 	titleLbl.Font = Enum.Font.GothamBlack
-	titleLbl.TextSize = 15
+	titleLbl.TextSize = 28
 	titleLbl.TextScaled = false
 	titleLbl.TextColor3 = UiTheme.COLORS.ACCENT_GOLD
 	titleLbl.Text = ""
@@ -2574,11 +2574,11 @@ local function _initRaidMvpBanner(screenGui: ScreenGui): ()
 
 	local subLbl = Instance.new("TextLabel")
 	subLbl.Name = "RaidMvpSubtitle"
-	subLbl.Size = UDim2.new(1, -24, 0, 18)
-	subLbl.Position = UDim2.fromOffset(12, 31)
+	subLbl.Size = UDim2.new(1, -24, 0, 28)
+	subLbl.Position = UDim2.fromOffset(12, 44)
 	subLbl.BackgroundTransparency = 1
 	subLbl.Font = Enum.Font.GothamBold
-	subLbl.TextSize = 11
+	subLbl.TextSize = 20
 	subLbl.TextScaled = false
 	subLbl.TextColor3 = UiTheme.COLORS.TEXT_MAIN
 	subLbl.Text = ""
@@ -2597,14 +2597,19 @@ local function _initRaidMvpBanner(screenGui: ScreenGui): ()
 		titleLbl.Text = titleText
 		subLbl.Text = subText
 
-		banner.Position = UDim2.new(0.5, -210, 1, -232)
+		-- schmale Schirme: schmaler und unter den Knoepfen SHOP und MEHR
+		local narrow = screenGui.AbsoluteSize.X < 900
+		local width = if narrow then 300 else 420
+		local rest = if narrow then -168 else -258
+		banner.Size = UDim2.fromOffset(width, 80)
+		banner.Position = UDim2.new(0.5, -width / 2, 1, rest + 26)
 		banner.BackgroundTransparency = 0.35
 		bannerScale.Scale = 0.84
 		banner.Visible = true
 
 		TweenService
 			:Create(banner, TweenInfo.new(0.34, Enum.EasingStyle.Back, Enum.EasingDirection.Out), {
-				Position = UDim2.new(0.5, -210, 1, -258),
+				Position = UDim2.new(0.5, -width / 2, 1, rest),
 				BackgroundTransparency = 0.06,
 			})
 			:Play()
@@ -2626,7 +2631,7 @@ local function _initRaidMvpBanner(screenGui: ScreenGui): ()
 				banner,
 				TweenInfo.new(0.26, Enum.EasingStyle.Quad, Enum.EasingDirection.In),
 				{
-					Position = UDim2.new(0.5, -210, 1, -232),
+					Position = UDim2.new(0.5, -width / 2, 1, rest + 26),
 					BackgroundTransparency = 1,
 				}
 			)
@@ -2679,6 +2684,9 @@ local function _initRaidMvpBanner(screenGui: ScreenGui): ()
 							math.round(dmgPct),
 							_formatCashDot(bonusCash)
 						)
+						if type(payload.title) == "string" and payload.title ~= "" then
+							titleText = payload.title
+						end
 						if type(payload.subtitle) == "string" and payload.subtitle ~= "" then
 							subText = payload.subtitle
 						elseif
@@ -3654,7 +3662,7 @@ function MainHud.init(
 		local accent = if tier >= 5
 			then UiTheme.COLORS.ACCENT_GOLD
 			else UiTheme.COLORS.ACCENT_MAGENTA
-		tierBadge.Text = if tier >= 5 then "★ TIER V" else "◆ TIER IV"
+		tierBadge.Text = if tier >= 5 then "★ SELTEN" else "◆ SELTEN"
 		tierBadge.TextColor3 = accent
 		tierBadge.BackgroundColor3 = UiTheme.COLORS.BG_CARD:Lerp(accent, 0.2)
 		tierBadgeStroke.Color = accent
@@ -7161,7 +7169,16 @@ function MainHud.init(
 		end
 
 		local shownName = payload.titanName
-		for _, pair in { { "MK%-III", "Stufe 3" }, { "MK%-II", "Stufe 2" }, { "MK%-I", "Stufe 1" } } do
+		-- laengste zuerst, sonst wird aus "MK-IV" ein "Stufe 1V"
+		for _, pair in
+			{
+				{ "MK%-III", "Stufe 3" },
+				{ "MK%-II", "Stufe 2" },
+				{ "MK%-IV", "Stufe 4" },
+				{ "MK%-V", "Stufe 5" },
+				{ "MK%-I", "Stufe 1" },
+			}
+		do
 			shownName = (string.gsub(shownName, pair[1], pair[2]))
 		end
 		if payload.active then

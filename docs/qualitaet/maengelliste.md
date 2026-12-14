@@ -12,7 +12,7 @@ Beweisstufen A–E siehe Skill. Nummern werden nie neu vergeben.
 | M-0006 | SY-31 | Skills | „■ später“ mit schwarzem Kasten wirkt wie fehlendes Zeichen -> **Schloss-Bild** | S | behoben | B, Fenster Skills, Runde 1 |
 | M-0007 | TX-03 | Katapult-Aufforderung | „LAUNCH“ auf Englisch in deutscher Oberfläche -> **„START“** | S | behoben | B, Prompt-Wert, Runde 1 |
 | M-0008 | ZG-02 | Bossbalken | „EINSTURZ IN 17s!“ rot auf dunkelblau, schwer lesbar und unerklärt -> **heller Text, „Titan fällt um in 17 s“** | S | behoben | B, Countdown, Runde 1 |
-| M-0009 | TI-17 | Titan-Einsturz | Nach Ablauf steht wieder 100 %, 10 s später kein sichtbares Ergebnis oder Lohn-Erklärung -> **Abschlussmeldung mit Beute** | S | in Arbeit | B, Meldung da, Beute-Übersicht fehlt, Runde 1 |
+| M-0009 | TI-17 | Titan-Einsturz | Nach Ablauf steht wieder 100 %, 10 s später kein sichtbares Ergebnis oder Lohn-Erklärung -> **Abschlussmeldung mit Beute** | S | gebaut-ungeprüft | B fürs Verschwinden („TITAN IST WEG! · Dein Anteil“), Besiegen nicht gesehen, Runde 15 |
 | M-0010 | EM-23 | Schneiden-Knopf | Knopf leuchtet auch, wenn nichts in Reichweite ist -> **gedimmt mit „näher ran“** | S | behoben | B, PC+Handy, Runde 1 |
 | M-0011 | HUD-33 | Handy, Geldkarte und Balken | Taschentext am Handy etwa 10 Pixel hoch -> **mindestens 14** | S | behoben | B, 14 px, Runde 1 |
 | M-0012 | MO-01 | Gießerei | Glutbrocken sind nackte gelbe Würfel -> **Brocken mit Form und Glut** | S | behoben | B, Fels mit Kristallen, Runde 1 |
@@ -199,3 +199,16 @@ Beweisstufen A–E siehe Skill. Nummern werden nie neu vergeben.
 | M-0193 | HUD-11 | Boss-Angriff, Handy | Warnung abgeschnitten („SEISMISCHER SCHLAG —…“), „SPRINGEN“ fehlt, Schrift 12 -> **zwei Wörter, groß** | S | behoben | B, Warnung „MAGNET!“ groß und ganz (Beben und Laser nicht erneut gesehen), Runde 15 |
 | M-0194 | TX-04 | Aufgabe geschafft | „QUEST FERTIG: …“ englisch, lang, zweizeilig klein -> **kurz: was es gibt und wo** | M | gebaut-ungeprüft | D, QuestService, Runde 15 |
 | M-0195 | HUD-11 | Boss-Angriff | Warnung liegt über der Paket-Meldung, deren Text schaut darunter hervor -> **Meldung solange weg** | K | offen | B, Runde 15 |
+| M-0196 | TX-27 | Titan-Ende | Schild versprach „Crate-Spin“ und sprach von „MVP“, Kisten gibt es nicht -> **Anteil und Geld, sonst nichts** | M | behoben | B, gesehen, Runde 15 |
+| M-0197 | KN-06 | Titan-Ende, Handy | Übersicht lag über SHOP und MEHR -> **schmaler und tiefer** | S | gebaut-ungeprüft | D, neue Lage am Handy noch nicht gesehen, Runde 15 |
+| M-0198 | TX-11 | Titan-Wechsel | Vier Meldungen übereinander -> **nacheinander, „Zeit um“ gestrichen** | S | behoben | B, erst Übersicht, dann „SELTENER TITAN“, Runde 15 |
+| M-0199 | TX-06 | Titan-Leiste | „Stufe 1V“ statt „Stufe 4“ -> **Ersetzung nach Länge** | S | gebaut-ungeprüft | D, MainHud, Runde 15 |
+| M-0200 | KN-06 | Große Touch-Geräte | Sprung-Knopf lag auf SCHNEIDEN -> **Schneiden höher** | B | behoben | B, Simulation großes Gerät, beide Knöpfe getrennt (Finger ungeprüft), Runde 15 |
+| M-0201 | TX-08 | Seltener Titan | „SELTENER TITAN GESPAWNT … (TIER IV) 3.5×“ -> **„SELTEN! Gibt 3.5× Geld!“** | M | gebaut-ungeprüft | D, CoopEventConfig, Runde 15 |
+| M-0202 | TX-03 | Titan-Namen | „Abyssal Colossus“, „Solar Behemoth“ -> **deutsche Namen** | M | behoben | B, „Tiefsee-Koloss“ in der Leiste, Runde 15 |
+| M-0203 | TX-03 | Docks | „AUTOMATED FOUNDRY DOCK“, „SCHILD: ONLINE“ -> **„DOCK STUFE 2“, „GESCHÜTZT“** | M | gebaut-ungeprüft | D, Runde 15 |
+| M-0204 | TX-03 | Titan-Herz | „LOCKED (2/12)“ -> **„ERST NOCH 10 TEILE!“** | S | gebaut-ungeprüft | D, TitanSpawnerService, Runde 15 |
+| M-0205 | TX-02 | Treffer-Zahlen | „KRIT“ -> **„SUPER“** | K | gebaut-ungeprüft | D, Runde 15 |
+| M-0206 | TX-02 | Titan-Leiste | „TIER IV“ -> **„SELTEN“** | K | gebaut-ungeprüft | D, Runde 15 |
+| M-0207 | TX-01 | Bonus-Feld | „Bonus: lauf los!“ erklärt nicht, warum die Uhr steht -> **sagen, was zählt** | K | offen | B, Runde 15 |
+| M-0208 | SP-01 | Titan-Folge | Nach entkommenen Titanen kommt ein stärkerer; Anfänger schafft ihn nie -> **erst nach Sieg steigen** | M | offen | B, Stufe 4 bei frischem Spielstil, Runde 15 |

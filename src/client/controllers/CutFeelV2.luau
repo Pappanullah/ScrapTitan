@@ -788,7 +788,7 @@ local function _onState(payload: Remotes.CutV2Payload): ()
 	):Play()
 
 	if payload.crit then
-		_popNumber(payload.position, "KRIT " .. tostring(payload.amount), 280, COLORS.ACCENT_GOLD)
+		_popNumber(payload.position, "SUPER " .. tostring(payload.amount), 280, COLORS.ACCENT_GOLD)
 	elseif payload.weakHit then
 		_popNumber(payload.position + Vector3.yAxis * 2, "x2", 110, COLORS.ACCENT_CYAN)
 	end

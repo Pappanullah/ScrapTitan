@@ -4,14 +4,14 @@
 
 | Vorgabe | Soll | Ist |
 |---|---|---|
-| Neue Mängel | 60 | 53 |
-| Behoben (Stufe B) | 30 | 36 |
-| Davon schwer/Blocker | 10 | 9 |
+| Neue Mängel | 60 | 66 |
+| Behoben (Stufe B) | 30 | 40 |
+| Davon schwer/Blocker | 10 | 11 |
 | Wow oder Neubau | Neubau | 1 (Optionen-Fenster) |
 | Bereiche | 5 | 5 (Spielgefühl, Verständlichkeit, Oberfläche, Wirtschaft, Modelle) |
 | Kataloge | 6 | 0 |
 | Eigene Ideen | 5 | 5 |
-| Neue Aufgaben/Mängel | 50 | 53 |
+| Neue Aufgaben/Mängel | 50 | 66 |
 
 ## Neuling gespielt
 Frischer Test-Speicher, Handy-Simulation iPhone 13 (teils PC, weil die Simulation beim Neustart wegfiel), gelaufen und gedrückt wie ein Spieler.
@@ -69,3 +69,6 @@ Alter Spieler, alle Standpunkte und Fenster, Angriffs-Liste, sechs Kataloge, zeh
 | Verkaufen nach Tod | Stand betreten, keine Fehlermeldung |
 
 Damit: ST-29 Ja (C), ST-32 Ja (C), ST-38 Ja (C).
+
+## Eigene Fehler
+- Ein Lade-Ring (FeedbackController → PopupQueue → UiTheme → FeedbackController) ließ im Test die ganze Anzeige verschwinden. Sofort behoben. Die Projekt-Prüfung findet so etwas nicht.

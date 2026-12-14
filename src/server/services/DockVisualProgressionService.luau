@@ -27,17 +27,17 @@ export type PulseEntry = {
 }
 
 local TIER_TITLES: { [number]: string } = {
-	[1] = "◆ TIER I · ROOKIE SCRAP BAY",
-	[2] = "◆ TIER II · AUTOMATED FOUNDRY DOCK",
-	[3] = "◆ TIER III · CYBER-TITAN DRYDOCK",
-	[4] = "★ TIER IV · APEX OVERLORD HANGAR",
+	[1] = "◆ DOCK STUFE 1",
+	[2] = "◆ DOCK STUFE 2",
+	[3] = "◆ DOCK STUFE 3",
+	[4] = "★ DOCK STUFE 4",
 }
 
 local TIER_SHORT_NAMES: { [number]: string } = {
-	[1] = "Rookie Scrap Bay",
-	[2] = "Automated Foundry Dock",
-	[3] = "Cyber-Titan Drydock",
-	[4] = "Apex Overlord Hangar",
+	[1] = "Dock Stufe 1",
+	[2] = "Dock Stufe 2",
+	[3] = "Dock Stufe 3",
+	[4] = "Dock Stufe 4",
 }
 
 local DockVisualProgressionService = {}
@@ -964,7 +964,7 @@ local function _buildShowcaseTerminal(
 		"TierLabel",
 		UDim2.fromScale(0.06, 0.26),
 		UDim2.fromScale(0.88, 0.17),
-		string.format("◆ HANGAR TIER %d/4", tier),
+		string.format("◆ DOCK STUFE %d/4", tier),
 		accent,
 		Enum.Font.GothamBold
 	)

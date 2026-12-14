@@ -1101,7 +1101,7 @@ _updateDockShieldVisual = function(dock: DockSlot): ()
 		dock.warningBeacon.Transparency = 0
 		dock.warningBeacon.Color = Color3.fromRGB(255, 50, 50)
 		dock.statusBoardLabel.Text =
-			string.format("%s\nSCHILD: OFFLINE (RAUB!)\n+$%d/s", owner.DisplayName, passive)
+			string.format("%s\nACHTUNG: OFFEN!\n+$%d/s", owner.DisplayName, passive)
 		dock.statusBoardLabel.TextColor3 = Color3.fromRGB(255, 75, 75)
 	elseif session.shieldVoluntaryOff then
 		dock.shieldBarrier.Transparency = 1
@@ -1115,7 +1115,7 @@ _updateDockShieldVisual = function(dock: DockSlot): ()
 		dock.warningBeacon.Transparency = 0.65
 		dock.warningBeacon.Color = Color3.fromRGB(70, 210, 255)
 		dock.statusBoardLabel.Text =
-			string.format("%s\nSCHILD: ONLINE\n+$%d/s", owner.DisplayName, passive)
+			string.format("%s\nGESCHÜTZT\n+$%d/s", owner.DisplayName, passive)
 		dock.statusBoardLabel.TextColor3 = Color3.fromRGB(85, 235, 255)
 	end
 end

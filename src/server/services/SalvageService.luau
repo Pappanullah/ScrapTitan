@@ -508,7 +508,7 @@ function SalvageService.damageTitanPartWithExecution(
 	end
 	if hitAccepted and detached and isCoreTarget then
 		SalvageService.recordServerTitanKill(player.DisplayName)
-		RaidRewardService.payoutAndReset()
+		RaidRewardService.payoutAndReset(true)
 	end
 	if hitAccepted and detached and wasWeakpoint then
 		local tierAttr = Workspace:GetAttribute("TitanEndgameTier")

@@ -616,7 +616,7 @@ local function _assignCritWeakpoints(): ()
 		hl.Parent = chosen
 		local ui = _partUIs[chosen]
 		if ui then
-			ui.text.Text = "KRIT! "
+			ui.text.Text = "SUPER! "
 				.. ((chosen:GetAttribute("DisplayName") :: string?) or chosen.Name)
 			ui.text.TextColor3 = Color3.fromRGB(255, 225, 85)
 		end
@@ -846,11 +846,7 @@ function TitanSpawnerService.spawnTitan(
 	then
 		_lastRareAnnounceAt = os.clock()
 		Remotes.get("ActionFeed"):FireAllClients({
-			text = CoopEventConfig.formatRareTitanBanner(
-				classDef.displayName,
-				classDef.rarityLabel,
-				classDef.cashMultiplier
-			),
+			text = CoopEventConfig.formatRareTitanBanner(classDef.cashMultiplier),
 			color = Color3.fromRGB(255, 210, 60),
 		})
 		Workspace:SetAttribute("LastRareTitanAnnounced", classDef.displayName)
@@ -1379,8 +1375,12 @@ function TitanSpawnerService.spawnTitan(
 	end
 
 	local needed = math.ceil(_totalBreakGroups * TitanConfig.CORE_EXPOSE_RATIO)
-	_partUIs[core] =
-		_attachPartGui(core, string.format("LOCKED (0/%d)", needed), coreCfg.maxHp, coreCfg.maxHp)
+	_partUIs[core] = _attachPartGui(
+		core,
+		string.format("ERST NOCH %d TEILE!", needed),
+		coreCfg.maxHp,
+		coreCfg.maxHp
+	)
 	_corePart = core
 	_activeTitanModel = model
 	_assignCritWeakpoints()
@@ -1716,7 +1716,7 @@ function TitanSpawnerService.damagePart(
 			local needed = math.ceil(_totalBreakGroups * TitanConfig.CORE_EXPOSE_RATIO)
 			if not _coreExposed and _corePart and _partUIs[_corePart] then
 				_partUIs[_corePart].text.Text =
-					string.format("LOCKED (%d/%d)", _detachedCount, needed)
+					string.format("ERST NOCH %d TEILE!", math.max(needed - _detachedCount, 1))
 			end
 
 			if _detachedCount >= needed then
@@ -1938,9 +1938,6 @@ function TitanSpawnerService.init(): ()
 					_titanActive
 					and os.clock() - _spawnTimestamp >= TitanConfig.MAX_TITAN_LIFETIME
 				then
-					for _, p in Players:GetPlayers() do
-						PlayerDataService.sendToast(p, "Zeit um! Ein neuer Titan ist da.")
-					end
 					TitanSpawnerService.spawnTitan()
 				else
 					_broadcastTitanState()
