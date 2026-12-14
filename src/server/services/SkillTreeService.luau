@@ -59,7 +59,7 @@ function SkillTreeService.init(): ()
 		if sp < node.cost then
 			PlayerDataService.sendToast(
 				player,
-				"Nicht genug Skill-Punkte!",
+				"Nicht genug Talent-Punkte!",
 				Color3.fromRGB(255, 110, 110)
 			)
 			return
@@ -132,7 +132,7 @@ function SkillTreeService.init(): ()
 		DataService.savePlayer(player)
 		PlayerDataService.sendToast(
 			player,
-			string.format("Skills zurueckgesetzt! +%d Skill-Punkte erstattet.", refund),
+			string.format("Skills zurueckgesetzt! +%d Talent-Punkte erstattet.", refund),
 			Color3.fromRGB(100, 220, 255)
 		)
 	end)

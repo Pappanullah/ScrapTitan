@@ -54,7 +54,7 @@ for t = 1, SeasonPassConfig.MAX_TIER do
 			tier = t,
 			kind = "SkillPoints",
 			amount = 1,
-			title = "+1 Skill-Punkt",
+			title = "+1 Talent-Punkt",
 			color = Color3.fromRGB(255, 215, 70),
 		}
 	else

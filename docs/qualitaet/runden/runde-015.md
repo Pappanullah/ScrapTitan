@@ -4,14 +4,14 @@
 
 | Vorgabe | Soll | Ist |
 |---|---|---|
-| Neue Mängel | 60 | 66 |
-| Behoben (Stufe B) | 30 | 40 |
-| Davon schwer/Blocker | 10 | 11 |
+| Neue Mängel | 60 | 71 |
+| Behoben (Stufe B) | 30 | 43 |
+| Davon schwer/Blocker | 10 | 13 |
 | Wow oder Neubau | Neubau | 1 (Optionen-Fenster) |
 | Bereiche | 5 | 5 (Spielgefühl, Verständlichkeit, Oberfläche, Wirtschaft, Modelle) |
 | Kataloge | 6 | 0 |
 | Eigene Ideen | 5 | 5 |
-| Neue Aufgaben/Mängel | 50 | 66 |
+| Neue Aufgaben/Mängel | 50 | 71 |
 
 ## Neuling gespielt
 Frischer Test-Speicher, Handy-Simulation iPhone 13 (teils PC, weil die Simulation beim Neustart wegfiel), gelaufen und gedrückt wie ein Spieler.
@@ -72,3 +72,8 @@ Damit: ST-29 Ja (C), ST-32 Ja (C), ST-38 Ja (C).
 
 ## Eigene Fehler
 - Ein Lade-Ring (FeedbackController → PopupQueue → UiTheme → FeedbackController) ließ im Test die ganze Anzeige verschwinden. Sofort behoben. Die Projekt-Prüfung findet so etwas nicht.
+
+## Angriffe (Runde 15, Handy-Simulation)
+- Geschenk 3× schnell getippt: nur einmal gebucht (+150) – C
+- Aufgabe 2× schnell getippt: nur einmal gebucht, Knopf zeigt „Fertig“ – C
+- Gesperrten Knopf angetippt: Erklärung erscheint – C

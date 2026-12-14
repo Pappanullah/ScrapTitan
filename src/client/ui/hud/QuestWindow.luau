@@ -97,7 +97,7 @@ function QuestWindow.create(parent: Instance)
 	local weekProgress = WindowKit.label(weekCard, "", 24, 96, 28)
 	WindowKit.label(
 		weekCard,
-		string.format("$%d + %d Skill-Punkte", weekDef.rewardCash, weekDef.skillPoints or 1),
+		string.format("$%d + %d Talent-Punkte", weekDef.rewardCash, weekDef.skillPoints or 1),
 		22,
 		126,
 		24

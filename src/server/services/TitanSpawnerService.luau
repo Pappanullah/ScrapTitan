@@ -1864,7 +1864,7 @@ function TitanSpawnerService.damagePart(
 			PlayerDataService.sync(player)
 			PlayerDataService.sendToast(
 				player,
-				"+1 Skill-Punkt (Titan-Kern geerntet)!",
+				"+1 Talent-Punkt (Titan-Kern geerntet)!",
 				Color3.fromRGB(255, 215, 70)
 			)
 

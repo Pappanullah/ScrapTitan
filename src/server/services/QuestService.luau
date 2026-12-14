@@ -95,7 +95,7 @@ function QuestService.init(): ()
 		PlayerDataService.sync(player)
 		PlayerDataService.sendToast(
 			player,
-			string.format("Quest-Belohnung: +$%d & +%d Skill-Punkt!", def.rewardCash, points),
+			string.format("Aufgabe: +$%d und +%d Talent-Punkt!", def.rewardCash, points),
 			Color3.fromRGB(100, 255, 145)
 		)
 	end)

@@ -131,7 +131,7 @@ function RebirthService.init(): ()
 		local rankLabel = SkillTreeConfig.getRankLabel(nextRebirth)
 		PlayerDataService.sendToast(
 			player,
-			string.format("REBIRTH %s! +35%% Cash-Multi & +2 Skill-Punkte!", rankLabel),
+			string.format("REBIRTH %s! +35%% Cash-Multi & +2 Talent-Punkte!", rankLabel),
 			Color3.fromRGB(255, 215, 70)
 		)
 	end)

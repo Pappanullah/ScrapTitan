@@ -29,11 +29,7 @@ function DailyRewardService.init(): ()
 		local lastDay = session.profile.lastDailyClaimDay or 0
 
 		if lastDay >= today then
-			PlayerDataService.sendToast(
-				player,
-				"Heutige Daily-Belohnung bereits abgeholt!",
-				Color3.fromRGB(255, 200, 90)
-			)
+			PlayerDataService.sendToast(player, "Heute schon geholt!", Color3.fromRGB(255, 200, 90))
 			return
 		end
 

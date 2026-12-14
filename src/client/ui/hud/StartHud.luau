@@ -355,7 +355,7 @@ local function _buildMenus(screenGui: ScreenGui, openWindow: (string) -> ()): ()
 				if not answering then
 					answering = true
 					FeedbackController.playSfx("UI_CLICK")
-					caption.Text = "Noch zu! " .. hint
+					caption.Text = "Erst " .. hint .. "!"
 					caption.TextColor3 = UiTheme.COLORS.ACCENT_GOLD
 					task.delay(1.6, function()
 						answering = false

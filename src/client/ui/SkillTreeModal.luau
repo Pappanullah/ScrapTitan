@@ -144,7 +144,7 @@ function SkillTreeModal.create(parent: Instance): SkillTreeModalHandle
 	spLabel.TextXAlignment = Enum.TextXAlignment.Center
 	spLabel.TextTruncate = Enum.TextTruncate.AtEnd
 	spLabel.TextColor3 = UiTheme.COLORS.ACCENT_GOLD
-	spLabel.Text = "Skill-Punkte: 0 SP"
+	spLabel.Text = "Talent-Punkte: 0 SP"
 	spLabel.ZIndex = 35
 	spLabel.Parent = spBadge
 
@@ -418,7 +418,7 @@ function SkillTreeModal.create(parent: Instance): SkillTreeModalHandle
 	detailsLbl.TextTruncate = Enum.TextTruncate.AtEnd
 	detailsLbl.TextColor3 = UiTheme.COLORS.TEXT_MAIN
 	detailsLbl.Text =
-		"BELOHNUNG PRO REBIRTH:\n◆ +35% permanenter Cash-Multiplikator\n◆ +2 Skill-Punkte für den Skill-Tree\n◆ Wachsende Mini-Titan-Statue auf deinem Dock + Rang-Tag + Cutter-Aura!\n\nBEHALTEN: Gadgets, Dock-Defenses, Gamepasses, Index, Sockel-Kerne & Skills.\nZURÜCKGESETZT: Cash ($0) & Basis-Upgrades (Stufe 1)."
+		"BELOHNUNG PRO REBIRTH:\n◆ +35% permanenter Cash-Multiplikator\n◆ +2 Talent-Punkte für den Skill-Tree\n◆ Wachsende Mini-Titan-Statue auf deinem Dock + Rang-Tag + Cutter-Aura!\n\nBEHALTEN: Gadgets, Dock-Defenses, Gamepasses, Index, Sockel-Kerne & Skills.\nZURÜCKGESETZT: Cash ($0) & Basis-Upgrades (Stufe 1)."
 	detailsLbl.ZIndex = 35
 	detailsLbl.Parent = detailsPanel
 
@@ -457,7 +457,7 @@ function SkillTreeModal.create(parent: Instance): SkillTreeModalHandle
 		local rebirths = state.rebirths or 0
 		local unlocked = state.unlockedSkills or {}
 
-		spLabel.Text = string.format("Skill-Punkte: %d SP", sp)
+		spLabel.Text = string.format("Talent-Punkte: %d SP", sp)
 
 		for skillId, w in pairs(nodeWidgets) do
 			local isUnlocked = unlocked[skillId] == true
