@@ -194,6 +194,7 @@ local function _handleCommand(player: Player, rawMsg: string): ()
 		PlayerDataService.setUpgradeLevel(player, "CarryCapacity", 1)
 		PlayerDataService.setUpgradeLevel(player, "WalkSpeed", 1)
 		PlayerDataService.setUpgradeLevel(player, "DockShieldDuration", 1)
+		PlayerDataService.setUpgradeLevel(player, "MagnetRadius", 1)
 
 		session.profile.rebirths = 0
 		session.profile.skillPoints = 0

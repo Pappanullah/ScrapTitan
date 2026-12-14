@@ -494,7 +494,7 @@ local function _updateHud(now: number): ()
 	if showHeat and not _heatPanel.Visible then
 		_heatShows += 1
 	end
-	_heatPanel.Visible = showHeat
+	_heatPanel.Visible = showHeat and not UiTheme.isWindowOpen()
 	_heatFill.Size = UDim2.fromScale(math.clamp(heat / 100, 0, 1), 1)
 	local gold = not jammed and heat >= RULES.GOLD_MIN and heat <= RULES.GOLD_MAX
 	if jammed then
@@ -518,7 +518,7 @@ local function _updateHud(now: number): ()
 	end
 
 	local left = _comboUntil - now
-	_comboPanel.Visible = left > 0 and _combo >= 2
+	_comboPanel.Visible = left > 0 and _combo >= 2 and not UiTheme.isWindowOpen()
 	if _comboPanel.Visible then
 		_comboTime.Size = UDim2.fromOffset(100 * math.clamp(left / RULES.COMBO_WINDOW, 0, 1), 6)
 	end

@@ -163,7 +163,8 @@ local function _recordProgress(player: Player, contractId: string, delta: number
 	local prev = entry.progress
 	entry.progress = math.min(def.target, prev + delta)
 
-	if prev < def.target and entry.progress >= def.target then
+	-- in der neuen Oberflaeche gibt es kein Terminal zum Abholen, also auch keine Meldung
+	if prev < def.target and entry.progress >= def.target and not FeatureFlags.NEW_HUD then
 		PlayerDataService.sendToast(
 			player,
 			"AUFTRAG ERFÜLLT: " .. def.title .. " — Im Bazaar-Terminal abholen!",

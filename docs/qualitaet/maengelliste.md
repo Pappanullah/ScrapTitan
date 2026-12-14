@@ -245,7 +245,11 @@ Beweisstufen A–E siehe Skill. Nummern werden nie neu vergeben.
 | M-0243 | TX-04 | Englisch, Event | Event-Name und Untertitel blieben deutsch -> **übersetzt** | K | gebaut-ungeprüft | D |
 | M-0244 | EM-23 | Schneide-Knopf | „Näher ran“ verschwindet nach 1 Sekunde, Halten bleibt dann stumm -> **steht, solange man drückt** | S | behoben | B, neuer Spieler am Start |
 | M-0245 | FE-29 | Meldungen Handy | Schild-Warnung und Goldregen liegen übereinander und auf der Geldkarte -> **untereinander und schmaler** | S | gebaut-ungeprüft | C, Meldungen per Testskript ausgelöst |
-| M-0246 | HUD-03 | Hinter dem Titan | Kamera steckt im Titan, Figur und Weg kaum zu sehen -> **Titan durchsichtig, wenn er die Sicht verdeckt** | S | offen | B, neuer Spieler beim dritten Kristall |
+| M-0246 | HUD-03 | Hinter dem Titan | Kamera steckt im Titan, Figur und Weg kaum zu sehen -> **Titan durchsichtig, wenn er die Sicht verdeckt** | S | gebaut-ungeprüft | C, Figur per Testskript hinter den Titan gestellt: Figur und Weg sichtbar |
 | M-0247 | TX-02 | Schneiden | „+24% KRAFT · ÜBERHITZT!“ versteht ein Kind nicht -> **ein Bild oder ein Wort** | M | offen | B, neuer Spieler |
 | M-0248 | HUD-03 | Schneiden Handy | „AB! $36“ und Serien-Balken liegen über dem Bonus-Feld -> **tiefer und kleiner** | M | offen | B, neuer Spieler |
-| M-0249 | FE-29 | Goldregen | „+Goldzahnrad“ steht riesig vor der Figur -> **klein über der Geldkarte** | K | offen | B, neuer Spieler |
+| M-0249 | FE-29 | Goldregen | „+Goldzahnrad“ steht riesig vor der Figur -> **klein über der Geldkarte** | K | gebaut-ungeprüft | D, kleiner und nie über Fenstern |
+| M-0250 | FE-29 | Shop offen | „VERKAUFT!“ und „+Teil“ liegen über dem Fenster -> **nicht über Fenster legen** | M | behoben | B, Shop nach dem Schneiden |
+| M-0251 | FE-29 | Shop offen | Serien-Zahl und Hitze-Balken liegen quer über den Karten -> **bei offenem Fenster weg** | S | behoben | B, Shop direkt nach dem Schneiden |
+| M-0252 | TX-06 | Meldung | „Im Bazaar-Terminal abholen!“, das es nicht gibt -> **Meldung abschalten** | S | gebaut-ungeprüft | D, ContractService |
+| M-0253 | ST-07 | Test-Befehl | /resetprofile setzt den Magnet nicht zurück -> **auch Magnet** | K | gebaut-ungeprüft | D, nur für Tests |

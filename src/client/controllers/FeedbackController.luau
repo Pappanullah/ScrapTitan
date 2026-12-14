@@ -418,6 +418,12 @@ end
 
 -- O76: grosser Stempel, wenn die Tasche geleert und bezahlt wurde
 local function _showSold(delta: number): ()
+	-- nicht ueber ein offenes Fenster stempeln (die Muenzen fliegen trotzdem)
+	-- erst hier laden: UiTheme laedt selbst dieses Modul
+	local theme = require(script.Parent.Parent:WaitForChild("ui"):WaitForChild("UiTheme")) :: any
+	if theme.isWindowOpen() then
+		return
+	end
 	_soldAt = os.clock()
 	local gui = _ensureFxGui()
 	local stamp = Instance.new("TextLabel")

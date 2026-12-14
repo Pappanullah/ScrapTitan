@@ -5608,6 +5608,11 @@ function MainHud.init(
 	local toastToken = 0
 	local toastStroke = toastLbl:FindFirstChildOfClass("UIStroke")
 	local function _showToast(text: string, color: Color3?, strokeColor: Color3?): ()
+		-- "+Teil" beim Einsammeln: klein, und nie ueber einem offenen Fenster
+		local pickup = string.sub(text, 1, 1) == "+" and not string.find(text, "$", 1, true)
+		if pickup and UiTheme.isWindowOpen() then
+			return
+		end
 		toastToken += 1
 		local t = toastToken
 		toastLbl.Text = text
@@ -5622,6 +5627,10 @@ function MainHud.init(
 		local narrow = touch or screenGui.AbsoluteSize.X < 900
 		toastLbl.Size = UDim2.fromOffset(if narrow then 290 else 460, 34)
 		local half = if narrow then -186 else -230
+		if pickup then
+			toastLbl.Size = UDim2.fromOffset(200, 24)
+			half = -100
+		end
 		toastLbl.Position = if UiTheme.isWindowOpen()
 			then UDim2.new(0.5, half, 0, 4)
 			else UDim2.new(0.5, half, 1, if touch then -108 else -124)
