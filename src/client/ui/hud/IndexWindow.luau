@@ -180,9 +180,10 @@ function IndexWindow.create(parent: Instance, entries: { Entry })
 			end
 		end
 
+		-- nur zaehlen, was man im Fenster auch sehen kann
 		local found = 0
-		for _, has in discovered do
-			if has then
+		for _, entry in entries do
+			if discovered[entry.key] then
 				found += 1
 			end
 		end
@@ -195,7 +196,12 @@ function IndexWindow.create(parent: Instance, entries: { Entry })
 			card.LayoutOrder = if has then order else 1000 + order
 			WindowKit.outline(card)
 			_icon(card, entry, has)
-			WindowKit.label(card, if has then entry.name else "Noch offen", 15, 48, 32)
+			-- leere Karten sagen, was zu tun ist
+			local todo = if tab == 1
+				then "Schneide es ab!"
+				elseif tab == 2 then "Hol den Kern!"
+				else "Noch nie gefunden"
+			WindowKit.label(card, if has then entry.name else todo, 15, 48, 32)
 		end
 
 		local goal = ""
@@ -207,7 +213,7 @@ function IndexWindow.create(parent: Instance, entries: { Entry })
 		end
 		progress.Text = if found == 0
 			then "Schneide den Titan und finde Teile!"
-			else string.format("Alles zusammen: %d%s", found, goal)
+			else string.format("Gefunden: %d von %d%s", found, #entries, goal)
 	end
 
 	local chooseTab = WindowKit.tabs(

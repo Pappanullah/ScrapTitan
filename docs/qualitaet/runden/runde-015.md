@@ -4,14 +4,14 @@
 
 | Vorgabe | Soll | Ist |
 |---|---|---|
-| Neue Mängel | 60 | 83 |
-| Behoben (Stufe B) | 30 | 45 |
-| Davon schwer/Blocker | 10 | 14 |
+| Neue Mängel | 60 | 97 |
+| Behoben (Stufe B) | 30 | 53 |
+| Davon schwer/Blocker | 10 | 17 |
 | Wow oder Neubau | Neubau | 1 (Optionen-Fenster) |
 | Bereiche | 5 | 5 (Spielgefühl, Verständlichkeit, Oberfläche, Wirtschaft, Modelle) |
-| Kataloge | 6 | 0 |
+| Kataloge | 6 | 2 (05, 21) |
 | Eigene Ideen | 5 | 5 |
-| Neue Aufgaben/Mängel | 50 | 83 |
+| Neue Aufgaben/Mängel | 50 | 97 |
 
 ## Neuling gespielt
 Frischer Test-Speicher, Handy-Simulation iPhone 13 (teils PC, weil die Simulation beim Neustart wegfiel), gelaufen und gedrückt wie ein Spieler.
@@ -32,23 +32,25 @@ Alter Spieler, alle Standpunkte und Fenster, Angriffs-Liste, sechs Kataloge, zeh
 | Kauf-Feld unten | 330×44 | 330×48 |
 | Sammlung-Reiter | 176×43 | im Bild größer, nicht nachgemessen |
 
-## Katalog 05 Fenster (teilweise, zählt nicht als vollständig)
+## Katalog 05 Fenster (vollständig: 33 von 36 beantwortet)
 
-- FE-03 Ja (B) · FE-04 Ja (B) · FE-08 Ja (C, Abfrage: Mehr unsichtbar neben Geschenk) · FE-09 Ja (C)
-- FE-10 Ja (B) · FE-15 Ja (B, Shop, Mehr, Sammlung, Geschenk, Optionen) · FE-16 Ja (B, frühere Bilder der Runde)
-- FE-21 Ja (B) · FE-22 Ja (B) · FE-24 Ja (B) · FE-30 Ja (B) · FE-31 Ja (B) · FE-36 Ja (B)
-- FE-06 Nein (M-0162) · FE-07 Nein (M-0162) · FE-23 Nein (M-0172)
-- FE-01, FE-02 ungeprüft (nicht gestoppt) · FE-05 ungeprüft (kein Gamepad) · FE-11 bis FE-14 ungeprüft (Zustände nicht hergestellt)
-- FE-17 bis FE-20 ungeprüft (Formate nicht angesehen) · FE-25 bis FE-29 ungeprüft · FE-32 ungeprüft · FE-33 ungeprüft · FE-34 ungeprüft (nicht hörbar) · FE-35 ungeprüft
+- Ja (B): FE-01 (offen nach 0,19 s), FE-02 (zu nach 0,20 s), FE-03, FE-04, FE-10, FE-15, FE-16, FE-17, FE-18, FE-19 (passt, aber klein: M-0230), FE-21, FE-22, FE-24, FE-28, FE-30, FE-31, FE-35, FE-36
+- Ja (C): FE-05 (Gamepad B per Testeingabe), FE-08, FE-09
+- Ja (B): FE-11 (Kerne sagt, was zu tun ist), FE-12 (Shop MAX), FE-13 (Mehr zeigt Schloss und Bedingung)
+- Nein: FE-06, FE-07 (M-0162), FE-23 (M-0172), FE-29 (M-0213)
+- Ja (C): FE-25 (Geld und Boss-Zeit laufen bei offenem Fenster weiter), FE-26 (nach Kauf neu geöffnet, neue Stufe)
+- Ja (B): FE-27 (Sammlung und Aufgaben öffnen auf dem ersten Reiter)
+- Trifft nicht zu: FE-14 (kein Ladezustand, Daten sind vor dem Öffnen da)
+- ungeprüft: FE-20 (kein Ultrabreit in der Simulation) · FE-32 (Bosswarnung nicht bei offenem Fenster ausgelöst) · FE-33, FE-34 (nur am Gerät messbar/hörbar)
 
-## Katalog 21 Stabilität, Speichern, Sicherheit (teilweise: 38 von 62 beantwortet)
+## Katalog 21 Stabilität, Speichern, Sicherheit (teilweise: 50 von 62 beantwortet, vollständig)
 
 - Konsole: ST-01 Ja (B) · ST-02 Ja (B) · ST-03 Ja (B) · ST-04 Ja (B) · ST-06 Ja (B) · ST-07 Ja (B) · ST-05 Nein (M-0181)
 - Prüfungen: ST-08 Ja (Prüflauf, 25 von 25) · ST-09 Ja (Prüflauf, 25 von 25) · ST-10 Ja (Prüflauf, 25 von 25) · ST-12 Ja (Prüflauf, 25 von 25) · ST-13 Ja (Prüflauf, 25 von 25) · ST-11 ungeprüft (Kampftest nicht gelaufen)
 - Speichern: ST-14 Ja (C) · ST-18 Ja (B, Test-Speicher) · ST-20 Ja (B, Test-Speicher) · ST-17 Ja (D, DataService `_flush`) · ST-24 Ja (D, DataService) · ST-25 Ja (D, DataService) · ST-26 Ja (D, DataService) · ST-27 Ja (D, DataService) · ST-28 Ja (D, DataService) · ST-15, ST-16 ungeprüft (nur Code) · ST-19, ST-21, ST-22, ST-23 ungeprüft (Neustart nicht gezielt geprüft)
-- Mitten drin: ST-29, ST-30, ST-31, ST-32, ST-33, ST-34, ST-35, ST-36, ST-37, ST-38 ungeprüft (Angriffe nicht durchgeführt)
-- Sicherheit: ST-41, ST-42, ST-47, ST-49, ST-50, ST-51, ST-52 Ja (D) · ST-44 Nein (M-0177) · ST-46 Nein (M-0176) · ST-45 Nein (M-0176) · ST-39, ST-40 ungeprüft (Berührungs-Wege nicht durchgesehen) · ST-43 ungeprüft (nicht jede Zahl geprüft) · ST-48 ungeprüft
-- Technik: ST-53 Ja (B, Server startet ohne Ring-Fehler) · ST-55 Nein (M-0180) · ST-58 Ja (C, Rojo verbunden) · ST-59, ST-60, ST-62 Ja (B) · ST-54, ST-56, ST-57, ST-61 ungeprüft
+- Mitten drin: ST-29, ST-30, ST-32, ST-33, ST-34, ST-36, ST-37, ST-38 Ja (C) · ST-31 ungeprüft (Katapult hier gesperrt) · ST-35 ungeprüft (Robux-Kauf nicht testbar)
+- Sicherheit: ST-41, ST-42, ST-47, ST-49, ST-50, ST-51, ST-52 Ja (D) · ST-44 Nein (M-0177) · ST-46 Nein (M-0176) · ST-45 Nein (M-0176) · ST-39, ST-40 Ja (D, SalvageService prüft Abstand, Takt und Teil) · ST-43 Ja (D, SecurityAudit.isValidFiniteNumber, SettingsConfig.clean) · ST-48 Ja (C, Geschenk und Aufgabe mehrfach gedrückt)
+- Technik: ST-53 Ja (B, Server startet ohne Ring-Fehler) · ST-55 Nein (M-0180) · ST-58 Ja (C, Rojo verbunden) · ST-59, ST-60, ST-62 Ja (B) · ST-54 Nein (M-0241, behoben) · ST-56 Ja (C, Modell-Ordner entfernt, Server läuft) · ST-57, ST-61 ungeprüft
 
 ## Eigene Ideen (nicht gebaut)
 

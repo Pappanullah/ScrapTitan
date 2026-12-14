@@ -168,6 +168,9 @@ function QuestWindow.create(parent: Instance)
 		if box.Text ~= "" then
 			Remotes.get("RedeemCode"):FireServer(box.Text)
 			box.Text = ""
+		else
+			-- leeres Feld: gleich hineinschreiben lassen statt nichts zu tun
+			box:CaptureFocus()
 		end
 	end)
 

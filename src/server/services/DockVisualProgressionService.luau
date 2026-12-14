@@ -1006,7 +1006,7 @@ local function _buildShowcaseTerminal(
 	local prompt = Instance.new("ProximityPrompt")
 	prompt.Name = "HangarHypePrompt"
 	prompt.ActionText = "★ Bejubeln"
-	prompt.ObjectText = string.format("%s · TIER %d/4", owner.DisplayName, tier)
+	prompt.ObjectText = string.format("%s · STUFE %d/4", owner.DisplayName, tier)
 	prompt.HoldDuration = 0
 	prompt.MaxActivationDistance = 12
 	prompt.RequiresLineOfSight = false

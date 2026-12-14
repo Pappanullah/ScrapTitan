@@ -221,7 +221,7 @@ Beweisstufen A–E siehe Skill. Nummern werden nie neu vergeben.
 | M-0215 | TX-04 | Englisch | Neue Übersetzungen standen in der falschen Liste und griffen nie -> **in die Muster-Liste** | S | behoben | B, Welt auf Englisch geprüft, Runde 15 |
 | M-0216 | TX-04 | Englisch, Welt | Teile-Namen, Docks und Orts-Schilder blieben deutsch -> **übersetzt** | M | behoben | B, Welt auf Englisch geprüft, Runde 15 |
 | M-0217 | TX-03 | Sammlung Farben | „Abyssal“ -> **„Tiefsee“** | K | gebaut-ungeprüft | D, MutationConfig, Runde 15 |
-| M-0218 | TX-02 | Sammlung Farben | „(1.2x)“ ohne Erklärung -> **„1,2× Geld“** | K | offen | B, Runde 15 |
+| M-0218 | TX-02 | Sammlung Farben | „(1.2x)“ ohne Erklärung -> **„1,2× Geld“** | K | behoben | B, Sammlung neu gesehen |
 | M-0222 | TX-05 | Aufgabe | „(Aerial Cut)“ im deutschen Satz -> **gestrichen** | K | gebaut-ungeprüft | D, Runde 15 |
 | M-0223 | TX-04 | Englisch, Welt | „FREI“, „DEIN DOCK“, „KRAN 1“ noch deutsch -> **übersetzt** | K | gebaut-ungeprüft | D, Runde 15 |
 | M-0224 | TX-07 | Meldung | „VORUEBERGEHEND“ -> **„VORÜBERGEHEND“** | K | gebaut-ungeprüft | D, Runde 15 |
@@ -229,3 +229,17 @@ Beweisstufen A–E siehe Skill. Nummern werden nie neu vergeben.
 | M-0227 | TX-23 | Meldungen | Fast jede Meldung endet mit „!“ -> **nur bei Gefahr und Erfolg** | K | offen | B, Runde 15 |
 | M-0228 | TX-24 | Shop | „16 » 19 Zieh-Weite“ ohne Einheit -> **Balken oder Einheit** | K | offen | B, Runde 15 |
 | M-0229 | TX-29 | Team-Ziel-Tafel | Vom Start aus nicht lesbar -> **größere Schrift** | K | offen | B, Runde 15 |
+| M-0230 | FE-19 | PC 1920×1080 | Anzeige und Fenster wirken winzig -> **mitwachsen** | M | offen | B, Simulation hd_1080 |
+| M-0231 | FE-03 | Shop | B öffnet, schließt aber nicht -> **B schließt** | K | behoben | B, Runde 15 |
+| M-0232 | ST-48 | Abzeichen | „Titan besiegt“ auch beim Entkommen -> **nur bei Sieg** | S | behoben | B, Konsole nach Ablauf ohne Abzeichen |
+| M-0233 | TX-18 | Shop MAX | Tasche 2700, Anzeige 2970 -> **dieselbe Zahl** | M | behoben | B, Runde 15 |
+| M-0234 | TX-18 | Sammlung | „Alles zusammen: 61“ bei 34 Karten -> **„13 von 34“** | S | behoben | B, Runde 15 |
+| M-0235 | FE-11 | Sammlung Kerne | „Noch offen“ sagt nicht, was zu tun ist -> **„Hol den Kern!“** | M | behoben | B, Runde 15 |
+| M-0236 | FE-12 | Shop MAX | Tempo zeigt nackte „39“ -> **Gewinn in Prozent** | K | gebaut-ungeprüft | D |
+| M-0237 | ST-30 | Code-Feld | Einlösen bei leerem Feld tut nichts -> **Feld wird aktiv** | K | behoben | B, Fokus gemessen |
+| M-0238 | TX-20 | Dock-Hinweis | „HANGAR TIER 4“, Wort unbekannt -> **„DOCK STUFE 4“** | M | gebaut-ungeprüft | D |
+| M-0239 | FE-22 | Geschenk | „Morgen wieder“ ohne Restzeit -> **Uhr zeigen** | K | offen | B, Runde 15 |
+| M-0240 | FE-16 | Aufgaben Woche | „Noch 7 Tage“ und Bild wirken verrutscht -> **mittig anordnen** | K | offen | B, Simulation |
+| M-0241 | ST-54 | Schneide-Regeln | Daten gegangener Spieler bleiben liegen -> **beim Verlassen löschen** | M | behoben | D, Code-Frage, CutRulesService |
+| M-0242 | FE-29 | Event-Banner Handy | Abgeschnitten, Geld-Feld liegt darauf -> **schmal, zweizeilig** | S | behoben | B, Simulation |
+| M-0243 | TX-04 | Englisch, Event | Event-Name und Untertitel blieben deutsch -> **übersetzt** | K | gebaut-ungeprüft | D |

@@ -222,7 +222,7 @@ local function _syncArenaStatusPylonsForState(
 	local color: Color3
 
 	local tierPrefix = if _currentClass.tier >= TitanConfig.ENDGAME_MIN_TIER
-		then string.format("TIER %d · ", _currentClass.tier)
+		then string.format("STUFE %d · ", _currentClass.tier)
 		else ""
 
 	if not _titanActive then

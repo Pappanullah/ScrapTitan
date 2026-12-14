@@ -173,4 +173,7 @@ function CutRulesService.clear(player: Player): ()
 	_players[player] = nil
 end
 
+-- sonst bleibt fuer jeden gegangenen Spieler ein Eintrag liegen
+game:GetService("Players").PlayerRemoving:Connect(CutRulesService.clear)
+
 return CutRulesService

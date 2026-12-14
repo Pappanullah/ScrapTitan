@@ -126,8 +126,8 @@ function ContextOfferService.offerTierUp(player: Player, newTier: number): boole
 	end
 	_send(player, {
 		kind = "TierUp",
-		title = "★ HANGAR TIER " .. tostring(newTier),
-		sub = "Dein Hangar leuchtet jetzt für alle Spieler",
+		title = "★ DOCK STUFE " .. tostring(newTier),
+		sub = "Dein Dock leuchtet jetzt für alle Spieler",
 		productKind = nil,
 		productKey = nil,
 		expiresIn = Overhaul73Config.OFFER_EXPIRE_SEC,

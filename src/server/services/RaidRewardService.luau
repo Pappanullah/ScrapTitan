@@ -126,8 +126,11 @@ function RaidRewardService.payoutAndReset(killed: boolean?): ()
 	end
 
 	-- jeder, der mitgeschnitten hat, nicht nur die ersten drei
-	for _, entry in entries do
-		BadgeAwardService.titanDefeated(entry.player)
+	-- das Abzeichen gibt es nur, wenn er wirklich besiegt wurde
+	if killed then
+		for _, entry in entries do
+			BadgeAwardService.titanDefeated(entry.player)
+		end
 	end
 
 	local basePool = math.clamp(math.round(totalSnapshot * 0.18), 120, 20000)

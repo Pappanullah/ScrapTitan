@@ -433,7 +433,12 @@ local function _buildMenus(screenGui: ScreenGui, openWindow: (string) -> ()): ()
 			return
 		end
 		if input.KeyCode == Enum.KeyCode.B then
-			openShop()
+			-- dieselbe Taste schliesst auch wieder
+			if UiTheme.isWindowOpen() and not more.isVisible() then
+				openWindow("None")
+			else
+				openShop()
+			end
 		elseif input.KeyCode == Enum.KeyCode.N and moreBtn.Visible then
 			toggleMore()
 		end

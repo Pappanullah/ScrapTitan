@@ -190,7 +190,15 @@ function ShopWindow.create(parent: Instance)
 			card.button.Visible = cost ~= nil
 			card.maxed.Visible = cost == nil
 			if not cost then
-				card.values.Text = tostring(now)
+				-- auch bei MAX dieselben Kilo wie in der Geldkarte
+				card.values.Text = if spec.id == "CarryCapacity" and state
+					then tostring(math.floor(state.maxWeight))
+					else tostring(now)
+				-- beim Tempo auch hier der Gewinn statt einer rohen Zahl
+				if spec.id == "WalkSpeed" then
+					local base = Upgrades.getValue(spec.id, 1)
+					card.values.Text = string.format("+%d%%", math.round((now / base - 1) * 100))
+				end
 				continue
 			end
 			local nextValue = Upgrades.getValue(spec.id, lvl + 1)

@@ -4109,6 +4109,7 @@ function MainHud.init(
 	worldEventPill.TextScaled = false
 	worldEventPill.TextSize = 12
 	worldEventPill.TextTruncate = Enum.TextTruncate.AtEnd
+	worldEventPill.TextWrapped = true
 	worldEventPill.Font = Enum.Font.GothamBold
 	worldEventPill.Visible = false
 	worldEventPill.Parent = screenGui
@@ -4232,14 +4233,21 @@ function MainHud.init(
 			_magneticSurgeBanner,
 			_finisherChainBadge,
 		}
+		-- am Handy schmaler und zweizeilig, sonst liegt das Geld-Feld darueber
+		local pillW = math.clamp(math.floor(guiWidth - 440), 230, 440)
+		local pillH = if pillW < 440 then 46 else 36
 		for i = 1, 5 do
 			local banner = eventBanners[i]
 			if banner then
-				banner.Size = UDim2.fromOffset(440, 24)
-				claim(banner, 24, UDim2.new(0.5, -220, 0, nextY))
+				banner.Size = UDim2.fromOffset(pillW, pillH)
+				if banner:IsA("TextLabel") then
+					banner.TextWrapped = true
+				end
+				claim(banner, pillH, UDim2.new(0.5, -math.floor(pillW / 2), 0, nextY))
 			end
 		end
-		claim(worldEventPill, 24, UDim2.new(0.5, -220, 0, nextY))
+		worldEventPill.Size = UDim2.fromOffset(pillW, pillH)
+		claim(worldEventPill, pillH, UDim2.new(0.5, -math.floor(pillW / 2), 0, nextY))
 
 		local comboBanner = screenGui:FindFirstChild("ComboBannerPill")
 
@@ -6492,7 +6500,7 @@ function MainHud.init(
 		:Connect(function(payload: Remotes.WorldEventStatePayload)
 			if payload.active then
 				worldEventPill.Text = string.format(
-					"EVENT: %s (%ds) — %s",
+					"%s · %ds\n%s",
 					payload.displayName,
 					payload.remainingSeconds,
 					payload.subtitle
