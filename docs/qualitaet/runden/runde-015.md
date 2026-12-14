@@ -4,7 +4,7 @@
 
 | Vorgabe | Soll | Ist |
 |---|---|---|
-| Neue Mängel | 60 | 32 |
+| Neue Mängel | 60 | 33 |
 | Behoben (Stufe B) | 30 | 20 |
 | Davon schwer/Blocker | 10 | 7 |
 | Wow oder Neubau | Neubau | 0 |
