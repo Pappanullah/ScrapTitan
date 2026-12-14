@@ -191,7 +191,8 @@ local function _meshTree(folder: Instance, at: Vector3, scale: number, kind: num
 		name = "nature_plant_bushDetailed"
 		height = 3.4 * scale
 	elseif kind % 4 == 0 then
-		name = "nature_tree_fat"
+		-- "tree_fat" sah eingefaerbt wie ein Kristallklotz aus
+		name = "nature_tree_detailed"
 		tint = if kind % 8 == 0 then BLOSSOM else AUTUMN
 		height = 11 * scale
 	end

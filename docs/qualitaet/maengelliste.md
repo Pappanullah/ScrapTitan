@@ -57,7 +57,7 @@ Beweisstufen A–E siehe Skill. Nummern werden nie neu vergeben.
 | M-0051 | MO-01 | Gießerei | Schutt besteht aus nackten weißblauen Quadern -> **Schrottmodelle** | M | behoben | B, dunkle Schlacke, Runde 1 |
 | M-0052 | MO-02 | Gießerei | Ofen und Schlote sind nackte Zylinder -> **Nieten, Ringe, Rohre** | M | behoben | B, Nieten und Ringe, Runde 1 |
 | M-0053 | MO-03 | Wiese | Blaue, rosa und weiße Eier als Deko, wirken wie Platzhalter -> **Blumen oder Schrauben** | M | behoben | B, Blumen mit Stiel, Runde 1 |
-| M-0054 | MO-01 | Wiese | Hügel sind glatte grüne Halbkugeln -> **Büsche, Steine darauf** | M | offen | B, Runde 1 |
+| M-0054 | MO-01 | Wiese | Hügel sind glatte grüne Halbkugeln -> **Büsche, Steine darauf** | M | behoben | B Bild r15_nachher_huegel, C hinaufgelaufen; Stufenhügel, Runde 15 |
 | M-0055 | MO-26 | Wiese | Überall derselbe Baum -> **drei Baumarten** | M | behoben | B, Runde 2 geprüft B |
 | M-0056 | MO-01 | Docks | Leere Docks sind graublaue Platten mit Würfeln -> **gestaltete Werkstatt** | M | behoben | Runde 4: freie Docks sind Werkstätten |
 | M-0057 | WE-11 | Dockring | 12 gleiche Docks im Kreis -> **Farbe und Aufbau je Dock** | M | behoben | B, Runde 2 geprüft B |
@@ -170,3 +170,6 @@ Beweisstufen A–E siehe Skill. Nummern werden nie neu vergeben.
 | M-0164 | TX-01 | Geschenk | „Tag 7 ★ Kern“ erklärt nicht, was man bekommt; Tage ohne Bild -> **Bild je Belohnung** | M | offen | C, Runde 15 |
 | M-0165 | TX-01 | Schneiden, Hitze-Anzeige | „GOLD = +30%“ versteht kein Kind -> **sagen, was zu tun ist** | M | gebaut-ungeprüft | D, CutFeelV2: „TRIFF DAS GOLD!“ / „SUPER! +30%“, Runde 15 |
 | M-0166 | TX-01 | Schneiden, Serien-Anzeige | „+2% KRAFT“ ist eine Zahl ohne Bedeutung -> **erst ab 10 % nennen, davor „SERIE!“** | K | gebaut-ungeprüft | D, CutFeelV2, Runde 15 |
+| M-0167 | MO-01 | Wiese, bunte Bäume | Rosa und orange Bäume sahen aus wie Kristallklötze -> **Baum mit Ästen und Blätterbüscheln** | M | behoben | B, r15 Vorher/Nachher Hügel, Runde 15 |
+| M-0168 | WE-01 | Himmel | Flache goldene Scheiben schweben ohne erkennbaren Sinn -> **als Münzen erkennbar oder weg** | K | offen | B, r15_nachher_huegel, Runde 15 |
+| M-0169 | WE-01 | Wiese, Boden | Hellgrüne Kreise sehen aus wie Flecken -> **weicher Übergang oder Form** | K | offen | B, r15_nachher_huegel, Runde 15 |

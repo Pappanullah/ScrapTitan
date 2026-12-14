@@ -15,6 +15,7 @@ local IslandDecor = {}
 local GRASS_DARK = Color3.fromRGB(78, 146, 70)
 local GRASS_LIGHT = Color3.fromRGB(116, 186, 92)
 
+-- eine Stufe eines Huegels: Kreis mit Oberkante y
 type Mound = { x: number, z: number, y: number, radius: number }
 
 -- Winkelbereiche (Grad, 90 = Richtung Startpunkt), die frei bleiben
@@ -102,36 +103,61 @@ local function _neighbours(folder: Folder, radius: number, rng: Random): ()
 	end
 end
 
--- Hoehe der Oberflaeche (Boden oder Kuppe) an einer Stelle
+-- Hoehe der Oberflaeche (Boden oder Huegelstufe) an einer Stelle
 local function _surface(mounds: { Mound }, top: number, x: number, z: number): number
 	local height = top
 	for _, mound in mounds do
-		local rest = mound.radius ^ 2 - (x - mound.x) ^ 2 - (z - mound.z) ^ 2
-		if rest > 0 then
-			height = math.max(height, mound.y + math.sqrt(rest))
+		if (x - mound.x) ^ 2 + (z - mound.z) ^ 2 < mound.radius ^ 2 then
+			height = math.max(height, mound.y)
 		end
 	end
 	return height
 end
 
--- Grosse Kugel, tief versenkt: nur eine sanfte, begehbare Kuppe schaut heraus
+-- Stehende Scheibe von y0 nach oben
+local function _disc(
+	folder: Folder,
+	name: string,
+	at: Vector3,
+	y0: number,
+	thick: number,
+	radius: number,
+	color: Color3
+): Part
+	local part = Scenery.deco(
+		folder,
+		name,
+		Vector3.new(thick, radius * 2, radius * 2),
+		CFrame.new(at.X, y0 + thick / 2, at.Z) * CFrame.Angles(0, 0, math.rad(90)),
+		color
+	)
+	part.Shape = Enum.PartType.Cylinder
+	part.CastShadow = false
+	part.Material = Enum.Material.SmoothPlastic
+	return part
+end
+
+-- Stufenhuegel wie aus dem Spielzeugkasten: Erde an der Seite, Gras obendrauf,
+-- jede Stufe so niedrig, dass man hinauflaufen kann
 local function _mound(
 	folder: Folder,
 	mounds: { Mound },
 	top: number,
 	at: Vector3,
-	diameter: number,
+	footprint: number,
 	height: number,
+	steps: number,
 	color: Color3
 ): ()
-	local radius = diameter / 2
-	local center = Vector3.new(at.X, top + height - radius, at.Z)
-	local part = Scenery.deco(folder, "Hill", Vector3.one * diameter, CFrame.new(center), color)
-	part.Shape = Enum.PartType.Ball
-	part.CastShadow = false
-	-- matt, sonst spiegeln die Kuppen wie Plastik
-	part.Material = Enum.Material.Grass
-	table.insert(mounds, { x = center.X, z = center.Z, y = center.Y, radius = radius })
+	local rise = height / steps
+	for level = 1, steps do
+		local radius = footprint * (1 - (level - 1) / steps * 0.9)
+		local y0 = top + (level - 1) * rise
+		_disc(folder, "Hill", at, y0, rise - 0.35, radius - 0.45, Scenery.ROCK)
+		local shade = if level % 2 == 0 then color:Lerp(Scenery.GRASS_LIGHT, 0.45) else color
+		_disc(folder, "HillCap", at, y0 + rise - 0.4, 0.4, radius, shade)
+		table.insert(mounds, { x = at.X, z = at.Z, y = y0 + rise, radius = radius })
+	end
 end
 
 -- Runde Huegel am Rand, genau zwischen den zwoelf Docks
@@ -146,12 +172,12 @@ local function _hills(folder: Folder, top: number, radius: number, rng: Random):
 		local at = Vector3.new(math.cos(angle), 0, math.sin(angle)) * (radius - 33)
 		local side = CFrame.lookAt(at, Vector3.zero).RightVector
 		local big = i % 3 == 0
-		local height = if big then 5 else 3.8
-		_mound(folder, mounds, top, at, if big then 34 else 28, height, Scenery.GRASS_DARK)
+		local height = if big then 4.5 else 3.9
+		_mound(folder, mounds, top, at, if big then 12.5 else 10, height, 3, Scenery.GRASS_DARK)
 		local flank = if i % 2 == 0 then 1 else -1
-		_mound(folder, mounds, top, at + side * (6 * flank), 18, 2.8, Scenery.GRASS)
+		_mound(folder, mounds, top, at + side * (7 * flank), 7, 2.2, 2, Scenery.GRASS)
 		if big then
-			_mound(folder, mounds, top, at - side * (6 * flank), 14, 2.2, Scenery.GRASS_LIGHT)
+			_mound(folder, mounds, top, at - side * (7 * flank), 5.5, 1.8, 2, Scenery.GRASS_LIGHT)
 		end
 
 		-- Steine und Blumen an der Flanke: kein glatter gruener Ball mehr
