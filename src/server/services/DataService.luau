@@ -409,6 +409,10 @@ local function _loadViaFallbackDataStore(player: Player): SessionWrapper
 				if _isForeignLock(old, jobId) then
 					return nil
 				end
+				-- etwas Unlesbares liegt dort: nicht ueberschreiben (bleibt zum Retten liegen)
+				if old ~= nil and type(old) ~= "table" then
+					return nil
+				end
 				local migrated = _migrateProfile(old)
 				loadedData = migrated
 				read = true

@@ -179,3 +179,9 @@ Beweisstufen A–E siehe Skill. Nummern werden nie neu vergeben.
 | M-0173 | WE-12 | Startplatz | Unter der Zielscheibe ragt eine weiße rechteckige Wegplatte hervor -> **Weg endet rund oder hat Wegfarbe** | K | behoben | B, Weg endet unter der Scheibe, Runde 15 |
 | M-0174 | SY-02 | Geschenk Tag 7 | Der Titan-Kern sieht wie eine gelbe Blume aus -> **eigenes Kern-Bild** | K | behoben | B, gezeichneter Kern statt Blume, Runde 15 |
 | M-0175 | WE-20 | Verkaufsstand | Man läuft durch die vier dünnen Pfosten hindurch -> **fest, aber von der Kamera ignoriert** | K | gebaut-ungeprüft | D, unsichtbarer fester Block je Pfosten, Runde 15 |
+| M-0176 | ST-46 | Dock-Sockel | Eigener Sockel ohne Prüfung von Leben, Abstand und Häufigkeit -> **alles drei prüfen** | S | gebaut-ungeprüft | D, DockService._handleSocketPrompt, Runde 15 |
+| M-0177 | ST-44 | Versorgungskiste | Belohnung ohne Abstandsprüfung (Kiste ist auf der neuen Insel abgeschaltet) -> **Abstand und Limit** | K | gebaut-ungeprüft | D, SupplyDropService, Runde 15 |
+| M-0178 | ST-41 | Schnellreise | Meldung „Neue Inseln kommen bald!“ ohne Begrenzung auslösbar -> **Limit** | K | gebaut-ungeprüft | D, ZoneFastTravelService, Runde 15 |
+| M-0179 | ST-16 | Speichern | Unlesbarer Eintrag (kein Tabellenwert) würde mit leerem Stand überschrieben -> **nicht schreiben** | M | gebaut-ungeprüft | D, DataService, Runde 15 |
+| M-0180 | ST-55 | Server und Client | 32 Endlos-Schleifen ohne Fehlerschutz; ein Fehler legt das System bis zum Neustart still -> **Schleifenkörper in pcall** | M | offen | D, Suchlauf, Runde 15 |
+| M-0181 | ST-05 | Konsole | Fehler „ContentId 203785492 failed“ ohne bekannte Ursache (nicht im Code, nicht in der Welt) -> **Quelle finden oder begründen** | K | offen | B, Konsole, Runde 15 |

@@ -258,6 +258,9 @@ function ZoneFastTravelService.init(): ()
 
 		-- O76: auf der Insel gibt es die alten Zonen nicht, eine Reise endete im Leeren
 		if FeatureFlags.NEW_ISLAND then
+			if not _limiter.consume(player, 1) then
+				return
+			end
 			PlayerDataService.sendToast(
 				player,
 				"Neue Inseln kommen bald!",

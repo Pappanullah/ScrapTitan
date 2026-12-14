@@ -4,14 +4,14 @@
 
 | Vorgabe | Soll | Ist |
 |---|---|---|
-| Neue Mängel | 60 | 33 |
-| Behoben (Stufe B) | 30 | 20 |
+| Neue Mängel | 60 | 39 |
+| Behoben (Stufe B) | 30 | 24 |
 | Davon schwer/Blocker | 10 | 7 |
 | Wow oder Neubau | Neubau | 0 |
 | Bereiche | 5 | 5 (Spielgefühl, Verständlichkeit, Oberfläche, Wirtschaft, Modelle) |
 | Kataloge | 6 | 0 |
-| Eigene Ideen | 5 | 0 |
-| Neue Aufgaben/Mängel | 50 | 33 |
+| Eigene Ideen | 5 | 5 |
+| Neue Aufgaben/Mängel | 50 | 39 |
 
 ## Neuling gespielt
 Frischer Test-Speicher, Handy-Simulation iPhone 13 (teils PC, weil die Simulation beim Neustart wegfiel), gelaufen und gedrückt wie ein Spieler.
@@ -40,3 +40,20 @@ Alter Spieler, alle Standpunkte und Fenster, Angriffs-Liste, sechs Kataloge, zeh
 - FE-06 Nein (M-0162) · FE-07 Nein (M-0162) · FE-23 Nein (M-0172)
 - FE-01, FE-02 ungeprüft (nicht gestoppt) · FE-05 ungeprüft (kein Gamepad) · FE-11 bis FE-14 ungeprüft (Zustände nicht hergestellt)
 - FE-17 bis FE-20 ungeprüft (Formate nicht angesehen) · FE-25 bis FE-29 ungeprüft · FE-32 ungeprüft · FE-33 ungeprüft · FE-34 ungeprüft (nicht hörbar) · FE-35 ungeprüft
+
+## Katalog 21 Stabilität, Speichern, Sicherheit (teilweise: 38 von 62 beantwortet)
+
+- Konsole: ST-01 Ja (B) · ST-02 Ja (B) · ST-03 Ja (B) · ST-04 Ja (B) · ST-06 Ja (B) · ST-07 Ja (B) · ST-05 Nein (M-0181)
+- Prüfungen: ST-08 Ja (Prüflauf, 25 von 25) · ST-09 Ja (Prüflauf, 25 von 25) · ST-10 Ja (Prüflauf, 25 von 25) · ST-12 Ja (Prüflauf, 25 von 25) · ST-13 Ja (Prüflauf, 25 von 25) · ST-11 ungeprüft (Kampftest nicht gelaufen)
+- Speichern: ST-14 Ja (C) · ST-18 Ja (B, Test-Speicher) · ST-20 Ja (B, Test-Speicher) · ST-17 Ja (D, DataService `_flush`) · ST-24 Ja (D, DataService) · ST-25 Ja (D, DataService) · ST-26 Ja (D, DataService) · ST-27 Ja (D, DataService) · ST-28 Ja (D, DataService) · ST-15, ST-16 ungeprüft (nur Code) · ST-19, ST-21, ST-22, ST-23 ungeprüft (Neustart nicht gezielt geprüft)
+- Mitten drin: ST-29, ST-30, ST-31, ST-32, ST-33, ST-34, ST-35, ST-36, ST-37, ST-38 ungeprüft (Angriffe nicht durchgeführt)
+- Sicherheit: ST-41, ST-42, ST-47, ST-49, ST-50, ST-51, ST-52 Ja (D) · ST-44 Nein (M-0177) · ST-46 Nein (M-0176) · ST-45 Nein (M-0176) · ST-39, ST-40 ungeprüft (Berührungs-Wege nicht durchgesehen) · ST-43 ungeprüft (nicht jede Zahl geprüft) · ST-48 ungeprüft
+- Technik: ST-53 Ja (B, Server startet ohne Ring-Fehler) · ST-55 Nein (M-0180) · ST-58 Ja (C, Rojo verbunden) · ST-59, ST-60, ST-62 Ja (B) · ST-54, ST-56, ST-57, ST-61 ungeprüft
+
+## Eigene Ideen (nicht gebaut)
+
+1. Die Boss-Leiste zeigt ein kleines Krakenbild, das beim Treffen wackelt und Arme verliert.
+2. „Rekord von heute“: das schwerste Teil des Tages auf einer Tafel am Verkaufsstand.
+3. Gemeinsamer Konfetti-Regen, wenn jeder auf dem Server den Titan einmal getroffen hat.
+4. Sammlung: Teil antippen, es dreht sich in 3D und nennt seinen Titan.
+5. Der Verkaufsstand wiegt sichtbar: ein Waage-Zeiger schlägt je nach Gewicht aus.

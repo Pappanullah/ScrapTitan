@@ -11,6 +11,7 @@ local Remotes = require(Shared:WaitForChild("network"):WaitForChild("Remotes"))
 local AnalyticsService = require(script.Parent:WaitForChild("AnalyticsService"))
 local DataService = require(script.Parent:WaitForChild("DataService"))
 local PlayerDataService = require(script.Parent:WaitForChild("PlayerDataService"))
+local SecurityAudit = require(script.Parent:WaitForChild("SecurityAudit"))
 
 local SupplyDropService = {}
 
@@ -27,6 +28,7 @@ local REWARD_FREE_SPINS = 1
 local REWARD_SEASON_XP = 40
 
 local _rng = Random.new()
+local _claimLimiter = SecurityAudit.createLimiter("SupplyDrop", 2, 1)
 local _initialized = false
 local _activeCrate: BasePart? = nil
 
@@ -153,6 +155,12 @@ local function _spawnSupplyDrop(): ()
 		if not player:IsDescendantOf(Players) then
 			return
 		end
+		if
+			not _claimLimiter.consume(player)
+			or not SecurityAudit.isWithinDistance(player, crate.Position, 16, "SupplyDrop")
+		then
+			return
+		end
 
 		local session = PlayerDataService.get(player)
 		if not session then
@@ -206,6 +214,9 @@ function SupplyDropService.init(): ()
 		return
 	end
 	_initialized = true
+	Players.PlayerRemoving:Connect(function(player: Player)
+		_claimLimiter.clear(player)
+	end)
 
 	-- O76: keine Abwuerfe mehr, sie lenken von der Kernschleife ab
 	if FeatureFlags.NEW_ISLAND then

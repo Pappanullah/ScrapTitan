@@ -259,7 +259,17 @@ local function _handleSellTouch(dock: DockSlot, hit: BasePart): ()
 	end
 end
 
+local _socketLimiter = SecurityAudit.createLimiter("DockSocket", 3, 2)
+
 local function _handleSocketPrompt(dock: DockSlot, socketIndex: number, player: Player): ()
+	-- gilt auch fuer den eigenen Sockel: lebendig, nah genug, nicht in Dauerschleife
+	local pedestal = dock.sockets[socketIndex].pedestal
+	if
+		not _socketLimiter.consume(player)
+		or not SecurityAudit.isWithinDistance(player, pedestal.Position, 16, "DockSocket")
+	then
+		return
+	end
 	if dock.owner ~= nil and dock.owner ~= player then
 		local owner = dock.owner :: Player
 		if CrewService.areCrewmates(owner, player) then
@@ -1374,6 +1384,7 @@ function DockService.init(): ()
 	end
 
 	Players.PlayerRemoving:Connect(function(player: Player)
+		_socketLimiter.clear(player)
 		_sellDebounce[player] = nil
 		_releaseDock(player)
 	end)

@@ -14,3 +14,8 @@ Mehr als 10 offene Punkte = Sperre: nichts Neues bauen.
 | U-10 | Gamepad B und R2 mit echtem Gamepad | B | nur Tastendruck in Studio | Nutzer mit Gamepad |
 | U-11 | „Tasche voll“ verschwindet beim Verkaufen | D | nicht ausgelöst | mit voller Tasche verkaufen |
 | U-12 | Abzeichen Titanbezwinger | D | kein Titan ganz besiegt | Titan komplett spielen |
+| U-13 | Sockel-Prüfung am Dock (M-0176) | D | kein Kern im Sockel zum Testen | Kern holen, setzen, nehmen |
+| U-14 | Versorgungskiste mit Abstandsprüfung (M-0177) | D | Kiste ist abgeschaltet | erst beim Wiedereinschalten |
+| U-15 | Schnellreise-Limit und Schutz unlesbarer Stände (M-0178, M-0179) | D | nicht auslösbar ohne Testwerkzeug | Lune-Test ergänzen |
+| U-16 | Unsichtbare Pfosten-Blöcke am Verkaufsstand (M-0175) | D | nicht dagegengelaufen | gegen den Pfosten laufen |
+| U-17 | Zielzeile ohne Meterangabe (M-0152) | D | Testprofil ist über das Tutorial hinaus | frisches Profil spielen |
