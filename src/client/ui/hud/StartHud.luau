@@ -36,7 +36,6 @@ local HIDDEN_NAMES: { [string]: boolean } = {
 	TacticalRadar = true,
 	CannonSubBarRow = true,
 	MutatorBadgePill = true,
-	FlashDealTickerPill = true,
 	ZoneIndicatorPill = true,
 	FastTravelMapBtn = true,
 	DroneFusionBtn = true,

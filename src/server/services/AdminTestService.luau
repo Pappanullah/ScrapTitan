@@ -45,7 +45,6 @@ local ExoCutterVisualService = require(script.Parent:WaitForChild("ExoCutterVisu
 local ExoVisualService = require(script.Parent:WaitForChild("ExoVisualService"))
 local ExtractionRiskService = require(script.Parent:WaitForChild("ExtractionRiskService"))
 local FinisherChainService = require(script.Parent:WaitForChild("FinisherChainService"))
-local FlashDealService = require(script.Parent:WaitForChild("FlashDealService"))
 local MutationMasteryService = require(script.Parent:WaitForChild("MutationMasteryService"))
 local TitanCannonService = require(script.Parent:WaitForChild("TitanCannonService"))
 local WorldPerfAuditService = require(script.Parent:WaitForChild("WorldPerfAuditService"))
@@ -264,7 +263,6 @@ function AdminTestService.runCombatLoopSmokeTest(player: Player): boolean
 		pcall(TitanBossAttackService.resetEndgameAttackState)
 		pcall(BossRushService.resetBossRushState)
 		pcall(FinisherChainService.resetFinisherChainState)
-		pcall(FlashDealService.resetFlashDealState)
 		pcall(MutationMasteryService.resetMutationMasteryState)
 		pcall(WeatherService.resetWeatherSynergyState)
 		if type(setSteamManifoldState) == "function" then
@@ -926,33 +924,6 @@ function AdminTestService.runCombatLoopSmokeTest(player: Player): boolean
 			)
 		)
 
-		-- Schritt 0p: Overhaul 51 BazaarFlashDealKiosk & FlashDealService prüfen
-		local flashKiosk = LegacyWorld.find("BazaarFlashDealKiosk")
-		assert(
-			flashKiosk ~= nil and flashKiosk:IsA("Model"),
-			"Workspace.BazaarFlashDealKiosk fehlt oder ist kein Model"
-		)
-		local flashGui = flashKiosk:FindFirstChild("FlashDealGui", true)
-		assert(
-			flashGui ~= nil and flashGui:IsA("SurfaceGui") and flashGui.LightInfluence == 0,
-			"BazaarFlashDealKiosk.FlashDealGui fehlt oder LightInfluence ~= 0"
-		)
-
-		FlashDealService.rotateFlashDealForTest()
-		local dealTitle = Workspace:GetAttribute("FlashDealTitle")
-		assert(
-			type(dealTitle) == "string" and dealTitle ~= "",
-			string.format("FlashDealTitle nach Rotation leer (ist %s)", tostring(dealTitle))
-		)
-		local dealUntilAttr = Workspace:GetAttribute("FlashDealUntil")
-		local dealUntilNum = if type(dealUntilAttr) == "number" then dealUntilAttr else 0
-		assert(
-			dealUntilNum > os.clock(),
-			string.format("FlashDealUntil <= os.clock() (ist %s)", tostring(dealUntilAttr))
-		)
-
-		FlashDealService.resetFlashDealState()
-
 		-- Schritt 0q: Overhaul 52 6 PBR-MaterialVariants, PitWeatherSensorArray_1..2 & WeatherService-Synergy prüfen
 		local expectedVariants = {
 			"ScrapGunmetal",
@@ -1135,7 +1106,6 @@ function AdminTestService.runCombatLoopSmokeTest(player: Player): boolean
 		TitanBossAttackService.resetEndgameAttackState()
 		BossRushService.resetBossRushState()
 		pcall(FinisherChainService.resetFinisherChainState)
-		pcall(FlashDealService.resetFlashDealState)
 		pcall(MutationMasteryService.resetMutationMasteryState)
 		pcall(WeatherService.resetWeatherSynergyState)
 		updatePylons("ARENA STANDBY", "SYSTEMS NOMINAL", Color3.fromRGB(0, 235, 255))

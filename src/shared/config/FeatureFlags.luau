@@ -3,7 +3,6 @@
 -- Nichts wird geloescht, gespeicherte Daten bleiben unberuehrt. true = wieder an.
 
 local FeatureFlags = {
-	FLASH_DEAL = false,
 	SERVER_BOUNTY = false,
 	TITAN_MUTATORS = false,
 	ACID_RISE = false,
