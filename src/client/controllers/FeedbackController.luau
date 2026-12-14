@@ -374,8 +374,9 @@ local function _flyCoins(gui: ScreenGui, delta: number): ()
 	if not card then
 		return
 	end
+	-- auf das Taschen-Bild rechts, sonst liegen die Muenzen ueber dem Betrag
 	local target = card.AbsolutePosition
-		+ Vector2.new(34, card.AbsoluteSize.Y * 0.3)
+		+ Vector2.new(card.AbsoluteSize.X - 26, card.AbsoluteSize.Y * 0.3)
 		- gui.AbsolutePosition
 	local start = gui.AbsoluteSize * Vector2.new(0.5, 0.62)
 	local count = math.clamp(math.floor(delta / 25) + 3, 3, 8)

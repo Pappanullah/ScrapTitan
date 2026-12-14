@@ -615,7 +615,7 @@ function TutorialController.init(): ()
 				end
 			end
 		elseif step == 3 then
-			nextText = "◆ KAUF EIN UPGRADE IM SHOP"
+			nextText = "◆ MACH DICH STÄRKER IM SHOP"
 			_setBeamEnabled(false, nil, nil, nil)
 		end
 

@@ -66,17 +66,26 @@ local function _patches(folder: Folder, top: number, radius: number, rng: Random
 			end
 			if free then
 				table.insert(patches, Vector3.new(x, z, size))
-				_ground(
-					Kit.disc(
-						folder,
-						"GrassPatch",
-						size,
-						0.1,
-						Vector3.new(x, 0, z),
-						top + lift,
-						color
+				-- drei versetzte Kreise: unregelmaessiger Grasfleck statt Muenzform
+				for n, blob in
+					{
+						{ 0, 0, 0.72 },
+						{ 0.22, 0.12, 0.5 },
+						{ -0.14, -0.2, 0.55 },
+					}
+				do
+					_ground(
+						Kit.disc(
+							folder,
+							"GrassPatch",
+							size * blob[3],
+							0.1,
+							Vector3.new(x + size * blob[1], 0, z + size * blob[2]),
+							top + lift + n * 0.003,
+							color
+						)
 					)
-				)
+				end
 			end
 		end
 	end

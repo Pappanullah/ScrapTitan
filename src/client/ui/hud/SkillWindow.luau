@@ -34,7 +34,7 @@ local PATH_TABS = { "SAMMELN", "TRICKS", "GELD", "NEUSTART" }
 function SkillWindow.create(parent: Instance)
 	local shell = UiTheme.createModalShell(
 		parent,
-		"SKILLS",
+		"TALENTE",
 		UiTheme.COLORS.ACCENT_CYAN,
 		UDim2.fromOffset(700, 350)
 	)
@@ -94,7 +94,7 @@ function SkillWindow.create(parent: Instance)
 	end)
 	local respec = WindowKit.button(
 		rebirthPage,
-		string.format("Skills zurück $%d", SkillTreeConfig.RESPEC_COST),
+		string.format("Talente zurück $%d", SkillTreeConfig.RESPEC_COST),
 		UiTheme.COLORS.BG_ELEVATED
 	)
 	respec.Position = UDim2.new(0.2, 0, 0, 148)

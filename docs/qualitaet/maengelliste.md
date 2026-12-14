@@ -83,7 +83,7 @@ Beweisstufen A–E siehe Skill. Nummern werden nie neu vergeben.
 | M-0077 | WE-11 | Schrotthafen | Kram gleichmäßig verstreut wie ausgekippt -> **Gruppen und Gassen** | M | offen | B, Runde 1 |
 | M-0078 | WE-54 | Gießerei | Keine Figur, Maschine oder Tier, das arbeitet -> **Kräne, Arbeiter-Roboter** | M | behoben | B, Schmied, Pfanne, Band bewegen sich, Runde 1 |
 | M-0079 | HUD-35 | Geldkarte und Fenster | Zwei Zahlenformate („Tsd.“ oben, roh in Fenstern) -> **eines** | K | widerlegt | Runde 3: Fenster und Geldkarte kürzen beide ab 10 Tsd. |
-| M-0080 | TX-02 | Zielzeile, Meldungen, Menü | „Upgrade“, „Tutorial“, „Skills“ -> **Kinderwörter** | K | offen | B, Runde 1 |
+| M-0080 | TX-02 | Zielzeile, Meldungen, Menü | „Upgrade“, „Tutorial“, „Skills“ -> **Kinderwörter** | K | gebaut-ungeprüft | D, „Talente“ und „Mach dich stärker“, Runde 15 |
 | M-0081 | TX-24 | Taschenbalken | Wechselt von „Tasche 0/33“ zu „29/33 kg = $94“ -> **eine Schreibweise** | K | behoben | B, eine Schreibweise, Runde 1 |
 | M-0082 | WE-09 | Start | Schild „SCHMIEDE“ überdeckt das Team-Ziel-Schild -> **versetzen** | K | behoben | B, Runde 2 geprüft B |
 | M-0083 | MO-27 | Gießerei | Große flache Scheiben mit Loch, unklar was sie sind -> **erkennbares Ding** | K | behoben | B, entfernt, Runde 1 |
@@ -157,8 +157,8 @@ Beweisstufen A–E siehe Skill. Nummern werden nie neu vergeben.
 | M-0151 | EM-20 | Start | Titan-Ansage verdeckt Figur, Weg und Knöpfe SHOP/MEHR -> **kleiner, weiter oben** | M | behoben | B, Ansage unter der Titan-Leiste, Figur frei, Runde 15 |
 | M-0152 | TX-02 | Zielzeile | Entfernung „(87m)“ sagt einem Kind nichts -> **Pfeil genügt oder „weit/nah“** | K | offen | C, Runde 15 |
 | M-0153 | EM-23 | Zielzeile | X schließt die einzige Anleitung, ein Kind drückt es weg -> **erst nach dem ersten Verkauf schließbar** | M | gebaut-ungeprüft | C, frischer Stand: X erst nach dem Verkauf, Runde 15 |
-| M-0154 | HUD-03 | Verkauf | Fliegende Münzen liegen auf der Geldkarte und verdecken Zahlen -> **hinter die Schrift** | K | offen | B, Runde 15 |
-| M-0155 | FE-07 | Shop | Rotes X ragt über den Fensterrand -> **bündig** | K | offen | B, Runde 15 |
+| M-0154 | HUD-03 | Verkauf | Fliegende Münzen liegen auf der Geldkarte und verdecken Zahlen -> **hinter die Schrift** | K | gebaut-ungeprüft | D, Münzen fliegen zum Taschen-Bild, Runde 15 |
+| M-0155 | FE-07 | Shop | Rotes X ragt über den Fensterrand -> **bündig** | K | behoben | B, X innerhalb des Rahmens, Runde 15 |
 | M-0156 | EM-42 | Shop offen | „HIER!“-Blase bleibt neben dem offenen Shop stehen -> **beim Öffnen weg** | K | gebaut-ungeprüft | C, Blase bei offenem Shop weg, Runde 15 |
 | M-0157 | AN-01 | Nach dem Abschneiden | Abgeschnittenes Teil klebt seitlich an der Figur -> **fliegt in den Rucksack** | K | offen | C, Runde 15 |
 | M-0158 | SG-05 | Schneiden | Verdacht: erstes Halten des Knopfes bewirkte nichts, nicht wiederholbar -> **jeder Druck wirkt** | M | offen | E (Verdacht), Runde 15 |
@@ -171,5 +171,5 @@ Beweisstufen A–E siehe Skill. Nummern werden nie neu vergeben.
 | M-0165 | TX-01 | Schneiden, Hitze-Anzeige | „GOLD = +30%“ versteht kein Kind -> **sagen, was zu tun ist** | M | gebaut-ungeprüft | D, CutFeelV2: „TRIFF DAS GOLD!“ / „SUPER! +30%“, Runde 15 |
 | M-0166 | TX-01 | Schneiden, Serien-Anzeige | „+2% KRAFT“ ist eine Zahl ohne Bedeutung -> **erst ab 10 % nennen, davor „SERIE!“** | K | gebaut-ungeprüft | D, CutFeelV2, Runde 15 |
 | M-0167 | MO-01 | Wiese, bunte Bäume | Rosa und orange Bäume sahen aus wie Kristallklötze -> **Baum mit Ästen und Blätterbüscheln** | M | behoben | B, r15 Vorher/Nachher Hügel, Runde 15 |
-| M-0168 | WE-01 | Himmel | Flache goldene Scheiben schweben ohne erkennbaren Sinn -> **als Münzen erkennbar oder weg** | K | offen | B, r15_nachher_huegel, Runde 15 |
-| M-0169 | WE-01 | Wiese, Boden | Hellgrüne Kreise sehen aus wie Flecken -> **weicher Übergang oder Form** | K | offen | B, r15_nachher_huegel, Runde 15 |
+| M-0168 | WE-01 | Himmel | Flache goldene Scheiben schweben ohne erkennbaren Sinn -> **als Münzen erkennbar oder weg** | K | behoben | B, Münzen mit $ sichtbar, Runde 15 |
+| M-0169 | WE-01 | Wiese, Boden | Hellgrüne Kreise sehen aus wie Flecken -> **weicher Übergang oder Form** | K | offen | B, unregelmäßige Flecken gebaut, vorderer Kreis noch rund; Runde 15 |

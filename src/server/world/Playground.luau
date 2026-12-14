@@ -38,6 +38,24 @@ function Playground.coin(
 	coin.CanCollide = false
 	coin:SetAttribute("CoinId", id)
 	coin:SetAttribute("Reward", reward)
+	-- Dollar-Zeichen auf beiden Seiten: sonst nur eine gelbe Scheibe am Himmel
+	for _, face in { Enum.NormalId.Left, Enum.NormalId.Right } do
+		local gui = Instance.new("SurfaceGui")
+		gui.Name = "CoinMark"
+		gui.Face = face
+		gui.SizingMode = Enum.SurfaceGuiSizingMode.PixelsPerStud
+		gui.PixelsPerStud = 30
+		gui.LightInfluence = 0
+		local mark = Instance.new("TextLabel")
+		mark.BackgroundTransparency = 1
+		mark.Size = UDim2.fromScale(1, 1)
+		mark.Font = Enum.Font.FredokaOne
+		mark.TextScaled = true
+		mark.TextColor3 = Color3.fromRGB(150, 96, 8)
+		mark.Text = "$"
+		mark.Parent = gui
+		gui.Parent = coin
+	end
 	Scenery.spin(coin, Vector3.new(0, 90, 0))
 	CollectionService:AddTag(coin, "BonusCoin")
 end

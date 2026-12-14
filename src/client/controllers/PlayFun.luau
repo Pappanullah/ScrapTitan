@@ -97,6 +97,11 @@ local function _showCoins(): ()
 		-- kam keine Bestaetigung, erscheint die Muenze wieder
 		local hidden = taken or (grabbed ~= nil and now - grabbed < CONFIRM_SECONDS)
 		coin.LocalTransparencyModifier = if hidden then 1 else 0
+		for _, mark in coin:GetChildren() do
+			if mark:IsA("SurfaceGui") then
+				mark.Enabled = not hidden
+			end
+		end
 	end
 end
 
