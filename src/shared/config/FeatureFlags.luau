@@ -14,7 +14,6 @@ local FeatureFlags = {
 	AUCTION = false,
 	TRADE = false,
 	SEASON_PASS = false,
-	SABOTAGE = false,
 	DOCK_DEFENSE = false,
 	-- neues, aufgeraeumtes Start-HUD; false = altes HUD
 	NEW_HUD = true,

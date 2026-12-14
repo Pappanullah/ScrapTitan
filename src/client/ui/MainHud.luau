@@ -2797,7 +2797,6 @@ end
 
 function MainHud.init(
 	onCutHoldChanged: (boolean) -> (),
-	onSnatchPressed: () -> (),
 	onBoostPressed: () -> (),
 	onGadgetPressed: (GadgetConfig.GadgetId) -> ()
 ): ()
@@ -4702,7 +4701,6 @@ function MainHud.init(
 	)
 	magnetBtn.Position = UDim2.new(1, -250, 1, -70)
 	magnetBtn.TextSize = 13
-	magnetBtn.Activated:Connect(onSnatchPressed)
 
 	local boostBtn = UiTheme.createTacticalButton(
 		screenGui,

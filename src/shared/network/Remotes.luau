@@ -568,7 +568,6 @@ local REMOTE_NAMES: { string } = {
 	"CutBreakGroup",
 	"DropScrap",
 	"BuyUpgrade",
-	"MagnetSnatch",
 	"ToggleDockShield",
 	"RedeemCode",
 	"RequestSpin",
