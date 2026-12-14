@@ -13,7 +13,7 @@ local RAID_MILESTONES: { RaidMilestoneSpec } = table.freeze({
 	table.freeze({
 		tier = 1,
 		threshold = 5000,
-		label = "RAID MEILENSTEIN I — 5K DMG",
+		label = "Team-Ziel 1 geschafft!",
 		cashBonus = 250,
 		xpBonus = 40,
 		color = Color3.fromRGB(45, 225, 255),
@@ -21,7 +21,7 @@ local RAID_MILESTONES: { RaidMilestoneSpec } = table.freeze({
 	table.freeze({
 		tier = 2,
 		threshold = 18000,
-		label = "RAID MEILENSTEIN II — 18K DMG",
+		label = "Team-Ziel 2 geschafft!",
 		cashBonus = 650,
 		xpBonus = 90,
 		color = Color3.fromRGB(255, 175, 42),
@@ -29,7 +29,7 @@ local RAID_MILESTONES: { RaidMilestoneSpec } = table.freeze({
 	table.freeze({
 		tier = 3,
 		threshold = 45000,
-		label = "RAID MEILENSTEIN III — 45K DMG",
+		label = "Team-Ziel 3 geschafft!",
 		cashBonus = 1500,
 		xpBonus = 180,
 		color = Color3.fromRGB(220, 75, 255),

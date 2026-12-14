@@ -2508,8 +2508,7 @@ local function _initRaidTrackerHud(screenGui: ScreenGui, onLayoutNeeded: (() -> 
 		if type(summaryAttr) == "string" and summaryAttr ~= "" then
 			summaryLbl.Text = summaryAttr
 			if type(totalAttr) == "number" and totalAttr > 0 then
-				headerLbl.Text =
-					string.format("★ RAID-SCHADEN · %s DMG", _formatCashDot(totalAttr))
+				headerLbl.Text = string.format("★ Dein Schaden: %s", _formatCashDot(totalAttr))
 			else
 				headerLbl.Text = "★ RAID-SCHADEN"
 			end
@@ -5661,7 +5660,13 @@ function MainHud.init(
 		end
 		-- und nie quer ueber der Sieg-Tafel
 		local banner = screenGui:FindFirstChild("RaidMvpBanner")
-		if pickup and banner and banner:IsA("GuiObject") and banner.Visible then
+		if banner and banner:IsA("GuiObject") and banner.Visible then
+			-- erst nach der Sieg-Tafel zeigen, sonst lag die Meldung quer darueber
+			if not pickup then
+				task.delay(1, function()
+					_showToast(text, color, strokeColor)
+				end)
+			end
 			return
 		end
 		toastToken += 1

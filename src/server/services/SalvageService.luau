@@ -1467,7 +1467,7 @@ function SalvageService.init(): ()
 				then
 					WorldBuilderService.updatePitHologram(
 						"OVERCHARGE BREACH!",
-						player.DisplayName .. " — +25% WEAKPOINT DMG!",
+						player.DisplayName .. " — +25% Schwachstellen-Schaden!",
 						Color3.fromRGB(255, 140, 230)
 					)
 				end

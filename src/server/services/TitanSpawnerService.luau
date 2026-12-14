@@ -552,7 +552,10 @@ local function _exposeCore(): ()
 	for _, player in ipairs(Players:GetPlayers()) do
 		PlayerDataService.sendToast(
 			player,
-			"KERN OFFEN! Säure steigt — hoch auf die Gerüste!",
+			-- Saeure und Geruest gibt es nur im alten Hafen
+			if FeatureFlags.ACID_RISE
+				then "KERN OFFEN! Säure steigt — hoch auf die Gerüste!"
+				else "KERN OFFEN! Schneide ihn heraus!",
 			Color3.fromRGB(255, 90, 90)
 		)
 	end

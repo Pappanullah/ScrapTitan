@@ -22,3 +22,4 @@ Mehr als 10 offene Punkte = Sperre: nichts Neues bauen.
 | U-20 | Anzeigen vor Speichern (M-0313) | D | nicht einzeln ausgelöst | Quest und Kauf im Spiel ansehen |
 | U-21 | Meldung beim Tagesgeschenk (M-0314) | D | heute schon abgeholt | Test-Profil mit altem Datum |
 | U-23 | Banner rückt unter „VOLLTREFFER“ (M-0345, M-0339) | D | nicht ausgelöst | im Kampf abwarten |
+| U-24 | Effekt-Scheiben, Säure-Meldung, „AB!“-Höhe, Team-Ziel-Text, Volle-Tasche-mit-Kern (M-0334/0344/0349/0354/0355/0356) | D | nach dem Umbau nicht erneut ausgelöst | ein Titan-Kampf am Handy |
