@@ -198,6 +198,15 @@ function ShopWindow.create(parent: Instance)
 			card.values.Text = if spec.id == "WalkSpeed"
 				then string.format("+%d%%", math.round((nextValue / now - 1) * 100))
 				else string.format("%d » %d", now, nextValue)
+			-- Tasche: dieselben Kilo wie in der Geldkarte zeigen (mit Boni)
+			if spec.id == "CarryCapacity" and state then
+				local bonus = state.maxWeight / now
+				card.values.Text = string.format(
+					"%d » %d",
+					math.floor(state.maxWeight),
+					math.floor(nextValue * bonus + 0.001)
+				)
+			end
 			card.setPrice(cash, cost)
 		end
 	end

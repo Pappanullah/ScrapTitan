@@ -5764,6 +5764,13 @@ function MainHud.init(
 
 	-- StateSync
 	Remotes.get("StateSync").OnClientEvent:Connect(function(payload: Remotes.PlayerStatePayload)
+		-- nach dem Verkaufen darf "Tasche voll" nicht stehen bleiben
+		if
+			payload.currentWeight <= 0
+			and (toastLbl.Text:find("^Tasche voll") or toastLbl.Text:find("^Bag full"))
+		then
+			toastLbl.Visible = false
+		end
 		currentDockIndex = payload.dockIndex
 		_updateCashLabel(cashLabel, payload.cash, payload.passiveIncomePerSec)
 		comboLabel.Text = string.format(

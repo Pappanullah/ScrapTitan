@@ -676,8 +676,11 @@ function FeedbackController.init(): ()
 		FeedbackController.playSfx("TITAN_IMPACT")
 		FeedbackController.shake(1.15, 1.0)
 		FeedbackController.showGlobalBanner(
-			string.format("NEUER TITAN: %s", string.upper(payload.titanName)),
-			string.format("Klasse: %s — Ab in die Grube!", payload.rarityLabel),
+			string.format(
+				"NEUER TITAN: %s",
+				(string.upper(payload.titanName):gsub("^MK%-[IVX]+ ", ""))
+			),
+			"Schneide ihn in Stücke!",
 			payload.accentColor,
 			1.6
 		)

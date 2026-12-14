@@ -622,7 +622,7 @@ Translations.PATTERNS = {
 		"^Gezündet von (.-) — 2× Luck & 2× Overcharge!$",
 		"Started by %1 — 2× Luck & 2× Overcharge!",
 	},
-	{ "^Klasse: (.-) — Ab in die Grube!$", "Class: %1 — into the pit!" },
+	{ "^Schneide ihn in Stücke!$", "Cut it to pieces!" },
 	{ "^★ FÜNFER%-KETTE %(%+40%% VOLLTREFFER | (.-)s%)$", "★ FIVE-CHAIN (+40%% CRIT | %1s)" },
 	{ "^◆ KERN EXTRAKTION — (.-) | %+%$(.-)$", "◆ CORE RUN — %1 | +$%2" },
 	{ "^★ BOUNTY ERFÜLLT: (.-) %(%+%$(.-)%)!$", "★ BOUNTY DONE: %1 (+$%2)!" },

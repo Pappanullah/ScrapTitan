@@ -12,3 +12,5 @@ Mehr als 10 offene Punkte = Sperre: nichts Neues bauen.
 | U-07 | Fenster außer Shop am Handy-Format nach Joystick-Korrektur | D | nicht angesehen | alle öffnen |
 | U-08 | Einnahmen aller neuen Geldquellen zusammen | E | nie gemessen | $/Minute messen |
 | U-10 | Gamepad B und R2 mit echtem Gamepad | B | nur Tastendruck in Studio | Nutzer mit Gamepad |
+| U-11 | „Tasche voll“ verschwindet beim Verkaufen | D | nicht ausgelöst | mit voller Tasche verkaufen |
+| U-12 | Abzeichen Titanbezwinger | D | kein Titan ganz besiegt | Titan komplett spielen |

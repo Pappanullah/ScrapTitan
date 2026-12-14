@@ -146,3 +146,20 @@ Beweisstufen A–E siehe Skill. Nummern werden nie neu vergeben.
 | M-0140 | UI-32 | Titan-Leiste | langer Titan-Name abgeschnitten -> **Schrift passt sich an** | M | behoben | B, Runde 7 |
 | M-0141 | GR-19 | Gold-Titan | überstrahlte das ganze Bild gelb -> **gedeckteres Gold, schwächere Lichter an der Figur** | S | behoben | B, Runde 7 |
 | M-0142 | UI-33 | Handy unten | „Bag full“ liegt am Rand des Schneide-Knopfs -> **schmaler oder höher** | M | offen | B, Runde 7 |
+| M-0143 | EM-03 | Start, Weg zum Titan | Leitpfeil führt zur Mitte des Titans; von dort ist kein Teil erreichbar (nächstes 19,9 bei Reichweite 18) -> **Pfeil zum nächsten schneidbaren Teil** | B | behoben | B, Handy-Simulation: an derselben Stelle leuchtet der Knopf, Runde 15 |
+| M-0144 | SG-01 | Schneiden-Knopf | Reichweite wird zur Mitte eines Teils gemessen: man stößt am Titan an und der Knopf bleibt blass -> **zur Oberfläche messen** | B | behoben | B, Runde 15 |
+| M-0145 | TX-01 | Titan-Ansage | „MK-I … Klasse: STANDARD — Ab in die Grube!“ versteht kein Kind, eine Grube gibt es nicht -> **„Schneide ihn in Stücke!“** | M | behoben | B, Runde 15 |
+| M-0146 | WI-19 | Shop, Tasche | Shop zeigt „30 » 50“, die Geldkarte 33 kg -> **dieselben Zahlen** | S | behoben | B, „33 » 55“, Runde 15 |
+| M-0147 | TX-29 | Nach dem Verkauf | „Tasche voll! Ab zum Verkauf“ steht noch, während „VERKAUFT!“ erscheint -> **verschwindet beim Verkaufen** | K | gebaut-ungeprüft | D, Runde 15 |
+| M-0148 | TX-05 | Luft-Balken, Serien-Sprüche | „AERIAL CHAIN“, „CUT-BONUS“, „DOUBLE SALVAGE“ englisch in der deutschen Fassung -> **deutsch** | M | behoben | B, Luft-Balken gesehen; Serien-Sprüche nur Code |
+| M-0149 | HUD-11 | Kampf | Meldung „+Teil“ liegt auf dem Luft-Balken -> **darüber** | S | behoben | B, PC, 6 px Abstand |
+| M-0150 | HUD-11 | Handy, Start | Team-Ziel-Schild liegt halb hinter der Geldkarte -> **frei sichtbar** | M | offen | C, Handy-Simulation, Runde 15 |
+| M-0151 | EM-20 | Start | Titan-Ansage verdeckt Figur, Weg und Knöpfe SHOP/MEHR -> **kleiner, weiter oben** | M | offen | C, Runde 15 |
+| M-0152 | TX-02 | Zielzeile | Entfernung „(87m)“ sagt einem Kind nichts -> **Pfeil genügt oder „weit/nah“** | K | offen | C, Runde 15 |
+| M-0153 | EM-23 | Zielzeile | X schließt die einzige Anleitung, ein Kind drückt es weg -> **erst nach dem ersten Verkauf schließbar** | M | offen | C, Runde 15 |
+| M-0154 | HUD-03 | Verkauf | Fliegende Münzen liegen auf der Geldkarte und verdecken Zahlen -> **hinter die Schrift** | K | offen | B, Runde 15 |
+| M-0155 | FE-07 | Shop | Rotes X ragt über den Fensterrand -> **bündig** | K | offen | B, Runde 15 |
+| M-0156 | EM-42 | Shop offen | „HIER!“-Blase bleibt neben dem offenen Shop stehen -> **beim Öffnen weg** | K | offen | B, Runde 15 |
+| M-0157 | AN-01 | Nach dem Abschneiden | Abgeschnittenes Teil klebt seitlich an der Figur -> **fliegt in den Rucksack** | K | offen | C, Runde 15 |
+| M-0158 | SG-05 | Schneiden | Verdacht: erstes Halten des Knopfes bewirkte nichts, nicht wiederholbar -> **jeder Druck wirkt** | M | offen | E (Verdacht), Runde 15 |
+| M-0159 | TI-01 | Erster Schnitt | Ein Teil braucht rund 3 s Halten ohne sichtbare Lebensanzeige am Teil -> **Balken am Ziel** | M | offen | C, Runde 15 |

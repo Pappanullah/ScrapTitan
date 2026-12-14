@@ -100,8 +100,20 @@ local function _refreshCandidates(): ()
 	_candidates = list
 end
 
+-- Abstand bis zur Oberflaeche, nicht bis zur Mitte: grosse Teile ueber dem Kopf zaehlen mit
+local function _reachDistance(part: BasePart, from: Vector3): number
+	local point = part.CFrame:PointToObjectSpace(from)
+	local half = part.Size * 0.5
+	local closest = Vector3.new(
+		math.clamp(point.X, -half.X, half.X),
+		math.clamp(point.Y, -half.Y, half.Y),
+		math.clamp(point.Z, -half.Z, half.Z)
+	)
+	return (point - closest).Magnitude
+end
+
 local function _inReach(part: BasePart, from: Vector3): boolean
-	return (from - part.Position).Magnitude <= TitanConfig.MAX_CUT_REACH
+	return _reachDistance(part, from) <= TitanConfig.MAX_CUT_REACH
 end
 
 -- Teile hinter dem Ruecken waehlen wir nur, wenn sonst nichts da ist: sonst schiesst der Strahl quer durchs Bild
@@ -149,7 +161,7 @@ local function _findBestTarget(): BasePart?
 		local result = Workspace:Raycast(unitRay.Origin, unitRay.Direction * 120, params)
 		if result and _isValidTarget(result.Instance) then
 			local hitPart = result.Instance :: BasePart
-			if (hrp.Position - hitPart.Position).Magnitude <= TitanConfig.MAX_CUT_REACH then
+			if _inReach(hitPart, hrp.Position) then
 				return hitPart
 			end
 		end
@@ -174,7 +186,7 @@ local function _findBestTarget(): BasePart?
 
 	for _, candidate in _candidates do
 		if candidate:IsDescendantOf(Workspace) and _isValidTarget(candidate) then
-			local dist = (hrp.Position - candidate.Position).Magnitude
+			local dist = _reachDistance(candidate, hrp.Position)
 			local score = if _inView(candidate) then dist else dist + 1000
 			if dist <= TitanConfig.MAX_CUT_REACH and score <= bestDist then
 				bestDist = score

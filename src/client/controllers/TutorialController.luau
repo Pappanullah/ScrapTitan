@@ -256,7 +256,39 @@ local function _findNearestPylonPos(fromPos: Vector3): Vector3?
 	return best
 end
 
-local function _findActiveTitanPos(): Vector3
+-- schneidbare Teile, abseits der Bild-Schleife gesammelt
+local _cutParts: { BasePart } = {}
+
+local function _refreshCutParts(): ()
+	local list: { BasePart } = {}
+	local titan = Workspace:FindFirstChild("ActiveTitan")
+	if titan then
+		for _, part in titan:GetDescendants() do
+			if part:IsA("BasePart") and part:GetAttribute("IsBreakGroup") == true then
+				table.insert(list, part)
+			end
+		end
+	end
+	_cutParts = list
+end
+
+local function _findActiveTitanPos(from: Vector3): Vector3
+	-- Der Pfeil zeigt auf das naechste Teil, nicht auf die Mitte: dort ist nichts erreichbar
+	local best: Vector3? = nil
+	local bestDist = math.huge
+	for _, part in _cutParts do
+		local hp = part:GetAttribute("Hp")
+		if part.Parent and type(hp) == "number" and hp > 0 then
+			local flat = Vector3.new(part.Position.X, from.Y, part.Position.Z)
+			local dist = (flat - from).Magnitude
+			if dist < bestDist then
+				best, bestDist = flat, dist
+			end
+		end
+	end
+	if best then
+		return best
+	end
 	-- Nur das echte Titan-Modell: "TitanCoreExtractionPod" am Dock heisst aehnlich
 	local titan = Workspace:FindFirstChild("ActiveTitan")
 	if titan and titan:IsA("Model") then
@@ -462,6 +494,13 @@ function TutorialController.init(): ()
 		_setBeamEnabled(false, nil, nil, nil)
 	end)
 
+	task.spawn(function()
+		while true do
+			_refreshCutParts()
+			task.wait(0.5)
+		end
+	end)
+
 	RunService.RenderStepped:Connect(function(dt: number)
 		_time += dt
 		if not _bannerFrame or not _stepLabel then
@@ -511,7 +550,7 @@ function TutorialController.init(): ()
 		-- im Hafen zeigen die Ziele auf Krabbe und Hafen-Verkauf statt 500 Studs weit weg
 		local harbour = playerPos.Z < -340
 		if step < 2 then
-			local titanPos = _findActiveTitanPos()
+			local titanPos = _findActiveTitanPos(playerPos)
 			local crabPos = if harbour then _findCrabPos() else nil
 			if crabPos then
 				titanPos = crabPos
@@ -537,7 +576,7 @@ function TutorialController.init(): ()
 		elseif step == 2 then
 			-- erst bei fast voller Tasche zum Verkauf schicken
 			if (not carryingCore) and state and state.currentWeight < state.maxWeight * 0.8 then
-				local dropPos = _findNearestDropPos(playerPos) or _findActiveTitanPos()
+				local dropPos = _findNearestDropPos(playerPos) or _findActiveTitanPos(playerPos)
 				local dist = math.round((dropPos - playerPos).Magnitude)
 				nextText = string.format(
 					"◆ SAMMLE SCHROTT %d/%d (%dm)",
