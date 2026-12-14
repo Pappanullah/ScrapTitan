@@ -191,6 +191,18 @@ DRAW.Tyc_BonusSocket = function(box: Frame)
 	_shape(box, 30, 30, 10, 28, WHITE, 4)
 end
 
+DRAW.GoldScrew = function(box: Frame)
+	-- schraege Goldschraube mit Glitzer
+	for i = 0, 3 do
+		_shape(box, 24 + i * 5, 32 + i * 5, 20 - i * 2, 6, WHITE, 2, -45)
+	end
+	_shape(box, 25, 33, 12, 26, YELLOW, 3, -45)
+	_shape(box, 19, 18, 30, 30, YELLOW, 15)
+	_shape(box, 19, 18, 20, 5, BROWN, 2, 45)
+	_shape(box, 19, 18, 20, 5, BROWN, 2, -45)
+	_star(box, 46, 14, 18, WHITE)
+end
+
 -- Menue-Kacheln
 DRAW.Index = function(box: Frame)
 	_shape(box, 30, 29, 44, 48, BLUE, 8)

@@ -52,8 +52,8 @@ function TutorialService.checkCompletionReward(player: Player): ()
 	local bonus = OnboardingConfig.STARTER_COMPLETION_BONUS
 	PlayerDataService.addCash(player, bonus)
 	AnalyticsService.logEconomySource(player, bonus, "TutorialBonus", "StarterBonus")
-	DataService.savePlayer(player)
 	PlayerDataService.sync(player)
+	DataService.savePlayer(player)
 	player:SetAttribute("TutorialComplete", true)
 	player:SetAttribute("FtueStepLabel", "✓ ONBOARDING ABGESCHLOSSEN")
 	Remotes.get("TutorialComplete"):FireClient(player)
@@ -78,8 +78,8 @@ function TutorialService.init(): ()
 		session.profile.onboardingStep = 4
 		session.profile.tutorialRewardClaimed = true
 		player:SetAttribute("TutorialSkipped", true)
-		DataService.savePlayer(player)
 		PlayerDataService.sync(player)
+		DataService.savePlayer(player)
 		PlayerDataService.sendToast(
 			player,
 			"Tutorial übersprungen.",

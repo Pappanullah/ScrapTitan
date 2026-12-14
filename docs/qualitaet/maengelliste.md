@@ -311,3 +311,6 @@ Beweisstufen A–E siehe Skill. Nummern werden nie neu vergeben.
 | M-0309 | SP-01 | Titan-Stufe | Nach dem ersten Sieg kam jede Stufe bis 5 zufällig, auch für Neue -> **eine Stufe je Sieg** | schwer | gebaut-ungeprüft | D, TitanSpawnerService |
 | M-0310 | ST-01 | Starterpaket | Angebot wird vom Server gesendet, nichts zeigt es an -> **Entscheidung des Nutzers: zeigen oder abschalten** | mittel | offen | D, Fernleitungs-Karte |
 | M-0311 | SY-01 | Talente | Vier Talente nutzten das Bild eines anderen Dings (Säge, Magnet, Schuh, zwei gleiche Krabben) -> **je ein eigenes Bild** | mittel | behoben | B, alle drei Reiter am Handy-Simulator, G2 |
+| M-0312 | SY-01 | Aufgaben, Suche | Statt eines Bildes ein leerer gelber Balken mit Stern -> **gezeichnete Goldschraube auf dunklem Grund** | mittel | behoben | B, Handy-Simulator, G2 |
+| M-0313 | FB-01 | Geschenk, Quest, Kauf | Fenster und Geld änderten sich erst, nachdem der Spielstand geschrieben war; wirkte wie ein toter Knopf -> **erst anzeigen, dann speichern (15 Stellen)** | schwer | gebaut-ungeprüft | D, Reihenfolge in 11 Diensten |
+| M-0314 | FB-02 | Tagesgeschenk | Nach „Abholen!“ keine Meldung, was man bekam -> **Meldung „★ Geschenk! +$“** | mittel | gebaut-ungeprüft | D; Studio-Profil hat für heute schon abgeholt |

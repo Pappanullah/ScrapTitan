@@ -216,8 +216,8 @@ local function _handleCommand(player: Player, rawMsg: string): ()
 		ToolVisualService.refreshTool(player)
 		CarryService.updateCarryVisuals(player)
 		CarryService.recalculateWalkSpeed(player)
-		DataService.savePlayer(player)
 		PlayerDataService.sync(player)
+		DataService.savePlayer(player)
 		PlayerDataService.sendToast(
 			player,
 			"Profil für QA-Test zurückgesetzt!",

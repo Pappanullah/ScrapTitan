@@ -91,8 +91,8 @@ function DockSkinService.init(): ()
 
 			session.profile.equippedDockSkin = id
 			DockSkinService.applySkin(player)
-			DataService.savePlayer(player)
 			PlayerDataService.sync(player)
+			DataService.savePlayer(player)
 			PlayerDataService.sendToast(
 				player,
 				string.format("Dock-Farbe an: %s!", def.name),

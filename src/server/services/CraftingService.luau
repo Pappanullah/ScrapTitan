@@ -90,8 +90,8 @@ local function _fuse3Cores(player: Player): boolean
 	if okLock and success then
 		CarryService.updateCarryVisuals(player)
 		CarryService.recalculateWalkSpeed(player)
-		DataService.savePlayer(player)
 		PlayerDataService.sync(player)
+		DataService.savePlayer(player)
 		PlayerDataService.sendToast(
 			player,
 			"3× KERN FUSIONIERT! Stärkerer Kern erzeugt!",
@@ -154,8 +154,8 @@ local function _rerollCoreMutation(player: Player): boolean
 
 	AnalyticsService.logEconomySink(player, cost, "MutationReroll", newMut.id)
 	CarryService.updateCarryVisuals(player)
-	DataService.savePlayer(player)
 	PlayerDataService.sync(player)
+	DataService.savePlayer(player)
 	PlayerDataService.sendToast(
 		player,
 		string.format(

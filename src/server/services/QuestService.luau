@@ -91,8 +91,8 @@ function QuestService.init(): ()
 		PlayerDataService.addSkillPoints(player, points)
 		PlayerDataService.addSeasonXp(player, 45)
 		AnalyticsService.logEconomySource(player, def.rewardCash, "QuestReward", typedId)
-		DataService.savePlayer(player)
 		PlayerDataService.sync(player)
+		DataService.savePlayer(player)
 		PlayerDataService.sendToast(
 			player,
 			string.format("Aufgabe: +$%d und +%d Talent-Punkt!", def.rewardCash, points),

@@ -88,8 +88,8 @@ function SeasonPassService.init(): ()
 		end
 
 		session.profile.claimedPassTiers[tierKey] = true
-		DataService.savePlayer(player)
 		PlayerDataService.sync(player)
+		DataService.savePlayer(player)
 		PlayerDataService.sendToast(
 			player,
 			string.format("Saison-Pass Tier %d: %s!", tier, reward.title),

@@ -63,8 +63,8 @@ function RelicService.init(): ()
 			color = col,
 		})
 
-		DataService.savePlayer(player)
 		PlayerDataService.sync(player)
+		DataService.savePlayer(player)
 		PlayerDataService.sendToast(
 			player,
 			string.format(
@@ -130,8 +130,8 @@ function RelicService.init(): ()
 		end
 
 		CarryService.recalculateWalkSpeed(player)
-		DataService.savePlayer(player)
 		PlayerDataService.sync(player)
+		DataService.savePlayer(player)
 	end)
 
 	Players.PlayerRemoving:Connect(function(player: Player)

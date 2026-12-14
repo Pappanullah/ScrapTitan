@@ -195,8 +195,8 @@ local function evaluatePlayer(player: Player): ()
 	end
 
 	if earnedAny then
-		DataService.savePlayer(player)
 		PlayerDataService.sync(player)
+		DataService.savePlayer(player)
 	end
 end
 
@@ -233,8 +233,8 @@ function AchievementService.init(): ()
 
 		session.profile.equippedTitle = title
 		AchievementService.applyTitleTag(player, player.Character)
-		DataService.savePlayer(player)
 		PlayerDataService.sync(player)
+		DataService.savePlayer(player)
 
 		if title == "" then
 			PlayerDataService.sendToast(player, "Titel abgelegt.", Color3.fromRGB(200, 210, 225))

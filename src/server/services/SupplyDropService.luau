@@ -183,8 +183,8 @@ local function _spawnSupplyDrop(): ()
 		session.profile.freeSpins = (session.profile.freeSpins or 0) + REWARD_FREE_SPINS
 		PlayerDataService.addSeasonXp(player, REWARD_SEASON_XP)
 
-		DataService.savePlayer(player)
 		PlayerDataService.sync(player)
+		DataService.savePlayer(player)
 		PlayerDataService.sendToast(
 			player,
 			string.format(

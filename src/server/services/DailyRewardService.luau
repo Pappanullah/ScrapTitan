@@ -48,6 +48,11 @@ function DailyRewardService.init(): ()
 			-- mit Serien-Bonus (ab Tag 3 +15 %, ab 5 +30 %, Tag 7 +50 %)
 			paidCash = DailyRewardConfig.getEffectiveCashReward(nextDay, nextDay)
 			PlayerDataService.addCash(player, paidCash)
+			PlayerDataService.sendToast(
+				player,
+				string.format("★ Geschenk! +$%d", paidCash),
+				Color3.fromRGB(120, 230, 120)
+			)
 			AnalyticsService.logEconomySource(
 				player,
 				paidCash,
@@ -76,8 +81,8 @@ function DailyRewardService.init(): ()
 			session.profile.discoveredIndex["StreakCore_Day7"] = true
 		end
 
-		DataService.savePlayer(player)
 		PlayerDataService.sync(player)
+		DataService.savePlayer(player)
 		PlayerDataService.sendToast(
 			player,
 			if paidCash > def.amount

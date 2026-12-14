@@ -256,8 +256,8 @@ function ContractService.init(): ()
 
 			DockTrophyService.refreshTrophy(player)
 
-			DataService.savePlayer(player)
 			PlayerDataService.sync(player)
+			DataService.savePlayer(player)
 			ContractService.syncPlayer(player)
 
 			local feedPayload: Remotes.ActionFeedPayload = {

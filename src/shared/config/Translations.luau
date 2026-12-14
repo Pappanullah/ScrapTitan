@@ -637,6 +637,7 @@ Translations.PARTS = {
 
 -- Lua-Muster fuer Texte mit Zahlen oder Namen
 Translations.PATTERNS = {
+	{ "^★ Geschenk! %+%$(%d+)$", "★ Gift! +$%1" },
 	{
 		"^★ BOSS%-SERIE 1/3! Mehr Geld und Tempo %((.-)%)$",
 		"★ BOSS SERIES 1/3! More cash and speed (%1)",
