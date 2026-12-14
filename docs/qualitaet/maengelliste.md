@@ -156,10 +156,10 @@ Beweisstufen A–E siehe Skill. Nummern werden nie neu vergeben.
 | M-0150 | HUD-11 | Handy, Start | Team-Ziel-Schild liegt halb hinter der Geldkarte -> **frei sichtbar** | M | behoben | B, Schild vom Start ganz sichtbar, Handy-Simulation, Runde 15 |
 | M-0151 | EM-20 | Start | Titan-Ansage verdeckt Figur, Weg und Knöpfe SHOP/MEHR -> **kleiner, weiter oben** | M | behoben | B, Ansage unter der Titan-Leiste, Figur frei, Runde 15 |
 | M-0152 | TX-02 | Zielzeile | Entfernung „(87m)“ sagt einem Kind nichts -> **Pfeil genügt oder „weit/nah“** | K | offen | C, Runde 15 |
-| M-0153 | EM-23 | Zielzeile | X schließt die einzige Anleitung, ein Kind drückt es weg -> **erst nach dem ersten Verkauf schließbar** | M | behoben | C, frischer Stand: X erst nach dem Verkauf, Runde 15 |
+| M-0153 | EM-23 | Zielzeile | X schließt die einzige Anleitung, ein Kind drückt es weg -> **erst nach dem ersten Verkauf schließbar** | M | gebaut-ungeprüft | C, frischer Stand: X erst nach dem Verkauf, Runde 15 |
 | M-0154 | HUD-03 | Verkauf | Fliegende Münzen liegen auf der Geldkarte und verdecken Zahlen -> **hinter die Schrift** | K | offen | B, Runde 15 |
 | M-0155 | FE-07 | Shop | Rotes X ragt über den Fensterrand -> **bündig** | K | offen | B, Runde 15 |
-| M-0156 | EM-42 | Shop offen | „HIER!“-Blase bleibt neben dem offenen Shop stehen -> **beim Öffnen weg** | K | behoben | C, Blase bei offenem Shop weg, Runde 15 |
+| M-0156 | EM-42 | Shop offen | „HIER!“-Blase bleibt neben dem offenen Shop stehen -> **beim Öffnen weg** | K | gebaut-ungeprüft | C, Blase bei offenem Shop weg, Runde 15 |
 | M-0157 | AN-01 | Nach dem Abschneiden | Abgeschnittenes Teil klebt seitlich an der Figur -> **fliegt in den Rucksack** | K | offen | C, Runde 15 |
 | M-0158 | SG-05 | Schneiden | Verdacht: erstes Halten des Knopfes bewirkte nichts, nicht wiederholbar -> **jeder Druck wirkt** | M | offen | E (Verdacht), Runde 15 |
 | M-0159 | TI-01 | Erster Schnitt | Ein Teil braucht rund 3 s Halten ohne sichtbare Lebensanzeige am Teil -> **Balken am Ziel** | M | offen | C, Runde 15 |

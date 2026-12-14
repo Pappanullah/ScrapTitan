@@ -5,7 +5,7 @@
 | Vorgabe | Soll | Ist |
 |---|---|---|
 | Neue Mängel | 60 | 22 |
-| Behoben (Stufe B/C) | 30 | 12 |
+| Behoben (Stufe B) | 30 | 10 |
 | Davon schwer/Blocker | 10 | 6 |
 | Wow oder Neubau | Neubau | 0 |
 | Bereiche | 5 | 4 (Spielgefühl, Verständlichkeit, Oberfläche, Wirtschaft) |
