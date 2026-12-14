@@ -31,7 +31,6 @@ local TitanShieldService = require(script.Parent:WaitForChild("TitanShieldServic
 local TitanSpawnerService = require(script.Parent:WaitForChild("TitanSpawnerService"))
 local WorldBuilderService = require(script.Parent:WaitForChild("WorldBuilderService"))
 local WorldEventService = require(script.Parent:WaitForChild("WorldEventService"))
-local ZoneGameplayService = require(script.Parent:WaitForChild("ZoneGameplayService"))
 
 local SalvageService = {}
 local _limiter = SecurityAudit.createLimiter("CutBreakGroup", 4, 3.5)
@@ -1035,7 +1034,6 @@ function SalvageService.init(): ()
 				targetPart:GetAttribute("IsHarbourBoss") == true
 				or targetPart:GetAttribute("IsSprinter") == true
 				or targetPart:GetAttribute("IsShieldPylon") == true
-				or targetPart:GetAttribute("IsZoneWreck") == true
 			then
 				damage *= made.mult
 			end
@@ -1047,9 +1045,6 @@ function SalvageService.init(): ()
 		elseif targetPart:GetAttribute("IsShieldPylon") == true then
 			hitAccepted, detached, hpRatio =
 				TitanShieldService.damagePylon(player, targetPart, damage)
-		elseif targetPart:GetAttribute("IsZoneWreck") == true then
-			hitAccepted, detached, hpRatio =
-				ZoneGameplayService.handleZoneWreckCut(player, targetPart, damage)
 		else
 			-- wer mitgeschnitten hat, bekommt beim Sieg den Titan angerechnet
 			player:SetAttribute("LastTitanCutAt", os.clock())
@@ -1201,11 +1196,7 @@ function SalvageService.init(): ()
 			end
 
 			if detached then
-				if targetPart:GetAttribute("IsZoneWreck") == true then
-					if _onBountyProgress then
-						_onBountyProgress("ZoneWreckSweeper", 1, player)
-					end
-				elseif targetPart:GetAttribute("IsShieldPylon") ~= true then
+				if targetPart:GetAttribute("IsShieldPylon") ~= true then
 					local normal = Vector3.yAxis
 					local activeTitan = Workspace:FindFirstChild("ActiveTitan")
 					if activeTitan and activeTitan:IsA("Model") and activeTitan.PrimaryPart then

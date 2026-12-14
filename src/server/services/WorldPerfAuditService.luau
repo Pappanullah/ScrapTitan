@@ -28,7 +28,7 @@ local function _matchesDecoPrefix(name: string): boolean
 end
 
 local function _isInteractive(part: BasePart): boolean
-	if part:GetAttribute("IsBreakGroup") == true or part:GetAttribute("IsZoneWreck") == true then
+	if part:GetAttribute("IsBreakGroup") == true then
 		return true
 	end
 	for _, child in ipairs(part:GetChildren()) do

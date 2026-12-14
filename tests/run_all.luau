@@ -917,7 +917,6 @@ do
 	local upgradesPath = "src/shared/config/Upgrades.luau"
 	local consumers = {
 		"src/server/services/ExtractionRiskService.luau",
-		"src/server/services/ZoneGameplayService.luau",
 	}
 	local problems: { string } = {}
 

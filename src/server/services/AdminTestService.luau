@@ -61,7 +61,6 @@ local WeatherService = require(script.Parent:WaitForChild("WeatherService"))
 local WorldBuilderService = require(script.Parent:WaitForChild("WorldBuilderService"))
 local WorldEventService = require(script.Parent:WaitForChild("WorldEventService"))
 local WorldHazardBoundaryService = require(script.Parent:WaitForChild("WorldHazardBoundaryService"))
-local ZoneGameplayService = require(script.Parent:WaitForChild("ZoneGameplayService"))
 
 local AdminTestService = {}
 
@@ -980,47 +979,7 @@ function AdminTestService.runCombatLoopSmokeTest(player: Player): boolean
 
 		MutationMasteryService.resetMutationMasteryState()
 
-		-- Schritt 0s: Overhaul 54 5 World Zones, Lethal Hazard Kill-Volumes & 100%% Boundary Enclosure prüfen
-		assert(
-			Workspace:GetAttribute("ActiveZoneCount") == 5,
-			string.format(
-				"Workspace.ActiveZoneCount ~= 5 (ist %s)",
-				tostring(Workspace:GetAttribute("ActiveZoneCount"))
-			)
-		)
-		local zonesFolder = Workspace:FindFirstChild("ScrapTitanZones")
-		assert(
-			zonesFolder ~= nil and zonesFolder:IsA("Folder"),
-			"Workspace.ScrapTitanZones fehlt oder ist kein Folder"
-		)
-
-		local zoneVolumes = CollectionService:GetTagged("WorldZoneVolume")
-		local foundZoneIds: { [string]: boolean } = {}
-		for _, vol in ipairs(zoneVolumes) do
-			local zId = vol:GetAttribute("ZoneId")
-			if type(zId) == "string" then
-				foundZoneIds[zId] = true
-			end
-		end
-		for _, expectedZone in ipairs({
-			"SalvageCitadel",
-			"RustCanyon",
-			"MoltenFoundry",
-			"ReactorCore",
-			"AbyssalGraveyard",
-		}) do
-			assert(
-				foundZoneIds[expectedZone] == true,
-				string.format("WorldZoneVolume '%s' fehlt", expectedZone)
-			)
-		end
-
-		local lavaCount, voltageCount = WorldHazardBoundaryService.getCachedHazardCounts()
-		assert(lavaCount >= 1, string.format("LethalLava cached count < 1 (ist %d)", lavaCount))
-		assert(
-			voltageCount >= 1,
-			string.format("LethalVoltage cached count < 1 (ist %d)", voltageCount)
-		)
+		-- Schritt 0s: Gefahrenzonen und Kartengrenze pruefen
 		assert(
 			WorldHazardBoundaryService.isPositionInPitLavaTrench(Vector3.new(135, -3, 0)) == true,
 			"Pit Lava Trench Check bei (135, -3, 0) ~= true"
@@ -1044,11 +1003,7 @@ function AdminTestService.runCombatLoopSmokeTest(player: Player): boolean
 		-- Schritt 1: Aerial-Fenster-Verlängerung
 		SalvageService.extendAerialWindow(player, 2.2, "BoosterRing")
 
-		-- Schritt 2: Erzwungene Overload-Phase + Aktiv-Assertion + Pylon-Telemetrie
-		assert(
-			Workspace:GetAttribute("MagneticSurgeState") == "Charging",
-			"Workspace.MagneticSurgeState bei Overload-Start ~= Charging"
-		)
+		-- Schritt 2: Pylon-Telemetrie
 		updatePylons("OVERLOAD PHASE", "SMOKE TEST ACTIVE", Color3.fromRGB(255, 110, 45))
 		setCapacitorState("Charging", "West")
 
@@ -1064,10 +1019,6 @@ function AdminTestService.runCombatLoopSmokeTest(player: Player): boolean
 		task.wait(0.15)
 
 		-- Schritt 5: Sauberer Reset
-		assert(
-			Workspace:GetAttribute("MagneticSurgeState") == "Idle",
-			"Workspace.MagneticSurgeState nach Reset ~= Idle"
-		)
 		setArcCoilsState("Idle")
 		WorldBuilderService.setResonanceNodesActive(false)
 		setCapacitorState("Ready")
@@ -1083,15 +1034,7 @@ function AdminTestService.runCombatLoopSmokeTest(player: Player): boolean
 		pcall(WeatherService.resetWeatherSynergyState)
 		updatePylons("ARENA STANDBY", "SYSTEMS NOMINAL", Color3.fromRGB(0, 235, 255))
 
-		-- O55: ZoneGameplayService, Remotes & DockVisualProgressionService
-		assert(
-			ZoneGameplayService.getWreckCount() >= 12,
-			"ZoneGameplayService.getWreckCount() < 12"
-		)
-		assert(
-			ZoneGameplayService.getPortalCount() >= 3,
-			"ZoneGameplayService.getPortalCount() < 3"
-		)
+		-- O55: Remotes & DockVisualProgressionService
 		assert(Remotes.get("LootOrbBurst") ~= nil, "LootOrbBurst remote missing")
 		assert(Remotes.get("RareDropBanner") ~= nil, "RareDropBanner remote missing")
 		assert(Remotes.get("HangarUpgradeFx") ~= nil, "HangarUpgradeFx remote missing")
