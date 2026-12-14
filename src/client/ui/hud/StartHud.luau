@@ -82,7 +82,9 @@ local function _shortNumber(value: number): string
 	elseif value >= 1e4 then
 		return withComma(value / 1e3, " Tsd.")
 	end
-	return tostring(math.floor(value))
+	local text = tostring(math.floor(value))
+	-- "4.776" statt "4776"
+	return (string.gsub(text, "^(%d+)(%d%d%d)$", "%1.%2"))
 end
 
 local function _button(parent: Instance, name: string, text: string, color: Color3): TextButton
@@ -125,7 +127,8 @@ local function _buildMoneyCard(screenGui: ScreenGui): ()
 	card.BackgroundColor3 = UiTheme.COLORS.BG_PANEL
 	card.Parent = screenGui
 	UiTheme.stylePanel(card, UiTheme.COLORS.ACCENT_SUCCESS)
-	card.BackgroundTransparency = 0.2
+	-- deckend: sonst scheinen Schilder aus der Welt durch das Geld-Feld
+	card.BackgroundTransparency = 0
 	local rim = card:FindFirstChildOfClass("UIStroke")
 	if rim then
 		rim.Thickness = 1.5
@@ -458,7 +461,7 @@ local function _buildMenus(screenGui: ScreenGui, openWindow: (string) -> ()): ()
 			holder.Name = "SawIcon"
 			holder.BackgroundTransparency = 1
 			holder.AnchorPoint = Vector2.new(0, 0.5)
-			holder.Position = UDim2.new(0, -42, 0.5, 0)
+			holder.Position = UDim2.new(0, -52, 0.5, 0)
 			holder.Size = UDim2.fromOffset(60, 56)
 			holder.Parent = cut
 			local scale = Instance.new("UIScale")

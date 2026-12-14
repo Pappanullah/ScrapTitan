@@ -22,7 +22,7 @@ Beweisstufen A–E siehe Skill. Nummern werden nie neu vergeben.
 | M-0016 | KN-14 | Skills | „1 Punkt“ sieht bei 0 Punkten antippbar aus -> **gesperrter Zustand** | M | behoben | B, Fenster Skills, Runde 1 |
 | M-0017 | KN-38 | Skills | „später“ sagt nicht, was fehlt -> **„erst Flinke Säge“** | M | behoben | B, Fenster Skills, Runde 1 |
 | M-0018 | TX-21 | Skills | „Punkte: 0“ ohne Hinweis, woher Punkte kommen -> **„Titan besiegen = Punkt“** | M | behoben | B, Fenster Skills, Runde 1 |
-| M-0019 | HUD-34 | Stil, Neustart | Zahlen ohne Trennzeichen ($15000, $4776) -> **15.000** | M | in Arbeit | B, ab 10.000 kurz; darunter noch ohne Punkt, Runde 1 |
+| M-0019 | HUD-34 | Stil, Neustart | Zahlen ohne Trennzeichen ($15000, $4776) -> **15.000** | M | behoben | B, „$1.319“ nach dem Verkauf, Runde 15 |
 | M-0020 | TX-07 | Katapult | „Rueckkehr-Katapult“ -> **„Rückkehr-Katapult“** | M | behoben | B, Prompt-Wert, Runde 1 |
 | M-0021 | TX-05 | Dock-Aufforderungen | „HYPE / SALUTE“, „Prestige-Showcase“ gemischt englisch -> **deutsch** | M | behoben | B, Aufforderungen im Spiel, Runde 1 |
 | M-0022 | TX-05 | Alte Fenster | Titel wie „TITAN CRATE — ROULETTE“, „SOCIAL — TRADING“, „WEEKLY CONTRACTS“ -> **deutsch oder Fenster entfernen (Erreichbarkeit noch prüfen)** | M | behoben | B, Fensternamen, Runde 1 |
@@ -168,8 +168,8 @@ Beweisstufen A–E siehe Skill. Nummern werden nie neu vergeben.
 | M-0162 | FE-07 | Sammlung | Kein Hinweis, dass man scrollen kann; die Liste endet an der Fensterkante -> **halbe Reihe sichtbar oder Pfeil** | K | behoben | B, dritte Reihe schaut unten hervor (Handy-Simulation), Runde 15 |
 | M-0163 | FE-02 | Mehr-Fenster, Handy | Fenster reicht bis zur unteren Bildkante, Rand abgeschnitten -> **Abstand unten** | K | offen | C, Runde 15 |
 | M-0164 | TX-01 | Geschenk | „Tag 7 ★ Kern“ erklärt nicht, was man bekommt; Tage ohne Bild -> **Bild je Belohnung** | M | behoben | B, Bild je Tag und "Titan-Kern" (Handy-Simulation), Runde 15 |
-| M-0165 | TX-01 | Schneiden, Hitze-Anzeige | „GOLD = +30%“ versteht kein Kind -> **sagen, was zu tun ist** | M | gebaut-ungeprüft | D, CutFeelV2: „TRIFF DAS GOLD!“ / „SUPER! +30%“, Runde 15 |
-| M-0166 | TX-01 | Schneiden, Serien-Anzeige | „+2% KRAFT“ ist eine Zahl ohne Bedeutung -> **erst ab 10 % nennen, davor „SERIE!“** | K | gebaut-ungeprüft | D, CutFeelV2, Runde 15 |
+| M-0165 | TX-01 | Schneiden, Hitze-Anzeige | „GOLD = +30%“ versteht kein Kind -> **sagen, was zu tun ist** | M | behoben | B, „TRIFF DAS GOLD!“ beim normalen Schneiden, Runde 15 |
+| M-0166 | TX-01 | Schneiden, Serien-Anzeige | „+2% KRAFT“ ist eine Zahl ohne Bedeutung -> **erst ab 10 % nennen, davor „SERIE!“** | K | behoben | B, „SERIE!“ beim normalen Schneiden, Runde 15 |
 | M-0167 | MO-01 | Wiese, bunte Bäume | Rosa und orange Bäume sahen aus wie Kristallklötze -> **Baum mit Ästen und Blätterbüscheln** | M | behoben | B, r15 Vorher/Nachher Hügel, Runde 15 |
 | M-0168 | WE-01 | Himmel | Flache goldene Scheiben schweben ohne erkennbaren Sinn -> **als Münzen erkennbar oder weg** | K | behoben | B, Münzen mit $ sichtbar, Runde 15 |
 | M-0169 | WE-01 | Wiese, Boden | Hellgrüne Kreise sehen aus wie Flecken -> **weicher Übergang oder Form** | K | offen | B, unregelmäßige Flecken gebaut, vorderer Kreis noch rund; Runde 15 |
@@ -187,6 +187,15 @@ Beweisstufen A–E siehe Skill. Nummern werden nie neu vergeben.
 | M-0181 | ST-05 | Konsole | Fehler „ContentId 203785492 failed“ ohne bekannte Ursache (nicht im Code, nicht in der Welt) -> **Quelle finden oder begründen** | K | offen | B, Konsole, Runde 15 |
 | M-0182 | HUD-09 | Einblendung beim Aufsammeln (PC) | „+Fangarm“ lag über der Figur -> **unter die Figur** | K | behoben | B, zum Titan gelaufen und geschnitten, Runde 15 |
 | M-0183 | TX-06 | Tod | Beutel ist leer, niemand sagt, dass die Teile am Todesort liegen -> **Hinweis nach dem Wiedereinstieg** | M | gebaut-ungeprüft | C, Tod per Testskript, Hinweis gesehen, Runde 15 |
-| M-0184 | HUD-11 | Boss-Angriff | Zwei Warnschilder liegen übereinander, unlesbar -> **nur eines** | S | gebaut-ungeprüft | C, neun Messungen ohne Doppelung (Figur per Testskript hingestellt), Runde 15 |
+| M-0184 | HUD-11 | Boss-Angriff | Zwei Warnschilder liegen übereinander, unlesbar -> **nur eines** | S | behoben | B, hingelaufen, Angriff kam von selbst, ein Schild, Runde 15 |
 | M-0185 | HUD-12 | Titan-Teile | Namensschild „Fangarm 8“ bleibt stehen, auch am Startplatz -> **4 s nach dem letzten Treffer weg** | M | behoben | B, gelaufen, geschnitten, 6 s später kein Schild, Runde 15 |
-| M-0186 | SG-08 | Schneiden | Sind die Teile in Reichweite weg, tut die gehaltene Taste nichts, ohne Hinweis -> **Pfeil zum nächsten Teil** | M | offen | B, 75 % bleibt stehen, Runde 15 |
+| M-0186 | SG-08 | Schneiden | Sind die Teile in Reichweite weg, tut die gehaltene Taste nichts, ohne Hinweis -> **Pfeil zum nächsten Teil** | M | behoben | B, „NÄHER RAN!“ auch beim Halten, Runde 15 |
+| M-0187 | KN-09 | Schneide-Knopf, Handy | Sägen-Bild verdeckt den ersten Buchstaben von „NÄHER RAN!“ -> **Bild weiter nach außen** | M | behoben | B, Handy-Simulation, Runde 15 |
+| M-0188 | HUD-09 | Handy unten | Meldung beim Aufsammeln ragt in den Schneide-Knopf -> **schmaler** | M | behoben | B, Handy-Simulation, Runde 15 |
+| M-0189 | TX-03 | Sprung | „Luft-Schnitt: 1.6× Schaden“ versteht kein Kind -> **kurz und ohne Kommazahl** | K | offen | B, Runde 15 |
+| M-0190 | HUD-14 | Geld-Feld | Schilder aus der Welt scheinen durch -> **deckend** | K | behoben | B, Runde 15 |
+| M-0191 | HUD-11 | Nach dem Verkauf | Altes Schild „SYSTEME VERBESSERT“ liegt über „VERKAUFT!“ und dem Geld -> **auf der Insel weg** | M | behoben | B, verkauft, nur „VERKAUFT!“, Runde 15 |
+| M-0192 | TX-03 | Teil abgeschnitten | „AB! $40“ liest sich wie „ab 40 Dollar“ -> **nur „+$40“** | K | offen | B, Runde 15 |
+| M-0193 | HUD-11 | Boss-Angriff, Handy | Warnung abgeschnitten („SEISMISCHER SCHLAG —…“), „SPRINGEN“ fehlt, Schrift 12 -> **zwei Wörter, groß** | S | behoben | B, Warnung „MAGNET!“ groß und ganz (Beben und Laser nicht erneut gesehen), Runde 15 |
+| M-0194 | TX-04 | Aufgabe geschafft | „QUEST FERTIG: …“ englisch, lang, zweizeilig klein -> **kurz: was es gibt und wo** | M | gebaut-ungeprüft | D, QuestService, Runde 15 |
+| M-0195 | HUD-11 | Boss-Angriff | Warnung liegt über der Paket-Meldung, deren Text schaut darunter hervor -> **Meldung solange weg** | K | offen | B, Runde 15 |

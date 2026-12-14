@@ -1064,6 +1064,10 @@ local function _initRareDropBanner(screenGui: ScreenGui): ()
 	end)
 
 	_bindRemoteSafe("HangarUpgradeFx", function(payload: any)
+		-- auf der neuen Insel gibt es keinen Hangar: das Schild lag nur ueber "VERKAUFT!"
+		if FeatureFlags.NEW_ISLAND then
+			return
+		end
 		local title = "⚡ HANGAR-UPGRADE AKTIV!"
 		local subtitle = "SYSTEME VERBESSERT — BEREIT FÜR DEN TITAN"
 		local accent = UiTheme.COLORS.ACCENT_CYAN
@@ -5191,7 +5195,7 @@ function MainHud.init(
 	bossWarnLbl.BackgroundTransparency = 1
 	bossWarnLbl.Font = Enum.Font.GothamBold
 	bossWarnLbl.TextScaled = false
-	bossWarnLbl.TextSize = 12
+	bossWarnLbl.TextSize = 22
 	bossWarnLbl.TextColor3 = Color3.fromRGB(255, 245, 245)
 	bossWarnLbl.Text = ""
 	bossWarnLbl.TextTruncate = Enum.TextTruncate.AtEnd
@@ -5485,10 +5489,10 @@ function MainHud.init(
 	end
 
 	local BOSS_WARN_CUES: { [string]: string } = {
-		SeismicSlam = "⚡ SEISMISCHER SCHLAG — SPRINGEN!",
-		SlagMortar = "◆ MÖRSER-SALVE — AUSWEICHEN!",
-		MagnetPulse = "◆ MAGNET-IMPULS!",
-		LaserSweep = "⚡ LASER-FEGER — SPRINGEN!",
+		SeismicSlam = "⚡ BEBEN! SPRING!",
+		SlagMortar = "◆ BOMBEN! WEG DA!",
+		MagnetPulse = "◆ MAGNET!",
+		LaserSweep = "⚡ LASER! SPRING!",
 	}
 
 	local bossWarnToken = 0
@@ -5514,7 +5518,7 @@ function MainHud.init(
 
 			local accent = payload.accentColor or UiTheme.COLORS.RED
 			local duration = math.max(0.25, payload.duration or 1.2)
-			local cue = BOSS_WARN_CUES[payload.kind] or "⚡ TITAN-ANGRIFF — AUSWEICHEN!"
+			local cue = BOSS_WARN_CUES[payload.kind] or "⚡ ANGRIFF! WEG DA!"
 
 			bossWarnLbl.Text = cue
 			bossWarnPill.BackgroundColor3 = UiTheme.COLORS.BG_DARK:Lerp(accent, 0.16)
@@ -5595,9 +5599,10 @@ function MainHud.init(
 		end
 		-- bei offenem Fenster ganz nach oben, sonst verdeckt sie dessen Inhalt
 		local touch = UserInputService.PreferredInput == Enum.PreferredInput.Touch
-		-- am Handy schmaler, damit sie neben dem Schneide-Knopf bleibt
-		toastLbl.Size = UDim2.fromOffset(if touch then 356 else 460, 34)
-		local half = if touch then -178 else -230
+		-- auf schmalen Schirmen schmaler, damit sie neben dem Schneide-Knopf bleibt
+		local narrow = touch or screenGui.AbsoluteSize.X < 900
+		toastLbl.Size = UDim2.fromOffset(if narrow then 290 else 460, 34)
+		local half = if narrow then -186 else -230
 		toastLbl.Position = if UiTheme.isWindowOpen()
 			then UDim2.new(0.5, half, 0, 4)
 			else UDim2.new(0.5, half, 1, if touch then -108 else -124)

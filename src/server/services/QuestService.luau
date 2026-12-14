@@ -37,7 +37,7 @@ function QuestService.recordProgress(
 	if nextVal >= def.target then
 		PlayerDataService.sendToast(
 			player,
-			string.format("QUEST FERTIG: %s (+$%d abholen!)", def.displayName, def.rewardCash),
+			string.format("GESCHAFFT! Hol dir $%d bei Aufgaben", def.rewardCash),
 			Color3.fromRGB(110, 255, 145)
 		)
 	end

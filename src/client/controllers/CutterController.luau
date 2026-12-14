@@ -25,6 +25,7 @@ local CutterController = {}
 local _localPlayer = Players.LocalPlayer
 local _keyCutting = false
 local _mobileCutting = false
+local _hadTarget = false
 -- ein ganz kurzes Antippen zaehlt bis zu diesem Zeitpunkt als ein Schnitt
 local _tapUntil = 0
 local _currentTarget: BasePart? = nil
@@ -487,6 +488,11 @@ function CutterController.init(): ()
 		_currentTarget = target
 		_updateHighlight(target)
 		_updateCutButton(target ~= nil, now)
+		-- gehalten und die Teile in Reichweite sind weg: nicht einfach nichts tun
+		if _hadTarget and not target and (_keyCutting or _mobileCutting) then
+			_denyNoTarget()
+		end
+		_hadTarget = target ~= nil
 		if FeatureFlags.CUT_V2 then
 			CutFeelV2.setTarget(target)
 		end

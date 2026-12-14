@@ -12,11 +12,10 @@ Mehr als 10 offene Punkte = Sperre: nichts Neues bauen.
 | U-07 | Fenster außer Shop am Handy-Format nach Joystick-Korrektur | D | nicht angesehen | alle öffnen |
 | U-08 | Einnahmen aller neuen Geldquellen zusammen | E | nie gemessen | $/Minute messen |
 | U-10 | Gamepad B und R2 mit echtem Gamepad | B | nur Tastendruck in Studio | Nutzer mit Gamepad |
-| U-11 | „Tasche voll“ verschwindet beim Verkaufen | D | nicht ausgelöst | mit voller Tasche verkaufen |
 | U-12 | Abzeichen Titanbezwinger | D | kein Titan ganz besiegt | Titan komplett spielen |
 | U-13 | Sockel-Prüfung am Dock (M-0176) | D | kein Kern im Sockel zum Testen | Kern holen, setzen, nehmen |
 | U-14 | Versorgungskiste mit Abstandsprüfung (M-0177) | D | Kiste ist abgeschaltet | erst beim Wiedereinschalten |
 | U-15 | Schnellreise-Limit und Schutz unlesbarer Stände (M-0178, M-0179) | D | nicht auslösbar ohne Testwerkzeug | Lune-Test ergänzen |
 | U-17 | Zielzeile ohne Meterangabe (M-0152) | D | Testprofil ist über das Tutorial hinaus | frisches Profil spielen |
 | U-18 | Fehlerschutz der Dauerschleifen (M-0180) | D | kein Fehler zum Auslösen | Lune-Test ergänzen |
-| U-19 | Todes-Hinweis und einzelne Boss-Warnung (M-0183, M-0184) | C | per Testskript hingestellt oder getötet | normal spielen bis Angriff |
+| U-19 | Todes-Hinweis und Aufgaben-Meldung (M-0183, M-0194) | C | per Testskript hingestellt oder getötet | normal spielen bis Angriff |
