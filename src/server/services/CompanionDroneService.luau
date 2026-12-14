@@ -352,6 +352,9 @@ local function _watchPlayerTier(player: Player): ()
 		local drone = _drones[player]
 		if drone and drone.Parent then
 			_applyTierVisuals(player, drone)
+			-- die Stufe laedt oft erst nach dem Start der Drohne: sonst blieb die Tasche klein
+			player:SetAttribute("CompanionDroneActive", math.max(1, _getFusionTier(player)))
+			PlayerDataService.sync(player)
 		end
 	end)
 end

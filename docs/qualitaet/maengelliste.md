@@ -361,4 +361,4 @@ Beweisstufen A–E siehe Skill. Nummern werden nie neu vergeben.
 | M-0359 | FX-04 | Kampf, Handy | Große gelbe Raute verdeckt kurz die Bildmitte, Quelle noch unbekannt -> **kleiner oder weg** | schwer | offen | B, G2 |
 | M-0360 | HUD-23 | Handy | Ein Zeichen steckt halb hinter dem Bonus-Feld -> **Platz schaffen** | klein | offen | B, G2 |
 | M-0361 | HUD-24 | Handy | Bei wenig Füllung liegt der Balken-Punkt auf dem Wort „Tasche“ -> **Balken erst ab sichtbarer Breite** | klein | offen | B, G2 |
-| M-0362 | ST-04 | Tasche | Verdacht: Fassungsvermögen wechselt zwischen 638 und 812 kg ohne Kauf (Drohnen-Bonus?) -> **nachmessen** | schwer | Verdacht | E, G2 |
+| M-0362 | ST-04 | Tasche | Drohne startete vor ihrer Stufe: Tasche zeigte 638 statt 812 kg -> **Größe wird nachgezogen** | schwer | behoben | B, zwei Starts 812 kg, CompanionDroneService; viel Geld/Tasche sonst vom Nutzer selbst, G2 |
