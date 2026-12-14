@@ -37,6 +37,14 @@ MODULES = {}  # Modul -> Farbe -> [(verts, faces, smooth)]
 CURRENT = ["KrakeBody"]
 rng = random.Random(7)
 
+# Feinheit der runden Teile: 1.0 = volle Eckenzahl, kleiner = guenstiger fuers Handy
+DETAIL = 0.68
+
+
+def fewer(count, least):
+    """Eckenzahl verringern, ohne unter die Form zu fallen."""
+    return max(min(count, least), round(count * DETAIL))
+
 
 def module(name):
     CURRENT[0] = name
@@ -89,12 +97,14 @@ def ry(deg):
 def frustum(color, a, b, r0, r1, sides=14, bevel=0.15, smooth=True):
     a, b = Vector(a), Vector(b)
     d = b - a
+    soft = smooth and sides >= 10
+    sides = fewer(sides, 6)
     bm = bmesh.new()
     bmesh.ops.create_cone(bm, cap_ends=True, segments=sides, radius1=r0, radius2=r1, depth=d.length)
     # create_cone liegt entlang lokal z
     m = basis(d) @ Matrix.Rotation(math.radians(-90), 3, "X")
     bmesh.ops.transform(bm, matrix=Matrix.Translation((a + b) / 2) @ m.to_4x4(), verts=bm.verts)
-    emit(color, bm, min(bevel, min(r0, max(r1, 0.05)) * 0.35, d.length * 0.25), smooth and sides >= 10)
+    emit(color, bm, min(bevel, min(r0, max(r1, 0.05)) * 0.35, d.length * 0.25), soft)
 
 
 def disc(color, pos, normal, r, thick, sides=16, bevel=0.14):
@@ -103,6 +113,8 @@ def disc(color, pos, normal, r, thick, sides=16, bevel=0.14):
 
 
 def ball(color, pos, r, scale=(1, 1, 1), rot=None, seg=16, rings=10):
+    if seg < 30:
+        seg, rings = fewer(seg, 8), fewer(rings, 5)
     bm = bmesh.new()
     bmesh.ops.create_uvsphere(bm, u_segments=seg, v_segments=rings, radius=r)
     bmesh.ops.scale(bm, vec=scale, verts=bm.verts)
@@ -111,6 +123,7 @@ def ball(color, pos, r, scale=(1, 1, 1), rot=None, seg=16, rings=10):
 
 
 def torus(color, pos, normal, major, minor, seg=20, mseg=6, stretch=1.0, hint=None):
+    seg, mseg = fewer(seg, 7), fewer(mseg, 3)
     m = basis(normal, hint)
     bm = bmesh.new()
     grid = []
@@ -131,14 +144,15 @@ def torus(color, pos, normal, major, minor, seg=20, mseg=6, stretch=1.0, hint=No
 
 def rivet(pos, normal, r=0.24, color="stahl"):
     """Flache Halbkuppel, billig: 6 Ecken unten, 6 oben, Spitze."""
+    n = fewer(6, 4)
     m = basis(normal)
     bm = bmesh.new()
     rows = []
     for h, f in ((-0.1, 1.0), (0.55, 0.72)):
-        rows.append([bm.verts.new(Vector(pos) + m @ Vector((math.cos(math.tau * i / 6) * r * f, h * r, math.sin(math.tau * i / 6) * r * f))) for i in range(6)])
+        rows.append([bm.verts.new(Vector(pos) + m @ Vector((math.cos(math.tau * i / n) * r * f, h * r, math.sin(math.tau * i / n) * r * f))) for i in range(n)])
     top = bm.verts.new(Vector(pos) + m @ Vector((0, r * 0.82, 0)))
-    for i in range(6):
-        j = (i + 1) % 6
+    for i in range(n):
+        j = (i + 1) % n
         bm.faces.new((rows[0][i], rows[0][j], rows[1][j], rows[1][i]))
         bm.faces.new((rows[1][i], rows[1][j], top))
     bm.faces.new(rows[0])
@@ -147,6 +161,7 @@ def rivet(pos, normal, r=0.24, color="stahl"):
 
 def tube(color, pts, radius, sides=8):
     """Rohr entlang einer Punktfolge."""
+    sides = fewer(sides, 6)
     pts = [Vector(p) for p in pts]
     bm = bmesh.new()
     rows = []

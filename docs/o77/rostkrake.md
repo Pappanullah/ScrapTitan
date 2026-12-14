@@ -12,6 +12,10 @@ blender --background --factory-startup --python tools/titan/rostkrake.py -- <bil
 
 Achtung: `tools/sync_fbx_assets.ps1` lädt ohne `-Only` alle neuen FBX hoch. Gezielt: `-Only "TitanV2_Krake*"`.
 
+## Sparfassung (14.12.2026)
+
+`DETAIL = 0.68` im Skript senkt nur die Eckenzahl der runden Teile: 155.700 → 104.400 Dreiecke, Masse und Mitten praktisch gleich. Bildvergleich: `docs/o77/p1/titan_sparsam_vergleich.png`. **Noch nicht hochgeladen** (Ordner `assets/blender/exports` braucht Freigabe); im Spiel läuft weiter die alte Fassung.
+
 ## Masse
 
 42 breit, 34,5 hoch, 33 tief (Studs). 19 Module, 113 MeshParts, rund 156.000 Dreiecke, grösstes Mesh 7.772 (Grenze 20.000). Das ist viel für ein Handy: im Spiel messen. Sparregler im Skript: Saugnäpfe (`suckers`), Ketten (`chain`), Nieten (`rivet`).
