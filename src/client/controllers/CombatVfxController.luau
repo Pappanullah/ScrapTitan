@@ -1123,6 +1123,7 @@ local function _spawnMetalShard(origin: Vector3, beamColor: Color3): ()
 	)
 	shard.Anchored = false
 	shard.CanCollide = true
+	shard.CollisionGroup = "Beute" -- Splitter duerfen keine Figur schieben
 	shard.CanQuery = false
 	shard.CFrame = CFrame.new(origin)
 		* CFrame.Angles(

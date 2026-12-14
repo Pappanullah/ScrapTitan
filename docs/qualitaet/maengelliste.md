@@ -272,3 +272,10 @@ Beweisstufen A–E siehe Skill. Nummern werden nie neu vergeben.
 | M-0270 | TX-21 | Meldungen | „Nicht genug Geld“ und „Quest noch nicht abgeschlossen“ sagen nicht, was man tun soll -> **ein Tipp dazu** | K | offen | C, Stil-Fenster |
 | M-0271 | TX-14 | Meldungen | 6 Meldungen und 9 Banner hatten mehr als 8 Wörter, teils Englisch -> **kurz und deutsch** | M | gebaut-ungeprüft | C für die Zählung per Skript; im Spiel noch nicht ausgelöst |
 | M-0272 | TX-13 | Meldungen | Jede Meldung stand nur 2,5 s, egal wie lang -> **halbe Sekunde je Wort, höchstens 4** | M | behoben | C, gemessen 2,49 s bei 5 Wörtern, Runde 15 |
+| M-0273 | ST-16 | Speichern | Stand mit falschen Feldarten wird bereinigt und zurückgeschrieben -> **Original vorher sichern** (Roblox behält alte Versionen) | K | offen | C, Lade-Funktion direkt aufgerufen |
+| M-0274 | ST-29 | Titan-Schild | „Zerschneide die Kristalle!“, aber kein Pfeil zu den Kristallen -> **Zielpfeil auf den nächsten Kristall** | S | offen | C, Handy-Simulation: Titan blieb bei 50 % |
+| M-0275 | ST-37 | Meldung | „SCHILD AN!“ bleibt stehen, wenn der Titan weg oder neu ist -> **mit dem Titan ausblenden** | M | offen | C, Handy-Simulation |
+| M-0276 | FE | Sieg-Tafel | Beute-Meldung liegt quer über „TITAN BESIEGT!“ -> **Meldungen warten, solange die Tafel steht** | M | offen | C, Handy-Simulation |
+| M-0277 | FE | Shop am Handy | Meldung liegt über den Werten im Shop -> **bei offenem Fenster nach oben** | M | offen | C, Handy-Simulation |
+| M-0278 | ST-29 | Beute | Herumliegende Beute schiebt die Figur weg, nach dem Aufwachen 3× unter der Insel gemessen -> **Beute ist für Figuren durchlässig** | B | gebaut-ungeprüft | C: 10 Tode mit 32 Beuteteilen, jedes Mal am Start |
+| M-0279 | SG | Startplatz | Große Beute-Klötze füllen beim Aufwachen das Bild -> **kleiner oder weiter weg** | M | offen | C, Handy-Simulation |

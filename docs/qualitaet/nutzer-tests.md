@@ -12,3 +12,4 @@
 | N-09 | Am Handy: Ruckelt es, wenn ein Fenster aufgeht? (FE-33) | offen | |
 | N-10 | Mit Ton: Macht jedes Fenster beim Öffnen und Schließen ein Geräusch? (FE-34) | offen | |
 | N-11 | Handy auf Englisch stellen und das Spiel starten: Ist alles englisch? (TX-33) | offen | |
+| N-12 | Nach dem Veröffentlichen: während eines Robux-Kaufs das Spiel verlassen, neu rein: Ist die Ware da und nur einmal? (ST-35) | offen |  |

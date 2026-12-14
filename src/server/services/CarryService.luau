@@ -1,6 +1,7 @@
 --!strict
 
 local HttpService = game:GetService("HttpService")
+local PhysicsService = game:GetService("PhysicsService")
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Workspace = game:GetService("Workspace")
@@ -155,6 +156,22 @@ local function _getDropsFolder(): Folder
 	folder.Name = "WorldDrops"
 	folder.Parent = Workspace
 	return folder
+end
+
+-- Herumliegende Beute darf keine Figur schieben (sonst landet sie unter der Insel)
+local LOOT_GROUP = "Beute"
+local CHARACTER_GROUP = "Figuren"
+
+local function _setCharacterGroup(instance: Instance): ()
+	if instance:IsA("BasePart") then
+		instance.CollisionGroup = CHARACTER_GROUP
+	end
+end
+
+local function _initCollisionGroups(): ()
+	PhysicsService:RegisterCollisionGroup(LOOT_GROUP)
+	PhysicsService:RegisterCollisionGroup(CHARACTER_GROUP)
+	PhysicsService:CollisionGroupSetCollidable(LOOT_GROUP, CHARACTER_GROUP, false)
 end
 
 function CarryService.recalculateWalkSpeed(player: Player): ()
@@ -343,6 +360,7 @@ function CarryService.registerDrop(part: BasePart, item: CarriedItem, magnetDela
 	part.Name = "Drop_" .. dropId
 	part.Anchored = false
 	part.CanCollide = true
+	part.CollisionGroup = LOOT_GROUP
 	part:SetAttribute("DropId", dropId)
 	part:SetAttribute("DropWeight", item.weight)
 	part:SetAttribute("LootColor", item.mutationColor or Color3.fromRGB(255, 196, 46))
@@ -617,6 +635,11 @@ function CarryService.clearAllCarriedOnDeath(player: Player): ()
 end
 
 local function _bindCharacter(player: Player, character: Model): ()
+	for _, child in character:GetDescendants() do
+		_setCharacterGroup(child)
+	end
+	character.DescendantAdded:Connect(_setCharacterGroup)
+
 	task.defer(function()
 		CarryService.recalculateWalkSpeed(player)
 		CarryService.updateCarryVisuals(player)
@@ -634,6 +657,8 @@ local function _bindCharacter(player: Player, character: Model): ()
 end
 
 function CarryService.init(): ()
+	_initCollisionGroups()
+
 	Remotes.get("PickupScrap").OnServerEvent:Connect(function(player: Player, dropId: unknown)
 		if typeof(dropId) ~= "string" then
 			return

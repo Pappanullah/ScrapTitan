@@ -19,3 +19,4 @@ Mehr als 10 offene Punkte = Sperre: nichts Neues bauen.
 | U-17 | Zielzeile ohne Meterangabe (M-0152) | D | Testprofil ist über das Tutorial hinaus | frisches Profil spielen |
 | U-18 | Fehlerschutz der Dauerschleifen (M-0180) | D | kein Fehler zum Auslösen | Lune-Test ergänzen |
 | U-19 | Todes-Hinweis und Aufgaben-Meldung (M-0183, M-0194) | C | per Testskript hingestellt oder getötet | normal spielen bis Angriff |
+| U-20 | Beute schiebt die Figur nicht mehr (M-0278) | C | Tod per Testskript | normal spielen, mit voller Tasche sterben |

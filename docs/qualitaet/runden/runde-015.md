@@ -4,14 +4,14 @@
 
 | Vorgabe | Soll | Ist |
 |---|---|---|
-| Neue Mängel | 60 | 126 |
+| Neue Mängel | 60 | 133 |
 | Behoben (Stufe B) | 30 | 73 |
 | Davon schwer/Blocker | 10 | 19 |
 | Wow oder Neubau | Neubau | 1 (Optionen-Fenster) |
 | Bereiche | 5 | 5 (Spielgefühl, Verständlichkeit, Oberfläche, Wirtschaft, Modelle) |
-| Kataloge | 6 | 1 (05); 21 zu 85 % beantwortet, noch Punkte offen |
+| Kataloge | 6 | 3 (05, 06, 21); 04 teilweise |
 | Eigene Ideen | 5 | 5 |
-| Neue Aufgaben/Mängel | 50 | 126 |
+| Neue Aufgaben/Mängel | 50 | 133 |
 
 ## Neuling gespielt
 Frischer Test-Speicher, Handy-Simulation iPhone 13 (teils PC, weil die Simulation beim Neustart wegfiel), gelaufen und gedrückt wie ein Spieler.
@@ -43,14 +43,13 @@ Alter Spieler, alle Standpunkte und Fenster, Angriffs-Liste, sechs Kataloge, zeh
 - Trifft nicht zu: FE-14 (kein Ladezustand, Daten sind vor dem Öffnen da)
 - ungeprüft, liegt beim Nutzer: FE-20 (N-08) · FE-33 (N-09) · FE-34 (N-10)
 
-## Katalog 21 Stabilität, Speichern, Sicherheit (teilweise: 53 von 62 beantwortet, noch nicht vollständig)
-
-- Konsole: ST-01 Ja (B) · ST-02 Ja (B) · ST-03 Ja (B) · ST-04 Ja (B) · ST-06 Ja (B) · ST-07 Ja (B) · ST-05 Nein (M-0181)
-- Prüfungen: ST-08 Ja (Prüflauf, 25 von 25) · ST-09 Ja (Prüflauf, 25 von 25) · ST-10 Ja (Prüflauf, 25 von 25) · ST-12 Ja (Prüflauf, 25 von 25) · ST-13 Ja (Prüflauf, 25 von 25) · ST-11 ungeprüft (Kampftest nicht gelaufen)
-- Speichern: ST-14 Ja (C) · ST-18 Ja (B, Test-Speicher) · ST-20 Ja (B, Test-Speicher) · ST-17 Ja (D, DataService `_flush`) · ST-24 Ja (D, DataService) · ST-25 Ja (D, DataService) · ST-26 Ja (D, DataService) · ST-27 Ja (D, DataService) · ST-28 Ja (D, DataService) · ST-15, ST-16 ungeprüft (nur Code) · ST-19, ST-21, ST-22, ST-23 ungeprüft (Neustart nicht gezielt geprüft)
-- Mitten drin: ST-29, ST-30, ST-32, ST-33, ST-34, ST-36, ST-37, ST-38 Ja (C) · ST-31 ungeprüft (Katapult hier gesperrt) · ST-35 ungeprüft (Robux-Kauf nicht testbar)
-- Sicherheit: ST-41, ST-42, ST-47, ST-49, ST-50, ST-51, ST-52 Ja (D) · ST-44 Nein (M-0177) · ST-46 Nein (M-0176) · ST-45 Nein (M-0176) · ST-39, ST-40 Ja (D, SalvageService prüft Abstand, Takt und Teil) · ST-43 Ja (D, SecurityAudit.isValidFiniteNumber, SettingsConfig.clean) · ST-48 Ja (C, Geschenk und Aufgabe mehrfach gedrückt)
-- Technik: ST-53 Ja (B, Server startet ohne Ring-Fehler) · ST-55 Nein (M-0180) · ST-58 Ja (C, Rojo verbunden) · ST-59, ST-60, ST-62 Ja (B) · ST-54 Nein (M-0241, behoben) · ST-56 Ja (C, Modell-Ordner entfernt, Server läuft) · ST-57, ST-61 ungeprüft · nach Neustart gesehen: ST-19 Ja (B, Shop-Stufen), ST-21 Ja (B, Geschenk schon geholt)
+## Katalog 21 Stabilität, Speichern, Sicherheit (vollständig: jede Nummer beantwortet, ST-35 beim Nutzer)
+- Konsole: ST-01 Ja (B) · ST-02 Ja (B) · ST-03 Ja (B) · ST-04 Ja (B) · ST-05 Nein (M-0181) · ST-06 Ja (B) · ST-07 Ja (B)
+- Prüfungen: ST-08 Ja (Prüflauf) · ST-09 Ja (Prüflauf) · ST-10 Ja (Prüflauf) · ST-11 Ja (C, /smoketest: 36× PASS) · ST-12 Ja (Prüflauf) · ST-13 Ja (Prüflauf)
+- Speichern: ST-14 Ja (C) · ST-15 Ja (C, Lade-Funktion mit altem Stand) · ST-16 Nein (M-0273) · ST-17 Ja (D, DataService `_flush`) · ST-18 Ja (B, Test-Speicher) · ST-19 Ja (B) · ST-20 Ja (B) · ST-21 Ja (B) · ST-22 Ja (C, Goldschraube nach Neustart 1 von 10) · ST-23 Ja (B, Effekte 25 % nach Neustart) · ST-24 bis ST-28 Ja (D, DataService)
+- Mitten drin: ST-29 Nein (M-0278) · ST-30 Ja (C) · ST-31 Ja (C, Tod beim Abschuss und im Flug) · ST-32 bis ST-34 Ja (C) · ST-35 beim Nutzer (N-12) · ST-36 Ja (C) · ST-37 Nein (M-0275) · ST-38 Ja (C)
+- Sicherheit: ST-39, ST-40 Ja (D) · ST-41 bis ST-43 Ja (D) · ST-44 Nein (M-0177) · ST-45 Nein (M-0176) · ST-46 Nein (M-0176) · ST-47 Ja (D) · ST-48 Ja (C) · ST-49 bis ST-52 Ja (D)
+- Technik: ST-53 Ja (B) · ST-54 Nein (M-0241, behoben) · ST-55 Nein (M-0180) · ST-56 Ja (C) · ST-57 Ja (C, Speicher absichtlich ausfallen lassen: Spiel läuft weiter) · ST-58 Ja (C) · ST-59 Ja (B) · ST-60 Ja (B) · ST-61 Ja (C) · ST-62 Ja (B)
 
 ## Eigene Ideen (nicht gebaut)
 
