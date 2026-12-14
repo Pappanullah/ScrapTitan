@@ -24,3 +24,7 @@ Mehr als 10 offene Punkte = Sperre: nichts Neues bauen.
 | U-22 | „Geld“ statt „Cash“ in allen Meldungen (M-0269) | D | Meldungen nicht ausgelöst | Ereignisse im Spiel auslösen |
 | U-23 | Schild-Hinweis nur noch einmal (M-0280), neue Farb-Meldung (M-0281) | C | per Testskript | im normalen Kampf und beim Farbkauf ansehen |
 | U-24 | Rucksack-Balken weich, Kampf-Meldung über der Bonus-Leiste, „SCHILD WEG“, neue Schild- und Kanonen-Meldung (M-0292, M-0295 bis M-0298) | D | nach der Änderung nicht ausgelöst | im Kampf ansehen |
+| U-19 | Titan-Stufe steigt nach Sieg und sinkt nach Flucht (M-0208, M-0309) | D | kein Sieg gespielt | zusammen mit U-05 |
+| U-20 | Anzeigen vor Speichern (M-0313) | D | nicht einzeln ausgelöst | Quest und Kauf im Spiel ansehen |
+| U-21 | Meldung beim Tagesgeschenk (M-0314) | D | heute schon abgeholt | Test-Profil mit altem Datum |
+| U-22 | Kern auf den Sockel im neuen Dock, Verkaufen auf dem Dock-Feld | D | kein Kern im Test-Profil | mit U-13 |
