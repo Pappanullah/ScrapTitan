@@ -576,80 +576,80 @@
                                "assetId":  "134855973347010"
                            },
     "TitanV2_KrakeArm1A":  {
-                               "sha256":  "4f972531aecb8c0a19d950f353d7a078836f33c40b4a7472d7001e5f62158989",
-                               "assetId":  "102225253455700"
+                               "sha256":  "00c70c9bd3f75cdfd2be4f2d2aaacfedb6d6f2ade716b74d14a3aa62c975d220",
+                               "assetId":  "74681845483560"
                            },
     "TitanV2_KrakeArm1B":  {
-                               "sha256":  "7fcaeb5eeacf8887adca5da6fdc291503375a212ecdef28ca170308409ef19b9",
-                               "assetId":  "94751877502638"
+                               "sha256":  "009d524052b1b120fa6e113ce80d877021033b9d79dbac9320512033bb00e6f3",
+                               "assetId":  "107997020876971"
                            },
     "TitanV2_KrakeArm2A":  {
-                               "sha256":  "f457beb750b84086aaf5d1162a3d1c894b3097ff0b6d71596599c42356fc2dea",
-                               "assetId":  "99512574965613"
+                               "sha256":  "89632bffde2c279008d94cce39ff5a2613fe6f5acfa792c921b076d00a61f39e",
+                               "assetId":  "81561394000846"
                            },
     "TitanV2_KrakeArm2B":  {
-                               "sha256":  "5672256d795e0bf577c91bb78af4a033e79681fbb57fce93c386f71b987c9492",
-                               "assetId":  "111739286325437"
+                               "sha256":  "5f12aabb6be0dc7e48b6968cc24088846203bd0959ccc0e7b821ad4c408a0a98",
+                               "assetId":  "126338026316702"
                            },
     "TitanV2_KrakeArm3A":  {
-                               "sha256":  "63b8a8281f6d7fb7c36539b65d616c6206a6faacef0a9e8003853c0ad4f25ef7",
-                               "assetId":  "106403709053486"
+                               "sha256":  "815ff4044b63b525b6f8f9c5f4943815e8bad372a7e95d2364d4df75a9b8fcf1",
+                               "assetId":  "77818689517034"
                            },
     "TitanV2_KrakeArm3B":  {
-                               "sha256":  "15d3b1a501d82c36a2f371ba8776256258a815bfc1912809aef7309ffb309f74",
-                               "assetId":  "84191772271958"
+                               "sha256":  "5bb73263063de08631fac10e9020809ba5e40ce477d3ad8b8142537dfd8ff75e",
+                               "assetId":  "134817744172258"
                            },
     "TitanV2_KrakeArm4A":  {
-                               "sha256":  "c7d7638fd8f25ac9dd6e8d4f719b8c39bec55de10b176d4aee602cce3a40bc92",
-                               "assetId":  "97288441095813"
+                               "sha256":  "84576a3dc9aa628c29bdea31a42fa27e2dffbcf280a2cf163cfa20675fa228b8",
+                               "assetId":  "87622824407495"
                            },
     "TitanV2_KrakeArm4B":  {
-                               "sha256":  "0b35e0854af719a96c39659ade157c7222824996e61ed917ab162179cfa7e1ae",
-                               "assetId":  "95097369389583"
+                               "sha256":  "ae84f5f69555390d1d365fb629d7869d38a301ceb9fbc9df5b662eaba496a753",
+                               "assetId":  "74260613747839"
                            },
     "TitanV2_KrakeArm5A":  {
-                               "sha256":  "c84ca01eafd0926065e9d51b94c3b57f0ec46a7290a65a9a28ff92701d6dd533",
-                               "assetId":  "120201011416057"
+                               "sha256":  "fd1a4ee1ab4b8563e121f1454f664664f4c8212cb629fe6cdfa829aa5553e766",
+                               "assetId":  "129871604378258"
                            },
     "TitanV2_KrakeArm5B":  {
-                               "sha256":  "d2aae265bfa34227bc60f51538c279cff9792090914cdb769f1767b7bf90379a",
-                               "assetId":  "117173932179870"
+                               "sha256":  "691f5a042fca57562a3fdce0d3272ff5e6c6ee22572c2998c62d8caebc9e33e7",
+                               "assetId":  "105344201562442"
                            },
     "TitanV2_KrakeArm6A":  {
-                               "sha256":  "ca7557a1a3dcf88531f3fab3f75ef5793b2750a0e45354435ab10da8a8c3a7c1",
-                               "assetId":  "93207284124113"
+                               "sha256":  "c0a7066721846e518f65f217dc4f683f2b076fcb8367a7563049ff9254864421",
+                               "assetId":  "124635650216793"
                            },
     "TitanV2_KrakeArm6B":  {
-                               "sha256":  "1cd2389d15acb9c22ed2d5e95b6da8e67ebd7d98b20588ebcdb6c4de6f3bf866",
-                               "assetId":  "80880390970125"
+                               "sha256":  "01e13c2f3d15ee0439d54e9740f26ebf11d6acbaec75b2aeaa911db4d7ba71be",
+                               "assetId":  "125441598069400"
                            },
     "TitanV2_KrakeArm7A":  {
-                               "sha256":  "316d2d57358f17072a7ea5bdda1bb4a411ef27df45f104fd5c84bf7017419ea6",
-                               "assetId":  "72786134112217"
+                               "sha256":  "6fab9a4c55536aa3e733d4429cd8edbacb7a8f0be88d5f9a8559f240c09ec782",
+                               "assetId":  "115011860117342"
                            },
     "TitanV2_KrakeArm7B":  {
-                               "sha256":  "efc08c20140bc3fae51a4cc590a6d0402c19647d7af9046f65b747681820c069",
-                               "assetId":  "138728873702802"
+                               "sha256":  "1ff78bcc446d4b02a101eb4d3c3775b6e44029be522b0a8199d2f6241494492d",
+                               "assetId":  "133184276862770"
                            },
     "TitanV2_KrakeArm8A":  {
-                               "sha256":  "994f1cedf115291fb22e1aa7e2c6ec0e364eee87e9a29f8da615d1ac8c01903f",
-                               "assetId":  "111318086893620"
+                               "sha256":  "5ce1be3458089c5fc8f32610da53eb26eafc9a1b3253a326ec5fc5d4f5b5d772",
+                               "assetId":  "138305093486946"
                            },
     "TitanV2_KrakeArm8B":  {
-                               "sha256":  "1fbbad3f077f0ed91b39a91b82925185f404b685a5e105eb88979603fbc11364",
-                               "assetId":  "71512697455976"
+                               "sha256":  "8471d474dffa68a98afe4b29042950c88ad6a499ce06fb6fc88ca68da2dd827a",
+                               "assetId":  "102668890643494"
                            },
     "TitanV2_KrakeBody":  {
-                              "sha256":  "f2c09afbd320427c6ce4b15cbaa1fe220b671ccda1f1705ec6773d4dd499da6e",
-                              "assetId":  "71098603184029"
+                              "sha256":  "997deef6b5b38f67394080c88729afc407bd17c31786bb787f08096ec8b74340",
+                              "assetId":  "110533643425331"
                           },
     "TitanV2_KrakeCore":  {
-                              "sha256":  "ad7945a42925db132021f26cad6b482a2125611bf0be4daa34e83cb33f3821d2",
-                              "assetId":  "137246877938602"
+                              "sha256":  "408779c6e159e8602d285022755c6bf1c114463e3d932e2986d87eb6e4123d40",
+                              "assetId":  "77742029431448"
                           },
     "TitanV2_KrakeHead":  {
-                              "sha256":  "432062e75813e0f20ee67d63333a8cd1098f830d115267c887b977507eaccbda",
-                              "assetId":  "131531232684379"
+                              "sha256":  "6cdda869c91f73ee381957edfa0014bb685143a63b36a5bb24aadc002ed4fe37",
+                              "assetId":  "118209515075087"
                           },
     "TitanV2_LegArmor_L":  {
                                "sha256":  "6677c4223d606fadff6988220c8e3c9f176c70df5d15a50c65b58cd73a75fac7",

@@ -64,3 +64,7 @@ C) Nein
 - https://create.roblox.com/docs/production/publishing/badges.md
 - https://create.roblox.com/docs/production/publishing/thumbnails.md
 - https://create.roblox.com/docs/reference/engine/classes/StudioTestService.md
+
+## Angewendet am 14.12.2026
+
+- Blender: Titan (Rost-Krake) sparsamer gebaut und im Spiel eingetauscht. Gezählt im Studio: 155.720 → 104.412 Dreiecke (19 Modelle, 113 Netze, Größe und Lage höchstens 0,9 % anders). Probeschnitt: Spitze fällt, Beute kommt an. Handy-Bildrate nicht gemessen.

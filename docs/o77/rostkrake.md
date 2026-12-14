@@ -14,7 +14,7 @@ Achtung: `tools/sync_fbx_assets.ps1` lädt ohne `-Only` alle neuen FBX hoch. Gez
 
 ## Sparfassung (14.12.2026)
 
-`DETAIL = 0.68` im Skript senkt nur die Eckenzahl der runden Teile: 155.700 → 104.400 Dreiecke, Masse und Mitten praktisch gleich. Bildvergleich: `docs/o77/p1/titan_sparsam_vergleich.png`. **Noch nicht hochgeladen** (Ordner `assets/blender/exports` braucht Freigabe); im Spiel läuft weiter die alte Fassung.
+`DETAIL = 0.68` im Skript senkt nur die Eckenzahl der runden Teile: 155.700 → 104.400 Dreiecke, Masse und Mitten praktisch gleich. Bildvergleich: `docs/o77/p1/titan_sparsam_vergleich.png`. Am 14.12.2026 hochgeladen und eingetauscht (neue Nummern in `FbxAssetIds.luau`; die alten stehen in Git). Achtung: `asphalt.lock.toml` und der Sync-Merker kennen die neuen Dateien nicht.
 
 ## Masse
 
