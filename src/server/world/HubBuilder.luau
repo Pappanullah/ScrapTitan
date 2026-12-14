@@ -801,6 +801,10 @@ function HubBuilder.buildSellShop(island: Folder, center: Vector3, top: number):
 		for _, z in { -10, 10 } do
 			-- nicht fest: sonst haengt die Kamera beim Verkaufen in den Pfosten
 			box("Post", Vector3.new(1.1, 12.4, 1.1), CFrame.new(x, 6.2, z), Kit.WOOD)
+			local stop =
+				box("PostStop", Vector3.new(1.1, 12.4, 1.1), CFrame.new(x, 6.2, z), Kit.WOOD, true)
+			stop.Transparency = 1
+			stop.CanQuery = false
 			-- glatt statt leuchtend: die Neonkugeln blendeten beim Verkaufen
 			local lamp =
 				_lamp(folder, "PostLamp", 1, cf * CFrame.new(x * 1.09, 11.2, z * 1.09), GLOW)

@@ -21,35 +21,68 @@ type Entry = {
 	inverted: boolean?,
 }
 
-local ENTRIES: { Entry } = {
-	{ title = "Töne", key = "MuteAudio", inverted = true },
-	{ title = "Sparmodus", key = "LowGfx" },
-	{ title = "Effekte", key = "SfxVolume", slider = true },
-	{ title = "Wackeln", key = "DisableCameraShake", inverted = true },
-	{ title = "Musik", key = "MusicVolume", slider = true },
-	{ title = "Trefferzahlen", key = "HideDamageNumbers", inverted = true },
-	{ title = "Drohnen zeigen", key = "HideDrone", inverted = true },
-	{ title = "Ruhige Bilder", key = "ReducedMotion" },
+-- zwei Reiter statt neun Zeilen auf einmal: grosse Abstaende, wenig zu lesen
+local PAGES: { { Entry } } = {
+	{
+		{ title = "Töne", key = "MuteAudio", inverted = true },
+		{ title = "Effekte", key = "SfxVolume", slider = true },
+		{ title = "Musik", key = "MusicVolume", slider = true },
+	},
+	{
+		{ title = "Sparmodus", key = "LowGfx" },
+		{ title = "Wackeln", key = "DisableCameraShake", inverted = true },
+		{ title = "Trefferzahlen", key = "HideDamageNumbers", inverted = true },
+		{ title = "Drohnen zeigen", key = "HideDrone", inverted = true },
+		{ title = "Ruhige Bilder", key = "ReducedMotion" },
+	},
 }
+-- zwei Spalten; die Zeilen liegen 14 Pixel auseinander
+local ROW_STEP = 70
+
+local function _place(row: Frame, index: number): ()
+	row.Position = UDim2.new(((index - 1) % 2) * 0.5, 4, 0, 6 + ((index - 1) // 2) * ROW_STEP)
+	row.Size = UDim2.new(0.5, -8, 0, 56)
+end
 
 function SettingsWindow.create(parent: Instance)
 	local shell = UiTheme.createModalShell(
 		parent,
 		"OPTIONEN",
 		UiTheme.COLORS.ACCENT_CYAN,
-		UDim2.fromOffset(660, 364)
+		UDim2.fromOffset(660, 350)
 	)
 	local player = Players.LocalPlayer
 	local repaint: { () -> () } = {}
 
+	local pages: { Frame } = {}
+	for i = 1, #PAGES do
+		local page = Instance.new("Frame")
+		page.Name = "Page" .. tostring(i)
+		page.BackgroundTransparency = 1
+		page.Position = UDim2.fromOffset(0, 60)
+		page.Size = UDim2.new(1, 0, 1, -60)
+		page.ZIndex = 33
+		page.Parent = shell.body
+		pages[i] = page
+	end
+	local chooseTab = WindowKit.tabs(
+		shell.body,
+		{ "TON", "BILD" },
+		UiTheme.COLORS.ACCENT_CYAN,
+		function(index: number): ()
+			for i, page in ipairs(pages) do
+				page.Visible = i == index
+			end
+		end
+	)
+
 	-- Sprache: ein grosser Knopf, der zwischen Deutsch und English wechselt
-	local languageRow = WindowKit.row(shell.body, "Sprache")
-	languageRow.Position = UDim2.fromOffset(4, 2 + 4 * 58)
-	languageRow.Size = UDim2.new(1, -8, 0, 56)
+	local languageRow = WindowKit.row(pages[1], "Sprache")
+	_place(languageRow, #PAGES[1] + 1)
 	local choose = WindowKit.button(languageRow, "", UiTheme.COLORS.ACCENT_CYAN)
 	choose.AnchorPoint = Vector2.new(1, 0.5)
 	choose.Position = UDim2.new(1, -10, 0.5, 0)
-	choose.Size = UDim2.fromOffset(170, 56)
+	choose.Size = UDim2.fromOffset(140, 56)
 	choose.ZIndex = 39
 	local function paintLanguage(): ()
 		choose.Text = if LanguageController.current() == "de" then "Deutsch" else "English"
@@ -63,10 +96,16 @@ function SettingsWindow.create(parent: Instance)
 	end)
 	table.insert(repaint, paintLanguage)
 
-	for index, entry in ipairs(ENTRIES) do
-		local row = WindowKit.row(shell.body, entry.title)
-		row.Position = UDim2.new(((index - 1) % 2) * 0.5, 4, 0, 2 + ((index - 1) // 2) * 58)
-		row.Size = UDim2.new(0.5, -8, 0, 56)
+	local entries: { { page: number, index: number, entry: Entry } } = {}
+	for page, list in ipairs(PAGES) do
+		for index, entry in ipairs(list) do
+			table.insert(entries, { page = page, index = index, entry = entry })
+		end
+	end
+	for _, item in entries do
+		local entry = item.entry
+		local row = WindowKit.row(pages[item.page], entry.title)
+		_place(row, item.index)
 
 		if entry.slider then
 			table.insert(
@@ -98,6 +137,7 @@ function SettingsWindow.create(parent: Instance)
 	return {
 		shell = shell,
 		open = function(): ()
+			chooseTab(1)
 			for _, paint in repaint do
 				paint()
 			end

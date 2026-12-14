@@ -107,7 +107,7 @@ local function _buildGround(island: Folder): ()
 	Kit.disc(island, "IslandRockTip", RADIUS * 0.25, 20, Vector3.zero, TOP - 36, ROCK)
 	Kit.disc(island, "ArenaFloor", 44, 0.1, Vector3.zero, TOP + 0.04, ARENA)
 
-	local pathStart = SPAWN.Z + 10
+	local pathStart = SPAWN.Z
 	local pathEnd = 40
 	local pathCf = CFrame.new(0, TOP + 0.04, (pathStart + pathEnd) / 2)
 	Kit.part(island, "HomePath", Vector3.new(18, 0.12, pathStart - pathEnd), pathCf, PATH).CanCollide =

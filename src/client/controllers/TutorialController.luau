@@ -221,17 +221,9 @@ local function _foundryGoal(
 	end
 	local drop = _findNearestDropPos(playerPos)
 	if (ore > 0 and total >= 0.8) or (ore > 0 and not drop) then
-		local dist = math.round((pad.Position - playerPos).Magnitude)
-		return string.format("◆ AB ZUM SCHMELZEN! (%dm)", dist),
-			pad.Position,
-			Color3.fromRGB(255, 160, 50),
-			string.format("◆ SCHMELZEN (%dm)", dist)
+		return "◆ AB ZUM SCHMELZEN!", pad.Position, Color3.fromRGB(255, 160, 50), "◆ SCHMELZEN"
 	elseif drop and total < 0.8 then
-		local dist = math.round((drop - playerPos).Magnitude)
-		return string.format("◆ SAMMLE GLUTBROCKEN! (%dm)", dist),
-			drop,
-			Color3.fromRGB(255, 195, 55),
-			string.format("◆ GLUT (%dm)", dist)
+		return "◆ SAMMLE GLUTBROCKEN!", drop, Color3.fromRGB(255, 195, 55), "◆ GLUT"
 	end
 	return nil, none, Color3.new(), ""
 end
@@ -536,14 +528,8 @@ function TutorialController.init(): ()
 
 		_bannerFrame.Visible = true
 		if pylonPos then
-			local dist = math.round((pylonPos - playerPos).Magnitude)
-			local goal = string.format("◆ SCHNEIDE DIE KRISTALLE! (%dm)", dist)
-			_setBeamEnabled(
-				true,
-				pylonPos,
-				Color3.fromRGB(190, 110, 255),
-				string.format("◆ KRISTALL (%dm)", dist)
-			)
+			local goal = "◆ SCHNEIDE DIE KRISTALLE!"
+			_setBeamEnabled(true, pylonPos, Color3.fromRGB(190, 110, 255), "◆ KRISTALL")
 			if _stepLabel.Text ~= goal then
 				_stepLabel.Text = goal
 			end
@@ -560,55 +546,33 @@ function TutorialController.init(): ()
 			if crabPos then
 				titanPos = crabPos
 			end
-			local dist = math.round((titanPos - playerPos).Magnitude)
 			local key = if game:GetService("UserInputService").PreferredInput
 					== Enum.PreferredInput.Touch
 				then ""
 				else " [E]"
 			nextText = string.format(
-				if crabPos
-					then "◆ SCHNEIDE DIE KRABBE!%s (%dm)"
-					else "◆ SCHNEIDE DEN TITAN!%s (%dm)",
-				key,
-				dist
+				if crabPos then "◆ SCHNEIDE DIE KRABBE!%s" else "◆ SCHNEIDE DEN TITAN!%s",
+				key
 			)
-			_setBeamEnabled(
-				true,
-				titanPos,
-				Color3.fromRGB(0, 235, 255),
-				string.format("◆ TITAN (%dm)", dist)
-			)
+			_setBeamEnabled(true, titanPos, Color3.fromRGB(0, 235, 255), "◆ TITAN")
 		elseif step == 2 then
 			-- erst bei fast voller Tasche zum Verkauf schicken
 			if (not carryingCore) and state and state.currentWeight < state.maxWeight * 0.8 then
 				local dropPos = _findNearestDropPos(playerPos) or _findActiveTitanPos(playerPos)
-				local dist = math.round((dropPos - playerPos).Magnitude)
 				nextText = string.format(
-					"◆ SAMMLE SCHROTT %d/%d (%dm)",
+					"◆ SAMMLE SCHROTT %d/%d",
 					math.floor(state.currentWeight),
-					math.floor(state.maxWeight),
-					dist
+					math.floor(state.maxWeight)
 				)
-				_setBeamEnabled(
-					true,
-					dropPos,
-					Color3.fromRGB(255, 195, 55),
-					string.format("◆ LOOT (%dm)", dist)
-				)
+				_setBeamEnabled(true, dropPos, Color3.fromRGB(255, 195, 55), "◆ LOOT")
 			else
 				local sellPos = if state then _findSellZonePos(state.dockIndex) else nil
 				if harbour then
 					sellPos = _findHarbourSellPos() or sellPos
 				end
 				if sellPos then
-					local dist = math.round((sellPos - playerPos).Magnitude)
-					nextText = string.format("◆ AB ZUM VERKAUF! (%dm)", dist)
-					_setBeamEnabled(
-						true,
-						sellPos,
-						Color3.fromRGB(70, 255, 120),
-						string.format("◆ VERKAUF (%dm)", dist)
-					)
+					nextText = "◆ AB ZUM VERKAUF!"
+					_setBeamEnabled(true, sellPos, Color3.fromRGB(70, 255, 120), "◆ VERKAUF")
 				else
 					nextText = "◆ AB ZUM VERKAUF!"
 					_setBeamEnabled(false, nil, nil, nil)

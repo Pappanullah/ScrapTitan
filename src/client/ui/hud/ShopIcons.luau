@@ -251,7 +251,10 @@ DRAW.GiftCoins = function(box: Frame)
 	_coin(box, 30, 20, 36)
 end
 DRAW.GiftCore = function(box: Frame)
-	_star(box, 30, 28, 50, YELLOW)
+	_shape(box, 30, 28, 50, 50, DARK, 25)
+	_shape(box, 30, 28, 42, 42, YELLOW, 21)
+	_shape(box, 30, 28, 24, 24, BLUE, 4, 45)
+	_shape(box, 26, 24, 8, 8, WHITE, 2, 45)
 end
 
 function ShopIcons.draw(parent: GuiObject, id: string, y: number): boolean

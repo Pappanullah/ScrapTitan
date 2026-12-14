@@ -155,7 +155,7 @@ Beweisstufen A–E siehe Skill. Nummern werden nie neu vergeben.
 | M-0149 | HUD-11 | Kampf | Meldung „+Teil“ liegt auf dem Luft-Balken -> **darüber** | S | behoben | B, PC, 6 px Abstand |
 | M-0150 | HUD-11 | Handy, Start | Team-Ziel-Schild liegt halb hinter der Geldkarte -> **frei sichtbar** | M | behoben | B, Schild vom Start ganz sichtbar, Handy-Simulation, Runde 15 |
 | M-0151 | EM-20 | Start | Titan-Ansage verdeckt Figur, Weg und Knöpfe SHOP/MEHR -> **kleiner, weiter oben** | M | behoben | B, Ansage unter der Titan-Leiste, Figur frei, Runde 15 |
-| M-0152 | TX-02 | Zielzeile | Entfernung „(87m)“ sagt einem Kind nichts -> **Pfeil genügt oder „weit/nah“** | K | offen | C, Runde 15 |
+| M-0152 | TX-02 | Zielzeile | Entfernung „(87m)“ sagt einem Kind nichts -> **Pfeil genügt oder „weit/nah“** | K | gebaut-ungeprüft | D, Entfernungsangaben aus allen Hinweisen entfernt, Runde 15 |
 | M-0153 | EM-23 | Zielzeile | X schließt die einzige Anleitung, ein Kind drückt es weg -> **erst nach dem ersten Verkauf schließbar** | M | gebaut-ungeprüft | C, frischer Stand: X erst nach dem Verkauf, Runde 15 |
 | M-0154 | HUD-03 | Verkauf | Fliegende Münzen liegen auf der Geldkarte und verdecken Zahlen -> **hinter die Schrift** | K | gebaut-ungeprüft | D, Münzen fliegen zum Taschen-Bild, Runde 15 |
 | M-0155 | FE-07 | Shop | Rotes X ragt über den Fensterrand -> **bündig** | K | behoben | B, X innerhalb des Rahmens, Runde 15 |
@@ -174,8 +174,8 @@ Beweisstufen A–E siehe Skill. Nummern werden nie neu vergeben.
 | M-0168 | WE-01 | Himmel | Flache goldene Scheiben schweben ohne erkennbaren Sinn -> **als Münzen erkennbar oder weg** | K | behoben | B, Münzen mit $ sichtbar, Runde 15 |
 | M-0169 | WE-01 | Wiese, Boden | Hellgrüne Kreise sehen aus wie Flecken -> **weicher Übergang oder Form** | K | offen | B, unregelmäßige Flecken gebaut, vorderer Kreis noch rund; Runde 15 |
 | M-0170 | KN-02 | Handy 667×375: Fenster-X (45), Sammlung-Reiter (43), Sprache (34), Schalter-Zeilen (46), Kauf-Feld (44) | Fenster werden auf 81–90 % verkleinert, Knöpfe fallen unter 48 Pixel -> **alle mindestens 48** | S | behoben | B, Messskript und Bild in der Handy-Simulation: X 51, Sprache 48, Zeilen 48, Kauf-Feld 48; Runde 15 |
-| M-0171 | KN-03 | Optionen am kleinen Handy | Zeilen als Trefferflächen nur 2 Pixel auseinander -> **8 Pixel oder nur der Schalter als Fläche** | K | offen | B, Messskript, Runde 15 |
-| M-0172 | FE-23 | Optionen | Neun gleichrangige Zeilen auf einmal -> **höchstens sieben oder zwei Gruppen** | K | offen | B, Runde 15 |
-| M-0173 | WE-12 | Startplatz | Unter der Zielscheibe ragt eine weiße rechteckige Wegplatte hervor -> **Weg endet rund oder hat Wegfarbe** | K | offen | B, Runde 15 |
-| M-0174 | SY-02 | Geschenk Tag 7 | Der Titan-Kern sieht wie eine gelbe Blume aus -> **eigenes Kern-Bild** | K | offen | B, Runde 15 |
-| M-0175 | WE-20 | Verkaufsstand | Man läuft durch die vier dünnen Pfosten hindurch -> **fest, aber von der Kamera ignoriert** | K | offen | D, HubBuilder.luau, Runde 15 |
+| M-0171 | KN-03 | Optionen am kleinen Handy | Zeilen als Trefferflächen nur 2 Pixel auseinander -> **8 Pixel oder nur der Schalter als Fläche** | K | behoben | B, zwei Reiter, Zeilen 14 Pixel auseinander (Handy-Simulation), Runde 15 |
+| M-0172 | FE-23 | Optionen | Neun gleichrangige Zeilen auf einmal -> **höchstens sieben oder zwei Gruppen** | K | behoben | B, TON vier Zeilen, BILD fünf Zeilen in zwei Spalten, Runde 15 |
+| M-0173 | WE-12 | Startplatz | Unter der Zielscheibe ragt eine weiße rechteckige Wegplatte hervor -> **Weg endet rund oder hat Wegfarbe** | K | behoben | B, Weg endet unter der Scheibe, Runde 15 |
+| M-0174 | SY-02 | Geschenk Tag 7 | Der Titan-Kern sieht wie eine gelbe Blume aus -> **eigenes Kern-Bild** | K | behoben | B, gezeichneter Kern statt Blume, Runde 15 |
+| M-0175 | WE-20 | Verkaufsstand | Man läuft durch die vier dünnen Pfosten hindurch -> **fest, aber von der Kamera ignoriert** | K | gebaut-ungeprüft | D, unsichtbarer fester Block je Pfosten, Runde 15 |
