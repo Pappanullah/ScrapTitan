@@ -622,7 +622,8 @@ do
 			local cfgSrc = fs.readFile(cfgPath)
 			for id in string.gmatch(cfgSrc, "rbxassetid://[%w_]+") do
 				checkedCount += 1
-				local fromStore = creatorStoreAudio[id] and basename(cfgPath) == "AsphaltAudioAssets.luau"
+				local fromStore = creatorStoreAudio[id]
+					and basename(cfgPath) == "AsphaltAudioAssets.luau"
 				if not validIds[id] and not fromStore then
 					table.insert(staleHits, string.format("%s (%s)", id, basename(cfgPath)))
 				end
@@ -1513,6 +1514,82 @@ do
 		recordFail(checkName, table.concat(problems, "; "))
 	else
 		recordPass(checkName, string.format("12 Paare geprueft, schlechtestes %.1f:1", worst))
+	end
+end
+
+-- Keine Lade-Ringe: ein Ring ueber require() beim Laden liess am 2026-12-14 die ganze Anzeige verschwinden.
+-- Geprueft werden nur require()-Aufrufe ohne Einrueckung (sie laufen beim Laden der Datei).
+do
+	local checkName = "Lade-Ringe"
+	local byName: { [string]: string } = {}
+	for _, path in luauFiles do
+		byName[(string.gsub(basename(path), "%.luau$", ""))] = path
+	end
+	local graph: { [string]: { string } } = {}
+	local edges = 0
+	for _, path in luauFiles do
+		local source = fs.readFile(path)
+		local targets: { string } = {}
+		local position = 1
+		while true do
+			local first, last, call = string.find(source, "require(%b())", position)
+			if not first or not last or not call then
+				break
+			end
+			position = last + 1
+			local lineStart = first
+			while lineStart > 1 and string.sub(source, lineStart - 1, lineStart - 1) ~= "\n" do
+				lineStart -= 1
+			end
+			if string.match(string.sub(source, lineStart, lineStart), "%s") then
+				continue
+			end
+			local target: string? = nil
+			for quoted in string.gmatch(call, '"([%w_]+)"') do
+				target = quoted
+			end
+			target = target or string.match(call, "%.([%w_]+)%s*%)$")
+			local targetPath = if target then byName[target] else nil
+			if targetPath and targetPath ~= path then
+				table.insert(targets, targetPath)
+				edges += 1
+			end
+		end
+		graph[path] = targets
+	end
+	local state: { [string]: number } = {}
+	local trail: { string } = {}
+	local ring: string? = nil
+	local function visit(node: string)
+		state[node] = 1
+		table.insert(trail, basename(node))
+		for _, target in graph[node] or {} do
+			if ring then
+				break
+			end
+			if state[target] == 1 then
+				ring = table.concat(trail, " -> ") .. " -> " .. basename(target)
+			elseif not state[target] then
+				visit(target)
+			end
+		end
+		table.remove(trail)
+		state[node] = 2
+	end
+	for _, path in luauFiles do
+		if not state[path] and not ring then
+			visit(path)
+		end
+	end
+	if ring then
+		recordFail(checkName, ring)
+	elseif edges < 100 then
+		recordFail(
+			checkName,
+			"nur " .. edges .. " Kanten erkannt: der Test liest die require-Zeilen nicht mehr"
+		)
+	else
+		recordPass(checkName, edges .. " Lade-Kanten, kein Ring")
 	end
 end
 
