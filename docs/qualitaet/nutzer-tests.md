@@ -17,3 +17,5 @@
 | N-14 | Falls du einen Controller hast: Kommst du an jeden Knopf, und sieht man die Auswahl? (KN-56) | offen |  |
 | N-15 | Am Handy: Trifft der Daumen alle Knöpfe? Ist an deinem Dock nur ein Knopf zum Drücken zu sehen und groß genug? (KN-55, KN-61, KN-62) | offen |  |
 | N-16 | Nach dem Veröffentlichen: Öffnet „Freunde“ das Einladen-Fenster? (KN-26) | offen |  |
+| N-17 | Am Handy: Drehst du das Gerät um, stimmt alles noch? Am breiten Monitor: Liegt etwas verloren ganz am Rand? (HUD-20, HUD-21) | offen |  |
+| N-18 | Zeig jemandem ein Bildschirmfoto 3 Sekunden: Kann die Person sagen, was man tun soll? (HUD-60) | offen |  |

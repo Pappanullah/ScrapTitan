@@ -42,6 +42,16 @@ local function _placeBelowPills(label: TextLabel): ()
 	if bottom > label.AbsolutePosition.Y then
 		label.Position = UDim2.new(0.5, 0, 0, 56 + bottom - label.AbsolutePosition.Y)
 	end
+	-- am kleinen Handy lag die linke Ecke auf dem Knopf "MEHR": dann nach rechts ruecken
+	local row = main:FindFirstChild("StartMenuRow")
+	local more = row and row:FindFirstChild("StartMoreBtn")
+	if more and more:IsA("GuiObject") and more.Visible then
+		local free = more.AbsolutePosition.X + more.AbsoluteSize.X + 6
+		local shift = free - label.AbsolutePosition.X
+		if shift > 0 then
+			label.Position = UDim2.new(0.5, shift, 0, label.Position.Y.Offset)
+		end
+	end
 end
 
 function AnnounceBanner.init(): ()

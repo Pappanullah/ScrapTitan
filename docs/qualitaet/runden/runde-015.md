@@ -4,14 +4,14 @@
 
 | Vorgabe | Soll | Ist |
 |---|---|---|
-| Neue Mängel | 60 | 141 |
-| Behoben (Stufe B) | 30 | 81 |
-| Davon schwer/Blocker | 10 | 19 |
+| Neue Mängel | 60 | 157 |
+| Behoben (Stufe B) | 30 | 86 |
+| Davon schwer/Blocker | 10 | 21 |
 | Wow oder Neubau | Neubau | 1 (Optionen-Fenster) |
 | Bereiche | 5 | 5 (Spielgefühl, Verständlichkeit, Oberfläche, Wirtschaft, Modelle) |
-| Kataloge | 6 | 5 (03, 04, 05, 06, 21) |
+| Kataloge | 6 | 6 (02, 03, 04, 05, 06, 21) |
 | Eigene Ideen | 5 | 5 |
-| Neue Aufgaben/Mängel | 50 | 141 |
+| Neue Aufgaben/Mängel | 50 | 157 |
 
 ## Neuling gespielt
 Frischer Test-Speicher, Handy-Simulation iPhone 13 (teils PC, weil die Simulation beim Neustart wegfiel), gelaufen und gedrückt wie ein Spieler.
@@ -103,3 +103,12 @@ Gemessen: HUD, Mehr, Sammlung, Aufgaben, Shop, Stil, Talente, Geschenk, Optionen
 - SY-01 Nein (M-0031) · SY-02 Ja (C) · SY-03 Nein (M-0282) · SY-04 bis SY-13 Ja (C, Prüftafel mit 26 Symbolen in 48 und 24 Pixeln, hell und dunkel) · SY-14 Ja (C) · SY-15 Nein (M-0283) · SY-16 Nein (M-0284)
 - SY-17 Nein (M-0033) · SY-18 Ja (B) · SY-19 Nein (M-0286) · SY-20 Nein (M-0289) · SY-21 Nein (M-0285) · SY-22 Nein (M-0033) · SY-23, SY-24 Ja (C) · SY-25 Ja (B, Schloss) · SY-26 Nein (M-0262)
 - SY-27 Ja (B) · SY-28 Nein (M-0284) · SY-29 Ja (C) · SY-30 Nein (M-0031) · SY-31 Ja (B) · SY-32 Nein (M-0181) · SY-33 trifft nicht zu (Symbole werden gezeichnet, nichts lädt) · SY-34 Ja (D, im Code gezeichnet)
+
+## Katalog 02 Anzeigen (vollständig: jede Nummer beantwortet, drei beim Nutzer)
+Gemessen an iphone_7 (667×375), iphone_13 (844×390), ipad_9th_generation und hd_1080, mit Ereignis, Ansage, Kampf und voller Tasche.
+- HUD-01 Nein (M-0300) · HUD-02 Nein (M-0300) · HUD-03 Ja (B) · HUD-04 Nein (M-0299, 31 %) · HUD-05 Ja (C) · HUD-06 Ja (C, nach M-0290) · HUD-07 Nein (M-0296, behoben nur im Code) · HUD-08 bis HUD-10 Ja (C)
+- HUD-11, HUD-12 Ja (B) · HUD-13 bis HUD-18 Ja (C) · HUD-19 Ja (C) · HUD-20, HUD-21 beim Nutzer (N-17) · HUD-22 Ja (C)
+- HUD-23 Nein (M-0301) · HUD-24 bis HUD-28 Nein (M-0302) · HUD-29 Ja (B) · HUD-30 Nein (M-0302, AnnounceBanner.luau mit eigener Farbe) · HUD-31, HUD-32 Ja (C)
+- HUD-33 Ja (C, nach M-0291) · HUD-34, HUD-35 Ja (B) · HUD-36 bis HUD-38 Ja (B) · HUD-39, HUD-40 Ja (C)
+- HUD-41 Ja (B, vier Zwischenwerte beim Kauf) · HUD-42 Nein (M-0292, behoben nur im Code) · HUD-43 Nein (M-0303) · HUD-44 bis HUD-46 Ja (C) · HUD-47 Ja (B) · HUD-48 Ja (B, nach M-0293) · HUD-49, HUD-50 Ja (C)
+- HUD-51 Ja (C) · HUD-52 Ja (C, Kartentext „VOLL!“, Ziel „Ab zum Verkauf!“) · HUD-53, HUD-54 Ja (B) · HUD-55 Nein (M-0304) · HUD-56 bis HUD-58 Ja (B) · HUD-59 Nein (M-0305) · HUD-60 beim Nutzer (N-18) · HUD-61, HUD-62 Ja (B)

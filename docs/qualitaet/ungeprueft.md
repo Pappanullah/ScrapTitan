@@ -23,3 +23,4 @@ Mehr als 10 offene Punkte = Sperre: nichts Neues bauen.
 | U-21 | Meldung weicht Fenster und Sieg-Tafel aus (M-0276, M-0277) | C | per Testbefehl ausgelöst | nach echtem Titan-Sieg ansehen |
 | U-22 | „Geld“ statt „Cash“ in allen Meldungen (M-0269) | D | Meldungen nicht ausgelöst | Ereignisse im Spiel auslösen |
 | U-23 | Schild-Hinweis nur noch einmal (M-0280), neue Farb-Meldung (M-0281) | C | per Testskript | im normalen Kampf und beim Farbkauf ansehen |
+| U-24 | Rucksack-Balken weich, Kampf-Meldung über der Bonus-Leiste, „SCHILD WEG“, neue Schild- und Kanonen-Meldung (M-0292, M-0295 bis M-0298) | D | nach der Änderung nicht ausgelöst | im Kampf ansehen |

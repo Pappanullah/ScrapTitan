@@ -197,7 +197,8 @@ local function _buildMoneyCard(screenGui: ScreenGui): ()
 		shownCash = payload.cash
 
 		local ratio = math.clamp(payload.currentWeight / math.max(1, payload.maxWeight), 0, 1)
-		fill.Size = UDim2.fromScale(ratio, 1)
+		-- weich fuellen statt springen
+		TweenService:Create(fill, TweenInfo.new(0.25), { Size = UDim2.fromScale(ratio, 1) }):Play()
 		-- Beute-Wert: man sieht bei jedem Fund, dass es sich lohnt
 		local worth = 0
 		for _, item in payload.carriedItems do
@@ -205,8 +206,9 @@ local function _buildMoneyCard(screenGui: ScreenGui): ()
 				worth += item.value
 			end
 		end
-		bagText.Text = if ratio >= 1
-			then "VOLL! Verkaufe $" .. _shortNumber(worth)
+		-- bei 32 von 33 kg passt nichts mehr hinein: auch das ist voll
+		bagText.Text = if ratio >= 0.95
+			then "VOLL! · $" .. _shortNumber(worth)
 			elseif worth > 0 then string.format(
 				"Tasche %d/%d kg · $%s",
 				math.floor(payload.currentWeight),

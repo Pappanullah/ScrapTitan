@@ -104,6 +104,15 @@ function NextGoalPill.init(screenGui: ScreenGui, openShop: () -> ()): ()
 		for name, holder in icons do
 			holder.Visible = name == bestName
 		end
+		-- volle Tasche geht vor: erst verkaufen, dann kaufen
+		if state.currentWeight >= 0.95 * math.max(1, state.maxWeight) then
+			bar.Size = UDim2.fromScale(1, 1)
+			for name, holder in icons do
+				holder.Visible = name == "Tasche"
+			end
+			label.Text = "Ab zum Verkauf!"
+			return
+		end
 		label.Text = if state.cash >= bestCost
 			then string.format("★ Kaufe jetzt: %s", bestName)
 			else string.format(

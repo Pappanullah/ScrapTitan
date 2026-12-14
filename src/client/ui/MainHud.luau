@@ -4108,7 +4108,7 @@ function MainHud.init(
 	worldEventPill.Text = ""
 	worldEventPill.TextColor3 = UiTheme.COLORS.OCHRE
 	worldEventPill.TextScaled = false
-	worldEventPill.TextSize = 12
+	worldEventPill.TextSize = 15
 	worldEventPill.TextTruncate = Enum.TextTruncate.AtEnd
 	worldEventPill.TextWrapped = true
 	worldEventPill.Font = Enum.Font.GothamBold
@@ -4227,6 +4227,7 @@ function MainHud.init(
 		local shieldW = math.clamp(math.floor(guiWidth - 440), 230, 480)
 		local shieldH = if shieldW < 300 then 40 else 28
 		titanShieldPill.TextWrapped = true
+		titanShieldPill.TextSize = 15 -- unter 14 ist am Handy nicht lesbar
 		titanShieldPill.Size = UDim2.fromOffset(shieldW, shieldH)
 		claim(titanShieldPill, shieldH, UDim2.new(0.5, -math.floor(shieldW / 2), 0, nextY))
 		local eventBanners: { GuiObject? } = {
@@ -4245,6 +4246,7 @@ function MainHud.init(
 				banner.Size = UDim2.fromOffset(pillW, pillH)
 				if banner:IsA("TextLabel") then
 					banner.TextWrapped = true
+					banner.TextSize = 15
 				end
 				claim(banner, pillH, UDim2.new(0.5, -math.floor(pillW / 2), 0, nextY))
 			end
@@ -4916,7 +4918,7 @@ function MainHud.init(
 	shieldBreakLabel.TextSize = 12
 	shieldBreakLabel.TextScaled = false
 	shieldBreakLabel.TextColor3 = UiTheme.COLORS.ACCENT_CYAN
-	shieldBreakLabel.Text = "⚡ SHIELD BREAK +20%"
+	shieldBreakLabel.Text = "⚡ SCHILD WEG +20%"
 	shieldBreakLabel.TextTruncate = Enum.TextTruncate.AtEnd
 	shieldBreakLabel.ZIndex = 14
 	shieldBreakLabel.Parent = shieldBreakPill
@@ -5658,6 +5660,18 @@ function MainHud.init(
 		then
 			toastLbl.Position =
 				UDim2.new(0.5, half, 1, math.min(-156, aerial.Position.Y.Offset - 68))
+		end
+		-- im Kampf stehen dort die Bonus-Leisten: die Meldung rutscht darueber
+		local tray = screenGui:FindFirstChild("CombatStatusPillTray")
+		if
+			not UiTheme.isWindowOpen()
+			and tray
+			and tray:IsA("GuiObject")
+			and tray.Visible
+			and tray.AbsoluteSize.X > 20
+		then
+			toastLbl.Position =
+				UDim2.new(0.5, half, 0, tray.AbsolutePosition.Y / uiScale.Scale - 40)
 		end
 		toastLbl.Visible = true
 		-- geht erst danach ein Fenster auf, rueckt die Meldung nach oben statt darauf zu liegen
@@ -6987,19 +7001,19 @@ function MainHud.init(
 	local function _applyShieldBreakUntil(untilTime: number?): ()
 		if type(untilTime) ~= "number" then
 			shieldBreakEndsAt = 0
-			shieldBreakLabel.Text = "⚡ SHIELD BREAK +20%"
+			shieldBreakLabel.Text = "⚡ SCHILD WEG +20%"
 			shieldBreakPill.Visible = false
 			return
 		end
 		local remaining = _getCountdownRemaining(untilTime)
 		if remaining <= 0 then
 			shieldBreakEndsAt = 0
-			shieldBreakLabel.Text = "⚡ SHIELD BREAK +20%"
+			shieldBreakLabel.Text = "⚡ SCHILD WEG +20%"
 			shieldBreakPill.Visible = false
 			return
 		end
 		shieldBreakEndsAt = untilTime
-		shieldBreakLabel.Text = string.format("⚡ SHIELD BREAK +20%% (%.1fs)", remaining)
+		shieldBreakLabel.Text = string.format("⚡ SCHILD WEG +20%% (%.1fs)", remaining)
 		shieldBreakPill.Visible = true
 	end
 
@@ -7097,10 +7111,10 @@ function MainHud.init(
 			local remaining = _getCountdownRemaining(shieldBreakEndsAt)
 			if remaining <= 0 then
 				shieldBreakEndsAt = 0
-				shieldBreakLabel.Text = "⚡ SHIELD BREAK +20%"
+				shieldBreakLabel.Text = "⚡ SCHILD WEG +20%"
 				shieldBreakPill.Visible = false
 			else
-				shieldBreakLabel.Text = string.format("⚡ SHIELD BREAK +20%% (%.1fs)", remaining)
+				shieldBreakLabel.Text = string.format("⚡ SCHILD WEG +20%% (%.1fs)", remaining)
 			end
 		end
 

@@ -1595,11 +1595,7 @@ function TitanSpawnerService.damagePart(
 				local sideLabel = if side == "L" then "Linke" else "Rechte"
 				PlayerDataService.sendToast(
 					player,
-					string.format(
-						"⚡ %s Schulterkanone zerstört! %s gedroppt!",
-						sideLabel,
-						weaponModule.name
-					),
+					string.format("⚡ %s Kanone ab! Heb sie auf!", sideLabel),
 					Color3.fromRGB(255, 145, 55)
 				)
 				Remotes.get("ActionFeed"):FireAllClients({

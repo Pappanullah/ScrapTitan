@@ -279,7 +279,7 @@ Beweisstufen A–E siehe Skill. Nummern werden nie neu vergeben.
 | M-0277 | FE | Shop am Handy | Meldung liegt über den Werten im Shop -> **bei offenem Fenster nach oben** | M | gebaut-ungeprüft | C: Meldung, dann Shop geöffnet, Meldung rückt nach oben |
 | M-0278 | ST-29 | Beute | Herumliegende Beute schiebt die Figur weg, nach dem Aufwachen 3× unter der Insel gemessen -> **Beute ist für Figuren durchlässig** | B | gebaut-ungeprüft | C: 10 Tode mit 32 Beuteteilen, jedes Mal am Start |
 | M-0279 | SG | Startplatz | Große Beute-Klötze füllen beim Aufwachen das Bild -> **kleiner oder weiter weg** | M | offen | C, Handy-Simulation |
-| M-0280 | SG | Titan-Schild | Derselbe Hinweis steht zweimal (oben und unten) -> **nur einmal** | K | gebaut-ungeprüft | C, Schild per Testskript: unten kein zweiter Hinweis mehr |
+| M-0280 | SG | Titan-Schild | Derselbe Hinweis steht zweimal (oben und unten) -> **nur einmal** | K | behoben | B, echter Schild im Kampf am Handy: nur ein Hinweis, Runde 15 |
 | M-0281 | TX-19 | Stil | Meldung nannte die Farbe „Molten Gold“, die Karte „Gold“ -> **gleicher deutscher Name** | K | gebaut-ungeprüft | C für das Finden; neue Meldung noch nicht ausgelöst |
 | M-0282 | SY-03 | Symbole | Säge ist bei 24 Pixeln nur ein grauer Knäuel -> **weniger Zacken, dickere Form** | K | offen | C, Symbol-Prüftafel |
 | M-0283 | SY-15 | Talente | Magnet-Bild für Tarnzeit, Schuh für Kern-Tempo, Säge für Schmiede und Stärke -> **je eigenes Bild** | M | offen | D, ShopIcons |
@@ -289,3 +289,19 @@ Beweisstufen A–E siehe Skill. Nummern werden nie neu vergeben.
 | M-0287 | KN-32 | Stil, Titel | Bedingung unter der Titelkarte nur 12,9 Pixel -> **mindestens 14** | K | behoben | B, Handy-Simulation, Runde 15 |
 | M-0288 | TX-19 | Stil, Titel | „6+ Skills freischalten“, das Fenster heißt „Talente“ -> **gleiches Wort** | K | behoben | B, „6+ Talente holen“, Runde 15 |
 | M-0289 | SY-20 | Gebiete | Hafen und Gießerei haben nur Schrift mit Zahnrad-Zeichen -> **eigenes Bild je Gebiet** | M | offen | C, Schilder ausgelesen |
+| M-0290 | HUD-06 | Anzeige | Ansage-Meldung lag am kleinen Handy auf dem Knopf „MEHR“ -> **daneben** | schwer | behoben | B, Handy-Simulation, Runde 15 |
+| M-0291 | HUD-33 | Ereignis | Ereignis-Anzeige in 12 Pixeln, am Handy kaum lesbar -> **15 Pixel** | mittel | behoben | B, Handy-Simulation, Runde 15 |
+| M-0292 | HUD-42 | Tasche | Rucksack-Balken sprang -> **füllt sich weich** | klein | gebaut-ungeprüft | D, Bewegung nicht auf Standbild prüfbar |
+| M-0293 | HUD-48 | Tasche | Bei 32 von 33 kg stand nicht „voll“, obwohl nichts mehr passte -> **ab 95 % voll** | mittel | behoben | B, „VOLL! Verkaufe $138“, Runde 15 |
+| M-0294 | HUD-53 | Ziel | Volle Tasche, aber unten stand „Kaufe jetzt: Tasche“ -> **„Voll! Ab zum Verkauf“** | schwer | behoben | B, Handy-Simulation, Runde 15 |
+| M-0295 | TX-19 | Kampf | Englisch „SHIELD BREAK“ im deutschen Spiel -> **„SCHILD WEG“** | mittel | gebaut-ungeprüft | D, Leiste nach der Änderung nicht ausgelöst |
+| M-0296 | HUD-07 | Kampf | Meldung lag auf der Bonus-Leiste unten -> **Meldung rutscht darüber** | mittel | gebaut-ungeprüft | D, Lage nach der Änderung nicht ausgelöst |
+| M-0297 | TX-19 | Kampf | Meldung „Schild-Pylon … Season-XP“, die Anzeige sagt „Kristalle“ -> **gleiches Wort** | klein | gebaut-ungeprüft | D, neue Meldung noch nicht ausgelöst |
+| M-0298 | TX-06 | Kampf | „[ÜBERLADEN] Titan-Kanonenmodul gedroppt!“: lang und halb Englisch -> **„Linke Kanone ab! Heb sie auf!“** | mittel | gebaut-ungeprüft | D, neue Meldung noch nicht ausgelöst |
+| M-0299 | HUD-04 | Anzeige | Am kleinen Handy bedecken die Anzeigen 31 % des Bildes -> **kleiner, höchstens 20 %** | mittel | offen | C, Messskript iphone_7 |
+| M-0300 | HUD-01 | Anzeige | Acht bis neun Dinge gleichzeitig -> **höchstens sieben** | mittel | offen | B, Handy-Simulation |
+| M-0301 | HUD-23 | Anzeige | Randabstände 10, 12 und 14 Pixel -> **überall gleich** | klein | offen | C, Messskript |
+| M-0302 | HUD-24 | Anzeige | Eckenrundung 10 und 12, Randstärke 1,5 bis 3, fünf Schriftgrößen -> **eine Regel** | klein | offen | C, Messskript |
+| M-0303 | HUD-43 | Anzeige | Ereignis- und Kampf-Leisten schalten hart an und aus -> **kurz hereinfahren** | klein | offen | D, MainHud |
+| M-0304 | HUD-55 | Anzeige | Schneide-Knopf steht auch am Dock, wo es nichts zu schneiden gibt -> **dort ausblenden** | klein | offen | B, Handy-Simulation |
+| M-0305 | HUD-59 | Ereignis | Ereignis-Anzeige hat nur Text, kein Bild -> **Zeichen oder Bild je Ereignis** | klein | offen | B, Handy-Simulation |

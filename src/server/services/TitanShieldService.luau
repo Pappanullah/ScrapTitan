@@ -430,11 +430,7 @@ function TitanShieldService.damagePylon(
 				PlayerDataService.sync(player)
 				PlayerDataService.sendToast(
 					player,
-					string.format(
-						"Schild-Pylon zerstört! +$%d & +%d Season-XP!",
-						PYLON_CASH_REWARD,
-						PYLON_XP_REWARD
-					),
+					string.format("Schild-Kristall kaputt! +$%d", PYLON_CASH_REWARD),
 					Color3.fromRGB(190, 115, 255)
 				)
 
