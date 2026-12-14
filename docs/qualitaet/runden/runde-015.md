@@ -7,7 +7,7 @@
 | Neue Mängel | 60 | 39 |
 | Behoben (Stufe B) | 30 | 24 |
 | Davon schwer/Blocker | 10 | 7 |
-| Wow oder Neubau | Neubau | 0 |
+| Wow oder Neubau | Neubau | 1 (Optionen-Fenster) |
 | Bereiche | 5 | 5 (Spielgefühl, Verständlichkeit, Oberfläche, Wirtschaft, Modelle) |
 | Kataloge | 6 | 0 |
 | Eigene Ideen | 5 | 5 |
