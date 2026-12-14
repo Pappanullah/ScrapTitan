@@ -30,7 +30,6 @@ local SeasonPassModal = require(script.Parent:WaitForChild("SeasonPassModal"))
 local MinimapHud = require(script.Parent:WaitForChild("MinimapHud"))
 local ComboBannerHud = require(script.Parent:WaitForChild("ComboBannerHud"))
 local CustomizationModal = require(script.Parent:WaitForChild("CustomizationModal"))
-local FastTravelModal = require(script.Parent:WaitForChild("FastTravelModal"))
 local DroneFusionModal = require(script.Parent:WaitForChild("DroneFusionModal"))
 
 local MainHud = {}
@@ -1737,66 +1736,9 @@ local function _initBossCounterBanner(screenGui: ScreenGui, onLayoutNeeded: (() 
 	)
 end
 
-local _fastTravelModal: { shell: UiTheme.ModalHandle, open: () -> () }? = nil
-local _fastTravelKeyConn: RBXScriptConnection? = nil
 local _raidTrackerFrame: Frame? = nil
 local _raidTrackerConns: { RBXScriptConnection } = {}
 local _raidMvpConns: { RBXScriptConnection } = {}
-
-local function _initFastTravelHud(screenGui: ScreenGui, openExclusive: (string) -> ()): ()
-	if _fastTravelKeyConn then
-		_fastTravelKeyConn:Disconnect()
-		_fastTravelKeyConn = nil
-	end
-
-	_fastTravelModal = FastTravelModal.create(screenGui)
-
-	local mapBtn = Instance.new("TextButton")
-	mapBtn.Name = "FastTravelMapBtn"
-	mapBtn.Size = UDim2.fromOffset(72, 46)
-	mapBtn.Position = UDim2.new(1, -398, 0, 12)
-	mapBtn.BackgroundColor3 = UiTheme.COLORS.BG_GLASS
-	mapBtn.BackgroundTransparency = 0.12
-	mapBtn.AutoButtonColor = false
-	mapBtn.Text = "⚡ MAP"
-	mapBtn.TextSize = 12
-	mapBtn.TextColor3 = UiTheme.COLORS.ACCENT_CYAN
-	mapBtn.Font = Enum.Font.GothamBlack
-	mapBtn.TextTruncate = Enum.TextTruncate.AtEnd
-	mapBtn.ZIndex = 12
-	mapBtn.Parent = screenGui
-	Instance.new("UICorner", mapBtn).CornerRadius = UiTheme.RADII.MD
-
-	local mapStroke = Instance.new("UIStroke")
-	mapStroke.Color = UiTheme.COLORS.ACCENT_CYAN
-	mapStroke.Thickness = UiTheme.STROKES.HAIRLINE
-	mapStroke.Transparency = 0.25
-	mapStroke.Parent = mapBtn
-	UiTheme.addButtonJuice(mapBtn)
-
-	mapBtn.Activated:Connect(function()
-		if _fastTravelModal and _fastTravelModal.shell.isVisible() then
-			_fastTravelModal.shell.setVisible(false)
-		else
-			openExclusive("FastTravel")
-		end
-	end)
-
-	_fastTravelKeyConn = UserInputService.InputBegan:Connect(
-		function(input: InputObject, gameProcessed: boolean)
-			if gameProcessed or not screenGui.Parent then
-				return
-			end
-			if input.KeyCode == Enum.KeyCode.M then
-				if _fastTravelModal and _fastTravelModal.shell.isVisible() then
-					_fastTravelModal.shell.setVisible(false)
-				else
-					openExclusive("FastTravel")
-				end
-			end
-		end
-	)
-end
 
 local _droneFusionModal: { shell: UiTheme.ModalHandle, open: () -> () }? = nil
 
@@ -1837,137 +1779,6 @@ end
 
 local _serverOverdriveConn: RBXScriptConnection? = nil
 local _serverOverdriveTickConn: RBXScriptConnection? = nil
-
-local function _initServerOverdriveHud(screenGui: ScreenGui): ()
-	if _serverOverdriveConn then
-		_serverOverdriveConn:Disconnect()
-		_serverOverdriveConn = nil
-	end
-	if _serverOverdriveTickConn then
-		_serverOverdriveTickConn:Disconnect()
-		_serverOverdriveTickConn = nil
-	end
-
-	local banner = Instance.new("Frame")
-	banner.Name = "ServerOverdriveBanner"
-	banner.AnchorPoint = Vector2.new(0.5, 0)
-	banner.Position = UDim2.new(0.5, 0, 0, 52)
-	banner.Size = UDim2.fromOffset(490, 38)
-	banner.BackgroundColor3 = Color3.fromRGB(14, 20, 30)
-	banner.BackgroundTransparency = 0.06
-	banner.Visible = false
-	banner.ZIndex = 24
-	banner.Parent = screenGui
-	Instance.new("UICorner", banner).CornerRadius = UiTheme.RADII.MD
-
-	local bannerGrad = Instance.new("UIGradient")
-	bannerGrad.Color = ColorSequence.new(Color3.fromRGB(36, 30, 14), Color3.fromRGB(12, 34, 46))
-	bannerGrad.Parent = banner
-
-	local bannerStroke = Instance.new("UIStroke")
-	bannerStroke.Color = UiTheme.COLORS.ACCENT_GOLD
-	bannerStroke.Thickness = UiTheme.STROKES.ACCENT
-	bannerStroke.Transparency = 0.1
-	bannerStroke.Parent = banner
-
-	local bannerLabel = Instance.new("TextLabel")
-	bannerLabel.Name = "BannerLabel"
-	bannerLabel.Size = UDim2.new(1, -24, 1, 0)
-	bannerLabel.Position = UDim2.fromOffset(12, 0)
-	bannerLabel.BackgroundTransparency = 1
-	bannerLabel.Font = Enum.Font.GothamBlack
-	bannerLabel.TextSize = 14
-	bannerLabel.TextColor3 = UiTheme.COLORS.ACCENT_GOLD
-	bannerLabel.Text = "★ SERVER OVERDRIVE! +50%% LUCK"
-	bannerLabel.TextTruncate = Enum.TextTruncate.AtEnd
-	bannerLabel.ZIndex = 25
-	bannerLabel.Parent = banner
-
-	local pill = Instance.new("Frame")
-	pill.Name = "ServerOverdrivePill"
-	pill.AnchorPoint = Vector2.new(0, 1)
-	pill.Size = UDim2.fromOffset(230, 26)
-	pill.Position = UDim2.new(0, 224, 1, -14)
-	pill.BackgroundColor3 = UiTheme.COLORS.BG_GLASS
-	pill.BackgroundTransparency = 0.08
-	pill.Visible = false
-	pill.ZIndex = 13
-	pill.Parent = screenGui
-	Instance.new("UICorner", pill).CornerRadius = UiTheme.RADII.MD
-
-	local pillStroke = Instance.new("UIStroke")
-	pillStroke.Color = UiTheme.COLORS.ACCENT_CYAN
-	pillStroke.Thickness = UiTheme.STROKES.ACCENT
-	pillStroke.Transparency = 0.15
-	pillStroke.Parent = pill
-
-	local pillLabel = Instance.new("TextLabel")
-	pillLabel.Name = "PillLabel"
-	pillLabel.Size = UDim2.new(1, -16, 1, 0)
-	pillLabel.Position = UDim2.fromOffset(8, 0)
-	pillLabel.BackgroundTransparency = 1
-	pillLabel.Font = Enum.Font.GothamBlack
-	pillLabel.TextSize = 12
-	pillLabel.TextColor3 = UiTheme.COLORS.ACCENT_GOLD
-	pillLabel.Text = "★ OVERDRIVE +50%% LUCK"
-	pillLabel.TextTruncate = Enum.TextTruncate.AtEnd
-	pillLabel.ZIndex = 14
-	pillLabel.Parent = pill
-
-	local overdriveEndsAt = 0
-	local bannerHideAt = 0
-
-	local okRemote, overdriveRemote = pcall(Remotes.get, "ServerOverdriveFx")
-	if okRemote and overdriveRemote and overdriveRemote:IsA("RemoteEvent") then
-		_serverOverdriveConn = overdriveRemote.OnClientEvent:Connect(function(payload: any)
-			if type(payload) ~= "table" then
-				return
-			end
-			if payload.active == true then
-				local remaining = if type(payload.remainingSeconds) == "number"
-					then math.max(1, payload.remainingSeconds)
-					else 30
-				local activator = if type(payload.activatorName) == "string"
-						and payload.activatorName ~= ""
-					then payload.activatorName
-					else "SPIELER"
-				overdriveEndsAt = os.clock() + remaining
-				bannerHideAt = os.clock() + 5.0
-				bannerLabel.Text = string.format(
-					"★ %s AKTIVIERTE SERVER OVERDRIVE! +50%% LUCK",
-					string.upper(activator)
-				)
-				banner.Visible = true
-				pillLabel.Text = string.format("★ OVERDRIVE +50%% LUCK (%.0fs)", remaining)
-				pill.Visible = true
-			else
-				overdriveEndsAt = 0
-				bannerHideAt = 0
-				banner.Visible = false
-				pill.Visible = false
-			end
-		end)
-	end
-
-	_serverOverdriveTickConn = RunService.Heartbeat:Connect(function()
-		if not screenGui.Parent then
-			return
-		end
-		local now = os.clock()
-		if banner.Visible and now >= bannerHideAt then
-			banner.Visible = false
-		end
-		if pill.Visible then
-			local remaining = overdriveEndsAt - now
-			if remaining <= 0 then
-				pill.Visible = false
-				overdriveEndsAt = 0
-			else
-				pillLabel.Text = string.format("★ OVERDRIVE +50%% LUCK (%.0fs)", remaining)
-			end
-		end
-	end)
-end
 
 local _volatileHudConns: { RBXScriptConnection } = {}
 local _serverBountyHudConns: { RBXScriptConnection } = {}
@@ -2976,7 +2787,6 @@ function MainHud.init(
 			or seasonPassModal.shell.isVisible()
 			or customModal.shell.isVisible()
 			or inspectShowcaseShell.isVisible()
-			or (_fastTravelModal ~= nil and _fastTravelModal.shell.isVisible())
 			or (_droneFusionModal ~= nil and _droneFusionModal.shell.isVisible())
 	end
 
@@ -2992,9 +2802,6 @@ function MainHud.init(
 		seasonPassModal.shell.setVisible(false)
 		customModal.shell.setVisible(false)
 		inspectShowcaseShell.setVisible(false)
-		if _fastTravelModal then
-			_fastTravelModal.shell.setVisible(false)
-		end
 		if _droneFusionModal then
 			_droneFusionModal.shell.setVisible(false)
 		end
@@ -3020,10 +2827,6 @@ function MainHud.init(
 			customModal.open()
 		elseif target == "InspectShowcase" then
 			inspectShowcaseShell.setVisible(true)
-		elseif target == "FastTravel" then
-			if _fastTravelModal then
-				_fastTravelModal.open()
-			end
 		elseif target == "DroneFusion" then
 			if _droneFusionModal then
 				_droneFusionModal.open()
@@ -3814,9 +3617,7 @@ function MainHud.init(
 			_layoutTopBanners()
 		end
 	end)
-	_initFastTravelHud(screenGui, _openExclusive)
 	_initDroneFusionHud(screenGui, _openExclusive)
-	_initServerOverdriveHud(screenGui)
 	_initVolatileCargoHud(screenGui)
 	_initBossPhaseHud(screenGui)
 	_initServerBountyHud(screenGui)
@@ -5117,110 +4918,6 @@ function MainHud.init(
 	Remotes.get("Toast").OnClientEvent:Connect(function(payload: Remotes.ToastPayload)
 		_showToast(payload.text, payload.color, nil)
 	end)
-
-	local function _pulseModalStationHighlight(
-		shell: UiTheme.ModalHandle,
-		targetTabMatch: string?
-	): ()
-		local rootStroke = shell.root:FindFirstChildOfClass("UIStroke")
-		if rootStroke then
-			local origColor = rootStroke.Color
-			local origThickness = rootStroke.Thickness
-			rootStroke.Color = UiTheme.COLORS.CYAN
-			rootStroke.Thickness = 2.6
-			TweenService:Create(
-				rootStroke,
-				TweenInfo.new(0.65, Enum.EasingStyle.Quad, Enum.EasingDirection.Out),
-				{ Color = origColor, Thickness = origThickness }
-			):Play()
-		end
-		if not targetTabMatch then
-			return
-		end
-		for _, child in ipairs(shell.body:GetChildren()) do
-			if child:IsA("Frame") then
-				for _, btn in ipairs(child:GetChildren()) do
-					if
-						btn:IsA("TextButton")
-						and (btn.Text == targetTabMatch or btn.Name == targetTabMatch)
-					then
-						local existingStroke = btn:FindFirstChildOfClass("UIStroke")
-						if existingStroke then
-							local origColor = existingStroke.Color
-							local origThickness = existingStroke.Thickness
-							existingStroke.Color = UiTheme.COLORS.CYAN
-							existingStroke.Thickness = 2.6
-							TweenService
-								:Create(
-									existingStroke,
-									TweenInfo.new(
-										0.9,
-										Enum.EasingStyle.Quad,
-										Enum.EasingDirection.Out
-									),
-									{ Color = origColor, Thickness = origThickness }
-								)
-								:Play()
-						else
-							local tempStroke = Instance.new("UIStroke")
-							tempStroke.Color = UiTheme.COLORS.CYAN
-							tempStroke.Thickness = 2.4
-							tempStroke.Transparency = 0
-							tempStroke.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
-							tempStroke.Parent = btn
-							TweenService
-								:Create(
-									tempStroke,
-									TweenInfo.new(
-										0.9,
-										Enum.EasingStyle.Quad,
-										Enum.EasingDirection.Out
-									),
-									{ Transparency = 1 }
-								)
-								:Play()
-							task.delay(0.95, function()
-								if tempStroke.Parent then
-									tempStroke:Destroy()
-								end
-							end)
-						end
-						return
-					end
-				end
-			end
-		end
-	end
-
-	Remotes.get("OpenHubStation").OnClientEvent
-		:Connect(function(payload: Remotes.OpenHubStationPayload)
-			if type(payload) ~= "table" then
-				return
-			end
-			local stationId = payload.stationId
-			local npcName = if type(payload.npcName) == "string" and payload.npcName ~= ""
-				then payload.npcName
-				else "Bazaar-Station"
-
-			if stationId == "Forge" then
-				_openExclusive("Shop")
-				_pulseModalStationHighlight(shop.shell, "Tools & Upgrades")
-			elseif stationId == "Gadgets" then
-				_openExclusive("Shop")
-				_pulseModalStationHighlight(shop.shell, "Gadgets")
-			elseif stationId == "Fusion" then
-				_openExclusive("Pass")
-				_pulseModalStationHighlight(seasonPassModal.shell, "RelicsTab")
-			else
-				return
-			end
-
-			_showToast(
-				npcName .. ": Willkommen an der Station!",
-				UiTheme.COLORS.CYAN,
-				UiTheme.COLORS.CYAN
-			)
-		end)
 
 	-- Dock-Kompass Render-Loop
 	local currentDockIndex = 0

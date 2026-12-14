@@ -114,14 +114,6 @@ export type WeatherStatePayload = {
 	displayName: string,
 }
 
-export type RailgunFirePayload = {
-	origin: Vector3,
-	target: Vector3,
-	color: Color3,
-	shooterName: string,
-	isOvercharged: boolean?,
-}
-
 export type CoopSynergyPayload = {
 	active: boolean,
 	playerCount: number,
@@ -295,11 +287,6 @@ export type TitanAnimEventPayload = {
 	side: string?,
 }
 
-export type OpenHubStationPayload = {
-	stationId: string,
-	npcName: string,
-}
-
 export type TitanMutatorPayload = {
 	id: string,
 	displayName: string,
@@ -415,19 +402,6 @@ export type RaidMvpBannerPayload = {
 	subtitle: string?,
 }
 
-export type RequestFastTravelPayload = {
-	destId: string,
-}
-
-export type FastTravelFxPayload = {
-	playerName: string,
-	destId: string,
-	destTitle: string,
-	origin: Vector3,
-	destination: Vector3,
-	accentColor: Color3,
-}
-
 export type CutterBeamFxPayload = {
 	cutterPlayer: Player,
 	targetPos: Vector3,
@@ -444,13 +418,6 @@ export type DroneFusionFxPayload = {
 	tierName: string,
 	accentColor: Color3,
 	position: Vector3,
-}
-
-export type ServerOverdriveFxPayload = {
-	active: boolean,
-	activatorName: string,
-	remainingSeconds: number,
-	beaconPos: Vector3,
 }
 
 export type ArmorShearFxPayload = {
@@ -590,12 +557,10 @@ local REMOTE_NAMES: { string } = {
 	"WeatherState",
 	"EquipTitle",
 	"BuyOrEquipDockSkin",
-	"RailgunFireVfx",
 	"CoopSynergyState",
 	"BossIntroEvent",
 	"CannonStateSync",
 	"TitanAnimEvent",
-	"OpenHubStation",
 	"TitanMutatorSync",
 	"TitanCollapseFinisher",
 	"AerialBoostState",
@@ -609,12 +574,9 @@ local REMOTE_NAMES: { string } = {
 	"CoreExtractionCelebration",
 	"HangarHypeFx",
 	"RaidMvpBanner",
-	"RequestFastTravel",
-	"FastTravelFx",
 	"CutterBeamFx",
 	"RequestDroneFusion",
 	"DroneFusionFx",
-	"ServerOverdriveFx",
 	"ArmorShearFx",
 	"TitanCollapseFx",
 	"ExtractionJackpotFx",

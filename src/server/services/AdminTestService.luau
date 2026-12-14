@@ -52,7 +52,6 @@ local RaidRewardService = require(script.Parent:WaitForChild("RaidRewardService"
 local RebirthService = require(script.Parent:WaitForChild("RebirthService"))
 local SalvageService = require(script.Parent:WaitForChild("SalvageService"))
 local ServerBountyService = require(script.Parent:WaitForChild("ServerBountyService"))
-local ServerOverdriveService = require(script.Parent:WaitForChild("ServerOverdriveService"))
 local TitanBossAttackService = require(script.Parent:WaitForChild("TitanBossAttackService"))
 local TitanShieldService = require(script.Parent:WaitForChild("TitanShieldService"))
 local TitanSpawnerService = require(script.Parent:WaitForChild("TitanSpawnerService"))
@@ -62,7 +61,6 @@ local WeatherService = require(script.Parent:WaitForChild("WeatherService"))
 local WorldBuilderService = require(script.Parent:WaitForChild("WorldBuilderService"))
 local WorldEventService = require(script.Parent:WaitForChild("WorldEventService"))
 local WorldHazardBoundaryService = require(script.Parent:WaitForChild("WorldHazardBoundaryService"))
-local ZoneFastTravelService = require(script.Parent:WaitForChild("ZoneFastTravelService"))
 local ZoneGameplayService = require(script.Parent:WaitForChild("ZoneGameplayService"))
 
 local AdminTestService = {}
@@ -1144,18 +1142,11 @@ function AdminTestService.runCombatLoopSmokeTest(player: Player): boolean
 
 		-- O59: Boss Raid MVP, 6-Zone Fast Travel & 119+ Hydrated Assets
 		assert(Remotes.get("RaidMvpBanner") ~= nil, "RaidMvpBanner remote missing")
-		assert(Remotes.get("RequestFastTravel") ~= nil, "RequestFastTravel remote missing")
-		assert(Remotes.get("FastTravelFx") ~= nil, "FastTravelFx remote missing")
 
 		RaidRewardService.triggerMvpTest(player)
 		assert(
 			Workspace:GetAttribute("LastRaidMvpName") == player.DisplayName,
 			"LastRaidMvpName mismatch after triggerMvpTest"
-		)
-
-		assert(
-			ZoneFastTravelService.getDestinationCount() == 6,
-			"ZoneFastTravelService.getDestinationCount() ~= 6"
 		)
 
 		local hydratedAttr = Workspace:GetAttribute("HydratedAssetCount")
@@ -1175,7 +1166,6 @@ function AdminTestService.runCombatLoopSmokeTest(player: Player): boolean
 		assert(Remotes.get("CutterBeamFx") ~= nil, "CutterBeamFx remote missing")
 		assert(Remotes.get("RequestDroneFusion") ~= nil, "RequestDroneFusion remote missing")
 		assert(Remotes.get("DroneFusionFx") ~= nil, "DroneFusionFx remote missing")
-		assert(Remotes.get("ServerOverdriveFx") ~= nil, "ServerOverdriveFx remote missing")
 
 		ExoCutterVisualService.refreshCutter(player)
 		local exoCutterTier = player:GetAttribute("ExoCutterTier")
@@ -1200,21 +1190,6 @@ function AdminTestService.runCombatLoopSmokeTest(player: Player): boolean
 		assert(
 			DroneFusionService.getMutationLuckBonus(player) >= 0,
 			"DroneFusionService.getMutationLuckBonus < 0"
-		)
-
-		assert(
-			Workspace:FindFirstChild("ServerOverdriveBeaconStation") ~= nil,
-			"Workspace.ServerOverdriveBeaconStation missing"
-		)
-		ServerOverdriveService.activateForTest(player)
-		local odUntil = Workspace:GetAttribute("ServerOverdriveUntil")
-		assert(
-			type(odUntil) == "number" and odUntil > os.clock(),
-			"ServerOverdriveUntil <= os.clock() after activateForTest"
-		)
-		assert(
-			Workspace:GetAttribute("ServerOverdriveActivator") == player.Name,
-			"ServerOverdriveActivator ~= player.Name after activateForTest"
 		)
 
 		assert(
