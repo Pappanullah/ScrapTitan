@@ -4,14 +4,14 @@
 
 | Vorgabe | Soll | Ist |
 |---|---|---|
-| Neue Mängel | 60 | 132 |
-| Behoben (Stufe B) | 30 | 73 |
+| Neue Mängel | 60 | 141 |
+| Behoben (Stufe B) | 30 | 81 |
 | Davon schwer/Blocker | 10 | 19 |
 | Wow oder Neubau | Neubau | 1 (Optionen-Fenster) |
 | Bereiche | 5 | 5 (Spielgefühl, Verständlichkeit, Oberfläche, Wirtschaft, Modelle) |
-| Kataloge | 6 | 3 (05, 06, 21); 04 teilweise |
+| Kataloge | 6 | 5 (03, 04, 05, 06, 21) |
 | Eigene Ideen | 5 | 5 |
-| Neue Aufgaben/Mängel | 50 | 132 |
+| Neue Aufgaben/Mängel | 50 | 141 |
 
 ## Neuling gespielt
 Frischer Test-Speicher, Handy-Simulation iPhone 13 (teils PC, weil die Simulation beim Neustart wegfiel), gelaufen und gedrückt wie ein Spieler.
@@ -91,10 +91,15 @@ Damit: ST-29 Ja (C), ST-32 Ja (C), ST-38 Ja (C).
 Gesehen: erstes Ziel sofort sichtbar, erster Schnitt nach Hinlaufen, Verkauf, „HIER!“ am Shop, Schild-Phase mit Bodenpfeilen zu allen drei Kristallen.
 Gefunden: M-0244 bis M-0253. Zeiten nicht gestoppt (Werkzeug-Wartezeit).
 
-## Katalog 04 Knöpfe (Handy 667×375 und PC, teilweise)
-Gemessen: HUD, Mehr, Sammlung, Aufgaben, Shop, Stil, Optionen. Kleinster Knopf nach der Korrektur: 48 Pixel.
-- Ja (B): KN-02, KN-06, KN-07, KN-08, KN-10, KN-11, KN-13, KN-14, KN-15, KN-20, KN-21, KN-22, KN-25, KN-31, KN-33, KN-36, KN-38, KN-39, KN-41, KN-50, KN-51, KN-53, KN-57, KN-58
-- Ja (C): KN-01 (im kleineren Format gemessen), KN-04, KN-12, KN-23, KN-27, KN-29, KN-37, KN-43, KN-44, KN-54, KN-59
-- Nein: KN-03 (M-0261), KN-17 (M-0262), KN-18 (M-0263), KN-30 (M-0264), KN-32 (M-0265)
-- trifft nicht zu: KN-09 (kein gefährlicher Knopf in den Fenstern)
-- ungeprüft: KN-05, KN-28, KN-45, KN-46, KN-48, KN-60, KN-61, KN-62 (noch nicht versucht) · KN-16, KN-40, KN-42, KN-47, KN-49, KN-52 (Zustand nicht hergestellt) · KN-19 (Abklingzeit nicht gesehen) · KN-24 (Ton, Nutzer) · KN-26 (Freunde-Fenster erscheint in Studio nicht) · KN-34, KN-35 (Sprache nicht umgestellt) · KN-55, KN-56 (echter Finger und Gamepad, Nutzer)
+## Katalog 04 Knöpfe (vollständig: jede Nummer beantwortet, sechs beim Nutzer)
+Gemessen: HUD, Mehr, Sammlung, Aufgaben, Shop, Stil, Talente, Geschenk, Optionen. 47 Knöpfe, beide Sprachen.
+- KN-01 Ja (C) · KN-02 Ja (B) · KN-03 Ja (B) · KN-04 Ja (C) · KN-05 Ja (C, Skript: keine unsichtbare Fläche) · KN-06 bis KN-08 Ja (B) · KN-09 trifft nicht zu · KN-10, KN-11 Ja (B)
+- KN-12 Ja (C) · KN-13 bis KN-15 Ja (B) · KN-16 Ja (C, „Nehmen“ und „✓ Aktiv“) · KN-17 Nein (M-0262) · KN-18 Nein (M-0263) · KN-19 Ja (B, Bonus-Uhr) · KN-20 bis KN-22 Ja (B)
+- KN-23 Ja (C) · KN-24 beim Nutzer (N-13) · KN-25 Ja (B) · KN-26 beim Nutzer (N-16) · KN-27 bis KN-29 Ja (C) · KN-30, KN-31 Ja (B) · KN-32 Ja (C, Messskript) · KN-33 Ja (B) · KN-34, KN-35 Ja (C, beide Sprachen gemessen)
+- KN-36 Ja (B) · KN-37 Ja (C) · KN-38, KN-39 Ja (B) · KN-40 Ja (C, „noch $50“) · KN-41 Ja (B) · KN-42 Ja (C) · KN-43 bis KN-48 Ja (C) · KN-49 Ja (C) · KN-50, KN-51 Ja (B) · KN-52 Ja (C, „Sicher? Nochmal“) · KN-53 Ja (B)
+- KN-54 Ja (C) · KN-55, KN-56 beim Nutzer (N-15, N-14) · KN-57, KN-58 Ja (B) · KN-59, KN-60 Ja (C) · KN-61, KN-62 beim Nutzer (N-15: Nähe-Knöpfe fehlen auf meinen Bildern)
+
+## Katalog 03 Symbole (vollständig)
+- SY-01 Nein (M-0031) · SY-02 Ja (C) · SY-03 Nein (M-0282) · SY-04 bis SY-13 Ja (C, Prüftafel mit 26 Symbolen in 48 und 24 Pixeln, hell und dunkel) · SY-14 Ja (C) · SY-15 Nein (M-0283) · SY-16 Nein (M-0284)
+- SY-17 Nein (M-0033) · SY-18 Ja (B) · SY-19 Nein (M-0286) · SY-20 Nein (M-0289) · SY-21 Nein (M-0285) · SY-22 Nein (M-0033) · SY-23, SY-24 Ja (C) · SY-25 Ja (B, Schloss) · SY-26 Nein (M-0262)
+- SY-27 Ja (B) · SY-28 Nein (M-0284) · SY-29 Ja (C) · SY-30 Nein (M-0031) · SY-31 Ja (B) · SY-32 Nein (M-0181) · SY-33 trifft nicht zu (Symbole werden gezeichnet, nichts lädt) · SY-34 Ja (D, im Code gezeichnet)

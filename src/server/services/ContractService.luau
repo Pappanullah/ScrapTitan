@@ -236,7 +236,7 @@ function ContractService.init(): ()
 			if entry.progress < def.target then
 				PlayerDataService.sendToast(
 					player,
-					"Auftrag noch nicht abgeschlossen!",
+					"Noch nicht geschafft. Füll erst den Balken!",
 					Color3.fromRGB(255, 195, 85)
 				)
 				return false

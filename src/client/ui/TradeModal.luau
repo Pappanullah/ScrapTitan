@@ -298,7 +298,7 @@ function TradeModal.create(parent: Instance)
 				_addButton(
 					panel,
 					"ResetCashBtn",
-					"Cash Reset",
+					"Geld Reset",
 					UDim2.fromOffset(110, 34),
 					UDim2.fromOffset(220, 130),
 					UiTheme.COLORS.BG_GLASS,

@@ -1357,13 +1357,13 @@ function DockService.init(): ()
 		if session.shieldVoluntaryOff then
 			PlayerDataService.sendToast(
 				player,
-				"OVERCHARGE AKTIV (2× Sockel-Cash)! Schild AUS!",
+				"OVERCHARGE AKTIV (2× Sockel-Geld)! Schild AUS!",
 				Color3.fromRGB(255, 215, 50)
 			)
 		else
 			PlayerDataService.sendToast(
 				player,
-				"Dock-Schild wieder AKTIV (1× Cash).",
+				"Dock-Schild wieder AKTIV (1× Geld).",
 				Color3.fromRGB(80, 230, 255)
 			)
 		end

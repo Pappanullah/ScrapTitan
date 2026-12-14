@@ -79,7 +79,7 @@ function QuestService.init(): ()
 		if progress < def.target then
 			PlayerDataService.sendToast(
 				player,
-				"Quest noch nicht abgeschlossen!",
+				"Noch nicht geschafft. Füll erst den Balken!",
 				Color3.fromRGB(255, 195, 85)
 			)
 			return

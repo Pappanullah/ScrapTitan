@@ -191,12 +191,12 @@ local function _executeAtomicSwap(trade: TradeSession): ()
 	else
 		PlayerDataService.sendToast(
 			p1,
-			"Trade fehlgeschlagen (Cash/Items geändert).",
+			"Trade fehlgeschlagen (Geld/Items geändert).",
 			Color3.fromRGB(255, 95, 95)
 		)
 		PlayerDataService.sendToast(
 			p2,
-			"Trade fehlgeschlagen (Cash/Items geändert).",
+			"Trade fehlgeschlagen (Geld/Items geändert).",
 			Color3.fromRGB(255, 95, 95)
 		)
 	end

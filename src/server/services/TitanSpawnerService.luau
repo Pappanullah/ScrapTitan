@@ -50,7 +50,7 @@ local TITAN_MUTATORS: { TitanMutatorDef } = {
 	{
 		id = "HOCHDRUCK",
 		displayName = "HOCHDRUCK",
-		badgeText = "⚡ HOCHDRUCK (+25% Cash, schnelle Geysire)",
+		badgeText = "⚡ HOCHDRUCK (+25% Geld, schnelle Geysire)",
 		accentColor = Color3.fromRGB(70, 235, 255),
 		cashBonusPct = 25,
 		luckBonusPct = 10,
@@ -66,7 +66,7 @@ local TITAN_MUTATORS: { TitanMutatorDef } = {
 	{
 		id = "UEBERLADEN",
 		displayName = "ÜBERLADEN",
-		badgeText = "⚡ ÜBERLADEN (Overload ab 55%, +30% Cash)",
+		badgeText = "⚡ ÜBERLADEN (Overload ab 55%, +30% Geld)",
 		accentColor = Color3.fromRGB(255, 95, 45),
 		cashBonusPct = 30,
 		luckBonusPct = 20,
@@ -74,7 +74,7 @@ local TITAN_MUTATORS: { TitanMutatorDef } = {
 	{
 		id = "GOLDRAUSCH",
 		displayName = "GOLDRAUSCH",
-		badgeText = "◆ GOLDRAUSCH (+40% Cash, +25% Luck)",
+		badgeText = "◆ GOLDRAUSCH (+40% Geld, +25% Luck)",
 		accentColor = Color3.fromRGB(255, 215, 65),
 		cashBonusPct = 40,
 		luckBonusPct = 25,

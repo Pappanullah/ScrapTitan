@@ -14,7 +14,7 @@ local DockSkinConfig = {}
 DockSkinConfig.LIST = table.freeze({
 	table.freeze({
 		id = "IndustrialDefault",
-		name = "Industrial Standard",
+		name = "Standard",
 		cost = 0,
 		platformColor = Color3.fromRGB(78, 84, 94),
 		craneColor = Color3.fromRGB(212, 155, 75),
@@ -22,7 +22,7 @@ DockSkinConfig.LIST = table.freeze({
 	}),
 	table.freeze({
 		id = "CyberCyan",
-		name = "Cyber Cyan",
+		name = "Eisblau",
 		cost = 1500,
 		platformColor = Color3.fromRGB(24, 42, 58),
 		craneColor = Color3.fromRGB(0, 210, 255),
@@ -30,7 +30,7 @@ DockSkinConfig.LIST = table.freeze({
 	}),
 	table.freeze({
 		id = "MoltenGold",
-		name = "Molten Gold",
+		name = "Gold",
 		cost = 4000,
 		platformColor = Color3.fromRGB(48, 38, 22),
 		craneColor = Color3.fromRGB(255, 195, 50),
@@ -38,7 +38,7 @@ DockSkinConfig.LIST = table.freeze({
 	}),
 	table.freeze({
 		id = "RadioactiveToxic",
-		name = "Radioactive Toxic",
+		name = "Giftgrün",
 		cost = 7500,
 		platformColor = Color3.fromRGB(26, 46, 30),
 		craneColor = Color3.fromRGB(85, 255, 110),
@@ -46,7 +46,7 @@ DockSkinConfig.LIST = table.freeze({
 	}),
 	table.freeze({
 		id = "AbyssalVoid",
-		name = "Abyssal Void",
+		name = "Lila",
 		cost = 15000,
 		platformColor = Color3.fromRGB(28, 20, 44),
 		craneColor = Color3.fromRGB(185, 70, 255),

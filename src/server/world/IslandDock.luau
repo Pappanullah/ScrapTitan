@@ -441,7 +441,7 @@ local function _updateTexts(folder: Instance, info: DockInfo): ()
 	if not board or not info.ownerName then
 		return
 	end
-	local text = "$ " .. _short(info.cash)
+	local text = "$" .. _short(info.cash)
 	if info.passivePerSec > 0 then
 		text ..= "   +$" .. _short(math.max(1, info.passivePerSec)) .. "/s"
 	end

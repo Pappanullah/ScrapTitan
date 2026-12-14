@@ -338,7 +338,7 @@ function QuestAndCodesModal.create(parent: Instance)
 			local friendBtn = UiTheme.createTacticalButton(
 				content,
 				"InviteFriendBtn",
-				string.format("⚡ FREUND EINLADEN (Aktiver Bonus: +%d%% Cash)", bonusPct),
+				string.format("⚡ FREUND EINLADEN (Aktiver Bonus: +%d%% Geld)", bonusPct),
 				UiTheme.COLORS.ACCENT_CYAN,
 				UiTheme.COLORS.BG_VOID,
 				UDim2.new(1, 0, 0, 46),

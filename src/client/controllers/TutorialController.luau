@@ -536,6 +536,8 @@ function TutorialController.init(): ()
 
 		_bannerFrame.Visible = true
 		if pylonPos then
+			-- nach der Anleitung sagt es schon die Meldung oben: unten nur noch der Pfeil
+			_bannerFrame.Visible = step < 4
 			local goal = "◆ SCHNEIDE DIE KRISTALLE!"
 			_setBeamEnabled(true, pylonPos, Color3.fromRGB(190, 110, 255), "◆ KRISTALL")
 			if _stepLabel.Text ~= goal then

@@ -481,7 +481,7 @@ function NpcHubService.init(): ()
 			objectText = "Vex — Fusions-Techniker",
 			lines = {
 				"3 gleiche Kerne? Ab in den Reaktor zur Fusion!",
-				"Overcharge bringt 2× Cash — aber pass auf Diebe auf.",
+				"Overcharge bringt 2× Geld — aber pass auf Diebe auf.",
 				"Der Tiefsee-Riese weckt sofort den Wächter...",
 			},
 		},

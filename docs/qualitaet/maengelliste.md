@@ -260,16 +260,16 @@ Beweisstufen A–E siehe Skill. Nummern werden nie neu vergeben.
 | M-0258 | KN-12 | Handy, alle Knöpfe | Beim Drücken wird der Knopf größer statt einzusinken („drüber“ überschreibt „gedrückt“) -> **sinkt ein** | M | behoben | C, Maus im Handy-Format: Größe 0,93 beim Halten, Runde 15 |
 | M-0259 | TX-02 | Meldungen | „Zu wenig Cash“ mischt Englisch in deutsche Sätze -> **„Nicht genug Geld“** | M | behoben | B, Fenster Stil, Runde 15 |
 | M-0260 | KN-02 | Aufgaben Handy | „Abholen!“ nur 44 hoch -> **mindestens 48** | M | behoben | B, Handy-Simulation: 49,9 gemessen |
-| M-0261 | KN-03 | Aufgaben, Reiter | Nur 4 Pixel Abstand zwischen den Reitern -> **mindestens 8** | K | offen | B, Handy-Simulation |
+| M-0261 | KN-03 | Aufgaben, Reiter | Nur 4 Pixel Abstand zwischen den Reitern -> **mindestens 8** | K | behoben | B, Handy-Simulation: Abstand gut 8 Pixel, Runde 15 |
 | M-0262 | KN-17 | Menüs | Neu dazugekommene Dinge haben kein „neu“-Zeichen -> **Punkt oder Wort** | K | offen | B, Handy-Simulation |
 | M-0263 | KN-18 | Kaufknöpfe | Nach dem Druck kein „wartet“-Zustand -> **kurz abgedunkelt** | K | offen | D, ShopWindow.luau |
-| M-0264 | KN-30 | Geschenk | Langer Satz im Knopf (5 Wörter) sieht drückbar aus -> **als Textzeile** | K | offen | B, hd_1080 |
-| M-0265 | KN-32 | Sammlung Handy | Namen nur 13,4 Pixel -> **mindestens 14** | K | gebaut-ungeprüft | D, Schrift 15 -> 16 |
+| M-0264 | KN-30 | Geschenk | Langer Satz im Knopf (5 Wörter) sieht drückbar aus -> **als Textzeile** | K | behoben | B, Geschenk-Fenster: Wartezeit ist Text, Runde 15 |
+| M-0265 | KN-32 | Sammlung Handy | Namen nur 13,4 Pixel -> **mindestens 14** | K | behoben | C, Messskript: kein Kartentext mehr unter 14 Pixel, Runde 15 |
 | M-0266 | TX-03 | Titan-Kampf | „PHASE 2 // OVERCHARGE SURGE!“ auf Englisch -> **deutsch** | M | gebaut-ungeprüft | D, BossPhaseConfig |
-| M-0267 | TX-19 | Dock-Schild | „$ 10 Mio.“, im HUD „$10,0 Mio.“ -> **gleiche Schreibweise** | K | offen | C, Schild im Spiel |
-| M-0268 | TX-28 | Dock-Schild | Zweites Namensschild steckt halb hinter dem großen Schild -> **nur eines oder höher** | K | offen | C, Kamera vor Dock 1 |
-| M-0269 | TX-19 | Meldungen | Geld heißt mal „Geld“, mal „Cash“ -> **überall „Geld“** | K | offen | D, Suche über alle Texte |
-| M-0270 | TX-21 | Meldungen | „Nicht genug Geld“ und „Quest noch nicht abgeschlossen“ sagen nicht, was man tun soll -> **ein Tipp dazu** | K | offen | C, Stil-Fenster |
+| M-0267 | TX-19 | Dock-Schild | „$ 10 Mio.“, im HUD „$10,0 Mio.“ -> **gleiche Schreibweise** | K | behoben | B, Schild und Anzeige „$15,1 Mio.“, Runde 15 |
+| M-0268 | TX-28 | Dock-Schild | Zweites Namensschild steckt halb hinter dem großen Schild -> **nur eines oder höher** | K | behoben | B, Kamera vor Dock 1: nur noch ein Schild, Runde 15 |
+| M-0269 | TX-19 | Meldungen | Geld heißt mal „Geld“, mal „Cash“ -> **überall „Geld“** | K | gebaut-ungeprüft | D, alle Texte per Skript geändert; Meldungen nicht ausgelöst |
+| M-0270 | TX-21 | Meldungen | „Nicht genug Geld“ und „Quest noch nicht abgeschlossen“ sagen nicht, was man tun soll -> **ein Tipp dazu** | K | behoben | B, Talente: „Keine Talent-Punkte. Besiege einen Titan!“, Runde 15 |
 | M-0271 | TX-14 | Meldungen | 6 Meldungen und 9 Banner hatten mehr als 8 Wörter, teils Englisch -> **kurz und deutsch** | M | gebaut-ungeprüft | C für die Zählung per Skript; im Spiel noch nicht ausgelöst |
 | M-0272 | TX-13 | Meldungen | Jede Meldung stand nur 2,5 s, egal wie lang -> **halbe Sekunde je Wort, höchstens 4** | M | behoben | C, gemessen 2,49 s bei 5 Wörtern, Runde 15 |
 | M-0273 | ST-16 | Speichern | Stand mit falschen Feldarten wird bereinigt und zurückgeschrieben -> **Original vorher sichern** (Roblox behält alte Versionen) | K | offen | C, Lade-Funktion direkt aufgerufen |
@@ -279,4 +279,13 @@ Beweisstufen A–E siehe Skill. Nummern werden nie neu vergeben.
 | M-0277 | FE | Shop am Handy | Meldung liegt über den Werten im Shop -> **bei offenem Fenster nach oben** | M | gebaut-ungeprüft | C: Meldung, dann Shop geöffnet, Meldung rückt nach oben |
 | M-0278 | ST-29 | Beute | Herumliegende Beute schiebt die Figur weg, nach dem Aufwachen 3× unter der Insel gemessen -> **Beute ist für Figuren durchlässig** | B | gebaut-ungeprüft | C: 10 Tode mit 32 Beuteteilen, jedes Mal am Start |
 | M-0279 | SG | Startplatz | Große Beute-Klötze füllen beim Aufwachen das Bild -> **kleiner oder weiter weg** | M | offen | C, Handy-Simulation |
-| M-0280 | SG | Titan-Schild | Derselbe Hinweis steht zweimal (oben und unten) -> **nur einmal** | K | offen | C, PC-Ansicht |
+| M-0280 | SG | Titan-Schild | Derselbe Hinweis steht zweimal (oben und unten) -> **nur einmal** | K | gebaut-ungeprüft | C, Schild per Testskript: unten kein zweiter Hinweis mehr |
+| M-0281 | TX-19 | Stil | Meldung nannte die Farbe „Molten Gold“, die Karte „Gold“ -> **gleicher deutscher Name** | K | gebaut-ungeprüft | C für das Finden; neue Meldung noch nicht ausgelöst |
+| M-0282 | SY-03 | Symbole | Säge ist bei 24 Pixeln nur ein grauer Knäuel -> **weniger Zacken, dickere Form** | K | offen | C, Symbol-Prüftafel |
+| M-0283 | SY-15 | Talente | Magnet-Bild für Tarnzeit, Schuh für Kern-Tempo, Säge für Schmiede und Stärke -> **je eigenes Bild** | M | offen | D, ShopIcons |
+| M-0284 | SY-16 | Talente | Zwei Krabben unterscheiden sich nur in der Farbe und passen nicht zum Wort -> **eigene Formen** | M | offen | C, Symbol-Prüftafel |
+| M-0285 | SY-21 | Beute | Beutearten haben kein eigenes Zeichen -> **kleines Bild je Art in der Meldung** | K | offen | B, Einsammel-Meldung |
+| M-0286 | SY-19 | Sammlung | Acht Fangarme zeigen dasselbe Bild -> **Nummer oder Farbe ins Bild** | M | offen | C, Sammlung |
+| M-0287 | KN-32 | Stil, Titel | Bedingung unter der Titelkarte nur 12,9 Pixel -> **mindestens 14** | K | behoben | B, Handy-Simulation, Runde 15 |
+| M-0288 | TX-19 | Stil, Titel | „6+ Skills freischalten“, das Fenster heißt „Talente“ -> **gleiches Wort** | K | behoben | B, „6+ Talente holen“, Runde 15 |
+| M-0289 | SY-20 | Gebiete | Hafen und Gießerei haben nur Schrift mit Zahnrad-Zeichen -> **eigenes Bild je Gebiet** | M | offen | C, Schilder ausgelesen |

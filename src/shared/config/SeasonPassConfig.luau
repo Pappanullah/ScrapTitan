@@ -63,7 +63,7 @@ for t = 1, SeasonPassConfig.MAX_TIER do
 			tier = t,
 			kind = "Cash",
 			amount = cash,
-			title = string.format("$%d Cash", cash),
+			title = string.format("$%d", cash),
 			color = Color3.fromRGB(105, 235, 145),
 		}
 	end

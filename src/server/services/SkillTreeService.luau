@@ -59,7 +59,7 @@ function SkillTreeService.init(): ()
 		if sp < node.cost then
 			PlayerDataService.sendToast(
 				player,
-				"Nicht genug Talent-Punkte!",
+				"Keine Talent-Punkte. Besiege einen Titan!",
 				Color3.fromRGB(255, 110, 110)
 			)
 			return

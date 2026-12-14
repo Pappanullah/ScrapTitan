@@ -144,7 +144,7 @@ local function _handleClaim(player: Player): ()
 	PlayerDataService.sync(player)
 	PlayerDataService.sendToast(
 		player,
-		string.format("◆ %s: +$%d Cash erhalten!", deal.title, deal.cashBonus),
+		string.format("◆ %s: +$%d erhalten!", deal.title, deal.cashBonus),
 		TEAL_COLOR
 	)
 

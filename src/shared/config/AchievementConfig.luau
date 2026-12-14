@@ -52,7 +52,7 @@ AchievementConfig.LIST = {
 	{
 		id = "SkillMaster",
 		name = "Meister-Architekt",
-		desc = "6+ Skills freischalten",
+		desc = "6+ Talente holen",
 		titleReward = "<ARCHITEKT>",
 		cashReward = 1500,
 		spReward = 1,

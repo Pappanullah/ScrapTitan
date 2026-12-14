@@ -13,3 +13,7 @@
 | N-10 | Mit Ton: Macht jedes Fenster beim Öffnen und Schließen ein Geräusch? (FE-34) | offen | |
 | N-11 | Handy auf Englisch stellen und das Spiel starten: Ist alles englisch? (TX-33) | offen | |
 | N-12 | Nach dem Veröffentlichen: während eines Robux-Kaufs das Spiel verlassen, neu rein: Ist die Ware da und nur einmal? (ST-35) | offen |  |
+| N-13 | Mit Ton: Macht jeder Knopf beim Drücken ein Geräusch, auch wenn er ablehnt? (KN-24) | offen |  |
+| N-14 | Falls du einen Controller hast: Kommst du an jeden Knopf, und sieht man die Auswahl? (KN-56) | offen |  |
+| N-15 | Am Handy: Trifft der Daumen alle Knöpfe? Ist an deinem Dock nur ein Knopf zum Drücken zu sehen und groß genug? (KN-55, KN-61, KN-62) | offen |  |
+| N-16 | Nach dem Veröffentlichen: Öffnet „Freunde“ das Einladen-Fenster? (KN-26) | offen |  |

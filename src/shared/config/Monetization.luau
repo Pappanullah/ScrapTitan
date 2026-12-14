@@ -31,7 +31,7 @@ Monetization.GAMEPASSES = table.freeze({
 	VIP = table.freeze({
 		key = "VIP",
 		id = 0,
-		displayName = "VIP / Founder (+20% Cash)",
+		displayName = "VIP / Founder (+20% Geld)",
 		priceRobux = 299,
 	}),
 	DoubleCarrySpeed = table.freeze({

@@ -37,14 +37,14 @@ RelicConfig.TYPES = table.freeze({
 		name = "Säure-Schild",
 		perkType = "cashMult",
 		baseValue = 0.08,
-		descFormat = "+%d%% Cash-Multi",
+		descFormat = "+%d%% Geld-Multi",
 	}),
 	AbyssalLinse = table.freeze({
 		id = "AbyssalLinse",
 		name = "Abyssal-Linse",
 		perkType = "passiveMult",
 		baseValue = 0.10,
-		descFormat = "+%d%% Passiv-Cash",
+		descFormat = "+%d%% Passiv-Geld",
 	}),
 }) :: { [RelicId]: RelicDef }
 

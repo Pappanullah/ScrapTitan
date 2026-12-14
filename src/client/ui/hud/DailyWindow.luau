@@ -81,6 +81,10 @@ function DailyWindow.create(parent: Instance, openCrate: () -> ())
 	spin.Size = UDim2.new(0.5, -8, 0, 58)
 	spin.Activated:Connect(openCrate)
 
+	-- Wartezeit ist Text, kein Knopf: ein Satz im Knopf sieht drueckbar aus
+	local waiting = WindowKit.label(body, "", 20, 0, 58)
+	waiting.Position = claim.Position
+
 	local latest: Remotes.PlayerStatePayload? = nil
 	local function render(): ()
 		local state = latest
@@ -108,10 +112,11 @@ function DailyWindow.create(parent: Instance, openCrate: () -> ())
 		spin.Visible = spins > 0
 		spin.Text = string.format("Kiste öffnen (%d)", spins)
 		claim.Size = if spins > 0 then UDim2.new(0.5, -8, 0, 58) else UDim2.new(1, -8, 0, 58)
-		claim.Text = if canClaim then "Abholen!" else _untilNext()
-		claim.BackgroundColor3 = if canClaim
-			then UiTheme.COLORS.ACCENT_SUCCESS
-			else UiTheme.COLORS.BG_ELEVATED
+		claim.Text = "Abholen!"
+		claim.Visible = canClaim
+		waiting.Text = _untilNext()
+		waiting.Size = claim.Size
+		waiting.Visible = not canClaim
 	end
 
 	return {

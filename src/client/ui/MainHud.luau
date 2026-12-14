@@ -2887,7 +2887,7 @@ function MainHud.init(
 	contractsHeaderInfo.TextSize = 11
 	contractsHeaderInfo.TextXAlignment = Enum.TextXAlignment.Left
 	contractsHeaderInfo.TextColor3 = UiTheme.COLORS.TEXT_DIM
-	contractsHeaderInfo.Text = "◆ Wöchentliche Bazaar-Aufträge — Cash & exklusive Titel"
+	contractsHeaderInfo.Text = "◆ Wöchentliche Bazaar-Aufträge — Geld & exklusive Titel"
 	contractsHeaderInfo.TextTruncate = Enum.TextTruncate.AtEnd
 	contractsHeaderInfo.ZIndex = 34
 	contractsHeaderInfo.Parent = contractsStatusHeader
@@ -3018,7 +3018,7 @@ function MainHud.init(
 			contractsHeaderInfo.Text = string.format("◆ %s", payload.resetLabel)
 		else
 			contractsHeaderInfo.Text =
-				"◆ Wöchentliche Bazaar-Aufträge — Cash & exklusive Titel"
+				"◆ Wöchentliche Bazaar-Aufträge — Geld & exklusive Titel"
 		end
 
 		local anyClaimable = false
@@ -6497,7 +6497,7 @@ function MainHud.init(
 			if not string.find(baseLabel, "%", 1, true) and (cashBonus > 0 or luckBonus > 0) then
 				local parts: { string } = {}
 				if cashBonus > 0 then
-					table.insert(parts, string.format("+%d%% Cash", cashBonus))
+					table.insert(parts, string.format("+%d%% Geld", cashBonus))
 				end
 				if luckBonus > 0 then
 					table.insert(parts, string.format("+%d%% Luck", luckBonus))

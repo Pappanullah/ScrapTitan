@@ -2931,7 +2931,7 @@ local function _buildBlackMarketHub(arena: Folder): ()
 		if not PlayerDataService.spendCash(player, cost) then
 			PlayerDataService.sendToast(
 				player,
-				string.format("Nicht genug Geld ($%d nötig)!", cost),
+				string.format("Du brauchst $%d. Verkauf mehr Schrott!", cost),
 				Color3.fromRGB(255, 95, 95)
 			)
 			return
@@ -3119,7 +3119,7 @@ local function _buildBlackMarketHub(arena: Folder): ()
 		if not PlayerDataService.spendCash(player, cost) then
 			PlayerDataService.sendToast(
 				player,
-				string.format("Nicht genug Geld ($%d nötig)!", cost),
+				string.format("Du brauchst $%d. Verkauf mehr Schrott!", cost),
 				Color3.fromRGB(255, 95, 95)
 			)
 			return
@@ -3357,7 +3357,7 @@ local function _buildBlackMarketHub(arena: Folder): ()
 		if not PlayerDataService.spendCash(player, 400) then
 			PlayerDataService.sendToast(
 				player,
-				"Nicht genug Geld ($400 nötig)!",
+				"Du brauchst $400. Verkauf mehr Schrott!",
 				Color3.fromRGB(255, 95, 95)
 			)
 			return

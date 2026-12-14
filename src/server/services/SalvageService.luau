@@ -318,7 +318,7 @@ function SalvageService.resetMonumentPrestigeBuff(): ()
 			if SalvageService.isMonumentBuffActive() then
 				PlayerDataService.sendToast(
 					player,
-					"★ Monument-Prestige-Segen bereits aktiv (+15% Cash & +10% Salvage-Speed)!",
+					"★ Monument-Prestige-Segen bereits aktiv (+15% Geld & +10% Salvage-Speed)!",
 					Color3.fromRGB(255, 215, 75)
 				)
 				return
@@ -798,7 +798,7 @@ function SalvageService.init(): ()
 			if SalvageService.isMonumentBuffActive() then
 				PlayerDataService.sendToast(
 					player,
-					"★ Monument-Prestige-Segen bereits aktiv (+15% Cash & +10% Salvage-Speed)!",
+					"★ Monument-Prestige-Segen bereits aktiv (+15% Geld & +10% Salvage-Speed)!",
 					Color3.fromRGB(255, 215, 75)
 				)
 				return

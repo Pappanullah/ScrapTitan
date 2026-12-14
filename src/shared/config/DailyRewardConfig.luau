@@ -19,7 +19,7 @@ DailyRewardConfig.DAYS = {
 		kind = "Cash",
 		amount = 150,
 		title = "$150",
-		subtitle = "Starter-Cash",
+		subtitle = "Start-Geld",
 		color = Color3.fromRGB(110, 235, 145),
 	},
 	{
@@ -67,7 +67,7 @@ DailyRewardConfig.DAYS = {
 		kind = "Core",
 		amount = 18,
 		title = "[ÜBERLADEN] Streak-Kern",
-		subtitle = "+$18/s Passiv-Cash!",
+		subtitle = "+$18/s Passiv-Geld!",
 		color = Color3.fromRGB(0, 240, 255),
 	},
 } :: { DailyRewardDef }

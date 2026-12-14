@@ -75,9 +75,12 @@ end
 local function _shortNumber(value: number): string
 	local function withComma(n: number, suffix: string): string
 		local text = string.format("%.1f", math.floor(n * 10) / 10)
-		return (string.gsub(text, "%.", ",")) .. suffix
+		-- wie auf Schildern und Preisen: "10 Mio.", nicht "10,0 Mio."
+		return (string.gsub(string.gsub(text, "%.0$", ""), "%.", ",")) .. suffix
 	end
-	if value >= 1e6 then
+	if value >= 1e9 then
+		return withComma(value / 1e9, " Mrd.")
+	elseif value >= 1e6 then
 		return withComma(value / 1e6, " Mio.")
 	elseif value >= 1e4 then
 		return withComma(value / 1e3, " Tsd.")

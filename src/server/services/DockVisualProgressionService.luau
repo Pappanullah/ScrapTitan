@@ -6,6 +6,7 @@ local Workspace = game:GetService("Workspace")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local AssetRegistry = require(Shared:WaitForChild("config"):WaitForChild("AssetRegistry"))
+local FeatureFlags = require(Shared:WaitForChild("config"):WaitForChild("FeatureFlags"))
 local TitanConfig = require(Shared:WaitForChild("config"):WaitForChild("TitanConfig"))
 local Remotes = require(Shared:WaitForChild("network"):WaitForChild("Remotes"))
 
@@ -739,6 +740,8 @@ local function _buildTier4ApexOverlord(
 	bb.AlwaysOnTop = false
 	bb.MaxDistance = 320
 	bb.LightInfluence = 0
+	-- auf der Insel traegt schon das grosse Schild den Namen; dahinter doppelt wirkt kaputt
+	bb.Enabled = not FeatureFlags.NEW_ISLAND
 	bb.Parent = anchor
 
 	local pill = Instance.new("Frame")

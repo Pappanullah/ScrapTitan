@@ -21,3 +21,5 @@ Mehr als 10 offene Punkte = Sperre: nichts Neues bauen.
 | U-19 | Todes-Hinweis und Aufgaben-Meldung (M-0183, M-0194) | C | per Testskript hingestellt oder getötet | normal spielen bis Angriff |
 | U-20 | Beute schiebt die Figur nicht mehr (M-0278) | C | Tod per Testskript | normal spielen, mit voller Tasche sterben |
 | U-21 | Meldung weicht Fenster und Sieg-Tafel aus (M-0276, M-0277) | C | per Testbefehl ausgelöst | nach echtem Titan-Sieg ansehen |
+| U-22 | „Geld“ statt „Cash“ in allen Meldungen (M-0269) | D | Meldungen nicht ausgelöst | Ereignisse im Spiel auslösen |
+| U-23 | Schild-Hinweis nur noch einmal (M-0280), neue Farb-Meldung (M-0281) | C | per Testskript | im normalen Kampf und beim Farbkauf ansehen |

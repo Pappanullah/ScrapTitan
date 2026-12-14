@@ -100,7 +100,7 @@ function RebirthService.init(): ()
 		if not PlayerDataService.spendCash(player, cost) then
 			PlayerDataService.sendToast(
 				player,
-				string.format("Rebirth benoetigt $%d Cash!", cost),
+				string.format("Rebirth braucht $%d!", cost),
 				Color3.fromRGB(255, 110, 110)
 			)
 			return
@@ -131,7 +131,7 @@ function RebirthService.init(): ()
 		local rankLabel = SkillTreeConfig.getRankLabel(nextRebirth)
 		PlayerDataService.sendToast(
 			player,
-			string.format("REBIRTH %s! +35%% Cash-Multi & +2 Talent-Punkte!", rankLabel),
+			string.format("REBIRTH %s! +35%% Geld-Multi & +2 Talent-Punkte!", rankLabel),
 			Color3.fromRGB(255, 215, 70)
 		)
 	end)

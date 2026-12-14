@@ -80,7 +80,7 @@ function DockSkinService.init(): ()
 				if not PlayerDataService.spendCash(player, def.cost) then
 					PlayerDataService.sendToast(
 						player,
-						string.format("Nicht genug Geld ($%d nötig)!", def.cost),
+						string.format("Du brauchst $%d. Verkauf mehr Schrott!", def.cost),
 						Color3.fromRGB(255, 100, 100)
 					)
 					return
@@ -95,7 +95,7 @@ function DockSkinService.init(): ()
 			PlayerDataService.sync(player)
 			PlayerDataService.sendToast(
 				player,
-				string.format("Dock-Skin ausgerüstet: %s!", def.name),
+				string.format("Dock-Farbe an: %s!", def.name),
 				def.accentColor
 			)
 		end)

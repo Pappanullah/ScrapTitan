@@ -43,7 +43,7 @@ function RelicService.init(): ()
 		if not PlayerDataService.spendCash(player, RelicConfig.CRAFT_COST) then
 			PlayerDataService.sendToast(
 				player,
-				string.format("Nicht genug Geld ($%d nötig)!", RelicConfig.CRAFT_COST),
+				string.format("Du brauchst $%d. Verkauf mehr Schrott!", RelicConfig.CRAFT_COST),
 				Color3.fromRGB(255, 100, 100)
 			)
 			return

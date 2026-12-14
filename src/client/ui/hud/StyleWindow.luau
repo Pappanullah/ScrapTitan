@@ -71,7 +71,7 @@ function StyleWindow.create(parent: Instance)
 		card.Size = UDim2.new(0.25, -8, 0.5, -6)
 		WindowKit.outline(card)
 		WindowKit.label(card, def.name, 17, 4, 20).TextColor3 = def.color
-		WindowKit.label(card, def.desc, 14, 24, 32)
+		WindowKit.label(card, def.desc, 17, 24, 32) -- 14 war am Handy unter 13 Pixel
 		local button = WindowKit.button(card, "", UiTheme.COLORS.BG_ELEVATED)
 		button.Position = UDim2.new(0, 6, 1, -52)
 		button.Size = UDim2.new(1, -12, 0, 48)
