@@ -15,7 +15,8 @@ local PopupQueue = require(script.Parent:WaitForChild("PopupQueue"))
 
 local AnnounceBanner = {}
 
-local SECONDS = 3.5
+-- acht Woerter brauchen 4 Sekunden zum Lesen
+local SECONDS = 4
 -- Zeilen der Hauptanzeige, die oben in der Mitte stehen koennen
 local HUD_PILLS = { "TitanShieldPill", "WorldEventPill", "BossWarnPill" }
 

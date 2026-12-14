@@ -431,13 +431,13 @@ local function _setMagneticSurgeState(state: "Idle" | "Charging" | "Surge"): ()
 	end
 	if state == "Charging" then
 		local feedPayload: Remotes.ActionFeedPayload = {
-			text = "⚡ MAGNETIC SURGE — SPULEN LADEN AUF (2.5s)! Ab in die Luft!",
+			text = "⚡ MAGNET-WELLE kommt! Spring!",
 			color = Color3.fromRGB(255, 185, 55),
 		}
 		Remotes.get("ActionFeed"):FireAllClients(feedPayload)
 	elseif state == "Surge" then
 		local feedPayload: Remotes.ActionFeedPayload = {
-			text = "⚡ MAGNETIC SURGE AKTIV (4.0s) — +20% MAGNET-OVERCHARGE IN DER LUFT!",
+			text = "⚡ MAGNET-WELLE! In der Luft +20%!",
 			color = Color3.fromRGB(95, 235, 255),
 		}
 		Remotes.get("ActionFeed"):FireAllClients(feedPayload)

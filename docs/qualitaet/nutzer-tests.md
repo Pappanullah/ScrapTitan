@@ -11,3 +11,4 @@
 | N-08 | Falls du einen sehr breiten Bildschirm hast: Passen Shop und Mehr ganz ins Bild? (FE-20) | offen | |
 | N-09 | Am Handy: Ruckelt es, wenn ein Fenster aufgeht? (FE-33) | offen | |
 | N-10 | Mit Ton: Macht jedes Fenster beim Öffnen und Schließen ein Geräusch? (FE-34) | offen | |
+| N-11 | Handy auf Englisch stellen und das Spiel starten: Ist alles englisch? (TX-33) | offen | |

@@ -102,7 +102,7 @@ local function _fuse3Cores(player: Player): boolean
 
 	PlayerDataService.sendToast(
 		player,
-		"Du brauchst 3 getragene Kerne derselben Stufe zum Fusionieren!",
+		"Trage 3 gleiche Kerne zum Verschmelzen!",
 		Color3.fromRGB(255, 195, 85)
 	)
 	return false

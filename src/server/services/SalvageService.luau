@@ -444,7 +444,7 @@ function SalvageService.triggerSynergyOverdrive(reason: string): boolean
 
 	Remotes.get("ActionFeed"):FireAllClients({
 		text = string.format(
-			"⚡ SALVAGE LINK 2.0! SYNERGY OVERDRIVE (%s) — +25%% SCHADEN & +15%% CASH (%.0fs)!",
+			"⚡ TEAM-LINK (%s): mehr Schaden, mehr Geld! (%.0fs)",
 			reason,
 			SYNERGY_OVERDRIVE_DURATION
 		),
@@ -519,7 +519,7 @@ function SalvageService.damageTitanPartWithExecution(
 			if newPct > prevPct then
 				Remotes.get("ActionFeed"):FireAllClients({
 					text = string.format(
-						"⚡ ENDGAME WEAKPOINT! %s erhöht Core-Expose-Bonus auf +%d%% (Max +45%%)!",
+						"⚡ SCHWACHSTELLE! %s: Kern-Bonus +%d%%",
 						player.DisplayName,
 						newPct
 					),
@@ -575,7 +575,7 @@ function SalvageService.damageTitanPartWithExecution(
 			)
 			Remotes.get("ActionFeed"):FireAllClients({
 				text = string.format(
-					"⚡ STAGGER EXECUTION! %s sichert %s Kern (+35%% Schrottwert & +$%d)!",
+					"⚡ VOLLTREFFER! %s holt %s Kern (+$%d)",
 					player.DisplayName,
 					classDef.displayName,
 					cashBonus
@@ -1432,7 +1432,7 @@ function SalvageService.init(): ()
 						Remotes.get("TitanStaggerState"):FireAllClients(activePayload)
 						Remotes.get("ActionFeed"):FireAllClients({
 							text = string.format(
-								"⚡ RESONANCE STAGGER! %s zwingt den Titan 3.0s in die Knie — 1.5× SCHADEN!",
+								"⚡ %s wirft den Titan um! 1.5× Schaden",
 								triggerNames
 							),
 							color = Color3.fromRGB(85, 245, 255),

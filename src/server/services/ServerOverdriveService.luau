@@ -112,10 +112,7 @@ local function _activate(player: Player, isTest: boolean): ()
 
 	if not isTest then
 		Remotes.get("ActionFeed"):FireAllClients({
-			text = string.format(
-				"⚡ SERVER OVERDRIVE durch %s! +50%% Mutation-Luck, +25%% Cash & +2 Loot-Orbs (3 Min)!",
-				player.DisplayName
-			),
+			text = string.format("⚡ %s startet Turbo für alle! (3 Min)", player.DisplayName),
 			color = Color3.fromRGB(255, 210, 65),
 		})
 	end

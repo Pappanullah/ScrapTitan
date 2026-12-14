@@ -5655,7 +5655,9 @@ function MainHud.init(
 				UDim2.new(0.5, half, 1, math.min(-156, aerial.Position.Y.Offset - 68))
 		end
 		toastLbl.Visible = true
-		task.delay(2.5, function()
+		-- lange Meldungen bleiben laenger: halbe Sekunde je Wort, hoechstens 4
+		local _, spaces = string.gsub(text, " ", "")
+		task.delay(math.clamp((spaces + 1) * 0.5, 2.5, 4), function()
 			if toastToken == t then
 				toastLbl.Visible = false
 			end

@@ -127,7 +127,7 @@ Translations.EXACT = {
 	["Auktion beendet — kein Gebot abgegeben."] = "Auction over — no bids.",
 	["Du bist bereits Höchstbietender!"] = "You are already the highest bidder!",
 	["AUKTION VERLÄNGERT (+5s)! Going once, going twice..."] = "AUCTION EXTENDED (+5s)! Going once, going twice...",
-	["◆ BOSS RUSH ZEIT ABGELAUFEN — Nächster Rush in 60 Minuten."] = "◆ BOSS RUSH OVER — next in 60 minutes.",
+	["◆ BOSS-SERIE vorbei! Neue in 60 Minuten."] = "◆ Boss series over! Next in 60 min.",
 	["✓ BOSS RUSH SIEG — PRESTIGE BONUS AKTIV!"] = "✓ BOSS RUSH WON — PRESTIGE BONUS!",
 	["Zu schwer! Kern vor dir fallen gelassen!"] = "Too heavy! Core dropped in front of you!",
 	["■ Kern-Träger können nicht katapultiert werden!"] = "■ No catapult while carrying a core!",
@@ -138,7 +138,7 @@ Translations.EXACT = {
 	["Zerstöre 1 Overload-Hitzevent (<40%)"] = "Destroy 1 overload event (<40%)",
 	["Auftrag noch nicht abgeschlossen!"] = "Task not finished yet!",
 	["3× KERN FUSIONIERT! Stärkerer Kern erzeugt!"] = "3 CORES FUSED! Stronger core made!",
-	["Du brauchst 3 getragene Kerne derselben Stufe zum Fusionieren!"] = "You need 3 carried cores of the same level!",
+	["Trage 3 gleiche Kerne zum Verschmelzen!"] = "Carry 3 matching cores to fuse!",
 	["Trage zuerst einen Kern für den Reroll!"] = "Carry a core first to reroll!",
 	["Crew gegründet (max. 3 Spieler)!"] = "Crew started (max. 3 players)!",
 	["Crew existiert nicht mehr."] = "Crew no longer exists.",
@@ -262,8 +262,8 @@ Translations.EXACT = {
 	["Overcharge bringt 2× Cash — aber pass auf Diebe auf."] = "Overcharge gives 2× cash — watch out for thieves.",
 	["Der Tiefsee-Riese weckt sofort den Wächter..."] = "The Abyssal Colossus wakes the guard at once...",
 	["⚡ OVERLOAD-HITZEVENT ZERSTÖRT — 3× BONUS-LOOT!"] = "⚡ OVERLOAD EVENT DOWN — 3× BONUS LOOT!",
-	["⚡ MAGNETIC SURGE — SPULEN LADEN AUF (2.5s)! Ab in die Luft!"] = "⚡ MAGNETIC SURGE — COILS CHARGING (2.5s)! Jump!",
-	["⚡ MAGNETIC SURGE AKTIV (4.0s) — +20% MAGNET-OVERCHARGE IN DER LUFT!"] = "⚡ MAGNETIC SURGE (4.0s) — +20% IN THE AIR!",
+	["⚡ MAGNET-WELLE kommt! Spring!"] = "⚡ Magnet wave coming! Jump!",
+	["⚡ MAGNET-WELLE! In der Luft +20%!"] = "⚡ Magnet wave! +20% in the air!",
 	["⚡ MAGNET-IMPULS! Geh in die Luft für +20% Schaden!"] = "⚡ MAGNET PULSE! Jump for +20% damage!",
 	["REAKTOR-HITZE +25% · GEYSIRE AKTIV"] = "REACTOR HEAT +25% · GEYSERS ON",
 	["TITAN AKTIV"] = "TITAN ACTIVE",
@@ -507,6 +507,9 @@ Translations.EXACT = {
 
 -- innerhalb laengerer Zeilen ersetzt, laengste zuerst
 Translations.PARTS = {
+	{ "PHASE 1: PANZER", "PHASE 1: ARMOR" },
+	{ "PHASE 2: WUT", "PHASE 2: RAGE" },
+	{ "PHASE 3: KERN GLÜHT", "PHASE 3: CORE MELTING" },
 	{ "Fangarm", "Tentacle" },
 	{ " Zange", " Claw" },
 	{ " Haken", " Hook" },
@@ -633,6 +636,37 @@ Translations.PARTS = {
 
 -- Lua-Muster fuer Texte mit Zahlen oder Namen
 Translations.PATTERNS = {
+	{
+		"^★ BOSS%-SERIE 1/3! Mehr Geld und Tempo %((.-)%)$",
+		"★ BOSS SERIES 1/3! More cash and speed (%1)",
+	},
+	{
+		"^⚡ BOSS%-SERIE (.-)/3! %+35%% Geld, %+25%% Tempo$",
+		"⚡ BOSS SERIES %1/3! +35%% cash, +25%% speed",
+	},
+	{
+		"^★ AUFTRAG: %+%$(.-), 1 Talent%-Punkt, Titel „(.-)“!$",
+		'★ JOB: +$%1, 1 skill point, title "%2"!',
+	},
+	{ "^TEAM%-KRAFT! (.-) Spieler: (.-)× Schaden$", "TEAM POWER! %1 players: %2× damage" },
+	{ "^★ (.-) startet Doppel%-Glück! %(15 Min%)$", "★ %1 started double luck! (15 min)" },
+	{
+		"^⚡ TEAM%-LINK %((.-)%): mehr Schaden, mehr Geld! %((.-)%)$",
+		"⚡ TEAM LINK (%1): more damage, more cash! (%2)",
+	},
+	{ "^⚡ SCHWACHSTELLE! (.-): Kern%-Bonus %+(.-)%%$", "⚡ WEAKPOINT! %1: core bonus +%2%%" },
+	{
+		"^⚡ VOLLTREFFER! (.-) holt (.-) Kern %(%+%$(.-)%)$",
+		"⚡ DIRECT HIT! %1 grabs %2 core (+$%3)",
+	},
+	{
+		"^⚡ (.-) wirft den Titan um! 1%.5× Schaden$",
+		"⚡ %1 knocks the titan down! 1.5× damage",
+	},
+	{
+		"^⚡ (.-) startet Turbo für alle! %(3 Min%)$",
+		"⚡ %1 started turbo for everyone! (3 min)",
+	},
 	{ "^ERST NOCH (%d+) TEILE!$", "%1 PARTS FIRST!" },
 	{ "^SUPER! (.+)$", "GREAT! %1" },
 	{ "^SUPER (%d+)$", "GREAT %1" },

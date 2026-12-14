@@ -4,14 +4,14 @@
 
 | Vorgabe | Soll | Ist |
 |---|---|---|
-| Neue Mängel | 60 | 119 |
-| Behoben (Stufe B) | 30 | 72 |
+| Neue Mängel | 60 | 126 |
+| Behoben (Stufe B) | 30 | 73 |
 | Davon schwer/Blocker | 10 | 19 |
 | Wow oder Neubau | Neubau | 1 (Optionen-Fenster) |
 | Bereiche | 5 | 5 (Spielgefühl, Verständlichkeit, Oberfläche, Wirtschaft, Modelle) |
 | Kataloge | 6 | 1 (05); 21 zu 85 % beantwortet, noch Punkte offen |
 | Eigene Ideen | 5 | 5 |
-| Neue Aufgaben/Mängel | 50 | 119 |
+| Neue Aufgaben/Mängel | 50 | 126 |
 
 ## Neuling gespielt
 Frischer Test-Speicher, Handy-Simulation iPhone 13 (teils PC, weil die Simulation beim Neustart wegfiel), gelaufen und gedrückt wie ein Spieler.
@@ -80,12 +80,12 @@ Damit: ST-29 Ja (C), ST-32 Ja (C), ST-38 Ja (C).
 - Aufgabe 2× schnell getippt: nur einmal gebucht, Knopf zeigt „Fertig“ – C
 - Gesperrten Knopf angetippt: Erklärung erscheint – C
 
-## Katalog 06 Texte (teilweise: 23 von 34 beantwortet, zählt noch nicht als vollständig)
-
-- Nein: TX-01 (M-0189, M-0207) · TX-02 (M-0218) · TX-03 (M-0217) · TX-04 (M-0223) · TX-05 (M-0222) · TX-07 (M-0224) · TX-11 (M-0195) · TX-20 (M-0226) · TX-23 (M-0227) · TX-24 (M-0228) · TX-26 (M-0214) · TX-29 (M-0229)
-- Ja (B): TX-06, TX-08, TX-09, TX-10, TX-15, TX-16 (Optionen, Shop, Aufgaben, Geschenk, Anzeige), TX-22, TX-25, TX-31, TX-34
+## Katalog 06 Texte (vollständig: jede Nummer beantwortet, TX-33 beim Nutzer)
+- Ja (B): TX-06, TX-08, TX-09, TX-10, TX-15, TX-16, TX-22, TX-25, TX-31, TX-34
+- Ja (C): TX-12 (längste Meldung 4 s), TX-13 (halbe Sekunde je Wort), TX-14 (260 Texte per Skript, keiner über 8 Wörter), TX-17 (20×W als Name auf 7 Schildern), TX-18 (10 Mio. in Anzeige und Shop), TX-32 (30 s Schneiden, keine Wiederholung)
+- Nein: TX-01 (M-0189, M-0207) · TX-02 (M-0218) · TX-03 (M-0217, M-0266) · TX-04 (M-0223) · TX-05 (M-0222) · TX-07 (M-0224) · TX-11 (M-0195) · TX-19 (M-0267, M-0269) · TX-20 (M-0226) · TX-21 (M-0270) · TX-23 (M-0227) · TX-24 (M-0228) · TX-26 (M-0214) · TX-27 (M-0252) · TX-28 (M-0268) · TX-29 (M-0229)
 - Trifft nicht zu: TX-30 (kein freier Spielertext sichtbar)
-- ungeprüft: TX-12, TX-13, TX-32 (Dauer nicht gestoppt) · TX-14, TX-21 (nicht alle Meldungen ausgelöst) · TX-17, TX-18 (lange Namen, große Beträge nicht hergestellt) · TX-19, TX-27 · TX-28 (nicht aus allen Winkeln) · TX-33 (Geräte-Sprache nicht umstellbar)
+- Beim Nutzer: TX-33 (N-11)
 
 ## Neuer Spieler, zweiter Durchgang (Handy-Simulation, Profil per Testbefehl zurückgesetzt: C)
 Gesehen: erstes Ziel sofort sichtbar, erster Schnitt nach Hinlaufen, Verkauf, „HIER!“ am Shop, Schild-Phase mit Bodenpfeilen zu allen drei Kristallen.

@@ -265,3 +265,10 @@ Beweisstufen A–E siehe Skill. Nummern werden nie neu vergeben.
 | M-0263 | KN-18 | Kaufknöpfe | Nach dem Druck kein „wartet“-Zustand -> **kurz abgedunkelt** | K | offen | D, ShopWindow.luau |
 | M-0264 | KN-30 | Geschenk | Langer Satz im Knopf (5 Wörter) sieht drückbar aus -> **als Textzeile** | K | offen | B, hd_1080 |
 | M-0265 | KN-32 | Sammlung Handy | Namen nur 13,4 Pixel -> **mindestens 14** | K | gebaut-ungeprüft | D, Schrift 15 -> 16 |
+| M-0266 | TX-03 | Titan-Kampf | „PHASE 2 // OVERCHARGE SURGE!“ auf Englisch -> **deutsch** | M | gebaut-ungeprüft | D, BossPhaseConfig |
+| M-0267 | TX-19 | Dock-Schild | „$ 10 Mio.“, im HUD „$10,0 Mio.“ -> **gleiche Schreibweise** | K | offen | C, Schild im Spiel |
+| M-0268 | TX-28 | Dock-Schild | Zweites Namensschild steckt halb hinter dem großen Schild -> **nur eines oder höher** | K | offen | C, Kamera vor Dock 1 |
+| M-0269 | TX-19 | Meldungen | Geld heißt mal „Geld“, mal „Cash“ -> **überall „Geld“** | K | offen | D, Suche über alle Texte |
+| M-0270 | TX-21 | Meldungen | „Nicht genug Geld“ und „Quest noch nicht abgeschlossen“ sagen nicht, was man tun soll -> **ein Tipp dazu** | K | offen | C, Stil-Fenster |
+| M-0271 | TX-14 | Meldungen | 6 Meldungen und 9 Banner hatten mehr als 8 Wörter, teils Englisch -> **kurz und deutsch** | M | gebaut-ungeprüft | C für die Zählung per Skript; im Spiel noch nicht ausgelöst |
+| M-0272 | TX-13 | Meldungen | Jede Meldung stand nur 2,5 s, egal wie lang -> **halbe Sekunde je Wort, höchstens 4** | M | behoben | C, gemessen 2,49 s bei 5 Wörtern, Runde 15 |

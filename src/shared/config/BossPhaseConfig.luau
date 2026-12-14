@@ -16,7 +16,7 @@ local PHASES: { BossPhaseSpec } = table.freeze({
 	table.freeze({
 		index = 1,
 		id = "ArmoredSiege" :: BossPhaseId,
-		label = "PHASE 1 // ARMORED SIEGE",
+		label = "PHASE 1: PANZER",
 		minHpRatio = 0.65,
 		attackCooldownMult = 1.0,
 		shieldNodeHpMult = 1.0,
@@ -25,7 +25,7 @@ local PHASES: { BossPhaseSpec } = table.freeze({
 	table.freeze({
 		index = 2,
 		id = "OverchargeSurge" :: BossPhaseId,
-		label = "PHASE 2 // OVERCHARGE SURGE",
+		label = "PHASE 2: WUT",
 		minHpRatio = 0.30,
 		attackCooldownMult = 0.78,
 		shieldNodeHpMult = 1.25,
@@ -34,7 +34,7 @@ local PHASES: { BossPhaseSpec } = table.freeze({
 	table.freeze({
 		index = 3,
 		id = "AbyssalMeltdown" :: BossPhaseId,
-		label = "PHASE 3 // ABYSSAL MELTDOWN",
+		label = "PHASE 3: KERN GLÜHT",
 		minHpRatio = 0.0,
 		attackCooldownMult = 0.58,
 		shieldNodeHpMult = 1.5,

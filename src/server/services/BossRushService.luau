@@ -150,10 +150,7 @@ function BossRushService.startBossRush(): ()
 
 	TitanSpawnerService.spawnTitan(STAGE_CLASSES[1])
 	_broadcastActionFeed(
-		string.format(
-			"★ BOSS RUSH GESTARTET (1/3: ABYSSAL COLOSSUS) — +35%% CASH & +25%% SALVAGE-SPEED (%ds)!",
-			RUSH_DURATION_SEC
-		),
+		string.format("★ BOSS-SERIE 1/3! Mehr Geld und Tempo (%ds)", RUSH_DURATION_SEC),
 		Color3.fromRGB(255, 204, 64)
 	)
 
@@ -168,7 +165,7 @@ function BossRushService.startBossRush(): ()
 			local curNow = os.clock()
 			if curNow >= _until then
 				_broadcastActionFeed(
-					"◆ BOSS RUSH ZEIT ABGELAUFEN — Nächster Rush in 60 Minuten.",
+					"◆ BOSS-SERIE vorbei! Neue in 60 Minuten.",
 					Color3.fromRGB(165, 200, 230)
 				)
 				BossRushService.resetBossRushState()
@@ -186,10 +183,7 @@ function BossRushService.startBossRush(): ()
 						local nextClass = STAGE_CLASSES[_stage] or "MK5_SolarBehemoth"
 						TitanSpawnerService.spawnTitan(nextClass)
 						_broadcastActionFeed(
-							string.format(
-								"⚡ BOSS RUSH STUFE %d/3 — +35%% CASH & +25%% SPEED AKTIV!",
-								_stage
-							),
+							string.format("⚡ BOSS-SERIE %d/3! +35%% Geld, +25%% Tempo", _stage),
 							if _stage == 2
 								then Color3.fromRGB(205, 78, 255)
 								else Color3.fromRGB(255, 216, 82)

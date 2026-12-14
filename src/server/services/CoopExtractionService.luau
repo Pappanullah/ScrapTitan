@@ -85,11 +85,7 @@ local function _scanPitSynergy(): ()
 
 		if not wasActive then
 			local feedPayload: Remotes.ActionFeedPayload = {
-				text = string.format(
-					"KOOP-SYNERGIE AKTIV! %d Spieler in der Grube (%.1f× Schaden)",
-					count,
-					mult
-				),
+				text = string.format("TEAM-KRAFT! %d Spieler: %.1f× Schaden", count, mult),
 				color = SYNERGY_FEED_COLOR,
 			}
 			Remotes.get("ActionFeed"):FireAllClients(feedPayload)

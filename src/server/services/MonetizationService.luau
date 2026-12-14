@@ -140,10 +140,7 @@ local function _activateServerEvent(triggeredBy: string): ()
 	for _, p in ipairs(Players:GetPlayers()) do
 		PlayerDataService.sendToast(
 			p,
-			string.format(
-				"SERVER EVENT! %s hat 2× Luck & 2× Overcharge (15 Min) gezündet!",
-				triggeredBy
-			),
+			string.format("★ %s startet Doppel-Glück! (15 Min)", triggeredBy),
 			Color3.fromRGB(255, 215, 65)
 		)
 		PlayerDataService.sync(p)

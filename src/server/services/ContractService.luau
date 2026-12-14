@@ -275,7 +275,7 @@ function ContractService.init(): ()
 			PlayerDataService.sendToast(
 				player,
 				string.format(
-					"AUFTRAG ABGEHOLT: +$%d, +1 Talent-Punkt, Titel „%s“ & ★ Dock-Trophäe freigeschaltet!",
+					"★ AUFTRAG: +$%d, 1 Talent-Punkt, Titel „%s“!",
 					def.rewardCash,
 					def.rewardTitle
 				),
