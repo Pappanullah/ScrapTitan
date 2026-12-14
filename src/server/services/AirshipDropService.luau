@@ -10,6 +10,12 @@ local AirshipPath = require(Shared:WaitForChild("config"):WaitForChild("AirshipP
 local Remotes = require(Shared:WaitForChild("network"):WaitForChild("Remotes"))
 
 local PlayerDataService = require(script.Parent:WaitForChild("PlayerDataService"))
+local SafeLoop = require(
+	game:GetService("ReplicatedStorage")
+		:WaitForChild("Shared")
+		:WaitForChild("utils")
+		:WaitForChild("SafeLoop")
+)
 
 local AirshipDropService = {}
 
@@ -171,10 +177,12 @@ function AirshipDropService.init(): ()
 	task.spawn(function()
 		task.wait(FIRST_AFTER)
 		while true do
-			if #Players:GetPlayers() > 0 then
-				_drop()
-			end
-			task.wait(EVERY)
+			SafeLoop.step("AirshipDropService", function()
+				if #Players:GetPlayers() > 0 then
+					_drop()
+				end
+				task.wait(EVERY)
+			end)
 		end
 	end)
 end

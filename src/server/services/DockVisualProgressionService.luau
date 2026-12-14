@@ -12,6 +12,12 @@ local Remotes = require(Shared:WaitForChild("network"):WaitForChild("Remotes"))
 local ContextOfferService = require(script.Parent:WaitForChild("ContextOfferService"))
 local PlayerDataService = require(script.Parent:WaitForChild("PlayerDataService"))
 local SecurityAudit = require(script.Parent:WaitForChild("SecurityAudit"))
+local SafeLoop = require(
+	game:GetService("ReplicatedStorage")
+		:WaitForChild("Shared")
+		:WaitForChild("utils")
+		:WaitForChild("SafeLoop")
+)
 
 export type PulseEntry = {
 	part: BasePart,
@@ -1218,16 +1224,18 @@ function DockVisualProgressionService.init(): ()
 	-- Lightweight pulse loop over direct part references (0 GetDescendants in frame loops)
 	task.spawn(function()
 		while true do
-			task.wait(0.08)
-			local t = os.clock() * 2.8
-			for _, entries in pairs(_playerPulseEntries) do
-				for _, entry in ipairs(entries) do
-					if entry.part.Parent then
-						local alpha = 0.5 + 0.5 * math.sin(t + entry.phaseOffset)
-						entry.part.Color = entry.baseColor:Lerp(entry.altColor, alpha)
+			SafeLoop.step("DockVisualProgressionService", function()
+				task.wait(0.08)
+				local t = os.clock() * 2.8
+				for _, entries in pairs(_playerPulseEntries) do
+					for _, entry in ipairs(entries) do
+						if entry.part.Parent then
+							local alpha = 0.5 + 0.5 * math.sin(t + entry.phaseOffset)
+							entry.part.Color = entry.baseColor:Lerp(entry.altColor, alpha)
+						end
 					end
 				end
-			end
+			end)
 		end
 	end)
 end

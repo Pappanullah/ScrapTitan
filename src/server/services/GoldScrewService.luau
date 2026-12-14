@@ -9,6 +9,12 @@ local GoldScrews = require(Shared:WaitForChild("config"):WaitForChild("GoldScrew
 local Remotes = require(Shared:WaitForChild("network"):WaitForChild("Remotes"))
 
 local PlayerDataService = require(script.Parent:WaitForChild("PlayerDataService"))
+local SafeLoop = require(
+	game:GetService("ReplicatedStorage")
+		:WaitForChild("Shared")
+		:WaitForChild("utils")
+		:WaitForChild("SafeLoop")
+)
 
 local GoldScrewService = {}
 
@@ -68,10 +74,12 @@ function GoldScrewService.init(): ()
 	_initialized = true
 	task.spawn(function()
 		while true do
-			task.wait(0.2)
-			for _, player in Players:GetPlayers() do
-				_check(player)
-			end
+			SafeLoop.step("GoldScrewService", function()
+				task.wait(0.2)
+				for _, player in Players:GetPlayers() do
+					_check(player)
+				end
+			end)
 		end
 	end)
 end

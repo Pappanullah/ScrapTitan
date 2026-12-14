@@ -8,6 +8,12 @@ local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Remotes = require(Shared:WaitForChild("network"):WaitForChild("Remotes"))
 
 local WorldBuilderService = require(script.Parent:WaitForChild("WorldBuilderService"))
+local SafeLoop = require(
+	game:GetService("ReplicatedStorage")
+		:WaitForChild("Shared")
+		:WaitForChild("utils")
+		:WaitForChild("SafeLoop")
+)
 
 local WeatherService = {}
 
@@ -144,9 +150,11 @@ function WeatherService.init(): ()
 
 	task.spawn(function()
 		while true do
-			task.wait(CYCLE_INTERVAL_SECONDS)
-			_currentIndex = (_currentIndex % #WEATHER_CYCLE) + 1
-			_broadcastWeather(true)
+			SafeLoop.step("WeatherService", function()
+				task.wait(CYCLE_INTERVAL_SECONDS)
+				_currentIndex = (_currentIndex % #WEATHER_CYCLE) + 1
+				_broadcastWeather(true)
+			end)
 		end
 	end)
 end

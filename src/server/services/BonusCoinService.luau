@@ -6,6 +6,12 @@ local CollectionService = game:GetService("CollectionService")
 local Players = game:GetService("Players")
 
 local PlayerDataService = require(script.Parent:WaitForChild("PlayerDataService"))
+local SafeLoop = require(
+	game:GetService("ReplicatedStorage")
+		:WaitForChild("Shared")
+		:WaitForChild("utils")
+		:WaitForChild("SafeLoop")
+)
 
 local BonusCoinService = {}
 
@@ -52,22 +58,28 @@ function BonusCoinService.init(): ()
 	end)
 	task.spawn(function()
 		while true do
-			-- oft genug, um auch den Scheitelpunkt eines Sprungs zu treffen
-			task.wait(0.1)
-			local coins = CollectionService:GetTagged("BonusCoin")
-			for _, player in Players:GetPlayers() do
-				local character = player.Character
-				local root = character and character:FindFirstChild("HumanoidRootPart")
-				if not root or not root:IsA("BasePart") or not PlayerDataService.get(player) then
-					continue
-				end
-				_nextAt[player] = _nextAt[player] or {}
-				for _, coin in coins do
-					if coin:IsA("BasePart") then
-						_check(player, root, coin)
+			SafeLoop.step("BonusCoinService", function()
+				-- oft genug, um auch den Scheitelpunkt eines Sprungs zu treffen
+				task.wait(0.1)
+				local coins = CollectionService:GetTagged("BonusCoin")
+				for _, player in Players:GetPlayers() do
+					local character = player.Character
+					local root = character and character:FindFirstChild("HumanoidRootPart")
+					if
+						not root
+						or not root:IsA("BasePart")
+						or not PlayerDataService.get(player)
+					then
+						continue
+					end
+					_nextAt[player] = _nextAt[player] or {}
+					for _, coin in coins do
+						if coin:IsA("BasePart") then
+							_check(player, root, coin)
+						end
 					end
 				end
-			end
+			end)
 		end
 	end)
 end

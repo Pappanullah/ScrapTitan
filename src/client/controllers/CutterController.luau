@@ -13,6 +13,12 @@ local Remotes = require(Shared:WaitForChild("network"):WaitForChild("Remotes"))
 local FeedbackController = require(script.Parent:WaitForChild("FeedbackController"))
 local UiTheme = require(script.Parent.Parent:WaitForChild("ui"):WaitForChild("UiTheme"))
 local CutFeelV2 = require(script.Parent:WaitForChild("CutFeelV2"))
+local SafeLoop = require(
+	game:GetService("ReplicatedStorage")
+		:WaitForChild("Shared")
+		:WaitForChild("utils")
+		:WaitForChild("SafeLoop")
+)
 
 local CutterController = {}
 
@@ -449,8 +455,10 @@ function CutterController.init(): ()
 	end)
 	task.spawn(function()
 		while true do
-			_refreshCandidates()
-			task.wait(CANDIDATE_REFRESH)
+			SafeLoop.step("CutterController", function()
+				_refreshCandidates()
+				task.wait(CANDIDATE_REFRESH)
+			end)
 		end
 	end)
 

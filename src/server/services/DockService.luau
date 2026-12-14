@@ -24,6 +24,12 @@ local QuestService = require(script.Parent:WaitForChild("QuestService"))
 local SecurityAudit = require(script.Parent:WaitForChild("SecurityAudit"))
 local WorldBuilderService = require(script.Parent:WaitForChild("WorldBuilderService"))
 local WorldEventService = require(script.Parent:WaitForChild("WorldEventService"))
+local SafeLoop = require(
+	game:GetService("ReplicatedStorage")
+		:WaitForChild("Shared")
+		:WaitForChild("utils")
+		:WaitForChild("SafeLoop")
+)
 
 type SocketVisual = {
 	pedestal: BasePart,
@@ -1392,8 +1398,10 @@ function DockService.init(): ()
 	if FeatureFlags.NEW_ISLAND then
 		task.spawn(function()
 			while true do
-				_updateIslandDocks()
-				task.wait(1)
+				SafeLoop.step("DockService", function()
+					_updateIslandDocks()
+					task.wait(1)
+				end)
 			end
 		end)
 	end
@@ -1401,14 +1409,16 @@ function DockService.init(): ()
 	-- Passives Einkommen jede Sekunde auszahlen
 	task.spawn(function()
 		while true do
-			task.wait(1)
-			for _, player in ipairs(Players:GetPlayers()) do
-				local passive = PlayerDataService.getPassiveIncome(player)
-				if passive > 0 then
-					PlayerDataService.addCash(player, passive)
-					PlayerDataService.sync(player)
+			SafeLoop.step("DockService", function()
+				task.wait(1)
+				for _, player in ipairs(Players:GetPlayers()) do
+					local passive = PlayerDataService.getPassiveIncome(player)
+					if passive > 0 then
+						PlayerDataService.addCash(player, passive)
+						PlayerDataService.sync(player)
+					end
 				end
-			end
+			end)
 		end
 	end)
 end

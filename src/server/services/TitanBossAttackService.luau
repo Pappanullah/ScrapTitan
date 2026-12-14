@@ -13,6 +13,12 @@ local Remotes = require(Shared:WaitForChild("network"):WaitForChild("Remotes"))
 local PlayerDataService = require(script.Parent:WaitForChild("PlayerDataService"))
 local TitanSpawnerService = require(script.Parent:WaitForChild("TitanSpawnerService"))
 local WorldBuilderService = require(script.Parent:WaitForChild("WorldBuilderService"))
+local SafeLoop = require(
+	game:GetService("ReplicatedStorage")
+		:WaitForChild("Shared")
+		:WaitForChild("utils")
+		:WaitForChild("SafeLoop")
+)
 
 local TitanBossAttackService = {}
 
@@ -641,55 +647,57 @@ function TitanBossAttackService.init(): ()
 
 	task.spawn(function()
 		while true do
-			local phaseBefore = BossPhaseConfig.resolvePhase(_readTitanHpRatio())
-			local delaySeconds = (11 + math.random() * 3)
-				* phaseBefore.attackCooldownMult
-				/ _beginnerEase()
-			task.wait(delaySeconds)
+			SafeLoop.step("TitanBossAttackService", function()
+				local phaseBefore = BossPhaseConfig.resolvePhase(_readTitanHpRatio())
+				local delaySeconds = (11 + math.random() * 3)
+					* phaseBefore.attackCooldownMult
+					/ _beginnerEase()
+				task.wait(delaySeconds)
 
-			local activeTitan = Workspace:FindFirstChild("ActiveTitan")
-			if not activeTitan then
-				_currentPhaseIndex = 1
-				Workspace:SetAttribute("BossPhaseIndex", 1)
-				Workspace:SetAttribute("BossPhaseLabel", BossPhaseConfig.getPhaseSpec(1).label)
-				continue
-			end
-			_refreshPhase(_readTitanHpRatio())
-
-			local pitPlayers = _getAlivePlayersNear(TitanConfig.PIT_CENTER, PIT_CHECK_RADIUS)
-			if #pitPlayers == 0 then
-				continue
-			end
-
-			local aliveCannons = TitanSpawnerService.getAliveCannonCount()
-			local candidates: { AttackKind } = {}
-			for _, attackKind in ipairs(ATTACK_KINDS) do
-				if attackKind == "SlagMortar" and aliveCannons == 0 then
-					continue
+				local activeTitan = Workspace:FindFirstChild("ActiveTitan")
+				if not activeTitan then
+					_currentPhaseIndex = 1
+					Workspace:SetAttribute("BossPhaseIndex", 1)
+					Workspace:SetAttribute("BossPhaseLabel", BossPhaseConfig.getPhaseSpec(1).label)
+					return
 				end
-				table.insert(candidates, attackKind)
-			end
+				_refreshPhase(_readTitanHpRatio())
 
-			local integrityAttr = activeTitan:GetAttribute("IntegrityPercent")
-			if type(integrityAttr) == "number" and integrityAttr < 40 then
-				table.insert(candidates, "AbyssalCorePulse")
-				table.insert(candidates, "AbyssalCorePulse")
-			end
+				local pitPlayers = _getAlivePlayersNear(TitanConfig.PIT_CENTER, PIT_CHECK_RADIUS)
+				if #pitPlayers == 0 then
+					return
+				end
 
-			local tierAttr = Workspace:GetAttribute("TitanEndgameTier")
-			local endgameTier = if type(tierAttr) == "number" then tierAttr else 1
-			if endgameTier == 4 then
-				table.insert(candidates, "VoidPull")
-				table.insert(candidates, "VoidPull")
-				table.insert(candidates, "VoidPull")
-			elseif endgameTier == 5 then
-				table.insert(candidates, "SolarFlareSweep")
-				table.insert(candidates, "SolarFlareSweep")
-				table.insert(candidates, "SolarFlareSweep")
-			end
+				local aliveCannons = TitanSpawnerService.getAliveCannonCount()
+				local candidates: { AttackKind } = {}
+				for _, attackKind in ipairs(ATTACK_KINDS) do
+					if attackKind == "SlagMortar" and aliveCannons == 0 then
+						continue
+					end
+					table.insert(candidates, attackKind)
+				end
 
-			local kind = candidates[math.random(1, #candidates)]
-			_executeAttack(kind, pitPlayers, aliveCannons)
+				local integrityAttr = activeTitan:GetAttribute("IntegrityPercent")
+				if type(integrityAttr) == "number" and integrityAttr < 40 then
+					table.insert(candidates, "AbyssalCorePulse")
+					table.insert(candidates, "AbyssalCorePulse")
+				end
+
+				local tierAttr = Workspace:GetAttribute("TitanEndgameTier")
+				local endgameTier = if type(tierAttr) == "number" then tierAttr else 1
+				if endgameTier == 4 then
+					table.insert(candidates, "VoidPull")
+					table.insert(candidates, "VoidPull")
+					table.insert(candidates, "VoidPull")
+				elseif endgameTier == 5 then
+					table.insert(candidates, "SolarFlareSweep")
+					table.insert(candidates, "SolarFlareSweep")
+					table.insert(candidates, "SolarFlareSweep")
+				end
+
+				local kind = candidates[math.random(1, #candidates)]
+				_executeAttack(kind, pitPlayers, aliveCannons)
+			end)
 		end
 	end)
 end

@@ -8,6 +8,12 @@ local Workspace = game:GetService("Workspace")
 
 local AnalyticsService = require(script.Parent:WaitForChild("AnalyticsService"))
 local PlayerDataService = require(script.Parent:WaitForChild("PlayerDataService"))
+local SafeLoop = require(
+	game:GetService("ReplicatedStorage")
+		:WaitForChild("Shared")
+		:WaitForChild("utils")
+		:WaitForChild("SafeLoop")
+)
 
 local PlaytimeGiftService = {}
 
@@ -80,10 +86,12 @@ function PlaytimeGiftService.init(): ()
 	end)
 	task.spawn(function()
 		while true do
-			task.wait(TICK)
-			for _, player in Players:GetPlayers() do
-				_tick(player)
-			end
+			SafeLoop.step("PlaytimeGiftService", function()
+				task.wait(TICK)
+				for _, player in Players:GetPlayers() do
+					_tick(player)
+				end
+			end)
 		end
 	end)
 end

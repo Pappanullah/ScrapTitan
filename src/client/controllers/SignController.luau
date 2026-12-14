@@ -11,6 +11,12 @@ local TAG = "WorldSign"
 
 local ShopIcons =
 	require(script.Parent.Parent:WaitForChild("ui"):WaitForChild("hud"):WaitForChild("ShopIcons"))
+local SafeLoop = require(
+	game:GetService("ReplicatedStorage")
+		:WaitForChild("Shared")
+		:WaitForChild("utils")
+		:WaitForChild("SafeLoop")
+)
 
 local _localPlayer = Players.LocalPlayer
 local _signs: { [BillboardGui]: boolean } = {}
@@ -193,8 +199,10 @@ function SignController.init(): ()
 	end
 	task.spawn(function()
 		while true do
-			task.wait(0.15)
-			_step()
+			SafeLoop.step("SignController", function()
+				task.wait(0.15)
+				_step()
+			end)
 		end
 	end)
 end

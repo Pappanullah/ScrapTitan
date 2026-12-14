@@ -14,6 +14,7 @@ Translations.EXACT = {
 	["Drohnen zeigen"] = "Show drones",
 	["Ruhige Bilder"] = "Calm visuals",
 	["Sprache"] = "Language",
+	["Deine Teile liegen noch dort! Hol sie dir!"] = "Your parts are still there! Go get them!",
 	["◆ KRISTALL"] = "◆ CRYSTAL",
 	["◆ TITAN"] = "◆ TITAN",
 	["◆ LOOT"] = "◆ LOOT",

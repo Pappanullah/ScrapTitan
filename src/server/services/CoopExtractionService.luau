@@ -9,6 +9,12 @@ local TitanConfig = require(Shared:WaitForChild("config"):WaitForChild("TitanCon
 local Remotes = require(Shared:WaitForChild("network"):WaitForChild("Remotes"))
 
 local SecurityAudit = require(script.Parent:WaitForChild("SecurityAudit"))
+local SafeLoop = require(
+	game:GetService("ReplicatedStorage")
+		:WaitForChild("Shared")
+		:WaitForChild("utils")
+		:WaitForChild("SafeLoop")
+)
 
 local SCAN_INTERVAL = 1.0
 local PIT_SYNERGY_RADIUS = 34
@@ -122,8 +128,10 @@ function CoopExtractionService.init(): ()
 
 	task.spawn(function()
 		while true do
-			task.wait(SCAN_INTERVAL)
-			_scanPitSynergy()
+			SafeLoop.step("CoopExtractionService", function()
+				task.wait(SCAN_INTERVAL)
+				_scanPitSynergy()
+			end)
 		end
 	end)
 end

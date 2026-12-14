@@ -11,6 +11,12 @@ local Remotes = require(Shared:WaitForChild("network"):WaitForChild("Remotes"))
 local DataService = require(script.Parent:WaitForChild("DataService"))
 local PlayerDataService = require(script.Parent:WaitForChild("PlayerDataService"))
 local SecurityAudit = require(script.Parent:WaitForChild("SecurityAudit"))
+local SafeLoop = require(
+	game:GetService("ReplicatedStorage")
+		:WaitForChild("Shared")
+		:WaitForChild("utils")
+		:WaitForChild("SafeLoop")
+)
 
 local AchievementService = {}
 
@@ -252,10 +258,12 @@ function AchievementService.init(): ()
 
 	task.spawn(function()
 		while true do
-			task.wait(5)
-			for _, player in ipairs(Players:GetPlayers()) do
-				evaluatePlayer(player)
-			end
+			SafeLoop.step("AchievementService", function()
+				task.wait(5)
+				for _, player in ipairs(Players:GetPlayers()) do
+					evaluatePlayer(player)
+				end
+			end)
 		end
 	end)
 end

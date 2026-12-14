@@ -12,6 +12,12 @@ local Badges = require(Shared:WaitForChild("config"):WaitForChild("Badges"))
 
 local DataService = require(script.Parent:WaitForChild("DataService"))
 local PlayerDataService = require(script.Parent:WaitForChild("PlayerDataService"))
+local SafeLoop = require(
+	game:GetService("ReplicatedStorage")
+		:WaitForChild("Shared")
+		:WaitForChild("utils")
+		:WaitForChild("SafeLoop")
+)
 
 local BadgeAwardService = {}
 
@@ -116,10 +122,12 @@ function BadgeAwardService.init(): ()
 	end)
 	task.spawn(function()
 		while true do
-			task.wait(CHECK_SECONDS)
-			for _, player in Players:GetPlayers() do
-				_checkProgress(player)
-			end
+			SafeLoop.step("BadgeAwardService", function()
+				task.wait(CHECK_SECONDS)
+				for _, player in Players:GetPlayers() do
+					_checkProgress(player)
+				end
+			end)
 		end
 	end)
 end

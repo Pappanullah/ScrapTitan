@@ -602,6 +602,18 @@ function CarryService.clearAllCarriedOnDeath(player: Player): ()
 	CarryService.recalculateWalkSpeed(player)
 	_notifyCoreCarrierChanged()
 	PlayerDataService.sync(player)
+
+	-- sonst wirkt die Beute verloren: nach dem Wiedereinstieg sagen, wo sie ist
+	player.CharacterAdded:Once(function()
+		task.wait(1)
+		if player.Parent then
+			PlayerDataService.sendToast(
+				player,
+				"Deine Teile liegen noch dort! Hol sie dir!",
+				Color3.fromRGB(255, 208, 56)
+			)
+		end
+	end)
 end
 
 local function _bindCharacter(player: Player, character: Model): ()

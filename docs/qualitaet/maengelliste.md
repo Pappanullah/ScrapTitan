@@ -178,10 +178,15 @@ Beweisstufen A–E siehe Skill. Nummern werden nie neu vergeben.
 | M-0172 | FE-23 | Optionen | Neun gleichrangige Zeilen auf einmal -> **höchstens sieben oder zwei Gruppen** | K | behoben | B, TON vier Zeilen, BILD fünf Zeilen in zwei Spalten, Runde 15 |
 | M-0173 | WE-12 | Startplatz | Unter der Zielscheibe ragt eine weiße rechteckige Wegplatte hervor -> **Weg endet rund oder hat Wegfarbe** | K | behoben | B, Weg endet unter der Scheibe, Runde 15 |
 | M-0174 | SY-02 | Geschenk Tag 7 | Der Titan-Kern sieht wie eine gelbe Blume aus -> **eigenes Kern-Bild** | K | behoben | B, gezeichneter Kern statt Blume, Runde 15 |
-| M-0175 | WE-20 | Verkaufsstand | Man läuft durch die vier dünnen Pfosten hindurch -> **fest, aber von der Kamera ignoriert** | K | gebaut-ungeprüft | D, unsichtbarer fester Block je Pfosten, Runde 15 |
+| M-0175 | WE-20 | Verkaufsstand | Man läuft durch die vier dünnen Pfosten hindurch -> **fest, aber von der Kamera ignoriert** | K | gebaut-ungeprüft | C, Figur bleibt am Pfosten stehen (per Testskript bewegt), Runde 15 |
 | M-0176 | ST-46 | Dock-Sockel | Eigener Sockel ohne Prüfung von Leben, Abstand und Häufigkeit -> **alles drei prüfen** | S | gebaut-ungeprüft | D, DockService._handleSocketPrompt, Runde 15 |
 | M-0177 | ST-44 | Versorgungskiste | Belohnung ohne Abstandsprüfung (Kiste ist auf der neuen Insel abgeschaltet) -> **Abstand und Limit** | K | gebaut-ungeprüft | D, SupplyDropService, Runde 15 |
 | M-0178 | ST-41 | Schnellreise | Meldung „Neue Inseln kommen bald!“ ohne Begrenzung auslösbar -> **Limit** | K | gebaut-ungeprüft | D, ZoneFastTravelService, Runde 15 |
 | M-0179 | ST-16 | Speichern | Unlesbarer Eintrag (kein Tabellenwert) würde mit leerem Stand überschrieben -> **nicht schreiben** | M | gebaut-ungeprüft | D, DataService, Runde 15 |
-| M-0180 | ST-55 | Server und Client | 32 Endlos-Schleifen ohne Fehlerschutz; ein Fehler legt das System bis zum Neustart still -> **Schleifenkörper in pcall** | M | offen | D, Suchlauf, Runde 15 |
+| M-0180 | ST-55 | Server und Client | 32 Endlos-Schleifen ohne Fehlerschutz; ein Fehler legt das System bis zum Neustart still -> **Schleifenkörper in pcall** | M | gebaut-ungeprüft | D, 30 Schleifen über SafeLoop; Spiel läuft ohne neue Warnungen, Runde 15 |
 | M-0181 | ST-05 | Konsole | Fehler „ContentId 203785492 failed“ ohne bekannte Ursache (nicht im Code, nicht in der Welt) -> **Quelle finden oder begründen** | K | offen | B, Konsole, Runde 15 |
+| M-0182 | HUD-09 | Einblendung beim Aufsammeln (PC) | „+Fangarm“ lag über der Figur -> **unter die Figur** | K | behoben | B, zum Titan gelaufen und geschnitten, Runde 15 |
+| M-0183 | TX-06 | Tod | Beutel ist leer, niemand sagt, dass die Teile am Todesort liegen -> **Hinweis nach dem Wiedereinstieg** | M | gebaut-ungeprüft | C, Tod per Testskript, Hinweis gesehen, Runde 15 |
+| M-0184 | HUD-11 | Boss-Angriff | Zwei Warnschilder liegen übereinander, unlesbar -> **nur eines** | S | gebaut-ungeprüft | C, neun Messungen ohne Doppelung (Figur per Testskript hingestellt), Runde 15 |
+| M-0185 | HUD-12 | Titan-Teile | Namensschild „Fangarm 8“ bleibt stehen, auch am Startplatz -> **4 s nach dem letzten Treffer weg** | M | behoben | B, gelaufen, geschnitten, 6 s später kein Schild, Runde 15 |
+| M-0186 | SG-08 | Schneiden | Sind die Teile in Reichweite weg, tut die gehaltene Taste nichts, ohne Hinweis -> **Pfeil zum nächsten Teil** | M | offen | B, 75 % bleibt stehen, Runde 15 |

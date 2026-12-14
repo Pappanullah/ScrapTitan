@@ -9,6 +9,12 @@ local TitanConfig = require(Shared:WaitForChild("config"):WaitForChild("TitanCon
 local Remotes = require(Shared:WaitForChild("network"):WaitForChild("Remotes"))
 
 local SecurityAudit = require(script.Parent:WaitForChild("SecurityAudit"))
+local SafeLoop = require(
+	game:GetService("ReplicatedStorage")
+		:WaitForChild("Shared")
+		:WaitForChild("utils")
+		:WaitForChild("SafeLoop")
+)
 
 type NpcRole = "Forge" | "Gadgets" | "Fusion"
 
@@ -492,14 +498,16 @@ function NpcHubService.init(): ()
 	-- Sprechblasen alle 6s rotieren (60-FPS NPC-Bewegung läuft flüssig auf dem Client in BazaarHubAnimator)
 	task.spawn(function()
 		while true do
-			task.wait(6)
-			for _, npc in ipairs(_npcs) do
-				if npc.speechLabel.Parent then
-					npc.lineIndex = (npc.lineIndex % #npc.lines) + 1
-					npc.speechLabel.Text =
-						string.format('%s: "%s"', npc.name, npc.lines[npc.lineIndex])
+			SafeLoop.step("NpcHubService", function()
+				task.wait(6)
+				for _, npc in ipairs(_npcs) do
+					if npc.speechLabel.Parent then
+						npc.lineIndex = (npc.lineIndex % #npc.lines) + 1
+						npc.speechLabel.Text =
+							string.format('%s: "%s"', npc.name, npc.lines[npc.lineIndex])
+					end
 				end
-			end
+			end)
 		end
 	end)
 end

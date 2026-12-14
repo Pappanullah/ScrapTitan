@@ -16,6 +16,12 @@ local CarryService = require(script.Parent:WaitForChild("CarryService"))
 local ContractService = require(script.Parent:WaitForChild("ContractService"))
 local PlayerDataService = require(script.Parent:WaitForChild("PlayerDataService"))
 local WorldBuilderService = require(script.Parent:WaitForChild("WorldBuilderService"))
+local SafeLoop = require(
+	game:GetService("ReplicatedStorage")
+		:WaitForChild("Shared")
+		:WaitForChild("utils")
+		:WaitForChild("SafeLoop")
+)
 
 type GeyserStage = "Idle" | "Telegraph" | "Active" | "Cooldown"
 type MagneticSurgeStage = "Idle" | "Charging" | "Surge" | "Cooldown"
@@ -729,8 +735,10 @@ function OverloadPhaseService.init(): ()
 
 	task.spawn(function()
 		while true do
-			_step(os.clock())
-			task.wait(TICK_INTERVAL)
+			SafeLoop.step("OverloadPhaseService", function()
+				_step(os.clock())
+				task.wait(TICK_INTERVAL)
+			end)
 		end
 	end)
 end

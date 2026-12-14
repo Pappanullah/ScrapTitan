@@ -4,14 +4,14 @@
 
 | Vorgabe | Soll | Ist |
 |---|---|---|
-| Neue Mängel | 60 | 39 |
-| Behoben (Stufe B) | 30 | 24 |
+| Neue Mängel | 60 | 44 |
+| Behoben (Stufe B) | 30 | 26 |
 | Davon schwer/Blocker | 10 | 7 |
 | Wow oder Neubau | Neubau | 1 (Optionen-Fenster) |
 | Bereiche | 5 | 5 (Spielgefühl, Verständlichkeit, Oberfläche, Wirtschaft, Modelle) |
 | Kataloge | 6 | 0 |
 | Eigene Ideen | 5 | 5 |
-| Neue Aufgaben/Mängel | 50 | 39 |
+| Neue Aufgaben/Mängel | 50 | 44 |
 
 ## Neuling gespielt
 Frischer Test-Speicher, Handy-Simulation iPhone 13 (teils PC, weil die Simulation beim Neustart wegfiel), gelaufen und gedrückt wie ein Spieler.
@@ -57,3 +57,15 @@ Alter Spieler, alle Standpunkte und Fenster, Angriffs-Liste, sechs Kataloge, zeh
 3. Gemeinsamer Konfetti-Regen, wenn jeder auf dem Server den Titan einmal getroffen hat.
 4. Sammlung: Teil antippen, es dreht sich in 3D und nennt seinen Titan.
 5. Der Verkaufsstand wiegt sichtbar: ein Waage-Zeiger schlägt je nach Gewicht aus.
+
+## Angriffe (Stufe C, Figur und Tod per Testskript)
+
+| Angriff | Ergebnis |
+|---|---|
+| Zweimal nacheinander sterben | lebt wieder, keine doppelten Anzeigen |
+| Tod bei offenem Shop | Fenster bleibt offen, kein Fehler |
+| Tod beim Schneiden | kein Fehler; Beutel-Inhalt liegt am Todesort (M-0183) |
+| Gegen den Pfosten am Verkaufsstand | bleibt stehen |
+| Verkaufen nach Tod | Stand betreten, keine Fehlermeldung |
+
+Damit: ST-29 Ja (C), ST-32 Ja (C), ST-38 Ja (C).

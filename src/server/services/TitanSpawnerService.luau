@@ -25,6 +25,12 @@ local CoreAlarmService = require(script.Parent:WaitForChild("CoreAlarmService"))
 local RaidRewardService = require(script.Parent:WaitForChild("RaidRewardService"))
 local TitanCannonService = require(script.Parent:WaitForChild("TitanCannonService"))
 local WorldBuilderService = require(script.Parent:WaitForChild("WorldBuilderService"))
+local SafeLoop = require(
+	game:GetService("ReplicatedStorage")
+		:WaitForChild("Shared")
+		:WaitForChild("utils")
+		:WaitForChild("SafeLoop")
+)
 
 type PartHealthUI = {
 	fill: Frame,
@@ -124,6 +130,18 @@ export type TitanTelemetrySnapshot = {
 
 function TitanSpawnerService.setOnTitanRespawnHandler(handler: (() -> ())?): ()
 	_onTitanRespawnHandler = handler
+end
+
+-- Schild nur kurz nach einem Treffer, sonst haengen die Namen ueber der ganzen Insel
+local function _showPartBar(billboard: BillboardGui): ()
+	billboard.Enabled = true
+	local stamp = os.clock()
+	billboard:SetAttribute("HitAt", stamp)
+	task.delay(4, function()
+		if billboard:GetAttribute("HitAt") == stamp then
+			billboard.Enabled = false
+		end
+	end)
 end
 
 local function _attachPartGui(
@@ -1500,7 +1518,7 @@ function TitanSpawnerService.damagePart(
 			ui.fill.Size = UDim2.fromScale(hpRatio, 1)
 			local billboard = ui.fill:FindFirstAncestorOfClass("BillboardGui")
 			if billboard then
-				billboard.Enabled = true
+				_showPartBar(billboard :: BillboardGui)
 			end
 		end
 
@@ -1914,15 +1932,20 @@ function TitanSpawnerService.init(): ()
 
 	task.spawn(function()
 		while true do
-			task.wait(1)
-			if _titanActive and os.clock() - _spawnTimestamp >= TitanConfig.MAX_TITAN_LIFETIME then
-				for _, p in Players:GetPlayers() do
-					PlayerDataService.sendToast(p, "Zeit um! Ein neuer Titan ist da.")
+			SafeLoop.step("TitanSpawnerService", function()
+				task.wait(1)
+				if
+					_titanActive
+					and os.clock() - _spawnTimestamp >= TitanConfig.MAX_TITAN_LIFETIME
+				then
+					for _, p in Players:GetPlayers() do
+						PlayerDataService.sendToast(p, "Zeit um! Ein neuer Titan ist da.")
+					end
+					TitanSpawnerService.spawnTitan()
+				else
+					_broadcastTitanState()
 				end
-				TitanSpawnerService.spawnTitan()
-			else
-				_broadcastTitanState()
-			end
+			end)
 		end
 	end)
 end

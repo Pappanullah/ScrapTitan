@@ -16,6 +16,12 @@ local Giesserei = require(areas:WaitForChild("Giesserei"))
 local Kit = require(script.Parent.Parent:WaitForChild("world"):WaitForChild("StationKit"))
 local CarryService = require(script.Parent:WaitForChild("CarryService"))
 local PlayerDataService = require(script.Parent:WaitForChild("PlayerDataService"))
+local SafeLoop = require(
+	game:GetService("ReplicatedStorage")
+		:WaitForChild("Shared")
+		:WaitForChild("utils")
+		:WaitForChild("SafeLoop")
+)
 
 local FoundryService = {}
 
@@ -348,8 +354,10 @@ function FoundryService.init(): ()
 	task.spawn(function()
 		local eruptions = Random.new()
 		while true do
-			task.wait(ERUPT_EVERY)
-			_erupt(eruptions)
+			SafeLoop.step("FoundryService", function()
+				task.wait(ERUPT_EVERY)
+				_erupt(eruptions)
+			end)
 		end
 	end)
 

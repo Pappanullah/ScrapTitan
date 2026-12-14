@@ -13,6 +13,12 @@ local Remotes = require(Shared:WaitForChild("network"):WaitForChild("Remotes"))
 
 local PlayerDataService = require(script.Parent:WaitForChild("PlayerDataService"))
 local WorldBuilderService = require(script.Parent:WaitForChild("WorldBuilderService"))
+local SafeLoop = require(
+	game:GetService("ReplicatedStorage")
+		:WaitForChild("Shared")
+		:WaitForChild("utils")
+		:WaitForChild("SafeLoop")
+)
 
 type ShieldPylonUnit = {
 	id: string,
@@ -487,48 +493,50 @@ function TitanShieldService.init(): ()
 
 	task.spawn(function()
 		while true do
-			task.wait(MONITOR_INTERVAL)
+			SafeLoop.step("TitanShieldService", function()
+				task.wait(MONITOR_INTERVAL)
 
-			local titan = Workspace:FindFirstChild("ActiveTitan")
-			if
-				not titan
-				or not titan:IsA("Model")
-				or titan:GetAttribute("CoreHarvested") == true
-			then
+				local titan = Workspace:FindFirstChild("ActiveTitan")
 				if
-					_trackedTitan ~= nil
-					or #_pylons > 0
-					or Workspace:GetAttribute("TitanShieldActive") == true
+					not titan
+					or not titan:IsA("Model")
+					or titan:GetAttribute("CoreHarvested") == true
 				then
-					TitanShieldService.clearPylons()
-					_trackedTitan = nil
+					if
+						_trackedTitan ~= nil
+						or #_pylons > 0
+						or Workspace:GetAttribute("TitanShieldActive") == true
+					then
+						TitanShieldService.clearPylons()
+						_trackedTitan = nil
+					end
+					return
 				end
-				continue
-			end
 
-			if _trackedTitan ~= titan then
-				if #_pylons > 0 or Workspace:GetAttribute("TitanShieldActive") == true then
-					TitanShieldService.clearPylons()
+				if _trackedTitan ~= titan then
+					if #_pylons > 0 or Workspace:GetAttribute("TitanShieldActive") == true then
+						TitanShieldService.clearPylons()
+					end
+					_trackedTitan = titan
 				end
-				_trackedTitan = titan
-			end
 
-			if titan:GetAttribute("ShieldPylonsDeployed") ~= true then
-				local integrity = _readTitanIntegrity(titan)
-				local shouldDeploy = _isHigherTierTitan(titan) or integrity < 60
-				if shouldDeploy then
-					titan:SetAttribute("ShieldPylonsDeployed", true)
-					local accentAttr = titan:GetAttribute("AccentColor")
-					local accentColor = if typeof(accentAttr) == "Color3"
-						then accentAttr
-						else _getActivePhaseSpec().accentColor
-					TitanShieldService.deployPylons(accentColor)
-					Remotes.get("ActionFeed"):FireAllClients({
-						text = "ORBITALE SCHILD-PYLONE AKTIVIERT! Titan-Schaden halbiert (-50%)!",
-						color = accentColor,
-					})
+				if titan:GetAttribute("ShieldPylonsDeployed") ~= true then
+					local integrity = _readTitanIntegrity(titan)
+					local shouldDeploy = _isHigherTierTitan(titan) or integrity < 60
+					if shouldDeploy then
+						titan:SetAttribute("ShieldPylonsDeployed", true)
+						local accentAttr = titan:GetAttribute("AccentColor")
+						local accentColor = if typeof(accentAttr) == "Color3"
+							then accentAttr
+							else _getActivePhaseSpec().accentColor
+						TitanShieldService.deployPylons(accentColor)
+						Remotes.get("ActionFeed"):FireAllClients({
+							text = "ORBITALE SCHILD-PYLONE AKTIVIERT! Titan-Schaden halbiert (-50%)!",
+							color = accentColor,
+						})
+					end
 				end
-			end
+			end)
 		end
 	end)
 end

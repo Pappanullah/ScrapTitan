@@ -10,6 +10,12 @@ local Remotes = require(Shared:WaitForChild("network"):WaitForChild("Remotes"))
 
 local PlayerDataService = require(script.Parent:WaitForChild("PlayerDataService"))
 local WorldBuilderService = require(script.Parent:WaitForChild("WorldBuilderService"))
+local SafeLoop = require(
+	game:GetService("ReplicatedStorage")
+		:WaitForChild("Shared")
+		:WaitForChild("utils")
+		:WaitForChild("SafeLoop")
+)
 
 export type FlashDealDef = {
 	id: string,
@@ -190,24 +196,26 @@ function FlashDealService.init(): ()
 
 	task.spawn(function()
 		while true do
-			task.wait(1)
-			if _dealIndex >= 1 and _dealIndex <= #FLASH_DEALS then
-				local now = os.clock()
-				if now >= _dealUntil then
-					_activateNextDeal(true)
-				else
-					local formatted = _formatRemaining(_dealUntil - now)
-					if formatted ~= _lastFormattedTimer then
-						_lastFormattedTimer = formatted
-						local deal = FLASH_DEALS[_dealIndex]
-						WorldBuilderService.updateFlashDealDisplay(
-							deal.title,
-							deal.bonusText,
-							formatted
-						)
+			SafeLoop.step("FlashDealService", function()
+				task.wait(1)
+				if _dealIndex >= 1 and _dealIndex <= #FLASH_DEALS then
+					local now = os.clock()
+					if now >= _dealUntil then
+						_activateNextDeal(true)
+					else
+						local formatted = _formatRemaining(_dealUntil - now)
+						if formatted ~= _lastFormattedTimer then
+							_lastFormattedTimer = formatted
+							local deal = FLASH_DEALS[_dealIndex]
+							WorldBuilderService.updateFlashDealDisplay(
+								deal.title,
+								deal.bonusText,
+								formatted
+							)
+						end
 					end
 				end
-			end
+			end)
 		end
 	end)
 end

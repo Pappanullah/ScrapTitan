@@ -13,6 +13,12 @@ local Remotes = require(Shared:WaitForChild("network"):WaitForChild("Remotes"))
 local FeedbackController = require(script.Parent:WaitForChild("FeedbackController"))
 local GoalArrows = require(script.Parent:WaitForChild("GoalArrows"))
 local UiTheme = require(script.Parent.Parent:WaitForChild("ui"):WaitForChild("UiTheme"))
+local SafeLoop = require(
+	game:GetService("ReplicatedStorage")
+		:WaitForChild("Shared")
+		:WaitForChild("utils")
+		:WaitForChild("SafeLoop")
+)
 local FeatureFlags = require(
 	game:GetService("ReplicatedStorage")
 		:WaitForChild("Shared")
@@ -488,8 +494,10 @@ function TutorialController.init(): ()
 
 	task.spawn(function()
 		while true do
-			_refreshCutParts()
-			task.wait(0.5)
+			SafeLoop.step("TutorialController", function()
+				_refreshCutParts()
+				task.wait(0.5)
+			end)
 		end
 	end)
 

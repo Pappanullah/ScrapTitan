@@ -18,6 +18,12 @@ local CarryService = require(script.Parent:WaitForChild("CarryService"))
 local PlayerDataService = require(script.Parent:WaitForChild("PlayerDataService"))
 local SecurityAudit = require(script.Parent:WaitForChild("SecurityAudit"))
 local ToolVisualService = require(script.Parent:WaitForChild("ToolVisualService"))
+local SafeLoop = require(
+	game:GetService("ReplicatedStorage")
+		:WaitForChild("Shared")
+		:WaitForChild("utils")
+		:WaitForChild("SafeLoop")
+)
 
 local WorldBuilderService = {}
 
@@ -10410,37 +10416,39 @@ function WorldBuilderService.init(): ()
 	-- Leaderboard-Update alle 3s (aktualisiert Front- & Back-Tafel)
 	task.spawn(function()
 		while true do
-			task.wait(3)
-			if #_leaderboardLabels > 0 then
-				local entries: { { name: string, cash: number, passive: number } } = {}
-				for _, p in ipairs(Players:GetPlayers()) do
-					local s = PlayerDataService.get(p)
-					if s then
-						table.insert(entries, {
-							name = p.DisplayName,
-							cash = s.cash,
-							passive = PlayerDataService.getPassiveIncome(p),
-						})
+			SafeLoop.step("WorldBuilderService", function()
+				task.wait(3)
+				if #_leaderboardLabels > 0 then
+					local entries: { { name: string, cash: number, passive: number } } = {}
+					for _, p in ipairs(Players:GetPlayers()) do
+						local s = PlayerDataService.get(p)
+						if s then
+							table.insert(entries, {
+								name = p.DisplayName,
+								cash = s.cash,
+								passive = PlayerDataService.getPassiveIncome(p),
+							})
+						end
+					end
+					table.sort(entries, function(a, b)
+						return a.cash > b.cash
+					end)
+					local lines = { "TOP SAMMLER" }
+					for idx = 1, math.min(5, #entries) do
+						local e = entries[idx]
+						table.insert(
+							lines,
+							string.format("#%d %s — $%d (+$%d/s)", idx, e.name, e.cash, e.passive)
+						)
+					end
+					local boardText = table.concat(lines, "\n")
+					for _, lbl in ipairs(_leaderboardLabels) do
+						if lbl.Parent then
+							lbl.Text = boardText
+						end
 					end
 				end
-				table.sort(entries, function(a, b)
-					return a.cash > b.cash
-				end)
-				local lines = { "TOP SAMMLER" }
-				for idx = 1, math.min(5, #entries) do
-					local e = entries[idx]
-					table.insert(
-						lines,
-						string.format("#%d %s — $%d (+$%d/s)", idx, e.name, e.cash, e.passive)
-					)
-				end
-				local boardText = table.concat(lines, "\n")
-				for _, lbl in ipairs(_leaderboardLabels) do
-					if lbl.Parent then
-						lbl.Text = boardText
-					end
-				end
-			end
+			end)
 		end
 	end)
 

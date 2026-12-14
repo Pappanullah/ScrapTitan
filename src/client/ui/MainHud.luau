@@ -5600,7 +5600,7 @@ function MainHud.init(
 		local half = if touch then -178 else -230
 		toastLbl.Position = if UiTheme.isWindowOpen()
 			then UDim2.new(0.5, half, 0, 4)
-			else UDim2.new(0.5, half, 1, if touch then -108 else -156)
+			else UDim2.new(0.5, half, 1, if touch then -108 else -124)
 		local aerial = screenGui:FindFirstChild("AerialReadyPill")
 		if touch and aerial and aerial:IsA("GuiObject") and aerial.Visible then
 			toastLbl.Position =

@@ -12,6 +12,12 @@ local AnalyticsService = require(script.Parent:WaitForChild("AnalyticsService"))
 local DataService = require(script.Parent:WaitForChild("DataService"))
 local PlayerDataService = require(script.Parent:WaitForChild("PlayerDataService"))
 local SecurityAudit = require(script.Parent:WaitForChild("SecurityAudit"))
+local SafeLoop = require(
+	game:GetService("ReplicatedStorage")
+		:WaitForChild("Shared")
+		:WaitForChild("utils")
+		:WaitForChild("SafeLoop")
+)
 
 local SupplyDropService = {}
 
@@ -226,8 +232,10 @@ function SupplyDropService.init(): ()
 	task.spawn(function()
 		task.wait(FIRST_DROP_DELAY_SECONDS)
 		while true do
-			_spawnSupplyDrop()
-			task.wait(DROP_INTERVAL_SECONDS)
+			SafeLoop.step("SupplyDropService", function()
+				_spawnSupplyDrop()
+				task.wait(DROP_INTERVAL_SECONDS)
+			end)
 		end
 	end)
 end

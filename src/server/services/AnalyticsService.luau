@@ -10,6 +10,12 @@ local Overhaul72Config = require(Shared:WaitForChild("config"):WaitForChild("Ove
 local Remotes = require(Shared:WaitForChild("network"):WaitForChild("Remotes"))
 
 local DataService = require(script.Parent:WaitForChild("DataService"))
+local SafeLoop = require(
+	game:GetService("ReplicatedStorage")
+		:WaitForChild("Shared")
+		:WaitForChild("utils")
+		:WaitForChild("SafeLoop")
+)
 
 local AnalyticsService = {}
 
@@ -249,10 +255,12 @@ function AnalyticsService.init(): ()
 
 	task.spawn(function()
 		while true do
-			task.wait(FLUSH_SECONDS)
-			for player in _events do
-				_flush(player)
-			end
+			SafeLoop.step("AnalyticsService", function()
+				task.wait(FLUSH_SECONDS)
+				for player in _events do
+					_flush(player)
+				end
+			end)
 		end
 	end)
 

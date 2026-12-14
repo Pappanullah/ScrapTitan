@@ -7,6 +7,12 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Remotes = require(Shared:WaitForChild("network"):WaitForChild("Remotes"))
+local SafeLoop = require(
+	game:GetService("ReplicatedStorage")
+		:WaitForChild("Shared")
+		:WaitForChild("utils")
+		:WaitForChild("SafeLoop")
+)
 
 export type PityData = {
 	epic: number,
@@ -656,11 +662,13 @@ function DataService.init(): ()
 
 	task.spawn(function()
 		while true do
-			task.wait(AUTOSAVE_INTERVAL)
-			for _, player in Players:GetPlayers() do
-				DataService.savePlayer(player)
-				task.wait(0.5)
-			end
+			SafeLoop.step("DataService", function()
+				task.wait(AUTOSAVE_INTERVAL)
+				for _, player in Players:GetPlayers() do
+					DataService.savePlayer(player)
+					task.wait(0.5)
+				end
+			end)
 		end
 	end)
 end

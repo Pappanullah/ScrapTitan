@@ -14,6 +14,12 @@ local Remotes = require(Shared:WaitForChild("network"):WaitForChild("Remotes"))
 local CarryService = require(script.Parent:WaitForChild("CarryService"))
 local PlayerDataService = require(script.Parent:WaitForChild("PlayerDataService"))
 local WorldBuilderService = require(script.Parent:WaitForChild("WorldBuilderService"))
+local SafeLoop = require(
+	game:GetService("ReplicatedStorage")
+		:WaitForChild("Shared")
+		:WaitForChild("utils")
+		:WaitForChild("SafeLoop")
+)
 
 local WorldEventService = {}
 
@@ -246,10 +252,12 @@ function WorldEventService.init(): ()
 	task.spawn(function()
 		task.wait(WorldEventConfig.FIRST_EVENT_DELAY)
 		while true do
-			WorldEventService.startEvent(nil)
-			local waitSec =
-				_rng:NextInteger(WorldEventConfig.MIN_INTERVAL, WorldEventConfig.MAX_INTERVAL)
-			task.wait(waitSec)
+			SafeLoop.step("WorldEventService", function()
+				WorldEventService.startEvent(nil)
+				local waitSec =
+					_rng:NextInteger(WorldEventConfig.MIN_INTERVAL, WorldEventConfig.MAX_INTERVAL)
+				task.wait(waitSec)
+			end)
 		end
 	end)
 end

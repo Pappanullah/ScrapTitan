@@ -14,6 +14,12 @@ local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Remotes = require(Shared:WaitForChild("network"):WaitForChild("Remotes"))
 
 local CarryService = require(script.Parent:WaitForChild("CarryService"))
+local SafeLoop = require(
+	game:GetService("ReplicatedStorage")
+		:WaitForChild("Shared")
+		:WaitForChild("utils")
+		:WaitForChild("SafeLoop")
+)
 
 local ScrapRainService = {}
 
@@ -160,10 +166,12 @@ function ScrapRainService.init(): ()
 	task.spawn(function()
 		task.wait(FIRST_AFTER)
 		while true do
-			if #Players:GetPlayers() > 0 then
-				ScrapRainService.rainNow()
-			end
-			task.wait(EVERY)
+			SafeLoop.step("ScrapRainService", function()
+				if #Players:GetPlayers() > 0 then
+					ScrapRainService.rainNow()
+				end
+				task.wait(EVERY)
+			end)
 		end
 	end)
 end

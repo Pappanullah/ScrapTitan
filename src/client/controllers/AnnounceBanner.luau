@@ -93,7 +93,16 @@ function AnnounceBanner.init(): ()
 			local jump = string.find(text, "Spring", 1, true)
 				or string.find(text, "SPRING", 1, true)
 				or string.find(text, "SLAM", 1, true)
-			show(if jump then "⚡ SPRING!" else "⚡ LAUF WEG!", 1.8)
+			-- zeigt die Hauptanzeige schon eine Warnung mit Balken, bleibt diese hier weg
+			task.delay(0.15, function()
+				local hud = Players.LocalPlayer:FindFirstChild("PlayerGui")
+				local main = hud and hud:FindFirstChild("ScrapTitanMainHud")
+				local pill = main and main:FindFirstChild("BossWarnPill")
+				if pill and pill:IsA("GuiObject") and pill.Visible then
+					return
+				end
+				show(if jump then "⚡ SPRING!" else "⚡ LAUF WEG!", 1.8)
+			end)
 		elseif string.sub(text, 1, #"★") == "★" then
 			PopupQueue.push(SECONDS, function()
 				if text == "★ OFEN-AUSBRUCH!" then

@@ -15,6 +15,12 @@ local AnalyticsService = require(script.Parent:WaitForChild("AnalyticsService"))
 local CarryService = require(script.Parent:WaitForChild("CarryService"))
 local PlayerDataService = require(script.Parent:WaitForChild("PlayerDataService"))
 local SecurityAudit = require(script.Parent:WaitForChild("SecurityAudit"))
+local SafeLoop = require(
+	game:GetService("ReplicatedStorage")
+		:WaitForChild("Shared")
+		:WaitForChild("utils")
+		:WaitForChild("SafeLoop")
+)
 
 type DockDefenseRig = {
 	owner: Player,
@@ -290,44 +296,50 @@ function DockDefenseService.init(): ()
 	-- Stun-Turret Scan-Loop (alle 0.6s)
 	task.spawn(function()
 		while true do
-			task.wait(0.6)
-			local now = os.clock()
-			for owner, rig in pairs(_rigs) do
-				if rig.turretBarrel and rig.turretBarrel.Parent and now >= rig.empDisabledUntil then
-					local dockPos = rig.dockCF.Position
-					local hasPower = PlayerDataService.hasSkill(owner, "Tyc_TurretPower")
-					local turretRange = if hasPower then 28 else 22
-					local slowDur = if hasPower then 3.5 else 2.0
-					for _, candidate in ipairs(Players:GetPlayers()) do
-						if candidate ~= owner then
-							local alive, hrp = SecurityAudit.isAlive(candidate)
-							if
-								alive
-								and hrp
-								and (hrp.Position - dockPos).Magnitude <= turretRange
-							then
-								local hum = candidate.Character
-									and candidate.Character:FindFirstChildOfClass("Humanoid")
-								if hum then
-									hum.WalkSpeed = 9
-									task.delay(slowDur, function()
-										if candidate.Parent == Players then
-											CarryService.recalculateWalkSpeed(candidate)
-										end
-									end)
+			SafeLoop.step("DockDefenseService", function()
+				task.wait(0.6)
+				local now = os.clock()
+				for owner, rig in pairs(_rigs) do
+					if
+						rig.turretBarrel
+						and rig.turretBarrel.Parent
+						and now >= rig.empDisabledUntil
+					then
+						local dockPos = rig.dockCF.Position
+						local hasPower = PlayerDataService.hasSkill(owner, "Tyc_TurretPower")
+						local turretRange = if hasPower then 28 else 22
+						local slowDur = if hasPower then 3.5 else 2.0
+						for _, candidate in ipairs(Players:GetPlayers()) do
+							if candidate ~= owner then
+								local alive, hrp = SecurityAudit.isAlive(candidate)
+								if
+									alive
+									and hrp
+									and (hrp.Position - dockPos).Magnitude <= turretRange
+								then
+									local hum = candidate.Character
+										and candidate.Character:FindFirstChildOfClass("Humanoid")
+									if hum then
+										hum.WalkSpeed = 9
+										task.delay(slowDur, function()
+											if candidate.Parent == Players then
+												CarryService.recalculateWalkSpeed(candidate)
+											end
+										end)
+									end
+									Remotes.get("GadgetVfx"):FireAllClients({
+										kind = "TurretLaser",
+										origin = rig.turretBarrel.Position,
+										target = hrp.Position,
+										color = Color3.fromRGB(0, 225, 255),
+									})
+									break
 								end
-								Remotes.get("GadgetVfx"):FireAllClients({
-									kind = "TurretLaser",
-									origin = rig.turretBarrel.Position,
-									target = hrp.Position,
-									color = Color3.fromRGB(0, 225, 255),
-								})
-								break
 							end
 						end
 					end
 				end
-			end
+			end)
 		end
 	end)
 end

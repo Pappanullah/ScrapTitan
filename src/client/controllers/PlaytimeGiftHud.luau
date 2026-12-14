@@ -6,6 +6,12 @@ local Players = game:GetService("Players")
 
 local ShopIcons =
 	require(script.Parent.Parent:WaitForChild("ui"):WaitForChild("hud"):WaitForChild("ShopIcons"))
+local SafeLoop = require(
+	game:GetService("ReplicatedStorage")
+		:WaitForChild("Shared")
+		:WaitForChild("utils")
+		:WaitForChild("SafeLoop")
+)
 
 local PlaytimeGiftHud = {}
 
@@ -65,17 +71,19 @@ function PlaytimeGiftHud.init(): ()
 
 	task.spawn(function()
 		while true do
-			task.wait(0.5)
-			label.Visible = left >= 0
-			if left >= 0 then
-				local running = player:GetAttribute("GiftRunning") == true
-				-- zwischen den Server-Werten (alle 5 s) selbst weiterzaehlen
-				local elapsed = if running then math.min(5, os.clock() - readAt) else 0
-				local seconds = math.max(0, math.ceil(left - elapsed))
-				label.Text = if running or seconds == 0
-					then string.format("Bonus %d:%02d", seconds // 60, seconds % 60)
-					else "Bonus: lauf los!"
-			end
+			SafeLoop.step("PlaytimeGiftHud", function()
+				task.wait(0.5)
+				label.Visible = left >= 0
+				if left >= 0 then
+					local running = player:GetAttribute("GiftRunning") == true
+					-- zwischen den Server-Werten (alle 5 s) selbst weiterzaehlen
+					local elapsed = if running then math.min(5, os.clock() - readAt) else 0
+					local seconds = math.max(0, math.ceil(left - elapsed))
+					label.Text = if running or seconds == 0
+						then string.format("Bonus %d:%02d", seconds // 60, seconds % 60)
+						else "Bonus: lauf los!"
+				end
+			end)
 		end
 	end)
 end

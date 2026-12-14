@@ -13,6 +13,12 @@ local CarryService = require(script.Parent:WaitForChild("CarryService"))
 local DataService = require(script.Parent:WaitForChild("DataService"))
 local PlayerDataService = require(script.Parent:WaitForChild("PlayerDataService"))
 local SecurityAudit = require(script.Parent:WaitForChild("SecurityAudit"))
+local SafeLoop = require(
+	game:GetService("ReplicatedStorage")
+		:WaitForChild("Shared")
+		:WaitForChild("utils")
+		:WaitForChild("SafeLoop")
+)
 
 type AuctionLot = {
 	name: string,
@@ -233,8 +239,10 @@ function AuctionService.init(): ()
 	task.spawn(function()
 		task.wait(120)
 		while true do
-			AuctionService.startAuction()
-			task.wait(360)
+			SafeLoop.step("AuctionService", function()
+				AuctionService.startAuction()
+				task.wait(360)
+			end)
 		end
 	end)
 end
