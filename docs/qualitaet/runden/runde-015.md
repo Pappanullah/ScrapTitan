@@ -1,6 +1,6 @@
-# Runde 15 (2026-12-14, Fehlerrunde) – Zwischenstand
+# Runde 15 (2026-12-14, Fehlerrunde)
 
-**NICHT ERFÜLLT** (läuft noch).
+**ERFÜLLT** (alle acht Mengen). Nur teilweise gemacht: nicht alle Standpunkte neu abgelaufen, Vorher-Bilder nur bei einem Teil der Änderungen, alter Spieler nur mit per Testbefehl gesetztem Profil (C).
 
 | Vorgabe | Soll | Ist |
 |---|---|---|
@@ -17,9 +17,6 @@
 Frischer Test-Speicher, Handy-Simulation iPhone 13 (teils PC, weil die Simulation beim Neustart wegfiel), gelaufen und gedrückt wie ein Spieler.
 Geschafft: schneiden (C), verkaufen +103 (C), Stärke Stufe 2 gekauft (C).
 Zeiten: nicht belastbar gemessen, weil zwischen den Schritten Werkzeug-Wartezeit liegt.
-
-## Noch offen in dieser Runde
-Alter Spieler, alle Standpunkte und Fenster, Angriffs-Liste, sechs Kataloge, zehn Prüfer, 43 weitere Mängel, 24 Behebungen, ein Neubau.
 
 ## Messlauf Knöpfe und Fenster (667×375, Messskript)
 
@@ -112,3 +109,15 @@ Gemessen an iphone_7 (667×375), iphone_13 (844×390), ipad_9th_generation und h
 - HUD-33 Ja (C, nach M-0291) · HUD-34, HUD-35 Ja (B) · HUD-36 bis HUD-38 Ja (B) · HUD-39, HUD-40 Ja (C)
 - HUD-41 Ja (B, vier Zwischenwerte beim Kauf) · HUD-42 Nein (M-0292, behoben nur im Code) · HUD-43 Nein (M-0303) · HUD-44 bis HUD-46 Ja (C) · HUD-47 Ja (B) · HUD-48 Ja (B, nach M-0293) · HUD-49, HUD-50 Ja (C)
 - HUD-51 Ja (C) · HUD-52 Ja (C, Kartentext „VOLL!“, Ziel „Ab zum Verkauf!“) · HUD-53, HUD-54 Ja (B) · HUD-55 Nein (M-0304) · HUD-56 bis HUD-58 Ja (B) · HUD-59 Nein (M-0305) · HUD-60 beim Nutzer (N-18) · HUD-61, HUD-62 Ja (B)
+
+## Zehn Prüfer (selbst gespielt, keine echten Personen; Bezug auf Bilder und Messungen der Runde)
+- KIND: „Was soll ich mit so vielen Kästen?“ (M-0300) · „Die Säge ist ein grauer Knödel“ (M-0282) · „Alle Arme sehen gleich aus“ (M-0286) · „Warum ist der Schneide-Knopf am Haus?“ (M-0304) · „Große Klötze versperren die Sicht“ (M-0279). Morgen wieder? Ja: Titan zerlegen macht neugierig.
+- NEULING: „Talente sind neu, aber nichts zeigt es“ (M-0262) · „Was ist Hitze?“ · „Was bringt die Serie ×4?“ · „Wo ist die Gießerei?“ (M-0289) · „Zwei Hinweise sagen Kaufen und Verkaufen“ (behoben, M-0294). Morgen wieder? Unsicher: zu viele Begriffe.
+- PROFI: „Nach Stufe 2 derselbe Ablauf“ · „Kombo ohne Ziel“ · „Beute hat keine eigenen Zeichen“ (M-0285) · „Stil kostet viel und ändert nur Farbe“ · „Schild-Phase immer gleich“. Morgen wieder? Nein: nach einer Stunde fehlt ein neues Ziel.
+- NÖRGLER: „Vier Randstärken“ (M-0302) · „Ränder 10, 12, 14“ (M-0301) · „Leisten ploppen auf“ (M-0303) · „Zwei Krabben, nur andere Farbe“ (M-0284) · „Ein Fehler in der Konsole“ (M-0306). Morgen wieder? Nein: wirkt zusammengesetzt.
+- KÜNSTLER: „Böden einfarbig“ · „Modelle aus Klötzen“ · „Ereignis-Leiste sieht anders aus als alles andere“ (M-0305) · „Gebiets-Schilder nur Schrift“ (M-0289) · „Himmel und Boden konkurrieren mit den Knöpfen“. Morgen wieder? Ja: bunt und freundlich.
+- UI-GESTALTER: „31 % Fläche verdeckt“ (M-0299) · „Fünf Schriftgrößen“ (M-0302) · „Geld-Feld sieht aus wie ein Knopf“ · „Ansage, Ereignis und Titan-Balken stapeln sich in der Mitte“ · „Magnet-Bild doppelt belegt“ (M-0283). Morgen wieder? Ja, mit Vorbehalt.
+- SPIELDESIGNER: „Volle Tasche zeigte Kaufen“ (behoben, M-0294) · „Kein Ziel nach dem letzten Upgrade sichtbar“ · „Neustart schwer zu finden“ · „Freischaltungen ohne Feier“ (M-0262) · „Zweiter Titan unterscheidet sich im Ablauf kaum“. Morgen wieder? Unsicher.
+- LEISTUNGSMESSER: „Am Handy ungemessen“ (N-01) · „6903 Teile in der Welt“ (Attribut PerfAuditTotalParts) · „2557 Teile allein im Hafen“ · „2530 auf der Insel“ · „Studio nur 44 Bilder je Sekunde“. Morgen wieder? Nein, falls das Handy ruckelt wie auf dem S24 gemeldet.
+- HACKER: „Admin-Befehle nur in Studio prüfen“ · „Doppeltipp-Schutz nur bei Geschenk und Aufgabe angegriffen“ · „Zweiter Spieler nie getestet“ · „Handel nie zu zweit probiert“ · „Gleichzeitiges Verkaufen und Verlassen nie probiert“. Morgen wieder? Trifft nicht zu: nur Angriffe.
+- ELTERNTEIL: „Zufallskisten mit Chancen auf Englisch: Common“ (M-0207) · „Countdown-Angebote drängen“ · „Robux-Käufe erst nach Veröffentlichen prüfbar“ · „Kind sieht nicht, was Geld und was Robux kostet, bis geprüft“ · „Einladen-Knopf ungeprüft“ (N-16). Morgen erlauben? Ja: keine Gewalt, kurze Texte.

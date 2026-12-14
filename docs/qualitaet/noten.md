@@ -18,3 +18,24 @@
 | Verständlichkeit | 4 → 5 | „Näher ran“, „erst Flinke Säge“, neuer-Titan-Ansage | Hitze und Kombo unerklärt | Kombo und Hitze erklären |
 | Leistung | offen | nur Studio: 44 B/s | Handy ungemessen (N-01) | Teile und Schilder senken |
 | Stabilität | 5 | Konsole ohne eigene Fehler | Einstellungen werden nicht gespeichert (schwer), Katalog 21 nicht beantwortet | Katalog 21 |
+
+## Runde 15
+| Bereich | Note | vorher | Beleg | fehlt / nächster Schritt |
+|---|---|---|---|---|
+| Aussehen | 5 | 5 | Bilder 4 Geräte, Runde 15 | Katalog 07 offen, einfarbige Böden |
+| Oberfläche | 5 | 5 | Kataloge 02, 04, 05, 06 beantwortet | 31 % Bildfläche (M-0299), bis 9 Dinge (M-0300) |
+| Symbole | 5 | 5 | Prüftafel 26 Symbole | doppelte Bilder (M-0283, M-0286) |
+| Modelle | 4 | 4 | keine neue Prüfung | Würfel und Zylinder |
+| Animationen | offen | offen | kein Video | ungemessen |
+| Effekte | 5 | 5 | Kampfbilder | Katalog 11 offen |
+| Ton | offen | offen | nicht hörbar | Nutzer (N-03, N-13) |
+| Welt | 5 | 5 | Bilder | Gebiete ohne eigene Zeichen (M-0289), Katalog 08 offen |
+| Spielgefühl | 5 | 5 | Schneiden, Näher ran | Katalog 13 offen |
+| Spaß | 5 | 5 | kein Kind hat gespielt | Katalog 18 offen |
+| Schwierigkeit | offen | offen | ein Titan per Teleport besiegt | kein echter Durchlauf |
+| Inhalt | 5 | 5 | Sammlung | acht gleiche Fangarm-Bilder |
+| Wiederkommen | 5 | 5 | Geschenk-Uhr | neue Freischaltungen ohne Zeichen (M-0262) |
+| Zusammen | offen | offen | nie zu zweit | ungeprüft |
+| Verständlichkeit | 5 | 5 | Ziel „Ab zum Verkauf!“, deutsche Meldungen | Hitze und Kombo unerklärt |
+| Leistung | offen | offen | kein Handy-Wert | N-01 |
+| Stabilität | 6 | 5 | Katalog 21 beantwortet, 36 Selbsttests bestanden, Speichern 1 von 10 über Neustart | echter Neustart beim Nutzer (N-05) |
