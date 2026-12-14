@@ -27,7 +27,8 @@ local ACCELERATION = 140
 local ACCELERATION_PER_LEVEL = 30
 local FULL_TOAST_INTERVAL = 20
 
-type Pull = { player: Player, speed: number }
+-- position: nur gerechnet. Das Teil selbst fliegt auf jedem Geraet (MagnetFlight), sonst ruckelt es
+type Pull = { player: Player, speed: number, position: Vector3 }
 
 local MagnetService = {}
 local _pulls: { [BasePart]: Pull } = {}
@@ -101,7 +102,12 @@ local function _findCollector(part: BasePart, weight: number): Player?
 end
 
 local function _release(part: BasePart): ()
+	local pull = _pulls[part]
+	if pull then
+		part.CFrame = part.CFrame + (pull.position - part.Position)
+	end
 	_pulls[part] = nil
+	part:SetAttribute("PullUserId", nil)
 	part.Anchored = false
 	part.CanCollide = true
 end
@@ -128,10 +134,14 @@ local function _step(dt: number): ()
 			if not player then
 				continue
 			end
-			pull = { player = player, speed = START_SPEED }
+			pull = { player = player, speed = START_SPEED, position = child.Position }
 			_pulls[child] = pull
 			child.Anchored = true
 			child.CanCollide = false
+			local level = PlayerDataService.getUpgradeLevel(player, "MagnetRadius")
+			child:SetAttribute("PullAccel", ACCELERATION + ACCELERATION_PER_LEVEL * (level - 1))
+			child:SetAttribute("PullSpeed", START_SPEED)
+			child:SetAttribute("PullUserId", player.UserId)
 		end
 		local active = pull :: Pull
 		local hrp = _rootOf(active.player)
@@ -141,10 +151,11 @@ local function _step(dt: number): ()
 		end
 		local level = PlayerDataService.getUpgradeLevel(active.player, "MagnetRadius")
 		active.speed += (ACCELERATION + ACCELERATION_PER_LEVEL * (level - 1)) * dt
-		local delta = hrp.Position - child.Position
+		local delta = hrp.Position - active.position
 		local step = math.min(delta.Magnitude, active.speed * dt)
 		if delta.Magnitude - step <= PICKUP_DISTANCE then
 			child.CFrame = child.CFrame + (hrp.Position - child.Position)
+			active.position = hrp.Position
 			if not CarryService.tryPickup(active.player, dropId) then
 				_release(child)
 				-- kurz warten, sonst haengt das Teil am Spieler fest
@@ -153,7 +164,7 @@ local function _step(dt: number): ()
 				_pulls[child] = nil
 			end
 		else
-			child.CFrame = child.CFrame + delta.Unit * step
+			active.position += delta.Unit * step
 		end
 	end
 end

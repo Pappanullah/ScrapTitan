@@ -2,7 +2,6 @@
 
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
-local RunService = game:GetService("RunService")
 local Workspace = game:GetService("Workspace")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
@@ -81,7 +80,6 @@ local _tierConns: { [Player]: RBXScriptConnection } = {}
 local _removingConn: RBXScriptConnection? = nil
 local _addedConn: RBXScriptConnection? = nil
 local _cutConn: RBXScriptConnection? = nil
-local _heartbeatConn: RBXScriptConnection? = nil
 local _landingPadPositions: { Vector3 } = {}
 local _lastCutAt: { [Player]: number } = {}
 local _lastCutPos: { [Player]: Vector3 } = {}
@@ -238,6 +236,8 @@ local function _ensureDrone(player: Player, hrp: BasePart, humanoid: Humanoid): 
 		then nearestPad + Vector3.new(0, 0.75, 0)
 		else hrp.Position + SHOULDER_OFFSET
 	_applyTierVisuals(player, drone)
+	-- bewegt wird sie auf jedem Geraet selbst (DroneFollow): vom Server geschoben ruckelte sie
+	drone:SetAttribute("OwnerUserId", player.UserId)
 	drone.Parent = _getDronesFolder()
 
 	_drones[player] = drone
@@ -249,6 +249,19 @@ local function _ensureDrone(player: Player, hrp: BasePart, humanoid: Humanoid): 
 	end)
 
 	return drone
+end
+
+-- an der Lande-Plattform ruht die Drohne: nur der Server kennt deren Plaetze
+local function _updateRest(player: Player, hrp: BasePart): ()
+	local drone = _drones[player]
+	if not drone then
+		return
+	end
+	local pad, dist = _findNearestLandingPad(hrp.Position)
+	local resting = dist <= DOCK_REST_RADIUS
+	drone:SetAttribute("RestAt", if resting then pad else nil)
+	-- nur grob nachziehen, damit sie beim Nachladen der Welt (Streaming) nicht zurueckbleibt
+	drone.Position = if resting then pad else hrp.Position + SHOULDER_OFFSET
 end
 
 local function _tryAutoHaul(player: Player, hrp: BasePart): ()
@@ -398,36 +411,6 @@ function CompanionDroneService.init(): ()
 			end
 		end)
 
-	_heartbeatConn = RunService.Heartbeat:Connect(function(dt: number)
-		local t = os.clock()
-		local alpha = math.clamp(dt * 8, 0, 1)
-		for player, drone in pairs(_drones) do
-			if not drone.Parent then
-				_drones[player] = nil
-				continue
-			end
-			local hrp = _getAliveCharacterParts(player)
-			if not hrp then
-				_destroyDrone(player)
-				continue
-			end
-
-			local nearestPad, padDist = _findNearestLandingPad(hrp.Position)
-			local targetPos: Vector3
-			if padDist <= DOCK_REST_RADIUS then
-				targetPos = nearestPad + Vector3.new(0, 0.75 + math.sin(t * 2.0) * 0.12, 0)
-			else
-				local orbitOffset = Vector3.new(
-					math.cos(t * 2.2) * 0.45,
-					math.sin(t * 3.1) * 0.25,
-					math.sin(t * 2.2) * 0.45
-				)
-				targetPos = hrp.Position + SHOULDER_OFFSET + orbitOffset
-			end
-			drone.Position = drone.Position:Lerp(targetPos, alpha)
-		end
-	end)
-
 	task.spawn(function()
 		while _initialized do
 			for _, player in ipairs(Players:GetPlayers()) do
@@ -443,6 +426,7 @@ function CompanionDroneService.init(): ()
 				end
 
 				_ensureDrone(player, hrp, humanoid)
+				_updateRest(player, hrp)
 				_tryAutoHaul(player, hrp)
 				_trySupportLaserTick(player, hrp)
 			end

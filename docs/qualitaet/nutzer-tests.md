@@ -19,3 +19,5 @@
 | N-16 | Nach dem Veröffentlichen: Öffnet „Freunde“ das Einladen-Fenster? (KN-26) | offen |  |
 | N-17 | Am Handy: Drehst du das Gerät um, stimmt alles noch? Am breiten Monitor: Liegt etwas verloren ganz am Rand? (HUD-20, HUD-21) | offen |  |
 | N-18 | Zeig jemandem ein Bildschirmfoto 3 Sekunden: Kann die Person sagen, was man tun soll? (HUD-60) | offen |  |
+
+| N-RUCKELN | Am Handy: laufen und den Titan schneiden. Schweben Drohne und Beute flüssig, ruckelt es noch? | offen |
