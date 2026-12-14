@@ -28,7 +28,7 @@ Bewertet wird nur, was nachgesehen wurde. „Ungeprüft“ heißt: nicht darauf 
 | MicroProfiler | Ruckler | ungenutzt | braucht Studio im Vordergrund |
 | Analytics | Trichter, Geldflüsse | **verbessert** | vorher nur 10 von rund 35 Geldquellen erfasst |
 | ConfigService | Werte ändern ohne Neustart, A/B-Test | fehlt | Liste A |
-| Abzeichen | Sammeln, Wiederkommen | im Spiel eingebaut | Anlegen wartet auf zwei Freigaben (Ordner `assets/badges`, Berechtigung Abzeichen) |
+| Abzeichen | Sammeln, Wiederkommen | **neu genutzt** | 5 angelegt am 14.12.2026, 0 Robux; wirken nach dem Veröffentlichen |
 | Neue Audio-Schnittstelle, Input Action System | Ton, Eingaben | alt selbstgebaut | Umbau groß, kaum sichtbar |
 
 ## 2. Bewertung
@@ -43,7 +43,7 @@ A) Sofort (kostenlos, sicher)
 - Fünf Vorschaubilder aus dem Spiel erzeugen (Ideen stehen in `LAUNCH_CHECKLIST.md`)
 
 B) Später (braucht Vorbereitung oder dein Ja)
-- Abzeichen: freigegeben; 5 pro Tag kostenlos. Nummern danach in `src/shared/config/Badges.luau`
+- Abzeichen: freigegeben; 5 pro Tag kostenlos. **erledigt** (Nummern in `src/shared/config/Badges.luau`)
 - Vorschaubild-Personalisierung: 2 bis 5 Bilder aktivieren (im Creator-Dashboard)
 - UIBlur (Studio-Beta): unscharfer Hintergrund hinter Fenstern
 - Ungenutzte Pakete entfernen
