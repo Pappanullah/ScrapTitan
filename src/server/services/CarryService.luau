@@ -662,13 +662,6 @@ end
 function CarryService.init(): ()
 	_initCollisionGroups()
 
-	Remotes.get("PickupScrap").OnServerEvent:Connect(function(player: Player, dropId: unknown)
-		if typeof(dropId) ~= "string" then
-			return
-		end
-		CarryService.tryPickup(player, dropId)
-	end)
-
 	Remotes.get("DropScrap").OnServerEvent:Connect(function(player: Player)
 		CarryService.dropLastItem(player)
 	end)

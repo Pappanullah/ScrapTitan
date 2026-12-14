@@ -9,3 +9,4 @@ sourcemap.json
 Thumbs.db
 sourcemap.json
 globalTypes.d.luau
+__pycache__/

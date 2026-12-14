@@ -6,7 +6,7 @@
 - **Vor jeder größeren Aufgabe lesen:**
   - `docs/AGENT_HANDOFF.md` (vollständige Systemarchitektur, Services, Remotes, Smoke-Flags)
   - `docs/FRONTPAGE_DESIGN_BIBLE.md` (Top-10-Roblox-Design-Vision, Core-Loop, Retention)
-  - `.agents/rules/scraptitan-laws.md` (permanent erzwungene Gesetze)
+  - `.claude/rules/scraptitan-laws.md` (permanent erzwungene Gesetze)
   - `docs/Obsidian_roblox_vault/00_Dashboard.md` (bei Bedarf für Querverweise)
 - **Kommunikationsstil:** Deutsch, direkt, pragmatisch, ohne Floskeln. Keine generischen Platzhalter.
 

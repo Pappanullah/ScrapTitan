@@ -751,22 +751,9 @@ function DockTrophyService.refreshTrophy(player: Player): ()
 	end
 
 	local profileAny = session.profile :: any
-	local unlockedList = _buildContractShowcase(
-		model,
-		baseCF,
-		profileAny.unlockedTitles,
-		player,
-		dockIndex,
-		rebirths
-	)
+	_buildContractShowcase(model, baseCF, profileAny.unlockedTitles, player, dockIndex, rebirths)
 
 	model.Parent = folder
-
-	local syncPayload: Remotes.TrophyShowcasePayload = {
-		unlockedTrophies = unlockedList,
-		dockIndex = dockIndex,
-	}
-	Remotes.get("TrophyShowcaseSync"):FireClient(player, syncPayload)
 end
 
 function DockTrophyService.init(): ()

@@ -23,11 +23,6 @@ jobs:
         # fest auf die gepruefte Version v0.2.1
         uses: CompeyDev/setup-rokit@1d9390883f7ebce19d48f5b8d006e11d387c92ab
 
-      - name: Install packages
-        run: |
-          wally install
-          mkdir -p Packages ServerPackages
-
       - name: Check formatting (StyLua)
         run: stylua --check src/
 
@@ -54,11 +49,6 @@ jobs:
       - name: Setup Rokit toolchain
         # fest auf die gepruefte Version v0.2.1
         uses: CompeyDev/setup-rokit@1d9390883f7ebce19d48f5b8d006e11d387c92ab
-
-      - name: Install packages
-        run: |
-          wally install
-          mkdir -p Packages ServerPackages
 
       - name: Build Roblox place file
         run: rojo build default.project.json -o ScrapTitan.rbxl

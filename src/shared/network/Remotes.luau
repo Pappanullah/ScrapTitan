@@ -346,11 +346,6 @@ export type TitanCollapseFinisherPayload = {
 	bonusPercent: number?,
 }
 
-export type TrophyShowcasePayload = {
-	unlockedTrophies: { string },
-	dockIndex: number,
-}
-
 export type AerialBoostPayload = {
 	active: boolean,
 	expiresAt: number,
@@ -571,10 +566,8 @@ export type DuoChallengeSyncPayload = {
 
 local REMOTE_NAMES: { string } = {
 	"CutBreakGroup",
-	"PickupScrap",
 	"DropScrap",
 	"BuyUpgrade",
-	"PlaceCoreOnSocket",
 	"MagnetSnatch",
 	"ToggleDockShield",
 	"RedeemCode",
@@ -636,7 +629,6 @@ local REMOTE_NAMES: { string } = {
 	"OpenHubStation",
 	"TitanMutatorSync",
 	"TitanCollapseFinisher",
-	"TrophyShowcaseSync",
 	"AerialBoostState",
 	"InspectDockShowcase",
 	"TitanStaggerState",

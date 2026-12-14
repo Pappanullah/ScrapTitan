@@ -5,7 +5,6 @@
 local FeatureFlags = {
 	FLASH_DEAL = false,
 	SERVER_BOUNTY = false,
-	RAID_CARD = false,
 	TITAN_MUTATORS = false,
 	ACID_RISE = false,
 	CORE_ALARM = false,
