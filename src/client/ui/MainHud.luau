@@ -3888,7 +3888,7 @@ function MainHud.init(
 	titanStaggerLabel.TextColor3 = Color3.fromRGB(255, 248, 225)
 	titanStaggerLabel.TextStrokeColor3 = Color3.fromRGB(12, 18, 28)
 	titanStaggerLabel.TextStrokeTransparency = 0.45
-	titanStaggerLabel.Text = "⚡ TITAN STAGGERED — 1.5× SCHADEN!"
+	titanStaggerLabel.Text = "⚡ TITAN WANKT! 1.5× SCHADEN"
 	titanStaggerLabel.TextTruncate = Enum.TextTruncate.AtEnd
 	titanStaggerLabel.ZIndex = 15
 	titanStaggerLabel.Parent = titanStaggerBar
@@ -3950,7 +3950,7 @@ function MainHud.init(
 	breachLinkLabel.TextScaled = false
 	breachLinkLabel.TextSize = 11
 	breachLinkLabel.TextColor3 = Color3.fromRGB(220, 245, 255)
-	breachLinkLabel.Text = "⚡ BREACH LINK — 1/2 (3.5s)"
+	breachLinkLabel.Text = "⚡ 1 VON 2 TREFFERN (3.5s)"
 	breachLinkLabel.TextTruncate = Enum.TextTruncate.AtEnd
 	breachLinkLabel.ZIndex = 14
 	breachLinkLabel.Parent = breachLinkPill
@@ -6427,7 +6427,7 @@ function MainHud.init(
 					then payload.bonusPercent
 					else 35
 				finisherTitle.Text =
-					string.format("⚡ STAGGER EXECUTION! +%d%% BONUS-LOOT!", bonusPercent)
+					string.format("⚡ VOLLTREFFER! +%d%% EXTRA-BEUTE!", bonusPercent)
 				finisherSubtitle.Text = "Kern gesichert durch "
 					.. harvesterName
 					.. " — Stagger-Bonus aktiv!"
@@ -7157,7 +7157,7 @@ function MainHud.init(
 				_layoutBottomPills()
 			else
 				local ratio = math.clamp(remaining / math.max(0.1, breachLinkDuration), 0, 1)
-				breachLinkLabel.Text = string.format("⚡ BREACH LINK — 1/2 (%.1fs)", remaining)
+				breachLinkLabel.Text = string.format("⚡ 1 VON 2 TREFFERN (%.1fs)", remaining)
 				breachLinkFill.Size = UDim2.fromScale(ratio, 1)
 			end
 		end
@@ -7212,13 +7212,14 @@ function MainHud.init(
 						and payload.multiplier > 1
 					then payload.multiplier
 					else 1.5
-				local coopSuffix = if payload.isCoop == true then " [CO-OP]" else ""
+				local coopSuffix = if payload.isCoop == true then " (TEAM)" else ""
 				titanStaggerLabel.Text =
-					string.format("⚡ TITAN STAGGERED — %.1f× SCHADEN!%s", mult, coopSuffix)
+					string.format("⚡ TITAN WANKT! %.1f× SCHADEN%s", mult, coopSuffix)
 				titanStaggerFill.Size = UDim2.fromScale(1, 1)
 				titanStaggerScale.Scale = 1.12
 				titanStaggerBar.Visible = true
-				railgunOverchargePill.Visible = true
+				-- auf der Insel steht keine Kanone: kein Hinweis auf etwas, das es nicht gibt
+				railgunOverchargePill.Visible = false
 				_layoutTopBanners()
 				_layoutBottomPills()
 
@@ -7258,7 +7259,7 @@ function MainHud.init(
 				local linkDur = math.clamp(payload.duration or 3.5, 0.5, 15.0)
 				breachLinkDuration = linkDur
 				breachLinkEndsAt = os.clock() + linkDur
-				breachLinkLabel.Text = string.format("⚡ BREACH LINK — 1/2 (%.1fs)", linkDur)
+				breachLinkLabel.Text = string.format("⚡ 1 VON 2 TREFFERN (%.1fs)", linkDur)
 				breachLinkFill.Size = UDim2.fromScale(1, 1)
 				breachLinkPill.Visible = true
 			else

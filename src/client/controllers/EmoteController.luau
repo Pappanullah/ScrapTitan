@@ -178,8 +178,8 @@ local function _buildEmoteWheel(): ()
 	_wheelGui = gui
 
 	local panel = Instance.new("Frame")
-	panel.Size = UDim2.fromOffset(310, 220)
-	panel.Position = UDim2.new(0.5, -155, 0.5, -110)
+	panel.Size = UDim2.fromOffset(310, 232)
+	panel.Position = UDim2.new(0.5, -155, 0.5, -116)
 	panel.BackgroundColor3 = UiTheme.COLORS.BG_DARK
 	panel.BackgroundTransparency = 0.08
 	panel.Visible = false
@@ -243,8 +243,8 @@ local function _buildEmoteWheel(): ()
 	end
 
 	local stopBtn = Instance.new("TextButton")
-	stopBtn.Size = UDim2.fromOffset(282, 34)
-	stopBtn.Position = UDim2.fromOffset(14, 168)
+	stopBtn.Size = UDim2.fromOffset(282, 50)
+	stopBtn.Position = UDim2.fromOffset(14, 170)
 	stopBtn.BackgroundColor3 = Color3.fromRGB(60, 64, 74)
 	stopBtn.Font = Enum.Font.GothamBold
 	stopBtn.TextSize = 12

@@ -153,7 +153,7 @@ function TradeModal.create(parent: Instance)
 					content,
 					"TradeRequestCard",
 					UiTheme.COLORS.ACCENT_AMBER,
-					UDim2.new(1, -4, 0, 58)
+					UDim2.new(1, -4, 0, UiTheme.phoneSize(58, 68))
 				)
 				reqCard.BackgroundColor3 = UiTheme.COLORS.BG_ELEVATED
 				reqCard.LayoutOrder = 1
@@ -164,8 +164,7 @@ function TradeModal.create(parent: Instance)
 				lbl.BackgroundTransparency = 1
 				lbl.TextXAlignment = Enum.TextXAlignment.Left
 				lbl.TextTruncate = Enum.TextTruncate.AtEnd
-				lbl.Text =
-					string.format("Trade-Anfrage von %s!", trade.pendingFromName or "Spieler")
+				lbl.Text = string.format("%s will tauschen!", trade.pendingFromName or "Spieler")
 				lbl.TextColor3 = UiTheme.COLORS.ACCENT_AMBER
 				lbl.TextSize = 15
 				lbl.Font = Enum.Font.GothamBlack
@@ -176,8 +175,8 @@ function TradeModal.create(parent: Instance)
 					reqCard,
 					"AcceptTradeBtn",
 					"ANNEHMEN",
-					UDim2.fromOffset(108, 36),
-					UDim2.new(1, -228, 0.5, -18),
+					UDim2.fromOffset(108, UiTheme.phoneSize(36, 58)),
+					UDim2.new(1, -228, 0.5, -UiTheme.phoneSize(36, 58) / 2),
 					UiTheme.COLORS.ACCENT_SUCCESS,
 					UiTheme.COLORS.BG_VOID,
 					UiTheme.COLORS.ACCENT_SUCCESS,
@@ -189,8 +188,8 @@ function TradeModal.create(parent: Instance)
 					reqCard,
 					"DeclineTradeBtn",
 					"ABLEHNEN",
-					UDim2.fromOffset(108, 36),
-					UDim2.new(1, -112, 0.5, -18),
+					UDim2.fromOffset(108, UiTheme.phoneSize(36, 58)),
+					UDim2.new(1, -112, 0.5, -UiTheme.phoneSize(36, 58) / 2),
 					UiTheme.COLORS.ACCENT_DANGER,
 					UiTheme.COLORS.TEXT_MAIN,
 					UiTheme.COLORS.ACCENT_DANGER,
@@ -203,7 +202,7 @@ function TradeModal.create(parent: Instance)
 			if trade and trade.active then
 				local panel = Instance.new("Frame")
 				panel.Name = "LiveTradePanel"
-				panel.Size = UDim2.new(1, -4, 0, 304)
+				panel.Size = UDim2.new(1, -4, 0, UiTheme.phoneSize(304, 340))
 				panel.BackgroundColor3 = UiTheme.COLORS.BG_ELEVATED
 				panel.LayoutOrder = 2
 				panel.ZIndex = 34
@@ -223,11 +222,8 @@ function TradeModal.create(parent: Instance)
 				header.Position = UDim2.fromOffset(12, 8)
 				header.BackgroundTransparency = 1
 				header.Text = if trade.countdown > 0
-					then string.format(
-						"ABSCHLUSS IN %d... (Jede Änderung bricht Lock ab!)",
-						trade.countdown
-					)
-					else string.format("LIVE-TRADE MIT %s", string.upper(trade.partnerName))
+					then string.format("FERTIG IN %d... Ändern bricht ab!", trade.countdown)
+					else string.format("TAUSCH MIT %s", string.upper(trade.partnerName))
 				header.TextColor3 = if trade.countdown > 0
 					then UiTheme.COLORS.ACCENT_SUCCESS
 					else UiTheme.COLORS.ACCENT_CYAN
@@ -243,10 +239,10 @@ function TradeModal.create(parent: Instance)
 					UDim2.new(0.48, -12, 0, 78),
 					UDim2.fromOffset(12, 42),
 					string.format(
-						"DEIN ANGEBOT\nCash: $%d | Kerne: %d\n[%s]",
+						"DEIN ANGEBOT\nGeld: $%d | Kerne: %d\n[%s]",
 						trade.myCash,
 						#trade.myCoreIds,
-						if trade.myLocked then "LOCKED ✓" else "OFFEN"
+						if trade.myLocked then "FERTIG ✓" else "OFFEN"
 					),
 					trade.myLocked,
 					UiTheme.COLORS.ACCENT_CYAN
@@ -258,13 +254,13 @@ function TradeModal.create(parent: Instance)
 					UDim2.new(0.48, -12, 0, 78),
 					UDim2.new(0.52, 0, 0, 42),
 					string.format(
-						"%s ANGEBOT\nCash: $%d | Kerne: %s\n[%s]",
+						"%s ANGEBOT\nGeld: $%d | Kerne: %s\n[%s]",
 						trade.partnerName,
 						trade.theirCash,
 						if #trade.theirCoreNames > 0
 							then table.concat(trade.theirCoreNames, ", ")
 							else "0",
-						if trade.theirLocked then "LOCKED ✓" else "OFFEN"
+						if trade.theirLocked then "FERTIG ✓" else "OFFEN"
 					),
 					trade.theirLocked,
 					UiTheme.COLORS.ACCENT_MAGENTA
@@ -274,7 +270,7 @@ function TradeModal.create(parent: Instance)
 					panel,
 					"Add100Btn",
 					"+$100",
-					UDim2.fromOffset(96, 34),
+					UDim2.fromOffset(96, UiTheme.phoneSize(34, 58)),
 					UDim2.fromOffset(12, 130),
 					UiTheme.COLORS.ACCENT_AMBER,
 					UiTheme.COLORS.BG_VOID,
@@ -287,7 +283,7 @@ function TradeModal.create(parent: Instance)
 					panel,
 					"Add500Btn",
 					"+$500",
-					UDim2.fromOffset(96, 34),
+					UDim2.fromOffset(96, UiTheme.phoneSize(34, 58)),
 					UDim2.fromOffset(116, 130),
 					UiTheme.COLORS.ACCENT_AMBER,
 					UiTheme.COLORS.BG_VOID,
@@ -299,8 +295,8 @@ function TradeModal.create(parent: Instance)
 				_addButton(
 					panel,
 					"ResetCashBtn",
-					"Geld Reset",
-					UDim2.fromOffset(110, 34),
+					"Geld auf 0",
+					UDim2.fromOffset(110, UiTheme.phoneSize(34, 58)),
 					UDim2.fromOffset(220, 130),
 					UiTheme.COLORS.BG_GLASS,
 					UiTheme.COLORS.TEXT_MAIN,
@@ -325,9 +321,9 @@ function TradeModal.create(parent: Instance)
 							_addButton(
 								panel,
 								"CoreSlotBtn_" .. tostring(coreIdx),
-								(if inOffer then "[OK] " else "+ ") .. item.name,
-								UDim2.fromOffset(164, 34),
-								UDim2.fromOffset(xCore, 174),
+								(if inOffer then "✓ " else "+ ") .. item.name,
+								UDim2.fromOffset(164, UiTheme.phoneSize(34, 58)),
+								UDim2.fromOffset(xCore, UiTheme.phoneSize(174, 196)),
 								if inOffer
 									then UiTheme.COLORS.ACCENT_SUCCESS
 									else UiTheme.COLORS.ACCENT_MAGENTA,
@@ -350,9 +346,9 @@ function TradeModal.create(parent: Instance)
 				local lockBtn = _addButton(
 					panel,
 					"ToggleLockBtn",
-					if trade.myLocked then "LOCK AUFHEBEN" else "ANGEBOT LOCKEN",
-					UDim2.fromOffset(220, 44),
-					UDim2.new(0.5, -225, 1, -56),
+					if trade.myLocked then "DOCH ÄNDERN" else "ICH BIN FERTIG",
+					UDim2.fromOffset(220, UiTheme.phoneSize(44, 58)),
+					UDim2.new(0.5, -225, 1, -UiTheme.phoneSize(56, 66)),
 					if trade.myLocked
 						then UiTheme.COLORS.ACCENT_AMBER
 						else UiTheme.COLORS.ACCENT_SUCCESS,
@@ -370,8 +366,8 @@ function TradeModal.create(parent: Instance)
 					panel,
 					"CancelTradeBtn",
 					"ABBRECHEN",
-					UDim2.fromOffset(180, 44),
-					UDim2.new(0.5, 15, 1, -56),
+					UDim2.fromOffset(180, UiTheme.phoneSize(44, 58)),
+					UDim2.new(0.5, 15, 1, -UiTheme.phoneSize(56, 66)),
 					UiTheme.COLORS.ACCENT_DANGER,
 					UiTheme.COLORS.TEXT_MAIN,
 					UiTheme.COLORS.ACCENT_DANGER,
@@ -389,7 +385,7 @@ function TradeModal.create(parent: Instance)
 							content,
 							"Player_" .. tostring(p.UserId),
 							UiTheme.COLORS.ACCENT_CYAN,
-							UDim2.new(1, -4, 0, 54)
+							UDim2.new(1, -4, 0, UiTheme.phoneSize(54, 68))
 						)
 						row.BackgroundColor3 = UiTheme.COLORS.BG_ELEVATED
 						row.LayoutOrder = orderIdx
@@ -410,9 +406,9 @@ function TradeModal.create(parent: Instance)
 						_addButton(
 							row,
 							"RequestTradeBtn",
-							"TRADE ANFRAGEN",
-							UDim2.fromOffset(158, 36),
-							UDim2.new(1, -168, 0.5, -18),
+							"TAUSCHEN",
+							UDim2.fromOffset(158, UiTheme.phoneSize(36, 58)),
+							UDim2.new(1, -168, 0.5, -UiTheme.phoneSize(36, 58) / 2),
 							UiTheme.COLORS.ACCENT_CYAN,
 							UiTheme.COLORS.BG_VOID,
 							UiTheme.COLORS.ACCENT_CYAN,
@@ -430,7 +426,7 @@ function TradeModal.create(parent: Instance)
 				content,
 				"CrewStatusCard",
 				if inCrew then UiTheme.COLORS.ACCENT_SUCCESS else UiTheme.COLORS.ACCENT_CYAN,
-				UDim2.new(1, -4, 0, 68)
+				UDim2.new(1, -4, 0, UiTheme.phoneSize(68, 72))
 			)
 			topRow.BackgroundColor3 = UiTheme.COLORS.BG_ELEVATED
 			topRow.LayoutOrder = 1
@@ -443,11 +439,11 @@ function TradeModal.create(parent: Instance)
 			statusLbl.TextWrapped = true
 			statusLbl.Text = if crew and crew.inCrew
 				then string.format(
-					"DEINE CREW (%s): %s\n+15%% Co-op Schnitt • Kein Dock-Diebstahl!",
+					"TEAM VON %s: %s\n+15%% Schnittkraft, kein Stehlen!",
 					crew.leaderName,
 					table.concat(crew.memberNames, ", ")
 				)
-				else "Keine Crew — Gründe eine Crew (max. 3) für +15% Co-op Schnitt & Dock-Schutz!"
+				else "Noch kein Team. Gründe eins (bis 3): +15% Schnittkraft!"
 			statusLbl.TextColor3 = if inCrew
 				then UiTheme.COLORS.ACCENT_SUCCESS
 				else UiTheme.COLORS.TEXT_MAIN
@@ -461,8 +457,8 @@ function TradeModal.create(parent: Instance)
 					topRow,
 					"LeaveCrewBtn",
 					"VERLASSEN",
-					UDim2.fromOffset(160, 40),
-					UDim2.new(1, -172, 0.5, -20),
+					UDim2.fromOffset(160, UiTheme.phoneSize(40, 58)),
+					UDim2.new(1, -172, 0.5, -UiTheme.phoneSize(40, 58) / 2),
 					UiTheme.COLORS.ACCENT_DANGER,
 					UiTheme.COLORS.TEXT_MAIN,
 					UiTheme.COLORS.ACCENT_DANGER,
@@ -474,9 +470,9 @@ function TradeModal.create(parent: Instance)
 				_addButton(
 					topRow,
 					"CreateCrewBtn",
-					"CREW GRÜNDEN",
-					UDim2.fromOffset(160, 40),
-					UDim2.new(1, -172, 0.5, -20),
+					"TEAM GRÜNDEN",
+					UDim2.fromOffset(160, UiTheme.phoneSize(40, 58)),
+					UDim2.new(1, -172, 0.5, -UiTheme.phoneSize(40, 58) / 2),
 					UiTheme.COLORS.ACCENT_SUCCESS,
 					UiTheme.COLORS.BG_VOID,
 					UiTheme.COLORS.ACCENT_SUCCESS,
@@ -492,7 +488,7 @@ function TradeModal.create(parent: Instance)
 						content,
 						"CrewRow_" .. tostring(summary.leaderUserId),
 						UiTheme.COLORS.ACCENT_MAGENTA,
-						UDim2.new(1, -4, 0, 54)
+						UDim2.new(1, -4, 0, UiTheme.phoneSize(54, 68))
 					)
 					row.BackgroundColor3 = UiTheme.COLORS.BG_ELEVATED
 					row.LayoutOrder = idx + 1
@@ -515,8 +511,8 @@ function TradeModal.create(parent: Instance)
 						row,
 						"JoinCrewBtn",
 						"BEITRETEN",
-						UDim2.fromOffset(148, 36),
-						UDim2.new(1, -158, 0.5, -18),
+						UDim2.fromOffset(148, UiTheme.phoneSize(36, 58)),
+						UDim2.new(1, -158, 0.5, -UiTheme.phoneSize(36, 58) / 2),
 						UiTheme.COLORS.ACCENT_CYAN,
 						UiTheme.COLORS.BG_VOID,
 						UiTheme.COLORS.ACCENT_CYAN,
@@ -530,8 +526,8 @@ function TradeModal.create(parent: Instance)
 	end
 
 	local tabs = {
-		{ id = "Trading", label = "2-Schritt-Trading" },
-		{ id = "Crews", label = "3-Spieler-Crews" },
+		{ id = "Trading", label = "Tauschen" },
+		{ id = "Crews", label = "Team (bis 3)" },
 	}
 	local tabBtns: { [string]: TextButton } = {}
 	for idx, t in ipairs(tabs) do

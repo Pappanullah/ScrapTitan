@@ -568,7 +568,7 @@ function SalvageService.damageTitanPartWithExecution(
 			_setArenaFloodlightMode("Execution")
 			_setArenaStatusPylonPriority(
 				"Execution",
-				"⚡ STAGGER EXECUTION",
+				"⚡ VOLLTREFFER",
 				"+35% BONUS-LOOT GESICHERT",
 				Color3.fromRGB(255, 215, 75),
 				2.4
@@ -697,8 +697,8 @@ function SalvageService.triggerRailgunOvercharge(player: Player, targetPos: Vect
 		_scheduleStaggerEnd(remaining)
 		_setArenaStatusPylonPriority(
 			"Stagger",
-			"⚡ RESONANCE STAGGER",
-			"1.5× SCHADEN · RAILGUN OVERCHARGE",
+			"⚡ TITAN WANKT",
+			"1.5× SCHADEN",
 			Color3.fromRGB(90, 245, 255),
 			remaining
 		)
@@ -821,7 +821,7 @@ function SalvageService.init(): ()
 	end
 	TitanSpawnerService.setOnTitanRespawnHandler(_resetStaggerState)
 	CoopExtractionService.setOnSynergyActiveHandler(function(playerCount: number)
-		SalvageService.triggerSynergyOverdrive(string.format("%d Spieler Co-op", playerCount))
+		SalvageService.triggerSynergyOverdrive(string.format("%d Spieler im Team", playerCount))
 	end)
 	if type((WorldBuilderService :: any).setAerialBoosterRingHandler) == "function" then
 		(WorldBuilderService :: any).setAerialBoosterRingHandler(
@@ -847,7 +847,7 @@ function SalvageService.init(): ()
 			end
 
 			local phaseLabel = if SalvageService.isStaggerActive()
-				then "⚡ STAGGER (1.5×)"
+				then "⚡ WANKT (1.5×)"
 				elseif OverloadPhaseService.isActive() then "⚡ OVERLOAD"
 				elseif snap.integrityPercent <= 15 then "⚡ KRITISCH"
 				else "NOMINAL"
@@ -1199,7 +1199,7 @@ function SalvageService.init(): ()
 				end
 			end
 			if activeCutters >= 2 then
-				SalvageService.triggerSynergyOverdrive("Co-op Schnitt")
+				SalvageService.triggerSynergyOverdrive("Team-Schnitt")
 			elseif isAerial and (aerialChain or 0) >= 3 and OverloadPhaseService.isActive() then
 				SalvageService.triggerSynergyOverdrive("Solo Overload Aerial ×3")
 			end
@@ -1387,7 +1387,7 @@ function SalvageService.init(): ()
 			if isBreach then
 				_breachCooldown[player] = now + 4.0
 				Remotes.get("ActionFeed"):FireAllClients({
-					text = "⚡ " .. player.DisplayName .. " zündet OVERCHARGE BREACH!",
+					text = "⚡ " .. player.DisplayName .. " trifft die Schwachstelle!",
 					color = Color3.fromRGB(255, 140, 230),
 				})
 				local staggerTriggered = false
@@ -1416,8 +1416,8 @@ function SalvageService.init(): ()
 						_setArenaFloodlightMode("Stagger")
 						_setArenaStatusPylonPriority(
 							"Stagger",
-							"⚡ RESONANCE STAGGER",
-							"1.5× SCHADEN · RAILGUN OVERCHARGE",
+							"⚡ TITAN WANKT",
+							"1.5× SCHADEN",
 							Color3.fromRGB(90, 245, 255),
 							3.0
 						)
@@ -1439,7 +1439,7 @@ function SalvageService.init(): ()
 						})
 						if type((WorldBuilderService :: any).updatePitHologram) == "function" then
 							WorldBuilderService.updatePitHologram(
-								"⚡ RESONANCE STAGGER 1.5×",
+								"⚡ TITAN WANKT 1.5×",
 								triggerNames .. " — 3.0s VULNERABLE!",
 								Color3.fromRGB(85, 245, 255)
 							)
@@ -1466,7 +1466,7 @@ function SalvageService.init(): ()
 					and type((WorldBuilderService :: any).updatePitHologram) == "function"
 				then
 					WorldBuilderService.updatePitHologram(
-						"OVERCHARGE BREACH!",
+						"SCHWACHSTELLE!",
 						player.DisplayName .. " — +25% Schwachstellen-Schaden!",
 						Color3.fromRGB(255, 140, 230)
 					)

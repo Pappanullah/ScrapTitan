@@ -2486,7 +2486,7 @@ local function _buildBlackMarketHub(arena: Folder): ()
 			"CoopBadge",
 			UDim2.fromScale(0.32, 1),
 			UDim2.fromScale(0.68, 0),
-			"CO-OP: SOLO",
+			"ALLEIN",
 			Color3.fromRGB(130, 170, 200),
 			zone3
 		)
@@ -9565,10 +9565,10 @@ function WorldBuilderService.updateTelemetryConsoleDisplay(snapshot: TelemetryCo
 		phaseText = "STANDBY"
 		phaseColor = Color3.fromRGB(130, 170, 205)
 	elseif state.executionActive then
-		phaseText = "STAGGER EXECUTION"
+		phaseText = "VOLLTREFFER"
 		phaseColor = Color3.fromRGB(255, 215, 75)
 	elseif state.staggerActive then
-		phaseText = "RESONANCE STAGGER 1.5×"
+		phaseText = "TITAN WANKT 1.5×"
 		phaseColor = Color3.fromRGB(0, 235, 255)
 	elseif state.overloadActive then
 		phaseText = "OVERLOAD +25%"
@@ -9626,10 +9626,10 @@ function WorldBuilderService.updateTelemetryConsoleDisplay(snapshot: TelemetryCo
 		coopText = "SYNERGY +25%!"
 		coopColor = Color3.fromRGB(255, 205, 65)
 	elseif state.coopSynergyActive and state.coopPlayerCount >= 2 then
-		coopText = string.format("CO-OP: %.1f× (%d)", state.coopMultiplier, state.coopPlayerCount)
+		coopText = string.format("TEAM: %.1f× (%d)", state.coopMultiplier, state.coopPlayerCount)
 		coopColor = Color3.fromRGB(90, 235, 190)
 	else
-		coopText = "CO-OP: SOLO"
+		coopText = "ALLEIN"
 		coopColor = Color3.fromRGB(130, 170, 200)
 	end
 	_applyBadgeVisual(refs.coopBadge, refs.coopStroke, coopText, coopColor)

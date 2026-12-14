@@ -84,7 +84,7 @@ local function _recalculateAllFriends(): ()
 				AnalyticsService.logFriendCoopJoin(p, #names)
 				Remotes.get("ActionFeed"):FireClient(p, {
 					text = string.format(
-						"◆ CO-OP BONUS +%d%% — %s ist auf deinem Server!",
+						"◆ TEAM-BONUS +%d%% — %s ist auf deinem Server!",
 						Overhaul72Config.computeFriendBonusPercent(#names),
 						names[#names]
 					),

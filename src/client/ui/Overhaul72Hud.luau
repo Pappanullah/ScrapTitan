@@ -152,7 +152,7 @@ local function _initCoopBonusChip(screenGui: ScreenGui, trove: Trove.Trove): ()
 				return
 			end
 			if payload.friendBonusPercent > 0 then
-				label.Text = string.format("◆ CO-OP +%d%% SCRAP", payload.friendBonusPercent)
+				label.Text = string.format("◆ TEAM +%d%% SCHROTT", payload.friendBonusPercent)
 				chip.Visible = true
 			else
 				chip.Visible = false
@@ -170,12 +170,12 @@ local function _initCoopBonusChip(screenGui: ScreenGui, trove: Trove.Trove): ()
 			chip.Visible = false
 			return
 		end
-		label.Text = string.format("◆ CO-OP +%d%% SCRAP", pct)
+		label.Text = string.format("◆ TEAM +%d%% SCHROTT", pct)
 		chip.Visible = true
 		if payload.isJoinEvent == true then
 			local names = payload.friendNames
 			local who = if type(names) == "table" and #names > 0 then names[#names] else "Freund"
-			bLabel.Text = string.format("◆ %s ist da — CO-OP +%d%% aktiv!", who, pct)
+			bLabel.Text = string.format("◆ %s ist da — TEAM +%d%% aktiv!", who, pct)
 			banner.Visible = true
 			bannerToken += 1
 			local token = bannerToken
