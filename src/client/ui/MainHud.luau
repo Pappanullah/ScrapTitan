@@ -2273,15 +2273,17 @@ local function _initRaidMvpBanner(screenGui: ScreenGui): ()
 		local narrow = screenGui.AbsoluteSize.X < 900
 		local width = if narrow then 300 else 420
 		local rest = if narrow then -168 else -258
+		-- schmal: nach links ruecken, sonst klebt die Tafel am Schneide-Knopf rechts unten
+		local shiftX = if narrow then -40 else 0
 		banner.Size = UDim2.fromOffset(width, 80)
-		banner.Position = UDim2.new(0.5, -width / 2, 1, rest + 26)
+		banner.Position = UDim2.new(0.5, -width / 2 + shiftX, 1, rest + 26)
 		banner.BackgroundTransparency = 0.35
 		bannerScale.Scale = 0.84
 		banner.Visible = true
 
 		TweenService
 			:Create(banner, TweenInfo.new(0.34, Enum.EasingStyle.Back, Enum.EasingDirection.Out), {
-				Position = UDim2.new(0.5, -width / 2, 1, rest),
+				Position = UDim2.new(0.5, -width / 2 + shiftX, 1, rest),
 				BackgroundTransparency = 0.06,
 			})
 			:Play()
@@ -2303,7 +2305,7 @@ local function _initRaidMvpBanner(screenGui: ScreenGui): ()
 				banner,
 				TweenInfo.new(0.26, Enum.EasingStyle.Quad, Enum.EasingDirection.In),
 				{
-					Position = UDim2.new(0.5, -width / 2, 1, rest + 26),
+					Position = UDim2.new(0.5, -width / 2 + shiftX, 1, rest + 26),
 					BackgroundTransparency = 1,
 				}
 			)
