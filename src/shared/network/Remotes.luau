@@ -584,6 +584,8 @@ local REMOTE_NAMES: { string } = {
 	"DevConsoleState",
 	"ZoneMapAction",
 	"ZoneMapState",
+	"GearAction",
+	"GearState",
 }
 
 local Remotes = {}

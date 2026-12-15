@@ -21,6 +21,7 @@ local TitanSpawnerService = require(script.Parent:WaitForChild("TitanSpawnerServ
 local WorldEventService = require(script.Parent:WaitForChild("WorldEventService"))
 local ZoneTravelService = require(script.Parent:WaitForChild("ZoneTravelService"))
 local EnemyService = require(script.Parent:WaitForChild("EnemyService"))
+local AnalyticsService = require(script.Parent:WaitForChild("AnalyticsService"))
 local BossService = require(script.Parent:WaitForChild("BossService"))
 local EnemyConfig = require(Shared:WaitForChild("config"):WaitForChild("EnemyConfig"))
 local PlayerDataService = require(script.Parent:WaitForChild("PlayerDataService"))
@@ -581,6 +582,23 @@ _def("boss_hit", true, false, function(player, params)
 		return false, "Anteil ungueltig"
 	end
 	return BossService.devHit(player, fraction)
+end)
+
+_def("mats_add", true, false, function(player)
+	for _, material in { "gear", "sand", "moor", "boss" } do
+		PlayerDataService.addMaterial(player, material, 100)
+	end
+	PlayerDataService.sync(player)
+	return true, "Je 100 Material dazu"
+end)
+
+_def("income_report", false, false, function(player)
+	return true, AnalyticsService.incomeReport(player)
+end)
+
+_def("income_reset", true, false, function(player)
+	AnalyticsService.resetIncome(player)
+	return true, "Einnahmen-Zaehler auf null"
 end)
 
 _def("god", true, false, function(player, params)

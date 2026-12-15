@@ -5,6 +5,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local GadgetConfig = require(Shared:WaitForChild("config"):WaitForChild("GadgetConfig"))
+local GearConfig = require(Shared:WaitForChild("config"):WaitForChild("GearConfig"))
 local QuestRotation = require(script.Parent:WaitForChild("QuestRotation"))
 local Unlocks = require(Shared:WaitForChild("config"):WaitForChild("Unlocks"))
 local Monetization = require(Shared:WaitForChild("config"):WaitForChild("Monetization"))
@@ -300,6 +301,22 @@ function PlayerDataService.getRelicBonus(player: Player, perkType: string): numb
 	return total
 end
 
+-- Werkstatt-Ausruestung (Stufen liegen als Zahlen in questProgress)
+function PlayerDataService.gearBonus(player: Player, stat: string): number
+	local session = _sessions[player]
+	if not session then
+		return 0
+	end
+	return GearConfig.bonus(session.profile.questProgress, stat)
+end
+
+function PlayerDataService.addMaterial(player: Player, materialId: string, amount: number): ()
+	local session = _sessions[player]
+	if session then
+		GearConfig.addMaterial(session.profile.questProgress, materialId, amount)
+	end
+end
+
 function PlayerDataService.getCashMultiplier(player: Player): number
 	local _, comboMult = PlayerDataService.getComboMultiplier(player)
 	local indexMult = 1 + (PlayerDataService.getIndexBonusPercent(player) / 100)
@@ -310,6 +327,10 @@ function PlayerDataService.getCashMultiplier(player: Player): number
 		* indexMult
 		* rebirthMult
 		* relicMult
+	local session = _sessions[player]
+	if session then
+		mult *= 1 + GearConfig.setBonus(session.profile.questProgress)
+	end
 	if PlayerDataService.ownsPass(player, "VIP") then
 		mult *= Monetization.VIP_CASH_MULTIPLIER
 	end
@@ -418,7 +439,7 @@ function PlayerDataService.getMaxWeight(player: Player): number
 	if type(droneTier) == "number" and droneTier > 0 then
 		base *= Overhaul72Config.computeDroneCarryMult(droneTier)
 	end
-	return base
+	return base + PlayerDataService.gearBonus(player, "carry")
 end
 
 function PlayerDataService.isCarryingCore(player: Player): boolean

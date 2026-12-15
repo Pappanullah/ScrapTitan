@@ -942,6 +942,7 @@ function SalvageService.init(): ()
 			* CrewService.getCoopCutMultiplier(player)
 			* CoopExtractionService.getSynergyMultiplier(player)
 			* (1 + PlayerDataService.getRelicBonus(player, "cutDamageMult"))
+			* (1 + PlayerDataService.gearBonus(player, "cut"))
 			* TitanCannonService.getCutDamageMult(player)
 			* TitanWindowService.getCutMult()
 		if PlayerDataService.hasSkill(player, "Scav_CutSpeed") then

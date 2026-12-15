@@ -184,6 +184,53 @@ local function _flush(player: Player): ()
 	end
 end
 
+-- Einnahmen je Quelle seit dem letzten Zuruecksetzen (Dev-Konsole: Balance messen)
+local _income: { [Player]: { since: number, sources: { [string]: number } } } = {}
+
+function AnalyticsService.tallyIncome(player: Player, source: string, amount: number): ()
+	local entry = _income[player]
+	if not entry then
+		entry = { since = os.clock(), sources = {} }
+		_income[player] = entry
+	end
+	entry.sources[source] = (entry.sources[source] or 0) + amount
+end
+
+function AnalyticsService.resetIncome(player: Player?): ()
+	if player then
+		_income[player] = nil
+	else
+		table.clear(_income)
+	end
+end
+
+function AnalyticsService.incomeReport(player: Player): string
+	local entry = _income[player]
+	if not entry then
+		return "Noch keine Einnahmen seit dem Zuruecksetzen."
+	end
+	local minutes = math.max(1, os.clock() - entry.since) / 60
+	local list = {}
+	local total = 0
+	for source, amount in entry.sources do
+		table.insert(list, { source = source, amount = amount })
+		total += amount
+	end
+	table.sort(list, function(a, b)
+		return a.amount > b.amount
+	end)
+	local lines = {
+		string.format("Gesamt $%d in %.1f min = $%d je Minute", total, minutes, total / minutes),
+	}
+	for i = 1, math.min(#list, 6) do
+		table.insert(
+			lines,
+			string.format("%s: $%d je Minute", list[i].source, list[i].amount / minutes)
+		)
+	end
+	return table.concat(lines, " | ")
+end
+
 -- jede Geldbewegung landet hier, damit keine Quelle vergessen werden kann
 function AnalyticsService.recordCash(
 	player: Player,
@@ -194,6 +241,9 @@ function AnalyticsService.recordCash(
 ): ()
 	if amount <= 0 then
 		return
+	end
+	if flow == Enum.AnalyticsEconomyFlowType.Source then
+		AnalyticsService.tallyIncome(player, source, amount)
 	end
 	local events = _events[player] or {}
 	_events[player] = events
@@ -267,6 +317,7 @@ function AnalyticsService.init(): ()
 	Players.PlayerRemoving:Connect(function(player: Player)
 		_flush(player)
 		_friendCounts[player] = nil
+		_income[player] = nil
 		local idStr = tostring(player.UserId)
 		for key in pairs(_pairCache) do
 			local lo, hi = string.match(key, "^(%d+):(%d+)$")

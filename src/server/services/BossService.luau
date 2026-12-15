@@ -313,7 +313,8 @@ local function _hurt(player: Player, amount: number): ()
 		return
 	end
 	player:SetAttribute("EnemyHurtUntil", now + GRACE)
-	humanoid:TakeDamage(math.min(amount, BossConfig.MAX_DAMAGE))
+	local guard = 1 - PlayerDataService.gearBonus(player, "guard")
+	humanoid:TakeDamage(math.min(amount, BossConfig.MAX_DAMAGE) * guard)
 end
 
 local function _randomPlayer(arena: Arena): BasePart?
@@ -490,10 +491,13 @@ local function _defeat(arena: Arena): ()
 		if player and session then
 			local value = session.profile.questProgress[KILL_FLAG_KEY]
 			local mask = if type(value) == "number" then value else 0
-			local total = reward
+			local own = math.floor(reward * (1 + PlayerDataService.gearBonus(player, "bounty")))
+			local total = own
+			local shards = 3
 			if not bit32.btest(mask, flag) then
 				session.profile.questProgress[KILL_FLAG_KEY] = bit32.bor(mask, flag)
 				total += def.firstBonus
+				shards += 2
 				feed:FireClient(player, {
 					text = string.format(
 						"★ Erster Sieg ueber %s! Bonus +$%d",
@@ -504,12 +508,16 @@ local function _defeat(arena: Arena): ()
 				})
 			end
 			PlayerDataService.addCash(player, total)
+			PlayerDataService.addMaterial(player, "boss", shards)
+			PlayerDataService.addMaterial(player, "gear", 8)
+			local material = if def.zone == "AcidSwamp" then "moor" else "sand"
+			PlayerDataService.addMaterial(player, material, 4)
 			player:SetAttribute(
 				"BossKills",
 				((player:GetAttribute("BossKills") :: number?) or 0) + 1
 			)
 			feed:FireClient(player, {
-				text = string.format("★ %s besiegt! +$%d", def.name, reward),
+				text = string.format("★ %s besiegt! +$%d", def.name, own),
 				color = def.accent,
 			})
 			PlayerDataService.sync(player)

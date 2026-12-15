@@ -187,6 +187,7 @@ function CarryService.recalculateWalkSpeed(player: Player): ()
 	local speedLevel = PlayerDataService.getUpgradeLevel(player, "WalkSpeed")
 	local baseSpeed = Upgrades.getValue("WalkSpeed", speedLevel)
 		+ PlayerDataService.getRelicBonus(player, "walkSpeedBonus")
+		+ PlayerDataService.gearBonus(player, "speed")
 	if PlayerDataService.ownsPass(player, "DoubleCarrySpeed") then
 		baseSpeed *= Monetization.PASS_SPEED_MULTIPLIER
 	end

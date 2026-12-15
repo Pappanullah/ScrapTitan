@@ -1983,6 +1983,54 @@ do
 	end
 end
 
+-- 33. Werkstatt: 6 Teile, 5 Stufen, Preise steigen, Server prueft Geld und Material
+do
+	local checkName = "33. GearConfig: 6 Teile, Kosten steigen, Server bucht Geld und Material"
+	local src = fs.readFile("src/shared/config/GearConfig.luau")
+	local service = fs.readFile("src/server/services/GearService.luau")
+	local problems: { string } = {}
+	local pieces = 0
+	for _ in string.gmatch(src, 'stat = "%a+",') do
+		pieces += 1
+	end
+	if pieces < 6 then
+		table.insert(problems, "weniger als 6 Teile")
+	end
+	local last, rows = 0, 0
+	for cash, gear, amount in string.gmatch(src, "{ cash = (%d+), gear = (%d+), amount = (%d+) }") do
+		rows += 1
+		local value = tonumber(cash) :: number
+		if
+			value < last * 3
+			or (tonumber(gear) :: number) <= 0
+			or (tonumber(amount) :: number) <= 0
+		then
+			table.insert(problems, "Stufe " .. rows .. " zu billig oder ohne Material")
+		end
+		last = value
+	end
+	if rows ~= 5 then
+		table.insert(problems, "keine 5 Stufen")
+	end
+	for _, needle in
+		{
+			"PlayerDataService.spendCash(player, cost.cash)",
+			"gears < cost.gear or extra < cost.amount",
+			"SecurityAudit.isValidString(id, 20)",
+			"_limiter.clear(player)",
+		}
+	do
+		if not string.find(service, needle, 1, true) then
+			table.insert(problems, "fehlt: " .. needle)
+		end
+	end
+	if #problems > 0 then
+		recordFail(checkName, table.concat(problems, " | "))
+	else
+		recordPass(checkName, pieces .. " Teile, 5 Stufen")
+	end
+end
+
 stdio.write(string.format("\nSummary:%d passed, %d failed\n", passed, failed))
 if failed > 0 then
 	process.exit(1)

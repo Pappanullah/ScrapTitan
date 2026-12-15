@@ -393,6 +393,8 @@ function DevConsoleWindow.create(parent: Instance, api: Api): Handle
 		)
 		_buttonRow(world, entries, api)
 	end
+	_heading(world, "Werkstatt")
+	_buttonRow(world, { { text = "+100 Material", action = "mats_add" } }, api)
 	_heading(world, "Bosse")
 	do
 		local entries = {}
@@ -703,6 +705,11 @@ function DevConsoleWindow.create(parent: Instance, api: Api): Handle
 			)
 		end)
 	end
+	_heading(measure, "Einnahmen je Quelle (Antwort steht im LOG)")
+	_buttonRow(measure, {
+		{ text = "Zeigen", action = "income_report" },
+		{ text = "Auf null", action = "income_reset" },
+	}, api)
 	_heading(measure, "Geld pro Minute (spiele normal waehrenddessen)")
 	do
 		local row = _row(measure)

@@ -286,7 +286,8 @@ local function _hurt(near: Near, amount: number, now: number): boolean
 		return false
 	end
 	near.player:SetAttribute("EnemyHurtUntil", now + HURT_GRACE)
-	near.humanoid:TakeDamage(math.min(amount, MAX_DAMAGE))
+	local guard = 1 - PlayerDataService.gearBonus(near.player, "guard")
+	near.humanoid:TakeDamage(math.min(amount, MAX_DAMAGE) * guard)
 	return true
 end
 
@@ -374,13 +375,21 @@ local function _die(e: Enemy): ()
 	for userId in e.helpers do
 		local helper = Players:GetPlayerByUserId(userId)
 		if helper then
-			PlayerDataService.addCash(helper, def.reward)
+			local reward =
+				math.floor(def.reward * (1 + PlayerDataService.gearBonus(helper, "bounty")))
+			PlayerDataService.addCash(helper, reward)
+			if not e.owner then
+				-- Material fuer die Werkstatt
+				PlayerDataService.addMaterial(helper, "gear", 1)
+				local material = if def.zone == "AcidSwamp" then "moor" else "sand"
+				PlayerDataService.addMaterial(helper, material, 1)
+			end
 			helper:SetAttribute(
 				"EnemyKills",
 				((helper:GetAttribute("EnemyKills") :: number?) or 0) + 1
 			)
 			feed:FireClient(helper, {
-				text = string.format("★ %s besiegt! +$%d", def.name, def.reward),
+				text = string.format("★ %s besiegt! +$%d", def.name, reward),
 				color = def.accent,
 			})
 			PlayerDataService.sync(helper)
