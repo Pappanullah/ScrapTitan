@@ -684,6 +684,7 @@ Translations.PATTERNS = {
 	{ "^⚡ 1 VON 2 TREFFERN %((.-)s%)$", "⚡ 1 OF 2 HITS (%1s)" },
 	{ "^⚡ VOLLTREFFER! %+(%d+)%% EXTRA%-BEUTE!$", "⚡ DIRECT HIT! +%1%% EXTRA LOOT!" },
 	{ "^⚡ VOLLTREFFER! %+(%d+)%%$", "⚡ DIRECT HIT! +%1%%" },
+	{ "^%$(%d+) %+ (%d+) Talent%-Punkte$", "$%1 + %2 skill points" },
 	{ "^FERTIG IN (%d+)%.%.%. Ändern bricht ab!$", "DONE IN %1... changing cancels!" },
 	{ "^TAUSCH MIT (.+)$", "TRADING WITH %1" },
 	{
