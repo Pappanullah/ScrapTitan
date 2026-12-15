@@ -590,12 +590,196 @@ local function _buildSky(folder: Instance, layout: Layout): ()
 	end
 end
 
+-- TIEFSEE-WRACKFELD ------------------------------------------------------
+
+local DEEP = Color3.fromRGB(34, 70, 96)
+local DEEP_DARK = Color3.fromRGB(22, 46, 70)
+local GLOW = Color3.fromRGB(100, 250, 220)
+local RUST = Color3.fromRGB(150, 84, 60)
+
+local function _buildAbyss(folder: Instance, layout: Layout): ()
+	local rng = Random.new(7)
+	local center = layout.center
+	_ground(folder, center, DEEP, DEEP_DARK, GLOW)
+	_gondola(folder, layout.areaPad, layout.towardHome, GLOW)
+	-- grosses Wrack
+	local wreck = center + layout.out * 28
+	local hull = CFrame.new(wreck + Vector3.new(0, 7, 0)) * CFrame.Angles(0, 0.6, 0.25)
+	_box(folder, "Hull", Vector3.new(16, 12, 40), hull, RUST)
+	_box(folder, "Deck", Vector3.new(18, 1.5, 42), hull * CFrame.new(0, 6.5, 0), WOOD)
+	for _, z in { -10, 10 } do
+		_box(folder, "Mast", Vector3.new(1.4, 26, 1.4), hull * CFrame.new(0, 20, z), WOOD)
+		for i = -1, 1 do
+			local port = Scenery.ball(
+				folder,
+				"Porthole",
+				3,
+				(hull * CFrame.new(8.2, i * 3, z)).Position,
+				GLOW
+			)
+			port.Material = Enum.Material.Neon
+			port.CanCollide = false
+		end
+	end
+	-- Korallen und Seegras
+	for i = 1, 28 do
+		local pos = _polar(center, rng:NextNumber(0, math.pi * 2), rng:NextNumber(24, 82))
+		local height = rng:NextNumber(3, 9)
+		if i % 2 == 0 then
+			local weed = _box(
+				folder,
+				"Seaweed",
+				Vector3.new(0.8, height, 0.8),
+				CFrame.new(pos + Vector3.new(0, height / 2, 0)),
+				PALM
+			)
+			weed.CanCollide = false
+			Scenery.swing(weed, Vector3.new(8, 0, 8), rng:NextNumber(2, 4))
+		else
+			_column(folder, "CoralStem", 0.9, pos, height, SHROOM)
+			local head =
+				Scenery.ball(folder, "CoralHead", 3.4, pos + Vector3.new(0, height, 0), GLOW)
+			head.Material = Enum.Material.Neon
+			head.CanCollide = false
+		end
+	end
+	-- Blasen
+	for i = 1, 14 do
+		local pos = _polar(center, rng:NextNumber(0, math.pi * 2), rng:NextNumber(10, 70))
+		local bubble = Scenery.ball(
+			folder,
+			"Bubble",
+			rng:NextNumber(1, 2.6),
+			pos + Vector3.new(0, 8 + i, 0),
+			CLOUD
+		)
+		bubble.Transparency = 0.5
+		bubble.CanCollide = false
+		Scenery.bob(bubble, 4, rng:NextNumber(3, 6))
+	end
+end
+
+-- NEON-STADT-RUINE -------------------------------------------------------
+
+local ASPHALT = Color3.fromRGB(46, 42, 66)
+local ASPHALT_DARK = Color3.fromRGB(30, 28, 48)
+local NEON_PINK = Color3.fromRGB(255, 70, 200)
+local NEON_BLUE = Color3.fromRGB(60, 220, 255)
+
+local function _buildNeon(folder: Instance, layout: Layout): ()
+	local rng = Random.new(8)
+	local center = layout.center
+	_ground(folder, center, ASPHALT, ASPHALT_DARK, NEON_PINK)
+	_gondola(folder, layout.areaPad, layout.towardHome, NEON_BLUE)
+	-- kaputte Haeuser mit leuchtenden Fenstern
+	for i = 1, 9 do
+		local angle = i / 9 * math.pi * 2 + 0.2
+		local pos = _polar(center, angle, rng:NextNumber(52, 72))
+		local height = rng:NextNumber(14, 38)
+		local turn = CFrame.lookAt(pos, Vector3.new(center.X, pos.Y, center.Z))
+		_box(
+			folder,
+			"Tower",
+			Vector3.new(12, height, 10),
+			turn * CFrame.new(0, height / 2, 0),
+			ASPHALT_DARK
+		)
+		for y = 4, height - 3, 6 do
+			local strip = _box(
+				folder,
+				"Window",
+				Vector3.new(8, 1.6, 0.4),
+				turn * CFrame.new(0, y, -5.2),
+				if rng:NextNumber() > 0.5 then NEON_PINK else NEON_BLUE
+			)
+			strip.Material = Enum.Material.Neon
+			strip.CanCollide = false
+		end
+	end
+	-- Strassenlampen und Autos
+	for i = 1, 8 do
+		local pos = _polar(center, i / 8 * math.pi * 2, 34)
+		_column(folder, "Lamp", 0.5, pos, 9, ASPHALT_DARK)
+		local bulb = Scenery.ball(folder, "Bulb", 2.2, pos + Vector3.new(0, 10, 0), NEON_BLUE)
+		bulb.Material = Enum.Material.Neon
+		bulb.CanCollide = false
+	end
+	for _ = 1, 7 do
+		local pos = _polar(center, rng:NextNumber(0, math.pi * 2), rng:NextNumber(20, 46))
+		local turn = CFrame.new(pos) * CFrame.Angles(0, rng:NextNumber(0, 6), 0)
+		_box(
+			folder,
+			"Car",
+			Vector3.new(5, 2, 9),
+			turn * CFrame.new(0, 1.6, 0),
+			BALLOONS[rng:NextInteger(1, 4)]
+		)
+		_box(folder, "CarTop", Vector3.new(4.4, 1.6, 4), turn * CFrame.new(0, 3.4, 0), ASPHALT_DARK)
+	end
+end
+
+-- REAKTOR-KERN -----------------------------------------------------------
+
+local PLATE = Color3.fromRGB(96, 96, 112)
+local PLATE_DARK = Color3.fromRGB(58, 58, 74)
+local CORE = Color3.fromRGB(255, 220, 60)
+local RADIO = Color3.fromRGB(130, 255, 90)
+
+local function _buildReactor(folder: Instance, layout: Layout): ()
+	local rng = Random.new(9)
+	local center = layout.center
+	_ground(folder, center, PLATE, PLATE_DARK, CORE)
+	_gondola(folder, layout.areaPad, layout.towardHome, CORE)
+	-- Reaktor mit schwebendem Kern und Ringen
+	local heart = center + layout.out * 26
+	_column(folder, "ReactorBase", 14, heart, 4, PLATE_DARK)
+	local ball = Scenery.ball(folder, "Core", 10, heart + Vector3.new(0, 18, 0), CORE)
+	ball.Material = Enum.Material.Neon
+	ball.CanCollide = false
+	Scenery.bob(ball, 2, 3)
+	for i = 1, 3 do
+		for j = 1, 12 do
+			local turn = CFrame.new(heart + Vector3.new(0, 18, 0))
+				* CFrame.Angles(i * 1.1, i, 0)
+				* CFrame.Angles(0, j / 12 * math.pi * 2, 0)
+			local piece = _box(
+				folder,
+				"Ring",
+				Vector3.new(4, 0.8, 0.8),
+				turn * CFrame.new(0, 0, -7 - i * 2),
+				PLATE
+			)
+			piece.CanCollide = false
+		end
+	end
+	-- Kuehltuerme mit Dampf
+	for _, angle in { 0.9, 2.6, 4.3, 5.6 } do
+		local pos = _polar(center, angle, 64)
+		_column(folder, "Cooling", 8, pos, 16, PLATE)
+		_column(folder, "CoolingRim", 9, pos + Vector3.new(0, 16, 0), 2, PLATE_DARK)
+		local steam = Scenery.ball(folder, "Steam", 12, pos + Vector3.new(0, 26, 0), CLOUD)
+		steam.Transparency = 0.45
+		steam.CanCollide = false
+		Scenery.bob(steam, 2.5, rng:NextNumber(3, 5))
+	end
+	-- Faesser und Rohre
+	for _ = 1, 22 do
+		local pos = _polar(center, rng:NextNumber(0, math.pi * 2), rng:NextNumber(22, 80))
+		_column(folder, "Barrel", 1.8, pos, 3.6, PLATE_DARK)
+		local lid = _column(folder, "BarrelGlow", 1.4, pos + Vector3.new(0, 3.6, 0), 0.4, RADIO)
+		lid.Material = Enum.Material.Neon
+	end
+end
+
 local THEMES: { [string]: (Folder, Layout) -> () } = {
 	GearDesert = _buildDesert,
 	AcidSwamp = _buildSwamp,
 	IceFactory = _buildIce,
 	LavaForge = _buildLava,
 	SkyArchipelago = _buildSky,
+	AbyssWreck = _buildAbyss,
+	NeonRuins = _buildNeon,
+	ReactorCore = _buildReactor,
 }
 
 function ZoneIsland.build(parent: Instance, zoneId: WorldConfig.ZoneId): (Folder, Layout)

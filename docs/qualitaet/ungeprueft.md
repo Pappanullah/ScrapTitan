@@ -87,3 +87,4 @@ Mehr als 10 offene Punkte = Sperre: nichts Neues bauen.
 - W5b (15.12.): Ereignis-Wirkungen im Kampf, Funde einsammeln, Ende nach 60 s, Tiere am echten Handy (Bildrate).
 - W6 (15.12.): echter Kauf (keine Artikel), Wirkung 2x Geld/Schnitt im Spiel gemessen, Ablauf, Speichern nach Neustart.
 - W7 (15.12.): Begleiter-Boni im Spiel messen, Gegner-Buch nach echtem Kampf, zweiter Spieler sieht Begleiter, Erfolgs-Meldungen bei alten Staenden.
+- W8 (15.12.): Aussehen der 3 neuen Inseln und 6 neuen Bosse (kein 3D-Bild), alle Kaempfe, Platz zum Goldenen Koloss, Handy.

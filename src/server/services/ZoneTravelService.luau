@@ -61,6 +61,27 @@ local BUILT: { { zoneId: WorldConfig.ZoneId, ore: string, value: number, count: 
 			count = 14,
 			color = Color3.fromRGB(190, 225, 255),
 		},
+		{
+			zoneId = "AbyssWreck",
+			ore = "Tiefen-Perle",
+			value = 420,
+			count = 14,
+			color = Color3.fromRGB(90, 220, 200),
+		},
+		{
+			zoneId = "NeonRuins",
+			ore = "Neon-Platine",
+			value = 600,
+			count = 14,
+			color = Color3.fromRGB(255, 90, 210),
+		},
+		{
+			zoneId = "ReactorCore",
+			ore = "Kern-Brocken",
+			value = 900,
+			count = 14,
+			color = Color3.fromRGB(255, 220, 60),
+		},
 	}
 local ORE_WEIGHT = 5
 local ORE_RESPAWN = 30
@@ -71,6 +92,9 @@ local PAD_LABEL: { [string]: string } = {
 	IceFactory = "EISFABRIK",
 	LavaForge = "LAVA-SCHMIEDE",
 	SkyArchipelago = "HIMMEL",
+	AbyssWreck = "TIEFSEE",
+	NeonRuins = "NEON-STADT",
+	ReactorCore = "REAKTOR",
 }
 
 local _lastTouch: { [Player]: number } = {}

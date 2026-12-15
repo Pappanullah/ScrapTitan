@@ -529,6 +529,9 @@ _def("teleport", true, false, function(player, params)
 			elseif key == "eis" then "IceFactory"
 			elseif key == "lava" then "LavaForge"
 			elseif key == "himmel" then "SkyArchipelago"
+			elseif key == "tiefsee" then "AbyssWreck"
+			elseif key == "neon" then "NeonRuins"
+			elseif key == "reaktor" then "ReactorCore"
 			else nil
 		local layout = if zone then ZoneTravelService.getLayout(zone) else nil
 		if layout then

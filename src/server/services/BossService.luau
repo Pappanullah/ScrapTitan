@@ -227,6 +227,31 @@ local function _figure(def: Def, base: CFrame): (Model, { BasePart })
 			)
 			add(BALL, Vector3.new(1.4, 1.4, 1.4), CFrame.new(x, 7, -7), def.accent, true)
 		end
+	elseif def.shape == "core" then
+		add(BALL, Vector3.new(12, 12, 12), CFrame.new(0, 14, 0), def.accent, true)
+		for i = 1, 3 do
+			local turn = CFrame.new(0, 14, 0) * CFrame.Angles(i * 1.05, i * 2.1, 0)
+			for j = 1, 10 do
+				local around = turn * CFrame.Angles(0, j / 10 * math.pi * 2, 0)
+				add(BLOCK, Vector3.new(4, 1.4, 1.4), around * CFrame.new(0, 0, -11), def.body)
+			end
+		end
+		add(BLOCK, Vector3.new(10, 3, 10), CFrame.new(0, 2, 0), dark)
+		for _, x in { -2.4, 2.4 } do
+			add(BALL, Vector3.new(2, 2, 2), CFrame.new(x, 15, -6), dark)
+		end
+	elseif def.shape == "whale" then
+		add(BALL, Vector3.new(15, 15, 15), CFrame.new(0, 14, -2), def.body)
+		add(BALL, Vector3.new(12, 12, 12), CFrame.new(0, 14, 6), def.body)
+		add(BALL, Vector3.new(7, 7, 7), CFrame.new(0, 15, 13), def.body)
+		add(BLOCK, Vector3.new(14, 1.4, 5), CFrame.new(0, 17, 18), dark)
+		for _, x in { -10, 10 } do
+			add(BLOCK, Vector3.new(8, 1.2, 5), CFrame.new(x, 11, 0), dark)
+		end
+		add(BALL, Vector3.new(11, 11, 11), CFrame.new(0, 10.5, -3), def.accent)
+		for _, x in { -4.6, 4.6 } do
+			add(BALL, Vector3.new(2.4, 2.4, 2.4), CFrame.new(x, 16.5, -8), dark)
+		end
 	else
 		add(BALL, Vector3.new(14, 14, 14), CFrame.new(0, 5, 0), def.body)
 		add(BALL, Vector3.new(9, 9, 9), CFrame.new(0, 13, -1), def.body)
@@ -558,7 +583,9 @@ local function _defeat(arena: Arena): ()
 			PlayerDataService.addCash(player, total)
 			PlayerDataService.addMaterial(player, "boss", shards)
 			PlayerDataService.addMaterial(player, "gear", 8)
-			local material = if def.zone == "AcidSwamp" or def.zone == "IceFactory"
+			local material = if def.zone == "AcidSwamp"
+					or def.zone == "IceFactory"
+					or def.zone == "AbyssWreck"
 				then "moor"
 				else "sand"
 			PlayerDataService.addMaterial(player, material, 4)
@@ -870,6 +897,22 @@ function BossService.init(): ()
 		local out: Vector3
 		local home: Vector3
 		local backText: string
+		if def.center and def.home then
+			-- Welt-Boss: eigene Plattform, Zugang von einem festen Platz
+			local at = Vector3.new(def.center.X, TOP, def.center.Z)
+			local from = Vector3.new(def.home.X, TOP, def.home.Z)
+			_buildArena(def, at)
+			_pad(from, "WELT-BOSS", def.accent, BossService.arrival(def.id) :: Vector3, at)
+			local toward = _flat(at - from).Unit
+			_pad(
+				at + Vector3.new(0, 0, RADIUS + 1),
+				"ZURUECK",
+				def.accent,
+				from - toward * 10 + Vector3.new(0, 4, 0),
+				at
+			)
+			continue
+		end
 		if def.zone == "Harbor" then
 			islandCenter = HafenKit.CENTER
 			out = Vector3.new(0, 0, -1)

@@ -1939,7 +1939,15 @@ do
 		local id = string.match(block, '^"([%w_]+)"')
 		if id then
 			count += 1
-			if not string.find(world, 'bossId = "' .. id .. '"', 1, true) then
+			-- Welt-Bosse gehoeren zu keiner Zone, brauchen dafuer eigenen Platz und Zugang
+			if string.find(block, 'zone = "World"', 1, true) then
+				if
+					not string.find(block, "center = Vector3", 1, true)
+					or not string.find(block, "home = Vector3", 1, true)
+				then
+					table.insert(problems, id .. ": Welt-Boss ohne Platz oder Zugang")
+				end
+			elseif not string.find(world, 'bossId = "' .. id .. '"', 1, true) then
 				table.insert(problems, id .. ": in keiner Zone")
 			end
 			local thresholds: { number } = {}

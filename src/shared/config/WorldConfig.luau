@@ -287,7 +287,8 @@ local ZONE_LIST: { ZoneDef } = {
 		mood = "dunkel, Leuchtwesen, Druck",
 		accent = Color3.fromRGB(40, 190, 200),
 		access = { kind = "item", minLevel = 25, requires = "DiveSuit" },
-		needTitans = 99,
+		needTitans = 24,
+		center = Vector3.new(-320, 0.75, 540),
 		links = {
 			{ to = "SkyArchipelago", travel = "catapult" },
 			{ to = "ReactorCore", travel = "tunnel" },
@@ -298,7 +299,14 @@ local ZONE_LIST: { ZoneDef } = {
 		markId = "AbyssMark",
 		bossId = "Boss_LeviathanBell",
 		titans = { "MK3_AbyssalColossus", "MK5_SolarBehemoth" },
-		enemyIds = { "AnglerBot", "JellyDrifter", "CrabTank", "EelSnapper" },
+		enemyIds = {
+			"AnglerBot",
+			"JellyDrifter",
+			"CrabTank",
+			"EelSnapper",
+			"InkSpitter",
+			"PearlThief",
+		},
 		weather = { "DeepDark", "Current", "Bioluminescence" },
 		wildlife = {
 			"AnglerBot",
@@ -321,7 +329,8 @@ local ZONE_LIST: { ZoneDef } = {
 		mood = "Neonlicht, Hacker-Roboter, Regen",
 		accent = Color3.fromRGB(255, 70, 200),
 		access = { kind = "quest", minLevel = 30, requires = "Quest_NeonKey" },
-		needTitans = 99,
+		needTitans = 30,
+		center = Vector3.new(320, 0.75, 540),
 		links = {
 			{ to = "LavaForge", travel = "train" },
 			{ to = "SkyArchipelago", travel = "zipline" },
@@ -333,7 +342,14 @@ local ZONE_LIST: { ZoneDef } = {
 		markId = "NeonMark",
 		bossId = "Boss_GridWarden",
 		titans = { "MK5_SolarBehemoth" },
-		enemyIds = { "GlitchBot", "LaserSentry", "MirrorDouble", "CamoStalker" },
+		enemyIds = {
+			"GlitchBot",
+			"LaserSentry",
+			"MirrorDouble",
+			"CamoStalker",
+			"DroneMedic",
+			"ScrapBandit",
+		},
 		weather = { "NeonRain", "Clear", "Blackout" },
 		wildlife = {
 			"GlitchBot",
@@ -356,7 +372,8 @@ local ZONE_LIST: { ZoneDef } = {
 		mood = "gluehend, bedrohlich, gross",
 		accent = Color3.fromRGB(255, 220, 60),
 		access = { kind = "boss", minLevel = 40, requires = "Boss_GridWarden" },
-		needTitans = 99,
+		needTitans = 40,
+		center = Vector3.new(620, 0.75, 0),
 		links = {
 			{ to = "AbyssWreck", travel = "tunnel" },
 			{ to = "NeonRuins", travel = "tunnel" },
@@ -367,7 +384,14 @@ local ZONE_LIST: { ZoneDef } = {
 		markId = "CoreMark",
 		bossId = "Boss_CoreSovereign",
 		titans = { "MK5_SolarBehemoth" },
-		enemyIds = { "CoreGuard", "PlasmaWisp", "MeltdownBrute", "ShardSwarm" },
+		enemyIds = {
+			"CoreGuard",
+			"PlasmaWisp",
+			"MeltdownBrute",
+			"ShardSwarm",
+			"RodCharger",
+			"FusionHopper",
+		},
 		weather = { "RadiationPulse", "Clear", "Overload" },
 		wildlife = {
 			"PlasmaWisp",
