@@ -18,6 +18,28 @@ local FADE = 0.75
 
 local _faded: { [BasePart]: boolean } = {}
 
+-- Phase 7 (Mangel 1): auch ein kleines Welt-Teil (Katapult, Deko) vor der Kamera wird durchsichtig.
+-- Grosse Teile (Boden, Waende, Hallen) und alle Figuren bleiben, wie sie sind.
+local MAX_SCENERY_SIZE = 30
+
+local function _isSmallScenery(part: BasePart): boolean
+	if not part.Anchored or part:IsA("Terrain") then
+		return false
+	end
+	local size = part.Size
+	if math.max(size.X, size.Y, size.Z) > MAX_SCENERY_SIZE then
+		return false
+	end
+	local model = part:FindFirstAncestorOfClass("Model")
+	while model do
+		if model:FindFirstChildOfClass("Humanoid") then
+			return false
+		end
+		model = model:FindFirstAncestorOfClass("Model")
+	end
+	return true
+end
+
 local function _blocking(): { [BasePart]: boolean }
 	local found: { [BasePart]: boolean } = {}
 	local titan = Workspace:FindFirstChild("ActiveTitan")
@@ -37,6 +59,12 @@ local function _blocking(): { [BasePart]: boolean }
 	}
 	for _, part in camera:GetPartsObscuringTarget(points, { character }) do
 		if part:IsDescendantOf(titan) then
+			found[part] = true
+		end
+	end
+	-- Welt-Teile nur, wenn sie die Figur selbst verdecken (nicht den Weg daneben)
+	for _, part in camera:GetPartsObscuringTarget({ points[1], points[2] }, { character }) do
+		if _isSmallScenery(part) then
 			found[part] = true
 		end
 	end

@@ -1,67 +1,56 @@
-# SCRAP TITAN — Launch-Checkliste v1.0.0-rc1 (Creator Hub)
+# SCRAP TITAN – Veröffentlichungs-Checkliste (Stand 15.12.2026, Version 1.0.0-rc1)
 
-## 1. Gamepasses (4) — IDs in `src/shared/config/Monetization.luau` eintragen (aktuell `id = 0`)
-- [ ] `VIP` — 299 R$ — ID: ______
-- [ ] `DoubleCarrySpeed` — 199 R$ — ID: ______
-- [ ] `AutoMagnet` — 149 R$ — ID: ______
-- [ ] `DoubleLuck` — 499 R$ — ID: ______
+Die alte Liste (mit 5 Zonen, Bosskampf, Exo-Suit) stimmte nicht mehr mit dem Spiel überein und liegt in `docs/archiv/LAUNCH_CHECKLIST_rc1.md`. Alle Zahlen stehen in `docs/ZAHLEN.md`. Nichts hier wurde veröffentlicht oder gekauft.
 
-## 2. DevProducts (9) — IDs eintragen (aktuell `id = 0`)
-- [ ] `StarterPack` — 79 R$ — ID: ______
-- [ ] `EmergencySaveLoot` — 49 R$ — ID: ______
-- [ ] `ServerWideEvent` — 199 R$ — ID: ______
-- [ ] `Gift_VIP` — 299 R$ — ID: ______
-- [ ] `Gift_DoubleCarrySpeed` — 199 R$ — ID: ______
-- [ ] `Gift_AutoMagnet` — 149 R$ — ID: ______
-- [ ] `Gift_DoubleLuck` — 499 R$ — ID: ______
+## A. Was Claude geprüft hat (Beweisstufe in Klammern)
+- [x] Alle Lune-Prüfungen und Release-Gate grün (C, lokal)
+- [x] `/smoketest` in Studio: 36 PASS, 0 FAIL (B)
+- [x] Spiel startet, keine Fehler in der Konsole, Kernschleife Schneiden → Teile → Verkaufen läuft (B, Phase 7)
+- [x] Server-Schnittstellen mit Fehlpaketen angegriffen: 0 Fehler, kein Geld-Trick gefunden (B/C, Phase 9)
+- [x] Schrift mindestens 14 Pixel in allen Fenstern, Knöpfe mindestens 48 Pixel (C, Phase 6)
+- [x] Spielstand-Schema `SCHEMA_VERSION = 6`, Lade-Code füllt fehlende Felder auf (D)
+- [ ] Handy-Bildrate, Wärme, Akku (nur du: Stufe A)
+- [ ] Ton und Musik anhören (nur du)
+- [ ] Zwei echte Spieler gleichzeitig (nur du)
+- [ ] Echter Neustart mit echtem Datenspeicher nach dem Veröffentlichen (nur du)
 
-## 3. Storefront-Copy
+## B. Was nur du tun kannst (jeweils höchstens 5 Schritte)
+1. **Altersangabe ausfüllen:** Creator Hub → dein Spiel → Einstellungen → „Altersfreigabe“ → Fragebogen ehrlich beantworten (Gewalt: Roboter-Zerlegen, Cartoon; keine Chats außerhalb Roblox; keine Echtgeld-Zufallsartikel). Fertig melden.
+2. **Datenspeicher-Zugriff:** Creator Hub → Einstellungen → Sicherheit → „API-Dienste in Studio aktivieren“ (nur für Studio-Tests; im veröffentlichten Spiel ist er immer an).
+3. **Starterpaket (optional, einziger fertig gebauter Kauf):** Creator Hub → Monetarisierung → Entwicklerprodukte → neu „Starterpaket“, Preis 79 Robux → die Zahl (ID) an Claude schicken. Ohne ID zeigt das Spiel das Angebot nur als „DEV PREVIEW“.
+4. **Game Pässe (optional):** `VIP`, `DoubleCarrySpeed`, `AutoMagnet`, `DoubleLuck` stehen mit `id = 0` in `src/shared/config/Monetization.luau`. Wie sich das Spiel ohne ID verhält, habe ich nicht geprüft. Entscheide erst, ob du sie willst (siehe D).
+5. **Veröffentlichen:** Studio → Datei → „Auf Roblox veröffentlichen“ → zuerst **privat/nur Freunde**, 1 Tag testen, dann öffentlich.
 
-### Deutsch
-- **Titel:** SCRAP TITAN
-- **Hook:** Zerlege kolossale Schrott-Titanen, schleppe die Beute durch gefährliche Zonen und bau dein Hangar zum ultimativen Exo-Suit-Arsenal aus.
-- **Features:**
-  - 5 einzigartige Zonen
-  - 3-Phasen-Bosskampf
-  - Volatile-Extraction-Risk: Beute riskieren oder sicher extrahieren
-  - Co-op-Raid-Meilensteine mit Squad-Belohnungen
-  - 4-Tier-Exo-Suit & Hangar-Rebuild
-- **Steuerung:** `E` Schneiden · `F` Magnet · `Shift` Boost · `M` Schnellreise
+## C. Store-Texte (ehrlich, nur was im Spiel ist)
+**Deutsch**
+- Titel: SCRAP TITAN
+- Kurz: Zerlege riesige Schrott-Titanen, sammle die Teile, verkaufe sie und rüste dein Werkzeug auf. Je seltener der Titan, desto mehr Geld!
+- Du kannst: schneiden (E), Beute tragen, verkaufen, Stärke/Tasche/Tempo aufwerten, Drohne und Stil freischalten, jeden Tag ein Geschenk holen.
+- Steuerung: E schneiden · B Shop · N Menü
 
-### English
-- **Title:** SCRAP TITAN
-- **Hook:** Carve up colossal scrap Titans, haul the loot through dangerous zones and rebuild your hangar into the ultimate exo-suit arsenal.
-- **Features:**
-  - 5 unique zones
-  - 3-phase boss fight
-  - Volatile extraction risk: gamble your loot or extract safely
-  - Co-op raid milestones with squad rewards
-  - 4-tier exo suit & hangar rebuild
-- **Controls:** `E` Cut · `F` Magnet · `Shift` Boost · `M` Fast travel
+**English**
+- Title: SCRAP TITAN
+- Short: Cut up giant scrap Titans, collect the parts, sell them and upgrade your cutter. The rarer the Titan, the more cash!
+- You can: cut (E), carry loot, sell, upgrade power/bag/speed, unlock a drone and styles, claim a gift every day.
+- Controls: E cut · B shop · N menu
 
-### Design-/Storefront-Asset-IDs
-- Canva 1:1 Icon: `DAHc_9W6UfE`
-- Canva 16:9 Thumbnail: `DAHc_ypxdjw`
-- Figma Design System: `HEEPobDMouKhQzOJZkfeWI`
+Nicht in die Texte schreiben (im Spiel abgeschaltet): Zonen, Boss-Kampf, Handel, Saison-Pass, Gadgets, Welt-Ereignisse, Dock-Verteidigung.
 
-## 4. Verifizierte RC1-Release-Metriken
-- Version: `v1.0.0-rc1`
-- `130` `--!strict` `.luau`-Dateien
-- `131/131` Blender-PBR-Assets
-- `37/37` Asphalt-Assets
-- `21/21` Lune-QA-Checks
-- `33/33` Smoke-Flags
-- `SCHEMA_VERSION = 6`
+## D. Regeln von Roblox, die du kennen musst
+- **Zufalls-Kaufartikel:** Wer Zufall mit Robux verkauft, muss die Chancen zeigen. Die Kisten-Wette wurde gelöscht. `DoubleLuck` und „Server 2× Luck“ erhöhen Zufalls-Fallchancen (Titan-Kerne, Mutationen): **vor dem Freischalten prüfen, dass die Chancen im Spiel sichtbar stehen** (offen, nicht geprüft).
+- **Kinder:** keine Druck-Zähler, kein „nur heute“, keine Angebote, die Geld ausgeben, bevor etwas bestätigt ist.
+- **Nur eigene Inhalte:** alle Modelle und Klänge sind eigen oder aus freien Paketen (Kenney, CC0).
+- **Texte von Spielern:** Es gibt keinen freien Chat im Spiel. Ob irgendwo Spielertext angezeigt wird, der über den Roblox-Filter laufen müsste, habe ich nicht geprüft (offen).
 
-## 4b. Overhaul 73 Ergaenzungen (Stand: lokal + Live-Smoke gruen, Version bleibt `rc1`)
-- `140` `.luau`-Dateien, `23/23` Lune-Checks, `35` Smoke-Flags (live in Studio verifiziert)
-- Offers laufen ohne Produkt-ID als "DEV PREVIEW": **IDs in `Monetization.luau` eintragen** (`DoubleCarrySpeed`, `EmergencySaveLoot`)
-- **5 Thumbnail-Varianten (A/B-Test, je 7 Tage / min. 1000 Impressions):** (A) Titan-Kanone goldener Beam, (B) Katapult-Flug ueber den Pit, (C) Squad vor Boss-Telegraph, (D) Loot-Haul mit Drohne, (E) K.O.-Moment mit Volatile-Cargo-Explosion
-- **Funnel-Plan:** Join -> FirstCut (Ziel < 30 s) -> FirstPickup -> FirstBank -> FirstUpgrade -> Session 2 (D1); Metriken ueber vorhandene `AnalyticsService`-Onboarding-Steps und `LogCustomEvent("FriendCoopJoin")`
-- Vor Publish noch messen: MicroProfiler (Hub/Pit/Boss-Phase 3), Mobile + Netzwerk-Simulation, 2-Client-Duo-Test
+## E. Die ersten 30 Tage (Plan, nicht gemessen)
+| Tage | Ziel | Messen |
+|---|---|---|
+| 1–3 | Nur Freunde, 5–10 Spieler | Wer springt in den ersten 60 s ab? Ruckelt es? |
+| 4–7 | Größten Absprung-Punkt beheben, Update 1 | Join → erster Schnitt → erster Verkauf → erste Aufwertung → Tag 2 |
+| 8–14 | Öffentlich, Vorschaubild A/B testen (je 7 Tage, mind. 1000 Zeigen) | Klickrate, Tag-1-Rückkehr |
+| 15–21 | Titan-Vielfalt (eigene Körper für MK-II bis MK-V) | Spielzeit je Besuch |
+| 22–30 | Erstes Event (z. B. Wochenend-Gold-Titan) | Tag-7-Rückkehr, Freunde eingeladen |
+Ziel-Zahlen sind Orientierung, keine Zusage: Tag-1-Rückkehr ≥ 20 %, Spielzeit ≥ 10 Minuten.
 
-## 5. Pre-Publish
-- [ ] DataStore-/API-Access im Creator Hub aktivieren
-- [ ] Gamepass-/DevProduct-IDs in `Monetization.luau` eintragen
-- [ ] Age Questionnaire ausfüllen
-- [ ] Public Publish
+## F. Bekannte Mängel zum Veröffentlichen (ungeschönt)
+Siehe `docs/andere-liga/phase-7.md`, `phase-8.md`, `phase-9.md`. Wichtigste: vier Titan-Klassen sehen gleich gebaut aus, Meldungen decken die Figur teilweise ab, Handy-Leistung unbekannt, unklare Warnung zur Kennung 203785492.
