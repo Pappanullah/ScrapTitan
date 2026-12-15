@@ -1739,6 +1739,82 @@ do
 	end
 end
 
+-- 29. Weltausbau: Zonen-Daten vollstaendig, verbunden, Fortschritt steigt
+do
+	local checkName = "29. WorldConfig: Zonen vollstaendig, verbunden, Zeit und Geld steigen"
+	local src = fs.readFile("src/shared/config/WorldConfig.luau")
+	local problems: { string } = {}
+	local ids: { [string]: boolean } = {}
+	local zones: { { id: string, order: number, hours: number, cash: number, block: string } } = {}
+	for block in string.gmatch(src, "zone%(%{(.-)\n\t%}%),") do
+		local id = string.match(block, 'id = "(%w+)"')
+		local order = tonumber(string.match(block, "order = (%d+)"))
+		local hours = tonumber(string.match(block, "targetHoursToReach = ([%d%.]+)"))
+		local cash = tonumber(string.match(block, "cashMult = ([%d%.]+)"))
+		if id and order and hours and cash then
+			ids[id] = true
+			table.insert(
+				zones,
+				{ id = id, order = order, hours = hours, cash = cash, block = block }
+			)
+		else
+			table.insert(problems, "Zone mit fehlenden Pflichtfeldern")
+		end
+	end
+	if #zones < 10 then
+		table.insert(problems, "weniger als 10 Zonen: " .. #zones)
+	end
+	local prevHours, prevCash = -1, 0
+	for _, z in zones do
+		-- Hauptreihe (1..9): Zeit bis Ankunft und Geld-Faktor steigen streng
+		if z.order <= 9 then
+			if z.hours <= prevHours and z.order > 1 then
+				table.insert(problems, z.id .. ": Zeit steigt nicht")
+			end
+			if z.cash <= prevCash then
+				table.insert(problems, z.id .. ": Geld-Faktor steigt nicht")
+			end
+			prevHours, prevCash = z.hours, z.cash
+		end
+		for _, field in { "bossId", "markId", "secret", "mood" } do
+			if not string.find(z.block, field .. ' = "', 1, true) then
+				table.insert(problems, z.id .. ": " .. field .. " fehlt")
+			end
+		end
+		local wildlife = string.match(z.block, "wildlife = %{(.-)%}") or ""
+		local species = 0
+		for _ in string.gmatch(wildlife, '"%w+"') do
+			species += 1
+		end
+		if species < 10 then
+			table.insert(problems, z.id .. ": weniger als 10 Lebewesen-Arten")
+		end
+		local enemies = string.match(z.block, "enemyIds = %{(.-)%}") or ""
+		local enemyCount = 0
+		for _ in string.gmatch(enemies, '"%w+"') do
+			enemyCount += 1
+		end
+		if enemyCount < 4 then
+			table.insert(problems, z.id .. ": weniger als 4 Gegnerarten")
+		end
+		local linkCount = 0
+		for target in string.gmatch(z.block, 'to = "(%w+)"') do
+			linkCount += 1
+			if not ids[target] then
+				table.insert(problems, z.id .. ": Verbindung zu unbekannter Zone " .. target)
+			end
+		end
+		if linkCount == 0 then
+			table.insert(problems, z.id .. ": keine Verbindung")
+		end
+	end
+	if #problems > 0 then
+		recordFail(checkName, table.concat(problems, " | "))
+	else
+		recordPass(checkName, #zones .. " Zonen, alle verbunden, Zeit und Geld-Faktor steigen")
+	end
+end
+
 stdio.write(string.format("\nSummary:%d passed, %d failed\n", passed, failed))
 if failed > 0 then
 	process.exit(1)
