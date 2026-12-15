@@ -3410,7 +3410,10 @@ function MainHud.init(
 		titanFrame.Size = UDim2.fromOffset(titanW, 38)
 		titanFrame.Position = UDim2.new(0.5, -math.floor(titanW * 0.5), 0, 6)
 
-		local nextY = if cannonSubBarRow.Visible then 72 else 48
+		-- die Kanonen-Leiste liegt im neuen Aussehen im versteckten Speicher: dann keinen Platz reservieren
+		local nextY = if cannonSubBarRow.Visible and cannonSubBarRow.Parent == screenGui
+			then 72
+			else 48
 		if mutatorBadgePill.Visible then
 			mutatorBadgePill.Position = UDim2.new(0.5, 0, 0, nextY)
 			nextY += 20
@@ -5357,7 +5360,9 @@ function MainHud.init(
 			then (screenGui.AbsoluteSize.X / scale)
 			else (vpSize.X / scale)
 
-		local topSafeY = if cannonSubBarRow.Visible then 74 else 50
+		local topSafeY = if cannonSubBarRow.Visible and cannonSubBarRow.Parent == screenGui
+			then 74
+			else 50
 		if mutatorBadgePill.Visible then
 			topSafeY = math.max(topSafeY, mutatorBadgePill.Position.Y.Offset + 22)
 		end
@@ -5423,7 +5428,10 @@ function MainHud.init(
 		end
 		bottomSafeY -= 8
 
-		local bannerWidth = math.min(520, math.max(300, math.floor(guiWidth - 32)))
+		-- Handy: schmal, damit Geld-Karte links und Bonus rechts frei bleiben
+		local bannerWidth = if UiTheme.isSmallScreen()
+			then 350
+			else math.min(520, math.max(300, math.floor(guiWidth - 32)))
 		local availableGap = bottomSafeY - topSafeY
 		local bannerHeight = if availableGap >= 78
 			then 66
@@ -6387,7 +6395,10 @@ function MainHud.init(
 			local topInset = if screenGui.AbsolutePosition.Y > 0
 				then screenGui.AbsolutePosition.Y
 				else 58
-			local hudBottom = if cannonSubBarRow.Visible then 80 else 54
+			local hudBottom = if cannonSubBarRow.Visible
+					and cannonSubBarRow.Parent == screenGui
+				then 80
+				else 54
 			if mutatorBadgePill.Visible then
 				hudBottom += 24
 			end
