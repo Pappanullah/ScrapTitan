@@ -5518,7 +5518,7 @@ function MainHud.init(
 				)
 				finisherSubtitle.Text = "Kern gesichert durch "
 					.. harvesterName
-					.. " — Stagger-Bonus aktiv!"
+					.. (if UiTheme.isSmallScreen() then "" else " — Stagger-Bonus aktiv!")
 				finisherTitle.TextColor3 = Color3.fromRGB(255, 255, 255)
 				finisherTitleGrad.Enabled = true
 				finisherStroke.Color = Color3.fromRGB(255, 255, 255)
@@ -5528,7 +5528,7 @@ function MainHud.init(
 				finisherTitle.Text = "★ TITAN-KOLLAPS: " .. titanName
 				finisherSubtitle.Text = "Kern gesichert durch "
 					.. harvesterName
-					.. " — Kettenexplosion!"
+					.. (if UiTheme.isSmallScreen() then "" else " — Kettenexplosion!")
 				finisherTitle.TextColor3 = Color3.fromRGB(255, 224, 118)
 				finisherTitleGrad.Enabled = false
 				finisherStroke.Color = Color3.fromRGB(255, 196, 66)
