@@ -5,7 +5,7 @@
 |---|---|
 | Paket 1, 2, 3, 5 | gelöscht, Prüfungen grün |
 | Sabotage, Blitzangebot, Auktion, Overload-Phase, Kern-Alarm mit Krabblern | gelöscht |
-| Kisten-Glücksspiel | **noch da (abgeschaltet)** – Rückfrage wegen „das Glücksrad soll bleiben“ |
+| Kisten-Glücksspiel | gelöscht (Entscheidung des Nutzers: „entscheide du“, Empfehlung Löschen). Gratis-Drehungen aus Saison-Pass und Versorgungskiste zahlen jetzt Bargeld; Speicherfeld `freeSpins` bleibt |
 | Paket 4, Schritt 1: Schienenkanone, Server-Overdrive, Basar-Stationen, Schnellreise | gelöscht |
 | Paket 4, Schritt 2: alte Zonen und Wrack-Missionen | gelöscht |
 | Paket 4, Rest: alte Arena in `WorldBuilderService`, `BazaarHubAnimator` (noch 4.911 geparkte Teile) | **offen**, braucht Umbau |
