@@ -594,6 +594,12 @@ local function _handle(player: Player, actionRaw: unknown, paramsRaw: unknown): 
 		return
 	end
 
+	-- reine Lesung fuer den Messen-Reiter: kein Log, keine Aenderung, auch in LIVE erlaubt
+	if name == "cash_probe" then
+		_fire(player, { kind = "probe", cash = PlayerDataService.ensureSession(player).cash })
+		return
+	end
+
 	local function reply(ok: boolean, text: string): ()
 		_addLog(player, name, ok, text)
 		local undo = _undo[player]

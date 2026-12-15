@@ -511,6 +511,188 @@ function DevConsoleWindow.create(parent: Instance, api: Api): Handle
 		end)
 	end
 
+	-- ========== MESSEN ==========
+	local measure = addPage("MESSEN")
+	local RunService = game:GetService("RunService")
+	local Stats = game:GetService("Stats")
+	local report: { string } = {}
+	local reportBox = Instance.new("TextLabel")
+	reportBox.Size = UDim2.new(1, 0, 0, 200)
+	reportBox.BackgroundColor3 = COLORS.BG_VOID
+	reportBox.Font = Enum.Font.Code
+	reportBox.Text = "Noch nichts gemessen."
+	reportBox.TextSize = UiTheme.phoneSize(16, 18)
+	reportBox.TextColor3 = COLORS.TEXT_MAIN
+	reportBox.TextXAlignment = Enum.TextXAlignment.Left
+	reportBox.TextYAlignment = Enum.TextYAlignment.Top
+	reportBox.TextWrapped = true
+	reportBox.ZIndex = 35
+	Instance.new("UICorner", reportBox).CornerRadius = UDim.new(0, 12)
+	local function show(): ()
+		reportBox.Text = table.concat(report, "\n")
+	end
+	local function addReport(line: string): ()
+		table.insert(report, line)
+		if #report > 12 then
+			table.remove(report, 1)
+		end
+		table.insert(logLines, os.date("%H:%M:%S") .. "  MESSEN  " .. line)
+		refreshLogRef()
+		show()
+	end
+	local measuring = false
+	local cashProbe: ((number) -> ())? = nil
+	local function pingMs(): number
+		local ok, value = pcall(function()
+			return Stats.Network.ServerStatsItem["Data Ping"]:GetValue()
+		end)
+		return if ok and type(value) == "number" then value else -1
+	end
+	_heading(measure, "Bilder pro Sekunde (Dauer waehlen)")
+	do
+		local row = _row(measure)
+		for _, seconds in ipairs({ 10, 30, 60 }) do
+			_smallButton(
+				row,
+				seconds .. " s messen",
+				COLORS.ACCENT_MAGENTA,
+				UDim.new(1 / 3, -6),
+				function()
+					if measuring then
+						handleRef.status("Es laeuft schon eine Messung", false)
+						return
+					end
+					measuring = true
+					local frames: { number } = {}
+					local started = os.clock()
+					local conn: RBXScriptConnection
+					conn = RunService.Heartbeat:Connect(function(dt: number)
+						table.insert(frames, dt)
+						if os.clock() - started >= seconds then
+							conn:Disconnect()
+							measuring = false
+							table.sort(frames)
+							local sum = 0
+							for _, dt2 in ipairs(frames) do
+								sum += dt2
+							end
+							local meanFps = #frames / math.max(sum, 0.001)
+							local worstDt = frames[#frames]
+							local worst1 = math.max(1, math.floor(#frames * 0.01))
+							local sumWorst = 0
+							for i = #frames - worst1 + 1, #frames do
+								sumWorst += frames[i]
+							end
+							addReport(
+								string.format(
+									"FPS %ds: mittel %.0f, schlechtester Moment %.0f, 1%% schlecht %.0f | Ping %.0f ms | Speicher %.0f MB",
+									seconds,
+									meanFps,
+									1 / math.max(worstDt, 0.0001),
+									worst1 / math.max(sumWorst, 0.0001),
+									pingMs(),
+									Stats:GetTotalMemoryUsageMb()
+								)
+							)
+							handleRef.status("FPS-Messung fertig", true)
+						end
+					end)
+					handleRef.status("Messe " .. seconds .. " s ... bitte normal spielen", true)
+				end
+			)
+		end
+	end
+	_heading(measure, "Zaehlen (einmalig, nicht im Dauerlauf)")
+	do
+		local row = _row(measure)
+		_smallButton(row, "Effekte zaehlen", COLORS.ACCENT_CYAN, UDim.new(0.5, -6), function()
+			local particles, sounds, lights, playing = 0, 0, 0, 0
+			for _, d in ipairs(workspace:GetDescendants()) do
+				if d:IsA("ParticleEmitter") then
+					if d.Enabled then
+						particles += 1
+					end
+				elseif d:IsA("Sound") then
+					sounds += 1
+					if d.Playing then
+						playing += 1
+					end
+				elseif d:IsA("PointLight") or d:IsA("SpotLight") or d:IsA("SurfaceLight") then
+					if d.Enabled then
+						lights += 1
+					end
+				end
+			end
+			addReport(
+				string.format(
+					"Zaehlung: %d Partikel an, %d Lichter an, %d Sounds (%d spielen) | Speicher %.0f MB | Ping %.0f ms",
+					particles,
+					lights,
+					sounds,
+					playing,
+					Stats:GetTotalMemoryUsageMb(),
+					pingMs()
+				)
+			)
+		end)
+	end
+	_heading(measure, "Geld pro Minute (spiele normal waehrenddessen)")
+	do
+		local row = _row(measure)
+		for _, spec in ipairs({ { 60, "1 Min" }, { 300, "5 Min" } }) do
+			_smallButton(row, "Geld " .. spec[2], COLORS.ACCENT_GOLD, UDim.new(0.5, -6), function()
+				if measuring then
+					handleRef.status("Es laeuft schon eine Messung", false)
+					return
+				end
+				measuring = true
+				local seconds = spec[1] :: number
+				local startCash: number? = nil
+				local lastCash = 0
+				local gained = 0
+				local function probe(): ()
+					api.fire("cash_probe")
+				end
+				cashProbe = function(cash: number): ()
+					if startCash == nil then
+						startCash = cash
+						lastCash = cash
+						return
+					end
+					-- nur Zuwaechse zaehlen (Kaeufe und Konsolen-Abzuege nicht)
+					if cash > lastCash then
+						gained += cash - lastCash
+					end
+					lastCash = cash
+				end
+				task.spawn(function()
+					local t0 = os.clock()
+					while os.clock() - t0 < seconds and measuring do
+						probe()
+						task.wait(1)
+					end
+					probe()
+					task.wait(0.5)
+					cashProbe = nil
+					measuring = false
+					addReport(
+						string.format(
+							"Geld %s: +$%d eingenommen = $%.0f pro Minute (nur Zuwachs, Ausgaben nicht abgezogen; Konsolen-Geld faelscht das Ergebnis)",
+							spec[2],
+							gained,
+							gained / (seconds / 60)
+						)
+					)
+					handleRef.status("Geld-Messung fertig", true)
+				end)
+				handleRef.status("Messe Geld " .. spec[2] .. " ... spiele jetzt normal", true)
+			end)
+		end
+	end
+	reportBox.Parent = measure
+	_heading(measure, "Ergebnis (steht auch im LOG)")
+	reportBox.LayoutOrder = 999
+
 	-- ========== LOG ==========
 	local logPage = addPage("LOG")
 	_heading(logPage, "Alles, was die Konsole getan hat (zum Kopieren markieren)")
@@ -661,6 +843,12 @@ function DevConsoleWindow.create(parent: Instance, api: Api): Handle
 		shell = shell,
 		onState = function(payload: { [string]: any }): ()
 			local kind = payload.kind
+			if kind == "probe" then
+				if cashProbe and type(payload.cash) == "number" then
+					cashProbe(payload.cash)
+				end
+				return
+			end
 			if kind == "init" or kind == "result" then
 				applyMode(tostring(payload.mode or "TEST"), payload.armed == true)
 				if type(payload.undoDepth) == "number" then
