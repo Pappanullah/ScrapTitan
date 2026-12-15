@@ -22,7 +22,7 @@ export type Handle = {
 local COLORS = UiTheme.COLORS
 -- Welt-Ausschnitt der Karte (Studs): z laeuft nach rechts, x nach unten
 local Z_MIN, Z_MAX = -640, 640
-local X_MIN, X_MAX = -140, 590
+local X_MIN, X_MAX = -640, 590
 
 function ZoneMapWindow.create(parent: Instance, api: Api): Handle
 	local shell = UiTheme.createModalShell(

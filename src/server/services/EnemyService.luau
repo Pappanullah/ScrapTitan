@@ -381,7 +381,9 @@ local function _die(e: Enemy): ()
 			if not e.owner then
 				-- Material fuer die Werkstatt
 				PlayerDataService.addMaterial(helper, "gear", 1)
-				local material = if def.zone == "AcidSwamp" then "moor" else "sand"
+				local material = if def.zone == "AcidSwamp" or def.zone == "IceFactory"
+					then "moor"
+					else "sand"
 				PlayerDataService.addMaterial(helper, material, 1)
 			end
 			helper:SetAttribute(
@@ -1021,7 +1023,7 @@ function EnemyService.init(): ()
 	end
 	_initialized = true
 	local rng = Random.new(77)
-	for _, zoneId in { "GearDesert", "AcidSwamp" } do
+	for _, zoneId in { "GearDesert", "AcidSwamp", "IceFactory", "LavaForge", "SkyArchipelago" } do
 		local zoneDef = WorldConfig.get(zoneId :: WorldConfig.ZoneId)
 		local center = zoneDef.center :: Vector3
 		local pad = ZoneIsland.layout(zoneId :: WorldConfig.ZoneId).areaPad

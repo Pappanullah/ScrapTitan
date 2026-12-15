@@ -419,8 +419,13 @@ function DevConsoleWindow.create(parent: Instance, api: Api): Handle
 		{ text = "Schmiede", action = "teleport", params = { to = "smithy" } },
 		{ text = "Katapult", action = "teleport", params = { to = "catapult" } },
 		{ text = "Drohnen-Schm.", action = "teleport", params = { to = "forge" } },
+	}, api)
+	_buttonRow(world, {
 		{ text = "Wueste", action = "teleport", params = { to = "wueste" } },
 		{ text = "Suempfe", action = "teleport", params = { to = "suempfe" } },
+		{ text = "Eisfabrik", action = "teleport", params = { to = "eis" } },
+		{ text = "Lava", action = "teleport", params = { to = "lava" } },
+		{ text = "Himmel", action = "teleport", params = { to = "himmel" } },
 	}, api)
 	do
 		local row1 = _row(world)

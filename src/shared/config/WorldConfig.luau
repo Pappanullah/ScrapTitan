@@ -181,7 +181,8 @@ local ZONE_LIST: { ZoneDef } = {
 		mood = "blau, rutschig, funkelnd",
 		accent = Color3.fromRGB(120, 200, 255),
 		access = { kind = "boss", minLevel = 12, requires = "Boss_BogMother" },
-		needTitans = 99,
+		needTitans = 10,
+		center = Vector3.new(-450, 0.75, 260),
 		links = {
 			{ to = "AcidSwamp", travel = "zipline" },
 			{ to = "SkyArchipelago", travel = "airship" },
@@ -215,7 +216,8 @@ local ZONE_LIST: { ZoneDef } = {
 		mood = "rot, Rauch, Funken",
 		accent = Color3.fromRGB(255, 90, 40),
 		access = { kind = "item", minLevel = 15, requires = "HeatShield" },
-		needTitans = 99,
+		needTitans = 14,
+		center = Vector3.new(-450, 0.75, -260),
 		links = {
 			{ to = "GearDesert", travel = "tunnel" },
 			{ to = "NeonRuins", travel = "train" },
@@ -249,7 +251,8 @@ local ZONE_LIST: { ZoneDef } = {
 		mood = "Wolken, Bruecken, Ballons",
 		accent = Color3.fromRGB(150, 210, 255),
 		access = { kind = "level", minLevel = 20 },
-		needTitans = 99,
+		needTitans = 18,
+		center = Vector3.new(-580, 0.75, 0),
 		links = {
 			{ to = "IceFactory", travel = "airship" },
 			{ to = "AbyssWreck", travel = "catapult" },

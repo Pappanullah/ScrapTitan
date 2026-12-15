@@ -185,6 +185,48 @@ local function _figure(def: Def, base: CFrame): (Model, { BasePart })
 		for _, x in { -5.6, 5.6 } do
 			add(CYL, Vector3.new(1.4, 9, 9), CFrame.new(x, 8, 3), Color3.fromRGB(200, 98, 56))
 		end
+	elseif def.shape == "golem" then
+		add(BLOCK, Vector3.new(11, 12, 8), CFrame.new(0, 9, 0), def.body)
+		add(BALL, Vector3.new(7, 7, 7), CFrame.new(0, 18, 0), def.body)
+		add(BLOCK, Vector3.new(8, 2, 8), CFrame.new(0, 21.5, 0), def.accent, true)
+		for _, x in { -1.6, 1.6 } do
+			add(BALL, Vector3.new(1.6, 1.6, 1.6), CFrame.new(x, 18.4, -3.4), def.accent, true)
+		end
+		for _, x in { -8, 8 } do
+			add(BALL, Vector3.new(6, 6, 6), CFrame.new(x, 8, -2), dark)
+			add(BLOCK, Vector3.new(4, 3, 4), CFrame.new(x * 0.5, 1.6, 0), dark)
+		end
+	elseif def.shape == "smith" then
+		add(BLOCK, Vector3.new(10, 9, 8), CFrame.new(0, 8, 0), def.body)
+		add(BALL, Vector3.new(6, 6, 6), CFrame.new(0, 15.5, 0), dark)
+		for _, x in { -1.4, 1.4 } do
+			add(BALL, Vector3.new(1.4, 1.4, 1.4), CFrame.new(x, 16, -2.9), def.accent, true)
+			add(BLOCK, Vector3.new(3.6, 4, 4), CFrame.new(x * 2, 2, 0), dark)
+		end
+		add(BLOCK, Vector3.new(7, 2, 1), CFrame.new(0, 8, -4.3), def.accent, true)
+		add(
+			CYL,
+			Vector3.new(11, 1.4, 1.4),
+			CFrame.new(8, 12, 0) * CFrame.Angles(0, 0, math.pi / 2),
+			dark
+		)
+		add(BLOCK, Vector3.new(7, 5, 5), CFrame.new(8, 18, 0), def.accent, true)
+	elseif def.shape == "ship" then
+		add(BALL, Vector3.new(12, 12, 12), CFrame.new(0, 16, 0), def.body)
+		for _, x in { -7, 7 } do
+			add(BALL, Vector3.new(9, 9, 9), CFrame.new(x, 16, 0), def.body)
+		end
+		add(BLOCK, Vector3.new(12, 4, 7), CFrame.new(0, 7, 0), dark)
+		add(BLOCK, Vector3.new(14, 1.2, 8), CFrame.new(0, 9.6, 0), def.accent)
+		for _, x in { -4, 0, 4 } do
+			add(
+				CYL,
+				Vector3.new(4, 2, 2),
+				CFrame.new(x, 7, -5) * CFrame.Angles(0, math.pi / 2, 0),
+				def.body
+			)
+			add(BALL, Vector3.new(1.4, 1.4, 1.4), CFrame.new(x, 7, -7), def.accent, true)
+		end
 	else
 		add(BALL, Vector3.new(14, 14, 14), CFrame.new(0, 5, 0), def.body)
 		add(BALL, Vector3.new(9, 9, 9), CFrame.new(0, 13, -1), def.body)
@@ -510,7 +552,9 @@ local function _defeat(arena: Arena): ()
 			PlayerDataService.addCash(player, total)
 			PlayerDataService.addMaterial(player, "boss", shards)
 			PlayerDataService.addMaterial(player, "gear", 8)
-			local material = if def.zone == "AcidSwamp" then "moor" else "sand"
+			local material = if def.zone == "AcidSwamp" or def.zone == "IceFactory"
+				then "moor"
+				else "sand"
 			PlayerDataService.addMaterial(player, material, 4)
 			player:SetAttribute(
 				"BossKills",

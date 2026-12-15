@@ -40,9 +40,38 @@ local BUILT: { { zoneId: WorldConfig.ZoneId, ore: string, value: number, count: 
 			count = 14,
 			color = Color3.fromRGB(130, 235, 70),
 		},
+		{
+			zoneId = "IceFactory",
+			ore = "Eis-Zahnrad",
+			value = 130,
+			count = 14,
+			color = Color3.fromRGB(130, 210, 255),
+		},
+		{
+			zoneId = "LavaForge",
+			ore = "Glut-Barren",
+			value = 200,
+			count = 14,
+			color = Color3.fromRGB(255, 130, 40),
+		},
+		{
+			zoneId = "SkyArchipelago",
+			ore = "Wolken-Kristall",
+			value = 290,
+			count = 14,
+			color = Color3.fromRGB(190, 225, 255),
+		},
 	}
 local ORE_WEIGHT = 5
 local ORE_RESPAWN = 30
+
+local PAD_LABEL: { [string]: string } = {
+	GearDesert = "WUESTE",
+	AcidSwamp = "SUEMPFE",
+	IceFactory = "EISFABRIK",
+	LavaForge = "LAVA-SCHMIEDE",
+	SkyArchipelago = "HIMMEL",
+}
 
 local _lastTouch: { [Player]: number } = {}
 local _initialized = false
@@ -360,7 +389,7 @@ function ZoneTravelService.init(): ()
 		local def = WorldConfig.get(entry.zoneId)
 		local folder, layout = ZoneIsland.build(Workspace, entry.zoneId)
 		_layouts[entry.zoneId] = layout
-		local label = if entry.zoneId == "GearDesert" then "WUESTE" else "SUEMPFE"
+		local label = PAD_LABEL[entry.zoneId]
 		_pad(folder, layout.homePad, label, def.accent, function(player: Player)
 			local session = PlayerDataService.get(player)
 			if not session then
