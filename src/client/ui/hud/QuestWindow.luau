@@ -66,19 +66,19 @@ function QuestWindow.create(parent: Instance)
 			WindowKit.label(head, text[1], 36, 4, 44)
 		end
 		WindowKit.label(card, text[2], 19, 66, 26)
-		local progress = WindowKit.label(card, "", 24, 94, 28)
-		WindowKit.label(card, "$" .. tostring(def.rewardCash), 22, 124, 24).TextColor3 =
+		local progress = WindowKit.label(card, "", 24, UiTheme.phoneSize(94, 90), 28)
+		WindowKit.label(card, "$" .. tostring(def.rewardCash), 22, UiTheme.phoneSize(124, 116), 24).TextColor3 =
 			UiTheme.COLORS.ACCENT_SUCCESS
 		local track = WindowKit.box(card, UiTheme.COLORS.BG_VOID)
-		track.Position = UDim2.fromOffset(12, 152)
+		track.Position = UDim2.fromOffset(12, UiTheme.phoneSize(152, 144))
 		track.Size = UDim2.new(1, -24, 0, 12)
 		local fill = WindowKit.box(track, UiTheme.COLORS.ACCENT_SUCCESS)
 		fill.Size = UDim2.fromScale(0, 1)
 		fill.ZIndex = track.ZIndex + 1
 		local button = WindowKit.button(card, "", UiTheme.COLORS.BG_ELEVATED)
 		-- 56: am flachen Handy bleiben davon noch 48 fuer den Daumen
-		button.Position = UDim2.new(0, 8, 1, -60)
-		button.Size = UDim2.new(1, -16, 0, 56)
+		button.Position = UDim2.new(0, 8, 1, UiTheme.phoneSize(-60, -56))
+		button.Size = UDim2.new(1, -16, 0, UiTheme.phoneSize(56, 52))
 		button.Activated:Connect(function()
 			Remotes.get("ClaimQuest"):FireServer(questId)
 		end)
@@ -100,17 +100,17 @@ function QuestWindow.create(parent: Instance)
 		weekIcon.Position = UDim2.new(1, -44, 0, -2)
 	end
 	WindowKit.label(weekCard, weekDef.displayName, 24, 66, 28)
-	local weekProgress = WindowKit.label(weekCard, "", 24, 96, 28)
+	local weekProgress = WindowKit.label(weekCard, "", 24, UiTheme.phoneSize(96, 92), 28)
 	WindowKit.label(
 		weekCard,
 		string.format("$%d + %d Talent-Punkte", weekDef.rewardCash, weekDef.skillPoints or 1),
 		22,
-		126,
+		UiTheme.phoneSize(126, 118),
 		24
 	).TextColor3 =
 		UiTheme.COLORS.ACCENT_SUCCESS
 	local weekTrack = WindowKit.box(weekCard, UiTheme.COLORS.BG_VOID)
-	weekTrack.Position = UDim2.fromOffset(12, 154)
+	weekTrack.Position = UDim2.fromOffset(12, UiTheme.phoneSize(154, 146))
 	weekTrack.Size = UDim2.new(1, -24, 0, 12)
 	local weekFill = WindowKit.box(weekTrack, UiTheme.COLORS.ACCENT_SUCCESS)
 	weekFill.Size = UDim2.fromScale(0, 1)
@@ -120,8 +120,8 @@ function QuestWindow.create(parent: Instance)
 	weekLeft.Size = UDim2.new(0.6, 0, 0, 24)
 	weekLeft.TextXAlignment = Enum.TextXAlignment.Left
 	local weekButton = WindowKit.button(weekCard, "", UiTheme.COLORS.BG_ELEVATED)
-	weekButton.Position = UDim2.new(0.2, 0, 1, -60)
-	weekButton.Size = UDim2.new(0.6, 0, 0, 56)
+	weekButton.Position = UDim2.new(0.2, 0, 1, UiTheme.phoneSize(-60, -56))
+	weekButton.Size = UDim2.new(0.6, 0, 0, UiTheme.phoneSize(56, 52))
 	weekButton.Activated:Connect(function()
 		Remotes.get("ClaimQuest"):FireServer("WeeklyTitan")
 	end)
