@@ -426,6 +426,13 @@ _def("titan_spawn", true, false, function(_player, params)
 	return true, string.format("Titan %s gespawnt", classId)
 end)
 
+_def("core_expose", true, false, function()
+	if TitanSpawnerService.exposeCoreForTest() then
+		return true, "Kern freigelegt"
+	end
+	return false, "Kein aktiver Titan"
+end)
+
 _def("event_start", true, false, function(_player, params)
 	local key = params.id
 	local eventId = if type(key) == "string" then EVENTS[key] else nil

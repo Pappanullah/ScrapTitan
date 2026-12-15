@@ -1473,6 +1473,15 @@ function TitanSpawnerService.getAnyActiveTargetPart(): BasePart?
 	return nil
 end
 
+-- Nur fuer die Dev-Konsole: Kern sofort freilegen, wenn ein Titan aktiv ist
+function TitanSpawnerService.exposeCoreForTest(): boolean
+	if not _titanActive or not _activeTitanModel then
+		return false
+	end
+	_exposeCore()
+	return true
+end
+
 function TitanSpawnerService.damagePart(
 	player: Player,
 	part: BasePart,

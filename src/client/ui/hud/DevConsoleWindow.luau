@@ -337,6 +337,11 @@ function DevConsoleWindow.create(parent: Instance, api: Api): Handle
 			)
 		end
 	end
+	_buttonRow(
+		world,
+		{ { text = "Kern freilegen", action = "core_expose", color = COLORS.ACCENT_AMBER } },
+		api
+	)
 	_heading(world, "Ereignisse")
 	_buttonRow(world, {
 		{ text = "Blackout", action = "event_start", params = { id = "blackout" } },
