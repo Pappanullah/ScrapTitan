@@ -2844,7 +2844,7 @@ function MainHud.init(
 	UiTheme.stylePanel(titanFrame, UiTheme.COLORS.OCHRE, 10)
 
 	local titanLabel = Instance.new("TextLabel")
-	titanLabel.Size = UDim2.new(1, -16, 0, 20)
+	titanLabel.Size = UDim2.new(1, -16, 0, UiTheme.phoneSize(20, 22))
 	titanLabel.Position = UDim2.fromOffset(8, 2)
 	titanLabel.BackgroundTransparency = 1
 	titanLabel.Text = "ROST-KOLOSS — 100%"
@@ -2852,7 +2852,7 @@ function MainHud.init(
 	titanLabel.TextScaled = true
 	do
 		local limit = Instance.new("UITextSizeConstraint")
-		limit.MaxTextSize = 15
+		limit.MaxTextSize = UiTheme.phoneSize(15, 17)
 		limit.MinTextSize = 10
 		limit.Parent = titanLabel
 	end
@@ -2889,7 +2889,7 @@ function MainHud.init(
 		local tier = if type(rawTier) == "number" then rawTier else 0
 		if not _isTitanActiveForTierBadge or tier < 4 then
 			tierBadge.Visible = false
-			titanLabel.Size = UDim2.new(1, -16, 0, 20)
+			titanLabel.Size = UDim2.new(1, -16, 0, UiTheme.phoneSize(20, 22))
 			return
 		end
 		local accent = if tier >= 5
@@ -2900,14 +2900,14 @@ function MainHud.init(
 		tierBadge.BackgroundColor3 = UiTheme.COLORS.BG_CARD:Lerp(accent, 0.2)
 		tierBadgeStroke.Color = accent
 		tierBadge.Visible = true
-		titanLabel.Size = UDim2.new(1, -102, 0, 20)
+		titanLabel.Size = UDim2.new(1, -102, 0, UiTheme.phoneSize(20, 22))
 	end
 	_updateEndgameTierBadge()
 	Workspace:GetAttributeChangedSignal("TitanEndgameTier"):Connect(_updateEndgameTierBadge)
 
 	local barBg = Instance.new("Frame")
 	barBg.Size = UDim2.new(1, -18, 0, 8)
-	barBg.Position = UDim2.fromOffset(9, 24)
+	barBg.Position = UDim2.fromOffset(9, UiTheme.phoneSize(24, 26))
 	barBg.BackgroundColor3 = UiTheme.COLORS.BG_CARD
 	barBg.Parent = titanFrame
 	Instance.new("UICorner", barBg).CornerRadius = UDim.new(0, 4)
@@ -3399,8 +3399,13 @@ function MainHud.init(
 
 	local function _layoutTopBanners(): ()
 		local guiWidth, guiHeight = _getGuiMetrics()
+		-- Handy: oben links und rechts ist neben der Leiste frei (Zahnrad liegt ganz rechts)
 		local titanW = if guiWidth < 1080
-			then math.clamp(math.floor(guiWidth - 660), 260, 440)
+			then math.clamp(
+				math.floor(guiWidth - (if UiTheme.isSmallScreen() then 240 else 660)),
+				260,
+				440
+			)
 			else 440
 		titanFrame.Size = UDim2.fromOffset(titanW, 38)
 		titanFrame.Position = UDim2.new(0.5, -math.floor(titanW * 0.5), 0, 6)
@@ -6310,7 +6315,7 @@ function MainHud.init(
 				-- ohne Klassen-Text: sonst wird der Name oben abgeschnitten
 				-- die Uhr steht von Anfang an da, damit der Titan nicht ohne Grund umfaellt
 				titanLabel.Text = string.format(
-					"%s — %d%%  ·  %d:%02d",
+					"%s — %d%%  ·  %d:%02d min",
 					shownName,
 					payload.integrityPercent,
 					payload.timeLeft // 60,
