@@ -27,7 +27,8 @@ Ein Fenster im Spiel, mit dem nur du (der Besitzer) dein eigenes Profil und spä
 | LOG | Verlauf aller Aktionen zum Markieren und Kopieren | fertig |
 | EINST. | Besitzer-Hinweis, LIVE freigeben/sperren | fertig |
 | WELT | Titan MK1-MK5 holen, 4 Ereignisse starten, 3 Angriffszeichen (ohne Schaden), Hinbeamen (Dock, Grube, Schmiede, Katapult, Drohnen-Schmiede, 10 Schrauben), Unverwundbar, Leben voll, Tempo | fertig (Aussehen und Wirkung im Spiel gesehen) |
-| ANZEIGE, MESSEN, PRÜFEN | siehe [ideen-dev-konsole.md](qualitaet/ideen-dev-konsole.md) und `docs/qualitaet/ungeprueft.md` | folgt |
+| ANZEIGE | 9 Fenster direkt öffnen (Konsole schließt sich), Schalter Weniger Effekte / Kein Kamerawackeln / Ton aus / Schadenszahlen aus (nur diese Sitzung, nichts wird gespeichert), Touch-Prüfer (zählt sichtbare Knöpfe unter 48 px und abgeschnittene Texte, Liste im LOG) | fertig am PC; Handy nur Aussehen |
+| MESSEN, PRÜFEN | siehe [ideen-dev-konsole.md](qualitaet/ideen-dev-konsole.md) und `docs/qualitaet/ungeprueft.md` | folgt |
 
 ## Technik
 - Server: [DevConsoleService.luau](../src/server/services/DevConsoleService.luau) (Aktionsliste, `selfTest`)

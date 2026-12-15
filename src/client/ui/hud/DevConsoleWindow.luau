@@ -186,6 +186,9 @@ function DevConsoleWindow.create(parent: Instance, api: Api): Handle
 	)
 	local body = shell.body
 
+	local logLines: { string } = {}
+	local refreshLogRef: () -> () = function() end
+	local handleRef = { status = function(_text: string, _ok: boolean) end }
 	local pages: { ScrollingFrame } = {}
 	local names: { string } = {}
 	local function addPage(name: string): ScrollingFrame
@@ -382,6 +385,132 @@ function DevConsoleWindow.create(parent: Instance, api: Api): Handle
 		{ text = "Tempo normal", action = "speed_reset", color = COLORS.ACCENT_AMBER },
 	}, api)
 
+	-- ========== ANZEIGE (nur lokal, nichts wird gespeichert) ==========
+	local display = addPage("ANZEIGE")
+	local localPlayer = game:GetService("Players").LocalPlayer
+	local function note(text: string, ok: boolean): ()
+		table.insert(logLines, string.format("%s  %s", os.date("%H:%M:%S"), text))
+		refreshLogRef()
+		handleRef.status(text, ok)
+	end
+	_heading(display, "Fenster direkt oeffnen")
+	do
+		local windows = {
+			{ "Shop", "Shop" },
+			{ "Index", "Index" },
+			{ "Quests", "Quests" },
+			{ "Social", "Social" },
+			{ "Skills", "Skills" },
+			{ "Taeglich", "Daily" },
+			{ "Optionen", "Settings" },
+			{ "Pass", "Pass" },
+			{ "Stil", "Style" },
+		}
+		local row
+		for i, entry in ipairs(windows) do
+			if (i - 1) % 3 == 0 then
+				row = _row(display)
+			end
+			_smallButton(row, entry[1], COLORS.ACCENT_CYAN, UDim.new(1 / 3, -6), function()
+				shell.setVisible(false)
+				localPlayer:SetAttribute("QAOpenModal", "")
+				task.defer(function()
+					localPlayer:SetAttribute("QAOpenModal", entry[2])
+				end)
+				note("Fenster " .. entry[2] .. " geoeffnet (Konsole zu)", true)
+			end)
+		end
+	end
+	_heading(display, "Schalter (nur diese Sitzung, nur hier)")
+	do
+		local switches = {
+			{ "Weniger Effekte", "LowVfxMode" },
+			{ "Kein Kamerawackeln", "DisableCameraShake" },
+			{ "Ton aus", "MuteAudio" },
+			{ "Schadenszahlen aus", "HideDamageNumbers" },
+		}
+		for _, entry in ipairs(switches) do
+			local row = _row(display)
+			local button: TextButton
+			local function paint(): ()
+				local on = localPlayer:GetAttribute(entry[2]) == true
+				button.Text = entry[1] .. (if on then ": AN" else ": aus")
+				button.BackgroundColor3 = if on then COLORS.ACCENT_SUCCESS else COLORS.BG_ELEVATED
+			end
+			button = _smallButton(row, entry[1], COLORS.BG_ELEVATED, UDim.new(1, -6), function()
+				local on = localPlayer:GetAttribute(entry[2]) == true
+				localPlayer:SetAttribute(entry[2], not on)
+				paint()
+				note(entry[2] .. (if not on then " an" else " aus"), true)
+			end)
+			paint()
+		end
+	end
+	_heading(display, "Touch-Pruefer (alle sichtbaren Knoepfe, Mindestgroesse 48 px)")
+	do
+		local row = _row(display)
+		_smallButton(row, "Pruefen", COLORS.ACCENT_MAGENTA, UDim.new(0.5, -6), function()
+			local gui = localPlayer:FindFirstChildOfClass("PlayerGui")
+			local small: { string } = {}
+			local total = 0
+			local unfit: { string } = {}
+			if gui then
+				for _, d in ipairs(gui:GetDescendants()) do
+					if d:IsA("GuiButton") and d.Name ~= "DevOpenButton" then
+						local ancestor = d:FindFirstAncestorOfClass("ScreenGui")
+						if ancestor and ancestor.Name ~= "DevConsoleGui" and ancestor.Enabled then
+							local visible = true
+							local node: Instance? = d
+							while node and node ~= gui do
+								if node:IsA("GuiObject") and not node.Visible then
+									visible = false
+									break
+								end
+								node = node.Parent
+							end
+							if visible and d.AbsoluteSize.X > 0 then
+								total += 1
+								local m = math.min(d.AbsoluteSize.X, d.AbsoluteSize.Y)
+								if m < 48 then
+									table.insert(
+										small,
+										string.format(
+											"%s (%dx%d)",
+											(d:GetFullName():gsub("^.-PlayerGui%.", "")),
+											d.AbsoluteSize.X,
+											d.AbsoluteSize.Y
+										)
+									)
+								end
+								if d:IsA("TextButton") and not d.TextFits then
+									table.insert(
+										unfit,
+										(d:GetFullName():gsub("^.-PlayerGui%.", ""))
+									)
+								end
+							end
+						end
+					end
+				end
+			end
+			for i = 1, math.min(#small, 25) do
+				table.insert(logLines, "KLEIN: " .. small[i])
+			end
+			for i = 1, math.min(#unfit, 25) do
+				table.insert(logLines, "TEXT ZU GROSS: " .. unfit[i])
+			end
+			note(
+				string.format(
+					"Touch-Pruefer: %d Knoepfe, %d unter 48 px, %d mit abgeschnittenem Text (Liste im LOG)",
+					total,
+					#small,
+					#unfit
+				),
+				#small == 0 and #unfit == 0
+			)
+		end)
+	end
+
 	-- ========== LOG ==========
 	local logPage = addPage("LOG")
 	_heading(logPage, "Alles, was die Konsole getan hat (zum Kopieren markieren)")
@@ -401,10 +530,10 @@ function DevConsoleWindow.create(parent: Instance, api: Api): Handle
 	logBox.Parent = logPage
 	Instance.new("UICorner", logBox).CornerRadius = UDim.new(0, 12)
 	WindowKit.outline(logBox)
-	local logLines: { string } = {}
 	local function refreshLog(): ()
 		logBox.Text = table.concat(logLines, "\n")
 	end
+	refreshLogRef = refreshLog
 	do
 		local row = _row(logPage)
 		_smallButton(row, "Verlauf leeren", COLORS.ACCENT_DANGER, UDim.new(0.5, -6), function()
@@ -497,6 +626,12 @@ function DevConsoleWindow.create(parent: Instance, api: Api): Handle
 	undoButton.Activated:Connect(function()
 		api.fire("undo")
 	end)
+
+	local function setStatus(text: string, ok: boolean): ()
+		status.Text = (if ok then "✓ " else "X ") .. text
+		status.TextColor3 = if ok then COLORS.ACCENT_SUCCESS else COLORS.ACCENT_DANGER
+	end
+	handleRef.status = setStatus
 
 	local function applyMode(mode: string, armed: boolean): ()
 		if mode == "TEST" then
