@@ -4878,7 +4878,12 @@ function MainHud.init(
 		end
 		toastLbl.Position = if UiTheme.isWindowOpen()
 			then UDim2.new(0.5, half, 0, 4)
-			else UDim2.new(0.5, half, 1, if touch then -108 else -172) -- am PC ueber dem Hinweis-Feld
+			else UDim2.new(
+				0.5,
+				half,
+				1,
+				if touch or screenGui.AbsoluteSize.Y < 600 then -108 else -172
+			) -- am PC ueber dem Hinweis-Feld, in niedrigen Fenstern direkt darueber (nicht auf der Figur)
 		-- oben liegt der Titan-Balken: die Meldung deckt ihn ganz ab, statt durchzuscheinen
 		local overBar = UiTheme.isWindowOpen() and not pickup
 		toastLbl.BackgroundTransparency = if overBar then 0 else 0.15
