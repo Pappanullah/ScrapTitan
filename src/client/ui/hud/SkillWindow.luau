@@ -62,17 +62,17 @@ function SkillWindow.create(parent: Instance)
 			local text = TEXTS[node.id] or { node.name, node.desc }
 			local card = WindowKit.box(pages[pathIndex], UiTheme.COLORS.BG_CARD)
 			card.Position = UDim2.new((node.tier - 1) * 0.25, 4, 0, 0)
-			card.Size = UDim2.new(0.25, -8, 1, -4)
+			card.Size = UDim2.new(0.25, -8, 1, UiTheme.phoneSize(-4, -16))
 			WindowKit.outline(card)
 			if not ShopIcons.draw(card, node.id, 6) then
 				WindowKit.label(card, tostring(node.tier), 34, 8, 36).TextColor3 =
 					UiTheme.COLORS.ACCENT_CYAN
 			end
-			WindowKit.label(card, text[1], 20, 62, 28)
-			WindowKit.label(card, text[2], 16, 92, 40)
+			WindowKit.label(card, text[1], 20, UiTheme.phoneSize(62, 56), 28)
+			WindowKit.label(card, text[2], 16, UiTheme.phoneSize(92, 84), 40)
 			local button = WindowKit.button(card, "", UiTheme.COLORS.BG_ELEVATED)
-			button.Position = UDim2.new(0, 8, 1, UiTheme.phoneSize(-60, -58))
-			button.Size = UDim2.new(1, -16, 0, UiTheme.phoneSize(52, 50))
+			button.Position = UDim2.new(0, 8, 1, UiTheme.phoneSize(-60, -52))
+			button.Size = UDim2.new(1, -16, 0, UiTheme.phoneSize(52, 44))
 			button.TextSize = UiTheme.phoneSize(17, 19)
 			button.Activated:Connect(function()
 				Remotes.get("UnlockSkill"):FireServer(node.id)
