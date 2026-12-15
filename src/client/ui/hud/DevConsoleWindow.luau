@@ -17,6 +17,13 @@ local EnemyConfig = require(
 		:WaitForChild("EnemyConfig")
 )
 
+local WorldEventConfig = require(
+	game:GetService("ReplicatedStorage")
+		:WaitForChild("Shared")
+		:WaitForChild("config")
+		:WaitForChild("WorldEventConfig")
+)
+
 local DevConsoleWindow = {}
 
 export type Api = {
@@ -368,6 +375,18 @@ function DevConsoleWindow.create(parent: Instance, api: Api): Handle
 		{ text = "Saeure", action = "event_start", params = { id = "acid" } },
 		{ text = "Ueberlast", action = "event_start", params = { id = "overload" } },
 	}, api)
+	for first = 5, #WorldEventConfig.ORDER, 4 do
+		local entries = {}
+		for i = first, math.min(first + 3, #WorldEventConfig.ORDER) do
+			local id = WorldEventConfig.ORDER[i]
+			table.insert(entries, {
+				text = WorldEventConfig.DEFINITIONS[id].displayName,
+				action = "event_start",
+				params = { id = id },
+			})
+		end
+		_buttonRow(world, entries, api)
+	end
 	_heading(world, "Titan-Angriffszeichen (ohne Schaden)")
 	_buttonRow(world, {
 		{ text = "Schlacke", action = "boss_telegraph", params = { kind = "MoltenSlagSlam" } },

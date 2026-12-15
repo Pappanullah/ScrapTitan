@@ -375,8 +375,12 @@ local function _die(e: Enemy): ()
 	for userId in e.helpers do
 		local helper = Players:GetPlayerByUserId(userId)
 		if helper then
-			local reward =
-				math.floor(def.reward * (1 + PlayerDataService.gearBonus(helper, "bounty")))
+			local boost = Workspace:GetAttribute("EventBounty")
+			local reward = math.floor(
+				def.reward
+					* (1 + PlayerDataService.gearBonus(helper, "bounty"))
+					* (if type(boost) == "number" then boost else 1)
+			)
 			PlayerDataService.addCash(helper, reward)
 			if not e.owner then
 				-- Material fuer die Werkstatt

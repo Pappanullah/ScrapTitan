@@ -533,7 +533,12 @@ local function _defeat(arena: Arena): ()
 		if player and session then
 			local value = session.profile.questProgress[KILL_FLAG_KEY]
 			local mask = if type(value) == "number" then value else 0
-			local own = math.floor(reward * (1 + PlayerDataService.gearBonus(player, "bounty")))
+			local boost = workspace:GetAttribute("EventBounty")
+			local own = math.floor(
+				reward
+					* (1 + PlayerDataService.gearBonus(player, "bounty"))
+					* (if type(boost) == "number" then boost else 1)
+			)
 			local total = own
 			local shards = 3
 			if not bit32.btest(mask, flag) then

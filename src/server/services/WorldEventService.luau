@@ -2,6 +2,7 @@
 
 local HttpService = game:GetService("HttpService")
 local Players = game:GetService("Players")
+local Workspace = game:GetService("Workspace")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
@@ -9,6 +10,7 @@ local FeatureFlags = require(Shared:WaitForChild("config"):WaitForChild("Feature
 local MutationConfig = require(Shared:WaitForChild("config"):WaitForChild("MutationConfig"))
 local TitanConfig = require(Shared:WaitForChild("config"):WaitForChild("TitanConfig"))
 local WorldEventConfig = require(Shared:WaitForChild("config"):WaitForChild("WorldEventConfig"))
+local WorldConfig = require(Shared:WaitForChild("config"):WaitForChild("WorldConfig"))
 local Remotes = require(Shared:WaitForChild("network"):WaitForChild("Remotes"))
 
 local CarryService = require(script.Parent:WaitForChild("CarryService"))
@@ -71,6 +73,34 @@ local function _clearAllHeadlamps(): ()
 	end
 end
 
+local _baseGravity = Workspace.Gravity
+
+-- Gegner, Bosse und Material lesen diese Werte (kein require im Kreis noetig)
+local function _applyModifiers(def: WorldEventConfig.WorldEventDef?): ()
+	Workspace:SetAttribute("EventBounty", def and def.bounty or 1)
+	Workspace:SetAttribute("EventMaterial", def and def.materials or 1)
+	Workspace.Gravity = def and def.gravity or _baseGravity
+end
+
+local function _rainDrop(rain: WorldEventConfig.RainDef): ()
+	local center = Vector3.zero
+	if rain.zone then
+		local zone = WorldConfig.get(rain.zone :: any)
+		center = zone and zone.center or center
+	end
+	local angle = _rng:NextNumber(0, math.pi * 2)
+	local dist = _rng:NextNumber(20, 66)
+	CarryService.spawnDropAtPosition({
+		id = HttpService:GenerateGUID(false),
+		name = rain.name,
+		value = rain.value,
+		weight = rain.weight,
+		isCore = false,
+		passiveCashPerSec = 0,
+		mutationColor = rain.color,
+	}, center + Vector3.new(math.cos(angle) * dist, 36, math.sin(angle) * dist))
+end
+
 local function _endCurrentEvent(): ()
 	if not _activeEvent then
 		return
@@ -78,6 +108,7 @@ local function _endCurrentEvent(): ()
 	local endedId = _activeEvent.id
 	_activeEvent = nil
 	_eventEndAt = 0
+	_applyModifiers(nil)
 	if endedId == "BlackoutFog" then
 		_clearAllHeadlamps()
 	elseif endedId == "GoldenAcid" then
@@ -109,6 +140,7 @@ function WorldEventService.startEvent(forcedId: WorldEventConfig.WorldEventId?):
 
 	_activeEvent = def
 	_eventEndAt = os.clock() + WorldEventConfig.EVENT_DURATION
+	_applyModifiers(def)
 
 	for _, p in ipairs(Players:GetPlayers()) do
 		PlayerDataService.sendToast(
@@ -135,6 +167,11 @@ function WorldEventService.startEvent(forcedId: WorldEventConfig.WorldEventId?):
 			task.wait(1)
 			elapsed += 1
 			_broadcastState()
+
+			local rain = def.rain
+			if rain and elapsed % rain.every == 0 then
+				_rainDrop(rain)
+			end
 
 			if def.id == "OrbitalRain" and elapsed % 5 == 0 then
 				local angle = _rng:NextNumber(0, math.pi * 2)
@@ -225,6 +262,7 @@ function WorldEventService.startEvent(forcedId: WorldEventConfig.WorldEventId?):
 end
 
 function WorldEventService.init(): ()
+	_applyModifiers(nil)
 	Players.PlayerAdded:Connect(function(player: Player)
 		player.CharacterAdded:Connect(function()
 			if _activeEvent and _activeEvent.id == "BlackoutFog" then

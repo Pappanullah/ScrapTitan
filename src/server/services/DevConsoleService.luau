@@ -18,6 +18,12 @@ local Upgrades = require(Shared:WaitForChild("config"):WaitForChild("Upgrades"))
 local CarryService = require(script.Parent:WaitForChild("CarryService"))
 local TitanBossAttackService = require(script.Parent:WaitForChild("TitanBossAttackService"))
 local TitanSpawnerService = require(script.Parent:WaitForChild("TitanSpawnerService"))
+local WorldEventConfig = require(
+	game:GetService("ReplicatedStorage")
+		:WaitForChild("Shared")
+		:WaitForChild("config")
+		:WaitForChild("WorldEventConfig")
+)
 local WorldEventService = require(script.Parent:WaitForChild("WorldEventService"))
 local ZoneTravelService = require(script.Parent:WaitForChild("ZoneTravelService"))
 local EnemyService = require(script.Parent:WaitForChild("EnemyService"))
@@ -404,6 +410,9 @@ local EVENTS: { [string]: string } = {
 	acid = "GoldenAcid",
 	overload = "ReactorOverload",
 }
+for _, id in WorldEventConfig.ORDER do
+	EVENTS[id] = id
+end
 local TELEPORTS: { [string]: Vector3 } = {
 	dock = Vector3.new(0, 6, 100),
 	pit = Vector3.new(0, 10, 40),

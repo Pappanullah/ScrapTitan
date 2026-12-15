@@ -313,7 +313,9 @@ end
 function PlayerDataService.addMaterial(player: Player, materialId: string, amount: number): ()
 	local session = _sessions[player]
 	if session then
-		GearConfig.addMaterial(session.profile.questProgress, materialId, amount)
+		local boost = workspace:GetAttribute("EventMaterial")
+		local total = if type(boost) == "number" then math.floor(amount * boost) else amount
+		GearConfig.addMaterial(session.profile.questProgress, materialId, total)
 	end
 end
 
