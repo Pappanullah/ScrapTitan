@@ -14,6 +14,9 @@ local SkillTreeConfig = require(Shared:WaitForChild("config"):WaitForChild("Skil
 local Upgrades = require(Shared:WaitForChild("config"):WaitForChild("Upgrades"))
 
 local CarryService = require(script.Parent:WaitForChild("CarryService"))
+local TitanBossAttackService = require(script.Parent:WaitForChild("TitanBossAttackService"))
+local TitanSpawnerService = require(script.Parent:WaitForChild("TitanSpawnerService"))
+local WorldEventService = require(script.Parent:WaitForChild("WorldEventService"))
 local PlayerDataService = require(script.Parent:WaitForChild("PlayerDataService"))
 local SecurityAudit = require(script.Parent:WaitForChild("SecurityAudit"))
 
@@ -377,6 +380,133 @@ _def("snapshot_restore", true, true, function(player)
 	end
 	_restore(player, snap)
 	return true, "Gesicherter Stand zurueckgeholt"
+end)
+
+-- ============ WELT ============
+local TITAN_CLASSES: { [string]: string } = {
+	mk1 = "MK1_RostKrake",
+	mk2 = "MK2_UhrwerkEngel",
+	mk3 = "MK3_AbyssalColossus",
+	mk4 = "MK4_AbyssalJuggernaut",
+	mk5 = "MK5_SolarBehemoth",
+}
+local EVENTS: { [string]: string } = {
+	blackout = "BlackoutFog",
+	meteor = "OrbitalRain",
+	acid = "GoldenAcid",
+	overload = "ReactorOverload",
+}
+local TELEPORTS: { [string]: Vector3 } = {
+	dock = Vector3.new(0, 6, 100),
+	pit = Vector3.new(0, 10, 40),
+	catapult = Vector3.new(-30, 38, -150),
+	forge = Vector3.new(-18, 36, -178),
+	smithy = Vector3.new(-43, 6, 67),
+}
+local TELEGRAPHS: { [string]: boolean } = {
+	MoltenSlagSlam = true,
+	OrbitalArcBarrage = true,
+	AbyssalCorePulse = true,
+}
+
+local function _humanoid(player: Player): Humanoid?
+	local character = player.Character
+	return if character then character:FindFirstChildOfClass("Humanoid") else nil
+end
+
+_def("titan_spawn", true, false, function(_player, params)
+	local key = params.cls
+	local classId = if type(key) == "string" then TITAN_CLASSES[key] else nil
+	if not classId then
+		return false, "Titan mk1 bis mk5"
+	end
+	TitanSpawnerService.spawnTitan(classId :: any)
+	return true, string.format("Titan %s gespawnt", classId)
+end)
+
+_def("event_start", true, false, function(_player, params)
+	local key = params.id
+	local eventId = if type(key) == "string" then EVENTS[key] else nil
+	if not eventId then
+		return false, "Unbekanntes Ereignis"
+	end
+	WorldEventService.startEvent(eventId :: any)
+	return true, string.format("Ereignis %s gestartet", eventId)
+end)
+
+_def("boss_telegraph", true, false, function(_player, params)
+	local kind = params.kind
+	if type(kind) ~= "string" or not TELEGRAPHS[kind] then
+		return false, "Unbekannter Angriff"
+	end
+	TitanBossAttackService.triggerAttackForTest(kind :: any)
+	return true, string.format("Angriffs-Zeichen %s ausgeloest (ohne Schaden)", kind)
+end)
+
+_def("teleport", true, false, function(player, params)
+	local key = params.to
+	local character = player.Character
+	if not character or type(key) ~= "string" then
+		return false, "Keine Figur oder kein Ort"
+	end
+	local position = TELEPORTS[key]
+	if not position then
+		local index = string.match(key, "^screw(%d+)$")
+		local spot = if index then GoldScrews.POSITIONS[tonumber(index) :: number] else nil
+		if spot then
+			position = spot + Vector3.new(0, 3, 0)
+		end
+	end
+	if not position then
+		return false, "Unbekannter Ort"
+	end
+	character:PivotTo(CFrame.new(position))
+	return true, "Teleport nach " .. key
+end)
+
+_def("god", true, false, function(player, params)
+	local character = player.Character
+	if not character then
+		return false, "Keine Figur"
+	end
+	local existing = character:FindFirstChild("DevGodShield")
+	if params.on == false then
+		if existing then
+			existing:Destroy()
+		end
+		return true, "Unverwundbar aus"
+	end
+	if not existing then
+		local shield = Instance.new("ForceField")
+		shield.Name = "DevGodShield"
+		shield.Visible = false
+		shield.Parent = character
+	end
+	return true, "Unverwundbar an (bis zum Tod oder Aus)"
+end)
+
+_def("heal", true, false, function(player)
+	local humanoid = _humanoid(player)
+	if not humanoid then
+		return false, "Keine Figur"
+	end
+	humanoid.Health = humanoid.MaxHealth
+	return true, "Leben voll"
+end)
+
+_def("speed", true, false, function(player, params)
+	local value = _num(params, "value", 8, 100)
+	local humanoid = _humanoid(player)
+	if not value or not humanoid then
+		return false, "Tempo von 8 bis 100"
+	end
+	humanoid.WalkSpeed = value
+	return true, string.format("Lauftempo %d", math.floor(value))
+end)
+
+_def("speed_reset", true, false, function(player)
+	CarryService.recalculateWalkSpeed(player)
+	return true, "Lauftempo normal"
 end)
 
 -- ============ EINGANG ============

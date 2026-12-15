@@ -312,6 +312,76 @@ function DevConsoleWindow.create(parent: Instance, api: Api): Handle
 		{ text = "Stand zurueckholen", action = "snapshot_restore", color = COLORS.ACCENT_AMBER },
 	}, api)
 
+	-- ========== WELT ==========
+	local world = addPage("WELT")
+	_heading(world, "Titan holen")
+	do
+		local row = _row(world)
+		for _, key in ipairs({ "mk1", "mk2", "mk3", "mk4", "mk5" }) do
+			_smallButton(
+				row,
+				string.upper(key),
+				COLORS.ACCENT_MAGENTA,
+				UDim.new(0.2, -6),
+				function()
+					api.fire("titan_spawn", { cls = key })
+				end
+			)
+		end
+	end
+	_heading(world, "Ereignisse")
+	_buttonRow(world, {
+		{ text = "Blackout", action = "event_start", params = { id = "blackout" } },
+		{ text = "Meteore", action = "event_start", params = { id = "meteor" } },
+		{ text = "Saeure", action = "event_start", params = { id = "acid" } },
+		{ text = "Ueberlast", action = "event_start", params = { id = "overload" } },
+	}, api)
+	_heading(world, "Titan-Angriffszeichen (ohne Schaden)")
+	_buttonRow(world, {
+		{ text = "Schlacke", action = "boss_telegraph", params = { kind = "MoltenSlagSlam" } },
+		{ text = "Bogen", action = "boss_telegraph", params = { kind = "OrbitalArcBarrage" } },
+		{ text = "Kern-Puls", action = "boss_telegraph", params = { kind = "AbyssalCorePulse" } },
+	}, api)
+	_heading(world, "Hinbeamen")
+	_buttonRow(world, {
+		{ text = "Dock", action = "teleport", params = { to = "dock" } },
+		{ text = "Grube", action = "teleport", params = { to = "pit" } },
+		{ text = "Schmiede", action = "teleport", params = { to = "smithy" } },
+		{ text = "Katapult", action = "teleport", params = { to = "catapult" } },
+		{ text = "Drohnen-Schm.", action = "teleport", params = { to = "forge" } },
+	}, api)
+	do
+		local row1 = _row(world)
+		local row2 = _row(world)
+		for i = 1, 10 do
+			_smallButton(
+				if i <= 5 then row1 else row2,
+				"Schr. " .. i,
+				COLORS.ACCENT_GOLD,
+				UDim.new(0.2, -6),
+				function()
+					api.fire("teleport", { to = "screw" .. i })
+				end
+			)
+		end
+	end
+	_heading(world, "Figur")
+	_buttonRow(world, {
+		{
+			text = "Unverwundbar an",
+			action = "god",
+			params = { on = true },
+			color = COLORS.ACCENT_SUCCESS,
+		},
+		{ text = "Aus", action = "god", params = { on = false }, color = COLORS.ACCENT_DANGER },
+		{ text = "Leben voll", action = "heal" },
+	}, api)
+	_buttonRow(world, {
+		{ text = "Tempo 40", action = "speed", params = { value = 40 } },
+		{ text = "Tempo 80", action = "speed", params = { value = 80 } },
+		{ text = "Tempo normal", action = "speed_reset", color = COLORS.ACCENT_AMBER },
+	}, api)
+
 	-- ========== LOG ==========
 	local logPage = addPage("LOG")
 	_heading(logPage, "Alles, was die Konsole getan hat (zum Kopieren markieren)")

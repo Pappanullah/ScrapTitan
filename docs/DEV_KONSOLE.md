@@ -26,7 +26,8 @@ Ein Fenster im Spiel, mit dem nur du (der Besitzer) dein eigenes Profil und spä
 | PROFIL | Geld, Talentpunkte, Neustarts, Talente an/aus, Ausbauten, Goldschrauben, Tagesgeschenk, Tutorial, frisches Profil, Stand sichern/zurückholen | fertig |
 | LOG | Verlauf aller Aktionen zum Markieren und Kopieren | fertig |
 | EINST. | Besitzer-Hinweis, LIVE freigeben/sperren | fertig |
-| WELT, ANZEIGE, MESSEN, PRÜFEN | siehe [ideen-dev-konsole.md](qualitaet/ideen-dev-konsole.md) und `docs/qualitaet/ungeprueft.md` | folgt |
+| WELT | Titan MK1-MK5 holen, 4 Ereignisse starten, 3 Angriffszeichen (ohne Schaden), Hinbeamen (Dock, Grube, Schmiede, Katapult, Drohnen-Schmiede, 10 Schrauben), Unverwundbar, Leben voll, Tempo | fertig (Aussehen und Wirkung im Spiel gesehen) |
+| ANZEIGE, MESSEN, PRÜFEN | siehe [ideen-dev-konsole.md](qualitaet/ideen-dev-konsole.md) und `docs/qualitaet/ungeprueft.md` | folgt |
 
 ## Technik
 - Server: [DevConsoleService.luau](../src/server/services/DevConsoleService.luau) (Aktionsliste, `selfTest`)
