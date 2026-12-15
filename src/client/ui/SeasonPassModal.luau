@@ -111,7 +111,7 @@ function SeasonPassModal.create(parent: Instance)
 		xpLbl.Position = UDim2.new(0.5, 0, 0, 8)
 		xpLbl.BackgroundTransparency = 1
 		xpLbl.Font = Enum.Font.GothamBold
-		xpLbl.TextSize = 13
+		xpLbl.TextSize = 14
 		xpLbl.TextXAlignment = Enum.TextXAlignment.Right
 		xpLbl.TextColor3 = if isMaxTier then UiTheme.COLORS.ACCENT_GOLD else UiTheme.COLORS.TEXT_DIM
 		xpLbl.Text = if isMaxTier
@@ -212,7 +212,7 @@ function SeasonPassModal.create(parent: Instance)
 			tierNumLbl.Size = UDim2.fromScale(1, 1)
 			tierNumLbl.BackgroundTransparency = 1
 			tierNumLbl.Font = Enum.Font.GothamBlack
-			tierNumLbl.TextSize = 13
+			tierNumLbl.TextSize = 14
 			tierNumLbl.TextColor3 = reward.color
 			tierNumLbl.Text = "TIER " .. tostring(t)
 			tierNumLbl.ZIndex = 36
@@ -260,7 +260,7 @@ function SeasonPassModal.create(parent: Instance)
 				btnBorder
 			)
 			statusBtn.Position = UDim2.new(1, -142, 0.5, -UiTheme.phoneSize(36, 58) / 2)
-			statusBtn.TextSize = 13
+			statusBtn.TextSize = 14
 			statusBtn.ZIndex = 36
 
 			statusBtn.Activated:Connect(function()
@@ -382,7 +382,7 @@ function SeasonPassModal.create(parent: Instance)
 			rarityLbl.Position = UDim2.fromOffset(12, 8)
 			rarityLbl.BackgroundTransparency = 1
 			rarityLbl.Font = Enum.Font.GothamBlack
-			rarityLbl.TextSize = 11
+			rarityLbl.TextSize = 14
 			rarityLbl.TextXAlignment = Enum.TextXAlignment.Left
 			rarityLbl.TextColor3 = relic.color
 			rarityLbl.Text = string.upper(relic.rarity)
@@ -407,7 +407,7 @@ function SeasonPassModal.create(parent: Instance)
 			perkLbl.Position = UDim2.fromOffset(12, 50)
 			perkLbl.BackgroundTransparency = 1
 			perkLbl.Font = Enum.Font.GothamBold
-			perkLbl.TextSize = 12
+			perkLbl.TextSize = 14
 			perkLbl.TextXAlignment = Enum.TextXAlignment.Left
 			perkLbl.TextWrapped = true
 			perkLbl.TextTruncate = Enum.TextTruncate.AtEnd
@@ -426,7 +426,7 @@ function SeasonPassModal.create(parent: Instance)
 				if isEquipped then UiTheme.COLORS.ACCENT_SUCCESS else UiTheme.COLORS.ACCENT_CYAN
 			)
 			equipBtn.Position = UDim2.new(0, 12, 1, -40)
-			equipBtn.TextSize = 13
+			equipBtn.TextSize = 14
 			equipBtn.ZIndex = 36
 
 			equipBtn.Activated:Connect(function()
@@ -460,7 +460,7 @@ function SeasonPassModal.create(parent: Instance)
 			UiTheme.COLORS.ACCENT_CYAN
 		)
 		btn.LayoutOrder = idx
-		btn.TextSize = 13
+		btn.TextSize = 14
 		btn.ZIndex = 34
 
 		btn.Activated:Connect(function()

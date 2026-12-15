@@ -48,7 +48,7 @@ local function _createTradeSlot(
 	lbl.BackgroundTransparency = 1
 	lbl.Text = text
 	lbl.TextColor3 = if isLocked then UiTheme.COLORS.ACCENT_SUCCESS else UiTheme.COLORS.TEXT_MAIN
-	lbl.TextSize = 13
+	lbl.TextSize = 14
 	lbl.TextWrapped = true
 	lbl.Font = Enum.Font.GothamBold
 	lbl.ZIndex = 36
@@ -137,7 +137,7 @@ function TradeModal.create(parent: Instance)
 			borderColor
 		)
 		b.Position = pos
-		b.TextSize = 12
+		b.TextSize = 14
 		b.ZIndex = 36
 		b.Activated:Connect(onClick)
 		return b
@@ -447,7 +447,7 @@ function TradeModal.create(parent: Instance)
 			statusLbl.TextColor3 = if inCrew
 				then UiTheme.COLORS.ACCENT_SUCCESS
 				else UiTheme.COLORS.TEXT_MAIN
-			statusLbl.TextSize = 13
+			statusLbl.TextSize = 14
 			statusLbl.Font = Enum.Font.GothamBold
 			statusLbl.ZIndex = 35
 			statusLbl.Parent = topRow
@@ -542,7 +542,7 @@ function TradeModal.create(parent: Instance)
 			if isSelected then UiTheme.COLORS.ACCENT_CYAN else UiTheme.COLORS.BG_CARD
 		)
 		b.LayoutOrder = idx
-		b.TextSize = 13
+		b.TextSize = 14
 		b.ZIndex = 34
 
 		b.Activated:Connect(function()
