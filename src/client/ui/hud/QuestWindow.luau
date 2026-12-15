@@ -161,7 +161,7 @@ function QuestWindow.create(parent: Instance)
 	box.Font = Enum.Font.FredokaOne
 	box.PlaceholderText = "Code hier eingeben"
 	box.Text = ""
-	box.TextSize = 24
+	box.TextSize = UiTheme.phoneSize(24, 28)
 	box.TextColor3 = UiTheme.COLORS.TEXT_MAIN
 	box.ClearTextOnFocus = false
 	box.ZIndex = 35
@@ -169,6 +169,7 @@ function QuestWindow.create(parent: Instance)
 	Instance.new("UICorner", box).CornerRadius = UDim.new(0, 14)
 	WindowKit.outline(box)
 	local redeem = WindowKit.button(codePage, "Einlösen", UiTheme.COLORS.ACCENT_SUCCESS)
+	redeem.TextSize = UiTheme.phoneSize(20, 28)
 	redeem.Position = UDim2.new(0.25, 0, 0, 100)
 	redeem.Size = UDim2.new(0.5, 0, 0, 60)
 	redeem.Activated:Connect(function()
