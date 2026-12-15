@@ -27,6 +27,7 @@ local Overhaul74Config = require(Shared:WaitForChild("config"):WaitForChild("Ove
 local ContextOfferService = require(script.Parent:WaitForChild("ContextOfferService"))
 local DevConsoleService = require(script.Parent:WaitForChild("DevConsoleService"))
 local EnemyService = require(script.Parent:WaitForChild("EnemyService"))
+local BossService = require(script.Parent:WaitForChild("BossService"))
 local DuoChallengeService = require(script.Parent:WaitForChild("DuoChallengeService"))
 local TitanWindowService = require(script.Parent:WaitForChild("TitanWindowService"))
 local Remotes = require(Shared:WaitForChild("network"):WaitForChild("Remotes"))
@@ -1511,6 +1512,13 @@ function AdminTestService.runCombatLoopSmokeTest(player: Player): boolean
 		return false
 	end
 	print("ENEMY_SMOKE_PASS: " .. enemyNote)
+	local bossOk, bossNote = BossService.selfTest()
+	if not bossOk then
+		_resetState()
+		warn("BOSS_SMOKE_FAIL: " .. bossNote)
+		return false
+	end
+	print("BOSS_SMOKE_PASS: " .. bossNote)
 	print("O32_SMOKE_PASS")
 	print("O33_SMOKE_PASS")
 	print("O36_SMOKE_PASS")

@@ -18,6 +18,7 @@ local Remotes = require(Shared:WaitForChild("network"):WaitForChild("Remotes"))
 
 local AnalyticsService = require(script.Parent:WaitForChild("AnalyticsService"))
 local CoopExtractionService = require(script.Parent:WaitForChild("CoopExtractionService"))
+local BossService = require(script.Parent:WaitForChild("BossService"))
 local EnemyService = require(script.Parent:WaitForChild("EnemyService"))
 local HarbourCrabService = require(script.Parent:WaitForChild("HarbourCrabService"))
 local ScrapSprinterService = require(script.Parent:WaitForChild("ScrapSprinterService"))
@@ -1035,6 +1036,7 @@ function SalvageService.init(): ()
 				targetPart:GetAttribute("IsHarbourBoss") == true
 				or targetPart:GetAttribute("IsSprinter") == true
 				or targetPart:GetAttribute("IsZoneEnemy") == true
+				or targetPart:GetAttribute("IsZoneBoss") == true
 				or targetPart:GetAttribute("IsShieldPylon") == true
 			then
 				damage *= made.mult
@@ -1046,6 +1048,8 @@ function SalvageService.init(): ()
 			hitAccepted, detached, hpRatio = ScrapSprinterService.damage(player, targetPart, damage)
 		elseif targetPart:GetAttribute("IsZoneEnemy") == true then
 			hitAccepted, detached, hpRatio = EnemyService.damage(player, targetPart, damage)
+		elseif targetPart:GetAttribute("IsZoneBoss") == true then
+			hitAccepted, detached, hpRatio = BossService.damage(player, targetPart, damage)
 		elseif targetPart:GetAttribute("IsShieldPylon") == true then
 			hitAccepted, detached, hpRatio =
 				TitanShieldService.damagePylon(player, targetPart, damage)

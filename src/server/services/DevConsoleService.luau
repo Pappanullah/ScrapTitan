@@ -21,6 +21,7 @@ local TitanSpawnerService = require(script.Parent:WaitForChild("TitanSpawnerServ
 local WorldEventService = require(script.Parent:WaitForChild("WorldEventService"))
 local ZoneTravelService = require(script.Parent:WaitForChild("ZoneTravelService"))
 local EnemyService = require(script.Parent:WaitForChild("EnemyService"))
+local BossService = require(script.Parent:WaitForChild("BossService"))
 local EnemyConfig = require(Shared:WaitForChild("config"):WaitForChild("EnemyConfig"))
 local PlayerDataService = require(script.Parent:WaitForChild("PlayerDataService"))
 local SecurityAudit = require(script.Parent:WaitForChild("SecurityAudit"))
@@ -561,6 +562,25 @@ end)
 
 _def("enemy_clear", true, false, function()
 	return true, string.format("%d Test-Gegner entfernt", EnemyService.clearTest())
+end)
+
+_def("boss_go", true, false, function(player, params)
+	local id = params.id
+	local at = if type(id) == "string" then BossService.arrival(id) else nil
+	local character = player.Character
+	if not at or not character then
+		return false, "Unbekannter Boss oder keine Figur"
+	end
+	character:PivotTo(CFrame.new(at))
+	return true, "Arena: " .. tostring(id)
+end)
+
+_def("boss_hit", true, false, function(player, params)
+	local fraction = params.fraction
+	if type(fraction) ~= "number" or fraction ~= fraction or fraction <= 0 or fraction > 2 then
+		return false, "Anteil ungueltig"
+	end
+	return BossService.devHit(player, fraction)
 end)
 
 _def("god", true, false, function(player, params)

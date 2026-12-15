@@ -97,6 +97,8 @@ Jede Aussage im Protokoll und Bericht trägt ihre Stufe. „Behoben“ und „fe
 ## 8. Rundenarten, Mengen, Sperren
 **Eine Runde** beginnt mit dem Startritual und endet erst mit dem Bericht. Sie darf über mehrere Antworten und Sitzungen laufen; ihre Zahlen laufen dann weiter. Teilen, neu nummerieren oder vorzeitig berichten, um Zahlen neu zu beginnen, ist verboten. Ein Zwischenstand heißt „Zwischenstand Runde N“ und nennt die bisherigen Zahlen.
 
+> **VORLÄUFIG AUS (vom Nutzer am 15.12.2026):** Die Sperre wegen `ungeprueft.md` (mehr als 10 Punkte) gilt nicht, bis der Nutzer sie wieder einschaltet. Die Liste wird weiter ehrlich geführt, die Beweisstufen und die Blocker-Regel gelten weiter.
+
 **Sperre:** Stehen mehr als 10 Punkte in `ungeprueft.md` oder ist ein Blocker offen, wird nichts Neues gebaut. „Neu“ = Funktion, Gegenstand, Gebiet oder Ereignis, das es vorher nicht gab. Bestehendes neu bauen ist erlaubt.
 
 **Jede dritte Runde** (Nummer durch 3 teilbar) ist eine Fehler- und Schliffrunde ohne neue Funktionen.

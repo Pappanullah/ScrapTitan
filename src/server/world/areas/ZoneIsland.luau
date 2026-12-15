@@ -246,7 +246,7 @@ local function _buildDesert(folder: Instance, layout: Layout): ()
 	end
 	-- Kakteen-Rohre
 	for _ = 1, 14 do
-		local pos = _polar(center, rng:NextNumber(0, math.pi * 2), rng:NextNumber(24, 80))
+		local pos = _polar(center, rng:NextNumber(0, math.pi * 2), rng:NextNumber(24, 70))
 		_column(folder, "Cactus", 1.2, pos, rng:NextNumber(4, 8), PALM)
 		_column(folder, "CactusArm", 0.8, pos + Vector3.new(1.5, 3, 0), 2.5, PALM)
 	end

@@ -4,6 +4,12 @@
 
 local UiTheme = require(script.Parent.Parent:WaitForChild("UiTheme"))
 local WindowKit = require(script.Parent:WaitForChild("WindowKit"))
+local BossConfig = require(
+	game:GetService("ReplicatedStorage")
+		:WaitForChild("Shared")
+		:WaitForChild("config")
+		:WaitForChild("BossConfig")
+)
 local EnemyConfig = require(
 	game:GetService("ReplicatedStorage")
 		:WaitForChild("Shared")
@@ -386,6 +392,23 @@ function DevConsoleWindow.create(parent: Instance, api: Api): Handle
 			{ text = "Alle weg", action = "enemy_clear", color = COLORS.ACCENT_DANGER }
 		)
 		_buttonRow(world, entries, api)
+	end
+	_heading(world, "Bosse")
+	do
+		local entries = {}
+		for _, def in BossConfig.LIST do
+			table.insert(entries, { text = def.name, action = "boss_go", params = { id = def.id } })
+		end
+		_buttonRow(world, entries, api)
+		_buttonRow(world, {
+			{ text = "-34% Boss", action = "boss_hit", params = { fraction = 0.34 } },
+			{
+				text = "Boss besiegen",
+				action = "boss_hit",
+				params = { fraction = 2 },
+				color = COLORS.ACCENT_DANGER,
+			},
+		}, api)
 	end
 	_heading(world, "Hinbeamen")
 	_buttonRow(world, {

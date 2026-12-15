@@ -1926,6 +1926,63 @@ do
 	end
 end
 
+-- 32. Bosse: drei Phasen mit sinkender Schwelle, Warnzeit, Schaden im Rahmen, Belohnung
+do
+	local checkName = "32. BossConfig: 3 Bosse, je 3 Phasen, Warnzeit, Schaden <= 30, Belohnung"
+	local src = fs.readFile("src/shared/config/BossConfig.luau")
+	local service = fs.readFile("src/server/services/BossService.luau")
+	local salvage = fs.readFile("src/server/services/SalvageService.luau")
+	local world = fs.readFile("src/shared/config/WorldConfig.luau")
+	local problems: { string } = {}
+	local count = 0
+	for block in string.gmatch(src, "\n\t{\n\t\tid = (.-)\n\t},") do
+		local id = string.match(block, '^"([%w_]+)"')
+		if id then
+			count += 1
+			if not string.find(world, 'bossId = "' .. id .. '"', 1, true) then
+				table.insert(problems, id .. ": in keiner Zone")
+			end
+			local thresholds: { number } = {}
+			for value in string.gmatch(block, "threshold = ([%d%.]+)") do
+				table.insert(thresholds, tonumber(value) :: number)
+			end
+			if
+				#thresholds ~= 3
+				or not (thresholds[1] == 1 and thresholds[2] < 1 and thresholds[3] < thresholds[2])
+			then
+				table.insert(problems, id .. ": Phasen falsch")
+			end
+			for kind, windup, damage in string.gmatch(block, 'attack%("(%a+)", ([%d%.]+), (%d+)') do
+				if (tonumber(windup) :: number) < 0.8 or (tonumber(damage) :: number) > 30 then
+					table.insert(problems, id .. ": " .. kind .. " zu schnell oder zu stark")
+				end
+			end
+			for _, field in { "reward", "firstBonus", "lootValue", "lootCount", "respawn", "hp" } do
+				if (tonumber(string.match(block, "\n\t\t" .. field .. " = (%d+)")) or 0) <= 0 then
+					table.insert(problems, id .. ": " .. field .. " fehlt")
+				end
+			end
+		end
+	end
+	if count < 3 then
+		table.insert(problems, "weniger als 3 Bosse: " .. count)
+	end
+	if not string.find(service, "math.min(amount, BossConfig.MAX_DAMAGE)", 1, true) then
+		table.insert(problems, "Schaden-Deckel fehlt")
+	end
+	if not string.find(service, "table.find(_inside(arena, 6), player)", 1, true) then
+		table.insert(problems, "Treffer von ausserhalb der Arena moeglich")
+	end
+	if not string.find(salvage, 'GetAttribute("IsZoneBoss")', 1, true) then
+		table.insert(problems, "SalvageService leitet Treffer nicht weiter")
+	end
+	if #problems > 0 then
+		recordFail(checkName, table.concat(problems, " | "))
+	else
+		recordPass(checkName, count .. " Bosse mit je 3 Phasen")
+	end
+end
+
 stdio.write(string.format("\nSummary:%d passed, %d failed\n", passed, failed))
 if failed > 0 then
 	process.exit(1)

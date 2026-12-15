@@ -58,6 +58,7 @@ type Enemy = {
 	fleeUntil: number,
 	idleSince: number,
 	nextHealAt: number,
+	owner: string?,
 }
 
 type CarriedItemLike = {
@@ -550,14 +551,14 @@ local function _chargerStep(e: Enemy, near: Near, distance: number, now: number,
 		end
 		return
 	end
-	if distance > 8 and distance < 34 and now >= e.nextAttackAt then
+	if distance < 34 and distance > 0.5 and now >= e.nextAttackAt then
 		local dir = _flat(near.root.Position - e.pos).Unit
 		e.dir = dir
 		e.state = "windup"
 		e.stateUntil = now + def.windup
 		e.nextAttackAt = now + 3.2
 		e.ring = _line(e.pos, dir, 28, 5, def.windup)
-	else
+	elseif distance > 12 then
 		_moveToward(e, near.root.Position, def.speed, dt)
 	end
 end
@@ -596,7 +597,7 @@ local function _jumperStep(e: Enemy, near: Near, distance: number, now: number, 
 		return
 	end
 	if distance > 6 and distance < 32 and now >= e.nextAttackAt then
-		e.mark = _groundPos(def, near.root.Position)
+		e.mark = _clampToIsland(e, _groundPos(def, near.root.Position))
 		e.state = "windup"
 		e.stateUntil = now + def.windup
 		e.nextAttackAt = now + 3
@@ -875,6 +876,7 @@ _spawn = function(def: Def, position: Vector3, center: Vector3, test: boolean): 
 		fleeUntil = 0,
 		idleSince = 0,
 		nextHealAt = 0,
+		owner = nil,
 	}
 	for _, p in parts do
 		_byPart[p] = e
@@ -922,7 +924,15 @@ function EnemyService.spawnTest(defId: string, position: Vector3): boolean
 	if not def then
 		return false
 	end
-	_spawn(def, position, position, true)
+	-- auf einer Zonen-Insel gilt deren Rand, sonst koennte ein Test-Gegner ins Leere laufen
+	local center = position
+	for _, zone in WorldConfig.ZONE_LIST do
+		local middle = zone.center
+		if middle and (_flat(position) - _flat(middle)).Magnitude < ZoneIsland.RADIUS then
+			center = middle
+		end
+	end
+	_spawn(def, position, center, true)
 	return true
 end
 
@@ -935,6 +945,29 @@ function EnemyService.clearTest(): number
 		end
 	end
 	return n
+end
+
+-- Helfer eines Bosses: kommen nicht wieder und verschwinden mit ihm
+function EnemyService.spawnMinion(
+	defId: string,
+	position: Vector3,
+	center: Vector3,
+	owner: string
+): ()
+	local def = EnemyConfig.BY_ID[defId]
+	if def then
+		local e = _spawn(def, position, center, true)
+		e.owner = owner
+		e.target = nil
+	end
+end
+
+function EnemyService.clearMinions(owner: string): ()
+	for _, e in table.clone(_enemies) do
+		if e.owner == owner then
+			_remove(e)
+		end
+	end
 end
 
 function EnemyService.count(): number
