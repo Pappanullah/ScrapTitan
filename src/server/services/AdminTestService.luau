@@ -1553,6 +1553,7 @@ local function _bindPlayer(player: Player): ()
 end
 
 function AdminTestService.init(): ()
+	DevConsoleService.setSmokeRunner(AdminTestService.runCombatLoopSmokeTest)
 	for _, player in ipairs(Players:GetPlayers()) do
 		_bindPlayer(player)
 	end

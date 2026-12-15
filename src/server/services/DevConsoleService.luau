@@ -5,6 +5,7 @@
 
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local LogService = game:GetService("LogService")
 local RunService = game:GetService("RunService")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
@@ -50,6 +51,7 @@ local _log: { { time: string, player: string, action: string, ok: boolean, text:
 -- Nur fuer den eingebauten Selbsttest (Studio): Besitzer, Modus und Uhr kuenstlich verstellen
 local _clock: () -> number = os.clock
 local _forceNonOwner = false
+local _quiet = false -- Selbsttest: keine Antworten an den Client
 local _forceMode: string? = nil
 
 local function _isOwner(player: Player): boolean
@@ -509,6 +511,80 @@ _def("speed_reset", true, false, function(player)
 	return true, "Lauftempo normal"
 end)
 
+-- ============ PRUEFEN (nur Studio, nur Test-Speicher) ============
+local _smokeRunner: ((Player) -> boolean)? = nil
+local _smokeRunning = false
+
+-- AdminTestService traegt hier seinen Rauchtest ein (so entsteht kein require-Kreis)
+function DevConsoleService.setSmokeRunner(runner: (Player) -> boolean): ()
+	_smokeRunner = runner
+end
+
+local function _countLog(): (number, number)
+	local passes, fails = 0, 0
+	for _, entry in ipairs(LogService:GetLogHistory()) do
+		if string.find(entry.message, "SMOKE_PASS", 1, true) then
+			passes += 1
+		elseif string.find(entry.message, "SMOKE_FAIL", 1, true) then
+			fails += 1
+		end
+	end
+	return passes, fails
+end
+
+_def("smoke_run", true, false, function(player)
+	if not RunService:IsStudio() or _mode() ~= "TEST" then
+		return false, "Rauchtest nur im Studio (Test-Speicher)"
+	end
+	if _smokeRunning or not _smokeRunner then
+		return false, "Rauchtest laeuft schon oder ist nicht eingetragen"
+	end
+	_smokeRunning = true
+	local beforePass, beforeFail = _countLog()
+	local ok, result = pcall(_smokeRunner, player)
+	_smokeRunning = false
+	task.wait(1)
+	local afterPass, afterFail = _countLog()
+	local passes, fails = afterPass - beforePass, afterFail - beforeFail
+	local good = ok and result == true and fails == 0
+	return good,
+		string.format(
+			"Rauchtest: %d PASS, %d FAIL%s",
+			passes,
+			fails,
+			if ok then "" else " (Fehler: " .. tostring(result) .. ")"
+		)
+end)
+
+_def("self_test", false, false, function(player)
+	local ok, note = DevConsoleService.selfTest(player)
+	return ok,
+		if ok then "Sicherheits-Selbsttest bestanden: " .. note else "Selbsttest FEHLER: " .. note
+end)
+
+_def("server_errors", false, false, function()
+	local counts: { [string]: number } = {}
+	local total = 0
+	for _, entry in ipairs(LogService:GetLogHistory()) do
+		if entry.messageType == Enum.MessageType.MessageError then
+			total += 1
+			local key = string.sub(entry.message, 1, 60)
+			counts[key] = (counts[key] or 0) + 1
+		end
+	end
+	if total == 0 then
+		return true, "Server: 0 Fehlermeldungen"
+	end
+	local worstKey, worstCount = "", 0
+	for key, count in counts do
+		if count > worstCount then
+			worstKey, worstCount = key, count
+		end
+	end
+	return false,
+		string.format("Server: %d Fehlermeldungen, haeufigste %dx: %s", total, worstCount, worstKey)
+end)
+
 -- ============ EINGANG ============
 local function _limiterFor(name: string)
 	local existing = _limiters[name]
@@ -601,6 +677,9 @@ local function _handle(player: Player, actionRaw: unknown, paramsRaw: unknown): 
 	end
 
 	local function reply(ok: boolean, text: string): ()
+		if _quiet then
+			return
+		end
 		_addLog(player, name, ok, text)
 		local undo = _undo[player]
 		_fire(player, {
@@ -709,6 +788,7 @@ function DevConsoleService.selfTest(player: Player): (boolean, string)
 		_armedUntil[player] = nil
 		_restore(player, snap)
 	end
+	_quiet = true
 	local ok, err = pcall(function()
 		local base = session.cash
 		-- 1. Nicht-Besitzer: nichts geschieht
@@ -765,6 +845,7 @@ function DevConsoleService.selfTest(player: Player): (boolean, string)
 			"Rate-Limiter: " .. tostring(applied) .. " von 40 durchgelassen"
 		)
 	end)
+	_quiet = false
 	reset()
 	if not ok then
 		return false, tostring(err)

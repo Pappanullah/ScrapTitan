@@ -188,7 +188,7 @@ function DevConsoleWindow.create(parent: Instance, api: Api): Handle
 
 	local logLines: { string } = {}
 	local refreshLogRef: () -> () = function() end
-	local handleRef = { status = function(_text: string, _ok: boolean) end }
+	local handleRef = { status = function(_text: string, _ok: boolean) end, mode = "TEST" }
 	local pages: { ScrollingFrame } = {}
 	local names: { string } = {}
 	local function addPage(name: string): ScrollingFrame
@@ -693,6 +693,182 @@ function DevConsoleWindow.create(parent: Instance, api: Api): Handle
 	_heading(measure, "Ergebnis (steht auch im LOG)")
 	reportBox.LayoutOrder = 999
 
+	-- ========== PRUEFEN ==========
+	local check = addPage("PRUEFEN")
+	local isStudio = game:GetService("RunService"):IsStudio()
+	_heading(check, "Rauchtest und Selbsttest (nur Studio, ca. 25 s)")
+	_buttonRow(check, {
+		{ text = "Rauchtest starten", action = "smoke_run", color = COLORS.ACCENT_SUCCESS },
+		{ text = "Sicherheits-Selbsttest", action = "self_test", color = COLORS.ACCENT_SUCCESS },
+	}, api)
+	_heading(check, "Fehlermeldungen")
+	_buttonRow(check, { { text = "Server-Fehler zaehlen", action = "server_errors" } }, api)
+	do
+		local row = _row(check)
+		_smallButton(row, "Client-Fehler zaehlen", COLORS.ACCENT_CYAN, UDim.new(1, -6), function()
+			local counts: { [string]: number } = {}
+			local errors, warnings = 0, 0
+			for _, entry in ipairs(game:GetService("LogService"):GetLogHistory()) do
+				if entry.messageType == Enum.MessageType.MessageError then
+					errors += 1
+					local key = "FEHLER " .. string.sub(entry.message, 1, 70)
+					counts[key] = (counts[key] or 0) + 1
+				elseif entry.messageType == Enum.MessageType.MessageWarning then
+					warnings += 1
+					local key = "WARNUNG " .. string.sub(entry.message, 1, 70)
+					counts[key] = (counts[key] or 0) + 1
+				end
+			end
+			local keys: { string } = {}
+			for key in counts do
+				table.insert(keys, key)
+			end
+			table.sort(keys, function(x: string, y: string): boolean
+				return counts[x] > counts[y]
+			end)
+			for i = 1, math.min(#keys, 8) do
+				table.insert(logLines, string.format("%dx %s", counts[keys[i]], keys[i]))
+			end
+			note(
+				string.format("Client: %d Fehler, %d Warnungen (Liste im LOG)", errors, warnings),
+				errors == 0
+			)
+		end)
+	end
+	_heading(check, "Angriffe (nur Studio und Test-Speicher)")
+	do
+		local row = _row(check)
+		_smallButton(
+			row,
+			"Tipp-Angriff (30x Geld)",
+			COLORS.ACCENT_DANGER,
+			UDim.new(0.5, -6),
+			function()
+				if not isStudio or handleRef.mode ~= "TEST" then
+					handleRef.status("Angriff nur im Studio mit Test-Speicher", false)
+					return
+				end
+				if measuring then
+					handleRef.status("Es laeuft schon eine Messung", false)
+					return
+				end
+				measuring = true
+				local before: number? = nil
+				local after: number? = nil
+				cashProbe = function(cash: number): ()
+					if before == nil then
+						before = cash
+					else
+						after = cash
+					end
+				end
+				task.spawn(function()
+					api.fire("snapshot_save")
+					api.fire("cash_probe")
+					task.wait(0.7)
+					for _ = 1, 30 do
+						api.fire("cash_add", { amount = 10000 })
+					end
+					task.wait(1.5)
+					api.fire("cash_probe")
+					task.wait(0.7)
+					cashProbe = nil
+					measuring = false
+					api.fire("snapshot_restore")
+					if before and after then
+						local applied = math.floor((after - before + 5000) / 10000)
+						note(
+							string.format(
+								"Tipp-Angriff: 30 Schnellschuesse, %d durchgelassen (Erlaubt: hoechstens 20)",
+								applied
+							),
+							applied <= 20
+						)
+					else
+						note("Tipp-Angriff: keine Antwort vom Server", false)
+					end
+				end)
+			end
+		)
+		_smallButton(
+			row,
+			"Fuzzer: Unsinn an alle",
+			COLORS.ACCENT_DANGER,
+			UDim.new(0.5, -6),
+			function()
+				if not isStudio or handleRef.mode ~= "TEST" then
+					handleRef.status("Fuzzer nur im Studio mit Test-Speicher", false)
+					return
+				end
+				if measuring then
+					handleRef.status("Es laeuft schon eine Messung", false)
+					return
+				end
+				measuring = true
+				task.spawn(function()
+					api.fire("snapshot_save")
+					api.fire("server_errors")
+					task.wait(1)
+					local payloads: { { any } } = {
+						{},
+						{ "" },
+						{ string.rep("A", 5000) },
+						{ 0 / 0 },
+						{ math.huge },
+						{ -1e308 },
+						{ { { {} } } },
+						{ true },
+						{ Vector3.new(1e9, 1e9, 1e9) },
+						{ { a = 1, b = "x" } },
+						{ "x", 0 / 0 },
+					}
+					local remotes = 0
+					local sent = 0
+					for _, d in ipairs(game:GetService("ReplicatedStorage"):GetDescendants()) do
+						if d:IsA("RemoteEvent") and string.sub(d.Name, 1, 10) ~= "DevConsole" then
+							remotes += 1
+							for _, args in ipairs(payloads) do
+								pcall(function()
+									d:FireServer(table.unpack(args, 1, 2))
+								end)
+								sent += 1
+							end
+							task.wait(0.03)
+						end
+					end
+					task.wait(2)
+					api.fire("server_errors")
+					api.fire("snapshot_restore")
+					measuring = false
+					note(
+						string.format(
+							"Fuzzer: %d Unsinn-Pakete an %d Schnittstellen. Server-Fehler davor/danach im LOG, Stand zurueckgeholt",
+							sent,
+							remotes
+						),
+						true
+					)
+				end)
+			end
+		)
+	end
+	_heading(check, "Hinweis")
+	do
+		local hint = Instance.new("TextLabel")
+		hint.BackgroundTransparency = 1
+		hint.Size = UDim2.new(1, 0, 0, 84)
+		hint.Font = Enum.Font.FredokaOne
+		hint.TextWrapped = true
+		hint.Text =
+			"Das Release-Gate (Pruefbefehl) laeuft ausserhalb des Spiels in der Eingabeaufforderung und kann hier nicht gestartet werden."
+		hint.TextSize = _fs()
+		hint.TextColor3 = COLORS.TEXT_DIM
+		hint.TextXAlignment = Enum.TextXAlignment.Left
+		hint.TextYAlignment = Enum.TextYAlignment.Top
+		hint.ZIndex = 35
+		hint.Parent = check
+	end
+
 	-- ========== LOG ==========
 	local logPage = addPage("LOG")
 	_heading(logPage, "Alles, was die Konsole getan hat (zum Kopieren markieren)")
@@ -775,6 +951,15 @@ function DevConsoleWindow.create(parent: Instance, api: Api): Handle
 		end
 	end)
 	choose(1)
+	for _, tabButton in ipairs(body:GetDescendants()) do
+		if tabButton:IsA("TextButton") and string.sub(tabButton.Name, 1, 3) == "Tab" then
+			tabButton.TextScaled = true
+			local limit = Instance.new("UITextSizeConstraint")
+			limit.MaxTextSize = UiTheme.phoneSize(22, 20)
+			limit.MinTextSize = 10
+			limit.Parent = tabButton
+		end
+	end
 
 	local banner = Instance.new("TextLabel")
 	banner.Position = UDim2.fromOffset(0, 60)
@@ -816,6 +1001,7 @@ function DevConsoleWindow.create(parent: Instance, api: Api): Handle
 	handleRef.status = setStatus
 
 	local function applyMode(mode: string, armed: boolean): ()
+		handleRef.mode = mode
 		if mode == "TEST" then
 			banner.Text = "TEST-SPEICHER - dein echter Spielstand bleibt unberuehrt"
 			banner.BackgroundColor3 = COLORS.ACCENT_DANGER
