@@ -4828,6 +4828,27 @@ function MainHud.init(
 			end
 			return
 		end
+		-- zwei Meldungen gleichzeitig: die wichtige (kein "+Teil") wartet, bis die laufende vorbei ist
+		local busyUntil = toastLbl:GetAttribute("BusyUntil")
+		if type(busyUntil) == "number" and busyUntil > os.clock() and toastLbl.Visible then
+			if pickup then
+				return
+			end
+			local queuedAttr = toastLbl:GetAttribute("Queued")
+			local queued = if type(queuedAttr) == "number" then queuedAttr else 0
+			if queued < 3 then
+				toastLbl:SetAttribute("Queued", queued + 1)
+				task.delay(busyUntil - os.clock() + 0.05, function()
+					local q = toastLbl:GetAttribute("Queued")
+					toastLbl:SetAttribute(
+						"Queued",
+						math.max(0, (if type(q) == "number" then q else 1) - 1)
+					)
+					_showToast(text, color, strokeColor)
+				end)
+			end
+			return
+		end
 		toastToken += 1
 		local t = toastToken
 		toastLbl.Text = text
@@ -4904,7 +4925,9 @@ function MainHud.init(
 		end)
 		-- lange Meldungen bleiben laenger: halbe Sekunde je Wort, hoechstens 4
 		local _, spaces = string.gsub(text, " ", "")
-		task.delay(math.clamp((spaces + 1) * 0.5, 2.5, 4), function()
+		local shownFor = math.clamp((spaces + 1) * 0.5, 2.5, 4)
+		toastLbl:SetAttribute("BusyUntil", if pickup then 0 else os.clock() + shownFor)
+		task.delay(shownFor, function()
 			if toastToken == t then
 				toastLbl.Visible = false
 			end
