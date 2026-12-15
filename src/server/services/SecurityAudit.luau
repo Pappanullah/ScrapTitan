@@ -16,6 +16,10 @@ local _violationCounts: { [Player]: number } = {}
 function SecurityAudit.logViolation(player: Player, action: string, reason: string): ()
 	local count = (_violationCounts[player] or 0) + 1
 	_violationCounts[player] = count
+	-- Phase 9: ein Flut-Client darf das Server-Log nicht fuellen. Die ersten 20, danach jede 100.
+	if count > 20 and count % 100 ~= 0 then
+		return
+	end
 	warn(
 		string.format(
 			"[SecurityAudit/WARN] Player=%s (%d) Action=%s Reason=%s Count=%d",
