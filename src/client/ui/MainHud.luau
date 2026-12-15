@@ -5428,14 +5428,23 @@ function MainHud.init(
 		end
 		bottomSafeY -= 8
 
-		-- Handy: schmal, damit Geld-Karte links und Bonus rechts frei bleiben
-		local bannerWidth = if UiTheme.isSmallScreen()
-			then 350
+		-- Handy: schmal und nach rechts geschoben, damit die Taschen-Karte links frei bleibt
+		local phone = UiTheme.isSmallScreen()
+		local bannerWidth = if phone
+			then 240
 			else math.min(520, math.max(300, math.floor(guiWidth - 32)))
+		local fullHeight = if phone then 84 else 66
 		local availableGap = bottomSafeY - topSafeY
-		local bannerHeight = if availableGap >= 78
-			then 66
-			else math.clamp(math.floor(availableGap / 1.15), 32, 66)
+		local bannerHeight = if availableGap >= fullHeight + 12
+			then fullHeight
+			else math.clamp(math.floor(availableGap / 1.15), 32, fullHeight)
+		finisherTitle.TextSize = if phone then 17 else 20
+		finisherSubtitle.Size = UDim2.new(1, -24, 0, if phone then 34 else 20)
+		finisherSubtitle.TextWrapped = phone
+		finisherSubtitle.TextYAlignment = Enum.TextYAlignment.Top
+		finisherSubtitle.TextTruncate = if phone
+			then Enum.TextTruncate.None
+			else Enum.TextTruncate.AtEnd
 		local halfVisualH = math.ceil(bannerHeight * 1.15 * 0.5)
 		local minCenterY = topSafeY + halfVisualH
 		local maxCenterY = bottomSafeY - halfVisualH
@@ -5448,7 +5457,12 @@ function MainHud.init(
 			else math.round((topSafeY + bottomSafeY) * 0.5)
 
 		finisherBanner.Size = UDim2.fromOffset(bannerWidth, bannerHeight)
-		finisherBanner.Position = UDim2.new(0.5, 0, 0, centerY)
+		finisherBanner.Position = UDim2.new(
+			0.5,
+			if phone then math.max(0, 234 + bannerWidth / 2 - guiWidth / 2) else 0,
+			0,
+			centerY
+		)
 	end
 
 	local finisherBannerToken = 0
@@ -5496,8 +5510,12 @@ function MainHud.init(
 				local bonusPercent = if type(payload.bonusPercent) == "number"
 					then payload.bonusPercent
 					else 35
-				finisherTitle.Text =
-					string.format("⚡ VOLLTREFFER! +%d%% EXTRA-BEUTE!", bonusPercent)
+				finisherTitle.Text = string.format(
+					if UiTheme.isSmallScreen()
+						then "⚡ VOLLTREFFER! +%d%%"
+						else "⚡ VOLLTREFFER! +%d%% EXTRA-BEUTE!",
+					bonusPercent
+				)
 				finisherSubtitle.Text = "Kern gesichert durch "
 					.. harvesterName
 					.. " — Stagger-Bonus aktiv!"
