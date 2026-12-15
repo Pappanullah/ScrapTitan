@@ -5,6 +5,7 @@
 
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local HttpService = game:GetService("HttpService")
 local LogService = game:GetService("LogService")
 local RunService = game:GetService("RunService")
 
@@ -431,6 +432,47 @@ _def("core_expose", true, false, function()
 		return true, "Kern freigelegt"
 	end
 	return false, "Kein aktiver Titan"
+end)
+
+-- Beutel: Kern plus Fuellmaterial bis zum Hoechstgewicht, damit "Tasche voll" mit Kern ausloesbar ist
+_def("bag_core_full", true, false, function(player)
+	local session = PlayerDataService.ensureSession(player)
+	local free = PlayerDataService.getMaxWeight(player) - PlayerDataService.getCarriedWeight(player)
+	local coreWeight = math.min(16, math.max(1, free))
+	table.insert(session.carriedItems, {
+		id = HttpService:GenerateGUID(false),
+		name = "[STANDARD] Dev-Kern",
+		value = 240,
+		weight = coreWeight,
+		isCore = true,
+		passiveCashPerSec = 8,
+		mutationId = "Normal",
+		mutationColor = Color3.fromRGB(215, 155, 65),
+	})
+	local rest = PlayerDataService.getMaxWeight(player) - PlayerDataService.getCarriedWeight(player)
+	if rest > 0 then
+		table.insert(session.carriedItems, {
+			id = HttpService:GenerateGUID(false),
+			name = "Dev-Schrott",
+			value = 10,
+			weight = rest,
+			isCore = false,
+			passiveCashPerSec = 0,
+		})
+	end
+	CarryService.updateCarryVisuals(player)
+	CarryService.recalculateWalkSpeed(player)
+	PlayerDataService.sync(player)
+	return true, "Beutel voll mit Kern"
+end)
+
+_def("bag_clear", true, false, function(player)
+	local session = PlayerDataService.ensureSession(player)
+	table.clear(session.carriedItems)
+	CarryService.updateCarryVisuals(player)
+	CarryService.recalculateWalkSpeed(player)
+	PlayerDataService.sync(player)
+	return true, "Beutel leer"
 end)
 
 _def("event_start", true, false, function(_player, params)

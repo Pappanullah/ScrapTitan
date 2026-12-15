@@ -546,6 +546,7 @@ Translations.EXACT = {
 	["Sicher? Nochmal"] = "Sure? Tap again",
 	["Tasche voll! Ab zum Verkauf"] = "Bag full! Go sell",
 	["Ab zum Verkauf!"] = "Go sell!",
+	["Kern zum Dock!"] = "Core to your dock!",
 	["Kern noch versiegelt! Zuerst mehr Panzerung abtrennen."] = "Core still sealed! Cut off more armor first.",
 	["Kern vom Sockel genommen."] = "Core taken from socket.",
 	["Kerne auf den blauen Sockeln platzieren!"] = "Place cores on the blue sockets!",

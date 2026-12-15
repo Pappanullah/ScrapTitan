@@ -110,7 +110,15 @@ function NextGoalPill.init(screenGui: ScreenGui, openShop: () -> ()): ()
 			for name, holder in icons do
 				holder.Visible = name == "Tasche"
 			end
-			label.Text = "Ab zum Verkauf!"
+			-- mit Kern im Beutel ist das Dock das Ziel, nicht der Verkauf
+			local hasCore = false
+			for _, item in ipairs(state.carriedItems) do
+				if item.isCore then
+					hasCore = true
+					break
+				end
+			end
+			label.Text = if hasCore then "Kern zum Dock!" else "Ab zum Verkauf!"
 			return
 		end
 		label.Text = if state.cash >= bestCost
