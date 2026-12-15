@@ -5,6 +5,7 @@
 local Translations = {}
 
 Translations.EXACT = {
+	["Noch niemand da zum Tauschen. Lade Freunde ein!"] = "Nobody here to trade with yet. Invite friends!",
 	["Töne"] = "Sound",
 	["Sparmodus"] = "Low detail",
 	["Effekte"] = "Effects",

@@ -418,6 +418,20 @@ function TradeModal.create(parent: Instance)
 						)
 					end
 				end
+				if orderIdx == 10 then
+					local emptyLbl = Instance.new("TextLabel")
+					emptyLbl.Name = "NoPlayersLabel"
+					emptyLbl.Size = UDim2.new(1, -4, 0, 60)
+					emptyLbl.LayoutOrder = 10
+					emptyLbl.BackgroundTransparency = 1
+					emptyLbl.TextWrapped = true
+					emptyLbl.Text = "Noch niemand da zum Tauschen. Lade Freunde ein!"
+					emptyLbl.TextColor3 = UiTheme.COLORS.TEXT_DIM
+					emptyLbl.TextSize = UiTheme.phoneSize(15, 18)
+					emptyLbl.Font = Enum.Font.GothamBold
+					emptyLbl.ZIndex = 35
+					emptyLbl.Parent = content
+				end
 			end
 		elseif activeTab == "Crews" then
 			local crew = latestCrew
@@ -542,7 +556,7 @@ function TradeModal.create(parent: Instance)
 			if isSelected then UiTheme.COLORS.ACCENT_CYAN else UiTheme.COLORS.BG_CARD
 		)
 		b.LayoutOrder = idx
-		b.TextSize = 14
+		b.TextSize = UiTheme.phoneSize(14, 18)
 		b.ZIndex = 34
 
 		b.Activated:Connect(function()

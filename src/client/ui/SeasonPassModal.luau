@@ -460,7 +460,7 @@ function SeasonPassModal.create(parent: Instance)
 			UiTheme.COLORS.ACCENT_CYAN
 		)
 		btn.LayoutOrder = idx
-		btn.TextSize = 14
+		btn.TextSize = UiTheme.phoneSize(14, 18)
 		btn.ZIndex = 34
 
 		btn.Activated:Connect(function()
