@@ -10,3 +10,11 @@ Thumbs.db
 sourcemap.json
 globalTypes.d.luau
 __pycache__/
+
+# Geheimnisse: nie committen
+docs/roblox_backup_codes.txt
+*backup_codes*
+*.key
+*.pem
+.env
+.env.*
