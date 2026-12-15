@@ -6,7 +6,7 @@ wenn diese Datei nicht mehr zum Code passt.
 | Was | Wert |
 |---|---|
 | Luau-Dateien in `src/` | 209 |
-| Zeilen in `src/` | 90993 |
+| Zeilen in `src/` | 91001 |
 | Lune-Checks in `tests/run_all.luau` | 27 |
 | Remote-Namen | 83 |
 | 3D-Modelle (`FbxAssetIds`) | 164 |
@@ -17,11 +17,11 @@ wenn diese Datei nicht mehr zum Code passt.
 |---|---|---|
 | `src/client/controllers` | 40 | 26544 |
 | `src/client/init` | 1 | 102 |
-| `src/client/ui` | 31 | 13502 |
+| `src/client/ui` | 31 | 13509 |
 | `src/server/init` | 1 | 205 |
 | `src/server/services` | 77 | 38511 |
 | `src/server/world` | 22 | 6078 |
-| `src/shared/config` | 33 | 5302 |
+| `src/shared/config` | 33 | 5303 |
 | `src/shared/network` | 1 | 621 |
 | `src/shared/utils` | 3 | 128 |
 

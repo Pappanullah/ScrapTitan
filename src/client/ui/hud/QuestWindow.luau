@@ -151,8 +151,8 @@ function QuestWindow.create(parent: Instance)
 	local huntFill = WindowKit.box(huntTrack, UiTheme.COLORS.ACCENT_GOLD)
 	huntFill.Size = UDim2.fromScale(0, 1)
 	huntFill.ZIndex = huntTrack.ZIndex + 1
-	WindowKit.label(huntCard, "3 Schrauben: Roboter-Freund!", 20, 180, 26).TextColor3 =
-		UiTheme.COLORS.TEXT_DIM
+	local huntHint = WindowKit.label(huntCard, "3 Schrauben: Roboter-Freund!", 20, 180, 26)
+	huntHint.TextColor3 = UiTheme.COLORS.TEXT_DIM
 
 	local box = Instance.new("TextBox")
 	box.Position = UDim2.new(0.1, 0, 0, 20)
@@ -198,6 +198,13 @@ function QuestWindow.create(parent: Instance)
 		huntProgress.Text = string.format("%d / %d", found, total)
 		huntFill.Size = UDim2.fromScale(found / total, 1)
 		huntFill.Visible = found > 0
+		-- wer die dritte Schraube hat, bekommt den Freund schon: das steht dann auch so da
+		huntHint.Text = if found >= 3
+			then "✓ Roboter-Freund freigeschaltet!"
+			else "3 Schrauben: Roboter-Freund!"
+		huntHint.TextColor3 = if found >= 3
+			then UiTheme.COLORS.ACCENT_SUCCESS
+			else UiTheme.COLORS.TEXT_DIM
 		for questId, card in cards do
 			local def = GadgetConfig.QUESTS[questId]
 			local status = if latest and latest.quests then latest.quests[questId] else nil

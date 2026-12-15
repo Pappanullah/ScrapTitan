@@ -79,6 +79,7 @@ Translations.EXACT = {
 	["★ Luftschiff-Paket! Lauf hin!"] = "★ Airship crate! Run to it!",
 	["Versteckte Goldschrauben"] = "Hidden golden screws",
 	["3 Schrauben: Roboter-Freund!"] = "3 screws: robot buddy!",
+	["✓ Roboter-Freund freigeschaltet!"] = "✓ Robot buddy unlocked!",
 	["★ NEUER ROBOTER-FREUND!"] = "★ NEW ROBOT BUDDY!",
 	["★ Dein Roboter wird stärker!"] = "★ Your robot got stronger!",
 	["Tasche voll! Ab zum Schmelzen"] = "Bag full! Go smelt",
