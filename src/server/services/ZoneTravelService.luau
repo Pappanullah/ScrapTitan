@@ -14,6 +14,10 @@ local WorldConfig = require(Shared:WaitForChild("config"):WaitForChild("WorldCon
 local world = script.Parent.Parent:WaitForChild("world")
 local ZoneIsland = require(world:WaitForChild("areas"):WaitForChild("ZoneIsland"))
 local Kit = require(world:WaitForChild("StationKit"))
+local Remotes = require(Shared:WaitForChild("network"):WaitForChild("Remotes"))
+local SecurityAudit = require(script.Parent:WaitForChild("SecurityAudit"))
+local SafeLoop = require(Shared:WaitForChild("utils"):WaitForChild("SafeLoop"))
+local Giesserei = require(world:WaitForChild("areas"):WaitForChild("Giesserei"))
 local CarryService = require(script.Parent:WaitForChild("CarryService"))
 local PlayerDataService = require(script.Parent:WaitForChild("PlayerDataService"))
 
@@ -118,6 +122,230 @@ local function _spawnOre(zoneId: WorldConfig.ZoneId, entry: typeof(BUILT[1]), po
 	end)
 end
 
+-- ---------------------------------------------------------------------------
+-- Karte und Schnellreise
+-- ---------------------------------------------------------------------------
+local ZONES_KEY = "_zones"
+local HOME_ARRIVAL = Vector3.new(0, 6, 100)
+local TRAVEL_FEE_BASE = 150
+local FIRST_VISIT_BASE = 250
+local SEEN_RADIUS = ZoneIsland.RADIUS + 10
+
+local _mapLimiter = SecurityAudit.createLimiter("ZoneMap", 8, 1)
+
+-- Reiseziele der Karte; Zonen aus WorldConfig kommen mit ihrer Insel dazu
+type MapNode = {
+	id: string,
+	name: string,
+	center: Vector3,
+	color: Color3,
+	needTitans: number,
+	cashMult: number,
+	arrival: Vector3?,
+	bit: number?,
+}
+
+local function _nodes(): { MapNode }
+	local list: { MapNode } = {
+		{
+			id = "Home",
+			name = "Heimatinsel",
+			center = Vector3.zero,
+			color = Color3.fromRGB(255, 176, 32),
+			needTitans = 0,
+			cashMult = 1,
+			arrival = HOME_ARRIVAL,
+			bit = nil,
+		},
+		{
+			id = "Harbor",
+			name = "Schrotthafen",
+			center = Vector3.new(0, 0, -520),
+			color = Color3.fromRGB(80, 190, 255),
+			needTitans = 0,
+			cashMult = 1,
+			arrival = nil,
+			bit = nil,
+		},
+		{
+			id = "Foundry",
+			name = "Giesserei",
+			center = Giesserei.CENTER,
+			color = Color3.fromRGB(255, 128, 28),
+			needTitans = 2,
+			cashMult = 1,
+			arrival = nil,
+			bit = nil,
+		},
+	}
+	for index, entry in BUILT do
+		local def = WorldConfig.get(entry.zoneId)
+		local layout = _layouts[entry.zoneId]
+		table.insert(list, {
+			id = entry.zoneId,
+			name = def.name,
+			center = def.center :: Vector3,
+			color = def.accent,
+			needTitans = def.needTitans,
+			cashMult = def.cashMult,
+			arrival = if layout then layout.areaArrival else nil,
+			bit = index,
+		})
+	end
+	return list
+end
+
+local function _seenMask(session: PlayerDataService.PlayerSession): number
+	local value = session.profile.questProgress[ZONES_KEY]
+	return if type(value) == "number" then value else 0
+end
+
+local function _fee(node: MapNode): number
+	return math.floor(TRAVEL_FEE_BASE * node.cashMult)
+end
+
+local function _sendMap(player: Player): ()
+	local session = PlayerDataService.get(player)
+	if not session then
+		return
+	end
+	local done = session.profile.titanCount or 0
+	local mask = _seenMask(session)
+	local character = player.Character
+	local root = character and character:FindFirstChild("HumanoidRootPart")
+	local entries = {}
+	for _, node in _nodes() do
+		local here = false
+		if root and root:IsA("BasePart") then
+			local flat = Vector3.new(root.Position.X, 0, root.Position.Z)
+			here = (flat - Vector3.new(node.center.X, 0, node.center.Z)).Magnitude < 170
+				and (node.id ~= "Home" or flat.Magnitude < 170)
+		end
+		local seen = node.bit == nil or bit32.btest(mask, bit32.lshift(1, node.bit - 1))
+		table.insert(entries, {
+			id = node.id,
+			name = node.name,
+			x = node.center.X,
+			z = node.center.Z,
+			color = node.color,
+			need = node.needTitans,
+			done = done,
+			fee = _fee(node),
+			here = here,
+			seen = seen,
+			travel = node.arrival ~= nil,
+		})
+	end
+	Remotes.get("ZoneMapState"):FireClient(player, { kind = "map", zones = entries })
+end
+
+local function _markSeen(player: Player, node: MapNode): ()
+	local session = PlayerDataService.get(player)
+	if not session or node.bit == nil then
+		return
+	end
+	local mask = _seenMask(session)
+	local flag = bit32.lshift(1, node.bit - 1)
+	if bit32.btest(mask, flag) then
+		return
+	end
+	session.profile.questProgress[ZONES_KEY] = bit32.bor(mask, flag)
+	local reward = math.floor(FIRST_VISIT_BASE * node.cashMult)
+	PlayerDataService.addCash(player, reward)
+	Remotes.get("ActionFeed"):FireClient(player, {
+		text = string.format("★ %s entdeckt! Schnellreise frei. +$%d", node.name, reward),
+		color = node.color,
+	})
+	PlayerDataService.sync(player)
+end
+
+local function _travel(player: Player, id: string): ()
+	local alive, root = SecurityAudit.isAlive(player)
+	local session = PlayerDataService.get(player)
+	if not alive or not root or not session then
+		return
+	end
+	local target: MapNode? = nil
+	for _, node in _nodes() do
+		if node.id == id then
+			target = node
+		end
+	end
+	if not target or not target.arrival then
+		return
+	end
+	local color = Color3.fromRGB(255, 195, 85)
+	local done = session.profile.titanCount or 0
+	if done < target.needTitans then
+		PlayerDataService.sendToast(
+			player,
+			string.format(
+				"Erst %d Titanen besiegen (%d/%d)",
+				target.needTitans,
+				done,
+				target.needTitans
+			),
+			color
+		)
+		return
+	end
+	if
+		target.bit ~= nil and not bit32.btest(_seenMask(session), bit32.lshift(1, target.bit - 1))
+	then
+		PlayerDataService.sendToast(player, "Erst zu Fuss entdecken: Seilbahn nehmen", color)
+		return
+	end
+	local fee = if target.id == "Home" then 0 else _fee(target)
+	if fee > 0 and not PlayerDataService.spendCash(player, fee) then
+		PlayerDataService.sendToast(player, string.format("Schnellreise kostet $%d", fee), color)
+		return
+	end
+	_ride(player, target.arrival, target.center)
+	PlayerDataService.sync(player)
+end
+
+local function _watchVisits(): ()
+	task.spawn(function()
+		while true do
+			SafeLoop.step("ZoneTravelService", function()
+				task.wait(2)
+				local nodes = _nodes()
+				for _, player in Players:GetPlayers() do
+					local alive, root = SecurityAudit.isAlive(player)
+					if alive and root then
+						for _, node in nodes do
+							local flat = Vector3.new(root.Position.X, 0, root.Position.Z)
+							local middle = Vector3.new(node.center.X, 0, node.center.Z)
+							if node.bit ~= nil and (flat - middle).Magnitude < SEEN_RADIUS then
+								_markSeen(player, node)
+							end
+						end
+					end
+				end
+			end)
+		end
+	end)
+end
+
+local function _initMap(): ()
+	Remotes.get("ZoneMapAction").OnServerEvent
+		:Connect(function(player: Player, action: any, id: any)
+			if not _mapLimiter.consume(player) then
+				return
+			end
+			if action == "state" then
+				_sendMap(player)
+			elseif action == "travel" and SecurityAudit.isValidString(id, 32) then
+				_travel(player, id :: string)
+				_sendMap(player)
+			end
+		end)
+	_watchVisits()
+	Players.PlayerRemoving:Connect(function(player: Player)
+		_mapLimiter.clear(player)
+	end)
+end
+
 function ZoneTravelService.getLayout(zoneId: string): ZoneIsland.Layout?
 	return _layouts[zoneId]
 end
@@ -170,6 +398,7 @@ function ZoneTravelService.init(): ()
 		end
 	end
 
+	_initMap()
 	Players.PlayerRemoving:Connect(function(player: Player)
 		_lastTouch[player] = nil
 	end)

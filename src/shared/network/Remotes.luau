@@ -582,6 +582,8 @@ local REMOTE_NAMES: { string } = {
 	"CutV2State",
 	"DevConsoleAction",
 	"DevConsoleState",
+	"ZoneMapAction",
+	"ZoneMapState",
 }
 
 local Remotes = {}

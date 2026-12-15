@@ -1815,6 +1815,44 @@ do
 	end
 end
 
+-- 30. Karte und Schnellreise: Server entscheidet, Limiter, Aufraeumen, Preis ueber spendCash
+do
+	local checkName =
+		"30. ZoneTravel: Limiter, isAlive, spendCash, Remotes, Client ohne Datenzugriff"
+	local svc = fs.readFile("src/server/services/ZoneTravelService.luau")
+	local remotes = fs.readFile("src/shared/network/Remotes.luau")
+	local window = fs.readFile("src/client/ui/hud/ZoneMapWindow.luau")
+	local problems: { string } = {}
+	for _, need in
+		{
+			'createLimiter("ZoneMap"',
+			"_mapLimiter.clear(player)",
+			"SecurityAudit.isAlive(player)",
+			"PlayerDataService.spendCash(player, fee)",
+			"isValidString(id",
+		}
+	do
+		if not string.find(svc, need, 1, true) then
+			table.insert(problems, "ZoneTravelService ohne " .. need)
+		end
+	end
+	for _, name in { '"ZoneMapAction"', '"ZoneMapState"' } do
+		if not string.find(remotes, name, 1, true) then
+			table.insert(problems, "Remote fehlt: " .. name)
+		end
+	end
+	for _, forbidden in { "PlayerDataService", "session.cash", "DataService", ".profile" } do
+		if string.find(window, forbidden, 1, true) then
+			table.insert(problems, "Karte greift selbst auf Daten zu: " .. forbidden)
+		end
+	end
+	if #problems > 0 then
+		recordFail(checkName, table.concat(problems, " | "))
+	else
+		recordPass(checkName, "Server-Hoheit, Limiter mit Aufraeumen, Preis ueber spendCash")
+	end
+end
+
 stdio.write(string.format("\nSummary:%d passed, %d failed\n", passed, failed))
 if failed > 0 then
 	process.exit(1)
