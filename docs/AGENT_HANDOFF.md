@@ -66,3 +66,6 @@ Die verbindlichen Gesetze stehen in `CLAUDE.md` und `.claude/rules/scraptitan-la
 | Systemkarte zum Anschauen | Obsidian: `docs/Obsidian_roblox_vault/00_Dashboard.md` und `08_Generiert/Systemkarte.md` |
 
 Nicht ausführen: `tools/generate_obsidian_vault.ps1` (Stand Overhaul 64, löscht vorhandene Notizen). Ersatz ist `lune run tools/docs_zahlen_schreiben.luau`.
+
+## Entwickler-Konsole (DEV)
+Fenster nur für den Besitzer (F9, Knopf „DEV“ oder `/dev`). Server: `src/server/services/DevConsoleService.luau` (eine Aktionsliste hinter `DevConsoleAction`, Besitzer-Prüfung, Rate-Limiter, Zurücknehmen, `selfTest` im Rauchtest). Client: `src/client/controllers/DevConsoleController.luau` und `src/client/ui/hud/DevConsoleWindow.luau`. Anleitung: `docs/DEV_KONSOLE.md`, Ideen: `docs/qualitaet/ideen-dev-konsole.md`. Neue Aktion = ein `_def(...)` im Service plus ein Knopf im Fenster.

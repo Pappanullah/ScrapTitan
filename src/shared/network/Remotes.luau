@@ -580,6 +580,8 @@ local REMOTE_NAMES: { string } = {
 	"ContextOffer",
 	"DuoChallengeSync",
 	"CutV2State",
+	"DevConsoleAction",
+	"DevConsoleState",
 }
 
 local Remotes = {}

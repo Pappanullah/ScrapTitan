@@ -1668,6 +1668,77 @@ do
 	end
 end
 
+-- 28. Entwickler-Konsole: nur Besitzer, nur Server entscheidet, LIVE gesperrt, Selbsttest eingebunden
+do
+	local checkName = "28. DevConsole: Besitzer-Pruefung, Server-Hoheit, Selbsttest"
+	local problems: { string } = {}
+	local server = fs.readFile("src/server/services/DevConsoleService.luau")
+	local window = fs.readFile("src/client/ui/hud/DevConsoleWindow.luau")
+	local controller = fs.readFile("src/client/controllers/DevConsoleController.luau")
+	local admin = fs.readFile("src/server/services/AdminTestService.luau")
+	local remotes = fs.readFile("src/shared/network/Remotes.luau")
+
+	local handleStart = string.find(server, "local function _handle(", 1, true)
+	local ownerCheck = if handleStart
+		then string.find(server, "if not _isOwner(player) then", handleStart, true)
+		else nil
+	local firstAction = if handleStart
+		then string.find(server, "_actions[name]", handleStart, true)
+		else nil
+	if not (ownerCheck and firstAction and ownerCheck < firstAction) then
+		table.insert(problems, "Besitzer-Pruefung steht nicht vor der Aktionsausfuehrung")
+	end
+	if not string.find(server, '"NotOwner"', 1, true) then
+		table.insert(problems, "Nicht-Besitzer wird nicht protokolliert")
+	end
+	for _, needle in
+		{ "SecurityAudit.createLimiter", "PlayerRemoving", "_validParams", "LIVE ist gesperrt" }
+	do
+		if not string.find(server, needle, 1, true) then
+			table.insert(problems, "Server fehlt: " .. needle)
+		end
+	end
+	for _, name in { "DevConsoleAction", "DevConsoleState" } do
+		if not string.find(remotes, '"' .. name .. '"', 1, true) then
+			table.insert(problems, "Remote fehlt: " .. name)
+		end
+	end
+	-- jede Aktion, die etwas aendert, muss als veraenderlich markiert sein (LIVE-Sperre)
+	local defs, mutating = 0, 0
+	for flag in string.gmatch(server, '_def%("[%w_]+", (%a+),') do
+		defs += 1
+		if flag == "true" then
+			mutating += 1
+		end
+	end
+	if defs < 15 then
+		table.insert(problems, "zu wenige Aktionen registriert: " .. defs)
+	end
+	-- der Client darf nie selbst Werte setzen
+	for _, forbidden in { ".profile", "PlayerDataService", "session.cash", "DataService" } do
+		if string.find(window, forbidden, 1, true) then
+			table.insert(problems, "Fenster greift selbst auf Daten zu: " .. forbidden)
+		end
+	end
+	if not string.find(controller, 'payload.kind ~= "init"', 1, true) then
+		table.insert(problems, "Controller baut Konsole ohne Server-Freigabe")
+	end
+	if not string.find(admin, "DevConsoleService.selfTest(player)", 1, true) then
+		table.insert(problems, "Selbsttest ist nicht im Rauchtest eingebunden")
+	end
+	if #problems > 0 then
+		recordFail(checkName, table.concat(problems, " | "))
+	else
+		recordPass(
+			checkName,
+			defs
+				.. " Aktionen ("
+				.. mutating
+				.. " veraendernd), Besitzer-Pruefung vor Ausfuehrung, Client ohne Datenzugriff"
+		)
+	end
+end
+
 stdio.write(string.format("\nSummary:%d passed, %d failed\n", passed, failed))
 if failed > 0 then
 	process.exit(1)

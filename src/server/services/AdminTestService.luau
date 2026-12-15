@@ -25,6 +25,7 @@ local Overhaul72Config = require(Shared:WaitForChild("config"):WaitForChild("Ove
 local Overhaul73Config = require(Shared:WaitForChild("config"):WaitForChild("Overhaul73Config"))
 local Overhaul74Config = require(Shared:WaitForChild("config"):WaitForChild("Overhaul74Config"))
 local ContextOfferService = require(script.Parent:WaitForChild("ContextOfferService"))
+local DevConsoleService = require(script.Parent:WaitForChild("DevConsoleService"))
 local DuoChallengeService = require(script.Parent:WaitForChild("DuoChallengeService"))
 local TitanWindowService = require(script.Parent:WaitForChild("TitanWindowService"))
 local Remotes = require(Shared:WaitForChild("network"):WaitForChild("Remotes"))
@@ -131,6 +132,8 @@ local function _handleCommand(player: Player, rawMsg: string): ()
 			string.format("QA: +$%d Cash hinzugefügt!", amount),
 			Color3.fromRGB(110, 255, 145)
 		)
+	elseif cmd == "/dev" then
+		DevConsoleService.requestOpen(player)
 	elseif cmd == "/givepoints" then
 		-- nur fuers Pruefen: Talentpunkte, damit Kauf und Wirkung im Spiel gesehen werden koennen
 		local amount = math.clamp(math.floor(tonumber(arg) or 3), 1, 20)
@@ -1493,6 +1496,13 @@ function AdminTestService.runCombatLoopSmokeTest(player: Player): boolean
 		return false
 	end
 
+	local devOk, devNote = DevConsoleService.selfTest(player)
+	if not devOk then
+		_resetState()
+		warn("DEV_SMOKE_FAIL: " .. devNote)
+		return false
+	end
+	print("DEV_SMOKE_PASS: " .. devNote)
 	print("O32_SMOKE_PASS")
 	print("O33_SMOKE_PASS")
 	print("O36_SMOKE_PASS")
