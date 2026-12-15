@@ -383,6 +383,8 @@ local function _die(e: Enemy): ()
 			)
 			PlayerDataService.addCash(helper, reward)
 			if not e.owner then
+				PlayerDataService.count(helper, "kill_" .. def.id)
+				PlayerDataService.count(helper, "kills")
 				-- Material fuer die Werkstatt
 				PlayerDataService.addMaterial(helper, "gear", 1)
 				local material = if def.zone == "AcidSwamp" or def.zone == "IceFactory"

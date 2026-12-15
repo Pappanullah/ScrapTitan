@@ -6,6 +6,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local GadgetConfig = require(Shared:WaitForChild("config"):WaitForChild("GadgetConfig"))
 local BoostConfig = require(Shared:WaitForChild("config"):WaitForChild("BoostConfig"))
+local PetConfig = require(Shared:WaitForChild("config"):WaitForChild("PetConfig"))
 local GearConfig = require(Shared:WaitForChild("config"):WaitForChild("GearConfig"))
 local QuestRotation = require(script.Parent:WaitForChild("QuestRotation"))
 local Unlocks = require(Shared:WaitForChild("config"):WaitForChild("Unlocks"))
@@ -308,7 +309,9 @@ function PlayerDataService.gearBonus(player: Player, stat: string): number
 	if not session then
 		return 0
 	end
+	-- Werkstatt plus Begleiter
 	return GearConfig.bonus(session.profile.questProgress, stat)
+		+ PetConfig.bonus(session.profile.questProgress, stat)
 end
 
 function PlayerDataService.addMaterial(player: Player, materialId: string, amount: number): ()
@@ -317,6 +320,15 @@ function PlayerDataService.addMaterial(player: Player, materialId: string, amoun
 		local boost = workspace:GetAttribute("EventMaterial")
 		local total = if type(boost) == "number" then math.floor(amount * boost) else amount
 		GearConfig.addMaterial(session.profile.questProgress, materialId, total)
+	end
+end
+
+-- Zaehler fuer Sammel-Buch und Erfolge
+function PlayerDataService.count(player: Player, key: string): ()
+	local session = _sessions[player]
+	if session then
+		local value = session.profile.questProgress[key]
+		session.profile.questProgress[key] = (if type(value) == "number" then value else 0) + 1
 	end
 end
 
@@ -341,6 +353,7 @@ function PlayerDataService.getCashMultiplier(player: Player): number
 	if session then
 		mult *= 1 + GearConfig.setBonus(session.profile.questProgress)
 		mult *= BoostConfig.multiplier(session.profile.questProgress, "cash", os.time())
+		mult *= 1 + PetConfig.bonus(session.profile.questProgress, "cash")
 	end
 	if PlayerDataService.ownsPass(player, "VIP") then
 		mult *= Monetization.VIP_CASH_MULTIPLIER

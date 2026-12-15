@@ -61,6 +61,10 @@ end
 
 local function checkMilestone(session: PlayerDataService.PlayerSession, id: string): boolean
 	local profile = session.profile
+	local def = AchievementConfig.get(id)
+	if def and def.counter and def.need then
+		return AchievementConfig.value(profile, def.counter) >= def.need
+	end
 	if id == "Cash10k" then
 		return (profile.cash or 0) >= 10000
 	elseif id == "Cash100k" then
@@ -157,8 +161,14 @@ local function evaluatePlayer(player: Player): ()
 	end
 
 	local earnedAny = false
+	local news = 0
 	for _, def in ipairs(AchievementConfig.LIST) do
+		-- hoechstens zwei je Durchlauf: alte Staende bekaemen sonst Dutzende Meldungen auf einmal
+		if news >= 2 then
+			break
+		end
 		if not session.profile.unlockedAchievements[def.id] and checkMilestone(session, def.id) then
+			news += 1
 			session.profile.unlockedAchievements[def.id] = true
 			earnedAny = true
 
@@ -178,6 +188,14 @@ local function evaluatePlayer(player: Player): ()
 				),
 				color = def.color,
 			}
+			if def.titleReward == "" then
+				PlayerDataService.sendToast(
+					player,
+					string.format("Erfolg: %s! (+$%d)", def.name, def.cashReward),
+					def.color
+				)
+				continue
+			end
 			Remotes.get("ActionFeed"):FireAllClients(feedPayload)
 
 			PlayerDataService.sendToast(

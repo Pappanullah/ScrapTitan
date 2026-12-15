@@ -37,7 +37,7 @@ local function _build(): DevConsoleWindow.Handle
 	open.AnchorPoint = Vector2.new(0, 0.5)
 	-- am Handy neben MAP und GEAR, sonst verdeckt der Knopf SHOP
 	open.Position = if UiTheme.isSmallScreen()
-		then UDim2.new(0, 188, 0.5, 64)
+		then UDim2.new(0, 280, 0.5, 64)
 		else UDim2.new(0, 6, 0.5, 0)
 	open.Size = UDim2.fromOffset(84, 48)
 	open.BackgroundColor3 = UiTheme.COLORS.ACCENT_AMBER

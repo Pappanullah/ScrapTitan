@@ -25,7 +25,7 @@ local function _applyHealth(player: Player): ()
 	if not session or not humanoid then
 		return
 	end
-	local target = BASE_HEALTH + GearConfig.bonus(session.profile.questProgress, "health")
+	local target = BASE_HEALTH + PlayerDataService.gearBonus(player, "health")
 	if humanoid.MaxHealth ~= target then
 		local full = humanoid.Health >= humanoid.MaxHealth
 		humanoid.MaxHealth = target

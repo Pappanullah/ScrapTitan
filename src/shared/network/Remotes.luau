@@ -588,6 +588,8 @@ local REMOTE_NAMES: { string } = {
 	"GearState",
 	"BoostAction",
 	"BoostState",
+	"PetAction",
+	"PetState",
 }
 
 local Remotes = {}

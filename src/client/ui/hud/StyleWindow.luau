@@ -72,6 +72,10 @@ function StyleWindow.create(parent: Instance)
 		if def.id == "SeasonTier10" and not FeatureFlags.SEASON_PASS then
 			continue
 		end
+		-- Stufen-Erfolge ohne Titel stehen im Sammel-Buch
+		if def.titleReward == "" then
+			continue
+		end
 		slot += 1
 		local card = WindowKit.box(titlePage, UiTheme.COLORS.BG_CARD)
 		card.Position = UDim2.new(((slot - 1) % 4) * 0.25, 4, ((slot - 1) // 4) * 0.5, 0)

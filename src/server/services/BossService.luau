@@ -539,6 +539,7 @@ local function _defeat(arena: Arena): ()
 					* (1 + PlayerDataService.gearBonus(player, "bounty"))
 					* (if type(boost) == "number" then boost else 1)
 			)
+			PlayerDataService.count(player, "bosswin_" .. def.id)
 			local total = own
 			local shards = 3
 			if not bit32.btest(mask, flag) then

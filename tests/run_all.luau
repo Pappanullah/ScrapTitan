@@ -2066,6 +2066,34 @@ do
 	end
 end
 
+-- 35. Weltausbau W7: Begleiter und Stufen-Erfolge
+do
+	local checkName =
+		"35. Sammlung: 8 Begleiter, Stufen-Erfolge ohne Talent-Punkte, begrenzte Meldungen"
+	local pets = fs.readFile("src/shared/config/PetConfig.luau")
+	local goals = fs.readFile("src/shared/config/AchievementConfig.luau")
+	local service = fs.readFile("src/server/services/AchievementService.luau")
+	local problems: { string } = {}
+	local count = 0
+	for _ in string.gmatch(pets, 'pet%(%s*"%a+"') do
+		count += 1
+	end
+	if count < 8 then
+		table.insert(problems, "weniger als 8 Begleiter: " .. count)
+	end
+	if not string.find(goals, "spReward = 0,", 1, true) then
+		table.insert(problems, "Stufen-Erfolge duerfen keine Talent-Punkte geben")
+	end
+	if not string.find(service, "news >= 2", 1, true) then
+		table.insert(problems, "Erfolge je Durchlauf nicht begrenzt")
+	end
+	if #problems == 0 then
+		recordPass(checkName, count .. " Begleiter")
+	else
+		recordFail(checkName, table.concat(problems, "; "))
+	end
+end
+
 stdio.write(string.format("\nSummary:%d passed, %d failed\n", passed, failed))
 if failed > 0 then
 	process.exit(1)
