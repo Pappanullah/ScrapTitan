@@ -47,7 +47,7 @@ function SkillWindow.create(parent: Instance)
 		local page = Instance.new("Frame")
 		page.BackgroundTransparency = 1
 		page.Position = UDim2.fromOffset(0, 84)
-		page.Size = UDim2.new(1, 0, 1, -84)
+		page.Size = UDim2.new(1, 0, 1, UiTheme.phoneSize(-84, -88))
 		page.ZIndex = 33
 		page.Parent = body
 		pages[index] = page
@@ -71,9 +71,9 @@ function SkillWindow.create(parent: Instance)
 			WindowKit.label(card, text[1], 20, 62, 28)
 			WindowKit.label(card, text[2], 16, 92, 40)
 			local button = WindowKit.button(card, "", UiTheme.COLORS.BG_ELEVATED)
-			button.Position = UDim2.new(0, 8, 1, -60)
-			button.Size = UDim2.new(1, -16, 0, 52)
-			button.TextSize = 17
+			button.Position = UDim2.new(0, 8, 1, UiTheme.phoneSize(-60, -58))
+			button.Size = UDim2.new(1, -16, 0, UiTheme.phoneSize(52, 50))
+			button.TextSize = UiTheme.phoneSize(17, 19)
 			button.Activated:Connect(function()
 				Remotes.get("UnlockSkill"):FireServer(node.id)
 			end)
