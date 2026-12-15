@@ -39,3 +39,9 @@ Nichts veröffentlicht, nichts gekauft, keine Konten.
 - Laden von Spielständen (Mangel 6 aus Phase 9): `DataService.migrateProfile` ist für Tests sichtbar. Im Spiel (Stufe B/C, Testskript) geladen: nil, leer, Zahl, Text, NaN/unendlich, riesige Zahlen, falsche Typen, alter Stand ohne Zähler, normaler Stand: 9 von 9 ohne Fehler, `schemaVersion` immer 6, gute Werte bleiben (Geld 1234, Stufe 4, 2 Wiedergeburten). Gefunden und behoben: Geld „unendlich“ und Stufen „unendlich/NaN“ kamen durch; jetzt endlich und gekappt (Geld höchstens 1e15, Stufe 1–1000). Dauerhaft geprüft: `/smoketest` hat jetzt `P10_SMOKE_PASS` (37 PASS, 0 FAIL, 0 Fehler). Geändert: `DataService.luau`, `AdminTestService.luau`.
 - Neue Skills (§7): `studio-pruefung`, `fenster-bauen`, `release-pruefung` in `.claude/skills/`.
 - Weiter offen, mit Grund: Warnung zur Kennung 203785492 (dritte Suche über alle Dienste ohne Fund, Studio-Server brach den Lauf ab); Saison-Pass-Stil (Schalter aus, Fenster nirgends erreichbar); Ton und Handy-Bildrate (nur Nutzer-Gerät); Klick im „Mehr“-Menü per simuliertem Mauszeiger (Testwerkzeug, auf Gerät prüfen); Spawn-Gewichte und Geld-Faktoren (Daten fehlen).
+
+## Nachtrag 4: Prüfungen, die noch offen waren
+- Pässe mit `id = 0`: im Shop unsichtbar, nie ein Kauf-Dialog (Code, Stufe D). Starterpaket außerhalb von Studio ohne ID nicht angeboten.
+- Spielertext/Filter: Es gibt keinen freien Spielertext; Team-Meldungen nutzen nur den Roblox-DisplayName (Code, Stufe D).
+- Kennung 203785492: nicht im gespeicherten Place (Suche in allen Diensten, Edit-Modus, 1.711 Objekte, 0 Treffer), nicht in `src/`, nicht im Laufzeit-Spiel (Phase 8/9). Damit nicht aus unserem Inhalt; vermutlich Studio-eigen (Stufe C/D). Mängel M-0181, M-0306, M-0333 so benannt, nicht mehr als „Quelle suchen“.
+- Saison-Pass-Fenster: Schalter `SEASON_PASS` aus, Fenster nirgends erreichbar; Umbau auf hellen Stil sinnlos, bis der Schalter an ist (dann zuerst Stil, dann an).
