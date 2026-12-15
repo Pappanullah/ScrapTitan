@@ -2,9 +2,9 @@
 
 ## 1. Projektkontext & Pflichtlektüre
 - **Repo:** `C:\Dev\Roblox\ScrapTitan` (`origin/main`, Windows 11, PowerShell 5.1)
-- **Aktuelle Baseline:** Overhaul 63 & 64 (`0f4676d`) — `126` `--!strict` Luau-Dateien, `128/128` Blender-PBR-FBX-Assets (Open Cloud hydriert), `14/14` Lune-QA-Checks, `26/26` Studio-Smoke-Flags.
+- **Aktueller Stand:** Auftrag „Andere Liga“ (`docs/AUFTRAG_ANDERE_LIGA.md`, Fortschritt in `docs/andere-liga/`). Alle Zahlen (Dateien, Zeilen, Prüfungen, Modelle, Schalter) stehen in `docs/ZAHLEN.md`, automatisch aus dem Code erzeugt; hier stehen bewusst keine festen Zahlen mehr.
 - **Vor jeder größeren Aufgabe lesen:**
-  - `docs/AGENT_HANDOFF.md` (vollständige Systemarchitektur, Services, Remotes, Smoke-Flags)
+  - `docs/AGENT_HANDOFF.md` (Ordner, Spielzug-Ablauf, Prüfbefehle, Fallstricke, Verweise)
   - `docs/FRONTPAGE_DESIGN_BIBLE.md` (Top-10-Roblox-Design-Vision, Core-Loop, Retention)
   - `.claude/rules/scraptitan-laws.md` (permanent erzwungene Gesetze)
   - `docs/Obsidian_roblox_vault/00_Dashboard.md` (bei Bedarf für Querverweise)
@@ -38,10 +38,11 @@
     - `RBXCLOUD_API_KEY` und `ASPHALT_API_KEY` NIEMALS ausgeben, loggen, in Dateien schreiben oder committen.
 12. **Asset-Sync & Release-Gate:**
     - Bei neuen/geänderten `.fbx`/`.png`/`.ogg`-Assets `tools/sync_all.ps1` bzw. `tools/sync_fbx_assets.ps1` ausführen und `AssetRegistry.luau` synchron halten.
-    - Vor jedem Abschluss eines Tasks MUSS `powershell -ExecutionPolicy Bypass -File .\tools\release_gate.ps1` mit `EXIT 0` (`selene 0/0/0`, `14/14` Lune-Checks) bestehen.
+    - Vor jedem Abschluss eines Tasks MUSS `powershell -ExecutionPolicy Bypass -File .\tools\release_gate.ps1` mit `EXIT 0` (`selene 0/0/0`, alle Lune-Checks grün, Anzahl in `docs/ZAHLEN.md`) bestehen. Zusätzlich nach Löschungen oder großen Umbauten: Spiel in Studio starten und `/smoketest` im Chat ausführen (alle `SMOKE_PASS`, kein `SMOKE_FAIL`).
 
 ## 3. Verifikations-Befehle (PowerShell 5.1)
 - Linter: `selene src/`
 - Format-Check: `stylua --check <datei>`
-- 14-Check QA-Suite: `lune run tests/run_all.luau`
+- Lune-QA-Suite (inkl. Doku-Abgleich, Check 27): `lune run tests/run_all.luau`
+- Doku-Zahlen neu erzeugen, wenn Check 27 „veraltet“ meldet: `lune run tools/docs_zahlen_schreiben.luau`
 - Full Gate: `powershell -ExecutionPolicy Bypass -File .\tools\release_gate.ps1`

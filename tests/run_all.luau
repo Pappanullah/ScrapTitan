@@ -1592,6 +1592,74 @@ do
 	end
 end
 
+-- 27. Doku-Abgleich: Zahlen stammen aus dem Code, Verweise zeigen auf echte Dateien
+do
+	local checkName = "27. Doku-Abgleich (Zahlen und tote Verweise)"
+	local zahlen = require("../tools/docs_zahlen")
+	local problems: { string } = {}
+
+	local zahlenPath = "docs/ZAHLEN.md"
+	if not fs.isFile(zahlenPath) then
+		table.insert(problems, zahlenPath .. " fehlt (lune run tools/docs_zahlen_schreiben.luau)")
+	else
+		local have = string.gsub(fs.readFile(zahlenPath), "\r", "")
+		if have ~= zahlen.build() then
+			table.insert(
+				problems,
+				"docs/ZAHLEN.md ist veraltet: lune run tools/docs_zahlen_schreiben.luau"
+			)
+		end
+	end
+
+	local liveDocs = {
+		"CLAUDE.md",
+		".claude/rules/scraptitan-laws.md",
+		"docs/AGENT_HANDOFF.md",
+		"docs/BESTAND.md",
+		"docs/WERKZEUGE.md",
+		"docs/ZAHLEN.md",
+	}
+	local prefixes = { "src/", "tools/", "tests/", "docs/", "assets/", ".claude/" }
+	local refs = 0
+	for _, doc in liveDocs do
+		if not fs.isFile(doc) then
+			table.insert(problems, "Doku fehlt: " .. doc)
+			continue
+		end
+		for ref in string.gmatch(fs.readFile(doc), "`([^`\n]+)`") do
+			local isPath = false
+			for _, prefix in prefixes do
+				if string.sub(ref, 1, #prefix) == prefix then
+					isPath = true
+				end
+			end
+			if
+				isPath
+				and not string.find(ref, "[%*<> ]")
+				and not string.find(ref, "...", 1, true)
+				and (string.find(ref, "%.%w+$") or string.sub(ref, -1) == "/")
+			then
+				refs += 1
+				if not (fs.isFile(ref) or fs.isDir(ref)) then
+					table.insert(problems, doc .. " verweist auf fehlende Datei " .. ref)
+				end
+			end
+		end
+	end
+
+	if #problems > 0 then
+		recordFail(checkName, table.concat(problems, " | "))
+	else
+		recordPass(
+			checkName,
+			refs
+				.. " Verweise in "
+				.. #liveDocs
+				.. " Dokumenten gefunden, alle da; ZAHLEN.md aktuell"
+		)
+	end
+end
+
 stdio.write(string.format("\nSummary:%d passed, %d failed\n", passed, failed))
 if failed > 0 then
 	process.exit(1)

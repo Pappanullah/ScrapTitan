@@ -4,7 +4,7 @@ Beweisstufen: A echtes Gerät · B im laufenden Spiel durch normale Bedienung ge
 Karten (neu erzeugen mit `python tools/pruefen/karte.py`):
 [Module](karten/module.md) · [Fernleitungen](karten/fernleitungen.md) · [Spielstand-Felder](karten/spielstand.md)
 
-Größe: 222 Luau-Dateien, rund 103.000 Zeilen, 101 Fernleitungen, 41 Spielstand-Felder, keine Lade-Ringe (Test „Lade-Ringe“).
+Größe und Zahlen: siehe [ZAHLEN.md](ZAHLEN.md) (automatisch aus dem Code). Stand dieser Tabelle: Phase 1, am 15.12.2026 nach Phase 3 nachgeführt (gelöschte Systeme sind markiert).
 
 ## 1. Systeme
 
@@ -27,10 +27,10 @@ Zustand: **läuft** (gesehen) · **wackelt** (bekannte Mängel) · **aus** (per 
 | Sammlung | Sammelziel | IndexWindow, `discoveredIndex` | wackelt | C (M-0286) | `discoveredIndex` |
 | Drohne | Helfer | DroneFusionService, CompanionDroneService, DroneWindow | nie geprüft | D | `droneTier` |
 | Relikte und Scrap-Pass | Zusatzfortschritt | RelicService, SeasonPassService | aus (SEASON_PASS) / nie geprüft | D | `ownedRelics`, `seasonXp` |
-| Käufe, Codes, Glücksrad | Umsatz | MonetizationService, Monetization | nie geprüft (erst nach Veröffentlichen) | D | `processedReceipts`, `ownedPasses` |
-| Handel, Auktion, Crew | Zusammen | TradeService, AuctionService, CrewService | aus (TRADE, AUCTION) | D | – |
-| Sabotage, Dock-Abwehr, Gadgets, Kern-Alarm | Konkurrenz | Sabotage-, DockDefense-, Gadget-, CoreAlarmService | aus | D | `ownedGadgets`, `ownedDefenses` |
-| Server-Ereignisse, Säureflut, Überladung, Mutatoren, Flash-Angebot, Kopfgeld, Raid-Karte | Abwechslung | WorldEvent-, OverloadPhase-, FlashDeal-, ServerBountyService | aus | D | – |
+| Käufe, Codes | Umsatz | MonetizationService, Monetization | nie geprüft (erst nach Veröffentlichen) | D | `processedReceipts`, `ownedPasses` |
+| Handel, Crew | Zusammen | TradeService, CrewService | aus (TRADE); Auktion gelöscht (Phase 3) | D | – |
+| Dock-Abwehr, Gadgets | Konkurrenz | DockDefense-, GadgetService | aus; Sabotage und Kern-Alarm gelöscht (Phase 3) | D | `ownedGadgets`, `ownedDefenses` |
+| Server-Ereignisse, Säureflut, Mutatoren, Kopfgeld | Abwechslung | WorldEvent-, ServerBountyService | aus; Überladung und Flash-Angebot gelöscht (Phase 3) | D | – |
 | Kleine Überraschungen | Blechflitzer, Gold-Krabbe, Schrottregen, Luftschiff, goldene Schrauben | ScrapSprinter-, HarbourCrab-, ScrapRain-, AirshipDrop-, GoldScrewService | läuft | C (Ansagen gesehen) | – |
 | Welt: Insel, Hafen, Gießerei | Ort | WorldBuilderService, server/world/* | wackelt | B (M-0077, M-0289) | keine |
 | Spielzeug | Katapult, Riesenrad, Parkour, Hoverboard, Spielplatz | CatapultService, FerrisWheel, ParkourController, HoverboardService | Katapult läuft (C), Rest nie geprüft | C/D | – |
@@ -43,18 +43,16 @@ Zustand: **läuft** (gesehen) · **wackelt** (bekannte Mängel) · **aus** (per 
 | Messen | Zahlen nach Veröffentlichung | AnalyticsService | nie geprüft | D | – |
 
 ## 2. Tote, doppelte, versteckte, halbe Teile
-- 13 Schalter stehen auf „aus“ (siehe oben). Der Code läuft mit, die Anzeige dafür liegt in MainHud. Kein Löschen ohne Entscheidung; Ausbau-Kandidaten.
-- Alte und neue Fenster werden beide gebaut (`ui/*Modal` und `ui/hud/*Window`), M-0023.
+- Schalter auf „aus“ stehen in [ZAHLEN.md](ZAHLEN.md). Sechs abgeschaltete Funktionen (Sabotage, Kisten-Glücksspiel, Blitzangebot, Auktion, Overload-Phase, Kern-Alarm) sind in Phase 3 gelöscht.
+- Die alten Fensterkörper sind weg; `ui/*Modal` sind dünne Hüllen um `ui/hud/*Window` (Phase 3).
+- Rest der alten Arena: wird beim Serverstart noch gebaut und ins Lager geparkt (`WorldBuilderService`, `BazaarHubAnimator`), siehe `docs/andere-liga/loeschliste.md`.
 - `FeatureFlags.NEW_HUD/NEW_ISLAND/NEW_TITAN/NEW_CUT/CUT_V2`: die alten Zweige sind nur noch Rückweg.
 - `StarterPackOffer` wird gesendet, niemand empfängt: Das Starterpaket-Angebot erscheint nie. (D)
-- `PlaceCoreOnSocket` steht in der Leitungsliste und wird nirgends benutzt. (D)
 - Riesendateien: CombatVfxController 11.296, WorldBuilderService 10.472, MainHud 7.582 Zeilen.
 
 ## 3. Widersprüche zwischen Dokumenten und Spiel
-- `CLAUDE.md` nennt 126 Dateien, 14/14 Prüfungen, 26/26 Smoke-Flags; heute 222 Dateien, 26 Prüfungen, Selbsttest mit 36 Punkten.
-- `AGENT_HANDOFF.md` endet bei Overhaul 73; seither neue Insel, neues HUD, neue Fenster, neues Schneiden.
+- Behoben in Phase 4: `CLAUDE.md` und `AGENT_HANDOFF.md` nennen keine festen Zahlen mehr, Check 27 prüft Zahlen und Verweise.
 - `FRONTPAGE_DESIGN_BIBLE.md` beschreibt 5 Zonen, Kopfgelder, Ereignisse, Handel, Sabotage: alles per Schalter aus oder ersetzt.
-- Zwei gleiche Regeldateien (`.claude/rules`, `.agents/rules`) und zusätzlich `GEMINI.md`.
 - Runde 15 meldete „Ereignis-Schrift behoben“ (M-0291): Die Server-Ereignisse sind abgeschaltet, ein Spieler sieht diese Anzeige nicht. Der Beleg kam aus einem von Hand ausgelösten Ereignis (C).
 
 ## 4. Versprechen, die im Spiel fehlen
@@ -62,7 +60,7 @@ Zustand: **läuft** (gesehen) · **wackelt** (bekannte Mängel) · **aus** (per 
 - Musik je Gebiet (nur ruhig und Kampf).
 - Gamepad-Bedienung der Fenster.
 - Freischaltungen werden nicht gefeiert oder markiert (M-0262).
-- Zusammen spielen: Handel, Auktion, Crew abgeschaltet; Zusammenspiel nie zu zweit geprüft.
+- Zusammen spielen: Handel, Crew abgeschaltet; Zusammenspiel nie zu zweit geprüft.
 - Mehr als eine Titan-Art mit eigenem Verhalten: Unterschied im Ablauf kaum spürbar (E, in Runde G1 prüfen).
 
 ## 5. Die 50 größten Schwächen (nach Wirkung auf den Spieler)

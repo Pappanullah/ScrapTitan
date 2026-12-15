@@ -7,19 +7,10 @@ status: active
 
 # ScrapTitan — Architecture Knowledge Graph
 
-> **Auto-generated** from `C:\Dev\Roblox\ScrapTitan` via `tools/generate_obsidian_vault.ps1`. Press `Ctrl + G` in Obsidian to explore the color-coded Graph View.
-
-## Project KPIs
-
-| Metric | Value | Notes |
-| :--- | ---: | :--- |
-| Total `.luau` Source Files | **143** | Includes server/client bootstraps, services, controllers, UI, shared configs & network |
-| Server Services (`01_Services`) | **73** | 40 with [[SecurityAudit]], 55 with `PlayerRemoving` cleanup |
-| Client Controllers & UI (`02_Controllers_UI`) | **39** | 19 Controllers + 20 UI Modules |
-| Network Remotes (`03_Remotes`) | **98** | Declared in `src/shared/network/Remotes.luau` |
-| Shared Configs (`04_Config_Balancing`) | **26** | Balancing, cosmetics, audio & asset registry |
-| Blender `.fbx` Assets (`05_Assets_Design`) | **131** | 25 imported in Studio, 109 pending batch import |
-| Total Vault Notes | **240** | 100% automated cross-linked knowledge graph |
+> **Stand 15.12.2026.** Die Zahlen und die Liste aller Dienste stehen jetzt in [[Systemkarte]] und in `docs/ZAHLEN.md`
+> (beide automatisch aus dem Code erzeugt, Check 27 meldet Veraltetes). Die Notizen in den Ordnern 01 bis 07 stammen
+> teils von Overhaul 64; Notizen zu gelöschten Diensten liegen in `99_Archiv`. Die alte Zahlentabelle ist entfernt, sie war falsch.
+> `tools/generate_obsidian_vault.ps1` **nicht ausführen**: Das Skript ist von Overhaul 64 und löscht vorhandene Notizen.
 
 ## Core Gameplay Loop
 

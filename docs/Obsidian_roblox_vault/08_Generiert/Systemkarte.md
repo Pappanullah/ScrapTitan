@@ -1,0 +1,147 @@
+---
+tags: [generiert, systemkarte]
+---
+# Systemkarte (automatisch erzeugt)
+
+Neu erzeugen: `lune run tools/docs_zahlen_schreiben.luau`. Zahlen: `docs/ZAHLEN.md`. Zurueck zum [[00_Dashboard]].
+
+## Server-Services
+- [[AchievementService]]
+- [[AdminTestService]]
+- AirshipDropService (keine Notiz)
+- [[AnalyticsService]]
+- [[ArtDirectionService]]
+- [[AssetHydratorService]]
+- BadgeAwardService (keine Notiz)
+- BonusCoinService (keine Notiz)
+- [[BossRushService]]
+- [[BountyService]]
+- [[CarryService]]
+- [[CatapultService]]
+- [[CompanionDroneService]]
+- [[ContextOfferService]]
+- [[CoopExtractionService]]
+- CoreCarrierService (keine Notiz)
+- [[CraftingService]]
+- [[CrewService]]
+- CutRulesService (keine Notiz)
+- [[DailyRewardService]]
+- [[DataService]]
+- [[DockDefenseService]]
+- [[DockService]]
+- [[DockSkinService]]
+- [[DockTrophyService]]
+- [[DockVisualProgressionService]]
+- [[DroneFusionService]]
+- [[DuoChallengeService]]
+- [[EmoteService]]
+- [[ExoCutterVisualService]]
+- [[ExoVisualService]]
+- [[ExtractionRiskService]]
+- [[FinisherChainService]]
+- FoundryService (keine Notiz)
+- [[GadgetService]]
+- GoldScrewService (keine Notiz)
+- HarbourCrabService (keine Notiz)
+- HarbourService (keine Notiz)
+- [[HoverboardService]]
+- [[LeaderboardService]]
+- MagnetService (keine Notiz)
+- [[MonetizationService]]
+- [[MutationMasteryService]]
+- [[PbrMaterialService]]
+- [[PlayerDataService]]
+- PlayerSettingsService (keine Notiz)
+- PlaytimeGiftService (keine Notiz)
+- QuestRotation (keine Notiz)
+- [[QuestService]]
+- [[RaidRewardService]]
+- [[RebirthService]]
+- [[RelicService]]
+- [[SalvageService]]
+- ScrapOutfitService (keine Notiz)
+- ScrapRainService (keine Notiz)
+- ScrapSprinterService (keine Notiz)
+- [[SeasonPassService]]
+- [[SecurityAudit]]
+- [[ServerBountyService]]
+- [[SkillTreeService]]
+- [[SupplyDropService]]
+- TeamGoalService (keine Notiz)
+- [[TitanBossAttackService]]
+- [[TitanCannonService]]
+- [[TitanShieldService]]
+- [[TitanSpawnerService]]
+- TitanVisuals (keine Notiz)
+- [[TitanWindowService]]
+- [[ToolVisualService]]
+- [[TradeService]]
+- [[TutorialService]]
+- [[UpgradeService]]
+- [[WeatherService]]
+- [[WorldBuilderService]]
+- [[WorldEventService]]
+- [[WorldHazardBoundaryService]]
+- [[WorldPerfAuditService]]
+
+## Client-Controller
+- AirshipController (keine Notiz)
+- [[AnimationController]]
+- AnnounceBanner (keine Notiz)
+- [[AudioEngineController]]
+- [[BazaarHubAnimator]]
+- [[BossCinematicController]]
+- [[CombatVfxController]]
+- CutFeelController (keine Notiz)
+- CutFeelV2 (keine Notiz)
+- [[CutterController]]
+- [[CutterVfxController]]
+- DetachBurst (keine Notiz)
+- DockMarkerController (keine Notiz)
+- DoubleJumpController (keine Notiz)
+- DroneFollow (keine Notiz)
+- [[EmoteController]]
+- [[FeedbackController]]
+- FerrisRide (keine Notiz)
+- [[FtueGuideController]]
+- [[GadgetController]]
+- GoalArrows (keine Notiz)
+- GoldScrewController (keine Notiz)
+- HarbourLifeController (keine Notiz)
+- [[HoverboardController]]
+- LanguageController (keine Notiz)
+- [[LightingController]]
+- MagnetFlight (keine Notiz)
+- [[ParkourController]]
+- PetBotController (keine Notiz)
+- PlayFun (keine Notiz)
+- PlaytimeGiftHud (keine Notiz)
+- PopupQueue (keine Notiz)
+- SceneryController (keine Notiz)
+- SeeThroughController (keine Notiz)
+- SettingsController (keine Notiz)
+- SignController (keine Notiz)
+- [[SprintController]]
+- [[TitanRigAnimator]]
+- [[TutorialController]]
+- [[WorldAnimatorController]]
+
+## Fenster und Anzeigen
+- [[ActionFeedHud]]
+- [[ChipStack]]
+- [[ComboBannerHud]]
+- [[ContextOfferHud]]
+- [[CustomizationModal]]
+- [[DailyRewardModal]]
+- [[DroneFusionModal]]
+- [[IndexModal]]
+- [[MainHud]]
+- [[MinimapHud]]
+- [[Overhaul72Hud]]
+- [[QuestAndCodesModal]]
+- [[SeasonPassModal]]
+- [[SettingsModal]]
+- [[ShopModal]]
+- [[SkillTreeModal]]
+- [[TradeModal]]
+- [[UiTheme]]

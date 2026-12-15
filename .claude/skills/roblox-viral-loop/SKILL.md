@@ -11,7 +11,7 @@ Use this skill whenever designing or modifying gameplay loops, progression curve
 - **10-Second Self-Explanatory Start:** A new player joining must understand what to do within **10 seconds** without reading a single wall of text.
 - **Zero empty corridors:** New players must reach their first cut, drop, and cash dopamine hit within **30 seconds**.
 - **Diegetic guidance & Visual Affordances:** Use 3D beams/rings (`FtueGuideController.luau`), glowing targets, and unmistakable interactive shapes/buttons (`OnboardingConfig.FTUE_STEPS`).
-- **Movement = Fun:** Prefer launch pads, catapults, and ziplines between Hub, Deep Pit, and outer zones (`ZoneGameplayService.luau`).
+- **Movement = Fun:** Prefer launch pads, catapults, and ziplines between Hub, Deep Pit, and outer zones (`CatapultService.luau`, `HoverboardService.luau`).
 - **2-Friends & 30-Day Retention Test:** Every social feature should create shared teamwork/competition moments (`SquadLink`, `RaidMilestones`), not just solo players sharing a server. Avoid repetitive dead-ends.
 
 ## 2. Risk-vs.-Reward Extraction & Single Sources of Truth
