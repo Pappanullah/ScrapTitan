@@ -201,13 +201,19 @@ local function _migrateProfile(stored: { [string]: any }?): ProfileData
 	local raw = _decode(stored)
 
 	local data = template
-	if type(raw.cash) == "number" and raw.cash == raw.cash then
-		data.cash = math.max(0, math.floor(raw.cash))
+	-- Phase 10: NaN und unendlich werden wie "fehlt" behandelt, riesige Zahlen gekappt
+	if type(raw.cash) == "number" and raw.cash == raw.cash and raw.cash ~= math.huge then
+		data.cash = math.clamp(math.floor(raw.cash), 0, 1e15)
 	end
 	if type(raw.upgrades) == "table" then
 		for k, v in pairs(raw.upgrades) do
-			if type(k) == "string" and type(v) == "number" then
-				data.upgrades[k] = math.max(1, math.floor(v))
+			if
+				type(k) == "string"
+				and type(v) == "number"
+				and v == v
+				and math.abs(v) ~= math.huge
+			then
+				data.upgrades[k] = math.clamp(math.floor(v), 1, 1000)
 			end
 		end
 	end
@@ -499,6 +505,9 @@ local function _loadViaFallbackDataStore(player: Player): SessionWrapper
 		end,
 	}
 end
+
+-- nur fuer Tests: dieselbe Umwandlung, die beim Laden benutzt wird
+DataService.migrateProfile = _migrateProfile
 
 function DataService.loadForPlayer(player: Player): ProfileData
 	if _sessions[player] then

@@ -34,3 +34,8 @@ Nichts veröffentlicht, nichts gekauft, keine Konten.
 - Spielstände: Wer (nur Testprofile, das Spiel ist nicht veröffentlicht) mehr als Stufe 7 gespeichert hätte, bekommt 320 kg und gilt als MAX; nichts wird gelöscht und `SCHEMA_VERSION` bleibt 6.
 - Stärke, Tempo und Magnet bleiben bei 16 Stufen: Sie wirken weiter (mehr Schaden, schneller, größere Reichweite). Das Geld geht also weiter in drei Dinge statt in vier.
 - Nicht verändert, weil ohne Spielerdaten nur geraten: Spawn-Gewichte der Titanen (52/24/13/7/4), Geld-Faktoren (1,0 bis 5,0), Aufwertungs-Kosten von Stärke/Tempo/Magnet. Messung steht aus (Handy-Test).
+
+## Nachtrag 3: restliche Mängel
+- Laden von Spielständen (Mangel 6 aus Phase 9): `DataService.migrateProfile` ist für Tests sichtbar. Im Spiel (Stufe B/C, Testskript) geladen: nil, leer, Zahl, Text, NaN/unendlich, riesige Zahlen, falsche Typen, alter Stand ohne Zähler, normaler Stand: 9 von 9 ohne Fehler, `schemaVersion` immer 6, gute Werte bleiben (Geld 1234, Stufe 4, 2 Wiedergeburten). Gefunden und behoben: Geld „unendlich“ und Stufen „unendlich/NaN“ kamen durch; jetzt endlich und gekappt (Geld höchstens 1e15, Stufe 1–1000). Dauerhaft geprüft: `/smoketest` hat jetzt `P10_SMOKE_PASS` (37 PASS, 0 FAIL, 0 Fehler). Geändert: `DataService.luau`, `AdminTestService.luau`.
+- Neue Skills (§7): `studio-pruefung`, `fenster-bauen`, `release-pruefung` in `.claude/skills/`.
+- Weiter offen, mit Grund: Warnung zur Kennung 203785492 (dritte Suche über alle Dienste ohne Fund, Studio-Server brach den Lauf ab); Saison-Pass-Stil (Schalter aus, Fenster nirgends erreichbar); Ton und Handy-Bildrate (nur Nutzer-Gerät); Klick im „Mehr“-Menü per simuliertem Mauszeiger (Testwerkzeug, auf Gerät prüfen); Spawn-Gewichte und Geld-Faktoren (Daten fehlen).

@@ -1423,6 +1423,26 @@ function AdminTestService.runCombatLoopSmokeTest(player: Player): boolean
 				assert(type(value) == "number", "DebugCounts " .. key)
 			end
 		end
+		-- Phase 10: leere, kaputte und ueberladene Staende muessen ohne Fehler und ohne Verlust laden
+		for _, stored in ipairs({
+			{},
+			{ cash = 0 / 0 },
+			{ cash = math.huge, upgrades = { CutterPower = 0 / 0 } },
+		}) do
+			local migrated = DataService.migrateProfile(stored :: any)
+			assert(migrated.schemaVersion == 6, "Migration: Schema 6")
+			assert(migrated.cash >= 0 and migrated.cash < math.huge, "Migration: Geld endlich")
+			assert((migrated.upgrades.CutterPower or 1) >= 1, "Migration: Stufe mindestens 1")
+		end
+		local kept = DataService.migrateProfile({
+			cash = 1234,
+			upgrades = { CutterPower = 4 },
+			rebirths = 2,
+		} :: any)
+		assert(
+			kept.cash == 1234 and kept.upgrades.CutterPower == 4 and kept.rebirths == 2,
+			"Migration: Stand bleibt"
+		)
 	end)
 
 	if not ok then
@@ -1467,6 +1487,7 @@ function AdminTestService.runCombatLoopSmokeTest(player: Player): boolean
 	print("O72_SMOKE_PASS")
 	print("O73_SMOKE_PASS")
 	print("O74_SMOKE_PASS")
+	print("P10_SMOKE_PASS")
 	return true
 end
 
