@@ -23,3 +23,8 @@ Nichts veröffentlicht, nichts gekauft, keine Konten.
 2. Ob `DoubleLuck`/„Server 2× Luck“ die Chancen sichtbar machen, ist offen.
 3. Verhalten der Pässe mit `id = 0` nicht geprüft.
 4. Spielertext/Filter nicht geprüft.
+
+## Nachtrag: offene Mängel behoben (Stufe B im Spiel, Studio)
+- Aufnahme-Meldung („+Teil“) steht jetzt oben unter dem Titan-Balken statt über den Füßen (`MainHud`, nur der kleine „+“-Hinweis). Gesehen beim Schnitt: „+Solar Aegis Shield“ oben, Figur frei.
+- Titan-Größe nach Stufe: Krake 1,6× (wie vorher), MK-II 1,4×, MK-III 1,6×, MK-IV 1,8×, MK-V 2,0× (vorher alle Roboter 1,0×). Gemessen: Breite 49 / 46 / 54 / 82, Füße bei Höhe −0,4 bis 0,35 (Boden 0,75). Schnitt am skalierten Titan geht (HP 100 → 95 %, 19 kg, Serie x9). Aus der Bodenhöhe sind 19 von 20 Teilen erreichbar (nur die Krone von MK-III bis MK-V braucht Sprung oder Katapult). `/smoketest` 36 PASS, 0 Fehler.
+- Nicht behoben, mit Grund: Tasche-Stufen 8–16 (Balance-Entscheidung, braucht Spielerdaten), Warnung zur Kennung 203785492 (Quelle nicht auffindbar), Test für `_migrateProfile` (nur im Spiel möglich), Saison-Pass-Stil (Schalter aus). „Buy now: Power“ ist kein Fehler: so heißt die Karte, wenn man sich die Aufwertung leisten kann.

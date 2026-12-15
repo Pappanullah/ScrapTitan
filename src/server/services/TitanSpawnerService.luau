@@ -731,6 +731,8 @@ local STAGE_COUNT = 5
 local _stage = 1
 
 local TITAN_SCALE = 1.6
+-- Phase 10: je hoeher die Stufe, desto groesser; die Krake bleibt bei TITAN_SCALE
+local ROBOT_SCALE_BY_TIER: { [number]: number } = { 1.4, 1.4, 1.6, 1.8, 2.0 }
 -- jeder dritte Titan ist golden: doppeltes Geld, etwas zaeher
 local GOLDEN_EVERY = 3
 local GOLD = Color3.fromRGB(222, 164, 34)
@@ -1392,7 +1394,7 @@ function TitanSpawnerService.spawnTitan(
 	local primary = model.PrimaryPart
 	model.PrimaryPart = nil
 	model.WorldPivot = CFrame.new(origin + dropOffset)
-	model:ScaleTo(if isKrake then TITAN_SCALE else 1)
+	model:ScaleTo(if isKrake then TITAN_SCALE else (ROBOT_SCALE_BY_TIER[classDef.tier] or 1.4))
 	model.PrimaryPart = primary
 
 	-- Dramatische Abwurf-/Einschlag-Sequenz (1.0s)

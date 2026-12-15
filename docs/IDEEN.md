@@ -3,9 +3,9 @@
 Niemand hat sie verlangt. Sortiert nach Wirkung (W: 1–5) und Aufwand (A: 1 = Stunden, 3 = Tage, 5 = Wochen). Nichts hier ist gebaut, außer wo „GEBAUT“ steht. Alle Ideen sind fair gedacht: kein Druck, keine Tricks gegen Kinder, kein Zwang zum Kaufen.
 
 ## Hohe Wirkung, kleiner Aufwand (zuerst bauen)
-1. Titan-Körper unterschiedlich groß (MK-II 1,15×, MK-V 1,7×) – W5 A3 (Animation und Treffer prüfen)
+1. Titan-Körper unterschiedlich groß (Roboter 1,4× bis 2,0×) – W5 A3 – **GEBAUT (Phase 10, `TitanSpawnerService`)**
 2. Beim Titan-Auftritt kurzer Kamera-Schwenk mit Namensschild und Seltenheit – W4 A2
-3. Aufnahme-Meldung über der Figur an den Rand verschieben (Mangel aus Phase 7) – W4 A1
+3. Aufnahme-Meldung über der Figur an den Rand verschieben (Mangel aus Phase 7) – W4 A1 – **GEBAUT (Phase 10, `MainHud`)**
 4. Kleines Welt-Teil vor der Kamera wird durchsichtig – W4 A1 – **GEBAUT (Phase 10, `SeeThroughController`)**
 5. „Seltener Titan kommt!“-Ansage 10 s vorher, mit Richtungspfeil – W4 A2
 6. Erster Verkauf: Münzen fliegen sichtbar zur Geldanzeige – W4 A2
@@ -113,4 +113,4 @@ Niemand hat sie verlangt. Sortiert nach Wirkung (W: 1–5) und Aufwand (A: 1 = S
 
 ## Die 10 stärksten (nach Wirkung ÷ Aufwand)
 Nr. 72, 71, 10, 3, 4, 13, 14, 8, 79, 41.
-Gebaut in Phase 10: Nr. 4. Der Rest ist nicht gebaut, weil jede dieser Ideen ein Gerätetest oder eine Messung auf deinem Handy braucht, die ich nicht belegen kann.
+Gebaut in Phase 10: Nr. 1, 3 und 4. Der Rest ist nicht gebaut, weil jede dieser Ideen ein Gerätetest oder eine Messung auf deinem Handy braucht, die ich nicht belegen kann.

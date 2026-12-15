@@ -4880,6 +4880,10 @@ function MainHud.init(
 			toastLbl.Position =
 				UDim2.new(0.5, half, 0, tray.AbsolutePosition.Y / uiScale.Scale - 40)
 		end
+		-- Phase 10: "+Teil" steht oben unter dem Titan-Balken, nicht ueber den Fuessen der Figur
+		if pickup then
+			toastLbl.Position = UDim2.new(0.5, half, 0, 62)
+		end
 		toastLbl.Visible = true
 		-- geht erst danach ein Fenster auf, rueckt die Meldung nach oben statt darauf zu liegen
 		task.spawn(function()
