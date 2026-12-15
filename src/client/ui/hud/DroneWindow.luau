@@ -17,24 +17,28 @@ local DroneWindow = {}
 local DRONES = {
 	{
 		name = "Sammler",
+		glyph = "⚙",
 		effect = "Größerer Magnet",
 		cost = 0,
 		color = UiTheme.COLORS.ACCENT_CYAN,
 	},
 	{
 		name = "Laser",
+		glyph = "◆",
 		effect = "Du schneidest schneller",
 		cost = 750,
 		color = UiTheme.COLORS.ACCENT_AMBER,
 	},
 	{
 		name = "Glück",
+		glyph = "◈",
 		effect = "Mehr seltene Teile",
 		cost = 3500,
 		color = UiTheme.COLORS.ACCENT_MAGENTA,
 	},
 	{
 		name = "Gold",
+		glyph = "★",
 		effect = "Am schnellsten, viel Glück",
 		cost = 12000,
 		color = UiTheme.COLORS.ACCENT_GOLD,
@@ -62,7 +66,7 @@ function DroneWindow.create(parent: Instance)
 		local head = WindowKit.box(card, drone.color)
 		head.Position = UDim2.fromOffset(8, 8)
 		head.Size = UDim2.new(1, -16, 0, 96)
-		WindowKit.label(head, "◆", 56, 6, 60)
+		WindowKit.label(head, drone.glyph, 56, 6, 60)
 		WindowKit.label(head, drone.name, 24, 62, 30).TextStrokeTransparency = 0.2
 		WindowKit.label(card, drone.effect, 18, 118, 66)
 
@@ -94,7 +98,7 @@ function DroneWindow.create(parent: Instance)
 			else
 				card.state.Text = if index == tier
 					then "✓ AKTIV"
-					elseif index < tier then "✓"
+					elseif index < tier then "✓ ERLEDIGT"
 					else "■ später"
 			end
 		end

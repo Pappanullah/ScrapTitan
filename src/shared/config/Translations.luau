@@ -171,6 +171,7 @@ Translations.EXACT = {
 	["Bereit zum Drehen!"] = "Ready to spin!",
 	["Taktisches Dock-Design & Kran-Finish"] = "Dock design & crane paint",
 	["✓ AKTIV"] = "✓ ACTIVE",
+	["✓ ERLEDIGT"] = "✓ DONE",
 	["⇄ AUSRÜSTEN"] = "⇄ EQUIP",
 	["★ AUSRÜSTEN"] = "★ EQUIP",
 	["Komm jeden Tag (UTC) zurück für stärkere Belohnungen & den exklusiven Tag-7-Kern!"] = "Come back every day (UTC) for better rewards & the day 7 core!",
