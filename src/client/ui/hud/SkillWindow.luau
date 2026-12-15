@@ -83,12 +83,24 @@ function SkillWindow.create(parent: Instance)
 
 	local rebirthPage = pages[4]
 	local rank = WindowKit.label(rebirthPage, "", 22, 0, 26)
-	WindowKit.label(rebirthPage, "35% mehr Geld für immer + 2 Punkte", 20, 28, 26).TextColor3 =
+	WindowKit.label(
+		rebirthPage,
+		"35% mehr Geld für immer + 2 Punkte",
+		20,
+		UiTheme.phoneSize(28, 24),
+		26
+	).TextColor3 =
 		UiTheme.COLORS.ACCENT_SUCCESS
-	WindowKit.label(rebirthPage, "Dein Geld und deine Upgrades fangen neu an.", 17, 54, 24)
+	WindowKit.label(
+		rebirthPage,
+		"Dein Geld und deine Upgrades fangen neu an.",
+		UiTheme.phoneSize(17, 18),
+		UiTheme.phoneSize(54, 48),
+		24
+	)
 	local rebirth = WindowKit.button(rebirthPage, "", UiTheme.COLORS.ACCENT_MAGENTA)
-	rebirth.Position = UDim2.new(0.2, 0, 0, 84)
-	rebirth.Size = UDim2.new(0.6, 0, 0, 56)
+	rebirth.Position = UDim2.new(0.2, 0, 0, UiTheme.phoneSize(84, 76))
+	rebirth.Size = UDim2.new(0.6, 0, 0, UiTheme.phoneSize(56, 44))
 	WindowKit.confirmClick(rebirth, function()
 		Remotes.get("RequestRebirth"):FireServer()
 	end)
@@ -97,9 +109,9 @@ function SkillWindow.create(parent: Instance)
 		string.format("Talente zurück $%d", SkillTreeConfig.RESPEC_COST),
 		UiTheme.COLORS.BG_ELEVATED
 	)
-	respec.Position = UDim2.new(0.2, 0, 0, 148)
-	respec.Size = UDim2.new(0.6, 0, 0, 48)
-	respec.TextSize = 17
+	respec.Position = UDim2.new(0.2, 0, 0, UiTheme.phoneSize(148, 126))
+	respec.Size = UDim2.new(0.6, 0, 0, UiTheme.phoneSize(48, 40))
+	respec.TextSize = UiTheme.phoneSize(17, 20)
 	WindowKit.confirmClick(respec, function()
 		Remotes.get("RespecSkills"):FireServer()
 	end)
