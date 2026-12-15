@@ -17,6 +17,7 @@ local BossPhaseConfig = require(Shared:WaitForChild("config"):WaitForChild("Boss
 local CoopEventConfig = require(Shared:WaitForChild("config"):WaitForChild("CoopEventConfig"))
 local DailyRewardConfig = require(Shared:WaitForChild("config"):WaitForChild("DailyRewardConfig"))
 local EconomyConfig = require(Shared:WaitForChild("config"):WaitForChild("EconomyConfig"))
+local GadgetConfig = require(Shared:WaitForChild("config"):WaitForChild("GadgetConfig"))
 local GameInfo = require(Shared:WaitForChild("config"):WaitForChild("GameInfo"))
 local Monetization = require(Shared:WaitForChild("config"):WaitForChild("Monetization"))
 local OnboardingConfig = require(Shared:WaitForChild("config"):WaitForChild("OnboardingConfig"))
@@ -130,6 +131,47 @@ local function _handleCommand(player: Player, rawMsg: string): ()
 			string.format("QA: +$%d Cash hinzugefügt!", amount),
 			Color3.fromRGB(110, 255, 145)
 		)
+	elseif cmd == "/givepoints" then
+		-- nur fuers Pruefen: Talentpunkte, damit Kauf und Wirkung im Spiel gesehen werden koennen
+		local amount = math.clamp(math.floor(tonumber(arg) or 3), 1, 20)
+		PlayerDataService.addSkillPoints(player, amount)
+		PlayerDataService.sync(player)
+		PlayerDataService.sendToast(
+			player,
+			string.format("QA: +%d Talent-Punkte!", amount),
+			Color3.fromRGB(255, 215, 70)
+		)
+	elseif cmd == "/setquest" then
+		-- nur fuers Pruefen: /setquest <aufgabe> <stand> setzt den Fortschritt und macht sie wieder abholbar
+		local questId = parts[2]
+		local progress = math.max(0, math.floor(tonumber(parts[3]) or 0))
+		local session = PlayerDataService.ensureSession(player)
+		local matched: string? = nil
+		for id in GadgetConfig.QUESTS do
+			if string.lower(id) == questId then
+				matched = id
+			end
+		end
+		if matched then
+			session.profile.questProgress[matched :: any] = progress
+			session.profile.questClaimed[matched :: any] = nil
+			PlayerDataService.sync(player)
+			PlayerDataService.sendToast(
+				player,
+				string.format("QA: %s auf %d gesetzt", matched, progress),
+				Color3.fromRGB(110, 255, 145)
+			)
+		else
+			local ids = {}
+			for id in GadgetConfig.QUESTS do
+				table.insert(ids, id)
+			end
+			PlayerDataService.sendToast(
+				player,
+				"QA: Aufgaben: " .. table.concat(ids, ", "),
+				Color3.fromRGB(255, 195, 85)
+			)
+		end
 	elseif cmd == "/givecore" then
 		local session = PlayerDataService.ensureSession(player)
 		local coreType = arg or "abyssal"
