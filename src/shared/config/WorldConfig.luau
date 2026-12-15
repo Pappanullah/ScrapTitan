@@ -40,6 +40,10 @@ export type ZoneDef = {
 	mood: string,
 	accent: Color3,
 	access: ZoneAccess,
+	-- Wie viele besiegte Titanen (profile.titanCount) der Zugang verlangt, solange es keine Spielerstufe gibt
+	needTitans: number,
+	-- Mitte der Insel (nur Zonen, die als eigene Insel gebaut sind)
+	center: Vector3?,
 	links: { ZoneLink },
 	-- Spielzeit in Stunden (aktiv, ohne Bezahlen), bis ein Durchschnittsspieler hier ankommt
 	targetHoursToReach: number,
@@ -71,6 +75,7 @@ local ZONE_LIST: { ZoneDef } = {
 		mood = "freundlich, bunt, Spielplatz-Gefuehl",
 		accent = Color3.fromRGB(255, 176, 32),
 		access = { kind = "none", minLevel = 1 },
+		needTitans = 0,
 		links = {
 			{ to = "GearDesert", travel = "boat" },
 			{ to = "AcidSwamp", travel = "walk" },
@@ -104,6 +109,8 @@ local ZONE_LIST: { ZoneDef } = {
 		mood = "heiss, Sandstuerme, Uhrwerk",
 		accent = Color3.fromRGB(240, 190, 90),
 		access = { kind = "boss", minLevel = 5, requires = "Boss_RustKraken" },
+		needTitans = 4,
+		center = Vector3.new(450, 0.75, 260),
 		links = {
 			{ to = "Harbor", travel = "boat" },
 			{ to = "AcidSwamp", travel = "train" },
@@ -138,6 +145,8 @@ local ZONE_LIST: { ZoneDef } = {
 		mood = "giftgruen, Nebel, blubbernd",
 		accent = Color3.fromRGB(110, 220, 70),
 		access = { kind = "level", minLevel = 8 },
+		needTitans = 7,
+		center = Vector3.new(0, 0.75, 520),
 		links = {
 			{ to = "Harbor", travel = "walk" },
 			{ to = "GearDesert", travel = "train" },
@@ -172,6 +181,7 @@ local ZONE_LIST: { ZoneDef } = {
 		mood = "blau, rutschig, funkelnd",
 		accent = Color3.fromRGB(120, 200, 255),
 		access = { kind = "boss", minLevel = 12, requires = "Boss_BogMother" },
+		needTitans = 99,
 		links = {
 			{ to = "AcidSwamp", travel = "zipline" },
 			{ to = "SkyArchipelago", travel = "airship" },
@@ -205,6 +215,7 @@ local ZONE_LIST: { ZoneDef } = {
 		mood = "rot, Rauch, Funken",
 		accent = Color3.fromRGB(255, 90, 40),
 		access = { kind = "item", minLevel = 15, requires = "HeatShield" },
+		needTitans = 99,
 		links = {
 			{ to = "GearDesert", travel = "tunnel" },
 			{ to = "NeonRuins", travel = "train" },
@@ -238,6 +249,7 @@ local ZONE_LIST: { ZoneDef } = {
 		mood = "Wolken, Bruecken, Ballons",
 		accent = Color3.fromRGB(150, 210, 255),
 		access = { kind = "level", minLevel = 20 },
+		needTitans = 99,
 		links = {
 			{ to = "IceFactory", travel = "airship" },
 			{ to = "AbyssWreck", travel = "catapult" },
@@ -272,6 +284,7 @@ local ZONE_LIST: { ZoneDef } = {
 		mood = "dunkel, Leuchtwesen, Druck",
 		accent = Color3.fromRGB(40, 190, 200),
 		access = { kind = "item", minLevel = 25, requires = "DiveSuit" },
+		needTitans = 99,
 		links = {
 			{ to = "SkyArchipelago", travel = "catapult" },
 			{ to = "ReactorCore", travel = "tunnel" },
@@ -305,6 +318,7 @@ local ZONE_LIST: { ZoneDef } = {
 		mood = "Neonlicht, Hacker-Roboter, Regen",
 		accent = Color3.fromRGB(255, 70, 200),
 		access = { kind = "quest", minLevel = 30, requires = "Quest_NeonKey" },
+		needTitans = 99,
 		links = {
 			{ to = "LavaForge", travel = "train" },
 			{ to = "SkyArchipelago", travel = "zipline" },
@@ -339,6 +353,7 @@ local ZONE_LIST: { ZoneDef } = {
 		mood = "gluehend, bedrohlich, gross",
 		accent = Color3.fromRGB(255, 220, 60),
 		access = { kind = "boss", minLevel = 40, requires = "Boss_GridWarden" },
+		needTitans = 99,
 		links = {
 			{ to = "AbyssWreck", travel = "tunnel" },
 			{ to = "NeonRuins", travel = "tunnel" },
@@ -372,6 +387,7 @@ local ZONE_LIST: { ZoneDef } = {
 		mood = "ueberraschend, jedes Mal anders",
 		accent = Color3.fromRGB(190, 120, 255),
 		access = { kind = "quest", minLevel = 15, requires = "Quest_TreasureMap" },
+		needTitans = 99,
 		links = {
 			{ to = "Harbor", travel = "boat" },
 		},

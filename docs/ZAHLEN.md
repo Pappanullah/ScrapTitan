@@ -5,8 +5,8 @@ wenn diese Datei nicht mehr zum Code passt.
 
 | Was | Wert |
 |---|---|
-| Luau-Dateien in `src/` | 213 |
-| Zeilen in `src/` | 93628 |
+| Luau-Dateien in `src/` | 215 |
+| Zeilen in `src/` | 94260 |
 | Lune-Checks in `tests/run_all.luau` | 29 |
 | Remote-Namen | 85 |
 | 3D-Modelle (`FbxAssetIds`) | 164 |
@@ -17,16 +17,16 @@ wenn diese Datei nicht mehr zum Code passt.
 |---|---|---|
 | `src/client/controllers` | 41 | 26632 |
 | `src/client/init` | 1 | 104 |
-| `src/client/ui` | 32 | 14619 |
-| `src/server/init` | 1 | 207 |
-| `src/server/services` | 78 | 39504 |
-| `src/server/world` | 22 | 6078 |
-| `src/shared/config` | 34 | 5733 |
+| `src/client/ui` | 32 | 14624 |
+| `src/server/init` | 1 | 209 |
+| `src/server/services` | 79 | 39704 |
+| `src/server/world` | 23 | 6485 |
+| `src/shared/config` | 34 | 5751 |
 | `src/shared/network` | 1 | 623 |
 | `src/shared/utils` | 3 | 128 |
 
 ## Server-Services
-AchievementService, AdminTestService, AirshipDropService, AnalyticsService, ArtDirectionService, AssetHydratorService, BadgeAwardService, BonusCoinService, BossRushService, BountyService, CarryService, CatapultService, CompanionDroneService, ContextOfferService, CoopExtractionService, CoreCarrierService, CraftingService, CrewService, CutRulesService, DailyRewardService, DataService, DevConsoleService, DockDefenseService, DockService, DockSkinService, DockTrophyService, DockVisualProgressionService, DroneFusionService, DuoChallengeService, EmoteService, ExoCutterVisualService, ExoVisualService, ExtractionRiskService, FinisherChainService, FoundryService, GadgetService, GoldScrewService, HarbourCrabService, HarbourService, HoverboardService, LeaderboardService, MagnetService, MonetizationService, MutationMasteryService, PbrMaterialService, PlayerDataService, PlayerSettingsService, PlaytimeGiftService, QuestRotation, QuestService, RaidRewardService, RebirthService, RelicService, SalvageService, ScrapOutfitService, ScrapRainService, ScrapSprinterService, SeasonPassService, SecurityAudit, ServerBountyService, SkillTreeService, SupplyDropService, TeamGoalService, TitanBossAttackService, TitanCannonService, TitanShieldService, TitanSpawnerService, TitanVisuals, TitanWindowService, ToolVisualService, TradeService, TutorialService, UpgradeService, WeatherService, WorldBuilderService, WorldEventService, WorldHazardBoundaryService, WorldPerfAuditService
+AchievementService, AdminTestService, AirshipDropService, AnalyticsService, ArtDirectionService, AssetHydratorService, BadgeAwardService, BonusCoinService, BossRushService, BountyService, CarryService, CatapultService, CompanionDroneService, ContextOfferService, CoopExtractionService, CoreCarrierService, CraftingService, CrewService, CutRulesService, DailyRewardService, DataService, DevConsoleService, DockDefenseService, DockService, DockSkinService, DockTrophyService, DockVisualProgressionService, DroneFusionService, DuoChallengeService, EmoteService, ExoCutterVisualService, ExoVisualService, ExtractionRiskService, FinisherChainService, FoundryService, GadgetService, GoldScrewService, HarbourCrabService, HarbourService, HoverboardService, LeaderboardService, MagnetService, MonetizationService, MutationMasteryService, PbrMaterialService, PlayerDataService, PlayerSettingsService, PlaytimeGiftService, QuestRotation, QuestService, RaidRewardService, RebirthService, RelicService, SalvageService, ScrapOutfitService, ScrapRainService, ScrapSprinterService, SeasonPassService, SecurityAudit, ServerBountyService, SkillTreeService, SupplyDropService, TeamGoalService, TitanBossAttackService, TitanCannonService, TitanShieldService, TitanSpawnerService, TitanVisuals, TitanWindowService, ToolVisualService, TradeService, TutorialService, UpgradeService, WeatherService, WorldBuilderService, WorldEventService, WorldHazardBoundaryService, WorldPerfAuditService, ZoneTravelService
 
 ## Client-Controller
 AirshipController, AnimationController, AnnounceBanner, AudioEngineController, BazaarHubAnimator, BossCinematicController, CombatVfxController, CutFeelController, CutFeelV2, CutterController, CutterVfxController, DetachBurst, DevConsoleController, DockMarkerController, DoubleJumpController, DroneFollow, EmoteController, FeedbackController, FerrisRide, FtueGuideController, GadgetController, GoalArrows, GoldScrewController, HarbourLifeController, HoverboardController, LanguageController, LightingController, MagnetFlight, ParkourController, PetBotController, PlayFun, PlaytimeGiftHud, PopupQueue, SceneryController, SeeThroughController, SettingsController, SignController, SprintController, TitanRigAnimator, TutorialController, WorldAnimatorController

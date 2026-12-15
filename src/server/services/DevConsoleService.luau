@@ -19,6 +19,7 @@ local CarryService = require(script.Parent:WaitForChild("CarryService"))
 local TitanBossAttackService = require(script.Parent:WaitForChild("TitanBossAttackService"))
 local TitanSpawnerService = require(script.Parent:WaitForChild("TitanSpawnerService"))
 local WorldEventService = require(script.Parent:WaitForChild("WorldEventService"))
+local ZoneTravelService = require(script.Parent:WaitForChild("ZoneTravelService"))
 local PlayerDataService = require(script.Parent:WaitForChild("PlayerDataService"))
 local SecurityAudit = require(script.Parent:WaitForChild("SecurityAudit"))
 
@@ -509,10 +510,31 @@ _def("teleport", true, false, function(player, params)
 		end
 	end
 	if not position then
+		local zone = if key == "wueste"
+			then "GearDesert"
+			elseif key == "suempfe" then "AcidSwamp"
+			else nil
+		local layout = if zone then ZoneTravelService.getLayout(zone) else nil
+		if layout then
+			position = layout.areaArrival
+		end
+	end
+	if not position then
 		return false, "Unbekannter Ort"
 	end
 	character:PivotTo(CFrame.new(position))
 	return true, "Teleport nach " .. key
+end)
+
+_def("titans_set", true, true, function(player, params)
+	local n = _num(params, "n", 0, 100)
+	if not n then
+		return false, "Zahl von 0 bis 100"
+	end
+	local session = PlayerDataService.ensureSession(player)
+	session.profile.titanCount = math.floor(n)
+	PlayerDataService.sync(player)
+	return true, string.format("Besiegte Titanen: %d", session.profile.titanCount)
 end)
 
 _def("god", true, false, function(player, params)

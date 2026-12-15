@@ -236,6 +236,9 @@ function DevConsoleWindow.create(parent: Instance, api: Api): Handle
 	_inputRow(profile, "Neustarts", "0", {
 		{ text = "setzen (0-10)", action = "rebirth_set", param = "n" },
 	}, api)
+	_inputRow(profile, "Besiegte Titanen", "0", {
+		{ text = "setzen (0-100)", action = "titans_set", param = "n" },
+	}, api)
 	_buttonRow(profile, {
 		{ text = "Alle Talente an", action = "skills_all", color = COLORS.ACCENT_SUCCESS },
 		{ text = "Alle Talente aus", action = "skills_none", color = COLORS.ACCENT_DANGER },
@@ -366,6 +369,8 @@ function DevConsoleWindow.create(parent: Instance, api: Api): Handle
 		{ text = "Schmiede", action = "teleport", params = { to = "smithy" } },
 		{ text = "Katapult", action = "teleport", params = { to = "catapult" } },
 		{ text = "Drohnen-Schm.", action = "teleport", params = { to = "forge" } },
+		{ text = "Wueste", action = "teleport", params = { to = "wueste" } },
+		{ text = "Suempfe", action = "teleport", params = { to = "suempfe" } },
 	}, api)
 	do
 		local row1 = _row(world)
