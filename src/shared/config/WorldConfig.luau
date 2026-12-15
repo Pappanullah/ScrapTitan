@@ -122,7 +122,7 @@ local ZONE_LIST: { ZoneDef } = {
 		markId = "GearMark",
 		bossId = "Boss_ClockworkSphinx",
 		titans = { "MK2_UhrwerkEngel" },
-		enemyIds = { "SandSkitter", "CogBeetle", "SpringJumper", "DustDevilBot" },
+		enemyIds = { "SandSkitter", "CogBeetle", "SpringJumper", "DustDevilBot", "ClockMender" },
 		weather = { "Clear", "Sandstorm", "HeatWave" },
 		wildlife = {
 			"SandSkitter",
@@ -158,7 +158,7 @@ local ZONE_LIST: { ZoneDef } = {
 		markId = "SwampMark",
 		bossId = "Boss_BogMother",
 		titans = { "MK2_UhrwerkEngel", "MK3_AbyssalColossus" },
-		enemyIds = { "SludgeCrawler", "AcidSpitter", "BogLurker", "ToxicBloom" },
+		enemyIds = { "SludgeCrawler", "AcidSpitter", "BogLurker", "ToxicBloom", "MudThief" },
 		weather = { "Fog", "AcidRain", "Clear" },
 		wildlife = {
 			"SludgeCrawler",

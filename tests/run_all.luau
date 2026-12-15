@@ -1853,6 +1853,79 @@ do
 	end
 end
 
+-- 31. Gegner: mindestens 10 Arten, jede mit Beute, Warnzeit, Schaden im Rahmen, Verhalten bekannt
+do
+	local checkName = "31. EnemyConfig: 10 Arten, Beute, Warnzeit, Schaden <= 20, Zonen abgedeckt"
+	local src = fs.readFile("src/shared/config/EnemyConfig.luau")
+	local worldSrc = fs.readFile("src/shared/config/WorldConfig.luau")
+	local service = fs.readFile("src/server/services/EnemyService.luau")
+	local salvage = fs.readFile("src/server/services/SalvageService.luau")
+	local problems: { string } = {}
+	local known = {
+		chaser = true,
+		tank = true,
+		swarm = true,
+		jumper = true,
+		charger = true,
+		spitter = true,
+		lurker = true,
+		bloom = true,
+		mender = true,
+		thief = true,
+	}
+	local ids: { [string]: boolean } = {}
+	local count = 0
+	for block in string.gmatch(src, "\n\t%{\n\t\tid = (.-)\n\t%},") do
+		local id = string.match(block, '^"(%w+)"')
+		if id then
+			ids[id] = true
+			count += 1
+			local behavior = string.match(block, 'behavior = "(%w+)"')
+			if not behavior or not known[behavior] then
+				table.insert(problems, id .. ": Verhalten unbekannt")
+			end
+			local damage = tonumber(string.match(block, "damage = (%d+)"))
+			local windup = tonumber(string.match(block, "windup = ([%d%.]+)"))
+			local hp = tonumber(string.match(block, "hp = (%d+)"))
+			local loot = tonumber(string.match(block, "lootValue = (%d+)"))
+			if not damage or damage > 20 then
+				table.insert(problems, id .. ": Schaden fehlt oder > 20")
+			end
+			if not windup or windup < 0.4 then
+				table.insert(problems, id .. ": Warnzeit zu kurz")
+			end
+			if not hp or hp <= 0 or not loot or loot <= 0 then
+				table.insert(problems, id .. ": Leben oder Beute fehlt")
+			end
+			if not string.find(block, 'weakness = "', 1, true) then
+				table.insert(problems, id .. ": Schwaeche fehlt")
+			end
+		end
+	end
+	if count < 10 then
+		table.insert(problems, "weniger als 10 Arten: " .. count)
+	end
+	for _, zoneId in { "GearDesert", "AcidSwamp" } do
+		local list = string.match(worldSrc, 'id = "' .. zoneId .. '".-enemyIds = %{(.-)%}') or ""
+		for enemy in string.gmatch(list, '"(%w+)"') do
+			if not ids[enemy] then
+				table.insert(problems, zoneId .. " nennt unbekannten Gegner " .. enemy)
+			end
+		end
+	end
+	if not string.find(service, "math.min(amount, MAX_DAMAGE)", 1, true) then
+		table.insert(problems, "Schaden-Deckel fehlt")
+	end
+	if not string.find(salvage, 'GetAttribute("IsZoneEnemy")', 1, true) then
+		table.insert(problems, "SalvageService leitet Treffer nicht weiter")
+	end
+	if #problems > 0 then
+		recordFail(checkName, table.concat(problems, " | "))
+	else
+		recordPass(checkName, count .. " Arten, alle mit Beute, Warnzeit, Schwaeche und Verhalten")
+	end
+end
+
 stdio.write(string.format("\nSummary:%d passed, %d failed\n", passed, failed))
 if failed > 0 then
 	process.exit(1)

@@ -20,6 +20,8 @@ local TitanBossAttackService = require(script.Parent:WaitForChild("TitanBossAtta
 local TitanSpawnerService = require(script.Parent:WaitForChild("TitanSpawnerService"))
 local WorldEventService = require(script.Parent:WaitForChild("WorldEventService"))
 local ZoneTravelService = require(script.Parent:WaitForChild("ZoneTravelService"))
+local EnemyService = require(script.Parent:WaitForChild("EnemyService"))
+local EnemyConfig = require(Shared:WaitForChild("config"):WaitForChild("EnemyConfig"))
 local PlayerDataService = require(script.Parent:WaitForChild("PlayerDataService"))
 local SecurityAudit = require(script.Parent:WaitForChild("SecurityAudit"))
 
@@ -535,6 +537,30 @@ _def("titans_set", true, true, function(player, params)
 	session.profile.titanCount = math.floor(n)
 	PlayerDataService.sync(player)
 	return true, string.format("Besiegte Titanen: %d", session.profile.titanCount)
+end)
+
+_def("enemy_spawn", true, false, function(player, params)
+	local id = params.id
+	local character = player.Character
+	local root = character and character:FindFirstChild("HumanoidRootPart")
+	if
+		type(id) ~= "string"
+		or not EnemyConfig.BY_ID[id]
+		or not root
+		or not root:IsA("BasePart")
+	then
+		return false, "Unbekannte Art oder keine Figur"
+	end
+	local ahead = root.CFrame.LookVector * 14
+	EnemyService.spawnTest(
+		id,
+		Vector3.new(root.Position.X + ahead.X, 0.75, root.Position.Z + ahead.Z)
+	)
+	return true, "Gegner erschienen: " .. id
+end)
+
+_def("enemy_clear", true, false, function()
+	return true, string.format("%d Test-Gegner entfernt", EnemyService.clearTest())
 end)
 
 _def("god", true, false, function(player, params)

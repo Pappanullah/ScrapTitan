@@ -68,6 +68,7 @@ local function _isValidTarget(part: Instance?): boolean
 		part:GetAttribute("IsBreakGroup") == true
 		or part:GetAttribute("IsHarbourBoss") == true
 		or part:GetAttribute("IsSprinter") == true
+		or part:GetAttribute("IsZoneEnemy") == true
 		or part:GetAttribute("IsShieldPylon") == true
 	then
 		return true
@@ -86,6 +87,7 @@ local TARGET_CONTAINERS = {
 	"TitanShieldPylons",
 	"HarbourBoss",
 	"ScrapSprinter",
+	"ZoneEnemies",
 }
 
 local function _refreshCandidates(): ()

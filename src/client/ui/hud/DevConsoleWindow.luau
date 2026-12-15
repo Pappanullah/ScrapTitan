@@ -4,6 +4,12 @@
 
 local UiTheme = require(script.Parent.Parent:WaitForChild("UiTheme"))
 local WindowKit = require(script.Parent:WaitForChild("WindowKit"))
+local EnemyConfig = require(
+	game:GetService("ReplicatedStorage")
+		:WaitForChild("Shared")
+		:WaitForChild("config")
+		:WaitForChild("EnemyConfig")
+)
 
 local DevConsoleWindow = {}
 
@@ -362,6 +368,25 @@ function DevConsoleWindow.create(parent: Instance, api: Api): Handle
 		{ text = "Bogen", action = "boss_telegraph", params = { kind = "OrbitalArcBarrage" } },
 		{ text = "Kern-Puls", action = "boss_telegraph", params = { kind = "AbyssalCorePulse" } },
 	}, api)
+	_heading(world, "Gegner (Test, 14 Studs vor dir)")
+	do
+		local entries = {}
+		for _, def in EnemyConfig.LIST do
+			table.insert(
+				entries,
+				{ text = def.name, action = "enemy_spawn", params = { id = def.id } }
+			)
+			if #entries == 4 then
+				_buttonRow(world, entries, api)
+				entries = {}
+			end
+		end
+		table.insert(
+			entries,
+			{ text = "Alle weg", action = "enemy_clear", color = COLORS.ACCENT_DANGER }
+		)
+		_buttonRow(world, entries, api)
+	end
 	_heading(world, "Hinbeamen")
 	_buttonRow(world, {
 		{ text = "Dock", action = "teleport", params = { to = "dock" } },
