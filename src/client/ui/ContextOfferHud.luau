@@ -60,11 +60,13 @@ local function _resolveProductId(kind: string?, key: string?): number
 end
 
 local function _initOfferCard(screenGui: ScreenGui, trove: Trove.Trove): ()
+	-- Handy: groessere Schrift und Knoepfe, schmal genug, um zwischen SHOP-Knopf links und Schneide-Knopf rechts zu bleiben
+	local small = UiTheme.isSmallScreen()
 	local card = Instance.new("Frame")
 	card.Name = "ContextOfferCard"
 	card.AnchorPoint = Vector2.new(0.5, 1)
-	card.Position = UDim2.new(0.5, 0, 1, -150)
-	card.Size = UDim2.fromOffset(340, 62)
+	card.Position = UDim2.new(0.5, if small then -10 else 0, 1, -150)
+	card.Size = if small then UDim2.fromOffset(310, 80) else UDim2.fromOffset(340, 62)
 	card.BackgroundColor3 = UiTheme.COLORS.BG_GLASS
 	card.BackgroundTransparency = 0.05
 	card.Visible = false
@@ -81,19 +83,19 @@ local function _initOfferCard(screenGui: ScreenGui, trove: Trove.Trove): ()
 		card,
 		"Title",
 		UDim2.fromOffset(10, 6),
-		UDim2.new(1, -120, 0, 24),
+		UDim2.new(1, if small then -170 else -120, 0, if small then 28 else 24),
 		Enum.Font.GothamBlack,
-		13,
+		if small then 17 else 13,
 		UiTheme.COLORS.ACCENT_AMBER,
 		41
 	)
 	local sub = _makeLabel(
 		card,
 		"Sub",
-		UDim2.fromOffset(10, 32),
-		UDim2.new(1, -120, 0, 20),
+		UDim2.fromOffset(10, if small then 40 else 32),
+		UDim2.new(1, if small then -170 else -120, 0, if small then 28 else 20),
 		Enum.Font.GothamBold,
-		11,
+		if small then 14 else 11,
 		UiTheme.COLORS.TEXT_DIM,
 		41
 	)
@@ -104,21 +106,21 @@ local function _initOfferCard(screenGui: ScreenGui, trove: Trove.Trove): ()
 		"ANSEHEN",
 		UiTheme.COLORS.ACCENT_AMBER,
 		UiTheme.COLORS.BG_VOID,
-		UDim2.fromOffset(88, 34),
+		if small then UDim2.fromOffset(108, 44) else UDim2.fromOffset(88, 34),
 		UiTheme.COLORS.ACCENT_AMBER
 	)
 	buyBtn.AnchorPoint = Vector2.new(1, 0.5)
-	buyBtn.Position = UDim2.new(1, -30, 0.5, 0)
-	buyBtn.TextSize = 11
+	buyBtn.Position = UDim2.new(1, if small then -50 else -30, 0.5, 0)
+	buyBtn.TextSize = if small then 14 else 11
 
 	local closeBtn = Instance.new("TextButton")
 	closeBtn.Name = "Close"
-	closeBtn.Size = UDim2.fromOffset(20, 20)
+	closeBtn.Size = if small then UDim2.fromOffset(40, 40) else UDim2.fromOffset(20, 20)
 	closeBtn.AnchorPoint = Vector2.new(1, 0)
 	closeBtn.Position = UDim2.new(1, -6, 0, 6)
 	closeBtn.BackgroundTransparency = 1
 	closeBtn.Font = Enum.Font.GothamBlack
-	closeBtn.TextSize = 14
+	closeBtn.TextSize = if small then 20 else 14
 	closeBtn.Text = "X"
 	closeBtn.TextColor3 = UiTheme.COLORS.TEXT_DIM
 	closeBtn.ZIndex = 42
@@ -172,6 +174,10 @@ local function _initOfferCard(screenGui: ScreenGui, trove: Trove.Trove): ()
 			buyBtn.Text = "KAUFEN"
 			sub.Text = payload.sub
 		end
+		-- reiner Hinweis ohne Kaufknopf: der Text darf bis zum X reichen
+		local reserve = if buyBtn.Visible then (if small then -170 else -120) else -50
+		title.Size = UDim2.new(1, reserve, 0, title.Size.Y.Offset)
+		sub.Size = UDim2.new(1, reserve, 0, sub.Size.Y.Offset)
 		-- erst zeigen, wenn die grossen Meldungen durch sind
 		local popups =
 			require(script.Parent.Parent:WaitForChild("controllers"):WaitForChild("PopupQueue"))
