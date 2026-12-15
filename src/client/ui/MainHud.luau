@@ -2544,9 +2544,9 @@ function MainHud.init(
 	inspectSummaryBanner.Position = UDim2.fromOffset(0, 0)
 	inspectSummaryBanner.BackgroundColor3 = Color3.fromRGB(22, 34, 38)
 	inspectSummaryBanner.Font = Enum.Font.GothamBold
-	inspectSummaryBanner.TextSize = 13
+	inspectSummaryBanner.TextSize = UiTheme.phoneSize(13, 16)
 	inspectSummaryBanner.TextColor3 = Color3.fromRGB(255, 226, 126)
-	inspectSummaryBanner.Text = "Dock-Showcase wird geladen..."
+	inspectSummaryBanner.Text = "Geh zu einem fremden Dock: Pokale ansehen"
 	inspectSummaryBanner.TextTruncate = Enum.TextTruncate.AtEnd
 	inspectSummaryBanner.ZIndex = 33
 	inspectSummaryBanner.Parent = inspectShowcaseBody
