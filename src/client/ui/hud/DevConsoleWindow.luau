@@ -22,6 +22,10 @@ export type Handle = {
 local COLORS = UiTheme.COLORS
 local ROW_H = 52
 
+local function _tabH(): number
+	return UiTheme.phoneSize(54, 64)
+end
+
 local function _fs(): number
 	return UiTheme.phoneSize(20, 21)
 end
@@ -30,8 +34,9 @@ local function _newPage(body: Frame): ScrollingFrame
 	local page = Instance.new("ScrollingFrame")
 	page.BackgroundTransparency = 1
 	page.BorderSizePixel = 0
-	page.Position = UDim2.fromOffset(0, 118)
-	page.Size = UDim2.new(1, 0, 1, -184)
+	local top = _tabH() + 64
+	page.Position = UDim2.fromOffset(0, top)
+	page.Size = UDim2.new(1, 0, 1, -(top + 66))
 	page.ScrollBarThickness = 8
 	page.AutomaticCanvasSize = Enum.AutomaticSize.Y
 	page.CanvasSize = UDim2.fromOffset(0, 0)
@@ -954,6 +959,7 @@ function DevConsoleWindow.create(parent: Instance, api: Api): Handle
 	for _, tabButton in ipairs(body:GetDescendants()) do
 		if tabButton:IsA("TextButton") and string.sub(tabButton.Name, 1, 3) == "Tab" then
 			tabButton.TextScaled = true
+			tabButton.Size = UDim2.new(tabButton.Size.X.Scale, tabButton.Size.X.Offset, 0, _tabH())
 			local limit = Instance.new("UITextSizeConstraint")
 			limit.MaxTextSize = UiTheme.phoneSize(22, 20)
 			limit.MinTextSize = 10
@@ -962,7 +968,7 @@ function DevConsoleWindow.create(parent: Instance, api: Api): Handle
 	end
 
 	local banner = Instance.new("TextLabel")
-	banner.Position = UDim2.fromOffset(0, 60)
+	banner.Position = UDim2.fromOffset(0, _tabH() + 6)
 	banner.Size = UDim2.new(1, 0, 0, 32)
 	banner.Font = Enum.Font.FredokaOne
 	banner.Text = "..."
