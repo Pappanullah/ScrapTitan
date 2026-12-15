@@ -560,6 +560,7 @@ Translations.EXACT = {
 
 -- innerhalb laengerer Zeilen ersetzt, laengste zuerst
 Translations.PARTS = {
+	{ "WELT-EVENT: ", "WORLD EVENT: " },
 	{ "PHASE 1: PANZER", "PHASE 1: ARMOR" },
 	{ "PHASE 2: WUT", "PHASE 2: RAGE" },
 	{ "PHASE 3: KERN GLÜHT", "PHASE 3: CORE MELTING" },

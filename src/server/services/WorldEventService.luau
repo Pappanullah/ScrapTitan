@@ -113,7 +113,7 @@ function WorldEventService.startEvent(forcedId: WorldEventConfig.WorldEventId?):
 	for _, p in ipairs(Players:GetPlayers()) do
 		PlayerDataService.sendToast(
 			p,
-			string.format("WELT-EVENT: %s — %s", def.displayName, def.subtitle),
+			string.format("WELT-EVENT: %s", def.displayName), -- Untertitel steht schon im Streifen oben
 			def.accentColor
 		)
 	end
