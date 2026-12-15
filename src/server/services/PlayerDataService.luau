@@ -552,7 +552,6 @@ function PlayerDataService.sync(player: Player): ()
 		dailyStreak = 0,
 		dailyCanClaim = false,
 		dailyNextDay = 1,
-		freeSpins = session.profile.freeSpins or 0,
 		seasonXp = session.profile.seasonXp or 0,
 		seasonTier = (SeasonPassConfig.getTierFromXp(session.profile.seasonXp or 0)),
 		claimedPassTiers = table.clone(session.profile.claimedPassTiers or {}),

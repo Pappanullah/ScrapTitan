@@ -30,7 +30,6 @@ local DROP_Y = 4
 local BEACON_HEIGHT = 90
 
 local REWARD_CASH = 500
-local REWARD_FREE_SPINS = 1
 local REWARD_SEASON_XP = 40
 
 local _rng = Random.new()
@@ -180,19 +179,13 @@ local function _spawnSupplyDrop(): ()
 
 		PlayerDataService.addCash(player, REWARD_CASH)
 		AnalyticsService.logEconomySource(player, REWARD_CASH, "SupplyDrop", "Crate")
-		session.profile.freeSpins = (session.profile.freeSpins or 0) + REWARD_FREE_SPINS
 		PlayerDataService.addSeasonXp(player, REWARD_SEASON_XP)
 
 		PlayerDataService.sync(player)
 		DataService.savePlayer(player)
 		PlayerDataService.sendToast(
 			player,
-			string.format(
-				"SUPPLY DROP: +$%d, +%d Gratis-Spin & +%d Saison-XP!",
-				REWARD_CASH,
-				REWARD_FREE_SPINS,
-				REWARD_SEASON_XP
-			),
+			string.format("SUPPLY DROP: +$%d & +%d Saison-XP!", REWARD_CASH, REWARD_SEASON_XP),
 			Color3.fromRGB(255, 205, 65)
 		)
 

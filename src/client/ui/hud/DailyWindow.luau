@@ -7,7 +7,6 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local DailyRewardConfig = require(Shared:WaitForChild("config"):WaitForChild("DailyRewardConfig"))
 local Remotes = require(Shared:WaitForChild("network"):WaitForChild("Remotes"))
-local FeatureFlags = require(Shared:WaitForChild("config"):WaitForChild("FeatureFlags"))
 
 local ui = script.Parent.Parent
 local UiTheme = require(ui:WaitForChild("UiTheme"))
@@ -19,8 +18,6 @@ local DailyWindow = {}
 local function _reward(def: DailyRewardConfig.DailyRewardDef): string
 	if def.kind == "Cash" then
 		return "$" .. tostring(def.amount)
-	elseif def.kind == "FreeSpins" then
-		return tostring(def.amount) .. "x Kiste"
 	end
 	return "Titan-Kern"
 end
@@ -34,7 +31,7 @@ local function _untilNext(): string
 	return string.format("Neues Geschenk in %d Min", math.max(1, math.ceil(left / 60)))
 end
 
-function DailyWindow.create(parent: Instance, openCrate: () -> ())
+function DailyWindow.create(parent: Instance)
 	local shell = UiTheme.createModalShell(
 		parent,
 		"GESCHENK",
@@ -76,11 +73,6 @@ function DailyWindow.create(parent: Instance, openCrate: () -> ())
 		Remotes.get("ClaimDailyReward"):FireServer()
 	end)
 
-	local spin = WindowKit.button(body, "", UiTheme.COLORS.ACCENT_MAGENTA)
-	spin.Position = UDim2.new(0.5, 4, 1, -62)
-	spin.Size = UDim2.new(0.5, -8, 0, 58)
-	spin.Activated:Connect(openCrate)
-
 	-- Wartezeit ist Text, kein Knopf: ein Satz im Knopf sieht drueckbar aus
 	local waiting = WindowKit.label(body, "", 20, 0, 58)
 	waiting.Position = claim.Position
@@ -107,11 +99,6 @@ function DailyWindow.create(parent: Instance, openCrate: () -> ())
 				elseif taken then UiTheme.COLORS.ACCENT_SUCCESS
 				else UiTheme.COLORS.BG_CARD
 		end
-		-- ohne Kisten gibt es auch keinen Kisten-Knopf (der Server wuerde nichts tun)
-		local spins = if state and FeatureFlags.CRATES then state.freeSpins or 0 else 0
-		spin.Visible = spins > 0
-		spin.Text = string.format("Kiste öffnen (%d)", spins)
-		claim.Size = if spins > 0 then UDim2.new(0.5, -8, 0, 58) else UDim2.new(1, -8, 0, 58)
 		claim.Text = "Abholen!"
 		claim.Visible = canClaim
 		waiting.Text = _untilNext()

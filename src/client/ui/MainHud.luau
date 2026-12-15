@@ -18,7 +18,6 @@ local FeatureFlags = require(Shared:WaitForChild("config"):WaitForChild("Feature
 
 local UiTheme = require(script.Parent:WaitForChild("UiTheme"))
 local ShopModal = require(script.Parent:WaitForChild("ShopModal"))
-local CrateRouletteModal = require(script.Parent:WaitForChild("CrateRouletteModal"))
 local IndexModal = require(script.Parent:WaitForChild("IndexModal"))
 local QuestAndCodesModal = require(script.Parent:WaitForChild("QuestAndCodesModal"))
 local TradeModal = require(script.Parent:WaitForChild("TradeModal"))
@@ -2512,7 +2511,6 @@ function MainHud.init(
 
 	-- Modals
 	local shop = ShopModal.create(screenGui)
-	local crate = CrateRouletteModal.create(screenGui)
 	local indexModal = IndexModal.create(screenGui)
 	local questsModal = QuestAndCodesModal.create(screenGui)
 	local tradeModal = TradeModal.create(screenGui)
@@ -2777,7 +2775,6 @@ function MainHud.init(
 
 	local function _isAnyModalOpen(): boolean
 		return shop.shell.isVisible()
-			or crate.shell.isVisible()
 			or indexModal.shell.isVisible()
 			or questsModal.shell.isVisible()
 			or tradeModal.shell.isVisible()
@@ -2792,7 +2789,6 @@ function MainHud.init(
 
 	local function _openExclusive(target: string): ()
 		shop.shell.setVisible(false)
-		crate.shell.setVisible(false)
 		indexModal.shell.setVisible(false)
 		questsModal.shell.setVisible(false)
 		tradeModal.shell.setVisible(false)
@@ -2807,8 +2803,6 @@ function MainHud.init(
 		end
 		if target == "Shop" then
 			shop.open()
-		elseif target == "Crate" then
-			crate.open()
 		elseif target == "Index" then
 			indexModal.open()
 		elseif target == "Quests" then
@@ -2834,9 +2828,6 @@ function MainHud.init(
 		end
 	end
 	_qaOpenExclusiveFn = _openExclusive
-	DailyRewardModal.onOpenCrate = function()
-		_openExclusive("Crate")
-	end
 	_initQaModalListener()
 
 	-- 1. Top Center: Titan Boss-Balken + Schulterkanonen + Schild/Alarm-Banner
@@ -3784,7 +3775,6 @@ function MainHud.init(
 	local dailyDotPulseTween: Tween? = nil
 	local railItems = {
 		{ id = "Shop", glyph = "⚙", label = "SHOP", color = UiTheme.COLORS.ACCENT_AMBER },
-		{ id = "Crate", glyph = "■", label = "CRATE", color = UiTheme.COLORS.ACCENT_MAGENTA },
 		{ id = "Index", glyph = "◆", label = "INDEX", color = UiTheme.COLORS.ACCENT_CYAN },
 		{ id = "Quests", glyph = "✓", label = "QUESTS", color = UiTheme.COLORS.ACCENT_SUCCESS },
 		{ id = "Social", glyph = "⇄", label = "SOCIAL", color = Color3.fromRGB(115, 200, 255) },
@@ -5074,7 +5064,6 @@ function MainHud.init(
 			:Play()
 
 		shop.updateState(payload)
-		crate.updateState(payload)
 		indexModal.updateState(payload)
 		questsModal.updateState(payload)
 		tradeModal.updatePlayerState(payload)
@@ -5618,10 +5607,6 @@ function MainHud.init(
 
 	Remotes.get("CrewUpdate").OnClientEvent:Connect(function(payload: Remotes.CrewUpdatePayload)
 		tradeModal.updateCrew(payload)
-	end)
-
-	Remotes.get("SpinResult").OnClientEvent:Connect(function(payload: Remotes.SpinResultPayload)
-		crate.playResult(payload)
 	end)
 
 	Remotes.get("WorldEventState").OnClientEvent

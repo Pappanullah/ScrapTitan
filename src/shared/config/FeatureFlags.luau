@@ -8,7 +8,6 @@ local FeatureFlags = {
 	ACID_RISE = false,
 	GADGETS = false,
 	WORLD_EVENTS = false,
-	CRATES = false,
 	TRADE = false,
 	SEASON_PASS = false,
 	DOCK_DEFENSE = false,

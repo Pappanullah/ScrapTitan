@@ -6,7 +6,7 @@ local DailyRewardConfig = {}
 
 export type DailyRewardDef = {
 	day: number,
-	kind: "Cash" | "FreeSpins" | "Core",
+	kind: "Cash" | "Core",
 	amount: number,
 	title: string,
 	subtitle: string,

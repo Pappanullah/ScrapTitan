@@ -4,7 +4,7 @@ local SeasonPassConfig = {}
 
 export type PassRewardDef = {
 	tier: number,
-	kind: "Cash" | "FreeSpins" | "SkillPoints" | "Core",
+	kind: "Cash" | "SkillPoints" | "Core",
 	amount: number,
 	title: string,
 	color: Color3,
@@ -44,9 +44,9 @@ for t = 1, SeasonPassConfig.MAX_TIER do
 	elseif t % 5 == 0 then
 		REWARDS[t] = {
 			tier = t,
-			kind = "FreeSpins",
-			amount = if t >= 20 then 2 else 1,
-			title = string.format("%d× Gratis-Spin", if t >= 20 then 2 else 1),
+			kind = "Cash",
+			amount = if t >= 20 then 900 else 450,
+			title = string.format("$%d Bonus", if t >= 20 then 900 else 450),
 			color = Color3.fromRGB(185, 100, 255),
 		}
 	elseif t % 3 == 0 then

@@ -17,14 +17,6 @@ export type DevProductDef = {
 	grantsPass: PassId?,
 }
 
-export type CrateTier = {
-	tier: "Common" | "Rare" | "Epic" | "Mythic",
-	displayName: string,
-	weight: number, -- Summe = 100
-	cashAmount: number,
-	corePassivePerSec: number,
-}
-
 local Monetization = {}
 
 Monetization.GAMEPASSES = table.freeze({
@@ -73,18 +65,6 @@ local devProducts: { [string]: DevProductDef } = {
 		displayName = "Server 2× Luck & Overcharge (15 Min)",
 		priceRobux = 199,
 	}),
-	SpinWheel1x = table.freeze({
-		key = "SpinWheel1x",
-		id = 0,
-		displayName = "1× Crate Spin",
-		priceRobux = 99,
-	}),
-	SpinWheel5x = table.freeze({
-		key = "SpinWheel5x",
-		id = 0,
-		displayName = "5× Crate Spin",
-		priceRobux = 399,
-	}),
 	Gift_VIP = table.freeze({
 		key = "Gift_VIP",
 		id = 0,
@@ -123,44 +103,6 @@ Monetization.AUTO_MAGNET_RADIUS = 18
 Monetization.STARTER_PACK_DELAY_SEC = 300
 Monetization.STARTER_PACK_CASH = 1500
 Monetization.SERVER_EVENT_DURATION_SEC = 900
-
-local crateRewards: { CrateTier } = {
-	table.freeze({
-		tier = "Common" :: "Common",
-		displayName = "Schrott-Bonus (+$120)",
-		weight = 65,
-		cashAmount = 120,
-		corePassivePerSec = 0,
-	}),
-	table.freeze({
-		tier = "Rare" :: "Rare",
-		displayName = "Industrie-Kiste (+$350)",
-		weight = 25,
-		cashAmount = 350,
-		corePassivePerSec = 0,
-	}),
-	table.freeze({
-		tier = "Epic" :: "Epic",
-		displayName = "Überladener Titan-Kern (+$14/s)",
-		weight = 8,
-		cashAmount = 0,
-		corePassivePerSec = 14,
-	}),
-	table.freeze({
-		tier = "Mythic" :: "Mythic",
-		displayName = "Abyssal-Kern (+$28/s)",
-		weight = 2,
-		cashAmount = 0,
-		corePassivePerSec = 28,
-	}),
-}
-
-Monetization.CRATE_CONFIG = table.freeze({
-	CASH_SPIN_COST = 250,
-	EPIC_PITY = 10,
-	MYTHIC_PITY = 40,
-	REWARDS = table.freeze(crateRewards),
-})
 
 Monetization.PROMO_CODES = table.freeze({
 	LAUNCH100 = 100,

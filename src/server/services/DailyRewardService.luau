@@ -59,8 +59,6 @@ function DailyRewardService.init(): ()
 				"DailyReward",
 				"Day" .. tostring(nextDay)
 			)
-		elseif def.kind == "FreeSpins" then
-			session.profile.freeSpins = (session.profile.freeSpins or 0) + def.amount
 		elseif def.kind == "Core" then
 			local streakCore: Remotes.CarriedItem = {
 				id = HttpService:GenerateGUID(false),

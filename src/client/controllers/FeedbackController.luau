@@ -674,21 +674,6 @@ function FeedbackController.init(): ()
 		_lastKnownWeight = payload.currentWeight
 	end)
 
-	Remotes.get("SpinResult").OnClientEvent:Connect(function(payload: Remotes.SpinResultPayload)
-		if payload.tier == "Mythic" or payload.tier == "Epic" then
-			FeedbackController.playSfx("MYTHIC_DROP")
-			FeedbackController.shake(0.45, 0.45)
-			local color = if payload.tier == "Mythic"
-				then Color3.fromRGB(220, 90, 255)
-				else Color3.fromRGB(0, 240, 255)
-			FeedbackController.showGlobalBanner(
-				string.format("%s FUND!", string.upper(payload.tier)),
-				payload.displayName,
-				color
-			)
-		end
-	end)
-
 	Remotes.get("ServerEventBanner").OnClientEvent
 		:Connect(function(payload: Remotes.ServerEventBannerPayload)
 			if payload.active then

@@ -68,8 +68,6 @@ function SeasonPassService.init(): ()
 				"SeasonPass",
 				string.format("Tier_%d", tier)
 			)
-		elseif reward.kind == "FreeSpins" then
-			session.profile.freeSpins = (session.profile.freeSpins or 0) + reward.amount
 		elseif reward.kind == "SkillPoints" then
 			PlayerDataService.addSkillPoints(player, reward.amount)
 		elseif reward.kind == "Core" then

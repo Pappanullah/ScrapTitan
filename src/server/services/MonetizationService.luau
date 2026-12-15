@@ -1,6 +1,5 @@
 --!strict
 
-local HttpService = game:GetService("HttpService")
 local MarketplaceService = game:GetService("MarketplaceService")
 local Players = game:GetService("Players")
 local RunService = game:GetService("RunService")
@@ -11,8 +10,6 @@ local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Monetization = require(Shared:WaitForChild("config"):WaitForChild("Monetization"))
 local Overhaul73Config = require(Shared:WaitForChild("config"):WaitForChild("Overhaul73Config"))
 local Remotes = require(Shared:WaitForChild("network"):WaitForChild("Remotes"))
-local FeatureFlags = require(Shared:WaitForChild("config"):WaitForChild("FeatureFlags"))
-local TitanConfig = require(Shared:WaitForChild("config"):WaitForChild("TitanConfig"))
 
 local AnalyticsService = require(script.Parent:WaitForChild("AnalyticsService"))
 local DataService = require(script.Parent:WaitForChild("DataService"))
@@ -24,112 +21,8 @@ local MonetizationService = {}
 local _rng = Random.new()
 local _serverEventUntil = 0
 local _pendingGiftTarget: { [Player]: number } = {}
-local _spinLimiter = SecurityAudit.createLimiter("RequestSpin", 4, 2)
 local _codeLimiter = SecurityAudit.createLimiter("RedeemCode", 3, 0.5)
 local _giftLimiter = SecurityAudit.createLimiter("SetGiftTarget", 4, 2)
-
-local function _rollCrateTier(player: Player): Monetization.CrateTier
-	local session = PlayerDataService.ensureSession(player)
-	local pity = session.profile.pity
-	pity.epic += 1
-	pity.mythic += 1
-
-	local rewards = Monetization.CRATE_CONFIG.REWARDS
-	if pity.mythic >= Monetization.CRATE_CONFIG.MYTHIC_PITY then
-		pity.mythic = 0
-		pity.epic = 0
-		return rewards[4]
-	end
-	if pity.epic >= Monetization.CRATE_CONFIG.EPIC_PITY then
-		pity.epic = 0
-		return rewards[3]
-	end
-
-	local luckMult = 1.0
-	if PlayerDataService.ownsPass(player, "DoubleLuck") then
-		luckMult *= 2.0
-	end
-	if os.clock() < _serverEventUntil then
-		luckMult *= 2.0
-	end
-
-	local weighted: { { tier: Monetization.CrateTier, w: number } } = {}
-	local totalWeight = 0
-	for _, r in ipairs(rewards) do
-		local w = if r.tier == "Epic" or r.tier == "Mythic" then r.weight * luckMult else r.weight
-		totalWeight += w
-		table.insert(weighted, { tier = r, w = w })
-	end
-
-	local roll = _rng:NextNumber(0, totalWeight)
-	local acc = 0
-	for _, entry in ipairs(weighted) do
-		acc += entry.w
-		if roll <= acc then
-			if entry.tier.tier == "Mythic" then
-				pity.mythic = 0
-				pity.epic = 0
-			elseif entry.tier.tier == "Epic" then
-				pity.epic = 0
-			end
-			return entry.tier
-		end
-	end
-
-	return rewards[1]
-end
-
-local function _grantCrateReward(player: Player, count: number): ()
-	local session = PlayerDataService.ensureSession(player)
-	for _ = 1, count do
-		local reward = _rollCrateTier(player)
-		if reward.cashAmount > 0 then
-			PlayerDataService.addCash(player, reward.cashAmount)
-			AnalyticsService.logEconomySource(player, reward.cashAmount, "CrateSpin", reward.tier)
-		elseif reward.corePassivePerSec > 0 then
-			local coreItem: Remotes.CarriedItem = {
-				id = HttpService:GenerateGUID(false),
-				name = reward.displayName,
-				value = reward.corePassivePerSec * 25,
-				weight = 16,
-				isCore = true,
-				passiveCashPerSec = reward.corePassivePerSec,
-			}
-			-- gespeichert ablegen: ins freie Dock-Sockel, sonst ins Lager
-			local placed = false
-			local dockIndex = session.dockIndex
-			if dockIndex > 0 then
-				for index = 1, TitanConfig.SOCKET_COUNT do
-					if not session.socketCores[index] then
-						PlayerDataService.persistSocketCore(player, index, coreItem)
-						placed = true
-						break
-					end
-				end
-			end
-			if not placed then
-				table.insert(session.profile.coreInventory, coreItem)
-			end
-			session.profile.discoveredIndex[reward.tier .. "_Core"] = true
-		end
-
-		Remotes.get("SpinResult"):FireClient(player, {
-			tier = reward.tier,
-			displayName = reward.displayName,
-			pityEpic = session.profile.pity.epic,
-			pityMythic = session.profile.pity.mythic,
-		})
-		PlayerDataService.sendToast(
-			player,
-			string.format("CRATE [%s]: %s", reward.tier, reward.displayName),
-			if reward.tier == "Mythic"
-				then Color3.fromRGB(220, 90, 255)
-				elseif reward.tier == "Epic" then Color3.fromRGB(0, 240, 255)
-				else Color3.fromRGB(140, 255, 160)
-		)
-	end
-	PlayerDataService.sync(player)
-end
 
 local function _activateServerEvent(triggeredBy: string): ()
 	_serverEventUntil = os.clock() + Monetization.SERVER_EVENT_DURATION_SEC
@@ -224,16 +117,6 @@ local function _processReceipt(receiptInfo: { [string]: any }): Enum.ProductPurc
 		)
 	elseif key == "ServerWideEvent" then
 		_activateServerEvent(player.DisplayName)
-	elseif key == "SpinWheel1x" then
-		if session.arePaidRandomItemsRestricted then
-			return Enum.ProductPurchaseDecision.NotProcessedYet
-		end
-		_grantCrateReward(player, 1)
-	elseif key == "SpinWheel5x" then
-		if session.arePaidRandomItemsRestricted then
-			return Enum.ProductPurchaseDecision.NotProcessedYet
-		end
-		_grantCrateReward(player, 5)
 	elseif key == "EmergencySaveLoot" then
 		local lostAttr = player:GetAttribute("KoLastLossCash")
 		local lostAt = player:GetAttribute("KoLastLossAt")
@@ -329,69 +212,6 @@ function MonetizationService.init(): ()
 		end
 	)
 
-	Remotes.get("RequestSpin").OnServerEvent:Connect(function(player: Player, mode: unknown)
-		if not FeatureFlags.CRATES then
-			return
-		end
-		if not _spinLimiter.consume(player) then
-			return
-		end
-		if mode ~= "Cash" and mode ~= "Robux" then
-			SecurityAudit.logViolation(player, "RequestSpin", "InvalidSpinMode")
-			return
-		end
-
-		local session = PlayerDataService.ensureSession(player)
-		if mode == "Robux" then
-			if session.arePaidRandomItemsRestricted then
-				SecurityAudit.logViolation(player, "RequestSpin", "PaidRandomItemsRestricted")
-				PlayerDataService.sendToast(
-					player,
-					"Robux-Spins in deiner Region gesperrt. Nutze Geld-Spins!",
-					Color3.fromRGB(255, 110, 110)
-				)
-				return
-			end
-			if Monetization.DEV_PRODUCTS.SpinWheel1x.id > 0 then
-				MarketplaceService:PromptProductPurchase(
-					player,
-					Monetization.DEV_PRODUCTS.SpinWheel1x.id
-				)
-			else
-				PlayerDataService.sendToast(
-					player,
-					"DevProduct-ID noch nicht im Creator Hub gesetzt.",
-					Color3.fromRGB(255, 200, 90)
-				)
-			end
-			return
-		end
-
-		if (session.profile.freeSpins or 0) > 0 then
-			session.profile.freeSpins -= 1
-			DataService.savePlayer(player)
-			PlayerDataService.sendToast(
-				player,
-				"Gratis-Spin aus Daily Streak genutzt!",
-				Color3.fromRGB(190, 105, 255)
-			)
-			_grantCrateReward(player, 1)
-			return
-		end
-
-		local cost = Monetization.CRATE_CONFIG.CASH_SPIN_COST
-		if not PlayerDataService.spendCash(player, cost) then
-			PlayerDataService.sendToast(
-				player,
-				string.format("Du brauchst $%d. Verkauf mehr Schrott!", cost),
-				Color3.fromRGB(255, 95, 95)
-			)
-			return
-		end
-		AnalyticsService.logEconomySink(player, cost, "CrateSpin", "CashSpin")
-		_grantCrateReward(player, 1)
-	end)
-
 	Remotes.get("RedeemCode").OnServerEvent:Connect(function(player: Player, rawCode: unknown)
 		if not _codeLimiter.consume(player) then
 			return
@@ -453,7 +273,6 @@ function MonetizationService.init(): ()
 
 	Players.PlayerRemoving:Connect(function(player: Player)
 		_pendingGiftTarget[player] = nil
-		_spinLimiter.clear(player)
 		_codeLimiter.clear(player)
 		_giftLimiter.clear(player)
 	end)

@@ -10,8 +10,6 @@
 - [ ] `StarterPack` — 79 R$ — ID: ______
 - [ ] `EmergencySaveLoot` — 49 R$ — ID: ______
 - [ ] `ServerWideEvent` — 199 R$ — ID: ______
-- [ ] `SpinWheel1x` — 99 R$ — ID: ______
-- [ ] `SpinWheel5x` — 399 R$ — ID: ______
 - [ ] `Gift_VIP` — 299 R$ — ID: ______
 - [ ] `Gift_DoubleCarrySpeed` — 199 R$ — ID: ______
 - [ ] `Gift_AutoMagnet` — 149 R$ — ID: ______

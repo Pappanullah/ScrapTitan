@@ -55,7 +55,6 @@ export type PlayerStatePayload = {
 	dailyStreak: number,
 	dailyCanClaim: boolean,
 	dailyNextDay: number,
-	freeSpins: number,
 	seasonXp: number,
 	seasonTier: number,
 	claimedPassTiers: { [string]: boolean },
@@ -162,13 +161,6 @@ export type SabotageFeedbackPayload = {
 	cooldownUntil: number?,
 	alarmText: string?,
 	isDockAlarm: boolean?,
-}
-
-export type SpinResultPayload = {
-	tier: string,
-	displayName: string,
-	pityEpic: number,
-	pityMythic: number,
 }
 
 export type ServerEventBannerPayload = {
@@ -389,7 +381,6 @@ export type RaidMvpEntry = {
 	damage: number,
 	bonusPercent: number,
 	bonusCash: number,
-	freeSpinGranted: boolean,
 }
 
 export type RaidMvpBannerPayload = {
@@ -511,7 +502,6 @@ local REMOTE_NAMES: { string } = {
 	"BuyUpgrade",
 	"ToggleDockShield",
 	"RedeemCode",
-	"RequestSpin",
 	"SetGiftTarget",
 	"BuyGadget",
 	"UseGadget",
@@ -533,7 +523,6 @@ local REMOTE_NAMES: { string } = {
 	"GadgetVfx",
 	"TradeUpdate",
 	"CrewUpdate",
-	"SpinResult",
 	"ServerEventBanner",
 	"StarterPackOffer",
 	"Toast",

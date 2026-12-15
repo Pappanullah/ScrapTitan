@@ -7,12 +7,6 @@ local Workspace = game:GetService("Workspace")
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Remotes = require(Shared:WaitForChild("network"):WaitForChild("Remotes"))
 local Trove = require(Shared:WaitForChild("utils"):WaitForChild("Trove"))
-local FeatureFlags = require(
-	game:GetService("ReplicatedStorage")
-		:WaitForChild("Shared")
-		:WaitForChild("config")
-		:WaitForChild("FeatureFlags")
-)
 local CoopEventConfig = require(Shared:WaitForChild("config"):WaitForChild("CoopEventConfig"))
 
 local PlayerDataService = require(script.Parent:WaitForChild("PlayerDataService"))
@@ -142,16 +136,7 @@ function RaidRewardService.payoutAndReset(killed: boolean?): ()
 		local targetPlayer = entry.player
 		local bonusPct = BONUS_PCT_BY_RANK[rank] or 10
 		local bonusCash = math.max(25, math.round(basePool * (bonusPct / 100)))
-		-- ohne Kisten gibt es auch keine Gratis-Kiste
-		local freeSpinGranted = rank == 1 and FeatureFlags.CRATES
-
 		PlayerDataService.addCash(targetPlayer, bonusCash)
-		if freeSpinGranted then
-			local session = PlayerDataService.get(targetPlayer)
-			if session then
-				session.profile.freeSpins = (session.profile.freeSpins or 0) + 1
-			end
-		end
 		PlayerDataService.sync(targetPlayer)
 
 		-- die Meldung uebernimmt das Abschluss-Schild weiter unten
@@ -179,7 +164,6 @@ function RaidRewardService.payoutAndReset(killed: boolean?): ()
 			damage = math.round(entry.damage),
 			bonusPercent = bonusPct,
 			bonusCash = bonusCash,
-			freeSpinGranted = freeSpinGranted,
 		})
 	end
 
@@ -258,7 +242,6 @@ function RaidRewardService.triggerMvpTest(player: Player): ()
 				damage = 12500,
 				bonusPercent = 35,
 				bonusCash = 750,
-				freeSpinGranted = true,
 			},
 		},
 		isTest = true,
