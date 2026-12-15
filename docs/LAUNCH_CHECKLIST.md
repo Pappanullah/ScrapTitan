@@ -18,7 +18,7 @@ Die alte Liste (mit 5 Zonen, Bosskampf, Exo-Suit) stimmte nicht mehr mit dem Spi
 1. **Altersangabe ausfüllen:** Creator Hub → dein Spiel → Einstellungen → „Altersfreigabe“ → Fragebogen ehrlich beantworten (Gewalt: Roboter-Zerlegen, Cartoon; keine Chats außerhalb Roblox; keine Echtgeld-Zufallsartikel). Fertig melden.
 2. **Datenspeicher-Zugriff:** Creator Hub → Einstellungen → Sicherheit → „API-Dienste in Studio aktivieren“ (nur für Studio-Tests; im veröffentlichten Spiel ist er immer an).
 3. **Starterpaket (optional, einziger fertig gebauter Kauf):** Creator Hub → Monetarisierung → Entwicklerprodukte → neu „Starterpaket“, Preis 79 Robux → die Zahl (ID) an Claude schicken. Ohne ID zeigt das Spiel das Angebot nur als „DEV PREVIEW“.
-4. **Game Pässe (optional):** `VIP`, `DoubleCarrySpeed`, `AutoMagnet`, `DoubleLuck` stehen mit `id = 0` in `src/shared/config/Monetization.luau`. Wie sich das Spiel ohne ID verhält, habe ich nicht geprüft. Entscheide erst, ob du sie willst (siehe D).
+4. **Game Pässe (Entscheidung von Claude: beim Start aus lassen, siehe `docs/andere-liga/entscheidungen.md`):** `VIP`, `DoubleCarrySpeed`, `AutoMagnet`, `DoubleLuck` stehen mit `id = 0` in `src/shared/config/Monetization.luau`. Wie sich das Spiel ohne ID verhält, habe ich nicht geprüft. Entscheide erst, ob du sie willst (siehe D).
 5. **Veröffentlichen:** Studio → Datei → „Auf Roblox veröffentlichen“ → zuerst **privat/nur Freunde**, 1 Tag testen, dann öffentlich.
 
 ## C. Store-Texte (ehrlich, nur was im Spiel ist)
