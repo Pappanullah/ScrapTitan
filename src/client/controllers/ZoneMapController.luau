@@ -45,7 +45,7 @@ function ZoneMapController.init(): ()
 	open.TextColor3 = UiTheme.COLORS.BG_VOID
 	open.AutoButtonColor = true
 	open.ZIndex = 10
-	open.Parent = gui
+	open.Parent = UiTheme.sideLayer("MapButtonGui")
 	Instance.new("UICorner", open).CornerRadius = UDim.new(0, 12)
 	local limit = Instance.new("UITextSizeConstraint")
 	limit.MaxTextSize = 20

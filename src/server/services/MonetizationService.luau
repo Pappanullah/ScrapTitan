@@ -12,6 +12,7 @@ local Overhaul73Config = require(Shared:WaitForChild("config"):WaitForChild("Ove
 local Remotes = require(Shared:WaitForChild("network"):WaitForChild("Remotes"))
 
 local AnalyticsService = require(script.Parent:WaitForChild("AnalyticsService"))
+local BoostService = require(script.Parent:WaitForChild("BoostService"))
 local DataService = require(script.Parent:WaitForChild("DataService"))
 local PlayerDataService = require(script.Parent:WaitForChild("PlayerDataService"))
 local SecurityAudit = require(script.Parent:WaitForChild("SecurityAudit"))
@@ -115,6 +116,10 @@ local function _processReceipt(receiptInfo: { [string]: any }): Enum.ProductPurc
 			string.format("★ Starterpaket: +$%d", Monetization.STARTER_PACK_CASH),
 			Color3.fromRGB(255, 215, 70)
 		)
+	elseif string.sub(key, 1, 5) == "Boost" or string.sub(key, 1, 6) == "Growth" then
+		if not BoostService.grant(player, key) then
+			return Enum.ProductPurchaseDecision.NotProcessedYet
+		end
 	elseif key == "ServerWideEvent" then
 		_activateServerEvent(player.DisplayName)
 	elseif key == "EmergencySaveLoot" then

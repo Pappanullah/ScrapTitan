@@ -53,6 +53,48 @@ local devProducts: { [string]: DevProductDef } = {
 		displayName = "Starter-Pack (+$1500)",
 		priceRobux = 79,
 	}),
+	BoostCash30 = table.freeze({
+		key = "BoostCash30",
+		id = 0,
+		displayName = "2x Geld 30 Min",
+		priceRobux = 49,
+	}),
+	BoostCash120 = table.freeze({
+		key = "BoostCash120",
+		id = 0,
+		displayName = "2x Geld 2 Std",
+		priceRobux = 129,
+	}),
+	BoostCut30 = table.freeze({
+		key = "BoostCut30",
+		id = 0,
+		displayName = "2x Schnitt 30 Min",
+		priceRobux = 39,
+	}),
+	BoostCut120 = table.freeze({
+		key = "BoostCut120",
+		id = 0,
+		displayName = "2x Schnitt 2 Std",
+		priceRobux = 99,
+	}),
+	Growth1 = table.freeze({
+		key = "Growth1",
+		id = 0,
+		displayName = "Wachstumspaket 1",
+		priceRobux = 99,
+	}),
+	Growth2 = table.freeze({
+		key = "Growth2",
+		id = 0,
+		displayName = "Wachstumspaket 2",
+		priceRobux = 249,
+	}),
+	Growth3 = table.freeze({
+		key = "Growth3",
+		id = 0,
+		displayName = "Wachstumspaket 3",
+		priceRobux = 499,
+	}),
 	EmergencySaveLoot = table.freeze({
 		key = "EmergencySaveLoot",
 		id = 0,

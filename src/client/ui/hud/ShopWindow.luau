@@ -15,6 +15,7 @@ local Remotes = require(Shared:WaitForChild("network"):WaitForChild("Remotes"))
 local UiTheme = require(script.Parent.Parent:WaitForChild("UiTheme"))
 local WindowKit = require(script.Parent:WaitForChild("WindowKit"))
 local ShopIcons = require(script.Parent:WaitForChild("ShopIcons"))
+local BoostPage = require(script.Parent:WaitForChild("BoostPage"))
 local FeedbackController = require(
 	script.Parent.Parent.Parent:WaitForChild("controllers"):WaitForChild("FeedbackController")
 )
@@ -93,7 +94,8 @@ function ShopWindow.create(parent: Instance)
 		end
 	end
 
-	local top = if #passes > 0 then 60 else 4
+	local boosts = BoostPage.available()
+	local top = if #passes > 0 or boosts then 60 else 4
 	local upgradePage = Instance.new("Frame")
 	upgradePage.Name = "Upgrades"
 	upgradePage.BackgroundTransparency = 1
@@ -219,6 +221,20 @@ function ShopWindow.create(parent: Instance)
 		end
 	end
 
+	local tabs: { { name: string, page: Frame } } = { { name = "UPGRADES", page = upgradePage } }
+	if boosts then
+		local boostPage = Instance.new("Frame")
+		boostPage.Name = "Boosts"
+		boostPage.BackgroundTransparency = 1
+		boostPage.Position = upgradePage.Position
+		boostPage.Size = upgradePage.Size
+		boostPage.Visible = false
+		boostPage.ZIndex = 33
+		boostPage.Parent = body
+		BoostPage.build(boostPage)
+		table.insert(tabs, { name = "BOOSTS", page = boostPage })
+	end
+
 	if #passes > 0 then
 		local robuxPage = Instance.new("Frame")
 		robuxPage.Name = "Robux"
@@ -249,24 +265,28 @@ function ShopWindow.create(parent: Instance)
 			end)
 		end
 
-		for index, tab in ipairs({ { "UPGRADES", upgradePage }, { "ROBUX", robuxPage } }) do
-			local button = Instance.new("TextButton")
-			button.Position = UDim2.fromOffset(4 + (index - 1) * 164, 2)
-			button.Size = UDim2.fromOffset(152, 48)
-			button.BackgroundColor3 = UiTheme.COLORS.BG_ELEVATED
-			button.Font = Enum.Font.FredokaOne
-			button.TextSize = 20
-			button.TextColor3 = UiTheme.COLORS.TEXT_MAIN
-			button.Text = tab[1] :: string
-			button.ZIndex = 35
-			button.Parent = body
-			Instance.new("UICorner", button).CornerRadius = UDim.new(0, 14)
-			WindowKit.outline(button)
-			button.Activated:Connect(function()
-				upgradePage.Visible = tab[2] == upgradePage
-				robuxPage.Visible = tab[2] == robuxPage
-			end)
-		end
+		table.insert(tabs, { name = "ROBUX", page = robuxPage })
+	end
+
+	for index, tab in (if #tabs > 1 then tabs else {}) do
+		local button = Instance.new("TextButton")
+		button.Name = "Tab_" .. tab.name
+		button.Position = UDim2.fromOffset(4 + (index - 1) * 164, 2)
+		button.Size = UDim2.fromOffset(152, 48)
+		button.BackgroundColor3 = UiTheme.COLORS.BG_ELEVATED
+		button.Font = Enum.Font.FredokaOne
+		button.TextSize = 20
+		button.TextColor3 = UiTheme.COLORS.TEXT_MAIN
+		button.Text = tab.name
+		button.ZIndex = 35
+		button.Parent = body
+		Instance.new("UICorner", button).CornerRadius = UDim.new(0, 14)
+		WindowKit.outline(button)
+		button.Activated:Connect(function()
+			for _, other in tabs do
+				other.page.Visible = other == tab
+			end
+		end)
 	end
 
 	return {
@@ -280,9 +300,8 @@ function ShopWindow.create(parent: Instance)
 		open = function(): ()
 			-- immer mit den Upgrades beginnen, Robux ist nie vorausgewaehlt
 			upgradePage.Visible = true
-			local robuxPage = body:FindFirstChild("Robux")
-			if robuxPage and robuxPage:IsA("GuiObject") then
-				robuxPage.Visible = false
+			for _, tab in tabs do
+				tab.page.Visible = tab.page == upgradePage
 			end
 			shell.setVisible(true)
 			render()

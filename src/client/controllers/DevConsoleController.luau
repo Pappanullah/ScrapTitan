@@ -47,7 +47,7 @@ local function _build(): DevConsoleWindow.Handle
 	open.TextColor3 = UiTheme.COLORS.BG_VOID
 	open.AutoButtonColor = true
 	open.ZIndex = 10
-	open.Parent = gui
+	open.Parent = UiTheme.sideLayer("DevButtonGui")
 	Instance.new("UICorner", open).CornerRadius = UDim.new(0, 12)
 	open.Activated:Connect(function()
 		handle.toggle()

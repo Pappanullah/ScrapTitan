@@ -172,7 +172,7 @@ function GearController.init(): ()
 	open.TextScaled = true
 	open.TextColor3 = COLORS.BG_VOID
 	open.ZIndex = 10
-	open.Parent = gui
+	open.Parent = UiTheme.sideLayer("GearButtonGui")
 	Instance.new("UICorner", open).CornerRadius = UDim.new(0, 12)
 	local limit = Instance.new("UITextSizeConstraint")
 	limit.MaxTextSize = 20

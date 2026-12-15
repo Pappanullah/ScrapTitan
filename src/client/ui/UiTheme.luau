@@ -558,6 +558,18 @@ function UiTheme.isWindowOpen(): boolean
 	return next(_openWindows) ~= nil
 end
 
+-- Ebene fuer Oeffnen-Knoepfe am Rand: unter dem Haupt-HUD, damit sie nie auf einem offenen
+-- Fenster liegen
+function UiTheme.sideLayer(name: string): ScreenGui
+	local gui = Instance.new("ScreenGui")
+	gui.Name = name
+	gui.ResetOnSpawn = false
+	gui.DisplayOrder = -2
+	gui.IgnoreGuiInset = true
+	gui.Parent = game:GetService("Players").LocalPlayer:WaitForChild("PlayerGui")
+	return gui
+end
+
 function UiTheme.createModalShell(
 	parent: Instance,
 	title: string,

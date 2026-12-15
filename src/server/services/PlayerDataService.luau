@@ -5,6 +5,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local GadgetConfig = require(Shared:WaitForChild("config"):WaitForChild("GadgetConfig"))
+local BoostConfig = require(Shared:WaitForChild("config"):WaitForChild("BoostConfig"))
 local GearConfig = require(Shared:WaitForChild("config"):WaitForChild("GearConfig"))
 local QuestRotation = require(script.Parent:WaitForChild("QuestRotation"))
 local Unlocks = require(Shared:WaitForChild("config"):WaitForChild("Unlocks"))
@@ -319,6 +320,13 @@ function PlayerDataService.addMaterial(player: Player, materialId: string, amoun
 	end
 end
 
+function PlayerDataService.boostMultiplier(player: Player, kind: "cash" | "cut"): number
+	local session = _sessions[player]
+	return if session
+		then BoostConfig.multiplier(session.profile.questProgress, kind, os.time())
+		else 1
+end
+
 function PlayerDataService.getCashMultiplier(player: Player): number
 	local _, comboMult = PlayerDataService.getComboMultiplier(player)
 	local indexMult = 1 + (PlayerDataService.getIndexBonusPercent(player) / 100)
@@ -332,6 +340,7 @@ function PlayerDataService.getCashMultiplier(player: Player): number
 	local session = _sessions[player]
 	if session then
 		mult *= 1 + GearConfig.setBonus(session.profile.questProgress)
+		mult *= BoostConfig.multiplier(session.profile.questProgress, "cash", os.time())
 	end
 	if PlayerDataService.ownsPass(player, "VIP") then
 		mult *= Monetization.VIP_CASH_MULTIPLIER

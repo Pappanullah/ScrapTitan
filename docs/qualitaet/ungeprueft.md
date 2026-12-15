@@ -85,3 +85,4 @@ Mehr als 10 offene Punkte = Sperre: nichts Neues bauen.
 - W4 Werkstatt (15.12.): Wirkung von Helm, Ruestung, Stiefel, Gluecksbringer, Klinge und Set-Bonus im Spiel; Material durch echte Gegner und Bosse; Balance am normalen Profil (Dock-Passiv sehr hoch).
 - W5a (15.12.): 12 neue Gegnerarten und 3 neue Bosse im Kampf, Frost-Vorarbeiter gar nicht gesehen, Balance der neuen Zonen, Karte mit 5 Inseln am Handy.
 - W5b (15.12.): Ereignis-Wirkungen im Kampf, Funde einsammeln, Ende nach 60 s, Tiere am echten Handy (Bildrate).
+- W6 (15.12.): echter Kauf (keine Artikel), Wirkung 2x Geld/Schnitt im Spiel gemessen, Ablauf, Speichern nach Neustart.

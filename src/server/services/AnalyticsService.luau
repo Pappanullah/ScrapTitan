@@ -204,6 +204,31 @@ function AnalyticsService.resetIncome(player: Player?): ()
 	end
 end
 
+local NOT_EARNED: { [string]: boolean } = {
+	BoostService = true,
+	MonetizationService = true,
+	DevConsoleService = true,
+}
+
+-- Geld je Minute seit dem Beitritt (oder Zuruecksetzen); nil, wenn noch nichts verdient
+function AnalyticsService.incomePerMinute(player: Player): number?
+	local entry = _income[player]
+	if not entry then
+		return nil
+	end
+	local total = 0
+	for source, amount in entry.sources do
+		-- Gekauftes und Test-Geld sind kein Sammeln
+		if not NOT_EARNED[source] then
+			total += amount
+		end
+	end
+	if total <= 0 then
+		return nil
+	end
+	return math.floor(total / (math.max(60, os.clock() - entry.since) / 60))
+end
+
 function AnalyticsService.incomeReport(player: Player): string
 	local entry = _income[player]
 	if not entry then

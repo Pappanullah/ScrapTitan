@@ -586,6 +586,8 @@ local REMOTE_NAMES: { string } = {
 	"ZoneMapState",
 	"GearAction",
 	"GearState",
+	"BoostAction",
+	"BoostState",
 }
 
 local Remotes = {}

@@ -2031,6 +2031,41 @@ do
 	end
 end
 
+-- 34. Weltausbau W6: Angebote ohne Artikel-Nummer, dokumentiert, Beschleuniger begrenzt
+do
+	local checkName = "34. Shop: Angebote dokumentiert, Platzhalter, Beschleuniger begrenzt"
+	local boost = fs.readFile("src/shared/config/BoostConfig.luau")
+	local store = fs.readFile("src/shared/config/Monetization.luau")
+	local page = fs.readFile("docs/wirtschaft/shop.md")
+	local problems: { string } = {}
+	local count = 0
+	for key in string.gmatch(boost, 'key = "(%w+)"') do
+		count += 1
+		if not string.find(store, key .. " = table.freeze", 1, true) then
+			table.insert(problems, key .. " fehlt in Monetization")
+		end
+		if not string.find(page, key, 1, true) then
+			table.insert(problems, key .. " fehlt in shop.md")
+		end
+	end
+	if count < 7 then
+		table.insert(problems, "weniger als 7 Angebote: " .. count)
+	end
+	if not string.find(boost, "MAX_SECONDS = 24 * 3600", 1, true) then
+		table.insert(problems, "Obergrenze 24 Stunden fehlt")
+	end
+	if
+		not string.find(fs.readFile("src/server/services/BoostService.luau"), "IsStudio()", 1, true)
+	then
+		table.insert(problems, "Gratis-Test ist nicht auf Studio begrenzt")
+	end
+	if #problems == 0 then
+		recordPass(checkName, "Angebote dokumentiert")
+	else
+		recordFail(checkName, table.concat(problems, "; "))
+	end
+end
+
 stdio.write(string.format("\nSummary:%d passed, %d failed\n", passed, failed))
 if failed > 0 then
 	process.exit(1)
