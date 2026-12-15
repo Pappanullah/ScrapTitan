@@ -749,6 +749,7 @@ Translations.PATTERNS = {
 	{ "^Talente zurück %$(.+)$", "Reset skills $%1" },
 	{ "^VERKAUFT!\\n(.+)$", "SOLD!\n%1" },
 	{ "^NEUER TITAN: (.+)$", "NEW TITAN: %1" },
+	{ "^KERN OFFEN! Stufe (.+)$", "CORE EXPOSED! Level %1" },
 	{ "^KERN OFFEN! (.+)$", "CORE EXPOSED! %1" },
 	{ "^Neuer Titan in (%d+)s%.%.%.$", "New Titan in %1s..." },
 	{ "^★ Neue Drohne aktiv!$", "★ New drone active!" },
