@@ -25,3 +25,9 @@ Mehr als 10 offene Punkte = Sperre: nichts Neues bauen.
 | U-24 | Effekt-Scheiben, Säure-Meldung, „AB!“-Höhe, Team-Ziel-Text, Volle-Tasche-mit-Kern (M-0334/0344/0349/0354/0355/0356) | D | nach dem Umbau nicht erneut ausgelöst | ein Titan-Kampf am Handy |
 | U-25 | Vereinfachte Meldungen, Tausch-Reiter, Reiter-Schrift, Titan-Grube-Text (M-0363 bis 0365, 0369, 0373, 0374) | D/C | Meldungen brauchen die jeweilige Situation | im Spiel auslösen |
 | U-26 | Wegpfeile blau, Spring-Treffer-Text, schmalere Sieg-Tafel, Balken ab 10 %, „Freigeschaltet“ größer (M-0346, 0189, 0357, 0361, 0377) | D | nicht einzeln angesehen | Tutorial, Sprung und Sieg am Handy |
+
+## Verlauf 2026-12-15 (nur Stufe C, deshalb bleiben die Zeilen oben stehen)
+
+- Sieg-Tafel per Testskript ausgeloest (Remote RaidMvpBanner, Studio 1643x519): Tafel „TITAN DOWN! / Your share: 100% · +$250“ steht mittig ueber der Figur, verdeckt weder Schneide-Knopf noch Titan-Leiste, verschwindet nach ca. 3 s, 0 Skriptfehler. Betrifft U-21, U-23, U-26. Offen: Handy-Breite (350) und echter Sieg.
+- Echter Kampf bis Kern per Testskript: Schnitt, „CORE EXPOSED!“, „CORE! Take it to your Dock · +$250“, „New Titan in 2s...“ gesehen (B), 0 Fehler. Roter Knopf „GO AROUND!“ erscheint, wenn die Figur zu weit vom Arm steht.
+- Nummern U-20, U-21, U-23, U-24 kommen doppelt vor; bei der naechsten Pflege neu durchnummerieren.
