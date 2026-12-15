@@ -45,3 +45,6 @@ Nichts veröffentlicht, nichts gekauft, keine Konten.
 - Spielertext/Filter: Es gibt keinen freien Spielertext; Team-Meldungen nutzen nur den Roblox-DisplayName (Code, Stufe D).
 - Kennung 203785492: nicht im gespeicherten Place (Suche in allen Diensten, Edit-Modus, 1.711 Objekte, 0 Treffer), nicht in `src/`, nicht im Laufzeit-Spiel (Phase 8/9). Damit nicht aus unserem Inhalt; vermutlich Studio-eigen (Stufe C/D). Mängel M-0181, M-0306, M-0333 so benannt, nicht mehr als „Quelle suchen“.
 - Saison-Pass-Fenster: Schalter `SEASON_PASS` aus, Fenster nirgends erreichbar; Umbau auf hellen Stil sinnlos, bis der Schalter an ist (dann zuerst Stil, dann an).
+
+## Nachtrag 5
+- Tasche-Balken wird ab 85 % rot und zeigt „FULL! · $…“ (vorher blieb er bernstein). Gesehen im Spiel (Stufe B, Profil zurückgesetzt auf 42 kg, per Schnitt gefüllt). `/smoketest` 37 PASS, 0 Fehler. Geändert: `StartHud.luau`. Dabei auch gesehen: „+Tentacle 2 Hook“ steht oben, nicht über den Füßen.

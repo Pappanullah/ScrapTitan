@@ -219,6 +219,10 @@ local function _buildMoneyCard(screenGui: ScreenGui): ()
 		-- weich fuellen statt springen
 		-- unter einem Zehntel waere der Balken nur ein Punkt mitten im Wort
 		fill.Visible = ratio >= 0.1
+		-- Phase 10: fast voll = rot, sonst bernstein
+		fill.BackgroundColor3 = if ratio >= 0.85
+			then UiTheme.COLORS.ACCENT_DANGER
+			else UiTheme.COLORS.ACCENT_AMBER
 		TweenService:Create(fill, TweenInfo.new(0.25), { Size = UDim2.fromScale(ratio, 1) }):Play()
 		-- Beute-Wert: man sieht bei jedem Fund, dass es sich lohnt
 		local worth = 0

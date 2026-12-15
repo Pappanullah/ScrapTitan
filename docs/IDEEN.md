@@ -14,7 +14,7 @@ Niemand hat sie verlangt. Sortiert nach Wirkung (W: 1–5) und Aufwand (A: 1 = S
 9. Teile prallen mit Funken am Boden auf – W3 A2
 10. „Zeit bis zur ersten Belohnung“ im Spiel messen und in die Analyse senden – W4 A1
 11. Verkaufsstand zeigt „+X $“ groß und lässt Münzen regnen – W3 A1
-12. Tasche-Anzeige wird gelb bei 80 %, rot bei 100 % – W3 A1
+12. Tasche-Anzeige wird ab 85 % rot – W3 A1 – **GEBAUT (Phase 10, `StartHud`)**
 13. Nächstes-Ziel-Pille zeigt Fortschrittsbalken („Stärke 3: 60 %“) – W4 A1
 14. Aufwertungs-Knopf pulsiert nur, wenn man es sich leisten kann – W4 A1
 15. Taschen-Stufen ab 8 neu abstimmen (Mangel Phase 8) – W4 A2
@@ -113,4 +113,4 @@ Niemand hat sie verlangt. Sortiert nach Wirkung (W: 1–5) und Aufwand (A: 1 = S
 
 ## Die 10 stärksten (nach Wirkung ÷ Aufwand)
 Nr. 72, 71, 10, 3, 4, 13, 14, 8, 79, 41.
-Gebaut in Phase 10: Nr. 1, 3 und 4. Der Rest ist nicht gebaut, weil jede dieser Ideen ein Gerätetest oder eine Messung auf deinem Handy braucht, die ich nicht belegen kann.
+Gebaut in Phase 10: Nr. 1, 3, 4 und 12 (12 gehört nicht zu den 10 stärksten). Der Rest ist nicht gebaut, weil jede dieser Ideen ein Gerätetest oder eine Messung auf deinem Handy braucht, die ich nicht belegen kann.
