@@ -933,10 +933,18 @@ do
 		table.insert(problems, "Missing " .. upgradesPath)
 	else
 		local upgSrc = fs.readFile(upgradesPath)
-		for _, cost in { "8500", "9200", "10000", "11500" } do
+		-- Stufe 8: Staerke 8500, Tempo 10000, Schild 11500. Die Tasche endet seit Phase 10 bei Stufe 7
+		-- (320 kg, letzte Kosten 4000), weil ein Titan hoechstens 271 kg wiegt.
+		for _, cost in { "8500", "10000", "11500" } do
 			if string.find(upgSrc, cost, 1, true) == nil then
 				table.insert(problems, "Upgrades.luau missing Lv.8 cost " .. cost)
 			end
+		end
+		if string.find(upgSrc, "{ 30, 50, 75, 110, 160, 230, 320 }", 1, true) == nil then
+			table.insert(problems, "Upgrades.luau: Tasche muss bei Stufe 7 (320 kg) enden")
+		end
+		if string.find(upgSrc, "{ 0, 60, 160, 380, 820, 1750, 4000 }", 1, true) == nil then
+			table.insert(problems, "Upgrades.luau: Tasche-Kosten bis Stufe 7 fehlen")
 		end
 	end
 
