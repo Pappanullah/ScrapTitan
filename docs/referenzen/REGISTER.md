@@ -25,7 +25,7 @@ Urteil „(gesehen)“ = im laufenden Spiel angesehen am 16.12.2026, Bilder in `
 | ID | Name deutsch | Name im Spiel | Kategorie | Zone | Fundstelle | Hoehe | Gleichzeitig | Prio | Stand | Urteil |
 |---|---|---|---|---|---|---|---|---|---|---|
 | MK1_RostKrake | MK-I Rost-Krake | MK-I Rust Kraken | A Titan | Heimatinsel | TitanConfig.luau:691 | 55 | 1 | 1 | offen | BEHALTEN: klare Figur, grosse Augen (gesehen) |
-| MK2_UhrwerkEngel | MK-II Uhrwerk-Engel | MK-II Clockwork Angel | A Titan | Heimatinsel | TitanConfig.luau:706 | 55 | 1 | 1 | Prompt fertig | VERBESSERN: eigenes Gesicht und Silhouette je Stufe (nicht einzeln gesehen) |
+| MK2_UhrwerkEngel | MK-II Uhrwerk-Engel | MK-II Clockwork Angel | A Titan | Heimatinsel | TitanConfig.luau:706 | 55 | 1 | 1 | Bild abgenommen | VERBESSERN: eigenes Gesicht und Silhouette je Stufe (nicht einzeln gesehen) |
 | MK3_AbyssalColossus | MK-III Tiefsee-Riese | MK-III Deep Sea Giant | A Titan | Heimatinsel | TitanConfig.luau:719 | 55 | 1 | 4 | offen | VERBESSERN: eigenes Gesicht und Silhouette je Stufe (nicht einzeln gesehen) |
 | MK4_AbyssalJuggernaut | MK-IV Tiefsee-Koloss | MK-IV Deep Sea Colossus | A Titan | Heimatinsel | TitanConfig.luau:732 | 55 | 1 | 4 | offen | VERBESSERN: eigenes Gesicht und Silhouette je Stufe (nicht einzeln gesehen) |
 | MK5_SolarBehemoth | MK-V Sonnen-Riese | MK-V Sun Giant | A Titan | Heimatinsel | TitanConfig.luau:745 | 55 | 1 | 4 | offen | VERBESSERN: eigenes Gesicht und Silhouette je Stufe (nicht einzeln gesehen) |
@@ -45,7 +45,7 @@ Urteil „(gesehen)“ = im laufenden Spiel angesehen am 16.12.2026, Bilder in `
 | ID | Name deutsch | Name im Spiel | Kategorie | Zone | Fundstelle | Hoehe | Gleichzeitig | Prio | Stand | Urteil |
 |---|---|---|---|---|---|---|---|---|---|---|
 | Boss_RustKraken | Tiefen-Krake | Deep Kraken | B Boss | Harbor | BossConfig.luau:68 | ca. 20 | 1 | 3 | offen | NEU: besteht aus nackten Quadern und Kugeln (Sphinx und Wal gesehen, Rest gleiche Bauart) |
-| Boss_ClockworkSphinx | Uhrwerk-Sphinx | Clockwork Sphinx | B Boss | GearDesert | BossConfig.luau:103 | ca. 20 | 1 | 3 | Prompt fertig | NEU: besteht aus nackten Quadern und Kugeln (Sphinx und Wal gesehen, Rest gleiche Bauart) |
+| Boss_ClockworkSphinx | Uhrwerk-Sphinx | Clockwork Sphinx | B Boss | GearDesert | BossConfig.luau:103 | ca. 20 | 1 | 3 | Bild abgenommen | NEU: besteht aus nackten Quadern und Kugeln (Sphinx und Wal gesehen, Rest gleiche Bauart) |
 | Boss_BogMother | Moor-Mutter | Bog Mother | B Boss | AcidSwamp | BossConfig.luau:146 | ca. 20 | 1 | 3 | offen | NEU: besteht aus nackten Quadern und Kugeln (Sphinx und Wal gesehen, Rest gleiche Bauart) |
 | Boss_FrostForeman | Frost-Vorarbeiter | Frost Foreman | B Boss | IceFactory | BossConfig.luau:189 | ca. 20 | 1 | 3 | offen | NEU: besteht aus nackten Quadern und Kugeln (Sphinx und Wal gesehen, Rest gleiche Bauart) |
 | Boss_MagmaSmith | Magma-Schmied | Magma Smith | B Boss | LavaForge | BossConfig.luau:234 | ca. 20 | 1 | 3 | offen | NEU: besteht aus nackten Quadern und Kugeln (Sphinx und Wal gesehen, Rest gleiche Bauart) |
@@ -62,7 +62,7 @@ Urteil „(gesehen)“ = im laufenden Spiel angesehen am 16.12.2026, Bilder in `
 
 | ID | Name deutsch | Name im Spiel | Kategorie | Zone | Fundstelle | Hoehe | Gleichzeitig | Prio | Stand | Urteil |
 |---|---|---|---|---|---|---|---|---|---|---|
-| SandSkitter | Sandflitzer | Sand Skitter | C Gegner (chaser) | GearDesert | EnemyConfig.luau:66 | 4-10 | 6 | 2 | Prompt fertig | NEU: Stapel aus Kugeln und Kloetzen (Wueste und Tiefsee gesehen) |
+| SandSkitter | Sandflitzer | Sand Skitter | C Gegner (chaser) | GearDesert | EnemyConfig.luau:66 | 4-10 | 6 | 2 | Modell (Blender) | NEU: Stapel aus Kugeln und Kloetzen (Wueste und Tiefsee gesehen) |
 | CogBeetle | Zahnrad-Kaefer | Cog Beetle | C Gegner (tank) | GearDesert | EnemyConfig.luau:96 | 4-10 | 3 | 2 | offen | NEU: Stapel aus Kugeln und Kloetzen (Wueste und Tiefsee gesehen) |
 | SpringJumper | Sprungfeder | Spring Hopper | C Gegner (jumper) | GearDesert | EnemyConfig.luau:125 | 4-10 | 4 | 2 | offen | NEU: Stapel aus Kugeln und Kloetzen (Wueste und Tiefsee gesehen) |
 | DustDevilBot | Staubwirbel | Dust Devil | C Gegner (charger) | GearDesert | EnemyConfig.luau:154 | 4-10 | 4 | 2 | offen | NEU: Stapel aus Kugeln und Kloetzen (Wueste und Tiefsee gesehen) |
@@ -108,7 +108,7 @@ Urteil „(gesehen)“ = im laufenden Spiel angesehen am 16.12.2026, Bilder in `
 
 | ID | Name deutsch | Name im Spiel | Kategorie | Zone | Fundstelle | Hoehe | Gleichzeitig | Prio | Stand | Urteil |
 |---|---|---|---|---|---|---|---|---|---|---|
-| Zahni | Zahni | Zahni | D Begleiter | ueberall | PetConfig.luau:57 | 2-3 | bis 8 | 1 | Prompt fertig | NEU: Kugel-Koerper ohne eigene Figur (nur im Code angesehen) |
+| Zahni | Zahni | Zahni | D Begleiter | ueberall | PetConfig.luau:57 | 2-3 | bis 8 | 1 | Modell (Blender) | NEU: Kugel-Koerper ohne eigene Figur (nur im Code angesehen) |
 | Packo | Packo | Packo | D Begleiter | ueberall | PetConfig.luau:59 | 2-3 | bis 8 | 2 | offen | NEU: Kugel-Koerper ohne eigene Figur (nur im Code angesehen) |
 | Flitz | Flitz | Flitz | D Begleiter | ueberall | PetConfig.luau:73 | 2-3 | bis 8 | 2 | offen | NEU: Kugel-Koerper ohne eigene Figur (nur im Code angesehen) |
 | Schnippi | Schnippi | Schnippi | D Begleiter | ueberall | PetConfig.luau:87 | 2-3 | bis 8 | 2 | offen | NEU: Kugel-Koerper ohne eigene Figur (nur im Code angesehen) |
@@ -226,7 +226,7 @@ Urteil „(gesehen)“ = im laufenden Spiel angesehen am 16.12.2026, Bilder in `
 
 | ID | Name deutsch | Name im Spiel | Kategorie | Zone | Fundstelle | Hoehe | Gleichzeitig | Prio | Stand | Urteil |
 |---|---|---|---|---|---|---|---|---|---|---|
-| FIG_spieler | Spielfigur mit Ausruestung | Player | F Figur | ueberall | noch nicht im Code (Spieler: eigener Roblox-Avatar) | 5 | 1 | 2 | Prompt fertig | NEU: es gibt keine Figuren |
+| FIG_spieler | Spielfigur mit Ausruestung | Player | F Figur | ueberall | noch nicht im Code (Spieler: eigener Roblox-Avatar) | 5 | 1 | 2 | Bild abgenommen | NEU: es gibt keine Figuren |
 | FIG_haendler | Schrotthaendler Bolle | Scrap Dealer | F Figur | Heimatinsel | noch nicht im Code (Spieler: eigener Roblox-Avatar) | 5 | 1 | 2 | offen | NEU: es gibt keine Figuren |
 | FIG_mechanikerin | Mechanikerin Nieta | Mechanic | F Figur | Heimatinsel | noch nicht im Code (Spieler: eigener Roblox-Avatar) | 5 | 1 | 2 | offen | NEU: es gibt keine Figuren |
 | FIG_kapitaen | Alter Kapitaen | Old Captain | F Figur | Schrotthafen | noch nicht im Code (Spieler: eigener Roblox-Avatar) | 5 | 1 | 2 | offen | NEU: es gibt keine Figuren |
@@ -335,7 +335,7 @@ Urteil „(gesehen)“ = im laufenden Spiel angesehen am 16.12.2026, Bilder in `
 
 | ID | Name deutsch | Name im Spiel | Kategorie | Zone | Fundstelle | Hoehe | Gleichzeitig | Prio | Stand | Urteil |
 |---|---|---|---|---|---|---|---|---|---|---|
-| GEB_verkaufsstand | Verkaufsstand | Sell Shop | J Gebaeude | Heimatinsel | HubBuilder.luau | 12 | 1 | 1 | Prompt fertig | VERBESSERN: erkennbar und bunt, Ausbaustufen fehlen (gesehen) |
+| GEB_verkaufsstand | Verkaufsstand | Sell Shop | J Gebaeude | Heimatinsel | HubBuilder.luau | 12 | 1 | 1 | Modell (Blender) | VERBESSERN: erkennbar und bunt, Ausbaustufen fehlen (gesehen) |
 | GEB_schmiede | Schmiede | Forge | J Gebaeude | Heimatinsel | HubBuilder.luau | 12 | 1 | 1 | offen | VERBESSERN: erkennbar und bunt, Ausbaustufen fehlen (gesehen) |
 | GEB_drohnenplatz | Drohnen-Platz | Drones | J Gebaeude | Heimatinsel | HubBuilder.luau | 12 | 1 | 1 | offen | VERBESSERN: erkennbar und bunt, Ausbaustufen fehlen (gesehen) |
 | GEB_teamziel | Gruppen-Ziel-Tafel | Team Goal | J Gebaeude | Heimatinsel | HubBuilder.luau | 12 | 1 | 1 | offen | VERBESSERN: erkennbar und bunt, Ausbaustufen fehlen (gesehen) |
@@ -366,7 +366,7 @@ Urteil „(gesehen)“ = im laufenden Spiel angesehen am 16.12.2026, Bilder in `
 
 | ID | Name deutsch | Name im Spiel | Kategorie | Zone | Fundstelle | Hoehe | Gleichzeitig | Prio | Stand | Urteil |
 |---|---|---|---|---|---|---|---|---|---|---|
-| LAND_GearDesert | Insel-Stimmung GearDesert | GearDesert | L Landschaft | GearDesert | ZoneIsland.luau | 180 breit | 1 | 2 | Prompt fertig | NEU: kahle Scheibe mit wenigen Grundformen (gesehen) |
+| LAND_GearDesert | Insel-Stimmung GearDesert | GearDesert | L Landschaft | GearDesert | ZoneIsland.luau | 180 breit | 1 | 2 | Bild abgenommen | NEU: kahle Scheibe mit wenigen Grundformen (gesehen) |
 | LAND_GearDesert_wahrzeichen | Wahrzeichen GearDesert | - | L Landschaft | GearDesert | ZoneIsland.luau | 50-80 | 1 | 2 | offen | NEU: kahle Scheibe mit wenigen Grundformen (gesehen) |
 | LAND_GearDesert_boden | Boden, Klippen, Fluessiges GearDesert | - | L Landschaft | GearDesert | ZoneIsland.luau | - | 1 | 3 | offen | NEU: kahle Scheibe mit wenigen Grundformen (gesehen) |
 | LAND_GearDesert_pflanzen | Pflanzen (8 Arten) GearDesert | - | L Landschaft | GearDesert | ZoneIsland.luau | 2-12 | viele | 3 | offen | NEU: kahle Scheibe mit wenigen Grundformen (gesehen) |
@@ -514,7 +514,7 @@ Urteil „(gesehen)“ = im laufenden Spiel angesehen am 16.12.2026, Bilder in `
 
 | ID | Name deutsch | Name im Spiel | Kategorie | Zone | Fundstelle | Hoehe | Gleichzeitig | Prio | Stand | Urteil |
 |---|---|---|---|---|---|---|---|---|---|---|
-| STIL_poster | Stil-Poster | Style Poster | Q Extra | ueberall | docs/referenzen/STILBIBEL.md | - | 1 | 1 | Prompt fertig | NEU: legt den Stil fest |
+| STIL_poster | Stil-Poster | Style Poster | Q Extra | ueberall | docs/referenzen/STILBIBEL.md | - | 1 | 1 | Bild abgenommen | NEU: legt den Stil fest |
 | EXTRA_groessen | Groessenvergleich aller Wesen | Size Chart | Q Extra | ueberall | noch nicht im Code | - | 1 | 4 | offen | NEU |
 | EXTRA_schatten | Schattenriss-Poster Gegner | Silhouettes | Q Extra | ueberall | noch nicht im Code | - | 1 | 4 | offen | NEU |
 | EXTRA_farben | Farb-Poster je Zone | Color Chart | Q Extra | ueberall | noch nicht im Code | - | 1 | 4 | offen | NEU |

@@ -371,16 +371,16 @@ def write_sheets():
         (folder / "blatt.md").write_text("\n".join(out), encoding="utf-8")
 
 
-def write_packet():
-    md = ["# PAKET 01: acht Anker-Bilder", "",
-          "Am einfachsten über `PAKET_01.html` (Doppelklick, dann Knoepfe).", ""]
+def write_packet(number="01", title="acht Anker-Bilder", note=None):
+    md = ["# PAKET %s: %s" % (number, title), "",
+          "Am einfachsten über `PAKET_%s.html` (Doppelklick, dann Knöpfe)." % number, ""]
     for n, it in enumerate(ITEMS, 1):
         md += ["## Bild %d: %s" % (n, it["name"]), "", "Speichern als: `%s.png` in `docs/referenzen/eingang/`" % it["file"],
                "Zusätzlich in Gemini hochladen: %s" % it["upload"], "Du solltest sehen: %s" % it["check"], "",
                "```text", full_prompt(it), "```", ""]
         for title, sentence in repairs(it["parts"]):
             md += ["Wenn %s:" % title, "", "```text", sentence, "```", ""]
-    (OUT / "PAKET_01.md").write_text("\n".join(md), encoding="utf-8")
+    (OUT / ("PAKET_%s.md" % number)).write_text("\n".join(md), encoding="utf-8")
 
     texts, cards = [], []
 
@@ -402,7 +402,7 @@ def write_packet():
         )
     page = """<!doctype html>
 <html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SCRAP TITAN Paket 01</title><style>
+<title>SCRAP TITAN Paket %NUMBER%</title><style>
 body{font-family:Segoe UI,Arial,sans-serif;background:#141824;color:#EDE8DA;max-width:760px;margin:0 auto;padding:16px}
 section{background:#222a40;border-radius:14px;padding:16px 20px;margin:18px 0}
 button{border:0;border-radius:10px;cursor:pointer;font-weight:700;color:#141824;margin:4px 6px 4px 0}
@@ -410,15 +410,15 @@ button{border:0;border-radius:10px;cursor:pointer;font-weight:700;color:#141824;
 code{background:#141824;padding:6px 10px;border-radius:8px;font-size:17px}
 ol{font-size:18px;line-height:1.7}
 </style></head><body>
-<h1>Paket 01: acht Bilder</h1>
+<h1>Paket %NUMBER%: %COUNT% Bilder</h1>
 <ol>
 <li>Klicke den grünen Knopf <b>Text kopieren</b>.</li>
 <li>Öffne Gemini, lade das genannte Bild mit hoch, füge den Text ein (Strg und V), drücke Enter.</li>
 <li>Gefällt das Bild: speichere es unter dem genannten Namen.</li>
 <li>Lege es in den Ordner <code>C:\\Dev\\Roblox\\ScrapTitan\\docs\\referenzen\\eingang</code></li>
-<li>Fertig mit allen acht? Schreib mir: <b>Paket fertig</b></li>
+<li>Fertig mit allen %COUNT%? Schreib mir: <b>Paket fertig</b></li>
 </ol>
-<p><b>Wichtig:</b> Mach zuerst Bild 1. Lade es dann bei Bild 2 bis 8 mit hoch.</p>
+<p><b>Wichtig:</b> %NOTE%</p>
 %CARDS%
 <script>
 const T=%TEXTS%;
@@ -428,12 +428,19 @@ document.execCommand("copy");a.remove();done()};
 navigator.clipboard?navigator.clipboard.writeText(T[i]).then(done,old):old()}
 </script></body></html>
 """
+    note = note or "Mach zuerst Bild 1. Lade es dann bei Bild 2 bis %d mit hoch." % len(ITEMS)
+    page = page.replace("%NUMBER%", number).replace("%COUNT%", str(len(ITEMS))).replace("%NOTE%", html.escape(note))
     page = page.replace("%CARDS%", "\n".join(cards)).replace("%TEXTS%", json.dumps(texts).replace("</", "<\\/"))
-    (OUT / "PAKET_01.html").write_text(page, encoding="utf-8")
+    (OUT / ("PAKET_%s.html" % number)).write_text(page, encoding="utf-8")
 
 
-(OUT / "eingang").mkdir(parents=True, exist_ok=True)
-(OUT / "eingang/.gitkeep").write_text("", encoding="utf-8")
-write_sheets()
-write_packet()
-print(len(ITEMS), "Bilder;", "kuerzester Prompt", min(len(full_prompt(i).split()) for i in ITEMS), "Woerter")
+def main():
+    (OUT / "eingang").mkdir(parents=True, exist_ok=True)
+    (OUT / "eingang/.gitkeep").write_text("", encoding="utf-8")
+    write_sheets()
+    write_packet()
+    print(len(ITEMS), "Bilder;", "kuerzester Prompt", min(len(full_prompt(i).split()) for i in ITEMS), "Woerter")
+
+
+if __name__ == "__main__":
+    main()

@@ -1,6 +1,6 @@
 # STILBIBEL: SCRAP TITAN
 
-Stand: 16.12.2026, **Entwurf**. Gilt endgültig, sobald die Anker-Bilder aus Paket 01 abgenommen sind.
+Stand: 16.12.2026, **gültig**. Die Anker-Bilder aus Paket 01 sind abgenommen (siehe `ABNAHME_01.md`).
 Ergänzt `docs/o77/stilbibel.md` (Regeln für den Weltbau); bei Widerspruch gilt diese Datei.
 
 ## In einem Satz

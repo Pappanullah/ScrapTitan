@@ -10,6 +10,9 @@ ROOT = Path(__file__).resolve().parents[2]
 CFG = ROOT / "src/shared/config"
 ANKER = {"STIL_poster", "FIG_spieler", "MK2_UhrwerkEngel", "Boss_ClockworkSphinx",
          "SandSkitter", "Zahni", "GEB_verkaufsstand", "LAND_GearDesert"}
+STAND = {"STIL_poster": "Bild abgenommen", "FIG_spieler": "Bild abgenommen", "MK2_UhrwerkEngel": "Bild abgenommen",
+         "Boss_ClockworkSphinx": "Bild abgenommen", "LAND_GearDesert": "Bild abgenommen",
+         "SandSkitter": "Modell (Blender)", "Zahni": "Modell (Blender)", "GEB_verkaufsstand": "Modell (Blender)"}
 
 
 def text(name):
@@ -35,7 +38,7 @@ ROWS = []
 
 
 def add(ident, german, english, cat, zone, where, height, seen, prio, verdict):
-    state = "Prompt fertig" if ident in ANKER else "offen"
+    state = STAND.get(ident, "Prompt fertig" if ident in ANKER else "offen")
     ROWS.append((ident, german, english, cat, zone, where, height, seen, prio, state, verdict))
 
 
@@ -273,7 +276,7 @@ many("Q Extra", [("EXTRA_%s" % k, g, e, "ueberall") for k, g, e in [
      "noch nicht im Code", "-", "1", 4, "NEU")
 ROWS[[r[0] for r in ROWS].index("EXTRA_stil")] = ("STIL_poster", "Stil-Poster", "Style Poster", "Q Extra",
                                                   "ueberall", "docs/referenzen/STILBIBEL.md", "-", "1", 1,
-                                                  "Prompt fertig", "NEU: legt den Stil fest")
+                                                  STAND["STIL_poster"], "NEU: legt den Stil fest")
 
 IDEAS = {
     "Heimatinsel": ["Wetterhahn aus Zahnraedern", "Schrott-Brunnen mit Muenzfontaene", "Postkasten-Roboter",
