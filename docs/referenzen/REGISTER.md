@@ -63,10 +63,10 @@ Urteil „(gesehen)“ = im laufenden Spiel angesehen am 16.12.2026, Bilder in `
 | ID | Name deutsch | Name im Spiel | Kategorie | Zone | Fundstelle | Hoehe | Gleichzeitig | Prio | Stand | Urteil |
 |---|---|---|---|---|---|---|---|---|---|---|
 | SandSkitter | Sandflitzer | Sand Skitter | C Gegner (chaser) | GearDesert | EnemyConfig.luau:66 | 4-10 | 6 | 2 | Modell (Blender) | NEU: Stapel aus Kugeln und Kloetzen (Wueste und Tiefsee gesehen) |
-| CogBeetle | Zahnrad-Kaefer | Cog Beetle | C Gegner (tank) | GearDesert | EnemyConfig.luau:96 | 4-10 | 3 | 2 | offen | NEU: Stapel aus Kugeln und Kloetzen (Wueste und Tiefsee gesehen) |
-| SpringJumper | Sprungfeder | Spring Hopper | C Gegner (jumper) | GearDesert | EnemyConfig.luau:125 | 4-10 | 4 | 2 | offen | NEU: Stapel aus Kugeln und Kloetzen (Wueste und Tiefsee gesehen) |
-| DustDevilBot | Staubwirbel | Dust Devil | C Gegner (charger) | GearDesert | EnemyConfig.luau:154 | 4-10 | 4 | 2 | offen | NEU: Stapel aus Kugeln und Kloetzen (Wueste und Tiefsee gesehen) |
-| ClockMender | Uhrwerk-Heiler | Clock Mender | C Gegner (mender) | GearDesert | EnemyConfig.luau:182 | 4-10 | 2 | 2 | offen | NEU: Stapel aus Kugeln und Kloetzen (Wueste und Tiefsee gesehen) |
+| CogBeetle | Zahnrad-Kaefer | Cog Beetle | C Gegner (tank) | GearDesert | EnemyConfig.luau:96 | 4-10 | 3 | 2 | Modell (Blender) | NEU: Stapel aus Kugeln und Kloetzen (Wueste und Tiefsee gesehen) |
+| SpringJumper | Sprungfeder | Spring Hopper | C Gegner (jumper) | GearDesert | EnemyConfig.luau:125 | 4-10 | 4 | 2 | Modell (Blender) | NEU: Stapel aus Kugeln und Kloetzen (Wueste und Tiefsee gesehen) |
+| DustDevilBot | Staubwirbel | Dust Devil | C Gegner (charger) | GearDesert | EnemyConfig.luau:154 | 4-10 | 4 | 2 | Modell (Blender) | NEU: Stapel aus Kugeln und Kloetzen (Wueste und Tiefsee gesehen) |
+| ClockMender | Uhrwerk-Heiler | Clock Mender | C Gegner (mender) | GearDesert | EnemyConfig.luau:182 | 4-10 | 2 | 2 | Modell (Blender) | NEU: Stapel aus Kugeln und Kloetzen (Wueste und Tiefsee gesehen) |
 | SludgeCrawler | Schlammkriecher | Sludge Crawler | C Gegner (swarm) | AcidSwamp | EnemyConfig.luau:210 | 4-10 | 3 | 2 | offen | NEU: Stapel aus Kugeln und Kloetzen (Wueste und Tiefsee gesehen) |
 | AcidSpitter | Saeurespucker | Acid Spitter | C Gegner (spitter) | AcidSwamp | EnemyConfig.luau:237 | 4-10 | 4 | 2 | offen | NEU: Stapel aus Kugeln und Kloetzen (Wueste und Tiefsee gesehen) |
 | BogLurker | Moor-Lauerer | Bog Lurker | C Gegner (lurker) | AcidSwamp | EnemyConfig.luau:266 | 4-10 | 3 | 2 | offen | NEU: Stapel aus Kugeln und Kloetzen (Wueste und Tiefsee gesehen) |
@@ -239,7 +239,7 @@ Urteil „(gesehen)“ = im laufenden Spiel angesehen am 16.12.2026, Bilder in `
 
 | ID | Name deutsch | Name im Spiel | Kategorie | Zone | Fundstelle | Hoehe | Gleichzeitig | Prio | Stand | Urteil |
 |---|---|---|---|---|---|---|---|---|---|---|
-| WERK_cutter1 | Rost-Brenner | - | G Werkzeug | ueberall | ToolTiers.luau:19 | 3 | je Spieler | 1 | offen | VERBESSERN: 3D-Modelle vorhanden (nicht einzeln gesehen) |
+| WERK_cutter1 | Rost-Brenner | - | G Werkzeug | ueberall | ToolTiers.luau:19 | 3 | je Spieler | 1 | Modell (Blender) | VERBESSERN: 3D-Modelle vorhanden (nicht einzeln gesehen) |
 | WERK_cutter2 | Plasma-Cutter | - | G Werkzeug | ueberall | ToolTiers.luau:29 | 3 | je Spieler | 3 | offen | VERBESSERN: 3D-Modelle vorhanden (nicht einzeln gesehen) |
 | WERK_cutter3 | Laser-Lanze | - | G Werkzeug | ueberall | ToolTiers.luau:39 | 3 | je Spieler | 3 | offen | VERBESSERN: 3D-Modelle vorhanden (nicht einzeln gesehen) |
 | WERK_cutter4 | Kryo-Säge | - | G Werkzeug | ueberall | ToolTiers.luau:49 | 3 | je Spieler | 3 | offen | VERBESSERN: 3D-Modelle vorhanden (nicht einzeln gesehen) |
@@ -258,7 +258,7 @@ Urteil „(gesehen)“ = im laufenden Spiel angesehen am 16.12.2026, Bilder in `
 | AUSR_helmet | Helm (5 Stufen) | Helmet | H Ausruestung | ueberall | GearConfig.luau:67 | 1-3 | je Spieler | 2 | offen | NEU: hat noch kein sichtbares Teil am Spieler (Code) |
 | AUSR_armor | Ruestung (5 Stufen) | Armor | H Ausruestung | ueberall | GearConfig.luau:75 | 1-3 | je Spieler | 2 | offen | NEU: hat noch kein sichtbares Teil am Spieler (Code) |
 | AUSR_charm | Gluecksbringer (5 Stufen) | Lucky Charm | H Ausruestung | ueberall | GearConfig.luau:83 | 1-3 | je Spieler | 2 | offen | NEU: hat noch kein sichtbares Teil am Spieler (Code) |
-| AUSR_rucksack | Rucksack leer bis ueberquellend | Backpack | H Ausruestung | ueberall | ScrapOutfitService.luau | 3 | je Spieler | 1 | offen | VERBESSERN (Anzug gesehen, Rucksack nicht einzeln) |
+| AUSR_rucksack | Rucksack leer bis ueberquellend | Backpack | H Ausruestung | ueberall | ScrapOutfitService.luau | 3 | je Spieler | 1 | Modell (Blender) | VERBESSERN (Anzug gesehen, Rucksack nicht einzeln) |
 
 ## Kategorie I (66)
 

@@ -31,7 +31,7 @@ def rgb(hexcode):
     return (*out, 1.0)
 
 
-GLOW = {"FFF0A0", "3CC8FF", "FFB3B8"}
+GLOW = {"FFF0A0", "3CC8FF", "FFB3B8", "F7F0C0"}
 
 
 def material(hexcode):
@@ -115,13 +115,21 @@ def S(x, y, z):
     return Matrix.Diagonal((x, y, z, 1))
 
 
+DETAIL = 0.75
+
+
+def fewer(count, least=6):
+    return max(min(count, least), int(round(count * DETAIL)))
+
+
 def sphere(segments=16, rings=10, radius=1.0):
-    return lambda bm: bmesh.ops.create_uvsphere(bm, u_segments=segments, v_segments=rings, radius=radius)
+    return lambda bm: bmesh.ops.create_uvsphere(bm, u_segments=fewer(segments), v_segments=fewer(rings, 4),
+                                               radius=radius)
 
 
 def cyl(radius, depth, segments=12, radius2=None, bevel=0.0):
     def build(bm):
-        bmesh.ops.create_cone(bm, cap_ends=True, segments=segments, radius1=radius,
+        bmesh.ops.create_cone(bm, cap_ends=True, segments=fewer(segments, 8), radius1=radius,
                               radius2=radius if radius2 is None else radius2, depth=depth)
         if bevel:
             edges = [e for e in bm.edges if len(e.link_faces) == 2 and e.calc_face_angle(0) > 1.0]
@@ -140,6 +148,8 @@ def box(x, y, z, bevel=0.05):
 
 
 def torus(major, minor, seg=14, ring=6):
+    seg, ring = fewer(seg, 10), fewer(ring, 4)
+
     def build(bm):
         rows = []
         for i in range(seg):
@@ -186,12 +196,14 @@ def sweep(points, radii, sides):
     """Ein geschlossener Schlauch entlang der Punkte mit je eigenem Radius."""
     def build(bm):
         rings = []
+        across = None
         for i, (point, radius) in enumerate(zip(points, radii)):
             tangent = (points[min(i + 1, len(points) - 1)] - points[max(i - 1, 0)]).normalized()
-            # fester Bezugsrahmen (quer = Y), damit sich die Ringe nicht gegeneinander verdrehen
-            across = Vector((0, 1, 0))
-            normal = tangent.cross(across).normalized()
-            across = normal.cross(tangent).normalized()
+            if across is None:
+                across = tangent.orthogonal().normalized()
+            # Bezugsrahmen mitfuehren, damit sich die Ringe nicht gegeneinander verdrehen
+            across = (across - tangent * across.dot(tangent)).normalized()
+            normal = tangent.cross(across)
             rings.append([bm.verts.new(point + (across * math.cos(a) + normal * math.sin(a)) * radius)
                           for a in (2 * math.pi * j / sides for j in range(sides))])
         bm.faces.new(rings[0][::-1])
@@ -577,7 +589,7 @@ def verkaufsstand():
 VIEWS = (("vorne", 0), ("links", 90), ("hinten", 180), ("dreiviertel", 35))
 
 
-def render(collection, folder, width=2.6, height=1.9, size=680):
+def render(collection, folder, width=2.6, height=1.9, size=680, views=VIEWS, lift=0.22):
     """Vier orthografische Ansichten wie auf dem Referenzblatt. width/height = Ausschnitt in Studs."""
     sc = scene()
     for child in sc.collection.children:
@@ -623,10 +635,10 @@ def render(collection, folder, width=2.6, height=1.9, size=680):
     middle = (low + high) / 2
     os.makedirs(folder, exist_ok=True)
     paths = []
-    for name, angle in VIEWS:
+    for name, angle in views:
         direction = R(angle, "Z") @ Vector((0, -1, 0))
-        if name == "dreiviertel":
-            direction = (direction + Vector((0, 0, 0.22))).normalized()
+        if name not in ("vorne", "links", "hinten"):
+            direction = (direction + Vector((0, 0, lift))).normalized()
         cam.location = middle + direction * 30
         cam.rotation_euler = (-direction).to_track_quat("-Z", "Y").to_euler()
         sc.render.filepath = os.path.join(folder, name + ".png")
@@ -640,6 +652,30 @@ MODELS = {"SandSkitter": (sandskitter, 5.2, 4.6), "Zahni": (zahni, 2.9, 2.9),
           "GEB_verkaufsstand": (verkaufsstand, 14.5, 13.5)}
 
 
+def render_parts(collection, folder, groups, angle, lift):
+    """Jedes Teil eines Blatts einzeln, gleicher Blickwinkel."""
+    parts = list(collection.objects)
+    biggest = Vector((0, 0, 0))
+    for group in groups:
+        mine = [ob for ob in parts if ob.name.split("__")[1] == group]
+        points = [ob.matrix_world @ Vector(c) for ob in mine for c in ob.bound_box]
+        low = Vector([min(p[i] for p in points) for i in range(3)])
+        high = Vector([max(p[i] for p in points) for i in range(3)])
+        biggest = Vector([max(biggest[i], (high - low)[i]) for i in range(3)])
+        for ob in parts:
+            ob.hide_render = ob not in mine
+
+        class Only:
+            objects = mine
+            name = collection.name
+
+        side = max(high - low) * 1.45
+        render(Only, folder, side, side, 520, ((group, angle),), lift)
+    for ob in parts:
+        ob.hide_render = False
+    return tuple(round(v, 2) for v in biggest)
+
+
 def build(root, name):
     fn, width, height = MODELS[name]
     bpy.context.view_layer.update()
@@ -647,7 +683,10 @@ def build(root, name):
     scene()
     bpy.context.view_layer.update()
     folder = os.path.join(root, "docs", "referenzen", "render", name)
-    _, size = render(collection, folder, width, height)
+    if name in globals().get("SHEETS", {}):
+        size = render_parts(collection, folder, *SHEETS[name])
+    else:
+        _, size = render(collection, folder, width, height)
     export = os.path.join(root, "assets", "blender", "bilderbuch")
     os.makedirs(export, exist_ok=True)
     for ob in bpy.context.view_layer.objects:

@@ -12,7 +12,9 @@ ANKER = {"STIL_poster", "FIG_spieler", "MK2_UhrwerkEngel", "Boss_ClockworkSphinx
          "SandSkitter", "Zahni", "GEB_verkaufsstand", "LAND_GearDesert"}
 STAND = {"STIL_poster": "Bild abgenommen", "FIG_spieler": "Bild abgenommen", "MK2_UhrwerkEngel": "Bild abgenommen",
          "Boss_ClockworkSphinx": "Bild abgenommen", "LAND_GearDesert": "Bild abgenommen",
-         "SandSkitter": "Modell (Blender)", "Zahni": "Modell (Blender)", "GEB_verkaufsstand": "Modell (Blender)"}
+         "SandSkitter": "Modell (Blender)", "Zahni": "Modell (Blender)", "GEB_verkaufsstand": "Modell (Blender)",
+         "WERK_cutter1": "Modell (Blender)", "AUSR_rucksack": "Modell (Blender)", "BEUTE_start": "Modell (Blender)", "CogBeetle": "Modell (Blender)", "SpringJumper": "Modell (Blender)", "DustDevilBot": "Modell (Blender)", "ClockMender": "Modell (Blender)", "LAND_wueste_bausatz": "Modell (Blender)",
+         "ICON_spiel": "Bild abgenommen"}
 
 
 def text(name):
