@@ -1,12 +1,13 @@
 # SCRAP TITAN: Übergabe für neue Sitzungen
 
-Stand: 15.12.2026, Phase 4 des Auftrags „Andere Liga“ (`docs/AUFTRAG_ANDERE_LIGA.md`).
+Stand: 18.12.2026, Weltausbau W8 + Bilderbuch des Schrotts (auf `andere-liga`).
 Alle Zahlen stehen in [ZAHLEN.md](ZAHLEN.md) und werden aus dem Code erzeugt. Hier stehen keine festen Zahlen.
 Der alte Handoff (bis Overhaul 73) liegt in `docs/archiv/AGENT_HANDOFF_bis_O73.md` und ist nur Geschichte.
 
 ## 1. Was das Spiel ist
-Roblox-Spiel (Luau, Rojo). Spieler zerlegen einen riesigen Titan mit einem Schneidgerät, tragen die Teile ins Dock,
-verkaufen, werten auf, schalten Talente, Stil und Sammlung frei. Läuft auf einer bunten Insel (Dock, Schmiede, Hafen, Gießerei).
+Roblox-Spiel (Luau, Rojo). Spieler zerlegen riesige Titanen mit einem Schneidgerät, tragen die Teile ins Dock,
+verkaufen, werten Werkzeug, Rucksack und Ausrüstung auf, bekämpfen Zonen-Gegner und Bosse und schalten Begleiter, Talente, Stil und Sammlung frei.
+Läuft auf einer bunten Inselwelt (Schrotthafen, Gießerei, Riesenrad, Spielplatz sowie 10 Zonen-Inseln mit Katapult, Seilbahnen und Schnellreise).
 
 ## 2. Ordner
 | Pfad | Inhalt |
@@ -32,7 +33,8 @@ Rojo bildet `src/shared` auf `ReplicatedStorage.Shared`, `src/server` auf `Serve
 
 ## 4. Schalter
 `src/shared/config/FeatureFlags.luau`. Aktuelle Werte in ZAHLEN.md. Die `NEW_*`-Schalter sind fest an (alter Weg entfernt oder nur noch Rückfall).
-Abgeschaltete, aber noch vorhandene Funktionen (für Phase 8): Handel, Saison-Pass, Gadgets, Welt-Ereignisse, Dock-Verteidigung, Server-Kopfgeld.
+Aktive Weltausbau-Systeme: 10 Zonen (`WorldConfig`, `ZoneTravelService`), 40 Gegnerarten (`EnemyConfig`, `EnemyService`), 12 Bosse (`BossConfig`, `BossService`), 6 Ausrüstungsteile × 5 Stufen (`GearConfig`, `GearService`), 8 Begleiter (`PetConfig`, `PetService`) und Boosts (`BoostService`).
+Abgeschaltete, aber noch vorhandene Funktionen: Handel, Saison-Pass, Gadgets, Welt-Ereignisse, Dock-Verteidigung, Server-Kopfgeld.
 
 ## 5. Prüfen
 | Was | Befehl |

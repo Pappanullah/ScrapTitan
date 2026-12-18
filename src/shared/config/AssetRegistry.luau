@@ -178,6 +178,19 @@ AssetRegistry.NAMES = table.freeze({
 	TitanV2_KrakeArm7B = "TitanV2_KrakeArm7B",
 	TitanV2_KrakeArm8A = "TitanV2_KrakeArm8A",
 	TitanV2_KrakeArm8B = "TitanV2_KrakeArm8B",
+
+	-- Bilderbuch des Schrotts (11 Modelle)
+	AUSR_rucksack = "AUSR_rucksack",
+	BEUTE_start = "BEUTE_start",
+	ClockMender = "ClockMender",
+	CogBeetle = "CogBeetle",
+	DustDevilBot = "DustDevilBot",
+	GEB_verkaufsstand = "GEB_verkaufsstand",
+	LAND_wueste = "LAND_wueste",
+	SandSkitter = "SandSkitter",
+	SpringJumper = "SpringJumper",
+	WERK_cutter1 = "WERK_cutter1",
+	Zahni = "Zahni",
 })
 
 local namesSet: { [string]: boolean } = {}

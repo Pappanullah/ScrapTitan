@@ -859,6 +859,7 @@ Translations.PARTS = {
 	{ "Tiefen-Krake", "Deep Kraken" },
 	{ "Uhrwerk-Sphinx", "Clockwork Sphinx" },
 	{ "Moor-Mutter", "Bog Mother" },
+	{ "Rost-Krake", "Rust Kraken" },
 	{ " - Tentakel", " - Tentacles" },
 	{ ": Tentakel!", ": Tentacles!" },
 	{ " - Tintenregen", " - Ink Rain" },
@@ -1254,6 +1255,7 @@ Translations.PARTS = {
 -- Lua-Muster fuer Texte mit Zahlen oder Namen
 Translations.PATTERNS = {
 	{ "^★ Starterpaket: %+%$(%d+)$", "★ Starter pack: +$%1" },
+	{ "^★ (.+) hat deinen Hangar gehypt!$", "★ %1 hyped your hangar!" },
 	{ "^★ Geschenk! %+%$(%d+)$", "★ Gift! +$%1" },
 	{ "^(.-) will tauschen!$", "%1 wants to trade!" },
 	{ "^◆ Spring%-Treffer: (.-)× stärker!$", "◆ Jump hit: %1× stronger!" },

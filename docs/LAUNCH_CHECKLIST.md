@@ -1,4 +1,4 @@
-# SCRAP TITAN – Veröffentlichungs-Checkliste (Stand 15.12.2026, Version 1.0.0-rc1)
+# SCRAP TITAN – Veröffentlichungs-Checkliste (Stand 18.12.2026, Version 1.0.0-rc1)
 
 Die alte Liste (mit 5 Zonen, Bosskampf, Exo-Suit) stimmte nicht mehr mit dem Spiel überein und liegt in `docs/archiv/LAUNCH_CHECKLIST_rc1.md`. Alle Zahlen stehen in `docs/ZAHLEN.md`. Nichts hier wurde veröffentlicht oder gekauft.
 
@@ -25,16 +25,16 @@ Die alte Liste (mit 5 Zonen, Bosskampf, Exo-Suit) stimmte nicht mehr mit dem Spi
 **Deutsch**
 - Titel: SCRAP TITAN
 - Kurz: Zerlege riesige Schrott-Titanen, sammle die Teile, verkaufe sie und rüste dein Werkzeug auf. Je seltener der Titan, desto mehr Geld!
-- Du kannst: schneiden (E), Beute tragen, verkaufen, Stärke/Tasche/Tempo aufwerten, Drohne und Stil freischalten, jeden Tag ein Geschenk holen.
+- Du kannst: Titanen und Zonen-Gegner zerschneiden (E), Bosse besiegen, Beute tragen, verkaufen, Werkzeug/Tasche/Ausrüstung aufwerten, 10 Zonen erkunden, Begleiter & Stile freischalten, jeden Tag ein Geschenk holen.
 - Steuerung: E schneiden · B Shop · N Menü
 
 **English**
 - Title: SCRAP TITAN
 - Short: Cut up giant scrap Titans, collect the parts, sell them and upgrade your cutter. The rarer the Titan, the more cash!
-- You can: cut (E), carry loot, sell, upgrade power/bag/speed, unlock a drone and styles, claim a gift every day.
+- You can: cut up Titans and zone enemies (E), defeat bosses, carry loot, sell, upgrade cutter/bag/gear, explore 10 zones, unlock companions & styles, claim a gift every day.
 - Controls: E cut · B shop · N menu
 
-Nicht in die Texte schreiben (im Spiel abgeschaltet): Zonen, Boss-Kampf, Handel, Saison-Pass, Gadgets, Welt-Ereignisse, Dock-Verteidigung.
+Nicht in die Texte schreiben (im Spiel abgeschaltet): Handel, Saison-Pass, Gadgets, Welt-Ereignisse, Dock-Verteidigung, Server-Kopfgeld.
 
 ## D. Regeln von Roblox, die du kennen musst
 - **Zufalls-Kaufartikel:** Wer Zufall mit Robux verkauft, muss die Chancen zeigen. Die Kisten-Wette wurde gelöscht. `DoubleLuck` und „Server 2× Luck“ erhöhen Zufalls-Fallchancen (Titan-Kerne, Mutationen): **vor dem Freischalten prüfen, dass die Chancen im Spiel sichtbar stehen** (offen, nicht geprüft).
