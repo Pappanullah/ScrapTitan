@@ -253,6 +253,36 @@ end
 local TOOL_SCALE = 1.4
 
 local function _buildChunkyCutter(model: Model, hand: BasePart, tierDef: ExoCutterTierDef): ()
+	if tierDef.tier == 1 and AssetRegistry.has("WERK_cutter1") then
+		local cloned = AssetRegistry.cloneVisual(
+			"WERK_cutter1",
+			hand.CFrame * CFrame.new(0, -0.18, -0.45),
+			model,
+			{
+				anchored = false,
+				canCollide = false,
+				alignBottom = false,
+				skipPbrAutoMap = true,
+			}
+		)
+		if cloned then
+			local nozzleAnchor = _configureClonedRig(cloned, hand, tierDef)
+			if nozzleAnchor then
+				local att = Instance.new("Attachment")
+				att.Name = "CutterNozzleAttachment"
+				att.Parent = nozzleAnchor
+				local light = Instance.new("PointLight")
+				light.Name = "ExoCutterGlow"
+				light.Color = tierDef.beamColor
+				light.Range = 6
+				light.Brightness = 0.6
+				light.Parent = nozzleAnchor
+				return
+			end
+			cloned:Destroy()
+		end
+	end
+
 	local grip = CFrame.new(0, -0.2, 0)
 	local axis = Vector3.new(0, -1, -0.35).Unit
 	local barrel = grip * CFrame.lookAt(Vector3.zero, axis)

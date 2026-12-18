@@ -7,9 +7,9 @@
 
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
-local TitanConfig = require(
-	ReplicatedStorage:WaitForChild("Shared"):WaitForChild("config"):WaitForChild("TitanConfig")
-)
+local Shared = ReplicatedStorage:WaitForChild("Shared")
+local AssetRegistry = require(Shared:WaitForChild("config"):WaitForChild("AssetRegistry"))
+local TitanConfig = require(Shared:WaitForChild("config"):WaitForChild("TitanConfig"))
 
 local Kit = require(script.Parent:WaitForChild("StationKit"))
 local Scenery = require(script.Parent:WaitForChild("SceneryKit"))
@@ -787,6 +787,15 @@ function HubBuilder.buildSellShop(island: Folder, center: Vector3, top: number):
 	local away = if center.X >= 0 then 1 else -1
 	local ground = Vector3.new(center.X, top, center.Z)
 	local cf = CFrame.lookAt(ground, ground - Vector3.new(away, 0, 0))
+	if AssetRegistry.has("GEB_verkaufsstand") then
+		AssetRegistry.cloneVisual("GEB_verkaufsstand", cf * CFrame.new(0, 0, -7), folder, {
+			anchored = true,
+			canCollide = false,
+			alignBottom = true,
+			skipPbrAutoMap = true,
+			maxExtent = 18,
+		})
+	end
 	local function box(
 		name: string,
 		size: Vector3,
