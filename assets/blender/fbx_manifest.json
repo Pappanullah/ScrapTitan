@@ -63,6 +63,50 @@
                                    "sha256":  "73deff85121210ea0925f26821d0afc7a8a056d5ace5c8eef97f74dfec9e02d2",
                                    "assetId":  "111631759872317"
                                },
+    "BB_AUSR_rucksack":  {
+                             "sha256":  "cf89992d934a215604b41521707d8d42e4ebce3897dc4861139e8e45bfd62c0f",
+                             "assetId":  "129274304929889"
+                         },
+    "BB_BEUTE_start":  {
+                           "sha256":  "d52f399dd1d8ff29940b39981c0be20cb890469e1b406bba2dc548bd35a9de4b",
+                           "assetId":  "130846019819346"
+                       },
+    "BB_ClockMender":  {
+                           "sha256":  "c8780fe7b02fe6c138982d701c87d4741d51e3c151c1ee62d31adc66d1864c2f",
+                           "assetId":  "114242725231609"
+                       },
+    "BB_CogBeetle":  {
+                         "sha256":  "191af5d31b2fc1639fe5ddac8786c00d502954bf8f8476dce841e0418721ffff",
+                         "assetId":  "103551283489835"
+                     },
+    "BB_DustDevilBot":  {
+                            "sha256":  "9acd8f169b28290a8784d1ad0f2cdc9c906eca38376a7c60aa3f359e6bc0f9d3",
+                            "assetId":  "107075964275734"
+                        },
+    "BB_GEB_verkaufsstand":  {
+                                 "sha256":  "48f9da1056971cbd7c32833c1ffe1d61e66d36ef85bb48f363984b134eea981b",
+                                 "assetId":  "136912746150057"
+                             },
+    "BB_LAND_wueste":  {
+                           "sha256":  "5a7e8089d677069a02fc97d61415bf0a9aca4beb8c02664d58ee49684169beac",
+                           "assetId":  "87567727442650"
+                       },
+    "BB_SandSkitter":  {
+                           "sha256":  "bf2c77e8d3bfa5b51e7659305d19132317b2233efb0daedd3637ccd0aecbf8a7",
+                           "assetId":  "108819004691733"
+                       },
+    "BB_SpringJumper":  {
+                            "sha256":  "b8119946b5246387d8fc7337ca2737fa9516c401504275ffe93cf893f1d30501",
+                            "assetId":  "136995535547508"
+                        },
+    "BB_WERK_cutter1":  {
+                            "sha256":  "95e1feebcec02b7a57ada3190e0c8df31973ed1b282730b4ba11098d45e092bd",
+                            "assetId":  "91859808891444"
+                        },
+    "BB_Zahni":  {
+                     "sha256":  "70ccf55f92b4af91c7f394dd55da263431d5c5282937b6aa04378c9f86b09bec",
+                     "assetId":  "84375060797785"
+                 },
     "BossRushBeacon":  {
                            "sha256":  "eba3a0bdd0e8bdd63ffe20ff95131ee9631c5844dc00ae511cd15363ff40cdd3",
                            "assetId":  "84389142865768"

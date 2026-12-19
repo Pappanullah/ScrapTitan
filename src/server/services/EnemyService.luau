@@ -118,6 +118,54 @@ local function _colorFor(def: Def, key: string): Color3
 	return def.body:Lerp(Color3.new(0, 0, 0), 0.55)
 end
 
+-- Bilderbuch: fertiges Blender-Modell (ReplicatedStorage.Assets.BB_<Id>). Fehlt es, bleibt die alte Klotz-Form.
+-- Teilnamen im Modell: <Modell>__<Gruppe>__<FARBE-HEX>; die Farbe kommt aus dem Namen.
+local MESH_GLOW: { [string]: boolean } = { FFF0A0 = true, ["3CC8FF"] = true, FFB3B8 = true, F7F0C0 = true }
+
+local function _meshTemplate(def: Def): Instance?
+	local folder = ReplicatedStorage:FindFirstChild("Assets")
+	if not folder then
+		return nil
+	end
+	return folder:FindFirstChild("BB_" .. def.id)
+end
+
+local function _buildMeshParts(def: Def, template: Instance, model: Model, root: BasePart): ({ BasePart }, number)
+	local clone = template:Clone()
+	local base = root.CFrame * CFrame.new(0, -ROOT_LIFT, 0)
+	local parts: { BasePart } = {}
+	local top = 0
+	for _, d in clone:GetDescendants() do
+		if d:IsA("BasePart") then
+			local hex = string.match(d.Name, "__(%x%x%x%x%x%x)%.?%d*$")
+			if hex then
+				d.Color = Color3.fromHex(hex)
+			end
+			d.Material = if hex and MESH_GLOW[string.upper(hex)] then Enum.Material.Neon else Enum.Material.SmoothPlastic
+			d.Anchored = false
+			d.CanCollide = false
+			d.CanTouch = false
+			d.CanQuery = true
+			d.Massless = true
+			d.CastShadow = false
+			d:SetAttribute("KeepColor", true)
+			d:SetAttribute("IsZoneEnemy", true)
+			d:SetAttribute("EnemyId", def.id)
+			local height = d.Position.Y + d.Size.Y / 2
+			d.CFrame = base * d.CFrame
+			local weld = Instance.new("WeldConstraint")
+			weld.Part0 = root
+			weld.Part1 = d
+			weld.Parent = d
+			d.Parent = model
+			table.insert(parts, d)
+			top = math.max(top, height - ROOT_LIFT)
+		end
+	end
+	clone:Destroy()
+	return parts, top
+end
+
 local function _build(def: Def, position: Vector3): (Model, BasePart, { BasePart }, Frame)
 	local model = Instance.new("Model")
 	model.Name = "Enemy_" .. def.id
@@ -135,7 +183,11 @@ local function _build(def: Def, position: Vector3): (Model, BasePart, { BasePart
 
 	local parts: { BasePart } = {}
 	local top = 0
-	for _, spec in def.parts do
+	local template = _meshTemplate(def)
+	if template then
+		parts, top = _buildMeshParts(def, template, model, root)
+	end
+	for _, spec in (if template then {} else def.parts) do
 		local p = Instance.new("Part")
 		p.Name = "Part"
 		p.Size = spec.size

@@ -117,6 +117,19 @@ AssetRegistry.NAMES = table.freeze({
 	TitanPhaseCoreEmitter = "TitanPhaseCoreEmitter",
 	WeakpointResonanceRelay = "WeakpointResonanceRelay",
 
+	-- Bilderbuch: Blender-Modelle (Gegner, Werkzeug, Beute, Wueste, Verkaufsstand)
+	BB_AUSR_rucksack = "BB_AUSR_rucksack",
+	BB_BEUTE_start = "BB_BEUTE_start",
+	BB_ClockMender = "BB_ClockMender",
+	BB_CogBeetle = "BB_CogBeetle",
+	BB_DustDevilBot = "BB_DustDevilBot",
+	BB_GEB_verkaufsstand = "BB_GEB_verkaufsstand",
+	BB_LAND_wueste = "BB_LAND_wueste",
+	BB_SandSkitter = "BB_SandSkitter",
+	BB_SpringJumper = "BB_SpringJumper",
+	BB_WERK_cutter1 = "BB_WERK_cutter1",
+	BB_Zahni = "BB_Zahni",
+
 	-- O76: neuer Titan (TitanVisuals)
 	TitanV2_Head = "TitanV2_Head",
 	TitanV2_Chest = "TitanV2_Chest",
