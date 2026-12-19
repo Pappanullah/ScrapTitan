@@ -1,6 +1,6 @@
 --!strict
 
--- Grosses Banner fuer die wichtigen Ansagen des Servers (die mit ★ beginnen):
+-- Grosses Banner fuer die wichtigen Ansagen des Servers (goldene Meldungen):
 -- Goldregen, Gold-Krabbe, Blechflitzer. Das alte Meldungsfeld ist im neuen HUD versteckt.
 
 local Players = game:GetService("Players")
@@ -14,6 +14,11 @@ local FeedbackController = require(script.Parent:WaitForChild("FeedbackControlle
 local PopupQueue = require(script.Parent:WaitForChild("PopupQueue"))
 
 local AnnounceBanner = {}
+
+-- wichtige Ansagen kommen in Gold (frueher am Stern am Textanfang erkannt)
+local function _isGold(c: Color3): boolean
+	return c.R >= 0.82 and c.G >= 0.72 and c.G <= 0.9 and c.B <= 0.35
+end
 
 -- acht Woerter brauchen 4 Sekunden zum Lesen
 local SECONDS = 4
@@ -148,11 +153,11 @@ function AnnounceBanner.init(): ()
 				if pill and pill:IsA("GuiObject") and pill.Visible then
 					return
 				end
-				show(if jump then "⚡ SPRING!" else "⚡ LAUF WEG!", 1.8)
+				show(if jump then "SPRING!" else "LAUF WEG!", 1.8)
 			end)
-		elseif string.sub(text, 1, #"★") == "★" then
+		elseif _isGold(color) then
 			PopupQueue.push(SECONDS, function()
-				if text == "★ OFEN-AUSBRUCH!" then
+				if text == "OFEN-AUSBRUCH!" then
 					FeedbackController.playSfx("TITAN_IMPACT")
 				end
 				show(text, SECONDS)

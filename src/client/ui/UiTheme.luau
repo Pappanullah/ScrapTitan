@@ -450,15 +450,15 @@ end
 
 -- O76 D: blaues Fenster mit hellem Rand, Streifen im Kopf und rundem Zeichen.
 local KIT_GLYPHS: { [string]: string } = {
-	OPTIONEN = "⚙",
-	SHOP = "◆",
-	MEHR = "◆",
-	AUFGABEN = "✓",
-	GESCHENK = "★",
-	SAMMLUNG = "★",
-	SKILLS = "⚡",
-	STIL = "◆",
-	DROHNEN = "⚡",
+	OPTIONEN = "",
+	SHOP = "",
+	MEHR = "",
+	AUFGABEN = "",
+	GESCHENK = "",
+	SAMMLUNG = "",
+	SKILLS = "",
+	STIL = "",
+	DROHNEN = "",
 }
 
 local KIT_ICONS: { [string]: string } = {
@@ -520,7 +520,7 @@ local function _kitFrame(root: Frame, header: Frame, titleLbl: TextLabel, title:
 	badge.Position = UDim2.fromOffset(6, 4)
 	badge.BackgroundColor3 = Color3.fromRGB(255, 196, 46)
 	badge.Font = Enum.Font.GothamBlack
-	badge.Text = KIT_GLYPHS[title] or "★"
+	badge.Text = KIT_GLYPHS[title] or ""
 	badge.TextSize = 24
 	badge.TextColor3 = Color3.new(1, 1, 1)
 	badge.TextStrokeTransparency = 0.3
@@ -910,6 +910,18 @@ function UiTheme.createNavTile(
 	iconLbl.TextSize = 17
 	iconLbl.ZIndex = 13
 	iconLbl.Parent = tile
+	-- gezeichnetes Symbol statt Schriftzeichen (Name des Knopfes ohne "NavTile_")
+	local iconId = string.gsub(name, "^NavTile_", "")
+	local holder = Instance.new("Frame")
+	holder.Name = "IconHolder"
+	holder.AnchorPoint = Vector2.new(0.5, 0)
+	holder.Position = UDim2.new(0.5, 0, 0, 2)
+	holder.Size = UDim2.fromOffset(60, 56)
+	holder.BackgroundTransparency = 1
+	holder.ZIndex = 13
+	Instance.new("UIScale", holder).Scale = 0.3
+	holder.Parent = tile
+	ShopIcons.draw(holder, if iconId == "Social" then "Invite" else iconId, 0)
 
 	local textLbl = Instance.new("TextLabel")
 	textLbl.Name = "Label"

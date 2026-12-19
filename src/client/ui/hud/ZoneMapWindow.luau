@@ -125,7 +125,7 @@ function ZoneMapWindow.create(parent: Instance, api: Api): Handle
 			end
 			local label = WindowKit.label(
 				node,
-				if z.here then "★ " .. z.name else z.name,
+				if z.here then "" .. z.name else z.name,
 				UiTheme.phoneSize(16, 16),
 				size,
 				UiTheme.phoneSize(22, 20)

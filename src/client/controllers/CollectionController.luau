@@ -150,7 +150,7 @@ function CollectionController.init(): ()
 			equip.Visible = level > 0
 			equip.Active = level > 0
 			local isActive = s ~= nil and s.active == def.id
-			equip.Text = if isActive then "✓ Dabei" else "Mitnehmen"
+			equip.Text = if isActive then "Dabei" else "Mitnehmen"
 			equip.BackgroundColor3 = if isActive then COLORS.BG_ELEVATED else COLORS.ACCENT_CYAN
 			local locked = level == 0 and (not s or s.titans < def.needTitans)
 			local can = s ~= nil
@@ -194,7 +194,7 @@ function CollectionController.init(): ()
 	local _, total, totalDetail = _row(goalList, 0, UiTheme.phoneSize(56, 48), 0)
 	table.insert(painters, function()
 		total.Text = if state
-			then string.format("★ %d von %d geschafft", state.done, state.total)
+			then string.format("%d von %d geschafft", state.done, state.total)
 			else ""
 		totalDetail.Text = "Die naechsten Ziele"
 	end)
@@ -248,7 +248,7 @@ function CollectionController.init(): ()
 	open.Size = UDim2.fromOffset(UiTheme.phoneSize(84, 62), 48)
 	open.BackgroundColor3 = COLORS.ACCENT_MAGENTA
 	open.Font = Enum.Font.FredokaOne
-	open.Text = "◈ BUCH"
+	open.Text = "BUCH"
 	open.TextSize = UiTheme.phoneSize(20, 15)
 	open.TextColor3 = COLORS.TEXT_MAIN
 	open.TextStrokeTransparency = 0.2

@@ -79,14 +79,14 @@ local ENTRIES: { IndexEntry } = {
 	{
 		key = "TitanCore_MK4_AbyssalJuggernaut",
 		name = "MK-IV ABYSSAL JUGGERNAUT",
-		category = "◆ TIER IV",
+		category = "TIER IV",
 		color = UiTheme.COLORS.ACCENT_MAGENTA,
 		kind = "Core",
 	},
 	{
 		key = "TitanCore_MK5_SolarBehemoth",
 		name = "MK-V SOLAR BEHEMOTH",
-		category = "★ TIER V",
+		category = "TIER V",
 		color = UiTheme.COLORS.ACCENT_GOLD,
 		kind = "Core",
 	},

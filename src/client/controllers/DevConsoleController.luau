@@ -42,7 +42,7 @@ local function _build(): DevConsoleWindow.Handle
 	open.Size = UDim2.fromOffset(84, 48)
 	open.BackgroundColor3 = UiTheme.COLORS.ACCENT_AMBER
 	open.Font = Enum.Font.FredokaOne
-	open.Text = "⚙ DEV"
+	open.Text = "DEV"
 	open.TextSize = 22
 	open.TextColor3 = UiTheme.COLORS.BG_VOID
 	open.AutoButtonColor = true

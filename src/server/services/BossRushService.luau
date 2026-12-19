@@ -121,7 +121,7 @@ local function _completeBossRush(completer: Player?, grantRewards: boolean): ()
 
 	_broadcastActionFeed(
 		string.format(
-			"✓ BOSS RUSH ABGESCHLOSSEN! %s — +%d PRESTIGE SEASON XP!",
+			"BOSS RUSH ABGESCHLOSSEN! %s — +%d PRESTIGE SEASON XP!",
 			finisherName,
 			RUSH_VICTORY_SEASON_XP
 		),
@@ -150,7 +150,7 @@ function BossRushService.startBossRush(): ()
 
 	TitanSpawnerService.spawnTitan(STAGE_CLASSES[1])
 	_broadcastActionFeed(
-		string.format("★ BOSS-SERIE 1/3! Mehr Geld und Tempo (%ds)", RUSH_DURATION_SEC),
+		string.format("BOSS-SERIE 1/3! Mehr Geld und Tempo (%ds)", RUSH_DURATION_SEC),
 		Color3.fromRGB(255, 204, 64)
 	)
 
@@ -165,7 +165,7 @@ function BossRushService.startBossRush(): ()
 			local curNow = os.clock()
 			if curNow >= _until then
 				_broadcastActionFeed(
-					"◆ BOSS-SERIE vorbei! Neue in 60 Minuten.",
+					"BOSS-SERIE vorbei! Neue in 60 Minuten.",
 					Color3.fromRGB(165, 200, 230)
 				)
 				BossRushService.resetBossRushState()
@@ -183,7 +183,7 @@ function BossRushService.startBossRush(): ()
 						local nextClass = STAGE_CLASSES[_stage] or "MK5_SolarBehemoth"
 						TitanSpawnerService.spawnTitan(nextClass)
 						_broadcastActionFeed(
-							string.format("⚡ BOSS-SERIE %d/3! +35%% Geld, +25%% Tempo", _stage),
+							string.format("BOSS-SERIE %d/3! +35%% Geld, +25%% Tempo", _stage),
 							if _stage == 2
 								then Color3.fromRGB(205, 78, 255)
 								else Color3.fromRGB(255, 216, 82)
@@ -234,17 +234,17 @@ local function _handlePrestigeTerminalInteract(player: Player): ()
 	if _state == "Active" then
 		local rem = math.max(0, _until - now)
 		statusMsg = string.format(
-			"★ BOSS RUSH %d/3 AKTIV — +35%% CASH & +25%% SPEED (%s)",
+			"BOSS RUSH %d/3 AKTIV — +35%% CASH & +25%% SPEED (%s)",
 			_stage,
 			_formatCountdown(rem)
 		)
 		toastColor = Color3.fromRGB(255, 210, 70)
 	elseif _state == "Victory" then
-		statusMsg = "✓ BOSS RUSH SIEG — PRESTIGE BONUS AKTIV!"
+		statusMsg = "BOSS RUSH SIEG — PRESTIGE BONUS AKTIV!"
 		toastColor = Color3.fromRGB(68, 245, 185)
 	else
 		local nextIn = math.max(0, _nextAt - now)
-		statusMsg = string.format("◆ NÄCHSTER BOSS RUSH IN %s", _formatCountdown(nextIn))
+		statusMsg = string.format("NÄCHSTER BOSS RUSH IN %s", _formatCountdown(nextIn))
 		toastColor = Color3.fromRGB(100, 225, 255)
 	end
 

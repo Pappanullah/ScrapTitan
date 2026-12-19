@@ -44,17 +44,17 @@ local WEATHER_SYNERGY_DEFS: { [WeatherSynergyMode]: SynergyDef } = {
 	IonStorm = {
 		damageMult = 1.15,
 		cashMult = 1.0,
-		bonusText = string.format("⚡ +%d%% TITAN-SCHADEN", 15),
+		bonusText = string.format("+%d%% TITAN-SCHADEN", 15),
 	},
 	AcidRain = {
 		damageMult = 1.0,
 		cashMult = 1.15,
-		bonusText = string.format("◆ +%d%% SALVAGE-CASH", 15),
+		bonusText = string.format("+%d%% SALVAGE-CASH", 15),
 	},
 	SolarEclipse = {
 		damageMult = 1.20,
 		cashMult = 1.0,
-		bonusText = string.format("★ +%d%% TITAN-SCHADEN", 20),
+		bonusText = string.format("+%d%% TITAN-SCHADEN", 20),
 	},
 }
 

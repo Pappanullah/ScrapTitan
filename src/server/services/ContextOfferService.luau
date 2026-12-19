@@ -83,7 +83,7 @@ local function _scanPlayer(player: Player): ()
 		if ContextOfferService.tryReserve(player) then
 			_send(player, {
 				kind = "CarryFull",
-				title = "◆ TASCHEN VOLL",
+				title = "TASCHEN VOLL",
 				sub = "2x Carry & +20% Speed: mehr pro Run",
 				productKind = "pass",
 				productKey = "DoubleCarrySpeed",
@@ -106,7 +106,7 @@ local function _scanPlayer(player: Player): ()
 					_lastNudgeKey[player] = key
 					_send(player, {
 						kind = "UpgradeNudge",
-						title = "⚡ UPGRADE NAH",
+						title = "UPGRADE NAH",
 						sub = string.format("Noch $%d bis %s", cost - session.cash, shown),
 						productKind = nil,
 						productKey = nil,
@@ -126,7 +126,7 @@ function ContextOfferService.offerTierUp(player: Player, newTier: number): boole
 	end
 	_send(player, {
 		kind = "TierUp",
-		title = "★ DOCK STUFE " .. tostring(newTier),
+		title = "DOCK STUFE " .. tostring(newTier),
 		sub = "Dein Dock leuchtet jetzt für alle Spieler",
 		productKind = nil,
 		productKey = nil,

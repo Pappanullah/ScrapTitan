@@ -315,7 +315,7 @@ local function _tryAutoHaul(player: Player, hrp: BasePart): ()
 	Remotes.get("DroneHaulFx"):FireClient(player, fx)
 	PlayerDataService.sendToast(
 		player,
-		string.format("⚙ AUTO-HAUL +$%d (%d Teile)", result.value, result.count),
+		string.format("AUTO-HAUL +$%d (%d Teile)", result.value, result.count),
 		Color3.fromRGB(110, 235, 150)
 	)
 end

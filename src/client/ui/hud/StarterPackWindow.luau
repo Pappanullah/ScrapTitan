@@ -72,7 +72,7 @@ function StarterPackWindow.init(
 		buy.BackgroundColor3 = UiTheme.COLORS.BG_ELEVATED
 	end
 
-	local chip = WindowKit.button(screenGui, "★ Starterpaket", UiTheme.COLORS.ACCENT_GOLD)
+	local chip = WindowKit.button(screenGui, "Starterpaket", UiTheme.COLORS.ACCENT_GOLD)
 	chip.Name = "StarterPackChip"
 	chip.ZIndex = 5
 	chip.Size = UDim2.fromOffset(180, 48)

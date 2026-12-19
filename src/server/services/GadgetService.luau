@@ -368,7 +368,8 @@ function GadgetService.init(): ()
 			if ok then
 				local cd = GadgetConfig.GADGETS[typedId].cooldown
 				if
-					typedId == "GrappleHook" and PlayerDataService.hasSkill(player, "Phan_Cooldown")
+					typedId == "GrappleHook"
+					and PlayerDataService.hasSkill(player, "Phan_Cooldown")
 				then
 					cd *= 0.75
 				end

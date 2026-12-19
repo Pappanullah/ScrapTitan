@@ -306,7 +306,7 @@ local function _markSeen(player: Player, node: MapNode): ()
 	local reward = math.floor(FIRST_VISIT_BASE * node.cashMult)
 	PlayerDataService.addCash(player, reward)
 	Remotes.get("ActionFeed"):FireClient(player, {
-		text = string.format("★ %s entdeckt! Schnellreise frei. +$%d", node.name, reward),
+		text = string.format("%s entdeckt! Schnellreise frei. +$%d", node.name, reward),
 		color = node.color,
 	})
 	PlayerDataService.sync(player)

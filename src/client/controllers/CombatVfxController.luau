@@ -1018,13 +1018,13 @@ local function _handleDamageNumber(payload: Remotes.DamageNumberPayload): ()
 		textColor = Color3.fromRGB(105, 248, 255)
 	end
 	if isBreach and isOverheatZone then
-		prefix = "⚡ KRITISCH +50% " .. prefix
+		prefix = "KRITISCH +50% " .. prefix
 		textColor = Color3.new(1, 1, 1)
 	elseif isBreach then
-		prefix = "⚡ KRITISCH +25% " .. prefix
+		prefix = "KRITISCH +25% " .. prefix
 		textColor = Color3.new(1, 1, 1)
 	elseif isOverheatZone then
-		prefix = "⚡ OVERHEAT +25% " .. prefix
+		prefix = "OVERHEAT +25% " .. prefix
 		textColor = Color3.new(1, 1, 1)
 	end
 

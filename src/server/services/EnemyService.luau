@@ -120,7 +120,8 @@ end
 
 -- Bilderbuch: fertiges Blender-Modell (ReplicatedStorage.Assets.BB_<Id>). Fehlt es, bleibt die alte Klotz-Form.
 -- Teilnamen im Modell: <Modell>__<Gruppe>__<FARBE-HEX>; die Farbe kommt aus dem Namen.
-local MESH_GLOW: { [string]: boolean } = { FFF0A0 = true, ["3CC8FF"] = true, FFB3B8 = true, F7F0C0 = true }
+local MESH_GLOW: { [string]: boolean } =
+	{ FFF0A0 = true, ["3CC8FF"] = true, FFB3B8 = true, F7F0C0 = true }
 
 local function _meshTemplate(def: Def): Instance?
 	local folder = ReplicatedStorage:FindFirstChild("Assets")
@@ -130,7 +131,12 @@ local function _meshTemplate(def: Def): Instance?
 	return folder:FindFirstChild("BB_" .. def.id)
 end
 
-local function _buildMeshParts(def: Def, template: Instance, model: Model, root: BasePart): ({ BasePart }, number)
+local function _buildMeshParts(
+	def: Def,
+	template: Instance,
+	model: Model,
+	root: BasePart
+): ({ BasePart }, number)
 	local clone = template:Clone()
 	local base = root.CFrame * CFrame.new(0, -ROOT_LIFT, 0)
 	local parts: { BasePart } = {}
@@ -141,7 +147,9 @@ local function _buildMeshParts(def: Def, template: Instance, model: Model, root:
 			if hex then
 				d.Color = Color3.fromHex(hex)
 			end
-			d.Material = if hex and MESH_GLOW[string.upper(hex)] then Enum.Material.Neon else Enum.Material.SmoothPlastic
+			d.Material = if hex and MESH_GLOW[string.upper(hex)]
+				then Enum.Material.Neon
+				else Enum.Material.SmoothPlastic
 			d.Anchored = false
 			d.CanCollide = false
 			d.CanTouch = false
@@ -451,7 +459,7 @@ local function _die(e: Enemy): ()
 				((helper:GetAttribute("EnemyKills") :: number?) or 0) + 1
 			)
 			feed:FireClient(helper, {
-				text = string.format("★ %s besiegt! +$%d", def.name, reward),
+				text = string.format("%s besiegt! +$%d", def.name, reward),
 				color = def.accent,
 			})
 			PlayerDataService.sync(helper)

@@ -18,9 +18,9 @@ local ShopIcons = require(script.Parent:WaitForChild("ShopIcons"))
 local QuestWindow = {}
 
 local TEXTS: { [string]: { string } } = {
-	CutParts8 = { "⚡", "Schneide 8 Teile" },
-	SellCargo3 = { "⇄", "Verkaufe 3-mal" },
-	DefeatTitan1 = { "★", "Besiege 1 Titan" },
+	CutParts8 = { "", "Schneide 8 Teile" },
+	SellCargo3 = { "", "Verkaufe 3-mal" },
+	DefeatTitan1 = { "", "Besiege 1 Titan" },
 }
 local ICONS: { [string]: string } = {
 	CutParts8 = "CutterPower",
@@ -54,7 +54,7 @@ function QuestWindow.create(parent: Instance)
 	local cards = {}
 	for index, questId in ipairs(GadgetConfig.QUEST_ORDER) do
 		local def = GadgetConfig.QUESTS[questId]
-		local text = TEXTS[questId] or { "✓", def.displayName }
+		local text = TEXTS[questId] or { "", def.displayName }
 		local card = WindowKit.box(questPage, UiTheme.COLORS.BG_CARD)
 		card.Position = UDim2.new((index - 1) / 3, 4, 0, 0)
 		card.Size = UDim2.new(1 / 3, -8, 1, -4)
@@ -201,7 +201,7 @@ function QuestWindow.create(parent: Instance)
 		huntFill.Visible = found > 0
 		-- wer die dritte Schraube hat, bekommt den Freund schon: das steht dann auch so da
 		huntHint.Text = if found >= 3
-			then "✓ Roboter-Freund freigeschaltet!"
+			then "Roboter-Freund freigeschaltet!"
 			else "3 Schrauben: Roboter-Freund!"
 		huntHint.TextColor3 = if found >= 3
 			then UiTheme.COLORS.ACCENT_SUCCESS
@@ -216,7 +216,7 @@ function QuestWindow.create(parent: Instance)
 			card.fill.Size = UDim2.fromScale(math.clamp(done / math.max(1, def.target), 0, 1), 1)
 			card.fill.Visible = done > 0
 			card.button.Text = if claimed
-				then "✓ Fertig"
+				then "Fertig"
 				elseif ready then "Abholen!"
 				else "noch nicht"
 			card.button.BackgroundTransparency = if ready or claimed then 0 else 1

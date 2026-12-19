@@ -55,12 +55,12 @@ local HIDDEN_NAMES: { [string]: boolean } = {
 }
 
 local MENU_ITEMS = {
-	{ id = "Index", glyph = "★", text = "Sammlung", color = UiTheme.COLORS.ACCENT_GOLD },
-	{ id = "Quests", glyph = "✓", text = "Aufgaben", color = UiTheme.COLORS.ACCENT_SUCCESS },
-	{ id = "Daily", glyph = "◆", text = "Geschenk", color = UiTheme.COLORS.ACCENT_MAGENTA },
-	{ id = "Style", glyph = "◆", text = "Stil", color = UiTheme.COLORS.ACCENT_AMBER },
-	{ id = "Skills", glyph = "⚡", text = "Talente", color = UiTheme.COLORS.ACCENT_CYAN },
-	{ id = "Invite", glyph = "⇄", text = "Freunde", color = Color3.fromRGB(70, 130, 255) },
+	{ id = "Index", glyph = "", text = "Sammlung", color = UiTheme.COLORS.ACCENT_GOLD },
+	{ id = "Quests", glyph = "", text = "Aufgaben", color = UiTheme.COLORS.ACCENT_SUCCESS },
+	{ id = "Daily", glyph = "", text = "Geschenk", color = UiTheme.COLORS.ACCENT_MAGENTA },
+	{ id = "Style", glyph = "", text = "Stil", color = UiTheme.COLORS.ACCENT_AMBER },
+	{ id = "Skills", glyph = "", text = "Talente", color = UiTheme.COLORS.ACCENT_CYAN },
+	{ id = "Invite", glyph = "", text = "Freunde", color = Color3.fromRGB(70, 130, 255) },
 }
 
 -- kommt mit jedem Spielstand vom Server
@@ -483,10 +483,22 @@ local function _buildMenus(screenGui: ScreenGui, openWindow: (string) -> ()): ()
 		end
 	end)
 
-	local gear = _button(screenGui, "StartSettingsBtn", "⚙", UiTheme.COLORS.BG_PANEL)
+	local gear = _button(screenGui, "StartSettingsBtn", "", UiTheme.COLORS.BG_PANEL)
 	gear.Size = UDim2.fromOffset(52, 52)
 	gear.Position = UDim2.new(1, -62, 0, 10)
 	gear.TextSize = 26
+	do
+		local holder = Instance.new("Frame")
+		holder.Name = "GearIcon"
+		holder.AnchorPoint = Vector2.new(0.5, 0.5)
+		holder.Position = UDim2.fromScale(0.5, 0.5)
+		holder.Size = UDim2.fromOffset(60, 56)
+		holder.BackgroundTransparency = 1
+		holder.ZIndex = 13
+		Instance.new("UIScale", holder).Scale = 0.7
+		holder.Parent = gear
+		ShopIcons.draw(holder, "Gear", 0)
+	end
 	gear.Activated:Connect(function()
 		more.setVisible(false)
 		openWindow("Settings")

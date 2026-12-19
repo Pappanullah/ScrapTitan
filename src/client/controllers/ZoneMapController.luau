@@ -40,7 +40,7 @@ function ZoneMapController.init(): ()
 	open.Size = UDim2.fromOffset(UiTheme.phoneSize(84, 62), UiTheme.phoneSize(52, 48))
 	open.BackgroundColor3 = UiTheme.COLORS.ACCENT_CYAN
 	open.Font = Enum.Font.FredokaOne
-	open.Text = "★ KARTE"
+	open.Text = "KARTE"
 	open.TextScaled = true
 	open.TextColor3 = UiTheme.COLORS.BG_VOID
 	open.AutoButtonColor = true

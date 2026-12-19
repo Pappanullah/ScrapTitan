@@ -125,7 +125,7 @@ local function _buildBar(body: BasePart): (Frame, TextLabel)
 	title.TextSize = 18
 	title.TextColor3 = GOLD
 	title.TextStrokeTransparency = 0
-	title.Text = "★ BLECHFLITZER"
+	title.Text = "BLECHFLITZER"
 	title.Parent = gui
 
 	local back = Instance.new("Frame")
@@ -279,7 +279,7 @@ local function _spawn(now: number): ()
 		keyTurn = 0,
 		helpers = {},
 	}
-	_announce("★ Ein Blechflitzer! Fang ihn in der Arena!", GOLD)
+	_announce("Ein Blechflitzer! Fang ihn in der Arena!", GOLD)
 end
 
 local function _loot(position: Vector3, value: number): ()
@@ -334,7 +334,7 @@ function ScrapSprinterService.damage(
 			PlayerDataService.sync(helper)
 		end
 	end
-	_announce(string.format("★ Blechflitzer erwischt! +$%d", REWARD), GOLD)
+	_announce(string.format("Blechflitzer erwischt! +$%d", REWARD), GOLD)
 	_end(os.clock())
 	return true, true, 0
 end
@@ -356,7 +356,7 @@ local function _step(dt: number, now: number): ()
 	if now >= sprinter.phaseUntil then
 		sprinter.winding = not sprinter.winding
 		sprinter.phaseUntil = now + (if sprinter.winding then WIND_SECONDS else RUN_SECONDS)
-		sprinter.title.Text = if sprinter.winding then "⚡ JETZT!" else "★ BLECHFLITZER"
+		sprinter.title.Text = if sprinter.winding then "JETZT!" else "BLECHFLITZER"
 	end
 
 	if not sprinter.winding then

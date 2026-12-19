@@ -52,7 +52,7 @@ function BoostService.grant(player: Player, key: string): boolean
 		BoostConfig.extend(progress, boost.kind, boost.seconds, os.time())
 		PlayerDataService.sendToast(
 			player,
-			string.format("★ Beschleuniger an: %s", boost.name),
+			string.format("Beschleuniger an: %s", boost.name),
 			Color3.fromRGB(255, 215, 70)
 		)
 	elseif growth then
@@ -63,7 +63,7 @@ function BoostService.grant(player: Player, key: string): boolean
 		end
 		PlayerDataService.sendToast(
 			player,
-			string.format("★ %s: +$%d und Material", growth.name, growth.cash),
+			string.format("%s: +$%d und Material", growth.name, growth.cash),
 			Color3.fromRGB(255, 215, 70)
 		)
 	end

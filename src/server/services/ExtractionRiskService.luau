@@ -220,7 +220,7 @@ local function _onPlayerDied(player: Player): ()
 	PlayerDataService.sendToast(
 		player,
 		string.format(
-			"◆ K.O.! %d%% VOLATILE CARGO VERLOREN — NUTZE EXTRACTION PODS!",
+			"K.O.! %d%% VOLATILE CARGO VERLOREN — NUTZE EXTRACTION PODS!",
 			math.round(KO_LOSS_RATIO * 100)
 		),
 		Color3.fromRGB(255, 95, 85)
@@ -426,7 +426,7 @@ local function _buildExtractionPods(): ()
 		titleLabel.Font = Enum.Font.GothamBold
 		titleLabel.TextScaled = true
 		titleLabel.TextColor3 = spec.accentColor
-		titleLabel.Text = "⚡ ZONE EXTRACTION POD // BANK VOLATILE CARGO"
+		titleLabel.Text = "ZONE EXTRACTION POD // BANK VOLATILE CARGO"
 		titleLabel.Parent = bg
 
 		local subLabel = Instance.new("TextLabel")
@@ -437,7 +437,7 @@ local function _buildExtractionPods(): ()
 		subLabel.TextScaled = true
 		subLabel.TextColor3 = Color3.fromRGB(220, 230, 245)
 		subLabel.Text = string.format(
-			"◆ %s (%.1f× RISK-MULT)",
+			"%s (%.1f× RISK-MULT)",
 			spec.displayName,
 			EconomyConfig.getZoneExtractionMultiplier(spec.zoneId, false)
 		)
@@ -455,7 +455,7 @@ local function _buildExtractionPods(): ()
 		local prompt = Instance.new("ProximityPrompt")
 		prompt.Name = "ZoneExtractionPrompt"
 		prompt.ObjectText = spec.displayName
-		prompt.ActionText = "⚡ LADUNG SICHERN"
+		prompt.ActionText = "LADUNG SICHERN"
 		prompt.HoldDuration = 0.4
 		prompt.MaxActivationDistance = POD_INTERACT_DISTANCE
 		prompt.RequiresLineOfSight = false
@@ -482,7 +482,7 @@ local function _buildExtractionPods(): ()
 			if (_volatileCash[player] or 0) <= 0 then
 				PlayerDataService.sendToast(
 					player,
-					"◆ Du hast nichts zu sichern!",
+					"Du hast nichts zu sichern!",
 					Color3.fromRGB(255, 195, 75)
 				)
 				return
@@ -577,7 +577,7 @@ function ExtractionRiskService.bankVolatileCargo(player: Player, originPos: Vect
 
 	PlayerDataService.sendToast(
 		player,
-		string.format("★ EXTRAHIERT! +$%d (%.2f× RISK-BONUS)!", payout, mult),
+		string.format("EXTRAHIERT! +$%d (%.2f× RISK-BONUS)!", payout, mult),
 		Color3.fromRGB(110, 255, 165)
 	)
 

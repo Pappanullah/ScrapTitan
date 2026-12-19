@@ -1,8 +1,8 @@
 --!strict
 
 -- Overhaul 72: HUD-Teile ausserhalb MainHud.init() (200-Register-Limit):
---   * TitanCannonChip  ("⚡ TITAN CANNON: 15s")
---   * CoopBonusChip    ("◆ CO-OP +15%") + Friend-Join-Banner
+--   * TitanCannonChip  ("TITAN CANNON: 15s")
+--   * CoopBonusChip    ("CO-OP +15%") + Friend-Join-Banner
 --   * KoSaveLootOffer  (kontextuell, nur nach K.O. mit Volatile-Cargo-Verlust)
 
 local MarketplaceService = game:GetService("MarketplaceService")
@@ -84,7 +84,7 @@ local function _initTitanCannonChip(screenGui: ScreenGui, trove: Trove.Trove): (
 			_stop()
 			return
 		end
-		label.Text = string.format("⚡ TITAN CANNON: %ds", math.ceil(remaining))
+		label.Text = string.format("TITAN CANNON: %ds", math.ceil(remaining))
 		-- O74: letzte 3 Sekunden pulsieren (nicht bei ReducedMotion)
 		if remaining <= 3 and _localPlayer:GetAttribute("ReducedMotion") ~= true then
 			chip.BackgroundTransparency = 0.08 + 0.3 * (0.5 + 0.5 * math.sin(os.clock() * 10))
@@ -152,7 +152,7 @@ local function _initCoopBonusChip(screenGui: ScreenGui, trove: Trove.Trove): ()
 				return
 			end
 			if payload.friendBonusPercent > 0 then
-				label.Text = string.format("◆ TEAM +%d%% SCHROTT", payload.friendBonusPercent)
+				label.Text = string.format("TEAM +%d%% SCHROTT", payload.friendBonusPercent)
 				chip.Visible = true
 			else
 				chip.Visible = false
@@ -170,12 +170,12 @@ local function _initCoopBonusChip(screenGui: ScreenGui, trove: Trove.Trove): ()
 			chip.Visible = false
 			return
 		end
-		label.Text = string.format("◆ TEAM +%d%% SCHROTT", pct)
+		label.Text = string.format("TEAM +%d%% SCHROTT", pct)
 		chip.Visible = true
 		if payload.isJoinEvent == true then
 			local names = payload.friendNames
 			local who = if type(names) == "table" and #names > 0 then names[#names] else "Freund"
-			bLabel.Text = string.format("◆ %s ist da — TEAM +%d%% aktiv!", who, pct)
+			bLabel.Text = string.format("%s ist da — TEAM +%d%% aktiv!", who, pct)
 			banner.Visible = true
 			bannerToken += 1
 			local token = bannerToken
@@ -282,7 +282,7 @@ local function _initKoSaveLootOffer(screenGui: ScreenGui, trove: Trove.Trove): (
 		if payload.lostCash <= 0 then
 			return
 		end
-		title.Text = string.format("◆ K.O.! -$%d VOLATILE CARGO", payload.lostCash)
+		title.Text = string.format("K.O.! -$%d VOLATILE CARGO", payload.lostCash)
 		card.Visible = true
 		offerToken += 1
 		local token = offerToken

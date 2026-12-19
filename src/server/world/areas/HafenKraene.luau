@@ -122,7 +122,7 @@ local function _hafenkran(folder: Instance): ()
 	_portal(crane, x, z)
 	_mast(crane, x, z)
 	_jib(crane, x, z)
-	H.board(crane, H.cf(x, 23, z + 8.8), Vector3.new(14, 3.6, 0.6), "⚙ KRAN 1", H.NAVY)
+	H.board(crane, H.cf(x, 23, z + 8.8), Vector3.new(14, 3.6, 0.6), "KRAN 1", H.NAVY)
 end
 
 -- Autowrack; cf liegt auf der Auflage (Radunterkante)

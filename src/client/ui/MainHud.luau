@@ -65,7 +65,7 @@ local function _initMonumentPrestigePill(combatStatusPillTray: Frame): ()
 	monumentPrestigeLabel.TextSize = 12
 	monumentPrestigeLabel.TextScaled = false
 	monumentPrestigeLabel.TextColor3 = UiTheme.COLORS.ACCENT_GOLD
-	monumentPrestigeLabel.Text = "★ PRESTIGE +15%"
+	monumentPrestigeLabel.Text = "PRESTIGE +15%"
 	monumentPrestigeLabel.TextTruncate = Enum.TextTruncate.AtEnd
 	monumentPrestigeLabel.ZIndex = 14
 	monumentPrestigeLabel.Parent = monumentPrestigePill
@@ -85,13 +85,13 @@ local function _initMonumentPrestigePill(combatStatusPillTray: Frame): ()
 			local remaining = _getRemaining(attr)
 			if remaining > 0 then
 				monumentBuffEndsAt = attr
-				monumentPrestigeLabel.Text = string.format("★ PRESTIGE +15%% (%.0fs)", remaining)
+				monumentPrestigeLabel.Text = string.format("PRESTIGE +15%% (%.0fs)", remaining)
 				monumentPrestigePill.Visible = true
 				return
 			end
 		end
 		monumentBuffEndsAt = 0
-		monumentPrestigeLabel.Text = "★ PRESTIGE +15%"
+		monumentPrestigeLabel.Text = "PRESTIGE +15%"
 		monumentPrestigePill.Visible = false
 	end
 
@@ -103,10 +103,10 @@ local function _initMonumentPrestigePill(combatStatusPillTray: Frame): ()
 			local remaining = _getRemaining(monumentBuffEndsAt)
 			if remaining <= 0 then
 				monumentBuffEndsAt = 0
-				monumentPrestigeLabel.Text = "★ PRESTIGE +15%"
+				monumentPrestigeLabel.Text = "PRESTIGE +15%"
 				monumentPrestigePill.Visible = false
 			else
-				monumentPrestigeLabel.Text = string.format("★ PRESTIGE +15%% (%.0fs)", remaining)
+				monumentPrestigeLabel.Text = string.format("PRESTIGE +15%% (%.0fs)", remaining)
 			end
 		end
 	end)
@@ -182,7 +182,7 @@ local function _initMagneticSurgeBanner(screenGui: ScreenGui, onLayoutNeeded: ()
 
 		local state = Workspace:GetAttribute("MagneticSurgeState")
 		if state == "Charging" then
-			banner.Text = "⚡ MAGNETIC SURGE — LÄDT AUF!"
+			banner.Text = "MAGNETIC SURGE — LÄDT AUF!"
 			banner.BackgroundColor3 = Color3.fromRGB(58, 36, 10)
 			banner.TextColor3 = Color3.fromRGB(255, 226, 156)
 			if stroke then
@@ -198,7 +198,7 @@ local function _initMagneticSurgeBanner(screenGui: ScreenGui, onLayoutNeeded: ()
 			end
 			banner.Visible = true
 		elseif state == "Surge" then
-			banner.Text = "⚡ MAGNETIC SURGE — AB IN DIE LUFT (+20%)!"
+			banner.Text = "MAGNETIC SURGE — AB IN DIE LUFT (+20%)!"
 			banner.BackgroundColor3 = Color3.fromRGB(20, 28, 54)
 			banner.TextColor3 = Color3.fromRGB(186, 244, 255)
 			if stroke then
@@ -284,11 +284,11 @@ local function _initEndgameAttackBanner(screenGui: ScreenGui, onLayoutNeeded: ((
 
 	local function _formatModeText(mode: string, rem: number): string
 		if mode == "VoidPull" then
-			return string.format("◆ VOID PULL — COUNTER-NODE [E] (%.1fs)", rem)
+			return string.format("VOID PULL — COUNTER-NODE [E] (%.1fs)", rem)
 		elseif mode == "SolarFlareSweep" then
-			return string.format("★ SOLAR FLARE — AIRBORNE / NODE [E] (%.1fs)", rem)
+			return string.format("SOLAR FLARE — AIRBORNE / NODE [E] (%.1fs)", rem)
 		elseif mode == "CounterStrike" then
-			return string.format("⚡ COUNTER-STRIKE +25%% (%.1fs)", rem)
+			return string.format("COUNTER-STRIKE +25%% (%.1fs)", rem)
 		end
 		return ""
 	end
@@ -460,7 +460,7 @@ local function _initBossRushBanner(screenGui: ScreenGui, onLayoutNeeded: (() -> 
 	end
 
 	local function _formatActiveText(stage: number, rem: number): string
-		return string.format("★ BOSS RUSH %d/3 — +35%% CASH (%.0fs)", stage, math.max(0, rem))
+		return string.format("BOSS RUSH %d/3 — +35%% CASH (%.0fs)", stage, math.max(0, rem))
 	end
 
 	local function _syncBossRushBanner(): ()
@@ -533,7 +533,7 @@ local function _initBossRushBanner(screenGui: ScreenGui, onLayoutNeeded: (() -> 
 			banner.Text = _formatActiveText(nextStage, rem)
 			banner.Visible = true
 		elseif nextState == "Victory" then
-			banner.Text = "✓ BOSS RUSH ABGESCHLOSSEN — PRESTIGE BONUS!"
+			banner.Text = "BOSS RUSH ABGESCHLOSSEN — PRESTIGE BONUS!"
 			banner.Visible = true
 		else
 			banner.Text = ""
@@ -635,10 +635,10 @@ local function _initFinisherChainBadge(screenGui: ScreenGui, onLayoutNeeded: (()
 
 	local function _formatBadgeText(count: number, rem: number): string
 		if count >= 5 then
-			return string.format("★ FÜNFER-KETTE (+40%% VOLLTREFFER | %.1fs)", math.max(0, rem))
+			return string.format("FÜNFER-KETTE (+40%% VOLLTREFFER | %.1fs)", math.max(0, rem))
 		end
 		return string.format(
-			"⚡ FINISHER CHAIN ×%d (+%d%% CRIT | %.1fs)",
+			"FINISHER CHAIN ×%d (+%d%% CRIT | %.1fs)",
 			count,
 			count * 8,
 			math.max(0, rem)
@@ -898,15 +898,15 @@ local function _initRareDropBanner(screenGui: ScreenGui): ()
 	end
 
 	_bindRemoteSafe("RareDropBanner", function(payload: any)
-		local title = "★ SELTENER FUND!"
+		local title = "SELTENER FUND!"
 		local subtitle = "NEUER TITAN-KERN GEBORGEN"
 		local accent = UiTheme.COLORS.ACCENT_GOLD
 		if type(payload) == "string" and payload ~= "" then
-			title = "★ " .. string.upper(payload)
+			title = "" .. string.upper(payload)
 		elseif type(payload) == "table" then
 			local itemName =
 				tostring(payload.title or payload.itemName or payload.name or "TITAN KERN")
-			title = "★ SELTENER FUND: " .. string.upper(itemName)
+			title = "SELTENER FUND: " .. string.upper(itemName)
 			if type(payload.subtitle) == "string" and payload.subtitle ~= "" then
 				subtitle = payload.subtitle
 			elseif type(payload.rarity) == "string" then
@@ -931,23 +931,23 @@ local function _initRareDropBanner(screenGui: ScreenGui): ()
 		if FeatureFlags.NEW_ISLAND then
 			return
 		end
-		local title = "⚡ HANGAR-UPGRADE AKTIV!"
+		local title = "HANGAR-UPGRADE AKTIV!"
 		local subtitle = "SYSTEME VERBESSERT — BEREIT FÜR DEN TITAN"
 		local accent = UiTheme.COLORS.ACCENT_CYAN
 		if type(payload) == "string" and payload ~= "" then
-			title = "⚡ " .. string.upper(payload)
+			title = "" .. string.upper(payload)
 		elseif type(payload) == "table" then
 			if type(payload.title) == "string" and payload.title ~= "" then
 				title = payload.title
 			elseif payload.upgradeName then
 				local lvl = tonumber(payload.level) or 1
 				title = string.format(
-					"⚡ HANGAR-UPGRADE: %s LV.%d",
+					"HANGAR-UPGRADE: %s LV.%d",
 					string.upper(tostring(payload.upgradeName)),
 					lvl
 				)
 			elseif type(payload.label) == "string" and payload.label ~= "" then
-				title = "⚡ " .. payload.label
+				title = "" .. payload.label
 			end
 			if type(payload.subtitle) == "string" and payload.subtitle ~= "" then
 				subtitle = payload.subtitle
@@ -991,42 +991,42 @@ local ZONE_METAS: { [string]: ZoneMeta } = {
 	CITADEL = {
 		id = "CITADEL",
 		name = "SCHROTTSTADT",
-		shortLabel = "◆ HUB // CITADEL",
+		shortLabel = "HUB // CITADEL",
 		subtitle = "SICHERE BASIS // DOCKS & BAZAAR",
 		accent = UiTheme.COLORS.ACCENT_CYAN,
 	},
 	ZONE1 = {
 		id = "ZONE1",
 		name = "ZONE 1 // ROST-SCHLUCHT",
-		shortLabel = "◆ Z1 // ROST-SCHLUCHT",
+		shortLabel = "Z1 // ROST-SCHLUCHT",
 		subtitle = "GEFAHR: SCHROTT-STURZ & ROST-SCHLUCHT",
 		accent = UiTheme.COLORS.ACCENT_AMBER,
 	},
 	ZONE2 = {
 		id = "ZONE2",
 		name = "ZONE 2 // GLUT-GIESSEREI",
-		shortLabel = "◆ Z2 // GLUT-GIESSEREI",
+		shortLabel = "Z2 // GLUT-GIESSEREI",
 		subtitle = "GEFAHR: SCHMELZTIEGEL & GLUTHITZE",
 		accent = Color3.fromRGB(255, 110, 48),
 	},
 	ZONE3 = {
 		id = "ZONE3",
 		name = "ZONE 3 // REAKTOR",
-		shortLabel = "◆ Z3 // REAKTOR",
+		shortLabel = "Z3 // REAKTOR",
 		subtitle = "GEFAHR: HOCHSPANNUNG & PLASMA-LICHTBOGEN",
 		accent = Color3.fromRGB(64, 224, 255),
 	},
 	ZONE4 = {
 		id = "ZONE4",
 		name = "ZONE 4 // TITAN-FRIEDHOF",
-		shortLabel = "◆ Z4 // TITAN-FRIEDHOF",
+		shortLabel = "Z4 // TITAN-FRIEDHOF",
 		subtitle = "GEFAHR: ABGRUND & VOID-ANOMALIEN",
 		accent = UiTheme.COLORS.ACCENT_MAGENTA,
 	},
 	PIT = {
 		id = "PIT",
 		name = "TITAN-GRUBE // ARENA",
-		shortLabel = "◆ ARENA // DEEP PIT",
+		shortLabel = "ARENA // DEEP PIT",
 		subtitle = "KAMPFZONE: TITAN-ZERLEGUNG & SÄURE",
 		accent = UiTheme.COLORS.ACCENT_GOLD,
 	},
@@ -1038,7 +1038,7 @@ local function _resolveZoneMeta(pos: Vector3): ZoneMeta
 			return {
 				id = "HAFEN",
 				name = "SCHROTTHAFEN",
-				shortLabel = "◆ SCHROTTHAFEN",
+				shortLabel = "SCHROTTHAFEN",
 				subtitle = "KRANE, SCHIFFE UND VERSTECKE",
 				accent = UiTheme.COLORS.ACCENT_CYAN,
 			}
@@ -1046,7 +1046,7 @@ local function _resolveZoneMeta(pos: Vector3): ZoneMeta
 		return {
 			id = "HEIMAT",
 			name = "HEIMATINSEL",
-			shortLabel = "◆ HEIMATINSEL",
+			shortLabel = "HEIMATINSEL",
 			subtitle = "HIER WARTET DIE ROSTKRAKE",
 			accent = UiTheme.COLORS.ACCENT_GOLD,
 		}
@@ -1156,7 +1156,7 @@ local function _initZoneBannerHud(screenGui: ScreenGui): ()
 		pillLabel.TextColor3 = meta.accent
 		pillStroke.Color = meta.accent
 
-		titleLbl.Text = "◆ " .. meta.name
+		titleLbl.Text = "" .. meta.name
 		titleLbl.TextColor3 = meta.accent
 		subLbl.Text = meta.subtitle
 		if bannerStroke then
@@ -1304,7 +1304,7 @@ local function _initHazardDeathOverlay(screenGui: ScreenGui): ()
 	deathTitle.TextSize = 20
 	deathTitle.TextScaled = false
 	deathTitle.TextColor3 = UiTheme.COLORS.ACCENT_DANGER
-	deathTitle.Text = "⚡ GEFAHRENTOD"
+	deathTitle.Text = "GEFAHRENTOD"
 	deathTitle.TextTruncate = Enum.TextTruncate.AtEnd
 	deathTitle.ZIndex = 50
 	deathTitle.Parent = card
@@ -1373,7 +1373,7 @@ local function _initHazardDeathOverlay(screenGui: ScreenGui): ()
 		vignette.BackgroundTransparency = 0.42
 		vignette.Visible = true
 
-		deathTitle.Text = "⚡ " .. titleText
+		deathTitle.Text = "" .. titleText
 		deathTitle.TextColor3 = accent
 		if cardStroke then
 			cardStroke.Color = accent
@@ -1529,7 +1529,7 @@ local function _initCoreExtractionHud(screenGui: ScreenGui): ()
 	label.Font = Enum.Font.GothamBlack
 	label.TextScaled = true
 	label.TextColor3 = UiTheme.COLORS.ACCENT_GOLD
-	label.Text = "◆ KERN!"
+	label.Text = "KERN!"
 	do
 		local limit = Instance.new("UITextSizeConstraint")
 		limit.MaxTextSize = 12
@@ -1583,7 +1583,7 @@ local function _initCoreExtractionHud(screenGui: ScreenGui): ()
 
 		local dockStr = if dockIndex > 0 then string.format("Dock%s", distText) else "Dock"
 		label.Text =
-			string.format("◆ KERN! Bring ihn zum %s · +$%s", dockStr, _formatCashDot(coreValue))
+			string.format("KERN! Bring ihn zum %s · +$%s", dockStr, _formatCashDot(coreValue))
 
 		if not pill.Visible then
 			pill.Visible = true
@@ -1645,7 +1645,7 @@ local function _initBossCounterBanner(screenGui: ScreenGui, onLayoutNeeded: (() 
 	banner.Position = UDim2.new(0.5, -220, 0, 140)
 	banner.BackgroundColor3 = Color3.fromRGB(16, 36, 52)
 	banner.BackgroundTransparency = 0.08
-	banner.Text = "⚡ VOLLTREFFER ×2.5!"
+	banner.Text = "VOLLTREFFER ×2.5!"
 	banner.TextColor3 = Color3.fromRGB(255, 224, 110)
 	banner.TextScaled = false
 	banner.TextSize = 12
@@ -1677,7 +1677,7 @@ local function _initBossCounterBanner(screenGui: ScreenGui, onLayoutNeeded: (() 
 		local untilClock = if typeof(untilRaw) == "number" then untilRaw else 0
 		local rem = untilClock - os.clock()
 		if rem > 0.05 then
-			banner.Text = string.format("⚡ VOLLTREFFER ×2.5! (%.1fs)", rem)
+			banner.Text = string.format("VOLLTREFFER ×2.5! (%.1fs)", rem)
 			if not banner.Visible then
 				banner.Visible = true
 				if stroke and not _bossCounterPulseTween then
@@ -1751,7 +1751,7 @@ local function _initDroneFusionHud(screenGui: ScreenGui, openExclusive: (string)
 	droneBtn.BackgroundColor3 = UiTheme.COLORS.BG_GLASS
 	droneBtn.BackgroundTransparency = 0.12
 	droneBtn.AutoButtonColor = false
-	droneBtn.Text = "◆ DRONE"
+	droneBtn.Text = "DRONE"
 	droneBtn.TextSize = 12
 	droneBtn.TextColor3 = UiTheme.COLORS.ACCENT_GOLD
 	droneBtn.Font = Enum.Font.GothamBlack
@@ -1814,7 +1814,7 @@ local function _initVolatileCargoHud(screenGui: ScreenGui): ()
 	chipLabel.Font = Enum.Font.GothamBlack
 	chipLabel.TextSize = 12
 	chipLabel.TextColor3 = UiTheme.COLORS.ACCENT_CYAN
-	chipLabel.Text = "⚡ VOLATILE: $0 (1.0×)"
+	chipLabel.Text = "VOLATILE: $0 (1.0×)"
 	chipLabel.TextTruncate = Enum.TextTruncate.AtEnd
 	chipLabel.ZIndex = 14
 	chipLabel.Parent = chip
@@ -1845,7 +1845,7 @@ local function _initVolatileCargoHud(screenGui: ScreenGui): ()
 	bannerLabel.Font = Enum.Font.GothamBlack
 	bannerLabel.TextSize = 14
 	bannerLabel.TextColor3 = UiTheme.COLORS.ACCENT_GOLD
-	bannerLabel.Text = "★ EXTRAHIERT! +$0 (1.00×)!"
+	bannerLabel.Text = "EXTRAHIERT! +$0 (1.00×)!"
 	bannerLabel.TextTruncate = Enum.TextTruncate.AtEnd
 	bannerLabel.ZIndex = 25
 	bannerLabel.Parent = banner
@@ -1873,7 +1873,7 @@ local function _initVolatileCargoHud(screenGui: ScreenGui): ()
 
 		chipStroke.Color = accent
 		chipLabel.TextColor3 = accent
-		chipLabel.Text = string.format("⚡ VOLATILE: $%d (%.1f×)", math.floor(cash), mult)
+		chipLabel.Text = string.format("VOLATILE: $%d (%.1f×)", math.floor(cash), mult)
 	end
 
 	_refreshChip()
@@ -1908,7 +1908,7 @@ local function _initVolatileCargoHud(screenGui: ScreenGui): ()
 				local mult = if type(payload.multiplier) == "number"
 					then payload.multiplier
 					else 1.0
-				bannerLabel.Text = string.format("★ EXTRAHIERT! +$%d (%.2f×)!", amount, mult)
+				bannerLabel.Text = string.format("EXTRAHIERT! +$%d (%.2f×)!", amount, mult)
 				bannerHideAt = os.clock() + 4.2
 				banner.Visible = true
 			end)
@@ -1961,7 +1961,7 @@ local function _initServerBountyHud(screenGui: ScreenGui): ()
 	line1.TextSize = 11
 	line1.TextXAlignment = Enum.TextXAlignment.Left
 	line1.TextColor3 = UiTheme.COLORS.ACCENT_GOLD
-	line1.Text = "★ SERVER BOUNTY · +$650"
+	line1.Text = "SERVER BOUNTY · +$650"
 	line1.TextTruncate = Enum.TextTruncate.AtEnd
 	line1.ZIndex = 14
 	line1.Parent = chip
@@ -2025,7 +2025,7 @@ local function _initServerBountyHud(screenGui: ScreenGui): ()
 	bannerLabel.Font = Enum.Font.GothamBlack
 	bannerLabel.TextSize = 14
 	bannerLabel.TextColor3 = UiTheme.COLORS.ACCENT_GOLD
-	bannerLabel.Text = "★ SERVER BOUNTY ERFÜLLT! +$650"
+	bannerLabel.Text = "SERVER BOUNTY ERFÜLLT! +$650"
 	bannerLabel.TextTruncate = Enum.TextTruncate.AtEnd
 	bannerLabel.ZIndex = 25
 	bannerLabel.Parent = banner
@@ -2046,7 +2046,7 @@ local function _initServerBountyHud(screenGui: ScreenGui): ()
 			return
 		end
 		chip.Visible = true
-		line1.Text = string.format("★ SERVER BOUNTY · +$%d", math.floor(rewardCash))
+		line1.Text = string.format("SERVER BOUNTY · +$%d", math.floor(rewardCash))
 		line2.Text = string.format("%s (%d/%d)", title, math.floor(progress), math.floor(target))
 		local ratio = math.clamp(progress / math.max(1, target), 0, 1)
 		barFill.Size = UDim2.fromScale(ratio, 1)
@@ -2060,7 +2060,7 @@ local function _initServerBountyHud(screenGui: ScreenGui): ()
 		if completed then
 			popups.push(3.6, function()
 				bannerLabel.Text =
-					string.format("★ BOUNTY ERFÜLLT: %s (+$%d)!", title, math.floor(rewardCash))
+					string.format("BOUNTY ERFÜLLT: %s (+$%d)!", title, math.floor(rewardCash))
 				bannerHideAt = os.clock() + 3.6
 				banner.Visible = true
 			end)
@@ -2152,7 +2152,7 @@ local function _initRaidTrackerHud(screenGui: ScreenGui, onLayoutNeeded: (() -> 
 	headerLbl.TextSize = 11
 	headerLbl.TextXAlignment = Enum.TextXAlignment.Left
 	headerLbl.TextColor3 = UiTheme.COLORS.ACCENT_GOLD
-	headerLbl.Text = "★ RAID-SCHADEN"
+	headerLbl.Text = "RAID-SCHADEN"
 	headerLbl.TextTruncate = Enum.TextTruncate.AtEnd
 	headerLbl.ZIndex = 13
 	headerLbl.Parent = frame
@@ -2183,9 +2183,9 @@ local function _initRaidTrackerHud(screenGui: ScreenGui, onLayoutNeeded: (() -> 
 		if type(summaryAttr) == "string" and summaryAttr ~= "" then
 			summaryLbl.Text = summaryAttr
 			if type(totalAttr) == "number" and totalAttr > 0 then
-				headerLbl.Text = string.format("★ Dein Schaden: %s", _formatCashDot(totalAttr))
+				headerLbl.Text = string.format("Dein Schaden: %s", _formatCashDot(totalAttr))
 			else
-				headerLbl.Text = "★ RAID-SCHADEN"
+				headerLbl.Text = "RAID-SCHADEN"
 			end
 			frame.Visible = true
 		else
@@ -2334,10 +2334,10 @@ local function _initRaidMvpBanner(screenGui: ScreenGui): ()
 			table.insert(
 				_raidMvpConns,
 				remote.OnClientEvent:Connect(function(payload: any)
-					local titleText = "★ TITAN MVP — SIEG!"
-					local subText = "★ TOP-SCHADEN IM RAID · +1 GRATIS-CRATE SPIN"
+					local titleText = "TITAN MVP — SIEG!"
+					local subText = "TOP-SCHADEN IM RAID · +1 GRATIS-CRATE SPIN"
 					if type(payload) == "string" and payload ~= "" then
-						titleText = "★ TITAN MVP: " .. string.upper(payload)
+						titleText = "TITAN MVP: " .. string.upper(payload)
 					elseif type(payload) == "table" then
 						local mvpName = tostring(
 							payload.mvpName or payload.name or payload.displayName or "TITAN JAEGER"
@@ -2353,7 +2353,7 @@ local function _initRaidMvpBanner(screenGui: ScreenGui): ()
 							then tonumber(first.bonusCash) or 0
 							else 0
 						titleText = string.format(
-							"★ TITAN MVP: %s — %d%% Schaden! +$%s",
+							"TITAN MVP: %s — %d%% Schaden! +$%s",
 							string.upper(mvpName),
 							math.round(dmgPct),
 							_formatCashDot(bonusCash)
@@ -2383,9 +2383,9 @@ end
 
 local _bossPhaseHudConns: { RBXScriptConnection } = {}
 local BOSS_PHASE_CHIP_TEXT: { string } = {
-	"⚡ PHASE 1 // SIEGE",
-	"⚡ PHASE 2 // SURGE",
-	"⚡ PHASE 3 // MELTDOWN",
+	"PHASE 1 // SIEGE",
+	"PHASE 2 // SURGE",
+	"PHASE 3 // MELTDOWN",
 }
 
 local function _initBossPhaseHud(screenGui: ScreenGui): ()
@@ -2662,7 +2662,7 @@ function MainHud.init(
 			if isUnlocked then
 				statusBadge.BackgroundColor3 = Color3.fromRGB(22, 54, 42)
 				statusBadge.TextColor3 = Color3.fromRGB(255, 224, 118)
-				statusBadge.Text = "★ FREIGESCHALTET"
+				statusBadge.Text = "FREIGESCHALTET"
 				badgeStroke.Color = Color3.fromRGB(120, 245, 168)
 				badgeStroke.Thickness = 1.5
 				badgeStroke.Transparency = 0.08
@@ -2675,7 +2675,7 @@ function MainHud.init(
 			else
 				statusBadge.BackgroundColor3 = Color3.fromRGB(36, 42, 56)
 				statusBadge.TextColor3 = Color3.fromRGB(168, 178, 195)
-				statusBadge.Text = "■ GESPERRT"
+				statusBadge.Text = "GESPERRT"
 				badgeStroke.Color = Color3.fromRGB(82, 94, 116)
 				badgeStroke.Thickness = 1.1
 				badgeStroke.Transparency = 0.28
@@ -2731,7 +2731,7 @@ function MainHud.init(
 		local audioBtn = UiTheme.createTacticalButton(
 			audioRow,
 			"AudioMuteToggleBtn",
-			"✓ AN",
+			"AN",
 			UiTheme.COLORS.ACCENT_SUCCESS,
 			UiTheme.COLORS.BG_VOID,
 			UDim2.fromOffset(118, 36),
@@ -2745,7 +2745,7 @@ function MainHud.init(
 		local isAudioMuted = _localPlayer:GetAttribute("MuteAudio") == true
 		local function _applyAudioMute(): ()
 			_localPlayer:SetAttribute("MuteAudio", isAudioMuted)
-			audioBtn.Text = if isAudioMuted then "■ STUMM" else "✓ AN"
+			audioBtn.Text = if isAudioMuted then "STUMM" else "AN"
 			audioBtn.BackgroundColor3 = if isAudioMuted
 				then UiTheme.COLORS.ACCENT_DANGER
 				else UiTheme.COLORS.ACCENT_SUCCESS
@@ -2895,7 +2895,7 @@ function MainHud.init(
 		local accent = if tier >= 5
 			then UiTheme.COLORS.ACCENT_GOLD
 			else UiTheme.COLORS.ACCENT_MAGENTA
-		tierBadge.Text = if tier >= 5 then "★ SELTEN" else "◆ SELTEN"
+		tierBadge.Text = if tier >= 5 then "SELTEN" else "SELTEN"
 		tierBadge.TextColor3 = accent
 		tierBadge.BackgroundColor3 = UiTheme.COLORS.BG_CARD:Lerp(accent, 0.2)
 		tierBadgeStroke.Color = accent
@@ -3013,7 +3013,7 @@ function MainHud.init(
 	mortarDisabledPill.TextScaled = false
 	mortarDisabledPill.TextSize = 11
 	mortarDisabledPill.TextColor3 = Color3.fromRGB(215, 255, 192)
-	mortarDisabledPill.Text = "✓ SCHULTERKANONEN ZERSTÖRT — MÖRSER AUS!"
+	mortarDisabledPill.Text = "SCHULTERKANONEN ZERSTÖRT — MÖRSER AUS!"
 	mortarDisabledPill.TextTruncate = Enum.TextTruncate.AtEnd
 	mortarDisabledPill.ZIndex = 12
 	mortarDisabledPill.Visible = false
@@ -3102,7 +3102,7 @@ function MainHud.init(
 	titanStaggerLabel.TextColor3 = Color3.fromRGB(255, 248, 225)
 	titanStaggerLabel.TextStrokeColor3 = Color3.fromRGB(12, 18, 28)
 	titanStaggerLabel.TextStrokeTransparency = 0.45
-	titanStaggerLabel.Text = "⚡ TITAN WANKT! 1.5× SCHADEN"
+	titanStaggerLabel.Text = "TITAN WANKT! 1.5× SCHADEN"
 	titanStaggerLabel.TextTruncate = Enum.TextTruncate.AtEnd
 	titanStaggerLabel.ZIndex = 15
 	titanStaggerLabel.Parent = titanStaggerBar
@@ -3164,7 +3164,7 @@ function MainHud.init(
 	breachLinkLabel.TextScaled = false
 	breachLinkLabel.TextSize = 11
 	breachLinkLabel.TextColor3 = Color3.fromRGB(220, 245, 255)
-	breachLinkLabel.Text = "⚡ 1 VON 2 TREFFERN (3.5s)"
+	breachLinkLabel.Text = "1 VON 2 TREFFERN (3.5s)"
 	breachLinkLabel.TextTruncate = Enum.TextTruncate.AtEnd
 	breachLinkLabel.ZIndex = 14
 	breachLinkLabel.Parent = breachLinkPill
@@ -3195,7 +3195,7 @@ function MainHud.init(
 	titanShieldPill.Position = UDim2.new(0.5, -240, 0, 80)
 	titanShieldPill.BackgroundColor3 = Color3.fromRGB(28, 16, 44)
 	titanShieldPill.BackgroundTransparency = 0.12
-	titanShieldPill.Text = "⚡ SCHILD AN! Zerschneide die Kristalle!"
+	titanShieldPill.Text = "SCHILD AN! Zerschneide die Kristalle!"
 	titanShieldPill.TextColor3 = Color3.fromRGB(238, 198, 255)
 	titanShieldPill.TextScaled = false
 	titanShieldPill.TextSize = 15
@@ -3273,7 +3273,7 @@ function MainHud.init(
 	overloadPhaseLabel.TextColor3 = Color3.fromRGB(255, 246, 220)
 	overloadPhaseLabel.TextStrokeColor3 = Color3.fromRGB(36, 14, 4)
 	overloadPhaseLabel.TextStrokeTransparency = 0.55
-	overloadPhaseLabel.Text = "⚡ OVERLOAD-PHASE (<40%) — HITZEVENT & GEYSIRE AKTIV!"
+	overloadPhaseLabel.Text = "OVERLOAD-PHASE (<40%) — HITZEVENT & GEYSIRE AKTIV!"
 	overloadPhaseLabel.TextTruncate = Enum.TextTruncate.AtEnd
 	overloadPhaseLabel.ZIndex = 14
 	overloadPhaseLabel.Parent = overloadPhasePill
@@ -3314,7 +3314,7 @@ function MainHud.init(
 	overheatZoneLabel.TextColor3 = Color3.fromRGB(255, 240, 200)
 	overheatZoneLabel.TextStrokeColor3 = Color3.fromRGB(40, 12, 2)
 	overheatZoneLabel.TextStrokeTransparency = 0.5
-	overheatZoneLabel.Text = "⚡ REAKTOR-HITZE +25% SCHADEN!"
+	overheatZoneLabel.Text = "REAKTOR-HITZE +25% SCHADEN!"
 	overheatZoneLabel.TextTruncate = Enum.TextTruncate.AtEnd
 	overheatZoneLabel.ZIndex = 13
 	overheatZoneLabel.Parent = overheatZonePill
@@ -3784,13 +3784,13 @@ function MainHud.init(
 	local dailyDotScale: UIScale? = nil
 	local dailyDotPulseTween: Tween? = nil
 	local railItems = {
-		{ id = "Shop", glyph = "⚙", label = "SHOP", color = UiTheme.COLORS.ACCENT_AMBER },
-		{ id = "Index", glyph = "◆", label = "INDEX", color = UiTheme.COLORS.ACCENT_CYAN },
-		{ id = "Quests", glyph = "✓", label = "QUESTS", color = UiTheme.COLORS.ACCENT_SUCCESS },
-		{ id = "Social", glyph = "⇄", label = "SOCIAL", color = Color3.fromRGB(115, 200, 255) },
-		{ id = "Skills", glyph = "⚡", label = "SKILLS", color = UiTheme.COLORS.ACCENT_DANGER },
-		{ id = "Daily", glyph = "★", label = "DAILY", color = UiTheme.COLORS.ACCENT_SUCCESS },
-		{ id = "Pass", glyph = "◆", label = "PASS", color = UiTheme.COLORS.ACCENT_CYAN },
+		{ id = "Shop", glyph = "", label = "SHOP", color = UiTheme.COLORS.ACCENT_AMBER },
+		{ id = "Index", glyph = "", label = "INDEX", color = UiTheme.COLORS.ACCENT_CYAN },
+		{ id = "Quests", glyph = "", label = "QUESTS", color = UiTheme.COLORS.ACCENT_SUCCESS },
+		{ id = "Social", glyph = "", label = "SOCIAL", color = Color3.fromRGB(115, 200, 255) },
+		{ id = "Skills", glyph = "", label = "SKILLS", color = UiTheme.COLORS.ACCENT_DANGER },
+		{ id = "Daily", glyph = "", label = "DAILY", color = UiTheme.COLORS.ACCENT_SUCCESS },
+		{ id = "Pass", glyph = "", label = "PASS", color = UiTheme.COLORS.ACCENT_CYAN },
 	}
 	local railHoverTween = TweenInfo.new(0.12, Enum.EasingStyle.Quad, Enum.EasingDirection.Out)
 	for idx, r in ipairs(railItems) do
@@ -3841,7 +3841,7 @@ function MainHud.init(
 	styleBtn.BackgroundColor3 = UiTheme.COLORS.BG_GLASS
 	styleBtn.BackgroundTransparency = 0.12
 	styleBtn.AutoButtonColor = false
-	styleBtn.Text = "◆ STYLE"
+	styleBtn.Text = "STYLE"
 	styleBtn.TextSize = 12
 	styleBtn.TextColor3 = UiTheme.COLORS.ACCENT_MAGENTA
 	styleBtn.Font = Enum.Font.GothamBlack
@@ -3866,7 +3866,7 @@ function MainHud.init(
 	settingsBtn.BackgroundColor3 = UiTheme.COLORS.BG_GLASS
 	settingsBtn.BackgroundTransparency = 0.12
 	settingsBtn.AutoButtonColor = false
-	settingsBtn.Text = "⚙"
+	settingsBtn.Text = ""
 	settingsBtn.TextSize = 20
 	settingsBtn.TextColor3 = UiTheme.COLORS.ACCENT_CYAN
 	settingsBtn.Font = Enum.Font.GothamBold
@@ -3878,6 +3878,22 @@ function MainHud.init(
 	settingsStroke.Thickness = UiTheme.STROKES.HAIRLINE
 	settingsStroke.Transparency = 0.25
 	settingsStroke.Parent = settingsBtn
+	do
+		local gearHolder = Instance.new("Frame")
+		gearHolder.Name = "GearIcon"
+		gearHolder.AnchorPoint = Vector2.new(0.5, 0.5)
+		gearHolder.Position = UDim2.fromScale(0.5, 0.5)
+		gearHolder.Size = UDim2.fromOffset(60, 56)
+		gearHolder.BackgroundTransparency = 1
+		gearHolder.ZIndex = 13
+		Instance.new("UIScale", gearHolder).Scale = 0.6
+		gearHolder.Parent = settingsBtn
+		require(script.Parent:WaitForChild("hud"):WaitForChild("ShopIcons")).draw(
+			gearHolder,
+			"Gear",
+			0
+		)
+	end
 	UiTheme.addButtonJuice(settingsBtn)
 	UiTheme.addIconJump(settingsBtn, settingsBtn) -- O73: Settings-Zahnrad huepft (0 neue Locals)
 	settingsBtn.Activated:Connect(function()
@@ -4005,7 +4021,7 @@ function MainHud.init(
 	aerialLabel.TextSize = 12
 	aerialLabel.TextScaled = false
 	aerialLabel.TextColor3 = Color3.fromRGB(242, 250, 255)
-	aerialLabel.Text = "◆ Spring-Treffer: stärker!"
+	aerialLabel.Text = "Spring-Treffer: stärker!"
 	aerialLabel.TextTruncate = Enum.TextTruncate.AtEnd
 	aerialLabel.ZIndex = 13
 	aerialLabel.Parent = aerialReadyPill
@@ -4084,7 +4100,7 @@ function MainHud.init(
 	railgunOverchargeLabel.TextSize = 12
 	railgunOverchargeLabel.TextScaled = false
 	railgunOverchargeLabel.TextColor3 = UiTheme.COLORS.ACCENT_GOLD
-	railgunOverchargeLabel.Text = "⚡ RAILGUN OVERCHARGE BEREIT"
+	railgunOverchargeLabel.Text = "RAILGUN OVERCHARGE BEREIT"
 	railgunOverchargeLabel.TextTruncate = Enum.TextTruncate.AtEnd
 	railgunOverchargeLabel.ZIndex = 14
 	railgunOverchargeLabel.Parent = railgunOverchargePill
@@ -4117,7 +4133,7 @@ function MainHud.init(
 	shieldBreakLabel.TextSize = 12
 	shieldBreakLabel.TextScaled = false
 	shieldBreakLabel.TextColor3 = UiTheme.COLORS.ACCENT_CYAN
-	shieldBreakLabel.Text = "⚡ SCHILD WEG +20%"
+	shieldBreakLabel.Text = "SCHILD WEG +20%"
 	shieldBreakLabel.TextTruncate = Enum.TextTruncate.AtEnd
 	shieldBreakLabel.ZIndex = 14
 	shieldBreakLabel.Parent = shieldBreakPill
@@ -4150,7 +4166,7 @@ function MainHud.init(
 	synergyOverdriveLabel.TextSize = 12
 	synergyOverdriveLabel.TextScaled = false
 	synergyOverdriveLabel.TextColor3 = UiTheme.COLORS.ACCENT_SUCCESS
-	synergyOverdriveLabel.Text = "⚡ SYNERGY OVERDRIVE +25%"
+	synergyOverdriveLabel.Text = "SYNERGY OVERDRIVE +25%"
 	synergyOverdriveLabel.TextTruncate = Enum.TextTruncate.AtEnd
 	synergyOverdriveLabel.ZIndex = 14
 	synergyOverdriveLabel.Parent = synergyOverdrivePill
@@ -4713,10 +4729,10 @@ function MainHud.init(
 	end
 
 	local BOSS_WARN_CUES: { [string]: string } = {
-		SeismicSlam = "⚡ BEBEN! SPRING!",
-		SlagMortar = "◆ BOMBEN! WEG DA!",
-		MagnetPulse = "◆ MAGNET!",
-		LaserSweep = "⚡ LASER! SPRING!",
+		SeismicSlam = "BEBEN! SPRING!",
+		SlagMortar = "BOMBEN! WEG DA!",
+		MagnetPulse = "MAGNET!",
+		LaserSweep = "LASER! SPRING!",
 	}
 
 	local bossWarnToken = 0
@@ -4742,7 +4758,7 @@ function MainHud.init(
 
 			local accent = payload.accentColor or UiTheme.COLORS.RED
 			local duration = math.max(0.25, payload.duration or 1.2)
-			local cue = BOSS_WARN_CUES[payload.kind] or "⚡ ANGRIFF! WEG DA!"
+			local cue = BOSS_WARN_CUES[payload.kind] or "ANGRIFF! WEG DA!"
 
 			bossWarnLbl.Text = cue
 			bossWarnPill.BackgroundColor3 = UiTheme.COLORS.BG_DARK:Lerp(accent, 0.16)
@@ -4779,7 +4795,7 @@ function MainHud.init(
 				local playerCount = payload.playerCount or 2
 				local mult = payload.multiplier or 1.0
 				coopSynergyPill.Text = string.format(
-					"⚡ KOOP-SYNERGIE (%d SPIELER) — %.1f× SCHNITT & +LUCK!",
+					"KOOP-SYNERGIE (%d SPIELER) — %.1f× SCHNITT & +LUCK!",
 					playerCount,
 					mult
 				)
@@ -5196,7 +5212,7 @@ function MainHud.init(
 			local tierColor: Color3
 			_stopAerialPulse()
 			if chain >= 3 then
-				tierText = string.format("★ Luft-Serie ×3: %.1f× · Durchbruch bereit!", mult)
+				tierText = string.format("Luft-Serie ×3: %.1f× · Durchbruch bereit!", mult)
 				tierColor = Color3.fromRGB(255, 195, 70)
 				aerialStroke.Thickness = 2.6
 				aerialStroke.Transparency = 0.02
@@ -5210,13 +5226,13 @@ function MainHud.init(
 				_aerialPulseTween = pulseTween
 				pulseTween:Play()
 			elseif chain == 2 then
-				tierText = string.format("◆ Luft-Serie ×2: %.1f× Schaden", mult)
+				tierText = string.format("Luft-Serie ×2: %.1f× Schaden", mult)
 				tierColor = Color3.fromRGB(255, 210, 65)
 				aerialStroke.Thickness = 1.6
 				aerialStroke.Transparency = 0.08
 				aerialReadyPill.BackgroundColor3 = UiTheme.COLORS.BG_DARK
 			else
-				tierText = string.format("◆ Spring-Treffer: %.1f× stärker!", mult)
+				tierText = string.format("Spring-Treffer: %.1f× stärker!", mult)
 				tierColor = Color3.fromRGB(85, 240, 255)
 				aerialStroke.Thickness = 1.6
 				aerialStroke.Transparency = 0.08
@@ -5517,8 +5533,8 @@ function MainHud.init(
 					else 35
 				finisherTitle.Text = string.format(
 					if UiTheme.isSmallScreen()
-						then "⚡ VOLLTREFFER! +%d%%"
-						else "⚡ VOLLTREFFER! +%d%% EXTRA-BEUTE!",
+						then "VOLLTREFFER! +%d%%"
+						else "VOLLTREFFER! +%d%% EXTRA-BEUTE!",
 					bonusPercent
 				)
 				finisherSubtitle.Text = "Kern gesichert durch "
@@ -5530,7 +5546,7 @@ function MainHud.init(
 				finisherStroke.Thickness = 3.4
 				finisherStrokeGrad.Color = FINISHER_STAGGER_GRAD
 			else
-				finisherTitle.Text = "★ TITAN-KOLLAPS: " .. titanName
+				finisherTitle.Text = "TITAN-KOLLAPS: " .. titanName
 				finisherSubtitle.Text = "Kern gesichert durch "
 					.. harvesterName
 					.. (if UiTheme.isSmallScreen() then "" else " — Kettenexplosion!")
@@ -6076,19 +6092,19 @@ function MainHud.init(
 	local function _applyShieldBreakUntil(untilTime: number?): ()
 		if type(untilTime) ~= "number" then
 			shieldBreakEndsAt = 0
-			shieldBreakLabel.Text = "⚡ SCHILD WEG +20%"
+			shieldBreakLabel.Text = "SCHILD WEG +20%"
 			shieldBreakPill.Visible = false
 			return
 		end
 		local remaining = _getCountdownRemaining(untilTime)
 		if remaining <= 0 then
 			shieldBreakEndsAt = 0
-			shieldBreakLabel.Text = "⚡ SCHILD WEG +20%"
+			shieldBreakLabel.Text = "SCHILD WEG +20%"
 			shieldBreakPill.Visible = false
 			return
 		end
 		shieldBreakEndsAt = untilTime
-		shieldBreakLabel.Text = string.format("⚡ SCHILD WEG +20%% (%.1fs)", remaining)
+		shieldBreakLabel.Text = string.format("SCHILD WEG +20%% (%.1fs)", remaining)
 		shieldBreakPill.Visible = true
 	end
 
@@ -6108,19 +6124,19 @@ function MainHud.init(
 	local function _applySynergyOverdriveUntil(untilTime: number?): ()
 		if type(untilTime) ~= "number" then
 			synergyOverdriveEndsAt = 0
-			synergyOverdriveLabel.Text = "⚡ SYNERGY OVERDRIVE +25%"
+			synergyOverdriveLabel.Text = "SYNERGY OVERDRIVE +25%"
 			synergyOverdrivePill.Visible = false
 			return
 		end
 		local remaining = _getCountdownRemaining(untilTime)
 		if remaining <= 0 then
 			synergyOverdriveEndsAt = 0
-			synergyOverdriveLabel.Text = "⚡ SYNERGY OVERDRIVE +25%"
+			synergyOverdriveLabel.Text = "SYNERGY OVERDRIVE +25%"
 			synergyOverdrivePill.Visible = false
 			return
 		end
 		synergyOverdriveEndsAt = untilTime
-		synergyOverdriveLabel.Text = string.format("⚡ SYNERGY OVERDRIVE +25%% (%.1fs)", remaining)
+		synergyOverdriveLabel.Text = string.format("SYNERGY OVERDRIVE +25%% (%.1fs)", remaining)
 		synergyOverdrivePill.Visible = true
 	end
 
@@ -6177,7 +6193,7 @@ function MainHud.init(
 				_layoutBottomPills()
 			else
 				local ratio = math.clamp(remaining / math.max(0.1, breachLinkDuration), 0, 1)
-				breachLinkLabel.Text = string.format("⚡ 1 VON 2 TREFFERN (%.1fs)", remaining)
+				breachLinkLabel.Text = string.format("1 VON 2 TREFFERN (%.1fs)", remaining)
 				breachLinkFill.Size = UDim2.fromScale(ratio, 1)
 			end
 		end
@@ -6186,10 +6202,10 @@ function MainHud.init(
 			local remaining = _getCountdownRemaining(shieldBreakEndsAt)
 			if remaining <= 0 then
 				shieldBreakEndsAt = 0
-				shieldBreakLabel.Text = "⚡ SCHILD WEG +20%"
+				shieldBreakLabel.Text = "SCHILD WEG +20%"
 				shieldBreakPill.Visible = false
 			else
-				shieldBreakLabel.Text = string.format("⚡ SCHILD WEG +20%% (%.1fs)", remaining)
+				shieldBreakLabel.Text = string.format("SCHILD WEG +20%% (%.1fs)", remaining)
 			end
 		end
 
@@ -6197,11 +6213,11 @@ function MainHud.init(
 			local remaining = _getCountdownRemaining(synergyOverdriveEndsAt)
 			if remaining <= 0 then
 				synergyOverdriveEndsAt = 0
-				synergyOverdriveLabel.Text = "⚡ SYNERGY OVERDRIVE +25%"
+				synergyOverdriveLabel.Text = "SYNERGY OVERDRIVE +25%"
 				synergyOverdrivePill.Visible = false
 			else
 				synergyOverdriveLabel.Text =
-					string.format("⚡ SYNERGY OVERDRIVE +25%% (%.1fs)", remaining)
+					string.format("SYNERGY OVERDRIVE +25%% (%.1fs)", remaining)
 			end
 		end
 	end)
@@ -6234,7 +6250,7 @@ function MainHud.init(
 					else 1.5
 				local coopSuffix = if payload.isCoop == true then " (TEAM)" else ""
 				titanStaggerLabel.Text =
-					string.format("⚡ TITAN WANKT! %.1f× SCHADEN%s", mult, coopSuffix)
+					string.format("TITAN WANKT! %.1f× SCHADEN%s", mult, coopSuffix)
 				titanStaggerFill.Size = UDim2.fromScale(1, 1)
 				titanStaggerScale.Scale = 1.12
 				titanStaggerBar.Visible = true
@@ -6279,7 +6295,7 @@ function MainHud.init(
 				local linkDur = math.clamp(payload.duration or 3.5, 0.5, 15.0)
 				breachLinkDuration = linkDur
 				breachLinkEndsAt = os.clock() + linkDur
-				breachLinkLabel.Text = string.format("⚡ 1 VON 2 TREFFERN (%.1fs)", linkDur)
+				breachLinkLabel.Text = string.format("1 VON 2 TREFFERN (%.1fs)", linkDur)
 				breachLinkFill.Size = UDim2.fromScale(1, 1)
 				breachLinkPill.Visible = true
 			else

@@ -50,7 +50,7 @@ local function _parcours(folder: Instance): ()
 	_platform(goal, x, 24.5, z, H.YELLOW)
 	H.post(goal, "GoalPole", H.at(x + 2.4, 24.5, z + 2.4), 9, 0.5, H.NAVY, false)
 	H.part(goal, "GoalFlag", Vector3.new(4, 2.4, 0.2), H.cf(x + 0.3, 32, z + 2.4), H.RED, false)
-	H.board(goal, H.cf(x, 23, z + 3.4), Vector3.new(5, 1.8, 0.4), "★ ZIEL", H.RED)
+	H.board(goal, H.cf(x, 23, z + 3.4), Vector3.new(5, 1.8, 0.4), "ZIEL", H.RED)
 	local target =
 		H.part(goal, "ParcoursZiel", Vector3.new(3, 0.3, 3), H.cf(x, 24.65, z), Kit.MONEY, false)
 	target.CanTouch = true

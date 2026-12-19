@@ -16,7 +16,7 @@ Pflicht-Gesetze (aus CLAUDE.md, gelten immer):
 5. In `MainHud.init()` keine neuen aeusseren `local`; in `CombatVfxController` neue Bloecke in `;(function(): () ... end)()`.
 6. Keine zirkulaeren `require()`.
 7. Kein `GetDescendants()` in Heartbeat/RenderStepped; VFX-Pools <= 24; `LightInfluence = 0` auf jedem SurfaceGui/BillboardGui.
-8. Client-Glyphen nur: `⚙ ■ ◈ ✓ ⇄ ⚡ ★ ◆ X`.
+8. KEINE Glyphen und keine Emojis im Text (Nutzerwunsch: wirkt billig). Symbole sind gezeichnete Bilder (ShopIcons.draw / ImageLabel).
 9. Nur existierende `UiTheme.COLORS`-Schluessel.
 10. `SCHEMA_VERSION` bleibt 6. Spielstaende sind heilig.
 11. PowerShell 5.1: nie `&&` oder `||`.

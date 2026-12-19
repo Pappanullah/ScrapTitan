@@ -54,7 +54,7 @@ end
 
 function CoopEventConfig.formatRareTitanBanner(mult: number): string
 	-- den Namen zeigt schon das Schild "NEUER TITAN"
-	return string.format("★ SELTEN! Gibt %.1f× Geld!", mult)
+	return string.format("SELTEN! Gibt %.1f× Geld!", mult)
 end
 
 return CoopEventConfig

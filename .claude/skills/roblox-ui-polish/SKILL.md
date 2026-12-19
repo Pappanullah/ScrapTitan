@@ -20,5 +20,5 @@ Use this skill whenever editing `src/client/ui/MainHud.luau`, `src/client/ui/UiT
 - Use `Enum.TextTruncate.AtEnd` on dynamic labels and `LightInfluence = 0` on every `SurfaceGui` and `BillboardGui`.
 
 ## 3. Glyph Whitelist & `string.format` Safety
-- Only use Windows/Gotham-verified glyphs in `src/client/`: `⚙ ■ ◈ ✓ ⇄ ⚡ ★ ◆ X` (no emojis like `🔥`, `🏆`, `🔒`, `💀`, `✕`).
+- NO glyphs or emojis in text at all (also not ⚙ ■ ◈ ✓ ⇄ ⚡ ★ ◆). Use drawn icons (ShopIcons.draw / ImageLabel). tests/run_all.luau check 14 enforces this.
 - Escape every literal `%` inside `string.format(...)` as `%%` (and keep normal `%` outside `string.format`).

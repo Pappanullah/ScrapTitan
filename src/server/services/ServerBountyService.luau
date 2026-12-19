@@ -129,10 +129,10 @@ local function _updateDisplay(): ()
 
 	if _titleLabel then
 		if _completed then
-			_titleLabel.Text = string.format("★ %s (ERFÜLLT!)", def.title)
+			_titleLabel.Text = string.format("%s (ERFÜLLT!)", def.title)
 			_titleLabel.TextColor3 = Color3.fromRGB(255, 215, 75)
 		else
-			_titleLabel.Text = string.format("★ %s", def.title)
+			_titleLabel.Text = string.format("%s", def.title)
 			_titleLabel.TextColor3 = Color3.fromRGB(0, 235, 255)
 		end
 	end
@@ -199,7 +199,7 @@ local function _completeBounty(contributor: Player?, isTest: boolean): ()
 		local byText = if contributor then string.format(" (%s)", contributor.DisplayName) else ""
 		Remotes.get("ActionFeed"):FireAllClients({
 			text = string.format(
-				"★ SERVER BOUNTY ERFÜLLT%s: %s! +$%d & +2 Overdrive-Kills!",
+				"SERVER BOUNTY ERFÜLLT%s: %s! +$%d & +2 Overdrive-Kills!",
 				byText,
 				def.title,
 				def.rewardCash
@@ -310,7 +310,7 @@ local function _buildStation(): ()
 	headerLabel.TextScaled = true
 	headerLabel.TextXAlignment = Enum.TextXAlignment.Left
 	headerLabel.TextColor3 = Color3.fromRGB(255, 205, 70)
-	headerLabel.Text = "◆ SERVER BOUNTY BOARD"
+	headerLabel.Text = "SERVER BOUNTY BOARD"
 	headerLabel.Parent = bg
 
 	local countdownLabel = Instance.new("TextLabel")
@@ -335,7 +335,7 @@ local function _buildStation(): ()
 	titleLabel.TextScaled = true
 	titleLabel.TextXAlignment = Enum.TextXAlignment.Left
 	titleLabel.TextColor3 = Color3.fromRGB(0, 235, 255)
-	titleLabel.Text = "★ ..."
+	titleLabel.Text = "..."
 	titleLabel.Parent = bg
 	_titleLabel = titleLabel
 
@@ -394,7 +394,7 @@ local function _buildStation(): ()
 	local prompt = Instance.new("ProximityPrompt")
 	prompt.Name = "ServerBountyPrompt"
 	prompt.ObjectText = "KOPFGELD-TAFEL"
-	prompt.ActionText = "★ KOPFGELD ANSEHEN"
+	prompt.ActionText = "KOPFGELD ANSEHEN"
 	prompt.HoldDuration = 0.25
 	prompt.MaxActivationDistance = PROMPT_DISTANCE
 	prompt.RequiresLineOfSight = false
@@ -423,7 +423,7 @@ local function _buildStation(): ()
 		PlayerDataService.sendToast(
 			player,
 			string.format(
-				"★ %s: %d/%d ($%d | %ds)",
+				"%s: %d/%d ($%d | %ds)",
 				def.title,
 				math.floor(_progress),
 				def.target,

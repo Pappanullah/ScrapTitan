@@ -76,12 +76,12 @@ local function _bindSecret(part: BasePart, id: string): ()
 		_reward(player, SECRET_REWARD)
 		_say(
 			player,
-			string.format("★ Versteck %d/%d: +$%d", total, SECRET_COUNT, SECRET_REWARD),
+			string.format("Versteck %d/%d: +$%d", total, SECRET_COUNT, SECRET_REWARD),
 			GOLD
 		)
 		if total == SECRET_COUNT then
 			_reward(player, ALL_SECRETS_BONUS)
-			_say(player, string.format("★ Alle Verstecke! +$%d", ALL_SECRETS_BONUS), GOLD)
+			_say(player, string.format("Alle Verstecke! +$%d", ALL_SECRETS_BONUS), GOLD)
 		end
 	end)
 end
@@ -99,7 +99,7 @@ local function _bindParcours(part: BasePart): ()
 		end
 		_parcoursAt[player.UserId] = now
 		_reward(player, PARCOURS_REWARD)
-		_say(player, string.format("★ Ganz oben! +$%d", PARCOURS_REWARD), GOLD)
+		_say(player, string.format("Ganz oben! +$%d", PARCOURS_REWARD), GOLD)
 	end)
 end
 

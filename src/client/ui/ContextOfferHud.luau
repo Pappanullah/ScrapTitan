@@ -239,7 +239,7 @@ local function _initDuoChip(screenGui: ScreenGui, trove: Trove.Trove): ()
 		local myToken = token
 		if payload.active then
 			label.Text = string.format(
-				"◆ DUO %d/%d · %s",
+				"DUO %d/%d · %s",
 				payload.progress,
 				payload.target,
 				payload.partnerName
@@ -252,7 +252,7 @@ local function _initDuoChip(screenGui: ScreenGui, trove: Trove.Trove): ()
 				end
 			end)
 		else
-			label.Text = "★ DUO GESCHAFFT!"
+			label.Text = "DUO GESCHAFFT!"
 			chip.Visible = true
 			task.delay(4, function()
 				if myToken == token then
@@ -282,7 +282,7 @@ local function _initHaulPop(screenGui: ScreenGui, trove: Trove.Trove): ()
 		pop.TextSize = 20
 		pop.TextColor3 = UiTheme.COLORS.ACCENT_SUCCESS
 		pop.TextStrokeTransparency = 0.4
-		pop.Text = string.format("⚙ AUTO-HAUL +$%d", payload.amount)
+		pop.Text = string.format("AUTO-HAUL +$%d", payload.amount)
 		pop.ZIndex = 45
 		pop.Parent = screenGui
 		local tween = TweenService:Create(
@@ -367,7 +367,7 @@ function ContextOfferHud.init(screenGui: ScreenGui, trove: Trove.Trove): ()
 			return if type(v) == "number" then v else nil
 		end,
 		function(remaining: number): string
-			return string.format("⚙ DRONE: Haul in %ds", math.ceil(remaining))
+			return string.format("DRONE: Haul in %ds", math.ceil(remaining))
 		end
 	)
 	_initAttributeChip(
@@ -380,7 +380,7 @@ function ContextOfferHud.init(screenGui: ScreenGui, trove: Trove.Trove): ()
 			return if type(v) == "number" then v else nil
 		end,
 		function(remaining: number): string
-			return string.format("⚡ TITAN WANKT x1.3: %ds", math.ceil(remaining))
+			return string.format("TITAN WANKT x1.3: %ds", math.ceil(remaining))
 		end
 	)
 	_initOfferCard(screenGui, trove)

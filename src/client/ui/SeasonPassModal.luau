@@ -245,10 +245,7 @@ function SeasonPassModal.create(parent: Instance)
 				then UiTheme.COLORS.ACCENT_GOLD
 				elseif claimed then UiTheme.COLORS.ACCENT_SUCCESS
 				else UiTheme.COLORS.BG_CARD
-			local btnText = if canClaim
-				then "ABHOLEN"
-				elseif claimed then "ABGEHOLT ✓"
-				else "GESPERRT"
+			local btnText = if canClaim then "ABHOLEN" elseif claimed then "ABGEHOLT" else "GESPERRT"
 
 			local statusBtn = UiTheme.createTacticalButton(
 				row,
@@ -419,7 +416,7 @@ function SeasonPassModal.create(parent: Instance)
 			local equipBtn = UiTheme.createTacticalButton(
 				card,
 				"EquipButton",
-				if isEquipped then "ABLEGEN ✓" else "AUSRÜSTEN",
+				if isEquipped then "ABLEGEN" else "AUSRÜSTEN",
 				if isEquipped then UiTheme.COLORS.ACCENT_SUCCESS else UiTheme.COLORS.BG_GLASS,
 				if isEquipped then UiTheme.COLORS.BG_VOID else UiTheme.COLORS.TEXT_MAIN,
 				UDim2.new(1, -22, 0, 32),

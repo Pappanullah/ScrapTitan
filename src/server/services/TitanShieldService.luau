@@ -251,7 +251,7 @@ local function _spawnSinglePylon(
 	title.Size = UDim2.new(1, -6, 0.55, 0)
 	title.Position = UDim2.fromOffset(3, 1)
 	title.BackgroundTransparency = 1
-	title.Text = "★ HIER SCHNEIDEN"
+	title.Text = "HIER SCHNEIDEN"
 	title.TextColor3 = Color3.fromRGB(240, 225, 255)
 	title.TextScaled = true
 	title.Font = Enum.Font.GothamBold
@@ -442,7 +442,7 @@ function TitanShieldService.damagePylon(
 				if not shieldStillActive then
 					_activateShieldBreak()
 					Remotes.get("ActionFeed"):FireAllClients({
-						text = "⚡ TITAN-SCHILD GEBROCHEN! 6 Sekunden +20% SCHADEN!",
+						text = "TITAN-SCHILD GEBROCHEN! 6 Sekunden +20% SCHADEN!",
 						color = Color3.fromRGB(95, 255, 165),
 						shieldBreakActive = true,
 						shieldBreakUntil = _shieldBreakUntil,

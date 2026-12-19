@@ -147,7 +147,7 @@ local function _feed(player: Player, id: string): ()
 	end
 	_changed(player)
 	Remotes.get("ActionFeed"):FireClient(player, {
-		text = string.format("★ %s ist jetzt Stufe %d!", def.name, level + 1),
+		text = string.format("%s ist jetzt Stufe %d!", def.name, level + 1),
 		color = def.color,
 	})
 end

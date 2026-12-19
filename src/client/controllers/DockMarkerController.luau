@@ -31,7 +31,7 @@ local function _createMarker(playerGui: Instance): BillboardGui
 	local label = Instance.new("TextLabel")
 	label.Size = UDim2.fromScale(1, 1)
 	label.BackgroundColor3 = Color3.fromRGB(20, 24, 36)
-	label.Text = "◆ DEIN DOCK"
+	label.Text = "DEIN DOCK"
 	label.TextColor3 = Color3.fromRGB(255, 208, 60)
 	label.TextScaled = true
 	label.Font = Enum.Font.GothamBlack

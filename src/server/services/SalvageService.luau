@@ -315,7 +315,7 @@ function SalvageService.resetMonumentPrestigeBuff(): ()
 			if SalvageService.isMonumentBuffActive() then
 				PlayerDataService.sendToast(
 					player,
-					"★ Segen läuft schon: +15% Geld, +10% Tempo",
+					"Segen läuft schon: +15% Geld, +10% Tempo",
 					Color3.fromRGB(255, 215, 75)
 				)
 				return
@@ -355,7 +355,7 @@ function SalvageService.triggerMonumentPrestigeBuff(reason: string?): boolean
 
 	Remotes.get("ActionFeed"):FireAllClients({
 		text = string.format(
-			"★ MONUMENT PRESTIGE! %s — +15%% CASH & +10%% SALVAGE-SPEED (%.0fs)!",
+			"MONUMENT PRESTIGE! %s — +15%% CASH & +10%% SALVAGE-SPEED (%.0fs)!",
 			reason or "Server-Meilenstein",
 			MONUMENT_BUFF_DURATION
 		),
@@ -441,7 +441,7 @@ function SalvageService.triggerSynergyOverdrive(reason: string): boolean
 
 	Remotes.get("ActionFeed"):FireAllClients({
 		text = string.format(
-			"⚡ TEAM-LINK (%s): mehr Schaden, mehr Geld! (%.0fs)",
+			"TEAM-LINK (%s): mehr Schaden, mehr Geld! (%.0fs)",
 			reason,
 			SYNERGY_OVERDRIVE_DURATION
 		),
@@ -516,7 +516,7 @@ function SalvageService.damageTitanPartWithExecution(
 			if newPct > prevPct then
 				Remotes.get("ActionFeed"):FireAllClients({
 					text = string.format(
-						"⚡ SCHWACHSTELLE! %s: Kern-Bonus +%d%%",
+						"SCHWACHSTELLE! %s: Kern-Bonus +%d%%",
 						player.DisplayName,
 						newPct
 					),
@@ -565,14 +565,14 @@ function SalvageService.damageTitanPartWithExecution(
 			_setArenaFloodlightMode("Execution")
 			_setArenaStatusPylonPriority(
 				"Execution",
-				"⚡ VOLLTREFFER",
+				"VOLLTREFFER",
 				"+35% BONUS-LOOT GESICHERT",
 				Color3.fromRGB(255, 215, 75),
 				2.4
 			)
 			Remotes.get("ActionFeed"):FireAllClients({
 				text = string.format(
-					"⚡ VOLLTREFFER! %s holt %s Kern (+$%d)",
+					"VOLLTREFFER! %s holt %s Kern (+$%d)",
 					player.DisplayName,
 					classDef.displayName,
 					cashBonus
@@ -694,7 +694,7 @@ function SalvageService.triggerRailgunOvercharge(player: Player, targetPos: Vect
 		_scheduleStaggerEnd(remaining)
 		_setArenaStatusPylonPriority(
 			"Stagger",
-			"⚡ TITAN WANKT",
+			"TITAN WANKT",
 			"1.5× SCHADEN",
 			Color3.fromRGB(90, 245, 255),
 			remaining
@@ -709,12 +709,12 @@ function SalvageService.triggerRailgunOvercharge(player: Player, targetPos: Vect
 		}
 		Remotes.get("TitanStaggerState"):FireAllClients(updatePayload)
 		Remotes.get("ActionFeed"):FireAllClients({
-			text = "⚡ " .. player.DisplayName .. " überlädt die PIT RAILGUN — +1.5s STAGGER!",
+			text = "" .. player.DisplayName .. " überlädt die PIT RAILGUN — +1.5s STAGGER!",
 			color = Color3.fromRGB(255, 210, 75),
 		})
 		if type((WorldBuilderService :: any).updatePitHologram) == "function" then
 			WorldBuilderService.updatePitHologram(
-				"⚡ RAILGUN OVERCHARGE +1.5s",
+				"RAILGUN OVERCHARGE +1.5s",
 				player.DisplayName .. " — STAGGER VERLÄNGERT!",
 				Color3.fromRGB(255, 210, 75)
 			)
@@ -795,7 +795,7 @@ function SalvageService.init(): ()
 			if SalvageService.isMonumentBuffActive() then
 				PlayerDataService.sendToast(
 					player,
-					"★ Segen läuft schon: +15% Geld, +10% Tempo",
+					"Segen läuft schon: +15% Geld, +10% Tempo",
 					Color3.fromRGB(255, 215, 75)
 				)
 				return
@@ -835,7 +835,7 @@ function SalvageService.init(): ()
 				PlayerDataService.sendToast(
 					player,
 					string.format(
-						"◆ TELEMETRIE: Kein Titan aktiv · Respawn in %ds",
+						"TELEMETRIE: Kein Titan aktiv · Respawn in %ds",
 						snap.nextSpawnIn
 					),
 					Color3.fromRGB(130, 185, 225)
@@ -844,8 +844,8 @@ function SalvageService.init(): ()
 			end
 
 			local phaseLabel = if SalvageService.isStaggerActive()
-				then "⚡ WANKT (1.5×)"
-				elseif snap.integrityPercent <= 15 then "⚡ KRITISCH"
+				then "WANKT (1.5×)"
+				elseif snap.integrityPercent <= 15 then "KRITISCH"
 				else "NOMINAL"
 
 			local coreLabel = if snap.coreHarvested
@@ -854,7 +854,7 @@ function SalvageService.init(): ()
 				else "KERN VERSIEGELT"
 
 			local msg = string.format(
-				"◆ %s (%s) · %d%% HP · %s · Teile %d/%d · %s",
+				"%s (%s) · %d%% HP · %s · Teile %d/%d · %s",
 				snap.titanName,
 				snap.rarityLabel,
 				snap.integrityPercent,
@@ -1331,7 +1331,7 @@ function SalvageService.init(): ()
 					if chain >= 3 then
 						Remotes.get("ActionFeed"):FireAllClients({
 							text = string.format(
-								"⚡ %s schafft die volle Luft-Serie 2.2× (+$%d)!",
+								"%s schafft die volle Luft-Serie 2.2× (+$%d)!",
 								player.DisplayName,
 								aerialBonus
 							),
@@ -1345,7 +1345,7 @@ function SalvageService.init(): ()
 					else
 						Remotes.get("ActionFeed"):FireAllClients({
 							text = string.format(
-								"◆ %s landet Luft-Serie ×%d (%.1f× | +$%d)!",
+								"%s landet Luft-Serie ×%d (%.1f× | +$%d)!",
 								player.DisplayName,
 								chain,
 								aerialMult,
@@ -1360,7 +1360,7 @@ function SalvageService.init(): ()
 			if isBreach then
 				_breachCooldown[player] = now + 4.0
 				Remotes.get("ActionFeed"):FireAllClients({
-					text = "⚡ " .. player.DisplayName .. " trifft die Schwachstelle!",
+					text = "" .. player.DisplayName .. " trifft die Schwachstelle!",
 					color = Color3.fromRGB(255, 140, 230),
 				})
 				local staggerTriggered = false
@@ -1389,7 +1389,7 @@ function SalvageService.init(): ()
 						_setArenaFloodlightMode("Stagger")
 						_setArenaStatusPylonPriority(
 							"Stagger",
-							"⚡ TITAN WANKT",
+							"TITAN WANKT",
 							"1.5× SCHADEN",
 							Color3.fromRGB(90, 245, 255),
 							3.0
@@ -1405,14 +1405,14 @@ function SalvageService.init(): ()
 						Remotes.get("TitanStaggerState"):FireAllClients(activePayload)
 						Remotes.get("ActionFeed"):FireAllClients({
 							text = string.format(
-								"⚡ %s wirft den Titan um! 1.5× Schaden",
+								"%s wirft den Titan um! 1.5× Schaden",
 								triggerNames
 							),
 							color = Color3.fromRGB(85, 245, 255),
 						})
 						if type((WorldBuilderService :: any).updatePitHologram) == "function" then
 							WorldBuilderService.updatePitHologram(
-								"⚡ TITAN WANKT 1.5×",
+								"TITAN WANKT 1.5×",
 								triggerNames .. " — 3.0s VULNERABLE!",
 								Color3.fromRGB(85, 245, 255)
 							)

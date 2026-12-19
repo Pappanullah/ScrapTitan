@@ -103,7 +103,7 @@ local function _upgrade(player: Player, pieceId: string): ()
 	PlayerDataService.sync(player)
 	DataService.savePlayer(player)
 	Remotes.get("ActionFeed"):FireClient(player, {
-		text = string.format("★ %s ist jetzt %s!", piece.name, GearConfig.RARITY[level + 1]),
+		text = string.format("%s ist jetzt %s!", piece.name, GearConfig.RARITY[level + 1]),
 		color = GearConfig.RARITY_COLOR[level + 1],
 	})
 end

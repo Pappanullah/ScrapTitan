@@ -130,7 +130,7 @@ function SkillWindow.create(parent: Instance)
 			local ready = not has and open and sp >= entry.node.cost
 			local before = entry.node.prereq and TEXTS[entry.node.prereq :: string]
 			entry.button.Text = if has
-				then "✓ Hast du"
+				then "Hast du"
 				elseif ready then "1 Punkt"
 				elseif open then "fehlt 1 Punkt"
 				else "erst " .. (if before then before[1] else "davor")

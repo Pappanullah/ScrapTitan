@@ -26,17 +26,17 @@ local _initialized = false
 local function _collect(player: Player, mask: number): ()
 	local found = GoldScrews.countMask(mask)
 	local total = #GoldScrews.POSITIONS
-	local text = string.format("★ Goldschraube %d/%d! +$%d", found, total, GoldScrews.REWARD)
+	local text = string.format("Goldschraube %d/%d! +$%d", found, total, GoldScrews.REWARD)
 	PlayerDataService.addCash(player, GoldScrews.REWARD)
 	if found == total then
 		PlayerDataService.addCash(player, GoldScrews.ALL_REWARD)
-		text = string.format("★ ALLE GOLDSCHRAUBEN! +$%d", GoldScrews.ALL_REWARD)
+		text = string.format("ALLE GOLDSCHRAUBEN! +$%d", GoldScrews.ALL_REWARD)
 	end
 	Remotes.get("ActionFeed"):FireClient(player, { text = text, color = GOLD })
 	if table.find(GoldScrews.PET_AT, found) then
 		local news = if found == GoldScrews.PET_AT[1]
-			then "★ NEUER ROBOTER-FREUND!"
-			else "★ Dein Roboter wird stärker!"
+			then "NEUER ROBOTER-FREUND!"
+			else "Dein Roboter wird stärker!"
 		Remotes.get("ActionFeed"):FireClient(player, { text = news, color = GOLD })
 	end
 	PlayerDataService.sync(player)

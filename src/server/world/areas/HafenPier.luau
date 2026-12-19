@@ -200,16 +200,10 @@ local function _gate(folder: Instance): ()
 		gate,
 		CFrame.new(0, TOP + 15.2, z),
 		Vector3.new(24.8, 4.4, 0.8),
-		"⚙ SCHROTTHAFEN",
+		"SCHROTTHAFEN",
 		Kit.ORANGE
 	)
-	H.board(
-		gate,
-		CFrame.new(0, TOP + 11.9, z),
-		Vector3.new(12, 1.8, 0.6),
-		"⇄ Schnell-Band",
-		Kit.BLUE
-	)
+	H.board(gate, CFrame.new(0, TOP + 11.9, z), Vector3.new(12, 1.8, 0.6), "Schnell-Band", Kit.BLUE)
 	for _, x in { -5, 5 } do
 		H.rod(
 			gate,

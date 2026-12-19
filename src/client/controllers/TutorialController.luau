@@ -75,7 +75,7 @@ local function _ensureBeamTarget(): (Part, Attachment)
 	lbl.TextSize = 12
 	lbl.TextScaled = false
 	lbl.TextColor3 = Color3.fromRGB(0, 235, 255)
-	lbl.Text = "◆ ZIEL"
+	lbl.Text = "ZIEL"
 	lbl.Parent = bb
 	Instance.new("UICorner", lbl).CornerRadius = UDim.new(0, 6)
 
@@ -116,7 +116,7 @@ local function _setBeamEnabled(
 		_targetMarkerGui.Enabled = true
 	end
 	if _targetMarkerLabel then
-		_targetMarkerLabel.Text = markerText or "◆ ZIEL"
+		_targetMarkerLabel.Text = markerText or "ZIEL"
 		if color then
 			_targetMarkerLabel.TextColor3 = color
 			local st = _targetMarkerLabel:FindFirstChildOfClass("UIStroke")
@@ -227,9 +227,9 @@ local function _foundryGoal(
 	end
 	local drop = _findNearestDropPos(playerPos)
 	if (ore > 0 and total >= 0.8) or (ore > 0 and not drop) then
-		return "◆ AB ZUM SCHMELZEN!", pad.Position, Color3.fromRGB(255, 160, 50), "◆ SCHMELZEN"
+		return "AB ZUM SCHMELZEN!", pad.Position, Color3.fromRGB(255, 160, 50), "SCHMELZEN"
 	elseif drop and total < 0.8 then
-		return "◆ SAMMLE GLUTBROCKEN!", drop, Color3.fromRGB(255, 195, 55), "◆ GLUT"
+		return "SAMMLE GLUTBROCKEN!", drop, Color3.fromRGB(255, 195, 55), "GLUT"
 	end
 	return nil, none, Color3.new(), ""
 end
@@ -538,8 +538,8 @@ function TutorialController.init(): ()
 		if pylonPos then
 			-- nach der Anleitung sagt es schon die Meldung oben: unten nur noch der Pfeil
 			_bannerFrame.Visible = step < 4
-			local goal = "◆ SCHNEIDE DIE KRISTALLE!"
-			_setBeamEnabled(true, pylonPos, Color3.fromRGB(190, 110, 255), "◆ KRISTALL")
+			local goal = "SCHNEIDE DIE KRISTALLE!"
+			_setBeamEnabled(true, pylonPos, Color3.fromRGB(190, 110, 255), "KRISTALL")
 			if _stepLabel.Text ~= goal then
 				_stepLabel.Text = goal
 			end
@@ -561,35 +561,35 @@ function TutorialController.init(): ()
 				then ""
 				else " [E]"
 			nextText = string.format(
-				if crabPos then "◆ SCHNEIDE DIE KRABBE!%s" else "◆ SCHNEIDE DEN TITAN!%s",
+				if crabPos then "SCHNEIDE DIE KRABBE!%s" else "SCHNEIDE DEN TITAN!%s",
 				key
 			)
-			_setBeamEnabled(true, titanPos, Color3.fromRGB(0, 235, 255), "◆ TITAN")
+			_setBeamEnabled(true, titanPos, Color3.fromRGB(0, 235, 255), "TITAN")
 		elseif step == 2 then
 			-- erst bei fast voller Tasche zum Verkauf schicken
 			if (not carryingCore) and state and state.currentWeight < state.maxWeight * 0.8 then
 				local dropPos = _findNearestDropPos(playerPos) or _findActiveTitanPos(playerPos)
 				nextText = string.format(
-					"◆ SAMMLE SCHROTT %d/%d",
+					"SAMMLE SCHROTT %d/%d",
 					math.floor(state.currentWeight),
 					math.floor(state.maxWeight)
 				)
-				_setBeamEnabled(true, dropPos, Color3.fromRGB(255, 195, 55), "◆ LOOT")
+				_setBeamEnabled(true, dropPos, Color3.fromRGB(255, 195, 55), "LOOT")
 			else
 				local sellPos = if state then _findSellZonePos(state.dockIndex) else nil
 				if harbour then
 					sellPos = _findHarbourSellPos() or sellPos
 				end
 				if sellPos then
-					nextText = "◆ AB ZUM VERKAUF!"
-					_setBeamEnabled(true, sellPos, Color3.fromRGB(70, 255, 120), "◆ VERKAUF")
+					nextText = "AB ZUM VERKAUF!"
+					_setBeamEnabled(true, sellPos, Color3.fromRGB(70, 255, 120), "VERKAUF")
 				else
-					nextText = "◆ AB ZUM VERKAUF!"
+					nextText = "AB ZUM VERKAUF!"
 					_setBeamEnabled(false, nil, nil, nil)
 				end
 			end
 		elseif step == 3 then
-			nextText = "◆ MACH DICH STÄRKER IM SHOP"
+			nextText = "MACH DICH STÄRKER IM SHOP"
 			_setBeamEnabled(false, nil, nil, nil)
 		end
 

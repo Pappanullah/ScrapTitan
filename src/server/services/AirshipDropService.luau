@@ -132,7 +132,7 @@ local function _drop(): ()
 	local from = Vector3.new(above.X, above.Y - 18, above.Z)
 	model:PivotTo(CFrame.new(from))
 	model.Parent = Workspace
-	_announce("★ Luftschiff-Paket! Lauf hin!")
+	_announce("Luftschiff-Paket! Lauf hin!")
 
 	local started = os.clock()
 	while os.clock() - started < FALL_SECONDS do
@@ -158,7 +158,7 @@ local function _drop(): ()
 				PlayerDataService.addCash(player, REWARD)
 				PlayerDataService.sync(player)
 				Remotes.get("ActionFeed"):FireClient(player, {
-					text = string.format("★ Paket geöffnet! +$%d", REWARD),
+					text = string.format("Paket geöffnet! +$%d", REWARD),
 					color = GOLD,
 				})
 			end

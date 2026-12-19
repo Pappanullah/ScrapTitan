@@ -48,7 +48,7 @@ local TITAN_MUTATORS: { TitanMutatorDef } = {
 	{
 		id = "HOCHDRUCK",
 		displayName = "HOCHDRUCK",
-		badgeText = "⚡ HOCHDRUCK (+25% Geld, schnelle Geysire)",
+		badgeText = "HOCHDRUCK (+25% Geld, schnelle Geysire)",
 		accentColor = Color3.fromRGB(70, 235, 255),
 		cashBonusPct = 25,
 		luckBonusPct = 10,
@@ -56,7 +56,7 @@ local TITAN_MUTATORS: { TitanMutatorDef } = {
 	{
 		id = "GEPANZERT",
 		displayName = "GEPANZERT",
-		badgeText = "■ GEPANZERT (+20% Kanonen-HP, +35% Luck)",
+		badgeText = "GEPANZERT (+20% Kanonen-HP, +35% Luck)",
 		accentColor = Color3.fromRGB(255, 165, 55),
 		cashBonusPct = 15,
 		luckBonusPct = 35,
@@ -64,7 +64,7 @@ local TITAN_MUTATORS: { TitanMutatorDef } = {
 	{
 		id = "UEBERLADEN",
 		displayName = "ÜBERLADEN",
-		badgeText = "⚡ ÜBERLADEN (Overload ab 55%, +30% Geld)",
+		badgeText = "ÜBERLADEN (Overload ab 55%, +30% Geld)",
 		accentColor = Color3.fromRGB(255, 95, 45),
 		cashBonusPct = 30,
 		luckBonusPct = 20,
@@ -72,7 +72,7 @@ local TITAN_MUTATORS: { TitanMutatorDef } = {
 	{
 		id = "GOLDRAUSCH",
 		displayName = "GOLDRAUSCH",
-		badgeText = "◆ GOLDRAUSCH (+40% Geld, +25% Luck)",
+		badgeText = "GOLDRAUSCH (+40% Geld, +25% Luck)",
 		accentColor = Color3.fromRGB(255, 215, 65),
 		cashBonusPct = 40,
 		luckBonusPct = 25,
@@ -230,7 +230,7 @@ local function _syncArenaStatusPylonsForState(
 		color = Color3.fromRGB(130, 160, 195)
 	elseif integrity <= 15 then
 		thresholdKey = "CRITICAL_15"
-		title = string.format("⚡ KRITISCH · %d%% HP", integrity)
+		title = string.format("KRITISCH · %d%% HP", integrity)
 		detail = string.format(
 			"%s%s · %d/%d TEILE · KERN-FINALE",
 			tierPrefix,
@@ -241,7 +241,7 @@ local function _syncArenaStatusPylonsForState(
 		color = Color3.fromRGB(255, 55, 55)
 	elseif integrity < 40 then
 		thresholdKey = "OVERLOAD_40"
-		title = string.format("⚡ OVERLOAD · %d%% HP", integrity)
+		title = string.format("OVERLOAD · %d%% HP", integrity)
 		detail = string.format(
 			"%s%s · %d/%d TEILE · REAKTOR KRITISCH",
 			tierPrefix,
@@ -252,7 +252,7 @@ local function _syncArenaStatusPylonsForState(
 		color = Color3.fromRGB(255, 105, 32)
 	elseif integrity <= 50 then
 		thresholdKey = "PHASE_50"
-		title = string.format("⚡ PHASE 50%% · %d%% HP", integrity)
+		title = string.format("PHASE 50%% · %d%% HP", integrity)
 		detail = string.format(
 			"%s%s · %d/%d TEILE",
 			tierPrefix,
@@ -1385,7 +1385,7 @@ function TitanSpawnerService.spawnTitan(
 	if golden then
 		_gild(model)
 		Remotes.get("ActionFeed"):FireAllClients({
-			text = "★ GOLD-TITAN! Doppeltes Geld!",
+			text = "GOLD-TITAN! Doppeltes Geld!",
 			color = GOLD,
 		})
 	end
@@ -1594,12 +1594,12 @@ function TitanSpawnerService.damagePart(
 				local sideLabel = if side == "L" then "Linke" else "Rechte"
 				PlayerDataService.sendToast(
 					player,
-					string.format("⚡ %s Kanone ab! Heb sie auf!", sideLabel),
+					string.format("%s Kanone ab! Heb sie auf!", sideLabel),
 					Color3.fromRGB(255, 145, 55)
 				)
 				Remotes.get("ActionFeed"):FireAllClients({
 					text = string.format(
-						"⚡ %s hat die %s Schulterkanone zerstört!",
+						"%s hat die %s Schulterkanone zerstört!",
 						player.DisplayName,
 						sideLabel
 					),
@@ -1608,13 +1608,13 @@ function TitanSpawnerService.damagePart(
 
 				if TitanSpawnerService.getAliveCannonCount() == 0 then
 					Remotes.get("ActionFeed"):FireAllClients({
-						text = "⚡ BEIDE SCHULTERKANONEN ZERSTÖRT — MÖRSER DEAKTIVIERT!",
+						text = "BEIDE SCHULTERKANONEN ZERSTÖRT — MÖRSER DEAKTIVIERT!",
 						color = Color3.fromRGB(190, 245, 95),
 					})
 					for _, p in ipairs(Players:GetPlayers()) do
 						PlayerDataService.sendToast(
 							p,
-							"⚡ BEIDE SCHULTERKANONEN ZERSTÖRT — MÖRSER DEAKTIVIERT!",
+							"BEIDE SCHULTERKANONEN ZERSTÖRT — MÖRSER DEAKTIVIERT!",
 							Color3.fromRGB(190, 245, 95)
 						)
 					end

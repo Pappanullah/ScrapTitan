@@ -28,10 +28,10 @@ export type PulseEntry = {
 }
 
 local TIER_TITLES: { [number]: string } = {
-	[1] = "◆ DOCK STUFE 1",
-	[2] = "◆ DOCK STUFE 2",
-	[3] = "◆ DOCK STUFE 3",
-	[4] = "★ DOCK STUFE 4",
+	[1] = "DOCK STUFE 1",
+	[2] = "DOCK STUFE 2",
+	[3] = "DOCK STUFE 3",
+	[4] = "DOCK STUFE 4",
 }
 
 local TIER_SHORT_NAMES: { [number]: string } = {
@@ -768,7 +768,7 @@ local function _buildTier4ApexOverlord(
 	label.TextScaled = true
 	label.TextColor3 = goldColor
 	label.TextStrokeTransparency = 0.25
-	label.Text = string.format("★ APEX HANGAR — %s", displayName)
+	label.Text = string.format("APEX HANGAR — %s", displayName)
 	label.Parent = pill
 end
 
@@ -830,14 +830,14 @@ local function _performHype(
 
 	local label = _playerHypeLabels[owner]
 	if label and label.Parent then
-		label.Text = string.format("★ JUBEL: %d", nextCount)
+		label.Text = string.format("JUBEL: %d", nextCount)
 	end
 
 	_fireHangarHypeFx(owner, triggerPlayer, dockIndex, position, nextCount)
 	if owner.Parent then
 		PlayerDataService.sendToast(
 			owner,
-			string.format("★ %s hat deinen Hangar gehypt!", triggerPlayer.DisplayName),
+			string.format("%s hat deinen Hangar gehypt!", triggerPlayer.DisplayName),
 			Color3.fromRGB(255, 208, 64)
 		)
 	end
@@ -967,7 +967,7 @@ local function _buildShowcaseTerminal(
 		"TierLabel",
 		UDim2.fromScale(0.06, 0.26),
 		UDim2.fromScale(0.88, 0.17),
-		string.format("◆ DOCK STUFE %d/4", tier),
+		string.format("DOCK STUFE %d/4", tier),
 		accent,
 		Enum.Font.GothamBold
 	)
@@ -994,7 +994,7 @@ local function _buildShowcaseTerminal(
 		"HypeCountLabel",
 		UDim2.fromScale(0.06, 0.8),
 		UDim2.fromScale(0.88, 0.16),
-		string.format("★ JUBEL: %d", hypeCount),
+		string.format("JUBEL: %d", hypeCount),
 		Color3.fromRGB(255, 208, 64),
 		Enum.Font.GothamBlack
 	)
@@ -1008,7 +1008,7 @@ local function _buildShowcaseTerminal(
 
 	local prompt = Instance.new("ProximityPrompt")
 	prompt.Name = "HangarHypePrompt"
-	prompt.ActionText = "★ Bejubeln"
+	prompt.ActionText = "Bejubeln"
 	prompt.ObjectText = string.format("%s · STUFE %d/4", owner.DisplayName, tier)
 	prompt.HoldDuration = 0
 	prompt.MaxActivationDistance = 12
@@ -1194,7 +1194,7 @@ function DockVisualProgressionService.triggerHypeForTest(player: Player): number
 			local gui = if screen then screen:FindFirstChild("HangarShowcaseGui") else nil
 			local lbl = if gui then gui:FindFirstChild("HypeCountLabel", true) else nil
 			if lbl and lbl:IsA("TextLabel") then
-				lbl.Text = string.format("★ JUBEL: %d", count)
+				lbl.Text = string.format("JUBEL: %d", count)
 			end
 		end
 	end

@@ -145,7 +145,7 @@ function GearController.init(): ()
 				row.button.TextColor3 = COLORS.TEXT_MAIN
 			else
 				row.detail.Text = effect(level)
-				row.button.Text = "✓ Voll ausgebaut"
+				row.button.Text = "Voll ausgebaut"
 				row.button.BackgroundColor3 = COLORS.BG_ELEVATED
 				row.button.TextColor3 = COLORS.TEXT_MAIN
 			end
@@ -168,7 +168,7 @@ function GearController.init(): ()
 	open.Size = UDim2.fromOffset(UiTheme.phoneSize(84, 62), UiTheme.phoneSize(52, 48))
 	open.BackgroundColor3 = COLORS.ACCENT_AMBER
 	open.Font = Enum.Font.FredokaOne
-	open.Text = "⚙ GEAR"
+	open.Text = "GEAR"
 	open.TextScaled = true
 	open.TextColor3 = COLORS.BG_VOID
 	open.ZIndex = 10

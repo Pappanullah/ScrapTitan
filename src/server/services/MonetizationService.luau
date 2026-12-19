@@ -35,7 +35,7 @@ local function _activateServerEvent(triggeredBy: string): ()
 	for _, p in ipairs(Players:GetPlayers()) do
 		PlayerDataService.sendToast(
 			p,
-			string.format("★ %s startet Doppel-Glück! (15 Min)", triggeredBy),
+			string.format("%s startet Doppel-Glück! (15 Min)", triggeredBy),
 			Color3.fromRGB(255, 215, 65)
 		)
 		PlayerDataService.sync(p)
@@ -113,7 +113,7 @@ local function _processReceipt(receiptInfo: { [string]: any }): Enum.ProductPurc
 		PlayerDataService.addCash(player, Monetization.STARTER_PACK_CASH)
 		PlayerDataService.sendToast(
 			player,
-			string.format("★ Starterpaket: +$%d", Monetization.STARTER_PACK_CASH),
+			string.format("Starterpaket: +$%d", Monetization.STARTER_PACK_CASH),
 			Color3.fromRGB(255, 215, 70)
 		)
 	elseif string.sub(key, 1, 5) == "Boost" or string.sub(key, 1, 6) == "Growth" then

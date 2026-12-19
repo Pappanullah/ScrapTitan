@@ -17,28 +17,28 @@ local DroneWindow = {}
 local DRONES = {
 	{
 		name = "Sammler",
-		glyph = "⚙",
+		glyph = "",
 		effect = "Größerer Magnet",
 		cost = 0,
 		color = UiTheme.COLORS.ACCENT_CYAN,
 	},
 	{
 		name = "Laser",
-		glyph = "◆",
+		glyph = "",
 		effect = "Du schneidest schneller",
 		cost = 750,
 		color = UiTheme.COLORS.ACCENT_AMBER,
 	},
 	{
 		name = "Glück",
-		glyph = "◈",
+		glyph = "",
 		effect = "Mehr seltene Teile",
 		cost = 3500,
 		color = UiTheme.COLORS.ACCENT_MAGENTA,
 	},
 	{
 		name = "Gold",
-		glyph = "★",
+		glyph = "",
 		effect = "Am schnellsten, viel Glück",
 		cost = 12000,
 		color = UiTheme.COLORS.ACCENT_GOLD,
@@ -97,9 +97,9 @@ function DroneWindow.create(parent: Instance)
 				card.setPrice(cash, DRONES[index].cost)
 			else
 				card.state.Text = if index == tier
-					then "✓ AKTIV"
-					elseif index < tier then "✓ ERLEDIGT"
-					else "■ später"
+					then "AKTIV"
+					elseif index < tier then "ERLEDIGT"
+					else "später"
 			end
 		end
 	end

@@ -223,7 +223,7 @@ local function _smelt(player: Player): ()
 	CarryService.recalculateWalkSpeed(player)
 	PlayerDataService.sync(player)
 	Remotes.get("ActionFeed"):FireClient(player, {
-		text = string.format("★ Geschmolzen! +$%d", pay),
+		text = string.format("Geschmolzen! +$%d", pay),
 		color = GLOW,
 	})
 	_flare(Giesserei.SMELT_PAD + Vector3.new(0, 4, 0), 18)
@@ -303,7 +303,7 @@ local function _erupt(rng: Random): ()
 	end
 	for _, player in visitors do
 		Remotes.get("ActionFeed"):FireClient(player, {
-			text = "★ OFEN-AUSBRUCH!",
+			text = "OFEN-AUSBRUCH!",
 			color = LAVA,
 		})
 	end

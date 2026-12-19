@@ -113,7 +113,7 @@ end
 
 local function _reward(): ()
 	Remotes.get("ActionFeed"):FireAllClients({
-		text = string.format("★ TEAM-ZIEL GESCHAFFT! +$%d", REWARD),
+		text = string.format("TEAM-ZIEL GESCHAFFT! +$%d", REWARD),
 		color = GOLD,
 	})
 	for _, player in Players:GetPlayers() do

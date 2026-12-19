@@ -105,7 +105,7 @@ function StyleWindow.create(parent: Instance)
 			local has = owned[id] == true or skin.cost == 0
 			-- zu teuer sieht anders aus als kaufbar: "noch $X" wie im Shop
 			skin.button.Text = if equipped == id
-				then "✓ Aktiv"
+				then "Aktiv"
 				elseif has then "Nehmen"
 				elseif cash >= skin.cost then "$" .. WindowKit.money(skin.cost)
 				else "noch $" .. WindowKit.money(skin.cost - cash)
@@ -119,7 +119,7 @@ function StyleWindow.create(parent: Instance)
 		for id, button in titles do
 			local active = state ~= nil and state.equippedTitle == id
 			local has = unlocked[id] == true
-			button.Text = if active then "✓ Aktiv" elseif has then "Nehmen" else "noch nicht"
+			button.Text = if active then "Aktiv" elseif has then "Nehmen" else "noch nicht"
 			button.BackgroundColor3 = if has and not active
 				then UiTheme.COLORS.ACCENT_SUCCESS
 				else UiTheme.COLORS.BG_ELEVATED

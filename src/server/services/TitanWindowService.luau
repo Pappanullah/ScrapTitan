@@ -47,7 +47,7 @@ local function _startWindow(): ()
 	)
 	_announce(
 		string.format(
-			"⚡ TITAN WANKT! %ds lang Schnitte x%.1f + doppelte Duo-Belohnung!",
+			"TITAN WANKT! %ds lang Schnitte x%.1f + doppelte Duo-Belohnung!",
 			Overhaul74Config.TITAN_WINDOW_DURATION_SEC,
 			Overhaul74Config.TITAN_WINDOW_CUT_MULT
 		),
@@ -57,7 +57,7 @@ local function _startWindow(): ()
 		_active = false
 		_lastEndAt = os.clock()
 		Workspace:SetAttribute("TitanWindowUntil", nil)
-		_announce("◆ Titan-Fenster geschlossen.", Color3.fromRGB(170, 180, 200))
+		_announce("Titan-Fenster geschlossen.", Color3.fromRGB(170, 180, 200))
 	end)
 end
 

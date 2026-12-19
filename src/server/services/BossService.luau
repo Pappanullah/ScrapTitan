@@ -403,7 +403,7 @@ local function _awaken(arena: Arena, players: number): ()
 	_setAttributes(arena)
 	_announce(
 		arena,
-		string.format("★ BOSS: %s erwacht! (Stufe %d)", def.name, arena.level),
+		string.format("BOSS: %s erwacht! (Stufe %d)", def.name, arena.level),
 		def.accent
 	)
 end
@@ -646,7 +646,7 @@ local function _defeat(arena: Arena): ()
 				shards += 2
 				feed:FireClient(player, {
 					text = string.format(
-						"★ Erster Sieg ueber %s! Bonus +$%d",
+						"Erster Sieg ueber %s! Bonus +$%d",
 						def.name,
 						def.firstBonus
 					),
@@ -667,7 +667,7 @@ local function _defeat(arena: Arena): ()
 				((player:GetAttribute("BossKills") :: number?) or 0) + 1
 			)
 			feed:FireClient(player, {
-				text = string.format("★ %s besiegt! +$%d", def.name, own),
+				text = string.format("%s besiegt! +$%d", def.name, own),
 				color = def.accent,
 			})
 			PlayerDataService.sync(player)
@@ -709,11 +709,7 @@ function BossService.damage(
 		-- kurze Verschnaufpause mit Ansage
 		arena.state = "roar"
 		arena.stateUntil = os.clock() + 1.5
-		_announce(
-			arena,
-			string.format("⚡ %s: %s!", arena.def.name, nextPhase.name),
-			arena.def.accent
-		)
+		_announce(arena, string.format("%s: %s!", arena.def.name, nextPhase.name), arena.def.accent)
 	end
 	_setAttributes(arena)
 	return true, false, ratio

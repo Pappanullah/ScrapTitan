@@ -126,7 +126,7 @@ local function _tryFuseDrone(player: Player, fxOrigin: Vector3?): boolean
 	if currentTier >= #DRONE_TIERS then
 		PlayerDataService.sendToast(
 			player,
-			"★ Deine Drohne hat schon die höchste Stufe!",
+			"Deine Drohne hat schon die höchste Stufe!",
 			DRONE_TIERS[#DRONE_TIERS].accentColor
 		)
 		return false
@@ -165,7 +165,7 @@ local function _tryFuseDrone(player: Player, fxOrigin: Vector3?): boolean
 		rarityLabel = nextDef.name,
 	})
 
-	PlayerDataService.sendToast(player, "★ Neue Drohne aktiv!", nextDef.accentColor)
+	PlayerDataService.sendToast(player, "Neue Drohne aktiv!", nextDef.accentColor)
 	return true
 end
 
@@ -285,7 +285,7 @@ function DroneFusionService.spawnStation(): Model
 	signLabel.Font = Enum.Font.GothamBlack
 	signLabel.TextSize = 24
 	signLabel.TextColor3 = Color3.fromRGB(0, 240, 255)
-	signLabel.Text = "◆ DRONE FUSION FORGE\n[E] DRONE FUSIONIEREN"
+	signLabel.Text = "DRONE FUSION FORGE\n[E] DRONE FUSIONIEREN"
 	signLabel.TextWrapped = true
 	signLabel.Parent = surfaceGui
 

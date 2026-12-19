@@ -77,7 +77,7 @@ local function _reward(a: Player, b: Player): ()
 		PlayerDataService.addSeasonXp(p, Overhaul73Config.DUO_REWARD_XP * rewardMult)
 		PlayerDataService.sendToast(
 			p,
-			string.format("◆ DUO-CHALLENGE geschafft! +$%d", cash),
+			string.format("DUO-CHALLENGE geschafft! +$%d", cash),
 			Color3.fromRGB(255, 205, 70)
 		)
 		PlayerDataService.sync(p)
@@ -112,7 +112,7 @@ local function _tryAssist(helper: Player, now: number): ()
 				_koAt[mate] = nil
 				PlayerDataService.addCash(helper, Overhaul74Config.ASSIST_CASH)
 				local feed: Remotes.ActionFeedPayload = {
-					text = string.format("◆ %s raecht %s!", helper.DisplayName, mate.DisplayName),
+					text = string.format("%s raecht %s!", helper.DisplayName, mate.DisplayName),
 					color = Color3.fromRGB(0, 235, 255),
 				}
 				Remotes.get("ActionFeed"):FireClient(helper, feed)

@@ -63,12 +63,7 @@ local function _handleCodexInteract(player: Player): ()
 	local leader, total, bonusPct = _computeSummary()
 	PlayerDataService.sendToast(
 		player,
-		string.format(
-			"◆ MUTATION-CODEX: %s | %d Zerstört (+%d%% Bonus)",
-			leader,
-			total,
-			bonusPct
-		),
+		string.format("MUTATION-CODEX: %s | %d Zerstört (+%d%% Bonus)", leader, total, bonusPct),
 		MAGENTA_COLOR
 	)
 
@@ -76,7 +71,7 @@ local function _handleCodexInteract(player: Player): ()
 	if ok and actionFeed then
 		actionFeed:FireAllClients({
 			text = string.format(
-				"◆ %s inspiziert Mutation-Codex: %s (%d | +%d%%)",
+				"%s inspiziert Mutation-Codex: %s (%d | +%d%%)",
 				player.DisplayName,
 				leader,
 				total,

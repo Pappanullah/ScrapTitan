@@ -183,7 +183,7 @@ local function _applyBuff(player: Player): boolean
 	PlayerDataService.sendToast(
 		player,
 		string.format(
-			"⚡ TITAN CANNON AKTIV — %ds +%d%% Cut-Schaden!",
+			"TITAN CANNON AKTIV — %ds +%d%% Cut-Schaden!",
 			duration,
 			math.round((Overhaul72Config.CANNON_DAMAGE_MULT - 1) * 100)
 		),
@@ -248,7 +248,7 @@ local function _onPickup(player: Player, side: string, record: DropRecord): ()
 	if _applyBuff(player) then
 		-- O74: Pickup-Banner fuer alle (Social Proof, Streamer-Moment)
 		local feed: Remotes.ActionFeedPayload = {
-			text = string.format("◆ %s hat die TITAN CANNON!", player.DisplayName),
+			text = string.format("%s hat die TITAN CANNON!", player.DisplayName),
 			color = GOLD,
 		}
 		Remotes.get("ActionFeed"):FireAllClients(feed)
@@ -313,7 +313,7 @@ function TitanCannonService.spawnDrop(side: string, worldPos: Vector3): ()
 	label.TextColor3 = GOLD
 	label.TextStrokeTransparency = 0.4
 	label.TextTruncate = Enum.TextTruncate.AtEnd
-	label.Text = "⚡ TITAN CANNON"
+	label.Text = "TITAN CANNON"
 	label.Parent = gui
 
 	local record: DropRecord = { part = part, claimed = false }

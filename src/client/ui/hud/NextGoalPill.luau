@@ -122,7 +122,7 @@ function NextGoalPill.init(screenGui: ScreenGui, openShop: () -> ()): ()
 			return
 		end
 		label.Text = if state.cash >= bestCost
-			then string.format("★ Kaufe jetzt: %s", bestName)
+			then string.format("Kaufe jetzt: %s", bestName)
 			else string.format(
 				"Ziel: %s — noch $%s",
 				bestName,

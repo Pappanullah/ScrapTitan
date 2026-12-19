@@ -55,11 +55,11 @@ function TutorialService.checkCompletionReward(player: Player): ()
 	PlayerDataService.sync(player)
 	DataService.savePlayer(player)
 	player:SetAttribute("TutorialComplete", true)
-	player:SetAttribute("FtueStepLabel", "✓ ONBOARDING ABGESCHLOSSEN")
+	player:SetAttribute("FtueStepLabel", "ONBOARDING ABGESCHLOSSEN")
 	Remotes.get("TutorialComplete"):FireClient(player)
 	PlayerDataService.sendToast(
 		player,
-		"✓ Geschafft! +$150 für den Start!",
+		"Geschafft! +$150 für den Start!",
 		Color3.fromRGB(110, 255, 145)
 	)
 end

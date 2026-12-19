@@ -50,7 +50,7 @@ function DailyRewardService.init(): ()
 			PlayerDataService.addCash(player, paidCash)
 			PlayerDataService.sendToast(
 				player,
-				string.format("★ Geschenk! +$%d", paidCash),
+				string.format("Geschenk! +$%d", paidCash),
 				Color3.fromRGB(120, 230, 120)
 			)
 			AnalyticsService.logEconomySource(

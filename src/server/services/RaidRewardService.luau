@@ -76,7 +76,7 @@ local function _awardMilestone(milestone: CoopEventConfig.RaidMilestoneSpec): ()
 		end
 	end
 	Remotes.get("ActionFeed"):FireAllClients({
-		text = string.format("★ %s! +$%d FÜR ALLE!", milestone.label, milestone.cashBonus),
+		text = string.format("%s! +$%d FÜR ALLE!", milestone.label, milestone.cashBonus),
 		color = milestone.color,
 	})
 end

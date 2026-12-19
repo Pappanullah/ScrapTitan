@@ -242,7 +242,7 @@ function TradeModal.create(parent: Instance)
 						"DEIN ANGEBOT\nGeld: $%d | Kerne: %d\n[%s]",
 						trade.myCash,
 						#trade.myCoreIds,
-						if trade.myLocked then "FERTIG ✓" else "OFFEN"
+						if trade.myLocked then "FERTIG" else "OFFEN"
 					),
 					trade.myLocked,
 					UiTheme.COLORS.ACCENT_CYAN
@@ -260,7 +260,7 @@ function TradeModal.create(parent: Instance)
 						if #trade.theirCoreNames > 0
 							then table.concat(trade.theirCoreNames, ", ")
 							else "0",
-						if trade.theirLocked then "FERTIG ✓" else "OFFEN"
+						if trade.theirLocked then "FERTIG" else "OFFEN"
 					),
 					trade.theirLocked,
 					UiTheme.COLORS.ACCENT_MAGENTA
@@ -321,7 +321,7 @@ function TradeModal.create(parent: Instance)
 							_addButton(
 								panel,
 								"CoreSlotBtn_" .. tostring(coreIdx),
-								(if inOffer then "✓ " else "+ ") .. item.name,
+								(if inOffer then "- " else "+ ") .. item.name,
 								UDim2.fromOffset(164, UiTheme.phoneSize(34, 58)),
 								UDim2.fromOffset(xCore, UiTheme.phoneSize(174, 196)),
 								if inOffer

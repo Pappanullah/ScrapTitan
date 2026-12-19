@@ -1014,7 +1014,7 @@ local function _buildArena(): ()
 				mark.Size = UDim2.fromScale(1, 1)
 				mark.BackgroundTransparency = 1
 				mark.Font = Enum.Font.FredokaOne
-				mark.Text = "◆\nKERN"
+				mark.Text = "KERN"
 				mark.TextColor3 = Color3.fromRGB(150, 245, 255)
 				mark.TextStrokeTransparency = 0
 				mark.TextScaled = true

@@ -3848,7 +3848,7 @@ local function _buildBlackMarketHub(arena: Folder): ()
 			headerLbl.Font = Enum.Font.GothamBlack
 			headerLbl.TextScaled = true
 			headerLbl.TextColor3 = Color3.fromRGB(255, 210, 75)
-			headerLbl.Text = "★ MONUMENT PRESTIGE ★"
+			headerLbl.Text = "MONUMENT PRESTIGE"
 			headerLbl.Parent = prestigeFrame
 
 			local killLbl = Instance.new("TextLabel")
@@ -3978,7 +3978,7 @@ local function _buildBlackMarketHub(arena: Folder): ()
 			bannerLbl.TextColor3 = if bannerIdx == 1
 				then Color3.fromRGB(95, 240, 255)
 				else Color3.fromRGB(255, 205, 80)
-			bannerLbl.Text = if bannerIdx == 1 then "⚡ BAZAAR HUB" else "★ SCRAP & UPGRADES"
+			bannerLbl.Text = if bannerIdx == 1 then "BAZAAR HUB" else "SCRAP & UPGRADES"
 			bannerLbl.Parent = bannerFrame
 		end
 
@@ -4246,7 +4246,7 @@ local function _buildBlackMarketHub(arena: Folder): ()
 			milestoneLbl.Font = Enum.Font.GothamBlack
 			milestoneLbl.TextScaled = true
 			milestoneLbl.TextColor3 = Color3.fromRGB(255, 210, 75)
-			milestoneLbl.Text = "★ 100 PBR ASSETS"
+			milestoneLbl.Text = "100 PBR ASSETS"
 			milestoneLbl.Parent = centuryFrame
 
 			local titleLbl = Instance.new("TextLabel")
@@ -4760,7 +4760,7 @@ local function _buildBlackMarketHub(arena: Folder): ()
 		titleLbl.Size = UDim2.fromScale(1, 0.13)
 		titleLbl.BackgroundTransparency = 1
 		titleLbl.Font = Enum.Font.GothamBold
-		titleLbl.Text = "★ PRESTIGE SEASON BOARD"
+		titleLbl.Text = "PRESTIGE SEASON BOARD"
 		titleLbl.TextColor3 = BOSS_RUSH_STAGE1_COLOR
 		titleLbl.TextScaled = true
 		titleLbl.Parent = rootBg
@@ -4772,7 +4772,7 @@ local function _buildBlackMarketHub(arena: Folder): ()
 		rushHeaderLbl.BackgroundColor3 = Color3.fromRGB(20, 26, 40)
 		rushHeaderLbl.BorderSizePixel = 0
 		rushHeaderLbl.Font = Enum.Font.GothamBold
-		rushHeaderLbl.Text = "◆ BOSS RUSH: STANDBY"
+		rushHeaderLbl.Text = "BOSS RUSH: STANDBY"
 		rushHeaderLbl.TextColor3 = Color3.fromRGB(110, 230, 255)
 		rushHeaderLbl.TextScaled = true
 		rushHeaderLbl.Parent = rootBg
@@ -5007,7 +5007,7 @@ local function _buildBlackMarketHub(arena: Folder): ()
 		headerLbl.Position = UDim2.fromScale(0.03, 0.05)
 		headerLbl.BackgroundTransparency = 1
 		headerLbl.Font = Enum.Font.GothamBlack
-		headerLbl.Text = "◆ BAZAAR FLASH DEAL"
+		headerLbl.Text = "BAZAAR FLASH DEAL"
 		headerLbl.TextColor3 = Color3.fromRGB(255, 205, 65)
 		headerLbl.TextScaled = true
 		headerLbl.Parent = rootBg
@@ -5042,7 +5042,7 @@ local function _buildBlackMarketHub(arena: Folder): ()
 		timerLbl.Position = UDim2.fromScale(0.04, 0.77)
 		timerLbl.BackgroundTransparency = 1
 		timerLbl.Font = Enum.Font.GothamBold
-		timerLbl.Text = "◆ RESTZEIT: --:--"
+		timerLbl.Text = "RESTZEIT: --:--"
 		timerLbl.TextColor3 = Color3.fromRGB(255, 205, 65)
 		timerLbl.TextScaled = true
 		timerLbl.Parent = rootBg
@@ -5186,7 +5186,7 @@ local function _buildBlackMarketHub(arena: Folder): ()
 		headerLbl.Position = UDim2.fromScale(0.03, 0.05)
 		headerLbl.BackgroundTransparency = 1
 		headerLbl.Font = Enum.Font.GothamBlack
-		headerLbl.Text = "◆ MUTATION CODEX"
+		headerLbl.Text = "MUTATION CODEX"
 		headerLbl.TextColor3 = Color3.fromRGB(220, 75, 255)
 		headerLbl.TextScaled = true
 		headerLbl.Parent = rootBg
@@ -5197,7 +5197,7 @@ local function _buildBlackMarketHub(arena: Folder): ()
 		leaderLbl.Position = UDim2.fromScale(0.04, 0.29)
 		leaderLbl.BackgroundTransparency = 1
 		leaderLbl.Font = Enum.Font.GothamBold
-		leaderLbl.Text = "◆ ANFÜHRER: KEINE"
+		leaderLbl.Text = "ANFÜHRER: KEINE"
 		leaderLbl.TextColor3 = Color3.fromRGB(245, 248, 255)
 		leaderLbl.TextScaled = true
 		leaderLbl.TextTruncate = Enum.TextTruncate.AtEnd
@@ -8529,7 +8529,7 @@ local function _buildWorld(): ()
 		titleLabel.Size = UDim2.fromScale(0.94, 0.44)
 		titleLabel.Position = UDim2.fromScale(0.03, 0.06)
 		titleLabel.BackgroundTransparency = 1
-		titleLabel.Text = string.format("⚡ COUNTER-NODE #%d", i)
+		titleLabel.Text = string.format("COUNTER-NODE #%d", i)
 		titleLabel.TextColor3 = COUNTER_NODE_IDLE_COLOR
 		titleLabel.TextScaled = true
 		titleLabel.Font = Enum.Font.GothamBold
@@ -8861,7 +8861,7 @@ local function _buildWorld(): ()
 		titleLabel.Size = UDim2.fromScale(0.94, 0.40)
 		titleLabel.Position = UDim2.fromScale(0.03, 0.06)
 		titleLabel.BackgroundTransparency = 1
-		titleLabel.Text = "⚡ FINISHER CHAIN"
+		titleLabel.Text = "FINISHER CHAIN"
 		titleLabel.TextColor3 = CHAIN_PYLON_IDLE_COLOR
 		titleLabel.TextScaled = true
 		titleLabel.Font = Enum.Font.GothamBold
@@ -8872,7 +8872,7 @@ local function _buildWorld(): ()
 		statusLabel.Size = UDim2.fromScale(0.94, 0.46)
 		statusLabel.Position = UDim2.fromScale(0.03, 0.48)
 		statusLabel.BackgroundTransparency = 1
-		statusLabel.Text = "⚡ CHAIN ×0/5"
+		statusLabel.Text = "CHAIN ×0/5"
 		statusLabel.TextColor3 = CHAIN_PYLON_IDLE_COLOR
 		statusLabel.TextScaled = true
 		statusLabel.Font = Enum.Font.GothamBold
@@ -8999,7 +8999,7 @@ local function _buildWorld(): ()
 		titleLabel.Size = UDim2.fromScale(0.94, 0.28)
 		titleLabel.Position = UDim2.fromScale(0.03, 0.05)
 		titleLabel.BackgroundTransparency = 1
-		titleLabel.Text = "◆ WETTER-SENSOR"
+		titleLabel.Text = "WETTER-SENSOR"
 		titleLabel.TextColor3 = WEATHER_SENSOR_IDLE_COLOR
 		titleLabel.TextScaled = true
 		titleLabel.Font = Enum.Font.GothamBold
@@ -9010,7 +9010,7 @@ local function _buildWorld(): ()
 		modeLabel.Size = UDim2.fromScale(0.94, 0.34)
 		modeLabel.Position = UDim2.fromScale(0.03, 0.33)
 		modeLabel.BackgroundTransparency = 1
-		modeLabel.Text = "◆ STANDBY"
+		modeLabel.Text = "STANDBY"
 		modeLabel.TextColor3 = WEATHER_SENSOR_IDLE_COLOR
 		modeLabel.TextScaled = true
 		modeLabel.Font = Enum.Font.GothamBold
@@ -9776,7 +9776,7 @@ function WorldBuilderService.updateMonumentPrestigeDisplay(
 		if ref.statusLabel.Parent then
 			if buffActive then
 				ref.statusLabel.Text = string.format(
-					"★ SEGEN AKTIV: +15%% CASH & +10%% SPEED (%.0fs)",
+					"SEGEN AKTIV: +15%% CASH & +10%% SPEED (%.0fs)",
 					math.max(0, remainingSec)
 				)
 				ref.statusLabel.TextColor3 = Color3.fromRGB(255, 224, 92)
@@ -9933,20 +9933,20 @@ function WorldBuilderService.setEndgameCounterNodeState(mode: EndgameCounterNode
 		color = COUNTER_NODE_VOID_COLOR
 		brightness = 3.4
 		range = 32
-		statusText = "⚡ VOID-SOG KONTERN!"
-		actionText = "⚡ VOID KONTERN"
+		statusText = "VOID-SOG KONTERN!"
+		actionText = "VOID KONTERN"
 	elseif mode == "SolarFlareSweep" then
 		color = COUNTER_NODE_SOLAR_COLOR
 		brightness = 3.6
 		range = 34
-		statusText = "★ SOLAR-FLARE KONTERN!"
-		actionText = "★ SOLAR KONTERN"
+		statusText = "SOLAR-FLARE KONTERN!"
+		actionText = "SOLAR KONTERN"
 	elseif mode == "Countered" then
 		color = COUNTER_NODE_COUNTERED_COLOR
 		brightness = 3.0
 		range = 28
-		statusText = "✓ +25% SCHADEN (8s)"
-		actionText = "✓ GEKONTERT"
+		statusText = "+25% SCHADEN (8s)"
+		actionText = "GEKONTERT"
 	else
 		color = COUNTER_NODE_IDLE_COLOR
 		brightness = 1.4
@@ -10006,7 +10006,7 @@ function WorldBuilderService.updateFlashDealDisplay(
 		refs.bonusLabel.Text = bonusText
 	end
 	if refs.timerLabel.Parent then
-		refs.timerLabel.Text = "◆ RESTZEIT: " .. remainingText
+		refs.timerLabel.Text = "RESTZEIT: " .. remainingText
 	end
 end
 
@@ -10024,7 +10024,7 @@ function WorldBuilderService.updateMutationCodexDisplay(
 		return
 	end
 	if refs.leaderLabel.Parent then
-		refs.leaderLabel.Text = "◆ ANFÜHRER: " .. leader
+		refs.leaderLabel.Text = "ANFÜHRER: " .. leader
 	end
 	if refs.totalLabel.Parent then
 		refs.totalLabel.Text = string.format("ZERSTÖRT: %d", total)
@@ -10073,27 +10073,27 @@ function WorldBuilderService.setBossRushWorldState(mode: BossRushWorldMode): ()
 		color = BOSS_RUSH_STAGE1_COLOR
 		brightness = 2.8
 		range = 32
-		statusHeader = "★ BOSS RUSH 1/3 — +35% CASH"
+		statusHeader = "BOSS RUSH 1/3 — +35% CASH"
 	elseif mode == "Stage2" then
 		color = BOSS_RUSH_STAGE2_COLOR
 		brightness = 3.2
 		range = 36
-		statusHeader = "⚡ BOSS RUSH 2/3 — +35% CASH"
+		statusHeader = "BOSS RUSH 2/3 — +35% CASH"
 	elseif mode == "Stage3" then
 		color = BOSS_RUSH_STAGE3_COLOR
 		brightness = 3.8
 		range = 42
-		statusHeader = "★ BOSS RUSH 3/3 — FINALE +35% CASH"
+		statusHeader = "BOSS RUSH 3/3 — FINALE +35% CASH"
 	elseif mode == "Victory" then
 		color = BOSS_RUSH_VICTORY_COLOR
 		brightness = 3.4
 		range = 38
-		statusHeader = "✓ BOSS RUSH SIEG — PRESTIGE BONUS!"
+		statusHeader = "BOSS RUSH SIEG — PRESTIGE BONUS!"
 	else
 		color = BOSS_RUSH_IDLE_COLOR
 		brightness = 1.5
 		range = 24
-		statusHeader = "◆ BOSS RUSH: STANDBY"
+		statusHeader = "BOSS RUSH: STANDBY"
 	end
 
 	for _, entry in ipairs(_bossRushLandmarks) do
@@ -10136,13 +10136,9 @@ function WorldBuilderService.setFinisherChainPylonState(count: number): ()
 		else CHAIN_PYLON_IDLE_COLOR
 
 	local statusText = if clamped >= 5
-		then "★ APEX CHAIN ×5"
-		elseif clamped >= 1 then string.format(
-			"⚡ CHAIN ×%d/5 (+%d%%)",
-			clamped,
-			clamped * 8
-		)
-		else "⚡ CHAIN ×0/5"
+		then "APEX CHAIN ×5"
+		elseif clamped >= 1 then string.format("CHAIN ×%d/5 (+%d%%)", clamped, clamped * 8)
+		else "CHAIN ×0/5"
 
 	local brightness = if clamped <= 0 then 0.8 else 1.6 + clamped * 0.4
 	local range = 18 + clamped * 3
@@ -10175,20 +10171,20 @@ end
 
 function WorldBuilderService.setWeatherSensorState(mode: string, bonusText: string): ()
 	local activeColor = WEATHER_SENSOR_IDLE_COLOR
-	local modeText = "◆ STANDBY"
+	local modeText = "STANDBY"
 	local brightness = 1.0
 
 	if mode == "IonStorm" then
 		activeColor = WEATHER_SENSOR_ION_COLOR
-		modeText = "⚡ IONEN-STURM"
+		modeText = "IONEN-STURM"
 		brightness = 2.2
 	elseif mode == "AcidRain" then
 		activeColor = WEATHER_SENSOR_ACID_COLOR
-		modeText = "◆ SÄURE-REGEN"
+		modeText = "SÄURE-REGEN"
 		brightness = 2.2
 	elseif mode == "SolarEclipse" then
 		activeColor = WEATHER_SENSOR_ECLIPSE_COLOR
-		modeText = "★ SONNENFINSTERNIS"
+		modeText = "SONNENFINSTERNIS"
 		brightness = 2.2
 	end
 

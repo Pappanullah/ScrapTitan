@@ -883,7 +883,23 @@ end
 -- 14. 0 forbidden tofu-box glyphs in src/client/**/*.luau
 do
 	local checkName = "14. 0 forbidden tofu-box glyphs in src/client/"
-	local forbiddenGlyphs = { "⬢", "✦", "✕", "🏆", "🔒", "🔥", "💀" }
+	local forbiddenGlyphs = {
+		"⬢",
+		"✦",
+		"✕",
+		"🏆",
+		"🔒",
+		"🔥",
+		"💀",
+		"⚙",
+		"■",
+		"◈",
+		"✓",
+		"⇄",
+		"⚡",
+		"★",
+		"◆",
+	}
 	local hits: { string } = {}
 	for _, path in clientLuauFiles do
 		local src = fs.readFile(path)

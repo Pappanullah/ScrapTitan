@@ -90,7 +90,7 @@ end
 
 local function _announcePhase(spec: BossPhaseConfig.BossPhaseSpec): ()
 	Remotes.get("ActionFeed"):FireAllClients({
-		text = "⚡ " .. spec.label .. "!",
+		text = "" .. spec.label .. "!",
 		color = spec.accentColor,
 	})
 end
@@ -240,7 +240,7 @@ local function _rewardDodge(
 			PlayerDataService.addCash(entry.player, DODGE_REWARD)
 			PlayerDataService.sync(entry.player)
 			Remotes.get("ActionFeed"):FireClient(entry.player, {
-				text = string.format("★ Ausgewichen! +$%d", DODGE_REWARD),
+				text = string.format("Ausgewichen! +$%d", DODGE_REWARD),
 				color = Color3.fromRGB(110, 255, 145),
 			})
 		end
@@ -254,7 +254,7 @@ local function _executeAttack(kind: AttackKind, pitPlayers: { PitPlayer }, alive
 	local mortarDamage = 26
 	local telegraphDuration = TELEGRAPH_DURATION
 	local accentColor = Color3.fromRGB(255, 130, 50)
-	local warningText = "⚡ TITAN: Seismischer Schlag! Springen!"
+	local warningText = "TITAN: Seismischer Schlag! Springen!"
 	local isEndgameAttack = kind == "VoidPull" or kind == "SolarFlareSweep"
 	local endgameToken = 0
 
@@ -276,25 +276,25 @@ local function _executeAttack(kind: AttackKind, pitPlayers: { PitPlayer }, alive
 		if aliveCannons == 1 then
 			radius = 9
 			mortarDamage = 13
-			warningText = "⚡ TITAN: Geschwächter Mörser (1 Kanone)!"
+			warningText = "TITAN: Geschwächter Mörser (1 Kanone)!"
 		else
 			radius = 14
 			mortarDamage = 26
-			warningText = "⚡ TITAN: Schlacke-Mörser im Anflug!"
+			warningText = "TITAN: Schlacke-Mörser im Anflug!"
 		end
 	elseif kind == "MagnetPulse" then
 		radius = 48
 		accentColor = Color3.fromRGB(95, 200, 255)
-		warningText = "◆ TITAN: Magnet-Impuls!"
+		warningText = "TITAN: Magnet-Impuls!"
 	elseif kind == "LaserSweep" then
 		radius = 52
 		accentColor = Color3.fromRGB(255, 55, 85)
-		warningText = "⚡ TITAN: Laser-Feger! Springen oder Deckung!"
+		warningText = "TITAN: Laser-Feger! Springen oder Deckung!"
 	elseif kind == "VoidPull" then
 		radius = 58
 		telegraphDuration = ENDGAME_TELEGRAPH_DURATION
 		accentColor = Color3.fromRGB(195, 75, 255)
-		warningText = "⚡ MK4 VOID-SOG! Springen, Catwalk oder COUNTER-NODE!"
+		warningText = "MK4 VOID-SOG! Springen, Catwalk oder COUNTER-NODE!"
 		_activeEndgameToken += 1
 		endgameToken = _activeEndgameToken
 		_activeEndgameAttack = "VoidPull"
@@ -306,7 +306,7 @@ local function _executeAttack(kind: AttackKind, pitPlayers: { PitPlayer }, alive
 		radius = 62
 		telegraphDuration = ENDGAME_TELEGRAPH_DURATION
 		accentColor = Color3.fromRGB(255, 206, 78)
-		warningText = "★ MK5 SOLAR-FLARE! Hoch in die Luft oder COUNTER-NODE!"
+		warningText = "MK5 SOLAR-FLARE! Hoch in die Luft oder COUNTER-NODE!"
 		_activeEndgameToken += 1
 		endgameToken = _activeEndgameToken
 		_activeEndgameAttack = "SolarFlareSweep"
@@ -318,7 +318,7 @@ local function _executeAttack(kind: AttackKind, pitPlayers: { PitPlayer }, alive
 		radius = 24
 		telegraphDuration = 1.8
 		accentColor = Color3.fromRGB(255, 110, 35)
-		warningText = "⚡ TITAN: MOLTEN SLAG SLAM! Springen/Dashen!"
+		warningText = "TITAN: MOLTEN SLAG SLAM! Springen/Dashen!"
 		Workspace:SetAttribute("LastBossTelegraphKind", "MoltenSlagSlam")
 		Remotes.get("BossTelegraphFx"):FireAllClients({
 			kind = "MoltenSlagSlam",
@@ -332,13 +332,13 @@ local function _executeAttack(kind: AttackKind, pitPlayers: { PitPlayer }, alive
 		radius = 11
 		telegraphDuration = 1.8
 		accentColor = Color3.fromRGB(0, 225, 255)
-		warningText = "⚡ TITAN: ORBITAL ARC BARRAGE! Aus den Zonen!"
+		warningText = "TITAN: ORBITAL ARC BARRAGE! Aus den Zonen!"
 		Workspace:SetAttribute("LastBossTelegraphKind", "OrbitalArcBarrage")
 	elseif kind == "AbyssalCorePulse" then
 		radius = 32
 		telegraphDuration = 2.0
 		accentColor = Color3.fromRGB(185, 65, 255)
-		warningText = "◆ TITAN: ABYSSAL CORE PULSE! Danach 4s COUNTER-FENSTER!"
+		warningText = "TITAN: ABYSSAL CORE PULSE! Danach 4s COUNTER-FENSTER!"
 		Workspace:SetAttribute("LastBossTelegraphKind", "AbyssalCorePulse")
 		Remotes.get("BossTelegraphFx"):FireAllClients({
 			kind = "AbyssalCorePulse",
@@ -446,7 +446,7 @@ local function _executeAttack(kind: AttackKind, pitPlayers: { PitPlayer }, alive
 	if kind == "AbyssalCorePulse" then
 		_openBossCounterWindow(4.0)
 		Remotes.get("ActionFeed"):FireAllClients({
-			text = "⚡ VOLLTREFFER-ZEIT! 4 Sekunden 2,5-facher Schaden!",
+			text = "VOLLTREFFER-ZEIT! 4 Sekunden 2,5-facher Schaden!",
 			color = Color3.fromRGB(0, 245, 255),
 		})
 	end
@@ -594,7 +594,7 @@ function TitanBossAttackService.triggerCounterDisrupt(_player: Player?): boolean
 	WorldBuilderService.setEndgameCounterNodeState("Countered")
 
 	Remotes.get("ActionFeed"):FireAllClients({
-		text = "⚡ COUNTER-STRIKE! +25% TITAN-SCHADEN (8s)",
+		text = "COUNTER-STRIKE! +25% TITAN-SCHADEN (8s)",
 		color = Color3.fromRGB(0, 235, 255),
 	})
 

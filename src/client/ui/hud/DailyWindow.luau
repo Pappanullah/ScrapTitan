@@ -89,7 +89,7 @@ function DailyWindow.create(parent: Instance)
 			local core = DailyRewardConfig.DAYS[day].kind == "Core"
 			entry.state.Text = if today
 				then "HEUTE"
-				elseif taken then "✓"
+				elseif taken then "OK"
 				elseif core then "bringt Geld!"
 				else ""
 			-- das Haekchen gross, damit man Geholtes sofort sieht

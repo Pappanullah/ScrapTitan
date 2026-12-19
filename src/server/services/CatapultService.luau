@@ -125,7 +125,7 @@ local function _evaluateLanding(player: Player, target: Vector3): ()
 			PlayerDataService.addSeasonXp(player, Overhaul74Config.PERFECT_XP)
 			PlayerDataService.sendToast(
 				player,
-				string.format("★ PERFECT LANDING +%d XP", Overhaul74Config.PERFECT_XP),
+				string.format("PERFECT LANDING +%d XP", Overhaul74Config.PERFECT_XP),
 				Color3.fromRGB(255, 215, 70)
 			)
 		end
@@ -173,7 +173,7 @@ local function _tryLaunch(player: Player, spec: PadSpec): boolean
 	if PlayerDataService.isCarryingCore(player) then
 		PlayerDataService.sendToast(
 			player,
-			"■ Kern-Träger können nicht katapultiert werden!",
+			"Kern-Träger können nicht katapultiert werden!",
 			Color3.fromRGB(255, 120, 90)
 		)
 		return false
@@ -186,7 +186,7 @@ local function _tryLaunch(player: Player, spec: PadSpec): boolean
 	if not _arcClear(hrp.Position, target, flight, player.Character) then
 		PlayerDataService.sendToast(
 			player,
-			string.format("■ Flugbahn zu %s blockiert!", label),
+			string.format("Flugbahn zu %s blockiert!", label),
 			Color3.fromRGB(255, 120, 90)
 		)
 		return false
@@ -393,7 +393,7 @@ local function _buildCatapult(
 			local def = Overhaul74Config.getTarget(nextIdx)
 			PlayerDataService.sendToast(
 				player,
-				string.format("⚡ Katapult-Ziel: %s", def.label),
+				string.format("Katapult-Ziel: %s", def.label),
 				Color3.fromRGB(255, 165, 48)
 			)
 		end)
@@ -525,14 +525,14 @@ function CatapultService.init(): ()
 		{ padPos = Overhaul72Config.CATAPULT_PAD_POS, isReturn = false },
 		Overhaul72Config.CATAPULT_TARGET_POS,
 		ACCENT,
-		"⚡ [E] START  ·  [F] ZIEL"
+		"[E] START  ·  [F] ZIEL"
 	)
 	_buildCatapult(
 		"PitReturnCatapult",
 		{ padPos = Overhaul74Config.RETURN_PAD_POS, isReturn = true },
 		Overhaul74Config.RETURN_TARGET,
 		RETURN_ACCENT,
-		"⚡ [E] ZURÜCK ZUR INSEL"
+		"[E] ZURÜCK ZUR INSEL"
 	)
 	Players.PlayerRemoving:Connect(function(player: Player)
 		_cooldowns[player] = nil

@@ -137,9 +137,9 @@ local function _gear(): ()
 end
 
 local function _rain(): ()
-	_announce("★ Goldregen gleich! Lauf zum Titan!")
+	_announce("Goldregen gleich! Lauf zum Titan!")
 	task.wait(WARN_SECONDS)
-	_announce("★ GOLDREGEN! Sammle die Goldzahnräder!")
+	_announce("GOLDREGEN! Sammle die Goldzahnräder!")
 	for _ = 1, PIECES do
 		_gear()
 		task.wait(BETWEEN)

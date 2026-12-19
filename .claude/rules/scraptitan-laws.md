@@ -15,7 +15,7 @@ Permanent workspace rules enforced by `tools/release_gate.ps1` and CI.
    - `LightInfluence = 0` on all `SurfaceGui`s outside `_hideModelParts`.
    - `SecurityAudit` must guard every `ProximityPrompt`.
 7. **Glyph Whitelist, Schema & Shell:**
-   - Only Windows/Gotham-safe glyphs allowed: `⚙ ■ ◈ ✓ ⇄ ⚡ ★ ◆ X`.
+   - NO glyphs or emojis in any UI/world text (user decision: looks cheap). Symbols are drawn images (ShopIcons.draw / ImageLabel). Only plain letters, digits and ordinary punctuation.
    - `SCHEMA_VERSION == 6` in `src/server/services/DataService.luau`.
    - Windows PowerShell 5.1 only (`;` and `if ($LASTEXITCODE -ne 0)` — never `&&` or `||`).
 8. **Automatic Asset Sync & Studio Hydration:**

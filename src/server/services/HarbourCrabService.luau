@@ -471,7 +471,7 @@ local function _spawn(): ()
 			end
 		end
 		text.TextColor3 = GOLD
-		text.Text = "★ GOLDENE KRABBE ★"
+		text.Text = "GOLDENE KRABBE"
 	end
 	for _, limb in limbs do
 		limb.hp = LIMB_HP * toughness
@@ -480,7 +480,7 @@ local function _spawn(): ()
 	if _spawnCount > 1 then
 		local payload: Remotes.ActionFeedPayload = {
 			text = if golden
-				then "★ GOLDENE KRABBE im Schrotthafen!"
+				then "GOLDENE KRABBE im Schrotthafen!"
 				else "Die Krabbe ist zurück im Hafen!",
 			color = if golden then GOLD else ORANGE,
 		}
@@ -531,7 +531,7 @@ local function _updateBar(crab: Crab): ()
 	crab.barText.Text = if alive > 0
 		then string.format(
 			"%s  (%d Teile)",
-			if crab.golden then "★ GOLD-KRABBE" else "SCHROTT-KRABBE",
+			if crab.golden then "GOLD-KRABBE" else "SCHROTT-KRABBE",
 			alive
 		)
 		else "PANZER KNACKEN!"
@@ -625,7 +625,7 @@ local function _defeat(crab: Crab): ()
 		end
 	end
 	local payload: Remotes.ActionFeedPayload = {
-		text = string.format("★ KRABBE ZERLEGT! +$%d für alle Helfer", reward),
+		text = string.format("KRABBE ZERLEGT! +$%d für alle Helfer", reward),
 		color = GOLD,
 	}
 	Remotes.get("ActionFeed"):FireAllClients(payload)
