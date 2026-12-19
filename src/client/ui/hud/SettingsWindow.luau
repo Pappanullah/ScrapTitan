@@ -10,6 +10,7 @@ local SettingsController = require(controllers:WaitForChild("SettingsController"
 local LanguageController = require(controllers:WaitForChild("LanguageController"))
 local UiTheme = require(ui:WaitForChild("UiTheme"))
 local WindowKit = require(script.Parent:WaitForChild("WindowKit"))
+local StudsUiKit = require(script.Parent:WaitForChild("StudsUiKit"))
 
 local SettingsWindow = {}
 
@@ -79,11 +80,14 @@ function SettingsWindow.create(parent: Instance)
 	-- Sprache: ein grosser Knopf, der zwischen Deutsch und English wechselt
 	local languageRow = WindowKit.row(pages[1], "Sprache")
 	_place(languageRow, #PAGES[1] + 1)
+	StudsUiKit.applyStudBackdrop(languageRow, 0.9, 34)
 	local choose = WindowKit.button(languageRow, "", UiTheme.COLORS.ACCENT_CYAN)
 	choose.AnchorPoint = Vector2.new(1, 0.5)
 	choose.Position = UDim2.new(1, -10, 0.5, 0)
 	choose.Size = UDim2.fromOffset(140, 56)
 	choose.ZIndex = 39
+	StudsUiKit.applyButtonGloss(choose, 0.7)
+	StudsUiKit.attachMotion(choose)
 	local function paintLanguage(): ()
 		choose.Text = if LanguageController.current() == "de" then "Deutsch" else "English"
 	end
@@ -106,6 +110,7 @@ function SettingsWindow.create(parent: Instance)
 		local entry = item.entry
 		local row = WindowKit.row(pages[item.page], entry.title)
 		_place(row, item.index)
+		StudsUiKit.applyStudBackdrop(row, 0.9, 34)
 
 		if entry.slider then
 			table.insert(

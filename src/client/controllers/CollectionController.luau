@@ -58,16 +58,18 @@ local function _row(
 	list: ScrollingFrame,
 	order: number,
 	height: number,
-	buttonWidth: number
+	buttonWidth: number,
+	leftPad: number?
 ): (Frame, TextLabel, TextLabel)
+	local pad = leftPad or 10
 	local row = WindowKit.box(list, COLORS.BG_CARD)
 	row.LayoutOrder = order
 	row.Size = UDim2.new(1, -12, 0, height)
 	WindowKit.outline(row)
 	local function text(y: number, color: Color3): TextLabel
 		local label = WindowKit.label(row, "", 16, 0, 0)
-		label.Position = UDim2.new(0, 10, y, 2)
-		label.Size = UDim2.new(1, -(buttonWidth + 24), 0.5, -4)
+		label.Position = UDim2.new(0, pad, y, 2)
+		label.Size = UDim2.new(1, -(buttonWidth + pad + 14), 0.5, -4)
 		label.TextXAlignment = Enum.TextXAlignment.Left
 		label.TextColor3 = color
 		label.TextScaled = true
@@ -114,13 +116,28 @@ function CollectionController.init(): ()
 	local rowH = UiTheme.phoneSize(70, 62)
 	local width = UiTheme.phoneSize(150, 118)
 	for index, def in PetConfig.LIST do
-		local row, title, detail = _row(petList, index, rowH, width * 2 + 8)
+		local row, title, detail = _row(petList, index, rowH, width * 2 + 8, 56)
+		local badge = WindowKit.box(row, def.color)
+		badge.AnchorPoint = Vector2.new(0, 0.5)
+		badge.Position = UDim2.new(0, 8, 0.5, 0)
+		badge.Size = UDim2.fromOffset(40, 40)
+		badge.ZIndex = 35
+		WindowKit.outline(badge)
+		StudsUiKit.createIcon(
+			badge,
+			"icon_pets",
+			UDim2.fromOffset(32, 32),
+			UDim2.fromOffset(4, 4),
+			36
+		)
 		local function action(x: number, name: string): TextButton
 			local button = WindowKit.button(row, "", COLORS.ACCENT_SUCCESS)
 			button.Name = name .. "_" .. def.id
 			button.Position = UDim2.new(1, x, 0, 6)
 			button.Size = UDim2.new(0, width, 1, -12)
 			button.TextSize = UiTheme.phoneSize(18, 15)
+			StudsUiKit.applyButtonGloss(button, 0.7)
+			StudsUiKit.attachMotion(button)
 			button.Activated:Connect(function()
 				if button.Active then
 					Remotes.get("PetAction"):FireServer(name, def.id)
@@ -179,7 +196,21 @@ function CollectionController.init(): ()
 		table.insert(entries, { key = "kill_" .. def.id, name = def.name, color = def.accent })
 	end
 	for index, entry in entries do
-		local _, title, detail = _row(bookList, index, UiTheme.phoneSize(56, 48), 0)
+		local row, title, detail = _row(bookList, index, UiTheme.phoneSize(56, 48), 0, 50)
+		local isBoss = string.sub(entry.key, 1, 8) == "bosswin_"
+		local badge = WindowKit.box(row, StudsUiKit.PALETTE.BG_PANEL)
+		badge.AnchorPoint = Vector2.new(0, 0.5)
+		badge.Position = UDim2.new(0, 8, 0.5, 0)
+		badge.Size = UDim2.fromOffset(34, 34)
+		badge.ZIndex = 35
+		WindowKit.outline(badge)
+		StudsUiKit.createIcon(
+			badge,
+			if isBoss then "icon_boss_kraken" else "icon_combo_flame",
+			UDim2.fromOffset(26, 26),
+			UDim2.fromOffset(4, 4),
+			36
+		)
 		title.TextColor3 = entry.color
 		table.insert(painters, function()
 			local count = state and state.counts[entry.key] or 0
@@ -193,7 +224,20 @@ function CollectionController.init(): ()
 
 	-- Erfolge: die naechsten zuerst
 	local goalList = _list(pages[3])
-	local _, total, totalDetail = _row(goalList, 0, UiTheme.phoneSize(56, 48), 0)
+	local totalRow, total, totalDetail = _row(goalList, 0, UiTheme.phoneSize(56, 48), 0, 50)
+	local totalBadge = WindowKit.box(totalRow, StudsUiKit.PALETTE.BG_PANEL)
+	totalBadge.AnchorPoint = Vector2.new(0, 0.5)
+	totalBadge.Position = UDim2.new(0, 8, 0.5, 0)
+	totalBadge.Size = UDim2.fromOffset(34, 34)
+	totalBadge.ZIndex = 35
+	WindowKit.outline(totalBadge)
+	StudsUiKit.createIcon(
+		totalBadge,
+		"icon_leaderboard",
+		UDim2.fromOffset(26, 26),
+		UDim2.fromOffset(4, 4),
+		36
+	)
 	table.insert(painters, function()
 		total.Text = if state
 			then string.format("★ %d von %d geschafft", state.done, state.total)
@@ -207,6 +251,7 @@ function CollectionController.init(): ()
 		pay.Position = UDim2.new(1, -reward - 4, 0, 0)
 		pay.Size = UDim2.new(0, reward, 1, 0)
 		pay.TextColor3 = COLORS.ACCENT_GOLD
+		pay.TextStrokeTransparency = 0.15
 		table.insert(painters, function()
 			local goal = state and state.open[index]
 			local def = goal and AchievementConfig.get(goal.id)

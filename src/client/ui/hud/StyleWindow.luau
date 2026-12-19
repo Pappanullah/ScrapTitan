@@ -13,6 +13,7 @@ local Remotes = require(Shared:WaitForChild("network"):WaitForChild("Remotes"))
 local ui = script.Parent.Parent
 local UiTheme = require(ui:WaitForChild("UiTheme"))
 local WindowKit = require(script.Parent:WaitForChild("WindowKit"))
+local StudsUiKit = require(script.Parent:WaitForChild("StudsUiKit"))
 
 local StyleWindow = {}
 
@@ -52,13 +53,19 @@ function StyleWindow.create(parent: Instance)
 		local swatch = WindowKit.box(card, def.craneColor)
 		swatch.Position = UDim2.fromOffset(8, 8)
 		swatch.Size = UDim2.new(1, -16, 0, 96)
+		swatch.ClipsDescendants = true
+		WindowKit.outline(swatch)
+		StudsUiKit.createSunburst(swatch, def.craneColor:Lerp(Color3.new(1, 1, 1), 0.35), 0.35, 34)
 		local floor = WindowKit.box(swatch, def.platformColor)
 		floor.Position = UDim2.new(0, 0, 1, -34)
 		floor.Size = UDim2.new(1, 0, 0, 34)
+		floor.ZIndex = 36
 		WindowKit.label(card, SKIN_NAMES[def.id] or def.name, 20, 116, 40)
 		local button = WindowKit.button(card, "", UiTheme.COLORS.ACCENT_SUCCESS)
 		button.Position = UDim2.new(0, 6, 1, -62)
 		button.Size = UDim2.new(1, -12, 0, 54)
+		StudsUiKit.applyButtonGloss(button, 0.7)
+		StudsUiKit.attachMotion(button)
 		button.Activated:Connect(function()
 			Remotes.get("BuyOrEquipDockSkin"):FireServer(def.id)
 		end)
@@ -87,6 +94,8 @@ function StyleWindow.create(parent: Instance)
 		button.Position = UDim2.new(0, 6, 1, -52)
 		button.Size = UDim2.new(1, -12, 0, 48)
 		button.TextSize = 17
+		StudsUiKit.applyButtonGloss(button, 0.72)
+		StudsUiKit.attachMotion(button)
 		button.Activated:Connect(function()
 			Remotes.get("EquipTitle"):FireServer(def.id)
 		end)

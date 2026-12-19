@@ -4,6 +4,7 @@
 
 local UiTheme = require(script.Parent.Parent:WaitForChild("UiTheme"))
 local WindowKit = require(script.Parent:WaitForChild("WindowKit"))
+local StudsUiKit = require(script.Parent:WaitForChild("StudsUiKit"))
 
 local ZoneMapWindow = {}
 
@@ -38,6 +39,8 @@ function ZoneMapWindow.create(parent: Instance, api: Api): Handle
 	mapFrame.Name = "Map"
 	mapFrame.Size = UDim2.new(1, 0, 1, -(bottomH + 8))
 	mapFrame.ClipsDescendants = true
+	WindowKit.outline(mapFrame)
+	StudsUiKit.applyStudBackdrop(mapFrame, 0.86, 34)
 
 	local info =
 		WindowKit.label(body, "Tippe auf eine Insel.", UiTheme.phoneSize(20, 16), 0, bottomH)
@@ -56,6 +59,8 @@ function ZoneMapWindow.create(parent: Instance, api: Api): Handle
 	go.Position = UDim2.fromScale(1, 1)
 	go.Size = UDim2.fromOffset(UiTheme.phoneSize(200, 144), math.max(52, bottomH - 10))
 	go.Visible = false
+	StudsUiKit.applyButtonGloss(go, 0.65)
+	StudsUiKit.attachMotion(go)
 
 	local zones: { { [string]: any } } = {}
 	local selected: string? = nil
@@ -123,6 +128,12 @@ function ZoneMapWindow.create(parent: Instance, api: Api): Handle
 			if corner then
 				corner.CornerRadius = UDim.new(1, 0)
 			end
+			local stroke = StudsUiKit.addOutline(node, if z.here then 4 else 3)
+			if z.here then
+				stroke.Color = StudsUiKit.PALETTE.ACCENT_GOLD
+			end
+			StudsUiKit.applyButtonGloss(node, 0.72)
+			StudsUiKit.attachMotion(node)
 			local label = WindowKit.label(
 				node,
 				if z.here then "★ " .. z.name else z.name,

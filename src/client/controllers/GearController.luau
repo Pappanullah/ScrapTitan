@@ -34,8 +34,14 @@ function GearController.init(): ()
 	local body = shell.body
 	local stockH = UiTheme.phoneSize(40, 34)
 
-	local stock = WindowKit.label(body, "", UiTheme.phoneSize(20, 16), 0, stockH)
-	stock.Size = UDim2.new(1, 0, 0, stockH)
+	local stockBar = WindowKit.box(body, StudsUiKit.PALETTE.BG_PANEL)
+	stockBar.Name = "StockBar"
+	stockBar.Size = UDim2.new(1, 0, 0, stockH)
+	stockBar.ZIndex = 34
+	WindowKit.outline(stockBar)
+	local stock = WindowKit.label(stockBar, "", UiTheme.phoneSize(20, 16), 0, stockH)
+	stock.Position = UDim2.fromOffset(10, 0)
+	stock.Size = UDim2.new(1, -20, 1, 0)
 	stock.TextScaled = true
 	local stockLimit = Instance.new("UITextSizeConstraint")
 	stockLimit.MaxTextSize = UiTheme.phoneSize(20, 17)
@@ -56,6 +62,14 @@ function GearController.init(): ()
 	layout.SortOrder = Enum.SortOrder.LayoutOrder
 	layout.Parent = list
 
+	local GEAR_ICONS: { [string]: string } = {
+		blade = "icon_cutter_t3",
+		gloves = "icon_cutter_t2",
+		armor = "icon_shield",
+		boots = "icon_boost_speed",
+		bag = "icon_backpack",
+		magnet = "icon_magnet",
+	}
 	local rowH = UiTheme.phoneSize(70, 62)
 	local rows: { [string]: { title: TextLabel, detail: TextLabel, button: TextButton } } = {}
 	for index, piece in GearConfig.PIECES do
@@ -64,10 +78,23 @@ function GearController.init(): ()
 		row.LayoutOrder = index
 		row.Size = UDim2.new(1, -12, 0, rowH)
 		WindowKit.outline(row)
+		local badge = WindowKit.box(row, StudsUiKit.PALETTE.BG_PANEL)
+		badge.AnchorPoint = Vector2.new(0, 0.5)
+		badge.Position = UDim2.new(0, 8, 0.5, 0)
+		badge.Size = UDim2.fromOffset(40, 40)
+		badge.ZIndex = 35
+		WindowKit.outline(badge)
+		StudsUiKit.createIcon(
+			badge,
+			GEAR_ICONS[piece.id] or "icon_gear",
+			UDim2.fromOffset(32, 32),
+			UDim2.fromOffset(4, 4),
+			36
+		)
 		local function text(y: number, color: Color3): TextLabel
 			local label = WindowKit.label(row, "", 16, 0, 0)
-			label.Position = UDim2.new(0, 10, y, 2)
-			label.Size = UDim2.new(1, -(UiTheme.phoneSize(230, 190) + 16), 0.5, -4)
+			label.Position = UDim2.new(0, 56, y, 2)
+			label.Size = UDim2.new(1, -(UiTheme.phoneSize(230, 190) + 64), 0.5, -4)
 			label.TextXAlignment = Enum.TextXAlignment.Left
 			label.TextColor3 = color
 			label.TextScaled = true
@@ -83,6 +110,8 @@ function GearController.init(): ()
 		button.Position = UDim2.new(1, -8, 0.5, 0)
 		button.Size = UDim2.fromOffset(UiTheme.phoneSize(224, 184), rowH - 12)
 		button.TextScaled = true
+		StudsUiKit.applyButtonGloss(button, 0.7)
+		StudsUiKit.attachMotion(button)
 		local limit = Instance.new("UITextSizeConstraint")
 		limit.MaxTextSize = UiTheme.phoneSize(18, 16)
 		limit.Parent = button

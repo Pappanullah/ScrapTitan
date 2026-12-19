@@ -14,8 +14,8 @@ local Remotes = require(Shared:WaitForChild("network"):WaitForChild("Remotes"))
 
 local ui = script.Parent.Parent
 local UiTheme = require(ui:WaitForChild("UiTheme"))
-local ShopIcons = require(script.Parent:WaitForChild("ShopIcons"))
 local WindowKit = require(script.Parent:WaitForChild("WindowKit"))
+local StudsUiKit = require(script.Parent:WaitForChild("StudsUiKit"))
 
 local StarterPackWindow = {}
 
@@ -39,8 +39,16 @@ function StarterPackWindow.init(
 	local picture = WindowKit.box(body, UiTheme.COLORS.BG_CARD)
 	picture.Position = UDim2.new(0.5, -70, 0, 4)
 	picture.Size = UDim2.fromOffset(140, 92)
+	picture.ClipsDescendants = true
 	WindowKit.outline(picture)
-	ShopIcons.draw(picture, "Tyc_Passive", 14)
+	StudsUiKit.createSunburst(picture, StudsUiKit.PALETTE.ACCENT_GOLD, 0.25, 34)
+	StudsUiKit.createIcon(
+		picture,
+		"icon_gift_box",
+		UDim2.fromOffset(72, 72),
+		UDim2.new(0.5, -36, 0.5, -36),
+		36
+	)
 
 	local amount =
 		WindowKit.label(body, "+$" .. tostring(Monetization.STARTER_PACK_CASH), 46, 100, 52)
@@ -52,6 +60,8 @@ function StarterPackWindow.init(
 	buy.Position = UDim2.new(0, 20, 1, -66)
 	buy.Size = UDim2.new(1, -40, 0, 60)
 	buy.TextSize = 28
+	StudsUiKit.applyButtonGloss(buy, 0.65)
+	StudsUiKit.attachMotion(buy)
 	if product.id > 0 then
 		buy.Text = tostring(product.priceRobux) .. " Robux"
 		-- der echte Preis kann je nach Land anders sein als der in der Konfiguration
@@ -80,6 +90,8 @@ function StarterPackWindow.init(
 		then UDim2.fromOffset(10, 200)
 		else UDim2.new(0, 10, 1, -122)
 	chip.Visible = false
+	StudsUiKit.applyButtonGloss(chip, 0.68)
+	StudsUiKit.attachMotion(chip)
 
 	chip.Activated:Connect(function()
 		openWindow("None") -- schliesst alle anderen Fenster

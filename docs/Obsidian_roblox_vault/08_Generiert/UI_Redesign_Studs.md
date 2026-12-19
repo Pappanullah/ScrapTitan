@@ -19,3 +19,12 @@ Das neue UI-System orientiert sich an der **Studs UI Style Bible** (`docs/ui_red
 - **SkillWindow (`SkillWindow.luau`):** `JETZT → NÄCHSTER`-Vergleichskarten im `NEUSTART`-Reiter mit Sunburst und Gloss-Buttons.
 - **QuestWindow (`QuestWindow.luau`):** Sunburst-Header auf Tages-, Wochen- und Goldschrauben-Karten + Gloss-Buttons.
 - **Translations (`Translations.luau`):** `Rost-Krake` → `Rust Kraken` und Hangar-Hype-Pattern ergänzt.
+
+## Pass 3 — Sekundär-Modals
+- **ZoneMapWindow (`ZoneMapWindow.luau`):** Studs-Ozean-Backdrop, umrandete Gloss-Inselknoten mit goldenem Ring für den aktuellen Standort und Motion-Buttons.
+- **Werkstatt (`GearController.luau`):** Material-Leiste im Studs-Panel, `40×40` Asphalt-Icon-Badges pro Ausrüstungsteil und Gloss/Motion-Upgrade-Buttons.
+- **Begleiter / Gegner / Erfolge (`CollectionController.luau`):** Farbige Pet-Badges (`icon_pets`), Boss-/Gegner-Badges (`icon_boss_kraken` / `icon_combo_flame`), Erfolgs-Header (`icon_leaderboard`) und Gloss/Motion-Buttons.
+- **Optionen (`SettingsWindow.luau`):** Studs-Backdrop auf allen Einstellungs-Zeilen und Gloss/Motion-Sprachbutton.
+- **Starterpaket (`StarterPackWindow.luau`):** Goldener Sunburst + `icon_gift_box` statt prozeduralem Icon + Gloss/Motion-Buttons.
+- **Stil (`StyleWindow.luau`):** Sunburst-Swatches mit Outline auf Dock-Skins und Gloss/Motion-Buttons auf Skins & Titeln.
+
