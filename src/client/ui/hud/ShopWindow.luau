@@ -177,11 +177,48 @@ function ShopWindow.create(parent: Instance)
 		local active = scale :: UIScale
 		active.Scale = 1.08
 		TweenService:Create(active, TweenInfo.new(0.3, Enum.EasingStyle.Back), { Scale = 1 }):Play()
+		local sg = parent:FindFirstAncestorOfClass("ScreenGui")
+		if sg then
+			StudsUiKit.playCoinBurst(sg, UDim2.fromScale(0.5, 0.55), UDim2.fromOffset(100, 96), 6)
+		end
+	end
+
+	-- "TIPP" Ribbon fuer das guenstigste kaufbare Upgrade
+	local tipBadges: { [string]: ImageLabel } = {}
+	for _, spec in ipairs(CARDS) do
+		local c = cards[spec.id]
+		local ribbon = StudsUiKit.createIcon(
+			c.root,
+			"tex_badge_ribbon_hot",
+			UDim2.fromOffset(58, 26),
+			UDim2.new(1, -60, 0, -8),
+			40
+		)
+		ribbon.Rotation = 8
+		ribbon.Visible = false
+		local rl = WindowKit.label(ribbon, "TIPP", 11, 0, 26)
+		rl.ZIndex = 41
+		tipBadges[spec.id] = ribbon
 	end
 
 	local function render(): ()
 		local state = latest
+		local bestId: string? = nil
+		local bestCost = math.huge
+		if state then
+			for _, spec in ipairs(CARDS) do
+				local lvl = state.upgrades[spec.id] or 1
+				local cost = Upgrades.getNextCost(spec.id, lvl)
+				if cost and state.cash >= cost and cost < bestCost then
+					bestCost = cost
+					bestId = spec.id
+				end
+			end
+		end
 		for _, spec in ipairs(CARDS) do
+			if tipBadges[spec.id] then
+				tipBadges[spec.id].Visible = spec.id == bestId
+			end
 			local card = cards[spec.id]
 			local lvl = if state then (state.upgrades[spec.id] or 1) else 1
 			local now = Upgrades.getValue(spec.id, lvl)

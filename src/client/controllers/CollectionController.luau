@@ -111,7 +111,7 @@ function CollectionController.init(): ()
 	local state: State? = nil
 	local painters: { () -> () } = {}
 
-	-- Begleiter (8 individuelle Paket-6-Icons + Beste ausruesten Button)
+	-- 2-Spalten-Pet-Studio (Referenz: mockup_03_pets_drones)
 	local PET_ICONS: { [string]: string } = {
 		Zahni = "icon_pet_zahni",
 		Packo = "icon_pet_packo",
@@ -122,12 +122,20 @@ function CollectionController.init(): ()
 		Schildi = "icon_pet_schildi",
 		Goldi = "icon_pet_goldi",
 	}
+	local MAT_ICON_MAP: { [string]: string } = {
+		gear = "icon_mat_gear",
+		sand = "icon_mat_sand",
+		moor = "icon_mat_bog",
+		boss = "icon_mat_boss_shard",
+	}
+	local selectedPetId: string = PetConfig.LIST[1].id
+
 	local bestBtn = WindowKit.button(pages[1], "Beste ausrüsten", COLORS.ACCENT_SUCCESS)
 	bestBtn.Name = "EquipBestPetBtn"
 	bestBtn.AnchorPoint = Vector2.new(1, 0)
 	bestBtn.Position = UDim2.new(1, -6, 0, 56)
-	bestBtn.Size = UDim2.fromOffset(UiTheme.phoneSize(188, 150), 36)
-	bestBtn.TextSize = UiTheme.phoneSize(16, 14)
+	bestBtn.Size = UDim2.fromOffset(UiTheme.phoneSize(188, 150), 34)
+	bestBtn.TextSize = UiTheme.phoneSize(15, 13)
 	bestBtn.ZIndex = 38
 	StudsUiKit.applyButtonGloss(bestBtn, 0.65)
 	StudsUiKit.attachMotion(bestBtn)
@@ -148,93 +156,218 @@ function CollectionController.init(): ()
 			end
 		end
 		if bestId then
+			selectedPetId = bestId
 			Remotes.get("PetAction"):FireServer("equip", bestId)
 		end
 	end)
 
-	local petList = _list(pages[1])
-	petList.Position = UDim2.fromOffset(0, 96)
-	petList.Size = UDim2.new(1, 0, 1, -96)
-	local rowH = UiTheme.phoneSize(70, 62)
-	local width = UiTheme.phoneSize(150, 118)
-	for index, def in PetConfig.LIST do
-		local row, title, detail = _row(petList, index, rowH, width * 2 + 8, 56)
-		local badge = WindowKit.box(row, def.color)
-		badge.AnchorPoint = Vector2.new(0, 0.5)
-		badge.Position = UDim2.new(0, 8, 0.5, 0)
-		badge.Size = UDim2.fromOffset(42, 42)
-		badge.ZIndex = 35
-		WindowKit.outline(badge)
-		StudsUiKit.createIcon(
-			badge,
-			PET_ICONS[def.id] or "icon_pets",
-			UDim2.fromOffset(36, 36),
-			UDim2.fromOffset(3, 3),
-			36
-		)
-		local activeStamp = StudsUiKit.createCheckmark(
-			badge,
-			UDim2.fromOffset(18, 18),
-			UDim2.new(1, -12, 0, -4),
-			38
-		)
-		activeStamp.Visible = false
-		local function action(x: number, name: string): TextButton
-			local button = WindowKit.button(row, "", COLORS.ACCENT_SUCCESS)
-			button.Name = name .. "_" .. def.id
-			button.Position = UDim2.new(1, x, 0, 6)
-			button.Size = UDim2.new(0, width, 1, -12)
-			button.TextSize = UiTheme.phoneSize(18, 15)
-			StudsUiKit.applyButtonGloss(button, 0.7)
-			StudsUiKit.attachMotion(button)
-			button.Activated:Connect(function()
-				if button.Active then
-					Remotes.get("PetAction"):FireServer(name, def.id)
-				end
-			end)
-			return button
+	-- Linkes Grid (8 Begleiter als kompakte Kacheln)
+	local petGrid = Instance.new("ScrollingFrame")
+	petGrid.Name = "PetGrid"
+	petGrid.Position = UDim2.fromOffset(0, 96)
+	petGrid.Size = UDim2.new(0.56, -6, 1, -96)
+	petGrid.BackgroundTransparency = 1
+	petGrid.BorderSizePixel = 0
+	petGrid.CanvasSize = UDim2.new()
+	petGrid.AutomaticCanvasSize = Enum.AutomaticSize.Y
+	petGrid.ScrollBarThickness = 6
+	petGrid.ZIndex = 34
+	petGrid.Parent = pages[1]
+	local pLayout = Instance.new("UIGridLayout")
+	pLayout.CellSize = UDim2.new(0.25, -8, 0, UiTheme.phoneSize(96, 82))
+	pLayout.CellPadding = UDim2.fromOffset(8, 8)
+	pLayout.SortOrder = Enum.SortOrder.LayoutOrder
+	pLayout.Parent = petGrid
+	local pPad = Instance.new("UIPadding")
+	pPad.PaddingLeft = UDim.new(0, 4)
+	pPad.PaddingTop = UDim.new(0, 4)
+	pPad.Parent = petGrid
+
+	-- Rechte Detail-Vorschau-Karte
+	local preview = WindowKit.box(pages[1], StudsUiKit.PALETTE.BG_CARD)
+	preview.Name = "PetPreviewCard"
+	preview.Position = UDim2.new(0.56, 6, 0, 96)
+	preview.Size = UDim2.new(0.44, -10, 1, -96)
+	preview.ZIndex = 34
+	WindowKit.outline(preview)
+
+	local pvHead = WindowKit.box(preview, COLORS.ACCENT_GOLD)
+	pvHead.Position = UDim2.fromOffset(8, 8)
+	pvHead.Size = UDim2.new(1, -16, 0, UiTheme.phoneSize(116, 86))
+	pvHead.ClipsDescendants = true
+	pvHead.ZIndex = 35
+	WindowKit.outline(pvHead)
+	local pvBurst = StudsUiKit.createSunburst(pvHead, Color3.new(1, 1, 1), 0.3, 35)
+	local pvIcon = StudsUiKit.createIcon(
+		pvHead,
+		PET_ICONS[selectedPetId] or "icon_pets",
+		UDim2.fromOffset(UiTheme.phoneSize(86, 66), UiTheme.phoneSize(86, 66)),
+		nil,
+		37
+	)
+	pvIcon.AnchorPoint = Vector2.new(0.5, 0.5)
+	pvIcon.Position = UDim2.fromScale(0.5, 0.5)
+
+	local pvName =
+		WindowKit.label(preview, "", UiTheme.phoneSize(22, 18), UiTheme.phoneSize(128, 96), 26)
+	pvName.ZIndex = 36
+	local pvStat =
+		WindowKit.label(preview, "", UiTheme.phoneSize(16, 14), UiTheme.phoneSize(156, 120), 22)
+	pvStat.TextColor3 = StudsUiKit.PALETTE.TEXT_DIM
+	pvStat.ZIndex = 36
+
+	local pvMatRow = Instance.new("Frame")
+	pvMatRow.BackgroundTransparency = 1
+	pvMatRow.Position = UDim2.fromOffset(10, UiTheme.phoneSize(184, 144))
+	pvMatRow.Size = UDim2.new(1, -20, 0, 28)
+	pvMatRow.ZIndex = 36
+	pvMatRow.Parent = preview
+	local pvMatIcon = StudsUiKit.createIcon(
+		pvMatRow,
+		"icon_mat_gear",
+		UDim2.fromOffset(24, 24),
+		UDim2.new(0.5, -56, 0.5, -12),
+		37
+	)
+	local pvMatLbl = WindowKit.label(pvMatRow, "", 14, 0, 28)
+	pvMatLbl.Position = UDim2.new(0.5, -26, 0, 0)
+	pvMatLbl.Size = UDim2.new(0.5, 22, 1, 0)
+	pvMatLbl.TextXAlignment = Enum.TextXAlignment.Left
+	pvMatLbl.ZIndex = 37
+
+	local pvEquip = WindowKit.button(preview, "", COLORS.ACCENT_CYAN)
+	pvEquip.Name = "PreviewEquipBtn"
+	pvEquip.Position = UDim2.new(0, 8, 1, -54)
+	pvEquip.Size = UDim2.new(0.5, -12, 0, 46)
+	pvEquip.TextSize = UiTheme.phoneSize(16, 14)
+	pvEquip.ZIndex = 37
+	StudsUiKit.applyButtonGloss(pvEquip, 0.7)
+	StudsUiKit.attachMotion(pvEquip)
+	pvEquip.Activated:Connect(function()
+		if pvEquip.Active then
+			Remotes.get("PetAction"):FireServer("equip", selectedPetId)
 		end
-		local equip = action(-(width * 2 + 8), "equip")
-		local feed = action(-width - 4, "feed")
-		table.insert(painters, function()
-			local s = state
-			local level = s and s.pets[def.id] or 0
-			local per = if def.percent
-				then string.format("+%d%% %s", math.round(def.perLevel * 100), def.label)
-				else string.format("+%g %s", def.perLevel, def.label)
-			title.Text = if level > 0
-				then string.format("%s  Stufe %d", def.name, level)
-				else def.name
-			title.TextColor3 = def.color
-			local price, material, amount = PetConfig.cost(def, level)
-			detail.Text = if price
-				then string.format(
-					"%s je Stufe - %d %s",
-					per,
-					amount,
-					MATERIAL_NAMES[material] or material
+	end)
+
+	local pvFeed = WindowKit.button(preview, "", COLORS.ACCENT_SUCCESS)
+	pvFeed.Name = "PreviewFeedBtn"
+	pvFeed.Position = UDim2.new(0.5, 4, 1, -54)
+	pvFeed.Size = UDim2.new(0.5, -12, 0, 46)
+	pvFeed.TextSize = UiTheme.phoneSize(16, 14)
+	pvFeed.ZIndex = 37
+	StudsUiKit.applyButtonGloss(pvFeed, 0.7)
+	StudsUiKit.attachMotion(pvFeed)
+	pvFeed.Activated:Connect(function()
+		if pvFeed.Active then
+			Remotes.get("PetAction"):FireServer("feed", selectedPetId)
+		end
+	end)
+
+	local tileStrokes: { [string]: UIStroke } = {}
+	local tileLevels: { [string]: TextLabel } = {}
+	local tileStamps: { [string]: ImageLabel } = {}
+
+	local function refreshPreview(): ()
+		local def = PetConfig.BY_ID[selectedPetId] or PetConfig.LIST[1]
+		local s = state
+		local level = s and s.pets[def.id] or 0
+		pvHead.BackgroundColor3 = def.color
+		pvBurst.ImageColor3 = def.color:Lerp(Color3.new(1, 1, 1), 0.5)
+		pvIcon.Image = require(Shared:WaitForChild("config"):WaitForChild("AsphaltUiAssets")).get(
+			PET_ICONS[def.id] or "icon_pets"
+		)
+		pvName.Text = if level > 0 then string.format("%s · Lv.%d", def.name, level) else def.name
+		pvName.TextColor3 = def.color
+		local per = if def.percent
+			then string.format("+%d%% %s", math.round(def.perLevel * 100), def.label)
+			else string.format("+%g %s", def.perLevel, def.label)
+		pvStat.Text = per .. " / Lv"
+		local price, material, amount = PetConfig.cost(def, level)
+		if price then
+			pvMatRow.Visible = true
+			pvMatIcon.Image =
+				require(Shared:WaitForChild("config"):WaitForChild("AsphaltUiAssets")).get(
+					MAT_ICON_MAP[material] or "icon_mat_gear"
 				)
-				else per .. " je Stufe"
-			equip.Visible = level > 0
-			equip.Active = level > 0
-			local isActive = s ~= nil and s.active == def.id
-			activeStamp.Visible = isActive
-			equip.Text = if isActive then "Dabei" else "Mitnehmen"
-			equip.BackgroundColor3 = if isActive then COLORS.BG_ELEVATED else COLORS.ACCENT_CYAN
-			local locked = level == 0 and (not s or s.titans < def.needTitans)
-			local can = s ~= nil
-				and price ~= nil
-				and not locked
-				and s.cash >= price
-				and (s.materials[material] or 0) >= amount
-			feed.Active = price ~= nil and not locked
-			feed.BackgroundColor3 = if can then COLORS.ACCENT_SUCCESS else COLORS.BG_ELEVATED
-			feed.Text = if not price
-				then "MAX"
-				elseif locked then string.format("ab %d Titanen", def.needTitans)
-				else (if level == 0 then "Holen $" else "Futter $") .. WindowKit.money(price)
+			pvMatLbl.Text = string.format("%d %s", amount, MATERIAL_NAMES[material] or material)
+		else
+			pvMatRow.Visible = false
+		end
+		local isActive = s ~= nil and s.active == def.id
+		pvEquip.Visible = level > 0
+		pvEquip.Active = level > 0
+		pvEquip.Text = if isActive then "Dabei" else "Mitnehmen"
+		pvEquip.BackgroundColor3 = if isActive then COLORS.BG_ELEVATED else COLORS.ACCENT_CYAN
+		local locked = level == 0 and (not s or s.titans < def.needTitans)
+		local can = s ~= nil
+			and price ~= nil
+			and not locked
+			and s.cash >= price
+			and (s.materials[material] or 0) >= amount
+		pvFeed.Active = price ~= nil and not locked
+		pvFeed.BackgroundColor3 = if can then COLORS.ACCENT_SUCCESS else COLORS.BG_ELEVATED
+		pvFeed.Text = if not price
+			then "MAX"
+			elseif locked then string.format("ab %d Titanen", def.needTitans)
+			else (if level == 0 then "Holen $" else "Futter $") .. WindowKit.money(price)
+
+		for id, st in tileStrokes do
+			st.Color = if id == selectedPetId
+				then StudsUiKit.PALETTE.ACCENT_GOLD
+				else StudsUiKit.PALETTE.OUTLINE
+			st.Thickness = if id == selectedPetId then 3.5 else 2.5
+		end
+	end
+
+	for index, def in ipairs(PetConfig.LIST) do
+		local tile = Instance.new("TextButton")
+		tile.Name = "PetTile_" .. def.id
+		tile.LayoutOrder = index
+		tile.AutoButtonColor = false
+		tile.BackgroundColor3 = def.color
+		tile.BorderSizePixel = 0
+		tile.Text = ""
+		tile.ClipsDescendants = true
+		tile.ZIndex = 35
+		tile.Parent = petGrid
+		Instance.new("UICorner", tile).CornerRadius = UDim.new(0, 12)
+		local stroke = StudsUiKit.addOutline(tile, 2.5)
+		tileStrokes[def.id] = stroke
+		StudsUiKit.createSunburst(tile, def.color:Lerp(Color3.new(1, 1, 1), 0.4), 0.38, 35)
+		StudsUiKit.createIcon(
+			tile,
+			PET_ICONS[def.id] or "icon_pets",
+			UDim2.fromOffset(56, 56),
+			UDim2.new(0.5, -28, 0, 8),
+			37
+		)
+		local lvlLbl = WindowKit.label(tile, "Lv.0", 13, 0, 20)
+		lvlLbl.AnchorPoint = Vector2.new(0.5, 1)
+		lvlLbl.Position = UDim2.new(0.5, 0, 1, -4)
+		lvlLbl.Size = UDim2.new(1, -6, 0, 20)
+		lvlLbl.TextStrokeTransparency = 0.1
+		lvlLbl.ZIndex = 38
+		tileLevels[def.id] = lvlLbl
+		local stamp =
+			StudsUiKit.createCheckmark(tile, UDim2.fromOffset(22, 22), UDim2.new(1, -24, 0, 2), 39)
+		stamp.Visible = false
+		tileStamps[def.id] = stamp
+		StudsUiKit.attachMotion(tile)
+		tile.Activated:Connect(function()
+			selectedPetId = def.id
+			refreshPreview()
 		end)
 	end
+
+	table.insert(painters, function()
+		local s = state
+		for _, def in ipairs(PetConfig.LIST) do
+			local level = s and s.pets[def.id] or 0
+			tileLevels[def.id].Text = if level > 0 then ("Lv." .. tostring(level)) else def.name
+			tileStamps[def.id].Visible = s ~= nil and s.active == def.id
+		end
+		refreshPreview()
+	end)
 
 	-- Gegner-Buch
 	local bookList = _list(pages[2])

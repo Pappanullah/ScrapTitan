@@ -17,3 +17,9 @@ Headless in Blender 5.3 erstellt, via `tools/sync_fbx_assets.ps1` hochgeladen (`
 2. **Alle 5 Säure-Sumpf-Gegner (`AcidSwamp` 5/5 als echte 3D-Modelle!):** `SludgeCrawler`, `AcidSpitter`, `BogLurker`, `ToxicBloom`, `MudThief` (automatisch über `EnemyService.luau`).
 3. **Säure-Sumpf-Wahrzeichen (`ZoneTravelService.luau`):** `LAND_sumpf` (58-Stud blubbernder Säure-Kessel mit Pumpenturm und Beacon).
 
+## Wave 3 — 10 neue Modelle (`198/198` Assets in `ReplicatedStorage.Assets`)
+Headless in Blender 5.3 erstellt, via `tools/sync_fbx_assets.ps1` hochgeladen (`0 €`), in `AssetRegistry.luau` registriert und live verdrahtet (`skipPbrAutoMap = true`):
+- **`IceFactory`:** `FrostDrone`, `IcicleTurret`, `SkidBot`, `SnowGolem`, `LAND_eis` (58-Stud Eis-Zahnrad-Turbine mit Kristall-Säulen).
+- **`LavaForge`:** `EmberImp`, `LavaSlug`, `AnvilBrute`, `SparkSwarm`, `LAND_lava` (58-Stud Schmelz-Amboss-Turm mit Magma-Kaskade).
+
+

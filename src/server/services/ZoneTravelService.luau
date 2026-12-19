@@ -471,6 +471,32 @@ function ZoneTravelService.init(): ()
 					maxExtent = 58,
 				}
 			)
+		elseif entry.zoneId == "IceFactory" and AssetRegistry.has("LAND_eis") then
+			AssetRegistry.cloneVisual(
+				"LAND_eis",
+				CFrame.new(layout.center + Vector3.new(0, 0.75, -52)),
+				folder,
+				{
+					anchored = true,
+					canCollide = true,
+					alignBottom = true,
+					skipPbrAutoMap = true,
+					maxExtent = 58,
+				}
+			)
+		elseif entry.zoneId == "LavaForge" and AssetRegistry.has("LAND_lava") then
+			AssetRegistry.cloneVisual(
+				"LAND_lava",
+				CFrame.new(layout.center + Vector3.new(0, 0.75, -52)),
+				folder,
+				{
+					anchored = true,
+					canCollide = true,
+					alignBottom = true,
+					skipPbrAutoMap = true,
+					maxExtent = 58,
+				}
+			)
 		end
 		local label = PAD_LABEL[entry.zoneId]
 		_pad(folder, layout.homePad, label, def.accent, function(player: Player)

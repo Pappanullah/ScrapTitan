@@ -61,10 +61,17 @@ function GearController.init(): ()
 			UDim2.new(0, 10, 0.5, -13),
 			36
 		)
-		local ml = WindowKit.label(slot, "0", UiTheme.phoneSize(18, 15), 0, stockH)
-		ml.Position = UDim2.fromOffset(40, 0)
-		ml.Size = UDim2.new(1, -44, 1, 0)
+		local ml = WindowKit.label(slot, "0", UiTheme.phoneSize(15, 13), 0, stockH)
+		ml.Position = UDim2.fromOffset(38, 0)
+		ml.Size = UDim2.new(1, -42, 1, 0)
 		ml.TextXAlignment = Enum.TextXAlignment.Left
+		ml.TextWrapped = false
+		ml.TextTruncate = Enum.TextTruncate.AtEnd
+		ml.TextScaled = true
+		local mlLimit = Instance.new("UITextSizeConstraint")
+		mlLimit.MaxTextSize = UiTheme.phoneSize(15, 13)
+		mlLimit.MinTextSize = 11
+		mlLimit.Parent = ml
 		ml.ZIndex = 36
 		matLabels[material.id] = ml
 	end

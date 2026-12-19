@@ -680,6 +680,7 @@ local function _buildMenus(screenGui: ScreenGui, openWindow: (string) -> ()): ()
 	}
 	local slotW = 78
 	local totalW = #dockItems * slotW
+	local dockSlots: { [string]: TextButton } = {}
 	for i, dItem in ipairs(dockItems) do
 		local slot = Instance.new("TextButton")
 		slot.Name = "Dock_" .. dItem.id
@@ -691,7 +692,8 @@ local function _buildMenus(screenGui: ScreenGui, openWindow: (string) -> ()): ()
 		slot.ZIndex = 14
 		slot.Parent = dock
 		Instance.new("UICorner", slot).CornerRadius = UDim.new(0, 12)
-		StudsUiKit.addOutline(slot, 2.5)
+		local slotStroke = StudsUiKit.addOutline(slot, 2.5)
+		dockSlots[dItem.id] = slot
 		local ic = StudsUiKit.createIcon(slot, dItem.icon, UDim2.fromOffset(48, 48), nil, 15)
 		ic.AnchorPoint = Vector2.new(0.5, 0)
 		ic.Position = UDim2.new(0.5, 0, 0, -4)
@@ -712,6 +714,16 @@ local function _buildMenus(screenGui: ScreenGui, openWindow: (string) -> ()): ()
 		StudsUiKit.attachMotion(slot, { popY = -8 })
 		slot.Activated:Connect(function()
 			more.setVisible(false)
+			for otherId, otherSlot in dockSlots do
+				local st = otherSlot:FindFirstChildOfClass("UIStroke")
+				if st then
+					st.Color = if otherId == dItem.id
+						then dItem.color
+						else StudsUiKit.PALETTE.OUTLINE
+					st.Thickness = if otherId == dItem.id then 3.5 else 2.5
+				end
+			end
+			slotStroke.Color = dItem.color
 			if dItem.id == "Shop" then
 				openShop()
 			else

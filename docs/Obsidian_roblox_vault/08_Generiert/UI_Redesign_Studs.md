@@ -43,5 +43,13 @@ Fertig exportiert in exakten Roblox-Creator-Hub-Maßen (0 Text, 0 Wasserzeichen,
 - **StudsUiKit Motion-Engine:** `applyBarStripes`, `createCheckmark`, `playCoinBurst` (gepoolt `<= 12`, `ReducedMotion`-sicher).
 - **Modal-Feinschliff:** `ZoneMapWindow` (Verbindungslinien + `icon_status_lock`), `SkillWindow` (2-Spalten `Behältst du` / `Wird zurückgesetzt` + Stripes), `DailyWindow` (Coin-Burst + Stripes), `BoostPage` (Sunburst + echte Boost-Icons).
 
+## Etappe 2 — Paket 6B/7B (`76/76` UI-Assets), Playtime-Modal & 2-Spalten-Pet-Studio
+- **14 neue Icons (`76/76` in `AsphaltUiAssets.luau`):** 10 Zonen-Embleme (`icon_zone_harbor` .. `icon_zone_secret`) + 4 Combat-/Event-Icons (`icon_skull_boss`, `icon_bounty_target`, `icon_coop_squad`, `icon_trophy_cup`).
+- **Playtime-Rewards-Modal (`PlaytimeRewardsWindow.luau` + `PlaytimeGiftHud.luau`):** Klickbare `Bonus`-Pill mit `tex_radial_ring` öffnet 8 Zeitstufen im 4×2-Grid.
+- **2-Spalten-Pet-Studio (`CollectionController.luau`):** Links 2×4-Grid mit allen 8 `icon_pet_*`, rechts Detail-Vorschau-Karte mit Sunburst, Material-Icon und Gloss-Buttons.
+- **10-Zonen-Karte (`ZoneMapWindow.luau`):** Überlappungsfreie feste Kartenpositionen, alle 10 Zonen-Icons, Multiplikator-Chips (`1.0×`..`10×`) und Verbindungslinien.
+- **Boss-HP-Bar (`MainHud.luau`), Shop (`ShopWindow.luau`), Skills (`SkillWindow.luau`), Dock (`StartHud.luau`):** `icon_boss_kraken`, `tex_bar_stripes`, Phasen-Ticks (`25/50/75%`), `TIPP`-Ribbon + Coin-Burst, Tier-Verbindungspfeile, Active-Dock-Highlight.
+
+
 
 

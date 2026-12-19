@@ -15,6 +15,10 @@
                               "sha256":  "1a3203288a87ab2f86277b40fc91414458b75fa752f05827a0c907268dd705c2",
                               "assetId":  "83665197542981"
                           },
+    "AnvilBrute":  {
+                       "sha256":  "4ca9bcc44e7cf9d8889907d6f3df736bee002b0d2a1dc0f919d401b55276a135",
+                       "assetId":  "80164532557800"
+                   },
     "ApexBossRushGate":  {
                              "sha256":  "f9030ae5a18374b6e52c526c4d6f6aee77d2a2078df40d8c75bb1effe5586aa6",
                              "assetId":  "86663459929305"
@@ -155,10 +159,18 @@
                          "sha256":  "9acd8f169b28290a8784d1ad0f2cdc9c906eca38376a7c60aa3f359e6bc0f9d3",
                          "assetId":  "90584805098835"
                      },
+    "EmberImp":  {
+                     "sha256":  "0795bd2bf282d0a95920833310d2e32350b7141239ec944e9cb76886b1220090",
+                     "assetId":  "101300591976956"
+                 },
     "Flitz":  {
                   "sha256":  "34f8d661437da40a1bc88de74f7870ffa38d51618cde9f9b7adc4f141ce5d169",
                   "assetId":  "123638003801704"
               },
+    "FrostDrone":  {
+                       "sha256":  "f8060e092f37f63bfa89f831428e6c2db28508b43a1a66f002aa49e849614696",
+                       "assetId":  "126455081579793"
+                   },
     "FusionDroneCorePod":  {
                                "sha256":  "0a559f6116ea3019f01c8a36bef7a0e8e19d21be21e116cf469e61efa1039df7",
                                "assetId":  "82268160560424"
@@ -199,6 +211,10 @@
                                  "sha256":  "9bbae164fa0cb989f0b547e22db4e500fafcda4ba5cd61bad101be89c16d080a",
                                  "assetId":  "108392893680311"
                              },
+    "IcicleTurret":  {
+                         "sha256":  "89d5af915a347e62af9ff49bd88198f0a66cee22fd2e0fa57fefa007c2332bac",
+                         "assetId":  "83428104933690"
+                     },
     "IndustrialFan":  {
                           "sha256":  "2dbfcfa29e620ace5b5df28ec40bac193760279ab7997e749733102d56f48ff6",
                           "assetId":  "74463483734570"
@@ -211,6 +227,14 @@
                    "sha256":  "ee85fd05a12e48c9282890c409476196391de20742ec5e5d3e98fc5898f94d27",
                    "assetId":  "139269710206213"
                },
+    "LAND_eis":  {
+                     "sha256":  "a6fe46b9da908675863ae218a6a3403d9821d906bdcc62b7fec764228b1a13c8",
+                     "assetId":  "115584241581456"
+                 },
+    "LAND_lava":  {
+                      "sha256":  "ca3048dc2545406fc49791fc0e8f4248c7f1e2df9442d9a52739b6a80ded5bbc",
+                      "assetId":  "79285409381139"
+                  },
     "LAND_sumpf":  {
                        "sha256":  "1e940b9313e971a2ec6ab64f2bb0e7bd495571da777f09729f2d56462adf037c",
                        "assetId":  "97459362488394"
@@ -219,6 +243,10 @@
                         "sha256":  "5a7e8089d677069a02fc97d61415bf0a9aca4beb8c02664d58ee49684169beac",
                         "assetId":  "74977161814022"
                     },
+    "LavaSlug":  {
+                     "sha256":  "b7ed371611149fb31025d69754628f74fe1a4087abdf75e793ac09ebfc515a59",
+                     "assetId":  "134360131171999"
+                 },
     "MudThief":  {
                      "sha256":  "1c383ce271a218cfe754c05282af00ac7622333d9f344992923b3657a3a9aee0",
                      "assetId":  "119679913793739"
@@ -375,6 +403,10 @@
                                   "sha256":  "5f54d60030c072971ba6af454ce44db09786b1ae425f8c11996c997924169d2d",
                                   "assetId":  "96312506396143"
                               },
+    "SkidBot":  {
+                    "sha256":  "88d6a73944f94f90cdbdd1e1a36e32859aa36089012307a89340784aad34a0c3",
+                    "assetId":  "112411528358791"
+                },
     "SludgeCrawler":  {
                           "sha256":  "2e5bcbe43a4fbc5b9c459f117635d00ea6cab736110742c07ec276355da22ec8",
                           "assetId":  "83016507277344"
@@ -383,6 +415,14 @@
                             "sha256":  "20648f9204278b99de37b291c1e024ad9654f4d37b76970405f97467fe25dce9",
                             "assetId":  "129800172351142"
                         },
+    "SnowGolem":  {
+                      "sha256":  "65f5072aba9fccd10ce03dd5d083be65c0f2d101dddd2d372984087b4a36c0e0",
+                      "assetId":  "76494610053887"
+                  },
+    "SparkSwarm":  {
+                       "sha256":  "e89c66abfd3ad9700417c27977c1a09dc4ccbb8455004ba04c3e6f424ba077ff",
+                       "assetId":  "111581152972100"
+                   },
     "SpringJumper":  {
                          "sha256":  "b8119946b5246387d8fc7337ca2737fa9516c401504275ffe93cf893f1d30501",
                          "assetId":  "140628625735797"

@@ -2918,6 +2918,32 @@ function MainHud.init(
 	titanBarFill.Parent = barBg
 	Instance.new("UICorner", titanBarFill).CornerRadius = UDim.new(0, 4)
 
+	do
+		-- Zero outer locals: Studs-Boss-Icon, Bar-Stripes & 25/50/75%-Phasen-Markierungen
+		local studsKit = require(script.Parent:WaitForChild("hud"):WaitForChild("StudsUiKit"))
+		local bossIc = studsKit.createIcon(
+			titanFrame,
+			"icon_boss_kraken",
+			UDim2.fromOffset(38, 38),
+			UDim2.new(0, -18, 0.5, -19),
+			14
+		)
+		bossIc.Rotation = -6
+		studsKit.applyBarStripes(titanBarFill, 0.7, 3)
+		for _, frac in ipairs({ 0.25, 0.5, 0.75 }) do
+			local tick = Instance.new("Frame")
+			tick.Name = "PhaseTick"
+			tick.AnchorPoint = Vector2.new(0.5, 0)
+			tick.Position = UDim2.fromScale(frac, 0)
+			tick.Size = UDim2.new(0, 2, 1, 0)
+			tick.BackgroundColor3 = UiTheme.COLORS.OUTLINE
+			tick.BackgroundTransparency = 0.25
+			tick.BorderSizePixel = 0
+			tick.ZIndex = 4
+			tick.Parent = barBg
+		end
+	end
+
 	-- 1b. Twin Destructible Shoulder Cannon Sub-Bars (Y = 48..68)
 	local cannonSubBarRow = Instance.new("Frame")
 	cannonSubBarRow.Name = "CannonSubBarRow"

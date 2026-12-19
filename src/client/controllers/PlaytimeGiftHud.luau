@@ -6,6 +6,12 @@ local Players = game:GetService("Players")
 
 local StudsUiKit =
 	require(script.Parent.Parent:WaitForChild("ui"):WaitForChild("hud"):WaitForChild("StudsUiKit"))
+local PlaytimeRewardsWindow = require(
+	script.Parent.Parent
+		:WaitForChild("ui")
+		:WaitForChild("hud")
+		:WaitForChild("PlaytimeRewardsWindow")
+)
 local SafeLoop = require(
 	game:GetService("ReplicatedStorage")
 		:WaitForChild("Shared")
@@ -15,16 +21,20 @@ local SafeLoop = require(
 
 local PlaytimeGiftHud = {}
 
-local function _build(): (ScreenGui, TextLabel)
+local function _build(): (ScreenGui, TextButton, any)
 	local gui = Instance.new("ScreenGui")
 	gui.Name = "PlaytimeGiftGui"
 	gui.ResetOnSpawn = false
-	gui.DisplayOrder = -1
+	gui.DisplayOrder = 40
 
-	local label = Instance.new("TextLabel")
+	local modal = PlaytimeRewardsWindow.create(gui)
+
+	local label = Instance.new("TextButton")
+	label.Name = "PlaytimeGiftPill"
+	label.AutoButtonColor = false
 	label.AnchorPoint = Vector2.new(1, 0)
 	label.Position = UDim2.new(1, -72, 0, 16)
-	label.Size = UDim2.fromOffset(168, 36)
+	label.Size = UDim2.fromOffset(172, 40)
 	label.BackgroundColor3 = StudsUiKit.PALETTE.BG_PANEL
 	label.Font = Enum.Font.FredokaOne
 	label.TextSize = 15
@@ -43,15 +53,28 @@ local function _build(): (ScreenGui, TextLabel)
 	outline.Parent = label
 
 	local padding = Instance.new("UIPadding")
-	padding.PaddingLeft = UDim.new(0, 28)
+	padding.PaddingLeft = UDim.new(0, 32)
 	padding.Parent = label
+	local ring = StudsUiKit.createIcon(
+		label,
+		"tex_radial_ring",
+		UDim2.fromOffset(30, 30),
+		UDim2.new(0, -28, 0.5, -15),
+		4
+	)
+	ring.ImageColor3 = StudsUiKit.PALETTE.ACCENT_GOLD
 	StudsUiKit.createIcon(
 		label,
 		"icon_playtime",
-		UDim2.fromOffset(24, 24),
-		UDim2.new(0, -22, 0.5, -12),
-		4
+		UDim2.fromOffset(22, 22),
+		UDim2.new(0, -24, 0.5, -11),
+		5
 	)
+	StudsUiKit.applyButtonGloss(label, 0.72)
+	StudsUiKit.attachMotion(label)
+	label.Activated:Connect(function()
+		modal.toggle()
+	end)
 
 	-- waechst wie das uebrige HUD und bleibt links neben dem Zahnrad
 	local scale = Instance.new("UIScale")
@@ -68,14 +91,15 @@ local function _build(): (ScreenGui, TextLabel)
 	end
 
 	gui.Parent = Players.LocalPlayer:WaitForChild("PlayerGui")
-	return gui, label
+	return gui, label, modal
 end
 
 function PlaytimeGiftHud.init(): ()
 	local player = Players.LocalPlayer
-	local _, label = _build()
+	local _, label, modal = _build()
 	local left = -1
 	local readAt = os.clock()
+	local joinedAt = os.clock()
 
 	player:GetAttributeChangedSignal("GiftSecondsLeft"):Connect(function()
 		local value = player:GetAttribute("GiftSecondsLeft")
@@ -96,6 +120,9 @@ function PlaytimeGiftHud.init(): ()
 					label.Text = if running or seconds == 0
 						then string.format("Bonus %d:%02d", seconds // 60, seconds % 60)
 						else "Bonus: lauf los!"
+					if modal.shell.isVisible() then
+						modal.update(os.clock() - joinedAt, seconds)
+					end
 				end
 			end)
 		end

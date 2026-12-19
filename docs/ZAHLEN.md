@@ -5,23 +5,23 @@ wenn diese Datei nicht mehr zum Code passt.
 
 | Was | Wert |
 |---|---|
-| Luau-Dateien in `src/` | 235 |
-| Zeilen in `src/` | 104131 |
+| Luau-Dateien in `src/` | 236 |
+| Zeilen in `src/` | 104640 |
 | Lune-Checks in `tests/run_all.luau` | 33 |
 | Remote-Namen | 93 |
-| 3D-Modelle (`FbxAssetIds`) | 188 |
+| 3D-Modelle (`FbxAssetIds`) | 198 |
 | `SCHEMA_VERSION` | 6 |
 
 ## Dateien je Bereich
 | Bereich | Dateien | Zeilen |
 |---|---|---|
-| `src/client/controllers` | 47 | 27840 |
+| `src/client/controllers` | 47 | 28007 |
 | `src/client/init` | 1 | 116 |
-| `src/client/ui` | 35 | 16182 |
+| `src/client/ui` | 36 | 16453 |
 | `src/server/init` | 1 | 219 |
-| `src/server/services` | 84 | 42964 |
+| `src/server/services` | 84 | 42990 |
 | `src/server/world` | 23 | 6883 |
-| `src/shared/config` | 40 | 9168 |
+| `src/shared/config` | 40 | 9213 |
 | `src/shared/network` | 1 | 631 |
 | `src/shared/utils` | 3 | 128 |
 
@@ -35,7 +35,7 @@ AirshipController, AnimationController, AnnounceBanner, AudioEngineController, B
 ActionFeedHud, ChipStack, ComboBannerHud, ContextOfferHud, CustomizationModal, DailyRewardModal, DroneFusionModal, IndexModal, MainHud, MinimapHud, Overhaul72Hud, QuestAndCodesModal, SeasonPassModal, SettingsModal, ShopModal, SkillTreeModal, TradeModal, UiTheme
 
 ## Fenster-Bausteine (`ui/hud`)
-BoostPage, DailyWindow, DevConsoleWindow, DroneWindow, IndexWindow, NextGoalPill, QuestWindow, SettingsWindow, ShopIcons, ShopWindow, SkillWindow, StartHud, StarterPackWindow, StudsUiKit, StyleWindow, WindowKit, ZoneMapWindow
+BoostPage, DailyWindow, DevConsoleWindow, DroneWindow, IndexWindow, NextGoalPill, PlaytimeRewardsWindow, QuestWindow, SettingsWindow, ShopIcons, ShopWindow, SkillWindow, StartHud, StarterPackWindow, StudsUiKit, StyleWindow, WindowKit, ZoneMapWindow
 
 ## Schalter (`FeatureFlags`)
 SERVER_BOUNTY=false, TITAN_MUTATORS=false, ACID_RISE=false, GADGETS=false, WORLD_EVENTS=false, TRADE=false, SEASON_PASS=false, DOCK_DEFENSE=false, NEW_HUD=true, NEW_ISLAND=true, NEW_TITAN=true, NEW_CUT=true, CUT_V2=true, SCRAP_OUTFIT=true, NEW_UI_KIT=true

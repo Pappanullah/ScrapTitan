@@ -56,6 +56,20 @@ function SkillWindow.create(parent: Instance)
 
 	local nodes = {}
 	for pathIndex, pathName in ipairs(SkillTreeConfig.PATHS) do
+		-- Visuelle Verbindungspfeile zwischen Tier 1 -> 2 -> 3 -> 4
+		for step = 1, 3 do
+			local conn = Instance.new("Frame")
+			conn.Name = "TierArrow_" .. tostring(step)
+			conn.AnchorPoint = Vector2.new(0.5, 0.5)
+			conn.Position = UDim2.fromScale(step * 0.25, 0.5)
+			conn.Size = UDim2.fromOffset(14, 8)
+			conn.BackgroundColor3 = StudsUiKit.PALETTE.ACCENT_SCREW
+			conn.BorderSizePixel = 0
+			conn.ZIndex = 36
+			conn.Parent = pages[pathIndex]
+			Instance.new("UICorner", conn).CornerRadius = UDim.new(0, 4)
+			StudsUiKit.addOutline(conn, 1.5)
+		end
 		for _, node in ipairs(SkillTreeConfig.NODES) do
 			if node.path ~= pathName then
 				continue

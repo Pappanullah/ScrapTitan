@@ -69,6 +69,21 @@ AsphaltUiAssets.IDS = table.freeze({
 	tex_checkmark_stamp = "rbxassetid://107384616745708",
 	tex_danger_vignette = "rbxassetid://135663839654550",
 	tex_ui_sparkle = "rbxassetid://71029240960962",
+	-- Paket 6B & 7B: 10 Zonen-Embleme, 4 Combat-/Event-Icons (76/76)
+	icon_zone_harbor = "rbxassetid://118427859071214",
+	icon_zone_desert = "rbxassetid://100538929840734",
+	icon_zone_swamp = "rbxassetid://102445380662742",
+	icon_zone_ice = "rbxassetid://123491718418722",
+	icon_zone_lava = "rbxassetid://112532571910860",
+	icon_zone_sky = "rbxassetid://98682087377660",
+	icon_zone_abyss = "rbxassetid://73509177292175",
+	icon_zone_neon = "rbxassetid://114715657153029",
+	icon_zone_reactor = "rbxassetid://92428984752367",
+	icon_zone_secret = "rbxassetid://117664071050443",
+	icon_skull_boss = "rbxassetid://136003236076384",
+	icon_bounty_target = "rbxassetid://127971239376750",
+	icon_coop_squad = "rbxassetid://138662316000331",
+	icon_trophy_cup = "rbxassetid://90930013926606",
 }) :: { [string]: string }
 
 function AsphaltUiAssets.get(key: string): string

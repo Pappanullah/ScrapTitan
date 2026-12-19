@@ -21,9 +21,6 @@ export type Handle = {
 }
 
 local COLORS = UiTheme.COLORS
--- Welt-Ausschnitt der Karte (Studs): z laeuft nach rechts, x nach unten
-local Z_MIN, Z_MAX = -640, 640
-local X_MIN, X_MAX = -640, 680
 
 function ZoneMapWindow.create(parent: Instance, api: Api): Handle
 	local shell = UiTheme.createModalShell(
@@ -111,20 +108,51 @@ function ZoneMapWindow.create(parent: Instance, api: Api): Handle
 			node:Destroy()
 		end
 		table.clear(nodes)
-		local size = UiTheme.phoneSize(64, 44)
+		local size = UiTheme.phoneSize(56, 42)
+		-- Feste, ueberlappungsfreie Kartenpositionen fuer alle 10 Inseln
+		local MAP_POS: { [string]: Vector2 } = {
+			Harbor = Vector2.new(0.11, 0.24),
+			Home = Vector2.new(0.30, 0.48),
+			GearDesert = Vector2.new(0.49, 0.22),
+			AcidSwamp = Vector2.new(0.49, 0.72),
+			IceFactory = Vector2.new(0.68, 0.72),
+			LavaForge = Vector2.new(0.68, 0.22),
+			SkyArchipelago = Vector2.new(0.86, 0.20),
+			AbyssWreck = Vector2.new(0.15, 0.72),
+			NeonRuins = Vector2.new(0.86, 0.48),
+			ReactorCore = Vector2.new(0.86, 0.76),
+			Foundry = Vector2.new(0.32, 0.76),
+		}
+		local ZONE_ICON: { [string]: string } = {
+			Harbor = "icon_zone_harbor",
+			Home = "icon_vip_crown",
+			Foundry = "icon_zone_lava",
+			GearDesert = "icon_zone_desert",
+			AcidSwamp = "icon_zone_swamp",
+			IceFactory = "icon_zone_ice",
+			LavaForge = "icon_zone_lava",
+			SkyArchipelago = "icon_zone_sky",
+			AbyssWreck = "icon_zone_abyss",
+			NeonRuins = "icon_zone_neon",
+			ReactorCore = "icon_zone_reactor",
+			SecretIsles = "icon_zone_secret",
+		}
 		local posMap: { [string]: Vector2 } = {}
-		for _, z in zones do
-			local u = (z.z - Z_MIN) / (Z_MAX - Z_MIN)
-			local v = (z.x - X_MIN) / (X_MAX - X_MIN)
-			posMap[z.id] = Vector2.new(0.06 + u * 0.88, 0.14 + v * 0.62)
+		for i, z in ipairs(zones) do
+			posMap[z.id] = MAP_POS[z.id]
+				or Vector2.new(0.12 + ((i - 1) % 5) * 0.19, 0.28 + ((i - 1) // 5) * 0.42)
 		end
-		-- Saubere Verbindungslinien zwischen Hauptinsel und ersten Zonen
 		local links = {
-			{ "Home", "Harbor" },
+			{ "Harbor", "Home" },
 			{ "Home", "GearDesert" },
 			{ "Home", "AcidSwamp" },
+			{ "Home", "AbyssWreck" },
 			{ "GearDesert", "LavaForge" },
 			{ "AcidSwamp", "IceFactory" },
+			{ "LavaForge", "SkyArchipelago" },
+			{ "LavaForge", "NeonRuins" },
+			{ "IceFactory", "ReactorCore" },
+			{ "NeonRuins", "ReactorCore" },
 		}
 		for _, pair in ipairs(links) do
 			local p1, p2 = posMap[pair[1]], posMap[pair[2]]
@@ -134,10 +162,10 @@ function ZoneMapWindow.create(parent: Instance, api: Api): Handle
 				line.AnchorPoint = Vector2.new(0.5, 0.5)
 				local mid = (p1 + p2) * 0.5
 				local delta = p2 - p1
-				local dist = math.sqrt((delta.X * 720) ^ 2 + (delta.Y * 330) ^ 2)
+				local dist = math.sqrt((delta.X * 720) ^ 2 + (delta.Y * 320) ^ 2)
 				line.Position = UDim2.fromScale(mid.X, mid.Y)
 				line.Size = UDim2.fromOffset(dist, 4)
-				line.Rotation = math.deg(math.atan2(delta.Y * 330, delta.X * 720))
+				line.Rotation = math.deg(math.atan2(delta.Y * 320, delta.X * 720))
 				line.BackgroundColor3 = Color3.fromRGB(115, 195, 255)
 				line.BackgroundTransparency = 0.45
 				line.BorderSizePixel = 0
@@ -153,18 +181,16 @@ function ZoneMapWindow.create(parent: Instance, api: Api): Handle
 			node.AnchorPoint = Vector2.new(0.5, 0.5)
 			node.Position = UDim2.fromScale(p.X, p.Y)
 			node.Size = UDim2.fromOffset(size, size)
-			node.BackgroundTransparency = if locked then 0.35 else 0
+			node.BackgroundTransparency = if locked then 0.25 else 0
 			node.ZIndex = 36
 			node.ClipsDescendants = false
-			if locked then
-				StudsUiKit.createIcon(
-					node,
-					"icon_status_lock",
-					UDim2.fromOffset(math.round(size * 0.58), math.round(size * 0.58)),
-					UDim2.fromScale(0.21, 0.21),
-					38
-				)
-			end
+			StudsUiKit.createIcon(
+				node,
+				if locked then "icon_status_lock" else (ZONE_ICON[z.id] or "icon_zone_secret"),
+				UDim2.fromOffset(math.round(size * 0.78), math.round(size * 0.78)),
+				UDim2.fromScale(0.11, 0.11),
+				38
+			)
 			local corner = node:FindFirstChildOfClass("UICorner")
 			if corner then
 				corner.CornerRadius = UDim.new(1, 0)
@@ -177,17 +203,30 @@ function ZoneMapWindow.create(parent: Instance, api: Api): Handle
 			StudsUiKit.attachMotion(node)
 			local label = WindowKit.label(
 				node,
-				if z.here then "★ " .. z.name else z.name,
-				UiTheme.phoneSize(16, 16),
+				z.name,
+				UiTheme.phoneSize(13, 12),
 				size,
-				UiTheme.phoneSize(22, 20)
+				UiTheme.phoneSize(18, 16)
 			)
 			label.Position = UDim2.new(0.5, 0, 1, 2)
 			label.AnchorPoint = Vector2.new(0.5, 0)
-			label.Size = UDim2.fromOffset(size + 110, UiTheme.phoneSize(22, 20))
+			label.Size = UDim2.fromOffset(size + 96, UiTheme.phoneSize(18, 16))
 			label.TextWrapped = false
+			label.TextTruncate = Enum.TextTruncate.AtEnd
 			label.TextStrokeTransparency = 0
 			label.TextStrokeColor3 = COLORS.OUTLINE
+			if z.cashMult and z.cashMult > 1 then
+				local chip = WindowKit.box(node, StudsUiKit.PALETTE.BG_VOID)
+				chip.AnchorPoint = Vector2.new(0.5, 1)
+				chip.Position = UDim2.new(0.5, 0, 0, -2)
+				chip.Size = UDim2.fromOffset(40, 16)
+				chip.ZIndex = 39
+				WindowKit.outline(chip)
+				local multLbl =
+					WindowKit.label(chip, string.format("%.1f×", z.cashMult), 11, 0, 16)
+				multLbl.TextColor3 = StudsUiKit.PALETTE.ACCENT_GOLD
+				multLbl.ZIndex = 40
+			end
 			node.Activated:Connect(function()
 				selected = z.id
 				refreshInfo()

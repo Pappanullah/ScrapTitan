@@ -204,6 +204,17 @@ AssetRegistry.NAMES = table.freeze({
 	ToxicBloom = "ToxicBloom",
 	MudThief = "MudThief",
 	LAND_sumpf = "LAND_sumpf",
+	-- O80: Bilderbuch Wave 3 (IceFactory & LavaForge Gegner + LAND_eis & LAND_lava)
+	FrostDrone = "FrostDrone",
+	IcicleTurret = "IcicleTurret",
+	SkidBot = "SkidBot",
+	SnowGolem = "SnowGolem",
+	LAND_eis = "LAND_eis",
+	EmberImp = "EmberImp",
+	LavaSlug = "LavaSlug",
+	AnvilBrute = "AnvilBrute",
+	SparkSwarm = "SparkSwarm",
+	LAND_lava = "LAND_lava",
 })
 
 local namesSet: { [string]: boolean } = {}

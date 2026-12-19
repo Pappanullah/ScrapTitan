@@ -8,6 +8,13 @@ Translations.EXACT = {
 	["Alle 16 finden: +50% Geld für immer"] = "Find all 16: +50% Cash forever",
 	["Tag 7 · JACKPOT"] = "Day 7 · JACKPOT",
 	["Beste ausrüsten"] = "Equip Best",
+	["Dabei"] = "Equipped",
+	["ZEIT-BELOHNUNGEN"] = "PLAYTIME REWARDS",
+	["Nächstes Geschenk"] = "Next Gift",
+	["Abgeholt"] = "Claimed",
+	["TIPP"] = "HOT",
+	["Wähle einen Begleiter"] = "Pick a companion",
+	["Stufe"] = "Level",
 	["Behältst du"] = "You Keep",
 	["Wird zurückgesetzt"] = "Resets",
 	["Noch niemand da zum Tauschen. Lade Freunde ein!"] = "Nobody here to trade with yet. Invite friends!",
@@ -1639,6 +1646,8 @@ Translations.PATTERNS = {
 	},
 	{ "^Dock%-Farbe an: (.-)!$", "Dock colour on: %1!" },
 	{ "^★ (.+) hat deinen Hangar gehypt!$", "★ %1 hyped your hangar!" },
+	{ "^Nächstes Geschenk: (.-)$", "Next Gift: %1" },
+	{ "^Kaufe jetzt: (.-)$", "Buy now: %1" },
 } :: { { string } }
 
 function Translations.toEnglish(text: string): string
