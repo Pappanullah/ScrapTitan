@@ -1,0 +1,45 @@
+# Abnahme 06 – Boss-Modelle, Runde 5 (alle 13 neu geformt)
+
+Skripte: `tools/referenzen/blender_bosse.py` bis `blender_bosse5.py` (spätere Dateien überschreiben frühere Einträge in `MODELS`).
+Neu: `tools/referenzen/silhouette.py` legt Referenzbild und Blender-Render übereinander (rot = Bild, blau = Modell, violett = Deckung) und misst die Deckung (0–1). Ergebnis liegt je Boss als `docs/referenzen/render/<Boss>/umriss.png`.
+
+Beweisstufe **C** (nur Blender). Die Deckung misst nur den Umriss, nicht Farben und Details. Bei Schlacken-Herz und Hafenkrabbe ist die Messung unzuverlässig, weil sich dort die Bildansichten berühren; dort zählt nur der Augenschein.
+
+| Boss | Dreiecke (Limit 8000) | Deckung vorne / Seite | Meine Note | Vorher |
+|---|---|---|---|---|
+| Gold-Koloss | 4876 | 0,74 / 0,84 | 7,5 | 7,0 |
+| Uhrwerk-Sphinx | 7274 | 0,88 / 0,68 | 7,0 | 5,5 |
+| Frost-Vorarbeiter | 4242 | 0,69 / 0,79 | 7,0 | 6,3 |
+| Magma-Schmied | 3718 | 0,73 / 0,74 | 7,0 | 5,2 |
+| Glocken-Leviathan | 5512 | 0,74 / 0,51 | 7,0 | 6,8 |
+| Moor-Mutter | 7856 | 0,73 / 0,68 | 6,8 | 6,3 |
+| Schlacken-Herz | 5090 | (unsicher) | 6,8 | 6,5 |
+| Himmelswal | 4230 | 0,61 / 0,57 | 6,8 | 6,0 |
+| Tiefen-Krake | 7906 | 0,65 / 0,68 | 6,8 | 6,0 |
+| Sturm-Admiral | 7274 | 0,70 / 0,62 | 6,8 | 5,0 |
+| Netz-Wächter | 2374 | 0,63 / 0,64 | 6,5 | 7,0 |
+| Hafenkrabbe | 3532 | (unsicher) | 6,5 | 6,5 |
+| Kern-Herrscher | 4546 | 0,57 / 0,66 | 6,0 | 5,5 |
+
+Keiner erreicht 8. Deshalb bleibt überall das alte Aussehen, nichts hochgeladen, nichts eingebaut. Der Netz-Wächter ist gegenüber Runde 4 schlechter geworden (Schild zu groß, Kopf zu eckig); das ist mein Fehler dieser Runde.
+
+## Was jetzt ähnlicher ist
+Moor-Mutter als Kürbis aus zwei Kugeln mit Deckel, Ladekugel und Eiern. Schlacken-Herz mit Herzkerbe, langen Rohrbeinen, drei Schloten mit Dampf. Himmelswal mit Korb an Seilen, Bullaugen-Propellern, Rauchrohr. Hafenkrabbe als Blechdose mit Augenstielen, Korken, Periskoprohr. Sturm-Admiral als Boot mit Kajüte, Kapitänsmütze, Mast, Kanonen und vier Beinen mit Schrauben. Krake mit acht gestreiften Fangarmen, Taucherhelm und Ventilrad. Sphinx mit Nemes-Kopftuch, Uhr, Zahnrad, Schwanz mit Kugel. Glocke schräg mit Zähnen, Laterne, Kette und Anker.
+
+## Größte Fehler (Stand jetzt)
+- **Gold-Koloss:** Finger nur als Kugeln; Tresortür ohne Riegel; Zahnrad-Detail klein.
+- **Sphinx:** Gesicht verschwindet im Kopftuch (gleiche Farbe); Beine zu rund; Tuch ohne Falten.
+- **Frost:** Kristalle noch Kegel statt Kristallhaufen; Gesicht fehlt unter dem Bart.
+- **Magma:** Kopf winzig zwischen Schultern; Zange rechts ein Dreibein.
+- **Glocke:** Seitenansicht nur 0,51 Deckung, Fin-Beine zu flach; Laterne ohne Käfig-Muster.
+- **Moor-Mutter:** Arme zu weit vom Körper, Hut schwebt; Löffel zu rund.
+- **Schlacken-Herz:** Beine zu dünn; Lavarisse nur als Striche.
+- **Himmelswal:** Schwanzflosse sieht aus wie zwei Blasen; Mund nur eine Linie.
+- **Krake:** Zangen und Anker zu klein; Fangarme ohne Saugnäpfe (Dreiecks-Limit).
+- **Admiral:** Mütze flach wie ein Pfannkuchen; Segel Wolkenkugeln statt Stoff; Füße aus Pappe.
+- **Netz-Wächter:** Kopf zu eckig, Schild zu groß, keine Gelenke an den Armen.
+- **Krabbe:** Beine Stäbe, Klauen ohne Zähne; Körper ohne Henkel.
+- **Kern-Herrscher:** Schultern wirr, Hände schweben zu klein.
+
+## Nächste Schritte
+Eine Runde pro Boss gezielt an der größten Abweichung; danach Liste „VOR dem Hochladen“ (Anzahl, Größe) und Dein Ja.
