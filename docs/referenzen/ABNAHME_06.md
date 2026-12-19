@@ -43,3 +43,12 @@ Moor-Mutter als Kürbis aus zwei Kugeln mit Deckel, Ladekugel und Eiern. Schlack
 
 ## Nächste Schritte
 Eine Runde pro Boss gezielt an der größten Abweichung; danach Liste „VOR dem Hochladen“ (Anzahl, Größe) und Dein Ja.
+
+## Nachtrag: gezielte Runde (vier Bosse)
+| Boss | Dreiecke | Deckung vorne / Seite | Note | Änderung |
+|---|---|---|---|---|
+| Uhrwerk-Sphinx | 7814 | 0,88 / 0,69 | 7,5 | helle Gesichtsplatte, dunkle Kopftuch-Streifen, leuchtende Augen |
+| Sturm-Admiral | 7562 | 0,70 / 0,62 | 7,0 | gewölbte Mütze mit Band, Segel mit Stofffalten |
+| Netz-Wächter | 2374 | 0,67 / 0,63 | 6,8 | Schild kleiner und näher, Kopf abgerundet |
+| Kern-Herrscher | 4954 | 0,58 / 0,67 | 6,5 | Hände mit Fingerblöcken, Gold-Manschetten |
+Kraken, Moor-Mutter, Hafenkrabbe, Himmelswal und Glocke blieben unverändert (Dreiecks-Limit bzw. kein Eingriff in dieser Runde).

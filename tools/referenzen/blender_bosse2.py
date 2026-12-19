@@ -203,7 +203,7 @@ def netzwaechter():
     for k in range(3):
         rod(m, g, "5E5880", (-0.7 + k * 0.7, 0.75, 5.5), (-0.7 + k * 0.7, 0.75, 4.1), 0.06, 4)
     head = m.group("kopf", (0, 0, 6.1))
-    block(m, head, navy, (0, 0, 6.85), (1.9, 1.5, 1.5), 0.3)
+    block(m, head, navy, (0, 0, 6.85), (2.0, 1.6, 1.6), 0.6)
     block(m, head, "1A1830", (0, -0.78, 6.85), (1.55, 0.12, 1.1), 0.1)
     for s in (-1, 1):
         ball(m, head, "FF5AD8", (s * 0.42, -0.88, 6.95), (0.28, 0.08, 0.34), 8, 6)
@@ -222,7 +222,7 @@ def netzwaechter():
     sh = m.group("schild", (-2.5, -0.6, 4.0))
     outline = [(-0.7, -1.3), (0.7, -1.3), (1.0, 0.2), (0.7, 1.3), (-0.7, 1.3), (-1.0, 0.2)]
     for col, k, y0, th in (("6A5C90", 1.0, -0.6, 0.2), ("FF5AD8", 0.88, -0.78, 0.06), ("4A4468", 0.62, -0.84, 0.06)):
-        m.add(sh, col, extrude_xy([(a * 1.0 * k, b * 1.5 * k) for a, b in outline], th, 0.04), T(-2.7, y0, 4.0) @ R(90, "X"), smooth=False)
+        m.add(sh, col, extrude_xy([(a * 0.8 * k, b * 1.2 * k) for a, b in outline], th, 0.04), T(-2.5, y0, 3.9) @ R(90, "X"), smooth=False)
     arm = m.group("arm_l", (-1.9, 0, 5.4))
     block(m, arm, navy, (-2.0, -0.1, 4.4), (0.8, 0.8, 1.5), 0.2)
     block(m, arm, navy, (-2.0, -0.3, 3.4), (0.8, 0.8, 1.0), 0.2)

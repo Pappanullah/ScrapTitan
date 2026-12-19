@@ -383,3 +383,41 @@ MODELS.update({"Boss_BogMother": (moor_v5, 8.0, 9.0), "Boss_SlagHeart": (slag_v5
                "Boss_Hafenkrabbe": (krabbe_v5, 8.0, 6.0), "Boss_FrostForeman": (frost_v5, 8.0, 10.0),
                "Boss_MagmaSmith": (magma_v5, 8.0, 10.0), "Boss_GoldColossus": (gold_v5, 9.0, 9.0),
                "Boss_GridWarden": (netz_v5, 8.0, 9.0), "Boss_CoreSovereign": (kern_v5, 8.0, 9.5)})
+
+
+def sphinx_v6():
+    m = _prev["Boss_ClockworkSphinx"][0]()
+    h = "kopf"
+    block(m, h, "F4D070", (0, -3.92, 6.0), (1.55, 0.16, 2.0), 0.08)
+    for s2 in (-1, 1):
+        block(m, h, "2E3A5C", (s2 * 1.0, -3.6, 6.0), (0.22, 0.4, 2.3), 0.05)
+        ring(m, h, "5FE0FF", (s2 * 0.5, -3.98, 6.35), 0.42, 0.09, "Y", 14, 4)
+        ball(m, h, "9AF0FF", (s2 * 0.5, -3.98, 6.35), (0.36, 0.1, 0.36), 10, 8)
+    block(m, h, "D9A63A", (0, -4.0, 5.7), (0.34, 0.2, 0.8), 0.05)
+    block(m, h, "8A5A18", (0, -4.0, 5.1), (0.8, 0.12, 0.12), 0.02)
+    return m
+
+
+def admiral_v6():
+    m = _prev2["Boss_StormAdmiral"][0]()
+    c = "muetze"
+    ball(m, c, "F2C524", (0, -2.2, 7.1), (1.55, 1.55, 0.55), 14, 8)
+    ring(m, c, "20284A", (0, -2.3, 6.4), 1.95, 0.1, "Z", 22, 4, R(-8, "X"))
+    for k in range(5):
+        block(m, "mast", "D8CBA8", (-1.2 + k * 0.6, 0.78, 7.9), (0.07, 0.1, 2.8), 0.0)
+    return m
+
+
+def kern_v6():
+    m = _prev2["Boss_CoreSovereign"][0]()
+    for s2 in (-1, 1):
+        a = "hand_l" if s2 < 0 else "hand_r"
+        box_fist(m, a, "5A5470", (s2 * 3.0, -0.4, 2.0), 1.3)
+        ring(m, a, GOLD, (s2 * 3.0, -0.4, 2.9), 0.7, 0.1, "Z", 10, 4)
+    return m
+
+
+_prev2 = dict(MODELS)
+_prev["Boss_ClockworkSphinx"] = _prev2["Boss_ClockworkSphinx"]
+MODELS.update({"Boss_ClockworkSphinx": (sphinx_v6, 12.5, 12.5), "Boss_StormAdmiral": (admiral_v6, 11.0, 11.0),
+               "Boss_CoreSovereign": (kern_v6, 8.0, 9.5)})
