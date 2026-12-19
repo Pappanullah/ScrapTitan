@@ -24,3 +24,6 @@ Technik: Liste `builtbybit.com/resources/roblox/graphics-ui/` (Sicherheitspruefu
 | 00 | eigene Vorlage Fensterraster (30 Fenster) | Cartoon, dunkel | siehe notizen | 7/10 | docs/ui-referenzen/00_eigene-vorlagen/ |
 
 Zusaetzlich auf der Liste gesichtet (Namen, noch nicht ausgewertet): Studs UI Pack 3, Studly Pet Animated, Ultra Stud UI Pack (22 Frames), Studs UI Pack 4, Steal an Egg Full Pack (24 Frames), Anime UI Pack 24 Screens Combat HUD, Anime Style HUD Frames.
+
+
+Auswertung: docs/ui-neubau/01_analyse/ZUSAMMENFASSUNG.md. Nicht erreicht: andere Stilfamilien (Steampunk, Pixel, Low-Poly, Fantasy, Horror), weil die Liste fast nur Noppen-Varianten bot; 16 statt ca. 25 Produkte.
