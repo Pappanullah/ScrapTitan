@@ -15,6 +15,7 @@ local Remotes = require(Shared:WaitForChild("network"):WaitForChild("Remotes"))
 local UiTheme = require(script.Parent.Parent:WaitForChild("UiTheme"))
 local WindowKit = require(script.Parent:WaitForChild("WindowKit"))
 local ShopIcons = require(script.Parent:WaitForChild("ShopIcons"))
+local StudsUiKit = require(script.Parent:WaitForChild("StudsUiKit"))
 local BoostPage = require(script.Parent:WaitForChild("BoostPage"))
 local FeedbackController = require(
 	script.Parent.Parent.Parent:WaitForChild("controllers"):WaitForChild("FeedbackController")
@@ -117,6 +118,8 @@ function ShopWindow.create(parent: Instance)
 		local head = WindowKit.box(card, spec.color)
 		head.Position = UDim2.fromOffset(8, 8)
 		head.Size = UDim2.new(1, -16, 0, 96)
+		head.ClipsDescendants = true
+		StudsUiKit.createSunburst(head, Color3.new(1, 1, 1), 0.65, 34)
 		if not ShopIcons.draw(head, spec.id, 6) then
 			WindowKit.label(head, spec.glyph, 56, 6, 60)
 		end

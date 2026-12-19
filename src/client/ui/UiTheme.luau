@@ -26,6 +26,12 @@ export type ModalHandle = {
 }
 
 local ShopIcons = require(script.Parent:WaitForChild("hud"):WaitForChild("ShopIcons"))
+local AsphaltUiAssets = require(
+	game:GetService("ReplicatedStorage")
+		:WaitForChild("Shared")
+		:WaitForChild("config")
+		:WaitForChild("AsphaltUiAssets")
+)
 
 local UiTheme = {}
 
@@ -589,10 +595,24 @@ function UiTheme.createModalShell(
 	root.Size = size or UDim2.fromOffset(720, 470)
 	root.Position = UDim2.fromScale(0.5, 0.5)
 	root.AnchorPoint = Vector2.new(0.5, 0.5)
-	root.BackgroundColor3 = UiTheme.COLORS.BG_DARK
+	root.BackgroundColor3 = Color3.fromRGB(23, 26, 46)
 	root.ZIndex = 31
 	root.Parent = backdrop
 	UiTheme.stylePanel(root, accent, 14)
+
+	local studBg = Instance.new("ImageLabel")
+	studBg.Name = "StudBackdrop"
+	studBg.BackgroundTransparency = 1
+	studBg.Size = UDim2.fromScale(1, 1)
+	studBg.Image = AsphaltUiAssets.get("tex_stud_tile_gray")
+	studBg.ImageTransparency = 0.89
+	studBg.ImageColor3 = Color3.fromRGB(220, 230, 255)
+	studBg.ScaleType = Enum.ScaleType.Tile
+	studBg.TileSize = UDim2.fromOffset(48, 48)
+	studBg.ZIndex = 31
+	studBg.Active = false
+	studBg.Parent = root
+	Instance.new("UICorner", studBg).CornerRadius = UDim.new(0, 14)
 
 	local modalScale = Instance.new("UIScale")
 	modalScale.Scale = 0.92
@@ -606,6 +626,18 @@ function UiTheme.createModalShell(
 	Instance.new("UICorner", header).CornerRadius = UiTheme.RADII.LG
 
 	_addLip(header, accent, 6)
+
+	local headerRivets = Instance.new("ImageLabel")
+	headerRivets.Name = "HeaderRivets"
+	headerRivets.BackgroundTransparency = 1
+	headerRivets.Size = UDim2.fromScale(1, 1)
+	headerRivets.Image = AsphaltUiAssets.get("tex_header_rivets")
+	headerRivets.ImageTransparency = 0.72
+	headerRivets.ScaleType = Enum.ScaleType.Stretch
+	headerRivets.ZIndex = 32
+	headerRivets.Active = false
+	headerRivets.Parent = header
+	Instance.new("UICorner", headerRivets).CornerRadius = UiTheme.RADII.LG
 
 	local titleLbl = Instance.new("TextLabel")
 	titleLbl.Size = UDim2.new(1, -64, 1, 0)
@@ -640,6 +672,18 @@ function UiTheme.createModalShell(
 	closeStroke.Thickness = 2.5
 	closeStroke.Parent = closeBtn
 	_addLip(closeBtn, UiTheme.COLORS.ACCENT_DANGER, 4)
+	closeBtn.Rotation = -4
+	local closeGloss = Instance.new("ImageLabel")
+	closeGloss.Name = "CloseGloss"
+	closeGloss.BackgroundTransparency = 1
+	closeGloss.Size = UDim2.fromScale(1, 1)
+	closeGloss.Image = AsphaltUiAssets.get("tex_button_gloss")
+	closeGloss.ImageTransparency = 0.65
+	closeGloss.ScaleType = Enum.ScaleType.Stretch
+	closeGloss.ZIndex = 34
+	closeGloss.Active = false
+	closeGloss.Parent = closeBtn
+	Instance.new("UICorner", closeGloss).CornerRadius = UiTheme.RADII.SM
 	_outlineText(closeBtn, closeBtn.TextColor3)
 	UiTheme.addButtonJuice(closeBtn)
 

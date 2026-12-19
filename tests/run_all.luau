@@ -168,6 +168,7 @@ do
 	local whitelist: { [string]: boolean } = {
 		["AsphaltPbrAssets.luau"] = true,
 		["AsphaltAudioAssets.luau"] = true,
+		["AsphaltUiAssets.luau"] = true,
 	}
 	local hits: { string } = {}
 	for _, path in luauFiles do
@@ -1856,7 +1857,7 @@ end
 -- 31. Gegner: mindestens 10 Arten, jede mit Beute, Warnzeit, Schaden im Rahmen, Verhalten bekannt
 do
 	local checkName = "31. EnemyConfig: 10 Arten, Beute, Warnzeit, Schaden <= 20, Zonen abgedeckt"
-	local src = fs.readFile("src/shared/config/EnemyConfig.luau")
+	local src = string.gsub(fs.readFile("src/shared/config/EnemyConfig.luau"), "\r", "")
 	local worldSrc = fs.readFile("src/shared/config/WorldConfig.luau")
 	local service = fs.readFile("src/server/services/EnemyService.luau")
 	local salvage = fs.readFile("src/server/services/SalvageService.luau")
@@ -1929,7 +1930,7 @@ end
 -- 32. Bosse: drei Phasen mit sinkender Schwelle, Warnzeit, Schaden im Rahmen, Belohnung
 do
 	local checkName = "32. BossConfig: 3 Bosse, je 3 Phasen, Warnzeit, Schaden <= 30, Belohnung"
-	local src = fs.readFile("src/shared/config/BossConfig.luau")
+	local src = string.gsub(fs.readFile("src/shared/config/BossConfig.luau"), "\r", "")
 	local service = fs.readFile("src/server/services/BossService.luau")
 	local salvage = fs.readFile("src/server/services/SalvageService.luau")
 	local world = fs.readFile("src/shared/config/WorldConfig.luau")

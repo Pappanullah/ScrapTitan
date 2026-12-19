@@ -6,6 +6,7 @@ local TweenService = game:GetService("TweenService")
 local UserInputService = game:GetService("UserInputService")
 
 local UiTheme = require(script.Parent.Parent:WaitForChild("UiTheme"))
+local StudsUiKit = require(script.Parent:WaitForChild("StudsUiKit"))
 local LanguageController = require(
 	script.Parent.Parent.Parent:WaitForChild("controllers"):WaitForChild("LanguageController")
 )
@@ -34,11 +35,7 @@ function WindowKit.label(
 end
 
 function WindowKit.outline(target: GuiObject): ()
-	local stroke = Instance.new("UIStroke")
-	stroke.Thickness = 3
-	stroke.Color = UiTheme.COLORS.OUTLINE
-	stroke.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
-	stroke.Parent = target
+	StudsUiKit.addOutline(target, 3.5)
 end
 
 function WindowKit.box(parent: Instance, color: Color3): Frame
@@ -48,6 +45,13 @@ function WindowKit.box(parent: Instance, color: Color3): Frame
 	frame.ZIndex = 34
 	frame.Parent = parent
 	Instance.new("UICorner", frame).CornerRadius = UDim.new(0, 14)
+	if
+		color == UiTheme.COLORS.BG_PANEL
+		or color == UiTheme.COLORS.BG_DARK
+		or color == UiTheme.COLORS.BG_CARD
+	then
+		StudsUiKit.applyStudBackdrop(frame, 0.9, 34)
+	end
 	return frame
 end
 
@@ -60,20 +64,24 @@ function WindowKit.button(parent: Instance, text: string, color: Color3): TextBu
 	button.TextSize = 20
 	button.TextWrapped = true
 	button.TextColor3 = UiTheme.COLORS.TEXT_MAIN
-	button.TextStrokeTransparency = 0.2
+	button.TextStrokeColor3 = StudsUiKit.PALETTE.OUTLINE
+	button.TextStrokeTransparency = 0
 	button.ClipsDescendants = true
 	button.ZIndex = 35
 	button.Parent = parent
 	Instance.new("UICorner", button).CornerRadius = UDim.new(0, 14)
 	WindowKit.outline(button)
+	StudsUiKit.applyButtonGloss(button, 0.72)
 	UiTheme.addButtonJuice(button)
+	StudsUiKit.attachMotion(button)
 	return button
 end
 
 -- Eine Einstellungszeile: Name links, Bedienung rechts.
 function WindowKit.row(parent: Instance, title: string): Frame
-	local row = WindowKit.box(parent, Color3.fromRGB(24, 62, 120))
+	local row = WindowKit.box(parent, StudsUiKit.PALETTE.BG_CARD)
 	row.Name = "Row"
+	StudsUiKit.applyStudBackdrop(row, 0.92, 34)
 	WindowKit.outline(row)
 	local label = WindowKit.label(row, title, 20, 0, 0)
 	label.Position = UDim2.fromOffset(12, 0)

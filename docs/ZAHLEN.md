@@ -5,8 +5,8 @@ wenn diese Datei nicht mehr zum Code passt.
 
 | Was | Wert |
 |---|---|
-| Luau-Dateien in `src/` | 233 |
-| Zeilen in `src/` | 102520 |
+| Luau-Dateien in `src/` | 235 |
+| Zeilen in `src/` | 103233 |
 | Lune-Checks in `tests/run_all.luau` | 33 |
 | Remote-Namen | 93 |
 | 3D-Modelle (`FbxAssetIds`) | 164 |
@@ -17,11 +17,11 @@ wenn diese Datei nicht mehr zum Code passt.
 |---|---|---|
 | `src/client/controllers` | 47 | 27618 |
 | `src/client/init` | 1 | 116 |
-| `src/client/ui` | 34 | 15104 |
+| `src/client/ui` | 35 | 15758 |
 | `src/server/init` | 1 | 219 |
 | `src/server/services` | 84 | 42788 |
 | `src/server/world` | 23 | 6883 |
-| `src/shared/config` | 39 | 9033 |
+| `src/shared/config` | 40 | 9092 |
 | `src/shared/network` | 1 | 631 |
 | `src/shared/utils` | 3 | 128 |
 
@@ -35,7 +35,7 @@ AirshipController, AnimationController, AnnounceBanner, AudioEngineController, B
 ActionFeedHud, ChipStack, ComboBannerHud, ContextOfferHud, CustomizationModal, DailyRewardModal, DroneFusionModal, IndexModal, MainHud, MinimapHud, Overhaul72Hud, QuestAndCodesModal, SeasonPassModal, SettingsModal, ShopModal, SkillTreeModal, TradeModal, UiTheme
 
 ## Fenster-Bausteine (`ui/hud`)
-BoostPage, DailyWindow, DevConsoleWindow, DroneWindow, IndexWindow, NextGoalPill, QuestWindow, SettingsWindow, ShopIcons, ShopWindow, SkillWindow, StartHud, StarterPackWindow, StyleWindow, WindowKit, ZoneMapWindow
+BoostPage, DailyWindow, DevConsoleWindow, DroneWindow, IndexWindow, NextGoalPill, QuestWindow, SettingsWindow, ShopIcons, ShopWindow, SkillWindow, StartHud, StarterPackWindow, StudsUiKit, StyleWindow, WindowKit, ZoneMapWindow
 
 ## Schalter (`FeatureFlags`)
 SERVER_BOUNTY=false, TITAN_MUTATORS=false, ACID_RISE=false, GADGETS=false, WORLD_EVENTS=false, TRADE=false, SEASON_PASS=false, DOCK_DEFENSE=false, NEW_HUD=true, NEW_ISLAND=true, NEW_TITAN=true, NEW_CUT=true, CUT_V2=true, SCRAP_OUTFIT=true, NEW_UI_KIT=true

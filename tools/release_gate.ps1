@@ -48,7 +48,8 @@ try {
     # 3. Check RBXASSETID_HITS == 0 outside AsphaltPbrAssets.luau and AsphaltAudioAssets.luau
     $AllowedAsphaltFiles = @(
         "AsphaltPbrAssets.luau",
-        "AsphaltAudioAssets.luau"
+        "AsphaltAudioAssets.luau",
+        "AsphaltUiAssets.luau"
     )
     $RbxAssetIdFiles = New-Object System.Collections.Generic.List[string]
     foreach ($File in $LuauFiles) {

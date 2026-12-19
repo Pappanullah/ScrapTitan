@@ -3,6 +3,7 @@
 -- O76 Endspurt E: nach der Anleitung steht unten immer das naechste Ziel mit Fortschritt.
 
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local UserInputService = game:GetService("UserInputService")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Upgrades = require(Shared:WaitForChild("config"):WaitForChild("Upgrades"))
@@ -11,6 +12,7 @@ local Remotes = require(Shared:WaitForChild("network"):WaitForChild("Remotes"))
 local UiTheme = require(script.Parent.Parent:WaitForChild("UiTheme"))
 
 local ShopIcons = require(script.Parent:WaitForChild("ShopIcons"))
+local StudsUiKit = require(script.Parent:WaitForChild("StudsUiKit"))
 local WindowKit = require(script.Parent:WaitForChild("WindowKit"))
 
 local NextGoalPill = {}
@@ -26,24 +28,21 @@ local NAMES: { { id: Upgrades.UpgradeId, name: string } } = {
 }
 
 function NextGoalPill.init(screenGui: ScreenGui, openShop: () -> ()): ()
+	local touch = UserInputService.PreferredInput == Enum.PreferredInput.Touch
 	local pill = Instance.new("TextButton")
 	pill.Name = "NextGoalPill"
 	pill.AnchorPoint = Vector2.new(0.5, 1)
-	pill.Position = UDim2.new(0.5, 0, 1, -14)
+	pill.Position = if touch then UDim2.new(0.5, 0, 1, -14) else UDim2.new(0.5, 0, 1, -94)
 	pill.Size = UDim2.fromOffset(330, 48)
-	pill.BackgroundColor3 = UiTheme.COLORS.BG_PANEL
+	pill.BackgroundColor3 = StudsUiKit.PALETTE.BG_PANEL
 	pill.AutoButtonColor = false
 	pill.Text = ""
 	pill.Visible = false
 	pill.ZIndex = 12
 	pill.Parent = screenGui
 	Instance.new("UICorner", pill).CornerRadius = UDim.new(0, 12)
-
-	local outline = Instance.new("UIStroke")
-	outline.Thickness = 2
-	outline.Color = UiTheme.COLORS.OUTLINE
-	outline.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
-	outline.Parent = pill
+	StudsUiKit.addOutline(pill, 3)
+	StudsUiKit.applyButtonGloss(pill, 0.72)
 
 	local bar = Instance.new("Frame")
 	bar.Name = "Progress"

@@ -297,7 +297,64 @@ DRAW.GiftCore = function(box: Frame)
 	_shape(box, 26, 24, 8, 8, WHITE, 2, 45)
 end
 
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local AsphaltUiAssets = require(
+	ReplicatedStorage:WaitForChild("Shared"):WaitForChild("config"):WaitForChild("AsphaltUiAssets")
+)
+
+local ASPHALT_ICON_MAP: { [string]: string } = {
+	CutterPower = "icon_cutter_t1",
+	CarryCapacity = "icon_backpack",
+	WalkSpeed = "icon_boost_speed",
+	MagnetRadius = "icon_magnet",
+	Shop = "icon_shop",
+	More = "icon_settings",
+	Index = "icon_index",
+	Quests = "icon_quests",
+	Daily = "icon_daily",
+	Style = "icon_vip_crown",
+	Skills = "icon_rebirth",
+	Invite = "icon_trade",
+	Drones = "icon_pets",
+	Map = "icon_map",
+	Gear = "icon_gear",
+	Pass = "icon_pass",
+	Codes = "icon_codes",
+	Leaderboard = "icon_leaderboard",
+	Playtime = "icon_playtime",
+	Core = "icon_titan_core",
+	Boss = "icon_boss_kraken",
+}
+
 function ShopIcons.draw(parent: GuiObject, id: string, y: number): boolean
+	local asphaltKey = ASPHALT_ICON_MAP[id]
+	if asphaltKey then
+		local assetId = AsphaltUiAssets.get(asphaltKey)
+		if assetId ~= "" then
+			local holder = Instance.new("Frame")
+			holder.Name = "Icon"
+			holder.AnchorPoint = Vector2.new(0.5, 0)
+			holder.Position = UDim2.new(0.5, 0, 0, y)
+			holder.Size = UDim2.fromOffset(60, 56)
+			holder.BackgroundTransparency = 1
+			holder.ZIndex = 36
+			holder.Parent = parent
+
+			local img = Instance.new("ImageLabel")
+			img.Name = "AsphaltImg"
+			img.AnchorPoint = Vector2.new(0.5, 0.5)
+			img.Position = UDim2.fromScale(0.5, 0.5)
+			img.Size = UDim2.fromOffset(56, 56)
+			img.BackgroundTransparency = 1
+			img.Image = assetId
+			img.ScaleType = Enum.ScaleType.Fit
+			img.ZIndex = 36
+			img.Active = false
+			img.Parent = holder
+			return true
+		end
+	end
+
 	local draw = DRAW[id]
 	if not draw then
 		return false
