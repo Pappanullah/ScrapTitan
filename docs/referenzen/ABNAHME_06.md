@@ -82,3 +82,9 @@ Beweisstufe C. Ausserdem getestet und verworfen: Huelle aus Vorne- und Seitenumr
 |---|---|---|---|---|---|
 | Sturm-Admiral | 7044 | 0,69 / 0,58 | 7,2 | Segel als Stoff mit Falten und Rahen statt Wolkenkugeln, Muetze kleiner und tiefer | Muetze ohne Schirm-Form und Wappen, Propeller-Beine als Pappe, Rumpf zu rund (Bild: Bootsform mit Kiel), Segel im Bild breiter und gewoelbt |
 Moor-Mutter und Krake angesehen: bereits nah am Bild, keine Aenderung in dieser Runde (offene Fehler: Moor-Mutter Loeffel/Arme, Krake Fangarme duenner als im Bild).
+
+## Nachtrag 7: Sphinx-Kopf (`blender_bosse10.py`, Stufe C)
+| Boss | Dreiecke | Deckung vorne / Seite | Note | Aenderung | Groesste Fehler |
+|---|---|---|---|---|---|
+| Uhrwerk-Sphinx | 7814 | 0,89 / 0,65 | 7,5 | Kopf um 20 Prozent flacher und 14 Prozent breiter | Nemes-Tuch ohne Flaerung zu den Schultern, Gesicht klein, Beine rund, Zahnrad ohne Zaehne |
+Gold-Koloss: Versuch mit Nieten- und Naehtringen sah wie lose Draehte aus (schlechter), zurueckgenommen; FBX bleibt wie in ABNAHME_06 Nachtrag 1 (Note 7,5).
