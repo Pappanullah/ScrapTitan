@@ -445,48 +445,20 @@ function ZoneTravelService.init(): ()
 		local def = WorldConfig.get(entry.zoneId)
 		local folder, layout = ZoneIsland.build(Workspace, entry.zoneId)
 		_layouts[entry.zoneId] = layout
-		if entry.zoneId == "GearDesert" and AssetRegistry.has("LAND_wueste") then
+		local ZONE_LANDMARKS: { [string]: string } = {
+			GearDesert = "LAND_wueste",
+			AcidSwamp = "LAND_sumpf",
+			IceFactory = "LAND_eis",
+			LavaForge = "LAND_lava",
+			SkyArchipelago = "LAND_wolken",
+			AbyssWreck = "LAND_abyss",
+			NeonRuins = "LAND_neon",
+			ReactorCore = "LAND_reaktor",
+		}
+		local landmarkName = ZONE_LANDMARKS[entry.zoneId]
+		if landmarkName and AssetRegistry.has(landmarkName) then
 			AssetRegistry.cloneVisual(
-				"LAND_wueste",
-				CFrame.new(layout.center + Vector3.new(0, 0.75, -52)),
-				folder,
-				{
-					anchored = true,
-					canCollide = true,
-					alignBottom = true,
-					skipPbrAutoMap = true,
-					maxExtent = 58,
-				}
-			)
-		elseif entry.zoneId == "AcidSwamp" and AssetRegistry.has("LAND_sumpf") then
-			AssetRegistry.cloneVisual(
-				"LAND_sumpf",
-				CFrame.new(layout.center + Vector3.new(0, 0.75, -52)),
-				folder,
-				{
-					anchored = true,
-					canCollide = true,
-					alignBottom = true,
-					skipPbrAutoMap = true,
-					maxExtent = 58,
-				}
-			)
-		elseif entry.zoneId == "IceFactory" and AssetRegistry.has("LAND_eis") then
-			AssetRegistry.cloneVisual(
-				"LAND_eis",
-				CFrame.new(layout.center + Vector3.new(0, 0.75, -52)),
-				folder,
-				{
-					anchored = true,
-					canCollide = true,
-					alignBottom = true,
-					skipPbrAutoMap = true,
-					maxExtent = 58,
-				}
-			)
-		elseif entry.zoneId == "LavaForge" and AssetRegistry.has("LAND_lava") then
-			AssetRegistry.cloneVisual(
-				"LAND_lava",
+				landmarkName,
 				CFrame.new(layout.center + Vector3.new(0, 0.75, -52)),
 				folder,
 				{

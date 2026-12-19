@@ -220,7 +220,7 @@ function QuestWindow.create(parent: Instance)
 		huntFill.Visible = found > 0
 		-- wer die dritte Schraube hat, bekommt den Freund schon: das steht dann auch so da
 		huntHint.Text = if found >= 3
-			then "✓ Roboter-Freund freigeschaltet!"
+			then "Roboter-Freund freigeschaltet!"
 			else "3 Schrauben: Roboter-Freund!"
 		huntHint.TextColor3 = if found >= 3
 			then UiTheme.COLORS.ACCENT_SUCCESS
@@ -235,7 +235,7 @@ function QuestWindow.create(parent: Instance)
 			card.fill.Size = UDim2.fromScale(math.clamp(done / math.max(1, def.target), 0, 1), 1)
 			card.fill.Visible = done > 0
 			card.button.Text = if claimed
-				then "✓ Fertig"
+				then "Fertig"
 				elseif ready then "Abholen!"
 				else "noch nicht"
 			card.button.BackgroundTransparency = if ready or claimed then 0 else 1

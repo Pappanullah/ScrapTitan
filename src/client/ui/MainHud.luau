@@ -2895,7 +2895,7 @@ function MainHud.init(
 		local accent = if tier >= 5
 			then UiTheme.COLORS.ACCENT_GOLD
 			else UiTheme.COLORS.ACCENT_MAGENTA
-		tierBadge.Text = if tier >= 5 then "★ SELTEN" else "◆ SELTEN"
+		tierBadge.Text = if tier >= 5 then "MYTHIC" else "RARE"
 		tierBadge.TextColor3 = accent
 		tierBadge.BackgroundColor3 = UiTheme.COLORS.BG_CARD:Lerp(accent, 0.2)
 		tierBadgeStroke.Color = accent
@@ -2930,6 +2930,35 @@ function MainHud.init(
 		)
 		bossIc.Rotation = -6
 		studsKit.applyBarStripes(titanBarFill, 0.7, 3)
+		-- Weisser Damage-Trail-Balken hinter dem HP-Fill (0.35s Verzoegerung)
+		titanBarFill.ZIndex = 2
+		local damageTrail = Instance.new("Frame")
+		damageTrail.Name = "DamageTrailFill"
+		damageTrail.Size = titanBarFill.Size
+		damageTrail.BackgroundColor3 = Color3.fromRGB(255, 248, 200)
+		damageTrail.BackgroundTransparency = 0.25
+		damageTrail.BorderSizePixel = 0
+		damageTrail.ZIndex = 1
+		damageTrail.Parent = barBg
+		Instance.new("UICorner", damageTrail).CornerRadius = UDim.new(0, 4)
+		local lastScale = 1
+		titanBarFill:GetPropertyChangedSignal("Size"):Connect(function()
+			local cur = titanBarFill.Size.X.Scale
+			if cur >= lastScale then
+				damageTrail.Size = titanBarFill.Size
+			else
+				task.delay(0.35, function()
+					if damageTrail.Parent then
+						TweenService:Create(
+							damageTrail,
+							TweenInfo.new(0.28, Enum.EasingStyle.Quad, Enum.EasingDirection.Out),
+							{ Size = UDim2.fromScale(titanBarFill.Size.X.Scale, 1) }
+						):Play()
+					end
+				end)
+			end
+			lastScale = cur
+		end)
 		for _, frac in ipairs({ 0.25, 0.5, 0.75 }) do
 			local tick = Instance.new("Frame")
 			tick.Name = "PhaseTick"

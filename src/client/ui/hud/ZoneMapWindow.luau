@@ -111,17 +111,17 @@ function ZoneMapWindow.create(parent: Instance, api: Api): Handle
 		local size = UiTheme.phoneSize(56, 42)
 		-- Feste, ueberlappungsfreie Kartenpositionen fuer alle 10 Inseln
 		local MAP_POS: { [string]: Vector2 } = {
-			Harbor = Vector2.new(0.11, 0.24),
-			Home = Vector2.new(0.30, 0.48),
-			GearDesert = Vector2.new(0.49, 0.22),
-			AcidSwamp = Vector2.new(0.49, 0.72),
+			Harbor = Vector2.new(0.09, 0.24),
+			Home = Vector2.new(0.24, 0.24),
+			GearDesert = Vector2.new(0.39, 0.24),
+			LavaForge = Vector2.new(0.55, 0.24),
+			SkyArchipelago = Vector2.new(0.72, 0.24),
+			NeonRuins = Vector2.new(0.91, 0.24),
+			AbyssWreck = Vector2.new(0.14, 0.72),
+			Foundry = Vector2.new(0.32, 0.72),
+			AcidSwamp = Vector2.new(0.50, 0.72),
 			IceFactory = Vector2.new(0.68, 0.72),
-			LavaForge = Vector2.new(0.68, 0.22),
-			SkyArchipelago = Vector2.new(0.86, 0.20),
-			AbyssWreck = Vector2.new(0.15, 0.72),
-			NeonRuins = Vector2.new(0.86, 0.48),
-			ReactorCore = Vector2.new(0.86, 0.76),
-			Foundry = Vector2.new(0.32, 0.76),
+			ReactorCore = Vector2.new(0.86, 0.72),
 		}
 		local ZONE_ICON: { [string]: string } = {
 			Harbor = "icon_zone_harbor",

@@ -50,6 +50,12 @@ Fertig exportiert in exakten Roblox-Creator-Hub-Maßen (0 Text, 0 Wasserzeichen,
 - **10-Zonen-Karte (`ZoneMapWindow.luau`):** Überlappungsfreie feste Kartenpositionen, alle 10 Zonen-Icons, Multiplikator-Chips (`1.0×`..`10×`) und Verbindungslinien.
 - **Boss-HP-Bar (`MainHud.luau`), Shop (`ShopWindow.luau`), Skills (`SkillWindow.luau`), Dock (`StartHud.luau`):** `icon_boss_kraken`, `tex_bar_stripes`, Phasen-Ticks (`25/50/75%`), `TIPP`-Ribbon + Coin-Burst, Tier-Verbindungspfeile, Active-Dock-Highlight.
 
+## Overhaul 81 & 82 — Zero-Glyph-Sweep, Damage-Trail & Low-HP-Vignette
+- **Zero-Glyph-Sweep:** Alle verbleibenden Text-Symbole (`★`, `◆`, `✓`, `■`) aus `MainHud`, `DroneWindow`, `SkillWindow`, `StyleWindow`, `QuestWindow`, `DailyWindow` (`tex_checkmark_stamp`!) und `CollectionController` entfernt.
+- **Boss-HP-Bar Damage-Trail (`MainHud.luau`):** Verzögerter weißer Nachlaufbalken (`0.35s`) hinter dem HP-Fill (0 neue äußere `local`s in `init()`).
+- **Low-HP Danger-Vignette (`StartHud.luau`):** `tex_danger_vignette` blendet unter `35%` HP sanft ein (`LowVfxMode`-sicher).
+
+
 
 
 

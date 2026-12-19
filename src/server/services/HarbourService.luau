@@ -189,6 +189,15 @@ local function _buildStall(area: Instance, onSell: (BasePart) -> ()): ()
 	text.TextColor3 = green
 	text.Text = "$ VERKAUF"
 	text.Parent = gui
+	if AssetRegistry.has("LAND_hafen") then
+		AssetRegistry.cloneVisual("LAND_hafen", CFrame.new(Vector3.new(-28, 0.75, -525)), area, {
+			anchored = true,
+			canCollide = true,
+			alignBottom = true,
+			skipPbrAutoMap = true,
+			maxExtent = 58,
+		})
+	end
 	model.Parent = area
 end
 

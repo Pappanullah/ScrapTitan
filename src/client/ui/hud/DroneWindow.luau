@@ -110,9 +110,9 @@ function DroneWindow.create(parent: Instance)
 				card.setPrice(cash, DRONES[index].cost)
 			else
 				card.state.Text = if index == tier
-					then "✓ AKTIV"
-					elseif index < tier then "✓ ERLEDIGT"
-					else "■ später"
+					then "AKTIV"
+					elseif index < tier then "ERLEDIGT"
+					else "später"
 			end
 		end
 	end

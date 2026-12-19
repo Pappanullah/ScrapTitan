@@ -128,7 +128,14 @@ function DailyWindow.create(parent: Instance)
 			stateLbl.Size = UDim2.new(1, -100, 0, 24)
 			stateLbl.TextXAlignment = Enum.TextXAlignment.Left
 			stateLbl.ZIndex = 36
-			cards[day] = { card = card, state = stateLbl, isJackpot = true }
+			local stamp = StudsUiKit.createCheckmark(
+				card,
+				UDim2.fromOffset(30, 30),
+				UDim2.new(1, -38, 0, 8),
+				39
+			)
+			stamp.Visible = false
+			cards[day] = { card = card, state = stateLbl, stamp = stamp, isJackpot = true }
 		else
 			local dayLbl = WindowKit.label(card, "Tag " .. tostring(day), 16, 4, 18)
 			dayLbl.ZIndex = 36
@@ -144,7 +151,14 @@ function DailyWindow.create(parent: Instance)
 			rewardLbl.ZIndex = 36
 			local stateLbl = WindowKit.label(card, "", 15, if day <= 4 then 85 else 91, 20)
 			stateLbl.ZIndex = 36
-			cards[day] = { card = card, state = stateLbl, isJackpot = false }
+			local stamp = StudsUiKit.createCheckmark(
+				card,
+				UDim2.fromOffset(24, 24),
+				UDim2.new(1, -28, 0, 4),
+				39
+			)
+			stamp.Visible = false
+			cards[day] = { card = card, state = stateLbl, stamp = stamp, isJackpot = false }
 		end
 	end
 
@@ -185,13 +199,13 @@ function DailyWindow.create(parent: Instance)
 			local today = canClaim and day == nextDay
 			local taken = if canClaim then day < nextDay else day <= streak
 			local core = DailyRewardConfig.DAYS[day].kind == "Core"
+			entry.stamp.Visible = taken
 			entry.state.Text = if today
 				then "HEUTE"
-				elseif taken then "✓"
+				elseif taken then "Abgeholt"
 				elseif core then "bringt Geld!"
 				else ""
-			-- das Haekchen gross, damit man Geholtes sofort sieht
-			entry.state.TextSize = if taken then 26 else 15
+			entry.state.TextSize = 15
 			entry.card.BackgroundColor3 = if today
 				then UiTheme.COLORS.ACCENT_AMBER
 				elseif taken then UiTheme.COLORS.ACCENT_SUCCESS

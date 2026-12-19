@@ -733,6 +733,39 @@ local function _buildMenus(screenGui: ScreenGui, openWindow: (string) -> ()): ()
 	end
 
 	local cut = screenGui:FindFirstChild("CutButton")
+	-- Low-HP Danger-Vignette (< 35% HP, ReducedMotion/LowVfxMode-sicher)
+	do
+		local vig = StudsUiKit.createIcon(
+			screenGui,
+			"tex_danger_vignette",
+			UDim2.fromScale(1, 1),
+			UDim2.fromScale(0, 0),
+			1
+		)
+		vig.Name = "LowHpDangerVignette"
+		vig.ScaleType = Enum.ScaleType.Stretch
+		vig.ImageTransparency = 0.45
+		vig.Visible = false
+		local lp = Players.LocalPlayer
+		local function bindChar(char: Model): ()
+			local hum = char:WaitForChild("Humanoid", 5)
+			if not hum or not hum:IsA("Humanoid") then
+				return
+			end
+			local function refresh(): ()
+				local low = hum.MaxHealth > 0
+					and (hum.Health / hum.MaxHealth) < 0.35
+					and hum.Health > 0
+				vig.Visible = low and lp:GetAttribute("LowVfxMode") ~= true
+			end
+			hum.HealthChanged:Connect(refresh)
+			refresh()
+		end
+		if lp.Character then
+			task.spawn(bindChar, lp.Character)
+		end
+		lp.CharacterAdded:Connect(bindChar)
+	end
 	if cut and cut:IsA("TextButton") then
 		cut.Size = UDim2.fromOffset(174, 70)
 		cut.BackgroundColor3 = StudsUiKit.PALETTE.ACCENT_GOLD

@@ -256,9 +256,10 @@ local function _buildChunkyCutter(model: Model, hand: BasePart, tierDef: ExoCutt
 	local grip = CFrame.new(0, -0.2, 0)
 	local axis = Vector3.new(0, -1, -0.35).Unit
 	local barrel = grip * CFrame.lookAt(Vector3.zero, axis)
-	if tierDef.tier == 1 and AssetRegistry.has("WERK_cutter1") then
+	local cutterAsset = "WERK_cutter" .. tostring(math.clamp(tierDef.tier, 1, 4))
+	if AssetRegistry.has(cutterAsset) then
 		local cutterMesh = AssetRegistry.cloneVisual(
-			"WERK_cutter1",
+			cutterAsset,
 			hand.CFrame * barrel * CFrame.new(0, 0.05, -0.9),
 			model,
 			{

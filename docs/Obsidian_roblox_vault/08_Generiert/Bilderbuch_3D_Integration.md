@@ -22,4 +22,15 @@ Headless in Blender 5.3 erstellt, via `tools/sync_fbx_assets.ps1` hochgeladen (`
 - **`IceFactory`:** `FrostDrone`, `IcicleTurret`, `SkidBot`, `SnowGolem`, `LAND_eis` (58-Stud Eis-Zahnrad-Turbine mit Kristall-Säulen).
 - **`LavaForge`:** `EmberImp`, `LavaSlug`, `AnvilBrute`, `SparkSwarm`, `LAND_lava` (58-Stud Schmelz-Amboss-Turm mit Magma-Kaskade).
 
+## Wave 4 & 5 — 36 neue Modelle (`234/234` Assets — 100 % 3D-Welt!)
+Headless in Blender 5.3 erstellt, via `tools/sync_fbx_assets.ps1` hochgeladen (`0 €`), in `AssetRegistry.luau` registriert und live verdrahtet (`skipPbrAutoMap = true`):
+- **`SkyArchipelago`:** `KiteDrone`, `CloudSniper`, `BalloonBomber`, `WindWisp`, `LAND_wolken`
+- **`AbyssWreck`:** `AnglerBot`, `JellyDrifter`, `CrabTank`, `EelSnapper`, `InkSpitter`, `PearlThief`, `LAND_abyss`
+- **`NeonRuins`:** `GlitchBot`, `LaserSentry`, `MirrorDouble`, `CamoStalker`, `DroneMedic`, `ScrapBandit`, `LAND_neon`
+- **`ReactorCore`:** `CoreGuard`, `PlasmaWisp`, `MeltdownBrute`, `ShardSwarm`, `RodCharger`, `FusionHopper`, `LAND_reaktor`
+- **`Harbor`:** `LAND_hafen` (`HarbourService.luau`)
+- **Cutter & Rucksäcke Tier 2–4:** `WERK_cutter2..4` (`ExoCutterVisualService.luau`) & `AUSR_rucksack2..4` (`ExoVisualService.luau`)
+- **3 Zonen-Bosse:** `Boss_BogMother`, `Boss_MagmaSmith`, `Boss_FrostForeman`
+
+
 

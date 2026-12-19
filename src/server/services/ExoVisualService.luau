@@ -211,6 +211,24 @@ local function _buildTier1Pack(model: Model, torso: BasePart): ()
 end
 
 local function _buildTier2Pack(model: Model, torso: BasePart): ()
+	if AssetRegistry.has("AUSR_rucksack2") then
+		local packMesh = AssetRegistry.cloneVisual(
+			"AUSR_rucksack2",
+			torso.CFrame * CFrame.new(0, 0.08, 0.9),
+			model,
+			{
+				anchored = false,
+				canCollide = false,
+				alignBottom = false,
+				skipPbrAutoMap = true,
+				maxExtent = 2.4,
+			}
+		)
+		if packMesh then
+			_enforcePackPhysics(packMesh, torso)
+			return
+		end
+	end
 	local gunmetal = Color3.fromRGB(60, 68, 80)
 	local chrome = Color3.fromRGB(165, 175, 190)
 	local coolingOrange = Color3.fromRGB(255, 125, 32)
@@ -279,6 +297,24 @@ local function _buildTier2Pack(model: Model, torso: BasePart): ()
 end
 
 local function _buildTier3Pack(model: Model, torso: BasePart): ()
+	if AssetRegistry.has("AUSR_rucksack3") then
+		local packMesh = AssetRegistry.cloneVisual(
+			"AUSR_rucksack3",
+			torso.CFrame * CFrame.new(0, 0.1, 0.92),
+			model,
+			{
+				anchored = false,
+				canCollide = false,
+				alignBottom = false,
+				skipPbrAutoMap = true,
+				maxExtent = 2.6,
+			}
+		)
+		if packMesh then
+			_enforcePackPhysics(packMesh, torso)
+			return
+		end
+	end
 	local darkAlloy = Color3.fromRGB(36, 44, 58)
 	local plasmaCyan = Color3.fromRGB(0, 235, 255)
 	local deepCyan = Color3.fromRGB(0, 115, 255)
@@ -342,6 +378,24 @@ local function _buildTier3Pack(model: Model, torso: BasePart): ()
 end
 
 local function _buildTier4Pack(model: Model, torso: BasePart): ()
+	if AssetRegistry.has("AUSR_rucksack4") then
+		local packMesh = AssetRegistry.cloneVisual(
+			"AUSR_rucksack4",
+			torso.CFrame * CFrame.new(0, 0.12, 0.94),
+			model,
+			{
+				anchored = false,
+				canCollide = false,
+				alignBottom = false,
+				skipPbrAutoMap = true,
+				maxExtent = 2.8,
+			}
+		)
+		if packMesh then
+			_enforcePackPhysics(packMesh, torso)
+			return
+		end
+	end
 	local obsidian = Color3.fromRGB(28, 24, 44)
 	local gold = Color3.fromRGB(255, 208, 64)
 	local magenta = Color3.fromRGB(220, 60, 255)

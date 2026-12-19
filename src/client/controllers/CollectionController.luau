@@ -423,7 +423,7 @@ function CollectionController.init(): ()
 	)
 	table.insert(painters, function()
 		total.Text = if state
-			then string.format("★ %d von %d geschafft", state.done, state.total)
+			then string.format("%d von %d geschafft", state.done, state.total)
 			else ""
 		totalDetail.Text = "Die naechsten Ziele"
 	end)
