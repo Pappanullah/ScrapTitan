@@ -252,7 +252,83 @@ end
 -- O76 Paket C: grosses, buntes Schneidwerkzeug. Lauf zeigt entlang des Arms nach vorn.
 local TOOL_SCALE = 1.4
 
+-- Bilderbuch: Rost-Brenner aus Blender (BB_WERK_cutter1). Vorn ist -Z, der Griff liegt unten hinten.
+-- Gibt false zurueck, wenn das Modell fehlt; dann baut der Aufrufer die alte Form.
+local MESH_GRIP_POINT = Vector3.new(0, 0.85, 0.6)
+local MESH_MUZZLE_POINT = Vector3.new(0, 1.36, -1.55)
+
+local function _buildMeshCutter(model: Model, hand: BasePart, tierDef: ExoCutterTierDef): boolean
+	local assets = ReplicatedStorage:FindFirstChild("Assets")
+	local template = if assets then assets:FindFirstChild("BB_WERK_cutter1") else nil
+	if not template or not template:IsA("Model") then
+		return false
+	end
+
+	local axis = Vector3.new(0, -1, -0.35).Unit
+	local barrel = CFrame.new(0, -0.2, 0) * CFrame.lookAt(Vector3.zero, axis)
+	local gripWorld = hand.CFrame * barrel * CFrame.new(0, 0, 0.1 * TOOL_SCALE)
+	local gripFrame = CFrame.new(MESH_GRIP_POINT)
+
+	local function place(rel: CFrame): CFrame
+		return gripWorld * (CFrame.new(rel.Position * TOOL_SCALE) * rel.Rotation)
+	end
+
+	local built = 0
+	for _, desc in ipairs(template:GetDescendants()) do
+		if desc:IsA("MeshPart") then
+			local part = desc:Clone()
+			local hex = string.match(desc.Name, "__(%x%x%x%x%x%x)")
+			part.Name = string.gsub(desc.Name, "%.%d+$", "")
+			part.Size = desc.Size * TOOL_SCALE
+			part.CFrame = place(gripFrame:ToObjectSpace(desc.CFrame))
+			part.Material = Enum.Material.SmoothPlastic
+			if hex == "FF8C2A" then
+				part.Color = tierDef.accentColor
+				part.Material = Enum.Material.Neon
+			elseif hex == "FFF0A0" then
+				part.Color = tierDef.beamColor:Lerp(Color3.new(1, 1, 1), 0.5)
+				part.Material = Enum.Material.Neon
+			elseif hex then
+				part.Color = Color3.fromHex(hex)
+			end
+			part.CastShadow = false
+			part.CanTouch = false
+			part.Parent = model
+			_weldPartToHand(part, hand)
+			built += 1
+		end
+	end
+	if built == 0 then
+		return false
+	end
+
+	-- Spitze: Anker fuer Schneidstrahl und Leuchten (wird vom Client gesucht)
+	local tip = _addProceduralPart(
+		model,
+		hand,
+		"Tip",
+		Vector3.new(0.2, 0.2, 0.2) * TOOL_SCALE,
+		hand.CFrame:ToObjectSpace(place(gripFrame:ToObjectSpace(CFrame.new(MESH_MUZZLE_POINT)))),
+		tierDef.beamColor,
+		Enum.Material.Neon,
+		Enum.PartType.Ball
+	)
+	local att = Instance.new("Attachment")
+	att.Name = "CutterNozzleAttachment"
+	att.Parent = tip
+	local light = Instance.new("PointLight")
+	light.Name = "ExoCutterGlow"
+	light.Color = tierDef.beamColor
+	light.Range = 6
+	light.Brightness = 0.6
+	light.Parent = tip
+	return true
+end
+
 local function _buildChunkyCutter(model: Model, hand: BasePart, tierDef: ExoCutterTierDef): ()
+	if _buildMeshCutter(model, hand, tierDef) then
+		return
+	end
 	local grip = CFrame.new(0, -0.2, 0)
 	local axis = Vector3.new(0, -1, -0.35).Unit
 	local barrel = grip * CFrame.lookAt(Vector3.zero, axis)

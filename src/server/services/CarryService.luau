@@ -216,6 +216,55 @@ function CarryService.recalculateWalkSpeed(player: Player): ()
 	humanoid.WalkSpeed = math.max(6, baseSpeed * (1 - 0.45 * ratio) * coreMult)
 end
 
+-- Bilderbuch: Rucksack aus Blender (BB_AUSR_rucksack) mit vier Fuellstufen am Ruecken.
+-- Gibt false zurueck, wenn das Modell fehlt; dann bleiben die alten Bloecke.
+local BACKPACK_SCALE = 0.52
+local BACKPACK_STAGE_GAP = 4.2
+
+local function _backpackStage(count: number): number
+	if count >= 8 then
+		return 4
+	elseif count >= 5 then
+		return 3
+	elseif count >= 3 then
+		return 2
+	end
+	return 1
+end
+
+local function _buildMeshBackpack(folder: Folder, hrp: BasePart, count: number): boolean
+	local assets = ReplicatedStorage:FindFirstChild("Assets")
+	local template = if assets then assets:FindFirstChild("BB_AUSR_rucksack") else nil
+	if not template then
+		return false
+	end
+	local stage = _backpackStage(count)
+	local tag = "__stufe" .. tostring(stage) .. "__"
+	local origin = Vector3.new(-(stage - 1) * BACKPACK_STAGE_GAP, 1.3, 0)
+	-- sitzt im Gestell der Schrottsammler-Kluft (ScrapOutfitService: Rails bei +-0.72, Tablett unten)
+	local anchor = hrp.CFrame * CFrame.new(0, -0.2, 1.5)
+	local built = 0
+	for _, desc in ipairs(template:GetDescendants()) do
+		if desc:IsA("MeshPart") and string.find(desc.Name, tag, 1, true) then
+			local part = desc:Clone()
+			local hex = string.match(desc.Name, "__(%x%x%x%x%x%x)")
+			part.Size = desc.Size * BACKPACK_SCALE
+			part.CFrame = anchor
+				* (CFrame.new((desc.Position - origin) * BACKPACK_SCALE) * desc.CFrame.Rotation)
+			part.Material = Enum.Material.SmoothPlastic
+			if hex then
+				part.Color = Color3.fromHex(hex)
+			end
+			part.CastShadow = false
+			part.CanTouch = false
+			part.Parent = folder
+			_weldAttachmentPart(part, hrp)
+			built += 1
+		end
+	end
+	return built > 0
+end
+
 function CarryService.updateCarryVisuals(player: Player): ()
 	local suppressed = _suppressDelivery[player] == true
 	_suppressDelivery[player] = nil
@@ -319,6 +368,16 @@ function CarryService.updateCarryVisuals(player: Player): ()
 	local folder = Instance.new("Folder")
 	folder.Name = "CarriedVisuals"
 	folder.Parent = character
+
+	local plainCount = 0
+	for _, item in ipairs(session.carriedItems) do
+		if not item.isCore then
+			plainCount += 1
+		end
+	end
+	if plainCount > 0 and _buildMeshBackpack(folder, hrp, plainCount) then
+		return
+	end
 
 	local blockIdx = 0
 	for _, item in ipairs(session.carriedItems) do
@@ -471,6 +530,86 @@ function CarryService.tryPickup(player: Player, dropId: string): boolean
 	return true
 end
 
+-- Bilderbuch: Beute aus Blender (BB_BEUTE_start). Der Quader bleibt als unsichtbarer Koerper
+-- (Groesse, Physik, Aufheben unveraendert); die Teile sind nur aufgeschweisst.
+local LOOT_SCRAP_GROUPS = { "beinteil", "kaeferrad", "feder", "uhr", "muenze" }
+local LOOT_KEYWORDS: { { string } } = {
+	{ "bein", "beinteil" },
+	{ "leg", "beinteil" },
+	{ "zahn", "kaeferrad" },
+	{ "gear", "kaeferrad" },
+	{ "rad", "kaeferrad" },
+	{ "feder", "feder" },
+	{ "spring", "feder" },
+	{ "uhr", "uhr" },
+	{ "clock", "uhr" },
+	{ "muenz", "muenze" },
+	{ "coin", "muenze" },
+}
+
+local function _lootGroup(item: CarriedItem): string
+	if item.isCore then
+		return "kern"
+	end
+	local lowerName = string.lower(item.name)
+	for _, pair in ipairs(LOOT_KEYWORDS) do
+		if string.find(lowerName, pair[1], 1, true) then
+			return pair[2]
+		end
+	end
+	local sum = 0
+	for i = 1, #item.id do
+		sum += string.byte(item.id, i)
+	end
+	return LOOT_SCRAP_GROUPS[sum % #LOOT_SCRAP_GROUPS + 1]
+end
+
+local function _attachMeshLoot(part: Part, item: CarriedItem): boolean
+	if item.mutationId or item.mutationColor then
+		return false
+	end
+	local assets = ReplicatedStorage:FindFirstChild("Assets")
+	local template = if assets then assets:FindFirstChild("BB_BEUTE_start") else nil
+	if not template then
+		return false
+	end
+	local tag = "__" .. _lootGroup(item) .. "__"
+	local picked: { MeshPart } = {}
+	local lo = Vector3.one * math.huge
+	local hi = Vector3.one * -math.huge
+	for _, desc in ipairs(template:GetDescendants()) do
+		if desc:IsA("MeshPart") and string.find(desc.Name, tag, 1, true) then
+			table.insert(picked, desc)
+			lo = lo:Min(desc.Position - desc.Size / 2)
+			hi = hi:Max(desc.Position + desc.Size / 2)
+		end
+	end
+	if #picked == 0 then
+		return false
+	end
+	local extent = math.max(hi.X - lo.X, hi.Y - lo.Y, hi.Z - lo.Z)
+	local scale = (if item.isCore then 2.4 else 1.9) / math.max(extent, 0.1)
+	local center = (lo + hi) / 2
+	for _, src in ipairs(picked) do
+		local mesh = src:Clone()
+		local hex = string.match(src.Name, "__(%x%x%x%x%x%x)")
+		mesh.Size = src.Size * scale
+		mesh.CFrame = part.CFrame
+			* (CFrame.new((src.Position - center) * scale) * src.CFrame.Rotation)
+		mesh.Material = Enum.Material.SmoothPlastic
+		if hex then
+			mesh.Color = Color3.fromHex(hex)
+		end
+		mesh.CastShadow = false
+		mesh.CanTouch = false
+		mesh.CanQuery = false
+		mesh.Parent = part
+		_weldAttachmentPart(mesh, part)
+	end
+	part.Transparency = 1
+	return true
+end
+
 function CarryService.spawnDropAtPosition(
 	item: CarriedItem,
 	position: Vector3,
@@ -485,6 +624,7 @@ function CarryService.spawnDropAtPosition(
 	if item.mutationId then
 		MutationConfig.applyVisuals(part, MutationConfig.get(item.mutationId))
 	end
+	_attachMeshLoot(part, item)
 	CarryService.registerDrop(part, item, magnetDelay)
 end
 
