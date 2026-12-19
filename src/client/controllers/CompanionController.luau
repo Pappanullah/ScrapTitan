@@ -7,9 +7,9 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
 local Workspace = game:GetService("Workspace")
 
-local PetConfig = require(
-	ReplicatedStorage:WaitForChild("Shared"):WaitForChild("config"):WaitForChild("PetConfig")
-)
+local Shared = ReplicatedStorage:WaitForChild("Shared")
+local AssetRegistry = require(Shared:WaitForChild("config"):WaitForChild("AssetRegistry"))
+local PetConfig = require(Shared:WaitForChild("config"):WaitForChild("PetConfig"))
 
 local CompanionController = {}
 
@@ -39,6 +39,35 @@ end
 local function _build(def: PetConfig.PetDef): Model
 	local model = Instance.new("Model")
 	model.Name = "Companion_" .. def.id
+	if AssetRegistry.has(def.id) then
+		local visual = AssetRegistry.cloneVisual(def.id, CFrame.new(), model, {
+			anchored = true,
+			canCollide = false,
+			alignBottom = false,
+			skipPbrAutoMap = true,
+			maxExtent = 3.2,
+		})
+		if visual then
+			local function prep(p: BasePart): ()
+				p.Anchored = true
+				p.CanCollide = false
+				p.CanQuery = false
+				p.CanTouch = false
+				p.CastShadow = false
+			end
+			if visual:IsA("BasePart") then
+				prep(visual)
+			else
+				for _, desc in ipairs(visual:GetDescendants()) do
+					if desc:IsA("BasePart") then
+						prep(desc)
+					end
+				end
+			end
+			model.WorldPivot = CFrame.new()
+			return model
+		end
+	end
 	local ball, block = Enum.PartType.Ball, Enum.PartType.Block
 	local dark = Color3.fromRGB(46, 42, 66)
 	_part(model, ball, Vector3.one * 2.4, Vector3.zero, def.color)

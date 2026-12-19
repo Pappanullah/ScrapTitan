@@ -256,6 +256,51 @@ local function _buildChunkyCutter(model: Model, hand: BasePart, tierDef: ExoCutt
 	local grip = CFrame.new(0, -0.2, 0)
 	local axis = Vector3.new(0, -1, -0.35).Unit
 	local barrel = grip * CFrame.lookAt(Vector3.zero, axis)
+	if tierDef.tier == 1 and AssetRegistry.has("WERK_cutter1") then
+		local cutterMesh = AssetRegistry.cloneVisual(
+			"WERK_cutter1",
+			hand.CFrame * barrel * CFrame.new(0, 0.05, -0.9),
+			model,
+			{
+				anchored = false,
+				canCollide = false,
+				alignBottom = false,
+				skipPbrAutoMap = true,
+				maxExtent = 3.2,
+			}
+		)
+		if cutterMesh then
+			if cutterMesh:IsA("BasePart") then
+				_weldPartToHand(cutterMesh, hand)
+			else
+				for _, desc in ipairs(cutterMesh:GetDescendants()) do
+					if desc:IsA("BasePart") then
+						_weldPartToHand(desc, hand)
+					end
+				end
+			end
+			local tip = _addProceduralPart(
+				model,
+				hand,
+				"Tip",
+				Vector3.new(0.28, 0.28, 0.28),
+				barrel * CFrame.new(0, 0.08, -2.55),
+				tierDef.beamColor,
+				Enum.Material.Neon,
+				Enum.PartType.Ball
+			)
+			local att = Instance.new("Attachment")
+			att.Name = "CutterNozzleAttachment"
+			att.Parent = tip
+			local light = Instance.new("PointLight")
+			light.Name = "ExoCutterGlow"
+			light.Color = tierDef.beamColor
+			light.Range = 6
+			light.Brightness = 0.6
+			light.Parent = tip
+			return
+		end
+	end
 	local orange = tierDef.accentColor
 	local cream = Color3.fromRGB(236, 228, 208)
 	local dark = Color3.fromRGB(44, 48, 60)

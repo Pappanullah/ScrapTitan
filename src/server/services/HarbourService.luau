@@ -9,6 +9,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Workspace = game:GetService("Workspace")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
+local AssetRegistry = require(Shared:WaitForChild("config"):WaitForChild("AssetRegistry"))
 local Remotes = require(Shared:WaitForChild("network"):WaitForChild("Remotes"))
 local PlayerDataService = require(script.Parent:WaitForChild("PlayerDataService"))
 local SecurityAudit = require(script.Parent:WaitForChild("SecurityAudit"))
@@ -154,13 +155,24 @@ local function _buildStall(area: Instance, onSell: (BasePart) -> ()): ()
 	pad.Transparency = 0.25
 	pad.CanCollide = false
 	pad.Touched:Connect(onSell)
-	for _, x in { -6, 6 } do
-		add("Post", Vector3.new(0.9, 9, 0.9), Vector3.new(x, 4.5, -6), navy)
-		add("Post", Vector3.new(0.9, 9, 0.9), Vector3.new(x, 4.5, 6), navy)
-	end
-	for i = 0, 6 do
-		local color = if i % 2 == 0 then green else Color3.fromRGB(246, 246, 240)
-		add("Roof", Vector3.new(2, 0.6, 14), Vector3.new(-6 + i * 2, 9.3, 0), color)
+	local stallMesh = if AssetRegistry.has("GEB_verkaufsstand")
+		then AssetRegistry.cloneVisual("GEB_verkaufsstand", CFrame.new(center), model, {
+			anchored = true,
+			canCollide = true,
+			alignBottom = true,
+			skipPbrAutoMap = true,
+			maxExtent = 18,
+		})
+		else nil
+	if not stallMesh then
+		for _, x in { -6, 6 } do
+			add("Post", Vector3.new(0.9, 9, 0.9), Vector3.new(x, 4.5, -6), navy)
+			add("Post", Vector3.new(0.9, 9, 0.9), Vector3.new(x, 4.5, 6), navy)
+		end
+		for i = 0, 6 do
+			local color = if i % 2 == 0 then green else Color3.fromRGB(246, 246, 240)
+			add("Roof", Vector3.new(2, 0.6, 14), Vector3.new(-6 + i * 2, 9.3, 0), color)
+		end
 	end
 
 	local gui = Instance.new("BillboardGui")

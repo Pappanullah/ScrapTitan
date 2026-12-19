@@ -35,6 +35,10 @@
                                   "sha256":  "0337d02a6a045c49bd5d9cb56367e9969c31b004741e7bed0f99fc224a090b03",
                                   "assetId":  "96134391842307"
                               },
+    "AUSR_rucksack":  {
+                          "sha256":  "cf89992d934a215604b41521707d8d42e4ebce3897dc4861139e8e45bfd62c0f",
+                          "assetId":  "93930776713267"
+                      },
     "BazaarContractTerminal":  {
                                    "sha256":  "2f2e9c39652951e8befd09978b27d52612c2ece0146a90d8a7e4d4514b9fefd9",
                                    "assetId":  "99778209003943"
@@ -63,6 +67,10 @@
                                    "sha256":  "73deff85121210ea0925f26821d0afc7a8a056d5ace5c8eef97f74dfec9e02d2",
                                    "assetId":  "111631759872317"
                                },
+    "BEUTE_start":  {
+                        "sha256":  "d52f399dd1d8ff29940b39981c0be20cb890469e1b406bba2dc548bd35a9de4b",
+                        "assetId":  "87705631399674"
+                    },
     "BossRushBeacon":  {
                            "sha256":  "eba3a0bdd0e8bdd63ffe20ff95131ee9631c5844dc00ae511cd15363ff40cdd3",
                            "assetId":  "84389142865768"
@@ -75,6 +83,14 @@
                                "sha256":  "9f479d3dd6c104b6887f4d51421b251bd3931fa46d2e0db577ab7468f703ef40",
                                "assetId":  "99287467534198"
                            },
+    "ClockMender":  {
+                        "sha256":  "c8780fe7b02fe6c138982d701c87d4741d51e3c151c1ee62d31adc66d1864c2f",
+                        "assetId":  "71202272658070"
+                    },
+    "CogBeetle":  {
+                      "sha256":  "191af5d31b2fc1639fe5ddac8786c00d502954bf8f8476dce841e0418721ffff",
+                      "assetId":  "120967802466967"
+                  },
     "CoreAbyssal":  {
                         "sha256":  "77b563ccde2f513fa48447c7a0bc8c8ee92908ce299c7c65a1bd5845fc8cc6c0",
                         "assetId":  "120459014486584"
@@ -127,10 +143,18 @@
                                  "sha256":  "2b99960a23ed8cf5c5e66dd13d6a6d3c28f4a74caf95a2e346c730fb19521085",
                                  "assetId":  "101535367619610"
                              },
+    "DustDevilBot":  {
+                         "sha256":  "9acd8f169b28290a8784d1ad0f2cdc9c906eca38376a7c60aa3f359e6bc0f9d3",
+                         "assetId":  "90584805098835"
+                     },
     "FusionDroneCorePod":  {
                                "sha256":  "0a559f6116ea3019f01c8a36bef7a0e8e19d21be21e116cf469e61efa1039df7",
                                "assetId":  "82268160560424"
                            },
+    "GEB_verkaufsstand":  {
+                              "sha256":  "48f9da1056971cbd7c32833c1ffe1d61e66d36ef85bb48f363984b134eea981b",
+                              "assetId":  "115757294674972"
+                          },
     "HangarShowcaseTerminal":  {
                                    "sha256":  "03413fce14d82260943dbb0ffd10e760af0b28d935876119b964a1a64b4e892f",
                                    "assetId":  "74200680385582"
@@ -163,6 +187,10 @@
                               "sha256":  "08fa4ffcbcd80b8f658d0d0f461d214ad5ccc6989a12bdb5234f8ca347ba7de1",
                               "assetId":  "110189388739608"
                           },
+    "LAND_wueste":  {
+                        "sha256":  "5a7e8089d677069a02fc97d61415bf0a9aca4beb8c02664d58ee49684169beac",
+                        "assetId":  "74977161814022"
+                    },
     "OverchargeBreachCore":  {
                                  "sha256":  "7889872f600534ab68eb36a45ebc67182c300b7e1e33ec12a9e001c1e7a44286",
                                  "assetId":  "79737511230864"
@@ -255,6 +283,10 @@
                                 "sha256":  "3908e9537aed1c9489f9ee61ef732d9561850a94d862f819a05abbe340f09db0",
                                 "assetId":  "70739253246840"
                             },
+    "SandSkitter":  {
+                        "sha256":  "bf2c77e8d3bfa5b51e7659305d19132317b2233efb0daedd3637ccd0aecbf8a7",
+                        "assetId":  "122877263769992"
+                    },
     "ScaffoldCatwalkTower":  {
                                  "sha256":  "27fc1962086e113d3d69b11bb0a3c42aad2974d7b0abddc69ab342ecb59b8e61",
                                  "assetId":  "136900657535645"
@@ -303,6 +335,10 @@
                             "sha256":  "20648f9204278b99de37b291c1e024ad9654f4d37b76970405f97467fe25dce9",
                             "assetId":  "129800172351142"
                         },
+    "SpringJumper":  {
+                         "sha256":  "b8119946b5246387d8fc7337ca2737fa9516c401504275ffe93cf893f1d30501",
+                         "assetId":  "140628625735797"
+                     },
     "StaggerResonanceNode":  {
                                  "sha256":  "e955f637c50346cf29a82db28b9bf8e35ee06936887bd34e67337d334183f4c2",
                                  "assetId":  "128890489966204"
@@ -643,6 +679,14 @@
                                     "sha256":  "4d7f4eb7fe0fcf8835915e3c14f8202b6ba4062e56c4707cd78193624d0cfa3a",
                                     "assetId":  "132496470359371"
                                 },
+    "WERK_cutter1":  {
+                         "sha256":  "95e1feebcec02b7a57ada3190e0c8df31973ed1b282730b4ba11098d45e092bd",
+                         "assetId":  "110030839013994"
+                     },
+    "Zahni":  {
+                  "sha256":  "70ccf55f92b4af91c7f394dd55da263431d5c5282937b6aa04378c9f86b09bec",
+                  "assetId":  "126909762324585"
+              },
     "ZiplineAnchorRig":  {
                              "sha256":  "32787144126cc86e74303ed1e99af380a994dd4b21b8d6bb2796f4b6b9ddfb07",
                              "assetId":  "117894058474761"

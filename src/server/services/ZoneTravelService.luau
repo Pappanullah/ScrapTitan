@@ -8,6 +8,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Workspace = game:GetService("Workspace")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
+local AssetRegistry = require(Shared:WaitForChild("config"):WaitForChild("AssetRegistry"))
 local FeatureFlags = require(Shared:WaitForChild("config"):WaitForChild("FeatureFlags"))
 local WorldConfig = require(Shared:WaitForChild("config"):WaitForChild("WorldConfig"))
 
@@ -155,6 +156,37 @@ local function _spawnOre(zoneId: WorldConfig.ZoneId, entry: typeof(BUILT[1]), po
 	part:SetAttribute("KeepColor", true)
 	part.CFrame = CFrame.new(position + Vector3.new(0, 1.4, 0))
 		* CFrame.Angles(0.4, math.random() * 6, 0.3)
+	if AssetRegistry.has("BEUTE_start") then
+		local lootMesh = AssetRegistry.cloneVisual("BEUTE_start", part.CFrame, part, {
+			anchored = false,
+			canCollide = false,
+			alignBottom = false,
+			skipPbrAutoMap = true,
+			maxExtent = 3.0,
+		})
+		if lootMesh then
+			part.Transparency = 1
+			local function weldLoot(p: BasePart): ()
+				p.Anchored = false
+				p.CanCollide = false
+				p.CanQuery = false
+				p.Massless = true
+				local w = Instance.new("WeldConstraint")
+				w.Part0 = part
+				w.Part1 = p
+				w.Parent = p
+			end
+			if lootMesh:IsA("BasePart") then
+				weldLoot(lootMesh)
+			else
+				for _, desc in ipairs(lootMesh:GetDescendants()) do
+					if desc:IsA("BasePart") then
+						weldLoot(desc)
+					end
+				end
+			end
+		end
+	end
 	local light = Instance.new("PointLight")
 	light.Color = entry.color
 	light.Range = 8
@@ -413,6 +445,20 @@ function ZoneTravelService.init(): ()
 		local def = WorldConfig.get(entry.zoneId)
 		local folder, layout = ZoneIsland.build(Workspace, entry.zoneId)
 		_layouts[entry.zoneId] = layout
+		if entry.zoneId == "GearDesert" and AssetRegistry.has("LAND_wueste") then
+			AssetRegistry.cloneVisual(
+				"LAND_wueste",
+				CFrame.new(layout.center + Vector3.new(0, 0.75, -52)),
+				folder,
+				{
+					anchored = true,
+					canCollide = true,
+					alignBottom = true,
+					skipPbrAutoMap = true,
+					maxExtent = 58,
+				}
+			)
+		end
 		local label = PAD_LABEL[entry.zoneId]
 		_pad(folder, layout.homePad, label, def.accent, function(player: Player)
 			local session = PlayerDataService.get(player)

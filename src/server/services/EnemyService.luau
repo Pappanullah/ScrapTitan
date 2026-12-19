@@ -12,6 +12,7 @@ local RunService = game:GetService("RunService")
 local Workspace = game:GetService("Workspace")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
+local AssetRegistry = require(Shared:WaitForChild("config"):WaitForChild("AssetRegistry"))
 local FeatureFlags = require(Shared:WaitForChild("config"):WaitForChild("FeatureFlags"))
 local EnemyConfig = require(Shared:WaitForChild("config"):WaitForChild("EnemyConfig"))
 local WorldConfig = require(Shared:WaitForChild("config"):WaitForChild("WorldConfig"))
@@ -135,38 +136,79 @@ local function _build(def: Def, position: Vector3): (Model, BasePart, { BasePart
 
 	local parts: { BasePart } = {}
 	local top = 0
-	for _, spec in def.parts do
-		local p = Instance.new("Part")
-		p.Name = "Part"
-		p.Size = spec.size
-		p.Color = _colorFor(def, spec.color)
-		p.Material = if spec.color == "glow"
-			then Enum.Material.Neon
-			else Enum.Material.SmoothPlastic
-		if spec.kind == "ball" then
-			p.Shape = Enum.PartType.Ball
-		elseif spec.kind == "cyl" then
-			p.Shape = Enum.PartType.Cylinder
+	local meshVisual = if AssetRegistry.has(def.id)
+		then AssetRegistry.cloneVisual(def.id, root.CFrame, model, {
+			anchored = false,
+			canCollide = false,
+			alignBottom = true,
+			skipPbrAutoMap = true,
+			maxExtent = 6.5,
+		})
+		else nil
+
+	if meshVisual then
+		local function bindMeshPart(p: BasePart): ()
+			p.CanCollide = false
+			p.CanTouch = false
+			p.CanQuery = true
+			p.Massless = true
+			p.Anchored = false
+			p.CastShadow = false
+			p:SetAttribute("KeepColor", true)
+			p:SetAttribute("IsZoneEnemy", true)
+			p:SetAttribute("EnemyId", def.id)
+			local weld = Instance.new("WeldConstraint")
+			weld.Part0 = root
+			weld.Part1 = p
+			weld.Parent = p
+			table.insert(parts, p)
+			local localTop = (p.Position.Y + p.Size.Y * 0.5) - root.Position.Y
+			top = math.max(top, localTop)
 		end
-		p.TopSurface = Enum.SurfaceType.Smooth
-		p.BottomSurface = Enum.SurfaceType.Smooth
-		p.CanCollide = false
-		p.CanTouch = false
-		p.CanQuery = true
-		p.Massless = true
-		p.Anchored = false
-		p.CastShadow = false
-		p:SetAttribute("KeepColor", true)
-		p:SetAttribute("IsZoneEnemy", true)
-		p:SetAttribute("EnemyId", def.id)
-		p.CFrame = root.CFrame * CFrame.new(spec.offset)
-		local weld = Instance.new("WeldConstraint")
-		weld.Part0 = root
-		weld.Part1 = p
-		weld.Parent = p
-		p.Parent = model
-		table.insert(parts, p)
-		top = math.max(top, spec.offset.Y + spec.size.Y / 2)
+		if meshVisual:IsA("BasePart") then
+			bindMeshPart(meshVisual)
+		else
+			for _, desc in ipairs(meshVisual:GetDescendants()) do
+				if desc:IsA("BasePart") then
+					bindMeshPart(desc)
+				end
+			end
+		end
+		top = math.max(top, 3.5)
+	else
+		for _, spec in def.parts do
+			local p = Instance.new("Part")
+			p.Name = "Part"
+			p.Size = spec.size
+			p.Color = _colorFor(def, spec.color)
+			p.Material = if spec.color == "glow"
+				then Enum.Material.Neon
+				else Enum.Material.SmoothPlastic
+			if spec.kind == "ball" then
+				p.Shape = Enum.PartType.Ball
+			elseif spec.kind == "cyl" then
+				p.Shape = Enum.PartType.Cylinder
+			end
+			p.TopSurface = Enum.SurfaceType.Smooth
+			p.BottomSurface = Enum.SurfaceType.Smooth
+			p.CanCollide = false
+			p.CanTouch = false
+			p.CanQuery = true
+			p.Massless = true
+			p.Anchored = false
+			p.CastShadow = false
+			p:SetAttribute("KeepColor", true)
+			p:SetAttribute("IsZoneEnemy", true)
+			p:SetAttribute("EnemyId", def.id)
+			p.CFrame = root.CFrame * CFrame.new(spec.offset)
+			local weld = Instance.new("WeldConstraint")
+			weld.Part0 = root
+			weld.Part1 = p
+			weld.Parent = p
+			p.Parent = model
+			table.insert(parts, p)
+			top = math.max(top, spec.offset.Y + spec.size.Y / 2)
+		end
 	end
 
 	local gui = Instance.new("BillboardGui")

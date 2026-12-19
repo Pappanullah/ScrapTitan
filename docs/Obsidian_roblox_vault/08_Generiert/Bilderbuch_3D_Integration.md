@@ -1,0 +1,11 @@
+# Bilderbuch 3D-Welt-Integration (11/11 Blender-Modelle live)
+
+Verknüpft mit: [[Systemkarte]] · [[UI_Redesign_Studs]]
+
+## Hochgeladen & hydriert (175/175 Assets in `ReplicatedStorage.Assets`)
+Alle 11 Modelle aus `assets/blender/bilderbuch/` wurden nach `assets/blender/exports/` übernommen, via `tools/sync_fbx_assets.ps1` auf Roblox Open Cloud hochgeladen (`0 €`), in `src/shared/config/AssetRegistry.luau` + `src/shared/config/FbxAssetIds.luau` registriert und in Studio hydriert (`skipPbrAutoMap = true`, um die bunten Bilderbuch-Farben zu erhalten):
+
+1. **5 Wüsten-Gegner (`EnemyService.luau`):** `SandSkitter`, `CogBeetle`, `SpringJumper`, `DustDevilBot`, `ClockMender` — voll verschweißt, `CanQuery = true`, `Massless = true`.
+2. **Begleiter (`CompanionController.luau`):** `Zahni` — echter 3D-Roboter-Begleiter neben dem Spieler.
+3. **Ausrüstung (`ExoVisualService.luau`, `ExoCutterVisualService.luau`):** `AUSR_rucksack` (Tier-1-Exo-Pack) und `WERK_cutter1` (Tier-1-Hand-Cutter mit leuchtender Düse).
+4. **Welt & Beute (`HarbourService.luau`, `ZoneTravelService.luau`):** `GEB_verkaufsstand` (Hafen-Verkaufsstand), `LAND_wueste` (58-Stud-Wahrzeichen in `GearDesert`) und `BEUTE_start` (3D-Erz-/Beute-Pickups).
