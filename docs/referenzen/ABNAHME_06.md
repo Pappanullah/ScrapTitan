@@ -76,3 +76,9 @@ Beweisstufe C. Ausserdem getestet und verworfen: Huelle aus Vorne- und Seitenumr
 |---|---|---|---|---|---|
 | Frost-Vorarbeiter | 4592 | 0,69 / 0,80 | 7,3 | blaue Schulterpanzer mit Goldkanten statt oranger Kugeln, kleinere Helmkrempe | Gesicht unter dem Bart nur ein weisser Klumpen, Kristalle zu duenn, Faeuste ohne Finger, Koerper zu kastig-breit |
 | Magma-Schmied | 3962 | 0,74 / 0,75 | 7,3 | Kopf gross mit Gasmaske, zwei Filtern, orangen Augen in Goldringen, Schweisserkappe | Zange rechts nur Dreibein, Schuerze flach, Arme zu rund statt gepanzert, kein Hammerkopf-Detail |
+
+## Nachtrag 6: Sturm-Admiral nachgebessert (`blender_bosse9.py`, Stufe C)
+| Boss | Dreiecke | Deckung vorne / Seite | Note | Was jetzt stimmt | Groesste Fehler |
+|---|---|---|---|---|---|
+| Sturm-Admiral | 7044 | 0,69 / 0,58 | 7,2 | Segel als Stoff mit Falten und Rahen statt Wolkenkugeln, Muetze kleiner und tiefer | Muetze ohne Schirm-Form und Wappen, Propeller-Beine als Pappe, Rumpf zu rund (Bild: Bootsform mit Kiel), Segel im Bild breiter und gewoelbt |
+Moor-Mutter und Krake angesehen: bereits nah am Bild, keine Aenderung in dieser Runde (offene Fehler: Moor-Mutter Loeffel/Arme, Krake Fangarme duenner als im Bild).
