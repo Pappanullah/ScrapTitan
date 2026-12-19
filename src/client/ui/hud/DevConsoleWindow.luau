@@ -1099,7 +1099,7 @@ function DevConsoleWindow.create(parent: Instance, api: Api): Handle
 	end)
 
 	local function setStatus(text: string, ok: boolean): ()
-		status.Text = (if ok then "✓ " else "X ") .. text
+		status.Text = (if ok then "OK: " else "X ") .. text
 		status.TextColor3 = if ok then COLORS.ACCENT_SUCCESS else COLORS.ACCENT_DANGER
 	end
 	handleRef.status = setStatus
@@ -1148,7 +1148,7 @@ function DevConsoleWindow.create(parent: Instance, api: Api): Handle
 			if kind == "result" then
 				local ok = payload.ok == true
 				local text = tostring(payload.text or "")
-				status.Text = (if ok then "✓ " else "X ") .. text
+				status.Text = (if ok then "OK: " else "X ") .. text
 				status.TextColor3 = if ok then COLORS.ACCENT_SUCCESS else COLORS.ACCENT_DANGER
 				table.insert(
 					logLines,

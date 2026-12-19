@@ -272,6 +272,19 @@ Alle `.fbx`-Dateien aus `assets/blender/exports/` per Drag-and-Drop in den Roblo
 | `TitanArmorPlateDebris.fbx` | `TitanArmorPlateDebris` |
 | `ServerBountyHoloBoard.fbx` | `ServerBountyHoloBoard` |
 
+### Overhaul 83 — 100 % 3D-Boss-Revolution (9 neue Zonen- & Welt-Bosse → 243/243)
+| `.fbx`-Datei (`assets/blender/exports/`) | Target `Model` in `ReplicatedStorage/Assets` |
+| :--- | :--- |
+| `Boss_RustKraken.fbx` | `Boss_RustKraken` |
+| `Boss_ClockworkSphinx.fbx` | `Boss_ClockworkSphinx` |
+| `Boss_StormAdmiral.fbx` | `Boss_StormAdmiral` |
+| `Boss_LeviathanBell.fbx` | `Boss_LeviathanBell` |
+| `Boss_GridWarden.fbx` | `Boss_GridWarden` |
+| `Boss_CoreSovereign.fbx` | `Boss_CoreSovereign` |
+| `Boss_SkyWhale.fbx` | `Boss_SkyWhale` |
+| `Boss_GoldColossus.fbx` | `Boss_GoldColossus` |
+| `Boss_SlagHeart.fbx` | `Boss_SlagHeart` |
+
 ## Studio-Import-Checkliste (Roblox 3D Importer)
 1. **Ordner anlegen:** In `ReplicatedStorage` einen `Folder` namens **`Assets`** erstellen.
 2. **Importieren:** `Avatar` / `3D Importer` nutzen, `Scale Unit = Studs` (oder `Meters` mit passender Gr��e, z. B. Cutter ca. `1.8` Studs lang, Titan-Kopf ca. `5.5` Studs breit).

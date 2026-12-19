@@ -19,9 +19,9 @@ local StudsUiKit = require(script.Parent:WaitForChild("StudsUiKit"))
 local QuestWindow = {}
 
 local TEXTS: { [string]: { string } } = {
-	CutParts8 = { "⚡", "Schneide 8 Teile" },
-	SellCargo3 = { "⇄", "Verkaufe 3-mal" },
-	DefeatTitan1 = { "★", "Besiege 1 Titan" },
+	CutParts8 = { "", "Schneide 8 Teile" },
+	SellCargo3 = { "", "Verkaufe 3-mal" },
+	DefeatTitan1 = { "", "Besiege 1 Titan" },
 }
 local ICONS: { [string]: string } = {
 	CutParts8 = "CutterPower",
@@ -55,7 +55,7 @@ function QuestWindow.create(parent: Instance)
 	local cards = {}
 	for index, questId in ipairs(GadgetConfig.QUEST_ORDER) do
 		local def = GadgetConfig.QUESTS[questId]
-		local text = TEXTS[questId] or { "✓", def.displayName }
+		local text = TEXTS[questId] or { "", def.displayName }
 		local card = WindowKit.box(questPage, UiTheme.COLORS.BG_CARD)
 		card.Position = UDim2.new((index - 1) / 3, 4, 0, 0)
 		card.Size = UDim2.new(1 / 3, -8, 1, -4)

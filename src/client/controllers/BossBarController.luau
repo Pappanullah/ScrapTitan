@@ -2,9 +2,15 @@
 -- Lebensleiste fuer Bosse der Zonen: liest nur die Attribute der Modelle in Workspace.ZoneBosses.
 -- Eigenes ScreenGui, damit MainHud unberuehrt bleibt.
 
+local Debris = game:GetService("Debris")
 local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local SoundService = game:GetService("SoundService")
+local TweenService = game:GetService("TweenService")
 local Workspace = game:GetService("Workspace")
 
+local Shared = ReplicatedStorage:WaitForChild("Shared")
+local AsphaltAudioAssets = require(Shared:WaitForChild("config"):WaitForChild("AsphaltAudioAssets"))
 local UiTheme = require(script.Parent.Parent:WaitForChild("ui"):WaitForChild("UiTheme"))
 
 local BossBarController = {}
@@ -82,9 +88,84 @@ function BossBarController.init(): ()
 	callout.AnchorPoint = Vector2.new(0.5, 0.5)
 	callout.Visible = false
 
+	local lastHitSeen = 0
+	local lastPhaseSeen = 0
+	local lastTeleSeen = 0
+	local lastDefeatSeen = (Workspace:GetAttribute("BossDefeatedAt") :: number?) or 0
+	local hitFlash = Instance.new("Highlight")
+	hitFlash.Name = "BossHitFlash"
+	hitFlash.FillColor = Color3.new(1, 1, 1)
+	hitFlash.FillTransparency = 1
+	hitFlash.OutlineTransparency = 1
+	hitFlash.DepthMode = Enum.HighlightDepthMode.Occluded
+	hitFlash.Parent = Workspace
+
+	local function playBossSfx(key: AsphaltAudioAssets.AudioKey, pitch: number, vol: number): ()
+		if player:GetAttribute("MuteAudio") == true then
+			return
+		end
+		local s = Instance.new("Sound")
+		s.SoundId =
+			AsphaltAudioAssets.resolveSoundId(key, "rbxasset://sounds/electronicpingshort.wav")
+		s.PlaybackSpeed = pitch
+		s.Volume = vol
+		s.Parent = SoundService
+		s:Play()
+		Debris:AddItem(s, 3.0)
+	end
+
+	local function spawnVictoryBurst(pos: Vector3, color: Color3): ()
+		if player:GetAttribute("LowVfxMode") == true then
+			return
+		end
+		local rng = Random.new()
+		for i = 1, 14 do
+			local p = Instance.new("Part")
+			p.Name = "BossVictorySpark"
+			p.Shape = Enum.PartType.Ball
+			p.Size = Vector3.new(1.2, 1.2, 1.2)
+			p.Color = if i % 2 == 0 then Color3.fromRGB(255, 220, 70) else color
+			p.Material = Enum.Material.Neon
+			p.Anchored = true
+			p.CanCollide = false
+			p.CanQuery = false
+			p.CanTouch = false
+			p.CFrame = CFrame.new(pos + Vector3.new(0, 6, 0))
+			p.Parent = Workspace
+			local ang = i / 14 * math.pi * 2
+			local target = pos
+				+ Vector3.new(
+					math.cos(ang) * rng:NextNumber(10, 22),
+					rng:NextNumber(8, 20),
+					math.sin(ang) * rng:NextNumber(10, 22)
+				)
+			TweenService
+				:Create(p, TweenInfo.new(0.85, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
+					Position = target,
+					Size = Vector3.new(0.2, 0.2, 0.2),
+					Transparency = 1,
+				})
+				:Play()
+			Debris:AddItem(p, 0.95)
+		end
+	end
+
 	task.spawn(function()
 		while gui.Parent do
 			task.wait(0.1)
+			local defeatAt = (Workspace:GetAttribute("BossDefeatedAt") :: number?) or 0
+			if defeatAt > lastDefeatSeen then
+				lastDefeatSeen = defeatAt
+				playBossSfx("VictorySting", 1.0, 0.55)
+				local dPos = Workspace:GetAttribute("BossDefeatedPos")
+				local dCol = Workspace:GetAttribute("BossDefeatedColor")
+				if typeof(dPos) == "Vector3" then
+					spawnVictoryBurst(
+						dPos,
+						if typeof(dCol) == "Color3" then dCol else Color3.fromRGB(255, 208, 60)
+					)
+				end
+			end
 			local character = player.Character
 			local root = character and character:FindFirstChild("HumanoidRootPart")
 			local folder = Workspace:FindFirstChild("ZoneBosses")
@@ -112,6 +193,35 @@ function BossBarController.init(): ()
 			local name = tostring(found:GetAttribute("BossName"))
 			local phaseName = tostring(found:GetAttribute("PhaseName"))
 			title.Text = string.format("%s - %s", name, phaseName)
+			local hitAt = (found:GetAttribute("LastHitAt") :: number?) or 0
+			if hitAt > lastHitSeen and player:GetAttribute("LowVfxMode") ~= true then
+				lastHitSeen = hitAt
+				hitFlash.Adornee = found
+				hitFlash.FillTransparency = 0.3
+				TweenService:Create(hitFlash, TweenInfo.new(0.12), { FillTransparency = 1 }):Play()
+			end
+			local phaseAt = (found:GetAttribute("PhaseChangedAt") :: number?) or 0
+			if phaseAt > lastPhaseSeen then
+				lastPhaseSeen = phaseAt
+				playBossSfx("BossTelegraph", 0.9, 0.5)
+				if player:GetAttribute("DisableCameraShake") ~= true then
+					local cam = Workspace.CurrentCamera
+					if cam then
+						TweenService:Create(cam, TweenInfo.new(0.12), { FieldOfView = 76 }):Play()
+						task.delay(0.13, function()
+							if cam then
+								TweenService:Create(cam, TweenInfo.new(0.28), { FieldOfView = 70 })
+									:Play()
+							end
+						end)
+					end
+				end
+			end
+			local teleAt = (found:GetAttribute("TelegraphAt") :: number?) or 0
+			if teleAt > lastTeleSeen then
+				lastTeleSeen = teleAt
+				playBossSfx("BossTelegraph", 0.95 + math.random() * 0.1, 0.32)
+			end
 			local at = (found:GetAttribute("CalloutAt") :: number?) or 0
 			local length = (found:GetAttribute("CalloutFor") :: number?) or 0
 			local showing = Workspace:GetServerTimeNow() - at < length

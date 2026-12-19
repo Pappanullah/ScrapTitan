@@ -43,28 +43,28 @@ type Card = {
 local CARDS: { CardSpec } = {
 	{
 		id = "CutterPower",
-		glyph = "⚡",
+		glyph = "",
 		name = "Stärke",
 		unit = "Schnitt-Kraft",
 		color = UiTheme.COLORS.ACCENT_DANGER,
 	},
 	{
 		id = "CarryCapacity",
-		glyph = "■",
+		glyph = "",
 		name = "Tasche",
 		unit = "Kilo tragen",
 		color = UiTheme.COLORS.ACCENT_AMBER,
 	},
 	{
 		id = "WalkSpeed",
-		glyph = "⇄",
+		glyph = "",
 		name = "Tempo",
 		unit = "schneller laufen",
 		color = UiTheme.COLORS.ACCENT_CYAN,
 	},
 	{
 		id = "MagnetRadius",
-		glyph = "◆",
+		glyph = "",
 		name = "Magnet",
 		unit = "Meter Zieh-Weite",
 		color = UiTheme.COLORS.ACCENT_MAGENTA,

@@ -256,7 +256,7 @@ function IndexWindow.create(parent: Instance, entries: { Entry })
 			then "Schneide den Titan und finde Teile!"
 			else string.format("Gefunden: %d von %d%s", found, #entries, goal)
 		if found >= 16 then
-			mileChipText.Text = "✓ AKTIV"
+			mileChipText.Text = "AKTIV"
 			mileChip.BackgroundColor3 = StudsUiKit.PALETTE.ACCENT_CASH
 		else
 			mileChipText.Text = string.format("noch %d", 16 - found)

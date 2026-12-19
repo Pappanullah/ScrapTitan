@@ -150,7 +150,12 @@ function AnnounceBanner.init(): ()
 				end
 				show(if jump then "⚡ SPRING!" else "⚡ LAUF WEG!", 1.8)
 			end)
-		elseif string.sub(text, 1, #"★") == "★" then
+		elseif
+			string.sub(text, 1, #"★") == "★"
+			or string.sub(text, 1, 5) == "BOSS:"
+			or string.find(text, "besiegt!", 1, true) ~= nil
+			or string.sub(text, 1, 11) == "Erster Sieg"
+		then
 			PopupQueue.push(SECONDS, function()
 				if text == "★ OFEN-AUSBRUCH!" then
 					FeedbackController.playSfx("TITAN_IMPACT")

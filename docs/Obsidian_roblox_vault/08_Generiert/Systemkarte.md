@@ -138,6 +138,7 @@ Neu erzeugen: `lune run tools/docs_zahlen_schreiben.luau`. Zahlen: `docs/ZAHLEN.
 - [[TutorialController]]
 - WildlifeController (keine Notiz)
 - [[WorldAnimatorController]]
+- ZoneAtmosphereController (keine Notiz)
 - ZoneMapController (keine Notiz)
 
 ## Fenster und Anzeigen

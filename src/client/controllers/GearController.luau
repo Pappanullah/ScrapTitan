@@ -202,7 +202,7 @@ function GearController.init(): ()
 				row.button.TextColor3 = COLORS.TEXT_MAIN
 			else
 				row.detail.Text = effect(level)
-				row.button.Text = "✓ Voll ausgebaut"
+				row.button.Text = "Voll ausgebaut"
 				row.button.BackgroundColor3 = COLORS.BG_ELEVATED
 				row.button.TextColor3 = COLORS.TEXT_MAIN
 			end

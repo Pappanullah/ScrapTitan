@@ -133,6 +133,53 @@ local function _attachThrusterTrail(
 	trail.Parent = thruster
 end
 
+local function _attachTierPackVfx(model: Model, torso: BasePart, tier: number): ()
+	local colorSeq = if tier == 1
+		then ColorSequence.new(Color3.fromRGB(255, 168, 46), Color3.fromRGB(255, 110, 20))
+		elseif tier == 2 then ColorSequence.new(
+			Color3.fromRGB(60, 235, 255),
+			Color3.fromRGB(20, 140, 255)
+		)
+		elseif tier == 3 then ColorSequence.new(
+			Color3.fromRGB(255, 230, 80),
+			Color3.fromRGB(255, 150, 20)
+		)
+		else ColorSequence.new(Color3.fromRGB(210, 70, 255), Color3.fromRGB(255, 220, 80))
+	local anchor = _addExoPart(
+		model,
+		torso,
+		"PackVfxCore",
+		Vector3.new(0.28, 0.28, 0.28),
+		CFrame.new(0, 0.25, 1.3),
+		colorSeq.Keypoints[1].Value,
+		Enum.Material.Neon,
+		nil,
+		Enum.PartType.Ball,
+		if tier >= 3 then 0.1 else 1
+	)
+	local emitter = Instance.new("ParticleEmitter")
+	emitter.Name = "PackTierSignature"
+	emitter.Color = colorSeq
+	emitter.LightEmission = 0.85
+	emitter.Rate = 4 + tier * 2
+	emitter.Lifetime = NumberRange.new(0.25, 0.45 + tier * 0.08)
+	emitter.Speed = NumberRange.new(0.8, 1.8 + tier * 0.4)
+	emitter.SpreadAngle = Vector2.new(35, 35)
+	emitter.EmissionDirection = Enum.NormalId.Bottom
+	emitter.Size = NumberSequence.new({
+		NumberSequenceKeypoint.new(0, 0.18 + tier * 0.04),
+		NumberSequenceKeypoint.new(1, 0),
+	})
+	emitter.Transparency = NumberSequence.new({
+		NumberSequenceKeypoint.new(0, 0.15),
+		NumberSequenceKeypoint.new(1, 1),
+	})
+	emitter.Parent = anchor
+	if tier >= 3 then
+		_attachThrusterTrail(anchor, colorSeq.Keypoints[1].Value, colorSeq.Keypoints[2].Value, 0.45)
+	end
+end
+
 local function _buildTier1Pack(model: Model, torso: BasePart): ()
 	if AssetRegistry.has("AUSR_rucksack") then
 		local packMesh = AssetRegistry.cloneVisual(
@@ -149,6 +196,7 @@ local function _buildTier1Pack(model: Model, torso: BasePart): ()
 		)
 		if packMesh then
 			_enforcePackPhysics(packMesh, torso)
+			_attachTierPackVfx(model, torso, 1)
 			return
 		end
 	end
@@ -226,6 +274,7 @@ local function _buildTier2Pack(model: Model, torso: BasePart): ()
 		)
 		if packMesh then
 			_enforcePackPhysics(packMesh, torso)
+			_attachTierPackVfx(model, torso, 2)
 			return
 		end
 	end
@@ -312,6 +361,7 @@ local function _buildTier3Pack(model: Model, torso: BasePart): ()
 		)
 		if packMesh then
 			_enforcePackPhysics(packMesh, torso)
+			_attachTierPackVfx(model, torso, 3)
 			return
 		end
 	end
@@ -393,6 +443,7 @@ local function _buildTier4Pack(model: Model, torso: BasePart): ()
 		)
 		if packMesh then
 			_enforcePackPhysics(packMesh, torso)
+			_attachTierPackVfx(model, torso, 4)
 			return
 		end
 	end

@@ -296,9 +296,64 @@ local function _buildChunkyCutter(model: Model, hand: BasePart, tierDef: ExoCutt
 			local light = Instance.new("PointLight")
 			light.Name = "ExoCutterGlow"
 			light.Color = tierDef.beamColor
-			light.Range = 6
-			light.Brightness = 0.6
+			light.Range = 5 + tierDef.tier * 1.5
+			light.Brightness = 0.5 + tierDef.tier * 0.25
 			light.Parent = tip
+			-- O83: Stufenweise eskalierende Cutter-Signatur (T1..T4)
+			local sparkColor = if tierDef.tier == 1
+				then ColorSequence.new(Color3.fromRGB(255, 168, 46), Color3.fromRGB(255, 110, 20))
+				elseif tierDef.tier == 2 then ColorSequence.new(
+					Color3.fromRGB(60, 235, 255),
+					Color3.fromRGB(20, 140, 255)
+				)
+				elseif tierDef.tier == 3 then ColorSequence.new(
+					Color3.fromRGB(255, 230, 80),
+					Color3.fromRGB(255, 150, 20)
+				)
+				else ColorSequence.new(
+					Color3.fromRGB(210, 70, 255),
+					Color3.fromRGB(255, 220, 80)
+				)
+			local emitter = Instance.new("ParticleEmitter")
+			emitter.Name = "CutterTierSparks"
+			emitter.Color = sparkColor
+			emitter.LightEmission = 0.9
+			emitter.Rate = 4 + tierDef.tier * 2
+			emitter.Lifetime = NumberRange.new(0.18, 0.35 + tierDef.tier * 0.05)
+			emitter.Speed = NumberRange.new(1.2, 2.5 + tierDef.tier * 0.6)
+			emitter.SpreadAngle = Vector2.new(45, 45)
+			emitter.Size = NumberSequence.new({
+				NumberSequenceKeypoint.new(0, 0.14 + tierDef.tier * 0.03),
+				NumberSequenceKeypoint.new(1, 0),
+			})
+			emitter.Transparency = NumberSequence.new({
+				NumberSequenceKeypoint.new(0, 0.05),
+				NumberSequenceKeypoint.new(1, 1),
+			})
+			emitter.Parent = att
+			if tierDef.tier >= 3 then
+				local trailA = Instance.new("Attachment")
+				trailA.Name = "CutterTrailA"
+				trailA.Position = Vector3.new(0, 0.18, 0)
+				trailA.Parent = tip
+				local trailB = Instance.new("Attachment")
+				trailB.Name = "CutterTrailB"
+				trailB.Position = Vector3.new(0, -0.18, 0)
+				trailB.Parent = tip
+				local trail = Instance.new("Trail")
+				trail.Name = "CutterTierTrail"
+				trail.Attachment0 = trailA
+				trail.Attachment1 = trailB
+				trail.Color = sparkColor
+				trail.Lifetime = if tierDef.tier == 4 then 0.32 else 0.22
+				trail.MinLength = 0.06
+				trail.LightEmission = 0.9
+				trail.Transparency = NumberSequence.new({
+					NumberSequenceKeypoint.new(0, 0.25),
+					NumberSequenceKeypoint.new(1, 1),
+				})
+				trail.Parent = tip
+			end
 			return
 		end
 	end

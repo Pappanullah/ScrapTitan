@@ -59,3 +59,11 @@ Fertig exportiert in exakten Roblox-Creator-Hub-Maßen (0 Text, 0 Wasserzeichen,
 
 
 
+
+## Overhaul 83 & 84 — Zero-Glyph-Guard, Zonen-Titelkarte & ZoneMap-Abnahme
+- `ZoneAtmosphereController.luau`: kompakte Studs-Zonen-Titelkarte mit echtem Zonen-PNG-Icon + Loot-Faktor (`ReducedMotion`-sicher) & genau 1 leichtgewichtiger Client-Ambient-`ParticleEmitter` (`LowVfxMode`-sicher).
+- `ExoCutterVisualService.luau` & `ExoVisualService.luau`: eskalierende `T1→T4` Partikel-Signaturen (+ `Trail` ab Tier 3).
+- `AudioEngineController.luau`: musikalische Combo-Pitch-Staffelung (`0.92 → 1.36`, Reset nach `1.4s`).
+- `DockMarkerController.luau`: `Infinite yield` auf `ScrapTitanArena` behoben (`FindFirstChild` + `ChildAdded`).
+- `ZoneMapWindow.luau`: 2-Reihen-Layout live abgenommen (`0` Text-Berührungen zwischen `Sky Archipelago` und `Neon City Ruins`).
+- Lune Checks **36–38** aktiv (`38/38 PASS`): Zero-Glyph-Guard, Boss-Mesh-Parität (`12/12`), No-Infinite-Yield-Guard.

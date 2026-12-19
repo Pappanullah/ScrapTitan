@@ -107,14 +107,50 @@
                            "sha256":  "65a5bd005a996ee7b1469f19295787388da8acd1f9c2bf2c93b69c28c8ece686",
                            "assetId":  "76791631604649"
                        },
+    "Boss_ClockworkSphinx":  {
+                                 "sha256":  "acbebaa5f627849a04e205a3cb97f983c1b13539cd7621572b6104b2deed16f1",
+                                 "assetId":  "107786543516773"
+                             },
+    "Boss_CoreSovereign":  {
+                               "sha256":  "0b0dfed5fb01c12a960cbe2b5a643ce5b210c79b2c4a023ec1a30123edc629d5",
+                               "assetId":  "79902483409872"
+                           },
     "Boss_FrostForeman":  {
                               "sha256":  "91a83facc25261450c00569be9ef1a3ca8d41aeed58aee92241e15ec2c6388cb",
                               "assetId":  "104470914108541"
                           },
+    "Boss_GoldColossus":  {
+                              "sha256":  "9484fafccac8ce566d6072afe94a4e53230520d64211eab350ac72ad08530385",
+                              "assetId":  "81232623695641"
+                          },
+    "Boss_GridWarden":  {
+                            "sha256":  "d85bbfb4a80a4cdf1c70f2667702fcd71b58f29e03b65908918e94d570860ae5",
+                            "assetId":  "113071670978996"
+                        },
+    "Boss_LeviathanBell":  {
+                               "sha256":  "5f20ccc7a6d055b2719c1693f1e5562c1570dcc1e8e4f6dcd1bfdb939d1891e5",
+                               "assetId":  "138436706058594"
+                           },
     "Boss_MagmaSmith":  {
                             "sha256":  "383543b89193a72f75310776f6eedeef1afec6c4bc8e567503925f739f8197af",
                             "assetId":  "93787420143196"
                         },
+    "Boss_RustKraken":  {
+                            "sha256":  "83ca09943dc6ce84ce6a4dd0c342d519f7039a59fdf493b73a1facad4dfa625f",
+                            "assetId":  "109580789115750"
+                        },
+    "Boss_SkyWhale":  {
+                          "sha256":  "c9dfb7494b34042686f74e193814abbed909c6cad96ddcda8074e1f3980f41c3",
+                          "assetId":  "92456225566058"
+                      },
+    "Boss_SlagHeart":  {
+                           "sha256":  "2e458494abe9a7c88aff7ce19a4b110892312470a50b8a036cde556b4f344832",
+                           "assetId":  "139419327409001"
+                       },
+    "Boss_StormAdmiral":  {
+                              "sha256":  "4533d337d7c647a9063f26756317e89e216f1e6d9b3c504175b866d28fc1d6e1",
+                              "assetId":  "80886909083940"
+                          },
     "BossRushBeacon":  {
                            "sha256":  "eba3a0bdd0e8bdd63ffe20ff95131ee9631c5844dc00ae511cd15363ff40cdd3",
                            "assetId":  "84389142865768"

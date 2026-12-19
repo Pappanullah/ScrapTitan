@@ -2103,6 +2103,92 @@ do
 	end
 end
 
+-- 36. O83 Zero-Glyph-Guard (HUD, DockMarker, Gear, Harbour, Boss, ZoneAtmosphere)
+do
+	local checkName = "36. O83 Zero-Glyph-Guard (0 verbotene Text-Glyphen)"
+	local forbidden = { "⚙", "■", "◈", "⚡", "★", "◆", "✓", "✕", "⬢", "✦" }
+	local targets: { string } = {
+		"src/client/controllers/DockMarkerController.luau",
+		"src/client/controllers/GearController.luau",
+		"src/client/controllers/ZoneAtmosphereController.luau",
+		"src/server/services/HarbourService.luau",
+		"src/server/services/BossService.luau",
+	}
+	for _, entry in fs.readDir("src/client/ui/hud") do
+		if string.sub(entry, -5) == ".luau" then
+			table.insert(targets, "src/client/ui/hud/" .. entry)
+		end
+	end
+	local hits: { string } = {}
+	for _, path in targets do
+		local src = fs.readFile(path)
+		local lineNum = 0
+		for rawLine in string.gmatch(src .. "\n", "([^\r\n]*)\r?\n") do
+			lineNum += 1
+			for _, g in forbidden do
+				if string.find(rawLine, g, 1, true) ~= nil then
+					table.insert(hits, string.format("%s:%d", path, lineNum))
+				end
+			end
+		end
+	end
+	if #hits == 0 then
+		recordPass(checkName, string.format("0 verbotene Glyphen in %d Dateien", #targets))
+	else
+		recordFail(checkName, table.concat(hits, ", "))
+	end
+end
+
+-- 37. O83 Boss-Mesh-Paritaet (12/12 Bosse in AssetRegistry & FbxAssetIds)
+do
+	local checkName = "37. O83 Boss-Mesh-Paritaet (12/12 Bosse in Registry & FbxAssetIds)"
+	local bossSrc = fs.readFile("src/shared/config/BossConfig.luau")
+	local regSrc = fs.readFile("src/shared/config/AssetRegistry.luau")
+	local fbxSrc = fs.readFile("src/shared/config/FbxAssetIds.luau")
+	local missing: { string } = {}
+	local bossCount = 0
+	for id in string.gmatch(bossSrc, 'id%s*=%s*"(Boss_[%w_]+)"') do
+		bossCount += 1
+		if string.find(regSrc, id, 1, true) == nil then
+			table.insert(missing, id .. " fehlt in AssetRegistry")
+		end
+		if string.find(fbxSrc, id, 1, true) == nil then
+			table.insert(missing, id .. " fehlt in FbxAssetIds")
+		end
+	end
+	if bossCount >= 12 and #missing == 0 then
+		recordPass(checkName, string.format("%d/%d Bosse 3D-registriert", bossCount, bossCount))
+	else
+		recordFail(
+			checkName,
+			string.format("count=%d missing=%s", bossCount, table.concat(missing, ", "))
+		)
+	end
+end
+
+-- 38. O83 No-Infinite-Yield-Guard (kein unbegrenztes Workspace:WaitForChild("ScrapTitanArena"))
+do
+	local checkName = "38. O83 No-Infinite-Yield-Guard (ScrapTitanArena)"
+	local hits: { string } = {}
+	for _, path in clientLuauFiles do
+		local src = fs.readFile(path)
+		local lineNum = 0
+		for rawLine in string.gmatch(src .. "\n", "([^\r\n]*)\r?\n") do
+			lineNum += 1
+			if
+				string.find(rawLine, 'Workspace:WaitForChild("ScrapTitanArena")', 1, true) ~= nil
+			then
+				table.insert(hits, string.format("%s:%d", path, lineNum))
+			end
+		end
+	end
+	if #hits == 0 then
+		recordPass(checkName, "0 unbegrenzte ScrapTitanArena-WaitForChild")
+	else
+		recordFail(checkName, table.concat(hits, ", "))
+	end
+end
+
 stdio.write(string.format("\nSummary:%d passed, %d failed\n", passed, failed))
 if failed > 0 then
 	process.exit(1)

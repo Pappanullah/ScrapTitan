@@ -15,6 +15,7 @@ local TweenService = game:GetService("TweenService")
 local Workspace = game:GetService("Workspace")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
+local AssetRegistry = require(Shared:WaitForChild("config"):WaitForChild("AssetRegistry"))
 local FeatureFlags = require(Shared:WaitForChild("config"):WaitForChild("FeatureFlags"))
 local BossConfig = require(Shared:WaitForChild("config"):WaitForChild("BossConfig"))
 local WorldConfig = require(Shared:WaitForChild("config"):WaitForChild("WorldConfig"))
@@ -39,6 +40,7 @@ type Arena = {
 	center: Vector3,
 	model: Model?,
 	parts: { BasePart },
+	baseCFrames: { CFrame },
 	sign: TextLabel?,
 	hp: number,
 	maxHp: number,
@@ -158,6 +160,39 @@ local function _figure(def: Def, base: CFrame): (Model, { BasePart })
 		neon: boolean?
 	): ()
 		_piece(model, parts, shape, size, base * offset, color, neon)
+	end
+	if AssetRegistry.has(def.id) then
+		local cloned = AssetRegistry.cloneVisual(def.id, base, model, {
+			anchored = true,
+			canCollide = false,
+			alignBottom = true,
+			skipPbrAutoMap = true,
+			maxExtent = 22,
+		})
+		if cloned then
+			if cloned:IsA("BasePart") then
+				cloned.CanTouch = false
+				cloned.CanQuery = true
+				cloned:SetAttribute("KeepColor", true)
+				cloned:SetAttribute("IsZoneBoss", true)
+				table.insert(parts, cloned)
+			end
+			for _, desc in ipairs(cloned:GetDescendants()) do
+				if desc:IsA("BasePart") then
+					desc.Anchored = true
+					desc.CanCollide = false
+					desc.CanTouch = false
+					desc.CanQuery = true
+					desc:SetAttribute("KeepColor", true)
+					desc:SetAttribute("IsZoneBoss", true)
+					table.insert(parts, desc)
+				end
+			end
+			if #parts > 0 then
+				model.Parent = _folder
+				return model, parts
+			end
+		end
 	end
 	local dark = def.body:Lerp(Color3.new(0, 0, 0), 0.4)
 	local white = Color3.fromRGB(250, 250, 240)
@@ -289,6 +324,7 @@ local function _clear(arena: Arena): ()
 		_byPart[p] = nil
 	end
 	arena.parts = {}
+	arena.baseCFrames = {}
 	if arena.model then
 		arena.model:Destroy()
 		arena.model = nil
@@ -312,9 +348,11 @@ local function _awaken(arena: Arena, players: number): ()
 	local model, parts = _figure(def, base * CFrame.new(0, -18, 0))
 	arena.model = model
 	arena.parts = parts
-	for _, p in parts do
+	arena.baseCFrames = {}
+	for i, p in parts do
 		_byPart[p] = arena
 		local goal = p.CFrame + Vector3.new(0, 18, 0)
+		arena.baseCFrames[i] = goal
 		TweenService:Create(p, TweenInfo.new(RISE_SECONDS, Enum.EasingStyle.Back), {
 			CFrame = goal,
 		}):Play()
@@ -330,7 +368,7 @@ local function _awaken(arena: Arena, players: number): ()
 	_setAttributes(arena)
 	_announce(
 		arena,
-		string.format("★ BOSS: %s erwacht! (Stufe %d)", def.name, arena.level),
+		string.format("BOSS: %s erwacht! (Stufe %d)", def.name, arena.level),
 		def.accent
 	)
 end
@@ -358,6 +396,28 @@ local function _mark(shape: string, size: Vector3, cf: CFrame, seconds: number):
 	p:SetAttribute("KeepColor", true)
 	p.Parent = Workspace
 	Debris:AddItem(p, seconds + 0.2)
+	if shape == "disc" then
+		local fill = Instance.new("Part")
+		fill.Name = "WarningFill"
+		fill.Shape = Enum.PartType.Cylinder
+		fill.Size = Vector3.new(0.36, 0.4, 0.4)
+		fill.CFrame = cf
+		fill.Color = Color3.fromRGB(255, 195, 65)
+		fill.Material = Enum.Material.Neon
+		fill.Transparency = 0.25
+		fill.Anchored = true
+		fill.CanCollide = false
+		fill.CanQuery = false
+		fill.CanTouch = false
+		fill.CastShadow = false
+		fill:SetAttribute("KeepColor", true)
+		fill.Parent = Workspace
+		TweenService:Create(fill, TweenInfo.new(seconds, Enum.EasingStyle.Linear), {
+			Size = Vector3.new(0.36, size.Y, size.Z),
+			Transparency = 0.45,
+		}):Play()
+		Debris:AddItem(fill, seconds + 0.15)
+	end
 end
 
 local function _circle(at: Vector3, radius: number, seconds: number): ()
@@ -409,6 +469,7 @@ local function _prepare(arena: Arena, attack: BossConfig.Attack): (() -> ())?
 		)
 		model:SetAttribute("CalloutAt", Workspace:GetServerTimeNow())
 		model:SetAttribute("CalloutFor", attack.windup)
+		model:SetAttribute("TelegraphAt", Workspace:GetServerTimeNow())
 	end
 	local center = arena.center
 	if attack.kind == "slam" or attack.kind == "rain" then
@@ -573,7 +634,7 @@ local function _defeat(arena: Arena): ()
 				shards += 2
 				feed:FireClient(player, {
 					text = string.format(
-						"★ Erster Sieg ueber %s! Bonus +$%d",
+						"Erster Sieg ueber %s! Bonus +$%d",
 						def.name,
 						def.firstBonus
 					),
@@ -594,12 +655,15 @@ local function _defeat(arena: Arena): ()
 				((player:GetAttribute("BossKills") :: number?) or 0) + 1
 			)
 			feed:FireClient(player, {
-				text = string.format("★ %s besiegt! +$%d", def.name, own),
+				text = string.format("%s besiegt! +$%d", def.name, own),
 				color = def.accent,
 			})
 			PlayerDataService.sync(player)
 		end
 	end
+	Workspace:SetAttribute("BossDefeatedPos", arena.center)
+	Workspace:SetAttribute("BossDefeatedColor", def.accent)
+	Workspace:SetAttribute("BossDefeatedAt", Workspace:GetServerTimeNow())
 	_loot(arena)
 	_clear(arena)
 	arena.level = math.min(MAX_LEVEL, arena.level + 1)
@@ -621,6 +685,9 @@ function BossService.damage(
 	end
 	arena.helpers[player.UserId] = true
 	arena.hp -= damage
+	if arena.model then
+		arena.model:SetAttribute("LastHitAt", Workspace:GetServerTimeNow())
+	end
 	if arena.hp <= 0 then
 		arena.hp = 0
 		_setAttributes(arena)
@@ -636,11 +703,10 @@ function BossService.damage(
 		-- kurze Verschnaufpause mit Ansage
 		arena.state = "roar"
 		arena.stateUntil = os.clock() + 1.5
-		_announce(
-			arena,
-			string.format("⚡ %s: %s!", arena.def.name, nextPhase.name),
-			arena.def.accent
-		)
+		if arena.model then
+			arena.model:SetAttribute("PhaseChangedAt", Workspace:GetServerTimeNow())
+		end
+		_announce(arena, string.format("%s: %s!", arena.def.name, nextPhase.name), arena.def.accent)
 	end
 	_setAttributes(arena)
 	return true, false, ratio
@@ -683,6 +749,15 @@ local function _stepArena(arena: Arena, now: number): ()
 		return
 	end
 	arena.emptySince = 0
+	if arena.state == "fight" or arena.state == "roar" then
+		local bob = math.sin(now * 2.2) * 0.45
+		for i, p in arena.parts do
+			local baseCf = arena.baseCFrames[i]
+			if baseCf and p.Parent then
+				p.CFrame = baseCf + Vector3.new(0, bob, 0)
+			end
+		end
+	end
 	if arena.state == "rise" or arena.state == "roar" then
 		if now >= arena.stateUntil then
 			arena.state = "fight"
@@ -784,6 +859,7 @@ local function _buildArena(def: Def, center: Vector3): Arena
 		center = center,
 		model = nil,
 		parts = {},
+		baseCFrames = {},
 		sign = billboard:FindFirstChildOfClass("TextLabel"),
 		hp = def.hp,
 		maxHp = def.hp,

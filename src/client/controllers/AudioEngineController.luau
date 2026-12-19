@@ -1056,6 +1056,33 @@ function AudioEngineController.playCoreLockOn(): ()
 	end)
 end
 
+local _comboPitchStep = 0
+local _lastComboPitchAt = 0
+
+function AudioEngineController.nextComboPitch(): number
+	local now = os.clock()
+	if now - _lastComboPitchAt > 1.4 then
+		_comboPitchStep = 0
+	else
+		_comboPitchStep = math.min(11, _comboPitchStep + 1)
+	end
+	_lastComboPitchAt = now
+	return 0.92 + _comboPitchStep * 0.04
+end
+
+function AudioEngineController.playPickupChime(): ()
+	if _isAudioMuted() or not _running then
+		return
+	end
+	local pitch = AudioEngineController.nextComboPitch()
+	_playOneShot2DSound(
+		AsphaltAudioAssets.resolveSoundId("OrbPickupChime", SOUND_PING),
+		0.22,
+		pitch,
+		0.45
+	)
+end
+
 function AudioEngineController.playRailgunCharge(): ()
 	if _isAudioMuted() or not _running then
 		return

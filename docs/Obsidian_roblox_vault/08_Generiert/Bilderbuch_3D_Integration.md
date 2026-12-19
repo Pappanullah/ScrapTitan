@@ -34,3 +34,9 @@ Headless in Blender 5.3 erstellt, via `tools/sync_fbx_assets.ps1` hochgeladen (`
 
 
 
+
+## Overhaul 83 & 84 — 100 % 3D-Boss-Revolution (`243/243` FBXs)
+- 9 neue Bilderbuch-Toy-Arcade-Boss-Meshes in Blender 5.3 erstellt, via `blender/look` inspiziert (`Boss_RustKraken`, `Boss_ClockworkSphinx`) und per `tools/sync_fbx_assets.ps1` nach Open Cloud hochgeladen (`SYNC_COMPLETE total=243 failed=0`):
+  - `Boss_RustKraken`, `Boss_ClockworkSphinx`, `Boss_StormAdmiral`, `Boss_LeviathanBell`, `Boss_GridWarden`, `Boss_CoreSovereign`, `Boss_SkyWhale`, `Boss_GoldColossus`, `Boss_SlagHeart`.
+- `BossService.luau` verdrahtet alle **12/12** Bosse auf `AssetRegistry.cloneVisual(..., { skipPbrAutoMap = true, maxExtent = 22 })`, inkl. Idle-Hover (`baseCFrames`), expandierendem `WarningFill`-Telegraph-Ring, `LastHitAt`-Hit-Flash, `PhaseChangedAt`-Schockwelle & `VictorySting`-Finale (`BossBarController.luau`).
+- Live in Roblox Studio verifiziert (`243/243` in `Edit`-Mode nach `ReplicatedStorage.Assets` gebacken, `0` Script-Errors, `0` `Infinite yield`-Warnings).

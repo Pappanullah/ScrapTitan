@@ -31,7 +31,7 @@ local function _createMarker(playerGui: Instance): BillboardGui
 	local label = Instance.new("TextLabel")
 	label.Size = UDim2.fromScale(1, 1)
 	label.BackgroundColor3 = Color3.fromRGB(20, 24, 36)
-	label.Text = "◆ DEIN DOCK"
+	label.Text = "DEIN DOCK"
 	label.TextColor3 = Color3.fromRGB(255, 208, 60)
 	label.TextScaled = true
 	label.Font = Enum.Font.GothamBlack
@@ -93,10 +93,26 @@ function DockMarkerController.init(): ()
 	_initialized = true
 	task.spawn(function()
 		_marker = _createMarker(Players.LocalPlayer:WaitForChild("PlayerGui"))
-		local arena = Workspace:WaitForChild("ScrapTitanArena")
-		arena.ChildAdded:Connect(_watch)
-		for _, child in arena:GetChildren() do
-			_watch(child)
+		local function bindArena(arena: Instance): ()
+			arena.ChildAdded:Connect(_watch)
+			for _, child in arena:GetChildren() do
+				_watch(child)
+			end
+		end
+		local arena = Workspace:FindFirstChild("ScrapTitanArena")
+		if arena then
+			bindArena(arena)
+		else
+			local conn: RBXScriptConnection? = nil
+			conn = Workspace.ChildAdded:Connect(function(child: Instance)
+				if child.Name == "ScrapTitanArena" then
+					if conn then
+						conn:Disconnect()
+						conn = nil
+					end
+					bindArena(child)
+				end
+			end)
 		end
 	end)
 end

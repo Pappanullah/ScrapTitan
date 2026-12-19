@@ -252,6 +252,16 @@ AssetRegistry.NAMES = table.freeze({
 	Boss_BogMother = "Boss_BogMother",
 	Boss_MagmaSmith = "Boss_MagmaSmith",
 	Boss_FrostForeman = "Boss_FrostForeman",
+	-- O83: 100% 3D-Boss-Revolution (9 verbleibende Zonen- & Welt-Bosse -> 243/243)
+	Boss_RustKraken = "Boss_RustKraken",
+	Boss_ClockworkSphinx = "Boss_ClockworkSphinx",
+	Boss_StormAdmiral = "Boss_StormAdmiral",
+	Boss_LeviathanBell = "Boss_LeviathanBell",
+	Boss_GridWarden = "Boss_GridWarden",
+	Boss_CoreSovereign = "Boss_CoreSovereign",
+	Boss_SkyWhale = "Boss_SkyWhale",
+	Boss_GoldColossus = "Boss_GoldColossus",
+	Boss_SlagHeart = "Boss_SlagHeart",
 })
 
 local namesSet: { [string]: boolean } = {}
