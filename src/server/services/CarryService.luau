@@ -7,7 +7,6 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Workspace = game:GetService("Workspace")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
-local AssetRegistry = require(Shared:WaitForChild("config"):WaitForChild("AssetRegistry"))
 local FeatureFlags = require(Shared:WaitForChild("config"):WaitForChild("FeatureFlags"))
 local Monetization = require(Shared:WaitForChild("config"):WaitForChild("Monetization"))
 local MutationConfig = require(Shared:WaitForChild("config"):WaitForChild("MutationConfig"))
@@ -483,13 +482,6 @@ function CarryService.spawnDropAtPosition(
 		or (if item.isCore then Color3.fromRGB(0, 235, 255) else Color3.fromRGB(205, 135, 65))
 	part.Material = if item.isCore then Enum.Material.Neon else Enum.Material.Metal
 	part.Position = position
-	if not item.isCore and AssetRegistry.has("BEUTE_start") then
-		local attached =
-			AssetRegistry.attachVisualToPart("BEUTE_start", part, { skipPbrAutoMap = true })
-		if attached then
-			part.Transparency = 1
-		end
-	end
 	if item.mutationId then
 		MutationConfig.applyVisuals(part, MutationConfig.get(item.mutationId))
 	end

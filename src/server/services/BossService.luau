@@ -858,39 +858,23 @@ function BossService.devHit(player: Player, fraction: number): (boolean, string)
 	return false, "Kein wacher Boss in deiner Arena"
 end
 
--- Rauchtest: Daten und Arenen da (mit Workspace-Fallback fuer isolierte Eval-VM)
+-- Rauchtest: Daten und Arenen da
 function BossService.selfTest(): (boolean, string)
-	if #_arenas == #BossConfig.LIST then
-		for _, arena in _arenas do
-			if #arena.def.phases ~= 3 then
-				return false, arena.def.id .. " hat keine 3 Phasen"
-			end
-			local model, parts = _figure(arena.def, CFrame.new(0, -200, -900))
-			local n = #parts
-			model:Destroy()
-			if n < 5 then
-				return false, arena.def.id .. " ohne Figur"
-			end
-		end
-		return true, string.format("%d Bosse mit Arena und 3 Phasen", #_arenas)
-	end
-
-	local arenaFolder = Workspace:FindFirstChild("BossArenas")
-	if not arenaFolder or #arenaFolder:GetChildren() < #BossConfig.LIST then
+	if #_arenas ~= #BossConfig.LIST then
 		return false, "Arenen fehlen"
 	end
-	for _, def in BossConfig.LIST do
-		if #def.phases ~= 3 then
-			return false, def.id .. " hat keine 3 Phasen"
+	for _, arena in _arenas do
+		if #arena.def.phases ~= 3 then
+			return false, arena.def.id .. " hat keine 3 Phasen"
 		end
-		local model, parts = _figure(def, CFrame.new(0, -200, -900))
+		local model, parts = _figure(arena.def, CFrame.new(0, -200, -900))
 		local n = #parts
 		model:Destroy()
 		if n < 5 then
-			return false, def.id .. " ohne Figur"
+			return false, arena.def.id .. " ohne Figur"
 		end
 	end
-	return true, string.format("%d Bosse mit Arena und 3 Phasen", #BossConfig.LIST)
+	return true, string.format("%d Bosse mit Arena und 3 Phasen", #_arenas)
 end
 
 function BossService.init(): ()

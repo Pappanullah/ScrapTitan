@@ -5,7 +5,6 @@
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
-local AssetRegistry = require(Shared:WaitForChild("config"):WaitForChild("AssetRegistry"))
 local WorldConfig = require(Shared:WaitForChild("config"):WaitForChild("WorldConfig"))
 
 local Kit = require(script.Parent.Parent:WaitForChild("StationKit"))
@@ -227,15 +226,6 @@ local function _buildDesert(folder: Instance, layout: Layout): ()
 	local center = layout.center
 	_ground(folder, center, SAND, SAND_DARK, BRASS)
 	_gondola(folder, layout.areaPad, layout.towardHome, BRASS)
-	if AssetRegistry.has("LAND_wueste") then
-		AssetRegistry.cloneVisual("LAND_wueste", CFrame.new(center + layout.out * 22), folder, {
-			anchored = true,
-			canCollide = false,
-			alignBottom = true,
-			skipPbrAutoMap = true,
-			maxExtent = 26,
-		})
-	end
 	_clockTower(folder, center + layout.out * 18)
 	_oasis(folder, center - layout.out * 6 + Vector3.new(34, 0, 0), rng)
 	-- Zahnraeder, mehrere drehen sich

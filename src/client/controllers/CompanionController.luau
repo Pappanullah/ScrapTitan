@@ -7,9 +7,9 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
 local Workspace = game:GetService("Workspace")
 
-local Shared = ReplicatedStorage:WaitForChild("Shared")
-local AssetRegistry = require(Shared:WaitForChild("config"):WaitForChild("AssetRegistry"))
-local PetConfig = require(Shared:WaitForChild("config"):WaitForChild("PetConfig"))
+local PetConfig = require(
+	ReplicatedStorage:WaitForChild("Shared"):WaitForChild("config"):WaitForChild("PetConfig")
+)
 
 local CompanionController = {}
 
@@ -37,33 +37,6 @@ local function _part(
 end
 
 local function _build(def: PetConfig.PetDef): Model
-	if AssetRegistry.has(def.id) then
-		local holder = Instance.new("Folder")
-		local visual = AssetRegistry.cloneVisual(def.id, CFrame.new(), holder, {
-			anchored = true,
-			canCollide = false,
-			alignBottom = false,
-			skipPbrAutoMap = true,
-		})
-		if visual and visual:IsA("Model") then
-			visual.Name = "Companion_" .. def.id
-			for _, d in ipairs(visual:GetDescendants()) do
-				if d:IsA("BasePart") then
-					d.Anchored = true
-					d.CanCollide = false
-					d.CanQuery = false
-					d.CanTouch = false
-					d.CastShadow = false
-				end
-			end
-			visual.WorldPivot = CFrame.new()
-			visual.Parent = nil
-			holder:Destroy()
-			return visual
-		end
-		holder:Destroy()
-	end
-
 	local model = Instance.new("Model")
 	model.Name = "Companion_" .. def.id
 	local ball, block = Enum.PartType.Ball, Enum.PartType.Block

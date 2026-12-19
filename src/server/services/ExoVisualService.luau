@@ -134,24 +134,6 @@ local function _attachThrusterTrail(
 end
 
 local function _buildTier1Pack(model: Model, torso: BasePart): ()
-	if AssetRegistry.has("AUSR_rucksack") then
-		local cloned = AssetRegistry.cloneVisual(
-			"AUSR_rucksack",
-			torso.CFrame * CFrame.new(0, 0.05, 0.72),
-			model,
-			{
-				anchored = false,
-				canCollide = false,
-				alignBottom = false,
-				skipPbrAutoMap = true,
-			}
-		)
-		if cloned then
-			_enforcePackPhysics(cloned, torso)
-			return
-		end
-	end
-
 	local steel = Color3.fromRGB(78, 86, 98)
 	local darkTrim = Color3.fromRGB(44, 48, 56)
 	local amber = Color3.fromRGB(255, 165, 42)

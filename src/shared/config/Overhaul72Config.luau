@@ -46,18 +46,6 @@ Overhaul72Config.AUDIT_DECO_PREFIXES = table.freeze({
 	"PitAerialRingPylon_",
 	"ArenaStatusPylon_",
 	"BazaarCanopy_",
-	-- Weltausbau / Schrotthafen Deko-Modelle
-	"Schrotthafen",
-	"ScrapIsland",
-	"Giesserei",
-	"Hafen",
-	"ScrapDecor",
-	"IslandDecor",
-	"Tree",
-	"Rock",
-	"Crane",
-	"Barrel",
-	"Crate",
 })
 Overhaul72Config.AUDIT_TOP_N = 10
 

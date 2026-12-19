@@ -12,7 +12,6 @@ local RunService = game:GetService("RunService")
 local Workspace = game:GetService("Workspace")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
-local AssetRegistry = require(Shared:WaitForChild("config"):WaitForChild("AssetRegistry"))
 local FeatureFlags = require(Shared:WaitForChild("config"):WaitForChild("FeatureFlags"))
 local EnemyConfig = require(Shared:WaitForChild("config"):WaitForChild("EnemyConfig"))
 local WorldConfig = require(Shared:WaitForChild("config"):WaitForChild("WorldConfig"))
@@ -136,79 +135,38 @@ local function _build(def: Def, position: Vector3): (Model, BasePart, { BasePart
 
 	local parts: { BasePart } = {}
 	local top = 0
-	local visual = if AssetRegistry.has(def.id)
-		then AssetRegistry.cloneVisual(def.id, root.CFrame, model, {
-			anchored = false,
-			canCollide = false,
-			alignBottom = true,
-			skipPbrAutoMap = true,
-		})
-		else nil
-
-	if visual then
-		local vMinY = math.huge
-		local vMaxY = -math.huge
-		for _, d in ipairs(visual:GetDescendants()) do
-			if d:IsA("BasePart") then
-				d.CanCollide = false
-				d.CanTouch = false
-				d.CanQuery = true
-				d.Massless = true
-				d.Anchored = false
-				d.CastShadow = false
-				d:SetAttribute("KeepColor", true)
-				d:SetAttribute("IsZoneEnemy", true)
-				d:SetAttribute("EnemyId", def.id)
-				local weld = Instance.new("WeldConstraint")
-				weld.Part0 = root
-				weld.Part1 = d
-				weld.Parent = d
-				d.Parent = model
-				table.insert(parts, d)
-				vMinY = math.min(vMinY, d.Position.Y - d.Size.Y / 2)
-				vMaxY = math.max(vMaxY, d.Position.Y + d.Size.Y / 2)
-			end
+	for _, spec in def.parts do
+		local p = Instance.new("Part")
+		p.Name = "Part"
+		p.Size = spec.size
+		p.Color = _colorFor(def, spec.color)
+		p.Material = if spec.color == "glow"
+			then Enum.Material.Neon
+			else Enum.Material.SmoothPlastic
+		if spec.kind == "ball" then
+			p.Shape = Enum.PartType.Ball
+		elseif spec.kind == "cyl" then
+			p.Shape = Enum.PartType.Cylinder
 		end
-		visual:Destroy()
-		if #parts > 0 then
-			top = math.max(2, vMaxY - root.Position.Y)
-		end
-	end
-
-	if #parts == 0 then
-		for _, spec in def.parts do
-			local p = Instance.new("Part")
-			p.Name = "Part"
-			p.Size = spec.size
-			p.Color = _colorFor(def, spec.color)
-			p.Material = if spec.color == "glow"
-				then Enum.Material.Neon
-				else Enum.Material.SmoothPlastic
-			if spec.kind == "ball" then
-				p.Shape = Enum.PartType.Ball
-			elseif spec.kind == "cyl" then
-				p.Shape = Enum.PartType.Cylinder
-			end
-			p.TopSurface = Enum.SurfaceType.Smooth
-			p.BottomSurface = Enum.SurfaceType.Smooth
-			p.CanCollide = false
-			p.CanTouch = false
-			p.CanQuery = true
-			p.Massless = true
-			p.Anchored = false
-			p.CastShadow = false
-			p:SetAttribute("KeepColor", true)
-			p:SetAttribute("IsZoneEnemy", true)
-			p:SetAttribute("EnemyId", def.id)
-			p.CFrame = root.CFrame * CFrame.new(spec.offset)
-			local weld = Instance.new("WeldConstraint")
-			weld.Part0 = root
-			weld.Part1 = p
-			weld.Parent = p
-			p.Parent = model
-			table.insert(parts, p)
-			top = math.max(top, spec.offset.Y + spec.size.Y / 2)
-		end
+		p.TopSurface = Enum.SurfaceType.Smooth
+		p.BottomSurface = Enum.SurfaceType.Smooth
+		p.CanCollide = false
+		p.CanTouch = false
+		p.CanQuery = true
+		p.Massless = true
+		p.Anchored = false
+		p.CastShadow = false
+		p:SetAttribute("KeepColor", true)
+		p:SetAttribute("IsZoneEnemy", true)
+		p:SetAttribute("EnemyId", def.id)
+		p.CFrame = root.CFrame * CFrame.new(spec.offset)
+		local weld = Instance.new("WeldConstraint")
+		weld.Part0 = root
+		weld.Part1 = p
+		weld.Parent = p
+		p.Parent = model
+		table.insert(parts, p)
+		top = math.max(top, spec.offset.Y + spec.size.Y / 2)
 	end
 
 	local gui = Instance.new("BillboardGui")
