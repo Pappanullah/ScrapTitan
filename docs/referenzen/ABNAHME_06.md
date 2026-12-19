@@ -70,3 +70,9 @@ Beweisstufe C. Ausserdem getestet und verworfen: Huelle aus Vorne- und Seitenumr
 | Boss | Dreiecke | Note | Was jetzt stimmt | Groesste Fehler |
 |---|---|---|---|---|
 | Schlacken-Herz | 5516 | 7,2 | Kupferfarbe, kurze Knie-Beine mit Messingringen, Stahlgurte, grosse Augen, Gitter-Maul, zwei geknickte Dampfrohre | Gurte zu duenn und ohne Nieten-Reihe, Lava-Risse nur wenige Striche, Maul ohne Rahmen-Zaehne, Herzkerbe oben zu flach |
+
+## Nachtrag 5: Frost-Vorarbeiter und Magma-Schmied nachgebessert (`blender_bosse8.py`, Stufe C)
+| Boss | Dreiecke | Deckung vorne / Seite | Note | Was jetzt stimmt | Groesste Fehler |
+|---|---|---|---|---|---|
+| Frost-Vorarbeiter | 4592 | 0,69 / 0,80 | 7,3 | blaue Schulterpanzer mit Goldkanten statt oranger Kugeln, kleinere Helmkrempe | Gesicht unter dem Bart nur ein weisser Klumpen, Kristalle zu duenn, Faeuste ohne Finger, Koerper zu kastig-breit |
+| Magma-Schmied | 3962 | 0,74 / 0,75 | 7,3 | Kopf gross mit Gasmaske, zwei Filtern, orangen Augen in Goldringen, Schweisserkappe | Zange rechts nur Dreibein, Schuerze flach, Arme zu rund statt gepanzert, kein Hammerkopf-Detail |
