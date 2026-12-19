@@ -16,7 +16,7 @@ Format: Studio-Viewport 1314x420 (breit, entspricht ca. 1920x477-Verhaeltnis). B
 - H-04 "Kaufe jetzt: Tempo" Leiste nutzt viel Platz unten Mitte.
 
 ## Befunde Shop (B)
-- S-01 Gelbe Kreise liegen **auf** dem Fenster und verdecken "UPGRADE" und den Beutel.
+- S-01 Gelbe Kreise sind `FlyingCoin` aus `ScrapTitanFeedbackGui` (Muenz-Flug zum Geld, per Abfrage im laufenden Spiel bestaetigt, B). Sie fliegen **ueber** dem Fenster (Anzeigereihenfolge hoeher). Gewollter Effekt, aber im Fenster stoerend; Loesung: waehrend offenem Fenster ausblenden oder hinter Fenster legen. Gelbe Kreise liegen **auf** dem Fenster und verdecken "UPGRADE" und den Beutel.
 - S-02 Karte "Bag": "480 MAX Kilos to carry" ueberlagern sich, Schrift unlesbar.
 - S-03 Schliessen-Knopf zeigt ein kleines "x" (Buchstabe) statt gezeichnetem Kreuz, Ecke ragt aus dem Fenster.
 - S-04 Karten nur 4, Titelband blau mit goldenem Strich, keine Hinweise auf Seltenheit/Preis-Staffelung.
