@@ -88,3 +88,10 @@ Moor-Mutter und Krake angesehen: bereits nah am Bild, keine Aenderung in dieser 
 |---|---|---|---|---|---|
 | Uhrwerk-Sphinx | 7814 | 0,89 / 0,65 | 7,5 | Kopf um 20 Prozent flacher und 14 Prozent breiter | Nemes-Tuch ohne Flaerung zu den Schultern, Gesicht klein, Beine rund, Zahnrad ohne Zaehne |
 Gold-Koloss: Versuch mit Nieten- und Naehtringen sah wie lose Draehte aus (schlechter), zurueckgenommen; FBX bleibt wie in ABNAHME_06 Nachtrag 1 (Note 7,5).
+
+## Nachtrag 8: Frost und Moor-Mutter (`blender_bosse11.py`, Stufe C)
+| Boss | Dreiecke | Note | Aenderung | Groesste Fehler |
+|---|---|---|---|---|
+| Frost-Vorarbeiter | 4928 | 7,5 | dichte Eiskristall-Haufen auf beiden Schultern, Finger-Rillen an den Faeusten | Gesicht unter Bart nur Klumpen, Koerper zu kastig, Kristalle alle gleich gross |
+| Moor-Mutter | 7980 | 7,0 | langer Loeffelstiel in der linken Hand (Kugel wird zur Loeffelschale) | Dreiecke knapp am Limit, Arme zu weit vom Koerper, Hut schwebt, Loeffelschale zu rund |
+Sphinx: Kopftuch-Lappen als Bloecke probiert, sah schlechter aus und riss das Dreiecks-Limit (8238); verworfen, FBX bleibt auf Nachtrag 7 (7814).
