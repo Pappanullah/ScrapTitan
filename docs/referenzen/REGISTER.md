@@ -44,19 +44,19 @@ Urteil „(gesehen)“ = im laufenden Spiel angesehen am 16.12.2026, Bilder in `
 
 | ID | Name deutsch | Name im Spiel | Kategorie | Zone | Fundstelle | Hoehe | Gleichzeitig | Prio | Stand | Urteil |
 |---|---|---|---|---|---|---|---|---|---|---|
-| Boss_RustKraken | Tiefen-Krake | Deep Kraken | B Boss | Harbor | BossConfig.luau:68 | ca. 20 | 1 | 3 | offen | NEU: besteht aus nackten Quadern und Kugeln (Sphinx und Wal gesehen, Rest gleiche Bauart) |
+| Boss_RustKraken | Tiefen-Krake | Deep Kraken | B Boss | Harbor | BossConfig.luau:68 | ca. 20 | 1 | 3 | Bild abgenommen | NEU: besteht aus nackten Quadern und Kugeln (Sphinx und Wal gesehen, Rest gleiche Bauart) |
 | Boss_ClockworkSphinx | Uhrwerk-Sphinx | Clockwork Sphinx | B Boss | GearDesert | BossConfig.luau:103 | ca. 20 | 1 | 3 | Bild abgenommen | NEU: besteht aus nackten Quadern und Kugeln (Sphinx und Wal gesehen, Rest gleiche Bauart) |
-| Boss_BogMother | Moor-Mutter | Bog Mother | B Boss | AcidSwamp | BossConfig.luau:146 | ca. 20 | 1 | 3 | offen | NEU: besteht aus nackten Quadern und Kugeln (Sphinx und Wal gesehen, Rest gleiche Bauart) |
-| Boss_FrostForeman | Frost-Vorarbeiter | Frost Foreman | B Boss | IceFactory | BossConfig.luau:189 | ca. 20 | 1 | 3 | offen | NEU: besteht aus nackten Quadern und Kugeln (Sphinx und Wal gesehen, Rest gleiche Bauart) |
-| Boss_MagmaSmith | Magma-Schmied | Magma Smith | B Boss | LavaForge | BossConfig.luau:234 | ca. 20 | 1 | 3 | offen | NEU: besteht aus nackten Quadern und Kugeln (Sphinx und Wal gesehen, Rest gleiche Bauart) |
-| Boss_StormAdmiral | Sturm-Admiral | Storm Admiral | B Boss | SkyArchipelago | BossConfig.luau:279 | ca. 20 | 1 | 3 | offen | NEU: besteht aus nackten Quadern und Kugeln (Sphinx und Wal gesehen, Rest gleiche Bauart) |
-| Boss_LeviathanBell | Glocken-Leviathan | Bell Leviathan | B Boss | AbyssWreck | BossConfig.luau:324 | ca. 20 | 1 | 3 | offen | NEU: besteht aus nackten Quadern und Kugeln (Sphinx und Wal gesehen, Rest gleiche Bauart) |
-| Boss_GridWarden | Netz-Waechter | Grid Warden | B Boss | NeonRuins | BossConfig.luau:369 | ca. 20 | 1 | 3 | offen | NEU: besteht aus nackten Quadern und Kugeln (Sphinx und Wal gesehen, Rest gleiche Bauart) |
-| Boss_CoreSovereign | Kern-Herrscher | Core Sovereign | B Boss | ReactorCore | BossConfig.luau:414 | ca. 20 | 1 | 3 | offen | NEU: besteht aus nackten Quadern und Kugeln (Sphinx und Wal gesehen, Rest gleiche Bauart) |
-| Boss_SkyWhale | Himmels-Wal | Sky Whale | B Boss | World | BossConfig.luau:462 | ca. 20 | 1 | 3 | offen | NEU: besteht aus nackten Quadern und Kugeln (Sphinx und Wal gesehen, Rest gleiche Bauart) |
-| Boss_GoldColossus | Goldener Koloss | Golden Colossus | B Boss | World | BossConfig.luau:509 | ca. 20 | 1 | 3 | offen | NEU: besteht aus nackten Quadern und Kugeln (Sphinx und Wal gesehen, Rest gleiche Bauart) |
-| Boss_SlagHeart | Schlacken-Herz | Slag Heart | B Boss | World | BossConfig.luau:555 | ca. 20 | 1 | 3 | offen | NEU: besteht aus nackten Quadern und Kugeln (Sphinx und Wal gesehen, Rest gleiche Bauart) |
-| Boss_Hafenkrabbe | Schrott-Krabbe (Hafen) | Scrap Crab | B Boss (Mini) | Harbor | HarbourCrabService.luau | ca. 8 | 1 | 3 | offen | VERBESSERN: erkennbar, aber klein (gesehen) |
+| Boss_BogMother | Moor-Mutter | Bog Mother | B Boss | AcidSwamp | BossConfig.luau:146 | ca. 20 | 1 | 3 | Bild abgenommen | NEU: besteht aus nackten Quadern und Kugeln (Sphinx und Wal gesehen, Rest gleiche Bauart) |
+| Boss_FrostForeman | Frost-Vorarbeiter | Frost Foreman | B Boss | IceFactory | BossConfig.luau:189 | ca. 20 | 1 | 3 | Bild abgenommen | NEU: besteht aus nackten Quadern und Kugeln (Sphinx und Wal gesehen, Rest gleiche Bauart) |
+| Boss_MagmaSmith | Magma-Schmied | Magma Smith | B Boss | LavaForge | BossConfig.luau:234 | ca. 20 | 1 | 3 | Bild abgenommen | NEU: besteht aus nackten Quadern und Kugeln (Sphinx und Wal gesehen, Rest gleiche Bauart) |
+| Boss_StormAdmiral | Sturm-Admiral | Storm Admiral | B Boss | SkyArchipelago | BossConfig.luau:279 | ca. 20 | 1 | 3 | Bild abgenommen | NEU: besteht aus nackten Quadern und Kugeln (Sphinx und Wal gesehen, Rest gleiche Bauart) |
+| Boss_LeviathanBell | Glocken-Leviathan | Bell Leviathan | B Boss | AbyssWreck | BossConfig.luau:324 | ca. 20 | 1 | 3 | Bild abgenommen | NEU: besteht aus nackten Quadern und Kugeln (Sphinx und Wal gesehen, Rest gleiche Bauart) |
+| Boss_GridWarden | Netz-Waechter | Grid Warden | B Boss | NeonRuins | BossConfig.luau:369 | ca. 20 | 1 | 3 | Bild abgenommen | NEU: besteht aus nackten Quadern und Kugeln (Sphinx und Wal gesehen, Rest gleiche Bauart) |
+| Boss_CoreSovereign | Kern-Herrscher | Core Sovereign | B Boss | ReactorCore | BossConfig.luau:414 | ca. 20 | 1 | 3 | Bild abgenommen | NEU: besteht aus nackten Quadern und Kugeln (Sphinx und Wal gesehen, Rest gleiche Bauart) |
+| Boss_SkyWhale | Himmels-Wal | Sky Whale | B Boss | World | BossConfig.luau:462 | ca. 20 | 1 | 3 | Bild abgenommen | NEU: besteht aus nackten Quadern und Kugeln (Sphinx und Wal gesehen, Rest gleiche Bauart) |
+| Boss_GoldColossus | Goldener Koloss | Golden Colossus | B Boss | World | BossConfig.luau:509 | ca. 20 | 1 | 3 | Bild abgenommen | NEU: besteht aus nackten Quadern und Kugeln (Sphinx und Wal gesehen, Rest gleiche Bauart) |
+| Boss_SlagHeart | Schlacken-Herz | Slag Heart | B Boss | World | BossConfig.luau:555 | ca. 20 | 1 | 3 | Bild abgenommen | NEU: besteht aus nackten Quadern und Kugeln (Sphinx und Wal gesehen, Rest gleiche Bauart) |
+| Boss_Hafenkrabbe | Schrott-Krabbe (Hafen) | Scrap Crab | B Boss (Mini) | Harbor | HarbourCrabService.luau | ca. 8 | 1 | 3 | Bild abgenommen | VERBESSERN: erkennbar, aber klein (gesehen) |
 
 ## Kategorie C (41)
 

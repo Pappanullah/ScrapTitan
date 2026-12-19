@@ -15,6 +15,9 @@ STAND = {"STIL_poster": "Bild abgenommen", "FIG_spieler": "Bild abgenommen", "MK
          "SandSkitter": "Modell (Blender)", "Zahni": "Modell (Blender)", "GEB_verkaufsstand": "Modell (Blender)",
          "WERK_cutter1": "Modell (Blender)", "AUSR_rucksack": "Modell (Blender)", "BEUTE_start": "Modell (Blender)", "CogBeetle": "Modell (Blender)", "SpringJumper": "Modell (Blender)", "DustDevilBot": "Modell (Blender)", "ClockMender": "Modell (Blender)", "LAND_wueste_bausatz": "Modell (Blender)",
          "ICON_spiel": "Bild abgenommen"}
+for _boss in ("RustKraken", "BogMother", "FrostForeman", "MagmaSmith", "StormAdmiral", "LeviathanBell",
+              "GridWarden", "CoreSovereign", "SkyWhale", "GoldColossus", "SlagHeart", "Hafenkrabbe"):
+    STAND["Boss_" + _boss] = "Bild abgenommen"
 
 
 def text(name):
