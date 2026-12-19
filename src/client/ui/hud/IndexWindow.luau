@@ -5,6 +5,7 @@
 local ui = script.Parent.Parent
 local UiTheme = require(ui:WaitForChild("UiTheme"))
 local WindowKit = require(script.Parent:WaitForChild("WindowKit"))
+local StudsUiKit = require(script.Parent:WaitForChild("StudsUiKit"))
 
 local IndexWindow = {}
 
@@ -141,7 +142,7 @@ function IndexWindow.create(parent: Instance, entries: { Entry })
 		parent,
 		"SAMMLUNG",
 		UiTheme.COLORS.ACCENT_GOLD,
-		UDim2.fromOffset(640, 350)
+		UDim2.fromOffset(660, 386)
 	)
 	local body = shell.body
 
@@ -149,7 +150,7 @@ function IndexWindow.create(parent: Instance, entries: { Entry })
 
 	local scroll = Instance.new("ScrollingFrame")
 	scroll.Position = UDim2.fromOffset(0, 82)
-	scroll.Size = UDim2.new(1, 0, 1, -82)
+	scroll.Size = UDim2.new(1, 0, 1, -134)
 	scroll.BackgroundTransparency = 1
 	scroll.BorderSizePixel = 0
 	scroll.ScrollBarThickness = 8
@@ -157,6 +158,39 @@ function IndexWindow.create(parent: Instance, entries: { Entry })
 	scroll.CanvasSize = UDim2.fromScale(0, 0)
 	scroll.ZIndex = 33
 	scroll.Parent = body
+
+	-- Gold-umrandete Permanent-Bonus-Leiste unten (Referenz: mockup_04_index)
+	local mileBar = WindowKit.box(body, StudsUiKit.PALETTE.BG_PANEL)
+	mileBar.Name = "IndexMilestoneBar"
+	mileBar.Position = UDim2.new(0, 4, 1, -46)
+	mileBar.Size = UDim2.new(1, -8, 0, 44)
+	mileBar.ZIndex = 34
+	local mileStroke = Instance.new("UIStroke")
+	mileStroke.Thickness = 2.5
+	mileStroke.Color = StudsUiKit.PALETTE.ACCENT_GOLD
+	mileStroke.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+	mileStroke.Parent = mileBar
+	StudsUiKit.createIcon(
+		mileBar,
+		"icon_crate_legendary",
+		UDim2.fromOffset(34, 34),
+		UDim2.fromOffset(8, 5),
+		36
+	)
+	local mileText = WindowKit.label(mileBar, "Alle 16 finden: +50% Geld für immer", 16, 0, 44)
+	mileText.Position = UDim2.fromOffset(48, 0)
+	mileText.Size = UDim2.new(1, -152, 1, 0)
+	mileText.TextXAlignment = Enum.TextXAlignment.Left
+	mileText.TextColor3 = StudsUiKit.PALETTE.ACCENT_GOLD
+	mileText.ZIndex = 36
+	local mileChip = WindowKit.box(mileBar, StudsUiKit.PALETTE.BG_VOID)
+	mileChip.AnchorPoint = Vector2.new(1, 0.5)
+	mileChip.Position = UDim2.new(1, -8, 0.5, 0)
+	mileChip.Size = UDim2.fromOffset(92, 28)
+	mileChip.ZIndex = 35
+	WindowKit.outline(mileChip)
+	local mileChipText = WindowKit.label(mileChip, "noch 16", 14, 0, 28)
+	mileChipText.ZIndex = 36
 
 	local grid = Instance.new("UIGridLayout")
 	-- 80 hoch: die dritte Reihe schaut unten hervor, man sieht, dass es weitergeht
@@ -193,15 +227,22 @@ function IndexWindow.create(parent: Instance, entries: { Entry })
 				continue
 			end
 			local card = WindowKit.box(scroll, UiTheme.COLORS.BG_CARD)
+			card.ClipsDescendants = true
 			card.LayoutOrder = if has then order else 1000 + order
 			WindowKit.outline(card)
+			if has then
+				StudsUiKit.createSunburst(card, entry.color, 0.45, 33)
+			else
+				StudsUiKit.applyStudBackdrop(card, 0.78, 33)
+			end
 			_icon(card, entry, has)
 			-- leere Karten sagen, was zu tun ist
 			local todo = if tab == 1
 				then "Schneide es ab!"
 				elseif tab == 2 then "Hol den Kern!"
 				else "Noch nie gefunden"
-			WindowKit.label(card, if has then entry.name else todo, 16, 48, 32)
+			local cardLbl = WindowKit.label(card, if has then entry.name else todo, 16, 48, 32)
+			cardLbl.ZIndex = 36
 		end
 
 		local goal = ""
@@ -214,6 +255,13 @@ function IndexWindow.create(parent: Instance, entries: { Entry })
 		progress.Text = if found == 0
 			then "Schneide den Titan und finde Teile!"
 			else string.format("Gefunden: %d von %d%s", found, #entries, goal)
+		if found >= 16 then
+			mileChipText.Text = "✓ AKTIV"
+			mileChip.BackgroundColor3 = StudsUiKit.PALETTE.ACCENT_CASH
+		else
+			mileChipText.Text = string.format("noch %d", 16 - found)
+			mileChip.BackgroundColor3 = StudsUiKit.PALETTE.BG_VOID
+		end
 	end
 
 	local chooseTab = WindowKit.tabs(

@@ -9,6 +9,8 @@ local UserInputService = game:GetService("UserInputService")
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Remotes = require(Shared:WaitForChild("network"):WaitForChild("Remotes"))
 local UiTheme = require(script.Parent.Parent:WaitForChild("ui"):WaitForChild("UiTheme"))
+local StudsUiKit =
+	require(script.Parent.Parent:WaitForChild("ui"):WaitForChild("hud"):WaitForChild("StudsUiKit"))
 local DevConsoleWindow = require(
 	script.Parent.Parent:WaitForChild("ui"):WaitForChild("hud"):WaitForChild("DevConsoleWindow")
 )
@@ -32,23 +34,25 @@ local function _build(): DevConsoleWindow.Handle
 	})
 
 	-- kleiner Knopf, damit es auch am Handy ohne Tastatur geht
+	local small = UiTheme.isSmallScreen()
 	local open = Instance.new("TextButton")
 	open.Name = "DevOpenButton"
-	open.AnchorPoint = Vector2.new(0, 0.5)
-	-- am Handy neben MAP und GEAR, sonst verdeckt der Knopf SHOP
-	open.Position = if UiTheme.isSmallScreen()
-		then UDim2.new(0, 280, 0.5, 64)
-		else UDim2.new(0, 6, 0.5, 0)
-	open.Size = UDim2.fromOffset(84, 48)
+	open.AnchorPoint = if small then Vector2.new(0, 0.5) else Vector2.new(0, 1)
+	-- am Handy neben MAP und GEAR, sonst unten links neben BUCH
+	open.Position = if small then UDim2.new(0, 280, 0.5, 64) else UDim2.new(0, 268, 1, -12)
+	open.Size = if small then UDim2.fromOffset(84, 48) else UDim2.fromOffset(76, 44)
 	open.BackgroundColor3 = UiTheme.COLORS.ACCENT_AMBER
 	open.Font = Enum.Font.FredokaOne
 	open.Text = "⚙ DEV"
 	open.TextSize = 22
 	open.TextColor3 = UiTheme.COLORS.BG_VOID
-	open.AutoButtonColor = true
+	open.AutoButtonColor = false
 	open.ZIndex = 10
 	open.Parent = UiTheme.sideLayer("DevButtonGui")
 	Instance.new("UICorner", open).CornerRadius = UDim.new(0, 12)
+	StudsUiKit.addOutline(open, 3)
+	StudsUiKit.applyButtonGloss(open, 0.72)
+	StudsUiKit.attachMotion(open)
 	open.Activated:Connect(function()
 		handle.toggle()
 	end)

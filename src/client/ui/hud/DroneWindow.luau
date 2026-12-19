@@ -11,34 +11,35 @@ local Remotes = require(Shared:WaitForChild("network"):WaitForChild("Remotes"))
 local ui = script.Parent.Parent
 local UiTheme = require(ui:WaitForChild("UiTheme"))
 local WindowKit = require(script.Parent:WaitForChild("WindowKit"))
+local StudsUiKit = require(script.Parent:WaitForChild("StudsUiKit"))
 
 local DroneWindow = {}
 
 local DRONES = {
 	{
 		name = "Sammler",
-		glyph = "⚙",
+		icon = "icon_magnet",
 		effect = "Größerer Magnet",
 		cost = 0,
 		color = UiTheme.COLORS.ACCENT_CYAN,
 	},
 	{
 		name = "Laser",
-		glyph = "◆",
+		icon = "icon_cutter_t2",
 		effect = "Du schneidest schneller",
 		cost = 750,
 		color = UiTheme.COLORS.ACCENT_AMBER,
 	},
 	{
 		name = "Glück",
-		glyph = "◈",
+		icon = "icon_boost_luck",
 		effect = "Mehr seltene Teile",
 		cost = 3500,
 		color = UiTheme.COLORS.ACCENT_MAGENTA,
 	},
 	{
 		name = "Gold",
-		glyph = "★",
+		icon = "icon_vip_crown",
 		effect = "Am schnellsten, viel Glück",
 		cost = 12000,
 		color = UiTheme.COLORS.ACCENT_GOLD,
@@ -65,15 +66,27 @@ function DroneWindow.create(parent: Instance)
 
 		local head = WindowKit.box(card, drone.color)
 		head.Position = UDim2.fromOffset(8, 8)
-		head.Size = UDim2.new(1, -16, 0, 96)
-		WindowKit.label(head, drone.glyph, 56, 6, 60)
-		WindowKit.label(head, drone.name, 24, 62, 30).TextStrokeTransparency = 0.2
-		WindowKit.label(card, drone.effect, 18, 118, 66)
+		head.Size = UDim2.new(1, -16, 0, 108)
+		head.ClipsDescendants = true
+		WindowKit.outline(head)
+		StudsUiKit.createSunburst(head, drone.color:Lerp(Color3.new(1, 1, 1), 0.35), 0.25, 34)
+		StudsUiKit.createIcon(
+			head,
+			drone.icon,
+			UDim2.fromOffset(66, 66),
+			UDim2.new(0.5, -33, 0, 6),
+			36
+		)
+		local nameLbl = WindowKit.label(head, drone.name, 22, 74, 28)
+		nameLbl.TextStrokeTransparency = 0.1
+		nameLbl.ZIndex = 37
+		WindowKit.label(card, drone.effect, 17, 124, 62)
 
 		local button, setPrice = WindowKit.priceButton(card)
 		button.Name = "Buy"
 		button.Position = UDim2.new(0, 8, 1, -68)
 		button.Size = UDim2.new(1, -16, 0, 60)
+		StudsUiKit.attachMotion(button)
 		local state = WindowKit.label(card, "", 22, 0, 0)
 		state.Position = button.Position
 		state.Size = button.Size

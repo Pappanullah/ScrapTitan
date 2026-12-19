@@ -12,6 +12,7 @@ local ui = script.Parent.Parent
 local UiTheme = require(ui:WaitForChild("UiTheme"))
 local WindowKit = require(script.Parent:WaitForChild("WindowKit"))
 local ShopIcons = require(script.Parent:WaitForChild("ShopIcons"))
+local StudsUiKit = require(script.Parent:WaitForChild("StudsUiKit"))
 
 local SkillWindow = {}
 
@@ -82,25 +83,53 @@ function SkillWindow.create(parent: Instance)
 	end
 
 	local rebirthPage = pages[4]
-	local rank = WindowKit.label(rebirthPage, "", 22, 0, 26)
-	WindowKit.label(
-		rebirthPage,
-		"35% mehr Geld für immer + 2 Punkte",
-		20,
-		UiTheme.phoneSize(28, 24),
-		26
-	).TextColor3 =
-		UiTheme.COLORS.ACCENT_SUCCESS
+	-- Now -> Next Vergleichskarten (Referenz: mockup_06_rebirth_pass_menu)
+	local nowCard = WindowKit.box(rebirthPage, StudsUiKit.PALETTE.BG_PANEL)
+	nowCard.Name = "NowCard"
+	nowCard.Position = UDim2.fromScale(0.06, 0)
+	nowCard.Size = UDim2.new(0.38, 0, 0, UiTheme.phoneSize(76, 66))
+	nowCard.ZIndex = 34
+	WindowKit.outline(nowCard)
+	local nowTag = WindowKit.label(nowCard, "JETZT", 14, 4, 16)
+	nowTag.TextColor3 = StudsUiKit.PALETTE.TEXT_DIM
+	local rank = WindowKit.label(nowCard, "", 20, 20, 26)
+	local nowBonus = WindowKit.label(nowCard, "", 16, 46, 20)
+	nowBonus.TextColor3 = StudsUiKit.PALETTE.TEXT_DIM
+
+	local arrowLbl = WindowKit.label(rebirthPage, "→", 36, UiTheme.phoneSize(18, 12), 40)
+	arrowLbl.Position = UDim2.new(0.45, 0, 0, UiTheme.phoneSize(18, 12))
+	arrowLbl.Size = UDim2.new(0.1, 0, 0, 40)
+	arrowLbl.TextColor3 = StudsUiKit.PALETTE.ACCENT_REBIRTH
+
+	local nextCard = WindowKit.box(rebirthPage, StudsUiKit.PALETTE.ACCENT_REBIRTH)
+	nextCard.Name = "NextCard"
+	nextCard.ClipsDescendants = true
+	nextCard.Position = UDim2.fromScale(0.56, 0)
+	nextCard.Size = UDim2.new(0.38, 0, 0, UiTheme.phoneSize(76, 66))
+	nextCard.ZIndex = 34
+	WindowKit.outline(nextCard)
+	StudsUiKit.createSunburst(nextCard, Color3.fromRGB(255, 160, 220), 0.2, 34)
+	local nextTag = WindowKit.label(nextCard, "NÄCHSTER", 14, 4, 16)
+	nextTag.ZIndex = 36
+	local nextRank = WindowKit.label(nextCard, "", 20, 20, 26)
+	nextRank.ZIndex = 36
+	nextRank.TextStrokeTransparency = 0.1
+	local nextBonus = WindowKit.label(nextCard, "", 15, 46, 20)
+	nextBonus.ZIndex = 36
+	nextBonus.TextStrokeTransparency = 0.15
+
 	WindowKit.label(
 		rebirthPage,
 		"Dein Geld und deine Upgrades fangen neu an.",
-		UiTheme.phoneSize(17, 18),
-		UiTheme.phoneSize(54, 48),
-		24
+		UiTheme.phoneSize(16, 17),
+		UiTheme.phoneSize(80, 70),
+		22
 	)
 	local rebirth = WindowKit.button(rebirthPage, "", UiTheme.COLORS.ACCENT_MAGENTA)
-	rebirth.Position = UDim2.new(0.2, 0, 0, UiTheme.phoneSize(84, 76))
-	rebirth.Size = UDim2.new(0.6, 0, 0, UiTheme.phoneSize(56, 44))
+	rebirth.Position = UDim2.new(0.2, 0, 0, UiTheme.phoneSize(106, 94))
+	rebirth.Size = UDim2.new(0.6, 0, 0, UiTheme.phoneSize(52, 42))
+	StudsUiKit.applyButtonGloss(rebirth, 0.65)
+	StudsUiKit.attachMotion(rebirth)
 	WindowKit.confirmClick(rebirth, function()
 		Remotes.get("RequestRebirth"):FireServer()
 	end)
@@ -109,9 +138,10 @@ function SkillWindow.create(parent: Instance)
 		string.format("Talente zurück $%d", SkillTreeConfig.RESPEC_COST),
 		UiTheme.COLORS.BG_ELEVATED
 	)
-	respec.Position = UDim2.new(0.2, 0, 0, UiTheme.phoneSize(148, 126))
-	respec.Size = UDim2.new(0.6, 0, 0, UiTheme.phoneSize(48, 40))
-	respec.TextSize = UiTheme.phoneSize(17, 20)
+	respec.Position = UDim2.new(0.2, 0, 0, UiTheme.phoneSize(164, 140))
+	respec.Size = UDim2.new(0.6, 0, 0, UiTheme.phoneSize(44, 38))
+	respec.TextSize = UiTheme.phoneSize(16, 18)
+	StudsUiKit.attachMotion(respec)
 	WindowKit.confirmClick(respec, function()
 		Remotes.get("RespecSkills"):FireServer()
 	end)
@@ -143,11 +173,16 @@ function SkillWindow.create(parent: Instance)
 
 		local count = if state then state.rebirths or 0 else 0
 		local cash = if state then state.cash else 0
-		rank.Text = string.format("Neustarts: %d / %d", count, SkillTreeConfig.MAX_REBIRTH)
+		rank.Text = string.format("Neustart %d", count)
+		nowBonus.Text = string.format("+%d%% Geld", count * 35)
 		if count >= SkillTreeConfig.MAX_REBIRTH then
+			nextRank.Text = "MAX"
+			nextBonus.Text = "Höchster Rang!"
 			rebirth.Text = "Höchster Rang"
 			rebirth.BackgroundColor3 = UiTheme.COLORS.BG_ELEVATED
 		else
+			nextRank.Text = string.format("Neustart %d", count + 1)
+			nextBonus.Text = string.format("+%d%% Geld + 2 Pkt", (count + 1) * 35)
 			local cost = SkillTreeConfig.getRebirthCost(count)
 			rebirth.Text = if cash >= cost
 				then string.format("Neustart $%d", cost)

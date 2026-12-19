@@ -5,6 +5,8 @@
 local Translations = {}
 
 Translations.EXACT = {
+	["Alle 16 finden: +50% Geld für immer"] = "Find all 16: +50% Cash forever",
+	["Tag 7 · JACKPOT"] = "Day 7 · JACKPOT",
 	["Noch niemand da zum Tauschen. Lade Freunde ein!"] = "Nobody here to trade with yet. Invite friends!",
 	["Töne"] = "Sound",
 	["Sparmodus"] = "Low detail",
@@ -834,6 +836,7 @@ Translations.EXACT = {
 
 -- innerhalb laengerer Zeilen ersetzt, laengste zuerst
 Translations.PARTS = {
+	{ "Rost-Krake", "Rust Kraken" },
 	{ "Sandflitzer-Teil", "Skitter part" },
 	{ "Kaefer-Zahnrad", "Beetle gear" },
 	{ "Wirbel-Kern", "Whirl core" },
@@ -1632,6 +1635,7 @@ Translations.PATTERNS = {
 		"K.O.! Your dock shield is down for %1s!",
 	},
 	{ "^Dock%-Farbe an: (.-)!$", "Dock colour on: %1!" },
+	{ "^★ (.+) hat deinen Hangar gehypt!$", "★ %1 hyped your hangar!" },
 } :: { { string } }
 
 function Translations.toEnglish(text: string): string

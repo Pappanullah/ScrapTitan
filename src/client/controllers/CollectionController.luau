@@ -12,6 +12,8 @@ local PetConfig = require(Shared:WaitForChild("config"):WaitForChild("PetConfig"
 local Remotes = require(Shared:WaitForChild("network"):WaitForChild("Remotes"))
 
 local UiTheme = require(script.Parent.Parent:WaitForChild("ui"):WaitForChild("UiTheme"))
+local StudsUiKit =
+	require(script.Parent.Parent:WaitForChild("ui"):WaitForChild("hud"):WaitForChild("StudsUiKit"))
 local WindowKit =
 	require(script.Parent.Parent:WaitForChild("ui"):WaitForChild("hud"):WaitForChild("WindowKit"))
 
@@ -241,19 +243,24 @@ function CollectionController.init(): ()
 		end
 	end)
 
+	local small = UiTheme.isSmallScreen()
 	local open = Instance.new("TextButton")
 	open.Name = "CollectionOpenButton"
-	open.AnchorPoint = Vector2.new(0, 0.5)
-	open.Position = UDim2.new(0, 188, 0.5, 64)
-	open.Size = UDim2.fromOffset(84, 48)
+	open.AnchorPoint = if small then Vector2.new(0, 0.5) else Vector2.new(0, 1)
+	open.Position = if small then UDim2.new(0, 188, 0.5, 64) else UDim2.new(0, 182, 1, -12)
+	open.Size = if small then UDim2.fromOffset(84, 48) else UDim2.fromOffset(80, 44)
 	open.BackgroundColor3 = COLORS.ACCENT_MAGENTA
 	open.Font = Enum.Font.FredokaOne
 	open.Text = "◈ BUCH"
 	open.TextSize = 20
 	open.TextColor3 = COLORS.TEXT_MAIN
 	open.TextStrokeTransparency = 0.2
+	open.AutoButtonColor = false
 	open.Parent = UiTheme.sideLayer("CollectionButtonGui")
 	Instance.new("UICorner", open).CornerRadius = UDim.new(0, 14)
+	StudsUiKit.addOutline(open, 3)
+	StudsUiKit.applyButtonGloss(open, 0.72)
+	StudsUiKit.attachMotion(open)
 	open.Activated:Connect(function()
 		choose(1)
 		shell.setVisible(true)

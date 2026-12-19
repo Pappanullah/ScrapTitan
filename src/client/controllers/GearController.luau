@@ -11,6 +11,7 @@ local Remotes = require(Shared:WaitForChild("network"):WaitForChild("Remotes"))
 local ui = script.Parent.Parent:WaitForChild("ui")
 local UiTheme = require(ui:WaitForChild("UiTheme"))
 local WindowKit = require(ui:WaitForChild("hud"):WaitForChild("WindowKit"))
+local StudsUiKit = require(ui:WaitForChild("hud"):WaitForChild("StudsUiKit"))
 
 local GearController = {}
 
@@ -161,19 +162,24 @@ function GearController.init(): ()
 		end
 	end
 
+	local small = UiTheme.isSmallScreen()
 	local open = Instance.new("TextButton")
 	open.Name = "GearOpenButton"
-	open.AnchorPoint = Vector2.new(0, 0.5)
-	open.Position = UDim2.new(0, 96, 0.5, 64)
-	open.Size = UDim2.fromOffset(84, 52)
+	open.AnchorPoint = if small then Vector2.new(0, 0.5) else Vector2.new(0, 1)
+	open.Position = if small then UDim2.new(0, 96, 0.5, 64) else UDim2.new(0, 96, 1, -12)
+	open.Size = if small then UDim2.fromOffset(84, 52) else UDim2.fromOffset(80, 44)
 	open.BackgroundColor3 = COLORS.ACCENT_AMBER
 	open.Font = Enum.Font.FredokaOne
 	open.Text = "⚙ GEAR"
 	open.TextScaled = true
 	open.TextColor3 = COLORS.BG_VOID
+	open.AutoButtonColor = false
 	open.ZIndex = 10
 	open.Parent = UiTheme.sideLayer("GearButtonGui")
 	Instance.new("UICorner", open).CornerRadius = UDim.new(0, 12)
+	StudsUiKit.addOutline(open, 3)
+	StudsUiKit.applyButtonGloss(open, 0.72)
+	StudsUiKit.attachMotion(open)
 	local limit = Instance.new("UITextSizeConstraint")
 	limit.MaxTextSize = 20
 	limit.Parent = open

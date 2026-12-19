@@ -14,6 +14,7 @@ local ui = script.Parent.Parent
 local UiTheme = require(ui:WaitForChild("UiTheme"))
 local WindowKit = require(script.Parent:WaitForChild("WindowKit"))
 local ShopIcons = require(script.Parent:WaitForChild("ShopIcons"))
+local StudsUiKit = require(script.Parent:WaitForChild("StudsUiKit"))
 
 local QuestWindow = {}
 
@@ -62,6 +63,13 @@ function QuestWindow.create(parent: Instance)
 		local head = WindowKit.box(card, COLORS[index] or UiTheme.COLORS.ACCENT_SUCCESS)
 		head.Position = UDim2.fromOffset(8, 8)
 		head.Size = UDim2.new(1, -16, 0, 52)
+		head.ClipsDescendants = true
+		StudsUiKit.createSunburst(
+			head,
+			(COLORS[index] or UiTheme.COLORS.ACCENT_SUCCESS):Lerp(Color3.new(1, 1, 1), 0.35),
+			0.35,
+			34
+		)
 		if not ShopIcons.draw(head, ICONS[questId] or "", -2) then
 			WindowKit.label(head, text[1], 36, 4, 44)
 		end
@@ -79,6 +87,8 @@ function QuestWindow.create(parent: Instance)
 		-- 56: am flachen Handy bleiben davon noch 48 fuer den Daumen
 		button.Position = UDim2.new(0, 8, 1, UiTheme.phoneSize(-60, -56))
 		button.Size = UDim2.new(1, -16, 0, UiTheme.phoneSize(56, 52))
+		StudsUiKit.applyButtonGloss(button, 0.7)
+		StudsUiKit.attachMotion(button)
 		button.Activated:Connect(function()
 			Remotes.get("ClaimQuest"):FireServer(questId)
 		end)
@@ -93,6 +103,13 @@ function QuestWindow.create(parent: Instance)
 	local weekHead = WindowKit.box(weekCard, UiTheme.COLORS.ACCENT_AMBER)
 	weekHead.Position = UDim2.fromOffset(8, 8)
 	weekHead.Size = UDim2.new(1, -16, 0, 52)
+	weekHead.ClipsDescendants = true
+	StudsUiKit.createSunburst(
+		weekHead,
+		UiTheme.COLORS.ACCENT_AMBER:Lerp(Color3.new(1, 1, 1), 0.35),
+		0.35,
+		34
+	)
 	ShopIcons.draw(weekHead, "Scav_CritChance", -2)
 	-- Bild rechts, damit es die Restzeit links nicht bedraengt
 	local weekIcon = weekHead:FindFirstChild("Icon")
@@ -134,6 +151,8 @@ function QuestWindow.create(parent: Instance)
 	local huntHead = WindowKit.box(huntCard, UiTheme.COLORS.BG_PANEL)
 	huntHead.Position = UDim2.fromOffset(8, 8)
 	huntHead.Size = UDim2.new(1, -16, 0, 52)
+	huntHead.ClipsDescendants = true
+	StudsUiKit.createSunburst(huntHead, StudsUiKit.PALETTE.ACCENT_GOLD, 0.45, 34)
 	ShopIcons.draw(huntHead, "GoldScrew", -2)
 	WindowKit.label(huntCard, "Versteckte Goldschrauben", 24, 66, 28)
 	local huntProgress = WindowKit.label(huntCard, "", 24, 96, 28)

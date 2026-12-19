@@ -14,7 +14,9 @@ Neu erzeugen: `lune run tools/docs_zahlen_schreiben.luau`. Zahlen: `docs/ZAHLEN.
 - [[AssetHydratorService]]
 - BadgeAwardService (keine Notiz)
 - BonusCoinService (keine Notiz)
+- BoostService (keine Notiz)
 - [[BossRushService]]
+- BossService (keine Notiz)
 - [[BountyService]]
 - [[CarryService]]
 - [[CatapultService]]
@@ -27,6 +29,7 @@ Neu erzeugen: `lune run tools/docs_zahlen_schreiben.luau`. Zahlen: `docs/ZAHLEN.
 - CutRulesService (keine Notiz)
 - [[DailyRewardService]]
 - [[DataService]]
+- DevConsoleService (keine Notiz)
 - [[DockDefenseService]]
 - [[DockService]]
 - [[DockSkinService]]
@@ -35,12 +38,14 @@ Neu erzeugen: `lune run tools/docs_zahlen_schreiben.luau`. Zahlen: `docs/ZAHLEN.
 - [[DroneFusionService]]
 - [[DuoChallengeService]]
 - [[EmoteService]]
+- EnemyService (keine Notiz)
 - [[ExoCutterVisualService]]
 - [[ExoVisualService]]
 - [[ExtractionRiskService]]
 - [[FinisherChainService]]
 - FoundryService (keine Notiz)
 - [[GadgetService]]
+- GearService (keine Notiz)
 - GoldScrewService (keine Notiz)
 - HarbourCrabService (keine Notiz)
 - HarbourService (keine Notiz)
@@ -50,6 +55,7 @@ Neu erzeugen: `lune run tools/docs_zahlen_schreiben.luau`. Zahlen: `docs/ZAHLEN.
 - [[MonetizationService]]
 - [[MutationMasteryService]]
 - [[PbrMaterialService]]
+- PetService (keine Notiz)
 - [[PlayerDataService]]
 - PlayerSettingsService (keine Notiz)
 - PlaytimeGiftService (keine Notiz)
@@ -83,6 +89,7 @@ Neu erzeugen: `lune run tools/docs_zahlen_schreiben.luau`. Zahlen: `docs/ZAHLEN.
 - [[WorldEventService]]
 - [[WorldHazardBoundaryService]]
 - [[WorldPerfAuditService]]
+- ZoneTravelService (keine Notiz)
 
 ## Client-Controller
 - AirshipController (keine Notiz)
@@ -90,13 +97,17 @@ Neu erzeugen: `lune run tools/docs_zahlen_schreiben.luau`. Zahlen: `docs/ZAHLEN.
 - AnnounceBanner (keine Notiz)
 - [[AudioEngineController]]
 - [[BazaarHubAnimator]]
+- BossBarController (keine Notiz)
 - [[BossCinematicController]]
+- CollectionController (keine Notiz)
 - [[CombatVfxController]]
+- CompanionController (keine Notiz)
 - CutFeelController (keine Notiz)
 - CutFeelV2 (keine Notiz)
 - [[CutterController]]
 - [[CutterVfxController]]
 - DetachBurst (keine Notiz)
+- DevConsoleController (keine Notiz)
 - DockMarkerController (keine Notiz)
 - DoubleJumpController (keine Notiz)
 - DroneFollow (keine Notiz)
@@ -105,6 +116,7 @@ Neu erzeugen: `lune run tools/docs_zahlen_schreiben.luau`. Zahlen: `docs/ZAHLEN.
 - FerrisRide (keine Notiz)
 - [[FtueGuideController]]
 - [[GadgetController]]
+- GearController (keine Notiz)
 - GoalArrows (keine Notiz)
 - GoldScrewController (keine Notiz)
 - HarbourLifeController (keine Notiz)
@@ -124,7 +136,9 @@ Neu erzeugen: `lune run tools/docs_zahlen_schreiben.luau`. Zahlen: `docs/ZAHLEN.
 - [[SprintController]]
 - [[TitanRigAnimator]]
 - [[TutorialController]]
+- WildlifeController (keine Notiz)
 - [[WorldAnimatorController]]
+- ZoneMapController (keine Notiz)
 
 ## Fenster und Anzeigen
 - [[ActionFeedHud]]

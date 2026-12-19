@@ -457,7 +457,7 @@ local function _buildMenus(screenGui: ScreenGui, openWindow: (string) -> ()): ()
 	-- Desktop: kompakter schraeger MENU-Knopf + gruener DAILY-Knopf links wie im Mockup
 	local topMenuBtn =
 		_button(screenGui, "StartTopMenuBtn", "MENU [N]", StudsUiKit.PALETTE.BG_ELEVATED)
-	topMenuBtn.Size = UDim2.fromOffset(132, 42)
+	topMenuBtn.Size = UDim2.fromOffset(148, 42)
 	topMenuBtn.Position = UDim2.fromOffset(10, 148)
 	topMenuBtn.Rotation = -2
 	topMenuBtn.TextSize = 15
@@ -468,17 +468,19 @@ local function _buildMenus(screenGui: ScreenGui, openWindow: (string) -> ()): ()
 	local topMenuIcon =
 		StudsUiKit.createIcon(topMenuBtn, "icon_settings", UDim2.fromOffset(26, 26), nil, 15)
 	topMenuIcon.AnchorPoint = Vector2.new(0, 0.5)
-	topMenuIcon.Position = UDim2.new(0, 6, 0.5, 0)
+	-- UIPadding.PaddingLeft = 36 verschiebt auch Kinder nach rechts; -28 setzt das Icon sauber auf x=8
+	topMenuIcon.Position = UDim2.new(0, -28, 0.5, 0)
 	local topMenuPad = Instance.new("UIPadding")
-	topMenuPad.PaddingLeft = UDim.new(0, 26)
+	topMenuPad.PaddingLeft = UDim.new(0, 36)
 	topMenuPad.Parent = topMenuBtn
 
 	local dailyQuickBtn = Instance.new("TextButton")
 	dailyQuickBtn.Name = "StartDailyBtn"
 	dailyQuickBtn.AutoButtonColor = false
 	dailyQuickBtn.BackgroundColor3 = StudsUiKit.PALETTE.ACCENT_DAILY
-	dailyQuickBtn.Size = UDim2.fromOffset(68, 68)
-	dailyQuickBtn.Position = UDim2.fromOffset(10, 200)
+	dailyQuickBtn.Size = UDim2.fromOffset(60, 60)
+	-- Direkt neben MENU [N] unter der rechten Haelfte der StartMoneyCard: 0 Overlap auf kurzen Viewports
+	dailyQuickBtn.Position = UDim2.fromOffset(168, 144)
 	dailyQuickBtn.Text = ""
 	dailyQuickBtn.Visible = not touch
 	dailyQuickBtn.ZIndex = 12
@@ -487,7 +489,7 @@ local function _buildMenus(screenGui: ScreenGui, openWindow: (string) -> ()): ()
 	StudsUiKit.addOutline(dailyQuickBtn, 3)
 	StudsUiKit.applyButtonGloss(dailyQuickBtn, 0.68)
 	local dailyIc =
-		StudsUiKit.createIcon(dailyQuickBtn, "icon_daily", UDim2.fromOffset(48, 48), nil, 14)
+		StudsUiKit.createIcon(dailyQuickBtn, "icon_daily", UDim2.fromOffset(40, 40), nil, 14)
 	dailyIc.AnchorPoint = Vector2.new(0.5, 0)
 	dailyIc.Position = UDim2.new(0.5, 0, 0, 2)
 	local dailyLbl = Instance.new("TextLabel")

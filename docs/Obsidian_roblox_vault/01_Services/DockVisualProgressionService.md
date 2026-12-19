@@ -1,5 +1,7 @@
 ---
-tags: [service, server]
+tags:
+  - service
+  - server
 layer: server
 status: active
 source: src/server/services/DockVisualProgressionService.luau
