@@ -29,3 +29,8 @@ Format: Studio-Viewport 1314x420 (breit, entspricht ca. 1920x477-Verhaeltnis). B
 - S-02 behoben: MAX steht in goldener Stufenzeile ("Level 7 - MAX"), kein ueberlappendes Feld mehr.
 - S-03 behoben: Schliessen-Knopf mit gezeichnetem weissen Kreuz (zwei gedrehte Balken) statt Buchstabe. Ecke ragt weiterhin ueber den Rand (offen).
 - Nicht geprueft: Handy-Hochformat, Beruehrung, andere Fenster, `/smoketest`. Konsole sauber bis auf bekannte Warnungen (rbxassetid 203785492 Typfehler, WaitForChild ScrapTitanArena) - **vorher schon vorhanden? nicht verglichen**.
+
+## Bildrahmen (Gemini) im Shop, Stufe B (1 Aufnahme, `shop_nachher/shop_breit_nachher2_bildrahmen.jpg`)
+- 5 Bilder hochgeladen (4 Fenster-Farben + Koerper-Ausschnitt), IDs in `AsphaltPbrAssets.UiFrames`. Genutzt wird bisher nur `BodyFrame` (9-Slice, getoent) hinter dem Fensterinhalt, Schalter `FeatureFlags.UI_FRAME_SKIN`.
+- Wirkung klein: Der Bildrahmen ist nur am Rand und an den unteren Nieten sichtbar, der Inhalt deckt fast alles. Kein "Wow". Die Titelband-Bilder (Amber/Gruen/Cyan/Violett) sind noch ungenutzt, weil Ring und Kreuz fest im Bild sitzen.
+- Offen: Handy-Hochformat, andere Fenster, Titelband aus Bild.

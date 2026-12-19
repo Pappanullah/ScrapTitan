@@ -23,6 +23,8 @@ local FeatureFlags = {
 	CUT_V2 = true,
 	SCRAP_OUTFIT = true,
 	NEW_UI_KIT = true,
+	-- UI-Neubau: Fensterkoerper als Bild (9-Slice); false = alter Look
+	UI_FRAME_SKIN = true,
 }
 
 return table.freeze(FeatureFlags)
