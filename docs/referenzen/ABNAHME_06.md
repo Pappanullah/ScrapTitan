@@ -65,3 +65,8 @@ Beweisstufe C. Ausserdem getestet und verworfen: Huelle aus Vorne- und Seitenumr
 |---|---|---|---|---|---|
 | Netz-Waechter | 3636 | 0,63 / 0,72 | 7,2 | dunkle Rüstung mit Goldringen, Fernseher-Kopf mit rosa Augen und Ohr-Scheiben, Schild mit rosa Rand, Stab mit rosa Spitze | Schild zu breit, Hände klobig, Kabel fehlen fast, Fuesse zu flach |
 | Himmelswal | 4636 | 0,57 / 0,56 | 7,0 | Lächeln, Augenlichter, kleinere Schwanzflosse | Kopf zu rund (Bild: breiter, Hörner), Propeller zu klein, Schwanz zu dünn |
+
+## Nachtrag 4: Schlacken-Herz neu (`blender_bosse7.py`, Stufe C)
+| Boss | Dreiecke | Note | Was jetzt stimmt | Groesste Fehler |
+|---|---|---|---|---|
+| Schlacken-Herz | 5516 | 7,2 | Kupferfarbe, kurze Knie-Beine mit Messingringen, Stahlgurte, grosse Augen, Gitter-Maul, zwei geknickte Dampfrohre | Gurte zu duenn und ohne Nieten-Reihe, Lava-Risse nur wenige Striche, Maul ohne Rahmen-Zaehne, Herzkerbe oben zu flach |
