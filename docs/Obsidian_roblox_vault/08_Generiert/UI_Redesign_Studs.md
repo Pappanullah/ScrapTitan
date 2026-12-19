@@ -28,3 +28,11 @@ Das neue UI-System orientiert sich an der **Studs UI Style Bible** (`docs/ui_red
 - **Starterpaket (`StarterPackWindow.luau`):** Goldener Sunburst + `icon_gift_box` statt prozeduralem Icon + Gloss/Motion-Buttons.
 - **Stil (`StyleWindow.luau`):** Sunburst-Swatches mit Outline auf Dock-Skins und Gloss/Motion-Buttons auf Skins & Titeln.
 
+## Paket 5 — Roblox Storefront Pack (`docs/ui_redesign/storefront/`)
+Fertig exportiert in exakten Roblox-Creator-Hub-Maßen (0 Text, 0 Wasserzeichen, 100 % eigenständig):
+- `promo_game_icon.png` (`1024×1024`) — Game Icon (Rust Kraken + Plasma-Cutter + Sunburst)
+- `promo_thumb_01_titan_cut.png` (`1920×1080`) — Thumbnail 1 (First Cut Action)
+- `promo_thumb_02_scrap_island.png` (`1920×1080`) — Thumbnail 2 (Living Scrap Island)
+- `promo_thumb_03_boss_raid.png` (`1920×1080`) — Thumbnail 3 (3-Player Co-op Boss Raid & Mythic Chest)
+
+
