@@ -146,6 +146,78 @@ local BALL = Enum.PartType.Ball
 local BLOCK = Enum.PartType.Block
 local CYL = Enum.PartType.Cylinder
 
+-- Bilderbuch: Blender-Modell (ReplicatedStorage.Assets.BB_<id>) als Aussehen. Die alten Formen
+-- bleiben als unsichtbare Treffer-Koerper (Trefferflaeche, Leben, Balance unveraendert) und als
+-- Ersatz, falls das Modell fehlt.
+local MESH_SCALE: { [string]: number } = {
+	Boss_RustKraken = 1.7,
+	Boss_ClockworkSphinx = 1.5,
+	Boss_BogMother = 1.9,
+	Boss_FrostForeman = 2.3,
+	Boss_GoldColossus = 2.3,
+	Boss_MagmaSmith = 2.2,
+	Boss_GridWarden = 2.2,
+	Boss_StormAdmiral = 2.0,
+	Boss_LeviathanBell = 1.7,
+	Boss_CoreSovereign = 2.1,
+	Boss_SkyWhale = 2.0,
+	Boss_SlagHeart = 1.9,
+}
+
+local function _dressMesh(model: Model, parts: { BasePart }, id: string, base: CFrame): ()
+	local assets = ReplicatedStorage:FindFirstChild("Assets")
+	local template = if assets then assets:FindFirstChild("BB_" .. id) else nil
+	if not template then
+		return
+	end
+	local meshes: { MeshPart } = {}
+	for _, desc in ipairs(template:GetDescendants()) do
+		if desc:IsA("MeshPart") then
+			table.insert(meshes, desc)
+		end
+	end
+	if template:IsA("MeshPart") then
+		table.insert(meshes, template)
+	end
+	if #meshes == 0 then
+		return
+	end
+	local bboxCF: CFrame
+	local bboxSize: Vector3
+	if template:IsA("Model") then
+		bboxCF, bboxSize = template:GetBoundingBox()
+	else
+		local single = template :: BasePart
+		bboxCF, bboxSize = single.CFrame, single.Size
+	end
+	local scale = MESH_SCALE[id] or 2
+	local origin =
+		Vector3.new(bboxCF.Position.X, bboxCF.Position.Y - bboxSize.Y * 0.5, bboxCF.Position.Z)
+	local oldParts = table.clone(parts)
+	for _, mp in meshes do
+		local part = mp:Clone()
+		part.Size = mp.Size * scale
+		part.CFrame = base * CFrame.new((mp.Position - origin) * scale) * mp.CFrame.Rotation
+		local hex = string.match(mp.Name, "__(%x%x%x%x%x%x)%f[^%x]")
+		if hex then
+			part.Color = Color3.fromHex(hex)
+		end
+		part.Material = Enum.Material.SmoothPlastic
+		part.Anchored = true
+		part.CanCollide = false
+		part.CanTouch = false
+		part.CanQuery = true
+		part.CastShadow = true
+		part:SetAttribute("KeepColor", true)
+		part:SetAttribute("IsZoneBoss", true)
+		part.Parent = model
+		table.insert(parts, part)
+	end
+	for _, old in oldParts do
+		old.Transparency = 1
+	end
+end
+
 local function _figure(def: Def, base: CFrame): (Model, { BasePart })
 	local model = Instance.new("Model")
 	model.Name = def.id
@@ -266,6 +338,7 @@ local function _figure(def: Def, base: CFrame): (Model, { BasePart })
 			add(BALL, Vector3.new(4, 4, 4), turn * CFrame.new(7.5, 7, 0), dark)
 		end
 	end
+	_dressMesh(model, parts, def.id, base)
 	model.Parent = _folder
 	return model, parts
 end

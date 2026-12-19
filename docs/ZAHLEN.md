@@ -6,10 +6,10 @@ wenn diese Datei nicht mehr zum Code passt.
 | Was | Wert |
 |---|---|
 | Luau-Dateien in `src/` | 233 |
-| Zeilen in `src/` | 102812 |
+| Zeilen in `src/` | 102911 |
 | Lune-Checks in `tests/run_all.luau` | 33 |
 | Remote-Namen | 93 |
-| 3D-Modelle (`FbxAssetIds`) | 175 |
+| 3D-Modelle (`FbxAssetIds`) | 188 |
 | `SCHEMA_VERSION` | 6 |
 
 ## Dateien je Bereich
@@ -19,9 +19,9 @@ wenn diese Datei nicht mehr zum Code passt.
 | `src/client/init` | 1 | 116 |
 | `src/client/ui` | 34 | 15104 |
 | `src/server/init` | 1 | 219 |
-| `src/server/services` | 84 | 43056 |
+| `src/server/services` | 84 | 43129 |
 | `src/server/world` | 23 | 6883 |
-| `src/shared/config` | 39 | 9057 |
+| `src/shared/config` | 39 | 9083 |
 | `src/shared/network` | 1 | 631 |
 | `src/shared/utils` | 3 | 128 |
 
