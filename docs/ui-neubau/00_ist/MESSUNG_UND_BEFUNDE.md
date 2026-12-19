@@ -22,3 +22,10 @@ Format: Studio-Viewport 1314x420 (breit, entspricht ca. 1920x477-Verhaeltnis). B
 - S-04 Karten nur 4, Titelband blau mit goldenem Strich, keine Hinweise auf Seltenheit/Preis-Staffelung.
 - S-05 Englisch/Deutsch gemischt ("Kilos to carry", "Level 8", "Bag").
 - S-06 Hintergrund der Welt scheint durch, Fenster ohne Abdunklung.
+
+## Korrekturen und erste Fixes (Stufe B, Bild `shop_nachher/shop_breit_nachher1.jpg`)
+- **S-05 war falsch:** Die Mischung Deutsch/Englisch kommt vom Uebersetzungssystem (Studio lief auf Englisch: `Translations.luau` "Kilo tragen" -> "Kilos to carry"). Kein Fehler im Fenster, aber "Level"/"Stufe" ist ein Hinweis auf Sprachabhaengigkeit.
+- S-01 behoben: Muenzflug startet nicht, solange ein Fenster offen ist (Spieler-Attribut `UiWindowOpen`, gesetzt in `UiTheme._trackOpenWindow`, gelesen in `FeedbackController._flyCoins`). Im Bild keine gelben Kreise mehr (eine Aufnahme, bei offenem Fenster).
+- S-02 behoben: MAX steht in goldener Stufenzeile ("Level 7 - MAX"), kein ueberlappendes Feld mehr.
+- S-03 behoben: Schliessen-Knopf mit gezeichnetem weissen Kreuz (zwei gedrehte Balken) statt Buchstabe. Ecke ragt weiterhin ueber den Rand (offen).
+- Nicht geprueft: Handy-Hochformat, Beruehrung, andere Fenster, `/smoketest`. Konsole sauber bis auf bekannte Warnungen (rbxassetid 203785492 Typfehler, WaitForChild ScrapTitanArena) - **vorher schon vorhanden? nicht verglichen**.

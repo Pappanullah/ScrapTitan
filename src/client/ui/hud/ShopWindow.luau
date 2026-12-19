@@ -190,7 +190,14 @@ function ShopWindow.create(parent: Instance)
 			end
 			shownLevels[spec.id] = lvl
 			card.button.Visible = cost ~= nil
-			card.maxed.Visible = cost == nil
+			-- MAX steht in der Stufenzeile; ein eigenes MAX-Feld lag auf kleinen Fenstern ueber der Einheit
+			card.maxed.Visible = false
+			card.level.TextColor3 = if cost == nil
+				then UiTheme.COLORS.ACCENT_GOLD
+				else UiTheme.COLORS.TEXT_DIM
+			if cost == nil then
+				card.level.Text = card.level.Text .. " - MAX"
+			end
 			if not cost then
 				-- auch bei MAX dieselben Kilo wie in der Geldkarte
 				card.values.Text = if spec.id == "CarryCapacity" and state

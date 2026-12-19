@@ -379,6 +379,9 @@ local function _flyCoins(gui: ScreenGui, delta: number): ()
 		- gui.AbsolutePosition
 	local start = gui.AbsoluteSize * Vector2.new(0.5, 0.62)
 	local count = math.clamp(math.floor(delta / 25) + 3, 3, 8)
+	if _localPlayer:GetAttribute("UiWindowOpen") == true then
+		return
+	end
 	for i = 1, count do
 		if _flyingCoins >= MAX_FLYING_COINS then
 			break

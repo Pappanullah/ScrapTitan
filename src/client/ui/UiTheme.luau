@@ -552,6 +552,10 @@ local _openWindows: { [Instance]: boolean } = {}
 local function _trackOpenWindow(window: Instance, open: boolean): ()
 	_openWindows[window] = if open then true else nil
 	GuiService.TouchControlsEnabled = next(_openWindows) == nil
+	local lp = Players.LocalPlayer
+	if lp then
+		lp:SetAttribute("UiWindowOpen", next(_openWindows) ~= nil)
+	end
 end
 
 function UiTheme.isWindowOpen(): boolean
@@ -627,7 +631,7 @@ function UiTheme.createModalShell(
 	closeBtn.Size = UDim2.fromOffset(60, 60)
 	closeBtn.Position = UDim2.new(1, -62, 0, -9)
 	closeBtn.BackgroundColor3 = UiTheme.COLORS.ACCENT_DANGER
-	closeBtn.Text = "X"
+	closeBtn.Text = ""
 	closeBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
 	closeBtn.TextSize = 16
 	closeBtn.Font = Enum.Font.GothamBlack
@@ -641,6 +645,24 @@ function UiTheme.createModalShell(
 	closeStroke.Parent = closeBtn
 	_addLip(closeBtn, UiTheme.COLORS.ACCENT_DANGER, 4)
 	_outlineText(closeBtn, closeBtn.TextColor3)
+	-- gezeichnetes Kreuz statt Buchstabe (zwei gedrehte Balken)
+	for _, rot in ipairs({ 45, -45 }) do
+		local bar = Instance.new("Frame")
+		bar.Name = "_CrossBar"
+		bar.AnchorPoint = Vector2.new(0.5, 0.5)
+		bar.Position = UDim2.fromScale(0.5, 0.46)
+		bar.Size = UDim2.new(0.62, 0, 0, 8)
+		bar.Rotation = rot
+		bar.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+		bar.BorderSizePixel = 0
+		bar.ZIndex = 34
+		bar.Parent = closeBtn
+		Instance.new("UICorner", bar).CornerRadius = UDim.new(0, 4)
+		local barStroke = Instance.new("UIStroke")
+		barStroke.Color = UiTheme.COLORS.OUTLINE
+		barStroke.Thickness = 1.5
+		barStroke.Parent = bar
+	end
 	UiTheme.addButtonJuice(closeBtn)
 
 	if FeatureFlags.NEW_UI_KIT then
