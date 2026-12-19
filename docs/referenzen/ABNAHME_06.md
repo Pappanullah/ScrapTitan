@@ -52,3 +52,10 @@ Eine Runde pro Boss gezielt an der größten Abweichung; danach Liste „VOR dem
 | Netz-Wächter | 2374 | 0,67 / 0,63 | 6,8 | Schild kleiner und näher, Kopf abgerundet |
 | Kern-Herrscher | 4954 | 0,58 / 0,67 | 6,5 | Hände mit Fingerblöcken, Gold-Manschetten |
 Kraken, Moor-Mutter, Hafenkrabbe, Himmelswal und Glocke blieben unverändert (Dreiecks-Limit bzw. kein Eingriff in dieser Runde).
+
+## Nachtrag 2: Neubau Kern-Herrscher und Hafenkrabbe (`blender_bosse6.py`)
+Beweisstufe C. Ausserdem getestet und verworfen: Huelle aus Vorne- und Seitenumriss (`huelle_*.py`): verzerrt, 194.000 Dreiecke, nicht benutzbar.
+| Boss | Dreiecke | Note | Was jetzt stimmt | Groesste Fehler |
+|---|---|---|---|---|
+| Kern-Herrscher | 5836 | 7,0 | Krone mit 8 Zacken, Goldscheibe auf der Brust, gestufter Bohrer, Haende mit Fingern | Schultern zu rund und flach, Kopf zu kantig, Umhang fehlt als Falten, Umriss-Deckung nur 0,56 |
+| Hafenkrabbe | 2844 | 7,0 | offene Zangen mit zwei Backen, dicke Beine mit Knien, Augen auf Staengeln, Rohr mit Kork | Beine ohne Fuss-Spitzen, Zangen ohne Zaehne, Deckung 0,47 (unsicher) |
