@@ -50,6 +50,25 @@ AsphaltUiAssets.IDS = table.freeze({
 	tex_radial_ring = "rbxassetid://77200399391088",
 	tex_stud_tile_gray = "rbxassetid://77071706790573",
 	tex_sunburst_white = "rbxassetid://89198333406972",
+	-- Paket 6 & 7: 8 Begleiter-Icons, 4 Material-Icons, 6 UI-Texturen (62/62)
+	icon_pet_zahni = "rbxassetid://112794774246612",
+	icon_pet_packo = "rbxassetid://73244973406189",
+	icon_pet_flitz = "rbxassetid://119837446525407",
+	icon_pet_schnippi = "rbxassetid://121196588093281",
+	icon_pet_herzi = "rbxassetid://120989511799083",
+	icon_pet_jaeger = "rbxassetid://109128806692544",
+	icon_pet_schildi = "rbxassetid://125501949815381",
+	icon_pet_goldi = "rbxassetid://77914972742443",
+	icon_mat_gear = "rbxassetid://87151778418251",
+	icon_mat_sand = "rbxassetid://91956665667014",
+	icon_mat_bog = "rbxassetid://136248454415247",
+	icon_mat_boss_shard = "rbxassetid://88092195664497",
+	tex_badge_ribbon_hot = "rbxassetid://125384514392408",
+	tex_bar_stripes = "rbxassetid://86970504194563",
+	tex_card_shimmer = "rbxassetid://85337704954967",
+	tex_checkmark_stamp = "rbxassetid://107384616745708",
+	tex_danger_vignette = "rbxassetid://135663839654550",
+	tex_ui_sparkle = "rbxassetid://71029240960962",
 }) :: { [string]: string }
 
 function AsphaltUiAssets.get(key: string): string

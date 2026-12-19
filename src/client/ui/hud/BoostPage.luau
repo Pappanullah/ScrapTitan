@@ -14,6 +14,7 @@ local Remotes = require(Shared:WaitForChild("network"):WaitForChild("Remotes"))
 
 local UiTheme = require(script.Parent.Parent:WaitForChild("UiTheme"))
 local WindowKit = require(script.Parent:WaitForChild("WindowKit"))
+local StudsUiKit = require(script.Parent:WaitForChild("StudsUiKit"))
 
 local BoostPage = {}
 
@@ -74,15 +75,28 @@ function BoostPage.build(page: Frame): ()
 		local box = WindowKit.box(scroll, UiTheme.COLORS.BG_CARD)
 		box.Name = "Offer_" .. key
 		box.LayoutOrder = order
+		box.ClipsDescendants = true
 		WindowKit.outline(box)
-		local title = WindowKit.label(box, name, 17, 6, 38)
+		local lower = string.lower(key)
+		local iconKey = if string.find(lower, "luck")
+			then "icon_boost_luck"
+			elseif string.find(lower, "speed") then "icon_boost_speed"
+			elseif string.find(lower, "vip") then "icon_vip_crown"
+			else "icon_boost_cash"
+		StudsUiKit.createSunburst(box, StudsUiKit.PALETTE.ACCENT_GOLD, 0.55, 33)
+		StudsUiKit.createIcon(box, iconKey, UDim2.fromOffset(30, 30), UDim2.new(0.5, -15, 0, 4), 36)
+		local title = WindowKit.label(box, name, 15, 34, 24)
 		title.Name = "Title"
-		local info = WindowKit.label(box, "", 14, 46, 34)
+		title.ZIndex = 36
+		local info = WindowKit.label(box, "", 13, 58, 24)
 		info.TextColor3 = UiTheme.COLORS.TEXT_DIM
+		info.ZIndex = 36
 		local button = WindowKit.button(box, "", UiTheme.COLORS.ACCENT_SUCCESS)
 		button.Name = "Buy"
 		button.Position = UDim2.new(0, 8, 1, -48)
 		button.Size = UDim2.new(1, -16, 0, 42)
+		StudsUiKit.applyButtonGloss(button, 0.68)
+		StudsUiKit.attachMotion(button)
 		local waiting = false
 		button.Activated:Connect(function()
 			local product = Monetization.DEV_PRODUCTS[key]

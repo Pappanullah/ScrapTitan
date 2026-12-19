@@ -28,7 +28,7 @@
    - Charakter-Attachments zwingend `Massless = true`, `CanCollide = false`, `CanQuery = false`, `Anchored = false` + `WeldConstraint`.
    - `LightInfluence = 0` auf JEDEM `SurfaceGui` und `BillboardGui`.
    - Jeder neue `ProximityPrompt` braucht `SecurityAudit.isAlive(player)`, Rate-Limiter (+ `PlayerRemoving`-Cleanup) und `SecurityAudit.isWithinDistance(player, pos, 16, "<Tag>")`.
-8. **Glyph-Whitelist (0 Tofu-Boxen `▯`):** In UI-Strings unter `src/client/` ausschließlich `⚙ ■ ◈ ✓ ⇄ ⚡ ★ ◆ X` verwenden (KEIN `🔥`, `🏆`, `🔒`, `💀`, `⬢`, `✦`, `✕`).
+8. **Echte PNG-Icons statt Text-Glyphen:** Für UI-Icons ausschließlich `AsphaltUiAssets` (`StudsUiKit.createIcon`) verwenden — keine Text-Symbole (`⚙ ■ ◈ ⚡ ★ ◆`) als UI-Icons.
 9. **`UiTheme.COLORS` Token-Gesetz:** Nur real existierende Keys aus `src/client/ui/UiTheme.luau` verwenden (`TEXT_MAIN`, `TEXT_DIM`, `ACCENT_AMBER`, `ACCENT_GOLD`, `ACCENT_CYAN`, `ACCENT_DANGER`, `ACCENT_SUCCESS`, `ACCENT_MAGENTA`, `BG_VOID`, `BG_DARK`, `BG_PANEL`, `BG_ELEVATED`, `BG_CARD`, `BG_GLASS`, `OUTLINE`).
 10. **DataStore-Schema einfrieren:** `SCHEMA_VERSION = 6` in `src/server/services/DataService.luau` NIEMALS ändern!
 11. **Windows PowerShell 5.1 & Secrets:**

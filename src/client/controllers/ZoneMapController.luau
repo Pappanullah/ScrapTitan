@@ -40,16 +40,23 @@ function ZoneMapController.init(): ()
 	open.Name = "MapOpenButton"
 	open.AnchorPoint = if small then Vector2.new(0, 0.5) else Vector2.new(0, 1)
 	open.Position = if small then UDim2.new(0, 6, 0.5, 64) else UDim2.new(0, 10, 1, -12)
-	open.Size = if small then UDim2.fromOffset(84, 52) else UDim2.fromOffset(80, 44)
+	open.Size = if small then UDim2.fromOffset(92, 52) else UDim2.fromOffset(96, 44)
 	open.BackgroundColor3 = UiTheme.COLORS.ACCENT_CYAN
 	open.Font = Enum.Font.FredokaOne
-	open.Text = "★ KARTE"
-	open.TextScaled = true
+	open.Text = "MAP"
+	open.TextSize = 18
+	open.TextScaled = false
 	open.TextColor3 = UiTheme.COLORS.BG_VOID
 	open.AutoButtonColor = false
 	open.ZIndex = 10
 	open.Parent = UiTheme.sideLayer("MapButtonGui")
 	Instance.new("UICorner", open).CornerRadius = UDim.new(0, 12)
+	local mapPad = Instance.new("UIPadding")
+	mapPad.PaddingLeft = UDim.new(0, 28)
+	mapPad.Parent = open
+	local mapIc = StudsUiKit.createIcon(open, "icon_map", UDim2.fromOffset(24, 24), nil, 12)
+	mapIc.AnchorPoint = Vector2.new(0, 0.5)
+	mapIc.Position = UDim2.new(0, -22, 0.5, 0)
 	StudsUiKit.addOutline(open, 3)
 	StudsUiKit.applyButtonGloss(open, 0.72)
 	StudsUiKit.attachMotion(open)

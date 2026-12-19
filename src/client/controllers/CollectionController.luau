@@ -111,8 +111,50 @@ function CollectionController.init(): ()
 	local state: State? = nil
 	local painters: { () -> () } = {}
 
-	-- Begleiter
+	-- Begleiter (8 individuelle Paket-6-Icons + Beste ausruesten Button)
+	local PET_ICONS: { [string]: string } = {
+		Zahni = "icon_pet_zahni",
+		Packo = "icon_pet_packo",
+		Flitz = "icon_pet_flitz",
+		Schnippi = "icon_pet_schnippi",
+		Herzi = "icon_pet_herzi",
+		Jaeger = "icon_pet_jaeger",
+		Schildi = "icon_pet_schildi",
+		Goldi = "icon_pet_goldi",
+	}
+	local bestBtn = WindowKit.button(pages[1], "Beste ausrüsten", COLORS.ACCENT_SUCCESS)
+	bestBtn.Name = "EquipBestPetBtn"
+	bestBtn.AnchorPoint = Vector2.new(1, 0)
+	bestBtn.Position = UDim2.new(1, -6, 0, 56)
+	bestBtn.Size = UDim2.fromOffset(UiTheme.phoneSize(188, 150), 36)
+	bestBtn.TextSize = UiTheme.phoneSize(16, 14)
+	bestBtn.ZIndex = 38
+	StudsUiKit.applyButtonGloss(bestBtn, 0.65)
+	StudsUiKit.attachMotion(bestBtn)
+	bestBtn.Activated:Connect(function()
+		if not state then
+			return
+		end
+		local bestId: string? = nil
+		local bestScore = -1
+		for idx, def in ipairs(PetConfig.LIST) do
+			local lvl = state.pets[def.id] or 0
+			if lvl > 0 then
+				local score = idx * 100 + lvl
+				if score > bestScore then
+					bestScore = score
+					bestId = def.id
+				end
+			end
+		end
+		if bestId then
+			Remotes.get("PetAction"):FireServer("equip", bestId)
+		end
+	end)
+
 	local petList = _list(pages[1])
+	petList.Position = UDim2.fromOffset(0, 96)
+	petList.Size = UDim2.new(1, 0, 1, -96)
 	local rowH = UiTheme.phoneSize(70, 62)
 	local width = UiTheme.phoneSize(150, 118)
 	for index, def in PetConfig.LIST do
@@ -120,16 +162,23 @@ function CollectionController.init(): ()
 		local badge = WindowKit.box(row, def.color)
 		badge.AnchorPoint = Vector2.new(0, 0.5)
 		badge.Position = UDim2.new(0, 8, 0.5, 0)
-		badge.Size = UDim2.fromOffset(40, 40)
+		badge.Size = UDim2.fromOffset(42, 42)
 		badge.ZIndex = 35
 		WindowKit.outline(badge)
 		StudsUiKit.createIcon(
 			badge,
-			"icon_pets",
-			UDim2.fromOffset(32, 32),
-			UDim2.fromOffset(4, 4),
+			PET_ICONS[def.id] or "icon_pets",
+			UDim2.fromOffset(36, 36),
+			UDim2.fromOffset(3, 3),
 			36
 		)
+		local activeStamp = StudsUiKit.createCheckmark(
+			badge,
+			UDim2.fromOffset(18, 18),
+			UDim2.new(1, -12, 0, -4),
+			38
+		)
+		activeStamp.Visible = false
 		local function action(x: number, name: string): TextButton
 			local button = WindowKit.button(row, "", COLORS.ACCENT_SUCCESS)
 			button.Name = name .. "_" .. def.id
@@ -169,7 +218,8 @@ function CollectionController.init(): ()
 			equip.Visible = level > 0
 			equip.Active = level > 0
 			local isActive = s ~= nil and s.active == def.id
-			equip.Text = if isActive then "✓ Dabei" else "Mitnehmen"
+			activeStamp.Visible = isActive
+			equip.Text = if isActive then "Dabei" else "Mitnehmen"
 			equip.BackgroundColor3 = if isActive then COLORS.BG_ELEVATED else COLORS.ACCENT_CYAN
 			local locked = level == 0 and (not s or s.titans < def.needTitans)
 			local can = s ~= nil
@@ -292,17 +342,23 @@ function CollectionController.init(): ()
 	local open = Instance.new("TextButton")
 	open.Name = "CollectionOpenButton"
 	open.AnchorPoint = if small then Vector2.new(0, 0.5) else Vector2.new(0, 1)
-	open.Position = if small then UDim2.new(0, 188, 0.5, 64) else UDim2.new(0, 182, 1, -12)
-	open.Size = if small then UDim2.fromOffset(84, 48) else UDim2.fromOffset(80, 44)
+	open.Position = if small then UDim2.new(0, 200, 0.5, 64) else UDim2.new(0, 214, 1, -12)
+	open.Size = if small then UDim2.fromOffset(92, 48) else UDim2.fromOffset(96, 44)
 	open.BackgroundColor3 = COLORS.ACCENT_MAGENTA
 	open.Font = Enum.Font.FredokaOne
-	open.Text = "◈ BUCH"
-	open.TextSize = 20
+	open.Text = "BOOK"
+	open.TextSize = 18
 	open.TextColor3 = COLORS.TEXT_MAIN
 	open.TextStrokeTransparency = 0.2
 	open.AutoButtonColor = false
 	open.Parent = UiTheme.sideLayer("CollectionButtonGui")
 	Instance.new("UICorner", open).CornerRadius = UDim.new(0, 14)
+	local bookPad = Instance.new("UIPadding")
+	bookPad.PaddingLeft = UDim.new(0, 28)
+	bookPad.Parent = open
+	local bookIc = StudsUiKit.createIcon(open, "icon_index", UDim2.fromOffset(24, 24), nil, 12)
+	bookIc.AnchorPoint = Vector2.new(0, 0.5)
+	bookIc.Position = UDim2.new(0, -22, 0.5, 0)
 	StudsUiKit.addOutline(open, 3)
 	StudsUiKit.applyButtonGloss(open, 0.72)
 	StudsUiKit.attachMotion(open)

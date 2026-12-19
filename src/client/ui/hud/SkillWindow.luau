@@ -118,17 +118,34 @@ function SkillWindow.create(parent: Instance)
 	nextBonus.ZIndex = 36
 	nextBonus.TextStrokeTransparency = 0.15
 
-	WindowKit.label(
-		rebirthPage,
-		"Dein Geld und deine Upgrades fangen neu an.",
-		UiTheme.phoneSize(16, 17),
-		UiTheme.phoneSize(80, 70),
-		22
-	)
+	-- 2-Spalten-Info-Box (Referenz: mockup_06_rebirth_pass_menu)
+	local keepBox = WindowKit.box(rebirthPage, StudsUiKit.PALETTE.BG_PANEL)
+	keepBox.Position = UDim2.new(0.06, 0, 0, UiTheme.phoneSize(80, 70))
+	keepBox.Size = UDim2.new(0.42, 0, 0, UiTheme.phoneSize(40, 34))
+	keepBox.ZIndex = 34
+	WindowKit.outline(keepBox)
+	local keepLbl = WindowKit.label(keepBox, "Behältst du: Pets, Index, Talente", 13, 0, 36)
+	keepLbl.Position = UDim2.fromOffset(6, 0)
+	keepLbl.Size = UDim2.new(1, -12, 1, 0)
+	keepLbl.TextColor3 = StudsUiKit.PALETTE.ACCENT_CASH
+	keepLbl.ZIndex = 35
+
+	local resetBox = WindowKit.box(rebirthPage, StudsUiKit.PALETTE.BG_PANEL)
+	resetBox.Position = UDim2.new(0.52, 0, 0, UiTheme.phoneSize(80, 70))
+	resetBox.Size = UDim2.new(0.42, 0, 0, UiTheme.phoneSize(40, 34))
+	resetBox.ZIndex = 34
+	WindowKit.outline(resetBox)
+	local resetLbl = WindowKit.label(resetBox, "Wird zurückgesetzt: Geld, Upgrades", 13, 0, 36)
+	resetLbl.Position = UDim2.fromOffset(6, 0)
+	resetLbl.Size = UDim2.new(1, -12, 1, 0)
+	resetLbl.TextColor3 = StudsUiKit.PALETTE.ACCENT_SHOP
+	resetLbl.ZIndex = 35
+
 	local rebirth = WindowKit.button(rebirthPage, "", UiTheme.COLORS.ACCENT_MAGENTA)
-	rebirth.Position = UDim2.new(0.2, 0, 0, UiTheme.phoneSize(106, 94))
-	rebirth.Size = UDim2.new(0.6, 0, 0, UiTheme.phoneSize(52, 42))
+	rebirth.Position = UDim2.new(0.2, 0, 0, UiTheme.phoneSize(126, 110))
+	rebirth.Size = UDim2.new(0.6, 0, 0, UiTheme.phoneSize(50, 42))
 	StudsUiKit.applyButtonGloss(rebirth, 0.65)
+	StudsUiKit.applyBarStripes(rebirth, 0.85, 36)
 	StudsUiKit.attachMotion(rebirth)
 	WindowKit.confirmClick(rebirth, function()
 		Remotes.get("RequestRebirth"):FireServer()
@@ -138,8 +155,8 @@ function SkillWindow.create(parent: Instance)
 		string.format("Talente zurück $%d", SkillTreeConfig.RESPEC_COST),
 		UiTheme.COLORS.BG_ELEVATED
 	)
-	respec.Position = UDim2.new(0.2, 0, 0, UiTheme.phoneSize(164, 140))
-	respec.Size = UDim2.new(0.6, 0, 0, UiTheme.phoneSize(44, 38))
+	respec.Position = UDim2.new(0.2, 0, 0, UiTheme.phoneSize(180, 156))
+	respec.Size = UDim2.new(0.6, 0, 0, UiTheme.phoneSize(40, 36))
 	respec.TextSize = UiTheme.phoneSize(16, 18)
 	StudsUiKit.attachMotion(respec)
 	WindowKit.confirmClick(respec, function()

@@ -311,4 +311,103 @@ function StudsUiKit.attachMotion(button: GuiButton, opts: { popY: number?, tilt:
 	end)
 end
 
+function StudsUiKit.applyBarStripes(
+	barFill: GuiObject,
+	transparency: number?,
+	zIndex: number?
+): ImageLabel
+	local existing = barFill:FindFirstChild("BarStripes")
+	if existing and existing:IsA("ImageLabel") then
+		return existing
+	end
+	local img = Instance.new("ImageLabel")
+	img.Name = "BarStripes"
+	img.BackgroundTransparency = 1
+	img.Size = UDim2.fromScale(1, 1)
+	img.Image = AsphaltUiAssets.get("tex_bar_stripes")
+	img.ImageTransparency = transparency or 0.65
+	img.ScaleType = Enum.ScaleType.Tile
+	img.TileSize = UDim2.fromOffset(64, 24)
+	img.ZIndex = zIndex or (barFill.ZIndex + 1)
+	img.Active = false
+	img.Parent = barFill
+	local corner = barFill:FindFirstChildOfClass("UICorner")
+	if corner then
+		corner:Clone().Parent = img
+	end
+	return img
+end
+
+function StudsUiKit.createCheckmark(
+	parent: Instance,
+	size: UDim2,
+	pos: UDim2,
+	zIndex: number?
+): ImageLabel
+	return StudsUiKit.createIcon(parent, "tex_checkmark_stamp", size, pos, zIndex or 38)
+end
+
+local _burstPool: { ImageLabel } = {}
+local _MAX_BURST = 12
+
+function StudsUiKit.playCoinBurst(
+	screenGui: ScreenGui?,
+	originPos: UDim2,
+	targetPos: UDim2,
+	count: number?
+): ()
+	if not screenGui or _isReducedMotion() then
+		return
+	end
+	local n = math.clamp(count or 6, 1, _MAX_BURST)
+	for i = 1, n do
+		local icon = _burstPool[i]
+		if not icon or not icon.Parent then
+			icon = Instance.new("ImageLabel")
+			icon.Name = "StudsBurstFx_" .. tostring(i)
+			icon.BackgroundTransparency = 1
+			icon.AnchorPoint = Vector2.new(0.5, 0.5)
+			icon.Size = UDim2.fromOffset(26, 26)
+			icon.ScaleType = Enum.ScaleType.Fit
+			icon.ZIndex = 90
+			icon.Active = false
+			icon.Visible = false
+			_burstPool[i] = icon
+		end
+		icon.Image = AsphaltUiAssets.get(if i % 2 == 0 then "tex_ui_sparkle" else "icon_cash")
+		icon.ImageTransparency = 0
+		icon.Position = originPos
+		icon.Rotation = math.random(-20, 20)
+		icon.Parent = screenGui
+		icon.Visible = true
+		local spreadX = math.random(-64, 64)
+		local spreadY = math.random(-54, -18)
+		local midPos = UDim2.new(
+			originPos.X.Scale,
+			originPos.X.Offset + spreadX,
+			originPos.Y.Scale,
+			originPos.Y.Offset + spreadY
+		)
+		task.delay((i - 1) * 0.03, function()
+			local t1 = TweenService:Create(
+				icon,
+				TweenInfo.new(0.18, Enum.EasingStyle.Quad, Enum.EasingDirection.Out),
+				{ Position = midPos, Rotation = icon.Rotation + 25 }
+			)
+			t1:Play()
+			t1.Completed:Once(function()
+				local t2 = TweenService:Create(
+					icon,
+					TweenInfo.new(0.32, Enum.EasingStyle.Quad, Enum.EasingDirection.In),
+					{ Position = targetPos, ImageTransparency = 0.25 }
+				)
+				t2:Play()
+				t2.Completed:Once(function()
+					icon.Visible = false
+				end)
+			end)
+		end)
+	end
+end
+
 return StudsUiKit

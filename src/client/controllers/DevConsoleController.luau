@@ -39,17 +39,23 @@ local function _build(): DevConsoleWindow.Handle
 	open.Name = "DevOpenButton"
 	open.AnchorPoint = if small then Vector2.new(0, 0.5) else Vector2.new(0, 1)
 	-- am Handy neben MAP und GEAR, sonst unten links neben BUCH
-	open.Position = if small then UDim2.new(0, 280, 0.5, 64) else UDim2.new(0, 268, 1, -12)
-	open.Size = if small then UDim2.fromOffset(84, 48) else UDim2.fromOffset(76, 44)
+	open.Position = if small then UDim2.new(0, 298, 0.5, 64) else UDim2.new(0, 316, 1, -12)
+	open.Size = if small then UDim2.fromOffset(84, 48) else UDim2.fromOffset(86, 44)
 	open.BackgroundColor3 = UiTheme.COLORS.ACCENT_AMBER
 	open.Font = Enum.Font.FredokaOne
-	open.Text = "⚙ DEV"
-	open.TextSize = 22
+	open.Text = "DEV"
+	open.TextSize = 18
 	open.TextColor3 = UiTheme.COLORS.BG_VOID
 	open.AutoButtonColor = false
 	open.ZIndex = 10
 	open.Parent = UiTheme.sideLayer("DevButtonGui")
 	Instance.new("UICorner", open).CornerRadius = UDim.new(0, 12)
+	local devPad = Instance.new("UIPadding")
+	devPad.PaddingLeft = UDim.new(0, 26)
+	devPad.Parent = open
+	local devIc = StudsUiKit.createIcon(open, "icon_settings", UDim2.fromOffset(22, 22), nil, 12)
+	devIc.AnchorPoint = Vector2.new(0, 0.5)
+	devIc.Position = UDim2.new(0, -20, 0.5, 0)
 	StudsUiKit.addOutline(open, 3)
 	StudsUiKit.applyButtonGloss(open, 0.72)
 	StudsUiKit.attachMotion(open)

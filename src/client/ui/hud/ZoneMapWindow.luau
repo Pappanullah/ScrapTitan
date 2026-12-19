@@ -112,18 +112,59 @@ function ZoneMapWindow.create(parent: Instance, api: Api): Handle
 		end
 		table.clear(nodes)
 		local size = UiTheme.phoneSize(64, 44)
+		local posMap: { [string]: Vector2 } = {}
 		for _, z in zones do
 			local u = (z.z - Z_MIN) / (Z_MAX - Z_MIN)
 			local v = (z.x - X_MIN) / (X_MAX - X_MIN)
+			posMap[z.id] = Vector2.new(0.06 + u * 0.88, 0.14 + v * 0.62)
+		end
+		-- Saubere Verbindungslinien zwischen Hauptinsel und ersten Zonen
+		local links = {
+			{ "Home", "Harbor" },
+			{ "Home", "GearDesert" },
+			{ "Home", "AcidSwamp" },
+			{ "GearDesert", "LavaForge" },
+			{ "AcidSwamp", "IceFactory" },
+		}
+		for _, pair in ipairs(links) do
+			local p1, p2 = posMap[pair[1]], posMap[pair[2]]
+			if p1 and p2 then
+				local line = Instance.new("Frame")
+				line.Name = "MapLink"
+				line.AnchorPoint = Vector2.new(0.5, 0.5)
+				local mid = (p1 + p2) * 0.5
+				local delta = p2 - p1
+				local dist = math.sqrt((delta.X * 720) ^ 2 + (delta.Y * 330) ^ 2)
+				line.Position = UDim2.fromScale(mid.X, mid.Y)
+				line.Size = UDim2.fromOffset(dist, 4)
+				line.Rotation = math.deg(math.atan2(delta.Y * 330, delta.X * 720))
+				line.BackgroundColor3 = Color3.fromRGB(115, 195, 255)
+				line.BackgroundTransparency = 0.45
+				line.BorderSizePixel = 0
+				line.ZIndex = 34
+				line.Parent = mapFrame
+			end
+		end
+		for _, z in zones do
+			local p = posMap[z.id]
 			local locked = z.done < z.need or (z.travel and not z.seen)
-			local node = WindowKit.button(mapFrame, if locked then "?" else "", z.color)
+			local node = WindowKit.button(mapFrame, "", z.color)
 			node.Name = "Node_" .. z.id
 			node.AnchorPoint = Vector2.new(0.5, 0.5)
-			node.Position = UDim2.fromScale(0.06 + u * 0.88, 0.14 + v * 0.62)
+			node.Position = UDim2.fromScale(p.X, p.Y)
 			node.Size = UDim2.fromOffset(size, size)
-			node.BackgroundTransparency = if locked then 0.45 else 0
-			node.TextSize = UiTheme.phoneSize(28, 20)
+			node.BackgroundTransparency = if locked then 0.35 else 0
+			node.ZIndex = 36
 			node.ClipsDescendants = false
+			if locked then
+				StudsUiKit.createIcon(
+					node,
+					"icon_status_lock",
+					UDim2.fromOffset(math.round(size * 0.58), math.round(size * 0.58)),
+					UDim2.fromScale(0.21, 0.21),
+					38
+				)
+			end
 			local corner = node:FindFirstChildOfClass("UICorner")
 			if corner then
 				corner.CornerRadius = UDim.new(1, 0)

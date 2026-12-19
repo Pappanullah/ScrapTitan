@@ -35,4 +35,13 @@ Fertig exportiert in exakten Roblox-Creator-Hub-Maßen (0 Text, 0 Wasserzeichen,
 - `promo_thumb_02_scrap_island.png` (`1920×1080`) — Thumbnail 2 (Living Scrap Island)
 - `promo_thumb_03_boss_raid.png` (`1920×1080`) — Thumbnail 3 (3-Player Co-op Boss Raid & Mythic Chest)
 
+## Paket 6 & 7 — Vollständige Ikonografie & Motion-Engine (`62/62` Asphalt-UI-Assets)
+- **Glyph-Whitelist entfernt:** Ersetzt durch die verbindliche Regel **„Echte PNG-Icons statt Text-Glyphen“** in `CLAUDE.md`, `.claude/rules/scraptitan-laws.md` und `tests/run_all.luau`. Alle 4 Bottom-Left-Buttons (`MAP`, `GEAR`, `BOOK`, `DEV`) nutzen jetzt echte Asphalt-Icons.
+- **8 individuelle Begleiter-Icons (`icon_pet_zahni` .. `icon_pet_goldi`)** live in `CollectionController.luau` + neuer **`Beste ausrüsten`**-Button + `tex_checkmark_stamp`.
+- **4 Material-Icons (`icon_mat_gear`, `icon_mat_sand`, `icon_mat_bog`, `icon_mat_boss_shard`)** live in `GearController.luau`.
+- **6 neue UI-Texturen:** `tex_bar_stripes`, `tex_card_shimmer`, `tex_ui_sparkle`, `tex_danger_vignette`, `tex_checkmark_stamp`, `tex_badge_ribbon_hot`.
+- **StudsUiKit Motion-Engine:** `applyBarStripes`, `createCheckmark`, `playCoinBurst` (gepoolt `<= 12`, `ReducedMotion`-sicher).
+- **Modal-Feinschliff:** `ZoneMapWindow` (Verbindungslinien + `icon_status_lock`), `SkillWindow` (2-Spalten `Behältst du` / `Wird zurückgesetzt` + Stripes), `DailyWindow` (Coin-Burst + Stripes), `BoostPage` (Sunburst + echte Boost-Icons).
+
+
 

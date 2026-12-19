@@ -881,9 +881,9 @@ do
 	end
 end
 
--- 14. 0 forbidden tofu-box glyphs in src/client/**/*.luau
+-- 14. 0 unsupported emoji symbols in src/client/**/*.luau
 do
-	local checkName = "14. 0 forbidden tofu-box glyphs in src/client/"
+	local checkName = "14. 0 unsupported emoji symbols in src/client/"
 	local forbiddenGlyphs = { "⬢", "✦", "✕", "🏆", "🔒", "🔥", "💀" }
 	local hits: { string } = {}
 	for _, path in clientLuauFiles do
@@ -901,12 +901,12 @@ do
 	if #hits > 0 then
 		recordFail(
 			checkName,
-			string.format("%d forbidden glyph(s) found: %s", #hits, table.concat(hits, ", "))
+			string.format("%d unsupported emoji(s) found: %s", #hits, table.concat(hits, ", "))
 		)
 	else
 		recordPass(
 			checkName,
-			string.format("0 forbidden glyphs across %d client files", #clientLuauFiles)
+			string.format("0 unsupported emojis across %d client files", #clientLuauFiles)
 		)
 	end
 end

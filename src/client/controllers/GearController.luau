@@ -39,13 +39,35 @@ function GearController.init(): ()
 	stockBar.Size = UDim2.new(1, 0, 0, stockH)
 	stockBar.ZIndex = 34
 	WindowKit.outline(stockBar)
-	local stock = WindowKit.label(stockBar, "", UiTheme.phoneSize(20, 16), 0, stockH)
-	stock.Position = UDim2.fromOffset(10, 0)
-	stock.Size = UDim2.new(1, -20, 1, 0)
-	stock.TextScaled = true
-	local stockLimit = Instance.new("UITextSizeConstraint")
-	stockLimit.MaxTextSize = UiTheme.phoneSize(20, 17)
-	stockLimit.Parent = stock
+	local MAT_ICON_MAP: { [string]: string } = {
+		gear = "icon_mat_gear",
+		sand = "icon_mat_sand",
+		moor = "icon_mat_bog",
+		boss = "icon_mat_boss_shard",
+	}
+	local matLabels: { [string]: TextLabel } = {}
+	local matCount = #GearConfig.MATERIALS
+	for i, material in ipairs(GearConfig.MATERIALS) do
+		local slot = Instance.new("Frame")
+		slot.BackgroundTransparency = 1
+		slot.Position = UDim2.fromScale((i - 1) / matCount, 0)
+		slot.Size = UDim2.fromScale(1 / matCount, 1)
+		slot.ZIndex = 35
+		slot.Parent = stockBar
+		StudsUiKit.createIcon(
+			slot,
+			MAT_ICON_MAP[material.id] or "icon_gear",
+			UDim2.fromOffset(26, 26),
+			UDim2.new(0, 10, 0.5, -13),
+			36
+		)
+		local ml = WindowKit.label(slot, "0", UiTheme.phoneSize(18, 15), 0, stockH)
+		ml.Position = UDim2.fromOffset(40, 0)
+		ml.Size = UDim2.new(1, -44, 1, 0)
+		ml.TextXAlignment = Enum.TextXAlignment.Left
+		ml.ZIndex = 36
+		matLabels[material.id] = ml
+	end
 
 	local list = Instance.new("ScrollingFrame")
 	list.Position = UDim2.fromOffset(0, stockH + 4)
@@ -126,14 +148,12 @@ function GearController.init(): ()
 			return
 		end
 		local have = payload.materials
-		local parts = {}
 		for _, material in GearConfig.MATERIALS do
-			table.insert(parts, string.format("%s: %d", material.name, have[material.id] or 0))
+			local ml = matLabels[material.id]
+			if ml then
+				ml.Text = string.format("%s: %d", material.name, have[material.id] or 0)
+			end
 		end
-		if payload.setBonus > 0 then
-			table.insert(parts, string.format("Set-Bonus: +%d%% Geld", payload.setBonus * 100))
-		end
-		stock.Text = table.concat(parts, "   ")
 		for _, entry in payload.pieces do
 			local piece = GearConfig.BY_ID[entry.id]
 			local row = rows[entry.id]
@@ -195,17 +215,24 @@ function GearController.init(): ()
 	local open = Instance.new("TextButton")
 	open.Name = "GearOpenButton"
 	open.AnchorPoint = if small then Vector2.new(0, 0.5) else Vector2.new(0, 1)
-	open.Position = if small then UDim2.new(0, 96, 0.5, 64) else UDim2.new(0, 96, 1, -12)
-	open.Size = if small then UDim2.fromOffset(84, 52) else UDim2.fromOffset(80, 44)
+	open.Position = if small then UDim2.new(0, 102, 0.5, 64) else UDim2.new(0, 112, 1, -12)
+	open.Size = if small then UDim2.fromOffset(92, 52) else UDim2.fromOffset(96, 44)
 	open.BackgroundColor3 = COLORS.ACCENT_AMBER
 	open.Font = Enum.Font.FredokaOne
-	open.Text = "⚙ GEAR"
-	open.TextScaled = true
+	open.Text = "GEAR"
+	open.TextSize = 18
+	open.TextScaled = false
 	open.TextColor3 = COLORS.BG_VOID
 	open.AutoButtonColor = false
 	open.ZIndex = 10
 	open.Parent = UiTheme.sideLayer("GearButtonGui")
 	Instance.new("UICorner", open).CornerRadius = UDim.new(0, 12)
+	local gearPad = Instance.new("UIPadding")
+	gearPad.PaddingLeft = UDim.new(0, 28)
+	gearPad.Parent = open
+	local gearIc = StudsUiKit.createIcon(open, "icon_gear", UDim2.fromOffset(24, 24), nil, 12)
+	gearIc.AnchorPoint = Vector2.new(0, 0.5)
+	gearIc.Position = UDim2.new(0, -22, 0.5, 0)
 	StudsUiKit.addOutline(open, 3)
 	StudsUiKit.applyButtonGloss(open, 0.72)
 	StudsUiKit.attachMotion(open)

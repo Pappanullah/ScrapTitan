@@ -152,9 +152,14 @@ function DailyWindow.create(parent: Instance)
 	claim.Position = UDim2.new(0, 4, 1, -60)
 	claim.Size = UDim2.new(1, -8, 0, 56)
 	StudsUiKit.applyButtonGloss(claim, 0.65)
+	StudsUiKit.applyBarStripes(claim, 0.85, 36)
 	StudsUiKit.attachMotion(claim)
 	claim.Activated:Connect(function()
 		Remotes.get("ClaimDailyReward"):FireServer()
+		local sg = parent:FindFirstAncestorOfClass("ScreenGui")
+		if sg then
+			StudsUiKit.playCoinBurst(sg, UDim2.fromScale(0.5, 0.72), UDim2.fromOffset(100, 96), 8)
+		end
 	end)
 
 	-- Wartezeit ist Text, kein Knopf: ein Satz im Knopf sieht drueckbar aus

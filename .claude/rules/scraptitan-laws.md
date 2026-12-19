@@ -14,8 +14,8 @@ Permanent workspace rules enforced by `tools/release_gate.ps1` and CI.
    - All VFX object pools must be `<= 24` instances.
    - `LightInfluence = 0` on all `SurfaceGui`s outside `_hideModelParts`.
    - `SecurityAudit` must guard every `ProximityPrompt`.
-7. **Glyph Whitelist, Schema & Shell:**
-   - Only Windows/Gotham-safe glyphs allowed: `⚙ ■ ◈ ✓ ⇄ ⚡ ★ ◆ X`.
+7. **Real PNG Icons, Schema & Shell:**
+   - Use real PNG icons from `AsphaltUiAssets` (`StudsUiKit.createIcon`) for UI icons — never text symbols/glyphs (`⚙ ■ ◈ ⚡ ★ ◆`) as UI icons.
    - `SCHEMA_VERSION == 6` in `src/server/services/DataService.luau`.
    - Windows PowerShell 5.1 only (`;` and `if ($LASTEXITCODE -ne 0)` — never `&&` or `||`).
 8. **Automatic Asset Sync & Studio Hydration:**
