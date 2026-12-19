@@ -49,15 +49,6 @@ local AsphaltPbrAssets = {
 		NormalMap = "rbxassetid://139752805268831",
 		RoughnessMap = "rbxassetid://123857446890158",
 	}) :: PbrTextureSet,
-
-	-- UI-Neubau (Gemini, freigestellt): Fenster-Rahmenbilder, 9-Slice
-	UiFrames = table.freeze({
-		BodyFrame = "rbxassetid://97514416181559",
-		WindowAmber = "rbxassetid://71544758892805",
-		WindowGreen = "rbxassetid://126023890109101",
-		WindowCyan = "rbxassetid://88326925554141",
-		WindowViolet = "rbxassetid://96281891832680",
-	}),
 }
 
 return table.freeze(AsphaltPbrAssets)

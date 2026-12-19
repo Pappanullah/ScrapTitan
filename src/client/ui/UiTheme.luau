@@ -574,32 +574,6 @@ function UiTheme.sideLayer(name: string): ScreenGui
 	return gui
 end
 
--- UI-Neubau: Fensterkoerper als 9-Slice-Bild (Gemini-Rahmen), hinter Kopfzeile und Inhalt
-local function _skinBody(root: Frame): ()
-	local frames = require(
-		game:GetService("ReplicatedStorage")
-			:WaitForChild("Shared")
-			:WaitForChild("config")
-			:WaitForChild("AsphaltPbrAssets")
-	).UiFrames
-	local rim = root:FindFirstChild("KitRim")
-	if rim then
-		rim.Visible = false
-	end
-	local skin = Instance.new("ImageLabel")
-	skin.Name = "KitSkin"
-	skin.BackgroundTransparency = 1
-	skin.Position = UDim2.fromOffset(0, 40)
-	skin.Size = UDim2.new(1, 0, 1, -40)
-	skin.Image = frames.BodyFrame
-	skin.ImageColor3 = Color3.fromRGB(120, 150, 215)
-	skin.ScaleType = Enum.ScaleType.Slice
-	skin.SliceCenter = Rect.new(40, 24, 376, 346)
-	skin.SliceScale = 0.4
-	skin.ZIndex = 31
-	skin.Parent = root
-end
-
 function UiTheme.createModalShell(
 	parent: Instance,
 	title: string,
@@ -693,9 +667,6 @@ function UiTheme.createModalShell(
 
 	if FeatureFlags.NEW_UI_KIT then
 		_kitFrame(root, header, titleLbl, title)
-		if FeatureFlags.UI_FRAME_SKIN then
-			_skinBody(root)
-		end
 	end
 
 	local body = Instance.new("Frame")
