@@ -298,7 +298,7 @@ Beweisstufen A–E siehe Skill. Nummern werden nie neu vergeben.
 | M-0296 | HUD-07 | Kampf | Meldung lag auf der Bonus-Leiste unten -> **Meldung rutscht darüber** | mittel | gebaut-ungeprüft | D, Lage nach der Änderung nicht ausgelöst |
 | M-0297 | TX-19 | Kampf | Meldung „Schild-Pylon … Season-XP“, die Anzeige sagt „Kristalle“ -> **gleiches Wort** | klein | gebaut-ungeprüft | D, neue Meldung noch nicht ausgelöst |
 | M-0298 | TX-06 | Kampf | „[ÜBERLADEN] Titan-Kanonenmodul gedroppt!“: lang und halb Englisch -> **„Linke Kanone ab! Heb sie auf!“** | mittel | gebaut-ungeprüft | D, neue Meldung noch nicht ausgelöst |
-| M-0299 | HUD-04 | Anzeige | Am kleinen Handy bedecken die Anzeigen 31 % des Bildes -> **kleiner, höchstens 20 %** | mittel | offen | C, Messskript iphone_7 |
+| M-0299 | HUD-04 | Anzeige | Am kleinen Handy bedecken die Anzeigen 31 % des Bildes -> **kleiner, höchstens 20 %** | mittel | in Arbeit | B, Handy-Simulation iPhone 7 (666x374): Ruhezustand ohne Dev-Knopf, Touch-Stick und Meldungen jetzt 23,5 %; Ziel 20 % noch nicht erreicht; Rest sind Geldkarte, Schnell-Knöpfe und Geschenk-Feld (Runde Bilderbuch-Start) |
 | M-0300 | HUD-01 | Anzeige | Acht bis neun Dinge gleichzeitig -> **höchstens sieben** | mittel | behoben | B, am Dock sieben Dinge (Handy-Simulation); im Kampf noch mehr, siehe M-0307 |
 | M-0301 | HUD-23 | Anzeige | Randabstände 10, 12 und 14 Pixel -> **überall gleich** | klein | offen | C, Messskript |
 | M-0302 | HUD-24 | Anzeige | Eckenrundung 10 und 12, Randstärke 1,5 bis 3, fünf Schriftgrößen -> **eine Regel** | klein | offen | C, Messskript |

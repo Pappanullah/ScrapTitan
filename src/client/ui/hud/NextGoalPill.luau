@@ -29,8 +29,8 @@ function NextGoalPill.init(screenGui: ScreenGui, openShop: () -> ()): ()
 	local pill = Instance.new("TextButton")
 	pill.Name = "NextGoalPill"
 	pill.AnchorPoint = Vector2.new(0.5, 1)
-	pill.Position = UDim2.new(0.5, 0, 1, -14)
-	pill.Size = UDim2.fromOffset(330, 48)
+	pill.Position = UDim2.new(0.5, 0, 1, UiTheme.phoneSize(-14, -6))
+	pill.Size = UDim2.fromOffset(UiTheme.phoneSize(330, 270), 48)
 	pill.BackgroundColor3 = UiTheme.COLORS.BG_PANEL
 	pill.AutoButtonColor = false
 	pill.Text = ""
@@ -59,7 +59,7 @@ function NextGoalPill.init(screenGui: ScreenGui, openShop: () -> ()): ()
 	label.Position = UDim2.fromOffset(10, 0)
 	label.Size = UDim2.new(1, -20, 1, 0)
 	label.Font = Enum.Font.FredokaOne
-	label.TextSize = 19
+	label.TextSize = UiTheme.phoneSize(19, 16)
 	label.TextColor3 = UiTheme.COLORS.TEXT_MAIN
 	label.TextStrokeColor3 = UiTheme.COLORS.OUTLINE
 	label.TextStrokeTransparency = 0.2

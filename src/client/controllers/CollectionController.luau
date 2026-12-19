@@ -244,12 +244,12 @@ function CollectionController.init(): ()
 	local open = Instance.new("TextButton")
 	open.Name = "CollectionOpenButton"
 	open.AnchorPoint = Vector2.new(0, 0.5)
-	open.Position = UDim2.new(0, 188, 0.5, 64)
-	open.Size = UDim2.fromOffset(84, 48)
+	open.Position = UDim2.new(0, UiTheme.phoneSize(188, 142), 0.5, 64)
+	open.Size = UDim2.fromOffset(UiTheme.phoneSize(84, 62), 48)
 	open.BackgroundColor3 = COLORS.ACCENT_MAGENTA
 	open.Font = Enum.Font.FredokaOne
 	open.Text = "◈ BUCH"
-	open.TextSize = 20
+	open.TextSize = UiTheme.phoneSize(20, 15)
 	open.TextColor3 = COLORS.TEXT_MAIN
 	open.TextStrokeTransparency = 0.2
 	open.Parent = UiTheme.sideLayer("CollectionButtonGui")

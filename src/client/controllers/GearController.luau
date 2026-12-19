@@ -164,8 +164,8 @@ function GearController.init(): ()
 	local open = Instance.new("TextButton")
 	open.Name = "GearOpenButton"
 	open.AnchorPoint = Vector2.new(0, 0.5)
-	open.Position = UDim2.new(0, 96, 0.5, 64)
-	open.Size = UDim2.fromOffset(84, 52)
+	open.Position = UDim2.new(0, UiTheme.phoneSize(96, 74), 0.5, 64)
+	open.Size = UDim2.fromOffset(UiTheme.phoneSize(84, 62), UiTheme.phoneSize(52, 48))
 	open.BackgroundColor3 = COLORS.ACCENT_AMBER
 	open.Font = Enum.Font.FredokaOne
 	open.Text = "⚙ GEAR"

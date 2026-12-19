@@ -37,7 +37,7 @@ function ZoneMapController.init(): ()
 	open.Name = "MapOpenButton"
 	open.AnchorPoint = Vector2.new(0, 0.5)
 	open.Position = UDim2.new(0, 6, 0.5, 64)
-	open.Size = UDim2.fromOffset(84, 52)
+	open.Size = UDim2.fromOffset(UiTheme.phoneSize(84, 62), UiTheme.phoneSize(52, 48))
 	open.BackgroundColor3 = UiTheme.COLORS.ACCENT_CYAN
 	open.Font = Enum.Font.FredokaOne
 	open.Text = "★ KARTE"
