@@ -190,6 +190,20 @@ AssetRegistry.NAMES = table.freeze({
 	SpringJumper = "SpringJumper",
 	WERK_cutter1 = "WERK_cutter1",
 	Zahni = "Zahni",
+	-- O79: Bilderbuch Wave 2 (alle restlichen 7 Begleiter, 5 Saeure-Sumpf-Gegner, LAND_sumpf)
+	Packo = "Packo",
+	Flitz = "Flitz",
+	Schnippi = "Schnippi",
+	Herzi = "Herzi",
+	Jaeger = "Jaeger",
+	Schildi = "Schildi",
+	Goldi = "Goldi",
+	SludgeCrawler = "SludgeCrawler",
+	AcidSpitter = "AcidSpitter",
+	BogLurker = "BogLurker",
+	ToxicBloom = "ToxicBloom",
+	MudThief = "MudThief",
+	LAND_sumpf = "LAND_sumpf",
 })
 
 local namesSet: { [string]: boolean } = {}

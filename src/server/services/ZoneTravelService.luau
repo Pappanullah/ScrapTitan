@@ -458,6 +458,19 @@ function ZoneTravelService.init(): ()
 					maxExtent = 58,
 				}
 			)
+		elseif entry.zoneId == "AcidSwamp" and AssetRegistry.has("LAND_sumpf") then
+			AssetRegistry.cloneVisual(
+				"LAND_sumpf",
+				CFrame.new(layout.center + Vector3.new(0, 0.75, -52)),
+				folder,
+				{
+					anchored = true,
+					canCollide = true,
+					alignBottom = true,
+					skipPbrAutoMap = true,
+					maxExtent = 58,
+				}
+			)
 		end
 		local label = PAD_LABEL[entry.zoneId]
 		_pad(folder, layout.homePad, label, def.accent, function(player: Player)

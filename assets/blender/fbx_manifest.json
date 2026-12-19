@@ -3,6 +3,10 @@
                             "sha256":  "6dbb92582fabc2fdbcf4a456fca7c86456bdf42aa45ea8d9f1ff33e915e00cef",
                             "assetId":  "90831327443644"
                         },
+    "AcidSpitter":  {
+                        "sha256":  "a73eb02f5abfe4c6a1d9218a7cc6a1053add004af6a5077e96cd9932193f5ad1",
+                        "assetId":  "123493090704151"
+                    },
     "AerialBoosterRing":  {
                               "sha256":  "2d4183b143ad876556caddcccc705dbf3a2d2e85055c3db7ce2ff02d42b3c235",
                               "assetId":  "115883185595295"
@@ -71,6 +75,10 @@
                         "sha256":  "d52f399dd1d8ff29940b39981c0be20cb890469e1b406bba2dc548bd35a9de4b",
                         "assetId":  "87705631399674"
                     },
+    "BogLurker":  {
+                      "sha256":  "6cb8e85ea6a2487280669d4628e96a082d95fd2914ede05a869a1db3d73a25af",
+                      "assetId":  "120796399119613"
+                  },
     "BossRushBeacon":  {
                            "sha256":  "eba3a0bdd0e8bdd63ffe20ff95131ee9631c5844dc00ae511cd15363ff40cdd3",
                            "assetId":  "84389142865768"
@@ -147,6 +155,10 @@
                          "sha256":  "9acd8f169b28290a8784d1ad0f2cdc9c906eca38376a7c60aa3f359e6bc0f9d3",
                          "assetId":  "90584805098835"
                      },
+    "Flitz":  {
+                  "sha256":  "34f8d661437da40a1bc88de74f7870ffa38d51618cde9f9b7adc4f141ce5d169",
+                  "assetId":  "123638003801704"
+              },
     "FusionDroneCorePod":  {
                                "sha256":  "0a559f6116ea3019f01c8a36bef7a0e8e19d21be21e116cf469e61efa1039df7",
                                "assetId":  "82268160560424"
@@ -155,10 +167,18 @@
                               "sha256":  "48f9da1056971cbd7c32833c1ffe1d61e66d36ef85bb48f363984b134eea981b",
                               "assetId":  "115757294674972"
                           },
+    "Goldi":  {
+                  "sha256":  "8fde86708da2b6669d4c060529cc0d884528c4fa6402059d5c1529d69729d0e1",
+                  "assetId":  "112868793420889"
+              },
     "HangarShowcaseTerminal":  {
                                    "sha256":  "03413fce14d82260943dbb0ffd10e760af0b28d935876119b964a1a64b4e892f",
                                    "assetId":  "74200680385582"
                                },
+    "Herzi":  {
+                  "sha256":  "71b61ab531a110f34669d6cefa9c698286539d4b26ddb80d4e84ac8a8a0a4ec6",
+                  "assetId":  "101325802594443"
+              },
     "HubContractTerminal":  {
                                 "sha256":  "b941bb4d97b8b3b908b8c45040aa8b34e2bafaa986c2d36be53e1c1119d5054d",
                                 "assetId":  "105384599239926"
@@ -187,10 +207,22 @@
                               "sha256":  "08fa4ffcbcd80b8f658d0d0f461d214ad5ccc6989a12bdb5234f8ca347ba7de1",
                               "assetId":  "110189388739608"
                           },
+    "Jaeger":  {
+                   "sha256":  "ee85fd05a12e48c9282890c409476196391de20742ec5e5d3e98fc5898f94d27",
+                   "assetId":  "139269710206213"
+               },
+    "LAND_sumpf":  {
+                       "sha256":  "1e940b9313e971a2ec6ab64f2bb0e7bd495571da777f09729f2d56462adf037c",
+                       "assetId":  "97459362488394"
+                   },
     "LAND_wueste":  {
                         "sha256":  "5a7e8089d677069a02fc97d61415bf0a9aca4beb8c02664d58ee49684169beac",
                         "assetId":  "74977161814022"
                     },
+    "MudThief":  {
+                     "sha256":  "1c383ce271a218cfe754c05282af00ac7622333d9f344992923b3657a3a9aee0",
+                     "assetId":  "119679913793739"
+                 },
     "OverchargeBreachCore":  {
                                  "sha256":  "7889872f600534ab68eb36a45ebc67182c300b7e1e33ec12a9e001c1e7a44286",
                                  "assetId":  "79737511230864"
@@ -203,6 +235,10 @@
                              "sha256":  "277c99bd6c3a89f6b82ee3212e97962b03ee5dc93d428844524c1fa4f3ec2f2b",
                              "assetId":  "110397591978951"
                          },
+    "Packo":  {
+                  "sha256":  "3ae926b0338546c1f23ba7d79bf7aa3eff452165696b35c0716877a9b281a53b",
+                  "assetId":  "77098785131680"
+              },
     "PitAerialRingPylon":  {
                                "sha256":  "8508e16d71ba7b665c220ca1ac7f40cd494448541ad3fc6ad37f3993fc38dffd",
                                "assetId":  "100731183345058"
@@ -291,6 +327,14 @@
                                  "sha256":  "27fc1962086e113d3d69b11bb0a3c42aad2974d7b0abddc69ab342ecb59b8e61",
                                  "assetId":  "136900657535645"
                              },
+    "Schildi":  {
+                    "sha256":  "4b30507281797875dcf8b5d275f33b2ad441c420bc4aa2e3913bd37a62ad7165",
+                    "assetId":  "98103521527814"
+                },
+    "Schnippi":  {
+                     "sha256":  "287b4460a76113c7b2b8662683f340e074720e4dd950555b0a190dc2c43251b6",
+                     "assetId":  "92233565680424"
+                 },
     "ScrapCoil":  {
                       "sha256":  "4f8682522998dc52fdfc1ab27139b5647e4a0bc14c9feb738be1d0dddc51c954",
                       "assetId":  "79720692335642"
@@ -331,6 +375,10 @@
                                   "sha256":  "5f54d60030c072971ba6af454ce44db09786b1ae425f8c11996c997924169d2d",
                                   "assetId":  "96312506396143"
                               },
+    "SludgeCrawler":  {
+                          "sha256":  "2e5bcbe43a4fbc5b9c459f117635d00ea6cab736110742c07ec276355da22ec8",
+                          "assetId":  "83016507277344"
+                      },
     "SmokestackTower":  {
                             "sha256":  "20648f9204278b99de37b291c1e024ad9654f4d37b76970405f97467fe25dce9",
                             "assetId":  "129800172351142"
@@ -651,6 +699,10 @@
                                  "sha256":  "61f7847c61af864926d2380026f7cd8d6007edcba4245eb972e2ba27c2576174",
                                  "assetId":  "120374352119553"
                              },
+    "ToxicBloom":  {
+                       "sha256":  "0da86f317f49887ac67e81d2b0d3238295c8a4901e183bcf7cbfd969305d3a43",
+                       "assetId":  "92955566325904"
+                   },
     "TrophyAerialAce":  {
                             "sha256":  "641550f25590dcc94ec1bff84917681902fdce2f2650a42724000aa77b5300d7",
                             "assetId":  "117709572317071"

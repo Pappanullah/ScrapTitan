@@ -9,3 +9,11 @@ Alle 11 Modelle aus `assets/blender/bilderbuch/` wurden nach `assets/blender/exp
 2. **Begleiter (`CompanionController.luau`):** `Zahni` — echter 3D-Roboter-Begleiter neben dem Spieler.
 3. **Ausrüstung (`ExoVisualService.luau`, `ExoCutterVisualService.luau`):** `AUSR_rucksack` (Tier-1-Exo-Pack) und `WERK_cutter1` (Tier-1-Hand-Cutter mit leuchtender Düse).
 4. **Welt & Beute (`HarbourService.luau`, `ZoneTravelService.luau`):** `GEB_verkaufsstand` (Hafen-Verkaufsstand), `LAND_wueste` (58-Stud-Wahrzeichen in `GearDesert`) und `BEUTE_start` (3D-Erz-/Beute-Pickups).
+
+## Wave 2 — 13 neue Modelle (`188/188` Assets in `ReplicatedStorage.Assets`)
+Headless in Blender 5.3 erstellt, via `tools/sync_fbx_assets.ps1` hochgeladen (`0 €`), in `AssetRegistry.luau` registriert und live verdrahtet (`skipPbrAutoMap = true`):
+
+1. **Alle 7 verbleibenden Begleiter (8/8 von `PetConfig.LIST` als echte 3D-Modelle!):** `Packo`, `Flitz`, `Schnippi`, `Herzi`, `Jaeger`, `Schildi`, `Goldi` (automatisch über `CompanionController.luau`).
+2. **Alle 5 Säure-Sumpf-Gegner (`AcidSwamp` 5/5 als echte 3D-Modelle!):** `SludgeCrawler`, `AcidSpitter`, `BogLurker`, `ToxicBloom`, `MudThief` (automatisch über `EnemyService.luau`).
+3. **Säure-Sumpf-Wahrzeichen (`ZoneTravelService.luau`):** `LAND_sumpf` (58-Stud blubbernder Säure-Kessel mit Pumpenturm und Beacon).
+
