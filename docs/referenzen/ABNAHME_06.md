@@ -59,3 +59,9 @@ Beweisstufe C. Ausserdem getestet und verworfen: Huelle aus Vorne- und Seitenumr
 |---|---|---|---|---|
 | Kern-Herrscher | 5836 | 7,0 | Krone mit 8 Zacken, Goldscheibe auf der Brust, gestufter Bohrer, Haende mit Fingern | Schultern zu rund und flach, Kopf zu kantig, Umhang fehlt als Falten, Umriss-Deckung nur 0,56 |
 | Hafenkrabbe | 2844 | 7,0 | offene Zangen mit zwei Backen, dicke Beine mit Knien, Augen auf Staengeln, Rohr mit Kork | Beine ohne Fuss-Spitzen, Zangen ohne Zaehne, Deckung 0,47 (unsicher) |
+
+## Nachtrag 3: Netz-Waechter neu, Himmelswal nachgebessert (Stufe C)
+| Boss | Dreiecke | Deckung vorne / Seite | Note | Was jetzt stimmt | Groesste Fehler |
+|---|---|---|---|---|---|
+| Netz-Waechter | 3636 | 0,63 / 0,72 | 7,2 | dunkle Rüstung mit Goldringen, Fernseher-Kopf mit rosa Augen und Ohr-Scheiben, Schild mit rosa Rand, Stab mit rosa Spitze | Schild zu breit, Hände klobig, Kabel fehlen fast, Fuesse zu flach |
+| Himmelswal | 4636 | 0,57 / 0,56 | 7,0 | Lächeln, Augenlichter, kleinere Schwanzflosse | Kopf zu rund (Bild: breiter, Hörner), Propeller zu klein, Schwanz zu dünn |
