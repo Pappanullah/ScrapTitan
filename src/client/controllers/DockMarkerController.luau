@@ -93,7 +93,11 @@ function DockMarkerController.init(): ()
 	_initialized = true
 	task.spawn(function()
 		_marker = _createMarker(Players.LocalPlayer:WaitForChild("PlayerGui"))
-		local arena = Workspace:WaitForChild("ScrapTitanArena")
+		-- mit Zeitgrenze: die Arena entsteht erst, wenn der Server die Welt gebaut hat
+		local arena = Workspace:WaitForChild("ScrapTitanArena", 120)
+		if not arena then
+			return
+		end
 		arena.ChildAdded:Connect(_watch)
 		for _, child in arena:GetChildren() do
 			_watch(child)

@@ -86,6 +86,39 @@ function WindowKit.setClickable(button: TextButton, on: boolean, flatColor: Colo
 	end
 end
 
+-- Unten an einer Liste: Marke mit gezeichnetem Pfeil, solange noch etwas folgt.
+-- Erst nach Position und Groesse der Liste aufrufen.
+function WindowKit.scrollHint(list: ScrollingFrame): ()
+	local hint = WindowKit.box(list.Parent :: Instance, UiTheme.COLORS.ACCENT_AMBER)
+	hint.Name = "ScrollHint"
+	hint.AnchorPoint = Vector2.new(0.5, 1)
+	hint.Position = UDim2.new(
+		list.Position.X.Scale + list.Size.X.Scale / 2,
+		list.Position.X.Offset + list.Size.X.Offset / 2,
+		list.Position.Y.Scale + list.Size.Y.Scale,
+		list.Position.Y.Offset + list.Size.Y.Offset
+	)
+	hint.Size = UDim2.fromOffset(72, 22)
+	hint.ZIndex = 39
+	WindowKit.outline(hint)
+	for _, side in { -1, 1 } do
+		local bar = WindowKit.box(hint, UiTheme.COLORS.TEXT_MAIN)
+		bar.AnchorPoint = Vector2.new(0.5, 0.5)
+		bar.Position = UDim2.new(0.5, side * 6, 0.5, 0)
+		bar.Size = UDim2.fromOffset(18, 5)
+		bar.Rotation = -side * 35
+		bar.ZIndex = 40
+	end
+	local function update(): ()
+		local rest = list.AbsoluteCanvasSize.Y - list.AbsoluteWindowSize.Y - list.CanvasPosition.Y
+		hint.Visible = list.Visible and rest > 8
+	end
+	for _, name in { "CanvasPosition", "AbsoluteCanvasSize", "AbsoluteWindowSize", "Visible" } do
+		list:GetPropertyChangedSignal(name):Connect(update)
+	end
+	update()
+end
+
 -- Eine Einstellungszeile: Name links, Bedienung rechts.
 function WindowKit.row(parent: Instance, title: string): Frame
 	local row = WindowKit.box(parent, Color3.fromRGB(24, 62, 120))

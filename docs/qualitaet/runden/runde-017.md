@@ -1,6 +1,6 @@
 # Runde 17 (Zwischenstand) - Oberflaeche
 
-**NICHT ERFUELLT.** Neue Maengel 21 von 60 - behoben (B) 13 von 30 - davon schwer 4 - grosses Wow/Neubau: nur die Karte neu angeordnet - Bereiche 1 (Oberflaeche) von 5 - Kataloge 0 von 6 - Ideen 5 - neue Aufgaben 21 von 50.
+**NICHT ERFUELLT.** Neue Maengel 22 von 60 - behoben (B) 15 von 30 - davon schwer 4 - grosses Wow/Neubau: nur die Karte neu angeordnet - Bereiche 1 (Oberflaeche) von 5 - Kataloge 0 von 6 - Ideen 5 - neue Aufgaben 22 von 50.
 
 ## Ablauf
 - Neuling / Alter Spieler: nicht gespielt (kein frisches Profil in dieser Runde).
@@ -20,3 +20,6 @@
 
 ## Zweiter Teil
 M-0402 bis M-0406 und M-0411/M-0412 behoben. Alter Verdacht (CODE ueberlappt Schrottjagd) widerlegt (B). Reiter Woche nicht gesehen.
+
+## Dritter Teil
+Roll-Hinweis (M-0407), Arena-Warnung (M-0414), Muenzen (M-0410, ungeprueft). Drohnen, Tausch, Pass per Test-Oeffnung gesehen (C).

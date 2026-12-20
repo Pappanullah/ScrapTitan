@@ -377,8 +377,9 @@ local function _flyCoins(gui: ScreenGui, delta: number): ()
 	local target = card.AbsolutePosition
 		+ Vector2.new(card.AbsoluteSize.X - 26, card.AbsoluteSize.Y * 0.3)
 		- gui.AbsolutePosition
-	local start = gui.AbsoluteSize * Vector2.new(0.5, 0.62)
-	local count = math.clamp(math.floor(delta / 25) + 3, 3, 8)
+	-- unter der Figur starten, damit die Muenzen sie nicht verdecken
+	local start = gui.AbsoluteSize * Vector2.new(0.5, 0.76)
+	local count = math.clamp(math.floor(delta / 25) + 3, 3, 5)
 	if _localPlayer:GetAttribute("UiWindowOpen") == true then
 		return
 	end
@@ -390,10 +391,10 @@ local function _flyCoins(gui: ScreenGui, delta: number): ()
 		local coin = Instance.new("Frame")
 		coin.Name = "FlyingCoin"
 		coin.AnchorPoint = Vector2.new(0.5, 0.5)
-		coin.Size = UDim2.fromOffset(24, 24)
+		coin.Size = UDim2.fromOffset(18, 18)
 		coin.Position = UDim2.fromOffset(
 			start.X + _rng:NextInteger(-70, 70),
-			start.Y + _rng:NextInteger(-50, 50)
+			start.Y + _rng:NextInteger(-24, 24)
 		)
 		coin.BackgroundColor3 = Color3.fromRGB(255, 204, 51)
 		coin.ZIndex = 40

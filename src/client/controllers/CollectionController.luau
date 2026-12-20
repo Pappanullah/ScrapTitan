@@ -49,6 +49,7 @@ local function _list(parent: Instance): ScrollingFrame
 	layout.Padding = UDim.new(0, 6)
 	layout.SortOrder = Enum.SortOrder.LayoutOrder
 	layout.Parent = list
+	WindowKit.scrollHint(list)
 	return list
 end
 

@@ -54,6 +54,7 @@ function GearController.init(): ()
 	layout.Padding = UDim.new(0, 8)
 	layout.SortOrder = Enum.SortOrder.LayoutOrder
 	layout.Parent = list
+	WindowKit.scrollHint(list)
 
 	local rowH = UiTheme.phoneSize(70, 62)
 	local rows: { [string]: { title: TextLabel, detail: TextLabel, button: TextButton } } = {}

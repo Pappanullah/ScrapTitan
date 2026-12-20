@@ -406,11 +406,12 @@ Beweisstufen A–E siehe Skill. Nummern werden nie neu vergeben.
 | M-0404 | HUD-29 | Stil | Equip hat dasselbe Gruen wie Kaufen -> **eigene Farbe** | behoben | B, Stil: Anlegen tuerkis, Kaufen gruen, Aktiv flach, Runde 17 | | B, Runde 17 |
 | M-0405 | FE-22 | Sammlung | Zwei verschiedene Fenster heissen COLLECTION (Mehr und BOOK) -> **verschiedene Namen** | behoben | B, BOOK heisst anders als COLLECTION, Runde 17 | | B, Runde 17 |
 | M-0406 | HUD-03 | Anzeige | DEV-Knopf steht mitten im Bild neben der Figur -> **an den Rand** | behoben | B fuer PC: Knopf rechts am Rand; Handy ungesehen, Runde 17 | | B; ob normale Spieler ihn sehen: ungeprueft, Runde 17 |
-| M-0407 | FE-07 | Werkstatt, Begleiter | Letzte Zeile mitten durchgeschnitten, Rollbarkeit schwach -> **Rollhinweis** | M | offen | B, Runde 17 |
+| M-0407 | FE-07 | Werkstatt, Begleiter | Letzte Zeile mitten durchgeschnitten, Rollbarkeit schwach -> **Rollhinweis** | behoben | B, Roll-Hinweis in Werkstatt und Buch, Runde 17 | | B, Runde 17 |
 | M-0408 | FE-10 | Geschenk | Unteres Viertel leer -> **Karten groesser** | K | offen | B, Runde 17 |
 | M-0409 | FE-10 | Karte | Unter den Inseln viel Leerraum fuer eine Zeile -> **Karten hoeher** | K | offen | B, Runde 17 |
-| M-0410 | HUD-05 | Handy, Geldzuwachs | Gelbe Muenzen und Zahlenkasten verdecken die Figur -> **kleiner, seitlich** | M | offen | C, Simulator, Runde 17 |
+| M-0410 | HUD-05 | Handy, Geldzuwachs | Gelbe Muenzen und Zahlenkasten verdecken die Figur -> **kleiner, seitlich** | gebaut-ungeprueft | D, Muenzen kleiner, weniger, tiefer; im Spiel nicht ausgeloest, Runde 17 | | C, Simulator, Runde 17 |
 | M-0411 | FE-08 | Buch, Karte, Werkstatt | Fenster blieben unter oder ueber anderen offen -> **ein neues Fenster schliesst alle anderen** | S | behoben | B, BOOK dann M dann B, Runde 17 |
 | M-0412 | HUD-58 | Buch, Begleiter | With you und MAX sahen wie Knoepfe aus -> **flacher Text** | M | behoben | B, Runde 17 |
 | M-0413 | HUD-34 | Aufgaben, Schrottjagd | $2000 ohne Tausendertrennung -> **$2,000** | K | gebaut-ungeprueft | D, Runde 17 |
-| M-0414 | ST-01 | Konsole beim Start | Infinite yield auf Workspace.ScrapTitanArena in DockMarkerController:96 -> **mit Zeitgrenze warten** | K | offen | B, Konsole, Runde 17 |
+| M-0414 | ST-01 | Konsole beim Start | Infinite yield auf Workspace.ScrapTitanArena in DockMarkerController:96 -> **mit Zeitgrenze warten** | behoben | B, Konsole ohne Infinite yield, Runde 17 | | B, Konsole, Runde 17 |
+| M-0415 | ST-01 | Tausch & Team, Pass & Schmiede | Zwei Fenster, die kein normaler Spieler erreicht (nur Test-Oeffnung) -> **anschliessen oder entfernen** | M | offen | D, StartHud Invite oeffnet nur die Einladung; SEASON_PASS = false, Runde 17 |

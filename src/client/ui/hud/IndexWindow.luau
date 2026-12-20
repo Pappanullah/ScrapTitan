@@ -157,6 +157,7 @@ function IndexWindow.create(parent: Instance, entries: { Entry })
 	scroll.CanvasSize = UDim2.fromScale(0, 0)
 	scroll.ZIndex = 33
 	scroll.Parent = body
+	WindowKit.scrollHint(scroll)
 
 	local grid = Instance.new("UIGridLayout")
 	-- 80 hoch: die dritte Reihe schaut unten hervor, man sieht, dass es weitergeht
