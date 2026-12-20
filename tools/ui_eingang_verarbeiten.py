@@ -10,7 +10,11 @@ ROH = f"docs/ui-neubau/04_ergebnisse/roh/RUNDE_{runde:02d}/"
 FERTIG = "docs/ui-neubau/05_fertig/"
 man = [m for m in json.load(open("docs/ui-neubau/GEMINI/manifest.json", encoding="utf-8")) if m["runde"] == runde]
 dateien = sorted([f for f in glob.glob(EIN + "*") if f.lower().endswith((".jpg", ".jpeg", ".png"))], key=os.path.getmtime)
-n = int(sys.argv[2]) if len(sys.argv) > 2 else len(dateien)
+schon = {os.path.basename(p) for p in glob.glob("docs/ui-neubau/04_ergebnisse/roh/*/*")}
+dateien = [d for d in dateien if os.path.basename(d) not in schon]
+if len(sys.argv) > 2 and sys.argv[2] == "roh":  # erneut aus dem Rohordner dieser Runde (Zeitstempel bleiben erhalten)
+    dateien = sorted(glob.glob(ROH + "*"), key=os.path.getmtime)
+n = int(sys.argv[2]) if len(sys.argv) > 2 and sys.argv[2].isdigit() else len(man)
 dateien = dateien[:n]
 os.makedirs(ROH, exist_ok=True)
 ZUST = ["Normal", "Hover", "Gedrueckt", "Gesperrt", "Aktiv"]
@@ -54,7 +58,7 @@ def sichern(im, pfad, bereich):
 
 bericht = []
 for it, f in zip(man, dateien):
-    shutil.copy2(f, ROH + os.path.basename(f))
+    if os.path.dirname(os.path.abspath(f)) != os.path.abspath(ROH): shutil.copy2(f, ROH + os.path.basename(f))
     im = trim(key_out(Image.open(f)))
     ordner = FERTIG + it["bereich"] + "/"
     os.makedirs(ordner, exist_ok=True)
@@ -63,6 +67,11 @@ for it, f in zip(man, dateien):
         for z, t in zip(ZUST, teile):
             sichern(trim(t, 2), ordner + it["name"].replace("5Zustaende", z) + ".png", it["bereich"])
         bericht.append(f"{it['nr']:03d} {it['name']}: 5 Zustaende")
+    elif "_Blatt" in it["name"]:
+        os.makedirs("docs/ui-neubau/04_ergebnisse/blaetter/", exist_ok=True)
+        im.save("docs/ui-neubau/04_ergebnisse/blaetter/" + it["name"] + ".png")
+        bericht.append(f"{it['nr']:03d} {it['name']}: Blatt {im.size} (wird mit ui_icons_schneiden.py geteilt)")
+        continue
     else:
         sichern(im, ordner + it["name"] + ".png", it["bereich"])
         bericht.append(f"{it['nr']:03d} {it['name']}: 1 Bild {im.size}" + (" (Zustaende NICHT geteilt)" if "5Zustaende" in it["name"] else ""))
