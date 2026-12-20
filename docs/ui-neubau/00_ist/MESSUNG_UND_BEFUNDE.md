@@ -34,3 +34,9 @@ Format: Studio-Viewport 1314x420 (breit, entspricht ca. 1920x477-Verhaeltnis). B
 - 5 Bilder hochgeladen (4 Fenster-Farben + Koerper-Ausschnitt), IDs in `AsphaltPbrAssets.UiFrames`. Genutzt wird bisher nur `BodyFrame` (9-Slice, getoent) hinter dem Fensterinhalt, Schalter `FeatureFlags.UI_FRAME_SKIN`.
 - Wirkung klein: Der Bildrahmen ist nur am Rand und an den unteren Nieten sichtbar, der Inhalt deckt fast alles. Kein "Wow". Die Titelband-Bilder (Amber/Gruen/Cyan/Violett) sind noch ungenutzt, weil Ring und Kreuz fest im Bild sitzen.
 - Offen: Handy-Hochformat, andere Fenster, Titelband aus Bild.
+
+## Weg 1: Rahmen aus Formen (Stufe B, 1 Aufnahme `shop_nachher/shop_breit_nachher3_formen.jpg`)
+- Alle Fenster ueber `createModalShell`: silberner Rand (7 px), 4 Kupfer-Nieten mit Glanzpunkt, Titelband in der Akzentfarbe des Fensters (Shop = Amber) statt immer Hellblau.
+- Nur der Shop im Spiel gesehen. Andere Fenster (Gear, Quests, Index, ...) NICHT gesehen: Akzentfarbe kann dort weiss-auf-hell-Kontrast verschlechtern (offen, Kontrastpruefung fehlt).
+- Neuer Befund S-07: schwebender Geld-Text "+$184" liegt ueber dem offenen Shop, ueberdeckt "Level 7 - MAX".
+- Neuer Befund S-08: Der Titel "SHOP" auf Amber hat nur duenne Kontur; Kontrast nicht gemessen.

@@ -473,7 +473,13 @@ local KIT_ICONS: { [string]: string } = {
 	DROHNEN = "Drone",
 }
 
-local function _kitFrame(root: Frame, header: Frame, titleLbl: TextLabel, title: string): ()
+local function _kitFrame(
+	root: Frame,
+	header: Frame,
+	titleLbl: TextLabel,
+	title: string,
+	accent: Color3
+): ()
 	root.BackgroundColor3 = Color3.fromRGB(38, 108, 188)
 
 	local rim = Instance.new("Frame")
@@ -485,11 +491,47 @@ local function _kitFrame(root: Frame, header: Frame, titleLbl: TextLabel, title:
 	rim.Parent = root
 	Instance.new("UICorner", rim).CornerRadius = UDim.new(0, 12)
 	local rimStroke = Instance.new("UIStroke")
-	rimStroke.Color = Color3.fromRGB(168, 224, 255)
-	rimStroke.Thickness = 5
+	rimStroke.Color = Color3.fromRGB(196, 206, 232)
+	rimStroke.Thickness = 7
 	rimStroke.Parent = rim
 
-	header.BackgroundColor3 = Color3.fromRGB(72, 178, 255)
+	-- Nieten (Kupfer) in den vier Ecken
+	for _, corner in ipairs({
+		Vector2.new(0, 0),
+		Vector2.new(1, 0),
+		Vector2.new(0, 1),
+		Vector2.new(1, 1),
+	}) do
+		local rivet = Instance.new("Frame")
+		rivet.Name = "KitRivet"
+		rivet.AnchorPoint = Vector2.new(0.5, 0.5)
+		rivet.Size = UDim2.fromOffset(12, 12)
+		rivet.Position = UDim2.new(
+			corner.X,
+			if corner.X == 0 then 11 else -11,
+			corner.Y,
+			if corner.Y == 0 then 11 else -11
+		)
+		rivet.BackgroundColor3 = Color3.fromRGB(217, 131, 58)
+		rivet.BorderSizePixel = 0
+		rivet.ZIndex = 34
+		rivet.Parent = root
+		Instance.new("UICorner", rivet).CornerRadius = UDim.new(1, 0)
+		local rivetStroke = Instance.new("UIStroke")
+		rivetStroke.Color = UiTheme.COLORS.OUTLINE
+		rivetStroke.Thickness = 1.5
+		rivetStroke.Parent = rivet
+		local shine = Instance.new("Frame")
+		shine.Size = UDim2.fromOffset(4, 4)
+		shine.Position = UDim2.fromOffset(2, 2)
+		shine.BackgroundColor3 = Color3.fromRGB(255, 232, 190)
+		shine.BorderSizePixel = 0
+		shine.ZIndex = 35
+		shine.Parent = rivet
+		Instance.new("UICorner", shine).CornerRadius = UDim.new(1, 0)
+	end
+
+	header.BackgroundColor3 = accent:Lerp(Color3.new(0, 0, 0), 0.08)
 	header.Position = UDim2.fromOffset(6, 6)
 	header.Size = UDim2.new(1, -12, 0, 48)
 
@@ -666,7 +708,7 @@ function UiTheme.createModalShell(
 	UiTheme.addButtonJuice(closeBtn)
 
 	if FeatureFlags.NEW_UI_KIT then
-		_kitFrame(root, header, titleLbl, title)
+		_kitFrame(root, header, titleLbl, title, accent)
 	end
 
 	local body = Instance.new("Frame")
