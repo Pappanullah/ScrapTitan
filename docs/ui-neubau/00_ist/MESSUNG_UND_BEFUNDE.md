@@ -40,3 +40,9 @@ Format: Studio-Viewport 1314x420 (breit, entspricht ca. 1920x477-Verhaeltnis). B
 - Nur der Shop im Spiel gesehen. Andere Fenster (Gear, Quests, Index, ...) NICHT gesehen: Akzentfarbe kann dort weiss-auf-hell-Kontrast verschlechtern (offen, Kontrastpruefung fehlt).
 - Neuer Befund S-07: schwebender Geld-Text "+$184" liegt ueber dem offenen Shop, ueberdeckt "Level 7 - MAX".
 - Neuer Befund S-08: Der Titel "SHOP" auf Amber hat nur duenne Kontur; Kontrast nicht gemessen.
+
+## Weitere Fenster mit neuem Rahmen (Stufe B, je 1 Aufnahme, `fenster_nachher/`)
+- OPTIONEN (Cyan-Band): sauber, Schalter und Text lesbar.
+- WERKSTATT (Amber-Band): Rahmen ok; Zeilen waren leer, weil ich das Fenster per Skript sichtbar geschaltet habe (Inhalt baut sich beim echten Oeffnen auf). **Kein Beleg fuer den Inhalt**, nur fuer den Rahmen.
+- S-07 behoben (Code): schwebende "+$"-Zahl erscheint bei offenem Fenster nicht mehr. Im Spiel noch nicht gegengeprueft.
+- Nicht gesehen: Karte, Sammlung, Aufgaben, Talente, Geschenk, Pass, Stil, Pokale, Starterpaket, Drohnen.

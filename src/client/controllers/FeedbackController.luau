@@ -505,6 +505,11 @@ function FeedbackController.spawnCashPopup(delta: number): ()
 		_flyCoins(gui, delta)
 	end
 
+	-- offenes Fenster: keine schwebende Zahl darueber
+	if _localPlayer:GetAttribute("UiWindowOpen") == true then
+		return
+	end
+
 	-- beim Verkauf steht der Betrag schon gross im Stempel
 	if os.clock() - _soldAt < 0.5 then
 		return
