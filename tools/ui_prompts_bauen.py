@@ -23,15 +23,15 @@ REF = ("Use the attached reference sheet ONLY for rendering quality, proportions
 
 NEG = ("NEGATIVE: no text unless requested, no watermark, no signature, no logos, no real brands, no copyrighted characters, "
        "no photorealism, no 3D render look, no gradients outside the palette, no white halo around edges, "
-       "no checkerboard pattern baked into pixels, no cropped edges, no blur, no noise, no extra elements, "
+       "no checkerboard pattern, no magenta or pink inside the artwork, no cropped edges, no blur, no noise, no extra elements, "
        "no hands or people unless requested, no emoji, no operating-system or game interface chrome, "
        "no unreadable pseudo-text, no mirrored or warped symbols.")
 
-OUTFMT = "OUTPUT: one PNG, sRGB, fully transparent background (real alpha), {canvas}, 4 px safe margin on every side."
+OUTFMT = "OUTPUT: one PNG, sRGB, a perfectly flat, solid pure magenta background (#FF00FF) with no texture, no gradient, no noise, no shadow on the background and no glow outside the shapes, {canvas}, 4 px safe margin on every side. Never use magenta or pink inside the artwork itself."
 
 CHECK = [
     "Maße stimmen mit der Angabe überein?",
-    "Hintergrund wirklich transparent (kein Schachbrett, kein weißer Rand)?",
+    "Hintergrund wirklich einfarbig pink (#FF00FF), ohne Muster?",
     "Keine Textreste, keine Buchstaben im Bild (außer verlangt)?",
     "Kontur gleich dick wie im Stilblatt?",
     "Nur Farben aus der Palette?",
@@ -50,7 +50,7 @@ def prompt(role, subject, canvas, palette_note, details, avoid, name, extra=""):
 [STYLE LOCK] {STYLE_LOCK}
 {REF}
 [SUBJECT] {subject}
-[COMPOSITION & CANVAS] {canvas}. {extra}Centered, symmetric unless stated, 4 px safe margin, transparent background.
+[COMPOSITION & CANVAS] {canvas}. {extra}Centered, symmetric unless stated, 4 px safe margin, perfectly flat solid pure magenta #FF00FF background.
 [PALETTE (HEX)] {palette_note}
 [LINEWORK & LIGHT] Outline #0E111E 6 px at 512 px; inner top highlight 2 px white 35 percent; light from top-left; bottom lip 4 percent.
 [DETAILS TO INCLUDE] {details}
@@ -74,7 +74,7 @@ Danach das Blatt in {n} Einzelbilder schneiden (Zelle fuer Zelle).
 [STYLE LOCK] {STYLE_LOCK}
 {REF}
 [SUBJECT] A sheet of exactly {len(subject_list)} icons, arranged in a {rows} rows x {cols} columns grid, equal cell size {cell}x{cell} px, identical scale, identical margins, no labels. In reading order (left to right, top to bottom): {items}.
-[COMPOSITION & CANVAS] {canvas}, each icon centered in its cell, fills 80 percent of the cell, 10 percent empty margin on every side, transparent background.
+[COMPOSITION & CANVAS] {canvas}, each icon centered in its cell, fills 80 percent of the cell, 10 percent empty margin on every side, perfectly flat solid pure magenta #FF00FF background.
 [PALETTE (HEX)] {palette_note}
 [LINEWORK & LIGHT] Outline color is a very dark shade of each icon's main color (not pure black), 6 to 8 percent of icon size, one white specular highlight top-left, 2 to 3 tones per color, seen slightly from above.
 [DETAILS TO INCLUDE] {details}
@@ -166,7 +166,7 @@ Hinweis: Das sind Studienbilder fremder Hersteller. Sie dienen nur als Qualität
 ## Ablauf Stilblatt
 1. **Stilblatt erzeugen:** Master-Prompt (01) senden, dann diesen Prompt:
 ```
-Create one style sheet, 2048x1024 px, transparent background, showing in two rows exactly: row 1 = a medium window frame with title band, a close button, a primary green button, a secondary cyan button, a violet premium button, a red danger button; row 2 = a gear icon, a coin icon, a gem icon, a crate icon, a bolt icon, a key icon, a progress bar half full, a rarity card frame. All pieces equal weight, same outline, same light. No text.
+Create one style sheet, 2048x1024 px, perfectly flat solid #FF00FF background, showing in two rows exactly: row 1 = a medium window frame with title band, a close button, a primary green button, a secondary cyan button, a violet premium button, a red danger button; row 2 = a gear icon, a coin icon, a gem icon, a crate icon, a bolt icon, a key icon, a progress bar half full, a rarity card frame. All pieces equal weight, same outline, same light. No text.
 ```
 2. **Von Dir abnehmen lassen:** Du sagst "ok" oder was falsch ist (zu dünn, zu dunkel ...). Bis zu 3 Runden.
 3. **Als Anker mitgeben:** Das abgenommene Stilblatt als `04_ergebnisse/00_stilblatt/UI_Stil_Stilblatt_01_2048.png` speichern und bei jedem neuen Chat zusätzlich hochladen.
@@ -633,7 +633,7 @@ t = header("22 Thumbnail und Spielicon", "Prompts für Icon und 3 Thumbnails. **
 t += "**Lesbarkeit in Briefmarkengröße:** Bild auf 96x96 verkleinern: Ist das Motiv noch klar? Nein = Variation.\n**Hinweis:** Hier ist der Hintergrund NICHT transparent, sondern voll gemalt.\n\n"
 for nme, subj, canvas in th:
     t += prompt("ui", subj, canvas, "full palette", "one clear focal point, high contrast, thick outline", "text, logos of others, tiny details, real people",
-                f"UI_Thumb_{nme.replace(' ', '')}_01_{canvas.split(' ')[0]}").replace("fully transparent background (real alpha)", "fully painted background").replace("transparent background.", "painted background.")
+                f"UI_Thumb_{nme.replace(' ', '')}_01_{canvas.split(' ')[0]}").replace("a perfectly flat, solid pure magenta background (#FF00FF) with no texture, no gradient, no noise, no shadow on the background and no glow outside the shapes", "a fully painted background filling the whole frame").replace("transparent background.", "painted background.")
 write("22_THUMBNAIL_UND_SPIELICON.md", t)
 
 # ---------------------------------------------------------------- 23 Effekte

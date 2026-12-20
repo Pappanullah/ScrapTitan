@@ -1,0 +1,1793 @@
+[
+ {
+  "nr": 1,
+  "runde": 1,
+  "bild": 1,
+  "name": "UI_Knopf_PrimaerGruen_5Zustaende",
+  "titel": "UI_Knopf_PrimaerGruen_5Zustaende",
+  "mass": "384x600 px (5 states stacked)",
+  "bereich": "11_KNOEPFE"
+ },
+ {
+  "nr": 2,
+  "runde": 1,
+  "bild": 2,
+  "name": "UI_Knopf_SekundaerCyan_5Zustaende",
+  "titel": "UI_Knopf_SekundaerCyan_5Zustaende",
+  "mass": "384x600 px (5 states stacked)",
+  "bereich": "11_KNOEPFE"
+ },
+ {
+  "nr": 3,
+  "runde": 1,
+  "bild": 3,
+  "name": "UI_Knopf_GefahrRot_5Zustaende",
+  "titel": "UI_Knopf_GefahrRot_5Zustaende",
+  "mass": "384x600 px (5 states stacked)",
+  "bereich": "11_KNOEPFE"
+ },
+ {
+  "nr": 4,
+  "runde": 1,
+  "bild": 4,
+  "name": "UI_Knopf_PremiumViolett_5Zustaende",
+  "titel": "UI_Knopf_PremiumViolett_5Zustaende",
+  "mass": "384x600 px (5 states stacked)",
+  "bereich": "11_KNOEPFE"
+ },
+ {
+  "nr": 5,
+  "runde": 1,
+  "bild": 5,
+  "name": "UI_Knopf_Gold-Kauf_5Zustaende",
+  "titel": "UI_Knopf_Gold-Kauf_5Zustaende",
+  "mass": "384x600 px (5 states stacked)",
+  "bereich": "11_KNOEPFE"
+ },
+ {
+  "nr": 6,
+  "runde": 1,
+  "bild": 6,
+  "name": "UI_Knopf_Pille_5Zustaende",
+  "titel": "UI_Knopf_Pille_5Zustaende",
+  "mass": "384x600 px (5 states stacked)",
+  "bereich": "11_KNOEPFE"
+ },
+ {
+  "nr": 7,
+  "runde": 1,
+  "bild": 7,
+  "name": "UI_Knopf_Rund_5Zustaende",
+  "titel": "UI_Knopf_Rund_5Zustaende",
+  "mass": "128x680 px (5 states stacked)",
+  "bereich": "11_KNOEPFE"
+ },
+ {
+  "nr": 8,
+  "runde": 1,
+  "bild": 8,
+  "name": "UI_Knopf_PfeilLinks_5Zustaende",
+  "titel": "UI_Knopf_PfeilLinks_5Zustaende",
+  "mass": "128x680 px (5 states stacked)",
+  "bereich": "11_KNOEPFE"
+ },
+ {
+  "nr": 9,
+  "runde": 1,
+  "bild": 9,
+  "name": "UI_Knopf_PfeilRechts_5Zustaende",
+  "titel": "UI_Knopf_PfeilRechts_5Zustaende",
+  "mass": "128x680 px (5 states stacked)",
+  "bereich": "11_KNOEPFE"
+ },
+ {
+  "nr": 10,
+  "runde": 1,
+  "bild": 10,
+  "name": "UI_Knopf_Plus_5Zustaende",
+  "titel": "UI_Knopf_Plus_5Zustaende",
+  "mass": "128x680 px (5 states stacked)",
+  "bereich": "11_KNOEPFE"
+ },
+ {
+  "nr": 11,
+  "runde": 1,
+  "bild": 11,
+  "name": "UI_Knopf_Minus_5Zustaende",
+  "titel": "UI_Knopf_Minus_5Zustaende",
+  "mass": "128x680 px (5 states stacked)",
+  "bereich": "11_KNOEPFE"
+ },
+ {
+  "nr": 12,
+  "runde": 1,
+  "bild": 12,
+  "name": "UI_Knopf_TabAktiv_5Zustaende",
+  "titel": "UI_Knopf_TabAktiv_5Zustaende",
+  "mass": "128x680 px (5 states stacked)",
+  "bereich": "11_KNOEPFE"
+ },
+ {
+  "nr": 13,
+  "runde": 1,
+  "bild": 13,
+  "name": "UI_Knopf_TabInaktiv_5Zustaende",
+  "titel": "UI_Knopf_TabInaktiv_5Zustaende",
+  "mass": "128x680 px (5 states stacked)",
+  "bereich": "11_KNOEPFE"
+ },
+ {
+  "nr": 14,
+  "runde": 1,
+  "bild": 14,
+  "name": "UI_Knopf_UmschalterAn_5Zustaende",
+  "titel": "UI_Knopf_UmschalterAn_5Zustaende",
+  "mass": "128x680 px (5 states stacked)",
+  "bereich": "11_KNOEPFE"
+ },
+ {
+  "nr": 15,
+  "runde": 1,
+  "bild": 15,
+  "name": "UI_Knopf_UmschalterAus_5Zustaende",
+  "titel": "UI_Knopf_UmschalterAus_5Zustaende",
+  "mass": "128x680 px (5 states stacked)",
+  "bereich": "11_KNOEPFE"
+ },
+ {
+  "nr": 16,
+  "runde": 1,
+  "bild": 16,
+  "name": "UI_Knopf_Kontrollkaestchen_5Zustaende",
+  "titel": "UI_Knopf_Kontrollkaestchen_5Zustaende",
+  "mass": "128x680 px (5 states stacked)",
+  "bereich": "11_KNOEPFE"
+ },
+ {
+  "nr": 17,
+  "runde": 1,
+  "bild": 17,
+  "name": "UI_Knopf_Radio_5Zustaende",
+  "titel": "UI_Knopf_Radio_5Zustaende",
+  "mass": "128x680 px (5 states stacked)",
+  "bereich": "11_KNOEPFE"
+ },
+ {
+  "nr": 18,
+  "runde": 1,
+  "bild": 18,
+  "name": "UI_Knopf_Max_5Zustaende",
+  "titel": "UI_Knopf_Max_5Zustaende",
+  "mass": "384x600 px (5 states stacked)",
+  "bereich": "11_KNOEPFE"
+ },
+ {
+  "nr": 19,
+  "runde": 1,
+  "bild": 19,
+  "name": "UI_Knopf_AllesEinsammeln_5Zustaende",
+  "titel": "UI_Knopf_AllesEinsammeln_5Zustaende",
+  "mass": "384x600 px (5 states stacked)",
+  "bereich": "11_KNOEPFE"
+ },
+ {
+  "nr": 20,
+  "runde": 1,
+  "bild": 20,
+  "name": "UI_Knopf_Verkaufen_5Zustaende",
+  "titel": "UI_Knopf_Verkaufen_5Zustaende",
+  "mass": "384x600 px (5 states stacked)",
+  "bereich": "11_KNOEPFE"
+ },
+ {
+  "nr": 21,
+  "runde": 2,
+  "bild": 1,
+  "name": "UI_Knopf_Aufwerten_5Zustaende",
+  "titel": "UI_Knopf_Aufwerten_5Zustaende",
+  "mass": "384x600 px (5 states stacked)",
+  "bereich": "11_KNOEPFE"
+ },
+ {
+  "nr": 22,
+  "runde": 2,
+  "bild": 2,
+  "name": "UI_Knopf_Ausruesten_5Zustaende",
+  "titel": "UI_Knopf_Ausruesten_5Zustaende",
+  "mass": "384x600 px (5 states stacked)",
+  "bereich": "11_KNOEPFE"
+ },
+ {
+  "nr": 23,
+  "runde": 2,
+  "bild": 3,
+  "name": "UI_Knopf_Entsperren_5Zustaende",
+  "titel": "UI_Knopf_Entsperren_5Zustaende",
+  "mass": "384x600 px (5 states stacked)",
+  "bereich": "11_KNOEPFE"
+ },
+ {
+  "nr": 24,
+  "runde": 2,
+  "bild": 4,
+  "name": "UI_Knopf_Rebirth_5Zustaende",
+  "titel": "UI_Knopf_Rebirth_5Zustaende",
+  "mass": "384x600 px (5 states stacked)",
+  "bereich": "11_KNOEPFE"
+ },
+ {
+  "nr": 25,
+  "runde": 2,
+  "bild": 5,
+  "name": "UI_Icons_14_Blatt01_1280x1280",
+  "titel": "UI_Icons_14_Blatt01_1280x1280 (Raster-Sheet)",
+  "mass": "1280x1280 px",
+  "bereich": "14_ICONS_SET_A_WAEHRUNG_UND_RESSOURCEN"
+ },
+ {
+  "nr": 26,
+  "runde": 2,
+  "bild": 6,
+  "name": "UI_Icons_14_Blatt02_1280x768",
+  "titel": "UI_Icons_14_Blatt02_1280x768 (Raster-Sheet)",
+  "mass": "1280x768 px",
+  "bereich": "14_ICONS_SET_A_WAEHRUNG_UND_RESSOURCEN"
+ },
+ {
+  "nr": 27,
+  "runde": 2,
+  "bild": 7,
+  "name": "UI_Icons_15_Blatt01_1280x1280",
+  "titel": "UI_Icons_15_Blatt01_1280x1280 (Raster-Sheet)",
+  "mass": "1280x1280 px",
+  "bereich": "15_ICONS_SET_B_WERKZEUGE_UND_AUSRUESTUNG"
+ },
+ {
+  "nr": 28,
+  "runde": 2,
+  "bild": 8,
+  "name": "UI_Icons_15_Blatt02_1280x1280",
+  "titel": "UI_Icons_15_Blatt02_1280x1280 (Raster-Sheet)",
+  "mass": "1280x1280 px",
+  "bereich": "15_ICONS_SET_B_WERKZEUGE_UND_AUSRUESTUNG"
+ },
+ {
+  "nr": 29,
+  "runde": 2,
+  "bild": 9,
+  "name": "UI_Icons_16_Blatt01_1280x1280",
+  "titel": "UI_Icons_16_Blatt01_1280x1280 (Raster-Sheet)",
+  "mass": "1280x1280 px",
+  "bereich": "16_ICONS_SET_C_AKTIONEN_UND_NAVIGATION"
+ },
+ {
+  "nr": 30,
+  "runde": 2,
+  "bild": 10,
+  "name": "UI_Icons_16_Blatt02_1280x1280",
+  "titel": "UI_Icons_16_Blatt02_1280x1280 (Raster-Sheet)",
+  "mass": "1280x1280 px",
+  "bereich": "16_ICONS_SET_C_AKTIONEN_UND_NAVIGATION"
+ },
+ {
+  "nr": 31,
+  "runde": 2,
+  "bild": 11,
+  "name": "UI_Icons_16_Blatt03_1280x256",
+  "titel": "UI_Icons_16_Blatt03_1280x256 (Raster-Sheet)",
+  "mass": "1280x256 px",
+  "bereich": "16_ICONS_SET_C_AKTIONEN_UND_NAVIGATION"
+ },
+ {
+  "nr": 32,
+  "runde": 2,
+  "bild": 12,
+  "name": "UI_Icons_17_Blatt01_1280x1280",
+  "titel": "UI_Icons_17_Blatt01_1280x1280 (Raster-Sheet)",
+  "mass": "1280x1280 px",
+  "bereich": "17_ICONS_SET_D_BELOHNUNG_UND_SOZIALES"
+ },
+ {
+  "nr": 33,
+  "runde": 2,
+  "bild": 13,
+  "name": "UI_Icons_17_Blatt02_1280x1280",
+  "titel": "UI_Icons_17_Blatt02_1280x1280 (Raster-Sheet)",
+  "mass": "1280x1280 px",
+  "bereich": "17_ICONS_SET_D_BELOHNUNG_UND_SOZIALES"
+ },
+ {
+  "nr": 34,
+  "runde": 2,
+  "bild": 14,
+  "name": "UI_Icons_18_Blatt01_1280x1280",
+  "titel": "UI_Icons_18_Blatt01_1280x1280 (Raster-Sheet)",
+  "mass": "1280x1280 px",
+  "bereich": "18_ICONS_SET_E_KAMPF_UND_BOSS"
+ },
+ {
+  "nr": 35,
+  "runde": 2,
+  "bild": 15,
+  "name": "UI_Icons_18_Blatt02_1280x512",
+  "titel": "UI_Icons_18_Blatt02_1280x512 (Raster-Sheet)",
+  "mass": "1280x512 px",
+  "bereich": "18_ICONS_SET_E_KAMPF_UND_BOSS"
+ },
+ {
+  "nr": 36,
+  "runde": 2,
+  "bild": 16,
+  "name": "UI_Icons_19_Blatt01_1280x1280",
+  "titel": "UI_Icons_19_Blatt01_1280x1280 (Raster-Sheet)",
+  "mass": "1280x1280 px",
+  "bereich": "19_ICONS_SET_F_FORTSCHRITT_UND_SYSTEME"
+ },
+ {
+  "nr": 37,
+  "runde": 2,
+  "bild": 17,
+  "name": "UI_Icons_19_Blatt02_1280x512",
+  "titel": "UI_Icons_19_Blatt02_1280x512 (Raster-Sheet)",
+  "mass": "1280x512 px",
+  "bereich": "19_ICONS_SET_F_FORTSCHRITT_UND_SYSTEME"
+ },
+ {
+  "nr": 38,
+  "runde": 2,
+  "bild": 18,
+  "name": "UI_Karte_SlotGewoehnlich_01_256x256",
+  "titel": "UI_Karte_SlotGewoehnlich_01_256x256",
+  "mass": "256x256 px",
+  "bereich": "12_KARTEN_SLOTS"
+ },
+ {
+  "nr": 39,
+  "runde": 2,
+  "bild": 19,
+  "name": "UI_Karte_SlotSelten_01_256x256",
+  "titel": "UI_Karte_SlotSelten_01_256x256",
+  "mass": "256x256 px",
+  "bereich": "12_KARTEN_SLOTS"
+ },
+ {
+  "nr": 40,
+  "runde": 2,
+  "bild": 20,
+  "name": "UI_Karte_SlotEpisch_01_256x256",
+  "titel": "UI_Karte_SlotEpisch_01_256x256",
+  "mass": "256x256 px",
+  "bereich": "12_KARTEN_SLOTS"
+ },
+ {
+  "nr": 41,
+  "runde": 3,
+  "bild": 1,
+  "name": "UI_Karte_SlotLegendaer_01_256x256",
+  "titel": "UI_Karte_SlotLegendaer_01_256x256",
+  "mass": "256x256 px",
+  "bereich": "12_KARTEN_SLOTS"
+ },
+ {
+  "nr": 42,
+  "runde": 3,
+  "bild": 2,
+  "name": "UI_Karte_SlotMythisch_01_256x256",
+  "titel": "UI_Karte_SlotMythisch_01_256x256",
+  "mass": "256x256 px",
+  "bereich": "12_KARTEN_SLOTS"
+ },
+ {
+  "nr": 43,
+  "runde": 3,
+  "bild": 3,
+  "name": "UI_Karte_SlotGeheim_01_256x256",
+  "titel": "UI_Karte_SlotGeheim_01_256x256",
+  "mass": "256x256 px",
+  "bereich": "12_KARTEN_SLOTS"
+ },
+ {
+  "nr": 44,
+  "runde": 3,
+  "bild": 4,
+  "name": "UI_Karte_SlotLeer_01_256x256",
+  "titel": "UI_Karte_SlotLeer_01_256x256",
+  "mass": "256x256 px",
+  "bereich": "12_KARTEN_SLOTS"
+ },
+ {
+  "nr": 45,
+  "runde": 3,
+  "bild": 5,
+  "name": "UI_Karte_SlotGesperrt_01_256x256",
+  "titel": "UI_Karte_SlotGesperrt_01_256x256",
+  "mass": "256x256 px",
+  "bereich": "12_KARTEN_SLOTS"
+ },
+ {
+  "nr": 46,
+  "runde": 3,
+  "bild": 6,
+  "name": "UI_Karte_NeuMarkierung_01_256x256",
+  "titel": "UI_Karte_NeuMarkierung_01_256x256",
+  "mass": "256x256 px",
+  "bereich": "12_KARTEN_SLOTS"
+ },
+ {
+  "nr": 47,
+  "runde": 3,
+  "bild": 7,
+  "name": "UI_Karte_ZaehlerPlakette_01_256x256",
+  "titel": "UI_Karte_ZaehlerPlakette_01_256x256",
+  "mass": "256x256 px",
+  "bereich": "12_KARTEN_SLOTS"
+ },
+ {
+  "nr": 48,
+  "runde": 3,
+  "bild": 8,
+  "name": "UI_Karte_Sternreihe_01_320x64",
+  "titel": "UI_Karte_Sternreihe_01_320x64",
+  "mass": "320x64 px",
+  "bereich": "12_KARTEN_SLOTS"
+ },
+ {
+  "nr": 49,
+  "runde": 3,
+  "bild": 9,
+  "name": "UI_Karte_MutationsAbzeichen_01_256x256",
+  "titel": "UI_Karte_MutationsAbzeichen_01_256x256",
+  "mass": "256x256 px",
+  "bereich": "12_KARTEN_SLOTS"
+ },
+ {
+  "nr": 50,
+  "runde": 3,
+  "bild": 10,
+  "name": "UI_Karte_InventarSlot_01_256x256",
+  "titel": "UI_Karte_InventarSlot_01_256x256",
+  "mass": "256x256 px",
+  "bereich": "12_KARTEN_SLOTS"
+ },
+ {
+  "nr": 51,
+  "runde": 3,
+  "bild": 11,
+  "name": "UI_Karte_AusruestungsSlotKopf_01_256x256",
+  "titel": "UI_Karte_AusruestungsSlotKopf_01_256x256",
+  "mass": "256x256 px",
+  "bereich": "12_KARTEN_SLOTS"
+ },
+ {
+  "nr": 52,
+  "runde": 3,
+  "bild": 12,
+  "name": "UI_Karte_AusruestungsSlotKoerper_01_256x256",
+  "titel": "UI_Karte_AusruestungsSlotKoerper_01_256x256",
+  "mass": "256x256 px",
+  "bereich": "12_KARTEN_SLOTS"
+ },
+ {
+  "nr": 53,
+  "runde": 3,
+  "bild": 13,
+  "name": "UI_Karte_AusruestungsSlotWerkzeug_01_256x256",
+  "titel": "UI_Karte_AusruestungsSlotWerkzeug_01_256x256",
+  "mass": "256x256 px",
+  "bereich": "12_KARTEN_SLOTS"
+ },
+ {
+  "nr": 54,
+  "runde": 3,
+  "bild": 14,
+  "name": "UI_Karte_AusruestungsSlotRucksack_01_256x256",
+  "titel": "UI_Karte_AusruestungsSlotRucksack_01_256x256",
+  "mass": "256x256 px",
+  "bereich": "12_KARTEN_SLOTS"
+ },
+ {
+  "nr": 55,
+  "runde": 3,
+  "bild": 15,
+  "name": "UI_Karte_AusruestungsSlotBegleiter_01_256x256",
+  "titel": "UI_Karte_AusruestungsSlotBegleiter_01_256x256",
+  "mass": "256x256 px",
+  "bereich": "12_KARTEN_SLOTS"
+ },
+ {
+  "nr": 56,
+  "runde": 3,
+  "bild": 16,
+  "name": "UI_Karte_BossKarte_01_256x384",
+  "titel": "UI_Karte_BossKarte_01_256x384",
+  "mass": "256x384 px",
+  "bereich": "12_KARTEN_SLOTS"
+ },
+ {
+  "nr": 57,
+  "runde": 3,
+  "bild": 17,
+  "name": "UI_Karte_ZonenKarte_01_512x160",
+  "titel": "UI_Karte_ZonenKarte_01_512x160",
+  "mass": "512x160 px",
+  "bereich": "12_KARTEN_SLOTS"
+ },
+ {
+  "nr": 58,
+  "runde": 3,
+  "bild": 18,
+  "name": "UI_Karte_QuestKarte_01_512x160",
+  "titel": "UI_Karte_QuestKarte_01_512x160",
+  "mass": "512x160 px",
+  "bereich": "12_KARTEN_SLOTS"
+ },
+ {
+  "nr": 59,
+  "runde": 3,
+  "bild": 19,
+  "name": "UI_Karte_ShopAngebotNormal_01_256x384",
+  "titel": "UI_Karte_ShopAngebotNormal_01_256x384",
+  "mass": "256x384 px",
+  "bereich": "12_KARTEN_SLOTS"
+ },
+ {
+  "nr": 60,
+  "runde": 3,
+  "bild": 20,
+  "name": "UI_Karte_ShopAngebotBesteWahl_01_256x384",
+  "titel": "UI_Karte_ShopAngebotBesteWahl_01_256x384",
+  "mass": "256x384 px",
+  "bereich": "12_KARTEN_SLOTS"
+ },
+ {
+  "nr": 61,
+  "runde": 4,
+  "bild": 1,
+  "name": "UI_Karte_ShopAngebotLimitiert_01_256x384",
+  "titel": "UI_Karte_ShopAngebotLimitiert_01_256x384",
+  "mass": "256x384 px",
+  "bereich": "12_KARTEN_SLOTS"
+ },
+ {
+  "nr": 62,
+  "runde": 4,
+  "bild": 2,
+  "name": "UI_Karte_GamepassKarte_01_512x160",
+  "titel": "UI_Karte_GamepassKarte_01_512x160",
+  "mass": "512x160 px",
+  "bereich": "12_KARTEN_SLOTS"
+ },
+ {
+  "nr": 63,
+  "runde": 4,
+  "bild": 3,
+  "name": "UI_Karte_SaisonStufeFrei_01_256x256",
+  "titel": "UI_Karte_SaisonStufeFrei_01_256x256",
+  "mass": "256x256 px",
+  "bereich": "12_KARTEN_SLOTS"
+ },
+ {
+  "nr": 64,
+  "runde": 4,
+  "bild": 4,
+  "name": "UI_Karte_SaisonStufePremium_01_256x256",
+  "titel": "UI_Karte_SaisonStufePremium_01_256x256",
+  "mass": "256x256 px",
+  "bereich": "12_KARTEN_SLOTS"
+ },
+ {
+  "nr": 65,
+  "runde": 4,
+  "bild": 5,
+  "name": "UI_Karte_RangPlakette_01_256x256",
+  "titel": "UI_Karte_RangPlakette_01_256x256",
+  "mass": "256x256 px",
+  "bereich": "12_KARTEN_SLOTS"
+ },
+ {
+  "nr": 66,
+  "runde": 4,
+  "bild": 6,
+  "name": "UI_Karte_RanglistePlatz1_01_512x160",
+  "titel": "UI_Karte_RanglistePlatz1_01_512x160",
+  "mass": "512x160 px",
+  "bereich": "12_KARTEN_SLOTS"
+ },
+ {
+  "nr": 67,
+  "runde": 4,
+  "bild": 7,
+  "name": "UI_Karte_RanglistePlatz2_01_512x160",
+  "titel": "UI_Karte_RanglistePlatz2_01_512x160",
+  "mass": "512x160 px",
+  "bereich": "12_KARTEN_SLOTS"
+ },
+ {
+  "nr": 68,
+  "runde": 4,
+  "bild": 8,
+  "name": "UI_Karte_RanglistePlatz3_01_512x160",
+  "titel": "UI_Karte_RanglistePlatz3_01_512x160",
+  "mass": "512x160 px",
+  "bereich": "12_KARTEN_SLOTS"
+ },
+ {
+  "nr": 69,
+  "runde": 4,
+  "bild": 9,
+  "name": "UI_Karte_RanglisteAndere_01_512x160",
+  "titel": "UI_Karte_RanglisteAndere_01_512x160",
+  "mass": "512x160 px",
+  "bereich": "12_KARTEN_SLOTS"
+ },
+ {
+  "nr": 70,
+  "runde": 4,
+  "bild": 10,
+  "name": "UI_Leiste_BalkenLeer_01_512x48",
+  "titel": "UI_Leiste_BalkenLeer_01_512x48",
+  "mass": "512x48 px",
+  "bereich": "13_LEISTEN_ZAEHLER"
+ },
+ {
+  "nr": 71,
+  "runde": 4,
+  "bild": 11,
+  "name": "UI_Leiste_FuellungGruen_01_512x40",
+  "titel": "UI_Leiste_FuellungGruen_01_512x40",
+  "mass": "512x40 px",
+  "bereich": "13_LEISTEN_ZAEHLER"
+ },
+ {
+  "nr": 72,
+  "runde": 4,
+  "bild": 12,
+  "name": "UI_Leiste_FuellungGelb_01_512x40",
+  "titel": "UI_Leiste_FuellungGelb_01_512x40",
+  "mass": "512x40 px",
+  "bereich": "13_LEISTEN_ZAEHLER"
+ },
+ {
+  "nr": 73,
+  "runde": 4,
+  "bild": 13,
+  "name": "UI_Leiste_FuellungCyan_01_512x40",
+  "titel": "UI_Leiste_FuellungCyan_01_512x40",
+  "mass": "512x40 px",
+  "bereich": "13_LEISTEN_ZAEHLER"
+ },
+ {
+  "nr": 74,
+  "runde": 4,
+  "bild": 14,
+  "name": "UI_Leiste_FuellungRot_01_512x40",
+  "titel": "UI_Leiste_FuellungRot_01_512x40",
+  "mass": "512x40 px",
+  "bereich": "13_LEISTEN_ZAEHLER"
+ },
+ {
+  "nr": 75,
+  "runde": 4,
+  "bild": 15,
+  "name": "UI_Leiste_FuellungViolett_01_512x40",
+  "titel": "UI_Leiste_FuellungViolett_01_512x40",
+  "mass": "512x40 px",
+  "bereich": "13_LEISTEN_ZAEHLER"
+ },
+ {
+  "nr": 76,
+  "runde": 4,
+  "bild": 16,
+  "name": "UI_Leiste_FuellungAmber_01_512x40",
+  "titel": "UI_Leiste_FuellungAmber_01_512x40",
+  "mass": "512x40 px",
+  "bereich": "13_LEISTEN_ZAEHLER"
+ },
+ {
+  "nr": 77,
+  "runde": 4,
+  "bild": 17,
+  "name": "UI_Leiste_Leben_01_512x56",
+  "titel": "UI_Leiste_Leben_01_512x56",
+  "mass": "512x56 px",
+  "bereich": "13_LEISTEN_ZAEHLER"
+ },
+ {
+  "nr": 78,
+  "runde": 4,
+  "bild": 18,
+  "name": "UI_Leiste_Titan-Leben_01_1024x96",
+  "titel": "UI_Leiste_Titan-Leben_01_1024x96",
+  "mass": "1024x96 px",
+  "bereich": "13_LEISTEN_ZAEHLER"
+ },
+ {
+  "nr": 79,
+  "runde": 4,
+  "bild": 19,
+  "name": "UI_Leiste_Boss-Leiste_01_1024x112",
+  "titel": "UI_Leiste_Boss-Leiste_01_1024x112",
+  "mass": "1024x112 px",
+  "bereich": "13_LEISTEN_ZAEHLER"
+ },
+ {
+  "nr": 80,
+  "runde": 4,
+  "bild": 20,
+  "name": "UI_Leiste_XP-Leiste_01_768x56",
+  "titel": "UI_Leiste_XP-Leiste_01_768x56",
+  "mass": "768x56 px",
+  "bereich": "13_LEISTEN_ZAEHLER"
+ },
+ {
+  "nr": 81,
+  "runde": 5,
+  "bild": 1,
+  "name": "UI_Leiste_Ladebalken_01_768x48",
+  "titel": "UI_Leiste_Ladebalken_01_768x48",
+  "mass": "768x48 px",
+  "bereich": "13_LEISTEN_ZAEHLER"
+ },
+ {
+  "nr": 82,
+  "runde": 5,
+  "bild": 2,
+  "name": "UI_Leiste_Beutel-Gewicht_01_512x48",
+  "titel": "UI_Leiste_Beutel-Gewicht_01_512x48",
+  "mass": "512x48 px",
+  "bereich": "13_LEISTEN_ZAEHLER"
+ },
+ {
+  "nr": 83,
+  "runde": 5,
+  "bild": 3,
+  "name": "UI_Leiste_WaehrungGeld_01_320x72",
+  "titel": "UI_Leiste_WaehrungGeld_01_320x72",
+  "mass": "320x72 px",
+  "bereich": "13_LEISTEN_ZAEHLER"
+ },
+ {
+  "nr": 84,
+  "runde": 5,
+  "bild": 4,
+  "name": "UI_Leiste_WaehrungEdelsteine_01_320x72",
+  "titel": "UI_Leiste_WaehrungEdelsteine_01_320x72",
+  "mass": "320x72 px",
+  "bereich": "13_LEISTEN_ZAEHLER"
+ },
+ {
+  "nr": 85,
+  "runde": 5,
+  "bild": 5,
+  "name": "UI_Leiste_WaehrungMarken_01_320x72",
+  "titel": "UI_Leiste_WaehrungMarken_01_320x72",
+  "mass": "320x72 px",
+  "bereich": "13_LEISTEN_ZAEHLER"
+ },
+ {
+  "nr": 86,
+  "runde": 5,
+  "bild": 6,
+  "name": "UI_Leiste_WaehrungSplitter_01_320x72",
+  "titel": "UI_Leiste_WaehrungSplitter_01_320x72",
+  "mass": "320x72 px",
+  "bereich": "13_LEISTEN_ZAEHLER"
+ },
+ {
+  "nr": 87,
+  "runde": 5,
+  "bild": 7,
+  "name": "UI_Leiste_Timer-Pille_01_256x64",
+  "titel": "UI_Leiste_Timer-Pille_01_256x64",
+  "mass": "256x64 px",
+  "bereich": "13_LEISTEN_ZAEHLER"
+ },
+ {
+  "nr": 88,
+  "runde": 5,
+  "bild": 8,
+  "name": "UI_Leiste_Multiplikatorx2_01_192x96",
+  "titel": "UI_Leiste_Multiplikatorx2_01_192x96",
+  "mass": "192x96 px",
+  "bereich": "13_LEISTEN_ZAEHLER"
+ },
+ {
+  "nr": 89,
+  "runde": 5,
+  "bild": 9,
+  "name": "UI_Leiste_Multiplikatorx3_01_192x96",
+  "titel": "UI_Leiste_Multiplikatorx3_01_192x96",
+  "mass": "192x96 px",
+  "bereich": "13_LEISTEN_ZAEHLER"
+ },
+ {
+  "nr": 90,
+  "runde": 5,
+  "bild": 10,
+  "name": "UI_Leiste_Combo-Zaehler_01_256x128",
+  "titel": "UI_Leiste_Combo-Zaehler_01_256x128",
+  "mass": "256x128 px",
+  "bereich": "13_LEISTEN_ZAEHLER"
+ },
+ {
+  "nr": 91,
+  "runde": 5,
+  "bild": 11,
+  "name": "UI_Leiste_SchadenszahlHintergrund_01_256x128",
+  "titel": "UI_Leiste_SchadenszahlHintergrund_01_256x128",
+  "mass": "256x128 px",
+  "bereich": "13_LEISTEN_ZAEHLER"
+ },
+ {
+  "nr": 92,
+  "runde": 5,
+  "bild": 12,
+  "name": "UI_Leiste_KritischBurst_01_256x256",
+  "titel": "UI_Leiste_KritischBurst_01_256x256",
+  "mass": "256x256 px",
+  "bereich": "13_LEISTEN_ZAEHLER"
+ },
+ {
+  "nr": 93,
+  "runde": 5,
+  "bild": 13,
+  "name": "UI_Rahmen_Fensterklein_01_420x300",
+  "titel": "UI_Rahmen_Fensterklein_01_420x300",
+  "mass": "420x300 px",
+  "bereich": "10_RAHMEN_UND_FENSTER"
+ },
+ {
+  "nr": 94,
+  "runde": 5,
+  "bild": 14,
+  "name": "UI_Rahmen_Fenstermittel_01_640x420",
+  "titel": "UI_Rahmen_Fenstermittel_01_640x420",
+  "mass": "640x420 px",
+  "bereich": "10_RAHMEN_UND_FENSTER"
+ },
+ {
+  "nr": 95,
+  "runde": 5,
+  "bild": 15,
+  "name": "UI_Rahmen_Fenstergross_01_860x540",
+  "titel": "UI_Rahmen_Fenstergross_01_860x540",
+  "mass": "860x540 px",
+  "bereich": "10_RAHMEN_UND_FENSTER"
+ },
+ {
+  "nr": 96,
+  "runde": 5,
+  "bild": 16,
+  "name": "UI_Rahmen_TitelbandAmber_01_640x80",
+  "titel": "UI_Rahmen_TitelbandAmber_01_640x80",
+  "mass": "640x80 px",
+  "bereich": "10_RAHMEN_UND_FENSTER"
+ },
+ {
+  "nr": 97,
+  "runde": 5,
+  "bild": 17,
+  "name": "UI_Rahmen_TitelbandGruen_01_640x80",
+  "titel": "UI_Rahmen_TitelbandGruen_01_640x80",
+  "mass": "640x80 px",
+  "bereich": "10_RAHMEN_UND_FENSTER"
+ },
+ {
+  "nr": 98,
+  "runde": 5,
+  "bild": 18,
+  "name": "UI_Rahmen_TitelbandCyan_01_640x80",
+  "titel": "UI_Rahmen_TitelbandCyan_01_640x80",
+  "mass": "640x80 px",
+  "bereich": "10_RAHMEN_UND_FENSTER"
+ },
+ {
+  "nr": 99,
+  "runde": 5,
+  "bild": 19,
+  "name": "UI_Rahmen_TitelbandViolett_01_640x80",
+  "titel": "UI_Rahmen_TitelbandViolett_01_640x80",
+  "mass": "640x80 px",
+  "bereich": "10_RAHMEN_UND_FENSTER"
+ },
+ {
+  "nr": 100,
+  "runde": 5,
+  "bild": 20,
+  "name": "UI_Rahmen_TitelbandRot_01_640x80",
+  "titel": "UI_Rahmen_TitelbandRot_01_640x80",
+  "mass": "640x80 px",
+  "bereich": "10_RAHMEN_UND_FENSTER"
+ },
+ {
+  "nr": 101,
+  "runde": 6,
+  "bild": 1,
+  "name": "UI_Rahmen_SchliessenNormal_01_128x128",
+  "titel": "UI_Rahmen_SchliessenNormal_01_128x128",
+  "mass": "128x128 px",
+  "bereich": "10_RAHMEN_UND_FENSTER"
+ },
+ {
+  "nr": 102,
+  "runde": 6,
+  "bild": 2,
+  "name": "UI_Rahmen_SchliessenHover_01_128x128",
+  "titel": "UI_Rahmen_SchliessenHover_01_128x128",
+  "mass": "128x128 px",
+  "bereich": "10_RAHMEN_UND_FENSTER"
+ },
+ {
+  "nr": 103,
+  "runde": 6,
+  "bild": 3,
+  "name": "UI_Rahmen_SchliessenGedrueckt_01_128x128",
+  "titel": "UI_Rahmen_SchliessenGedrueckt_01_128x128",
+  "mass": "128x128 px",
+  "bereich": "10_RAHMEN_UND_FENSTER"
+ },
+ {
+  "nr": 104,
+  "runde": 6,
+  "bild": 4,
+  "name": "UI_Rahmen_Fussleiste_01_640x72",
+  "titel": "UI_Rahmen_Fussleiste_01_640x72",
+  "mass": "640x72 px",
+  "bereich": "10_RAHMEN_UND_FENSTER"
+ },
+ {
+  "nr": 105,
+  "runde": 6,
+  "bild": 5,
+  "name": "UI_Rahmen_Dialog-Rahmen_01_400x260",
+  "titel": "UI_Rahmen_Dialog-Rahmen_01_400x260",
+  "mass": "400x260 px",
+  "bereich": "10_RAHMEN_UND_FENSTER"
+ },
+ {
+  "nr": 106,
+  "runde": 6,
+  "bild": 6,
+  "name": "UI_Rahmen_Tooltip-Rahmen_01_256x128",
+  "titel": "UI_Rahmen_Tooltip-Rahmen_01_256x128",
+  "mass": "256x128 px",
+  "bereich": "10_RAHMEN_UND_FENSTER"
+ },
+ {
+  "nr": 107,
+  "runde": 6,
+  "bild": 7,
+  "name": "UI_Rahmen_ToastErfolg_01_512x96",
+  "titel": "UI_Rahmen_ToastErfolg_01_512x96",
+  "mass": "512x96 px",
+  "bereich": "10_RAHMEN_UND_FENSTER"
+ },
+ {
+  "nr": 108,
+  "runde": 6,
+  "bild": 8,
+  "name": "UI_Rahmen_ToastInfo_01_512x96",
+  "titel": "UI_Rahmen_ToastInfo_01_512x96",
+  "mass": "512x96 px",
+  "bereich": "10_RAHMEN_UND_FENSTER"
+ },
+ {
+  "nr": 109,
+  "runde": 6,
+  "bild": 9,
+  "name": "UI_Rahmen_ToastWarnung_01_512x96",
+  "titel": "UI_Rahmen_ToastWarnung_01_512x96",
+  "mass": "512x96 px",
+  "bereich": "10_RAHMEN_UND_FENSTER"
+ },
+ {
+  "nr": 110,
+  "runde": 6,
+  "bild": 10,
+  "name": "UI_Rahmen_ToastFehler_01_512x96",
+  "titel": "UI_Rahmen_ToastFehler_01_512x96",
+  "mass": "512x96 px",
+  "bereich": "10_RAHMEN_UND_FENSTER"
+ },
+ {
+  "nr": 111,
+  "runde": 6,
+  "bild": 11,
+  "name": "UI_Rahmen_ToastBelohnung_01_512x96",
+  "titel": "UI_Rahmen_ToastBelohnung_01_512x96",
+  "mass": "512x96 px",
+  "bereich": "10_RAHMEN_UND_FENSTER"
+ },
+ {
+  "nr": 112,
+  "runde": 6,
+  "bild": 12,
+  "name": "UI_Rahmen_BannerEvent_01_1024x160",
+  "titel": "UI_Rahmen_BannerEvent_01_1024x160",
+  "mass": "1024x160 px",
+  "bereich": "10_RAHMEN_UND_FENSTER"
+ },
+ {
+  "nr": 113,
+  "runde": 6,
+  "bild": 13,
+  "name": "UI_Rahmen_BannerBoss_01_1024x160",
+  "titel": "UI_Rahmen_BannerBoss_01_1024x160",
+  "mass": "1024x160 px",
+  "bereich": "10_RAHMEN_UND_FENSTER"
+ },
+ {
+  "nr": 114,
+  "runde": 6,
+  "bild": 14,
+  "name": "UI_Rahmen_BannerSieg_01_1024x160",
+  "titel": "UI_Rahmen_BannerSieg_01_1024x160",
+  "mass": "1024x160 px",
+  "bereich": "10_RAHMEN_UND_FENSTER"
+ },
+ {
+  "nr": 115,
+  "runde": 6,
+  "bild": 15,
+  "name": "UI_Rahmen_BannerNiederlage_01_1024x160",
+  "titel": "UI_Rahmen_BannerNiederlage_01_1024x160",
+  "mass": "1024x160 px",
+  "bereich": "10_RAHMEN_UND_FENSTER"
+ },
+ {
+  "nr": 116,
+  "runde": 6,
+  "bild": 16,
+  "name": "UI_Rahmen_Ueberschrift-Schild_01_512x160",
+  "titel": "UI_Rahmen_Ueberschrift-Schild_01_512x160",
+  "mass": "512x160 px",
+  "bereich": "10_RAHMEN_UND_FENSTER"
+ },
+ {
+  "nr": 117,
+  "runde": 6,
+  "bild": 17,
+  "name": "UI_Rahmen_Banderole_01_384x96",
+  "titel": "UI_Rahmen_Banderole_01_384x96",
+  "mass": "384x96 px",
+  "bereich": "10_RAHMEN_UND_FENSTER"
+ },
+ {
+  "nr": 118,
+  "runde": 6,
+  "bild": 18,
+  "name": "UI_Rahmen_Trennlinie_01_512x32",
+  "titel": "UI_Rahmen_Trennlinie_01_512x32",
+  "mass": "512x32 px",
+  "bereich": "10_RAHMEN_UND_FENSTER"
+ },
+ {
+  "nr": 119,
+  "runde": 6,
+  "bild": 19,
+  "name": "UI_Rahmen_EckeNiete_01_128x128",
+  "titel": "UI_Rahmen_EckeNiete_01_128x128",
+  "mass": "128x128 px",
+  "bereich": "10_RAHMEN_UND_FENSTER"
+ },
+ {
+  "nr": 120,
+  "runde": 6,
+  "bild": 20,
+  "name": "UI_Rahmen_EckeZahnrad_01_128x128",
+  "titel": "UI_Rahmen_EckeZahnrad_01_128x128",
+  "mass": "128x128 px",
+  "bereich": "10_RAHMEN_UND_FENSTER"
+ },
+ {
+  "nr": 121,
+  "runde": 7,
+  "bild": 1,
+  "name": "UI_Rahmen_EckeSchraube_01_128x128",
+  "titel": "UI_Rahmen_EckeSchraube_01_128x128",
+  "mass": "128x128 px",
+  "bereich": "10_RAHMEN_UND_FENSTER"
+ },
+ {
+  "nr": 122,
+  "runde": 7,
+  "bild": 2,
+  "name": "UI_Rahmen_Warnstreifen-Rand_01_256x32",
+  "titel": "UI_Rahmen_Warnstreifen-Rand_01_256x32",
+  "mass": "256x32 px",
+  "bereich": "10_RAHMEN_UND_FENSTER"
+ },
+ {
+  "nr": 123,
+  "runde": 7,
+  "bild": 3,
+  "name": "UI_Rahmen_Scrollleiste_01_64x256",
+  "titel": "UI_Rahmen_Scrollleiste_01_64x256",
+  "mass": "64x256 px",
+  "bereich": "10_RAHMEN_UND_FENSTER"
+ },
+ {
+  "nr": 124,
+  "runde": 7,
+  "bild": 4,
+  "name": "UI_Rahmen_Auswahl-Rahmen_01_128x128",
+  "titel": "UI_Rahmen_Auswahl-Rahmen_01_128x128",
+  "mass": "128x128 px",
+  "bereich": "10_RAHMEN_UND_FENSTER"
+ },
+ {
+  "nr": 125,
+  "runde": 7,
+  "bild": 5,
+  "name": "UI_Rahmen_Fokus-Rahmen_01_128x128",
+  "titel": "UI_Rahmen_Fokus-Rahmen_01_128x128",
+  "mass": "128x128 px",
+  "bereich": "10_RAHMEN_UND_FENSTER"
+ },
+ {
+  "nr": 126,
+  "runde": 7,
+  "bild": 6,
+  "name": "UI_Logo_Spiel-LogoVarianteA_01_1024x512",
+  "titel": "UI_Logo_Spiel-LogoVarianteA_01_1024x512",
+  "mass": "1024x512 px",
+  "bereich": "21_LOGO_UND_SCHRIFTZUEGE"
+ },
+ {
+  "nr": 127,
+  "runde": 7,
+  "bild": 7,
+  "name": "UI_Logo_Spiel-LogoVarianteB_01_768x768",
+  "titel": "UI_Logo_Spiel-LogoVarianteB_01_768x768",
+  "mass": "768x768 px",
+  "bereich": "21_LOGO_UND_SCHRIFTZUEGE"
+ },
+ {
+  "nr": 128,
+  "runde": 7,
+  "bild": 8,
+  "name": "UI_Logo_Titel-Schriftzug_01_1536x384",
+  "titel": "UI_Logo_Titel-Schriftzug_01_1536x384",
+  "mass": "1536x384 px",
+  "bereich": "21_LOGO_UND_SCHRIFTZUEGE"
+ },
+ {
+  "nr": 129,
+  "runde": 7,
+  "bild": 9,
+  "name": "UI_Logo_Zonen-Namensschild_01_512x128",
+  "titel": "UI_Logo_Zonen-Namensschild_01_512x128",
+  "mass": "512x128 px",
+  "bereich": "21_LOGO_UND_SCHRIFTZUEGE"
+ },
+ {
+  "nr": 130,
+  "runde": 7,
+  "bild": 10,
+  "name": "UI_Logo_Boss-Namensplatte_01_768x128",
+  "titel": "UI_Logo_Boss-Namensplatte_01_768x128",
+  "mass": "768x128 px",
+  "bereich": "21_LOGO_UND_SCHRIFTZUEGE"
+ },
+ {
+  "nr": 131,
+  "runde": 7,
+  "bild": 11,
+  "name": "UI_Logo_Neu-Sticker_01_256x256",
+  "titel": "UI_Logo_Neu-Sticker_01_256x256",
+  "mass": "256x256 px",
+  "bereich": "21_LOGO_UND_SCHRIFTZUEGE"
+ },
+ {
+  "nr": 132,
+  "runde": 7,
+  "bild": 12,
+  "name": "UI_Logo_Fenster-SchildShop_01_512x160",
+  "titel": "UI_Logo_Fenster-SchildShop_01_512x160",
+  "mass": "512x160 px",
+  "bereich": "21_LOGO_UND_SCHRIFTZUEGE"
+ },
+ {
+  "nr": 133,
+  "runde": 7,
+  "bild": 13,
+  "name": "UI_Logo_Fenster-SchildGear_01_512x160",
+  "titel": "UI_Logo_Fenster-SchildGear_01_512x160",
+  "mass": "512x160 px",
+  "bereich": "21_LOGO_UND_SCHRIFTZUEGE"
+ },
+ {
+  "nr": 134,
+  "runde": 7,
+  "bild": 14,
+  "name": "UI_Logo_Fenster-SchildIndex_01_512x160",
+  "titel": "UI_Logo_Fenster-SchildIndex_01_512x160",
+  "mass": "512x160 px",
+  "bereich": "21_LOGO_UND_SCHRIFTZUEGE"
+ },
+ {
+  "nr": 135,
+  "runde": 7,
+  "bild": 15,
+  "name": "UI_Logo_Fenster-SchildRebirth_01_512x160",
+  "titel": "UI_Logo_Fenster-SchildRebirth_01_512x160",
+  "mass": "512x160 px",
+  "bereich": "21_LOGO_UND_SCHRIFTZUEGE"
+ },
+ {
+  "nr": 136,
+  "runde": 7,
+  "bild": 16,
+  "name": "UI_Logo_Fenster-SchildQuests_01_512x160",
+  "titel": "UI_Logo_Fenster-SchildQuests_01_512x160",
+  "mass": "512x160 px",
+  "bereich": "21_LOGO_UND_SCHRIFTZUEGE"
+ },
+ {
+  "nr": 137,
+  "runde": 7,
+  "bild": 17,
+  "name": "UI_Logo_Fenster-SchildUpgrades_01_512x160",
+  "titel": "UI_Logo_Fenster-SchildUpgrades_01_512x160",
+  "mass": "512x160 px",
+  "bereich": "21_LOGO_UND_SCHRIFTZUEGE"
+ },
+ {
+  "nr": 138,
+  "runde": 7,
+  "bild": 18,
+  "name": "UI_Logo_Fenster-SchildDock_01_512x160",
+  "titel": "UI_Logo_Fenster-SchildDock_01_512x160",
+  "mass": "512x160 px",
+  "bereich": "21_LOGO_UND_SCHRIFTZUEGE"
+ },
+ {
+  "nr": 139,
+  "runde": 7,
+  "bild": 19,
+  "name": "UI_Logo_Fenster-SchildKarte_01_512x160",
+  "titel": "UI_Logo_Fenster-SchildKarte_01_512x160",
+  "mass": "512x160 px",
+  "bereich": "21_LOGO_UND_SCHRIFTZUEGE"
+ },
+ {
+  "nr": 140,
+  "runde": 7,
+  "bild": 20,
+  "name": "UI_Logo_Fenster-SchildEinstellungen_01_512x160",
+  "titel": "UI_Logo_Fenster-SchildEinstellungen_01_512x160",
+  "mass": "512x160 px",
+  "bereich": "21_LOGO_UND_SCHRIFTZUEGE"
+ },
+ {
+  "nr": 141,
+  "runde": 8,
+  "bild": 1,
+  "name": "UI_Logo_Fenster-SchildHandel_01_512x160",
+  "titel": "UI_Logo_Fenster-SchildHandel_01_512x160",
+  "mass": "512x160 px",
+  "bereich": "21_LOGO_UND_SCHRIFTZUEGE"
+ },
+ {
+  "nr": 142,
+  "runde": 8,
+  "bild": 2,
+  "name": "UI_Logo_Rang-BanderoleSchrottsammler_01_384x96",
+  "titel": "UI_Logo_Rang-BanderoleSchrottsammler_01_384x96",
+  "mass": "384x96 px",
+  "bereich": "21_LOGO_UND_SCHRIFTZUEGE"
+ },
+ {
+  "nr": 143,
+  "runde": 8,
+  "bild": 3,
+  "name": "UI_Logo_Rang-BanderoleZerleger_01_384x96",
+  "titel": "UI_Logo_Rang-BanderoleZerleger_01_384x96",
+  "mass": "384x96 px",
+  "bereich": "21_LOGO_UND_SCHRIFTZUEGE"
+ },
+ {
+  "nr": 144,
+  "runde": 8,
+  "bild": 4,
+  "name": "UI_Logo_Rang-BanderoleTitanjaeger_01_384x96",
+  "titel": "UI_Logo_Rang-BanderoleTitanjaeger_01_384x96",
+  "mass": "384x96 px",
+  "bereich": "21_LOGO_UND_SCHRIFTZUEGE"
+ },
+ {
+  "nr": 145,
+  "runde": 8,
+  "bild": 5,
+  "name": "UI_Logo_Rang-BanderoleLegende_01_384x96",
+  "titel": "UI_Logo_Rang-BanderoleLegende_01_384x96",
+  "mass": "384x96 px",
+  "bereich": "21_LOGO_UND_SCHRIFTZUEGE"
+ },
+ {
+  "nr": 146,
+  "runde": 8,
+  "bild": 6,
+  "name": "UI_Effekt_Funken_Sheet4x4_512x512",
+  "titel": "UI_Effekt_Funken_Sheet4x4_512x512",
+  "mass": "512x512 px",
+  "bereich": "23_EFFEKT_SPRITES"
+ },
+ {
+  "nr": 147,
+  "runde": 8,
+  "bild": 7,
+  "name": "UI_Effekt_Funken_Sheet6x6_768x768",
+  "titel": "UI_Effekt_Funken_Sheet6x6_768x768",
+  "mass": "768x768 px",
+  "bereich": "23_EFFEKT_SPRITES"
+ },
+ {
+  "nr": 148,
+  "runde": 8,
+  "bild": 8,
+  "name": "UI_Effekt_Sterne_Sheet4x4_512x512",
+  "titel": "UI_Effekt_Sterne_Sheet4x4_512x512",
+  "mass": "512x512 px",
+  "bereich": "23_EFFEKT_SPRITES"
+ },
+ {
+  "nr": 149,
+  "runde": 8,
+  "bild": 9,
+  "name": "UI_Effekt_Sterne_Sheet6x6_768x768",
+  "titel": "UI_Effekt_Sterne_Sheet6x6_768x768",
+  "mass": "768x768 px",
+  "bereich": "23_EFFEKT_SPRITES"
+ },
+ {
+  "nr": 150,
+  "runde": 8,
+  "bild": 10,
+  "name": "UI_Effekt_Konfetti_Sheet4x4_512x512",
+  "titel": "UI_Effekt_Konfetti_Sheet4x4_512x512",
+  "mass": "512x512 px",
+  "bereich": "23_EFFEKT_SPRITES"
+ },
+ {
+  "nr": 151,
+  "runde": 8,
+  "bild": 11,
+  "name": "UI_Effekt_Konfetti_Sheet6x6_768x768",
+  "titel": "UI_Effekt_Konfetti_Sheet6x6_768x768",
+  "mass": "768x768 px",
+  "bereich": "23_EFFEKT_SPRITES"
+ },
+ {
+  "nr": 152,
+  "runde": 8,
+  "bild": 12,
+  "name": "UI_Effekt_Glanzstrahlen_Sheet4x4_512x512",
+  "titel": "UI_Effekt_Glanzstrahlen_Sheet4x4_512x512",
+  "mass": "512x512 px",
+  "bereich": "23_EFFEKT_SPRITES"
+ },
+ {
+  "nr": 153,
+  "runde": 8,
+  "bild": 13,
+  "name": "UI_Effekt_Glanzstrahlen_Sheet6x6_768x768",
+  "titel": "UI_Effekt_Glanzstrahlen_Sheet6x6_768x768",
+  "mass": "768x768 px",
+  "bereich": "23_EFFEKT_SPRITES"
+ },
+ {
+  "nr": 154,
+  "runde": 8,
+  "bild": 14,
+  "name": "UI_Effekt_Rauch_Sheet4x4_512x512",
+  "titel": "UI_Effekt_Rauch_Sheet4x4_512x512",
+  "mass": "512x512 px",
+  "bereich": "23_EFFEKT_SPRITES"
+ },
+ {
+  "nr": 155,
+  "runde": 8,
+  "bild": 15,
+  "name": "UI_Effekt_Rauch_Sheet6x6_768x768",
+  "titel": "UI_Effekt_Rauch_Sheet6x6_768x768",
+  "mass": "768x768 px",
+  "bereich": "23_EFFEKT_SPRITES"
+ },
+ {
+  "nr": 156,
+  "runde": 8,
+  "bild": 16,
+  "name": "UI_Effekt_Dampf_Sheet4x4_512x512",
+  "titel": "UI_Effekt_Dampf_Sheet4x4_512x512",
+  "mass": "512x512 px",
+  "bereich": "23_EFFEKT_SPRITES"
+ },
+ {
+  "nr": 157,
+  "runde": 8,
+  "bild": 17,
+  "name": "UI_Effekt_Dampf_Sheet6x6_768x768",
+  "titel": "UI_Effekt_Dampf_Sheet6x6_768x768",
+  "mass": "768x768 px",
+  "bereich": "23_EFFEKT_SPRITES"
+ },
+ {
+  "nr": 158,
+  "runde": 8,
+  "bild": 18,
+  "name": "UI_Effekt_Treffer-Burst_Sheet4x4_512x512",
+  "titel": "UI_Effekt_Treffer-Burst_Sheet4x4_512x512",
+  "mass": "512x512 px",
+  "bereich": "23_EFFEKT_SPRITES"
+ },
+ {
+  "nr": 159,
+  "runde": 8,
+  "bild": 19,
+  "name": "UI_Effekt_Treffer-Burst_Sheet6x6_768x768",
+  "titel": "UI_Effekt_Treffer-Burst_Sheet6x6_768x768",
+  "mass": "768x768 px",
+  "bereich": "23_EFFEKT_SPRITES"
+ },
+ {
+  "nr": 160,
+  "runde": 8,
+  "bild": 20,
+  "name": "UI_Effekt_Muenzregen_Sheet4x4_512x512",
+  "titel": "UI_Effekt_Muenzregen_Sheet4x4_512x512",
+  "mass": "512x512 px",
+  "bereich": "23_EFFEKT_SPRITES"
+ },
+ {
+  "nr": 161,
+  "runde": 9,
+  "bild": 1,
+  "name": "UI_Effekt_Muenzregen_Sheet6x6_768x768",
+  "titel": "UI_Effekt_Muenzregen_Sheet6x6_768x768",
+  "mass": "768x768 px",
+  "bereich": "23_EFFEKT_SPRITES"
+ },
+ {
+  "nr": 162,
+  "runde": 9,
+  "bild": 2,
+  "name": "UI_Effekt_Blitz_Sheet4x4_512x512",
+  "titel": "UI_Effekt_Blitz_Sheet4x4_512x512",
+  "mass": "512x512 px",
+  "bereich": "23_EFFEKT_SPRITES"
+ },
+ {
+  "nr": 163,
+  "runde": 9,
+  "bild": 3,
+  "name": "UI_Effekt_Blitz_Sheet6x6_768x768",
+  "titel": "UI_Effekt_Blitz_Sheet6x6_768x768",
+  "mass": "768x768 px",
+  "bereich": "23_EFFEKT_SPRITES"
+ },
+ {
+  "nr": 164,
+  "runde": 9,
+  "bild": 4,
+  "name": "UI_Effekt_Kreis-Welle_Sheet4x4_512x512",
+  "titel": "UI_Effekt_Kreis-Welle_Sheet4x4_512x512",
+  "mass": "512x512 px",
+  "bereich": "23_EFFEKT_SPRITES"
+ },
+ {
+  "nr": 165,
+  "runde": 9,
+  "bild": 5,
+  "name": "UI_Effekt_Kreis-Welle_Sheet6x6_768x768",
+  "titel": "UI_Effekt_Kreis-Welle_Sheet6x6_768x768",
+  "mass": "768x768 px",
+  "bereich": "23_EFFEKT_SPRITES"
+ },
+ {
+  "nr": 166,
+  "runde": 9,
+  "bild": 6,
+  "name": "UI_Effekt_Pfeil-Puls_Sheet4x4_512x512",
+  "titel": "UI_Effekt_Pfeil-Puls_Sheet4x4_512x512",
+  "mass": "512x512 px",
+  "bereich": "23_EFFEKT_SPRITES"
+ },
+ {
+  "nr": 167,
+  "runde": 9,
+  "bild": 7,
+  "name": "UI_Effekt_Pfeil-Puls_Sheet6x6_768x768",
+  "titel": "UI_Effekt_Pfeil-Puls_Sheet6x6_768x768",
+  "mass": "768x768 px",
+  "bereich": "23_EFFEKT_SPRITES"
+ },
+ {
+  "nr": 168,
+  "runde": 9,
+  "bild": 8,
+  "name": "UI_Effekt_Herz-Splitter_Sheet4x4_512x512",
+  "titel": "UI_Effekt_Herz-Splitter_Sheet4x4_512x512",
+  "mass": "512x512 px",
+  "bereich": "23_EFFEKT_SPRITES"
+ },
+ {
+  "nr": 169,
+  "runde": 9,
+  "bild": 9,
+  "name": "UI_Effekt_Herz-Splitter_Sheet6x6_768x768",
+  "titel": "UI_Effekt_Herz-Splitter_Sheet6x6_768x768",
+  "mass": "768x768 px",
+  "bereich": "23_EFFEKT_SPRITES"
+ },
+ {
+  "nr": 170,
+  "runde": 9,
+  "bild": 10,
+  "name": "UI_Hintergrund_Wolkenkachelbar_01_512x512",
+  "titel": "UI_Hintergrund_Wolkenkachelbar_01_512x512",
+  "mass": "512x512 px",
+  "bereich": "20_HINTERGRUENDE_TEXTUREN"
+ },
+ {
+  "nr": 171,
+  "runde": 9,
+  "bild": 11,
+  "name": "UI_Hintergrund_Warnstreifenkachelbar_01_256x256",
+  "titel": "UI_Hintergrund_Warnstreifenkachelbar_01_256x256",
+  "mass": "256x256 px",
+  "bereich": "20_HINTERGRUENDE_TEXTUREN"
+ },
+ {
+  "nr": 172,
+  "runde": 9,
+  "bild": 12,
+  "name": "UI_Hintergrund_Wellblechkachelbar_01_512x512",
+  "titel": "UI_Hintergrund_Wellblechkachelbar_01_512x512",
+  "mass": "512x512 px",
+  "bereich": "20_HINTERGRUENDE_TEXTUREN"
+ },
+ {
+  "nr": 173,
+  "runde": 9,
+  "bild": 13,
+  "name": "UI_Hintergrund_Lochblechkachelbar_01_256x256",
+  "titel": "UI_Hintergrund_Lochblechkachelbar_01_256x256",
+  "mass": "256x256 px",
+  "bereich": "20_HINTERGRUENDE_TEXTUREN"
+ },
+ {
+  "nr": 174,
+  "runde": 9,
+  "bild": 14,
+  "name": "UI_Hintergrund_Karomusterkachelbar_01_256x256",
+  "titel": "UI_Hintergrund_Karomusterkachelbar_01_256x256",
+  "mass": "256x256 px",
+  "bereich": "20_HINTERGRUENDE_TEXTUREN"
+ },
+ {
+  "nr": 175,
+  "runde": 9,
+  "bild": 15,
+  "name": "UI_Hintergrund_Zahnrad-Rapportkachelbar_01_512x512",
+  "titel": "UI_Hintergrund_Zahnrad-Rapportkachelbar_01_512x512",
+  "mass": "512x512 px",
+  "bereich": "20_HINTERGRUENDE_TEXTUREN"
+ },
+ {
+  "nr": 176,
+  "runde": 9,
+  "bild": 16,
+  "name": "UI_Hintergrund_Nieten-Plattekachelbar_01_256x256",
+  "titel": "UI_Hintergrund_Nieten-Plattekachelbar_01_256x256",
+  "mass": "256x256 px",
+  "bereich": "20_HINTERGRUENDE_TEXTUREN"
+ },
+ {
+  "nr": 177,
+  "runde": 9,
+  "bild": 17,
+  "name": "UI_Hintergrund_Papierkachelbar_01_512x512",
+  "titel": "UI_Hintergrund_Papierkachelbar_01_512x512",
+  "mass": "512x512 px",
+  "bereich": "20_HINTERGRUENDE_TEXTUREN"
+ },
+ {
+  "nr": 178,
+  "runde": 9,
+  "bild": 18,
+  "name": "UI_Hintergrund_Stoffkachelbar_01_256x256",
+  "titel": "UI_Hintergrund_Stoffkachelbar_01_256x256",
+  "mass": "256x256 px",
+  "bereich": "20_HINTERGRUENDE_TEXTUREN"
+ },
+ {
+  "nr": 179,
+  "runde": 9,
+  "bild": 19,
+  "name": "UI_Hintergrund_Holzbrettkachelbar_01_512x512",
+  "titel": "UI_Hintergrund_Holzbrettkachelbar_01_512x512",
+  "mass": "512x512 px",
+  "bereich": "20_HINTERGRUENDE_TEXTUREN"
+ },
+ {
+  "nr": 180,
+  "runde": 9,
+  "bild": 20,
+  "name": "UI_Hintergrund_Wasserwellenkachelbar_01_512x512",
+  "titel": "UI_Hintergrund_Wasserwellenkachelbar_01_512x512",
+  "mass": "512x512 px",
+  "bereich": "20_HINTERGRUENDE_TEXTUREN"
+ },
+ {
+  "nr": 181,
+  "runde": 10,
+  "bild": 1,
+  "name": "UI_Hintergrund_Funkenkachelbar_01_512x512",
+  "titel": "UI_Hintergrund_Funkenkachelbar_01_512x512",
+  "mass": "512x512 px",
+  "bereich": "20_HINTERGRUENDE_TEXTUREN"
+ },
+ {
+  "nr": 182,
+  "runde": 10,
+  "bild": 2,
+  "name": "UI_Hintergrund_Sunburstkachelbar_01_1024x1024",
+  "titel": "UI_Hintergrund_Sunburstkachelbar_01_1024x1024",
+  "mass": "1024x1024 px",
+  "bereich": "20_HINTERGRUENDE_TEXTUREN"
+ },
+ {
+  "nr": 183,
+  "runde": 10,
+  "bild": 3,
+  "name": "UI_Hintergrund_Fenster-HintergrundHafen_01_1024x640",
+  "titel": "UI_Hintergrund_Fenster-HintergrundHafen_01_1024x640",
+  "mass": "1024x640 px",
+  "bereich": "20_HINTERGRUENDE_TEXTUREN"
+ },
+ {
+  "nr": 184,
+  "runde": 10,
+  "bild": 4,
+  "name": "UI_Hintergrund_Fenster-HintergrundWueste_01_1024x640",
+  "titel": "UI_Hintergrund_Fenster-HintergrundWueste_01_1024x640",
+  "mass": "1024x640 px",
+  "bereich": "20_HINTERGRUENDE_TEXTUREN"
+ },
+ {
+  "nr": 185,
+  "runde": 10,
+  "bild": 5,
+  "name": "UI_Hintergrund_Fenster-HintergrundMoor_01_1024x640",
+  "titel": "UI_Hintergrund_Fenster-HintergrundMoor_01_1024x640",
+  "mass": "1024x640 px",
+  "bereich": "20_HINTERGRUENDE_TEXTUREN"
+ },
+ {
+  "nr": 186,
+  "runde": 10,
+  "bild": 6,
+  "name": "UI_Hintergrund_Fenster-HintergrundEis_01_1024x640",
+  "titel": "UI_Hintergrund_Fenster-HintergrundEis_01_1024x640",
+  "mass": "1024x640 px",
+  "bereich": "20_HINTERGRUENDE_TEXTUREN"
+ },
+ {
+  "nr": 187,
+  "runde": 10,
+  "bild": 7,
+  "name": "UI_Hintergrund_Fenster-HintergrundMagma_01_1024x640",
+  "titel": "UI_Hintergrund_Fenster-HintergrundMagma_01_1024x640",
+  "mass": "1024x640 px",
+  "bereich": "20_HINTERGRUENDE_TEXTUREN"
+ },
+ {
+  "nr": 188,
+  "runde": 10,
+  "bild": 8,
+  "name": "UI_Hintergrund_Fenster-HintergrundHimmel_01_1024x640",
+  "titel": "UI_Hintergrund_Fenster-HintergrundHimmel_01_1024x640",
+  "mass": "1024x640 px",
+  "bereich": "20_HINTERGRUENDE_TEXTUREN"
+ },
+ {
+  "nr": 189,
+  "runde": 10,
+  "bild": 9,
+  "name": "UI_Hintergrund_Fenster-HintergrundWrack_01_1024x640",
+  "titel": "UI_Hintergrund_Fenster-HintergrundWrack_01_1024x640",
+  "mass": "1024x640 px",
+  "bereich": "20_HINTERGRUENDE_TEXTUREN"
+ },
+ {
+  "nr": 190,
+  "runde": 10,
+  "bild": 10,
+  "name": "UI_Hintergrund_Menue-Hintergrund_01_1024x576",
+  "titel": "UI_Hintergrund_Menue-Hintergrund_01_1024x576",
+  "mass": "1024x576 px",
+  "bereich": "20_HINTERGRUENDE_TEXTUREN"
+ },
+ {
+  "nr": 191,
+  "runde": 10,
+  "bild": 11,
+  "name": "UI_Hintergrund_Ladebildschirm1_01_1024x576",
+  "titel": "UI_Hintergrund_Ladebildschirm1_01_1024x576",
+  "mass": "1024x576 px",
+  "bereich": "20_HINTERGRUENDE_TEXTUREN"
+ },
+ {
+  "nr": 192,
+  "runde": 10,
+  "bild": 12,
+  "name": "UI_Hintergrund_Ladebildschirm2_01_1024x576",
+  "titel": "UI_Hintergrund_Ladebildschirm2_01_1024x576",
+  "mass": "1024x576 px",
+  "bereich": "20_HINTERGRUENDE_TEXTUREN"
+ },
+ {
+  "nr": 193,
+  "runde": 10,
+  "bild": 13,
+  "name": "UI_Hintergrund_Ladebildschirm3_01_1024x576",
+  "titel": "UI_Hintergrund_Ladebildschirm3_01_1024x576",
+  "mass": "1024x576 px",
+  "bereich": "20_HINTERGRUENDE_TEXTUREN"
+ },
+ {
+  "nr": 194,
+  "runde": 10,
+  "bild": 14,
+  "name": "UI_Hintergrund_Boss-Intro-Hintergrund_01_1024x576",
+  "titel": "UI_Hintergrund_Boss-Intro-Hintergrund_01_1024x576",
+  "mass": "1024x576 px",
+  "bereich": "20_HINTERGRUENDE_TEXTUREN"
+ },
+ {
+  "nr": 195,
+  "runde": 10,
+  "bild": 15,
+  "name": "UI_Hintergrund_Sieg-Hintergrund_01_1024x576",
+  "titel": "UI_Hintergrund_Sieg-Hintergrund_01_1024x576",
+  "mass": "1024x576 px",
+  "bereich": "20_HINTERGRUENDE_TEXTUREN"
+ },
+ {
+  "nr": 196,
+  "runde": 10,
+  "bild": 16,
+  "name": "UI_Thumb_Spielicon_01_512x512",
+  "titel": "UI_Thumb_Spielicon_01_512x512",
+  "mass": "512x512 px",
+  "bereich": "22_THUMBNAIL_UND_SPIELICON"
+ },
+ {
+  "nr": 197,
+  "runde": 10,
+  "bild": 17,
+  "name": "UI_Thumb_ThumbnailA_01_1920x1080",
+  "titel": "UI_Thumb_ThumbnailA_01_1920x1080",
+  "mass": "1920x1080 px",
+  "bereich": "22_THUMBNAIL_UND_SPIELICON"
+ },
+ {
+  "nr": 198,
+  "runde": 10,
+  "bild": 18,
+  "name": "UI_Thumb_ThumbnailB_01_1920x1080",
+  "titel": "UI_Thumb_ThumbnailB_01_1920x1080",
+  "mass": "1920x1080 px",
+  "bereich": "22_THUMBNAIL_UND_SPIELICON"
+ },
+ {
+  "nr": 199,
+  "runde": 10,
+  "bild": 19,
+  "name": "UI_Thumb_ThumbnailC_01_1920x1080",
+  "titel": "UI_Thumb_ThumbnailC_01_1920x1080",
+  "mass": "1920x1080 px",
+  "bereich": "22_THUMBNAIL_UND_SPIELICON"
+ }
+]

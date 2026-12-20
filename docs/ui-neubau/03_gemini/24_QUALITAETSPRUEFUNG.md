@@ -1,7 +1,7 @@
 # 24 Qualitätsprüfung
 ## Checkliste je Bild (alle Ja?)
 - [ ] Maße stimmen mit der Angabe überein?
-- [ ] Hintergrund wirklich transparent (kein Schachbrett, kein weißer Rand)?
+- [ ] Hintergrund wirklich einfarbig pink (#FF00FF), ohne Muster?
 - [ ] Keine Textreste, keine Buchstaben im Bild (außer verlangt)?
 - [ ] Kontur gleich dick wie im Stilblatt?
 - [ ] Nur Farben aus der Palette?

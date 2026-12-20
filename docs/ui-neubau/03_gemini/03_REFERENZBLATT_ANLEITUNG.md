@@ -15,7 +15,7 @@ Hinweis: Das sind Studienbilder fremder Hersteller. Sie dienen nur als Qualität
 ## Ablauf Stilblatt
 1. **Stilblatt erzeugen:** Master-Prompt (01) senden, dann diesen Prompt:
 ```
-Create one style sheet, 2048x1024 px, transparent background, showing in two rows exactly: row 1 = a medium window frame with title band, a close button, a primary green button, a secondary cyan button, a violet premium button, a red danger button; row 2 = a gear icon, a coin icon, a gem icon, a crate icon, a bolt icon, a key icon, a progress bar half full, a rarity card frame. All pieces equal weight, same outline, same light. No text.
+Create one style sheet, 2048x1024 px, perfectly flat solid #FF00FF background, showing in two rows exactly: row 1 = a medium window frame with title band, a close button, a primary green button, a secondary cyan button, a violet premium button, a red danger button; row 2 = a gear icon, a coin icon, a gem icon, a crate icon, a bolt icon, a key icon, a progress bar half full, a rarity card frame. All pieces equal weight, same outline, same light. No text.
 ```
 2. **Von Dir abnehmen lassen:** Du sagst "ok" oder was falsch ist (zu dünn, zu dunkel ...). Bis zu 3 Runden.
 3. **Als Anker mitgeben:** Das abgenommene Stilblatt als `04_ergebnisse/00_stilblatt/UI_Stil_Stilblatt_01_2048.png` speichern und bei jedem neuen Chat zusätzlich hochladen.
