@@ -1,0 +1,57 @@
+# Ordnet Gemini-Bilder aus 04_ergebnisse/eingang nach Speicherzeit dem Manifest zu, entfernt Magenta,
+# schneidet zu, teilt gestapelte Knopf-Zustaende und legt PNGs in 05_fertig/<bereich>/.
+# Aufruf: python3 -X utf8 tools/ui_eingang_verarbeiten.py <Runde-Nr> [Anzahl]
+import sys, os, glob, json, shutil
+import numpy as np
+from PIL import Image
+runde = int(sys.argv[1])
+EIN = "docs/ui-neubau/04_ergebnisse/eingang/"
+ROH = f"docs/ui-neubau/04_ergebnisse/roh/RUNDE_{runde:02d}/"
+FERTIG = "docs/ui-neubau/05_fertig/"
+man = [m for m in json.load(open("docs/ui-neubau/GEMINI/manifest.json", encoding="utf-8")) if m["runde"] == runde]
+dateien = sorted([f for f in glob.glob(EIN + "*") if f.lower().endswith((".jpg", ".jpeg", ".png"))], key=os.path.getmtime)
+n = int(sys.argv[2]) if len(sys.argv) > 2 else len(dateien)
+dateien = dateien[:n]
+os.makedirs(ROH, exist_ok=True)
+ZUST = ["Normal", "Hover", "Gedrueckt", "Gesperrt", "Aktiv"]
+
+def key_out(im):
+    a = np.array(im.convert("RGB")).astype(float)
+    d = np.sqrt(((a - np.array([255.0, 0, 255.0])) ** 2).sum(axis=2))
+    alpha = np.clip((d - 70.0) / 90.0, 0, 1)
+    out = a.copy()
+    e = (alpha > 0) & (alpha < 1)
+    out[e, 0] = np.minimum(out[e, 0], (out[e, 1] + out[e, 2]) / 2 + 20)
+    return Image.fromarray(np.dstack([out, alpha * 255]).astype(np.uint8), "RGBA")
+
+def trim(im, pad=4):
+    bb = im.getchannel("A").point(lambda v: 255 if v > 24 else 0).getbbox()
+    if not bb: return im
+    x0, y0, x1, y1 = bb
+    return im.crop((max(0, x0 - pad), max(0, y0 - pad), min(im.width, x1 + pad), min(im.height, y1 + pad)))
+
+def split_rows(im, k):
+    a = np.array(im.getchannel("A")) > 24
+    rows = a.any(axis=1)
+    runs, s = [], None
+    for y, v in enumerate(rows):
+        if v and s is None: s = y
+        if not v and s is not None: runs.append((s, y)); s = None
+    if s is not None: runs.append((s, len(rows)))
+    return [im.crop((0, y0, im.width, y1)) for y0, y1 in runs] if len(runs) == k else None
+
+bericht = []
+for it, f in zip(man, dateien):
+    shutil.copy2(f, ROH + os.path.basename(f))
+    im = trim(key_out(Image.open(f)))
+    ordner = FERTIG + it["bereich"] + "/"
+    os.makedirs(ordner, exist_ok=True)
+    teile = split_rows(im, 5) if "5Zustaende" in it["name"] else None
+    if teile:
+        for z, t in zip(ZUST, teile):
+            trim(t, 2).save(ordner + it["name"].replace("5Zustaende", z) + ".png")
+        bericht.append(f"{it['nr']:03d} {it['name']}: 5 Zustaende")
+    else:
+        im.save(ordner + it["name"] + ".png")
+        bericht.append(f"{it['nr']:03d} {it['name']}: 1 Bild {im.size}" + (" (Zustaende NICHT geteilt)" if "5Zustaende" in it["name"] else ""))
+print("\n".join(bericht))
