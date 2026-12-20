@@ -9,6 +9,11 @@ EIN = "docs/ui-neubau/04_ergebnisse/eingang/"
 ROH = f"docs/ui-neubau/04_ergebnisse/roh/RUNDE_{runde:02d}/"
 FERTIG = "docs/ui-neubau/05_fertig/"
 man = [m for m in json.load(open("docs/ui-neubau/GEMINI/manifest.json", encoding="utf-8")) if m["runde"] == runde]
+# fehlt ein Bild: ohne=79 ueberspringt Manifest-Nr 79 (mehrere mit Komma)
+for arg in sys.argv[2:]:
+    if arg.startswith("ohne="):
+        weg = {int(x) for x in arg[5:].split(",")}
+        man = [m for m in man if m["nr"] not in weg]
 dateien = sorted([f for f in glob.glob(EIN + "*") if f.lower().endswith((".jpg", ".jpeg", ".png"))], key=os.path.getmtime)
 schon = {os.path.basename(p) for p in glob.glob("docs/ui-neubau/04_ergebnisse/roh/*/*")}
 dateien = [d for d in dateien if os.path.basename(d) not in schon]
@@ -20,9 +25,14 @@ os.makedirs(ROH, exist_ok=True)
 ZUST = ["Normal", "Hover", "Gedrueckt", "Gesperrt", "Aktiv"]
 
 def key_out(im):
+    # Magenta-Hintergrund entfernen. Violett liegt nahe an Magenta: nur nahe am echten Hintergrund
+    # (oder an seinem Rand) darf es durchsichtig werden, sonst wird Violett im Inneren glasig.
+    from scipy import ndimage as ndi
     a = np.array(im.convert("RGB")).astype(float)
     d = np.sqrt(((a - np.array([255.0, 0, 255.0])) ** 2).sum(axis=2))
-    alpha = np.clip((d - 70.0) / 90.0, 0, 1)
+    ramp = np.clip((d - 70.0) / 90.0, 0, 1)
+    kern = ndi.binary_dilation(d < 90, iterations=3)
+    alpha = np.where(kern | (d < 90), ramp, 1.0)
     out = a.copy()
     e = (alpha > 0) & (alpha < 1)
     out[e, 0] = np.minimum(out[e, 0], (out[e, 1] + out[e, 2]) / 2 + 20)
@@ -47,14 +57,18 @@ def split_rows(im, k):
 # Spielgroesse: laengste Kante je Bereich (Handy-Speicher). Originale bleiben in roh/.
 MAXDIM = {"11_KNOEPFE": 256, "10_RAHMEN_UND_FENSTER": 512, "12_KARTEN_SLOTS": 256, "13_LEISTEN_ZAEHLER": 512,
           "21_LOGO_UND_SCHRIFTZUEGE": 512, "23_EFFEKT_SPRITES": 768, "20_HINTERGRUENDE_TEXTUREN": 1024, "22_THUMBNAIL_UND_SPIELICON": 1920}
-def klein(im, bereich):
+import re
+def klein(im, bereich, ziel=None):
     m = MAXDIM.get(bereich, 128 if bereich.startswith(("14_", "15_", "16_", "17_", "18_", "19_")) else 256)
+    if ziel:  # Zielgroesse steht im Namen (..._512x160): die laengste Kante ist die Spielgroesse
+        m = max(ziel)
     if max(im.size) > m:
         s = m / max(im.size)
         im = im.resize((max(1, round(im.width * s)), max(1, round(im.height * s))), Image.LANCZOS)
     return im
 def sichern(im, pfad, bereich):
-    klein(im, bereich).save(pfad, optimize=True)
+    z = re.search(r"_(\d+)x(\d+)$", os.path.basename(pfad)[:-4])
+    klein(im, bereich, (int(z.group(1)), int(z.group(2))) if z else None).save(pfad, optimize=True)
 
 bericht = []
 for it, f in zip(man, dateien):

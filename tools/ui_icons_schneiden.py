@@ -37,6 +37,20 @@ for sheet in sorted(glob.glob("docs/ui-neubau/04_ergebnisse/blaetter/UI_Icons_*_
         geordnet = finde(it)
         if len(geordnet) == len(namen): break
     ok = len(geordnet) == len(namen)
+    if not ok:
+        # Rasterweg: Blatt ist 5 Spalten breit; Teile werden der Zelle ihres Mittelpunkts zugeordnet und vereint
+        cols, rows = 5, -(-len(namen) // 5)
+        cw, ch = im.width / cols, im.height / max(rows, round(im.height / (im.width / cols)))
+        zellen = {}
+        for bx in finde(2):
+            cx, cy = (bx[1] + bx[3]) / 2, (bx[0] + bx[2]) / 2
+            k = (int(cy // ch), min(cols - 1, int(cx // cw)))
+            o = zellen.get(k)
+            zellen[k] = bx if o is None else (min(o[0], bx[0]), min(o[1], bx[1]), max(o[2], bx[2]), max(o[3], bx[3]))
+        alle = [zellen[k] for k in sorted(zellen)]
+        if len(alle) == len(namen):
+            geordnet, ok = alle, True
+            bericht.append(f"{base}: Rasterweg benutzt")
     bericht.append(f"{base}: gefunden {len(geordnet)}, erwartet {len(namen)} {'OK' if ok else 'ABWEICHUNG'}")
     if not ok: continue
     ziel = FERTIG + f"{nr}_einzeln/"
