@@ -1,6 +1,6 @@
 # Runde 17 (Zwischenstand) - Oberflaeche
 
-**NICHT ERFUELLT.** Neue Maengel 22 von 60 - behoben (B) 15 von 30 - davon schwer 4 - grosses Wow/Neubau: nur die Karte neu angeordnet - Bereiche 1 (Oberflaeche) von 5 - Kataloge 0 von 6 - Ideen 5 - neue Aufgaben 22 von 50.
+**NICHT ERFUELLT.** Neue Maengel 24 von 60 - behoben (B) 18 von 30 - davon schwer 5 - grosses Wow/Neubau: nur die Karte neu angeordnet - Bereiche 1 (Oberflaeche) von 5 - Kataloge 0 von 6 - Ideen 5 - neue Aufgaben 24 von 50.
 
 ## Ablauf
 - Neuling / Alter Spieler: nicht gespielt (kein frisches Profil in dieser Runde).
@@ -23,3 +23,6 @@ M-0402 bis M-0406 und M-0411/M-0412 behoben. Alter Verdacht (CODE ueberlappt Sch
 
 ## Dritter Teil
 Roll-Hinweis (M-0407), Arena-Warnung (M-0414), Muenzen (M-0410, ungeprueft). Drohnen, Tausch, Pass per Test-Oeffnung gesehen (C).
+
+## Vierter Teil
+M-0408, M-0416, M-0417 behoben (B). Karte: untere Flaeche bleibt fuer den Reise-Knopf.

@@ -135,18 +135,8 @@ function QuestWindow.create(parent: Instance)
 	ShopIcons.draw(huntHead, "GoldScrew", -2)
 	WindowKit.label(huntCard, "Versteckte Goldschrauben", 24, 66, 28)
 	local huntProgress = WindowKit.label(huntCard, "", 24, 96, 28)
-	WindowKit.label(
-		huntCard,
-		string.format(
-			"$%s je Fund, $%s für alle",
-			WindowKit.money(GoldScrews.REWARD),
-			WindowKit.money(GoldScrews.ALL_REWARD)
-		),
-		22,
-		126,
-		24
-	).TextColor3 =
-		UiTheme.COLORS.ACCENT_SUCCESS
+	local huntReward = WindowKit.label(huntCard, "", 22, 126, 24)
+	huntReward.TextColor3 = UiTheme.COLORS.ACCENT_SUCCESS
 	local huntTrack = WindowKit.box(huntCard, UiTheme.COLORS.BG_VOID)
 	huntTrack.Position = UDim2.fromOffset(12, 154)
 	huntTrack.Size = UDim2.new(1, -24, 0, 12)
@@ -186,6 +176,12 @@ function QuestWindow.create(parent: Instance)
 
 	local latest: Remotes.PlayerStatePayload? = nil
 	local function render(): ()
+		-- erst hier: beim Bauen steht die gewaehlte Sprache noch nicht fest
+		huntReward.Text = string.format(
+			"$%s je Fund, $%s für alle",
+			WindowKit.money(GoldScrews.REWARD),
+			WindowKit.money(GoldScrews.ALL_REWARD)
+		)
 		local daysLeft = 7 - (math.floor(os.time() / 86400) + 3) % 7
 		weekLeft.Text = if daysLeft == 1
 			then "Endet heute"

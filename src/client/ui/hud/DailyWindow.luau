@@ -46,8 +46,8 @@ function DailyWindow.create(parent: Instance)
 		local column = (day - 1) % 4
 		local row = (day - 1) // 4
 		local card = WindowKit.box(body, UiTheme.COLORS.BG_CARD)
-		card.Position = UDim2.new(column * 0.25, if row == 0 then 4 else 84, 0, 4 + row * 104)
-		card.Size = UDim2.new(0.25, -8, 0, 96)
+		card.Position = UDim2.new(column * 0.25, if row == 0 then 4 else 84, 0, 4 + row * 116)
+		card.Size = UDim2.new(0.25, -8, 0, 110)
 		WindowKit.outline(card)
 		WindowKit.label(card, "Tag " .. tostring(day), 17, 2, 18)
 		-- Bild zur Belohnung: eine Muenze, ein Stapel oder ein Stern fuer den Kern
@@ -55,15 +55,20 @@ function DailyWindow.create(parent: Instance)
 			then "GiftCore"
 			elseif def.amount >= 600 then "GiftCoins"
 			else "GiftCoin"
-		ShopIcons.draw(card, icon, 20)
+		ShopIcons.draw(card, icon, 22)
 		local picture = card:FindFirstChild("Icon")
 		if picture then
 			local shrink = Instance.new("UIScale")
-			shrink.Scale = 0.65
+			shrink.Scale = 0.8
 			shrink.Parent = picture
 		end
-		WindowKit.label(card, _reward(def), 22, 56, 22).TextStrokeTransparency = 0.2
-		cards[day] = { card = card, state = WindowKit.label(card, "", 15, 77, 18) }
+		local reward = WindowKit.label(card, "", 22, 68, 22)
+		reward.TextStrokeTransparency = 0.2
+		cards[day] = {
+			card = card,
+			reward = reward,
+			state = WindowKit.label(card, "", 15, 90, 18),
+		}
 	end
 
 	local claim = WindowKit.button(body, "", UiTheme.COLORS.ACCENT_SUCCESS)
@@ -87,6 +92,8 @@ function DailyWindow.create(parent: Instance)
 			local today = canClaim and day == nextDay
 			local taken = if canClaim then day < nextDay else day <= streak
 			local core = DailyRewardConfig.DAYS[day].kind == "Core"
+			-- erst hier: beim Bauen steht die gewaehlte Sprache noch nicht fest
+			entry.reward.Text = _reward(DailyRewardConfig.DAYS[day])
 			entry.state.Text = if today
 				then "HEUTE"
 				elseif taken then "OK"
@@ -95,7 +102,7 @@ function DailyWindow.create(parent: Instance)
 			-- "OK" gross an die Stelle der Muenze, damit man Geholtes sofort sieht
 			entry.state.TextSize = if taken then 30 else 15
 			entry.state.Position =
-				UDim2.new(entry.state.Position.X, UDim.new(0, if taken then 20 else 77))
+				UDim2.new(entry.state.Position.X, UDim.new(0, if taken then 26 else 90))
 			entry.state.Size = UDim2.new(entry.state.Size.X, UDim.new(0, if taken then 34 else 18))
 			local picture = entry.card:FindFirstChild("Icon") :: Frame?
 			if picture then

@@ -123,6 +123,19 @@ local function _icon(card: Instance, entry: Entry, has: boolean): ()
 		block.Parent = holder
 		Instance.new("UICorner", block).CornerRadius = UDim.new(piece[5], 0)
 	end
+	-- acht Fangarme haben dieselbe Form: die Nummer unterscheidet sie
+	local arm = string.match(entry.key, "^KrakeArm(%d)[AB]$")
+	if arm then
+		local badge = WindowKit.box(holder, UiTheme.COLORS.BG_PANEL)
+		badge.Position = UDim2.new(1, -8, 0, -2)
+		badge.Size = UDim2.fromOffset(22, 22)
+		badge.ZIndex = 46
+		WindowKit.outline(badge)
+		local number = WindowKit.label(badge, arm, 16, 0, 22)
+		number.Position = UDim2.fromOffset(0, 0)
+		number.Size = UDim2.fromScale(1, 1)
+		number.ZIndex = 47
+	end
 	if not has then
 		local mark = WindowKit.label(holder, "?", 26, 0, 46)
 		mark.ZIndex = 45

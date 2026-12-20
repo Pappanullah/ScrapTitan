@@ -28,7 +28,8 @@ function ZoneMapWindow.create(parent: Instance, api: Api): Handle
 		UDim2.fromOffset(UiTheme.phoneSize(820, 560), UiTheme.phoneSize(500, 330))
 	)
 	local body = shell.body
-	local bottomH = UiTheme.phoneSize(90, 76)
+	-- unten steht nur eine Zeile und der Reise-Knopf: den Rest bekommen die Inseln
+	local bottomH = UiTheme.phoneSize(64, 58)
 
 	local mapFrame = WindowKit.box(body, Color3.fromRGB(22, 70, 120))
 	mapFrame.Name = "Map"
