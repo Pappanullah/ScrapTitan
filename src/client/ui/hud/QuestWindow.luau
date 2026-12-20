@@ -55,10 +55,9 @@ function QuestWindow.create(parent: Instance)
 	for index, questId in ipairs(GadgetConfig.QUEST_ORDER) do
 		local def = GadgetConfig.QUESTS[questId]
 		local text = TEXTS[questId] or def.displayName
-		local card = WindowKit.box(questPage, UiTheme.COLORS.BG_CARD)
+		local card = WindowKit.card(questPage, "Karte_ShopAngebotNormal")
 		card.Position = UDim2.new((index - 1) / 3, 4, 0, 0)
 		card.Size = UDim2.new(1 / 3, -8, 1, -4)
-		WindowKit.outline(card)
 		local head = WindowKit.box(card, COLORS[index] or UiTheme.COLORS.ACCENT_SUCCESS)
 		head.Position = UDim2.fromOffset(8, 8)
 		head.Size = UDim2.new(1, -16, 0, 52)
@@ -75,8 +74,9 @@ function QuestWindow.create(parent: Instance)
 		fill.ZIndex = track.ZIndex + 1
 		local button = WindowKit.button(card, "", UiTheme.COLORS.BG_ELEVATED)
 		-- 56: am flachen Handy bleiben davon noch 48 fuer den Daumen
-		button.Position = UDim2.new(0, 8, 1, UiTheme.phoneSize(-60, -56))
-		button.Size = UDim2.new(1, -16, 0, UiTheme.phoneSize(56, 52))
+		-- der Kartenrand des Bildes frisst unten ca. 10 px: Knopf sitzt darueber
+		button.Position = UDim2.new(0, 8, 1, UiTheme.phoneSize(-68, -62))
+		button.Size = UDim2.new(1, -16, 0, UiTheme.phoneSize(52, 48))
 		button.Activated:Connect(function()
 			Remotes.get("ClaimQuest"):FireServer(questId)
 		end)
