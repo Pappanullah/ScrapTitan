@@ -11,7 +11,6 @@ local FeatureFlags = require(Config:WaitForChild("FeatureFlags"))
 local AsphaltPbrAssets = require(Config:WaitForChild("AsphaltPbrAssets"))
 local Daten = require(script.Parent:WaitForChild("UiKitDaten"))
 local UiTheme = require(script.Parent:WaitForChild("UiTheme"))
-local WindowKit = require(script.Parent:WaitForChild("hud"):WaitForChild("WindowKit"))
 local ShopIcons = require(script.Parent:WaitForChild("hud"):WaitForChild("ShopIcons"))
 
 local UiKit = {}
@@ -33,6 +32,33 @@ for full in pairs(Daten) do
 		_short["Icon_" .. icon] = full
 	end
 end
+
+-- gezeichnetes Symbol (ShopIcons-Kennung) -> Bild
+local ICON_FOR = {
+	CutterPower = "CutterStufe5",
+	CarryCapacity = "RucksackStufe2",
+	WalkSpeed = "Stiefel",
+	MagnetRadius = "Magnet",
+	Scav_CutSpeed = "Saege",
+	Scav_CritChance = "Kritisch",
+	Scav_MutationLuck = "Glueck",
+	Map = "Karte",
+	Trophy = "Pokal",
+	GoldScrew = "Goldschraube",
+	Index = "IndexBuch",
+	Quests = "Aufgabenliste",
+	Daily = "Geschenk",
+	Style = "Skin",
+	Skills = "UpgradePfeil",
+	Invite = "Einladung",
+	Drone = "Drohne",
+	Shop = "GeldBuendel",
+	Gear = "Einstellungen",
+	More = "Menue",
+	GiftCoin = "Muenze",
+	GiftCoins = "GeldBuendel",
+	GiftCore = "TitanKern",
+}
 
 function UiKit.enabled(): boolean
 	return FeatureFlags.UI_BILDER or _forceOn
@@ -102,10 +128,12 @@ end
 
 -- Knopf --------------------------------------------------------------------------------------------
 
--- Farbe des Fallbacks -> Knopfart der Bilder
-function UiKit.kindForColor(color: Color3): string
+-- Farbe -> Knopfart der Bilder; nil = kein Bild dafuer, es bleibt der gezeichnete Knopf
+function UiKit.kindForColor(color: Color3): string?
 	local C = UiTheme.COLORS
-	if color == C.ACCENT_CYAN then
+	if color == C.ACCENT_SUCCESS then
+		return "PrimaerGruen"
+	elseif color == C.ACCENT_CYAN then
 		return "SekundaerCyan"
 	elseif color == C.ACCENT_DANGER then
 		return "GefahrRot"
@@ -116,19 +144,22 @@ function UiKit.kindForColor(color: Color3): string
 	elseif color == C.ACCENT_AMBER then
 		return "Pille"
 	end
-	return "PrimaerGruen"
+	return nil
 end
 
--- kind: PrimaerGruen, SekundaerCyan, GefahrRot, PremiumViolett, Entsperren, Pille, Rund, TabAktiv, TabInaktiv ...
-function UiKit.button(
+local MIRROR =
+	{ "Text", "TextSize", "TextColor3", "TextStrokeTransparency", "TextStrokeColor3", "Font" }
+
+-- Knopf mit Bild, oder nil (dann zeichnet WindowKit). Die Schrift liegt als Kind-Beschriftung ueber dem Bild
+-- (im Sibling-Modus verdeckt ein Kind sonst den Text des Knopfes); button.Text bleibt die Wahrheit.
+function UiKit.skinButton(
 	parent: Instance,
 	text: string,
 	kind: string,
-	fallbackColor: Color3
-): TextButton
-	local normal = UiKit.image("Knopf_" .. kind .. "_Normal")
-	if not normal then
-		return WindowKit.button(parent, text, fallbackColor)
+	muted: boolean?
+): TextButton?
+	if not UiKit.image("Knopf_" .. kind .. "_Normal") then
+		return nil
 	end
 	local button = Instance.new("TextButton")
 	button.AutoButtonColor = false
@@ -139,17 +170,40 @@ function UiKit.button(
 	button.TextWrapped = true
 	button.TextColor3 = UiTheme.COLORS.TEXT_MAIN
 	button.TextStrokeTransparency = 0.2
-	button.ZIndex = 36
+	button.ZIndex = 35
 	button.Parent = parent
 	local skin = _newImage(button, "Knopf_" .. kind .. "_Normal") :: ImageLabel
+	skin.ZIndex = 35
+	local label = Instance.new("TextLabel")
+	label.Name = "Label"
+	label.BackgroundTransparency = 1
+	label.Size = UDim2.fromScale(1, 1)
+	label.ZIndex = 36
+	label.TextWrapped = true
+	label.Parent = button
+	local function sync(property: string): ()
+		(label :: any)[property] = (button :: any)[property]
+	end
+	for _, property in MIRROR do
+		sync(property)
+		button:GetPropertyChangedSignal(property):Connect(function()
+			sync(property)
+		end)
+	end
+	button.TextTransparency = 1
 
+	local isMuted = muted == true
 	local function show(state: string): ()
 		-- fehlender Zustand: beim Normal bleiben (kein Loch)
-		_paint(skin, "Knopf_" .. kind .. "_" .. state)
+		local current = button:GetAttribute("SkinKind")
+		local art = if typeof(current) == "string" then current else kind
+		if not _paint(skin, "Knopf_" .. art .. "_" .. state) then
+			_paint(skin, "Knopf_" .. art .. "_Normal")
+		end
 	end
 	local hovering, pressing = false, false
 	local function refresh(): ()
-		if not button.Interactable then
+		if not button.Interactable or isMuted then
 			show("Gesperrt")
 		elseif pressing then
 			show("Gedrueckt")
@@ -176,15 +230,42 @@ function UiKit.button(
 		refresh()
 	end)
 	button:GetPropertyChangedSignal("Interactable"):Connect(refresh)
+	-- Fenster zeigen Zustaende ueber BackgroundColor3 (Farbe = bereit, Elevated = nicht bereit; bei Reitern: gewaehlt)
+	button:GetPropertyChangedSignal("BackgroundColor3"):Connect(function()
+		local color = button.BackgroundColor3
+		if kind == "TabInaktiv" then
+			button:SetAttribute(
+				"SkinKind",
+				if color == UiTheme.COLORS.BG_ELEVATED then "TabInaktiv" else "TabAktiv"
+			)
+			isMuted = false
+		else
+			local k = UiKit.kindForColor(color)
+			if k then
+				button:SetAttribute("SkinKind", k)
+				isMuted = false
+			else
+				isMuted = true
+			end
+		end
+		refresh()
+	end)
 	UiTheme.addButtonJuice(button)
 	return button
 end
 
--- Aktiv-Zustand (zum Beispiel der gewaehlte Reiter)
-function UiKit.setActive(button: TextButton, kind: string, active: boolean): ()
+-- Reiter: gewaehlt = Aktiv-Bild der einen Knopfart, sonst Normal-Bild der anderen
+function UiKit.setActive(
+	button: TextButton,
+	activeKind: string,
+	idleKind: string,
+	active: boolean
+): ()
 	local skin = button:FindFirstChild("Skin")
 	if skin and skin:IsA("ImageLabel") then
-		_paint(skin, "Knopf_" .. kind .. "_" .. (if active then "Aktiv" else "Normal"))
+		local art = if active then activeKind else idleKind
+		button:SetAttribute("SkinKind", art)
+		_paint(skin, "Knopf_" .. art .. "_Normal")
 	end
 end
 
@@ -192,17 +273,21 @@ end
 
 -- name: Kurzname aus 12_KARTEN_SLOTS, zum Beispiel "Karte_ShopAngebotNormal"
 function UiKit.card(parent: Instance, name: string, fallbackColor: Color3): Frame
-	local holder = WindowKit.box(parent, fallbackColor)
+	local holder = Instance.new("Frame")
+	holder.BorderSizePixel = 0
+	holder.ZIndex = 34
+	holder.Parent = parent
 	local skin = _newImage(holder, name)
 	if skin then
 		holder.BackgroundTransparency = 1
-		for _, child in holder:GetChildren() do
-			if child:IsA("UICorner") then
-				child:Destroy()
-			end
-		end
 	else
-		WindowKit.outline(holder)
+		holder.BackgroundColor3 = fallbackColor
+		Instance.new("UICorner", holder).CornerRadius = UDim.new(0, 14)
+		local stroke = Instance.new("UIStroke")
+		stroke.Thickness = 3
+		stroke.Color = UiTheme.COLORS.OUTLINE
+		stroke.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+		stroke.Parent = holder
 	end
 	return holder
 end
@@ -303,5 +388,39 @@ function UiKit.bar(parent: Instance, fill: string, fallbackColor: Color3): Bar
 		end,
 	}
 end
+
+-- nur die haeufigsten Knopf-Bilder vorladen (sonst poppen sie beim ersten Oeffnen auf); der Rest laedt bei Bedarf
+task.defer(function()
+	if not FeatureFlags.UI_BILDER then
+		return
+	end
+	local list: { string } = {}
+	for _, kind in
+		{
+			"PrimaerGruen",
+			"SekundaerCyan",
+			"GefahrRot",
+			"TabAktiv",
+			"TabInaktiv",
+			"PremiumViolett",
+			"Pille",
+		}
+	do
+		for _, state in { "Normal", "Gedrueckt", "Gesperrt" } do
+			local id = _images["UI_Knopf_" .. kind .. "_" .. state]
+			if id then
+				table.insert(list, id)
+			end
+		end
+	end
+	pcall(function()
+		game:GetService("ContentProvider"):PreloadAsync(list)
+	end)
+end)
+
+ShopIcons.setImageResolver(function(id: string): string?
+	local name = ICON_FOR[id]
+	return if name then UiKit.image("Icon_" .. name) else nil
+end)
 
 return UiKit

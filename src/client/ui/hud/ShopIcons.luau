@@ -314,7 +314,27 @@ DRAW.GiftCore = function(box: Frame)
 	_shape(box, 26, 24, 8, 8, WHITE, 2, 45)
 end
 
+-- UiKit haengt hier die Bild-Suche ein (Phase E): Kennung -> Bild, sonst wird wie bisher gezeichnet
+local _resolver: ((id: string) -> string?)? = nil
+function ShopIcons.setImageResolver(resolver: (id: string) -> string?): ()
+	_resolver = resolver
+end
+
 function ShopIcons.draw(parent: GuiObject, id: string, y: number): boolean
+	local image = if _resolver then _resolver(id) else nil
+	if image then
+		local picture = Instance.new("ImageLabel")
+		picture.Name = "Icon"
+		picture.AnchorPoint = Vector2.new(0.5, 0)
+		picture.Position = UDim2.new(0.5, 0, 0, y)
+		picture.Size = UDim2.fromOffset(60, 56)
+		picture.BackgroundTransparency = 1
+		picture.Image = image
+		picture.ScaleType = Enum.ScaleType.Fit
+		picture.ZIndex = 35
+		picture.Parent = parent
+		return true
+	end
 	local draw = DRAW[id]
 	if not draw then
 		return false

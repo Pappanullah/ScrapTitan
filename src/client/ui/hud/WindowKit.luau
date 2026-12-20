@@ -6,6 +6,7 @@ local TweenService = game:GetService("TweenService")
 local UserInputService = game:GetService("UserInputService")
 
 local UiTheme = require(script.Parent.Parent:WaitForChild("UiTheme"))
+local UiKit = require(script.Parent.Parent:WaitForChild("UiKit"))
 local LanguageController = require(
 	script.Parent.Parent.Parent:WaitForChild("controllers"):WaitForChild("LanguageController")
 )
@@ -52,6 +53,18 @@ function WindowKit.box(parent: Instance, color: Color3): Frame
 end
 
 function WindowKit.button(parent: Instance, text: string, color: Color3): TextButton
+	-- Phase E: mit Bildern, wenn UI_BILDER an ist und es fuer diese Farbe ein Bild gibt
+	local muted = color == UiTheme.COLORS.BG_ELEVATED
+	local kind = if not UiKit.enabled()
+		then nil
+		elseif muted then "PrimaerGruen"
+		else UiKit.kindForColor(color)
+	if kind then
+		local skinned = UiKit.skinButton(parent, text, kind, muted)
+		if skinned then
+			return skinned
+		end
+	end
 	local button = Instance.new("TextButton")
 	button.AutoButtonColor = false
 	button.BackgroundColor3 = color
@@ -73,6 +86,15 @@ end
 -- Was man nicht druecken kann, ist kein Knopf: ohne Flaeche und Rand, nur Schrift.
 function WindowKit.setClickable(button: TextButton, on: boolean, flatColor: Color3?): ()
 	button.Interactable = on
+	local skin = button:FindFirstChild("Skin")
+	if skin and skin:IsA("ImageLabel") then
+		-- Bildknopf: ohne Klick nur Schrift, kein Bild
+		skin.Visible = on
+		local label = button:FindFirstChild("Label")
+		if label and label:IsA("TextLabel") then
+			label.TextStrokeTransparency = if on then button.TextStrokeTransparency else 1
+		end
+	end
 	button.BackgroundTransparency = if on then 0 else 1
 	button.TextColor3 = if on
 		then UiTheme.COLORS.TEXT_MAIN
@@ -338,11 +360,13 @@ function WindowKit.tabs(
 	local function choose(index: number): ()
 		for i, button in ipairs(buttons) do
 			button.BackgroundColor3 = if i == index then accent else UiTheme.COLORS.BG_ELEVATED
+			UiKit.setActive(button, "TabAktiv", "TabInaktiv", i == index)
 		end
 		onSelect(index)
 	end
 	for i, name in ipairs(names) do
-		local button = WindowKit.button(body, name, UiTheme.COLORS.BG_ELEVATED)
+		local button = UiKit.skinButton(body, name, "TabInaktiv")
+			or WindowKit.button(body, name, UiTheme.COLORS.BG_ELEVATED)
 		button.Name = "Tab" .. tostring(i)
 		-- am Handy wird verkleinert: 16 hier sind dort noch gut 8 Pixel Abstand
 		button.Position = UDim2.new((i - 1) / #names, 8, 0, 0)

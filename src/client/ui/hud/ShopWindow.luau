@@ -266,23 +266,15 @@ function ShopWindow.create(parent: Instance)
 		table.insert(tabs, { name = "ROBUX", page = robuxPage })
 	end
 
-	for index, tab in (if #tabs > 1 then tabs else {}) do
-		local button = Instance.new("TextButton")
-		button.Name = "Tab_" .. tab.name
-		button.Position = UDim2.fromOffset(4 + (index - 1) * 164, 2)
-		button.Size = UDim2.fromOffset(152, 54)
-		button.BackgroundColor3 = UiTheme.COLORS.BG_ELEVATED
-		button.Font = Enum.Font.FredokaOne
-		button.TextSize = 20
-		button.TextColor3 = UiTheme.COLORS.TEXT_MAIN
-		button.Text = tab.name
-		button.ZIndex = 35
-		button.Parent = body
-		Instance.new("UICorner", button).CornerRadius = UDim.new(0, 14)
-		WindowKit.outline(button)
-		button.Activated:Connect(function()
-			for _, other in tabs do
-				other.page.Visible = other == tab
+	local chooseTab: ((index: number) -> ())? = nil
+	if #tabs > 1 then
+		local names: { string } = {}
+		for _, tab in tabs do
+			table.insert(names, tab.name)
+		end
+		chooseTab = WindowKit.tabs(body, names, UiTheme.COLORS.ACCENT_AMBER, function(index: number)
+			for i, other in tabs do
+				other.page.Visible = i == index
 			end
 		end)
 	end
@@ -300,6 +292,9 @@ function ShopWindow.create(parent: Instance)
 			upgradePage.Visible = true
 			for _, tab in tabs do
 				tab.page.Visible = tab.page == upgradePage
+			end
+			if chooseTab then
+				chooseTab(1)
 			end
 			shell.setVisible(true)
 			render()

@@ -27,7 +27,7 @@ local FeatureFlags = {
 	LOCK_LANDSCAPE = true,
 	-- Phase E: Knoepfe, Rahmen, Karten, Balken und Symbole aus Bildern (UiKit). false = die gezeichneten wie bisher.
 	-- Fehlt ein Bild, laeuft die gezeichnete Version weiter und die Konsole warnt einmal.
-	UI_BILDER = false,
+	UI_BILDER = true,
 }
 
 return table.freeze(FeatureFlags)
