@@ -45,10 +45,9 @@ function DailyWindow.create(parent: Instance)
 		-- oben vier Tage, unten drei
 		local column = (day - 1) % 4
 		local row = (day - 1) // 4
-		local card = WindowKit.box(body, UiTheme.COLORS.BG_CARD)
+		local card = WindowKit.card(body, "Karte_ShopAngebotNormal")
 		card.Position = UDim2.new(column * 0.25, if row == 0 then 4 else 84, 0, 4 + row * 116)
 		card.Size = UDim2.new(0.25, -8, 0, 110)
-		WindowKit.outline(card)
 		WindowKit.label(card, "Tag " .. tostring(day), 17, 2, 18)
 		-- Bild zur Belohnung: eine Muenze, ein Stapel oder ein Stern fuer den Kern
 		local icon = if def.kind ~= "Cash"

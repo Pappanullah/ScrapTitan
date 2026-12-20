@@ -423,3 +423,4 @@ Beweisstufen A–E siehe Skill. Nummern werden nie neu vergeben.
 | M-0421 | UI-05 | Buch, Sammlungs-Karten | Slot-Bilder (Inventar, Leer) auf 80 hohen Karten zu unruhig, Schrift ueberlappt Ecken -> **gezeichnete Karte bleibt** | M | behoben | B, Phase E, zurueckgenommen |
 | M-0422 | UI-05 | Shop-Karten | MAX-Schrift lag unter der Namensplatte des Kartenbilds -> **14 px hoeher** | K | behoben | B, Phase E |
 | M-0423 | UI-05 | Quest-Balken, HUD-Balken | Balken-Bilder brauchen mindestens 24 px Hoehe, Fenster haben 12 -> **Balken umbauen** | M | offen | D, Phase E |
+| M-0424 | UI-05 | Geschenk Tag 7 | Zeile "Earns money!" sitzt auf dem unteren Kartenrand (PC und Handy) -> **Text 6 px hoeher oder kuerzen** | K | offen | B, Phase E |
