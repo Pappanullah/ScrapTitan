@@ -34,11 +34,9 @@ local function _build(): DevConsoleWindow.Handle
 	-- kleiner Knopf, damit es auch am Handy ohne Tastatur geht
 	local open = Instance.new("TextButton")
 	open.Name = "DevOpenButton"
-	open.AnchorPoint = Vector2.new(0, 0.5)
-	-- am Handy neben MAP und GEAR, sonst verdeckt der Knopf SHOP
-	open.Position = if UiTheme.isSmallScreen()
-		then UDim2.new(0, 280, 0.5, 64)
-		else UDim2.new(0, 6, 0.5, 0)
+	-- nur Entwickler sehen ihn: rechter Rand unter dem Bonus, nicht neben der Figur
+	open.AnchorPoint = Vector2.new(1, 0)
+	open.Position = UDim2.new(1, -10, 0, 150)
 	open.Size = UDim2.fromOffset(84, 48)
 	open.BackgroundColor3 = UiTheme.COLORS.ACCENT_AMBER
 	open.Font = Enum.Font.FredokaOne

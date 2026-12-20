@@ -137,7 +137,11 @@ function QuestWindow.create(parent: Instance)
 	local huntProgress = WindowKit.label(huntCard, "", 24, 96, 28)
 	WindowKit.label(
 		huntCard,
-		string.format("$%d je Fund, $%d für alle", GoldScrews.REWARD, GoldScrews.ALL_REWARD),
+		string.format(
+			"$%s je Fund, $%s für alle",
+			WindowKit.money(GoldScrews.REWARD),
+			WindowKit.money(GoldScrews.ALL_REWARD)
+		),
 		22,
 		126,
 		24
@@ -217,19 +221,11 @@ function QuestWindow.create(parent: Instance)
 				then "Fertig"
 				elseif ready then "Abholen!"
 				else "noch nicht"
-			card.button.BackgroundTransparency = if ready or claimed then 0 else 1
-			card.button.Interactable = ready
-			-- blass, damit es nicht wie ein Knopf aussieht
-			card.button.TextColor3 = if ready or claimed
-				then UiTheme.COLORS.TEXT_MAIN
-				else UiTheme.COLORS.TEXT_DIM
-			for _, part in card.button:GetDescendants() do
-				if part:IsA("UIStroke") then
-					part.Enabled = ready or claimed
-				elseif part:IsA("Frame") then
-					part.Visible = ready or claimed
-				end
-			end
+			WindowKit.setClickable(
+				card.button,
+				ready,
+				if claimed then UiTheme.COLORS.ACCENT_GOLD else nil
+			)
 			card.button.BackgroundColor3 = if ready
 				then UiTheme.COLORS.ACCENT_SUCCESS
 				else UiTheme.COLORS.BG_ELEVATED

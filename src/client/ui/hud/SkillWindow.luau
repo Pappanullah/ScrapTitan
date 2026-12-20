@@ -134,11 +134,12 @@ function SkillWindow.create(parent: Instance)
 				elseif ready then "1 Punkt"
 				elseif open then "fehlt 1 Punkt"
 				else "erst " .. (if before then before[1] else "davor")
-			-- gekauft sieht anders aus als gesperrt: sonst liest sich "Hast du" wie ein toter Knopf
-			entry.button.BackgroundColor3 = if ready
-				then UiTheme.COLORS.ACCENT_SUCCESS
-				elseif has then UiTheme.COLORS.ACCENT_CYAN
-				else UiTheme.COLORS.BG_ELEVATED
+			entry.button.BackgroundColor3 = UiTheme.COLORS.ACCENT_SUCCESS
+			WindowKit.setClickable(
+				entry.button,
+				ready,
+				if has then UiTheme.COLORS.ACCENT_GOLD else nil
+			)
 		end
 
 		local count = if state then state.rebirths or 0 else 0
@@ -150,8 +151,8 @@ function SkillWindow.create(parent: Instance)
 		else
 			local cost = SkillTreeConfig.getRebirthCost(count)
 			rebirth.Text = if cash >= cost
-				then string.format("Neustart $%d", cost)
-				else string.format("noch $%d", cost - cash)
+				then "Neustart $" .. WindowKit.money(cost)
+				else "noch $" .. WindowKit.money(cost - cash)
 			rebirth.BackgroundColor3 = if cash >= cost
 				then UiTheme.COLORS.ACCENT_MAGENTA
 				else UiTheme.COLORS.BG_ELEVATED

@@ -109,9 +109,15 @@ function StyleWindow.create(parent: Instance)
 				elseif has then "Nehmen"
 				elseif cash >= skin.cost then "$" .. WindowKit.money(skin.cost)
 				else "noch $" .. WindowKit.money(skin.cost - cash)
-			skin.button.BackgroundColor3 = if equipped ~= id and (has or cash >= skin.cost)
-				then UiTheme.COLORS.ACCENT_SUCCESS
-				else UiTheme.COLORS.BG_ELEVATED
+			-- Anlegen ist tuerkis, Kaufen gruen
+			skin.button.BackgroundColor3 = if has
+				then UiTheme.COLORS.ACCENT_CYAN
+				else UiTheme.COLORS.ACCENT_SUCCESS
+			WindowKit.setClickable(
+				skin.button,
+				equipped ~= id and (has or cash >= skin.cost),
+				if equipped == id then UiTheme.COLORS.ACCENT_GOLD else nil
+			)
 		end
 		local unlocked = if state and state.unlockedAchievements
 			then state.unlockedAchievements
@@ -120,9 +126,12 @@ function StyleWindow.create(parent: Instance)
 			local active = state ~= nil and state.equippedTitle == id
 			local has = unlocked[id] == true
 			button.Text = if active then "Aktiv" elseif has then "Nehmen" else "noch nicht"
-			button.BackgroundColor3 = if has and not active
-				then UiTheme.COLORS.ACCENT_SUCCESS
-				else UiTheme.COLORS.BG_ELEVATED
+			button.BackgroundColor3 = UiTheme.COLORS.ACCENT_CYAN
+			WindowKit.setClickable(
+				button,
+				has and not active,
+				if active then UiTheme.COLORS.ACCENT_GOLD else nil
+			)
 		end
 	end
 

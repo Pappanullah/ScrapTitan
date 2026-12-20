@@ -492,6 +492,7 @@ local KIT_ICONS: { [string]: string } = {
 	AUFGABEN = "Quests",
 	GESCHENK = "Daily",
 	SAMMLUNG = "Index",
+	BUCH = "Index",
 	SKILLS = "Skills",
 	STIL = "Style",
 	DROHNEN = "Drone",
@@ -636,6 +637,16 @@ end
 
 -- Solange ein Fenster offen ist, liegen Joystick und Sprungknopf nicht darueber
 local _openWindows: { [Instance]: boolean } = {}
+-- je Fenster sein Schliesser, damit nie zwei Fenster uebereinander liegen (auch ueber ScreenGuis hinweg)
+local _closers: { [Instance]: () -> () } = {}
+
+function UiTheme.closeAllWindows(except: Instance?): ()
+	for window, close in _closers do
+		if window ~= except then
+			close()
+		end
+	end
+end
 
 local function _trackOpenWindow(window: Instance, open: boolean): ()
 	_openWindows[window] = if open then true else nil
@@ -813,6 +824,7 @@ function UiTheme.createModalShell(
 		modalToken += 1
 		local myToken = modalToken
 		if visible then
+			UiTheme.closeAllWindows(backdrop)
 			-- mit Controller braucht das Fenster eine sichtbare Auswahl (Inhalt entsteht erst nach dem Oeffnen)
 			task.delay(0.15, function()
 				if
@@ -874,6 +886,13 @@ function UiTheme.createModalShell(
 			end)
 		end
 	end
+
+	_closers[backdrop] = function()
+		setVisible(false)
+	end
+	backdrop.Destroying:Once(function()
+		_closers[backdrop] = nil
+	end)
 
 	closeBtn.Activated:Connect(function()
 		setVisible(false)

@@ -1,6 +1,6 @@
 # Runde 17 (Zwischenstand) - Oberflaeche
 
-**NICHT ERFUELLT.** Neue Maengel 17 von 60 - behoben (B) 6 von 30 - davon schwer 2 - grosses Wow/Neubau: nur die Karte neu angeordnet - Bereiche 1 (Oberflaeche) von 5 - Kataloge 0 von 6 - Ideen 5 - neue Aufgaben 17 von 50.
+**NICHT ERFUELLT.** Neue Maengel 21 von 60 - behoben (B) 13 von 30 - davon schwer 4 - grosses Wow/Neubau: nur die Karte neu angeordnet - Bereiche 1 (Oberflaeche) von 5 - Kataloge 0 von 6 - Ideen 5 - neue Aufgaben 21 von 50.
 
 ## Ablauf
 - Neuling / Alter Spieler: nicht gespielt (kein frisches Profil in dieser Runde).
@@ -17,3 +17,6 @@
 3. Kauf im Shop: Zahl zaehlt sichtbar von alt auf neu.
 4. Werkstatt: fehlende Teile rot, vorhandene gruen.
 5. Geschenk: heutige Karte huepft.
+
+## Zweiter Teil
+M-0402 bis M-0406 und M-0411/M-0412 behoben. Alter Verdacht (CODE ueberlappt Schrottjagd) widerlegt (B). Reiter Woche nicht gesehen.

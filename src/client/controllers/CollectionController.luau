@@ -87,7 +87,7 @@ function CollectionController.init(): ()
 
 	local shell = UiTheme.createModalShell(
 		gui,
-		"SAMMLUNG",
+		"BUCH",
 		COLORS.ACCENT_MAGENTA,
 		UDim2.fromOffset(UiTheme.phoneSize(860, 580), UiTheme.phoneSize(540, 340))
 	)
@@ -151,7 +151,12 @@ function CollectionController.init(): ()
 			equip.Active = level > 0
 			local isActive = s ~= nil and s.active == def.id
 			equip.Text = if isActive then "Dabei" else "Mitnehmen"
-			equip.BackgroundColor3 = if isActive then COLORS.BG_ELEVATED else COLORS.ACCENT_CYAN
+			equip.BackgroundColor3 = COLORS.ACCENT_CYAN
+			WindowKit.setClickable(
+				equip,
+				not isActive,
+				if isActive then COLORS.ACCENT_GOLD else nil
+			)
 			local locked = level == 0 and (not s or s.titans < def.needTitans)
 			local can = s ~= nil
 				and price ~= nil
@@ -164,6 +169,11 @@ function CollectionController.init(): ()
 				then "MAX"
 				elseif locked then string.format("ab %d Titanen", def.needTitans)
 				else (if level == 0 then "Holen $" else "Futter $") .. WindowKit.money(price)
+			WindowKit.setClickable(
+				feed,
+				price ~= nil and not locked,
+				if not price then COLORS.ACCENT_GOLD else nil
+			)
 		end)
 	end
 

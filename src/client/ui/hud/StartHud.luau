@@ -475,6 +475,8 @@ local function _buildMenus(screenGui: ScreenGui, openWindow: (string) -> ()): ()
 			-- dieselbe Taste schliesst auch wieder
 			if UiTheme.isWindowOpen() and not more.isVisible() then
 				openWindow("None")
+				-- auch Karte, Werkstatt und Buch, die nicht ueber das HUD laufen
+				UiTheme.closeAllWindows()
 			else
 				openShop()
 			end

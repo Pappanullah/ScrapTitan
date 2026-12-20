@@ -70,6 +70,22 @@ function WindowKit.button(parent: Instance, text: string, color: Color3): TextBu
 	return button
 end
 
+-- Was man nicht druecken kann, ist kein Knopf: ohne Flaeche und Rand, nur Schrift.
+function WindowKit.setClickable(button: TextButton, on: boolean, flatColor: Color3?): ()
+	button.Interactable = on
+	button.BackgroundTransparency = if on then 0 else 1
+	button.TextColor3 = if on
+		then UiTheme.COLORS.TEXT_MAIN
+		else flatColor or UiTheme.COLORS.TEXT_DIM
+	for _, part in button:GetDescendants() do
+		if part:IsA("UIStroke") and part.ApplyStrokeMode == Enum.ApplyStrokeMode.Border then
+			part.Enabled = on
+		elseif part:IsA("Frame") then
+			part.Visible = on
+		end
+	end
+end
+
 -- Eine Einstellungszeile: Name links, Bedienung rechts.
 function WindowKit.row(parent: Instance, title: string): Frame
 	local row = WindowKit.box(parent, Color3.fromRGB(24, 62, 120))
