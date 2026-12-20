@@ -6,7 +6,7 @@ wenn diese Datei nicht mehr zum Code passt.
 | Was | Wert |
 |---|---|
 | Luau-Dateien in `src/` | 233 |
-| Zeilen in `src/` | 103032 |
+| Zeilen in `src/` | 103049 |
 | Lune-Checks in `tests/run_all.luau` | 33 |
 | Remote-Namen | 93 |
 | 3D-Modelle (`FbxAssetIds`) | 188 |
@@ -16,12 +16,12 @@ wenn diese Datei nicht mehr zum Code passt.
 | Bereich | Dateien | Zeilen |
 |---|---|---|
 | `src/client/controllers` | 47 | 27634 |
-| `src/client/init` | 1 | 116 |
-| `src/client/ui` | 34 | 15247 |
+| `src/client/init` | 1 | 135 |
+| `src/client/ui` | 34 | 15243 |
 | `src/server/init` | 1 | 219 |
 | `src/server/services` | 84 | 43125 |
 | `src/server/world` | 23 | 6877 |
-| `src/shared/config` | 39 | 9055 |
+| `src/shared/config` | 39 | 9057 |
 | `src/shared/network` | 1 | 631 |
 | `src/shared/utils` | 3 | 128 |
 
@@ -38,4 +38,4 @@ ActionFeedHud, ChipStack, ComboBannerHud, ContextOfferHud, CustomizationModal, D
 BoostPage, DailyWindow, DevConsoleWindow, DroneWindow, IndexWindow, NextGoalPill, QuestWindow, SettingsWindow, ShopIcons, ShopWindow, SkillWindow, StartHud, StarterPackWindow, StyleWindow, WindowKit, ZoneMapWindow
 
 ## Schalter (`FeatureFlags`)
-SERVER_BOUNTY=false, TITAN_MUTATORS=false, ACID_RISE=false, GADGETS=false, WORLD_EVENTS=false, TRADE=false, SEASON_PASS=false, DOCK_DEFENSE=false, NEW_HUD=true, NEW_ISLAND=true, NEW_TITAN=true, NEW_CUT=true, CUT_V2=true, SCRAP_OUTFIT=true, NEW_UI_KIT=true
+SERVER_BOUNTY=false, TITAN_MUTATORS=false, ACID_RISE=false, GADGETS=false, WORLD_EVENTS=false, TRADE=false, SEASON_PASS=false, DOCK_DEFENSE=false, NEW_HUD=true, NEW_ISLAND=true, NEW_TITAN=true, NEW_CUT=true, CUT_V2=true, SCRAP_OUTFIT=true, NEW_UI_KIT=true, LOCK_LANDSCAPE=true

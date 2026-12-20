@@ -6,6 +6,25 @@ local Shared = ReplicatedStorage:WaitForChild("Shared")
 local GameInfo = require(Shared:WaitForChild("config"):WaitForChild("GameInfo"))
 local GadgetConfig = require(Shared:WaitForChild("config"):WaitForChild("GadgetConfig"))
 
+local FeatureFlags = require(Shared:WaitForChild("config"):WaitForChild("FeatureFlags"))
+
+if FeatureFlags.LOCK_LANDSCAPE then
+	local Players = game:GetService("Players")
+	local playerGui = Players.LocalPlayer:WaitForChild("PlayerGui") :: PlayerGui
+	-- Roblox kopiert den Wert beim Spawnen erneut aus StarterGui, deshalb nachsetzen
+	local function lock(): ()
+		if playerGui.ScreenOrientation ~= Enum.ScreenOrientation.LandscapeSensor then
+			playerGui.ScreenOrientation = Enum.ScreenOrientation.LandscapeSensor
+		end
+	end
+	lock()
+	playerGui:GetPropertyChangedSignal("ScreenOrientation"):Connect(lock)
+	Players.LocalPlayer.CharacterAdded:Connect(function()
+		task.defer(lock)
+	end)
+	task.delay(3, lock)
+end
+
 local ControllersFolder = script:WaitForChild("controllers")
 local UIFolder = script:WaitForChild("ui")
 

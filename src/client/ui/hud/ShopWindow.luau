@@ -110,24 +110,26 @@ function ShopWindow.create(parent: Instance)
 		WindowKit.outline(card)
 
 		local head = WindowKit.box(card, spec.color)
-		head.Position = UDim2.fromOffset(8, 8)
-		head.Size = UDim2.new(1, -16, 0, 96)
-		if not ShopIcons.draw(head, spec.id, 6) then
-			WindowKit.label(head, spec.glyph, 56, 6, 60)
+		head.Position = UDim2.fromOffset(8, 6)
+		head.Size = UDim2.new(1, -16, 0, 72)
+		ShopIcons.draw(head, spec.id, 2)
+		local icon = head:FindFirstChild("Icon")
+		if icon then
+			Instance.new("UIScale", icon).Scale = 0.78
 		end
-		local title = WindowKit.label(head, spec.name, 24, 62, 30)
+		local title = WindowKit.label(head, spec.name, 22, 45, 26)
 		title.TextStrokeTransparency = 0.2
 
-		local level = WindowKit.label(card, "", 16, 112, 20)
+		local level = WindowKit.label(card, "", 16, 80, 18)
 		level.TextColor3 = UiTheme.COLORS.TEXT_DIM
-		local values = WindowKit.label(card, "", 30, 140, 40)
-		local unit = WindowKit.label(card, spec.unit, 16, 182, 20)
+		local values = WindowKit.label(card, "", 28, 98, 28)
+		local unit = WindowKit.label(card, spec.unit, 16, 125, 16)
 		unit.TextColor3 = UiTheme.COLORS.TEXT_DIM
 
 		local button, setPrice = WindowKit.priceButton(card)
 		button.Name = "Buy"
-		button.Position = UDim2.new(0, 8, 1, -68)
-		button.Size = UDim2.new(1, -16, 0, 60)
+		button.Position = UDim2.new(0, 8, 1, -58)
+		button.Size = UDim2.new(1, -16, 0, 54)
 		local maxed = WindowKit.label(card, "MAX", 26, 0, 0)
 		maxed.Position = button.Position
 		maxed.Size = button.Size
@@ -185,14 +187,8 @@ function ShopWindow.create(parent: Instance)
 			end
 			shownLevels[spec.id] = lvl
 			card.button.Visible = cost ~= nil
-			-- MAX steht in der Stufenzeile; ein eigenes MAX-Feld lag auf kleinen Fenstern ueber der Einheit
-			card.maxed.Visible = false
-			card.level.TextColor3 = if cost == nil
-				then UiTheme.COLORS.ACCENT_GOLD
-				else UiTheme.COLORS.TEXT_DIM
-			if cost == nil then
-				card.level.Text = card.level.Text .. " - MAX"
-			end
+			-- der MAX-Stempel sitzt dort, wo sonst der Kaufknopf ist
+			card.maxed.Visible = cost == nil
 			if not cost then
 				-- auch bei MAX dieselben Kilo wie in der Geldkarte
 				card.values.Text = if spec.id == "CarryCapacity" and state
@@ -274,7 +270,7 @@ function ShopWindow.create(parent: Instance)
 		local button = Instance.new("TextButton")
 		button.Name = "Tab_" .. tab.name
 		button.Position = UDim2.fromOffset(4 + (index - 1) * 164, 2)
-		button.Size = UDim2.fromOffset(152, 48)
+		button.Size = UDim2.fromOffset(152, 54)
 		button.BackgroundColor3 = UiTheme.COLORS.BG_ELEVATED
 		button.Font = Enum.Font.FredokaOne
 		button.TextSize = 20

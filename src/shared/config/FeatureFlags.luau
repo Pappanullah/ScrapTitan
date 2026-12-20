@@ -23,6 +23,8 @@ local FeatureFlags = {
 	CUT_V2 = true,
 	SCRAP_OUTFIT = true,
 	NEW_UI_KIT = true,
+	-- Handy immer quer: HUD und Fenster sind fuer Querformat gebaut; false = drehen erlaubt
+	LOCK_LANDSCAPE = true,
 }
 
 return table.freeze(FeatureFlags)
