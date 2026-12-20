@@ -1,4 +1,452 @@
 {
+ "10_RAHMEN_UND_FENSTER/UI_Rahmen_Banderole_01_384x96.png": {
+  "breite": 384,
+  "hoehe": 115,
+  "gemessen": {
+   "links": 124,
+   "rechts": 124,
+   "oben": 45,
+   "unten": 47
+  },
+  "empfohlen": {
+   "links": 80,
+   "rechts": 80,
+   "oben": 0,
+   "unten": 0
+  }
+ },
+ "10_RAHMEN_UND_FENSTER/UI_Rahmen_BannerBoss_01_1024x160.png": {
+  "breite": 1024,
+  "hoehe": 139,
+  "gemessen": {
+   "links": 392,
+   "rechts": 391,
+   "oben": 51,
+   "unten": 38
+  },
+  "empfohlen": {
+   "links": 97,
+   "rechts": 97,
+   "oben": 0,
+   "unten": 0
+  }
+ },
+ "10_RAHMEN_UND_FENSTER/UI_Rahmen_BannerEvent_01_1024x160.png": {
+  "breite": 1024,
+  "hoehe": 145,
+  "gemessen": {
+   "links": 154,
+   "rechts": 154,
+   "oben": 51,
+   "unten": 52
+  },
+  "empfohlen": {
+   "links": 102,
+   "rechts": 102,
+   "oben": 0,
+   "unten": 0
+  }
+ },
+ "10_RAHMEN_UND_FENSTER/UI_Rahmen_BannerNiederlage_01_1024x160.png": {
+  "breite": 1024,
+  "hoehe": 145,
+  "gemessen": {
+   "links": 164,
+   "rechts": 162,
+   "oben": 48,
+   "unten": 52
+  },
+  "empfohlen": {
+   "links": 102,
+   "rechts": 102,
+   "oben": 0,
+   "unten": 0
+  }
+ },
+ "10_RAHMEN_UND_FENSTER/UI_Rahmen_BannerSieg_01_1024x160.png": {
+  "breite": 1024,
+  "hoehe": 145,
+  "gemessen": {
+   "links": 160,
+   "rechts": 161,
+   "oben": 51,
+   "unten": 52
+  },
+  "empfohlen": {
+   "links": 102,
+   "rechts": 102,
+   "oben": 0,
+   "unten": 0
+  }
+ },
+ "10_RAHMEN_UND_FENSTER/UI_Rahmen_Dialog-Rahmen_01_400x260.png": {
+  "breite": 400,
+  "hoehe": 248,
+  "gemessen": {
+   "links": 30,
+   "rechts": 30,
+   "oben": 55,
+   "unten": 34
+  },
+  "empfohlen": {
+   "links": 62,
+   "rechts": 62,
+   "oben": 62,
+   "unten": 62
+  }
+ },
+ "10_RAHMEN_UND_FENSTER/UI_Rahmen_EckeNiete_01_128x128.png": {
+  "breite": 128,
+  "hoehe": 128,
+  "gemessen": {
+   "links": 48,
+   "rechts": 47,
+   "oben": 47,
+   "unten": 47
+  },
+  "empfohlen": {
+   "links": 0,
+   "rechts": 0,
+   "oben": 0,
+   "unten": 0
+  }
+ },
+ "10_RAHMEN_UND_FENSTER/UI_Rahmen_EckeZahnrad_01_128x128.png": {
+  "breite": 128,
+  "hoehe": 127,
+  "gemessen": {
+   "links": 33,
+   "rechts": 52,
+   "oben": 50,
+   "unten": 32
+  },
+  "empfohlen": {
+   "links": 0,
+   "rechts": 0,
+   "oben": 0,
+   "unten": 0
+  }
+ },
+ "10_RAHMEN_UND_FENSTER/UI_Rahmen_Fenstergross_01_860x540.png": {
+  "breite": 860,
+  "hoehe": 553,
+  "gemessen": {
+   "links": 83,
+   "rechts": 83,
+   "oben": 151,
+   "unten": 78
+  },
+  "empfohlen": {
+   "links": 138,
+   "rechts": 138,
+   "oben": 138,
+   "unten": 138
+  }
+ },
+ "10_RAHMEN_UND_FENSTER/UI_Rahmen_Fensterklein_01_420x300.png": {
+  "breite": 420,
+  "hoehe": 298,
+  "gemessen": {
+   "links": 40,
+   "rechts": 41,
+   "oben": 82,
+   "unten": 41
+  },
+  "empfohlen": {
+   "links": 74,
+   "rechts": 74,
+   "oben": 74,
+   "unten": 74
+  }
+ },
+ "10_RAHMEN_UND_FENSTER/UI_Rahmen_Fenstermittel_01_640x420.png": {
+  "breite": 640,
+  "hoehe": 418,
+  "gemessen": {
+   "links": 62,
+   "rechts": 62,
+   "oben": 114,
+   "unten": 58
+  },
+  "empfohlen": {
+   "links": 104,
+   "rechts": 104,
+   "oben": 104,
+   "unten": 104
+  }
+ },
+ "10_RAHMEN_UND_FENSTER/UI_Rahmen_Fussleiste_01_640x72.png": {
+  "breite": 640,
+  "hoehe": 67,
+  "gemessen": {
+   "links": 23,
+   "rechts": 23,
+   "oben": 15,
+   "unten": 14
+  },
+  "empfohlen": {
+   "links": 34,
+   "rechts": 34,
+   "oben": 0,
+   "unten": 0
+  }
+ },
+ "10_RAHMEN_UND_FENSTER/UI_Rahmen_SchliessenGedrueckt_01_128x128.png": {
+  "breite": 128,
+  "hoehe": 123,
+  "gemessen": {
+   "links": 50,
+   "rechts": 50,
+   "oben": 48,
+   "unten": 48
+  },
+  "empfohlen": {
+   "links": 0,
+   "rechts": 0,
+   "oben": 0,
+   "unten": 0
+  }
+ },
+ "10_RAHMEN_UND_FENSTER/UI_Rahmen_SchliessenHover_01_128x128.png": {
+  "breite": 128,
+  "hoehe": 128,
+  "gemessen": {
+   "links": 50,
+   "rechts": 51,
+   "oben": 50,
+   "unten": 50
+  },
+  "empfohlen": {
+   "links": 0,
+   "rechts": 0,
+   "oben": 0,
+   "unten": 0
+  }
+ },
+ "10_RAHMEN_UND_FENSTER/UI_Rahmen_SchliessenNormal_01_128x128.png": {
+  "breite": 128,
+  "hoehe": 128,
+  "gemessen": {
+   "links": 50,
+   "rechts": 51,
+   "oben": 50,
+   "unten": 50
+  },
+  "empfohlen": {
+   "links": 0,
+   "rechts": 0,
+   "oben": 0,
+   "unten": 0
+  }
+ },
+ "10_RAHMEN_UND_FENSTER/UI_Rahmen_TitelbandAmber_01_640x80.png": {
+  "breite": 640,
+  "hoehe": 69,
+  "gemessen": {
+   "links": 215,
+   "rechts": 183,
+   "oben": 17,
+   "unten": 24
+  },
+  "empfohlen": {
+   "links": 74,
+   "rechts": 22,
+   "oben": 0,
+   "unten": 0
+  }
+ },
+ "10_RAHMEN_UND_FENSTER/UI_Rahmen_TitelbandCyan_01_640x80.png": {
+  "breite": 640,
+  "hoehe": 69,
+  "gemessen": {
+   "links": 210,
+   "rechts": 183,
+   "oben": 17,
+   "unten": 25
+  },
+  "empfohlen": {
+   "links": 74,
+   "rechts": 22,
+   "oben": 0,
+   "unten": 0
+  }
+ },
+ "10_RAHMEN_UND_FENSTER/UI_Rahmen_TitelbandGruen_01_640x80.png": {
+  "breite": 640,
+  "hoehe": 69,
+  "gemessen": {
+   "links": 128,
+   "rechts": 16,
+   "oben": 17,
+   "unten": 24
+  },
+  "empfohlen": {
+   "links": 74,
+   "rechts": 22,
+   "oben": 0,
+   "unten": 0
+  }
+ },
+ "10_RAHMEN_UND_FENSTER/UI_Rahmen_TitelbandRot_01_640x80.png": {
+  "breite": 640,
+  "hoehe": 69,
+  "gemessen": {
+   "links": 188,
+   "rechts": 183,
+   "oben": 17,
+   "unten": 25
+  },
+  "empfohlen": {
+   "links": 74,
+   "rechts": 22,
+   "oben": 0,
+   "unten": 0
+  }
+ },
+ "10_RAHMEN_UND_FENSTER/UI_Rahmen_TitelbandViolett_01_640x80.png": {
+  "breite": 640,
+  "hoehe": 69,
+  "gemessen": {
+   "links": 211,
+   "rechts": 183,
+   "oben": 17,
+   "unten": 25
+  },
+  "empfohlen": {
+   "links": 74,
+   "rechts": 22,
+   "oben": 0,
+   "unten": 0
+  }
+ },
+ "10_RAHMEN_UND_FENSTER/UI_Rahmen_ToastBelohnung_01_512x96.png": {
+  "breite": 512,
+  "hoehe": 84,
+  "gemessen": {
+   "links": 80,
+   "rechts": 15,
+   "oben": 9,
+   "unten": 13
+  },
+  "empfohlen": {
+   "links": 42,
+   "rechts": 42,
+   "oben": 0,
+   "unten": 0
+  }
+ },
+ "10_RAHMEN_UND_FENSTER/UI_Rahmen_ToastErfolg_01_512x96.png": {
+  "breite": 512,
+  "hoehe": 84,
+  "gemessen": {
+   "links": 80,
+   "rechts": 20,
+   "oben": 9,
+   "unten": 13
+  },
+  "empfohlen": {
+   "links": 42,
+   "rechts": 42,
+   "oben": 0,
+   "unten": 0
+  }
+ },
+ "10_RAHMEN_UND_FENSTER/UI_Rahmen_ToastFehler_01_512x96.png": {
+  "breite": 512,
+  "hoehe": 84,
+  "gemessen": {
+   "links": 80,
+   "rechts": 11,
+   "oben": 9,
+   "unten": 13
+  },
+  "empfohlen": {
+   "links": 42,
+   "rechts": 42,
+   "oben": 0,
+   "unten": 0
+  }
+ },
+ "10_RAHMEN_UND_FENSTER/UI_Rahmen_ToastInfo_01_512x96.png": {
+  "breite": 512,
+  "hoehe": 84,
+  "gemessen": {
+   "links": 80,
+   "rechts": 23,
+   "oben": 9,
+   "unten": 13
+  },
+  "empfohlen": {
+   "links": 42,
+   "rechts": 42,
+   "oben": 0,
+   "unten": 0
+  }
+ },
+ "10_RAHMEN_UND_FENSTER/UI_Rahmen_ToastWarnung_01_512x96.png": {
+  "breite": 512,
+  "hoehe": 84,
+  "gemessen": {
+   "links": 97,
+   "rechts": 15,
+   "oben": 20,
+   "unten": 19
+  },
+  "empfohlen": {
+   "links": 42,
+   "rechts": 42,
+   "oben": 0,
+   "unten": 0
+  }
+ },
+ "10_RAHMEN_UND_FENSTER/UI_Rahmen_Tooltip-Rahmen_01_256x128.png": {
+  "breite": 256,
+  "hoehe": 117,
+  "gemessen": {
+   "links": 21,
+   "rechts": 21,
+   "oben": 18,
+   "unten": 31
+  },
+  "empfohlen": {
+   "links": 29,
+   "rechts": 29,
+   "oben": 29,
+   "unten": 29
+  }
+ },
+ "10_RAHMEN_UND_FENSTER/UI_Rahmen_Trennlinie_01_512x32.png": {
+  "breite": 512,
+  "hoehe": 54,
+  "gemessen": {
+   "links": 23,
+   "rechts": 23,
+   "oben": 22,
+   "unten": 22
+  },
+  "empfohlen": {
+   "links": 54,
+   "rechts": 54,
+   "oben": 0,
+   "unten": 0
+  }
+ },
+ "10_RAHMEN_UND_FENSTER/UI_Rahmen_Ueberschrift-Schild_01_512x160.png": {
+  "breite": 512,
+  "hoehe": 156,
+  "gemessen": {
+   "links": 75,
+   "rechts": 75,
+   "oben": 62,
+   "unten": 24
+  },
+  "empfohlen": {
+   "links": 39,
+   "rechts": 39,
+   "oben": 39,
+   "unten": 39
+  }
+ },
  "11_KNOEPFE/UI_Knopf_AllesEinsammeln_Aktiv.png": {
   "breite": 256,
   "hoehe": 82,
@@ -2687,6 +3135,38 @@
    "unten": 0
   }
  },
+ "13_LEISTEN_ZAEHLER/UI_Leiste_Beutel-Gewicht_01_512x48.png": {
+  "breite": 512,
+  "hoehe": 49,
+  "gemessen": {
+   "links": 202,
+   "rechts": 134,
+   "oben": 17,
+   "unten": 20
+  },
+  "empfohlen": {
+   "links": 24,
+   "rechts": 24,
+   "oben": 0,
+   "unten": 0
+  }
+ },
+ "13_LEISTEN_ZAEHLER/UI_Leiste_Combo-Zaehler_01_256x128.png": {
+  "breite": 256,
+  "hoehe": 113,
+  "gemessen": {
+   "links": 56,
+   "rechts": 56,
+   "oben": 40,
+   "unten": 41
+  },
+  "empfohlen": {
+   "links": 56,
+   "rechts": 56,
+   "oben": 0,
+   "unten": 0
+  }
+ },
  "13_LEISTEN_ZAEHLER/UI_Leiste_FuellungAmber_01_512x40.png": {
   "breite": 512,
   "hoehe": 91,
@@ -2783,6 +3263,38 @@
    "unten": 0
   }
  },
+ "13_LEISTEN_ZAEHLER/UI_Leiste_KritischBurst_01_256x256.png": {
+  "breite": 256,
+  "hoehe": 256,
+  "gemessen": {
+   "links": 99,
+   "rechts": 99,
+   "oben": 99,
+   "unten": 99
+  },
+  "empfohlen": {
+   "links": 128,
+   "rechts": 128,
+   "oben": 0,
+   "unten": 0
+  }
+ },
+ "13_LEISTEN_ZAEHLER/UI_Leiste_Ladebalken_01_768x48.png": {
+  "breite": 768,
+  "hoehe": 80,
+  "gemessen": {
+   "links": 95,
+   "rechts": 95,
+   "oben": 30,
+   "unten": 24
+  },
+  "empfohlen": {
+   "links": 40,
+   "rechts": 40,
+   "oben": 0,
+   "unten": 0
+  }
+ },
  "13_LEISTEN_ZAEHLER/UI_Leiste_Leben_01_512x56.png": {
   "breite": 512,
   "hoehe": 100,
@@ -2799,6 +3311,70 @@
    "unten": 0
   }
  },
+ "13_LEISTEN_ZAEHLER/UI_Leiste_Multiplikatorx2_01_192x96.png": {
+  "breite": 192,
+  "hoehe": 86,
+  "gemessen": {
+   "links": 29,
+   "rechts": 29,
+   "oben": 26,
+   "unten": 26
+  },
+  "empfohlen": {
+   "links": 43,
+   "rechts": 43,
+   "oben": 0,
+   "unten": 0
+  }
+ },
+ "13_LEISTEN_ZAEHLER/UI_Leiste_Multiplikatorx3_01_192x96.png": {
+  "breite": 192,
+  "hoehe": 96,
+  "gemessen": {
+   "links": 70,
+   "rechts": 68,
+   "oben": 34,
+   "unten": 26
+  },
+  "empfohlen": {
+   "links": 48,
+   "rechts": 48,
+   "oben": 0,
+   "unten": 0
+  }
+ },
+ "13_LEISTEN_ZAEHLER/UI_Leiste_SchadenszahlHintergrund_01_256x128.png": {
+  "breite": 256,
+  "hoehe": 122,
+  "gemessen": {
+   "links": 92,
+   "rechts": 93,
+   "oben": 45,
+   "unten": 45
+  },
+  "empfohlen": {
+   "links": 61,
+   "rechts": 61,
+   "oben": 0,
+   "unten": 0
+  }
+ },
+ "13_LEISTEN_ZAEHLER/UI_Leiste_Timer-Pille_01_256x64.png": {
+  "breite": 256,
+  "hoehe": 59,
+  "gemessen": {
+   "links": 58,
+   "rechts": 17,
+   "oben": 21,
+   "unten": 21
+  },
+  "empfohlen": {
+   "links": 30,
+   "rechts": 30,
+   "oben": 0,
+   "unten": 0
+  }
+ },
  "13_LEISTEN_ZAEHLER/UI_Leiste_Titan-Leben_01_1024x96.png": {
   "breite": 1024,
   "hoehe": 218,
@@ -2811,6 +3387,54 @@
   "empfohlen": {
    "links": 109,
    "rechts": 109,
+   "oben": 0,
+   "unten": 0
+  }
+ },
+ "13_LEISTEN_ZAEHLER/UI_Leiste_WaehrungEdelsteine_01_320x72.png": {
+  "breite": 320,
+  "hoehe": 72,
+  "gemessen": {
+   "links": 89,
+   "rechts": 33,
+   "oben": 25,
+   "unten": 25
+  },
+  "empfohlen": {
+   "links": 36,
+   "rechts": 36,
+   "oben": 0,
+   "unten": 0
+  }
+ },
+ "13_LEISTEN_ZAEHLER/UI_Leiste_WaehrungGeld_01_320x72.png": {
+  "breite": 320,
+  "hoehe": 72,
+  "gemessen": {
+   "links": 89,
+   "rechts": 32,
+   "oben": 25,
+   "unten": 25
+  },
+  "empfohlen": {
+   "links": 36,
+   "rechts": 36,
+   "oben": 0,
+   "unten": 0
+  }
+ },
+ "13_LEISTEN_ZAEHLER/UI_Leiste_WaehrungMarken_01_320x72.png": {
+  "breite": 320,
+  "hoehe": 72,
+  "gemessen": {
+   "links": 89,
+   "rechts": 33,
+   "oben": 25,
+   "unten": 25
+  },
+  "empfohlen": {
+   "links": 36,
+   "rechts": 36,
    "oben": 0,
    "unten": 0
   }

@@ -85,7 +85,13 @@ for bereich in ("10_RAHMEN_UND_FENSTER", "11_KNOEPFE", "12_KARTEN_SLOTS", "13_LE
         h, w = arr.shape[:2]
         l = inset(arr, 1); r = inset(arr[:, ::-1, :], 1); t = inset(arr, 0); b = inset(arr[::-1, :, :], 0)
         # empfohlen = feste Regel (die Messung oben ist bei Verzierungen unruhig); im Spiel zu pruefen
-        if bereich == "13_LEISTEN_ZAEHLER": e = (round(h * 0.5), round(h * 0.5), 0, 0)
+        n = os.path.basename(p)
+        if "Titelband" in n: e = (74, 22, 0, 0)                      # links sitzt das runde Fenster fuers Symbol
+        elif any(k in n for k in ("Schliessen", "EckeNiete", "EckeZahnrad")): e = (0, 0, 0, 0)   # Einzelbild, nicht dehnen
+        elif any(k in n for k in ("Banner", "Banderole")): e = (round(h * 0.7), round(h * 0.7), 0, 0)
+        elif "Trennlinie" in n: e = (h, h, 0, 0)
+        elif any(k in n for k in ("Toast", "Fussleiste")): e = (round(h * 0.5), round(h * 0.5), 0, 0)
+        elif bereich == "13_LEISTEN_ZAEHLER": e = (round(h * 0.5), round(h * 0.5), 0, 0)
         elif bereich == "11_KNOEPFE": e = (round(h * 0.32),) * 4
         else: e = (round(min(w, h) * 0.25),) * 4
         out[bereich + "/" + os.path.basename(p)] = {"breite": w, "hoehe": h, "gemessen": {"links": l, "rechts": r, "oben": t, "unten": b}, "empfohlen": {"links": e[0], "rechts": e[1], "oben": e[2], "unten": e[3]}}

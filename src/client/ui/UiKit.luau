@@ -408,6 +408,73 @@ function UiKit.bar(parent: Instance, fill: string, fallbackColor: Color3): Bar
 	}
 end
 
+-- Fenster-Haut -------------------------------------------------------------------------------------
+
+local BAND_FOR = {
+	{ UiTheme.COLORS.ACCENT_SUCCESS, "Rahmen_TitelbandGruen" },
+	{ UiTheme.COLORS.ACCENT_CYAN, "Rahmen_TitelbandCyan" },
+	{ UiTheme.COLORS.ACCENT_MAGENTA, "Rahmen_TitelbandViolett" },
+	{ UiTheme.COLORS.ACCENT_DANGER, "Rahmen_TitelbandRot" },
+}
+
+local function _bandName(accent: Color3): string
+	for _, pair in BAND_FOR do
+		if pair[1] == accent then
+			return pair[2] :: string
+		end
+	end
+	return "Rahmen_TitelbandAmber"
+end
+
+-- Titelband als Bild und Schliessen-Knopf als Bild; fehlt ein Bild, bleibt alles gezeichnet
+UiTheme.setShellSkinner(function(_root: Frame, header: Frame, closeBtn: TextButton, accent: Color3)
+	if not UiKit.enabled() then
+		return
+	end
+	local band = _newImage(header, _bandName(accent))
+	if band then
+		band.ZIndex = 32
+		header.BackgroundTransparency = 1
+		for _, child in header:GetChildren() do
+			if child:IsA("Frame") or child:IsA("UICorner") or child:IsA("UIStroke") then
+				child:Destroy()
+			end
+		end
+	end
+	local normal = UiKit.image("Rahmen_SchliessenNormal")
+	local pressed = UiKit.image("Rahmen_SchliessenGedrueckt")
+	if not normal then
+		return
+	end
+	local hover = UiKit.image("Rahmen_SchliessenHover") or normal
+	local skin = Instance.new("ImageLabel")
+	skin.Name = "Skin"
+	skin.BackgroundTransparency = 1
+	skin.Size = UDim2.fromScale(1, 1)
+	skin.Image = normal
+	skin.ScaleType = Enum.ScaleType.Fit
+	skin.ZIndex = 34
+	skin.Parent = closeBtn
+	closeBtn.BackgroundTransparency = 1
+	for _, child in closeBtn:GetChildren() do
+		if child ~= skin and not child:IsA("UIScale") then
+			child:Destroy()
+		end
+	end
+	closeBtn.MouseEnter:Connect(function()
+		skin.Image = hover
+	end)
+	closeBtn.MouseLeave:Connect(function()
+		skin.Image = normal
+	end)
+	closeBtn.MouseButton1Down:Connect(function()
+		skin.Image = pressed or normal
+	end)
+	closeBtn.MouseButton1Up:Connect(function()
+		skin.Image = hover
+	end)
+end)
+
 -- nur die haeufigsten Knopf-Bilder vorladen (sonst poppen sie beim ersten Oeffnen auf); der Rest laedt bei Bedarf
 task.defer(function()
 	if not FeatureFlags.UI_BILDER then

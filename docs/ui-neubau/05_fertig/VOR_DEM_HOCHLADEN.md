@@ -1,11 +1,92 @@
+# VOR DEM HOCHLADEN (Nachtrag Runde 05 und 06)
+
+Nichts davon ist hochgeladen. **Neu seit dem letzten Hochladen: 39 Bilder, 2.37 MB.** Die 410 aelteren Bilder sind schon oben, Asphalt laedt nur Neues.
+Nicht dabei: Bild Nr. 86 (Splitter-Waehrungsleiste), Gemini hat es nicht geliefert.
+
+Wofuer: Titelbaender und Schliessen-Knopf (alle Fenster), Fensterrahmen, Dialog, Tooltip, Toasts, Banner, Waehrungsleisten, Combo/Schaden/Kritisch, Trennlinie, Ecken.
+Im Code dahinter: `UiKit` (Fenster-Haut `setShellSkinner`); fehlt ein Bild, laeuft die gezeichnete Version weiter, mit einer Warnung in der Konsole.
+Arbeitsspeicher: etwa 9 MB zusaetzlich entpackt, wenn alle gleichzeitig geladen waeren; praktisch laden nur Titelband, Schliessen und Toast beim Start (Stufe D, nicht gemessen).
+
+| Datei (unter 05_fertig) | KB | Nr |
+|---|---|---|
+| 13_LEISTEN_ZAEHLER/UI_Leiste_Ladebalken_01_768x48.png | 61 | 81 |
+| 13_LEISTEN_ZAEHLER/UI_Leiste_Beutel-Gewicht_01_512x48.png | 25 | 82 |
+| 13_LEISTEN_ZAEHLER/UI_Leiste_WaehrungGeld_01_320x72.png | 23 | 83 |
+| 13_LEISTEN_ZAEHLER/UI_Leiste_WaehrungEdelsteine_01_320x72.png | 24 | 84 |
+| 13_LEISTEN_ZAEHLER/UI_Leiste_WaehrungMarken_01_320x72.png | 23 | 85 |
+| 13_LEISTEN_ZAEHLER/UI_Leiste_Timer-Pille_01_256x64.png | 16 | 87 |
+| 13_LEISTEN_ZAEHLER/UI_Leiste_Multiplikatorx2_01_192x96.png | 16 | 88 |
+| 13_LEISTEN_ZAEHLER/UI_Leiste_Multiplikatorx3_01_192x96.png | 20 | 89 |
+| 13_LEISTEN_ZAEHLER/UI_Leiste_Combo-Zaehler_01_256x128.png | 31 | 90 |
+| 13_LEISTEN_ZAEHLER/UI_Leiste_SchadenszahlHintergrund_01_256x128.png | 38 | 91 |
+| 13_LEISTEN_ZAEHLER/UI_Leiste_KritischBurst_01_256x256.png | 81 | 92 |
+| 10_RAHMEN_UND_FENSTER/UI_Rahmen_Fensterklein_01_420x300.png | 114 | 93 |
+| 10_RAHMEN_UND_FENSTER/UI_Rahmen_Fenstermittel_01_640x420.png | 250 | 94 |
+| 10_RAHMEN_UND_FENSTER/UI_Rahmen_Fenstergross_01_860x540.png | 424 | 95 |
+| 10_RAHMEN_UND_FENSTER/UI_Rahmen_TitelbandAmber_01_640x80.png | 37 | 96 |
+| 10_RAHMEN_UND_FENSTER/UI_Rahmen_TitelbandGruen_01_640x80.png | 37 | 97 |
+| 10_RAHMEN_UND_FENSTER/UI_Rahmen_TitelbandCyan_01_640x80.png | 39 | 98 |
+| 10_RAHMEN_UND_FENSTER/UI_Rahmen_TitelbandViolett_01_640x80.png | 39 | 99 |
+| 10_RAHMEN_UND_FENSTER/UI_Rahmen_TitelbandRot_01_640x80.png | 37 | 100 |
+| 10_RAHMEN_UND_FENSTER/UI_Rahmen_SchliessenNormal_01_128x128.png | 26 | 101 |
+| 10_RAHMEN_UND_FENSTER/UI_Rahmen_SchliessenHover_01_128x128.png | 26 | 102 |
+| 10_RAHMEN_UND_FENSTER/UI_Rahmen_SchliessenGedrueckt_01_128x128.png | 19 | 103 |
+| 10_RAHMEN_UND_FENSTER/UI_Rahmen_Fussleiste_01_640x72.png | 34 | 104 |
+| 10_RAHMEN_UND_FENSTER/UI_Rahmen_Dialog-Rahmen_01_400x260.png | 80 | 105 |
+| 10_RAHMEN_UND_FENSTER/UI_Rahmen_Tooltip-Rahmen_01_256x128.png | 23 | 106 |
+| 10_RAHMEN_UND_FENSTER/UI_Rahmen_ToastErfolg_01_512x96.png | 38 | 107 |
+| 10_RAHMEN_UND_FENSTER/UI_Rahmen_ToastInfo_01_512x96.png | 40 | 108 |
+| 10_RAHMEN_UND_FENSTER/UI_Rahmen_ToastWarnung_01_512x96.png | 41 | 109 |
+| 10_RAHMEN_UND_FENSTER/UI_Rahmen_ToastFehler_01_512x96.png | 37 | 110 |
+| 10_RAHMEN_UND_FENSTER/UI_Rahmen_ToastBelohnung_01_512x96.png | 40 | 111 |
+| 10_RAHMEN_UND_FENSTER/UI_Rahmen_BannerEvent_01_1024x160.png | 125 | 112 |
+| 10_RAHMEN_UND_FENSTER/UI_Rahmen_BannerBoss_01_1024x160.png | 150 | 113 |
+| 10_RAHMEN_UND_FENSTER/UI_Rahmen_BannerSieg_01_1024x160.png | 129 | 114 |
+| 10_RAHMEN_UND_FENSTER/UI_Rahmen_BannerNiederlage_01_1024x160.png | 124 | 115 |
+| 10_RAHMEN_UND_FENSTER/UI_Rahmen_Ueberschrift-Schild_01_512x160.png | 55 | 116 |
+| 10_RAHMEN_UND_FENSTER/UI_Rahmen_Banderole_01_384x96.png | 48 | 117 |
+| 10_RAHMEN_UND_FENSTER/UI_Rahmen_Trennlinie_01_512x32.png | 16 | 118 |
+| 10_RAHMEN_UND_FENSTER/UI_Rahmen_EckeNiete_01_128x128.png | 17 | 119 |
+| 10_RAHMEN_UND_FENSTER/UI_Rahmen_EckeZahnrad_01_128x128.png | 22 | 120 |
+
+---
+
 # VOR DEM HOCHLADEN
 
 Nichts davon ist hochgeladen. Hochgeladen wird erst nach dem Ja des Nutzers ("Upload jetzt").
 
-**Gesamt: 410 Bilder, 13.07 MB (PNG auf der Platte).**
+**Gesamt: 449 Bilder, 15.44 MB (PNG auf der Platte).**
 
 | Datei (unter 05_fertig) | Pixel | KB | Zweck | Stelle im Code |
 |---|---|---|---|---|
+| 10_RAHMEN_UND_FENSTER/UI_Rahmen_Banderole_01_384x96.png | 384x115 | 47.5 | ? | ? |
+| 10_RAHMEN_UND_FENSTER/UI_Rahmen_BannerBoss_01_1024x160.png | 1024x139 | 150.3 | ? | ? |
+| 10_RAHMEN_UND_FENSTER/UI_Rahmen_BannerEvent_01_1024x160.png | 1024x145 | 125.1 | ? | ? |
+| 10_RAHMEN_UND_FENSTER/UI_Rahmen_BannerNiederlage_01_1024x160.png | 1024x145 | 124.4 | ? | ? |
+| 10_RAHMEN_UND_FENSTER/UI_Rahmen_BannerSieg_01_1024x160.png | 1024x145 | 129.2 | ? | ? |
+| 10_RAHMEN_UND_FENSTER/UI_Rahmen_Dialog-Rahmen_01_400x260.png | 400x248 | 80.1 | ? | ? |
+| 10_RAHMEN_UND_FENSTER/UI_Rahmen_EckeNiete_01_128x128.png | 128x128 | 17.3 | ? | ? |
+| 10_RAHMEN_UND_FENSTER/UI_Rahmen_EckeZahnrad_01_128x128.png | 128x127 | 22.4 | ? | ? |
+| 10_RAHMEN_UND_FENSTER/UI_Rahmen_Fenstergross_01_860x540.png | 860x553 | 424.1 | ? | ? |
+| 10_RAHMEN_UND_FENSTER/UI_Rahmen_Fensterklein_01_420x300.png | 420x298 | 113.9 | ? | ? |
+| 10_RAHMEN_UND_FENSTER/UI_Rahmen_Fenstermittel_01_640x420.png | 640x418 | 250.3 | ? | ? |
+| 10_RAHMEN_UND_FENSTER/UI_Rahmen_Fussleiste_01_640x72.png | 640x67 | 34.4 | ? | ? |
+| 10_RAHMEN_UND_FENSTER/UI_Rahmen_SchliessenGedrueckt_01_128x128.png | 128x123 | 19.1 | ? | ? |
+| 10_RAHMEN_UND_FENSTER/UI_Rahmen_SchliessenHover_01_128x128.png | 128x128 | 26.3 | ? | ? |
+| 10_RAHMEN_UND_FENSTER/UI_Rahmen_SchliessenNormal_01_128x128.png | 128x128 | 26.2 | ? | ? |
+| 10_RAHMEN_UND_FENSTER/UI_Rahmen_TitelbandAmber_01_640x80.png | 640x69 | 37.4 | ? | ? |
+| 10_RAHMEN_UND_FENSTER/UI_Rahmen_TitelbandCyan_01_640x80.png | 640x69 | 39.2 | ? | ? |
+| 10_RAHMEN_UND_FENSTER/UI_Rahmen_TitelbandGruen_01_640x80.png | 640x69 | 37.5 | ? | ? |
+| 10_RAHMEN_UND_FENSTER/UI_Rahmen_TitelbandRot_01_640x80.png | 640x69 | 37.1 | ? | ? |
+| 10_RAHMEN_UND_FENSTER/UI_Rahmen_TitelbandViolett_01_640x80.png | 640x69 | 38.7 | ? | ? |
+| 10_RAHMEN_UND_FENSTER/UI_Rahmen_ToastBelohnung_01_512x96.png | 512x84 | 39.6 | ? | ? |
+| 10_RAHMEN_UND_FENSTER/UI_Rahmen_ToastErfolg_01_512x96.png | 512x84 | 38.3 | ? | ? |
+| 10_RAHMEN_UND_FENSTER/UI_Rahmen_ToastFehler_01_512x96.png | 512x84 | 36.9 | ? | ? |
+| 10_RAHMEN_UND_FENSTER/UI_Rahmen_ToastInfo_01_512x96.png | 512x84 | 39.8 | ? | ? |
+| 10_RAHMEN_UND_FENSTER/UI_Rahmen_ToastWarnung_01_512x96.png | 512x84 | 41.2 | ? | ? |
+| 10_RAHMEN_UND_FENSTER/UI_Rahmen_Tooltip-Rahmen_01_256x128.png | 256x117 | 22.9 | ? | ? |
+| 10_RAHMEN_UND_FENSTER/UI_Rahmen_Trennlinie_01_512x32.png | 512x54 | 16.1 | ? | ? |
+| 10_RAHMEN_UND_FENSTER/UI_Rahmen_Ueberschrift-Schild_01_512x160.png | 512x156 | 55.4 | ? | ? |
 | 11_KNOEPFE/UI_Knopf_AllesEinsammeln_Aktiv.png | 256x82 | 26.5 | Knopf mit 5 Zustaenden | UiKit.button (ersetzt WindowKit.button, UiTheme.createButton) |
 | 11_KNOEPFE/UI_Knopf_AllesEinsammeln_Gedrueckt.png | 256x82 | 23.0 | Knopf mit 5 Zustaenden | UiKit.button (ersetzt WindowKit.button, UiTheme.createButton) |
 | 11_KNOEPFE/UI_Knopf_AllesEinsammeln_Gesperrt.png | 256x82 | 19.8 | Knopf mit 5 Zustaenden | UiKit.button (ersetzt WindowKit.button, UiTheme.createButton) |
@@ -157,14 +238,25 @@ Nichts davon ist hochgeladen. Hochgeladen wird erst nach dem Ja des Nutzers ("Up
 | 12_KARTEN_SLOTS/UI_Karte_ZaehlerPlakette_01_256x256.png | 256x181 | 44.9 | Zaehler-Plakette | UiKit.badge (Benachrichtigungszahl) |
 | 12_KARTEN_SLOTS/UI_Karte_ZonenKarte_01_512x160.png | 512x154 | 70.6 | Zonen-Zeile | UiKit.card in ZoneMapWindow |
 | 13_LEISTEN_ZAEHLER/UI_Leiste_BalkenLeer_01_512x48.png | 512x72 | 36.1 | Balken/Fuellung | UiKit.bar in MainHud (Leben, XP, Titan), WindowKit.bar |
+| 13_LEISTEN_ZAEHLER/UI_Leiste_Beutel-Gewicht_01_512x48.png | 512x49 | 24.6 | Balken/Fuellung | UiKit.bar in MainHud (Leben, XP, Titan), WindowKit.bar |
+| 13_LEISTEN_ZAEHLER/UI_Leiste_Combo-Zaehler_01_256x128.png | 256x113 | 31.2 | Zaehler-Plakette | UiKit.badge (Benachrichtigungszahl) |
 | 13_LEISTEN_ZAEHLER/UI_Leiste_FuellungAmber_01_512x40.png | 512x91 | 40.5 | Balken/Fuellung | UiKit.bar in MainHud (Leben, XP, Titan), WindowKit.bar |
 | 13_LEISTEN_ZAEHLER/UI_Leiste_FuellungCyan_01_512x40.png | 512x91 | 39.2 | Balken/Fuellung | UiKit.bar in MainHud (Leben, XP, Titan), WindowKit.bar |
 | 13_LEISTEN_ZAEHLER/UI_Leiste_FuellungGelb_01_512x40.png | 512x91 | 39.4 | Balken/Fuellung | UiKit.bar in MainHud (Leben, XP, Titan), WindowKit.bar |
 | 13_LEISTEN_ZAEHLER/UI_Leiste_FuellungGruen_01_512x40.png | 512x91 | 41.2 | Balken/Fuellung | UiKit.bar in MainHud (Leben, XP, Titan), WindowKit.bar |
 | 13_LEISTEN_ZAEHLER/UI_Leiste_FuellungRot_01_512x40.png | 512x91 | 40.0 | Balken/Fuellung | UiKit.bar in MainHud (Leben, XP, Titan), WindowKit.bar |
 | 13_LEISTEN_ZAEHLER/UI_Leiste_FuellungViolett_01_512x40.png | 512x92 | 41.0 | Balken/Fuellung | UiKit.bar in MainHud (Leben, XP, Titan), WindowKit.bar |
+| 13_LEISTEN_ZAEHLER/UI_Leiste_KritischBurst_01_256x256.png | 256x256 | 80.7 | Balken/Fuellung | UiKit.bar in MainHud (Leben, XP, Titan), WindowKit.bar |
+| 13_LEISTEN_ZAEHLER/UI_Leiste_Ladebalken_01_768x48.png | 768x80 | 61.3 | Balken/Fuellung | UiKit.bar in MainHud (Leben, XP, Titan), WindowKit.bar |
 | 13_LEISTEN_ZAEHLER/UI_Leiste_Leben_01_512x56.png | 512x100 | 46.7 | Balken/Fuellung | UiKit.bar in MainHud (Leben, XP, Titan), WindowKit.bar |
+| 13_LEISTEN_ZAEHLER/UI_Leiste_Multiplikatorx2_01_192x96.png | 192x86 | 16.1 | Balken/Fuellung | UiKit.bar in MainHud (Leben, XP, Titan), WindowKit.bar |
+| 13_LEISTEN_ZAEHLER/UI_Leiste_Multiplikatorx3_01_192x96.png | 192x96 | 20.4 | Balken/Fuellung | UiKit.bar in MainHud (Leben, XP, Titan), WindowKit.bar |
+| 13_LEISTEN_ZAEHLER/UI_Leiste_SchadenszahlHintergrund_01_256x128.png | 256x122 | 38.4 | Balken/Fuellung | UiKit.bar in MainHud (Leben, XP, Titan), WindowKit.bar |
+| 13_LEISTEN_ZAEHLER/UI_Leiste_Timer-Pille_01_256x64.png | 256x59 | 16.1 | Balken/Fuellung | UiKit.bar in MainHud (Leben, XP, Titan), WindowKit.bar |
 | 13_LEISTEN_ZAEHLER/UI_Leiste_Titan-Leben_01_1024x96.png | 1024x218 | 202.5 | Balken/Fuellung | UiKit.bar in MainHud (Leben, XP, Titan), WindowKit.bar |
+| 13_LEISTEN_ZAEHLER/UI_Leiste_WaehrungEdelsteine_01_320x72.png | 320x72 | 23.9 | Balken/Fuellung | UiKit.bar in MainHud (Leben, XP, Titan), WindowKit.bar |
+| 13_LEISTEN_ZAEHLER/UI_Leiste_WaehrungGeld_01_320x72.png | 320x72 | 23.2 | Balken/Fuellung | UiKit.bar in MainHud (Leben, XP, Titan), WindowKit.bar |
+| 13_LEISTEN_ZAEHLER/UI_Leiste_WaehrungMarken_01_320x72.png | 320x72 | 23.3 | Balken/Fuellung | UiKit.bar in MainHud (Leben, XP, Titan), WindowKit.bar |
 | 13_LEISTEN_ZAEHLER/UI_Leiste_XP-Leiste_01_768x56.png | 768x165 | 105.2 | Balken/Fuellung | UiKit.bar in MainHud (Leben, XP, Titan), WindowKit.bar |
 | 14_einzeln/UI_Icon_14_Batterie_128.png | 128x128 | 16.5 | Symbol 128 px | ShopIcons.draw (Bild statt gezeichnet), UiKit.icon |
 | 14_einzeln/UI_Icon_14_BossSplitter_128.png | 128x128 | 22.0 | Symbol 128 px | ShopIcons.draw (Bild statt gezeichnet), UiKit.icon |
@@ -416,11 +508,6 @@ Nichts davon ist hochgeladen. Hochgeladen wird erst nach dem Ja des Nutzers ("Up
 | 19_einzeln/UI_Icon_19_UpgradePfeil_128.png | 128x128 | 15.3 | Symbol 128 px | ShopIcons.draw (Bild statt gezeichnet), UiKit.icon |
 | 19_einzeln/UI_Icon_19_Wetter_128.png | 128x128 | 17.4 | Symbol 128 px | ShopIcons.draw (Bild statt gezeichnet), UiKit.icon |
 | 19_einzeln/UI_Icon_19_Zeitlimit_128.png | 128x128 | 22.6 | Symbol 128 px | ShopIcons.draw (Bild statt gezeichnet), UiKit.icon |
-
-**Speicher und Ladezeit am Handy (gerechnet aus Pixelzahl x 4 Byte x 1,33 fuer Mip-Stufen):**
-- Download aller Bilder zusammen: 13,1 MB (Knoepfe 4,3 / Karten 2,6 / Balken 0,6 / Symbole 5,6).
-- Bildspeicher, wenn ALLE gleichzeitig geladen waeren: 60 MB. Roblox laedt nur, was gezeigt wird: ein Fenster braucht grob 3 bis 8 MB.
-- Gemessen im Spiel erst nach dem Upload (Stufe B); bis dahin ist das eine Rechnung (Stufe D).
 
 ## Nicht in der Liste (warum)
 

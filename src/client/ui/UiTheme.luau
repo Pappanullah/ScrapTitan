@@ -673,6 +673,19 @@ function UiTheme.sideLayer(name: string): ScreenGui
 	return gui
 end
 
+-- UiKit haengt hier die Bild-Haut fuer Fenster ein (Titelband, Schliessen-Knopf); UiKit braucht UiTheme,
+-- darum kann UiTheme UiKit nicht selbst laden
+local _shellSkinner: ((root: Frame, header: Frame, closeBtn: TextButton, accent: Color3) -> ())? =
+	nil
+function UiTheme.setShellSkinner(skinner: (
+	root: Frame,
+	header: Frame,
+	closeBtn: TextButton,
+	accent: Color3
+) -> ()): ()
+	_shellSkinner = skinner
+end
+
 function UiTheme.createModalShell(
 	parent: Instance,
 	title: string,
@@ -766,6 +779,9 @@ function UiTheme.createModalShell(
 
 	if FeatureFlags.NEW_UI_KIT then
 		_kitFrame(root, header, titleLbl, title, accent)
+	end
+	if _shellSkinner then
+		_shellSkinner(root, header, closeBtn, accent)
 	end
 
 	local body = Instance.new("Frame")
