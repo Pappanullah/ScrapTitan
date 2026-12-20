@@ -33,13 +33,33 @@ if len(boxes) == 5:
         c = im.crop((x0, y0, x1, y1)); s = max(c.size)
         q = Image.new("RGBA", (s, s), (0, 0, 0, 0)); q.paste(c, ((s - c.width) // 2, (s - c.height) // 2))
         q.resize((256, 256), Image.LANCZOS).save(K + f"UI_Karte_RangPlakette{i}_01_256x256.png", optimize=True)
+# 2a) Kontrollkaestchen und Radio: Gemini malte Aus und An nebeneinander in ein Bild -> zwei Dateien
+for p in glob.glob(F + "11_KNOEPFE/UI_Knopf_*.png"):
+    b = os.path.basename(p)
+    if not any(k in b for k in ("Kontrollkaestchen", "Radio")) or b.endswith(("_Aus.png", "_An.png")): continue
+    im = Image.open(p).convert("RGBA")
+    cols = (np.array(im.getchannel("A")) > 24).any(axis=0)
+    runs, s = [], None
+    for x, v in enumerate(cols):
+        if v and s is None: s = x
+        if not v and s is not None: runs.append((s, x)); s = None
+    if s is not None: runs.append((s, len(cols)))
+    runs = [r for r in runs if r[1] - r[0] > 8]
+    if len(runs) >= 2:
+        # Schloss-Symbol am Gesperrt-Bild kann trennen: nur die zwei breitesten Gruppen, links/rechts
+        mitte = im.width // 2
+        for name, (x0, x1) in (("Aus", (0, mitte)), ("An", (mitte, im.width))):
+            h = im.crop((x0, 0, x1, im.height)); bb = h.getchannel("A").point(lambda v: 255 if v > 24 else 0).getbbox()
+            h.crop(bb).save(p[:-4] + "_" + name + ".png", optimize=True)
+        os.remove(p)
 # 2b) Knopf-Zustaende je Knopfart auf eine gemeinsame Leinwand (gleiche Groesse, gleiche Mitte)
 import collections
 arten = collections.defaultdict(list)
 for p in glob.glob(F + "11_KNOEPFE/UI_Knopf_*.png"):
     b = os.path.basename(p)[:-4]
     for z in ("Normal", "Hover", "Gedrueckt", "Gesperrt", "Aktiv"):
-        if b.endswith("_" + z): arten[b[:-len(z) - 1]].append(p)
+        for v in ("", "_Aus", "_An"):
+            if b.endswith("_" + z + v): arten[b[:-len(z) - 1 - len(v)] + v].append(p)
 for art, ps in arten.items():
     ims = [Image.open(p).convert("RGBA") for p in ps]
     W, H = max(i.width for i in ims), max(i.height for i in ims)

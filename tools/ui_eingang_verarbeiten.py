@@ -33,9 +33,15 @@ def key_out(im):
     ramp = np.clip((d - 70.0) / 90.0, 0, 1)
     kern = ndi.binary_dilation(d < 90, iterations=3)
     alpha = np.where(kern | (d < 90), ramp, 1.0)
+    # Gemini malt bei Hover oft einen rosa Leuchtring auf den Magenta-Grund: Rosa nahe am Hintergrund entfernen
+    r_, g_, b_ = a[:, :, 0], a[:, :, 1], a[:, :, 2]
+    rosa = ndi.binary_dilation(d < 90, iterations=7) & (r_ > g_ + 70) & (b_ > g_ + 50) & (r_ > b_ - 60) & (d < 210)
+    alpha = np.where(rosa, 0.0, alpha)
     out = a.copy()
-    e = (alpha > 0) & (alpha < 1)
-    out[e, 0] = np.minimum(out[e, 0], (out[e, 1] + out[e, 2]) / 2 + 20)
+    e = (alpha > 0.02) & (alpha < 1)
+    # echtes Entmischen: Randpixel = alpha*Farbe + (1-alpha)*Magenta -> Farbe zurueckrechnen (kein rosa Saum)
+    mag = np.array([255.0, 0, 255.0])
+    out[e] = np.clip((a[e] - (1 - alpha[e])[:, None] * mag) / alpha[e][:, None], 0, 255)
     return Image.fromarray(np.dstack([out, alpha * 255]).astype(np.uint8), "RGBA")
 
 def trim(im, pad=4):

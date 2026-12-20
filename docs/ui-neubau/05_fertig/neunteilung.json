@@ -1,71 +1,71 @@
 {
  "11_KNOEPFE/UI_Knopf_AllesEinsammeln_Aktiv.png": {
   "breite": 256,
-  "hoehe": 83,
+  "hoehe": 82,
   "gemessen": {
    "links": 76,
    "rechts": 25,
-   "oben": 24,
+   "oben": 23,
    "unten": 25
   },
   "empfohlen": {
-   "links": 27,
-   "rechts": 27,
-   "oben": 27,
-   "unten": 27
+   "links": 26,
+   "rechts": 26,
+   "oben": 26,
+   "unten": 26
   }
  },
  "11_KNOEPFE/UI_Knopf_AllesEinsammeln_Gedrueckt.png": {
   "breite": 256,
-  "hoehe": 83,
+  "hoehe": 82,
   "gemessen": {
    "links": 73,
    "rechts": 9,
-   "oben": 15,
+   "oben": 13,
    "unten": 16
   },
   "empfohlen": {
-   "links": 27,
-   "rechts": 27,
-   "oben": 27,
-   "unten": 27
+   "links": 26,
+   "rechts": 26,
+   "oben": 26,
+   "unten": 26
   }
  },
  "11_KNOEPFE/UI_Knopf_AllesEinsammeln_Gesperrt.png": {
   "breite": 256,
-  "hoehe": 83,
+  "hoehe": 82,
   "gemessen": {
    "links": 67,
    "rechts": 18,
-   "oben": 12,
+   "oben": 11,
    "unten": 16
   },
   "empfohlen": {
-   "links": 27,
-   "rechts": 27,
-   "oben": 27,
-   "unten": 27
+   "links": 26,
+   "rechts": 26,
+   "oben": 26,
+   "unten": 26
   }
  },
  "11_KNOEPFE/UI_Knopf_AllesEinsammeln_Hover.png": {
   "breite": 256,
-  "hoehe": 83,
+  "hoehe": 82,
   "gemessen": {
-   "links": 75,
-   "rechts": 18,
-   "oben": 21,
-   "unten": 24
+   "links": 74,
+   "rechts": 19,
+   "oben": 22,
+   "unten": 23
   },
   "empfohlen": {
-   "links": 27,
-   "rechts": 27,
-   "oben": 27,
-   "unten": 27
+   "links": 26,
+   "rechts": 26,
+   "oben": 26,
+   "unten": 26
   }
  },
  "11_KNOEPFE/UI_Knopf_AllesEinsammeln_Normal.png": {
   "breite": 256,
-  "hoehe": 83,
+  "hoehe": 82,
   "gemessen": {
    "links": 73,
    "rechts": 9,
@@ -73,20 +73,20 @@
    "unten": 22
   },
   "empfohlen": {
-   "links": 27,
-   "rechts": 27,
-   "oben": 27,
-   "unten": 27
+   "links": 26,
+   "rechts": 26,
+   "oben": 26,
+   "unten": 26
   }
  },
  "11_KNOEPFE/UI_Knopf_Aufwerten_Aktiv.png": {
   "breite": 256,
-  "hoehe": 81,
+  "hoehe": 80,
   "gemessen": {
    "links": 55,
    "rechts": 25,
-   "oben": 14,
-   "unten": 19
+   "oben": 13,
+   "unten": 18
   },
   "empfohlen": {
    "links": 26,
@@ -97,12 +97,12 @@
  },
  "11_KNOEPFE/UI_Knopf_Aufwerten_Gedrueckt.png": {
   "breite": 256,
-  "hoehe": 81,
+  "hoehe": 80,
   "gemessen": {
-   "links": 52,
-   "rechts": 20,
+   "links": 51,
+   "rechts": 19,
    "oben": 23,
-   "unten": 17
+   "unten": 16
   },
   "empfohlen": {
    "links": 26,
@@ -113,7 +113,7 @@
  },
  "11_KNOEPFE/UI_Knopf_Aufwerten_Gesperrt.png": {
   "breite": 256,
-  "hoehe": 81,
+  "hoehe": 80,
   "gemessen": {
    "links": 57,
    "rechts": 20,
@@ -129,12 +129,12 @@
  },
  "11_KNOEPFE/UI_Knopf_Aufwerten_Hover.png": {
   "breite": 256,
-  "hoehe": 81,
+  "hoehe": 80,
   "gemessen": {
    "links": 51,
    "rechts": 20,
-   "oben": 12,
-   "unten": 18
+   "oben": 11,
+   "unten": 17
   },
   "empfohlen": {
    "links": 26,
@@ -145,11 +145,11 @@
  },
  "11_KNOEPFE/UI_Knopf_Aufwerten_Normal.png": {
   "breite": 256,
-  "hoehe": 81,
+  "hoehe": 80,
   "gemessen": {
    "links": 51,
    "rechts": 20,
-   "oben": 23,
+   "oben": 22,
    "unten": 17
   },
   "empfohlen": {
@@ -161,92 +161,92 @@
  },
  "11_KNOEPFE/UI_Knopf_Ausruesten_Aktiv.png": {
   "breite": 256,
-  "hoehe": 99,
+  "hoehe": 98,
   "gemessen": {
-   "links": 34,
-   "rechts": 34,
+   "links": 33,
+   "rechts": 33,
    "oben": 20,
-   "unten": 27
+   "unten": 26
   },
   "empfohlen": {
-   "links": 32,
-   "rechts": 32,
-   "oben": 32,
-   "unten": 32
+   "links": 31,
+   "rechts": 31,
+   "oben": 31,
+   "unten": 31
   }
  },
  "11_KNOEPFE/UI_Knopf_Ausruesten_Gedrueckt.png": {
   "breite": 256,
-  "hoehe": 99,
+  "hoehe": 98,
   "gemessen": {
    "links": 12,
-   "rechts": 13,
+   "rechts": 12,
    "oben": 19,
-   "unten": 22
+   "unten": 21
   },
   "empfohlen": {
-   "links": 32,
-   "rechts": 32,
-   "oben": 32,
-   "unten": 32
+   "links": 31,
+   "rechts": 31,
+   "oben": 31,
+   "unten": 31
   }
  },
  "11_KNOEPFE/UI_Knopf_Ausruesten_Gesperrt.png": {
   "breite": 256,
-  "hoehe": 99,
+  "hoehe": 98,
   "gemessen": {
    "links": 70,
    "rechts": 26,
-   "oben": 31,
+   "oben": 30,
    "unten": 36
   },
   "empfohlen": {
-   "links": 32,
-   "rechts": 32,
-   "oben": 32,
-   "unten": 32
+   "links": 31,
+   "rechts": 31,
+   "oben": 31,
+   "unten": 31
   }
  },
  "11_KNOEPFE/UI_Knopf_Ausruesten_Hover.png": {
   "breite": 256,
-  "hoehe": 99,
+  "hoehe": 98,
   "gemessen": {
-   "links": 24,
-   "rechts": 24,
-   "oben": 16,
+   "links": 25,
+   "rechts": 23,
+   "oben": 15,
    "unten": 25
   },
   "empfohlen": {
-   "links": 32,
-   "rechts": 32,
-   "oben": 32,
-   "unten": 32
+   "links": 31,
+   "rechts": 31,
+   "oben": 31,
+   "unten": 31
   }
  },
  "11_KNOEPFE/UI_Knopf_Ausruesten_Normal.png": {
   "breite": 256,
-  "hoehe": 99,
+  "hoehe": 98,
   "gemessen": {
-   "links": 21,
+   "links": 20,
    "rechts": 19,
-   "oben": 17,
-   "unten": 26
+   "oben": 16,
+   "unten": 25
   },
   "empfohlen": {
-   "links": 32,
-   "rechts": 32,
-   "oben": 32,
-   "unten": 32
+   "links": 31,
+   "rechts": 31,
+   "oben": 31,
+   "unten": 31
   }
  },
  "11_KNOEPFE/UI_Knopf_Entsperren_Aktiv.png": {
   "breite": 256,
-  "hoehe": 110,
+  "hoehe": 109,
   "gemessen": {
-   "links": 82,
+   "links": 81,
    "rechts": 35,
    "oben": 33,
-   "unten": 37
+   "unten": 36
   },
   "empfohlen": {
    "links": 35,
@@ -257,12 +257,12 @@
  },
  "11_KNOEPFE/UI_Knopf_Entsperren_Gedrueckt.png": {
   "breite": 256,
-  "hoehe": 110,
+  "hoehe": 109,
   "gemessen": {
    "links": 76,
-   "rechts": 15,
-   "oben": 19,
-   "unten": 35
+   "rechts": 13,
+   "oben": 18,
+   "unten": 33
   },
   "empfohlen": {
    "links": 35,
@@ -273,12 +273,12 @@
  },
  "11_KNOEPFE/UI_Knopf_Entsperren_Gesperrt.png": {
   "breite": 256,
-  "hoehe": 110,
+  "hoehe": 109,
   "gemessen": {
    "links": 79,
-   "rechts": 30,
+   "rechts": 29,
    "oben": 32,
-   "unten": 34
+   "unten": 35
   },
   "empfohlen": {
    "links": 35,
@@ -289,12 +289,12 @@
  },
  "11_KNOEPFE/UI_Knopf_Entsperren_Hover.png": {
   "breite": 256,
-  "hoehe": 110,
+  "hoehe": 109,
   "gemessen": {
    "links": 79,
-   "rechts": 21,
+   "rechts": 20,
    "oben": 16,
-   "unten": 36
+   "unten": 35
   },
   "empfohlen": {
    "links": 35,
@@ -305,11 +305,11 @@
  },
  "11_KNOEPFE/UI_Knopf_Entsperren_Normal.png": {
   "breite": 256,
-  "hoehe": 110,
+  "hoehe": 109,
   "gemessen": {
    "links": 78,
    "rechts": 20,
-   "oben": 32,
+   "oben": 16,
    "unten": 36
   },
   "empfohlen": {
@@ -325,8 +325,8 @@
   "gemessen": {
    "links": 39,
    "rechts": 39,
-   "oben": 29,
-   "unten": 32
+   "oben": 22,
+   "unten": 31
   },
   "empfohlen": {
    "links": 39,
@@ -341,8 +341,8 @@
   "gemessen": {
    "links": 15,
    "rechts": 15,
-   "oben": 23,
-   "unten": 27
+   "oben": 24,
+   "unten": 26
   },
   "empfohlen": {
    "links": 39,
@@ -371,8 +371,8 @@
   "breite": 256,
   "hoehe": 123,
   "gemessen": {
-   "links": 28,
-   "rechts": 28,
+   "links": 24,
+   "rechts": 25,
    "oben": 21,
    "unten": 31
   },
@@ -389,7 +389,7 @@
   "gemessen": {
    "links": 21,
    "rechts": 21,
-   "oben": 20,
+   "oben": 19,
    "unten": 29
   },
   "empfohlen": {
@@ -401,12 +401,12 @@
  },
  "11_KNOEPFE/UI_Knopf_Gold-Kauf_Aktiv.png": {
   "breite": 256,
-  "hoehe": 106,
+  "hoehe": 105,
   "gemessen": {
    "links": 84,
    "rechts": 32,
    "oben": 33,
-   "unten": 34
+   "unten": 33
   },
   "empfohlen": {
    "links": 34,
@@ -417,7 +417,7 @@
  },
  "11_KNOEPFE/UI_Knopf_Gold-Kauf_Gedrueckt.png": {
   "breite": 256,
-  "hoehe": 106,
+  "hoehe": 105,
   "gemessen": {
    "links": 81,
    "rechts": 12,
@@ -433,12 +433,12 @@
  },
  "11_KNOEPFE/UI_Knopf_Gold-Kauf_Gesperrt.png": {
   "breite": 256,
-  "hoehe": 106,
+  "hoehe": 105,
   "gemessen": {
    "links": 73,
    "rechts": 25,
    "oben": 30,
-   "unten": 33
+   "unten": 32
   },
   "empfohlen": {
    "links": 34,
@@ -449,12 +449,12 @@
  },
  "11_KNOEPFE/UI_Knopf_Gold-Kauf_Hover.png": {
   "breite": 256,
-  "hoehe": 106,
+  "hoehe": 105,
   "gemessen": {
-   "links": 83,
-   "rechts": 25,
-   "oben": 33,
-   "unten": 33
+   "links": 82,
+   "rechts": 21,
+   "oben": 32,
+   "unten": 32
   },
   "empfohlen": {
    "links": 34,
@@ -465,7 +465,7 @@
  },
  "11_KNOEPFE/UI_Knopf_Gold-Kauf_Normal.png": {
   "breite": 256,
-  "hoehe": 106,
+  "hoehe": 105,
   "gemessen": {
    "links": 81,
    "rechts": 17,
@@ -479,45 +479,13 @@
    "unten": 34
   }
  },
- "11_KNOEPFE/UI_Knopf_Kontrollkaestchen_Aktiv.png": {
-  "breite": 256,
-  "hoehe": 122,
+ "11_KNOEPFE/UI_Knopf_Kontrollkaestchen_Aktiv_An.png": {
+  "breite": 122,
+  "hoehe": 121,
   "gemessen": {
-   "links": 102,
-   "rechts": 101,
-   "oben": 37,
-   "unten": 39
-  },
-  "empfohlen": {
-   "links": 39,
-   "rechts": 39,
-   "oben": 39,
-   "unten": 39
-  }
- },
- "11_KNOEPFE/UI_Knopf_Kontrollkaestchen_Gedrueckt.png": {
-  "breite": 256,
-  "hoehe": 122,
-  "gemessen": {
-   "links": 102,
-   "rechts": 101,
-   "oben": 34,
-   "unten": 31
-  },
-  "empfohlen": {
-   "links": 39,
-   "rechts": 39,
-   "oben": 39,
-   "unten": 39
-  }
- },
- "11_KNOEPFE/UI_Knopf_Kontrollkaestchen_Gesperrt.png": {
-  "breite": 256,
-  "hoehe": 122,
-  "gemessen": {
-   "links": 101,
-   "rechts": 103,
-   "oben": 46,
+   "links": 44,
+   "rechts": 44,
+   "oben": 42,
    "unten": 44
   },
   "empfohlen": {
@@ -527,14 +495,14 @@
    "unten": 39
   }
  },
- "11_KNOEPFE/UI_Knopf_Kontrollkaestchen_Hover.png": {
-  "breite": 256,
-  "hoehe": 122,
+ "11_KNOEPFE/UI_Knopf_Kontrollkaestchen_Aktiv_Aus.png": {
+  "breite": 122,
+  "hoehe": 121,
   "gemessen": {
-   "links": 102,
-   "rechts": 101,
-   "oben": 29,
-   "unten": 33
+   "links": 35,
+   "rechts": 35,
+   "oben": 35,
+   "unten": 35
   },
   "empfohlen": {
    "links": 39,
@@ -543,14 +511,126 @@
    "unten": 39
   }
  },
- "11_KNOEPFE/UI_Knopf_Kontrollkaestchen_Normal.png": {
-  "breite": 256,
-  "hoehe": 122,
+ "11_KNOEPFE/UI_Knopf_Kontrollkaestchen_Gedrueckt_An.png": {
+  "breite": 122,
+  "hoehe": 121,
   "gemessen": {
-   "links": 102,
-   "rechts": 101,
-   "oben": 34,
-   "unten": 38
+   "links": 45,
+   "rechts": 45,
+   "oben": 40,
+   "unten": 44
+  },
+  "empfohlen": {
+   "links": 39,
+   "rechts": 39,
+   "oben": 39,
+   "unten": 39
+  }
+ },
+ "11_KNOEPFE/UI_Knopf_Kontrollkaestchen_Gedrueckt_Aus.png": {
+  "breite": 122,
+  "hoehe": 121,
+  "gemessen": {
+   "links": 26,
+   "rechts": 25,
+   "oben": 26,
+   "unten": 29
+  },
+  "empfohlen": {
+   "links": 39,
+   "rechts": 39,
+   "oben": 39,
+   "unten": 39
+  }
+ },
+ "11_KNOEPFE/UI_Knopf_Kontrollkaestchen_Gesperrt_An.png": {
+  "breite": 122,
+  "hoehe": 121,
+  "gemessen": {
+   "links": 43,
+   "rechts": 22,
+   "oben": 46,
+   "unten": 45
+  },
+  "empfohlen": {
+   "links": 39,
+   "rechts": 39,
+   "oben": 39,
+   "unten": 39
+  }
+ },
+ "11_KNOEPFE/UI_Knopf_Kontrollkaestchen_Gesperrt_Aus.png": {
+  "breite": 122,
+  "hoehe": 121,
+  "gemessen": {
+   "links": 37,
+   "rechts": 21,
+   "oben": 44,
+   "unten": 43
+  },
+  "empfohlen": {
+   "links": 39,
+   "rechts": 39,
+   "oben": 39,
+   "unten": 39
+  }
+ },
+ "11_KNOEPFE/UI_Knopf_Kontrollkaestchen_Hover_An.png": {
+  "breite": 122,
+  "hoehe": 121,
+  "gemessen": {
+   "links": 43,
+   "rechts": 43,
+   "oben": 41,
+   "unten": 44
+  },
+  "empfohlen": {
+   "links": 39,
+   "rechts": 39,
+   "oben": 39,
+   "unten": 39
+  }
+ },
+ "11_KNOEPFE/UI_Knopf_Kontrollkaestchen_Hover_Aus.png": {
+  "breite": 122,
+  "hoehe": 121,
+  "gemessen": {
+   "links": 28,
+   "rechts": 28,
+   "oben": 28,
+   "unten": 31
+  },
+  "empfohlen": {
+   "links": 39,
+   "rechts": 39,
+   "oben": 39,
+   "unten": 39
+  }
+ },
+ "11_KNOEPFE/UI_Knopf_Kontrollkaestchen_Normal_An.png": {
+  "breite": 122,
+  "hoehe": 121,
+  "gemessen": {
+   "links": 44,
+   "rechts": 45,
+   "oben": 40,
+   "unten": 44
+  },
+  "empfohlen": {
+   "links": 39,
+   "rechts": 39,
+   "oben": 39,
+   "unten": 39
+  }
+ },
+ "11_KNOEPFE/UI_Knopf_Kontrollkaestchen_Normal_Aus.png": {
+  "breite": 122,
+  "hoehe": 121,
+  "gemessen": {
+   "links": 27,
+   "rechts": 26,
+   "oben": 26,
+   "unten": 30
   },
   "empfohlen": {
    "links": 39,
@@ -561,11 +641,11 @@
  },
  "11_KNOEPFE/UI_Knopf_Max_Aktiv.png": {
   "breite": 256,
-  "hoehe": 109,
+  "hoehe": 108,
   "gemessen": {
-   "links": 29,
+   "links": 28,
    "rechts": 29,
-   "oben": 27,
+   "oben": 26,
    "unten": 30
   },
   "empfohlen": {
@@ -577,11 +657,11 @@
  },
  "11_KNOEPFE/UI_Knopf_Max_Gedrueckt.png": {
   "breite": 256,
-  "hoehe": 109,
+  "hoehe": 108,
   "gemessen": {
    "links": 13,
    "rechts": 13,
-   "oben": 21,
+   "oben": 20,
    "unten": 25
   },
   "empfohlen": {
@@ -593,12 +673,12 @@
  },
  "11_KNOEPFE/UI_Knopf_Max_Gesperrt.png": {
   "breite": 256,
-  "hoehe": 109,
+  "hoehe": 108,
   "gemessen": {
    "links": 64,
-   "rechts": 25,
-   "oben": 32,
-   "unten": 29
+   "rechts": 26,
+   "oben": 24,
+   "unten": 37
   },
   "empfohlen": {
    "links": 35,
@@ -609,12 +689,12 @@
  },
  "11_KNOEPFE/UI_Knopf_Max_Hover.png": {
   "breite": 256,
-  "hoehe": 109,
+  "hoehe": 108,
   "gemessen": {
-   "links": 25,
-   "rechts": 27,
-   "oben": 21,
-   "unten": 30
+   "links": 22,
+   "rechts": 23,
+   "oben": 19,
+   "unten": 28
   },
   "empfohlen": {
    "links": 35,
@@ -625,12 +705,12 @@
  },
  "11_KNOEPFE/UI_Knopf_Max_Normal.png": {
   "breite": 256,
-  "hoehe": 109,
+  "hoehe": 108,
   "gemessen": {
    "links": 18,
    "rechts": 18,
-   "oben": 19,
-   "unten": 28
+   "oben": 18,
+   "unten": 27
   },
   "empfohlen": {
    "links": 35,
@@ -644,9 +724,9 @@
   "hoehe": 256,
   "gemessen": {
    "links": 81,
-   "rechts": 82,
-   "oben": 68,
-   "unten": 68
+   "rechts": 81,
+   "oben": 69,
+   "unten": 67
   },
   "empfohlen": {
    "links": 82,
@@ -661,7 +741,7 @@
   "gemessen": {
    "links": 75,
    "rechts": 75,
-   "oben": 52,
+   "oben": 53,
    "unten": 40
   },
   "empfohlen": {
@@ -691,10 +771,10 @@
   "breite": 256,
   "hoehe": 256,
   "gemessen": {
-   "links": 81,
-   "rechts": 81,
-   "oben": 103,
-   "unten": 53
+   "links": 79,
+   "rechts": 80,
+   "oben": 102,
+   "unten": 50
   },
   "empfohlen": {
    "links": 82,
@@ -709,7 +789,7 @@
   "gemessen": {
    "links": 75,
    "rechts": 76,
-   "oben": 100,
+   "oben": 99,
    "unten": 45
   },
   "empfohlen": {
@@ -725,7 +805,7 @@
   "gemessen": {
    "links": 98,
    "rechts": 90,
-   "oben": 97,
+   "oben": 98,
    "unten": 98
   },
   "empfohlen": {
@@ -739,8 +819,8 @@
   "breite": 256,
   "hoehe": 256,
   "gemessen": {
-   "links": 97,
-   "rechts": 85,
+   "links": 96,
+   "rechts": 83,
    "oben": 99,
    "unten": 97
   },
@@ -755,8 +835,8 @@
   "breite": 256,
   "hoehe": 256,
   "gemessen": {
-   "links": 95,
-   "rechts": 100,
+   "links": 94,
+   "rechts": 99,
    "oben": 102,
    "unten": 101
   },
@@ -771,10 +851,10 @@
   "breite": 256,
   "hoehe": 256,
   "gemessen": {
-   "links": 98,
+   "links": 99,
    "rechts": 93,
-   "oben": 98,
-   "unten": 99
+   "oben": 99,
+   "unten": 100
   },
   "empfohlen": {
    "links": 82,
@@ -788,7 +868,7 @@
   "hoehe": 256,
   "gemessen": {
    "links": 97,
-   "rechts": 85,
+   "rechts": 83,
    "oben": 99,
    "unten": 98
   },
@@ -804,7 +884,7 @@
   "hoehe": 256,
   "gemessen": {
    "links": 93,
-   "rechts": 98,
+   "rechts": 97,
    "oben": 101,
    "unten": 100
   },
@@ -819,8 +899,8 @@
   "breite": 256,
   "hoehe": 256,
   "gemessen": {
-   "links": 89,
-   "rechts": 96,
+   "links": 88,
+   "rechts": 95,
    "oben": 101,
    "unten": 98
   },
@@ -836,7 +916,7 @@
   "hoehe": 256,
   "gemessen": {
    "links": 97,
-   "rechts": 96,
+   "rechts": 95,
    "oben": 101,
    "unten": 98
   },
@@ -851,9 +931,9 @@
   "breite": 256,
   "hoehe": 256,
   "gemessen": {
-   "links": 95,
+   "links": 94,
    "rechts": 98,
-   "oben": 101,
+   "oben": 102,
    "unten": 100
   },
   "empfohlen": {
@@ -867,8 +947,8 @@
   "breite": 256,
   "hoehe": 256,
   "gemessen": {
-   "links": 89,
-   "rechts": 96,
+   "links": 88,
+   "rechts": 95,
    "oben": 100,
    "unten": 100
   },
@@ -881,82 +961,82 @@
  },
  "11_KNOEPFE/UI_Knopf_Pille_Aktiv.png": {
   "breite": 256,
-  "hoehe": 96,
+  "hoehe": 95,
   "gemessen": {
    "links": 38,
    "rechts": 36,
    "oben": 26,
-   "unten": 24
+   "unten": 23
   },
   "empfohlen": {
-   "links": 31,
-   "rechts": 31,
-   "oben": 31,
-   "unten": 31
+   "links": 30,
+   "rechts": 30,
+   "oben": 30,
+   "unten": 30
   }
  },
  "11_KNOEPFE/UI_Knopf_Pille_Gedrueckt.png": {
   "breite": 256,
-  "hoehe": 96,
+  "hoehe": 95,
   "gemessen": {
-   "links": 31,
+   "links": 30,
    "rechts": 28,
    "oben": 23,
    "unten": 22
   },
   "empfohlen": {
-   "links": 31,
-   "rechts": 31,
-   "oben": 31,
-   "unten": 31
+   "links": 30,
+   "rechts": 30,
+   "oben": 30,
+   "unten": 30
   }
  },
  "11_KNOEPFE/UI_Knopf_Pille_Gesperrt.png": {
   "breite": 256,
-  "hoehe": 96,
+  "hoehe": 95,
   "gemessen": {
    "links": 57,
    "rechts": 29,
-   "oben": 30,
-   "unten": 31
+   "oben": 29,
+   "unten": 32
   },
   "empfohlen": {
-   "links": 31,
-   "rechts": 31,
-   "oben": 31,
-   "unten": 31
+   "links": 30,
+   "rechts": 30,
+   "oben": 30,
+   "unten": 30
   }
  },
  "11_KNOEPFE/UI_Knopf_Pille_Hover.png": {
   "breite": 256,
-  "hoehe": 96,
+  "hoehe": 95,
   "gemessen": {
-   "links": 37,
-   "rechts": 35,
-   "oben": 28,
-   "unten": 27
+   "links": 34,
+   "rechts": 33,
+   "oben": 26,
+   "unten": 25
   },
   "empfohlen": {
-   "links": 31,
-   "rechts": 31,
-   "oben": 31,
-   "unten": 31
+   "links": 30,
+   "rechts": 30,
+   "oben": 30,
+   "unten": 30
   }
  },
  "11_KNOEPFE/UI_Knopf_Pille_Normal.png": {
   "breite": 256,
-  "hoehe": 96,
+  "hoehe": 95,
   "gemessen": {
-   "links": 31,
+   "links": 30,
    "rechts": 28,
    "oben": 24,
    "unten": 23
   },
   "empfohlen": {
-   "links": 31,
-   "rechts": 31,
-   "oben": 31,
-   "unten": 31
+   "links": 30,
+   "rechts": 30,
+   "oben": 30,
+   "unten": 30
   }
  },
  "11_KNOEPFE/UI_Knopf_Plus_Aktiv.png": {
@@ -980,9 +1060,9 @@
   "hoehe": 256,
   "gemessen": {
    "links": 70,
-   "rechts": 71,
+   "rechts": 70,
    "oben": 70,
-   "unten": 72
+   "unten": 71
   },
   "empfohlen": {
    "links": 82,
@@ -996,8 +1076,8 @@
   "hoehe": 256,
   "gemessen": {
    "links": 87,
-   "rechts": 54,
-   "oben": 53,
+   "rechts": 53,
+   "oben": 65,
    "unten": 79
   },
   "empfohlen": {
@@ -1011,10 +1091,10 @@
   "breite": 256,
   "hoehe": 256,
   "gemessen": {
-   "links": 77,
-   "rechts": 77,
-   "oben": 74,
-   "unten": 79
+   "links": 75,
+   "rechts": 75,
+   "oben": 72,
+   "unten": 78
   },
   "empfohlen": {
    "links": 82,
@@ -1027,7 +1107,7 @@
   "breite": 256,
   "hoehe": 256,
   "gemessen": {
-   "links": 71,
+   "links": 70,
    "rechts": 71,
    "oben": 69,
    "unten": 73
@@ -1043,7 +1123,7 @@
   "breite": 256,
   "hoehe": 115,
   "gemessen": {
-   "links": 35,
+   "links": 34,
    "rechts": 36,
    "oben": 29,
    "unten": 27
@@ -1076,8 +1156,8 @@
   "hoehe": 115,
   "gemessen": {
    "links": 71,
-   "rechts": 37,
-   "oben": 34,
+   "rechts": 36,
+   "oben": 33,
    "unten": 34
   },
   "empfohlen": {
@@ -1091,10 +1171,10 @@
   "breite": 256,
   "hoehe": 115,
   "gemessen": {
-   "links": 29,
+   "links": 28,
    "rechts": 37,
    "oben": 25,
-   "unten": 24
+   "unten": 23
   },
   "empfohlen": {
    "links": 37,
@@ -1124,8 +1204,8 @@
   "hoehe": 120,
   "gemessen": {
    "links": 36,
-   "rechts": 36,
-   "oben": 34,
+   "rechts": 35,
+   "oben": 33,
    "unten": 30
   },
   "empfohlen": {
@@ -1140,8 +1220,8 @@
   "hoehe": 120,
   "gemessen": {
    "links": 26,
-   "rechts": 17,
-   "oben": 22,
+   "rechts": 16,
+   "oben": 21,
    "unten": 25
   },
   "empfohlen": {
@@ -1155,9 +1235,9 @@
   "breite": 256,
   "hoehe": 120,
   "gemessen": {
-   "links": 74,
+   "links": 73,
    "rechts": 33,
-   "oben": 35,
+   "oben": 34,
    "unten": 46
   },
   "empfohlen": {
@@ -1190,7 +1270,7 @@
    "links": 30,
    "rechts": 30,
    "oben": 19,
-   "unten": 29
+   "unten": 28
   },
   "empfohlen": {
    "links": 38,
@@ -1199,12 +1279,44 @@
    "unten": 38
   }
  },
- "11_KNOEPFE/UI_Knopf_Radio_Aktiv.png": {
-  "breite": 256,
+ "11_KNOEPFE/UI_Knopf_Radio_Aktiv_An.png": {
+  "breite": 124,
   "hoehe": 124,
   "gemessen": {
-   "links": 102,
-   "rechts": 102,
+   "links": 49,
+   "rechts": 49,
+   "oben": 49,
+   "unten": 49
+  },
+  "empfohlen": {
+   "links": 40,
+   "rechts": 40,
+   "oben": 40,
+   "unten": 40
+  }
+ },
+ "11_KNOEPFE/UI_Knopf_Radio_Aktiv_Aus.png": {
+  "breite": 124,
+  "hoehe": 124,
+  "gemessen": {
+   "links": 47,
+   "rechts": 48,
+   "oben": 47,
+   "unten": 48
+  },
+  "empfohlen": {
+   "links": 40,
+   "rechts": 40,
+   "oben": 40,
+   "unten": 40
+  }
+ },
+ "11_KNOEPFE/UI_Knopf_Radio_Gedrueckt_An.png": {
+  "breite": 124,
+  "hoehe": 124,
+  "gemessen": {
+   "links": 48,
+   "rechts": 48,
    "oben": 48,
    "unten": 49
   },
@@ -1215,14 +1327,14 @@
    "unten": 40
   }
  },
- "11_KNOEPFE/UI_Knopf_Radio_Gedrueckt.png": {
-  "breite": 256,
+ "11_KNOEPFE/UI_Knopf_Radio_Gedrueckt_Aus.png": {
+  "breite": 124,
   "hoehe": 124,
   "gemessen": {
-   "links": 102,
-   "rechts": 102,
-   "oben": 48,
-   "unten": 48
+   "links": 45,
+   "rechts": 46,
+   "oben": 45,
+   "unten": 46
   },
   "empfohlen": {
    "links": 40,
@@ -1231,12 +1343,12 @@
    "unten": 40
   }
  },
- "11_KNOEPFE/UI_Knopf_Radio_Gesperrt.png": {
-  "breite": 256,
+ "11_KNOEPFE/UI_Knopf_Radio_Gesperrt_An.png": {
+  "breite": 124,
   "hoehe": 124,
   "gemessen": {
-   "links": 101,
-   "rechts": 103,
+   "links": 48,
+   "rechts": 45,
    "oben": 47,
    "unten": 47
   },
@@ -1247,13 +1359,29 @@
    "unten": 40
   }
  },
- "11_KNOEPFE/UI_Knopf_Radio_Hover.png": {
-  "breite": 256,
+ "11_KNOEPFE/UI_Knopf_Radio_Gesperrt_Aus.png": {
+  "breite": 124,
   "hoehe": 124,
   "gemessen": {
-   "links": 103,
-   "rechts": 103,
-   "oben": 48,
+   "links": 48,
+   "rechts": 44,
+   "oben": 46,
+   "unten": 46
+  },
+  "empfohlen": {
+   "links": 40,
+   "rechts": 40,
+   "oben": 40,
+   "unten": 40
+  }
+ },
+ "11_KNOEPFE/UI_Knopf_Radio_Hover_An.png": {
+  "breite": 124,
+  "hoehe": 124,
+  "gemessen": {
+   "links": 48,
+   "rechts": 48,
+   "oben": 49,
    "unten": 49
   },
   "empfohlen": {
@@ -1263,13 +1391,29 @@
    "unten": 40
   }
  },
- "11_KNOEPFE/UI_Knopf_Radio_Normal.png": {
-  "breite": 256,
+ "11_KNOEPFE/UI_Knopf_Radio_Hover_Aus.png": {
+  "breite": 124,
   "hoehe": 124,
   "gemessen": {
-   "links": 103,
-   "rechts": 102,
-   "oben": 48,
+   "links": 48,
+   "rechts": 48,
+   "oben": 47,
+   "unten": 47
+  },
+  "empfohlen": {
+   "links": 40,
+   "rechts": 40,
+   "oben": 40,
+   "unten": 40
+  }
+ },
+ "11_KNOEPFE/UI_Knopf_Radio_Normal_An.png": {
+  "breite": 124,
+  "hoehe": 124,
+  "gemessen": {
+   "links": 48,
+   "rechts": 48,
+   "oben": 49,
    "unten": 48
   },
   "empfohlen": {
@@ -1277,6 +1421,38 @@
    "rechts": 40,
    "oben": 40,
    "unten": 40
+  }
+ },
+ "11_KNOEPFE/UI_Knopf_Radio_Normal_Aus.png": {
+  "breite": 124,
+  "hoehe": 124,
+  "gemessen": {
+   "links": 46,
+   "rechts": 46,
+   "oben": 46,
+   "unten": 46
+  },
+  "empfohlen": {
+   "links": 40,
+   "rechts": 40,
+   "oben": 40,
+   "unten": 40
+  }
+ },
+ "11_KNOEPFE/UI_Knopf_Rebirth_5Zustaende.png": {
+  "breite": 162,
+  "hoehe": 256,
+  "gemessen": {
+   "links": 42,
+   "rechts": 17,
+   "oben": 97,
+   "unten": 102
+  },
+  "empfohlen": {
+   "links": 82,
+   "rechts": 82,
+   "oben": 82,
+   "unten": 82
   }
  },
  "11_KNOEPFE/UI_Knopf_Rebirth_Aktiv.png": {
@@ -1332,7 +1508,7 @@
   "hoehe": 80,
   "gemessen": {
    "links": 62,
-   "rechts": 19,
+   "rechts": 20,
    "oben": 14,
    "unten": 17
   },
@@ -1364,9 +1540,9 @@
   "hoehe": 256,
   "gemessen": {
    "links": 93,
-   "rechts": 94,
+   "rechts": 93,
    "oben": 92,
-   "unten": 92
+   "unten": 90
   },
   "empfohlen": {
    "links": 82,
@@ -1379,10 +1555,10 @@
   "breite": 255,
   "hoehe": 256,
   "gemessen": {
-   "links": 89,
-   "rechts": 88,
-   "oben": 88,
-   "unten": 86
+   "links": 88,
+   "rechts": 87,
+   "oben": 87,
+   "unten": 84
   },
   "empfohlen": {
    "links": 82,
@@ -1395,10 +1571,10 @@
   "breite": 255,
   "hoehe": 256,
   "gemessen": {
-   "links": 89,
-   "rechts": 89,
-   "oben": 99,
-   "unten": 101
+   "links": 88,
+   "rechts": 88,
+   "oben": 93,
+   "unten": 99
   },
   "empfohlen": {
    "links": 82,
@@ -1411,10 +1587,10 @@
   "breite": 255,
   "hoehe": 256,
   "gemessen": {
-   "links": 94,
-   "rechts": 94,
+   "links": 93,
+   "rechts": 93,
    "oben": 94,
-   "unten": 94
+   "unten": 93
   },
   "empfohlen": {
    "links": 82,
@@ -1428,9 +1604,9 @@
   "hoehe": 256,
   "gemessen": {
    "links": 88,
-   "rechts": 88,
-   "oben": 87,
-   "unten": 85
+   "rechts": 87,
+   "oben": 89,
+   "unten": 84
   },
   "empfohlen": {
    "links": 82,
@@ -1443,9 +1619,9 @@
   "breite": 256,
   "hoehe": 100,
   "gemessen": {
-   "links": 33,
+   "links": 32,
    "rechts": 33,
-   "oben": 29,
+   "oben": 28,
    "unten": 27
   },
   "empfohlen": {
@@ -1477,7 +1653,7 @@
   "gemessen": {
    "links": 67,
    "rechts": 26,
-   "oben": 23,
+   "oben": 22,
    "unten": 37
   },
   "empfohlen": {
@@ -1491,9 +1667,9 @@
   "breite": 256,
   "hoehe": 100,
   "gemessen": {
-   "links": 30,
-   "rechts": 30,
-   "oben": 19,
+   "links": 28,
+   "rechts": 28,
+   "oben": 17,
    "unten": 26
   },
   "empfohlen": {
@@ -1508,7 +1684,7 @@
   "hoehe": 100,
   "gemessen": {
    "links": 26,
-   "rechts": 26,
+   "rechts": 25,
    "oben": 16,
    "unten": 25
   },
@@ -1521,167 +1697,167 @@
  },
  "11_KNOEPFE/UI_Knopf_TabAktiv_Aktiv.png": {
   "breite": 256,
-  "hoehe": 196,
+  "hoehe": 194,
   "gemessen": {
    "links": 29,
    "rechts": 29,
-   "oben": 36,
-   "unten": 17
+   "oben": 35,
+   "unten": 16
   },
   "empfohlen": {
-   "links": 63,
-   "rechts": 63,
-   "oben": 63,
-   "unten": 63
+   "links": 62,
+   "rechts": 62,
+   "oben": 62,
+   "unten": 62
   }
  },
  "11_KNOEPFE/UI_Knopf_TabAktiv_Gedrueckt.png": {
   "breite": 256,
-  "hoehe": 196,
+  "hoehe": 194,
   "gemessen": {
    "links": 21,
    "rechts": 20,
-   "oben": 32,
-   "unten": 21
+   "oben": 30,
+   "unten": 20
   },
   "empfohlen": {
-   "links": 63,
-   "rechts": 63,
-   "oben": 63,
-   "unten": 63
+   "links": 62,
+   "rechts": 62,
+   "oben": 62,
+   "unten": 62
   }
  },
  "11_KNOEPFE/UI_Knopf_TabAktiv_Gesperrt.png": {
   "breite": 256,
-  "hoehe": 196,
+  "hoehe": 194,
   "gemessen": {
    "links": 72,
    "rechts": 32,
-   "oben": 43,
-   "unten": 27
+   "oben": 40,
+   "unten": 26
   },
   "empfohlen": {
-   "links": 63,
-   "rechts": 63,
-   "oben": 63,
-   "unten": 63
+   "links": 62,
+   "rechts": 62,
+   "oben": 62,
+   "unten": 62
   }
  },
  "11_KNOEPFE/UI_Knopf_TabAktiv_Hover.png": {
   "breite": 256,
-  "hoehe": 196,
+  "hoehe": 194,
   "gemessen": {
-   "links": 39,
-   "rechts": 39,
-   "oben": 41,
-   "unten": 30
+   "links": 36,
+   "rechts": 36,
+   "oben": 39,
+   "unten": 29
   },
   "empfohlen": {
-   "links": 63,
-   "rechts": 63,
-   "oben": 63,
-   "unten": 63
+   "links": 62,
+   "rechts": 62,
+   "oben": 62,
+   "unten": 62
   }
  },
  "11_KNOEPFE/UI_Knopf_TabAktiv_Normal.png": {
   "breite": 256,
-  "hoehe": 196,
+  "hoehe": 194,
   "gemessen": {
-   "links": 24,
+   "links": 23,
    "rechts": 21,
-   "oben": 33,
-   "unten": 21
+   "oben": 31,
+   "unten": 20
   },
   "empfohlen": {
-   "links": 63,
-   "rechts": 63,
-   "oben": 63,
-   "unten": 63
+   "links": 62,
+   "rechts": 62,
+   "oben": 62,
+   "unten": 62
   }
  },
  "11_KNOEPFE/UI_Knopf_TabInaktiv_Aktiv.png": {
   "breite": 256,
-  "hoehe": 208,
+  "hoehe": 206,
   "gemessen": {
    "links": 31,
    "rechts": 31,
    "oben": 44,
-   "unten": 33
+   "unten": 32
   },
   "empfohlen": {
-   "links": 67,
-   "rechts": 67,
-   "oben": 67,
-   "unten": 67
+   "links": 66,
+   "rechts": 66,
+   "oben": 66,
+   "unten": 66
   }
  },
  "11_KNOEPFE/UI_Knopf_TabInaktiv_Gedrueckt.png": {
   "breite": 256,
-  "hoehe": 208,
+  "hoehe": 206,
   "gemessen": {
    "links": 23,
-   "rechts": 24,
-   "oben": 41,
-   "unten": 11
+   "rechts": 23,
+   "oben": 40,
+   "unten": 10
   },
   "empfohlen": {
-   "links": 67,
-   "rechts": 67,
-   "oben": 67,
-   "unten": 67
+   "links": 66,
+   "rechts": 66,
+   "oben": 66,
+   "unten": 66
   }
  },
  "11_KNOEPFE/UI_Knopf_TabInaktiv_Gesperrt.png": {
   "breite": 256,
-  "hoehe": 208,
+  "hoehe": 206,
   "gemessen": {
    "links": 65,
-   "rechts": 19,
-   "oben": 34,
-   "unten": 29
+   "rechts": 18,
+   "oben": 32,
+   "unten": 28
   },
   "empfohlen": {
-   "links": 67,
-   "rechts": 67,
-   "oben": 67,
-   "unten": 67
+   "links": 66,
+   "rechts": 66,
+   "oben": 66,
+   "unten": 66
   }
  },
  "11_KNOEPFE/UI_Knopf_TabInaktiv_Hover.png": {
   "breite": 256,
-  "hoehe": 208,
+  "hoehe": 206,
   "gemessen": {
-   "links": 37,
-   "rechts": 36,
-   "oben": 48,
-   "unten": 36
+   "links": 33,
+   "rechts": 33,
+   "oben": 46,
+   "unten": 34
   },
   "empfohlen": {
-   "links": 67,
-   "rechts": 67,
-   "oben": 67,
-   "unten": 67
+   "links": 66,
+   "rechts": 66,
+   "oben": 66,
+   "unten": 66
   }
  },
  "11_KNOEPFE/UI_Knopf_TabInaktiv_Normal.png": {
   "breite": 256,
-  "hoehe": 208,
+  "hoehe": 206,
   "gemessen": {
    "links": 24,
    "rechts": 24,
-   "oben": 42,
-   "unten": 29
+   "oben": 40,
+   "unten": 28
   },
   "empfohlen": {
-   "links": 67,
-   "rechts": 67,
-   "oben": 67,
-   "unten": 67
+   "links": 66,
+   "rechts": 66,
+   "oben": 66,
+   "unten": 66
   }
  },
  "11_KNOEPFE/UI_Knopf_UmschalterAn_Aktiv.png": {
   "breite": 256,
-  "hoehe": 159,
+  "hoehe": 158,
   "gemessen": {
    "links": 64,
    "rechts": 96,
@@ -1697,12 +1873,12 @@
  },
  "11_KNOEPFE/UI_Knopf_UmschalterAn_Gedrueckt.png": {
   "breite": 256,
-  "hoehe": 159,
+  "hoehe": 158,
   "gemessen": {
    "links": 54,
    "rechts": 98,
-   "oben": 54,
-   "unten": 58
+   "oben": 53,
+   "unten": 57
   },
   "empfohlen": {
    "links": 51,
@@ -1713,12 +1889,12 @@
  },
  "11_KNOEPFE/UI_Knopf_UmschalterAn_Gesperrt.png": {
   "breite": 256,
-  "hoehe": 159,
+  "hoehe": 158,
   "gemessen": {
    "links": 93,
    "rechts": 97,
    "oben": 59,
-   "unten": 59
+   "unten": 58
   },
   "empfohlen": {
    "links": 51,
@@ -1729,11 +1905,11 @@
  },
  "11_KNOEPFE/UI_Knopf_UmschalterAn_Hover.png": {
   "breite": 256,
-  "hoehe": 159,
+  "hoehe": 158,
   "gemessen": {
-   "links": 64,
+   "links": 61,
    "rechts": 97,
-   "oben": 57,
+   "oben": 58,
    "unten": 59
   },
   "empfohlen": {
@@ -1745,7 +1921,7 @@
  },
  "11_KNOEPFE/UI_Knopf_UmschalterAn_Normal.png": {
   "breite": 256,
-  "hoehe": 159,
+  "hoehe": 158,
   "gemessen": {
    "links": 54,
    "rechts": 97,
@@ -1763,10 +1939,10 @@
   "breite": 256,
   "hoehe": 163,
   "gemessen": {
-   "links": 87,
+   "links": 88,
    "rechts": 63,
-   "oben": 61,
-   "unten": 60
+   "oben": 60,
+   "unten": 59
   },
   "empfohlen": {
    "links": 52,
@@ -1780,8 +1956,8 @@
   "hoehe": 163,
   "gemessen": {
    "links": 92,
-   "rechts": 54,
-   "oben": 56,
+   "rechts": 52,
+   "oben": 55,
    "unten": 57
   },
   "empfohlen": {
@@ -1795,8 +1971,8 @@
   "breite": 256,
   "hoehe": 163,
   "gemessen": {
-   "links": 71,
-   "rechts": 56,
+   "links": 70,
+   "rechts": 55,
    "oben": 53,
    "unten": 57
   },
@@ -1811,8 +1987,8 @@
   "breite": 256,
   "hoehe": 163,
   "gemessen": {
-   "links": 83,
-   "rechts": 66,
+   "links": 87,
+   "rechts": 64,
    "oben": 60,
    "unten": 59
   },
@@ -1827,8 +2003,8 @@
   "breite": 256,
   "hoehe": 163,
   "gemessen": {
-   "links": 92,
-   "rechts": 54,
+   "links": 91,
+   "rechts": 51,
    "oben": 57,
    "unten": 56
   },
@@ -1841,11 +2017,11 @@
  },
  "11_KNOEPFE/UI_Knopf_Verkaufen_Aktiv.png": {
   "breite": 256,
-  "hoehe": 78,
+  "hoehe": 77,
   "gemessen": {
-   "links": 24,
-   "rechts": 24,
-   "oben": 15,
+   "links": 23,
+   "rechts": 23,
+   "oben": 14,
    "unten": 17
   },
   "empfohlen": {
@@ -1857,12 +2033,12 @@
  },
  "11_KNOEPFE/UI_Knopf_Verkaufen_Gedrueckt.png": {
   "breite": 256,
-  "hoehe": 78,
+  "hoehe": 77,
   "gemessen": {
    "links": 41,
-   "rechts": 10,
+   "rechts": 9,
    "oben": 13,
-   "unten": 16
+   "unten": 15
   },
   "empfohlen": {
    "links": 25,
@@ -1873,11 +2049,11 @@
  },
  "11_KNOEPFE/UI_Knopf_Verkaufen_Gesperrt.png": {
   "breite": 256,
-  "hoehe": 78,
+  "hoehe": 77,
   "gemessen": {
    "links": 61,
    "rechts": 19,
-   "oben": 13,
+   "oben": 12,
    "unten": 16
   },
   "empfohlen": {
@@ -1889,11 +2065,11 @@
  },
  "11_KNOEPFE/UI_Knopf_Verkaufen_Hover.png": {
   "breite": 256,
-  "hoehe": 78,
+  "hoehe": 77,
   "gemessen": {
-   "links": 18,
-   "rechts": 17,
-   "oben": 14,
+   "links": 15,
+   "rechts": 15,
+   "oben": 13,
    "unten": 17
   },
   "empfohlen": {
@@ -1905,11 +2081,11 @@
  },
  "11_KNOEPFE/UI_Knopf_Verkaufen_Normal.png": {
   "breite": 256,
-  "hoehe": 78,
+  "hoehe": 77,
   "gemessen": {
-   "links": 13,
-   "rechts": 13,
-   "oben": 13,
+   "links": 10,
+   "rechts": 10,
+   "oben": 12,
    "unten": 16
   },
   "empfohlen": {
@@ -1926,7 +2102,7 @@
    "links": 55,
    "rechts": 54,
    "oben": 53,
-   "unten": 56
+   "unten": 55
   },
   "empfohlen": {
    "links": 64,
@@ -1941,8 +2117,8 @@
   "gemessen": {
    "links": 54,
    "rechts": 54,
-   "oben": 55,
-   "unten": 56
+   "oben": 54,
+   "unten": 55
   },
   "empfohlen": {
    "links": 64,
@@ -1989,7 +2165,7 @@
   "gemessen": {
    "links": 52,
    "rechts": 52,
-   "oben": 55,
+   "oben": 54,
    "unten": 54
   },
   "empfohlen": {
@@ -2067,10 +2243,10 @@
   "breite": 256,
   "hoehe": 256,
   "gemessen": {
-   "links": 84,
-   "rechts": 82,
+   "links": 83,
+   "rechts": 80,
    "oben": 84,
-   "unten": 76
+   "unten": 77
   },
   "empfohlen": {
    "links": 64,
@@ -2084,7 +2260,7 @@
   "hoehe": 151,
   "gemessen": {
    "links": 139,
-   "rechts": 149,
+   "rechts": 148,
    "oben": 50,
    "unten": 49
   },
@@ -2180,7 +2356,7 @@
   "hoehe": 154,
   "gemessen": {
    "links": 177,
-   "rechts": 47,
+   "rechts": 46,
    "oben": 48,
    "unten": 47
   },
@@ -2196,7 +2372,7 @@
   "hoehe": 168,
   "gemessen": {
    "links": 174,
-   "rechts": 47,
+   "rechts": 46,
    "oben": 52,
    "unten": 52
   },
@@ -2257,10 +2433,10 @@
  },
  "12_KARTEN_SLOTS/UI_Karte_SaisonStufePremium_01_256x256.png": {
   "breite": 256,
-  "hoehe": 252,
+  "hoehe": 251,
   "gemessen": {
    "links": 81,
-   "rechts": 81,
+   "rechts": 80,
    "oben": 49,
    "unten": 41
   },
@@ -2277,7 +2453,7 @@
   "gemessen": {
    "links": 50,
    "rechts": 45,
-   "oben": 68,
+   "oben": 67,
    "unten": 112
   },
   "empfohlen": {
@@ -2307,7 +2483,7 @@
   "breite": 245,
   "hoehe": 384,
   "gemessen": {
-   "links": 46,
+   "links": 45,
    "rechts": 45,
    "oben": 49,
    "unten": 113
@@ -2324,7 +2500,7 @@
   "hoehe": 256,
   "gemessen": {
    "links": 43,
-   "rechts": 44,
+   "rechts": 43,
    "oben": 43,
    "unten": 44
   },
@@ -2339,9 +2515,9 @@
   "breite": 256,
   "hoehe": 256,
   "gemessen": {
-   "links": 51,
-   "rechts": 67,
-   "oben": 66,
+   "links": 49,
+   "rechts": 65,
+   "oben": 65,
    "unten": 54
   },
   "empfohlen": {
@@ -2357,7 +2533,7 @@
   "gemessen": {
    "links": 97,
    "rechts": 97,
-   "oben": 54,
+   "oben": 53,
    "unten": 86
   },
   "empfohlen": {
@@ -2371,9 +2547,9 @@
   "breite": 256,
   "hoehe": 256,
   "gemessen": {
-   "links": 37,
-   "rechts": 34,
-   "oben": 37,
+   "links": 35,
+   "rechts": 36,
+   "oben": 35,
    "unten": 36
   },
   "empfohlen": {
@@ -2403,8 +2579,8 @@
   "breite": 256,
   "hoehe": 256,
   "gemessen": {
-   "links": 49,
-   "rechts": 48,
+   "links": 48,
+   "rechts": 47,
    "oben": 64,
    "unten": 47
   },
@@ -2419,7 +2595,7 @@
   "breite": 256,
   "hoehe": 256,
   "gemessen": {
-   "links": 50,
+   "links": 49,
    "rechts": 49,
    "oben": 65,
    "unten": 47
@@ -2435,9 +2611,9 @@
   "breite": 256,
   "hoehe": 256,
   "gemessen": {
-   "links": 45,
-   "rechts": 45,
-   "oben": 46,
+   "links": 44,
+   "rechts": 44,
+   "oben": 44,
    "unten": 48
   },
   "empfohlen": {
@@ -2449,25 +2625,25 @@
  },
  "12_KARTEN_SLOTS/UI_Karte_Sternreihe_01_320x64.png": {
   "breite": 320,
-  "hoehe": 65,
+  "hoehe": 55,
   "gemessen": {
-   "links": 119,
-   "rechts": 127,
-   "oben": 27,
-   "unten": 24
+   "links": 122,
+   "rechts": 122,
+   "oben": 22,
+   "unten": 22
   },
   "empfohlen": {
-   "links": 16,
-   "rechts": 16,
-   "oben": 16,
-   "unten": 16
+   "links": 14,
+   "rechts": 14,
+   "oben": 14,
+   "unten": 14
   }
  },
  "12_KARTEN_SLOTS/UI_Karte_ZaehlerPlakette_01_256x256.png": {
   "breite": 256,
   "hoehe": 181,
   "gemessen": {
-   "links": 45,
+   "links": 44,
    "rechts": 45,
    "oben": 43,
    "unten": 43
@@ -2481,7 +2657,7 @@
  },
  "12_KARTEN_SLOTS/UI_Karte_ZonenKarte_01_512x160.png": {
   "breite": 512,
-  "hoehe": 155,
+  "hoehe": 154,
   "gemessen": {
    "links": 157,
    "rechts": 157,
@@ -2489,20 +2665,20 @@
    "unten": 40
   },
   "empfohlen": {
-   "links": 39,
-   "rechts": 39,
-   "oben": 39,
-   "unten": 39
+   "links": 38,
+   "rechts": 38,
+   "oben": 38,
+   "unten": 38
   }
  },
  "13_LEISTEN_ZAEHLER/UI_Leiste_BalkenLeer_01_512x48.png": {
   "breite": 512,
-  "hoehe": 73,
+  "hoehe": 72,
   "gemessen": {
    "links": 44,
    "rechts": 44,
-   "oben": 29,
-   "unten": 24
+   "oben": 28,
+   "unten": 23
   },
   "empfohlen": {
    "links": 36,
@@ -2513,11 +2689,11 @@
  },
  "13_LEISTEN_ZAEHLER/UI_Leiste_FuellungAmber_01_512x40.png": {
   "breite": 512,
-  "hoehe": 92,
+  "hoehe": 91,
   "gemessen": {
    "links": 8,
-   "rechts": 37,
-   "oben": 32,
+   "rechts": 33,
+   "oben": 31,
    "unten": 17
   },
   "empfohlen": {
@@ -2529,11 +2705,11 @@
  },
  "13_LEISTEN_ZAEHLER/UI_Leiste_FuellungCyan_01_512x40.png": {
   "breite": 512,
-  "hoehe": 92,
+  "hoehe": 91,
   "gemessen": {
    "links": 8,
-   "rechts": 36,
-   "oben": 32,
+   "rechts": 33,
+   "oben": 31,
    "unten": 17
   },
   "empfohlen": {
@@ -2545,12 +2721,12 @@
  },
  "13_LEISTEN_ZAEHLER/UI_Leiste_FuellungGelb_01_512x40.png": {
   "breite": 512,
-  "hoehe": 92,
+  "hoehe": 91,
   "gemessen": {
    "links": 8,
-   "rechts": 34,
+   "rechts": 33,
    "oben": 31,
-   "unten": 17
+   "unten": 16
   },
   "empfohlen": {
    "links": 46,
@@ -2564,7 +2740,7 @@
   "hoehe": 91,
   "gemessen": {
    "links": 8,
-   "rechts": 36,
+   "rechts": 33,
    "oben": 31,
    "unten": 17
   },
@@ -2577,11 +2753,11 @@
  },
  "13_LEISTEN_ZAEHLER/UI_Leiste_FuellungRot_01_512x40.png": {
   "breite": 512,
-  "hoehe": 92,
+  "hoehe": 91,
   "gemessen": {
    "links": 8,
    "rechts": 33,
-   "oben": 32,
+   "oben": 31,
    "unten": 17
   },
   "empfohlen": {
@@ -2596,7 +2772,7 @@
   "hoehe": 92,
   "gemessen": {
    "links": 8,
-   "rechts": 34,
+   "rechts": 33,
    "oben": 31,
    "unten": 17
   },
@@ -2625,16 +2801,16 @@
  },
  "13_LEISTEN_ZAEHLER/UI_Leiste_Titan-Leben_01_1024x96.png": {
   "breite": 1024,
-  "hoehe": 219,
+  "hoehe": 218,
   "gemessen": {
-   "links": 407,
+   "links": 410,
    "rechts": 277,
    "oben": 79,
-   "unten": 84
+   "unten": 83
   },
   "empfohlen": {
-   "links": 110,
-   "rechts": 110,
+   "links": 109,
+   "rechts": 109,
    "oben": 0,
    "unten": 0
   }
@@ -2643,7 +2819,7 @@
   "breite": 768,
   "hoehe": 165,
   "gemessen": {
-   "links": 183,
+   "links": 184,
    "rechts": 63,
    "oben": 58,
    "unten": 63
