@@ -414,6 +414,9 @@ Beweisstufen A–E siehe Skill. Nummern werden nie neu vergeben.
 | M-0412 | HUD-58 | Buch, Begleiter | With you und MAX sahen wie Knoepfe aus -> **flacher Text** | M | behoben | B, Runde 17 |
 | M-0413 | HUD-34 | Aufgaben, Schrottjagd | $2000 ohne Tausendertrennung -> **$2,000** | K | gebaut-ungeprueft | D, Runde 17 |
 | M-0414 | ST-01 | Konsole beim Start | Infinite yield auf Workspace.ScrapTitanArena in DockMarkerController:96 -> **mit Zeitgrenze warten** | behoben | B, Konsole ohne Infinite yield, Runde 17 | | B, Konsole, Runde 17 |
-| M-0415 | ST-01 | Tausch & Team, Pass & Schmiede | Zwei Fenster, die kein normaler Spieler erreicht (nur Test-Oeffnung) -> **anschliessen oder entfernen** | M | offen | D, StartHud Invite oeffnet nur die Einladung; SEASON_PASS = false, Runde 17 |
+| M-0415 | ST-01 | Tausch & Team, Pass & Schmiede | Fenster nur per Test-Oeffnung erreichbar -> **kein Mangel: FeatureFlags TRADE und SEASON_PASS sind absichtlich false** | M | widerlegt | D, FeatureFlags.luau Zeile 11 und 12, Runde 17 |
 | M-0416 | HUD-34 | Sammlung, Teile | Acht Fangarme sahen gleich aus -> **Nummer auf jedem Bild** | M | behoben | B, Runde 17 |
 | M-0417 | HUD-34 | Geschenk, Schrottjagd | Deutscher Tausenderpunkt in englischer Oberflaeche -> **Zahl erst beim Zeigen bilden** | S | behoben | B Geschenk, D Schrottjagd, Runde 17 |
+| M-0418 | UI-04 | Hover-Bilder Knoepfe | 17 Hover-Bilder mit rosa Leuchtring vom Magenta-Grund -> **Ring weg, Hover nur heller** | M | offen | B, Pruefttafel, NACHBESSERUNG_01 B, Runde 17 |
+| M-0419 | UI-04 | Leisten Runde 04 | Boss-Leiste fehlt (39 statt 40 Bilder) -> **Bild nachliefern** | M | offen | B, Runde 17 |
+| M-0420 | UI-04 | Symbole | Fragezeichen, i, Ausrufezeichen im Bild (5 Stueck) -> **Bilder ohne Zeichen oder Entscheidung** | M | offen | B, Runde 17 |

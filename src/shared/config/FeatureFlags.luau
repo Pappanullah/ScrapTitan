@@ -25,6 +25,9 @@ local FeatureFlags = {
 	NEW_UI_KIT = true,
 	-- Handy immer quer: HUD und Fenster sind fuer Querformat gebaut; false = drehen erlaubt
 	LOCK_LANDSCAPE = true,
+	-- Phase E: Knoepfe, Rahmen, Karten, Balken und Symbole aus Bildern (UiKit). false = die gezeichneten wie bisher.
+	-- Fehlt ein Bild, laeuft die gezeichnete Version weiter und die Konsole warnt einmal.
+	UI_BILDER = false,
 }
 
 return table.freeze(FeatureFlags)

@@ -417,6 +417,11 @@ Nichts davon ist hochgeladen. Hochgeladen wird erst nach dem Ja des Nutzers ("Up
 | 19_einzeln/UI_Icon_19_Wetter_128.png | 128x128 | 17.4 | Symbol 128 px | ShopIcons.draw (Bild statt gezeichnet), UiKit.icon |
 | 19_einzeln/UI_Icon_19_Zeitlimit_128.png | 128x128 | 22.6 | Symbol 128 px | ShopIcons.draw (Bild statt gezeichnet), UiKit.icon |
 
+**Speicher und Ladezeit am Handy (gerechnet aus Pixelzahl x 4 Byte x 1,33 fuer Mip-Stufen):**
+- Download aller Bilder zusammen: 13,1 MB (Knoepfe 4,3 / Karten 2,6 / Balken 0,6 / Symbole 5,6).
+- Bildspeicher, wenn ALLE gleichzeitig geladen waeren: 60 MB. Roblox laedt nur, was gezeigt wird: ein Fenster braucht grob 3 bis 8 MB.
+- Gemessen im Spiel erst nach dem Upload (Stufe B); bis dahin ist das eine Rechnung (Stufe D).
+
 ## Nicht in der Liste (warum)
 
 - 11_KNOEPFE/UI_Knopf_Entsperren_Hover.png: rosa Leuchtring bleibt am Rand (80 Pixel), Hover muss neu

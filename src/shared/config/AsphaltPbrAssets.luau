@@ -49,6 +49,9 @@ local AsphaltPbrAssets = {
 		NormalMap = "rbxassetid://139752805268831",
 		RoughnessMap = "rbxassetid://123857446890158",
 	}) :: PbrTextureSet,
+
+	-- UI-Bilder (Phase E): Name ohne .png -> Kennung. Leer, bis hochgeladen wurde; UiKit faellt dann auf Gezeichnetes zurueck.
+	UiImages = table.freeze({}) :: { [string]: string },
 }
 
 return table.freeze(AsphaltPbrAssets)
