@@ -11,34 +11,35 @@ local Remotes = require(Shared:WaitForChild("network"):WaitForChild("Remotes"))
 local ui = script.Parent.Parent
 local UiTheme = require(ui:WaitForChild("UiTheme"))
 local WindowKit = require(script.Parent:WaitForChild("WindowKit"))
+local ShopIcons = require(script.Parent:WaitForChild("ShopIcons"))
 
 local DroneWindow = {}
 
 local DRONES = {
 	{
 		name = "Sammler",
-		glyph = "",
+		icon = "MagnetRadius",
 		effect = "Größerer Magnet",
 		cost = 0,
 		color = UiTheme.COLORS.ACCENT_CYAN,
 	},
 	{
 		name = "Laser",
-		glyph = "",
+		icon = "Scav_CutSpeed",
 		effect = "Du schneidest schneller",
 		cost = 750,
 		color = UiTheme.COLORS.ACCENT_AMBER,
 	},
 	{
 		name = "Glück",
-		glyph = "",
+		icon = "Scav_MutationLuck",
 		effect = "Mehr seltene Teile",
 		cost = 3500,
 		color = UiTheme.COLORS.ACCENT_MAGENTA,
 	},
 	{
 		name = "Gold",
-		glyph = "",
+		icon = "GoldScrew",
 		effect = "Am schnellsten, viel Glück",
 		cost = 12000,
 		color = UiTheme.COLORS.ACCENT_GOLD,
@@ -46,12 +47,7 @@ local DRONES = {
 }
 
 function DroneWindow.create(parent: Instance)
-	local shell = UiTheme.createModalShell(
-		parent,
-		"DROHNEN",
-		UiTheme.COLORS.ACCENT_CYAN,
-		UDim2.fromOffset(700, 350)
-	)
+	local shell = UiTheme.createModalShell(parent, "DROHNEN", UiTheme.COLORS.ACCENT_CYAN, UDim2.fromOffset(700, 350))
 	local player = Players.LocalPlayer
 	local cash = 0
 
@@ -66,7 +62,7 @@ function DroneWindow.create(parent: Instance)
 		local head = WindowKit.box(card, drone.color)
 		head.Position = UDim2.fromOffset(8, 8)
 		head.Size = UDim2.new(1, -16, 0, 96)
-		WindowKit.label(head, drone.glyph, 56, 6, 60)
+		ShopIcons.draw(head, drone.icon, 6)
 		WindowKit.label(head, drone.name, 24, 62, 30).TextStrokeTransparency = 0.2
 		WindowKit.label(card, drone.effect, 18, 118, 66)
 
@@ -96,10 +92,7 @@ function DroneWindow.create(parent: Instance)
 			if next then
 				card.setPrice(cash, DRONES[index].cost)
 			else
-				card.state.Text = if index == tier
-					then "AKTIV"
-					elseif index < tier then "ERLEDIGT"
-					else "später"
+				card.state.Text = if index == tier then "AKTIV" elseif index < tier then "ERLEDIGT" else "später"
 			end
 		end
 	end

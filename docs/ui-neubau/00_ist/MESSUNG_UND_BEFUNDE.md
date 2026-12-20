@@ -46,3 +46,11 @@ Format: Studio-Viewport 1314x420 (breit, entspricht ca. 1920x477-Verhaeltnis). B
 - WERKSTATT (Amber-Band): Rahmen ok; Zeilen waren leer, weil ich das Fenster per Skript sichtbar geschaltet habe (Inhalt baut sich beim echten Oeffnen auf). **Kein Beleg fuer den Inhalt**, nur fuer den Rahmen.
 - S-07 behoben (Code): schwebende "+$"-Zahl erscheint bei offenem Fenster nicht mehr. Im Spiel noch nicht gegengeprueft.
 - Nicht gesehen: Karte, Sammlung, Aufgaben, Talente, Geschenk, Pass, Stil, Pokale, Starterpaket, Drohnen.
+
+## Kontrast Titelband und Glyph-Platzhalter (20.12.2026)
+- Messung (Unteragent, Python, Stufe C): weisser Titel auf allen 17 Fensterbaendern unter 4.5:1 (Amber 2.2, Gold 1.7, Cyan 2.3, Gruen 2.2, Magenta 3.7).
+- Fix: `_kitFrame` rechnet den Kontrast; unter 4.5 wird der Titel dunkel (OUTLINE-Farbe, 5.0 bis 10.9:1 gerechnet). Im Spiel gesehen: DROHNEN (Cyan) und AUFGABEN (Gruen) lesbar (Stufe B, je 1 Aufnahme `fenster_nachher/`). Shop/Optionen/Gold/Magenta nach dem Fix noch nicht gesehen.
+- Platzhalter: Shop/Drohnen/Quests nutzen gezeichnete Symbole (Unteragent, Stufe D); DROHNEN im Spiel gesehen (Symbole vorhanden, Stufe B). Quest-Symbole in der Kopfzeile nicht gesehen.
+- AUFGABEN-Aufnahme: Code-Eingabe und Redeem-Knopf liegen ueber Schrottjagd-Text. Ob echt oder weil ich das Fenster per Skript eingeblendet habe (alle Reiter-Seiten sichtbar), ist ungeklaert -> beim echten Oeffnen und Reiterwechsel pruefen.
+## Fehlende Fenster (Unteragent, nur Code gelesen, D)
+Nicht im Code: Gluecksrad, Offline-Verdienst, Update-Log, Ladebildschirm, eigener Todes-/Sieg-Bildschirm als Fenster, eigener Kauf-Bestaetigungsdialog (Roblox-Dialog). Rangliste nur als Welt-Tafeln im Hub, kein Fenster. Vorhanden: Tauschen (TradeModal), Tagesgeschenk, Dev-Konsole (F9), Zwei-Klick-Bestaetigung (WindowKit.confirmClick), Tutorial, Toasts/Banner, Gefahrentod-Overlay, Sieg-Banner.

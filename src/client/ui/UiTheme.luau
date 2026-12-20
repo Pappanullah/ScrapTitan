@@ -532,6 +532,21 @@ local function _kitFrame(
 	end
 
 	header.BackgroundColor3 = accent:Lerp(Color3.new(0, 0, 0), 0.08)
+	-- Lesbarkeit: weisser Titel nur, wenn er auf dem Band >= 4.5:1 erreicht, sonst dunkler Titel
+	do
+		local function lin(c: number): number
+			return if c <= 0.03928 then c / 12.92 else ((c + 0.055) / 1.055) ^ 2.4
+		end
+		local band = header.BackgroundColor3
+		local lum = 0.2126 * lin(band.R) + 0.7152 * lin(band.G) + 0.0722 * lin(band.B)
+		if 1.05 / (lum + 0.05) < 4.5 then
+			titleLbl.TextColor3 = UiTheme.COLORS.OUTLINE
+			local ring = titleLbl:FindFirstChild("_TextOutline")
+			if ring then
+				ring:Destroy()
+			end
+		end
+	end
 	header.Position = UDim2.fromOffset(6, 6)
 	header.Size = UDim2.new(1, -12, 0, 48)
 

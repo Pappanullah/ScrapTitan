@@ -16,15 +16,13 @@ local UiTheme = require(script.Parent.Parent:WaitForChild("UiTheme"))
 local WindowKit = require(script.Parent:WaitForChild("WindowKit"))
 local ShopIcons = require(script.Parent:WaitForChild("ShopIcons"))
 local BoostPage = require(script.Parent:WaitForChild("BoostPage"))
-local FeedbackController = require(
-	script.Parent.Parent.Parent:WaitForChild("controllers"):WaitForChild("FeedbackController")
-)
+local FeedbackController =
+	require(script.Parent.Parent.Parent:WaitForChild("controllers"):WaitForChild("FeedbackController"))
 
 local ShopWindow = {}
 
 type CardSpec = {
 	id: Upgrades.UpgradeId,
-	glyph: string,
 	name: string,
 	unit: string,
 	color: Color3,
@@ -42,28 +40,24 @@ type Card = {
 local CARDS: { CardSpec } = {
 	{
 		id = "CutterPower",
-		glyph = "",
 		name = "Stärke",
 		unit = "Schnitt-Kraft",
 		color = UiTheme.COLORS.ACCENT_DANGER,
 	},
 	{
 		id = "CarryCapacity",
-		glyph = "",
 		name = "Tasche",
 		unit = "Kilo tragen",
 		color = UiTheme.COLORS.ACCENT_AMBER,
 	},
 	{
 		id = "WalkSpeed",
-		glyph = "",
 		name = "Tempo",
 		unit = "schneller laufen",
 		color = UiTheme.COLORS.ACCENT_CYAN,
 	},
 	{
 		id = "MagnetRadius",
-		glyph = "",
 		name = "Magnet",
 		unit = "Meter Zieh-Weite",
 		color = UiTheme.COLORS.ACCENT_MAGENTA,
@@ -78,12 +72,7 @@ local PASSES: { { id: string, name: string } } = {
 }
 
 function ShopWindow.create(parent: Instance)
-	local shell = UiTheme.createModalShell(
-		parent,
-		"SHOP",
-		UiTheme.COLORS.ACCENT_AMBER,
-		UDim2.fromOffset(700, 350)
-	)
+	local shell = UiTheme.createModalShell(parent, "SHOP", UiTheme.COLORS.ACCENT_AMBER, UDim2.fromOffset(700, 350))
 	local body = shell.body
 
 	local passes = {}
@@ -192,9 +181,7 @@ function ShopWindow.create(parent: Instance)
 			card.button.Visible = cost ~= nil
 			-- MAX steht in der Stufenzeile; ein eigenes MAX-Feld lag auf kleinen Fenstern ueber der Einheit
 			card.maxed.Visible = false
-			card.level.TextColor3 = if cost == nil
-				then UiTheme.COLORS.ACCENT_GOLD
-				else UiTheme.COLORS.TEXT_DIM
+			card.level.TextColor3 = if cost == nil then UiTheme.COLORS.ACCENT_GOLD else UiTheme.COLORS.TEXT_DIM
 			if cost == nil then
 				card.level.Text = card.level.Text .. " - MAX"
 			end
@@ -218,11 +205,8 @@ function ShopWindow.create(parent: Instance)
 			-- Tasche: dieselben Kilo wie in der Geldkarte zeigen (mit Boni)
 			if spec.id == "CarryCapacity" and state then
 				local bonus = state.maxWeight / now
-				card.values.Text = string.format(
-					"%d » %d",
-					math.floor(state.maxWeight),
-					math.floor(nextValue * bonus + 0.001)
-				)
+				card.values.Text =
+					string.format("%d » %d", math.floor(state.maxWeight), math.floor(nextValue * bonus + 0.001))
 			end
 			card.setPrice(cash, cost)
 		end
@@ -260,11 +244,8 @@ function ShopWindow.create(parent: Instance)
 			WindowKit.outline(card)
 			local name = WindowKit.label(card, entry.name, 22, 40, 80)
 			name.TextWrapped = true
-			local button = WindowKit.button(
-				card,
-				string.format("%d R$", entry.def.priceRobux),
-				UiTheme.COLORS.ACCENT_SUCCESS
-			)
+			local button =
+				WindowKit.button(card, string.format("%d R$", entry.def.priceRobux), UiTheme.COLORS.ACCENT_SUCCESS)
 			button.Position = UDim2.new(0, 8, 1, -68)
 			button.Size = UDim2.new(1, -16, 0, 60)
 			button.Activated:Connect(function()
