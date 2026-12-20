@@ -40,6 +40,18 @@ def split_rows(im, k):
     if s is not None: runs.append((s, len(rows)))
     return [im.crop((0, y0, im.width, y1)) for y0, y1 in runs] if len(runs) == k else None
 
+# Spielgroesse: laengste Kante je Bereich (Handy-Speicher). Originale bleiben in roh/.
+MAXDIM = {"11_KNOEPFE": 256, "10_RAHMEN_UND_FENSTER": 512, "12_KARTEN_SLOTS": 256, "13_LEISTEN_ZAEHLER": 512,
+          "21_LOGO_UND_SCHRIFTZUEGE": 512, "23_EFFEKT_SPRITES": 768, "20_HINTERGRUENDE_TEXTUREN": 1024, "22_THUMBNAIL_UND_SPIELICON": 1920}
+def klein(im, bereich):
+    m = MAXDIM.get(bereich, 128 if bereich.startswith(("14_", "15_", "16_", "17_", "18_", "19_")) else 256)
+    if max(im.size) > m:
+        s = m / max(im.size)
+        im = im.resize((max(1, round(im.width * s)), max(1, round(im.height * s))), Image.LANCZOS)
+    return im
+def sichern(im, pfad, bereich):
+    klein(im, bereich).save(pfad, optimize=True)
+
 bericht = []
 for it, f in zip(man, dateien):
     shutil.copy2(f, ROH + os.path.basename(f))
@@ -49,9 +61,9 @@ for it, f in zip(man, dateien):
     teile = split_rows(im, 5) if "5Zustaende" in it["name"] else None
     if teile:
         for z, t in zip(ZUST, teile):
-            trim(t, 2).save(ordner + it["name"].replace("5Zustaende", z) + ".png")
+            sichern(trim(t, 2), ordner + it["name"].replace("5Zustaende", z) + ".png", it["bereich"])
         bericht.append(f"{it['nr']:03d} {it['name']}: 5 Zustaende")
     else:
-        im.save(ordner + it["name"] + ".png")
+        sichern(im, ordner + it["name"] + ".png", it["bereich"])
         bericht.append(f"{it['nr']:03d} {it['name']}: 1 Bild {im.size}" + (" (Zustaende NICHT geteilt)" if "5Zustaende" in it["name"] else ""))
 print("\n".join(bericht))
