@@ -47,7 +47,12 @@ local DRONES = {
 }
 
 function DroneWindow.create(parent: Instance)
-	local shell = UiTheme.createModalShell(parent, "DROHNEN", UiTheme.COLORS.ACCENT_CYAN, UDim2.fromOffset(700, 350))
+	local shell = UiTheme.createModalShell(
+		parent,
+		"DROHNEN",
+		UiTheme.COLORS.ACCENT_CYAN,
+		UDim2.fromOffset(700, 350)
+	)
 	local player = Players.LocalPlayer
 	local cash = 0
 
@@ -92,7 +97,10 @@ function DroneWindow.create(parent: Instance)
 			if next then
 				card.setPrice(cash, DRONES[index].cost)
 			else
-				card.state.Text = if index == tier then "AKTIV" elseif index < tier then "ERLEDIGT" else "später"
+				card.state.Text = if index == tier
+					then "AKTIV"
+					elseif index < tier then "ERLEDIGT"
+					else "später"
 			end
 		end
 	end

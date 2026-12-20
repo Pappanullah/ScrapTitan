@@ -27,11 +27,16 @@ local ICONS: { [string]: string } = {
 	SellCargo3 = "Tyc_Passive",
 	DefeatTitan1 = "Scav_CritChance",
 }
-local COLORS = { UiTheme.COLORS.ACCENT_CYAN, UiTheme.COLORS.ACCENT_MAGENTA, UiTheme.COLORS.ACCENT_AMBER }
+local COLORS =
+	{ UiTheme.COLORS.ACCENT_CYAN, UiTheme.COLORS.ACCENT_MAGENTA, UiTheme.COLORS.ACCENT_AMBER }
 
 function QuestWindow.create(parent: Instance)
-	local shell =
-		UiTheme.createModalShell(parent, "AUFGABEN", UiTheme.COLORS.ACCENT_SUCCESS, UDim2.fromOffset(640, 350))
+	local shell = UiTheme.createModalShell(
+		parent,
+		"AUFGABEN",
+		UiTheme.COLORS.ACCENT_SUCCESS,
+		UDim2.fromOffset(640, 350)
+	)
 	local body = shell.body
 
 	local questPage = Instance.new("Frame")
@@ -178,7 +183,9 @@ function QuestWindow.create(parent: Instance)
 	local latest: Remotes.PlayerStatePayload? = nil
 	local function render(): ()
 		local daysLeft = 7 - (math.floor(os.time() / 86400) + 3) % 7
-		weekLeft.Text = if daysLeft == 1 then "Endet heute" else string.format("Noch %d Tage", daysLeft)
+		weekLeft.Text = if daysLeft == 1
+			then "Endet heute"
+			else string.format("Noch %d Tage", daysLeft)
 		local total = #GoldScrews.POSITIONS
 		local mask = Players.LocalPlayer:GetAttribute("Screws")
 		local found = 0
@@ -191,8 +198,12 @@ function QuestWindow.create(parent: Instance)
 		huntFill.Size = UDim2.fromScale(found / total, 1)
 		huntFill.Visible = found > 0
 		-- wer die dritte Schraube hat, bekommt den Freund schon: das steht dann auch so da
-		huntHint.Text = if found >= 3 then "Roboter-Freund freigeschaltet!" else "3 Schrauben: Roboter-Freund!"
-		huntHint.TextColor3 = if found >= 3 then UiTheme.COLORS.ACCENT_SUCCESS else UiTheme.COLORS.TEXT_DIM
+		huntHint.Text = if found >= 3
+			then "Roboter-Freund freigeschaltet!"
+			else "3 Schrauben: Roboter-Freund!"
+		huntHint.TextColor3 = if found >= 3
+			then UiTheme.COLORS.ACCENT_SUCCESS
+			else UiTheme.COLORS.TEXT_DIM
 		for questId, card in cards do
 			local def = GadgetConfig.QUESTS[questId]
 			local status = if latest and latest.quests then latest.quests[questId] else nil
@@ -202,11 +213,16 @@ function QuestWindow.create(parent: Instance)
 			card.progress.Text = string.format("%d / %d", done, def.target)
 			card.fill.Size = UDim2.fromScale(math.clamp(done / math.max(1, def.target), 0, 1), 1)
 			card.fill.Visible = done > 0
-			card.button.Text = if claimed then "Fertig" elseif ready then "Abholen!" else "noch nicht"
+			card.button.Text = if claimed
+				then "Fertig"
+				elseif ready then "Abholen!"
+				else "noch nicht"
 			card.button.BackgroundTransparency = if ready or claimed then 0 else 1
 			card.button.Interactable = ready
 			-- blass, damit es nicht wie ein Knopf aussieht
-			card.button.TextColor3 = if ready or claimed then UiTheme.COLORS.TEXT_MAIN else UiTheme.COLORS.TEXT_DIM
+			card.button.TextColor3 = if ready or claimed
+				then UiTheme.COLORS.TEXT_MAIN
+				else UiTheme.COLORS.TEXT_DIM
 			for _, part in card.button:GetDescendants() do
 				if part:IsA("UIStroke") then
 					part.Enabled = ready or claimed
@@ -214,7 +230,9 @@ function QuestWindow.create(parent: Instance)
 					part.Visible = ready or claimed
 				end
 			end
-			card.button.BackgroundColor3 = if ready then UiTheme.COLORS.ACCENT_SUCCESS else UiTheme.COLORS.BG_ELEVATED
+			card.button.BackgroundColor3 = if ready
+				then UiTheme.COLORS.ACCENT_SUCCESS
+				else UiTheme.COLORS.BG_ELEVATED
 		end
 	end
 

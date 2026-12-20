@@ -432,6 +432,30 @@ function UiTheme.phoneSize(normal: number, phone: number): number
 	return if UiTheme.isSmallScreen() then phone else normal
 end
 
+-- Handy hochkant (Beruehrung): eigener Platz, damit Figur, Stick und Sprungknopf frei bleiben
+function UiTheme.isPortraitTouch(): boolean
+	local cam = Workspace.CurrentCamera
+	if not cam or UserInputService.PreferredInput ~= Enum.PreferredInput.Touch then
+		return false
+	end
+	return cam.ViewportSize.Y > cam.ViewportSize.X
+end
+
+function UiTheme.placeByOrientation(target: GuiObject, portrait: UDim2): ()
+	local normal = target.Position
+	local function apply(): ()
+		target.Position = if UiTheme.isPortraitTouch() then portrait else normal
+	end
+	apply()
+	local cam = Workspace.CurrentCamera
+	if cam then
+		local conn = cam:GetPropertyChangedSignal("ViewportSize"):Connect(apply)
+		target.Destroying:Once(function()
+			conn:Disconnect()
+		end)
+	end
+end
+
 function UiTheme.computeResponsiveModalScale(
 	targetW: number,
 	targetH: number,

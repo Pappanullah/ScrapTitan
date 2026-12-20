@@ -245,6 +245,7 @@ function CollectionController.init(): ()
 	open.Name = "CollectionOpenButton"
 	open.AnchorPoint = Vector2.new(0, 0.5)
 	open.Position = UDim2.new(0, UiTheme.phoneSize(188, 142), 0.5, 64)
+	UiTheme.placeByOrientation(open, UDim2.fromOffset(UiTheme.phoneSize(188, 142), 312))
 	open.Size = UDim2.fromOffset(UiTheme.phoneSize(84, 62), 48)
 	open.BackgroundColor3 = COLORS.ACCENT_MAGENTA
 	open.Font = Enum.Font.FredokaOne

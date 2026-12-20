@@ -30,6 +30,8 @@ function NextGoalPill.init(screenGui: ScreenGui, openShop: () -> ()): ()
 	pill.Name = "NextGoalPill"
 	pill.AnchorPoint = Vector2.new(0.5, 1)
 	pill.Position = UDim2.new(0.5, 0, 1, UiTheme.phoneSize(-14, -6))
+	-- hochkant: ueber Stick und Sprungknopf
+	UiTheme.placeByOrientation(pill, UDim2.new(0.5, 0, 1, -150))
 	pill.Size = UDim2.fromOffset(UiTheme.phoneSize(330, 270), 48)
 	pill.BackgroundColor3 = UiTheme.COLORS.BG_PANEL
 	pill.AutoButtonColor = false

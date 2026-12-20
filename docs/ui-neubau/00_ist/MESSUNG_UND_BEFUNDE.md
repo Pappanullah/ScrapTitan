@@ -63,3 +63,8 @@ Bilder: `handy_hochformat/hud_401x778.jpg`, `shop_401x778.jpg` (Shop per Taste B
 - P-04 (mittel): Geldkarte, Bonus-Pille und Boss-Leiste ueberlappen oben; "+$184"-Zahl schwebt ueber der Figur; gelbe Punkte-Muenzen um die Figur.
 - P-05: Beim Einblenden per Skript (ohne Oeffnen) war das Fenster beidseitig abgeschnitten; beim echten Oeffnen (Taste B) passt es. Kein Fehler, nur Hinweis, dass nur das echte Oeffnen zaehlt.
 - Studio-Geraetesimulation danach zurueckgesetzt (StopSimulationAsync).
+
+## Korrektur und Fix Handy Hochformat (Simulator VOR dem Start gesetzt, Stufe B fuer Aussehen)
+- **P-01 war falsch**: SHOP/MORE lagen nur deshalb unter der Kaufleiste, weil der Simulator erst nach dem HUD-Aufbau auf Handy gestellt wurde. Beim echten Start stehen sie unter der Geldkarte.
+- P-02 bearbeitet: MAP/GEAR/BOOK stehen hochkant unter SHOP/MORE, die Kaufleiste liegt ueber Stick/Sprungbereich (`UiTheme.placeByOrientation`). Bild `handy_hochformat/hud_nachher.jpg`. Beruehrung nicht geprueft (C).
+- Offen: P-03 (winzige Shop-Schrift), P-04 (Ueberlappung Geld/Bonus/Boss oben, "TEAM GOAL" ragt links hinein), Muenzen und "+$" um die Figur.
