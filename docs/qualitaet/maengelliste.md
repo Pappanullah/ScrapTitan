@@ -420,3 +420,6 @@ Beweisstufen A–E siehe Skill. Nummern werden nie neu vergeben.
 | M-0418 | UI-04 | Hover-Bilder Knoepfe | 17 Hover-Bilder mit rosa Leuchtring vom Magenta-Grund -> **Ring weg, Hover nur heller** | M | offen | B, Pruefttafel, NACHBESSERUNG_01 B, Runde 17 |
 | M-0419 | UI-04 | Leisten Runde 04 | Boss-Leiste fehlt (39 statt 40 Bilder) -> **Bild nachliefern** | M | offen | B, Runde 17 |
 | M-0420 | UI-04 | Symbole | Fragezeichen, i, Ausrufezeichen im Bild (5 Stueck) -> **Bilder ohne Zeichen oder Entscheidung** | M | offen | B, Runde 17 |
+| M-0421 | UI-05 | Buch, Sammlungs-Karten | Slot-Bilder (Inventar, Leer) auf 80 hohen Karten zu unruhig, Schrift ueberlappt Ecken -> **gezeichnete Karte bleibt** | M | behoben | B, Phase E, zurueckgenommen |
+| M-0422 | UI-05 | Shop-Karten | MAX-Schrift lag unter der Namensplatte des Kartenbilds -> **14 px hoeher** | K | behoben | B, Phase E |
+| M-0423 | UI-05 | Quest-Balken, HUD-Balken | Balken-Bilder brauchen mindestens 24 px Hoehe, Fenster haben 12 -> **Balken umbauen** | M | offen | D, Phase E |

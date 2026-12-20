@@ -103,11 +103,10 @@ function ShopWindow.create(parent: Instance)
 	local cards: { [string]: Card } = {}
 
 	for index, spec in ipairs(CARDS) do
-		local card = WindowKit.box(upgradePage, UiTheme.COLORS.BG_CARD)
+		local card = WindowKit.card(upgradePage, "Karte_ShopAngebotNormal")
 		card.Name = "Card_" .. spec.id
 		card.Position = UDim2.new((index - 1) * 0.25, 4, 0, 0)
 		card.Size = UDim2.new(0.25, -8, 1, -4)
-		WindowKit.outline(card)
 
 		local head = WindowKit.box(card, spec.color)
 		head.Position = UDim2.fromOffset(8, 6)
@@ -131,7 +130,7 @@ function ShopWindow.create(parent: Instance)
 		button.Position = UDim2.new(0, 8, 1, -58)
 		button.Size = UDim2.new(1, -16, 0, 54)
 		local maxed = WindowKit.label(card, "MAX", 26, 0, 0)
-		maxed.Position = button.Position
+		maxed.Position = button.Position - UDim2.fromOffset(0, 14)
 		maxed.Size = button.Size
 		maxed.TextColor3 = UiTheme.COLORS.ACCENT_GOLD
 		-- zwei schnelle Druecke sollen nicht zwei Stufen kaufen
@@ -245,10 +244,9 @@ function ShopWindow.create(parent: Instance)
 
 		local player = Players.LocalPlayer
 		for index, entry in ipairs(passes) do
-			local card = WindowKit.box(robuxPage, UiTheme.COLORS.BG_CARD)
+			local card = WindowKit.card(robuxPage, "Karte_ShopAngebotBesteWahl")
 			card.Position = UDim2.new((index - 1) * 0.25, 4, 0, 0)
 			card.Size = UDim2.new(0.25, -8, 1, -4)
-			WindowKit.outline(card)
 			local name = WindowKit.label(card, entry.name, 22, 40, 80)
 			name.TextWrapped = true
 			local button = WindowKit.button(

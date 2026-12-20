@@ -269,6 +269,25 @@ function UiKit.setActive(
 	end
 end
 
+-- bestehende Flaeche (Box mit Rand) bekommt das Kartenbild; ohne Bild bleibt sie, wie sie ist
+function UiKit.skinFrame(frame: GuiObject, name: string): boolean
+	local skin = _newImage(frame, name)
+	if not skin then
+		return false
+	end
+	skin.ZIndex = 33
+	-- das Bild hat einen dicken Rand: es ragt nach aussen, damit der Inhalt seinen Platz behaelt
+	skin.Position = UDim2.fromOffset(-6, -6)
+	skin.Size = UDim2.new(1, 12, 1, 12)
+	frame.BackgroundTransparency = 1
+	for _, child in frame:GetChildren() do
+		if child:IsA("UICorner") or child:IsA("UIStroke") then
+			child:Destroy()
+		end
+	end
+	return true
+end
+
 -- Rahmen, Karte, Slot ------------------------------------------------------------------------------
 
 -- name: Kurzname aus 12_KARTEN_SLOTS, zum Beispiel "Karte_ShopAngebotNormal"

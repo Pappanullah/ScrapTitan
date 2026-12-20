@@ -34,6 +34,14 @@ function WindowKit.label(
 	return label
 end
 
+-- Karte: Box mit Rand, mit Bild wenn es eines gibt (name: Kurzname aus 12_KARTEN_SLOTS)
+function WindowKit.card(parent: Instance, imageName: string): Frame
+	local card = WindowKit.box(parent, UiTheme.COLORS.BG_CARD)
+	WindowKit.outline(card)
+	UiKit.skinFrame(card, imageName)
+	return card
+end
+
 function WindowKit.outline(target: GuiObject): ()
 	local stroke = Instance.new("UIStroke")
 	stroke.Thickness = 3

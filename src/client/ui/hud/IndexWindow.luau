@@ -206,6 +206,7 @@ function IndexWindow.create(parent: Instance, entries: { Entry })
 			if _tabOf(entry) ~= tab then
 				continue
 			end
+			-- Slot-Bilder getestet (Phase E): zu unruhig fuer 80 hohe Karten, bleibt gezeichnet
 			local card = WindowKit.box(scroll, UiTheme.COLORS.BG_CARD)
 			card.LayoutOrder = if has then order else 1000 + order
 			WindowKit.outline(card)
