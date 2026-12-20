@@ -54,3 +54,12 @@ Format: Studio-Viewport 1314x420 (breit, entspricht ca. 1920x477-Verhaeltnis). B
 - AUFGABEN-Aufnahme: Code-Eingabe und Redeem-Knopf liegen ueber Schrottjagd-Text. Ob echt oder weil ich das Fenster per Skript eingeblendet habe (alle Reiter-Seiten sichtbar), ist ungeklaert -> beim echten Oeffnen und Reiterwechsel pruefen.
 ## Fehlende Fenster (Unteragent, nur Code gelesen, D)
 Nicht im Code: Gluecksrad, Offline-Verdienst, Update-Log, Ladebildschirm, eigener Todes-/Sieg-Bildschirm als Fenster, eigener Kauf-Bestaetigungsdialog (Roblox-Dialog). Rangliste nur als Welt-Tafeln im Hub, kein Fenster. Vorhanden: Tauschen (TradeModal), Tagesgeschenk, Dev-Konsole (F9), Zwei-Klick-Bestaetigung (WindowKit.confirmClick), Tutorial, Toasts/Banner, Gefahrentod-Overlay, Sieg-Banner.
+
+## Handy Hochformat (Geraete-Simulation iPhone 17 Pro, Viewport 401x778, Stufe B fuer Aussehen, C fuer Beruehrung/Leistung)
+Bilder: `handy_hochformat/hud_401x778.jpg`, `shop_401x778.jpg` (Shop per Taste B geoeffnet).
+- P-01 (schwer): Die gruene Leiste "Kaufe jetzt: Tempo" liegt ueber den Knoepfen SHOP und MORE und verdeckt sie fast ganz.
+- P-02 (schwer): Joystick (links) und Sprungknopf (rechts) liegen auf SHOP/MORE bzw. auf der Leiste; Hauptmenue-Zeile MAP/GEAR/BOOK/DEV mitten im Bild verdeckt die Spielfigur.
+- P-03 (schwer): Im Shop sind Texte winzig (Level, UPGRADES, Preise ca. 7 bis 9 px bei 401 px Breite), Regel ist >= 14 px. Fenster wird zum Passen stark verkleinert (UIScale).
+- P-04 (mittel): Geldkarte, Bonus-Pille und Boss-Leiste ueberlappen oben; "+$184"-Zahl schwebt ueber der Figur; gelbe Punkte-Muenzen um die Figur.
+- P-05: Beim Einblenden per Skript (ohne Oeffnen) war das Fenster beidseitig abgeschnitten; beim echten Oeffnen (Taste B) passt es. Kein Fehler, nur Hinweis, dass nur das echte Oeffnen zaehlt.
+- Studio-Geraetesimulation danach zurueckgesetzt (StopSimulationAsync).
