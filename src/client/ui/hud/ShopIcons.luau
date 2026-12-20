@@ -191,6 +191,23 @@ DRAW.Tyc_BonusSocket = function(box: Frame)
 	_shape(box, 30, 30, 10, 28, WHITE, 4)
 end
 
+-- Karte: gefaltetes Blatt mit Ziel-Punkt
+DRAW.Map = function(box: Frame)
+	for i, color in { GREEN, WHITE, GREEN } do
+		_shape(box, 14 + (i - 1) * 16, 30 + (if i == 2 then 3 else -3), 16, 40, color, 2)
+	end
+	_shape(box, 39, 24, 14, 14, RED, 7)
+end
+
+-- Pokal: Kelch mit Henkeln und Fuss
+DRAW.Trophy = function(box: Frame)
+	_shape(box, 12, 19, 16, 18, YELLOW, 8)
+	_shape(box, 48, 19, 16, 18, YELLOW, 8)
+	_shape(box, 30, 21, 30, 32, YELLOW, 10)
+	_shape(box, 30, 41, 8, 12, YELLOW, 2)
+	_shape(box, 30, 49, 28, 9, BROWN, 3)
+end
+
 DRAW.GoldScrew = function(box: Frame)
 	-- schraege Goldschraube mit Glitzer
 	for i = 0, 3 do

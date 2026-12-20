@@ -20,10 +20,6 @@ export type Handle = {
 }
 
 local COLORS = UiTheme.COLORS
--- Welt-Ausschnitt der Karte (Studs): z laeuft nach rechts, x nach unten
-local Z_MIN, Z_MAX = -640, 640
-local X_MIN, X_MAX = -640, 680
-
 function ZoneMapWindow.create(parent: Instance, api: Api): Handle
 	local shell = UiTheme.createModalShell(
 		parent,
@@ -101,46 +97,61 @@ function ZoneMapWindow.create(parent: Instance, api: Api): Handle
 		end
 	end
 
+	-- festes Raster statt echter Weltkoordinaten: dort lagen Inseln uebereinander.
+	-- Zeilen nach Nord/Sued, in der Zeile nach West/Ost, so bleibt die Lage grob erhalten.
+	local COLUMNS = 4
 	local function draw(): ()
 		for _, node in nodes do
 			node:Destroy()
 		end
 		table.clear(nodes)
-		local size = UiTheme.phoneSize(64, 44)
-		for _, z in zones do
-			local u = (z.z - Z_MIN) / (Z_MAX - Z_MIN)
-			local v = (z.x - X_MIN) / (X_MAX - X_MIN)
-			local locked = z.done < z.need or (z.travel and not z.seen)
-			local node = WindowKit.button(mapFrame, if locked then "?" else "", z.color)
-			node.Name = "Node_" .. z.id
-			node.AnchorPoint = Vector2.new(0.5, 0.5)
-			node.Position = UDim2.fromScale(0.06 + u * 0.88, 0.14 + v * 0.62)
-			node.Size = UDim2.fromOffset(size, size)
-			node.BackgroundTransparency = if locked then 0.45 else 0
-			node.TextSize = UiTheme.phoneSize(28, 20)
-			node.ClipsDescendants = false
-			local corner = node:FindFirstChildOfClass("UICorner")
-			if corner then
-				corner.CornerRadius = UDim.new(1, 0)
+		local sorted = table.clone(zones)
+		table.sort(sorted, function(a, b)
+			return a.x < b.x
+		end)
+		local rows = math.max(1, math.ceil(#sorted / COLUMNS))
+		for row = 1, rows do
+			local line = {}
+			for index = (row - 1) * COLUMNS + 1, math.min(row * COLUMNS, #sorted) do
+				table.insert(line, sorted[index])
 			end
-			local label = WindowKit.label(
-				node,
-				if z.here then "" .. z.name else z.name,
-				UiTheme.phoneSize(16, 16),
-				size,
-				UiTheme.phoneSize(22, 20)
-			)
-			label.Position = UDim2.new(0.5, 0, 1, 2)
-			label.AnchorPoint = Vector2.new(0.5, 0)
-			label.Size = UDim2.fromOffset(size + 110, UiTheme.phoneSize(22, 20))
-			label.TextWrapped = false
-			label.TextStrokeTransparency = 0
-			label.TextStrokeColor3 = COLORS.OUTLINE
-			node.Activated:Connect(function()
-				selected = z.id
-				refreshInfo()
+			table.sort(line, function(a, b)
+				return a.z < b.z
 			end)
-			nodes[z.id] = node
+			for column, z in line do
+				local locked = z.done < z.need or (z.travel and not z.seen)
+				local node = WindowKit.button(mapFrame, "", z.color)
+				node.Name = "Node_" .. z.id
+				-- kurze Zeile mittig setzen
+				node.Position = UDim2.new(
+					(column - 1 + (COLUMNS - #line) / 2) / COLUMNS,
+					3,
+					(row - 1) / rows,
+					3
+				)
+				node.Size = UDim2.new(1 / COLUMNS, -6, 1 / rows, -6)
+				node.BackgroundTransparency = if locked then 0.5 else 0
+				local note = if z.here then "Du bist hier" elseif locked then "Gesperrt" else ""
+				local label = WindowKit.label(node, z.name, UiTheme.phoneSize(18, 16), 0, 20)
+				label.Size = UDim2.new(1, -6, if note == "" then 1 else 0.6, 0)
+				label.Position = UDim2.fromOffset(3, 0)
+				label.TextWrapped = true
+				label.TextStrokeTransparency = 0
+				label.TextStrokeColor3 = COLORS.OUTLINE
+				if note ~= "" then
+					local state = WindowKit.label(node, note, UiTheme.phoneSize(16, 15), 0, 20)
+					state.Size = UDim2.new(1, -6, 0.4, 0)
+					state.Position = UDim2.new(0, 3, 0.58, 0)
+					state.TextColor3 = if z.here then COLORS.ACCENT_GOLD else COLORS.TEXT_DIM
+					state.TextStrokeTransparency = 0
+					state.TextStrokeColor3 = COLORS.OUTLINE
+				end
+				node.Activated:Connect(function()
+					selected = z.id
+					refreshInfo()
+				end)
+				nodes[z.id] = node
+			end
 		end
 	end
 

@@ -22,3 +22,4 @@
 
 | N-RUCKELN | Am Handy: laufen und den Titan schneiden. Schweben Drohne und Beute flüssig, ruckelt es noch? | offen |
 | N-ZWEI | Zu zweit: Einer verlässt beim Schneiden, während eines Ereignisses und während eines Kaufs. Läuft es beim anderen weiter? (ST-33, ST-34, ST-35) | offen |  |
+- [ ] Runde 17: Am echten Handy drehen - bleibt das Spiel quer? (offen)

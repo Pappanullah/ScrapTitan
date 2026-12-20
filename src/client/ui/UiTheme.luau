@@ -495,6 +495,13 @@ local KIT_ICONS: { [string]: string } = {
 	SKILLS = "Skills",
 	STIL = "Style",
 	DROHNEN = "Drone",
+	TALENTE = "Skills",
+	WERKSTATT = "Gear",
+	KARTE = "Map",
+	POKALE = "Trophy",
+	STARTERPAKET = "Daily",
+	["TAUSCH & TEAM"] = "Invite",
+	["PASS & SCHMIEDE"] = "Gear",
 }
 
 local function _kitFrame(

@@ -235,7 +235,13 @@ function WindowKit.money(value: number): string
 	elseif value >= 1e4 then
 		unit, suffix = 1e3, if english then "K" else " Tsd."
 	else
-		return tostring(math.ceil(value))
+		-- Tausender trennen: 1.500 (deutsch) bzw. 1,500 (englisch)
+		local whole = math.ceil(value)
+		if whole >= 1000 then
+			local mark = if english then "," else "."
+			return string.format("%d%s%03d", whole // 1000, mark, whole % 1000)
+		end
+		return tostring(whole)
 	end
 	local text = string.format("%.1f", math.ceil(value / unit * 10) / 10)
 	text = string.gsub(text, "%.0$", "")

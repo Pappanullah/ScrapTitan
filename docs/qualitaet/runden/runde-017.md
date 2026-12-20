@@ -1,0 +1,19 @@
+# Runde 17 (Zwischenstand) - Oberflaeche
+
+**NICHT ERFUELLT.** Neue Maengel 17 von 60 - behoben (B) 6 von 30 - davon schwer 2 - grosses Wow/Neubau: nur die Karte neu angeordnet - Bereiche 1 (Oberflaeche) von 5 - Kataloge 0 von 6 - Ideen 5 - neue Aufgaben 17 von 50.
+
+## Ablauf
+- Neuling / Alter Spieler: nicht gespielt (kein frisches Profil in dieser Runde).
+- Alles ablaufen: Shop, Mehr, Sammlung, Aufgaben (Heute), Stil (Dock), Talente, Geschenk, Karte, Werkstatt, Begleiter, Optionen (Ton). Nicht: Drohnen, Pokale, Tausch, Pass, weitere Reiter.
+- Bauen: M-0394 bis M-0401. Angreifen, Pruefer-Rollen, Noten: offen.
+
+## Eigene Fehler
+- Der fruehere Befund "Kaufleiste verdeckt SHOP/MORE" war falsch (Simulator erst nach dem Start umgestellt).
+- Vor der Ausrichtungs-Sperre habe ich das Hochformat umgebaut, das es nun nicht mehr gibt (schadet nicht, wirkt nur mit LOCK_LANDSCAPE = false).
+
+## Ideen
+1. Inselkarten mit kleinem Bild je Insel.
+2. "Neu"-Punkt an Kacheln nach einer Freischaltung.
+3. Kauf im Shop: Zahl zaehlt sichtbar von alt auf neu.
+4. Werkstatt: fehlende Teile rot, vorhandene gruen.
+5. Geschenk: heutige Karte huepft.

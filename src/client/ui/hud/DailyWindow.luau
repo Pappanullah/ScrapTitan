@@ -17,7 +17,7 @@ local DailyWindow = {}
 
 local function _reward(def: DailyRewardConfig.DailyRewardDef): string
 	if def.kind == "Cash" then
-		return "$" .. tostring(def.amount)
+		return "$" .. WindowKit.money(def.amount)
 	end
 	return "Titan-Kern"
 end
@@ -92,8 +92,15 @@ function DailyWindow.create(parent: Instance)
 				elseif taken then "OK"
 				elseif core then "bringt Geld!"
 				else ""
-			-- das Haekchen gross, damit man Geholtes sofort sieht
+			-- "OK" gross an die Stelle der Muenze, damit man Geholtes sofort sieht
 			entry.state.TextSize = if taken then 30 else 15
+			entry.state.Position =
+				UDim2.new(entry.state.Position.X, UDim.new(0, if taken then 20 else 77))
+			entry.state.Size = UDim2.new(entry.state.Size.X, UDim.new(0, if taken then 34 else 18))
+			local picture = entry.card:FindFirstChild("Icon") :: Frame?
+			if picture then
+				picture.Visible = not taken
+			end
 			entry.card.BackgroundColor3 = if today
 				then UiTheme.COLORS.ACCENT_AMBER
 				elseif taken then UiTheme.COLORS.ACCENT_SUCCESS

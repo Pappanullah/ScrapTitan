@@ -393,3 +393,20 @@ Beweisstufen A–E siehe Skill. Nummern werden nie neu vergeben.
 | M-0391 | KN-58 | Tasche voll | Schneide-Knopf wird blass, ohne zu sagen warum -> **„Tasche voll“ auf den Knopf** | mittel | offen | B, G2 |
 | M-0392 | ST-61 | Studio-Place | Grundplatte, Startpunkt und Licht-Effekte liegen nur im Place, nicht im Repo -> **ins Projekt oder entfernen** | klein | offen | B, Edit-Ansicht ausgelesen, G2 |
 | M-0393 | HUD-11 | Erste Minute | Meldung „+$150 für den Start“ deckt die Titan-Leiste ab, während der Shop offen ist -> **daneben** | klein | offen | B, Bild, G2 |
+| M-0394 | KN-14 | Shop, alle Geraete | Wirkungszeile und Einheit lagen unter dem Kaufknopf -> **alles ueber dem Knopf** | S | behoben | B, shop_vorher/nachher, Runde 17 |
+| M-0395 | HUD-20 | Handy | Hochkant erlaubt, Oberflaeche aber nur quer gebaut -> **Spiel bleibt quer** | S | gebaut-ungeprueft | C, PlayerGui steht im Simulator auf LandscapeSensor; echtes Handy: nutzer-tests, Runde 17 |
+| M-0396 | FE-22 | Karte | Drei Inseln lagen uebereinander, Namen unlesbar -> **festes Raster** | S | behoben | B, karte_vorher/nachher, Handy C, Runde 17 |
+| M-0397 | FE-21 | Fensterkopf | Leerer Kreis statt Zeichen (Talente und weitere) -> **Bild je Fenster** | M | behoben | B fuer Talente, Karte, Werkstatt; Pokale, Tausch, Pass, Starterpaket ungesehen, Runde 17 |
+| M-0398 | FE-07 | Geschenk | OK stand ueber den Kartenrand -> **OK an der Stelle der Muenze** | M | behoben | B, geschenk_vorher/nachher, Runde 17 |
+| M-0399 | HUD-34 | Preise | 1500 bis 9999 ohne Tausendertrennung -> **1,500 / 1.500** | K | behoben | B, Geschenk und Werkstatt, Runde 17 |
+| M-0400 | KN-02 | Shop-Reiter Handy | Reiter 43 px hoch -> **mindestens 48** | S | gebaut-ungeprueft | D, auf 54 gesetzt, nicht nachgemessen, Runde 17 |
+| M-0401 | FE-12 | Shop, MAX-Karte | Untere Haelfte leer -> **MAX-Stempel** | K | behoben | B, shop_nachher, Runde 17 |
+| M-0402 | HUD-58 | Aufgaben | not yet sieht wie ein Knopf aus -> **Textzeile** | M | offen | B, Runde 17 |
+| M-0403 | HUD-58 | Talente | Owned ist leuchtend wie ein Knopf, tut aber nichts -> **Stempel** | M | offen | B, Runde 17 |
+| M-0404 | HUD-29 | Stil | Equip hat dasselbe Gruen wie Kaufen -> **eigene Farbe** | M | offen | B, Runde 17 |
+| M-0405 | FE-22 | Sammlung | Zwei verschiedene Fenster heissen COLLECTION (Mehr und BOOK) -> **verschiedene Namen** | S | offen | B, Runde 17 |
+| M-0406 | HUD-03 | Anzeige | DEV-Knopf steht mitten im Bild neben der Figur -> **an den Rand** | M | offen | B; ob normale Spieler ihn sehen: ungeprueft, Runde 17 |
+| M-0407 | FE-07 | Werkstatt, Begleiter | Letzte Zeile mitten durchgeschnitten, Rollbarkeit schwach -> **Rollhinweis** | M | offen | B, Runde 17 |
+| M-0408 | FE-10 | Geschenk | Unteres Viertel leer -> **Karten groesser** | K | offen | B, Runde 17 |
+| M-0409 | FE-10 | Karte | Unter den Inseln viel Leerraum fuer eine Zeile -> **Karten hoeher** | K | offen | B, Runde 17 |
+| M-0410 | HUD-05 | Handy, Geldzuwachs | Gelbe Muenzen und Zahlenkasten verdecken die Figur -> **kleiner, seitlich** | M | offen | C, Simulator, Runde 17 |
