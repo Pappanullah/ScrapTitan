@@ -422,5 +422,5 @@ Beweisstufen A–E siehe Skill. Nummern werden nie neu vergeben.
 | M-0420 | UI-04 | Symbole | Fragezeichen, i, Ausrufezeichen im Bild (5 Stueck) -> **Bilder ohne Zeichen oder Entscheidung** | M | offen | B, Runde 17 |
 | M-0421 | UI-05 | Buch, Sammlungs-Karten | Slot-Bilder (Inventar, Leer) auf 80 hohen Karten zu unruhig, Schrift ueberlappt Ecken -> **gezeichnete Karte bleibt** | M | behoben | B, Phase E, zurueckgenommen |
 | M-0422 | UI-05 | Shop-Karten | MAX-Schrift lag unter der Namensplatte des Kartenbilds -> **14 px hoeher** | K | behoben | B, Phase E |
-| M-0423 | UI-05 | Quest-Balken, HUD-Balken | Balken-Bilder brauchen mindestens 24 px Hoehe, Fenster haben 12 -> **Balken umbauen** | M | offen | D, Phase E |
+| M-0423 | UI-05 | Quest-Balken, HUD-Balken | Bild-Balken bei 20 px Hoehe getestet: Leer-Bild wirkt weisslich verzerrt, gruene Fuellung geht verloren, schlechter als der gezeichnete Balken -> **gezeichnete Balken bleiben; Balken-Bilder brauchen Nachbesserung bei Gemini (breiter als 40 px, Fuellung kraeftig)** | M | offen | B, Phase E, Test zurueckgenommen, Bild test_bildbalken_aufgaben_ZURUECKGENOMMEN.jpg |
 | M-0424 | UI-05 | Geschenk Tag 7 | Zeile "Earns money!" sitzt auf dem unteren Kartenrand (PC und Handy) -> **Text 6 px hoeher oder kuerzen** | K | offen | B, Phase E |

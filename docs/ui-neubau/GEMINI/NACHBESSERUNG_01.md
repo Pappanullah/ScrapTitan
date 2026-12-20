@@ -28,3 +28,6 @@ Fehler: Stufe 8 und 9 unterscheiden sich nur durch einen Winkelbalken, bei 48 px
 ```
 Rank badge set, shields in gold: level 8 = gold shield with small wings, level 9 = gold shield with wings and a red gem on top, level 10 = gold shield with wings, crown and two gems. Keep the same chunky style, thick dark outline, 128 px each, no numbers, magenta #FF00FF background.
 ```
+
+## E. Balken-Bilder (Test im Spiel fehlgeschlagen, M-0423)
+Problem: Bei 20 px Hoehe wirkt der leere Balken weisslich und die Fuellung geht verloren. Gebraucht werden: ein leerer Balken in dunklem Blau mit klarem hellem Rand, und je Farbe (Gruen, Amber, Cyan, Rot, Violett, Gelb) eine kraeftige Fuellung ohne eigenen Rand, volle Farbe, flach mit einem hellen Glanzstreifen oben. Beide Bilder 512 mal 64, Hintergrund Magenta #FF00FF, keine Buchstaben, keine Zahlen.
