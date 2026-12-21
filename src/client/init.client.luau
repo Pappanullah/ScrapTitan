@@ -130,6 +130,7 @@ end, function(gadgetId: GadgetConfig.GadgetId)
 	GadgetController.useOrBuyGadget(gadgetId)
 end)
 
+require(UIFolder:WaitForChild("VictoryPanel")).init()
 LoadingCover.finish()
 
 print(
