@@ -15,11 +15,18 @@ local MIN_SECONDS = 2.2
 local MAX_SECONDS = 12
 
 local TIPS: { string } = {
-	"Cut parts off the titan, then sell them at the dock.",
-	"Upgrade your cutter in the shop to carry and cut more.",
-	"Gold screws are rare. Look for them on tall titans.",
-	"Open the map to see every island and where to go next.",
-	"Claim your daily gift. Seven days in a row give a titan core.",
+	"Schneide Teile vom Titan ab und verkaufe sie am Hafen.",
+	"Im Shop machst Du den Cutter stärker und den Rucksack größer.",
+	"Goldschrauben sind selten. Suche sie an hohen Titanen.",
+	"Die Karte zeigt jede Insel und wohin es als Nächstes geht.",
+	"Hol Dir jeden Tag das Geschenk. Sieben Tage am Stück geben einen Titan-Kern.",
+	"Ein voller Rucksack heißt: ab zum Hafen und verkaufen.",
+	"Aufgaben geben Geld. Schau regelmäßig ins Aufgaben-Fenster.",
+	"Mit dem Magnet kommen Teile von allein zu Dir.",
+	"Bosse lassen seltene Beute fallen. Bring Freunde mit.",
+	"Im Stil-Fenster machst Du Dein Dock bunt.",
+	"Talent-Punkte verteilst Du im Talente-Fenster.",
+	"Im Buch siehst Du, welche Teile Du schon gefunden hast.",
 }
 
 local _gui: ScreenGui? = nil

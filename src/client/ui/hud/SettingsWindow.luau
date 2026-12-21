@@ -49,7 +49,7 @@ function SettingsWindow.create(parent: Instance)
 		parent,
 		"OPTIONEN",
 		UiTheme.COLORS.ACCENT_CYAN,
-		UDim2.fromOffset(660, 350)
+		UDim2.fromOffset(660, 300)
 	)
 	local player = Players.LocalPlayer
 	local repaint: { () -> () } = {}
