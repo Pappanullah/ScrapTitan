@@ -52,6 +52,9 @@ local AsphaltPbrAssets = {
 
 	-- UI-Bilder (Phase E): Name ohne .png -> Kennung. Leer, bis hochgeladen wurde; UiKit faellt dann auf Gezeichnetes zurueck.
 	UiImages = table.freeze({
+		["UI_Balken_Fuellung_Gruen_02_512x64"] = "rbxassetid://127223516200167",
+		["UI_Balken_Leer_02_512x64"] = "rbxassetid://75376178755150",
+		["UI_DockVorschau_Standard_01_256x192"] = "rbxassetid://131014730564714",
 		["UI_Hintergrund_Boss-Intro-Hintergrund_01_1024x576"] = "rbxassetid://73193215250535",
 		["UI_Hintergrund_Ladebildschirm1_01_1024x576"] = "rbxassetid://125521898252414",
 		["UI_Hintergrund_Ladebildschirm2_01_1024x576"] = "rbxassetid://73185679373203",
@@ -407,6 +410,7 @@ local AsphaltPbrAssets = {
 		["UI_Knopf_Pille_Aktiv"] = "rbxassetid://121752921081650",
 		["UI_Knopf_Pille_Gedrueckt"] = "rbxassetid://114404380623079",
 		["UI_Knopf_Pille_Gesperrt"] = "rbxassetid://88571042660521",
+		["UI_Knopf_Pille_Hover"] = "rbxassetid://108371914958077",
 		["UI_Knopf_Pille_Normal"] = "rbxassetid://128985950827952",
 		["UI_Knopf_Plus_Aktiv"] = "rbxassetid://106621102078306",
 		["UI_Knopf_Plus_Gedrueckt"] = "rbxassetid://88629142172445",
