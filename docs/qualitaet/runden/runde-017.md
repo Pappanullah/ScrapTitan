@@ -26,3 +26,7 @@ Roll-Hinweis (M-0407), Arena-Warnung (M-0414), Muenzen (M-0410, ungeprueft). Dro
 
 ## Vierter Teil
 M-0408, M-0416, M-0417 behoben (B). Karte: untere Flaeche bleibt fuer den Reise-Knopf.
+
+## Fuenfter Teil (21.12.2026, UI-Neubau Phase E/F)
+Mangelnummern M-0449 bis M-0465. Behoben (B): Werkstatt-Slots (M-0458), Shop-Fortschrittsstreifen (M-0454), Boost-Karten (M-0463), Aufgaben-Balken Reiter Heute (M-0460), Boss-Leiste (M-0465), Sieg-Tafel ohne Doppelmeldung und uebersetzt (M-0447, M-0451), Rauchtest-Weg (M-0462). Zurueckgenommen: Toast mit Bild (M-0439, schlechter). Vom Nutzer gewollt: keine Niederlage-Tafel (M-0446). Wartet auf Nutzer: Gamepass-Kennungen (M-0464), Spielerliste im Creator Hub (M-0440), restliche Gemini-Bilder (M-0456), Violett-Hover (M-0457).
+Mindestmengen weiter nicht erreicht (nicht neu durchgezaehlt; Stand vorher 24 von 60 neue, 18 von 30 behoben). Neuling/Alte nicht gespielt. Unteragenten liefen: Gemini-Prompts, Stil und Geschenk, Spielerliste, Toast; alle im Spiel nachgeprueft.

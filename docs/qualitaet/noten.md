@@ -39,3 +39,26 @@
 | Verständlichkeit | 5 | 5 | Ziel „Ab zum Verkauf!“, deutsche Meldungen | Hitze und Kombo unerklärt |
 | Leistung | offen | offen | kein Handy-Wert | N-01 |
 | Stabilität | 6 | 5 | Katalog 21 beantwortet, 36 Selbsttests bestanden, Speichern 1 von 10 über Neustart | echter Neustart beim Nutzer (N-05) |
+
+## Runde 17 (Zwischenstand 21.12.2026, UI-Neubau Phase E/F)
+| Bereich | Note | vorher | Beleg | fehlt / nächster Schritt |
+|---|---|---|---|---|
+| Aussehen | 5 | 5 | Fenster mit Bildern, PC und Handy-Simulator (BEWEISE.md) | offene schwere Mängel deckeln auf 5; Toast, Ansage-Platte, Schloss im Gesperrt-Knopf |
+| Oberfläche | 5 | 5 | Shop, Werkstatt, Boosts, Aufgaben, Boss-Leiste umgebaut (B) | echtes Handy (A) fehlt, Hover/Gedrückt ungesehen |
+| Symbole | 5 | 5 | 474 Bilder eingebaut, Test 36 | Rang-Abzeichen und Truhen ohne Fenster |
+| Modelle | 4 | 4 | keine neue Prüfung | unverändert |
+| Animationen | offen | offen | kein Video | ungemessen |
+| Effekte | 5 | 5 | keine Änderung | Katalog 11 offen |
+| Ton | offen | offen | nicht hörbar | Nutzer |
+| Welt | 5 | 5 | keine Änderung | unverändert |
+| Spielgefühl | 5 | 5 | keine Änderung | Katalog 13 offen |
+| Spaß | 5 | 5 | kein Kind hat gespielt | Katalog 18 |
+| Schwierigkeit | offen | offen | nicht gespielt | echter Durchlauf |
+| Inhalt | 5 | 5 | Boss-Rush-Sieg-Tafel, Boosts-Karten | Niederlage-Tafel vom Nutzer abgelehnt |
+| Wiederkommen | 5 | 5 | Spielerliste „Titans“ gebaut (D/C), Creator-Hub-Schritt offen | N-05 |
+| Zusammen | offen | offen | nie zu zweit | Mehrspieler-Test |
+| Verständlichkeit | 5 | 5 | Sieg-Tafel übersetzt, Texte ≥ 14 px am Handy-Simulator | Karte „Du bist hier“ klein |
+| Leistung | offen | offen | Vorladen 2159 ms, Gui-Speicher 53,4 MB (PC), Handy ungemessen | N-01 |
+| Stabilität | 6 | 6 | Rauchtest alle PASS (B), Gate grün, Konsole nur bekannte Warnung 203785492 | echter Neustart (N-05) |
+
+Runde 17 bleibt NICHT ERFÜLLT (Mindestmengen, siehe runde-017.md). Keine Note steigt, weil offene schwere Mängel und unbeantwortete Kataloge deckeln.
