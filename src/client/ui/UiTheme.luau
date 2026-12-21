@@ -911,6 +911,19 @@ function UiTheme.createModalShell(
 			backdrop.Visible = true
 			bindViewport()
 			local targetScale = computeTargetScale()
+			local lp = Players.LocalPlayer
+			if
+				lp
+				and (
+					lp:GetAttribute("ReducedMotion") == true
+					or lp:GetAttribute("LowVfxMode") == true
+				)
+			then
+				-- ohne Huepfen: Fenster steht sofort
+				modalScale.Scale = targetScale
+				backdrop.BackgroundTransparency = 0.4
+				return
+			end
 			modalScale.Scale = targetScale * 0.88
 			TweenService:Create(
 				backdrop,
