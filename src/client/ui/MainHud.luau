@@ -532,10 +532,8 @@ local function _initBossRushBanner(screenGui: ScreenGui, onLayoutNeeded: (() -> 
 			lastDisplayedSec = math.floor(rem + 0.5)
 			banner.Text = _formatActiveText(nextStage, rem)
 			banner.Visible = true
-		elseif nextState == "Victory" then
-			banner.Text = "BOSS RUSH ABGESCHLOSSEN — PRESTIGE BONUS!"
-			banner.Visible = true
 		else
+			-- Sieg zeigt die Sieg-Tafel (VictoryPanel), keine zweite Meldung oben
 			banner.Text = ""
 			banner.Visible = false
 		end
