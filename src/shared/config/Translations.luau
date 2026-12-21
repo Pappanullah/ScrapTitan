@@ -1244,6 +1244,46 @@ Translations.PARTS = {
 
 -- Lua-Muster fuer Texte mit Zahlen oder Namen
 Translations.PATTERNS = {
+	{ "^(.+) Kanone ab! Heb sie auf!$", "%1 cannon dropped! Pick it up!" },
+	{ "^Geschenk! %+%$(%d+)$", "Gift! +$%1" },
+	{ "^Gadget %[(.+)%] freigeschaltet!$", "Gadget [%1] unlocked!" },
+	{ "^Gadget bereits freigeschaltet!$", "Gadget already unlocked!" },
+	{ "^Flugbahn zu (.+) blockiert!$", "Flight path to %1 is blocked!" },
+	{ "^Katapult%-Ziel: (.+)$", "Catapult target: %1" },
+	{ "^Rebirth braucht %$(%d+)!$", "Rebirth needs $%1!" },
+	{ "^Respec kostet %$(%d+)!$", "Respec costs $%1!" },
+	{ "^Relikt%-Inventar voll %(max%. (%d+)%)!$", "Relic bag full (max. %1)!" },
+	{ "^Relikt geschmiedet: (.+) %((.+)%)!$", "Relic forged: %1 (%2)!" },
+	{ "^Skill bereits freigeschaltet%.$", "Skill already unlocked." },
+	{ "^Vorheriger Skill im Pfad benoetigt!$", "Unlock the previous skill on this path first!" },
+	{ "^Starterpaket: %+%$(%d+)$", "Starter pack: +$%1" },
+	{ "^Spielzeit%-Bonus: %+%$(%d+)$", "Playtime bonus: +$%1" },
+	{ "^Saison%-Pass Tier (%d+): (.+)!$", "Season pass tier %1: %2!" },
+	{ "^Titel abgelegt%.$", "Title removed." },
+	{ "^Trade%-Anfrage an (.+) gesendet%.$", "Trade request sent to %1." },
+	{
+		"^TELEMETRIE: Kein Titan aktiv · Respawn in (%d+)s$",
+		"TELEMETRY: no titan active · respawn in %1s",
+	},
+	{
+		"^TITAN CANNON AKTIV — (%d+)s %+(%d+)%% Cut%-Schaden!$",
+		"TITAN CANNON ACTIVE — %1s +%2%% cut damage!",
+	},
+	{
+		"^MUTATION%-CODEX: (.+) | (%d+) Zerstört %(%+(%d+)%% Bonus%)$",
+		"MUTATION CODEX: %1 | %2 destroyed (+%3%% bonus)",
+	},
+	{ "^MUTATION%-ALTAR: (.+) %(%+%$(%d+)/s%)!$", "MUTATION ALTAR: %1 (+$%2/s)!" },
+	{
+		"^BOSS RUSH ABGESCHLOSSEN! (.+) — %+(%d+) PRESTIGE SEASON XP!$",
+		"BOSS RUSH COMPLETE! %1 — +%2 PRESTIGE SEASON XP!",
+	},
+	{
+		"^K%.O%.! (%d+)%% VOLATILE CARGO VERLOREN — NUTZE EXTRACTION PODS!$",
+		"K.O.! %1%% VOLATILE CARGO LOST — USE EXTRACTION PODS!",
+	},
+	{ "^AUTO%-HAUL %+%$(%d+) %((%d+) Teile%)$", "AUTO-HAUL +$%1 (%2 parts)" },
+	{ "^EXTRAHIERT! %+%$(%d+) %(([%d%.]+)× RISK%-BONUS%)!$", "EXTRACTED! +$%1 (%2x RISK BONUS)!" },
 	{ "^ Starterpaket: %+%$(%d+)$", "Starter pack: +$%1" },
 	{ "^ Geschenk! %+%$(%d+)$", "Gift! +$%1" },
 	{ "^(.-) will tauschen!$", "%1 wants to trade!" },
