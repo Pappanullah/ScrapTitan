@@ -244,6 +244,11 @@ local _cutButton: TextButton? = nil
 -- weiter weg vom Titan gibt es nichts zu schneiden: dann nimmt der Knopf keinen Platz weg
 local CUT_BUTTON_RANGE = 60
 local _cutNear: boolean? = nil
+-- Kamera im Becken: mindestens so weit weg (Studs); danach wieder der Wert des Spiels
+local PIT_ZOOM_RANGE = 40
+local PIT_MIN_ZOOM = 28
+local _pitZoomOn = false
+local _normalMinZoom = _localPlayer.CameraMinZoomDistance
 
 local function _updateCutVisibility(button: TextButton, hasTarget: boolean): ()
 	local character = _localPlayer.Character
@@ -252,6 +257,16 @@ local function _updateCutVisibility(button: TextButton, hasTarget: boolean): ()
 	if not near and root and root:IsA("BasePart") then
 		local offset = root.Position - TitanConfig.PIT_CENTER
 		near = Vector2.new(offset.X, offset.Z).Magnitude < CUT_BUTTON_RANGE
+	end
+	-- im Titan-Becken steht die Kamera weiter weg, sonst sieht man nur Beine und Ausschnitte
+	local inPit = false
+	if root and root:IsA("BasePart") then
+		local offset = root.Position - TitanConfig.PIT_CENTER
+		inPit = Vector2.new(offset.X, offset.Z).Magnitude < PIT_ZOOM_RANGE
+	end
+	if inPit ~= _pitZoomOn then
+		_pitZoomOn = inPit
+		_localPlayer.CameraMinZoomDistance = if inPit then PIT_MIN_ZOOM else _normalMinZoom
 	end
 	-- nur beim Wechsel setzen: wer den Knopf sonst versteckt, behaelt das letzte Wort
 	if near ~= _cutNear then
