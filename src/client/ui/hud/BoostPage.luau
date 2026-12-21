@@ -14,6 +14,7 @@ local Remotes = require(Shared:WaitForChild("network"):WaitForChild("Remotes"))
 
 local UiTheme = require(script.Parent.Parent:WaitForChild("UiTheme"))
 local WindowKit = require(script.Parent:WaitForChild("WindowKit"))
+local UiKit = require(script.Parent.Parent:WaitForChild("UiKit"))
 
 local BoostPage = {}
 
@@ -57,7 +58,7 @@ function BoostPage.build(page: Frame): ()
 	scroll.ZIndex = 33
 	scroll.Parent = page
 	local grid = Instance.new("UIGridLayout")
-	grid.CellSize = UDim2.new(0.25, -10, 0, 132)
+	grid.CellSize = UDim2.new(0.25, -10, 0, 148)
 	grid.CellPadding = UDim2.fromOffset(8, 8)
 	grid.SortOrder = Enum.SortOrder.LayoutOrder
 	grid.Parent = scroll
@@ -70,14 +71,24 @@ function BoostPage.build(page: Frame): ()
 	local painters: { () -> () } = {}
 	local player = Players.LocalPlayer
 
-	local function card(key: string, name: string, order: number)
-		local box = WindowKit.box(scroll, UiTheme.COLORS.BG_CARD)
+	local function card(key: string, name: string, order: number, color: Color3, iconName: string)
+		local box = WindowKit.card(scroll, "Karte_ShopAngebotNormal")
 		box.Name = "Offer_" .. key
 		box.LayoutOrder = order
-		WindowKit.outline(box)
-		local title = WindowKit.label(box, name, 17, 6, 38)
+		-- farbiger Kopf mit Symbol, wie bei den Upgrade-Karten
+		local head = WindowKit.box(box, color)
+		head.Position = UDim2.fromOffset(8, 8)
+		head.Size = UDim2.new(1, -16, 0, 40)
+		local icon = UiKit.icon(head, iconName, "CutterPower", 30)
+		icon.Position = UDim2.fromOffset(4, 5)
+		local title = WindowKit.label(head, name, 16, 0, 40)
 		title.Name = "Title"
-		local info = WindowKit.label(box, "", 14, 46, 34)
+		title.Position = UDim2.fromOffset(38, 0)
+		title.Size = UDim2.new(1, -42, 1, 0)
+		title.TextStrokeTransparency = 0.2
+		local info = WindowKit.label(box, "", 14, 54, 30)
+		info.Position = UDim2.fromOffset(9, 52)
+		info.Size = UDim2.new(1, -18, 0, 44)
 		info.TextColor3 = UiTheme.COLORS.TEXT_DIM
 		local button = WindowKit.button(box, "", UiTheme.COLORS.ACCENT_SUCCESS)
 		button.Name = "Buy"
@@ -117,7 +128,15 @@ function BoostPage.build(page: Frame): ()
 
 	for index, def in BoostConfig.BOOSTS do
 		if _offerable(def.key) then
-			local info, price, enable = card(def.key, def.name, index)
+			local info, price, enable = card(
+				def.key,
+				def.name,
+				index,
+				if def.kind == "cash"
+					then UiTheme.COLORS.ACCENT_AMBER
+					else UiTheme.COLORS.ACCENT_DANGER,
+				if def.kind == "cash" then "Muenze" else "Saege"
+			)
 			table.insert(painters, function()
 				local left = if state
 					then (if def.kind == "cash" then state.cash else state.cut)
@@ -133,7 +152,8 @@ function BoostPage.build(page: Frame): ()
 	end
 	for index, def in BoostConfig.GROWTH do
 		if _offerable(def.key) then
-			local info, price, enable = card(def.key, def.name, 10 + index)
+			local info, price, enable =
+				card(def.key, def.name, 10 + index, UiTheme.COLORS.ACCENT_SUCCESS, "Goldbarren")
 			table.insert(painters, function()
 				local perMinute = if state then state.perMinute else nil
 				-- ehrlich nur aus den eigenen Einnahmen dieser Sitzung gerechnet
