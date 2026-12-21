@@ -14,6 +14,17 @@ local ui = script.Parent.Parent
 local UiTheme = require(ui:WaitForChild("UiTheme"))
 local WindowKit = require(script.Parent:WaitForChild("WindowKit"))
 local ShopIcons = require(script.Parent:WaitForChild("ShopIcons"))
+local UiKit = require(ui:WaitForChild("UiKit"))
+
+-- Balken mit Bild: Rahmenbild aussen, Fuellung innen (ohne Bild bleibt der gezeichnete Balken)
+local function _skinTrack(track: Frame, fill: Frame): ()
+	if UiKit.skinFrame(track, "Balken_Leer_02") then
+		track.Size = UDim2.new(track.Size.X.Scale, track.Size.X.Offset, 0, 14)
+		local corner = Instance.new("UICorner")
+		corner.CornerRadius = UDim.new(1, 0)
+		corner.Parent = fill
+	end
+end
 
 local QuestWindow = {}
 
@@ -71,7 +82,8 @@ function QuestWindow.create(parent: Instance)
 		track.Size = UDim2.new(1, -24, 0, 12)
 		local fill = WindowKit.box(track, UiTheme.COLORS.ACCENT_SUCCESS)
 		fill.Size = UDim2.fromScale(0, 1)
-		fill.ZIndex = track.ZIndex + 1
+		fill.ZIndex = track.ZIndex + 2
+		_skinTrack(track, fill)
 		local button = WindowKit.button(card, "", UiTheme.COLORS.BG_ELEVATED)
 		-- 56: am flachen Handy bleiben davon noch 48 fuer den Daumen
 		-- der Kartenrand des Bildes frisst unten ca. 10 px: Knopf sitzt darueber
@@ -112,7 +124,8 @@ function QuestWindow.create(parent: Instance)
 	weekTrack.Size = UDim2.new(1, -24, 0, 12)
 	local weekFill = WindowKit.box(weekTrack, UiTheme.COLORS.ACCENT_SUCCESS)
 	weekFill.Size = UDim2.fromScale(0, 1)
-	weekFill.ZIndex = weekTrack.ZIndex + 1
+	weekFill.ZIndex = weekTrack.ZIndex + 2
+	_skinTrack(weekTrack, weekFill)
 	local weekLeft = WindowKit.label(weekHead, "", 20, 14, 24)
 	weekLeft.Position = UDim2.fromOffset(16, 14)
 	weekLeft.Size = UDim2.new(0.6, 0, 0, 24)
@@ -142,7 +155,8 @@ function QuestWindow.create(parent: Instance)
 	huntTrack.Size = UDim2.new(1, -24, 0, 12)
 	local huntFill = WindowKit.box(huntTrack, UiTheme.COLORS.ACCENT_GOLD)
 	huntFill.Size = UDim2.fromScale(0, 1)
-	huntFill.ZIndex = huntTrack.ZIndex + 1
+	huntFill.ZIndex = huntTrack.ZIndex + 2
+	_skinTrack(huntTrack, huntFill)
 	local huntHint = WindowKit.label(huntCard, "3 Schrauben: Roboter-Freund!", 20, 180, 26)
 	huntHint.TextColor3 = UiTheme.COLORS.TEXT_DIM
 

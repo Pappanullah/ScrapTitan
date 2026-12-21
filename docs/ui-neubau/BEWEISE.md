@@ -22,3 +22,10 @@ Stufen: A echtes Gerät vom Nutzer, B im laufenden Spiel gesehen, C Simulation o
 
 Nicht gesehen: Zustände Hover, Gedrückt, Gesperrt der Knöpfe im Spiel (im Simulator klicken Berührungen nicht); Gear-Slots, Gamepass-Karten, Boss-Leiste, Saison-Pass (Schalter aus).
 Konsole: nur die drei bekannten Hinweise zur Kennung 203785492 (M-0453, Quelle nicht gefunden).
+
+Nachtrag 21.12.2026
+- Rauchtest (echter Lauf im Spiel ueber die Dev-Konsole, Aktion smoke_run): DEV, ENEMY, BOSS (12 Bosse), O32 bis P10 alle PASS, kein SMOKE_FAIL. Stufe B. Hinweis: Ein Aufruf per `require` aus einem Testskript baut eine leere Kopie des Dienstes und meldet faelschlich „Arenen fehlen“; dieser Weg taugt nicht.
+- Werkstatt mit Slot-Rahmen und Symbolen: werkstatt_slots_pc, werkstatt_slots_handy (B, Aussehen).
+- Aufgaben-Balken mit Bild: aufgaben_balken_bild_pc (B, PC, Reiter Heute).
+- Sieg-Tafel ohne Doppelmeldung: siegtafel_ohne_doppelmeldung (B/C).
+- Kampftest per Hand (Titan zerlegen, Verkauf): nicht in diesem Lauf wiederholt, Konsole zeigt nur FIRST_CUT, FIRST_UPGRADE und Verkaeufe.
