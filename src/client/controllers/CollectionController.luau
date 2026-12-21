@@ -12,6 +12,7 @@ local PetConfig = require(Shared:WaitForChild("config"):WaitForChild("PetConfig"
 local Remotes = require(Shared:WaitForChild("network"):WaitForChild("Remotes"))
 
 local UiTheme = require(script.Parent.Parent:WaitForChild("ui"):WaitForChild("UiTheme"))
+local UiKit = require(script.Parent.Parent:WaitForChild("ui"):WaitForChild("UiKit"))
 local WindowKit =
 	require(script.Parent.Parent:WaitForChild("ui"):WaitForChild("hud"):WaitForChild("WindowKit"))
 
@@ -266,6 +267,7 @@ function CollectionController.init(): ()
 	open.TextStrokeTransparency = 0.2
 	open.Parent = UiTheme.sideLayer("CollectionButtonGui")
 	Instance.new("UICorner", open).CornerRadius = UDim.new(0, 14)
+	UiKit.skinExisting(open, "PremiumViolett")
 	open.Activated:Connect(function()
 		choose(1)
 		shell.setVisible(true)

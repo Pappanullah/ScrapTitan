@@ -19,6 +19,7 @@ local FeedbackController = require(
 	script.Parent.Parent.Parent:WaitForChild("controllers"):WaitForChild("FeedbackController")
 )
 local WindowKit = require(script.Parent:WaitForChild("WindowKit"))
+local UiKit = require(script.Parent.Parent:WaitForChild("UiKit"))
 local ShopIcons = require(script.Parent:WaitForChild("ShopIcons"))
 local NextGoalPill = require(script.Parent:WaitForChild("NextGoalPill"))
 local StarterPackWindow = require(script.Parent:WaitForChild("StarterPackWindow"))
@@ -130,6 +131,7 @@ local function _badge(btn: TextButton, id: string): ()
 	padding.Parent = btn
 	local holder = Instance.new("Frame")
 	holder.Name = "Badge"
+	holder.ZIndex = 40 -- ueber dem Knopfbild
 	holder.AnchorPoint = Vector2.new(0, 0.5)
 	holder.Position = UDim2.new(0, -27, 0.5, 0)
 	holder.Size = UDim2.fromOffset(60, 56)
@@ -288,6 +290,9 @@ local function _buildMenus(screenGui: ScreenGui, openWindow: (string) -> ()): ()
 	local moreBtn = _button(row, "StartMoreBtn", "MEHR", UiTheme.COLORS.ACCENT_CYAN)
 	_badge(shopBtn, "Shop")
 	_badge(moreBtn, "More")
+	-- Bild statt gezeichnetem Knopf (Rueckfall bleibt, wenn das Bild fehlt); Pille = schlicht orange
+	UiKit.skinExisting(shopBtn, "Pille")
+	UiKit.skinExisting(moreBtn, "SekundaerCyan")
 	moreBtn.Position = UDim2.fromOffset(118, 0)
 	moreBtn.Visible = false -- geht nach dem ersten Verkauf auf
 

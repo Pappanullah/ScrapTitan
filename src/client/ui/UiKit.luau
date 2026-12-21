@@ -147,38 +147,27 @@ function UiKit.kindForColor(color: Color3): string?
 	return nil
 end
 
-local MIRROR =
-	{ "Text", "TextSize", "TextColor3", "TextStrokeTransparency", "TextStrokeColor3", "Font" }
+local MIRROR = {
+	"Text",
+	"TextSize",
+	"TextColor3",
+	"TextStrokeTransparency",
+	"TextStrokeColor3",
+	"Font",
+	"TextScaled",
+}
 
 -- Knopf mit Bild, oder nil (dann zeichnet WindowKit). Die Schrift liegt als Kind-Beschriftung ueber dem Bild
 -- (im Sibling-Modus verdeckt ein Kind sonst den Text des Knopfes); button.Text bleibt die Wahrheit.
-function UiKit.skinButton(
-	parent: Instance,
-	text: string,
-	kind: string,
-	muted: boolean?
-): TextButton?
-	if not UiKit.image("Knopf_" .. kind .. "_Normal") then
-		return nil
-	end
-	local button = Instance.new("TextButton")
-	button.AutoButtonColor = false
-	button.BackgroundTransparency = 1
-	button.Font = Enum.Font.FredokaOne
-	button.Text = text
-	button.TextSize = 20
-	button.TextWrapped = true
-	button.TextColor3 = UiTheme.COLORS.TEXT_MAIN
-	button.TextStrokeTransparency = 0.2
-	button.ZIndex = 35
-	button.Parent = parent
+-- haengt Bild, gespiegelte Beschriftung und Zustaende an einen vorhandenen TextButton
+local function _attachSkin(button: TextButton, kind: string, muted: boolean?, z: number): ()
 	local skin = _newImage(button, "Knopf_" .. kind .. "_Normal") :: ImageLabel
-	skin.ZIndex = 35
+	skin.ZIndex = z
 	local label = Instance.new("TextLabel")
 	label.Name = "Label"
 	label.BackgroundTransparency = 1
 	label.Size = UDim2.fromScale(1, 1)
-	label.ZIndex = 36
+	label.ZIndex = z + 1
 	label.TextWrapped = true
 	label.Parent = button
 	local function sync(property: string): ()
@@ -191,6 +180,10 @@ function UiKit.skinButton(
 		end)
 	end
 	button.TextTransparency = 1
+	local limit = button:FindFirstChildOfClass("UITextSizeConstraint")
+	if limit then
+		limit:Clone().Parent = label
+	end
 
 	local isMuted = muted == true
 	local function show(state: string): ()
@@ -250,8 +243,55 @@ function UiKit.skinButton(
 		end
 		refresh()
 	end)
+end
+
+function UiKit.skinButton(
+	parent: Instance,
+	text: string,
+	kind: string,
+	muted: boolean?
+): TextButton?
+	if not UiKit.image("Knopf_" .. kind .. "_Normal") then
+		return nil
+	end
+	local button = Instance.new("TextButton")
+	button.AutoButtonColor = false
+	button.BackgroundTransparency = 1
+	button.Font = Enum.Font.FredokaOne
+	button.Text = text
+	button.TextSize = 20
+	button.TextWrapped = true
+	button.TextColor3 = UiTheme.COLORS.TEXT_MAIN
+	button.TextStrokeTransparency = 0.2
+	button.ZIndex = 35
+	button.Parent = parent
+	_attachSkin(button, kind, muted, 35)
 	UiTheme.addButtonJuice(button)
 	return button
+end
+
+-- vorhandener Knopf (zum Beispiel aus UiTheme.createTacticalButton) bekommt das Bild; false = bleibt gezeichnet
+function UiKit.skinExisting(button: TextButton, kind: string): boolean
+	if not UiKit.image("Knopf_" .. kind .. "_Normal") then
+		return false
+	end
+	button.BackgroundTransparency = 1
+	for _, child in button:GetChildren() do
+		if child:IsA("UICorner") or child:IsA("UIStroke") or child.Name == "_Lip" then
+			child:Destroy()
+		end
+	end
+	_attachSkin(button, kind, false, button.ZIndex + 1)
+	-- UIPadding (zum Beispiel fuer ein Symbol links) schiebt Kinder nach innen: das Bild gleicht das aus
+	local pad = button:FindFirstChildOfClass("UIPadding")
+	local skin = button:FindFirstChild("Skin")
+	if pad and skin and skin:IsA("ImageLabel") then
+		local l, r = pad.PaddingLeft.Offset, pad.PaddingRight.Offset
+		local t, b = pad.PaddingTop.Offset, pad.PaddingBottom.Offset
+		skin.Position = UDim2.fromOffset(-l, -t)
+		skin.Size = UDim2.new(1, l + r, 1, t + b)
+	end
+	return true
 end
 
 -- Reiter: gewaehlt = Aktiv-Bild der einen Knopfart, sonst Normal-Bild der anderen

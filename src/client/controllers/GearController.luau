@@ -10,6 +10,7 @@ local GearConfig = require(Shared:WaitForChild("config"):WaitForChild("GearConfi
 local Remotes = require(Shared:WaitForChild("network"):WaitForChild("Remotes"))
 local ui = script.Parent.Parent:WaitForChild("ui")
 local UiTheme = require(ui:WaitForChild("UiTheme"))
+local UiKit = require(ui:WaitForChild("UiKit"))
 local WindowKit = require(ui:WaitForChild("hud"):WaitForChild("WindowKit"))
 
 local GearController = {}
@@ -183,6 +184,7 @@ function GearController.init(): ()
 	pad.PaddingLeft = UDim.new(0, 4)
 	pad.PaddingRight = UDim.new(0, 4)
 	pad.Parent = open
+	UiKit.skinExisting(open, "Pille")
 	open.Activated:Connect(toggle)
 
 	UserInputService.InputBegan:Connect(function(input: InputObject, processed: boolean)

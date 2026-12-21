@@ -61,12 +61,12 @@ function DailyWindow.create(parent: Instance)
 			shrink.Scale = 0.8
 			shrink.Parent = picture
 		end
-		local reward = WindowKit.label(card, "", 22, 68, 22)
+		local reward = WindowKit.label(card, "", 22, 62, 22)
 		reward.TextStrokeTransparency = 0.2
 		cards[day] = {
 			card = card,
 			reward = reward,
-			state = WindowKit.label(card, "", 15, 90, 18),
+			state = WindowKit.label(card, "", 15, 84, 18),
 		}
 	end
 
