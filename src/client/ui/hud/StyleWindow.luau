@@ -24,6 +24,60 @@ local SKIN_NAMES: { [string]: string } = {
 	AbyssalVoid = "Lila",
 }
 
+-- kleine gezeichnete Dock-Vorschau: Steg, zwei Pfosten, helle Plattform-Kante, Nieten
+local function _part(
+	parent: Instance,
+	color: Color3,
+	x: UDim,
+	y: number,
+	w: UDim,
+	h: number,
+	radius: number
+): Frame
+	local frame = Instance.new("Frame")
+	frame.BackgroundColor3 = color
+	frame.BorderSizePixel = 0
+	frame.Position = UDim2.new(x.Scale, x.Offset, 0, y)
+	frame.Size = UDim2.new(w.Scale, w.Offset, 0, h)
+	frame.ZIndex = 35
+	frame.Parent = parent
+	local corner = Instance.new("UICorner")
+	corner.CornerRadius = UDim.new(0, radius)
+	corner.Parent = frame
+	return frame
+end
+
+local function _outline(target: Frame, color: Color3): ()
+	local stroke = Instance.new("UIStroke")
+	stroke.Thickness = 2
+	stroke.Color = color
+	stroke.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+	stroke.Parent = target
+end
+
+local function _dockPreview(card: Frame, base: Color3, platform: Color3): ()
+	local view = WindowKit.box(card, UiTheme.COLORS.BG_DARK)
+	view.Position = UDim2.fromOffset(8, 8)
+	view.Size = UDim2.new(1, -16, 0, 96)
+	view.ClipsDescendants = true
+	local edge = platform:Lerp(Color3.new(1, 1, 1), 0.45)
+	local dark = base:Lerp(Color3.new(0, 0, 0), 0.45)
+	-- zwei Pfosten
+	for _, left in { 0.2, 0.7 } do
+		_outline(_part(view, base, UDim.new(left, 0), 16, UDim.new(0.1, 0), 50, 4), dark)
+	end
+	-- Steg: breit, flach, abgerundet
+	local deck = _part(view, platform, UDim.new(0.06, 0), 56, UDim.new(0.88, 0), 26, 8)
+	_outline(deck, dark)
+	-- Plattform-Kante oben in hellerer Farbe
+	_part(deck, edge, UDim.new(0, 6), 3, UDim.new(1, -12), 5, 2)
+	-- Nieten
+	for _, rx in { 0.12, 0.38, 0.62, 0.88 } do
+		local rivet = _part(deck, dark, UDim.new(rx, -3), 14, UDim.new(0, 6), 6, 3)
+		rivet.Size = UDim2.fromOffset(6, 6)
+	end
+end
+
 function StyleWindow.create(parent: Instance)
 	local shell = UiTheme.createModalShell(
 		parent,
@@ -49,12 +103,7 @@ function StyleWindow.create(parent: Instance)
 		card.Position = UDim2.new((index - 1) * 0.2, 3, 0, 0)
 		card.Size = UDim2.new(0.2, -6, 1, -4)
 		WindowKit.outline(card)
-		local swatch = WindowKit.box(card, def.craneColor)
-		swatch.Position = UDim2.fromOffset(8, 8)
-		swatch.Size = UDim2.new(1, -16, 0, 96)
-		local floor = WindowKit.box(swatch, def.platformColor)
-		floor.Position = UDim2.new(0, 0, 1, -34)
-		floor.Size = UDim2.new(1, 0, 0, 34)
+		_dockPreview(card, def.craneColor, def.platformColor)
 		WindowKit.label(card, SKIN_NAMES[def.id] or def.name, 20, 116, 40)
 		local button = WindowKit.button(card, "", UiTheme.COLORS.ACCENT_SUCCESS)
 		button.Position = UDim2.new(0, 6, 1, -62)

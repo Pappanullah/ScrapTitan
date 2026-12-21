@@ -68,7 +68,7 @@ function GearController.init(): ()
 		local function text(y: number, color: Color3): TextLabel
 			local label = WindowKit.label(row, "", 16, 0, 0)
 			label.Position = UDim2.new(0, 10, y, 2)
-			label.Size = UDim2.new(1, -(UiTheme.phoneSize(230, 190) + 16), 0.5, -4)
+			label.Size = UDim2.new(1, -(UiTheme.phoneSize(230, 214) + 16), 0.5, -4)
 			label.TextXAlignment = Enum.TextXAlignment.Left
 			label.TextColor3 = color
 			label.TextScaled = true
@@ -82,11 +82,10 @@ function GearController.init(): ()
 		local button = WindowKit.button(row, "", COLORS.ACCENT_SUCCESS)
 		button.AnchorPoint = Vector2.new(1, 0.5)
 		button.Position = UDim2.new(1, -8, 0.5, 0)
-		button.Size = UDim2.fromOffset(UiTheme.phoneSize(224, 184), rowH - 12)
-		button.TextScaled = true
-		local limit = Instance.new("UITextSizeConstraint")
-		limit.MaxTextSize = UiTheme.phoneSize(18, 16)
-		limit.Parent = button
+		button.Size = UDim2.fromOffset(UiTheme.phoneSize(224, 208), rowH - 8)
+		-- feste Groesse statt TextScaled: zwei Zeilen wurden am Handy auf etwa 11 px geschrumpft
+		button.TextScaled = false
+		button.TextSize = UiTheme.phoneSize(18, 15)
 		button.Activated:Connect(function()
 			Remotes.get("GearAction"):FireServer("upgrade", piece.id)
 		end)

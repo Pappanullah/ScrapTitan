@@ -61,12 +61,12 @@ function DailyWindow.create(parent: Instance)
 			shrink.Scale = 0.8
 			shrink.Parent = picture
 		end
-		local reward = WindowKit.label(card, "", 22, 56, 22)
+		local reward = WindowKit.label(card, "", 22, 54, 22)
 		reward.TextStrokeTransparency = 0.2
 		cards[day] = {
 			card = card,
 			reward = reward,
-			state = WindowKit.label(card, "", 15, 78, 18),
+			state = WindowKit.label(card, "", 15, 75, 18),
 		}
 	end
 
@@ -101,7 +101,7 @@ function DailyWindow.create(parent: Instance)
 			-- "OK" gross an die Stelle der Muenze, damit man Geholtes sofort sieht
 			entry.state.TextSize = if taken then 30 else 15
 			entry.state.Position =
-				UDim2.new(entry.state.Position.X, UDim.new(0, if taken then 26 else 78))
+				UDim2.new(entry.state.Position.X, UDim.new(0, if taken then 26 else 75))
 			entry.state.Size = UDim2.new(entry.state.Size.X, UDim.new(0, if taken then 34 else 18))
 			local picture = entry.card:FindFirstChild("Icon") :: Frame?
 			if picture then

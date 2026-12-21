@@ -118,7 +118,12 @@ function VictoryPanel.show(): ()
 
 	local top = 14 + bandH + 18
 	_label(panel, "The whole crew beat the titans.", if phone then 20 else 24, top, 34)
-	_label(panel, "Everyone on the server gets Season XP.", if phone then 18 else 20, top + 40, 30)
+	local xpRaw = Workspace:GetAttribute("BossRushVictoryXp")
+	local xp = if type(xpRaw) == "number" then math.floor(xpRaw) else 0
+	local reward = if xp > 0
+		then string.format("Everyone gets +%d Season XP.", xp)
+		else "Everyone on the server gets Season XP."
+	_label(panel, reward, if phone then 18 else 20, top + 40, 30)
 
 	local ok = UiKit.skinButton(panel, "Nice!", "PrimaerGruen")
 	local button: TextButton

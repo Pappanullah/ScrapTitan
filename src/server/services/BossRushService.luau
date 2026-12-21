@@ -105,6 +105,8 @@ local function _completeBossRush(completer: Player?, grantRewards: boolean): ()
 	_stage = 3
 	_until = 0
 	_nextAt = os.clock() + RUSH_INTERVAL_SEC
+	-- die Sieg-Tafel im Client nennt die Zahl (nur bei echter Belohnung)
+	Workspace:SetAttribute("BossRushVictoryXp", if grantRewards then RUSH_VICTORY_SEASON_XP else 0)
 	_syncWorkspaceAttributes()
 	_pushWorldState("Victory")
 
