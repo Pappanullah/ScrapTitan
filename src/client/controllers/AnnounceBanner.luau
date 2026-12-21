@@ -12,6 +12,7 @@ local Remotes = require(Shared:WaitForChild("network"):WaitForChild("Remotes"))
 
 local FeedbackController = require(script.Parent:WaitForChild("FeedbackController"))
 local PopupQueue = require(script.Parent:WaitForChild("PopupQueue"))
+local UiKit = require(script.Parent.Parent:WaitForChild("ui"):WaitForChild("UiKit"))
 
 local AnnounceBanner = {}
 
@@ -34,13 +35,13 @@ local HUD_PILLS = {
 }
 
 -- rutscht unter eine sichtbare Zeile, statt sich darueberzulegen
-local function _placeBelowPills(label: TextLabel): ()
+local function _placeBelowPills(label: GuiObject): ()
 	local gui = Players.LocalPlayer:FindFirstChild("PlayerGui")
 	local main = gui and gui:FindFirstChild("ScrapTitanMainHud")
 	local camera = workspace.CurrentCamera
 	-- am Handy schmaler, sonst liegt es auf dem Geld-Feld
-	local width = math.clamp(math.floor(camera.ViewportSize.X - 460), 207, 330)
-	label.Size = UDim2.fromOffset(width, 40)
+	local width = math.clamp(math.floor(camera.ViewportSize.X - 460), 207, 430)
+	label.Size = UDim2.fromOffset(width, 44)
 	label.Position = UDim2.new(0.5, 0, 0, 56)
 	if not main then
 		return
@@ -73,34 +74,44 @@ function AnnounceBanner.init(): ()
 	gui.ResetOnSpawn = false
 	gui.DisplayOrder = -1
 
-	local label = Instance.new("TextLabel")
+	-- Huelle (Bild oder gezeichnet) und Schrift als Kind: im Sibling-Modus verdeckt ein Bild-Kind sonst die Schrift
+	local label = Instance.new("Frame")
 	label.Name = "Banner"
 	label.AnchorPoint = Vector2.new(0.5, 0)
 	label.Position = UDim2.new(0.5, 0, 0, 56)
-	label.Size = UDim2.fromOffset(330, 40)
+	label.Size = UDim2.fromOffset(330, 44)
 	label.BackgroundColor3 = Color3.fromRGB(24, 31, 61)
-	label.Font = Enum.Font.FredokaOne
-	label.TextScaled = true
-	label.Text = ""
 	label.Visible = false
 	label.Parent = gui
-	Instance.new("UICorner", label).CornerRadius = UDim.new(0, 12)
+	local outline = Instance.new("UIStroke")
+	local drawn = not UiKit.skinFrame(label, "Rahmen_BannerEvent")
+	if drawn then
+		Instance.new("UICorner", label).CornerRadius = UDim.new(0, 12)
+		outline.Thickness = 3
+		outline.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+		outline.Parent = label
+	end
+
+	local text = Instance.new("TextLabel")
+	text.Name = "Text"
+	text.BackgroundTransparency = 1
+	text.Size = UDim2.fromScale(1, 1)
+	text.ZIndex = 40
+	text.Font = Enum.Font.FredokaOne
+	text.TextScaled = true
+	text.Text = ""
+	text.Parent = label
 
 	local padding = Instance.new("UIPadding")
-	padding.PaddingLeft = UDim.new(0, 10)
-	padding.PaddingRight = UDim.new(0, 10)
+	padding.PaddingLeft = UDim.new(0, if drawn then 10 else 28)
+	padding.PaddingRight = UDim.new(0, if drawn then 10 else 28)
 	padding.PaddingTop = UDim.new(0, 8)
 	padding.PaddingBottom = UDim.new(0, 8)
-	padding.Parent = label
+	padding.Parent = text
 
 	local limit = Instance.new("UITextSizeConstraint")
 	limit.MaxTextSize = 20
-	limit.Parent = label
-
-	local outline = Instance.new("UIStroke")
-	outline.Thickness = 3
-	outline.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
-	outline.Parent = label
+	limit.Parent = text
 
 	local scale = Instance.new("UIScale")
 	scale.Parent = label
@@ -115,12 +126,19 @@ function AnnounceBanner.init(): ()
 		local color = if typeof(payload.color) == "Color3"
 			then payload.color
 			else Color3.fromRGB(255, 215, 70)
-		local function show(text: string, seconds: number): ()
+		local function show(message: string, seconds: number): ()
 			shown += 1
 			local token = shown
-			label.Text = text
-			label.TextColor3 = color
-			outline.Color = color
+			text.Text = message
+			if drawn then
+				text.TextColor3 = color
+				outline.Color = color
+			else
+				-- goldene Schrift auf dem goldenen Bild ginge unter: dunkel mit hellem Rand
+				text.TextColor3 = Color3.fromRGB(34, 24, 12)
+				text.TextStrokeColor3 = Color3.fromRGB(255, 244, 200)
+				text.TextStrokeTransparency = 0.35
+			end
 			label.Visible = true
 			scale.Scale = 1
 			_placeBelowPills(label)
@@ -134,17 +152,17 @@ function AnnounceBanner.init(): ()
 			end)
 		end
 
-		local text = payload.text
-		if string.find(text, "TITAN:", 1, true) then
+		local line = payload.text
+		if string.find(line, "TITAN:", 1, true) then
 			-- Angriffswarnung in zwei Woertern, nur fuer Spieler nahe am Titan; wartet nie
 			local character = Players.LocalPlayer.Character
 			local root = character and character:FindFirstChild("HumanoidRootPart")
 			if not root or not root:IsA("BasePart") or root.Position.Magnitude > 58 then
 				return
 			end
-			local jump = string.find(text, "Spring", 1, true)
-				or string.find(text, "SPRING", 1, true)
-				or string.find(text, "SLAM", 1, true)
+			local jump = string.find(line, "Spring", 1, true)
+				or string.find(line, "SPRING", 1, true)
+				or string.find(line, "SLAM", 1, true)
 			-- zeigt die Hauptanzeige schon eine Warnung mit Balken, bleibt diese hier weg
 			task.delay(0.15, function()
 				local hud = Players.LocalPlayer:FindFirstChild("PlayerGui")
@@ -157,10 +175,10 @@ function AnnounceBanner.init(): ()
 			end)
 		elseif _isGold(color) then
 			PopupQueue.push(SECONDS, function()
-				if text == "OFEN-AUSBRUCH!" then
+				if line == "OFEN-AUSBRUCH!" then
 					FeedbackController.playSfx("TITAN_IMPACT")
 				end
-				show(text, SECONDS)
+				show(line, SECONDS)
 			end)
 		end
 	end)
