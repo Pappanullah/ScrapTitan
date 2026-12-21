@@ -10,3 +10,15 @@
 8. **Hover zaehlt nur am PC:** am Handy gibt es kein Hover. Die 17 fehlenden Hover-Bilder sind deshalb nicht dringend.
 9. **Text auf Bildknoepfen:** die Bilder haben keine Schrift (gut fuer Deutsch und Englisch), die Schrift liegt als Text darueber und braucht Kontrast: weiss mit dunkler Kontur wie heute.
 10. **Zeichen im Bild:** fuenf Symbole tragen ein ?, i oder !. Das widerspricht Deiner Regel. Entscheidung von Dir noetig (Prompts in NACHBESSERUNG_01.md, Teil C).
+
+## Ideen vom 21.12.2026 (Phase E)
+1. Bildtest-Skript: jede UiKit-Kennung einmal im Spiel instanziieren und Fehlendes melden (die Konsolen-Warnung zeigt es heute nur bei Benutzung).
+2. Farbenblind-Modus fuer Seltenheit: Form oder Muster statt nur Farbe.
+3. UI-Groesse in den Einstellungen fuer kleine Handys.
+4. Gamepad-Auswahlreihenfolge in jedem neuen Fenster pruefen.
+5. Fenster hüpfen beim Oeffnen leicht und klingen kurz, aber nicht bei LowVfxMode oder MuteAudio.
+6. Skeleton-Lader statt leerer Karten, solange Daten kommen.
+7. NEU-Plakette auf Karten mit ungesehenem Inhalt (Bild kommt aus NACHBESSERUNG_02 B, ohne Text).
+8. Ein-Knopf-Modus fuer ganz kleine Kinder: eine grosse Hauptaktion.
+9. Pruefliste "10-Jaehriger am billigen Handy" je Fenster.
+10. Speicher-Waechter: Szenenbilder (Ladebildschirme, Hintergruende) entladen, wenn das Fenster lange zu ist.
