@@ -1631,8 +1631,17 @@ function Translations.toEnglish(text: string): string
 	if exact then
 		return exact
 	end
+	-- Alte Schluessel beginnen mit einem Leerzeichen (frueher stand dort ein Symbol)
+	local spaced = " " .. text
+	exact = Translations.EXACT[spaced]
+	if exact then
+		return exact
+	end
 	for _, entry in ipairs(Translations.PATTERNS) do
 		local result, count = string.gsub(text, entry[1], entry[2])
+		if count == 0 then
+			result, count = string.gsub(spaced, entry[1], entry[2])
+		end
 		if count > 0 then
 			text = result
 			break
