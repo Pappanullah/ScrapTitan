@@ -343,6 +343,23 @@ function UiKit.skinFrame(frame: GuiObject, name: string): boolean
 	return true
 end
 
+-- Balken: wie skinFrame, aber das Bild wird nur in die Breite gedehnt (Enden bleiben rund).
+-- Ohne das zeigt "Fit" bei langen, flachen Balken nur ein kurzes Stueck in der Mitte.
+function UiKit.skinBar(frame: GuiObject, name: string): boolean
+	if not UiKit.skinFrame(frame, name) then
+		return false
+	end
+	local skin = frame:FindFirstChild("Skin")
+	local full = _resolve(name)
+	local d = if full then Daten[full] else nil
+	if skin and skin:IsA("ImageLabel") and d then
+		skin.ScaleType = Enum.ScaleType.Slice
+		skin.SliceCenter = Rect.new(d[1] * 0.12, d[2] * 0.2, d[1] * 0.88, d[2] * 0.8)
+		skin.SliceScale = 0.4
+	end
+	return true
+end
+
 -- Rahmen, Karte, Slot ------------------------------------------------------------------------------
 
 -- name: Kurzname aus 12_KARTEN_SLOTS, zum Beispiel "Karte_ShopAngebotNormal"

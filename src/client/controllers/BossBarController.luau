@@ -64,7 +64,7 @@ function BossBarController.init(): ()
 	fill.Parent = back
 	Instance.new("UICorner", fill).CornerRadius = UDim.new(0.5, 0)
 	-- Rahmenbild um den Balken; ohne Bild bleibt die gezeichnete Leiste
-	if UiKit.skinFrame(back, "Balken_Leer_02") then
+	if UiKit.skinBar(back, "Balken_Leer_02") then
 		fill.ZIndex = 35
 		stroke:Destroy()
 	end

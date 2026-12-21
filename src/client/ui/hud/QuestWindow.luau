@@ -18,7 +18,7 @@ local UiKit = require(ui:WaitForChild("UiKit"))
 
 -- Balken mit Bild: Rahmenbild aussen, Fuellung innen (ohne Bild bleibt der gezeichnete Balken)
 local function _skinTrack(track: Frame, fill: Frame): ()
-	if UiKit.skinFrame(track, "Balken_Leer_02") then
+	if UiKit.skinBar(track, "Balken_Leer_02") then
 		track.Size = UDim2.new(track.Size.X.Scale, track.Size.X.Offset, 0, 14)
 		local corner = Instance.new("UICorner")
 		corner.CornerRadius = UDim.new(1, 0)

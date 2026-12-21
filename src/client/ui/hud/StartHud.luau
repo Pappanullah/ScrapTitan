@@ -87,7 +87,9 @@ local function _shortNumber(value: number): string
 		end
 		return (string.gsub(text, "%.", ",")) .. german
 	end
-	if value >= 1e9 then
+	if value >= 1e12 then
+		return withComma(value / 1e12, " Bio.", "T")
+	elseif value >= 1e9 then
 		return withComma(value / 1e9, " Mrd.", "B")
 	elseif value >= 1e6 then
 		return withComma(value / 1e6, " Mio.", "M")
