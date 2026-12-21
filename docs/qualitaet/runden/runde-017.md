@@ -33,3 +33,21 @@ Mindestmengen weiter nicht erreicht (nicht neu durchgezaehlt; Stand vorher 24 vo
 
 ## Neuling (21.12.2026, Stufe C, Profil per fresh_profile gesetzt, Spielstand vorher gesichert und danach zurueckgeholt)
 Ohne Teleport: Start mit 640 Dollar und 42 kg Beutel. Hinweis „SCHNEIDE DEN TITAN! [E]“ sofort da. Nach rund 6 s Laufen und einem Druck auf E: erster Schnitt, +100 Dollar sichtbar bei etwa 12 s (Messlatte erster Schnitt unter 10 s: knapp verfehlt, Belohnung unter 25 s: erreicht, Zaehlung per Augenmass, nicht per Uhr). Defekte: M-0466, M-0467, M-0468. Ein Wow in 3 Minuten, naechstes Gebiet in 5 Minuten, erste Aufwertung in 60 s: nicht geprueft.
+
+## Sechster Teil (21.12.2026, Dauerlauf)
+
+Neu gefunden und behoben (alle Studio, PC oder Handy-Simulator iPhone 17 Pro quer):
+- M-0474 „Kaufe jetzt“ deutsch in englischer Oberflaeche (B)
+- M-0477 Fenster ohne Huepfen bei Reduzierter Bewegung (B, gemessen)
+- M-0478 Preisformat B/T, 999.999 = 1M (B, Funktion mit 10 Werten)
+- M-0479 Woche-Balken am Handy (B, Vorher/Nachher)
+- M-0480 Optionen Bild-Reiter abgeschnitten (B)
+- M-0481 Tagesgeschenk-Schrift (B)
+- M-0482 Mindestschrift 14 px in Fenstern am Handy (B, Scan)
+- M-0483 Knoepfe mindestens 48 px (B)
+- M-0413 Tausendertrennung Jagd-Reiter (B)
+Gebaut, noch nicht im Spiel ausgeloest: M-0472 Erfolg-Meldung, M-0475 / M-0476 Uebersetzungen (nur per Skript, C).
+Neu offen: M-0470 (Verdacht), M-0473 (Geld-Ende fuer Reiche, C).
+Angriffe: 40 Fenster-Wechsel in 3 Sekunden, kein haengendes Fenster, Konsole sauber (C).
+Rauchtest: alle PASS (smoke_run), Gate gruen bei jedem Push.
+Alte gespielt nur als Profil (600 Titanen, 5 Neustarts): Shop und Buch angesehen, kein voller Spielzug.
