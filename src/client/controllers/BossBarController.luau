@@ -6,6 +6,7 @@ local Players = game:GetService("Players")
 local Workspace = game:GetService("Workspace")
 
 local UiTheme = require(script.Parent.Parent:WaitForChild("ui"):WaitForChild("UiTheme"))
+local UiKit = require(script.Parent.Parent:WaitForChild("ui"):WaitForChild("UiKit"))
 
 local BossBarController = {}
 
@@ -62,6 +63,11 @@ function BossBarController.init(): ()
 	fill.Size = UDim2.fromScale(1, 1)
 	fill.Parent = back
 	Instance.new("UICorner", fill).CornerRadius = UDim.new(0.5, 0)
+	-- Rahmenbild um den Balken; ohne Bild bleibt die gezeichnete Leiste
+	if UiKit.skinFrame(back, "Balken_Leer_02") then
+		fill.ZIndex = 35
+		stroke:Destroy()
+	end
 	-- Marken bei zwei und einem Drittel: da wechselt die Phase
 	for _, mark in { 0.33, 0.66 } do
 		local line = Instance.new("Frame")
@@ -69,7 +75,7 @@ function BossBarController.init(): ()
 		line.Position = UDim2.fromScale(mark, 0)
 		line.BackgroundColor3 = UiTheme.COLORS.OUTLINE
 		line.BorderSizePixel = 0
-		line.ZIndex = 3
+		line.ZIndex = 36
 		line.Parent = back
 	end
 
