@@ -22,3 +22,5 @@
 8. Ein-Knopf-Modus fuer ganz kleine Kinder: eine grosse Hauptaktion.
 9. Pruefliste "10-Jaehriger am billigen Handy" je Fenster.
 10. Speicher-Waechter: Szenenbilder (Ladebildschirme, Hintergruende) entladen, wenn das Fenster lange zu ist.
+
+- Geldsenke fuer Reiche (21.12.): nach der letzten Shop-Stufe unendliche „Prestige-Stufen“ mit steigendem Preis, nur Anzeige im Shop, Wirkung ueber vorhandene Felder (Entwurf, braucht Balance-Rechnung).
