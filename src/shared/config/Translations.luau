@@ -1244,6 +1244,38 @@ Translations.PARTS = {
 
 -- Lua-Muster fuer Texte mit Zahlen oder Namen
 Translations.PATTERNS = {
+	{ "^DUO GESCHAFFT!$", "DUO COMPLETE!" },
+	{ "^Dein Schaden: (.+)$", "Your damage: %1" },
+	{ "^KRANE, SCHIFFE UND VERSTECKE$", "CRANES, SHIPS AND HIDEOUTS" },
+	{ "^KEIN TITAN$", "NO TITAN" },
+	{ "^KEINE SAISON%-DATEN$", "NO SEASON DATA" },
+	{ "^Boss steigt noch auf$", "Boss is still rising" },
+	{ "^Kein wacher Boss in deiner Arena$", "No awake boss in your arena" },
+	{ "^(.+) hat %[(.+)%] freigeschaltet! %((.+)%)$", "%1 unlocked [%2]! (%3)" },
+	{ "^Dein Prestige%-Rang: #(%d+) %((%d+) PTS%)$", "Your prestige rank: #%1 (%2 PTS)" },
+	{ "^Münze: %+%$$", "Coin: +$" },
+	{ "^Skill freigeschaltet: (.+)$", "Skill unlocked: %1" },
+	{ "^(.+) ABGETRENNT %(%+%$(%d+)/s%)! Schnapp ihn dir!$", "%1 CUT OFF (+$%2/s)! Grab it!" },
+	{
+		"^(.+) landet Luft%-Serie ×(%d+) %(([%d%.]+)× | %+%$(%d+)%)!$",
+		"%1 lands air combo x%2 (%3x | +$%4)!",
+	},
+	{
+		"^(.+) schafft die volle Luft%-Serie ([%d%.]+)× %(%+%$(%d+)%)!$",
+		"%1 nails the full air combo %2x (+$%3)!",
+	},
+	{ "^LUFT%-SERIE ×(%d+)!$", "AIR COMBO x%1!" },
+	{ "^TITAN WANKT ([%d%.]+)×$", "TITAN STAGGERED %1x" },
+	{ "^WANKT %(([%d%.]+)×%)$", "STAGGERED (%1x)" },
+	{ "^([%d%.]+)× SCHADEN$", "%1x DAMAGE" },
+	{ "^ — ([%d%.]+)× COMBO!$", " — %1x COMBO!" },
+	{ "^%+(%d+)%% Schneide%-Tempo %+ Helfer%-Laser$", "+%1%% cut speed + helper laser" },
+	{ "^%+(%d+)%% Schneide%-Tempo %+ %+(%d+)%% Glück$", "+%1%% cut speed + +%2%% luck" },
+	{
+		"^%+(%d+)%% Schneide%-Tempo %+ %+(%d+)%% Glück %+ Gold%-Aura$",
+		"+%1%% cut speed + +%2%% luck + gold aura",
+	},
+	{ "^Noch zu: (.+)$", "Still to do: %1" },
 	{ "^(.+) Kanone ab! Heb sie auf!$", "%1 cannon dropped! Pick it up!" },
 	{ "^Geschenk! %+%$(%d+)$", "Gift! +$%1" },
 	{ "^Gadget %[(.+)%] freigeschaltet!$", "Gadget [%1] unlocked!" },
