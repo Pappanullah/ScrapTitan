@@ -87,8 +87,8 @@ function QuestWindow.create(parent: Instance)
 		local button = WindowKit.button(card, "", UiTheme.COLORS.BG_ELEVATED)
 		-- 56: am flachen Handy bleiben davon noch 48 fuer den Daumen
 		-- der Kartenrand des Bildes frisst unten ca. 10 px: Knopf sitzt darueber
-		button.Position = UDim2.new(0, 8, 1, UiTheme.phoneSize(-68, -62))
-		button.Size = UDim2.new(1, -16, 0, UiTheme.phoneSize(52, 48))
+		button.Position = UDim2.new(0, 8, 1, UiTheme.phoneSize(-68, -68))
+		button.Size = UDim2.new(1, -16, 0, UiTheme.phoneSize(52, 54))
 		button.Activated:Connect(function()
 			Remotes.get("ClaimQuest"):FireServer(questId)
 		end)
