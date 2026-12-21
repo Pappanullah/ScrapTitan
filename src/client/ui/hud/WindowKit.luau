@@ -103,7 +103,8 @@ function WindowKit.setClickable(button: TextButton, on: boolean, flatColor: Colo
 			label.TextStrokeTransparency = if on then button.TextStrokeTransparency else 1
 		end
 	end
-	button.BackgroundTransparency = if on then 0 else 1
+	-- Bildknopf bleibt durchsichtig (sonst schauen die Ecken der Farbflaeche hinter dem Bild hervor)
+	button.BackgroundTransparency = if on and not skin then 0 else 1
 	button.TextColor3 = if on
 		then UiTheme.COLORS.TEXT_MAIN
 		else flatColor or UiTheme.COLORS.TEXT_DIM
