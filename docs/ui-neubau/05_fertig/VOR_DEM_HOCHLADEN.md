@@ -1,95 +1,8 @@
-# VOR DEM HOCHLADEN (Nachtrag Runde 05 bis 10)
-
-Nichts davon ist hochgeladen. **Neu seit dem letzten Hochladen: 60 Bilder, 8.26 MB auf der Platte.** Die 410 aelteren sind schon oben, Asphalt laedt nur Neues.
-
-| Gruppe | Bilder | MB | Zweck |
-|---|---|---|---|
-| 10_RAHMEN_UND_FENSTER | 33 | 2.08 | Titelbaender, Schliessen-Knopf, Fensterrahmen, Dialog, Tooltip, Toasts, Banner, Auswahl/Fokus, Scrollleiste, Ecken |
-| 13_LEISTEN_ZAEHLER | 11 | 0.35 | Waehrungsleisten, Timer, Multiplikator, Combo, Schaden, Kritisch, Ladebalken |
-| 16_einzeln | 3 | 0.07 | Symbole Hilfe, Info, Warnung (Zeichen im Bild vom Nutzer erlaubt) |
-| 19_einzeln | 2 | 0.05 | Symbole Quest-Ausrufezeichen und -Fragezeichen (vom Nutzer erlaubt) |
-| 20_HINTERGRUENDE_TEXTUREN | 7 | 4.31 | Ladebildschirme 1-3, Menue, Boss-Intro, Sieg (fuer die neuen Fenster), Warnstreifen-Kachel |
-| 21_LOGO_UND_SCHRIFTZUEGE | 4 | 1.39 | Logo A, Titel-Schriftzug, Zonen-Namensschild, Boss-Namensplatte |
-
-**Speicher (Stufe D, nicht gemessen):** entpackt 29 MB, wenn ALLE gleichzeitig geladen waeren. Praktisch laden nur Titelband, Schliessen-Knopf, Toast (unter 0,5 MB) beim Start; die Szenenbilder (je 2,4 MB entpackt) nur, solange ihr Fenster offen ist.
-
-**NICHT dabei und warum**
-- Effekt-Sheets (24 Dateien): Raster abgeschnitten, rosa Reste, kein Flipbook moeglich. Neu erzeugen, siehe NACHBESSERUNG_02 A.
-- Thumbnails A, B, C und Spielicon (4): gehoeren auf die Roblox-Spielseite, nicht ins Spiel.
-- Fenster-Schilder (9), Rang-Banderolen (4), Neu-Sticker: Text im Bild, nicht uebersetzbar. Siehe NACHBESSERUNG_02 B.
-- 7 Fenster-Hintergruende, 12 Kacheln, Logo B: noch keine Stelle im Spiel.
-- 17 Hover-Knoepfe mit rosa Ring, Bild Nr. 86 (fehlt, Gemini).
-
-| Datei (unter 05_fertig) | Pixel | KB | entpackt MB |
-|---|---|---|---|
-| 10_RAHMEN_UND_FENSTER/UI_Rahmen_Auswahl-Rahmen_01_128x128.png | 128x128 | 10 | 0.06 |
-| 10_RAHMEN_UND_FENSTER/UI_Rahmen_Banderole_01_384x96.png | 384x115 | 48 | 0.17 |
-| 10_RAHMEN_UND_FENSTER/UI_Rahmen_BannerBoss_01_1024x160.png | 1024x139 | 150 | 0.54 |
-| 10_RAHMEN_UND_FENSTER/UI_Rahmen_BannerEvent_01_1024x160.png | 1024x145 | 125 | 0.57 |
-| 10_RAHMEN_UND_FENSTER/UI_Rahmen_BannerNiederlage_01_1024x160.png | 1024x145 | 124 | 0.57 |
-| 10_RAHMEN_UND_FENSTER/UI_Rahmen_BannerSieg_01_1024x160.png | 1024x145 | 129 | 0.57 |
-| 10_RAHMEN_UND_FENSTER/UI_Rahmen_Dialog-Rahmen_01_400x260.png | 400x248 | 80 | 0.38 |
-| 10_RAHMEN_UND_FENSTER/UI_Rahmen_EckeNiete_01_128x128.png | 128x128 | 17 | 0.06 |
-| 10_RAHMEN_UND_FENSTER/UI_Rahmen_EckeSchraube_01_128x128.png | 128x128 | 19 | 0.06 |
-| 10_RAHMEN_UND_FENSTER/UI_Rahmen_EckeZahnrad_01_128x128.png | 128x127 | 22 | 0.06 |
-| 10_RAHMEN_UND_FENSTER/UI_Rahmen_Fenstergross_01_860x540.png | 860x553 | 424 | 1.81 |
-| 10_RAHMEN_UND_FENSTER/UI_Rahmen_Fensterklein_01_420x300.png | 420x298 | 114 | 0.48 |
-| 10_RAHMEN_UND_FENSTER/UI_Rahmen_Fenstermittel_01_640x420.png | 640x418 | 250 | 1.02 |
-| 10_RAHMEN_UND_FENSTER/UI_Rahmen_Fokus-Rahmen_01_128x128.png | 128x128 | 10 | 0.06 |
-| 10_RAHMEN_UND_FENSTER/UI_Rahmen_Fussleiste_01_640x72.png | 640x67 | 34 | 0.16 |
-| 10_RAHMEN_UND_FENSTER/UI_Rahmen_SchliessenGedrueckt_01_128x128.png | 128x123 | 19 | 0.06 |
-| 10_RAHMEN_UND_FENSTER/UI_Rahmen_SchliessenHover_01_128x128.png | 128x128 | 26 | 0.06 |
-| 10_RAHMEN_UND_FENSTER/UI_Rahmen_SchliessenNormal_01_128x128.png | 128x128 | 26 | 0.06 |
-| 10_RAHMEN_UND_FENSTER/UI_Rahmen_Scrollleiste_01_64x256.png | 58x256 | 12 | 0.06 |
-| 10_RAHMEN_UND_FENSTER/UI_Rahmen_TitelbandAmber_01_640x80.png | 640x69 | 37 | 0.17 |
-| 10_RAHMEN_UND_FENSTER/UI_Rahmen_TitelbandCyan_01_640x80.png | 640x69 | 39 | 0.17 |
-| 10_RAHMEN_UND_FENSTER/UI_Rahmen_TitelbandGruen_01_640x80.png | 640x69 | 37 | 0.17 |
-| 10_RAHMEN_UND_FENSTER/UI_Rahmen_TitelbandRot_01_640x80.png | 640x69 | 37 | 0.17 |
-| 10_RAHMEN_UND_FENSTER/UI_Rahmen_TitelbandViolett_01_640x80.png | 640x69 | 39 | 0.17 |
-| 10_RAHMEN_UND_FENSTER/UI_Rahmen_ToastBelohnung_01_512x96.png | 512x84 | 40 | 0.16 |
-| 10_RAHMEN_UND_FENSTER/UI_Rahmen_ToastErfolg_01_512x96.png | 512x84 | 38 | 0.16 |
-| 10_RAHMEN_UND_FENSTER/UI_Rahmen_ToastFehler_01_512x96.png | 512x84 | 37 | 0.16 |
-| 10_RAHMEN_UND_FENSTER/UI_Rahmen_ToastInfo_01_512x96.png | 512x84 | 40 | 0.16 |
-| 10_RAHMEN_UND_FENSTER/UI_Rahmen_ToastWarnung_01_512x96.png | 512x84 | 41 | 0.16 |
-| 10_RAHMEN_UND_FENSTER/UI_Rahmen_Tooltip-Rahmen_01_256x128.png | 256x117 | 23 | 0.11 |
-| 10_RAHMEN_UND_FENSTER/UI_Rahmen_Trennlinie_01_512x32.png | 512x54 | 16 | 0.11 |
-| 10_RAHMEN_UND_FENSTER/UI_Rahmen_Ueberschrift-Schild_01_512x160.png | 512x156 | 55 | 0.30 |
-| 10_RAHMEN_UND_FENSTER/UI_Rahmen_Warnstreifen-Rand_01_256x32.png | 256x24 | 13 | 0.02 |
-| 13_LEISTEN_ZAEHLER/UI_Leiste_Beutel-Gewicht_01_512x48.png | 512x49 | 25 | 0.10 |
-| 13_LEISTEN_ZAEHLER/UI_Leiste_Combo-Zaehler_01_256x128.png | 256x113 | 31 | 0.11 |
-| 13_LEISTEN_ZAEHLER/UI_Leiste_KritischBurst_01_256x256.png | 256x256 | 81 | 0.25 |
-| 13_LEISTEN_ZAEHLER/UI_Leiste_Ladebalken_01_768x48.png | 768x80 | 61 | 0.23 |
-| 13_LEISTEN_ZAEHLER/UI_Leiste_Multiplikatorx2_01_192x96.png | 192x86 | 16 | 0.06 |
-| 13_LEISTEN_ZAEHLER/UI_Leiste_Multiplikatorx3_01_192x96.png | 192x96 | 20 | 0.07 |
-| 13_LEISTEN_ZAEHLER/UI_Leiste_SchadenszahlHintergrund_01_256x128.png | 256x122 | 38 | 0.12 |
-| 13_LEISTEN_ZAEHLER/UI_Leiste_Timer-Pille_01_256x64.png | 256x59 | 16 | 0.06 |
-| 13_LEISTEN_ZAEHLER/UI_Leiste_WaehrungEdelsteine_01_320x72.png | 320x72 | 24 | 0.09 |
-| 13_LEISTEN_ZAEHLER/UI_Leiste_WaehrungGeld_01_320x72.png | 320x72 | 23 | 0.09 |
-| 13_LEISTEN_ZAEHLER/UI_Leiste_WaehrungMarken_01_320x72.png | 320x72 | 23 | 0.09 |
-| 16_einzeln/UI_Icon_16_Hilfe_128.png | 128x128 | 27 | 0.06 |
-| 16_einzeln/UI_Icon_16_Info_128.png | 128x128 | 26 | 0.06 |
-| 16_einzeln/UI_Icon_16_Warnung_128.png | 128x128 | 20 | 0.06 |
-| 19_einzeln/UI_Icon_19_QuestAusrufezeichen_128.png | 128x128 | 25 | 0.06 |
-| 19_einzeln/UI_Icon_19_QuestFragezeichen_128.png | 128x128 | 26 | 0.06 |
-| 20_HINTERGRUENDE_TEXTUREN/UI_Hintergrund_Boss-Intro-Hintergrund_01_1024x576.png | 1024x576 | 723 | 2.25 |
-| 20_HINTERGRUENDE_TEXTUREN/UI_Hintergrund_Ladebildschirm1_01_1024x576.png | 1024x576 | 639 | 2.25 |
-| 20_HINTERGRUENDE_TEXTUREN/UI_Hintergrund_Ladebildschirm2_01_1024x576.png | 1024x576 | 779 | 2.25 |
-| 20_HINTERGRUENDE_TEXTUREN/UI_Hintergrund_Ladebildschirm3_01_1024x576.png | 1024x576 | 823 | 2.25 |
-| 20_HINTERGRUENDE_TEXTUREN/UI_Hintergrund_Menue-Hintergrund_01_1024x576.png | 1024x576 | 721 | 2.25 |
-| 20_HINTERGRUENDE_TEXTUREN/UI_Hintergrund_Sieg-Hintergrund_01_1024x576.png | 1024x576 | 607 | 2.25 |
-| 20_HINTERGRUENDE_TEXTUREN/UI_Hintergrund_Warnstreifenkachelbar_01_256x256.png | 256x256 | 125 | 0.25 |
-| 21_LOGO_UND_SCHRIFTZUEGE/UI_Logo_Boss-Namensplatte_01_768x128.png | 768x104 | 100 | 0.30 |
-| 21_LOGO_UND_SCHRIFTZUEGE/UI_Logo_Spiel-LogoVarianteA_01_1024x512.png | 1024x543 | 731 | 2.12 |
-| 21_LOGO_UND_SCHRIFTZUEGE/UI_Logo_Titel-Schriftzug_01_1536x384.png | 1536x249 | 535 | 1.46 |
-| 21_LOGO_UND_SCHRIFTZUEGE/UI_Logo_Zonen-Namensschild_01_512x128.png | 512x135 | 53 | 0.26 |
-
----
-
 # VOR DEM HOCHLADEN
 
 Nichts davon ist hochgeladen. Hochgeladen wird erst nach dem Ja des Nutzers ("Upload jetzt").
 
-**Gesamt: 470 Bilder, 21.32 MB (PNG auf der Platte).**
+**Gesamt: 474 Bilder, 21.45 MB (PNG auf der Platte).**
 
 | Datei (unter 05_fertig) | Pixel | KB | Zweck | Stelle im Code |
 |---|---|---|---|---|
@@ -183,6 +96,7 @@ Nichts davon ist hochgeladen. Hochgeladen wird erst nach dem Ja des Nutzers ("Up
 | 11_KNOEPFE/UI_Knopf_Pille_Aktiv.png | 256x95 | 28.2 | Knopf mit 5 Zustaenden | UiKit.button (ersetzt WindowKit.button, UiTheme.createButton) |
 | 11_KNOEPFE/UI_Knopf_Pille_Gedrueckt.png | 256x95 | 21.9 | Knopf mit 5 Zustaenden | UiKit.button (ersetzt WindowKit.button, UiTheme.createButton) |
 | 11_KNOEPFE/UI_Knopf_Pille_Gesperrt.png | 256x95 | 24.1 | Knopf mit 5 Zustaenden | UiKit.button (ersetzt WindowKit.button, UiTheme.createButton) |
+| 11_KNOEPFE/UI_Knopf_Pille_Hover.png | 256x70 | 17.7 | Knopf mit 5 Zustaenden | UiKit.button (ersetzt WindowKit.button, UiTheme.createButton) |
 | 11_KNOEPFE/UI_Knopf_Pille_Normal.png | 256x95 | 21.7 | Knopf mit 5 Zustaenden | UiKit.button (ersetzt WindowKit.button, UiTheme.createButton) |
 | 11_KNOEPFE/UI_Knopf_Plus_Aktiv.png | 256x256 | 77.3 | Knopf mit 5 Zustaenden | UiKit.button (ersetzt WindowKit.button, UiTheme.createButton) |
 | 11_KNOEPFE/UI_Knopf_Plus_Gedrueckt.png | 256x256 | 71.9 | Knopf mit 5 Zustaenden | UiKit.button (ersetzt WindowKit.button, UiTheme.createButton) |
@@ -240,6 +154,7 @@ Nichts davon ist hochgeladen. Hochgeladen wird erst nach dem Ja des Nutzers ("Up
 | 11_KNOEPFE/UI_Knopf_Verkaufen_Gesperrt.png | 256x77 | 18.8 | Knopf mit 5 Zustaenden | UiKit.button (ersetzt WindowKit.button, UiTheme.createButton) |
 | 11_KNOEPFE/UI_Knopf_Verkaufen_Hover.png | 256x77 | 22.1 | Knopf mit 5 Zustaenden | UiKit.button (ersetzt WindowKit.button, UiTheme.createButton) |
 | 11_KNOEPFE/UI_Knopf_Verkaufen_Normal.png | 256x77 | 20.4 | Knopf mit 5 Zustaenden | UiKit.button (ersetzt WindowKit.button, UiTheme.createButton) |
+| 12_KARTEN_SLOTS/UI_DockVorschau_Standard_01_256x192.png | 222x192 | 64.0 | ? | ? |
 | 12_KARTEN_SLOTS/UI_Karte_AusruestungsSlotBegleiter_01_256x256.png | 256x256 | 61.0 | Slot-Rahmen (Seltenheit) | UiKit.slot in IndexWindow, GearController (Werkstatt) |
 | 12_KARTEN_SLOTS/UI_Karte_AusruestungsSlotKoerper_01_256x256.png | 256x256 | 68.8 | Slot-Rahmen (Seltenheit) | UiKit.slot in IndexWindow, GearController (Werkstatt) |
 | 12_KARTEN_SLOTS/UI_Karte_AusruestungsSlotKopf_01_256x256.png | 256x256 | 68.5 | Slot-Rahmen (Seltenheit) | UiKit.slot in IndexWindow, GearController (Werkstatt) |
@@ -276,6 +191,8 @@ Nichts davon ist hochgeladen. Hochgeladen wird erst nach dem Ja des Nutzers ("Up
 | 12_KARTEN_SLOTS/UI_Karte_Sternreihe_01_320x64.png | 320x55 | 27.8 | Stern-Anzeige | UiKit.stars in IndexWindow |
 | 12_KARTEN_SLOTS/UI_Karte_ZaehlerPlakette_01_256x256.png | 256x181 | 44.9 | Zaehler-Plakette | UiKit.badge (Benachrichtigungszahl) |
 | 12_KARTEN_SLOTS/UI_Karte_ZonenKarte_01_512x160.png | 512x154 | 70.6 | Zonen-Zeile | UiKit.card in ZoneMapWindow |
+| 13_LEISTEN_ZAEHLER/UI_Balken_Fuellung_Gruen_02_512x64.png | 512x54 | 22.6 | ? | ? |
+| 13_LEISTEN_ZAEHLER/UI_Balken_Leer_02_512x64.png | 512x57 | 22.1 | ? | ? |
 | 13_LEISTEN_ZAEHLER/UI_Leiste_BalkenLeer_01_512x48.png | 512x72 | 36.1 | Balken/Fuellung | UiKit.bar in MainHud (Leben, XP, Titan), WindowKit.bar |
 | 13_LEISTEN_ZAEHLER/UI_Leiste_Beutel-Gewicht_01_512x48.png | 512x49 | 24.6 | Balken/Fuellung | UiKit.bar in MainHud (Leben, XP, Titan), WindowKit.bar |
 | 13_LEISTEN_ZAEHLER/UI_Leiste_Combo-Zaehler_01_256x128.png | 256x113 | 31.2 | Zaehler-Plakette | UiKit.badge (Benachrichtigungszahl) |
@@ -572,9 +489,8 @@ Nichts davon ist hochgeladen. Hochgeladen wird erst nach dem Ja des Nutzers ("Up
 - 11_KNOEPFE/UI_Knopf_Minus_Hover.png: rosa Leuchtring bleibt am Rand (227 Pixel), Hover muss neu
 - 11_KNOEPFE/UI_Knopf_PfeilLinks_Hover.png: rosa Leuchtring bleibt am Rand (1631 Pixel), Hover muss neu
 - 11_KNOEPFE/UI_Knopf_PfeilRechts_Hover.png: rosa Leuchtring bleibt am Rand (1341 Pixel), Hover muss neu
-- 11_KNOEPFE/UI_Knopf_Pille_Hover.png: rosa Leuchtring bleibt am Rand (78 Pixel), Hover muss neu
 - 11_KNOEPFE/UI_Knopf_Plus_Hover.png: rosa Leuchtring bleibt am Rand (1643 Pixel), Hover muss neu
-- 11_KNOEPFE/UI_Knopf_PremiumViolett_Hover.png: rosa Leuchtring bleibt am Rand (704 Pixel), Hover muss neu
+- 11_KNOEPFE/UI_Knopf_PremiumViolett_Hover.png: rosa Leuchtring bleibt am Rand (120 Pixel), Hover muss neu
 - 11_KNOEPFE/UI_Knopf_Radio_Hover_An.png: rosa Leuchtring bleibt am Rand (98 Pixel), Hover muss neu
 - 11_KNOEPFE/UI_Knopf_Radio_Hover_Aus.png: rosa Leuchtring bleibt am Rand (140 Pixel), Hover muss neu
 - 11_KNOEPFE/UI_Knopf_Rebirth_Hover.png: rosa Leuchtring bleibt am Rand (1571 Pixel), Hover muss neu

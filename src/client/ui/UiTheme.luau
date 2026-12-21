@@ -51,6 +51,11 @@ UiTheme.COLORS = table.freeze({
 	TEXT_MAIN = Color3.fromRGB(255, 255, 255),
 	TEXT_DIM = Color3.fromRGB(196, 206, 232),
 	OUTLINE = Color3.fromRGB(14, 17, 30),
+	-- Nutzer-Ja am 21.12.2026 (docs/ui-neubau/02_bibel/VORSCHLAG_NEUE_FARBEN.md)
+	RARITY_COMMON = Color3.fromRGB(185, 194, 214),
+	RARITY_SECRET = Color3.fromRGB(255, 92, 200),
+	METAL_COPPER = Color3.fromRGB(217, 131, 58),
+	METAL_BRASS = Color3.fromRGB(227, 176, 75),
 })
 
 UiTheme.RADII = table.freeze({

@@ -1,4 +1,4 @@
-# Vorschlag neue Farbtoene (wartet auf Dein Ja, nichts eingebaut)
+# Neue Farbtoene (Nutzer: "Farben ja" am 21.12.2026, als Schluessel in UiTheme.COLORS eingebaut, noch nirgends benutzt)
 Bisher fehlen zwei Seltenheits-Toene. Nach Deinem Ja kommen sie als Schluessel in `UiTheme.COLORS`.
 | Rolle | Vorschlag Schluessel | HEX | Begruendung |
 |---|---|---|---|
