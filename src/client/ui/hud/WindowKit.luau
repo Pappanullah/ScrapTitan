@@ -310,7 +310,11 @@ end
 function WindowKit.money(value: number): string
 	local english = LanguageController.current() == "en"
 	local unit, suffix = 1, ""
-	if value >= 1e6 then
+	if value >= 1e12 then
+		unit, suffix = 1e12, if english then "T" else " Bio."
+	elseif value >= 1e9 then
+		unit, suffix = 1e9, if english then "B" else " Mrd."
+	elseif value >= 1e6 then
 		unit, suffix = 1e6, if english then "M" else " Mio."
 	elseif value >= 1e4 then
 		unit, suffix = 1e3, if english then "K" else " Tsd."
@@ -322,6 +326,14 @@ function WindowKit.money(value: number): string
 			return string.format("%d%s%03d", whole // 1000, mark, whole % 1000)
 		end
 		return tostring(whole)
+	end
+	-- 999.999 soll 1 Mio. heissen, nicht 1000 Tsd.
+	if unit < 1e12 and math.ceil(value / unit * 10) / 10 >= 1000 then
+		unit = unit * 1000
+		suffix = if unit == 1e6
+			then (if english then "M" else " Mio.")
+			elseif unit == 1e9 then (if english then "B" else " Mrd.")
+			else (if english then "T" else " Bio.")
 	end
 	local text = string.format("%.1f", math.ceil(value / unit * 10) / 10)
 	text = string.gsub(text, "%.0$", "")
