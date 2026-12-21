@@ -191,7 +191,7 @@ local function evaluatePlayer(player: Player): ()
 			if def.titleReward == "" then
 				PlayerDataService.sendToast(
 					player,
-					string.format("Erfolg: %s! (+$%d)", def.name, def.cashReward),
+					string.format("Erfolg: %s! +$%d", def.name, def.cashReward),
 					def.color
 				)
 				continue
@@ -201,11 +201,11 @@ local function evaluatePlayer(player: Player): ()
 			PlayerDataService.sendToast(
 				player,
 				string.format(
-					"Erfolg: %s! (+$%d, +%d SP, Titel %s)",
+					"Erfolg: %s! +$%d, +%d Punkte, Titel %s",
 					def.name,
 					def.cashReward,
 					def.spReward,
-					def.titleReward
+					(string.gsub(def.titleReward, "[<>]", ""))
 				),
 				def.color
 			)
