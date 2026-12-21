@@ -1,4 +1,20 @@
 {
+ "10_RAHMEN_UND_FENSTER/UI_Rahmen_Auswahl-Rahmen_01_128x128.png": {
+  "breite": 128,
+  "hoehe": 128,
+  "gemessen": {
+   "links": 20,
+   "rechts": 20,
+   "oben": 22,
+   "unten": 22
+  },
+  "empfohlen": {
+   "links": 32,
+   "rechts": 32,
+   "oben": 32,
+   "unten": 32
+  }
+ },
  "10_RAHMEN_UND_FENSTER/UI_Rahmen_Banderole_01_384x96.png": {
   "breite": 384,
   "hoehe": 115,
@@ -111,6 +127,22 @@
    "unten": 0
   }
  },
+ "10_RAHMEN_UND_FENSTER/UI_Rahmen_EckeSchraube_01_128x128.png": {
+  "breite": 128,
+  "hoehe": 128,
+  "gemessen": {
+   "links": 43,
+   "rechts": 44,
+   "oben": 43,
+   "unten": 44
+  },
+  "empfohlen": {
+   "links": 32,
+   "rechts": 32,
+   "oben": 32,
+   "unten": 32
+  }
+ },
  "10_RAHMEN_UND_FENSTER/UI_Rahmen_EckeZahnrad_01_128x128.png": {
   "breite": 128,
   "hoehe": 127,
@@ -175,6 +207,22 @@
    "unten": 104
   }
  },
+ "10_RAHMEN_UND_FENSTER/UI_Rahmen_Fokus-Rahmen_01_128x128.png": {
+  "breite": 128,
+  "hoehe": 128,
+  "gemessen": {
+   "links": 18,
+   "rechts": 18,
+   "oben": 16,
+   "unten": 16
+  },
+  "empfohlen": {
+   "links": 32,
+   "rechts": 32,
+   "oben": 32,
+   "unten": 32
+  }
+ },
  "10_RAHMEN_UND_FENSTER/UI_Rahmen_Fussleiste_01_640x72.png": {
   "breite": 640,
   "hoehe": 67,
@@ -237,6 +285,22 @@
    "rechts": 0,
    "oben": 0,
    "unten": 0
+  }
+ },
+ "10_RAHMEN_UND_FENSTER/UI_Rahmen_Scrollleiste_01_64x256.png": {
+  "breite": 58,
+  "hoehe": 256,
+  "gemessen": {
+   "links": 23,
+   "rechts": 23,
+   "oben": 90,
+   "unten": 89
+  },
+  "empfohlen": {
+   "links": 14,
+   "rechts": 14,
+   "oben": 14,
+   "unten": 14
   }
  },
  "10_RAHMEN_UND_FENSTER/UI_Rahmen_TitelbandAmber_01_640x80.png": {
@@ -445,6 +509,22 @@
    "rechts": 39,
    "oben": 39,
    "unten": 39
+  }
+ },
+ "10_RAHMEN_UND_FENSTER/UI_Rahmen_Warnstreifen-Rand_01_256x32.png": {
+  "breite": 256,
+  "hoehe": 24,
+  "gemessen": {
+   "links": 102,
+   "rechts": 102,
+   "oben": 9,
+   "unten": 10
+  },
+  "empfohlen": {
+   "links": 6,
+   "rechts": 6,
+   "oben": 6,
+   "unten": 6
   }
  },
  "11_KNOEPFE/UI_Knopf_AllesEinsammeln_Aktiv.png": {

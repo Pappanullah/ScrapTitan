@@ -6,13 +6,19 @@ from PIL import Image
 from scipy import ndimage as ndi
 F = "docs/ui-neubau/05_fertig/"
 # Gruende, warum ein Bild noch nicht hochgeladen wird
-AUSSCHLUSS = {
-    "UI_Icon_16_Hilfe_128.png": "enthaelt ein Fragezeichen im Bild (Glyph-Verbot, Entscheidung offen)",
-    "UI_Icon_16_Info_128.png": "enthaelt ein i im Bild (Glyph-Verbot, Entscheidung offen)",
-    "UI_Icon_19_QuestFragezeichen_128.png": "enthaelt ein Fragezeichen im Bild (Glyph-Verbot, Entscheidung offen)",
-    "UI_Icon_19_QuestAusrufezeichen_128.png": "enthaelt ein Ausrufezeichen im Bild (Glyph-Verbot, Entscheidung offen)",
-    "UI_Icon_16_Warnung_128.png": "enthaelt ein Ausrufezeichen im Bild (Glyph-Verbot, Entscheidung offen)",
-}
+AUSSCHLUSS = {}  # Hilfe, Info, Warnung, QuestFragezeichen, QuestAusrufezeichen: vom Nutzer erlaubt (21.12.2026)
+# Runde 07 bis 10: Teile, die nicht hochgeladen werden (Teilname -> Grund)
+MUSTER = [
+    ("Effekt_", "Effekt-Sheets: abgeschnittenes Raster und rosa Reste, kein Flipbook moeglich, neu erzeugen (NACHBESSERUNG_02 A)"),
+    ("UI_Thumb_", "Thumbnails gehoeren auf die Roblox-Spielseite, nicht ins Spiel (Nutzer laedt sie dort selbst hoch)"),
+    ("Logo_Fenster-Schild", "Text im Bild (Fenstername fest), Spiel hat eigene Titel in mehreren Sprachen (NACHBESSERUNG_02 B)"),
+    ("Logo_Rang-Banderole", "Text im Bild, Rangnamen kommen aus dem Spiel (NACHBESSERUNG_02 B)"),
+    ("Logo_Neu-Sticker", "Wort NEU im Bild, nicht uebersetzbar (NACHBESSERUNG_02 B)"),
+    ("Hintergrund_Fenster-Hintergrund", "7 x 0,75 MB, noch kein Fenster baut darauf, kommt mit der Karten-Umstellung"),
+    ("kachelbar", "Kacheln: noch kein Einbau geplant, nur Warnstreifen kommt mit"),
+]
+KACHEL_ERLAUBT = ("Warnstreifenkachelbar",)
+MUSTER.append(("LogoVarianteB", "zweite Logo-Variante, keine Stelle im Spiel, Variante A reicht"))
 # (Teil des Namens) -> (Zweck, Stelle im Code)
 ORT = [
     ("UI_Knopf_", "Knopf mit 5 Zustaenden", "UiKit.button (ersetzt WindowKit.button, UiTheme.createButton)"),
@@ -45,6 +51,10 @@ for p in sorted(glob.glob(F + "*/*.png")):
     if rel.split("/")[0] in ("10_RAHMEN_UND_FENSTER",) and False: continue
     im = Image.open(p)
     grund = AUSSCHLUSS.get(b)
+    if not grund:
+        for key, why in MUSTER:
+            if key in b and not (key == "kachelbar" and any(k in b for k in KACHEL_ERLAUBT)):
+                grund = why
     if not grund and "_Hover" in b:
         n = rosa(np.array(im.convert("RGBA")))
         if n > 60: grund = f"rosa Leuchtring bleibt am Rand ({n} Pixel), Hover muss neu"

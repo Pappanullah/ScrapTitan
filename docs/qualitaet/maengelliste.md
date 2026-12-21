@@ -426,3 +426,6 @@ Beweisstufen A–E siehe Skill. Nummern werden nie neu vergeben.
 | M-0424 | UI-05 | Geschenk Tag 7 | Zeile "Earns money!" sitzt auf dem unteren Kartenrand (PC und Handy) -> **Text 6 px hoeher oder kuerzen** | K | offen | B, Phase E |
 | M-0425 | UI-05 | Gemini Runde 05, Bild 86 | Splitter-Waehrungsleiste fehlt in der Lieferung (19 statt 20) -> **neu erzeugen, Prompt RUNDE_05 Bild 6** | K | offen | B, 19 Dateien gezaehlt |
 | M-0426 | UI-05 | Titelbaender Runde 05 | Kreis links ist kein Symbolfenster sondern eine Niete mit dunkler Mitte; Symbol im Fenster sitzt darauf -> **im Spiel pruefen nach Upload** | M | offen | D, Phase E |
+| M-0427 | UI-05 | Effekt-Sheets Runde 08/09 (24) | Raster unregelmaessig, rosa Reste, Zuschnitt verschiebt Zellen -> **je Effekt exaktes 4x4-Raster auf dunklem Grund neu erzeugen** | M | offen | B, Prueftafel 08/09 |
+| M-0428 | UI-05 | Fenster-Schilder, Rang-Banderolen, Neu-Sticker (14) | Text fest im Bild, Spiel mehrsprachig -> **leere Plaketten, Text kommt aus dem Spiel** | M | offen | B, Prueftafel 07/08 |
+| M-0429 | UI-05 | Funkenkachel, Sunburst | Kacheln unveraendert nicht hochgeladen, Naht nicht im Spiel geprueft -> **erst bei Einbau pruefen** | K | offen | E |

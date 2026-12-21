@@ -1,53 +1,87 @@
-# VOR DEM HOCHLADEN (Nachtrag Runde 05 und 06)
+# VOR DEM HOCHLADEN (Nachtrag Runde 05 bis 10)
 
-Nichts davon ist hochgeladen. **Neu seit dem letzten Hochladen: 39 Bilder, 2.37 MB.** Die 410 aelteren Bilder sind schon oben, Asphalt laedt nur Neues.
-Nicht dabei: Bild Nr. 86 (Splitter-Waehrungsleiste), Gemini hat es nicht geliefert.
+Nichts davon ist hochgeladen. **Neu seit dem letzten Hochladen: 60 Bilder, 8.26 MB auf der Platte.** Die 410 aelteren sind schon oben, Asphalt laedt nur Neues.
 
-Wofuer: Titelbaender und Schliessen-Knopf (alle Fenster), Fensterrahmen, Dialog, Tooltip, Toasts, Banner, Waehrungsleisten, Combo/Schaden/Kritisch, Trennlinie, Ecken.
-Im Code dahinter: `UiKit` (Fenster-Haut `setShellSkinner`); fehlt ein Bild, laeuft die gezeichnete Version weiter, mit einer Warnung in der Konsole.
-Arbeitsspeicher: etwa 9 MB zusaetzlich entpackt, wenn alle gleichzeitig geladen waeren; praktisch laden nur Titelband, Schliessen und Toast beim Start (Stufe D, nicht gemessen).
+| Gruppe | Bilder | MB | Zweck |
+|---|---|---|---|
+| 10_RAHMEN_UND_FENSTER | 33 | 2.08 | Titelbaender, Schliessen-Knopf, Fensterrahmen, Dialog, Tooltip, Toasts, Banner, Auswahl/Fokus, Scrollleiste, Ecken |
+| 13_LEISTEN_ZAEHLER | 11 | 0.35 | Waehrungsleisten, Timer, Multiplikator, Combo, Schaden, Kritisch, Ladebalken |
+| 16_einzeln | 3 | 0.07 | Symbole Hilfe, Info, Warnung (Zeichen im Bild vom Nutzer erlaubt) |
+| 19_einzeln | 2 | 0.05 | Symbole Quest-Ausrufezeichen und -Fragezeichen (vom Nutzer erlaubt) |
+| 20_HINTERGRUENDE_TEXTUREN | 7 | 4.31 | Ladebildschirme 1-3, Menue, Boss-Intro, Sieg (fuer die neuen Fenster), Warnstreifen-Kachel |
+| 21_LOGO_UND_SCHRIFTZUEGE | 4 | 1.39 | Logo A, Titel-Schriftzug, Zonen-Namensschild, Boss-Namensplatte |
 
-| Datei (unter 05_fertig) | KB | Nr |
-|---|---|---|
-| 13_LEISTEN_ZAEHLER/UI_Leiste_Ladebalken_01_768x48.png | 61 | 81 |
-| 13_LEISTEN_ZAEHLER/UI_Leiste_Beutel-Gewicht_01_512x48.png | 25 | 82 |
-| 13_LEISTEN_ZAEHLER/UI_Leiste_WaehrungGeld_01_320x72.png | 23 | 83 |
-| 13_LEISTEN_ZAEHLER/UI_Leiste_WaehrungEdelsteine_01_320x72.png | 24 | 84 |
-| 13_LEISTEN_ZAEHLER/UI_Leiste_WaehrungMarken_01_320x72.png | 23 | 85 |
-| 13_LEISTEN_ZAEHLER/UI_Leiste_Timer-Pille_01_256x64.png | 16 | 87 |
-| 13_LEISTEN_ZAEHLER/UI_Leiste_Multiplikatorx2_01_192x96.png | 16 | 88 |
-| 13_LEISTEN_ZAEHLER/UI_Leiste_Multiplikatorx3_01_192x96.png | 20 | 89 |
-| 13_LEISTEN_ZAEHLER/UI_Leiste_Combo-Zaehler_01_256x128.png | 31 | 90 |
-| 13_LEISTEN_ZAEHLER/UI_Leiste_SchadenszahlHintergrund_01_256x128.png | 38 | 91 |
-| 13_LEISTEN_ZAEHLER/UI_Leiste_KritischBurst_01_256x256.png | 81 | 92 |
-| 10_RAHMEN_UND_FENSTER/UI_Rahmen_Fensterklein_01_420x300.png | 114 | 93 |
-| 10_RAHMEN_UND_FENSTER/UI_Rahmen_Fenstermittel_01_640x420.png | 250 | 94 |
-| 10_RAHMEN_UND_FENSTER/UI_Rahmen_Fenstergross_01_860x540.png | 424 | 95 |
-| 10_RAHMEN_UND_FENSTER/UI_Rahmen_TitelbandAmber_01_640x80.png | 37 | 96 |
-| 10_RAHMEN_UND_FENSTER/UI_Rahmen_TitelbandGruen_01_640x80.png | 37 | 97 |
-| 10_RAHMEN_UND_FENSTER/UI_Rahmen_TitelbandCyan_01_640x80.png | 39 | 98 |
-| 10_RAHMEN_UND_FENSTER/UI_Rahmen_TitelbandViolett_01_640x80.png | 39 | 99 |
-| 10_RAHMEN_UND_FENSTER/UI_Rahmen_TitelbandRot_01_640x80.png | 37 | 100 |
-| 10_RAHMEN_UND_FENSTER/UI_Rahmen_SchliessenNormal_01_128x128.png | 26 | 101 |
-| 10_RAHMEN_UND_FENSTER/UI_Rahmen_SchliessenHover_01_128x128.png | 26 | 102 |
-| 10_RAHMEN_UND_FENSTER/UI_Rahmen_SchliessenGedrueckt_01_128x128.png | 19 | 103 |
-| 10_RAHMEN_UND_FENSTER/UI_Rahmen_Fussleiste_01_640x72.png | 34 | 104 |
-| 10_RAHMEN_UND_FENSTER/UI_Rahmen_Dialog-Rahmen_01_400x260.png | 80 | 105 |
-| 10_RAHMEN_UND_FENSTER/UI_Rahmen_Tooltip-Rahmen_01_256x128.png | 23 | 106 |
-| 10_RAHMEN_UND_FENSTER/UI_Rahmen_ToastErfolg_01_512x96.png | 38 | 107 |
-| 10_RAHMEN_UND_FENSTER/UI_Rahmen_ToastInfo_01_512x96.png | 40 | 108 |
-| 10_RAHMEN_UND_FENSTER/UI_Rahmen_ToastWarnung_01_512x96.png | 41 | 109 |
-| 10_RAHMEN_UND_FENSTER/UI_Rahmen_ToastFehler_01_512x96.png | 37 | 110 |
-| 10_RAHMEN_UND_FENSTER/UI_Rahmen_ToastBelohnung_01_512x96.png | 40 | 111 |
-| 10_RAHMEN_UND_FENSTER/UI_Rahmen_BannerEvent_01_1024x160.png | 125 | 112 |
-| 10_RAHMEN_UND_FENSTER/UI_Rahmen_BannerBoss_01_1024x160.png | 150 | 113 |
-| 10_RAHMEN_UND_FENSTER/UI_Rahmen_BannerSieg_01_1024x160.png | 129 | 114 |
-| 10_RAHMEN_UND_FENSTER/UI_Rahmen_BannerNiederlage_01_1024x160.png | 124 | 115 |
-| 10_RAHMEN_UND_FENSTER/UI_Rahmen_Ueberschrift-Schild_01_512x160.png | 55 | 116 |
-| 10_RAHMEN_UND_FENSTER/UI_Rahmen_Banderole_01_384x96.png | 48 | 117 |
-| 10_RAHMEN_UND_FENSTER/UI_Rahmen_Trennlinie_01_512x32.png | 16 | 118 |
-| 10_RAHMEN_UND_FENSTER/UI_Rahmen_EckeNiete_01_128x128.png | 17 | 119 |
-| 10_RAHMEN_UND_FENSTER/UI_Rahmen_EckeZahnrad_01_128x128.png | 22 | 120 |
+**Speicher (Stufe D, nicht gemessen):** entpackt 29 MB, wenn ALLE gleichzeitig geladen waeren. Praktisch laden nur Titelband, Schliessen-Knopf, Toast (unter 0,5 MB) beim Start; die Szenenbilder (je 2,4 MB entpackt) nur, solange ihr Fenster offen ist.
+
+**NICHT dabei und warum**
+- Effekt-Sheets (24 Dateien): Raster abgeschnitten, rosa Reste, kein Flipbook moeglich. Neu erzeugen, siehe NACHBESSERUNG_02 A.
+- Thumbnails A, B, C und Spielicon (4): gehoeren auf die Roblox-Spielseite, nicht ins Spiel.
+- Fenster-Schilder (9), Rang-Banderolen (4), Neu-Sticker: Text im Bild, nicht uebersetzbar. Siehe NACHBESSERUNG_02 B.
+- 7 Fenster-Hintergruende, 12 Kacheln, Logo B: noch keine Stelle im Spiel.
+- 17 Hover-Knoepfe mit rosa Ring, Bild Nr. 86 (fehlt, Gemini).
+
+| Datei (unter 05_fertig) | Pixel | KB | entpackt MB |
+|---|---|---|---|
+| 10_RAHMEN_UND_FENSTER/UI_Rahmen_Auswahl-Rahmen_01_128x128.png | 128x128 | 10 | 0.06 |
+| 10_RAHMEN_UND_FENSTER/UI_Rahmen_Banderole_01_384x96.png | 384x115 | 48 | 0.17 |
+| 10_RAHMEN_UND_FENSTER/UI_Rahmen_BannerBoss_01_1024x160.png | 1024x139 | 150 | 0.54 |
+| 10_RAHMEN_UND_FENSTER/UI_Rahmen_BannerEvent_01_1024x160.png | 1024x145 | 125 | 0.57 |
+| 10_RAHMEN_UND_FENSTER/UI_Rahmen_BannerNiederlage_01_1024x160.png | 1024x145 | 124 | 0.57 |
+| 10_RAHMEN_UND_FENSTER/UI_Rahmen_BannerSieg_01_1024x160.png | 1024x145 | 129 | 0.57 |
+| 10_RAHMEN_UND_FENSTER/UI_Rahmen_Dialog-Rahmen_01_400x260.png | 400x248 | 80 | 0.38 |
+| 10_RAHMEN_UND_FENSTER/UI_Rahmen_EckeNiete_01_128x128.png | 128x128 | 17 | 0.06 |
+| 10_RAHMEN_UND_FENSTER/UI_Rahmen_EckeSchraube_01_128x128.png | 128x128 | 19 | 0.06 |
+| 10_RAHMEN_UND_FENSTER/UI_Rahmen_EckeZahnrad_01_128x128.png | 128x127 | 22 | 0.06 |
+| 10_RAHMEN_UND_FENSTER/UI_Rahmen_Fenstergross_01_860x540.png | 860x553 | 424 | 1.81 |
+| 10_RAHMEN_UND_FENSTER/UI_Rahmen_Fensterklein_01_420x300.png | 420x298 | 114 | 0.48 |
+| 10_RAHMEN_UND_FENSTER/UI_Rahmen_Fenstermittel_01_640x420.png | 640x418 | 250 | 1.02 |
+| 10_RAHMEN_UND_FENSTER/UI_Rahmen_Fokus-Rahmen_01_128x128.png | 128x128 | 10 | 0.06 |
+| 10_RAHMEN_UND_FENSTER/UI_Rahmen_Fussleiste_01_640x72.png | 640x67 | 34 | 0.16 |
+| 10_RAHMEN_UND_FENSTER/UI_Rahmen_SchliessenGedrueckt_01_128x128.png | 128x123 | 19 | 0.06 |
+| 10_RAHMEN_UND_FENSTER/UI_Rahmen_SchliessenHover_01_128x128.png | 128x128 | 26 | 0.06 |
+| 10_RAHMEN_UND_FENSTER/UI_Rahmen_SchliessenNormal_01_128x128.png | 128x128 | 26 | 0.06 |
+| 10_RAHMEN_UND_FENSTER/UI_Rahmen_Scrollleiste_01_64x256.png | 58x256 | 12 | 0.06 |
+| 10_RAHMEN_UND_FENSTER/UI_Rahmen_TitelbandAmber_01_640x80.png | 640x69 | 37 | 0.17 |
+| 10_RAHMEN_UND_FENSTER/UI_Rahmen_TitelbandCyan_01_640x80.png | 640x69 | 39 | 0.17 |
+| 10_RAHMEN_UND_FENSTER/UI_Rahmen_TitelbandGruen_01_640x80.png | 640x69 | 37 | 0.17 |
+| 10_RAHMEN_UND_FENSTER/UI_Rahmen_TitelbandRot_01_640x80.png | 640x69 | 37 | 0.17 |
+| 10_RAHMEN_UND_FENSTER/UI_Rahmen_TitelbandViolett_01_640x80.png | 640x69 | 39 | 0.17 |
+| 10_RAHMEN_UND_FENSTER/UI_Rahmen_ToastBelohnung_01_512x96.png | 512x84 | 40 | 0.16 |
+| 10_RAHMEN_UND_FENSTER/UI_Rahmen_ToastErfolg_01_512x96.png | 512x84 | 38 | 0.16 |
+| 10_RAHMEN_UND_FENSTER/UI_Rahmen_ToastFehler_01_512x96.png | 512x84 | 37 | 0.16 |
+| 10_RAHMEN_UND_FENSTER/UI_Rahmen_ToastInfo_01_512x96.png | 512x84 | 40 | 0.16 |
+| 10_RAHMEN_UND_FENSTER/UI_Rahmen_ToastWarnung_01_512x96.png | 512x84 | 41 | 0.16 |
+| 10_RAHMEN_UND_FENSTER/UI_Rahmen_Tooltip-Rahmen_01_256x128.png | 256x117 | 23 | 0.11 |
+| 10_RAHMEN_UND_FENSTER/UI_Rahmen_Trennlinie_01_512x32.png | 512x54 | 16 | 0.11 |
+| 10_RAHMEN_UND_FENSTER/UI_Rahmen_Ueberschrift-Schild_01_512x160.png | 512x156 | 55 | 0.30 |
+| 10_RAHMEN_UND_FENSTER/UI_Rahmen_Warnstreifen-Rand_01_256x32.png | 256x24 | 13 | 0.02 |
+| 13_LEISTEN_ZAEHLER/UI_Leiste_Beutel-Gewicht_01_512x48.png | 512x49 | 25 | 0.10 |
+| 13_LEISTEN_ZAEHLER/UI_Leiste_Combo-Zaehler_01_256x128.png | 256x113 | 31 | 0.11 |
+| 13_LEISTEN_ZAEHLER/UI_Leiste_KritischBurst_01_256x256.png | 256x256 | 81 | 0.25 |
+| 13_LEISTEN_ZAEHLER/UI_Leiste_Ladebalken_01_768x48.png | 768x80 | 61 | 0.23 |
+| 13_LEISTEN_ZAEHLER/UI_Leiste_Multiplikatorx2_01_192x96.png | 192x86 | 16 | 0.06 |
+| 13_LEISTEN_ZAEHLER/UI_Leiste_Multiplikatorx3_01_192x96.png | 192x96 | 20 | 0.07 |
+| 13_LEISTEN_ZAEHLER/UI_Leiste_SchadenszahlHintergrund_01_256x128.png | 256x122 | 38 | 0.12 |
+| 13_LEISTEN_ZAEHLER/UI_Leiste_Timer-Pille_01_256x64.png | 256x59 | 16 | 0.06 |
+| 13_LEISTEN_ZAEHLER/UI_Leiste_WaehrungEdelsteine_01_320x72.png | 320x72 | 24 | 0.09 |
+| 13_LEISTEN_ZAEHLER/UI_Leiste_WaehrungGeld_01_320x72.png | 320x72 | 23 | 0.09 |
+| 13_LEISTEN_ZAEHLER/UI_Leiste_WaehrungMarken_01_320x72.png | 320x72 | 23 | 0.09 |
+| 16_einzeln/UI_Icon_16_Hilfe_128.png | 128x128 | 27 | 0.06 |
+| 16_einzeln/UI_Icon_16_Info_128.png | 128x128 | 26 | 0.06 |
+| 16_einzeln/UI_Icon_16_Warnung_128.png | 128x128 | 20 | 0.06 |
+| 19_einzeln/UI_Icon_19_QuestAusrufezeichen_128.png | 128x128 | 25 | 0.06 |
+| 19_einzeln/UI_Icon_19_QuestFragezeichen_128.png | 128x128 | 26 | 0.06 |
+| 20_HINTERGRUENDE_TEXTUREN/UI_Hintergrund_Boss-Intro-Hintergrund_01_1024x576.png | 1024x576 | 723 | 2.25 |
+| 20_HINTERGRUENDE_TEXTUREN/UI_Hintergrund_Ladebildschirm1_01_1024x576.png | 1024x576 | 639 | 2.25 |
+| 20_HINTERGRUENDE_TEXTUREN/UI_Hintergrund_Ladebildschirm2_01_1024x576.png | 1024x576 | 779 | 2.25 |
+| 20_HINTERGRUENDE_TEXTUREN/UI_Hintergrund_Ladebildschirm3_01_1024x576.png | 1024x576 | 823 | 2.25 |
+| 20_HINTERGRUENDE_TEXTUREN/UI_Hintergrund_Menue-Hintergrund_01_1024x576.png | 1024x576 | 721 | 2.25 |
+| 20_HINTERGRUENDE_TEXTUREN/UI_Hintergrund_Sieg-Hintergrund_01_1024x576.png | 1024x576 | 607 | 2.25 |
+| 20_HINTERGRUENDE_TEXTUREN/UI_Hintergrund_Warnstreifenkachelbar_01_256x256.png | 256x256 | 125 | 0.25 |
+| 21_LOGO_UND_SCHRIFTZUEGE/UI_Logo_Boss-Namensplatte_01_768x128.png | 768x104 | 100 | 0.30 |
+| 21_LOGO_UND_SCHRIFTZUEGE/UI_Logo_Spiel-LogoVarianteA_01_1024x512.png | 1024x543 | 731 | 2.12 |
+| 21_LOGO_UND_SCHRIFTZUEGE/UI_Logo_Titel-Schriftzug_01_1536x384.png | 1536x249 | 535 | 1.46 |
+| 21_LOGO_UND_SCHRIFTZUEGE/UI_Logo_Zonen-Namensschild_01_512x128.png | 512x135 | 53 | 0.26 |
 
 ---
 
@@ -55,10 +89,11 @@ Arbeitsspeicher: etwa 9 MB zusaetzlich entpackt, wenn alle gleichzeitig geladen 
 
 Nichts davon ist hochgeladen. Hochgeladen wird erst nach dem Ja des Nutzers ("Upload jetzt").
 
-**Gesamt: 449 Bilder, 15.44 MB (PNG auf der Platte).**
+**Gesamt: 470 Bilder, 21.32 MB (PNG auf der Platte).**
 
 | Datei (unter 05_fertig) | Pixel | KB | Zweck | Stelle im Code |
 |---|---|---|---|---|
+| 10_RAHMEN_UND_FENSTER/UI_Rahmen_Auswahl-Rahmen_01_128x128.png | 128x128 | 10.2 | ? | ? |
 | 10_RAHMEN_UND_FENSTER/UI_Rahmen_Banderole_01_384x96.png | 384x115 | 47.5 | ? | ? |
 | 10_RAHMEN_UND_FENSTER/UI_Rahmen_BannerBoss_01_1024x160.png | 1024x139 | 150.3 | ? | ? |
 | 10_RAHMEN_UND_FENSTER/UI_Rahmen_BannerEvent_01_1024x160.png | 1024x145 | 125.1 | ? | ? |
@@ -66,14 +101,17 @@ Nichts davon ist hochgeladen. Hochgeladen wird erst nach dem Ja des Nutzers ("Up
 | 10_RAHMEN_UND_FENSTER/UI_Rahmen_BannerSieg_01_1024x160.png | 1024x145 | 129.2 | ? | ? |
 | 10_RAHMEN_UND_FENSTER/UI_Rahmen_Dialog-Rahmen_01_400x260.png | 400x248 | 80.1 | ? | ? |
 | 10_RAHMEN_UND_FENSTER/UI_Rahmen_EckeNiete_01_128x128.png | 128x128 | 17.3 | ? | ? |
+| 10_RAHMEN_UND_FENSTER/UI_Rahmen_EckeSchraube_01_128x128.png | 128x128 | 19.3 | ? | ? |
 | 10_RAHMEN_UND_FENSTER/UI_Rahmen_EckeZahnrad_01_128x128.png | 128x127 | 22.4 | ? | ? |
 | 10_RAHMEN_UND_FENSTER/UI_Rahmen_Fenstergross_01_860x540.png | 860x553 | 424.1 | ? | ? |
 | 10_RAHMEN_UND_FENSTER/UI_Rahmen_Fensterklein_01_420x300.png | 420x298 | 113.9 | ? | ? |
 | 10_RAHMEN_UND_FENSTER/UI_Rahmen_Fenstermittel_01_640x420.png | 640x418 | 250.3 | ? | ? |
+| 10_RAHMEN_UND_FENSTER/UI_Rahmen_Fokus-Rahmen_01_128x128.png | 128x128 | 9.8 | ? | ? |
 | 10_RAHMEN_UND_FENSTER/UI_Rahmen_Fussleiste_01_640x72.png | 640x67 | 34.4 | ? | ? |
 | 10_RAHMEN_UND_FENSTER/UI_Rahmen_SchliessenGedrueckt_01_128x128.png | 128x123 | 19.1 | ? | ? |
 | 10_RAHMEN_UND_FENSTER/UI_Rahmen_SchliessenHover_01_128x128.png | 128x128 | 26.3 | ? | ? |
 | 10_RAHMEN_UND_FENSTER/UI_Rahmen_SchliessenNormal_01_128x128.png | 128x128 | 26.2 | ? | ? |
+| 10_RAHMEN_UND_FENSTER/UI_Rahmen_Scrollleiste_01_64x256.png | 58x256 | 11.8 | ? | ? |
 | 10_RAHMEN_UND_FENSTER/UI_Rahmen_TitelbandAmber_01_640x80.png | 640x69 | 37.4 | ? | ? |
 | 10_RAHMEN_UND_FENSTER/UI_Rahmen_TitelbandCyan_01_640x80.png | 640x69 | 39.2 | ? | ? |
 | 10_RAHMEN_UND_FENSTER/UI_Rahmen_TitelbandGruen_01_640x80.png | 640x69 | 37.5 | ? | ? |
@@ -87,6 +125,7 @@ Nichts davon ist hochgeladen. Hochgeladen wird erst nach dem Ja des Nutzers ("Up
 | 10_RAHMEN_UND_FENSTER/UI_Rahmen_Tooltip-Rahmen_01_256x128.png | 256x117 | 22.9 | ? | ? |
 | 10_RAHMEN_UND_FENSTER/UI_Rahmen_Trennlinie_01_512x32.png | 512x54 | 16.1 | ? | ? |
 | 10_RAHMEN_UND_FENSTER/UI_Rahmen_Ueberschrift-Schild_01_512x160.png | 512x156 | 55.4 | ? | ? |
+| 10_RAHMEN_UND_FENSTER/UI_Rahmen_Warnstreifen-Rand_01_256x32.png | 256x24 | 12.8 | ? | ? |
 | 11_KNOEPFE/UI_Knopf_AllesEinsammeln_Aktiv.png | 256x82 | 26.5 | Knopf mit 5 Zustaenden | UiKit.button (ersetzt WindowKit.button, UiTheme.createButton) |
 | 11_KNOEPFE/UI_Knopf_AllesEinsammeln_Gedrueckt.png | 256x82 | 23.0 | Knopf mit 5 Zustaenden | UiKit.button (ersetzt WindowKit.button, UiTheme.createButton) |
 | 11_KNOEPFE/UI_Knopf_AllesEinsammeln_Gesperrt.png | 256x82 | 19.8 | Knopf mit 5 Zustaenden | UiKit.button (ersetzt WindowKit.button, UiTheme.createButton) |
@@ -352,7 +391,9 @@ Nichts davon ist hochgeladen. Hochgeladen wird erst nach dem Ja des Nutzers ("Up
 | 16_einzeln/UI_Icon_16_Flagge_128.png | 128x128 | 17.6 | Symbol 128 px | ShopIcons.draw (Bild statt gezeichnet), UiKit.icon |
 | 16_einzeln/UI_Icon_16_Gamepad_128.png | 128x128 | 18.9 | Symbol 128 px | ShopIcons.draw (Bild statt gezeichnet), UiKit.icon |
 | 16_einzeln/UI_Icon_16_Haken_128.png | 128x128 | 15.0 | Symbol 128 px | ShopIcons.draw (Bild statt gezeichnet), UiKit.icon |
+| 16_einzeln/UI_Icon_16_Hilfe_128.png | 128x128 | 27.2 | Symbol 128 px | ShopIcons.draw (Bild statt gezeichnet), UiKit.icon |
 | 16_einzeln/UI_Icon_16_Home_128.png | 128x128 | 22.1 | Symbol 128 px | ShopIcons.draw (Bild statt gezeichnet), UiKit.icon |
+| 16_einzeln/UI_Icon_16_Info_128.png | 128x128 | 26.0 | Symbol 128 px | ShopIcons.draw (Bild statt gezeichnet), UiKit.icon |
 | 16_einzeln/UI_Icon_16_Kamera_128.png | 128x128 | 22.3 | Symbol 128 px | ShopIcons.draw (Bild statt gezeichnet), UiKit.icon |
 | 16_einzeln/UI_Icon_16_Karte_128.png | 128x128 | 26.7 | Symbol 128 px | ShopIcons.draw (Bild statt gezeichnet), UiKit.icon |
 | 16_einzeln/UI_Icon_16_Kopieren_128.png | 128x128 | 16.3 | Symbol 128 px | ShopIcons.draw (Bild statt gezeichnet), UiKit.icon |
@@ -384,6 +425,7 @@ Nichts davon ist hochgeladen. Hochgeladen wird erst nach dem Ja des Nutzers ("Up
 | 16_einzeln/UI_Icon_16_Tonan_128.png | 128x128 | 17.9 | Symbol 128 px | ShopIcons.draw (Bild statt gezeichnet), UiKit.icon |
 | 16_einzeln/UI_Icon_16_Tonaus_128.png | 128x128 | 19.7 | Symbol 128 px | ShopIcons.draw (Bild statt gezeichnet), UiKit.icon |
 | 16_einzeln/UI_Icon_16_Vibration_128.png | 128x128 | 20.0 | Symbol 128 px | ShopIcons.draw (Bild statt gezeichnet), UiKit.icon |
+| 16_einzeln/UI_Icon_16_Warnung_128.png | 128x128 | 19.6 | Symbol 128 px | ShopIcons.draw (Bild statt gezeichnet), UiKit.icon |
 | 16_einzeln/UI_Icon_16_Weiter_128.png | 128x128 | 21.2 | Symbol 128 px | ShopIcons.draw (Bild statt gezeichnet), UiKit.icon |
 | 16_einzeln/UI_Icon_16_Wiederholen_128.png | 128x128 | 20.2 | Symbol 128 px | ShopIcons.draw (Bild statt gezeichnet), UiKit.icon |
 | 16_einzeln/UI_Icon_16_ZoneAbgrundWrack_128.png | 128x128 | 28.7 | Symbol 128 px | ShopIcons.draw (Bild statt gezeichnet), UiKit.icon |
@@ -493,6 +535,8 @@ Nichts davon ist hochgeladen. Hochgeladen wird erst nach dem Ja des Nutzers ("Up
 | 19_einzeln/UI_Icon_19_NeustartPfeil_128.png | 128x128 | 20.7 | NEU-Markierung | UiKit.badge in IndexWindow, ShopWindow |
 | 19_einzeln/UI_Icon_19_OfflineMond_128.png | 128x128 | 19.1 | Symbol 128 px | ShopIcons.draw (Bild statt gezeichnet), UiKit.icon |
 | 19_einzeln/UI_Icon_19_Postfach_128.png | 128x128 | 20.5 | Symbol 128 px | ShopIcons.draw (Bild statt gezeichnet), UiKit.icon |
+| 19_einzeln/UI_Icon_19_QuestAusrufezeichen_128.png | 128x128 | 24.9 | Symbol 128 px | ShopIcons.draw (Bild statt gezeichnet), UiKit.icon |
+| 19_einzeln/UI_Icon_19_QuestFragezeichen_128.png | 128x128 | 26.2 | Symbol 128 px | ShopIcons.draw (Bild statt gezeichnet), UiKit.icon |
 | 19_einzeln/UI_Icon_19_Rebirth_128.png | 128x128 | 20.8 | Symbol 128 px | ShopIcons.draw (Bild statt gezeichnet), UiKit.icon |
 | 19_einzeln/UI_Icon_19_Sammlung_128.png | 128x128 | 17.3 | Symbol 128 px | ShopIcons.draw (Bild statt gezeichnet), UiKit.icon |
 | 19_einzeln/UI_Icon_19_SkillKnotenerlernt_128.png | 128x128 | 26.2 | Symbol 128 px | ShopIcons.draw (Bild statt gezeichnet), UiKit.icon |
@@ -508,6 +552,17 @@ Nichts davon ist hochgeladen. Hochgeladen wird erst nach dem Ja des Nutzers ("Up
 | 19_einzeln/UI_Icon_19_UpgradePfeil_128.png | 128x128 | 15.3 | Symbol 128 px | ShopIcons.draw (Bild statt gezeichnet), UiKit.icon |
 | 19_einzeln/UI_Icon_19_Wetter_128.png | 128x128 | 17.4 | Symbol 128 px | ShopIcons.draw (Bild statt gezeichnet), UiKit.icon |
 | 19_einzeln/UI_Icon_19_Zeitlimit_128.png | 128x128 | 22.6 | Symbol 128 px | ShopIcons.draw (Bild statt gezeichnet), UiKit.icon |
+| 20_HINTERGRUENDE_TEXTUREN/UI_Hintergrund_Boss-Intro-Hintergrund_01_1024x576.png | 1024x576 | 722.9 | ? | ? |
+| 20_HINTERGRUENDE_TEXTUREN/UI_Hintergrund_Ladebildschirm1_01_1024x576.png | 1024x576 | 639.3 | ? | ? |
+| 20_HINTERGRUENDE_TEXTUREN/UI_Hintergrund_Ladebildschirm2_01_1024x576.png | 1024x576 | 778.8 | ? | ? |
+| 20_HINTERGRUENDE_TEXTUREN/UI_Hintergrund_Ladebildschirm3_01_1024x576.png | 1024x576 | 823.3 | ? | ? |
+| 20_HINTERGRUENDE_TEXTUREN/UI_Hintergrund_Menue-Hintergrund_01_1024x576.png | 1024x576 | 721.3 | ? | ? |
+| 20_HINTERGRUENDE_TEXTUREN/UI_Hintergrund_Sieg-Hintergrund_01_1024x576.png | 1024x576 | 607.1 | ? | ? |
+| 20_HINTERGRUENDE_TEXTUREN/UI_Hintergrund_Warnstreifenkachelbar_01_256x256.png | 256x256 | 125.5 | ? | ? |
+| 21_LOGO_UND_SCHRIFTZUEGE/UI_Logo_Boss-Namensplatte_01_768x128.png | 768x104 | 100.0 | ? | ? |
+| 21_LOGO_UND_SCHRIFTZUEGE/UI_Logo_Spiel-LogoVarianteA_01_1024x512.png | 1024x543 | 730.5 | ? | ? |
+| 21_LOGO_UND_SCHRIFTZUEGE/UI_Logo_Titel-Schriftzug_01_1536x384.png | 1536x249 | 535.2 | ? | ? |
+| 21_LOGO_UND_SCHRIFTZUEGE/UI_Logo_Zonen-Namensschild_01_512x128.png | 512x135 | 52.5 | ? | ? |
 
 ## Nicht in der Liste (warum)
 
@@ -528,8 +583,66 @@ Nichts davon ist hochgeladen. Hochgeladen wird erst nach dem Ja des Nutzers ("Up
 - 11_KNOEPFE/UI_Knopf_TabInaktiv_Hover.png: rosa Leuchtring bleibt am Rand (340 Pixel), Hover muss neu
 - 11_KNOEPFE/UI_Knopf_UmschalterAn_Hover.png: rosa Leuchtring bleibt am Rand (136 Pixel), Hover muss neu
 - 11_KNOEPFE/UI_Knopf_UmschalterAus_Hover.png: rosa Leuchtring bleibt am Rand (618 Pixel), Hover muss neu
-- 16_einzeln/UI_Icon_16_Hilfe_128.png: enthaelt ein Fragezeichen im Bild (Glyph-Verbot, Entscheidung offen)
-- 16_einzeln/UI_Icon_16_Info_128.png: enthaelt ein i im Bild (Glyph-Verbot, Entscheidung offen)
-- 16_einzeln/UI_Icon_16_Warnung_128.png: enthaelt ein Ausrufezeichen im Bild (Glyph-Verbot, Entscheidung offen)
-- 19_einzeln/UI_Icon_19_QuestAusrufezeichen_128.png: enthaelt ein Ausrufezeichen im Bild (Glyph-Verbot, Entscheidung offen)
-- 19_einzeln/UI_Icon_19_QuestFragezeichen_128.png: enthaelt ein Fragezeichen im Bild (Glyph-Verbot, Entscheidung offen)
+- 20_HINTERGRUENDE_TEXTUREN/UI_Hintergrund_Fenster-HintergrundEis_01_1024x640.png: 7 x 0,75 MB, noch kein Fenster baut darauf, kommt mit der Karten-Umstellung
+- 20_HINTERGRUENDE_TEXTUREN/UI_Hintergrund_Fenster-HintergrundHafen_01_1024x640.png: 7 x 0,75 MB, noch kein Fenster baut darauf, kommt mit der Karten-Umstellung
+- 20_HINTERGRUENDE_TEXTUREN/UI_Hintergrund_Fenster-HintergrundHimmel_01_1024x640.png: 7 x 0,75 MB, noch kein Fenster baut darauf, kommt mit der Karten-Umstellung
+- 20_HINTERGRUENDE_TEXTUREN/UI_Hintergrund_Fenster-HintergrundMagma_01_1024x640.png: 7 x 0,75 MB, noch kein Fenster baut darauf, kommt mit der Karten-Umstellung
+- 20_HINTERGRUENDE_TEXTUREN/UI_Hintergrund_Fenster-HintergrundMoor_01_1024x640.png: 7 x 0,75 MB, noch kein Fenster baut darauf, kommt mit der Karten-Umstellung
+- 20_HINTERGRUENDE_TEXTUREN/UI_Hintergrund_Fenster-HintergrundWrack_01_1024x640.png: 7 x 0,75 MB, noch kein Fenster baut darauf, kommt mit der Karten-Umstellung
+- 20_HINTERGRUENDE_TEXTUREN/UI_Hintergrund_Fenster-HintergrundWueste_01_1024x640.png: 7 x 0,75 MB, noch kein Fenster baut darauf, kommt mit der Karten-Umstellung
+- 20_HINTERGRUENDE_TEXTUREN/UI_Hintergrund_Funkenkachelbar_01_512x512.png: Kacheln: noch kein Einbau geplant, nur Warnstreifen kommt mit
+- 20_HINTERGRUENDE_TEXTUREN/UI_Hintergrund_Holzbrettkachelbar_01_512x512.png: Kacheln: noch kein Einbau geplant, nur Warnstreifen kommt mit
+- 20_HINTERGRUENDE_TEXTUREN/UI_Hintergrund_Karomusterkachelbar_01_256x256.png: Kacheln: noch kein Einbau geplant, nur Warnstreifen kommt mit
+- 20_HINTERGRUENDE_TEXTUREN/UI_Hintergrund_Lochblechkachelbar_01_256x256.png: Kacheln: noch kein Einbau geplant, nur Warnstreifen kommt mit
+- 20_HINTERGRUENDE_TEXTUREN/UI_Hintergrund_Nieten-Plattekachelbar_01_256x256.png: Kacheln: noch kein Einbau geplant, nur Warnstreifen kommt mit
+- 20_HINTERGRUENDE_TEXTUREN/UI_Hintergrund_Papierkachelbar_01_512x512.png: Kacheln: noch kein Einbau geplant, nur Warnstreifen kommt mit
+- 20_HINTERGRUENDE_TEXTUREN/UI_Hintergrund_Stoffkachelbar_01_256x256.png: Kacheln: noch kein Einbau geplant, nur Warnstreifen kommt mit
+- 20_HINTERGRUENDE_TEXTUREN/UI_Hintergrund_Sunburstkachelbar_01_1024x1024.png: Kacheln: noch kein Einbau geplant, nur Warnstreifen kommt mit
+- 20_HINTERGRUENDE_TEXTUREN/UI_Hintergrund_Wasserwellenkachelbar_01_512x512.png: Kacheln: noch kein Einbau geplant, nur Warnstreifen kommt mit
+- 20_HINTERGRUENDE_TEXTUREN/UI_Hintergrund_Wellblechkachelbar_01_512x512.png: Kacheln: noch kein Einbau geplant, nur Warnstreifen kommt mit
+- 20_HINTERGRUENDE_TEXTUREN/UI_Hintergrund_Wolkenkachelbar_01_512x512.png: Kacheln: noch kein Einbau geplant, nur Warnstreifen kommt mit
+- 20_HINTERGRUENDE_TEXTUREN/UI_Hintergrund_Zahnrad-Rapportkachelbar_01_512x512.png: Kacheln: noch kein Einbau geplant, nur Warnstreifen kommt mit
+- 21_LOGO_UND_SCHRIFTZUEGE/UI_Logo_Fenster-SchildDock_01_512x160.png: Text im Bild (Fenstername fest), Spiel hat eigene Titel in mehreren Sprachen (NACHBESSERUNG_02 B)
+- 21_LOGO_UND_SCHRIFTZUEGE/UI_Logo_Fenster-SchildEinstellungen_01_512x160.png: Text im Bild (Fenstername fest), Spiel hat eigene Titel in mehreren Sprachen (NACHBESSERUNG_02 B)
+- 21_LOGO_UND_SCHRIFTZUEGE/UI_Logo_Fenster-SchildGear_01_512x160.png: Text im Bild (Fenstername fest), Spiel hat eigene Titel in mehreren Sprachen (NACHBESSERUNG_02 B)
+- 21_LOGO_UND_SCHRIFTZUEGE/UI_Logo_Fenster-SchildHandel_01_512x160.png: Text im Bild (Fenstername fest), Spiel hat eigene Titel in mehreren Sprachen (NACHBESSERUNG_02 B)
+- 21_LOGO_UND_SCHRIFTZUEGE/UI_Logo_Fenster-SchildIndex_01_512x160.png: Text im Bild (Fenstername fest), Spiel hat eigene Titel in mehreren Sprachen (NACHBESSERUNG_02 B)
+- 21_LOGO_UND_SCHRIFTZUEGE/UI_Logo_Fenster-SchildKarte_01_512x160.png: Text im Bild (Fenstername fest), Spiel hat eigene Titel in mehreren Sprachen (NACHBESSERUNG_02 B)
+- 21_LOGO_UND_SCHRIFTZUEGE/UI_Logo_Fenster-SchildQuests_01_512x160.png: Text im Bild (Fenstername fest), Spiel hat eigene Titel in mehreren Sprachen (NACHBESSERUNG_02 B)
+- 21_LOGO_UND_SCHRIFTZUEGE/UI_Logo_Fenster-SchildRebirth_01_512x160.png: Text im Bild (Fenstername fest), Spiel hat eigene Titel in mehreren Sprachen (NACHBESSERUNG_02 B)
+- 21_LOGO_UND_SCHRIFTZUEGE/UI_Logo_Fenster-SchildShop_01_512x160.png: Text im Bild (Fenstername fest), Spiel hat eigene Titel in mehreren Sprachen (NACHBESSERUNG_02 B)
+- 21_LOGO_UND_SCHRIFTZUEGE/UI_Logo_Fenster-SchildUpgrades_01_512x160.png: Text im Bild (Fenstername fest), Spiel hat eigene Titel in mehreren Sprachen (NACHBESSERUNG_02 B)
+- 21_LOGO_UND_SCHRIFTZUEGE/UI_Logo_Neu-Sticker_01_256x256.png: Wort NEU im Bild, nicht uebersetzbar (NACHBESSERUNG_02 B)
+- 21_LOGO_UND_SCHRIFTZUEGE/UI_Logo_Rang-BanderoleLegende_01_384x96.png: Text im Bild, Rangnamen kommen aus dem Spiel (NACHBESSERUNG_02 B)
+- 21_LOGO_UND_SCHRIFTZUEGE/UI_Logo_Rang-BanderoleSchrottsammler_01_384x96.png: Text im Bild, Rangnamen kommen aus dem Spiel (NACHBESSERUNG_02 B)
+- 21_LOGO_UND_SCHRIFTZUEGE/UI_Logo_Rang-BanderoleTitanjaeger_01_384x96.png: Text im Bild, Rangnamen kommen aus dem Spiel (NACHBESSERUNG_02 B)
+- 21_LOGO_UND_SCHRIFTZUEGE/UI_Logo_Rang-BanderoleZerleger_01_384x96.png: Text im Bild, Rangnamen kommen aus dem Spiel (NACHBESSERUNG_02 B)
+- 21_LOGO_UND_SCHRIFTZUEGE/UI_Logo_Spiel-LogoVarianteB_01_768x768.png: zweite Logo-Variante, keine Stelle im Spiel, Variante A reicht
+- 22_THUMBNAIL_UND_SPIELICON/UI_Thumb_Spielicon_01_512x512.png: Thumbnails gehoeren auf die Roblox-Spielseite, nicht ins Spiel (Nutzer laedt sie dort selbst hoch)
+- 22_THUMBNAIL_UND_SPIELICON/UI_Thumb_ThumbnailA_01_1920x1080.png: Thumbnails gehoeren auf die Roblox-Spielseite, nicht ins Spiel (Nutzer laedt sie dort selbst hoch)
+- 22_THUMBNAIL_UND_SPIELICON/UI_Thumb_ThumbnailB_01_1920x1080.png: Thumbnails gehoeren auf die Roblox-Spielseite, nicht ins Spiel (Nutzer laedt sie dort selbst hoch)
+- 22_THUMBNAIL_UND_SPIELICON/UI_Thumb_ThumbnailC_01_1920x1080.png: Thumbnails gehoeren auf die Roblox-Spielseite, nicht ins Spiel (Nutzer laedt sie dort selbst hoch)
+- 23_EFFEKT_SPRITES/UI_Effekt_Blitz_Sheet4x4_512x512.png: Effekt-Sheets: abgeschnittenes Raster und rosa Reste, kein Flipbook moeglich, neu erzeugen (NACHBESSERUNG_02 A)
+- 23_EFFEKT_SPRITES/UI_Effekt_Blitz_Sheet6x6_768x768.png: Effekt-Sheets: abgeschnittenes Raster und rosa Reste, kein Flipbook moeglich, neu erzeugen (NACHBESSERUNG_02 A)
+- 23_EFFEKT_SPRITES/UI_Effekt_Dampf_Sheet4x4_512x512.png: Effekt-Sheets: abgeschnittenes Raster und rosa Reste, kein Flipbook moeglich, neu erzeugen (NACHBESSERUNG_02 A)
+- 23_EFFEKT_SPRITES/UI_Effekt_Dampf_Sheet6x6_768x768.png: Effekt-Sheets: abgeschnittenes Raster und rosa Reste, kein Flipbook moeglich, neu erzeugen (NACHBESSERUNG_02 A)
+- 23_EFFEKT_SPRITES/UI_Effekt_Funken_Sheet4x4_512x512.png: Effekt-Sheets: abgeschnittenes Raster und rosa Reste, kein Flipbook moeglich, neu erzeugen (NACHBESSERUNG_02 A)
+- 23_EFFEKT_SPRITES/UI_Effekt_Funken_Sheet6x6_768x768.png: Effekt-Sheets: abgeschnittenes Raster und rosa Reste, kein Flipbook moeglich, neu erzeugen (NACHBESSERUNG_02 A)
+- 23_EFFEKT_SPRITES/UI_Effekt_Glanzstrahlen_Sheet4x4_512x512.png: Effekt-Sheets: abgeschnittenes Raster und rosa Reste, kein Flipbook moeglich, neu erzeugen (NACHBESSERUNG_02 A)
+- 23_EFFEKT_SPRITES/UI_Effekt_Glanzstrahlen_Sheet6x6_768x768.png: Effekt-Sheets: abgeschnittenes Raster und rosa Reste, kein Flipbook moeglich, neu erzeugen (NACHBESSERUNG_02 A)
+- 23_EFFEKT_SPRITES/UI_Effekt_Herz-Splitter_Sheet4x4_512x512.png: Effekt-Sheets: abgeschnittenes Raster und rosa Reste, kein Flipbook moeglich, neu erzeugen (NACHBESSERUNG_02 A)
+- 23_EFFEKT_SPRITES/UI_Effekt_Herz-Splitter_Sheet6x6_768x768.png: Effekt-Sheets: abgeschnittenes Raster und rosa Reste, kein Flipbook moeglich, neu erzeugen (NACHBESSERUNG_02 A)
+- 23_EFFEKT_SPRITES/UI_Effekt_Konfetti_Sheet4x4_512x512.png: Effekt-Sheets: abgeschnittenes Raster und rosa Reste, kein Flipbook moeglich, neu erzeugen (NACHBESSERUNG_02 A)
+- 23_EFFEKT_SPRITES/UI_Effekt_Konfetti_Sheet6x6_768x768.png: Effekt-Sheets: abgeschnittenes Raster und rosa Reste, kein Flipbook moeglich, neu erzeugen (NACHBESSERUNG_02 A)
+- 23_EFFEKT_SPRITES/UI_Effekt_Kreis-Welle_Sheet4x4_512x512.png: Effekt-Sheets: abgeschnittenes Raster und rosa Reste, kein Flipbook moeglich, neu erzeugen (NACHBESSERUNG_02 A)
+- 23_EFFEKT_SPRITES/UI_Effekt_Kreis-Welle_Sheet6x6_768x768.png: Effekt-Sheets: abgeschnittenes Raster und rosa Reste, kein Flipbook moeglich, neu erzeugen (NACHBESSERUNG_02 A)
+- 23_EFFEKT_SPRITES/UI_Effekt_Muenzregen_Sheet4x4_512x512.png: Effekt-Sheets: abgeschnittenes Raster und rosa Reste, kein Flipbook moeglich, neu erzeugen (NACHBESSERUNG_02 A)
+- 23_EFFEKT_SPRITES/UI_Effekt_Muenzregen_Sheet6x6_768x768.png: Effekt-Sheets: abgeschnittenes Raster und rosa Reste, kein Flipbook moeglich, neu erzeugen (NACHBESSERUNG_02 A)
+- 23_EFFEKT_SPRITES/UI_Effekt_Pfeil-Puls_Sheet4x4_512x512.png: Effekt-Sheets: abgeschnittenes Raster und rosa Reste, kein Flipbook moeglich, neu erzeugen (NACHBESSERUNG_02 A)
+- 23_EFFEKT_SPRITES/UI_Effekt_Pfeil-Puls_Sheet6x6_768x768.png: Effekt-Sheets: abgeschnittenes Raster und rosa Reste, kein Flipbook moeglich, neu erzeugen (NACHBESSERUNG_02 A)
+- 23_EFFEKT_SPRITES/UI_Effekt_Rauch_Sheet4x4_512x512.png: Effekt-Sheets: abgeschnittenes Raster und rosa Reste, kein Flipbook moeglich, neu erzeugen (NACHBESSERUNG_02 A)
+- 23_EFFEKT_SPRITES/UI_Effekt_Rauch_Sheet6x6_768x768.png: Effekt-Sheets: abgeschnittenes Raster und rosa Reste, kein Flipbook moeglich, neu erzeugen (NACHBESSERUNG_02 A)
+- 23_EFFEKT_SPRITES/UI_Effekt_Sterne_Sheet4x4_512x512.png: Effekt-Sheets: abgeschnittenes Raster und rosa Reste, kein Flipbook moeglich, neu erzeugen (NACHBESSERUNG_02 A)
+- 23_EFFEKT_SPRITES/UI_Effekt_Sterne_Sheet6x6_768x768.png: Effekt-Sheets: abgeschnittenes Raster und rosa Reste, kein Flipbook moeglich, neu erzeugen (NACHBESSERUNG_02 A)
+- 23_EFFEKT_SPRITES/UI_Effekt_Treffer-Burst_Sheet4x4_512x512.png: Effekt-Sheets: abgeschnittenes Raster und rosa Reste, kein Flipbook moeglich, neu erzeugen (NACHBESSERUNG_02 A)
+- 23_EFFEKT_SPRITES/UI_Effekt_Treffer-Burst_Sheet6x6_768x768.png: Effekt-Sheets: abgeschnittenes Raster und rosa Reste, kein Flipbook moeglich, neu erzeugen (NACHBESSERUNG_02 A)
