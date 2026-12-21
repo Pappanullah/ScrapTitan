@@ -2118,6 +2118,65 @@ do
 	end
 end
 
+-- 36. UI-Bilder: jeder Eintrag in UiKitDaten hat eine Kennung, jeder im Code genannte Bildname existiert
+do
+	local checkName = "36. UI-Bilder: Daten, Kennungen und im Code genannte Namen stimmen ueberein"
+	local daten = fs.readFile("src/client/ui/UiKitDaten.luau")
+	local assets = fs.readFile("src/shared/config/AsphaltPbrAssets.luau")
+	local problems: { string } = {}
+	local shortNames: { [string]: boolean } = {}
+	local count = 0
+	for key in string.gmatch(daten, '%["(UI_[^"]+)"%] = {') do
+		count += 1
+		if not string.find(assets, '["' .. key .. '"]', 1, true) then
+			table.insert(problems, "ohne Kennung: " .. key)
+		end
+		local short = string.sub(key, 4)
+		short = string.gsub(short, "_%d%d_%d+x%d+$", "")
+		shortNames[short] = true
+	end
+	local used: { [string]: string } = {}
+	local files: { string } = {}
+	collectLuauFiles("src/client", files)
+	for _, path in files do
+		if not string.find(path, "UiKitDaten", 1, true) then
+			local src = fs.readFile(path)
+			for name in string.gmatch(src, 'UiKit%.image%(%s*"([%w_%-]+)"%s*%)') do
+				used[name] = path
+			end
+			for name in string.gmatch(src, 'UiKit%.skinFrame%([%w_%.]+,%s*"([%w_%-]+)"%s*%)') do
+				used[name] = path
+			end
+			for name in string.gmatch(src, 'WindowKit%.card%([%w_%.]+,%s*"([%w_%-]+)"%s*%)') do
+				used[name] = path
+			end
+			for name in string.gmatch(src, 'UiKit%.skinExisting%([%w_%.]+,%s*"([%w_%-]+)"%s*%)') do
+				used["Knopf_" .. name .. "_Normal"] = path
+			end
+			for name in string.gmatch(src, 'UiKit%.skinButton%([^"\n]-"[^"]*",%s*"([%w_%-]+)"') do
+				used["Knopf_" .. name .. "_Normal"] = path
+			end
+		end
+	end
+	local usedCount = 0
+	for _ in used do
+		usedCount += 1
+	end
+	if usedCount < 8 then
+		table.insert(problems, "Muster finden zu wenige Bildnamen im Code: " .. usedCount)
+	end
+	for name, path in used do
+		if not shortNames[name] and not string.find(name, "^Hintergrund_Ladebildschirm") then
+			table.insert(problems, string.format("%s nennt unbekanntes Bild %s", path, name))
+		end
+	end
+	if #problems == 0 then
+		recordPass(checkName, count .. " Bilder, " .. usedCount .. " genannte Namen vorhanden")
+	else
+		recordFail(checkName, table.concat(problems, "; "))
+	end
+end
+
 stdio.write(string.format("\nSummary:%d passed, %d failed\n", passed, failed))
 if failed > 0 then
 	process.exit(1)
