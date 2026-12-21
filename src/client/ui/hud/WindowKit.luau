@@ -331,13 +331,20 @@ end
 function WindowKit.priceButton(parent: Instance): (TextButton, (cash: number, cost: number) -> ())
 	local button = WindowKit.button(parent, "", UiTheme.COLORS.ACCENT_SUCCESS)
 
+	-- Fortschritt als schmaler Streifen unten im Knopf (ein breiter gruener Block ueber dem Knopfbild sah kaputt aus)
+	local track = Instance.new("Frame")
+	track.BackgroundTransparency = 1
+	track.Position = UDim2.new(0, 12, 1, -13)
+	track.Size = UDim2.new(1, -24, 0, 6)
+	track.ZIndex = 36
+	track.Parent = button
 	local fill = Instance.new("Frame")
 	fill.BackgroundColor3 = UiTheme.COLORS.ACCENT_SUCCESS
 	fill.BorderSizePixel = 0
 	fill.Size = UDim2.fromScale(0, 1)
 	fill.ZIndex = 36
-	fill.Parent = button
-	Instance.new("UICorner", fill).CornerRadius = UDim.new(0, 14)
+	fill.Parent = track
+	Instance.new("UICorner", fill).CornerRadius = UDim.new(0, 3)
 
 	local price = WindowKit.label(button, "", 22, 0, 0)
 	price.Size = UDim2.new(1, -8, 1, 0)
