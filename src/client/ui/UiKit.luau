@@ -160,7 +160,13 @@ local MIRROR = {
 -- Knopf mit Bild, oder nil (dann zeichnet WindowKit). Die Schrift liegt als Kind-Beschriftung ueber dem Bild
 -- (im Sibling-Modus verdeckt ein Kind sonst den Text des Knopfes); button.Text bleibt die Wahrheit.
 -- haengt Bild, gespiegelte Beschriftung und Zustaende an einen vorhandenen TextButton
-local function _attachSkin(button: TextButton, kind: string, muted: boolean?, z: number): ()
+local function _attachSkin(
+	button: TextButton,
+	kind: string,
+	muted: boolean?,
+	z: number,
+	padText: boolean
+): ()
 	local skin = _newImage(button, "Knopf_" .. kind .. "_Normal") :: ImageLabel
 	skin.ZIndex = z
 	local label = Instance.new("TextLabel")
@@ -169,6 +175,15 @@ local function _attachSkin(button: TextButton, kind: string, muted: boolean?, z:
 	label.Size = UDim2.fromScale(1, 1)
 	label.ZIndex = z + 1
 	label.TextWrapped = true
+	-- Schrift haelt Abstand zum Rahmen des Bildes (mehrzeilige Texte liefen sonst ueber den Rand)
+	if padText then
+		local labelPad = Instance.new("UIPadding")
+		labelPad.PaddingLeft = UDim.new(0, 12)
+		labelPad.PaddingRight = UDim.new(0, 12)
+		labelPad.PaddingTop = UDim.new(0, 5)
+		labelPad.PaddingBottom = UDim.new(0, 7)
+		labelPad.Parent = label
+	end
 	label.Parent = button
 	local function sync(property: string): ()
 		(label :: any)[property] = (button :: any)[property]
@@ -265,7 +280,7 @@ function UiKit.skinButton(
 	button.TextStrokeTransparency = 0.2
 	button.ZIndex = 35
 	button.Parent = parent
-	_attachSkin(button, kind, muted, 35)
+	_attachSkin(button, kind, muted, 35, true)
 	UiTheme.addButtonJuice(button)
 	return button
 end
@@ -281,7 +296,7 @@ function UiKit.skinExisting(button: TextButton, kind: string): boolean
 			child:Destroy()
 		end
 	end
-	_attachSkin(button, kind, false, button.ZIndex + 1)
+	_attachSkin(button, kind, false, button.ZIndex + 1, false)
 	-- UIPadding (zum Beispiel fuer ein Symbol links) schiebt Kinder nach innen: das Bild gleicht das aus
 	local pad = button:FindFirstChildOfClass("UIPadding")
 	local skin = button:FindFirstChild("Skin")
