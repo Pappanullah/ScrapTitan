@@ -554,9 +554,32 @@ task.defer(function()
 			end
 		end
 	end
+	-- Fenster-Haut und Karten: jedes Fenster braucht sie sofort beim Oeffnen
+	for name, id in _images do
+		for _, prefix in
+			{
+				"UI_Rahmen_Titelband",
+				"UI_Rahmen_Schliessen",
+				"UI_Karte_ShopAngebot",
+				"UI_Rahmen_Toast",
+			}
+		do
+			if string.sub(name, 1, #prefix) == prefix then
+				table.insert(list, id)
+				break
+			end
+		end
+	end
+	local started = os.clock()
 	pcall(function()
 		game:GetService("ContentProvider"):PreloadAsync(list)
 	end)
+	-- Messwert fuer MESSUNG.md: Anzahl und Dauer des Vorladens
+	local player = game:GetService("Players").LocalPlayer
+	if player then
+		player:SetAttribute("UiPreloadCount", #list)
+		player:SetAttribute("UiPreloadMs", math.floor((os.clock() - started) * 1000))
+	end
 end)
 
 ShopIcons.setImageResolver(function(id: string): string?
