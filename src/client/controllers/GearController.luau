@@ -210,6 +210,7 @@ function GearController.init(): ()
 	pad.PaddingRight = UDim.new(0, 4)
 	pad.Parent = open
 	UiKit.skinExisting(open, "Pille")
+	UiTheme.revealAfterFirstTitan(open)
 	open.Activated:Connect(toggle)
 
 	UserInputService.InputBegan:Connect(function(input: InputObject, processed: boolean)

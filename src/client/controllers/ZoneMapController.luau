@@ -57,6 +57,7 @@ function ZoneMapController.init(): ()
 	pad.PaddingRight = UDim.new(0, 4)
 	pad.Parent = open
 	UiKit.skinExisting(open, "SekundaerCyan")
+	UiTheme.revealAfterFirstTitan(open)
 	open.Activated:Connect(function()
 		handle.toggle()
 	end)

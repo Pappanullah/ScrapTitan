@@ -668,6 +668,58 @@ end
 
 -- Ebene fuer Oeffnen-Knoepfe am Rand: unter dem Haupt-HUD, damit sie nie auf einem offenen
 -- Fenster liegen
+-- Neue Spieler sehen am Anfang weniger: der Knopf erscheint nach dem ersten besiegten Titan
+-- (leaderstats "Titans"). Fehlt die Zahl, erscheint er nach 12 Sekunden trotzdem.
+function UiTheme.revealAfterFirstTitan(button: GuiObject): ()
+	local player = game:GetService("Players").LocalPlayer
+	button.Visible = false
+	local done = false
+	local function show(): ()
+		done = true
+		button.Visible = true
+	end
+	local function watch(stat: Instance): ()
+		if not stat:IsA("IntValue") then
+			return
+		end
+		local function check(): ()
+			if not done and stat.Value > 0 then
+				show()
+			end
+		end
+		check()
+		stat:GetPropertyChangedSignal("Value"):Connect(check)
+	end
+	local function look(): ()
+		local board = player:FindFirstChild("leaderstats")
+		local stat = board and board:FindFirstChild("Titans")
+		if stat then
+			watch(stat)
+		end
+	end
+	look()
+	player.ChildAdded:Connect(function(child: Instance)
+		if child.Name == "leaderstats" then
+			child.ChildAdded:Connect(function(stat: Instance)
+				if stat.Name == "Titans" then
+					watch(stat)
+				end
+			end)
+			look()
+		end
+	end)
+	task.delay(12, function()
+		if
+			not done
+			and not (
+				player:FindFirstChild("leaderstats") and player.leaderstats:FindFirstChild("Titans")
+			)
+		then
+			show()
+		end
+	end)
+end
+
 function UiTheme.sideLayer(name: string): ScreenGui
 	local gui = Instance.new("ScreenGui")
 	gui.Name = name
