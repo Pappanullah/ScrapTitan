@@ -2132,7 +2132,10 @@ do
 			table.insert(problems, "ohne Kennung: " .. key)
 		end
 		local short = string.sub(key, 4)
-		short = string.gsub(short, "_%d%d_%d+x%d+$", "")
+		-- genau wie UiKit (_short): Groesse, dann _01 beziehungsweise _128 abschneiden
+		short = string.gsub(short, "_%d+x%d+$", "")
+		short = string.gsub(short, "_01$", "")
+		short = string.gsub(short, "_128$", "")
 		shortNames[short] = true
 	end
 	local used: { [string]: string } = {}
