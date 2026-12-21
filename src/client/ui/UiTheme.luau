@@ -743,6 +743,40 @@ function UiTheme.setShellSkinner(skinner: (
 	_shellSkinner = skinner
 end
 
+-- Am Handy schrumpft das Fenster (UIScale < 1): Schrift unter 14 Pixel auf dem Schirm wird
+-- angehoben, hoechstens um ein Drittel, damit nichts aus den Feldern laeuft.
+local function _screenScale(gui: Instance): number
+	local scale = 1
+	local node: Instance? = gui
+	while node and not node:IsA("PlayerGui") do
+		for _, child in node:GetChildren() do
+			if child:IsA("UIScale") then
+				scale *= (child :: UIScale).Scale
+			end
+		end
+		node = node.Parent
+	end
+	return scale
+end
+
+local function _enforceMinText(root: Instance, fallbackScale: number): ()
+	for _, d in root:GetDescendants() do
+		if (d:IsA("TextLabel") or d:IsA("TextButton")) and not d.TextScaled then
+			local base = d:GetAttribute("BaseTS")
+			if type(base) ~= "number" then
+				base = d.TextSize
+				d:SetAttribute("BaseTS", base)
+			end
+			local size = base :: number
+			local scale = if d:IsDescendantOf(game) then _screenScale(d) else fallbackScale
+			if size * scale < 14 then
+				size = math.min(math.ceil(14 / scale), math.ceil(size * 1.35))
+			end
+			d.TextSize = size
+		end
+	end
+end
+
 function UiTheme.createModalShell(
 	parent: Instance,
 	title: string,
@@ -920,10 +954,19 @@ function UiTheme.createModalShell(
 				)
 			then
 				-- ohne Huepfen: Fenster steht sofort
+				_enforceMinText(root, targetScale)
 				modalScale.Scale = targetScale
 				backdrop.BackgroundTransparency = 0.4
 				return
 			end
+			_enforceMinText(root, targetScale * (_screenScale(backdrop.Parent :: Instance)))
+			-- Inhalt, der erst nach dem Oeffnen entsteht (Listen, Preise), bekommt die Regel danach
+			task.delay(0.5, function()
+				if modalToken == myToken and backdrop.Visible then
+					-- echter Massstab auf dem Schirm (Fenster-Skalierung mal HUD-Skalierung)
+					_enforceMinText(root, _screenScale(root))
+				end
+			end)
 			modalScale.Scale = targetScale * 0.88
 			TweenService:Create(
 				backdrop,
