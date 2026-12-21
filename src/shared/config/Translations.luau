@@ -782,6 +782,10 @@ Translations.EXACT = {
 	["Dieb! Er hat ein Beutestueck geklaut. Hol es dir zurueck!"] = "Thief! He stole some loot. Get it back!",
 	["KARTE"] = "MAP",
 	["Tippe auf eine Insel."] = "Tap an island.",
+	["BOSS-RUSH GESCHAFFT!"] = "BOSS RUSH WON!",
+	["Die ganze Crew hat die Titanen besiegt."] = "The whole crew beat the titans.",
+	["Alle auf dem Server bekommen Season-XP."] = "Everyone on the server gets Season XP.",
+	["Super!"] = "Nice!",
 	["Schneide Teile vom Titan ab und verkaufe sie am Hafen."] = "Cut parts off the titan, then sell them at the dock.",
 	["Im Shop machst Du den Cutter stärker und den Rucksack größer."] = "Upgrade your cutter and bag in the shop.",
 	["Goldschrauben sind selten. Suche sie an hohen Titanen."] = "Gold screws are rare. Look for them on tall titans.",
@@ -1618,6 +1622,7 @@ Translations.PATTERNS = {
 		"K.O.! Your dock shield is down for %1s!",
 	},
 	{ "^Dock%-Farbe an: (.-)!$", "Dock colour on: %1!" },
+	{ "^Alle bekommen %+(%d+) Season%-XP%.$", "Everyone gets +%1 Season XP." },
 } :: { { string } }
 
 function Translations.toEnglish(text: string): string

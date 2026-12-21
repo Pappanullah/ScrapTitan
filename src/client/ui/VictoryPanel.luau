@@ -109,7 +109,7 @@ function VictoryPanel.show(): ()
 	title.BackgroundTransparency = 1
 	title.Font = Enum.Font.FredokaOne
 	title.TextScaled = true
-	title.Text = "BOSS RUSH WON!"
+	title.Text = "BOSS-RUSH GESCHAFFT!"
 	title.TextColor3 = UiTheme.COLORS.TEXT_MAIN
 	title.TextStrokeColor3 = Color3.fromRGB(20, 70, 24)
 	title.TextStrokeTransparency = 0.1
@@ -117,21 +117,21 @@ function VictoryPanel.show(): ()
 	title.Parent = panel
 
 	local top = 14 + bandH + 18
-	_label(panel, "The whole crew beat the titans.", if phone then 20 else 24, top, 34)
+	_label(panel, "Die ganze Crew hat die Titanen besiegt.", if phone then 20 else 24, top, 34)
 	local xpRaw = Workspace:GetAttribute("BossRushVictoryXp")
 	local xp = if type(xpRaw) == "number" then math.floor(xpRaw) else 0
 	local reward = if xp > 0
-		then string.format("Everyone gets +%d Season XP.", xp)
-		else "Everyone on the server gets Season XP."
+		then string.format("Alle bekommen +%d Season-XP.", xp)
+		else "Alle auf dem Server bekommen Season-XP."
 	_label(panel, reward, if phone then 18 else 20, top + 40, 30)
 
-	local ok = UiKit.skinButton(panel, "Nice!", "PrimaerGruen")
+	local ok = UiKit.skinButton(panel, "Super!", "PrimaerGruen")
 	local button: TextButton
 	if ok then
 		button = ok
 	else
 		button = Instance.new("TextButton")
-		button.Text = "Nice!"
+		button.Text = "Super!"
 		button.Font = Enum.Font.FredokaOne
 		button.TextSize = 22
 		button.TextColor3 = UiTheme.COLORS.TEXT_MAIN
