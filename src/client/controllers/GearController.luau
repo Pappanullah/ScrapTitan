@@ -17,6 +17,31 @@ local GearController = {}
 
 local COLORS = UiTheme.COLORS
 
+-- Bild je Ausruestungsteil (UiKit.icon, sonst gezeichnetes Ersatzsymbol)
+local PIECE_ICON: { [string]: string } = {
+	blade = "Saege",
+	pack = "RucksackStufe1",
+	boots = "Stiefel",
+	helmet = "Helm",
+	armor = "Weste",
+	charm = "Magnet",
+}
+
+-- Slot-Rahmen in Seltenheitsfarbe mit Teil-Symbol; wird bei jedem Stand neu gesetzt
+local function _setSlot(row: Frame, pieceId: string, level: number, size: number): ()
+	local old = row:FindFirstChild("SlotHolder")
+	if old then
+		old:Destroy()
+	end
+	local slot = UiKit.slot(row, if level > 0 then GearConfig.RARITY[level] else "Leer")
+	slot.Name = "SlotHolder"
+	slot.Size = UDim2.fromOffset(size, size)
+	slot.Position = UDim2.new(0, 6, 0.5, -size / 2)
+	local icon = UiKit.icon(slot, PIECE_ICON[pieceId] or "Hammer", "CutterPower", size - 14)
+	icon.AnchorPoint = Vector2.new(0.5, 0.5)
+	icon.Position = UDim2.fromScale(0.5, 0.5)
+end
+
 function GearController.init(): ()
 	local gui = Instance.new("ScreenGui")
 	gui.Name = "GearGui"
@@ -67,8 +92,8 @@ function GearController.init(): ()
 		WindowKit.outline(row)
 		local function text(y: number, color: Color3): TextLabel
 			local label = WindowKit.label(row, "", 16, 0, 0)
-			label.Position = UDim2.new(0, 10, y, 2)
-			label.Size = UDim2.new(1, -(UiTheme.phoneSize(230, 214) + 16), 0.5, -4)
+			label.Position = UDim2.new(0, rowH + 4, y, 2)
+			label.Size = UDim2.new(1, -(UiTheme.phoneSize(230, 214) + 16 + rowH), 0.5, -4)
 			label.TextXAlignment = Enum.TextXAlignment.Left
 			label.TextColor3 = color
 			label.TextScaled = true
@@ -112,6 +137,7 @@ function GearController.init(): ()
 				continue
 			end
 			local level = entry.level
+			_setSlot(row.title.Parent :: Frame, entry.id, level, rowH - 10)
 			local factor = if piece.perLevel < 1 then 100 else 1
 			local function effect(at: number): string
 				return string.format(piece.text, math.floor(piece.perLevel * at * factor + 0.5))
