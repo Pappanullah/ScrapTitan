@@ -790,6 +790,48 @@ local function _gild(model: Model): ()
 	end
 end
 
+-- Wer beim Einschlag unter oder im neuen Titan steht, wird nach aussen gesetzt.
+-- Sonst steckt die Figur im festen Titan und kommt erst mit dem Neustart wieder raus.
+local function _ejectFromTitan(model: Model, onlyInside: boolean): ()
+	local center, size = model:GetBoundingBox()
+	local reach = math.max(size.X, size.Z) / 2 + 6
+	local filter = RaycastParams.new()
+	filter.FilterType = Enum.RaycastFilterType.Exclude
+	local overlap = OverlapParams.new()
+	overlap.FilterType = Enum.RaycastFilterType.Include
+	overlap.FilterDescendantsInstances = { model }
+	for _, player in Players:GetPlayers() do
+		local character = player.Character
+		local root = character and character:FindFirstChild("HumanoidRootPart")
+		if root and root:IsA("BasePart") then
+			local flat = Vector3.new(
+				root.Position.X - center.Position.X,
+				0,
+				root.Position.Z - center.Position.Z
+			)
+			local stuck = false
+			if onlyInside then
+				stuck = #Workspace:GetPartBoundsInRadius(root.Position, 2.5, overlap) > 0
+			else
+				stuck = flat.Magnitude < reach and root.Position.Y < center.Position.Y + size.Y / 2
+			end
+			if stuck then
+				local dir = if flat.Magnitude > 0.1 then flat.Unit else Vector3.new(0, 0, 1)
+				local target = center.Position + dir * (reach + 4)
+				filter.FilterDescendantsInstances = { model, character :: Instance }
+				local hit = Workspace:Raycast(
+					Vector3.new(target.X, TitanConfig.PIT_CENTER.Y + 60, target.Z),
+					Vector3.new(0, -120, 0),
+					filter
+				)
+				local y = if hit then hit.Position.Y + 4 else TitanConfig.PIT_CENTER.Y + 6
+				root.AssemblyLinearVelocity = Vector3.zero
+				root.CFrame = CFrame.new(target.X, y, target.Z)
+			end
+		end
+	end
+end
+
 function TitanSpawnerService.spawnTitan(
 	forcedClassId: TitanConfig.TitanClassId?,
 	forcedGolden: boolean?
@@ -1412,6 +1454,18 @@ function TitanSpawnerService.spawnTitan(
 		end
 		if model.Parent then
 			model:PivotTo(endPivot)
+			_ejectFromTitan(model, false)
+			-- Nachzuegler: wer jetzt noch in einem Titan-Teil steckt
+			task.delay(0.6, function()
+				if model.Parent then
+					_ejectFromTitan(model, true)
+				end
+			end)
+			task.delay(1.8, function()
+				if model.Parent then
+					_ejectFromTitan(model, true)
+				end
+			end)
 			Remotes.get("TitanImpact"):FireAllClients({
 				position = origin,
 				titanName = classDef.displayName,

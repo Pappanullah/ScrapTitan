@@ -134,6 +134,7 @@ Neu erzeugen: `lune run tools/docs_zahlen_schreiben.luau`. Zahlen: `docs/ZAHLEN.
 - SeeThroughController (keine Notiz)
 - SettingsController (keine Notiz)
 - SignController (keine Notiz)
+- SpawnGuardController (keine Notiz)
 - [[SprintController]]
 - [[TitanRigAnimator]]
 - [[TutorialController]]
