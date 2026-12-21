@@ -546,9 +546,9 @@ _def("teleport", true, false, function(player, params)
 end)
 
 _def("titans_set", true, true, function(player, params)
-	local n = _num(params, "n", 0, 100)
+	local n = _num(params, "n", 0, 1000)
 	if not n then
-		return false, "Zahl von 0 bis 100"
+		return false, "Zahl von 0 bis 1000"
 	end
 	local session = PlayerDataService.ensureSession(player)
 	session.profile.titanCount = math.floor(n)
