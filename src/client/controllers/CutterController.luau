@@ -260,6 +260,17 @@ local function _updateCutVisibility(button: TextButton, hasTarget: boolean): ()
 	end
 end
 local _cutState: string? = nil
+
+-- Knopfbild toenen (das Bild ersetzt die Hintergrundfarbe): bereit weiss, wartend gedimmt, zu weit rot
+local function _tintCut(button: TextButton, state: string): ()
+	local skin = button:FindFirstChild("Skin")
+	if skin and skin:IsA("ImageLabel") then
+		skin.ImageColor3 = if state == "far"
+			then Color3.fromRGB(255, 120, 110)
+			elseif state == "idle" then Color3.fromRGB(190, 190, 200)
+			else Color3.new(1, 1, 1)
+	end
+end
 local _denyUntil = 0
 
 local function _findCutButton(): TextButton?
@@ -301,6 +312,7 @@ local function _updateCutButton(hasTarget: boolean, now: number): ()
 		return
 	end
 	_cutState = state
+	_tintCut(button, state)
 	if state == "far" then
 		button.Text = _farText()
 		button.BackgroundColor3 = UiTheme.COLORS.ACCENT_DANGER
@@ -325,6 +337,7 @@ local function _denyNoTarget(): ()
 	_cutState = nil
 	button.Text = _farText()
 	button.BackgroundColor3 = UiTheme.COLORS.ACCENT_DANGER
+	_tintCut(button, "far")
 	FeedbackController.playSfx("UI_CLICK")
 	local home = button.Position
 	for step = 1, 4 do

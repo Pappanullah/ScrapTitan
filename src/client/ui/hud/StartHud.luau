@@ -543,6 +543,20 @@ local function _buildMenus(screenGui: ScreenGui, openWindow: (string) -> ()): ()
 			padding.PaddingLeft = UDim.new(0, 34)
 			padding.Parent = cut
 		end
+		-- Knopfbild; die Farbe je Zustand setzt der CutterController als Toenung des Bildes
+		if UiKit.skinExisting(cut, "Pille") then
+			-- Symbol sitzt jetzt im Knopf (Polster links 34) und ueber dem Bild
+			local saw = cut:FindFirstChild("SawIcon")
+			if saw and saw:IsA("GuiObject") then
+				saw.Position = UDim2.new(0, -28, 0.5, 0)
+				saw.ZIndex = cut.ZIndex + 5
+				for _, part in saw:GetDescendants() do
+					if part:IsA("GuiObject") then
+						part.ZIndex = cut.ZIndex + 5
+					end
+				end
+			end
+		end
 	end
 end
 
