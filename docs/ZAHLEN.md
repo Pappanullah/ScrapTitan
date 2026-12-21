@@ -5,8 +5,8 @@ wenn diese Datei nicht mehr zum Code passt.
 
 | Was | Wert |
 |---|---|
-| Luau-Dateien in `src/` | 235 |
-| Zeilen in `src/` | 104827 |
+| Luau-Dateien in `src/` | 236 |
+| Zeilen in `src/` | 105022 |
 | Lune-Checks in `tests/run_all.luau` | 33 |
 | Remote-Namen | 93 |
 | 3D-Modelle (`FbxAssetIds`) | 188 |
@@ -16,8 +16,8 @@ wenn diese Datei nicht mehr zum Code passt.
 | Bereich | Dateien | Zeilen |
 |---|---|---|
 | `src/client/controllers` | 47 | 27655 |
-| `src/client/init` | 1 | 135 |
-| `src/client/ui` | 36 | 16521 |
+| `src/client/init` | 1 | 141 |
+| `src/client/ui` | 37 | 16710 |
 | `src/server/init` | 1 | 219 |
 | `src/server/services` | 84 | 43125 |
 | `src/server/world` | 23 | 6877 |
@@ -32,7 +32,7 @@ AchievementService, AdminTestService, AirshipDropService, AnalyticsService, ArtD
 AirshipController, AnimationController, AnnounceBanner, AudioEngineController, BazaarHubAnimator, BossBarController, BossCinematicController, CollectionController, CombatVfxController, CompanionController, CutFeelController, CutFeelV2, CutterController, CutterVfxController, DetachBurst, DevConsoleController, DockMarkerController, DoubleJumpController, DroneFollow, EmoteController, FeedbackController, FerrisRide, FtueGuideController, GadgetController, GearController, GoalArrows, GoldScrewController, HarbourLifeController, HoverboardController, LanguageController, LightingController, MagnetFlight, ParkourController, PetBotController, PlayFun, PlaytimeGiftHud, PopupQueue, SceneryController, SeeThroughController, SettingsController, SignController, SprintController, TitanRigAnimator, TutorialController, WildlifeController, WorldAnimatorController, ZoneMapController
 
 ## Fenster und Anzeigen (UI)
-ActionFeedHud, ChipStack, ComboBannerHud, ContextOfferHud, CustomizationModal, DailyRewardModal, DroneFusionModal, IndexModal, MainHud, MinimapHud, Overhaul72Hud, QuestAndCodesModal, SeasonPassModal, SettingsModal, ShopModal, SkillTreeModal, TradeModal, UiKit, UiKitDaten, UiTheme
+ActionFeedHud, ChipStack, ComboBannerHud, ContextOfferHud, CustomizationModal, DailyRewardModal, DroneFusionModal, IndexModal, LoadingCover, MainHud, MinimapHud, Overhaul72Hud, QuestAndCodesModal, SeasonPassModal, SettingsModal, ShopModal, SkillTreeModal, TradeModal, UiKit, UiKitDaten, UiTheme
 
 ## Fenster-Bausteine (`ui/hud`)
 BoostPage, DailyWindow, DevConsoleWindow, DroneWindow, IndexWindow, NextGoalPill, QuestWindow, SettingsWindow, ShopIcons, ShopWindow, SkillWindow, StartHud, StarterPackWindow, StyleWindow, WindowKit, ZoneMapWindow

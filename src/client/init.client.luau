@@ -28,6 +28,10 @@ end
 local ControllersFolder = script:WaitForChild("controllers")
 local UIFolder = script:WaitForChild("ui")
 
+-- Ladebildschirm so frueh wie moeglich, damit der Spieler nichts Halbfertiges sieht
+local LoadingCover = require(UIFolder:WaitForChild("LoadingCover"))
+LoadingCover.show()
+
 local LightingController = require(ControllersFolder:WaitForChild("LightingController"))
 local FeedbackController = require(ControllersFolder:WaitForChild("FeedbackController"))
 local CutterVfxController = require(ControllersFolder:WaitForChild("CutterVfxController"))
@@ -125,6 +129,8 @@ end, function()
 end, function(gadgetId: GadgetConfig.GadgetId)
 	GadgetController.useOrBuyGadget(gadgetId)
 end)
+
+LoadingCover.finish()
 
 print(
 	string.format(

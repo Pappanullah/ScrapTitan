@@ -149,6 +149,7 @@ Neu erzeugen: `lune run tools/docs_zahlen_schreiben.luau`. Zahlen: `docs/ZAHLEN.
 - [[DailyRewardModal]]
 - [[DroneFusionModal]]
 - [[IndexModal]]
+- LoadingCover (keine Notiz)
 - [[MainHud]]
 - [[MinimapHud]]
 - [[Overhaul72Hud]]
