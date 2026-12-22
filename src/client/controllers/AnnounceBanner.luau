@@ -13,6 +13,7 @@ local Remotes = require(Shared:WaitForChild("network"):WaitForChild("Remotes"))
 local FeedbackController = require(script.Parent:WaitForChild("FeedbackController"))
 local PopupQueue = require(script.Parent:WaitForChild("PopupQueue"))
 local UiKit = require(script.Parent.Parent:WaitForChild("ui"):WaitForChild("UiKit"))
+local UiTheme = require(script.Parent.Parent:WaitForChild("ui"):WaitForChild("UiTheme"))
 
 local AnnounceBanner = {}
 
@@ -41,7 +42,7 @@ local function _placeBelowPills(label: GuiObject): ()
 	local camera = workspace.CurrentCamera
 	-- am Handy schmaler, sonst liegt es auf dem Geld-Feld
 	local width = math.clamp(math.floor(camera.ViewportSize.X - 460), 207, 430)
-	label.Size = UDim2.fromOffset(width, 44)
+	label.Size = UDim2.fromOffset(width, if UiTheme.isSmallScreen() then 64 else 44)
 	label.Position = UDim2.new(0.5, 0, 0, 56)
 	if not main then
 		return
@@ -73,6 +74,7 @@ function AnnounceBanner.init(): ()
 	gui.Name = "AnnounceBannerGui"
 	gui.ResetOnSpawn = false
 	gui.DisplayOrder = -1
+	gui.IgnoreGuiInset = true
 
 	-- Huelle (Bild oder gezeichnet) und Schrift als Kind: im Sibling-Modus verdeckt ein Bild-Kind sonst die Schrift
 	local label = Instance.new("Frame")
@@ -98,7 +100,10 @@ function AnnounceBanner.init(): ()
 	text.Size = UDim2.fromScale(1, 1)
 	text.ZIndex = 40
 	text.Font = Enum.Font.FredokaOne
-	text.TextScaled = true
+	-- Handy: feste, grosse Schrift in zwei Zeilen (skaliert schrumpfte sie auf 5 px)
+	text.TextScaled = not UiTheme.isSmallScreen()
+	text.TextSize = 22
+	text.TextWrapped = true
 	text.Text = ""
 	text.Parent = label
 
