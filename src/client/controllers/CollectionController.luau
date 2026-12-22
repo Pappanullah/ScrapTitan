@@ -35,6 +35,18 @@ type State = {
 local MATERIAL_NAMES: { [string]: string } =
 	{ gear = "Zahnrad", sand = "Sand", moor = "Moor", boss = "Splitter" }
 
+-- Begleiter -> Roboterkopf (Icon_15_Begleiter1..8), nach Farbe des Begleiters gewaehlt
+local PET_ICON: { [string]: string } = {
+	Zahni = "Begleiter3",
+	Packo = "Begleiter8",
+	Flitz = "Begleiter1",
+	Schnippi = "Begleiter5",
+	Herzi = "Begleiter4",
+	Jaeger = "Begleiter2",
+	Schildi = "Begleiter7",
+	Goldi = "Begleiter6",
+}
+
 local function _list(parent: Instance): ScrollingFrame
 	local list = Instance.new("ScrollingFrame")
 	list.Position = UDim2.fromOffset(0, 58)
@@ -115,6 +127,18 @@ function CollectionController.init(): ()
 	local width = UiTheme.phoneSize(150, 118)
 	for index, def in PetConfig.LIST do
 		local row, title, detail = _row(petList, index, rowH, width * 2 + 8)
+		local iconName = PET_ICON[def.id]
+		if iconName and UiKit.image("Icon_" .. iconName) then
+			local size = rowH - 12
+			local icon = UiKit.icon(row, iconName, "CutterPower", size)
+			icon.AnchorPoint = Vector2.new(0, 0.5)
+			icon.Position = UDim2.new(0, 6, 0.5, 0)
+			for _, label in { title, detail } do
+				label.Position =
+					UDim2.new(0, size + 14, label.Position.Y.Scale, label.Position.Y.Offset)
+				label.Size = UDim2.new(1, -(width * 2 + 8 + 24 + size + 4), 0.5, -4)
+			end
+		end
 		local function action(x: number, name: string): TextButton
 			local button = WindowKit.button(row, "", COLORS.ACCENT_SUCCESS)
 			button.Name = name .. "_" .. def.id

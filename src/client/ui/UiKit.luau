@@ -200,8 +200,27 @@ local function _attachSkin(
 		limit:Clone().Parent = label
 	end
 
+	-- Das Gesperrt-Bild hat links ein Schloss: die Schrift rueckt daneben, sonst liegt sie darauf
+	local lockPad = label:FindFirstChildOfClass("UIPadding")
+	if not lockPad then
+		lockPad = Instance.new("UIPadding")
+		lockPad.Parent = label
+	end
+	local basePadLeft = (lockPad :: UIPadding).PaddingLeft
+	local roundKind = kind == "Rund"
+		or kind == "Plus"
+		or kind == "Minus"
+		or kind == "PfeilLinks"
+		or kind == "PfeilRechts"
+	local function setLockPad(locked: boolean): ()
+		(lockPad :: UIPadding).PaddingLeft = if locked and not roundKind
+			then UDim.new(0.2, basePadLeft.Offset)
+			else basePadLeft
+	end
+
 	local isMuted = muted == true
 	local function show(state: string): ()
+		setLockPad(state == "Gesperrt")
 		-- fehlender Zustand: beim Normal bleiben (kein Loch)
 		local current = button:GetAttribute("SkinKind")
 		local art = if typeof(current) == "string" then current else kind
