@@ -1,0 +1,90 @@
+START HIER (so einfach wie moeglich)
+====================================
+
+1. Oeffne im Browser  gemini.google.com  (Du bist mit Deinem Google-Konto angemeldet).
+2. Klicke links oben auf 'Neuer Chat'. Waehle bei der Eingabe 'Bild erstellen' (oder 'Create image'),
+   falls es angeboten wird. Nimm das beste Modell (Nano Banana Pro, wenn da).
+3. Oeffne die Datei mit A01 am Anfang (Doppelklick, geht mit Editor).
+4. Tastatur: Strg+A (alles markieren), dann Strg+C (kopieren).
+5. Gehe zu Gemini, klicke in das Eingabefeld, Strg+V (einfuegen), ENTER.
+6. Warte, bis das Bild da ist. Rechtsklick auf das Bild > 'Bild speichern unter'.
+7. Speichere es in den Ordner  docs\ui-neubau\04_ergebnisse\roh\musterspiel
+   und gib ihm GENAU den Namen, der hinter 'speichern_als_' im Dateinamen steht (mit .png am Ende).
+8. Wiederhole mit A02, A03 ... Mache bei JEDEM Bild einen NEUEN Chat (Neuer Chat), sonst vermischt Gemini die Bilder.
+9. Wenn Du keine Lust mehr hast: Schreib mir 'Bilder sind fertig'. Es muessen NICHT alle sein.
+   A-Dateien zuerst (die 20 wichtigsten), B-Dateien nur wenn Du Zeit hast.
+
+Wenn das Bild schlecht ist: im selben Chat auf Deutsch sagen, was falsch ist (zum Beispiel
+'Der Text ist falsch geschrieben, bitte genau SCRAP TITAN') und neu erzeugen lassen. Nicht mehr als 2 Versuche.
+
+LISTE (hake selbst ab):
+[ ] A01_Paket028_speichern_als_REF_UI_028_HUD_Ruhe_KleinHandy_EN.txt   ->   Bild speichern als  REF_UI_028_HUD_Ruhe_KleinHandy_EN.png
+[ ] A02_Paket018_speichern_als_REF_UI_018_Erste5min_01_Ankunft_EN.txt   ->   Bild speichern als  REF_UI_018_Erste5min_01_Ankunft_EN.png
+[ ] A03_Paket019_speichern_als_REF_UI_019_Erste5min_02_Titanfall_EN.txt   ->   Bild speichern als  REF_UI_019_Erste5min_02_Titanfall_EN.png
+[ ] A04_Paket020_speichern_als_REF_UI_020_Erste5min_03_ErsterSchnitt_EN.txt   ->   Bild speichern als  REF_UI_020_Erste5min_03_ErsterSchnitt_EN.png
+[ ] A05_Paket021_speichern_als_REF_UI_021_Erste5min_04_Beute_EN.txt   ->   Bild speichern als  REF_UI_021_Erste5min_04_Beute_EN.png
+[ ] A06_Paket023_speichern_als_REF_UI_023_Erste5min_06_Verkaufen_EN.txt   ->   Bild speichern als  REF_UI_023_Erste5min_06_Verkaufen_EN.png
+[ ] A07_Paket024_speichern_als_REF_UI_024_Erste5min_07_SchnellKauf_EN.txt   ->   Bild speichern als  REF_UI_024_Erste5min_07_SchnellKauf_EN.png
+[ ] A08_Paket026_speichern_als_REF_UI_026_Erste5min_09_LevelUp_EN.txt   ->   Bild speichern als  REF_UI_026_Erste5min_09_LevelUp_EN.png
+[ ] A09_Paket027_speichern_als_REF_UI_027_Erste5min_10_Blechflitzer_EN.txt   ->   Bild speichern als  REF_UI_027_Erste5min_10_Blechflitzer_EN.png
+[ ] A10_Paket025_speichern_als_REF_UI_025_Erste5min_08_Werkstatt_EN.txt   ->   Bild speichern als  REF_UI_025_Erste5min_08_Werkstatt_EN.png
+[ ] A11_Paket014_speichern_als_REF_CHAR_014_Figur_Neutral_3Ansichten.txt   ->   Bild speichern als  REF_CHAR_014_Figur_Neutral_3Ansichten.png
+[ ] A12_Paket015_speichern_als_REF_CHAR_015_Figur_Maennlich.txt   ->   Bild speichern als  REF_CHAR_015_Figur_Maennlich.png
+[ ] A13_Paket016_speichern_als_REF_CHAR_016_Figur_Weiblich.txt   ->   Bild speichern als  REF_CHAR_016_Figur_Weiblich.png
+[ ] A14_Paket017_speichern_als_REF_ITEM_017_Startausruestung_Stufe1.txt   ->   Bild speichern als  REF_ITEM_017_Startausruestung_Stufe1.png
+[ ] A15_Paket001_speichern_als_REF_ART_001_KeyArt_Titanfall.txt   ->   Bild speichern als  REF_ART_001_KeyArt_Titanfall.png
+[ ] A16_Paket002_speichern_als_REF_ART_002_Logo_Haupt.txt   ->   Bild speichern als  REF_ART_002_Logo_Haupt.png
+[ ] A17_Paket004_speichern_als_REF_ART_004_AppIcon.txt   ->   Bild speichern als  REF_ART_004_AppIcon.png
+[ ] A18_Paket006_speichern_als_REF_UI_006_Hauptmenue_Handy_EN.txt   ->   Bild speichern als  REF_UI_006_Hauptmenue_Handy_EN.png
+[ ] A19_Paket008_speichern_als_REF_UI_008_Karte_Fenster_Handy_EN.txt   ->   Bild speichern als  REF_UI_008_Karte_Fenster_Handy_EN.png
+[ ] A20_Paket030_speichern_als_REF_UI_030_Ladebild_Schrottinsel_EN.txt   ->   Bild speichern als  REF_UI_030_Ladebild_Schrottinsel_EN.png
+[ ] B003_Paket003_speichern_als_REF_ART_003_Logo_Varianten.txt   ->   Bild speichern als  REF_ART_003_Logo_Varianten.png
+[ ] B005_Paket005_speichern_als_REF_ART_005_Thumbnail_Action.txt   ->   Bild speichern als  REF_ART_005_Thumbnail_Action.png
+[ ] B007_Paket007_speichern_als_REF_ART_007_Weltkarte_Luft.txt   ->   Bild speichern als  REF_ART_007_Weltkarte_Luft.png
+[ ] B009_Paket009_speichern_als_REF_ART_009_Schrottinsel_Tag.txt   ->   Bild speichern als  REF_ART_009_Schrottinsel_Tag.png
+[ ] B010_Paket010_speichern_als_REF_ART_010_Schrottinsel_Abend.txt   ->   Bild speichern als  REF_ART_010_Schrottinsel_Abend.png
+[ ] B011_Paket011_speichern_als_REF_ART_011_Schrottinsel_Nacht.txt   ->   Bild speichern als  REF_ART_011_Schrottinsel_Nacht.png
+[ ] B012_Paket012_speichern_als_REF_ART_012_Schrottinsel_Wetter.txt   ->   Bild speichern als  REF_ART_012_Schrottinsel_Wetter.png
+[ ] B013_Paket013_speichern_als_REF_ART_013_Spawn_Dock_Nah.txt   ->   Bild speichern als  REF_ART_013_Spawn_Dock_Nah.png
+[ ] B022_Paket022_speichern_als_REF_UI_022_Erste5min_05_RucksackVoll_EN.txt   ->   Bild speichern als  REF_UI_022_Erste5min_05_RucksackVoll_EN.png
+[ ] B029_Paket029_speichern_als_REF_UI_029_HUD_Ruhe_Tablet_PC_EN.txt   ->   Bild speichern als  REF_UI_029_HUD_Ruhe_Tablet_PC_EN.png
+[ ] B031_Paket031_speichern_als_REF_ART_031_Hafen_Tag.txt   ->   Bild speichern als  REF_ART_031_Hafen_Tag.png
+[ ] B032_Paket032_speichern_als_REF_ART_032_Giesserei_Tag.txt   ->   Bild speichern als  REF_ART_032_Giesserei_Tag.png
+[ ] B033_Paket033_speichern_als_REF_ART_033_MagmaSchmiede_Tag.txt   ->   Bild speichern als  REF_ART_033_MagmaSchmiede_Tag.png
+[ ] B034_Paket034_speichern_als_REF_ART_034_Eisfabrik_Tag.txt   ->   Bild speichern als  REF_ART_034_Eisfabrik_Tag.png
+[ ] B035_Paket035_speichern_als_REF_ART_035_Himmel_Tag.txt   ->   Bild speichern als  REF_ART_035_Himmel_Tag.png
+[ ] B036_Paket036_speichern_als_REF_ART_036_AbgrundWrack_Tag.txt   ->   Bild speichern als  REF_ART_036_AbgrundWrack_Tag.png
+[ ] B037_Paket037_speichern_als_REF_ART_037_SaeureMoor_Tag.txt   ->   Bild speichern als  REF_ART_037_SaeureMoor_Tag.png
+[ ] B038_Paket038_speichern_als_REF_ART_038_NeonSpielplatz_Tag.txt   ->   Bild speichern als  REF_ART_038_NeonSpielplatz_Tag.png
+[ ] B039_Paket039_speichern_als_REF_ART_039_ZahnradWueste_Tag.txt   ->   Bild speichern als  REF_ART_039_ZahnradWueste_Tag.png
+[ ] B040_Paket040_speichern_als_REF_ART_040_Reaktorkern.txt   ->   Bild speichern als  REF_ART_040_Reaktorkern.png
+[ ] B041_Paket041_speichern_als_REF_ART_041_Hafen_Abend.txt   ->   Bild speichern als  REF_ART_041_Hafen_Abend.png
+[ ] B042_Paket042_speichern_als_REF_ART_042_Wetter_Gebiete.txt   ->   Bild speichern als  REF_ART_042_Wetter_Gebiete.png
+[ ] B043_Paket043_speichern_als_REF_ART_043_Eisfabrik_Abend.txt   ->   Bild speichern als  REF_ART_043_Eisfabrik_Abend.png
+[ ] B044_Paket044_speichern_als_REF_ART_044_NeonSpielplatz_Nacht.txt   ->   Bild speichern als  REF_ART_044_NeonSpielplatz_Nacht.png
+[ ] B045_Paket045_speichern_als_REF_ART_045_Himmel_Sonnenaufgang.txt   ->   Bild speichern als  REF_ART_045_Himmel_Sonnenaufgang.png
+[ ] B046_Paket046_speichern_als_REF_ART_046_Gebiete_Kontaktbogen.txt   ->   Bild speichern als  REF_ART_046_Gebiete_Kontaktbogen.png
+[ ] B047_Paket047_speichern_als_REF_UI_047_Ladebilder_Gebiete_EN.txt   ->   Bild speichern als  REF_UI_047_Ladebilder_Gebiete_EN.png
+[ ] B048_Paket048_speichern_als_REF_ART_048_Inselmodule.txt   ->   Bild speichern als  REF_ART_048_Inselmodule.png
+[ ] B049_Paket049_speichern_als_REF_ART_049_Bruecken_Rutschen.txt   ->   Bild speichern als  REF_ART_049_Bruecken_Rutschen.png
+[ ] B050_Paket050_speichern_als_REF_ART_050_Kraene.txt   ->   Bild speichern als  REF_ART_050_Kraene.png
+[ ] B051_Paket051_speichern_als_REF_ART_051_Schiffe.txt   ->   Bild speichern als  REF_ART_051_Schiffe.png
+[ ] B052_Paket052_speichern_als_REF_ART_052_Luftschiffe.txt   ->   Bild speichern als  REF_ART_052_Luftschiffe.png
+[ ] B053_Paket053_speichern_als_REF_ART_053_Werkstatt_Gebaeude.txt   ->   Bild speichern als  REF_ART_053_Werkstatt_Gebaeude.png
+[ ] B054_Paket054_speichern_als_REF_ART_054_Bauten_Blatt.txt   ->   Bild speichern als  REF_ART_054_Bauten_Blatt.png
+[ ] B055_Paket055_speichern_als_REF_ART_055_Haendler.txt   ->   Bild speichern als  REF_ART_055_Haendler.png
+[ ] B056_Paket056_speichern_als_REF_ART_056_Spawn_Plattformen.txt   ->   Bild speichern als  REF_ART_056_Spawn_Plattformen.png
+[ ] B057_Paket057_speichern_als_REF_ART_057_Pflanzen.txt   ->   Bild speichern als  REF_ART_057_Pflanzen.png
+[ ] B058_Paket058_speichern_als_REF_ART_058_Felsen_Kristalle.txt   ->   Bild speichern als  REF_ART_058_Felsen_Kristalle.png
+[ ] B059_Paket059_speichern_als_REF_ART_059_Zaeune_Schilder.txt   ->   Bild speichern als  REF_ART_059_Zaeune_Schilder.png
+[ ] B060_Paket060_speichern_als_REF_ART_060_Schrott_Deko.txt   ->   Bild speichern als  REF_ART_060_Schrott_Deko.png
+[ ] B061_Paket061_speichern_als_REF_ART_061_Riesenrad_Windrad.txt   ->   Bild speichern als  REF_ART_061_Riesenrad_Windrad.png
+[ ] B062_Paket062_speichern_als_REF_UI_062_Teamziel_Tafel_EN.txt   ->   Bild speichern als  REF_UI_062_Teamziel_Tafel_EN.png
+[ ] B063_Paket063_speichern_als_REF_ART_063_Rampe_Springfeder.txt   ->   Bild speichern als  REF_ART_063_Rampe_Springfeder.png
+[ ] B064_Paket064_speichern_als_REF_ART_064_Portale.txt   ->   Bild speichern als  REF_ART_064_Portale.png
+[ ] B065_Paket065_speichern_als_REF_ART_065_Geheime_Orte.txt   ->   Bild speichern als  REF_ART_065_Geheime_Orte.png
+[ ] B066_Paket066_speichern_als_REF_UI_066_Gebietsschilder_EN.txt   ->   Bild speichern als  REF_UI_066_Gebietsschilder_EN.png
+[ ] B067_Paket067_speichern_als_REF_UI_067_Pfeile_Wegweiser.txt   ->   Bild speichern als  REF_UI_067_Pfeile_Wegweiser.png
+[ ] B068_Paket068_speichern_als_REF_ART_068_Bodenmaterialien.txt   ->   Bild speichern als  REF_ART_068_Bodenmaterialien.png
+[ ] B069_Paket069_speichern_als_REF_ART_069_Himmel_Blatt.txt   ->   Bild speichern als  REF_ART_069_Himmel_Blatt.png
+[ ] B070_Paket070_speichern_als_REF_ART_070_Welt_Kontaktbogen.txt   ->   Bild speichern als  REF_ART_070_Welt_Kontaktbogen.png
