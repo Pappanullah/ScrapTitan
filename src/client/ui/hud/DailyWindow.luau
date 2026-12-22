@@ -12,8 +12,12 @@ local ui = script.Parent.Parent
 local UiTheme = require(ui:WaitForChild("UiTheme"))
 local WindowKit = require(script.Parent:WaitForChild("WindowKit"))
 local ShopIcons = require(script.Parent:WaitForChild("ShopIcons"))
+local UiKit = require(script.Parent.Parent:WaitForChild("UiKit"))
 
 local DailyWindow = {}
+
+-- Tag -> Truhenstufe (Icon_17_TruheStufeNgeschlossen/offen); Tag 7 bringt den Kern
+local CHEST_TIER = { 1, 1, 2, 2, 3, 4, 5 }
 
 local function _reward(def: DailyRewardConfig.DailyRewardDef): string
 	if def.kind == "Cash" then
@@ -54,19 +58,34 @@ function DailyWindow.create(parent: Instance)
 			then "GiftCore"
 			elseif def.amount >= 600 then "GiftCoins"
 			else "GiftCoin"
-		ShopIcons.draw(card, icon, 22)
+		local tier = CHEST_TIER[day] or 1
+		local chest: GuiObject? = nil
+		if UiKit.image("Icon_17_TruheStufe" .. tier .. "geschlossen") then
+			chest = UiKit.icon(card, "17_TruheStufe" .. tier .. "geschlossen", icon, 42)
+		end
+		if chest then
+			chest.Name = "Chest"
+			chest.Position = UDim2.new(0.5, -21, 0, 20)
+		else
+			ShopIcons.draw(card, icon, 22)
+		end
 		local picture = card:FindFirstChild("Icon")
 		if picture then
 			local shrink = Instance.new("UIScale")
 			shrink.Scale = 0.8
 			shrink.Parent = picture
 		end
-		local reward = WindowKit.label(card, "", 22, 54, 22)
+		local reward = WindowKit.label(card, "", 22, 62, 22)
 		reward.TextStrokeTransparency = 0.2
+		local stateLabel = WindowKit.label(card, "", 15, 82, 18)
+		stateLabel.TextStrokeTransparency = 0
+		stateLabel.TextStrokeColor3 = UiTheme.COLORS.OUTLINE
 		cards[day] = {
 			card = card,
+			tier = tier,
+			chestTaken = false,
 			reward = reward,
-			state = WindowKit.label(card, "", 15, 75, 18),
+			state = stateLabel,
 		}
 	end
 
@@ -99,10 +118,24 @@ function DailyWindow.create(parent: Instance)
 				elseif core then "bringt Geld!"
 				else ""
 			-- "OK" gross an die Stelle der Muenze, damit man Geholtes sofort sieht
-			entry.state.TextSize = if taken then 30 else 18
+			local hasChest = entry.card:FindFirstChild("Chest") ~= nil
+			if hasChest and entry.chestTaken ~= taken then
+				entry.chestTaken = taken
+				local old = entry.card:FindFirstChild("Chest")
+				if old then
+					old:Destroy()
+				end
+				local variant = if taken then "offen" else "geschlossen"
+				local chest =
+					UiKit.icon(entry.card, "17_TruheStufe" .. entry.tier .. variant, "GiftCoin", 42)
+				chest.Name = "Chest"
+				chest.Position = UDim2.new(0.5, -21, 0, 20)
+			end
+			local big = taken and not hasChest
+			entry.state.TextSize = if big then 30 else 18
 			entry.state.Position =
-				UDim2.new(entry.state.Position.X, UDim.new(0, if taken then 26 else 73))
-			entry.state.Size = UDim2.new(entry.state.Size.X, UDim.new(0, if taken then 34 else 22))
+				UDim2.new(entry.state.Position.X, UDim.new(0, if big then 26 else 82))
+			entry.state.Size = UDim2.new(entry.state.Size.X, UDim.new(0, if big then 34 else 22))
 			local picture = entry.card:FindFirstChild("Icon") :: Frame?
 			if picture then
 				picture.Visible = not taken
