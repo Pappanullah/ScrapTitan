@@ -246,4 +246,5 @@ LISTE (hake selbst ab):
 [ ] B226_Paket226_speichern_als_REF_ART_226_Licht_Tageszeiten.txt   ->   Bild speichern als  REF_ART_226_Licht_Tageszeiten.png
 [ ] B227_Paket227_speichern_als_REF_UI_227_Emote_Rad_EN.txt   ->   Bild speichern als  REF_UI_227_Emote_Rad_EN.png
 [ ] B228_Paket228_speichern_als_REF_UI_228_LowEffekt_Vergleich_EN.txt   ->   Bild speichern als  REF_UI_228_LowEffekt_Vergleich_EN.png
-[ ] B229_Paket229_speichern_als_REF_VFX_229_Kontaktbogen.txt   ->   Bild speichern als  REF_VFX_229_Kontaktbogen.png
+[ ] B229_Paket229_speichern_als_REF_UI_229_Fotomodus_EN.txt   ->   Bild speichern als  REF_UI_229_Fotomodus_EN.png
+[ ] B230_Paket230_speichern_als_REF_VFX_230_Kontaktbogen.txt   ->   Bild speichern als  REF_VFX_230_Kontaktbogen.png

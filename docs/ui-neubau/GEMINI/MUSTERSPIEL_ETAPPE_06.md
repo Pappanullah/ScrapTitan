@@ -398,8 +398,18 @@ Side-by-side comparison, 16:9, 3840x2160, the same boss fight scene twice: left 
 - **Varianten:** DE ("Normale Effekte", "Weniger Effekte", "Bewegung reduzieren", "Schadenszahlen ausblenden").
 - **Oft falsch:** Gleiche Bilder links und rechts. **Nachbessern:** "Make the right side clearly simpler."
 
-## 229 Kontaktbogen Etappe 6
-- **Datei:** `REF_VFX_229_Kontaktbogen.png`
+## 229 Foto-Modus
+- **Datei:** `REF_UI_229_Fotomodus_EN.png`
+- **Prompt:**
+```
+Mobile game screenshot, landscape 19.5:9, 2532x1170, photo mode: all normal HUD hidden, a clean thin white frame with rounded corners around the screen, the hero posing with a robot pet in front of the Ferris wheel at golden hour. At the right a vertical column of four large round painted buttons (at least 64 pixels): a camera shutter, a sun-and-sliders filter button, a frame style button, a close button. At the bottom a slider labeled "Zoom" and a toggle "Hide name". A small toast after taking a photo: "Photo saved". Painted icons only, thick outlines, light from the upper left, saturated.
+```
+- **Zusatz-Negativ:** emoji, glyph symbols.
+- **Varianten:** DE ("Zoom", "Name ausblenden", "Foto gespeichert"), Tablet.
+- **Oft falsch:** Zu viele Knoepfe. **Nachbessern:** "Only four buttons on the right and one slider."
+
+## 230 Kontaktbogen Etappe 6
+- **Datei:** `REF_VFX_230_Kontaktbogen.png`
 - **Prompt:**
 ```
 Contact sheet, 16:9, 3840x2160, a 7 by 4 grid of thumbnails summarizing VFX sheets, storyboards, sound cards, camera views, shake levels, light moods, emote wheel and low-effects comparison of a toy-like game, same chunky cheerful style, thick navy outlines, upper-left light, saturated, tiny bold labels in plain English words.
@@ -412,7 +422,7 @@ Contact sheet, 16:9, 3840x2160, a 7 by 4 grid of thumbnails summarizing VFX shee
 ---
 
 # Fertig in Etappe 6
-Nummern **191 bis 230** (40 Pakete): 16 Effekt-Blaetter (191 bis 206), 9 Storyboards (207 bis 215), 8 Ton-Karten (216 bis 223), Kamera, Wackeln, Licht, Emote-Rad, Low-Effekt-Vergleich (224 bis 229), Kontaktbogen (230).
+Nummern **191 bis 230** (40 Pakete): 16 Effekt-Blaetter (191 bis 206), 9 Storyboards (207 bis 215), 8 Ton-Karten (216 bis 223), Kamera, Wackeln, Licht, Emote-Rad, Low-Effekt-Vergleich, Foto-Modus (224 bis 229), Kontaktbogen (230).
 
 # Selbstkritik zur Etappe
 - **Am schwaechsten:** Die Ton-Karten als Bilder sind nur Merkzettel. Gemini zeichnet Text auf Infografiken oft unleserlich. Der wichtige Inhalt (Tonart, Tempo, Geraeusche) steht im Prompt selbst und in den Tonkarten-Tabellen der Etappen 1 bis 5, nicht nur im Bild.
