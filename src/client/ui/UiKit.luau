@@ -213,9 +213,10 @@ local function _attachSkin(
 		or kind == "PfeilLinks"
 		or kind == "PfeilRechts"
 	local function setLockPad(locked: boolean): ()
-		(lockPad :: UIPadding).PaddingLeft = if locked and not roundKind
-			then UDim.new(0.2, basePadLeft.Offset)
-			else basePadLeft
+		-- mehrzeilige Texte brauchen die volle Breite, sonst fehlt die letzte Zeile
+		local pad = locked and not roundKind and string.find(button.Text, "\n") == nil
+		local target = if pad then UDim.new(0.14, basePadLeft.Offset) else basePadLeft;
+		(lockPad :: UIPadding).PaddingLeft = target
 	end
 
 	local isMuted = muted == true
@@ -229,8 +230,27 @@ local function _attachSkin(
 		end
 	end
 	local hovering, pressing = false, false
+	local flatApplied = false
 	local function refresh(): ()
-		if not button.Interactable or isMuted then
+		-- Schloss nur bei echter Sperre; "noch nicht bezahlbar" bleibt ein grauer, normaler Knopf
+		-- Schloss nur bei echter Sperre; "noch nicht bezahlbar" wird ein flacher, dunkler Knopf ohne Bild
+		local flat = isMuted and button.Interactable
+		if flat then
+			skin.Visible = false
+			button.BackgroundTransparency = 0
+			if not button:FindFirstChild("FlatCorner") then
+				local corner = Instance.new("UICorner")
+				corner.Name = "FlatCorner"
+				corner.CornerRadius = UDim.new(0, 10)
+				corner.Parent = button
+			end
+			flatApplied = true
+		elseif flatApplied then
+			flatApplied = false
+			skin.Visible = true
+			button.BackgroundTransparency = 1
+		end
+		if not button.Interactable then
 			show("Gesperrt")
 		elseif pressing then
 			show("Gedrueckt")

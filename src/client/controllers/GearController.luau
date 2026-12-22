@@ -66,6 +66,49 @@ function GearController.init(): ()
 	stockLimit.MaxTextSize = UiTheme.phoneSize(20, 17)
 	stockLimit.Parent = stock
 
+	-- Vorrat als Bild und Zahl je Material; ohne Bilder bleibt der Text
+	local MATERIAL_ICON: { [string]: string } = {
+		gear = "ZahnradRessource",
+		sand = "SandMaterial",
+		moor = "MoorMaterial",
+		boss = "BossSplitter",
+	}
+	local chipCounts: { [string]: TextLabel } = {}
+	local useChips = UiKit.image("Icon_14_ZahnradRessource") ~= nil
+	if useChips then
+		local chips = Instance.new("Frame")
+		chips.Name = "Vorrat"
+		chips.BackgroundTransparency = 1
+		chips.Size = UDim2.new(1, 0, 0, stockH)
+		chips.ZIndex = 34
+		chips.Parent = body
+		local chipLayout = Instance.new("UIListLayout")
+		chipLayout.FillDirection = Enum.FillDirection.Horizontal
+		chipLayout.SortOrder = Enum.SortOrder.LayoutOrder
+		chipLayout.HorizontalAlignment = Enum.HorizontalAlignment.Center
+		chipLayout.VerticalAlignment = Enum.VerticalAlignment.Center
+		chipLayout.Padding = UDim.new(0, UiTheme.phoneSize(22, 10))
+		chipLayout.Parent = chips
+		for order, material in GearConfig.MATERIALS do
+			local chip = Instance.new("Frame")
+			chip.Name = material.id
+			chip.LayoutOrder = order
+			chip.BackgroundTransparency = 1
+			chip.Size = UDim2.fromOffset(UiTheme.phoneSize(110, 82), stockH)
+			chip.Parent = chips
+			local icon =
+				UiKit.icon(chip, MATERIAL_ICON[material.id] or "Muenze", "CutterPower", stockH - 2)
+			icon.AnchorPoint = Vector2.new(0, 0.5)
+			icon.Position = UDim2.fromScale(0, 0.5)
+			local count = WindowKit.label(chip, "0", UiTheme.phoneSize(22, 18), 0, stockH)
+			count.Position = UDim2.fromOffset(stockH + 2, 0)
+			count.Size = UDim2.new(1, -(stockH + 2), 1, 0)
+			count.TextXAlignment = Enum.TextXAlignment.Left
+			count.TextColor3 = material.color
+			chipCounts[material.id] = count
+		end
+	end
+
 	local list = Instance.new("ScrollingFrame")
 	list.Position = UDim2.fromOffset(0, stockH + 4)
 	list.Size = UDim2.new(1, 0, 1, -(stockH + 4))
@@ -129,7 +172,17 @@ function GearController.init(): ()
 		if payload.setBonus > 0 then
 			table.insert(parts, string.format("Set-Bonus: +%d%% Geld", payload.setBonus * 100))
 		end
-		stock.Text = table.concat(parts, "   ")
+		if useChips then
+			for id, label in chipCounts do
+				label.Text = tostring(have[id] or 0)
+			end
+			stock.Text = if payload.setBonus > 0
+				then string.format("Set-Bonus: +%d%% Geld", payload.setBonus * 100)
+				else ""
+			stock.Visible = payload.setBonus > 0
+		else
+			stock.Text = table.concat(parts, "   ")
+		end
 		for _, entry in payload.pieces do
 			local piece = GearConfig.BY_ID[entry.id]
 			local row = rows[entry.id]
