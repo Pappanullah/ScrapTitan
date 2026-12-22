@@ -8,6 +8,22 @@ local Workspace = game:GetService("Workspace")
 local UiTheme = require(script.Parent.Parent:WaitForChild("ui"):WaitForChild("UiTheme"))
 local UiKit = require(script.Parent.Parent:WaitForChild("ui"):WaitForChild("UiKit"))
 
+-- Boss-Modellname -> Kopfbild (Icon_18_BossKopf...)
+local HEAD_ICON: { [string]: string } = {
+	Boss_RustKraken = "BossKopfKrake",
+	Boss_ClockworkSphinx = "BossKopfSphinx",
+	Boss_BogMother = "BossKopfMoorMutter",
+	Boss_FrostForeman = "BossKopfFrostVorarbeiter",
+	Boss_MagmaSmith = "BossKopfMagmaSchmied",
+	Boss_StormAdmiral = "BossKopfSturmAdmiral",
+	Boss_LeviathanBell = "BossKopfGlocke",
+	Boss_GridWarden = "BossKopfNetzWaechter",
+	Boss_CoreSovereign = "BossKopfKernHerrscher",
+	Boss_SkyWhale = "BossKopfHimmelswal",
+	Boss_GoldColossus = "BossKopfGoldKoloss",
+	Boss_SlagHeart = "BossKopfSchlackenHerz",
+}
+
 local BossBarController = {}
 
 -- so nah muss man an der Arenamitte sein
@@ -68,6 +84,17 @@ function BossBarController.init(): ()
 		fill.ZIndex = 35
 		stroke:Destroy()
 	end
+	-- Kopfbild links neben der Leiste; je Boss gesetzt
+	local headSize = if phone then 44 else 58
+	local headHolder = Instance.new("Frame")
+	headHolder.Name = "Head"
+	headHolder.AnchorPoint = Vector2.new(1, 0.5)
+	headHolder.Position = UDim2.new(0, -6, 0.5, 0)
+	headHolder.Size = UDim2.fromOffset(headSize, headSize)
+	headHolder.BackgroundTransparency = 1
+	headHolder.Parent = holder
+	local headShown = ""
+
 	-- Marken bei zwei und einem Drittel: da wechselt die Phase
 	for _, mark in { 0.33, 0.66 } do
 		local line = Instance.new("Frame")
@@ -115,6 +142,14 @@ function BossBarController.init(): ()
 			local hp = (found:GetAttribute("Hp") :: number?) or 0
 			local maxHp = math.max(1, (found:GetAttribute("MaxHp") :: number?) or 1)
 			fill.Size = UDim2.fromScale(math.clamp(hp / maxHp, 0, 1), 1)
+			if headShown ~= found.Name then
+				headShown = found.Name
+				headHolder:ClearAllChildren()
+				local iconName = HEAD_ICON[found.Name]
+				if iconName and UiKit.image("Icon_" .. iconName) then
+					UiKit.icon(headHolder, iconName, "Skull", headSize)
+				end
+			end
 			local name = tostring(found:GetAttribute("BossName"))
 			local phaseName = tostring(found:GetAttribute("PhaseName"))
 			title.Text = string.format("%s - %s", name, phaseName)
