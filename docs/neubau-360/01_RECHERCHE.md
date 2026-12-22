@@ -34,3 +34,8 @@
 ## Offen: ohne Dein Ja nichts Kostenpflichtiges
 - 3D-Erzeuger (`generate_3d`): kann Geld oder Credits kosten.
 - Plugin- oder Programm-Installationen: nur mit Name, Quelle, Groesse.
+
+## Video-Ablauf fuer alle 3D-Modelle (Demonic_Moons_02, gesehen am 22.12.2026)
+Quelle: https://vm.tiktok.com/ZN8VGs4em/. Ich habe die Bilder des 47-Sekunden-Videos angesehen (Ton nicht). Ablauf: 1) Claude schreibt einen Referenzbogen-Prompt fuer EIN Wesen (CREATURE, CROWN, JEWELRY), 2) ein Bild-KI zeichnet den Bogen aus mehreren Winkeln, 3) 3D-Erzeugung liefert ein viel zu schweres Modell (im Video 1.620.384 Dreiecke), 4) in Blender auf 5.000 Dreiecke verkleinern, 5) fuer Symmetrie spiegeln, 6) Rigg und Animation (Brüllen), 7) Claude, Bild-KI, 3D-Erzeuger, Blender und Roblox werden verbunden, 8) am Ende: alle Schritte in einen Skill giessen. Das ist umgesetzt als Skill `.claude/skills/modell-pipeline/SKILL.md`.
+
+Stand der Werkzeuge: Blender 5.3 verbunden (Addon-Version 2.7, veraltet). Bild-Erzeugung und 3D-Erzeugung sind im Blender-Seitenfeld noch AUS: Aufruf ergab "Image generation is turned off" und "No 3D generator is enabled". Verkleinern geprueft an einem vorhandenen Modell (Boss_GoldColossus_huelle: 193.764 auf 5.000 Dreiecke, Form erhalten, Modifier danach wieder entfernt).
