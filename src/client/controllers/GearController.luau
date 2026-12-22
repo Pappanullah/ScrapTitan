@@ -263,6 +263,8 @@ function GearController.init(): ()
 	pad.PaddingRight = UDim.new(0, 4)
 	pad.Parent = open
 	UiKit.skinExisting(open, "Pille")
+	open.Size = UDim2.fromOffset(UiTheme.phoneSize(84, 62), UiTheme.phoneSize(62, 58))
+	UiKit.iconTile(open, "18_Ruestung", UiTheme.phoneSize(34, 28))
 	UiTheme.revealAfterFirstTitan(open)
 	open.Activated:Connect(toggle)
 

@@ -57,6 +57,8 @@ function ZoneMapController.init(): ()
 	pad.PaddingRight = UDim.new(0, 4)
 	pad.Parent = open
 	UiKit.skinExisting(open, "SekundaerCyan")
+	open.Size = UDim2.fromOffset(UiTheme.phoneSize(84, 62), UiTheme.phoneSize(62, 58))
+	UiKit.iconTile(open, "16_Karte", UiTheme.phoneSize(34, 28))
 	UiTheme.revealAfterFirstTitan(open)
 	open.Activated:Connect(function()
 		handle.toggle()

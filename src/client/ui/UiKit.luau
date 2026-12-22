@@ -348,6 +348,30 @@ function UiKit.skinExisting(button: TextButton, kind: string): boolean
 	return true
 end
 
+-- Kachel-Knopf wie im Referenzbild: gemaltes Symbol oben, Wort darunter (nur wenn das Bild da ist)
+function UiKit.iconTile(button: TextButton, name: string, iconSize: number): boolean
+	local label = button:FindFirstChild("Label")
+	if not label or not label:IsA("TextLabel") or not UiKit.image("Icon_" .. name) then
+		return false
+	end
+	if button:FindFirstChild("TileIcon") then
+		return true
+	end
+	local icon = UiKit.icon(button, name, "Gear", iconSize)
+	icon.Name = "TileIcon"
+	icon.AnchorPoint = Vector2.new(0.5, 0)
+	icon.Position = UDim2.new(0.5, 0, 0, 3)
+	icon.ZIndex = label.ZIndex + 1
+	local pad = label:FindFirstChildOfClass("UIPadding")
+	if not pad then
+		pad = Instance.new("UIPadding")
+		pad.Parent = label
+	end
+	pad.PaddingTop = UDim.new(0, iconSize + 4)
+	pad.PaddingBottom = UDim.new(0, 3)
+	return true
+end
+
 -- Reiter: gewaehlt = Aktiv-Bild der einen Knopfart, sonst Normal-Bild der anderen
 function UiKit.setActive(
 	button: TextButton,

@@ -171,6 +171,14 @@ local function _buildMoneyCard(screenGui: ScreenGui): ()
 	money.TextColor3 = UiTheme.COLORS.ACCENT_SUCCESS
 	money.Text = "$0"
 	money.Parent = card
+	-- gemaltes Muenzsymbol vor der Zahl (Referenzbild); ohne Bild bleibt die Zahl links
+	if UiKit.image("Icon_14_Muenze") then
+		local coin = UiKit.icon(card, "14_Muenze", "Gear", 30)
+		coin.Name = "CoinIcon"
+		coin.Position = UDim2.fromOffset(10, 6)
+		money.Position = UDim2.fromOffset(44, 4)
+		money.Size = UDim2.new(1, -56, 0, 34)
+	end
 
 	-- Rucksack neben dem Geld: die Leiste darunter ist die Tasche
 	local bagIcon = Instance.new("Frame")
