@@ -133,7 +133,15 @@ end, function(gadgetId: GadgetConfig.GadgetId)
 end)
 
 require(UIFolder:WaitForChild("VictoryPanel")).init()
-LoadingCover.finish()
+-- Ladebild bleibt, bis die Figur Boden unter den Fuessen hat (SpawnGuardController), hoechstens 10 s
+task.spawn(function()
+	local player = game:GetService("Players").LocalPlayer
+	local started = os.clock()
+	while player:GetAttribute("SpawnReady") ~= true and os.clock() - started < 10 do
+		task.wait(0.1)
+	end
+	LoadingCover.finish()
+end)
 
 print(
 	string.format(

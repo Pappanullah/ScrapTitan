@@ -38,6 +38,7 @@ local function _guard(character: Model): ()
 		return
 	end
 
+	_localPlayer:SetAttribute("SpawnReady", false)
 	-- 1) festhalten, bis Boden da ist
 	root.Anchored = true
 	task.spawn(function()
@@ -56,6 +57,8 @@ local function _guard(character: Model): ()
 		root.AssemblyLinearVelocity = Vector3.zero
 		root.Anchored = false
 	end
+
+	_localPlayer:SetAttribute("SpawnReady", true)
 
 	-- 2) Sicherheitsnetz: unter der Welt -> zurueck auf den letzten sicheren Punkt
 	local lastSafe = root.CFrame + Vector3.new(0, 3, 0)
