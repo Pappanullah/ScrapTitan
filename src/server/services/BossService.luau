@@ -442,6 +442,124 @@ local function _circle(at: Vector3, radius: number, seconds: number): ()
 	)
 end
 
+-- echter Wurf: ein Geschoss fliegt vom Boss in einem Bogen genau zum Warnkreis und schlaegt dort ein.
+-- Physik statt Tween: ungebundenes Teil mit berechneter Startgeschwindigkeit, laeuft fluessig bei jedem Spieler.
+local function _impactBurst(at: Vector3, radius: number, color: Color3): ()
+	local ring = Instance.new("Part")
+	ring.Name = "ImpactRing"
+	ring.Shape = Enum.PartType.Cylinder
+	ring.Size = Vector3.new(0.6, 2, 2)
+	ring.CFrame = CFrame.new(at.X, TOP + 0.5, at.Z) * CFrame.Angles(0, 0, math.pi / 2)
+	ring.Color = color
+	ring.Material = Enum.Material.Neon
+	ring.Transparency = 0.2
+	ring.Anchored = true
+	ring.CanCollide = false
+	ring.CanQuery = false
+	ring.CanTouch = false
+	ring.CastShadow = false
+	ring:SetAttribute("KeepColor", true)
+	ring.Parent = Workspace
+	TweenService
+		:Create(ring, TweenInfo.new(0.3, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
+			Size = Vector3.new(0.6, radius * 2, radius * 2),
+			Transparency = 1,
+		})
+		:Play()
+	Debris:AddItem(ring, 0.5)
+
+	local anchor = Instance.new("Part")
+	anchor.Name = "ImpactSparks"
+	anchor.Anchored = true
+	anchor.CanCollide = false
+	anchor.CanQuery = false
+	anchor.CanTouch = false
+	anchor.Transparency = 1
+	anchor.Size = Vector3.one
+	anchor.Position = Vector3.new(at.X, TOP + 1, at.Z)
+	anchor.Parent = Workspace
+	local sparks = Instance.new("ParticleEmitter")
+	sparks.Texture = "rbxasset://textures/particles/sparkles_main.dds"
+	sparks.Color = ColorSequence.new(color)
+	sparks.Size = NumberSequence.new(2, 0)
+	sparks.Lifetime = NumberRange.new(0.4, 0.8)
+	sparks.Speed = NumberRange.new(18, 34)
+	sparks.SpreadAngle = Vector2.new(80, 80)
+	sparks.Acceleration = Vector3.new(0, -50, 0)
+	sparks.LightEmission = 1
+	sparks.LightInfluence = 0
+	sparks.Rate = 0
+	sparks.Parent = anchor
+	sparks:Emit(24)
+	local dust = Instance.new("ParticleEmitter")
+	dust.Texture = "rbxasset://textures/particles/smoke_main.dds"
+	dust.Color = ColorSequence.new(Color3.fromRGB(160, 150, 140))
+	dust.Size = NumberSequence.new(3, 9)
+	dust.Transparency = NumberSequence.new(0.3, 1)
+	dust.Lifetime = NumberRange.new(0.7, 1.2)
+	dust.Speed = NumberRange.new(6, 14)
+	dust.SpreadAngle = Vector2.new(180, 180)
+	dust.LightInfluence = 0
+	dust.Rate = 0
+	dust.Parent = anchor
+	dust:Emit(10)
+	Debris:AddItem(anchor, 1.5)
+end
+
+local function _projectile(
+	from: Vector3,
+	to: Vector3,
+	seconds: number,
+	color: Color3,
+	radius: number
+): ()
+	local orb = Instance.new("Part")
+	orb.Name = "BossProjectile"
+	orb.Shape = Enum.PartType.Ball
+	orb.Size = Vector3.one * math.clamp(radius * 0.6, 2.5, 6)
+	orb.Color = color
+	orb.Material = Enum.Material.Neon
+	orb.CanCollide = false
+	orb.CanQuery = false
+	orb.CanTouch = false
+	orb.CastShadow = false
+	orb.Massless = true
+	orb:SetAttribute("KeepColor", true)
+	orb.CFrame = CFrame.new(from)
+	orb.Parent = Workspace
+	local gravity = Workspace.Gravity
+	local velocity = (to - from - Vector3.new(0, -gravity, 0) * 0.5 * seconds * seconds) / seconds
+	orb.AssemblyLinearVelocity = velocity
+
+	local a0 = Instance.new("Attachment")
+	a0.Position = Vector3.new(0, orb.Size.Y * 0.4, 0)
+	a0.Parent = orb
+	local a1 = Instance.new("Attachment")
+	a1.Position = Vector3.new(0, -orb.Size.Y * 0.4, 0)
+	a1.Parent = orb
+	local trail = Instance.new("Trail")
+	trail.Attachment0 = a0
+	trail.Attachment1 = a1
+	trail.Color = ColorSequence.new(color, Color3.fromRGB(255, 220, 120))
+	trail.Transparency = NumberSequence.new(0.1, 1)
+	trail.Lifetime = 0.5
+	trail.LightEmission = 1
+	trail.LightInfluence = 0
+	trail.Parent = orb
+	local glow = Instance.new("PointLight")
+	glow.Color = color
+	glow.Range = 14
+	glow.Brightness = 2
+	glow.Parent = orb
+
+	task.delay(seconds, function()
+		if orb.Parent then
+			orb:Destroy()
+		end
+		_impactBurst(to, radius, color)
+	end)
+end
+
 local function _hurt(player: Player, amount: number): ()
 	local character = player.Character
 	local humanoid = character and character:FindFirstChildOfClass("Humanoid")
@@ -491,8 +609,20 @@ local function _prepare(arena: Arena, attack: BossConfig.Attack): (() -> ())?
 			local reach = _rng:NextNumber(6, RADIUS - 4)
 			table.insert(spots, center + Vector3.new(math.cos(angle), 0, math.sin(angle)) * reach)
 		end
+		local model0 = arena.model
+		local origin = if model0
+			then model0:GetPivot().Position + Vector3.new(0, model0:GetExtentsSize().Y * 0.6, 0)
+			else center + Vector3.new(0, 20, 0)
 		for _, spot in spots do
 			_circle(spot, attack.radius, attack.windup)
+			-- das Geschoss landet genau am Ende der Warnzeit
+			_projectile(
+				origin,
+				Vector3.new(spot.X, TOP + 0.5, spot.Z),
+				math.max(0.4, attack.windup),
+				arena.def.accent,
+				attack.radius
+			)
 		end
 		return function()
 			for _, player in _inside(arena, 4) do
