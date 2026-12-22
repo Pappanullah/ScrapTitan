@@ -94,6 +94,8 @@ function BossBarController.init(): ()
 	headHolder.BackgroundTransparency = 1
 	headHolder.Parent = holder
 	local headShown = ""
+	local hiddenFor: string? = nil
+	local hiddenSign: BillboardGui? = nil
 
 	-- Marken bei zwei und einem Drittel: da wechselt die Phase
 	for _, mark in { 0.33, 0.66 } do
@@ -135,6 +137,24 @@ function BossBarController.init(): ()
 				end
 			end
 			holder.Visible = found ~= nil
+			-- Das Arena-Schild in der Welt liegt sonst ueber dem Titel der Leiste (M-0489)
+			local wantSign = if found then found.Name else nil
+			if wantSign ~= hiddenFor then
+				if hiddenSign and hiddenSign.Parent then
+					hiddenSign.Enabled = true
+				end
+				hiddenSign = nil
+				hiddenFor = wantSign
+				if wantSign then
+					local arena = Workspace:FindFirstChild("Arena_" .. wantSign, true)
+					local part = arena and arena:FindFirstChild("BossSign")
+					local gui3d = part and part:FindFirstChildOfClass("BillboardGui")
+					if gui3d then
+						gui3d.Enabled = false
+						hiddenSign = gui3d
+					end
+				end
+			end
 			if not found then
 				callout.Visible = false
 				continue
