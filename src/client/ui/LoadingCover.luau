@@ -119,6 +119,42 @@ function LoadingCover.show(): ()
 	tip.Text = TIPS[math.random(1, #TIPS)]
 	tip.ZIndex = 4
 	tip.Parent = back
+	-- gemaltes Hinweis-Symbol links im Tipp-Feld (Referenzbild); der Text rueckt daneben
+	if UiKit.image("Icon_16_Info") then
+		local tipPad = Instance.new("UIPadding")
+		tipPad.PaddingLeft = UDim.new(0, 40)
+		tipPad.PaddingRight = UDim.new(0, 10)
+		tipPad.Parent = tip
+		local bulb = UiKit.icon(tip, "16_Info", "Gear", 28)
+		bulb.Name = "TipIcon"
+		bulb.AnchorPoint = Vector2.new(0, 0.5)
+		bulb.Position = UDim2.new(0, 6, 0.5, 0)
+		bulb.ZIndex = 5
+	end
+
+	local loadingText = Instance.new("TextLabel")
+	loadingText.Name = "LoadingText"
+	loadingText.AnchorPoint = Vector2.new(0.5, 1)
+	loadingText.Position = UDim2.new(0.5, 0, 1, -100)
+	loadingText.Size = UDim2.fromOffset(200, 24)
+	loadingText.BackgroundTransparency = 1
+	loadingText.Font = Enum.Font.FredokaOne
+	loadingText.TextSize = 20
+	loadingText.TextColor3 = UiTheme.COLORS.TEXT_MAIN
+	loadingText.TextStrokeColor3 = UiTheme.COLORS.OUTLINE
+	loadingText.TextStrokeTransparency = 0
+	loadingText.Text = "Lädt"
+	loadingText.ZIndex = 5
+	loadingText.Parent = back
+	-- laufende Punkte zeigen: es haengt nichts
+	task.spawn(function()
+		local dots = 0
+		while _gui == gui and gui.Parent do
+			loadingText.Text = "Lädt" .. string.rep(".", dots)
+			dots = (dots + 1) % 4
+			task.wait(0.4)
+		end
+	end)
 
 	local rail = Instance.new("Frame")
 	rail.Name = "Rail"
@@ -146,6 +182,16 @@ function LoadingCover.show(): ()
 		TweenInfo.new(MIN_SECONDS, Enum.EasingStyle.Quad, Enum.EasingDirection.Out),
 		{ Size = UDim2.fromScale(0.9, 1) }
 	):Play()
+
+	-- nach den ersten 90 Prozent kriecht der Balken weiter, damit er nie wie eingefroren wirkt
+	task.delay(MIN_SECONDS, function()
+		local begun = os.clock()
+		while _gui == gui and gui.Parent do
+			local share = math.clamp((os.clock() - begun) / 20, 0, 1)
+			fill.Size = UDim2.fromScale(0.9 + 0.08 * share, 1)
+			task.wait(0.1)
+		end
+	end)
 
 	task.delay(MAX_SECONDS, function()
 		LoadingCover.finish(startedAt)
