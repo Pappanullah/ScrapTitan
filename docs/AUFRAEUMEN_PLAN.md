@@ -30,3 +30,6 @@ Sicherheitsnetz: Tag `backup-vor-aufraeumen-2026-12-22` (gepusht), Branch `aufra
 1. Hash-Vergleich der drei Referenz-Ordner.
 2. Verweis-Pruefung (Grep) fuer jede geplante Verschiebung, dann nach `docs/archiv/<Datum>/<Grund>/` verschieben.
 3. Gate, Tests, Studio, smoke_run.
+
+## Ergebnis Hash-Vergleich (22.12.2026)
+Die drei Referenz-Ordner enthalten 1 + 105 + 218 Dateien, aber nur **eine** doppelte Datei (0,4 MB: `ui-neu/referenzen/eingang/01_nutzer_ui_uebersicht.webp` = `ui-referenzen/00_eigene-vorlagen/fensterraster.webp`). Zusammenlegen spart fast nichts und riskiert tote Verweise: **nicht gemacht**. Nichts verschoben, nichts geloescht.
