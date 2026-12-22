@@ -136,6 +136,7 @@ Neu erzeugen: `lune run tools/docs_zahlen_schreiben.luau`. Zahlen: `docs/ZAHLEN.
 - SignController (keine Notiz)
 - SpawnGuardController (keine Notiz)
 - [[SprintController]]
+- TitanDamageController (keine Notiz)
 - [[TitanRigAnimator]]
 - [[TutorialController]]
 - WildlifeController (keine Notiz)
