@@ -98,6 +98,7 @@ Neu erzeugen: `lune run tools/docs_zahlen_schreiben.luau`. Zahlen: `docs/ZAHLEN.
 - AnnounceBanner (keine Notiz)
 - [[AudioEngineController]]
 - [[BazaarHubAnimator]]
+- BossAnimController (keine Notiz)
 - BossBarController (keine Notiz)
 - [[BossCinematicController]]
 - CollectionController (keine Notiz)
