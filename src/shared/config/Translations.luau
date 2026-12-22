@@ -1389,6 +1389,7 @@ Translations.PATTERNS = {
 	{ "^noch %$(.+)$", "need $%1" },
 	{ "^erst (.+)$", "%1 first" },
 	{ "^Noch zu: (.+)$", "Locked: %1" },
+	{ "^Skill freigeschaltet: (.+)$", "Skill unlocked: %1" },
 	{ "^Neustart %$(.+)$", "Rebirth $%1" },
 	{ "^Neustarts: (.+)$", "Rebirths: %1" },
 	{ "^Punkte: (%d+)$", "Points: %1" },
