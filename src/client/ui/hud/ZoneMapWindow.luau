@@ -4,6 +4,21 @@
 
 local UiTheme = require(script.Parent.Parent:WaitForChild("UiTheme"))
 local WindowKit = require(script.Parent:WaitForChild("WindowKit"))
+local UiKit = require(script.Parent.Parent:WaitForChild("UiKit"))
+
+-- Gebiet -> Bild (Icon_16_Zone...)
+local ZONE_ICON: { [string]: string } = {
+	Home = "ZoneSchrottinsel",
+	Harbor = "ZoneHafen",
+	Foundry = "ZoneDock",
+	LavaForge = "ZoneMagma",
+	IceFactory = "ZoneEis",
+	SkyArchipelago = "ZoneHimmel",
+	AbyssWreck = "ZoneAbgrundWrack",
+	AcidSwamp = "ZoneMoor",
+	NeonRuins = "ZoneSpielplatz",
+	GearDesert = "ZoneWueste",
+}
 
 local ZoneMapWindow = {}
 
@@ -133,16 +148,32 @@ function ZoneMapWindow.create(parent: Instance, api: Api): Handle
 				node.Size = UDim2.new(1 / COLUMNS, -6, 1 / rows, -6)
 				node.BackgroundTransparency = if locked then 0.5 else 0
 				local note = if z.here then "Du bist hier" elseif locked then "Gesperrt" else ""
+				local iconName = ZONE_ICON[z.id]
+				local iconSize = UiTheme.phoneSize(48, 38)
+				if iconName and UiKit.image("Icon_" .. iconName) then
+					local icon = UiKit.icon(node, iconName, "Map", iconSize)
+					icon.AnchorPoint = Vector2.new(0, 0.5)
+					icon.Position = UDim2.new(0, 4, 0.5, 0)
+					icon.ZIndex = node.ZIndex + 1
+					if icon:IsA("ImageLabel") and locked then
+						icon.ImageTransparency = 0.2
+					end
+				end
 				local label = WindowKit.label(node, z.name, UiTheme.phoneSize(18, 16), 0, 20)
-				label.Size = UDim2.new(1, -6, if note == "" then 1 else 0.6, 0)
-				label.Position = UDim2.fromOffset(3, 0)
+				label.Size = UDim2.new(
+					1,
+					-(if iconName then iconSize + 9 else 6),
+					if note == "" then 1 else 0.6,
+					0
+				)
+				label.Position = UDim2.fromOffset(if iconName then iconSize + 6 else 3, 0)
 				label.TextWrapped = true
 				label.TextStrokeTransparency = 0
 				label.TextStrokeColor3 = COLORS.OUTLINE
 				if note ~= "" then
 					local state = WindowKit.label(node, note, UiTheme.phoneSize(16, 15), 0, 20)
-					state.Size = UDim2.new(1, -6, 0.4, 0)
-					state.Position = UDim2.new(0, 3, 0.58, 0)
+					state.Size = UDim2.new(1, -(if iconName then iconSize + 9 else 6), 0.4, 0)
+					state.Position = UDim2.new(0, if iconName then iconSize + 6 else 3, 0.58, 0)
 					state.TextColor3 = if z.here then COLORS.ACCENT_GOLD else COLORS.TEXT_DIM
 					state.TextStrokeTransparency = 0
 					state.TextStrokeColor3 = COLORS.OUTLINE
