@@ -181,6 +181,10 @@ end
 local _lastOrbChime = 0
 
 function FeedbackController.playOrbPickupChime(idx: number): ()
+	-- Nutzerentscheid 22.12.2026: das dauernde Muenz-Klingeln beim Einsammeln ist abgeschaltet (nervt)
+	if true then
+		return
+	end
 	-- hoechstens ein Klang je Zehntelsekunde, sonst wird aus einem Schwarm ein Krach
 	if _localPlayer:GetAttribute("MuteAudio") == true or os.clock() - _lastOrbChime < 0.1 then
 		return
@@ -368,7 +372,21 @@ local function _bump(target: GuiObject, peak: number): ()
 end
 
 -- O76: Muenzen fliegen von der Figur zur Geld-Anzeige
-local function _flyCoins(gui: ScreenGui, delta: number): ()
+-- Einsammeln wird gebuendelt: hoechstens ein Ton und ein Muenzschwarm je Zeitfenster,
+-- die Tonhoehe steigt mit der Menge (Kombo), statt dass jede Muenze klingt.
+local BUNDLE = {
+	pickupAt = -10,
+	pickupCombo = 0,
+	cashAt = -10,
+	flyAt = -10,
+	popupAt = -10,
+}
+local PICKUP_GAP = 1.0
+local CASH_GAP = 1.5
+local FLY_GAP = 1.5
+local POPUP_GAP = 1.2
+
+local function _flyCoins(gui: ScreenGui, _delta: number): ()
 	local card = _findHud("StartMoneyCard")
 	if not card then
 		return
@@ -379,7 +397,7 @@ local function _flyCoins(gui: ScreenGui, delta: number): ()
 		- gui.AbsolutePosition
 	-- unter der Figur starten, damit die Muenzen sie nicht verdecken
 	local start = gui.AbsoluteSize * Vector2.new(0.5, 0.76)
-	local count = math.clamp(math.floor(delta / 25) + 3, 3, 5)
+	local count = 3
 	if _localPlayer:GetAttribute("UiWindowOpen") == true then
 		return
 	end
@@ -502,9 +520,19 @@ function FeedbackController.spawnCashPopup(delta: number): ()
 		return
 	end
 	local gui = _ensureFxGui()
-	if FeatureFlags.NEW_HUD and _localPlayer:GetAttribute("LowVfxMode") ~= true then
+	if
+		FeatureFlags.NEW_HUD
+		and _localPlayer:GetAttribute("LowVfxMode") ~= true
+		and os.clock() - BUNDLE.flyAt >= FLY_GAP
+	then
+		BUNDLE.flyAt = os.clock()
 		_flyCoins(gui, delta)
 	end
+	-- schwebende Zahlen nur noch gebuendelt, nicht bei jedem kleinen Zuwachs
+	if os.clock() - BUNDLE.popupAt < POPUP_GAP then
+		return
+	end
+	BUNDLE.popupAt = os.clock()
 
 	-- offenes Fenster: keine schwebende Zahl darueber
 	if _localPlayer:GetAttribute("UiWindowOpen") == true then
@@ -668,13 +696,31 @@ function FeedbackController.init(): ()
 			local delta = payload.cash - _lastKnownCash
 			if delta >= 15 then
 				FeedbackController.spawnCashPopup(delta)
-				FeedbackController.playSfx("CASH_SELL")
+				if os.clock() - BUNDLE.cashAt >= CASH_GAP then
+					BUNDLE.cashAt = os.clock()
+					FeedbackController.playSfx("CASH_SELL")
+				end
 			end
 		end
 		_lastKnownCash = payload.cash
 		-- O76: jedes eingesammelte Teil klingt und laesst den Rucksack-Balken huepfen
 		if _lastKnownWeight ~= nil and payload.currentWeight > _lastKnownWeight then
-			FeedbackController.playSfx("SCRAP_PICKUP")
+			local now = os.clock()
+			if now - BUNDLE.pickupAt > 3 then
+				BUNDLE.pickupCombo = 0
+			end
+			if now - BUNDLE.pickupAt >= PICKUP_GAP then
+				BUNDLE.pickupAt = now
+				BUNDLE.pickupCombo = math.min(BUNDLE.pickupCombo + 1, 6)
+				-- ein weicher Ton, leicht steigend mit der Menge
+				local spec = Sounds.SLOTS.SCRAP_PICKUP
+				_playRawSfx(
+					spec.id,
+					spec.volume * 0.7,
+					spec.pitch + 0.06 * BUNDLE.pickupCombo,
+					spec.maxSeconds
+				)
+			end
 			local bag = _findHud("Bag")
 			if bag then
 				_bump(bag, 1.18)
