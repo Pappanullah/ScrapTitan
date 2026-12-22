@@ -23,3 +23,9 @@ Quelle: https://vm.tiktok.com/ZN8VGs4em/ (Demonic_Moons_02). Gilt fuer JEDES neu
 - Keine fremden Modelle kopieren; Kenney (CC0) und eigene Arbeit erlaubt.
 - Dreiecks-Obergrenze 5000 je Modell, Titan-Haupt 8000 nur mit Begruendung.
 - Referenzbilder und Zwischenstaende in `docs/neubau-360/modelle/<name>/` ablegen.
+
+## Erfahrung Probelauf Titan-Krake (22.12.2026)
+- Meshy ueber den Remote-MCP-Server (`claude mcp add --transport http meshy https://mcp.meshy.ai/mcp`, Anmeldung im Browser, kein Schluessel). Preise: Bild 4, 3D (smart topology + meshy-n1) 20, Rigg-Pruefung 1, Rigg 5, je Animation 3.
+- Meshy macht schon ca. 8000 Dreiecke (smart topology, Dreiecke) und die Vorschau ist stark besser als unsere Bloecke.
+- **Gratis-Tarif: kein Datei-Download** ("Please upgrade plan"). Ohne bezahlten Tarif bleibt es bei Vorschaubildern. Nicht umgehen.
+- Einzelansicht in A-/T-Pose statt Mehrfach-Bogen als Eingabebild verwenden (Meshy nimmt ein Bild).

@@ -122,3 +122,13 @@ Status: `BB` = es gibt schon ein Blender-Modell (BB_*.fbx) aus der Bilderbuch-Ru
 Wird erst nach dem Probelauf mit echten Preisen festgelegt. Vorschlag: Probelauf Titan-Krake, dann Start-Boss und Blechflitzer; Rest in Blender aus vorhandenen BB-Teilen nach dem Verkleinern.
 
 Zaehlung: 20 Titan-Referenzen, 5 Klassen, 12 Bosse, 41 Gegner, 8 Begleiter, 1 Figur.
+
+## Credit-Konto (Meshy, Gratis-Tarif)
+| Schritt | Credits | Rest |
+|---|---|---|
+| Anfang | 0 | 100 |
+| Bild Titan-Krake (nano-banana-3) | 4 | 96 |
+| 3D Titan-Krake (smart topology, meshy-n1, 8000 Dreiecke) | 20 | 76 |
+| Download FBX und GLB | abgelehnt: "Please upgrade plan to download models" | 76 |
+
+**Befund:** Der Gratis-Tarif zeigt Modelle nur als Vorschaubild. Dateien (FBX/GLB) gibt es nur mit bezahltem Tarif oder Extra-Downloads (Konto: 10 Downloads im Zeitraum, 0 extra, trotzdem abgelehnt). Ich habe das nicht umgangen. Bis das geklaert ist, gebe ich keine weiteren Credits aus.
