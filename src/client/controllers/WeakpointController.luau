@@ -95,18 +95,18 @@ local function _make(part: BasePart, core: boolean): ()
 	local model = Instance.new("Model")
 	model.Name = "WeakpointMark"
 	model.Parent = part
-	local span = math.clamp(math.max(part.Size.X, part.Size.Y, part.Size.Z), 3, 10)
+	local span = math.clamp(math.max(part.Size.X, part.Size.Y, part.Size.Z), 2.5, 4)
 
 	-- leuchtende Kugel um das Teil
-	local glow = _piece(model, part, "Glow", Vector3.one * span * 1.5, CFrame.new(), color)
+	local glow = _piece(model, part, "Glow", Vector3.one * span * 1.2, CFrame.new(), color)
 	glow.Shape = Enum.PartType.Ball
-	glow.Transparency = 0.62
+	glow.Transparency = 0.7
 	-- Scheibe (Halo) waagerecht um die Mitte
 	local ring = _piece(
 		model,
 		part,
 		"Ring",
-		Vector3.new(0.5, span * 2.2, span * 2.2),
+		Vector3.new(0.4, span * 1.7, span * 1.7),
 		CFrame.Angles(0, 0, math.rad(90)),
 		color
 	)
@@ -137,8 +137,8 @@ local function _make(part: BasePart, core: boolean): ()
 	if not _isLowVfx() then
 		local info =
 			TweenInfo.new(0.55, Enum.EasingStyle.Sine, Enum.EasingDirection.InOut, -1, true)
-		_pulse(glow, info, { Size = Vector3.one * span * 2.0, Transparency = 0.85 }, tweens)
-		_pulse(ring, info, { Size = Vector3.new(0.5, span * 2.8, span * 2.8) }, tweens)
+		_pulse(glow, info, { Size = Vector3.one * span * 1.6, Transparency = 0.88 }, tweens)
+		_pulse(ring, info, { Size = Vector3.new(0.4, span * 2.2, span * 2.2) }, tweens)
 		_pulse(head, info, { Transparency = 0.5 }, tweens)
 		_pulse(shaft, info, { Transparency = 0.5 }, tweens)
 		if highlight then

@@ -1,6 +1,8 @@
 --!strict
 -- Sichtbarer Schaden am Titan (Referenz 094): Rauch bei unter 75, Funken bei unter 50, dichter Qualm und Glut bei unter 25 Prozent.
 -- Liest nur das Attribut IntegrityPercent am ActiveTitan; hoechstens 3 Partikel-Quellen und 1 Licht je Titan.
+-- Dazu Rost (Farbschleier per Highlight) und Risse (duenne dunkle Teile, an Titan-Teile geschweisst,
+-- hoechstens 18 Teile, bei LowVfxMode die Haelfte). Die Risse der letzten Stufe glimmen orange.
 
 local Players = game:GetService("Players")
 local Workspace = game:GetService("Workspace")
@@ -18,6 +20,18 @@ local _sparks: ParticleEmitter? = nil
 local _glow: PointLight? = nil
 local _conn: RBXScriptConnection? = nil
 local _stage = 0
+local _rust: Highlight? = nil
+local _cracks: { BasePart } = {}
+local _crackPlan: { { part: BasePart, face: Vector3, along: number, slide: Vector2 } } = {}
+
+local MAX_CRACK_PARTS = 18
+local RUST_BY_STAGE = {
+	[0] = { transparency = 1, color = Color3.fromRGB(150, 90, 40) },
+	[1] = { transparency = 0.78, color = Color3.fromRGB(165, 85, 30) },
+	[2] = { transparency = 0.62, color = Color3.fromRGB(130, 60, 25) },
+	[3] = { transparency = 0.48, color = Color3.fromRGB(85, 36, 20) },
+}
+local CRACKS_BY_STAGE = { [0] = 0, [1] = 3, [2] = 6, [3] = 9 }
 
 local function _isLowVfx(): boolean
 	return _localPlayer:GetAttribute("LowVfxMode") == true
@@ -33,7 +47,157 @@ local function _clear(): ()
 		_folder:Destroy()
 	end
 	_folder, _anchor, _smoke, _sparks, _glow = nil, nil, nil, nil, nil
+	if _rust then
+		_rust:Destroy()
+		_rust = nil
+	end
+	for _, crack in _cracks do
+		crack:Destroy()
+	end
+	table.clear(_cracks)
+	table.clear(_crackPlan)
 	_stage = 0
+end
+
+local FACES = {
+	Vector3.xAxis,
+	-Vector3.xAxis,
+	Vector3.yAxis,
+	-Vector3.yAxis,
+	Vector3.zAxis,
+	-Vector3.zAxis,
+}
+
+-- Plan: welche Teile Risse bekommen (feste Reihenfolge je Titan, damit die Risse bei jeder Stufe gleich bleiben)
+local function _planCracks(model: Model): ()
+	local candidates: { BasePart } = {}
+	for _, desc in model:GetDescendants() do
+		if
+			desc:IsA("BasePart")
+			and desc.Transparency < 0.5
+			and desc.Name ~= "TitanCore"
+			and not desc:FindFirstAncestor("WeakpointMark")
+			and math.max(desc.Size.X, desc.Size.Y, desc.Size.Z) >= 3
+		then
+			table.insert(candidates, desc)
+		end
+	end
+	table.sort(candidates, function(a: BasePart, b: BasePart): boolean
+		return a.Size.X * a.Size.Y * a.Size.Z > b.Size.X * b.Size.Y * b.Size.Z
+	end)
+	local rng = Random.new(7)
+	local pool = math.min(#candidates, 40)
+	for _ = 1, 9 do
+		if pool == 0 then
+			break
+		end
+		local part = candidates[rng:NextInteger(1, pool)]
+		-- nur Flaechen, die nach vorn (Kamera-Seite des Titans, +Z) oder nach oben zeigen
+		local face = FACES[1]
+		for _ = 1, 12 do
+			local pick = FACES[rng:NextInteger(1, #FACES)]
+			local worldNormal = part.CFrame:VectorToWorldSpace(pick)
+			face = pick
+			if worldNormal.Z > 0.5 or worldNormal.Y > 0.6 then
+				break
+			end
+		end
+		table.insert(_crackPlan, {
+			part = part,
+			face = face,
+			along = rng:NextNumber(0, math.pi),
+			slide = Vector2.new(rng:NextNumber(-0.3, 0.3), rng:NextNumber(-0.3, 0.3)),
+		})
+	end
+end
+
+-- ein Riss = zwei Teile (langer Strich plus kurzer Knick), flach auf der Flaeche, fest am Teil
+local function _makeCrack(
+	entry: { part: BasePart, face: Vector3, along: number, slide: Vector2 },
+	glow: boolean
+): ()
+	local part = entry.part
+	if not part.Parent then
+		return
+	end
+	local cf = part.CFrame
+	local normal = cf:VectorToWorldSpace(entry.face)
+	local half = part.Size / 2
+	local local3 = Vector3.new(
+		entry.face.X * half.X + entry.slide.X * part.Size.X * (1 - math.abs(entry.face.X)),
+		entry.face.Y * half.Y + entry.slide.Y * part.Size.Y * (1 - math.abs(entry.face.Y)),
+		entry.face.Z * half.Z
+	)
+	local pos = cf:PointToWorldSpace(local3) + normal * 0.08
+	local side = if math.abs(normal.Y) > 0.9
+		then Vector3.xAxis
+		else normal:Cross(Vector3.yAxis).Unit
+	side = CFrame.fromAxisAngle(normal, entry.along):VectorToWorldSpace(side)
+	local base = CFrame.fromMatrix(pos, side, normal)
+	local length = math.clamp(math.min(part.Size.X, part.Size.Y, part.Size.Z) * 2, 3, 9)
+	local specs = {
+		{ off = CFrame.new(), size = Vector3.new(length, 0.3, 0.55) },
+		{
+			off = CFrame.new(length * 0.42, 0, length * 0.18) * CFrame.Angles(0, math.rad(-35), 0),
+			size = Vector3.new(length * 0.55, 0.3, 0.45),
+		},
+	}
+	for _, spec in specs do
+		local crack = Instance.new("Part")
+		crack.Name = "DamageCrack"
+		crack.Size = spec.size
+		crack.Color = if glow then Color3.fromRGB(255, 130, 40) else Color3.fromRGB(26, 20, 18)
+		crack.Material = if glow then Enum.Material.Neon else Enum.Material.SmoothPlastic
+		crack.Massless = true
+		crack.CanCollide = false
+		crack.CanQuery = false
+		crack.CanTouch = false
+		crack.CastShadow = false
+		crack.Anchored = false
+		crack.CFrame = base * spec.off
+		crack.Parent = part
+		local weld = Instance.new("WeldConstraint")
+		weld.Part0 = part
+		weld.Part1 = crack
+		weld.Parent = crack
+		table.insert(_cracks, crack)
+	end
+end
+
+local function _applyBody(stage: number): ()
+	local rust = _rust
+	if rust then
+		local spec = RUST_BY_STAGE[stage]
+		rust.FillColor = spec.color
+		rust.FillTransparency = spec.transparency
+	end
+	-- Glimmen der Risse (jedes zweite Paar) ab Stufe 3, gilt auch fuer schon gebaute
+	for i, crack in _cracks do
+		local glowing = stage >= 3 and ((i + 1) // 2) % 2 == 0
+		crack.Color = if glowing then Color3.fromRGB(255, 130, 40) else Color3.fromRGB(26, 20, 18)
+		crack.Material = if glowing then Enum.Material.Neon else Enum.Material.SmoothPlastic
+	end
+	local want = CRACKS_BY_STAGE[stage]
+	if _isLowVfx() then
+		want = math.floor(want / 2)
+	end
+	want = math.min(want, math.floor(MAX_CRACK_PARTS / 2))
+	local have = #_cracks // 2
+	if want < have then
+		for i = #_cracks, want * 2 + 1, -1 do
+			local crack = table.remove(_cracks, i)
+			if crack then
+				crack:Destroy()
+			end
+		end
+	else
+		for i = have + 1, want do
+			local entry = _crackPlan[i]
+			if entry then
+				_makeCrack(entry, stage >= 3 and i % 2 == 0)
+			end
+		end
+	end
 end
 
 local function _stageFor(integrity: number): number
@@ -103,6 +267,16 @@ local function _build(model: Model): ()
 	sparks.Parent = anchor
 	_sparks = sparks
 
+	local rust = Instance.new("Highlight")
+	rust.Name = "TitanRustTint"
+	rust.FillColor = RUST_BY_STAGE[0].color
+	rust.FillTransparency = 1
+	rust.OutlineTransparency = 1
+	rust.DepthMode = Enum.HighlightDepthMode.Occluded
+	rust.Parent = model
+	_rust = rust
+	_planCracks(model)
+
 	local glow = Instance.new("PointLight")
 	glow.Color = Color3.fromRGB(255, 120, 40)
 	glow.Range = 0
@@ -112,6 +286,7 @@ local function _build(model: Model): ()
 end
 
 local function _apply(stage: number): ()
+	_applyBody(stage)
 	local smoke, sparks, glow = _smoke, _sparks, _glow
 	if not smoke or not sparks or not glow then
 		return
