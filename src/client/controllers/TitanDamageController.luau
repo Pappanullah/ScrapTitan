@@ -35,9 +35,9 @@ local _crackPlan: { { part: BasePart, face: Vector3, along: number, slide: Vecto
 local MAX_CRACK_PARTS = 18
 local RUST_BY_STAGE = {
 	[0] = { transparency = 1, color = Color3.fromRGB(150, 90, 40) },
-	[1] = { transparency = 0.78, color = Color3.fromRGB(165, 85, 30) },
-	[2] = { transparency = 0.62, color = Color3.fromRGB(130, 60, 25) },
-	[3] = { transparency = 0.48, color = Color3.fromRGB(85, 36, 20) },
+	[1] = { transparency = 0.68, color = Color3.fromRGB(165, 85, 30) },
+	[2] = { transparency = 0.5, color = Color3.fromRGB(120, 52, 22) },
+	[3] = { transparency = 0.32, color = Color3.fromRGB(70, 28, 16) },
 }
 local CRACKS_BY_STAGE = { [0] = 0, [1] = 3, [2] = 6, [3] = 9 }
 
@@ -148,7 +148,7 @@ local function _makeCrack(
 	local base = CFrame.fromMatrix(pos, side, normal)
 	local length = math.clamp(math.min(part.Size.X, part.Size.Y, part.Size.Z) * 3, 5, 14)
 	local specs = {
-		{ off = CFrame.new(), size = Vector3.new(length, 0.45, 0.95) },
+		{ off = CFrame.new(), size = Vector3.new(length, 0.55, 1.2) },
 		{
 			off = CFrame.new(length * 0.42, 0, length * 0.18) * CFrame.Angles(0, math.rad(-35), 0),
 			size = Vector3.new(length * 0.55, 0.45, 0.75),
@@ -181,17 +181,17 @@ local function _crackSmokeRate(stage: number): number
 	if _isLowVfx() then
 		return if stage >= 3 then 3 else 0
 	end
-	return if stage == 0 then 0 elseif stage == 1 then 4 elseif stage == 2 then 8 else 14
+	return if stage == 0 then 0 elseif stage == 1 then 5 elseif stage == 2 then 9 else 15
 end
 
 local function _addCrackSmoke(crack: BasePart): ()
 	local smoke = Instance.new("ParticleEmitter")
 	smoke.Name = "CrackSmoke"
 	smoke.Texture = SMOKE_TEXTURE
-	smoke.Color = ColorSequence.new(Color3.fromRGB(95, 85, 80))
-	smoke.Size = NumberSequence.new(_titanHeight * 0.05, _titanHeight * 0.16)
+	smoke.Color = ColorSequence.new(Color3.fromRGB(185, 178, 170), Color3.fromRGB(90, 84, 80))
+	smoke.Size = NumberSequence.new(_titanHeight * 0.06, _titanHeight * 0.2)
 	smoke.Transparency = NumberSequence.new({
-		NumberSequenceKeypoint.new(0, 0.3),
+		NumberSequenceKeypoint.new(0, 0.15),
 		NumberSequenceKeypoint.new(1, 1),
 	})
 	smoke.Lifetime = NumberRange.new(2.5, 4)
@@ -299,10 +299,10 @@ local function _openHatch(model: Model): ()
 	local glowRing = Instance.new("Part")
 	glowRing.Name = "HatchGlow"
 	glowRing.Shape = Enum.PartType.Cylinder
-	glowRing.Size = Vector3.new(0.4, r * 3.4, r * 3.4)
+	glowRing.Size = Vector3.new(0.4, r * 2.7, r * 2.7)
 	glowRing.Color = Color3.fromRGB(255, 120, 40)
 	glowRing.Material = Enum.Material.Neon
-	glowRing.Transparency = 0.35
+	glowRing.Transparency = 0.6
 	glowRing.CFrame = CFrame.fromMatrix(core.Position + front * (r * 0.25), front, Vector3.yAxis)
 	table.insert(_hatch, glowRing)
 	for _, side in { 1, -1 } do
