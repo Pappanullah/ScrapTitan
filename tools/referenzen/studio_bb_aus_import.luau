@@ -13,18 +13,36 @@
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local CONFIG = {
-	sourceName = "lava_snail_bot_lava", -- Name des importierten Modells im Workspace
+	sourceName = "lava_snail_bot_v2_lava", -- Name des importierten Modells im Workspace
 	enemyId = "LavaSlug",
 	turn180 = true, -- Importer liefert Blick +Z, Spiel braucht -Z
-	-- Teilnamen (ohne Id), die leuchten sollen
-	glowParts = {
-		lava_cracks = true,
-		lava_cracks2 = true,
-		eye_L = true,
-		eye_R = true,
-		eye_L2 = true,
-		eye_R2 = true,
-	},
+	-- Farbe je Teil (aus den extras der GLB, Leuchtteile mit Hex aus EnemyService.MESH_GLOW);
+	-- Teile ohne Eintrag behalten ihre Vertexfarben (Color weiss)
+	partHex = {
+		base_slime = "80503F",
+		shell = "857668",
+		shell_rim = "A09280",
+		rivet_band = "4A3F38",
+		gear_decal = "B08A4E",
+		lava_cracks = "FF7A1A",
+		lava_drips = "FF7A1A",
+		smoke_pipe_L = "8A827B",
+		smoke_pipe_R = "8A827B",
+		pipe_hole_L = "2D211D",
+		pipe_hole_R = "2D211D",
+		eye_stalk_L = "8D5B46",
+		eye_stalk_R = "8D5B46",
+		eye_L = "FFF0A0",
+		eye_R = "FFF0A0",
+		eye_ring_L = "C4853A",
+		eye_ring_R = "C4853A",
+		eye_pupil_L = "2A140C",
+		eye_pupil_R = "2A140C",
+		mouth = "4E1F14",
+		mouth_glow = "FF7A1A",
+	} :: { [string]: string },
+	-- Leuchtteile ohne Hex-Eintrag (Vertexfarben): Attribut Glow
+	glowParts = {} :: { [string]: boolean },
 }
 
 local source = workspace:FindFirstChild(CONFIG.sourceName)
@@ -71,16 +89,22 @@ template.Name = "BB_" .. CONFIG.enemyId
 local used: { [string]: boolean } = {}
 for _, p in parts do
 	local clone = p:Clone()
+	for _, child in clone:GetChildren() do
+		if child:IsA("Motor6D") then
+			child:Destroy() -- der Importer haengt jedes Teil per Motor6D an RootPart
+		end
+	end
 	local base = p.Name
 	if used[base] then
 		base = base .. "_b"
 	end
 	used[base] = true
+	local hex = CONFIG.partHex[p.Name]
 	local isGlow = CONFIG.glowParts[p.Name] == true
-	clone.Name = CONFIG.enemyId .. "__" .. base
+	clone.Name = CONFIG.enemyId .. "__" .. base .. (if hex then "__" .. hex else "")
 	clone.CFrame = toOrigin * p.CFrame
 	clone.Anchored = true
-	clone.Color = Color3.new(1, 1, 1)
+	clone.Color = if hex then Color3.fromHex(hex) else Color3.new(1, 1, 1)
 	clone.Material = if isGlow then Enum.Material.Neon else Enum.Material.SmoothPlastic
 	if isGlow then
 		clone:SetAttribute("Glow", true)

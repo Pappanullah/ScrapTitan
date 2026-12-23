@@ -114,3 +114,17 @@ Der Nutzer hat `lava_snail_bot_lava.glb` (v1, nicht v2) importiert. Gemessen und
 | Texturen | keine (TextureID leer) |
 
 Folgen: `tools/referenzen/studio_bb_aus_import.luau` baut aus dem Import die Vorlage `BB_<Id>` (Boden Y 0, Mitte 0, gedreht, Color weiss, Attribut Glow); `EnemyService` kennt dafuer jetzt das Teil-Attribut `Glow` (Neon ohne Hex). Master-Prompt v2 (`claude_design/MASTER_PROMPT_v2.md`) verlangt Vertexfarben mit weisser Materialfarbe und ein Material je Teil. **Noch offen:** Import von v2 (flache Materialfarben, M-0643) und Test des Brueckenskripts am Import.
+
+## Paket 0, Nachtrag v2-Import (23.12.2026 abends, Beweis B)
+Datei `lava_snail_bot_v2_lava.glb` im Studio importiert und gemessen; Bilder `claude_design_v2_import_ohne_farbe_studio.jpg` (Edit) und `claude_design_v2_lavaslug_im_spiel_pc.jpg` (laufendes Spiel):
+
+| Frage | Ergebnis |
+|---|---|
+| Teile | 21 MeshParts, flach unter dem Modell, Namen exakt wie in der GLB, je ein Motor6D an `RootPart` |
+| Massen | Teile-Box 4,60 x 5,20 x 7,20 (Soll 4,6 x 5,2 x 7,2), Dreiecke 2456 |
+| Farben | alle Color 163,162,165, keine SurfaceAppearance: flache Materialfarben gehen verloren (M-0649) |
+| Clips | 8 KeyframeSequences in `ServerStorage.RBX_ANIMSAVES`, Dauern wie in der GLB, alle Loop = true (M-0650) |
+| Blick | wie v1 nach +Z, Brueckenskript dreht um 180 Grad; im Spiel schaut das Gesicht auf den Spieler |
+| Brueckenskript | `BB_LavaSlug` mit 21 Teilen, Boden Y 0, Box -2,3..2,3 x 0..5,2 x -3,6..3,6, Auge z -3,0; im Spiel gespawnt (22 Kinder), Neon an Augen und `mouth_glow`, Lavateile nicht Neon (M-0654) |
+
+Lehre fuer jede neue Figur: Studio-Import messen, farblose Teile ueber Vertexfarben (Master v2 Regel C) oder Hex-Namen retten, Brueckenskript laufen lassen, im Spiel fotografieren, Testreste entfernen.

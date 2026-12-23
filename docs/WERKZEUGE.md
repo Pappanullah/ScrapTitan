@@ -145,3 +145,5 @@ Quelle: https://create.roblox.com/docs/production/publishing/kids-and-select
 | tools/referenzen/studio_bb_aus_import.luau | Werkzeug (Studio, Edit) | baut aus einem importierten GLB die Vorlage `BB_<Id>`: Ursprung, 180 Grad, Color weiss, Glow-Attribut | geschrieben, selene 0/0/0, Lauf am Import folgt (D) |
 | Studio `CreateEditableMeshAsync` | Messweg | Dreiecke je MeshPart eines importierten Modells lesen | benutzt: 2463, gleich der GLB (B) |
 | claude_design/MASTER_PROMPT_v2.md | Vorlage | Master-Prompt mit Regeln A bis K aus allen Messungen | geschrieben (D), Lauf mit v2 folgt |
+| tools/referenzen/studio_bb_aus_import.luau (Lauf) | Brueckenskript, gelaufen | v2-Import zu `BB_LavaSlug`, im Spiel gespawnt und fotografiert, danach Testreste entfernt | benutzt (B), Foto `claude_design_v2_lavaslug_im_spiel_pc.jpg` |
+| Studio-Importer: Clips | Befund | wandelt GLB-Clips in KeyframeSequences um (ServerStorage.RBX_ANIMSAVES) | gemessen (B), 8 Sequenzen |

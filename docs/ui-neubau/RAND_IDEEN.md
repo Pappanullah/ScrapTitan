@@ -68,3 +68,13 @@
 40. Turntable-Kontaktbogen aus dem Studio-Import je Gegner automatisch fotografieren.
 41. Teile-Budget-Anzeige im Studio: Dreiecke je BB-Vorlage per EditableMesh in eine Liste.
 42. Blick-Pfeil-Teil im Master-Prompt (nur in der Seite sichtbar), damit die Blickrichtung im Import nie wieder geraten wird.
+43. Importierte KeyframeSequences direkt als Gegner-Animation abspielen: ein kleiner Abspieler laedt sie auf einen Animator im Gegner (statt eigener Tween-Tabelle).
+44. Master-Prompt-Feld "ANIMATION LOOP FLAGS" je Clip, damit death/hit nicht loopen.
+45. Spiellicht-Vorschau in der Claude-Design-Seite (Helligkeit 3 und Ambient 0,27), damit Farben vorab stimmen.
+46. Lava-Pfuetze als Boden-Decal-Teil unter dem Gegner, nach dem Tod als Fleck.
+47. Farb-Spickzettel je Zone im Master-Prompt (Hex-Palette, die im Spiellicht bunt bleibt).
+48. Brueckenskript liest Hex und Glow direkt aus den extras der GLB (statt Tabelle von Hand), per Studio-HTTP oder Einfuegen als Text.
+49. Gegner-Foto-Automat: ein Skript spawnt, stellt Kamera, wartet 20 s, fotografiert 3 Winkel.
+50. Handy-Messung: 20 Schnecken gleichzeitig und Bildrate lesen (Paket 5).
+51. Teile mit Gleichfarbe per Brueckenskript zu einem Teil verschmelzen (21 auf 12).
+52. Importierte Motor6D behalten und die Clips mit einem Animator abspielen statt Gegner-Wurzel zu bewegen.
