@@ -6,6 +6,7 @@
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local TweenService = game:GetService("TweenService")
+local Debris = game:GetService("Debris")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Remotes = require(Shared:WaitForChild("network"):WaitForChild("Remotes"))
@@ -35,6 +36,12 @@ local _rewardText: TextLabel? = nil
 local _hintText: TextLabel? = nil
 local _scale: UIScale? = nil
 local _confetti: { Frame } = {}
+local _lid: Frame? = nil
+local _chest: Frame? = nil
+local _card: Frame? = nil
+local _barFill: Frame? = nil
+local _barText: TextLabel? = nil
+local _worldParts: { BasePart } = {}
 local _token = 0
 local _rng = Random.new()
 
@@ -147,7 +154,7 @@ local function _build(): ()
 	root.Name = "Root"
 	root.AnchorPoint = Vector2.new(0.5, 0)
 	root.Position = UDim2.new(0.5, 0, 0, 108)
-	root.Size = UDim2.fromOffset(440, 250)
+	root.Size = UDim2.fromOffset(440, 290)
 	root.BackgroundTransparency = 1
 	root.Parent = gui
 	scale.Parent = root
@@ -201,6 +208,7 @@ local function _build(): ()
 	cardStroke.Color = UiTheme.COLORS.METAL_BRASS
 	cardStroke.Thickness = 4
 	cardStroke.Parent = card
+	_card = card
 	local chest = _box(
 		card,
 		"Chest",
@@ -209,6 +217,7 @@ local function _build(): ()
 		UiTheme.COLORS.METAL_COPPER
 	)
 	Instance.new("UICorner", chest).CornerRadius = UDim.new(0, 5)
+	_chest = chest
 	local chestStroke = Instance.new("UIStroke")
 	chestStroke.Color = Color3.fromRGB(90, 44, 14)
 	chestStroke.Thickness = 3
@@ -221,6 +230,7 @@ local function _build(): ()
 		UiTheme.COLORS.METAL_BRASS
 	)
 	Instance.new("UICorner", lid).CornerRadius = UDim.new(0, 6)
+	_lid = lid
 	local lock = _box(
 		chest,
 		"Lock",
@@ -246,6 +256,40 @@ local function _build(): ()
 		UiTheme.COLORS.TEXT_MAIN
 	)
 	_hintText.TextStrokeTransparency = 0.5
+
+	-- Fortschrittsbalken zur naechsten Stufe
+	local barBack = _box(
+		root,
+		"NextBar",
+		UDim2.fromOffset(300, 22),
+		UDim2.new(0.5, 0, 0, 268),
+		UiTheme.COLORS.BG_DARK
+	)
+	Instance.new("UICorner", barBack).CornerRadius = UDim.new(0, 11)
+	local barStroke = Instance.new("UIStroke")
+	barStroke.Color = UiTheme.COLORS.METAL_BRASS
+	barStroke.Thickness = 3
+	barStroke.Parent = barBack
+	local barFill = Instance.new("Frame")
+	barFill.Name = "Fill"
+	barFill.AnchorPoint = Vector2.new(0, 0.5)
+	barFill.Position = UDim2.new(0, 2, 0.5, 0)
+	barFill.Size = UDim2.new(0, 0, 1, -4)
+	barFill.BackgroundColor3 = UiTheme.COLORS.ACCENT_SUCCESS
+	barFill.BorderSizePixel = 0
+	barFill.Parent = barBack
+	Instance.new("UICorner", barFill).CornerRadius = UDim.new(0, 9)
+	_barFill = barFill
+	_barText = _label(
+		barBack,
+		"NextText",
+		UDim2.fromScale(1, 1),
+		UDim2.fromScale(0.5, 0.5),
+		14,
+		UiTheme.COLORS.TEXT_MAIN
+	)
+	_barText.TextStrokeTransparency = 0.4
+	_barText.ZIndex = 3
 
 	gui.Parent = _player:WaitForChild("PlayerGui")
 end
@@ -296,7 +340,143 @@ local function _rain(token: number): ()
 	end
 end
 
-local function _show(tier: number, reward: string): ()
+-- Truhe oeffnet sich, Muenzen springen heraus (gezeichnete Kreise, hoechstens 5)
+local function _openChest(token: number): ()
+	local lid, chest, card = _lid, _chest, _card
+	if not lid or not chest or not card then
+		return
+	end
+	lid.Rotation = 0
+	lid.Position = UDim2.new(0.5, 0, 0, -4)
+	TweenService:Create(
+		lid,
+		TweenInfo.new(0.35, Enum.EasingStyle.Back, Enum.EasingDirection.Out),
+		{ Rotation = -38, Position = UDim2.new(0.5, -10, 0, -14) }
+	):Play()
+	local coins = if _isLowVfx() then 3 else 5
+	for i = 1, coins do
+		local coin = Instance.new("Frame")
+		coin.Name = "Coin"
+		coin.AnchorPoint = Vector2.new(0.5, 0.5)
+		coin.Size = UDim2.fromOffset(16, 16)
+		coin.Position = UDim2.new(0, 38, 0.5, 0)
+		coin.BackgroundColor3 = UiTheme.COLORS.ACCENT_GOLD
+		coin.BorderSizePixel = 0
+		coin.ZIndex = 6
+		Instance.new("UICorner", coin).CornerRadius = UDim.new(0.5, 0)
+		local rim = Instance.new("UIStroke")
+		rim.Color = Color3.fromRGB(110, 60, 14)
+		rim.Thickness = 2
+		rim.Parent = coin
+		coin.Parent = card
+		local dx = (i - (coins + 1) / 2) * 16
+		TweenService:Create(
+			coin,
+			TweenInfo.new(0.55, Enum.EasingStyle.Quad, Enum.EasingDirection.Out),
+			{ Position = UDim2.fromOffset(38 + dx, -26 - (i % 2) * 12) }
+		):Play()
+		task.delay(0.55, function()
+			if token ~= _token or not coin.Parent then
+				coin:Destroy()
+				return
+			end
+			TweenService:Create(
+				coin,
+				TweenInfo.new(0.5, Enum.EasingStyle.Quad, Enum.EasingDirection.In),
+				{ Position = UDim2.new(0, 38 + dx, 0.5, 4), BackgroundTransparency = 1 }
+			):Play()
+			rim.Transparency = 0.6
+			Debris:AddItem(coin, 0.6)
+		end)
+	end
+end
+
+local function _clearWorld(): ()
+	for _, part in _worldParts do
+		part:Destroy()
+	end
+	table.clear(_worldParts)
+end
+
+local function _fxPart(size: Vector3, cframe: CFrame, color: Color3, transparency: number): Part
+	local part = Instance.new("Part")
+	part.Name = "LevelUpFx"
+	part.Shape = Enum.PartType.Cylinder
+	part.Size = size
+	part.CFrame = cframe
+	part.Color = color
+	part.Material = Enum.Material.Neon
+	part.Transparency = transparency
+	part.Anchored = true
+	part.CanCollide = false
+	part.CanQuery = false
+	part.CanTouch = false
+	part.CastShadow = false
+	part.Parent = workspace
+	table.insert(_worldParts, part)
+	return part
+end
+
+-- Welt-Teil der Zeremonie: Lichtsaeule, Funkenring am Boden, zwei Freudenspruenge, kurzer Kamera-Zoom.
+-- Nur lokale Anzeige; LowVfxMode laesst den Ring weg, DisableCameraShake den Zoom.
+local function _worldCeremony(token: number): ()
+	local character = _player.Character
+	local root = character and character:FindFirstChild("HumanoidRootPart")
+	local humanoid = character and character:FindFirstChildOfClass("Humanoid")
+	if not root or not root:IsA("BasePart") or not humanoid or humanoid.Health <= 0 then
+		return
+	end
+	local floor = root.Position - Vector3.new(0, humanoid.HipHeight + root.Size.Y / 2 - 0.2, 0)
+	local up = CFrame.Angles(0, 0, math.rad(90))
+	local gold = UiTheme.COLORS.ACCENT_GOLD
+	local column = _fxPart(
+		Vector3.new(46, 4.5, 4.5),
+		CFrame.new(floor + Vector3.new(0, 23, 0)) * up,
+		gold,
+		0.6
+	)
+	TweenService:Create(
+		column,
+		TweenInfo.new(2.4, Enum.EasingStyle.Quad, Enum.EasingDirection.In),
+		{ Size = Vector3.new(46, 1.5, 1.5), Transparency = 1 }
+	):Play()
+	Debris:AddItem(column, 2.6)
+	if not _isLowVfx() then
+		local ring = _fxPart(
+			Vector3.new(0.4, 3, 3),
+			CFrame.new(floor + Vector3.new(0, 0.3, 0)) * up,
+			UiTheme.COLORS.ACCENT_AMBER,
+			0.15
+		)
+		TweenService:Create(
+			ring,
+			TweenInfo.new(1.3, Enum.EasingStyle.Quad, Enum.EasingDirection.Out),
+			{ Size = Vector3.new(0.4, 30, 30), Transparency = 1 }
+		):Play()
+		Debris:AddItem(ring, 1.5)
+	end
+	for _, delayTime in { 0.1, 0.85 } do
+		task.delay(delayTime, function()
+			if token == _token and humanoid.Parent and humanoid.Health > 0 then
+				humanoid:ChangeState(Enum.HumanoidStateType.Jumping)
+			end
+		end)
+	end
+	if _player:GetAttribute("DisableCameraShake") ~= true then
+		local camera = workspace.CurrentCamera
+		local fov = camera.FieldOfView
+		TweenService
+			:Create(camera, TweenInfo.new(0.35, Enum.EasingStyle.Quad), { FieldOfView = fov - 5 })
+			:Play()
+		task.delay(0.9, function()
+			TweenService
+				:Create(camera, TweenInfo.new(0.5, Enum.EasingStyle.Quad), { FieldOfView = fov })
+				:Play()
+		end)
+	end
+end
+
+local function _show(tier: number, reward: string, progress: number): ()
 	local gui, root, scale = _gui, _root, _scale
 	if not gui or not root or not scale then
 		return
@@ -310,6 +490,16 @@ local function _show(tier: number, reward: string): ()
 	_clearConfetti()
 	title.Text = "LEVEL UP!"
 	levelText.Text = "Pass level " .. tostring(tier)
+	local fill, barText = _barFill, _barText
+	if fill and barText then
+		fill.Size = UDim2.new(0, 0, 1, -4)
+		barText.Text = "Next: Pass level " .. tostring(tier + 1)
+		TweenService:Create(
+			fill,
+			TweenInfo.new(1.1, Enum.EasingStyle.Quad, Enum.EasingDirection.Out),
+			{ Size = UDim2.new(math.clamp(progress, 0.03, 1), -4, 1, -4) }
+		):Play()
+	end
 	rewardText.Text = reward
 	hint.Text = "Claim it in the Season Pass"
 	local camera = workspace.CurrentCamera
@@ -324,6 +514,8 @@ local function _show(tier: number, reward: string): ()
 	):Play()
 	FeedbackController.playSfx("MYTHIC_DROP")
 	_rain(token)
+	_openChest(token)
+	_worldCeremony(token)
 	task.delay(SHOW_SECONDS - 0.5, function()
 		if token == _token then
 			TweenService:Create(
@@ -349,14 +541,16 @@ function LevelUpController.init(): ()
 		end
 		local reward = if type(payload.reward) == "string" then payload.reward else ""
 		local tier = math.floor(payload.tier)
+		local progress = if type(payload.progress) == "number" then payload.progress else 0
 		PopupQueue.push(SHOW_SECONDS, function()
-			_show(tier, reward)
+			_show(tier, reward, progress)
 		end)
 	end)
 	Players.PlayerRemoving:Connect(function(player: Player)
 		if player == _player then
 			_token += 1
 			_clearConfetti()
+			_clearWorld()
 		end
 	end)
 end

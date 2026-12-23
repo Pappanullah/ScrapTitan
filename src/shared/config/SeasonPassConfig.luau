@@ -12,8 +12,13 @@ export type PassRewardDef = {
 
 SeasonPassConfig.MAX_TIER = 30
 
+-- M-0539: die ersten Stufen kommen schnell (Stufe 1 nach 3 Schnitten a 12 XP, Stufe 2 nach rund 7 weiteren),
+-- damit der erste Level-Up-Moment in den ersten Sekunden kommt. Ab Stufe 3 wie bisher. Keine neuen Speicherfelder:
+-- die Stufe wird immer aus der Gesamt-XP berechnet.
+local EARLY_TIER_XP = { 30, 80 }
+
 function SeasonPassConfig.getXpForTier(tier: number): number
-	return 100 + tier * 35
+	return EARLY_TIER_XP[tier] or (100 + tier * 35)
 end
 
 function SeasonPassConfig.getTierFromXp(totalXp: number): (number, number, number)

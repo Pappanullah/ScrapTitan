@@ -185,6 +185,18 @@ _def("season_xp", true, true, function(player, params)
 	return true, string.format("Saison-XP +%d", math.floor(amount))
 end)
 
+-- Test: Saison-XP auf einen Wert setzen (0 = Neuling), z. B. um die ersten Stufen in der Zeremonie zu pruefen
+_def("season_set", true, true, function(player, params)
+	local amount = _num(params, "amount", 0, 1000000)
+	if not amount then
+		return false, "Zahl fehlt oder ist zu gross"
+	end
+	local session = PlayerDataService.ensureSession(player)
+	session.profile.seasonXp = math.floor(amount)
+	PlayerDataService.sync(player)
+	return true, string.format("Saison-XP gesetzt: %d", math.floor(amount))
+end)
+
 _def("cash_add", true, true, function(player, params)
 	local amount = _num(params, "amount", -1e12, 1e12)
 	if not amount then
