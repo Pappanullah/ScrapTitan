@@ -53,3 +53,6 @@ Reihenfolge beim Hochladen: alphabetisch (das Skript entscheidet); bereits hochg
 | ReactorCore | BB_ShardSwarm | 27 | 324 | Gegner im Spiel (EnemyId ShardSwarm); wird von EnemyService automatisch genommen, alte Form bleibt Ersatz |
 | ReactorCore | BB_RodCharger | 64 | 1440 | Gegner im Spiel (EnemyId RodCharger); wird von EnemyService automatisch genommen, alte Form bleibt Ersatz |
 | ReactorCore | BB_FusionHopper | 64 | 1912 | Gegner im Spiel (EnemyId FusionHopper); wird von EnemyService automatisch genommen, alte Form bleibt Ersatz |
+
+## Hinweis 23.12.2026: Gratis-Weg per Studio (kein FBX-Upload)
+Seit dem Bake-off (`ANLEITUNG_GRATIS_3D.md`) ist `generate_mesh` der Standard fuer neue Gegner. Diese Modelle brauchen keinen FBX-Upload: Studio legt Meshes und Texturen selbst ab. Fuer die 36 Blender-FBX oben bleibt die Upload-Liste als Reserve gueltig; hochgeladen wird weiterhin nur nach dem Satz "Upload jetzt".

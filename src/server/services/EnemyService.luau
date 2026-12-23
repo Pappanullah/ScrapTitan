@@ -181,6 +181,12 @@ local function _buildMeshParts(
 			d.Massless = true
 			d.CastShadow = false
 			d:SetAttribute("KeepColor", true)
+			if d:IsA("MeshPart") and d.TextureID ~= "" then
+				d:SetAttribute("KeepTexture", true)
+				if not hex then
+					d.Color = Color3.new(1, 1, 1)
+				end
+			end
 			d:SetAttribute("IsZoneEnemy", true)
 			d:SetAttribute("EnemyId", def.id)
 			local height = d.Position.Y + d.Size.Y / 2

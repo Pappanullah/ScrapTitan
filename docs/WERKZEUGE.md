@@ -130,3 +130,9 @@ Quelle: https://create.roblox.com/docs/production/publishing/kids-and-select
 | datei_inventar.py | Werkzeug | Groesse, Hash, Verweise | einmal benutzt (Aufraeum-Inventar) |
 | kontaktbogen.py | Werkzeug | Mini-Sammelbloecke je Kategorie mit Dateiname unter jedem Bild | benutzt: 16 Boegen aus 270 Bildern, einer von mir angesehen |
 | gesamtsammlung.py | Werkzeug | erzeugt GESAMTSAMMLUNG.md, LUECKENMATRIX.md (mit Stand erledigt/offen und empfohlener Reihenfolge), 43 Gemini-Auftraege, liest Nachbesserungen; Zahlen (Megabyte, doppelte Hashes, Nummernluecken) werden gemessen | benutzt am 23.12.2026: 285 Bilder, 43 Auftraege (15 erledigt), 9 Nachbesserungen; Bereichs-Zuordnung von mir von Hand gesetzt (Stufe D) |
+| Studio generate_mesh (hintImage + partNames) | Studio-Werkzeug | Gegner-Modell aus Referenzbild in vier Teilen, 2500 Flaechen, Textur | benutzt: 3 Gegner, LavaSlug im Spiel gesehen (B), Standard laut ANLEITUNG_GRATIS_3D |
+| Studio generate_procedural_model | Studio-Werkzeug | Modell aus Primitiven per Skript | benutzt: unbrauchbar (72 Teile, schwarz), nicht verwenden |
+| Studio store_image | Studio-Werkzeug | lokales Bild als IMAGEID fuer andere Werkzeuge | benutzt: 3 Hint-Bilder |
+| Blender-MCP search_assets/import_asset | Werkzeug | Poly Haven, Sketchfab, Poly Pizza | geprueft: Addon zu alt, Bibliotheken aus; braucht Update mit Ja des Nutzers |
+| nvidia-smi | Messung | Grafikspeicher | benutzt: RTX 4060 Laptop, 8188 MiB |
+| rezepte.json (gratis3d) | Datei | Namen, Mesh-IDs, Groessen, Lage erzeugter Modelle zum Wiederaufbau | angelegt fuer 3 Testmodelle |

@@ -38,3 +38,13 @@
 10. Gegner-Formationen: Heiler stehen hinter Tanks, Spucker im Halbkreis; Aufstellung aus Bild 307.
 11. Beute-Teile je Gegnertyp sichtbar (Beutel-Anzeige zeigt das Teil statt nur Zahlen).
 12. Todes-Animation je Typ: Schwarm platzt zu Kugeln, Bluete welkt, Lauerer versinkt (Bild 303).
+13. Hint-Bild-Bogen: je Gegner ein heller Einzelbild-Zuschnitt ohne Rauch, damit `generate_mesh` sauber arbeitet (Schnitt-Skript mit Liste).
+14. Texturfaerbung per Skript: erzeugte Texturen aufhellen und flaechiger machen, damit sie zum Spielzeugstil passen.
+15. Rauch, Funken und Eis als Partikel statt als feste Klumpen im Modell (AnglerBot-Lampe, Turret-Dampf).
+16. Teile-Vertrag je Gegner (`cannon`, `mouth`, `eyes`) und Auftakt-Posen, die diese Teile bewegen statt nur die Wurzel.
+17. Eine Handy-Pruefszene: 20 erzeugte Gegner gleichzeitig, Bildrate und Texturspeicher auf Knopfdruck.
+18. Rezept-Wiederaufbau: ein Studio-Skript liest `rezepte.json` und baut die `BB_`-Vorlage ohne neue Erzeugung.
+19. Gegner-Bibel-Karte: Referenz, Eigenbau, erzeugtes Modell nebeneinander im Spielbuch (Sammelalbum der Gegner).
+20. Neon-Augen als Standardteil: eine kleine Augen-Vorlage, die jedes erzeugte Modell bekommt (Hex je Zone).
+21. Poly-Haven-Texturen (CC0) fuer Boden und Kulissen nach dem Addon-Update pruefen.
+22. Zonenweise Umstellung mit Vorher/Nachher-Foto je Gegner im Album `docs/neubau-360/fotos`.

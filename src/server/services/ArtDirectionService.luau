@@ -152,7 +152,8 @@ local function _style(instance: Instance): ()
 		return
 	end
 
-	if instance:IsA("MeshPart") then
+	-- Erzeugte Gegner-Modelle (Studio generate_mesh) bringen ihre Bemalung mit
+	if instance:IsA("MeshPart") and not instance:GetAttribute("KeepTexture") then
 		instance.TextureID = ""
 	end
 

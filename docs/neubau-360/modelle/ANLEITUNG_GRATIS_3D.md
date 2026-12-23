@@ -1,0 +1,68 @@
+# Gratis-3D-Pipeline (Stand 23.12.2026)
+
+Auftrag: neue Gegner-, Boss- und Titan-Modelle ohne Kosten, ohne Meshy-Credits, nah an den Referenzbildern.
+Jede Aussage hat Quelle und Beweisstufe (A Nutzer, B im Spiel gesehen, C Test, D gelesen, E Vermutung).
+
+## 1. Entscheidung (gemessen, vom Berater gegengelesen)
+
+**Standard: Studio `generate_mesh` mit Referenzbild und vier benannten Teilen, Nacharbeit direkt in Studio.**
+Reserve: Blender-Eigenbau (`tools/referenzen/blender_gegner.py`). Verworfen: `generate_procedural_model`, lokale KI, fremde Bibliotheken als Gegner-Ersatz.
+
+### Bake-off (3 Gegner, 23.12.2026, Beweis B: Fotos und Messwerte)
+Bilder: `docs/neubau-360/modelle/gegner/vergleich_gratis3d.png` (links Referenz, Mitte Blender-Eigenbau, rechts `generate_mesh`), Spielfoto `docs/neubau-360/fotos/gratis3d_lavaslug_im_spiel_pc.jpg`.
+
+| Weg | Dreiecke | Teile | Aehnlichkeit | Farbe je Teil | Zeit je Modell | Kosten | Upload noetig |
+|---|---|---|---|---|---|---|---|
+| Blender-Eigenbau aus Primitiven | 1000 bis 1500 | 1 FBX, Teile per Name | niedrig (Klotzfiguren) | ja, per Hex im Teilnamen | lang (Skript je Modell) | 0 | ja, FBX durch den Nutzer |
+| `generate_mesh` + hintImage + 4 Teilnamen | 2490, 2500, 2492 | 4 MeshParts | hoch (Farbe, Silhouette, Details) | Textur mitgeliefert, keine Hex-Steuerung | ca. 1 bis 2 Minuten | 0 | nein, Studio legt Assets selbst ab |
+| `generate_procedural_model` + Bild | n. a. | 72 (54 Part, 18 Union) | sehr niedrig, schwarz, 3 Beine | nein | ca. 1 Minute | 0 | nein |
+| Lokale Open-Source-KI | n. g. | n. g. | n. g. | n. g. | n. g. | 0 | nein |
+
+Grafikkarte gemessen: NVIDIA GeForce RTX 4060 Laptop, 8188 MiB (`nvidia-smi`), 31,6 GB Arbeitsspeicher, 125 GB frei auf C:. Python hat kein `torch` (nichts installiert, nichts getestet).
+
+### Was `generate_mesh` kann und nicht kann (Messung, Beweis B)
+- Mit `segmentation: explicit` und `partNames` kommen genau die genannten Teile als eigene MeshParts heraus (4 Teile, 4 Texturen je Modell).
+- Das Ergebnis haelt sich an die Hint-Farben (Lava orange auf grauer Schale, Messing am Angler).
+- Schwaechen: Textur matschig, Neon-Teile (Augen, Lava) nicht steuerbar, Beine sind ein Teil, Blickrichtung und Pose kommen aus dem Hint-Bild (AnglerBot als Seitenansicht).
+
+## 2. Ablauf je Modell (feste Checkliste)
+1. **Hint-Bild** aus `docs/ui-neubau/04_ergebnisse/roh/musterspiel` zuschneiden: eine Ansicht, frontal oder Dreiviertel, hell, ohne Rauch, Funken und Schatten (Rauch wurde sonst zu festen Klumpen). Mit `store_image` laden.
+2. **Erzeugen** mit `generate_mesh`: `hintImage`, kurzer englischer `textPrompt`, `segmentation: explicit`, `partNames` (vier, die sich bewegen sollen, z. B. `legs`, `body`, `cannon`, `head`), `maxTriangles 2500`, `size` aus der Zieltabelle (1 Stud = 0,28 m), `async: true`, danach `wait_job_finished`.
+3. **Messen**: Flaechen (EditableMesh), Teile, Groesse; Foto vor und nach.
+4. **Ausrichten**: Boden auf Y = 0, Mitte auf X/Z = 0, Front nach -Z (Root schaut nach vorne). Rezept sichern wie `gratis3d/rezepte.json` (Namen, MeshId, TextureID, Groesse, Lage).
+5. **Teilnamen**: `<Id>__<teil>` **ohne** Hex-Suffix, damit die Textur bleibt. Leuchtaugen als kleine Kugel `<Id>__eye__FFF0A0` hinzufuegen (Hex in `MESH_GLOW`, dann Neon).
+6. **Als Vorlage ablegen**: `ReplicatedStorage.Assets.BB_<Id>`. Der Spielcode (`EnemyService._buildMeshParts`) schweisst die Teile an die Wurzel und setzt `KeepTexture`, wenn eine Textur da ist. `ArtDirectionService` loescht sonst alle MeshPart-Texturen.
+7. **Pruefen im Spiel**: Spawn per DevConsole (`enemy_spawn`), Foto, Treffer, Tod, Auftakt-Pose. Erst dann "gebaut" (Stufe B).
+8. **Speichern**: Vorlagen liegen im Place. Speichern und Veroeffentlichen macht nur der Nutzer nach seinem "Ja".
+
+Zieltabelle: Gegner hoechstens 2500 Flaechen, Boss 5000, Titan 8000, Begleiter 3000.
+
+## 3. Kosten (0 Euro, belegt so weit wie gelesen)
+- `generate_mesh` im Studio-Werkzeug: im Test ohne Zahlungsabfrage, ohne Credits. **Ein Zaehler fuer das Gratis-Kontingent wurde nicht gefunden (unbekannt).** Gemessen: 3 Erzeugungen hintereinander ohne Sperre. Grenzen aus der Quelle: Mesh-Generation-API fuer Spiele 30 je Minute, weiches Limit ([DevForum, 21.07.2025](https://devforum.roblox.com/t/beta-cube-3d-model-updates-better-quality-and-bounding-box-control/3828156)); `/generate` im Assistant braucht die Beta-Funktion "Assistant Mesh Generation" (selbe Quelle). Dauerlauf-Messung steht aus (M-0606).
+- Blender, Rojo, Studio: bereits vorhanden, 0 Euro.
+- Meshy: nicht noetig. Gratis-Tarif ohne Download, 76 von 100 Credits uebrig, nur mit ausdruecklichem Ja.
+
+## 4. Quellenlage zu den anderen Wegen (nichts installiert, nichts geladen)
+| Weg | Aussage | Quelle (gelesen am 23.12.2026) | Stufe |
+|---|---|---|---|
+| Roblox CubePart | Teile-Schema als Vertrag, Repo und Paper veroeffentlicht, Studio-Zugang nicht genannt | [Roblox Newsroom 28.05.2026](https://about.roblox.com/de/newsroom/2026/05/cubepart-roblox-open-vocabulary-part-controllable-3d-generator) | D |
+| Roblox Cube Open Source | Gewichte auf GitHub und Hugging Face; Lizenz widerspruechlich (OpenRAIL laut DevForum, "other" auf Hugging Face) | [GitHub Roblox/cube](https://github.com/Roblox/cube), [DevForum](https://devforum.roblox.com/t/beta-cube-3d-model-updates-better-quality-and-bounding-box-control/3828156) | D |
+| TRELLIS.2 | MIT laut Modellkarte; Abhaengigkeiten nvdiffrast/nvdiffrec getrennt lizenziert; VRAM laut Quellen 16 bis 24 GB (nicht offiziell) | [Hugging Face](https://huggingface.co/microsoft/TRELLIS.2-4B) | D |
+| Hunyuan3D 2 | Lizenzgebiet schliesst EU, Grossbritannien und Suedkorea aus; wegen Wohnort in Deutschland **nicht benutzen** | [HF LICENSE](https://huggingface.co/tencent/Hunyuan3D-2/blob/main/LICENSE) (nur ueber Suchergebnis gelesen) | D |
+| Hugging-Face-Spaces (ZeroGPU) | 5 Minuten je Tag fuer Gratis-Konten (aeltere Seite: 3,5); zusaetzlich Laufgrenze | [Hub-Doku](https://huggingface.co/docs/hub/spaces-zerogpu) | D |
+| Kenney | CC0, auch kommerziell, Namensnennung freiwillig | [kenney.nl/support](https://kenney.nl/support) (nur ueber Suchergebnis) | D |
+| Quaternius | CC0 laut Fremdseiten, eigene Lizenzseite nicht gefunden | Suchergebnisse vom 23.12.2026 (flat.social, Poly Pizza), Seite quaternius.com nicht geoeffnet | E |
+| Poly Pizza | je Modell CC0 oder CC-BY (Namensnennung); Einzelseite entscheidet | [poly.pizza](https://poly.pizza/docs/press) | D |
+| Blender-MCP Bibliotheken | Poly Haven (CC0), Sketchfab (Lizenz je Modell), Poly Pizza; im Test "Addon zu alt", alle drei aus | Werkzeugantwort 23.12.2026 | B |
+| Artefakt-Typ "3D Builds" | laut Server-Anweisung nicht fuer Spiel-Figuren (STEP, STL, 3MF fuer Druckteile) | Anweisung des Artefakt-Servers | D |
+| Claude baut Modelle per Code (Blender-Python) | Das ist die Methode des Eigenbaus; Beitrag mit Sicht-Rueckkopplung beschrieben | [dev.to, 27.05.](https://dev.to/aleksandr_kossarev_e23623/ai-orchestrated-3d-asset-pipeline-from-jpeg-to-game-ready-glb-without-touching-blender-1akf) (nutzt Meshy fuer Bild zu 3D) | D |
+| Die TikTok-Behauptung "1:1 mit Claude Design" | **nicht belegt**; keine Quelle gefunden, die es zeigt | siehe M-0611 | E |
+
+## 5. Offene Punkte vor der Serie (Reihenfolge des Beraters)
+1. Besitzer, Rechte und aktuelle Bedingungen der erzeugten Assets lesen (M-0603, M-0604).
+2. LavaSlug fertig: Neonaugen, Treffer, Tod, Auftakt-Pose, `KeepTexture` schon in der Vorlage.
+3. **Handy-Tor:** 20 gemischte erzeugte Gegner gegen den Eigenbau, Bildrate und Texturspeicher (M-0605). Faellt das durch, bleibt Blender (Reserve).
+4. IcicleTurret und AnglerBot mit besseren Hint-Bildern.
+5. Zonenweise umstellen, auffaelligste zuerst; die alten `BB_`-Modelle bleiben bis zur Abnahme.
+
+Rezepte der drei Testmodelle: `docs/neubau-360/modelle/gratis3d/rezepte.json`. Die Asset-Nummern gehoeren nur in Vorlagen und Doku, nie nach `src/`.

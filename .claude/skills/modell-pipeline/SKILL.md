@@ -7,6 +7,16 @@ description: Neue 3D-Modelle fuer SCRAP TITAN bauen (Titan, Boss, Gegner, Beglei
 
 Quelle: https://vm.tiktok.com/ZN8VGs4em/ (Demonic_Moons_02). Gilt fuer JEDES neue 3D-Modell. Der Nutzer hat 100 Credits fuer die Erzeugung freigegeben (Stand 22.12.2026); nie mehr Credits ausgeben als noetig, je Modell hoechstens eine Erzeugung und ein Rigg.
 
+## NEU 23.12.2026: Gratis-Standard (gilt vor dem Meshy-Ablauf unten)
+Messung und Begruendung: `docs/neubau-360/modelle/ANLEITUNG_GRATIS_3D.md`. Kurz:
+1. Hint-Bild zuschneiden (eine Ansicht, hell, ohne Rauch/Funken/Schatten), mit `store_image` laden.
+2. `generate_mesh` mit `hintImage`, `segmentation: explicit`, vier `partNames`, `maxTriangles 2500`, `size`, `async: true`.
+3. Messen (Flaechen, Teile, Groesse), auf Boden 0 und Front -Z ausrichten, Rezept in `docs/neubau-360/modelle/gratis3d/rezepte.json` sichern.
+4. Teilnamen `<Id>__<teil>` **ohne** Hex-Suffix (sonst wird die Textur weiss uebermalt); Leuchtaugen als Kugel `<Id>__eye__<Hex aus MESH_GLOW>`.
+5. Vorlage `ReplicatedStorage.Assets.BB_<Id>`; Spielcode setzt `KeepTexture` (ArtDirectionService loescht sonst Texturen). Foto im Spiel per DevConsole `enemy_spawn`, vorher 20 Sekunden auf Texturladung warten.
+6. Nie speichern oder veroeffentlichen ohne Ja des Nutzers; Test-Objekte im Edit-Place wieder entfernen.
+Reserve: Blender-Eigenbau `tools/referenzen/blender_gegner.py`. Nicht benutzen: `generate_procedural_model` (72 Teile, schwarz, falsche Groesse). Hunyuan3D wegen Lizenzgebiet (EU ausgeschlossen) nicht benutzen.
+
 ## Ablauf (jeder Schritt mit Beleg: Bild oder Zahl)
 1. **Referenzbogen schreiben.** Ein Prompt fuer EIN legendaeres Low-Poly-Wesen, mehrere Ansichten (vorn, Seite, hinten, schraeg), neutraler Hintergrund. Aufbau: `CREATURE:` (Grundform), `CROWN/HEAD:` (Kopf, Krone), `DETAILS:` (Zahnraeder, Nieten, Schmuck). Hell, bunt, spielzeughaft, dicke Formen, kein Text.
 2. **Bild erzeugen** (`generate_image` im Blender-MCP, braucht "Images (Nano Banana)" in der Blender-Seitenleiste; oder der Nutzer zeichnet den Bogen in Gemini/ChatGPT und gibt den Dateipfad). Datei in `docs/neubau-360/modelle/<name>/referenz.png`.
