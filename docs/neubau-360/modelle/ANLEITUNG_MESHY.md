@@ -22,3 +22,10 @@ Das ist fal.ai: auf **fal.ai/dashboard/keys** einen Schluessel erzeugen und ins 
 
 ## Addon-Update
 Das Blender-Addon ist alt (2.7, aktuell 2.11). Mit Deinem Ja aktualisiere ich es; danach in Blender: Bearbeiten, Einstellungen, Add-ons, "MCP for Blender" aus- und einschalten, dann in der Seitenleiste **Start MCP Server**.
+
+## Probelauf Studio-Werkzeug generate_mesh (23.12.2026, kostenlos, Moor-Lauerer)
+
+- Eingabe: Text "cute low-poly toy mud crab ... purple dome shell, magenta eyes, big claws" mit maxTriangles 2500, ein Stueck.
+- Ergebnis (gemessen): ein MeshPart, 2492 Flaechen, Textur dran, 4.46 x 4.0 x 4.39 Stud, Erzeugung unter einer Minute, keine Credits.
+- Vergleich mit meinem Blender-Modell (1158 Dreiecke, 9 Teile): Studio-Krabbe sieht weicher und "gemalter" aus, hat aber orange statt violette Scheren, Gesicht unter dem Panzer, Augen auf Stielen statt der Leuchtaugen aus dem Bogen. Sie ist ein Stueck: keine Neon-Augen, keine Teilgruppen, Farbe nicht pro Gegner steuerbar, Gesicht folgt nicht dem Bogen. Mein Modell folgt dem Bogen genau und kostet halb so viele Dreiecke.
+- Entscheidung: Blender-Eigenbau bleibt der Weg fuer die 36 Gegner; generate_mesh taugt als Ideengeber oder fuer Deko-Props, nicht fuer Gegner mit festem Bogen. Das Probemodell wurde wieder aus dem Place geloescht (nur das Test-Modell im Edit-Place, nichts gespeichert).
