@@ -2180,25 +2180,44 @@ do
 	end
 end
 
--- 37. Claude-Design-Modelle: jede GLB hat eindeutige Teilnamen und bleibt im Dreiecksbudget; ab Lauf v2 mit 8 Clips und extras
+-- 37. Claude-Design-Modelle: jede GLB hat eindeutige Teilnamen und bleibt im Dreiecksbudget; ab Lauf v2 und im Ordner ausgabe mit 8 Clips, extras, Vertexfarben und Blick -Z
 do
 	local checkName =
-		"37. Claude-Design-GLB: Namen eindeutig, Dreiecke im Budget, v2 mit Clips und extras"
+		"37. Claude-Design-GLB: Namen eindeutig, Dreiecke im Budget, v2 und ausgabe mit Clips, extras, Vertexfarben"
 	local serde = require("@lune/serde")
-	local dir = "docs/neubau-360/modelle/claude_design"
 	local problems: { string } = {}
 	local files = 0
-	for _, entry in fs.readDir(dir) do
-		if string.match(entry, "%.glb$") then
-			files += 1
-			local data = fs.readFile(dir .. "/" .. entry)
-			if string.sub(data, 1, 4) ~= "glTF" then
-				table.insert(problems, entry .. ": keine GLB")
-			else
+	local budgets: { [string]: number } =
+		{ ENEMY = 2500, BOSS = 5000, TITAN = 8000, COMPANION = 3000 }
+	local specs = {
+		{ dir = "docs/neubau-360/modelle/claude_design", strict = false },
+		{ dir = "docs/neubau-360/modelle/claude_design/ausgabe", strict = true },
+	}
+	for _, spec in specs do
+		local dir = spec.dir
+		if not fs.isDir(dir) then
+			continue
+		end
+		for _, entry in fs.readDir(dir) do
+			if string.match(entry, "%.glb$") then
+				files += 1
+				local data = fs.readFile(dir .. "/" .. entry)
+				if string.sub(data, 1, 4) ~= "glTF" then
+					table.insert(problems, entry .. ": keine GLB")
+					continue
+				end
 				local jsonLen = string.unpack("<I4", data, 13)
 				local json = serde.decode("json", string.sub(data, 21, 20 + jsonLen))
 				local budget = 2500
-				if string.find(entry, "boss", 1, true) then
+				if spec.strict then
+					local manifestPath = dir
+						.. "/"
+						.. string.gsub(entry, "%.glb$", "_manifest.json")
+					if fs.isFile(manifestPath) then
+						local manifest = serde.decode("json", fs.readFile(manifestPath))
+						budget = budgets[string.upper(tostring(manifest.type))] or 2500
+					end
+				elseif string.find(entry, "boss", 1, true) then
 					budget = 5000
 				elseif string.find(entry, "titan", 1, true) then
 					budget = 8000
@@ -2209,6 +2228,7 @@ do
 				local tris = 0
 				local withExtras = 0
 				local meshNodes = 0
+				local withColor = 0
 				for _, node in json.nodes do
 					if seen[node.name] then
 						table.insert(problems, entry .. ": doppelter Teilname " .. node.name)
@@ -2220,10 +2240,20 @@ do
 							withExtras += 1
 						end
 						for _, prim in json.meshes[node.mesh + 1].primitives do
+							if prim.attributes.COLOR_0 ~= nil then
+								withColor += 1
+							end
 							local acc = if prim.indices ~= nil
 								then json.accessors[prim.indices + 1]
 								else json.accessors[prim.attributes.POSITION + 1]
 							tris += acc.count // 3
+						end
+					elseif spec.strict and node.extras ~= nil and node.extras.front ~= nil then
+						if node.extras.front ~= "-Z" then
+							table.insert(
+								problems,
+								entry .. ": Blick " .. tostring(node.extras.front) .. " statt -Z"
+							)
 						end
 					end
 				end
@@ -2233,7 +2263,9 @@ do
 						string.format("%s: %d Dreiecke, Budget %d", entry, tris, budget)
 					)
 				end
-				if string.find(entry, "_v%d") and not string.find(entry, "_v1") then
+				if
+					spec.strict or (string.find(entry, "_v%d") and not string.find(entry, "_v1"))
+				then
 					local clips = if json.animations then #json.animations else 0
 					if clips < 8 then
 						table.insert(
@@ -2253,11 +2285,22 @@ do
 						)
 					end
 				end
+				if spec.strict and withColor < meshNodes then
+					table.insert(
+						problems,
+						string.format(
+							"%s: %d von %d Teilen ohne Vertexfarben COLOR_0",
+							entry,
+							meshNodes - withColor,
+							meshNodes
+						)
+					)
+				end
 			end
 		end
 	end
 	if files == 0 then
-		table.insert(problems, "keine GLB im Ordner " .. dir)
+		table.insert(problems, "keine GLB in claude_design")
 	end
 	if #problems == 0 then
 		recordPass(checkName, files .. " GLB geprueft")

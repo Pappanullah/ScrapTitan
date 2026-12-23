@@ -31,7 +31,7 @@ BODY PARTS (exact names, English snake_case): body, head, eye_L, eye_R, eye_pupi
 GLOW PARTS (separate meshes, hex from rule F): eye_L, eye_R = FFF0A0; the zone glow (FF7A1A) on every energy part (core, lamp, crystal, vent)
 ATTACK STYLE: swells up, then a pulse ring around the body; telegraph = body grows, top opens; windup exactly 1.1 s with a clear body telegraph and a ground warning ring.
 PERSONALITY: pick one that fits the reference face; animation timing follows it. Behaviour type in the game: bloom. Telegraph pose from the design notes: Aufblaehen: Koerper waechst, Kelch oeffnet sich.
-TARGET SIZE (studs, W x H x D): 5.0 x 5.5 x 7.0
+TARGET SIZE (studs, W x H x D): 6.6 x 4.8 x 7.0
 REFERENCE IMAGE: ref_03_front = LavaSlug_vorne.jpg, ref_04_side = LavaSlug_seite.jpg, ref_05_back = LavaSlug_hinten.jpg, ref_06_threequarter = LavaSlug_schraeg.jpg (all four attached; they are crops of one model sheet; ignore smoke, sparks and the ground shadow)
 VARIANTS TO PROVE REUSABILITY: none (skip the variant selector).
 

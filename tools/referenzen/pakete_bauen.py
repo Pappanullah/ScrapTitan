@@ -79,6 +79,11 @@ SHAPE = {
 }
 
 
+# Vom Nutzer festgelegte Zielgroessen (Breite, Hoehe, Tiefe in Studs) statt der alten Spielteile.
+# LavaSlug: breit wie im Referenzbild, Entscheidung 23.12.2026 (M-0623).
+TARGET_OVERRIDE = {"LavaSlug": [6.6, 4.8, 7.0]}
+
+
 def parse_config():
     src = open(os.path.join(ROOT, "src", "shared", "config", "EnemyConfig.luau"), encoding="utf-8").read()
     out = {}
@@ -102,7 +107,7 @@ def parse_config():
         out[eid] = {
             "windup": float(windup.group(1)) if windup else 0.8,
             "behavior": behavior.group(1) if behavior else "chaser",
-            "dims": dims,
+            "dims": TARGET_OVERRIDE.get(eid, dims),
         }
     return out
 

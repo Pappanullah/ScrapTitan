@@ -1,0 +1,1587 @@
+{
+ "id": "SnowGolem",
+ "type": "ENEMY",
+ "seed": 11,
+ "unit": "1 = 1 stud",
+ "up": "Y",
+ "front": "-Z",
+ "triangles": 2486,
+ "budget": 2500,
+ "boundingBox": [
+  12.2,
+  9.8,
+  6
+ ],
+ "groundOffset": 0,
+ "symmetryError": 0,
+ "parts": [
+  {
+   "name": "hip_plate",
+   "gameName": "SnowGolem__hip_plate__A67A32",
+   "triangles": 70,
+   "vertices": 41,
+   "size": [
+    4.086,
+    1.485,
+    2.798
+   ],
+   "pivot": [
+    0,
+    3.299,
+    0.099
+   ],
+   "parent": "SnowGolem",
+   "colour": "#A67A32",
+   "glow": false,
+   "material": "SmoothPlastic"
+  },
+  {
+   "name": "body",
+   "gameName": "SnowGolem__body__B9D4E8",
+   "triangles": 84,
+   "vertices": 56,
+   "size": [
+    4.896,
+    1.552,
+    3.539
+   ],
+   "pivot": [
+    0,
+    3.687,
+    0.099
+   ],
+   "parent": "hip_plate",
+   "colour": "#B9D4E8",
+   "glow": false,
+   "material": "SmoothPlastic"
+  },
+  {
+   "name": "dark_joints",
+   "gameName": "SnowGolem__dark_joints__5C4A42",
+   "triangles": 84,
+   "vertices": 64,
+   "size": [
+    3.945,
+    4.969,
+    4.02
+   ],
+   "pivot": [
+    0,
+    3.784,
+    0.021
+   ],
+   "parent": "body",
+   "colour": "#5C4A42",
+   "glow": false,
+   "material": "SmoothPlastic"
+  },
+  {
+   "name": "armor_plate_front",
+   "gameName": "SnowGolem__armor_plate_front__B98A3A",
+   "triangles": 154,
+   "vertices": 85,
+   "size": [
+    6.19,
+    3.745,
+    4.178
+   ],
+   "pivot": [
+    0,
+    4.463,
+    0.021
+   ],
+   "parent": "body",
+   "colour": "#B98A3A",
+   "glow": false,
+   "material": "SmoothPlastic"
+  },
+  {
+   "name": "rivet_band",
+   "gameName": "SnowGolem__rivet_band__7A4E1C",
+   "triangles": 96,
+   "vertices": 108,
+   "size": [
+    5.271,
+    4.204,
+    5.134
+   ],
+   "pivot": [
+    0,
+    4.463,
+    0.021
+   ],
+   "parent": "armor_plate_front",
+   "colour": "#7A4E1C",
+   "glow": false,
+   "material": "SmoothPlastic"
+  },
+  {
+   "name": "snow_collar",
+   "gameName": "SnowGolem__snow_collar__D3E7F5",
+   "triangles": 160,
+   "vertices": 105,
+   "size": [
+    6.695,
+    2.377,
+    3.51
+   ],
+   "pivot": [
+    0,
+    7.18,
+    0.021
+   ],
+   "parent": "armor_plate_front",
+   "colour": "#D3E7F5",
+   "glow": false,
+   "material": "SmoothPlastic"
+  },
+  {
+   "name": "back_pack",
+   "gameName": "SnowGolem__back_pack__C69845",
+   "triangles": 38,
+   "vertices": 24,
+   "size": [
+    3.237,
+    2.426,
+    1.032
+   ],
+   "pivot": [
+    0,
+    6.355,
+    1.803
+   ],
+   "parent": "armor_plate_front",
+   "colour": "#C69845",
+   "glow": false,
+   "material": "SmoothPlastic"
+  },
+  {
+   "name": "vent_core",
+   "gameName": "SnowGolem__vent_core__7FE8FF",
+   "triangles": 38,
+   "vertices": 24,
+   "size": [
+    1.254,
+    0.815,
+    0.273
+   ],
+   "pivot": [
+    0,
+    6.307,
+    2.727
+   ],
+   "parent": "back_pack",
+   "colour": "#7FE8FF",
+   "glow": true,
+   "material": "Neon"
+  },
+  {
+   "name": "head",
+   "gameName": "SnowGolem__head__D3E7F5",
+   "triangles": 152,
+   "vertices": 87,
+   "size": [
+    3.711,
+    3.105,
+    3.538
+   ],
+   "pivot": [
+    0,
+    6.695,
+    -0.29
+   ],
+   "parent": "body",
+   "colour": "#D3E7F5",
+   "glow": false,
+   "material": "SmoothPlastic"
+  },
+  {
+   "name": "face_mask",
+   "gameName": "SnowGolem__face_mask__C69845",
+   "triangles": 152,
+   "vertices": 102,
+   "size": [
+    3.763,
+    2.465,
+    2.498
+   ],
+   "pivot": [
+    0,
+    7.374,
+    -1.186
+   ],
+   "parent": "head",
+   "colour": "#C69845",
+   "glow": false,
+   "material": "SmoothPlastic"
+  },
+  {
+   "name": "visor",
+   "gameName": "SnowGolem__visor__33201A",
+   "triangles": 28,
+   "vertices": 26,
+   "size": [
+    2.668,
+    1.795,
+    0.806
+   ],
+   "pivot": [
+    0,
+    7.374,
+    -1.186
+   ],
+   "parent": "face_mask",
+   "colour": "#33201A",
+   "glow": false,
+   "material": "SmoothPlastic"
+  },
+  {
+   "name": "eye_L",
+   "gameName": "SnowGolem__eye_L__FFF0A0",
+   "triangles": 30,
+   "vertices": 21,
+   "size": [
+    0.892,
+    0.529,
+    0.195
+   ],
+   "pivot": [
+    -0.748,
+    7.627,
+    -2.549
+   ],
+   "parent": "visor",
+   "colour": "#FFF0A0",
+   "glow": true,
+   "material": "Neon"
+  },
+  {
+   "name": "eye_pupil_L",
+   "gameName": "SnowGolem__eye_pupil_L__A8641C",
+   "triangles": 21,
+   "vertices": 15,
+   "size": [
+    0.194,
+    0.238,
+    0.165
+   ],
+   "pivot": [
+    -0.748,
+    7.627,
+    -2.452
+   ],
+   "parent": "eye_L",
+   "colour": "#A8641C",
+   "glow": false,
+   "material": "SmoothPlastic"
+  },
+  {
+   "name": "shoulder_L",
+   "gameName": "SnowGolem__shoulder_L__C69845",
+   "triangles": 150,
+   "vertices": 86,
+   "size": [
+    3.488,
+    3.117,
+    3.398
+   ],
+   "pivot": [
+    -3.136,
+    6.695,
+    0.099
+   ],
+   "parent": "body",
+   "colour": "#C69845",
+   "glow": false,
+   "material": "SmoothPlastic"
+  },
+  {
+   "name": "gear_decal_L",
+   "gameName": "SnowGolem__gear_decal_L__7A4E1C",
+   "triangles": 54,
+   "vertices": 40,
+   "size": [
+    1.149,
+    1.473,
+    1.557
+   ],
+   "pivot": [
+    -5.123,
+    7.338,
+    0.099
+   ],
+   "parent": "shoulder_L",
+   "colour": "#7A4E1C",
+   "glow": false,
+   "material": "SmoothPlastic"
+  },
+  {
+   "name": "arm_L",
+   "gameName": "SnowGolem__arm_L__B9D4E8",
+   "triangles": 32,
+   "vertices": 24,
+   "size": [
+    2.179,
+    2.161,
+    1.842
+   ],
+   "pivot": [
+    -3.742,
+    6.355,
+    0.148
+   ],
+   "parent": "body",
+   "colour": "#B9D4E8",
+   "glow": false,
+   "material": "SmoothPlastic"
+  },
+  {
+   "name": "elbow_L",
+   "gameName": "SnowGolem__elbow_L__5C4A42",
+   "triangles": 48,
+   "vertices": 32,
+   "size": [
+    1.982,
+    0.815,
+    1.87
+   ],
+   "pivot": [
+    -4.4,
+    4.803,
+    0.44
+   ],
+   "parent": "arm_L",
+   "colour": "#5C4A42",
+   "glow": false,
+   "material": "SmoothPlastic"
+  },
+  {
+   "name": "forearm_L",
+   "gameName": "SnowGolem__forearm_L__CDE3F2",
+   "triangles": 54,
+   "vertices": 32,
+   "size": [
+    2.213,
+    2.583,
+    2.442
+   ],
+   "pivot": [
+    -4.4,
+    4.803,
+    0.44
+   ],
+   "parent": "arm_L",
+   "colour": "#CDE3F2",
+   "glow": false,
+   "material": "SmoothPlastic"
+  },
+  {
+   "name": "fist_L",
+   "gameName": "SnowGolem__fist_L__B98A3A",
+   "triangles": 206,
+   "vertices": 124,
+   "size": [
+    3.115,
+    3.98,
+    3.513
+   ],
+   "pivot": [
+    -4.511,
+    3.983,
+    -0.07
+   ],
+   "parent": "forearm_L",
+   "colour": "#B98A3A",
+   "glow": false,
+   "material": "SmoothPlastic"
+  },
+  {
+   "name": "leg_L",
+   "gameName": "SnowGolem__leg_L__CDE3F2",
+   "triangles": 24,
+   "vertices": 17,
+   "size": [
+    2.55,
+    2.577,
+    1.907
+   ],
+   "pivot": [
+    -1.365,
+    3.396,
+    0.099
+   ],
+   "parent": "hip_plate",
+   "colour": "#CDE3F2",
+   "glow": false,
+   "material": "SmoothPlastic"
+  },
+  {
+   "name": "shin_L",
+   "gameName": "SnowGolem__shin_L__CDE3F2",
+   "triangles": 28,
+   "vertices": 16,
+   "size": [
+    1.942,
+    1.242,
+    1.908
+   ],
+   "pivot": [
+    -2.175,
+    1.892,
+    0.051
+   ],
+   "parent": "leg_L",
+   "colour": "#CDE3F2",
+   "glow": false,
+   "material": "SmoothPlastic"
+  },
+  {
+   "name": "foot_L",
+   "gameName": "SnowGolem__foot_L__D3E7F5",
+   "triangles": 44,
+   "vertices": 24,
+   "size": [
+    2.347,
+    0.951,
+    2.842
+   ],
+   "pivot": [
+    -2.175,
+    0.825,
+    0.197
+   ],
+   "parent": "shin_L",
+   "colour": "#D3E7F5",
+   "glow": false,
+   "material": "SmoothPlastic"
+  },
+  {
+   "name": "knee_L",
+   "gameName": "SnowGolem__knee_L__C69845",
+   "triangles": 24,
+   "vertices": 17,
+   "size": [
+    1.376,
+    1.32,
+    0.604
+   ],
+   "pivot": [
+    -2.124,
+    1.921,
+    -0.436
+   ],
+   "parent": "leg_L",
+   "colour": "#C69845",
+   "glow": false,
+   "material": "SmoothPlastic"
+  },
+  {
+   "name": "eye_R",
+   "gameName": "SnowGolem__eye_R__FFF0A0",
+   "triangles": 30,
+   "vertices": 21,
+   "size": [
+    0.892,
+    0.529,
+    0.195
+   ],
+   "pivot": [
+    0.748,
+    7.627,
+    -2.549
+   ],
+   "parent": "visor",
+   "colour": "#FFF0A0",
+   "glow": true,
+   "material": "Neon"
+  },
+  {
+   "name": "eye_pupil_R",
+   "gameName": "SnowGolem__eye_pupil_R__A8641C",
+   "triangles": 21,
+   "vertices": 15,
+   "size": [
+    0.194,
+    0.238,
+    0.165
+   ],
+   "pivot": [
+    0.748,
+    7.627,
+    -2.452
+   ],
+   "parent": "eye_R",
+   "colour": "#A8641C",
+   "glow": false,
+   "material": "SmoothPlastic"
+  },
+  {
+   "name": "shoulder_R",
+   "gameName": "SnowGolem__shoulder_R__C69845",
+   "triangles": 150,
+   "vertices": 86,
+   "size": [
+    3.488,
+    3.117,
+    3.398
+   ],
+   "pivot": [
+    3.136,
+    6.695,
+    0.099
+   ],
+   "parent": "body",
+   "colour": "#C69845",
+   "glow": false,
+   "material": "SmoothPlastic"
+  },
+  {
+   "name": "gear_decal_R",
+   "gameName": "SnowGolem__gear_decal_R__7A4E1C",
+   "triangles": 54,
+   "vertices": 40,
+   "size": [
+    1.149,
+    1.473,
+    1.557
+   ],
+   "pivot": [
+    5.123,
+    7.338,
+    0.099
+   ],
+   "parent": "shoulder_R",
+   "colour": "#7A4E1C",
+   "glow": false,
+   "material": "SmoothPlastic"
+  },
+  {
+   "name": "arm_R",
+   "gameName": "SnowGolem__arm_R__B9D4E8",
+   "triangles": 32,
+   "vertices": 24,
+   "size": [
+    2.179,
+    2.161,
+    1.842
+   ],
+   "pivot": [
+    3.742,
+    6.355,
+    0.148
+   ],
+   "parent": "body",
+   "colour": "#B9D4E8",
+   "glow": false,
+   "material": "SmoothPlastic"
+  },
+  {
+   "name": "elbow_R",
+   "gameName": "SnowGolem__elbow_R__5C4A42",
+   "triangles": 48,
+   "vertices": 32,
+   "size": [
+    1.982,
+    0.815,
+    1.87
+   ],
+   "pivot": [
+    4.4,
+    4.803,
+    0.44
+   ],
+   "parent": "arm_R",
+   "colour": "#5C4A42",
+   "glow": false,
+   "material": "SmoothPlastic"
+  },
+  {
+   "name": "forearm_R",
+   "gameName": "SnowGolem__forearm_R__CDE3F2",
+   "triangles": 54,
+   "vertices": 32,
+   "size": [
+    2.213,
+    2.583,
+    2.442
+   ],
+   "pivot": [
+    4.4,
+    4.803,
+    0.44
+   ],
+   "parent": "arm_R",
+   "colour": "#CDE3F2",
+   "glow": false,
+   "material": "SmoothPlastic"
+  },
+  {
+   "name": "fist_R",
+   "gameName": "SnowGolem__fist_R__B98A3A",
+   "triangles": 206,
+   "vertices": 124,
+   "size": [
+    3.115,
+    3.98,
+    3.513
+   ],
+   "pivot": [
+    4.511,
+    3.983,
+    -0.07
+   ],
+   "parent": "forearm_R",
+   "colour": "#B98A3A",
+   "glow": false,
+   "material": "SmoothPlastic"
+  },
+  {
+   "name": "leg_R",
+   "gameName": "SnowGolem__leg_R__CDE3F2",
+   "triangles": 24,
+   "vertices": 17,
+   "size": [
+    2.55,
+    2.577,
+    1.907
+   ],
+   "pivot": [
+    1.365,
+    3.396,
+    0.099
+   ],
+   "parent": "hip_plate",
+   "colour": "#CDE3F2",
+   "glow": false,
+   "material": "SmoothPlastic"
+  },
+  {
+   "name": "shin_R",
+   "gameName": "SnowGolem__shin_R__CDE3F2",
+   "triangles": 28,
+   "vertices": 16,
+   "size": [
+    1.942,
+    1.242,
+    1.908
+   ],
+   "pivot": [
+    2.175,
+    1.892,
+    0.051
+   ],
+   "parent": "leg_R",
+   "colour": "#CDE3F2",
+   "glow": false,
+   "material": "SmoothPlastic"
+  },
+  {
+   "name": "foot_R",
+   "gameName": "SnowGolem__foot_R__D3E7F5",
+   "triangles": 44,
+   "vertices": 24,
+   "size": [
+    2.347,
+    0.951,
+    2.842
+   ],
+   "pivot": [
+    2.175,
+    0.825,
+    0.197
+   ],
+   "parent": "shin_R",
+   "colour": "#D3E7F5",
+   "glow": false,
+   "material": "SmoothPlastic"
+  },
+  {
+   "name": "knee_R",
+   "gameName": "SnowGolem__knee_R__C69845",
+   "triangles": 24,
+   "vertices": 17,
+   "size": [
+    1.376,
+    1.32,
+    0.604
+   ],
+   "pivot": [
+    2.124,
+    1.921,
+    -0.436
+   ],
+   "parent": "leg_R",
+   "colour": "#C69845",
+   "glow": false,
+   "material": "SmoothPlastic"
+  }
+ ],
+ "joints": [
+  {
+   "name": "Root_to_hip_plate",
+   "type": "Motor6D",
+   "part0": "Root",
+   "part1": "hip_plate",
+   "C0": [
+    0,
+    3.299,
+    0.099
+   ],
+   "C1": [
+    0,
+    0.277,
+    0
+   ]
+  },
+  {
+   "name": "hip_plate_to_body",
+   "type": "Motor6D",
+   "part0": "hip_plate",
+   "part1": "body",
+   "C0": [
+    0,
+    0.665,
+    0
+   ],
+   "C1": [
+    0,
+    -0.194,
+    0.146
+   ]
+  },
+  {
+   "name": "body_to_dark_joints",
+   "type": "Motor6D",
+   "part0": "body",
+   "part1": "dark_joints",
+   "C0": [
+    0,
+    -0.097,
+    0.068
+   ],
+   "C1": [
+    0,
+    -2.339,
+    -0.598
+   ]
+  },
+  {
+   "name": "body_to_armor_plate_front",
+   "type": "Motor6D",
+   "part0": "body",
+   "part1": "armor_plate_front",
+   "C0": [
+    0,
+    0.582,
+    0.068
+   ],
+   "C1": [
+    0,
+    -1.62,
+    0
+   ]
+  },
+  {
+   "name": "armor_plate_front_to_rivet_band",
+   "type": "Motor6D",
+   "part0": "armor_plate_front",
+   "part1": "rivet_band",
+   "C0": [
+    0,
+    -1.62,
+    0
+   ],
+   "C1": [
+    0,
+    -0.742,
+    -0.374
+   ]
+  },
+  {
+   "name": "armor_plate_front_to_snow_collar",
+   "type": "Motor6D",
+   "part0": "armor_plate_front",
+   "part1": "snow_collar",
+   "C0": [
+    0,
+    1.096,
+    0
+   ],
+   "C1": [
+    0,
+    0.461,
+    0.756
+   ]
+  },
+  {
+   "name": "armor_plate_front_to_back_pack",
+   "type": "Motor6D",
+   "part0": "armor_plate_front",
+   "part1": "back_pack",
+   "C0": [
+    0,
+    0.272,
+    1.781
+   ],
+   "C1": [
+    0,
+    0,
+    -0.467
+   ]
+  },
+  {
+   "name": "back_pack_to_vent_core",
+   "type": "Motor6D",
+   "part0": "back_pack",
+   "part1": "vent_core",
+   "C0": [
+    0,
+    -0.049,
+    0.458
+   ],
+   "C1": [
+    0,
+    0,
+    -0.136
+   ]
+  },
+  {
+   "name": "body_to_head",
+   "type": "Motor6D",
+   "part0": "body",
+   "part1": "head",
+   "C0": [
+    0,
+    2.814,
+    -0.243
+   ],
+   "C1": [
+    0,
+    -1.552,
+    0.9
+   ]
+  },
+  {
+   "name": "head_to_face_mask",
+   "type": "Motor6D",
+   "part0": "head",
+   "part1": "face_mask",
+   "C0": [
+    0,
+    -0.873,
+    0.004
+   ],
+   "C1": [
+    0,
+    0.126,
+    0.538
+   ]
+  },
+  {
+   "name": "face_mask_to_visor",
+   "type": "Motor6D",
+   "part0": "face_mask",
+   "part1": "visor",
+   "C0": [
+    0,
+    0.126,
+    0.538
+   ],
+   "C1": [
+    0,
+    0.18,
+    1.411
+   ]
+  },
+  {
+   "name": "visor_to_eye_L",
+   "type": "Motor6D",
+   "part0": "visor",
+   "part1": "eye_L",
+   "C0": [
+    -0.748,
+    0.432,
+    0.048
+   ],
+   "C1": [
+    0,
+    0,
+    0.097
+   ]
+  },
+  {
+   "name": "eye_L_to_eye_pupil_L",
+   "type": "Motor6D",
+   "part0": "eye_L",
+   "part1": "eye_pupil_L",
+   "C0": [
+    0,
+    0,
+    0.195
+   ],
+   "C1": [
+    -0.046,
+    0,
+    0.307
+   ]
+  },
+  {
+   "name": "body_to_shoulder_L",
+   "type": "Motor6D",
+   "part0": "body",
+   "part1": "shoulder_L",
+   "C0": [
+    -3.136,
+    2.814,
+    0.146
+   ],
+   "C1": [
+    0.402,
+    -0.235,
+    -0.003
+   ]
+  },
+  {
+   "name": "shoulder_L_to_gear_decal_L",
+   "type": "Motor6D",
+   "part0": "shoulder_L",
+   "part1": "gear_decal_L",
+   "C0": [
+    -1.586,
+    0.408,
+    -0.003
+   ],
+   "C1": [
+    -0.017,
+    0.011,
+    0
+   ]
+  },
+  {
+   "name": "body_to_arm_L",
+   "type": "Motor6D",
+   "part0": "body",
+   "part1": "arm_L",
+   "C0": [
+    -3.742,
+    2.474,
+    0.195
+   ],
+   "C1": [
+    0.347,
+    0.777,
+    -0.153
+   ]
+  },
+  {
+   "name": "arm_L_to_elbow_L",
+   "type": "Motor6D",
+   "part0": "arm_L",
+   "part1": "elbow_L",
+   "C0": [
+    -0.311,
+    -0.776,
+    0.14
+   ],
+   "C1": [
+    0,
+    -0.116,
+    -0.049
+   ]
+  },
+  {
+   "name": "arm_L_to_forearm_L",
+   "type": "Motor6D",
+   "part0": "arm_L",
+   "part1": "forearm_L",
+   "C0": [
+    -0.311,
+    -0.776,
+    0.14
+   ],
+   "C1": [
+    0.153,
+    0.966,
+    0.641
+   ]
+  },
+  {
+   "name": "forearm_L_to_fist_L",
+   "type": "Motor6D",
+   "part0": "forearm_L",
+   "part1": "fist_L",
+   "C0": [
+    0.042,
+    0.146,
+    0.132
+   ],
+   "C1": [
+    0.032,
+    1.033,
+    0.568
+   ]
+  },
+  {
+   "name": "hip_plate_to_leg_L",
+   "type": "Motor6D",
+   "part0": "hip_plate",
+   "part1": "leg_L",
+   "C0": [
+    -1.365,
+    0.374,
+    0
+   ],
+   "C1": [
+    0.358,
+    0.685,
+    0
+   ]
+  },
+  {
+   "name": "leg_L_to_shin_L",
+   "type": "Motor6D",
+   "part0": "leg_L",
+   "part1": "shin_L",
+   "C0": [
+    -0.451,
+    -0.819,
+    -0.049
+   ],
+   "C1": [
+    0,
+    0.456,
+    0.029
+   ]
+  },
+  {
+   "name": "shin_L_to_foot_L",
+   "type": "Motor6D",
+   "part0": "shin_L",
+   "part1": "foot_L",
+   "C0": [
+    0,
+    -0.611,
+    0.175
+   ],
+   "C1": [
+    0.051,
+    0.349,
+    0.487
+   ]
+  },
+  {
+   "name": "leg_L_to_knee_L",
+   "type": "Motor6D",
+   "part0": "leg_L",
+   "part1": "knee_L",
+   "C0": [
+    -0.401,
+    -0.79,
+    -0.535
+   ],
+   "C1": [
+    0,
+    0,
+    0.399
+   ]
+  },
+  {
+   "name": "visor_to_eye_R",
+   "type": "Motor6D",
+   "part0": "visor",
+   "part1": "eye_R",
+   "C0": [
+    0.748,
+    0.432,
+    0.048
+   ],
+   "C1": [
+    0,
+    0,
+    0.097
+   ]
+  },
+  {
+   "name": "eye_R_to_eye_pupil_R",
+   "type": "Motor6D",
+   "part0": "eye_R",
+   "part1": "eye_pupil_R",
+   "C0": [
+    0,
+    0,
+    0.195
+   ],
+   "C1": [
+    0.046,
+    0,
+    0.307
+   ]
+  },
+  {
+   "name": "body_to_shoulder_R",
+   "type": "Motor6D",
+   "part0": "body",
+   "part1": "shoulder_R",
+   "C0": [
+    3.136,
+    2.814,
+    0.146
+   ],
+   "C1": [
+    -0.402,
+    -0.235,
+    -0.003
+   ]
+  },
+  {
+   "name": "shoulder_R_to_gear_decal_R",
+   "type": "Motor6D",
+   "part0": "shoulder_R",
+   "part1": "gear_decal_R",
+   "C0": [
+    1.586,
+    0.408,
+    -0.003
+   ],
+   "C1": [
+    0.017,
+    0.011,
+    0
+   ]
+  },
+  {
+   "name": "body_to_arm_R",
+   "type": "Motor6D",
+   "part0": "body",
+   "part1": "arm_R",
+   "C0": [
+    3.742,
+    2.474,
+    0.195
+   ],
+   "C1": [
+    -0.347,
+    0.777,
+    -0.153
+   ]
+  },
+  {
+   "name": "arm_R_to_elbow_R",
+   "type": "Motor6D",
+   "part0": "arm_R",
+   "part1": "elbow_R",
+   "C0": [
+    0.311,
+    -0.776,
+    0.14
+   ],
+   "C1": [
+    0,
+    -0.116,
+    -0.049
+   ]
+  },
+  {
+   "name": "arm_R_to_forearm_R",
+   "type": "Motor6D",
+   "part0": "arm_R",
+   "part1": "forearm_R",
+   "C0": [
+    0.311,
+    -0.776,
+    0.14
+   ],
+   "C1": [
+    -0.153,
+    0.966,
+    0.641
+   ]
+  },
+  {
+   "name": "forearm_R_to_fist_R",
+   "type": "Motor6D",
+   "part0": "forearm_R",
+   "part1": "fist_R",
+   "C0": [
+    -0.042,
+    0.146,
+    0.132
+   ],
+   "C1": [
+    -0.032,
+    1.033,
+    0.568
+   ]
+  },
+  {
+   "name": "hip_plate_to_leg_R",
+   "type": "Motor6D",
+   "part0": "hip_plate",
+   "part1": "leg_R",
+   "C0": [
+    1.365,
+    0.374,
+    0
+   ],
+   "C1": [
+    -0.358,
+    0.685,
+    0
+   ]
+  },
+  {
+   "name": "leg_R_to_shin_R",
+   "type": "Motor6D",
+   "part0": "leg_R",
+   "part1": "shin_R",
+   "C0": [
+    0.451,
+    -0.819,
+    -0.049
+   ],
+   "C1": [
+    0,
+    0.456,
+    0.029
+   ]
+  },
+  {
+   "name": "shin_R_to_foot_R",
+   "type": "Motor6D",
+   "part0": "shin_R",
+   "part1": "foot_R",
+   "C0": [
+    0,
+    -0.611,
+    0.175
+   ],
+   "C1": [
+    -0.051,
+    0.349,
+    0.487
+   ]
+  },
+  {
+   "name": "leg_R_to_knee_R",
+   "type": "Motor6D",
+   "part0": "leg_R",
+   "part1": "knee_R",
+   "C0": [
+    0.401,
+    -0.79,
+    -0.535
+   ],
+   "C1": [
+    0,
+    0,
+    0.399
+   ]
+  }
+ ],
+ "animations": [
+  {
+   "state": "idle",
+   "duration_s": 5.97,
+   "loop": true,
+   "windup_s": 0,
+   "action_s": 5.98,
+   "recovery_s": 0,
+   "moving_parts": [
+    "hip_plate",
+    "vent_core",
+    "head",
+    "eye_L",
+    "eye_pupil_L",
+    "shoulder_L",
+    "arm_L",
+    "forearm_L",
+    "fist_L",
+    "leg_L",
+    "shin_L",
+    "foot_L",
+    "knee_L",
+    "eye_R",
+    "shoulder_R",
+    "arm_R",
+    "forearm_R",
+    "fist_R",
+    "leg_R",
+    "shin_R",
+    "foot_R",
+    "knee_R"
+   ]
+  },
+  {
+   "state": "walk",
+   "duration_s": 1.2,
+   "loop": true,
+   "windup_s": 0,
+   "action_s": 1.2,
+   "recovery_s": 0,
+   "ground_speed_studs_per_s": 3,
+   "moving_parts": [
+    "hip_plate",
+    "body",
+    "head",
+    "shoulder_L",
+    "arm_L",
+    "forearm_L",
+    "leg_L",
+    "shin_L",
+    "foot_L",
+    "knee_L",
+    "shoulder_R",
+    "arm_R",
+    "forearm_R",
+    "leg_R",
+    "shin_R",
+    "foot_R",
+    "knee_R"
+   ]
+  },
+  {
+   "state": "alert",
+   "duration_s": 1.7,
+   "loop": false,
+   "windup_s": 0.14,
+   "action_s": 0.42,
+   "recovery_s": 1.14,
+   "moving_parts": [
+    "hip_plate",
+    "body",
+    "vent_core",
+    "head",
+    "eye_L",
+    "shoulder_L",
+    "arm_L",
+    "forearm_L",
+    "leg_L",
+    "shin_L",
+    "foot_L",
+    "knee_L",
+    "eye_R",
+    "shoulder_R",
+    "arm_R",
+    "forearm_R",
+    "leg_R",
+    "shin_R",
+    "foot_R",
+    "knee_R"
+   ]
+  },
+  {
+   "state": "attack",
+   "duration_s": 2.1,
+   "loop": false,
+   "windup_s": 1,
+   "action_s": 0.4,
+   "recovery_s": 0.7,
+   "moving_parts": [
+    "hip_plate",
+    "body",
+    "vent_core",
+    "head",
+    "eye_L",
+    "shoulder_L",
+    "arm_L",
+    "forearm_L",
+    "fist_L",
+    "leg_L",
+    "shin_L",
+    "foot_L",
+    "knee_L",
+    "eye_R",
+    "shoulder_R",
+    "arm_R",
+    "forearm_R",
+    "fist_R",
+    "leg_R",
+    "shin_R",
+    "foot_R",
+    "knee_R"
+   ]
+  },
+  {
+   "state": "attack2",
+   "duration_s": 1.77,
+   "loop": false,
+   "windup_s": 0.6,
+   "action_s": 0.45,
+   "recovery_s": 0.7,
+   "moving_parts": [
+    "hip_plate",
+    "body",
+    "vent_core",
+    "head",
+    "eye_L",
+    "shoulder_L",
+    "arm_L",
+    "forearm_L",
+    "fist_L",
+    "leg_L",
+    "shin_L",
+    "foot_L",
+    "knee_L",
+    "eye_R",
+    "shoulder_R",
+    "arm_R",
+    "forearm_R",
+    "fist_R",
+    "leg_R",
+    "shin_R",
+    "foot_R",
+    "knee_R"
+   ]
+  },
+  {
+   "state": "hit",
+   "duration_s": 0.87,
+   "loop": false,
+   "windup_s": 0,
+   "action_s": 0.25,
+   "recovery_s": 0.6,
+   "moving_parts": [
+    "hip_plate",
+    "body",
+    "vent_core",
+    "head",
+    "eye_L",
+    "shoulder_L",
+    "arm_L",
+    "forearm_L",
+    "leg_L",
+    "shin_L",
+    "foot_L",
+    "knee_L",
+    "eye_R",
+    "shoulder_R",
+    "arm_R",
+    "forearm_R",
+    "leg_R",
+    "shin_R",
+    "foot_R",
+    "knee_R"
+   ]
+  },
+  {
+   "state": "stun",
+   "duration_s": 2.4,
+   "loop": false,
+   "windup_s": 0.2,
+   "action_s": 1.8,
+   "recovery_s": 0.4,
+   "moving_parts": [
+    "hip_plate",
+    "body",
+    "vent_core",
+    "head",
+    "eye_L",
+    "eye_pupil_L",
+    "shoulder_L",
+    "arm_L",
+    "forearm_L",
+    "leg_L",
+    "shin_L",
+    "foot_L",
+    "knee_L",
+    "eye_R",
+    "shoulder_R",
+    "arm_R",
+    "forearm_R",
+    "leg_R",
+    "shin_R",
+    "foot_R",
+    "knee_R"
+   ]
+  },
+  {
+   "state": "death",
+   "duration_s": 3.5,
+   "loop": false,
+   "windup_s": 1,
+   "action_s": 1.6,
+   "recovery_s": 0.9,
+   "moving_parts": [
+    "hip_plate",
+    "body",
+    "vent_core",
+    "head",
+    "eye_L",
+    "eye_pupil_L",
+    "shoulder_L",
+    "arm_L",
+    "forearm_L",
+    "leg_L",
+    "shin_L",
+    "foot_L",
+    "knee_L",
+    "eye_R",
+    "shoulder_R",
+    "arm_R",
+    "forearm_R",
+    "leg_R",
+    "shin_R",
+    "foot_R",
+    "knee_R"
+   ]
+  },
+  {
+   "state": "respawn",
+   "duration_s": 1.1,
+   "loop": false,
+   "windup_s": 0,
+   "action_s": 0.5,
+   "recovery_s": 0.6,
+   "moving_parts": [
+    "hip_plate",
+    "head",
+    "eye_L",
+    "shoulder_L",
+    "arm_L",
+    "forearm_L",
+    "leg_L",
+    "shin_L",
+    "foot_L",
+    "knee_L",
+    "eye_R",
+    "shoulder_R",
+    "arm_R",
+    "forearm_R",
+    "leg_R",
+    "shin_R",
+    "foot_R",
+    "knee_R"
+   ]
+  },
+  {
+   "state": "victory",
+   "duration_s": 2.1,
+   "loop": false,
+   "windup_s": 0.14,
+   "action_s": 1.5,
+   "recovery_s": 0.46,
+   "moving_parts": [
+    "hip_plate",
+    "body",
+    "vent_core",
+    "head",
+    "eye_L",
+    "shoulder_L",
+    "arm_L",
+    "forearm_L",
+    "leg_L",
+    "shin_L",
+    "foot_L",
+    "knee_L",
+    "eye_R",
+    "shoulder_R",
+    "arm_R",
+    "forearm_R",
+    "leg_R",
+    "shin_R",
+    "foot_R",
+    "knee_R"
+   ]
+  }
+ ]
+}

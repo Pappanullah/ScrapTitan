@@ -1,0 +1,1022 @@
+{
+ "id": "LavaSlug",
+ "type": "ENEMY",
+ "seed": 7,
+ "unit": "1 = 1 stud",
+ "up": "Y",
+ "front": "-Z",
+ "triangles": 2472,
+ "budget": 2500,
+ "boundingBox": [
+  6.6,
+  4.8,
+  7
+ ],
+ "groundOffset": 0,
+ "symmetryError": 0,
+ "parts": [
+  {
+   "name": "base_or_stem",
+   "gameName": "LavaSlug__base_or_stem__74432F",
+   "triangles": 204,
+   "vertices": 138,
+   "size": [
+    6.6,
+    0.519,
+    6.612
+   ],
+   "pivot": [
+    0,
+    0,
+    0
+   ],
+   "parent": "LavaSlug",
+   "colour": "#74432F",
+   "glow": false,
+   "material": "SmoothPlastic"
+  },
+  {
+   "name": "body",
+   "gameName": "LavaSlug__body__5E3526",
+   "triangles": 96,
+   "vertices": 72,
+   "size": [
+    4.943,
+    2.369,
+    4.965
+   ],
+   "pivot": [
+    0,
+    0.415,
+    0.619
+   ],
+   "parent": "base_or_stem",
+   "colour": "#5E3526",
+   "glow": false,
+   "material": "SmoothPlastic"
+  },
+  {
+   "name": "top_shell_or_petals",
+   "gameName": "LavaSlug__top_shell_or_petals__7F6E60",
+   "triangles": 264,
+   "vertices": 145,
+   "size": [
+    5.058,
+    3.026,
+    4.681
+   ],
+   "pivot": [
+    0,
+    1.35,
+    0.52
+   ],
+   "parent": "body",
+   "colour": "#7F6E60",
+   "glow": false,
+   "material": "SmoothPlastic"
+  },
+  {
+   "name": "shell_rim",
+   "gameName": "LavaSlug__shell_rim__9A8872",
+   "triangles": 168,
+   "vertices": 112,
+   "size": [
+    6.016,
+    2.078,
+    5.385
+   ],
+   "pivot": [
+    0,
+    1.35,
+    0.52
+   ],
+   "parent": "top_shell_or_petals",
+   "colour": "#9A8872",
+   "glow": false,
+   "material": "SmoothPlastic"
+  },
+  {
+   "name": "rivet_band",
+   "gameName": "LavaSlug__rivet_band__4A3C33",
+   "triangles": 130,
+   "vertices": 156,
+   "size": [
+    6.04,
+    2.718,
+    5.414
+   ],
+   "pivot": [
+    0,
+    1.35,
+    0.52
+   ],
+   "parent": "top_shell_or_petals",
+   "colour": "#4A3C33",
+   "glow": false,
+   "material": "SmoothPlastic"
+  },
+  {
+   "name": "swell_core",
+   "gameName": "LavaSlug__swell_core__FF7A1A",
+   "triangles": 100,
+   "vertices": 61,
+   "size": [
+    2.855,
+    0.781,
+    2.595
+   ],
+   "pivot": [
+    0,
+    3.842,
+    0.52
+   ],
+   "parent": "top_shell_or_petals",
+   "colour": "#FF7A1A",
+   "glow": true,
+   "material": "Neon"
+  },
+  {
+   "name": "lava_cracks",
+   "gameName": "LavaSlug__lava_cracks__FF7A1A",
+   "triangles": 192,
+   "vertices": 159,
+   "size": [
+    4.866,
+    2.903,
+    3.758
+   ],
+   "pivot": [
+    0,
+    1.35,
+    0.52
+   ],
+   "parent": "top_shell_or_petals",
+   "colour": "#FF7A1A",
+   "glow": true,
+   "material": "Neon"
+  },
+  {
+   "name": "lava_drips",
+   "gameName": "LavaSlug__lava_drips__FF7A1A",
+   "triangles": 180,
+   "vertices": 160,
+   "size": [
+    5.456,
+    3.225,
+    4.456
+   ],
+   "pivot": [
+    0,
+    1.35,
+    0.52
+   ],
+   "parent": "top_shell_or_petals",
+   "colour": "#FF7A1A",
+   "glow": true,
+   "material": "Neon"
+  },
+  {
+   "name": "smoke_pipe_L",
+   "gameName": "LavaSlug__smoke_pipe_L__84705F",
+   "triangles": 90,
+   "vertices": 51,
+   "size": [
+    1.69,
+    2.031,
+    1.391
+   ],
+   "pivot": [
+    -1.822,
+    3.372,
+    1.032
+   ],
+   "parent": "top_shell_or_petals",
+   "colour": "#84705F",
+   "glow": false,
+   "material": "SmoothPlastic"
+  },
+  {
+   "name": "smoke_pipe_R",
+   "gameName": "LavaSlug__smoke_pipe_R__84705F",
+   "triangles": 90,
+   "vertices": 51,
+   "size": [
+    1.69,
+    2.031,
+    1.391
+   ],
+   "pivot": [
+    1.822,
+    3.372,
+    1.032
+   ],
+   "parent": "top_shell_or_petals",
+   "colour": "#84705F",
+   "glow": false,
+   "material": "SmoothPlastic"
+  },
+  {
+   "name": "gear_decal",
+   "gameName": "LavaSlug__gear_decal__977345",
+   "triangles": 204,
+   "vertices": 142,
+   "size": [
+    4.794,
+    1.278,
+    4.455
+   ],
+   "pivot": [
+    0,
+    0.415,
+    0.619
+   ],
+   "parent": "body",
+   "colour": "#977345",
+   "glow": false,
+   "material": "SmoothPlastic"
+  },
+  {
+   "name": "head",
+   "gameName": "LavaSlug__head__84533F",
+   "triangles": 126,
+   "vertices": 71,
+   "size": [
+    3.109,
+    1.412,
+    2.467
+   ],
+   "pivot": [
+    0,
+    1.194,
+    -0.721
+   ],
+   "parent": "body",
+   "colour": "#84533F",
+   "glow": false,
+   "material": "SmoothPlastic"
+  },
+  {
+   "name": "jaw",
+   "gameName": "LavaSlug__jaw__84533F",
+   "triangles": 96,
+   "vertices": 65,
+   "size": [
+    4.175,
+    1.371,
+    2.716
+   ],
+   "pivot": [
+    0,
+    0.779,
+    -0.87
+   ],
+   "parent": "body",
+   "colour": "#84533F",
+   "glow": false,
+   "material": "SmoothPlastic"
+  },
+  {
+   "name": "mouth_inner",
+   "gameName": "LavaSlug__mouth_inner__FF7A1A",
+   "triangles": 84,
+   "vertices": 56,
+   "size": [
+    2.334,
+    1.585,
+    2.001
+   ],
+   "pivot": [
+    0,
+    1.194,
+    -0.721
+   ],
+   "parent": "body",
+   "colour": "#FF7A1A",
+   "glow": true,
+   "material": "Neon"
+  },
+  {
+   "name": "lava_tongue",
+   "gameName": "LavaSlug__lava_tongue__FF7A1A",
+   "triangles": 48,
+   "vertices": 30,
+   "size": [
+    0.506,
+    0.436,
+    0.782
+   ],
+   "pivot": [
+    0,
+    1.412,
+    -2.754
+   ],
+   "parent": "body",
+   "colour": "#FF7A1A",
+   "glow": true,
+   "material": "Neon"
+  },
+  {
+   "name": "eye_stalk_L",
+   "gameName": "LavaSlug__eye_stalk_L__6F4333",
+   "triangles": 104,
+   "vertices": 60,
+   "size": [
+    0.997,
+    1.611,
+    0.847
+   ],
+   "pivot": [
+    -0.506,
+    2.181,
+    -1.962
+   ],
+   "parent": "head",
+   "colour": "#6F4333",
+   "glow": false,
+   "material": "SmoothPlastic"
+  },
+  {
+   "name": "eye_stalk_R",
+   "gameName": "LavaSlug__eye_stalk_R__6F4333",
+   "triangles": 104,
+   "vertices": 60,
+   "size": [
+    0.997,
+    1.611,
+    0.847
+   ],
+   "pivot": [
+    0.506,
+    2.181,
+    -1.962
+   ],
+   "parent": "head",
+   "colour": "#6F4333",
+   "glow": false,
+   "material": "SmoothPlastic"
+  },
+  {
+   "name": "eye_L",
+   "gameName": "LavaSlug__eye_L__FFF0A0",
+   "triangles": 60,
+   "vertices": 37,
+   "size": [
+    0.713,
+    0.644,
+    0.308
+   ],
+   "pivot": [
+    -0.874,
+    3.302,
+    -2.479
+   ],
+   "parent": "eye_stalk_L",
+   "colour": "#FFF0A0",
+   "glow": true,
+   "material": "Neon"
+  },
+  {
+   "name": "eye_R",
+   "gameName": "LavaSlug__eye_R__FFF0A0",
+   "triangles": 60,
+   "vertices": 37,
+   "size": [
+    0.713,
+    0.644,
+    0.308
+   ],
+   "pivot": [
+    0.874,
+    3.302,
+    -2.479
+   ],
+   "parent": "eye_stalk_R",
+   "colour": "#FFF0A0",
+   "glow": true,
+   "material": "Neon"
+  },
+  {
+   "name": "eye_pupil_L",
+   "gameName": "LavaSlug__eye_pupil_L__2A140C",
+   "triangles": 36,
+   "vertices": 25,
+   "size": [
+    0.271,
+    0.322,
+    0.169
+   ],
+   "pivot": [
+    -0.874,
+    3.302,
+    -2.479
+   ],
+   "parent": "eye_L",
+   "colour": "#2A140C",
+   "glow": false,
+   "material": "SmoothPlastic"
+  },
+  {
+   "name": "eye_pupil_R",
+   "gameName": "LavaSlug__eye_pupil_R__2A140C",
+   "triangles": 36,
+   "vertices": 25,
+   "size": [
+    0.271,
+    0.322,
+    0.169
+   ],
+   "pivot": [
+    0.874,
+    3.302,
+    -2.479
+   ],
+   "parent": "eye_R",
+   "colour": "#2A140C",
+   "glow": false,
+   "material": "SmoothPlastic"
+  }
+ ],
+ "joints": [
+  {
+   "name": "Root_to_base_or_stem",
+   "type": "Motor6D",
+   "part0": "Root",
+   "part1": "base_or_stem",
+   "C0": [
+    0,
+    0,
+    0
+   ],
+   "C1": [
+    0,
+    -0.26,
+    -0.194
+   ]
+  },
+  {
+   "name": "base_or_stem_to_body",
+   "type": "Motor6D",
+   "part0": "base_or_stem",
+   "part1": "body",
+   "C0": [
+    0,
+    0.156,
+    0.425
+   ],
+   "C1": [
+    0,
+    -1.101,
+    -0.05
+   ]
+  },
+  {
+   "name": "body_to_top_shell_or_petals",
+   "type": "Motor6D",
+   "part0": "body",
+   "part1": "top_shell_or_petals",
+   "C0": [
+    0,
+    -0.167,
+    -0.149
+   ],
+   "C1": [
+    0,
+    -1.343,
+    -0.131
+   ]
+  },
+  {
+   "name": "top_shell_or_petals_to_shell_rim",
+   "type": "Motor6D",
+   "part0": "top_shell_or_petals",
+   "part1": "shell_rim",
+   "C0": [
+    0,
+    -1.343,
+    -0.131
+   ],
+   "C1": [
+    0,
+    -0.585,
+    -0.116
+   ]
+  },
+  {
+   "name": "top_shell_or_petals_to_rivet_band",
+   "type": "Motor6D",
+   "part0": "top_shell_or_petals",
+   "part1": "rivet_band",
+   "C0": [
+    0,
+    -1.343,
+    -0.131
+   ],
+   "C1": [
+    0,
+    -1.094,
+    -0.116
+   ]
+  },
+  {
+   "name": "top_shell_or_petals_to_swell_core",
+   "type": "Motor6D",
+   "part0": "top_shell_or_petals",
+   "part1": "swell_core",
+   "C0": [
+    0,
+    1.149,
+    -0.131
+   ],
+   "C1": [
+    0,
+    -0.284,
+    0.117
+   ]
+  },
+  {
+   "name": "top_shell_or_petals_to_lava_cracks",
+   "type": "Motor6D",
+   "part0": "top_shell_or_petals",
+   "part1": "lava_cracks",
+   "C0": [
+    0,
+    -1.343,
+    -0.131
+   ],
+   "C1": [
+    0,
+    -1.357,
+    -0.249
+   ]
+  },
+  {
+   "name": "top_shell_or_petals_to_lava_drips",
+   "type": "Motor6D",
+   "part0": "top_shell_or_petals",
+   "part1": "lava_drips",
+   "C0": [
+    0,
+    -1.343,
+    -0.131
+   ],
+   "C1": [
+    0.003,
+    -1.236,
+    -0.221
+   ]
+  },
+  {
+   "name": "top_shell_or_petals_to_smoke_pipe_L",
+   "type": "Motor6D",
+   "part0": "top_shell_or_petals",
+   "part1": "smoke_pipe_L",
+   "C0": [
+    -1.822,
+    0.679,
+    0.381
+   ],
+   "C1": [
+    0.083,
+    -0.413,
+    -0.031
+   ]
+  },
+  {
+   "name": "top_shell_or_petals_to_smoke_pipe_R",
+   "type": "Motor6D",
+   "part0": "top_shell_or_petals",
+   "part1": "smoke_pipe_R",
+   "C0": [
+    1.822,
+    0.679,
+    0.381
+   ],
+   "C1": [
+    -0.083,
+    -0.413,
+    -0.031
+   ]
+  },
+  {
+   "name": "body_to_gear_decal",
+   "type": "Motor6D",
+   "part0": "body",
+   "part1": "gear_decal",
+   "C0": [
+    0,
+    -1.101,
+    -0.05
+   ],
+   "C1": [
+    0,
+    -0.54,
+    0.008
+   ]
+  },
+  {
+   "name": "body_to_head",
+   "type": "Motor6D",
+   "part0": "body",
+   "part1": "head",
+   "C0": [
+    0,
+    -0.323,
+    -1.39
+   ],
+   "C1": [
+    0,
+    -0.592,
+    0.844
+   ]
+  },
+  {
+   "name": "body_to_jaw",
+   "type": "Motor6D",
+   "part0": "body",
+   "part1": "jaw",
+   "C0": [
+    0,
+    -0.738,
+    -1.539
+   ],
+   "C1": [
+    0,
+    0.01,
+    1.272
+   ]
+  },
+  {
+   "name": "body_to_mouth_inner",
+   "type": "Motor6D",
+   "part0": "body",
+   "part1": "mouth_inner",
+   "C0": [
+    0,
+    -0.323,
+    -1.39
+   ],
+   "C1": [
+    0,
+    -0.156,
+    0.993
+   ]
+  },
+  {
+   "name": "body_to_lava_tongue",
+   "type": "Motor6D",
+   "part0": "body",
+   "part1": "lava_tongue",
+   "C0": [
+    0,
+    -0.105,
+    -3.423
+   ],
+   "C1": [
+    0,
+    0,
+    0.01
+   ]
+  },
+  {
+   "name": "head_to_eye_stalk_L",
+   "type": "Motor6D",
+   "part0": "head",
+   "part1": "eye_stalk_L",
+   "C0": [
+    -0.506,
+    0.395,
+    -0.398
+   ],
+   "C1": [
+    0.283,
+    -0.709,
+    0.252
+   ]
+  },
+  {
+   "name": "head_to_eye_stalk_R",
+   "type": "Motor6D",
+   "part0": "head",
+   "part1": "eye_stalk_R",
+   "C0": [
+    0.506,
+    0.395,
+    -0.398
+   ],
+   "C1": [
+    -0.283,
+    -0.709,
+    0.252
+   ]
+  },
+  {
+   "name": "eye_stalk_L_to_eye_L",
+   "type": "Motor6D",
+   "part0": "eye_stalk_L",
+   "part1": "eye_L",
+   "C0": [
+    -0.085,
+    0.413,
+    -0.264
+   ],
+   "C1": [
+    0,
+    0,
+    0.154
+   ]
+  },
+  {
+   "name": "eye_stalk_R_to_eye_R",
+   "type": "Motor6D",
+   "part0": "eye_stalk_R",
+   "part1": "eye_R",
+   "C0": [
+    0.085,
+    0.413,
+    -0.264
+   ],
+   "C1": [
+    0,
+    0,
+    0.154
+   ]
+  },
+  {
+   "name": "eye_L_to_eye_pupil_L",
+   "type": "Motor6D",
+   "part0": "eye_L",
+   "part1": "eye_pupil_L",
+   "C0": [
+    0,
+    0,
+    0.154
+   ],
+   "C1": [
+    0,
+    0,
+    0.349
+   ]
+  },
+  {
+   "name": "eye_R_to_eye_pupil_R",
+   "type": "Motor6D",
+   "part0": "eye_R",
+   "part1": "eye_pupil_R",
+   "C0": [
+    0,
+    0,
+    0.154
+   ],
+   "C1": [
+    0,
+    0,
+    0.349
+   ]
+  }
+ ],
+ "animations": [
+  {
+   "state": "idle",
+   "duration_s": 5.97,
+   "loop": true,
+   "windup_s": 0,
+   "action_s": 5.98,
+   "recovery_s": 0,
+   "moving_parts": [
+    "top_shell_or_petals",
+    "swell_core",
+    "smoke_pipe_L",
+    "smoke_pipe_R",
+    "head",
+    "jaw",
+    "mouth_inner",
+    "lava_tongue",
+    "eye_stalk_L",
+    "eye_stalk_R",
+    "eye_L",
+    "eye_R",
+    "eye_pupil_L",
+    "eye_pupil_R"
+   ]
+  },
+  {
+   "state": "walk",
+   "duration_s": 1.8,
+   "loop": true,
+   "windup_s": 0,
+   "action_s": 1.8,
+   "recovery_s": 0,
+   "moving_parts": [
+    "base_or_stem",
+    "body",
+    "top_shell_or_petals",
+    "swell_core",
+    "smoke_pipe_L",
+    "smoke_pipe_R",
+    "head",
+    "jaw",
+    "mouth_inner",
+    "lava_tongue",
+    "eye_stalk_L",
+    "eye_stalk_R",
+    "eye_pupil_L",
+    "eye_pupil_R"
+   ]
+  },
+  {
+   "state": "alert",
+   "duration_s": 1.7,
+   "loop": false,
+   "windup_s": 0.13,
+   "action_s": 0.42,
+   "recovery_s": 1.15,
+   "moving_parts": [
+    "base_or_stem",
+    "top_shell_or_petals",
+    "swell_core",
+    "smoke_pipe_L",
+    "smoke_pipe_R",
+    "head",
+    "jaw",
+    "mouth_inner",
+    "lava_tongue",
+    "eye_stalk_L",
+    "eye_stalk_R",
+    "eye_L",
+    "eye_R",
+    "eye_pupil_L",
+    "eye_pupil_R"
+   ]
+  },
+  {
+   "state": "attack",
+   "duration_s": 2.1,
+   "loop": false,
+   "windup_s": 1.1,
+   "action_s": 0.4,
+   "recovery_s": 0.6,
+   "moving_parts": [
+    "base_or_stem",
+    "body",
+    "top_shell_or_petals",
+    "swell_core",
+    "smoke_pipe_L",
+    "smoke_pipe_R",
+    "head",
+    "jaw",
+    "mouth_inner",
+    "lava_tongue",
+    "eye_stalk_L",
+    "eye_stalk_R",
+    "eye_L",
+    "eye_R",
+    "eye_pupil_L",
+    "eye_pupil_R"
+   ]
+  },
+  {
+   "state": "attack2",
+   "duration_s": 1.77,
+   "loop": false,
+   "windup_s": 0.6,
+   "action_s": 0.55,
+   "recovery_s": 0.6,
+   "moving_parts": [
+    "base_or_stem",
+    "top_shell_or_petals",
+    "swell_core",
+    "smoke_pipe_L",
+    "smoke_pipe_R",
+    "head",
+    "jaw",
+    "mouth_inner",
+    "lava_tongue",
+    "eye_stalk_L",
+    "eye_stalk_R",
+    "eye_L",
+    "eye_R",
+    "eye_pupil_L",
+    "eye_pupil_R"
+   ]
+  },
+  {
+   "state": "hit",
+   "duration_s": 0.87,
+   "loop": false,
+   "windup_s": 0,
+   "action_s": 0.25,
+   "recovery_s": 0.6,
+   "moving_parts": [
+    "base_or_stem",
+    "top_shell_or_petals",
+    "swell_core",
+    "smoke_pipe_L",
+    "smoke_pipe_R",
+    "head",
+    "jaw",
+    "mouth_inner",
+    "lava_tongue",
+    "eye_stalk_L",
+    "eye_stalk_R",
+    "eye_L",
+    "eye_R",
+    "eye_pupil_R"
+   ]
+  },
+  {
+   "state": "stun",
+   "duration_s": 2.4,
+   "loop": false,
+   "windup_s": 0.2,
+   "action_s": 1.8,
+   "recovery_s": 0.4,
+   "moving_parts": [
+    "base_or_stem",
+    "top_shell_or_petals",
+    "swell_core",
+    "smoke_pipe_L",
+    "smoke_pipe_R",
+    "head",
+    "jaw",
+    "mouth_inner",
+    "lava_tongue",
+    "eye_stalk_L",
+    "eye_stalk_R",
+    "eye_L",
+    "eye_R",
+    "eye_pupil_L",
+    "eye_pupil_R"
+   ]
+  },
+  {
+   "state": "death",
+   "duration_s": 3.5,
+   "loop": false,
+   "windup_s": 1,
+   "action_s": 1.6,
+   "recovery_s": 0.9,
+   "moving_parts": [
+    "base_or_stem",
+    "body",
+    "top_shell_or_petals",
+    "swell_core",
+    "smoke_pipe_L",
+    "smoke_pipe_R",
+    "head",
+    "jaw",
+    "mouth_inner",
+    "lava_tongue",
+    "eye_stalk_L",
+    "eye_stalk_R",
+    "eye_L",
+    "eye_R",
+    "eye_pupil_L",
+    "eye_pupil_R"
+   ]
+  },
+  {
+   "state": "respawn",
+   "duration_s": 1.1,
+   "loop": false,
+   "windup_s": 0,
+   "action_s": 0.5,
+   "recovery_s": 0.6,
+   "moving_parts": [
+    "base_or_stem",
+    "top_shell_or_petals",
+    "swell_core",
+    "head",
+    "eye_stalk_L",
+    "eye_stalk_R",
+    "eye_L",
+    "eye_R",
+    "eye_pupil_L"
+   ]
+  },
+  {
+   "state": "victory",
+   "duration_s": 2.1,
+   "loop": false,
+   "windup_s": 0.14,
+   "action_s": 1.5,
+   "recovery_s": 0.46,
+   "moving_parts": [
+    "base_or_stem",
+    "top_shell_or_petals",
+    "swell_core",
+    "smoke_pipe_L",
+    "smoke_pipe_R",
+    "head",
+    "jaw",
+    "mouth_inner",
+    "lava_tongue",
+    "eye_stalk_L",
+    "eye_stalk_R",
+    "eye_L",
+    "eye_R",
+    "eye_pupil_L",
+    "eye_pupil_R"
+   ]
+  }
+ ]
+}
