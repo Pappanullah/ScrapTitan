@@ -17,3 +17,5 @@ Teil 0 geprueft am 23.12.2026 (claude-code-guide, Quellen: code.claude.com/docs/
 | 2026-12-23 | Teil 0 | claude-code-guide | Advisor-Modus pruefen | klein (6 Abrufe) |
 | 2026-12-23 | Teil 1 | 7x bauer (sonnet) | je ca. 29 Bilder katalogisieren | mittel (Bilder) |
 | 2026-12-23 | Gegner-Angriffe | berater (opus) | Plan der Drei-Angriffe-Vorlage gegenlesen; fand Zustandsfehler, Pool- und Fairness-Risiken | klein (3 Dateien gelesen, 48 s) |
+| 2026-12-23 | Gesamtsammlung Etappe A | 6x bauer (sonnet) | 69 neue Bilder einzeln katalogisiert (je 10 bis 13), 0 nicht gesehen, ca. 70 bis 95 s je Agent | mittel |
+| 2026-12-23 | BillboardGui M-0522 | berater (opus) | 3 Hypothesen und 1 Kreuztest; Test brachte die Loesung (AlwaysOnTop-Gui zeichnet nie), Opus-Hinweis zu ArtDirectionService (nur Server) richtig; eigene Messung widerlegte seine Annahme "Marker war sichtbar" | klein (34 s, 9 Lesezugriffe), nuetzlich |

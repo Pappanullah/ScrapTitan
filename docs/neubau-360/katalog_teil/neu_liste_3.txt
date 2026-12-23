@@ -1,0 +1,12 @@
+REF_UI_252_Teamziel_EN.png
+REF_UI_253_Handel_EN.png
+REF_UI_254_Dev_Konsole_EN.png
+REF_UI_255_Mehr_Menue_EN.png
+REF_UI_256_Mengen_Eingabe_EN.png
+REF_UI_257_Popup_Info_EN.png
+REF_UI_258_Toasts_EN.png
+REF_UI_259_Ansagen_EN.png
+REF_UI_260_LevelUp_Belohnung_EN.png
+REF_UI_261_Statistik_EN.png
+REF_UI_262_Erfolge_EN.png
+REF_UI_263_Titel_Namensschilder_EN.png

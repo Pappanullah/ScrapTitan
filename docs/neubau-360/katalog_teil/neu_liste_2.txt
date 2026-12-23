@@ -1,0 +1,11 @@
+REF_UI_241_Optionen_Grafik_EN.png
+REF_UI_242_Optionen_Sprache_EN.png
+REF_UI_243_Tagesgeschenk_EN.png
+REF_UI_244_Tagesgeschenk_Streak_EN.png
+REF_UI_245_Sammlung_Kerne_EN.png
+REF_UI_246_Sammlung_Farben_EN.png
+REF_UI_247_Style_EN.png
+REF_UI_248_Drohnen_EN.png
+REF_UI_249_Rangliste_EN.png
+REF_UI_250_Rang_Abzeichen_EN.png
+REF_UI_251_Freunde_EN.png

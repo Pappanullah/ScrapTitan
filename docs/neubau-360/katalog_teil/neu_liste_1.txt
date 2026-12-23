@@ -1,0 +1,11 @@
+REF_UI_229_Fotomodus_EN.png
+REF_UI_231_Shop_Werkzeuge_EN.png
+REF_UI_232_Shop_Boosts_EN.png
+REF_UI_233_Shop_Eier_EN.png
+REF_UI_234_Shop_Style_EN.png
+REF_UI_235_Shop_Spezial_EN.png
+REF_UI_236_Aufgaben_Taeglich_EN.png
+REF_UI_237_Aufgaben_Woechentlich_EN.png
+REF_UI_238_Talente_EN.png
+REF_UI_239_Talente_Detail_EN.png
+REF_UI_240_Optionen_Ton_EN.png
