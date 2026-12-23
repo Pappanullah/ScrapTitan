@@ -130,10 +130,24 @@ end
 
 -- Bilderbuch: fertiges Blender-Modell (ReplicatedStorage.Assets.BB_<Id>). Fehlt es, bleibt die alte Klotz-Form.
 -- Teilnamen im Modell: <Modell>__<Gruppe>__<FARBE-HEX>; die Farbe kommt aus dem Namen.
-local MESH_GLOW: { [string]: boolean } =
-	{ FFF0A0 = true, ["3CC8FF"] = true, FFB3B8 = true, F7F0C0 = true }
+local MESH_GLOW: { [string]: boolean } = {
+	FFF0A0 = true,
+	["3CC8FF"] = true,
+	FFB3B8 = true,
+	F7F0C0 = true,
+	["9CFF3C"] = true,
+	FF4FD8 = true,
+	FF7A1A = true,
+	["7FE8FF"] = true,
+	FF3B4E = true,
+	B26BFF = true,
+	["5CFFB0"] = true,
+}
 
 local function _meshTemplate(def: Def): Instance?
+	if not FeatureFlags.ENEMY_MODELS then
+		return nil
+	end
 	local folder = ReplicatedStorage:FindFirstChild("Assets")
 	if not folder then
 		return nil
