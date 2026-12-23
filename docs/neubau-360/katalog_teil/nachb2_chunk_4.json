@@ -1,0 +1,518 @@
+[
+ {
+  "pos": 91,
+  "prio": 2,
+  "nr": "024",
+  "datei": "REF_UI_024_Erste5min_07_SchnellKauf_EN.png",
+  "zweck": "Erste 5 Minuten 7, Schnell-Kauf",
+  "zu_sehen": "Figur mit Schneidgeraet, Daumen-hoch-Blase, Kaufknopf, Hinweis, Naechstes Upgrade",
+  "farben": "54BEF2 E8F7FB B98759",
+  "text": "ja: $1,410, Bag 0/42 kg, 25, Buy now: Power, Tap to upgrade your cutter, Next: Power 2",
+  "q": "4",
+  "bewertung": "mit Korrektur",
+  "fehler": "Figur im orangen Anzug mit Helm weicht von der Figur in 018 ab.",
+  "fehlerart": [
+   "Figur oder Stufe uneinheitlich"
+  ],
+  "originalprompt": "docs/ui-neubau/GEMINI/zum_kopieren/*speichern_als_REF_UI_024_Erste5min_07_SchnellKauf_EN.txt (Dateiname enthaelt REF_UI_024_Erste5min_07_SchnellKauf_EN)"
+ },
+ {
+  "pos": 92,
+  "prio": 2,
+  "nr": "025",
+  "datei": "REF_UI_025_Erste5min_08_Werkstatt_EN.png",
+  "zweck": "Erste 5 Minuten 8, Werkstatt",
+  "zu_sehen": "Fenster WORKSHOP, vier Rohstoffzaehler, fuenf Upgrade-Zeilen, zwei Roboter",
+  "farben": "333864 4799C3 A8C5C7",
+  "text": "ja: WORKSHOP, Blade, Pack Strap, Boots, Helmet, Gloves, Preise $2,000 (UI gewollt)",
+  "q": "4",
+  "bewertung": "mit Korrektur",
+  "fehler": "Alle Zeilen haben denselben Preis und dieselben Kosten, wirkt wie Platzhalter.",
+  "fehlerart": [
+   "Sonstiges"
+  ],
+  "originalprompt": "docs/ui-neubau/GEMINI/zum_kopieren/*speichern_als_REF_UI_025_Erste5min_08_Werkstatt_EN.txt (Dateiname enthaelt REF_UI_025_Erste5min_08_Werkstatt_EN)"
+ },
+ {
+  "pos": 93,
+  "prio": 2,
+  "nr": "026",
+  "datei": "REF_UI_026_Erste5min_09_LevelUp_EN.png",
+  "zweck": "Erste 5 Minuten 9, Level-Up",
+  "zu_sehen": "goldene Figur mit Jubel-Armen, Banner, Konfetti, Truhe als Belohnung",
+  "farben": "57B7EA A8CA59 DCF2F7",
+  "text": "ja: Level 2, LEVEL UP!, New zone soon: Harbor, Reward: Chest",
+  "q": "4",
+  "bewertung": "mit Korrektur",
+  "fehler": "Figur ist ein blanker goldener Block ohne Ausruestung, Baeume wuerfelig.",
+  "fehlerart": [
+   "Sonstiges"
+  ],
+  "originalprompt": "docs/ui-neubau/GEMINI/zum_kopieren/*speichern_als_REF_UI_026_Erste5min_09_LevelUp_EN.txt (Dateiname enthaelt REF_UI_026_Erste5min_09_LevelUp_EN)"
+ },
+ {
+  "pos": 94,
+  "prio": 2,
+  "nr": "027",
+  "datei": "REF_UI_027_Erste5min_10_Blechflitzer_EN.png",
+  "zweck": "Erste 5 Minuten 10, Blechflitzer",
+  "zu_sehen": "Figur jagt goldenen Aufzieh-Roboter in bunter Arena, Zuschauer-Roboter, Timer",
+  "farben": "63BDEC 283254 E6B867",
+  "text": "ja: Level 2, A tin sprinter!, Catch it in the arena!, 0:30 (UI gewollt)",
+  "q": "4",
+  "bewertung": "mit Korrektur",
+  "fehler": "Figur mit Kappe und blauer Ruestung weicht von der Referenzfigur ab.",
+  "fehlerart": [
+   "Figur oder Stufe uneinheitlich"
+  ],
+  "originalprompt": "docs/ui-neubau/GEMINI/zum_kopieren/*speichern_als_REF_UI_027_Erste5min_10_Blechflitzer_EN.txt (Dateiname enthaelt REF_UI_027_Erste5min_10_Blechflitzer_EN)"
+ },
+ {
+  "pos": 95,
+  "prio": 2,
+  "nr": "028",
+  "datei": "REF_UI_028_HUD_Ruhe_KleinHandy_EN.png",
+  "zweck": "HUD Ruhe, kleines Handy",
+  "zu_sehen": "Figur mit Helm, zwei Schrotthaufen, Kraken im Wasser, viele Knoepfe",
+  "farben": "66C5F1 99C958 E5F6FA",
+  "text": "ja: $4,980, Bag 0/42 kg, MAP, GEAR, BOOK, SHOP, MORE, Buy now: Power, JUMP, CUT (UI gewollt)",
+  "q": "4",
+  "bewertung": "mit Korrektur",
+  "fehler": "Sehr viele Knoepfe unten links, Figur weicht von der Referenzfigur ab.",
+  "fehlerart": [
+   "Figur oder Stufe uneinheitlich"
+  ],
+  "originalprompt": "docs/ui-neubau/GEMINI/zum_kopieren/*speichern_als_REF_UI_028_HUD_Ruhe_KleinHandy_EN.txt (Dateiname enthaelt REF_UI_028_HUD_Ruhe_KleinHandy_EN)"
+ },
+ {
+  "pos": 96,
+  "prio": 2,
+  "nr": "066",
+  "datei": "REF_UI_066_Gebietsschilder_EN.png",
+  "zweck": "Haengende Gebietsschilder (englische Namen gewollt)",
+  "zu_sehen": "11 Schilder an Ketten, Sonne, Anker, Zahnrad, Flamme, Schneeflocke, Wolke, Welle, Schleim, Stern",
+  "farben": "EFF4F8 B47848 E8B866",
+  "text": "ja: Gebietsnamen auf jedem Schild",
+  "q": "4",
+  "bewertung": "mit Korrektur",
+  "fehler": "Text ist gewollt, aber kleine Symbole ueberlappen mehrere Namen (zum Beispiel Foundry, Harbor, Scrap Island).",
+  "fehlerart": [
+   "Text oder Zahlen im Bild",
+   "abgeschnitten, verdeckt, Layout"
+  ],
+  "originalprompt": "docs/ui-neubau/GEMINI/zum_kopieren/*speichern_als_REF_UI_066_Gebietsschilder_EN.txt (Dateiname enthaelt REF_UI_066_Gebietsschilder_EN)"
+ },
+ {
+  "pos": 97,
+  "prio": 2,
+  "nr": "067",
+  "datei": "REF_UI_067_Pfeile_Wegweiser.png",
+  "zweck": "Wegweiser und Boden-Markierungen",
+  "zu_sehen": "9 Elemente, Pfeilkette, Zielscheibe, gruene und blaue Platte, Gefahrenring, Benutzen-Ring, Punktspur, Zeigehand, Kompass",
+  "farben": "EFF4F8 FBD779 A8E8F5",
+  "text": "ja: Path, Target, Sell, Workshop, Danger, Use, Trail, Pointer, Compass",
+  "q": "4",
+  "bewertung": "mit Korrektur",
+  "fehler": "Beschriftungen unter allen neun Elementen, Auftrag verlangt kein Text.",
+  "fehlerart": [
+   "Text oder Zahlen im Bild"
+  ],
+  "originalprompt": "docs/ui-neubau/GEMINI/zum_kopieren/*speichern_als_REF_UI_067_Pfeile_Wegweiser.txt (Dateiname enthaelt REF_UI_067_Pfeile_Wegweiser)"
+ },
+ {
+  "pos": 98,
+  "prio": 2,
+  "nr": "109",
+  "datei": "REF_UI_109_Titan_Regen_EN.png",
+  "zweck": "HUD-Mockup Ereignis Titan-Regen",
+  "zu_sehen": "fuenf Fallschirm-Roboter in Rot, Tuerkis, Gelb, Gruen, Pink, orange Banner, Konfetti, Joystick, Zaehler, Stoppuhr",
+  "farben": "E9F7F8 68C4ED B5D65B",
+  "text": "ja: TITAN RAIN!, Cut as many as you can in 60 seconds, 1,450, 280, 0:45, 7",
+  "q": "4",
+  "bewertung": "mit Korrektur",
+  "fehler": "Banner, Untertitel, Zaehler, Uhrzeit und Stufenzahl sind Text.",
+  "fehlerart": [
+   "Text oder Zahlen im Bild",
+   "Figur oder Stufe uneinheitlich"
+  ],
+  "originalprompt": "docs/ui-neubau/GEMINI/zum_kopieren/*speichern_als_REF_UI_109_Titan_Regen_EN.txt (Dateiname enthaelt REF_UI_109_Titan_Regen_EN)"
+ },
+ {
+  "pos": 99,
+  "prio": 2,
+  "nr": "172",
+  "datei": "REF_UI_172_Begleiter_Seltenheit.png",
+  "zweck": "Vier Seltenheitsstufen eines Begleiters als Karten",
+  "zu_sehen": "Vier Karten grau, blau, lila, gold, Rahmen wird edler, Sterne, Zahn-Roboter",
+  "farben": "1D2248 475B74 E5F5F5",
+  "text": "ja: ZAHNI viermal, COMMON, RARE, EPIC, LEGENDARY",
+  "q": "4",
+  "bewertung": "Gemini-Fehler",
+  "fehler": "Zahni ist hier ein Zahn-Roboter, im Modellbogen 162 aber ein Kupfer-Zahnrad, dazu Text im Bild.",
+  "fehlerart": [
+   "Text oder Zahlen im Bild",
+   "Figur oder Stufe uneinheitlich"
+  ],
+  "originalprompt": "docs/ui-neubau/GEMINI/zum_kopieren/*speichern_als_REF_UI_172_Begleiter_Seltenheit.txt (Dateiname enthaelt REF_UI_172_Begleiter_Seltenheit)"
+ },
+ {
+  "pos": 100,
+  "prio": 2,
+  "nr": "177",
+  "datei": "REF_UI_177_Begleiter_Fenster_EN.png",
+  "zweck": "Begleiter-Fenster mit Raster und Detailspalte (englisch)",
+  "zu_sehen": "Kupferrahmen, Kachelraster, Schloesser, Detailspalte, Fortschrittsbalken, gruener und oranger Knopf",
+  "farben": "292756 92D5F0 53468A",
+  "text": "ja: PETS, ZAHNI, LV. 12, Herzi, Flitz, Jaeger, Krone, Schildi, XP 1250/1800, Cut power +8%, Carry +4 kg, EQUIP, FEED",
+  "q": "3",
+  "bewertung": "Gemini-Fehler",
+  "fehler": "Zahni ist ein Zahn-Roboter statt Zahnrad und Flitz ein blauer Roboter statt gelbes Kueken, dazu viel Text im Bild.",
+  "fehlerart": [
+   "Text oder Zahlen im Bild",
+   "Figur oder Stufe uneinheitlich"
+  ],
+  "originalprompt": "docs/ui-neubau/GEMINI/zum_kopieren/*speichern_als_REF_UI_177_Begleiter_Fenster_EN.txt (Dateiname enthaelt REF_UI_177_Begleiter_Fenster_EN)"
+ },
+ {
+  "pos": 101,
+  "prio": 2,
+  "nr": "178",
+  "datei": "REF_UI_178_Begleiter_LevelUp_EN.png",
+  "zweck": "Level-Up-Fenster eines Begleiters (englisch)",
+  "zu_sehen": "Banner mit Level, strahlender Zahn-Roboter, Konfetti, Wertleiste, XP-Balken, drei Belohnungen",
+  "farben": "5BB7E5 353C72 86B959",
+  "text": "ja: LEVEL 13, ZAHNI, Cut power +8% nach +9%, 1800 / 1800",
+  "q": "3",
+  "bewertung": "Gemini-Fehler",
+  "fehler": "Zahni ist ein Zahn-Roboter statt Zahnrad, dazu viel Text und Zahlen im Bild.",
+  "fehlerart": [
+   "Text oder Zahlen im Bild",
+   "Figur oder Stufe uneinheitlich"
+  ],
+  "originalprompt": "docs/ui-neubau/GEMINI/zum_kopieren/*speichern_als_REF_UI_178_Begleiter_LevelUp_EN.txt (Dateiname enthaelt REF_UI_178_Begleiter_LevelUp_EN)"
+ },
+ {
+  "pos": 102,
+  "prio": 2,
+  "nr": "183",
+  "datei": "REF_UI_183_Rahmen_Atlas.png",
+  "zweck": "UI-Rahmen fuer Seltenheitsstufen mit Zustaenden",
+  "zu_sehen": "4 Rahmenformen, Zeilen normal, leuchtend, gesperrt, Schloss, heller Grund",
+  "farben": "EAF4F6 B8C4CA FBE8A8",
+  "text": "ja: Common, Rare, Epic, Legendary",
+  "q": "4",
+  "bewertung": "mit Korrektur",
+  "fehler": "Text: vier Ueberschriften ueber den Spalten.",
+  "fehlerart": [
+   "Text oder Zahlen im Bild"
+  ],
+  "originalprompt": "docs/ui-neubau/GEMINI/zum_kopieren/*speichern_als_REF_UI_183_Rahmen_Atlas.txt (Dateiname enthaelt REF_UI_183_Rahmen_Atlas)"
+ },
+ {
+  "pos": 103,
+  "prio": 2,
+  "nr": "227",
+  "datei": "REF_UI_227_Emote_Rad_EN.png",
+  "zweck": "Emote-Rad mit acht Feldern",
+  "zu_sehen": "rundes Messingrad, acht Emotes, Figur in der Mitte, Cheer gold, Schwebeinseln",
+  "farben": "E9F7F9 2B2955 97C457",
+  "text": "ja: EMOTES, Pose, Wave, Cheer, Dance, Laugh, Sit, Like, Clap, SELECT EMOTE, LVL 10",
+  "q": "4",
+  "bewertung": "mit Korrektur",
+  "fehler": "Der Text SELECT EMOTE unten ist am Bildrand halb abgeschnitten.",
+  "fehlerart": [
+   "Text oder Zahlen im Bild",
+   "abgeschnitten, verdeckt, Layout"
+  ],
+  "originalprompt": "docs/ui-neubau/GEMINI/zum_kopieren/*speichern_als_REF_UI_227_Emote_Rad_EN.txt (Dateiname enthaelt REF_UI_227_Emote_Rad_EN)"
+ },
+ {
+  "pos": 104,
+  "prio": 2,
+  "nr": "233",
+  "datei": "REF_UI_233_Shop_Eier_EN.png",
+  "zweck": "Shop-Fenster Reiter Pets mit Eiern",
+  "zu_sehen": "fuenf Eier-Karten, Krone bei Golden und Rainbow, Preisknoepfe",
+  "farben": "69BDE8 36376A E6F3F3",
+  "text": "ja: SHOP, Basic Egg, Blue Egg, Gear Egg, Golden Egg, Rainbow Egg, Preise, Common 70%, Odds are shown for every egg",
+  "q": "4",
+  "bewertung": "mit Korrektur",
+  "fehler": "Nur das Basic Egg zeigt Wahrscheinlichkeiten (winzig klein), obwohl die Fusszeile sagt, dass sie bei jedem Ei stehen.",
+  "fehlerart": [
+   "Sonstiges"
+  ],
+  "originalprompt": "docs/ui-neubau/GEMINI/zum_kopieren/*speichern_als_REF_UI_233_Shop_Eier_EN.txt (Dateiname enthaelt REF_UI_233_Shop_Eier_EN)"
+ },
+ {
+  "pos": 105,
+  "prio": 2,
+  "nr": "253",
+  "datei": "REF_UI_253_Handel_EN.png",
+  "zweck": "Handels-Fenster mit zwei Angeboten",
+  "zu_sehen": "zwei Spalten je vier Gegenstaende, gelbe Tauschpfeile, READY und CANCEL",
+  "farben": "22244D 5BB6E5 E5F4F4",
+  "text": "ja: TRADE, Your offer, Their offer, Gegenstandsnamen, Waiting for friend, READY, CANCEL, Trades are free",
+  "q": "4",
+  "bewertung": "mit Korrektur",
+  "fehler": "Die Fusszeile Trades are free sitzt direkt am unteren Bildrand und wirkt abgeschnitten.",
+  "fehlerart": [
+   "abgeschnitten, verdeckt, Layout"
+  ],
+  "originalprompt": "docs/ui-neubau/GEMINI/zum_kopieren/*speichern_als_REF_UI_253_Handel_EN.txt (Dateiname enthaelt REF_UI_253_Handel_EN)"
+ },
+ {
+  "pos": 106,
+  "prio": 2,
+  "nr": "269",
+  "datei": "REF_UI_269_Shop_Geraete_EN.png",
+  "zweck": "Pruefbogen: derselbe Shop auf vier Geraeten",
+  "zu_sehen": "Kleines Handy, Handy 19.5:9, Tablet 4:3, Ultrawide 32:9, je Shop mit sechs Werkzeugkarten",
+  "farben": "EAF5F6 2D3758 3C97BA",
+  "text": "ja: Small phone 667x375, Phone 19.5:9, Tablet 4:3, Ultrawide 32:9, SHOP, Tools, BUY",
+  "q": "4",
+  "bewertung": "mit Korrektur",
+  "fehler": "Der Ultrawide-Rahmen ist deutlich schmaler als 32:9, und das Fenster passt sich auf den Geraeten kaum an.",
+  "fehlerart": [
+   "Sonstiges"
+  ],
+  "originalprompt": "docs/ui-neubau/GEMINI/zum_kopieren/*speichern_als_REF_UI_269_Shop_Geraete_EN.txt (Dateiname enthaelt REF_UI_269_Shop_Geraete_EN)"
+ },
+ {
+  "pos": 107,
+  "prio": 2,
+  "nr": "270",
+  "datei": "REF_UI_270_Kontaktbogen_Fenster.png",
+  "zweck": "Kontaktbogen mit 40 Fenstern (8 mal 5)",
+  "zu_sehen": "40 Mini-Fenster mit Titelbaendern, Shop bis Credits, einheitlicher Rahmen",
+  "farben": "2B325C 55B8ED A8E4F6",
+  "text": "ja: Fenstertitel (SHOP bis CREDITS) und viel verzerrter Mikrotext",
+  "q": "3",
+  "bewertung": "mit Korrektur",
+  "fehler": "Der Mikrotext in vielen Kacheln ist unleserlich oder Fantasiewoerter (zum Beispiel Unibsks, Nour cone picture), und einige Fenster (Inventory, Crafting, Map, Clan) kommen in den Einzelbildern nicht vor.",
+  "fehlerart": [
+   "Text oder Zahlen im Bild"
+  ],
+  "originalprompt": "docs/ui-neubau/GEMINI/zum_kopieren/*speichern_als_REF_UI_270_Kontaktbogen_Fenster.txt (Dateiname enthaelt REF_UI_270_Kontaktbogen_Fenster)"
+ },
+ {
+  "pos": 108,
+  "prio": 2,
+  "nr": "290",
+  "datei": "REF_UI_290_Icon_Raster_Reiter_Status.png",
+  "zweck": "24 runde Reiter-Symbole",
+  "zu_sehen": "6 mal 4 Messingringe, Liste, Pokal, Freunde, Zahnrad, Lautsprecher, Globus, Pfote",
+  "farben": "#CFD9E3 #445C74 #C99659",
+  "text": "nein",
+  "q": "4",
+  "bewertung": "mit Korrektur",
+  "fehler": "Die Emote-Maske hat ein lachendes Gesicht und die Freunde-Koepfe haben Augen, obwohl der Auftrag ein gesichtsloses Emote-Symbol verlangt.",
+  "fehlerart": [
+   "Sonstiges"
+  ],
+  "originalprompt": "docs/neubau-360/gemini_auftraege/20_REF_UI_290_Icon_Raster_Reiter_Status.md"
+ },
+ {
+  "pos": 109,
+  "prio": 2,
+  "nr": "305",
+  "datei": "REF_UI_305_Gegnerleiste_Typfarben_Elite.png",
+  "zweck": "Gegnerleisten je Verhaltenstyp mit Zustaenden",
+  "zu_sehen": "12 Reihen mal 4, farbige Leisten, kleine Symbole, rote Pulsrahmen, Schilde, Elite mit Stacheln, Heil-Glanz",
+  "farben": "#87949D #B67848 #4A2326",
+  "text": "nein",
+  "q": "4",
+  "bewertung": "mit Korrektur",
+  "fehler": "Der Schild-Zustand ist ein grosses Schildsymbol am Ende statt eines duennen Messing-Ueberzugs ueber der Leiste.",
+  "fehlerart": [
+   "Text oder Zahlen im Bild"
+  ],
+  "originalprompt": "docs/neubau-360/gemini_auftraege/35_REF_UI_305_Gegnerleiste_Typfarben_Elite.md"
+ },
+ {
+  "pos": 110,
+  "prio": 2,
+  "nr": "311",
+  "datei": "REF_UI_311_Tutorial_Zeiger_und_Tippringe.png",
+  "zweck": "Zeigefinger, Tippringe und Pfeile fuer das Tutorial",
+  "zu_sehen": "Weisse Cartoon-Haende, Tippring, Wisch-Pfeil, Pfeil auf Knopf, Leuchtrahmen, Pfeil ueber Kreis",
+  "farben": "#727C86 #FEFEFE #B88767",
+  "text": "nein",
+  "q": "3",
+  "bewertung": "mit Korrektur",
+  "fehler": "Weisse Cartoon-Handschuhe im klassischen Zeichentrick-Stil (vier Finger, drei Linien); keine Figur und kein Logo, Anklang an Zeichentrick-Handschuhe moeglich; im Prompt eigene Hand verlangen (orangefarbener Arbeitshandschuh mit Messing-Nieten) [Agent meldete Mickey Mouse, von mir nicht bestaetigt].",
+  "fehlerart": [
+   "Sonstiges"
+  ],
+  "originalprompt": "docs/neubau-360/gemini_auftraege/41_REF_UI_311_Tutorial_Zeiger_und_Tippringe.md"
+ },
+ {
+  "pos": 111,
+  "prio": 3,
+  "nr": "017",
+  "datei": "REF_ITEM_017_Startausruestung_Stufe1.png",
+  "zweck": "Startausruestung Stufe 1",
+  "zu_sehen": "acht Karten: Klinge, Rucksack, Stiefel, Helm, Handschuhe, Jetpack, Hoverboard, Magnet",
+  "farben": "1D2744 546988 FCFDFD",
+  "text": "ja: Blade, Pack Strap, Boots, Helmet, Gloves, Jetpack, Hoverboard, Magnet",
+  "q": "5",
+  "bewertung": "mit Korrektur",
+  "fehler": "Namen unter den acht Symbolen sind Text.",
+  "fehlerart": [
+   "Text oder Zahlen im Bild"
+  ],
+  "originalprompt": "docs/ui-neubau/GEMINI/zum_kopieren/*speichern_als_REF_ITEM_017_Startausruestung_Stufe1.txt (Dateiname enthaelt REF_ITEM_017_Startausruestung_Stufe1)"
+ },
+ {
+  "pos": 112,
+  "prio": 3,
+  "nr": "151",
+  "datei": "REF_ITEM_151_Blade_Stufen.png",
+  "zweck": "Klinge in zehn Ausbaustufen",
+  "zu_sehen": "Zehn Rahmen, Schwert wird groesser und goldener, Zahnraeder, Leuchten, Krone bei Stufe 10",
+  "farben": "171D3B 493478 BA8549",
+  "text": "ja: Stufenzahlen 1 bis 10, Blade stages 1 to 10",
+  "q": "4",
+  "bewertung": "mit Korrektur",
+  "fehler": "Text im Bild (Zahlen und Titelzeile).",
+  "fehlerart": [
+   "Text oder Zahlen im Bild"
+  ],
+  "originalprompt": "docs/ui-neubau/GEMINI/zum_kopieren/*speichern_als_REF_ITEM_151_Blade_Stufen.txt (Dateiname enthaelt REF_ITEM_151_Blade_Stufen)"
+ },
+ {
+  "pos": 113,
+  "prio": 3,
+  "nr": "152",
+  "datei": "REF_ITEM_152_PackStrap_Stufen.png",
+  "zweck": "Rucksack (Pack Strap) in zehn Stufen",
+  "zu_sehen": "Zehn Rahmen, Rucksack vom Lederbeutel zum goldenen Duesenrucksack, Cyan-Leuchten",
+  "farben": "171B3A B67A45 774629",
+  "text": "ja: Stufenzahlen 1 bis 10, Pack Strap stages 1 to 10",
+  "q": "4",
+  "bewertung": "mit Korrektur",
+  "fehler": "Text im Bild (Zahlen und Titelzeile).",
+  "fehlerart": [
+   "Text oder Zahlen im Bild"
+  ],
+  "originalprompt": "docs/ui-neubau/GEMINI/zum_kopieren/*speichern_als_REF_ITEM_152_PackStrap_Stufen.txt (Dateiname enthaelt REF_ITEM_152_PackStrap_Stufen)"
+ },
+ {
+  "pos": 114,
+  "prio": 3,
+  "nr": "153",
+  "datei": "REF_ITEM_153_Boots_Stufen.png",
+  "zweck": "Stiefel in zehn Stufen",
+  "zu_sehen": "Zehn Rahmen, Lederstiefel werden goldene Leuchtstiefel mit Fluegeln",
+  "farben": "161B3A 77452B B67946",
+  "text": "ja: Stufenzahlen 1 bis 10, Boots stages 1 to 10",
+  "q": "4",
+  "bewertung": "mit Korrektur",
+  "fehler": "Text im Bild (Zahlen und Titelzeile).",
+  "fehlerart": [
+   "Text oder Zahlen im Bild"
+  ],
+  "originalprompt": "docs/ui-neubau/GEMINI/zum_kopieren/*speichern_als_REF_ITEM_153_Boots_Stufen.txt (Dateiname enthaelt REF_ITEM_153_Boots_Stufen)"
+ },
+ {
+  "pos": 115,
+  "prio": 3,
+  "nr": "154",
+  "datei": "REF_ITEM_154_Helmet_Stufen.png",
+  "zweck": "Helm in zehn Stufen",
+  "zu_sehen": "Zehn Rahmen, Fliegerhelm mit Brille wird goldener Ritterhelm mit Fluegeln",
+  "farben": "161B3A C48947 774629",
+  "text": "ja: Stufenzahlen 1 bis 10, Helmet stages 1 to 10",
+  "q": "4",
+  "bewertung": "mit Korrektur",
+  "fehler": "Text im Bild (Zahlen und Titelzeile).",
+  "fehlerart": [
+   "Text oder Zahlen im Bild"
+  ],
+  "originalprompt": "docs/ui-neubau/GEMINI/zum_kopieren/*speichern_als_REF_ITEM_154_Helmet_Stufen.txt (Dateiname enthaelt REF_ITEM_154_Helmet_Stufen)"
+ },
+ {
+  "pos": 116,
+  "prio": 3,
+  "nr": "155",
+  "datei": "REF_ITEM_155_Gloves_Stufen.png",
+  "zweck": "Handschuhe in zehn Stufen",
+  "zu_sehen": "Zehn Rahmen, Stoffhandschuhe werden goldene Kampfhandschuhe mit Cyan-Steinen",
+  "farben": "161A39 B77946 77452A",
+  "text": "ja: Stufenzahlen 1 bis 10, Gloves stages 1 to 10",
+  "q": "4",
+  "bewertung": "mit Korrektur",
+  "fehler": "Text im Bild (Zahlen und Titelzeile).",
+  "fehlerart": [
+   "Text oder Zahlen im Bild"
+  ],
+  "originalprompt": "docs/ui-neubau/GEMINI/zum_kopieren/*speichern_als_REF_ITEM_155_Gloves_Stufen.txt (Dateiname enthaelt REF_ITEM_155_Gloves_Stufen)"
+ },
+ {
+  "pos": 117,
+  "prio": 3,
+  "nr": "156",
+  "datei": "REF_ITEM_156_Jetpack_Stufen.png",
+  "zweck": "Jetpack in zehn Stufen",
+  "zu_sehen": "Zehn Rahmen, Tank wird zum goldenen Raketenpack, blaue Flammen, Regenbogen bei Stufe 10",
+  "farben": "161A39 C48847 774529",
+  "text": "ja: Stufenzahlen 1 bis 10, Jetpack stages 1 to 10",
+  "q": "4",
+  "bewertung": "mit Korrektur",
+  "fehler": "Text im Bild (Zahlen und Titelzeile).",
+  "fehlerart": [
+   "Text oder Zahlen im Bild"
+  ],
+  "originalprompt": "docs/ui-neubau/GEMINI/zum_kopieren/*speichern_als_REF_ITEM_156_Jetpack_Stufen.txt (Dateiname enthaelt REF_ITEM_156_Jetpack_Stufen)"
+ },
+ {
+  "pos": 118,
+  "prio": 3,
+  "nr": "157",
+  "datei": "REF_ITEM_157_Hoverboard_Stufen.png",
+  "zweck": "Hoverboard in zehn Stufen",
+  "zu_sehen": "Zehn Rahmen, Skateboard wird goldenes Flugbrett, Schwebe-Ringe, Regenbogenspur",
+  "farben": "161B3A B67A46 475677",
+  "text": "ja: Stufenzahlen 1 bis 10, Hoverboard stages 1 to 10",
+  "q": "4",
+  "bewertung": "mit Korrektur",
+  "fehler": "Text im Bild (Zahlen und Titelzeile).",
+  "fehlerart": [
+   "Text oder Zahlen im Bild"
+  ],
+  "originalprompt": "docs/ui-neubau/GEMINI/zum_kopieren/*speichern_als_REF_ITEM_157_Hoverboard_Stufen.txt (Dateiname enthaelt REF_ITEM_157_Hoverboard_Stufen)"
+ },
+ {
+  "pos": 119,
+  "prio": 3,
+  "nr": "174",
+  "datei": "REF_ITEM_174_Eier.png",
+  "zweck": "Fuenf Eiersorten plus Korb und Brutkasten",
+  "zu_sehen": "Fuenf Eier in Rahmen, weiss, blau, Zahnrad, gold, Regenbogen, Korb, Glasglocke",
+  "farben": "383B67 A97648 774928",
+  "text": "ja: Basic Egg, Blue Egg, Gear Egg, Golden Egg, Rainbow Egg",
+  "q": "4",
+  "bewertung": "mit Korrektur",
+  "fehler": "Text im Bild (fuenf Eiernamen).",
+  "fehlerart": [
+   "Text oder Zahlen im Bild"
+  ],
+  "originalprompt": "docs/ui-neubau/GEMINI/zum_kopieren/*speichern_als_REF_ITEM_174_Eier.txt (Dateiname enthaelt REF_ITEM_174_Eier)"
+ },
+ {
+  "pos": 120,
+  "prio": 3,
+  "nr": "179",
+  "datei": "REF_ITEM_179_Schrottteile.png",
+  "zweck": "Fuenfzehn Schrottteile als Icons",
+  "zu_sehen": "Rohrbogen, Feder, Schraube, Platte, Kettenglied, Drahtspule, Antenne, Ventilator, Lager, Nietenkiste, Dose, Armteil, Auge, Motor, Zahnrad",
+  "farben": "222954 A7D5E9 586888",
+  "text": "ja: fuenfzehn Teilenamen (Bent Pipe bis Clock Gear)",
+  "q": "5",
+  "bewertung": "mit Korrektur",
+  "fehler": "Text im Bild (fuenfzehn Beschriftungen).",
+  "fehlerart": [
+   "Text oder Zahlen im Bild"
+  ],
+  "originalprompt": "docs/ui-neubau/GEMINI/zum_kopieren/*speichern_als_REF_ITEM_179_Schrottteile.txt (Dateiname enthaelt REF_ITEM_179_Schrottteile)"
+ }
+]

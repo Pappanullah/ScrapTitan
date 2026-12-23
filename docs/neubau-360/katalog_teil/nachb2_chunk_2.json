@@ -1,0 +1,518 @@
+[
+ {
+  "pos": 31,
+  "prio": 1,
+  "nr": "112",
+  "datei": "REF_BOSS_112_RostKrake_Phasen.png",
+  "zweck": "Phasenwechsel Rost-Krake",
+  "zu_sehen": "Krake in drei Phasen, Dampf am Helm, Cyan-Glimmen, Augen werden cyan, Propeller verwischt, Lebensbalken",
+  "farben": "2A2158 5CB9E6 E4F5F9",
+  "text": "ja: OCTOPUS BOSS - PHASES, Phase 1 bis 3, 100%, 66%, 33%",
+  "q": "4",
+  "bewertung": "mit Korrektur",
+  "fehler": "Titel, Phasenschilder und Prozentzahlen sind Text.",
+  "fehlerart": [
+   "Text oder Zahlen im Bild"
+  ],
+  "originalprompt": "docs/ui-neubau/GEMINI/zum_kopieren/*speichern_als_REF_BOSS_112_RostKrake_Phasen.txt (Dateiname enthaelt REF_BOSS_112_RostKrake_Phasen)"
+ },
+ {
+  "pos": 32,
+  "prio": 1,
+  "nr": "113",
+  "datei": "REF_BOSS_113_RostKrake_Arena.png",
+  "zweck": "Arena Rost-Krake, Angriffsanzeigen",
+  "zu_sehen": "isometrische Holzplattform im Meer, Krake in der Mitte, orange Warnkreise, rote Faecherzone, gruener Sicherheitsring, Legende",
+  "farben": "47B7CB B68757 181E3C",
+  "text": "ja: LEGEND, Warning, Safe, Hit zone, Weak point",
+  "q": "4",
+  "bewertung": "mit Korrektur",
+  "fehler": "Die Legende rechts besteht aus Text.",
+  "fehlerart": [
+   "Text oder Zahlen im Bild"
+  ],
+  "originalprompt": "docs/ui-neubau/GEMINI/zum_kopieren/*speichern_als_REF_BOSS_113_RostKrake_Arena.txt (Dateiname enthaelt REF_BOSS_113_RostKrake_Arena)"
+ },
+ {
+  "pos": 33,
+  "prio": 1,
+  "nr": "114",
+  "datei": "REF_BOSS_114_UhrwerkSphinx_3Ansichten.png",
+  "zweck": "Modellbogen Boss Uhrwerk-Sphinx",
+  "zu_sehen": "goldene Sphinx, Uhr-Gesicht, Pharaonenkopftuch, mechanische Fluegel, Schwanzglocke, Cyan-Kerne, Mini-Spieler",
+  "farben": "F8F4E8 EAB855 463A38",
+  "text": "ja: SPHINX BOSS - TURNAROUND SHEET, Front, Side, Back, Uhrziffern 12, 8, 4",
+  "q": "4",
+  "bewertung": "mit Korrektur",
+  "fehler": "Titel und Beschriftungen sind Text, auf dem Zifferblatt stehen nur drei Ziffern (12, 8, 4).",
+  "fehlerart": [
+   "Text oder Zahlen im Bild"
+  ],
+  "originalprompt": "docs/ui-neubau/GEMINI/zum_kopieren/*speichern_als_REF_BOSS_114_UhrwerkSphinx_3Ansichten.txt (Dateiname enthaelt REF_BOSS_114_UhrwerkSphinx_3Ansichten)"
+ },
+ {
+  "pos": 34,
+  "prio": 1,
+  "nr": "115",
+  "datei": "REF_BOSS_115_UhrwerkSphinx_Phasen.png",
+  "zweck": "Phasenwechsel Uhrwerk-Sphinx",
+  "zu_sehen": "Sphinx in drei Phasen, Dampf, Leuchten an Gelenken, Uhrgesicht wird cyan, Fluegelschlag-Verwischung, Funken",
+  "farben": "29225A 6BC1EB EAF8FB",
+  "text": "ja: SPHINX BOSS - PHASES, Phase 1 bis 3, 100%, 66%, 33%, Ziffern auf der Uhr",
+  "q": "4",
+  "bewertung": "mit Korrektur",
+  "fehler": "Titel, Phasenschilder, Prozentzahlen und Uhrziffern sind Text.",
+  "fehlerart": [
+   "Text oder Zahlen im Bild"
+  ],
+  "originalprompt": "docs/ui-neubau/GEMINI/zum_kopieren/*speichern_als_REF_BOSS_115_UhrwerkSphinx_Phasen.txt (Dateiname enthaelt REF_BOSS_115_UhrwerkSphinx_Phasen)"
+ },
+ {
+  "pos": 35,
+  "prio": 1,
+  "nr": "116",
+  "datei": "REF_BOSS_116_UhrwerkSphinx_Arena.png",
+  "zweck": "Arena Uhrwerk-Sphinx",
+  "zu_sehen": "rundes Steinzifferblatt auf Schwebeinsel, Saeulen, Zahnraeder, rote Linienbahnen, orange Warnkreise unter Pranken, Legende",
+  "farben": "EACB96 181E3B 987857",
+  "text": "ja: LEGEND, Warning, Safe, Hit zone, Weak point",
+  "q": "4",
+  "bewertung": "mit Korrektur",
+  "fehler": "Die Legende rechts besteht aus Text.",
+  "fehlerart": [
+   "Text oder Zahlen im Bild"
+  ],
+  "originalprompt": "docs/ui-neubau/GEMINI/zum_kopieren/*speichern_als_REF_BOSS_116_UhrwerkSphinx_Arena.txt (Dateiname enthaelt REF_BOSS_116_UhrwerkSphinx_Arena)"
+ },
+ {
+  "pos": 36,
+  "prio": 1,
+  "nr": "117",
+  "datei": "REF_BOSS_117_MoorMutter_3Ansichten.png",
+  "zweck": "Modellbogen Boss Moor-Mutter",
+  "zu_sehen": "gruene Schildkroeten-Frosch-Roboter-Mutter, roter Fliegenpilzhut, kleine Froesche, Schleim, Panzer mit Sechseckmuster, Cyan-Kern",
+  "farben": "F7F4E9 557959 88B76A",
+  "text": "ja: SWAMP MOTHER - TURNAROUND SHEET, Front, Side, Back",
+  "q": "4",
+  "bewertung": "mit Korrektur",
+  "fehler": "Titel und Beschriftungen sind Text, Kopf wirkt vorn froschartig und in der Seitenansicht schildkroetenartig.",
+  "fehlerart": [
+   "Text oder Zahlen im Bild",
+   "Ansichten oder Teile unstimmig"
+  ],
+  "originalprompt": "docs/ui-neubau/GEMINI/zum_kopieren/*speichern_als_REF_BOSS_117_MoorMutter_3Ansichten.txt (Dateiname enthaelt REF_BOSS_117_MoorMutter_3Ansichten)"
+ },
+ {
+  "pos": 37,
+  "prio": 1,
+  "nr": "118",
+  "datei": "REF_BOSS_118_MoorMutter_Phasen.png",
+  "zweck": "Phasenwechsel Moor-Mutter",
+  "zu_sehen": "drei Phasen, Blasen und Schleim, kleine Froesche am Boden, lila Lotosblueten, Cyan-Gluehen, Lebensbalken",
+  "farben": "282358 64BEEA DDF3F9",
+  "text": "ja: SWAMP MOTHER - PHASES, Phase 1 bis 3, 100%, 66%, 33%",
+  "q": "4",
+  "bewertung": "mit Korrektur",
+  "fehler": "Titel, Phasenschilder und Prozentzahlen sind Text.",
+  "fehlerart": [
+   "Text oder Zahlen im Bild"
+  ],
+  "originalprompt": "docs/ui-neubau/GEMINI/zum_kopieren/*speichern_als_REF_BOSS_118_MoorMutter_Phasen.txt (Dateiname enthaelt REF_BOSS_118_MoorMutter_Phasen)"
+ },
+ {
+  "pos": 38,
+  "prio": 1,
+  "nr": "119",
+  "datei": "REF_BOSS_119_MoorMutter_Arena.png",
+  "zweck": "Arena Moor-Mutter",
+  "zu_sehen": "runde Holz-Steg-Arena um Teich, Boss im Wasser, gruene Schleimflecken mit Sirenen, violette Kreisbahn-Pfeile, Legende",
+  "farben": "1A213E 989757 489799",
+  "text": "ja: LEGEND, Warning, Safe, Hit zone, Weak point",
+  "q": "4",
+  "bewertung": "mit Korrektur",
+  "fehler": "Die Legende rechts besteht aus Text.",
+  "fehlerart": [
+   "Text oder Zahlen im Bild"
+  ],
+  "originalprompt": "docs/ui-neubau/GEMINI/zum_kopieren/*speichern_als_REF_BOSS_119_MoorMutter_Arena.txt (Dateiname enthaelt REF_BOSS_119_MoorMutter_Arena)"
+ },
+ {
+  "pos": 39,
+  "prio": 1,
+  "nr": "120",
+  "datei": "REF_BOSS_120_FrostVorarbeiter_3Ansichten.png",
+  "zweck": "Modellbogen Boss Frost-Vorarbeiter",
+  "zu_sehen": "weiss-blauer Eis-Roboter, gelber Bauhelm mit Schneeflocke, Schal, Pfeife, Eiswuerfel-Hammer mit Zahnraedern, Mini-Spieler",
+  "farben": "F5F3E9 9AB5CB 596677",
+  "text": "ja: ICE CREAM FOREMAN - TURNAROUND SHEET, Front, Side, Back",
+  "q": "4",
+  "bewertung": "mit Korrektur",
+  "fehler": "Titel (mit abweichendem Namen Ice Cream Foreman) und Beschriftungen sind Text.",
+  "fehlerart": [
+   "Text oder Zahlen im Bild"
+  ],
+  "originalprompt": "docs/ui-neubau/GEMINI/zum_kopieren/*speichern_als_REF_BOSS_120_FrostVorarbeiter_3Ansichten.txt (Dateiname enthaelt REF_BOSS_120_FrostVorarbeiter_3Ansichten)"
+ },
+ {
+  "pos": 40,
+  "prio": 1,
+  "nr": "121",
+  "datei": "REF_BOSS_121_FrostVorarbeiter_Phasen.png",
+  "zweck": "Phasenwechsel Frost-Vorarbeiter",
+  "zu_sehen": "drei Phasen, Hammerschlag mit Eisstaub, Hammer hoch mit fliegenden Eiswuerfeln, Faeuste mit Schneewirbel, Cyan-Augen",
+  "farben": "252355 51ADE2 E7F7FA",
+  "text": "ja: ICE CREAM FOREMAN - PHASES, Phase 1 bis 3, 100%, 66%, 33%",
+  "q": "4",
+  "bewertung": "mit Korrektur",
+  "fehler": "Titel, Phasenschilder und Prozentzahlen sind Text.",
+  "fehlerart": [
+   "Text oder Zahlen im Bild"
+  ],
+  "originalprompt": "docs/ui-neubau/GEMINI/zum_kopieren/*speichern_als_REF_BOSS_121_FrostVorarbeiter_Phasen.txt (Dateiname enthaelt REF_BOSS_121_FrostVorarbeiter_Phasen)"
+ },
+ {
+  "pos": 41,
+  "prio": 1,
+  "nr": "122",
+  "datei": "REF_BOSS_122_FrostVorarbeiter_Arena.png",
+  "zweck": "Arena Eisinsel, Angriffs-Ankuendigung",
+  "zu_sehen": "isometrische Eis-Arena mit Goldgelaender, Foerderbaender, Eiskristalle, rote Trefferkeile, blaue Warnkreise, Spieler mit Begleitern",
+  "farben": "E8F6F8 A6E5C5 233353",
+  "text": "ja: LEGEND, Warning, Safe, Hit zone, Weak point",
+  "q": "4",
+  "bewertung": "mit Korrektur",
+  "fehler": "Die Legende rechts besteht aus Text.",
+  "fehlerart": [
+   "Text oder Zahlen im Bild"
+  ],
+  "originalprompt": "docs/ui-neubau/GEMINI/zum_kopieren/*speichern_als_REF_BOSS_122_FrostVorarbeiter_Arena.txt (Dateiname enthaelt REF_BOSS_122_FrostVorarbeiter_Arena)"
+ },
+ {
+  "pos": 42,
+  "prio": 1,
+  "nr": "123",
+  "datei": "REF_BOSS_123_MagmaSchmied_3Ansichten.png",
+  "zweck": "Modellbogen Boss Magma-Schmied",
+  "zu_sehen": "dunkler Stein-Roboter mit Lavarissen, goldene Schulterplatten, Lederschuerze, Amboss, Esse mit Schornstein, Hammerarm, Mini-Spieler",
+  "farben": "F8F3E7 494956 CAC6C9",
+  "text": "ja: BLACKSMITH BOSS - TURNAROUND SHEET, Front, Side, Back",
+  "q": "4",
+  "bewertung": "mit Korrektur",
+  "fehler": "Titel und Beschriftungen sind Text.",
+  "fehlerart": [
+   "Text oder Zahlen im Bild"
+  ],
+  "originalprompt": "docs/ui-neubau/GEMINI/zum_kopieren/*speichern_als_REF_BOSS_123_MagmaSchmied_3Ansichten.txt (Dateiname enthaelt REF_BOSS_123_MagmaSchmied_3Ansichten)"
+ },
+ {
+  "pos": 43,
+  "prio": 1,
+  "nr": "124",
+  "datei": "REF_BOSS_124_MagmaSchmied_Phasen.png",
+  "zweck": "Phasenwechsel Magma-Schmied",
+  "zu_sehen": "drei Phasen, Hammerarm, Funken und Lavatropfen, Hammer gluehend gold, Feuerwerk und Konfetti in Phase 3",
+  "farben": "2A2159 5AB5E5 E4F5FA",
+  "text": "ja: BLACKSMITH BOSS - PHASES, Phase 1 bis 3, 100%, 66%, 33%",
+  "q": "4",
+  "bewertung": "mit Korrektur",
+  "fehler": "Titel, Phasenschilder und Prozentzahlen sind Text, Feuerwerk und Konfetti in Phase 3 wirken wie ein Sieg statt Wut.",
+  "fehlerart": [
+   "Text oder Zahlen im Bild"
+  ],
+  "originalprompt": "docs/ui-neubau/GEMINI/zum_kopieren/*speichern_als_REF_BOSS_124_MagmaSchmied_Phasen.txt (Dateiname enthaelt REF_BOSS_124_MagmaSchmied_Phasen)"
+ },
+ {
+  "pos": 44,
+  "prio": 1,
+  "nr": "125",
+  "datei": "REF_BOSS_125_MagmaSchmied_Arena.png",
+  "zweck": "Arena Vulkaninsel",
+  "zu_sehen": "runde Steinplattform im Lavasee, Bruecken, Kupferrohre, Zahnraeder, rote Schlagstrahlen sternfoermig, Warnleuchten, Legende",
+  "farben": "5B5963 181D3B B78849",
+  "text": "ja: LEGEND, Warning, Safe, Hit zone, Weak point",
+  "q": "4",
+  "bewertung": "mit Korrektur",
+  "fehler": "Die Legende rechts besteht aus Text.",
+  "fehlerart": [
+   "Text oder Zahlen im Bild"
+  ],
+  "originalprompt": "docs/ui-neubau/GEMINI/zum_kopieren/*speichern_als_REF_BOSS_125_MagmaSchmied_Arena.txt (Dateiname enthaelt REF_BOSS_125_MagmaSchmied_Arena)"
+ },
+ {
+  "pos": 45,
+  "prio": 1,
+  "nr": "126",
+  "datei": "REF_BOSS_126_SturmAdmiral_3Ansichten.png",
+  "zweck": "Modellbogen Boss Sturm-Admiral",
+  "zu_sehen": "blaugruener Roboter mit Dreispitz, Epauletten, Steuerrad und Anker auf der Brust, Schiffsrumpf, Fernrohr-Arm, Gewitterwolken",
+  "farben": "F9F5E9 395768 CCC7CC",
+  "text": "ja: ADMIRAL BOSS - TURNAROUND SHEET, Front, Side, Back",
+  "q": "4",
+  "bewertung": "mit Korrektur",
+  "fehler": "Titel und Beschriftungen sind Text.",
+  "fehlerart": [
+   "Text oder Zahlen im Bild"
+  ],
+  "originalprompt": "docs/ui-neubau/GEMINI/zum_kopieren/*speichern_als_REF_BOSS_126_SturmAdmiral_3Ansichten.txt (Dateiname enthaelt REF_BOSS_126_SturmAdmiral_3Ansichten)"
+ },
+ {
+  "pos": 46,
+  "prio": 1,
+  "nr": "127",
+  "datei": "REF_BOSS_127_SturmAdmiral_Phasen.png",
+  "zweck": "Phasenwechsel Sturm-Admiral",
+  "zu_sehen": "drei Phasen, Steuerrad leuchtet, Wind, Augen werden cyan, Blitze, Wasserwirbel am Boden",
+  "farben": "282357 65BCE8 E8F7FA",
+  "text": "ja: ADMIRAL BOSS - PHASES, Phase 1 bis 3, 100%, 66%, 33%",
+  "q": "4",
+  "bewertung": "mit Korrektur",
+  "fehler": "Titel, Phasenschilder und Prozentzahlen sind Text.",
+  "fehlerart": [
+   "Text oder Zahlen im Bild"
+  ],
+  "originalprompt": "docs/ui-neubau/GEMINI/zum_kopieren/*speichern_als_REF_BOSS_127_SturmAdmiral_Phasen.txt (Dateiname enthaelt REF_BOSS_127_SturmAdmiral_Phasen)"
+ },
+ {
+  "pos": 47,
+  "prio": 1,
+  "nr": "128",
+  "datei": "REF_BOSS_128_SturmAdmiral_Arena.png",
+  "zweck": "Arena Sturminsel",
+  "zu_sehen": "Schiffsdeck als fliegende Arena in Wolken, Wasserwirbel um den Boss, gelbe Blitz-Warnkreise, Drehpfeile, Gitterluken, Legende",
+  "farben": "191E3C C89964 65B9E3",
+  "text": "ja: LEGEND, Warning, Safe, Hit zone, Weak point",
+  "q": "4",
+  "bewertung": "mit Korrektur",
+  "fehler": "Die Legende rechts besteht aus Text.",
+  "fehlerart": [
+   "Text oder Zahlen im Bild"
+  ],
+  "originalprompt": "docs/ui-neubau/GEMINI/zum_kopieren/*speichern_als_REF_BOSS_128_SturmAdmiral_Arena.txt (Dateiname enthaelt REF_BOSS_128_SturmAdmiral_Arena)"
+ },
+ {
+  "pos": 48,
+  "prio": 1,
+  "nr": "129",
+  "datei": "REF_BOSS_129_GlockenLeviathan_3Ansichten.png",
+  "zweck": "Modellbogen Boss Glocken-Leviathan",
+  "zu_sehen": "Roboter mit Walkopf aus Messing, Seepocken, blaugruener Koerper, Bullaugen, Propellerschwanz, Mini-Spieler",
+  "farben": "F6F1E5 355868 D7A557",
+  "text": "ja: WHALE BOSS - TURNAROUND SHEET, Front, Side, Back",
+  "q": "4",
+  "bewertung": "mit Korrektur",
+  "fehler": "Titel und Beschriftungen sind Text, der Propellerschwanz ist in der Vorderansicht nur verschwommen sichtbar.",
+  "fehlerart": [
+   "Text oder Zahlen im Bild",
+   "Ansichten oder Teile unstimmig"
+  ],
+  "originalprompt": "docs/ui-neubau/GEMINI/zum_kopieren/*speichern_als_REF_BOSS_129_GlockenLeviathan_3Ansichten.txt (Dateiname enthaelt REF_BOSS_129_GlockenLeviathan_3Ansichten)"
+ },
+ {
+  "pos": 49,
+  "prio": 1,
+  "nr": "130",
+  "datei": "REF_BOSS_130_GlockenLeviathan_Phasen.png",
+  "zweck": "Phasenwechsel Glocken-Leviathan",
+  "zu_sehen": "drei Phasen, Schallwellen-Ringe, Wasserspritzer, Kopf wird golden, Dampfstoesse, Strahlen",
+  "farben": "292358 5DB2E1 EAF6F8",
+  "text": "ja: WHALE BOSS - PHASES, Phase 1 bis 3, 100%, 66%, 33%",
+  "q": "4",
+  "bewertung": "mit Korrektur",
+  "fehler": "Titel, Phasenschilder und Prozentzahlen sind Text.",
+  "fehlerart": [
+   "Text oder Zahlen im Bild"
+  ],
+  "originalprompt": "docs/ui-neubau/GEMINI/zum_kopieren/*speichern_als_REF_BOSS_130_GlockenLeviathan_Phasen.txt (Dateiname enthaelt REF_BOSS_130_GlockenLeviathan_Phasen)"
+ },
+ {
+  "pos": 50,
+  "prio": 1,
+  "nr": "131",
+  "datei": "REF_BOSS_131_GlockenLeviathan_Arena.png",
+  "zweck": "Arena Wasserinsel",
+  "zu_sehen": "Schiffsdeck-Arena in flachem Wasser, Tonnen, Bojen, Fische, Anker, Steuerrad, blaue Trefferbogen, Schallringe, Legende",
+  "farben": "191F3C 98A567 55BBD4",
+  "text": "ja: LEGEND, Warning, Safe, Hit zone, Weak point",
+  "q": "4",
+  "bewertung": "mit Korrektur",
+  "fehler": "Die Legende rechts besteht aus Text, die blaue Trefferzone weicht vom Rot der anderen Arenen ab.",
+  "fehlerart": [
+   "Text oder Zahlen im Bild",
+   "Figur oder Stufe uneinheitlich"
+  ],
+  "originalprompt": "docs/ui-neubau/GEMINI/zum_kopieren/*speichern_als_REF_BOSS_131_GlockenLeviathan_Arena.txt (Dateiname enthaelt REF_BOSS_131_GlockenLeviathan_Arena)"
+ },
+ {
+  "pos": 51,
+  "prio": 1,
+  "nr": "132",
+  "datei": "REF_BOSS_132_NetzWaechter_3Ansichten.png",
+  "zweck": "Modellbogen Boss Netz-Waechter",
+  "zu_sehen": "weiss-tuerkiser Roboter, grosses Kamera-Auge, Roehrenarme mit Steckerhaenden, Kabelschwanz mit Stecker, fliegende Wuerfel-Drohnen",
+  "farben": "F7F2E6 A9B7C9 4AD5E4",
+  "text": "ja: GUARDIAN BOSS - TURNAROUND SHEET, Front, Side, Back",
+  "q": "4",
+  "bewertung": "mit Korrektur",
+  "fehler": "Titel und Beschriftungen sind Text, der Kabelschwanz ist in der Vorderansicht halbtransparent.",
+  "fehlerart": [
+   "Text oder Zahlen im Bild",
+   "Ansichten oder Teile unstimmig"
+  ],
+  "originalprompt": "docs/ui-neubau/GEMINI/zum_kopieren/*speichern_als_REF_BOSS_132_NetzWaechter_3Ansichten.txt (Dateiname enthaelt REF_BOSS_132_NetzWaechter_3Ansichten)"
+ },
+ {
+  "pos": 52,
+  "prio": 1,
+  "nr": "133",
+  "datei": "REF_BOSS_133_NetzWaechter_Phasen.png",
+  "zweck": "Phasenwechsel Netz-Waechter",
+  "zu_sehen": "drei Phasen, Drohnen kreisen, Stromlinien am Boden, Auge wird pink, Geister-Roboter als Hologramme",
+  "farben": "292259 66C3EC E9F7FA",
+  "text": "ja: GUARDIAN BOSS - PHASES, Phase 1 bis 3, 100%, 66%, 33%",
+  "q": "4",
+  "bewertung": "mit Korrektur",
+  "fehler": "Titel, Phasenschilder und Prozentzahlen sind Text.",
+  "fehlerart": [
+   "Text oder Zahlen im Bild"
+  ],
+  "originalprompt": "docs/ui-neubau/GEMINI/zum_kopieren/*speichern_als_REF_BOSS_133_NetzWaechter_Phasen.txt (Dateiname enthaelt REF_BOSS_133_NetzWaechter_Phasen)"
+ },
+ {
+  "pos": 53,
+  "prio": 1,
+  "nr": "134",
+  "datei": "REF_BOSS_134_NetzWaechter_Arena.png",
+  "zweck": "Arena Netzinsel",
+  "zu_sehen": "schwebende Platine mit Leiterbahnen und Chips, vier Stege, rote Gefahrenfelder, gruene Sicherzonen, Boss und Drohnen, Legende",
+  "farben": "E8F4F5 458899 64B6E2",
+  "text": "ja: LEGEND, Warning, Safe, Hit zone, Weak point",
+  "q": "4",
+  "bewertung": "mit Korrektur",
+  "fehler": "Die Legende rechts besteht aus Text.",
+  "fehlerart": [
+   "Text oder Zahlen im Bild"
+  ],
+  "originalprompt": "docs/ui-neubau/GEMINI/zum_kopieren/*speichern_als_REF_BOSS_134_NetzWaechter_Arena.txt (Dateiname enthaelt REF_BOSS_134_NetzWaechter_Arena)"
+ },
+ {
+  "pos": 54,
+  "prio": 1,
+  "nr": "135",
+  "datei": "REF_BOSS_135_KernHerrscher_3Ansichten.png",
+  "zweck": "Modellbogen Boss Kern-Herrscher",
+  "zu_sehen": "violetter Roboter, goldene Zahnrad-Krone, magenta Seil-Umhang, Gold-Armschienen, schwebende Ringplaneten, Mini-Spieler",
+  "farben": "F8F4E8 58538B 582655",
+  "text": "ja: RULER BOSS - TURNAROUND SHEET, Front, Side, Back",
+  "q": "4",
+  "bewertung": "mit Korrektur",
+  "fehler": "Titel und Beschriftungen sind Text.",
+  "fehlerart": [
+   "Text oder Zahlen im Bild"
+  ],
+  "originalprompt": "docs/ui-neubau/GEMINI/zum_kopieren/*speichern_als_REF_BOSS_135_KernHerrscher_3Ansichten.txt (Dateiname enthaelt REF_BOSS_135_KernHerrscher_3Ansichten)"
+ },
+ {
+  "pos": 55,
+  "prio": 1,
+  "nr": "136",
+  "datei": "REF_BOSS_136_KernHerrscher_Phasen.png",
+  "zweck": "Kern-Herrscher Boss in drei Phasen mit Lebensbalken",
+  "zu_sehen": "Lila Roboterkoenig, Goldkrone, Kern in der Brust, drei Phasen, Wiese",
+  "farben": "2B215C FFFFFF 57B6E6",
+  "text": "ja: RULER BOSS PHASES, Phase 1 bis 3, 100%, 66%, 33%",
+  "q": "4",
+  "bewertung": "mit Korrektur",
+  "fehler": "Text im Bild (Titel, Phasennamen, Prozentzahlen), Koerper in allen drei Phasen gleich.",
+  "fehlerart": [
+   "Text oder Zahlen im Bild"
+  ],
+  "originalprompt": "docs/ui-neubau/GEMINI/zum_kopieren/*speichern_als_REF_BOSS_136_KernHerrscher_Phasen.txt (Dateiname enthaelt REF_BOSS_136_KernHerrscher_Phasen)"
+ },
+ {
+  "pos": 56,
+  "prio": 1,
+  "nr": "137",
+  "datei": "REF_BOSS_137_KernHerrscher_Arena.png",
+  "zweck": "Arena des Kern-Herrschers mit Gefahrenzonen",
+  "zu_sehen": "Rundarena, Boss auf Sockel, rote und pinke Spiralbahnen, Warnlampen, Legende",
+  "farben": "191E3C 565779 997757",
+  "text": "ja: LEGEND, Warning, Safe, Hit zone, Weak point",
+  "q": "4",
+  "bewertung": "mit Korrektur",
+  "fehler": "Text im Bild (Legende mit vier Woertern).",
+  "fehlerart": [
+   "Text oder Zahlen im Bild"
+  ],
+  "originalprompt": "docs/ui-neubau/GEMINI/zum_kopieren/*speichern_als_REF_BOSS_137_KernHerrscher_Arena.txt (Dateiname enthaelt REF_BOSS_137_KernHerrscher_Arena)"
+ },
+ {
+  "pos": 57,
+  "prio": 1,
+  "nr": "138",
+  "datei": "REF_BOSS_138_Himmelswal_3Ansichten.png",
+  "zweck": "Modellbogen Himmelswal Boss (vorn, Seite, hinten)",
+  "zu_sehen": "Blauer Luftschiff-Wal, Holzgondel, Propeller, drei Ansichten, Kariertes Papier",
+  "farben": "F9F4E8 CCC6CB 85B9D4",
+  "text": "ja: FLYING WHALE BOSS TURNAROUND SHEET, Front, Side, Back",
+  "q": "4",
+  "bewertung": "mit Korrektur",
+  "fehler": "Text im Bild (Titel und Ansichtsnamen); Rueckansicht zeigt einen Propellerring, der in Front und Seite nicht zu sehen ist.",
+  "fehlerart": [
+   "Text oder Zahlen im Bild",
+   "Ansichten oder Teile unstimmig"
+  ],
+  "originalprompt": "docs/ui-neubau/GEMINI/zum_kopieren/*speichern_als_REF_BOSS_138_Himmelswal_3Ansichten.txt (Dateiname enthaelt REF_BOSS_138_Himmelswal_3Ansichten)"
+ },
+ {
+  "pos": 58,
+  "prio": 1,
+  "nr": "139",
+  "datei": "REF_BOSS_139_Himmelswal_Phasen.png",
+  "zweck": "Himmelswal in drei Phasen",
+  "zu_sehen": "Wal-Luftschiff, Wolken, Regen, Regenbogen, drei Phasen, Lebensbalken",
+  "farben": "161C3A 68BAE8 FDFEFD",
+  "text": "ja: FLYING WHALE BOSS PHASES, Phase 1 bis 3, 100%, 66%, 33%",
+  "q": "4",
+  "bewertung": "mit Korrektur",
+  "fehler": "Text im Bild (Titel, Phasennamen, Prozentzahlen).",
+  "fehlerart": [
+   "Text oder Zahlen im Bild"
+  ],
+  "originalprompt": "docs/ui-neubau/GEMINI/zum_kopieren/*speichern_als_REF_BOSS_139_Himmelswal_Phasen.txt (Dateiname enthaelt REF_BOSS_139_Himmelswal_Phasen)"
+ },
+ {
+  "pos": 59,
+  "prio": 1,
+  "nr": "140",
+  "datei": "REF_BOSS_140_Himmelswal_Arena.png",
+  "zweck": "Arena des Himmelswals auf Schwebeplattformen",
+  "zu_sehen": "Runde Holzplattform, Boss darueber, Bruecken, Wirbelsturm, Warnzonen, Legende",
+  "farben": "64B5E3 1A213E B5E7F2",
+  "text": "ja: LEGEND, Warning, Safe, Hit zone, Weak point",
+  "q": "4",
+  "bewertung": "mit Korrektur",
+  "fehler": "Text im Bild (Legende mit vier Woertern).",
+  "fehlerart": [
+   "Text oder Zahlen im Bild"
+  ],
+  "originalprompt": "docs/ui-neubau/GEMINI/zum_kopieren/*speichern_als_REF_BOSS_140_Himmelswal_Arena.txt (Dateiname enthaelt REF_BOSS_140_Himmelswal_Arena)"
+ },
+ {
+  "pos": 60,
+  "prio": 1,
+  "nr": "141",
+  "datei": "REF_BOSS_141_GoldKoloss_3Ansichten.png",
+  "zweck": "Modellbogen Gold-Koloss Boss",
+  "zu_sehen": "Goldroboter, Schatztruhe als Kopf, Muenzen auf Schultern, Goldbarren-Faeuste, drei Ansichten",
+  "farben": "F7F3E7 DAA548 784727",
+  "text": "ja: TREASURE COLOSSUS TURNAROUND SHEET, Front, Side, Back",
+  "q": "5",
+  "bewertung": "mit Korrektur",
+  "fehler": "Text im Bild (Titel und Ansichtsnamen).",
+  "fehlerart": [
+   "Text oder Zahlen im Bild",
+   "Ansichten oder Teile unstimmig"
+  ],
+  "originalprompt": "docs/ui-neubau/GEMINI/zum_kopieren/*speichern_als_REF_BOSS_141_GoldKoloss_3Ansichten.txt (Dateiname enthaelt REF_BOSS_141_GoldKoloss_3Ansichten)"
+ }
+]

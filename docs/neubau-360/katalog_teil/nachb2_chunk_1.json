@@ -1,0 +1,530 @@
+[
+ {
+  "pos": 1,
+  "prio": 1,
+  "nr": "014",
+  "datei": "REF_CHAR_014_Figur_Neutral_3Ansichten.png",
+  "zweck": "Figur neutral, drei Ansichten",
+  "zu_sehen": "Figur vorn, Seite, hinten, Brille, Weste, Rucksack mit zwei Tanks, fuenf Farbpunkte",
+  "farben": "DDE5EB F6C495 394962",
+  "text": "ja: Front, Side, Back",
+  "q": "4",
+  "bewertung": "mit Korrektur",
+  "fehler": "Beschriftungen Front, Side, Back stehen im Bild.",
+  "fehlerart": [
+   "Text oder Zahlen im Bild"
+  ],
+  "originalprompt": "docs/ui-neubau/GEMINI/zum_kopieren/*speichern_als_REF_CHAR_014_Figur_Neutral_3Ansichten.txt (Dateiname enthaelt REF_CHAR_014_Figur_Neutral_3Ansichten)"
+ },
+ {
+  "pos": 2,
+  "prio": 1,
+  "nr": "071",
+  "datei": "REF_BOSS_071_Titanen_Familie.png",
+  "zweck": "Groessenreihe aller 20 Titanen mit Spieler",
+  "zu_sehen": "Spieler links, 20 Roboter wachsend, Himmel, Zahlenschilder unten, weisser Riese mit Krone",
+  "farben": "9BD6F1 F7F3E8 A77947",
+  "text": "ja: Zahlen 1 bis 20 auf Schildern",
+  "q": "3",
+  "bewertung": "mit Korrektur",
+  "fehler": "Riese 20 ist am rechten Bildrand abgeschnitten, Ziffern auf Schildern, oberes Bilddrittel leer.",
+  "fehlerart": [
+   "Text oder Zahlen im Bild",
+   "abgeschnitten, verdeckt, Layout"
+  ],
+  "originalprompt": "docs/ui-neubau/GEMINI/zum_kopieren/*speichern_als_REF_BOSS_071_Titanen_Familie.txt (Dateiname enthaelt REF_BOSS_071_Titanen_Familie)"
+ },
+ {
+  "pos": 3,
+  "prio": 1,
+  "nr": "072",
+  "datei": "REF_BOSS_072_Titan01_Schrottling.png",
+  "zweck": "Modellbogen Titan 1 Schrottling",
+  "zu_sehen": "kupferne Kapsel, Antenne, zwei blaue Augen, Federbeine, Zangenhaende, Aufziehschluessel",
+  "farben": "EFF3F7 DB8845 A75635",
+  "text": "ja: Front, Side, Back",
+  "q": "5",
+  "bewertung": "mit Korrektur",
+  "fehler": "Beschriftungen Front, Side, Back, sonst alle drei Ansichten gleicher Koerper.",
+  "fehlerart": [
+   "Text oder Zahlen im Bild",
+   "Ansichten oder Teile unstimmig"
+  ],
+  "originalprompt": "docs/ui-neubau/GEMINI/zum_kopieren/*speichern_als_REF_BOSS_072_Titan01_Schrottling.txt (Dateiname enthaelt REF_BOSS_072_Titan01_Schrottling)"
+ },
+ {
+  "pos": 4,
+  "prio": 1,
+  "nr": "073",
+  "datei": "REF_BOSS_073_Titan02_Blechlaeufer.png",
+  "zweck": "Modellbogen Titan 2 Blechlaeufer",
+  "zu_sehen": "blaue Kugelkopf-Haube mit gelbem Auge, Trichter-Schornstein, duenne Beine, kupferne Arme",
+  "farben": "F0F4F8 4797C7 C77B59",
+  "text": "ja: Front, Side, Back",
+  "q": "4",
+  "bewertung": "mit Korrektur",
+  "fehler": "Beschriftungen Front, Side, Back, Arme und Beine sehr duenn fuer ein Spielzeug.",
+  "fehlerart": [
+   "Text oder Zahlen im Bild",
+   "Ansichten oder Teile unstimmig"
+  ],
+  "originalprompt": "docs/ui-neubau/GEMINI/zum_kopieren/*speichern_als_REF_BOSS_073_Titan02_Blechlaeufer.txt (Dateiname enthaelt REF_BOSS_073_Titan02_Blechlaeufer)"
+ },
+ {
+  "pos": 5,
+  "prio": 1,
+  "nr": "074",
+  "datei": "REF_BOSS_074_Titan03_RostBrocken.png",
+  "zweck": "Modellbogen Titan 3 Rost-Brocken",
+  "zu_sehen": "roter rostiger Brocken-Roboter, breite Schultern mit Leuchtzahnrad, grosse Faeuste, kleiner Kopf",
+  "farben": "EFF3F8 E35942 372529",
+  "text": "ja: Front, Side, Back",
+  "q": "5",
+  "bewertung": "mit Korrektur",
+  "fehler": "Beschriftungen Front, Side, Back, sonst alle drei Ansichten gleicher Koerper.",
+  "fehlerart": [
+   "Text oder Zahlen im Bild",
+   "Ansichten oder Teile unstimmig"
+  ],
+  "originalprompt": "docs/ui-neubau/GEMINI/zum_kopieren/*speichern_als_REF_BOSS_074_Titan03_RostBrocken.txt (Dateiname enthaelt REF_BOSS_074_Titan03_RostBrocken)"
+ },
+ {
+  "pos": 6,
+  "prio": 1,
+  "nr": "075",
+  "datei": "REF_BOSS_075_Titan04_ZahnradMuehle.png",
+  "zweck": "Modellbogen Titan 4 Zahnrad-Muehle",
+  "zu_sehen": "Uhr als Gesicht, Zahnraeder an Schultern, Leuchtkern, Kettenband mit Zahnraedern am Ruecken",
+  "farben": "F0F4F9 985737 D8A757",
+  "text": "ja: Front, Side, Back",
+  "q": "4",
+  "bewertung": "mit Korrektur",
+  "fehler": "Beschriftungen Front, Side, Back, Uhr hat Zeiger und Striche, aber das Kettenband vorn links wirkt unklar.",
+  "fehlerart": [
+   "Text oder Zahlen im Bild"
+  ],
+  "originalprompt": "docs/ui-neubau/GEMINI/zum_kopieren/*speichern_als_REF_BOSS_075_Titan04_ZahnradMuehle.txt (Dateiname enthaelt REF_BOSS_075_Titan04_ZahnradMuehle)"
+ },
+ {
+  "pos": 7,
+  "prio": 1,
+  "nr": "076",
+  "datei": "REF_BOSS_076_Titan05_KesselBot.png",
+  "zweck": "Modellbogen Titan 5 Kessel-Bot",
+  "zu_sehen": "kupferner Kessel-Koerper, Messinghut, gelbe Augen, Dampfrohre an den Schultern, Raeder an den Fuessen",
+  "farben": "F0F4F7 B86846 D6A858",
+  "text": "ja: Front, Side, Back",
+  "q": "4",
+  "bewertung": "mit Korrektur",
+  "fehler": "Beschriftungen Front, Side, Back, sonst alle drei Ansichten gleicher Koerper.",
+  "fehlerart": [
+   "Text oder Zahlen im Bild",
+   "Ansichten oder Teile unstimmig"
+  ],
+  "originalprompt": "docs/ui-neubau/GEMINI/zum_kopieren/*speichern_als_REF_BOSS_076_Titan05_KesselBot.txt (Dateiname enthaelt REF_BOSS_076_Titan05_KesselBot)"
+ },
+ {
+  "pos": 8,
+  "prio": 1,
+  "nr": "077",
+  "datei": "REF_BOSS_077_Titan06_KranKoloss.png",
+  "zweck": "Modellbogen Titan 6 Kran-Koloss",
+  "zu_sehen": "gelber Gitterkoerper, Bauhelm, Kranarm mit Haken, Warnstreifen-Faust, Ketten, Zielflagge",
+  "farben": "F0F4F8 FBC94C 474647",
+  "text": "ja: Front, Side, Back",
+  "q": "4",
+  "bewertung": "mit Korrektur",
+  "fehler": "Beschriftungen Front, Side, Back, der Kranarm erscheint im Seitenbild vor dem Koerper statt dahinter.",
+  "fehlerart": [
+   "Text oder Zahlen im Bild",
+   "Ansichten oder Teile unstimmig"
+  ],
+  "originalprompt": "docs/ui-neubau/GEMINI/zum_kopieren/*speichern_als_REF_BOSS_077_Titan06_KranKoloss.txt (Dateiname enthaelt REF_BOSS_077_Titan06_KranKoloss)"
+ },
+ {
+  "pos": 9,
+  "prio": 1,
+  "nr": "078",
+  "datei": "REF_BOSS_078_Titan07_BohrWuehler.png",
+  "zweck": "Modellbogen Titan 7 Bohr-Wuehler",
+  "zu_sehen": "lila Eikoerper, goldener Bohrer als Nase, Fliegerbrille, Ketten, grosse Haende",
+  "farben": "EFF4F8 9769AC F5B855",
+  "text": "ja: Front, Side, Back",
+  "q": "5",
+  "bewertung": "mit Korrektur",
+  "fehler": "Beschriftungen Front, Side, Back, sonst alle drei Ansichten gleicher Koerper.",
+  "fehlerart": [
+   "Text oder Zahlen im Bild",
+   "Ansichten oder Teile unstimmig"
+  ],
+  "originalprompt": "docs/ui-neubau/GEMINI/zum_kopieren/*speichern_als_REF_BOSS_078_Titan07_BohrWuehler.txt (Dateiname enthaelt REF_BOSS_078_Titan07_BohrWuehler)"
+ },
+ {
+  "pos": 10,
+  "prio": 1,
+  "nr": "079",
+  "datei": "REF_BOSS_079_Titan08_PanzerWalze.png",
+  "zweck": "Modellbogen Titan 8 Panzer-Walze",
+  "zu_sehen": "gruene Kuppel, ein grosses Auge, Raupenketten, Schalltrichter mit roter Schleife am Kopf",
+  "farben": "F0F4F7 55C874 574837",
+  "text": "ja: Front, Side, Back",
+  "q": "3",
+  "bewertung": "mit Korrektur",
+  "fehler": "Trichter und Rohr sitzen im Rueckbild auf derselben Bildseite wie vorn statt gespiegelt, dazu Beschriftungen.",
+  "fehlerart": [
+   "Text oder Zahlen im Bild",
+   "Ansichten oder Teile unstimmig"
+  ],
+  "originalprompt": "docs/ui-neubau/GEMINI/zum_kopieren/*speichern_als_REF_BOSS_079_Titan08_PanzerWalze.txt (Dateiname enthaelt REF_BOSS_079_Titan08_PanzerWalze)"
+ },
+ {
+  "pos": 11,
+  "prio": 1,
+  "nr": "080",
+  "datei": "REF_BOSS_080_Titan09_MagnetMauler.png",
+  "zweck": "Modellbogen Titan 9 Magnet-Mauler",
+  "zu_sehen": "roter Eikoerper, Hufeisenmagnet ueber dem Kopf, Funken, Magnet-Klauen, Schrauben am Koerper",
+  "farben": "F0F4F9 E75646 A83738",
+  "text": "ja: Front, Side, Back",
+  "q": "3",
+  "bewertung": "mit Korrektur",
+  "fehler": "Der Magnet-Kopf ist im Seitenbild als gebogener Haken statt als flacher Balken gezeichnet, dazu Beschriftungen.",
+  "fehlerart": [
+   "Text oder Zahlen im Bild",
+   "Ansichten oder Teile unstimmig"
+  ],
+  "originalprompt": "docs/ui-neubau/GEMINI/zum_kopieren/*speichern_als_REF_BOSS_080_Titan09_MagnetMauler.txt (Dateiname enthaelt REF_BOSS_080_Titan09_MagnetMauler)"
+ },
+ {
+  "pos": 12,
+  "prio": 1,
+  "nr": "081",
+  "datei": "REF_BOSS_081_Titan10_Springhuepfer.png",
+  "zweck": "Modellbogen Titan 10 Springhuepfer mit Pose-Kasten",
+  "zu_sehen": "gruener Roboter auf Spiralfeder, Pompon-Antenne, drei Ansichten, Kasten mit gestaucht und gestreckt",
+  "farben": "F0F4F8 56C875 E7BB67",
+  "text": "ja: Front, Side, Back, Squashed, Stretched",
+  "q": "4",
+  "bewertung": "mit Korrektur",
+  "fehler": "Beschriftungen in vier Stellen, Auftrag verlangt kein Text.",
+  "fehlerart": [
+   "Text oder Zahlen im Bild"
+  ],
+  "originalprompt": "docs/ui-neubau/GEMINI/zum_kopieren/*speichern_als_REF_BOSS_081_Titan10_Springhuepfer.txt (Dateiname enthaelt REF_BOSS_081_Titan10_Springhuepfer)"
+ },
+ {
+  "pos": 13,
+  "prio": 1,
+  "nr": "082",
+  "datei": "REF_BOSS_082_Titan11_RaketenRoller.png",
+  "zweck": "Modellbogen Titan 11 Raketen-Roller",
+  "zu_sehen": "rot-weisse Rakete, Auge im Bullauge, Flammenmuster, ein grosses Rad, Duese hinten",
+  "farben": "F0F4F8 E55646 364457",
+  "text": "ja: Front, Side, Back",
+  "q": "4",
+  "bewertung": "mit Korrektur",
+  "fehler": "Beschriftungen Front, Side, Back, sonst alle drei Ansichten gleicher Koerper.",
+  "fehlerart": [
+   "Text oder Zahlen im Bild",
+   "Ansichten oder Teile unstimmig"
+  ],
+  "originalprompt": "docs/ui-neubau/GEMINI/zum_kopieren/*speichern_als_REF_BOSS_082_Titan11_RaketenRoller.txt (Dateiname enthaelt REF_BOSS_082_Titan11_RaketenRoller)"
+ },
+ {
+  "pos": 14,
+  "prio": 1,
+  "nr": "083",
+  "datei": "REF_BOSS_083_Titan12_EisZermalmer.png",
+  "zweck": "Modellbogen Titan 12 Eis-Zermalmer",
+  "zu_sehen": "Schneeball-Kopf mit Karottennase, Eis-Panzer, rosa Fausthandschuhe, Schal, Leuchtzahnrad",
+  "farben": "EFF3F8 A7D8E9 6AA5C8",
+  "text": "ja: Front, Side, Back",
+  "q": "4",
+  "bewertung": "mit Korrektur",
+  "fehler": "Beschriftungen Front, Side, Back, sonst alle drei Ansichten gleicher Koerper.",
+  "fehlerart": [
+   "Text oder Zahlen im Bild",
+   "Ansichten oder Teile unstimmig"
+  ],
+  "originalprompt": "docs/ui-neubau/GEMINI/zum_kopieren/*speichern_als_REF_BOSS_083_Titan12_EisZermalmer.txt (Dateiname enthaelt REF_BOSS_083_Titan12_EisZermalmer)"
+ },
+ {
+  "pos": 15,
+  "prio": 1,
+  "nr": "084",
+  "datei": "REF_BOSS_084_Titan13_LavaSchmelzer.png",
+  "zweck": "Modellbogen Titan 13 Lava-Schmelzer",
+  "zu_sehen": "rot-braune Ruestung mit Lavarissen, Zylinderhut als Schornstein, Ofenfenster am Bauch, schwarze Faeuste",
+  "farben": "F0F4F7 783634 B65944",
+  "text": "ja: Front, Side, Back",
+  "q": "5",
+  "bewertung": "mit Korrektur",
+  "fehler": "Beschriftungen Front, Side, Back, sonst alle drei Ansichten gleicher Koerper.",
+  "fehlerart": [
+   "Text oder Zahlen im Bild",
+   "Ansichten oder Teile unstimmig"
+  ],
+  "originalprompt": "docs/ui-neubau/GEMINI/zum_kopieren/*speichern_als_REF_BOSS_084_Titan13_LavaSchmelzer.txt (Dateiname enthaelt REF_BOSS_084_Titan13_LavaSchmelzer)"
+ },
+ {
+  "pos": 16,
+  "prio": 1,
+  "nr": "085",
+  "datei": "REF_BOSS_085_Titan14_MoosGolem.png",
+  "zweck": "Modellbogen Titan 14 Moos-Golem",
+  "zu_sehen": "gruener Moos-Roboter, Pilzhut mit lila Punkten, Schleim, Blumen, Froesche auf Schulter und Ruecken",
+  "farben": "EFF3F7 4A6847 88A866",
+  "text": "ja: Front, Side, Back",
+  "q": "4",
+  "bewertung": "mit Korrektur",
+  "fehler": "Beschriftungen Front, Side, Back, ein Frosch vorn rechts aber zwei Froesche hinten mittig, Lage passt nicht genau.",
+  "fehlerart": [
+   "Text oder Zahlen im Bild"
+  ],
+  "originalprompt": "docs/ui-neubau/GEMINI/zum_kopieren/*speichern_als_REF_BOSS_085_Titan14_MoosGolem.txt (Dateiname enthaelt REF_BOSS_085_Titan14_MoosGolem)"
+ },
+ {
+  "pos": 17,
+  "prio": 1,
+  "nr": "086",
+  "datei": "REF_BOSS_086_Titan15_NeonNarr.png",
+  "zweck": "Modellbogen Titan 15 Neon-Narr",
+  "zu_sehen": "pink-lila Hofnarr-Muetze mit Gloeckchen, Goldmaske mit Laecheln, Leuchtzahnraeder in Haenden, Spitzschuhe",
+  "farben": "EFF3F8 EA67A6 593A88",
+  "text": "ja: Front, Side, Back",
+  "q": "4",
+  "bewertung": "mit Korrektur",
+  "fehler": "Beschriftungen Front, Side, Back, sonst alle drei Ansichten gleicher Koerper.",
+  "fehlerart": [
+   "Text oder Zahlen im Bild",
+   "Ansichten oder Teile unstimmig"
+  ],
+  "originalprompt": "docs/ui-neubau/GEMINI/zum_kopieren/*speichern_als_REF_BOSS_086_Titan15_NeonNarr.txt (Dateiname enthaelt REF_BOSS_086_Titan15_NeonNarr)"
+ },
+ {
+  "pos": 18,
+  "prio": 1,
+  "nr": "087",
+  "datei": "REF_BOSS_087_Titan16_SandSkorpion.png",
+  "zweck": "Modellbogen Titan 16 Sand-Skorpion",
+  "zu_sehen": "goldener Skorpion, Leuchtkugel am Schwanz, zwei Scheren, Stielaugen, Beine",
+  "farben": "EFF3F8 E5B867 B98548",
+  "text": "ja: Top, Side, Front",
+  "q": "4",
+  "bewertung": "mit Korrektur",
+  "fehler": "Beschriftungen Top, Side, Front, es fehlt eine Rueckansicht und die Beinzahl ist von oben (8) und von der Seite schwer zu pruefen.",
+  "fehlerart": [
+   "Text oder Zahlen im Bild",
+   "Ansichten oder Teile unstimmig"
+  ],
+  "originalprompt": "docs/ui-neubau/GEMINI/zum_kopieren/*speichern_als_REF_BOSS_087_Titan16_SandSkorpion.txt (Dateiname enthaelt REF_BOSS_087_Titan16_SandSkorpion)"
+ },
+ {
+  "pos": 19,
+  "prio": 1,
+  "nr": "088",
+  "datei": "REF_BOSS_088_Titan17_WolkenKite.png",
+  "zweck": "Modellbogen Titan 17 Wolken-Kite",
+  "zu_sehen": "bunter Drachen mit Messingrahmen, Roboter im Korb, zwei Propeller, Bandschweif mit Gloeckchen",
+  "farben": "EFF4F8 A97747 774828",
+  "text": "ja: Front, Side, Back",
+  "q": "4",
+  "bewertung": "mit Korrektur",
+  "fehler": "Beschriftungen Front, Side, Back, sonst alle drei Ansichten gleicher Koerper.",
+  "fehlerart": [
+   "Text oder Zahlen im Bild",
+   "Ansichten oder Teile unstimmig"
+  ],
+  "originalprompt": "docs/ui-neubau/GEMINI/zum_kopieren/*speichern_als_REF_BOSS_088_Titan17_WolkenKite.txt (Dateiname enthaelt REF_BOSS_088_Titan17_WolkenKite)"
+ },
+ {
+  "pos": 20,
+  "prio": 1,
+  "nr": "089",
+  "datei": "REF_BOSS_089_Titan18_AnkerRiese.png",
+  "zweck": "Modellbogen Titan 18 Anker-Riese",
+  "zu_sehen": "kupferner Riese, Algenbart, Steuerrad am Bauch, goldener Anker in einer Hand, Korallen und Muscheln",
+  "farben": "F0F4F7 874837 C5764C",
+  "text": "ja: Front, Side, Back",
+  "q": "5",
+  "bewertung": "mit Korrektur",
+  "fehler": "Beschriftungen Front, Side, Back, sonst alle drei Ansichten gleicher Koerper.",
+  "fehlerart": [
+   "Text oder Zahlen im Bild",
+   "Ansichten oder Teile unstimmig"
+  ],
+  "originalprompt": "docs/ui-neubau/GEMINI/zum_kopieren/*speichern_als_REF_BOSS_089_Titan18_AnkerRiese.txt (Dateiname enthaelt REF_BOSS_089_Titan18_AnkerRiese)"
+ },
+ {
+  "pos": 21,
+  "prio": 1,
+  "nr": "090",
+  "datei": "REF_BOSS_090_Titan19_Uhrturm.png",
+  "zweck": "Modellbogen Titan 19 Uhrturm",
+  "zu_sehen": "cremefarbener Turm mit Uhr-Gesicht, Goldkegeldach, Glocken-Arme mit Pendel, Holztuer",
+  "farben": "EFF3F8 D5B99A 986638",
+  "text": "ja: Front, Side, Back, Uhrziffern 10 und 2",
+  "q": "4",
+  "bewertung": "mit Korrektur",
+  "fehler": "Beschriftungen und Ziffern 10 und 2 auf der Uhr, Auftrag verlangt kein Text.",
+  "fehlerart": [
+   "Text oder Zahlen im Bild"
+  ],
+  "originalprompt": "docs/ui-neubau/GEMINI/zum_kopieren/*speichern_als_REF_BOSS_090_Titan19_Uhrturm.txt (Dateiname enthaelt REF_BOSS_090_Titan19_Uhrturm)"
+ },
+ {
+  "pos": 22,
+  "prio": 1,
+  "nr": "092",
+  "datei": "REF_BOSS_092_Schwachstellen.png",
+  "zweck": "Schwachstellen-Mechanik (Kerne schneiden fuer Bonus)",
+  "zu_sehen": "gelber Koloss vorn und hinten, Cyan-Kerne an Schulter/Brust/Knie/Ruecken, Spieler mit Schneidgeraet, Funken, Hinweistafel",
+  "farben": "A6DEF2 E8F7FA 8AB855",
+  "text": "ja: Shoulder core, Chest core, Knee core, Back core, Cut here for bonus",
+  "q": "4",
+  "bewertung": "mit Korrektur",
+  "fehler": "Text im Bild (Kern-Namen und Tafel Cut here for bonus), der Auftrag verlangt keinen Text.",
+  "fehlerart": [
+   "Text oder Zahlen im Bild"
+  ],
+  "originalprompt": "docs/ui-neubau/GEMINI/zum_kopieren/*speichern_als_REF_BOSS_092_Schwachstellen.txt (Dateiname enthaelt REF_BOSS_092_Schwachstellen)"
+ },
+ {
+  "pos": 23,
+  "prio": 1,
+  "nr": "093",
+  "datei": "REF_BOSS_093_Teile_Zerlegung.png",
+  "zweck": "Teile-Loot und Zerlegung nach Besiegen",
+  "zu_sehen": "roter Roboter in Einzelteilen, Kopf, Torso, Arme, Beine, Platten, leuchtender Kern, gelbe Schilder, gestrichelte Linien",
+  "farben": "77CAEC EBF7F9 FBC855",
+  "text": "ja: Head, Torso, Arms, Legs, Plates, Core",
+  "q": "4",
+  "bewertung": "mit Korrektur",
+  "fehler": "Text auf allen sechs gelben Schildern (Head, Torso, Arms, Legs, Plates, Core).",
+  "fehlerart": [
+   "Text oder Zahlen im Bild"
+  ],
+  "originalprompt": "docs/ui-neubau/GEMINI/zum_kopieren/*speichern_als_REF_BOSS_093_Teile_Zerlegung.txt (Dateiname enthaelt REF_BOSS_093_Teile_Zerlegung)"
+ },
+ {
+  "pos": 24,
+  "prio": 1,
+  "nr": "094",
+  "datei": "REF_BOSS_094_Schadensstufen.png",
+  "zweck": "Boss-Schadensstufen je Lebensanteil",
+  "zu_sehen": "fuenf Spalten, roter Roboter zunehmend kaputt, Funken, Rauch, offene Brustklappe, Explosion mit Zahnraedern",
+  "farben": "89D5F3 2D4262 97C75D",
+  "text": "ja: 100%, 75%, 50%, 25%, 0%",
+  "q": "4",
+  "bewertung": "mit Korrektur",
+  "fehler": "Prozentzahlen auf den fuenf gelben Schildern sind Text.",
+  "fehlerart": [
+   "Text oder Zahlen im Bild"
+  ],
+  "originalprompt": "docs/ui-neubau/GEMINI/zum_kopieren/*speichern_als_REF_BOSS_094_Schadensstufen.txt (Dateiname enthaelt REF_BOSS_094_Schadensstufen)"
+ },
+ {
+  "pos": 25,
+  "prio": 1,
+  "nr": "102",
+  "datei": "REF_BOSS_102_Titan_Groesse.png",
+  "zweck": "Groessen-Planung der Titanen",
+  "zu_sehen": "sieben Figuren von Held bis Mega-Koloss, Raster mit Meterskala, Titel-Plakette, Kran-Roboter, Anker-Riese",
+  "farben": "E8F4F7 AA7B4B 3B5684",
+  "text": "ja: SCRAP TITAN - SIZE CHART, Meterwerte 1 m bis 50 m, Figurennamen",
+  "q": "4",
+  "bewertung": "mit Korrektur",
+  "fehler": "Titel, Meterwerte und sieben Namen sind Text, Namen weichen von der Titan-Liste ab.",
+  "fehlerart": [
+   "Text oder Zahlen im Bild",
+   "Sprache oder Namen falsch"
+  ],
+  "originalprompt": "docs/ui-neubau/GEMINI/zum_kopieren/*speichern_als_REF_BOSS_102_Titan_Groesse.txt (Dateiname enthaelt REF_BOSS_102_Titan_Groesse)"
+ },
+ {
+  "pos": 26,
+  "prio": 1,
+  "nr": "103",
+  "datei": "REF_BOSS_103_Titan_Idle.png",
+  "zweck": "Idle-Animationen des Titans",
+  "zu_sehen": "sechs Kacheln, grauer Roboter mit Antenne, Atmen, Kopf links und rechts, Dampfstoss, Wackeln, Winken",
+  "farben": "291F5B 82CDEE C7EAF7",
+  "text": "ja: Breathe, Look left, Look right, Steam puff, Wobble, Wave",
+  "q": "4",
+  "bewertung": "mit Korrektur",
+  "fehler": "Jede Kachel hat ein Textschild mit dem Posennamen.",
+  "fehlerart": [
+   "Text oder Zahlen im Bild"
+  ],
+  "originalprompt": "docs/ui-neubau/GEMINI/zum_kopieren/*speichern_als_REF_BOSS_103_Titan_Idle.txt (Dateiname enthaelt REF_BOSS_103_Titan_Idle)"
+ },
+ {
+  "pos": 27,
+  "prio": 1,
+  "nr": "104",
+  "datei": "REF_BOSS_104_Titan_Gesichter.png",
+  "zweck": "Titan- und Boss-Gesichter, Emotes",
+  "zu_sehen": "zehn goldene Roboterkoepfe, grosse Augen, Wangenroete, Spiralaugen, Traene, Zunge, Sternchen",
+  "farben": "8CE1EB 232759 D5F6FC",
+  "text": "ja: SCRAP TITAN - EXPRESSIONS, zehn Namen von Happy bis Wow, zZ",
+  "q": "4",
+  "bewertung": "mit Korrektur",
+  "fehler": "Titel, zehn Namensschilder und das Zeichen zZ sind Text.",
+  "fehlerart": [
+   "Text oder Zahlen im Bild"
+  ],
+  "originalprompt": "docs/ui-neubau/GEMINI/zum_kopieren/*speichern_als_REF_BOSS_104_Titan_Gesichter.txt (Dateiname enthaelt REF_BOSS_104_Titan_Gesichter)"
+ },
+ {
+  "pos": 28,
+  "prio": 1,
+  "nr": "105",
+  "datei": "REF_BOSS_105_Titan_Mutationen.png",
+  "zweck": "Mutationen und Seltenheit der Titanen",
+  "zu_sehen": "Rust Brute in fuenf Varianten, Normal, Gold, Kristall, Regenbogen, Candy, Rahmen je Seltenheit, Krone, Funkeln",
+  "farben": "161B39 86CAEA 3D5687",
+  "text": "ja: RUST BRUTE VARIANTS, Normal, Gold, Crystal, Rainbow, Candy",
+  "q": "4",
+  "bewertung": "mit Korrektur",
+  "fehler": "Titel und fuenf Namensschilder sind Text.",
+  "fehlerart": [
+   "Text oder Zahlen im Bild"
+  ],
+  "originalprompt": "docs/ui-neubau/GEMINI/zum_kopieren/*speichern_als_REF_BOSS_105_Titan_Mutationen.txt (Dateiname enthaelt REF_BOSS_105_Titan_Mutationen)"
+ },
+ {
+  "pos": 29,
+  "prio": 1,
+  "nr": "110",
+  "datei": "REF_BOSS_110_Kontaktbogen_Titanen.png",
+  "zweck": "Uebersicht Gegnerroster und Effekte",
+  "zu_sehen": "Raster aus 28 Kacheln, Roboter und Titanen, Schwachpunkte, Teile, Beute, Landezone, Fall, Aufprall, Landung auf Insel",
+  "farben": "161C3B 87CDED A7C85C",
+  "text": "ja: SCRAP TITAN - CONTACT SHEET und 28 Kachelnamen",
+  "q": "4",
+  "bewertung": "mit Korrektur",
+  "fehler": "Titel und 28 Namensschilder sind Text.",
+  "fehlerart": [
+   "Text oder Zahlen im Bild"
+  ],
+  "originalprompt": "docs/ui-neubau/GEMINI/zum_kopieren/*speichern_als_REF_BOSS_110_Kontaktbogen_Titanen.txt (Dateiname enthaelt REF_BOSS_110_Kontaktbogen_Titanen)"
+ },
+ {
+  "pos": 30,
+  "prio": 1,
+  "nr": "111",
+  "datei": "REF_BOSS_111_RostKrake_3Ansichten.png",
+  "zweck": "Modellbogen Boss Rost-Krake",
+  "zu_sehen": "Kupfer-Krake mit Taucherhelm-Kopf, Propeller, gelbe Brillenaugen, Manometer, acht Tentakel, Cyan-Gelenke, Mini-Spieler",
+  "farben": "F5F3EF E78745 AA5539",
+  "text": "ja: OCTOPUS BOSS - TURNAROUND SHEET, Front, Side, Back",
+  "q": "4",
+  "bewertung": "mit Korrektur",
+  "fehler": "Titel-Plakette und Beschriftungen Front, Side, Back sind Text.",
+  "fehlerart": [
+   "Text oder Zahlen im Bild",
+   "abgeschnitten, verdeckt, Layout"
+  ],
+  "originalprompt": "docs/ui-neubau/GEMINI/zum_kopieren/*speichern_als_REF_BOSS_111_RostKrake_3Ansichten.txt (Dateiname enthaelt REF_BOSS_111_RostKrake_3Ansichten)"
+ }
+]

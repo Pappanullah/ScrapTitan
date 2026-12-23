@@ -1,0 +1,516 @@
+[
+ {
+  "pos": 121,
+  "prio": 3,
+  "nr": "180",
+  "datei": "REF_ITEM_180_Zahnraeder.png",
+  "zweck": "Acht Zahnrad-Waehrungen nach Seltenheit",
+  "zu_sehen": "Kupfer rund, Messing rund, Eisen eckig, Doppelzahnrad, Stern, Gold mit Krone, Cyan-Schaltkreis, Regenbogen",
+  "farben": "252556 976A35 657889",
+  "text": "ja: Copper, Brass, Iron, Double, Star, Gold, Cyan, Rainbow",
+  "q": "5",
+  "bewertung": "mit Korrektur",
+  "fehler": "Text im Bild (acht Namen).",
+  "fehlerart": [
+   "Text oder Zahlen im Bild"
+  ],
+  "originalprompt": "docs/ui-neubau/GEMINI/zum_kopieren/*speichern_als_REF_ITEM_180_Zahnraeder.txt (Dateiname enthaelt REF_ITEM_180_Zahnraeder)"
+ },
+ {
+  "pos": 122,
+  "prio": 3,
+  "nr": "181",
+  "datei": "REF_ITEM_181_Kerne.png",
+  "zweck": "Kern-Waehrung und Upgrade-Material in sechs Stufen",
+  "zu_sehen": "6 Leuchtkugeln in Zahnrad, Rahmen waechst, Kupferrohr mit Dampf, Zahnrad-Hintergrund",
+  "farben": "262457 BA7656 FDFDFD",
+  "text": "ja: Small, Medium, Big, Gold, Magenta, Rainbow",
+  "q": "4",
+  "bewertung": "mit Korrektur",
+  "fehler": "Text: sechs Beschriftungen unter den Kernen, der Auftrag verlangt kein Text.",
+  "fehlerart": [
+   "Text oder Zahlen im Bild"
+  ],
+  "originalprompt": "docs/ui-neubau/GEMINI/zum_kopieren/*speichern_als_REF_ITEM_181_Kerne.txt (Dateiname enthaelt REF_ITEM_181_Kerne)"
+ },
+ {
+  "pos": 123,
+  "prio": 3,
+  "nr": "182",
+  "datei": "REF_ITEM_182_Materialien.png",
+  "zweck": "Fuenf Biom-Materialien fuer Herstellung",
+  "zu_sehen": "Zahnraeder, Sandstahl-Barren, gruenes Harz, rote Kristalle, Gluehstahl mit Krone",
+  "farben": "272456 87A7B6 9A6B44",
+  "text": "ja: Gears, Desert Steel, Bog Resin, Boss Shards, Foundry Steel",
+  "q": "4",
+  "bewertung": "mit Korrektur",
+  "fehler": "Text: fuenf Beschriftungen, untere Haelfte des Bildes leer.",
+  "fehlerart": [
+   "Text oder Zahlen im Bild",
+   "abgeschnitten, verdeckt, Layout"
+  ],
+  "originalprompt": "docs/ui-neubau/GEMINI/zum_kopieren/*speichern_als_REF_ITEM_182_Materialien.txt (Dateiname enthaelt REF_ITEM_182_Materialien)"
+ },
+ {
+  "pos": 124,
+  "prio": 3,
+  "nr": "184",
+  "datei": "REF_ITEM_184_Truhen.png",
+  "zweck": "Beute-Truhen Stufe 1 bis 5 geschlossen und offen",
+  "zu_sehen": "5 Truhen oben zu, unten offen, Holz bis Regenbogen-Kristall, Muenzen, Edelsteine",
+  "farben": "161B39 985935 544342",
+  "text": "ja: Tier 1 bis Tier 5",
+  "q": "5",
+  "bewertung": "mit Korrektur",
+  "fehler": "Text: fuenf Beschriftungen Tier 1 bis Tier 5.",
+  "fehlerart": [
+   "Text oder Zahlen im Bild"
+  ],
+  "originalprompt": "docs/ui-neubau/GEMINI/zum_kopieren/*speichern_als_REF_ITEM_184_Truhen.txt (Dateiname enthaelt REF_ITEM_184_Truhen)"
+ },
+ {
+  "pos": 125,
+  "prio": 3,
+  "nr": "185",
+  "datei": "REF_ITEM_185_Geld.png",
+  "zweck": "Waehrungs-Symbole und Shop-Pakete",
+  "zu_sehen": "8 Kupferrahmen, Muenze, Stapel, Beutel, Sack, Kristall, Tickets, Zahnrad, Pokal",
+  "farben": "151B38 433C63 B67749",
+  "text": "ja: $1,250, 15.3K, 4.9B",
+  "q": "4",
+  "bewertung": "mit Korrektur",
+  "fehler": "Text: drei Zahlenschilder mit Dollarzeichen und Zahlen.",
+  "fehlerart": [
+   "Text oder Zahlen im Bild"
+  ],
+  "originalprompt": "docs/ui-neubau/GEMINI/zum_kopieren/*speichern_als_REF_ITEM_185_Geld.txt (Dateiname enthaelt REF_ITEM_185_Geld)"
+ },
+ {
+  "pos": 126,
+  "prio": 3,
+  "nr": "186",
+  "datei": "REF_ITEM_186_Boosts_Traenke.png",
+  "zweck": "Boost-Traenke fuer Auswahl und HUD",
+  "zu_sehen": "6 Traenke, gruen, rot, gold, cyan, rosa, Sanduhr, wechselnde Rahmen",
+  "farben": "151B39 464B76 CA9558",
+  "text": "ja: Speed, Power, Coins, Magnet, Sparkle, Time",
+  "q": "4",
+  "bewertung": "mit Korrektur",
+  "fehler": "Text: sechs Beschriftungen unter den Traenken.",
+  "fehlerart": [
+   "Text oder Zahlen im Bild"
+  ],
+  "originalprompt": "docs/ui-neubau/GEMINI/zum_kopieren/*speichern_als_REF_ITEM_186_Boosts_Traenke.txt (Dateiname enthaelt REF_ITEM_186_Boosts_Traenke)"
+ },
+ {
+  "pos": 127,
+  "prio": 3,
+  "nr": "187",
+  "datei": "REF_ITEM_187_Schluessel_Tickets.png",
+  "zweck": "Schluessel und Tickets fuer Truhen, Boss, Zone, Tagesbonus",
+  "zu_sehen": "3 Schluessel, 3 Tickets rot blau gruen, runde eckige Zahnrad-Rahmen, Krone",
+  "farben": "161C3A F4EACE B5BCC2",
+  "text": "ja: Key, Gold Key, Gear Key, Boss Ticket, Zone Pass, Daily",
+  "q": "4",
+  "bewertung": "mit Korrektur",
+  "fehler": "Text: sechs Beschriftungen, Boss-Ticket zeigt Roboterschaedel.",
+  "fehlerart": [
+   "Text oder Zahlen im Bild"
+  ],
+  "originalprompt": "docs/ui-neubau/GEMINI/zum_kopieren/*speichern_als_REF_ITEM_187_Schluessel_Tickets.txt (Dateiname enthaelt REF_ITEM_187_Schluessel_Tickets)"
+ },
+ {
+  "pos": 128,
+  "prio": 3,
+  "nr": "188",
+  "datei": "REF_ITEM_188_Farben.png",
+  "zweck": "Farbwahl fuer Titan und Ausruestung",
+  "zu_sehen": "18 Farbkleckse in Kacheln, Eck-Beschlaege, Zahnrad-Kranz, Kronen bei Rainbow und Galaxy",
+  "farben": "161C3A FACBC6 B9E8F7",
+  "text": "ja: 18 Farbnamen (Amber bis Galaxy)",
+  "q": "4",
+  "bewertung": "mit Korrektur",
+  "fehler": "Text: achtzehn Farbnamen in den Kacheln.",
+  "fehlerart": [
+   "Text oder Zahlen im Bild"
+  ],
+  "originalprompt": "docs/ui-neubau/GEMINI/zum_kopieren/*speichern_als_REF_ITEM_188_Farben.txt (Dateiname enthaelt REF_ITEM_188_Farben)"
+ },
+ {
+  "pos": 129,
+  "prio": 3,
+  "nr": "189",
+  "datei": "REF_ITEM_189_Werkzeuge.png",
+  "zweck": "Werkzeug-Upgrade-Stufen in der Werkstatt",
+  "zu_sehen": "6 Werkzeuge mal 3 Stufen, blau, lila Zahnrad, Gold mit Krone, Namensschilder",
+  "farben": "373568 965A37 D49956",
+  "text": "ja: Cutter, Laser, Saw, Hammer, Grabber, Drone",
+  "q": "4",
+  "bewertung": "mit Korrektur",
+  "fehler": "Text: sechs Namensschilder, grosse leere Abstaende zwischen den Stufen.",
+  "fehlerart": [
+   "Text oder Zahlen im Bild",
+   "Figur oder Stufe uneinheitlich",
+   "abgeschnitten, verdeckt, Layout"
+  ],
+  "originalprompt": "docs/ui-neubau/GEMINI/zum_kopieren/*speichern_als_REF_ITEM_189_Werkzeuge.txt (Dateiname enthaelt REF_ITEM_189_Werkzeuge)"
+ },
+ {
+  "pos": 130,
+  "prio": 3,
+  "nr": "190",
+  "datei": "REF_ITEM_190_Kontaktbogen.png",
+  "zweck": "Kontaktbogen Begleiter, Eier, Sparschweine, Items",
+  "zu_sehen": "28 Kacheln, Tier-Roboter, Eier, Sparschweine, Truhen, Muenze, Werkzeuge",
+  "farben": "262557 5A7895 C7DAE8",
+  "text": "ja: 28 Namen (Herzi bis Drone)",
+  "q": "4",
+  "bewertung": "mit Korrektur",
+  "fehler": "Text: achtundzwanzig Beschriftungen unter den Kacheln.",
+  "fehlerart": [
+   "Text oder Zahlen im Bild"
+  ],
+  "originalprompt": "docs/ui-neubau/GEMINI/zum_kopieren/*speichern_als_REF_ITEM_190_Kontaktbogen.txt (Dateiname enthaelt REF_ITEM_190_Kontaktbogen)"
+ },
+ {
+  "pos": 131,
+  "prio": 4,
+  "nr": "001",
+  "datei": "REF_ART_001_KeyArt_Titanfall.png",
+  "zweck": "Key Art Titanfall",
+  "zu_sehen": "fliegender Kupfer-Titan, Figur mit Schluessel auf Portal, Zeppelin, Insel mit Riesenrad, kleiner Roboter",
+  "farben": "47A3DD E9F6F7 99D8EA",
+  "text": "ja: SCRAP TITAN auf dem Zeppelin",
+  "q": "4",
+  "bewertung": "mit Korrektur",
+  "fehler": "Text SCRAP TITAN auf dem Zeppelin.",
+  "fehlerart": [
+   "Text oder Zahlen im Bild"
+  ],
+  "originalprompt": "docs/ui-neubau/GEMINI/zum_kopieren/*speichern_als_REF_ART_001_KeyArt_Titanfall.txt (Dateiname enthaelt REF_ART_001_KeyArt_Titanfall)"
+ },
+ {
+  "pos": 132,
+  "prio": 4,
+  "nr": "003",
+  "datei": "REF_ART_003_Logo_Varianten.png",
+  "zweck": "Logo-Varianten",
+  "zu_sehen": "sechs Felder: Haupt, Quer, Zeichen, Klein, Weiss, Neu, Zahnrad-Zeichen",
+  "farben": "DBE4EA 161D3A FBB93A",
+  "text": "ja: Haupt, Quer, Zeichen, Klein, Weiss, Neu, NEW, SCRAP TITAN",
+  "q": "3",
+  "bewertung": "mit Korrektur",
+  "fehler": "Beschriftungen unter den Feldern und NEW im Band sind Text, Variante Quer ist kaum anders als Haupt.",
+  "fehlerart": [
+   "Text oder Zahlen im Bild"
+  ],
+  "originalprompt": "docs/ui-neubau/GEMINI/zum_kopieren/*speichern_als_REF_ART_003_Logo_Varianten.txt (Dateiname enthaelt REF_ART_003_Logo_Varianten)"
+ },
+ {
+  "pos": 133,
+  "prio": 4,
+  "nr": "005",
+  "datei": "REF_ART_005_Thumbnail_Action.png",
+  "zweck": "Thumbnail Action",
+  "zu_sehen": "Figur mit leuchtender Klinge, Riesenroboter, Funken, Muenzen, Riesenrad",
+  "farben": "39A2E4 DAF3F8 87DAF3",
+  "text": "ja: CUT GIANTS! und Earn. Upgrade. Repeat.",
+  "q": "4",
+  "bewertung": "mit Korrektur",
+  "fehler": "Text CUT GIANTS! und Untertitel im Bild.",
+  "fehlerart": [
+   "Text oder Zahlen im Bild"
+  ],
+  "originalprompt": "docs/ui-neubau/GEMINI/zum_kopieren/*speichern_als_REF_ART_005_Thumbnail_Action.txt (Dateiname enthaelt REF_ART_005_Thumbnail_Action)"
+ },
+ {
+  "pos": 134,
+  "prio": 4,
+  "nr": "007",
+  "datei": "REF_ART_007_Weltkarte_Luft.png",
+  "zweck": "Weltkarte aus der Luft",
+  "zu_sehen": "elf schwebende Inseln, Bruecken, Schienen, Fahnen, Zahnrad-Knoten in der Mitte",
+  "farben": "48ABE2 E9F6F8 89D4EC",
+  "text": "ja: elf Fahnen mit Inselnamen, zum Beispiel Scrap Island, Lava Forge, Foundry",
+  "q": "4",
+  "bewertung": "mit Korrektur",
+  "fehler": "Inselnamen als Text auf Fahnen.",
+  "fehlerart": [
+   "Text oder Zahlen im Bild"
+  ],
+  "originalprompt": "docs/ui-neubau/GEMINI/zum_kopieren/*speichern_als_REF_ART_007_Weltkarte_Luft.txt (Dateiname enthaelt REF_ART_007_Weltkarte_Luft)"
+ },
+ {
+  "pos": 135,
+  "prio": 4,
+  "nr": "009",
+  "datei": "REF_ART_009_Schrottinsel_Tag.png",
+  "zweck": "Schrottinsel am Tag",
+  "zu_sehen": "Werkstatthaus, Riesenrad, Titan, Kran, Dock, Marktstand, Portal, Zeppelin",
+  "farben": "5AC2F1 EBF8FB FBE8B5",
+  "text": "ja: TEAM GOAL und SCRAP TITAN auf dem Zeppelin",
+  "q": "4",
+  "bewertung": "mit Korrektur",
+  "fehler": "Text TEAM GOAL auf dem Schild und SCRAP TITAN auf dem Zeppelin.",
+  "fehlerart": [
+   "Text oder Zahlen im Bild"
+  ],
+  "originalprompt": "docs/ui-neubau/GEMINI/zum_kopieren/*speichern_als_REF_ART_009_Schrottinsel_Tag.txt (Dateiname enthaelt REF_ART_009_Schrottinsel_Tag)"
+ },
+ {
+  "pos": 136,
+  "prio": 4,
+  "nr": "010",
+  "datei": "REF_ART_010_Schrottinsel_Abend.png",
+  "zweck": "Schrottinsel am Abend",
+  "zu_sehen": "gleiche Insel in Rosa-Gold-Licht, beleuchtete Fenster, Portal leuchtet",
+  "farben": "D58B98 F5C788 A8A745",
+  "text": "ja: TEAM GOAL und SCRAP TITAN auf dem Zeppelin",
+  "q": "4",
+  "bewertung": "mit Korrektur",
+  "fehler": "Text TEAM GOAL und SCRAP TITAN.",
+  "fehlerart": [
+   "Text oder Zahlen im Bild"
+  ],
+  "originalprompt": "docs/ui-neubau/GEMINI/zum_kopieren/*speichern_als_REF_ART_010_Schrottinsel_Abend.txt (Dateiname enthaelt REF_ART_010_Schrottinsel_Abend)"
+ },
+ {
+  "pos": 137,
+  "prio": 4,
+  "nr": "011",
+  "datei": "REF_ART_011_Schrottinsel_Nacht.png",
+  "zweck": "Schrottinsel in der Nacht",
+  "zu_sehen": "gleiche Insel bei Nacht, Mond, Sterne, Laternen, Lichterketten",
+  "farben": "1A1D46 5766A6 E5C795",
+  "text": "ja: TEAM GOAL und SCRAP TITAN auf dem Zeppelin",
+  "q": "4",
+  "bewertung": "mit Korrektur",
+  "fehler": "Text TEAM GOAL und SCRAP TITAN.",
+  "fehlerart": [
+   "Text oder Zahlen im Bild"
+  ],
+  "originalprompt": "docs/ui-neubau/GEMINI/zum_kopieren/*speichern_als_REF_ART_011_Schrottinsel_Nacht.txt (Dateiname enthaelt REF_ART_011_Schrottinsel_Nacht)"
+ },
+ {
+  "pos": 138,
+  "prio": 4,
+  "nr": "012",
+  "datei": "REF_ART_012_Schrottinsel_Wetter.png",
+  "zweck": "Schrottinsel Wetter",
+  "zu_sehen": "vier Felder Rain, Storm, Fog, Snow, gleiche Insel, Regenbogen, Blitze, Schnee",
+  "farben": "B5CED7 6BBCE8 688DA5",
+  "text": "ja: Rain, Storm, Fog, Snow, SCRAP TITAN, unleserliche Schrift auf dem Schild",
+  "q": "3",
+  "bewertung": "Gemini-Fehler",
+  "fehler": "Wetter-Beschriftungen und das Schild zeigt verzerrten Kauderwelsch-Text.",
+  "fehlerart": [
+   "Text oder Zahlen im Bild"
+  ],
+  "originalprompt": "docs/ui-neubau/GEMINI/zum_kopieren/*speichern_als_REF_ART_012_Schrottinsel_Wetter.txt (Dateiname enthaelt REF_ART_012_Schrottinsel_Wetter)"
+ },
+ {
+  "pos": 139,
+  "prio": 4,
+  "nr": "013",
+  "datei": "REF_ART_013_Spawn_Dock_Nah.png",
+  "zweck": "Spawn und Dock nah",
+  "zu_sehen": "Portal-Plattform, Verkaufsbude mit Roboter, Kranarm, Kisten, Foerderband, Zahnraeder",
+  "farben": "F7E5B3 E6F6FA 69C2ED",
+  "text": "ja: SELL HERE auf dem Schild",
+  "q": "4",
+  "bewertung": "mit Korrektur",
+  "fehler": "Text SELL HERE auf dem Schild.",
+  "fehlerart": [
+   "Text oder Zahlen im Bild"
+  ],
+  "originalprompt": "docs/ui-neubau/GEMINI/zum_kopieren/*speichern_als_REF_ART_013_Spawn_Dock_Nah.txt (Dateiname enthaelt REF_ART_013_Spawn_Dock_Nah)"
+ },
+ {
+  "pos": 140,
+  "prio": 4,
+  "nr": "031",
+  "datei": "REF_ART_031_Hafen_Tag.png",
+  "zweck": "Hafen am Tag",
+  "zu_sehen": "Leuchtturm, Frachter, Kran, Lagerhalle, Boote, Holzdock, Portal",
+  "farben": "57BDEE CA965B A9E6F3",
+  "text": "ja: HARBOR auf der Halle",
+  "q": "5",
+  "bewertung": "mit Korrektur",
+  "fehler": "Text HARBOR auf der Halle.",
+  "fehlerart": [
+   "Text oder Zahlen im Bild"
+  ],
+  "originalprompt": "docs/ui-neubau/GEMINI/zum_kopieren/*speichern_als_REF_ART_031_Hafen_Tag.txt (Dateiname enthaelt REF_ART_031_Hafen_Tag)"
+ },
+ {
+  "pos": 141,
+  "prio": 4,
+  "nr": "032",
+  "datei": "REF_ART_032_Giesserei_Tag.png",
+  "zweck": "Giesserei am Tag",
+  "zu_sehen": "Schornsteine, Giesspfanne, Foerderband, Uhrturm, blauer Kranarm, Goldbarren",
+  "farben": "84C9EA A76839 D8EAEB",
+  "text": "ja: FOUNDRY auf dem Stand",
+  "q": "5",
+  "bewertung": "mit Korrektur",
+  "fehler": "Text FOUNDRY auf dem Schild.",
+  "fehlerart": [
+   "Text oder Zahlen im Bild"
+  ],
+  "originalprompt": "docs/ui-neubau/GEMINI/zum_kopieren/*speichern_als_REF_ART_032_Giesserei_Tag.txt (Dateiname enthaelt REF_ART_032_Giesserei_Tag)"
+ },
+ {
+  "pos": 142,
+  "prio": 4,
+  "nr": "033",
+  "datei": "REF_ART_033_MagmaSchmiede_Tag.png",
+  "zweck": "Magma-Schmiede am Tag",
+  "zu_sehen": "Amboss mit Hammer, Vulkan, Lavafluesse, Bruecken, Schmiedehaus",
+  "farben": "F5A336 FDE8B7 574858",
+  "text": "ja: LAVA FORGE auf dem Haus",
+  "q": "5",
+  "bewertung": "mit Korrektur",
+  "fehler": "Text LAVA FORGE auf dem Haus.",
+  "fehlerart": [
+   "Text oder Zahlen im Bild"
+  ],
+  "originalprompt": "docs/ui-neubau/GEMINI/zum_kopieren/*speichern_als_REF_ART_033_MagmaSchmiede_Tag.txt (Dateiname enthaelt REF_ART_033_MagmaSchmiede_Tag)"
+ },
+ {
+  "pos": 143,
+  "prio": 4,
+  "nr": "034",
+  "datei": "REF_ART_034_Eisfabrik_Tag.png",
+  "zweck": "Eisfabrik am Tag",
+  "zu_sehen": "Eiskessel, Foerderbaender mit Eiswuerfeln, Schneemaenner, Zug, Wasserfall, Eistor",
+  "farben": "EAF5F7 A7DAE8 69A6C7",
+  "text": "ja: ICE FACTORY auf dem Tor",
+  "q": "5",
+  "bewertung": "mit Korrektur",
+  "fehler": "Text ICE FACTORY auf dem Tor.",
+  "fehlerart": [
+   "Text oder Zahlen im Bild"
+  ],
+  "originalprompt": "docs/ui-neubau/GEMINI/zum_kopieren/*speichern_als_REF_ART_034_Eisfabrik_Tag.txt (Dateiname enthaelt REF_ART_034_Eisfabrik_Tag)"
+ },
+ {
+  "pos": 144,
+  "prio": 4,
+  "nr": "035",
+  "datei": "REF_ART_035_Himmel_Tag.png",
+  "zweck": "Himmelsinseln am Tag",
+  "zu_sehen": "schwebende Inseln, Haengebruecken, Windmuehle, Ballons, Regenbogen, Propeller",
+  "farben": "7AC9EC FBF7E6 A87649",
+  "text": "ja: SKY ARCHIPELAGO auf dem Schild",
+  "q": "5",
+  "bewertung": "mit Korrektur",
+  "fehler": "Text SKY ARCHIPELAGO auf dem Schild.",
+  "fehlerart": [
+   "Text oder Zahlen im Bild"
+  ],
+  "originalprompt": "docs/ui-neubau/GEMINI/zum_kopieren/*speichern_als_REF_ART_035_Himmel_Tag.txt (Dateiname enthaelt REF_ART_035_Himmel_Tag)"
+ },
+ {
+  "pos": 145,
+  "prio": 4,
+  "nr": "036",
+  "datei": "REF_ART_036_AbgrundWrack_Tag.png",
+  "zweck": "Abgrund-Wrack am Tag",
+  "zu_sehen": "Unterwasser, Schiffswrack mit Propeller, Korallen, Schatztruhe, Fische",
+  "farben": "35B9D3 F4D89A 98E8E7",
+  "text": "ja: ABYSS WRECK auf dem Schild",
+  "q": "5",
+  "bewertung": "mit Korrektur",
+  "fehler": "Text ABYSS WRECK auf dem Schild.",
+  "fehlerart": [
+   "Text oder Zahlen im Bild"
+  ],
+  "originalprompt": "docs/ui-neubau/GEMINI/zum_kopieren/*speichern_als_REF_ART_036_AbgrundWrack_Tag.txt (Dateiname enthaelt REF_ART_036_AbgrundWrack_Tag)"
+ },
+ {
+  "pos": 146,
+  "prio": 4,
+  "nr": "037",
+  "datei": "REF_ART_037_SaeureMoor_Tag.png",
+  "zweck": "Saeure-Moor am Tag",
+  "zu_sehen": "gruenes Wasser, Kupferrohr mit Schleim, Pilzhaeuser, Frosch-Roboter, Pfahlhaus",
+  "farben": "4DA9A9 875837 2A544B",
+  "text": "ja: ACID SWAMP auf dem Haus",
+  "q": "5",
+  "bewertung": "mit Korrektur",
+  "fehler": "Text ACID SWAMP auf dem Schild.",
+  "fehlerart": [
+   "Text oder Zahlen im Bild"
+  ],
+  "originalprompt": "docs/ui-neubau/GEMINI/zum_kopieren/*speichern_als_REF_ART_037_SaeureMoor_Tag.txt (Dateiname enthaelt REF_ART_037_SaeureMoor_Tag)"
+ },
+ {
+  "pos": 147,
+  "prio": 4,
+  "nr": "038",
+  "datei": "REF_ART_038_NeonSpielplatz_Tag.png",
+  "zweck": "Neon-Spielplatz am Tag",
+  "zu_sehen": "Achterbahn, Riesenrad, Karussell, Spielautomat, Baellebad, Rutschen, Kanonen",
+  "farben": "A695C3 FDE7B7 874A37",
+  "text": "ja: NEON RUINS am Automaten",
+  "q": "5",
+  "bewertung": "mit Korrektur",
+  "fehler": "Text NEON RUINS statt Neon Playground wie auf der Weltkarte 007.",
+  "fehlerart": [
+   "Text oder Zahlen im Bild",
+   "Sprache oder Namen falsch"
+  ],
+  "originalprompt": "docs/ui-neubau/GEMINI/zum_kopieren/*speichern_als_REF_ART_038_NeonSpielplatz_Tag.txt (Dateiname enthaelt REF_ART_038_NeonSpielplatz_Tag)"
+ },
+ {
+  "pos": 148,
+  "prio": 4,
+  "nr": "039",
+  "datei": "REF_ART_039_ZahnradWueste_Tag.png",
+  "zweck": "Zahnrad-Wueste am Tag",
+  "zu_sehen": "Sand, grosse Zahnraeder, Kuppelhaus, Windmuehle, Zahnrad-Kamele, Oase, Zelt",
+  "farben": "55B8EB F9D787 D99A57",
+  "text": "ja: GEAR DESERT auf dem Felsen",
+  "q": "5",
+  "bewertung": "mit Korrektur",
+  "fehler": "Text GEAR DESERT auf dem Stein.",
+  "fehlerart": [
+   "Text oder Zahlen im Bild"
+  ],
+  "originalprompt": "docs/ui-neubau/GEMINI/zum_kopieren/*speichern_als_REF_ART_039_ZahnradWueste_Tag.txt (Dateiname enthaelt REF_ART_039_ZahnradWueste_Tag)"
+ },
+ {
+  "pos": 149,
+  "prio": 4,
+  "nr": "040",
+  "datei": "REF_ART_040_Reaktorkern.png",
+  "zweck": "Reaktorkern",
+  "zu_sehen": "grosse Halle, leuchtender Kern mit Ringen, Schwebe-Roboter, Zahnradtore, Portal",
+  "farben": "E9E2D3 E8B53C 2B3A66 *",
+  "text": "ja: REACTOR CORE auf dem Schild",
+  "q": "5",
+  "bewertung": "mit Korrektur",
+  "fehler": "Text REACTOR CORE auf dem Schild.",
+  "fehlerart": [
+   "Text oder Zahlen im Bild"
+  ],
+  "originalprompt": "docs/ui-neubau/GEMINI/zum_kopieren/*speichern_als_REF_ART_040_Reaktorkern.txt (Dateiname enthaelt REF_ART_040_Reaktorkern)"
+ },
+ {
+  "pos": 150,
+  "prio": 4,
+  "nr": "041",
+  "datei": "REF_ART_041_Hafen_Abend.png",
+  "zweck": "Hafen am Abend",
+  "zu_sehen": "gleicher Hafen in Rosa-Orange-Licht, leuchtender Leuchtturm, Wasserspiegelungen",
+  "farben": "B884A4 C57A49 874828",
+  "text": "ja: HARBOR auf der Halle",
+  "q": "5",
+  "bewertung": "mit Korrektur",
+  "fehler": "Text HARBOR auf der Halle.",
+  "fehlerart": [
+   "Text oder Zahlen im Bild"
+  ],
+  "originalprompt": "docs/ui-neubau/GEMINI/zum_kopieren/*speichern_als_REF_ART_041_Hafen_Abend.txt (Dateiname enthaelt REF_ART_041_Hafen_Abend)"
+ }
+]

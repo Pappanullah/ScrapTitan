@@ -1,0 +1,518 @@
+[
+ {
+  "pos": 151,
+  "prio": 4,
+  "nr": "042",
+  "datei": "REF_ART_042_Wetter_Gebiete.png",
+  "zweck": "Wetter in drei Gebieten",
+  "zu_sehen": "drei Streifen: Lava-Regen, Saeure-Regen, Sandsturm, Figur mit Schirm und Blase",
+  "farben": "F7D797 F8A536 67B7AB",
+  "text": "ja: Lava Rain, Acid Rain, Sandstorm, Weather event, LAVA FORGE, ACID SWAMP, GEAR DESERT",
+  "q": "4",
+  "bewertung": "mit Korrektur",
+  "fehler": "Beschriftungen als Text, der Sandsturm ist kaum als Sturm zu erkennen.",
+  "fehlerart": [
+   "Text oder Zahlen im Bild"
+  ],
+  "originalprompt": "docs/ui-neubau/GEMINI/zum_kopieren/*speichern_als_REF_ART_042_Wetter_Gebiete.txt (Dateiname enthaelt REF_ART_042_Wetter_Gebiete)"
+ },
+ {
+  "pos": 152,
+  "prio": 4,
+  "nr": "043",
+  "datei": "REF_ART_043_Eisfabrik_Abend.png",
+  "zweck": "Eisfabrik am Abend",
+  "zu_sehen": "gleiche Eisfabrik bei Nacht, Nordlicht, Mond, leuchtende Fenster und Laternen",
+  "farben": "C8D9E9 2A2D65 77B9D5",
+  "text": "ja: ICE FACTORY auf dem Tor",
+  "q": "5",
+  "bewertung": "mit Korrektur",
+  "fehler": "Text ICE FACTORY auf dem Tor.",
+  "fehlerart": [
+   "Text oder Zahlen im Bild"
+  ],
+  "originalprompt": "docs/ui-neubau/GEMINI/zum_kopieren/*speichern_als_REF_ART_043_Eisfabrik_Abend.txt (Dateiname enthaelt REF_ART_043_Eisfabrik_Abend)"
+ },
+ {
+  "pos": 153,
+  "prio": 4,
+  "nr": "044",
+  "datei": "REF_ART_044_NeonSpielplatz_Nacht.png",
+  "zweck": "Neon-Spielplatz in der Nacht",
+  "zu_sehen": "gleicher Park bei Nacht, Neonlicht, Mond, viele kleine Roboter, Achterbahn",
+  "farben": "1A1D44 463877 683629",
+  "text": "ja: NEON RUINS am Automaten",
+  "q": "5",
+  "bewertung": "mit Korrektur",
+  "fehler": "Text NEON RUINS statt Neon Playground wie auf der Weltkarte 007.",
+  "fehlerart": [
+   "Text oder Zahlen im Bild",
+   "Sprache oder Namen falsch"
+  ],
+  "originalprompt": "docs/ui-neubau/GEMINI/zum_kopieren/*speichern_als_REF_ART_044_NeonSpielplatz_Nacht.txt (Dateiname enthaelt REF_ART_044_NeonSpielplatz_Nacht)"
+ },
+ {
+  "pos": 154,
+  "prio": 4,
+  "nr": "045",
+  "datei": "REF_ART_045_Himmel_Sonnenaufgang.png",
+  "zweck": "Himmelsinseln bei Sonnenaufgang",
+  "zu_sehen": "gleiche Inseln in Rosa-Gold, grosse Sonne, Regenbogen, Ballons, Windmuehle",
+  "farben": "F7D9B7 B8B7D5 975936",
+  "text": "ja: SKY ARCHIPELAGO auf dem Schild",
+  "q": "5",
+  "bewertung": "mit Korrektur",
+  "fehler": "Text SKY ARCHIPELAGO auf dem Schild.",
+  "fehlerart": [
+   "Text oder Zahlen im Bild"
+  ],
+  "originalprompt": "docs/ui-neubau/GEMINI/zum_kopieren/*speichern_als_REF_ART_045_Himmel_Sonnenaufgang.txt (Dateiname enthaelt REF_ART_045_Himmel_Sonnenaufgang)"
+ },
+ {
+  "pos": 155,
+  "prio": 4,
+  "nr": "046",
+  "datei": "REF_ART_046_Gebiete_Kontaktbogen.png",
+  "zweck": "Kontaktbogen der 10 Gebiete als Auswahl-Vorlage",
+  "zu_sehen": "10 Gebietskarten, goldene Rahmen, dunkelblauer Grund, Spawn-Pad je Karte, Wahrzeichen je Gebiet",
+  "farben": "151C39 C6965A 77C8EA",
+  "text": "ja: Gebietsnamen unter jeder Karte, verzerrte Schilder in den Mini-Szenen",
+  "q": "3",
+  "bewertung": "mit Korrektur",
+  "fehler": "Text unter jeder Karte und auf Schildern in den Szenen (teils zerhackte Buchstaben), Auftrag verlangt kein Text.",
+  "fehlerart": [
+   "Text oder Zahlen im Bild"
+  ],
+  "originalprompt": "docs/ui-neubau/GEMINI/zum_kopieren/*speichern_als_REF_ART_046_Gebiete_Kontaktbogen.txt (Dateiname enthaelt REF_ART_046_Gebiete_Kontaktbogen)"
+ },
+ {
+  "pos": 156,
+  "prio": 4,
+  "nr": "048",
+  "datei": "REF_ART_048_Inselmodule.png",
+  "zweck": "Bausteine fuer Inseln und Boden",
+  "zu_sehen": "12 Inselplatten isometrisch, Kupferrohr und Zahnrad an der Kante, Gras Stein Sand Lava Eis Wolke",
+  "farben": "EFF3F7 E6B668 996638",
+  "text": "ja: Namen unter jedem Teil (Grass bis Spawn)",
+  "q": "4",
+  "bewertung": "mit Korrektur",
+  "fehler": "Beschriftungen unter jedem Teil, Auftrag verlangt kein Text.",
+  "fehlerart": [
+   "Text oder Zahlen im Bild"
+  ],
+  "originalprompt": "docs/ui-neubau/GEMINI/zum_kopieren/*speichern_als_REF_ART_048_Inselmodule.txt (Dateiname enthaelt REF_ART_048_Inselmodule)"
+ },
+ {
+  "pos": 157,
+  "prio": 4,
+  "nr": "049",
+  "datei": "REF_ART_049_Bruecken_Rutschen.png",
+  "zweck": "Bauteile fuer Verbindungen und Sprung",
+  "zu_sehen": "6 Teile, Seilbruecke mit Wimpeln, Fachwerkbruecke, blaue Rutsche, Spiralrutsche, Rampe, Sprungfeder",
+  "farben": "EFF4F8 58C776 A87748",
+  "text": "ja: Namen unter jedem Teil",
+  "q": "4",
+  "bewertung": "mit Korrektur",
+  "fehler": "Beschriftungen unter jedem Teil, Auftrag verlangt kein Text.",
+  "fehlerart": [
+   "Text oder Zahlen im Bild"
+  ],
+  "originalprompt": "docs/ui-neubau/GEMINI/zum_kopieren/*speichern_als_REF_ART_049_Bruecken_Rutschen.txt (Dateiname enthaelt REF_ART_049_Bruecken_Rutschen)"
+ },
+ {
+  "pos": 158,
+  "prio": 4,
+  "nr": "050",
+  "datei": "REF_ART_050_Kraene.png",
+  "zweck": "Kraene fuer Hafen, Werft und Deko",
+  "zu_sehen": "4 Kraene blau gelb kupfer klein, Wimpelketten, Rauch, je ein Einsatzbild",
+  "farben": "F1F4F9 A76748 387996",
+  "text": "ja: Harbor, Tower, Magnet, Mini",
+  "q": "4",
+  "bewertung": "mit Korrektur",
+  "fehler": "Beschriftungen und ein verwaister grauer Schattenfleck rechts neben dem Magnet-Kran.",
+  "fehlerart": [
+   "Text oder Zahlen im Bild",
+   "Ansichten oder Teile unstimmig",
+   "abgeschnitten, verdeckt, Layout"
+  ],
+  "originalprompt": "docs/ui-neubau/GEMINI/zum_kopieren/*speichern_als_REF_ART_050_Kraene.txt (Dateiname enthaelt REF_ART_050_Kraene)"
+ },
+ {
+  "pos": 159,
+  "prio": 4,
+  "nr": "051",
+  "datei": "REF_ART_051_Schiffe.png",
+  "zweck": "Schiffe fuer Hafen und Wasserwege",
+  "zu_sehen": "5 Schiffe auf Wasserstreifen, Fischkutter, Frachter mit bunten Containern, Flickensegel, Raddampfer, Gummiente",
+  "farben": "EFF4F8 42D2E3 885837",
+  "text": "ja: Fisher, Cargo, Scrap Sail, Paddle, Duck",
+  "q": "4",
+  "bewertung": "mit Korrektur",
+  "fehler": "Beschriftungen unter den Schiffen, Auftrag verlangt kein Text.",
+  "fehlerart": [
+   "Text oder Zahlen im Bild"
+  ],
+  "originalprompt": "docs/ui-neubau/GEMINI/zum_kopieren/*speichern_als_REF_ART_051_Schiffe.txt (Dateiname enthaelt REF_ART_051_Schiffe)"
+ },
+ {
+  "pos": 160,
+  "prio": 4,
+  "nr": "052",
+  "datei": "REF_ART_052_Luftschiffe.png",
+  "zweck": "Luftschiffe fuer Inselreise und Startbild",
+  "zu_sehen": "3 Luftschiffe, rotes Zeppelin mit Gondel, gelbes Cargo mit Holzkiste, lila Segel-Yacht, Wolkenhimmel",
+  "farben": "54B5EB A9E6F8 F1FBFC",
+  "text": "ja: SCRAP TITAN auf dem Rumpf, Main, Cargo, Yacht",
+  "q": "4",
+  "bewertung": "mit Korrektur",
+  "fehler": "Schriftzug auf dem roten Rumpf und Beschriftungen unten, Auftrag verlangt kein Text.",
+  "fehlerart": [
+   "Text oder Zahlen im Bild"
+  ],
+  "originalprompt": "docs/ui-neubau/GEMINI/zum_kopieren/*speichern_als_REF_ART_052_Luftschiffe.txt (Dateiname enthaelt REF_ART_052_Luftschiffe)"
+ },
+ {
+  "pos": 161,
+  "prio": 4,
+  "nr": "053",
+  "datei": "REF_ART_053_Werkstatt_Gebaeude.png",
+  "zweck": "Werkstatt aussen und innen",
+  "zu_sehen": "links Haus mit rotem Dach und goldenem Zahnrad, Pad-Kreis, rechts Innenraum, Amboss, kleiner Roboter, Presse",
+  "farben": "75C5ED 885737 BA844A",
+  "text": "ja: WORKSHOP am Schild, TITAN auf dem Poster",
+  "q": "4",
+  "bewertung": "mit Korrektur",
+  "fehler": "Text auf Schild und Poster, Auftrag verlangt kein Text.",
+  "fehlerart": [
+   "Text oder Zahlen im Bild"
+  ],
+  "originalprompt": "docs/ui-neubau/GEMINI/zum_kopieren/*speichern_als_REF_ART_053_Werkstatt_Gebaeude.txt (Dateiname enthaelt REF_ART_053_Werkstatt_Gebaeude)"
+ },
+ {
+  "pos": 162,
+  "prio": 4,
+  "nr": "054",
+  "datei": "REF_ART_054_Bauten_Blatt.png",
+  "zweck": "Bauten je Zone als Wahrzeichen",
+  "zu_sehen": "8 Bauten isometrisch, Dock, Giesserei, Schmiede, Iglu, Turm auf Wolke, Leuchtturm, Zelt, Karussell",
+  "farben": "EFF4F8 885738 B98656",
+  "text": "ja: Namen unter jedem Bau",
+  "q": "4",
+  "bewertung": "mit Korrektur",
+  "fehler": "Beschriftungen unter jedem Bau, Auftrag verlangt kein Text.",
+  "fehlerart": [
+   "Text oder Zahlen im Bild"
+  ],
+  "originalprompt": "docs/ui-neubau/GEMINI/zum_kopieren/*speichern_als_REF_ART_054_Bauten_Blatt.txt (Dateiname enthaelt REF_ART_054_Bauten_Blatt)"
+ },
+ {
+  "pos": 163,
+  "prio": 4,
+  "nr": "055",
+  "datei": "REF_ART_055_Haendler.png",
+  "zweck": "Haendler-Staende mit Roboter-Haendlern",
+  "zu_sehen": "5 Marktstaende, Markisen in je einer Leitfarbe, Roboter mit Requisite, Rohrgestell mit Schild",
+  "farben": "EFF3F8 AA7547 784729",
+  "text": "ja: Schilder GEARS, POTIONS, EGGS, PAINT, MAPS",
+  "q": "4",
+  "bewertung": "mit Korrektur",
+  "fehler": "Schrift auf den fuenf Haengeschildern, Auftrag verlangt kein Text.",
+  "fehlerart": [
+   "Text oder Zahlen im Bild"
+  ],
+  "originalprompt": "docs/ui-neubau/GEMINI/zum_kopieren/*speichern_als_REF_ART_055_Haendler.txt (Dateiname enthaelt REF_ART_055_Haendler)"
+ },
+ {
+  "pos": 164,
+  "prio": 4,
+  "nr": "059",
+  "datei": "REF_ART_059_Zaeune_Schilder.png",
+  "zweck": "Zaeune, Laternen und Wegweiser",
+  "zu_sehen": "Holzzaun, Messinggelaender, Seilpfosten, Absperrbock, 2 Laternen, 5 Wegweiser-Schilder",
+  "farben": "EFF4F8 ECC996 AB7547",
+  "text": "ja: DOCK, WORKSHOP, MAP, SHOP, BOSS ARENA",
+  "q": "4",
+  "bewertung": "mit Korrektur",
+  "fehler": "Schrift auf den fuenf Schildern, Auftrag verlangt kein Text (Symbole allein reichen).",
+  "fehlerart": [
+   "Text oder Zahlen im Bild"
+  ],
+  "originalprompt": "docs/ui-neubau/GEMINI/zum_kopieren/*speichern_als_REF_ART_059_Zaeune_Schilder.txt (Dateiname enthaelt REF_ART_059_Zaeune_Schilder)"
+ },
+ {
+  "pos": 165,
+  "prio": 4,
+  "nr": "061",
+  "datei": "REF_ART_061_Riesenrad_Windrad.png",
+  "zweck": "Wahrzeichen der Freizeitinsel",
+  "zu_sehen": "Riesenrad mit bunten Gondeln, Kartenhaeuschen, Muehle mit Holzfluegeln, Wiese, kleine Figuren",
+  "farben": "79CCF1 E9F7FB 87B456",
+  "text": "ja: Schilder FERRIS WHEEL und WINDMILL",
+  "q": "4",
+  "bewertung": "mit Korrektur",
+  "fehler": "Schrift auf zwei Schildern, Auftrag verlangt kein Text.",
+  "fehlerart": [
+   "Text oder Zahlen im Bild"
+  ],
+  "originalprompt": "docs/ui-neubau/GEMINI/zum_kopieren/*speichern_als_REF_ART_061_Riesenrad_Windrad.txt (Dateiname enthaelt REF_ART_061_Riesenrad_Windrad)"
+ },
+ {
+  "pos": 166,
+  "prio": 4,
+  "nr": "064",
+  "datei": "REF_ART_064_Portale.png",
+  "zweck": "Reise-Portale und Teleportplatte",
+  "zu_sehen": "4 Portale, Bullauge blau, Zahnrad orange, Kristallbogen rosa, Pad mit Lichtspirale",
+  "farben": "EEF3F7 B88648 885629",
+  "text": "ja: Travel, Gear Gate, Crystal, Pad",
+  "q": "4",
+  "bewertung": "mit Korrektur",
+  "fehler": "Beschriftungen unter den Portalen, Auftrag verlangt kein Text.",
+  "fehlerart": [
+   "Text oder Zahlen im Bild"
+  ],
+  "originalprompt": "docs/ui-neubau/GEMINI/zum_kopieren/*speichern_als_REF_ART_064_Portale.txt (Dateiname enthaelt REF_ART_064_Portale)"
+ },
+ {
+  "pos": 167,
+  "prio": 4,
+  "nr": "065",
+  "datei": "REF_ART_065_Geheime_Orte.png",
+  "zweck": "Geheimorte als Entdeckungs-Belohnungen",
+  "zu_sehen": "4 Szenen, Wasserfall-Hoehle mit Truhe, Schwebeinsel mit Schloss-Truhe, Unterwasserhoehle, Dachterrasse mit Schluessel",
+  "farben": "171E3B 52ADE3 E5F5F8",
+  "text": "ja: Secret 1 bis Secret 4",
+  "q": "4",
+  "bewertung": "mit Korrektur",
+  "fehler": "Beschriftungen Secret 1 bis 4 in den Ecken, Auftrag verlangt kein Text.",
+  "fehlerart": [
+   "Text oder Zahlen im Bild"
+  ],
+  "originalprompt": "docs/ui-neubau/GEMINI/zum_kopieren/*speichern_als_REF_ART_065_Geheime_Orte.txt (Dateiname enthaelt REF_ART_065_Geheime_Orte)"
+ },
+ {
+  "pos": 168,
+  "prio": 4,
+  "nr": "068",
+  "datei": "REF_ART_068_Bodenmaterialien.png",
+  "zweck": "Bodenkacheln je Zone",
+  "zu_sehen": "15 Kacheln, Gras, Sand, Holz, Messinggitter, Metall, Eis, Lavakruste, Schlamm, Neon, Kopfstein, Koralle",
+  "farben": "EEF3F8 F7D489 B77944",
+  "text": "ja: Materialnamen unter jeder Kachel",
+  "q": "4",
+  "bewertung": "mit Korrektur",
+  "fehler": "Beschriftungen unter jeder Kachel, Auftrag verlangt kein Text.",
+  "fehlerart": [
+   "Text oder Zahlen im Bild"
+  ],
+  "originalprompt": "docs/ui-neubau/GEMINI/zum_kopieren/*speichern_als_REF_ART_068_Bodenmaterialien.txt (Dateiname enthaelt REF_ART_068_Bodenmaterialien)"
+ },
+ {
+  "pos": 169,
+  "prio": 4,
+  "nr": "069",
+  "datei": "REF_ART_069_Himmel_Blatt.png",
+  "zweck": "Himmel je Tageszeit und Zone",
+  "zu_sehen": "6 Himmel-Banner, Tag, Abend, Nacht, Morgen, Lava, Polarlicht, Rahmen mit Messing-Ecken",
+  "farben": "151C3A 455B84 F8C6B9",
+  "text": "ja: Day, Sunset, Night, Dawn, Lava, Aurora",
+  "q": "4",
+  "bewertung": "mit Korrektur",
+  "fehler": "Namensschilder an jedem Banner, und der UI-artige Rahmen ist keine reine Himmelsvorlage.",
+  "fehlerart": [
+   "Text oder Zahlen im Bild"
+  ],
+  "originalprompt": "docs/ui-neubau/GEMINI/zum_kopieren/*speichern_als_REF_ART_069_Himmel_Blatt.txt (Dateiname enthaelt REF_ART_069_Himmel_Blatt)"
+ },
+ {
+  "pos": 170,
+  "prio": 4,
+  "nr": "070",
+  "datei": "REF_ART_070_Welt_Kontaktbogen.png",
+  "zweck": "Uebersicht der Welt, Wetter, Tageszeiten und Bausaetze",
+  "zu_sehen": "24 Kacheln, 11 Gebiete, Wetter, Tageszeiten, Bausatz-Blaetter, goldene Rahmen auf Lila",
+  "farben": "2A2158 DAECF3 667AA4",
+  "text": "ja: Name unter jeder der 24 Kacheln",
+  "q": "4",
+  "bewertung": "mit Korrektur",
+  "fehler": "Beschriftungen unter allen Kacheln, Auftrag verlangt kein Text.",
+  "fehlerart": [
+   "Text oder Zahlen im Bild"
+  ],
+  "originalprompt": "docs/ui-neubau/GEMINI/zum_kopieren/*speichern_als_REF_ART_070_Welt_Kontaktbogen.txt (Dateiname enthaelt REF_ART_070_Welt_Kontaktbogen)"
+ },
+ {
+  "pos": 171,
+  "prio": 4,
+  "nr": "224",
+  "datei": "REF_ART_224_Kamera_Stufen.png",
+  "zweck": "Kamera-Entfernung Nah, Mittel, Weit auf der Insel beim Titan",
+  "zu_sehen": "3 hohe Bildfelder, goldbrauner Roboter, Kind mit Fliegerhelm und Schraubenschluessel, Schwebeinsel",
+  "farben": "171B3B 66BAE7 B5E5F3",
+  "text": "ja: Close, Medium, Wide",
+  "q": "4",
+  "bewertung": "mit Korrektur",
+  "fehler": "Text: drei orange Schilder mit Close, Medium, Wide.",
+  "fehlerart": [
+   "Text oder Zahlen im Bild"
+  ],
+  "originalprompt": "docs/ui-neubau/GEMINI/zum_kopieren/*speichern_als_REF_ART_224_Kamera_Stufen.txt (Dateiname enthaelt REF_ART_224_Kamera_Stufen)"
+ },
+ {
+  "pos": 172,
+  "prio": 4,
+  "nr": "225",
+  "datei": "REF_ART_225_Shake.png",
+  "zweck": "Einstellungen Kamerawackeln Off, Low, Normal, Strong",
+  "zu_sehen": "4 Kacheln, Kind schlaegt mit Hammer auf Roboter, mehr Funken, schiefer Rahmen, Schalter",
+  "farben": "292458 65C3EC C58945",
+  "text": "ja: Off, Low, Normal, Strong, Disable camera shake",
+  "q": "4",
+  "bewertung": "mit Korrektur",
+  "fehler": "Text: vier Schilder und Leiste Disable camera shake, der Schalter unter Off steht auf an.",
+  "fehlerart": [
+   "Text oder Zahlen im Bild"
+  ],
+  "originalprompt": "docs/ui-neubau/GEMINI/zum_kopieren/*speichern_als_REF_ART_225_Shake.txt (Dateiname enthaelt REF_ART_225_Shake)"
+ },
+ {
+  "pos": 173,
+  "prio": 5,
+  "nr": "096",
+  "datei": "REF_VFX_096_Absturz_Storyboard.png",
+  "zweck": "Titan-Absturz, Ablauf in acht Bildern",
+  "zu_sehen": "Punkt am Himmel, Feuerball, rote Warnscheibe mit Sirene, fallender Roboter, Spieler rennt, Einschlagblitz, Staubwolke, winkender Titan",
+  "farben": "2E2561 58B9EB E7F8FD",
+  "text": "ja: Nummern 1 bis 8 in den Bildecken",
+  "q": "4",
+  "bewertung": "mit Korrektur",
+  "fehler": "Die acht Bildnummern sind Zahlen im Bild.",
+  "fehlerart": [
+   "Text oder Zahlen im Bild"
+  ],
+  "originalprompt": "docs/ui-neubau/GEMINI/zum_kopieren/*speichern_als_REF_VFX_096_Absturz_Storyboard.txt (Dateiname enthaelt REF_VFX_096_Absturz_Storyboard)"
+ },
+ {
+  "pos": 174,
+  "prio": 5,
+  "nr": "098",
+  "datei": "REF_VFX_098_Zerlegen_Storyboard.png",
+  "zweck": "Zerlegen und Einsammeln, Ablauf in sechs Bildern",
+  "zu_sehen": "Spieler mit Schweissgeraet, Fadenkreuz am Gelenk, Funken, Platte springt ab, Magnet zieht Muenzen, taumelnder Titan",
+  "farben": "2B225C 75C6EC B7E9F6",
+  "text": "ja: Nummern 1 bis 6 und +$1,250",
+  "q": "4",
+  "bewertung": "mit Korrektur",
+  "fehler": "Bildnummern und der Betrag +$1,250 sind Text.",
+  "fehlerart": [
+   "Text oder Zahlen im Bild"
+  ],
+  "originalprompt": "docs/ui-neubau/GEMINI/zum_kopieren/*speichern_als_REF_VFX_098_Zerlegen_Storyboard.txt (Dateiname enthaelt REF_VFX_098_Zerlegen_Storyboard)"
+ },
+ {
+  "pos": 175,
+  "prio": 5,
+  "nr": "100",
+  "datei": "REF_VFX_100_Landezone.png",
+  "zweck": "Warnkreis vor der Titan-Landung",
+  "zu_sehen": "isometrischer roter Kreis mit gelben Pfeilen, Sirene in der Mitte, Spieler mit Schraubenschluessel, Holzabsperrungen, Voxel-Insel",
+  "farben": "A9CD54 DC5739 FBBD47",
+  "text": "ja: Zahl 3 (Countdown)",
+  "q": "4",
+  "bewertung": "mit Korrektur",
+  "fehler": "Die Zahl 3 auf der Plakette ist eine Zahl im Bild.",
+  "fehlerart": [
+   "abgeschnitten, verdeckt, Layout"
+  ],
+  "originalprompt": "docs/ui-neubau/GEMINI/zum_kopieren/*speichern_als_REF_VFX_100_Landezone.txt (Dateiname enthaelt REF_VFX_100_Landezone)"
+ },
+ {
+  "pos": 176,
+  "prio": 5,
+  "nr": "101",
+  "datei": "REF_VFX_101_Titan_Himmel.png",
+  "zweck": "Titel- oder Ladebild, Titan-Ankuendigung",
+  "zu_sehen": "brennender grauer Titan faellt vom Himmel, Feuerschweif, Luftschiff, Sonnenstrahlen, Voegel, Spieler schaut hoch",
+  "farben": "B6D8E6 F6FAF3 3C96DA",
+  "text": "ja: SCRAP TITAN auf dem Luftschiff",
+  "q": "4",
+  "bewertung": "mit Korrektur",
+  "fehler": "Schriftzug SCRAP TITAN auf dem Luftschiff ist Text.",
+  "fehlerart": [
+   "Text oder Zahlen im Bild"
+  ],
+  "originalprompt": "docs/ui-neubau/GEMINI/zum_kopieren/*speichern_als_REF_VFX_101_Titan_Himmel.txt (Dateiname enthaelt REF_VFX_101_Titan_Himmel)"
+ },
+ {
+  "pos": 177,
+  "prio": 5,
+  "nr": "160",
+  "datei": "REF_VFX_160_Aufwertung.png",
+  "zweck": "Ablauf der Schwert-Aufwertung in sechs Bildern",
+  "zu_sehen": "Sechs Panels, Held, Schwert leuchtet, Zahnraeder, Blitz, goldenes Schwert, Stern",
+  "farben": "242755 4CA8DE 88D6EC",
+  "text": "ja: Zahlen 1 bis 6, Upgrade, Power 5",
+  "q": "4",
+  "bewertung": "mit Korrektur",
+  "fehler": "Text im Bild (Panelzahlen, Knopf Upgrade, Schild Power 5).",
+  "fehlerart": [
+   "Text oder Zahlen im Bild"
+  ],
+  "originalprompt": "docs/ui-neubau/GEMINI/zum_kopieren/*speichern_als_REF_VFX_160_Aufwertung.txt (Dateiname enthaelt REF_VFX_160_Aufwertung)"
+ },
+ {
+  "pos": 178,
+  "prio": 5,
+  "nr": "175",
+  "datei": "REF_VFX_175_Schluepfen.png",
+  "zweck": "Storyboard Ei-Schluepfen in acht Bildern",
+  "zu_sehen": "Ei unter Glasglocke, wackelt, Riss, Blitz, Schluepfling, Haende, Karte",
+  "farben": "1E234B 494879 87654B",
+  "text": "ja: Zahlen 1 bis 8, New pet: Zahni",
+  "q": "4",
+  "bewertung": "Gemini-Fehler",
+  "fehler": "Der geschluepfte Zahni ist ein Zahn-Roboter statt des Kupfer-Zahnrads aus Bogen 162, dazu Text im Bild.",
+  "fehlerart": [
+   "Text oder Zahlen im Bild",
+   "Figur oder Stufe uneinheitlich"
+  ],
+  "originalprompt": "docs/ui-neubau/GEMINI/zum_kopieren/*speichern_als_REF_VFX_175_Schluepfen.txt (Dateiname enthaelt REF_VFX_175_Schluepfen)"
+ },
+ {
+  "pos": 179,
+  "prio": 5,
+  "nr": "191",
+  "datei": "REF_VFX_191_Sparks.png",
+  "zweck": "Funken-Effekte fuer Schnitt und Treffer",
+  "zu_sehen": "8 Kacheln, gelbe Funken, Gold-Faecher, Cyan-Blitze, Weissstern, Ember, Regenbogen",
+  "farben": "2E3E61 56688B FCFCFB",
+  "text": "ja: acht Kachelnamen und Low Effects",
+  "q": "4",
+  "bewertung": "mit Korrektur",
+  "fehler": "Text: Beschriftungen, die Plakette Low Effects verdeckt die Ecke der letzten Kachel.",
+  "fehlerart": [
+   "Text oder Zahlen im Bild",
+   "abgeschnitten, verdeckt, Layout"
+  ],
+  "originalprompt": "docs/ui-neubau/GEMINI/zum_kopieren/*speichern_als_REF_VFX_191_Sparks.txt (Dateiname enthaelt REF_VFX_191_Sparks)"
+ },
+ {
+  "pos": 180,
+  "prio": 5,
+  "nr": "192",
+  "datei": "REF_VFX_192_Steam.png",
+  "zweck": "Dampf-Effekte an Maschinen",
+  "zu_sehen": "8 Kacheln, weisse Puffs, Dampfstrahl am Rohr, Ringpuff, orange und blauer Dampf",
+  "farben": "2C3C61 F6F4E9 54678A",
+  "text": "ja: acht Kachelnamen und Low Effects",
+  "q": "4",
+  "bewertung": "mit Korrektur",
+  "fehler": "Text: Beschriftungen, Plakette Low Effects ragt in die letzte Kachel.",
+  "fehlerart": [
+   "Text oder Zahlen im Bild",
+   "abgeschnitten, verdeckt, Layout"
+  ],
+  "originalprompt": "docs/ui-neubau/GEMINI/zum_kopieren/*speichern_als_REF_VFX_192_Steam.txt (Dateiname enthaelt REF_VFX_192_Steam)"
+ }
+]

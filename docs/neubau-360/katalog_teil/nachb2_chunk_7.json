@@ -1,0 +1,461 @@
+[
+ {
+  "pos": 181,
+  "prio": 5,
+  "nr": "193",
+  "datei": "REF_VFX_193_Smoke.png",
+  "zweck": "Rauch und Staub fuer Aufprall und Biome",
+  "zu_sehen": "8 Kacheln, graue Wolke, Sandring, Gras, Sandwirbel, Ziegelstaub, lila, gruen, Konfetti",
+  "farben": "2C3B5D 55698A C6D3DB",
+  "text": "ja: acht Kachelnamen und Low Effects",
+  "q": "3",
+  "bewertung": "mit Korrektur",
+  "fehler": "Text, und die Plakette Low Effects verdeckt einen Teil der Konfetti-Kachel.",
+  "fehlerart": [
+   "Text oder Zahlen im Bild",
+   "abgeschnitten, verdeckt, Layout"
+  ],
+  "originalprompt": "docs/ui-neubau/GEMINI/zum_kopieren/*speichern_als_REF_VFX_193_Smoke.txt (Dateiname enthaelt REF_VFX_193_Smoke)"
+ },
+ {
+  "pos": 182,
+  "prio": 5,
+  "nr": "194",
+  "datei": "REF_VFX_194_Cartoon.png",
+  "zweck": "Cartoon-Knallpilze fuer Treffer und Level-Pop",
+  "zu_sehen": "8 Kacheln, Stern, Ringblast, blaue und gruene Pops, rosa, rot, Weissblitz, Regenbogen",
+  "farben": "212A4E 536689 FDFDFC",
+  "text": "ja: acht Kachelnamen und Low Effects",
+  "q": "4",
+  "bewertung": "mit Korrektur",
+  "fehler": "Text, und die Plakette Low Effects ueberdeckt die Regenbogen-Kachel.",
+  "fehlerart": [
+   "Text oder Zahlen im Bild",
+   "abgeschnitten, verdeckt, Layout"
+  ],
+  "originalprompt": "docs/ui-neubau/GEMINI/zum_kopieren/*speichern_als_REF_VFX_194_Cartoon.txt (Dateiname enthaelt REF_VFX_194_Cartoon)"
+ },
+ {
+  "pos": 183,
+  "prio": 5,
+  "nr": "195",
+  "datei": "REF_VFX_195_Shock.png",
+  "zweck": "Bodenringe fuer Stosswellen und Warnkreise",
+  "zu_sehen": "8 Ringe in Schraegansicht, weiss, gold, cyan, rot gezackt, violett, Staub, Boss-Dreifachring",
+  "farben": "374768 647897 F9F6E8",
+  "text": "ja: acht Kachelnamen und Low Effects",
+  "q": "3",
+  "bewertung": "mit Korrektur",
+  "fehler": "Text, Boss-Kachel von der Plakette teilweise verdeckt, zweizeilige Beschriftung ragt aus der Kachel.",
+  "fehlerart": [
+   "Text oder Zahlen im Bild",
+   "abgeschnitten, verdeckt, Layout"
+  ],
+  "originalprompt": "docs/ui-neubau/GEMINI/zum_kopieren/*speichern_als_REF_VFX_195_Shock.txt (Dateiname enthaelt REF_VFX_195_Shock)"
+ },
+ {
+  "pos": 184,
+  "prio": 5,
+  "nr": "196",
+  "datei": "REF_VFX_196_Coin.png",
+  "zweck": "Muenz-Effekte beim Einsammeln und Beute",
+  "zu_sehen": "8 Kacheln, Muenzen, Fontaene, Regen, Spirale aus Rucksack, Beutel, Goldregen",
+  "farben": "364566 E8B747 877965",
+  "text": "ja: acht Kachelnamen und Low Effects",
+  "q": "4",
+  "bewertung": "mit Korrektur",
+  "fehler": "Text, Golden-Shower-Kachel teilweise von der Plakette verdeckt.",
+  "fehlerart": [
+   "Text oder Zahlen im Bild",
+   "abgeschnitten, verdeckt, Layout"
+  ],
+  "originalprompt": "docs/ui-neubau/GEMINI/zum_kopieren/*speichern_als_REF_VFX_196_Coin.txt (Dateiname enthaelt REF_VFX_196_Coin)"
+ },
+ {
+  "pos": 185,
+  "prio": 5,
+  "nr": "197",
+  "datei": "REF_VFX_197_Sparkle.png",
+  "zweck": "Glitzer fuer Glanz, Premium und Seltenheit",
+  "zu_sehen": "8 Kacheln, Stern, Glanzstreifen auf Platte, Leuchten, Funkelfeld, Strahlen, Regenbogen, Kristall, Halo",
+  "farben": "2B3659 57688A B77946",
+  "text": "ja: acht Kachelnamen und Low Effects",
+  "q": "4",
+  "bewertung": "mit Korrektur",
+  "fehler": "Text, Plakette Low Effects reicht in die Halo-Kachel.",
+  "fehlerart": [
+   "Text oder Zahlen im Bild",
+   "abgeschnitten, verdeckt, Layout"
+  ],
+  "originalprompt": "docs/ui-neubau/GEMINI/zum_kopieren/*speichern_als_REF_VFX_197_Sparkle.txt (Dateiname enthaelt REF_VFX_197_Sparkle)"
+ },
+ {
+  "pos": 186,
+  "prio": 5,
+  "nr": "198",
+  "datei": "REF_VFX_198_Rarity.png",
+  "zweck": "Seltenheits-Effekte Common bis Legendary",
+  "zu_sehen": "4 Felder mit Zahnrad, Messingring, Cyan-Leuchten, Lila-Wirbel, Gold-Strahlen mit Krone",
+  "farben": "242D53 546484 B9854A",
+  "text": "ja: Common, Rare, Epic, Legendary, Low Effects",
+  "q": "3",
+  "bewertung": "mit Korrektur",
+  "fehler": "Text, untere Bildhaelfte leer und kleine Low-Effects-Plakette ohne klaren Sinn.",
+  "fehlerart": [
+   "Text oder Zahlen im Bild",
+   "abgeschnitten, verdeckt, Layout"
+  ],
+  "originalprompt": "docs/ui-neubau/GEMINI/zum_kopieren/*speichern_als_REF_VFX_198_Rarity.txt (Dateiname enthaelt REF_VFX_198_Rarity)"
+ },
+ {
+  "pos": 187,
+  "prio": 5,
+  "nr": "199",
+  "datei": "REF_VFX_199_Weather.png",
+  "zweck": "Wetter-Symbole und Zonenstimmung",
+  "zu_sehen": "8 Felder je 4 Varianten, Tropfen, Flocken, Sand, Blaetter, Saeure, Feuer, Nebel, Wind",
+  "farben": "2A375C 576D92 D9E7EC",
+  "text": "ja: acht Kachelnamen und Low Effects",
+  "q": "3",
+  "bewertung": "mit Korrektur",
+  "fehler": "Text, im Feld Wind Swirls fehlt die vierte Variante (von Plakette verdeckt), Sandkoerner sehen wie Steine aus.",
+  "fehlerart": [
+   "Text oder Zahlen im Bild",
+   "abgeschnitten, verdeckt, Layout"
+  ],
+  "originalprompt": "docs/ui-neubau/GEMINI/zum_kopieren/*speichern_als_REF_VFX_199_Weather.txt (Dateiname enthaelt REF_VFX_199_Weather)"
+ },
+ {
+  "pos": 188,
+  "prio": 5,
+  "nr": "200",
+  "datei": "REF_VFX_200_Healing.png",
+  "zweck": "Heil- und Reparatur-Effekte",
+  "zu_sehen": "8 Kacheln, gruener Funkenring, Spiralen, Leuchten, Glitzer, Pop, Goldpuls, Zahnrad, Blase",
+  "farben": "273357 586A8B FDFEFD",
+  "text": "ja: acht Kachelnamen und Low Effects",
+  "q": "4",
+  "bewertung": "mit Korrektur",
+  "fehler": "Text, Beschriftung Healing Bubble zweizeilig und von der Plakette bedraengt.",
+  "fehlerart": [
+   "Text oder Zahlen im Bild",
+   "abgeschnitten, verdeckt, Layout"
+  ],
+  "originalprompt": "docs/ui-neubau/GEMINI/zum_kopieren/*speichern_als_REF_VFX_200_Healing.txt (Dateiname enthaelt REF_VFX_200_Healing)"
+ },
+ {
+  "pos": 189,
+  "prio": 5,
+  "nr": "201",
+  "datei": "REF_VFX_201_Shield.png",
+  "zweck": "Schild- und Abwehr-Effekte",
+  "zu_sehen": "8 Kacheln, Cyan-Blase mit Roboter, Gold-Kuppel, Hex-Raster, Riss, Puls, Schild-Symbol, Zahnrad, Regenbogen",
+  "farben": "334566 5D7293 FBFCFD",
+  "text": "ja: acht Kachelnamen und Low Effects",
+  "q": "3",
+  "bewertung": "mit Korrektur",
+  "fehler": "Text, Beschriftung Rainbow Shield sitzt mitten in der Kachel und die Plakette ragt hinein.",
+  "fehlerart": [
+   "Text oder Zahlen im Bild",
+   "abgeschnitten, verdeckt, Layout"
+  ],
+  "originalprompt": "docs/ui-neubau/GEMINI/zum_kopieren/*speichern_als_REF_VFX_201_Shield.txt (Dateiname enthaelt REF_VFX_201_Shield)"
+ },
+ {
+  "pos": 190,
+  "prio": 5,
+  "nr": "202",
+  "datei": "REF_VFX_202_Poison.png",
+  "zweck": "Gift-, Schleim- und Saeure-Effekte",
+  "zu_sehen": "8 Kacheln, Lime-Blasen, lila Pfuetze, Splash, Tropfen mit rosa Kern, Nebel, Rinnsal",
+  "farben": "273458 556589 A7E37A",
+  "text": "ja: acht Kachelnamen und Low Effects",
+  "q": "3",
+  "bewertung": "mit Korrektur",
+  "fehler": "Text, der Tropfen in Drip Pink Core ragt oben aus der Kachel, Beschriftung Acid Rain Drops kleiner als die anderen.",
+  "fehlerart": [
+   "Text oder Zahlen im Bild",
+   "abgeschnitten, verdeckt, Layout"
+  ],
+  "originalprompt": "docs/ui-neubau/GEMINI/zum_kopieren/*speichern_als_REF_VFX_202_Poison.txt (Dateiname enthaelt REF_VFX_202_Poison)"
+ },
+ {
+  "pos": 191,
+  "prio": 5,
+  "nr": "203",
+  "datei": "REF_VFX_203_Ice.png",
+  "zweck": "Eis-Effekte fuer Frost und Rutschen",
+  "zu_sehen": "8 Kacheln, Kristalle, Frostring, Eiswuerfel, Rutschspur, Eiszapfen, Kaltwolke, Risse",
+  "farben": "222D52 53678B B6E8F4",
+  "text": "ja: acht Kachelnamen und Low Effects",
+  "q": "3",
+  "bewertung": "mit Korrektur",
+  "fehler": "Text, die Kachel Ice Crack ist anders gestaltet (hellblau randlos) und von der Plakette verdeckt.",
+  "fehlerart": [
+   "Text oder Zahlen im Bild",
+   "abgeschnitten, verdeckt, Layout"
+  ],
+  "originalprompt": "docs/ui-neubau/GEMINI/zum_kopieren/*speichern_als_REF_VFX_203_Ice.txt (Dateiname enthaelt REF_VFX_203_Ice)"
+ },
+ {
+  "pos": 192,
+  "prio": 5,
+  "nr": "204",
+  "datei": "REF_VFX_204_Fire.png",
+  "zweck": "Feuer-Effekte fuer Schmiede, Fackeln, Lava",
+  "zu_sehen": "8 Kacheln, Kerzenflamme, Flamme, Funkenring, Glut, Lavablase, Schmiedeglut, Fackel, Wunderkerze",
+  "farben": "222A4D 4E6286 F6882D",
+  "text": "ja: acht Kachelnamen und Low Effects",
+  "q": "4",
+  "bewertung": "mit Korrektur",
+  "fehler": "Text, Plakette Low Effects verdeckt Teil der Sparkler-Kachel.",
+  "fehlerart": [
+   "Text oder Zahlen im Bild",
+   "abgeschnitten, verdeckt, Layout"
+  ],
+  "originalprompt": "docs/ui-neubau/GEMINI/zum_kopieren/*speichern_als_REF_VFX_204_Fire.txt (Dateiname enthaelt REF_VFX_204_Fire)"
+ },
+ {
+  "pos": 193,
+  "prio": 5,
+  "nr": "205",
+  "datei": "REF_VFX_205_Lightning.png",
+  "zweck": "Blitz- und Strom-Effekte",
+  "zu_sehen": "8 Kacheln, Zickzack-Blitz, Lichtbogen, Funkenball, Einschlagkreis, Wolke, Kette, Flash, Wirbel",
+  "farben": "2B385A 566789 FCFDFC",
+  "text": "ja: acht Kachelnamen und Low Effects",
+  "q": "4",
+  "bewertung": "mit Korrektur",
+  "fehler": "Text, Plakette Low Effects ragt in die Magnetic-Swirl-Kachel.",
+  "fehlerart": [
+   "Text oder Zahlen im Bild",
+   "Ansichten oder Teile unstimmig",
+   "abgeschnitten, verdeckt, Layout"
+  ],
+  "originalprompt": "docs/ui-neubau/GEMINI/zum_kopieren/*speichern_als_REF_VFX_205_Lightning.txt (Dateiname enthaelt REF_VFX_205_Lightning)"
+ },
+ {
+  "pos": 194,
+  "prio": 5,
+  "nr": "206",
+  "datei": "REF_VFX_206_Portals.png",
+  "zweck": "Portale und Teleport-Effekte",
+  "zu_sehen": "8 Kacheln, Cyan-Portal, Zahnrad-Portal, Kristalltor, Bodenplatte, Spur, Ankunftsblitz, Wirbel, Hop",
+  "farben": "212A4E 455578 FFFDE8",
+  "text": "ja: acht Kachelnamen und Low Effects",
+  "q": "4",
+  "bewertung": "mit Korrektur",
+  "fehler": "Text, Plakette Low Effects verdeckt Ecke der Hop-Kachel.",
+  "fehlerart": [
+   "Text oder Zahlen im Bild",
+   "abgeschnitten, verdeckt, Layout"
+  ],
+  "originalprompt": "docs/ui-neubau/GEMINI/zum_kopieren/*speichern_als_REF_VFX_206_Portals.txt (Dateiname enthaelt REF_VFX_206_Portals)"
+ },
+ {
+  "pos": 195,
+  "prio": 5,
+  "nr": "207",
+  "datei": "REF_VFX_207_Storyboard_Collect.png",
+  "zweck": "Storyboard Schrott einsammeln mit Rucksack-Anzeige",
+  "zu_sehen": "6 Bilder, goldenes Zahnrad, Pilot mit Fliegerhelm, Sog-Ringe, Flug in Rucksack, Jubel",
+  "farben": "1B2242 77C7E8 54568B",
+  "text": "ja: Nummern 1 bis 6, +1 GEAR, BAG",
+  "q": "4",
+  "bewertung": "mit Korrektur",
+  "fehler": "Text und Zahlen: Bildnummern, Anzeige +1 GEAR und BAG.",
+  "fehlerart": [
+   "Text oder Zahlen im Bild"
+  ],
+  "originalprompt": "docs/ui-neubau/GEMINI/zum_kopieren/*speichern_als_REF_VFX_207_Storyboard_Collect.txt (Dateiname enthaelt REF_VFX_207_Storyboard_Collect)"
+ },
+ {
+  "pos": 196,
+  "prio": 5,
+  "nr": "208",
+  "datei": "REF_VFX_208_Storyboard_Sell.png",
+  "zweck": "Storyboard Verkauf am Dock",
+  "zu_sehen": "8 Bilder, Pilot auf Plattform, Rucksack, Haendler-Roboter, Muenzregen, Daumen hoch",
+  "farben": "181E3C 77C4E8 DAF2F7",
+  "text": "ja: Nummern 1 bis 8, SELL, +500, DONE!",
+  "q": "4",
+  "bewertung": "mit Korrektur",
+  "fehler": "Text und Zahlen: Nummern, SELL auf Bude und Plattform, +500, DONE!.",
+  "fehlerart": [
+   "Text oder Zahlen im Bild"
+  ],
+  "originalprompt": "docs/ui-neubau/GEMINI/zum_kopieren/*speichern_als_REF_VFX_208_Storyboard_Sell.txt (Dateiname enthaelt REF_VFX_208_Storyboard_Sell)"
+ },
+ {
+  "pos": 197,
+  "prio": 5,
+  "nr": "209",
+  "datei": "REF_VFX_209_Storyboard_LevelUp.png",
+  "zweck": "Storyboard Stufenaufstieg mit Banner und Belohnung",
+  "zu_sehen": "8 Bilder, Levelleiste, Goldflash, Lichtsaeule, Sterne, Banner, Belohnungskarte",
+  "farben": "161D3A 76C5E8 444777",
+  "text": "ja: Nummern, LVL 9, XP 999/1000, LEVEL UP!, LEVEL 10!, REWARD, +1 GOLD KEY, acht Untertitel",
+  "q": "4",
+  "bewertung": "mit Korrektur",
+  "fehler": "Text und Zahlen: viele Anzeigen, Banner und acht englische Untertitel.",
+  "fehlerart": [
+   "Text oder Zahlen im Bild",
+   "Sprache oder Namen falsch"
+  ],
+  "originalprompt": "docs/ui-neubau/GEMINI/zum_kopieren/*speichern_als_REF_VFX_209_Storyboard_LevelUp.txt (Dateiname enthaelt REF_VFX_209_Storyboard_LevelUp)"
+ },
+ {
+  "pos": 198,
+  "prio": 5,
+  "nr": "210",
+  "datei": "REF_VFX_210_Storyboard_Chest.png",
+  "zweck": "Storyboard Truhen-Oeffnen",
+  "zu_sehen": "8 Bilder, Truhe auf Sockel, Schloss springt, Lichtstrahl, Items, drei Karten, Held faengt",
+  "farben": "181D3B 464876 78C4E9",
+  "text": "ja: Nummern, POP!, +3 ITEMS, acht Untertitel",
+  "q": "4",
+  "bewertung": "mit Korrektur",
+  "fehler": "Text und Zahlen: Nummern, POP!, +3 ITEMS und acht Untertitel.",
+  "fehlerart": [
+   "Text oder Zahlen im Bild"
+  ],
+  "originalprompt": "docs/ui-neubau/GEMINI/zum_kopieren/*speichern_als_REF_VFX_210_Storyboard_Chest.txt (Dateiname enthaelt REF_VFX_210_Storyboard_Chest)"
+ },
+ {
+  "pos": 199,
+  "prio": 5,
+  "nr": "211",
+  "datei": "REF_VFX_211_Storyboard_BossPhase.png",
+  "zweck": "Storyboard Boss-Phasenwechsel",
+  "zu_sehen": "8 Bilder, Bossleiste, Roboter-Boss, Plattenfarbe wechselt, Schockring, Arena-Kreise, Fuss",
+  "farben": "171C3A 69BBE7 474877",
+  "text": "ja: Nummern, BOSS, PHASE 2, acht Untertitel",
+  "q": "4",
+  "bewertung": "mit Korrektur",
+  "fehler": "Text und Zahlen: Nummern, BOSS, Banner PHASE 2 und acht Untertitel.",
+  "fehlerart": [
+   "Text oder Zahlen im Bild"
+  ],
+  "originalprompt": "docs/ui-neubau/GEMINI/zum_kopieren/*speichern_als_REF_VFX_211_Storyboard_BossPhase.txt (Dateiname enthaelt REF_VFX_211_Storyboard_BossPhase)"
+ },
+ {
+  "pos": 200,
+  "prio": 5,
+  "nr": "212",
+  "datei": "REF_VFX_212_Storyboard_BossDefeat.png",
+  "zweck": "Storyboard Boss besiegt",
+  "zu_sehen": "8 Bilder, Hammerschlag, Cyan-Licht, Zahnraeder, Goldring, Beutehaufen, Beutefontaene",
+  "farben": "21254C 75C6EA C6EAF4",
+  "text": "ja: Nummern, BOSS DEFEATED!, acht Untertitel",
+  "q": "4",
+  "bewertung": "mit Korrektur",
+  "fehler": "Text und Zahlen: Nummern, Banner BOSS DEFEATED! und acht Untertitel.",
+  "fehlerart": [
+   "Text oder Zahlen im Bild"
+  ],
+  "originalprompt": "docs/ui-neubau/GEMINI/zum_kopieren/*speichern_als_REF_VFX_212_Storyboard_BossDefeat.txt (Dateiname enthaelt REF_VFX_212_Storyboard_BossDefeat)"
+ },
+ {
+  "pos": 201,
+  "prio": 5,
+  "nr": "213",
+  "datei": "REF_VFX_213_Storyboard_Teleport.png",
+  "zweck": "Storyboard Teleport zwischen Inseln",
+  "zu_sehen": "6 grosse Bilder, Portalplattform, Ringe, Lichtsaeule, Weissblitz, leere Plattform, Landung",
+  "farben": "282355 59BDEE D5F3FA",
+  "text": "ja: Nummern 1 bis 6",
+  "q": "4",
+  "bewertung": "mit Korrektur",
+  "fehler": "Zahlen: Bildnummern 1 bis 6 (Untertitel fehlen wie verlangt).",
+  "fehlerart": [
+   "Text oder Zahlen im Bild"
+  ],
+  "originalprompt": "docs/ui-neubau/GEMINI/zum_kopieren/*speichern_als_REF_VFX_213_Storyboard_Teleport.txt (Dateiname enthaelt REF_VFX_213_Storyboard_Teleport)"
+ },
+ {
+  "pos": 202,
+  "prio": 5,
+  "nr": "214",
+  "datei": "REF_VFX_214_Storyboard_Hover.png",
+  "zweck": "Storyboard Hoverboard-Fahrt",
+  "zu_sehen": "8 Bilder, Board abwerfen, Duesen, Rampensprung, Trick, Staubring, Speed-Spur",
+  "farben": "181D3C 65BBE8 B8E8F5",
+  "text": "ja: Nummern, acht Untertitel",
+  "q": "4",
+  "bewertung": "mit Korrektur",
+  "fehler": "Text und Zahlen: Nummern und acht englische Untertitel.",
+  "fehlerart": [
+   "Text oder Zahlen im Bild",
+   "Sprache oder Namen falsch"
+  ],
+  "originalprompt": "docs/ui-neubau/GEMINI/zum_kopieren/*speichern_als_REF_VFX_214_Storyboard_Hover.txt (Dateiname enthaelt REF_VFX_214_Storyboard_Hover)"
+ },
+ {
+  "pos": 203,
+  "prio": 5,
+  "nr": "215",
+  "datei": "REF_VFX_215_Storyboard_Drone.png",
+  "zweck": "Storyboard Begleiter-Drohne sammelt Schrott",
+  "zu_sehen": "8 Bilder, Drohnenkugel, Propeller, Greifarm, Rucksack-Dock, Zaehler, Salut",
+  "farben": "1B2244 97D8F3 E4F6FB",
+  "text": "ja: Nummern, BEEP!, +1 SCRAP, BAG: 12 / 20, acht Untertitel",
+  "q": "4",
+  "bewertung": "mit Korrektur",
+  "fehler": "Text und Zahlen: Nummern, Sprechblase, Anzeigen und acht Untertitel.",
+  "fehlerart": [
+   "Text oder Zahlen im Bild"
+  ],
+  "originalprompt": "docs/ui-neubau/GEMINI/zum_kopieren/*speichern_als_REF_VFX_215_Storyboard_Drone.txt (Dateiname enthaelt REF_VFX_215_Storyboard_Drone)"
+ },
+ {
+  "pos": 204,
+  "prio": 5,
+  "nr": "230",
+  "datei": "REF_VFX_230_Kontaktbogen.png",
+  "zweck": "Kontaktbogen aller Effekte, Szenen, Toene, Ansichten",
+  "zu_sehen": "28 Kacheln in 4 Reihen, Funken, Truhe, Boss, Wellenformen, Emote-Rad",
+  "farben": "192747 464679 748597",
+  "text": "ja: Beschriftung unter jeder Kachel (Spark Burst bis Low Effects), PHASE 2, BOSS DEFEATED",
+  "q": "4",
+  "bewertung": "mit Korrektur",
+  "fehler": "Die Figur in den Szenen-Kacheln ist eine Standard-Roblox-Blockfigur statt der Spielfigur mit Fliegerbrille und Overall.",
+  "fehlerart": [
+   "Figur oder Stufe uneinheitlich"
+  ],
+  "originalprompt": "docs/ui-neubau/GEMINI/zum_kopieren/*speichern_als_REF_VFX_230_Kontaktbogen.txt (Dateiname enthaelt REF_VFX_230_Kontaktbogen)"
+ },
+ {
+  "pos": 205,
+  "prio": 5,
+  "nr": "279",
+  "datei": "REF_VFX_279_Gegner_Angriffsauftakt_Nahkampf.png",
+  "zweck": "Storyboard drei Nahkampf-Angriffe mit Warnflaeche",
+  "zu_sehen": "Hammer-Roboter, 3 Reihen mal 4 Bilder, Funken, Staub, orange Linie und Ring am Boden",
+  "farben": "#ABB5B6 #5B656C #463A38",
+  "text": "nein",
+  "q": "4",
+  "bewertung": "mit Korrektur",
+  "fehler": "Reihe 1 (Schlag von oben) und Reihe 3 (Ausfallschritt) sehen fast gleich aus, und die Warnflaeche steht nur im ersten Bild statt als eigener vierter Schritt.",
+  "fehlerart": [
+   "Sonstiges"
+  ],
+  "originalprompt": "docs/neubau-360/gemini_auftraege/09_REF_VFX_279_Gegner_Angriffsauftakt_Nahkampf.md"
+ },
+ {
+  "pos": 206,
+  "prio": 5,
+  "nr": "308",
+  "datei": "REF_VFX_308_Status_Marker_ueber_Gegnern.png",
+  "zweck": "Acht Status-Marken ueber Gegnerkoepfen",
+  "zu_sehen": "Gift-Tropfen, Frost, Flamme, Blitz, Schwindel-Spirale, gruenes Plus, Zielring mit Pfeil, Beine",
+  "farben": "#788694 #333D4C #974728",
+  "text": "nein",
+  "q": "4",
+  "bewertung": "mit Korrektur",
+  "fehler": "Die Marke Flucht (laufende Beine) sieht wie ein Roboterarm aus und ist bei 48 Pixeln nicht lesbar.",
+  "fehlerart": [
+   "Ansichten oder Teile unstimmig"
+  ],
+  "originalprompt": "docs/neubau-360/gemini_auftraege/38_REF_VFX_308_Status_Marker_ueber_Gegnern.md"
+ }
+]

@@ -1,0 +1,527 @@
+[
+ {
+  "pos": 61,
+  "prio": 1,
+  "nr": "142",
+  "datei": "REF_BOSS_142_GoldKoloss_Phasen.png",
+  "zweck": "Gold-Koloss in drei Phasen",
+  "zu_sehen": "Goldroboter, fliegende Muenzen, Konfetti, drei Phasen, Lebensbalken",
+  "farben": "282357 5DB7E3 E6F5F8",
+  "text": "ja: TREASURE COLOSSUS PHASES, Phase 1 bis 3, 100%, 66%, 33%",
+  "q": "4",
+  "bewertung": "mit Korrektur",
+  "fehler": "Text im Bild (Titel, Phasennamen, Prozentzahlen).",
+  "fehlerart": [
+   "Text oder Zahlen im Bild"
+  ],
+  "originalprompt": "docs/ui-neubau/GEMINI/zum_kopieren/*speichern_als_REF_BOSS_142_GoldKoloss_Phasen.txt (Dateiname enthaelt REF_BOSS_142_GoldKoloss_Phasen)"
+ },
+ {
+  "pos": 62,
+  "prio": 1,
+  "nr": "143",
+  "datei": "REF_BOSS_143_GoldKoloss_Arena.png",
+  "zweck": "Arena des Gold-Kolosses im Schatzgewoelbe",
+  "zu_sehen": "Goldene Arena, Muenzberge, Tresortuer, rollende Muenze, Truhen, Legende",
+  "farben": "181E3B C99746 875728",
+  "text": "ja: LEGEND, Warning, Safe, Hit zone, Weak point",
+  "q": "4",
+  "bewertung": "mit Korrektur",
+  "fehler": "Text im Bild (Legende mit vier Woertern).",
+  "fehlerart": [
+   "Text oder Zahlen im Bild"
+  ],
+  "originalprompt": "docs/ui-neubau/GEMINI/zum_kopieren/*speichern_als_REF_BOSS_143_GoldKoloss_Arena.txt (Dateiname enthaelt REF_BOSS_143_GoldKoloss_Arena)"
+ },
+ {
+  "pos": 63,
+  "prio": 1,
+  "nr": "144",
+  "datei": "REF_BOSS_144_Schlackenherz_3Ansichten.png",
+  "zweck": "Modellbogen Schlackenherz Boss",
+  "zu_sehen": "Roter Ofenroboter, Feuerfenster im Bauch, Schornstein, Goldringe, drei Ansichten",
+  "farben": "F7F2E7 C64838 482728",
+  "text": "ja: FURNACE HEART BOSS TURNAROUND SHEET, Front, Side, Back",
+  "q": "5",
+  "bewertung": "mit Korrektur",
+  "fehler": "Text im Bild (Titel und Ansichtsnamen).",
+  "fehlerart": [
+   "Text oder Zahlen im Bild",
+   "Ansichten oder Teile unstimmig"
+  ],
+  "originalprompt": "docs/ui-neubau/GEMINI/zum_kopieren/*speichern_als_REF_BOSS_144_Schlackenherz_3Ansichten.txt (Dateiname enthaelt REF_BOSS_144_Schlackenherz_3Ansichten)"
+ },
+ {
+  "pos": 64,
+  "prio": 1,
+  "nr": "145",
+  "datei": "REF_BOSS_145_Schlackenherz_Phasen.png",
+  "zweck": "Schlackenherz in drei Phasen",
+  "zu_sehen": "Roter Ofenroboter, Dampf, Lava-Spritzer, Leuchten im Bauch, drei Phasen",
+  "farben": "2A235C 78C5E9 EAF6F9",
+  "text": "ja: FURNACE HEART BOSS PHASES, Phase 1 bis 3, 100%, 66%, 33%",
+  "q": "4",
+  "bewertung": "mit Korrektur",
+  "fehler": "Text im Bild (Titel, Phasennamen, Prozentzahlen).",
+  "fehlerart": [
+   "Text oder Zahlen im Bild"
+  ],
+  "originalprompt": "docs/ui-neubau/GEMINI/zum_kopieren/*speichern_als_REF_BOSS_145_Schlackenherz_Phasen.txt (Dateiname enthaelt REF_BOSS_145_Schlackenherz_Phasen)"
+ },
+ {
+  "pos": 65,
+  "prio": 1,
+  "nr": "146",
+  "datei": "REF_BOSS_146_Schlackenherz_Arena.png",
+  "zweck": "Arena des Schlackenherz in der Lava-Schmiede",
+  "zu_sehen": "Runde Arena, Lavasee ringsum, Dampfstrahlen, Lavapfuetzen, Warnringe, Legende",
+  "farben": "191E3A 67534B C79657",
+  "text": "ja: LEGEND, Warning, Safe, Hit zone, Weak point",
+  "q": "4",
+  "bewertung": "mit Korrektur",
+  "fehler": "Text im Bild (Legende mit vier Woertern).",
+  "fehlerart": [
+   "Text oder Zahlen im Bild"
+  ],
+  "originalprompt": "docs/ui-neubau/GEMINI/zum_kopieren/*speichern_als_REF_BOSS_146_Schlackenherz_Arena.txt (Dateiname enthaelt REF_BOSS_146_Schlackenherz_Arena)"
+ },
+ {
+  "pos": 66,
+  "prio": 1,
+  "nr": "150",
+  "datei": "REF_BOSS_150_Kontaktbogen_Bosse.png",
+  "zweck": "Kontaktbogen mit allen zwoelf Bossen als Portraets",
+  "zu_sehen": "Zwoelf Portraet-Kacheln, goldene Rahmen mit Krone, Namensschilder, Krake, Sphinx, Wal",
+  "farben": "181D3C A97539 F5C659",
+  "text": "ja: zwoelf Bossnamen (Rust Kraken, Clockwork Sphinx, Bog Mother, Frost Foreman, Magma Smith, Storm Admiral, Leviathan Bell, Grid Warden, Core Sovereign, Sky Whale, Gold Colossus, Slag Heart)",
+  "q": "4",
+  "bewertung": "Gemini-Fehler",
+  "fehler": "fremde Figur erkennbar: Groot (Bog Mother, Baumwesen mit leuchtenden Augen); dazu Text im Bild (Namen).",
+  "fehlerart": [
+   "fremde Figur",
+   "Text oder Zahlen im Bild"
+  ],
+  "originalprompt": "docs/ui-neubau/GEMINI/zum_kopieren/*speichern_als_REF_BOSS_150_Kontaktbogen_Bosse.txt (Dateiname enthaelt REF_BOSS_150_Kontaktbogen_Bosse)"
+ },
+ {
+  "pos": 67,
+  "prio": 1,
+  "nr": "158",
+  "datei": "REF_CHAR_158_Figur_Stufen.png",
+  "zweck": "Held in drei Ausbaustufen (1, 5, 10)",
+  "zu_sehen": "Junge mit Brille, Rucksack, Schwert, Stufe 5 Messingruestung, Stufe 10 Goldruestung mit Hoverboard",
+  "farben": "F6F2E6 FAC59A 774828",
+  "text": "ja: HERO PROGRESSION, Stage 1, Stage 5, Stage 10",
+  "q": "4",
+  "bewertung": "mit Korrektur",
+  "fehler": "Text im Bild (Titel und drei Stufenschilder).",
+  "fehlerart": [
+   "Text oder Zahlen im Bild",
+   "Figur oder Stufe uneinheitlich"
+  ],
+  "originalprompt": "docs/ui-neubau/GEMINI/zum_kopieren/*speichern_als_REF_CHAR_158_Figur_Stufen.txt (Dateiname enthaelt REF_CHAR_158_Figur_Stufen)"
+ },
+ {
+  "pos": 68,
+  "prio": 1,
+  "nr": "159",
+  "datei": "REF_CHAR_159_Skins_Farben.png",
+  "zweck": "Acht Farbvarianten (Skins) des Helden",
+  "zu_sehen": "Acht Figuren, Classic bis Rainbow, Roboter-Skin, Gold, Zuckerrosa, Farbpunkte",
+  "farben": "26355A FDC597 784628",
+  "text": "ja: Classic, Ocean, Candy, Forest, Sunset, Robot, Gold, Rainbow",
+  "q": "4",
+  "bewertung": "mit Korrektur",
+  "fehler": "Text im Bild (acht Skin-Namen).",
+  "fehlerart": [
+   "Text oder Zahlen im Bild"
+  ],
+  "originalprompt": "docs/ui-neubau/GEMINI/zum_kopieren/*speichern_als_REF_CHAR_159_Skins_Farben.txt (Dateiname enthaelt REF_CHAR_159_Skins_Farben)"
+ },
+ {
+  "pos": 69,
+  "prio": 1,
+  "nr": "161",
+  "datei": "REF_CHAR_161_Begleiter_Familie.png",
+  "zweck": "Familienbild aller acht Roboter-Begleiter",
+  "zu_sehen": "Held kniet, acht Begleiter in Reihe, Zahnrad, Rucksack, Kueken, Krabbe, Herz, Fuchs, Schildkroete, Sparschwein",
+  "farben": "74CCF2 87BA54 E9F8FB",
+  "text": "ja: ROBOT PETS, Zahni, Packo, Flitz, Schnippi, Herzi, Jaeger, Schildi, Goldi",
+  "q": "4",
+  "bewertung": "mit Korrektur",
+  "fehler": "Text im Bild (Titel und acht Namensschilder).",
+  "fehlerart": [
+   "Text oder Zahlen im Bild"
+  ],
+  "originalprompt": "docs/ui-neubau/GEMINI/zum_kopieren/*speichern_als_REF_CHAR_161_Begleiter_Familie.txt (Dateiname enthaelt REF_CHAR_161_Begleiter_Familie)"
+ },
+ {
+  "pos": 70,
+  "prio": 1,
+  "nr": "162",
+  "datei": "REF_CHAR_162_Begleiter_Zahni.png",
+  "zweck": "Modellbogen Begleiter Zahni mit Entwicklung",
+  "zu_sehen": "Kupfer-Zahnrad mit Augen und Armen, drei Ansichten, drei Stufen, Streicheln",
+  "farben": "F9F5E9 E6B668 CBC6C6",
+  "text": "ja: ZAHNI TURNAROUND AND EVOLUTION, Front, Side, Back, Stage 1 bis 3",
+  "q": "4",
+  "bewertung": "mit Korrektur",
+  "fehler": "Text im Bild (Titel, Ansichtsnamen, Stufenschilder).",
+  "fehlerart": [
+   "Text oder Zahlen im Bild",
+   "Ansichten oder Teile unstimmig",
+   "Figur oder Stufe uneinheitlich"
+  ],
+  "originalprompt": "docs/ui-neubau/GEMINI/zum_kopieren/*speichern_als_REF_CHAR_162_Begleiter_Zahni.txt (Dateiname enthaelt REF_CHAR_162_Begleiter_Zahni)"
+ },
+ {
+  "pos": 71,
+  "prio": 1,
+  "nr": "163",
+  "datei": "REF_CHAR_163_Begleiter_Packo.png",
+  "zweck": "Modellbogen Begleiter Packo mit Entwicklung",
+  "zu_sehen": "Orangefarbener Rucksack mit Augen, Armen und Beinen, drei Ansichten, drei Stufen",
+  "farben": "FAF6EA F8A32D 895B36",
+  "text": "ja: PACKO TURNAROUND AND EVOLUTION, Front, Side, Back, Stage 1 bis 3",
+  "q": "4",
+  "bewertung": "mit Korrektur",
+  "fehler": "Text im Bild; Stufe 2 und 3 haben keine Arme und Beine mehr wie in den Hauptansichten.",
+  "fehlerart": [
+   "Text oder Zahlen im Bild",
+   "Ansichten oder Teile unstimmig",
+   "Figur oder Stufe uneinheitlich"
+  ],
+  "originalprompt": "docs/ui-neubau/GEMINI/zum_kopieren/*speichern_als_REF_CHAR_163_Begleiter_Packo.txt (Dateiname enthaelt REF_CHAR_163_Begleiter_Packo)"
+ },
+ {
+  "pos": 72,
+  "prio": 1,
+  "nr": "164",
+  "datei": "REF_CHAR_164_Begleiter_Flitz.png",
+  "zweck": "Modellbogen Begleiter Flitz mit Entwicklung",
+  "zu_sehen": "Gelbes Kueken auf einem Rad, Metallfluegel, Duese hinten, drei Ansichten, drei Stufen",
+  "farben": "F9F5E8 FED756 C9C5CB",
+  "text": "ja: FLITZ TURNAROUND AND EVOLUTION, Front, Side, Back, Stage 1 bis 3",
+  "q": "4",
+  "bewertung": "mit Korrektur",
+  "fehler": "Text im Bild; Stufe 3 sieht aus wie ein anderes Wesen (Goldvogel mit Helm).",
+  "fehlerart": [
+   "Text oder Zahlen im Bild",
+   "Figur oder Stufe uneinheitlich"
+  ],
+  "originalprompt": "docs/ui-neubau/GEMINI/zum_kopieren/*speichern_als_REF_CHAR_164_Begleiter_Flitz.txt (Dateiname enthaelt REF_CHAR_164_Begleiter_Flitz)"
+ },
+ {
+  "pos": 73,
+  "prio": 1,
+  "nr": "165",
+  "datei": "REF_CHAR_165_Begleiter_Schnippi.png",
+  "zweck": "Modellbogen Begleiter Schnippi mit Entwicklung",
+  "zu_sehen": "Rote Krabbe, Stielaugen, grosse Scheren, goldene Schleife, drei Ansichten, drei Stufen",
+  "farben": "F9F5E9 CDC5CB DBA757",
+  "text": "ja: SCHNIPPI TURNAROUND AND EVOLUTION, Front, Side, Back, Stage 1 bis 3",
+  "q": "3",
+  "bewertung": "mit Korrektur",
+  "fehler": "Text im Bild; Schleife fehlt in der Vorderansicht und in den Stufen, Seitenansicht wirkt wie anderer Koerper mit Panzerhaube.",
+  "fehlerart": [
+   "Text oder Zahlen im Bild",
+   "Ansichten oder Teile unstimmig",
+   "Figur oder Stufe uneinheitlich"
+  ],
+  "originalprompt": "docs/ui-neubau/GEMINI/zum_kopieren/*speichern_als_REF_CHAR_165_Begleiter_Schnippi.txt (Dateiname enthaelt REF_CHAR_165_Begleiter_Schnippi)"
+ },
+ {
+  "pos": 74,
+  "prio": 1,
+  "nr": "166",
+  "datei": "REF_CHAR_166_Begleiter_Herzi.png",
+  "zweck": "Modellbogen Begleiter Herzi mit Entwicklung",
+  "zu_sehen": "Rosa Herz-Roboter, Heiligenschein, Arme, Beine, Aufziehschluessel hinten, drei Stufen",
+  "farben": "EBF6F7 F66883 B5C8D3",
+  "text": "ja: Stage 1, Stage 2, Stage 3",
+  "q": "4",
+  "bewertung": "mit Korrektur",
+  "fehler": "Text im Bild (drei Stufenschilder), Ansichten ohne Beschriftung.",
+  "fehlerart": [
+   "Text oder Zahlen im Bild",
+   "Ansichten oder Teile unstimmig",
+   "Figur oder Stufe uneinheitlich"
+  ],
+  "originalprompt": "docs/ui-neubau/GEMINI/zum_kopieren/*speichern_als_REF_CHAR_166_Begleiter_Herzi.txt (Dateiname enthaelt REF_CHAR_166_Begleiter_Herzi)"
+ },
+ {
+  "pos": 75,
+  "prio": 1,
+  "nr": "167",
+  "datei": "REF_CHAR_167_Begleiter_Jaeger.png",
+  "zweck": "Modellbogen Begleiter Jaeger mit Entwicklung",
+  "zu_sehen": "Tuerkiser Roboter-Fuchs, Magnet im Maul, Geflechtschwanz, drei Ansichten, drei Stufen",
+  "farben": "EAF5F6 48C9D7 A6BDC8",
+  "text": "ja: Stage 1, Stage 2, Stage 3",
+  "q": "4",
+  "bewertung": "mit Korrektur",
+  "fehler": "Text im Bild (drei Stufenschilder).",
+  "fehlerart": [
+   "Text oder Zahlen im Bild",
+   "Figur oder Stufe uneinheitlich"
+  ],
+  "originalprompt": "docs/ui-neubau/GEMINI/zum_kopieren/*speichern_als_REF_CHAR_167_Begleiter_Jaeger.txt (Dateiname enthaelt REF_CHAR_167_Begleiter_Jaeger)"
+ },
+ {
+  "pos": 76,
+  "prio": 1,
+  "nr": "168",
+  "datei": "REF_CHAR_168_Begleiter_Schildi.png",
+  "zweck": "Modellbogen Begleiter Schildi mit Entwicklung",
+  "zu_sehen": "Gruene Roboter-Schildkroete, Kupferpanzer, Zahnrad oben, Dampfrohre, drei Stufen",
+  "farben": "FDF8E9 98C76A 253848",
+  "text": "ja: Stage 1, Stage 2, Stage 3",
+  "q": "4",
+  "bewertung": "mit Korrektur",
+  "fehler": "Text im Bild (drei Stufenschilder).",
+  "fehlerart": [
+   "Text oder Zahlen im Bild",
+   "Figur oder Stufe uneinheitlich"
+  ],
+  "originalprompt": "docs/ui-neubau/GEMINI/zum_kopieren/*speichern_als_REF_CHAR_168_Begleiter_Schildi.txt (Dateiname enthaelt REF_CHAR_168_Begleiter_Schildi)"
+ },
+ {
+  "pos": 77,
+  "prio": 1,
+  "nr": "169",
+  "datei": "REF_CHAR_169_Begleiter_Goldi.png",
+  "zweck": "Modellbogen Begleiter Goldi mit Entwicklung",
+  "zu_sehen": "Goldenes Roboter-Sparschwein, Muenzschlitz, Ringelschwanz, drei Ansichten, Krone bei Stufe 3",
+  "farben": "FBFDFE FCD45A C6D5DC",
+  "text": "ja: Stage 1, Stage 2, Stage 3",
+  "q": "4",
+  "bewertung": "mit Korrektur",
+  "fehler": "Text im Bild (drei Stufenschilder).",
+  "fehlerart": [
+   "Text oder Zahlen im Bild",
+   "Figur oder Stufe uneinheitlich"
+  ],
+  "originalprompt": "docs/ui-neubau/GEMINI/zum_kopieren/*speichern_als_REF_CHAR_169_Begleiter_Goldi.txt (Dateiname enthaelt REF_CHAR_169_Begleiter_Goldi)"
+ },
+ {
+  "pos": 78,
+  "prio": 1,
+  "nr": "170",
+  "datei": "REF_CHAR_170_Begleiter_NeuA.png",
+  "zweck": "Sechs neue Begleiter A als Karten",
+  "zu_sehen": "Fuchs, Qualle, Dosenkatze, Fernseher-Hase, Wolkenschaf, Pinguin mit Teekanne",
+  "farben": "F7FCFD C7D4DB 788998",
+  "text": "ja: Funki, Bobbi, Mauzi, Pixel, Wolki, Kessel",
+  "q": "4",
+  "bewertung": "mit Korrektur",
+  "fehler": "Text im Bild (sechs Namensschilder).",
+  "fehlerart": [
+   "Text oder Zahlen im Bild"
+  ],
+  "originalprompt": "docs/ui-neubau/GEMINI/zum_kopieren/*speichern_als_REF_CHAR_170_Begleiter_NeuA.txt (Dateiname enthaelt REF_CHAR_170_Begleiter_NeuA)"
+ },
+ {
+  "pos": 79,
+  "prio": 1,
+  "nr": "171",
+  "datei": "REF_CHAR_171_Begleiter_NeuB.png",
+  "zweck": "Sechs neue Begleiter B als Karten",
+  "zu_sehen": "Hamster mit Rakete, Schneemann, Lava-Schnecke, Leuchtkaefer, Wolkenhund, Roboterkoenig",
+  "farben": "EAF5F8 B7CBD7 E8B768",
+  "text": "ja: Ronni, Eisi, Magma, Leuchti, Donner, Krone",
+  "q": "4",
+  "bewertung": "mit Korrektur",
+  "fehler": "Text im Bild (sechs Namensschilder).",
+  "fehlerart": [
+   "Text oder Zahlen im Bild"
+  ],
+  "originalprompt": "docs/ui-neubau/GEMINI/zum_kopieren/*speichern_als_REF_CHAR_171_Begleiter_NeuB.txt (Dateiname enthaelt REF_CHAR_171_Begleiter_NeuB)"
+ },
+ {
+  "pos": 80,
+  "prio": 1,
+  "nr": "173",
+  "datei": "REF_CHAR_173_Begleiter_Mutationen.png",
+  "zweck": "Sechs Farb-Mutationen eines Begleiters (Sparschwein)",
+  "zu_sehen": "Sechs Karten, Normal Gold, Candy, Kristall, Regenbogen, Galaxie, Lava",
+  "farben": "171B39 876AA8 FAC847",
+  "text": "ja: Normal, Candy, Crystal, Rainbow, Galaxy, Lava",
+  "q": "4",
+  "bewertung": "mit Korrektur",
+  "fehler": "Text im Bild (sechs Namen).",
+  "fehlerart": [
+   "Text oder Zahlen im Bild"
+  ],
+  "originalprompt": "docs/ui-neubau/GEMINI/zum_kopieren/*speichern_als_REF_CHAR_173_Begleiter_Mutationen.txt (Dateiname enthaelt REF_CHAR_173_Begleiter_Mutationen)"
+ },
+ {
+  "pos": 81,
+  "prio": 1,
+  "nr": "176",
+  "datei": "REF_CHAR_176_Begleiter_Posen.png",
+  "zweck": "Neun Posen eines Roboter-Begleiters",
+  "zu_sehen": "Blau-oranger Roboter, Idle, Blink, Freude, Folgen, Rennen, Springen, Zwicken, Sammeln, Schlafen",
+  "farben": "FDF5E8 151B36 FCB959",
+  "text": "ja: Idle, Blink, Happy, Follow, Run, Jump, Help cut, Collect, Sleep",
+  "q": "4",
+  "bewertung": "mit Korrektur",
+  "fehler": "Text im Bild (neun Posennamen); Figur gehoert zu keinem der benannten Begleiter.",
+  "fehlerart": [
+   "Text oder Zahlen im Bild"
+  ],
+  "originalprompt": "docs/ui-neubau/GEMINI/zum_kopieren/*speichern_als_REF_CHAR_176_Begleiter_Posen.txt (Dateiname enthaelt REF_CHAR_176_Begleiter_Posen)"
+ },
+ {
+  "pos": 82,
+  "prio": 1,
+  "nr": "278",
+  "datei": "REF_BOSS_278_Gegner_Reaktorkern_Modellbogen.png",
+  "zweck": "Modellbogen 6 Gegner Zone Reaktorkern",
+  "zu_sehen": "Kern-Waechter blau, Plasma-Geist, Schmelz-Brocken rot, Splitter-Schwarm, Brennstab-Panzer, Fusions-Huepfer",
+  "farben": "#A8B3B4 #787877 #473A36",
+  "text": "nein",
+  "q": "4",
+  "bewertung": "mit Korrektur",
+  "fehler": "Kern-Waechter und Schmelz-Brocken haben fast dieselbe Silhouette (zwei Golems), der Auftrag verlangt klar verschiedene Umrisse.",
+  "fehlerart": [
+   "Sonstiges"
+  ],
+  "originalprompt": "docs/neubau-360/gemini_auftraege/08_REF_BOSS_278_Gegner_Reaktorkern_Modellbogen.md"
+ },
+ {
+  "pos": 83,
+  "prio": 1,
+  "nr": "282",
+  "datei": "REF_BOSS_282_Titan_Rueckseite_Detail.png",
+  "zweck": "Titan von hinten, von oben und Rueckenluke mit Kernen",
+  "zu_sehen": "Kupfer-Krake von hinten, Draufsicht, Nahaufnahme Luke mit drei leuchtenden Kernen, Auspuffrohre",
+  "farben": "#A8B3B4 #684737 #A76849",
+  "text": "nein",
+  "q": "4",
+  "bewertung": "mit Korrektur",
+  "fehler": "In der Rueckansicht stehen halbtransparente Geisterarme hinter dem Koerper (Bildfehler).",
+  "fehlerart": [
+   "Ansichten oder Teile unstimmig"
+  ],
+  "originalprompt": "docs/neubau-360/gemini_auftraege/12_REF_BOSS_282_Titan_Rueckseite_Detail.md"
+ },
+ {
+  "pos": 84,
+  "prio": 1,
+  "nr": "283",
+  "datei": "REF_BOSS_283_Titan_Teile_fallen_ab.png",
+  "zweck": "Schadensstufen 100 bis 10 Prozent mit abfallenden Teilen",
+  "zu_sehen": "Kupfer-Krake sechsmal, Rost, abgefallenes Armteil, offene Luke mit Kern, Rauch und Funken",
+  "farben": "#AAB5B6 #595856 #868887",
+  "text": "nein",
+  "q": "3",
+  "bewertung": "mit Korrektur",
+  "fehler": "Bild 1 und 2 sind fast gleich, der Titan zeigt die Rueckseite mit Luke statt Vorderseite mit gelben Augen und Brustkern, und es gibt halbtransparente Geisterarme.",
+  "fehlerart": [
+   "Ansichten oder Teile unstimmig"
+  ],
+  "originalprompt": "docs/neubau-360/gemini_auftraege/13_REF_BOSS_283_Titan_Teile_fallen_ab.md"
+ },
+ {
+  "pos": 85,
+  "prio": 1,
+  "nr": "295",
+  "datei": "REF_CHAR_295_Figur_Ausruestung_Seite_Stufen.png",
+  "zweck": "Ausruestung in Seitenansicht fuer fuenf Stufen",
+  "zu_sehen": "Blauer Block-Roboter fuenfmal, Rucksack, Helm, Stiefel, Jetpack, Schwebebrett, leere Schilder",
+  "farben": "#9CAAB1 #B98855 #674737",
+  "text": "nein",
+  "q": "4",
+  "bewertung": "mit Korrektur",
+  "fehler": "Stufe 5 hat andere Proportionen und Kopfform als Stufe 1 bis 4, es ist nicht dieselbe Figur mit nur anderer Ausruestung.",
+  "fehlerart": [
+   "Figur oder Stufe uneinheitlich"
+  ],
+  "originalprompt": "docs/neubau-360/gemini_auftraege/25_REF_CHAR_295_Figur_Ausruestung_Seite_Stufen.md"
+ },
+ {
+  "pos": 86,
+  "prio": 1,
+  "nr": "296",
+  "datei": "REF_CHAR_296_Emote_Posen_ohne_Gesichter.png",
+  "zweck": "Acht Emote-Posen ohne Gesicht",
+  "zu_sehen": "Roboter mit leerem Visier, winken, jubeln, sitzen, zeigen, Muskeln, Denken, Verbeugen",
+  "farben": "#9DAAB2 #484549 #D9A866",
+  "text": "nein",
+  "q": "4",
+  "bewertung": "mit Korrektur",
+  "fehler": "Die Tanz-Pose sieht wie eine Kampfhaltung aus und ist an der Silhouette nicht als Tanz lesbar.",
+  "fehlerart": [
+   "Sonstiges"
+  ],
+  "originalprompt": "docs/neubau-360/gemini_auftraege/26_REF_CHAR_296_Emote_Posen_ohne_Gesichter.md"
+ },
+ {
+  "pos": 87,
+  "prio": 2,
+  "nr": "019",
+  "datei": "REF_UI_019_Erste5min_02_Titanfall_EN.png",
+  "zweck": "Erste 5 Minuten 2, Titanfall",
+  "zu_sehen": "Titan faellt, rote Landezone, Warnlicht, Figur rennt, HUD",
+  "farben": "FABC58 2C3858 FDE9A7",
+  "text": "ja: Titan incoming!, LANDING ZONE, HUD-Texte (UI gewollt)",
+  "q": "4",
+  "bewertung": "mit Korrektur",
+  "fehler": "Der Titan ist eine runde Kugel mit Cartoon-Augen und weicht vom Titan in 018 ab.",
+  "fehlerart": [
+   "Figur oder Stufe uneinheitlich"
+  ],
+  "originalprompt": "docs/ui-neubau/GEMINI/zum_kopieren/*speichern_als_REF_UI_019_Erste5min_02_Titanfall_EN.txt (Dateiname enthaelt REF_UI_019_Erste5min_02_Titanfall_EN)"
+ },
+ {
+  "pos": 88,
+  "prio": 2,
+  "nr": "020",
+  "datei": "REF_UI_020_Erste5min_03_ErsterSchnitt_EN.png",
+  "zweck": "Erste 5 Minuten 3, erster Schnitt",
+  "zu_sehen": "zeigt Buch-Fenster mit Reitern, Gegnerliste, Rust Brute, Sterne",
+  "farben": "6BC4ED 2A2959 4D528B",
+  "text": "ja: BOOK, Pets, Enemies, Goals, Scrapling, Rust Brute, Weak point: back core, EPIC TITAN",
+  "q": "3",
+  "bewertung": "Gemini-Fehler",
+  "fehler": "Zeigt das Buch statt des ersten Schnitts; die Szene fehlt.",
+  "fehlerart": [
+   "Sonstiges"
+  ],
+  "originalprompt": "docs/ui-neubau/GEMINI/zum_kopieren/*speichern_als_REF_UI_020_Erste5min_03_ErsterSchnitt_EN.txt (Dateiname enthaelt REF_UI_020_Erste5min_03_ErsterSchnitt_EN)"
+ },
+ {
+  "pos": 89,
+  "prio": 2,
+  "nr": "021",
+  "datei": "REF_UI_021_Erste5min_04_Beute_EN.png",
+  "zweck": "Erste 5 Minuten 4, Beute",
+  "zu_sehen": "Figur im gelben Anzug, abgeschnittenes Titanbein, Muenzen, Schrauben, +160 Anzeige",
+  "farben": "4CB3E6 2C395B A9C655",
+  "text": "ja: $160, Bag 6/42 kg, +$160, Scrap x3, First scrap! (UI gewollt)",
+  "q": "4",
+  "bewertung": "mit Korrektur",
+  "fehler": "Figur im gelben Raumanzug mit Helm sieht anders aus als die Figur in 018.",
+  "fehlerart": [
+   "Sonstiges"
+  ],
+  "originalprompt": "docs/ui-neubau/GEMINI/zum_kopieren/*speichern_als_REF_UI_021_Erste5min_04_Beute_EN.txt (Dateiname enthaelt REF_UI_021_Erste5min_04_Beute_EN)"
+ },
+ {
+  "pos": 90,
+  "prio": 2,
+  "nr": "023",
+  "datei": "REF_UI_023_Erste5min_06_Verkaufen_EN.png",
+  "zweck": "Erste 5 Minuten 6, Verkaufen",
+  "zu_sehen": "Figur auf Plattform, Muenzregen, Verkaufsbude mit Roboter, Zeigehand, SHOP-Knopf",
+  "farben": "55B9EB 47C66C E6F7F9",
+  "text": "ja: $1,410, Bag 0/42 kg, +$1,250, Sold 12 items, SHOP, Sold! Buy your first upgrade!",
+  "q": "4",
+  "bewertung": "mit Korrektur",
+  "fehler": "Figur ist ein fast gesichtsloser Block in orange, zwei leere Knoepfe rechts ohne Symbol.",
+  "fehlerart": [
+   "abgeschnitten, verdeckt, Layout"
+  ],
+  "originalprompt": "docs/ui-neubau/GEMINI/zum_kopieren/*speichern_als_REF_UI_023_Erste5min_06_Verkaufen_EN.txt (Dateiname enthaelt REF_UI_023_Erste5min_06_Verkaufen_EN)"
+ }
+]

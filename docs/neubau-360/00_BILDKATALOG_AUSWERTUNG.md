@@ -2,20 +2,20 @@
 
 ## Methode und Beweisstufe
 - Sieben Sonnet-Agenten sahen je 45 Bilder einzeln an (Nr 1 bis 313, keine Luecke, keine Doppelte, keine Hash-Dublette; Datei `01a_DATEILISTE_musterspiel_313.md`).
-- Ich habe je Gruppe 10 Bilder nachgesehen (70 Bilder, auf Kontaktboegen 2 mal 5, verkleinert): 69 von 70 Aussagen bestaetigt. Abweichung: Nr 311, der Agent meldete eine Mickey-Mouse-Hand, ich sehe nur klassische weisse Zeichentrick-Handschuhe (Eintrag korrigiert, bleibt Hinweis). Ausserdem habe ich die 8 Sound-Blaetter 216 bis 223 von Gemini-Fehler auf unbrauchbar umgestellt (Gemini kann keinen Ton, das Blatt ist reiner Text). Keine Gruppe musste neu gesehen werden (Grenze: mehr als 1 von 10).
+- Ich habe je Gruppe 10 Bilder nachgesehen (70 Bilder, auf Kontaktboegen 2 mal 5, verkleinert): 69 von 70 Aussagen bestaetigt. Abweichung: Nr 311, der Agent meldete eine Mickey-Mouse-Hand, ich sehe nur klassische weisse Zeichentrick-Handschuhe (Eintrag korrigiert, bleibt Hinweis). Ausserdem habe ich die 8 Sound-Blaetter 216 bis 223 von Gemini-Fehler auf unbrauchbar umgestellt (Gemini kann keinen Ton, das Blatt ist reiner Text). Keine Gruppe musste neu gesehen werden (Grenze: mehr als 1 von 10). Zusatz: Die acht Gegner-Modellboegen 271 bis 278 habe ich einzeln am vollen Bild gesehen (die Pakete 01 bis 08 haengen daran): 7 von 8 Agenten-Urteilen bestaetigt; 271 hatte der Agent als fehlerfrei gemeldet, der Zahnrad-Kaefer ist aber kein Kaefer (jetzt mit Korrektur, Beschreibung unten); 278 (zwei fast gleiche Golems) bestaetigt.
 - Beweisstufe: D (Bild gelesen). Auf den verkleinerten Kontaktboegen sind sehr kleine Schriften nicht pruefbar; die Agenten sahen die Bilder in voller Aufloesung.
 
 ## (c) Zahlen
 | Was | Zahl |
 |---|---|
 | Bilder gesamt | 313 |
-| brauchbar | 90 |
-| mit Korrektur | 207 (davon nur wegen Text: 123) |
+| brauchbar | 89 |
+| mit Korrektur | 208 (davon nur wegen Text: 123) |
 | Gemini-Fehler | 8 |
 | unbrauchbar | 8 |
 | Bilder 1 bis 270 mit Text im Bild | 258 von 270 |
 | Bilder 271 bis 313 mit Text im Bild | 0 von 43 |
-| Bilder 271 bis 313: brauchbar / mit Korrektur | 33 / 10 |
+| Bilder 271 bis 313: brauchbar / mit Korrektur | 32 / 11 |
 | Qualitaet 5 / 4 / 3 | 105 / 179 / 29 |
 
 Haeufigste Fehlerarten (ein Bild kann mehrere haben):
@@ -122,6 +122,7 @@ Stufe 1: unbrauchbar und Gemini-Fehler, Stufe 2: fremde Figur oder erkennbarer A
 | 4 | 233 | REF_UI_233_Shop_Eier_EN.png | Sonstiges | Nur das Basic Egg zeigt Wahrscheinlichkeiten (winzig klein), obwohl die Fusszeile sagt, dass sie bei jedem Ei stehen. |
 | 4 | 253 | REF_UI_253_Handel_EN.png | abgeschnitten, verdeckt, Layout | Die Fusszeile Trades are free sitzt direkt am unteren Bildrand und wirkt abgeschnitten. |
 | 4 | 269 | REF_UI_269_Shop_Geraete_EN.png | Sonstiges | Der Ultrawide-Rahmen ist deutlich schmaler als 32:9, und das Fenster passt sich auf den Geraeten kaum an. |
+| 4 | 271 | REF_BOSS_271_Gegner_Wueste_Modellbogen.png | Ansichten oder Teile unstimmig | Zahnrad-Kaefer sieht nicht wie ein Kaefer aus: goldener Nashorn-Golem mit Zahnrad-Schild, Vorder- und Seitenansicht wirken wie zwei Koerper (Fix 01 verlangt EIN Kaefer-Tier mit sechs Beinen; vom Agenten uebersehen, von mir am vollen Bild gesehen). |
 | 4 | 278 | REF_BOSS_278_Gegner_Reaktorkern_Modellbogen.png | Sonstiges | Kern-Waechter und Schmelz-Brocken haben fast dieselbe Silhouette (zwei Golems), der Auftrag verlangt klar verschiedene Umrisse. |
 | 4 | 279 | REF_VFX_279_Gegner_Angriffsauftakt_Nahkampf.png | Sonstiges | Reihe 1 (Schlag von oben) und Reihe 3 (Ausfallschritt) sehen fast gleich aus, und die Warnflaeche steht nur im ersten Bild statt als eigener vierter Schritt. |
 | 4 | 282 | REF_BOSS_282_Titan_Rueckseite_Detail.png | Ansichten oder Teile unstimmig | In der Rueckansicht stehen halbtransparente Geisterarme hinter dem Koerper (Bildfehler). |
@@ -135,7 +136,7 @@ Stufe 1: unbrauchbar und Gemini-Fehler, Stufe 2: fremde Figur oder erkennbarer A
 
 | Auftrag | Bild | Erfuellt | Grund |
 |---|---|---|---|
-| 01 | REF_BOSS_271_Gegner_Wueste_Modellbogen.png | Ja | kein Mangel gefunden |
+| 01 | REF_BOSS_271_Gegner_Wueste_Modellbogen.png | teilweise | Zahnrad-Kaefer sieht nicht wie ein Kaefer aus: goldener Nashorn-Golem mit Zahnrad-Schild, Vorder- und Seitenansicht wirken wie zwei Koerper (Fix 01 verlangt EIN Kaefer-Tier mit sechs Beinen; vom Agenten uebersehen, von mir am vollen Bild gesehen). |
 | 02 | REF_BOSS_272_Gegner_SaeureMoor_Modellbogen.png | Ja | kein Mangel gefunden |
 | 03 | REF_BOSS_273_Gegner_Eisfabrik_Modellbogen.png | Ja | kein Mangel gefunden |
 | 04 | REF_BOSS_274_Gegner_LavaSchmiede_Modellbogen.png | Ja | kein Mangel gefunden |
