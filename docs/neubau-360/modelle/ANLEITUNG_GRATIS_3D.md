@@ -128,3 +128,8 @@ Datei `lava_snail_bot_v2_lava.glb` im Studio importiert und gemessen; Bilder `cl
 | Brueckenskript | `BB_LavaSlug` mit 21 Teilen, Boden Y 0, Box -2,3..2,3 x 0..5,2 x -3,6..3,6, Auge z -3,0; im Spiel gespawnt (22 Kinder), Neon an Augen und `mouth_glow`, Lavateile nicht Neon (M-0654) |
 
 Lehre fuer jede neue Figur: Studio-Import messen, farblose Teile ueber Vertexfarben (Master v2 Regel C) oder Hex-Namen retten, Brueckenskript laufen lassen, im Spiel fotografieren, Testreste entfernen.
+
+## Paket 8, Bedingungen und Upload (23.12.2026)
+- Roblox-Seite `Games with Generative AI` gelesen (Stand 18.12.2026): gilt fuer KI im laufenden Spiel (Moderation, Alterseinstufung, Hinweise). Zu vorab erzeugten Modellen steht dort nichts. Besitz und Nutzungsrechte von `generate_mesh`-Modellen und Claude-Design-Modellen: unbekannt, weil Roblox-Nutzungsbedingungen und Anthropic-Bedingungen ueber die erlaubten Abruf-Adressen nicht lesbar sind (M-0671).
+- Importer-Doku: Schalter `Upload to Roblox` ist standardmaessig AN und legt das Modell als neues Asset in Toolbox und Asset-Manager ab; AUS = nur Test. `Add to Workspace` gibt dem gespeicherten Spiel das Recht, das Asset zu nutzen.
+- Open Cloud: Rechte `asset:read` und `asset:write` sind erteilt, freigegebene Upload-Ordner sind `assets/kenney`, `assets/badges`, `assets/blender/exports` (M-0672). Dateien aus `docs/` darf ich laut Skill nicht selbst verschieben.

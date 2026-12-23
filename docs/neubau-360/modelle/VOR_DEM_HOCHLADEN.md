@@ -56,3 +56,8 @@ Reihenfolge beim Hochladen: alphabetisch (das Skript entscheidet); bereits hochg
 
 ## Hinweis 23.12.2026: Gratis-Weg per Studio (kein FBX-Upload)
 Seit dem Bake-off (`ANLEITUNG_GRATIS_3D.md`) ist `generate_mesh` der Standard fuer neue Gegner. Diese Modelle brauchen keinen FBX-Upload: Studio legt Meshes und Texturen selbst ab. Fuer die 36 Blender-FBX oben bleibt die Upload-Liste als Reserve gueltig; hochgeladen wird weiterhin nur nach dem Satz "Upload jetzt".
+
+## Hochgeladene Assets (Liste, M-0673)
+| Datum | Name | Zweck | Weg |
+|---|---|---|---|
+| 23.12.2026 | (offen) lava_snail_bot_v2_lava | Pilot Lava-Schnecke, 21 MeshParts | Importer mit Haken Upload to Roblox, vom Nutzer ausgefuehrt nach "Upload jetzt"; ID nach dem Import hier eintragen |
