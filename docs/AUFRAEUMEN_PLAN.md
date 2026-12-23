@@ -33,3 +33,15 @@ Sicherheitsnetz: Tag `backup-vor-aufraeumen-2026-12-22` (gepusht), Branch `aufra
 
 ## Ergebnis Hash-Vergleich (22.12.2026)
 Die drei Referenz-Ordner enthalten 1 + 105 + 218 Dateien, aber nur **eine** doppelte Datei (0,4 MB: `ui-neu/referenzen/eingang/01_nutzer_ui_uebersicht.webp` = `ui-referenzen/00_eigene-vorlagen/fensterraster.webp`). Zusammenlegen spart fast nichts und riskiert tote Verweise: **nicht gemacht**. Nichts verschoben, nichts geloescht.
+
+## Stand 23.12.2026: Bestandsaufnahme und erster Schritt
+Messung (tools/datei_inventar.py und Hash-Vergleich): 3.520 Dateien, 903 MB (ohne .git, 454 MB). Groesste Ordner: docs/ui-neubau 711 MB, docs/referenzen 96 MB, assets/asphalt 31 MB, docs/ui-referenzen 25 MB. Doppelte Dateien (SHA1, ab 20 KB): 619 Gruppen, 285 MB, davon 259 MB in docs/ui-neubau/04_ergebnisse.
+
+Erledigt (verschoben, nicht geloescht): 202 Dateien aus docs/ui-neubau/04_ergebnisse/eingang (261 MB), jede byte-identisch in 04_ergebnisse/roh. Ziel: _archiv/2026-12-23/duplikat_eingang/, Liste in _archiv/2026-12-23/INHALT.md. `_archiv/` steht in .gitignore (sonst wuerden 261 MB im Git landen).
+
+Bewusst NICHT bewegt:
+- 04_ergebnisse/roh und musterspiel (201 aktive Referenzen, nicht im Git: einzige Kopie!), blaetter (tools/ui_icons_schneiden.py liest sie), eingang selbst (Ablageordner fuer neue Gemini-Bilder, 1 Datei ohne Kopie).
+- assets/asphalt/ui gegen docs/ui-neubau/05_fertig (19 MB doppelt): gewollte Kopie fuer den Upload.
+- assets/blender/bilderbuch gegen exports (4 MB): vom Sync-Werkzeug gelesen.
+
+Offen: Verweis-Suche fuer unbenutzte Dateien (tools/datei_inventar.py --refs), veraltete Doku, tote tools-Skripte, Zielstruktur docs/ORDNERPLAN.md.
