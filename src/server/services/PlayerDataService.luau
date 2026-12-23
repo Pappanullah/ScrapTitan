@@ -282,7 +282,17 @@ function PlayerDataService.addSeasonXp(player: Player, amount: number): ()
 		return
 	end
 	local session = PlayerDataService.ensureSession(player)
+	local before = SeasonPassConfig.getTierFromXp(session.profile.seasonXp or 0)
 	session.profile.seasonXp = (session.profile.seasonXp or 0) + math.floor(amount)
+	local after = SeasonPassConfig.getTierFromXp(session.profile.seasonXp)
+	-- Stufenaufstieg: der Client zeigt Banner und Konfetti (nur Anzeige, die Belohnung wird im Pass geholt)
+	if after > before then
+		local reward = SeasonPassConfig.REWARDS[after]
+		Remotes.get("SeasonLevelUp"):FireClient(player, {
+			tier = after,
+			reward = if reward then reward.title else "",
+		})
+	end
 end
 
 function PlayerDataService.getRelicBonus(player: Player, perkType: string): number

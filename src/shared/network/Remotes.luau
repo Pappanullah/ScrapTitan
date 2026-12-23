@@ -526,6 +526,7 @@ local REMOTE_NAMES: { string } = {
 	"ServerEventBanner",
 	"StarterPackOffer",
 	"Toast",
+	"SeasonLevelUp",
 	"UnlockSkill",
 	"RespecSkills",
 	"RequestRebirth",

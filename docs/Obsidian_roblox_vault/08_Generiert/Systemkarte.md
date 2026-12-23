@@ -126,6 +126,7 @@ Neu erzeugen: `lune run tools/docs_zahlen_schreiben.luau`. Zahlen: `docs/ZAHLEN.
 - HarbourLifeController (keine Notiz)
 - [[HoverboardController]]
 - LanguageController (keine Notiz)
+- LevelUpController (keine Notiz)
 - [[LightingController]]
 - MagnetFlight (keine Notiz)
 - [[ParkourController]]

@@ -176,6 +176,15 @@ local function _def(
 end
 
 -- ============ PROFIL ============
+_def("season_xp", true, true, function(player, params)
+	local amount = _num(params, "amount", 1, 100000)
+	if not amount then
+		return false, "Zahl fehlt oder ist zu gross"
+	end
+	PlayerDataService.addSeasonXp(player, math.floor(amount))
+	return true, string.format("Saison-XP +%d", math.floor(amount))
+end)
+
 _def("cash_add", true, true, function(player, params)
 	local amount = _num(params, "amount", -1e12, 1e12)
 	if not amount then
