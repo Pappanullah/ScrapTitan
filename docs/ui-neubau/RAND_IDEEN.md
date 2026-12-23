@@ -88,3 +88,19 @@
 60. Kopf-Paket fuer Bosse: zuerst nur der Kopf (Medaille aus Bogen 284), dann der Koerper.
 61. Titan-Teileplan: eine Liste je Titan, welche acht Panzerteile abfallen und in welcher Reihenfolge.
 62. Begleiter-Mutationen (Bild 173) als Farbvarianten ueber Parameter.
+63. Teile-Bibliothek: Augen, Nieten, Zahnraeder, Schrauben, Kronen als eine GLB-Datei, die jedes Paket als Anhang bekommt. Nutzen hoch (weniger Ausgabe je Modell), Aufwand mittel, Risiko klein, Kosten 0. Test: Test: ein Paket mit und ohne Bibliothek, Prozentpunkte vergleichen.
+64. Gegner-Familien aus einem Grundkoerper: 4 Golems = 1 Skelett + 4 Koepfe + Hex-Tabelle. Nutzen hoch, Aufwand mittel, Risiko mittel (Aussehen zu aehnlich), Kosten 0. Test: Dubletten-Zahl per Silhouette (Idee 66).
+65. Silhouetten-Test Referenz gegen Render als Tor vor jedem Studio-Import (IoU-Schwelle). Nutzen hoch, Aufwand klein (silhouette.py existiert), Risiko klein, Kosten 0. Test: IoU an SandSkitter messen.
+66. Varianten (Elite, Mutation, Farbe) als Hex-Tabelle im Spiel statt neues Modell. Nutzen hoch, Aufwand klein, Risiko klein, Kosten 0. Test: eine Mutation per Skript in Studio, Foto.
+67. Kontaktbogen aller 80 Modelle (Render 96 px) mit Dubletten-Erkennung per Zahl. Nutzen mittel, Aufwand klein, Risiko klein, Kosten 0. Test: laeuft nach 10 gelieferten Modellen.
+68. Claude Design als Testlabor fuer Paletten und Silhouetten (kleine Seite ohne Rig, wenige Nachrichten). Nutzen mittel, Aufwand klein, Risiko klein, Kosten 0. Test: Verbrauch gegen Voll-Lauf messen.
+69. Importe in Gruppen zu 5 (ein Studio-Lauf, ein Foto-Lauf, ein Gate). Nutzen mittel, Aufwand klein, Risiko klein, Kosten 0. Test: 5 GLB, Zeit gegen Einzel.
+70. Handy-Messbudget: 20 gemischte Gegner im Spiel messen, daraus neue Dreiecksbudgets je Klasse. Nutzen hoch, Aufwand mittel, Risiko klein, Kosten 0. Test: Paket 5, Stufe B.
+71. Billige Stufen-Modelle (LOD) per Dreiecksreduktion in Blender fuer ferne Gegner. Nutzen mittel, Aufwand mittel, Risiko mittel, Kosten 0. Test: ein Modell auf 600 Dreiecke, Foto auf 60 Studs.
+72. Kinder-Standbild-Test: drei Varianten eines Gegners als Standbild, Kind waehlt. Nutzen mittel, Aufwand klein, Risiko klein (Befragung), Kosten 0. Test: Du fragst ein Kind; ich zaehle.
+73. Zeitfenster-Planung: Gemini, Claude Design, Studio, Messungen auf verschiedene Tageszeiten legen. Nutzen hoch (Limit), Aufwand klein, Risiko klein, Kosten 0. Test: eine Woche Protokoll.
+74. Qualitaets-Tore je Modell: Test 37 gruen, lauf_messen gruen, Silhouette ok, Foto im Spiel (Stufe B). Nutzen hoch, Aufwand klein, Risiko klein, Kosten 0. Test: Tor in release_gate fuer neue GLB pruefen.
+75. Teiletabelle und Hex-Palette je Paket automatisch aus dem Referenzbild ableiten (bild_pruefen.py Farbextrakt). Nutzen hoch, Aufwand mittel, Risiko klein, Kosten 0. Test: an SandSkitter erzeugen und mit dem Ergebnis vergleichen.
+76. Zweiter Weg bei knappem Limit: einfache Gegner aus Blender-Vorlagen mit Farbtabelle, Claude Design nur fuer Bosse. Nutzen mittel, Aufwand mittel, Risiko mittel (Stilbruch), Kosten 0. Test: ein Gegner im Vergleich zu Design-Lauf.
+77. Vor-Lauf-Pruefer: Prompt gegen Liste (kein Widerspruch, Zielgroesse da, Teiletabelle da) vor dem Kopieren. Nutzen mittel, Aufwand klein, Risiko klein, Kosten 0. Test: vollstaendigkeit.py um Widerspruchsregeln erweitern.
+78. Referenz-Ruecklauf: gelieferte Renders als Nachbesserung-Bild fuer den naechsten Gemini-Auftrag nutzen. Nutzen niedrig, Aufwand klein, Risiko klein, Kosten 0. Test: nur wenn Gemini wieder Text malt.
