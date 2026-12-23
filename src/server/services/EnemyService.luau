@@ -556,7 +556,7 @@ end
 local function _pose(e: Enemy, now: number): ()
 	local total = math.max(0.1, e.def.windup)
 	local progress = 1 - math.max(0, e.stateUntil - now) / total
-	e.root.CFrame = e.root.CFrame * AttackFx.windupOffset(progress, now)
+	e.root.CFrame = e.root.CFrame * AttackFx.windupOffset(progress, now, e.def.behavior)
 end
 
 local function _impact(e: Enemy, at: Vector3, radius: number): ()

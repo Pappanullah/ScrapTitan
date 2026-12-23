@@ -146,9 +146,29 @@ function AttackFx.projectile(
 	end)
 end
 
--- Koerper-Auftakt: 0..1 Fortschritt -> Versatz (duckt sich, lehnt zurueck, zittert); danach kurzer Schlag nach vorn
-function AttackFx.windupOffset(progress: number, now: number): CFrame
+-- Koerper-Auftakt: 0..1 Fortschritt -> Versatz; je Typ eine eigene Pose (M-0552):
+-- Springer geht tief in die Hocke, Bluete pumpt sich auf, Charger scharrt mit gesenktem Kopf,
+-- Heiler hebt sich mit zurueckgelehntem Oberkoerper (Arme hoch). Alle anderen: duecken, zurueck, zittern.
+function AttackFx.windupOffset(progress: number, now: number, kind: string?): CFrame
 	local p = math.clamp(progress, 0, 1)
+	if kind == "jumper" then
+		-- Hocke: tief runter, Oberkoerper leicht nach vorn, nur ein feines Zittern
+		local shake = 0.08 * p
+		return CFrame.new(math.sin(now * 40) * shake, -1.6 * p * p, 0)
+			* CFrame.Angles(0.22 * p, 0, 0)
+	elseif kind == "bloom" then
+		-- Aufblaehen: steigt an und pumpt immer schneller auf und ab
+		local pump = math.abs(math.sin(now * (6 + 10 * p))) * 0.55 * p
+		return CFrame.new(0, 0.5 * p + pump, 0)
+	elseif kind == "charger" then
+		-- Scharren: Kopf gesenkt, stampft im Takt, rueckt einen Schritt zurueck
+		local stamp = math.abs(math.sin(now * 12)) * 0.45 * p
+		return CFrame.new(0, -0.3 * p + stamp, 0.7 * p) * CFrame.Angles(0.32 * p, 0, 0)
+	elseif kind == "mender" then
+		-- Arme hoch: hebt sich, lehnt nach hinten, schwingt langsam hin und her
+		return CFrame.new(math.sin(now * 5) * 0.25 * p, 0.9 * p, 0)
+			* CFrame.Angles(-0.4 * p, 0, math.sin(now * 5) * 0.08 * p)
+	end
 	local crouch = -0.9 * p * p
 	local pitch = -0.28 * p
 	local shake = 0.35 * p
