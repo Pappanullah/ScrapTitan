@@ -141,6 +141,7 @@ function BossBarController.init(): ()
 			local wantSign = if found then found.Name else nil
 			if wantSign ~= hiddenFor then
 				if hiddenSign and hiddenSign.Parent then
+					hiddenSign:SetAttribute("HudHidden", nil)
 					hiddenSign.Enabled = true
 				end
 				hiddenSign = nil
@@ -150,6 +151,7 @@ function BossBarController.init(): ()
 					local part = arena and arena:FindFirstChild("BossSign")
 					local gui3d = part and part:FindFirstChildOfClass("BillboardGui")
 					if gui3d then
+						gui3d:SetAttribute("HudHidden", true)
 						gui3d.Enabled = false
 						hiddenSign = gui3d
 					end

@@ -142,6 +142,13 @@ local function _step(): ()
 	local width = camera.ViewportSize.X
 	local visible: { { sign: BillboardGui, rect: Rect, distance: number } } = {}
 	for sign in _signs do
+		-- Die Bossleiste zeigt den Namen schon: dieses Schild bleibt aus (Attribut HudHidden)
+		if sign:GetAttribute("HudHidden") == true then
+			if sign.Enabled then
+				sign.Enabled = false
+			end
+			continue
+		end
 		_fit(sign, camera)
 		local rect, distance = _screenRect(camera, sign)
 		if rect then

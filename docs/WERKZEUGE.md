@@ -116,3 +116,15 @@ Quelle: https://create.roblox.com/docs/production/publishing/kids-and-select
 - https://devforum.roblox.com/t/full-release-ui-styling-is-officially-released/4275082
 - https://developers.figma.com/docs/figma-mcp-server/rate-limits-access/
 - https://create.roblox.com/docs/production/publishing/kids-and-select
+
+## Neu am 23.12.2026 (Teil 3)
+| Name | Art | Zweck | Beweis |
+|---|---|---|---|
+| bild-katalog | Skill | Referenzbilder einzeln katalogisieren | einmal benutzt: 201 Zeilen im Bildkatalog |
+| aufraeumen | Skill | Inventar, Hash, _archiv, Gate | einmal benutzt: 202 Dateien verschoben, Gate gruen |
+| vorher-nachher-foto | Skill | feste Fotos PC/Handy | nur geschrieben; Kamera-Schleife-Regel aus echtem Fehler |
+| angriff-bauen | Skill | Vorlage Gegner/Boss-Angriffe | benutzt: Nahkampf und Spucker, im Spiel gemessen |
+| wow-erster-blick | Skill | erste 60 Sekunden | nur geschrieben |
+| pruefer-rollen | Skill | elf Rollen | nur geschrieben |
+| opus-berater | Skill + Agent berater | Opus-Rat, max 3 je Paket | einmal benutzt: fand 3 echte Fehler |
+| datei_inventar.py | Werkzeug | Groesse, Hash, Verweise | einmal benutzt (Aufraeum-Inventar) |
