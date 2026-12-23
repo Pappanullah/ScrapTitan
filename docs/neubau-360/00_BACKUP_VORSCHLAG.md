@@ -9,3 +9,6 @@ Stand 23.12.2026. Die Bilder liegen NUR in `docs\ui-neubau\04_ergebnisse\roh\mus
 4. Erkennbar, dass es klappt: die ZIP-Datei ist etwa 60 bis 70 MB gross und laesst sich oeffnen.
 
 Ich fuehre das nicht aus. Sag `Backup gemacht` oder `Backup Ja`, wenn ich es per Skript auf ein Laufwerk Deiner Wahl legen soll.
+
+## Erledigt am 23.12.2026
+Sicherung gemacht (mit Ja des Nutzers): `G:\Meine Ablage\ScrapTitan_Backup\musterspiel_2026-12-23.zip` (Google-Drive-Laufwerk G:, 70.937 KB, 270 Dateien, Pruefsumme gleich, ZIP-Test ohne Fehler).

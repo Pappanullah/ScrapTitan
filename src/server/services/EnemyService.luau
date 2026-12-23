@@ -64,6 +64,11 @@ type Enemy = {
 	hitRadius: number,
 	dmgMult: number,
 	marks: { Vector3 }?,
+	fx: string?,
+	combo: number?,
+	castKind: string?,
+	nextWaveAt: number?,
+	nextRallyAt: number?,
 }
 
 type CarriedItemLike = {
@@ -573,8 +578,87 @@ end
 -- Verhalten
 -- ---------------------------------------------------------------------------
 
+-- Gegner mit drei Nahkampf-Angriffen (Hieb, Bodenschlag, Ausfallschritt)
 local function _heavy(def: Def): boolean
-	return def.behavior == "chaser" or def.behavior == "tank"
+	local b = def.behavior
+	return b == "chaser" or b == "tank" or b == "lurker" or b == "thief" or b == "swarm"
+end
+
+-- Kleine Gegner schlagen einen kleineren Kreis; Warnkreis und Trefferflaeche nutzen denselben Wert
+local function _slamRadius(def: Def): number
+	if def.behavior == "swarm" or def.behavior == "thief" then
+		return 6.5
+	end
+	return 8
+end
+
+-- Flaechenangriff (alle Spieler im Kreis werden getroffen): ein oder mehrere Kreise, Auftakt am Koerper,
+-- danach Einschlag (Ring) oder Geschoss im Bogen. Warnkreis = Trefferflaeche.
+local function _startArea(
+	e: Enemy,
+	centers: { Vector3 },
+	radius: number,
+	windup: number,
+	mult: number,
+	projectile: boolean,
+	now: number
+): ()
+	e.mark = centers[1]
+	e.marks = centers
+	e.hitRadius = radius
+	e.dmgMult = mult
+	e.fx = if projectile then "proj" else "burst"
+	e.state = "area"
+	e.stateUntil = now + windup
+	e.ring = _ring(centers[1], radius, windup)
+	for i = 2, #centers do
+		_ring(centers[i], radius, windup)
+	end
+	if projectile then
+		local fire = windup * 0.5
+		local color = e.def.accent
+		task.delay(fire, function()
+			if e.dead or e.state ~= "area" then
+				return
+			end
+			for _, spot in centers do
+				AttackFx.projectile(
+					e.pos + Vector3.new(0, 2.6, 0),
+					spot,
+					windup - fire,
+					color,
+					radius,
+					GROUND_Y
+				)
+			end
+		end)
+	end
+end
+
+local function _areaStep(e: Enemy, near: Near, now: number): ()
+	_place(e, e.pos, near.root.Position)
+	_pose(e, now)
+	if now < e.stateUntil then
+		return
+	end
+	_clearRing(e)
+	local spots = e.marks or { e.mark or e.pos }
+	if e.fx ~= "proj" then
+		for _, spot in spots do
+			_impact(e, spot, e.hitRadius)
+		end
+	end
+	for _, other in _livePlayers() do
+		for _, spot in spots do
+			if (_flat(other.root.Position) - _flat(spot)).Magnitude <= e.hitRadius then
+				_hurt(other, e.def.damage * e.dmgMult, now)
+				break
+			end
+		end
+	end
+	e.marks = nil
+	e.state = "recover"
+	e.stateUntil = now + 1.0
 end
 
 local function _meleeStep(e: Enemy, near: Near, distance: number, now: number, dt: number): ()
@@ -585,9 +669,9 @@ local function _meleeStep(e: Enemy, near: Near, distance: number, now: number, d
 		if now >= e.stateUntil then
 			_clearRing(e)
 			_place(e, e.pos, near.root.Position)
-			_impact(e, e.pos, 8)
+			_impact(e, e.pos, _slamRadius(def))
 			for _, other in _livePlayers() do
-				if (_flat(other.root.Position) - _flat(e.pos)).Magnitude <= 8 then
+				if (_flat(other.root.Position) - _flat(e.pos)).Magnitude <= _slamRadius(def) then
 					_hurt(other, def.damage * 1.2, now)
 				end
 			end
@@ -680,7 +764,7 @@ local function _meleeStep(e: Enemy, near: Near, distance: number, now: number, d
 		e.moveCount += 1
 		e.state = "slam"
 		e.stateUntil = now + math.max(0.9, def.windup)
-		e.ring = _ring(e.pos, 8, math.max(0.9, def.windup))
+		e.ring = _ring(e.pos, _slamRadius(def), math.max(0.9, def.windup))
 	elseif distance <= def.range then
 		e.moveCount += 1
 		e.state = "swing"
@@ -693,6 +777,10 @@ end
 
 local function _chargerStep(e: Enemy, near: Near, distance: number, now: number, dt: number): ()
 	local def = e.def
+	if e.state == "area" then
+		_areaStep(e, near, now)
+		return
+	end
 	if e.state == "windup" then
 		_place(e, e.pos, e.pos + (e.dir or Vector3.zAxis))
 		_pose(e, now)
@@ -711,8 +799,20 @@ local function _chargerStep(e: Enemy, near: Near, distance: number, now: number,
 		end
 		if now >= e.stateUntil then
 			_impact(e, e.pos, 5)
-			e.state = "recover"
-			e.stateUntil = now + 1.6
+			local left = (e.combo or 0) - 1
+			if left > 0 and distance < 34 and distance > 0.5 then
+				-- Doppelansturm: zweiter Anlauf, neu auf den Spieler gezielt, kuerzerer Auftakt
+				e.combo = left
+				local dir2 = _flat(near.root.Position - e.pos).Unit
+				e.dir = dir2
+				e.state = "windup"
+				e.stateUntil = now + def.windup * 0.7
+				e.ring = _line(e.pos, dir2, 28, 9, def.windup * 0.7)
+			else
+				e.combo = nil
+				e.state = "recover"
+				e.stateUntil = now + 1.6
+			end
 		end
 		return
 	end
@@ -723,8 +823,17 @@ local function _chargerStep(e: Enemy, near: Near, distance: number, now: number,
 		return
 	end
 	if distance < 34 and distance > 0.5 and now >= e.nextAttackAt then
+		local pick = e.moveCount % 3
+		e.moveCount += 1
+		if pick == 2 and distance <= 14 then
+			-- Kreisel: dreht sich um die eigene Achse, trifft jeden im Kreis
+			_startArea(e, { e.pos }, 7, def.windup, 1.1, false, now)
+			e.nextAttackAt = now + 3.4
+			return
+		end
 		local dir = _flat(near.root.Position - e.pos).Unit
 		e.dir = dir
+		e.combo = if pick == 1 then 2 else nil
 		e.state = "windup"
 		e.stateUntil = now + def.windup
 		e.nextAttackAt = now + 3.2
@@ -755,9 +864,11 @@ local function _jumperStep(e: Enemy, near: Near, distance: number, now: number, 
 		local pos = Vector3.new(flat.X, GROUND_Y + ROOT_LIFT + math.sin(t * math.pi) * 9, flat.Z)
 		_place(e, pos, to)
 		if t >= 1 then
-			_impact(e, to, def.range)
-			if (_flat(near.root.Position) - _flat(to)).Magnitude <= def.range then
-				_hurt(near, def.damage, now)
+			_impact(e, to, e.hitRadius)
+			for _, other in _livePlayers() do
+				if (_flat(other.root.Position) - _flat(to)).Magnitude <= e.hitRadius then
+					_hurt(other, def.damage * e.dmgMult, now)
+				end
 			end
 			e.state = "recover"
 			e.stateUntil = now + 1.4
@@ -771,11 +882,17 @@ local function _jumperStep(e: Enemy, near: Near, distance: number, now: number, 
 		return
 	end
 	if distance > 6 and distance < 32 and now >= e.nextAttackAt then
+		-- jeder zweite Sprung ist eine Wuchtlandung: groesserer Kreis, mehr Schaden, laengerer Auftakt
+		local big = e.moveCount % 2 == 1
+		e.moveCount += 1
+		local windup = if big then def.windup + 0.4 else def.windup
+		e.hitRadius = if big then def.range * 1.7 else def.range
+		e.dmgMult = if big then 1.3 else 1
 		e.mark = _clampToIsland(e, _groundPos(def, near.root.Position))
 		e.state = "windup"
-		e.stateUntil = now + def.windup
+		e.stateUntil = now + windup
 		e.nextAttackAt = now + 3
-		e.ring = _ring(e.mark, def.range, def.windup)
+		e.ring = _ring(e.mark, e.hitRadius, windup)
 	elseif distance <= 6 then
 		_meleeStep(e, near, distance, now, dt)
 	else
@@ -868,19 +985,8 @@ end
 
 local function _bloomStep(e: Enemy, near: Near, _distance: number, now: number, _dt: number): ()
 	local def = e.def
-	if e.state == "windup" then
-		_place(e, e.pos)
-		_pose(e, now)
-		if now >= e.stateUntil then
-			_place(e, e.pos)
-			_clearRing(e)
-			_impact(e, e.pos, def.range)
-			if (_flat(near.root.Position) - _flat(e.pos)).Magnitude <= def.range then
-				_hurt(near, def.damage, now)
-			end
-			e.state = "recover"
-			e.stateUntil = now + 1.2
-		end
+	if e.state == "area" then
+		_areaStep(e, near, now)
 		return
 	end
 	if e.state == "recover" then
@@ -890,10 +996,31 @@ local function _bloomStep(e: Enemy, near: Near, _distance: number, now: number, 
 		return
 	end
 	if now >= e.nextAttackAt then
-		e.state = "windup"
-		e.stateUntil = now + def.windup
+		local pick = e.moveCount % 3
+		e.moveCount += 1
 		e.nextAttackAt = now + 4.2
-		e.ring = _ring(e.pos, def.range, def.windup)
+		local ground = Vector3.new(near.root.Position.X, e.pos.Y, near.root.Position.Z)
+		if pick == 1 and AttackFx.canSpend(3) then
+			-- Sporensalve: drei Kugeln fliegen im Bogen zum Spieler, eng gestreut
+			local away = _flat(near.root.Position - e.pos)
+			local side = if away.Magnitude > 0.1
+				then away.Unit:Cross(Vector3.yAxis)
+				else Vector3.xAxis
+			_startArea(
+				e,
+				{ ground, ground + side * 6.5, ground - side * 6.5 },
+				4.2,
+				def.windup + 0.2,
+				1,
+				true,
+				now
+			)
+		elseif pick == 2 then
+			-- Riesenblute: laengerer Auftakt, grosser Kreis, mehr Schaden
+			_startArea(e, { e.pos }, def.range * 1.6, def.windup + 0.5, 1.3, false, now)
+		else
+			_startArea(e, { e.pos }, def.range, def.windup, 1, false, now)
+		end
 	end
 end
 
@@ -946,48 +1073,125 @@ local function _fleeStep(e: Enemy, near: Near?, now: number, dt: number): ()
 	end
 end
 
+local function _healBeam(e: Enemy, target: Enemy): ()
+	local mid = (e.pos + target.pos) / 2
+	local beam = Instance.new("Part")
+	beam.Name = "HealBeam"
+	beam.Size = Vector3.new(0.6, 0.6, (target.pos - e.pos).Magnitude)
+	beam.CFrame = CFrame.lookAt(mid, target.pos)
+	beam.Color = e.def.accent
+	beam.Material = Enum.Material.Neon
+	beam.Anchored = true
+	beam.CanCollide = false
+	beam.CanQuery = false
+	beam.CanTouch = false
+	beam.CastShadow = false
+	beam:SetAttribute("KeepColor", true)
+	beam.Parent = Workspace
+	Debris:AddItem(beam, 0.4)
+end
+
+local function _heal(target: Enemy, fraction: number): ()
+	target.hp = math.min(target.maxHp, target.hp + target.maxHp * fraction)
+	target.fill.Size = UDim2.fromScale(target.hp / target.maxHp, 1)
+end
+
+local function _isAlly(e: Enemy, other: Enemy): boolean
+	return other ~= e and not other.dead and other.center == e.center
+end
+
+-- Heiler haben keinen Schaden, aber drei eigene Zuege, alle mit Auftakt am Koerper (Zustand "cast"):
+-- Heilstrahl auf den am staerksten verletzten Nachbarn, Reparaturwelle fuer alle in der Naehe,
+-- Aufputsch-Ruf (Verbuendete greifen sofort an). So lohnt es sich, den Heiler zuerst zu schneiden.
+local function _menderCast(e: Enemy, now: number): ()
+	local kind = e.castKind
+	e.castKind = nil
+	e.state = "chase"
+	if kind == "wave" then
+		AttackFx.burst(e.pos, 22, e.def.accent, GROUND_Y)
+		for _, other in _enemies do
+			if _isAlly(e, other) and (_flat(other.pos) - _flat(e.pos)).Magnitude <= 22 then
+				_heal(other, 0.2)
+			end
+		end
+	elseif kind == "rally" then
+		AttackFx.burst(e.pos, 16, Color3.fromRGB(255, 200, 70), GROUND_Y)
+		for _, other in _enemies do
+			if _isAlly(e, other) and (_flat(other.pos) - _flat(e.pos)).Magnitude <= 30 then
+				other.nextAttackAt = math.min(other.nextAttackAt, now + 0.3)
+			end
+		end
+	else
+		local wounded: Enemy? = nil
+		local worst = 1.0
+		for _, other in _enemies do
+			if _isAlly(e, other) and (_flat(other.pos) - _flat(e.pos)).Magnitude <= e.def.range then
+				local ratio = other.hp / other.maxHp
+				if ratio < worst then
+					wounded, worst = other, ratio
+				end
+			end
+		end
+		if wounded then
+			_heal(wounded, 0.3)
+			_healBeam(e, wounded)
+		end
+	end
+end
+
 local function _menderStep(e: Enemy, list: { Near }, now: number, dt: number): ()
 	local near = _nearest(list, e.pos, 14)
+	if e.state == "cast" then
+		_place(e, e.pos)
+		_pose(e, now)
+		if now >= e.stateUntil then
+			_menderCast(e, now)
+		end
+		return
+	end
 	if near then
 		_moveToward(e, e.pos - _flat(near.root.Position - e.pos), e.def.speed, dt)
 	end
-	local wounded: Enemy? = nil
-	local bestDistance = e.def.range
+	local woundedCount = 0
+	local anyWounded = false
 	local nearestAlly: Enemy? = nil
 	local allyDistance = math.huge
+	local allyCount = 0
 	for _, other in _enemies do
-		if other ~= e and not other.dead and other.center == e.center then
+		if _isAlly(e, other) then
 			local d = (_flat(other.pos) - _flat(e.pos)).Magnitude
 			if d < allyDistance then
 				nearestAlly, allyDistance = other, d
 			end
-			if other.hp < other.maxHp and d < bestDistance then
-				wounded, bestDistance = other, d
+			if d <= 30 then
+				allyCount += 1
+			end
+			if other.hp < other.maxHp and d <= e.def.range then
+				anyWounded = true
+				if d <= 22 then
+					woundedCount += 1
+				end
 			end
 		end
 	end
 	if not near and nearestAlly and allyDistance > 9 then
 		_moveToward(e, nearestAlly.pos, e.def.speed, dt)
 	end
-	if wounded and now >= e.nextHealAt then
+	local kind: string? = nil
+	if woundedCount >= 2 and now >= (e.nextWaveAt or 0) then
+		kind = "wave"
+		e.nextWaveAt = now + 9
+	elseif near and allyCount >= 2 and now >= (e.nextRallyAt or 0) then
+		kind = "rally"
+		e.nextRallyAt = now + 11
+	elseif anyWounded and now >= e.nextHealAt then
+		kind = "beam"
+	end
+	if kind then
 		e.nextHealAt = now + 3
-		wounded.hp = math.min(wounded.maxHp, wounded.hp + wounded.maxHp * 0.3)
-		wounded.fill.Size = UDim2.fromScale(wounded.hp / wounded.maxHp, 1)
-		local mid = (e.pos + wounded.pos) / 2
-		local beam = Instance.new("Part")
-		beam.Name = "HealBeam"
-		beam.Size = Vector3.new(0.6, 0.6, (wounded.pos - e.pos).Magnitude)
-		beam.CFrame = CFrame.lookAt(mid, wounded.pos)
-		beam.Color = e.def.accent
-		beam.Material = Enum.Material.Neon
-		beam.Anchored = true
-		beam.CanCollide = false
-		beam.CanQuery = false
-		beam.CanTouch = false
-		beam.CastShadow = false
-		beam:SetAttribute("KeepColor", true)
-		beam.Parent = Workspace
-		Debris:AddItem(beam, 0.4)
+		e.castKind = kind
+		e.state = "cast"
+		e.stateUntil = now + math.max(0.6, e.def.windup * 0.7)
 	end
 end
 
@@ -1021,6 +1225,7 @@ local function _stepEnemy(e: Enemy, list: { Near }, now: number, dt: number): ()
 			or e.state == "slam"
 			or e.state == "lungeup"
 			or e.state == "lunge"
+			or e.state == "area"
 		then
 			_clearRing(e)
 			e.state = "chase"
