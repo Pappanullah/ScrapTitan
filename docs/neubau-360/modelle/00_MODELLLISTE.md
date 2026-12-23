@@ -57,6 +57,8 @@ Status: `BB` = es gibt schon ein Blender-Modell (BB_*.fbx) aus der Bilderbuch-Ru
 | B12 | Boss_SlagHeart | BB | 5000 | Idle, 3 Angriffe, Phasenwechsel, Tod, Bruellen | 3 |
 
 ## D. Gegner (EnemyConfig)
+Entscheidungen je Gegner (Referenz, Aenderung, Zielaussehen, Ansatzpose): `ENTSCHEIDUNGEN_GEGNER.md`. Modellboegen 271 bis 278 liegen vor (Etappe B, 23.12.2026).
+
 | Nr | Gegner | BB | Ziel | Angriffe | Prio |
 |---|---|---|---|---|---|
 | G01 | SandSkitter | BB | 2500 | 3 mit Auftakt | 3 |

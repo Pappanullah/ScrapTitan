@@ -24,3 +24,17 @@
 10. Speicher-Waechter: Szenenbilder (Ladebildschirme, Hintergruende) entladen, wenn das Fenster lange zu ist.
 
 - Geldsenke fuer Reiche (21.12.): nach der letzten Shop-Stufe unendliche „Prestige-Stufen“ mit steigendem Preis, nur Anzeige im Shop, Wirkung ueber vorhandene Felder (Entwurf, braucht Balance-Rechnung).
+
+## Runde 23.12.2026 (Etappe B, Gegner-Welt): zwoelf neue Ideen
+1. Gegner-Tagesakte: jeden Tag ein Gegnertyp im Sammelbuch hervorgehoben; erster Sieg fuellt die Karte (aus Bild 308, selbst gezeichnet).
+2. Schwaeche-entdeckt-Moment: beim ersten Treffer auf die echte Schwachstelle kurzes Aufleuchten und ein gezeichnetes Symbol, keine Zahl.
+3. Spotter-Abzeichen: wer alle 40 Gegnertypen mindestens einmal gesehen hat, bekommt einen Rahmen um das Boss-Portraet.
+4. Warnflaechen mit Muster (Streifen, Punkte) schaltbar, auch fuer Spieler ohne Farbschwaeche (Bild 304).
+5. Gegnerleisten-Farbe je Typ; im Optionsfenster eine Typ-Legende aus gezeichneten Marken.
+6. Hoer-Ersatz: jedes Angriffs-Geraeusch bekommt ein Blitzsymbol am Rand in Richtung des Gegners (fuer Spieler mit Stummschaltung).
+7. Gegner-Fairness-Tabelle als automatischer Test: Auftakt unter 0,6 s oder Trefferflaeche groesser als Warnflaeche schlaegt Alarm.
+8. Handy-Sparmodus automatisch: unter 30 Bildern pro Sekunde werden Rauch, Brocken und Funken still reduziert (nur aus vorhandenen Attributen).
+9. Boss-Medaille als Rahmen um die Bossleiste (Bild 284 nur als Idee, selbst gezeichnet).
+10. Gegner-Formationen: Heiler stehen hinter Tanks, Spucker im Halbkreis; Aufstellung aus Bild 307.
+11. Beute-Teile je Gegnertyp sichtbar (Beutel-Anzeige zeigt das Teil statt nur Zahlen).
+12. Todes-Animation je Typ: Schwarm platzt zu Kugeln, Bluete welkt, Lauerer versinkt (Bild 303).

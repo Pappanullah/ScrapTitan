@@ -1,6 +1,6 @@
 # Auftrag 30: REF_UI_300_Level_Up_Zeremonie_Figur.png
 
-Prioritaet 7 (1 = zuerst). Zweck: Level-Up-Zeremonie mit Figur in Lichtsaeule und Funkenring (M-0535).
+Prioritaet 2 (1 = zuerst). Zweck: Level-Up-Zeremonie mit Figur in Lichtsaeule und Funkenring (M-0535).
 
 Speichere das Ergebnis unter dem Namen `REF_UI_300_Level_Up_Zeremonie_Figur.png` in `docs/ui-neubau/04_ergebnisse/roh/musterspiel` (oder lege es in den Eingang-Ordner und sag mir Bescheid).
 

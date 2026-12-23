@@ -1,5 +1,7 @@
 # Auftrag 09: REF_VFX_279_Gegner_Angriffsauftakt_Nahkampf.png
 
+**Stand: ERLEDIGT am 23.12.2026** (Bild liegt in musterspiel und ist in `00_BILDKATALOG.md` erfasst). Fehler gefunden, Nachbesserung bereit: `nachbesserung/09_Warnflaeche_Reihe1.md`.
+
 Prioritaet 1 (1 = zuerst). Zweck: Storyboard der drei Nahkampf-Angriffe (Schlag, Bodenschlag, Ausfallschritt) fuer die Telegraph-Gestaltung.
 
 Speichere das Ergebnis unter dem Namen `REF_VFX_279_Gegner_Angriffsauftakt_Nahkampf.png` in `docs/ui-neubau/04_ergebnisse/roh/musterspiel` (oder lege es in den Eingang-Ordner und sag mir Bescheid).

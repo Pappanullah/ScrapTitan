@@ -1,5 +1,7 @@
 # Auftrag 04: REF_BOSS_274_Gegner_LavaSchmiede_Modellbogen.png
 
+**Stand: ERLEDIGT am 23.12.2026** (Bild liegt in musterspiel und ist in `00_BILDKATALOG.md` erfasst).
+
 Prioritaet 1 (1 = zuerst). Zweck: Modellbogen fuer die Gegner der Zone Lava-Schmiede: Vorlage fuer Blender-Modelle und die Gegnerleisten-Farbe.
 
 Speichere das Ergebnis unter dem Namen `REF_BOSS_274_Gegner_LavaSchmiede_Modellbogen.png` in `docs/ui-neubau/04_ergebnisse/roh/musterspiel` (oder lege es in den Eingang-Ordner und sag mir Bescheid).

@@ -1,6 +1,6 @@
 # Gemini-Auftraege: so arbeitest Du sie ab
 
-30 Auftraege, je ein Bild, Reihenfolge = Dateinummer (Wirkung zuerst). Nichts davon fuehre ich selbst aus (kein Konto, kein Zugriff).
+43 Auftraege, je ein Bild; 15 sind erledigt (01 bis 15). Reihenfolge der offenen: siehe `LUECKENMATRIX.md` (erst Prio, dann Nummer). Nachbesserungen (Fix-Texte) liegen in `nachbesserung/`. Nichts davon fuehre ich selbst aus (kein Konto, kein Zugriff).
 
 ## So geht es (5 Schritte)
 1. Oeffne Gemini im Browser und starte einen neuen Chat.
@@ -10,7 +10,7 @@
 5. Mach mit Datei 02, 03, ... weiter. Erkennbar, dass es klappt: der Dateiname steht im Ordner. Sag mir danach nur: `Neue Bilder`, dann katalogisiere ich sie.
 
 ## Wie viele pro Sitzung?
-Ich kenne Dein Gemini-Limit nicht genau und rate nicht. Aus Deinen Angaben: Das 5-Stunden-Fenster lief um 14:18 ab, das Wochenlimit war bei etwa 25 Prozent und setzt sich am 26.12.2026 zurueck. Starte mit den ersten 8 Auftraegen (Gegner-Boegen, Prio 1), schau danach auf die Limit-Anzeige und sag mir, wie weit sie gesprungen ist; dann sage ich Dir, wie viele Du je Sitzung schaffst.
+Ich kenne Dein Gemini-Limit nicht genau und rate nicht. Aus Deinen Angaben: Das 5-Stunden-Fenster lief um 14:18 ab, das Wochenlimit war bei etwa 25 Prozent und setzt sich am 26.12.2026 zurueck. Die 15 ersten Auftraege hast Du schon gemacht. Sag mir, um wie viele Prozent die Limit-Anzeige dabei gesprungen ist; dann rechne ich Dir aus, wie viele Bilder je Sitzung gehen, und sortiere die offenen neu.
 
 ## Regeln
 - Kein Text im Bild verlangen: genau dort passieren die meisten Gemini-Fehler.

@@ -1,5 +1,7 @@
 # Auftrag 15: REF_BOSS_285_Boss_Auftritt_Storyboard.png
 
+**Stand: ERLEDIGT am 23.12.2026** (Bild liegt in musterspiel und ist in `00_BILDKATALOG.md` erfasst).
+
 Prioritaet 2 (1 = zuerst). Zweck: Auftrittsszene eines Bosses (Boden bricht, Boss steigt auf, Gebruell, Leiste erscheint).
 
 Speichere das Ergebnis unter dem Namen `REF_BOSS_285_Boss_Auftritt_Storyboard.png` in `docs/ui-neubau/04_ergebnisse/roh/musterspiel` (oder lege es in den Eingang-Ordner und sag mir Bescheid).

@@ -12,3 +12,6 @@ Ich fuehre das nicht aus. Sag `Backup gemacht` oder `Backup Ja`, wenn ich es per
 
 ## Erledigt am 23.12.2026
 Sicherung gemacht (mit Ja des Nutzers): `G:\Meine Ablage\ScrapTitan_Backup\musterspiel_2026-12-23.zip` (Google-Drive-Laufwerk G:, 70.937 KB, 270 Dateien, Pruefsumme gleich, ZIP-Test ohne Fehler).
+
+## Zweite Sicherung am 23.12.2026 (nach Etappe B)
+Zusaetzlich neben die erste gelegt (die erste bleibt unveraendert): `G:\Meine Ablage\ScrapTitan_Backup\musterspiel_2026-12-23_285Bilder.zip` (66.489 KB, 285 Dateien, SHA1 der Kopie gleich der Quelle, ZIP-Test ohne Fehler).

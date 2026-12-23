@@ -1,7 +1,7 @@
 """Erzeugt docs/neubau-360/GESAMTSAMMLUNG.md, LUECKENMATRIX.md und gemini_auftraege/*.md
 aus dem Bildkatalog (00_BILDKATALOG.md) und den Dateien in roh/musterspiel.
 Aufruf: python3 -X utf8 tools/gesamtsammlung.py   (liest nur, schreibt nur unter docs/neubau-360)"""
-import os, re, collections
+import os, re, collections, hashlib
 
 ROOT = "docs/neubau-360"
 SRC = "docs/ui-neubau/04_ergebnisse/roh/musterspiel"
@@ -23,9 +23,9 @@ AREAS = [
     ("Beutel", "Beute, Beutel, Verkaufen, Geld", {"ITEM": R(179, 182) | {185, 188}, "UI": R(21, 24), "VFX": {99, 196, 207, 208}}),
     ("Shop", "Shop, Boosts, Eier, Style", {"UI": R(231, 235) | {247, 269}, "ITEM": {174, 186, 187}}),
     ("Upgrades", "Werkstatt, Upgrades, Talente", {"UI": {25, 238, 239}, "VFX": {160}}),
-    ("Titan", "Titan", {"BOSS": R(71, 94) | R(102, 105), "UI": {95, 108, 109}}),
-    ("Boss", "Bosse", {"BOSS": R(111, 146), "UI": R(147, 149), "VFX": {211, 212}}),
-    ("Gegner", "Gegner", {"UI": {106}}),
+    ("Titan", "Titan", {"BOSS": R(71, 94) | R(102, 105) | {282, 283}, "UI": {95, 108, 109}}),
+    ("Boss", "Bosse", {"BOSS": R(111, 146) | {284, 285}, "UI": R(147, 149), "VFX": {211, 212}}),
+    ("Gegner", "Gegner", {"UI": {106}, "BOSS": R(271, 278), "VFX": {279, 280, 281}}),
     ("Begleiter", "Begleiter und Drohnen", {"CHAR": R(161, 176), "UI": {172, 177, 178, 248}, "VFX": {175}}),
     ("Figur", "Figur, Skins, Namensschilder", {"CHAR": {14, 15, 16, 158, 159}, "UI": {263}}),
     ("Belohnung", "Truhen, Level-Up, Belohnungen", {"UI": {26, 243, 244, 260}, "ITEM": {184}, "VFX": {209, 210}}),
@@ -47,9 +47,9 @@ STAND = {
     "Beutel": ("Beutel, Verkaufen, Geldanzeige vorhanden", "ist_hud_start.jpg (B)", "Beute-Explosion nach 099, Muenzen-Regen, Verkauf-Storyboard 208 (Ton max 2/s)"),
     "Shop": ("Shop vorhanden, gleichfoermige Kacheln", "ist_shop.jpg (B)", "Hauptprodukt, Reiter nach 231 bis 235, Ei-Wahrscheinlichkeiten lesbar, Geraete-Layouts (269)"),
     "Upgrades": ("Werkstatt/Upgrades/Talente vorhanden (Alt-Stand)", "Code (D), kein Foto 23.12.", "Talentbaum nach 238 (239 widerspricht sich), Aufwerte-Effekt 160"),
-    "Titan": ("Schwachstellen als Kugel/Scheibe/Pfeil; Schaden mit Rost, Rissen, Rauch; 20 Titan-Typen nur als Referenz", "schwachstellen_nachher_pc.jpg, titan_schaden_stufe0..3_pc.jpg (B)", "abfallende Teile, Luke bei 25 Prozent (093/094), Titan-Familie mit eigenen Modellen (Meshy gesperrt), Leiste 095"),
+    "Titan": ("Schwachstellen als Kugel/Scheibe/Pfeil; Schaden mit Rost, Rissen, dickem Rauch, Brocken und Luke bei 25 Prozent", "titan_schaden2_stufe0..3_pc.jpg (B)", "echtes Teil faellt ab (M-0560, Vorlage 283), Rauch weg vom Kern (M-0566), Rueckseite nach 282, Titan-Familie mit eigenen Modellen (Meshy gesperrt), Leiste 095"),
     "Boss": ("Boss lebt (Atmen, Auftakt, Phasen-Zittern), Geschosse, Bossleiste ohne doppelten Namen", "nachher_boss_bewegt.jpg, nachher_boss_geschoss.jpg, bossleiste_nachher_pc.jpg (B)", "12 Boss-Modelle, Arenen nach 113 bis 146, Phasenwechsel im Spiel pruefen (M-0514), Auftritt, Besiegt-/Beute-Fenster (148/149)"),
-    "Gegner": ("Nahkampf und Spucker mit je 3 Angriffen, Treffer-Funken, Zerfall; 7 Typen mit 1 Angriff", "Messwerte (C/B), kein Foto", "Modellboegen fuer ALLE 41 Gegner (keine Referenz vorhanden), Telegraph-Posen, Gegnerleiste je Typfarbe"),
+    "Gegner": ("7 Verhaltenstypen mit je 3 Angriffen (Charger, Springer, Bluete, Heiler, Schwarm, Nahkampf, Spucker), Treffer-Funken, Zerfall; Koerper noch Quader/Kugeln", "gegner_riesenbluete_nachher_pc.jpg (B), Messwerte (C)", "Blender-Modelle fuer 41 Gegner (Boegen liegen vor, 8 Stueck), typgerechte Ansatzposen, Gegnerleiste je Typ, Gegner-Tod je Typ, Farbenblind-Muster"),
     "Begleiter": ("Begleiter vorhanden (Alt-Stand)", "Code (D)", "8 Begleiter-Modelle nach 161 bis 171, Fenster 177, Level-Up 178, Schluepfen 175"),
     "Figur": ("Standardfigur vorhanden", "Code (D)", "Figur-Stufen 158, Skins 159, Namensschilder 263"),
     "Belohnung": ("Level-Up-Banner mit Krone, Karte, Konfetti", "levelup_nachher_pc.jpg (B)", "Lichtsaeule, Funkenring, Figur, Fortschrittsbalken, offene Truhe (M-0535 bis 538), Truhen-Zeremonie 210, Tagesgeschenk 243/244"),
@@ -72,8 +72,8 @@ MATRIX = {
     "Shop": ["ja", "ja", "fehlt", "teils", "-", "-", "teils", "-"],
     "Upgrades": ["ja", "teils", "fehlt", "fehlt", "teils", "-", "fehlt", "-"],
     "Titan": ["ja", "ja", "ja", "fehlt", "ja", "fehlt", "-", "teils"],
-    "Boss": ["ja", "ja", "ja", "fehlt", "ja", "fehlt", "-", "ja"],
-    "Gegner": ["FEHLT", "FEHLT", "FEHLT", "fehlt", "FEHLT", "fehlt", "fehlt", "FEHLT"],
+    "Boss": ["ja", "ja", "ja", "fehlt", "ja", "fehlt", "teils", "ja"],
+    "Gegner": ["ja", "teils", "teils", "fehlt", "ja", "fehlt", "fehlt", "ja"],
     "Begleiter": ["ja", "ja", "teils", "fehlt", "teils", "fehlt", "teils", "ja"],
     "Figur": ["ja", "teils", "-", "-", "-", "-", "-", "ja"],
     "Belohnung": ["ja", "ja", "teils", "fehlt", "ja", "fehlt", "teils", "-"],
@@ -155,12 +155,18 @@ def main():
     w("Erzeugt mit `tools/gesamtsammlung.py` aus `00_BILDKATALOG.md` und dem Ordner `docs/ui-neubau/04_ergebnisse/roh/musterspiel`. Die Bilder selbst sind per .gitignore NICHT in Git (Backup-Risiko, siehe `00_BACKUP_VORSCHLAG.md`); Mini-Ansichten stehen in `kontaktbogen/` (in Git).\n")
     w("Grundsatz: Referenzen sind Inspiration, keine Bauteile. Nichts wird 1:1 als Bild eingebaut; jedes Fenster, Symbol und Modell wird nach dem Stilvertrag (`02_STILVERTRAG.md`) selbst gezeichnet oder gebaut.\n")
     w("## Zahlen\n")
-    w(f"- Bilder: **{len(files)}** (69 Megabyte, keine doppelten Hashes, Nummern 1 bis 270 lueckenlos). Je Kategorie: " + ", ".join(f"{k} {v}" for k, v in sorted(cats.items())) + ".")
+    mb = sum(os.path.getsize(os.path.join(SRC, f)) for f in files) / 1048576
+    hashes = collections.Counter(hashlib.sha1(open(os.path.join(SRC, f), "rb").read()).hexdigest() for f in files)
+    dup = sum(1 for v in hashes.values() if v > 1)
+    nums = sorted(key(f)[1] for f in files)
+    luecken = [n for n in range(1, nums[-1] + 1) if n not in nums]
+    w(f"- Bilder: **{len(files)}** ({mb:.0f} Megabyte, doppelte Hashes: {dup}, Luecken in der Nummerierung 1 bis {nums[-1]}: {len(luecken)}). Je Kategorie: " + ", ".join(f"{k} {v}" for k, v in sorted(cats.items())) + ".")
     w(f"- Katalogisiert: {sum(1 for f in files if f in kat)} von {len(files)}. Nicht verwenden: {len(nicht)} ({', '.join(nicht) if nicht else '-'}); dazu REF_VFX_230 (falsch beschrifteter Kontaktbogen, Eignung C).")
-    w(f"- Eignung der 69 neuen Bilder: A (direkt nachbaubar) {eignung['A']}, B (nur Idee) {eignung['B']}, C (nicht verwenden) {eignung['C']}. Fuer die 201 aelteren Bilder gibt es diese Spalte nicht (offen, Aufgabe fuer den Bildkritiker).")
-    w(f"- AI-Slop-Risiko der 69 neuen Bilder: niedrig {slop['niedrig']}, mittel {slop['mittel']}, hoch {slop['hoch']}.")
+    n_ev = sum(eignung.values())
+    w(f"- Eignung der {n_ev} Bilder mit Eignungsspalte (69 aus Etappe A, 15 aus Etappe B): A (direkt nachbaubar) {eignung['A']}, B (nur Idee) {eignung['B']}, C (nicht verwenden) {eignung['C']}. Fuer die {len(files) - n_ev} aelteren Bilder gibt es diese Spalte nicht (offen, Aufgabe fuer den Bildkritiker).")
+    w(f"- AI-Slop-Risiko dieser {n_ev} Bilder: niedrig {slop['niedrig']}, mittel {slop['mittel']}, hoch {slop['hoch']}.")
     w("- Eignung C (nicht verwenden): "+", ".join(f for f in files if f in kat and len(kat[f])>=8 and kat[f][6][:1]=="C")+".")
-    w("- **Groesste Luecke: 41 Gegner, 0 Modellboegen** (nur das Buch-Fenster `UI_106`). Dazu: kein Bild fuer Handy-Zustaende der Fenster, keine Rueckenansicht der Titanen, keine Icon-Raster.\n")
+    w("- **Geschlossen in Etappe B:** Modellboegen fuer alle 41 Gegner (8 Boegen), Nahkampf- und Spucker-Storyboard, Treffer/Tod, Titan-Rueckseite, Titan-Teile-fallen-ab, Boss-Portraets, Boss-Auftritt. **Groesste offene Luecken:** Handy-Zustaende der Fenster, Icon-Raster, Wahrzeichen je Insel, Level-Up-Zeremonie, Telegraph-Formen, Gegner-Tod je Typ, Farbenblind-Muster.\n")
     w("## Ueberblick nach Spielbereichen (Reihenfolge nach Wirkung in den ersten 5 Minuten)\n")
     w("| Bereich | Bilder | Gebaut | Beweis | Fehlt |")
     w("|---|---|---|---|---|")
@@ -251,18 +257,71 @@ def main():
     job(5, "CHAR", "Emote_Posen_ohne_Gesichter",
         "Emote-Posen als Koerperhaltungen (ohne Smiley, ohne Roblox-Gesicht) fuer das Emote-Rad.",
         f"Emote pose sheet 4 by 2: the same small blocky hero robot doing eight clear poses (wave, cheer, dance, sit, point, flex, thinking, bow). The head is a plain visor without any face, so no smiley. Pose readable by silhouette alone, with a small drawn motion line. {STIL}")
-    job(6, "VFX", "Telegraph_Formen",
+    job(2, "VFX", "Telegraph_Formen",
         "Warnflaechen-Formen (Kreis, Linie, Kegel, Ring) fuer alle Angriffe in einem Stil.",
         f"Top-down floor view sheet showing eight attack warning shapes as translucent orange and red decals on a sandy floor: circle, ring (donut), narrow line, wide line, cone, three small circles, big circle with filling inner circle (countdown), square. Each shape fully inside its tile, thick soft edge, no text. {STIL}")
-    job(6, "VFX", "Schwachstellen_Marker",
+    job(2, "VFX", "Schwachstellen_Marker",
         "Schwachstellen-Kerne mit Puls und Pfeil in drei Zustaenden.",
         f"Close-up sheet of a glowing weak-point core on a robot body in three states side by side: idle (soft glow), highlighted (pulsing ring and a bold arrow above), broken (cracked open, sparks, hatch ajar). Cyan and gold colours. {STIL}")
-    job(6, "VFX", "Titan_Rauch_Risse_Nahaufnahme",
+    job(2, "VFX", "Titan_Rauch_Risse_Nahaufnahme",
         "Nahaufnahmen von Rost, Rissen und Rauch in vier Stufen als Vorlage fuer M-0523 und M-0524.",
         f"Four close-up panels of the same patch of a copper robot armor: clean, light rust patches, deep cracks with dark grey smoke, glowing orange cracks with thick black smoke and a few sparks. Large clear shapes so they read at a distance. {STIL}")
-    job(7, "UI", "Level_Up_Zeremonie_Figur",
+    job(2, "UI", "Level_Up_Zeremonie_Figur",
         "Level-Up-Zeremonie mit Figur in Lichtsaeule und Funkenring (M-0535).",
         f"Wide celebration illustration: a small blocky hero robot jumping with raised arms inside a tall golden light column, a ring of golden sparks on the floor, rainbow confetti in the air, a plain curved banner shape on top (no text), an open treasure chest with gold coins on the right, a plain progress bar shape below. {STIL}")
+
+    # Neue Auftraege aus Etappe B (an niemanden vorher gedacht): fortlaufend ab 301
+    job(1, "BOSS", "Gegner_Grossansicht_Satz_1",
+        "Drei Gegner gross in Vorder- und Seitenansicht als genaue Blender-Vorlage (die 271/272-Boegen sind nur ca. 110 Pixel hoch).",
+        f"Large orthographic reference sheet, flat even lighting, no perspective, one row per enemy, each shown twice at large size (front view and exact side view, same scale and ground line). Three toy-like scrap enemies: (1) a small robot standing on one big coil spring with round blue body, two thin arms and a small antenna; (2) a small repair robot on caterpillar tracks with a green-teal body, a visible clockwork gear window in the chest and one long jointed repair arm with a wrench; (3) a heavy tracked tank robot with an olive-green body, one big front cannon, two glass acid tanks with bright green liquid on the sides and a round pressure gauge. Grey-blue plain background. {STIL}")
+    job(1, "BOSS", "Gegner_Grossansicht_Satz_2",
+        "Drei weitere Gegner gross in Vorder- und Seitenansicht (Lava-Schnecke, Funken-Schwarm, Giftbluete mit Messingkelch).",
+        f"Large orthographic reference sheet, flat even lighting, no perspective, one row per enemy, each shown twice at large size (front view and exact side view, same scale and ground line). Three toy-like scrap enemies: (1) a big snail with a dome-shaped metal shell full of glowing orange lava cracks, two smoking chimney pipes, two eye stalks and a soft brown slime base; (2) a swarm unit made of five grey metal spheres with blue sparks connected by short rods and small gears, one larger sphere in the middle; (3) a mechanical flower on a jointed brass stem with leaves made of riveted metal plates, a large brass cup with glowing magenta liquid and four petals. Grey-blue plain background. {STIL}")
+    job(2, "VFX", "Gegner_Tod_je_Typ",
+        "Sechs Tod-Arten je Gegnertyp statt eines Einheitszerfalls (Schwarm, Bluete, Lauerer, Flieger, Heiler, Tank).",
+        f"Effect storyboard, 6 rows by 4 columns (alive, hit, dying, remains). Row 1 a swarm of small spheres bursting into many tiny balls; row 2 a mechanical flower wilting, petals dropping, cup going dark; row 3 a mud crab sinking into the ground until only two glowing eyes remain, then bubbles; row 4 a flying drone spinning down, one propeller flying off, crash with sparks; row 5 a small healer robot fizzling with green sparks while plates drop off one by one; row 6 a heavy tank robot collapsing into three big chunky pieces with a dust ring. Readable at small size, chunky shapes, small coin-free glow at the end. {STIL}")
+    job(2, "VFX", "Telegraph_Muster_Farbenblind",
+        "Warnflaechen mit Muster zusaetzlich zur Farbe (Streifen, Punkte, Karo) fuer Farbenblinde und Handys mit schwachem Kontrast.",
+        f"Top-down floor view sheet, 8 tiles (4 by 2), each a single attack warning shape on a sandy and a dark floor half-and-half: circle with diagonal stripes, ring with dots, narrow line with chevrons, wide line with stripes, cone with dots, three small circles with checks, big circle with concentric rings, square with zigzag. Every shape is distinguishable in pure greyscale by its pattern, translucent with a bright solid edge. No text. {STIL}")
+    job(2, "UI", "Gegnerleiste_Typfarben_Elite",
+        "Gegnerleisten je Verhaltenstyp, mit Verletzt-, Schild- und Elite-Zustand (Vorlage zum Behebeln von Leistenfarben).",
+        f"UI sheet of small enemy health bars floating over heads, 10 rows (one per behaviour type: chaser, tank, swarm, jumper, charger, spitter, lurker, bloom, mender, thief), each row a different clear fill colour with matching small drawn badge icon at the left end (no letters, no digits), and 4 states per row: full, half, nearly empty with a red pulse outline, shielded with a thin brass overlay. Add one extra row showing an elite frame (spiked brass edge) and one row showing a bar being healed with a green glow. {STIL}")
+    job(2, "VFX", "Boss_Phasenwechsel_Storyboard",
+        "Phasenwechsel eines Bosses bei der Haelfte der Lebensleiste (M-0514): Panzer platzt, Augen wechseln Farbe, Gebruell.",
+        f"Storyboard in 6 panels of a big copper boss robot changing phase: calm pose, a crack runs through the chest, armor plates fly off one by one, eyes change from yellow to red with a flash, short roar with a visible shockwave ring and steam, new aggressive pose with a glowing core. Same boss, same camera in all panels. Empty rectangle at the top of the first panel for a health bar with a plain notch at half. {STIL}")
+    job(3, "UI", "Dossier_Karte_Gegner_Entdeckt_Unbekannt",
+        "Sammelbuch-Karte eines Gegners in drei Zustaenden (unbekannt, entdeckt, gemeistert).",
+        f"UI card sheet, three columns: undiscovered (dark silhouette of a robot inside a dark card with a drawn padlock), discovered (colourful portrait, empty plain strips where name and numbers go, three small drawn weakness icons, a zone badge in the corner), mastered (gold frame, small star-free gold gear stamp). Each card has a brass frame, rounded corners, thick outlines, empty plain shapes instead of text. {STIL}")
+    job(3, "VFX", "Status_Marker_ueber_Gegnern",
+        "Gezeichnete Status-Marken ueber Gegnerkoepfen (Gift, Frost, Feuer, Schock, Betaeubung, geheilt, Schwachstelle, flieht).",
+        f"Icon sheet 4 by 2, eight small round status markers floating above a tiny robot head silhouette, each drawn as a bold badge without letters or digits: poison drop with bubbles, frost crystal, flame, lightning bolt, dizzy spiral stars, green healing plus made of two plain bars, target ring with arrow, running legs. Readable at 48 pixels. {STIL}")
+    job(3, "ART", "Gegner_Formationen_Draufsicht",
+        "Aufstellungen der Gegner von oben (Schwarmwolke, Ramm-Reihe, Spuckerkreis, Heiler hinter Tanks) fuer die Spawn-Gestaltung.",
+        f"Top-down layout sheet 3 by 2 of small coloured dots and shapes on a sandy arena floor, no text: swarm cloud of many tiny dots, a line of chargers with arrow shapes, spitters in a half circle around a dark pit, two big tanks in front of a healer, a thief near the arena edge with a side exit, three lurker holes in the ground with eyes. Each tile has a different floor tint. {STIL}")
+    job(3, "ITEM", "Gegnerbeute_Raster",
+        "Beute-Gegenstaende der Gegner (Schrottteile, Zahnraeder, Kerne, Beutel, Perle) als 4x4-Raster.",
+        f"Item sheet 4 by 4 of chunky toy-like loot pickups, each a single bold object on a plain light background with a soft ground shadow: bent plate, bolt, gear, copper coil, glowing core, sack, pearl, ice shard, lava stone, cloud tuft, ink bottle, mirror piece, plasma cell, spring, drone eye lens, golden gear. Readable at 48 pixels. {STIL}")
+    job(3, "UI", "Tutorial_Zeiger_und_Tippringe",
+        "Gezeichneter Zeigefinger, Tippringe und Pfeile fuer die ersten 60 Sekunden (ohne Text).",
+        f"Icon sheet 4 by 2: cartoon hand with pointing finger tapping, hand holding, hand dragging with a motion trail, pulsing tap ring (three concentric rings), curved arrow pointing at a button, glowing outline frame around an empty rectangle, bouncing arrow above a plain circle, double tap with two small rings. Thick outlines, bright orange and white, no text. {STIL}")
+    job(4, "UI", "Ladehinweis_Bilder",
+        "Sechs kleine Zeichnungen fuer die Ladehinweise (Schwachstelle schneiden, Ring ausweichen, Beutel verkaufen, aufwerten, Boss-Phase, zusammen).",
+        f"Spot illustration sheet 3 by 2, each a small framed scene without any text: a cutter hitting a glowing weak point, a hero jumping out of an orange ring on the floor, a bag turning into coins at a sell station, a tool getting an upgrade flash, a boss with cracked armor, two heroes bumping fists. Brass frame, navy panel, thick outlines. {STIL}")
+    job(4, "ART", "Himmel_je_Insel",
+        "Acht Himmelsstimmungen (je Insel) mit Wolkenformen in drei Tageszeiten (Stimmungsvorlage, REF_ART_226).",
+        f"Sky strip sheet, 8 columns (one per island: sandy desert, acid swamp, ice factory, lava forge, sky archipelago, deep sea wreck, neon playground, reactor core) by 3 rows (dawn, noon, dusk): each tile a vertical gradient with simple toy cloud shapes, matching the island colour theme. No text, no sun face. {STIL}")
+
+    ERLEDIGT = set(range(271, 286))
+    NACHB = {}
+    nd = os.path.join(ROOT, "gemini_auftraege", "nachbesserung")
+    if os.path.isdir(nd):
+        for f in sorted(os.listdir(nd)):
+            m_ = re.match(r"(\d\d)_", f)
+            if m_:
+                NACHB[int(m_.group(1))] = f
+
+    def refnr(name):
+        return int(re.search(r"_(\d+)_", name).group(1))
 
     # Matrix-Datei
     m = []
@@ -276,25 +335,39 @@ def main():
     m.append("")
     m.append("## Daraus abgeleitete fehlende Referenzen (Reihenfolge = Wirkung)\n")
     m.append("Jeder Eintrag hat einen kopierfertigen Auftrag in `gemini_auftraege/`. Prio 1 zuerst: Gegner sind im Spiel taeglich zu sehen und haben keine einzige Vorlage.\n")
-    m.append("| Nr | Prio | Zielname | Zweck |")
-    m.append("|---|---|---|---|")
+    m.append("| Nr | Prio | Zielname | Zweck | Stand |")
+    m.append("|---|---|---|---|---|")
     for i, (prio, name, zweck, prompt) in enumerate(jobs, 1):
-        m.append(f"| {i:02d} | {prio} | {name}.png | {zweck} |")
+        stand = "erledigt 23.12.2026" if refnr(name) in ERLEDIGT else "offen"
+        if i in NACHB:
+            stand += f", Nachbesserung: `nachbesserung/{NACHB[i]}`"
+        m.append(f"| {i:02d} | {prio} | {name}.png | {zweck} | {stand} |")
     m.append("")
-    m.append(f"Gesamt: {len(jobs)} Auftraege, je ein Bild. Der Ordner `gemini_auftraege/` enthaelt zusaetzlich `00_ANLEITUNG.md`.")
+    offen = [(prio, i, name) for i, (prio, name, z, pr) in enumerate(jobs, 1) if refnr(name) not in ERLEDIGT]
+    m.append(f"Gesamt: {len(jobs)} Auftraege, je ein Bild; erledigt {len(jobs) - len(offen)}, offen {len(offen)}; Nachbesserungen vorbereitet: {len(NACHB)}. Der Ordner `gemini_auftraege/` enthaelt zusaetzlich `00_ANLEITUNG.md`.\n")
+    m.append("## Empfohlene Reihenfolge der offenen Auftraege (erst Prio, dann Nummer; Nachbesserungen vor Prio 2)\n")
+    m.append("Die Nummer ist nur eine feste Kennung, die Reihenfolge steht hier. Endgueltige Sortierung nach Deiner Limit-Meldung.\n")
+    for prio, i, name in sorted(offen):
+        m.append(f"- Prio {prio}: {i:02d} `{name}.png`")
     open(os.path.join(ROOT, "LUECKENMATRIX.md"), "w", encoding="utf-8", newline="\r\n").write("\n".join(m) + "\n")
 
     d = os.path.join(ROOT, "gemini_auftraege")
     os.makedirs(d, exist_ok=True)
     for f in os.listdir(d):
         if re.match(r"\d\d_REF_", f):
-            os.remove(os.path.join(d, f))
+            os.remove(os.path.join(d, f))  # nur die vom Skript selbst erzeugten Auftragsdateien, werden gleich neu geschrieben
     for i, (prio, name, zweck, prompt) in enumerate(jobs, 1):
-        body = f"# Auftrag {i:02d}: {name}.png\n\nPrioritaet {prio} (1 = zuerst). Zweck: {zweck}\n\nSpeichere das Ergebnis unter dem Namen `{name}.png` in `docs/ui-neubau/04_ergebnisse/roh/musterspiel` (oder lege es in den Eingang-Ordner und sag mir Bescheid).\n\n## Text fuer Gemini (komplett kopieren)\n\n```\n{prompt}\n```\n\n## Pruefen nach dem Erzeugen\n- Kein Text, keine Buchstaben, keine Emojis im Bild.\n- Alle Figuren vollstaendig im Bild, saubere Haende und Gelenke, keine doppelten Teile.\n- Sieht nicht aus wie eine bekannte Figur oder ein bekanntes Spiel.\n- Wenn ein Punkt nicht stimmt: Auftrag mit dem Zusatz `Fix: <Problem>` einmal wiederholen, nicht oefter.\n"
+        kopf = ""
+        if refnr(name) in ERLEDIGT:
+            kopf = "**Stand: ERLEDIGT am 23.12.2026** (Bild liegt in musterspiel und ist in `00_BILDKATALOG.md` erfasst)."
+            if i in NACHB:
+                kopf += f" Fehler gefunden, Nachbesserung bereit: `nachbesserung/{NACHB[i]}`."
+            kopf += "\n\n"
+        body = f"# Auftrag {i:02d}: {name}.png\n\n{kopf}Prioritaet {prio} (1 = zuerst). Zweck: {zweck}\n\nSpeichere das Ergebnis unter dem Namen `{name}.png` in `docs/ui-neubau/04_ergebnisse/roh/musterspiel` (oder lege es in den Eingang-Ordner und sag mir Bescheid).\n\n## Text fuer Gemini (komplett kopieren)\n\n```\n{prompt}\n```\n\n## Pruefen nach dem Erzeugen\n- Kein Text, keine Buchstaben, keine Emojis im Bild.\n- Alle Figuren vollstaendig im Bild, saubere Haende und Gelenke, keine doppelten Teile.\n- Sieht nicht aus wie eine bekannte Figur oder ein bekanntes Spiel.\n- Wenn ein Punkt nicht stimmt: Auftrag mit dem Zusatz `Fix: <Problem>` einmal wiederholen, nicht oefter.\n"
         open(os.path.join(d, f"{i:02d}_{name}.md"), "w", encoding="utf-8", newline="\r\n").write(body)
     anl = (
         "# Gemini-Auftraege: so arbeitest Du sie ab\n\n"
-        f"{len(jobs)} Auftraege, je ein Bild, Reihenfolge = Dateinummer (Wirkung zuerst). Nichts davon fuehre ich selbst aus (kein Konto, kein Zugriff).\n\n"
+        f"{len(jobs)} Auftraege, je ein Bild; {len(jobs) - len(offen)} sind erledigt (01 bis 15). Reihenfolge der offenen: siehe `LUECKENMATRIX.md` (erst Prio, dann Nummer). Nachbesserungen (Fix-Texte) liegen in `nachbesserung/`. Nichts davon fuehre ich selbst aus (kein Konto, kein Zugriff).\n\n"
         "## So geht es (5 Schritte)\n"
         "1. Oeffne Gemini im Browser und starte einen neuen Chat.\n"
         "2. Oeffne die Datei `01_...md` in diesem Ordner, kopiere den Text im grauen Kasten.\n"
@@ -302,7 +375,7 @@ def main():
         "4. Speichere das Bild unter dem Namen aus der Ueberschrift der Datei in `docs\\ui-neubau\\04_ergebnisse\\roh\\musterspiel`.\n"
         "5. Mach mit Datei 02, 03, ... weiter. Erkennbar, dass es klappt: der Dateiname steht im Ordner. Sag mir danach nur: `Neue Bilder`, dann katalogisiere ich sie.\n\n"
         "## Wie viele pro Sitzung?\n"
-        "Ich kenne Dein Gemini-Limit nicht genau und rate nicht. Aus Deinen Angaben: Das 5-Stunden-Fenster lief um 14:18 ab, das Wochenlimit war bei etwa 25 Prozent und setzt sich am 26.12.2026 zurueck. Starte mit den ersten 8 Auftraegen (Gegner-Boegen, Prio 1), schau danach auf die Limit-Anzeige und sag mir, wie weit sie gesprungen ist; dann sage ich Dir, wie viele Du je Sitzung schaffst.\n\n"
+        "Ich kenne Dein Gemini-Limit nicht genau und rate nicht. Aus Deinen Angaben: Das 5-Stunden-Fenster lief um 14:18 ab, das Wochenlimit war bei etwa 25 Prozent und setzt sich am 26.12.2026 zurueck. Die 15 ersten Auftraege hast Du schon gemacht. Sag mir, um wie viele Prozent die Limit-Anzeige dabei gesprungen ist; dann rechne ich Dir aus, wie viele Bilder je Sitzung gehen, und sortiere die offenen neu.\n\n"
         "## Regeln\n"
         "- Kein Text im Bild verlangen: genau dort passieren die meisten Gemini-Fehler.\n"
         "- Ein Bild je Auftrag, nicht mehrere in einem.\n"

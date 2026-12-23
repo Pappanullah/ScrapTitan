@@ -1,5 +1,7 @@
 # Auftrag 13: REF_BOSS_283_Titan_Teile_fallen_ab.png
 
+**Stand: ERLEDIGT am 23.12.2026** (Bild liegt in musterspiel und ist in `00_BILDKATALOG.md` erfasst). Fehler gefunden, Nachbesserung bereit: `nachbesserung/13_Stufen_80_und_Kerne.md`.
+
 Prioritaet 2 (1 = zuerst). Zweck: Schadensfolge mit abfallenden Teilen und Luke bei 25 Prozent in sechs Bildern.
 
 Speichere das Ergebnis unter dem Namen `REF_BOSS_283_Titan_Teile_fallen_ab.png` in `docs/ui-neubau/04_ergebnisse/roh/musterspiel` (oder lege es in den Eingang-Ordner und sag mir Bescheid).

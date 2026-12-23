@@ -1,5 +1,7 @@
 # Auftrag 12: REF_BOSS_282_Titan_Rueckseite_Detail.png
 
+**Stand: ERLEDIGT am 23.12.2026** (Bild liegt in musterspiel und ist in `00_BILDKATALOG.md` erfasst). Fehler gefunden, Nachbesserung bereit: `nachbesserung/12_Geisterarme_Rueckseite.md`.
+
 Prioritaet 2 (1 = zuerst). Zweck: Titan von hinten und von oben: Rueckenluke, Auspuffrohre, Schwachstellen-Kerne (keine Rueckansicht vorhanden).
 
 Speichere das Ergebnis unter dem Namen `REF_BOSS_282_Titan_Rueckseite_Detail.png` in `docs/ui-neubau/04_ergebnisse/roh/musterspiel` (oder lege es in den Eingang-Ordner und sag mir Bescheid).

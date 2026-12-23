@@ -1,5 +1,7 @@
 # Auftrag 11: REF_VFX_281_Gegner_Treffer_Tod.png
 
+**Stand: ERLEDIGT am 23.12.2026** (Bild liegt in musterspiel und ist in `00_BILDKATALOG.md` erfasst).
+
 Prioritaet 1 (1 = zuerst). Zweck: Treffer-Reaktion und Zerfall in Teile (Gegner geht kaputt) als Effekt-Vorlage.
 
 Speichere das Ergebnis unter dem Namen `REF_VFX_281_Gegner_Treffer_Tod.png` in `docs/ui-neubau/04_ergebnisse/roh/musterspiel` (oder lege es in den Eingang-Ordner und sag mir Bescheid).

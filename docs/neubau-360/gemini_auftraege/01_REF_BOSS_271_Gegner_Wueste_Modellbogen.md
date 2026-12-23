@@ -1,5 +1,7 @@
 # Auftrag 01: REF_BOSS_271_Gegner_Wueste_Modellbogen.png
 
+**Stand: ERLEDIGT am 23.12.2026** (Bild liegt in musterspiel und ist in `00_BILDKATALOG.md` erfasst). Fehler gefunden, Nachbesserung bereit: `nachbesserung/01_Kaefer_Ansichten_Staubwirbel.md`.
+
 Prioritaet 1 (1 = zuerst). Zweck: Modellbogen fuer die Gegner der Zone Wueste (Zahnrad-Wueste): Vorlage fuer Blender-Modelle und die Gegnerleisten-Farbe.
 
 Speichere das Ergebnis unter dem Namen `REF_BOSS_271_Gegner_Wueste_Modellbogen.png` in `docs/ui-neubau/04_ergebnisse/roh/musterspiel` (oder lege es in den Eingang-Ordner und sag mir Bescheid).

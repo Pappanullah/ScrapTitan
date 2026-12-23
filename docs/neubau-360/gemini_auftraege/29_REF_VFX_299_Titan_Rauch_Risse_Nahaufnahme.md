@@ -1,6 +1,6 @@
 # Auftrag 29: REF_VFX_299_Titan_Rauch_Risse_Nahaufnahme.png
 
-Prioritaet 6 (1 = zuerst). Zweck: Nahaufnahmen von Rost, Rissen und Rauch in vier Stufen als Vorlage fuer M-0523 und M-0524.
+Prioritaet 2 (1 = zuerst). Zweck: Nahaufnahmen von Rost, Rissen und Rauch in vier Stufen als Vorlage fuer M-0523 und M-0524.
 
 Speichere das Ergebnis unter dem Namen `REF_VFX_299_Titan_Rauch_Risse_Nahaufnahme.png` in `docs/ui-neubau/04_ergebnisse/roh/musterspiel` (oder lege es in den Eingang-Ordner und sag mir Bescheid).
 

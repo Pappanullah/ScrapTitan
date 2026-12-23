@@ -1,5 +1,7 @@
 # Auftrag 14: REF_BOSS_284_Boss_Portraets_Raster.png
 
+**Stand: ERLEDIGT am 23.12.2026** (Bild liegt in musterspiel und ist in `00_BILDKATALOG.md` erfasst). Fehler gefunden, Nachbesserung bereit: `nachbesserung/14_Medaillen_Aehnlichkeit.md`.
+
 Prioritaet 2 (1 = zuerst). Zweck: Zwoelf Boss-Kopf-Portraets als Raster (Leistensymbol, Schild, Namensschilder; die elf ungetesteten Boss-Koepfe).
 
 Speichere das Ergebnis unter dem Namen `REF_BOSS_284_Boss_Portraets_Raster.png` in `docs/ui-neubau/04_ergebnisse/roh/musterspiel` (oder lege es in den Eingang-Ordner und sag mir Bescheid).

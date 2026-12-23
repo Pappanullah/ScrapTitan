@@ -129,4 +129,4 @@ Quelle: https://create.roblox.com/docs/production/publishing/kids-and-select
 | opus-berater | Skill + Agent berater | Opus-Rat, max 3 je Paket | einmal benutzt: fand 3 echte Fehler |
 | datei_inventar.py | Werkzeug | Groesse, Hash, Verweise | einmal benutzt (Aufraeum-Inventar) |
 | kontaktbogen.py | Werkzeug | Mini-Sammelbloecke je Kategorie mit Dateiname unter jedem Bild | benutzt: 16 Boegen aus 270 Bildern, einer von mir angesehen |
-| gesamtsammlung.py | Werkzeug | erzeugt GESAMTSAMMLUNG.md, LUECKENMATRIX.md, 30 Gemini-Auftraege | benutzt: 270 Bilder, 30 Auftraege; Bereichs-Zuordnung von mir von Hand gesetzt (Stufe D, nicht Bild fuer Bild geprueft) |
+| gesamtsammlung.py | Werkzeug | erzeugt GESAMTSAMMLUNG.md, LUECKENMATRIX.md (mit Stand erledigt/offen und empfohlener Reihenfolge), 43 Gemini-Auftraege, liest Nachbesserungen; Zahlen (Megabyte, doppelte Hashes, Nummernluecken) werden gemessen | benutzt am 23.12.2026: 285 Bilder, 43 Auftraege (15 erledigt), 9 Nachbesserungen; Bereichs-Zuordnung von mir von Hand gesetzt (Stufe D) |

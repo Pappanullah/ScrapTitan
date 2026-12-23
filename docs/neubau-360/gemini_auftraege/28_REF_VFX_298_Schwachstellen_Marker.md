@@ -1,6 +1,6 @@
 # Auftrag 28: REF_VFX_298_Schwachstellen_Marker.png
 
-Prioritaet 6 (1 = zuerst). Zweck: Schwachstellen-Kerne mit Puls und Pfeil in drei Zustaenden.
+Prioritaet 2 (1 = zuerst). Zweck: Schwachstellen-Kerne mit Puls und Pfeil in drei Zustaenden.
 
 Speichere das Ergebnis unter dem Namen `REF_VFX_298_Schwachstellen_Marker.png` in `docs/ui-neubau/04_ergebnisse/roh/musterspiel` (oder lege es in den Eingang-Ordner und sag mir Bescheid).
 

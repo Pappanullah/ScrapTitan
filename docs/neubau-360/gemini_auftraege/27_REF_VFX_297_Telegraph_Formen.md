@@ -1,6 +1,6 @@
 # Auftrag 27: REF_VFX_297_Telegraph_Formen.png
 
-Prioritaet 6 (1 = zuerst). Zweck: Warnflaechen-Formen (Kreis, Linie, Kegel, Ring) fuer alle Angriffe in einem Stil.
+Prioritaet 2 (1 = zuerst). Zweck: Warnflaechen-Formen (Kreis, Linie, Kegel, Ring) fuer alle Angriffe in einem Stil.
 
 Speichere das Ergebnis unter dem Namen `REF_VFX_297_Telegraph_Formen.png` in `docs/ui-neubau/04_ergebnisse/roh/musterspiel` (oder lege es in den Eingang-Ordner und sag mir Bescheid).
 
