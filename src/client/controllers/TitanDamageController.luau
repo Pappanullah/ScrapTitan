@@ -1,10 +1,14 @@
 --!strict
 -- Sichtbarer Schaden am Titan (Referenz 094): Rauch bei unter 75, Funken bei unter 50, dichter Qualm und Glut bei unter 25 Prozent.
--- Liest nur das Attribut IntegrityPercent am ActiveTitan; hoechstens 3 Partikel-Quellen und 1 Licht je Titan.
--- Dazu Rost (Farbschleier per Highlight) und Risse (duenne dunkle Teile, an Titan-Teile geschweisst,
--- hoechstens 18 Teile, bei LowVfxMode die Haelfte). Die Risse der letzten Stufe glimmen orange.
+-- Liest nur das Attribut IntegrityPercent am ActiveTitan; hoechstens 5 Partikel-Quellen (2 am Anker, 3 in Rissen)
+-- und 1 Licht je Titan. Dazu Rost (Farbschleier per Highlight, weich ueberblendet) und Risse (dunkle Teile, an
+-- Titan-Teile geschweisst, hoechstens 18 Teile, bei LowVfxMode die Haelfte). Die Risse der letzten Stufe glimmen orange.
+-- Bei jedem Stufenwechsel platzen Panzerbrocken ab (nur Anzeige, hoechstens 24 gleichzeitig, bei LowVfxMode die Haelfte).
+-- Bei unter 25 Prozent klappt die Luke vor dem Kern auf (nur Anzeige, Kern bleibt schneidbar).
 
+local Debris = game:GetService("Debris")
 local Players = game:GetService("Players")
+local TweenService = game:GetService("TweenService")
 local Workspace = game:GetService("Workspace")
 
 local TitanDamageController = {}
@@ -22,6 +26,10 @@ local _conn: RBXScriptConnection? = nil
 local _stage = 0
 local _rust: Highlight? = nil
 local _cracks: { BasePart } = {}
+local _hatch: { Instance } = {}
+local _titanHeight = 40
+local _liveChunks = 0
+local MAX_CHUNKS = 24
 local _crackPlan: { { part: BasePart, face: Vector3, along: number, slide: Vector2 } } = {}
 
 local MAX_CRACK_PARTS = 18
@@ -56,6 +64,10 @@ local function _clear(): ()
 	end
 	table.clear(_cracks)
 	table.clear(_crackPlan)
+	for _, piece in _hatch do
+		piece:Destroy()
+	end
+	table.clear(_hatch)
 	_stage = 0
 end
 
@@ -134,12 +146,12 @@ local function _makeCrack(
 		else normal:Cross(Vector3.yAxis).Unit
 	side = CFrame.fromAxisAngle(normal, entry.along):VectorToWorldSpace(side)
 	local base = CFrame.fromMatrix(pos, side, normal)
-	local length = math.clamp(math.min(part.Size.X, part.Size.Y, part.Size.Z) * 2, 3, 9)
+	local length = math.clamp(math.min(part.Size.X, part.Size.Y, part.Size.Z) * 3, 5, 14)
 	local specs = {
-		{ off = CFrame.new(), size = Vector3.new(length, 0.3, 0.55) },
+		{ off = CFrame.new(), size = Vector3.new(length, 0.45, 0.95) },
 		{
 			off = CFrame.new(length * 0.42, 0, length * 0.18) * CFrame.Angles(0, math.rad(-35), 0),
-			size = Vector3.new(length * 0.55, 0.3, 0.45),
+			size = Vector3.new(length * 0.55, 0.45, 0.75),
 		},
 	}
 	for _, spec in specs do
@@ -164,12 +176,198 @@ local function _makeCrack(
 	end
 end
 
+-- Rauch steigt aus den ersten drei Rissen auf (nicht nur aus der Koerpermitte, wo er verdeckt war)
+local function _crackSmokeRate(stage: number): number
+	if _isLowVfx() then
+		return if stage >= 3 then 3 else 0
+	end
+	return if stage == 0 then 0 elseif stage == 1 then 4 elseif stage == 2 then 8 else 14
+end
+
+local function _addCrackSmoke(crack: BasePart): ()
+	local smoke = Instance.new("ParticleEmitter")
+	smoke.Name = "CrackSmoke"
+	smoke.Texture = SMOKE_TEXTURE
+	smoke.Color = ColorSequence.new(Color3.fromRGB(95, 85, 80))
+	smoke.Size = NumberSequence.new(_titanHeight * 0.05, _titanHeight * 0.16)
+	smoke.Transparency = NumberSequence.new({
+		NumberSequenceKeypoint.new(0, 0.3),
+		NumberSequenceKeypoint.new(1, 1),
+	})
+	smoke.Lifetime = NumberRange.new(2.5, 4)
+	smoke.Speed = NumberRange.new(3, 6)
+	smoke.SpreadAngle = Vector2.new(20, 20)
+	smoke.EmissionDirection = Enum.NormalId.Top
+	smoke.LightInfluence = 0
+	smoke.Rate = 0
+	smoke.Parent = crack
+end
+
+local function _refreshCrackSmoke(stage: number): ()
+	local rate = _crackSmokeRate(stage)
+	for _, index in { 1, 5, 9 } do
+		local crack = _cracks[index]
+		if crack then
+			local emitter = crack:FindFirstChild("CrackSmoke")
+			if not emitter then
+				_addCrackSmoke(crack)
+				emitter = crack:FindFirstChild("CrackSmoke")
+			end
+			if emitter and emitter:IsA("ParticleEmitter") then
+				emitter.Rate = rate
+			end
+		end
+	end
+end
+
+-- Panzerbrocken platzen ab und fallen zu Boden (nur Anzeige, die Titan-Teile selbst bleiben unveraendert)
+local function _shedChunks(model: Model, count: number): ()
+	if _isLowVfx() then
+		count = count // 2
+	end
+	local center = model:GetBoundingBox().Position
+	local pool: { BasePart } = {}
+	for _, entry in _crackPlan do
+		if entry.part.Parent then
+			table.insert(pool, entry.part)
+		end
+	end
+	if #pool == 0 then
+		return
+	end
+	local rng = Random.new(os.clock() * 1000)
+	for _ = 1, count do
+		if _liveChunks >= MAX_CHUNKS then
+			return
+		end
+		_liveChunks += 1
+		local source = pool[rng:NextInteger(1, #pool)]
+		local chunk = Instance.new("Part")
+		chunk.Name = "TitanChunk"
+		local s = rng:NextNumber(0.9, 1.9)
+		chunk.Size = Vector3.new(s, s * 0.45, s * rng:NextNumber(0.7, 1.2))
+		chunk.Color = source.Color
+		chunk.Material = Enum.Material.Metal
+		chunk.CanQuery = false
+		chunk.CanTouch = false
+		chunk.CastShadow = false
+		chunk.CFrame = source.CFrame
+			* CFrame.new(
+				rng:NextNumber(-0.4, 0.4) * source.Size.X,
+				rng:NextNumber(0, 0.5) * source.Size.Y,
+				source.Size.Z * 0.5
+			)
+			* CFrame.Angles(rng:NextNumber(0, 6), rng:NextNumber(0, 6), 0)
+		chunk.Parent = Workspace
+		local out = chunk.Position - center
+		out = if out.Magnitude > 0.1 then out.Unit else Vector3.zAxis
+		chunk.AssemblyLinearVelocity = out * rng:NextNumber(8, 16)
+			+ Vector3.new(0, rng:NextNumber(6, 14), 0)
+		chunk.AssemblyAngularVelocity =
+			Vector3.new(rng:NextNumber(-8, 8), rng:NextNumber(-8, 8), rng:NextNumber(-8, 8))
+		Debris:AddItem(chunk, 3.5)
+		task.delay(3.5, function()
+			_liveChunks = math.max(0, _liveChunks - 1)
+		end)
+	end
+end
+
+-- Luke vor dem Kern: zwei Klappen schwingen auf, orangefarbener Schein dahinter (nur Anzeige)
+local function _openHatch(model: Model): ()
+	if #_hatch > 0 then
+		return
+	end
+	local core = model:FindFirstChild("TitanCore", true)
+	if not core or not core:IsA("BasePart") then
+		return
+	end
+	-- Aufhaengung am naechsten grossen Teil neben dem Kern
+	local host: BasePart? = nil
+	local best = math.huge
+	for _, entry in _crackPlan do
+		local d = (entry.part.Position - core.Position).Magnitude
+		if entry.part.Parent and d < best then
+			host, best = entry.part, d
+		end
+	end
+	if not host then
+		return
+	end
+	local r = math.max(core.Size.X, core.Size.Y, core.Size.Z) / 2
+	local front = Vector3.zAxis
+	local right = Vector3.xAxis
+	local glowRing = Instance.new("Part")
+	glowRing.Name = "HatchGlow"
+	glowRing.Shape = Enum.PartType.Cylinder
+	glowRing.Size = Vector3.new(0.4, r * 3.4, r * 3.4)
+	glowRing.Color = Color3.fromRGB(255, 120, 40)
+	glowRing.Material = Enum.Material.Neon
+	glowRing.Transparency = 0.35
+	glowRing.CFrame = CFrame.fromMatrix(core.Position + front * (r * 0.25), front, Vector3.yAxis)
+	table.insert(_hatch, glowRing)
+	for _, side in { 1, -1 } do
+		local flap = Instance.new("Part")
+		flap.Name = "HatchFlap"
+		flap.Size = Vector3.new(r * 1.7, r * 3.2, 0.5)
+		flap.Color = Color3.fromRGB(60, 38, 30)
+		flap.Material = Enum.Material.Metal
+		local hinge = core.Position + right * side * (r * 1.7) + front * (r * 1.0)
+		local closedDir = -right * side
+		local openDir = (right * side * math.cos(math.rad(65)) + front * math.sin(math.rad(65)))
+		local function placed(dir: Vector3): CFrame
+			return CFrame.fromMatrix(hinge + dir * (r * 0.85), dir, Vector3.yAxis)
+		end
+		flap.CFrame = placed(closedDir)
+		table.insert(_hatch, flap)
+		flap:SetAttribute("OpenCFrame", placed(openDir))
+	end
+	for _, piece in _hatch do
+		if piece:IsA("BasePart") then
+			piece.Massless = true
+			piece.CanCollide = false
+			piece.CanQuery = false
+			piece.CanTouch = false
+			piece.CastShadow = false
+			piece.Anchored = false
+			piece.Parent = host
+			local weld = Instance.new("Weld")
+			weld.Part0 = host
+			weld.Part1 = piece
+			weld.C0 = host.CFrame:ToObjectSpace(piece.CFrame)
+			weld.Parent = piece
+			local open = piece:GetAttribute("OpenCFrame")
+			if typeof(open) == "CFrame" then
+				TweenService
+					:Create(
+						weld,
+						TweenInfo.new(0.7, Enum.EasingStyle.Back, Enum.EasingDirection.Out),
+						{
+							C0 = host.CFrame:ToObjectSpace(open),
+						}
+					)
+					:Play()
+			end
+		end
+	end
+end
+
 local function _applyBody(stage: number): ()
 	local rust = _rust
 	if rust then
 		local spec = RUST_BY_STAGE[stage]
-		rust.FillColor = spec.color
-		rust.FillTransparency = spec.transparency
+		rust.Enabled = not _isLowVfx()
+		TweenService:Create(
+			rust,
+			TweenInfo.new(0.8, Enum.EasingStyle.Sine, Enum.EasingDirection.Out),
+			{ FillColor = spec.color, FillTransparency = spec.transparency }
+		):Play()
+	end
+	if stage < 3 and #_hatch > 0 then
+		-- Titan wieder heil (Erholung): Luke verschwindet
+		for _, piece in _hatch do
+			piece:Destroy()
+		end
+		table.clear(_hatch)
 	end
 	-- Glimmen der Risse (jedes zweite Paar) ab Stufe 3, gilt auch fuer schon gebaute
 	for i, crack in _cracks do
@@ -198,6 +396,7 @@ local function _applyBody(stage: number): ()
 			end
 		end
 	end
+	_refreshCrackSmoke(stage)
 end
 
 local function _stageFor(integrity: number): number
@@ -217,6 +416,7 @@ local function _build(model: Model): ()
 		return
 	end
 	local size = model:GetExtentsSize()
+	_titanHeight = size.Y
 	local folder = Instance.new("Folder")
 	folder.Name = "TitanDamageFx"
 	folder.Parent = Workspace
@@ -308,6 +508,14 @@ local function _apply(stage: number): ()
 	end
 end
 
+-- Stufenwechsel nach unten (mehr Schaden): Brocken platzen ab, bei Stufe 3 klappt die Luke auf
+local function _onStageUp(model: Model, stage: number): ()
+	_shedChunks(model, 3 + stage * 3)
+	if stage >= 3 then
+		_openHatch(model)
+	end
+end
+
 local function _watch(model: Model): ()
 	_clear()
 	_build(model)
@@ -316,8 +524,12 @@ local function _watch(model: Model): ()
 		local integrity = if type(value) == "number" then value else 100
 		local stage = _stageFor(integrity)
 		if stage ~= _stage then
+			local raised = stage > _stage
 			_apply(stage)
 			_stage = stage
+			if raised then
+				_onStageUp(model, stage)
+			end
 		end
 	end
 	_conn = model:GetAttributeChangedSignal("IntegrityPercent"):Connect(refresh)
