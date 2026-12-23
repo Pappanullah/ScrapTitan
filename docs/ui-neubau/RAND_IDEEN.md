@@ -58,3 +58,13 @@
 30. Pupillen-Blick: die Seite liefert eine Tabelle, welche Teile dem Spieler nachschauen (look_at), damit das Spiel es nachbaut.
 31. Fehlerseite: die Seite zeigt rot, wenn ein Selbsttest ausfaellt, und sperrt den Download-Knopf.
 32. Importer-Spickzettel mit deutschen Menuenamen als Bild im Ordner `claude_design`.
+33. Importer-Spickzettel als Bild mit den deutschen Schalternamen, sobald der Nutzer sie nennt.
+34. `Glow`-Attribut auch fuer Lichter: Neon-Teile bekommen ein PointLight mit Teilfarbe, begrenzt auf 8 Lichter gleichzeitig.
+35. Brueckenskript pruefen lassen: nach dem Bau misst es Boden, Blick und Teilezahl selbst und meldet PASS oder FAIL.
+36. Master-Prompt-Regel: Teile, die im Spiel animiert werden (Kanone, Unterkiefer), bekommen das Praefix `move_`.
+37. Zweitteile des Importers (Ziffer 2) automatisch zu einem Teil verschmelzen (MeshPart-Merge per EditableMesh).
+38. Gegner-Farbvarianten ueber `Color`-Multiplikation: weisse Teile mit Vertexfarben lassen sich billig umfaerben (Frost-Version ohne neues Modell).
+39. Test 38: BB-Vorlagen im Place pruefen (Boden, Blick, Namen) per Studio-Skript im Gate-Protokoll.
+40. Turntable-Kontaktbogen aus dem Studio-Import je Gegner automatisch fotografieren.
+41. Teile-Budget-Anzeige im Studio: Dreiecke je BB-Vorlage per EditableMesh in eine Liste.
+42. Blick-Pfeil-Teil im Master-Prompt (nur in der Seite sichtbar), damit die Blickrichtung im Import nie wieder geraten wird.

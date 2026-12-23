@@ -171,7 +171,9 @@ local function _buildMeshParts(
 			if hex then
 				d.Color = Color3.fromHex(hex)
 			end
-			d.Material = if hex and MESH_GLOW[string.upper(hex)]
+			-- Neon: Hex aus MESH_GLOW oder Attribut Glow (Teile mit Vertexfarben behalten ihre Farben)
+			d.Material = if (hex and MESH_GLOW[string.upper(hex)])
+					or d:GetAttribute("Glow") == true
 				then Enum.Material.Neon
 				else Enum.Material.SmoothPlastic
 			d.Anchored = false

@@ -142,3 +142,6 @@ Quelle: https://create.roblox.com/docs/production/publishing/kids-and-select
 | tests/run_all.luau Check 37 | Pruefung | GLB-Ordner `claude_design`: Namen eindeutig, Dreiecke im Budget, v2 mit 8 Clips und extras | gruen mit 4 GLB (C) |
 | Claude-Design-Seite `__snail.runCheck()` | Seiten-Haken | Selbsttest der Seite als PASS/FAIL-Liste | benutzt: stimmt mit eigener Messung ueberein (C) |
 | Mini-Server mit PUT (Scratchpad) | Hilfsmittel | Seite ausliefern, Bilder und GLB aus der Seite abholen | benutzt, nach Gebrauch gestoppt |
+| tools/referenzen/studio_bb_aus_import.luau | Werkzeug (Studio, Edit) | baut aus einem importierten GLB die Vorlage `BB_<Id>`: Ursprung, 180 Grad, Color weiss, Glow-Attribut | geschrieben, selene 0/0/0, Lauf am Import folgt (D) |
+| Studio `CreateEditableMeshAsync` | Messweg | Dreiecke je MeshPart eines importierten Modells lesen | benutzt: 2463, gleich der GLB (B) |
+| claude_design/MASTER_PROMPT_v2.md | Vorlage | Master-Prompt mit Regeln A bis K aus allen Messungen | geschrieben (D), Lauf mit v2 folgt |

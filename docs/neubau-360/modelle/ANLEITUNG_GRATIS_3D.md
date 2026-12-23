@@ -96,3 +96,21 @@ Urteil: Lauf 2 gleicht der Referenz deutlich mehr als Lauf 1 (graubraune, geniet
 
 ## Paket 0: Studio-Import (Stand 23.12.2026)
 Im ganzen DataModel kein importiertes Modell (0 Treffer, M-0626). Das Studio des Nutzers ist deutsch (Datei, Importieren). Noch offen, bis der Nutzer die Wiederholung mit den deutschen Schritten macht.
+
+## Paket 0, Ergebnis des Studio-Imports (23.12.2026 abends, Beweis B in der Edit-Ansicht)
+Der Nutzer hat `lava_snail_bot_lava.glb` (v1, nicht v2) importiert. Gemessen und fotografiert (Bilder `docs/neubau-360/fotos/claude_design_import_vorne_studio.jpg`, `..._seite_studio.jpg`, `..._hinten_studio.jpg`, `..._weiss_neon_studio.jpg`):
+
+| Frage | Ergebnis |
+|---|---|
+| Hierarchie | `lava_snail_bot_lava` (Model) > `lava_snail_bot` (Model) > je Teil ein Model `<teil>_Node` > MeshPart(s) |
+| Teile | 10 Knoten werden 15 MeshParts: Knoten mit zwei Materialien ergeben ein Zweitteil mit Ziffer 2 (`base_slime2`, `shell2`, `eye_L2`, `eye_R2`, `lava_cracks2`) |
+| Namen | MeshPart heisst wie der Knoten, exakt |
+| Vertexfarben | kommen an und werden dargestellt (blaue Schale, orange Lava, schwarze Pupillen) |
+| Part-Farbe und Material | Color 163,162,165 (Standardgrau), Material Plastic; das Grau verdunkelt die Vertexfarben, mit Color weiss und Neon an Leuchtteilen deutlich leuchtender |
+| Masstab | 1 GLB-Einheit = 1 Stud; Teile-Box 4,86 x 5,32 x 7,39 wie in der GLB |
+| Dreiecke | 2463 (per EditableMesh je Teil gelesen), gleich der GLB |
+| Blickrichtung | Gesicht schaut nach +Z, im Spiel ist vorne -Z: 180 Grad drehen |
+| Pivot | nach dem Import Boden-Mitte der Teile-Box; die erste Abfrage lieferte noch Platzierungswerte, Model:GetBoundingBox lag neben der Geometrie: Teile-CFrames lesen |
+| Texturen | keine (TextureID leer) |
+
+Folgen: `tools/referenzen/studio_bb_aus_import.luau` baut aus dem Import die Vorlage `BB_<Id>` (Boden Y 0, Mitte 0, gedreht, Color weiss, Attribut Glow); `EnemyService` kennt dafuer jetzt das Teil-Attribut `Glow` (Neon ohne Hex). Master-Prompt v2 (`claude_design/MASTER_PROMPT_v2.md`) verlangt Vertexfarben mit weisser Materialfarbe und ein Material je Teil. **Noch offen:** Import von v2 (flache Materialfarben, M-0643) und Test des Brueckenskripts am Import.
