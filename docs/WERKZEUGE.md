@@ -136,3 +136,5 @@ Quelle: https://create.roblox.com/docs/production/publishing/kids-and-select
 | Blender-MCP search_assets/import_asset | Werkzeug | Poly Haven, Sketchfab, Poly Pizza | geprueft: Addon zu alt, Bibliotheken aus; braucht Update mit Ja des Nutzers |
 | nvidia-smi | Messung | Grafikspeicher | benutzt: RTX 4060 Laptop, 8188 MiB |
 | rezepte.json (gratis3d) | Datei | Namen, Mesh-IDs, Groessen, Lage erzeugter Modelle zum Wiederaufbau | angelegt fuer 3 Testmodelle |
+| Claude Design (Master-Prompt, HTML + GLB) | Claude-Funktion | Modell mit exakten Teilnamen, Dreiecksbudget, Varianten, Showcase-Seite | benutzt: Lava Snail Bot, GLB zurueckgelesen (C), ohne Referenzbild schwach in der Aehnlichkeit |
+| Blender import_scene.gltf | Messung | GLB aus Claude Design in Blender pruefen | benutzt: 10 Meshes, 2463 Dreiecke, Vertexfarben |

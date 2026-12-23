@@ -66,3 +66,12 @@ Zieltabelle: Gegner hoechstens 2500 Flaechen, Boss 5000, Titan 8000, Begleiter 3
 5. Zonenweise umstellen, auffaelligste zuerst; die alten `BB_`-Modelle bleiben bis zur Abnahme.
 
 Rezepte der drei Testmodelle: `docs/neubau-360/modelle/gratis3d/rezepte.json`. Die Asset-Nummern gehoeren nur in Vorlagen und Doku, nie nach `src/`.
+
+## Nachtrag: Claude Design als Quelle (23.12.2026)
+Der Nutzer hat entschieden, kuenftig Modelle in Claude Design zu bauen (Master-Prompt, eine HTML-Datei mit WebGL, GLB-Export). Erster Lauf: `claude_design/lava_snail_bot.html` (ohne Referenzbild).
+
+Messung der exportierten GLB (Beweis C, Datei zurueckgelesen): gueltig, 10 Teile mit exakten Namen, 2463 Dreiecke (Eis-Variante 2301), Boden Y = 0, Front -Z, Masse 4,86 x 5,32 x 7,39 (Ziel 4,6 x 5,2 x 7,2), Vertexfarben, Leuchtteile als eigene Materialien; **keine Animationsclips, keine extras, flache Hierarchie**. Blender-Import: 10 Meshes, 2463 Dreiecke, Vertexfarben vorhanden (C).
+
+Vergleich: `docs/neubau-360/modelle/gegner/vergleich_claude_design_lavaslug.png` (Referenz, Blender-Eigenbau, Claude Design). Claude Design ist sauberer und kindlicher als der Eigenbau, weicht aber ohne Referenzbild stark von der Vorlage ab; `generate_mesh` lag in der Farbe naeher an der Referenz, hat aber matschige Texturen und keine festen Teile.
+
+Offen vor der Serie: Zweitlauf mit angehaengtem Referenzbogen (`referenz_LavaSlug_Bogen.png`), ein Test-Import der GLB in Studio (durch den Nutzer), Skript GLB zu FBX (M-0619). Prompt-Zusaetze: `claude_design/PROMPT_ZUSATZ.md`. Mischweg moeglich: Claude Design fuer saubere Teile und Rigg-Vorbereitung, `generate_mesh` fuer Referenz-Treue.
