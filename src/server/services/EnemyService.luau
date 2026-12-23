@@ -22,6 +22,7 @@ local ZoneIsland = require(world:WaitForChild("areas"):WaitForChild("ZoneIsland"
 local Scenery = require(world:WaitForChild("SceneryKit"))
 local CarryService = require(script.Parent:WaitForChild("CarryService"))
 local PlayerDataService = require(script.Parent:WaitForChild("PlayerDataService"))
+local AttackFx = require(script.Parent:WaitForChild("AttackFx"))
 
 local EnemyService = {}
 
@@ -518,6 +519,17 @@ local function _place(e: Enemy, pos: Vector3, lookAt: Vector3?): ()
 	end
 end
 
+-- Koerper-Auftakt: duckt sich, lehnt zurueck, zittert; Staerke waechst bis zum Schlag
+local function _pose(e: Enemy, now: number): ()
+	local total = math.max(0.1, e.def.windup)
+	local progress = 1 - math.max(0, e.stateUntil - now) / total
+	e.root.CFrame = e.root.CFrame * AttackFx.windupOffset(progress, now)
+end
+
+local function _impact(e: Enemy, at: Vector3, radius: number): ()
+	AttackFx.burst(at, radius, e.def.accent, GROUND_Y)
+end
+
 local function _clampToIsland(e: Enemy, pos: Vector3): Vector3
 	local offset = _flat(pos - e.center)
 	local limit = ZoneIsland.RADIUS - 6
@@ -551,8 +563,10 @@ local function _meleeStep(e: Enemy, near: Near, distance: number, now: number, d
 	local def = e.def
 	if e.state == "windup" then
 		_place(e, e.pos, near.root.Position)
+		_pose(e, now)
 		if now >= e.stateUntil then
 			_clearRing(e)
+			_impact(e, e.pos, def.range)
 			local after = (_flat(near.root.Position) - _flat(e.pos)).Magnitude
 			if after <= def.range + 1.5 and _hurt(near, def.damage, now) then
 				if def.behavior == "thief" and not e.stolen then
@@ -605,6 +619,7 @@ local function _chargerStep(e: Enemy, near: Near, distance: number, now: number,
 	local def = e.def
 	if e.state == "windup" then
 		_place(e, e.pos, e.pos + (e.dir or Vector3.zAxis))
+		_pose(e, now)
 		if now >= e.stateUntil then
 			_clearRing(e)
 			e.state = "dash"
@@ -619,6 +634,7 @@ local function _chargerStep(e: Enemy, near: Near, distance: number, now: number,
 			_hurt(near, def.damage, now)
 		end
 		if now >= e.stateUntil then
+			_impact(e, e.pos, 5)
 			e.state = "recover"
 			e.stateUntil = now + 1.6
 		end
@@ -645,6 +661,8 @@ end
 local function _jumperStep(e: Enemy, near: Near, distance: number, now: number, dt: number): ()
 	local def = e.def
 	if e.state == "windup" then
+		_place(e, e.pos, e.mark)
+		_pose(e, now)
 		if now >= e.stateUntil then
 			_clearRing(e)
 			e.state = "leap"
@@ -661,6 +679,7 @@ local function _jumperStep(e: Enemy, near: Near, distance: number, now: number, 
 		local pos = Vector3.new(flat.X, GROUND_Y + ROOT_LIFT + math.sin(t * math.pi) * 9, flat.Z)
 		_place(e, pos, to)
 		if t >= 1 then
+			_impact(e, to, def.range)
 			if (_flat(near.root.Position) - _flat(to)).Magnitude <= def.range then
 				_hurt(near, def.damage, now)
 			end
@@ -691,6 +710,8 @@ end
 local function _spitterStep(e: Enemy, near: Near, distance: number, now: number, dt: number): ()
 	local def = e.def
 	if e.state == "windup" then
+		_place(e, e.pos, e.mark)
+		_pose(e, now)
 		if now >= e.stateUntil then
 			_clearRing(e)
 			if e.mark and (_flat(near.root.Position) - _flat(e.mark)).Magnitude <= 6.5 then
@@ -714,6 +735,14 @@ local function _spitterStep(e: Enemy, near: Near, distance: number, now: number,
 		e.nextAttackAt = now + 2.8
 		e.ring = _ring(e.mark, 6.5, def.windup)
 		_place(e, e.pos, near.root.Position)
+		AttackFx.projectile(
+			e.pos + Vector3.new(0, 2.6, 0),
+			e.mark,
+			def.windup,
+			def.accent,
+			6.5,
+			GROUND_Y
+		)
 	elseif distance > def.range - 6 then
 		_moveToward(e, near.root.Position, def.speed, dt)
 	elseif distance < 14 then
@@ -724,8 +753,12 @@ end
 local function _bloomStep(e: Enemy, near: Near, _distance: number, now: number, _dt: number): ()
 	local def = e.def
 	if e.state == "windup" then
+		_place(e, e.pos)
+		_pose(e, now)
 		if now >= e.stateUntil then
+			_place(e, e.pos)
 			_clearRing(e)
+			_impact(e, e.pos, def.range)
 			if (_flat(near.root.Position) - _flat(e.pos)).Magnitude <= def.range then
 				_hurt(near, def.damage, now)
 			end

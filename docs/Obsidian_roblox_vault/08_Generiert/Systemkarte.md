@@ -12,6 +12,7 @@ Neu erzeugen: `lune run tools/docs_zahlen_schreiben.luau`. Zahlen: `docs/ZAHLEN.
 - [[AnalyticsService]]
 - [[ArtDirectionService]]
 - [[AssetHydratorService]]
+- AttackFx (keine Notiz)
 - BadgeAwardService (keine Notiz)
 - BonusCoinService (keine Notiz)
 - BoostService (keine Notiz)
