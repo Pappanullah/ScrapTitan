@@ -128,3 +128,5 @@ Quelle: https://create.roblox.com/docs/production/publishing/kids-and-select
 | pruefer-rollen | Skill | elf Rollen | nur geschrieben |
 | opus-berater | Skill + Agent berater | Opus-Rat, max 3 je Paket | einmal benutzt: fand 3 echte Fehler |
 | datei_inventar.py | Werkzeug | Groesse, Hash, Verweise | einmal benutzt (Aufraeum-Inventar) |
+| kontaktbogen.py | Werkzeug | Mini-Sammelbloecke je Kategorie mit Dateiname unter jedem Bild | benutzt: 16 Boegen aus 270 Bildern, einer von mir angesehen |
+| gesamtsammlung.py | Werkzeug | erzeugt GESAMTSAMMLUNG.md, LUECKENMATRIX.md, 30 Gemini-Auftraege | benutzt: 270 Bilder, 30 Auftraege; Bereichs-Zuordnung von mir von Hand gesetzt (Stufe D, nicht Bild fuer Bild geprueft) |
