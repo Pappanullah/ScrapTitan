@@ -78,3 +78,13 @@
 50. Handy-Messung: 20 Schnecken gleichzeitig und Bildrate lesen (Paket 5).
 51. Teile mit Gleichfarbe per Brueckenskript zu einem Teil verschmelzen (21 auf 12).
 52. Importierte Motor6D behalten und die Clips mit einem Animator abspielen statt Gegner-Wurzel zu bewegen.
+53. Ein Knopf "naechstes Paket" im Handoff: ein Skript sagt dem Nutzer, welches Paket als Naechstes dran ist, anhand der Dateien unter `ausgabe`.
+54. Fortschrittsliste `pakete/00_UEBERSICHT.md` automatisch mit Haken fuellen, sobald eine GLB abgegeben und gemessen ist.
+55. Gegner-Bogen neu von Gemini zeichnen lassen: je Gegner ein einzelnes grosses Bild in vier Ansichten statt sechs kleiner Zeilen.
+56. Master-Prompt in zwei Teile schneiden (Regeln und Brief), damit der Nutzer nur den kurzen Brief austauscht.
+57. Brief-Uebersetzer: ein kleiner Wortschatz Deutsch zu Englisch fuer die Zielaussehen-Saetze.
+58. Familienbau: ein Paket je Golem-Familie (4 Golems mit gemeinsamem Skelett und je einem eigenen Kopf).
+59. Zonen-Palette als Bild im Paket (sechs Farbfelder aus dem Spiellicht gemessen).
+60. Kopf-Paket fuer Bosse: zuerst nur der Kopf (Medaille aus Bogen 284), dann der Koerper.
+61. Titan-Teileplan: eine Liste je Titan, welche acht Panzerteile abfallen und in welcher Reihenfolge.
+62. Begleiter-Mutationen (Bild 173) als Farbvarianten ueber Parameter.

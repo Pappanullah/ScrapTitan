@@ -1,0 +1,10 @@
+# Anleitung Jaeger
+Begleiter, bis 3000 Dreiecke
+
+1. Oeffne **Claude Design**, starte ein **neues Design**.
+2. Plus-Zeichen im Nachrichtenfeld: haenge die Bilder aus diesem Ordner an (Jaeger_ref.jpg, Jaeger_posen.jpg).
+3. Oeffne `PROMPT.md`, Strg+A, Strg+C, im Nachrichtenfeld Strg+V, abschicken.
+4. Warten, dann unten auf **Download GLB**. Alle Zeilen im Spec check sollen gruen sein.
+5. Datei ablegen unter `C:\Dev\Roblox\ScrapTitan\docs\neubau-360\modelle\claude_design\ausgabe\Jaeger.glb`, mir **Jaeger ist da** sagen.
+
+Hinweis: Dieses Modell ist groesser als ein Gegner (COMPANION). Wenn die Seite abbricht oder zu lang wird, schreibe in dieselbe Unterhaltung: `Continue with run B (details and animation).`

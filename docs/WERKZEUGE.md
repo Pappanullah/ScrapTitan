@@ -147,3 +147,4 @@ Quelle: https://create.roblox.com/docs/production/publishing/kids-and-select
 | claude_design/MASTER_PROMPT_v2.md | Vorlage | Master-Prompt mit Regeln A bis K aus allen Messungen | geschrieben (D), Lauf mit v2 folgt |
 | tools/referenzen/studio_bb_aus_import.luau (Lauf) | Brueckenskript, gelaufen | v2-Import zu `BB_LavaSlug`, im Spiel gespawnt und fotografiert, danach Testreste entfernt | benutzt (B), Foto `claude_design_v2_lavaslug_im_spiel_pc.jpg` |
 | Studio-Importer: Clips | Befund | wandelt GLB-Clips in KeyframeSequences um (ServerStorage.RBX_ANIMSAVES) | gemessen (B), 8 Sequenzen |
+| tools/referenzen/pakete_bauen.py | Werkzeug | baut aus Tabelle, EnemyConfig und Modellbogen 80 Claude-Design-Pakete (40 Gegner, 12 Bosse, 20 Titanen, 8 Begleiter: PROMPT.md, Ausschnitte, ANLEITUNG.md) | gelaufen, Kontaktbogen der Vorderansichten geprueft (B) |
