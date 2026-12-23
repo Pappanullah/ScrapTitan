@@ -22,6 +22,11 @@ local function _claim(seconds: number): boolean
 	return true
 end
 
+-- vor einem Mehrfach-Angriff pruefen, ob genug Effekt-Plaetze frei sind (ein Burst zaehlt wie ein Platz)
+function AttackFx.canSpend(count: number): boolean
+	return _live + count * 2 <= MAX_LIVE
+end
+
 function AttackFx.burst(at: Vector3, radius: number, color: Color3, groundY: number): ()
 	if not _claim(1.5) then
 		return

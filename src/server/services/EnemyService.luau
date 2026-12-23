@@ -60,6 +60,10 @@ type Enemy = {
 	idleSince: number,
 	nextHealAt: number,
 	owner: string?,
+	moveCount: number,
+	hitRadius: number,
+	dmgMult: number,
+	marks: { Vector3 }?,
 }
 
 type CarriedItemLike = {
@@ -569,8 +573,53 @@ end
 -- Verhalten
 -- ---------------------------------------------------------------------------
 
+local function _heavy(def: Def): boolean
+	return def.behavior == "chaser" or def.behavior == "tank"
+end
+
 local function _meleeStep(e: Enemy, near: Near, distance: number, now: number, dt: number): ()
 	local def = e.def
+	if e.state == "slam" then
+		_place(e, e.pos, near.root.Position)
+		_pose(e, now)
+		if now >= e.stateUntil then
+			_clearRing(e)
+			_place(e, e.pos, near.root.Position)
+			_impact(e, e.pos, 8)
+			for _, other in _livePlayers() do
+				if (_flat(other.root.Position) - _flat(e.pos)).Magnitude <= 8 then
+					_hurt(other, def.damage * 1.2, now)
+				end
+			end
+			e.state = "recover"
+			e.stateUntil = now + 0.9
+		end
+		return
+	end
+	if e.state == "lungeup" then
+		_place(e, e.pos, e.pos + (e.dir or Vector3.zAxis))
+		_pose(e, now)
+		if now >= e.stateUntil then
+			_clearRing(e)
+			e.state = "lunge"
+			e.stateUntil = now + 0.45
+		end
+		return
+	end
+	if e.state == "lunge" then
+		local dir = e.dir or Vector3.zAxis
+		_place(e, _clampToIsland(e, e.pos + dir * 30 * dt), e.pos + dir * 4)
+		if (_flat(near.root.Position) - _flat(e.pos)).Magnitude < 4.2 then
+			_hurt(near, def.damage, now)
+		end
+		if now >= e.stateUntil then
+			_impact(e, e.pos, 5)
+			_place(e, e.pos, near.root.Position)
+			e.state = "recover"
+			e.stateUntil = now + 1.1
+		end
+		return
+	end
 	if e.state == "swing" then
 		_place(e, e.pos, near.root.Position)
 		_pose(e, now)
@@ -617,7 +666,23 @@ local function _meleeStep(e: Enemy, near: Near, distance: number, now: number, d
 		end
 		return
 	end
-	if distance <= def.range then
+	local pick = e.moveCount % 3
+	if _heavy(def) and pick == 2 and distance <= 18 then
+		-- Ausfallschritt: Anlauf nach dem Auftakt, Warnlinie ist so breit wie die Trefferflaeche
+		e.moveCount += 1
+		local dir = _flat(near.root.Position - e.pos).Unit
+		e.dir = dir
+		e.state = "lungeup"
+		e.stateUntil = now + math.max(0.8, def.windup)
+		e.ring = _line(e.pos, dir, 16, 9, math.max(0.8, def.windup))
+	elseif distance <= def.range and _heavy(def) and pick == 1 then
+		-- Bodenschlag: Kreis um den Gegner, trifft jeden Spieler darin
+		e.moveCount += 1
+		e.state = "slam"
+		e.stateUntil = now + math.max(0.9, def.windup)
+		e.ring = _ring(e.pos, 8, math.max(0.9, def.windup))
+	elseif distance <= def.range then
+		e.moveCount += 1
 		e.state = "swing"
 		e.stateUntil = now + def.windup
 		e.ring = _ring(e.pos, def.range + 1.5, def.windup)
@@ -725,8 +790,11 @@ local function _spitterStep(e: Enemy, near: Near, distance: number, now: number,
 		_pose(e, now)
 		if now >= e.stateUntil then
 			_clearRing(e)
-			if e.mark and (_flat(near.root.Position) - _flat(e.mark)).Magnitude <= 6.5 then
-				_hurt(near, def.damage, now)
+			for _, spot in e.marks or { e.mark or e.pos } do
+				if (_flat(near.root.Position) - _flat(spot)).Magnitude <= e.hitRadius then
+					_hurt(near, def.damage * e.dmgMult, now)
+					break
+				end
 			end
 			e.state = "recover"
 			e.stateUntil = now + 1
@@ -740,20 +808,57 @@ local function _spitterStep(e: Enemy, near: Near, distance: number, now: number,
 		return
 	end
 	if distance <= def.range and now >= e.nextAttackAt then
-		e.mark = Vector3.new(near.root.Position.X, e.pos.Y, near.root.Position.Z)
-		e.state = "windup"
-		e.stateUntil = now + def.windup
-		e.nextAttackAt = now + 2.8
-		e.ring = _ring(e.mark, 6.5, def.windup)
+		local center = Vector3.new(near.root.Position.X, e.pos.Y, near.root.Position.Z)
+		local pick = e.moveCount % 3
+		e.moveCount += 1
+		e.mark = center
+		e.marks = nil
+		e.hitRadius = 6.5
+		e.dmgMult = 1
+		local windup = def.windup
+		local fire = windup * 0.5
+		local flight = windup * 0.5
 		_place(e, e.pos, near.root.Position)
-		AttackFx.projectile(
-			e.pos + Vector3.new(0, 2.6, 0),
-			e.mark,
-			def.windup,
-			def.accent,
-			6.5,
-			GROUND_Y
-		)
+		if pick == 1 and AttackFx.canSpend(3) then
+			-- Dreifach-Salve: drei Einschlaege nebeneinander, eng genug, dass man wegrennen muss
+			local side = _flat(near.root.Position - e.pos).Unit:Cross(Vector3.yAxis)
+			e.marks = { center, center + side * 7, center - side * 7 }
+			e.hitRadius = 4.5
+			e.ring = _ring(center, 4.5, windup)
+			_ring(center + side * 7, 4.5, windup)
+			_ring(center - side * 7, 4.5, windup)
+		elseif pick == 2 then
+			-- grosser Wurf: laengerer Auftakt, grosser Kreis, mehr Schaden
+			windup = windup + 0.5
+			fire = windup * 0.5
+			flight = windup * 0.5
+			e.hitRadius = 9
+			e.dmgMult = 1.3
+			e.ring = _ring(center, 9, windup)
+		else
+			e.ring = _ring(center, 6.5, windup)
+		end
+		e.state = "windup"
+		e.stateUntil = now + windup
+		e.nextAttackAt = now + windup + 2.2
+		local targets = e.marks or { center }
+		local color = def.accent
+		local radius = e.hitRadius
+		task.delay(fire, function()
+			if e.dead or e.state ~= "windup" then
+				return
+			end
+			for _, spot in targets do
+				AttackFx.projectile(
+					e.pos + Vector3.new(0, 2.6, 0),
+					spot,
+					flight,
+					color,
+					radius,
+					GROUND_Y
+				)
+			end
+		end)
 	elseif distance > def.range - 6 then
 		_moveToward(e, near.root.Position, def.speed, dt)
 	elseif distance < 14 then
@@ -908,7 +1013,15 @@ local function _stepEnemy(e: Enemy, list: { Near }, now: number, dt: number): ()
 	local inAggro = distance <= aggroRange or (e.target ~= nil and now - e.targetSince < 6)
 	if not inAggro then
 		-- zurueck nach Hause und erholen
-		if e.state == "windup" or e.state == "swing" or e.state == "dash" or e.state == "leap" then
+		if
+			e.state == "windup"
+			or e.state == "swing"
+			or e.state == "dash"
+			or e.state == "leap"
+			or e.state == "slam"
+			or e.state == "lungeup"
+			or e.state == "lunge"
+		then
 			_clearRing(e)
 			e.state = "chase"
 			_place(e, _groundPos(def, e.pos))
@@ -1003,6 +1116,9 @@ _spawn = function(def: Def, position: Vector3, center: Vector3, test: boolean): 
 		stolen = nil,
 		fleeUntil = 0,
 		idleSince = 0,
+		moveCount = 0,
+		hitRadius = 6.5,
+		dmgMult = 1,
 		nextHealAt = 0,
 		owner = nil,
 	}
