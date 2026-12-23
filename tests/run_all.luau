@@ -2180,6 +2180,92 @@ do
 	end
 end
 
+-- 37. Claude-Design-Modelle: jede GLB hat eindeutige Teilnamen und bleibt im Dreiecksbudget; ab Lauf v2 mit 8 Clips und extras
+do
+	local checkName =
+		"37. Claude-Design-GLB: Namen eindeutig, Dreiecke im Budget, v2 mit Clips und extras"
+	local serde = require("@lune/serde")
+	local dir = "docs/neubau-360/modelle/claude_design"
+	local problems: { string } = {}
+	local files = 0
+	for _, entry in fs.readDir(dir) do
+		if string.match(entry, "%.glb$") then
+			files += 1
+			local data = fs.readFile(dir .. "/" .. entry)
+			if string.sub(data, 1, 4) ~= "glTF" then
+				table.insert(problems, entry .. ": keine GLB")
+			else
+				local jsonLen = string.unpack("<I4", data, 13)
+				local json = serde.decode("json", string.sub(data, 21, 20 + jsonLen))
+				local budget = 2500
+				if string.find(entry, "boss", 1, true) then
+					budget = 5000
+				elseif string.find(entry, "titan", 1, true) then
+					budget = 8000
+				elseif string.find(entry, "companion", 1, true) then
+					budget = 3000
+				end
+				local seen: { [string]: boolean } = {}
+				local tris = 0
+				local withExtras = 0
+				local meshNodes = 0
+				for _, node in json.nodes do
+					if seen[node.name] then
+						table.insert(problems, entry .. ": doppelter Teilname " .. node.name)
+					end
+					seen[node.name] = true
+					if node.mesh ~= nil then
+						meshNodes += 1
+						if node.extras ~= nil then
+							withExtras += 1
+						end
+						for _, prim in json.meshes[node.mesh + 1].primitives do
+							local acc = if prim.indices ~= nil
+								then json.accessors[prim.indices + 1]
+								else json.accessors[prim.attributes.POSITION + 1]
+							tris += acc.count // 3
+						end
+					end
+				end
+				if tris > budget then
+					table.insert(
+						problems,
+						string.format("%s: %d Dreiecke, Budget %d", entry, tris, budget)
+					)
+				end
+				if string.find(entry, "_v%d") and not string.find(entry, "_v1") then
+					local clips = if json.animations then #json.animations else 0
+					if clips < 8 then
+						table.insert(
+							problems,
+							string.format("%s: nur %d Clips (8 erwartet)", entry, clips)
+						)
+					end
+					if withExtras ~= meshNodes then
+						table.insert(
+							problems,
+							string.format(
+								"%s: %d von %d Teilen ohne extras",
+								entry,
+								meshNodes - withExtras,
+								meshNodes
+							)
+						)
+					end
+				end
+			end
+		end
+	end
+	if files == 0 then
+		table.insert(problems, "keine GLB im Ordner " .. dir)
+	end
+	if #problems == 0 then
+		recordPass(checkName, files .. " GLB geprueft")
+	else
+		recordFail(checkName, table.concat(problems, "; "))
+	end
+end
+
 stdio.write(string.format("\nSummary:%d passed, %d failed\n", passed, failed))
 if failed > 0 then
 	process.exit(1)

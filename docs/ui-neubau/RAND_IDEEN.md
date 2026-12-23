@@ -48,3 +48,13 @@
 20. Neon-Augen als Standardteil: eine kleine Augen-Vorlage, die jedes erzeugte Modell bekommt (Hex je Zone).
 21. Poly-Haven-Texturen (CC0) fuer Boden und Kulissen nach dem Addon-Update pruefen.
 22. Zonenweise Umstellung mit Vorher/Nachher-Foto je Gegner im Album `docs/neubau-360/fotos`.
+23. Neutralhintergrund-Schalter in der Claude-Design-Seite (Himmel und Boden aus), damit Umrisstests sauber sind.
+24. Lavapfuetze, Pfuetzen-Spritzer und Rauch als eigene Teile `lava_pool`, `steam_L/R` in jedem Lava-Gegner-Brief.
+25. Teile-Zusammenlegen-Schalter im Export: Teile gleicher Farbe zu einem Mesh verschmelzen (weniger MeshParts im Spiel).
+26. Zonen-Palette als Parameter: dieselbe Schnecke in 6 Zonenfarben als billige Zusatzgegner.
+27. Test 38: Spielnamen-Export der GLB (`<Id>__<teil>__<HEX>`) gegen `MESH_GLOW` pruefen.
+28. Kontaktbogen-Knopf der Seite automatisch per `__snail` fuer jedes Modell erzeugen lassen und im Spielbuch ablegen.
+29. Dreh-Teller-Renderbild je Figur aus der Seite als Sammelalbum-Karte.
+30. Pupillen-Blick: die Seite liefert eine Tabelle, welche Teile dem Spieler nachschauen (look_at), damit das Spiel es nachbaut.
+31. Fehlerseite: die Seite zeigt rot, wenn ein Selbsttest ausfaellt, und sperrt den Download-Knopf.
+32. Importer-Spickzettel mit deutschen Menuenamen als Bild im Ordner `claude_design`.

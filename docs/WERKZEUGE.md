@@ -138,3 +138,7 @@ Quelle: https://create.roblox.com/docs/production/publishing/kids-and-select
 | rezepte.json (gratis3d) | Datei | Namen, Mesh-IDs, Groessen, Lage erzeugter Modelle zum Wiederaufbau | angelegt fuer 3 Testmodelle |
 | Claude Design (Master-Prompt, HTML + GLB) | Claude-Funktion | Modell mit exakten Teilnamen, Dreiecksbudget, Varianten, Showcase-Seite | benutzt: Lava Snail Bot, GLB zurueckgelesen (C), ohne Referenzbild schwach in der Aehnlichkeit |
 | Blender import_scene.gltf | Messung | GLB aus Claude Design in Blender pruefen | benutzt: 10 Meshes, 2463 Dreiecke, Vertexfarben |
+| tools/referenzen/glb_messen.py | Werkzeug | liest eine GLB zurueck: Knoten, Hierarchie, Clips, extras, Dreiecke, Box, Boden | benutzt: Lauf 1 und Lauf 2 der Lava-Schnecke (C) |
+| tests/run_all.luau Check 37 | Pruefung | GLB-Ordner `claude_design`: Namen eindeutig, Dreiecke im Budget, v2 mit 8 Clips und extras | gruen mit 4 GLB (C) |
+| Claude-Design-Seite `__snail.runCheck()` | Seiten-Haken | Selbsttest der Seite als PASS/FAIL-Liste | benutzt: stimmt mit eigener Messung ueberein (C) |
+| Mini-Server mit PUT (Scratchpad) | Hilfsmittel | Seite ausliefern, Bilder und GLB aus der Seite abholen | benutzt, nach Gebrauch gestoppt |

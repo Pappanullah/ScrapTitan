@@ -75,3 +75,24 @@ Messung der exportierten GLB (Beweis C, Datei zurueckgelesen): gueltig, 10 Teile
 Vergleich: `docs/neubau-360/modelle/gegner/vergleich_claude_design_lavaslug.png` (Referenz, Blender-Eigenbau, Claude Design). Claude Design ist sauberer und kindlicher als der Eigenbau, weicht aber ohne Referenzbild stark von der Vorlage ab; `generate_mesh` lag in der Farbe naeher an der Referenz, hat aber matschige Texturen und keine festen Teile.
 
 Offen vor der Serie: Zweitlauf mit angehaengtem Referenzbogen (`referenz_LavaSlug_Bogen.png`), ein Test-Import der GLB in Studio (durch den Nutzer), Skript GLB zu FBX (M-0619). Prompt-Zusaetze: `claude_design/PROMPT_ZUSATZ.md`. Mischweg moeglich: Claude Design fuer saubere Teile und Rigg-Vorbereitung, `generate_mesh` fuer Referenz-Treue.
+
+## Paket 1: Zweitlauf v2 mit Referenzbild (Messung 23.12.2026, Beweis C und B)
+Datei `claude_design/lava_snail_bot_v2_lava.glb` (zurueckgelesen mit `gratis3d`-Messskript, Selbsttest der Seite `runCheck()` stimmt ueberein):
+
+| Was | Lauf 1 (ohne Bild) | Lauf 2 (mit Bild und Zusaetzen) |
+|---|---|---|
+| Teile mit Mesh | 10, flach | 21, Hierarchie (Tiefe bis 4) |
+| Dreiecke | 2463 | 2456 (Budget 2500) |
+| Massabweichung | +5,7 % Breite | 0,00 % (4,6 x 5,2 x 7,2) |
+| Clips | 0 | 8 (idle, walk, alert, attack, hit, death, victory, respawn) |
+| extras je Knoten | keine | glow-Flag und Farbe |
+| indiziert | nein (277 KB) | ja (286 KB mit Clips) |
+| Boden Y=0, Front -Z | ja | ja |
+| Drehpunkte am Gelenk | nein | Rohre und Stiele ja |
+
+Bild: `docs/neubau-360/modelle/gegner/vergleich_5wege_lavaslug.png` (Referenz, Blender-Eigenbau, generate_mesh, Claude Design 1 und 2, darunter 64-px- und 32-px-Graustufen; der Graustufentest ist wegen des Szenenhintergrunds nur eingeschraenkt aussagekraeftig, M-0630).
+
+Urteil: Lauf 2 gleicht der Referenz deutlich mehr als Lauf 1 (graubraune, genietete Schale, dicke Lava, Zahnrad am Rand, orangefarbenes Maul), bleibt aber zu hoch und schmal (Stiele lang und duenn, Kuppel hoch, kein Lavatuempel, M-0629). `generate_mesh` trifft Schalenform und Farbe weiterhin am besten, hat aber keine festen Teile und eine matschige Textur. Der Blender-Eigenbau gleicht der Vorlage am wenigsten.
+
+## Paket 0: Studio-Import (Stand 23.12.2026)
+Im ganzen DataModel kein importiertes Modell (0 Treffer, M-0626). Das Studio des Nutzers ist deutsch (Datei, Importieren). Noch offen, bis der Nutzer die Wiederholung mit den deutschen Schritten macht.
