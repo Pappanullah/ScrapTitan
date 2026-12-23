@@ -385,7 +385,7 @@ local function _drop(position: Vector3, item: CarriedItemLike, color: Color3): (
 	CarryService.registerDrop(part, item, 0.6)
 end
 
-local function _remove(e: Enemy): ()
+local function _remove(e: Enemy, delay: number?): ()
 	e.dead = true
 	_clearRing(e)
 	for _, p in e.parts do
@@ -395,7 +395,16 @@ local function _remove(e: Enemy): ()
 	if index then
 		table.remove(_enemies, index)
 	end
-	e.model:Destroy()
+	local model = e.model
+	if delay and delay > 0 then
+		-- Der Client zerlegt das Modell in Teile, bevor es verschwindet
+		model:SetAttribute("Dying", true)
+		task.delay(delay, function()
+			model:Destroy()
+		end)
+	else
+		model:Destroy()
+	end
 end
 
 local _spawn: (def: Def, position: Vector3, center: Vector3, test: boolean) -> Enemy
@@ -466,7 +475,7 @@ local function _die(e: Enemy): ()
 			PlayerDataService.sync(helper)
 		end
 	end
-	_remove(e)
+	_remove(e, 0.4)
 	_scheduleRespawn(e)
 end
 
@@ -491,6 +500,7 @@ function EnemyService.damage(
 	local ratio = math.clamp(e.hp / e.maxHp, 0, 1)
 	e.fill.Size = UDim2.fromScale(ratio, 1)
 	e.flashUntil = os.clock() + 0.12
+	e.model:SetAttribute("HitSeq", ((e.model:GetAttribute("HitSeq") :: number?) or 0) + 1)
 	for _, p in e.parts do
 		p.Transparency = 0.35
 	end
@@ -561,12 +571,13 @@ end
 
 local function _meleeStep(e: Enemy, near: Near, distance: number, now: number, dt: number): ()
 	local def = e.def
-	if e.state == "windup" then
+	if e.state == "swing" then
 		_place(e, e.pos, near.root.Position)
 		_pose(e, now)
 		if now >= e.stateUntil then
 			_clearRing(e)
-			_impact(e, e.pos, def.range)
+			_place(e, e.pos, near.root.Position)
+			_impact(e, e.pos, def.range + 1.5)
 			local after = (_flat(near.root.Position) - _flat(e.pos)).Magnitude
 			if after <= def.range + 1.5 and _hurt(near, def.damage, now) then
 				if def.behavior == "thief" and not e.stolen then
@@ -607,9 +618,9 @@ local function _meleeStep(e: Enemy, near: Near, distance: number, now: number, d
 		return
 	end
 	if distance <= def.range then
-		e.state = "windup"
+		e.state = "swing"
 		e.stateUntil = now + def.windup
-		e.ring = _ring(e.pos, def.range, def.windup)
+		e.ring = _ring(e.pos, def.range + 1.5, def.windup)
 	else
 		_moveToward(e, near.root.Position, def.speed, dt)
 	end
@@ -652,7 +663,7 @@ local function _chargerStep(e: Enemy, near: Near, distance: number, now: number,
 		e.state = "windup"
 		e.stateUntil = now + def.windup
 		e.nextAttackAt = now + 3.2
-		e.ring = _line(e.pos, dir, 28, 5, def.windup)
+		e.ring = _line(e.pos, dir, 28, 9, def.windup)
 	elseif distance > 12 then
 		_moveToward(e, near.root.Position, def.speed, dt)
 	end
@@ -897,6 +908,11 @@ local function _stepEnemy(e: Enemy, list: { Near }, now: number, dt: number): ()
 	local inAggro = distance <= aggroRange or (e.target ~= nil and now - e.targetSince < 6)
 	if not inAggro then
 		-- zurueck nach Hause und erholen
+		if e.state == "windup" or e.state == "swing" or e.state == "dash" or e.state == "leap" then
+			_clearRing(e)
+			e.state = "chase"
+			_place(e, _groundPos(def, e.pos))
+		end
 		if e.state ~= "buried" then
 			_moveToward(e, _groundPos(def, e.home), def.speed * 0.7, dt)
 			if (_flat(e.pos) - _flat(e.home)).Magnitude < 2 and e.hp < e.maxHp then
