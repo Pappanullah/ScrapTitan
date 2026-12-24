@@ -288,6 +288,11 @@ local function _attachSkin(
 			isMuted = false
 		else
 			local k = UiKit.kindForColor(color)
+			-- ein Knopf mit fester Bildart (zum Beispiel Gold ohne Schloss) behaelt sie bei jeder Farbe
+			local forced = button:GetAttribute("ForceSkinKind")
+			if k and typeof(forced) == "string" then
+				k = forced
+			end
 			if k then
 				button:SetAttribute("SkinKind", k)
 				isMuted = false
@@ -348,7 +353,17 @@ function UiKit.skinExisting(button: TextButton, kind: string): boolean
 	return true
 end
 
--- Kachel-Knopf wie im Referenzbild: gemaltes Symbol oben, Wort darunter (nur wenn das Bild da ist)
+-- Groesse der Rand-Kacheln MAP, GEAR, BOOK: am PC 88 x 84, am Handy 72 x 72 (Kinderfinger)
+function UiKit.navTileSize(): (number, number)
+	return UiTheme.phoneSize(88, 72), UiTheme.phoneSize(84, 72)
+end
+
+function UiKit.navTileIconSize(): number
+	return UiTheme.phoneSize(40, 32)
+end
+
+-- Kachel-Knopf wie im Referenzbild: gemaltes Symbol oben, Wort darunter (nur wenn das Bild da ist).
+-- Die Schrift liegt ganz innerhalb der Kachel: unten bleibt Platz fuer den dicken Bildrand.
 function UiKit.iconTile(button: TextButton, name: string, iconSize: number): boolean
 	local label = button:FindFirstChild("Label")
 	if not label or not label:IsA("TextLabel") or not UiKit.image("Icon_" .. name) then
@@ -360,15 +375,15 @@ function UiKit.iconTile(button: TextButton, name: string, iconSize: number): boo
 	local icon = UiKit.icon(button, name, "Gear", iconSize)
 	icon.Name = "TileIcon"
 	icon.AnchorPoint = Vector2.new(0.5, 0)
-	icon.Position = UDim2.new(0.5, 0, 0, 3)
+	icon.Position = UDim2.new(0.5, 0, 0, 6)
 	icon.ZIndex = label.ZIndex + 1
 	local pad = label:FindFirstChildOfClass("UIPadding")
 	if not pad then
 		pad = Instance.new("UIPadding")
 		pad.Parent = label
 	end
-	pad.PaddingTop = UDim.new(0, iconSize + 4)
-	pad.PaddingBottom = UDim.new(0, 3)
+	pad.PaddingTop = UDim.new(0, iconSize + 8)
+	pad.PaddingBottom = UDim.new(0, 12)
 	return true
 end
 

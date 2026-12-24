@@ -1,6 +1,6 @@
 # STATUS Kernauftrag (24.12.2026)
 
-Aktiver Bereich: 1 UI KOMPLETT. Schritt: A Inventar (laeuft).
+Aktiver Bereich: 1 UI KOMPLETT. Paket 1: HUD und Fenster Shop, Karte, Werkstatt, Mehr (Vorher-Fotos gemacht, Bau laeuft).
 Branch: andere-liga. Phase 0 erledigt (siehe unten).
 
 ## Abnahme Bereich 1 (Haken, wenn bewiesen)
@@ -13,10 +13,13 @@ Branch: andere-liga. Phase 0 erledigt (siehe unten).
 [ ] Politur-Runde (Durchklick-Video), elf Pruefer-Rollen, Note mindestens 9
 [ ] Gate gruen, Smoketest, Fotos PC und Handy
 
+## Befund Paket 1 (Fotos docs/KERN/fotos/bereich1_vorher, Stufe B/D)
+Gestalter-Note 5, Kind-Note 4. Selbst bestaetigt: DEV-Knopf ueber Chip, MAP/GEAR/BOOK Beschriftung angeschnitten, Collection-Schloss ueberlappt, Karte uneinheitlich (Reactor Core ohne Icon, kein Schloss), Werkstatt-Leiste ohne Namen, kleine Schrift. UI-Bibel und Bausteine existieren (docs/ui-neubau): Look-Bible nicht neu, nur durchsetzen.
+
 ## Naechste drei Schritte
-1. UI-Inventar aus src/client/ui plus hud gegen Referenzbilder (docs/ui-neubau/BILD_ZU_FENSTER.md) abgleichen.
-2. Ist-Fotos aller Fenster (PC, Handy-Simulation) als Vorher.
-3. Look-Bible und Style-Tile.
+1. Bauer-Ergebnis pruefen, Studio-Fotos nachher (PC, Handy-Simulation).
+2. Restliche Fenster fotografieren: Quests, Skills, Style, Daily, Einstellungen, Drohnen, Ladebildschirm, Sieg. (Mausklicks per MCP loesen Activated nicht aus: Fenster per Taste oder Skript oeffnen.)
+3. Daumen-Test und Handy-Simulation des HUD.
 
 ## Phase 0 (24.12.)
 Verschoben nach _archiv/2026-12-24/phase0_aufraeumen: 64 Markdown-Dateien (abgeschlossene Auftraege, altes Archiv, O76/O77-Staende, Welt-Staende, Qualitaets-Runden, Abnahmen, Research). Nicht angefasst: Obsidian-Vault, docs/neubau-360 (zweite Sitzung arbeitet dort), docs/ui-neubau.
@@ -30,3 +33,6 @@ Verschoben nach _archiv/2026-12-24/phase0_aufraeumen: 64 Markdown-Dateien (abges
 
 ## Offene Fragen an den User
 - keine.
+
+## Nebenauftrag Zweites Gehirn (Obsidian), seit 24.12.
+Phase 0 fertig. Phase 1: Plan liegt in docs/Obsidian_roblox_vault/10_Gehirn/00_Regeln.md, wartet auf Ok. UI Paket 1 (Bauer abgebrochen): Code geprueft (selene 0, 38 Pruefungen gruen), im Spiel noch nicht gesehen, weil Rojo in Studio nicht verbunden ist.

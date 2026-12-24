@@ -34,14 +34,15 @@ local function _build(): DevConsoleWindow.Handle
 	-- kleiner Knopf, damit es auch am Handy ohne Tastatur geht
 	local open = Instance.new("TextButton")
 	open.Name = "DevOpenButton"
-	-- nur Entwickler sehen ihn: rechter Rand unter dem Bonus, nicht neben der Figur
+	-- nur Entwickler sehen ihn: oben rechts links neben dem Zahnrad. Dort liegen weder Schilder aus der
+	-- Welt (die fruehere Stelle unter dem Bonus lag auf einem Stationsschild) noch Bonus oder Titan-Leiste.
 	open.AnchorPoint = Vector2.new(1, 0)
-	open.Position = UDim2.new(1, -10, 0, 150)
-	open.Size = UDim2.fromOffset(84, 48)
+	open.Position = UDim2.new(1, -72, 0, 14)
+	open.Size = UDim2.fromOffset(64, 44)
 	open.BackgroundColor3 = UiTheme.COLORS.ACCENT_AMBER
 	open.Font = Enum.Font.FredokaOne
 	open.Text = "DEV"
-	open.TextSize = 22
+	open.TextSize = 20
 	open.TextColor3 = UiTheme.COLORS.BG_VOID
 	open.AutoButtonColor = true
 	open.ZIndex = 10

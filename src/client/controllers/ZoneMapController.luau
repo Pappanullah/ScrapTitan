@@ -36,15 +36,18 @@ function ZoneMapController.init(): ()
 
 	local open = Instance.new("TextButton")
 	open.Name = "MapOpenButton"
+	local tileW, tileH = UiKit.navTileSize()
 	open.AnchorPoint = Vector2.new(0, 0.5)
 	open.Position = UDim2.new(0, 6, 0.5, 64)
 	UiTheme.placeByOrientation(open, UDim2.fromOffset(6, 312))
-	open.Size = UDim2.fromOffset(UiTheme.phoneSize(84, 62), UiTheme.phoneSize(52, 48))
+	open.Size = UDim2.fromOffset(tileW, tileH)
 	open.BackgroundColor3 = UiTheme.COLORS.ACCENT_CYAN
 	open.Font = Enum.Font.FredokaOne
 	open.Text = "KARTE"
 	open.TextScaled = true
 	open.TextColor3 = UiTheme.COLORS.BG_VOID
+	open.TextStrokeColor3 = UiTheme.COLORS.TEXT_MAIN
+	open.TextStrokeTransparency = 0.5
 	open.AutoButtonColor = true
 	open.ZIndex = 10
 	open.Parent = UiTheme.sideLayer("MapButtonGui")
@@ -57,8 +60,8 @@ function ZoneMapController.init(): ()
 	pad.PaddingRight = UDim.new(0, 4)
 	pad.Parent = open
 	UiKit.skinExisting(open, "SekundaerCyan")
-	open.Size = UDim2.fromOffset(UiTheme.phoneSize(84, 62), UiTheme.phoneSize(62, 58))
-	UiKit.iconTile(open, "16_Karte", UiTheme.phoneSize(34, 28))
+	open.Size = UDim2.fromOffset(tileW, tileH)
+	UiKit.iconTile(open, "16_Karte", UiKit.navTileIconSize())
 	UiTheme.revealAfterFirstTitan(open)
 	open.Activated:Connect(function()
 		handle.toggle()

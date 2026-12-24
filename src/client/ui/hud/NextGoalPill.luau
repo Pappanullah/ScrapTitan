@@ -61,12 +61,17 @@ function NextGoalPill.init(screenGui: ScreenGui, openShop: () -> ()): ()
 	label.Position = UDim2.fromOffset(10, 0)
 	label.Size = UDim2.new(1, -20, 1, 0)
 	label.Font = Enum.Font.FredokaOne
-	label.TextSize = UiTheme.phoneSize(19, 16)
+	label.TextSize = UiTheme.phoneSize(21, 17)
 	label.TextColor3 = UiTheme.COLORS.TEXT_MAIN
+	-- weisse Schrift mit dicker dunkler Kontur: auf dem gruenen Fortschrittsbalken gut lesbar
 	label.TextStrokeColor3 = UiTheme.COLORS.OUTLINE
-	label.TextStrokeTransparency = 0.2
+	label.TextStrokeTransparency = 1
 	label.ZIndex = 13
 	label.Parent = pill
+	local labelStroke = Instance.new("UIStroke")
+	labelStroke.Thickness = 2.5
+	labelStroke.Color = UiTheme.COLORS.OUTLINE
+	labelStroke.Parent = label
 
 	-- Bild des naechsten Kaufs links in der Leiste
 	local icons: { [string]: Frame } = {}

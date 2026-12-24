@@ -279,21 +279,26 @@ function CollectionController.init(): ()
 
 	local open = Instance.new("TextButton")
 	open.Name = "CollectionOpenButton"
+	local tileW, tileH = UiKit.navTileSize()
 	open.AnchorPoint = Vector2.new(0, 0.5)
-	open.Position = UDim2.new(0, UiTheme.phoneSize(188, 142), 0.5, 64)
-	UiTheme.placeByOrientation(open, UDim2.fromOffset(UiTheme.phoneSize(188, 142), 312))
-	open.Size = UDim2.fromOffset(UiTheme.phoneSize(84, 62), 48)
+	open.Position = UDim2.new(0, 18 + 2 * tileW, 0.5, 64)
+	UiTheme.placeByOrientation(open, UDim2.fromOffset(18 + 2 * tileW, 312))
+	open.Size = UDim2.fromOffset(tileW, tileH)
 	open.BackgroundColor3 = COLORS.ACCENT_MAGENTA
 	open.Font = Enum.Font.FredokaOne
 	open.Text = "BUCH"
 	open.TextSize = UiTheme.phoneSize(20, 15)
+	open.TextScaled = true
 	open.TextColor3 = COLORS.TEXT_MAIN
 	open.TextStrokeTransparency = 0.2
 	open.Parent = UiTheme.sideLayer("CollectionButtonGui")
 	Instance.new("UICorner", open).CornerRadius = UDim.new(0, 14)
+	local limit = Instance.new("UITextSizeConstraint")
+	limit.MaxTextSize = 20
+	limit.Parent = open
 	UiKit.skinExisting(open, "PremiumViolett")
-	open.Size = UDim2.fromOffset(UiTheme.phoneSize(84, 62), UiTheme.phoneSize(62, 58))
-	UiKit.iconTile(open, "19_IndexBuch", UiTheme.phoneSize(34, 28))
+	open.Size = UDim2.fromOffset(tileW, tileH)
+	UiKit.iconTile(open, "19_IndexBuch", UiKit.navTileIconSize())
 	UiTheme.revealAfterFirstTitan(open)
 	open.Activated:Connect(function()
 		choose(1)

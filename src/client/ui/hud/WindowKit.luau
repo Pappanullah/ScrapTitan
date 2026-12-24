@@ -42,6 +42,47 @@ function WindowKit.card(parent: Instance, imageName: string): Frame
 	return card
 end
 
+-- Schloss als kleines Bild (Icon_16_Schloss); ohne Bild eine gezeichnete Ersatzform. Gleiche Kante breit und hoch.
+function WindowKit.lockIcon(parent: Instance, size: number): GuiObject
+	if UiKit.image("Icon_16_Schloss") then
+		local picture = UiKit.icon(parent, "16_Schloss", "Gear", size)
+		picture.Name = "LockIcon"
+		return picture
+	end
+	local holder = Instance.new("Frame")
+	holder.Name = "LockIcon"
+	holder.BackgroundTransparency = 1
+	holder.Size = UDim2.fromOffset(size, size)
+	holder.ZIndex = 36
+	holder.Parent = parent
+	local shackle = Instance.new("Frame")
+	shackle.AnchorPoint = Vector2.new(0.5, 0)
+	shackle.Position = UDim2.fromScale(0.5, 0.04)
+	shackle.Size = UDim2.fromScale(0.5, 0.56)
+	shackle.BackgroundTransparency = 1
+	shackle.ZIndex = 36
+	shackle.Parent = holder
+	Instance.new("UICorner", shackle).CornerRadius = UDim.new(0.5, 0)
+	local ring = Instance.new("UIStroke")
+	ring.Thickness = math.max(2, size / 9)
+	ring.Color = UiTheme.COLORS.TEXT_MAIN
+	ring.Parent = shackle
+	local body = Instance.new("Frame")
+	body.AnchorPoint = Vector2.new(0.5, 1)
+	body.Position = UDim2.fromScale(0.5, 0.98)
+	body.Size = UDim2.fromScale(0.84, 0.54)
+	body.BackgroundColor3 = UiTheme.COLORS.ACCENT_GOLD
+	body.BorderSizePixel = 0
+	body.ZIndex = 37
+	body.Parent = holder
+	Instance.new("UICorner", body).CornerRadius = UDim.new(0.2, 0)
+	local edge = Instance.new("UIStroke")
+	edge.Thickness = math.max(1.5, size / 14)
+	edge.Color = UiTheme.COLORS.OUTLINE
+	edge.Parent = body
+	return holder
+end
+
 function WindowKit.outline(target: GuiObject): ()
 	local stroke = Instance.new("UIStroke")
 	stroke.Thickness = 3
@@ -60,16 +101,26 @@ function WindowKit.box(parent: Instance, color: Color3): Frame
 	return frame
 end
 
-function WindowKit.button(parent: Instance, text: string, color: Color3): TextButton
+-- kindOverride: feste Bildart statt der Art, die zur Farbe gehoert (Gold waere sonst "Entsperren" mit Schloss)
+function WindowKit.button(
+	parent: Instance,
+	text: string,
+	color: Color3,
+	kindOverride: string?
+): TextButton
 	-- Phase E: mit Bildern, wenn UI_BILDER an ist und es fuer diese Farbe ein Bild gibt
 	local muted = color == UiTheme.COLORS.BG_ELEVATED
 	local kind = if not UiKit.enabled()
 		then nil
 		elseif muted then "PrimaerGruen"
+		elseif kindOverride then kindOverride
 		else UiKit.kindForColor(color)
 	if kind then
 		local skinned = UiKit.skinButton(parent, text, kind, muted)
 		if skinned then
+			if kindOverride then
+				skinned:SetAttribute("ForceSkinKind", kindOverride)
+			end
 			return skinned
 		end
 	end

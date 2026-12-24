@@ -55,13 +55,21 @@ local HIDDEN_NAMES: { [string]: boolean } = {
 	ServerOverdrivePill = true,
 }
 
-local MENU_ITEMS = {
-	{ id = "Index", glyph = "", text = "Sammlung", color = UiTheme.COLORS.ACCENT_GOLD },
+-- kind: feste Bildart der Kachel. Gold waere sonst die Art "Entsperren" mit gemaltem Schloss;
+-- Freunde sind rot: auf dem blauen Fenster blau auf blau.
+local MENU_ITEMS: { { id: string, glyph: string, text: string, color: Color3, kind: string? } } = {
+	{
+		id = "Index",
+		glyph = "",
+		text = "Sammlung",
+		color = UiTheme.COLORS.ACCENT_GOLD,
+		kind = "Max",
+	},
 	{ id = "Quests", glyph = "", text = "Aufgaben", color = UiTheme.COLORS.ACCENT_SUCCESS },
 	{ id = "Daily", glyph = "", text = "Geschenk", color = UiTheme.COLORS.ACCENT_MAGENTA },
 	{ id = "Style", glyph = "", text = "Stil", color = UiTheme.COLORS.ACCENT_AMBER },
 	{ id = "Skills", glyph = "", text = "Talente", color = UiTheme.COLORS.ACCENT_CYAN },
-	{ id = "Invite", glyph = "", text = "Freunde", color = Color3.fromRGB(70, 130, 255) },
+	{ id = "Invite", glyph = "", text = "Freunde", color = UiTheme.COLORS.ACCENT_DANGER },
 }
 
 -- kommt mit jedem Spielstand vom Server
@@ -101,15 +109,36 @@ local function _shortNumber(value: number): string
 	return (string.gsub(text, "^(%d+)(%d%d%d)$", if english then "%1,%2" else "%1.%2"))
 end
 
--- eine fertige Aufgabe liegt bereit: sonst sieht man das erst im Fenster
-local function _questReady(payload: Remotes.PlayerStatePayload): boolean
+-- wie viele fertige Aufgaben liegen bereit: sonst sieht man das erst im Fenster
+local function _questsReady(payload: Remotes.PlayerStatePayload): number
+	local count = 0
 	for questId, status in payload.quests or {} do
 		local def = GadgetConfig.QUESTS[questId]
 		if def and not status.claimed and status.progress >= def.target then
-			return true
+			count += 1
 		end
 	end
-	return false
+	return count
+end
+
+-- roter Punkt mit Zahl; inside: ganz in der Kachelecke, sonst sauber an der Ecke eines Knopfes
+local function _notifyDot(target: GuiObject, inside: boolean): (Frame, TextLabel)
+	local dot = WindowKit.box(target, UiTheme.COLORS.ACCENT_DANGER)
+	dot.Name = "GiftDot"
+	dot.AnchorPoint = Vector2.new(1, 0)
+	dot.Position = if inside then UDim2.new(1, -8, 0, 8) else UDim2.new(1, 6, 0, -6)
+	dot.Size = UDim2.fromOffset(26, 26)
+	dot.ZIndex = 40
+	dot.Visible = false
+	WindowKit.outline(dot)
+	local number = WindowKit.label(dot, "", 16, 0, 26)
+	number.Name = "Count"
+	number.Position = UDim2.fromOffset(0, 0)
+	number.Size = UDim2.fromScale(1, 1)
+	number.TextWrapped = false
+	number.ZIndex = 41
+	number.TextStrokeTransparency = 0.4
+	return dot, number
 end
 
 local function _button(parent: Instance, name: string, text: string, color: Color3): TextButton
@@ -346,7 +375,7 @@ local function _buildMenus(screenGui: ScreenGui, openWindow: (string) -> ()): ()
 	)
 	more.body.Parent.Parent.Name = "StartMoreMenu"
 	for index, item in ipairs(MENU_ITEMS) do
-		local btn = WindowKit.button(more.body, "", item.color)
+		local btn = WindowKit.button(more.body, "", item.color, item.kind)
 		btn.Name = "Menu_" .. item.id
 		btn.Position = UDim2.new(((index - 1) % 3) / 3, 5, ((index - 1) // 3) / 2, 4)
 		btn.Size = UDim2.new(1 / 3, -10, 0.5, -10)
@@ -371,28 +400,12 @@ local function _buildMenus(screenGui: ScreenGui, openWindow: (string) -> ()): ()
 		lockedName.Name = "LockedName"
 		lockedName.TextColor3 = item.color
 		lockedName.Visible = false
-		-- gezeichnetes Schloss oben rechts
-		local lock = Instance.new("Frame")
+		-- Schloss als kleines Abzeichen in der Kachelecke oben links: Symbol und Schrift bleiben frei
+		local lock = WindowKit.lockIcon(btn, 26)
 		lock.Name = "Lock"
-		lock.BackgroundTransparency = 1
-		lock.Position = UDim2.new(1, -36, 0, 6)
-		lock.Size = UDim2.fromOffset(28, 32)
-		lock.ZIndex = 38
+		lock.Position = UDim2.fromOffset(8, 8)
+		lock.ZIndex = 40
 		lock.Visible = false
-		lock.Parent = btn
-		local shackle = WindowKit.box(lock, UiTheme.COLORS.TEXT_MAIN)
-		shackle.BackgroundTransparency = 1
-		shackle.Position = UDim2.fromOffset(6, 2)
-		shackle.Size = UDim2.fromOffset(16, 20)
-		shackle.ZIndex = 38
-		local ring = Instance.new("UIStroke")
-		ring.Thickness = 3
-		ring.Color = UiTheme.COLORS.ACCENT_GOLD
-		ring.Parent = shackle
-		local box = WindowKit.box(lock, UiTheme.COLORS.ACCENT_GOLD)
-		box.Position = UDim2.fromOffset(2, 14)
-		box.Size = UDim2.fromOffset(24, 18)
-		box.ZIndex = 39
 		local answering = false
 		btn.Activated:Connect(function()
 			local hint = _lockedBy(item.id)
@@ -419,24 +432,19 @@ local function _buildMenus(screenGui: ScreenGui, openWindow: (string) -> ()): ()
 		end)
 	end
 
-	-- roter Punkt statt Fenster, das von selbst aufgeht: etwas wartet
+	-- roter Punkt mit Zahl statt Fenster, das von selbst aufgeht: etwas wartet
 	local dots: { Frame } = {}
-	for _, target in
+	local dotCounts: { TextLabel } = {}
+	for index, target in
 		{
 			moreBtn :: GuiObject,
 			more.body:FindFirstChild("Menu_Daily") :: GuiObject,
 			more.body:FindFirstChild("Menu_Quests") :: GuiObject,
 		}
 	do
-		local dot = WindowKit.box(target, UiTheme.COLORS.ACCENT_DANGER)
-		dot.Name = "GiftDot"
-		dot.AnchorPoint = Vector2.new(1, 0)
-		dot.Position = UDim2.new(1, 2, 0, -2)
-		dot.Size = UDim2.fromOffset(18, 18)
-		dot.ZIndex = 40
-		dot.Visible = false
-		WindowKit.outline(dot)
+		local dot, number = _notifyDot(target, index > 1)
 		table.insert(dots, dot)
+		table.insert(dotCounts, number)
 	end
 	Remotes.get("StateSync").OnClientEvent:Connect(function(payload: Remotes.PlayerStatePayload)
 		_unlocks = payload.unlocks or {}
@@ -454,15 +462,17 @@ local function _buildMenus(screenGui: ScreenGui, openWindow: (string) -> ()): ()
 			-- auch gesperrt steht da, was man bekommt
 			local title = tile:FindFirstChild("LockedName") :: TextLabel
 			title.Visible = hint ~= nil
-			local lock = tile:FindFirstChild("Lock") :: Frame
+			local lock = tile:FindFirstChild("Lock") :: GuiObject
 			lock.Visible = hint ~= nil
 		end
 		-- Geschenk oder fertige Aufgabe: beides liegt hinter "Mehr"
-		local gift = payload.dailyCanClaim == true and _unlocks.Daily == true
-		local quest = _questReady(payload) and _lockedBy("Quests") == nil
-		dots[1].Visible = gift or quest
-		dots[2].Visible = gift
-		dots[3].Visible = quest
+		local gift = if payload.dailyCanClaim == true and _unlocks.Daily == true then 1 else 0
+		local quests = if _lockedBy("Quests") == nil then _questsReady(payload) else 0
+		local shown = { gift + quests, gift, quests }
+		for index, dot in dots do
+			dot.Visible = shown[index] > 0
+			dotCounts[index].Text = tostring(shown[index])
+		end
 	end)
 
 	local function openShop(): ()
@@ -476,7 +486,8 @@ local function _buildMenus(screenGui: ScreenGui, openWindow: (string) -> ()): ()
 	end
 	shopBtn.Activated:Connect(openShop)
 	moreBtn.Activated:Connect(toggleMore)
-	if not touch then
+	-- Tastenhinweise nur, wo es eine Tastatur gibt
+	if not touch and UserInputService.KeyboardEnabled then
 		shopBtn.Text = "SHOP [B]"
 		moreBtn.Text = "MEHR [N]"
 		shopBtn.TextSize = 16

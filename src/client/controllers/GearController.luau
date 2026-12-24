@@ -27,6 +27,95 @@ local PIECE_ICON: { [string]: string } = {
 	charm = "Magnet",
 }
 
+-- Bild je Material: dieselben Symbole in der Vorratsleiste und in den Kosten
+local MATERIAL_ICON: { [string]: string } = {
+	gear = "ZahnradRessource",
+	sand = "SandMaterial",
+	moor = "MoorMaterial",
+	boss = "BossSplitter",
+}
+
+type CostParts = {
+	holder: Frame,
+	price: TextLabel,
+	gearIcon: GuiObject,
+	gearCount: TextLabel,
+	materialIcon: GuiObject,
+	materialCount: TextLabel,
+}
+
+-- Kosten im Kaufknopf als kleine Bilder mit Zahl statt Fliesstext: Preis oben, Zutaten darunter
+local function _buildCost(button: TextButton, materialId: string): CostParts
+	local small = UiTheme.isSmallScreen()
+	local priceH = if small then 22 else 26
+	local iconSize = if small then 20 else 24
+	local holder = Instance.new("Frame")
+	holder.Name = "Cost"
+	holder.BackgroundTransparency = 1
+	holder.Size = UDim2.fromScale(1, 1)
+	holder.ZIndex = 40
+	holder.Parent = button
+	local price = Instance.new("TextLabel")
+	price.Name = "Price"
+	price.BackgroundTransparency = 1
+	price.Position = UDim2.fromOffset(4, 2)
+	price.Size = UDim2.new(1, -8, 0, priceH)
+	price.Font = Enum.Font.FredokaOne
+	price.TextSize = if small then 17 else 20
+	price.TextColor3 = COLORS.TEXT_MAIN
+	price.TextStrokeColor3 = COLORS.OUTLINE
+	price.TextStrokeTransparency = 0.3
+	price.ZIndex = 41
+	price.Parent = holder
+	local line = Instance.new("Frame")
+	line.Name = "Ingredients"
+	line.BackgroundTransparency = 1
+	line.Position = UDim2.fromOffset(0, priceH + 2)
+	line.Size = UDim2.new(1, 0, 1, -(priceH + 4))
+	line.ZIndex = 40
+	line.Parent = holder
+	local layout = Instance.new("UIListLayout")
+	layout.FillDirection = Enum.FillDirection.Horizontal
+	layout.HorizontalAlignment = Enum.HorizontalAlignment.Center
+	layout.VerticalAlignment = Enum.VerticalAlignment.Center
+	layout.SortOrder = Enum.SortOrder.LayoutOrder
+	layout.Padding = UDim.new(0, 4)
+	layout.Parent = line
+	local function ingredient(order: number, iconId: string): (GuiObject, TextLabel)
+		local icon = UiKit.icon(line, MATERIAL_ICON[iconId] or "Muenze", "CutterPower", iconSize)
+		icon.LayoutOrder = order * 2 - 1
+		icon.ZIndex = 41
+		local count = Instance.new("TextLabel")
+		count.Name = "Count_" .. iconId
+		count.LayoutOrder = order * 2
+		count.BackgroundTransparency = 1
+		count.AutomaticSize = Enum.AutomaticSize.X
+		count.Size = UDim2.fromOffset(0, iconSize)
+		count.Font = Enum.Font.FredokaOne
+		count.TextSize = if small then 16 else 19
+		count.TextColor3 = COLORS.TEXT_MAIN
+		count.TextStrokeColor3 = COLORS.OUTLINE
+		count.TextStrokeTransparency = 0.3
+		count.ZIndex = 41
+		count.Parent = line
+		return icon, count
+	end
+	local gearIcon, gearCount = ingredient(1, "gear")
+	-- Abstand zwischen den beiden Zutaten
+	local gap = Instance.new("UIPadding")
+	gap.PaddingRight = UDim.new(0, 8)
+	gap.Parent = gearCount
+	local materialIcon, materialCount = ingredient(2, materialId)
+	return {
+		holder = holder,
+		price = price,
+		gearIcon = gearIcon,
+		gearCount = gearCount,
+		materialIcon = materialIcon,
+		materialCount = materialCount,
+	}
+end
+
 -- Slot-Rahmen in Seltenheitsfarbe mit Teil-Symbol; wird bei jedem Stand neu gesetzt
 local function _setSlot(row: Frame, pieceId: string, level: number, size: number): ()
 	local old = row:FindFirstChild("SlotHolder")
@@ -57,7 +146,7 @@ function GearController.init(): ()
 		UDim2.fromOffset(UiTheme.phoneSize(860, 580), UiTheme.phoneSize(540, 340))
 	)
 	local body = shell.body
-	local stockH = UiTheme.phoneSize(40, 34)
+	local stockH = UiTheme.phoneSize(46, 40)
 
 	local stock = WindowKit.label(body, "", UiTheme.phoneSize(20, 16), 0, stockH)
 	stock.Size = UDim2.new(1, 0, 0, stockH)
@@ -66,13 +155,7 @@ function GearController.init(): ()
 	stockLimit.MaxTextSize = UiTheme.phoneSize(20, 17)
 	stockLimit.Parent = stock
 
-	-- Vorrat als Bild und Zahl je Material; ohne Bilder bleibt der Text
-	local MATERIAL_ICON: { [string]: string } = {
-		gear = "ZahnradRessource",
-		sand = "SandMaterial",
-		moor = "MoorMaterial",
-		boss = "BossSplitter",
-	}
+	-- Vorrat als Bild und Zahl je Material, der Name klein darunter; ohne Bilder bleibt der Text
 	local chipCounts: { [string]: TextLabel } = {}
 	local useChips = UiKit.image("Icon_14_ZahnradRessource") ~= nil
 	if useChips then
@@ -87,25 +170,41 @@ function GearController.init(): ()
 		chipLayout.SortOrder = Enum.SortOrder.LayoutOrder
 		chipLayout.HorizontalAlignment = Enum.HorizontalAlignment.Center
 		chipLayout.VerticalAlignment = Enum.VerticalAlignment.Center
-		chipLayout.Padding = UDim.new(0, UiTheme.phoneSize(22, 10))
+		chipLayout.Padding = UDim.new(0, UiTheme.phoneSize(18, 6))
 		chipLayout.Parent = chips
 		for order, material in GearConfig.MATERIALS do
 			local chip = Instance.new("Frame")
 			chip.Name = material.id
 			chip.LayoutOrder = order
 			chip.BackgroundTransparency = 1
-			chip.Size = UDim2.fromOffset(UiTheme.phoneSize(110, 82), stockH)
+			chip.Size = UDim2.fromOffset(UiTheme.phoneSize(150, 112), stockH)
 			chip.Parent = chips
 			local icon =
-				UiKit.icon(chip, MATERIAL_ICON[material.id] or "Muenze", "CutterPower", stockH - 2)
+				UiKit.icon(chip, MATERIAL_ICON[material.id] or "Muenze", "CutterPower", stockH - 4)
 			icon.AnchorPoint = Vector2.new(0, 0.5)
 			icon.Position = UDim2.fromScale(0, 0.5)
-			local count = WindowKit.label(chip, "0", UiTheme.phoneSize(22, 18), 0, stockH)
-			count.Position = UDim2.fromOffset(stockH + 2, 0)
-			count.Size = UDim2.new(1, -(stockH + 2), 1, 0)
+			local textX = stockH + 2
+			local count = WindowKit.label(chip, "0", UiTheme.phoneSize(22, 18), 0, 0)
+			count.Position = UDim2.fromOffset(textX, 0)
+			count.Size = UDim2.new(1, -textX, 0.58, 0)
 			count.TextXAlignment = Enum.TextXAlignment.Left
 			count.TextColor3 = material.color
+			count.TextStrokeTransparency = 0
+			count.TextStrokeColor3 = COLORS.OUTLINE
 			chipCounts[material.id] = count
+			-- Materialname aus den Daten (die Sprachschicht uebersetzt ihn wie bisher)
+			local name = WindowKit.label(chip, material.name, UiTheme.phoneSize(14, 12), 0, 0)
+			name.Position = UDim2.new(0, textX, 0.56, 0)
+			name.Size = UDim2.new(1, -textX, 0.44, 0)
+			name.TextXAlignment = Enum.TextXAlignment.Left
+			name.TextYAlignment = Enum.TextYAlignment.Top
+			name.TextColor3 = COLORS.TEXT_DIM
+			name.TextScaled = true
+			name.TextWrapped = false
+			local nameLimit = Instance.new("UITextSizeConstraint")
+			nameLimit.MaxTextSize = UiTheme.phoneSize(15, 12)
+			nameLimit.MinTextSize = 8
+			nameLimit.Parent = name
 		end
 	end
 
@@ -126,7 +225,10 @@ function GearController.init(): ()
 	WindowKit.scrollHint(list)
 
 	local rowH = UiTheme.phoneSize(70, 62)
-	local rows: { [string]: { title: TextLabel, detail: TextLabel, button: TextButton } } = {}
+	local rows: {
+		[string]: { title: TextLabel, detail: TextLabel, button: TextButton, cost: CostParts },
+	} =
+		{}
 	for index, piece in GearConfig.PIECES do
 		local row = WindowKit.box(list, COLORS.BG_CARD)
 		row.Name = piece.id
@@ -157,7 +259,8 @@ function GearController.init(): ()
 		button.Activated:Connect(function()
 			Remotes.get("GearAction"):FireServer("upgrade", piece.id)
 		end)
-		rows[piece.id] = { title = title, detail = detail, button = button }
+		local cost = _buildCost(button, piece.material)
+		rows[piece.id] = { title = title, detail = detail, button = button, cost = cost }
 	end
 
 	Remotes.get("GearState").OnClientEvent:Connect(function(payload: any)
@@ -201,30 +304,36 @@ function GearController.init(): ()
 			row.title.TextColor3 = if level > 0
 				then GearConfig.RARITY_COLOR[level]
 				else COLORS.TEXT_MAIN
+			local cost = row.cost
 			if entry.cash then
 				row.detail.Text = "Naechste Stufe: " .. effect(level + 1)
-				local materialName = piece.material
-				for _, material in GearConfig.MATERIALS do
-					if material.id == piece.material then
-						materialName = material.name
-					end
-				end
-				row.button.Text = string.format(
-					"$%s\n%d Zahnraeder, %d %s",
-					WindowKit.money(entry.cash),
-					entry.gear,
-					entry.amount,
-					materialName
-				)
-				local enough = payload.cash >= entry.cash
-					and (have.gear or 0) >= entry.gear
-					and (have[piece.material] or 0) >= entry.amount
+				-- Kosten als Bild und Zahl; fehlende Mengen rot. Daten kommen schon mit dem Stand.
+				local haveGear = have.gear or 0
+				local haveMaterial = have[piece.material] or 0
+				local cashOk = payload.cash >= entry.cash
+				local gearOk = haveGear >= entry.gear
+				local materialOk = haveMaterial >= entry.amount
+				row.button.Text = ""
+				cost.holder.Visible = true
+				cost.price.Text = "$" .. WindowKit.money(entry.cash)
+				cost.price.TextColor3 = if cashOk then COLORS.TEXT_MAIN else COLORS.ACCENT_DANGER
+				cost.gearCount.Text = tostring(entry.gear)
+				cost.gearCount.TextColor3 = if gearOk
+					then COLORS.TEXT_MAIN
+					else COLORS.ACCENT_DANGER
+				cost.materialCount.Text = tostring(entry.amount)
+				cost.materialCount.TextColor3 = if materialOk
+					then COLORS.TEXT_MAIN
+					else COLORS.ACCENT_DANGER
+				local enough = cashOk and gearOk and materialOk
+				-- nicht bezahlbar: grauer, flacher Knopf; die rote Zahl zeigt, was fehlt
 				row.button.BackgroundColor3 = if enough
 					then COLORS.ACCENT_SUCCESS
 					else COLORS.BG_ELEVATED
 				row.button.TextColor3 = COLORS.TEXT_MAIN
 			else
 				row.detail.Text = effect(level)
+				cost.holder.Visible = false
 				row.button.Text = "Voll ausgebaut"
 				row.button.BackgroundColor3 = COLORS.BG_ELEVATED
 				row.button.TextColor3 = COLORS.TEXT_MAIN
@@ -243,15 +352,18 @@ function GearController.init(): ()
 
 	local open = Instance.new("TextButton")
 	open.Name = "GearOpenButton"
+	local tileW, tileH = UiKit.navTileSize()
 	open.AnchorPoint = Vector2.new(0, 0.5)
-	open.Position = UDim2.new(0, UiTheme.phoneSize(96, 74), 0.5, 64)
-	UiTheme.placeByOrientation(open, UDim2.fromOffset(UiTheme.phoneSize(96, 74), 312))
-	open.Size = UDim2.fromOffset(UiTheme.phoneSize(84, 62), UiTheme.phoneSize(52, 48))
+	open.Position = UDim2.new(0, 12 + tileW, 0.5, 64)
+	UiTheme.placeByOrientation(open, UDim2.fromOffset(12 + tileW, 312))
+	open.Size = UDim2.fromOffset(tileW, tileH)
 	open.BackgroundColor3 = COLORS.ACCENT_AMBER
 	open.Font = Enum.Font.FredokaOne
 	open.Text = "GEAR"
 	open.TextScaled = true
 	open.TextColor3 = COLORS.BG_VOID
+	open.TextStrokeColor3 = COLORS.TEXT_MAIN
+	open.TextStrokeTransparency = 0.5
 	open.ZIndex = 10
 	open.Parent = UiTheme.sideLayer("GearButtonGui")
 	Instance.new("UICorner", open).CornerRadius = UDim.new(0, 12)
@@ -263,8 +375,8 @@ function GearController.init(): ()
 	pad.PaddingRight = UDim.new(0, 4)
 	pad.Parent = open
 	UiKit.skinExisting(open, "Pille")
-	open.Size = UDim2.fromOffset(UiTheme.phoneSize(84, 62), UiTheme.phoneSize(62, 58))
-	UiKit.iconTile(open, "18_Ruestung", UiTheme.phoneSize(34, 28))
+	open.Size = UDim2.fromOffset(tileW, tileH)
+	UiKit.iconTile(open, "18_Ruestung", UiKit.navTileIconSize())
 	UiTheme.revealAfterFirstTitan(open)
 	open.Activated:Connect(toggle)
 

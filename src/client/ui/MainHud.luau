@@ -2842,16 +2842,20 @@ function MainHud.init(
 	UiTheme.stylePanel(titanFrame, UiTheme.COLORS.OCHRE, 10)
 
 	local titanLabel = Instance.new("TextLabel")
-	titanLabel.Size = UDim2.new(1, -16, 0, UiTheme.phoneSize(20, 22))
-	titanLabel.Position = UDim2.fromOffset(8, 2)
+	titanLabel.Size = UDim2.new(1, -16, 0, UiTheme.phoneSize(25, 23))
+	titanLabel.Position = UDim2.fromOffset(8, 1)
 	titanLabel.BackgroundTransparency = 1
 	titanLabel.Text = "ROST-KOLOSS — 100%"
 	titanLabel.TextColor3 = UiTheme.COLORS.TEXT_MAIN
+	-- weiss mit dunkler Kontur: gut lesbar auf jedem Hintergrund
+	titanLabel.TextStrokeColor3 = UiTheme.COLORS.OUTLINE
+	titanLabel.TextStrokeTransparency = 0
 	titanLabel.TextScaled = true
 	do
 		local limit = Instance.new("UITextSizeConstraint")
-		limit.MaxTextSize = UiTheme.phoneSize(15, 17)
-		limit.MinTextSize = 10
+		-- mindestens 14 (PC) bzw. 12 (Handy) auf dem Schirm; die Hoehe des Feldes gibt etwa 17 bzw. 16
+		limit.MaxTextSize = UiTheme.phoneSize(19, 17)
+		limit.MinTextSize = UiTheme.phoneSize(14, 12)
 		limit.Parent = titanLabel
 	end
 	titanLabel.Font = Enum.Font.GothamBold
@@ -2887,7 +2891,7 @@ function MainHud.init(
 		local tier = if type(rawTier) == "number" then rawTier else 0
 		if not _isTitanActiveForTierBadge or tier < 4 then
 			tierBadge.Visible = false
-			titanLabel.Size = UDim2.new(1, -16, 0, UiTheme.phoneSize(20, 22))
+			titanLabel.Size = UDim2.new(1, -16, 0, UiTheme.phoneSize(25, 23))
 			return
 		end
 		local accent = if tier >= 5
@@ -2898,14 +2902,14 @@ function MainHud.init(
 		tierBadge.BackgroundColor3 = UiTheme.COLORS.BG_CARD:Lerp(accent, 0.2)
 		tierBadgeStroke.Color = accent
 		tierBadge.Visible = true
-		titanLabel.Size = UDim2.new(1, -102, 0, UiTheme.phoneSize(20, 22))
+		titanLabel.Size = UDim2.new(1, -102, 0, UiTheme.phoneSize(25, 23))
 	end
 	_updateEndgameTierBadge()
 	Workspace:GetAttributeChangedSignal("TitanEndgameTier"):Connect(_updateEndgameTierBadge)
 
 	local barBg = Instance.new("Frame")
 	barBg.Size = UDim2.new(1, -18, 0, 8)
-	barBg.Position = UDim2.fromOffset(9, UiTheme.phoneSize(24, 26))
+	barBg.Position = UDim2.fromOffset(9, UiTheme.phoneSize(28, 27))
 	barBg.BackgroundColor3 = UiTheme.COLORS.BG_CARD
 	barBg.Parent = titanFrame
 	Instance.new("UICorner", barBg).CornerRadius = UDim.new(0, 4)
