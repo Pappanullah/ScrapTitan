@@ -1,63 +1,39 @@
 ---
-tags: [dashboard, overview]
-project: ScrapTitan
-overhaul: 64
-status: active
+type: moc
+status: aktuell
+beweisstufe: D
+bereich: werkzeuge
+tags: [dashboard, moc]
+aliases: [Zentrale, Dashboard]
+quelle: 10_Gehirn/Gehirn.base
+geprueft_am: 2026-12-24
+naechste_pruefung: 2027-02-22
 ---
 
-# ScrapTitan — Architecture Knowledge Graph
+# SCRAP TITAN: Zentrale
 
-> **Stand 15.12.2026.** Die Zahlen und die Liste aller Dienste stehen jetzt in [[Systemkarte]] und in `docs/ZAHLEN.md`
-> (beide automatisch aus dem Code erzeugt, Check 27 meldet Veraltetes). Die Notizen in den Ordnern 01 bis 07 stammen
-> teils von Overhaul 64; Notizen zu gelöschten Diensten liegen in `99_Archiv`. Die alte Zahlentabelle ist entfernt, sie war falsch.
-> `tools/generate_obsidian_vault.ps1` **nicht ausführen**: Das Skript ist von Overhaul 64 und löscht vorhandene Notizen.
+TL;DR: Live-Ansichten ueber den ganzen Vault (Bases). Erster Griff: [[00_LIES_MICH_ZUERST]]. Regeln und Plan: [[00_Regeln]]. Alte Zahlen und Dienstlisten stehen nicht mehr hier: [[Systemkarte]] und `docs/ZAHLEN.md` sind automatisch aus dem Code erzeugt. Die frueheren Dashboard-Inhalte von Overhaul 64 liegen in [[Dashboard_Overhaul64_alt]].
 
-## Core Gameplay Loop
+## Zuletzt geaendert
+![[Gehirn.base#Zuletzt geaendert]]
 
-```mermaid
-flowchart LR
-    A["Titan Spawn & Mutator"] --> B["Shield Pylons & Shoulder Cannons"]
-    B --> C["Plasma Cutting & Overload Vent"]
-    C --> D["Core Extraction & Core Alarm"]
-    D --> E["Dock Socket & Passive Income"]
-    E --> F["Sabotage / Defenses / Overcharge"]
-    E --> G["Upgrades, Relics, Skills & Rebirth"]
-    G --> A
-```
+## Pruefung faellig (geprueft_am plus 60 Tage)
+![[Gehirn.base#Pruefung faellig]]
 
-### Core Loop Architecture Map
-- **Spawn & Combat:** [[TitanSpawnerService]] -> [[TitanShieldService]] -> [[TitanBossAttackService]] -> [[OverloadPhaseService]] -> [[PitRailgunService]]
-- **Cutting & Carry:** [[CutterController]] -> [[CutBreakGroup]] -> [[SalvageService]] -> [[CarryService]] -> [[CoopExtractionService]]
-- **Alarm & Escape:** [[CoreAlarmService]] -> [[AnomalyService]] + [[CrawlerAiService]] -> [[DockService]] -> [[DockDefenseService]]
-- **PvP & Economy:** [[SabotageController]] -> [[MagnetSnatch]] -> [[SabotageService]] | [[UpgradeService]] -> [[CraftingService]] -> [[RelicService]] -> [[RebirthService]]
+## Veraltet
+![[Gehirn.base#Veraltet]]
 
-## Vault Navigation (All 6 Sections)
+## Neue Notizen ohne Beweisstufe
+![[Gehirn.base#Neue Notizen ohne Beweisstufe]]
 
-### 1. Server Services (`01_Services/`)
-Core entry points (73 modules, bootstrapped by `src/server/init.server.luau` with 75 requires):
-- **Core Gameplay:** [[TitanSpawnerService]], [[SalvageService]], [[CarryService]], [[DockService]], [[CoreAlarmService]], [[OverloadPhaseService]]
-- **Data & Security:** [[DataService]], [[PlayerDataService]], [[SecurityAudit]], [[AnalyticsService]], [[MonetizationService]]
-- **World & Endgame:** [[WorldBuilderService]], [[WorldZonesService]], [[ZoneGameplayService]], [[ZoneFastTravelService]], [[RaidRewardService]], [[DockVisualProgressionService]], [[ExoVisualService]], [[ExoCutterVisualService]], [[DroneFusionService]], [[ServerOverdriveService]], [[ExtractionRiskService]], [[ServerBountyService]], [[WorldEventService]], [[ContractService]], [[DockTrophyService]], [[SkillTreeService]], [[RebirthService]]
+## Alter Bestand (Overhaul 64, ohne Typ, wird in Wellen ersetzt)
+![[Gehirn.base#Alt-Bestand ohne type]]
 
-### 2. Client Controllers & UI (`02_Controllers_UI/`)
-Client runtime (19 controllers + 20 UI modules, bootstrapped by `src/client/init.client.luau` with 22 requires):
-- **Controllers:** [[CutterController]], [[SabotageController]], [[BossCinematicController]], [[AudioEngineController]], [[TitanRigAnimator]], [[BazaarHubAnimator]], [[WorldAnimatorController]], [[FtueGuideController]]
-- **HUD & Modals:** [[MainHud]], [[UiTheme]], [[ShopModal]], [[SkillTreeModal]], [[QuestAndCodesModal]], [[CustomizationModal]], [[FastTravelModal]], [[DroneFusionModal]], [[MinimapHud]]
+## Alle Notizen nach Typ
+![[Gehirn.base#Nach Typ]]
 
-### 3. Network Remotes (`03_Remotes/`)
-All **98** RemoteEvents declared in `src/shared/network/Remotes.luau`:
-- **High-Frequency Sync:** [[StateSync]], [[TitanStateSync]], [[CutBreakGroup]], [[CutVfx]], [[DamageNumber]], [[ActionFeed]]
-- **Overhaul 23–64 Remotes:** [[OverloadPhaseState]], [[ContractSync]], [[TitanMutatorSync]], [[TitanCollapseFinisher]], [[TrophyShowcaseSync]], [[LootOrbBurst]], [[RareDropBanner]], [[HangarUpgradeFx]], [[BossTelegraphFx]], [[CoreExtractionCelebration]], [[HangarHypeFx]], [[RaidMvpBanner]], [[RequestFastTravel]], [[FastTravelFx]], [[CutterBeamFx]], [[RequestDroneFusion]], [[DroneFusionFx]], [[ServerOverdriveFx]], [[ArmorShearFx]], [[TitanCollapseFx]], [[ExtractionJackpotFx]], [[ServerBountySync]], [[SquadLinkFx]]
+## Waisen und tote Links
+Bases kann Waisen nicht sicher anzeigen. Das macht das Pruefskript `tools/vault/pruefen.luau` (Plan: [[00_Regeln]], wartet auf Ja). Bis dahin: Obsidian, linke Leiste, Graph-Ansicht, Filter "Waisen" einschalten.
 
-### 4. Config & Balancing (`04_Config_Balancing/`)
-All **26** shared configuration modules:
-- [[GameInfo]], [[TitanConfig]], [[ToolTiers]], [[Upgrades]], [[MutationConfig]], [[AssetRegistry]], [[Sounds]], [[Monetization]]
-- [[GadgetConfig]], [[SkillTreeConfig]], [[RelicConfig]], [[SeasonPassConfig]], [[DailyRewardConfig]], [[AchievementConfig]], [[DockSkinConfig]], [[WorldEventConfig]]
-
-### 5. Assets & Design (`05_Assets_Design/`)
-- [[Blender_Assets_Overview]] — Complete 3D PBR pipeline (`assets/blender/exports/*.fbx`) & Studio import status
-- [[Figma_Design_System]] — UI/UX design tokens & Figma frames `01`..`10` (`JuubDfACDqANXvU8ZThQgF`)
-
-### 6. Overhaul Chronicle
-- [[06_Overhaul_Log]] — Milestones & architectural changes across Overhauls 18–64
-
+## Wichtige Dateien ausserhalb des Vaults
+`docs/KERN/STATUS.md` (Stand), `docs/KERN/ORIENTIERUNG.md` (Landkarte), `docs/AGENT_HANDOFF.md`, `docs/qualitaet/maengelliste.md` (M-0001 bis M-0813), `docs/ZAHLEN.md`.

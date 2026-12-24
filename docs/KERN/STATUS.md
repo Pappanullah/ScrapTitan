@@ -35,4 +35,4 @@ Verschoben nach _archiv/2026-12-24/phase0_aufraeumen: 64 Markdown-Dateien (abges
 - keine.
 
 ## Nebenauftrag Zweites Gehirn (Obsidian), seit 24.12.
-Phase 0 fertig. Phase 1: Plan liegt in docs/Obsidian_roblox_vault/10_Gehirn/00_Regeln.md, wartet auf Ok. UI Paket 1 (Bauer abgebrochen): Code geprueft (selene 0, 38 Pruefungen gruen), im Spiel noch nicht gesehen, weil Rojo in Studio nicht verbunden ist.
+Phase 0 bis 2 fertig (Geruest: Einstieg, Dashboard mit Bases, 13 Vorlagen). Als Naechstes Welle 1 (Gesetze). Ja-Punkte offen: workspace.json aus Git, Pruefskript tools/vault, Alt-Notizen archivieren. UI Paket 1 committet (955f5a5), Fotos in docs/KERN/fotos.

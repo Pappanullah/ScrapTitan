@@ -1,0 +1,101 @@
+filters:
+  and:
+    - 'file.ext == "md"'
+    - '!file.inFolder("90_Templates")'
+    - '!file.inFolder("99_Archiv")'
+
+formulas:
+  alter_tage: 'if(geprueft_am, (today() - date(geprueft_am)).days, "")'
+  faellig: 'if(naechste_pruefung, date(naechste_pruefung) <= today(), false)'
+
+properties:
+  note.type:
+    displayName: "Typ"
+  note.status:
+    displayName: "Status"
+  note.beweisstufe:
+    displayName: "Beweis"
+  note.geprueft_am:
+    displayName: "Geprueft"
+  formula.alter_tage:
+    displayName: "Alter (Tage)"
+
+views:
+  - type: table
+    name: "Zuletzt geaendert"
+    limit: 25
+    sort:
+      - property: file.mtime
+        direction: DESC
+    order:
+      - file.name
+      - type
+      - status
+      - beweisstufe
+      - file.mtime
+
+  - type: table
+    name: "Neue Notizen ohne Beweisstufe"
+    filters:
+      and:
+        - 'type'
+        - '!beweisstufe'
+    order:
+      - file.name
+      - type
+      - file.folder
+
+  - type: table
+    name: "Veraltet"
+    filters:
+      and:
+        - 'status == "veraltet"'
+    sort:
+      - property: file.mtime
+        direction: ASC
+    order:
+      - file.name
+      - type
+      - quelle
+      - geprueft_am
+
+  - type: table
+    name: "Pruefung faellig"
+    filters:
+      and:
+        - 'formula.faellig'
+    sort:
+      - property: naechste_pruefung
+        direction: ASC
+    order:
+      - file.name
+      - type
+      - naechste_pruefung
+      - formula.alter_tage
+
+  - type: table
+    name: "Alt-Bestand ohne type"
+    filters:
+      and:
+        - '!type'
+    sort:
+      - property: file.folder
+        direction: ASC
+    order:
+      - file.name
+      - file.folder
+      - file.mtime
+
+  - type: table
+    name: "Nach Typ"
+    groupBy:
+      property: type
+      direction: ASC
+    filters:
+      and:
+        - 'type'
+    order:
+      - file.name
+      - status
+      - beweisstufe
+      - bereich
