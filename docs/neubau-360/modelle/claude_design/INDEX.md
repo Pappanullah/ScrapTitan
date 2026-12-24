@@ -17,10 +17,10 @@ Stand je Modell: offen, geliefert (GLB da), geprueft (Skript gruen), in Studio, 
 | FrostDrone | ENEMY | 03_Eisfabrik | offen | | | | | | | |
 | IcicleTurret | ENEMY | 03_Eisfabrik | offen | | | | | | | |
 | SkidBot | ENEMY | 03_Eisfabrik | offen | | | | | | | |
-| SnowGolem | ENEMY | 03_Eisfabrik | geprueft | 2486 | 35 | 10 | v1 | 2026-12-24 | D | Farbwunsch Schnee heller |
+| SnowGolem | ENEMY | 03_Eisfabrik | im Spiel gesehen | 2486 | 35 | 10 | v1 | 2026-12-24 | B | Foto PC (Himmel), Smoketest 40/0; Animationen und Handy offen |
 | AnvilBrute | ENEMY | 04_LavaSchmiede | offen | | | | | | | |
 | EmberImp | ENEMY | 04_LavaSchmiede | offen | | | | | | | |
-| LavaSlug | ENEMY | 04_LavaSchmiede | geliefert | 2472 | 21 | 10 | v1 | 2026-12-24 | D | 2 generische Namen; mit Korrektur |
+| LavaSlug | ENEMY | 04_LavaSchmiede | im Spiel gesehen | 2472 | 21 | 10 | v1 | 2026-12-24 | B | Foto PC (Himmel), Smoketest 40/0; Animationen und Handy offen |
 | SparkSwarm | ENEMY | 04_LavaSchmiede | offen | | | | | | | |
 | BalloonBomber | ENEMY | 05_WolkenInseln | offen | | | | | | | |
 | CloudSniper | ENEMY | 05_WolkenInseln | offen | | | | | | | |

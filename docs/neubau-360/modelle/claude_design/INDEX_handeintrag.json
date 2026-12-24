@@ -1,17 +1,18 @@
 {
  "LavaSlug": {
-  "stand": "geliefert",
-  "stufe": "D",
+  "stand": "im Spiel gesehen",
+  "stufe": "B",
   "hinweis": [
-   "2 generische Namen",
-   "mit Korrektur"
+   "Foto PC (Himmel), Smoketest 40/0",
+   "Animationen und Handy offen"
   ]
  },
  "SnowGolem": {
-  "stand": "geprueft",
-  "stufe": "D",
+  "stand": "im Spiel gesehen",
+  "stufe": "B",
   "hinweis": [
-   "Farbwunsch Schnee heller"
+   "Foto PC (Himmel), Smoketest 40/0",
+   "Animationen und Handy offen"
   ]
  },
  "CamoStalker": {
