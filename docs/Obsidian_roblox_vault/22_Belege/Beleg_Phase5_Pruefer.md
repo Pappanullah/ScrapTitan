@@ -60,6 +60,6 @@ Jeder Pruefer bekam nur seine Rolle und den Vault-Pfad (PROFI und NOERGLER durft
 ## Auswertung
 - Eigene Fehler, die die Pruefer fanden: falsche Zahl 24 statt 23 (Welle 5), "passt schon" (Welle 6), Platzhalter-Glossar (Welle 7), ueberholte Zahlen im Planungstext.
 - Die Pruefer sind Modelle derselben Familie; ein Mensch kann andere Dinge finden. Eine zweite Runde nach den Korrekturen steht aus.
-- Pruefskript (`tools/vault/pruefen.luau`) fehlt weiter, wartet auf das Ja des Nutzers.
+- Das Pruefskript `tools/vault/pruefen.luau` ist inzwischen gebaut (siehe [[Beleg_Pruefskript]]).
 
 Siehe auch: [[Beleg_Phase4_Blindfragen]], [[Gehirn_Uebersicht]], [[Zeitleiste_Vault]], [[2026-12-24_Vault_Aufbau]], [[00_Regeln]], [[00_Dashboard]]

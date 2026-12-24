@@ -36,7 +36,7 @@ Eine Seite mit allen Uebersichten: [[Gehirn_Uebersicht]]. Suchkarte: [[Wenn_X_da
 ![[Gehirn.base#Nach Typ]]
 
 ## Waisen und tote Links
-Bases kann Waisen nicht sicher anzeigen. Das macht das Pruefskript `tools/vault/pruefen.luau` (Plan: [[00_Regeln]], wartet auf Ja). Bis dahin: Obsidian, linke Leiste, Graph-Ansicht, Filter "Waisen" einschalten.
+Bases kann Waisen nicht sicher anzeigen. Das macht das Pruefskript `tools/vault/pruefen.luau` (Aufruf `lune run tools/vault/pruefen.luau`, laeuft auch im Release-Gate als Warnung, siehe [[Rezept_Vault_Notiz]]). Bis dahin: Obsidian, linke Leiste, Graph-Ansicht, Filter "Waisen" einschalten.
 
 ## Wichtige Dateien ausserhalb des Vaults
 `docs/KERN/STATUS.md` (Stand), `docs/KERN/ORIENTIERUNG.md` (Landkarte), `docs/AGENT_HANDOFF.md`, `docs/qualitaet/maengelliste.md` (M-0001 bis M-0813), `docs/ZAHLEN.md`.

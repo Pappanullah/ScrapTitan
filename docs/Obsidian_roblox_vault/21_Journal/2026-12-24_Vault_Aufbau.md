@@ -21,7 +21,7 @@ TL;DR: Am 24.12.2026 entstanden die Wellen 1 bis 9 des Vaults, Phase 4 (Blindfra
 - Befund Remote: [[Vorfall_OpenContractBoard_fehlt]] (nicht repariert, wartet auf Entscheidung).
 
 ## Offen
-- Ja des Nutzers fuer: workspace.json aus Git nehmen, Pruefskript `tools/vault/pruefen.luau`.
-- Phase 4 erledigt: 19 von 20 richtig ([[Beleg_Phase4_Blindfragen]]). Phase 5 erledigt: [[Beleg_Phase5_Pruefer]]. Offen bleibt das Pruefskript und eine zweite Pruefer-Runde nach den Korrekturen.
+- Erledigt mit Ja des Nutzers: workspace.json aus Git genommen, Pruefskript [[Beleg_Pruefskript]] gebaut (Gate-Warnung).
+- Phase 4 erledigt: 19 von 20 richtig ([[Beleg_Phase4_Blindfragen]]). Phase 5 erledigt: [[Beleg_Phase5_Pruefer]]. Offen bleibt eine zweite Pruefer-Runde nach den Korrekturen.
 
 Siehe auch: [[00_Dashboard]], [[00_Regeln]], [[Gehirn_Uebersicht]]

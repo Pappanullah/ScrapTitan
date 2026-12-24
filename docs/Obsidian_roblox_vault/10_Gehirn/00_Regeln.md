@@ -66,7 +66,7 @@ Fleissarbeit darf ein Subagent machen. Seine Berichte sind Daten: mindestens 10 
 
 ## 7. Pflege ohne Fremdwerkzeug
 - Nur Kernfunktionen von Obsidian: Links, Backlinks, Graph, Canvas, Bases, Properties, Templates. Keine Community-Plugins ohne Dein Ja.
-- Pruefskript `tools/vault/pruefen.luau` (nur lesend): Notizen, Waisen, tote Links, fehlende Properties, Notizen aelter als 60 Tage, Notizen ohne Beweisstufe. Anbindung im Release-Gate nur als Warnung. Braucht Dein Ja.
+- Pruefskript `tools/vault/pruefen.luau` (nur lesend): Notizen, Waisen, tote Links, fehlende Properties, Notizen aelter als 60 Tage, Notizen ohne Beweisstufe. Anbindung im Release-Gate nur als Warnung. Gebaut am 24.12.2026 mit Ja des Nutzers.
 - Code-Abgleich: Behauptungen werden per grep gegen `src/` geprueft, Stichprobe je Welle.
 - Wochenuebersicht und Dubletten-Pruefung als Rezept in `19_Rezepte`.
 - Ende jeder Arbeitssitzung: 3 bis 5 neue oder verbesserte Notizen plus eine Journal-Notiz. Das gehoert zur Definition von fertig.
@@ -82,6 +82,7 @@ Pruefskript 0 Waisen und 0 tote Links; 20 Blindfragen, mindestens 18 richtig, je
 - A: `.obsidian/workspace.json` aus Git nehmen (Eintrag in `.gitignore`, Datei bleibt lokal).
 - B: Pruefskript in `tools/vault/` und Warnung im Release-Gate.
 - C: ERLEDIGT mit Ja des Nutzers: Alt-Notizen 01 bis 04 liegen unter `_archiv/2026-12-24/` ([[Entscheidung_Alte_Notizen_archivieren]]).
-- A und B: weiter offen, nicht umgesetzt.
+- A: ERLEDIGT mit Ja des Nutzers (24.12.2026): `workspace.json` aus Git genommen, in `.gitignore`, Datei bleibt lokal.
+- B: ERLEDIGT mit Ja des Nutzers (24.12.2026): `tools/vault/pruefen.luau` und Warnung (Schritt 9) im Release-Gate.
 
 Siehe auch: [[00_Dashboard]], [[Systemkarte]], [[06_Overhaul_Log]], [[07_O76_Stand]], [[Figma_Design_System]]

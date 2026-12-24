@@ -160,6 +160,16 @@ try {
         }
     }
 
+    # 9. Vault-Pruefskript (nur Warnung, blockiert das Gate nie)
+    $VaultCheck = Join-Path $RepoRoot "tools\vault\pruefen.luau"
+    if ((Test-Path $VaultCheck) -and (Get-Command lune -ErrorAction SilentlyContinue)) {
+        Write-Host "[INFO] Running lune run tools/vault/pruefen.luau (non-blocking)..."
+        & lune run tools/vault/pruefen.luau
+        if ($LASTEXITCODE -ne 0) {
+            Write-Host "[WARN] Vault-Pruefskript meldete Funde (non-blocking)" -ForegroundColor Yellow
+        }
+    }
+
     Write-Host ""
     Write-Host "LUAU_COUNT=$LuauCount MISSING_STRICT=$MissingStrict RBXASSETID_HITS=$RbxAssetIdHits FBX_COUNT=$FbxCount OBSIDIAN_MD_COUNT=$ObsidianMdCount"
 

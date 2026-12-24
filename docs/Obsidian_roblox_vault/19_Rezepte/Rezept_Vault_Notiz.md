@@ -29,7 +29,7 @@ Regeln in [[00_Regeln]]; Vorlagen in `90_Templates/Vorlage_*.md`.
 6. Sitzungsende: 3 bis 5 neue oder verbesserte Notizen.
 
 ## Pruefung
-Pruefskript (nach Ja des Nutzers, geplant: `tools/vault/pruefen.luau`) und `lune run tools/docs_zahlen_schreiben.luau` (zaehlt Vault-Notizen).
+Pruefskript `lune run tools/vault/pruefen.luau` (nur lesend, meldet Waisen, tote Links, fehlende Properties, TL;DR, zu wenige Links, Nicht-ASCII, faellige Pruefungen) und `lune run tools/docs_zahlen_schreiben.luau` (zaehlt Vault-Notizen).
 
 ## Verlinkte Skills
 Skill `obsidian:obsidian-markdown`.

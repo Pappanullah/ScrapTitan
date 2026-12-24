@@ -25,3 +25,6 @@ docs/ui-neubau/04_ergebnisse/blaetter/
 
 # Archiv (verschobene Dateien, nur lokal)
 _archiv/
+
+# Obsidian: persoenlicher Fensterzustand, nur lokal
+docs/Obsidian_roblox_vault/.obsidian/workspace.json

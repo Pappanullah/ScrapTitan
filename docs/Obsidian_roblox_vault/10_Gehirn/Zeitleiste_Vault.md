@@ -12,7 +12,7 @@ naechste_pruefung: 2027-02-22
 
 # Zeitleiste_Vault
 
-TL;DR: 11 Vault-Commits vom Aufbau des zweiten Gehirns, aus der Git-Historie gelesen.
+TL;DR: 12 Vault-Commits vom Aufbau des zweiten Gehirns, aus der Git-Historie gelesen.
 
 | Commit | Datum | Titel |
 |---|---|---|
@@ -27,6 +27,7 @@ TL;DR: 11 Vault-Commits vom Aufbau des zweiten Gehirns, aus der Git-Historie gel
 | de49ba1 | 2026-12-24 | Vault Welle 8: 5 Canvas-Karten (Spielzug, Gesetze, Vault, Pruefweg, Roblox-Radar) mit Uebersicht und Beleg |
 | 45c538d | 2026-12-24 | Vault Welle 9: Einstiegs-Seite, Suchkarte (30 Situationen), Zeitleiste aus Git, Graph-Anleitung, Journal, Dashboard-Verweise |
 | a094ae3 | 2026-12-24 | Vault Phase 4: 20 Blindfragen mit frischem Leser, 19 richtig, Luecke Rangliste geschlossen |
+| fa2e8a7 | 2026-12-24 | Vault Phase 5: drei frische Pruefer, 28 Beschwerden geprueft, 21 behoben |
 
 Grenzen: Die Liste enthaelt nur Commits, deren Titel mit Vault beginnt. Sie wird beim Erzeugen aus Git gelesen; Commits, die danach entstehen, fehlen bis zur naechsten Erzeugung. Der Titel von Welle 5 nennt 24 Standardantworten; richtig sind 23 ([[Entscheidungen_Standard]]).
 
