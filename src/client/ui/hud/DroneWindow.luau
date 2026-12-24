@@ -51,7 +51,7 @@ function DroneWindow.create(parent: Instance)
 		parent,
 		"DROHNEN",
 		UiTheme.COLORS.ACCENT_CYAN,
-		UDim2.fromOffset(700, 350)
+		UDim2.fromOffset(700, 320)
 	)
 	local player = Players.LocalPlayer
 	local cash = 0
@@ -69,15 +69,23 @@ function DroneWindow.create(parent: Instance)
 		head.Size = UDim2.new(1, -16, 0, 96)
 		ShopIcons.draw(head, drone.icon, 6)
 		WindowKit.label(head, drone.name, 24, 62, 30).TextStrokeTransparency = 0.2
-		WindowKit.label(card, drone.effect, 18, 118, 66)
+		local effect = WindowKit.label(card, drone.effect, 18, 106, 52)
+		effect.TextYAlignment = Enum.TextYAlignment.Top
 
 		local button, setPrice = WindowKit.priceButton(card)
 		button.Name = "Buy"
 		button.Position = UDim2.new(0, 8, 1, -68)
 		button.Size = UDim2.new(1, -16, 0, 60)
-		local state = WindowKit.label(card, "", 22, 0, 0)
-		state.Position = button.Position
-		state.Size = button.Size
+		-- Zustand als Marke mit Farbe statt nacktem Text: aktiv gruen, erledigt dunkel, spaeter mit Schloss
+		local pill = WindowKit.box(card, UiTheme.COLORS.BG_ELEVATED)
+		pill.Name = "StatePill"
+		pill.Position = button.Position
+		pill.Size = button.Size
+		local state = WindowKit.label(pill, "", 22, 0, 60)
+		state.Name = "StateText"
+		local lock = WindowKit.lockIcon(pill, 28)
+		lock.Position = UDim2.fromOffset(10, 16)
+		lock.Visible = false
 
 		button.Activated:Connect(function()
 			local tier = math.max(1, (player:GetAttribute("DroneFusionTier") :: number?) or 1)
@@ -85,7 +93,14 @@ function DroneWindow.create(parent: Instance)
 				Remotes.get("RequestDroneFusion"):FireServer()
 			end
 		end)
-		cards[index] = { button = button, state = state, setPrice = setPrice }
+		cards[index] = {
+			button = button,
+			state = state,
+			pill = pill,
+			lock = lock,
+			effect = effect,
+			setPrice = setPrice,
+		}
 	end
 
 	local function render(): ()
@@ -93,7 +108,21 @@ function DroneWindow.create(parent: Instance)
 		for index, card in ipairs(cards) do
 			local next = index == tier + 1
 			card.button.Visible = next
-			card.state.Visible = not next
+			card.pill.Visible = not next
+			local later = index > tier + 1
+			card.lock.Visible = later
+			card.effect.TextColor3 = if later
+				then UiTheme.COLORS.TEXT_DIM
+				else UiTheme.COLORS.TEXT_MAIN
+			if index == tier then
+				card.pill.BackgroundColor3 = UiTheme.COLORS.ACCENT_SUCCESS
+				card.state.TextColor3 = UiTheme.COLORS.BG_VOID
+			else
+				card.pill.BackgroundColor3 = UiTheme.COLORS.BG_ELEVATED
+				card.state.TextColor3 = if later
+					then UiTheme.COLORS.TEXT_DIM
+					else UiTheme.COLORS.TEXT_MAIN
+			end
 			if next then
 				card.setPrice(cash, DRONES[index].cost)
 			else

@@ -774,10 +774,20 @@ local function _initRareDropBanner(screenGui: ScreenGui): ()
 	end
 	table.clear(_rareDropConns)
 
+	-- Handy: schmaler und rechts von der Mitte, damit MEHR/KARTE/BUCH links frei bleiben
+	local small = UiTheme.isSmallScreen()
+	local bannerW = if small then 300 else 420
+	local restPos = if small
+		then UDim2.new(0.62, -bannerW // 2, 1, -104)
+		else UDim2.new(0.5, -bannerW // 2, 1, -236)
+	local shownPos = if small
+		then UDim2.new(0.62, -bannerW // 2, 1, -128)
+		else UDim2.new(0.5, -bannerW // 2, 1, -258)
+
 	local banner = Instance.new("Frame")
 	banner.Name = "RareDropBanner"
-	banner.Size = UDim2.fromOffset(420, 56)
-	banner.Position = UDim2.new(0.5, -210, 1, -258)
+	banner.Size = UDim2.fromOffset(bannerW, if small then 62 else 56)
+	banner.Position = shownPos
 	banner.BackgroundColor3 = UiTheme.COLORS.BG_DARK
 	banner.BackgroundTransparency = 0.06
 	banner.Visible = false
@@ -797,7 +807,7 @@ local function _initRareDropBanner(screenGui: ScreenGui): ()
 	titleLbl.Position = UDim2.fromOffset(12, 6)
 	titleLbl.BackgroundTransparency = 1
 	titleLbl.Font = Enum.Font.GothamBlack
-	titleLbl.TextSize = 15
+	titleLbl.TextSize = if small then 16 else 15
 	titleLbl.TextScaled = false
 	titleLbl.TextColor3 = UiTheme.COLORS.ACCENT_GOLD
 	titleLbl.Text = ""
@@ -807,11 +817,11 @@ local function _initRareDropBanner(screenGui: ScreenGui): ()
 
 	local subLbl = Instance.new("TextLabel")
 	subLbl.Name = "RareDropSubtitle"
-	subLbl.Size = UDim2.new(1, -24, 0, 18)
-	subLbl.Position = UDim2.fromOffset(12, 31)
+	subLbl.Size = UDim2.new(1, -24, 0, if small then 22 else 18)
+	subLbl.Position = UDim2.fromOffset(12, if small then 34 else 31)
 	subLbl.BackgroundTransparency = 1
 	subLbl.Font = Enum.Font.GothamBold
-	subLbl.TextSize = 11
+	subLbl.TextSize = if small then 14 else 11
 	subLbl.TextScaled = false
 	subLbl.TextColor3 = UiTheme.COLORS.TEXT_MAIN
 	subLbl.Text = ""
@@ -834,14 +844,14 @@ local function _initRareDropBanner(screenGui: ScreenGui): ()
 			bannerStroke.Color = accent
 		end
 
-		banner.Position = UDim2.new(0.5, -210, 1, -236)
+		banner.Position = restPos
 		banner.BackgroundTransparency = 0.35
 		bannerScale.Scale = 0.86
 		banner.Visible = true
 
 		TweenService
 			:Create(banner, TweenInfo.new(0.32, Enum.EasingStyle.Back, Enum.EasingDirection.Out), {
-				Position = UDim2.new(0.5, -210, 1, -258),
+				Position = shownPos,
 				BackgroundTransparency = 0.06,
 			})
 			:Play()
@@ -863,7 +873,7 @@ local function _initRareDropBanner(screenGui: ScreenGui): ()
 				banner,
 				TweenInfo.new(0.24, Enum.EasingStyle.Quad, Enum.EasingDirection.In),
 				{
-					Position = UDim2.new(0.5, -210, 1, -236),
+					Position = restPos,
 					BackgroundTransparency = 1,
 				}
 			)
