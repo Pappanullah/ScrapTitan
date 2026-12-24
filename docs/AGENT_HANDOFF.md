@@ -2,7 +2,7 @@
 
 Stand: 15.12.2026, Phase 4 des Auftrags „Andere Liga“ (`docs/AUFTRAG_ANDERE_LIGA.md`).
 Alle Zahlen stehen in [ZAHLEN.md](ZAHLEN.md) und werden aus dem Code erzeugt. Hier stehen keine festen Zahlen.
-Der alte Handoff (bis Overhaul 73) liegt in `docs/archiv/AGENT_HANDOFF_bis_O73.md` und ist nur Geschichte.
+Der alte Handoff (bis Overhaul 73) liegt lokal unter `_archiv/2026-12-24/phase0_aufraeumen/` und ist nur Geschichte. Aktuelle Ordnerkarte: `docs/KERN/ORIENTIERUNG.md`, Status: `docs/KERN/STATUS.md`.
 
 ## 1. Was das Spiel ist
 Roblox-Spiel (Luau, Rojo). Spieler zerlegen einen riesigen Titan mit einem Schneidgerät, tragen die Teile ins Dock,
@@ -17,7 +17,7 @@ verkaufen, werten auf, schalten Talente, Stil und Sammlung frei. Läuft auf eine
 | `tests/run_all.luau` | Lune-Prüfungen, meist Quelltext-Prüfungen (lesen Code, starten das Spiel nicht) |
 | `tools/` | Gate, Hooks, Asset-Abgleich, Doku-Zahlen |
 | `assets/blender/` | 3D-Modelle (FBX), `fbx_manifest.json` |
-| `docs/` | Dokumente; `docs/archiv/` ist Geschichte |
+| `docs/` | Dokumente; Geschichte liegt in `_archiv/` (lokal, nicht in Git) |
 
 Rojo bildet `src/shared` auf `ReplicatedStorage.Shared`, `src/server` auf `ServerScriptService.Server`,
 `src/client` auf `StarterPlayerScripts.Client` ab.
@@ -68,7 +68,7 @@ Die verbindlichen Gesetze stehen in `CLAUDE.md` und `.claude/rules/scraptitan-la
 Nicht ausführen: `tools/generate_obsidian_vault.ps1` (Stand Overhaul 64, löscht vorhandene Notizen). Ersatz ist `lune run tools/docs_zahlen_schreiben.luau`.
 
 ## Entwickler-Konsole (DEV)
-Fenster nur für den Besitzer (F9, Knopf „DEV“ oder `/dev`). Server: `src/server/services/DevConsoleService.luau` (eine Aktionsliste hinter `DevConsoleAction`, Besitzer-Prüfung, Rate-Limiter, Zurücknehmen, `selfTest` im Rauchtest). Client: `src/client/controllers/DevConsoleController.luau` und `src/client/ui/hud/DevConsoleWindow.luau`. Anleitung: `docs/DEV_KONSOLE.md`, Ideen: `docs/qualitaet/ideen-dev-konsole.md`. Neue Aktion = ein `_def(...)` im Service plus ein Knopf im Fenster.
+Fenster nur für den Besitzer (F9, Knopf „DEV“ oder `/dev`). Server: `src/server/services/DevConsoleService.luau` (eine Aktionsliste hinter `DevConsoleAction`, Besitzer-Prüfung, Rate-Limiter, Zurücknehmen, `selfTest` im Rauchtest). Client: `src/client/controllers/DevConsoleController.luau` und `src/client/ui/hud/DevConsoleWindow.luau`. Anleitung: `docs/DEV_KONSOLE.md`, Ideen: die Ideenliste der Dev-Konsole (jetzt im Archiv). Neue Aktion = ein `_def(...)` im Service plus ein Knopf im Fenster.
 
 ## Gratis-3D-Pipeline (23.12.2026)
 Standard fuer neue Modelle: Studio `generate_mesh` mit Referenzbild und vier Teilnamen, Beschreibung, Messung und Quellen in `docs/neubau-360/modelle/ANLEITUNG_GRATIS_3D.md`; Rezepte der Testmodelle `docs/neubau-360/modelle/gratis3d/rezepte.json`; Vergleichsbild `docs/neubau-360/modelle/gegner/vergleich_gratis3d.png`. Neu im Code: Attribut `KeepTexture` (EnemyService setzt es bei texturierten Vorlagen, ArtDirectionService loescht dann die Textur nicht). Stolperstein: Teilnamen mit Hex-Suffix faerben die Teile (auch `FFFFFF` macht sie weiss). Offene Tore: Besitzer/Rechte der erzeugten Assets, Handy-Test mit 20 Gegnern. Die 36 Blender-FBX bleiben als Reserve; nichts wurde gespeichert oder hochgeladen (Studio hat die Test-Meshes selbst als Assets abgelegt, M-0603).
@@ -96,7 +96,7 @@ Claude-Design-Dateien liegen in `docs/neubau-360/modelle/claude_design/` (Lauf 1
 
 **Smoketest und Bildrate (24.12.2026):** /smoketest 40 PASS, 0 FAIL, 0 Fehler (B). 20 gemischte Gegner im Himmel: 61,1 FPS Mittel, 46,1 beim schlechtesten Zwanzigstel gegen 71,5 und 59,5 leer (PC-Studio, C); Handy unbekannt. Achtung: Test-Gegner aus einem per require geladenen EnemyService landen in einem zweiten Ordner ZoneEnemies.
 
-**Durchsatz-Offensive (24.12.2026):** Messung `python3 -X utf8 tools/durchsatz.py` (Tagesbericht `docs/qualitaet/tagesbericht.md`): erledigt mit B/A je aktiver Stunde 5,29 (12.-15.12.) gegen 2,34 (16.-24.12.); Gate ist mit 11,2 s kein Engpass. Neue Werkzeuge: `tools/vorab.py` (0,6 s, 9 Regeln inkl. Fremdnamen), `tools/referenzen/stapel.py` + `bb_stapel.luau` (Stapel bis 10, Trockenlauf), `tools/referenzen/glb_clips.py` (Animationen messen und als Luau-Tabelle; Abspieler AP-1 NICHT gebaut). Dokumente: `docs/qualitaet/ZEITFRESSER.md`, `docs/qualitaet/ENTSCHEIDUNGEN.md` (Standardantworten), `docs/WARTESCHLANGE_USER.md`, `docs/LAUNCH_LANDKARTE.md` (Ampel, Meilensteine M1 bis M6, AP-1 bis AP-6), `docs/neubau-360/LUECKENLISTE_BILDER.md`, Randideen 99 bis 133, Maengel M-0738 bis M-0771. ZAHLEN.md zaehlt jetzt 37 Lune-Checks (recordPass-Aufrufe).
+**Durchsatz-Offensive (24.12.2026):** Messung `python3 -X utf8 tools/durchsatz.py` (Tagesbericht `docs/qualitaet/tagesbericht.md`): erledigt mit B/A je aktiver Stunde 5,29 (12.-15.12.) gegen 2,34 (16.-24.12.); Gate ist mit 11,2 s kein Engpass. Neue Werkzeuge: `tools/vorab.py` (0,6 s, 9 Regeln inkl. Fremdnamen), `tools/referenzen/stapel.py` + `bb_stapel.luau` (Stapel bis 10, Trockenlauf), `tools/referenzen/glb_clips.py` (Animationen messen und als Luau-Tabelle; Abspieler AP-1 NICHT gebaut). Dokumente: die Zeitfresser-Liste (jetzt im Archiv), `docs/qualitaet/ENTSCHEIDUNGEN.md` (Standardantworten), `docs/WARTESCHLANGE_USER.md`, `docs/LAUNCH_LANDKARTE.md` (Ampel, Meilensteine M1 bis M6, AP-1 bis AP-6), `docs/neubau-360/LUECKENLISTE_BILDER.md`, Randideen 99 bis 133, Maengel M-0738 bis M-0771. ZAHLEN.md zaehlt jetzt 37 Lune-Checks (recordPass-Aufrufe).
 
 **Animations-Abspieler AP-1 (24.12.2026):** gebaut, `FeatureFlags.ENEMY_ANIMATIONS = false` (aus). Daten `src/shared/config/EnemyClips/<Id>.luau` (SnowGolem, LavaSlug) aus `glb_clips.py --rig` (oder `stapel.py --rig`); Server `EnemyAnimRig.attach` (in `_buildMeshParts`) ersetzt Schweissnaehte durch Motor6D, Tag `EnemyAnim`, Attribut `AnimId`, `AnimAtk` (Serverzeit bei Auftakt-Zustaenden); Client `EnemyAnimController`. An: 20 Gegner nah ca. 8 FPS weniger am PC (63,6 auf 55,3); Handy unbekannt. Einschalten nur nach Handy-Messung; Test 38 verlangt "aus", beim Einschalten dort die Pruefung anpassen.
 
