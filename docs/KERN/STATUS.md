@@ -17,9 +17,9 @@ Branch: andere-liga. Phase 0 erledigt (siehe unten).
 Gestalter-Note 5, Kind-Note 4. Selbst bestaetigt: DEV-Knopf ueber Chip, MAP/GEAR/BOOK Beschriftung angeschnitten, Collection-Schloss ueberlappt, Karte uneinheitlich (Reactor Core ohne Icon, kein Schloss), Werkstatt-Leiste ohne Namen, kleine Schrift. UI-Bibel und Bausteine existieren (docs/ui-neubau): Look-Bible nicht neu, nur durchsetzen.
 
 ## Naechste drei Schritte
-1. Bauer-Ergebnis pruefen, Studio-Fotos nachher (PC, Handy-Simulation).
-2. Restliche Fenster fotografieren: Quests, Skills, Style, Daily, Einstellungen, Drohnen, Ladebildschirm, Sieg. (Mausklicks per MCP loesen Activated nicht aus: Fenster per Taste oder Skript oeffnen.)
-3. Daumen-Test und Handy-Simulation des HUD.
+1. Handy-Simulation (iphone_17_pro quer) fotografiert: Ladebild, HUD, Shop, Mehr, Aufgaben, Talente, Stil, Geschenk, Einstellungen, Sammlung, Karte, Werkstatt (docs/KERN/fotos/bereich1_nachher/*_handy_nachher.jpg). Daumen-Test HUD (8 Knoepfe) und Shop (15): kein Knopf unter 44 px, kleinste Schrift 14 (Stufe B). Zwei Maengel behoben: Karte "Du bist hier" abgeschnitten (am Handy "Hier"), Geschenk-Karten ueberlappten den Knopf (Karten 100 hoch).
+2. Noch nicht fotografiert: Drohnen, Sieg-Panel, Toasts, Kampfzahlen, Combo-Banner (brauchen Spielereignis). Fenster oeffnen per Taste, Kachel per GuiService.SelectedObject + Taste Return.
+3. Daumen-Test aller Fenster, dann Politur-Runde und Pruefer-Rollen fuer Paket 1.
 
 ## Phase 0 (24.12.)
 Verschoben nach _archiv/2026-12-24/phase0_aufraeumen: 64 Markdown-Dateien (abgeschlossene Auftraege, altes Archiv, O76/O77-Staende, Welt-Staende, Qualitaets-Runden, Abnahmen, Research). Nicht angefasst: Obsidian-Vault, docs/neubau-360 (zweite Sitzung arbeitet dort), docs/ui-neubau.

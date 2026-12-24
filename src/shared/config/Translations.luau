@@ -804,6 +804,7 @@ Translations.EXACT = {
 	["Im Buch siehst Du, welche Teile Du schon gefunden hast."] = "The book shows which parts you have found.",
 	["Hinreisen"] = "Travel there",
 	["Du bist hier"] = "You are here",
+	["Hier"] = "Here",
 	["Gesperrt"] = "Locked",
 	["Heimatinsel"] = "Home island",
 	["Schrotthafen"] = "Scrap harbor",

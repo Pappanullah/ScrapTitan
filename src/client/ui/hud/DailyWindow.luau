@@ -50,8 +50,8 @@ function DailyWindow.create(parent: Instance)
 		local column = (day - 1) % 4
 		local row = (day - 1) // 4
 		local card = WindowKit.card(body, "Karte_ShopAngebotNormal")
-		card.Position = UDim2.new(column * 0.25, if row == 0 then 4 else 84, 0, 4 + row * 116)
-		card.Size = UDim2.new(0.25, -8, 0, 110)
+		card.Position = UDim2.new(column * 0.25, if row == 0 then 4 else 84, 0, 4 + row * 106)
+		card.Size = UDim2.new(0.25, -8, 0, 100)
 		WindowKit.label(card, "Tag " .. tostring(day), 17, 8, 18)
 		-- Bild zur Belohnung: eine Muenze, ein Stapel oder ein Stern fuer den Kern
 		local icon = if def.kind ~= "Cash"
@@ -75,9 +75,9 @@ function DailyWindow.create(parent: Instance)
 			shrink.Scale = 0.8
 			shrink.Parent = picture
 		end
-		local reward = WindowKit.label(card, "", 22, 62, 22)
+		local reward = WindowKit.label(card, "", 20, 62, 22)
 		reward.TextStrokeTransparency = 0.2
-		local stateLabel = WindowKit.label(card, "", 15, 82, 18)
+		local stateLabel = WindowKit.label(card, "", 14, 84, 16)
 		stateLabel.TextStrokeTransparency = 0
 		stateLabel.TextStrokeColor3 = UiTheme.COLORS.OUTLINE
 		cards[day] = {
@@ -132,10 +132,10 @@ function DailyWindow.create(parent: Instance)
 				chest.Position = UDim2.new(0.5, -21, 0, 20)
 			end
 			local big = taken and not hasChest
-			entry.state.TextSize = if big then 30 else 18
+			entry.state.TextSize = if big then 30 else 14
 			entry.state.Position =
-				UDim2.new(entry.state.Position.X, UDim.new(0, if big then 26 else 82))
-			entry.state.Size = UDim2.new(entry.state.Size.X, UDim.new(0, if big then 34 else 22))
+				UDim2.new(entry.state.Position.X, UDim.new(0, if big then 26 else 84))
+			entry.state.Size = UDim2.new(entry.state.Size.X, UDim.new(0, if big then 34 else 16))
 			local picture = entry.card:FindFirstChild("Icon") :: Frame?
 			if picture then
 				picture.Visible = not taken

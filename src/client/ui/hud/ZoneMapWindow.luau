@@ -304,7 +304,14 @@ function ZoneMapWindow.create(parent: Instance, api: Api): Handle
 				blockLayout.SortOrder = Enum.SortOrder.LayoutOrder
 				blockLayout.Parent = block
 				if z.here then
-					_statusRow(block, 1, statusH, nil, "Du bist hier", COLORS.ACCENT_GOLD)
+					_statusRow(
+						block,
+						1,
+						statusH,
+						nil,
+						if small then "Hier" else "Du bist hier",
+						COLORS.ACCENT_GOLD
+					)
 				elseif locked then
 					_statusRow(block, 1, statusH, "lock", "Gesperrt", COLORS.TEXT_DIM)
 					-- Grund: so viele Titanen fehlen noch (am kleinen Handy steht er in der Infozeile)
