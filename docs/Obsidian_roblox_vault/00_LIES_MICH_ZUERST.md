@@ -51,7 +51,8 @@ Alle Pruefungen auf einmal: `powershell -NoProfile -ExecutionPolicy Bypass -File
 | Ordner | Inhalt |
 |---|---|
 | `10_Gehirn` | Regeln, Suchkarte, Metriken, Personas, Prompts |
-| `11_Gesetze` bis `19_Rezepte` | Gesetze, Systeme, Remotes, Konfig, Content, Entscheidungen, Fehler, Roblox, Rezepte (entstehen in Wellen) |
+| `11_Gesetze` | Die 12 Gesetze und die Fallstricke (fertig, Welle 1) |
+| `12_Systeme` bis `19_Rezepte` | Systeme, Remotes, Konfig, Content, Entscheidungen, Fehler, Roblox, Rezepte (entstehen in Wellen) |
 | `20_Karten` bis `23_Glossar` | MOCs und Canvas, Journal, Belege, Glossar |
 | `90_Templates` | Vorlagen je Notiztyp |
 | `01` bis `07`, `08_Generiert`, `99_Archiv` | Alter Bestand von Overhaul 64, wird ersetzt |
@@ -66,4 +67,4 @@ Alle Pruefungen auf einmal: `powershell -NoProfile -ExecutionPolicy Bypass -File
 | Vor Abschluss | Skill `release-pruefung` |
 | Alte Dateien aufraeumen | Skill `aufraeumen` |
 
-Siehe auch: [[00_Dashboard]], [[Systemkarte]], [[06_Overhaul_Log]]
+Siehe auch: [[00_Dashboard]], [[Gesetze_Uebersicht]], [[Fallstricke]], [[Systemkarte]], [[06_Overhaul_Log]]
