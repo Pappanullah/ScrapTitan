@@ -159,3 +159,4 @@ Quelle: https://create.roblox.com/docs/production/publishing/kids-and-select
 | tools/referenzen/glb_render.py | Werkzeug | Blender im Hintergrund rendert eine GLB (vorne, Seite, hinten, schraeg, zwei Silhouetten, Workbench mit Vertexfarben) | 3 Modelle gerendert (C) |
 | tools/referenzen/sil_iou.py | Werkzeug | Umriss-Deckung Referenzbild gegen Render, Seitenverhaeltnis beider | LavaSlug 0,68/0,70, SnowGolem 0,75/0,74, CamoStalker 0,54/0,43 (C, Naeherung) |
 | tools/referenzen/bb_bauen.luau | Werkzeug | allgemeine Studio-Bruecke fuer `_spielnamen.glb`: baut BB_<Id> aus dem Import, Hex aus dem Namen, Glow, Box gegen Ziel; alte Fassung bleibt als _alt | stylua und selene sauber, noch nicht in Studio gelaufen (D) |
+| tools/referenzen/glb_vertexfarben_weiss.py | Werkzeug | schreibt eine Kopie einer GLB mit weissen Vertexfarben (COLOR_0 = 1), Eingabe bleibt unveraendert | LavaSlug: 21 Teile, alle weiss, Dreiecke/Box/Clips unveraendert (C) |
