@@ -75,9 +75,9 @@ function DailyWindow.create(parent: Instance)
 			shrink.Scale = 0.8
 			shrink.Parent = picture
 		end
-		local reward = WindowKit.label(card, "", 20, 62, 22)
+		local reward = WindowKit.label(card, "", 20, 59, 21)
 		reward.TextStrokeTransparency = 0.2
-		local stateLabel = WindowKit.label(card, "", 14, 84, 16)
+		local stateLabel = WindowKit.label(card, "", 14, 82, 16)
 		stateLabel.TextStrokeTransparency = 0
 		stateLabel.TextStrokeColor3 = UiTheme.COLORS.OUTLINE
 		cards[day] = {
