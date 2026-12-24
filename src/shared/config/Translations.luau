@@ -1264,6 +1264,7 @@ Translations.PARTS = {
 
 -- Lua-Muster fuer Texte mit Zahlen oder Namen
 Translations.PATTERNS = {
+	{ "^Neuer Titan in (%d+) s %(Stufe (%d+) (.+)%)$", "New Titan in %1 s (Level %2 %3)" },
 	{
 		"^Stufe (%d+) (.+) — (%d+)%% heil  ·  fällt in (%d+:%d+)$",
 		"Level %1 %2 — %3%% intact  ·  falls in %4",
