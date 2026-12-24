@@ -93,3 +93,5 @@ Claude-Design-Dateien liegen in `docs/neubau-360/modelle/claude_design/` (Lauf 1
 **SnowGolem (24.12.2026):** Asset 125159736878781 (weisse Fassung), BB_SnowGolem gebaut, Foto PC `docs/neubau-360/fotos/snowgolem_nachher_pc.jpg` (B). Studio-Edit-Place ungespeichert (LavaSlug und SnowGolem).
 
 **Place gespeichert (24.12.2026, Version 610):** BB_LavaSlug und BB_SnowGolem im Place, Reste in ServerStorage.ModellImporte. Animationen, Handy, FPS, Smoketest weiter offen.
+
+**Smoketest und Bildrate (24.12.2026):** /smoketest 40 PASS, 0 FAIL, 0 Fehler (B). 20 gemischte Gegner im Himmel: 61,1 FPS Mittel, 46,1 beim schlechtesten Zwanzigstel gegen 71,5 und 59,5 leer (PC-Studio, C); Handy unbekannt. Achtung: Test-Gegner aus einem per require geladenen EnemyService landen in einem zweiten Ordner ZoneEnemies.
