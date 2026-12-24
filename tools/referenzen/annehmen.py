@@ -246,6 +246,18 @@ def main():
     ids = list(P)
     for d in D.values():
         os.makedirs(d, exist_ok=True)
+    if "--roblox" in a:  # weisse Vertexfarben fuer Roblox: ausgabe\<Id>_roblox.glb aus <Id>_spielnamen.glb
+        import importlib.util
+        sp = importlib.util.spec_from_file_location("gvw", os.path.join(os.path.dirname(os.path.abspath(__file__)), "glb_vertexfarben_weiss.py"))
+        gv = importlib.util.module_from_spec(sp); sp.loader.exec_module(gv)
+        i = a[a.index("--roblox") + 1]
+        q = os.path.join(D["ausgabe"], i + "_spielnamen.glb")
+        z = os.path.join(D["ausgabe"], i + "_roblox.glb")
+        if not os.path.exists(q):
+            print("keine Spielnamen-GLB fuer", i); return
+        if os.path.exists(z):
+            print("existiert schon, nicht ueberschrieben:", z); return
+        print("Roblox-Fassung:", gv.weiss(q, z), z); return
     if "--neu" in a:  # Randidee 79: alle neuesten Fassungen neu messen, Ampel
         for i, pk in P.items():
             vs = sorted(glob.glob(os.path.join(D["fassungen"], i, "v*")), key=lambda x: int(re.sub(r"\D", "", os.path.basename(x))))
