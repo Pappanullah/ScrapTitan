@@ -60,6 +60,7 @@ Alle Pruefungen auf einmal: `powershell -NoProfile -ExecutionPolicy Bypass -File
 | `17_Entscheidungen` | Standardantworten und Entscheidungen des Nutzers, Einstieg [[Entscheidungen_Uebersicht]] (fertig, Welle 5) |
 | `18_Roblox` | 17 aktuelle Roblox-Funktionen mit Quelle und Projektstand, Einstieg [[Roblox_Uebersicht]] (fertig, Welle 6) |
 | `19_Rezepte` | 17 Rezepte (Gate, Studio-Pruefung, Fenster, Angriff, Remote, Modell ...), Einstieg [[Rezepte_Uebersicht]] (fertig, Welle 7) |
+| `20_Karten` | 5 Canvas-Karten (Spielzug, Gesetze, Vault, Pruefweg, Roblox-Radar), Einstieg [[Karten_Uebersicht]] (fertig, Welle 8) |
 | `23_Glossar` | 37 Begriffe, Einstieg [[Glossar_Uebersicht]] (fertig, Welle 7) |
 | `20_Karten` bis `23_Glossar` | MOCs und Canvas, Journal, Belege, Glossar |
 | `90_Templates` | Vorlagen je Notiztyp |

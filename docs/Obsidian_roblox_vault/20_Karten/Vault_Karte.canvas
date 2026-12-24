@@ -1,0 +1,165 @@
+{
+ "nodes": [
+  {
+   "id": "769ee17199f50852",
+   "type": "file",
+   "file": "00_LIES_MICH_ZUERST.md",
+   "x": 400,
+   "y": 300,
+   "width": 320,
+   "height": 120,
+   "color": "3"
+  },
+  {
+   "id": "3a279668cad24d45",
+   "type": "file",
+   "file": "11_Gesetze/Gesetze_Uebersicht.md",
+   "x": 0,
+   "y": 0,
+   "width": 300,
+   "height": 110
+  },
+  {
+   "id": "2d0899991a51eb5f",
+   "type": "file",
+   "file": "12_Systeme/Systeme_Uebersicht.md",
+   "x": 360,
+   "y": 0,
+   "width": 300,
+   "height": 110
+  },
+  {
+   "id": "a231b49385ff6973",
+   "type": "file",
+   "file": "13_Remotes/Remotes_Uebersicht.md",
+   "x": 720,
+   "y": 0,
+   "width": 300,
+   "height": 110
+  },
+  {
+   "id": "a8d09a799329df28",
+   "type": "file",
+   "file": "14_Konfig/Konfig_Uebersicht.md",
+   "x": 1080,
+   "y": 0,
+   "width": 300,
+   "height": 110
+  },
+  {
+   "id": "1221056daa8d5e4d",
+   "type": "file",
+   "file": "15_Content/Uebersicht/Content_Uebersicht.md",
+   "x": 0,
+   "y": 600,
+   "width": 300,
+   "height": 110
+  },
+  {
+   "id": "adcfa25b8cd436d3",
+   "type": "file",
+   "file": "16_Fehler/Fehler_Uebersicht.md",
+   "x": 360,
+   "y": 600,
+   "width": 300,
+   "height": 110
+  },
+  {
+   "id": "272327ffffca400f",
+   "type": "file",
+   "file": "17_Entscheidungen/Entscheidungen_Uebersicht.md",
+   "x": 720,
+   "y": 600,
+   "width": 300,
+   "height": 110
+  },
+  {
+   "id": "33dafab9d27c9531",
+   "type": "file",
+   "file": "18_Roblox/Roblox_Uebersicht.md",
+   "x": 1080,
+   "y": 600,
+   "width": 300,
+   "height": 110
+  },
+  {
+   "id": "9ad714813e97011f",
+   "type": "file",
+   "file": "19_Rezepte/Rezepte_Uebersicht.md",
+   "x": 1080,
+   "y": 300,
+   "width": 300,
+   "height": 110
+  },
+  {
+   "id": "fd719182ef241767",
+   "type": "file",
+   "file": "23_Glossar/Glossar_Uebersicht.md",
+   "x": 0,
+   "y": 300,
+   "width": 300,
+   "height": 110
+  },
+  {
+   "id": "cba865addb29d4d8",
+   "type": "text",
+   "text": "Vault-Karte: jeder Ordner hat genau einen Einstieg. Neue Sitzung: erst die Mitte lesen.",
+   "x": 400,
+   "y": 470,
+   "width": 320,
+   "height": 100
+  }
+ ],
+ "edges": [
+  {
+   "id": "36e3486017f61dab",
+   "fromNode": "769ee17199f50852",
+   "toNode": "3a279668cad24d45"
+  },
+  {
+   "id": "9cb8c77818108d8f",
+   "fromNode": "769ee17199f50852",
+   "toNode": "2d0899991a51eb5f"
+  },
+  {
+   "id": "909102c1d6063533",
+   "fromNode": "769ee17199f50852",
+   "toNode": "a231b49385ff6973"
+  },
+  {
+   "id": "ce7688aef7db5f73",
+   "fromNode": "769ee17199f50852",
+   "toNode": "a8d09a799329df28"
+  },
+  {
+   "id": "ed2415ad9c6917bd",
+   "fromNode": "769ee17199f50852",
+   "toNode": "1221056daa8d5e4d"
+  },
+  {
+   "id": "107c2353f6b81d05",
+   "fromNode": "769ee17199f50852",
+   "toNode": "adcfa25b8cd436d3"
+  },
+  {
+   "id": "92054fd9b1a67a4c",
+   "fromNode": "769ee17199f50852",
+   "toNode": "272327ffffca400f"
+  },
+  {
+   "id": "09231df6e7f2cc03",
+   "fromNode": "769ee17199f50852",
+   "toNode": "33dafab9d27c9531"
+  },
+  {
+   "id": "cf28437c0c8313f6",
+   "fromNode": "769ee17199f50852",
+   "toNode": "9ad714813e97011f"
+  },
+  {
+   "id": "a1be92b625716b9a",
+   "fromNode": "769ee17199f50852",
+   "toNode": "fd719182ef241767"
+  }
+ ]
+}

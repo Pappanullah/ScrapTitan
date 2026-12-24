@@ -1,0 +1,182 @@
+{
+ "nodes": [
+  {
+   "id": "71aa6a86cf556a72",
+   "type": "text",
+   "text": "**Aenderung bauen**\nFenster, Angriff, Modell, Konfigwert",
+   "x": 0,
+   "y": 200,
+   "width": 300,
+   "height": 140,
+   "color": "3"
+  },
+  {
+   "id": "108faf4bb7621e64",
+   "type": "file",
+   "file": "19_Rezepte/Rezept_Smoketest.md",
+   "x": 400,
+   "y": 200,
+   "width": 280,
+   "height": 110
+  },
+  {
+   "id": "88df6e825f42a716",
+   "type": "file",
+   "file": "19_Rezepte/Rezept_Studio_Pruefung.md",
+   "x": 760,
+   "y": 200,
+   "width": 280,
+   "height": 110
+  },
+  {
+   "id": "6d86ef7c7d298ef7",
+   "type": "file",
+   "file": "19_Rezepte/Rezept_Vorher_Nachher_Foto.md",
+   "x": 1120,
+   "y": 200,
+   "width": 280,
+   "height": 110
+  },
+  {
+   "id": "da509929aaf9f59e",
+   "type": "file",
+   "file": "19_Rezepte/Rezept_Wow_Erster_Blick.md",
+   "x": 1120,
+   "y": 360,
+   "width": 280,
+   "height": 110
+  },
+  {
+   "id": "c7be5abfd759e421",
+   "type": "file",
+   "file": "19_Rezepte/Rezept_Release_Gate.md",
+   "x": 760,
+   "y": 360,
+   "width": 280,
+   "height": 110
+  },
+  {
+   "id": "563d4ea48b068efb",
+   "type": "text",
+   "text": "**Commit und Push**\nnur eigene Dateien, Co-Authored-By-Zeile",
+   "x": 400,
+   "y": 360,
+   "width": 280,
+   "height": 120,
+   "color": "4"
+  },
+  {
+   "id": "0e24568f82f303b4",
+   "type": "file",
+   "file": "19_Rezepte/Rezept_Fenster_Bauen.md",
+   "x": -40,
+   "y": 0,
+   "width": 260,
+   "height": 100
+  },
+  {
+   "id": "41025f1999ec7b5e",
+   "type": "file",
+   "file": "19_Rezepte/Rezept_Angriff_Bauen.md",
+   "x": 260,
+   "y": 0,
+   "width": 260,
+   "height": 100
+  },
+  {
+   "id": "d573829aa761bc10",
+   "type": "file",
+   "file": "19_Rezepte/Rezept_Modell_Gratis_3D.md",
+   "x": 560,
+   "y": 0,
+   "width": 260,
+   "height": 100
+  },
+  {
+   "id": "5a9188283f23ce0b",
+   "type": "file",
+   "file": "19_Rezepte/Rezept_Konfigwert_Aendern.md",
+   "x": 860,
+   "y": 0,
+   "width": 260,
+   "height": 100
+  }
+ ],
+ "edges": [
+  {
+   "id": "561a293b5b81280c",
+   "fromNode": "71aa6a86cf556a72",
+   "toNode": "108faf4bb7621e64",
+   "fromSide": "right",
+   "toSide": "left",
+   "label": "Rojo verbunden"
+  },
+  {
+   "id": "495ccdda2aff086f",
+   "fromNode": "108faf4bb7621e64",
+   "toNode": "88df6e825f42a716",
+   "fromSide": "right",
+   "toSide": "left",
+   "label": "SMOKE_PASS"
+  },
+  {
+   "id": "76634dd9b5cb7a07",
+   "fromNode": "88df6e825f42a716",
+   "toNode": "6d86ef7c7d298ef7",
+   "fromSide": "right",
+   "toSide": "left",
+   "label": "Beleg Bild"
+  },
+  {
+   "id": "7afb3ed882b4fb5d",
+   "fromNode": "6d86ef7c7d298ef7",
+   "toNode": "da509929aaf9f59e",
+   "fromSide": "bottom",
+   "toSide": "top"
+  },
+  {
+   "id": "ac5fd6d21eae7cde",
+   "fromNode": "da509929aaf9f59e",
+   "toNode": "c7be5abfd759e421",
+   "fromSide": "left",
+   "toSide": "right",
+   "label": "Gate"
+  },
+  {
+   "id": "6ba8774fee7deb8f",
+   "fromNode": "c7be5abfd759e421",
+   "toNode": "563d4ea48b068efb",
+   "fromSide": "left",
+   "toSide": "right",
+   "label": "GATE PASSED"
+  },
+  {
+   "id": "abcec3dd6801186f",
+   "fromNode": "0e24568f82f303b4",
+   "toNode": "71aa6a86cf556a72",
+   "fromSide": "bottom",
+   "toSide": "top"
+  },
+  {
+   "id": "307bf9c29c73dfed",
+   "fromNode": "41025f1999ec7b5e",
+   "toNode": "71aa6a86cf556a72",
+   "fromSide": "bottom",
+   "toSide": "top"
+  },
+  {
+   "id": "82acd9dbe2f884a6",
+   "fromNode": "d573829aa761bc10",
+   "toNode": "71aa6a86cf556a72",
+   "fromSide": "bottom",
+   "toSide": "top"
+  },
+  {
+   "id": "4bb30b2b0b4567ba",
+   "fromNode": "5a9188283f23ce0b",
+   "toNode": "71aa6a86cf556a72",
+   "fromSide": "bottom",
+   "toSide": "top"
+  }
+ ]
+}

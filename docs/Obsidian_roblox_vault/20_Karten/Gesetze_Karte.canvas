@@ -1,0 +1,194 @@
+{
+ "nodes": [
+  {
+   "id": "ba9ab3583585ea1c",
+   "type": "group",
+   "label": "Die 12 Gesetze",
+   "x": -40,
+   "y": -40,
+   "width": 1400,
+   "height": 860,
+   "color": "1"
+  },
+  {
+   "id": "33aeb77352a1dc1c",
+   "type": "file",
+   "file": "11_Gesetze/Gesetze_Uebersicht.md",
+   "x": 520,
+   "y": 300,
+   "width": 300,
+   "height": 120,
+   "color": "1"
+  },
+  {
+   "id": "21cd02ab06adbd55",
+   "type": "file",
+   "file": "11_Gesetze/Gesetz_01_Strict.md",
+   "x": 0,
+   "y": 0,
+   "width": 300,
+   "height": 120
+  },
+  {
+   "id": "e1b721318e870a5e",
+   "type": "file",
+   "file": "11_Gesetze/Gesetz_02_Asphalt_Whitelist.md",
+   "x": 340,
+   "y": 0,
+   "width": 300,
+   "height": 120
+  },
+  {
+   "id": "88276ec90bdb46dd",
+   "type": "file",
+   "file": "11_Gesetze/Gesetz_03_Trove_Import.md",
+   "x": 680,
+   "y": 0,
+   "width": 300,
+   "height": 120
+  },
+  {
+   "id": "ca3a956539450879",
+   "type": "file",
+   "file": "11_Gesetze/Gesetz_04_String_Format.md",
+   "x": 1020,
+   "y": 0,
+   "width": 300,
+   "height": 120
+  },
+  {
+   "id": "a6e911731a59d63c",
+   "type": "file",
+   "file": "11_Gesetze/Gesetz_05_Register_Limit.md",
+   "x": 0,
+   "y": 300,
+   "width": 300,
+   "height": 120
+  },
+  {
+   "id": "39ac4091c276cebc",
+   "type": "file",
+   "file": "11_Gesetze/Gesetz_06_Keine_Zirkel.md",
+   "x": 1020,
+   "y": 300,
+   "width": 300,
+   "height": 120
+  },
+  {
+   "id": "ce0b4cafe035d530",
+   "type": "file",
+   "file": "11_Gesetze/Gesetz_07_Laufzeit_und_Sicherheit.md",
+   "x": 0,
+   "y": 600,
+   "width": 300,
+   "height": 120
+  },
+  {
+   "id": "f0a9dd3d502a3e1e",
+   "type": "file",
+   "file": "11_Gesetze/Gesetz_08_Keine_Glyphen.md",
+   "x": 340,
+   "y": 600,
+   "width": 300,
+   "height": 120
+  },
+  {
+   "id": "5723e043408d939b",
+   "type": "file",
+   "file": "11_Gesetze/Gesetz_09_UiTheme_Farben.md",
+   "x": 680,
+   "y": 600,
+   "width": 300,
+   "height": 120
+  },
+  {
+   "id": "c983e4bba19ea8d0",
+   "type": "file",
+   "file": "11_Gesetze/Gesetz_10_Schema_Version.md",
+   "x": 1020,
+   "y": 600,
+   "width": 300,
+   "height": 120
+  },
+  {
+   "id": "0ee79cb3117861e6",
+   "type": "file",
+   "file": "11_Gesetze/Gesetz_11_Shell_und_Geheimnisse.md",
+   "x": 0,
+   "y": 450,
+   "width": 300,
+   "height": 120
+  },
+  {
+   "id": "335a3271bf9b97ce",
+   "type": "file",
+   "file": "11_Gesetze/Gesetz_12_Release_Gate.md",
+   "x": 1020,
+   "y": 450,
+   "width": 300,
+   "height": 120
+  }
+ ],
+ "edges": [
+  {
+   "id": "b18aa2fa8ea76921",
+   "fromNode": "33aeb77352a1dc1c",
+   "toNode": "21cd02ab06adbd55"
+  },
+  {
+   "id": "4ded6ba530247ee5",
+   "fromNode": "33aeb77352a1dc1c",
+   "toNode": "e1b721318e870a5e"
+  },
+  {
+   "id": "c76b6027fd27ee3f",
+   "fromNode": "33aeb77352a1dc1c",
+   "toNode": "88276ec90bdb46dd"
+  },
+  {
+   "id": "bfcd3d1394d4daab",
+   "fromNode": "33aeb77352a1dc1c",
+   "toNode": "ca3a956539450879"
+  },
+  {
+   "id": "fb947884099a3d59",
+   "fromNode": "33aeb77352a1dc1c",
+   "toNode": "a6e911731a59d63c"
+  },
+  {
+   "id": "7bd7de43f05842ad",
+   "fromNode": "33aeb77352a1dc1c",
+   "toNode": "39ac4091c276cebc"
+  },
+  {
+   "id": "5805141fca1d9049",
+   "fromNode": "33aeb77352a1dc1c",
+   "toNode": "ce0b4cafe035d530"
+  },
+  {
+   "id": "2a8b1abc2d2c659e",
+   "fromNode": "33aeb77352a1dc1c",
+   "toNode": "f0a9dd3d502a3e1e"
+  },
+  {
+   "id": "12de7e2d1f156ea8",
+   "fromNode": "33aeb77352a1dc1c",
+   "toNode": "5723e043408d939b"
+  },
+  {
+   "id": "19f4b8f6b2d0f897",
+   "fromNode": "33aeb77352a1dc1c",
+   "toNode": "c983e4bba19ea8d0"
+  },
+  {
+   "id": "a7e8b1b3d4bf951d",
+   "fromNode": "33aeb77352a1dc1c",
+   "toNode": "0ee79cb3117861e6"
+  },
+  {
+   "id": "1725095342664879",
+   "fromNode": "33aeb77352a1dc1c",
+   "toNode": "335a3271bf9b97ce"
+  }
+ ]
+}

@@ -1,0 +1,208 @@
+{
+ "nodes": [
+  {
+   "id": "440a68a597bf2bc4",
+   "type": "group",
+   "label": "Niedrig",
+   "x": -40,
+   "y": 440,
+   "width": 1900,
+   "height": 320,
+   "color": "5"
+  },
+  {
+   "id": "25542c7abbe7eebc",
+   "type": "group",
+   "label": "Mittel",
+   "x": -40,
+   "y": 200,
+   "width": 1600,
+   "height": 200,
+   "color": "3"
+  },
+  {
+   "id": "18cbacc981769d56",
+   "type": "group",
+   "label": "Hoch",
+   "x": -40,
+   "y": -40,
+   "width": 680,
+   "height": 200,
+   "color": "1"
+  },
+  {
+   "id": "6e9fe2f38fd19f34",
+   "type": "file",
+   "file": "18_Roblox/Roblox_Avatar_Joint_Upgrade.md",
+   "x": 0,
+   "y": 0,
+   "width": 300,
+   "height": 100
+  },
+  {
+   "id": "b0efb6e20d4d987e",
+   "type": "file",
+   "file": "18_Roblox/Roblox_Paid_Random_Items.md",
+   "x": 320,
+   "y": 0,
+   "width": 300,
+   "height": 100
+  },
+  {
+   "id": "0029debcd6002416",
+   "type": "file",
+   "file": "18_Roblox/Roblox_Befund_Motor6D_2027.md",
+   "x": 660,
+   "y": 0,
+   "width": 300,
+   "height": 100,
+   "color": "1"
+  },
+  {
+   "id": "b29864dbf2d76289",
+   "type": "file",
+   "file": "18_Roblox/Roblox_Player_Presence.md",
+   "x": 0,
+   "y": 240,
+   "width": 300,
+   "height": 100
+  },
+  {
+   "id": "d04a24ad669d5339",
+   "type": "file",
+   "file": "18_Roblox/Roblox_Friends_Global_Leaderboards.md",
+   "x": 320,
+   "y": 240,
+   "width": 300,
+   "height": 100
+  },
+  {
+   "id": "cc2a3e5c9601e03a",
+   "type": "file",
+   "file": "18_Roblox/Roblox_Animation_Graphs.md",
+   "x": 640,
+   "y": 240,
+   "width": 300,
+   "height": 100
+  },
+  {
+   "id": "d8a403a6425aff8b",
+   "type": "file",
+   "file": "18_Roblox/Roblox_Server_Authority.md",
+   "x": 960,
+   "y": 240,
+   "width": 300,
+   "height": 100
+  },
+  {
+   "id": "fe66a6bbf29207e7",
+   "type": "file",
+   "file": "18_Roblox/Roblox_User_IDs_in_Keys.md",
+   "x": 1280,
+   "y": 240,
+   "width": 300,
+   "height": 100
+  },
+  {
+   "id": "1f2066a148df2091",
+   "type": "file",
+   "file": "18_Roblox/Roblox_TextService_Filter.md",
+   "x": 0,
+   "y": 480,
+   "width": 340,
+   "height": 100
+  },
+  {
+   "id": "8c69a10f7800bd73",
+   "type": "file",
+   "file": "18_Roblox/Roblox_Orthographic_Camera.md",
+   "x": 370,
+   "y": 480,
+   "width": 340,
+   "height": 100
+  },
+  {
+   "id": "36386dd79e8e142b",
+   "type": "file",
+   "file": "18_Roblox/Roblox_Custom_Terrain_Materials.md",
+   "x": 740,
+   "y": 480,
+   "width": 340,
+   "height": 100
+  },
+  {
+   "id": "4da919ff21442f05",
+   "type": "file",
+   "file": "18_Roblox/Roblox_Input_Action_System.md",
+   "x": 1110,
+   "y": 480,
+   "width": 340,
+   "height": 100
+  },
+  {
+   "id": "75c148cf4b0f4f8b",
+   "type": "file",
+   "file": "18_Roblox/Roblox_Procedural_Models.md",
+   "x": 1480,
+   "y": 480,
+   "width": 340,
+   "height": 100
+  },
+  {
+   "id": "d611d4679a15d58d",
+   "type": "file",
+   "file": "18_Roblox/Roblox_SLIM.md",
+   "x": 0,
+   "y": 620,
+   "width": 340,
+   "height": 100
+  },
+  {
+   "id": "0b558da99b2ccef8",
+   "type": "file",
+   "file": "18_Roblox/Roblox_Character_Controller_Library.md",
+   "x": 370,
+   "y": 620,
+   "width": 340,
+   "height": 100
+  },
+  {
+   "id": "9269a0817d3f7327",
+   "type": "file",
+   "file": "18_Roblox/Roblox_PreferredInput.md",
+   "x": 740,
+   "y": 620,
+   "width": 340,
+   "height": 100
+  },
+  {
+   "id": "c2bcbbc33bbb3ada",
+   "type": "file",
+   "file": "18_Roblox/Roblox_Party_API.md",
+   "x": 1110,
+   "y": 620,
+   "width": 340,
+   "height": 100
+  },
+  {
+   "id": "76933d19e707559c",
+   "type": "file",
+   "file": "18_Roblox/Roblox_Audio_API.md",
+   "x": 1480,
+   "y": 620,
+   "width": 340,
+   "height": 100
+  },
+  {
+   "id": "130b25dc64967cc7",
+   "type": "file",
+   "file": "18_Roblox/Roblox_Uebersicht.md",
+   "x": 1000,
+   "y": 0,
+   "width": 300,
+   "height": 100,
+   "color": "3"
+  }
+ ],
+ "edges": []
+}

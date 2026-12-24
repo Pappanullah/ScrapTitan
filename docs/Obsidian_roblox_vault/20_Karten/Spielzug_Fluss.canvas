@@ -1,0 +1,215 @@
+{
+ "nodes": [
+  {
+   "id": "60baf2142a7615bf",
+   "type": "group",
+   "label": "Client",
+   "x": -40,
+   "y": 440,
+   "width": 1260,
+   "height": 300,
+   "color": "5"
+  },
+  {
+   "id": "8d6cef6644c473c7",
+   "type": "group",
+   "label": "Server",
+   "x": -40,
+   "y": -40,
+   "width": 1260,
+   "height": 420,
+   "color": "4"
+  },
+  {
+   "id": "5897ccc425445139",
+   "type": "file",
+   "file": "12_Systeme/TitanSpawnerService.md",
+   "x": 0,
+   "y": 0,
+   "width": 260,
+   "height": 100
+  },
+  {
+   "id": "59acb930da407b10",
+   "type": "file",
+   "file": "12_Systeme/SalvageService.md",
+   "x": 340,
+   "y": 0,
+   "width": 260,
+   "height": 100
+  },
+  {
+   "id": "05609f03e7410034",
+   "type": "file",
+   "file": "12_Systeme/CarryService.md",
+   "x": 680,
+   "y": 0,
+   "width": 260,
+   "height": 100
+  },
+  {
+   "id": "3ced05dacb88efdf",
+   "type": "file",
+   "file": "12_Systeme/DockService.md",
+   "x": 960,
+   "y": 0,
+   "width": 240,
+   "height": 100
+  },
+  {
+   "id": "e1feac2d14452ccc",
+   "type": "file",
+   "file": "12_Systeme/ExtractionRiskService.md",
+   "x": 960,
+   "y": 140,
+   "width": 240,
+   "height": 100
+  },
+  {
+   "id": "ded10286bc7e9647",
+   "type": "file",
+   "file": "12_Systeme/PlayerDataService.md",
+   "x": 680,
+   "y": 200,
+   "width": 260,
+   "height": 100
+  },
+  {
+   "id": "676def8626227514",
+   "type": "file",
+   "file": "12_Systeme/DataService.md",
+   "x": 340,
+   "y": 200,
+   "width": 260,
+   "height": 100
+  },
+  {
+   "id": "c668dc8d322b75c1",
+   "type": "file",
+   "file": "12_Systeme/SecurityAudit.md",
+   "x": 0,
+   "y": 200,
+   "width": 260,
+   "height": 100
+  },
+  {
+   "id": "b6a281699cfa934b",
+   "type": "file",
+   "file": "12_Systeme/CutterController.md",
+   "x": 0,
+   "y": 500,
+   "width": 260,
+   "height": 100
+  },
+  {
+   "id": "3a278a11801880fd",
+   "type": "file",
+   "file": "13_Remotes/StateSync.md",
+   "x": 340,
+   "y": 500,
+   "width": 260,
+   "height": 100
+  },
+  {
+   "id": "079c7106f391b02c",
+   "type": "file",
+   "file": "12_Systeme/MainHud.md",
+   "x": 680,
+   "y": 500,
+   "width": 260,
+   "height": 100
+  },
+  {
+   "id": "dbfc8e0c85e86679",
+   "type": "text",
+   "text": "**Spielzug**\nQuelle: docs/AGENT_HANDOFF.md Abschnitt 3 (Stufe D).\nTitan erscheint, Spieler schneidet, Server prueft, Tasche, Dock, Speichern, Anzeige.",
+   "x": 1240,
+   "y": 0,
+   "width": 320,
+   "height": 180,
+   "color": "3"
+  }
+ ],
+ "edges": [
+  {
+   "id": "e98769e6d21a352e",
+   "fromNode": "5897ccc425445139",
+   "toNode": "59acb930da407b10",
+   "fromSide": "right",
+   "toSide": "left",
+   "label": "Titan-Teile (IsBreakGroup)"
+  },
+  {
+   "id": "21cccaf1e920c50f",
+   "fromNode": "b6a281699cfa934b",
+   "toNode": "59acb930da407b10",
+   "fromSide": "top",
+   "toSide": "bottom",
+   "label": "CutBreakGroup"
+  },
+  {
+   "id": "0316efcd7bb1b1c6",
+   "fromNode": "c668dc8d322b75c1",
+   "toNode": "59acb930da407b10",
+   "fromSide": "right",
+   "toSide": "bottom",
+   "label": "prueft Entfernung und Rate"
+  },
+  {
+   "id": "9497ef8e94c6a3b1",
+   "fromNode": "59acb930da407b10",
+   "toNode": "05609f03e7410034",
+   "fromSide": "right",
+   "toSide": "left",
+   "label": "Teil abgetrennt"
+  },
+  {
+   "id": "6e945bfe13e445e0",
+   "fromNode": "05609f03e7410034",
+   "toNode": "3ced05dacb88efdf",
+   "fromSide": "right",
+   "toSide": "left",
+   "label": "Tasche verkaufen"
+  },
+  {
+   "id": "4b7793e16f5f6b91",
+   "fromNode": "3ced05dacb88efdf",
+   "toNode": "e1feac2d14452ccc",
+   "fromSide": "bottom",
+   "toSide": "top",
+   "label": "Auszahlung"
+  },
+  {
+   "id": "b8ffa8ab4f7e649c",
+   "fromNode": "05609f03e7410034",
+   "toNode": "ded10286bc7e9647",
+   "fromSide": "bottom",
+   "toSide": "top",
+   "label": "Zustand"
+  },
+  {
+   "id": "d98cc85888d52ef1",
+   "fromNode": "ded10286bc7e9647",
+   "toNode": "676def8626227514",
+   "fromSide": "left",
+   "toSide": "right",
+   "label": "speichern"
+  },
+  {
+   "id": "270b5396cddcb518",
+   "fromNode": "ded10286bc7e9647",
+   "toNode": "3a278a11801880fd",
+   "fromSide": "bottom",
+   "toSide": "top",
+   "label": "Zustand senden"
+  },
+  {
+   "id": "1abf77688d976591",
+   "fromNode": "3a278a11801880fd",
+   "toNode": "079c7106f391b02c",
+   "fromSide": "right",
+   "toSide": "left",
+   "label": "zeichnet"
+  }
+ ]
+}
