@@ -30,5 +30,13 @@
    "Referenztreue schwach (IoU 0,43 bis 0,54)",
    "mit Korrektur"
   ]
- }
+ },
+  "Boss_FrostForeman": {
+    "stand": "im Spiel gesehen",
+    "stufe": "B",
+    "hinweis": [
+      "Foto PC (Studio-Spieltest), Asset 90819512050277, Vorlage BB_Boss_FrostForeman, Place gespeichert (Team Create)",
+      "Animationen und Handy offen"
+    ]
+  }
 }

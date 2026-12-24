@@ -1,0 +1,2746 @@
+{
+ "id": "Boss_FrostForeman",
+ "type": "BOSS",
+ "unit": "1 = 1 stud",
+ "front": "-Z",
+ "total_triangles": 4992,
+ "budget": 5000,
+ "bbox": [
+  12,
+  14,
+  12
+ ],
+ "ground_offset": 0,
+ "symmetry_error": 0,
+ "fit_scale_per_axis": [
+  0.946,
+  0.949,
+  1.076
+ ],
+ "parts": [
+  {
+   "name": "body",
+   "game_name": "Boss_FrostForeman__body__E4EEF6",
+   "triangles": 224,
+   "vertices": 114,
+   "size": [
+    5.583,
+    4.603,
+    5.46
+   ],
+   "pivot": [
+    0,
+    4.366,
+    0.377
+   ],
+   "parent": "Boss_FrostForeman",
+   "colour": "#E4EEF6",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "hip",
+   "game_name": "Boss_FrostForeman__hip__98C8E4",
+   "triangles": 100,
+   "vertices": 106,
+   "size": [
+    3.974,
+    1.329,
+    3.777
+   ],
+   "pivot": [
+    0,
+    4.366,
+    0.377
+   ],
+   "parent": "body",
+   "colour": "#98C8E4",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "body_trim",
+   "game_name": "Boss_FrostForeman__body_trim__BE8C3C",
+   "triangles": 128,
+   "vertices": 128,
+   "size": [
+    4.807,
+    0.456,
+    4.778
+   ],
+   "pivot": [
+    0,
+    4.65,
+    0.377
+   ],
+   "parent": "body",
+   "colour": "#BE8C3C",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "body_rivets",
+   "game_name": "Boss_FrostForeman__body_rivets__BE8C3C",
+   "triangles": 24,
+   "vertices": 72,
+   "size": [
+    4.444,
+    1.777,
+    1.219
+   ],
+   "pivot": [
+    0,
+    6.169,
+    -2.206
+   ],
+   "parent": "body",
+   "colour": "#BE8C3C",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "chest_gear",
+   "game_name": "Boss_FrostForeman__chest_gear__EDB62E",
+   "triangles": 160,
+   "vertices": 218,
+   "size": [
+    1.437,
+    1.478,
+    0.699
+   ],
+   "pivot": [
+    1.372,
+    7.355,
+    -2.26
+   ],
+   "parent": "body",
+   "colour": "#EDB62E",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "weak_core_1",
+   "game_name": "Boss_FrostForeman__weak_core_1__7FE8FF",
+   "triangles": 36,
+   "vertices": 40,
+   "size": [
+    0.664,
+    0.634,
+    0.43
+   ],
+   "pivot": [
+    1.372,
+    7.355,
+    -2.583
+   ],
+   "parent": "chest_gear",
+   "colour": "#7FE8FF",
+   "glow": true,
+   "roblox_material": "Neon"
+  },
+  {
+   "name": "back_gear",
+   "game_name": "Boss_FrostForeman__back_gear__EDB62E",
+   "triangles": 160,
+   "vertices": 218,
+   "size": [
+    2.487,
+    2.559,
+    0.699
+   ],
+   "pivot": [
+    0,
+    6.548,
+    3.067
+   ],
+   "parent": "body",
+   "colour": "#EDB62E",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "weak_core_2",
+   "game_name": "Boss_FrostForeman__weak_core_2__7FE8FF",
+   "triangles": 36,
+   "vertices": 40,
+   "size": [
+    1.15,
+    1.097,
+    0.43
+   ],
+   "pivot": [
+    0,
+    6.548,
+    3.39
+   ],
+   "parent": "back_gear",
+   "colour": "#7FE8FF",
+   "glow": true,
+   "roblox_material": "Neon"
+  },
+  {
+   "name": "chain",
+   "game_name": "Boss_FrostForeman__chain__EDB62E",
+   "triangles": 52,
+   "vertices": 80,
+   "size": [
+    2.547,
+    1.873,
+    0.933
+   ],
+   "pivot": [
+    0,
+    8.446,
+    -1.883
+   ],
+   "parent": "body",
+   "colour": "#EDB62E",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "whistle",
+   "game_name": "Boss_FrostForeman__whistle__EDB62E",
+   "triangles": 120,
+   "vertices": 212,
+   "size": [
+    1.411,
+    1.155,
+    0.99
+   ],
+   "pivot": [
+    0,
+    6.833,
+    -2.55
+   ],
+   "parent": "chain",
+   "colour": "#EDB62E",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "scarf",
+   "game_name": "Boss_FrostForeman__scarf__E4EEF6",
+   "triangles": 144,
+   "vertices": 216,
+   "size": [
+    4.421,
+    1.019,
+    4.993
+   ],
+   "pivot": [
+    0,
+    8.731,
+    0.377
+   ],
+   "parent": "body",
+   "colour": "#E4EEF6",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "scarf_stripes",
+   "game_name": "Boss_FrostForeman__scarf_stripes__56C2DC",
+   "triangles": 144,
+   "vertices": 216,
+   "size": [
+    4.58,
+    1.019,
+    4.83
+   ],
+   "pivot": [
+    0,
+    8.731,
+    0.377
+   ],
+   "parent": "scarf",
+   "colour": "#56C2DC",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "scarf_tail",
+   "game_name": "Boss_FrostForeman__scarf_tail__E4EEF6",
+   "triangles": 168,
+   "vertices": 360,
+   "size": [
+    1.227,
+    3.195,
+    0.967
+   ],
+   "pivot": [
+    -1.656,
+    8.541,
+    -1.722
+   ],
+   "parent": "scarf",
+   "colour": "#E4EEF6",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "scarf_tail_stripes",
+   "game_name": "Boss_FrostForeman__scarf_tail_stripes__56C2DC",
+   "triangles": 24,
+   "vertices": 48,
+   "size": [
+    1.148,
+    1.781,
+    0.786
+   ],
+   "pivot": [
+    -1.656,
+    8.541,
+    -1.722
+   ],
+   "parent": "scarf_tail",
+   "colour": "#56C2DC",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "exhaust_pipe",
+   "game_name": "Boss_FrostForeman__exhaust_pipe__B8723F",
+   "triangles": 88,
+   "vertices": 145,
+   "size": [
+    1.94,
+    3.91,
+    2.128
+   ],
+   "pivot": [
+    -1.798,
+    7.118,
+    2.529
+   ],
+   "parent": "body",
+   "colour": "#B8723F",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "exhaust_bands",
+   "game_name": "Boss_FrostForeman__exhaust_bands__BE8C3C",
+   "triangles": 72,
+   "vertices": 80,
+   "size": [
+    1.641,
+    1.888,
+    1.67
+   ],
+   "pivot": [
+    -2.602,
+    8.541,
+    3.605
+   ],
+   "parent": "exhaust_pipe",
+   "colour": "#BE8C3C",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "head",
+   "game_name": "Boss_FrostForeman__head__E4EEF6",
+   "triangles": 320,
+   "vertices": 162,
+   "size": [
+    4.232,
+    3.617,
+    4.492
+   ],
+   "pivot": [
+    0,
+    8.826,
+    0.269
+   ],
+   "parent": "body",
+   "colour": "#E4EEF6",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "head_bolts",
+   "game_name": "Boss_FrostForeman__head_bolts__98C8E4",
+   "triangles": 80,
+   "vertices": 144,
+   "size": [
+    5.159,
+    1.211,
+    1.189
+   ],
+   "pivot": [
+    0,
+    10.587,
+    0.394
+   ],
+   "parent": "head",
+   "colour": "#98C8E4",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "eye_ring_L",
+   "game_name": "Boss_FrostForeman__eye_ring_L__4E5A72",
+   "triangles": 44,
+   "vertices": 48,
+   "size": [
+    1.383,
+    1.387,
+    0.424
+   ],
+   "pivot": [
+    -0.856,
+    10.896,
+    -1.806
+   ],
+   "parent": "head",
+   "colour": "#4E5A72",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "eye_L",
+   "game_name": "Boss_FrostForeman__eye_L__FFF0A0",
+   "triangles": 44,
+   "vertices": 48,
+   "size": [
+    1.207,
+    1.211,
+    0.374
+   ],
+   "pivot": [
+    -0.856,
+    10.896,
+    -1.993
+   ],
+   "parent": "head",
+   "colour": "#FFF0A0",
+   "glow": true,
+   "roblox_material": "Neon"
+  },
+  {
+   "name": "eye_pupil_L",
+   "game_name": "Boss_FrostForeman__eye_pupil_L__1C2740",
+   "triangles": 48,
+   "vertices": 64,
+   "size": [
+    0.637,
+    0.607,
+    0.343
+   ],
+   "pivot": [
+    -0.856,
+    10.896,
+    -2.243
+   ],
+   "parent": "eye_L",
+   "colour": "#1C2740",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "eyelid_L",
+   "game_name": "Boss_FrostForeman__eyelid_L__E4EEF6",
+   "triangles": 12,
+   "vertices": 24,
+   "size": [
+    1.427,
+    0.22,
+    0.3
+   ],
+   "pivot": [
+    -0.856,
+    11.71,
+    -2.367
+   ],
+   "parent": "head",
+   "colour": "#E4EEF6",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "eye_ring_R",
+   "game_name": "Boss_FrostForeman__eye_ring_R__4E5A72",
+   "triangles": 44,
+   "vertices": 48,
+   "size": [
+    1.383,
+    1.387,
+    0.424
+   ],
+   "pivot": [
+    0.856,
+    10.896,
+    -1.806
+   ],
+   "parent": "head",
+   "colour": "#4E5A72",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "eye_R",
+   "game_name": "Boss_FrostForeman__eye_R__FFF0A0",
+   "triangles": 44,
+   "vertices": 48,
+   "size": [
+    1.207,
+    1.211,
+    0.374
+   ],
+   "pivot": [
+    0.856,
+    10.896,
+    -1.993
+   ],
+   "parent": "head",
+   "colour": "#FFF0A0",
+   "glow": true,
+   "roblox_material": "Neon"
+  },
+  {
+   "name": "eye_pupil_R",
+   "game_name": "Boss_FrostForeman__eye_pupil_R__1C2740",
+   "triangles": 48,
+   "vertices": 64,
+   "size": [
+    0.637,
+    0.607,
+    0.343
+   ],
+   "pivot": [
+    0.856,
+    10.896,
+    -2.243
+   ],
+   "parent": "eye_R",
+   "colour": "#1C2740",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "eyelid_R",
+   "game_name": "Boss_FrostForeman__eyelid_R__E4EEF6",
+   "triangles": 12,
+   "vertices": 24,
+   "size": [
+    1.427,
+    0.22,
+    0.3
+   ],
+   "pivot": [
+    0.856,
+    11.71,
+    -2.367
+   ],
+   "parent": "head",
+   "colour": "#E4EEF6",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "mouth",
+   "game_name": "Boss_FrostForeman__mouth__1C2740",
+   "triangles": 68,
+   "vertices": 85,
+   "size": [
+    2.151,
+    0.925,
+    1.056
+   ],
+   "pivot": [
+    0,
+    9.872,
+    -1.605
+   ],
+   "parent": "head",
+   "colour": "#1C2740",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "teeth",
+   "game_name": "Boss_FrostForeman__teeth__F8FBFF",
+   "triangles": 52,
+   "vertices": 64,
+   "size": [
+    1.625,
+    0.423,
+    0.506
+   ],
+   "pivot": [
+    0,
+    9.872,
+    -1.605
+   ],
+   "parent": "mouth",
+   "colour": "#F8FBFF",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "hat",
+   "game_name": "Boss_FrostForeman__hat__F6C83A",
+   "triangles": 240,
+   "vertices": 236,
+   "size": [
+    5.313,
+    2.356,
+    6.008
+   ],
+   "pivot": [
+    0,
+    11.908,
+    0.269
+   ],
+   "parent": "head",
+   "colour": "#F6C83A",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "hat_snowflake",
+   "game_name": "Boss_FrostForeman__hat_snowflake__F4FDFF",
+   "triangles": 84,
+   "vertices": 144,
+   "size": [
+    1.324,
+    1.431,
+    0.325
+   ],
+   "pivot": [
+    0,
+    12.734,
+    -2.165
+   ],
+   "parent": "hat",
+   "colour": "#F4FDFF",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "weak_core_3",
+   "game_name": "Boss_FrostForeman__weak_core_3__7FE8FF",
+   "triangles": 28,
+   "vertices": 44,
+   "size": [
+    0.505,
+    0.506,
+    0.3
+   ],
+   "pivot": [
+    0,
+    12.734,
+    -2.29
+   ],
+   "parent": "hat",
+   "colour": "#7FE8FF",
+   "glow": true,
+   "roblox_material": "Neon"
+  },
+  {
+   "name": "shoulder_pad_L",
+   "game_name": "Boss_FrostForeman__shoulder_pad_L__98C8E4",
+   "triangles": 120,
+   "vertices": 110,
+   "size": [
+    2.333,
+    2.19,
+    2.721
+   ],
+   "pivot": [
+    -2.555,
+    7.782,
+    0.377
+   ],
+   "parent": "body",
+   "colour": "#98C8E4",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "shoulder_gear_L",
+   "game_name": "Boss_FrostForeman__shoulder_gear_L__EDB62E",
+   "triangles": 96,
+   "vertices": 122,
+   "size": [
+    1.53,
+    1.554,
+    0.933
+   ],
+   "pivot": [
+    -3.359,
+    7.924,
+    -1.022
+   ],
+   "parent": "shoulder_pad_L",
+   "colour": "#EDB62E",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "shoulder_gem_L",
+   "game_name": "Boss_FrostForeman__shoulder_gem_L__7FE8FF",
+   "triangles": 28,
+   "vertices": 34,
+   "size": [
+    0.666,
+    0.702,
+    0.539
+   ],
+   "pivot": [
+    -3.425,
+    7.924,
+    -1.237
+   ],
+   "parent": "shoulder_gear_L",
+   "colour": "#7FE8FF",
+   "glow": true,
+   "roblox_material": "Neon"
+  },
+  {
+   "name": "upper_arm_L",
+   "game_name": "Boss_FrostForeman__upper_arm_L__4E5A72",
+   "triangles": 64,
+   "vertices": 84,
+   "size": [
+    1.955,
+    2.463,
+    1.474
+   ],
+   "pivot": [
+    -2.933,
+    7.592,
+    0.484
+   ],
+   "parent": "body",
+   "colour": "#4E5A72",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "forearm_L",
+   "game_name": "Boss_FrostForeman__forearm_L__E4EEF6",
+   "triangles": 44,
+   "vertices": 96,
+   "size": [
+    1.703,
+    1.638,
+    1.992
+   ],
+   "pivot": [
+    -3.88,
+    6.074,
+    0.43
+   ],
+   "parent": "upper_arm_L",
+   "colour": "#E4EEF6",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "forearm_band_L",
+   "game_name": "Boss_FrostForeman__forearm_band_L__BE8C3C",
+   "triangles": 56,
+   "vertices": 88,
+   "size": [
+    2.002,
+    1.886,
+    2.442
+   ],
+   "pivot": [
+    -4.116,
+    4.603,
+    -0.108
+   ],
+   "parent": "forearm_L",
+   "colour": "#BE8C3C",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "hand_L",
+   "game_name": "Boss_FrostForeman__hand_L__98C8E4",
+   "triangles": 92,
+   "vertices": 192,
+   "size": [
+    1.843,
+    1.832,
+    1.775
+   ],
+   "pivot": [
+    -4.116,
+    4.603,
+    -0.108
+   ],
+   "parent": "forearm_L",
+   "colour": "#98C8E4",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "shoulder_pad_R",
+   "game_name": "Boss_FrostForeman__shoulder_pad_R__98C8E4",
+   "triangles": 120,
+   "vertices": 110,
+   "size": [
+    2.333,
+    2.19,
+    2.721
+   ],
+   "pivot": [
+    2.555,
+    7.782,
+    0.377
+   ],
+   "parent": "body",
+   "colour": "#98C8E4",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "shoulder_gear_R",
+   "game_name": "Boss_FrostForeman__shoulder_gear_R__EDB62E",
+   "triangles": 96,
+   "vertices": 122,
+   "size": [
+    1.53,
+    1.554,
+    0.933
+   ],
+   "pivot": [
+    3.359,
+    7.924,
+    -1.022
+   ],
+   "parent": "shoulder_pad_R",
+   "colour": "#EDB62E",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "shoulder_gem_R",
+   "game_name": "Boss_FrostForeman__shoulder_gem_R__7FE8FF",
+   "triangles": 28,
+   "vertices": 34,
+   "size": [
+    0.666,
+    0.702,
+    0.539
+   ],
+   "pivot": [
+    3.425,
+    7.924,
+    -1.237
+   ],
+   "parent": "shoulder_gear_R",
+   "colour": "#7FE8FF",
+   "glow": true,
+   "roblox_material": "Neon"
+  },
+  {
+   "name": "upper_arm_R",
+   "game_name": "Boss_FrostForeman__upper_arm_R__4E5A72",
+   "triangles": 64,
+   "vertices": 84,
+   "size": [
+    1.834,
+    2.473,
+    3.395
+   ],
+   "pivot": [
+    2.933,
+    7.592,
+    0.484
+   ],
+   "parent": "body",
+   "colour": "#4E5A72",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "forearm_R",
+   "game_name": "Boss_FrostForeman__forearm_R__E4EEF6",
+   "triangles": 44,
+   "vertices": 96,
+   "size": [
+    2.008,
+    1.839,
+    2.287
+   ],
+   "pivot": [
+    3.738,
+    6.216,
+    -1.829
+   ],
+   "parent": "upper_arm_R",
+   "colour": "#E4EEF6",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "forearm_band_R",
+   "game_name": "Boss_FrostForeman__forearm_band_R__BE8C3C",
+   "triangles": 56,
+   "vertices": 96,
+   "size": [
+    2.195,
+    1.966,
+    2.692
+   ],
+   "pivot": [
+    4.211,
+    6.074,
+    -4.412
+   ],
+   "parent": "forearm_R",
+   "colour": "#BE8C3C",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "hand_R",
+   "game_name": "Boss_FrostForeman__hand_R__98C8E4",
+   "triangles": 92,
+   "vertices": 192,
+   "size": [
+    1.793,
+    1.447,
+    2.077
+   ],
+   "pivot": [
+    4.211,
+    6.074,
+    -4.412
+   ],
+   "parent": "forearm_R",
+   "colour": "#98C8E4",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "hammer_handle",
+   "game_name": "Boss_FrostForeman__hammer_handle__9C5B33",
+   "triangles": 28,
+   "vertices": 44,
+   "size": [
+    1.769,
+    6.544,
+    1.694
+   ],
+   "pivot": [
+    4.372,
+    6.074,
+    -5.219
+   ],
+   "parent": "hand_R",
+   "colour": "#9C5B33",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "hammer_caps",
+   "game_name": "Boss_FrostForeman__hammer_caps__BE8C3C",
+   "triangles": 80,
+   "vertices": 144,
+   "size": [
+    2.087,
+    6.351,
+    1.918
+   ],
+   "pivot": [
+    4.372,
+    6.074,
+    -5.219
+   ],
+   "parent": "hammer_handle",
+   "colour": "#BE8C3C",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "hammer_head",
+   "game_name": "Boss_FrostForeman__hammer_head__A6E0F4",
+   "triangles": 44,
+   "vertices": 96,
+   "size": [
+    3.255,
+    2.713,
+    3.773
+   ],
+   "pivot": [
+    5.204,
+    9.775,
+    -5.542
+   ],
+   "parent": "hammer_handle",
+   "colour": "#A6E0F4",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "hammer_gears",
+   "game_name": "Boss_FrostForeman__hammer_gears__5B8FB6",
+   "triangles": 288,
+   "vertices": 402,
+   "size": [
+    2.543,
+    1.723,
+    3.236
+   ],
+   "pivot": [
+    5.299,
+    10.724,
+    -5.703
+   ],
+   "parent": "hammer_head",
+   "colour": "#5B8FB6",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "hammer_shine",
+   "game_name": "Boss_FrostForeman__hammer_shine__E8FAFF",
+   "triangles": 24,
+   "vertices": 48,
+   "size": [
+    1.128,
+    1.584,
+    0.341
+   ],
+   "pivot": [
+    4.341,
+    11.36,
+    -7.411
+   ],
+   "parent": "hammer_head",
+   "colour": "#E8FAFF",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "leg_L",
+   "game_name": "Boss_FrostForeman__leg_L__E4EEF6",
+   "triangles": 44,
+   "vertices": 96,
+   "size": [
+    1.557,
+    1.725,
+    1.791
+   ],
+   "pivot": [
+    -1.372,
+    4.176,
+    0.377
+   ],
+   "parent": "body",
+   "colour": "#E4EEF6",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "knee_joint_L",
+   "game_name": "Boss_FrostForeman__knee_joint_L__4E5A72",
+   "triangles": 28,
+   "vertices": 44,
+   "size": [
+    1.892,
+    1.253,
+    1.42
+   ],
+   "pivot": [
+    -1.703,
+    2.61,
+    0.377
+   ],
+   "parent": "leg_L",
+   "colour": "#4E5A72",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "shin_L",
+   "game_name": "Boss_FrostForeman__shin_L__E4EEF6",
+   "triangles": 44,
+   "vertices": 96,
+   "size": [
+    1.894,
+    1.663,
+    2.189
+   ],
+   "pivot": [
+    -1.703,
+    2.61,
+    0.377
+   ],
+   "parent": "leg_L",
+   "colour": "#E4EEF6",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "knee_gear_L",
+   "game_name": "Boss_FrostForeman__knee_gear_L__EDB62E",
+   "triangles": 96,
+   "vertices": 122,
+   "size": [
+    1.437,
+    1.478,
+    0.366
+   ],
+   "pivot": [
+    -1.845,
+    2.23,
+    -0.893
+   ],
+   "parent": "shin_L",
+   "colour": "#EDB62E",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "knee_gem_L",
+   "game_name": "Boss_FrostForeman__knee_gem_L__7FE8FF",
+   "triangles": 28,
+   "vertices": 32,
+   "size": [
+    0.681,
+    0.683,
+    0.323
+   ],
+   "pivot": [
+    -1.845,
+    2.23,
+    -1.108
+   ],
+   "parent": "knee_gear_L",
+   "colour": "#7FE8FF",
+   "glow": true,
+   "roblox_material": "Neon"
+  },
+  {
+   "name": "foot_L",
+   "game_name": "Boss_FrostForeman__foot_L__E4EEF6",
+   "triangles": 44,
+   "vertices": 96,
+   "size": [
+    2.366,
+    0.996,
+    3.766
+   ],
+   "pivot": [
+    -1.892,
+    1.091,
+    0.377
+   ],
+   "parent": "shin_L",
+   "colour": "#E4EEF6",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "foot_toe_L",
+   "game_name": "Boss_FrostForeman__foot_toe_L__98C8E4",
+   "triangles": 44,
+   "vertices": 96,
+   "size": [
+    2.034,
+    0.712,
+    1.399
+   ],
+   "pivot": [
+    -1.892,
+    1.091,
+    0.377
+   ],
+   "parent": "foot_L",
+   "colour": "#98C8E4",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "sole_L",
+   "game_name": "Boss_FrostForeman__sole_L__BE8C3C",
+   "triangles": 12,
+   "vertices": 24,
+   "size": [
+    2.517,
+    0.285,
+    3.96
+   ],
+   "pivot": [
+    -1.892,
+    1.091,
+    0.377
+   ],
+   "parent": "foot_L",
+   "colour": "#BE8C3C",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "leg_R",
+   "game_name": "Boss_FrostForeman__leg_R__E4EEF6",
+   "triangles": 44,
+   "vertices": 96,
+   "size": [
+    1.557,
+    1.725,
+    1.791
+   ],
+   "pivot": [
+    1.372,
+    4.176,
+    0.377
+   ],
+   "parent": "body",
+   "colour": "#E4EEF6",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "knee_joint_R",
+   "game_name": "Boss_FrostForeman__knee_joint_R__4E5A72",
+   "triangles": 28,
+   "vertices": 44,
+   "size": [
+    1.892,
+    1.253,
+    1.42
+   ],
+   "pivot": [
+    1.703,
+    2.61,
+    0.377
+   ],
+   "parent": "leg_R",
+   "colour": "#4E5A72",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "shin_R",
+   "game_name": "Boss_FrostForeman__shin_R__E4EEF6",
+   "triangles": 44,
+   "vertices": 96,
+   "size": [
+    1.894,
+    1.663,
+    2.189
+   ],
+   "pivot": [
+    1.703,
+    2.61,
+    0.377
+   ],
+   "parent": "leg_R",
+   "colour": "#E4EEF6",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "knee_gear_R",
+   "game_name": "Boss_FrostForeman__knee_gear_R__EDB62E",
+   "triangles": 96,
+   "vertices": 122,
+   "size": [
+    1.437,
+    1.478,
+    0.366
+   ],
+   "pivot": [
+    1.845,
+    2.23,
+    -0.893
+   ],
+   "parent": "shin_R",
+   "colour": "#EDB62E",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "knee_gem_R",
+   "game_name": "Boss_FrostForeman__knee_gem_R__7FE8FF",
+   "triangles": 28,
+   "vertices": 32,
+   "size": [
+    0.681,
+    0.683,
+    0.323
+   ],
+   "pivot": [
+    1.845,
+    2.23,
+    -1.108
+   ],
+   "parent": "knee_gear_R",
+   "colour": "#7FE8FF",
+   "glow": true,
+   "roblox_material": "Neon"
+  },
+  {
+   "name": "foot_R",
+   "game_name": "Boss_FrostForeman__foot_R__E4EEF6",
+   "triangles": 44,
+   "vertices": 96,
+   "size": [
+    2.366,
+    0.996,
+    3.766
+   ],
+   "pivot": [
+    1.892,
+    1.091,
+    0.377
+   ],
+   "parent": "shin_R",
+   "colour": "#E4EEF6",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "foot_toe_R",
+   "game_name": "Boss_FrostForeman__foot_toe_R__98C8E4",
+   "triangles": 44,
+   "vertices": 96,
+   "size": [
+    2.034,
+    0.712,
+    1.399
+   ],
+   "pivot": [
+    1.892,
+    1.091,
+    0.377
+   ],
+   "parent": "foot_R",
+   "colour": "#98C8E4",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "sole_R",
+   "game_name": "Boss_FrostForeman__sole_R__BE8C3C",
+   "triangles": 12,
+   "vertices": 24,
+   "size": [
+    2.517,
+    0.285,
+    3.96
+   ],
+   "pivot": [
+    1.892,
+    1.091,
+    0.377
+   ],
+   "parent": "foot_R",
+   "colour": "#BE8C3C",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  }
+ ],
+ "roblox_joints": [
+  {
+   "name": "j_body",
+   "part0": "Boss_FrostForeman",
+   "part1": "body",
+   "c0_offset": [
+    0,
+    4.366,
+    0.377
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_hip",
+   "part0": "body",
+   "part1": "hip",
+   "c0_offset": [
+    0,
+    0,
+    0
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_body_trim",
+   "part0": "body",
+   "part1": "body_trim",
+   "c0_offset": [
+    0,
+    0.285,
+    0
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_body_rivets",
+   "part0": "body",
+   "part1": "body_rivets",
+   "c0_offset": [
+    0,
+    1.803,
+    -2.583
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_chest_gear",
+   "part0": "body",
+   "part1": "chest_gear",
+   "c0_offset": [
+    1.372,
+    2.989,
+    -2.636
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_weak_core_1",
+   "part0": "chest_gear",
+   "part1": "weak_core_1",
+   "c0_offset": [
+    0,
+    0,
+    -0.323
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_back_gear",
+   "part0": "body",
+   "part1": "back_gear",
+   "c0_offset": [
+    0,
+    2.183,
+    2.69
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_weak_core_2",
+   "part0": "back_gear",
+   "part1": "weak_core_2",
+   "c0_offset": [
+    0,
+    0,
+    0.323
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_chain",
+   "part0": "body",
+   "part1": "chain",
+   "c0_offset": [
+    0,
+    4.081,
+    -2.26
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_whistle",
+   "part0": "chain",
+   "part1": "whistle",
+   "c0_offset": [
+    0,
+    -1.613,
+    -0.667
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_scarf",
+   "part0": "body",
+   "part1": "scarf",
+   "c0_offset": [
+    0,
+    4.366,
+    0
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_scarf_stripes",
+   "part0": "scarf",
+   "part1": "scarf_stripes",
+   "c0_offset": [
+    0,
+    0,
+    0
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_scarf_tail",
+   "part0": "scarf",
+   "part1": "scarf_tail",
+   "c0_offset": [
+    -1.656,
+    -0.19,
+    -2.098
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_scarf_tail_stripes",
+   "part0": "scarf_tail",
+   "part1": "scarf_tail_stripes",
+   "c0_offset": [
+    0,
+    0,
+    0
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_exhaust_pipe",
+   "part0": "body",
+   "part1": "exhaust_pipe",
+   "c0_offset": [
+    -1.798,
+    2.752,
+    2.152
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_exhaust_bands",
+   "part0": "exhaust_pipe",
+   "part1": "exhaust_bands",
+   "c0_offset": [
+    -0.804,
+    1.424,
+    1.076
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_head",
+   "part0": "body",
+   "part1": "head",
+   "c0_offset": [
+    0,
+    4.46,
+    -0.108
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_head_bolts",
+   "part0": "head",
+   "part1": "head_bolts",
+   "c0_offset": [
+    0,
+    1.761,
+    0.125
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_eye_ring_L",
+   "part0": "head",
+   "part1": "eye_ring_L",
+   "c0_offset": [
+    -0.856,
+    2.07,
+    -2.075
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_eye_L",
+   "part0": "head",
+   "part1": "eye_L",
+   "c0_offset": [
+    -0.856,
+    2.07,
+    -2.262
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_eye_pupil_L",
+   "part0": "eye_L",
+   "part1": "eye_pupil_L",
+   "c0_offset": [
+    0,
+    0,
+    -0.25
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_eyelid_L",
+   "part0": "head",
+   "part1": "eyelid_L",
+   "c0_offset": [
+    -0.856,
+    2.884,
+    -2.636
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_eye_ring_R",
+   "part0": "head",
+   "part1": "eye_ring_R",
+   "c0_offset": [
+    0.856,
+    2.07,
+    -2.075
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_eye_R",
+   "part0": "head",
+   "part1": "eye_R",
+   "c0_offset": [
+    0.856,
+    2.07,
+    -2.262
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_eye_pupil_R",
+   "part0": "eye_R",
+   "part1": "eye_pupil_R",
+   "c0_offset": [
+    0,
+    0,
+    -0.25
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_eyelid_R",
+   "part0": "head",
+   "part1": "eyelid_R",
+   "c0_offset": [
+    0.856,
+    2.884,
+    -2.636
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_mouth",
+   "part0": "head",
+   "part1": "mouth",
+   "c0_offset": [
+    0,
+    1.046,
+    -1.874
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_teeth",
+   "part0": "mouth",
+   "part1": "teeth",
+   "c0_offset": [
+    0,
+    0,
+    0
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_hat",
+   "part0": "head",
+   "part1": "hat",
+   "c0_offset": [
+    0,
+    3.082,
+    0
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_hat_snowflake",
+   "part0": "hat",
+   "part1": "hat_snowflake",
+   "c0_offset": [
+    0,
+    0.826,
+    -2.434
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_weak_core_3",
+   "part0": "hat",
+   "part1": "weak_core_3",
+   "c0_offset": [
+    0,
+    0.826,
+    -2.559
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_shoulder_pad_L",
+   "part0": "body",
+   "part1": "shoulder_pad_L",
+   "c0_offset": [
+    -2.555,
+    3.416,
+    0
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_shoulder_gear_L",
+   "part0": "shoulder_pad_L",
+   "part1": "shoulder_gear_L",
+   "c0_offset": [
+    -0.804,
+    0.142,
+    -1.399
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_shoulder_gem_L",
+   "part0": "shoulder_gear_L",
+   "part1": "shoulder_gem_L",
+   "c0_offset": [
+    -0.066,
+    0,
+    -0.215
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_upper_arm_L",
+   "part0": "body",
+   "part1": "upper_arm_L",
+   "c0_offset": [
+    -2.933,
+    3.227,
+    0.108
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_forearm_L",
+   "part0": "upper_arm_L",
+   "part1": "forearm_L",
+   "c0_offset": [
+    -0.946,
+    -1.518,
+    -0.054
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_forearm_band_L",
+   "part0": "forearm_L",
+   "part1": "forearm_band_L",
+   "c0_offset": [
+    -0.237,
+    -1.471,
+    -0.538
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_hand_L",
+   "part0": "forearm_L",
+   "part1": "hand_L",
+   "c0_offset": [
+    -0.237,
+    -1.471,
+    -0.538
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_shoulder_pad_R",
+   "part0": "body",
+   "part1": "shoulder_pad_R",
+   "c0_offset": [
+    2.555,
+    3.416,
+    0
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_shoulder_gear_R",
+   "part0": "shoulder_pad_R",
+   "part1": "shoulder_gear_R",
+   "c0_offset": [
+    0.804,
+    0.142,
+    -1.399
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_shoulder_gem_R",
+   "part0": "shoulder_gear_R",
+   "part1": "shoulder_gem_R",
+   "c0_offset": [
+    0.066,
+    0,
+    -0.215
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_upper_arm_R",
+   "part0": "body",
+   "part1": "upper_arm_R",
+   "c0_offset": [
+    2.933,
+    3.227,
+    0.108
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_forearm_R",
+   "part0": "upper_arm_R",
+   "part1": "forearm_R",
+   "c0_offset": [
+    0.804,
+    -1.376,
+    -2.314
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_forearm_band_R",
+   "part0": "forearm_R",
+   "part1": "forearm_band_R",
+   "c0_offset": [
+    0.473,
+    -0.142,
+    -2.583
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_hand_R",
+   "part0": "forearm_R",
+   "part1": "hand_R",
+   "c0_offset": [
+    0.473,
+    -0.142,
+    -2.583
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_hammer_handle",
+   "part0": "hand_R",
+   "part1": "hammer_handle",
+   "c0_offset": [
+    0.161,
+    0,
+    -0.807
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_hammer_caps",
+   "part0": "hammer_handle",
+   "part1": "hammer_caps",
+   "c0_offset": [
+    0,
+    0,
+    0
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_hammer_head",
+   "part0": "hammer_handle",
+   "part1": "hammer_head",
+   "c0_offset": [
+    0.833,
+    3.701,
+    -0.323
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_hammer_gears",
+   "part0": "hammer_head",
+   "part1": "hammer_gears",
+   "c0_offset": [
+    0.095,
+    0.949,
+    -0.161
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_hammer_shine",
+   "part0": "hammer_head",
+   "part1": "hammer_shine",
+   "c0_offset": [
+    -0.864,
+    1.585,
+    -1.869
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_leg_L",
+   "part0": "body",
+   "part1": "leg_L",
+   "c0_offset": [
+    -1.372,
+    -0.19,
+    0
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_knee_joint_L",
+   "part0": "leg_L",
+   "part1": "knee_joint_L",
+   "c0_offset": [
+    -0.331,
+    -1.566,
+    0
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_shin_L",
+   "part0": "leg_L",
+   "part1": "shin_L",
+   "c0_offset": [
+    -0.331,
+    -1.566,
+    0
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_knee_gear_L",
+   "part0": "shin_L",
+   "part1": "knee_gear_L",
+   "c0_offset": [
+    -0.142,
+    -0.38,
+    -1.27
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_knee_gem_L",
+   "part0": "knee_gear_L",
+   "part1": "knee_gem_L",
+   "c0_offset": [
+    0,
+    0,
+    -0.215
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_foot_L",
+   "part0": "shin_L",
+   "part1": "foot_L",
+   "c0_offset": [
+    -0.189,
+    -1.518,
+    0
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_foot_toe_L",
+   "part0": "foot_L",
+   "part1": "foot_toe_L",
+   "c0_offset": [
+    0,
+    0,
+    0
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_sole_L",
+   "part0": "foot_L",
+   "part1": "sole_L",
+   "c0_offset": [
+    0,
+    0,
+    0
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_leg_R",
+   "part0": "body",
+   "part1": "leg_R",
+   "c0_offset": [
+    1.372,
+    -0.19,
+    0
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_knee_joint_R",
+   "part0": "leg_R",
+   "part1": "knee_joint_R",
+   "c0_offset": [
+    0.331,
+    -1.566,
+    0
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_shin_R",
+   "part0": "leg_R",
+   "part1": "shin_R",
+   "c0_offset": [
+    0.331,
+    -1.566,
+    0
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_knee_gear_R",
+   "part0": "shin_R",
+   "part1": "knee_gear_R",
+   "c0_offset": [
+    0.142,
+    -0.38,
+    -1.27
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_knee_gem_R",
+   "part0": "knee_gear_R",
+   "part1": "knee_gem_R",
+   "c0_offset": [
+    0,
+    0,
+    -0.215
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_foot_R",
+   "part0": "shin_R",
+   "part1": "foot_R",
+   "c0_offset": [
+    0.189,
+    -1.518,
+    0
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_foot_toe_R",
+   "part0": "foot_R",
+   "part1": "foot_toe_R",
+   "c0_offset": [
+    0,
+    0,
+    0
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_sole_R",
+   "part0": "foot_R",
+   "part1": "sole_R",
+   "c0_offset": [
+    0,
+    0,
+    0
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  }
+ ],
+ "animations": [
+  {
+   "state": "idle",
+   "duration_s": 4,
+   "loop": true,
+   "windup_s": 0,
+   "action_s": 4,
+   "recovery_s": 0,
+   "moving_parts": [
+    "head",
+    "upper_arm_L",
+    "forearm_L",
+    "upper_arm_R",
+    "forearm_R",
+    "hand_R",
+    "whistle",
+    "scarf_tail",
+    "body",
+    "leg_L",
+    "leg_R",
+    "chest_gear",
+    "back_gear",
+    "eye_pupil_L",
+    "eye_pupil_R",
+    "eyelid_L",
+    "eyelid_R"
+   ]
+  },
+  {
+   "state": "walk",
+   "duration_s": 2,
+   "loop": true,
+   "windup_s": 0,
+   "action_s": 2,
+   "recovery_s": 0,
+   "moving_parts": [
+    "leg_L",
+    "shin_L",
+    "foot_L",
+    "forearm_L",
+    "leg_R",
+    "forearm_R",
+    "body",
+    "head",
+    "hand_R",
+    "whistle",
+    "scarf_tail",
+    "eyelid_L",
+    "eyelid_R",
+    "upper_arm_L",
+    "shin_R",
+    "foot_R",
+    "upper_arm_R",
+    "chest_gear",
+    "back_gear"
+   ]
+  },
+  {
+   "state": "alert",
+   "duration_s": 1.3,
+   "loop": false,
+   "windup_s": 0.25,
+   "action_s": 0.35,
+   "recovery_s": 0.7,
+   "moving_parts": [
+    "body",
+    "leg_L",
+    "shin_L",
+    "foot_L",
+    "leg_R",
+    "shin_R",
+    "foot_R",
+    "head",
+    "upper_arm_L",
+    "upper_arm_R",
+    "eye_L",
+    "eye_R",
+    "mouth",
+    "whistle",
+    "scarf_tail",
+    "eyelid_L",
+    "eyelid_R"
+   ]
+  },
+  {
+   "state": "attack",
+   "duration_s": 2.7,
+   "loop": false,
+   "windup_s": 1.3,
+   "action_s": 0.3,
+   "recovery_s": 1.1,
+   "moving_parts": [
+    "upper_arm_R",
+    "forearm_R",
+    "hand_R",
+    "upper_arm_L",
+    "forearm_L",
+    "body",
+    "leg_L",
+    "shin_L",
+    "leg_R",
+    "shin_R",
+    "mouth",
+    "weak_core_1",
+    "chest_gear",
+    "back_gear",
+    "scarf_tail",
+    "eyelid_L",
+    "eyelid_R",
+    "head",
+    "foot_L",
+    "foot_R"
+   ]
+  },
+  {
+   "state": "attack2",
+   "duration_s": 2.6,
+   "loop": false,
+   "windup_s": 1.1,
+   "action_s": 0.45,
+   "recovery_s": 1.05,
+   "moving_parts": [
+    "body",
+    "head",
+    "upper_arm_L",
+    "forearm_L",
+    "upper_arm_R",
+    "whistle",
+    "mouth",
+    "leg_L",
+    "shin_L",
+    "foot_L",
+    "leg_R",
+    "shin_R",
+    "foot_R",
+    "scarf_tail",
+    "eyelid_L",
+    "eyelid_R"
+   ]
+  },
+  {
+   "state": "hit",
+   "duration_s": 0.7,
+   "loop": false,
+   "windup_s": 0.08,
+   "action_s": 0.2,
+   "recovery_s": 0.42,
+   "moving_parts": [
+    "body",
+    "head",
+    "upper_arm_L",
+    "upper_arm_R",
+    "mouth",
+    "leg_L",
+    "leg_R",
+    "scarf_tail",
+    "eyelid_L",
+    "eyelid_R"
+   ]
+  },
+  {
+   "state": "stun",
+   "duration_s": 2,
+   "loop": true,
+   "windup_s": 0,
+   "action_s": 2,
+   "recovery_s": 0,
+   "moving_parts": [
+    "head",
+    "body",
+    "upper_arm_L",
+    "upper_arm_R",
+    "mouth",
+    "leg_L",
+    "leg_R",
+    "eyelid_L",
+    "eye_pupil_L",
+    "eyelid_R",
+    "eye_pupil_R",
+    "chest_gear",
+    "back_gear"
+   ]
+  },
+  {
+   "state": "stunned",
+   "duration_s": 3,
+   "loop": false,
+   "windup_s": 0.5,
+   "action_s": 1.8,
+   "recovery_s": 0.7,
+   "moving_parts": [
+    "body",
+    "leg_L",
+    "shin_L",
+    "foot_L",
+    "leg_R",
+    "shin_R",
+    "foot_R",
+    "head",
+    "upper_arm_L",
+    "forearm_L",
+    "upper_arm_R",
+    "hand_R",
+    "mouth",
+    "hat",
+    "eyelid_L",
+    "eyelid_R"
+   ]
+  },
+  {
+   "state": "death",
+   "duration_s": 3.2,
+   "loop": false,
+   "windup_s": 1,
+   "action_s": 1.2,
+   "recovery_s": 1,
+   "moving_parts": [
+    "body",
+    "leg_L",
+    "leg_R",
+    "mouth",
+    "hat",
+    "eyelid_L",
+    "eyelid_R",
+    "head",
+    "upper_arm_L",
+    "forearm_L",
+    "foot_L",
+    "upper_arm_R",
+    "forearm_R",
+    "foot_R",
+    "hammer_handle",
+    "scarf_tail",
+    "Boss_FrostForeman"
+   ]
+  },
+  {
+   "state": "respawn",
+   "duration_s": 1.8,
+   "loop": false,
+   "windup_s": 0.2,
+   "action_s": 1,
+   "recovery_s": 0.6,
+   "moving_parts": [
+    "Boss_FrostForeman",
+    "eyelid_L",
+    "eyelid_R"
+   ]
+  },
+  {
+   "state": "victory",
+   "duration_s": 2.8,
+   "loop": false,
+   "windup_s": 0.4,
+   "action_s": 1.8,
+   "recovery_s": 0.6,
+   "moving_parts": [
+    "body",
+    "leg_L",
+    "shin_L",
+    "foot_L",
+    "leg_R",
+    "shin_R",
+    "foot_R",
+    "upper_arm_L",
+    "forearm_L",
+    "upper_arm_R",
+    "hand_R",
+    "head",
+    "mouth",
+    "whistle",
+    "eyelid_L",
+    "eyelid_R",
+    "Boss_FrostForeman",
+    "scarf_tail"
+   ]
+  },
+  {
+   "state": "taunt",
+   "duration_s": 2.2,
+   "loop": false,
+   "windup_s": 0.4,
+   "action_s": 1.3,
+   "recovery_s": 0.5,
+   "moving_parts": [
+    "upper_arm_L",
+    "forearm_L",
+    "head",
+    "body",
+    "mouth",
+    "leg_L",
+    "leg_R",
+    "eyelid_L",
+    "eyelid_R",
+    "hat"
+   ]
+  },
+  {
+   "state": "entrance",
+   "duration_s": 3.6,
+   "loop": false,
+   "windup_s": 1,
+   "action_s": 1.6,
+   "recovery_s": 1,
+   "moving_parts": [
+    "body",
+    "leg_L",
+    "shin_L",
+    "foot_L",
+    "leg_R",
+    "shin_R",
+    "foot_R",
+    "head",
+    "eyelid_L",
+    "eyelid_R",
+    "mouth",
+    "upper_arm_L",
+    "forearm_L",
+    "upper_arm_R",
+    "hand_R",
+    "scarf_tail"
+   ]
+  },
+  {
+   "state": "phase2",
+   "duration_s": 2,
+   "loop": false,
+   "windup_s": 0.5,
+   "action_s": 0.7,
+   "recovery_s": 0.8,
+   "moving_parts": [
+    "body",
+    "leg_L",
+    "shin_L",
+    "foot_L",
+    "leg_R",
+    "shin_R",
+    "foot_R",
+    "head",
+    "upper_arm_L",
+    "forearm_L",
+    "upper_arm_R",
+    "mouth",
+    "chest_gear",
+    "back_gear",
+    "scarf_tail",
+    "eyelid_L",
+    "eyelid_R",
+    "exhaust_pipe",
+    "weak_core_1"
+   ]
+  },
+  {
+   "state": "phase3",
+   "duration_s": 2.3,
+   "loop": false,
+   "windup_s": 0.6,
+   "action_s": 0.8,
+   "recovery_s": 0.9,
+   "moving_parts": [
+    "body",
+    "leg_L",
+    "shin_L",
+    "foot_L",
+    "leg_R",
+    "shin_R",
+    "foot_R",
+    "head",
+    "upper_arm_L",
+    "forearm_L",
+    "upper_arm_R",
+    "mouth",
+    "chest_gear",
+    "back_gear",
+    "scarf_tail",
+    "eyelid_L",
+    "eyelid_R",
+    "exhaust_pipe",
+    "hammer_handle",
+    "weak_core_1",
+    "forearm_R"
+   ]
+  },
+  {
+   "state": "enrage",
+   "duration_s": 2.2,
+   "loop": false,
+   "windup_s": 0.5,
+   "action_s": 1.2,
+   "recovery_s": 0.5,
+   "moving_parts": [
+    "body",
+    "leg_L",
+    "shin_L",
+    "foot_L",
+    "leg_R",
+    "shin_R",
+    "foot_R",
+    "head",
+    "upper_arm_L",
+    "forearm_L",
+    "upper_arm_R",
+    "mouth",
+    "chest_gear",
+    "back_gear",
+    "scarf_tail",
+    "eyelid_L",
+    "eyelid_R",
+    "exhaust_pipe"
+   ]
+  }
+ ]
+}

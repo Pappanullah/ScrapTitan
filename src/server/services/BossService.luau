@@ -190,9 +190,17 @@ local function _dressMesh(model: Model, parts: { BasePart }, id: string, base: C
 		local single = template :: BasePart
 		bboxCF, bboxSize = single.CFrame, single.Size
 	end
-	local scale = MESH_SCALE[id] or 2
-	local origin =
-		Vector3.new(bboxCF.Position.X, bboxCF.Position.Y - bboxSize.Y * 0.5, bboxCF.Position.Z)
+	-- Claude-Design-Vorlagen bringen Groesse und Ursprung (Fussmitte bei 0,0,0) als Attribute mit;
+	-- alte Vorlagen behalten Tabelle und Kasten-Mitte.
+	local own = template:GetAttribute("MeshScale")
+	local scale = if type(own) == "number" then own else MESH_SCALE[id] or 2
+	local origin = if template:GetAttribute("FootOrigin") == true
+		then Vector3.zero
+		else Vector3.new(
+			bboxCF.Position.X,
+			bboxCF.Position.Y - bboxSize.Y * 0.5,
+			bboxCF.Position.Z
+		)
 	local oldParts = table.clone(parts)
 	for _, mp in meshes do
 		local part = mp:Clone()
@@ -202,7 +210,9 @@ local function _dressMesh(model: Model, parts: { BasePart }, id: string, base: C
 		if hex then
 			part.Color = Color3.fromHex(hex)
 		end
-		part.Material = Enum.Material.SmoothPlastic
+		part.Material = if mp:GetAttribute("Glow") == true
+			then Enum.Material.Neon
+			else Enum.Material.SmoothPlastic
 		part.Anchored = true
 		part.CanCollide = false
 		part.CanTouch = false

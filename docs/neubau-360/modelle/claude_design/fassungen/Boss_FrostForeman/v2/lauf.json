@@ -1,0 +1,47 @@
+{
+ "id": "Boss_FrostForeman",
+ "version": 2,
+ "datum": "2026-12-24",
+ "prompt_version": "unbekannt",
+ "modell_in_claude_design": "unbekannt",
+ "limit_vorher_nachher": "nicht geliefert",
+ "hash_glb": "0f11bd393040105cc70322167a3fd23f898f5804bbea5115820eeb4fcfe50c9e",
+ "messung": {
+  "datei": "Boss_FrostForeman.glb",
+  "bytes": 777644,
+  "laenge_ok": true,
+  "dreiecke": 4992,
+  "budget": 5000,
+  "teile": 66,
+  "namen_eindeutig": true,
+  "generisch": [],
+  "extras_ok": 66,
+  "glow": 9,
+  "glow_falsch": [],
+  "color0": 66,
+  "clips": 16,
+  "clips_fehlen": [],
+  "front": "-Z",
+  "root_id": "Boss_FrostForeman",
+  "root_unit": "1 = 1 stud",
+  "box": [
+   12.0,
+   14.0,
+   12.0
+  ],
+  "boden": -0.0,
+  "ziel": [
+   12.0,
+   14.0,
+   12.0
+  ],
+  "abw_prozent": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "gruen": true
+ },
+ "urteil_skript": "gruen",
+ "urteil_auge": "offen"
+}

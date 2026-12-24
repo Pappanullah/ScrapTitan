@@ -47,7 +47,7 @@ Stand je Modell: offen, geliefert (GLB da), geprueft (Skript gruen), in Studio, 
 | Boss_BogMother | BOSS | 09_Bosse | offen | | | | | | | |
 | Boss_ClockworkSphinx | BOSS | 09_Bosse | offen | | | | | | | |
 | Boss_CoreSovereign | BOSS | 09_Bosse | offen | | | | | | | |
-| Boss_FrostForeman | BOSS | 09_Bosse | offen | | | | | | | |
+| Boss_FrostForeman | BOSS | 09_Bosse | im Spiel gesehen | 4992 | 66 | 16 | v2 | 2026-12-24 | B | Foto PC (Studio-Spieltest), Asset 90819512050277, Vorlage BB_Boss_FrostForeman, Place gespeichert (Team Create); Animationen und Handy offen |
 | Boss_GoldColossus | BOSS | 09_Bosse | offen | | | | | | | |
 | Boss_GridWarden | BOSS | 09_Bosse | offen | | | | | | | |
 | Boss_LeviathanBell | BOSS | 09_Bosse | offen | | | | | | | |
