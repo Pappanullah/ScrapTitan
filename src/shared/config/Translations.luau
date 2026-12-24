@@ -1203,6 +1203,7 @@ Translations.PARTS = {
 	{ "Schulter-Reaktor Links", "Left Shoulder Reactor" },
 	{ "Reaktor-Trommel Rechts", "Right Reactor Drum" },
 	{ "Goldene Schwinge Links", "Left Golden Wing" },
+	{ "SELTENER FUND", "RARE FIND" },
 	{ "SELTEN", "RARE" },
 	{ "SELTEN", "RARE" },
 	{ "Tiefsee-Riese", "Deep Sea Giant" },
