@@ -41,11 +41,11 @@ figma_file: JuubDfACDqANXvU8ZThQgF
 | Frame | Name | Primary Luau Module(s) | Key Remotes |
 | :--- | :--- | :--- | :--- |
 | **01** | Core HUD & Topbar | [[MainHud]], [[ActionFeedHud]], [[ComboBannerHud]] | [[StateSync]], [[TitanStateSync]], [[ActionFeed]] |
-| **02** | Tactical Radar & Minimap | [[MinimapHud]] | [[CoreAlarmState]], [[WorldEventState]] |
+| **02** | Tactical Radar & Minimap | [[MinimapHud]] | `CoreAlarmState`, [[WorldEventState]] |
 | **03** | Upgrade Forge & Shop | [[ShopModal]] | [[BuyUpgrade]], [[BuyGadget]], [[BuyDockDefense]] |
-| **04** | Crate Roulette & Pity | [[CrateRouletteModal]] | [[RequestSpin]], [[SpinResult]] |
+| **04** | Crate Roulette & Pity | `CrateRouletteModal` | `RequestSpin`, `SpinResult` |
 | **05** | 3-Path Skill Tree & Rebirth | [[SkillTreeModal]] | [[UnlockSkill]], [[RespecSkills]], [[RequestRebirth]] |
-| **06** | Quests, Codes & Weekly Contracts | [[QuestAndCodesModal]] | [[ClaimQuest]], [[RedeemCode]], [[ContractSync]], [[ClaimContract]] |
+| **06** | Quests, Codes & Weekly Contracts | [[QuestAndCodesModal]] | [[ClaimQuest]], [[RedeemCode]], `ContractSync`, `ClaimContract` |
 | **07** | Scrap Pass (30 Tiers) | [[SeasonPassModal]] | [[ClaimPassTier]] |
 | **08** | Relics, Titles & Dock Skins | [[CustomizationModal]] | [[CraftRelic]], [[EquipRelic]], [[EquipTitle]], [[BuyOrEquipDockSkin]] |
 | **09** | Trading, Index & Daily Streak | [[TradeModal]], [[IndexModal]], [[DailyRewardModal]] | [[TradeAction]], [[TradeUpdate]], [[ClaimDailyReward]] |
@@ -141,12 +141,12 @@ figma_file: JuubDfACDqANXvU8ZThQgF
 
 ## Overhaul 57 & 58 — QAOpenModal API, Hangar Showcase Terminal & Modal Conversion Polish
 
-- **Modal Conversion & Deterministic QA:** Added `_initQaModalListener` (`QAOpenModal` attribute) and `MainHud.openModalForTest` in [[MainHud]], plus modal conversion polish across [[ShopModal]], [[CrateRouletteModal]], [[IndexModal]], [[SkillTreeModal]], and [[SettingsModal]].
+- **Modal Conversion & Deterministic QA:** Added `_initQaModalListener` (`QAOpenModal` attribute) and `MainHud.openModalForTest` in [[MainHud]], plus modal conversion polish across [[ShopModal]], `CrateRouletteModal`, [[IndexModal]], [[SkillTreeModal]], and [[SettingsModal]].
 - **Diegetic Hangar Showcase Terminal:** Added `HangarHypePrompt` (`★ HYPE / SALUTE`) and live `★ HYPES: %d` SurfaceGui counter in [[DockVisualProgressionService]] synced via [[HangarHypeFx]].
 
 ## Overhaul 59 & 60 — FastTravelModal, RaidMvpBanner & 100% LightInfluence = 0 Compliance
 
-- **6-Destination Fast Travel Modal:** Added [[FastTravelModal]] (`SalvageCitadel`, `DeepPit`, `RustCanyon`, `MoltenFoundry`, `ReactorCore`, `AbyssalGraveyard`) wired to [[ZoneFastTravelService]] via [[RequestFastTravel]] and [[FastTravelFx]].
+- **6-Destination Fast Travel Modal:** Added `FastTravelModal` (`SalvageCitadel`, `DeepPit`, `RustCanyon`, `MoltenFoundry`, `ReactorCore`, `AbyssalGraveyard`) wired to [[ZoneFastTravelService]] via `RequestFastTravel` and `FastTravelFx`.
 - **Co-op Raid MVP Banner & BillboardGui Audit:** Added [[RaidMvpBanner]] in [[MainHud]] / [[RaidRewardService]] and enforced `100%` `BillboardGui` `LightInfluence = 0` compliance across all 5 lighting zones.
 
 ## Overhaul 61 & 62 — DroneFusionModal, FtueGuideController & 5-Zone Lighting Clarity

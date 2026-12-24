@@ -32,7 +32,7 @@ flowchart LR
 - **Spawn & Combat:** [[TitanSpawnerService]] -> [[TitanShieldService]] -> [[TitanBossAttackService]] -> [[OverloadPhaseService]] -> [[PitRailgunService]]
 - **Cutting & Carry:** [[CutterController]] -> [[CutBreakGroup]] -> [[SalvageService]] -> [[CarryService]] -> [[CoopExtractionService]]
 - **Alarm & Escape:** [[CoreAlarmService]] -> [[AnomalyService]] + [[CrawlerAiService]] -> [[DockService]] -> [[DockDefenseService]]
-- **PvP & Economy:** [[SabotageController]] -> [[MagnetSnatch]] -> [[SabotageService]] | [[UpgradeService]] -> [[CraftingService]] -> [[RelicService]] -> [[RebirthService]]
+- **PvP & Economy:** `SabotageController` -> `MagnetSnatch` -> [[SabotageService]] | [[UpgradeService]] -> [[CraftingService]] -> [[RelicService]] -> [[RebirthService]]
 
 ## Vault Navigation (All 6 Sections)
 
@@ -40,17 +40,17 @@ flowchart LR
 Core entry points (73 modules, bootstrapped by `src/server/init.server.luau` with 75 requires):
 - **Core Gameplay:** [[TitanSpawnerService]], [[SalvageService]], [[CarryService]], [[DockService]], [[CoreAlarmService]], [[OverloadPhaseService]]
 - **Data & Security:** [[DataService]], [[PlayerDataService]], [[SecurityAudit]], [[AnalyticsService]], [[MonetizationService]]
-- **World & Endgame:** [[WorldBuilderService]], [[WorldZonesService]], [[ZoneGameplayService]], [[ZoneFastTravelService]], [[RaidRewardService]], [[DockVisualProgressionService]], [[ExoVisualService]], [[ExoCutterVisualService]], [[DroneFusionService]], [[ServerOverdriveService]], [[ExtractionRiskService]], [[ServerBountyService]], [[WorldEventService]], [[ContractService]], [[DockTrophyService]], [[SkillTreeService]], [[RebirthService]]
+- **World & Endgame:** [[WorldBuilderService]], [[WorldZonesService]], [[ZoneGameplayService]], [[ZoneFastTravelService]], [[RaidRewardService]], [[DockVisualProgressionService]], [[ExoVisualService]], [[ExoCutterVisualService]], [[DroneFusionService]], [[ServerOverdriveService]], [[ExtractionRiskService]], [[ServerBountyService]], [[WorldEventService]], `ContractService`, [[DockTrophyService]], [[SkillTreeService]], [[RebirthService]]
 
 ### 2. Client Controllers & UI (`02_Controllers_UI/`)
 Client runtime (19 controllers + 20 UI modules, bootstrapped by `src/client/init.client.luau` with 22 requires):
-- **Controllers:** [[CutterController]], [[SabotageController]], [[BossCinematicController]], [[AudioEngineController]], [[TitanRigAnimator]], [[BazaarHubAnimator]], [[WorldAnimatorController]], [[FtueGuideController]]
-- **HUD & Modals:** [[MainHud]], [[UiTheme]], [[ShopModal]], [[SkillTreeModal]], [[QuestAndCodesModal]], [[CustomizationModal]], [[FastTravelModal]], [[DroneFusionModal]], [[MinimapHud]]
+- **Controllers:** [[CutterController]], `SabotageController`, [[BossCinematicController]], [[AudioEngineController]], [[TitanRigAnimator]], [[BazaarHubAnimator]], [[WorldAnimatorController]], [[FtueGuideController]]
+- **HUD & Modals:** [[MainHud]], [[UiTheme]], [[ShopModal]], [[SkillTreeModal]], [[QuestAndCodesModal]], [[CustomizationModal]], `FastTravelModal`, [[DroneFusionModal]], [[MinimapHud]]
 
 ### 3. Network Remotes (`03_Remotes/`)
 All **98** RemoteEvents declared in `src/shared/network/Remotes.luau`:
 - **High-Frequency Sync:** [[StateSync]], [[TitanStateSync]], [[CutBreakGroup]], [[CutVfx]], [[DamageNumber]], [[ActionFeed]]
-- **Overhaul 23–64 Remotes:** [[OverloadPhaseState]], [[ContractSync]], [[TitanMutatorSync]], [[TitanCollapseFinisher]], [[TrophyShowcaseSync]], [[LootOrbBurst]], [[RareDropBanner]], [[HangarUpgradeFx]], [[BossTelegraphFx]], [[CoreExtractionCelebration]], [[HangarHypeFx]], [[RaidMvpBanner]], [[RequestFastTravel]], [[FastTravelFx]], [[CutterBeamFx]], [[RequestDroneFusion]], [[DroneFusionFx]], [[ServerOverdriveFx]], [[ArmorShearFx]], [[TitanCollapseFx]], [[ExtractionJackpotFx]], [[ServerBountySync]], [[SquadLinkFx]]
+- **Overhaul 23–64 Remotes:** `OverloadPhaseState`, `ContractSync`, [[TitanMutatorSync]], [[TitanCollapseFinisher]], `TrophyShowcaseSync`, [[LootOrbBurst]], [[RareDropBanner]], [[HangarUpgradeFx]], [[BossTelegraphFx]], [[CoreExtractionCelebration]], [[HangarHypeFx]], [[RaidMvpBanner]], `RequestFastTravel`, `FastTravelFx`, [[CutterBeamFx]], [[RequestDroneFusion]], [[DroneFusionFx]], `ServerOverdriveFx`, [[ArmorShearFx]], [[TitanCollapseFx]], [[ExtractionJackpotFx]], [[ServerBountySync]], [[SquadLinkFx]]
 
 ### 4. Config & Balancing (`04_Config_Balancing/`)
 All **26** shared configuration modules:

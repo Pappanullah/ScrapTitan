@@ -49,7 +49,7 @@ loc: 276
 - [[CutterController]]
 - [[MainHud]]
 - [[MinimapHud]]
-- [[SabotageController]]
+- `SabotageController`
 - [[TitanRigAnimator]]
 - [[TutorialController]]
 

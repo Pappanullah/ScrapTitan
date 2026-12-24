@@ -29,7 +29,7 @@ player_removing_cleanup: true
 
 ## Remotes Fired
 
-- [[OpenHubStation]] (`FireClient`)
+- `OpenHubStation` (`FireClient`)
 
 ## Remotes Handled
 

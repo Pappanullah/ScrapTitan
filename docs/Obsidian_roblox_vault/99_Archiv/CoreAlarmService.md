@@ -29,7 +29,7 @@ player_removing_cleanup: false
 
 ## Remotes Fired
 
-- [[CoreAlarmState]] (`FireAllClients, FireClient`)
+- `CoreAlarmState` (`FireAllClients, FireClient`)
 
 ## Remotes Handled
 

@@ -21,7 +21,7 @@ player_removing_cleanup: true
 
 - [[AssetRegistry]]
 - [[CarryService]]
-- [[ContractService]]
+- `ContractService`
 - [[MutationConfig]]
 - [[PlayerDataService]]
 - `Remotes`
@@ -37,7 +37,7 @@ player_removing_cleanup: true
 
 - [[ActionFeed]] (`FireAllClients`)
 - [[AerialBoostState]] (`FireClient`)
-- [[OverloadPhaseState]] (`FireAllClients, FireClient`)
+- `OverloadPhaseState` (`FireAllClients, FireClient`)
 - [[TitanAnimEvent]] (`FireAllClients`)
 - [[WorldEventPulse]] (`FireAllClients`)
 

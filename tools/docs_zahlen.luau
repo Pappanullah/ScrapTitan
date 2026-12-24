@@ -168,9 +168,9 @@ function M.buildVaultMap(): string
 	table.insert(out, "")
 	for _, group in
 		{
-			{ "Server-Services", "src/server/services", "01_Services" },
-			{ "Client-Controller", "src/client/controllers", "02_Controllers_UI" },
-			{ "Fenster und Anzeigen", "src/client/ui", "02_Controllers_UI" },
+			{ "Server-Services", "src/server/services", "12_Systeme" },
+			{ "Client-Controller", "src/client/controllers", "12_Systeme" },
+			{ "Fenster und Anzeigen", "src/client/ui", "12_Systeme" },
 		}
 	do
 		table.insert(out, "## " .. group[1])

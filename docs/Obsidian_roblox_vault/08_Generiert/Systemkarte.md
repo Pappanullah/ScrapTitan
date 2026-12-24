@@ -8,29 +8,29 @@ Neu erzeugen: `lune run tools/docs_zahlen_schreiben.luau`. Zahlen: `docs/ZAHLEN.
 ## Server-Services
 - [[AchievementService]]
 - [[AdminTestService]]
-- AirshipDropService (keine Notiz)
+- [[AirshipDropService]]
 - [[AnalyticsService]]
 - [[ArtDirectionService]]
 - [[AssetHydratorService]]
-- AttackFx (keine Notiz)
-- BadgeAwardService (keine Notiz)
-- BonusCoinService (keine Notiz)
-- BoostService (keine Notiz)
+- [[AttackFx]]
+- [[BadgeAwardService]]
+- [[BonusCoinService]]
+- [[BoostService]]
 - [[BossRushService]]
-- BossService (keine Notiz)
+- [[BossService]]
 - [[BountyService]]
 - [[CarryService]]
 - [[CatapultService]]
 - [[CompanionDroneService]]
 - [[ContextOfferService]]
 - [[CoopExtractionService]]
-- CoreCarrierService (keine Notiz)
+- [[CoreCarrierService]]
 - [[CraftingService]]
 - [[CrewService]]
-- CutRulesService (keine Notiz)
+- [[CutRulesService]]
 - [[DailyRewardService]]
 - [[DataService]]
-- DevConsoleService (keine Notiz)
+- [[DevConsoleService]]
 - [[DockDefenseService]]
 - [[DockService]]
 - [[DockSkinService]]
@@ -39,48 +39,48 @@ Neu erzeugen: `lune run tools/docs_zahlen_schreiben.luau`. Zahlen: `docs/ZAHLEN.
 - [[DroneFusionService]]
 - [[DuoChallengeService]]
 - [[EmoteService]]
-- EnemyService (keine Notiz)
+- [[EnemyService]]
 - [[ExoCutterVisualService]]
 - [[ExoVisualService]]
 - [[ExtractionRiskService]]
 - [[FinisherChainService]]
-- FoundryService (keine Notiz)
+- [[FoundryService]]
 - [[GadgetService]]
-- GearService (keine Notiz)
-- GoldScrewService (keine Notiz)
-- HarbourCrabService (keine Notiz)
-- HarbourService (keine Notiz)
+- [[GearService]]
+- [[GoldScrewService]]
+- [[HarbourCrabService]]
+- [[HarbourService]]
 - [[HoverboardService]]
 - [[LeaderboardService]]
-- MagnetService (keine Notiz)
+- [[MagnetService]]
 - [[MonetizationService]]
 - [[MutationMasteryService]]
 - [[PbrMaterialService]]
-- PetService (keine Notiz)
+- [[PetService]]
 - [[PlayerDataService]]
-- PlayerSettingsService (keine Notiz)
-- PlaytimeGiftService (keine Notiz)
-- QuestRotation (keine Notiz)
+- [[PlayerSettingsService]]
+- [[PlaytimeGiftService]]
+- [[QuestRotation]]
 - [[QuestService]]
 - [[RaidRewardService]]
-- RankStatService (keine Notiz)
+- [[RankStatService]]
 - [[RebirthService]]
 - [[RelicService]]
 - [[SalvageService]]
-- ScrapOutfitService (keine Notiz)
-- ScrapRainService (keine Notiz)
-- ScrapSprinterService (keine Notiz)
+- [[ScrapOutfitService]]
+- [[ScrapRainService]]
+- [[ScrapSprinterService]]
 - [[SeasonPassService]]
 - [[SecurityAudit]]
 - [[ServerBountyService]]
 - [[SkillTreeService]]
 - [[SupplyDropService]]
-- TeamGoalService (keine Notiz)
+- [[TeamGoalService]]
 - [[TitanBossAttackService]]
 - [[TitanCannonService]]
 - [[TitanShieldService]]
 - [[TitanSpawnerService]]
-- TitanVisuals (keine Notiz)
+- [[TitanVisuals]]
 - [[TitanWindowService]]
 - [[ToolVisualService]]
 - [[TradeService]]
@@ -91,63 +91,63 @@ Neu erzeugen: `lune run tools/docs_zahlen_schreiben.luau`. Zahlen: `docs/ZAHLEN.
 - [[WorldEventService]]
 - [[WorldHazardBoundaryService]]
 - [[WorldPerfAuditService]]
-- ZoneTravelService (keine Notiz)
+- [[ZoneTravelService]]
 
 ## Client-Controller
-- AirshipController (keine Notiz)
+- [[AirshipController]]
 - [[AnimationController]]
-- AnnounceBanner (keine Notiz)
+- [[AnnounceBanner]]
 - [[AudioEngineController]]
 - [[BazaarHubAnimator]]
-- BossAnimController (keine Notiz)
-- BossBarController (keine Notiz)
+- [[BossAnimController]]
+- [[BossBarController]]
 - [[BossCinematicController]]
-- CollectionController (keine Notiz)
+- [[CollectionController]]
 - [[CombatVfxController]]
-- CompanionController (keine Notiz)
-- CutFeelController (keine Notiz)
-- CutFeelV2 (keine Notiz)
+- [[CompanionController]]
+- [[CutFeelController]]
+- [[CutFeelV2]]
 - [[CutterController]]
 - [[CutterVfxController]]
-- DetachBurst (keine Notiz)
-- DevConsoleController (keine Notiz)
-- DockMarkerController (keine Notiz)
-- DoubleJumpController (keine Notiz)
-- DroneFollow (keine Notiz)
+- [[DetachBurst]]
+- [[DevConsoleController]]
+- [[DockMarkerController]]
+- [[DoubleJumpController]]
+- [[DroneFollow]]
 - [[EmoteController]]
-- EnemyAnimController (keine Notiz)
-- EnemyFxController (keine Notiz)
+- [[EnemyAnimController]]
+- [[EnemyFxController]]
 - [[FeedbackController]]
-- FerrisRide (keine Notiz)
+- [[FerrisRide]]
 - [[FtueGuideController]]
 - [[GadgetController]]
-- GearController (keine Notiz)
-- GoalArrows (keine Notiz)
-- GoldScrewController (keine Notiz)
-- HarbourLifeController (keine Notiz)
+- [[GearController]]
+- [[GoalArrows]]
+- [[GoldScrewController]]
+- [[HarbourLifeController]]
 - [[HoverboardController]]
-- LanguageController (keine Notiz)
-- LevelUpController (keine Notiz)
+- [[LanguageController]]
+- [[LevelUpController]]
 - [[LightingController]]
-- MagnetFlight (keine Notiz)
+- [[MagnetFlight]]
 - [[ParkourController]]
-- PetBotController (keine Notiz)
-- PlayFun (keine Notiz)
-- PlaytimeGiftHud (keine Notiz)
-- PopupQueue (keine Notiz)
-- SceneryController (keine Notiz)
-- SeeThroughController (keine Notiz)
-- SettingsController (keine Notiz)
-- SignController (keine Notiz)
-- SpawnGuardController (keine Notiz)
+- [[PetBotController]]
+- [[PlayFun]]
+- [[PlaytimeGiftHud]]
+- [[PopupQueue]]
+- [[SceneryController]]
+- [[SeeThroughController]]
+- [[SettingsController]]
+- [[SignController]]
+- [[SpawnGuardController]]
 - [[SprintController]]
-- TitanDamageController (keine Notiz)
+- [[TitanDamageController]]
 - [[TitanRigAnimator]]
 - [[TutorialController]]
-- WeakpointController (keine Notiz)
-- WildlifeController (keine Notiz)
+- [[WeakpointController]]
+- [[WildlifeController]]
 - [[WorldAnimatorController]]
-- ZoneMapController (keine Notiz)
+- [[ZoneMapController]]
 
 ## Fenster und Anzeigen
 - [[ActionFeedHud]]
@@ -158,7 +158,7 @@ Neu erzeugen: `lune run tools/docs_zahlen_schreiben.luau`. Zahlen: `docs/ZAHLEN.
 - [[DailyRewardModal]]
 - [[DroneFusionModal]]
 - [[IndexModal]]
-- LoadingCover (keine Notiz)
+- [[LoadingCover]]
 - [[MainHud]]
 - [[MinimapHud]]
 - [[Overhaul72Hud]]
@@ -167,9 +167,9 @@ Neu erzeugen: `lune run tools/docs_zahlen_schreiben.luau`. Zahlen: `docs/ZAHLEN.
 - [[SettingsModal]]
 - [[ShopModal]]
 - [[SkillTreeModal]]
-- ToastView (keine Notiz)
+- [[ToastView]]
 - [[TradeModal]]
-- UiKit (keine Notiz)
-- UiKitDaten (keine Notiz)
+- [[UiKit]]
+- [[UiKitDaten]]
 - [[UiTheme]]
-- VictoryPanel (keine Notiz)
+- [[VictoryPanel]]

@@ -32,11 +32,11 @@ player_removing_cleanup: true
 
 ## Remotes Fired
 
-- [[AuctionUpdate]] (`FireAllClients`)
+- `AuctionUpdate` (`FireAllClients`)
 
 ## Remotes Handled
 
-- [[AuctionBid]] (`OnServerEvent`)
+- `AuctionBid` (`OnServerEvent`)
 
 ## Public API
 

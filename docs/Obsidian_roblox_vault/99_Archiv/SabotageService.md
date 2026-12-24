@@ -38,7 +38,7 @@ player_removing_cleanup: true
 
 ## Remotes Handled
 
-- [[MagnetSnatch]] (`OnServerEvent`)
+- `MagnetSnatch` (`OnServerEvent`)
 
 ## Public API
 

@@ -25,7 +25,7 @@ loc: 183
 ## Client Consumers
 
 - [[ContextOfferHud]]
-- [[CrateRouletteModal]]
+- `CrateRouletteModal`
 - [[Overhaul72Hud]]
 - [[ShopModal]]
 

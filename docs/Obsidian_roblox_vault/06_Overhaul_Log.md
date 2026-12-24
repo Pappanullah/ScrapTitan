@@ -18,13 +18,13 @@ status: active
 - **Plasma Exo-Cutter Combat Feel:** Added [[ExoCutterVisualService]] and [[CutterBeamFx]] for responsive plasma cutter rig and beam VFX feedback.
 - **Drone Fusion Fleet:** Added [[DroneFusionService]] and [[DroneFusionModal]] wired via [[RequestDroneFusion]] and [[DroneFusionFx]].
 - **0–30s Golden Path & 5-Zone Lighting Clarity:** Added [[FtueGuideController]] for 0–30s onboarding and upgraded 5-zone atmospheric clarity in [[LightingController]].
-- **Server Overdrive Spectacle & 125 Blender PBR Assets:** Added [[ServerOverdriveService]] + [[ServerOverdriveFx]], `O61_SMOKE_PASS` (`25/25`) in [[AdminTestService]], and 3 new Blender PBR assets (`PlasmaExoCutterRig.fbx`, `FusionDroneCorePod.fbx`, `ServerOverdriveBeacon.fbx` — `125` `.fbx` total).
+- **Server Overdrive Spectacle & 125 Blender PBR Assets:** Added [[ServerOverdriveService]] + `ServerOverdriveFx`, `O61_SMOKE_PASS` (`25/25`) in [[AdminTestService]], and 3 new Blender PBR assets (`PlasmaExoCutterRig.fbx`, `FusionDroneCorePod.fbx`, `ServerOverdriveBeacon.fbx` — `125` `.fbx` total).
 
 ## Overhaul 59 & 60 — AAA Mesh Polish, Boss Choreography, Co-op Raid MVP, 6-Zone Fast Travel & 122 Blender PBR Assets
 - **AAA Mesh Polish & PBR Auto-Mapping:** Extended [[AssetRegistry]] (`applyIndustrialPbrMaterials` + `alignBottom` / `maxExtent` in `cloneVisual`) and audited `100%` `BillboardGui` `LightInfluence = 0` compliance across world and UI.
 - **Boss Attack Choreography, Stagger Kneel & Phase-2 Enrage:** Extended [[TitanRigAnimator]] with telegraphed boss attack choreography (`BossTelegraphFx`), `BossCounterWindowUntil` stagger kneel pose + pulsing weakpoint glow, and `TitanEnrageActive` Phase-2 Enrage (`< 40%` integrity torso tremor + crimson-magenta conduit/eye pulse).
 - **Co-op Raid MVP & Top-3 Rewards:** Added [[RaidRewardService]] tracking live Titan damage (`RaidTopSummary`, `RaidTotalDamage`, `LastRaidMvpName`) and awarding Top-3 bonus cash (`+35%` / `+20%` / `+10%`), `#1` Free Crate-Spin, [[LootOrbBurst]], and server-wide [[RaidMvpBanner]].
-- **6-Destination Zone Fast Travel & 122 Blender PBR Assets:** Added [[ZoneFastTravelService]] (`Workspace.ZoneFastTravelPads`, [[SecurityAudit]] rate-limiter, `CarryingCore` guard) + [[FastTravelModal]] ([[RequestFastTravel]] / [[FastTravelFx]]), `O59_SMOKE_PASS` (`24/24`) in [[AdminTestService]], and 3 new Blender PBR assets (`FastTravelTeleporterPad.fbx`, `PhaseTwoEnrageCore.fbx`, `RaidMvpTrophyHolo.fbx` — `122/122` synced to Open Cloud & hydrated).
+- **6-Destination Zone Fast Travel & 122 Blender PBR Assets:** Added [[ZoneFastTravelService]] (`Workspace.ZoneFastTravelPads`, [[SecurityAudit]] rate-limiter, `CarryingCore` guard) + `FastTravelModal` (`RequestFastTravel` / `FastTravelFx`), `O59_SMOKE_PASS` (`24/24`) in [[AdminTestService]], and 3 new Blender PBR assets (`FastTravelTeleporterPad.fbx`, `PhaseTwoEnrageCore.fbx`, `RaidMvpTrophyHolo.fbx` — `122/122` synced to Open Cloud & hydrated).
 
 ## Overhaul 57 & 58 — Colossus Awakening, Exo-Suit Evolution, Hangar Showcase Hype, Modal Conversion Polish & 119 Blender PBR Assets
 - **Colossus Awakening & 2.5x Counter Window:** Extended [[TitanBossAttackService]] with 3 telegraphed boss attacks (`MoltenSlagSlam`, `OrbitalArcBarrage`, `AbyssalCorePulse` via [[BossTelegraphFx]]) and `BossCounterWindowUntil` (`2.5x` Titan damage + `+6` bonus Magnet-Loot-Orbs in [[SalvageService]]), rendered by [[CombatVfxController]].
@@ -123,7 +123,7 @@ status: active
 - **76 Blender PBR Assets:** Modeled and exported `BazaarHoloLeaderboard.fbx`, `PitSteamPipeManifold.fbx`, and `TitanDebrisCrusher.fbx` via Blender 5.3 MCP and registered them in [[AssetRegistry]] and [[Blender_Assets_Overview]].
 
 ## Overhaul 37 — Core Extraction Pods, Live Contract Terminal, Status Pill Tray & 73 Blender PBR Assets
-- **World Hero Hooks & Live Contract Terminal:** Placed `TitanCoreExtractionPod_1..N` (`triggerCoreExtractionPodPulse` from [[DockService]]), `PitAerialRingPylon_1..4`, and `BazaarContractTerminal` (`ContractTerminalGui` `LightInfluence = 0`, `ContractTerminalPrompt` with `setContractTerminalHandler` + `updateContractTerminalDisplay` from [[ContractService]]) in [[WorldBuilderService]], plus `O37_SMOKE_PASS` in [[AdminTestService]].
+- **World Hero Hooks & Live Contract Terminal:** Placed `TitanCoreExtractionPod_1..N` (`triggerCoreExtractionPodPulse` from [[DockService]]), `PitAerialRingPylon_1..4`, and `BazaarContractTerminal` (`ContractTerminalGui` `LightInfluence = 0`, `ContractTerminalPrompt` with `setContractTerminalHandler` + `updateContractTerminalDisplay` from `ContractService`) in [[WorldBuilderService]], plus `O37_SMOKE_PASS` in [[AdminTestService]].
 - **Status Pill Tray & Contracts UI:** Added horizontal `CombatStatusPillTray` above `GadgetHotbar` in [[MainHud]] and upgraded the Contracts header in [[QuestAndCodesModal]] (`BG_GLASS`, `ACCENT_GOLD`, Windows-safe glyphs).
 - **Core Extraction VFX & Terminal Audio:** Added pooled `CoreExtractionBeam` (`MAX_EXTRACTION_BEAMS = 8 <= 24`, `LowVfxMode`-guarded) + `playCoreExtractionConfirm()` (`rbxasset://sounds/`, `MuteAudio`-guarded) and `ContractTerminalPrompt` -> `playTelemetryPing()` in [[CombatVfxController]] and [[AudioEngineController]].
 - **73 Blender PBR Assets:** Modeled and exported `TitanOverloadShieldGen.fbx`, `DockUpgradeWorkbench.fbx`, and `PitHazardSirenBeacon.fbx` via Blender 5.3 MCP and registered them in [[AssetRegistry]] and [[Blender_Assets_Overview]].
@@ -143,7 +143,7 @@ status: active
 ## Overhaul 34 — Industrial Cyber-Salvage UI Redesign, 2x4 Nav Grid, Unified Modals, Zero-Overlap Intro & Live Telemetry
 - **Industrial Cyber-Salvage Design System (`UiTheme`):** Expanded [[UiTheme]] with `BG_VOID`, `BG_ELEVATED`, `BG_GLASS`, semantic accents (`ACCENT_CYAN`, `ACCENT_AMBER`, `ACCENT_GOLD`, `ACCENT_DANGER`, `ACCENT_SUCCESS`, `ACCENT_MAGENTA`), `RADII`, `STROKES`, `createNavTile`, `createTacticalButton`, `createRarityCard`, and upgraded `createModalShell` (documented in [[Figma_Design_System]]).
 - **HUD Overhaul & Zero-Overlap Fix (`MainHud`):** Replaced the 8 stacked left-rail bars in [[MainHud]] with a `2x4` `NavTileGrid` (`88x42`), upgraded `StatsCard`, `GadgetHotbar`, and right-hand Action Cluster (`CUT [E]`, `MAGNET [F]`, `BOOST [SHIFT]`), and eliminated `BossIntroBanner` vs `SCHRITT 1/3` overlap via dynamic `safeY` + temporary `TutorialBanner` suppression.
-- **Unified 8-Modal Suite:** Migrated [[ShopModal]], [[CrateRouletteModal]], [[IndexModal]], [[QuestAndCodesModal]], [[TradeModal]], [[SkillTreeModal]], [[DailyRewardModal]], and [[SeasonPassModal]] to unified `BG_GLASS`/`BG_ELEVATED` surfaces, `createRarityCard` rows, and `createTacticalButton` CTAs.
+- **Unified 8-Modal Suite:** Migrated [[ShopModal]], `CrateRouletteModal`, [[IndexModal]], [[QuestAndCodesModal]], [[TradeModal]], [[SkillTreeModal]], [[DailyRewardModal]], and [[SeasonPassModal]] to unified `BG_GLASS`/`BG_ELEVATED` surfaces, `createRarityCard` rows, and `createTacticalButton` CTAs.
 - **Live Arena Telemetry & Console Interaction:** Added HP-threshold updates (`100%`, `<=75%`, `<=50%`, `<40%` Overload, `<=15%` Kritisch) on `ArenaStatusPylon_1..2` with Stagger/Execution priority locks and an interactive `TelemetryConsolePrompt` on `ArenaTelemetryConsole` (`setTelemetryConsoleHandler` callback, `1.5s` rate limit, `<=16` studs check) across [[WorldBuilderService]], [[TitanSpawnerService]], and [[SalvageService]].
 
 ## Overhaul 33 — Diegetic Arena Telemetry, Smooth Spotlight Sweeps, Dock Bridges & 64 Blender Assets
@@ -164,7 +164,7 @@ status: active
 - **58 Blender PBR Assets:** Added `PitPowerConduit`, `ArenaFloodlightTower`, and `ReactorOverheatCore` in [[AssetRegistry]] and [[Blender_Assets_Overview]].
 
 ## Overhaul 30 — Stagger Execution (+35%), Overcharged Railgun Sync & Titan Reactor Pit Base
-- **OVERCHARGED RAILGUN & STAGGER EXECUTION:** Firing `PitRailgun_West`/`East` during active `RESONANCE STAGGER` in [[PitRailgunService]] & [[SalvageService]] triggers `1.75x` railgun damage, `+1.5s` stagger extension (once per window), breach chain-sparks, and `isOvercharged` on [[RailgunFireVfx]]. Core detachment during stagger triggers `STAGGER EXECUTION` (`+35%` bonus loot/cash, `isStaggerExecution` on [[TitanCollapseFinisher]], `0.07s` hitstop, `ExecutionShockwaveRing` & `playStaggerExecution` in [[CombatVfxController]] & [[AudioEngineController]], Gold-Cyan `FinisherBanner` in [[MainHud]]).
+- **OVERCHARGED RAILGUN & STAGGER EXECUTION:** Firing `PitRailgun_West`/`East` during active `RESONANCE STAGGER` in [[PitRailgunService]] & [[SalvageService]] triggers `1.75x` railgun damage, `+1.5s` stagger extension (once per window), breach chain-sparks, and `isOvercharged` on `RailgunFireVfx`. Core detachment during stagger triggers `STAGGER EXECUTION` (`+35%` bonus loot/cash, `isStaggerExecution` on [[TitanCollapseFinisher]], `0.07s` hitstop, `ExecutionShockwaveRing` & `playStaggerExecution` in [[CombatVfxController]] & [[AudioEngineController]], Gold-Cyan `FinisherBanner` in [[MainHud]]).
 - **Titan Reactor Pit Base & Reactive Resonance Nodes:** Replaced central pit floor in [[WorldBuilderService]] with `TitanPitPedestal`, `PitCoolingGrate_1..4`, `TitanAnchorClamp_1..4`, and reactive `StaggerResonanceNode_1..4` beams (`setResonanceNodesActive`) + `RailgunOverchargeCoil` turret hooks.
 - **55 Blender PBR Assets:** Added `TitanPitPedestal`, `PitCoolingGrate`, and `RailgunOverchargeCoil` in [[AssetRegistry]] and [[Blender_Assets_Overview]].
 
@@ -184,24 +184,24 @@ status: active
 - **46 Blender PBR Assets:** Added `ScaffoldCatwalkTower`, `ZiplineAnchorRig`, and `AerialComboBeacon` in [[AssetRegistry]] and [[Blender_Assets_Overview]].
 
 ## Overhaul 26 — Airborne High-Ground Cut 1.6x, Animated 4-Slot Dock Trophies & Visitor Inspect
-- **Aerial Cut 1.6x Skill Loop:** Server-authoritative airborne detection in [[SalvageService]], [[OverloadPhaseService]], and [[WorldBuilderService]] (`JumpPad` / `SteamGeyser`) synced via [[AerialBoostState]], with `1.6x` damage, `+15%` detach bonus, `AERIAL 1.6x` VFX/Audio in [[CombatVfxController]] & [[AudioEngineController]], HUD countdown pill in [[MainHud]], and 4th weekly contract `aerial_ace` in [[ContractService]].
+- **Aerial Cut 1.6x Skill Loop:** Server-authoritative airborne detection in [[SalvageService]], [[OverloadPhaseService]], and [[WorldBuilderService]] (`JumpPad` / `SteamGeyser`) synced via [[AerialBoostState]], with `1.6x` damage, `+15%` detach bonus, `AERIAL 1.6x` VFX/Audio in [[CombatVfxController]] & [[AudioEngineController]], HUD countdown pill in [[MainHud]], and 4th weekly contract `aerial_ace` in `ContractService`.
 - **Animated 4-Slot Dock Trophies & Visitor Inspect:** 60-FPS trophy float/rotation in [[BazaarHubAnimator]] and rate-limited `ProximityPrompt` visitor inspection modal via [[InspectDockShowcase]] between [[DockTrophyService]] and [[MainHud]].
 - **Arena Polish & 43 Blender Assets:** `IndustrialJumpPad`, `AerialBoosterRing`, and `TrophyAerialAce` registered in [[AssetRegistry]] and documented in [[Blender_Assets_Overview]].
 
 ## Overhaul 25 — Titan Collapse Finisher, Dock Trophy Showcase & Automated Obsidian Vault
 - **Collapse Finisher Sequence:** Dramatic Titan collapse finale synced via [[TitanCollapseFinisher]] between [[TitanSpawnerService]], [[BossCinematicController]], and [[AudioEngineController]].
-- **Dock Trophy Showcase:** Persistent trophy display on player docks managed by [[DockTrophyService]] and [[TrophyShowcaseSync]].
+- **Dock Trophy Showcase:** Persistent trophy display on player docks managed by [[DockTrophyService]] and `TrophyShowcaseSync`.
 - **Architecture Knowledge Graph:** Automated zero-dependency PowerShell vault generator producing this color-coded Obsidian Graph ([[00_Dashboard]], [[Blender_Assets_Overview]], [[Figma_Design_System]]).
 
 ## Overhaul 24 — 3-Stem Adaptive 3D Audio, Weekly Contracts & Endgame Titan Mutators
 - **Adaptive 3D Audio:** Dynamic combat/alarm/ambient layering in [[AudioEngineController]] and [[Sounds]].
-- **Weekly Contract Terminal:** Interactive hub terminal via [[ContractService]], [[ContractSync]], [[ClaimContract]], [[OpenContractBoard]], and [[QuestAndCodesModal]].
+- **Weekly Contract Terminal:** Interactive hub terminal via `ContractService`, `ContractSync`, `ClaimContract`, `OpenContractBoard`, and [[QuestAndCodesModal]].
 - **Endgame Titan Mutators:** High-stakes boss modifiers synced via [[TitanMutatorSync]] and [[MutationConfig]].
 - **3D & UI Sync:** Expanded to 37 Blender PBR assets ([[Blender_Assets_Overview]]) and synced Figma frames ([[Figma_Design_System]]).
 
 ## Overhaul 23 — Overload Phase (<40% HP), Steam Geysers & Living Bazaar Hub
-- **Overload Phase:** Sub-40% HP mechanic with 3x Heat Vent and Steam Geyser hazards driven by [[OverloadPhaseService]] and [[OverloadPhaseState]].
-- **Living Bazaar Hub:** Articulated NPC stations and 3D Hologram emitters orchestrated by [[NpcHubService]], [[WorldBuilderService]], [[BazaarHubAnimator]], and [[OpenHubStation]].
+- **Overload Phase:** Sub-40% HP mechanic with 3x Heat Vent and Steam Geyser hazards driven by [[OverloadPhaseService]] and `OverloadPhaseState`.
+- **Living Bazaar Hub:** Articulated NPC stations and 3D Hologram emitters orchestrated by [[NpcHubService]], [[WorldBuilderService]], [[BazaarHubAnimator]], and `OpenHubStation`.
 
 ## Overhaul 22 — Destructible Shoulder Cannons, Titan Rig Animator & Industrial Bazaar
 - **Mortar Counterplay:** Destructible left/right shoulder cannons tracked by [[TitanBossAttackService]] and [[CannonStateSync]].
@@ -215,7 +215,7 @@ status: active
 
 ## Overhaul 20 — Smooth Terrain Canyon, Destructible Shield Pylons & Pit Railguns
 - **Shield Pylons:** Destructible Titan shields via [[TitanShieldService]].
-- **Mounted Pit Railguns:** Heavy arena counter-fire handled by [[PitRailgunService]] and [[RailgunFireVfx]].
+- **Mounted Pit Railguns:** Heavy arena counter-fire handled by [[PitRailgunService]] and `RailgunFireVfx`.
 - **Arena & HUD:** Smooth terrain canyon in [[WorldBuilderService]] and clean topbar layout in [[MainHud]].
 
 ## Overhaul 19 — Achievements/Titles, Dock Skins & Supply Drops

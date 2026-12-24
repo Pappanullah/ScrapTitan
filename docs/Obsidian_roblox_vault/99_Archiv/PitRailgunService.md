@@ -36,7 +36,7 @@ player_removing_cleanup: true
 
 - [[ActionFeed]] (`FireAllClients`)
 - [[DamageNumber]] (`FireClient`)
-- [[RailgunFireVfx]] (`FireAllClients`)
+- `RailgunFireVfx` (`FireAllClients`)
 
 ## Remotes Handled
 

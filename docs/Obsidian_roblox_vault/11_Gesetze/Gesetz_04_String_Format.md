@@ -34,4 +34,4 @@ Lua liest ein einzelnes `%` als Formatangabe, `50% und` wird zu `% u` (M-0748, S
 Kein Code-Verstoss bekannt. M-0748 betraf nur das Hilfswerkzeug `tools/vorab.py`: es uebersah `50% und`, danach wurde die Formatpruefung ueberarbeitet (0 Fehlalarme auf 265 Dateien, 4 Angriffe gefunden, Stufe C).
 
 ## Siehe auch
-[[Gesetze_Uebersicht]], [[Gesetz_01_Strict]], [[Gesetz_08_Keine_Glyphen]], [[Fallstricke]]
+[[Gesetze_Uebersicht]], [[Gesetz_01_Strict]], [[Gesetz_08_Keine_Glyphen]], [[Gesetz_12_Release_Gate]], [[Fallstricke]]

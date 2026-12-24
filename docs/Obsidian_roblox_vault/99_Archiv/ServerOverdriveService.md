@@ -33,7 +33,7 @@ player_removing_cleanup: true
 ## Remotes Fired
 
 - [[ActionFeed]] (`FireAllClients`)
-- [[ServerOverdriveFx]] (`FireAllClients`)
+- `ServerOverdriveFx` (`FireAllClients`)
 
 ## Remotes Handled
 

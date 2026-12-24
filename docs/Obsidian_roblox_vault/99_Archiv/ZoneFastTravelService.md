@@ -30,11 +30,11 @@ player_removing_cleanup: true
 
 ## Remotes Fired
 
-- [[FastTravelFx]] (`FireAllClients`)
+- `FastTravelFx` (`FireAllClients`)
 
 ## Remotes Handled
 
-- [[RequestFastTravel]] (`OnServerEvent`)
+- `RequestFastTravel` (`OnServerEvent`)
 
 ## Public API
 
