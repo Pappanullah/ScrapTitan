@@ -1,0 +1,49 @@
+{
+ "id": "Boss_GridWarden",
+ "version": 2,
+ "datum": "2026-12-24",
+ "prompt_version": "unbekannt",
+ "modell_in_claude_design": "unbekannt",
+ "limit_vorher_nachher": "nicht geliefert",
+ "hash_glb": "b0746e9eaff06884d17eeec8cf545276528ade26482109eab5bfa3623484596a",
+ "messung": {
+  "datei": "Boss_GridWarden.glb",
+  "bytes": 767432,
+  "laenge_ok": true,
+  "dreiecke": 4984,
+  "budget": 5000,
+  "teile": 44,
+  "namen_eindeutig": true,
+  "generisch": [
+   "head_or_core"
+  ],
+  "extras_ok": 44,
+  "glow": 9,
+  "glow_falsch": [],
+  "color0": 44,
+  "clips": 17,
+  "clips_fehlen": [],
+  "front": "-Z",
+  "root_id": "Boss_GridWarden",
+  "root_unit": "1 = 1 stud",
+  "box": [
+   12.61,
+   14.0,
+   6.42
+  ],
+  "boden": -0.0,
+  "ziel": [
+   12.0,
+   14.0,
+   12.0
+  ],
+  "abw_prozent": [
+   5.1,
+   0.0,
+   -46.5
+  ],
+  "gruen": false
+ },
+ "urteil_skript": "rot",
+ "urteil_auge": "offen"
+}
