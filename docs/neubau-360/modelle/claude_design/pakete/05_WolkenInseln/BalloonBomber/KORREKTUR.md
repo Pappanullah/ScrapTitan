@@ -1,0 +1,2 @@
+1. PART NAMES. The mandatory part list above contains two generic placeholder names. Do NOT use them. For this character use "top_shell" instead of "top_shell_or_petals" (the red balloon cap on top of the envelope) and "base_plate" instead of "base_or_stem" (the floor of the basket). Every other part name stays exactly as listed. The part names in the GLB node names, in the manifest, in the clips and in the self-test must all use the new names.
+2. Change nothing else: shape, colours, size, front -Z, triangle budget, clips and their timing stay as in the previous run.
