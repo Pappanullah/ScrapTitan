@@ -15,7 +15,7 @@ naechste_pruefung: 2027-02-22
 TL;DR: Das Fehler-Museum und die Entscheidungen enthalten nur Fakten, die in der Maengelliste, in den Entscheidungs-Dateien, im Memory oder in dieser Sitzung belegt sind. Die Zahlen der Uebersicht wurden gegen die Quelle gezaehlt. Wo eine Ursache nicht belegt ist, steht das so da.
 
 ## Methode
-- Die 809 Eintraege der Maengelliste wurden per Skript eingelesen, nach Schwere, Status und Kategorie gezaehlt. Die Summe der Kategorien (809) stimmt mit der Zeilenzahl der Liste ueberein, die 24 Zeilen der Standard-Tabelle mit `docs/qualitaet/ENTSCHEIDUNGEN.md`.
+- Die 809 Eintraege der Maengelliste wurden per Skript eingelesen, nach Schwere, Status und Kategorie gezaehlt. Die Summe der Kategorien (809) stimmt mit der Zeilenzahl der Liste ueberein, die 23 Zeilen der Standard-Tabelle mit `docs/qualitaet/ENTSCHEIDUNGEN.md`.
 - Die 12 Vorfaelle sind von Hand geschrieben. Je Vorfall steht die Quelle in der Notiz. Ursachen, die nur Vermutung sind, tragen Stufe E im Text.
 - Mein erster Lauf zaehlte acht Eintraege mit verschobenen Spalten (Status in der Schwere-Spalte) als Blocker. Beim Lesen der Tabelle fiel auf, dass Blocker 14 statt 6 hatte; die Zuordnung wurde auf feste Werte umgestellt.
 

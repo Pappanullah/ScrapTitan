@@ -12,7 +12,7 @@ naechste_pruefung: 2027-02-22
 
 # Zeitleiste_Vault
 
-TL;DR: 9 Vault-Commits vom Aufbau des zweiten Gehirns, aus der Git-Historie gelesen.
+TL;DR: 11 Vault-Commits vom Aufbau des zweiten Gehirns, aus der Git-Historie gelesen.
 
 | Commit | Datum | Titel |
 |---|---|---|
@@ -25,7 +25,9 @@ TL;DR: 9 Vault-Commits vom Aufbau des zweiten Gehirns, aus der Git-Historie gele
 | ef66508 | 2026-12-24 | Vault Welle 6: Roblox-Wissen mit Quellen (17 Funktionen aus get_best_practices, Projektstand, Befund Motor6D ab 18.02.2027) |
 | 1d6e68c | 2026-12-24 | Vault Welle 7: 17 Rezepte (Gate, Studio-Pruefung, Fenster, Angriff, Remote, Modell u. a.) und 37 Glossar-Begriffe |
 | de49ba1 | 2026-12-24 | Vault Welle 8: 5 Canvas-Karten (Spielzug, Gesetze, Vault, Pruefweg, Roblox-Radar) mit Uebersicht und Beleg |
+| 45c538d | 2026-12-24 | Vault Welle 9: Einstiegs-Seite, Suchkarte (30 Situationen), Zeitleiste aus Git, Graph-Anleitung, Journal, Dashboard-Verweise |
+| a094ae3 | 2026-12-24 | Vault Phase 4: 20 Blindfragen mit frischem Leser, 19 richtig, Luecke Rangliste geschlossen |
 
-Grenze: Die Liste enthaelt nur Commits, deren Titel mit Vault beginnt; Aufraeum-Commits mit anderem Titel fehlen. Der letzte Eintrag ist der Stand beim Erzeugen (24.12.2026).
+Grenzen: Die Liste enthaelt nur Commits, deren Titel mit Vault beginnt. Sie wird beim Erzeugen aus Git gelesen; Commits, die danach entstehen, fehlen bis zur naechsten Erzeugung. Der Titel von Welle 5 nennt 24 Standardantworten; richtig sind 23 ([[Entscheidungen_Standard]]).
 
-Siehe auch: [[00_Regeln]], [[00_LIES_MICH_ZUERST]], [[00_Dashboard]], [[Gehirn_Uebersicht]], [[Beleg_Welle8_Stichproben]]
+Siehe auch: [[00_Regeln]], [[00_LIES_MICH_ZUERST]], [[00_Dashboard]], [[Gehirn_Uebersicht]], [[Beleg_Welle8_Stichproben]], [[Beleg_Phase5_Pruefer]]

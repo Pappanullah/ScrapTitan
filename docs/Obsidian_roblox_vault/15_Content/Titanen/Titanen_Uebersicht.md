@@ -4,7 +4,6 @@ status: aktuell
 beweisstufe: C
 bereich: titan
 zone: 
-system: 
 tags: [moc, content/titan]
 aliases: []
 quelle: src/shared/config/TitanConfig.luau

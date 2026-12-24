@@ -16,7 +16,7 @@ naechste_pruefung: 2027-02-22
 TL;DR: Baut das Werkzeug in der Spielerhand (Teile per WeldConstraint an die Hand, Massless, CanQuery false); mit Flag NEW_CUT wird nur das alte Werkzeug entfernt.
 
 ## Datei
-`src/server/services/ToolVisualService.luau` (257 Zeilen), Schicht: Server-Dienst. Zweck-Quelle: Lesung durch Subagent (14 von 73 Saetzen gegen den Code geprueft, siehe Beleg_Welle2_Stichproben).
+`src/server/services/ToolVisualService.luau` (257 Zeilen), Schicht: Server-Dienst. Zweck-Quelle: Lesung des Quelltexts (Stichproben in [[Beleg_Welle2_Stichproben]]).
 
 ## Abhaengigkeiten (require)
 - [[PlayerDataService]]

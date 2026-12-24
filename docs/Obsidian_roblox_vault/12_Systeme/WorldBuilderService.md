@@ -16,7 +16,7 @@ naechste_pruefung: 2027-02-22
 TL;DR: Baut die Arena-Welt (Saeure-Pegel ACID, Sprungpads, Booster-Ringe, Zipline, Terminals mit Limitern); requires CarryService (Zeile 17) und ToolVisualService (Zeile 20).
 
 ## Datei
-`src/server/services/WorldBuilderService.luau` (10468 Zeilen), Schicht: Server-Dienst. Zweck-Quelle: Lesung durch Subagent (14 von 73 Saetzen gegen den Code geprueft, siehe Beleg_Welle2_Stichproben).
+`src/server/services/WorldBuilderService.luau` (10468 Zeilen), Schicht: Server-Dienst. Zweck-Quelle: Lesung des Quelltexts (Stichproben in [[Beleg_Welle2_Stichproben]]).
 
 ## Abhaengigkeiten (require)
 - [[AnalyticsService]]

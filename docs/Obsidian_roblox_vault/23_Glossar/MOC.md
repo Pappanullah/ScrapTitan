@@ -12,7 +12,7 @@ naechste_pruefung: 2027-02-22
 
 # MOC
 
-TL;DR: Map of Content: Uebersichtsnotiz, die zu vielen Notizen verlinkt (z.
+TL;DR: Map of Content: Uebersichtsnotiz, die zu vielen Notizen verlinkt (z. B. `Systeme_Uebersicht`).
 
 ## Bedeutung
 Map of Content: Uebersichtsnotiz, die zu vielen Notizen verlinkt (z. B. `Systeme_Uebersicht`).
@@ -20,8 +20,8 @@ Map of Content: Uebersichtsnotiz, die zu vielen Notizen verlinkt (z. B. `Systeme
 ## Englisch
 map of content
 
-## Synonyme
-(keine festgelegt)
+## Fundstelle
+Quelle: CLAUDE.md, docs/AGENT_HANDOFF.md, .claude/skills oder der verlinkten Notiz (Stufe D).
 
 ## Siehe auch
 [[Glossar_Uebersicht]], [[00_LIES_MICH_ZUERST]], [[Gesetze_Uebersicht]], [[Systeme_Uebersicht]], [[Rezepte_Uebersicht]]

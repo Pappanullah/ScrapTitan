@@ -12,7 +12,7 @@ naechste_pruefung: 2027-02-22
 
 # Beleg: Stichproben Welle 7
 
-TL;DR: Die 17 Rezepte folgen den Projekt-Skills in `.claude/skills/` und dem Code; die 37 Glossar-Begriffe stammen aus CLAUDE.md, dem Handoff und den Gesetzen. Alle genannten Namen, Funktionen und Dateien wurden einzeln gegen `src/` und `tools/` gesucht.
+TL;DR: Die 17 Rezepte folgen den Projekt-Skills in `.claude/skills/` und dem Code; die Glossar-Begriffe (37 zum Stand Welle 7, 43 nach Phase 5) stammen aus CLAUDE.md, dem Handoff und den Gesetzen. Alle genannten Namen, Funktionen und Dateien wurden einzeln gegen `src/` und `tools/` gesucht.
 
 ## Stichproben (alle gefunden)
 1. `/smoketest` ist in `AdminTestService.luau:260` als Befehl behandelt; `SMOKE_PASS` steht in `AdminTestService.luau` und `DevConsoleService.luau`.

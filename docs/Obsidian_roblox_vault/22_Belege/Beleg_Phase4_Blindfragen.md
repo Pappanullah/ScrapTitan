@@ -12,7 +12,7 @@ naechste_pruefung: 2027-02-22
 
 # Beleg: Phase 4, 20 Blindfragen
 
-TL;DR: Ein frischer Lese-Agent ohne Vorwissen beantwortete 20 Fragen nur aus dem Vault: 19 richtig, 1 nicht gefunden. Die Luecke (Rangliste) ist geschlossen. Ziel war mindestens 18 von 20.
+TL;DR: Ein frischer Lese-Agent ohne Vorwissen beantwortete 20 Fragen nur aus dem Vault: 19 richtig, 1 nicht gefunden. Die Luecke (Rangliste) ist behoben, aber nicht erneut blind getestet (Stufe D). Ziel war mindestens 18 von 20.
 
 ## Ablauf
 - Ich schrieb 20 Fragen und die Loesungen und pruefte die Loesungen vorher gegen den Code (Schema 6, Crew 3, 9 von 19 Schaltern aus, 40 Gegner, 12 Bosse, 10 Zonen, 253 Erfolge, 8 Begleiter, `WRITE_INTERVAL = 60`, 16 Studs, Test-Zahl 38).

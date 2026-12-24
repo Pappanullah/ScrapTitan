@@ -16,7 +16,7 @@ TL;DR: Alle 94 RemoteEvents aus `REMOTE_NAMES` mit Richtung, Sendern und Empfaen
 
 | Remote | Richtung | Sender | Empfaenger |
 |---|---|---|---|
-| [[ActionFeed]] | Server -> Client | [[AchievementService]], [[AirshipDropService]], [[AnalyticsService]], [[BossRushService]], [[BossService]], [[BountyService]], [[CoopExtractionService]], [[DuoChallengeService]] und 22 weitere | [[ActionFeedHud]], [[AnnounceBanner]] |
+| [[ActionFeed]] | Server -> Client | [[AchievementService]], [[AirshipDropService]], [[AnalyticsService]], [[BossRushService]], [[BossService]], [[BountyService]], [[CoopExtractionService]], [[DuoChallengeService]] und 22 weitere (vollstaendig in der Notiz des Remotes) | [[ActionFeedHud]], [[AnnounceBanner]] |
 | [[AerialBoostState]] | Server -> Client | [[SalvageService]], [[WorldBuilderService]] | [[AudioEngineController]], [[CombatVfxController]], [[ComboBannerHud]], [[MainHud]] |
 | [[ArmorShearFx]] | Server -> Client | [[SalvageService]] |  |
 | [[BoostAction]] | Client -> Server | [[BoostPage]] | [[BoostService]] |
@@ -87,7 +87,7 @@ TL;DR: Alle 94 RemoteEvents aus `REMOTE_NAMES` mit Richtung, Sendern und Empfaen
 | [[SkipTutorial]] | Client -> Server | [[TutorialController]] | [[TutorialService]] |
 | [[SquadLinkFx]] | Server -> Client | [[SalvageService]] |  |
 | [[StarterPackOffer]] | Server -> Client | [[MonetizationService]] | [[StarterPackWindow]] |
-| [[StateSync]] | Server -> Client | [[PlayerDataService]] | [[AnimationController]], [[CombatVfxController]], [[ComboBannerHud]], [[DroneWindow]], [[FeedbackController]], [[FtueGuideController]], [[GadgetController]], [[MainHud]] und 5 weitere |
+| [[StateSync]] | Server -> Client | [[PlayerDataService]] | [[AnimationController]], [[CombatVfxController]], [[ComboBannerHud]], [[DroneWindow]], [[FeedbackController]], [[FtueGuideController]], [[GadgetController]], [[MainHud]] und 5 weitere (vollstaendig in der Notiz des Remotes) |
 | [[TitanAnimEvent]] | Server -> Client | [[TitanBossAttackService]], [[TitanSpawnerService]] | [[AudioEngineController]], [[TitanRigAnimator]] |
 | [[TitanCannonState]] | Server -> Client | [[TitanCannonService]] | [[Overhaul72Hud]] |
 | [[TitanCollapseFinisher]] | Server -> Client | [[SalvageService]], [[TitanSpawnerService]] | [[AudioEngineController]], [[CombatVfxController]], [[MainHud]], [[TitanRigAnimator]] |
@@ -112,6 +112,6 @@ TL;DR: Alle 94 RemoteEvents aus `REMOTE_NAMES` mit Richtung, Sendern und Empfaen
 | [[ZoneMapState]] | Server -> Client | [[ZoneTravelService]] | [[ZoneMapController]] |
 
 ## Befund
-`OpenContractBoard` wird in `WorldBuilderService.luau:4413` per `Remotes.get("OpenContractBoard"):FireClient(player)` benutzt, steht aber nicht in `REMOTE_NAMES`. `Remotes.get` ruft `WaitForChild` auf: der Aufruf wartet dann ohne Ende. Beweisstufe B fuer das Fehlen: im Spiel gemessen am 24.12.2026 (Server-Ansicht, 94 Remotes im Ordner, `OpenContractBoard` nicht dabei). Die Wirkung (der Handler des Prompts wartet ohne Ende) ist Stufe D, nicht ausgeloest.
+`OpenContractBoard` wird in `WorldBuilderService.luau:4413` per `Remotes.get("OpenContractBoard"):FireClient(player)` benutzt, steht aber nicht in `REMOTE_NAMES`. `Remotes.get` ruft `WaitForChild` (Roblox meldet dazu nach einiger Zeit die Warnung 'Infinite yield possible', allgemeines Roblox-Wissen, Stufe E) auf: der Aufruf wartet dann ohne Ende. Beweisstufe B fuer das Fehlen: im Spiel gemessen am 24.12.2026 (Server-Ansicht, 94 Remotes im Ordner, `OpenContractBoard` nicht dabei). Die Wirkung (der Handler des Prompts wartet ohne Ende) ist Stufe D, nicht ausgeloest.
 
 Siehe auch: [[Systeme_Uebersicht]], [[Remotes]], [[SecurityAudit]], [[Gesetz_07_Laufzeit_und_Sicherheit]], [[00_Dashboard]]

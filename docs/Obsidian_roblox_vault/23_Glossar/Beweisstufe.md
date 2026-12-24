@@ -12,7 +12,7 @@ naechste_pruefung: 2027-02-22
 
 # Beweisstufe
 
-TL;DR: Stufe, die zeigt, wie sicher eine Aussage ist: A echtes Geraet vom Nutzer bestaetigt, B im Spiel gesehen oder gemessen, C Testskript, D nur Datei gelesen, E Vermutung.
+TL;DR: Stufe, die zeigt, wie sicher eine Aussage ist: A echtes Geraet vom Nutzer bestaetigt, B im Spiel gesehen oder gemessen, C Testskript, D nur Datei gelesen, E Vermutung. Nicht belegbar heisst 'unbekannt'.
 
 ## Bedeutung
 Stufe, die zeigt, wie sicher eine Aussage ist: A echtes Geraet vom Nutzer bestaetigt, B im Spiel gesehen oder gemessen, C Testskript, D nur Datei gelesen, E Vermutung. Nicht belegbar heisst 'unbekannt'.
@@ -20,8 +20,8 @@ Stufe, die zeigt, wie sicher eine Aussage ist: A echtes Geraet vom Nutzer bestae
 ## Englisch
 evidence level
 
-## Synonyme
-(keine festgelegt)
+## Fundstelle
+Quelle: CLAUDE.md, docs/AGENT_HANDOFF.md, .claude/skills oder der verlinkten Notiz (Stufe D).
 
 ## Siehe auch
 [[Glossar_Uebersicht]], [[00_LIES_MICH_ZUERST]], [[Gesetze_Uebersicht]], [[Systeme_Uebersicht]], [[Rezept_Studio_Pruefung]], [[Fehler_Uebersicht]]

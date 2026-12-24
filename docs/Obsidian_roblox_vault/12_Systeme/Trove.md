@@ -16,7 +16,7 @@ naechste_pruefung: 2027-02-22
 TL;DR: Hilfsklasse Trove: sammelt Instanzen, Verbindungen und Funktionen und raeumt sie per Clean oder Destroy wieder auf.
 
 ## Datei
-`src/shared/utils/Trove.luau` (54 Zeilen), Schicht: Shared-Hilfsmodul. Zweck-Quelle: Lesung durch Subagent (14 von 73 Saetzen gegen den Code geprueft, siehe Beleg_Welle2_Stichproben).
+`src/shared/utils/Trove.luau` (54 Zeilen), Schicht: Shared-Hilfsmodul. Zweck-Quelle: Lesung des Quelltexts (Stichproben in [[Beleg_Welle2_Stichproben]]).
 
 ## Siehe auch
 [[Systeme_Uebersicht]], [[Systemkarte]], [[00_LIES_MICH_ZUERST]], [[Gesetz_01_Strict]], [[Fallstricke]], [[Gesetze_Uebersicht]]

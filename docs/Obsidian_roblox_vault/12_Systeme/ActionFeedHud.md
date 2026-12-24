@@ -16,7 +16,7 @@ naechste_pruefung: 2027-02-22
 TL;DR: HUD-Aktionsfeed oben rechts: maximal 4 Pillen mit Farbe und Text, Lebensdauer 5.5 s, Ausblenden 0.35 s.
 
 ## Datei
-`src/client/ui/ActionFeedHud.luau` (144 Zeilen), Schicht: Client-UI-Modul. Zweck-Quelle: Lesung durch Subagent (14 von 73 Saetzen gegen den Code geprueft, siehe Beleg_Welle2_Stichproben).
+`src/client/ui/ActionFeedHud.luau` (144 Zeilen), Schicht: Client-UI-Modul. Zweck-Quelle: Lesung des Quelltexts (Stichproben in [[Beleg_Welle2_Stichproben]]).
 
 ## Abhaengigkeiten (require)
 - [[UiTheme]]

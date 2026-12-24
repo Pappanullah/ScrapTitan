@@ -16,7 +16,7 @@ naechste_pruefung: 2027-02-22
 TL;DR: Modal PASS und SCHMIEDE mit den Tabs Pass und Relikte; der Pass-Tab zeigt Season-XP und Stufe aus SeasonPassConfig.
 
 ## Datei
-`src/client/ui/SeasonPassModal.luau` (491 Zeilen), Schicht: Client-UI-Modul. Zweck-Quelle: Lesung durch Subagent (14 von 73 Saetzen gegen den Code geprueft, siehe Beleg_Welle2_Stichproben).
+`src/client/ui/SeasonPassModal.luau` (491 Zeilen), Schicht: Client-UI-Modul. Zweck-Quelle: Lesung des Quelltexts (Stichproben in [[Beleg_Welle2_Stichproben]]).
 
 ## Abhaengigkeiten (require)
 - [[UiTheme]]

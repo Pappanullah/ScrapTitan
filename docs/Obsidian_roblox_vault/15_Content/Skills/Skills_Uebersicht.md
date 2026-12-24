@@ -4,7 +4,6 @@ status: aktuell
 beweisstufe: C
 bereich: skill
 zone: 
-system: 
 tags: [moc, content/skill]
 aliases: []
 quelle: src/shared/config/SkillTreeConfig.luau

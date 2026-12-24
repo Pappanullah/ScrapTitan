@@ -4,7 +4,6 @@ status: aktuell
 beweisstufe: C
 bereich: relikt
 zone: 
-system: 
 tags: [moc, content/relikt]
 aliases: []
 quelle: src/shared/config/RelicConfig.luau

@@ -16,7 +16,7 @@ naechste_pruefung: 2027-02-22
 TL;DR: Steuert den Boss-Rush-Modus mit den Zustaenden Idle, Active und Victory, Stufen mit Titan-Klassen MK3 bis MK5, Countdown und Bonus-Attributen im Workspace (Cash-Bonus, Salvage-Speed).
 
 ## Datei
-`src/server/services/BossRushService.luau` (308 Zeilen), Schicht: Server-Dienst. Zweck-Quelle: Lesung durch Subagent (14 von 73 Saetzen gegen den Code geprueft, siehe Beleg_Welle2_Stichproben).
+`src/server/services/BossRushService.luau` (308 Zeilen), Schicht: Server-Dienst. Zweck-Quelle: Lesung des Quelltexts (Stichproben in [[Beleg_Welle2_Stichproben]]).
 
 ## Abhaengigkeiten (require)
 - [[LeaderboardService]]

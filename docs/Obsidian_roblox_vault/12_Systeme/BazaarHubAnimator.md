@@ -16,7 +16,7 @@ naechste_pruefung: 2027-02-22
 TL;DR: Animiert den Bazaar-Hub: NPC-Figuren an den Stationen Forge, Gadgets und Fusion, Holo-Baugruppen und Dock-Trophaeen; gelesen nur der Typ-Kopf bis Zeile 80.
 
 ## Datei
-`src/client/controllers/BazaarHubAnimator.luau` (1842 Zeilen), Schicht: Client-Controller. Zweck-Quelle: Lesung durch Subagent (14 von 73 Saetzen gegen den Code geprueft, siehe Beleg_Welle2_Stichproben).
+`src/client/controllers/BazaarHubAnimator.luau` (1842 Zeilen), Schicht: Client-Controller. Zweck-Quelle: Lesung des Quelltexts (Stichproben in [[Beleg_Welle2_Stichproben]]).
 
 ## Genutzt von
 - [[Client_Init]]

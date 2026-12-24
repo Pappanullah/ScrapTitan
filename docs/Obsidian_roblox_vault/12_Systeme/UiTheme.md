@@ -16,7 +16,7 @@ naechste_pruefung: 2027-02-22
 TL;DR: Zentrale UI-Werte: Farb-Tokens in COLORS (z.B. BG_VOID, ACCENT_GOLD), Radien, Strichstaerken sowie Sound-Lautstaerke ueber FeedbackController.
 
 ## Datei
-`src/client/ui/UiTheme.luau` (1320 Zeilen), Schicht: Client-UI-Modul. Zweck-Quelle: Lesung durch Subagent (14 von 73 Saetzen gegen den Code geprueft, siehe Beleg_Welle2_Stichproben).
+`src/client/ui/UiTheme.luau` (1320 Zeilen), Schicht: Client-UI-Modul. Zweck-Quelle: Lesung des Quelltexts (Stichproben in [[Beleg_Welle2_Stichproben]]).
 
 ## Genutzt von
 - [[ActionFeedHud]]

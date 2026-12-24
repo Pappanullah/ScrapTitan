@@ -16,7 +16,7 @@ naechste_pruefung: 2027-02-22
 TL;DR: Steuert Titan-Boss-Angriffe (SeismicSlam, SlagMortar, MagnetPulse, LaserSweep, Endgame-Angriffe) mit Telegraph-Phase und Sprung-Toleranz; sanftere Werte fuer die ersten Titan-Stufen.
 
 ## Datei
-`src/server/services/TitanBossAttackService.luau` (705 Zeilen), Schicht: Server-Dienst. Zweck-Quelle: Lesung durch Subagent (14 von 73 Saetzen gegen den Code geprueft, siehe Beleg_Welle2_Stichproben).
+`src/server/services/TitanBossAttackService.luau` (705 Zeilen), Schicht: Server-Dienst. Zweck-Quelle: Lesung des Quelltexts (Stichproben in [[Beleg_Welle2_Stichproben]]).
 
 ## Abhaengigkeiten (require)
 - [[PlayerDataService]]

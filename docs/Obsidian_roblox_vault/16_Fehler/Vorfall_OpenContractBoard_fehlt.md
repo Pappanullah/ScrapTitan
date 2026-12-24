@@ -3,7 +3,6 @@ type: fehler
 status: aktuell
 beweisstufe: B
 bereich: werkzeuge
-system: 
 tags: [fehler/vorfall]
 aliases: []
 quelle: Vault Welle 2 (Beleg_Welle2_Stichproben), Studio-Messung 24.12.2026

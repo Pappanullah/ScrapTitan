@@ -16,7 +16,7 @@ naechste_pruefung: 2027-02-22
 TL;DR: Zaehlt zerstoerte Mutationen (Verrostet bis Abyssal), ermittelt die Fuehrung und einen Bonus (max. 20 Prozent) und zeigt sie im Mutation-Codex an.
 
 ## Datei
-`src/server/services/MutationMasteryService.luau` (125 Zeilen), Schicht: Server-Dienst. Zweck-Quelle: Lesung durch Subagent (14 von 73 Saetzen gegen den Code geprueft, siehe Beleg_Welle2_Stichproben).
+`src/server/services/MutationMasteryService.luau` (125 Zeilen), Schicht: Server-Dienst. Zweck-Quelle: Lesung des Quelltexts (Stichproben in [[Beleg_Welle2_Stichproben]]).
 
 ## Abhaengigkeiten (require)
 - [[PlayerDataService]]

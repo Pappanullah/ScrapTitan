@@ -3,7 +3,6 @@ type: entscheidung
 status: aktuell
 beweisstufe: D
 bereich: werkzeuge
-system: 
 tags: [entscheidung]
 aliases: []
 quelle: docs/qualitaet/maengelliste.md M-0001, M-0002, M-0011

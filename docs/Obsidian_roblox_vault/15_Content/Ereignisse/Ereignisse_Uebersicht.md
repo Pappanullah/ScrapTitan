@@ -4,7 +4,6 @@ status: aktuell
 beweisstufe: C
 bereich: ereignis
 zone: 
-system: 
 tags: [moc, content/ereignis]
 aliases: []
 quelle: src/shared/config/WorldEventConfig.luau

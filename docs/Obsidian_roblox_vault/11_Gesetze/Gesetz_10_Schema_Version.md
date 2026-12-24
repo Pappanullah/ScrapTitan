@@ -19,7 +19,7 @@ TL;DR: SCHEMA_VERSION in DataService.luau bleibt 6. Es gibt keine neuen Speicher
 `local SCHEMA_VERSION = 6` in `src/server/services/DataService.luau` wird nie geaendert. Folge: keine neuen Felder im Spielstand.
 
 ## Warum
-Spielstaende echter Spieler muessen lesbar bleiben (Stufe D).
+Spielstaende echter Spieler muessen lesbar bleiben (Begruendung Stufe D; die Einhaltung belegt Test 5, Stufe C).
 
 ## Pruefbefehl
 - Test 5 (24.12.2026: `SCHEMA_VERSION = 6` bestaetigt, Stufe C)

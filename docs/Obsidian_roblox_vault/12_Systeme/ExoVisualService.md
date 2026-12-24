@@ -16,7 +16,7 @@ naechste_pruefung: 2027-02-22
 TL;DR: Zeigt Exo-Rucksack-Packs am Charakter (vier Stufen mit Namen), angeheftet am Torso per WeldConstraint, Teile Massless und CanQuery=false.
 
 ## Datei
-`src/server/services/ExoVisualService.luau` (574 Zeilen), Schicht: Server-Dienst. Zweck-Quelle: Lesung durch Subagent (14 von 73 Saetzen gegen den Code geprueft, siehe Beleg_Welle2_Stichproben).
+`src/server/services/ExoVisualService.luau` (574 Zeilen), Schicht: Server-Dienst. Zweck-Quelle: Lesung des Quelltexts (Stichproben in [[Beleg_Welle2_Stichproben]]).
 
 ## Abhaengigkeiten (require)
 - [[PlayerDataService]]

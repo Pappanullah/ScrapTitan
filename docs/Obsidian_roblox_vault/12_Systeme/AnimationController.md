@@ -16,7 +16,7 @@ naechste_pruefung: 2027-02-22
 TL;DR: Client-Animation fuer Arena-Teile (z. B. SocketedCore, CraneHook, WarningBeacon) mit Distanzgrenzen 140 und 160 sowie Parkour-Slide-Abfrage.
 
 ## Datei
-`src/client/controllers/AnimationController.luau` (354 Zeilen), Schicht: Client-Controller. Zweck-Quelle: Lesung durch Subagent (14 von 73 Saetzen gegen den Code geprueft, siehe Beleg_Welle2_Stichproben).
+`src/client/controllers/AnimationController.luau` (354 Zeilen), Schicht: Client-Controller. Zweck-Quelle: Lesung des Quelltexts (Stichproben in [[Beleg_Welle2_Stichproben]]).
 
 ## Abhaengigkeiten (require)
 - [[CutterController]]

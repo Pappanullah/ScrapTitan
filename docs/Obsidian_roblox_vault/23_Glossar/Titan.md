@@ -20,8 +20,8 @@ Der grosse zerlegbare Gegner; Teile tragen das Attribut `IsBreakGroup`, `TitanSp
 ## Englisch
 titan
 
-## Synonyme
-(keine festgelegt)
+## Fundstelle
+Quelle: CLAUDE.md, docs/AGENT_HANDOFF.md, .claude/skills oder der verlinkten Notiz (Stufe D).
 
 ## Siehe auch
 [[Glossar_Uebersicht]], [[00_LIES_MICH_ZUERST]], [[Gesetze_Uebersicht]], [[Systeme_Uebersicht]], [[TitanSpawnerService]], [[Titanen_Uebersicht]]

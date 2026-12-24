@@ -20,8 +20,8 @@ Obsidian-Verweis in doppelten eckigen Klammern; loest nach Dateiname auf, daher 
 ## Englisch
 wikilink
 
-## Synonyme
-(keine festgelegt)
+## Fundstelle
+Quelle: CLAUDE.md, docs/AGENT_HANDOFF.md, .claude/skills oder der verlinkten Notiz (Stufe D).
 
 ## Siehe auch
 [[Glossar_Uebersicht]], [[00_LIES_MICH_ZUERST]], [[Gesetze_Uebersicht]], [[Systeme_Uebersicht]], [[Rezept_Vault_Notiz]], [[00_Regeln]]

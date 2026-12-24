@@ -16,7 +16,7 @@ naechste_pruefung: 2027-02-22
 TL;DR: Admin- und Test-Service fuer Live-QA; _isAuthorized erlaubt Studio sowie den Creator (User) und bindet viele Gameplay-Services ein.
 
 ## Datei
-`src/server/services/AdminTestService.luau` (1579 Zeilen), Schicht: Server-Dienst. Zweck-Quelle: Lesung durch Subagent (14 von 73 Saetzen gegen den Code geprueft, siehe Beleg_Welle2_Stichproben).
+`src/server/services/AdminTestService.luau` (1579 Zeilen), Schicht: Server-Dienst. Zweck-Quelle: Lesung des Quelltexts (Stichproben in [[Beleg_Welle2_Stichproben]]).
 
 ## Abhaengigkeiten (require)
 - [[BossRushService]]

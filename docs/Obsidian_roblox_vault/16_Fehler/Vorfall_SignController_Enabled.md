@@ -3,7 +3,6 @@ type: fehler
 status: aktuell
 beweisstufe: B
 bereich: werkzeuge
-system: 
 tags: [fehler/vorfall]
 aliases: []
 quelle: docs/qualitaet/maengelliste.md M-0512

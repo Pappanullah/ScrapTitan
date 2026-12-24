@@ -16,7 +16,7 @@ naechste_pruefung: 2027-02-22
 TL;DR: Client-Sprint: Ausdauer (Start 100), Boost mit Kosten 35 und Cooldown 2.2 s, Shift-Taste, schaltet Exo-Trails beim Boost ein.
 
 ## Datei
-`src/client/controllers/SprintController.luau` (287 Zeilen), Schicht: Client-Controller. Zweck-Quelle: Lesung durch Subagent (14 von 73 Saetzen gegen den Code geprueft, siehe Beleg_Welle2_Stichproben).
+`src/client/controllers/SprintController.luau` (287 Zeilen), Schicht: Client-Controller. Zweck-Quelle: Lesung des Quelltexts (Stichproben in [[Beleg_Welle2_Stichproben]]).
 
 ## Abhaengigkeiten (require)
 - [[FeedbackController]]

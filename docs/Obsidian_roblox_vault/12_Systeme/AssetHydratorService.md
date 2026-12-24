@@ -16,7 +16,7 @@ naechste_pruefung: 2027-02-22
 TL;DR: Laedt fehlende Assets per InsertService nach ReplicatedStorage.Assets, setzt Anker und Kollision, wendet PBR-Materialien an und schreibt das Attribut HydratedAssetCount.
 
 ## Datei
-`src/server/services/AssetHydratorService.luau` (81 Zeilen), Schicht: Server-Dienst. Zweck-Quelle: Lesung durch Subagent (14 von 73 Saetzen gegen den Code geprueft, siehe Beleg_Welle2_Stichproben).
+`src/server/services/AssetHydratorService.luau` (81 Zeilen), Schicht: Server-Dienst. Zweck-Quelle: Lesung des Quelltexts (Stichproben in [[Beleg_Welle2_Stichproben]]).
 
 ## Genutzt von
 - [[Server_Init]]

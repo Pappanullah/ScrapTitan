@@ -3,7 +3,6 @@ type: fehler
 status: aktuell
 beweisstufe: B
 bereich: werkzeuge
-system: 
 tags: [fehler/vorfall]
 aliases: []
 quelle: Gate-Laeufe 24.12.2026, Commits 99ec5c0 und 09ffc18

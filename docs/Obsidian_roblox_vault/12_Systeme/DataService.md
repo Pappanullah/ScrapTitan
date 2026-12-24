@@ -16,7 +16,7 @@ naechste_pruefung: 2027-02-22
 TL;DR: Speichert Spielerdaten im DataStore: Profil-Schema mit SCHEMA_VERSION 6, Sperr-Logik mit Autosave, Studio nutzt einen eigenen Test-Store.
 
 ## Datei
-`src/server/services/DataService.luau` (696 Zeilen), Schicht: Server-Dienst. Zweck-Quelle: Lesung durch Subagent (14 von 73 Saetzen gegen den Code geprueft, siehe Beleg_Welle2_Stichproben).
+`src/server/services/DataService.luau` (696 Zeilen), Schicht: Server-Dienst. Zweck-Quelle: Lesung des Quelltexts (Stichproben in [[Beleg_Welle2_Stichproben]]).
 
 ## Genutzt von
 - [[AchievementService]]

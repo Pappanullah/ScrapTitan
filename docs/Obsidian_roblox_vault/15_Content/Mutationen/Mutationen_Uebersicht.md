@@ -4,7 +4,6 @@ status: aktuell
 beweisstufe: C
 bereich: mutation
 zone: 
-system: 
 tags: [moc, content/mutation]
 aliases: []
 quelle: src/shared/config/MutationConfig.luau

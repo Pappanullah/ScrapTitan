@@ -16,7 +16,7 @@ naechste_pruefung: 2027-02-22
 TL;DR: Zeigt die Dock-Stufen 1 bis 4 visuell pro Spieler (Titel DOCK STUFE n, Pulse-Effekte, Hype-Labels, Terminal-Anker) mit Hype-Limiter.
 
 ## Datei
-`src/server/services/DockVisualProgressionService.luau` (1246 Zeilen), Schicht: Server-Dienst. Zweck-Quelle: Lesung durch Subagent (14 von 73 Saetzen gegen den Code geprueft, siehe Beleg_Welle2_Stichproben).
+`src/server/services/DockVisualProgressionService.luau` (1246 Zeilen), Schicht: Server-Dienst. Zweck-Quelle: Lesung des Quelltexts (Stichproben in [[Beleg_Welle2_Stichproben]]).
 
 ## Abhaengigkeiten (require)
 - [[ContextOfferService]]

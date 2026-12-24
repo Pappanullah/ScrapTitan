@@ -3,7 +3,6 @@ type: entscheidung
 status: aktuell
 beweisstufe: D
 bereich: werkzeuge
-system: 
 tags: [entscheidung]
 aliases: []
 quelle: Vault-Plan 10_Gehirn/00_Regeln.md, Antwort im Chat

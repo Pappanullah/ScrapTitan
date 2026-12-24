@@ -20,8 +20,8 @@ Versionsnummer des Spielstand-Formats (`SCHEMA_VERSION = 6`); wird nie geaendert
 ## Englisch
 schema version
 
-## Synonyme
-(keine festgelegt)
+## Fundstelle
+Quelle: CLAUDE.md, docs/AGENT_HANDOFF.md, .claude/skills oder der verlinkten Notiz (Stufe D).
 
 ## Siehe auch
 [[Glossar_Uebersicht]], [[00_LIES_MICH_ZUERST]], [[Gesetze_Uebersicht]], [[Systeme_Uebersicht]], [[Gesetz_10_Schema_Version]], [[Rezept_Speicher_Schema]], [[DataService]]

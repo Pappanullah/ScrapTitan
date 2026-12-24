@@ -12,7 +12,7 @@ naechste_pruefung: 2027-02-22
 
 # Rojo
 
-TL;DR: Werkzeug, das `src/` live nach Roblox Studio spiegelt.
+TL;DR: Werkzeug, das `src/` live nach Roblox Studio spiegelt. Ohne Verbindung zeigt Studio alten Code.
 
 ## Bedeutung
 Werkzeug, das `src/` live nach Roblox Studio spiegelt. Ohne Verbindung zeigt Studio alten Code.
@@ -20,8 +20,8 @@ Werkzeug, das `src/` live nach Roblox Studio spiegelt. Ohne Verbindung zeigt Stu
 ## Englisch
 Rojo
 
-## Synonyme
-(keine festgelegt)
+## Fundstelle
+Quelle: CLAUDE.md, docs/AGENT_HANDOFF.md, .claude/skills oder der verlinkten Notiz (Stufe D).
 
 ## Siehe auch
 [[Glossar_Uebersicht]], [[00_LIES_MICH_ZUERST]], [[Gesetze_Uebersicht]], [[Systeme_Uebersicht]], [[Vorfall_Rojo_nicht_verbunden]], [[Rezept_Smoketest]]

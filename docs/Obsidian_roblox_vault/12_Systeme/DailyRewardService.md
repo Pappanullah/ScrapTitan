@@ -16,7 +16,7 @@ naechste_pruefung: 2027-02-22
 TL;DR: Tagesbelohnung: Claim-Limiter, Serienzaehler 1 bis 7, Bargeld mit Serien-Bonus oder Streak-Kern ins Dock (sonst in den Rucksack).
 
 ## Datei
-`src/server/services/DailyRewardService.luau` (98 Zeilen), Schicht: Server-Dienst. Zweck-Quelle: Lesung durch Subagent (14 von 73 Saetzen gegen den Code geprueft, siehe Beleg_Welle2_Stichproben).
+`src/server/services/DailyRewardService.luau` (98 Zeilen), Schicht: Server-Dienst. Zweck-Quelle: Lesung des Quelltexts (Stichproben in [[Beleg_Welle2_Stichproben]]).
 
 ## Abhaengigkeiten (require)
 - [[AnalyticsService]]

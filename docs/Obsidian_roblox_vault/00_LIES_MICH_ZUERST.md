@@ -35,10 +35,10 @@ Kernauftrag "Von funktioniert zu Wow" (`docs/PROMPT_KERNAUFTRAG.md`): immer gena
 
 Alle Pruefungen auf einmal: `powershell -NoProfile -ExecutionPolicy Bypass -File tools/release_gate.ps1` (ca. 11 s, Ziel `[GATE PASSED]`). Zahlen: `docs/ZAHLEN.md`, nur per `lune run tools/docs_zahlen_schreiben.luau` erneuern.
 
-## Die zehn wichtigsten Fallstricke
+## Die zehn wichtigsten Fallstricke (Buchstabe am Ende = [[Beweisstufe]])
 1. Rojo muss in Studio verbunden sein (Plugins, Rojo, Connect), sonst zeigt Studio alten Code. Nach Skriptaenderung Play stoppen und neu starten. (B, 24.12.2026)
 2. Schaden-Tests: `ForceField`, `Health`, `MaxHealth` im Client-Skript wirken nicht am Server. Schutz im Server-Kontext setzen. (B)
-3. Studio-Mausklicks per MCP loesen `Activated` nicht aus. Fenster per Taste oeffnen: B Shop, M Karte, H Werkstatt, N Mehr. (B)
+3. Studio-Mausklicks per MCP loesen `Activated` nicht aus. Fenster per Taste oeffnen: B Shop, M Karte, H Werkstatt, N Mehr, F Prompt. (B)
 4. `ENEMY_ANIMATIONS` in den FeatureFlags bleibt `false`, Test 38 verlangt es. (C)
 5. `tools/generate_obsidian_vault.ps1` nie ausfuehren, es loescht Notizen. (D)
 6. `_archiv/` steht in `.gitignore`: Verschobenes verschwindet aus dem Git-Arbeitsbaum. Test 27 prueft tote Verweise in `docs/AGENT_HANDOFF.md`. (B)
@@ -61,10 +61,11 @@ Alle Pruefungen auf einmal: `powershell -NoProfile -ExecutionPolicy Bypass -File
 | `18_Roblox` | 17 aktuelle Roblox-Funktionen mit Quelle und Projektstand, Einstieg [[Roblox_Uebersicht]] (fertig, Welle 6) |
 | `19_Rezepte` | 17 Rezepte (Gate, Studio-Pruefung, Fenster, Angriff, Remote, Modell ...), Einstieg [[Rezepte_Uebersicht]] (fertig, Welle 7) |
 | `20_Karten` | 5 Canvas-Karten (Spielzug, Gesetze, Vault, Pruefweg, Roblox-Radar), Einstieg [[Karten_Uebersicht]] (fertig, Welle 8) |
-| `23_Glossar` | 37 Begriffe, Einstieg [[Glossar_Uebersicht]] (fertig, Welle 7) |
-| `20_Karten` bis `23_Glossar` | MOCs und Canvas, Journal, Belege, Glossar |
+| `23_Glossar` | 43 Begriffe, Einstieg [[Glossar_Uebersicht]] (fertig, Welle 7) |
+| `21_Journal`, `22_Belege` | je Sitzung eine kurze Notiz; Stichproben, Blindtest und Pruefer je Welle |
 | `90_Templates` | Vorlagen je Notiztyp |
-| `01` bis `07`, `08_Generiert`, `99_Archiv` | Alter Bestand von Overhaul 64, wird ersetzt |
+| `05_Assets_Design`, `06`, `07` | Alter Bestand von Overhaul 64, nur zum Nachlesen |
+| `08_Generiert`, `99_Archiv` | `08_Generiert` wird per Skript erzeugt (nie von Hand aendern); `99_Archiv` ist Ersetztes |
 
 ## Wenn X, dann lies Y
 | Aufgabe | Lies |

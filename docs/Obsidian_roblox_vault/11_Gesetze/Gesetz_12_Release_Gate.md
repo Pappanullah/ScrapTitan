@@ -24,9 +24,9 @@ TL;DR: Vor jedem Abschluss muss das Release-Gate mit [GATE PASSED] enden. Bei ne
 Ein Befehl fasst alle maschinellen Pruefungen zusammen (Stufe D).
 
 ## Pruefbefehl
-- Gate 24.12.2026: `LUAU_COUNT=250 MISSING_STRICT=0 RBXASSETID_HITS=0 FBX_COUNT=188 OBSIDIAN_MD_COUNT=258`, `[GATE PASSED]` (Stufe C)
+- Gate 24.12.2026: `LUAU_COUNT=250 MISSING_STRICT=0 RBXASSETID_HITS=0 FBX_COUNT=188 OBSIDIAN_MD_COUNT=258` (Stand bei Welle 1; aktuelle Zahl steht in `docs/ZAHLEN.md`), `[GATE PASSED]` (Stufe C)
 - Das Gate ruft `selene src/` und `lune run tests/run_all.luau` auf (Zeilen 105 bis 158)
-- `/smoketest` in Studio: heute nicht ausgefuehrt, Ergebnis unbekannt
+- `/smoketest` in Studio: in der Vault-Sitzung nicht ausgefuehrt; letzter belegter Lauf laut `docs/AGENT_HANDOFF.md`: 40 PASS, 0 FAIL (Stufe B, frueherer Lauf, siehe [[Rezept_Smoketest]])
 
 ## Fundstellen im Code
 - `tools/release_gate.ps1`, `tools/sync_all.ps1` (vier Schritte, Schritt 1 ist Asphalt-Sync), `tools/sync_fbx_assets.ps1`

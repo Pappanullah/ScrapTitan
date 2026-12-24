@@ -3,7 +3,6 @@ type: moc
 status: aktuell
 beweisstufe: D
 bereich: werkzeuge
-system: 
 tags: [moc, fehler]
 aliases: []
 quelle: docs/qualitaet/maengelliste.md

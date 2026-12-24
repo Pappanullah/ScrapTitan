@@ -16,7 +16,7 @@ naechste_pruefung: 2027-02-22
 TL;DR: Onboarding: setzt FTUE-Schritt-Attribute am Spieler, vergibt den Abschlussbonus einmalig, Remote SkipTutorial mit Limiter, simulateForTest prueft alle Schritte.
 
 ## Datei
-`src/server/services/TutorialService.luau` (95 Zeilen), Schicht: Server-Dienst. Zweck-Quelle: Lesung durch Subagent (14 von 73 Saetzen gegen den Code geprueft, siehe Beleg_Welle2_Stichproben).
+`src/server/services/TutorialService.luau` (95 Zeilen), Schicht: Server-Dienst. Zweck-Quelle: Lesung des Quelltexts (Stichproben in [[Beleg_Welle2_Stichproben]]).
 
 ## Abhaengigkeiten (require)
 - [[AnalyticsService]]

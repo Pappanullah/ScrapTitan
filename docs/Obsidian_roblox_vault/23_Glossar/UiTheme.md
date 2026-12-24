@@ -20,8 +20,8 @@ Modul `UiTheme.luau` mit den Farben (`UiTheme.COLORS`), Schrift und Modal-Hilfen
 ## Englisch
 UI theme
 
-## Synonyme
-(keine festgelegt)
+## Fundstelle
+Quelle: CLAUDE.md, docs/AGENT_HANDOFF.md, .claude/skills oder der verlinkten Notiz (Stufe D).
 
 ## Siehe auch
 [[Glossar_Uebersicht]], [[00_LIES_MICH_ZUERST]], [[Gesetze_Uebersicht]], [[Systeme_Uebersicht]], [[UiTheme]], [[Gesetz_09_UiTheme_Farben]]

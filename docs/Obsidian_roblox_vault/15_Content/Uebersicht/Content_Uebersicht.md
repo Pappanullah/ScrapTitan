@@ -4,7 +4,6 @@ status: aktuell
 beweisstufe: C
 bereich: konfig
 zone: 
-system: 
 tags: [moc, content]
 aliases: []
 quelle: src/shared/config

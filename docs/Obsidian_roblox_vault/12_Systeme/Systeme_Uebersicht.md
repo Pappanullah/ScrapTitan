@@ -53,7 +53,7 @@ TL;DR: Alle Luau-Module ausser Konfigurationen (Welle 3) mit Schicht, Zeilen und
 | [[LevelUpController]] | 558 | 1 | Level-Up-Moment (Referenz REF_UI_026): goldenes Banner mit gezeichneter Krone, Belohnungskarte, Konfetti-Regen |
 | [[LightingController]] | 556 | 3 | Steuert Himmel, Atmosphaere, Wolken und Zonen-/Wetterlicht (IndustrialSunset, NeonSmogNight, IonStorm), Zonen- |
 | [[MagnetFlight]] | 57 | 0 | Laesst angezogene Beute auf diesem Geraet fliegen. Der Server rechnet nur mit und entscheidet das Einsammeln;  |
-| [[ParkourController]] | 241 | 0 | Require Sounds to ensure SoundKey types stay aligned with shared config |
+| [[ParkourController]] | 241 | 0 | Power-Slide und Dash des Spielers mit Funken-Effekt |
 | [[PetBotController]] | 156 | 0 | Roboter-Freund: huepft neben jedem Spieler, der genug Goldschrauben gefunden hat. |
 | [[PlayFun]] | 117 | 0 | Spielplatz auf dem eigenen Geraet: Trampoline werfen mit jedem Sprung hoeher, eingesammelte Muenzen werden aus |
 | [[PlaytimeGiftHud]] | 105 | 0 | Kleine Anzeige oben rechts: "naechstes Geschenk in 4:32". Immer ein nahes Ziel. |

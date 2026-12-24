@@ -4,7 +4,6 @@ status: aktuell
 beweisstufe: C
 bereich: boss
 zone: 
-system: 
 tags: [moc, content/boss]
 aliases: []
 quelle: src/shared/config/BossConfig.luau

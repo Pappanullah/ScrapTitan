@@ -12,7 +12,7 @@ naechste_pruefung: 2027-02-22
 
 # Gehirn_Uebersicht
 
-TL;DR: Eine Seite mit allen 19 Einstiegen des Vaults; von hier ist jede Uebersicht in einem Klick erreichbar.
+TL;DR: Eine Seite mit allen 20 Einstiegen des Vaults; von hier ist jede Uebersicht in einem Klick erreichbar.
 
 | Notiz | Zweck |
 |---|---|
@@ -35,5 +35,6 @@ TL;DR: Eine Seite mit allen 19 Einstiegen des Vaults; von hier ist jede Uebersic
 | [[Karten_Uebersicht]] | Canvas-Karten |
 | [[Zeitleiste_Vault]] | Zeitleiste |
 | [[Graph_Farben_Anleitung]] | Graph-Farben |
+| [[Beleg_Phase5_Pruefer]] | Pruefer-Runde |
 
 Siehe auch: [[Karten_Uebersicht]], [[Beleg_Welle8_Stichproben]], [[Beleg_Welle9_Stichproben]], [[Beleg_Phase4_Blindfragen]], [[2026-12-24_Vault_Aufbau]]

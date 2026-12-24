@@ -16,7 +16,7 @@ naechste_pruefung: 2027-02-22
 TL;DR: Koop-Synergie am Titan-Pit: zaehlt Spieler im Radius 34, ab 2 Spielern gibt es Multiplikator und Glueck-Bonus, der Status geht per Remote CoopSynergyState an die Clients.
 
 ## Datei
-`src/server/services/CoopExtractionService.luau` (135 Zeilen), Schicht: Server-Dienst. Zweck-Quelle: Lesung durch Subagent (14 von 73 Saetzen gegen den Code geprueft, siehe Beleg_Welle2_Stichproben).
+`src/server/services/CoopExtractionService.luau` (135 Zeilen), Schicht: Server-Dienst. Zweck-Quelle: Lesung des Quelltexts (Stichproben in [[Beleg_Welle2_Stichproben]]).
 
 ## Abhaengigkeiten (require)
 - [[SecurityAudit]]

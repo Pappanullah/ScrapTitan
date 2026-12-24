@@ -20,8 +20,8 @@ Luau-Laufzeit ausserhalb von Roblox; fuehrt `tests/run_all.luau` (38 Pruefungen)
 ## Englisch
 Lune runtime
 
-## Synonyme
-(keine festgelegt)
+## Fundstelle
+Quelle: CLAUDE.md, docs/AGENT_HANDOFF.md, .claude/skills oder der verlinkten Notiz (Stufe D).
 
 ## Siehe auch
 [[Glossar_Uebersicht]], [[00_LIES_MICH_ZUERST]], [[Gesetze_Uebersicht]], [[Systeme_Uebersicht]], [[Rezept_Release_Gate]]

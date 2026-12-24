@@ -3,7 +3,6 @@ type: fehler
 status: aktuell
 beweisstufe: C
 bereich: werkzeuge
-system: 
 tags: [fehler/vorfall]
 aliases: []
 quelle: Beleg_Welle4_Stichproben

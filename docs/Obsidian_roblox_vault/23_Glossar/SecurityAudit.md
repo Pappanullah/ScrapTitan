@@ -20,8 +20,8 @@ Server-Modul mit Pruefungen: Zahl und Text gueltig, Spieler lebt, Entfernung sti
 ## Englisch
 security audit
 
-## Synonyme
-(keine festgelegt)
+## Fundstelle
+Quelle: CLAUDE.md, docs/AGENT_HANDOFF.md, .claude/skills oder der verlinkten Notiz (Stufe D).
 
 ## Siehe auch
 [[Glossar_Uebersicht]], [[00_LIES_MICH_ZUERST]], [[Gesetze_Uebersicht]], [[Systeme_Uebersicht]], [[SecurityAudit]], [[Rezept_ProximityPrompt_Absichern]]

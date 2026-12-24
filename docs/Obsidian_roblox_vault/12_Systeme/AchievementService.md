@@ -16,7 +16,7 @@ naechste_pruefung: 2027-02-22
 TL;DR: Verwaltet Erfolge und Titel: prueft Erfolgs-Bedingungen (Meilensteine, Rebirths, Skills, Relikte, Season-Stufen) und ruestet Titel aus, mit Rate-Limiter EquipTitle.
 
 ## Datei
-`src/server/services/AchievementService.luau` (289 Zeilen), Schicht: Server-Dienst. Zweck-Quelle: Lesung durch Subagent (14 von 73 Saetzen gegen den Code geprueft, siehe Beleg_Welle2_Stichproben).
+`src/server/services/AchievementService.luau` (289 Zeilen), Schicht: Server-Dienst. Zweck-Quelle: Lesung des Quelltexts (Stichproben in [[Beleg_Welle2_Stichproben]]).
 
 ## Abhaengigkeiten (require)
 - [[DataService]]

@@ -16,7 +16,7 @@ naechste_pruefung: 2027-02-22
 TL;DR: Drohnen-Fusion: Kopf definiert vier Drohnen-Stufen mit Kosten, Boni und Farben sowie die Station DroneFusionForgeStation; Logik ab Zeile 81 nicht gelesen.
 
 ## Datei
-`src/server/services/DroneFusionService.luau` (364 Zeilen), Schicht: Server-Dienst. Zweck-Quelle: Lesung durch Subagent (14 von 73 Saetzen gegen den Code geprueft, siehe Beleg_Welle2_Stichproben).
+`src/server/services/DroneFusionService.luau` (364 Zeilen), Schicht: Server-Dienst. Zweck-Quelle: Lesung des Quelltexts (Stichproben in [[Beleg_Welle2_Stichproben]]).
 
 ## Abhaengigkeiten (require)
 - [[PlayerDataService]]

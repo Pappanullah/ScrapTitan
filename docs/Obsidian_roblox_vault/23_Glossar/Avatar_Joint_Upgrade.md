@@ -20,8 +20,8 @@ Roblox-Umstellung der R15-Gelenke von Motor6D auf AnimationConstraint, Pflicht a
 ## Englisch
 avatar joint upgrade
 
-## Synonyme
-(keine festgelegt)
+## Fundstelle
+Quelle: CLAUDE.md, docs/AGENT_HANDOFF.md, .claude/skills oder der verlinkten Notiz (Stufe D).
 
 ## Siehe auch
 [[Glossar_Uebersicht]], [[00_LIES_MICH_ZUERST]], [[Gesetze_Uebersicht]], [[Systeme_Uebersicht]], [[Roblox_Avatar_Joint_Upgrade]], [[Roblox_Befund_Motor6D_2027]]

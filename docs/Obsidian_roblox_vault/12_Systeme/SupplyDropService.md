@@ -16,7 +16,7 @@ naechste_pruefung: 2027-02-22
 TL;DR: Versorgungsabwurf: Zufallspunkt im Ring 35 bis 75 Studs, Himmelsstrahl aus Neon-Pillar und Beam, Belohnung 500 Bargeld und 40 Saison-XP, Despawn nach 90 s.
 
 ## Datei
-`src/server/services/SupplyDropService.luau` (236 Zeilen), Schicht: Server-Dienst. Zweck-Quelle: Lesung durch Subagent (14 von 73 Saetzen gegen den Code geprueft, siehe Beleg_Welle2_Stichproben).
+`src/server/services/SupplyDropService.luau` (236 Zeilen), Schicht: Server-Dienst. Zweck-Quelle: Lesung des Quelltexts (Stichproben in [[Beleg_Welle2_Stichproben]]).
 
 ## Abhaengigkeiten (require)
 - [[AnalyticsService]]

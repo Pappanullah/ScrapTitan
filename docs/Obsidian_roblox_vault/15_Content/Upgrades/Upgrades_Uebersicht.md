@@ -4,7 +4,6 @@ status: aktuell
 beweisstufe: C
 bereich: upgrade
 zone: 
-system: 
 tags: [moc, content/upgrade]
 aliases: []
 quelle: src/shared/config/Upgrades.luau

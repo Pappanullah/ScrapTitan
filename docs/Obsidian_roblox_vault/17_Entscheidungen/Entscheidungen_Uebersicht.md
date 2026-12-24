@@ -3,7 +3,6 @@ type: moc
 status: aktuell
 beweisstufe: D
 bereich: werkzeuge
-system: 
 tags: [moc, entscheidung]
 aliases: []
 quelle: docs/qualitaet/ENTSCHEIDUNGEN.md
@@ -13,7 +12,7 @@ naechste_pruefung: 2027-02-22
 
 # Entscheidungen_Uebersicht
 
-TL;DR: Alle festgehaltenen Entscheidungen: 23 Standardantworten und 8 einzelne Entscheidungen des Nutzers oder aus der Arbeit.
+TL;DR: Alle festgehaltenen Entscheidungen: 23 Standardantworten und 9 einzelne Entscheidungen des Nutzers oder aus der Arbeit.
 
 - [[Entscheidungen_Standard]]
 - [[Entscheidung_Keine_Glyphen]]

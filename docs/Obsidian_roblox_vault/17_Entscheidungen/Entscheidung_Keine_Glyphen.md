@@ -3,7 +3,6 @@ type: entscheidung
 status: aktuell
 beweisstufe: D
 bereich: werkzeuge
-system: 
 tags: [entscheidung]
 aliases: []
 quelle: Memory feedback-keine-glyphen, CLAUDE.md Gesetz 8

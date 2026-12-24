@@ -13,7 +13,7 @@ naechste_pruefung: 2027-02-22
 
 # ParkourController
 
-TL;DR: Require Sounds to ensure SoundKey types stay aligned with shared config
+TL;DR: Client-Steuerung fuer Power-Slide und Dash (`isSliding`, `isDashing`) mit Funken-Effekt und Abkuehlzeit.
 
 ## Datei
 `src/client/controllers/ParkourController.luau` (241 Zeilen), Schicht: Client-Controller. Zweck-Quelle: Kopfkommentar der Datei.

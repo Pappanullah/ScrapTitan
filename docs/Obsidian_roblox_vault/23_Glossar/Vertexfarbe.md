@@ -20,8 +20,8 @@ Farbe je Eckpunkt eines Meshes; fuer Claude-Design-Modelle weiss, damit die Text
 ## Englisch
 vertex color
 
-## Synonyme
-(keine festgelegt)
+## Fundstelle
+Quelle: CLAUDE.md, docs/AGENT_HANDOFF.md, .claude/skills oder der verlinkten Notiz (Stufe D).
 
 ## Siehe auch
 [[Glossar_Uebersicht]], [[00_LIES_MICH_ZUERST]], [[Gesetze_Uebersicht]], [[Systeme_Uebersicht]], [[Vorfall_Vertexfarben_doppelt]], [[Rezept_Modell_Gratis_3D]]

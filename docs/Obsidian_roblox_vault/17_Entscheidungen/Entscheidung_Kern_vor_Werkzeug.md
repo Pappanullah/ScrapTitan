@@ -3,7 +3,6 @@ type: entscheidung
 status: aktuell
 beweisstufe: D
 bereich: werkzeuge
-system: 
 tags: [entscheidung]
 aliases: []
 quelle: Memory-Index (kern-vor-werkzeug), docs/PROMPT_KERNAUFTRAG.md

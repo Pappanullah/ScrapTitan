@@ -16,7 +16,7 @@ naechste_pruefung: 2027-02-22
 TL;DR: Verarbeitet die Remotes UnlockSkill und RespecSkills: prueft Skill-ID, Vorgaenger und Talentpunkte, speichert den Fortschritt und ruft einen Bonus-Socket-Callback.
 
 ## Datei
-`src/server/services/SkillTreeService.luau` (146 Zeilen), Schicht: Server-Dienst. Zweck-Quelle: Lesung durch Subagent (14 von 73 Saetzen gegen den Code geprueft, siehe Beleg_Welle2_Stichproben).
+`src/server/services/SkillTreeService.luau` (146 Zeilen), Schicht: Server-Dienst. Zweck-Quelle: Lesung des Quelltexts (Stichproben in [[Beleg_Welle2_Stichproben]]).
 
 ## Abhaengigkeiten (require)
 - [[DataService]]

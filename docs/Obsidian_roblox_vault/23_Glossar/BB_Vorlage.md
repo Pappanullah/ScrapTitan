@@ -20,8 +20,8 @@ Modellvorlage `ReplicatedStorage.Assets.BB_<Id>`, aus der Gegner und Bosse gebau
 ## Englisch
 BB template
 
-## Synonyme
-(keine festgelegt)
+## Fundstelle
+Quelle: CLAUDE.md, docs/AGENT_HANDOFF.md, .claude/skills oder der verlinkten Notiz (Stufe D).
 
 ## Siehe auch
 [[Glossar_Uebersicht]], [[00_LIES_MICH_ZUERST]], [[Gesetze_Uebersicht]], [[Systeme_Uebersicht]], [[Rezept_Modell_Gratis_3D]], [[AssetRegistry]]

@@ -3,7 +3,6 @@ type: entscheidung
 status: aktuell
 beweisstufe: D
 bereich: werkzeuge
-system: 
 tags: [entscheidung]
 aliases: []
 quelle: Auftragstext des Nutzers (HARD LIMITS), docs/PROMPT_KERNAUFTRAG.md

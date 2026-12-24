@@ -16,7 +16,7 @@ naechste_pruefung: 2027-02-22
 TL;DR: Erstellt und schaltet ein Neon-Hoverboard am Charakter (Weld an HumanoidRootPart, Trails, PointLight), Toggle mit Rate-Limiter ToggleHoverboard.
 
 ## Datei
-`src/server/services/HoverboardService.luau` (153 Zeilen), Schicht: Server-Dienst. Zweck-Quelle: Lesung durch Subagent (14 von 73 Saetzen gegen den Code geprueft, siehe Beleg_Welle2_Stichproben).
+`src/server/services/HoverboardService.luau` (153 Zeilen), Schicht: Server-Dienst. Zweck-Quelle: Lesung des Quelltexts (Stichproben in [[Beleg_Welle2_Stichproben]]).
 
 ## Abhaengigkeiten (require)
 - [[CarryService]]

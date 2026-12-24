@@ -3,7 +3,6 @@ type: fehler
 status: aktuell
 beweisstufe: B
 bereich: werkzeuge
-system: 
 tags: [fehler/vorfall]
 aliases: []
 quelle: Sitzung 24.12.2026, docs/AGENT_HANDOFF.md Abschnitt 6

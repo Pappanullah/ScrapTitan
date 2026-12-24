@@ -16,7 +16,7 @@ naechste_pruefung: 2027-02-22
 TL;DR: Verwaltet die Spieler-Sitzungen (Typ PlayerSession mit Bargeld, Rucksack, Upgrades, Dock-Index, Schilden, Combo) und laedt die Profile ueber DataService.
 
 ## Datei
-`src/server/services/PlayerDataService.luau` (640 Zeilen), Schicht: Server-Dienst. Zweck-Quelle: Lesung durch Subagent (14 von 73 Saetzen gegen den Code geprueft, siehe Beleg_Welle2_Stichproben).
+`src/server/services/PlayerDataService.luau` (640 Zeilen), Schicht: Server-Dienst. Zweck-Quelle: Lesung des Quelltexts (Stichproben in [[Beleg_Welle2_Stichproben]]).
 
 ## Abhaengigkeiten (require)
 - [[AnalyticsService]]

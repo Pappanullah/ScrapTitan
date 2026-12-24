@@ -14,10 +14,10 @@ naechste_pruefung: 2027-02-22
 
 TL;DR: Ein Vault, der in jeder neuen Sitzung in unter 5 Minuten auf Stand bringt. Neue, von Hand gepflegte Ordner 10 bis 23. Die alten Ordner 01 bis 07 bleiben als Rohdaten, bis ihr Ersatz fertig ist. Jede Aussage traegt eine Beweisstufe. Bei Widerspruch gewinnt der Code.
 
-## 1. Bestand (Stufe D, gezaehlt am 24.12.2026)
+## 1. Bestand bei Planungsbeginn (Stufe D, gezaehlt am 24.12.2026 vor Welle 1; aktuelle Zahlen: [[Gehirn_Uebersicht]] und `docs/ZAHLEN.md`)
 - 242 Notizen, 2563 Links, 0 tote Links, 3 Waisen. Technisch sauber, inhaltlich alt (Overhaul 64).
 - Code hat 86 Services (Vault 60), 39 Config-Dateien in `src/shared/config` (Vault 26), 94 Remote-Namen (Vault 98 Notizen, 18 davon ohne Remote im Code, mind. 14 Remotes ohne Notiz).
-- Es fehlen: Gesetze, Entscheidungen, Fehler, Content, Roblox-Wissen, Rezepte, Beweisstufen, Einstieg.
+- Damals fehlten: Gesetze, Entscheidungen, Fehler, Content, Roblox-Wissen, Rezepte, Beweisstufen, Einstieg. Alles ist inzwischen gebaut (Wellen 1 bis 9, siehe [[Zeitleiste_Vault]]); die Beweisstufen A bis E erklaert [[Beweisstufe]].
 - Der Generator `tools/generate_obsidian_vault.ps1` loescht Notizen und wird nie mehr ausgefuehrt. `08_Generiert` bleibt unberuehrt.
 
 ## 2. Ordnerplan (aendert gegenueber dem Auftrag: eine Karten-Ebene und Belege/Glossar/Journal bekommen eigene Ordner)
@@ -31,8 +31,8 @@ TL;DR: Ein Vault, der in jeder neuen Sitzung in unter 5 Minuten auf Stand bringt
 | `13_Remotes` | Schnittstellen mit Validierung und Rate-Limit |
 | `14_Konfig` | Konfig-Atlas: Zahl, Datei, Zeile, Einheit, Wirkung |
 | `15_Content` | Zonen, Gegner, Bosse, Titanen, Waffen, Gear, Haustiere, Quests mit Bases-Tabellen |
-| `16_Entscheidungen` | ADR und Anti-Wissen (bewusst Verworfenes) |
-| `17_Fehler` | Fehler-Museum und Not-Aus-Rezepte |
+| `16_Fehler` | Fehler-Museum (im Plan zuerst als `17_Fehler` gefuehrt, gebaut als `16_Fehler`) |
+| `17_Entscheidungen` | Standardantworten und Entscheidungen (im Plan zuerst als `16_Entscheidungen`, gebaut als `17_Entscheidungen`) |
 | `18_Roblox` | Engine-Wissen, Neuheiten-Radar, Luau-Muster, Mobile, Monetarisierung |
 | `19_Rezepte` | Schritt-fuer-Schritt-Anleitungen mit Skill-Verweis |
 | `20_Karten` | MOCs und Canvas-Karten |
@@ -43,7 +43,7 @@ TL;DR: Ein Vault, der in jeder neuen Sitzung in unter 5 Minuten auf Stand bringt
 | `01` bis `07`, `08_Generiert`, `99_Archiv` | Bestand, wird nicht erweitert; Ersatz erst, dann Verschieben nach `_archiv\<Datum>\vault_ersetzt\` mit INHALT.md |
 
 ## 3. Properties (Pflicht je Notiz)
-`type`, `status` (aktuell, entwurf, veraltet), `beweisstufe` (A bis E, sonst `unbekannt`), `bereich`, `quelle` (Datei:Zeile oder URL), `geprueft_am`, `naechste_pruefung` (60 Tage), `tags`, `aliases`.
+`type`, `status` (aktuell, entwurf, veraltet), `beweisstufe` (A bis E, sonst `unbekannt`), `bereich`, `quelle` (Datei:Zeile oder URL), `geprueft_am`, `naechste_pruefung` (60 Tage; Roblox-Wissen und Befunde mit Frist frueher, der Grund steht dann in der Notiz), `tags`, `aliases`.
 Je nach Typ zusaetzlich: `system`, `zone`, `richtung` (Remote), `datum` und `wer` (Entscheidung), `gesetz` (Fehler), `abgerufen_am` (Roblox-Wissen).
 `type` ist einer von: gesetz, system, remote, konfig, content, entscheidung, fehler, roblox, rezept, beleg, sitzung, glossar, moc, regel.
 
@@ -58,7 +58,7 @@ Je nach Typ zusaetzlich: `system`, `zone`, `richtung` (Remote), `datum` und `wer
 - Keine Schluessel, keine Passwoerter, keine `.env`, nie `docs/roblox_backup_codes.txt`.
 
 ## 5. Tag-Taxonomie (klein halten)
-`#gesetz`, `#system/server`, `#system/client`, `#system/shared`, `#remote`, `#konfig`, `#content/<art>`, `#adr`, `#fehler`, `#roblox/<thema>`, `#rezept`, `#beleg`, `#moc`. Bereich steht in der Property `bereich`, nicht als Tag.
+`#einstieg`, `#dashboard`, `#gehirn`, `#regeln`, `#plan`, `#glossar`, `#journal`, `#gesetz`, `#system/server`, `#system/client`, `#system/shared`, `#remote`, `#konfig`, `#content/<art>`, `#adr`, `#fehler`, `#roblox/<thema>`, `#rezept`, `#beleg`, `#moc`. Bereich steht in der Property `bereich`, nicht als Tag.
 
 ## 6. Wellen (je Welle ein Commit, Gate gruen)
 1. Gesetze und Fallstricke (11) und Einstieg. 2. Systeme und Remotes (12, 13) gegen den Code. 3. Konfig-Atlas (14). 4. Content-Datenbank (15). 5. Fehler-Museum und Entscheidungen (16, 17). 6. Roblox-Wissen mit Quellen (18, Radar aus `get_best_practices`). 7. Rezepte und Glossar (19, 23). 8. Canvas-Karten (20). 9. MOCs, Dashboard-Bases, Vernetzung.
@@ -78,9 +78,10 @@ Weggelassen fuer jetzt: Graph-Farbgruppen per Plugin (Kernfunktion reicht, Anlei
 ## 9. Abnahme (Phase 4 und 5)
 Pruefskript 0 Waisen und 0 tote Links; 20 Blindfragen, mindestens 18 richtig, jede gegen den Code geprueft; Release-Gate gruen; drei frische Pruefer (NEULING, PROFI, NOERGLER) mit je mindestens 5 Beschwerden, abgearbeitet.
 
-## 10. Offene Ja/Nein-Punkte (nichts davon ist ohne Dein Ja umgesetzt)
+## 10. Ja/Nein-Punkte (Stand nach Welle 9)
 - A: `.obsidian/workspace.json` aus Git nehmen (Eintrag in `.gitignore`, Datei bleibt lokal).
 - B: Pruefskript in `tools/vault/` und Warnung im Release-Gate.
-- C: Verschieben der ersetzten Alt-Notizen 01 bis 04 nach `_archiv` (nicht loeschen).
+- C: ERLEDIGT mit Ja des Nutzers: Alt-Notizen 01 bis 04 liegen unter `_archiv/2026-12-24/` ([[Entscheidung_Alte_Notizen_archivieren]]).
+- A und B: weiter offen, nicht umgesetzt.
 
 Siehe auch: [[00_Dashboard]], [[Systemkarte]], [[06_Overhaul_Log]], [[07_O76_Stand]], [[Figma_Design_System]]

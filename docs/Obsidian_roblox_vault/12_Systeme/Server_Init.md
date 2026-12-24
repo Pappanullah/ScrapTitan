@@ -16,7 +16,7 @@ naechste_pruefung: 2027-02-22
 TL;DR: Server-Startskript: laedt Konfigs, Remotes und bindet die Server-Services aus dem Ordner services ein (gelesen: Zeilen 1-80).
 
 ## Datei
-`src/server/init.server.luau` (221 Zeilen), Schicht: Server-Start. Zweck-Quelle: Lesung durch Subagent (14 von 73 Saetzen gegen den Code geprueft, siehe Beleg_Welle2_Stichproben).
+`src/server/init.server.luau` (221 Zeilen), Schicht: Server-Start. Zweck-Quelle: Lesung des Quelltexts (Stichproben in [[Beleg_Welle2_Stichproben]]).
 
 ## Abhaengigkeiten (require)
 - [[AchievementService]]

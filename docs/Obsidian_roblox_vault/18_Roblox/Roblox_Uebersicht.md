@@ -30,9 +30,9 @@ Quelle: das Roblox-Werkzeug `get_best_practices` (Stand 2026-12-15) und die verl
 | [[Roblox_Paid_Random_Items]] | Hoch | Hoch (Recht und Reichweite): vor der Veroeffentlichung jedes bezahlte Zufallsprodukt gegen diese Liste abhaken. |
 | [[Roblox_Procedural_Models]] | Niedrig | Niedrig. |
 | [[Roblox_SLIM]] | Niedrig | Niedrig bis mittel (Leistung am Handy), Beta, nur durch den Nutzer aktivierbar. |
-| [[Roblox_User_IDs_in_Keys]] | Mittel | Mittel (Recht). Das Muster `Player_{UserId}` passt schon; offen ist die Registrierung im Creator Hub und das Mitgeben der UserIds. Beta, evtl. nicht aktiv. |
+| [[Roblox_User_IDs_in_Keys]] | Mittel | Mittel (Recht). Der Schluessel `"Player_" .. tostring(player.UserId)` (`DataService.luau:371`) hat bereits festen Praefix plus UserId (Stufe D); offen ist die Registrierung im Creator Hub und das Mitgeben der UserIds. Beta, evtl. nicht aktiv. |
 | [[Roblox_Character_Controller_Library]] | Niedrig | Niedrig: es gibt keine Abschaltung; ein Wechsel waere ein grosser Eingriff in Sprint, Hoverboard, Rutschen. |
-| [[Roblox_PreferredInput]] | Niedrig | Erledigt. |
+| [[Roblox_PreferredInput]] | Niedrig | Umgesetzt: `PreferredInput` steht in 10 Dateien, `TouchEnabled` in keiner (Stufe D). |
 | [[Roblox_Party_API]] | Niedrig | Niedrig: waere fuer Koop (`CoopExtractionService`) ein Zusatz. |
 | [[Roblox_Audio_API]] | Niedrig | Niedrig: `Sound` bleibt gueltig; Umstieg nur bei neuem Audio-Bedarf. |
 
@@ -40,6 +40,9 @@ Quelle: das Roblox-Werkzeug `get_best_practices` (Stand 2026-12-15) und die verl
 - [[Roblox_Befund_Motor6D_2027]]: Rutsch-Pose und Emotes schreiben Motor6D-`C0`.
 - `Player.Presence` wird nicht benutzt ([[Roblox_Player_Presence]]).
 - Einstellungen im Studio-Edit-Modus gemessen (Stufe B): `StreamingEnabled` true, `CharacterAutoLoads` true, `AuthorityMode` Automatic.
+
+## Pruefrhythmus
+Diese Notiz hat `naechste_pruefung` 2027-01-15 (30 Tage): Roblox aendert sich schnell, `get_best_practices` stammt vom 2026-12-15.
 
 ## Grenzen
 - Beta-Funktionen (Orthographic Camera, SLIM, User-ID-Schluessel) sind eventuell in diesem Place nicht aktiv.

@@ -16,7 +16,7 @@ naechste_pruefung: 2027-02-22
 TL;DR: Kopf laedt TitanVisuals, Coop- und Mutations-Config und definiert vier Titan-Mutatoren (HOCHDRUCK, GEPANZERT, UEBERLADEN, GOLDRAUSCH) mit Geld- und Glueck-Boni; Rest ab Zeile 81 nicht gelesen.
 
 ## Datei
-`src/server/services/TitanSpawnerService.luau` (2004 Zeilen), Schicht: Server-Dienst. Zweck-Quelle: Lesung durch Subagent (14 von 73 Saetzen gegen den Code geprueft, siehe Beleg_Welle2_Stichproben).
+`src/server/services/TitanSpawnerService.luau` (2004 Zeilen), Schicht: Server-Dienst. Zweck-Quelle: Lesung des Quelltexts (Stichproben in [[Beleg_Welle2_Stichproben]]).
 
 ## Abhaengigkeiten (require)
 - [[CarryService]]

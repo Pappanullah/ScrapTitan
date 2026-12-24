@@ -16,7 +16,7 @@ naechste_pruefung: 2027-02-22
 TL;DR: Verwaltet Aufgaben mit Fortschritt (recordProgress), prueft das Ziel bei ClaimQuest und zahlt die Cash-Belohnung aus, mit Rate-Limiter; die Rotation liegt in QuestRotation.
 
 ## Datei
-`src/server/services/QuestService.luau` (99 Zeilen), Schicht: Server-Dienst. Zweck-Quelle: Lesung durch Subagent (14 von 73 Saetzen gegen den Code geprueft, siehe Beleg_Welle2_Stichproben).
+`src/server/services/QuestService.luau` (99 Zeilen), Schicht: Server-Dienst. Zweck-Quelle: Lesung des Quelltexts (Stichproben in [[Beleg_Welle2_Stichproben]]).
 
 ## Abhaengigkeiten (require)
 - [[AnalyticsService]]

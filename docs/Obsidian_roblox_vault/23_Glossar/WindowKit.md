@@ -20,8 +20,8 @@ Baukasten fuer Fenster (Rahmen, Kopf, Schliessen-Knopf) in `src/client/ui/hud/`.
 ## Englisch
 window kit
 
-## Synonyme
-(keine festgelegt)
+## Fundstelle
+Quelle: CLAUDE.md, docs/AGENT_HANDOFF.md, .claude/skills oder der verlinkten Notiz (Stufe D).
 
 ## Siehe auch
 [[Glossar_Uebersicht]], [[00_LIES_MICH_ZUERST]], [[Gesetze_Uebersicht]], [[Systeme_Uebersicht]], [[Rezept_Fenster_Bauen]]

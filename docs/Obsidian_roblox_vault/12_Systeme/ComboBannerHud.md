@@ -16,7 +16,7 @@ naechste_pruefung: 2027-02-22
 TL;DR: Combo-Banner: zeigt je nach Combo-Stufe Texte von DOPPEL-BEUTE bis UNAUFHALTBAR! in einer Pill ueber dem HUD, farbig, rund 2 Sekunden.
 
 ## Datei
-`src/client/ui/ComboBannerHud.luau` (134 Zeilen), Schicht: Client-UI-Modul. Zweck-Quelle: Lesung durch Subagent (14 von 73 Saetzen gegen den Code geprueft, siehe Beleg_Welle2_Stichproben).
+`src/client/ui/ComboBannerHud.luau` (134 Zeilen), Schicht: Client-UI-Modul. Zweck-Quelle: Lesung des Quelltexts (Stichproben in [[Beleg_Welle2_Stichproben]]).
 
 ## Abhaengigkeiten (require)
 - [[UiTheme]]

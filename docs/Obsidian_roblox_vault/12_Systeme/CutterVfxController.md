@@ -16,7 +16,7 @@ naechste_pruefung: 2027-02-22
 TL;DR: Schneid-VFX: baut bei einem Schnitt Schneidstrahl, Funken und PointLight am Trefferpunkt; ist mit FeatureFlags.NEW_CUT abgeschaltet, dann uebernimmt CutFeelController.
 
 ## Datei
-`src/client/controllers/CutterVfxController.luau` (237 Zeilen), Schicht: Client-Controller. Zweck-Quelle: Lesung durch Subagent (14 von 73 Saetzen gegen den Code geprueft, siehe Beleg_Welle2_Stichproben).
+`src/client/controllers/CutterVfxController.luau` (237 Zeilen), Schicht: Client-Controller. Zweck-Quelle: Lesung des Quelltexts (Stichproben in [[Beleg_Welle2_Stichproben]]).
 
 ## Abhaengigkeiten (require)
 - [[FeedbackController]]

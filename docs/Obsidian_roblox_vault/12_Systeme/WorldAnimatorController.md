@@ -16,7 +16,7 @@ naechste_pruefung: 2027-02-22
 TL;DR: Client-Animation von Welt-Objekten per Tags (Turbinen-Ring, Magma, Abyssal-Kristall, Warnbeacon, Kanonen-Fall) in einer Heartbeat-Schleife, mit Low-VFX-Modus.
 
 ## Datei
-`src/client/controllers/WorldAnimatorController.luau` (247 Zeilen), Schicht: Client-Controller. Zweck-Quelle: Lesung durch Subagent (14 von 73 Saetzen gegen den Code geprueft, siehe Beleg_Welle2_Stichproben).
+`src/client/controllers/WorldAnimatorController.luau` (247 Zeilen), Schicht: Client-Controller. Zweck-Quelle: Lesung des Quelltexts (Stichproben in [[Beleg_Welle2_Stichproben]]).
 
 ## Genutzt von
 - [[Client_Init]]

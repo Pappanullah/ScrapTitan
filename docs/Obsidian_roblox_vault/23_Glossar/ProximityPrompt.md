@@ -20,8 +20,8 @@ Roblox-Objekt, das bei Naehe eine Taste anbietet; im Projekt immer mit SecurityA
 ## Englisch
 proximity prompt
 
-## Synonyme
-(keine festgelegt)
+## Fundstelle
+Quelle: CLAUDE.md, docs/AGENT_HANDOFF.md, .claude/skills oder der verlinkten Notiz (Stufe D).
 
 ## Siehe auch
 [[Glossar_Uebersicht]], [[00_LIES_MICH_ZUERST]], [[Gesetze_Uebersicht]], [[Systeme_Uebersicht]], [[Rezept_ProximityPrompt_Absichern]], [[Gesetz_07_Laufzeit_und_Sicherheit]]

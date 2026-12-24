@@ -20,8 +20,8 @@ Der Obsidian-Ordner `docs/Obsidian_roblox_vault`, das zweite Gehirn des Projekts
 ## Englisch
 vault
 
-## Synonyme
-(keine festgelegt)
+## Fundstelle
+Quelle: CLAUDE.md, docs/AGENT_HANDOFF.md, .claude/skills oder der verlinkten Notiz (Stufe D).
 
 ## Siehe auch
 [[Glossar_Uebersicht]], [[00_LIES_MICH_ZUERST]], [[Gesetze_Uebersicht]], [[Systeme_Uebersicht]], [[00_Dashboard]]

@@ -16,7 +16,7 @@ naechste_pruefung: 2027-02-22
 TL;DR: Extraktions-Pods in vier Zonen (Rost-Schlucht, Glut-Giesserei, Reaktor, Titan-Friedhof) mit Cash-Risiko, Interaktion mit Rate-Limiter und Trove-Aufraeumen; KO-Verlust aus EconomyConfig.
 
 ## Datei
-`src/server/services/ExtractionRiskService.luau` (675 Zeilen), Schicht: Server-Dienst. Zweck-Quelle: Lesung durch Subagent (14 von 73 Saetzen gegen den Code geprueft, siehe Beleg_Welle2_Stichproben).
+`src/server/services/ExtractionRiskService.luau` (675 Zeilen), Schicht: Server-Dienst. Zweck-Quelle: Lesung des Quelltexts (Stichproben in [[Beleg_Welle2_Stichproben]]).
 
 ## Abhaengigkeiten (require)
 - [[ContextOfferService]]

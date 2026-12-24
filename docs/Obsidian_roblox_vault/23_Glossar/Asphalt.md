@@ -20,8 +20,8 @@ Werkzeug und Konfig fuer Asset-Ids; `rbxassetid://` darf nur in `AsphaltPbrAsset
 ## Englisch
 Asphalt
 
-## Synonyme
-(keine festgelegt)
+## Fundstelle
+Quelle: CLAUDE.md, docs/AGENT_HANDOFF.md, .claude/skills oder der verlinkten Notiz (Stufe D).
 
 ## Siehe auch
 [[Glossar_Uebersicht]], [[00_LIES_MICH_ZUERST]], [[Gesetze_Uebersicht]], [[Systeme_Uebersicht]], [[Gesetz_02_Asphalt_Whitelist]], [[Rezept_Asset_Sync]]

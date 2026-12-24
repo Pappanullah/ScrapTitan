@@ -27,11 +27,11 @@ $env:Path = "C:\Program Files\Git\cmd;$env:USERPROFILE\.aftman\bin;$env:USERPROF
 Windows-Standardshell hat die Operatoren nicht. Schluessel in Logs oder Commits sind verloren (Stufe D).
 
 ## Pruefbefehl
-- **Kein Test.** Auto-Modus der Desktop-App blockt `Read(**/.env*)`, `Bash(*ASPHALT_API_KEY*)`, `Bash(*RBXCLOUD_API_KEY*)` (Stufe B, 24.12.2026 sichtbar in den Regeln der Sitzung).
+- **Kein Test.** Auto-Modus der Desktop-App blockt `Read(**/.env*)`, `Bash(*ASPHALT_API_KEY*)`, `Bash(*RBXCLOUD_API_KEY*)` (Stufe D: Regelanzeige der Sitzung vom 24.12.2026, nicht per Test belegt).
 - In der Git-Bash dieser Sitzung gelten `&&` und `||` technisch, die Regel betrifft Befehle fuer den Nutzer in PowerShell.
 
 ## Fundstellen im Code
-- `tools/sync_all.ps1` setzt den PATH selbst und liest den Asphalt-Schluessel aus der Benutzer-Umgebung
+- `tools/sync_all.ps1` setzt den PATH selbst, liest den Asphalt-Schluessel aus der Benutzer-Umgebung (Zeile 8) und setzt ihn nur fuer den eigenen Prozess und dessen Kindprozess `asphalt` (Zeile 10); der Wert wird nicht ausgegeben (Stufe D, Datei gelesen, Wert nicht angesehen)
 - `tools/release_gate.ps1`
 
 ## Bekannte Verstoesse und Luecken

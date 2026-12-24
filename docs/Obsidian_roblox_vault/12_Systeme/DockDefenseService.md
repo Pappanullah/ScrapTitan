@@ -16,7 +16,7 @@ naechste_pruefung: 2027-02-22
 TL;DR: Baut pro Spieler ein Dock-Verteidigungs-Rig (Turret, Stolperlaser, Vault-Ringe) im Arena-Ordner auf und begrenzt den Kauf per Limiter.
 
 ## Datei
-`src/server/services/DockDefenseService.luau` (347 Zeilen), Schicht: Server-Dienst. Zweck-Quelle: Lesung durch Subagent (14 von 73 Saetzen gegen den Code geprueft, siehe Beleg_Welle2_Stichproben).
+`src/server/services/DockDefenseService.luau` (347 Zeilen), Schicht: Server-Dienst. Zweck-Quelle: Lesung des Quelltexts (Stichproben in [[Beleg_Welle2_Stichproben]]).
 
 ## Abhaengigkeiten (require)
 - [[AnalyticsService]]

@@ -3,7 +3,6 @@ type: fehler
 status: aktuell
 beweisstufe: D
 bereich: werkzeuge
-system: 
 tags: [fehler/vorfall]
 aliases: []
 quelle: Beleg_Welle2_Stichproben

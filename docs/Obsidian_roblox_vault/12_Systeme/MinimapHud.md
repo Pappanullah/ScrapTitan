@@ -16,7 +16,7 @@ naechste_pruefung: 2027-02-22
 TL;DR: Mini-Radar 132 px: zeigt Titan- und Dock-Punkte auf einer Karte mit 260 Studs Radius, Aktualisierung alle 0,1 s.
 
 ## Datei
-`src/client/ui/MinimapHud.luau` (324 Zeilen), Schicht: Client-UI-Modul. Zweck-Quelle: Lesung durch Subagent (14 von 73 Saetzen gegen den Code geprueft, siehe Beleg_Welle2_Stichproben).
+`src/client/ui/MinimapHud.luau` (324 Zeilen), Schicht: Client-UI-Modul. Zweck-Quelle: Lesung des Quelltexts (Stichproben in [[Beleg_Welle2_Stichproben]]).
 
 ## Abhaengigkeiten (require)
 - [[UiTheme]]

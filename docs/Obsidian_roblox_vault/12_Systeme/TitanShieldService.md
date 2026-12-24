@@ -16,7 +16,7 @@ naechste_pruefung: 2027-02-22
 TL;DR: Verwaltet drei Schild-Pylonen (Radius 44, je 120 HP) um den Titan, Schild-Break fuer 6 s, Belohnungen fuer Cash und XP bei Zerstoerung.
 
 ## Datei
-`src/server/services/TitanShieldService.luau` (540 Zeilen), Schicht: Server-Dienst. Zweck-Quelle: Lesung durch Subagent (14 von 73 Saetzen gegen den Code geprueft, siehe Beleg_Welle2_Stichproben).
+`src/server/services/TitanShieldService.luau` (540 Zeilen), Schicht: Server-Dienst. Zweck-Quelle: Lesung des Quelltexts (Stichproben in [[Beleg_Welle2_Stichproben]]).
 
 ## Abhaengigkeiten (require)
 - [[PlayerDataService]]

@@ -16,7 +16,7 @@ naechste_pruefung: 2027-02-22
 TL;DR: Index-Fenster (Sammelbuch) mit Eintraegen fuer Mutationen (Normal bis Abyssal) und Titan-Kerne MK-I bis MK-IV, gebaut ueber das IndexWindow im hud-Ordner.
 
 ## Datei
-`src/client/ui/IndexModal.luau` (175 Zeilen), Schicht: Client-UI-Modul. Zweck-Quelle: Lesung durch Subagent (14 von 73 Saetzen gegen den Code geprueft, siehe Beleg_Welle2_Stichproben).
+`src/client/ui/IndexModal.luau` (175 Zeilen), Schicht: Client-UI-Modul. Zweck-Quelle: Lesung des Quelltexts (Stichproben in [[Beleg_Welle2_Stichproben]]).
 
 ## Abhaengigkeiten (require)
 - [[UiTheme]]

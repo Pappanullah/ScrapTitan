@@ -4,7 +4,6 @@ status: aktuell
 beweisstufe: C
 bereich: erfolg
 zone: 
-system: 
 tags: [moc, content/erfolg]
 aliases: []
 quelle: src/shared/config/AchievementConfig.luau

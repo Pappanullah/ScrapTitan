@@ -4,7 +4,6 @@ status: aktuell
 beweisstufe: C
 bereich: ausruestung
 zone: 
-system: 
 tags: [moc, content/ausruestung]
 aliases: []
 quelle: src/shared/config/GearConfig.luau

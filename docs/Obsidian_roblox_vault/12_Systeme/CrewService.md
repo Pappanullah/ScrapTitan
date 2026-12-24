@@ -16,7 +16,7 @@ naechste_pruefung: 2027-02-22
 TL;DR: Verwaltet Crews (max. 3 Mitglieder) mit Rate-Limiter, zeigt ein CREW-Badge ueber dem Kopf und liefert einen Squad-Synergie-Multiplikator.
 
 ## Datei
-`src/server/services/CrewService.luau` (280 Zeilen), Schicht: Server-Dienst. Zweck-Quelle: Lesung durch Subagent (14 von 73 Saetzen gegen den Code geprueft, siehe Beleg_Welle2_Stichproben).
+`src/server/services/CrewService.luau` (280 Zeilen), Schicht: Server-Dienst. Zweck-Quelle: Lesung des Quelltexts (Stichproben in [[Beleg_Welle2_Stichproben]]).
 
 ## Abhaengigkeiten (require)
 - [[PlayerDataService]]

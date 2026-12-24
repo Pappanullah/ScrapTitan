@@ -20,8 +20,8 @@ Spielgebiet der Welt; `WorldConfig` kennt zehn Zonen.
 ## Englisch
 zone
 
-## Synonyme
-(keine festgelegt)
+## Fundstelle
+Quelle: CLAUDE.md, docs/AGENT_HANDOFF.md, .claude/skills oder der verlinkten Notiz (Stufe D).
 
 ## Siehe auch
 [[Glossar_Uebersicht]], [[00_LIES_MICH_ZUERST]], [[Gesetze_Uebersicht]], [[Systeme_Uebersicht]], [[Zonen_Uebersicht]], [[Vorfall_Zwei_Zonenlisten]]

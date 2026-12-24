@@ -4,7 +4,6 @@ status: aktuell
 beweisstufe: C
 bereich: gegner
 zone: 
-system: 
 tags: [moc, content/gegner]
 aliases: []
 quelle: src/shared/config/EnemyConfig.luau

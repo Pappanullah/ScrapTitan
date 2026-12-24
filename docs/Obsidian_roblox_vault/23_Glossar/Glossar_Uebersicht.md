@@ -12,7 +12,7 @@ naechste_pruefung: 2027-02-22
 
 # Glossar_Uebersicht
 
-TL;DR: 37 Begriffe aus dem Projekt, je einer pro Notiz, mit englischem Gegenstueck.
+TL;DR: 43 Begriffe aus dem Projekt, je einer pro Notiz, mit englischem Gegenstueck.
 
 | Begriff | Englisch |
 |---|---|
@@ -53,6 +53,12 @@ TL;DR: 37 Begriffe aus dem Projekt, je einer pro Notiz, mit englischem Gegenstue
 | [[Welle]] | wave |
 | [[Avatar_Joint_Upgrade]] | avatar joint upgrade |
 | [[Player_Presence]] | player presence |
+| [[Skill]] | skill |
+| [[Subagent]] | subagent |
+| [[Studio]] | Roblox Studio |
+| [[Canvas]] | canvas |
+| [[Schweregrad]] | severity |
+| [[ActiveTitan]] | active titan |
 
 ## Siehe auch
 [[Rezepte_Uebersicht]], [[Fallstricke]], [[Gesetze_Uebersicht]], [[00_LIES_MICH_ZUERST]], [[00_Dashboard]], [[Systeme_Uebersicht]]

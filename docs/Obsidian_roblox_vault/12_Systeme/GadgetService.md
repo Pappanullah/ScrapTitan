@@ -16,7 +16,7 @@ naechste_pruefung: 2027-02-22
 TL;DR: Gadgets: Kauf- und Nutzungs-Remotes mit Limitern und Cooldowns je Spieler; Greifhaken per Raycast und Impuls sowie ein EMP-Gadget (nur Signatur gesehen).
 
 ## Datei
-`src/server/services/GadgetService.luau` (387 Zeilen), Schicht: Server-Dienst. Zweck-Quelle: Lesung durch Subagent (14 von 73 Saetzen gegen den Code geprueft, siehe Beleg_Welle2_Stichproben).
+`src/server/services/GadgetService.luau` (387 Zeilen), Schicht: Server-Dienst. Zweck-Quelle: Lesung des Quelltexts (Stichproben in [[Beleg_Welle2_Stichproben]]).
 
 ## Abhaengigkeiten (require)
 - [[AnalyticsService]]

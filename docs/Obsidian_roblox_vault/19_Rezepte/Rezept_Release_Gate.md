@@ -21,7 +21,7 @@ Vor jedem Commit und vor jedem Bericht, dass etwas fertig ist.
 Git Bash oder PowerShell 5.1; Rokit/Aftman-Werkzeuge im Pfad (`$HOME/.rokit/bin`, `$HOME/.aftman/bin`). In PowerShell nie `&&` oder `||` (Gesetz 11).
 
 ## Schritte
-1. Pfad setzen: `export PATH="$HOME/.rokit/bin:$HOME/.aftman/bin:$PATH"`.
+1. Pfad setzen. In der Git Bash: `export PATH="$HOME/.rokit/bin:$HOME/.aftman/bin:$PATH"`. In Windows PowerShell 5.1: `$env:Path = "C:\Program Files\Git\cmd;$env:USERPROFILE\.aftman\bin;$env:USERPROFILE\.rokit\bin;$env:USERPROFILE\.cargo\bin;$env:Path"` (Gesetz 11).
 2. `stylua src/ tests/`, dann `selene src/`, dann `lune run tests/run_all.luau` und nur `FAIL` und `Summary` ansehen.
 3. Meldet Pruefung 27, `docs/ZAHLEN.md` sei veraltet: `lune run tools/docs_zahlen_schreiben.luau` ausfuehren, dann die Pruefungen wiederholen. `docs/ZAHLEN.md` nie von Hand aendern.
 4. Gesamt-Gate: `powershell -NoProfile -ExecutionPolicy Bypass -File tools/release_gate.ps1`. Dauer rund 11 Sekunden, Ziel ist `[GATE PASSED]`.

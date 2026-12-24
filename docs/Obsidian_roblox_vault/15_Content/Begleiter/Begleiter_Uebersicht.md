@@ -4,7 +4,6 @@ status: aktuell
 beweisstufe: C
 bereich: begleiter
 zone: 
-system: 
 tags: [moc, content/begleiter]
 aliases: []
 quelle: src/shared/config/PetConfig.luau

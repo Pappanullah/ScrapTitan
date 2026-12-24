@@ -16,7 +16,7 @@ naechste_pruefung: 2027-02-22
 TL;DR: Animiert das Titan-Rig per Teil-Cache (Kopf, Torso, Kanonen, Beine, Fangarme, Augen) mit Drop-Settle-Verzoegerung 1.15 s (nur Kopf gelesen).
 
 ## Datei
-`src/client/controllers/TitanRigAnimator.luau` (2308 Zeilen), Schicht: Client-Controller. Zweck-Quelle: Lesung durch Subagent (14 von 73 Saetzen gegen den Code geprueft, siehe Beleg_Welle2_Stichproben).
+`src/client/controllers/TitanRigAnimator.luau` (2308 Zeilen), Schicht: Client-Controller. Zweck-Quelle: Lesung des Quelltexts (Stichproben in [[Beleg_Welle2_Stichproben]]).
 
 ## Abhaengigkeiten (require)
 - [[AudioEngineController]]

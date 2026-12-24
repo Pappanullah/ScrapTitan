@@ -3,7 +3,6 @@ type: entscheidung
 status: aktuell
 beweisstufe: D
 bereich: werkzeuge
-system: 
 tags: [entscheidung]
 aliases: []
 quelle: docs/qualitaet/ENTSCHEIDUNGEN.md
@@ -39,7 +38,7 @@ TL;DR: 23 Standardantworten, damit nicht bei jeder Kleinigkeit gefragt wird. Fra
 | Fremde Figuren | nie; erkannte Aehnlichkeit mit einer fremden Figur oder einem Logo ist ein Fehler, Modell zurueck | Recht |
 | Gamepass-Preise | Vorschlag aus Monetization.luau (49 bis 499 Robux), nichts unter 25, nichts ueber 999 | faire Kinder-Preise |
 | Zufallsprodukte | nur mit angezeigten Wahrscheinlichkeiten und PolicyService-Pruefung | Roblox-Regeln |
-| Qualitaet "fertig" | erst ab Beweisstufe B; Handy-Aussagen ohne Geraet hoechstens C | Beweisregeln |
+| Qualitaet "fertig" | erst ab Beweisstufe B; Handy-Aussagen ohne Geraet hoechstens C | Beweisregeln, siehe [[Beweisstufe]] |
 
 ## Bei Zweifel (Reihenfolge)
 1. Steht es hier? Dann so. 2. Steht es in `docs/FRONTPAGE_DESIGN_BIBLE.md`? Dann so. 3. Sonst die hellere, buntere, einfachere Variante waehlen und weiterarbeiten.

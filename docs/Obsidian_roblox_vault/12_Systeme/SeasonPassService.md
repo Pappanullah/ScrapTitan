@@ -16,7 +16,7 @@ naechste_pruefung: 2027-02-22
 TL;DR: Saisonpass: Remote ClaimPassTier, nur mit Feature-Flag SEASON_PASS, mit Limiter und Validierung; vergibt je Stufe Bargeld, Skillpunkte oder den Saison-Titan-Kern.
 
 ## Datei
-`src/server/services/SeasonPassService.luau` (103 Zeilen), Schicht: Server-Dienst. Zweck-Quelle: Lesung durch Subagent (14 von 73 Saetzen gegen den Code geprueft, siehe Beleg_Welle2_Stichproben).
+`src/server/services/SeasonPassService.luau` (103 Zeilen), Schicht: Server-Dienst. Zweck-Quelle: Lesung des Quelltexts (Stichproben in [[Beleg_Welle2_Stichproben]]).
 
 ## Abhaengigkeiten (require)
 - [[AnalyticsService]]

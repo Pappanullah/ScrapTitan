@@ -20,8 +20,8 @@ Bauabschnitt des Vaults; je Welle ein Commit, Gate gruen und eine Beleg-Notiz mi
 ## Englisch
 wave
 
-## Synonyme
-(keine festgelegt)
+## Fundstelle
+Quelle: CLAUDE.md, docs/AGENT_HANDOFF.md, .claude/skills oder der verlinkten Notiz (Stufe D).
 
 ## Siehe auch
 [[Glossar_Uebersicht]], [[00_LIES_MICH_ZUERST]], [[Gesetze_Uebersicht]], [[Systeme_Uebersicht]], [[00_Regeln]], `22_Belege`

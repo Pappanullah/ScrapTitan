@@ -4,7 +4,6 @@ status: aktuell
 beweisstufe: C
 bereich: gadget
 zone: 
-system: 
 tags: [moc, content/gadget]
 aliases: []
 quelle: src/shared/config/GadgetConfig.luau

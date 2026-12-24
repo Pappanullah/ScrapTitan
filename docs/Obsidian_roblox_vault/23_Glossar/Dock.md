@@ -20,8 +20,8 @@ Verkaufs- und Aufwertungsort auf der Insel; `DockService` und `ExtractionRiskSer
 ## Englisch
 dock
 
-## Synonyme
-(keine festgelegt)
+## Fundstelle
+Quelle: CLAUDE.md, docs/AGENT_HANDOFF.md, .claude/skills oder der verlinkten Notiz (Stufe D).
 
 ## Siehe auch
 [[Glossar_Uebersicht]], [[00_LIES_MICH_ZUERST]], [[Gesetze_Uebersicht]], [[Systeme_Uebersicht]], [[DockService]], [[ExtractionRiskService]]

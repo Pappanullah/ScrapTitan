@@ -20,8 +20,8 @@ Roblox-Eigenschaft, die `Connected` wird, wenn das Geraet fertig geladen hat; wi
 ## Englisch
 player presence
 
-## Synonyme
-(keine festgelegt)
+## Fundstelle
+Quelle: CLAUDE.md, docs/AGENT_HANDOFF.md, .claude/skills oder der verlinkten Notiz (Stufe D).
 
 ## Siehe auch
 [[Glossar_Uebersicht]], [[00_LIES_MICH_ZUERST]], [[Gesetze_Uebersicht]], [[Systeme_Uebersicht]], [[Roblox_Player_Presence]]

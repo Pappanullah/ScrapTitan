@@ -16,7 +16,7 @@ naechste_pruefung: 2027-02-22
 TL;DR: Taste V sendet ToggleHoverboard an den Server, der Remote HoverboardState aendert das FOV (76 oder 70) per Tween und spielt den Jetpack-Sound.
 
 ## Datei
-`src/client/controllers/HoverboardController.luau` (58 Zeilen), Schicht: Client-Controller. Zweck-Quelle: Lesung durch Subagent (14 von 73 Saetzen gegen den Code geprueft, siehe Beleg_Welle2_Stichproben).
+`src/client/controllers/HoverboardController.luau` (58 Zeilen), Schicht: Client-Controller. Zweck-Quelle: Lesung des Quelltexts (Stichproben in [[Beleg_Welle2_Stichproben]]).
 
 ## Abhaengigkeiten (require)
 - [[FeedbackController]]

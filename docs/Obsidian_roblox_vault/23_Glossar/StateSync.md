@@ -20,8 +20,8 @@ Weg, auf dem der Server dem Client den Spielzustand schickt; `MainHud` und `ui/h
 ## Englisch
 state sync
 
-## Synonyme
-(keine festgelegt)
+## Fundstelle
+Quelle: CLAUDE.md, docs/AGENT_HANDOFF.md, .claude/skills oder der verlinkten Notiz (Stufe D).
 
 ## Siehe auch
 [[Glossar_Uebersicht]], [[00_LIES_MICH_ZUERST]], [[Gesetze_Uebersicht]], [[Systeme_Uebersicht]], [[StateSync]], [[MainHud]]

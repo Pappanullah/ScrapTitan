@@ -16,7 +16,7 @@ naechste_pruefung: 2027-02-22
 TL;DR: BuyUpgrade-Handler: prueft die Upgrade-ID, zieht Cash ab, setzt die Stufe, aktualisiert Laufgeschwindigkeit und bei CutterPower das Werkzeug, mit Rate-Limiter.
 
 ## Datei
-`src/server/services/UpgradeService.luau` (80 Zeilen), Schicht: Server-Dienst. Zweck-Quelle: Lesung durch Subagent (14 von 73 Saetzen gegen den Code geprueft, siehe Beleg_Welle2_Stichproben).
+`src/server/services/UpgradeService.luau` (80 Zeilen), Schicht: Server-Dienst. Zweck-Quelle: Lesung des Quelltexts (Stichproben in [[Beleg_Welle2_Stichproben]]).
 
 ## Abhaengigkeiten (require)
 - [[AnalyticsService]]

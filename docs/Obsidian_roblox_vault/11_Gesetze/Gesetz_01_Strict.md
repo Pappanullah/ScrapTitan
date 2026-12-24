@@ -19,7 +19,7 @@ TL;DR: Jede .luau-Datei unter src/ beginnt in Zeile 1 mit --!strict. Test 2 meld
 Zeile 1 jeder `.luau`-Datei unter `src/` ist `--!strict`. Kein Ausnahmeordner.
 
 ## Warum
-Strenge Typpruefung findet Fehler vor dem Spielstart (Beweisstufe D, Begruendung aus CLAUDE.md abgeleitet).
+Strenge Typpruefung findet Fehler vor dem Spielstart (Begruendung aus CLAUDE.md abgeleitet, Stufe D; die Einhaltung selbst belegt Test 2, Stufe C).
 
 ## Pruefbefehl
 - `lune run tests/run_all.luau`, Test 2 (24.12.2026: 250 Dateien, alle bestanden, Stufe C)

@@ -4,7 +4,6 @@ status: aktuell
 beweisstufe: C
 bereich: zone
 zone: 
-system: 
 tags: [moc, content/zone]
 aliases: []
 quelle: src/shared/config/WorldConfig.luau

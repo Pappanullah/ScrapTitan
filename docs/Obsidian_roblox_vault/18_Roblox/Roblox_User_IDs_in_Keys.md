@@ -33,7 +33,7 @@ Doku: https://create.roblox.com/docs/cloud-services/data-stores/right-to-be-forg
 - Das Schema bleibt eingefroren (`SCHEMA_VERSION = 6`, Gesetz 10); Schluesselnamen aendern waere ein Schema-Eingriff.
 
 ## Bewertung fuer das Projekt
-Mittel (Recht). Das Muster `Player_{UserId}` passt schon; offen ist die Registrierung im Creator Hub und das Mitgeben der UserIds. Beta, evtl. nicht aktiv.
+Mittel (Recht). Der Schluessel `"Player_" .. tostring(player.UserId)` (`DataService.luau:371`) hat bereits festen Praefix plus UserId (Stufe D); offen ist die Registrierung im Creator Hub und das Mitgeben der UserIds. Beta, evtl. nicht aktiv.
 
 ## Siehe auch
 [[Roblox_Uebersicht]], [[Fallstricke]], [[Gesetze_Uebersicht]], [[00_LIES_MICH_ZUERST]], [[Systeme_Uebersicht]], [[DataService]], [[Gesetz_10_Schema_Version]], [[Entscheidung_Speicher_Test]]

@@ -20,8 +20,8 @@ Schalter in `FeatureFlags.luau`, der ein System aus- oder einschaltet, ohne es z
 ## Englisch
 feature flag
 
-## Synonyme
-(keine festgelegt)
+## Fundstelle
+Quelle: CLAUDE.md, docs/AGENT_HANDOFF.md, .claude/skills oder der verlinkten Notiz (Stufe D).
 
 ## Siehe auch
 [[Glossar_Uebersicht]], [[00_LIES_MICH_ZUERST]], [[Gesetze_Uebersicht]], [[Systeme_Uebersicht]], [[Schalter_Atlas]], [[Rezept_Feature_Schalter]]

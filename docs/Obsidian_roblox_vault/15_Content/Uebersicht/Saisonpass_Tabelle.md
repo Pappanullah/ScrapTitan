@@ -4,7 +4,6 @@ status: aktuell
 beweisstufe: C
 bereich: saisonpass
 zone: 
-system: 
 tags: [moc, content/saisonpass]
 aliases: []
 quelle: src/shared/config/SeasonPassConfig.luau

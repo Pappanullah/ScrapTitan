@@ -16,7 +16,7 @@ naechste_pruefung: 2027-02-22
 TL;DR: Visualisiert den Exo-Cutter in vier Stufen (Industrial Torch bis Apex Solar Slicer), die Stufe kommt aus dem Upgrade CutterPower.
 
 ## Datei
-`src/server/services/ExoCutterVisualService.luau` (619 Zeilen), Schicht: Server-Dienst. Zweck-Quelle: Lesung durch Subagent (14 von 73 Saetzen gegen den Code geprueft, siehe Beleg_Welle2_Stichproben).
+`src/server/services/ExoCutterVisualService.luau` (619 Zeilen), Schicht: Server-Dienst. Zweck-Quelle: Lesung des Quelltexts (Stichproben in [[Beleg_Welle2_Stichproben]]).
 
 ## Abhaengigkeiten (require)
 - [[PlayerDataService]]

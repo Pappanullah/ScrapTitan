@@ -20,8 +20,8 @@ TL;DR: `docs/qualitaet/maengelliste.md` mit M-0001 bis M-0813; wird nicht mehr w
 ## Englisch
 defect list
 
-## Synonyme
-(keine festgelegt)
+## Fundstelle
+Quelle: CLAUDE.md, docs/AGENT_HANDOFF.md, .claude/skills oder der verlinkten Notiz (Stufe D).
 
 ## Siehe auch
 [[Glossar_Uebersicht]], [[00_LIES_MICH_ZUERST]], [[Gesetze_Uebersicht]], [[Systeme_Uebersicht]], [[Fehler_Uebersicht]], [[Fehler_Offene_Schwere]]

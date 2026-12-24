@@ -13,10 +13,10 @@ naechste_pruefung: 2027-02-22
 
 # CombatVfxController
 
-TL;DR: Client-VFX fuer Kampf-Effekte (Breach, Stagger, Extraction, Schild, Geysire, Schaden-Zahlen) mit Pool-Grenzen je 4 bis 24 Instanzen.
+TL;DR: Client-VFX fuer Kampf-Effekte (Breach, Stagger, Extraction, Schild, Geysire, Schaden-Zahlen) mit begrenzten Effekt-Pools (Wiederverwendungs-Vorrat, je Pool 4 bis 24 Objekte, nie mehr als 24 nach Gesetz 7).
 
 ## Datei
-`src/client/controllers/CombatVfxController.luau` (10847 Zeilen), Schicht: Client-Controller. Zweck-Quelle: Lesung durch Subagent (14 von 73 Saetzen gegen den Code geprueft, siehe Beleg_Welle2_Stichproben).
+`src/client/controllers/CombatVfxController.luau` (10847 Zeilen), Schicht: Client-Controller. Zweck-Quelle: Lesung des Quelltexts (Stichproben in [[Beleg_Welle2_Stichproben]]).
 
 ## Abhaengigkeiten (require)
 - [[FeedbackController]]

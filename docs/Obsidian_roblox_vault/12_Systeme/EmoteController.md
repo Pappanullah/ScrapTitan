@@ -16,7 +16,7 @@ naechste_pruefung: 2027-02-22
 TL;DR: Client-Emotes: setzt Posen ueber Motor6D-C0 am Charakter, spawnt ein Flex-Kern-Prop, hat ein Emote-Rad-GUI und einen Clean-Clip-Modus; weitere Details nicht im Kopf gelesen.
 
 ## Datei
-`src/client/controllers/EmoteController.luau` (420 Zeilen), Schicht: Client-Controller. Zweck-Quelle: Lesung durch Subagent (14 von 73 Saetzen gegen den Code geprueft, siehe Beleg_Welle2_Stichproben).
+`src/client/controllers/EmoteController.luau` (420 Zeilen), Schicht: Client-Controller. Zweck-Quelle: Lesung des Quelltexts (Stichproben in [[Beleg_Welle2_Stichproben]]).
 
 ## Abhaengigkeiten (require)
 - [[AnimationController]]
