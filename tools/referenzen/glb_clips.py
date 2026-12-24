@@ -230,7 +230,7 @@ def tinv(a):
 
 
 def rigluau(pfad, ziel, fps=10, auswahl=("idle", "walk", "attack", "hit", "death"), optionen=None):
-    optionen = optionen or {}
+    optionen = optionen or {"death": (10, True)}  # Standard: death mit 10 Bildern, Ausklingen und Sprung abgeschnitten
     d, j, bo = laden(pfad)
     cl, _ = clips(pfad)
     ns = j["nodes"]
@@ -310,6 +310,17 @@ def rigluau(pfad, ziel, fps=10, auswahl=("idle", "walk", "attack", "hit", "death
                         letzte = t
                         break
             dauer = min(dauer, letzte + 1 / cfps)
+            # Sprung abschneiden: springt ein Teil zwischen zwei Abtastungen (1/60 s) um mehr als 1,0 Stud, endet der Clip davor
+            # (Claude Design setzt den Koerper im Tod-Clip auf den Boden, bevor er zerspringt; das Spiel zerspringt ihn selbst)
+            vor = {i: rel(i, kan, 0)[0] for i in mesh}
+            for k in range(1, int(dauer * 60) + 1):
+                t = k / 60
+                jetzt = {i: rel(i, kan, t)[0] for i in mesh}
+                if any(math.dist(jetzt[i], vor[i]) > 1.0 for i in mesh):
+                    dauer = max(2 / 60, (k - 1) / 60)
+                    print("  Sprung in %s bei %.2f s: Clip endet davor" % (name, t))
+                    break
+                vor = jetzt
         fps_ = cfps
         frames = max(2, int(math.ceil(dauer * fps_)) + 1)
         out.append('\t["%s"] = {' % name)
