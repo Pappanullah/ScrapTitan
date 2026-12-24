@@ -19,7 +19,7 @@ Gestalter-Note 5, Kind-Note 4. Selbst bestaetigt: DEV-Knopf ueber Chip, MAP/GEAR
 ## Naechste drei Schritte
 1. Handy-Simulation (iphone_17_pro quer) fotografiert: Ladebild, HUD, Shop, Mehr, Aufgaben, Talente, Stil, Geschenk, Einstellungen, Sammlung, Karte, Werkstatt (docs/KERN/fotos/bereich1_nachher/*_handy_nachher.jpg). Daumen-Test HUD (8 Knoepfe) und Shop (15): kein Knopf unter 44 px, kleinste Schrift 14 (Stufe B). Zwei Maengel behoben: Karte "Du bist hier" abgeschnitten (am Handy "Hier"), Geschenk-Karten ueberlappten den Knopf (Karten 100 hoch).
 2. Per Skript ausgeloest und fotografiert (PC und Handy): Drohnen-Fenster (QAOpenModal), Siegestafel (Workspace-Attribut BossRushState), Meldung, Seltener-Fund-Banner. Mangel behoben: Banner zeigte "RAREER FUND" (Teil-Ersetzung SELTEN), jetzt "RARE FIND". Kampfzahlen: im Spiel gemessen (Text, Farbe, voll sichtbar), aber nicht im Foto eingefangen (Aufnahme zu langsam). Combo-Banner nicht fotografiert: ein Teil-StateSync (nur comboCount) warf Fehler im HUD, braucht echten Spielstand. Drohnen-Fenster neu (Zustandsmarken aktiv/erledigt/gesperrt, Fenster 320 hoch) und Seltener-Fund-Banner am Handy schmaler rechts von der Mitte: im Spiel gesehen (PC und Handy, Stufe B).
-3. Daumen-Test aller Fenster, dann Politur-Runde und Pruefer-Rollen fuer Paket 1.
+3. Daumen-Test aller Fenster gemessen und behoben (docs/KERN/daumentest.md, Stufe B). Als Naechstes Politur-Runde und Pruefer-Rollen fuer Paket 1.
 
 ## Phase 0 (24.12.)
 Verschoben nach _archiv/2026-12-24/phase0_aufraeumen: 64 Markdown-Dateien (abgeschlossene Auftraege, altes Archiv, O76/O77-Staende, Welt-Staende, Qualitaets-Runden, Abnahmen, Research). Nicht angefasst: Obsidian-Vault, docs/neubau-360 (zweite Sitzung arbeitet dort), docs/ui-neubau.

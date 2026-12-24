@@ -84,7 +84,7 @@ GearConfig.PIECES = {
 		name = "Gluecksbringer",
 		stat = "bounty",
 		perLevel = 0.1,
-		text = "Geld von Gegnern und Bossen +%d%%",
+		text = "Gegner-Geld +%d%%",
 		material = "boss",
 	},
 } :: { Piece }

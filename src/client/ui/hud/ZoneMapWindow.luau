@@ -124,7 +124,7 @@ function ZoneMapWindow.create(parent: Instance, api: Api): Handle
 	info.TextScaled = true
 	local limit = Instance.new("UITextSizeConstraint")
 	limit.MaxTextSize = UiTheme.phoneSize(20, 17)
-	limit.MinTextSize = 10
+	limit.MinTextSize = UiTheme.phoneSize(10, 14)
 	limit.Parent = info
 
 	local go = WindowKit.button(body, "Hinreisen", COLORS.ACCENT_SUCCESS)
@@ -198,7 +198,7 @@ function ZoneMapWindow.create(parent: Instance, api: Api): Handle
 		end)
 		local rows = math.max(1, math.ceil(#sorted / COLUMNS))
 		local small = UiTheme.isSmallScreen()
-		local iconSize = UiTheme.phoneSize(52, 38)
+		local iconSize = UiTheme.phoneSize(52, 30)
 		local nameX = iconSize + 14
 		local statusH = UiTheme.phoneSize(22, 17)
 		for row = 1, rows do
@@ -272,7 +272,7 @@ function ZoneMapWindow.create(parent: Instance, api: Api): Handle
 				name.Parent = node
 				local nameLimit = Instance.new("UITextSizeConstraint")
 				nameLimit.MaxTextSize = UiTheme.phoneSize(22, 16)
-				nameLimit.MinTextSize = 10
+				nameLimit.MinTextSize = UiTheme.phoneSize(10, 14)
 				nameLimit.Parent = name
 				if not light then
 					local outline = Instance.new("UIStroke")

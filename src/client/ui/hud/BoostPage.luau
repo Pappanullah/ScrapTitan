@@ -58,7 +58,7 @@ function BoostPage.build(page: Frame): ()
 	scroll.ZIndex = 33
 	scroll.Parent = page
 	local grid = Instance.new("UIGridLayout")
-	grid.CellSize = UDim2.new(0.25, -10, 0, 148)
+	grid.CellSize = UDim2.new(0.25, -10, 0, 158)
 	grid.CellPadding = UDim2.fromOffset(8, 8)
 	grid.SortOrder = Enum.SortOrder.LayoutOrder
 	grid.Parent = scroll
@@ -92,8 +92,8 @@ function BoostPage.build(page: Frame): ()
 		info.TextColor3 = UiTheme.COLORS.TEXT_DIM
 		local button = WindowKit.button(box, "", UiTheme.COLORS.ACCENT_SUCCESS)
 		button.Name = "Buy"
-		button.Position = UDim2.new(0, 8, 1, -48)
-		button.Size = UDim2.new(1, -16, 0, 42)
+		button.Position = UDim2.new(0, 8, 1, -58)
+		button.Size = UDim2.new(1, -16, 0, 50)
 		local waiting = false
 		button.Activated:Connect(function()
 			local product = Monetization.DEV_PRODUCTS[key]

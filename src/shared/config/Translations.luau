@@ -882,6 +882,7 @@ Translations.PARTS = {
 	{ "Lauftempo", "Walk speed" },
 	{ "Schaden an dir", "Damage taken" },
 	{ "Leben +", "Health +" },
+	{ "Gegner-Geld", "Enemy cash" },
 	{ "Geld von Gegnern und Bossen", "Cash from enemies and bosses" },
 	{ "Naechste Stufe: ", "Next: " },
 	{ " Geld", " cash" },

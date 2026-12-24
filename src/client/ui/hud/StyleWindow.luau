@@ -133,8 +133,8 @@ function StyleWindow.create(parent: Instance)
 		WindowKit.label(card, def.name, 17, 4, 20).TextColor3 = def.color
 		WindowKit.label(card, def.desc, 17, 24, 32) -- 14 war am Handy unter 13 Pixel
 		local button = WindowKit.button(card, "", UiTheme.COLORS.BG_ELEVATED)
-		button.Position = UDim2.new(0, 6, 1, -52)
-		button.Size = UDim2.new(1, -12, 0, 48)
+		button.Position = UDim2.new(0, 6, 1, -54)
+		button.Size = UDim2.new(1, -12, 0, 50)
 		button.TextSize = 17
 		button.Activated:Connect(function()
 			Remotes.get("EquipTitle"):FireServer(def.id)
