@@ -91,3 +91,5 @@ Claude-Design-Dateien liegen in `docs/neubau-360/modelle/claude_design/` (Lauf 1
 **Ablauf je Modell ab 24.12.2026:** Lieferung in `eingang\` -> `annehmen.py` -> `annehmen.py --roblox <Id>` (weisse Vertexfarben) -> Kopie nach `assets/blender/exports/claude_design/` -> Upload (nur nach "Upload jetzt <Datei>") -> `insert_asset` -> `bb_bauen.luau` -> Foto. LavaSlug so bis Foto geprueft (B, PC); Assets: 126415629670056 (dunkel, verworfen), 86532073974755 (weiss, gueltig). Offen: Animationen, Handy, FPS, Smoketest.
 
 **SnowGolem (24.12.2026):** Asset 125159736878781 (weisse Fassung), BB_SnowGolem gebaut, Foto PC `docs/neubau-360/fotos/snowgolem_nachher_pc.jpg` (B). Studio-Edit-Place ungespeichert (LavaSlug und SnowGolem).
+
+**Place gespeichert (24.12.2026, Version 610):** BB_LavaSlug und BB_SnowGolem im Place, Reste in ServerStorage.ModellImporte. Animationen, Handy, FPS, Smoketest weiter offen.
