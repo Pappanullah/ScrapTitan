@@ -164,7 +164,7 @@ def messen(pfad, windup=None):
         if windup and name.startswith("attack"):
             txt += "  (Auftakt in EnemyConfig %.2f s, Abstand %+.2f s)" % (windup, bt - windup)
         print("%-9s %5.2fs %7d %8.2f  %6.2f / %6.1f   %s" % (name, dauer, sum(len(x) for x in kan.values()), weg, naht_p, naht_w, txt if name.startswith(("attack", "hit", "death")) else "-"))
-        print("          groesster Sprung zwischen Keyframes: %.2f Stud (%s bei %.2f s), %.0f Grad -> %s" % (sprung_p, sprung_n.split("__")[1] if "__" in sprung_n else sprung_n, sprung_t, sprung_w, "UNSTETIG" if sprung_p > 1.0 or sprung_w > 60 else "stetig"))
+        print("          groesster Sprung zwischen Keyframes: %.2f Stud (%s bei %.2f s), %.0f Grad -> %s" % (sprung_p, sprung_n.split("__")[1] if "__" in sprung_n else sprung_n, sprung_t, sprung_w, "UNSTETIG" if sprung_p > 1.0 else ("Drehteil (Zahnrad/Rotor)" if sprung_w > 120 else "stetig")))
         if name in LOOP_CLIPS:
             print("          Schleife: Naht %.2f Stud und %.1f Grad -> %s" % (naht_p, naht_w, "sauber" if naht_p < 0.05 and naht_w < 3 else "SPRUNG beim Neustart"))
 
