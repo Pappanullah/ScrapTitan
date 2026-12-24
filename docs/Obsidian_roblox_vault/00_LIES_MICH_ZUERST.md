@@ -55,7 +55,8 @@ Alle Pruefungen auf einmal: `powershell -NoProfile -ExecutionPolicy Bypass -File
 | `12_Systeme` | 209 Systeme aus dem Code, Einstieg [[Systeme_Uebersicht]] (fertig, Welle 2) |
 | `13_Remotes` | 94 Remotes mit Richtung, Einstieg [[Remotes_Uebersicht]] (fertig, Welle 2) |
 | `14_Konfig` | 39 Konfig-Dateien mit Zahlen, Zeile und Schaltern, Einstieg [[Konfig_Uebersicht]] und [[Schalter_Atlas]] (fertig, Welle 3) |
-| `15_Content` bis `19_Rezepte` | Content, Entscheidungen, Fehler, Roblox, Rezepte (entstehen in Wellen) |
+| `15_Content` | 155 Inhalts-Notizen (Gegner, Bosse, Titanen, Zonen, Begleiter, Ereignisse, ...), Einstieg [[Content_Uebersicht]] (fertig, Welle 4) |
+| `16_Entscheidungen` bis `19_Rezepte` | Entscheidungen, Fehler, Roblox, Rezepte (entstehen in Wellen) |
 | `20_Karten` bis `23_Glossar` | MOCs und Canvas, Journal, Belege, Glossar |
 | `90_Templates` | Vorlagen je Notiztyp |
 | `01` bis `07`, `08_Generiert`, `99_Archiv` | Alter Bestand von Overhaul 64, wird ersetzt |

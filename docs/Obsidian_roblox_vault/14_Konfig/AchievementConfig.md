@@ -16,7 +16,7 @@ naechste_pruefung: 2027-02-22
 TL;DR: Erfolgs-Definitionen mit Titel, Geld- und Skillpunkt-Belohnung sowie optionalem Stufen-Zaehler (counter, need). Hilfsfunktionen value(profile, counter) und get(id).
 
 ## Datei
-`src/shared/config/AchievementConfig.luau`, 191 Zeilen. Zweck-Quelle: Lesung durch Subagent (nicht einzeln geprueft). Struktur laut Lesung: Liste LIST mit 8 Erfolgen
+`src/shared/config/AchievementConfig.luau`, 191 Zeilen. Zweck-Quelle: Lesung durch Subagent (nicht einzeln geprueft). Struktur laut Lesung: Liste LIST mit 253 Erfolgen (Agent meldete 8, nachgezaehlt per geladenem Modul 253)
 
 ## Werte
 Keine einfachen Zahlen oder Schalter erkannt (Datei enthaelt Funktionen oder verschachtelte Daten).

@@ -20,7 +20,7 @@ TL;DR: Jede Konfigurationsdatei unter `src/shared/config` mit Zweck, Zeilen und 
 | [[AirshipPath]] | 22 | 3 | Flugbahn des Luftschiffs als Kreis um die Insel. Server und Client rechnen mit derselben Serverzeit. |
 | [[AsphaltAudioAssets]] | 104 | 20 | Ordnet Asphalt-Audio-Schluesseln fertige Roblox-Sound-IDs zu. |
 | [[AsphaltPbrAssets]] | 532 | 498 | Ordnet Asphalt-Materialien PBR-Texturen (Color, Metalness, Normal, Roughness) zu. Erlaubt laut Gesetz 2 (White |
-| [[AssetRegistry]] | 604 | 189 | Registry der Modellnamen aus ReplicatedStorage.Assets. Prueft, ob ein Asset vorhanden ist. |
+| [[AssetRegistry]] | 603 | 188 | Registry der Modellnamen aus ReplicatedStorage.Assets. Prueft, ob ein Asset vorhanden ist. |
 | [[Badges]] | 10 | 5 | Roblox-Abzeichen-Nummern des Spiels. 0 bedeutet nicht angelegt und wird uebersprungen. |
 | [[BoostConfig]] | 104 | 36 | Zeit-Beschleuniger (2x Geld oder Schnitt) und Wachstumspakete. |
 | [[BossConfig]] | 607 | 271 | Daten der Bosse (Zonen, HP, Angriffe, Beute, Phasen). Verhalten liegt in BossService. |
@@ -30,7 +30,7 @@ TL;DR: Jede Konfigurationsdatei unter `src/shared/config` mit Zweck, Zeilen und 
 | [[DockSkinConfig]] | 66 | 30 | Farbdesigns (Skins) fuer das Dock mit Preis und Farben. |
 | [[EconomyConfig]] | 102 | 22 | Wirtschaftswerte: Zonen-Profile, Soft- und Hard-Cap fuer Multiplikatoren, Verlust bei KO. |
 | [[EnemyConfig]] | 1233 | 801 | Daten aller Gegnerarten (Aussehen, Verhalten, Schaden, Beute, Belohnung). Verhalten liegt im EnemyService. |
-| [[FbxAssetIds]] | 198 | 189 | Automatisch erzeugte Zuordnung Modellname zu FBX-Asset-ID. Nicht von Hand aendern. |
+| [[FbxAssetIds]] | 197 | 188 | Automatisch erzeugte Zuordnung Modellname zu FBX-Asset-ID. Nicht von Hand aendern. |
 | [[FeatureFlags]] | 37 | 19 | Schalter fuer Systeme und neue Features (true = an, false = aus). Nichts wird geloescht. |
 | [[GadgetConfig]] | 198 | 81 | Gadgets, Verteidigungen und Quests des Spielers mit Kosten, Abklingzeit und Reichweite. |
 | [[GameInfo]] | 13 | 2 | Name und Version des Spiels. |

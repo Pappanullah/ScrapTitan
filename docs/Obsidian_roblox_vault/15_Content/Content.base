@@ -1,0 +1,58 @@
+filters:
+  and:
+    - 'file.ext == "md"'
+    - 'type == "content"'
+    - 'file.inFolder("15_Content")'
+
+properties:
+  note.bereich:
+    displayName: "Bereich"
+  note.zone:
+    displayName: "Zone"
+  note.system:
+    displayName: "System"
+  note.beweisstufe:
+    displayName: "Beweis"
+
+views:
+  - type: table
+    name: "Alle Inhalte"
+    sort:
+      - property: bereich
+        direction: ASC
+      - property: file.name
+        direction: ASC
+    order:
+      - file.name
+      - bereich
+      - zone
+      - system
+      - beweisstufe
+  - type: table
+    name: "Gegner"
+    filters:
+      and:
+        - 'bereich == "gegner"'
+    sort:
+      - property: zone
+        direction: ASC
+    order:
+      - file.name
+      - zone
+      - system
+  - type: table
+    name: "Bosse"
+    filters:
+      and:
+        - 'bereich == "boss"'
+    order:
+      - file.name
+      - zone
+  - type: table
+    name: "Zonen"
+    filters:
+      and:
+        - 'bereich == "zone"'
+    order:
+      - file.name
+      - zone
