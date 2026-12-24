@@ -89,3 +89,5 @@ Claude-Design-Dateien liegen in `docs/neubau-360/modelle/claude_design/` (Lauf 1
 **Studio-Probe LavaSlug (24.12.2026, Stufe B):** Upload per Open Cloud (Asset 126415629670056) und insert_asset gehen ohne Klick; Animationen kommen NICHT mit (M-0721); im Spiel ist die Figur schwarz wegen doppelter Tönung (M-0722, Werkzeug glb_vertexfarben_weiss.py). Naechster Schritt: weisse Fassung hochladen (Ja des Users), bb_bauen.luau, Foto.
 
 **Ablauf je Modell ab 24.12.2026:** Lieferung in `eingang\` -> `annehmen.py` -> `annehmen.py --roblox <Id>` (weisse Vertexfarben) -> Kopie nach `assets/blender/exports/claude_design/` -> Upload (nur nach "Upload jetzt <Datei>") -> `insert_asset` -> `bb_bauen.luau` -> Foto. LavaSlug so bis Foto geprueft (B, PC); Assets: 126415629670056 (dunkel, verworfen), 86532073974755 (weiss, gueltig). Offen: Animationen, Handy, FPS, Smoketest.
+
+**SnowGolem (24.12.2026):** Asset 125159736878781 (weisse Fassung), BB_SnowGolem gebaut, Foto PC `docs/neubau-360/fotos/snowgolem_nachher_pc.jpg` (B). Studio-Edit-Place ungespeichert (LavaSlug und SnowGolem).
