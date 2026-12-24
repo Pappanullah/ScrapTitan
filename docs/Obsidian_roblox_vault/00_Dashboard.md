@@ -14,6 +14,9 @@ naechste_pruefung: 2027-02-22
 
 TL;DR: Live-Ansichten ueber den ganzen Vault (Bases). Erster Griff: [[00_LIES_MICH_ZUERST]]. Regeln und Plan: [[00_Regeln]]. Alte Zahlen und Dienstlisten stehen nicht mehr hier: [[Systemkarte]] und `docs/ZAHLEN.md` sind automatisch aus dem Code erzeugt. Die frueheren Dashboard-Inhalte von Overhaul 64 liegen in [[Dashboard_Overhaul64_alt]].
 
+## Alle Einstiege
+Eine Seite mit allen Uebersichten: [[Gehirn_Uebersicht]]. Suchkarte: [[Wenn_X_dann_Y]]. Karten: [[Karten_Uebersicht]]. Zeitleiste: [[Zeitleiste_Vault]].
+
 ## Zuletzt geaendert
 ![[Gehirn.base#Zuletzt geaendert]]
 

@@ -50,7 +50,7 @@ Alle Pruefungen auf einmal: `powershell -NoProfile -ExecutionPolicy Bypass -File
 ## Karte der Ordner
 | Ordner | Inhalt |
 |---|---|
-| `10_Gehirn` | Regeln, Suchkarte, Metriken, Personas, Prompts |
+| `10_Gehirn` | Regeln, Suchkarte [[Wenn_X_dann_Y]], Zeitleiste, Graph-Farben, alle Einstiege auf einer Seite: [[Gehirn_Uebersicht]] (Welle 9) |
 | `11_Gesetze` | Die 12 Gesetze und die Fallstricke (fertig, Welle 1) |
 | `12_Systeme` | 209 Systeme aus dem Code, Einstieg [[Systeme_Uebersicht]] (fertig, Welle 2) |
 | `13_Remotes` | 94 Remotes mit Richtung, Einstieg [[Remotes_Uebersicht]] (fertig, Welle 2) |
