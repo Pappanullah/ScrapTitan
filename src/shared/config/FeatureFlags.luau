@@ -30,6 +30,8 @@ local FeatureFlags = {
 	UI_BILDER = true,
 	-- Etappe C: Gegner aus Blender-Modellen (ReplicatedStorage.Assets.BB_<Id>); false = alte Klotz-Form
 	ENEMY_MODELS = true,
+	-- Gegner-Animationen aus den Modell-Clips (config/EnemyClips): Motor6D-Kette am Server, Abspielen am Client. Aus bei Auslieferung, bis die Handy-Kosten gemessen sind.
+	ENEMY_ANIMATIONS = false,
 }
 
 return table.freeze(FeatureFlags)

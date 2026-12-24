@@ -2309,6 +2309,180 @@ do
 	end
 end
 
+-- 38. Gegner-Animationen: Daten in src/shared/config/EnemyClips stimmen in sich (Eltern, Bildzahl, Laengen, Quaternionen), der Schalter existiert und ist bei Auslieferung aus
+do
+	local checkName =
+		"38. Gegner-Animationen: Rig-Daten stimmig, Schalter ENEMY_ANIMATIONS vorhanden und aus"
+	local problems: { string } = {}
+	local dir = "src/shared/config/EnemyClips"
+	local files = 0
+	local enemyConfig = fs.readFile("src/shared/config/EnemyConfig.luau")
+	local function numbers(list: string): { number }
+		local out: { number } = {}
+		for token in string.gmatch(list, "[%-%d%.eE]+") do
+			local n = tonumber(token)
+			if n then
+				table.insert(out, n)
+			end
+		end
+		return out
+	end
+	if fs.isDir(dir) then
+		for _, entry in fs.readDir(dir) do
+			if not string.match(entry, "%.luau$") then
+				continue
+			end
+			files += 1
+			local id = string.gsub(entry, "%.luau$", "")
+			local text = fs.readFile(dir .. "/" .. entry)
+			if string.sub(text, 1, 9) ~= "--!strict" then
+				table.insert(problems, entry .. ": kein --!strict")
+			end
+			if not string.find(enemyConfig, 'id = "' .. id .. '"', 1, true) then
+				table.insert(problems, entry .. ": keine Art mit dieser Id in EnemyConfig")
+			end
+			local rig: { [string]: string } = {}
+			local rigCount = 0
+			local inClips = false
+			local clip: string? = nil
+			local fps, frames, duration = 0, 0, 0
+			local clipsSeen = 0
+			for line in string.gmatch(text, "[^\n]+") do
+				if string.find(line, "^local clips") then
+					inClips = true
+				end
+				if not inClips then
+					local name, parent, pivot = string.match(
+						line,
+						'^%s*%["([^"]+)"%] = { parent = "([^"]*)", pivot = {([^}]*)} },'
+					)
+					if name then
+						rig[name] = parent
+						rigCount += 1
+						if #numbers(pivot) ~= 3 then
+							table.insert(
+								problems,
+								entry .. ": pivot von " .. name .. " hat nicht 3 Zahlen"
+							)
+						end
+					end
+				else
+					local clipName = string.match(line, '^\t%["([^"]+)"%] = {$')
+					if clipName then
+						clip = clipName
+						clipsSeen += 1
+					end
+					local d, f, fr = string.match(
+						line,
+						"duration = ([%d%.]+), loop = %a+, fps = (%d+), frames = (%d+),"
+					)
+					if d then
+						duration, fps, frames =
+							tonumber(d) :: number, tonumber(f) :: number, tonumber(fr) :: number
+						if math.abs(frames - (math.ceil(duration * fps) + 1)) > 1 then
+							table.insert(
+								problems,
+								entry
+									.. " "
+									.. tostring(clip)
+									.. ": frames passt nicht zu duration und fps"
+							)
+						end
+					end
+					local part, p, r = string.match(
+						line,
+						'^\t\t\t%["([^"]+)"%] = { p = {([^}]*)}, r = {([^}]*)} },'
+					)
+					if part then
+						local pn, rn = #numbers(p), #numbers(r)
+						if rig[part] == nil then
+							table.insert(
+								problems,
+								entry
+									.. " "
+									.. tostring(clip)
+									.. ": Teil "
+									.. part
+									.. " nicht im Rig"
+							)
+						end
+						if pn % 3 ~= 0 or (pn > 3 and pn // 3 ~= frames) then
+							table.insert(
+								problems,
+								entry .. " " .. tostring(clip) .. ": p-Laenge bei " .. part
+							)
+						end
+						if rn % 4 ~= 0 or (rn > 4 and rn // 4 ~= frames) then
+							table.insert(
+								problems,
+								entry .. " " .. tostring(clip) .. ": r-Laenge bei " .. part
+							)
+						end
+						local q = numbers(r)
+						for i = 1, #q - 3, 4 do
+							local len =
+								math.sqrt(q[i] ^ 2 + q[i + 1] ^ 2 + q[i + 2] ^ 2 + q[i + 3] ^ 2)
+							if math.abs(len - 1) > 0.01 then
+								table.insert(
+									problems,
+									entry
+										.. " "
+										.. tostring(clip)
+										.. ": Quaternion von "
+										.. part
+										.. " nicht normiert"
+								)
+								break
+							end
+						end
+					end
+				end
+			end
+			for name, parent in rig do
+				if parent ~= "" and rig[parent] == nil then
+					table.insert(
+						problems,
+						entry .. ": Eltern-Teil " .. parent .. " von " .. name .. " fehlt"
+					)
+				end
+			end
+			if rigCount == 0 or clipsSeen == 0 then
+				table.insert(problems, entry .. ": kein Rig oder keine Clips gelesen")
+			end
+			for _, need in { "idle", "attack", "death" } do
+				if not string.find(text, '\t["' .. need .. '"] = {', 1, true) then
+					table.insert(problems, entry .. ": Clip " .. need .. " fehlt")
+				end
+			end
+		end
+	end
+	local flags = fs.readFile("src/shared/config/FeatureFlags.luau")
+	if not string.find(flags, "ENEMY_ANIMATIONS = false", 1, true) then
+		table.insert(
+			problems,
+			"FeatureFlags.ENEMY_ANIMATIONS fehlt oder ist nicht false (Auslieferung)"
+		)
+	end
+	if
+		not string.find(
+			fs.readFile("src/server/services/EnemyService.luau"),
+			"FeatureFlags.ENEMY_ANIMATIONS",
+			1,
+			true
+		)
+	then
+		table.insert(problems, "EnemyService fragt den Schalter nicht ab")
+	end
+	if files == 0 then
+		table.insert(problems, "keine Dateien in EnemyClips")
+	end
+	if #problems == 0 then
+		recordPass(checkName, files .. " Gegner mit Rig, Schalter aus")
+	else
+		recordFail(checkName, table.concat(problems, "; "))
+	end
+end
+
 stdio.write(string.format("\nSummary:%d passed, %d failed\n", passed, failed))
 if failed > 0 then
 	process.exit(1)

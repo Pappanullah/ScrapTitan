@@ -6,6 +6,7 @@ Aufruf (alle Pfade relativ zum Repo):
   python3 -X utf8 tools/referenzen/stapel.py --gruene                            alle Modelle mit gruener Messung
   ... --vorbereiten    erzeugt fehlende ausgabe\\<Id>_roblox.glb (weisse Vertexfarben); nie ueberschreiben
   ... --kopieren       kopiert <Id>_roblox.glb nach assets\\blender\\exports\\claude_design (nur nach Ja des Users!)
+  ... --rig            schreibt src/shared/config/EnemyClips/<Id>.luau (Abspiel-Daten, nur gruene Modelle)
   ... --luau <Datei>   schreibt das Studio-Skript (bb_stapel.luau mit eurer Liste) zum Ausfuehren per execute_luau
 
 Der Trockenlauf druckt je Modell: Messung gruen?, weisse Fassung da?, Kopie da?, Ziel, und am Ende den Satz,
@@ -93,6 +94,13 @@ def main():
                 shutil.copy2(z["w"], z["k"])
                 z["kopie"] = True
                 print("kopiert:", z["k"])
+    if "--rig" in a:
+        CL = laden("glb_clips")
+        for z in zs:
+            if z["gruen"] and z["weiss"]:
+                ziel = os.path.join(ROOT, "src", "shared", "config", "EnemyClips", z["id"] + ".luau")
+                n, b = CL.rigluau(z["w"], ziel)
+                print("Rig geschrieben (%d Teile, %d Zeichen): %s" % (n, b, ziel))
     if "--luau" in a:
         ziel = a[a.index("--luau") + 1]
         t = open(os.path.join(HIER, "bb_stapel.luau"), encoding="utf-8").read()
@@ -108,7 +116,7 @@ def main():
         print("Satz fuer den User (Upload gilt nur fuer die genannten Dateien):")
         print("  Upload jetzt " + ", ".join(z["id"] + "_roblox.glb" for z in bereit))
         print("Dann: je Datei POST /assets/v1/assets (Open Cloud), Operation abfragen, insert_asset als <Id>_import, bb_stapel.luau ausfuehren, Fotos.")
-    if not any(x in a for x in ("--vorbereiten", "--kopieren", "--luau")):
+    if not any(x in a for x in ("--vorbereiten", "--kopieren", "--luau", "--rig")):
         print("(Trockenlauf: nichts veraendert)")
 
 

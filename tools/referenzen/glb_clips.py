@@ -4,6 +4,7 @@
 Aufruf:
   python3 -X utf8 tools/referenzen/glb_clips.py <GLB> --messen [--windup 1.1]
   python3 -X utf8 tools/referenzen/glb_clips.py <GLB> --luau <ausgabe.luau> [--fps 15]
+  python3 -X utf8 tools/referenzen/glb_clips.py <GLB> --rig <ausgabe.luau> [--fps 10] [--clips idle,walk,attack,hit,death]
 
 --messen: je Clip Dauer, Kanaele, groesste Wegstrecke eines Teils (Studs), Schleifen-Naht
           (Unterschied Anfangs- und Endpose, nur fuer idle/walk sinnvoll) und eine SCHAETZUNG des
@@ -12,6 +13,10 @@ Aufruf:
 --luau:   schreibt eine Luau-Tabelle: Clips[name] = { duration, loop, parts = { [Teilname] = { t, p, r, s } } }
           p = Position (Vektor als 3 Zahlen), r = Quaternion (4 Zahlen xyzw), s = Skalierung (3 Zahlen),
           neu abgetastet mit --fps (Standard 15), Positionen relativ zum Elternknoten (wie in der GLB).
+--rig:    Abspiel-Daten fuer das Spiel (src/shared/config/EnemyClips/<Id>.luau): rig = { [Teil] = { parent, pivot } },
+          clips[name].parts[Teil] = { p, r } = Transform des Motor6D je Bild (Position und Quaternion RELATIV zur Ruhepose,
+          bezogen auf das naechste Eltern-Teil mit Mesh; Knoten ohne Mesh werden eingerechnet). Skalierung entfaellt
+          (Motor6D kann sie nicht). pivot = Knotenursprung relativ zur Teilmitte (Teil ruht im Knoten ohne Drehung).
 Die GLB wird nie veraendert.
 """
 import json
@@ -183,6 +188,125 @@ def luau(pfad, ziel, fps=15):
     return len(cl), sum(len(x) for x in z)
 
 
+def qmul(a, b):
+    ax, ay, az, aw = a
+    bx, by, bz, bw = b
+    return (aw * bx + ax * bw + ay * bz - az * by, aw * by - ax * bz + ay * bw + az * bx,
+            aw * bz + ax * by - ay * bx + az * bw, aw * bw - ax * bx - ay * by - az * bz)
+
+
+def qrot(q, v):
+    x, y, z, w = q
+    t = (2 * (y * v[2] - z * v[1]), 2 * (z * v[0] - x * v[2]), 2 * (x * v[1] - y * v[0]))
+    return (v[0] + w * t[0] + (y * t[2] - z * t[1]), v[1] + w * t[1] + (z * t[0] - x * t[2]), v[2] + w * t[2] + (x * t[1] - y * t[0]))
+
+
+def tmul(a, b):
+    """Transform (p, q) a * b"""
+    pb = qrot(a[1], b[0])
+    return ((a[0][0] + pb[0], a[0][1] + pb[1], a[0][2] + pb[2]), qmul(a[1], b[1]))
+
+
+def tinv(a):
+    qi = (-a[1][0], -a[1][1], -a[1][2], a[1][3])
+    pi = qrot(qi, a[0])
+    return ((-pi[0], -pi[1], -pi[2]), qi)
+
+
+def rigluau(pfad, ziel, fps=10, auswahl=("idle", "walk", "attack", "hit", "death")):
+    d, j, bo = laden(pfad)
+    cl, _ = clips(pfad)
+    ns = j["nodes"]
+    par = {}
+    for i, n in enumerate(ns):
+        for c in n.get("children", []):
+            par[c] = i
+    idx = {n.get("name"): i for i, n in enumerate(ns)}
+    mesh = [i for i, n in enumerate(ns) if "mesh" in n]
+    for i in mesh:
+        n = ns[i]
+        if "rotation" in n or "scale" in n:
+            raise SystemExit("Ruhepose mit Drehung/Skalierung am Knoten " + n.get("name", "?") + ": nicht unterstuetzt")
+        if len(j["meshes"][n["mesh"]]["primitives"]) != 1:
+            raise SystemExit("Mesh mit mehreren Primitiven: " + n.get("name", "?"))
+    meshnamen = {ns[i]["name"] for i in mesh}
+
+    def lokal(i, kan, t):
+        n = ns[i]
+        p = tuple(n.get("translation", (0, 0, 0)))
+        r = tuple(n.get("rotation", (0, 0, 0, 1)))
+        pf = kan.get(n.get("name"), {})
+        if "translation" in pf:
+            p = probe(pf["translation"][0], pf["translation"][1], t, False)
+        if "rotation" in pf:
+            r = probe(pf["rotation"][0], pf["rotation"][1], t, True)
+        return (p, r)
+
+    def kette(i):
+        """Knoten von i bis (ausschliesslich) zum naechsten Mesh-Vorfahren, von oben nach unten; und dessen Namen"""
+        weg = [i]
+        k = i
+        while k in par:
+            k = par[k]
+            if k in mesh:
+                return weg[::-1], ns[k]["name"]
+            weg.append(k)
+        return weg[::-1], ""
+
+    def rel(i, kan, t):
+        weg, _ = kette(i)
+        r = ((0, 0, 0), (0, 0, 0, 1))
+        for k in weg:
+            r = tmul(r, lokal(k, kan, t))
+        return r
+
+    f = lambda x: ("%.3f" % x).rstrip("0").rstrip(".") if abs(x) >= 0.0005 else "0"
+    out = ["--!strict", "-- Erzeugt von tools/referenzen/glb_clips.py --rig aus " + pfad.replace("\\", "/").split("/")[-1] + " (nicht von Hand aendern)",
+           "-- rig[Teil] = { parent, pivot }; clips[Name] = { duration, loop, fps, frames, parts = { [Teil] = { p, r } } }",
+           "-- p/r = Transform des Motor6D je Bild (Position xyz, Quaternion xyzw), konstant = ein Eintrag. Zeit = (i - 1) / fps.",
+           "-- stylua: ignore start", "local rig = {"]
+    for i in mesh:
+        n = ns[i]
+        a = j["accessors"][j["meshes"][n["mesh"]]["primitives"][0]["attributes"]["POSITION"]]
+        c = [(a["min"][k] + a["max"][k]) / 2 for k in range(3)]
+        _, elter = kette(i)
+        out.append('	["%s"] = { parent = "%s", pivot = { %s, %s, %s } },' % (n["name"], elter, f(-c[0]), f(-c[1]), f(-c[2])))
+    out.append("}")
+    out.append("local clips = {")
+    for name in auswahl:
+        if name not in cl:
+            continue
+        dauer, kan = cl[name]
+        frames = max(2, int(math.ceil(dauer * fps)) + 1)
+        out.append('	["%s"] = {' % name)
+        out.append("		duration = %s, loop = %s, fps = %d, frames = %d," % (f(dauer), "true" if name in LOOP_CLIPS else "false", fps, frames))
+        out.append("		parts = {")
+        for i in mesh:
+            ruhe = rel(i, {}, 0)
+            ps, rs = [], []
+            for fr in range(frames):
+                t = min(fr / fps, dauer)
+                tr = tmul(tinv(ruhe), rel(i, kan, t))
+                ps.append(tr[0])
+                n_ = math.sqrt(sum(x * x for x in tr[1])) or 1.0
+                rs.append(tuple(x / n_ for x in tr[1]))
+            sp = lambda l, ident: [] if all(max(abs(x - y) for x, y in zip(e, l[0])) < 0.0005 for e in l) and max(abs(x - y) for x, y in zip(l[0], ident)) < 0.0005 else (l[:1] if all(max(abs(x - y) for x, y in zip(e, l[0])) < 0.0005 for e in l) else l)
+            pl = sp(ps, (0, 0, 0))
+            rl = sp(rs, (0, 0, 0, 1))
+            if not pl and not rl:
+                continue  # Teil bleibt in Ruhe: kein Eintrag
+            fl = lambda l: ",".join(f(x) for e in l for x in e)
+            out.append('			["%s"] = { p = {%s}, r = {%s} },' % (ns[i]["name"], fl(pl), fl(rl)))
+        out.append("		},")
+        out.append("	},")
+    out.append("}")
+    out.append("-- stylua: ignore end")
+    out.append("")
+    out.append("return { rig = rig, clips = clips }")
+    open(ziel, "w", encoding="utf-8", newline="\n").write("\n".join(out) + "\n")
+    return len(mesh), sum(len(x) for x in out)
+
+
 if __name__ == "__main__":
     a = sys.argv[1:]
     if not a or a[0] in ("-h", "--help"):
@@ -191,6 +315,11 @@ if __name__ == "__main__":
     wind = float(a[a.index("--windup") + 1]) if "--windup" in a else None
     if "--messen" in a:
         messen(pfad, wind)
+    if "--rig" in a:
+        fps = int(a[a.index("--fps") + 1]) if "--fps" in a else 10
+        auswahl = tuple(a[a.index("--clips") + 1].split(",")) if "--clips" in a else ("idle", "walk", "attack", "hit", "death")
+        n, b = rigluau(pfad, a[a.index("--rig") + 1], fps, auswahl)
+        print("Rig geschrieben: %d Teile, %d Zeichen -> %s" % (n, b, a[a.index("--rig") + 1]))
     if "--luau" in a:
         fps = int(a[a.index("--fps") + 1]) if "--fps" in a else 15
         n, b = luau(pfad, a[a.index("--luau") + 1], fps)

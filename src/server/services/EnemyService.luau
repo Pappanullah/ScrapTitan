@@ -4,6 +4,7 @@
 -- und nach einem Treffer eine kurze Schonzeit. Weit entfernte Gegner schlafen (kein Rechnen).
 -- Schaden an Gegnern kommt ueber SalvageService (Attribut IsZoneEnemy) -> EnemyService.damage.
 
+local CollectionService = game:GetService("CollectionService")
 local Debris = game:GetService("Debris")
 local HttpService = game:GetService("HttpService")
 local Players = game:GetService("Players")
@@ -16,6 +17,7 @@ local FeatureFlags = require(Shared:WaitForChild("config"):WaitForChild("Feature
 local EnemyConfig = require(Shared:WaitForChild("config"):WaitForChild("EnemyConfig"))
 local WorldConfig = require(Shared:WaitForChild("config"):WaitForChild("WorldConfig"))
 local Remotes = require(Shared:WaitForChild("network"):WaitForChild("Remotes"))
+local EnemyAnimRig = require(Shared:WaitForChild("utils"):WaitForChild("EnemyAnimRig"))
 
 local world = script.Parent.Parent:WaitForChild("world")
 local ZoneIsland = require(world:WaitForChild("areas"):WaitForChild("ZoneIsland"))
@@ -69,6 +71,7 @@ type Enemy = {
 	castKind: string?,
 	nextWaveAt: number?,
 	nextRallyAt: number?,
+	animState: string?,
 }
 
 type CarriedItemLike = {
@@ -203,6 +206,14 @@ local function _buildMeshParts(
 		end
 	end
 	clone:Destroy()
+	-- Animationen (Schalter): Schweissnaehte werden zu einer Motor6D-Kette, der Client spielt die Clips ab
+	if FeatureFlags.ENEMY_ANIMATIONS then
+		local data = EnemyAnimRig.load(def.id)
+		if data and EnemyAnimRig.attach(root, parts, data) > 0 then
+			model:SetAttribute("AnimId", def.id)
+			CollectionService:AddTag(model, "EnemyAnim")
+		end
+	end
 	return parts, top
 end
 
@@ -1217,8 +1228,24 @@ local function _menderStep(e: Enemy, list: { Near }, now: number, dt: number): (
 	end
 end
 
+-- Zustaende mit Koerper-Auftakt (rufen _pose auf): hier startet der Angriffs-Clip
+local _WINDUP_STATES: { [string]: boolean } = {
+	windup = true,
+	slam = true,
+	lungeup = true,
+	swing = true,
+	cast = true,
+}
+
 local function _stepEnemy(e: Enemy, list: { Near }, now: number, dt: number): ()
 	local def = e.def
+	if e.state ~= e.animState then
+		e.animState = e.state
+		-- Angriffs-Clip startet mit dem Auftakt (Serverzeit, damit der Client den Abstand ausgleichen kann)
+		if _WINDUP_STATES[e.state] and e.model:GetAttribute("AnimId") ~= nil then
+			e.model:SetAttribute("AnimAtk", Workspace:GetServerTimeNow())
+		end
+	end
 	if def.behavior == "mender" then
 		local anyone = _nearest(list, e.pos, SLEEP_DISTANCE)
 		if anyone then

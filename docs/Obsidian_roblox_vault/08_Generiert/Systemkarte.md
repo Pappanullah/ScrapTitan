@@ -115,6 +115,7 @@ Neu erzeugen: `lune run tools/docs_zahlen_schreiben.luau`. Zahlen: `docs/ZAHLEN.
 - DoubleJumpController (keine Notiz)
 - DroneFollow (keine Notiz)
 - [[EmoteController]]
+- EnemyAnimController (keine Notiz)
 - EnemyFxController (keine Notiz)
 - [[FeedbackController]]
 - FerrisRide (keine Notiz)
