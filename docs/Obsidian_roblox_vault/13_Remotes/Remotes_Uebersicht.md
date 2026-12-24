@@ -12,7 +12,7 @@ naechste_pruefung: 2027-02-22
 
 # Remotes Uebersicht
 
-TL;DR: Alle 94 RemoteEvents aus `REMOTE_NAMES` mit Richtung, Sendern und Empfaengern, aus dem Code gelesen (Stufe D). Zusaetzlich benutzt der Code `OpenContractBoard`, das **nicht** in der Liste steht (siehe unten).
+TL;DR: Alle 95 RemoteEvents aus `REMOTE_NAMES` mit Richtung, Sendern und Empfaengern, aus dem Code gelesen (Stufe D). `OpenContractBoard` stand bis 24.12.2026 nicht in der Liste und wurde am selben Tag nachgetragen (siehe unten).
 
 | Remote | Richtung | Sender | Empfaenger |
 |---|---|---|---|
@@ -71,6 +71,7 @@ TL;DR: Alle 94 RemoteEvents aus `REMOTE_NAMES` mit Richtung, Sendern und Empfaen
 | [[MagnetBeamVfx]] | Server -> Client |  | [[CutterVfxController]] |
 | [[PartBurst]] | Server -> Client | [[TitanSpawnerService]] | [[DetachBurst]] |
 | [[PetAction]] | Client -> Server | [[CollectionController]] | [[PetService]] |
+| [[OpenContractBoard]] | Server -> Client | [[WorldBuilderService]] | keiner ermittelt |
 | [[PetState]] | Server -> Client | [[PetService]] | [[CollectionController]] |
 | [[PlayEmote]] | beide Richtungen | [[EmoteController]], [[EmoteService]] | [[EmoteController]], [[EmoteService]] |
 | [[RaidMvpBanner]] | Server -> Client | [[RaidRewardService]] |  |
@@ -111,7 +112,7 @@ TL;DR: Alle 94 RemoteEvents aus `REMOTE_NAMES` mit Richtung, Sendern und Empfaen
 | [[ZoneMapAction]] | Client -> Server | [[ZoneMapController]] | [[ZoneTravelService]] |
 | [[ZoneMapState]] | Server -> Client | [[ZoneTravelService]] | [[ZoneMapController]] |
 
-## Befund
-`OpenContractBoard` wird in `WorldBuilderService.luau:4413` per `Remotes.get("OpenContractBoard"):FireClient(player)` benutzt, steht aber nicht in `REMOTE_NAMES`. `Remotes.get` ruft `WaitForChild` (Roblox meldet dazu nach einiger Zeit die Warnung 'Infinite yield possible', allgemeines Roblox-Wissen, Stufe E) auf: der Aufruf wartet dann ohne Ende. Beweisstufe B fuer das Fehlen: im Spiel gemessen am 24.12.2026 (Server-Ansicht, 94 Remotes im Ordner, `OpenContractBoard` nicht dabei). Die Wirkung (der Handler des Prompts wartet ohne Ende) ist Stufe D, nicht ausgeloest.
+## Befund (behoben)
+`OpenContractBoard` wird in `WorldBuilderService.luau:4413` per `Remotes.get("OpenContractBoard"):FireClient(player)` benutzt und stand nicht in `REMOTE_NAMES`. Behoben am 24.12.2026: der Name steht jetzt als letzter Eintrag in `REMOTE_NAMES`. Im Spiel gemessen (Stufe B, Server-Ansicht): 95 Remotes im Ordner, `OpenContractBoard` ist ein RemoteEvent, `FireClient` lief ohne Fehler. Offen: in `src/client` hoert niemand auf dieses Remote, und das Terminal liegt mit `NEW_ISLAND` an im geparkten `ServerStorage.LegacyWorld`. Siehe [[Vorfall_OpenContractBoard_fehlt]] und [[OpenContractBoard]].
 
 Siehe auch: [[Systeme_Uebersicht]], [[Remotes]], [[SecurityAudit]], [[Gesetz_07_Laufzeit_und_Sicherheit]], [[00_Dashboard]]

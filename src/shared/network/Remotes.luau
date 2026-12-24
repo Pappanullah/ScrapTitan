@@ -591,6 +591,7 @@ local REMOTE_NAMES: { string } = {
 	"BoostState",
 	"PetAction",
 	"PetState",
+	"OpenContractBoard",
 }
 
 local Remotes = {}

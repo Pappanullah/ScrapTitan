@@ -35,7 +35,7 @@ Server-Fehler 0 und Spielwerte unveraendert nach dem Feuern mit schlechten Argum
 Skill `studio-pruefung`; Gesetz 7.
 
 ## Wenn es schiefgeht
-Remote ist im Spiel nicht da: nicht in `REMOTE_NAMES`. Im Studio gemessen fehlt `OpenContractBoard`, weil es dort nicht steht (Stufe B).
+Remote ist im Spiel nicht da: nicht in `REMOTE_NAMES`. Beispiel: `OpenContractBoard` fehlte im Studio, weil es nicht in der Liste stand (Stufe B); am 24.12.2026 nachgetragen und erneut gemessen (95 Remotes).
 
 ## Siehe auch
 [[Rezepte_Uebersicht]], [[Fallstricke]], [[Gesetze_Uebersicht]], [[00_LIES_MICH_ZUERST]], [[Remotes_Uebersicht]], [[SecurityAudit]], [[Gesetz_07_Laufzeit_und_Sicherheit]], [[Vorfall_OpenContractBoard_fehlt]]

@@ -53,7 +53,7 @@ Alle Pruefungen auf einmal: `powershell -NoProfile -ExecutionPolicy Bypass -File
 | `10_Gehirn` | Regeln, Suchkarte [[Wenn_X_dann_Y]], Zeitleiste, Graph-Farben, alle Einstiege auf einer Seite: [[Gehirn_Uebersicht]] (Welle 9) |
 | `11_Gesetze` | Die 12 Gesetze und die Fallstricke (fertig, Welle 1) |
 | `12_Systeme` | 209 Systeme aus dem Code, Einstieg [[Systeme_Uebersicht]] (fertig, Welle 2) |
-| `13_Remotes` | 94 Remotes mit Richtung, Einstieg [[Remotes_Uebersicht]] (fertig, Welle 2) |
+| `13_Remotes` | 95 Remotes mit Richtung, Einstieg [[Remotes_Uebersicht]] (fertig, Welle 2) |
 | `14_Konfig` | 39 Konfig-Dateien mit Zahlen, Zeile und Schaltern, Einstieg [[Konfig_Uebersicht]] und [[Schalter_Atlas]] (fertig, Welle 3) |
 | `15_Content` | 155 Inhalts-Notizen (Gegner, Bosse, Titanen, Zonen, Begleiter, Ereignisse, ...), Einstieg [[Content_Uebersicht]] (fertig, Welle 4) |
 | `16_Fehler` | Fehler-Museum: Maengelliste ausgewertet, 12 Vorfaelle, Einstieg [[Fehler_Uebersicht]] (fertig, Welle 5) |
