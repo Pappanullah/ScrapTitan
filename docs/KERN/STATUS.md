@@ -35,4 +35,4 @@ Verschoben nach _archiv/2026-12-24/phase0_aufraeumen: 64 Markdown-Dateien (abges
 - keine.
 
 ## Nebenauftrag Zweites Gehirn (Obsidian), seit 24.12.
-Phase 0 bis 2 fertig (Geruest: Einstieg, Dashboard mit Bases, 13 Vorlagen). Welle 1 (12 Gesetze, Fallstricke, Beleg, 26 von 26 Stichproben) fertig; Welle 2 (209 Systeme, 94 Remotes, alte Notizen 01-03 archiviert) fertig; Befund OpenContractBoard fehlt in REMOTE_NAMES. Als Naechstes Welle 3 (Konfig-Atlas). Ja-Punkte offen: workspace.json aus Git, Pruefskript tools/vault, Alt-Notizen archivieren. UI Paket 1 committet (955f5a5), Fotos in docs/KERN/fotos.
+Phase 0 bis 2 fertig (Geruest: Einstieg, Dashboard mit Bases, 13 Vorlagen). Welle 1 (12 Gesetze, Fallstricke, Beleg, 26 von 26 Stichproben) fertig; Welle 2 (209 Systeme, 94 Remotes, alte Notizen 01-03 archiviert) fertig; Befund OpenContractBoard fehlt in REMOTE_NAMES. Welle 3 (39 Konfig-Dateien, 19 Schalter, 874 Werte gegen Code geprueft) fertig. Als Naechstes Welle 4 (Content-DB). Ja-Punkte offen: workspace.json aus Git, Pruefskript tools/vault, Alt-Notizen archivieren. UI Paket 1 committet (955f5a5), Fotos in docs/KERN/fotos.
