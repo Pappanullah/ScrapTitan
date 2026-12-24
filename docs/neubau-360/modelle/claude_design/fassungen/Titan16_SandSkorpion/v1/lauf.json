@@ -1,0 +1,47 @@
+{
+ "id": "Titan16_SandSkorpion",
+ "version": 1,
+ "datum": "2026-12-24",
+ "prompt_version": "unbekannt",
+ "modell_in_claude_design": "unbekannt",
+ "limit_vorher_nachher": "nicht geliefert",
+ "hash_glb": "55453b7014c8d276bb3427d73f95d485ac70d224242e48bba170e7dce8083a78",
+ "messung": {
+  "datei": "Titan16_SandSkorpion.glb",
+  "bytes": 1629324,
+  "laenge_ok": true,
+  "dreiecke": 7928,
+  "budget": 8000,
+  "teile": 128,
+  "namen_eindeutig": true,
+  "generisch": [],
+  "extras_ok": 128,
+  "glow": 7,
+  "glow_falsch": [],
+  "color0": 128,
+  "clips": 21,
+  "clips_fehlen": [],
+  "front": "-Z",
+  "root_id": "Titan16_SandSkorpion",
+  "root_unit": "1 = 1 stud",
+  "box": [
+   24.0,
+   30.0,
+   24.0
+  ],
+  "boden": -0.0,
+  "ziel": [
+   24.0,
+   30.0,
+   24.0
+  ],
+  "abw_prozent": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "gruen": true
+ },
+ "urteil_skript": "gruen",
+ "urteil_auge": "offen"
+}

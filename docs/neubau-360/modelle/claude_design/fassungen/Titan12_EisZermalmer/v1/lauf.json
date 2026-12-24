@@ -1,0 +1,47 @@
+{
+ "id": "Titan12_EisZermalmer",
+ "version": 1,
+ "datum": "2026-12-24",
+ "prompt_version": "unbekannt",
+ "modell_in_claude_design": "unbekannt",
+ "limit_vorher_nachher": "nicht geliefert",
+ "hash_glb": "b6b8f3fe6134e8cecfb79ff27f4fc0e2ea4ea0aa8f84233606a233dc973f4e70",
+ "messung": {
+  "datei": "Titan12_EisZermalmer.glb",
+  "bytes": 1080908,
+  "laenge_ok": true,
+  "dreiecke": 6320,
+  "budget": 8000,
+  "teile": 89,
+  "namen_eindeutig": true,
+  "generisch": [],
+  "extras_ok": 89,
+  "glow": 7,
+  "glow_falsch": [],
+  "color0": 89,
+  "clips": 21,
+  "clips_fehlen": [],
+  "front": "-Z",
+  "root_id": "Titan12_EisZermalmer",
+  "root_unit": "1 = 1 stud",
+  "box": [
+   24.0,
+   30.0,
+   14.0
+  ],
+  "boden": -0.0,
+  "ziel": [
+   24.0,
+   30.0,
+   24.0
+  ],
+  "abw_prozent": [
+   0.0,
+   0.0,
+   -41.7
+  ],
+  "gruen": false
+ },
+ "urteil_skript": "rot",
+ "urteil_auge": "offen"
+}

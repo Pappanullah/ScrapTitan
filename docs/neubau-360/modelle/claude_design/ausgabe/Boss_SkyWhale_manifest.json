@@ -1,0 +1,2960 @@
+{
+ "id": "Boss_SkyWhale",
+ "type": "BOSS",
+ "unit": "1 = 1 stud",
+ "front": "-Z",
+ "total_triangles": 4918,
+ "budget": 5000,
+ "bbox": [
+  12,
+  14,
+  12
+ ],
+ "ground_offset": 0,
+ "symmetry_error": 0.082,
+ "fit_scale_per_axis": [
+  0.958,
+  0.986,
+  0.983
+ ],
+ "parts": [
+  {
+   "name": "body",
+   "game_name": "Boss_SkyWhale__body__8DBBD8",
+   "triangles": 210,
+   "vertices": 121,
+   "size": [
+    7.397,
+    5.083,
+    6.999
+   ],
+   "pivot": [
+    0,
+    8.523,
+    -0.537
+   ],
+   "parent": "Boss_SkyWhale",
+   "colour": "#8DBBD8",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "belly_rear",
+   "game_name": "Boss_SkyWhale__belly_rear__D9E8F2",
+   "triangles": 150,
+   "vertices": 89,
+   "size": [
+    7.173,
+    3.897,
+    6.999
+   ],
+   "pivot": [
+    0,
+    6.254,
+    -0.537
+   ],
+   "parent": "body",
+   "colour": "#D9E8F2",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "head_or_core",
+   "game_name": "Boss_SkyWhale__head_or_core__8DBBD8",
+   "triangles": 154,
+   "vertices": 91,
+   "size": [
+    7.308,
+    4.97,
+    2.978
+   ],
+   "pivot": [
+    0,
+    8.523,
+    -2.699
+   ],
+   "parent": "body",
+   "colour": "#8DBBD8",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "panel_seams",
+   "game_name": "Boss_SkyWhale__panel_seams__5F8FB4",
+   "triangles": 176,
+   "vertices": 297,
+   "size": [
+    7.13,
+    5.209,
+    5.949
+   ],
+   "pivot": [
+    0,
+    10.792,
+    -0.537
+   ],
+   "parent": "body",
+   "colour": "#5F8FB4",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "harness_bands",
+   "game_name": "Boss_SkyWhale__harness_bands__E6AE45",
+   "triangles": 174,
+   "vertices": 196,
+   "size": [
+    8.108,
+    6.696,
+    3.92
+   ],
+   "pivot": [
+    0,
+    8.523,
+    -2.699
+   ],
+   "parent": "body",
+   "colour": "#E6AE45",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "skin_rivets",
+   "game_name": "Boss_SkyWhale__skin_rivets__A8702C",
+   "triangles": 40,
+   "vertices": 120,
+   "size": [
+    6.98,
+    2.101,
+    4.464
+   ],
+   "pivot": [
+    0,
+    8.819,
+    -0.537
+   ],
+   "parent": "body",
+   "colour": "#A8702C",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "side_gear_L",
+   "game_name": "Boss_SkyWhale__side_gear_L__E6AE45",
+   "triangles": 112,
+   "vertices": 142,
+   "size": [
+    0.479,
+    2.446,
+    2.432
+   ],
+   "pivot": [
+    -3.712,
+    8.721,
+    0.741
+   ],
+   "parent": "body",
+   "colour": "#E6AE45",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "side_gear_R",
+   "game_name": "Boss_SkyWhale__side_gear_R__E6AE45",
+   "triangles": 112,
+   "vertices": 142,
+   "size": [
+    0.479,
+    2.446,
+    2.432
+   ],
+   "pivot": [
+    3.712,
+    8.721,
+    0.741
+   ],
+   "parent": "body",
+   "colour": "#E6AE45",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "chimneys",
+   "game_name": "Boss_SkyWhale__chimneys__C27444",
+   "triangles": 48,
+   "vertices": 84,
+   "size": [
+    2.349,
+    1.723,
+    1.654
+   ],
+   "pivot": [
+    0,
+    12.371,
+    -1.126
+   ],
+   "parent": "body",
+   "colour": "#C27444",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "wing_L",
+   "game_name": "Boss_SkyWhale__wing_L__78AACB",
+   "triangles": 76,
+   "vertices": 69,
+   "size": [
+    2.779,
+    4.262,
+    3.292
+   ],
+   "pivot": [
+    -3.162,
+    7.635,
+    -1.716
+   ],
+   "parent": "body",
+   "colour": "#78AACB",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "wing_R",
+   "game_name": "Boss_SkyWhale__wing_R__78AACB",
+   "triangles": 76,
+   "vertices": 69,
+   "size": [
+    2.779,
+    4.262,
+    3.292
+   ],
+   "pivot": [
+    3.162,
+    7.635,
+    -1.716
+   ],
+   "parent": "body",
+   "colour": "#78AACB",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "tail",
+   "game_name": "Boss_SkyWhale__tail__8DBBD8",
+   "triangles": 80,
+   "vertices": 88,
+   "size": [
+    1.917,
+    2.05,
+    2.066
+   ],
+   "pivot": [
+    0,
+    8.967,
+    3.985
+   ],
+   "parent": "body",
+   "colour": "#8DBBD8",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "ropes",
+   "game_name": "Boss_SkyWhale__ropes__96603A",
+   "triangles": 64,
+   "vertices": 144,
+   "size": [
+    5.71,
+    2.34,
+    6.475
+   ],
+   "pivot": [
+    0,
+    5.071,
+    -0.537
+   ],
+   "parent": "body",
+   "colour": "#96603A",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "gondola",
+   "game_name": "Boss_SkyWhale__gondola__B9773F",
+   "triangles": 80,
+   "vertices": 92,
+   "size": [
+    6.037,
+    4.873,
+    8.109
+   ],
+   "pivot": [
+    0,
+    3.887,
+    -0.537
+   ],
+   "parent": "body",
+   "colour": "#B9773F",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "belly",
+   "game_name": "Boss_SkyWhale__belly__D9E8F2",
+   "triangles": 110,
+   "vertices": 67,
+   "size": [
+    7.086,
+    3.255,
+    2.978
+   ],
+   "pivot": [
+    0,
+    6.452,
+    -2.699
+   ],
+   "parent": "head_or_core",
+   "colour": "#D9E8F2",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "mouth_cavity",
+   "game_name": "Boss_SkyWhale__mouth_cavity__6E2A38",
+   "triangles": 72,
+   "vertices": 71,
+   "size": [
+    4.408,
+    2.045,
+    0.688
+   ],
+   "pivot": [
+    0,
+    7.142,
+    -5.491
+   ],
+   "parent": "head_or_core",
+   "colour": "#6E2A38",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "lip_top",
+   "game_name": "Boss_SkyWhale__lip_top__5F8FB4",
+   "triangles": 68,
+   "vertices": 80,
+   "size": [
+    4.721,
+    0.712,
+    0.601
+   ],
+   "pivot": [
+    0,
+    7.438,
+    -5.491
+   ],
+   "parent": "head_or_core",
+   "colour": "#5F8FB4",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "lower_jaw",
+   "game_name": "Boss_SkyWhale__lower_jaw__D9E8F2",
+   "triangles": 68,
+   "vertices": 80,
+   "size": [
+    4.792,
+    2.367,
+    0.688
+   ],
+   "pivot": [
+    0,
+    6.156,
+    -3.879
+   ],
+   "parent": "head_or_core",
+   "colour": "#D9E8F2",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "eye_ring_L",
+   "game_name": "Boss_SkyWhale__eye_ring_L__1D2F4C",
+   "triangles": 80,
+   "vertices": 80,
+   "size": [
+    1.488,
+    1.426,
+    0.761
+   ],
+   "pivot": [
+    -1.773,
+    9.362,
+    -5.451
+   ],
+   "parent": "head_or_core",
+   "colour": "#1D2F4C",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "eye_L",
+   "game_name": "Boss_SkyWhale__eye_L__FFF0A0",
+   "triangles": 36,
+   "vertices": 40,
+   "size": [
+    1.14,
+    1.163,
+    0.65
+   ],
+   "pivot": [
+    -1.773,
+    9.362,
+    -5.451
+   ],
+   "parent": "head_or_core",
+   "colour": "#FFF0A0",
+   "glow": true,
+   "roblox_material": "Neon"
+  },
+  {
+   "name": "eye_lid_L",
+   "game_name": "Boss_SkyWhale__eye_lid_L__8DBBD8",
+   "triangles": 12,
+   "vertices": 24,
+   "size": [
+    1.34,
+    0.197,
+    0.765
+   ],
+   "pivot": [
+    -1.773,
+    10.151,
+    -5.746
+   ],
+   "parent": "head_or_core",
+   "colour": "#8DBBD8",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "brow_L",
+   "game_name": "Boss_SkyWhale__brow_L__5F8FB4",
+   "triangles": 20,
+   "vertices": 32,
+   "size": [
+    1.272,
+    0.483,
+    0.733
+   ],
+   "pivot": [
+    -1.773,
+    10.496,
+    -5.451
+   ],
+   "parent": "head_or_core",
+   "colour": "#5F8FB4",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "cheek_L",
+   "game_name": "Boss_SkyWhale__cheek_L__F29C98",
+   "triangles": 28,
+   "vertices": 36,
+   "size": [
+    0.997,
+    0.71,
+    1.455
+   ],
+   "pivot": [
+    -2.875,
+    8.375,
+    -4.704
+   ],
+   "parent": "head_or_core",
+   "colour": "#F29C98",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "eye_ring_R",
+   "game_name": "Boss_SkyWhale__eye_ring_R__1D2F4C",
+   "triangles": 80,
+   "vertices": 80,
+   "size": [
+    1.488,
+    1.426,
+    0.761
+   ],
+   "pivot": [
+    1.773,
+    9.362,
+    -5.451
+   ],
+   "parent": "head_or_core",
+   "colour": "#1D2F4C",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "eye_R",
+   "game_name": "Boss_SkyWhale__eye_R__FFF0A0",
+   "triangles": 36,
+   "vertices": 40,
+   "size": [
+    1.14,
+    1.163,
+    0.65
+   ],
+   "pivot": [
+    1.773,
+    9.362,
+    -5.451
+   ],
+   "parent": "head_or_core",
+   "colour": "#FFF0A0",
+   "glow": true,
+   "roblox_material": "Neon"
+  },
+  {
+   "name": "eye_lid_R",
+   "game_name": "Boss_SkyWhale__eye_lid_R__8DBBD8",
+   "triangles": 12,
+   "vertices": 24,
+   "size": [
+    1.34,
+    0.197,
+    0.765
+   ],
+   "pivot": [
+    1.773,
+    10.151,
+    -5.746
+   ],
+   "parent": "head_or_core",
+   "colour": "#8DBBD8",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "brow_R",
+   "game_name": "Boss_SkyWhale__brow_R__5F8FB4",
+   "triangles": 20,
+   "vertices": 32,
+   "size": [
+    1.272,
+    0.483,
+    0.733
+   ],
+   "pivot": [
+    1.773,
+    10.496,
+    -5.451
+   ],
+   "parent": "head_or_core",
+   "colour": "#5F8FB4",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "cheek_R",
+   "game_name": "Boss_SkyWhale__cheek_R__F29C98",
+   "triangles": 28,
+   "vertices": 36,
+   "size": [
+    0.997,
+    0.71,
+    1.455
+   ],
+   "pivot": [
+    2.875,
+    8.375,
+    -4.704
+   ],
+   "parent": "head_or_core",
+   "colour": "#F29C98",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "face_seams",
+   "game_name": "Boss_SkyWhale__face_seams__5F8FB4",
+   "triangles": 66,
+   "vertices": 130,
+   "size": [
+    1.556,
+    1.987,
+    2.514
+   ],
+   "pivot": [
+    0,
+    10.792,
+    -3.879
+   ],
+   "parent": "head_or_core",
+   "colour": "#5F8FB4",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "harness_rivets",
+   "game_name": "Boss_SkyWhale__harness_rivets__A8702C",
+   "triangles": 56,
+   "vertices": 168,
+   "size": [
+    8.174,
+    6.145,
+    3.735
+   ],
+   "pivot": [
+    0,
+    8.523,
+    -2.699
+   ],
+   "parent": "harness_bands",
+   "colour": "#A8702C",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "weak_core_2",
+   "game_name": "Boss_SkyWhale__weak_core_2__7FE8FF",
+   "triangles": 32,
+   "vertices": 36,
+   "size": [
+    0.422,
+    1.301,
+    1.317
+   ],
+   "pivot": [
+    -3.712,
+    8.721,
+    0.741
+   ],
+   "parent": "side_gear_L",
+   "colour": "#7FE8FF",
+   "glow": true,
+   "roblox_material": "Neon"
+  },
+  {
+   "name": "core_bezel_L",
+   "game_name": "Boss_SkyWhale__core_bezel_L__A8702C",
+   "triangles": 64,
+   "vertices": 64,
+   "size": [
+    0.287,
+    1.657,
+    1.651
+   ],
+   "pivot": [
+    -3.712,
+    8.721,
+    0.741
+   ],
+   "parent": "side_gear_L",
+   "colour": "#A8702C",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "weak_core_3",
+   "game_name": "Boss_SkyWhale__weak_core_3__7FE8FF",
+   "triangles": 32,
+   "vertices": 36,
+   "size": [
+    0.422,
+    1.301,
+    1.317
+   ],
+   "pivot": [
+    3.712,
+    8.721,
+    0.741
+   ],
+   "parent": "side_gear_R",
+   "colour": "#7FE8FF",
+   "glow": true,
+   "roblox_material": "Neon"
+  },
+  {
+   "name": "core_bezel_R",
+   "game_name": "Boss_SkyWhale__core_bezel_R__A8702C",
+   "triangles": 64,
+   "vertices": 64,
+   "size": [
+    0.287,
+    1.657,
+    1.651
+   ],
+   "pivot": [
+    3.712,
+    8.721,
+    0.741
+   ],
+   "parent": "side_gear_R",
+   "colour": "#A8702C",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "chimney_rims",
+   "game_name": "Boss_SkyWhale__chimney_rims__E6AE45",
+   "triangles": 80,
+   "vertices": 144,
+   "size": [
+    2.674,
+    1.753,
+    2.086
+   ],
+   "pivot": [
+    0,
+    13.16,
+    -1.126
+   ],
+   "parent": "chimneys",
+   "colour": "#E6AE45",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "wing_trim_L",
+   "game_name": "Boss_SkyWhale__wing_trim_L__E6AE45",
+   "triangles": 120,
+   "vertices": 164,
+   "size": [
+    3.47,
+    4.039,
+    3.536
+   ],
+   "pivot": [
+    -3.162,
+    7.635,
+    -1.716
+   ],
+   "parent": "wing_L",
+   "colour": "#E6AE45",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "wing_joint_L",
+   "game_name": "Boss_SkyWhale__wing_joint_L__7FE8FF",
+   "triangles": 36,
+   "vertices": 40,
+   "size": [
+    0.92,
+    0.901,
+    0.491
+   ],
+   "pivot": [
+    -3.354,
+    7.635,
+    -2.994
+   ],
+   "parent": "wing_L",
+   "colour": "#7FE8FF",
+   "glow": true,
+   "roblox_material": "Neon"
+  },
+  {
+   "name": "wing_rivets_L",
+   "game_name": "Boss_SkyWhale__wing_rivets_L__A8702C",
+   "triangles": 12,
+   "vertices": 36,
+   "size": [
+    1.821,
+    2.121,
+    1.917
+   ],
+   "pivot": [
+    -4.839,
+    6.156,
+    -1.52
+   ],
+   "parent": "wing_L",
+   "colour": "#A8702C",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "wing_engine_L",
+   "game_name": "Boss_SkyWhale__wing_engine_L__C27444",
+   "triangles": 28,
+   "vertices": 32,
+   "size": [
+    0.689,
+    0.728,
+    1.235
+   ],
+   "pivot": [
+    -4.6,
+    6.254,
+    -1.716
+   ],
+   "parent": "wing_L",
+   "colour": "#C27444",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "wing_trim_R",
+   "game_name": "Boss_SkyWhale__wing_trim_R__E6AE45",
+   "triangles": 120,
+   "vertices": 164,
+   "size": [
+    3.388,
+    4.039,
+    3.536
+   ],
+   "pivot": [
+    3.162,
+    7.635,
+    -1.716
+   ],
+   "parent": "wing_R",
+   "colour": "#E6AE45",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "wing_joint_R",
+   "game_name": "Boss_SkyWhale__wing_joint_R__7FE8FF",
+   "triangles": 36,
+   "vertices": 40,
+   "size": [
+    0.92,
+    0.901,
+    0.491
+   ],
+   "pivot": [
+    3.354,
+    7.635,
+    -2.994
+   ],
+   "parent": "wing_R",
+   "colour": "#7FE8FF",
+   "glow": true,
+   "roblox_material": "Neon"
+  },
+  {
+   "name": "wing_rivets_R",
+   "game_name": "Boss_SkyWhale__wing_rivets_R__A8702C",
+   "triangles": 12,
+   "vertices": 36,
+   "size": [
+    1.821,
+    2.121,
+    1.917
+   ],
+   "pivot": [
+    4.839,
+    6.156,
+    -1.52
+   ],
+   "parent": "wing_R",
+   "colour": "#A8702C",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "wing_engine_R",
+   "game_name": "Boss_SkyWhale__wing_engine_R__C27444",
+   "triangles": 28,
+   "vertices": 32,
+   "size": [
+    0.689,
+    0.728,
+    1.235
+   ],
+   "pivot": [
+    4.6,
+    6.254,
+    -1.716
+   ],
+   "parent": "wing_R",
+   "colour": "#C27444",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "fluke_L",
+   "game_name": "Boss_SkyWhale__fluke_L__78AACB",
+   "triangles": 60,
+   "vertices": 61,
+   "size": [
+    3.019,
+    2.683,
+    2.064
+   ],
+   "pivot": [
+    -0.192,
+    9.806,
+    4.87
+   ],
+   "parent": "tail",
+   "colour": "#78AACB",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "fluke_R",
+   "game_name": "Boss_SkyWhale__fluke_R__78AACB",
+   "triangles": 60,
+   "vertices": 61,
+   "size": [
+    3.019,
+    2.683,
+    2.064
+   ],
+   "pivot": [
+    0.192,
+    9.806,
+    4.87
+   ],
+   "parent": "tail",
+   "colour": "#78AACB",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "tail_mount",
+   "game_name": "Boss_SkyWhale__tail_mount__C27444",
+   "triangles": 92,
+   "vertices": 96,
+   "size": [
+    1.572,
+    1.622,
+    1.109
+   ],
+   "pivot": [
+    0,
+    8.721,
+    4.378
+   ],
+   "parent": "tail",
+   "colour": "#C27444",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "gondola_planks",
+   "game_name": "Boss_SkyWhale__gondola_planks__7E4A27",
+   "triangles": 176,
+   "vertices": 274,
+   "size": [
+    6.154,
+    2.548,
+    8.27
+   ],
+   "pivot": [
+    0,
+    1.914,
+    -0.537
+   ],
+   "parent": "gondola",
+   "colour": "#7E4A27",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "gondola_trim",
+   "game_name": "Boss_SkyWhale__gondola_trim__E6AE45",
+   "triangles": 172,
+   "vertices": 274,
+   "size": [
+    6.549,
+    4.851,
+    8.715
+   ],
+   "pivot": [
+    0,
+    3.591,
+    -0.537
+   ],
+   "parent": "gondola",
+   "colour": "#E6AE45",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "porthole_rings_L",
+   "game_name": "Boss_SkyWhale__porthole_rings_L__A8702C",
+   "triangles": 176,
+   "vertices": 264,
+   "size": [
+    2.731,
+    1.585,
+    6.796
+   ],
+   "pivot": [
+    -2.875,
+    2.654,
+    -0.537
+   ],
+   "parent": "gondola",
+   "colour": "#A8702C",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "porthole_rings_R",
+   "game_name": "Boss_SkyWhale__porthole_rings_R__A8702C",
+   "triangles": 176,
+   "vertices": 264,
+   "size": [
+    2.731,
+    1.585,
+    6.796
+   ],
+   "pivot": [
+    2.875,
+    2.654,
+    -0.537
+   ],
+   "parent": "gondola",
+   "colour": "#A8702C",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "porthole_glass",
+   "game_name": "Boss_SkyWhale__porthole_glass__F7F0C0",
+   "triangles": 160,
+   "vertices": 288,
+   "size": [
+    6.344,
+    1.262,
+    6.52
+   ],
+   "pivot": [
+    0,
+    2.21,
+    -0.537
+   ],
+   "parent": "gondola",
+   "colour": "#F7F0C0",
+   "glow": true,
+   "roblox_material": "Neon"
+  },
+  {
+   "name": "stern_prop",
+   "game_name": "Boss_SkyWhale__stern_prop__E6AE45",
+   "triangles": 68,
+   "vertices": 114,
+   "size": [
+    1.651,
+    1.603,
+    0.993
+   ],
+   "pivot": [
+    0,
+    1.519,
+    3.69
+   ],
+   "parent": "gondola",
+   "colour": "#E6AE45",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "chest_gear",
+   "game_name": "Boss_SkyWhale__chest_gear__E6AE45",
+   "triangles": 128,
+   "vertices": 162,
+   "size": [
+    2.927,
+    3.013,
+    0.491
+   ],
+   "pivot": [
+    0,
+    2.752,
+    -5.058
+   ],
+   "parent": "gondola",
+   "colour": "#E6AE45",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "inner_mouth",
+   "game_name": "Boss_SkyWhale__inner_mouth__FF7A1A",
+   "triangles": 34,
+   "vertices": 44,
+   "size": [
+    2.204,
+    0.817,
+    0.55
+   ],
+   "pivot": [
+    0,
+    7.044,
+    -5.697
+   ],
+   "parent": "mouth_cavity",
+   "colour": "#FF7A1A",
+   "glow": true,
+   "roblox_material": "Neon"
+  },
+  {
+   "name": "belly_grooves",
+   "game_name": "Boss_SkyWhale__belly_grooves__A8C4DA",
+   "triangles": 56,
+   "vertices": 96,
+   "size": [
+    3.501,
+    1.646,
+    1.297
+   ],
+   "pivot": [
+    0,
+    5.465,
+    -4.665
+   ],
+   "parent": "belly",
+   "colour": "#A8C4DA",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "eye_pupil_L",
+   "game_name": "Boss_SkyWhale__eye_pupil_L__1D2F4C",
+   "triangles": 28,
+   "vertices": 32,
+   "size": [
+    0.824,
+    0.888,
+    0.426
+   ],
+   "pivot": [
+    -1.773,
+    9.362,
+    -5.746
+   ],
+   "parent": "eye_L",
+   "colour": "#1D2F4C",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "eye_pupil_R",
+   "game_name": "Boss_SkyWhale__eye_pupil_R__1D2F4C",
+   "triangles": 28,
+   "vertices": 32,
+   "size": [
+    0.824,
+    0.888,
+    0.426
+   ],
+   "pivot": [
+    1.773,
+    9.362,
+    -5.746
+   ],
+   "parent": "eye_R",
+   "colour": "#1D2F4C",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "wing_prop_L",
+   "game_name": "Boss_SkyWhale__wing_prop_L__E6AE45",
+   "triangles": 92,
+   "vertices": 136,
+   "size": [
+    2.254,
+    2.32,
+    0.413
+   ],
+   "pivot": [
+    -4.648,
+    6.156,
+    -2.945
+   ],
+   "parent": "wing_engine_L",
+   "colour": "#E6AE45",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "wing_prop_R",
+   "game_name": "Boss_SkyWhale__wing_prop_R__E6AE45",
+   "triangles": 92,
+   "vertices": 136,
+   "size": [
+    2.254,
+    2.32,
+    0.413
+   ],
+   "pivot": [
+    4.648,
+    6.156,
+    -2.945
+   ],
+   "parent": "wing_engine_R",
+   "colour": "#E6AE45",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "fluke_trim_L",
+   "game_name": "Boss_SkyWhale__fluke_trim_L__E6AE45",
+   "triangles": 28,
+   "vertices": 40,
+   "size": [
+    2.954,
+    2.257,
+    1.575
+   ],
+   "pivot": [
+    -0.192,
+    9.806,
+    4.87
+   ],
+   "parent": "fluke_L",
+   "colour": "#E6AE45",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "fluke_trim_R",
+   "game_name": "Boss_SkyWhale__fluke_trim_R__E6AE45",
+   "triangles": 28,
+   "vertices": 40,
+   "size": [
+    2.954,
+    2.257,
+    1.575
+   ],
+   "pivot": [
+    0.192,
+    9.806,
+    4.87
+   ],
+   "parent": "fluke_R",
+   "colour": "#E6AE45",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "tail_prop",
+   "game_name": "Boss_SkyWhale__tail_prop__E6AE45",
+   "triangles": 88,
+   "vertices": 146,
+   "size": [
+    4.019,
+    4.138,
+    0.555
+   ],
+   "pivot": [
+    0,
+    8.375,
+    5.115
+   ],
+   "parent": "tail_mount",
+   "colour": "#E6AE45",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "core_ring",
+   "game_name": "Boss_SkyWhale__core_ring__A8702C",
+   "triangles": 80,
+   "vertices": 80,
+   "size": [
+    2.051,
+    2.008,
+    0.334
+   ],
+   "pivot": [
+    0,
+    2.752,
+    -5.058
+   ],
+   "parent": "chest_gear",
+   "colour": "#A8702C",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "weak_core_1",
+   "game_name": "Boss_SkyWhale__weak_core_1__7FE8FF",
+   "triangles": 40,
+   "vertices": 44,
+   "size": [
+    1.596,
+    1.66,
+    0.472
+   ],
+   "pivot": [
+    0,
+    2.752,
+    -5.058
+   ],
+   "parent": "chest_gear",
+   "colour": "#7FE8FF",
+   "glow": true,
+   "roblox_material": "Neon"
+  },
+  {
+   "name": "chest_rivets",
+   "game_name": "Boss_SkyWhale__chest_rivets__F6FAFF",
+   "triangles": 24,
+   "vertices": 72,
+   "size": [
+    2.453,
+    2.219,
+    0.275
+   ],
+   "pivot": [
+    0,
+    2.752,
+    -5.058
+   ],
+   "parent": "chest_gear",
+   "colour": "#F6FAFF",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "eye_glint_L",
+   "game_name": "Boss_SkyWhale__eye_glint_L__F6FAFF",
+   "triangles": 12,
+   "vertices": 24,
+   "size": [
+    0.247,
+    0.217,
+    0.214
+   ],
+   "pivot": [
+    -1.773,
+    9.362,
+    -5.864
+   ],
+   "parent": "eye_pupil_L",
+   "colour": "#F6FAFF",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "eye_glint_R",
+   "game_name": "Boss_SkyWhale__eye_glint_R__F6FAFF",
+   "triangles": 12,
+   "vertices": 24,
+   "size": [
+    0.247,
+    0.217,
+    0.214
+   ],
+   "pivot": [
+    1.773,
+    9.362,
+    -5.864
+   ],
+   "parent": "eye_pupil_R",
+   "colour": "#F6FAFF",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  }
+ ],
+ "roblox_joints": [
+  {
+   "name": "j_body",
+   "part0": "Boss_SkyWhale",
+   "part1": "body",
+   "c0_offset": [
+    0,
+    8.523,
+    -0.537
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_belly_rear",
+   "part0": "body",
+   "part1": "belly_rear",
+   "c0_offset": [
+    0,
+    -2.269,
+    0
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_head_or_core",
+   "part0": "body",
+   "part1": "head_or_core",
+   "c0_offset": [
+    0,
+    0,
+    -2.162
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_panel_seams",
+   "part0": "body",
+   "part1": "panel_seams",
+   "c0_offset": [
+    0,
+    2.269,
+    0
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_harness_bands",
+   "part0": "body",
+   "part1": "harness_bands",
+   "c0_offset": [
+    0,
+    0,
+    -2.162
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_skin_rivets",
+   "part0": "body",
+   "part1": "skin_rivets",
+   "c0_offset": [
+    0,
+    0.296,
+    0
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_side_gear_L",
+   "part0": "body",
+   "part1": "side_gear_L",
+   "c0_offset": [
+    -3.712,
+    0.197,
+    1.278
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_side_gear_R",
+   "part0": "body",
+   "part1": "side_gear_R",
+   "c0_offset": [
+    3.712,
+    0.197,
+    1.278
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_chimneys",
+   "part0": "body",
+   "part1": "chimneys",
+   "c0_offset": [
+    0,
+    3.847,
+    -0.59
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_wing_L",
+   "part0": "body",
+   "part1": "wing_L",
+   "c0_offset": [
+    -3.162,
+    -0.888,
+    -1.18
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_wing_R",
+   "part0": "body",
+   "part1": "wing_R",
+   "c0_offset": [
+    3.162,
+    -0.888,
+    -1.18
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_tail",
+   "part0": "body",
+   "part1": "tail",
+   "c0_offset": [
+    0,
+    0.444,
+    4.522
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_ropes",
+   "part0": "body",
+   "part1": "ropes",
+   "c0_offset": [
+    0,
+    -3.453,
+    0
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_gondola",
+   "part0": "body",
+   "part1": "gondola",
+   "c0_offset": [
+    0,
+    -4.636,
+    0
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_belly",
+   "part0": "head_or_core",
+   "part1": "belly",
+   "c0_offset": [
+    0,
+    -2.072,
+    0
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_mouth_cavity",
+   "part0": "head_or_core",
+   "part1": "mouth_cavity",
+   "c0_offset": [
+    0,
+    -1.381,
+    -2.792
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_lip_top",
+   "part0": "head_or_core",
+   "part1": "lip_top",
+   "c0_offset": [
+    0,
+    -1.085,
+    -2.792
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_lower_jaw",
+   "part0": "head_or_core",
+   "part1": "lower_jaw",
+   "c0_offset": [
+    0,
+    -2.368,
+    -1.18
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_eye_ring_L",
+   "part0": "head_or_core",
+   "part1": "eye_ring_L",
+   "c0_offset": [
+    -1.773,
+    0.839,
+    -2.752
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_eye_L",
+   "part0": "head_or_core",
+   "part1": "eye_L",
+   "c0_offset": [
+    -1.773,
+    0.839,
+    -2.752
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_eye_lid_L",
+   "part0": "head_or_core",
+   "part1": "eye_lid_L",
+   "c0_offset": [
+    -1.773,
+    1.628,
+    -3.047
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_brow_L",
+   "part0": "head_or_core",
+   "part1": "brow_L",
+   "c0_offset": [
+    -1.773,
+    1.973,
+    -2.752
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_cheek_L",
+   "part0": "head_or_core",
+   "part1": "cheek_L",
+   "c0_offset": [
+    -2.875,
+    -0.148,
+    -2.005
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_eye_ring_R",
+   "part0": "head_or_core",
+   "part1": "eye_ring_R",
+   "c0_offset": [
+    1.773,
+    0.839,
+    -2.752
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_eye_R",
+   "part0": "head_or_core",
+   "part1": "eye_R",
+   "c0_offset": [
+    1.773,
+    0.839,
+    -2.752
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_eye_lid_R",
+   "part0": "head_or_core",
+   "part1": "eye_lid_R",
+   "c0_offset": [
+    1.773,
+    1.628,
+    -3.047
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_brow_R",
+   "part0": "head_or_core",
+   "part1": "brow_R",
+   "c0_offset": [
+    1.773,
+    1.973,
+    -2.752
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_cheek_R",
+   "part0": "head_or_core",
+   "part1": "cheek_R",
+   "c0_offset": [
+    2.875,
+    -0.148,
+    -2.005
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_face_seams",
+   "part0": "head_or_core",
+   "part1": "face_seams",
+   "c0_offset": [
+    0,
+    2.269,
+    -1.18
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_harness_rivets",
+   "part0": "harness_bands",
+   "part1": "harness_rivets",
+   "c0_offset": [
+    0,
+    0,
+    0
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_weak_core_2",
+   "part0": "side_gear_L",
+   "part1": "weak_core_2",
+   "c0_offset": [
+    0,
+    0,
+    0
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_core_bezel_L",
+   "part0": "side_gear_L",
+   "part1": "core_bezel_L",
+   "c0_offset": [
+    0,
+    0,
+    0
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_weak_core_3",
+   "part0": "side_gear_R",
+   "part1": "weak_core_3",
+   "c0_offset": [
+    0,
+    0,
+    0
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_core_bezel_R",
+   "part0": "side_gear_R",
+   "part1": "core_bezel_R",
+   "c0_offset": [
+    0,
+    0,
+    0
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_chimney_rims",
+   "part0": "chimneys",
+   "part1": "chimney_rims",
+   "c0_offset": [
+    0,
+    0.789,
+    0
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_wing_trim_L",
+   "part0": "wing_L",
+   "part1": "wing_trim_L",
+   "c0_offset": [
+    0,
+    0,
+    0
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_wing_joint_L",
+   "part0": "wing_L",
+   "part1": "wing_joint_L",
+   "c0_offset": [
+    -0.192,
+    0,
+    -1.278
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_wing_rivets_L",
+   "part0": "wing_L",
+   "part1": "wing_rivets_L",
+   "c0_offset": [
+    -1.677,
+    -1.48,
+    0.197
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_wing_engine_L",
+   "part0": "wing_L",
+   "part1": "wing_engine_L",
+   "c0_offset": [
+    -1.437,
+    -1.381,
+    0
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_wing_trim_R",
+   "part0": "wing_R",
+   "part1": "wing_trim_R",
+   "c0_offset": [
+    0,
+    0,
+    0
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_wing_joint_R",
+   "part0": "wing_R",
+   "part1": "wing_joint_R",
+   "c0_offset": [
+    0.192,
+    0,
+    -1.278
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_wing_rivets_R",
+   "part0": "wing_R",
+   "part1": "wing_rivets_R",
+   "c0_offset": [
+    1.677,
+    -1.48,
+    0.197
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_wing_engine_R",
+   "part0": "wing_R",
+   "part1": "wing_engine_R",
+   "c0_offset": [
+    1.437,
+    -1.381,
+    0
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_fluke_L",
+   "part0": "tail",
+   "part1": "fluke_L",
+   "c0_offset": [
+    -0.192,
+    0.839,
+    0.885
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_fluke_R",
+   "part0": "tail",
+   "part1": "fluke_R",
+   "c0_offset": [
+    0.192,
+    0.839,
+    0.885
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_tail_mount",
+   "part0": "tail",
+   "part1": "tail_mount",
+   "c0_offset": [
+    0,
+    -0.247,
+    0.393
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_gondola_planks",
+   "part0": "gondola",
+   "part1": "gondola_planks",
+   "c0_offset": [
+    0,
+    -1.973,
+    0
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_gondola_trim",
+   "part0": "gondola",
+   "part1": "gondola_trim",
+   "c0_offset": [
+    0,
+    -0.296,
+    0
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_porthole_rings_L",
+   "part0": "gondola",
+   "part1": "porthole_rings_L",
+   "c0_offset": [
+    -2.875,
+    -1.233,
+    0
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_porthole_rings_R",
+   "part0": "gondola",
+   "part1": "porthole_rings_R",
+   "c0_offset": [
+    2.875,
+    -1.233,
+    0
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_porthole_glass",
+   "part0": "gondola",
+   "part1": "porthole_glass",
+   "c0_offset": [
+    0,
+    -1.677,
+    0
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_stern_prop",
+   "part0": "gondola",
+   "part1": "stern_prop",
+   "c0_offset": [
+    0,
+    -2.368,
+    4.227
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_chest_gear",
+   "part0": "gondola",
+   "part1": "chest_gear",
+   "c0_offset": [
+    0,
+    -1.134,
+    -4.522
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_inner_mouth",
+   "part0": "mouth_cavity",
+   "part1": "inner_mouth",
+   "c0_offset": [
+    0,
+    -0.099,
+    -0.206
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_belly_grooves",
+   "part0": "belly",
+   "part1": "belly_grooves",
+   "c0_offset": [
+    0,
+    -0.986,
+    -1.966
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_eye_pupil_L",
+   "part0": "eye_L",
+   "part1": "eye_pupil_L",
+   "c0_offset": [
+    0,
+    0,
+    -0.295
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_eye_pupil_R",
+   "part0": "eye_R",
+   "part1": "eye_pupil_R",
+   "c0_offset": [
+    0,
+    0,
+    -0.295
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_wing_prop_L",
+   "part0": "wing_engine_L",
+   "part1": "wing_prop_L",
+   "c0_offset": [
+    -0.048,
+    -0.099,
+    -1.229
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_wing_prop_R",
+   "part0": "wing_engine_R",
+   "part1": "wing_prop_R",
+   "c0_offset": [
+    0.048,
+    -0.099,
+    -1.229
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_fluke_trim_L",
+   "part0": "fluke_L",
+   "part1": "fluke_trim_L",
+   "c0_offset": [
+    0,
+    0,
+    0
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_fluke_trim_R",
+   "part0": "fluke_R",
+   "part1": "fluke_trim_R",
+   "c0_offset": [
+    0,
+    0,
+    0
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_tail_prop",
+   "part0": "tail_mount",
+   "part1": "tail_prop",
+   "c0_offset": [
+    0,
+    -0.345,
+    0.737
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_core_ring",
+   "part0": "chest_gear",
+   "part1": "core_ring",
+   "c0_offset": [
+    0,
+    0,
+    0
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_weak_core_1",
+   "part0": "chest_gear",
+   "part1": "weak_core_1",
+   "c0_offset": [
+    0,
+    0,
+    0
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_chest_rivets",
+   "part0": "chest_gear",
+   "part1": "chest_rivets",
+   "c0_offset": [
+    0,
+    0,
+    0
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_eye_glint_L",
+   "part0": "eye_pupil_L",
+   "part1": "eye_glint_L",
+   "c0_offset": [
+    0,
+    0,
+    -0.118
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_eye_glint_R",
+   "part0": "eye_pupil_R",
+   "part1": "eye_glint_R",
+   "c0_offset": [
+    0,
+    0,
+    -0.118
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  }
+ ],
+ "clips": [
+  {
+   "name": "idle",
+   "duration_s": 4,
+   "loop": true
+  },
+  {
+   "name": "walk",
+   "duration_s": 2.6,
+   "loop": true
+  },
+  {
+   "name": "alert",
+   "duration_s": 1.4,
+   "loop": false
+  },
+  {
+   "name": "attack",
+   "duration_s": 2.8,
+   "loop": false
+  },
+  {
+   "name": "attack2",
+   "duration_s": 3,
+   "loop": false
+  },
+  {
+   "name": "hit",
+   "duration_s": 0.7,
+   "loop": false
+  },
+  {
+   "name": "stun",
+   "duration_s": 2,
+   "loop": true
+  },
+  {
+   "name": "stunned",
+   "duration_s": 3.2,
+   "loop": false
+  },
+  {
+   "name": "death",
+   "duration_s": 3.6,
+   "loop": false
+  },
+  {
+   "name": "respawn",
+   "duration_s": 2,
+   "loop": false
+  },
+  {
+   "name": "victory",
+   "duration_s": 3,
+   "loop": false
+  },
+  {
+   "name": "taunt",
+   "duration_s": 2.4,
+   "loop": false
+  },
+  {
+   "name": "entrance",
+   "duration_s": 4,
+   "loop": false
+  },
+  {
+   "name": "phase2",
+   "duration_s": 2.2,
+   "loop": false
+  },
+  {
+   "name": "phase3",
+   "duration_s": 2.6,
+   "loop": false
+  },
+  {
+   "name": "enrage",
+   "duration_s": 2.4,
+   "loop": false
+  },
+  {
+   "name": "attack1",
+   "duration_s": 2.8,
+   "loop": false
+  }
+ ],
+ "animations": [
+  {
+   "state": "idle",
+   "duration_s": 4,
+   "loop": true,
+   "windup_s": 0,
+   "action_s": 4,
+   "recovery_s": 0,
+   "moving_parts": [
+    "body",
+    "head_or_core",
+    "wing_L",
+    "wing_R",
+    "tail",
+    "tail_mount",
+    "gondola",
+    "mouth_cavity",
+    "weak_core_1",
+    "weak_core_2",
+    "weak_core_3",
+    "chest_gear",
+    "side_gear_L",
+    "side_gear_R",
+    "wing_prop_L",
+    "wing_prop_R",
+    "tail_prop",
+    "stern_prop",
+    "lower_jaw",
+    "eye_pupil_L",
+    "eye_pupil_R",
+    "eye_lid_L",
+    "eye_lid_R"
+   ]
+  },
+  {
+   "state": "walk",
+   "duration_s": 2.6,
+   "loop": true,
+   "windup_s": 0,
+   "action_s": 2.6,
+   "recovery_s": 0,
+   "moving_parts": [
+    "body",
+    "head_or_core",
+    "wing_L",
+    "wing_R",
+    "tail",
+    "tail_mount",
+    "gondola",
+    "chest_gear",
+    "side_gear_L",
+    "side_gear_R",
+    "lower_jaw",
+    "mouth_cavity",
+    "inner_mouth",
+    "wing_prop_L",
+    "wing_prop_R",
+    "tail_prop",
+    "stern_prop"
+   ]
+  },
+  {
+   "state": "alert",
+   "duration_s": 1.4,
+   "loop": false,
+   "windup_s": 0.3,
+   "action_s": 0.4,
+   "recovery_s": 0.7,
+   "moving_parts": [
+    "body",
+    "wing_L",
+    "wing_R",
+    "wing_prop_L",
+    "wing_prop_R",
+    "tail_prop",
+    "stern_prop",
+    "head_or_core",
+    "tail",
+    "tail_mount",
+    "eye_L",
+    "eye_R",
+    "weak_core_1",
+    "weak_core_2",
+    "weak_core_3",
+    "lower_jaw",
+    "mouth_cavity",
+    "inner_mouth",
+    "brow_L",
+    "brow_R",
+    "gondola",
+    "eye_lid_L",
+    "eye_lid_R"
+   ]
+  },
+  {
+   "state": "attack",
+   "duration_s": 2.8,
+   "loop": false,
+   "windup_s": 1.2,
+   "action_s": 0.35,
+   "recovery_s": 1.25,
+   "moving_parts": [
+    "body",
+    "wing_L",
+    "wing_R",
+    "tail",
+    "weak_core_1",
+    "chest_gear",
+    "side_gear_L",
+    "side_gear_R",
+    "wing_prop_L",
+    "wing_prop_R",
+    "tail_prop",
+    "stern_prop",
+    "lower_jaw",
+    "mouth_cavity",
+    "eye_lid_L",
+    "brow_L",
+    "eye_lid_R",
+    "brow_R",
+    "head_or_core",
+    "tail_mount",
+    "gondola",
+    "inner_mouth"
+   ]
+  },
+  {
+   "state": "attack2",
+   "duration_s": 3,
+   "loop": false,
+   "windup_s": 1.3,
+   "action_s": 0.5,
+   "recovery_s": 1.2,
+   "moving_parts": [
+    "wing_L",
+    "wing_R",
+    "tail",
+    "tail_mount",
+    "weak_core_1",
+    "weak_core_2",
+    "weak_core_3",
+    "chest_gear",
+    "side_gear_L",
+    "side_gear_R",
+    "wing_prop_L",
+    "wing_prop_R",
+    "tail_prop",
+    "stern_prop",
+    "lower_jaw",
+    "mouth_cavity",
+    "brow_L",
+    "brow_R",
+    "body",
+    "gondola",
+    "inner_mouth",
+    "eye_lid_L",
+    "eye_lid_R"
+   ]
+  },
+  {
+   "state": "hit",
+   "duration_s": 0.7,
+   "loop": false,
+   "windup_s": 0.08,
+   "action_s": 0.2,
+   "recovery_s": 0.42,
+   "moving_parts": [
+    "body",
+    "head_or_core",
+    "wing_L",
+    "wing_R",
+    "tail",
+    "tail_mount",
+    "gondola",
+    "weak_core_1",
+    "weak_core_2",
+    "weak_core_3",
+    "chest_gear",
+    "side_gear_L",
+    "side_gear_R",
+    "wing_prop_L",
+    "wing_prop_R",
+    "tail_prop",
+    "stern_prop",
+    "lower_jaw",
+    "mouth_cavity",
+    "inner_mouth",
+    "eye_lid_L",
+    "brow_L",
+    "eye_lid_R",
+    "brow_R"
+   ]
+  },
+  {
+   "state": "stun",
+   "duration_s": 2,
+   "loop": true,
+   "windup_s": 0,
+   "action_s": 2,
+   "recovery_s": 0,
+   "moving_parts": [
+    "body",
+    "head_or_core",
+    "wing_L",
+    "wing_R",
+    "gondola",
+    "tail",
+    "tail_mount",
+    "lower_jaw",
+    "mouth_cavity",
+    "inner_mouth",
+    "eye_lid_L",
+    "brow_L",
+    "eye_pupil_L",
+    "eye_lid_R",
+    "brow_R",
+    "eye_pupil_R",
+    "wing_prop_L",
+    "wing_prop_R",
+    "tail_prop",
+    "stern_prop"
+   ]
+  },
+  {
+   "state": "stunned",
+   "duration_s": 3.2,
+   "loop": false,
+   "windup_s": 0.6,
+   "action_s": 1.9,
+   "recovery_s": 0.7,
+   "moving_parts": [
+    "body",
+    "head_or_core",
+    "wing_L",
+    "wing_R",
+    "tail",
+    "tail_mount",
+    "gondola",
+    "weak_core_1",
+    "weak_core_2",
+    "weak_core_3",
+    "wing_prop_L",
+    "wing_prop_R",
+    "tail_prop",
+    "stern_prop",
+    "lower_jaw",
+    "mouth_cavity",
+    "inner_mouth",
+    "eye_lid_L",
+    "brow_L",
+    "eye_lid_R",
+    "brow_R"
+   ]
+  },
+  {
+   "state": "death",
+   "duration_s": 3.6,
+   "loop": false,
+   "windup_s": 1.2,
+   "action_s": 1.4,
+   "recovery_s": 1,
+   "moving_parts": [
+    "body",
+    "weak_core_1",
+    "weak_core_2",
+    "weak_core_3",
+    "wing_prop_L",
+    "wing_prop_R",
+    "tail_prop",
+    "stern_prop",
+    "side_gear_L",
+    "side_gear_R",
+    "chest_gear",
+    "lower_jaw",
+    "mouth_cavity",
+    "brow_L",
+    "brow_R",
+    "inner_mouth",
+    "eye_lid_L",
+    "eye_lid_R",
+    "head_or_core",
+    "wing_L",
+    "wing_R",
+    "gondola",
+    "chimneys",
+    "tail"
+   ]
+  },
+  {
+   "state": "respawn",
+   "duration_s": 2,
+   "loop": false,
+   "windup_s": 0.2,
+   "action_s": 1.1,
+   "recovery_s": 0.7,
+   "moving_parts": [
+    "eye_lid_L",
+    "eye_lid_R",
+    "wing_prop_L",
+    "wing_prop_R",
+    "tail_prop",
+    "stern_prop",
+    "wing_L",
+    "wing_R"
+   ]
+  },
+  {
+   "state": "victory",
+   "duration_s": 3,
+   "loop": false,
+   "windup_s": 0.5,
+   "action_s": 1.9,
+   "recovery_s": 0.6,
+   "moving_parts": [
+    "body",
+    "wing_L",
+    "wing_R",
+    "tail",
+    "tail_mount",
+    "wing_prop_L",
+    "wing_prop_R",
+    "tail_prop",
+    "stern_prop",
+    "lower_jaw",
+    "mouth_cavity",
+    "inner_mouth",
+    "eye_lid_L",
+    "brow_L",
+    "eye_lid_R",
+    "brow_R",
+    "gondola",
+    "chest_gear",
+    "side_gear_L",
+    "side_gear_R"
+   ]
+  },
+  {
+   "state": "taunt",
+   "duration_s": 2.4,
+   "loop": false,
+   "windup_s": 0.5,
+   "action_s": 1.4,
+   "recovery_s": 0.5,
+   "moving_parts": [
+    "body",
+    "head_or_core",
+    "wing_L",
+    "wing_R",
+    "tail",
+    "wing_prop_L",
+    "wing_prop_R",
+    "tail_prop",
+    "stern_prop",
+    "lower_jaw",
+    "mouth_cavity",
+    "eye_lid_L",
+    "brow_L",
+    "eye_lid_R",
+    "brow_R",
+    "tail_mount",
+    "inner_mouth",
+    "weak_core_1",
+    "weak_core_2",
+    "weak_core_3"
+   ]
+  },
+  {
+   "state": "entrance",
+   "duration_s": 4,
+   "loop": false,
+   "windup_s": 1.4,
+   "action_s": 1.6,
+   "recovery_s": 1,
+   "moving_parts": [
+    "body",
+    "eye_lid_L",
+    "eye_lid_R",
+    "wing_L",
+    "wing_R",
+    "gondola",
+    "wing_prop_L",
+    "wing_prop_R",
+    "tail_prop",
+    "stern_prop",
+    "weak_core_1",
+    "weak_core_2",
+    "weak_core_3",
+    "head_or_core",
+    "tail",
+    "tail_mount",
+    "lower_jaw",
+    "mouth_cavity",
+    "inner_mouth",
+    "brow_L",
+    "brow_R"
+   ]
+  },
+  {
+   "state": "phase2",
+   "duration_s": 2.2,
+   "loop": false,
+   "windup_s": 0.6,
+   "action_s": 0.8,
+   "recovery_s": 0.8,
+   "moving_parts": [
+    "body",
+    "wing_L",
+    "wing_R",
+    "tail",
+    "weak_core_1",
+    "weak_core_2",
+    "weak_core_3",
+    "wing_prop_L",
+    "wing_prop_R",
+    "tail_prop",
+    "stern_prop",
+    "lower_jaw",
+    "mouth_cavity",
+    "brow_L",
+    "brow_R",
+    "head_or_core",
+    "side_gear_L",
+    "side_gear_R",
+    "chest_gear",
+    "inner_mouth",
+    "tail_mount",
+    "gondola",
+    "wing_joint_L",
+    "wing_joint_R",
+    "eye_lid_L",
+    "eye_lid_R"
+   ]
+  },
+  {
+   "state": "phase3",
+   "duration_s": 2.6,
+   "loop": false,
+   "windup_s": 0.7,
+   "action_s": 1,
+   "recovery_s": 0.9,
+   "moving_parts": [
+    "body",
+    "wing_L",
+    "wing_R",
+    "tail",
+    "weak_core_1",
+    "weak_core_2",
+    "weak_core_3",
+    "wing_prop_L",
+    "wing_prop_R",
+    "tail_prop",
+    "stern_prop",
+    "lower_jaw",
+    "mouth_cavity",
+    "brow_L",
+    "brow_R",
+    "head_or_core",
+    "tail_mount",
+    "gondola",
+    "side_gear_L",
+    "side_gear_R",
+    "chest_gear",
+    "inner_mouth",
+    "wing_joint_L",
+    "wing_joint_R",
+    "eye_lid_L",
+    "eye_lid_R"
+   ]
+  },
+  {
+   "state": "enrage",
+   "duration_s": 2.4,
+   "loop": false,
+   "windup_s": 0.6,
+   "action_s": 1.2,
+   "recovery_s": 0.6,
+   "moving_parts": [
+    "body",
+    "wing_L",
+    "wing_R",
+    "tail",
+    "weak_core_1",
+    "weak_core_2",
+    "weak_core_3",
+    "wing_prop_L",
+    "wing_prop_R",
+    "tail_prop",
+    "stern_prop",
+    "lower_jaw",
+    "mouth_cavity",
+    "eye_lid_L",
+    "brow_L",
+    "eye_lid_R",
+    "brow_R",
+    "head_or_core",
+    "tail_mount",
+    "gondola",
+    "chest_gear",
+    "side_gear_L",
+    "side_gear_R",
+    "inner_mouth"
+   ]
+  }
+ ]
+}

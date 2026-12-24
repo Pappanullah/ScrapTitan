@@ -1,0 +1,3542 @@
+{
+ "id": "Boss_RustKraken",
+ "type": "BOSS",
+ "unit": "1 = 1 stud",
+ "front": "-Z",
+ "total_triangles": 4989,
+ "budget": 5000,
+ "bbox": [
+  12,
+  14,
+  12
+ ],
+ "ground_offset": 0,
+ "symmetry_error": 0.058,
+ "fit_scale_per_axis": [
+  0.961,
+  1.003,
+  1.107
+ ],
+ "parts": [
+  {
+   "name": "body",
+   "game_name": "Boss_RustKraken__body__D96A28",
+   "triangles": 136,
+   "vertices": 70,
+   "size": [
+    3.843,
+    3.611,
+    4.316
+   ],
+   "pivot": [
+    0,
+    3.357,
+    0.454
+   ],
+   "parent": "Boss_RustKraken",
+   "colour": "#D96A28",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "head_or_core",
+   "game_name": "Boss_RustKraken__head_or_core__D96A28",
+   "triangles": 252,
+   "vertices": 128,
+   "size": [
+    5.903,
+    5.832,
+    6.264
+   ],
+   "pivot": [
+    0,
+    6.868,
+    0.454
+   ],
+   "parent": "body",
+   "colour": "#D96A28",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "collar",
+   "game_name": "Boss_RustKraken__collar__D79E38",
+   "triangles": 68,
+   "vertices": 60,
+   "size": [
+    3.306,
+    0.672,
+    3.677
+   ],
+   "pivot": [
+    0,
+    6.567,
+    0.454
+   ],
+   "parent": "body",
+   "colour": "#D79E38",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "body_bands",
+   "game_name": "Boss_RustKraken__body_bands__D79E38",
+   "triangles": 90,
+   "vertices": 143,
+   "size": [
+    3.476,
+    1.956,
+    3.829
+   ],
+   "pivot": [
+    0,
+    4.46,
+    0.454
+   ],
+   "parent": "body",
+   "colour": "#D79E38",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "chest_gear",
+   "game_name": "Boss_RustKraken__chest_gear__D79E38",
+   "triangles": 112,
+   "vertices": 142,
+   "size": [
+    2.322,
+    2.427,
+    0.398
+   ],
+   "pivot": [
+    0,
+    4.661,
+    -1.643
+   ],
+   "parent": "body",
+   "colour": "#D79E38",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "back_gear",
+   "game_name": "Boss_RustKraken__back_gear__D79E38",
+   "triangles": 112,
+   "vertices": 142,
+   "size": [
+    2.322,
+    2.427,
+    0.398
+   ],
+   "pivot": [
+    0,
+    4.561,
+    2.567
+   ],
+   "parent": "body",
+   "colour": "#D79E38",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "back_pipe",
+   "game_name": "Boss_RustKraken__back_pipe__A9491F",
+   "triangles": 68,
+   "vertices": 120,
+   "size": [
+    1.78,
+    2.432,
+    1.639
+   ],
+   "pivot": [
+    -0.961,
+    5.263,
+    2.114
+   ],
+   "parent": "body",
+   "colour": "#A9491F",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "leg_front_L",
+   "game_name": "Boss_RustKraken__leg_front_L__D96A28",
+   "triangles": 80,
+   "vertices": 65,
+   "size": [
+    2.328,
+    2.871,
+    3.683
+   ],
+   "pivot": [
+    -0.499,
+    3.307,
+    -0.646
+   ],
+   "parent": "body",
+   "colour": "#D96A28",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "leg_side_L",
+   "game_name": "Boss_RustKraken__leg_side_L__D96A28",
+   "triangles": 80,
+   "vertices": 58,
+   "size": [
+    3.285,
+    2.868,
+    1.851
+   ],
+   "pivot": [
+    -1.034,
+    3.307,
+    0.201
+   ],
+   "parent": "body",
+   "colour": "#D96A28",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "leg_back_L",
+   "game_name": "Boss_RustKraken__leg_back_L__D96A28",
+   "triangles": 80,
+   "vertices": 64,
+   "size": [
+    2.614,
+    2.882,
+    3.392
+   ],
+   "pivot": [
+    -0.643,
+    3.307,
+    1.39
+   ],
+   "parent": "body",
+   "colour": "#D96A28",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "arm_L",
+   "game_name": "Boss_RustKraken__arm_L__D96A28",
+   "triangles": 80,
+   "vertices": 56,
+   "size": [
+    2.394,
+    1.808,
+    1.47
+   ],
+   "pivot": [
+    -1.683,
+    5.313,
+    0.454
+   ],
+   "parent": "body",
+   "colour": "#D96A28",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "shoulder_L",
+   "game_name": "Boss_RustKraken__shoulder_L__D79E38",
+   "triangles": 28,
+   "vertices": 36,
+   "size": [
+    0.734,
+    1.697,
+    1.836
+   ],
+   "pivot": [
+    -1.683,
+    5.313,
+    0.454
+   ],
+   "parent": "body",
+   "colour": "#D79E38",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "leg_front_R",
+   "game_name": "Boss_RustKraken__leg_front_R__D96A28",
+   "triangles": 80,
+   "vertices": 68,
+   "size": [
+    2.302,
+    2.871,
+    3.649
+   ],
+   "pivot": [
+    0.499,
+    3.307,
+    -0.646
+   ],
+   "parent": "body",
+   "colour": "#D96A28",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "leg_side_R",
+   "game_name": "Boss_RustKraken__leg_side_R__D96A28",
+   "triangles": 80,
+   "vertices": 60,
+   "size": [
+    3.269,
+    2.868,
+    1.906
+   ],
+   "pivot": [
+    1.034,
+    3.307,
+    0.201
+   ],
+   "parent": "body",
+   "colour": "#D96A28",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "leg_back_R",
+   "game_name": "Boss_RustKraken__leg_back_R__D96A28",
+   "triangles": 80,
+   "vertices": 56,
+   "size": [
+    2.622,
+    2.882,
+    3.409
+   ],
+   "pivot": [
+    0.643,
+    3.307,
+    1.39
+   ],
+   "parent": "body",
+   "colour": "#D96A28",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "arm_R",
+   "game_name": "Boss_RustKraken__arm_R__D96A28",
+   "triangles": 80,
+   "vertices": 56,
+   "size": [
+    2.385,
+    1.808,
+    1.499
+   ],
+   "pivot": [
+    1.683,
+    5.313,
+    0.454
+   ],
+   "parent": "body",
+   "colour": "#D96A28",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "shoulder_R",
+   "game_name": "Boss_RustKraken__shoulder_R__D79E38",
+   "triangles": 28,
+   "vertices": 36,
+   "size": [
+    0.734,
+    1.697,
+    1.836
+   ],
+   "pivot": [
+    1.683,
+    5.313,
+    0.454
+   ],
+   "parent": "body",
+   "colour": "#D79E38",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "head_seams",
+   "game_name": "Boss_RustKraken__head_seams__A9491F",
+   "triangles": 134,
+   "vertices": 182,
+   "size": [
+    6.37,
+    5.544,
+    4.934
+   ],
+   "pivot": [
+    0,
+    9.677,
+    0.454
+   ],
+   "parent": "head_or_core",
+   "colour": "#A9491F",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "head_rivets",
+   "game_name": "Boss_RustKraken__head_rivets__D79E38",
+   "triangles": 56,
+   "vertices": 168,
+   "size": [
+    5.948,
+    3.386,
+    5.083
+   ],
+   "pivot": [
+    0,
+    9.677,
+    0.454
+   ],
+   "parent": "head_or_core",
+   "colour": "#D79E38",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "head_patch",
+   "game_name": "Boss_RustKraken__head_patch__A9491F",
+   "triangles": 12,
+   "vertices": 23,
+   "size": [
+    1.779,
+    1.555,
+    2.123
+   ],
+   "pivot": [
+    1.25,
+    10.88,
+    3.111
+   ],
+   "parent": "head_or_core",
+   "colour": "#A9491F",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "eye_ring_L",
+   "game_name": "Boss_RustKraken__eye_ring_L__D79E38",
+   "triangles": 80,
+   "vertices": 80,
+   "size": [
+    2.461,
+    2.442,
+    0.797
+   ],
+   "pivot": [
+    -1.327,
+    9.275,
+    -2.556
+   ],
+   "parent": "head_or_core",
+   "colour": "#D79E38",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "eye_L",
+   "game_name": "Boss_RustKraken__eye_L__FFF0A0",
+   "triangles": 44,
+   "vertices": 48,
+   "size": [
+    1.846,
+    1.926,
+    0.376
+   ],
+   "pivot": [
+    -1.327,
+    9.275,
+    -2.556
+   ],
+   "parent": "head_or_core",
+   "colour": "#FFF0A0",
+   "glow": true,
+   "roblox_material": "Neon"
+  },
+  {
+   "name": "eye_lid_L",
+   "game_name": "Boss_RustKraken__eye_lid_L__D96A28",
+   "triangles": 28,
+   "vertices": 34,
+   "size": [
+    1.731,
+    0.251,
+    0.243
+   ],
+   "pivot": [
+    -1.327,
+    10.309,
+    -2.888
+   ],
+   "parent": "head_or_core",
+   "colour": "#D96A28",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "goggle_knob_L",
+   "game_name": "Boss_RustKraken__goggle_knob_L__D79E38",
+   "triangles": 36,
+   "vertices": 66,
+   "size": [
+    1.033,
+    0.953,
+    1.104
+   ],
+   "pivot": [
+    -2.596,
+    9.275,
+    -1.316
+   ],
+   "parent": "head_or_core",
+   "colour": "#D79E38",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "eye_ring_R",
+   "game_name": "Boss_RustKraken__eye_ring_R__D79E38",
+   "triangles": 80,
+   "vertices": 80,
+   "size": [
+    2.461,
+    2.442,
+    0.797
+   ],
+   "pivot": [
+    1.327,
+    9.275,
+    -2.556
+   ],
+   "parent": "head_or_core",
+   "colour": "#D79E38",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "eye_R",
+   "game_name": "Boss_RustKraken__eye_R__FFF0A0",
+   "triangles": 44,
+   "vertices": 48,
+   "size": [
+    1.846,
+    1.926,
+    0.376
+   ],
+   "pivot": [
+    1.327,
+    9.275,
+    -2.556
+   ],
+   "parent": "head_or_core",
+   "colour": "#FFF0A0",
+   "glow": true,
+   "roblox_material": "Neon"
+  },
+  {
+   "name": "eye_lid_R",
+   "game_name": "Boss_RustKraken__eye_lid_R__D96A28",
+   "triangles": 28,
+   "vertices": 34,
+   "size": [
+    1.731,
+    0.251,
+    0.243
+   ],
+   "pivot": [
+    1.327,
+    10.309,
+    -2.888
+   ],
+   "parent": "head_or_core",
+   "colour": "#D96A28",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "goggle_knob_R",
+   "game_name": "Boss_RustKraken__goggle_knob_R__D79E38",
+   "triangles": 36,
+   "vertices": 66,
+   "size": [
+    1.033,
+    0.953,
+    1.104
+   ],
+   "pivot": [
+    2.596,
+    9.275,
+    -1.316
+   ],
+   "parent": "head_or_core",
+   "colour": "#D79E38",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "goggle_bridge",
+   "game_name": "Boss_RustKraken__goggle_bridge__D79E38",
+   "triangles": 12,
+   "vertices": 24,
+   "size": [
+    0.327,
+    0.281,
+    0.443
+   ],
+   "pivot": [
+    0,
+    9.526,
+    -2.755
+   ],
+   "parent": "head_or_core",
+   "colour": "#D79E38",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "mouth",
+   "game_name": "Boss_RustKraken__mouth__3B2228",
+   "triangles": 30,
+   "vertices": 40,
+   "size": [
+    2.308,
+    1.063,
+    1.524
+   ],
+   "pivot": [
+    0,
+    7.67,
+    -1.98
+   ],
+   "parent": "head_or_core",
+   "colour": "#3B2228",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "gauge_ring",
+   "game_name": "Boss_RustKraken__gauge_ring__D79E38",
+   "triangles": 72,
+   "vertices": 72,
+   "size": [
+    1.79,
+    1.897,
+    0.553
+   ],
+   "pivot": [
+    0,
+    11.583,
+    -2.224
+   ],
+   "parent": "head_or_core",
+   "colour": "#D79E38",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "prop_shaft",
+   "game_name": "Boss_RustKraken__prop_shaft__D79E38",
+   "triangles": 64,
+   "vertices": 76,
+   "size": [
+    1.192,
+    1.073,
+    1.305
+   ],
+   "pivot": [
+    0,
+    12.535,
+    0.454
+   ],
+   "parent": "head_or_core",
+   "colour": "#D79E38",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "head_pipe",
+   "game_name": "Boss_RustKraken__head_pipe__A9491F",
+   "triangles": 56,
+   "vertices": 72,
+   "size": [
+    1.924,
+    1.998,
+    1.495
+   ],
+   "pivot": [
+    -2.019,
+    11.482,
+    1.118
+   ],
+   "parent": "head_or_core",
+   "colour": "#A9491F",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "weak_core_1",
+   "game_name": "Boss_RustKraken__weak_core_1__7FE8FF",
+   "triangles": 36,
+   "vertices": 40,
+   "size": [
+    1.385,
+    1.374,
+    0.465
+   ],
+   "pivot": [
+    0,
+    4.661,
+    -1.643
+   ],
+   "parent": "chest_gear",
+   "colour": "#7FE8FF",
+   "glow": true,
+   "roblox_material": "Neon"
+  },
+  {
+   "name": "weak_core_2",
+   "game_name": "Boss_RustKraken__weak_core_2__7FE8FF",
+   "triangles": 36,
+   "vertices": 40,
+   "size": [
+    1.385,
+    1.374,
+    0.465
+   ],
+   "pivot": [
+    0,
+    4.561,
+    2.567
+   ],
+   "parent": "back_gear",
+   "colour": "#7FE8FF",
+   "glow": true,
+   "roblox_material": "Neon"
+  },
+  {
+   "name": "leg_ring_front_L",
+   "game_name": "Boss_RustKraken__leg_ring_front_L__D79E38",
+   "triangles": 36,
+   "vertices": 40,
+   "size": [
+    1.131,
+    1.148,
+    1.066
+   ],
+   "pivot": [
+    -1.787,
+    2.343,
+    -3.487
+   ],
+   "parent": "leg_front_L",
+   "colour": "#D79E38",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "tip_front_L",
+   "game_name": "Boss_RustKraken__tip_front_L__D96A28",
+   "triangles": 128,
+   "vertices": 151,
+   "size": [
+    1.715,
+    2.099,
+    3.108
+   ],
+   "pivot": [
+    -1.769,
+    1.451,
+    -3.449
+   ],
+   "parent": "leg_front_L",
+   "colour": "#D96A28",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "knee_band_front_L",
+   "game_name": "Boss_RustKraken__knee_band_front_L__D79E38",
+   "triangles": 24,
+   "vertices": 40,
+   "size": [
+    1.244,
+    0.855,
+    1.433
+   ],
+   "pivot": [
+    -1.769,
+    1.451,
+    -3.449
+   ],
+   "parent": "leg_front_L",
+   "colour": "#D79E38",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "leg_ring_side_L",
+   "game_name": "Boss_RustKraken__leg_ring_side_L__D79E38",
+   "triangles": 36,
+   "vertices": 40,
+   "size": [
+    0.773,
+    1.148,
+    1.304
+   ],
+   "pivot": [
+    -3.711,
+    2.343,
+    -0.454
+   ],
+   "parent": "leg_side_L",
+   "colour": "#D79E38",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "tip_side_L",
+   "game_name": "Boss_RustKraken__tip_side_L__D96A28",
+   "triangles": 128,
+   "vertices": 139,
+   "size": [
+    2.747,
+    2.098,
+    1.478
+   ],
+   "pivot": [
+    -3.668,
+    1.451,
+    -0.443
+   ],
+   "parent": "leg_side_L",
+   "colour": "#D96A28",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "knee_band_side_L",
+   "game_name": "Boss_RustKraken__knee_band_side_L__D79E38",
+   "triangles": 24,
+   "vertices": 40,
+   "size": [
+    1.213,
+    0.846,
+    1.448
+   ],
+   "pivot": [
+    -3.668,
+    1.451,
+    -0.443
+   ],
+   "parent": "leg_side_L",
+   "colour": "#D79E38",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "leg_ring_back_L",
+   "game_name": "Boss_RustKraken__leg_ring_back_L__D79E38",
+   "triangles": 36,
+   "vertices": 40,
+   "size": [
+    1.081,
+    1.148,
+    1.155
+   ],
+   "pivot": [
+    -2.312,
+    2.343,
+    3.818
+   ],
+   "parent": "leg_back_L",
+   "colour": "#D79E38",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "tip_back_L",
+   "game_name": "Boss_RustKraken__tip_back_L__D96A28",
+   "triangles": 128,
+   "vertices": 143,
+   "size": [
+    1.993,
+    2.097,
+    2.792
+   ],
+   "pivot": [
+    -2.28,
+    1.451,
+    3.772
+   ],
+   "parent": "leg_back_L",
+   "colour": "#D96A28",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "knee_band_back_L",
+   "game_name": "Boss_RustKraken__knee_band_back_L__D79E38",
+   "triangles": 24,
+   "vertices": 42,
+   "size": [
+    1.267,
+    0.838,
+    1.431
+   ],
+   "pivot": [
+    -2.28,
+    1.451,
+    3.772
+   ],
+   "parent": "leg_back_L",
+   "colour": "#D79E38",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "elbow_L",
+   "game_name": "Boss_RustKraken__elbow_L__D79E38",
+   "triangles": 44,
+   "vertices": 66,
+   "size": [
+    1.346,
+    1.404,
+    1.749
+   ],
+   "pivot": [
+    -3.606,
+    4.511,
+    0.178
+   ],
+   "parent": "arm_L",
+   "colour": "#D79E38",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "forearm_L",
+   "game_name": "Boss_RustKraken__forearm_L__D96A28",
+   "triangles": 140,
+   "vertices": 110,
+   "size": [
+    2.126,
+    3.503,
+    1.19
+   ],
+   "pivot": [
+    -3.606,
+    4.511,
+    0.178
+   ],
+   "parent": "arm_L",
+   "colour": "#D96A28",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "leg_ring_front_R",
+   "game_name": "Boss_RustKraken__leg_ring_front_R__D79E38",
+   "triangles": 36,
+   "vertices": 40,
+   "size": [
+    1.131,
+    1.148,
+    1.066
+   ],
+   "pivot": [
+    1.787,
+    2.343,
+    -3.487
+   ],
+   "parent": "leg_front_R",
+   "colour": "#D79E38",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "tip_front_R",
+   "game_name": "Boss_RustKraken__tip_front_R__D96A28",
+   "triangles": 128,
+   "vertices": 150,
+   "size": [
+    1.715,
+    2.099,
+    3.108
+   ],
+   "pivot": [
+    1.769,
+    1.451,
+    -3.449
+   ],
+   "parent": "leg_front_R",
+   "colour": "#D96A28",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "knee_band_front_R",
+   "game_name": "Boss_RustKraken__knee_band_front_R__D79E38",
+   "triangles": 24,
+   "vertices": 40,
+   "size": [
+    1.244,
+    0.855,
+    1.433
+   ],
+   "pivot": [
+    1.769,
+    1.451,
+    -3.449
+   ],
+   "parent": "leg_front_R",
+   "colour": "#D79E38",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "leg_ring_side_R",
+   "game_name": "Boss_RustKraken__leg_ring_side_R__D79E38",
+   "triangles": 36,
+   "vertices": 40,
+   "size": [
+    0.773,
+    1.148,
+    1.304
+   ],
+   "pivot": [
+    3.711,
+    2.343,
+    -0.454
+   ],
+   "parent": "leg_side_R",
+   "colour": "#D79E38",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "tip_side_R",
+   "game_name": "Boss_RustKraken__tip_side_R__D96A28",
+   "triangles": 128,
+   "vertices": 144,
+   "size": [
+    2.747,
+    2.098,
+    1.478
+   ],
+   "pivot": [
+    3.668,
+    1.451,
+    -0.443
+   ],
+   "parent": "leg_side_R",
+   "colour": "#D96A28",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "knee_band_side_R",
+   "game_name": "Boss_RustKraken__knee_band_side_R__D79E38",
+   "triangles": 24,
+   "vertices": 40,
+   "size": [
+    1.213,
+    0.846,
+    1.448
+   ],
+   "pivot": [
+    3.668,
+    1.451,
+    -0.443
+   ],
+   "parent": "leg_side_R",
+   "colour": "#D79E38",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "leg_ring_back_R",
+   "game_name": "Boss_RustKraken__leg_ring_back_R__D79E38",
+   "triangles": 36,
+   "vertices": 40,
+   "size": [
+    1.081,
+    1.148,
+    1.155
+   ],
+   "pivot": [
+    2.312,
+    2.343,
+    3.818
+   ],
+   "parent": "leg_back_R",
+   "colour": "#D79E38",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "tip_back_R",
+   "game_name": "Boss_RustKraken__tip_back_R__D96A28",
+   "triangles": 128,
+   "vertices": 157,
+   "size": [
+    1.993,
+    2.097,
+    2.792
+   ],
+   "pivot": [
+    2.28,
+    1.451,
+    3.772
+   ],
+   "parent": "leg_back_R",
+   "colour": "#D96A28",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "knee_band_back_R",
+   "game_name": "Boss_RustKraken__knee_band_back_R__D79E38",
+   "triangles": 24,
+   "vertices": 42,
+   "size": [
+    1.267,
+    0.838,
+    1.431
+   ],
+   "pivot": [
+    2.28,
+    1.451,
+    3.772
+   ],
+   "parent": "leg_back_R",
+   "colour": "#D79E38",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "elbow_R",
+   "game_name": "Boss_RustKraken__elbow_R__D79E38",
+   "triangles": 44,
+   "vertices": 66,
+   "size": [
+    1.346,
+    1.404,
+    1.749
+   ],
+   "pivot": [
+    3.606,
+    4.511,
+    0.178
+   ],
+   "parent": "arm_R",
+   "colour": "#D79E38",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "forearm_R",
+   "game_name": "Boss_RustKraken__forearm_R__D96A28",
+   "triangles": 140,
+   "vertices": 120,
+   "size": [
+    2.126,
+    3.503,
+    1.19
+   ],
+   "pivot": [
+    3.606,
+    4.511,
+    0.178
+   ],
+   "parent": "arm_R",
+   "colour": "#D96A28",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "eye_iris_L",
+   "game_name": "Boss_RustKraken__eye_iris_L__F5B81F",
+   "triangles": 32,
+   "vertices": 36,
+   "size": [
+    1.231,
+    1.304,
+    0.221
+   ],
+   "pivot": [
+    -1.327,
+    9.275,
+    -2.844
+   ],
+   "parent": "eye_L",
+   "colour": "#F5B81F",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "eye_iris_R",
+   "game_name": "Boss_RustKraken__eye_iris_R__F5B81F",
+   "triangles": 32,
+   "vertices": 36,
+   "size": [
+    1.231,
+    1.304,
+    0.221
+   ],
+   "pivot": [
+    1.327,
+    9.275,
+    -2.844
+   ],
+   "parent": "eye_R",
+   "colour": "#F5B81F",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "mouth_inner",
+   "game_name": "Boss_RustKraken__mouth_inner__FF7A1A",
+   "triangles": 15,
+   "vertices": 22,
+   "size": [
+    1.058,
+    0.421,
+    1.066
+   ],
+   "pivot": [
+    0,
+    7.169,
+    -1.98
+   ],
+   "parent": "mouth",
+   "colour": "#FF7A1A",
+   "glow": true,
+   "roblox_material": "Neon"
+  },
+  {
+   "name": "gauge_face",
+   "game_name": "Boss_RustKraken__gauge_face__FBEFD0",
+   "triangles": 36,
+   "vertices": 40,
+   "size": [
+    1.385,
+    1.374,
+    0.266
+   ],
+   "pivot": [
+    0,
+    11.583,
+    -2.224
+   ],
+   "parent": "gauge_ring",
+   "colour": "#FBEFD0",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "weak_core_3",
+   "game_name": "Boss_RustKraken__weak_core_3__7FE8FF",
+   "triangles": 32,
+   "vertices": 36,
+   "size": [
+    1.156,
+    1.225,
+    0.221
+   ],
+   "pivot": [
+    0,
+    11.583,
+    -2.224
+   ],
+   "parent": "gauge_ring",
+   "colour": "#7FE8FF",
+   "glow": true,
+   "roblox_material": "Neon"
+  },
+  {
+   "name": "propeller",
+   "game_name": "Boss_RustKraken__propeller__E8B84A",
+   "triangles": 160,
+   "vertices": 216,
+   "size": [
+    4.195,
+    0.642,
+    0.818
+   ],
+   "pivot": [
+    0,
+    13.539,
+    0.454
+   ],
+   "parent": "prop_shaft",
+   "colour": "#E8B84A",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "leg_light_front_L",
+   "game_name": "Boss_RustKraken__leg_light_front_L__7FE8FF",
+   "triangles": 28,
+   "vertices": 34,
+   "size": [
+    0.68,
+    0.718,
+    0.65
+   ],
+   "pivot": [
+    -1.787,
+    2.343,
+    -3.487
+   ],
+   "parent": "leg_ring_front_L",
+   "colour": "#7FE8FF",
+   "glow": true,
+   "roblox_material": "Neon"
+  },
+  {
+   "name": "suckers_front_L",
+   "game_name": "Boss_RustKraken__suckers_front_L__EDBB7C",
+   "triangles": 64,
+   "vertices": 120,
+   "size": [
+    1.141,
+    1.452,
+    2.07
+   ],
+   "pivot": [
+    -1.769,
+    1.451,
+    -3.449
+   ],
+   "parent": "tip_front_L",
+   "colour": "#EDBB7C",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "leg_light_side_L",
+   "game_name": "Boss_RustKraken__leg_light_side_L__7FE8FF",
+   "triangles": 28,
+   "vertices": 36,
+   "size": [
+    0.487,
+    0.718,
+    0.779
+   ],
+   "pivot": [
+    -3.711,
+    2.343,
+    -0.454
+   ],
+   "parent": "leg_ring_side_L",
+   "colour": "#7FE8FF",
+   "glow": true,
+   "roblox_material": "Neon"
+  },
+  {
+   "name": "suckers_side_L",
+   "game_name": "Boss_RustKraken__suckers_side_L__EDBB7C",
+   "triangles": 64,
+   "vertices": 120,
+   "size": [
+    1.89,
+    1.452,
+    0.885
+   ],
+   "pivot": [
+    -3.668,
+    1.451,
+    -0.443
+   ],
+   "parent": "tip_side_L",
+   "colour": "#EDBB7C",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "leg_light_back_L",
+   "game_name": "Boss_RustKraken__leg_light_back_L__7FE8FF",
+   "triangles": 28,
+   "vertices": 34,
+   "size": [
+    0.655,
+    0.718,
+    0.684
+   ],
+   "pivot": [
+    -2.312,
+    2.343,
+    3.818
+   ],
+   "parent": "leg_ring_back_L",
+   "colour": "#7FE8FF",
+   "glow": true,
+   "roblox_material": "Neon"
+  },
+  {
+   "name": "suckers_back_L",
+   "game_name": "Boss_RustKraken__suckers_back_L__EDBB7C",
+   "triangles": 64,
+   "vertices": 120,
+   "size": [
+    1.343,
+    1.452,
+    1.839
+   ],
+   "pivot": [
+    -2.28,
+    1.451,
+    3.772
+   ],
+   "parent": "tip_back_L",
+   "colour": "#EDBB7C",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "suckers_arm_L",
+   "game_name": "Boss_RustKraken__suckers_arm_L__EDBB7C",
+   "triangles": 48,
+   "vertices": 90,
+   "size": [
+    1.524,
+    2.589,
+    0.359
+   ],
+   "pivot": [
+    -3.606,
+    4.511,
+    0.178
+   ],
+   "parent": "forearm_L",
+   "colour": "#EDBB7C",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "leg_light_front_R",
+   "game_name": "Boss_RustKraken__leg_light_front_R__7FE8FF",
+   "triangles": 28,
+   "vertices": 34,
+   "size": [
+    0.68,
+    0.718,
+    0.65
+   ],
+   "pivot": [
+    1.787,
+    2.343,
+    -3.487
+   ],
+   "parent": "leg_ring_front_R",
+   "colour": "#7FE8FF",
+   "glow": true,
+   "roblox_material": "Neon"
+  },
+  {
+   "name": "suckers_front_R",
+   "game_name": "Boss_RustKraken__suckers_front_R__EDBB7C",
+   "triangles": 64,
+   "vertices": 120,
+   "size": [
+    1.131,
+    1.452,
+    2.07
+   ],
+   "pivot": [
+    1.769,
+    1.451,
+    -3.449
+   ],
+   "parent": "tip_front_R",
+   "colour": "#EDBB7C",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "leg_light_side_R",
+   "game_name": "Boss_RustKraken__leg_light_side_R__7FE8FF",
+   "triangles": 28,
+   "vertices": 36,
+   "size": [
+    0.487,
+    0.718,
+    0.779
+   ],
+   "pivot": [
+    3.711,
+    2.343,
+    -0.454
+   ],
+   "parent": "leg_ring_side_R",
+   "colour": "#7FE8FF",
+   "glow": true,
+   "roblox_material": "Neon"
+  },
+  {
+   "name": "suckers_side_R",
+   "game_name": "Boss_RustKraken__suckers_side_R__EDBB7C",
+   "triangles": 64,
+   "vertices": 120,
+   "size": [
+    1.88,
+    1.452,
+    0.885
+   ],
+   "pivot": [
+    3.668,
+    1.451,
+    -0.443
+   ],
+   "parent": "tip_side_R",
+   "colour": "#EDBB7C",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "leg_light_back_R",
+   "game_name": "Boss_RustKraken__leg_light_back_R__7FE8FF",
+   "triangles": 28,
+   "vertices": 34,
+   "size": [
+    0.655,
+    0.718,
+    0.684
+   ],
+   "pivot": [
+    2.312,
+    2.343,
+    3.818
+   ],
+   "parent": "leg_ring_back_R",
+   "colour": "#7FE8FF",
+   "glow": true,
+   "roblox_material": "Neon"
+  },
+  {
+   "name": "suckers_back_R",
+   "game_name": "Boss_RustKraken__suckers_back_R__EDBB7C",
+   "triangles": 64,
+   "vertices": 120,
+   "size": [
+    1.332,
+    1.452,
+    1.839
+   ],
+   "pivot": [
+    2.28,
+    1.451,
+    3.772
+   ],
+   "parent": "tip_back_R",
+   "colour": "#EDBB7C",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "suckers_arm_R",
+   "game_name": "Boss_RustKraken__suckers_arm_R__EDBB7C",
+   "triangles": 48,
+   "vertices": 90,
+   "size": [
+    1.529,
+    2.589,
+    0.359
+   ],
+   "pivot": [
+    3.606,
+    4.511,
+    0.178
+   ],
+   "parent": "forearm_R",
+   "colour": "#EDBB7C",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "eye_pupil_L",
+   "game_name": "Boss_RustKraken__eye_pupil_L__3B2228",
+   "triangles": 36,
+   "vertices": 40,
+   "size": [
+    0.808,
+    0.801,
+    0.221
+   ],
+   "pivot": [
+    -1.327,
+    9.275,
+    -2.932
+   ],
+   "parent": "eye_iris_L",
+   "colour": "#3B2228",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "eye_pupil_R",
+   "game_name": "Boss_RustKraken__eye_pupil_R__3B2228",
+   "triangles": 36,
+   "vertices": 40,
+   "size": [
+    0.808,
+    0.801,
+    0.221
+   ],
+   "pivot": [
+    1.327,
+    9.275,
+    -2.932
+   ],
+   "parent": "eye_iris_R",
+   "colour": "#3B2228",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "gauge_needle",
+   "game_name": "Boss_RustKraken__gauge_needle__C8372B",
+   "triangles": 24,
+   "vertices": 48,
+   "size": [
+    0.521,
+    0.598,
+    0.221
+   ],
+   "pivot": [
+    0,
+    11.583,
+    -2.512
+   ],
+   "parent": "gauge_face",
+   "colour": "#C8372B",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "eye_glint_L",
+   "game_name": "Boss_RustKraken__eye_glint_L__FFFFFF",
+   "triangles": 12,
+   "vertices": 24,
+   "size": [
+    0.231,
+    0.241,
+    0.221
+   ],
+   "pivot": [
+    -1.327,
+    9.275,
+    -3.109
+   ],
+   "parent": "eye_pupil_L",
+   "colour": "#FFFFFF",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "eye_glint_R",
+   "game_name": "Boss_RustKraken__eye_glint_R__FFFFFF",
+   "triangles": 12,
+   "vertices": 24,
+   "size": [
+    0.231,
+    0.241,
+    0.221
+   ],
+   "pivot": [
+    1.327,
+    9.275,
+    -3.109
+   ],
+   "parent": "eye_pupil_R",
+   "colour": "#FFFFFF",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  }
+ ],
+ "roblox_joints": [
+  {
+   "name": "j_body",
+   "part0": "Boss_RustKraken",
+   "part1": "body",
+   "c0_offset": [
+    0,
+    3.357,
+    0.454
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_head_or_core",
+   "part0": "body",
+   "part1": "head_or_core",
+   "c0_offset": [
+    0,
+    3.511,
+    0
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_collar",
+   "part0": "body",
+   "part1": "collar",
+   "c0_offset": [
+    0,
+    3.21,
+    0
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_body_bands",
+   "part0": "body",
+   "part1": "body_bands",
+   "c0_offset": [
+    0,
+    1.103,
+    0
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_chest_gear",
+   "part0": "body",
+   "part1": "chest_gear",
+   "c0_offset": [
+    0,
+    1.304,
+    -2.098
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_back_gear",
+   "part0": "body",
+   "part1": "back_gear",
+   "c0_offset": [
+    0,
+    1.204,
+    2.113
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_back_pipe",
+   "part0": "body",
+   "part1": "back_pipe",
+   "c0_offset": [
+    -0.961,
+    1.906,
+    1.66
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_leg_front_L",
+   "part0": "body",
+   "part1": "leg_front_L",
+   "c0_offset": [
+    -0.499,
+    -0.05,
+    -1.101
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_leg_side_L",
+   "part0": "body",
+   "part1": "leg_side_L",
+   "c0_offset": [
+    -1.034,
+    -0.05,
+    -0.253
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_leg_back_L",
+   "part0": "body",
+   "part1": "leg_back_L",
+   "c0_offset": [
+    -0.643,
+    -0.05,
+    0.936
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_arm_L",
+   "part0": "body",
+   "part1": "arm_L",
+   "c0_offset": [
+    -1.683,
+    1.956,
+    0
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_shoulder_L",
+   "part0": "body",
+   "part1": "shoulder_L",
+   "c0_offset": [
+    -1.683,
+    1.956,
+    0
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_leg_front_R",
+   "part0": "body",
+   "part1": "leg_front_R",
+   "c0_offset": [
+    0.499,
+    -0.05,
+    -1.101
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_leg_side_R",
+   "part0": "body",
+   "part1": "leg_side_R",
+   "c0_offset": [
+    1.034,
+    -0.05,
+    -0.253
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_leg_back_R",
+   "part0": "body",
+   "part1": "leg_back_R",
+   "c0_offset": [
+    0.643,
+    -0.05,
+    0.936
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_arm_R",
+   "part0": "body",
+   "part1": "arm_R",
+   "c0_offset": [
+    1.683,
+    1.956,
+    0
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_shoulder_R",
+   "part0": "body",
+   "part1": "shoulder_R",
+   "c0_offset": [
+    1.683,
+    1.956,
+    0
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_head_seams",
+   "part0": "head_or_core",
+   "part1": "head_seams",
+   "c0_offset": [
+    0,
+    2.809,
+    0
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_head_rivets",
+   "part0": "head_or_core",
+   "part1": "head_rivets",
+   "c0_offset": [
+    0,
+    2.809,
+    0
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_head_patch",
+   "part0": "head_or_core",
+   "part1": "head_patch",
+   "c0_offset": [
+    1.25,
+    4.012,
+    2.656
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_eye_ring_L",
+   "part0": "head_or_core",
+   "part1": "eye_ring_L",
+   "c0_offset": [
+    -1.327,
+    2.407,
+    -3.01
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_eye_L",
+   "part0": "head_or_core",
+   "part1": "eye_L",
+   "c0_offset": [
+    -1.327,
+    2.407,
+    -3.01
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_eye_lid_L",
+   "part0": "head_or_core",
+   "part1": "eye_lid_L",
+   "c0_offset": [
+    -1.327,
+    3.441,
+    -3.342
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_goggle_knob_L",
+   "part0": "head_or_core",
+   "part1": "goggle_knob_L",
+   "c0_offset": [
+    -2.596,
+    2.407,
+    -1.771
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_eye_ring_R",
+   "part0": "head_or_core",
+   "part1": "eye_ring_R",
+   "c0_offset": [
+    1.327,
+    2.407,
+    -3.01
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_eye_R",
+   "part0": "head_or_core",
+   "part1": "eye_R",
+   "c0_offset": [
+    1.327,
+    2.407,
+    -3.01
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_eye_lid_R",
+   "part0": "head_or_core",
+   "part1": "eye_lid_R",
+   "c0_offset": [
+    1.327,
+    3.441,
+    -3.342
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_goggle_knob_R",
+   "part0": "head_or_core",
+   "part1": "goggle_knob_R",
+   "c0_offset": [
+    2.596,
+    2.407,
+    -1.771
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_goggle_bridge",
+   "part0": "head_or_core",
+   "part1": "goggle_bridge",
+   "c0_offset": [
+    0,
+    2.658,
+    -3.209
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_mouth",
+   "part0": "head_or_core",
+   "part1": "mouth",
+   "c0_offset": [
+    0,
+    0.802,
+    -2.435
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_gauge_ring",
+   "part0": "head_or_core",
+   "part1": "gauge_ring",
+   "c0_offset": [
+    0,
+    4.715,
+    -2.678
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_prop_shaft",
+   "part0": "head_or_core",
+   "part1": "prop_shaft",
+   "c0_offset": [
+    0,
+    5.668,
+    0
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_head_pipe",
+   "part0": "head_or_core",
+   "part1": "head_pipe",
+   "c0_offset": [
+    -2.019,
+    4.614,
+    0.664
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_weak_core_1",
+   "part0": "chest_gear",
+   "part1": "weak_core_1",
+   "c0_offset": [
+    0,
+    0,
+    0
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_weak_core_2",
+   "part0": "back_gear",
+   "part1": "weak_core_2",
+   "c0_offset": [
+    0,
+    0,
+    0
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_leg_ring_front_L",
+   "part0": "leg_front_L",
+   "part1": "leg_ring_front_L",
+   "c0_offset": [
+    -1.288,
+    -0.964,
+    -2.841
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_tip_front_L",
+   "part0": "leg_front_L",
+   "part1": "tip_front_L",
+   "c0_offset": [
+    -1.27,
+    -1.856,
+    -2.802
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_knee_band_front_L",
+   "part0": "leg_front_L",
+   "part1": "knee_band_front_L",
+   "c0_offset": [
+    -1.27,
+    -1.856,
+    -2.802
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_leg_ring_side_L",
+   "part0": "leg_side_L",
+   "part1": "leg_ring_side_L",
+   "c0_offset": [
+    -2.677,
+    -0.964,
+    -0.655
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_tip_side_L",
+   "part0": "leg_side_L",
+   "part1": "tip_side_L",
+   "c0_offset": [
+    -2.633,
+    -1.856,
+    -0.645
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_knee_band_side_L",
+   "part0": "leg_side_L",
+   "part1": "knee_band_side_L",
+   "c0_offset": [
+    -2.633,
+    -1.856,
+    -0.645
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_leg_ring_back_L",
+   "part0": "leg_back_L",
+   "part1": "leg_ring_back_L",
+   "c0_offset": [
+    -1.669,
+    -0.964,
+    2.428
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_tip_back_L",
+   "part0": "leg_back_L",
+   "part1": "tip_back_L",
+   "c0_offset": [
+    -1.637,
+    -1.856,
+    2.382
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_knee_band_back_L",
+   "part0": "leg_back_L",
+   "part1": "knee_band_back_L",
+   "c0_offset": [
+    -1.637,
+    -1.856,
+    2.382
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_elbow_L",
+   "part0": "arm_L",
+   "part1": "elbow_L",
+   "c0_offset": [
+    -1.923,
+    -0.802,
+    -0.277
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_forearm_L",
+   "part0": "arm_L",
+   "part1": "forearm_L",
+   "c0_offset": [
+    -1.923,
+    -0.802,
+    -0.277
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_leg_ring_front_R",
+   "part0": "leg_front_R",
+   "part1": "leg_ring_front_R",
+   "c0_offset": [
+    1.288,
+    -0.964,
+    -2.841
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_tip_front_R",
+   "part0": "leg_front_R",
+   "part1": "tip_front_R",
+   "c0_offset": [
+    1.27,
+    -1.856,
+    -2.802
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_knee_band_front_R",
+   "part0": "leg_front_R",
+   "part1": "knee_band_front_R",
+   "c0_offset": [
+    1.27,
+    -1.856,
+    -2.802
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_leg_ring_side_R",
+   "part0": "leg_side_R",
+   "part1": "leg_ring_side_R",
+   "c0_offset": [
+    2.677,
+    -0.964,
+    -0.655
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_tip_side_R",
+   "part0": "leg_side_R",
+   "part1": "tip_side_R",
+   "c0_offset": [
+    2.633,
+    -1.856,
+    -0.645
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_knee_band_side_R",
+   "part0": "leg_side_R",
+   "part1": "knee_band_side_R",
+   "c0_offset": [
+    2.633,
+    -1.856,
+    -0.645
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_leg_ring_back_R",
+   "part0": "leg_back_R",
+   "part1": "leg_ring_back_R",
+   "c0_offset": [
+    1.669,
+    -0.964,
+    2.428
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_tip_back_R",
+   "part0": "leg_back_R",
+   "part1": "tip_back_R",
+   "c0_offset": [
+    1.637,
+    -1.856,
+    2.382
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_knee_band_back_R",
+   "part0": "leg_back_R",
+   "part1": "knee_band_back_R",
+   "c0_offset": [
+    1.637,
+    -1.856,
+    2.382
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_elbow_R",
+   "part0": "arm_R",
+   "part1": "elbow_R",
+   "c0_offset": [
+    1.923,
+    -0.802,
+    -0.277
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_forearm_R",
+   "part0": "arm_R",
+   "part1": "forearm_R",
+   "c0_offset": [
+    1.923,
+    -0.802,
+    -0.277
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_eye_iris_L",
+   "part0": "eye_L",
+   "part1": "eye_iris_L",
+   "c0_offset": [
+    0,
+    0,
+    -0.288
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_eye_iris_R",
+   "part0": "eye_R",
+   "part1": "eye_iris_R",
+   "c0_offset": [
+    0,
+    0,
+    -0.288
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_mouth_inner",
+   "part0": "mouth",
+   "part1": "mouth_inner",
+   "c0_offset": [
+    0,
+    -0.502,
+    0
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_gauge_face",
+   "part0": "gauge_ring",
+   "part1": "gauge_face",
+   "c0_offset": [
+    0,
+    0,
+    0
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_weak_core_3",
+   "part0": "gauge_ring",
+   "part1": "weak_core_3",
+   "c0_offset": [
+    0,
+    0,
+    0
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_propeller",
+   "part0": "prop_shaft",
+   "part1": "propeller",
+   "c0_offset": [
+    0,
+    1.003,
+    0
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_leg_light_front_L",
+   "part0": "leg_ring_front_L",
+   "part1": "leg_light_front_L",
+   "c0_offset": [
+    0,
+    0,
+    0
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_suckers_front_L",
+   "part0": "tip_front_L",
+   "part1": "suckers_front_L",
+   "c0_offset": [
+    0,
+    0,
+    0
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_leg_light_side_L",
+   "part0": "leg_ring_side_L",
+   "part1": "leg_light_side_L",
+   "c0_offset": [
+    0,
+    0,
+    0
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_suckers_side_L",
+   "part0": "tip_side_L",
+   "part1": "suckers_side_L",
+   "c0_offset": [
+    0,
+    0,
+    0
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_leg_light_back_L",
+   "part0": "leg_ring_back_L",
+   "part1": "leg_light_back_L",
+   "c0_offset": [
+    0,
+    0,
+    0
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_suckers_back_L",
+   "part0": "tip_back_L",
+   "part1": "suckers_back_L",
+   "c0_offset": [
+    0,
+    0,
+    0
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_suckers_arm_L",
+   "part0": "forearm_L",
+   "part1": "suckers_arm_L",
+   "c0_offset": [
+    0,
+    0,
+    0
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_leg_light_front_R",
+   "part0": "leg_ring_front_R",
+   "part1": "leg_light_front_R",
+   "c0_offset": [
+    0,
+    0,
+    0
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_suckers_front_R",
+   "part0": "tip_front_R",
+   "part1": "suckers_front_R",
+   "c0_offset": [
+    0,
+    0,
+    0
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_leg_light_side_R",
+   "part0": "leg_ring_side_R",
+   "part1": "leg_light_side_R",
+   "c0_offset": [
+    0,
+    0,
+    0
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_suckers_side_R",
+   "part0": "tip_side_R",
+   "part1": "suckers_side_R",
+   "c0_offset": [
+    0,
+    0,
+    0
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_leg_light_back_R",
+   "part0": "leg_ring_back_R",
+   "part1": "leg_light_back_R",
+   "c0_offset": [
+    0,
+    0,
+    0
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_suckers_back_R",
+   "part0": "tip_back_R",
+   "part1": "suckers_back_R",
+   "c0_offset": [
+    0,
+    0,
+    0
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_suckers_arm_R",
+   "part0": "forearm_R",
+   "part1": "suckers_arm_R",
+   "c0_offset": [
+    0,
+    0,
+    0
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_eye_pupil_L",
+   "part0": "eye_iris_L",
+   "part1": "eye_pupil_L",
+   "c0_offset": [
+    0,
+    0,
+    -0.089
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_eye_pupil_R",
+   "part0": "eye_iris_R",
+   "part1": "eye_pupil_R",
+   "c0_offset": [
+    0,
+    0,
+    -0.089
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_gauge_needle",
+   "part0": "gauge_face",
+   "part1": "gauge_needle",
+   "c0_offset": [
+    0,
+    0,
+    -0.288
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_eye_glint_L",
+   "part0": "eye_pupil_L",
+   "part1": "eye_glint_L",
+   "c0_offset": [
+    0,
+    0,
+    -0.177
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_eye_glint_R",
+   "part0": "eye_pupil_R",
+   "part1": "eye_glint_R",
+   "c0_offset": [
+    0,
+    0,
+    -0.177
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  }
+ ],
+ "clips": [
+  {
+   "name": "idle",
+   "duration_s": 4,
+   "loop": true
+  },
+  {
+   "name": "walk",
+   "duration_s": 2.6,
+   "loop": true
+  },
+  {
+   "name": "alert",
+   "duration_s": 1.4,
+   "loop": false
+  },
+  {
+   "name": "attack",
+   "duration_s": 2.8,
+   "loop": false
+  },
+  {
+   "name": "attack2",
+   "duration_s": 3,
+   "loop": false
+  },
+  {
+   "name": "hit",
+   "duration_s": 0.7,
+   "loop": false
+  },
+  {
+   "name": "stun",
+   "duration_s": 2,
+   "loop": true
+  },
+  {
+   "name": "stunned",
+   "duration_s": 3.2,
+   "loop": false
+  },
+  {
+   "name": "death",
+   "duration_s": 3.6,
+   "loop": false
+  },
+  {
+   "name": "respawn",
+   "duration_s": 2,
+   "loop": false
+  },
+  {
+   "name": "victory",
+   "duration_s": 3,
+   "loop": false
+  },
+  {
+   "name": "taunt",
+   "duration_s": 2.4,
+   "loop": false
+  },
+  {
+   "name": "entrance",
+   "duration_s": 4,
+   "loop": false
+  },
+  {
+   "name": "phase2",
+   "duration_s": 2.2,
+   "loop": false
+  },
+  {
+   "name": "phase3",
+   "duration_s": 2.6,
+   "loop": false
+  },
+  {
+   "name": "enrage",
+   "duration_s": 2.4,
+   "loop": false
+  },
+  {
+   "name": "attack1",
+   "duration_s": 2.8,
+   "loop": false
+  }
+ ],
+ "animations": [
+  {
+   "state": "idle",
+   "duration_s": 4,
+   "loop": true,
+   "windup_s": 0,
+   "action_s": 4,
+   "recovery_s": 0,
+   "moving_parts": [
+    "body",
+    "head_or_core",
+    "leg_side_L",
+    "tip_side_L",
+    "leg_back_L",
+    "tip_back_L",
+    "tip_front_R",
+    "leg_side_R",
+    "leg_back_R",
+    "tip_back_R",
+    "arm_L",
+    "forearm_L",
+    "arm_R",
+    "leg_front_L",
+    "tip_front_L",
+    "leg_front_R",
+    "forearm_R",
+    "weak_core_1",
+    "weak_core_2",
+    "propeller",
+    "gauge_needle",
+    "chest_gear",
+    "back_gear",
+    "mouth",
+    "eye_iris_L",
+    "eye_iris_R",
+    "tip_side_R",
+    "eye_lid_L",
+    "eye_lid_R"
+   ]
+  },
+  {
+   "state": "walk",
+   "duration_s": 2.6,
+   "loop": true,
+   "windup_s": 0,
+   "action_s": 2.6,
+   "recovery_s": 0,
+   "moving_parts": [
+    "body",
+    "head_or_core",
+    "leg_front_L",
+    "leg_side_L",
+    "tip_side_L",
+    "leg_back_L",
+    "leg_front_R",
+    "leg_side_R",
+    "leg_back_R",
+    "tip_back_R",
+    "forearm_L",
+    "forearm_R",
+    "tip_front_L",
+    "arm_L",
+    "arm_R",
+    "propeller",
+    "gauge_needle",
+    "chest_gear",
+    "back_gear",
+    "tip_side_R",
+    "tip_back_L",
+    "tip_front_R"
+   ]
+  },
+  {
+   "state": "alert",
+   "duration_s": 1.4,
+   "loop": false,
+   "windup_s": 0.3,
+   "action_s": 0.4,
+   "recovery_s": 0.7,
+   "moving_parts": [
+    "body",
+    "leg_front_L",
+    "leg_side_L",
+    "leg_back_L",
+    "leg_front_R",
+    "leg_side_R",
+    "leg_back_R",
+    "propeller",
+    "chest_gear",
+    "back_gear",
+    "gauge_needle",
+    "mouth",
+    "head_or_core",
+    "eye_L",
+    "eye_R",
+    "arm_L",
+    "forearm_L",
+    "arm_R",
+    "forearm_R",
+    "tip_front_L",
+    "tip_side_L",
+    "tip_back_L",
+    "tip_front_R",
+    "tip_side_R",
+    "tip_back_R",
+    "weak_core_1",
+    "weak_core_2",
+    "eye_lid_L",
+    "eye_lid_R"
+   ]
+  },
+  {
+   "state": "attack",
+   "duration_s": 2.8,
+   "loop": false,
+   "windup_s": 1.2,
+   "action_s": 0.35,
+   "recovery_s": 1.25,
+   "moving_parts": [
+    "body",
+    "leg_front_L",
+    "leg_side_L",
+    "leg_back_L",
+    "leg_front_R",
+    "leg_side_R",
+    "leg_back_R",
+    "head_or_core",
+    "arm_L",
+    "forearm_L",
+    "arm_R",
+    "forearm_R",
+    "tip_front_L",
+    "tip_side_L",
+    "tip_front_R",
+    "tip_side_R",
+    "weak_core_1",
+    "propeller",
+    "gauge_needle",
+    "chest_gear",
+    "back_gear",
+    "mouth",
+    "eye_lid_L",
+    "eye_lid_R",
+    "tip_back_L",
+    "tip_back_R"
+   ]
+  },
+  {
+   "state": "attack2",
+   "duration_s": 3,
+   "loop": false,
+   "windup_s": 1.3,
+   "action_s": 0.5,
+   "recovery_s": 1.2,
+   "moving_parts": [
+    "arm_L",
+    "forearm_L",
+    "arm_R",
+    "forearm_R",
+    "body",
+    "leg_front_L",
+    "leg_side_L",
+    "leg_back_L",
+    "leg_front_R",
+    "leg_side_R",
+    "leg_back_R",
+    "tip_front_L",
+    "tip_front_R",
+    "weak_core_1",
+    "weak_core_2",
+    "propeller",
+    "gauge_needle",
+    "chest_gear",
+    "back_gear",
+    "head_or_core",
+    "mouth",
+    "eye_lid_L",
+    "eye_lid_R"
+   ]
+  },
+  {
+   "state": "hit",
+   "duration_s": 0.7,
+   "loop": false,
+   "windup_s": 0.08,
+   "action_s": 0.2,
+   "recovery_s": 0.42,
+   "moving_parts": [
+    "body",
+    "head_or_core",
+    "arm_L",
+    "forearm_L",
+    "arm_R",
+    "forearm_R",
+    "tip_front_L",
+    "tip_side_L",
+    "tip_back_L",
+    "tip_front_R",
+    "tip_side_R",
+    "tip_back_R",
+    "weak_core_1",
+    "weak_core_2",
+    "propeller",
+    "gauge_needle",
+    "mouth",
+    "eye_lid_L",
+    "eye_lid_R",
+    "leg_front_L",
+    "leg_side_L",
+    "leg_back_L",
+    "leg_front_R",
+    "leg_side_R",
+    "leg_back_R",
+    "chest_gear",
+    "back_gear"
+   ]
+  },
+  {
+   "state": "stun",
+   "duration_s": 2,
+   "loop": true,
+   "windup_s": 0,
+   "action_s": 2,
+   "recovery_s": 0,
+   "moving_parts": [
+    "head_or_core",
+    "body",
+    "arm_L",
+    "forearm_L",
+    "arm_R",
+    "forearm_R",
+    "mouth",
+    "eye_lid_L",
+    "eye_iris_L",
+    "eye_lid_R",
+    "eye_iris_R",
+    "leg_front_L",
+    "leg_side_L",
+    "leg_back_L",
+    "leg_front_R",
+    "leg_side_R",
+    "leg_back_R",
+    "propeller",
+    "gauge_needle",
+    "chest_gear",
+    "back_gear"
+   ]
+  },
+  {
+   "state": "stunned",
+   "duration_s": 3.2,
+   "loop": false,
+   "windup_s": 0.6,
+   "action_s": 1.9,
+   "recovery_s": 0.7,
+   "moving_parts": [
+    "body",
+    "leg_front_L",
+    "leg_side_L",
+    "leg_back_L",
+    "leg_front_R",
+    "leg_side_R",
+    "leg_back_R",
+    "head_or_core",
+    "arm_L",
+    "forearm_L",
+    "arm_R",
+    "forearm_R",
+    "tip_front_L",
+    "tip_side_L",
+    "tip_back_L",
+    "tip_front_R",
+    "tip_side_R",
+    "tip_back_R",
+    "weak_core_1",
+    "weak_core_2",
+    "propeller",
+    "gauge_needle",
+    "mouth",
+    "eye_lid_L",
+    "eye_lid_R",
+    "chest_gear",
+    "back_gear"
+   ]
+  },
+  {
+   "state": "death",
+   "duration_s": 3.6,
+   "loop": false,
+   "windup_s": 1.2,
+   "action_s": 1.4,
+   "recovery_s": 1,
+   "moving_parts": [
+    "body",
+    "head_or_core",
+    "weak_core_1",
+    "weak_core_2",
+    "gauge_needle",
+    "propeller",
+    "chest_gear",
+    "back_gear",
+    "eye_lid_L",
+    "eye_lid_R",
+    "prop_shaft",
+    "arm_L",
+    "forearm_L",
+    "arm_R",
+    "forearm_R",
+    "leg_front_L",
+    "tip_front_L",
+    "leg_side_L",
+    "tip_side_L",
+    "leg_back_L",
+    "tip_back_L",
+    "leg_front_R",
+    "tip_front_R",
+    "leg_side_R",
+    "tip_side_R",
+    "leg_back_R",
+    "tip_back_R",
+    "mouth"
+   ]
+  },
+  {
+   "state": "respawn",
+   "duration_s": 2,
+   "loop": false,
+   "windup_s": 0.2,
+   "action_s": 1.1,
+   "recovery_s": 0.7,
+   "moving_parts": [
+    "eye_lid_L",
+    "eye_lid_R",
+    "propeller",
+    "chest_gear",
+    "back_gear",
+    "forearm_L",
+    "forearm_R"
+   ]
+  },
+  {
+   "state": "victory",
+   "duration_s": 3,
+   "loop": false,
+   "windup_s": 0.5,
+   "action_s": 1.9,
+   "recovery_s": 0.6,
+   "moving_parts": [
+    "body",
+    "leg_front_L",
+    "leg_side_L",
+    "leg_back_L",
+    "leg_front_R",
+    "leg_side_R",
+    "leg_back_R",
+    "head_or_core",
+    "arm_L",
+    "forearm_L",
+    "arm_R",
+    "forearm_R",
+    "gauge_needle",
+    "mouth",
+    "eye_lid_L",
+    "eye_lid_R",
+    "propeller",
+    "chest_gear",
+    "back_gear",
+    "tip_front_L",
+    "tip_side_L",
+    "tip_back_L",
+    "tip_front_R",
+    "tip_side_R",
+    "tip_back_R"
+   ]
+  },
+  {
+   "state": "taunt",
+   "duration_s": 2.4,
+   "loop": false,
+   "windup_s": 0.5,
+   "action_s": 1.4,
+   "recovery_s": 0.5,
+   "moving_parts": [
+    "arm_R",
+    "forearm_R",
+    "arm_L",
+    "head_or_core",
+    "mouth",
+    "eye_lid_L",
+    "eye_lid_R",
+    "propeller",
+    "chest_gear",
+    "back_gear",
+    "head_pipe",
+    "weak_core_1",
+    "weak_core_2",
+    "gauge_needle"
+   ]
+  },
+  {
+   "state": "entrance",
+   "duration_s": 4,
+   "loop": false,
+   "windup_s": 1.4,
+   "action_s": 1.6,
+   "recovery_s": 1,
+   "moving_parts": [
+    "body",
+    "leg_front_L",
+    "leg_side_L",
+    "leg_back_L",
+    "leg_front_R",
+    "leg_side_R",
+    "leg_back_R",
+    "head_or_core",
+    "arm_L",
+    "forearm_L",
+    "arm_R",
+    "forearm_R",
+    "eye_lid_L",
+    "eye_lid_R",
+    "propeller",
+    "chest_gear",
+    "back_gear",
+    "weak_core_1",
+    "weak_core_2",
+    "gauge_needle",
+    "mouth",
+    "tip_front_L",
+    "tip_side_L",
+    "tip_back_L",
+    "tip_front_R",
+    "tip_side_R",
+    "tip_back_R"
+   ]
+  },
+  {
+   "state": "phase2",
+   "duration_s": 2.2,
+   "loop": false,
+   "windup_s": 0.6,
+   "action_s": 0.8,
+   "recovery_s": 0.8,
+   "moving_parts": [
+    "body",
+    "leg_front_L",
+    "leg_side_L",
+    "leg_back_L",
+    "leg_front_R",
+    "leg_side_R",
+    "leg_back_R",
+    "arm_L",
+    "forearm_L",
+    "arm_R",
+    "forearm_R",
+    "tip_side_L",
+    "tip_back_L",
+    "tip_front_R",
+    "tip_side_R",
+    "weak_core_1",
+    "weak_core_2",
+    "propeller",
+    "gauge_needle",
+    "chest_gear",
+    "back_gear",
+    "mouth",
+    "head_or_core",
+    "tip_front_L",
+    "tip_back_R",
+    "eye_lid_L",
+    "eye_lid_R",
+    "leg_light_front_L",
+    "leg_light_side_L",
+    "leg_light_back_L",
+    "leg_light_front_R",
+    "leg_light_side_R",
+    "leg_light_back_R"
+   ]
+  },
+  {
+   "state": "phase3",
+   "duration_s": 2.6,
+   "loop": false,
+   "windup_s": 0.7,
+   "action_s": 1,
+   "recovery_s": 0.9,
+   "moving_parts": [
+    "body",
+    "leg_front_L",
+    "leg_side_L",
+    "leg_back_L",
+    "leg_front_R",
+    "leg_side_R",
+    "leg_back_R",
+    "head_or_core",
+    "arm_L",
+    "forearm_L",
+    "arm_R",
+    "forearm_R",
+    "tip_side_L",
+    "tip_back_L",
+    "tip_front_R",
+    "tip_side_R",
+    "tip_back_R",
+    "weak_core_1",
+    "weak_core_2",
+    "propeller",
+    "gauge_needle",
+    "chest_gear",
+    "back_gear",
+    "mouth",
+    "tip_front_L",
+    "eye_lid_L",
+    "eye_lid_R",
+    "leg_light_front_L",
+    "leg_light_side_L",
+    "leg_light_back_L",
+    "leg_light_front_R",
+    "leg_light_side_R",
+    "leg_light_back_R",
+    "weak_core_3"
+   ]
+  },
+  {
+   "state": "enrage",
+   "duration_s": 2.4,
+   "loop": false,
+   "windup_s": 0.6,
+   "action_s": 1.2,
+   "recovery_s": 0.6,
+   "moving_parts": [
+    "body",
+    "leg_front_L",
+    "leg_side_L",
+    "leg_back_L",
+    "leg_front_R",
+    "leg_side_R",
+    "leg_back_R",
+    "head_or_core",
+    "arm_L",
+    "forearm_L",
+    "arm_R",
+    "forearm_R",
+    "tip_side_L",
+    "tip_back_L",
+    "tip_front_R",
+    "tip_side_R",
+    "weak_core_1",
+    "weak_core_2",
+    "propeller",
+    "gauge_needle",
+    "chest_gear",
+    "back_gear",
+    "mouth",
+    "eye_lid_L",
+    "eye_lid_R",
+    "tip_front_L",
+    "tip_back_R"
+   ]
+  }
+ ]
+}

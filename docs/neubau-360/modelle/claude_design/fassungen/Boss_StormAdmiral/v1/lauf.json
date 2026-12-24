@@ -1,0 +1,49 @@
+{
+ "id": "Boss_StormAdmiral",
+ "version": 1,
+ "datum": "2026-12-24",
+ "prompt_version": "unbekannt",
+ "modell_in_claude_design": "unbekannt",
+ "limit_vorher_nachher": "nicht geliefert",
+ "hash_glb": "f5ae7a8f7a1aba4b631c611c66bcf2dffc4239e995accf6f90bcdbbffa37dd30",
+ "messung": {
+  "datei": "Boss_StormAdmiral.glb",
+  "bytes": 1008728,
+  "laenge_ok": true,
+  "dreiecke": 4992,
+  "budget": 5000,
+  "teile": 68,
+  "namen_eindeutig": true,
+  "generisch": [
+   "head_or_core"
+  ],
+  "extras_ok": 68,
+  "glow": 8,
+  "glow_falsch": [],
+  "color0": 68,
+  "clips": 17,
+  "clips_fehlen": [],
+  "front": "-Z",
+  "root_id": "Boss_StormAdmiral",
+  "root_unit": "1 = 1 stud",
+  "box": [
+   10.74,
+   14.0,
+   7.46
+  ],
+  "boden": 0.0,
+  "ziel": [
+   12.0,
+   14.0,
+   12.0
+  ],
+  "abw_prozent": [
+   -10.5,
+   0.0,
+   -37.8
+  ],
+  "gruen": false
+ },
+ "urteil_skript": "rot",
+ "urteil_auge": "offen"
+}

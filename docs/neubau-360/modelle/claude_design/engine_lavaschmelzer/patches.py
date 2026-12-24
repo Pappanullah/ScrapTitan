@@ -1,0 +1,51 @@
+# (old, new, count) on the WolkenKite viewer; count 0 = every occurrence
+VIEW = [
+("/* WolkenKite engine, part 2", "/* LavaSchmelzer engine, part 2", 1),
+("const PALETTES = { Original: {}, Frost: { gold: '7FA8D8', goldLight: 'C4DCF0', brass: '54799F', copper: '46609A' },\n  Lava: { gold: 'D2561F', goldLight: 'FF9A2E', brass: '8F3320', copper: '6A2A22' }, Toxic: { gold: '7FB23A', goldLight: 'C9E04A', brass: '4F7F34', copper: '5A4A86' } };",
+ "const PALETTES = { Original: {}, Obsidian: { rust: '4A3F4E', rustLight: '574A5C', rustDark: '362E3A' }, Frost: { rust: '4F7FB0', rustLight: '5C90C2', rustDark: '3B6390' }, Toxic: { rust: '4F8A3A', rustLight: '5A9C42', rustDark: '3B6A2C' } };", 1),
+("if (!/^prop_|wheel|gear/.test(", "if (!/gear|ring|hat_brim/.test(", 1),
+("const plate = names.map(x => /^armor_plate_/.test(x));", "const plate = names.map(x => /^armor_plate_/.test(x));", 1),
+# particles and sounds: lava and bubbles
+("dust: { c: [.82, .76, .66], sh: 0, g: -.6, life: .7, size: 2.0 } };", "  dust: { c: [.82, .76, .66], sh: 0, g: -.6, life: .7, size: 2.0 }, lava: { c: [1, .5, .08], sh: 0, g: 9, life: .7, size: 1.5 },\n  ember: { c: [1, .66, .2], sh: 1, g: -1.6, life: 1.6, size: .55 } };", 1),
+("click: p => tone(1000 * p, 'sine', .05, .15)", "click: p => tone(1000 * p, 'sine', .05, .15), bubble: p => tone(120 * p, 'sine', .16, .09, 320 * p),\n    splash: p => { noise(.5, .35, 1400); tone(130 * p, 'sine', .3, .3, 40); }", 1),
+("/rivets|shine|pupil/.test(p.name)", "/rivets|rivet_|cracks|shine|pupil|iris|mouth|fire/.test(p.name)", 1),
+("const cam = { yaw: .45, pitch: .12, dist: 74, target: [0, 14.5, 0], shake: 0, punch: 0 };", "const cam = { yaw: .5, pitch: .1, dist: 76, target: [0, 14.8, 0], shake: 0, punch: 0 };", 1),
+("Side: [Math.PI / 2, .06, 72]", "Side: [-Math.PI / 2, .06, 72]", 1),
+("Object.assign(cam, { yaw: .45, pitch: .12, dist: 74 });", "Object.assign(cam, { yaw: .5, pitch: .1, dist: 76 });", 1),
+# events tied to this body
+("if (s === 'alert') { audio.play('alert'); nums.push({ x: 4, y: 29, z: -6,", "if (s === 'alert') { audio.play('alert'); nums.push({ x: 7, y: 31, z: -6,", 1),
+("parts.emit('spark', p[0], p[1], p[2] - 1, 18, 16);", "parts.emit('spark', p[0], p[1], p[2] - 1, 18, 16); parts.emit('lava', p[0], p[1], p[2] - 1, 9, 8);", 1),
+("if (s === 'walk' && (at(.6) || at(1.8))) { audio.play('step'); const f = posOf(at(.6) ? 'wheel_L' : 'wheel_R');", "if (s === 'walk' && (at(.05) || at(1.5))) { audio.play('step'); const f = posOf(at(1.5) ? 'foot_L' : 'foot_R');", 1),
+("cam.shake = Math.max(cam.shake, .35); }", "cam.shake = Math.max(cam.shake, .6); }", 1),
+("if (s === 'attack' && at(1.12)) {", "if (s === 'attack' && at(1.3)) {", 1),
+("if (s === 'attack2' && at(.95)) { audio.play('swoosh'); cam.shake = .6; } if (s === 'attack2' && at(1.15)) { const h = posOf('prop_hub_R'); parts.emit('star', h[0], h[1], h[2] - 2, 14, 8); parts.emit('spark', h[0], h[1], h[2] - 2, 20, 20); audio.play('clank'); }",
+ "if (s === 'attack2' && at(1.05)) { audio.play('swoosh'); cam.shake = .6; const h = posOf('chimney_rim'); glob.on = true; glob.p = [h[0], h[1] + 1, h[2]]; glob.v = [0, 15, -17]; parts.emit('lava', h[0], h[1] + 1, h[2], 10, 12); }\n    if (s === 'attack2' && at(1.25)) { const h = posOf('hand_R'); parts.emit('star', h[0], h[1], h[2] - 2, 14, 8); parts.emit('spark', h[0], h[1], h[2] - 2, 20, 20); audio.play('clank'); }", 1),
+("if ((s === 'death' || s === 'damage5') && at(1.0)) {", "if ((s === 'death' || s === 'damage5') && at(1.1)) {", 1),
+("if (s === 'entrance' && at(1.7)) {", "if (s === 'entrance' && at(1.9)) {", 1),
+# ambient: chimney smoke tied to the breath, embers, furnace bubbles
+("for (const n of ['exhaust_pipe_L', 'exhaust_pipe_R']) {", "for (const n of ['chimney_rim', 'exhaust_pipe_L', 'exhaust_pipe_R']) {", 1),
+("if (ctrl.state === 'idle' && Math.random() < .15) audio.play('psst');", "if (ctrl.state === 'idle' && Math.random() < .15) audio.play('psst'); if (Math.random() < .1) audio.play('bubble');\n    { const f = posOf('weak_core_1'); parts.emit('ember', (Math.random() - .5) * 14, 7 + Math.random() * 12, f[2] + Math.random() * 7, 1.5, 1); }", 1),
+("parts.emit('spark', (Math.random() - .5) * 10, 16 + Math.random() * 6, -4.5,", "parts.emit('spark', (Math.random() - .5) * 10, 12 + Math.random() * 6, -6,", 1),
+("parts.emit('smoke', (Math.random() - .5) * 9, 18, -4, 1, 1);", "parts.emit('smoke', (Math.random() - .5) * 9, 15, -5.5, 1, 1);", 1),
+# fake bloom on cores and furnace; the flying lava glob uses the same sprite
+("/weak_core|prop_lamp/.test(p.name)", "/weak_core|furnace_fire/.test(p.name)", 1),
+("z = w[14] + (p.name === 'weak_core_4' ? .8 : -.9)", "z = w[14] + (p.name === 'weak_core_2' ? .9 : -.9)", 1),
+("(p.name === 'weak_core_1' ? 3.6 : 2.4) * ui.size", "(p.name === 'weak_core_1' ? 3.2 : p.name === 'furnace_fire' ? 4.2 : 2.4) * ui.size", 1),
+("gl.blendFunc(gl.ONE, gl.ONE); draw(glowData, g);", "if (glob.on && g < 8) { glowData.set([glob.p[0], glob.p[1], glob.p[2], 1, .5, .08, 6.5, 3], g * 8); g++; }\n    gl.blendFunc(gl.ONE, gl.ONE); draw(glowData, g);", 1),
+("let flash = 0, hitCount = 0,", "const glob = { on: false, p: [0, 0, 0], v: [0, 0, 0] };\n  function flyGlob(dt) { if (!glob.on) return; glob.v[1] -= 24 * dt; for (let a = 0; a < 3; a++) glob.p[a] += glob.v[a] * dt;\n    parts.emit('lava', glob.p[0], glob.p[1], glob.p[2], 1.5, 2);\n    if (glob.p[1] < .6) { glob.on = false; audio.play('splash'); cam.shake = Math.max(cam.shake, .8); ring.on = 2; ring.t = 0; ring.z = glob.p[2]; parts.emit('lava', glob.p[0], .8, glob.p[2], 20, 24); parts.emit('smoke', glob.p[0], 1, glob.p[2], 6, 8); parts.emit('star', glob.p[0], 2, glob.p[2], 8, 4); } }\n  let flash = 0, hitCount = 0,", 1),
+("ctrl.step(step); events(); parts.reduce = ui.reduce;", "ctrl.step(step); events(); flyGlob(step); parts.reduce = ui.reduce;", 1),
+("if (s === 'attack') { ring.on = 1; ring.t = 0; }", "if (s === 'attack') { ring.on = 1; ring.t = 0; ring.z = -11; }", 1),
+("tmp[14] = -11;", "tmp[14] = ring.z || -11;", 1),
+("if (s === 'respawn') parts.clear();", "if (s === 'respawn') { parts.clear(); glob.on = false; }", 1),
+("reset() { demo = null; parts.clear();", "reset() { demo = null; glob.on = false; parts.clear();", 1),
+("audio.vol = clamp(74 / cam.dist, .5, 1.2); // farther camera, quieter titan", "audio.vol = clamp(76 / cam.dist, .5, 1.2); // farther camera, quieter titan", 1),
+("Math.max(STATES[s].d, 2.2) + .4; } }", "Math.max(STATES[s].d, 2.2) + .4; } }\n      if (demo && demo.i < 0) demo.i = 0;", 1),
+]
+BOARD = [
+("<title>WolkenKite showcase</title>", "<title>LavaSchmelzer showcase</title>"),
+("WolkenKite - Titan 17", "LavaSchmelzer - Titan 13"),
+("3D view of WolkenKite.", "3D view of LavaSchmelzer."),
+("background: #eaf6ff", "background: #fdf1e7"),
+("Tap the kite to hit it.", "Tap the titan to hit it. Sound starts with the first click."),
+("alt=\"Reference sheet of WolkenKite: a brass robot in a basket on a rainbow kite, front, side and back\"", "alt=\"Reference sheet: a rust red round robot with a brass top hat chimney and a furnace hatch, front, side and back\""),
+]

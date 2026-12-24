@@ -1,0 +1,3068 @@
+{
+ "id": "Titan11_RaketenRoller",
+ "type": "TITAN",
+ "run": "A+B",
+ "unit": "1 = 1 stud",
+ "front": "-Z",
+ "total_triangles": 7642,
+ "budget": 8000,
+ "bbox": [
+  19.2,
+  30,
+  14.2
+ ],
+ "ground_offset": 0,
+ "symmetry_error": 0.075,
+ "fit_scale_per_axis": [
+  0.94,
+  0.993,
+  0.929
+ ],
+ "parts": [
+  {
+   "name": "body",
+   "game_name": "Titan11_RaketenRoller__body__F4F5F7",
+   "triangles": 432,
+   "vertices": 218,
+   "size": [
+    10.432,
+    13.009,
+    10.313
+   ],
+   "pivot": [
+    0,
+    3.724,
+    -0.878
+   ],
+   "parent": "Titan11_RaketenRoller",
+   "colour": "#F4F5F7",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "hull_seams",
+   "game_name": "Titan11_RaketenRoller__hull_seams__BFC5CF",
+   "triangles": 256,
+   "vertices": 384,
+   "size": [
+    10.469,
+    5.541,
+    10.349
+   ],
+   "pivot": [
+    0,
+    15.392,
+    -0.878
+   ],
+   "parent": "body",
+   "colour": "#BFC5CF",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "hull_rivets",
+   "game_name": "Titan11_RaketenRoller__hull_rivets__F6C95A",
+   "triangles": 100,
+   "vertices": 300,
+   "size": [
+    10.517,
+    5.822,
+    10.019
+   ],
+   "pivot": [
+    0,
+    15.392,
+    -0.878
+   ],
+   "parent": "body",
+   "colour": "#F6C95A",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "head",
+   "game_name": "Titan11_RaketenRoller__head__E2462F",
+   "triangles": 240,
+   "vertices": 122,
+   "size": [
+    8.177,
+    4.767,
+    8.083
+   ],
+   "pivot": [
+    0,
+    22.145,
+    -0.878
+   ],
+   "parent": "body",
+   "colour": "#E2462F",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "head_cap",
+   "game_name": "Titan11_RaketenRoller__head_cap__E0A52E",
+   "triangles": 96,
+   "vertices": 170,
+   "size": [
+    2.162,
+    0.794,
+    2.137
+   ],
+   "pivot": [
+    0,
+    26.812,
+    -0.878
+   ],
+   "parent": "head",
+   "colour": "#E0A52E",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "head_rivets",
+   "game_name": "Titan11_RaketenRoller__head_rivets__F6C95A",
+   "triangles": 48,
+   "vertices": 144,
+   "size": [
+    7.659,
+    0.409,
+    7.571
+   ],
+   "pivot": [
+    0,
+    23.039,
+    -0.878
+   ],
+   "parent": "head",
+   "colour": "#F6C95A",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "antenna",
+   "game_name": "Titan11_RaketenRoller__antenna__B9822A",
+   "triangles": 48,
+   "vertices": 84,
+   "size": [
+    0.714,
+    1.688,
+    0.706
+   ],
+   "pivot": [
+    0,
+    27.309,
+    -0.878
+   ],
+   "parent": "head_cap",
+   "colour": "#B9822A",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "weak_core_3",
+   "game_name": "Titan11_RaketenRoller__weak_core_3__7FE8FF",
+   "triangles": 140,
+   "vertices": 72,
+   "size": [
+    1.241,
+    1.311,
+    1.166
+   ],
+   "pivot": [
+    0,
+    28.798,
+    -0.878
+   ],
+   "parent": "antenna",
+   "colour": "#7FE8FF",
+   "glow": true,
+   "roblox_material": "Neon"
+  },
+  {
+   "name": "armor_plate_5",
+   "game_name": "Titan11_RaketenRoller__armor_plate_5__E0A52E",
+   "triangles": 144,
+   "vertices": 218,
+   "size": [
+    2.428,
+    2.588,
+    1.723
+   ],
+   "pivot": [
+    0,
+    24.528,
+    -3.788
+   ],
+   "parent": "head",
+   "colour": "#E0A52E",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "badge_lens",
+   "game_name": "Titan11_RaketenRoller__badge_lens__8ADCE8",
+   "triangles": 28,
+   "vertices": 48,
+   "size": [
+    1.241,
+    1.263,
+    0.886
+   ],
+   "pivot": [
+    0,
+    24.528,
+    -4.159
+   ],
+   "parent": "armor_plate_5",
+   "colour": "#8ADCE8",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "eye_frame",
+   "game_name": "Titan11_RaketenRoller__eye_frame__E0A52E",
+   "triangles": 120,
+   "vertices": 180,
+   "size": [
+    5.67,
+    6.024,
+    1.486
+   ],
+   "pivot": [
+    0,
+    16.584,
+    -5.895
+   ],
+   "parent": "body",
+   "colour": "#E0A52E",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "eye_frame_rivets",
+   "game_name": "Titan11_RaketenRoller__eye_frame_rivets__B9822A",
+   "triangles": 40,
+   "vertices": 120,
+   "size": [
+    5.048,
+    5.581,
+    0.26
+   ],
+   "pivot": [
+    0,
+    16.584,
+    -6.638
+   ],
+   "parent": "eye_frame",
+   "colour": "#B9822A",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "eye_halo",
+   "game_name": "Titan11_RaketenRoller__eye_halo__8ADCE8",
+   "triangles": 120,
+   "vertices": 180,
+   "size": [
+    4.072,
+    4.326,
+    0.334
+   ],
+   "pivot": [
+    0,
+    16.584,
+    -6.545
+   ],
+   "parent": "eye_frame",
+   "colour": "#8ADCE8",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "eye",
+   "game_name": "Titan11_RaketenRoller__eye__FFF0A0",
+   "triangles": 56,
+   "vertices": 90,
+   "size": [
+    3.625,
+    3.852,
+    0.427
+   ],
+   "pivot": [
+    0,
+    16.584,
+    -6.406
+   ],
+   "parent": "body",
+   "colour": "#FFF0A0",
+   "glow": true,
+   "roblox_material": "Neon"
+  },
+  {
+   "name": "eye_iris",
+   "game_name": "Titan11_RaketenRoller__eye_iris__2F6FB0",
+   "triangles": 48,
+   "vertices": 78,
+   "size": [
+    2.075,
+    2.208,
+    0.186
+   ],
+   "pivot": [
+    0,
+    16.584,
+    -6.638
+   ],
+   "parent": "eye",
+   "colour": "#2F6FB0",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "eye_pupil",
+   "game_name": "Titan11_RaketenRoller__eye_pupil__17203A",
+   "triangles": 36,
+   "vertices": 60,
+   "size": [
+    1.278,
+    1.284,
+    0.167
+   ],
+   "pivot": [
+    0,
+    16.584,
+    -6.777
+   ],
+   "parent": "eye",
+   "colour": "#17203A",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "eye_shine",
+   "game_name": "Titan11_RaketenRoller__eye_shine__FFFFFF",
+   "triangles": 56,
+   "vertices": 96,
+   "size": [
+    1.081,
+    1.162,
+    0.186
+   ],
+   "pivot": [
+    0,
+    16.584,
+    -6.917
+   ],
+   "parent": "eye_pupil",
+   "colour": "#FFFFFF",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "eyelid",
+   "game_name": "Titan11_RaketenRoller__eyelid__F6C95A",
+   "triangles": 86,
+   "vertices": 186,
+   "size": [
+    4.357,
+    1.588,
+    0.459
+   ],
+   "pivot": [
+    0,
+    19.017,
+    -6.87
+   ],
+   "parent": "body",
+   "colour": "#F6C95A",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "hatch_hole",
+   "game_name": "Titan11_RaketenRoller__hatch_hole__3D3440",
+   "triangles": 72,
+   "vertices": 172,
+   "size": [
+    3.95,
+    2.681,
+    1.127
+   ],
+   "pivot": [
+    0,
+    12.214,
+    -5.801
+   ],
+   "parent": "body",
+   "colour": "#3D3440",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "inner_gears",
+   "game_name": "Titan11_RaketenRoller__inner_gears__B9822A",
+   "triangles": 288,
+   "vertices": 436,
+   "size": [
+    4.125,
+    2.375,
+    0.223
+   ],
+   "pivot": [
+    0,
+    12.214,
+    -6.033
+   ],
+   "parent": "body",
+   "colour": "#B9822A",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "weak_core_1",
+   "game_name": "Titan11_RaketenRoller__weak_core_1__7FE8FF",
+   "triangles": 36,
+   "vertices": 60,
+   "size": [
+    1.842,
+    1.851,
+    0.39
+   ],
+   "pivot": [
+    0,
+    12.214,
+    -5.987
+   ],
+   "parent": "body",
+   "colour": "#7FE8FF",
+   "glow": true,
+   "roblox_material": "Neon"
+  },
+  {
+   "name": "hatch_door_L",
+   "game_name": "Titan11_RaketenRoller__hatch_door_L__F4F5F7",
+   "triangles": 52,
+   "vertices": 124,
+   "size": [
+    2.338,
+    2.681,
+    1.322
+   ],
+   "pivot": [
+    -2.292,
+    12.214,
+    -5.766
+   ],
+   "parent": "body",
+   "colour": "#F4F5F7",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "hatch_rivets_L",
+   "game_name": "Titan11_RaketenRoller__hatch_rivets_L__F6C95A",
+   "triangles": 16,
+   "vertices": 48,
+   "size": [
+    1.908,
+    2.324,
+    1.086
+   ],
+   "pivot": [
+    -2.292,
+    12.214,
+    -5.766
+   ],
+   "parent": "hatch_door_L",
+   "colour": "#F6C95A",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "hatch_door_R",
+   "game_name": "Titan11_RaketenRoller__hatch_door_R__F4F5F7",
+   "triangles": 52,
+   "vertices": 124,
+   "size": [
+    2.338,
+    2.681,
+    1.322
+   ],
+   "pivot": [
+    2.292,
+    12.214,
+    -5.766
+   ],
+   "parent": "body",
+   "colour": "#F4F5F7",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "hatch_rivets_R",
+   "game_name": "Titan11_RaketenRoller__hatch_rivets_R__F6C95A",
+   "triangles": 16,
+   "vertices": 48,
+   "size": [
+    1.908,
+    2.324,
+    1.086
+   ],
+   "pivot": [
+    2.292,
+    12.214,
+    -5.766
+   ],
+   "parent": "hatch_door_R",
+   "colour": "#F6C95A",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "armor_plate_1",
+   "game_name": "Titan11_RaketenRoller__armor_plate_1__E0A52E",
+   "triangles": 128,
+   "vertices": 192,
+   "size": [
+    9.248,
+    1.142,
+    9.142
+   ],
+   "pivot": [
+    0,
+    21.549,
+    -0.878
+   ],
+   "parent": "body",
+   "colour": "#E0A52E",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "band_rivets_1",
+   "game_name": "Titan11_RaketenRoller__band_rivets_1__F6C95A",
+   "triangles": 56,
+   "vertices": 168,
+   "size": [
+    9.55,
+    0.696,
+    9.466
+   ],
+   "pivot": [
+    0,
+    21.549,
+    -0.878
+   ],
+   "parent": "armor_plate_1",
+   "colour": "#F6C95A",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "armor_plate_2",
+   "game_name": "Titan11_RaketenRoller__armor_plate_2__E0A52E",
+   "triangles": 128,
+   "vertices": 192,
+   "size": [
+    9.624,
+    0.993,
+    9.514
+   ],
+   "pivot": [
+    0,
+    10.228,
+    -0.878
+   ],
+   "parent": "body",
+   "colour": "#E0A52E",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "band_rivets_2",
+   "game_name": "Titan11_RaketenRoller__band_rivets_2__F6C95A",
+   "triangles": 56,
+   "vertices": 168,
+   "size": [
+    9.923,
+    0.703,
+    9.836
+   ],
+   "pivot": [
+    0,
+    10.228,
+    -0.878
+   ],
+   "parent": "armor_plate_2",
+   "colour": "#F6C95A",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "armor_plate_8",
+   "game_name": "Titan11_RaketenRoller__armor_plate_8__E2462F",
+   "triangles": 176,
+   "vertices": 310,
+   "size": [
+    8.647,
+    1.688,
+    8.46
+   ],
+   "pivot": [
+    0,
+    9.235,
+    -0.878
+   ],
+   "parent": "body",
+   "colour": "#E2462F",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "armor_plate_3",
+   "game_name": "Titan11_RaketenRoller__armor_plate_3__E2462F",
+   "triangles": 24,
+   "vertices": 46,
+   "size": [
+    5.846,
+    7.646,
+    4.459
+   ],
+   "pivot": [
+    -4.605,
+    18.868,
+    -0.878
+   ],
+   "parent": "body",
+   "colour": "#E2462F",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "fin_inlay_L",
+   "game_name": "Titan11_RaketenRoller__fin_inlay_L__F4F5F7",
+   "triangles": 12,
+   "vertices": 24,
+   "size": [
+    4.535,
+    3.178,
+    3.63
+   ],
+   "pivot": [
+    -6.109,
+    18.868,
+    -0.878
+   ],
+   "parent": "armor_plate_3",
+   "colour": "#F4F5F7",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "armor_plate_6",
+   "game_name": "Titan11_RaketenRoller__armor_plate_6__E2462F",
+   "triangles": 224,
+   "vertices": 556,
+   "size": [
+    3.125,
+    6.157,
+    9.46
+   ],
+   "pivot": [
+    -4.323,
+    12.413,
+    -3.293
+   ],
+   "parent": "body",
+   "colour": "#E2462F",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "flame_core_L",
+   "game_name": "Titan11_RaketenRoller__flame_core_L__FF9A2B",
+   "triangles": 116,
+   "vertices": 292,
+   "size": [
+    1.968,
+    4.171,
+    7.833
+   ],
+   "pivot": [
+    -4.323,
+    11.917,
+    -3.293
+   ],
+   "parent": "armor_plate_6",
+   "colour": "#FF9A2B",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "armor_plate_4",
+   "game_name": "Titan11_RaketenRoller__armor_plate_4__E2462F",
+   "triangles": 24,
+   "vertices": 46,
+   "size": [
+    5.846,
+    7.646,
+    4.459
+   ],
+   "pivot": [
+    4.605,
+    18.868,
+    -0.878
+   ],
+   "parent": "body",
+   "colour": "#E2462F",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "fin_inlay_R",
+   "game_name": "Titan11_RaketenRoller__fin_inlay_R__F4F5F7",
+   "triangles": 12,
+   "vertices": 24,
+   "size": [
+    4.535,
+    3.178,
+    3.63
+   ],
+   "pivot": [
+    6.109,
+    18.868,
+    -0.878
+   ],
+   "parent": "armor_plate_4",
+   "colour": "#F4F5F7",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "armor_plate_7",
+   "game_name": "Titan11_RaketenRoller__armor_plate_7__E2462F",
+   "triangles": 224,
+   "vertices": 556,
+   "size": [
+    3.125,
+    6.157,
+    9.46
+   ],
+   "pivot": [
+    4.323,
+    12.413,
+    -3.293
+   ],
+   "parent": "body",
+   "colour": "#E2462F",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "flame_core_R",
+   "game_name": "Titan11_RaketenRoller__flame_core_R__FF9A2B",
+   "triangles": 116,
+   "vertices": 292,
+   "size": [
+    1.968,
+    4.171,
+    7.833
+   ],
+   "pivot": [
+    4.323,
+    11.917,
+    -3.293
+   ],
+   "parent": "armor_plate_7",
+   "colour": "#FF9A2B",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "gap_collar",
+   "game_name": "Titan11_RaketenRoller__gap_collar__3D3440",
+   "triangles": 128,
+   "vertices": 192,
+   "size": [
+    8.573,
+    0.695,
+    8.475
+   ],
+   "pivot": [
+    0,
+    21.549,
+    -0.878
+   ],
+   "parent": "body",
+   "colour": "#3D3440",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "gap_side_L",
+   "game_name": "Titan11_RaketenRoller__gap_side_L__3D3440",
+   "triangles": 40,
+   "vertices": 92,
+   "size": [
+    2.048,
+    1.688,
+    2.247
+   ],
+   "pivot": [
+    -4.323,
+    11.619,
+    -3.293
+   ],
+   "parent": "body",
+   "colour": "#3D3440",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "gap_gear_L",
+   "game_name": "Titan11_RaketenRoller__gap_gear_L__B9822A",
+   "triangles": 128,
+   "vertices": 194,
+   "size": [
+    0.998,
+    1.409,
+    1.108
+   ],
+   "pivot": [
+    -3.775,
+    11.619,
+    -4.09
+   ],
+   "parent": "gap_side_L",
+   "colour": "#B9822A",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "gap_side_R",
+   "game_name": "Titan11_RaketenRoller__gap_side_R__3D3440",
+   "triangles": 40,
+   "vertices": 92,
+   "size": [
+    2.048,
+    1.688,
+    2.247
+   ],
+   "pivot": [
+    4.323,
+    11.619,
+    -3.293
+   ],
+   "parent": "body",
+   "colour": "#3D3440",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "gap_gear_R",
+   "game_name": "Titan11_RaketenRoller__gap_gear_R__B9822A",
+   "triangles": 128,
+   "vertices": 194,
+   "size": [
+    0.998,
+    1.409,
+    1.108
+   ],
+   "pivot": [
+    3.775,
+    11.619,
+    -4.09
+   ],
+   "parent": "gap_side_R",
+   "colour": "#B9822A",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "gap_nose",
+   "game_name": "Titan11_RaketenRoller__gap_nose__3D3440",
+   "triangles": 28,
+   "vertices": 48,
+   "size": [
+    1.541,
+    1.572,
+    0.975
+   ],
+   "pivot": [
+    0,
+    24.528,
+    -3.788
+   ],
+   "parent": "head",
+   "colour": "#3D3440",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "arm_L",
+   "game_name": "Titan11_RaketenRoller__arm_L__E0A52E",
+   "triangles": 204,
+   "vertices": 428,
+   "size": [
+    2.519,
+    4.646,
+    1.856
+   ],
+   "pivot": [
+    -5.169,
+    12.81,
+    -1.249
+   ],
+   "parent": "body",
+   "colour": "#E0A52E",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "arm_pin_L",
+   "game_name": "Titan11_RaketenRoller__arm_pin_L__B9822A",
+   "triangles": 56,
+   "vertices": 96,
+   "size": [
+    1.504,
+    2.383,
+    1.37
+   ],
+   "pivot": [
+    -5.169,
+    12.81,
+    -1.249
+   ],
+   "parent": "arm_L",
+   "colour": "#B9822A",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "cuff_L",
+   "game_name": "Titan11_RaketenRoller__cuff_L__E2462F",
+   "triangles": 96,
+   "vertices": 170,
+   "size": [
+    2.256,
+    1.787,
+    2.23
+   ],
+   "pivot": [
+    -6.861,
+    9.533,
+    -1.714
+   ],
+   "parent": "arm_L",
+   "colour": "#E2462F",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "cuff_ring_L",
+   "game_name": "Titan11_RaketenRoller__cuff_ring_L__F6C95A",
+   "triangles": 72,
+   "vertices": 108,
+   "size": [
+    2.406,
+    0.258,
+    2.415
+   ],
+   "pivot": [
+    -6.861,
+    8.838,
+    -1.714
+   ],
+   "parent": "cuff_L",
+   "colour": "#F6C95A",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "hand_L",
+   "game_name": "Titan11_RaketenRoller__hand_L__E0A52E",
+   "triangles": 48,
+   "vertices": 96,
+   "size": [
+    1.849,
+    2.272,
+    1.646
+   ],
+   "pivot": [
+    -6.861,
+    7.944,
+    -1.714
+   ],
+   "parent": "cuff_L",
+   "colour": "#E0A52E",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "arm_R",
+   "game_name": "Titan11_RaketenRoller__arm_R__E0A52E",
+   "triangles": 204,
+   "vertices": 428,
+   "size": [
+    2.519,
+    4.646,
+    1.856
+   ],
+   "pivot": [
+    5.169,
+    12.81,
+    -1.249
+   ],
+   "parent": "body",
+   "colour": "#E0A52E",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "arm_pin_R",
+   "game_name": "Titan11_RaketenRoller__arm_pin_R__B9822A",
+   "triangles": 56,
+   "vertices": 96,
+   "size": [
+    1.504,
+    2.383,
+    1.37
+   ],
+   "pivot": [
+    5.169,
+    12.81,
+    -1.249
+   ],
+   "parent": "arm_R",
+   "colour": "#B9822A",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "cuff_R",
+   "game_name": "Titan11_RaketenRoller__cuff_R__E2462F",
+   "triangles": 96,
+   "vertices": 170,
+   "size": [
+    2.256,
+    1.787,
+    2.23
+   ],
+   "pivot": [
+    6.861,
+    9.533,
+    -1.714
+   ],
+   "parent": "arm_R",
+   "colour": "#E2462F",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "cuff_ring_R",
+   "game_name": "Titan11_RaketenRoller__cuff_ring_R__F6C95A",
+   "triangles": 72,
+   "vertices": 108,
+   "size": [
+    2.406,
+    0.258,
+    2.415
+   ],
+   "pivot": [
+    6.861,
+    8.838,
+    -1.714
+   ],
+   "parent": "cuff_R",
+   "colour": "#F6C95A",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "hand_R",
+   "game_name": "Titan11_RaketenRoller__hand_R__E0A52E",
+   "triangles": 48,
+   "vertices": 96,
+   "size": [
+    1.849,
+    2.272,
+    1.646
+   ],
+   "pivot": [
+    6.861,
+    7.944,
+    -1.714
+   ],
+   "parent": "cuff_R",
+   "colour": "#E0A52E",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "leg_L",
+   "game_name": "Titan11_RaketenRoller__leg_L__E0A52E",
+   "triangles": 204,
+   "vertices": 428,
+   "size": [
+    1.153,
+    7.175,
+    2.032
+   ],
+   "pivot": [
+    -2.726,
+    9.732,
+    -0.878
+   ],
+   "parent": "body",
+   "colour": "#E0A52E",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "leg_cap_L",
+   "game_name": "Titan11_RaketenRoller__leg_cap_L__F6C95A",
+   "triangles": 28,
+   "vertices": 48,
+   "size": [
+    0.47,
+    1.231,
+    1.152
+   ],
+   "pivot": [
+    -2.726,
+    3.724,
+    -0.878
+   ],
+   "parent": "leg_L",
+   "colour": "#F6C95A",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "leg_lamp_L",
+   "game_name": "Titan11_RaketenRoller__leg_lamp_L__8ADCE8",
+   "triangles": 80,
+   "vertices": 176,
+   "size": [
+    0.639,
+    0.675,
+    0.632
+   ],
+   "pivot": [
+    -3.477,
+    3.724,
+    -0.878
+   ],
+   "parent": "leg_L",
+   "colour": "#8ADCE8",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "leg_R",
+   "game_name": "Titan11_RaketenRoller__leg_R__E0A52E",
+   "triangles": 204,
+   "vertices": 428,
+   "size": [
+    1.153,
+    7.175,
+    2.032
+   ],
+   "pivot": [
+    2.726,
+    9.732,
+    -0.878
+   ],
+   "parent": "body",
+   "colour": "#E0A52E",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "leg_cap_R",
+   "game_name": "Titan11_RaketenRoller__leg_cap_R__F6C95A",
+   "triangles": 28,
+   "vertices": 48,
+   "size": [
+    0.47,
+    1.231,
+    1.152
+   ],
+   "pivot": [
+    2.726,
+    3.724,
+    -0.878
+   ],
+   "parent": "leg_R",
+   "colour": "#F6C95A",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "leg_lamp_R",
+   "game_name": "Titan11_RaketenRoller__leg_lamp_R__8ADCE8",
+   "triangles": 80,
+   "vertices": 176,
+   "size": [
+    0.639,
+    0.675,
+    0.632
+   ],
+   "pivot": [
+    3.477,
+    3.724,
+    -0.878
+   ],
+   "parent": "leg_R",
+   "colour": "#8ADCE8",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "wheel",
+   "game_name": "Titan11_RaketenRoller__wheel__2E323C",
+   "triangles": 288,
+   "vertices": 530,
+   "size": [
+    4.229,
+    7.17,
+    6.708
+   ],
+   "pivot": [
+    0,
+    3.724,
+    -0.878
+   ],
+   "parent": "Titan11_RaketenRoller",
+   "colour": "#2E323C",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "wheel_tread",
+   "game_name": "Titan11_RaketenRoller__wheel_tread__474D5A",
+   "triangles": 336,
+   "vertices": 672,
+   "size": [
+    3.281,
+    7.448,
+    7.058
+   ],
+   "pivot": [
+    0,
+    3.724,
+    -0.878
+   ],
+   "parent": "wheel",
+   "colour": "#474D5A",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "wheel_rim",
+   "game_name": "Titan11_RaketenRoller__wheel_rim__E0A52E",
+   "triangles": 52,
+   "vertices": 84,
+   "size": [
+    4.229,
+    4.806,
+    4.384
+   ],
+   "pivot": [
+    0,
+    3.724,
+    -0.878
+   ],
+   "parent": "wheel",
+   "colour": "#E0A52E",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "wheel_gear",
+   "game_name": "Titan11_RaketenRoller__wheel_gear__49BFD0",
+   "triangles": 288,
+   "vertices": 436,
+   "size": [
+    4.737,
+    2.075,
+    1.939
+   ],
+   "pivot": [
+    0,
+    3.724,
+    -0.878
+   ],
+   "parent": "wheel",
+   "colour": "#49BFD0",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "wheel_rivets",
+   "game_name": "Titan11_RaketenRoller__wheel_rivets__F6C95A",
+   "triangles": 64,
+   "vertices": 192,
+   "size": [
+    4.643,
+    4.038,
+    3.778
+   ],
+   "pivot": [
+    0,
+    3.724,
+    -0.878
+   ],
+   "parent": "wheel_rim",
+   "colour": "#F6C95A",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "thruster",
+   "game_name": "Titan11_RaketenRoller__thruster__B9693A",
+   "triangles": 144,
+   "vertices": 254,
+   "size": [
+    4.793,
+    5.073,
+    4.563
+   ],
+   "pivot": [
+    0,
+    11.47,
+    3.164
+   ],
+   "parent": "body",
+   "colour": "#B9693A",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "thruster_collar",
+   "game_name": "Titan11_RaketenRoller__thruster_collar__E0A52E",
+   "triangles": 88,
+   "vertices": 132,
+   "size": [
+    3.407,
+    3.544,
+    1.852
+   ],
+   "pivot": [
+    0,
+    11.227,
+    3.673
+   ],
+   "parent": "thruster",
+   "colour": "#E0A52E",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "thruster_lip",
+   "game_name": "Titan11_RaketenRoller__thruster_lip__E0A52E",
+   "triangles": 104,
+   "vertices": 156,
+   "size": [
+    5.187,
+    5.285,
+    2.611
+   ],
+   "pivot": [
+    0,
+    10.257,
+    5.709
+   ],
+   "parent": "thruster",
+   "colour": "#E0A52E",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "lip_rivets",
+   "game_name": "Titan11_RaketenRoller__lip_rivets__F6C95A",
+   "triangles": 32,
+   "vertices": 96,
+   "size": [
+    4.504,
+    4.347,
+    1.974
+   ],
+   "pivot": [
+    0,
+    10.217,
+    5.794
+   ],
+   "parent": "thruster_lip",
+   "colour": "#F6C95A",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "weak_core_2",
+   "game_name": "Titan11_RaketenRoller__weak_core_2__7FE8FF",
+   "triangles": 96,
+   "vertices": 162,
+   "size": [
+    3.759,
+    3.628,
+    1.709
+   ],
+   "pivot": [
+    0,
+    10.237,
+    5.752
+   ],
+   "parent": "thruster",
+   "colour": "#7FE8FF",
+   "glow": true,
+   "roblox_material": "Neon"
+  },
+  {
+   "name": "exhaust_pipe_L",
+   "game_name": "Titan11_RaketenRoller__exhaust_pipe_L__E0A52E",
+   "triangles": 80,
+   "vertices": 186,
+   "size": [
+    3.555,
+    3.184,
+    3.261
+   ],
+   "pivot": [
+    -4.323,
+    12.91,
+    1.352
+   ],
+   "parent": "body",
+   "colour": "#E0A52E",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "exhaust_pipe_R",
+   "game_name": "Titan11_RaketenRoller__exhaust_pipe_R__E0A52E",
+   "triangles": 80,
+   "vertices": 188,
+   "size": [
+    3.563,
+    3.153,
+    3.261
+   ],
+   "pivot": [
+    4.323,
+    12.91,
+    1.352
+   ],
+   "parent": "body",
+   "colour": "#E0A52E",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  }
+ ],
+ "roblox_joints": [
+  {
+   "name": "j_body",
+   "part0": "Titan11_RaketenRoller",
+   "part1": "body",
+   "c0_offset": [
+    0,
+    3.724,
+    -0.878
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_hull_seams",
+   "part0": "body",
+   "part1": "hull_seams",
+   "c0_offset": [
+    0,
+    11.668,
+    0
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_hull_rivets",
+   "part0": "body",
+   "part1": "hull_rivets",
+   "c0_offset": [
+    0,
+    11.668,
+    0
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_head",
+   "part0": "body",
+   "part1": "head",
+   "c0_offset": [
+    0,
+    18.421,
+    0
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_head_cap",
+   "part0": "head",
+   "part1": "head_cap",
+   "c0_offset": [
+    0,
+    4.667,
+    0
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_head_rivets",
+   "part0": "head",
+   "part1": "head_rivets",
+   "c0_offset": [
+    0,
+    0.894,
+    0
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_antenna",
+   "part0": "head_cap",
+   "part1": "antenna",
+   "c0_offset": [
+    0,
+    0.497,
+    0
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_weak_core_3",
+   "part0": "antenna",
+   "part1": "weak_core_3",
+   "c0_offset": [
+    0,
+    1.49,
+    0
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_armor_plate_5",
+   "part0": "head",
+   "part1": "armor_plate_5",
+   "c0_offset": [
+    0,
+    2.383,
+    -2.91
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_badge_lens",
+   "part0": "armor_plate_5",
+   "part1": "badge_lens",
+   "c0_offset": [
+    0,
+    0,
+    -0.372
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_eye_frame",
+   "part0": "body",
+   "part1": "eye_frame",
+   "c0_offset": [
+    0,
+    12.86,
+    -5.017
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_eye_frame_rivets",
+   "part0": "eye_frame",
+   "part1": "eye_frame_rivets",
+   "c0_offset": [
+    0,
+    0,
+    -0.743
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_eye_halo",
+   "part0": "eye_frame",
+   "part1": "eye_halo",
+   "c0_offset": [
+    0,
+    0,
+    -0.65
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_eye",
+   "part0": "body",
+   "part1": "eye",
+   "c0_offset": [
+    0,
+    12.86,
+    -5.528
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_eye_iris",
+   "part0": "eye",
+   "part1": "eye_iris",
+   "c0_offset": [
+    0,
+    0,
+    -0.232
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_eye_pupil",
+   "part0": "eye",
+   "part1": "eye_pupil",
+   "c0_offset": [
+    0,
+    0,
+    -0.372
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_eye_shine",
+   "part0": "eye_pupil",
+   "part1": "eye_shine",
+   "c0_offset": [
+    0,
+    0,
+    -0.139
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_eyelid",
+   "part0": "body",
+   "part1": "eyelid",
+   "c0_offset": [
+    0,
+    15.293,
+    -5.992
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_hatch_hole",
+   "part0": "body",
+   "part1": "hatch_hole",
+   "c0_offset": [
+    0,
+    8.491,
+    -4.923
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_inner_gears",
+   "part0": "body",
+   "part1": "inner_gears",
+   "c0_offset": [
+    0,
+    8.491,
+    -5.155
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_weak_core_1",
+   "part0": "body",
+   "part1": "weak_core_1",
+   "c0_offset": [
+    0,
+    8.491,
+    -5.109
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_hatch_door_L",
+   "part0": "body",
+   "part1": "hatch_door_L",
+   "c0_offset": [
+    -2.292,
+    8.491,
+    -4.888
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_hatch_rivets_L",
+   "part0": "hatch_door_L",
+   "part1": "hatch_rivets_L",
+   "c0_offset": [
+    0,
+    0,
+    0
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_hatch_door_R",
+   "part0": "body",
+   "part1": "hatch_door_R",
+   "c0_offset": [
+    2.292,
+    8.491,
+    -4.888
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_hatch_rivets_R",
+   "part0": "hatch_door_R",
+   "part1": "hatch_rivets_R",
+   "c0_offset": [
+    0,
+    0,
+    0
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_armor_plate_1",
+   "part0": "body",
+   "part1": "armor_plate_1",
+   "c0_offset": [
+    0,
+    17.825,
+    0
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_band_rivets_1",
+   "part0": "armor_plate_1",
+   "part1": "band_rivets_1",
+   "c0_offset": [
+    0,
+    0,
+    0
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_armor_plate_2",
+   "part0": "body",
+   "part1": "armor_plate_2",
+   "c0_offset": [
+    0,
+    6.504,
+    0
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_band_rivets_2",
+   "part0": "armor_plate_2",
+   "part1": "band_rivets_2",
+   "c0_offset": [
+    0,
+    0,
+    0
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_armor_plate_8",
+   "part0": "body",
+   "part1": "armor_plate_8",
+   "c0_offset": [
+    0,
+    5.511,
+    0
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_armor_plate_3",
+   "part0": "body",
+   "part1": "armor_plate_3",
+   "c0_offset": [
+    -4.605,
+    15.144,
+    0
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_fin_inlay_L",
+   "part0": "armor_plate_3",
+   "part1": "fin_inlay_L",
+   "c0_offset": [
+    -1.504,
+    0,
+    0
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_armor_plate_6",
+   "part0": "body",
+   "part1": "armor_plate_6",
+   "c0_offset": [
+    -4.323,
+    8.689,
+    -2.416
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_flame_core_L",
+   "part0": "armor_plate_6",
+   "part1": "flame_core_L",
+   "c0_offset": [
+    0,
+    -0.497,
+    0
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_armor_plate_4",
+   "part0": "body",
+   "part1": "armor_plate_4",
+   "c0_offset": [
+    4.605,
+    15.144,
+    0
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_fin_inlay_R",
+   "part0": "armor_plate_4",
+   "part1": "fin_inlay_R",
+   "c0_offset": [
+    1.504,
+    0,
+    0
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_armor_plate_7",
+   "part0": "body",
+   "part1": "armor_plate_7",
+   "c0_offset": [
+    4.323,
+    8.689,
+    -2.416
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_flame_core_R",
+   "part0": "armor_plate_7",
+   "part1": "flame_core_R",
+   "c0_offset": [
+    0,
+    -0.497,
+    0
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_gap_collar",
+   "part0": "body",
+   "part1": "gap_collar",
+   "c0_offset": [
+    0,
+    17.825,
+    0
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_gap_side_L",
+   "part0": "body",
+   "part1": "gap_side_L",
+   "c0_offset": [
+    -4.323,
+    7.895,
+    -2.416
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_gap_gear_L",
+   "part0": "gap_side_L",
+   "part1": "gap_gear_L",
+   "c0_offset": [
+    0.548,
+    0,
+    -0.797
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_gap_side_R",
+   "part0": "body",
+   "part1": "gap_side_R",
+   "c0_offset": [
+    4.323,
+    7.895,
+    -2.416
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_gap_gear_R",
+   "part0": "gap_side_R",
+   "part1": "gap_gear_R",
+   "c0_offset": [
+    -0.548,
+    0,
+    -0.797
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_gap_nose",
+   "part0": "head",
+   "part1": "gap_nose",
+   "c0_offset": [
+    0,
+    2.383,
+    -2.91
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_arm_L",
+   "part0": "body",
+   "part1": "arm_L",
+   "c0_offset": [
+    -5.169,
+    9.086,
+    -0.372
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_arm_pin_L",
+   "part0": "arm_L",
+   "part1": "arm_pin_L",
+   "c0_offset": [
+    0,
+    0,
+    0
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_cuff_L",
+   "part0": "arm_L",
+   "part1": "cuff_L",
+   "c0_offset": [
+    -1.692,
+    -3.277,
+    -0.465
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_cuff_ring_L",
+   "part0": "cuff_L",
+   "part1": "cuff_ring_L",
+   "c0_offset": [
+    0,
+    -0.695,
+    0
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_hand_L",
+   "part0": "cuff_L",
+   "part1": "hand_L",
+   "c0_offset": [
+    0,
+    -1.589,
+    0
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_arm_R",
+   "part0": "body",
+   "part1": "arm_R",
+   "c0_offset": [
+    5.169,
+    9.086,
+    -0.372
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_arm_pin_R",
+   "part0": "arm_R",
+   "part1": "arm_pin_R",
+   "c0_offset": [
+    0,
+    0,
+    0
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_cuff_R",
+   "part0": "arm_R",
+   "part1": "cuff_R",
+   "c0_offset": [
+    1.692,
+    -3.277,
+    -0.465
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_cuff_ring_R",
+   "part0": "cuff_R",
+   "part1": "cuff_ring_R",
+   "c0_offset": [
+    0,
+    -0.695,
+    0
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_hand_R",
+   "part0": "cuff_R",
+   "part1": "hand_R",
+   "c0_offset": [
+    0,
+    -1.589,
+    0
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_leg_L",
+   "part0": "body",
+   "part1": "leg_L",
+   "c0_offset": [
+    -2.726,
+    6.008,
+    0
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_leg_cap_L",
+   "part0": "leg_L",
+   "part1": "leg_cap_L",
+   "c0_offset": [
+    0,
+    -6.008,
+    0
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_leg_lamp_L",
+   "part0": "leg_L",
+   "part1": "leg_lamp_L",
+   "c0_offset": [
+    -0.752,
+    -6.008,
+    0
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_leg_R",
+   "part0": "body",
+   "part1": "leg_R",
+   "c0_offset": [
+    2.726,
+    6.008,
+    0
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_leg_cap_R",
+   "part0": "leg_R",
+   "part1": "leg_cap_R",
+   "c0_offset": [
+    0,
+    -6.008,
+    0
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_leg_lamp_R",
+   "part0": "leg_R",
+   "part1": "leg_lamp_R",
+   "c0_offset": [
+    0.752,
+    -6.008,
+    0
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_wheel",
+   "part0": "Titan11_RaketenRoller",
+   "part1": "wheel",
+   "c0_offset": [
+    0,
+    3.724,
+    -0.878
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_wheel_tread",
+   "part0": "wheel",
+   "part1": "wheel_tread",
+   "c0_offset": [
+    0,
+    0,
+    0
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_wheel_rim",
+   "part0": "wheel",
+   "part1": "wheel_rim",
+   "c0_offset": [
+    0,
+    0,
+    0
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_wheel_gear",
+   "part0": "wheel",
+   "part1": "wheel_gear",
+   "c0_offset": [
+    0,
+    0,
+    0
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_wheel_rivets",
+   "part0": "wheel_rim",
+   "part1": "wheel_rivets",
+   "c0_offset": [
+    0,
+    0,
+    0
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_thruster",
+   "part0": "body",
+   "part1": "thruster",
+   "c0_offset": [
+    0,
+    7.746,
+    4.041
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_thruster_collar",
+   "part0": "thruster",
+   "part1": "thruster_collar",
+   "c0_offset": [
+    0,
+    -0.243,
+    0.509
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_thruster_lip",
+   "part0": "thruster",
+   "part1": "thruster_lip",
+   "c0_offset": [
+    0,
+    -1.213,
+    2.546
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_lip_rivets",
+   "part0": "thruster_lip",
+   "part1": "lip_rivets",
+   "c0_offset": [
+    0,
+    -0.04,
+    0.085
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_weak_core_2",
+   "part0": "thruster",
+   "part1": "weak_core_2",
+   "c0_offset": [
+    0,
+    -1.233,
+    2.588
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_exhaust_pipe_L",
+   "part0": "body",
+   "part1": "exhaust_pipe_L",
+   "c0_offset": [
+    -4.323,
+    9.186,
+    2.23
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_exhaust_pipe_R",
+   "part0": "body",
+   "part1": "exhaust_pipe_R",
+   "c0_offset": [
+    4.323,
+    9.186,
+    2.23
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  }
+ ],
+ "animations": [
+  {
+   "state": "idle",
+   "duration_s": 4,
+   "loop": true,
+   "windup_s": 0,
+   "action_s": 4,
+   "recovery_s": 0,
+   "moving_parts": [
+    "body",
+    "head",
+    "arm_L",
+    "hand_L",
+    "arm_R",
+    "hand_R",
+    "wheel",
+    "antenna",
+    "weak_core_1",
+    "weak_core_2",
+    "weak_core_3",
+    "eye_pupil",
+    "eye_iris",
+    "eye",
+    "eyelid"
+   ]
+  },
+  {
+   "state": "walk",
+   "duration_s": 2.4,
+   "loop": true,
+   "windup_s": 0,
+   "action_s": 2.4,
+   "recovery_s": 0,
+   "moving_parts": [
+    "body",
+    "head",
+    "arm_L",
+    "hand_L",
+    "arm_R",
+    "hand_R",
+    "antenna",
+    "wheel",
+    "eye_pupil",
+    "eye_iris"
+   ]
+  },
+  {
+   "state": "alert",
+   "duration_s": 1.3,
+   "loop": false,
+   "windup_s": 0.25,
+   "action_s": 0.35,
+   "recovery_s": 0.7,
+   "moving_parts": [
+    "body",
+    "wheel",
+    "Titan11_RaketenRoller",
+    "head",
+    "arm_L",
+    "arm_R",
+    "hatch_door_L",
+    "hatch_door_R",
+    "antenna",
+    "eye",
+    "eyelid",
+    "leg_L",
+    "leg_R"
+   ]
+  },
+  {
+   "state": "attack",
+   "duration_s": 2.3,
+   "loop": false,
+   "windup_s": 0.9,
+   "action_s": 0.25,
+   "recovery_s": 1.15,
+   "moving_parts": [
+    "body",
+    "arm_L",
+    "arm_R",
+    "wheel",
+    "hatch_door_L",
+    "hatch_door_R",
+    "weak_core_1",
+    "weak_core_2",
+    "weak_core_3",
+    "eye",
+    "eyelid",
+    "Titan11_RaketenRoller",
+    "hand_L",
+    "hand_R",
+    "antenna"
+   ]
+  },
+  {
+   "state": "attack2",
+   "duration_s": 2.5,
+   "loop": false,
+   "windup_s": 0.8,
+   "action_s": 0.7,
+   "recovery_s": 1,
+   "moving_parts": [
+    "Titan11_RaketenRoller",
+    "body",
+    "arm_L",
+    "arm_R",
+    "wheel",
+    "weak_core_1",
+    "weak_core_2",
+    "weak_core_3",
+    "eye",
+    "eyelid",
+    "hatch_door_L",
+    "hatch_door_R",
+    "antenna",
+    "leg_L",
+    "leg_R",
+    "thruster"
+   ]
+  },
+  {
+   "state": "hit",
+   "duration_s": 0.7,
+   "loop": false,
+   "windup_s": 0.08,
+   "action_s": 0.2,
+   "recovery_s": 0.42,
+   "moving_parts": [
+    "Titan11_RaketenRoller",
+    "body",
+    "head",
+    "arm_L",
+    "arm_R",
+    "wheel",
+    "hatch_door_L",
+    "hatch_door_R",
+    "antenna",
+    "eye",
+    "eyelid",
+    "leg_L",
+    "leg_R"
+   ]
+  },
+  {
+   "state": "stun",
+   "duration_s": 2,
+   "loop": true,
+   "windup_s": 0,
+   "action_s": 2,
+   "recovery_s": 0,
+   "moving_parts": [
+    "body",
+    "head",
+    "arm_L",
+    "arm_R",
+    "antenna",
+    "eye",
+    "eyelid",
+    "eye_pupil",
+    "eye_iris",
+    "wheel"
+   ]
+  },
+  {
+   "state": "stunned",
+   "duration_s": 3,
+   "loop": false,
+   "windup_s": 0.5,
+   "action_s": 1.8,
+   "recovery_s": 0.7,
+   "moving_parts": [
+    "antenna",
+    "body",
+    "head",
+    "arm_L",
+    "arm_R",
+    "wheel",
+    "hatch_door_L",
+    "hatch_door_R",
+    "eye",
+    "eyelid"
+   ]
+  },
+  {
+   "state": "death",
+   "duration_s": 3.2,
+   "loop": false,
+   "windup_s": 1,
+   "action_s": 1.2,
+   "recovery_s": 1,
+   "moving_parts": [
+    "Titan11_RaketenRoller",
+    "body",
+    "antenna",
+    "weak_core_1",
+    "weak_core_2",
+    "weak_core_3",
+    "leg_L",
+    "leg_R",
+    "wheel",
+    "eye",
+    "eyelid",
+    "head",
+    "arm_L",
+    "arm_R",
+    "hatch_door_L",
+    "hatch_door_R"
+   ]
+  },
+  {
+   "state": "respawn",
+   "duration_s": 1.8,
+   "loop": false,
+   "windup_s": 0.2,
+   "action_s": 1,
+   "recovery_s": 0.6,
+   "moving_parts": [
+    "Titan11_RaketenRoller",
+    "eye",
+    "eyelid",
+    "wheel"
+   ]
+  },
+  {
+   "state": "victory",
+   "duration_s": 2.8,
+   "loop": false,
+   "windup_s": 0.4,
+   "action_s": 1.8,
+   "recovery_s": 0.6,
+   "moving_parts": [
+    "body",
+    "arm_L",
+    "arm_R",
+    "hand_L",
+    "hand_R",
+    "hatch_door_L",
+    "hatch_door_R",
+    "antenna",
+    "eye",
+    "eyelid",
+    "Titan11_RaketenRoller",
+    "wheel",
+    "leg_L",
+    "leg_R"
+   ]
+  },
+  {
+   "state": "taunt",
+   "duration_s": 2.2,
+   "loop": false,
+   "windup_s": 0.4,
+   "action_s": 1.3,
+   "recovery_s": 0.5,
+   "moving_parts": [
+    "body",
+    "arm_L",
+    "arm_R",
+    "head",
+    "wheel",
+    "hatch_door_L",
+    "hatch_door_R",
+    "antenna",
+    "eye",
+    "eyelid"
+   ]
+  },
+  {
+   "state": "entrance",
+   "duration_s": 3.6,
+   "loop": false,
+   "windup_s": 1,
+   "action_s": 1.6,
+   "recovery_s": 1,
+   "moving_parts": [
+    "Titan11_RaketenRoller",
+    "body",
+    "arm_L",
+    "arm_R",
+    "eye",
+    "eyelid",
+    "wheel",
+    "antenna",
+    "leg_L",
+    "leg_R",
+    "head",
+    "hatch_door_L",
+    "hatch_door_R",
+    "weak_core_1",
+    "weak_core_2",
+    "weak_core_3"
+   ]
+  },
+  {
+   "state": "phase2",
+   "duration_s": 2,
+   "loop": false,
+   "windup_s": 0.5,
+   "action_s": 0.7,
+   "recovery_s": 0.8,
+   "moving_parts": [
+    "body",
+    "Titan11_RaketenRoller",
+    "head",
+    "arm_L",
+    "arm_R",
+    "hand_L",
+    "hand_R",
+    "gap_gear_L",
+    "gap_gear_R",
+    "wheel",
+    "hatch_door_L",
+    "hatch_door_R",
+    "antenna",
+    "weak_core_1",
+    "weak_core_2",
+    "weak_core_3",
+    "eye",
+    "eyelid",
+    "leg_L",
+    "leg_R"
+   ]
+  },
+  {
+   "state": "phase3",
+   "duration_s": 2.3,
+   "loop": false,
+   "windup_s": 0.6,
+   "action_s": 0.8,
+   "recovery_s": 0.9,
+   "moving_parts": [
+    "body",
+    "Titan11_RaketenRoller",
+    "head",
+    "arm_L",
+    "arm_R",
+    "hand_L",
+    "hand_R",
+    "gap_gear_L",
+    "gap_gear_R",
+    "wheel",
+    "hatch_door_L",
+    "hatch_door_R",
+    "antenna",
+    "weak_core_1",
+    "weak_core_2",
+    "weak_core_3",
+    "eye",
+    "eyelid",
+    "armor_plate_1",
+    "armor_plate_3",
+    "armor_plate_4",
+    "leg_L",
+    "leg_R"
+   ]
+  },
+  {
+   "state": "enrage",
+   "duration_s": 2.2,
+   "loop": false,
+   "windup_s": 0.5,
+   "action_s": 1.2,
+   "recovery_s": 0.5,
+   "moving_parts": [
+    "body",
+    "Titan11_RaketenRoller",
+    "head",
+    "arm_L",
+    "arm_R",
+    "wheel",
+    "hatch_door_L",
+    "hatch_door_R",
+    "antenna",
+    "weak_core_1",
+    "weak_core_2",
+    "weak_core_3",
+    "eye",
+    "eyelid",
+    "hand_L",
+    "hand_R",
+    "leg_L",
+    "leg_R"
+   ]
+  },
+  {
+   "state": "damage1",
+   "duration_s": 1.2,
+   "loop": false,
+   "windup_s": 0.1,
+   "action_s": 0.6,
+   "recovery_s": 0.5,
+   "moving_parts": [
+    "antenna",
+    "body",
+    "head",
+    "Titan11_RaketenRoller",
+    "arm_L",
+    "arm_R",
+    "armor_plate_5",
+    "gap_gear_L",
+    "gap_gear_R",
+    "eye",
+    "eyelid"
+   ]
+  },
+  {
+   "state": "damage2",
+   "duration_s": 1.3,
+   "loop": false,
+   "windup_s": 0.1,
+   "action_s": 0.7,
+   "recovery_s": 0.5,
+   "moving_parts": [
+    "armor_plate_5",
+    "antenna",
+    "body",
+    "head",
+    "Titan11_RaketenRoller",
+    "arm_L",
+    "arm_R",
+    "armor_plate_1",
+    "gap_gear_L",
+    "gap_gear_R",
+    "eye",
+    "eyelid",
+    "hatch_door_L",
+    "hatch_door_R"
+   ]
+  },
+  {
+   "state": "damage3",
+   "duration_s": 1.4,
+   "loop": false,
+   "windup_s": 0.1,
+   "action_s": 0.8,
+   "recovery_s": 0.5,
+   "moving_parts": [
+    "armor_plate_5",
+    "armor_plate_1",
+    "antenna",
+    "body",
+    "head",
+    "arm_L",
+    "arm_R",
+    "armor_plate_3",
+    "armor_plate_6",
+    "gap_gear_L",
+    "gap_gear_R",
+    "hatch_door_L",
+    "hatch_door_R",
+    "leg_L",
+    "leg_R",
+    "eye",
+    "eyelid"
+   ]
+  },
+  {
+   "state": "damage4",
+   "duration_s": 1.5,
+   "loop": false,
+   "windup_s": 0.1,
+   "action_s": 0.8,
+   "recovery_s": 0.6,
+   "moving_parts": [
+    "armor_plate_5",
+    "armor_plate_1",
+    "armor_plate_3",
+    "armor_plate_6",
+    "antenna",
+    "body",
+    "head",
+    "Titan11_RaketenRoller",
+    "arm_L",
+    "arm_R",
+    "armor_plate_4",
+    "armor_plate_7",
+    "gap_gear_L",
+    "gap_gear_R",
+    "hatch_door_L",
+    "hatch_door_R",
+    "leg_L",
+    "leg_R",
+    "eye",
+    "eyelid"
+   ]
+  },
+  {
+   "state": "damage5",
+   "duration_s": 2.6,
+   "loop": false,
+   "windup_s": 0.4,
+   "action_s": 1.4,
+   "recovery_s": 0.8,
+   "moving_parts": [
+    "armor_plate_1",
+    "armor_plate_3",
+    "armor_plate_4",
+    "armor_plate_5",
+    "armor_plate_6",
+    "armor_plate_7",
+    "Titan11_RaketenRoller",
+    "body",
+    "gap_gear_L",
+    "gap_gear_R",
+    "antenna",
+    "weak_core_1",
+    "weak_core_2",
+    "weak_core_3",
+    "arm_L",
+    "armor_plate_2",
+    "armor_plate_8",
+    "hatch_door_L",
+    "hatch_door_R",
+    "eye",
+    "eyelid",
+    "head",
+    "arm_R",
+    "leg_L",
+    "leg_R",
+    "wheel"
+   ]
+  }
+ ]
+}

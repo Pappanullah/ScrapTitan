@@ -1,0 +1,47 @@
+{
+ "id": "Titan15_NeonNarr",
+ "version": 1,
+ "datum": "2026-12-24",
+ "prompt_version": "unbekannt",
+ "modell_in_claude_design": "unbekannt",
+ "limit_vorher_nachher": "nicht geliefert",
+ "hash_glb": "4ee5fa15000922ae42e232fb5e5ca52ce6db1463ee5ed05b2394a536d20a8946",
+ "messung": {
+  "datei": "Titan15_NeonNarr.glb",
+  "bytes": 1404952,
+  "laenge_ok": true,
+  "dreiecke": 7777,
+  "budget": 8000,
+  "teile": 103,
+  "namen_eindeutig": true,
+  "generisch": [],
+  "extras_ok": 103,
+  "glow": 18,
+  "glow_falsch": [],
+  "color0": 103,
+  "clips": 21,
+  "clips_fehlen": [],
+  "front": "-Z",
+  "root_id": "Titan15_NeonNarr",
+  "root_unit": "1 = 1 stud",
+  "box": [
+   24.0,
+   30.0,
+   12.0
+  ],
+  "boden": -0.0,
+  "ziel": [
+   24.0,
+   30.0,
+   24.0
+  ],
+  "abw_prozent": [
+   0.0,
+   0.0,
+   -50.0
+  ],
+  "gruen": false
+ },
+ "urteil_skript": "rot",
+ "urteil_auge": "offen"
+}

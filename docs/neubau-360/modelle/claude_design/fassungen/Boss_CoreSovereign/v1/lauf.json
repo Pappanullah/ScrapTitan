@@ -1,0 +1,49 @@
+{
+ "id": "Boss_CoreSovereign",
+ "version": 1,
+ "datum": "2026-12-24",
+ "prompt_version": "unbekannt",
+ "modell_in_claude_design": "unbekannt",
+ "limit_vorher_nachher": "nicht geliefert",
+ "hash_glb": "5efe97c5bee1c3566a3b3c282dfe813825b0800e61d7cc6d370332afd622dbbf",
+ "messung": {
+  "datei": "Boss_CoreSovereign.glb",
+  "bytes": 1150040,
+  "laenge_ok": true,
+  "dreiecke": 4994,
+  "budget": 5000,
+  "teile": 78,
+  "namen_eindeutig": true,
+  "generisch": [
+   "head_or_core"
+  ],
+  "extras_ok": 78,
+  "glow": 15,
+  "glow_falsch": [],
+  "color0": 78,
+  "clips": 17,
+  "clips_fehlen": [],
+  "front": "-Z",
+  "root_id": "Boss_CoreSovereign",
+  "root_unit": "1 = 1 stud",
+  "box": [
+   8.92,
+   14.0,
+   5.11
+  ],
+  "boden": 0.0,
+  "ziel": [
+   12.0,
+   14.0,
+   12.0
+  ],
+  "abw_prozent": [
+   -25.7,
+   0.0,
+   -57.4
+  ],
+  "gruen": false
+ },
+ "urteil_skript": "rot",
+ "urteil_auge": "offen"
+}

@@ -1,0 +1,49 @@
+{
+ "id": "Boss_SlagHeart",
+ "version": 1,
+ "datum": "2026-12-24",
+ "prompt_version": "unbekannt",
+ "modell_in_claude_design": "unbekannt",
+ "limit_vorher_nachher": "nicht geliefert",
+ "hash_glb": "1d21c118a878a22aa8bbdfddf31bec1764f3e9d762d6bfb89263fb47504e537f",
+ "messung": {
+  "datei": "Boss_SlagHeart.glb",
+  "bytes": 1091292,
+  "laenge_ok": true,
+  "dreiecke": 4988,
+  "budget": 5000,
+  "teile": 79,
+  "namen_eindeutig": true,
+  "generisch": [
+   "head_or_core"
+  ],
+  "extras_ok": 79,
+  "glow": 14,
+  "glow_falsch": [],
+  "color0": 79,
+  "clips": 17,
+  "clips_fehlen": [],
+  "front": "-Z",
+  "root_id": "Boss_SlagHeart",
+  "root_unit": "1 = 1 stud",
+  "box": [
+   9.83,
+   14.0,
+   5.45
+  ],
+  "boden": -0.0,
+  "ziel": [
+   12.0,
+   14.0,
+   12.0
+  ],
+  "abw_prozent": [
+   -18.1,
+   0.0,
+   -54.6
+  ],
+  "gruen": false
+ },
+ "urteil_skript": "rot",
+ "urteil_auge": "offen"
+}

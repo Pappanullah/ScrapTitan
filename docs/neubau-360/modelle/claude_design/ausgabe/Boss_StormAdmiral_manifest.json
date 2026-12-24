@@ -1,0 +1,3002 @@
+{
+ "id": "Boss_StormAdmiral",
+ "type": "BOSS",
+ "unit": "1 = 1 stud",
+ "front": "-Z",
+ "total_triangles": 4992,
+ "budget": 5000,
+ "bbox": [
+  10.741,
+  14,
+  7.462
+ ],
+ "ground_offset": 0,
+ "symmetry_error": 0,
+ "fit_scale_per_axis": [
+  0.966,
+  0.966,
+  0.966
+ ],
+ "parts": [
+  {
+   "name": "body",
+   "game_name": "Boss_StormAdmiral__body__2F6E7C",
+   "triangles": 164,
+   "vertices": 98,
+   "size": [
+    4.434,
+    4.202,
+    3.362
+   ],
+   "pivot": [
+    0.001,
+    6.183,
+    0.201
+   ],
+   "parent": "Boss_StormAdmiral",
+   "colour": "#2F6E7C",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "cloud_L",
+   "game_name": "Boss_StormAdmiral__cloud_L__EEF3F9",
+   "triangles": 102,
+   "vertices": 162,
+   "size": [
+    1.99,
+    1.126,
+    1.243
+   ],
+   "pivot": [
+    -4.346,
+    11.158,
+    0.491
+   ],
+   "parent": "Boss_StormAdmiral",
+   "colour": "#EEF3F9",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "cloud_R",
+   "game_name": "Boss_StormAdmiral__cloud_R__EEF3F9",
+   "triangles": 102,
+   "vertices": 162,
+   "size": [
+    1.99,
+    1.126,
+    1.243
+   ],
+   "pivot": [
+    4.348,
+    11.158,
+    0.491
+   ],
+   "parent": "Boss_StormAdmiral",
+   "colour": "#EEF3F9",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "body_waist",
+   "game_name": "Boss_StormAdmiral__body_waist__33415A",
+   "triangles": 48,
+   "vertices": 68,
+   "size": [
+    2.512,
+    0.918,
+    2.512
+   ],
+   "pivot": [
+    0.001,
+    6.183,
+    0.201
+   ],
+   "parent": "body",
+   "colour": "#33415A",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "pelvis",
+   "game_name": "Boss_StormAdmiral__pelvis__2F6E7C",
+   "triangles": 56,
+   "vertices": 66,
+   "size": [
+    2.523,
+    0.966,
+    1.836
+   ],
+   "pivot": [
+    0.001,
+    5.41,
+    0.201
+   ],
+   "parent": "body",
+   "colour": "#2F6E7C",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "neck",
+   "game_name": "Boss_StormAdmiral__neck__33415A",
+   "triangles": 28,
+   "vertices": 32,
+   "size": [
+    1.642,
+    0.58,
+    1.642
+   ],
+   "pivot": [
+    0.001,
+    10.24,
+    0.201
+   ],
+   "parent": "body",
+   "colour": "#33415A",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "collar",
+   "game_name": "Boss_StormAdmiral__collar__EAB440",
+   "triangles": 68,
+   "vertices": 96,
+   "size": [
+    2.59,
+    0.56,
+    2.666
+   ],
+   "pivot": [
+    0.001,
+    10.434,
+    0.201
+   ],
+   "parent": "body",
+   "colour": "#EAB440",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "hull_upper",
+   "game_name": "Boss_StormAdmiral__hull_upper__2F6E7C",
+   "triangles": 40,
+   "vertices": 50,
+   "size": [
+    4.637,
+    1.31,
+    7.149
+   ],
+   "pivot": [
+    0.001,
+    6.376,
+    0.201
+   ],
+   "parent": "body",
+   "colour": "#2F6E7C",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "hull_keel",
+   "game_name": "Boss_StormAdmiral__hull_keel__BC6C40",
+   "triangles": 40,
+   "vertices": 36,
+   "size": [
+    4.498,
+    1.514,
+    7.149
+   ],
+   "pivot": [
+    0.001,
+    5.99,
+    0.201
+   ],
+   "parent": "body",
+   "colour": "#BC6C40",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "wheel",
+   "game_name": "Boss_StormAdmiral__wheel__EAB440",
+   "triangles": 344,
+   "vertices": 536,
+   "size": [
+    3.594,
+    3.594,
+    0.444
+   ],
+   "pivot": [
+    0.001,
+    8.26,
+    -1.712
+   ],
+   "parent": "body",
+   "colour": "#EAB440",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "anchor_decal",
+   "game_name": "Boss_StormAdmiral__anchor_decal__33415A",
+   "triangles": 88,
+   "vertices": 156,
+   "size": [
+    0.807,
+    1.265,
+    0.251
+   ],
+   "pivot": [
+    -1.139,
+    9.081,
+    -1.337
+   ],
+   "parent": "body",
+   "colour": "#33415A",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "back_gear",
+   "game_name": "Boss_StormAdmiral__back_gear__EAB440",
+   "triangles": 96,
+   "vertices": 122,
+   "size": [
+    1.843,
+    1.891,
+    0.328
+   ],
+   "pivot": [
+    0.001,
+    8.598,
+    1.863
+   ],
+   "parent": "body",
+   "colour": "#EAB440",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "back_pipes",
+   "game_name": "Boss_StormAdmiral__back_pipes__BC6C40",
+   "triangles": 112,
+   "vertices": 168,
+   "size": [
+    4.515,
+    3.516,
+    1.384
+   ],
+   "pivot": [
+    0.001,
+    9.274,
+    1.553
+   ],
+   "parent": "body",
+   "colour": "#BC6C40",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "head_or_core",
+   "game_name": "Boss_StormAdmiral__head_or_core__2F6E7C",
+   "triangles": 116,
+   "vertices": 96,
+   "size": [
+    2.66,
+    2.353,
+    2.354
+   ],
+   "pivot": [
+    0.001,
+    10.627,
+    0.201
+   ],
+   "parent": "body",
+   "colour": "#2F6E7C",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "shoulder_L",
+   "game_name": "Boss_StormAdmiral__shoulder_L__2F6E7C",
+   "triangles": 56,
+   "vertices": 60,
+   "size": [
+    1.507,
+    1.399,
+    1.584
+   ],
+   "pivot": [
+    -2.124,
+    9.371,
+    0.201
+   ],
+   "parent": "body",
+   "colour": "#2F6E7C",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "arm_L",
+   "game_name": "Boss_StormAdmiral__arm_L__33415A",
+   "triangles": 56,
+   "vertices": 64,
+   "size": [
+    1.792,
+    2.403,
+    1.275
+   ],
+   "pivot": [
+    -2.463,
+    9.226,
+    0.201
+   ],
+   "parent": "body",
+   "colour": "#33415A",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "shoulder_R",
+   "game_name": "Boss_StormAdmiral__shoulder_R__2F6E7C",
+   "triangles": 56,
+   "vertices": 60,
+   "size": [
+    1.507,
+    1.399,
+    1.584
+   ],
+   "pivot": [
+    2.126,
+    9.371,
+    0.201
+   ],
+   "parent": "body",
+   "colour": "#2F6E7C",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "arm_R",
+   "game_name": "Boss_StormAdmiral__arm_R__33415A",
+   "triangles": 56,
+   "vertices": 64,
+   "size": [
+    1.792,
+    2.403,
+    1.275
+   ],
+   "pivot": [
+    2.464,
+    9.226,
+    0.201
+   ],
+   "parent": "body",
+   "colour": "#33415A",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "leg_L",
+   "game_name": "Boss_StormAdmiral__leg_L__EAB440",
+   "triangles": 28,
+   "vertices": 32,
+   "size": [
+    1.593,
+    1.448,
+    1.314
+   ],
+   "pivot": [
+    -1.013,
+    4.975,
+    0.201
+   ],
+   "parent": "body",
+   "colour": "#EAB440",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "leg_R",
+   "game_name": "Boss_StormAdmiral__leg_R__EAB440",
+   "triangles": 28,
+   "vertices": 32,
+   "size": [
+    1.593,
+    1.448,
+    1.314
+   ],
+   "pivot": [
+    1.015,
+    4.975,
+    0.201
+   ],
+   "parent": "body",
+   "colour": "#EAB440",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "bolt_L",
+   "game_name": "Boss_StormAdmiral__bolt_L__FFD838",
+   "triangles": 28,
+   "vertices": 46,
+   "size": [
+    0.58,
+    1.179,
+    0.213
+   ],
+   "pivot": [
+    -4.346,
+    10.627,
+    0.491
+   ],
+   "parent": "cloud_L",
+   "colour": "#FFD838",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "bolt_R",
+   "game_name": "Boss_StormAdmiral__bolt_R__FFD838",
+   "triangles": 28,
+   "vertices": 46,
+   "size": [
+    0.58,
+    1.179,
+    0.213
+   ],
+   "pivot": [
+    4.348,
+    10.627,
+    0.491
+   ],
+   "parent": "cloud_R",
+   "colour": "#FFD838",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "body_trim",
+   "game_name": "Boss_StormAdmiral__body_trim__EAB440",
+   "triangles": 202,
+   "vertices": 340,
+   "size": [
+    4.542,
+    2.323,
+    3.292
+   ],
+   "pivot": [
+    0.001,
+    8.695,
+    0.201
+   ],
+   "parent": "body",
+   "colour": "#EAB440",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "hull_rail",
+   "game_name": "Boss_StormAdmiral__hull_rail__EAB440",
+   "triangles": 414,
+   "vertices": 666,
+   "size": [
+    4.904,
+    2.431,
+    7.462
+   ],
+   "pivot": [
+    0.001,
+    6.859,
+    0.201
+   ],
+   "parent": "body",
+   "colour": "#EAB440",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "hull_glass",
+   "game_name": "Boss_StormAdmiral__hull_glass__9FD8EE",
+   "triangles": 80,
+   "vertices": 144,
+   "size": [
+    4.772,
+    0.483,
+    2.447
+   ],
+   "pivot": [
+    0.001,
+    6.279,
+    0.201
+   ],
+   "parent": "hull_rail",
+   "colour": "#9FD8EE",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "weak_core_3",
+   "game_name": "Boss_StormAdmiral__weak_core_3__7FE8FF",
+   "triangles": 28,
+   "vertices": 32,
+   "size": [
+    0.734,
+    0.734,
+    0.348
+   ],
+   "pivot": [
+    0.001,
+    6.328,
+    -2.697
+   ],
+   "parent": "hull_rail",
+   "colour": "#7FE8FF",
+   "glow": true,
+   "roblox_material": "Neon"
+  },
+  {
+   "name": "weak_core_1",
+   "game_name": "Boss_StormAdmiral__weak_core_1__7FE8FF",
+   "triangles": 36,
+   "vertices": 40,
+   "size": [
+    0.812,
+    0.772,
+    0.386
+   ],
+   "pivot": [
+    0.001,
+    8.26,
+    -1.712
+   ],
+   "parent": "wheel",
+   "colour": "#7FE8FF",
+   "glow": true,
+   "roblox_material": "Neon"
+  },
+  {
+   "name": "weak_core_2",
+   "game_name": "Boss_StormAdmiral__weak_core_2__7FE8FF",
+   "triangles": 36,
+   "vertices": 40,
+   "size": [
+    1.063,
+    1.011,
+    0.386
+   ],
+   "pivot": [
+    0.001,
+    8.598,
+    1.863
+   ],
+   "parent": "back_gear",
+   "colour": "#7FE8FF",
+   "glow": true,
+   "roblox_material": "Neon"
+  },
+  {
+   "name": "mouth",
+   "game_name": "Boss_StormAdmiral__mouth__33415A",
+   "triangles": 36,
+   "vertices": 48,
+   "size": [
+    1.183,
+    0.411,
+    0.31
+   ],
+   "pivot": [
+    0.001,
+    11.098,
+    -0.976
+   ],
+   "parent": "head_or_core",
+   "colour": "#33415A",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "eye_ring_L",
+   "game_name": "Boss_StormAdmiral__eye_ring_L__EAB440",
+   "triangles": 64,
+   "vertices": 64,
+   "size": [
+    1.121,
+    1.121,
+    0.269
+   ],
+   "pivot": [
+    -0.559,
+    11.691,
+    -1.009
+   ],
+   "parent": "head_or_core",
+   "colour": "#EAB440",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "eye_L",
+   "game_name": "Boss_StormAdmiral__eye_L__FFF0A0",
+   "triangles": 36,
+   "vertices": 40,
+   "size": [
+    0.897,
+    0.853,
+    0.269
+   ],
+   "pivot": [
+    -0.559,
+    11.691,
+    -1.009
+   ],
+   "parent": "head_or_core",
+   "colour": "#FFF0A0",
+   "glow": true,
+   "roblox_material": "Neon"
+  },
+  {
+   "name": "eye_lid_L",
+   "game_name": "Boss_StormAdmiral__eye_lid_L__2F6E7C",
+   "triangles": 12,
+   "vertices": 24,
+   "size": [
+    0.964,
+    0.179,
+    0.336
+   ],
+   "pivot": [
+    -0.559,
+    12.185,
+    -1.233
+   ],
+   "parent": "head_or_core",
+   "colour": "#2F6E7C",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "brow_L",
+   "game_name": "Boss_StormAdmiral__brow_L__EAB440",
+   "triangles": 88,
+   "vertices": 192,
+   "size": [
+    1.029,
+    0.367,
+    0.442
+   ],
+   "pivot": [
+    -0.559,
+    12.386,
+    -1.009
+   ],
+   "parent": "head_or_core",
+   "colour": "#EAB440",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "ear_bolt_L",
+   "game_name": "Boss_StormAdmiral__ear_bolt_L__EAB440",
+   "triangles": 32,
+   "vertices": 60,
+   "size": [
+    0.515,
+    0.762,
+    0.66
+   ],
+   "pivot": [
+    -1.344,
+    11.579,
+    0.201
+   ],
+   "parent": "head_or_core",
+   "colour": "#EAB440",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "eye_ring_R",
+   "game_name": "Boss_StormAdmiral__eye_ring_R__EAB440",
+   "triangles": 64,
+   "vertices": 64,
+   "size": [
+    1.121,
+    1.121,
+    0.269
+   ],
+   "pivot": [
+    0.561,
+    11.691,
+    -1.009
+   ],
+   "parent": "head_or_core",
+   "colour": "#EAB440",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "eye_R",
+   "game_name": "Boss_StormAdmiral__eye_R__FFF0A0",
+   "triangles": 36,
+   "vertices": 40,
+   "size": [
+    0.897,
+    0.853,
+    0.269
+   ],
+   "pivot": [
+    0.561,
+    11.691,
+    -1.009
+   ],
+   "parent": "head_or_core",
+   "colour": "#FFF0A0",
+   "glow": true,
+   "roblox_material": "Neon"
+  },
+  {
+   "name": "eye_lid_R",
+   "game_name": "Boss_StormAdmiral__eye_lid_R__2F6E7C",
+   "triangles": 12,
+   "vertices": 24,
+   "size": [
+    0.964,
+    0.179,
+    0.336
+   ],
+   "pivot": [
+    0.561,
+    12.185,
+    -1.233
+   ],
+   "parent": "head_or_core",
+   "colour": "#2F6E7C",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "brow_R",
+   "game_name": "Boss_StormAdmiral__brow_R__EAB440",
+   "triangles": 88,
+   "vertices": 192,
+   "size": [
+    1.029,
+    0.367,
+    0.442
+   ],
+   "pivot": [
+    0.561,
+    12.386,
+    -1.009
+   ],
+   "parent": "head_or_core",
+   "colour": "#EAB440",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "ear_bolt_R",
+   "game_name": "Boss_StormAdmiral__ear_bolt_R__EAB440",
+   "triangles": 32,
+   "vertices": 60,
+   "size": [
+    0.515,
+    0.762,
+    0.66
+   ],
+   "pivot": [
+    1.346,
+    11.579,
+    0.201
+   ],
+   "parent": "head_or_core",
+   "colour": "#EAB440",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "hat",
+   "game_name": "Boss_StormAdmiral__hat__23385C",
+   "triangles": 236,
+   "vertices": 342,
+   "size": [
+    5.223,
+    1.625,
+    2.667
+   ],
+   "pivot": [
+    0.001,
+    12.588,
+    0.201
+   ],
+   "parent": "head_or_core",
+   "colour": "#23385C",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "epaulette_L",
+   "game_name": "Boss_StormAdmiral__epaulette_L__EAB440",
+   "triangles": 116,
+   "vertices": 170,
+   "size": [
+    2.075,
+    0.978,
+    2.27
+   ],
+   "pivot": [
+    -2.511,
+    10.047,
+    0.201
+   ],
+   "parent": "shoulder_L",
+   "colour": "#EAB440",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "arm_band_L",
+   "game_name": "Boss_StormAdmiral__arm_band_L__EAB440",
+   "triangles": 28,
+   "vertices": 32,
+   "size": [
+    1.624,
+    1.174,
+    1.546
+   ],
+   "pivot": [
+    -2.946,
+    8.405,
+    0.201
+   ],
+   "parent": "arm_L",
+   "colour": "#EAB440",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "epaulette_R",
+   "game_name": "Boss_StormAdmiral__epaulette_R__EAB440",
+   "triangles": 116,
+   "vertices": 170,
+   "size": [
+    2.075,
+    0.976,
+    2.27
+   ],
+   "pivot": [
+    2.513,
+    10.047,
+    0.201
+   ],
+   "parent": "shoulder_R",
+   "colour": "#EAB440",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "arm_band_R",
+   "game_name": "Boss_StormAdmiral__arm_band_R__EAB440",
+   "triangles": 28,
+   "vertices": 32,
+   "size": [
+    1.624,
+    1.174,
+    1.546
+   ],
+   "pivot": [
+    2.947,
+    8.405,
+    0.201
+   ],
+   "parent": "arm_R",
+   "colour": "#EAB440",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "forearm_R",
+   "game_name": "Boss_StormAdmiral__forearm_R__2F6E7C",
+   "triangles": 36,
+   "vertices": 40,
+   "size": [
+    1.88,
+    1.968,
+    1.864
+   ],
+   "pivot": [
+    3.334,
+    7.584,
+    0.201
+   ],
+   "parent": "arm_R",
+   "colour": "#2F6E7C",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "spyglass_L",
+   "game_name": "Boss_StormAdmiral__spyglass_L__BC6C40",
+   "triangles": 72,
+   "vertices": 80,
+   "size": [
+    2.358,
+    2.744,
+    2.572
+   ],
+   "pivot": [
+    -3.332,
+    7.584,
+    0.201
+   ],
+   "parent": "arm_L",
+   "colour": "#BC6C40",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "knee_L",
+   "game_name": "Boss_StormAdmiral__knee_L__2F6E7C",
+   "triangles": 36,
+   "vertices": 40,
+   "size": [
+    1.584,
+    1.507,
+    1.159
+   ],
+   "pivot": [
+    -1.4,
+    4.154,
+    0.201
+   ],
+   "parent": "leg_L",
+   "colour": "#2F6E7C",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "shin_L",
+   "game_name": "Boss_StormAdmiral__shin_L__EAB440",
+   "triangles": 64,
+   "vertices": 132,
+   "size": [
+    1.549,
+    1.662,
+    1.353
+   ],
+   "pivot": [
+    -1.4,
+    4.154,
+    0.201
+   ],
+   "parent": "leg_L",
+   "colour": "#EAB440",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "knee_R",
+   "game_name": "Boss_StormAdmiral__knee_R__2F6E7C",
+   "triangles": 36,
+   "vertices": 40,
+   "size": [
+    1.584,
+    1.507,
+    1.159
+   ],
+   "pivot": [
+    1.402,
+    4.154,
+    0.201
+   ],
+   "parent": "leg_R",
+   "colour": "#2F6E7C",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "shin_R",
+   "game_name": "Boss_StormAdmiral__shin_R__EAB440",
+   "triangles": 64,
+   "vertices": 132,
+   "size": [
+    1.549,
+    1.662,
+    1.353
+   ],
+   "pivot": [
+    1.402,
+    4.154,
+    0.201
+   ],
+   "parent": "leg_R",
+   "colour": "#EAB440",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "eye_pupil_L",
+   "game_name": "Boss_StormAdmiral__eye_pupil_L__18202E",
+   "triangles": 40,
+   "vertices": 56,
+   "size": [
+    0.448,
+    0.448,
+    0.263
+   ],
+   "pivot": [
+    -0.559,
+    11.691,
+    -1.233
+   ],
+   "parent": "eye_L",
+   "colour": "#18202E",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "eye_pupil_R",
+   "game_name": "Boss_StormAdmiral__eye_pupil_R__18202E",
+   "triangles": 40,
+   "vertices": 56,
+   "size": [
+    0.448,
+    0.448,
+    0.263
+   ],
+   "pivot": [
+    0.561,
+    11.691,
+    -1.233
+   ],
+   "parent": "eye_R",
+   "colour": "#18202E",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "hat_trim",
+   "game_name": "Boss_StormAdmiral__hat_trim__EAB440",
+   "triangles": 90,
+   "vertices": 122,
+   "size": [
+    5.312,
+    1.759,
+    2.881
+   ],
+   "pivot": [
+    0.001,
+    13.092,
+    -0.92
+   ],
+   "parent": "hat",
+   "colour": "#EAB440",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "hat_badge",
+   "game_name": "Boss_StormAdmiral__hat_badge__EAB440",
+   "triangles": 20,
+   "vertices": 32,
+   "size": [
+    0.941,
+    0.964,
+    0.224
+   ],
+   "pivot": [
+    0.001,
+    13.092,
+    -1.211
+   ],
+   "parent": "hat",
+   "colour": "#EAB440",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "hat_pipe",
+   "game_name": "Boss_StormAdmiral__hat_pipe__BC6C40",
+   "triangles": 48,
+   "vertices": 76,
+   "size": [
+    1.927,
+    1.01,
+    0.56
+   ],
+   "pivot": [
+    -1.456,
+    13.092,
+    0.201
+   ],
+   "parent": "hat",
+   "colour": "#BC6C40",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "cuff_R",
+   "game_name": "Boss_StormAdmiral__cuff_R__EAB440",
+   "triangles": 120,
+   "vertices": 152,
+   "size": [
+    2.1,
+    1.617,
+    2.146
+   ],
+   "pivot": [
+    3.575,
+    6.473,
+    0.056
+   ],
+   "parent": "forearm_R",
+   "colour": "#EAB440",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "fingers_R",
+   "game_name": "Boss_StormAdmiral__fingers_R__BC6C40",
+   "triangles": 116,
+   "vertices": 216,
+   "size": [
+    1.297,
+    1.399,
+    1.228
+   ],
+   "pivot": [
+    3.72,
+    5.796,
+    -0.089
+   ],
+   "parent": "forearm_R",
+   "colour": "#BC6C40",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "spyglass_bands",
+   "game_name": "Boss_StormAdmiral__spyglass_bands__EAB440",
+   "triangles": 98,
+   "vertices": 124,
+   "size": [
+    2.692,
+    3.16,
+    2.968
+   ],
+   "pivot": [
+    -3.86,
+    6.678,
+    -0.491
+   ],
+   "parent": "spyglass_L",
+   "colour": "#EAB440",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "spyglass_lens",
+   "game_name": "Boss_StormAdmiral__spyglass_lens__3CC8FF",
+   "triangles": 36,
+   "vertices": 40,
+   "size": [
+    1.287,
+    1.022,
+    1.194
+   ],
+   "pivot": [
+    -4.429,
+    5.703,
+    -1.236
+   ],
+   "parent": "spyglass_L",
+   "colour": "#3CC8FF",
+   "glow": true,
+   "roblox_material": "Neon"
+  },
+  {
+   "name": "knee_ring_L",
+   "game_name": "Boss_StormAdmiral__knee_ring_L__EAB440",
+   "triangles": 64,
+   "vertices": 64,
+   "size": [
+    1.314,
+    1.314,
+    0.232
+   ],
+   "pivot": [
+    -1.448,
+    4.154,
+    -0.398
+   ],
+   "parent": "knee_L",
+   "colour": "#EAB440",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "knee_light_L",
+   "game_name": "Boss_StormAdmiral__knee_light_L__7FE8FF",
+   "triangles": 28,
+   "vertices": 32,
+   "size": [
+    0.927,
+    0.927,
+    0.29
+   ],
+   "pivot": [
+    -1.448,
+    4.154,
+    -0.437
+   ],
+   "parent": "knee_L",
+   "colour": "#7FE8FF",
+   "glow": true,
+   "roblox_material": "Neon"
+  },
+  {
+   "name": "foot_L",
+   "game_name": "Boss_StormAdmiral__foot_L__2F6E7C",
+   "triangles": 76,
+   "vertices": 97,
+   "size": [
+    2.13,
+    1.98,
+    2.995
+   ],
+   "pivot": [
+    -1.496,
+    2.222,
+    0.201
+   ],
+   "parent": "shin_L",
+   "colour": "#2F6E7C",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "knee_ring_R",
+   "game_name": "Boss_StormAdmiral__knee_ring_R__EAB440",
+   "triangles": 64,
+   "vertices": 64,
+   "size": [
+    1.314,
+    1.314,
+    0.232
+   ],
+   "pivot": [
+    1.45,
+    4.154,
+    -0.398
+   ],
+   "parent": "knee_R",
+   "colour": "#EAB440",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "knee_light_R",
+   "game_name": "Boss_StormAdmiral__knee_light_R__7FE8FF",
+   "triangles": 28,
+   "vertices": 32,
+   "size": [
+    0.927,
+    0.927,
+    0.29
+   ],
+   "pivot": [
+    1.45,
+    4.154,
+    -0.437
+   ],
+   "parent": "knee_R",
+   "colour": "#7FE8FF",
+   "glow": true,
+   "roblox_material": "Neon"
+  },
+  {
+   "name": "foot_R",
+   "game_name": "Boss_StormAdmiral__foot_R__2F6E7C",
+   "triangles": 76,
+   "vertices": 97,
+   "size": [
+    2.13,
+    1.98,
+    2.995
+   ],
+   "pivot": [
+    1.498,
+    2.222,
+    0.201
+   ],
+   "parent": "shin_R",
+   "colour": "#2F6E7C",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "hat_bolt",
+   "game_name": "Boss_StormAdmiral__hat_bolt__FFD838",
+   "triangles": 28,
+   "vertices": 46,
+   "size": [
+    0.403,
+    0.74,
+    0.191
+   ],
+   "pivot": [
+    0.001,
+    13.092,
+    -1.413
+   ],
+   "parent": "hat_badge",
+   "colour": "#FFD838",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "foot_trim_L",
+   "game_name": "Boss_StormAdmiral__foot_trim_L__EAB440",
+   "triangles": 76,
+   "vertices": 104,
+   "size": [
+    2.317,
+    2.386,
+    3.207
+   ],
+   "pivot": [
+    -1.496,
+    2.222,
+    0.201
+   ],
+   "parent": "foot_L",
+   "colour": "#EAB440",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "foot_trim_R",
+   "game_name": "Boss_StormAdmiral__foot_trim_R__EAB440",
+   "triangles": 76,
+   "vertices": 104,
+   "size": [
+    2.317,
+    2.386,
+    3.207
+   ],
+   "pivot": [
+    1.498,
+    2.222,
+    0.201
+   ],
+   "parent": "foot_R",
+   "colour": "#EAB440",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  }
+ ],
+ "roblox_joints": [
+  {
+   "name": "j_body",
+   "part0": "Boss_StormAdmiral",
+   "part1": "body",
+   "c0_offset": [
+    0.001,
+    6.183,
+    0.201
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_cloud_L",
+   "part0": "Boss_StormAdmiral",
+   "part1": "cloud_L",
+   "c0_offset": [
+    -4.346,
+    11.158,
+    0.491
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_cloud_R",
+   "part0": "Boss_StormAdmiral",
+   "part1": "cloud_R",
+   "c0_offset": [
+    4.348,
+    11.158,
+    0.491
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_body_waist",
+   "part0": "body",
+   "part1": "body_waist",
+   "c0_offset": [
+    0,
+    0,
+    0
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_pelvis",
+   "part0": "body",
+   "part1": "pelvis",
+   "c0_offset": [
+    0,
+    -0.773,
+    0
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_neck",
+   "part0": "body",
+   "part1": "neck",
+   "c0_offset": [
+    0,
+    4.058,
+    0
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_collar",
+   "part0": "body",
+   "part1": "collar",
+   "c0_offset": [
+    0,
+    4.251,
+    0
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_hull_upper",
+   "part0": "body",
+   "part1": "hull_upper",
+   "c0_offset": [
+    0,
+    0.193,
+    0
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_hull_keel",
+   "part0": "body",
+   "part1": "hull_keel",
+   "c0_offset": [
+    0,
+    -0.193,
+    0
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_wheel",
+   "part0": "body",
+   "part1": "wheel",
+   "c0_offset": [
+    0,
+    2.077,
+    -1.913
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_anchor_decal",
+   "part0": "body",
+   "part1": "anchor_decal",
+   "c0_offset": [
+    -1.14,
+    2.898,
+    -1.538
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_back_gear",
+   "part0": "body",
+   "part1": "back_gear",
+   "c0_offset": [
+    0,
+    2.415,
+    1.662
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_back_pipes",
+   "part0": "body",
+   "part1": "back_pipes",
+   "c0_offset": [
+    0,
+    3.091,
+    1.353
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_head_or_core",
+   "part0": "body",
+   "part1": "head_or_core",
+   "c0_offset": [
+    0,
+    4.444,
+    0
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_shoulder_L",
+   "part0": "body",
+   "part1": "shoulder_L",
+   "c0_offset": [
+    -2.125,
+    3.188,
+    0
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_arm_L",
+   "part0": "body",
+   "part1": "arm_L",
+   "c0_offset": [
+    -2.463,
+    3.043,
+    0
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_shoulder_R",
+   "part0": "body",
+   "part1": "shoulder_R",
+   "c0_offset": [
+    2.125,
+    3.188,
+    0
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_arm_R",
+   "part0": "body",
+   "part1": "arm_R",
+   "c0_offset": [
+    2.463,
+    3.043,
+    0
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_leg_L",
+   "part0": "body",
+   "part1": "leg_L",
+   "c0_offset": [
+    -1.014,
+    -1.208,
+    0
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_leg_R",
+   "part0": "body",
+   "part1": "leg_R",
+   "c0_offset": [
+    1.014,
+    -1.208,
+    0
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_bolt_L",
+   "part0": "cloud_L",
+   "part1": "bolt_L",
+   "c0_offset": [
+    0,
+    -0.531,
+    0
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_bolt_R",
+   "part0": "cloud_R",
+   "part1": "bolt_R",
+   "c0_offset": [
+    0,
+    -0.531,
+    0
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_body_trim",
+   "part0": "body",
+   "part1": "body_trim",
+   "c0_offset": [
+    0,
+    2.512,
+    0
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_hull_rail",
+   "part0": "body",
+   "part1": "hull_rail",
+   "c0_offset": [
+    0,
+    0.676,
+    0
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_hull_glass",
+   "part0": "hull_rail",
+   "part1": "hull_glass",
+   "c0_offset": [
+    0,
+    -0.58,
+    0
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_weak_core_3",
+   "part0": "hull_rail",
+   "part1": "weak_core_3",
+   "c0_offset": [
+    0,
+    -0.531,
+    -2.898
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_weak_core_1",
+   "part0": "wheel",
+   "part1": "weak_core_1",
+   "c0_offset": [
+    0,
+    0,
+    0
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_weak_core_2",
+   "part0": "back_gear",
+   "part1": "weak_core_2",
+   "c0_offset": [
+    0,
+    0,
+    0
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_mouth",
+   "part0": "head_or_core",
+   "part1": "mouth",
+   "c0_offset": [
+    0,
+    0.471,
+    -1.177
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_eye_ring_L",
+   "part0": "head_or_core",
+   "part1": "eye_ring_L",
+   "c0_offset": [
+    -0.56,
+    1.065,
+    -1.21
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_eye_L",
+   "part0": "head_or_core",
+   "part1": "eye_L",
+   "c0_offset": [
+    -0.56,
+    1.065,
+    -1.21
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_eye_lid_L",
+   "part0": "head_or_core",
+   "part1": "eye_lid_L",
+   "c0_offset": [
+    -0.56,
+    1.558,
+    -1.434
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_brow_L",
+   "part0": "head_or_core",
+   "part1": "brow_L",
+   "c0_offset": [
+    -0.56,
+    1.759,
+    -1.21
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_ear_bolt_L",
+   "part0": "head_or_core",
+   "part1": "ear_bolt_L",
+   "c0_offset": [
+    -1.345,
+    0.953,
+    0
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_eye_ring_R",
+   "part0": "head_or_core",
+   "part1": "eye_ring_R",
+   "c0_offset": [
+    0.56,
+    1.065,
+    -1.21
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_eye_R",
+   "part0": "head_or_core",
+   "part1": "eye_R",
+   "c0_offset": [
+    0.56,
+    1.065,
+    -1.21
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_eye_lid_R",
+   "part0": "head_or_core",
+   "part1": "eye_lid_R",
+   "c0_offset": [
+    0.56,
+    1.558,
+    -1.434
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_brow_R",
+   "part0": "head_or_core",
+   "part1": "brow_R",
+   "c0_offset": [
+    0.56,
+    1.759,
+    -1.21
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_ear_bolt_R",
+   "part0": "head_or_core",
+   "part1": "ear_bolt_R",
+   "c0_offset": [
+    1.345,
+    0.953,
+    0
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_hat",
+   "part0": "head_or_core",
+   "part1": "hat",
+   "c0_offset": [
+    0,
+    1.961,
+    0
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_epaulette_L",
+   "part0": "shoulder_L",
+   "part1": "epaulette_L",
+   "c0_offset": [
+    -0.386,
+    0.676,
+    0
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_arm_band_L",
+   "part0": "arm_L",
+   "part1": "arm_band_L",
+   "c0_offset": [
+    -0.483,
+    -0.821,
+    0
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_epaulette_R",
+   "part0": "shoulder_R",
+   "part1": "epaulette_R",
+   "c0_offset": [
+    0.386,
+    0.676,
+    0
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_arm_band_R",
+   "part0": "arm_R",
+   "part1": "arm_band_R",
+   "c0_offset": [
+    0.483,
+    -0.821,
+    0
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_forearm_R",
+   "part0": "arm_R",
+   "part1": "forearm_R",
+   "c0_offset": [
+    0.869,
+    -1.642,
+    0
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_spyglass_L",
+   "part0": "arm_L",
+   "part1": "spyglass_L",
+   "c0_offset": [
+    -0.869,
+    -1.642,
+    0
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_knee_L",
+   "part0": "leg_L",
+   "part1": "knee_L",
+   "c0_offset": [
+    -0.386,
+    -0.821,
+    0
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_shin_L",
+   "part0": "leg_L",
+   "part1": "shin_L",
+   "c0_offset": [
+    -0.386,
+    -0.821,
+    0
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_knee_R",
+   "part0": "leg_R",
+   "part1": "knee_R",
+   "c0_offset": [
+    0.386,
+    -0.821,
+    0
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_shin_R",
+   "part0": "leg_R",
+   "part1": "shin_R",
+   "c0_offset": [
+    0.386,
+    -0.821,
+    0
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_eye_pupil_L",
+   "part0": "eye_L",
+   "part1": "eye_pupil_L",
+   "c0_offset": [
+    0,
+    0,
+    -0.224
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_eye_pupil_R",
+   "part0": "eye_R",
+   "part1": "eye_pupil_R",
+   "c0_offset": [
+    0,
+    0,
+    -0.224
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_hat_trim",
+   "part0": "hat",
+   "part1": "hat_trim",
+   "c0_offset": [
+    0,
+    0.504,
+    -1.121
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_hat_badge",
+   "part0": "hat",
+   "part1": "hat_badge",
+   "c0_offset": [
+    0,
+    0.504,
+    -1.412
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_hat_pipe",
+   "part0": "hat",
+   "part1": "hat_pipe",
+   "c0_offset": [
+    -1.457,
+    0.504,
+    0
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_cuff_R",
+   "part0": "forearm_R",
+   "part1": "cuff_R",
+   "c0_offset": [
+    0.242,
+    -1.111,
+    -0.145
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_fingers_R",
+   "part0": "forearm_R",
+   "part1": "fingers_R",
+   "c0_offset": [
+    0.386,
+    -1.787,
+    -0.29
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_spyglass_bands",
+   "part0": "spyglass_L",
+   "part1": "spyglass_bands",
+   "c0_offset": [
+    -0.528,
+    -0.905,
+    -0.692
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_spyglass_lens",
+   "part0": "spyglass_L",
+   "part1": "spyglass_lens",
+   "c0_offset": [
+    -1.097,
+    -1.881,
+    -1.437
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_knee_ring_L",
+   "part0": "knee_L",
+   "part1": "knee_ring_L",
+   "c0_offset": [
+    -0.048,
+    0,
+    -0.599
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_knee_light_L",
+   "part0": "knee_L",
+   "part1": "knee_light_L",
+   "c0_offset": [
+    -0.048,
+    0,
+    -0.638
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_foot_L",
+   "part0": "shin_L",
+   "part1": "foot_L",
+   "c0_offset": [
+    -0.097,
+    -1.932,
+    0
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_knee_ring_R",
+   "part0": "knee_R",
+   "part1": "knee_ring_R",
+   "c0_offset": [
+    0.048,
+    0,
+    -0.599
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_knee_light_R",
+   "part0": "knee_R",
+   "part1": "knee_light_R",
+   "c0_offset": [
+    0.048,
+    0,
+    -0.638
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_foot_R",
+   "part0": "shin_R",
+   "part1": "foot_R",
+   "c0_offset": [
+    0.097,
+    -1.932,
+    0
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_hat_bolt",
+   "part0": "hat_badge",
+   "part1": "hat_bolt",
+   "c0_offset": [
+    0,
+    0,
+    -0.202
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_foot_trim_L",
+   "part0": "foot_L",
+   "part1": "foot_trim_L",
+   "c0_offset": [
+    0,
+    0,
+    0
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_foot_trim_R",
+   "part0": "foot_R",
+   "part1": "foot_trim_R",
+   "c0_offset": [
+    0,
+    0,
+    0
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  }
+ ],
+ "clips": [
+  {
+   "name": "idle",
+   "duration_s": 4,
+   "loop": true
+  },
+  {
+   "name": "walk",
+   "duration_s": 2.6,
+   "loop": true
+  },
+  {
+   "name": "alert",
+   "duration_s": 1.4,
+   "loop": false
+  },
+  {
+   "name": "attack",
+   "duration_s": 2.8,
+   "loop": false
+  },
+  {
+   "name": "attack2",
+   "duration_s": 3,
+   "loop": false
+  },
+  {
+   "name": "hit",
+   "duration_s": 0.7,
+   "loop": false
+  },
+  {
+   "name": "stun",
+   "duration_s": 2,
+   "loop": true
+  },
+  {
+   "name": "stunned",
+   "duration_s": 3.2,
+   "loop": false
+  },
+  {
+   "name": "death",
+   "duration_s": 3.6,
+   "loop": false
+  },
+  {
+   "name": "respawn",
+   "duration_s": 2,
+   "loop": false
+  },
+  {
+   "name": "victory",
+   "duration_s": 3,
+   "loop": false
+  },
+  {
+   "name": "taunt",
+   "duration_s": 2.4,
+   "loop": false
+  },
+  {
+   "name": "entrance",
+   "duration_s": 4,
+   "loop": false
+  },
+  {
+   "name": "phase2",
+   "duration_s": 2.2,
+   "loop": false
+  },
+  {
+   "name": "phase3",
+   "duration_s": 2.6,
+   "loop": false
+  },
+  {
+   "name": "enrage",
+   "duration_s": 2.4,
+   "loop": false
+  },
+  {
+   "name": "attack1",
+   "duration_s": 2.8,
+   "loop": false
+  }
+ ],
+ "animations": [
+  {
+   "state": "idle",
+   "duration_s": 4,
+   "loop": true,
+   "windup_s": 0,
+   "action_s": 4,
+   "recovery_s": 0,
+   "moving_parts": [
+    "body",
+    "head_or_core",
+    "arm_L",
+    "shoulder_L",
+    "epaulette_L",
+    "arm_R",
+    "shoulder_R",
+    "epaulette_R",
+    "forearm_R",
+    "spyglass_L",
+    "cloud_L",
+    "bolt_L",
+    "cloud_R",
+    "bolt_R",
+    "hat",
+    "fingers_R",
+    "weak_core_1",
+    "weak_core_2",
+    "weak_core_3",
+    "wheel",
+    "back_gear",
+    "eye_pupil_L",
+    "eye_pupil_R",
+    "eye_lid_L",
+    "eye_lid_R"
+   ]
+  },
+  {
+   "state": "walk",
+   "duration_s": 2.6,
+   "loop": true,
+   "windup_s": 0,
+   "action_s": 2.6,
+   "recovery_s": 0,
+   "moving_parts": [
+    "leg_L",
+    "shin_L",
+    "foot_L",
+    "arm_L",
+    "shoulder_L",
+    "epaulette_L",
+    "leg_R",
+    "arm_R",
+    "shoulder_R",
+    "epaulette_R",
+    "forearm_R",
+    "spyglass_L",
+    "body",
+    "head_or_core",
+    "cloud_L",
+    "cloud_R",
+    "wheel",
+    "back_gear",
+    "hat",
+    "foot_R",
+    "shin_R"
+   ]
+  },
+  {
+   "state": "alert",
+   "duration_s": 1.4,
+   "loop": false,
+   "windup_s": 0.3,
+   "action_s": 0.4,
+   "recovery_s": 0.7,
+   "moving_parts": [
+    "body",
+    "leg_L",
+    "shin_L",
+    "leg_R",
+    "shin_R",
+    "head_or_core",
+    "arm_L",
+    "eye_L",
+    "epaulette_L",
+    "arm_R",
+    "eye_R",
+    "epaulette_R",
+    "cloud_L",
+    "bolt_L",
+    "cloud_R",
+    "bolt_R",
+    "weak_core_1",
+    "weak_core_2",
+    "weak_core_3",
+    "brow_L",
+    "brow_R",
+    "hat",
+    "eye_lid_L",
+    "eye_lid_R"
+   ]
+  },
+  {
+   "state": "attack",
+   "duration_s": 2.8,
+   "loop": false,
+   "windup_s": 1.2,
+   "action_s": 0.35,
+   "recovery_s": 1.25,
+   "moving_parts": [
+    "arm_L",
+    "spyglass_L",
+    "spyglass_lens",
+    "arm_R",
+    "body",
+    "head_or_core",
+    "cloud_L",
+    "cloud_R",
+    "weak_core_1",
+    "weak_core_2",
+    "weak_core_3",
+    "wheel",
+    "back_gear",
+    "eye_lid_L",
+    "brow_L",
+    "eye_lid_R",
+    "brow_R",
+    "leg_L",
+    "shin_L",
+    "leg_R",
+    "shin_R",
+    "bolt_L",
+    "bolt_R",
+    "hat"
+   ]
+  },
+  {
+   "state": "attack2",
+   "duration_s": 3,
+   "loop": false,
+   "windup_s": 1.3,
+   "action_s": 0.5,
+   "recovery_s": 1.2,
+   "moving_parts": [
+    "arm_L",
+    "epaulette_L",
+    "arm_R",
+    "epaulette_R",
+    "forearm_R",
+    "spyglass_L",
+    "body",
+    "leg_L",
+    "leg_R",
+    "cloud_L",
+    "cloud_R",
+    "wheel",
+    "weak_core_1",
+    "weak_core_2",
+    "weak_core_3",
+    "back_gear",
+    "brow_L",
+    "brow_R",
+    "head_or_core",
+    "shin_L",
+    "shin_R",
+    "knee_light_L",
+    "knee_light_R",
+    "eye_lid_L",
+    "eye_lid_R",
+    "hat"
+   ]
+  },
+  {
+   "state": "hit",
+   "duration_s": 0.7,
+   "loop": false,
+   "windup_s": 0.08,
+   "action_s": 0.2,
+   "recovery_s": 0.42,
+   "moving_parts": [
+    "body",
+    "head_or_core",
+    "arm_L",
+    "epaulette_L",
+    "arm_R",
+    "epaulette_R",
+    "cloud_L",
+    "cloud_R",
+    "weak_core_1",
+    "weak_core_2",
+    "weak_core_3",
+    "wheel",
+    "back_gear",
+    "hat",
+    "eye_lid_L",
+    "brow_L",
+    "eye_lid_R",
+    "brow_R",
+    "leg_L",
+    "leg_R"
+   ]
+  },
+  {
+   "state": "stun",
+   "duration_s": 2,
+   "loop": true,
+   "windup_s": 0,
+   "action_s": 2,
+   "recovery_s": 0,
+   "moving_parts": [
+    "head_or_core",
+    "body",
+    "arm_L",
+    "arm_R",
+    "cloud_L",
+    "cloud_R",
+    "eye_lid_L",
+    "brow_L",
+    "eye_pupil_L",
+    "eye_lid_R",
+    "brow_R",
+    "eye_pupil_R",
+    "leg_L",
+    "leg_R",
+    "wheel",
+    "back_gear",
+    "hat"
+   ]
+  },
+  {
+   "state": "stunned",
+   "duration_s": 3.2,
+   "loop": false,
+   "windup_s": 0.6,
+   "action_s": 1.9,
+   "recovery_s": 0.7,
+   "moving_parts": [
+    "body",
+    "leg_L",
+    "shin_L",
+    "leg_R",
+    "shin_R",
+    "head_or_core",
+    "arm_L",
+    "arm_R",
+    "forearm_R",
+    "spyglass_L",
+    "cloud_L",
+    "bolt_L",
+    "cloud_R",
+    "bolt_R",
+    "weak_core_1",
+    "weak_core_2",
+    "weak_core_3",
+    "hat",
+    "eye_lid_L",
+    "brow_L",
+    "eye_lid_R",
+    "brow_R"
+   ]
+  },
+  {
+   "state": "death",
+   "duration_s": 3.6,
+   "loop": false,
+   "windup_s": 1.2,
+   "action_s": 1.4,
+   "recovery_s": 1,
+   "moving_parts": [
+    "body",
+    "weak_core_1",
+    "weak_core_2",
+    "weak_core_3",
+    "wheel",
+    "back_gear",
+    "brow_L",
+    "brow_R",
+    "cloud_L",
+    "cloud_R",
+    "eye_lid_L",
+    "eye_lid_R",
+    "head_or_core",
+    "hat",
+    "arm_L",
+    "shoulder_L",
+    "leg_L",
+    "arm_R",
+    "shoulder_R",
+    "leg_R"
+   ]
+  },
+  {
+   "state": "respawn",
+   "duration_s": 2,
+   "loop": false,
+   "windup_s": 0.2,
+   "action_s": 1.1,
+   "recovery_s": 0.7,
+   "moving_parts": [
+    "cloud_L",
+    "cloud_R",
+    "eye_lid_L",
+    "eye_lid_R",
+    "wheel",
+    "back_gear",
+    "hat"
+   ]
+  },
+  {
+   "state": "victory",
+   "duration_s": 3,
+   "loop": false,
+   "windup_s": 0.5,
+   "action_s": 1.9,
+   "recovery_s": 0.6,
+   "moving_parts": [
+    "body",
+    "leg_L",
+    "shin_L",
+    "leg_R",
+    "shin_R",
+    "arm_R",
+    "forearm_R",
+    "arm_L",
+    "head_or_core",
+    "cloud_R",
+    "eye_lid_L",
+    "brow_L",
+    "eye_lid_R",
+    "brow_R",
+    "cloud_L",
+    "wheel",
+    "back_gear",
+    "hat"
+   ]
+  },
+  {
+   "state": "taunt",
+   "duration_s": 2.4,
+   "loop": false,
+   "windup_s": 0.5,
+   "action_s": 1.4,
+   "recovery_s": 0.5,
+   "moving_parts": [
+    "arm_R",
+    "forearm_R",
+    "head_or_core",
+    "body",
+    "arm_L",
+    "cloud_R",
+    "eye_lid_L",
+    "brow_L",
+    "eye_lid_R",
+    "brow_R",
+    "leg_L",
+    "leg_R",
+    "cloud_L",
+    "hat",
+    "weak_core_1",
+    "weak_core_2",
+    "weak_core_3",
+    "wheel",
+    "back_gear"
+   ]
+  },
+  {
+   "state": "entrance",
+   "duration_s": 4,
+   "loop": false,
+   "windup_s": 1.4,
+   "action_s": 1.6,
+   "recovery_s": 1,
+   "moving_parts": [
+    "body",
+    "leg_L",
+    "shin_L",
+    "leg_R",
+    "shin_R",
+    "head_or_core",
+    "cloud_L",
+    "cloud_R",
+    "eye_lid_L",
+    "eye_lid_R",
+    "arm_L",
+    "arm_R",
+    "bolt_L",
+    "bolt_R",
+    "weak_core_1",
+    "weak_core_2",
+    "weak_core_3",
+    "wheel",
+    "back_gear",
+    "epaulette_L",
+    "epaulette_R",
+    "hat",
+    "brow_L",
+    "brow_R"
+   ]
+  },
+  {
+   "state": "phase2",
+   "duration_s": 2.2,
+   "loop": false,
+   "windup_s": 0.6,
+   "action_s": 0.8,
+   "recovery_s": 0.8,
+   "moving_parts": [
+    "body",
+    "leg_L",
+    "shin_L",
+    "leg_R",
+    "shin_R",
+    "arm_L",
+    "epaulette_L",
+    "arm_R",
+    "epaulette_R",
+    "cloud_L",
+    "cloud_R",
+    "weak_core_1",
+    "weak_core_2",
+    "weak_core_3",
+    "brow_L",
+    "brow_R",
+    "head_or_core",
+    "wheel",
+    "back_gear",
+    "shoulder_L",
+    "shoulder_R",
+    "bolt_L",
+    "bolt_R",
+    "hat",
+    "knee_light_L",
+    "knee_light_R",
+    "eye_lid_L",
+    "eye_lid_R"
+   ]
+  },
+  {
+   "state": "phase3",
+   "duration_s": 2.6,
+   "loop": false,
+   "windup_s": 0.7,
+   "action_s": 1,
+   "recovery_s": 0.9,
+   "moving_parts": [
+    "body",
+    "leg_L",
+    "shin_L",
+    "leg_R",
+    "shin_R",
+    "head_or_core",
+    "arm_L",
+    "epaulette_L",
+    "arm_R",
+    "epaulette_R",
+    "cloud_L",
+    "cloud_R",
+    "weak_core_1",
+    "weak_core_2",
+    "weak_core_3",
+    "brow_L",
+    "brow_R",
+    "shoulder_L",
+    "shoulder_R",
+    "wheel",
+    "back_gear",
+    "hat",
+    "bolt_L",
+    "bolt_R",
+    "knee_light_L",
+    "knee_light_R",
+    "eye_lid_L",
+    "eye_lid_R"
+   ]
+  },
+  {
+   "state": "enrage",
+   "duration_s": 2.4,
+   "loop": false,
+   "windup_s": 0.6,
+   "action_s": 1.2,
+   "recovery_s": 0.6,
+   "moving_parts": [
+    "body",
+    "leg_L",
+    "shin_L",
+    "leg_R",
+    "shin_R",
+    "head_or_core",
+    "arm_L",
+    "epaulette_L",
+    "arm_R",
+    "epaulette_R",
+    "cloud_L",
+    "cloud_R",
+    "weak_core_1",
+    "weak_core_2",
+    "weak_core_3",
+    "eye_lid_L",
+    "brow_L",
+    "eye_lid_R",
+    "brow_R",
+    "shoulder_L",
+    "shoulder_R",
+    "wheel",
+    "back_gear",
+    "hat",
+    "knee_light_L",
+    "knee_light_R"
+   ]
+  }
+ ]
+}

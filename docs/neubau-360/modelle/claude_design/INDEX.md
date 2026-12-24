@@ -45,17 +45,17 @@ Stand je Modell: offen, geliefert (GLB da), geprueft (Skript gruen), in Studio, 
 | RodCharger | ENEMY | 08_Reaktorkern | offen | | | | | | | |
 | ShardSwarm | ENEMY | 08_Reaktorkern | offen | | | | | | | |
 | Boss_BogMother | BOSS | 09_Bosse | geliefert | 4984 | 69 | 15 | v1 | 2026-12-24 | C | rot: siehe Bericht |
-| Boss_ClockworkSphinx | BOSS | 09_Bosse | offen | | | | | | | |
-| Boss_CoreSovereign | BOSS | 09_Bosse | offen | | | | | | | |
+| Boss_ClockworkSphinx | BOSS | 09_Bosse | geliefert | 4948 | 61 | 17 | v1 | 2026-12-24 | C | rot: ['head_or_core'] |
+| Boss_CoreSovereign | BOSS | 09_Bosse | geliefert | 4994 | 78 | 17 | v1 | 2026-12-24 | C | rot: ['head_or_core'] |
 | Boss_FrostForeman | BOSS | 09_Bosse | im Spiel gesehen | 4992 | 66 | 16 | v2 | 2026-12-24 | B | Foto PC (Studio-Spieltest), Asset 90819512050277, Vorlage BB_Boss_FrostForeman, Place gespeichert (Team Create); Animationen und Handy offen |
 | Boss_GoldColossus | BOSS | 09_Bosse | geliefert | 4918 | 57 | 17 | v1 | 2026-12-24 | C | rot: ['head_or_core'] |
 | Boss_GridWarden | BOSS | 09_Bosse | geliefert | 4984 | 44 | 17 | v2 | 2026-12-24 | C | rot: ['head_or_core'] |
 | Boss_LeviathanBell | BOSS | 09_Bosse | geliefert | 5000 | 77 | 17 | v1 | 2026-12-24 | C | rot: ['head_or_core'] |
 | Boss_MagmaSmith | BOSS | 09_Bosse | geliefert | 4994 | 75 | 17 | v1 | 2026-12-24 | C | rot: ['head_or_core'] |
-| Boss_RustKraken | BOSS | 09_Bosse | offen | | | | | | | |
-| Boss_SkyWhale | BOSS | 09_Bosse | offen | | | | | | | |
-| Boss_SlagHeart | BOSS | 09_Bosse | offen | | | | | | | |
-| Boss_StormAdmiral | BOSS | 09_Bosse | offen | | | | | | | |
+| Boss_RustKraken | BOSS | 09_Bosse | geliefert | 4989 | 82 | 17 | v2 | 2026-12-24 | C | rot: ['head_or_core'] |
+| Boss_SkyWhale | BOSS | 09_Bosse | geliefert | 4918 | 67 | 17 | v2 | 2026-12-24 | C | rot: ['head_or_core'] |
+| Boss_SlagHeart | BOSS | 09_Bosse | geliefert | 4988 | 79 | 17 | v1 | 2026-12-24 | C | rot: ['head_or_core'] |
+| Boss_StormAdmiral | BOSS | 09_Bosse | geliefert | 4992 | 68 | 17 | v1 | 2026-12-24 | C | rot: ['head_or_core'] |
 | Titan01_Schrottling | TITAN | 10_Titanen | offen | | | | | | | |
 | Titan02_Blechlaeufer | TITAN | 10_Titanen | offen | | | | | | | |
 | Titan03_RostBrocken | TITAN | 10_Titanen | offen | | | | | | | |
@@ -67,12 +67,12 @@ Stand je Modell: offen, geliefert (GLB da), geprueft (Skript gruen), in Studio, 
 | Titan09_MagnetMauler | TITAN | 10_Titanen | offen | | | | | | | |
 | Titan10_Springhuepfer | TITAN | 10_Titanen | offen | | | | | | | |
 | Titan11_RaketenRoller | TITAN | 10_Titanen | offen | | | | | | | |
-| Titan12_EisZermalmer | TITAN | 10_Titanen | offen | | | | | | | |
+| Titan12_EisZermalmer | TITAN | 10_Titanen | geliefert | 6320 | 89 | 21 | v1 | 2026-12-24 | C | rot: siehe Bericht |
 | Titan13_LavaSchmelzer | TITAN | 10_Titanen | offen | | | | | | | |
 | Titan14_MoosGolem | TITAN | 10_Titanen | offen | | | | | | | |
-| Titan15_NeonNarr | TITAN | 10_Titanen | offen | | | | | | | |
-| Titan16_SandSkorpion | TITAN | 10_Titanen | offen | | | | | | | |
-| Titan17_WolkenKite | TITAN | 10_Titanen | offen | | | | | | | |
+| Titan15_NeonNarr | TITAN | 10_Titanen | geliefert | 7777 | 103 | 21 | v1 | 2026-12-24 | C | rot: siehe Bericht |
+| Titan16_SandSkorpion | TITAN | 10_Titanen | geprueft | 7928 | 128 | 21 | v1 | 2026-12-24 | C |  |
+| Titan17_WolkenKite | TITAN | 10_Titanen | geliefert | 7770 | 97 | 21 | v2 | 2026-12-24 | C | rot: siehe Bericht |
 | Titan18_AnkerRiese | TITAN | 10_Titanen | offen | | | | | | | |
 | Titan19_Uhrturm | TITAN | 10_Titanen | offen | | | | | | | |
 | Titan20_MegaKoloss | TITAN | 10_Titanen | geprueft | 7860 | 88 | 21 | v1 | 2026-12-24 | C |  |

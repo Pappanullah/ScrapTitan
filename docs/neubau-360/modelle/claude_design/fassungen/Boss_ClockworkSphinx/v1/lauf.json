@@ -1,0 +1,49 @@
+{
+ "id": "Boss_ClockworkSphinx",
+ "version": 1,
+ "datum": "2026-12-24",
+ "prompt_version": "unbekannt",
+ "modell_in_claude_design": "unbekannt",
+ "limit_vorher_nachher": "nicht geliefert",
+ "hash_glb": "1bf65fbf31d010b96ca4a908d399383885d22e3b2c3cc1e92bb9634685a63eda",
+ "messung": {
+  "datei": "Boss_ClockworkSphinx.glb",
+  "bytes": 1245316,
+  "laenge_ok": true,
+  "dreiecke": 4948,
+  "budget": 5000,
+  "teile": 61,
+  "namen_eindeutig": true,
+  "generisch": [
+   "head_or_core"
+  ],
+  "extras_ok": 61,
+  "glow": 6,
+  "glow_falsch": [],
+  "color0": 61,
+  "clips": 17,
+  "clips_fehlen": [],
+  "front": "-Z",
+  "root_id": "Boss_ClockworkSphinx",
+  "root_unit": "1 = 1 stud",
+  "box": [
+   12.0,
+   14.0,
+   12.0
+  ],
+  "boden": -0.0,
+  "ziel": [
+   12.0,
+   14.0,
+   12.0
+  ],
+  "abw_prozent": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "gruen": false
+ },
+ "urteil_skript": "rot",
+ "urteil_auge": "offen"
+}

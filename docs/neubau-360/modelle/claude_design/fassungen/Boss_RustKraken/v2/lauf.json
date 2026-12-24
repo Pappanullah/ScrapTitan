@@ -1,0 +1,49 @@
+{
+ "id": "Boss_RustKraken",
+ "version": 2,
+ "datum": "2026-12-24",
+ "prompt_version": "unbekannt",
+ "modell_in_claude_design": "unbekannt",
+ "limit_vorher_nachher": "nicht geliefert",
+ "hash_glb": "ade5a8674b09bf6fb6a8a7f7435c5d3e23410da46bef9d754e044d02d2e4e95c",
+ "messung": {
+  "datei": "Boss_RustKraken.glb",
+  "bytes": 1054844,
+  "laenge_ok": true,
+  "dreiecke": 4989,
+  "budget": 5000,
+  "teile": 82,
+  "namen_eindeutig": true,
+  "generisch": [
+   "head_or_core"
+  ],
+  "extras_ok": 82,
+  "glow": 12,
+  "glow_falsch": [],
+  "color0": 82,
+  "clips": 17,
+  "clips_fehlen": [],
+  "front": "-Z",
+  "root_id": "Boss_RustKraken",
+  "root_unit": "1 = 1 stud",
+  "box": [
+   12.0,
+   14.0,
+   12.0
+  ],
+  "boden": 0.0,
+  "ziel": [
+   12.0,
+   14.0,
+   12.0
+  ],
+  "abw_prozent": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "gruen": false
+ },
+ "urteil_skript": "rot",
+ "urteil_auge": "offen"
+}

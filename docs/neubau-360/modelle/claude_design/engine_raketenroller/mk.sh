@@ -1,0 +1,2 @@
+# bash mk.sh : build model, self test, standalone page and a test page with the screenshot helper
+python make.py && node export.js "$PWD/out" | grep -E "FAIL|^parts"; node build.js ref/sheet.jpg "$PWD/out/page.html" && python -c "import io;h=io.open('out/page.html',encoding='utf8').read();io.open('out/test.html','w',encoding='utf8').write(h.replace('</body>','<script>'+io.open('shots.js',encoding='utf8').read()+'</script></body>'))"

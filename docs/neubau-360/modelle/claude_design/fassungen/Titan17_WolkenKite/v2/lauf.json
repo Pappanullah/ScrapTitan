@@ -1,0 +1,47 @@
+{
+ "id": "Titan17_WolkenKite",
+ "version": 2,
+ "datum": "2026-12-24",
+ "prompt_version": "unbekannt",
+ "modell_in_claude_design": "unbekannt",
+ "limit_vorher_nachher": "nicht geliefert",
+ "hash_glb": "74137786a5a1afccdd3c35f3c7d16f29f5bd08e31038aa0caac4b5315e5b5c2b",
+ "messung": {
+  "datei": "Titan17_WolkenKite.glb",
+  "bytes": 1412660,
+  "laenge_ok": true,
+  "dreiecke": 7770,
+  "budget": 8000,
+  "teile": 97,
+  "namen_eindeutig": true,
+  "generisch": [],
+  "extras_ok": 97,
+  "glow": 9,
+  "glow_falsch": [],
+  "color0": 97,
+  "clips": 21,
+  "clips_fehlen": [],
+  "front": "-Z",
+  "root_id": "Titan17_WolkenKite",
+  "root_unit": "1 = 1 stud",
+  "box": [
+   24.0,
+   30.0,
+   14.0
+  ],
+  "boden": -0.0,
+  "ziel": [
+   24.0,
+   30.0,
+   24.0
+  ],
+  "abw_prozent": [
+   0.0,
+   0.0,
+   -41.7
+  ],
+  "gruen": false
+ },
+ "urteil_skript": "rot",
+ "urteil_auge": "offen"
+}
