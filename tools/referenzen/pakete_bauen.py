@@ -9,6 +9,8 @@ src/shared/config/EnemyConfig.luau (Verhalten, Warnzeit, Masse, Farben) und schr
       ANLEITUNG.md       5 Schritte fuer den Nutzer
 
 Aufruf (im Repo-Hauptordner):  python3 -X utf8 tools/referenzen/pakete_bauen.py
+  Nur Korrekturen anwenden (kein Neuschneiden):  python3 -X utf8 tools/referenzen/pakete_bauen.py --korrekturen
+  Eine Datei KORREKTUR.md im Paketordner wird als letzter Abschnitt an PROMPT.md gehaengt (je Lauf ersetzt, nie doppelt).
 Die Bogen-Bilder haben vier Spalten (vorne, Seite, hinten, schraeg) und gleich hohe Zeilen;
 Spaltengrenzen und Zeilenzahl sind unten festgelegt und per Kontaktbogen geprueft.
 """
@@ -261,6 +263,20 @@ def _copy_ref(src, dest, name, maxw=1100):
     im.save(os.path.join(dest, name), quality=84, optimize=True)
 
 
+KORREKTUR_KOPF = "\n\nCORRECTIONS FROM THE PREVIOUS RUN (obey these; they override anything above that contradicts them):\n"
+
+
+def mit_korrektur(prompt, dest):
+    """Haengt dest/KORREKTUR.md (falls vorhanden) als letzten Abschnitt an; ersetzt einen frueheren Abschnitt, nie doppelt."""
+    k = prompt.find(KORREKTUR_KOPF)
+    if k >= 0:
+        prompt = prompt[:k].rstrip() + "\n"
+    pfad = os.path.join(dest, "KORREKTUR.md")
+    if os.path.exists(pfad):
+        prompt = prompt.rstrip() + KORREKTUR_KOPF + open(pfad, encoding="utf-8").read().strip() + "\n"
+    return prompt
+
+
 def _write(dest, typ, brief_text, refs_text, kind_note):
     master = open(MASTER, encoding="utf-8").read()
     base = master[master.index("ROLE"):]
@@ -270,6 +286,7 @@ def _write(dest, typ, brief_text, refs_text, kind_note):
     t0 = prompt.find("CHARACTER BRIEF TEMPLATE")
     if t0 > 0:
         prompt = prompt[: t0 - 80].rstrip() + "\n"
+    prompt = mit_korrektur(prompt, dest)
     open(os.path.join(dest, "PROMPT.md"), "w", encoding="utf-8", newline="\n").write(prompt)
     open(os.path.join(dest, "ANLEITUNG.md"), "w", encoding="utf-8", newline="\n").write(
         "# Anleitung %s\n%s\n\n1. Oeffne **Claude Design**, starte ein **neues Design**.\n"
@@ -358,7 +375,29 @@ def build_special(cfg_rows):
         _write(dest, "COMPANION", b, "%s_ref.jpg, %s_posen.jpg" % (name, name), "Begleiter, bis 3000 Dreiecke")
 
 
+def nur_korrekturen():
+    """Wendet alle KORREKTUR.md auf die vorhandenen PROMPT.md an, ohne Bilder neu zu schneiden."""
+    n = 0
+    for zone in sorted(os.listdir(OUT)):
+        zdir = os.path.join(OUT, zone)
+        if not os.path.isdir(zdir):
+            continue
+        for pid in sorted(os.listdir(zdir)):
+            d = os.path.join(zdir, pid)
+            pp = os.path.join(d, "PROMPT.md")
+            if os.path.exists(os.path.join(d, "KORREKTUR.md")) and os.path.exists(pp):
+                alt = open(pp, encoding="utf-8").read()
+                neu = mit_korrektur(alt, d)
+                if neu != alt:
+                    open(pp, "w", encoding="utf-8", newline="\n").write(neu)
+                    print("Korrektur angewendet:", pid)
+                    n += 1
+    print("Pakete mit neuer Korrektur:", n)
+
+
 def main():
+    if "--korrekturen" in sys.argv:
+        return nur_korrekturen()
     cfg = parse_config()
     rows = parse_table()
     master = open(MASTER, encoding="utf-8").read()
@@ -379,6 +418,7 @@ def main():
         t0 = prompt.find("CHARACTER BRIEF TEMPLATE")
         if t0 > 0:
             prompt = prompt[: t0 - 80].rstrip() + "\n"
+        prompt = mit_korrektur(prompt, dest)
         open(os.path.join(dest, "PROMPT.md"), "w", encoding="utf-8", newline="\n").write(prompt)
         open(os.path.join(dest, "ANLEITUNG.md"), "w", encoding="utf-8", newline="\n").write(anleitung(row, dest))
         n += 1
