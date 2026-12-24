@@ -1,0 +1,47 @@
+{
+ "id": "CamoStalker",
+ "version": 1,
+ "datum": "2026-12-24",
+ "prompt_version": "unbekannt",
+ "modell_in_claude_design": "unbekannt",
+ "limit_vorher_nachher": "nicht geliefert",
+ "hash_glb": "6e5cb331fe8e711cdf78ea58d36b823fee7bee90884ddce492b9e12cf00542a0",
+ "messung": {
+  "datei": "CamoStalker.glb",
+  "bytes": 601384,
+  "laenge_ok": true,
+  "dreiecke": 2410,
+  "budget": 2500,
+  "teile": 37,
+  "namen_eindeutig": true,
+  "generisch": [],
+  "extras_ok": 37,
+  "glow": 9,
+  "glow_falsch": [],
+  "color0": 37,
+  "clips": 10,
+  "clips_fehlen": [],
+  "front": "-Z",
+  "root_id": "CamoStalker",
+  "root_unit": "1 = 1 stud",
+  "box": [
+   5.0,
+   5.5,
+   7.0
+  ],
+  "boden": 0.0,
+  "ziel": [
+   5.0,
+   5.5,
+   7.0
+  ],
+  "abw_prozent": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "gruen": true
+ },
+ "urteil_skript": "gruen",
+ "urteil_auge": "offen"
+}

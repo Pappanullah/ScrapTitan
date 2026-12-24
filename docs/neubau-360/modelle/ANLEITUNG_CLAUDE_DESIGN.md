@@ -39,3 +39,16 @@ Importer 1 Einheit = 1 Stud. Blick im Import +Z, im Spiel -Z, 180 Grad drehen. F
 | Selbsttest | breit, ohne Abbruch | muss vor der Antwort alle FAIL beheben | spart Hin und Her |
 | Silhouette | 64 und 32 px | 96 px Hoehe | ein Handy zeigt Gegner etwa so hoch |
 Pruefung: Lauf 4 im `MODELLVERGLEICH.md`. Bis dahin bleibt `PROMPT.md` das Mass der Dinge (eingefroren).
+
+## Ablage und Annahme (ab 24.12.2026, alles unter `claude_design\`)
+| Ordner | Inhalt |
+|---|---|
+| `eingang\` | Briefkasten: hier hinein GLB, HTML, Manifest (auch unbenannt); wird bei der Annahme geleert (Dateien wandern nach `_archiv\<Datum>\eingang_angenommen\`) |
+| `ausgabe\` | angenommene Hauptfassung `<Id>.glb`, `<Id>_manifest.json`, `<Id>_spielnamen.glb` (so liest Test 37 sie) |
+| `seiten\` | HTML je Lieferung `<Id>_v<N>.html`, nie ueberschrieben |
+| `fassungen\<Id>\v<N>\` | alle Versionen mit `lauf.json` |
+| `renders\<Id>\` | Ansichten, Silhouetten, `vergleich.jpg` |
+| `bericht\<Id>.md` | Pruefbericht mit Fix-Nachrichten |
+| `INDEX.md` | Tabelle aller 80 Modelle |
+Befehle (Claude fuehrt sie aus): `annehmen.py` (Eingang annehmen), `annehmen.py --suche <Ordner>` (nur lesend, z. B. Downloads), `--kopiere <Ordner>` (Kopie in den Eingang, Quelle bleibt), `--neu` (Ampel ueber alle), `--zurueck <Id>` (Vorversion), `wache.py` (beobachtet den Eingang).
+**Dein Teil:** die Dateien in `eingang\` werfen (oder "liegt in Downloads, hol sie") und mir sagen "<Id> ist da". Den Rest macht Claude. Zwingend Du: das Absenden in Claude Design, und jede Freigabe zum Hochladen.

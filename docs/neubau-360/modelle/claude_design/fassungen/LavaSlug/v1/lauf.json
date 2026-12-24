@@ -1,0 +1,50 @@
+{
+ "id": "LavaSlug",
+ "version": 1,
+ "datum": "2026-12-24",
+ "prompt_version": "unbekannt",
+ "modell_in_claude_design": "unbekannt",
+ "limit_vorher_nachher": "nicht geliefert",
+ "hash_glb": "77da51dc1d81945349ebc16f04e64f006c18ba1abcb152c69889bcc4f6f2492c",
+ "messung": {
+  "datei": "LavaSlug.glb",
+  "bytes": 413956,
+  "laenge_ok": true,
+  "dreiecke": 2472,
+  "budget": 2500,
+  "teile": 21,
+  "namen_eindeutig": true,
+  "generisch": [
+   "base_or_stem",
+   "top_shell_or_petals"
+  ],
+  "extras_ok": 21,
+  "glow": 7,
+  "glow_falsch": [],
+  "color0": 21,
+  "clips": 10,
+  "clips_fehlen": [],
+  "front": "-Z",
+  "root_id": "LavaSlug",
+  "root_unit": "1 = 1 stud",
+  "box": [
+   6.6,
+   4.8,
+   7.0
+  ],
+  "boden": 0.0,
+  "ziel": [
+   6.6,
+   4.8,
+   7.0
+  ],
+  "abw_prozent": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "gruen": false
+ },
+ "urteil_skript": "rot",
+ "urteil_auge": "offen"
+}

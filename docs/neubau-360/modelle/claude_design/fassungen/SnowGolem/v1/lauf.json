@@ -1,0 +1,47 @@
+{
+ "id": "SnowGolem",
+ "version": 1,
+ "datum": "2026-12-24",
+ "prompt_version": "unbekannt",
+ "modell_in_claude_design": "unbekannt",
+ "limit_vorher_nachher": "nicht geliefert",
+ "hash_glb": "ee6e2eb357ed90e63df38c0c9bc6cdd6676207507d969000a533ad4d5858e155",
+ "messung": {
+  "datei": "SnowGolem.glb",
+  "bytes": 475948,
+  "laenge_ok": true,
+  "dreiecke": 2486,
+  "budget": 2500,
+  "teile": 35,
+  "namen_eindeutig": true,
+  "generisch": [],
+  "extras_ok": 35,
+  "glow": 3,
+  "glow_falsch": [],
+  "color0": 35,
+  "clips": 10,
+  "clips_fehlen": [],
+  "front": "-Z",
+  "root_id": "SnowGolem",
+  "root_unit": "1 = 1 stud",
+  "box": [
+   12.2,
+   9.8,
+   6.0
+  ],
+  "boden": 0.0,
+  "ziel": [
+   12.2,
+   9.8,
+   6.0
+  ],
+  "abw_prozent": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "gruen": true
+ },
+ "urteil_skript": "gruen",
+ "urteil_auge": "offen"
+}

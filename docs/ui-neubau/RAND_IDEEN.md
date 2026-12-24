@@ -104,3 +104,23 @@
 76. Zweiter Weg bei knappem Limit: einfache Gegner aus Blender-Vorlagen mit Farbtabelle, Claude Design nur fuer Bosse. Nutzen mittel, Aufwand mittel, Risiko mittel (Stilbruch), Kosten 0. Test: ein Gegner im Vergleich zu Design-Lauf.
 77. Vor-Lauf-Pruefer: Prompt gegen Liste (kein Widerspruch, Zielgroesse da, Teiletabelle da) vor dem Kopieren. Nutzen mittel, Aufwand klein, Risiko klein, Kosten 0. Test: vollstaendigkeit.py um Widerspruchsregeln erweitern.
 78. Referenz-Ruecklauf: gelieferte Renders als Nachbesserung-Bild fuer den naechsten Gemini-Auftrag nutzen. Nutzen niedrig, Aufwand klein, Risiko klein, Kosten 0. Test: nur wenn Gemini wieder Text malt.
+79. Befehl `alles neu pruefen` ueber alle Fassungen mit Ampel-Tabelle (annehmen.py --neu). Nutzen hoch, Aufwand klein, Risiko klein, Kosten 0. Test: 3 Modelle, Tabelle gleich INDEX.
+80. Regressionswaechter: aendert sich Master oder Paket-Prompt, rechnet ein Skript die betroffenen Pakete und Fassungen. Nutzen hoch, Aufwand klein, Risiko klein, Kosten 0. Test: Master absichtlich aendern.
+81. Automatische Beschreibung je Modell fuer das Buch im Spiel (aus Manifest: Teile, Farben, Verhalten). Nutzen mittel, Aufwand mittel, Risiko klein, Kosten 0. Test: ein Eintrag im IndexWindow.
+82. Handy-Bildraten-Tor vor der Freigabe: 20 gemischte Gegner, Grenze 45 FPS. Nutzen hoch, Aufwand mittel, Risiko klein, Kosten 0. Test: Studio Handy-Simulation.
+83. Bericht `Was sieht ein Kind in den ersten 10 Sekunden` aus Silhouette, Farbkontrast und Gesicht. Nutzen mittel, Aufwand mittel, Risiko klein, Kosten 0. Test: 3 Modelle, Kind urteilt.
+84. Rueckabwicklung je Modell mit einem Befehl (BB_<Id>_alt zurueck, Hauptfassung auf Vorversion). Nutzen hoch, Aufwand klein, Risiko klein, Kosten 0. Test: LavaSlug v1 -> v2 -> zurueck.
+85. Silhouetten-Abstand zwischen allen Modellen als Dubletten-Zahl. Nutzen hoch, Aufwand klein, Risiko klein, Kosten 0. Test: 3 Modelle, Matrix.
+86. Obsidian-freundliche Modellkarten in einem neuen Ordner (nie 08_Generiert). Nutzen niedrig, Aufwand klein, Risiko klein, Kosten 0. Test: eine Karte oeffnen.
+87. Konsistenzpruefung INDEX.md, Test 37, ZAHLEN.md, AssetRegistry in einem Lauf. Nutzen mittel, Aufwand klein, Risiko klein, Kosten 0. Test: absichtlich ein GLB loeschen.
+88. Farbmesser: Hex-Palette der Referenz gegen Vertexfarben der GLB (Abstand je Teil). Nutzen hoch, Aufwand klein, Risiko klein, Kosten 0. Test: SnowGolem Schnee grau gegen weiss.
+89. Fix-Nachrichten automatisch nach Prioritaet sortieren und auf eine Nachricht je Teil begrenzen (Limit). Nutzen mittel, Aufwand klein, Risiko klein, Kosten 0. Test: CamoStalker.
+90. Lieferung per Foto der Limit-Anzeige: Skript liest die Prozentzahlen aus einem Bild (nur Anzeige, nichts bedienen). Nutzen mittel, Aufwand mittel, Risiko klein (OCR-Fehler), Kosten 0. Test: ein Foto.
+91. Stapel-Import: 5 Modelle in einem Studio-Lauf, ein Foto-Lauf, ein Gate. Nutzen hoch, Aufwand mittel, Risiko klein, Kosten 0. Test: 5 GLB.
+92. Vorlagen-Foto-Szene in Studio (fester Platz, feste Kamera, 30 Studs) als Wiederholung statt jedes Mal neu bauen. Nutzen hoch, Aufwand klein, Risiko klein, Kosten 0. Test: 2 Fotos gleiche Kamera.
+93. Glas-Teile aus dem Manifest automatisch auf Transparenz 0,5 setzen (bb_bauen.luau Erweiterung). Nutzen mittel, Aufwand klein, Risiko klein, Kosten 0. Test: CamoStalker in Studio.
+94. Zonen-Farbcheck: Hauptfarben jedes Modells gegen WorldConfig.accent der Zone. Nutzen mittel, Aufwand klein, Risiko klein, Kosten 0. Test: 3 Modelle.
+95. Ladebildschirm-Vorschau aus den Renders der fertigen Modelle (nur Bilder, Text im Code). Nutzen niedrig, Aufwand klein, Risiko klein, Kosten 0. Test: LoadingCover.
+96. Download-Wache: nur lesend Downloads auf neue Dateien mit bekannter Id pruefen und melden. Nutzen mittel, Aufwand klein, Risiko klein (nie Verschieben), Kosten 0. Test: Datei in Downloads legen.
+97. Prompt-Linter: jeder Paket-Prompt gegen Liste (Widerspruch, Zielgroesse, Teiletabelle, Clipnamen) vor dem Kopieren. Nutzen mittel, Aufwand klein, Risiko klein, Kosten 0. Test: vollstaendigkeit.py erweitern.
+98. Referenz-Treue-Tor: Annahme nur ab Umrissdeckung 0,60, darunter automatisch 'mit Korrektur'. Nutzen hoch, Aufwand klein, Risiko mittel (Schwelle ist geraten), Kosten 0. Test: 3 Modelle, Schwelle aus den Werten ableiten.

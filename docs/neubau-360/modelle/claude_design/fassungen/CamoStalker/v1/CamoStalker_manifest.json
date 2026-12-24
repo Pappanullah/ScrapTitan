@@ -1,0 +1,1759 @@
+{
+ "id": "CamoStalker",
+ "displayName": "Tarn-Schleicher",
+ "type": "ENEMY",
+ "seed": 7,
+ "unit": "1 = 1 stud",
+ "up": "Y",
+ "front": "-Z",
+ "triangles": 2410,
+ "budget": 2500,
+ "boundingBox": [
+  5,
+  5.5,
+  7
+ ],
+ "groundOffset": 0,
+ "symmetryError": 0,
+ "glassTransparency": 0.5,
+ "parts": [
+  {
+   "name": "base_mound",
+   "gameName": "CamoStalker__base_mound__8A92A6",
+   "triangles": 110,
+   "vertices": 193,
+   "size": [
+    2.331,
+    0.428,
+    3.539
+   ],
+   "pivot": [
+    0,
+    0,
+    0.076
+   ],
+   "parent": "CamoStalker",
+   "colour": "#8A92A6",
+   "glow": false,
+   "material": "SmoothPlastic"
+  },
+  {
+   "name": "body",
+   "gameName": "CamoStalker__body__1D3F52",
+   "triangles": 242,
+   "vertices": 376,
+   "size": [
+    3.445,
+    2.221,
+    3.882
+   ],
+   "pivot": [
+    0,
+    1.765,
+    0.273
+   ],
+   "parent": "CamoStalker",
+   "colour": "#1D3F52",
+   "glow": false,
+   "material": "SmoothPlastic"
+  },
+  {
+   "name": "shell_front",
+   "gameName": "CamoStalker__shell_front__8FD9C6",
+   "triangles": 108,
+   "vertices": 114,
+   "size": [
+    3.251,
+    2.291,
+    1.72
+   ],
+   "pivot": [
+    0,
+    2.91,
+    -1.693
+   ],
+   "parent": "body",
+   "colour": "#8FD9C6",
+   "glow": false,
+   "material": "SmoothPlastic",
+   "transparency": 0.5
+  },
+  {
+   "name": "shell_mid",
+   "gameName": "CamoStalker__shell_mid__8FD9C6",
+   "triangles": 90,
+   "vertices": 98,
+   "size": [
+    2.942,
+    2.072,
+    1.336
+   ],
+   "pivot": [
+    0,
+    3.408,
+    -0.12
+   ],
+   "parent": "body",
+   "colour": "#8FD9C6",
+   "glow": false,
+   "material": "SmoothPlastic",
+   "transparency": 0.5
+  },
+  {
+   "name": "shell_rear",
+   "gameName": "CamoStalker__shell_rear__8FD9C6",
+   "triangles": 72,
+   "vertices": 82,
+   "size": [
+    2.366,
+    1.315,
+    0.963
+   ],
+   "pivot": [
+    0,
+    2.91,
+    1.059
+   ],
+   "parent": "body",
+   "colour": "#8FD9C6",
+   "glow": false,
+   "material": "SmoothPlastic",
+   "transparency": 0.5
+  },
+  {
+   "name": "vein_front",
+   "gameName": "CamoStalker__vein_front__5CFFB0",
+   "triangles": 84,
+   "vertices": 114,
+   "size": [
+    3.442,
+    1.414,
+    1.209
+   ],
+   "pivot": [
+    0,
+    2.91,
+    -1.693
+   ],
+   "parent": "shell_front",
+   "colour": "#5CFFB0",
+   "glow": true,
+   "material": "Neon"
+  },
+  {
+   "name": "vein_mid",
+   "gameName": "CamoStalker__vein_mid__5CFFB0",
+   "triangles": 72,
+   "vertices": 102,
+   "size": [
+    2.811,
+    1.344,
+    0.717
+   ],
+   "pivot": [
+    0,
+    3.408,
+    -0.12
+   ],
+   "parent": "shell_mid",
+   "colour": "#5CFFB0",
+   "glow": true,
+   "material": "Neon"
+  },
+  {
+   "name": "gear_L",
+   "gameName": "CamoStalker__gear_L__E3A93C",
+   "triangles": 72,
+   "vertices": 97,
+   "size": [
+    0.877,
+    1.067,
+    1.179
+   ],
+   "pivot": [
+    -1.095,
+    3.353,
+    0.469
+   ],
+   "parent": "shell_mid",
+   "colour": "#E3A93C",
+   "glow": false,
+   "material": "SmoothPlastic"
+  },
+  {
+   "name": "gear_R",
+   "gameName": "CamoStalker__gear_R__E3A93C",
+   "triangles": 72,
+   "vertices": 97,
+   "size": [
+    0.877,
+    1.067,
+    1.179
+   ],
+   "pivot": [
+    1.095,
+    3.353,
+    0.469
+   ],
+   "parent": "shell_mid",
+   "colour": "#E3A93C",
+   "glow": false,
+   "material": "SmoothPlastic"
+  },
+  {
+   "name": "core_L",
+   "gameName": "CamoStalker__core_L__FF4FD8",
+   "triangles": 22,
+   "vertices": 24,
+   "size": [
+    0.396,
+    0.443,
+    0.49
+   ],
+   "pivot": [
+    -1.179,
+    3.411,
+    0.469
+   ],
+   "parent": "gear_L",
+   "colour": "#FF4FD8",
+   "glow": true,
+   "material": "Neon"
+  },
+  {
+   "name": "core_R",
+   "gameName": "CamoStalker__core_R__FF4FD8",
+   "triangles": 22,
+   "vertices": 24,
+   "size": [
+    0.396,
+    0.443,
+    0.49
+   ],
+   "pivot": [
+    1.179,
+    3.411,
+    0.469
+   ],
+   "parent": "gear_R",
+   "colour": "#FF4FD8",
+   "glow": true,
+   "material": "Neon"
+  },
+  {
+   "name": "head",
+   "gameName": "CamoStalker__head__92D2BF",
+   "triangles": 108,
+   "vertices": 144,
+   "size": [
+    2.345,
+    1.912,
+    1.926
+   ],
+   "pivot": [
+    0,
+    2.263,
+    -1.594
+   ],
+   "parent": "body",
+   "colour": "#92D2BF",
+   "glow": false,
+   "material": "SmoothPlastic"
+  },
+  {
+   "name": "mouth_top",
+   "gameName": "CamoStalker__mouth_top__24414F",
+   "triangles": 76,
+   "vertices": 88,
+   "size": [
+    2.407,
+    0.827,
+    1.564
+   ],
+   "pivot": [
+    0,
+    1.476,
+    -3.265
+   ],
+   "parent": "head",
+   "colour": "#24414F",
+   "glow": false,
+   "material": "SmoothPlastic"
+  },
+  {
+   "name": "mouth_bottom",
+   "gameName": "CamoStalker__mouth_bottom__5E9E94",
+   "triangles": 44,
+   "vertices": 59,
+   "size": [
+    1.954,
+    0.498,
+    1.543
+   ],
+   "pivot": [
+    0,
+    1.466,
+    -1.84
+   ],
+   "parent": "head",
+   "colour": "#5E9E94",
+   "glow": false,
+   "material": "SmoothPlastic"
+  },
+  {
+   "name": "mouth_inner",
+   "gameName": "CamoStalker__mouth_inner__FF7A1A",
+   "triangles": 20,
+   "vertices": 32,
+   "size": [
+    1.358,
+    0.329,
+    1.189
+   ],
+   "pivot": [
+    0,
+    1.416,
+    -1.938
+   ],
+   "parent": "mouth_bottom",
+   "colour": "#FF7A1A",
+   "glow": true,
+   "material": "Neon"
+  },
+  {
+   "name": "eye_L",
+   "gameName": "CamoStalker__eye_L__FFF0A0",
+   "triangles": 58,
+   "vertices": 48,
+   "size": [
+    0.734,
+    0.809,
+    0.73
+   ],
+   "pivot": [
+    -0.976,
+    2.234,
+    -2.74
+   ],
+   "parent": "head",
+   "colour": "#FFF0A0",
+   "glow": true,
+   "material": "Neon"
+  },
+  {
+   "name": "eye_R",
+   "gameName": "CamoStalker__eye_R__FFF0A0",
+   "triangles": 58,
+   "vertices": 48,
+   "size": [
+    0.734,
+    0.809,
+    0.73
+   ],
+   "pivot": [
+    0.976,
+    2.234,
+    -2.74
+   ],
+   "parent": "head",
+   "colour": "#FFF0A0",
+   "glow": true,
+   "material": "Neon"
+  },
+  {
+   "name": "eye_ring_L",
+   "gameName": "CamoStalker__eye_ring_L__5CFFB0",
+   "triangles": 56,
+   "vertices": 56,
+   "size": [
+    1.034,
+    1.105,
+    1.014
+   ],
+   "pivot": [
+    -0.976,
+    2.234,
+    -2.74
+   ],
+   "parent": "head",
+   "colour": "#5CFFB0",
+   "glow": true,
+   "material": "Neon"
+  },
+  {
+   "name": "eye_ring_R",
+   "gameName": "CamoStalker__eye_ring_R__5CFFB0",
+   "triangles": 56,
+   "vertices": 56,
+   "size": [
+    1.034,
+    1.105,
+    1.014
+   ],
+   "pivot": [
+    0.976,
+    2.234,
+    -2.74
+   ],
+   "parent": "head",
+   "colour": "#5CFFB0",
+   "glow": true,
+   "material": "Neon"
+  },
+  {
+   "name": "eye_pupil_L",
+   "gameName": "CamoStalker__eye_pupil_L__14222E",
+   "triangles": 22,
+   "vertices": 32,
+   "size": [
+    0.37,
+    0.471,
+    0.358
+   ],
+   "pivot": [
+    -1.062,
+    2.27,
+    -2.816
+   ],
+   "parent": "eye_L",
+   "colour": "#14222E",
+   "glow": false,
+   "material": "SmoothPlastic"
+  },
+  {
+   "name": "eye_pupil_R",
+   "gameName": "CamoStalker__eye_pupil_R__14222E",
+   "triangles": 22,
+   "vertices": 32,
+   "size": [
+    0.37,
+    0.471,
+    0.358
+   ],
+   "pivot": [
+    1.062,
+    2.27,
+    -2.816
+   ],
+   "parent": "eye_R",
+   "colour": "#14222E",
+   "glow": false,
+   "material": "SmoothPlastic"
+  },
+  {
+   "name": "tail_1",
+   "gameName": "CamoStalker__tail_1__63B09F",
+   "triangles": 50,
+   "vertices": 72,
+   "size": [
+    1.276,
+    1.253,
+    0.85
+   ],
+   "pivot": [
+    0,
+    2.372,
+    1.825
+   ],
+   "parent": "body",
+   "colour": "#63B09F",
+   "glow": false,
+   "material": "SmoothPlastic"
+  },
+  {
+   "name": "tail_2",
+   "gameName": "CamoStalker__tail_2__8FD9C6",
+   "triangles": 50,
+   "vertices": 80,
+   "size": [
+    1.155,
+    1.232,
+    1.108
+   ],
+   "pivot": [
+    0,
+    2.243,
+    2.297
+   ],
+   "parent": "tail_1",
+   "colour": "#8FD9C6",
+   "glow": false,
+   "material": "SmoothPlastic"
+  },
+  {
+   "name": "tail_3",
+   "gameName": "CamoStalker__tail_3__63B09F",
+   "triangles": 50,
+   "vertices": 72,
+   "size": [
+    1.033,
+    1.434,
+    1.107
+   ],
+   "pivot": [
+    0,
+    2.532,
+    2.828
+   ],
+   "parent": "tail_2",
+   "colour": "#63B09F",
+   "glow": false,
+   "material": "SmoothPlastic"
+  },
+  {
+   "name": "tail_4",
+   "gameName": "CamoStalker__tail_4__8FD9C6",
+   "triangles": 70,
+   "vertices": 90,
+   "size": [
+    0.871,
+    1.972,
+    1.537
+   ],
+   "pivot": [
+    0,
+    3.528,
+    3.103
+   ],
+   "parent": "tail_3",
+   "colour": "#8FD9C6",
+   "glow": false,
+   "material": "SmoothPlastic"
+  },
+  {
+   "name": "arm_L",
+   "gameName": "CamoStalker__arm_L__C67A42",
+   "triangles": 42,
+   "vertices": 56,
+   "size": [
+    0.854,
+    0.973,
+    0.667
+   ],
+   "pivot": [
+    -1.543,
+    2.133,
+    -0.887
+   ],
+   "parent": "body",
+   "colour": "#C67A42",
+   "glow": false,
+   "material": "SmoothPlastic"
+  },
+  {
+   "name": "arm_R",
+   "gameName": "CamoStalker__arm_R__C67A42",
+   "triangles": 42,
+   "vertices": 56,
+   "size": [
+    0.854,
+    0.973,
+    0.667
+   ],
+   "pivot": [
+    1.543,
+    2.133,
+    -0.887
+   ],
+   "parent": "body",
+   "colour": "#C67A42",
+   "glow": false,
+   "material": "SmoothPlastic"
+  },
+  {
+   "name": "forearm_L",
+   "gameName": "CamoStalker__forearm_L__63B09F",
+   "triangles": 60,
+   "vertices": 96,
+   "size": [
+    0.722,
+    1.327,
+    1.325
+   ],
+   "pivot": [
+    -2.057,
+    1.396,
+    -0.592
+   ],
+   "parent": "arm_L",
+   "colour": "#63B09F",
+   "glow": false,
+   "material": "SmoothPlastic"
+  },
+  {
+   "name": "forearm_R",
+   "gameName": "CamoStalker__forearm_R__63B09F",
+   "triangles": 60,
+   "vertices": 96,
+   "size": [
+    0.722,
+    1.327,
+    1.325
+   ],
+   "pivot": [
+    2.057,
+    1.396,
+    -0.592
+   ],
+   "parent": "arm_R",
+   "colour": "#63B09F",
+   "glow": false,
+   "material": "SmoothPlastic"
+  },
+  {
+   "name": "claw_front_L",
+   "gameName": "CamoStalker__claw_front_L__EAF6EF",
+   "triangles": 69,
+   "vertices": 127,
+   "size": [
+    0.947,
+    0.692,
+    1.107
+   ],
+   "pivot": [
+    -2.006,
+    0.48,
+    -1.516
+   ],
+   "parent": "forearm_L",
+   "colour": "#EAF6EF",
+   "glow": false,
+   "material": "SmoothPlastic"
+  },
+  {
+   "name": "claw_front_R",
+   "gameName": "CamoStalker__claw_front_R__EAF6EF",
+   "triangles": 69,
+   "vertices": 127,
+   "size": [
+    0.947,
+    0.692,
+    1.107
+   ],
+   "pivot": [
+    2.006,
+    0.48,
+    -1.516
+   ],
+   "parent": "forearm_R",
+   "colour": "#EAF6EF",
+   "glow": false,
+   "material": "SmoothPlastic"
+  },
+  {
+   "name": "thigh_L",
+   "gameName": "CamoStalker__thigh_L__8FD9C6",
+   "triangles": 60,
+   "vertices": 96,
+   "size": [
+    1.077,
+    1.544,
+    1.298
+   ],
+   "pivot": [
+    -1.399,
+    2.093,
+    1.137
+   ],
+   "parent": "body",
+   "colour": "#8FD9C6",
+   "glow": false,
+   "material": "SmoothPlastic"
+  },
+  {
+   "name": "thigh_R",
+   "gameName": "CamoStalker__thigh_R__8FD9C6",
+   "triangles": 60,
+   "vertices": 96,
+   "size": [
+    1.077,
+    1.544,
+    1.298
+   ],
+   "pivot": [
+    1.399,
+    2.093,
+    1.137
+   ],
+   "parent": "body",
+   "colour": "#8FD9C6",
+   "glow": false,
+   "material": "SmoothPlastic"
+  },
+  {
+   "name": "shin_L",
+   "gameName": "CamoStalker__shin_L__63B09F",
+   "triangles": 52,
+   "vertices": 84,
+   "size": [
+    0.641,
+    1.096,
+    1.334
+   ],
+   "pivot": [
+    -1.708,
+    1.157,
+    0.469
+   ],
+   "parent": "thigh_L",
+   "colour": "#63B09F",
+   "glow": false,
+   "material": "SmoothPlastic"
+  },
+  {
+   "name": "shin_R",
+   "gameName": "CamoStalker__shin_R__63B09F",
+   "triangles": 52,
+   "vertices": 84,
+   "size": [
+    0.641,
+    1.096,
+    1.334
+   ],
+   "pivot": [
+    1.708,
+    1.157,
+    0.469
+   ],
+   "parent": "thigh_R",
+   "colour": "#63B09F",
+   "glow": false,
+   "material": "SmoothPlastic"
+  },
+  {
+   "name": "claw_rear_L",
+   "gameName": "CamoStalker__claw_rear_L__EAF6EF",
+   "triangles": 69,
+   "vertices": 127,
+   "size": [
+    0.947,
+    0.709,
+    1.194
+   ],
+   "pivot": [
+    -1.769,
+    0.48,
+    1.472
+   ],
+   "parent": "shin_L",
+   "colour": "#EAF6EF",
+   "glow": false,
+   "material": "SmoothPlastic"
+  },
+  {
+   "name": "claw_rear_R",
+   "gameName": "CamoStalker__claw_rear_R__EAF6EF",
+   "triangles": 69,
+   "vertices": 127,
+   "size": [
+    0.947,
+    0.709,
+    1.194
+   ],
+   "pivot": [
+    1.769,
+    0.48,
+    1.472
+   ],
+   "parent": "shin_R",
+   "colour": "#EAF6EF",
+   "glow": false,
+   "material": "SmoothPlastic"
+  }
+ ],
+ "joints": [
+  {
+   "name": "Root_to_base_mound",
+   "type": "Motor6D",
+   "part0": "Root",
+   "part1": "base_mound",
+   "C0": [
+    0,
+    0,
+    0.076
+   ],
+   "C1": [
+    -0.116,
+    -0.214,
+    0.134
+   ]
+  },
+  {
+   "name": "Root_to_body",
+   "type": "Motor6D",
+   "part0": "Root",
+   "part1": "body",
+   "C0": [
+    0,
+    1.765,
+    0.273
+   ],
+   "C1": [
+    0,
+    -0.583,
+    0.27
+   ]
+  },
+  {
+   "name": "body_to_shell_front",
+   "type": "Motor6D",
+   "part0": "body",
+   "part1": "shell_front",
+   "C0": [
+    0,
+    0.563,
+    -1.695
+   ],
+   "C1": [
+    0,
+    -0.07,
+    -0.762
+   ]
+  },
+  {
+   "name": "body_to_shell_mid",
+   "type": "Motor6D",
+   "part0": "body",
+   "part1": "shell_mid",
+   "C0": [
+    0,
+    1.061,
+    -0.123
+   ],
+   "C1": [
+    0,
+    0.538,
+    -0.609
+   ]
+  },
+  {
+   "name": "body_to_shell_rear",
+   "type": "Motor6D",
+   "part0": "body",
+   "part1": "shell_rear",
+   "C0": [
+    0,
+    0.563,
+    1.056
+   ],
+   "C1": [
+    0,
+    0.319,
+    -0.462
+   ]
+  },
+  {
+   "name": "shell_front_to_vein_front",
+   "type": "Motor6D",
+   "part0": "shell_front",
+   "part1": "vein_front",
+   "C0": [
+    0,
+    -0.07,
+    -0.762
+   ],
+   "C1": [
+    0,
+    -0.602,
+    -1.047
+   ]
+  },
+  {
+   "name": "shell_mid_to_vein_mid",
+   "type": "Motor6D",
+   "part0": "shell_mid",
+   "part1": "vein_mid",
+   "C0": [
+    0,
+    0.538,
+    -0.609
+   ],
+   "C1": [
+    0,
+    0.199,
+    -0.948
+   ]
+  },
+  {
+   "name": "shell_mid_to_gear_L",
+   "type": "Motor6D",
+   "part0": "shell_mid",
+   "part1": "gear_L",
+   "C0": [
+    -1.095,
+    0.483,
+    -0.02
+   ],
+   "C1": [
+    0.008,
+    -0.006,
+    0
+   ]
+  },
+  {
+   "name": "shell_mid_to_gear_R",
+   "type": "Motor6D",
+   "part0": "shell_mid",
+   "part1": "gear_R",
+   "C0": [
+    1.095,
+    0.483,
+    -0.02
+   ],
+   "C1": [
+    -0.008,
+    -0.006,
+    0
+   ]
+  },
+  {
+   "name": "gear_L_to_core_L",
+   "type": "Motor6D",
+   "part0": "gear_L",
+   "part1": "core_L",
+   "C0": [
+    -0.075,
+    0.052,
+    0
+   ],
+   "C1": [
+    0.049,
+    -0.019,
+    0
+   ]
+  },
+  {
+   "name": "gear_R_to_core_R",
+   "type": "Motor6D",
+   "part0": "gear_R",
+   "part1": "core_R",
+   "C0": [
+    0.075,
+    0.052,
+    0
+   ],
+   "C1": [
+    -0.049,
+    -0.019,
+    0
+   ]
+  },
+  {
+   "name": "body_to_head",
+   "type": "Motor6D",
+   "part0": "body",
+   "part1": "head",
+   "C0": [
+    0,
+    -0.085,
+    -1.597
+   ],
+   "C1": [
+    0,
+    0.07,
+    0.865
+   ]
+  },
+  {
+   "name": "head_to_mouth_top",
+   "type": "Motor6D",
+   "part0": "head",
+   "part1": "mouth_top",
+   "C0": [
+    0,
+    -0.717,
+    -0.806
+   ],
+   "C1": [
+    0,
+    -0.152,
+    -0.547
+   ]
+  },
+  {
+   "name": "head_to_mouth_bottom",
+   "type": "Motor6D",
+   "part0": "head",
+   "part1": "mouth_bottom",
+   "C0": [
+    0,
+    -0.727,
+    0.619
+   ],
+   "C1": [
+    0,
+    0.239,
+    0.673
+   ]
+  },
+  {
+   "name": "mouth_bottom_to_mouth_inner",
+   "type": "Motor6D",
+   "part0": "mouth_bottom",
+   "part1": "mouth_inner",
+   "C0": [
+    0,
+    0.189,
+    0.575
+   ],
+   "C1": [
+    0,
+    -0.015,
+    0.595
+   ]
+  },
+  {
+   "name": "head_to_eye_L",
+   "type": "Motor6D",
+   "part0": "head",
+   "part1": "eye_L",
+   "C0": [
+    -0.976,
+    0.041,
+    -0.281
+   ],
+   "C1": [
+    0.001,
+    0.005,
+    0
+   ]
+  },
+  {
+   "name": "head_to_eye_R",
+   "type": "Motor6D",
+   "part0": "head",
+   "part1": "eye_R",
+   "C0": [
+    0.976,
+    0.041,
+    -0.281
+   ],
+   "C1": [
+    -0.001,
+    0.005,
+    0
+   ]
+  },
+  {
+   "name": "head_to_eye_ring_L",
+   "type": "Motor6D",
+   "part0": "head",
+   "part1": "eye_ring_L",
+   "C0": [
+    -0.976,
+    0.041,
+    -0.281
+   ],
+   "C1": [
+    -0.08,
+    0.046,
+    -0.073
+   ]
+  },
+  {
+   "name": "head_to_eye_ring_R",
+   "type": "Motor6D",
+   "part0": "head",
+   "part1": "eye_ring_R",
+   "C0": [
+    0.976,
+    0.041,
+    -0.281
+   ],
+   "C1": [
+    0.08,
+    0.046,
+    -0.073
+   ]
+  },
+  {
+   "name": "eye_L_to_eye_pupil_L",
+   "type": "Motor6D",
+   "part0": "eye_L",
+   "part1": "eye_pupil_L",
+   "C0": [
+    -0.085,
+    0.041,
+    -0.076
+   ],
+   "C1": [
+    -0.009,
+    -0.005,
+    0.072
+   ]
+  },
+  {
+   "name": "eye_R_to_eye_pupil_R",
+   "type": "Motor6D",
+   "part0": "eye_R",
+   "part1": "eye_pupil_R",
+   "C0": [
+    0.085,
+    0.041,
+    -0.076
+   ],
+   "C1": [
+    0.009,
+    -0.005,
+    0.072
+   ]
+  },
+  {
+   "name": "body_to_tail_1",
+   "type": "Motor6D",
+   "part0": "body",
+   "part1": "tail_1",
+   "C0": [
+    0,
+    0.025,
+    1.823
+   ],
+   "C1": [
+    0,
+    0.038,
+    -0.25
+   ]
+  },
+  {
+   "name": "tail_1_to_tail_2",
+   "type": "Motor6D",
+   "part0": "tail_1",
+   "part1": "tail_2",
+   "C0": [
+    0,
+    -0.091,
+    0.222
+   ],
+   "C1": [
+    0,
+    -0.114,
+    -0.364
+   ]
+  },
+  {
+   "name": "tail_2_to_tail_3",
+   "type": "Motor6D",
+   "part0": "tail_2",
+   "part1": "tail_3",
+   "C0": [
+    0,
+    0.175,
+    0.167
+   ],
+   "C1": [
+    0,
+    -0.511,
+    -0.102
+   ]
+  },
+  {
+   "name": "tail_3_to_tail_4",
+   "type": "Motor6D",
+   "part0": "tail_3",
+   "part1": "tail_4",
+   "C0": [
+    0,
+    0.485,
+    0.174
+   ],
+   "C1": [
+    0,
+    -0.986,
+    0.371
+   ]
+  },
+  {
+   "name": "body_to_arm_L",
+   "type": "Motor6D",
+   "part0": "body",
+   "part1": "arm_L",
+   "C0": [
+    -1.543,
+    -0.214,
+    -0.889
+   ],
+   "C1": [
+    0.257,
+    0.363,
+    -0.148
+   ]
+  },
+  {
+   "name": "body_to_arm_R",
+   "type": "Motor6D",
+   "part0": "body",
+   "part1": "arm_R",
+   "C0": [
+    1.543,
+    -0.214,
+    -0.889
+   ],
+   "C1": [
+    -0.257,
+    0.363,
+    -0.148
+   ]
+  },
+  {
+   "name": "arm_L_to_forearm_L",
+   "type": "Motor6D",
+   "part0": "arm_L",
+   "part1": "forearm_L",
+   "C0": [
+    -0.257,
+    -0.374,
+    0.147
+   ],
+   "C1": [
+    -0.028,
+    0.402,
+    0.404
+   ]
+  },
+  {
+   "name": "arm_R_to_forearm_R",
+   "type": "Motor6D",
+   "part0": "arm_R",
+   "part1": "forearm_R",
+   "C0": [
+    0.257,
+    -0.374,
+    0.147
+   ],
+   "C1": [
+    0.028,
+    0.402,
+    0.404
+   ]
+  },
+  {
+   "name": "forearm_L_to_claw_front_L",
+   "type": "Motor6D",
+   "part0": "forearm_L",
+   "part1": "claw_front_L",
+   "C0": [
+    0.023,
+    -0.515,
+    -0.52
+   ],
+   "C1": [
+    0.021,
+    0.112,
+    0.41
+   ]
+  },
+  {
+   "name": "forearm_R_to_claw_front_R",
+   "type": "Motor6D",
+   "part0": "forearm_R",
+   "part1": "claw_front_R",
+   "C0": [
+    -0.023,
+    -0.515,
+    -0.52
+   ],
+   "C1": [
+    -0.021,
+    0.112,
+    0.41
+   ]
+  },
+  {
+   "name": "body_to_thigh_L",
+   "type": "Motor6D",
+   "part0": "body",
+   "part1": "thigh_L",
+   "C0": [
+    -1.399,
+    -0.254,
+    1.135
+   ],
+   "C1": [
+    0.079,
+    0.387,
+    0.262
+   ]
+  },
+  {
+   "name": "body_to_thigh_R",
+   "type": "Motor6D",
+   "part0": "body",
+   "part1": "thigh_R",
+   "C0": [
+    1.399,
+    -0.254,
+    1.135
+   ],
+   "C1": [
+    -0.079,
+    0.387,
+    0.262
+   ]
+  },
+  {
+   "name": "thigh_L_to_shin_L",
+   "type": "Motor6D",
+   "part0": "thigh_L",
+   "part1": "shin_L",
+   "C0": [
+    -0.23,
+    -0.549,
+    -0.406
+   ],
+   "C1": [
+    0.005,
+    0.281,
+    -0.445
+   ]
+  },
+  {
+   "name": "thigh_R_to_shin_R",
+   "type": "Motor6D",
+   "part0": "thigh_R",
+   "part1": "shin_R",
+   "C0": [
+    0.23,
+    -0.549,
+    -0.406
+   ],
+   "C1": [
+    -0.005,
+    0.281,
+    -0.445
+   ]
+  },
+  {
+   "name": "shin_L_to_claw_rear_L",
+   "type": "Motor6D",
+   "part0": "shin_L",
+   "part1": "claw_rear_L",
+   "C0": [
+    -0.057,
+    -0.396,
+    0.558
+   ],
+   "C1": [
+    0.021,
+    0.104,
+    0.484
+   ]
+  },
+  {
+   "name": "shin_R_to_claw_rear_R",
+   "type": "Motor6D",
+   "part0": "shin_R",
+   "part1": "claw_rear_R",
+   "C0": [
+    0.057,
+    -0.396,
+    0.558
+   ],
+   "C1": [
+    -0.021,
+    0.104,
+    0.484
+   ]
+  }
+ ],
+ "animations": [
+  {
+   "state": "idle",
+   "duration_s": 6,
+   "loop": true,
+   "windup_s": 0,
+   "action_s": 6,
+   "recovery_s": 0,
+   "moving_parts": [
+    "body",
+    "shell_front",
+    "shell_mid",
+    "shell_rear",
+    "gear_L",
+    "gear_R",
+    "head",
+    "eye_L",
+    "eye_R",
+    "eye_ring_L",
+    "eye_ring_R",
+    "eye_pupil_L",
+    "eye_pupil_R",
+    "tail_1",
+    "tail_2",
+    "tail_3",
+    "tail_4",
+    "arm_L",
+    "arm_R",
+    "forearm_L",
+    "forearm_R",
+    "claw_front_L",
+    "claw_front_R",
+    "thigh_L",
+    "thigh_R",
+    "shin_L",
+    "shin_R",
+    "claw_rear_L",
+    "claw_rear_R"
+   ]
+  },
+  {
+   "state": "walk",
+   "duration_s": 1.6,
+   "loop": true,
+   "windup_s": 0,
+   "action_s": 1.6,
+   "recovery_s": 0,
+   "moving_parts": [
+    "body",
+    "shell_front",
+    "shell_mid",
+    "shell_rear",
+    "gear_L",
+    "gear_R",
+    "head",
+    "eye_pupil_L",
+    "eye_pupil_R",
+    "tail_1",
+    "tail_2",
+    "tail_3",
+    "tail_4",
+    "arm_L",
+    "arm_R",
+    "forearm_L",
+    "forearm_R",
+    "claw_front_L",
+    "claw_front_R",
+    "thigh_L",
+    "thigh_R",
+    "shin_L",
+    "shin_R",
+    "claw_rear_L",
+    "claw_rear_R"
+   ],
+   "ground_speed_studs_per_s": 2.79
+  },
+  {
+   "state": "alert",
+   "duration_s": 1.9,
+   "loop": false,
+   "windup_s": 0.16,
+   "action_s": 1.04,
+   "recovery_s": 0.5,
+   "moving_parts": [
+    "body",
+    "shell_front",
+    "shell_mid",
+    "shell_rear",
+    "gear_L",
+    "gear_R",
+    "head",
+    "mouth_bottom",
+    "eye_L",
+    "eye_R",
+    "eye_ring_L",
+    "eye_ring_R",
+    "eye_pupil_L",
+    "eye_pupil_R",
+    "tail_1",
+    "tail_2",
+    "tail_3",
+    "tail_4",
+    "arm_L",
+    "arm_R",
+    "forearm_L",
+    "forearm_R",
+    "claw_front_L",
+    "claw_front_R",
+    "thigh_L",
+    "thigh_R",
+    "shin_L",
+    "shin_R",
+    "claw_rear_L",
+    "claw_rear_R"
+   ]
+  },
+  {
+   "state": "attack",
+   "duration_s": 2.2,
+   "loop": false,
+   "windup_s": 0.8,
+   "action_s": 0.5,
+   "recovery_s": 0.7,
+   "moving_parts": [
+    "base_mound",
+    "body",
+    "shell_front",
+    "shell_mid",
+    "shell_rear",
+    "gear_L",
+    "gear_R",
+    "head",
+    "mouth_bottom",
+    "eye_L",
+    "eye_R",
+    "eye_ring_L",
+    "eye_ring_R",
+    "eye_pupil_L",
+    "eye_pupil_R",
+    "tail_1",
+    "tail_2",
+    "tail_3",
+    "tail_4",
+    "arm_L",
+    "arm_R",
+    "forearm_L",
+    "forearm_R",
+    "claw_front_L",
+    "claw_front_R",
+    "thigh_L",
+    "thigh_R",
+    "shin_L",
+    "shin_R",
+    "claw_rear_L",
+    "claw_rear_R"
+   ]
+  },
+  {
+   "state": "attack2",
+   "duration_s": 2.3,
+   "loop": false,
+   "windup_s": 0.8,
+   "action_s": 0.5,
+   "recovery_s": 0.8,
+   "moving_parts": [
+    "base_mound",
+    "body",
+    "shell_front",
+    "shell_mid",
+    "shell_rear",
+    "gear_L",
+    "gear_R",
+    "head",
+    "mouth_bottom",
+    "eye_L",
+    "eye_R",
+    "eye_ring_L",
+    "eye_ring_R",
+    "eye_pupil_L",
+    "eye_pupil_R",
+    "tail_1",
+    "tail_2",
+    "tail_3",
+    "tail_4",
+    "arm_L",
+    "arm_R",
+    "forearm_L",
+    "forearm_R",
+    "claw_front_L",
+    "claw_front_R",
+    "thigh_L",
+    "thigh_R",
+    "shin_L",
+    "shin_R",
+    "claw_rear_L",
+    "claw_rear_R"
+   ]
+  },
+  {
+   "state": "hit",
+   "duration_s": 1,
+   "loop": false,
+   "windup_s": 0,
+   "action_s": 0.35,
+   "recovery_s": 0.45,
+   "moving_parts": [
+    "body",
+    "shell_front",
+    "shell_mid",
+    "shell_rear",
+    "gear_L",
+    "gear_R",
+    "head",
+    "mouth_bottom",
+    "eye_L",
+    "eye_R",
+    "eye_ring_L",
+    "eye_ring_R",
+    "eye_pupil_L",
+    "eye_pupil_R",
+    "tail_1",
+    "tail_2",
+    "tail_3",
+    "tail_4",
+    "arm_L",
+    "arm_R",
+    "forearm_L",
+    "forearm_R",
+    "claw_front_L",
+    "claw_front_R",
+    "thigh_L",
+    "thigh_R",
+    "shin_L",
+    "shin_R",
+    "claw_rear_L",
+    "claw_rear_R"
+   ]
+  },
+  {
+   "state": "stun",
+   "duration_s": 2.9,
+   "loop": false,
+   "windup_s": 0.2,
+   "action_s": 2,
+   "recovery_s": 0.5,
+   "moving_parts": [
+    "body",
+    "shell_front",
+    "shell_mid",
+    "shell_rear",
+    "gear_L",
+    "gear_R",
+    "head",
+    "mouth_bottom",
+    "eye_L",
+    "eye_R",
+    "eye_ring_L",
+    "eye_ring_R",
+    "eye_pupil_L",
+    "eye_pupil_R",
+    "tail_1",
+    "tail_2",
+    "tail_3",
+    "tail_4",
+    "arm_L",
+    "arm_R",
+    "forearm_L",
+    "forearm_R",
+    "claw_front_L",
+    "claw_front_R",
+    "thigh_L",
+    "thigh_R",
+    "shin_L",
+    "shin_R",
+    "claw_rear_L",
+    "claw_rear_R"
+   ]
+  },
+  {
+   "state": "death",
+   "duration_s": 1.2,
+   "loop": false,
+   "windup_s": 0,
+   "action_s": 1,
+   "recovery_s": 0,
+   "moving_parts": [
+    "base_mound",
+    "body",
+    "shell_front",
+    "shell_mid",
+    "shell_rear",
+    "gear_L",
+    "gear_R",
+    "head",
+    "mouth_bottom",
+    "eye_L",
+    "eye_R",
+    "eye_ring_L",
+    "eye_ring_R",
+    "eye_pupil_L",
+    "eye_pupil_R",
+    "tail_1",
+    "tail_2",
+    "tail_3",
+    "tail_4",
+    "arm_L",
+    "arm_R",
+    "forearm_L",
+    "forearm_R",
+    "claw_front_L",
+    "claw_front_R",
+    "thigh_L",
+    "thigh_R",
+    "shin_L",
+    "shin_R",
+    "claw_rear_L",
+    "claw_rear_R"
+   ]
+  },
+  {
+   "state": "respawn",
+   "duration_s": 1.4,
+   "loop": false,
+   "windup_s": 0.35,
+   "action_s": 0.45,
+   "recovery_s": 0.6,
+   "moving_parts": [
+    "base_mound",
+    "body",
+    "shell_front",
+    "shell_mid",
+    "shell_rear",
+    "gear_L",
+    "gear_R",
+    "head",
+    "mouth_bottom",
+    "eye_L",
+    "eye_R",
+    "eye_ring_L",
+    "eye_ring_R",
+    "eye_pupil_L",
+    "eye_pupil_R",
+    "tail_1",
+    "tail_2",
+    "tail_3",
+    "tail_4",
+    "arm_L",
+    "arm_R",
+    "forearm_L",
+    "forearm_R",
+    "claw_front_L",
+    "claw_front_R",
+    "thigh_L",
+    "thigh_R",
+    "shin_L",
+    "shin_R",
+    "claw_rear_L",
+    "claw_rear_R"
+   ]
+  },
+  {
+   "state": "victory",
+   "duration_s": 2.6,
+   "loop": false,
+   "windup_s": 0.15,
+   "action_s": 1.75,
+   "recovery_s": 0.5,
+   "moving_parts": [
+    "body",
+    "shell_front",
+    "shell_mid",
+    "shell_rear",
+    "gear_L",
+    "gear_R",
+    "head",
+    "mouth_bottom",
+    "eye_L",
+    "eye_R",
+    "eye_ring_L",
+    "eye_ring_R",
+    "eye_pupil_L",
+    "eye_pupil_R",
+    "tail_1",
+    "tail_2",
+    "tail_3",
+    "tail_4",
+    "arm_L",
+    "arm_R",
+    "forearm_L",
+    "forearm_R",
+    "claw_front_L",
+    "claw_front_R",
+    "thigh_L",
+    "thigh_R",
+    "shin_L",
+    "shin_R",
+    "claw_rear_L",
+    "claw_rear_R"
+   ]
+  }
+ ]
+}

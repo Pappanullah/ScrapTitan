@@ -1,0 +1,25 @@
+{
+ "LavaSlug": {
+  "stand": "geliefert",
+  "stufe": "D",
+  "hinweis": [
+   "2 generische Namen",
+   "mit Korrektur"
+  ]
+ },
+ "SnowGolem": {
+  "stand": "geprueft",
+  "stufe": "D",
+  "hinweis": [
+   "Farbwunsch Schnee heller"
+  ]
+ },
+ "CamoStalker": {
+  "stand": "geliefert",
+  "stufe": "D",
+  "hinweis": [
+   "Referenztreue schwach (IoU 0,43 bis 0,54)",
+   "mit Korrektur"
+  ]
+ }
+}
