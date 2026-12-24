@@ -55,7 +55,7 @@ AchievementConfig.LIST = {
 		titleReward = "<LEGENDE>",
 		cashReward = 5000,
 		spReward = 3,
-		color = Color3.fromRGB(255, 95, 130),
+		color = Color3.fromRGB(255, 120, 150),
 	},
 	{
 		id = "SkillMaster",
@@ -73,7 +73,7 @@ AchievementConfig.LIST = {
 		titleReward = "<MYTHOS>",
 		cashReward = 1500,
 		spReward = 1,
-		color = Color3.fromRGB(205, 120, 255),
+		color = Color3.fromRGB(220, 150, 255),
 	},
 	{
 		id = "SeasonTier10",

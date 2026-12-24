@@ -773,6 +773,11 @@ local function _initRareDropBanner(screenGui: ScreenGui): ()
 		conn:Disconnect()
 	end
 	table.clear(_rareDropConns)
+	-- ein zweiter Aufruf darf keinen alten Banner zuruecklassen
+	local oldBanner = screenGui:FindFirstChild("RareDropBanner")
+	if oldBanner then
+		oldBanner:Destroy()
+	end
 
 	-- Handy: schmaler und rechts von der Mitte, damit MEHR/KARTE/BUCH links frei bleiben
 	local small = UiTheme.isSmallScreen()
@@ -817,11 +822,11 @@ local function _initRareDropBanner(screenGui: ScreenGui): ()
 
 	local subLbl = Instance.new("TextLabel")
 	subLbl.Name = "RareDropSubtitle"
-	subLbl.Size = UDim2.new(1, -24, 0, if small then 22 else 18)
+	subLbl.Size = UDim2.new(1, -24, 0, if small then 22 else 20)
 	subLbl.Position = UDim2.fromOffset(12, if small then 34 else 31)
 	subLbl.BackgroundTransparency = 1
 	subLbl.Font = Enum.Font.GothamBold
-	subLbl.TextSize = if small then 14 else 11
+	subLbl.TextSize = 14
 	subLbl.TextScaled = false
 	subLbl.TextColor3 = UiTheme.COLORS.TEXT_MAIN
 	subLbl.Text = ""
@@ -830,12 +835,18 @@ local function _initRareDropBanner(screenGui: ScreenGui): ()
 	subLbl.Parent = banner
 
 	local showToken = 0
+	local activeTweens: { Tween } = {}
 	local function _showCelebration(titleText: string, subText: string, accent: Color3): ()
 		if not banner.Parent then
 			return
 		end
 		showToken += 1
 		local myToken = showToken
+		-- laufende Bewegungen des vorigen Banners stoppen, sonst ruckelt der neue
+		for _, tween in activeTweens do
+			tween:Cancel()
+		end
+		table.clear(activeTweens)
 
 		titleLbl.Text = titleText
 		titleLbl.TextColor3 = accent
@@ -849,21 +860,25 @@ local function _initRareDropBanner(screenGui: ScreenGui): ()
 		bannerScale.Scale = 0.86
 		banner.Visible = true
 
-		TweenService
-			:Create(banner, TweenInfo.new(0.32, Enum.EasingStyle.Back, Enum.EasingDirection.Out), {
+		local inMove = TweenService:Create(
+			banner,
+			TweenInfo.new(0.32, Enum.EasingStyle.Back, Enum.EasingDirection.Out),
+			{
 				Position = shownPos,
 				BackgroundTransparency = 0.06,
-			})
-			:Play()
-		TweenService
-			:Create(
-				bannerScale,
-				TweenInfo.new(0.3, Enum.EasingStyle.Back, Enum.EasingDirection.Out),
-				{
-					Scale = 1.0,
-				}
-			)
-			:Play()
+			}
+		)
+		local inScale = TweenService:Create(
+			bannerScale,
+			TweenInfo.new(0.3, Enum.EasingStyle.Back, Enum.EasingDirection.Out),
+			{
+				Scale = 1.0,
+			}
+		)
+		table.insert(activeTweens, inMove)
+		table.insert(activeTweens, inScale)
+		inMove:Play()
+		inScale:Play()
 
 		task.delay(3.0, function()
 			if showToken ~= myToken or not banner.Parent then
@@ -877,6 +892,7 @@ local function _initRareDropBanner(screenGui: ScreenGui): ()
 					BackgroundTransparency = 1,
 				}
 			)
+			table.insert(activeTweens, outTween)
 			outTween:Play()
 			outTween.Completed:Once(function()
 				if showToken == myToken then
