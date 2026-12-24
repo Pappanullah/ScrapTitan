@@ -66,9 +66,17 @@ function M.build(): string
 	end
 	table.sort(areas)
 
+	-- Zaehlt die Aufrufe von recordPass (ohne Kommentarzeilen und ohne die Definition): so viele Pruefungen meldet der Lauf
 	local checks = 0
-	for _ in string.gmatch(read("tests/run_all.luau"), 'local checkName = "') do
-		checks += 1
+	for line in string.gmatch(read("tests/run_all.luau"), "[^\n]+") do
+		local trimmed = string.match(line, "^%s*(.-)%s*$") or ""
+		if
+			string.sub(trimmed, 1, 2) ~= "--"
+			and string.find(trimmed, "recordPass(", 1, true)
+			and not string.find(trimmed, "function recordPass", 1, true)
+		then
+			checks += 1
+		end
 	end
 
 	local remotes = 0

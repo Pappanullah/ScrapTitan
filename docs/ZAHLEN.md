@@ -7,7 +7,7 @@ wenn diese Datei nicht mehr zum Code passt.
 |---|---|
 | Luau-Dateien in `src/` | 246 |
 | Zeilen in `src/` | 108800 |
-| Lune-Checks in `tests/run_all.luau` | 34 |
+| Lune-Checks in `tests/run_all.luau` | 37 |
 | Remote-Namen | 94 |
 | 3D-Modelle (`FbxAssetIds`) | 188 |
 | `SCHEMA_VERSION` | 6 |
