@@ -230,7 +230,8 @@ function QuestWindow.create(parent: Instance)
 			card.button.Text = if claimed
 				then "Fertig"
 				elseif ready then "Abholen!"
-				else "noch nicht"
+				elseif done > 0 then "Läuft"
+				else "Offen"
 			WindowKit.setClickable(
 				card.button,
 				ready,

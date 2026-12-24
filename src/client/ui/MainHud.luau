@@ -6374,7 +6374,7 @@ function MainHud.init(
 				-- ohne Klassen-Text: sonst wird der Name oben abgeschnitten
 				-- die Uhr steht von Anfang an da, damit der Titan nicht ohne Grund umfaellt
 				titanLabel.Text = string.format(
-					"%s — %d%%  ·  %d:%02d min",
+					"%s — %d%% heil  ·  fällt in %d:%02d",
 					shownName,
 					payload.integrityPercent,
 					payload.timeLeft // 60,

@@ -62,6 +62,12 @@ function NextGoalPill.init(screenGui: ScreenGui, openShop: () -> ()): ()
 	label.Size = UDim2.new(1, -20, 1, 0)
 	label.Font = Enum.Font.FredokaOne
 	label.TextSize = UiTheme.phoneSize(21, 17)
+	-- mit Preis wird der Text laenger: schrumpft bis 14, nie darunter
+	label.TextScaled = true
+	local labelLimit = Instance.new("UITextSizeConstraint")
+	labelLimit.MaxTextSize = UiTheme.phoneSize(21, 17)
+	labelLimit.MinTextSize = 14
+	labelLimit.Parent = label
 	label.TextColor3 = UiTheme.COLORS.TEXT_MAIN
 	-- weisse Schrift mit dicker dunkler Kontur: auf dem gruenen Fortschrittsbalken gut lesbar
 	label.TextStrokeColor3 = UiTheme.COLORS.OUTLINE
@@ -129,7 +135,7 @@ function NextGoalPill.init(screenGui: ScreenGui, openShop: () -> ()): ()
 			return
 		end
 		label.Text = if state.cash >= bestCost
-			then string.format("Kaufe jetzt: %s", bestName)
+			then string.format("Kaufe jetzt: %s — $%s", bestName, WindowKit.money(bestCost))
 			else string.format(
 				"Ziel: %s — noch $%s",
 				bestName,

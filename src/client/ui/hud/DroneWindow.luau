@@ -98,6 +98,7 @@ function DroneWindow.create(parent: Instance)
 			state = state,
 			pill = pill,
 			lock = lock,
+			fullSize = state.Size,
 			effect = effect,
 			setPrice = setPrice,
 		}
@@ -111,6 +112,12 @@ function DroneWindow.create(parent: Instance)
 			card.pill.Visible = not next
 			local later = index > tier + 1
 			card.lock.Visible = later
+			-- Text rutscht rechts neben das Schloss, damit es kein Wort verdeckt
+			card.state.Position = if later then UDim2.fromOffset(40, 0) else UDim2.fromOffset(4, 0)
+			card.state.TextSize = if later then 18 else 22
+			card.state.Size = if later
+				then UDim2.new(1, -44, card.fullSize.Y.Scale, card.fullSize.Y.Offset)
+				else card.fullSize
 			card.effect.TextColor3 = if later
 				then UiTheme.COLORS.TEXT_DIM
 				else UiTheme.COLORS.TEXT_MAIN
@@ -129,7 +136,7 @@ function DroneWindow.create(parent: Instance)
 				card.state.Text = if index == tier
 					then "AKTIV"
 					elseif index < tier then "ERLEDIGT"
-					else "später"
+					else "nach " .. DRONES[index - 1].name
 			end
 		end
 	end

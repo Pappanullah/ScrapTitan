@@ -487,6 +487,7 @@ Translations.EXACT = {
 	["Einlösen"] = "Redeem",
 	["Läuft"] = "Running",
 	["Fertig"] = "Done",
+	["Offen"] = "Open",
 	["Eisblau"] = "Ice blue",
 	["Giftgrün"] = "Toxic green",
 	["Lila"] = "Purple",
@@ -1263,6 +1264,11 @@ Translations.PARTS = {
 
 -- Lua-Muster fuer Texte mit Zahlen oder Namen
 Translations.PATTERNS = {
+	{
+		"^Stufe (%d+) (.+) — (%d+)%% heil  ·  fällt in (%d+:%d+)$",
+		"Level %1 %2 — %3%% intact  ·  falls in %4",
+	},
+	{ "^(.+) — (%d+)%% heil  ·  fällt in (%d+:%d+)$", "%1 — %2%% intact  ·  falls in %3" },
 	{ "^DUO GESCHAFFT!$", "DUO COMPLETE!" },
 	{ "^Dein Schaden: (.+)$", "Your damage: %1" },
 	{ "^KRANE, SCHIFFE UND VERSTECKE$", "CRANES, SHIPS AND HIDEOUTS" },
@@ -1415,6 +1421,10 @@ Translations.PATTERNS = {
 	{ "^KERN OFFEN! (.+)$", "CORE EXPOSED! %1" },
 	{ "^Neuer Titan in (%d+)s%.%.%.$", "New Titan in %1s..." },
 	{ "^ Neue Drohne aktiv!$", "New drone active!" },
+	{ "^ Kaufe jetzt: Stärke — %$(.+)$", "Buy now: Power — $%1" },
+	{ "^ Kaufe jetzt: Tasche — %$(.+)$", "Buy now: Bag — $%1" },
+	{ "^ Kaufe jetzt: Tempo — %$(.+)$", "Buy now: Speed — $%1" },
+	{ "^ Kaufe jetzt: Magnet — %$(.+)$", "Buy now: Magnet — $%1" },
 	{ "^ Kaufe jetzt: Stärke$", "Buy now: Power" },
 	{ "^ Kaufe jetzt: Tasche$", "Buy now: Bag" },
 	{ "^ Kaufe jetzt: Tempo$", "Buy now: Speed" },
@@ -1445,6 +1455,9 @@ Translations.PATTERNS = {
 	{ "^%+(%d+)%% STÄRKER$", "+%1%% STRONGER" },
 	{ "^Neues Geschenk in (%d+) Std$", "New gift in %1 h" },
 	{ "^Neues Geschenk in (%d+) Min$", "New gift in %1 min" },
+	{ "^nach Sammler$", "after Collector" },
+	{ "^nach Laser$", "after Laser" },
+	{ "^nach Glück$", "after Luck" },
 	{ "^TRIFF DAS GOLD!$", "HIT THE GOLD!" },
 	{ "^SUPER! %+30%%$", "GREAT! +30%%" },
 	{ "^SERIE!$", "STREAK!" },
