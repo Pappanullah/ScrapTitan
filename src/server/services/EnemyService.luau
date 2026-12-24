@@ -604,7 +604,8 @@ local function _moveToward(e: Enemy, goal: Vector3, speed: number, dt: number): 
 end
 
 local function _groundPos(def: Def, p: Vector3): Vector3
-	local lift = if def.behavior == "bloom" then 0.8 else ROOT_LIFT
+	-- fertige Modelle haben ihren Boden bei root - ROOT_LIFT; 0.8 passt nur zur flachen Klotz-Form
+	local lift = if def.behavior == "bloom" and not _meshTemplate(def) then 0.8 else ROOT_LIFT
 	return Vector3.new(p.X, GROUND_Y + lift, p.Z)
 end
 

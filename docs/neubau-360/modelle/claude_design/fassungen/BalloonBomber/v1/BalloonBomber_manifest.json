@@ -1,0 +1,1689 @@
+{
+ "id": "BalloonBomber",
+ "type": "ENEMY",
+ "unit": "1 = 1 stud",
+ "front": "-Z",
+ "total_triangles": 2398,
+ "budget": 2500,
+ "bbox": [
+  5,
+  5.5,
+  7
+ ],
+ "ground_offset": 0,
+ "symmetry_error": 0.025,
+ "fit_scale_per_axis": [
+  1,
+  1.007,
+  0.984
+ ],
+ "parts": [
+  {
+   "name": "body",
+   "game_name": "BalloonBomber__body__D4523C",
+   "triangles": 122,
+   "vertices": 229,
+   "size": [
+    3.178,
+    2.176,
+    4.046
+   ],
+   "pivot": [
+    0,
+    4.07,
+    -0.978
+   ],
+   "parent": "BalloonBomber",
+   "colour": "#D4523C",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "patch_gold",
+   "game_name": "BalloonBomber__patch_gold__E0A458",
+   "triangles": 38,
+   "vertices": 76,
+   "size": [
+    2.694,
+    1.511,
+    3.834
+   ],
+   "pivot": [
+    0,
+    4.07,
+    -0.978
+   ],
+   "parent": "body",
+   "colour": "#E0A458",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "patch_grey",
+   "game_name": "BalloonBomber__patch_grey__AEB2AC",
+   "triangles": 24,
+   "vertices": 48,
+   "size": [
+    3.178,
+    1.541,
+    3.834
+   ],
+   "pivot": [
+    0,
+    4.07,
+    -0.978
+   ],
+   "parent": "body",
+   "colour": "#AEB2AC",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "head",
+   "game_name": "BalloonBomber__head__E4674A",
+   "triangles": 52,
+   "vertices": 91,
+   "size": [
+    1.926,
+    1.612,
+    1.235
+   ],
+   "pivot": [
+    0,
+    4.07,
+    -0.978
+   ],
+   "parent": "body",
+   "colour": "#E4674A",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "top_shell_or_petals",
+   "game_name": "BalloonBomber__top_shell_or_petals__B73F33",
+   "triangles": 48,
+   "vertices": 112,
+   "size": [
+    2.542,
+    0.544,
+    3.32
+   ],
+   "pivot": [
+    0,
+    4.956,
+    0.715
+   ],
+   "parent": "body",
+   "colour": "#B73F33",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "net_band",
+   "game_name": "BalloonBomber__net_band__C99436",
+   "triangles": 96,
+   "vertices": 128,
+   "size": [
+    2.702,
+    0.181,
+    3.529
+   ],
+   "pivot": [
+    0,
+    4.07,
+    -0.978
+   ],
+   "parent": "body",
+   "colour": "#C99436",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "top_collar",
+   "game_name": "BalloonBomber__top_collar__C99436",
+   "triangles": 64,
+   "vertices": 96,
+   "size": [
+    2.939,
+    0.201,
+    3.838
+   ],
+   "pivot": [
+    0,
+    4.916,
+    -0.978
+   ],
+   "parent": "body",
+   "colour": "#C99436",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "body_rivets",
+   "game_name": "BalloonBomber__body_rivets__F2C766",
+   "triangles": 64,
+   "vertices": 192,
+   "size": [
+    3.373,
+    0.625,
+    2.536
+   ],
+   "pivot": [
+    0,
+    4.07,
+    -0.978
+   ],
+   "parent": "body",
+   "colour": "#F2C766",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "eye_rings",
+   "game_name": "BalloonBomber__eye_rings__C99436",
+   "triangles": 160,
+   "vertices": 240,
+   "size": [
+    2.043,
+    0.92,
+    0.438
+   ],
+   "pivot": [
+    0,
+    4.321,
+    -3.232
+   ],
+   "parent": "head",
+   "colour": "#C99436",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "brows",
+   "game_name": "BalloonBomber__brows__5A2C28",
+   "triangles": 24,
+   "vertices": 48,
+   "size": [
+    1.2,
+    0.383,
+    0.197
+   ],
+   "pivot": [
+    0,
+    4.775,
+    -3.064
+   ],
+   "parent": "head",
+   "colour": "#5A2C28",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "eye_L",
+   "game_name": "BalloonBomber__eye_L__FFF0A0",
+   "triangles": 44,
+   "vertices": 72,
+   "size": [
+    0.686,
+    0.705,
+    0.335
+   ],
+   "pivot": [
+    -0.513,
+    4.311,
+    -3.145
+   ],
+   "parent": "head",
+   "colour": "#FFF0A0",
+   "glow": true,
+   "roblox_material": "Neon"
+  },
+  {
+   "name": "eye_pupil_L",
+   "game_name": "BalloonBomber__eye_pupil_L__33201A",
+   "triangles": 28,
+   "vertices": 48,
+   "size": [
+    0.372,
+    0.383,
+    0.2
+   ],
+   "pivot": [
+    -0.513,
+    4.311,
+    -3.342
+   ],
+   "parent": "eye_L",
+   "colour": "#33201A",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "eye_R",
+   "game_name": "BalloonBomber__eye_R__FFF0A0",
+   "triangles": 44,
+   "vertices": 72,
+   "size": [
+    0.686,
+    0.705,
+    0.335
+   ],
+   "pivot": [
+    0.513,
+    4.311,
+    -3.145
+   ],
+   "parent": "head",
+   "colour": "#FFF0A0",
+   "glow": true,
+   "roblox_material": "Neon"
+  },
+  {
+   "name": "eye_pupil_R",
+   "game_name": "BalloonBomber__eye_pupil_R__33201A",
+   "triangles": 28,
+   "vertices": 48,
+   "size": [
+    0.372,
+    0.383,
+    0.2
+   ],
+   "pivot": [
+    0.513,
+    4.311,
+    -3.342
+   ],
+   "parent": "eye_R",
+   "colour": "#33201A",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "mouth",
+   "game_name": "BalloonBomber__mouth__FF7A1A",
+   "triangles": 16,
+   "vertices": 30,
+   "size": [
+    1.12,
+    0.383,
+    0.177
+   ],
+   "pivot": [
+    0,
+    3.707,
+    -3.056
+   ],
+   "parent": "head",
+   "colour": "#FF7A1A",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "teeth",
+   "game_name": "BalloonBomber__teeth__FFF6DC",
+   "triangles": 16,
+   "vertices": 36,
+   "size": [
+    0.68,
+    0.201,
+    0.177
+   ],
+   "pivot": [
+    0,
+    3.868,
+    -3.141
+   ],
+   "parent": "mouth",
+   "colour": "#FFF6DC",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "gear_back",
+   "game_name": "BalloonBomber__gear_back__C99436",
+   "triangles": 128,
+   "vertices": 194,
+   "size": [
+    1.616,
+    1.627,
+    0.216
+   ],
+   "pivot": [
+    0,
+    4.07,
+    1.196
+   ],
+   "parent": "body",
+   "colour": "#C99436",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "gear_side",
+   "game_name": "BalloonBomber__gear_side__C99436",
+   "triangles": 112,
+   "vertices": 170,
+   "size": [
+    0.2,
+    0.879,
+    0.857
+   ],
+   "pivot": [
+    1.473,
+    3.586,
+    -0.289
+   ],
+   "parent": "body",
+   "colour": "#C99436",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "gear_small",
+   "game_name": "BalloonBomber__gear_small__F2C766",
+   "triangles": 96,
+   "vertices": 146,
+   "size": [
+    0.18,
+    0.543,
+    0.517
+   ],
+   "pivot": [
+    1.194,
+    3.183,
+    -0.879
+   ],
+   "parent": "body",
+   "colour": "#F2C766",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "side_fin_L",
+   "game_name": "BalloonBomber__side_fin_L__AEB2AC",
+   "triangles": 14,
+   "vertices": 32,
+   "size": [
+    1.107,
+    0.846,
+    0.827
+   ],
+   "pivot": [
+    -1.458,
+    4.07,
+    -0.092
+   ],
+   "parent": "body",
+   "colour": "#AEB2AC",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "side_fin_R",
+   "game_name": "BalloonBomber__side_fin_R__AEB2AC",
+   "triangles": 14,
+   "vertices": 32,
+   "size": [
+    1.107,
+    0.846,
+    0.827
+   ],
+   "pivot": [
+    1.458,
+    4.07,
+    -0.092
+   ],
+   "parent": "body",
+   "colour": "#AEB2AC",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "tail_cone",
+   "game_name": "BalloonBomber__tail_cone__AEB2AC",
+   "triangles": 36,
+   "vertices": 60,
+   "size": [
+    1.32,
+    1.265,
+    1.722
+   ],
+   "pivot": [
+    0,
+    4.07,
+    0.927
+   ],
+   "parent": "body",
+   "colour": "#AEB2AC",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "tail_fins",
+   "game_name": "BalloonBomber__tail_fins__C4483A",
+   "triangles": 48,
+   "vertices": 96,
+   "size": [
+    2.04,
+    2.055,
+    1.822
+   ],
+   "pivot": [
+    0,
+    4.07,
+    2.171
+   ],
+   "parent": "tail_cone",
+   "colour": "#C4483A",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "tail_rod",
+   "game_name": "BalloonBomber__tail_rod__B73F33",
+   "triangles": 44,
+   "vertices": 96,
+   "size": [
+    0.26,
+    0.262,
+    1.279
+   ],
+   "pivot": [
+    0,
+    4.07,
+    2.368
+   ],
+   "parent": "tail_cone",
+   "colour": "#B73F33",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "base_or_stem",
+   "game_name": "BalloonBomber__base_or_stem__B7813A",
+   "triangles": 44,
+   "vertices": 72,
+   "size": [
+    1.56,
+    0.463,
+    1.535
+   ],
+   "pivot": [
+    0,
+    2.206,
+    -0.978
+   ],
+   "parent": "body",
+   "colour": "#B7813A",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "basket_bands",
+   "game_name": "BalloonBomber__basket_bands__F2C766",
+   "triangles": 88,
+   "vertices": 144,
+   "size": [
+    1.68,
+    0.539,
+    1.653
+   ],
+   "pivot": [
+    0,
+    1.934,
+    -0.978
+   ],
+   "parent": "base_or_stem",
+   "colour": "#F2C766",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "burner",
+   "game_name": "BalloonBomber__burner__5A2C28",
+   "triangles": 28,
+   "vertices": 48,
+   "size": [
+    0.68,
+    0.201,
+    0.669
+   ],
+   "pivot": [
+    0,
+    2.156,
+    -0.978
+   ],
+   "parent": "base_or_stem",
+   "colour": "#5A2C28",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "swell_core",
+   "game_name": "BalloonBomber__swell_core__7FE8FF",
+   "triangles": 48,
+   "vertices": 96,
+   "size": [
+    0.84,
+    0.846,
+    0.827
+   ],
+   "pivot": [
+    0,
+    2.357,
+    -0.978
+   ],
+   "parent": "base_or_stem",
+   "colour": "#7FE8FF",
+   "glow": true,
+   "roblox_material": "Neon"
+  },
+  {
+   "name": "ropes",
+   "game_name": "BalloonBomber__ropes__9A6E34",
+   "triangles": 72,
+   "vertices": 144,
+   "size": [
+    2.712,
+    1.261,
+    2.878
+   ],
+   "pivot": [
+    0,
+    2.659,
+    -0.978
+   ],
+   "parent": "body",
+   "colour": "#9A6E34",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "rope_knots",
+   "game_name": "BalloonBomber__rope_knots__F2C766",
+   "triangles": 48,
+   "vertices": 144,
+   "size": [
+    3.013,
+    0.363,
+    3.192
+   ],
+   "pivot": [
+    0,
+    3.324,
+    -0.978
+   ],
+   "parent": "body",
+   "colour": "#F2C766",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "bomb",
+   "game_name": "BalloonBomber__bomb__5C5C62",
+   "triangles": 170,
+   "vertices": 336,
+   "size": [
+    1.52,
+    1.682,
+    1.968
+   ],
+   "pivot": [
+    0,
+    1.712,
+    -0.978
+   ],
+   "parent": "base_or_stem",
+   "colour": "#5C5C62",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "bomb_band",
+   "game_name": "BalloonBomber__bomb_band__C4483A",
+   "triangles": 112,
+   "vertices": 168,
+   "size": [
+    1.68,
+    0.302,
+    2.121
+   ],
+   "pivot": [
+    0,
+    0.766,
+    -0.978
+   ],
+   "parent": "bomb",
+   "colour": "#C4483A",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "bomb_rivets",
+   "game_name": "BalloonBomber__bomb_rivets__F2C766",
+   "triangles": 40,
+   "vertices": 120,
+   "size": [
+    1.84,
+    0.201,
+    2.219
+   ],
+   "pivot": [
+    0,
+    0.766,
+    -0.978
+   ],
+   "parent": "bomb",
+   "colour": "#F2C766",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "bomb_fins",
+   "game_name": "BalloonBomber__bomb_fins__C4483A",
+   "triangles": 36,
+   "vertices": 72,
+   "size": [
+    1.32,
+    0.755,
+    0.787
+   ],
+   "pivot": [
+    0,
+    0.766,
+    -0.19
+   ],
+   "parent": "bomb",
+   "colour": "#C4483A",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "chain_L",
+   "game_name": "BalloonBomber__chain_L__9A6E34",
+   "triangles": 64,
+   "vertices": 120,
+   "size": [
+    0.287,
+    0.657,
+    0.243
+   ],
+   "pivot": [
+    -0.74,
+    1.753,
+    -0.978
+   ],
+   "parent": "bomb",
+   "colour": "#9A6E34",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "chain_R",
+   "game_name": "BalloonBomber__chain_R__9A6E34",
+   "triangles": 64,
+   "vertices": 120,
+   "size": [
+    0.287,
+    0.657,
+    0.243
+   ],
+   "pivot": [
+    0.74,
+    1.753,
+    -0.978
+   ],
+   "parent": "bomb",
+   "colour": "#9A6E34",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "arm_L",
+   "game_name": "BalloonBomber__arm_L__C99436",
+   "triangles": 48,
+   "vertices": 96,
+   "size": [
+    1.283,
+    0.8,
+    0.494
+   ],
+   "pivot": [
+    -0.7,
+    1.974,
+    -1.076
+   ],
+   "parent": "base_or_stem",
+   "colour": "#C99436",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "claw_L",
+   "game_name": "BalloonBomber__claw_L__8C8478",
+   "triangles": 64,
+   "vertices": 184,
+   "size": [
+    0.886,
+    0.94,
+    0.433
+   ],
+   "pivot": [
+    -1.86,
+    1.793,
+    -1.391
+   ],
+   "parent": "arm_L",
+   "colour": "#8C8478",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "arm_R",
+   "game_name": "BalloonBomber__arm_R__C99436",
+   "triangles": 48,
+   "vertices": 96,
+   "size": [
+    1.283,
+    0.8,
+    0.494
+   ],
+   "pivot": [
+    0.7,
+    1.974,
+    -1.076
+   ],
+   "parent": "base_or_stem",
+   "colour": "#C99436",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "claw_R",
+   "game_name": "BalloonBomber__claw_R__8C8478",
+   "triangles": 64,
+   "vertices": 184,
+   "size": [
+    0.886,
+    0.94,
+    0.433
+   ],
+   "pivot": [
+    1.86,
+    1.793,
+    -1.391
+   ],
+   "parent": "arm_R",
+   "colour": "#8C8478",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  }
+ ],
+ "roblox_joints": [
+  {
+   "name": "j_body",
+   "part0": "BalloonBomber",
+   "part1": "body",
+   "c0_offset": [
+    0,
+    4.07,
+    -0.978
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_patch_gold",
+   "part0": "body",
+   "part1": "patch_gold",
+   "c0_offset": [
+    0,
+    0,
+    0
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_patch_grey",
+   "part0": "body",
+   "part1": "patch_grey",
+   "c0_offset": [
+    0,
+    0,
+    0
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_head",
+   "part0": "body",
+   "part1": "head",
+   "c0_offset": [
+    0,
+    0,
+    0
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_top_shell_or_petals",
+   "part0": "body",
+   "part1": "top_shell_or_petals",
+   "c0_offset": [
+    0,
+    0.886,
+    1.693
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_net_band",
+   "part0": "body",
+   "part1": "net_band",
+   "c0_offset": [
+    0,
+    0,
+    0
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_top_collar",
+   "part0": "body",
+   "part1": "top_collar",
+   "c0_offset": [
+    0,
+    0.846,
+    0
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_body_rivets",
+   "part0": "body",
+   "part1": "body_rivets",
+   "c0_offset": [
+    0,
+    0,
+    0
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_eye_rings",
+   "part0": "head",
+   "part1": "eye_rings",
+   "c0_offset": [
+    0,
+    0.252,
+    -2.255
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_brows",
+   "part0": "head",
+   "part1": "brows",
+   "c0_offset": [
+    0,
+    0.705,
+    -2.086
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_eye_L",
+   "part0": "head",
+   "part1": "eye_L",
+   "c0_offset": [
+    -0.513,
+    0.242,
+    -2.167
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_eye_pupil_L",
+   "part0": "eye_L",
+   "part1": "eye_pupil_L",
+   "c0_offset": [
+    0,
+    0,
+    -0.197
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_eye_R",
+   "part0": "head",
+   "part1": "eye_R",
+   "c0_offset": [
+    0.513,
+    0.242,
+    -2.167
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_eye_pupil_R",
+   "part0": "eye_R",
+   "part1": "eye_pupil_R",
+   "c0_offset": [
+    0,
+    0,
+    -0.197
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_mouth",
+   "part0": "head",
+   "part1": "mouth",
+   "c0_offset": [
+    0,
+    -0.363,
+    -2.079
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_teeth",
+   "part0": "mouth",
+   "part1": "teeth",
+   "c0_offset": [
+    0,
+    0.161,
+    -0.085
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_gear_back",
+   "part0": "body",
+   "part1": "gear_back",
+   "c0_offset": [
+    0,
+    0,
+    2.173
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_gear_side",
+   "part0": "body",
+   "part1": "gear_side",
+   "c0_offset": [
+    1.473,
+    -0.484,
+    0.689
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_gear_small",
+   "part0": "body",
+   "part1": "gear_small",
+   "c0_offset": [
+    1.194,
+    -0.886,
+    0.098
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_side_fin_L",
+   "part0": "body",
+   "part1": "side_fin_L",
+   "c0_offset": [
+    -1.458,
+    0,
+    0.886
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_side_fin_R",
+   "part0": "body",
+   "part1": "side_fin_R",
+   "c0_offset": [
+    1.458,
+    0,
+    0.886
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_tail_cone",
+   "part0": "body",
+   "part1": "tail_cone",
+   "c0_offset": [
+    0,
+    0,
+    1.904
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_tail_fins",
+   "part0": "tail_cone",
+   "part1": "tail_fins",
+   "c0_offset": [
+    0,
+    0,
+    1.245
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_tail_rod",
+   "part0": "tail_cone",
+   "part1": "tail_rod",
+   "c0_offset": [
+    0,
+    0,
+    1.442
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_base_or_stem",
+   "part0": "body",
+   "part1": "base_or_stem",
+   "c0_offset": [
+    0,
+    -1.864,
+    0
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_basket_bands",
+   "part0": "base_or_stem",
+   "part1": "basket_bands",
+   "c0_offset": [
+    0,
+    -0.272,
+    0
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_burner",
+   "part0": "base_or_stem",
+   "part1": "burner",
+   "c0_offset": [
+    0,
+    -0.05,
+    0
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_swell_core",
+   "part0": "base_or_stem",
+   "part1": "swell_core",
+   "c0_offset": [
+    0,
+    0.151,
+    0
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_ropes",
+   "part0": "body",
+   "part1": "ropes",
+   "c0_offset": [
+    0,
+    -1.41,
+    0
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_rope_knots",
+   "part0": "body",
+   "part1": "rope_knots",
+   "c0_offset": [
+    0,
+    -0.745,
+    0
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_bomb",
+   "part0": "base_or_stem",
+   "part1": "bomb",
+   "c0_offset": [
+    0,
+    -0.494,
+    0
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_bomb_band",
+   "part0": "bomb",
+   "part1": "bomb_band",
+   "c0_offset": [
+    0,
+    -0.947,
+    0
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_bomb_rivets",
+   "part0": "bomb",
+   "part1": "bomb_rivets",
+   "c0_offset": [
+    0,
+    -0.947,
+    0
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_bomb_fins",
+   "part0": "bomb",
+   "part1": "bomb_fins",
+   "c0_offset": [
+    0,
+    -0.947,
+    0.787
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_chain_L",
+   "part0": "bomb",
+   "part1": "chain_L",
+   "c0_offset": [
+    -0.74,
+    0.04,
+    0
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_chain_R",
+   "part0": "bomb",
+   "part1": "chain_R",
+   "c0_offset": [
+    0.74,
+    0.04,
+    0
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_arm_L",
+   "part0": "base_or_stem",
+   "part1": "arm_L",
+   "c0_offset": [
+    -0.7,
+    -0.232,
+    -0.098
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_claw_L",
+   "part0": "arm_L",
+   "part1": "claw_L",
+   "c0_offset": [
+    -1.16,
+    -0.181,
+    -0.315
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_arm_R",
+   "part0": "base_or_stem",
+   "part1": "arm_R",
+   "c0_offset": [
+    0.7,
+    -0.232,
+    -0.098
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_claw_R",
+   "part0": "arm_R",
+   "part1": "claw_R",
+   "c0_offset": [
+    1.16,
+    -0.181,
+    -0.315
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  }
+ ],
+ "animations": [
+  {
+   "state": "idle",
+   "duration_s": 3,
+   "loop": true,
+   "windup_s": 0,
+   "action_s": 3,
+   "recovery_s": 0,
+   "moving_parts": [
+    "BalloonBomber",
+    "body",
+    "bomb",
+    "arm_L",
+    "claw_L",
+    "arm_R",
+    "claw_R",
+    "swell_core",
+    "gear_side",
+    "gear_small",
+    "gear_back",
+    "eye_pupil_L",
+    "eye_pupil_R",
+    "top_shell_or_petals",
+    "eye_L",
+    "eye_R"
+   ]
+  },
+  {
+   "state": "walk",
+   "duration_s": 1.6,
+   "loop": true,
+   "windup_s": 0,
+   "action_s": 1.6,
+   "recovery_s": 0,
+   "moving_parts": [
+    "BalloonBomber",
+    "body",
+    "bomb",
+    "claw_L",
+    "claw_R",
+    "brows",
+    "swell_core",
+    "arm_L",
+    "arm_R",
+    "gear_side",
+    "gear_small",
+    "gear_back"
+   ]
+  },
+  {
+   "state": "alert",
+   "duration_s": 1.1,
+   "loop": false,
+   "windup_s": 0.2,
+   "action_s": 0.3,
+   "recovery_s": 0.6,
+   "moving_parts": [
+    "body",
+    "gear_side",
+    "gear_small",
+    "gear_back",
+    "BalloonBomber",
+    "eye_L",
+    "eye_R",
+    "brows",
+    "mouth",
+    "arm_L",
+    "arm_R",
+    "bomb",
+    "top_shell_or_petals",
+    "swell_core"
+   ]
+  },
+  {
+   "state": "attack",
+   "duration_s": 2.3,
+   "loop": false,
+   "windup_s": 1.2,
+   "action_s": 0.35,
+   "recovery_s": 0.75,
+   "moving_parts": [
+    "body",
+    "BalloonBomber",
+    "arm_L",
+    "claw_L",
+    "arm_R",
+    "claw_R",
+    "mouth",
+    "eye_L",
+    "eye_R",
+    "top_shell_or_petals",
+    "swell_core",
+    "gear_side",
+    "gear_small",
+    "gear_back",
+    "brows",
+    "bomb"
+   ]
+  },
+  {
+   "state": "attack2",
+   "duration_s": 2.2,
+   "loop": false,
+   "windup_s": 0.8,
+   "action_s": 0.45,
+   "recovery_s": 0.95,
+   "moving_parts": [
+    "mouth",
+    "body",
+    "BalloonBomber",
+    "bomb",
+    "arm_L",
+    "arm_R",
+    "swell_core",
+    "gear_side",
+    "gear_small",
+    "gear_back",
+    "brows",
+    "claw_L",
+    "claw_R",
+    "top_shell_or_petals"
+   ]
+  },
+  {
+   "state": "hit",
+   "duration_s": 0.65,
+   "loop": false,
+   "windup_s": 0.08,
+   "action_s": 0.18,
+   "recovery_s": 0.39,
+   "moving_parts": [
+    "mouth",
+    "BalloonBomber",
+    "body",
+    "bomb",
+    "arm_L",
+    "arm_R",
+    "eye_L",
+    "eye_R",
+    "brows",
+    "gear_side",
+    "gear_small",
+    "gear_back"
+   ]
+  },
+  {
+   "state": "stun",
+   "duration_s": 2,
+   "loop": true,
+   "windup_s": 0,
+   "action_s": 2,
+   "recovery_s": 0,
+   "moving_parts": [
+    "BalloonBomber",
+    "body",
+    "bomb",
+    "arm_L",
+    "arm_R",
+    "eye_L",
+    "eye_R",
+    "mouth",
+    "swell_core",
+    "eye_pupil_L",
+    "eye_pupil_R",
+    "brows",
+    "gear_side",
+    "gear_small",
+    "gear_back"
+   ]
+  },
+  {
+   "state": "death",
+   "duration_s": 2.8,
+   "loop": false,
+   "windup_s": 0.9,
+   "action_s": 1,
+   "recovery_s": 0.9,
+   "moving_parts": [
+    "mouth",
+    "body",
+    "BalloonBomber",
+    "top_shell_or_petals",
+    "arm_L",
+    "arm_R",
+    "gear_side",
+    "gear_small",
+    "gear_back",
+    "swell_core",
+    "brows",
+    "bomb",
+    "side_fin_L",
+    "side_fin_R",
+    "eye_L",
+    "eye_R"
+   ]
+  },
+  {
+   "state": "respawn",
+   "duration_s": 1.4,
+   "loop": false,
+   "windup_s": 0.2,
+   "action_s": 0.7,
+   "recovery_s": 0.5,
+   "moving_parts": [
+    "BalloonBomber",
+    "mouth",
+    "gear_side",
+    "gear_small",
+    "gear_back",
+    "swell_core",
+    "eye_L",
+    "eye_R"
+   ]
+  },
+  {
+   "state": "victory",
+   "duration_s": 2.4,
+   "loop": false,
+   "windup_s": 0.4,
+   "action_s": 1.5,
+   "recovery_s": 0.5,
+   "moving_parts": [
+    "body",
+    "arm_L",
+    "claw_L",
+    "arm_R",
+    "claw_R",
+    "bomb",
+    "eye_L",
+    "eye_R",
+    "mouth",
+    "brows",
+    "swell_core",
+    "gear_side",
+    "gear_small",
+    "gear_back",
+    "BalloonBomber",
+    "top_shell_or_petals"
+   ]
+  },
+  {
+   "state": "taunt",
+   "duration_s": 2,
+   "loop": false,
+   "windup_s": 0.4,
+   "action_s": 1.1,
+   "recovery_s": 0.5,
+   "moving_parts": [
+    "mouth",
+    "body",
+    "arm_L",
+    "claw_L",
+    "arm_R",
+    "claw_R",
+    "brows",
+    "top_shell_or_petals",
+    "swell_core",
+    "gear_side",
+    "gear_small",
+    "gear_back",
+    "eye_pupil_L",
+    "eye_pupil_R"
+   ]
+  }
+ ]
+}

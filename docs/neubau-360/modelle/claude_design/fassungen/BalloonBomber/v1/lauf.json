@@ -1,0 +1,50 @@
+{
+ "id": "BalloonBomber",
+ "version": 1,
+ "datum": "2026-12-24",
+ "prompt_version": "unbekannt",
+ "modell_in_claude_design": "unbekannt",
+ "limit_vorher_nachher": "nicht geliefert",
+ "hash_glb": "2abfcb815397454233090fdb0755ff5aacb0dea890caa361d578c97a4839e0ae",
+ "messung": {
+  "datei": "BalloonBomber.glb",
+  "bytes": 419044,
+  "laenge_ok": true,
+  "dreiecke": 2398,
+  "budget": 2500,
+  "teile": 40,
+  "namen_eindeutig": true,
+  "generisch": [
+   "top_shell_or_petals",
+   "base_or_stem"
+  ],
+  "extras_ok": 40,
+  "glow": 3,
+  "glow_falsch": [],
+  "color0": 40,
+  "clips": 11,
+  "clips_fehlen": [],
+  "front": "-Z",
+  "root_id": "BalloonBomber",
+  "root_unit": "1 = 1 stud",
+  "box": [
+   5.0,
+   5.5,
+   7.0
+  ],
+  "boden": 0.0,
+  "ziel": [
+   5.0,
+   5.5,
+   7.0
+  ],
+  "abw_prozent": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "gruen": false
+ },
+ "urteil_skript": "rot",
+ "urteil_auge": "offen"
+}

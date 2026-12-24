@@ -22,7 +22,7 @@ Stand je Modell: offen, geliefert (GLB da), geprueft (Skript gruen), in Studio, 
 | EmberImp | ENEMY | 04_LavaSchmiede | offen | | | | | | | |
 | LavaSlug | ENEMY | 04_LavaSchmiede | im Spiel gesehen | 2472 | 21 | 10 | v1 | 2026-12-24 | B | Foto PC (Himmel), Smoketest 40/0; Animationen und Handy offen |
 | SparkSwarm | ENEMY | 04_LavaSchmiede | offen | | | | | | | |
-| BalloonBomber | ENEMY | 05_WolkenInseln | offen | | | | | | | |
+| BalloonBomber | ENEMY | 05_WolkenInseln | im Spiel gesehen | 2398 | 40 | 11 | v1 | 2026-12-24 | B | Foto PC (Himmel), Asset 76949774687770, Place gespeichert (Version 617); Animationen und Handy offen; annehmen meldet zwei Pflichtnamen aus dem Prompt als generisch |
 | CloudSniper | ENEMY | 05_WolkenInseln | offen | | | | | | | |
 | KiteDrone | ENEMY | 05_WolkenInseln | offen | | | | | | | |
 | WindWisp | ENEMY | 05_WolkenInseln | offen | | | | | | | |

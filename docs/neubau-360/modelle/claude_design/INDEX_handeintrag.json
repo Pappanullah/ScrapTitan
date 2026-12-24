@@ -1,4 +1,12 @@
 {
+ "BalloonBomber": {
+  "stand": "im Spiel gesehen",
+  "stufe": "B",
+  "hinweis": [
+   "Foto PC (Himmel), Asset 76949774687770, Place gespeichert (Version 617)",
+   "Animationen und Handy offen; annehmen meldet zwei Pflichtnamen aus dem Prompt als generisch"
+  ]
+ },
  "LavaSlug": {
   "stand": "im Spiel gesehen",
   "stufe": "B",
