@@ -4,7 +4,7 @@
 Aufruf:
   python3 -X utf8 tools/referenzen/glb_clips.py <GLB> --messen [--windup 1.1]
   python3 -X utf8 tools/referenzen/glb_clips.py <GLB> --luau <ausgabe.luau> [--fps 15]
-  python3 -X utf8 tools/referenzen/glb_clips.py <GLB> --rig <ausgabe.luau> [--fps 10] [--clips idle,walk,attack,hit,death]
+  python3 -X utf8 tools/referenzen/glb_clips.py <GLB> --rig <ausgabe.luau> [--fps 10] [--clips idle,walk,attack,hit,death] [--clipopt death:30:trim]
 
 --messen: je Clip Dauer, Kanaele, groesste Wegstrecke eines Teils (Studs), Schleifen-Naht
           (Unterschied Anfangs- und Endpose, nur fuer idle/walk sinnvoll) und eine SCHAETZUNG des
@@ -145,10 +145,26 @@ def messen(pfad, windup=None):
             t = (i + 1) * schritt
             if t >= 0.15 * dauer and x > best:
                 best, bt = x, t
+        # groesster Sprung zwischen zwei Keyframes eines Teils (Studs und Grad, auf Kanaldaten der GLB, nicht abgetastet)
+        sprung_p, sprung_w, sprung_t, sprung_n = 0.0, 0.0, 0.0, ""
+        for teil, pf in kan.items():
+            if "translation" in pf:
+                zz, ww = pf["translation"]
+                for k in range(1, len(zz)):
+                    dd = math.dist(ww[k], ww[k - 1])
+                    if dd > sprung_p:
+                        sprung_p, sprung_t, sprung_n = dd, zz[k], teil
+            if "rotation" in pf:
+                zz, ww = pf["rotation"]
+                for k in range(1, len(zz)):
+                    dd = math.degrees(winkel(ww[k], ww[k - 1]))
+                    if dd > sprung_w:
+                        sprung_w = dd
         txt = "%.2f s" % bt
         if windup and name.startswith("attack"):
             txt += "  (Auftakt in EnemyConfig %.2f s, Abstand %+.2f s)" % (windup, bt - windup)
         print("%-9s %5.2fs %7d %8.2f  %6.2f / %6.1f   %s" % (name, dauer, sum(len(x) for x in kan.values()), weg, naht_p, naht_w, txt if name.startswith(("attack", "hit", "death")) else "-"))
+        print("          groesster Sprung zwischen Keyframes: %.2f Stud (%s bei %.2f s), %.0f Grad -> %s" % (sprung_p, sprung_n.split("__")[1] if "__" in sprung_n else sprung_n, sprung_t, sprung_w, "UNSTETIG" if sprung_p > 1.0 or sprung_w > 60 else "stetig"))
         if name in LOOP_CLIPS:
             print("          Schleife: Naht %.2f Stud und %.1f Grad -> %s" % (naht_p, naht_w, "sauber" if naht_p < 0.05 and naht_w < 3 else "SPRUNG beim Neustart"))
 
@@ -213,7 +229,8 @@ def tinv(a):
     return ((-pi[0], -pi[1], -pi[2]), qi)
 
 
-def rigluau(pfad, ziel, fps=10, auswahl=("idle", "walk", "attack", "hit", "death")):
+def rigluau(pfad, ziel, fps=10, auswahl=("idle", "walk", "attack", "hit", "death"), optionen=None):
+    optionen = optionen or {}
     d, j, bo = laden(pfad)
     cl, _ = clips(pfad)
     ns = j["nodes"]
@@ -277,15 +294,32 @@ def rigluau(pfad, ziel, fps=10, auswahl=("idle", "walk", "attack", "hit", "death
         if name not in cl:
             continue
         dauer, kan = cl[name]
-        frames = max(2, int(math.ceil(dauer * fps)) + 1)
-        out.append('	["%s"] = {' % name)
-        out.append("		duration = %s, loop = %s, fps = %d, frames = %d," % (f(dauer), "true" if name in LOOP_CLIPS else "false", fps, frames))
+        cfps, trim = optionen.get(name, (fps, False))
+        if trim and name not in LOOP_CLIPS:
+            # Ausklingen abschneiden: letzte Zeit, zu der ein Teil mehr als 0,2 Stud/Bogenmass von der Endpose abweicht
+            # (das langsame Nachwackeln danach ist unter 0,2 und faellt weg; der Clip haelt seine letzte Pose)
+            ende = {i: rel(i, kan, dauer) for i in mesh}
+            letzte = 0.0
+            for k in range(int(dauer * 60) + 1):
+                t = k / 60
+                for i in mesh:
+                    a_ = rel(i, kan, t)
+                    dp = math.dist(a_[0], ende[i][0])
+                    dq = winkel(a_[1], ende[i][1])
+                    if dp > 0.2 or dq > 0.2:
+                        letzte = t
+                        break
+            dauer = min(dauer, letzte + 1 / cfps)
+        fps_ = cfps
+        frames = max(2, int(math.ceil(dauer * fps_)) + 1)
+        out.append('\t["%s"] = {' % name)
+        out.append("\t\tduration = %s, loop = %s, fps = %d, frames = %d," % (f(dauer), "true" if name in LOOP_CLIPS else "false", fps_, frames))
         out.append("		parts = {")
         for i in mesh:
             ruhe = rel(i, {}, 0)
             ps, rs = [], []
             for fr in range(frames):
-                t = min(fr / fps, dauer)
+                t = min(fr / fps_, dauer)
                 tr = tmul(tinv(ruhe), rel(i, kan, t))
                 ps.append(tr[0])
                 n_ = math.sqrt(sum(x * x for x in tr[1])) or 1.0
@@ -318,7 +352,13 @@ if __name__ == "__main__":
     if "--rig" in a:
         fps = int(a[a.index("--fps") + 1]) if "--fps" in a else 10
         auswahl = tuple(a[a.index("--clips") + 1].split(",")) if "--clips" in a else ("idle", "walk", "attack", "hit", "death")
-        n, b = rigluau(pfad, a[a.index("--rig") + 1], fps, auswahl)
+        optionen = {}
+        if "--clipopt" in a:
+            # Form: death:30:trim,attack:15  (Name:Bilder je Sekunde[:trim])
+            for e in a[a.index("--clipopt") + 1].split(","):
+                tl = e.split(":")
+                optionen[tl[0]] = (int(tl[1]), len(tl) > 2 and tl[2] == "trim")
+        n, b = rigluau(pfad, a[a.index("--rig") + 1], fps, auswahl, optionen)
         print("Rig geschrieben: %d Teile, %d Zeichen -> %s" % (n, b, a[a.index("--rig") + 1]))
     if "--luau" in a:
         fps = int(a[a.index("--fps") + 1]) if "--fps" in a else 15
