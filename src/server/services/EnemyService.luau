@@ -517,7 +517,8 @@ local function _die(e: Enemy): ()
 			PlayerDataService.sync(helper)
 		end
 	end
-	_remove(e, 0.4)
+	-- mit Animation bleibt das Modell kurz stehen, damit der Zusammenbruch (Clip death, Zusammenbruch in ca. 1,2 s) zu sehen ist
+	_remove(e, if e.model:GetAttribute("AnimId") ~= nil then 1.6 else 0.4)
 	_scheduleRespawn(e)
 end
 

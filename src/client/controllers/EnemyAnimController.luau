@@ -24,6 +24,7 @@ local RANGE = 140
 local RANGE_LOW = 80
 local BLEND_SECONDS = 0.12
 local WALK_SPEED = 1.2
+local WALK_HOLD = 0.3
 local RANK_INTERVAL = 0.3
 
 type Actor = {
@@ -39,6 +40,7 @@ type Actor = {
 	lastPos: Vector3,
 	lastTime: number,
 	moving: boolean,
+	movedAt: number,
 	hitSeq: number,
 	atkStamp: number,
 	dead: boolean,
@@ -69,6 +71,8 @@ local function _startClip(actor: Actor, name: string, now: number, start: number
 	actor.blendStart = now
 	actor.clip = name
 	actor.clipStart = start or now
+	-- nur lokal am Client (nicht repliziert): zeigt den laufenden Clip fuer Messungen und Fehlersuche
+	actor.model:SetAttribute("AnimClip", name)
 end
 
 local function _clipOver(actor: Actor, now: number): boolean
@@ -132,6 +136,7 @@ local function _build(model: Model): ()
 		lastPos = root.Position,
 		lastTime = now,
 		moving = false,
+		movedAt = now - 10,
 		hitSeq = (model:GetAttribute("HitSeq") :: number?) or 0,
 		atkStamp = (model:GetAttribute("AnimAtk") :: number?) or 0,
 		dead = model:GetAttribute("Dying") == true,
@@ -221,13 +226,17 @@ end
 
 local function _update(actor: Actor, now: number): ()
 	local dt = now - actor.lastTime
-	if dt > 0.05 then
+	-- Der Server setzt die Gegner nur 20 mal je Sekunde: ueber mindestens 0,15 s messen und das Gehen 0,3 s halten (sonst flackert es)
+	if dt >= 0.15 then
 		local pos = actor.root.Position
 		local flat = Vector3.new(pos.X - actor.lastPos.X, 0, pos.Z - actor.lastPos.Z)
-		actor.moving = flat.Magnitude / dt > WALK_SPEED
+		if flat.Magnitude / dt > WALK_SPEED then
+			actor.movedAt = now
+		end
 		actor.lastPos = pos
 		actor.lastTime = now
 	end
+	actor.moving = now - actor.movedAt < WALK_HOLD
 	local wanted = _wanted(actor, now)
 	if wanted ~= actor.clip then
 		_startClip(actor, wanted, now, nil)

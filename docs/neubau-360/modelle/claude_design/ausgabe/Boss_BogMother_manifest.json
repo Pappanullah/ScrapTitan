@@ -1,0 +1,2987 @@
+{
+ "id": "Boss_BogMother",
+ "type": "BOSS",
+ "seed": 7,
+ "unit": "1 = 1 stud",
+ "up": "Y",
+ "front": "-Z",
+ "triangles": 4984,
+ "budget": 5000,
+ "boundingBox": [
+  12,
+  14,
+  12
+ ],
+ "groundOffset": 0,
+ "symmetryError": 0,
+ "parts": [
+  {
+   "name": "body",
+   "gameName": "Boss_BogMother__body__6FA843",
+   "triangles": 120,
+   "vertices": 62,
+   "size": [
+    7.208,
+    5.829,
+    4.519
+   ],
+   "pivot": [
+    0,
+    2.934,
+    1.251
+   ],
+   "parent": "Boss_BogMother",
+   "colour": "#6FA843",
+   "glow": false,
+   "material": "SmoothPlastic"
+  },
+  {
+   "name": "belly_plate",
+   "gameName": "Boss_BogMother__belly_plate__C9C47C",
+   "triangles": 108,
+   "vertices": 63,
+   "size": [
+    6.028,
+    4.889,
+    1.241
+   ],
+   "pivot": [
+    0,
+    4.485,
+    -2.189
+   ],
+   "parent": "body",
+   "colour": "#C9C47C",
+   "glow": false,
+   "material": "SmoothPlastic"
+  },
+  {
+   "name": "chest_gear",
+   "gameName": "Boss_BogMother__chest_gear__D59C3B",
+   "triangles": 123,
+   "vertices": 75,
+   "size": [
+    3.393,
+    2.781,
+    0.487
+   ],
+   "pivot": [
+    0,
+    4.579,
+    -3.097
+   ],
+   "parent": "belly_plate",
+   "colour": "#D59C3B",
+   "glow": false,
+   "material": "SmoothPlastic"
+  },
+  {
+   "name": "weak_core_1",
+   "gameName": "Boss_BogMother__weak_core_1__7FE8FF",
+   "triangles": 32,
+   "vertices": 18,
+   "size": [
+    1.774,
+    1.467,
+    0.652
+   ],
+   "pivot": [
+    0,
+    4.579,
+    -3.432
+   ],
+   "parent": "chest_gear",
+   "colour": "#7FE8FF",
+   "glow": true,
+   "material": "Neon"
+  },
+  {
+   "name": "rivet_band",
+   "gameName": "Boss_BogMother__rivet_band__F0C466",
+   "triangles": 30,
+   "vertices": 36,
+   "size": [
+    5.246,
+    4.867,
+    0.353
+   ],
+   "pivot": [
+    0,
+    4.485,
+    -2.189
+   ],
+   "parent": "belly_plate",
+   "colour": "#F0C466",
+   "glow": false,
+   "material": "SmoothPlastic"
+  },
+  {
+   "name": "rust_patch",
+   "gameName": "Boss_BogMother__rust_patch__9C5B2C",
+   "triangles": 22,
+   "vertices": 16,
+   "size": [
+    1.258,
+    0.884,
+    0.524
+   ],
+   "pivot": [
+    1.877,
+    3.263,
+    -2.715
+   ],
+   "parent": "body",
+   "colour": "#9C5B2C",
+   "glow": false,
+   "material": "SmoothPlastic"
+  },
+  {
+   "name": "slime",
+   "gameName": "Boss_BogMother__slime__9CFF3C",
+   "triangles": 96,
+   "vertices": 54,
+   "size": [
+    4.459,
+    3.827,
+    0.484
+   ],
+   "pivot": [
+    0,
+    6.083,
+    -2.763
+   ],
+   "parent": "body",
+   "colour": "#9CFF3C",
+   "glow": true,
+   "material": "Neon"
+  },
+  {
+   "name": "shell",
+   "gameName": "Boss_BogMother__shell__4C8034",
+   "triangles": 168,
+   "vertices": 86,
+   "size": [
+    9.759,
+    7.146,
+    6.176
+   ],
+   "pivot": [
+    0,
+    4.626,
+    -0.087
+   ],
+   "parent": "body",
+   "colour": "#4C8034",
+   "glow": false,
+   "material": "SmoothPlastic"
+  },
+  {
+   "name": "shell_plate",
+   "gameName": "Boss_BogMother__shell_plate__76B348",
+   "triangles": 144,
+   "vertices": 104,
+   "size": [
+    10.715,
+    6.261,
+    3.813
+   ],
+   "pivot": [
+    0,
+    5.143,
+    1.394
+   ],
+   "parent": "shell",
+   "colour": "#76B348",
+   "glow": false,
+   "material": "SmoothPlastic"
+  },
+  {
+   "name": "shell_rim",
+   "gameName": "Boss_BogMother__shell_rim__D59C3B",
+   "triangles": 312,
+   "vertices": 168,
+   "size": [
+    9.93,
+    6.952,
+    7.194
+   ],
+   "pivot": [
+    0,
+    4.626,
+    -0.087
+   ],
+   "parent": "shell",
+   "colour": "#D59C3B",
+   "glow": false,
+   "material": "SmoothPlastic"
+  },
+  {
+   "name": "back_gear",
+   "gameName": "Boss_BogMother__back_gear__D59C3B",
+   "triangles": 123,
+   "vertices": 75,
+   "size": [
+    3.62,
+    2.967,
+    0.583
+   ],
+   "pivot": [
+    0,
+    5.296,
+    4.736
+   ],
+   "parent": "shell",
+   "colour": "#D59C3B",
+   "glow": false,
+   "material": "SmoothPlastic"
+  },
+  {
+   "name": "weak_core_2",
+   "gameName": "Boss_BogMother__weak_core_2__7FE8FF",
+   "triangles": 32,
+   "vertices": 18,
+   "size": [
+    1.865,
+    1.542,
+    0.683
+   ],
+   "pivot": [
+    0,
+    5.296,
+    5.118
+   ],
+   "parent": "back_gear",
+   "colour": "#7FE8FF",
+   "glow": true,
+   "material": "Neon"
+  },
+  {
+   "name": "lily_pad",
+   "gameName": "Boss_BogMother__lily_pad__A9DD55",
+   "triangles": 132,
+   "vertices": 78,
+   "size": [
+    9.57,
+    2.223,
+    3.038
+   ],
+   "pivot": [
+    0,
+    8.15,
+    3.149
+   ],
+   "parent": "shell",
+   "colour": "#A9DD55",
+   "glow": false,
+   "material": "SmoothPlastic"
+  },
+  {
+   "name": "blossom",
+   "gameName": "Boss_BogMother__blossom__F288D2",
+   "triangles": 72,
+   "vertices": 96,
+   "size": [
+    12,
+    3.89,
+    4.66
+   ],
+   "pivot": [
+    0,
+    5.143,
+    1.394
+   ],
+   "parent": "shell",
+   "colour": "#F288D2",
+   "glow": false,
+   "material": "SmoothPlastic",
+   "visible_from_phase": 3
+  },
+  {
+   "name": "blossom_center",
+   "gameName": "Boss_BogMother__blossom_center__FFD54A",
+   "triangles": 16,
+   "vertices": 20,
+   "size": [
+    11.205,
+    2.652,
+    3.038
+   ],
+   "pivot": [
+    0,
+    5.143,
+    1.394
+   ],
+   "parent": "blossom",
+   "colour": "#FFD54A",
+   "glow": false,
+   "material": "SmoothPlastic",
+   "visible_from_phase": 3
+  },
+  {
+   "name": "tail",
+   "gameName": "Boss_BogMother__tail__6FA843",
+   "triangles": 48,
+   "vertices": 26,
+   "size": [
+    2.662,
+    2.346,
+    2.679
+   ],
+   "pivot": [
+    0,
+    3.263,
+    3.926
+   ],
+   "parent": "shell",
+   "colour": "#6FA843",
+   "glow": false,
+   "material": "SmoothPlastic"
+  },
+  {
+   "name": "side_gear_L",
+   "gameName": "Boss_BogMother__side_gear_L__C08A2E",
+   "triangles": 45,
+   "vertices": 31,
+   "size": [
+    1.026,
+    1.367,
+    1.438
+   ],
+   "pivot": [
+    -4.873,
+    6.405,
+    0.905
+   ],
+   "parent": "shell",
+   "colour": "#C08A2E",
+   "glow": false,
+   "material": "SmoothPlastic"
+  },
+  {
+   "name": "froglet_L",
+   "gameName": "Boss_BogMother__froglet_L__8CC850",
+   "triangles": 104,
+   "vertices": 60,
+   "size": [
+    2.162,
+    2.255,
+    1.701
+   ],
+   "pivot": [
+    -4.72,
+    7.964,
+    0.008
+   ],
+   "parent": "shell",
+   "colour": "#8CC850",
+   "glow": false,
+   "material": "SmoothPlastic"
+  },
+  {
+   "name": "froglet_eye_L",
+   "gameName": "Boss_BogMother__froglet_eye_L__FFF7D6",
+   "triangles": 48,
+   "vertices": 28,
+   "size": [
+    1.892,
+    0.645,
+    0.357
+   ],
+   "pivot": [
+    -4.72,
+    10.079,
+    -0.68
+   ],
+   "parent": "froglet_L",
+   "colour": "#FFF7D6",
+   "glow": false,
+   "material": "SmoothPlastic"
+  },
+  {
+   "name": "froglet_pupil_L",
+   "gameName": "Boss_BogMother__froglet_pupil_L__1D2733",
+   "triangles": 40,
+   "vertices": 24,
+   "size": [
+    1.428,
+    0.401,
+    0.189
+   ],
+   "pivot": [
+    -4.72,
+    10.079,
+    -0.89
+   ],
+   "parent": "froglet_eye_L",
+   "colour": "#1D2733",
+   "glow": false,
+   "material": "SmoothPlastic"
+  },
+  {
+   "name": "side_gear_R",
+   "gameName": "Boss_BogMother__side_gear_R__C08A2E",
+   "triangles": 45,
+   "vertices": 31,
+   "size": [
+    1.026,
+    1.367,
+    1.438
+   ],
+   "pivot": [
+    4.873,
+    6.405,
+    0.905
+   ],
+   "parent": "shell",
+   "colour": "#C08A2E",
+   "glow": false,
+   "material": "SmoothPlastic"
+  },
+  {
+   "name": "froglet_R",
+   "gameName": "Boss_BogMother__froglet_R__8CC850",
+   "triangles": 104,
+   "vertices": 60,
+   "size": [
+    2.162,
+    2.255,
+    1.701
+   ],
+   "pivot": [
+    4.72,
+    7.964,
+    0.008
+   ],
+   "parent": "shell",
+   "colour": "#8CC850",
+   "glow": false,
+   "material": "SmoothPlastic"
+  },
+  {
+   "name": "froglet_eye_R",
+   "gameName": "Boss_BogMother__froglet_eye_R__FFF7D6",
+   "triangles": 48,
+   "vertices": 28,
+   "size": [
+    1.892,
+    0.645,
+    0.357
+   ],
+   "pivot": [
+    4.72,
+    10.079,
+    -0.68
+   ],
+   "parent": "froglet_R",
+   "colour": "#FFF7D6",
+   "glow": false,
+   "material": "SmoothPlastic"
+  },
+  {
+   "name": "froglet_pupil_R",
+   "gameName": "Boss_BogMother__froglet_pupil_R__1D2733",
+   "triangles": 40,
+   "vertices": 24,
+   "size": [
+    1.428,
+    0.401,
+    0.189
+   ],
+   "pivot": [
+    4.72,
+    10.079,
+    -0.89
+   ],
+   "parent": "froglet_eye_R",
+   "colour": "#1D2733",
+   "glow": false,
+   "material": "SmoothPlastic"
+  },
+  {
+   "name": "head",
+   "gameName": "Boss_BogMother__head__7FBD48",
+   "triangles": 196,
+   "vertices": 100,
+   "size": [
+    7.233,
+    2.8,
+    4.813
+   ],
+   "pivot": [
+    0,
+    7.353,
+    -1.138
+   ],
+   "parent": "body",
+   "colour": "#7FBD48",
+   "glow": false,
+   "material": "SmoothPlastic"
+  },
+  {
+   "name": "jaw",
+   "gameName": "Boss_BogMother__jaw__C6C876",
+   "triangles": 96,
+   "vertices": 51,
+   "size": [
+    6.597,
+    1.269,
+    4.873
+   ],
+   "pivot": [
+    0,
+    7.87,
+    0.008
+   ],
+   "parent": "head",
+   "colour": "#C6C876",
+   "glow": false,
+   "material": "SmoothPlastic"
+  },
+  {
+   "name": "tongue",
+   "gameName": "Boss_BogMother__tongue__F27C86",
+   "triangles": 32,
+   "vertices": 18,
+   "size": [
+    2.616,
+    0.809,
+    0.501
+   ],
+   "pivot": [
+    0,
+    7.776,
+    -4.196
+   ],
+   "parent": "jaw",
+   "colour": "#F27C86",
+   "glow": false,
+   "material": "SmoothPlastic"
+  },
+  {
+   "name": "drool",
+   "gameName": "Boss_BogMother__drool__9CFF3C",
+   "triangles": 64,
+   "vertices": 36,
+   "size": [
+    4.3,
+    1.645,
+    0.631
+   ],
+   "pivot": [
+    1.422,
+    7.964,
+    -4.387
+   ],
+   "parent": "jaw",
+   "colour": "#9CFF3C",
+   "glow": true,
+   "material": "Neon"
+  },
+  {
+   "name": "mouth_inner",
+   "gameName": "Boss_BogMother__mouth_inner__7E1F2E",
+   "triangles": 92,
+   "vertices": 58,
+   "size": [
+    5.273,
+    1.763,
+    1.306
+   ],
+   "pivot": [
+    0,
+    8.716,
+    -4.1
+   ],
+   "parent": "head",
+   "colour": "#7E1F2E",
+   "glow": false,
+   "material": "SmoothPlastic"
+  },
+  {
+   "name": "nostril",
+   "gameName": "Boss_BogMother__nostril__2F4A20",
+   "triangles": 40,
+   "vertices": 24,
+   "size": [
+    1.244,
+    0.197,
+    0.252
+   ],
+   "pivot": [
+    0,
+    9.186,
+    -4.483
+   ],
+   "parent": "head",
+   "colour": "#2F4A20",
+   "glow": false,
+   "material": "SmoothPlastic"
+  },
+  {
+   "name": "mushroom_cap",
+   "gameName": "Boss_BogMother__mushroom_cap__E4523A",
+   "triangles": 162,
+   "vertices": 91,
+   "size": [
+    9.441,
+    3.15,
+    7.152
+   ],
+   "pivot": [
+    0,
+    10.85,
+    1.222
+   ],
+   "parent": "head",
+   "colour": "#E4523A",
+   "glow": false,
+   "material": "SmoothPlastic"
+  },
+  {
+   "name": "cap_spot",
+   "gameName": "Boss_BogMother__cap_spot__FFF3DA",
+   "triangles": 144,
+   "vertices": 84,
+   "size": [
+    8.556,
+    1.976,
+    7.291
+   ],
+   "pivot": [
+    0,
+    10.85,
+    -2.046
+   ],
+   "parent": "mushroom_cap",
+   "colour": "#FFF3DA",
+   "glow": false,
+   "material": "SmoothPlastic"
+  },
+  {
+   "name": "cap_rim",
+   "gameName": "Boss_BogMother__cap_rim__D59C3B",
+   "triangles": 164,
+   "vertices": 111,
+   "size": [
+    10.511,
+    0.564,
+    8.099
+   ],
+   "pivot": [
+    0,
+    10.85,
+    -2.046
+   ],
+   "parent": "mushroom_cap",
+   "colour": "#D59C3B",
+   "glow": false,
+   "material": "SmoothPlastic"
+  },
+  {
+   "name": "cap_gill",
+   "gameName": "Boss_BogMother__cap_gill__E6CF9C",
+   "triangles": 42,
+   "vertices": 29,
+   "size": [
+    9.063,
+    0.489,
+    6.797
+   ],
+   "pivot": [
+    0,
+    10.85,
+    -2.046
+   ],
+   "parent": "mushroom_cap",
+   "colour": "#E6CF9C",
+   "glow": false,
+   "material": "SmoothPlastic"
+  },
+  {
+   "name": "weak_core_3",
+   "gameName": "Boss_BogMother__weak_core_3__7FE8FF",
+   "triangles": 40,
+   "vertices": 25,
+   "size": [
+    1.934,
+    0.94,
+    1.624
+   ],
+   "pivot": [
+    0,
+    10.784,
+    -2.285
+   ],
+   "parent": "head",
+   "colour": "#7FE8FF",
+   "glow": true,
+   "material": "Neon"
+  },
+  {
+   "name": "eye_ring_L",
+   "gameName": "Boss_BogMother__eye_ring_L__7FBD48",
+   "triangles": 60,
+   "vertices": 32,
+   "size": [
+    2.586,
+    2.137,
+    0.8
+   ],
+   "pivot": [
+    -1.82,
+    10.098,
+    -3.39
+   ],
+   "parent": "head",
+   "colour": "#7FBD48",
+   "glow": false,
+   "material": "SmoothPlastic"
+  },
+  {
+   "name": "eye_L",
+   "gameName": "Boss_BogMother__eye_L__FFF0A0",
+   "triangles": 48,
+   "vertices": 26,
+   "size": [
+    2.07,
+    1.815,
+    0.752
+   ],
+   "pivot": [
+    -1.905,
+    10.112,
+    -4.176
+   ],
+   "parent": "eye_ring_L",
+   "colour": "#FFF0A0",
+   "glow": true,
+   "material": "Neon"
+  },
+  {
+   "name": "eye_pupil_L",
+   "gameName": "Boss_BogMother__eye_pupil_L__1D2733",
+   "triangles": 40,
+   "vertices": 22,
+   "size": [
+    1.272,
+    1.118,
+    0.407
+   ],
+   "pivot": [
+    -1.889,
+    10.106,
+    -4.494
+   ],
+   "parent": "eye_L",
+   "colour": "#1D2733",
+   "glow": false,
+   "material": "SmoothPlastic"
+  },
+  {
+   "name": "eye_glint_L",
+   "gameName": "Boss_BogMother__eye_glint_L__FFFFFF",
+   "triangles": 20,
+   "vertices": 12,
+   "size": [
+    0.395,
+    0.362,
+    0.216
+   ],
+   "pivot": [
+    -1.741,
+    10.32,
+    -4.682
+   ],
+   "parent": "eye_pupil_L",
+   "colour": "#FFFFFF",
+   "glow": false,
+   "material": "SmoothPlastic"
+  },
+  {
+   "name": "ear_vent_L",
+   "gameName": "Boss_BogMother__ear_vent_L__D59C3B",
+   "triangles": 50,
+   "vertices": 31,
+   "size": [
+    0.848,
+    1.429,
+    1.39
+   ],
+   "pivot": [
+    -3.503,
+    9.045,
+    -1.95
+   ],
+   "parent": "head",
+   "colour": "#D59C3B",
+   "glow": false,
+   "material": "SmoothPlastic"
+  },
+  {
+   "name": "ear_slot_L",
+   "gameName": "Boss_BogMother__ear_slot_L__5A3A16",
+   "triangles": 24,
+   "vertices": 16,
+   "size": [
+    0.154,
+    0.523,
+    0.726
+   ],
+   "pivot": [
+    -3.845,
+    9.045,
+    -1.95
+   ],
+   "parent": "ear_vent_L",
+   "colour": "#5A3A16",
+   "glow": false,
+   "material": "SmoothPlastic"
+  },
+  {
+   "name": "eye_ring_R",
+   "gameName": "Boss_BogMother__eye_ring_R__7FBD48",
+   "triangles": 60,
+   "vertices": 32,
+   "size": [
+    2.586,
+    2.137,
+    0.8
+   ],
+   "pivot": [
+    1.82,
+    10.098,
+    -3.39
+   ],
+   "parent": "head",
+   "colour": "#7FBD48",
+   "glow": false,
+   "material": "SmoothPlastic"
+  },
+  {
+   "name": "eye_R",
+   "gameName": "Boss_BogMother__eye_R__FFF0A0",
+   "triangles": 48,
+   "vertices": 26,
+   "size": [
+    2.07,
+    1.815,
+    0.752
+   ],
+   "pivot": [
+    1.905,
+    10.112,
+    -4.176
+   ],
+   "parent": "eye_ring_R",
+   "colour": "#FFF0A0",
+   "glow": true,
+   "material": "Neon"
+  },
+  {
+   "name": "eye_pupil_R",
+   "gameName": "Boss_BogMother__eye_pupil_R__1D2733",
+   "triangles": 40,
+   "vertices": 22,
+   "size": [
+    1.272,
+    1.118,
+    0.407
+   ],
+   "pivot": [
+    1.889,
+    10.106,
+    -4.494
+   ],
+   "parent": "eye_R",
+   "colour": "#1D2733",
+   "glow": false,
+   "material": "SmoothPlastic"
+  },
+  {
+   "name": "eye_glint_R",
+   "gameName": "Boss_BogMother__eye_glint_R__FFFFFF",
+   "triangles": 20,
+   "vertices": 12,
+   "size": [
+    0.395,
+    0.362,
+    0.216
+   ],
+   "pivot": [
+    1.741,
+    10.32,
+    -4.682
+   ],
+   "parent": "eye_pupil_R",
+   "colour": "#FFFFFF",
+   "glow": false,
+   "material": "SmoothPlastic"
+  },
+  {
+   "name": "ear_vent_R",
+   "gameName": "Boss_BogMother__ear_vent_R__D59C3B",
+   "triangles": 50,
+   "vertices": 31,
+   "size": [
+    0.848,
+    1.429,
+    1.39
+   ],
+   "pivot": [
+    3.503,
+    9.045,
+    -1.95
+   ],
+   "parent": "head",
+   "colour": "#D59C3B",
+   "glow": false,
+   "material": "SmoothPlastic"
+  },
+  {
+   "name": "ear_slot_R",
+   "gameName": "Boss_BogMother__ear_slot_R__5A3A16",
+   "triangles": 24,
+   "vertices": 16,
+   "size": [
+    0.154,
+    0.523,
+    0.726
+   ],
+   "pivot": [
+    3.845,
+    9.045,
+    -1.95
+   ],
+   "parent": "ear_vent_R",
+   "colour": "#5A3A16",
+   "glow": false,
+   "material": "SmoothPlastic"
+  },
+  {
+   "name": "arm_L",
+   "gameName": "Boss_BogMother__arm_L__72AB45",
+   "triangles": 88,
+   "vertices": 52,
+   "size": [
+    3.092,
+    3.222,
+    2.351
+   ],
+   "pivot": [
+    -3.412,
+    5.848,
+    -1.329
+   ],
+   "parent": "body",
+   "colour": "#72AB45",
+   "glow": false,
+   "material": "SmoothPlastic"
+  },
+  {
+   "name": "forearm_L",
+   "gameName": "Boss_BogMother__forearm_L__6FA843",
+   "triangles": 70,
+   "vertices": 41,
+   "size": [
+    2.726,
+    2.898,
+    2.414
+   ],
+   "pivot": [
+    -4.664,
+    3.78,
+    -1.807
+   ],
+   "parent": "arm_L",
+   "colour": "#6FA843",
+   "glow": false,
+   "material": "SmoothPlastic"
+  },
+  {
+   "name": "hand_L",
+   "gameName": "Boss_BogMother__hand_L__77B048",
+   "triangles": 80,
+   "vertices": 42,
+   "size": [
+    3.299,
+    1.645,
+    2.817
+   ],
+   "pivot": [
+    -4.038,
+    1.57,
+    -2.524
+   ],
+   "parent": "forearm_L",
+   "colour": "#77B048",
+   "glow": false,
+   "material": "SmoothPlastic"
+  },
+  {
+   "name": "claw_L",
+   "gameName": "Boss_BogMother__claw_L__DCC88E",
+   "triangles": 72,
+   "vertices": 51,
+   "size": [
+    2.804,
+    0.752,
+    1.694
+   ],
+   "pivot": [
+    -3.81,
+    0.489,
+    -3.814
+   ],
+   "parent": "hand_L",
+   "colour": "#DCC88E",
+   "glow": false,
+   "material": "SmoothPlastic"
+  },
+  {
+   "name": "gear_decal_L",
+   "gameName": "Boss_BogMother__gear_decal_L__C08A2E",
+   "triangles": 45,
+   "vertices": 31,
+   "size": [
+    1.312,
+    1.029,
+    0.852
+   ],
+   "pivot": [
+    -4.322,
+    1.147,
+    -3.909
+   ],
+   "parent": "hand_L",
+   "colour": "#C08A2E",
+   "glow": false,
+   "material": "SmoothPlastic"
+  },
+  {
+   "name": "band_L",
+   "gameName": "Boss_BogMother__band_L__D59C3B",
+   "triangles": 80,
+   "vertices": 44,
+   "size": [
+    3.031,
+    1.144,
+    2.4
+   ],
+   "pivot": [
+    -4.664,
+    3.78,
+    -1.807
+   ],
+   "parent": "forearm_L",
+   "colour": "#D59C3B",
+   "glow": false,
+   "material": "SmoothPlastic"
+  },
+  {
+   "name": "orb_L",
+   "gameName": "Boss_BogMother__orb_L__7FE8FF",
+   "triangles": 64,
+   "vertices": 36,
+   "size": [
+    1.71,
+    2.856,
+    1.327
+   ],
+   "pivot": [
+    -4.757,
+    5.66,
+    -1.971
+   ],
+   "parent": "arm_L",
+   "colour": "#7FE8FF",
+   "glow": true,
+   "material": "Neon"
+  },
+  {
+   "name": "orb_ring_L",
+   "gameName": "Boss_BogMother__orb_ring_L__D59C3B",
+   "triangles": 48,
+   "vertices": 27,
+   "size": [
+    1.355,
+    1.693,
+    1.371
+   ],
+   "pivot": [
+    -4.846,
+    5.665,
+    -2.03
+   ],
+   "parent": "arm_L",
+   "colour": "#D59C3B",
+   "glow": false,
+   "material": "SmoothPlastic"
+  },
+  {
+   "name": "leg_L",
+   "gameName": "Boss_BogMother__leg_L__639A3C",
+   "triangles": 78,
+   "vertices": 43,
+   "size": [
+    3.545,
+    3.309,
+    2.503
+   ],
+   "pivot": [
+    -3.128,
+    3.216,
+    2.015
+   ],
+   "parent": "body",
+   "colour": "#639A3C",
+   "glow": false,
+   "material": "SmoothPlastic"
+  },
+  {
+   "name": "foot_L",
+   "gameName": "Boss_BogMother__foot_L__6FA843",
+   "triangles": 48,
+   "vertices": 26,
+   "size": [
+    2.616,
+    1.034,
+    2.962
+   ],
+   "pivot": [
+    -4.493,
+    0.818,
+    1.633
+   ],
+   "parent": "leg_L",
+   "colour": "#6FA843",
+   "glow": false,
+   "material": "SmoothPlastic"
+  },
+  {
+   "name": "hind_claw_L",
+   "gameName": "Boss_BogMother__hind_claw_L__DCC88E",
+   "triangles": 15,
+   "vertices": 18,
+   "size": [
+    1.982,
+    0.482,
+    0.811
+   ],
+   "pivot": [
+    -4.493,
+    0.244,
+    -0.23
+   ],
+   "parent": "foot_L",
+   "colour": "#DCC88E",
+   "glow": false,
+   "material": "SmoothPlastic"
+  },
+  {
+   "name": "arm_R",
+   "gameName": "Boss_BogMother__arm_R__72AB45",
+   "triangles": 88,
+   "vertices": 52,
+   "size": [
+    3.092,
+    3.222,
+    2.351
+   ],
+   "pivot": [
+    3.412,
+    5.848,
+    -1.329
+   ],
+   "parent": "body",
+   "colour": "#72AB45",
+   "glow": false,
+   "material": "SmoothPlastic"
+  },
+  {
+   "name": "forearm_R",
+   "gameName": "Boss_BogMother__forearm_R__6FA843",
+   "triangles": 70,
+   "vertices": 41,
+   "size": [
+    2.726,
+    2.898,
+    2.414
+   ],
+   "pivot": [
+    4.664,
+    3.78,
+    -1.807
+   ],
+   "parent": "arm_R",
+   "colour": "#6FA843",
+   "glow": false,
+   "material": "SmoothPlastic"
+  },
+  {
+   "name": "hand_R",
+   "gameName": "Boss_BogMother__hand_R__77B048",
+   "triangles": 80,
+   "vertices": 42,
+   "size": [
+    3.299,
+    1.645,
+    2.817
+   ],
+   "pivot": [
+    4.038,
+    1.57,
+    -2.524
+   ],
+   "parent": "forearm_R",
+   "colour": "#77B048",
+   "glow": false,
+   "material": "SmoothPlastic"
+  },
+  {
+   "name": "claw_R",
+   "gameName": "Boss_BogMother__claw_R__DCC88E",
+   "triangles": 72,
+   "vertices": 51,
+   "size": [
+    2.804,
+    0.752,
+    1.694
+   ],
+   "pivot": [
+    3.81,
+    0.489,
+    -3.814
+   ],
+   "parent": "hand_R",
+   "colour": "#DCC88E",
+   "glow": false,
+   "material": "SmoothPlastic"
+  },
+  {
+   "name": "gear_decal_R",
+   "gameName": "Boss_BogMother__gear_decal_R__C08A2E",
+   "triangles": 45,
+   "vertices": 31,
+   "size": [
+    1.312,
+    1.029,
+    0.852
+   ],
+   "pivot": [
+    4.322,
+    1.147,
+    -3.909
+   ],
+   "parent": "hand_R",
+   "colour": "#C08A2E",
+   "glow": false,
+   "material": "SmoothPlastic"
+  },
+  {
+   "name": "band_R",
+   "gameName": "Boss_BogMother__band_R__D59C3B",
+   "triangles": 80,
+   "vertices": 44,
+   "size": [
+    3.031,
+    1.144,
+    2.4
+   ],
+   "pivot": [
+    4.664,
+    3.78,
+    -1.807
+   ],
+   "parent": "forearm_R",
+   "colour": "#D59C3B",
+   "glow": false,
+   "material": "SmoothPlastic"
+  },
+  {
+   "name": "orb_R",
+   "gameName": "Boss_BogMother__orb_R__7FE8FF",
+   "triangles": 64,
+   "vertices": 36,
+   "size": [
+    1.71,
+    2.856,
+    1.327
+   ],
+   "pivot": [
+    4.757,
+    5.66,
+    -1.971
+   ],
+   "parent": "arm_R",
+   "colour": "#7FE8FF",
+   "glow": true,
+   "material": "Neon"
+  },
+  {
+   "name": "orb_ring_R",
+   "gameName": "Boss_BogMother__orb_ring_R__D59C3B",
+   "triangles": 48,
+   "vertices": 27,
+   "size": [
+    1.355,
+    1.693,
+    1.371
+   ],
+   "pivot": [
+    4.846,
+    5.665,
+    -2.03
+   ],
+   "parent": "arm_R",
+   "colour": "#D59C3B",
+   "glow": false,
+   "material": "SmoothPlastic"
+  },
+  {
+   "name": "leg_R",
+   "gameName": "Boss_BogMother__leg_R__639A3C",
+   "triangles": 78,
+   "vertices": 43,
+   "size": [
+    3.545,
+    3.309,
+    2.503
+   ],
+   "pivot": [
+    3.128,
+    3.216,
+    2.015
+   ],
+   "parent": "body",
+   "colour": "#639A3C",
+   "glow": false,
+   "material": "SmoothPlastic"
+  },
+  {
+   "name": "foot_R",
+   "gameName": "Boss_BogMother__foot_R__6FA843",
+   "triangles": 48,
+   "vertices": 26,
+   "size": [
+    2.616,
+    1.034,
+    2.962
+   ],
+   "pivot": [
+    4.493,
+    0.818,
+    1.633
+   ],
+   "parent": "leg_R",
+   "colour": "#6FA843",
+   "glow": false,
+   "material": "SmoothPlastic"
+  },
+  {
+   "name": "hind_claw_R",
+   "gameName": "Boss_BogMother__hind_claw_R__DCC88E",
+   "triangles": 15,
+   "vertices": 18,
+   "size": [
+    1.982,
+    0.482,
+    0.811
+   ],
+   "pivot": [
+    4.493,
+    0.244,
+    -0.23
+   ],
+   "parent": "foot_R",
+   "colour": "#DCC88E",
+   "glow": false,
+   "material": "SmoothPlastic"
+  }
+ ],
+ "joints": [
+  {
+   "name": "Root_to_body",
+   "type": "Motor6D",
+   "part0": "Root",
+   "part1": "body",
+   "C0": [
+    0,
+    2.934,
+    1.251
+   ],
+   "C1": [
+    0,
+    -1.88,
+    1.624
+   ]
+  },
+  {
+   "name": "body_to_belly_plate",
+   "type": "Motor6D",
+   "part0": "body",
+   "part1": "belly_plate",
+   "C0": [
+    0,
+    -0.329,
+    -1.816
+   ],
+   "C1": [
+    0,
+    0,
+    0.477
+   ]
+  },
+  {
+   "name": "belly_plate_to_chest_gear",
+   "type": "Motor6D",
+   "part0": "belly_plate",
+   "part1": "chest_gear",
+   "C0": [
+    0,
+    0.094,
+    -0.43
+   ],
+   "C1": [
+    0.01,
+    0.016,
+    0.215
+   ]
+  },
+  {
+   "name": "chest_gear_to_weak_core_1",
+   "type": "Motor6D",
+   "part0": "chest_gear",
+   "part1": "weak_core_1",
+   "C0": [
+    0.01,
+    0.016,
+    -0.119
+   ],
+   "C1": [
+    0,
+    0,
+    0.144
+   ]
+  },
+  {
+   "name": "belly_plate_to_rivet_band",
+   "type": "Motor6D",
+   "part0": "belly_plate",
+   "part1": "rivet_band",
+   "C0": [
+    0,
+    0,
+    0.477
+   ],
+   "C1": [
+    0.021,
+    0,
+    0.741
+   ]
+  },
+  {
+   "name": "body_to_rust_patch",
+   "type": "Motor6D",
+   "part0": "body",
+   "part1": "rust_patch",
+   "C0": [
+    1.877,
+    -1.551,
+    -2.341
+   ],
+   "C1": [
+    -0.008,
+    0,
+    0.154
+   ]
+  },
+  {
+   "name": "body_to_slime",
+   "type": "Motor6D",
+   "part0": "body",
+   "part1": "slime",
+   "C0": [
+    0,
+    1.269,
+    -2.389
+   ],
+   "C1": [
+    -0.08,
+    1.819,
+    0.148
+   ]
+  },
+  {
+   "name": "body_to_shell",
+   "type": "Motor6D",
+   "part0": "body",
+   "part1": "shell",
+   "C0": [
+    0,
+    -0.188,
+    0.287
+   ],
+   "C1": [
+    0,
+    -0.517,
+    -1.481
+   ]
+  },
+  {
+   "name": "shell_to_shell_plate",
+   "type": "Motor6D",
+   "part0": "shell",
+   "part1": "shell_plate",
+   "C0": [
+    0,
+    0,
+    0
+   ],
+   "C1": [
+    0,
+    -0.096,
+    -1.3
+   ]
+  },
+  {
+   "name": "shell_to_shell_rim",
+   "type": "Motor6D",
+   "part0": "shell",
+   "part1": "shell_rim",
+   "C0": [
+    0,
+    -0.517,
+    -1.481
+   ],
+   "C1": [
+    0,
+    -0.517,
+    -0.923
+   ]
+  },
+  {
+   "name": "shell_to_back_gear",
+   "type": "Motor6D",
+   "part0": "shell",
+   "part1": "back_gear",
+   "C0": [
+    0,
+    0.153,
+    3.342
+   ],
+   "C1": [
+    -0.01,
+    0.017,
+    -0.291
+   ]
+  },
+  {
+   "name": "back_gear_to_weak_core_2",
+   "type": "Motor6D",
+   "part0": "back_gear",
+   "part1": "weak_core_2",
+   "C0": [
+    -0.01,
+    0.017,
+    0.091
+   ],
+   "C1": [
+    0,
+    0,
+    -0.146
+   ]
+  },
+  {
+   "name": "shell_to_lily_pad",
+   "type": "Motor6D",
+   "part0": "shell",
+   "part1": "lily_pad",
+   "C0": [
+    0,
+    3.006,
+    1.755
+   ],
+   "C1": [
+    0,
+    0.068,
+    0.311
+   ]
+  },
+  {
+   "name": "shell_to_blossom",
+   "type": "Motor6D",
+   "part0": "shell",
+   "part1": "blossom",
+   "C0": [
+    0,
+    0,
+    0
+   ],
+   "C1": [
+    0,
+    -1.228,
+    0.176
+   ]
+  },
+  {
+   "name": "blossom_to_blossom_center",
+   "type": "Motor6D",
+   "part0": "blossom",
+   "part1": "blossom_center",
+   "C0": [
+    0,
+    -1.228,
+    0.176
+   ],
+   "C1": [
+    0,
+    -1.164,
+    0.233
+   ]
+  },
+  {
+   "name": "shell_to_tail",
+   "type": "Motor6D",
+   "part0": "shell",
+   "part1": "tail",
+   "C0": [
+    0,
+    -1.88,
+    2.532
+   ],
+   "C1": [
+    0,
+    0.429,
+    -0.735
+   ]
+  },
+  {
+   "name": "shell_to_side_gear_L",
+   "type": "Motor6D",
+   "part0": "shell",
+   "part1": "side_gear_L",
+   "C0": [
+    -4.873,
+    1.262,
+    -0.489
+   ],
+   "C1": [
+    0.002,
+    -0.014,
+    0.002
+   ]
+  },
+  {
+   "name": "shell_to_froglet_L",
+   "type": "Motor6D",
+   "part0": "shell",
+   "part1": "froglet_L",
+   "C0": [
+    -4.72,
+    2.821,
+    -1.386
+   ],
+   "C1": [
+    0,
+    -1.065,
+    0.108
+   ]
+  },
+  {
+   "name": "froglet_L_to_froglet_eye_L",
+   "type": "Motor6D",
+   "part0": "froglet_L",
+   "part1": "froglet_eye_L",
+   "C0": [
+    0,
+    1.051,
+    -0.58
+   ],
+   "C1": [
+    0,
+    -0.002,
+    0.035
+   ]
+  },
+  {
+   "name": "froglet_eye_L_to_froglet_pupil_L",
+   "type": "Motor6D",
+   "part0": "froglet_eye_L",
+   "part1": "froglet_pupil_L",
+   "C0": [
+    0,
+    -0.002,
+    -0.175
+   ],
+   "C1": [
+    -0.022,
+    -0.002,
+    0.028
+   ]
+  },
+  {
+   "name": "shell_to_side_gear_R",
+   "type": "Motor6D",
+   "part0": "shell",
+   "part1": "side_gear_R",
+   "C0": [
+    4.873,
+    1.262,
+    -0.489
+   ],
+   "C1": [
+    -0.002,
+    -0.014,
+    0.002
+   ]
+  },
+  {
+   "name": "shell_to_froglet_R",
+   "type": "Motor6D",
+   "part0": "shell",
+   "part1": "froglet_R",
+   "C0": [
+    4.72,
+    2.821,
+    -1.386
+   ],
+   "C1": [
+    0,
+    -1.065,
+    0.108
+   ]
+  },
+  {
+   "name": "froglet_R_to_froglet_eye_R",
+   "type": "Motor6D",
+   "part0": "froglet_R",
+   "part1": "froglet_eye_R",
+   "C0": [
+    0,
+    1.051,
+    -0.58
+   ],
+   "C1": [
+    0,
+    -0.002,
+    0.035
+   ]
+  },
+  {
+   "name": "froglet_eye_R_to_froglet_pupil_R",
+   "type": "Motor6D",
+   "part0": "froglet_eye_R",
+   "part1": "froglet_pupil_R",
+   "C0": [
+    0,
+    -0.002,
+    -0.175
+   ],
+   "C1": [
+    0.022,
+    -0.002,
+    0.028
+   ]
+  },
+  {
+   "name": "body_to_head",
+   "type": "Motor6D",
+   "part0": "body",
+   "part1": "head",
+   "C0": [
+    0,
+    2.539,
+    -0.764
+   ],
+   "C1": [
+    0,
+    -2.267,
+    0.908
+   ]
+  },
+  {
+   "name": "head_to_jaw",
+   "type": "Motor6D",
+   "part0": "head",
+   "part1": "jaw",
+   "C0": [
+    0,
+    -1.75,
+    2.054
+   ],
+   "C1": [
+    0,
+    0.635,
+    2.246
+   ]
+  },
+  {
+   "name": "jaw_to_tongue",
+   "type": "Motor6D",
+   "part0": "jaw",
+   "part1": "tongue",
+   "C0": [
+    0,
+    0.541,
+    -1.959
+   ],
+   "C1": [
+    0,
+    -0.018,
+    0.253
+   ]
+  },
+  {
+   "name": "jaw_to_drool",
+   "type": "Motor6D",
+   "part0": "jaw",
+   "part1": "drool",
+   "C0": [
+    1.422,
+    0.729,
+    -2.15
+   ],
+   "C1": [
+    1.729,
+    0.259,
+    -0.255
+   ]
+  },
+  {
+   "name": "head_to_mouth_inner",
+   "type": "Motor6D",
+   "part0": "head",
+   "part1": "mouth_inner",
+   "C0": [
+    0,
+    -0.903,
+    -2.054
+   ],
+   "C1": [
+    0.001,
+    0.388,
+    0.012
+   ]
+  },
+  {
+   "name": "head_to_nostril",
+   "type": "Motor6D",
+   "part0": "head",
+   "part1": "nostril",
+   "C0": [
+    0,
+    -0.433,
+    -2.437
+   ],
+   "C1": [
+    0.015,
+    0,
+    0.054
+   ]
+  },
+  {
+   "name": "head_to_mushroom_cap",
+   "type": "Motor6D",
+   "part0": "head",
+   "part1": "mushroom_cap",
+   "C0": [
+    0,
+    1.231,
+    3.268
+   ],
+   "C1": [
+    0,
+    -1.575,
+    3.268
+   ]
+  },
+  {
+   "name": "mushroom_cap_to_cap_spot",
+   "type": "Motor6D",
+   "part0": "mushroom_cap",
+   "part1": "cap_spot",
+   "C0": [
+    0,
+    -1.575,
+    0
+   ],
+   "C1": [
+    -0.039,
+    -1.32,
+    0.121
+   ]
+  },
+  {
+   "name": "mushroom_cap_to_cap_rim",
+   "type": "Motor6D",
+   "part0": "mushroom_cap",
+   "part1": "cap_rim",
+   "C0": [
+    0,
+    -1.575,
+    0
+   ],
+   "C1": [
+    0.001,
+    0,
+    -0.096
+   ]
+  },
+  {
+   "name": "mushroom_cap_to_cap_gill",
+   "type": "Motor6D",
+   "part0": "mushroom_cap",
+   "part1": "cap_gill",
+   "C0": [
+    0,
+    -1.575,
+    0
+   ],
+   "C1": [
+    0,
+    0.226,
+    0
+   ]
+  },
+  {
+   "name": "head_to_weak_core_3",
+   "type": "Motor6D",
+   "part0": "head",
+   "part1": "weak_core_3",
+   "C0": [
+    0,
+    1.165,
+    -0.239
+   ],
+   "C1": [
+    0,
+    -0.348,
+    0
+   ]
+  },
+  {
+   "name": "head_to_eye_ring_L",
+   "type": "Motor6D",
+   "part0": "head",
+   "part1": "eye_ring_L",
+   "C0": [
+    -1.82,
+    0.479,
+    -1.344
+   ],
+   "C1": [
+    0,
+    0,
+    0.318
+   ]
+  },
+  {
+   "name": "eye_ring_L_to_eye_L",
+   "type": "Motor6D",
+   "part0": "eye_ring_L",
+   "part1": "eye_L",
+   "C0": [
+    -0.085,
+    0.014,
+    -0.468
+   ],
+   "C1": [
+    -0.035,
+    0.007,
+    0.017
+   ]
+  },
+  {
+   "name": "eye_L_to_eye_pupil_L",
+   "type": "Motor6D",
+   "part0": "eye_L",
+   "part1": "eye_pupil_L",
+   "C0": [
+    -0.02,
+    0.001,
+    -0.302
+   ],
+   "C1": [
+    -0.021,
+    0.004,
+    0.007
+   ]
+  },
+  {
+   "name": "eye_pupil_L_to_eye_glint_L",
+   "type": "Motor6D",
+   "part0": "eye_pupil_L",
+   "part1": "eye_glint_L",
+   "C0": [
+    0.127,
+    0.218,
+    -0.18
+   ],
+   "C1": [
+    -0.024,
+    0.003,
+    0.008
+   ]
+  },
+  {
+   "name": "head_to_ear_vent_L",
+   "type": "Motor6D",
+   "part0": "head",
+   "part1": "ear_vent_L",
+   "C0": [
+    -3.503,
+    -0.574,
+    0.096
+   ],
+   "C1": [
+    -0.008,
+    0,
+    0.011
+   ]
+  },
+  {
+   "name": "ear_vent_L_to_ear_slot_L",
+   "type": "Motor6D",
+   "part0": "ear_vent_L",
+   "part1": "ear_slot_L",
+   "C0": [
+    -0.349,
+    0,
+    0.011
+   ],
+   "C1": [
+    0.105,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "head_to_eye_ring_R",
+   "type": "Motor6D",
+   "part0": "head",
+   "part1": "eye_ring_R",
+   "C0": [
+    1.82,
+    0.479,
+    -1.344
+   ],
+   "C1": [
+    0,
+    0,
+    0.318
+   ]
+  },
+  {
+   "name": "eye_ring_R_to_eye_R",
+   "type": "Motor6D",
+   "part0": "eye_ring_R",
+   "part1": "eye_R",
+   "C0": [
+    0.085,
+    0.014,
+    -0.468
+   ],
+   "C1": [
+    0.035,
+    0.007,
+    0.017
+   ]
+  },
+  {
+   "name": "eye_R_to_eye_pupil_R",
+   "type": "Motor6D",
+   "part0": "eye_R",
+   "part1": "eye_pupil_R",
+   "C0": [
+    0.02,
+    0.001,
+    -0.302
+   ],
+   "C1": [
+    0.021,
+    0.004,
+    0.007
+   ]
+  },
+  {
+   "name": "eye_pupil_R_to_eye_glint_R",
+   "type": "Motor6D",
+   "part0": "eye_pupil_R",
+   "part1": "eye_glint_R",
+   "C0": [
+    -0.127,
+    0.218,
+    -0.18
+   ],
+   "C1": [
+    0.024,
+    0.003,
+    0.008
+   ]
+  },
+  {
+   "name": "head_to_ear_vent_R",
+   "type": "Motor6D",
+   "part0": "head",
+   "part1": "ear_vent_R",
+   "C0": [
+    3.503,
+    -0.574,
+    0.096
+   ],
+   "C1": [
+    0.008,
+    0,
+    0.011
+   ]
+  },
+  {
+   "name": "ear_vent_R_to_ear_slot_R",
+   "type": "Motor6D",
+   "part0": "ear_vent_R",
+   "part1": "ear_slot_R",
+   "C0": [
+    0.349,
+    0,
+    0.011
+   ],
+   "C1": [
+    -0.105,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "body_to_arm_L",
+   "type": "Motor6D",
+   "part0": "body",
+   "part1": "arm_L",
+   "C0": [
+    -3.412,
+    1.034,
+    -0.956
+   ],
+   "C1": [
+    0.703,
+    0.718,
+    0.133
+   ]
+  },
+  {
+   "name": "arm_L_to_forearm_L",
+   "type": "Motor6D",
+   "part0": "arm_L",
+   "part1": "forearm_L",
+   "C0": [
+    -0.548,
+    -1.351,
+    -0.345
+   ],
+   "C1": [
+    -0.475,
+    1.179,
+    0.485
+   ]
+  },
+  {
+   "name": "forearm_L_to_hand_L",
+   "type": "Motor6D",
+   "part0": "forearm_L",
+   "part1": "hand_L",
+   "C0": [
+    0.151,
+    -1.031,
+    -0.232
+   ],
+   "C1": [
+    -0.227,
+    0.71,
+    0.43
+   ]
+  },
+  {
+   "name": "hand_L_to_claw_L",
+   "type": "Motor6D",
+   "part0": "hand_L",
+   "part1": "claw_L",
+   "C0": [
+    0,
+    -0.371,
+    -0.86
+   ],
+   "C1": [
+    0.058,
+    0.113,
+    0.414
+   ]
+  },
+  {
+   "name": "hand_L_to_gear_decal_L",
+   "type": "Motor6D",
+   "part0": "hand_L",
+   "part1": "gear_decal_L",
+   "C0": [
+    -0.512,
+    0.287,
+    -0.956
+   ],
+   "C1": [
+    -0.016,
+    -0.01,
+    0.103
+   ]
+  },
+  {
+   "name": "forearm_L_to_band_L",
+   "type": "Motor6D",
+   "part0": "forearm_L",
+   "part1": "band_L",
+   "C0": [
+    -0.475,
+    1.179,
+    0.485
+   ],
+   "C1": [
+    -0.584,
+    1.964,
+    0.667
+   ]
+  },
+  {
+   "name": "arm_L_to_orb_L",
+   "type": "Motor6D",
+   "part0": "arm_L",
+   "part1": "orb_L",
+   "C0": [
+    -0.642,
+    0.53,
+    -0.509
+   ],
+   "C1": [
+    0.352,
+    0.869,
+    0.162
+   ]
+  },
+  {
+   "name": "arm_L_to_orb_ring_L",
+   "type": "Motor6D",
+   "part0": "arm_L",
+   "part1": "orb_ring_L",
+   "C0": [
+    -0.73,
+    0.535,
+    -0.568
+   ],
+   "C1": [
+    -0.015,
+    -0.003,
+    0.019
+   ]
+  },
+  {
+   "name": "body_to_leg_L",
+   "type": "Motor6D",
+   "part0": "body",
+   "part1": "leg_L",
+   "C0": [
+    -3.128,
+    -1.598,
+    2.389
+   ],
+   "C1": [
+    0.81,
+    0.82,
+    0.201
+   ]
+  },
+  {
+   "name": "leg_L_to_foot_L",
+   "type": "Motor6D",
+   "part0": "leg_L",
+   "part1": "foot_L",
+   "C0": [
+    -0.555,
+    -1.578,
+    -0.181
+   ],
+   "C1": [
+    0,
+    0.301,
+    0.621
+   ]
+  },
+  {
+   "name": "foot_L_to_hind_claw_L",
+   "type": "Motor6D",
+   "part0": "foot_L",
+   "part1": "hind_claw_L",
+   "C0": [
+    0,
+    -0.273,
+    -1.242
+   ],
+   "C1": [
+    -0.023,
+    0,
+    0.264
+   ]
+  },
+  {
+   "name": "body_to_arm_R",
+   "type": "Motor6D",
+   "part0": "body",
+   "part1": "arm_R",
+   "C0": [
+    3.412,
+    1.034,
+    -0.956
+   ],
+   "C1": [
+    -0.703,
+    0.718,
+    0.133
+   ]
+  },
+  {
+   "name": "arm_R_to_forearm_R",
+   "type": "Motor6D",
+   "part0": "arm_R",
+   "part1": "forearm_R",
+   "C0": [
+    0.548,
+    -1.351,
+    -0.345
+   ],
+   "C1": [
+    0.475,
+    1.179,
+    0.485
+   ]
+  },
+  {
+   "name": "forearm_R_to_hand_R",
+   "type": "Motor6D",
+   "part0": "forearm_R",
+   "part1": "hand_R",
+   "C0": [
+    -0.151,
+    -1.031,
+    -0.232
+   ],
+   "C1": [
+    0.227,
+    0.71,
+    0.43
+   ]
+  },
+  {
+   "name": "hand_R_to_claw_R",
+   "type": "Motor6D",
+   "part0": "hand_R",
+   "part1": "claw_R",
+   "C0": [
+    0,
+    -0.371,
+    -0.86
+   ],
+   "C1": [
+    -0.058,
+    0.113,
+    0.414
+   ]
+  },
+  {
+   "name": "hand_R_to_gear_decal_R",
+   "type": "Motor6D",
+   "part0": "hand_R",
+   "part1": "gear_decal_R",
+   "C0": [
+    0.512,
+    0.287,
+    -0.956
+   ],
+   "C1": [
+    0.016,
+    -0.01,
+    0.103
+   ]
+  },
+  {
+   "name": "forearm_R_to_band_R",
+   "type": "Motor6D",
+   "part0": "forearm_R",
+   "part1": "band_R",
+   "C0": [
+    0.475,
+    1.179,
+    0.485
+   ],
+   "C1": [
+    0.584,
+    1.964,
+    0.667
+   ]
+  },
+  {
+   "name": "arm_R_to_orb_R",
+   "type": "Motor6D",
+   "part0": "arm_R",
+   "part1": "orb_R",
+   "C0": [
+    0.642,
+    0.53,
+    -0.509
+   ],
+   "C1": [
+    -0.352,
+    0.869,
+    0.162
+   ]
+  },
+  {
+   "name": "arm_R_to_orb_ring_R",
+   "type": "Motor6D",
+   "part0": "arm_R",
+   "part1": "orb_ring_R",
+   "C0": [
+    0.73,
+    0.535,
+    -0.568
+   ],
+   "C1": [
+    0.015,
+    -0.003,
+    0.019
+   ]
+  },
+  {
+   "name": "body_to_leg_R",
+   "type": "Motor6D",
+   "part0": "body",
+   "part1": "leg_R",
+   "C0": [
+    3.128,
+    -1.598,
+    2.389
+   ],
+   "C1": [
+    -0.81,
+    0.82,
+    0.201
+   ]
+  },
+  {
+   "name": "leg_R_to_foot_R",
+   "type": "Motor6D",
+   "part0": "leg_R",
+   "part1": "foot_R",
+   "C0": [
+    0.555,
+    -1.578,
+    -0.181
+   ],
+   "C1": [
+    0,
+    0.301,
+    0.621
+   ]
+  },
+  {
+   "name": "foot_R_to_hind_claw_R",
+   "type": "Motor6D",
+   "part0": "foot_R",
+   "part1": "hind_claw_R",
+   "C0": [
+    0,
+    -0.273,
+    -1.242
+   ],
+   "C1": [
+    0.023,
+    0,
+    0.264
+   ]
+  }
+ ],
+ "animations": [
+  {
+   "state": "idle",
+   "duration_s": 6.4,
+   "loop": true,
+   "windup_s": 0,
+   "action_s": 6.4,
+   "recovery_s": 0,
+   "moving_parts": [
+    "body",
+    "weak_core_1",
+    "weak_core_2",
+    "tail",
+    "froglet_L",
+    "froglet_R",
+    "head",
+    "mouth_inner",
+    "mushroom_cap",
+    "weak_core_3",
+    "eye_L",
+    "eye_pupil_L",
+    "eye_R",
+    "eye_pupil_R",
+    "arm_L",
+    "leg_L",
+    "arm_R",
+    "leg_R"
+   ]
+  },
+  {
+   "state": "walk",
+   "duration_s": 1.6,
+   "loop": true,
+   "windup_s": 0,
+   "action_s": 1.6,
+   "recovery_s": 0,
+   "ground_speed_studs_per_s": 3,
+   "moving_parts": [
+    "body",
+    "weak_core_1",
+    "weak_core_2",
+    "tail",
+    "froglet_L",
+    "froglet_R",
+    "head",
+    "mouth_inner",
+    "mushroom_cap",
+    "weak_core_3",
+    "arm_L",
+    "forearm_L",
+    "hand_L",
+    "leg_L",
+    "foot_L",
+    "arm_R",
+    "forearm_R",
+    "hand_R",
+    "leg_R",
+    "foot_R"
+   ]
+  },
+  {
+   "state": "alert",
+   "duration_s": 1.9,
+   "loop": false,
+   "windup_s": 0.25,
+   "action_s": 0.55,
+   "recovery_s": 1.1,
+   "moving_parts": [
+    "body",
+    "weak_core_1",
+    "weak_core_2",
+    "tail",
+    "froglet_L",
+    "froglet_R",
+    "head",
+    "jaw",
+    "mouth_inner",
+    "mushroom_cap",
+    "weak_core_3",
+    "eye_ring_L",
+    "eye_L",
+    "eye_ring_R",
+    "eye_R",
+    "eye_pupil_R",
+    "arm_L",
+    "leg_L",
+    "arm_R",
+    "leg_R"
+   ]
+  },
+  {
+   "state": "attack",
+   "duration_s": 2.77,
+   "loop": false,
+   "windup_s": 1.35,
+   "action_s": 0.45,
+   "recovery_s": 0.95,
+   "moving_parts": [
+    "body",
+    "weak_core_1",
+    "weak_core_2",
+    "tail",
+    "froglet_L",
+    "froglet_R",
+    "head",
+    "jaw",
+    "mouth_inner",
+    "mushroom_cap",
+    "weak_core_3",
+    "eye_ring_L",
+    "eye_L",
+    "eye_pupil_L",
+    "eye_ring_R",
+    "eye_R",
+    "eye_pupil_R",
+    "arm_L",
+    "forearm_L",
+    "hand_L",
+    "leg_L",
+    "arm_R",
+    "forearm_R",
+    "hand_R",
+    "leg_R"
+   ]
+  },
+  {
+   "state": "attack2",
+   "duration_s": 2.4,
+   "loop": false,
+   "windup_s": 1.15,
+   "action_s": 0.5,
+   "recovery_s": 0.75,
+   "moving_parts": [
+    "body",
+    "weak_core_1",
+    "weak_core_2",
+    "tail",
+    "froglet_L",
+    "froglet_R",
+    "head",
+    "jaw",
+    "mouth_inner",
+    "mushroom_cap",
+    "weak_core_3",
+    "eye_ring_L",
+    "eye_L",
+    "eye_pupil_L",
+    "eye_ring_R",
+    "eye_R",
+    "eye_pupil_R",
+    "arm_L",
+    "hand_L",
+    "leg_L",
+    "arm_R",
+    "hand_R",
+    "leg_R"
+   ]
+  },
+  {
+   "state": "hit",
+   "duration_s": 0.9,
+   "loop": false,
+   "windup_s": 0,
+   "action_s": 0.25,
+   "recovery_s": 0.65,
+   "moving_parts": [
+    "body",
+    "weak_core_1",
+    "weak_core_2",
+    "tail",
+    "froglet_L",
+    "froglet_R",
+    "head",
+    "jaw",
+    "mouth_inner",
+    "mushroom_cap",
+    "weak_core_3",
+    "eye_ring_L",
+    "eye_L",
+    "eye_ring_R",
+    "eye_R",
+    "arm_L",
+    "hand_L",
+    "leg_L",
+    "arm_R",
+    "hand_R",
+    "leg_R"
+   ]
+  },
+  {
+   "state": "stunned",
+   "duration_s": 2.8,
+   "loop": false,
+   "windup_s": 0.25,
+   "action_s": 2.1,
+   "recovery_s": 0.45,
+   "moving_parts": [
+    "body",
+    "weak_core_1",
+    "weak_core_2",
+    "tail",
+    "froglet_L",
+    "froglet_R",
+    "head",
+    "jaw",
+    "mouth_inner",
+    "mushroom_cap",
+    "weak_core_3",
+    "eye_ring_L",
+    "eye_L",
+    "eye_pupil_L",
+    "eye_ring_R",
+    "eye_R",
+    "eye_pupil_R",
+    "arm_L",
+    "hand_L",
+    "leg_L",
+    "arm_R",
+    "hand_R",
+    "leg_R"
+   ]
+  },
+  {
+   "state": "death",
+   "duration_s": 3.9,
+   "loop": false,
+   "windup_s": 1.3,
+   "action_s": 1.6,
+   "recovery_s": 1,
+   "moving_parts": [
+    "body",
+    "weak_core_1",
+    "weak_core_2",
+    "tail",
+    "froglet_L",
+    "froglet_R",
+    "head",
+    "jaw",
+    "mouth_inner",
+    "mushroom_cap",
+    "weak_core_3",
+    "eye_ring_L",
+    "eye_L",
+    "eye_pupil_L",
+    "eye_ring_R",
+    "eye_R",
+    "eye_pupil_R",
+    "arm_L",
+    "hand_L",
+    "leg_L",
+    "arm_R",
+    "hand_R",
+    "leg_R"
+   ]
+  },
+  {
+   "state": "respawn",
+   "duration_s": 1.3,
+   "loop": false,
+   "windup_s": 0,
+   "action_s": 0.55,
+   "recovery_s": 0.75,
+   "moving_parts": [
+    "body",
+    "weak_core_1",
+    "weak_core_2",
+    "tail",
+    "froglet_L",
+    "froglet_R",
+    "head",
+    "jaw",
+    "mouth_inner",
+    "mushroom_cap",
+    "weak_core_3",
+    "eye_ring_L",
+    "eye_L",
+    "eye_pupil_L",
+    "eye_ring_R",
+    "eye_R",
+    "arm_L",
+    "hand_L",
+    "leg_L",
+    "arm_R",
+    "hand_R",
+    "leg_R"
+   ]
+  },
+  {
+   "state": "victory",
+   "duration_s": 2.5,
+   "loop": false,
+   "windup_s": 0.2,
+   "action_s": 1.8,
+   "recovery_s": 0.5,
+   "moving_parts": [
+    "body",
+    "weak_core_1",
+    "weak_core_2",
+    "tail",
+    "froglet_L",
+    "froglet_R",
+    "head",
+    "jaw",
+    "mouth_inner",
+    "mushroom_cap",
+    "weak_core_3",
+    "eye_ring_L",
+    "eye_L",
+    "eye_pupil_L",
+    "eye_ring_R",
+    "eye_R",
+    "eye_pupil_R",
+    "arm_L",
+    "hand_L",
+    "leg_L",
+    "arm_R",
+    "hand_R",
+    "leg_R"
+   ]
+  },
+  {
+   "state": "taunt",
+   "duration_s": 2.6,
+   "loop": false,
+   "windup_s": 0.4,
+   "action_s": 1.6,
+   "recovery_s": 0.6,
+   "moving_parts": [
+    "body",
+    "weak_core_1",
+    "weak_core_2",
+    "tail",
+    "froglet_L",
+    "froglet_R",
+    "head",
+    "jaw",
+    "mouth_inner",
+    "mushroom_cap",
+    "weak_core_3",
+    "eye_L",
+    "eye_pupil_L",
+    "eye_pupil_R",
+    "arm_L",
+    "forearm_L",
+    "hand_L",
+    "leg_L",
+    "arm_R",
+    "forearm_R",
+    "hand_R",
+    "leg_R"
+   ]
+  },
+  {
+   "state": "entrance",
+   "duration_s": 3.4,
+   "loop": false,
+   "windup_s": 0.9,
+   "action_s": 1.5,
+   "recovery_s": 1,
+   "moving_parts": [
+    "body",
+    "weak_core_1",
+    "weak_core_2",
+    "tail",
+    "froglet_L",
+    "froglet_R",
+    "head",
+    "jaw",
+    "mouth_inner",
+    "mushroom_cap",
+    "weak_core_3",
+    "eye_ring_L",
+    "eye_L",
+    "eye_pupil_L",
+    "eye_ring_R",
+    "eye_R",
+    "eye_pupil_R",
+    "arm_L",
+    "hand_L",
+    "leg_L",
+    "arm_R",
+    "hand_R",
+    "leg_R"
+   ]
+  },
+  {
+   "state": "phase2",
+   "duration_s": 2.4,
+   "loop": false,
+   "windup_s": 0.8,
+   "action_s": 1,
+   "recovery_s": 0.6,
+   "moving_parts": [
+    "body",
+    "weak_core_1",
+    "weak_core_2",
+    "tail",
+    "froglet_L",
+    "froglet_R",
+    "head",
+    "jaw",
+    "mouth_inner",
+    "mushroom_cap",
+    "weak_core_3",
+    "eye_pupil_L",
+    "eye_pupil_R",
+    "arm_L",
+    "hand_L",
+    "leg_L",
+    "arm_R",
+    "hand_R",
+    "leg_R"
+   ]
+  },
+  {
+   "state": "phase3",
+   "duration_s": 3,
+   "loop": false,
+   "windup_s": 1,
+   "action_s": 1.3,
+   "recovery_s": 0.7,
+   "moving_parts": [
+    "body",
+    "weak_core_1",
+    "weak_core_2",
+    "blossom",
+    "tail",
+    "froglet_L",
+    "froglet_R",
+    "head",
+    "jaw",
+    "mouth_inner",
+    "mushroom_cap",
+    "weak_core_3",
+    "eye_pupil_L",
+    "eye_pupil_R",
+    "arm_L",
+    "hand_L",
+    "leg_L",
+    "arm_R",
+    "hand_R",
+    "leg_R"
+   ]
+  },
+  {
+   "state": "enrage",
+   "duration_s": 2.6,
+   "loop": false,
+   "windup_s": 0.6,
+   "action_s": 1.5,
+   "recovery_s": 0.5,
+   "moving_parts": [
+    "body",
+    "weak_core_1",
+    "weak_core_2",
+    "tail",
+    "froglet_L",
+    "froglet_R",
+    "head",
+    "jaw",
+    "mouth_inner",
+    "mushroom_cap",
+    "weak_core_3",
+    "eye_ring_L",
+    "eye_L",
+    "eye_pupil_L",
+    "eye_ring_R",
+    "eye_R",
+    "eye_pupil_R",
+    "arm_L",
+    "forearm_L",
+    "hand_L",
+    "leg_L",
+    "arm_R",
+    "forearm_R",
+    "hand_R",
+    "leg_R"
+   ]
+  }
+ ]
+}

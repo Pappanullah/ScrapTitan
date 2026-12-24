@@ -75,7 +75,7 @@ Stand je Modell: offen, geliefert (GLB da), geprueft (Skript gruen), in Studio, 
 | Titan17_WolkenKite | TITAN | 10_Titanen | offen | | | | | | | |
 | Titan18_AnkerRiese | TITAN | 10_Titanen | offen | | | | | | | |
 | Titan19_Uhrturm | TITAN | 10_Titanen | offen | | | | | | | |
-| Titan20_MegaKoloss | TITAN | 10_Titanen | offen | | | | | | | |
+| Titan20_MegaKoloss | TITAN | 10_Titanen | geprueft | 7860 | 88 | 21 | v1 | 2026-12-24 | C |  |
 | Flitz | COMPANION | 11_Begleiter | offen | | | | | | | |
 | Goldi | COMPANION | 11_Begleiter | offen | | | | | | | |
 | Herzi | COMPANION | 11_Begleiter | offen | | | | | | | |

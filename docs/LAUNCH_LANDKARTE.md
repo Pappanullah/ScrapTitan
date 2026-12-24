@@ -11,7 +11,7 @@ Quelle: Inventar eines Unteragenten (13 von 13 Zitat-Stichproben und 4 Gegenzaeh
 | Tag-1/Tag-7-Wiederkehr | gelb | D | Daily mit Serie, PlaytimeGift da; kein Offline-Verdienst (Entscheid 21.12.); Wirkung unbekannt | Analytics-Funnel auswerten, sobald Spieler da sind |
 | Gegner, Bosse, Titanen (Spielregeln) | gruen-gelb | B | 40 Gegner mit Auftakt, 12 Bosse mit Phasen, 5 Titan-Klassen: Regeln da, Balance unbewiesen | Gegner-Zoo-Szene (Randidee 101) plus Schadenssimulation |
 | Modelle (3D) | rot | B fuer 2 von 80 | 2 von 80 Claude-Design-Modellen im Spiel (LavaSlug, SnowGolem), Rest alte Bloecke | Wellen 1 bis 3 (Warteschlange a) |
-| Animationen | gelb-rot | B (PC, idle und Angriff) | Abspieler gebaut, aber aus; Gehen, Treffer, Tod ungesehen; PC ca. 8 FPS Kosten bei 20 Gegnern, Handy unbekannt | AP-1 Resttests, Handy-Messung, dann Schalter an |
+| Animationen | gelb-rot | B (PC, idle und Angriff) | Abspieler gebaut, aber aus; Gehen, Treffer, Tod, Angriff gemessen (B, PC); PC ca. 8 FPS Kosten bei 20 Gegnern, Handy unbekannt | AP-1 Resttests, Handy-Messung, dann Schalter an |
 | Welt und Zonen | gelb | D | 10 Zonen definiert; Himmel je Insel (M-0693), Hafen-Gegner ohne Config (M-0699) offen | AP-3 |
 | UI fuer Kinder | gelb | B (PC) | Handy-Layout nur in Simulation geprueft; Glyphverbot erzwungen (Test 14) | Handy-Foto je Fenster, Device-Simulator-Skill |
 | Audio | gelb | D | 19 Sound-Keys, 3 Musikstuecke; Mischung und Lautstaerke ungehoert | Hoertest (nur Du), Warteschlange 11 |
@@ -55,7 +55,7 @@ Durchsatz (`python3 -X utf8 tools/durchsatz.py`): erledigt mit Stufe B/A je akti
 ## Arbeitspakete (AP), auf die oben verwiesen wird
 | AP | Inhalt | Abnahme |
 |---|---|---|
-| AP-1 | Animations-Abspieler (**gebaut am 24.12., Schalter aus**): Motor6D-Kette statt WeldConstraint, Client-Controller, Server-Attribut AnimAtk, hinter FeatureFlags.ENEMY_ANIMATIONS; offen: walk/hit/death sehen, Handy messen | Messwerte Schlagmoment gegen windup, Bildrate 20 Gegner |
+| AP-1 | Animations-Abspieler (**gebaut am 24.12., Schalter aus**): Motor6D-Kette statt WeldConstraint, Client-Controller, Server-Attribut AnimAtk, hinter FeatureFlags.ENEMY_ANIMATIONS; offen: Handy messen, Abtastrate fuer schnelle Stellen | Messwerte Schlagmoment gegen windup, Bildrate 20 Gegner |
 | AP-2 | Einstellung "Wenig Effekte" mit Knopf (LowVfxMode setzen und speichern ohne neues Speicherfeld) | Schalter im Spiel sichtbar, Foto, Smoketest |
 | AP-3 | Himmel je Insel, Hafen-Gegner mit Config, Titan-Zuordnung (M-0693, M-0698, M-0699) | je Punkt ein Foto |
 | AP-4 | Zufallsprodukte mit angezeigten Wahrscheinlichkeiten und PolicyService | Foto der Anzeige, Test |

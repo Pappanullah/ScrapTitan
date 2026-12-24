@@ -123,7 +123,16 @@ local function _watch(model: Instance): ()
 	end)
 	model:GetAttributeChangedSignal("Dying"):Connect(function()
 		if model:GetAttribute("Dying") == true then
-			_shatter(model)
+			if model:GetAttribute("AnimId") ~= nil then
+				-- Animiertes Modell: erst zusammenbrechen (Clip death, gemessen ca. 1,2 s), dann zerspringen
+				task.delay(1.3, function()
+					if model.Parent then
+						_shatter(model)
+					end
+				end)
+			else
+				_shatter(model)
+			end
 		end
 	end)
 	model.Destroying:Connect(function()

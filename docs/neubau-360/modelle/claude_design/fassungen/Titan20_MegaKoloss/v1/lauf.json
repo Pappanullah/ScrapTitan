@@ -1,0 +1,47 @@
+{
+ "id": "Titan20_MegaKoloss",
+ "version": 1,
+ "datum": "2026-12-24",
+ "prompt_version": "unbekannt",
+ "modell_in_claude_design": "unbekannt",
+ "limit_vorher_nachher": "nicht geliefert",
+ "hash_glb": "1ce25755ac05dc090c67ea420adb9baa20bad0d4f522de99c237528512a7292f",
+ "messung": {
+  "datei": "Titan20_MegaKoloss.glb",
+  "bytes": 1143412,
+  "laenge_ok": true,
+  "dreiecke": 7860,
+  "budget": 8000,
+  "teile": 88,
+  "namen_eindeutig": true,
+  "generisch": [],
+  "extras_ok": 88,
+  "glow": 5,
+  "glow_falsch": [],
+  "color0": 88,
+  "clips": 21,
+  "clips_fehlen": [],
+  "front": "-Z",
+  "root_id": "Titan20_MegaKoloss",
+  "root_unit": "1 = 1 stud",
+  "box": [
+   24.0,
+   30.0,
+   24.0
+  ],
+  "boden": -0.0,
+  "ziel": [
+   24.0,
+   30.0,
+   24.0
+  ],
+  "abw_prozent": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "gruen": true
+ },
+ "urteil_skript": "gruen",
+ "urteil_auge": "offen"
+}

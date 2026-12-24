@@ -2212,7 +2212,7 @@ do
 				if spec.strict then
 					local manifestPath = dir
 						.. "/"
-						.. string.gsub(entry, "%.glb$", "_manifest.json")
+						.. string.gsub(string.gsub(string.gsub(entry, "_spielnamen%.glb$", ".glb"), "_roblox%.glb$", ".glb"), "%.glb$", "_manifest.json")
 					if fs.isFile(manifestPath) then
 						local manifest = serde.decode("json", fs.readFile(manifestPath))
 						budget = budgets[string.upper(tostring(manifest.type))] or 2500
