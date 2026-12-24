@@ -220,6 +220,14 @@ local function _dressMesh(model: Model, parts: { BasePart }, id: string, base: C
 		part.CastShadow = true
 		part:SetAttribute("KeepColor", true)
 		part:SetAttribute("IsZoneBoss", true)
+		-- Teile wie Lava-Pfuetzen erscheinen erst ab ihrer Phase und sind nie treffbar
+		local fromPhase = mp:GetAttribute("FromPhase")
+		if type(fromPhase) == "number" then
+			part:SetAttribute("FromPhase", fromPhase)
+			part.Transparency = 1
+			part.CanQuery = false
+			part:SetAttribute("Grounded", mp:GetAttribute("Grounded"))
+		end
 		part.Parent = model
 		table.insert(parts, part)
 	end
@@ -372,6 +380,27 @@ local function _setAttributes(arena: Arena): ()
 	model:SetAttribute("PhaseName", arena.def.phases[arena.phase].name)
 	model:SetAttribute("Level", arena.level)
 	model:SetAttribute("Arena", arena.center)
+end
+
+local function _revealPhaseParts(arena: Arena): ()
+	for _, p in arena.parts do
+		local fromPhase = p:GetAttribute("FromPhase")
+		if type(fromPhase) == "number" and arena.phase >= fromPhase then
+			local model = arena.model
+			if model and p:GetAttribute("Grounded") then
+				-- Kopie neben dem Boss: die Client-Animation bewegt nur das Modell, die Pfuetze bleibt liegen
+				local flat = p:Clone()
+				flat.Transparency = 0
+				flat.Parent = model.Parent
+				model.Destroying:Once(function()
+					flat:Destroy()
+				end)
+				p:SetAttribute("FromPhase", nil)
+			else
+				p.Transparency = 0
+			end
+		end
+	end
 end
 
 local function _clear(arena: Arena): ()
@@ -853,6 +882,7 @@ function BossService.damage(
 		arena.phase += 1
 		arena.attackIndex = 0
 		arena.pending = nil
+		_revealPhaseParts(arena)
 		-- kurze Verschnaufpause mit Ansage
 		arena.state = "roar"
 		arena.stateUntil = os.clock() + 1.5
