@@ -59,7 +59,8 @@ Alle Pruefungen auf einmal: `powershell -NoProfile -ExecutionPolicy Bypass -File
 | `16_Fehler` | Fehler-Museum: Maengelliste ausgewertet, 12 Vorfaelle, Einstieg [[Fehler_Uebersicht]] (fertig, Welle 5) |
 | `17_Entscheidungen` | Standardantworten und Entscheidungen des Nutzers, Einstieg [[Entscheidungen_Uebersicht]] (fertig, Welle 5) |
 | `18_Roblox` | 17 aktuelle Roblox-Funktionen mit Quelle und Projektstand, Einstieg [[Roblox_Uebersicht]] (fertig, Welle 6) |
-| `19_Rezepte` | Rezepte (entsteht in Welle 7) |
+| `19_Rezepte` | 17 Rezepte (Gate, Studio-Pruefung, Fenster, Angriff, Remote, Modell ...), Einstieg [[Rezepte_Uebersicht]] (fertig, Welle 7) |
+| `23_Glossar` | 37 Begriffe, Einstieg [[Glossar_Uebersicht]] (fertig, Welle 7) |
 | `20_Karten` bis `23_Glossar` | MOCs und Canvas, Journal, Belege, Glossar |
 | `90_Templates` | Vorlagen je Notiztyp |
 | `01` bis `07`, `08_Generiert`, `99_Archiv` | Alter Bestand von Overhaul 64, wird ersetzt |

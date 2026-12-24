@@ -1,0 +1,27 @@
+---
+type: glossar
+status: aktuell
+beweisstufe: D
+bereich: werkzeuge
+tags: [glossar]
+aliases: []
+quelle: CLAUDE.md, docs/AGENT_HANDOFF.md, .claude/skills, Vault
+geprueft_am: 2026-12-24
+naechste_pruefung: 2027-02-22
+---
+
+# Lune
+
+TL;DR: Luau-Laufzeit ausserhalb von Roblox; fuehrt `tests/run_all.luau` (38 Pruefungen) und die Doku-Werkzeuge aus.
+
+## Bedeutung
+Luau-Laufzeit ausserhalb von Roblox; fuehrt `tests/run_all.luau` (38 Pruefungen) und die Doku-Werkzeuge aus.
+
+## Englisch
+Lune runtime
+
+## Synonyme
+(keine festgelegt)
+
+## Siehe auch
+[[Glossar_Uebersicht]], [[00_LIES_MICH_ZUERST]], [[Gesetze_Uebersicht]], [[Systeme_Uebersicht]], [[Rezept_Release_Gate]]
