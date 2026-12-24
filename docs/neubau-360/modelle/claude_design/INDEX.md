@@ -23,7 +23,7 @@ Stand je Modell: offen, geliefert (GLB da), geprueft (Skript gruen), in Studio, 
 | LavaSlug | ENEMY | 04_LavaSchmiede | im Spiel gesehen | 2472 | 21 | 10 | v1 | 2026-12-24 | B | Foto PC (Himmel), Smoketest 40/0; Animationen und Handy offen |
 | SparkSwarm | ENEMY | 04_LavaSchmiede | offen | | | | | | | |
 | BalloonBomber | ENEMY | 05_WolkenInseln | im Spiel gesehen | 2398 | 40 | 11 | v1 | 2026-12-24 | B | Foto PC (Himmel), Asset 76949774687770, Place gespeichert (Version 617); Animationen und Handy offen; annehmen meldet zwei Pflichtnamen aus dem Prompt als generisch |
-| CloudSniper | ENEMY | 05_WolkenInseln | offen | | | | | | | |
+| CloudSniper | ENEMY | 05_WolkenInseln | geprueft | 2489 | 45 | 11 | v1 | 2026-12-24 | C |  |
 | KiteDrone | ENEMY | 05_WolkenInseln | offen | | | | | | | |
 | WindWisp | ENEMY | 05_WolkenInseln | offen | | | | | | | |
 | AnglerBot | ENEMY | 06_AbgrundWrack | offen | | | | | | | |
@@ -44,14 +44,14 @@ Stand je Modell: offen, geliefert (GLB da), geprueft (Skript gruen), in Studio, 
 | PlasmaWisp | ENEMY | 08_Reaktorkern | offen | | | | | | | |
 | RodCharger | ENEMY | 08_Reaktorkern | offen | | | | | | | |
 | ShardSwarm | ENEMY | 08_Reaktorkern | offen | | | | | | | |
-| Boss_BogMother | BOSS | 09_Bosse | offen | | | | | | | |
+| Boss_BogMother | BOSS | 09_Bosse | geliefert | 4984 | 69 | 15 | v1 | 2026-12-24 | C | rot: siehe Bericht |
 | Boss_ClockworkSphinx | BOSS | 09_Bosse | offen | | | | | | | |
 | Boss_CoreSovereign | BOSS | 09_Bosse | offen | | | | | | | |
 | Boss_FrostForeman | BOSS | 09_Bosse | im Spiel gesehen | 4992 | 66 | 16 | v2 | 2026-12-24 | B | Foto PC (Studio-Spieltest), Asset 90819512050277, Vorlage BB_Boss_FrostForeman, Place gespeichert (Team Create); Animationen und Handy offen |
-| Boss_GoldColossus | BOSS | 09_Bosse | offen | | | | | | | |
-| Boss_GridWarden | BOSS | 09_Bosse | offen | | | | | | | |
-| Boss_LeviathanBell | BOSS | 09_Bosse | offen | | | | | | | |
-| Boss_MagmaSmith | BOSS | 09_Bosse | offen | | | | | | | |
+| Boss_GoldColossus | BOSS | 09_Bosse | geliefert | 4918 | 57 | 17 | v1 | 2026-12-24 | C | rot: ['head_or_core'] |
+| Boss_GridWarden | BOSS | 09_Bosse | geliefert | 4984 | 44 | 17 | v2 | 2026-12-24 | C | rot: ['head_or_core'] |
+| Boss_LeviathanBell | BOSS | 09_Bosse | geliefert | 5000 | 77 | 17 | v1 | 2026-12-24 | C | rot: ['head_or_core'] |
+| Boss_MagmaSmith | BOSS | 09_Bosse | geliefert | 4994 | 75 | 17 | v1 | 2026-12-24 | C | rot: ['head_or_core'] |
 | Boss_RustKraken | BOSS | 09_Bosse | offen | | | | | | | |
 | Boss_SkyWhale | BOSS | 09_Bosse | offen | | | | | | | |
 | Boss_SlagHeart | BOSS | 09_Bosse | offen | | | | | | | |

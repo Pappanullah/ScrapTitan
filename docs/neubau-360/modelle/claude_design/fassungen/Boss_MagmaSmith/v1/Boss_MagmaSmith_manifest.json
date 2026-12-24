@@ -1,0 +1,3275 @@
+{
+ "id": "Boss_MagmaSmith",
+ "type": "BOSS",
+ "unit": "1 = 1 stud",
+ "front": "-Z",
+ "total_triangles": 4994,
+ "budget": 5000,
+ "bbox": [
+  12,
+  14,
+  5.8
+ ],
+ "ground_offset": 0,
+ "symmetry_error": 0.029,
+ "fit_scale_per_axis": [
+  1.064,
+  0.983,
+  1.056
+ ],
+ "parts": [
+  {
+   "name": "body",
+   "game_name": "Boss_MagmaSmith__body__6E6878",
+   "triangles": 228,
+   "vertices": 232,
+   "size": [
+    5.338,
+    5.655,
+    3.378
+   ],
+   "pivot": [
+    -0.821,
+    5.507,
+    -0.214
+   ],
+   "parent": "Boss_MagmaSmith",
+   "colour": "#6E6878",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "body_joints",
+   "game_name": "Boss_MagmaSmith__body_joints__514B5C",
+   "triangles": 76,
+   "vertices": 104,
+   "size": [
+    5.535,
+    6.097,
+    2.217
+   ],
+   "pivot": [
+    -0.821,
+    9.146,
+    -0.214
+   ],
+   "parent": "body",
+   "colour": "#514B5C",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "cracks_body",
+   "game_name": "Boss_MagmaSmith__cracks_body__FF7A1A",
+   "triangles": 168,
+   "vertices": 336,
+   "size": [
+    5.014,
+    2.331,
+    3.374
+   ],
+   "pivot": [
+    -0.821,
+    8.064,
+    -1.903
+   ],
+   "parent": "body",
+   "colour": "#FF7A1A",
+   "glow": true,
+   "roblox_material": "Neon"
+  },
+  {
+   "name": "apron_top",
+   "game_name": "Boss_MagmaSmith__apron_top__C0713A",
+   "triangles": 20,
+   "vertices": 32,
+   "size": [
+    3.3,
+    2.458,
+    0.317
+   ],
+   "pivot": [
+    -0.821,
+    8.408,
+    -1.903
+   ],
+   "parent": "body",
+   "colour": "#C0713A",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "apron_skirt",
+   "game_name": "Boss_MagmaSmith__apron_skirt__C0713A",
+   "triangles": 20,
+   "vertices": 32,
+   "size": [
+    3.193,
+    2.852,
+    0.296
+   ],
+   "pivot": [
+    -0.821,
+    6.097,
+    -1.797
+   ],
+   "parent": "body",
+   "colour": "#C0713A",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "apron_rivets",
+   "game_name": "Boss_MagmaSmith__apron_rivets__FFC445",
+   "triangles": 32,
+   "vertices": 96,
+   "size": [
+    2.938,
+    4.828,
+    0.296
+   ],
+   "pivot": [
+    -0.821,
+    6.097,
+    -2.061
+   ],
+   "parent": "body",
+   "colour": "#FFC445",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "apron_straps",
+   "game_name": "Boss_MagmaSmith__apron_straps__8A4C2A",
+   "triangles": 48,
+   "vertices": 96,
+   "size": [
+    3.58,
+    2.187,
+    1.586
+   ],
+   "pivot": [
+    -0.821,
+    8.556,
+    -1.903
+   ],
+   "parent": "body",
+   "colour": "#8A4C2A",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "belt",
+   "game_name": "Boss_MagmaSmith__belt__8A4C2A",
+   "triangles": 52,
+   "vertices": 56,
+   "size": [
+    3.775,
+    0.561,
+    3.314
+   ],
+   "pivot": [
+    -0.821,
+    6.097,
+    -0.214
+   ],
+   "parent": "body",
+   "colour": "#8A4C2A",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "belt_buckle",
+   "game_name": "Boss_MagmaSmith__belt_buckle__FFC445",
+   "triangles": 44,
+   "vertices": 72,
+   "size": [
+    0.843,
+    0.779,
+    0.264
+   ],
+   "pivot": [
+    -0.821,
+    6.156,
+    -2.061
+   ],
+   "parent": "belt",
+   "colour": "#FFC445",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "anvil",
+   "game_name": "Boss_MagmaSmith__anvil__8C95AA",
+   "triangles": 140,
+   "vertices": 306,
+   "size": [
+    3.481,
+    1.332,
+    0.897
+   ],
+   "pivot": [
+    -0.821,
+    7.375,
+    -2.061
+   ],
+   "parent": "body",
+   "colour": "#8C95AA",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "chest_gear",
+   "game_name": "Boss_MagmaSmith__chest_gear__FFC445",
+   "triangles": 112,
+   "vertices": 152,
+   "size": [
+    2.065,
+    1.912,
+    0.338
+   ],
+   "pivot": [
+    -0.821,
+    9.146,
+    -2.008
+   ],
+   "parent": "body",
+   "colour": "#FFC445",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "weak_core_1",
+   "game_name": "Boss_MagmaSmith__weak_core_1__7FE8FF",
+   "triangles": 28,
+   "vertices": 32,
+   "size": [
+    1.192,
+    1.101,
+    0.486
+   ],
+   "pivot": [
+    -0.821,
+    9.146,
+    -2.114
+   ],
+   "parent": "chest_gear",
+   "colour": "#7FE8FF",
+   "glow": true,
+   "roblox_material": "Neon"
+  },
+  {
+   "name": "head_or_core",
+   "game_name": "Boss_MagmaSmith__head_or_core__F4C9A0",
+   "triangles": 152,
+   "vertices": 206,
+   "size": [
+    2.676,
+    2.186,
+    2.802
+   ],
+   "pivot": [
+    -0.821,
+    10.248,
+    -0.794
+   ],
+   "parent": "body",
+   "colour": "#F4C9A0",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "jaw",
+   "game_name": "Boss_MagmaSmith__jaw__514B5C",
+   "triangles": 156,
+   "vertices": 244,
+   "size": [
+    3.136,
+    1.794,
+    2.618
+   ],
+   "pivot": [
+    -0.821,
+    10.808,
+    -0.794
+   ],
+   "parent": "head_or_core",
+   "colour": "#514B5C",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "mouth_inner",
+   "game_name": "Boss_MagmaSmith__mouth_inner__FF7A1A",
+   "triangles": 12,
+   "vertices": 24,
+   "size": [
+    1.383,
+    0.359,
+    0.284
+   ],
+   "pivot": [
+    -0.821,
+    10.764,
+    -2.166
+   ],
+   "parent": "head_or_core",
+   "colour": "#FF7A1A",
+   "glow": true,
+   "roblox_material": "Neon"
+  },
+  {
+   "name": "teeth",
+   "game_name": "Boss_MagmaSmith__teeth__F6EBCB",
+   "triangles": 12,
+   "vertices": 24,
+   "size": [
+    0.864,
+    0.168,
+    0.213
+   ],
+   "pivot": [
+    -0.821,
+    10.876,
+    -2.284
+   ],
+   "parent": "mouth_inner",
+   "colour": "#F6EBCB",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "eye_L",
+   "game_name": "Boss_MagmaSmith__eye_L__FFF0A0",
+   "triangles": 36,
+   "vertices": 40,
+   "size": [
+    0.938,
+    0.81,
+    0.26
+   ],
+   "pivot": [
+    -1.439,
+    11.425,
+    -2.047
+   ],
+   "parent": "head_or_core",
+   "colour": "#FFF0A0",
+   "glow": true,
+   "roblox_material": "Neon"
+  },
+  {
+   "name": "eye_pupil_L",
+   "game_name": "Boss_MagmaSmith__eye_pupil_L__2A2030",
+   "triangles": 28,
+   "vertices": 36,
+   "size": [
+    0.494,
+    0.448,
+    0.189
+   ],
+   "pivot": [
+    -1.439,
+    11.425,
+    -2.248
+   ],
+   "parent": "eye_L",
+   "colour": "#2A2030",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "brow_L",
+   "game_name": "Boss_MagmaSmith__brow_L__8A4C2A",
+   "triangles": 44,
+   "vertices": 96,
+   "size": [
+    0.773,
+    0.25,
+    0.26
+   ],
+   "pivot": [
+    -1.439,
+    11.93,
+    -2.166
+   ],
+   "parent": "head_or_core",
+   "colour": "#8A4C2A",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "eye_R",
+   "game_name": "Boss_MagmaSmith__eye_R__FFF0A0",
+   "triangles": 36,
+   "vertices": 40,
+   "size": [
+    0.938,
+    0.81,
+    0.26
+   ],
+   "pivot": [
+    -0.204,
+    11.425,
+    -2.047
+   ],
+   "parent": "head_or_core",
+   "colour": "#FFF0A0",
+   "glow": true,
+   "roblox_material": "Neon"
+  },
+  {
+   "name": "eye_pupil_R",
+   "game_name": "Boss_MagmaSmith__eye_pupil_R__2A2030",
+   "triangles": 28,
+   "vertices": 36,
+   "size": [
+    0.494,
+    0.448,
+    0.189
+   ],
+   "pivot": [
+    -0.204,
+    11.425,
+    -2.248
+   ],
+   "parent": "eye_R",
+   "colour": "#2A2030",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "brow_R",
+   "game_name": "Boss_MagmaSmith__brow_R__8A4C2A",
+   "triangles": 44,
+   "vertices": 96,
+   "size": [
+    0.773,
+    0.25,
+    0.26
+   ],
+   "pivot": [
+    -0.204,
+    11.93,
+    -2.166
+   ],
+   "parent": "head_or_core",
+   "colour": "#8A4C2A",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "helmet",
+   "game_name": "Boss_MagmaSmith__helmet__514B5C",
+   "triangles": 104,
+   "vertices": 96,
+   "size": [
+    2.985,
+    2.685,
+    2.86
+   ],
+   "pivot": [
+    -0.821,
+    12.154,
+    -0.794
+   ],
+   "parent": "head_or_core",
+   "colour": "#514B5C",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "helmet_band",
+   "game_name": "Boss_MagmaSmith__helmet_band__FFC445",
+   "triangles": 116,
+   "vertices": 179,
+   "size": [
+    3.209,
+    1.962,
+    3.372
+   ],
+   "pivot": [
+    -0.821,
+    12.098,
+    -0.794
+   ],
+   "parent": "helmet",
+   "colour": "#FFC445",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "helmet_pipe",
+   "game_name": "Boss_MagmaSmith__helmet_pipe__D2703C",
+   "triangles": 54,
+   "vertices": 76,
+   "size": [
+    1.264,
+    1.2,
+    1.083
+   ],
+   "pivot": [
+    -1.377,
+    13.051,
+    -0.026
+   ],
+   "parent": "helmet",
+   "colour": "#D2703C",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "furnace_box",
+   "game_name": "Boss_MagmaSmith__furnace_box__D2703C",
+   "triangles": 44,
+   "vertices": 96,
+   "size": [
+    1.863,
+    2.262,
+    1.267
+   ],
+   "pivot": [
+    -2.684,
+    9.441,
+    1.37
+   ],
+   "parent": "body",
+   "colour": "#D2703C",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "weak_core_3",
+   "game_name": "Boss_MagmaSmith__weak_core_3__FF7A1A",
+   "triangles": 44,
+   "vertices": 90,
+   "size": [
+    1.064,
+    1.033,
+    0.274
+   ],
+   "pivot": [
+    -2.684,
+    9.342,
+    2.478
+   ],
+   "parent": "furnace_box",
+   "colour": "#FF7A1A",
+   "glow": true,
+   "roblox_material": "Neon"
+  },
+  {
+   "name": "furnace_door",
+   "game_name": "Boss_MagmaSmith__furnace_door__FFC445",
+   "triangles": 44,
+   "vertices": 72,
+   "size": [
+    1.385,
+    1.279,
+    0.216
+   ],
+   "pivot": [
+    -3.387,
+    9.342,
+    2.657
+   ],
+   "parent": "furnace_box",
+   "colour": "#FFC445",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "chimney",
+   "game_name": "Boss_MagmaSmith__chimney__D2703C",
+   "triangles": 36,
+   "vertices": 40,
+   "size": [
+    1.873,
+    2.36,
+    1.767
+   ],
+   "pivot": [
+    -2.684,
+    10.522,
+    1.844
+   ],
+   "parent": "furnace_box",
+   "colour": "#D2703C",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "chimney_rings",
+   "game_name": "Boss_MagmaSmith__chimney_rings__514B5C",
+   "triangles": 84,
+   "vertices": 96,
+   "size": [
+    2.129,
+    2.488,
+    2.111
+   ],
+   "pivot": [
+    -2.684,
+    12.833,
+    1.844
+   ],
+   "parent": "chimney",
+   "colour": "#514B5C",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "chimney_fire",
+   "game_name": "Boss_MagmaSmith__chimney_fire__FF7A1A",
+   "triangles": 16,
+   "vertices": 26,
+   "size": [
+    0.639,
+    0.836,
+    0.253
+   ],
+   "pivot": [
+    -2.684,
+    11.407,
+    0.937
+   ],
+   "parent": "chimney",
+   "colour": "#FF7A1A",
+   "glow": true,
+   "roblox_material": "Neon"
+  },
+  {
+   "name": "back_gear",
+   "game_name": "Boss_MagmaSmith__back_gear__FFC445",
+   "triangles": 128,
+   "vertices": 186,
+   "size": [
+    2.412,
+    2.228,
+    0.359
+   ],
+   "pivot": [
+    -0.342,
+    8.457,
+    1.581
+   ],
+   "parent": "body",
+   "colour": "#FFC445",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "weak_core_2",
+   "game_name": "Boss_MagmaSmith__weak_core_2__7FE8FF",
+   "triangles": 36,
+   "vertices": 40,
+   "size": [
+    1.362,
+    1.197,
+    0.464
+   ],
+   "pivot": [
+    -0.342,
+    8.457,
+    1.686
+   ],
+   "parent": "back_gear",
+   "colour": "#7FE8FF",
+   "glow": true,
+   "roblox_material": "Neon"
+  },
+  {
+   "name": "back_gear_small",
+   "game_name": "Boss_MagmaSmith__back_gear_small__FFC445",
+   "triangles": 80,
+   "vertices": 102,
+   "size": [
+    1.147,
+    1.064,
+    0.274
+   ],
+   "pivot": [
+    1.041,
+    9.539,
+    1.422
+   ],
+   "parent": "body",
+   "colour": "#FFC445",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "shoulder_L",
+   "game_name": "Boss_MagmaSmith__shoulder_L__6E6878",
+   "triangles": 108,
+   "vertices": 82,
+   "size": [
+    3.077,
+    1.915,
+    3.237
+   ],
+   "pivot": [
+    -3.483,
+    9.332,
+    -0.214
+   ],
+   "parent": "body",
+   "colour": "#6E6878",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "shoulder_rim_L",
+   "game_name": "Boss_MagmaSmith__shoulder_rim_L__FFC445",
+   "triangles": 92,
+   "vertices": 132,
+   "size": [
+    3.169,
+    2.206,
+    3.579
+   ],
+   "pivot": [
+    -4.068,
+    8.792,
+    -0.214
+   ],
+   "parent": "shoulder_L",
+   "colour": "#FFC445",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "shoulder_gear_L",
+   "game_name": "Boss_MagmaSmith__shoulder_gear_L__FFC445",
+   "triangles": 96,
+   "vertices": 122,
+   "size": [
+    0.304,
+    1.383,
+    1.421
+   ],
+   "pivot": [
+    -5.532,
+    9.549,
+    -0.214
+   ],
+   "parent": "shoulder_L",
+   "colour": "#FFC445",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "shoulder_light_L",
+   "game_name": "Boss_MagmaSmith__shoulder_light_L__7FE8FF",
+   "triangles": 28,
+   "vertices": 32,
+   "size": [
+    0.304,
+    0.714,
+    0.752
+   ],
+   "pivot": [
+    -5.707,
+    9.549,
+    -0.214
+   ],
+   "parent": "shoulder_gear_L",
+   "colour": "#7FE8FF",
+   "glow": true,
+   "roblox_material": "Neon"
+  },
+  {
+   "name": "cracks_shoulder_L",
+   "game_name": "Boss_MagmaSmith__cracks_shoulder_L__FF7A1A",
+   "triangles": 36,
+   "vertices": 72,
+   "size": [
+    1.397,
+    1.111,
+    0.467
+   ],
+   "pivot": [
+    -4.068,
+    9.441,
+    -1.81
+   ],
+   "parent": "shoulder_L",
+   "colour": "#FF7A1A",
+   "glow": true,
+   "roblox_material": "Neon"
+  },
+  {
+   "name": "arm_L",
+   "game_name": "Boss_MagmaSmith__arm_L__514B5C",
+   "triangles": 44,
+   "vertices": 96,
+   "size": [
+    1.563,
+    1.847,
+    1.056
+   ],
+   "pivot": [
+    -3.536,
+    9.342,
+    -0.214
+   ],
+   "parent": "body",
+   "colour": "#514B5C",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "elbow_L",
+   "game_name": "Boss_MagmaSmith__elbow_L__FFC445",
+   "triangles": 48,
+   "vertices": 72,
+   "size": [
+    1.597,
+    1.337,
+    1.435
+   ],
+   "pivot": [
+    -4.387,
+    7.72,
+    -0.214
+   ],
+   "parent": "arm_L",
+   "colour": "#FFC445",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "forearm_L",
+   "game_name": "Boss_MagmaSmith__forearm_L__6E6878",
+   "triangles": 92,
+   "vertices": 96,
+   "size": [
+    2.294,
+    2.016,
+    2.445
+   ],
+   "pivot": [
+    -4.387,
+    7.72,
+    -0.214
+   ],
+   "parent": "arm_L",
+   "colour": "#6E6878",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "forearm_bands_L",
+   "game_name": "Boss_MagmaSmith__forearm_bands_L__FFC445",
+   "triangles": 88,
+   "vertices": 144,
+   "size": [
+    2.439,
+    1.583,
+    2.871
+   ],
+   "pivot": [
+    -4.707,
+    6.392,
+    -0.53
+   ],
+   "parent": "forearm_L",
+   "colour": "#FFC445",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "cracks_forearm_L",
+   "game_name": "Boss_MagmaSmith__cracks_forearm_L__FF7A1A",
+   "triangles": 36,
+   "vertices": 72,
+   "size": [
+    0.987,
+    0.936,
+    0.437
+   ],
+   "pivot": [
+    -4.707,
+    6.49,
+    -1.586
+   ],
+   "parent": "forearm_L",
+   "colour": "#FF7A1A",
+   "glow": true,
+   "roblox_material": "Neon"
+  },
+  {
+   "name": "hose_L",
+   "game_name": "Boss_MagmaSmith__hose_L__D2703C",
+   "triangles": 66,
+   "vertices": 104,
+   "size": [
+    2.232,
+    2.763,
+    1.569
+   ],
+   "pivot": [
+    -4.334,
+    8.851,
+    0.736
+   ],
+   "parent": "arm_L",
+   "colour": "#D2703C",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "shoulder_R",
+   "game_name": "Boss_MagmaSmith__shoulder_R__6E6878",
+   "triangles": 108,
+   "vertices": 82,
+   "size": [
+    3.077,
+    1.915,
+    3.237
+   ],
+   "pivot": [
+    1.84,
+    9.332,
+    -0.214
+   ],
+   "parent": "body",
+   "colour": "#6E6878",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "shoulder_rim_R",
+   "game_name": "Boss_MagmaSmith__shoulder_rim_R__FFC445",
+   "triangles": 92,
+   "vertices": 132,
+   "size": [
+    3.169,
+    2.206,
+    3.579
+   ],
+   "pivot": [
+    2.425,
+    8.792,
+    -0.214
+   ],
+   "parent": "shoulder_R",
+   "colour": "#FFC445",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "shoulder_gear_R",
+   "game_name": "Boss_MagmaSmith__shoulder_gear_R__FFC445",
+   "triangles": 96,
+   "vertices": 122,
+   "size": [
+    0.304,
+    1.383,
+    1.421
+   ],
+   "pivot": [
+    3.889,
+    9.549,
+    -0.214
+   ],
+   "parent": "shoulder_R",
+   "colour": "#FFC445",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "shoulder_light_R",
+   "game_name": "Boss_MagmaSmith__shoulder_light_R__7FE8FF",
+   "triangles": 28,
+   "vertices": 32,
+   "size": [
+    0.304,
+    0.714,
+    0.752
+   ],
+   "pivot": [
+    4.064,
+    9.549,
+    -0.214
+   ],
+   "parent": "shoulder_gear_R",
+   "colour": "#7FE8FF",
+   "glow": true,
+   "roblox_material": "Neon"
+  },
+  {
+   "name": "cracks_shoulder_R",
+   "game_name": "Boss_MagmaSmith__cracks_shoulder_R__FF7A1A",
+   "triangles": 36,
+   "vertices": 72,
+   "size": [
+    1.264,
+    1.185,
+    0.476
+   ],
+   "pivot": [
+    2.425,
+    9.441,
+    -1.81
+   ],
+   "parent": "shoulder_R",
+   "colour": "#FF7A1A",
+   "glow": true,
+   "roblox_material": "Neon"
+  },
+  {
+   "name": "arm_R",
+   "game_name": "Boss_MagmaSmith__arm_R__514B5C",
+   "triangles": 44,
+   "vertices": 96,
+   "size": [
+    1.563,
+    1.847,
+    1.056
+   ],
+   "pivot": [
+    1.893,
+    9.342,
+    -0.214
+   ],
+   "parent": "body",
+   "colour": "#514B5C",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "elbow_R",
+   "game_name": "Boss_MagmaSmith__elbow_R__FFC445",
+   "triangles": 48,
+   "vertices": 72,
+   "size": [
+    1.597,
+    1.337,
+    1.435
+   ],
+   "pivot": [
+    2.744,
+    7.72,
+    -0.214
+   ],
+   "parent": "arm_R",
+   "colour": "#FFC445",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "forearm_R",
+   "game_name": "Boss_MagmaSmith__forearm_R__6E6878",
+   "triangles": 92,
+   "vertices": 96,
+   "size": [
+    2.294,
+    2.016,
+    2.445
+   ],
+   "pivot": [
+    2.744,
+    7.72,
+    -0.214
+   ],
+   "parent": "arm_R",
+   "colour": "#6E6878",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "forearm_bands_R",
+   "game_name": "Boss_MagmaSmith__forearm_bands_R__FFC445",
+   "triangles": 88,
+   "vertices": 144,
+   "size": [
+    2.439,
+    1.583,
+    2.871
+   ],
+   "pivot": [
+    3.064,
+    6.392,
+    -0.53
+   ],
+   "parent": "forearm_R",
+   "colour": "#FFC445",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "cracks_forearm_R",
+   "game_name": "Boss_MagmaSmith__cracks_forearm_R__FF7A1A",
+   "triangles": 36,
+   "vertices": 72,
+   "size": [
+    0.982,
+    0.946,
+    0.411
+   ],
+   "pivot": [
+    3.064,
+    6.49,
+    -1.586
+   ],
+   "parent": "forearm_R",
+   "colour": "#FF7A1A",
+   "glow": true,
+   "roblox_material": "Neon"
+  },
+  {
+   "name": "hose_R",
+   "game_name": "Boss_MagmaSmith__hose_R__D2703C",
+   "triangles": 66,
+   "vertices": 98,
+   "size": [
+    2.224,
+    2.752,
+    1.569
+   ],
+   "pivot": [
+    2.691,
+    8.851,
+    0.736
+   ],
+   "parent": "arm_R",
+   "colour": "#D2703C",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "hand_L",
+   "game_name": "Boss_MagmaSmith__hand_L__514B5C",
+   "triangles": 256,
+   "vertices": 552,
+   "size": [
+    1.98,
+    1.529,
+    1.693
+   ],
+   "pivot": [
+    -4.813,
+    5.605,
+    -0.583
+   ],
+   "parent": "forearm_L",
+   "colour": "#514B5C",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "hammer_neck",
+   "game_name": "Boss_MagmaSmith__hammer_neck__514B5C",
+   "triangles": 36,
+   "vertices": 40,
+   "size": [
+    1.868,
+    1.265,
+    1.664
+   ],
+   "pivot": [
+    3.146,
+    5.684,
+    -0.571
+   ],
+   "parent": "forearm_R",
+   "colour": "#514B5C",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "hammer_head",
+   "game_name": "Boss_MagmaSmith__hammer_head__6E6878",
+   "triangles": 44,
+   "vertices": 96,
+   "size": [
+    3.987,
+    3.045,
+    3.015
+   ],
+   "pivot": [
+    3.33,
+    5.409,
+    -0.63
+   ],
+   "parent": "forearm_R",
+   "colour": "#6E6878",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "hammer_bands",
+   "game_name": "Boss_MagmaSmith__hammer_bands__FFC445",
+   "triangles": 52,
+   "vertices": 120,
+   "size": [
+    3.813,
+    1.161,
+    3.434
+   ],
+   "pivot": [
+    3.33,
+    5.188,
+    -0.748
+   ],
+   "parent": "hammer_head",
+   "colour": "#FFC445",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "cracks_hammer",
+   "game_name": "Boss_MagmaSmith__cracks_hammer__FF7A1A",
+   "triangles": 108,
+   "vertices": 216,
+   "size": [
+    4.093,
+    2.017,
+    2.756
+   ],
+   "pivot": [
+    3.881,
+    3.977,
+    -0.807
+   ],
+   "parent": "hammer_head",
+   "colour": "#FF7A1A",
+   "glow": true,
+   "roblox_material": "Neon"
+  },
+  {
+   "name": "leg_L",
+   "game_name": "Boss_MagmaSmith__leg_L__514B5C",
+   "triangles": 44,
+   "vertices": 96,
+   "size": [
+    1.566,
+    1.932,
+    1.432
+   ],
+   "pivot": [
+    -1.992,
+    5.015,
+    -0.214
+   ],
+   "parent": "body",
+   "colour": "#514B5C",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "knee_L",
+   "game_name": "Boss_MagmaSmith__knee_L__FFC445",
+   "triangles": 28,
+   "vertices": 36,
+   "size": [
+    1.597,
+    1.377,
+    1.478
+   ],
+   "pivot": [
+    -2.418,
+    3.245,
+    -0.267
+   ],
+   "parent": "leg_L",
+   "colour": "#FFC445",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "leg_light_L",
+   "game_name": "Boss_MagmaSmith__leg_light_L__7FE8FF",
+   "triangles": 28,
+   "vertices": 32,
+   "size": [
+    0.255,
+    0.787,
+    0.844
+   ],
+   "pivot": [
+    -3.27,
+    3.245,
+    -0.267
+   ],
+   "parent": "leg_L",
+   "colour": "#7FE8FF",
+   "glow": true,
+   "roblox_material": "Neon"
+  },
+  {
+   "name": "shin_L",
+   "game_name": "Boss_MagmaSmith__shin_L__6E6878",
+   "triangles": 92,
+   "vertices": 72,
+   "size": [
+    2.19,
+    1.868,
+    2.307
+   ],
+   "pivot": [
+    -2.418,
+    3.245,
+    -0.267
+   ],
+   "parent": "leg_L",
+   "colour": "#6E6878",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "cracks_shin_L",
+   "game_name": "Boss_MagmaSmith__cracks_shin_L__FF7A1A",
+   "triangles": 36,
+   "vertices": 72,
+   "size": [
+    0.761,
+    1.236,
+    0.459
+   ],
+   "pivot": [
+    -2.61,
+    1.967,
+    -1.48
+   ],
+   "parent": "shin_L",
+   "colour": "#FF7A1A",
+   "glow": true,
+   "roblox_material": "Neon"
+  },
+  {
+   "name": "foot_L",
+   "game_name": "Boss_MagmaSmith__foot_L__514B5C",
+   "triangles": 92,
+   "vertices": 84,
+   "size": [
+    2.506,
+    1.328,
+    3.313
+   ],
+   "pivot": [
+    -2.631,
+    1.229,
+    -0.319
+   ],
+   "parent": "shin_L",
+   "colour": "#514B5C",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "foot_band_L",
+   "game_name": "Boss_MagmaSmith__foot_band_L__FFC445",
+   "triangles": 44,
+   "vertices": 48,
+   "size": [
+    2.297,
+    0.236,
+    2.775
+   ],
+   "pivot": [
+    -2.684,
+    1.082,
+    -0.425
+   ],
+   "parent": "foot_L",
+   "colour": "#FFC445",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "leg_R",
+   "game_name": "Boss_MagmaSmith__leg_R__514B5C",
+   "triangles": 44,
+   "vertices": 96,
+   "size": [
+    1.566,
+    1.932,
+    1.432
+   ],
+   "pivot": [
+    0.349,
+    5.015,
+    -0.214
+   ],
+   "parent": "body",
+   "colour": "#514B5C",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "knee_R",
+   "game_name": "Boss_MagmaSmith__knee_R__FFC445",
+   "triangles": 28,
+   "vertices": 36,
+   "size": [
+    1.597,
+    1.377,
+    1.478
+   ],
+   "pivot": [
+    0.775,
+    3.245,
+    -0.267
+   ],
+   "parent": "leg_R",
+   "colour": "#FFC445",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "leg_light_R",
+   "game_name": "Boss_MagmaSmith__leg_light_R__7FE8FF",
+   "triangles": 28,
+   "vertices": 32,
+   "size": [
+    0.255,
+    0.787,
+    0.844
+   ],
+   "pivot": [
+    1.627,
+    3.245,
+    -0.267
+   ],
+   "parent": "leg_R",
+   "colour": "#7FE8FF",
+   "glow": true,
+   "roblox_material": "Neon"
+  },
+  {
+   "name": "shin_R",
+   "game_name": "Boss_MagmaSmith__shin_R__6E6878",
+   "triangles": 92,
+   "vertices": 72,
+   "size": [
+    2.19,
+    1.868,
+    2.307
+   ],
+   "pivot": [
+    0.775,
+    3.245,
+    -0.267
+   ],
+   "parent": "leg_R",
+   "colour": "#6E6878",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "cracks_shin_R",
+   "game_name": "Boss_MagmaSmith__cracks_shin_R__FF7A1A",
+   "triangles": 36,
+   "vertices": 72,
+   "size": [
+    0.733,
+    1.234,
+    0.482
+   ],
+   "pivot": [
+    0.967,
+    1.967,
+    -1.48
+   ],
+   "parent": "shin_R",
+   "colour": "#FF7A1A",
+   "glow": true,
+   "roblox_material": "Neon"
+  },
+  {
+   "name": "foot_R",
+   "game_name": "Boss_MagmaSmith__foot_R__514B5C",
+   "triangles": 92,
+   "vertices": 84,
+   "size": [
+    2.506,
+    1.328,
+    3.313
+   ],
+   "pivot": [
+    0.988,
+    1.229,
+    -0.319
+   ],
+   "parent": "shin_R",
+   "colour": "#514B5C",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "foot_band_R",
+   "game_name": "Boss_MagmaSmith__foot_band_R__FFC445",
+   "triangles": 44,
+   "vertices": 48,
+   "size": [
+    2.297,
+    0.236,
+    2.775
+   ],
+   "pivot": [
+    1.041,
+    1.082,
+    -0.425
+   ],
+   "parent": "foot_R",
+   "colour": "#FFC445",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  }
+ ],
+ "roblox_joints": [
+  {
+   "name": "j_body",
+   "part0": "Boss_MagmaSmith",
+   "part1": "body",
+   "c0_offset": [
+    -0.821,
+    5.507,
+    -0.214
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_body_joints",
+   "part0": "body",
+   "part1": "body_joints",
+   "c0_offset": [
+    0,
+    3.639,
+    0
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_cracks_body",
+   "part0": "body",
+   "part1": "cracks_body",
+   "c0_offset": [
+    0,
+    2.557,
+    -1.689
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_apron_top",
+   "part0": "body",
+   "part1": "apron_top",
+   "c0_offset": [
+    0,
+    2.901,
+    -1.689
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_apron_skirt",
+   "part0": "body",
+   "part1": "apron_skirt",
+   "c0_offset": [
+    0,
+    0.59,
+    -1.583
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_apron_rivets",
+   "part0": "body",
+   "part1": "apron_rivets",
+   "c0_offset": [
+    0,
+    0.59,
+    -1.847
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_apron_straps",
+   "part0": "body",
+   "part1": "apron_straps",
+   "c0_offset": [
+    0,
+    3.049,
+    -1.689
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_belt",
+   "part0": "body",
+   "part1": "belt",
+   "c0_offset": [
+    0,
+    0.59,
+    0
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_belt_buckle",
+   "part0": "belt",
+   "part1": "belt_buckle",
+   "c0_offset": [
+    0,
+    0.059,
+    -1.847
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_anvil",
+   "part0": "body",
+   "part1": "anvil",
+   "c0_offset": [
+    0,
+    1.868,
+    -1.847
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_chest_gear",
+   "part0": "body",
+   "part1": "chest_gear",
+   "c0_offset": [
+    0,
+    3.639,
+    -1.794
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_weak_core_1",
+   "part0": "chest_gear",
+   "part1": "weak_core_1",
+   "c0_offset": [
+    0,
+    0,
+    -0.106
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_head_or_core",
+   "part0": "body",
+   "part1": "head_or_core",
+   "c0_offset": [
+    0,
+    4.741,
+    -0.581
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_jaw",
+   "part0": "head_or_core",
+   "part1": "jaw",
+   "c0_offset": [
+    0,
+    0.561,
+    0
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_mouth_inner",
+   "part0": "head_or_core",
+   "part1": "mouth_inner",
+   "c0_offset": [
+    0,
+    0.516,
+    -1.371
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_teeth",
+   "part0": "mouth_inner",
+   "part1": "teeth",
+   "c0_offset": [
+    0,
+    0.112,
+    -0.118
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_eye_L",
+   "part0": "head_or_core",
+   "part1": "eye_L",
+   "c0_offset": [
+    -0.617,
+    1.177,
+    -1.253
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_eye_pupil_L",
+   "part0": "eye_L",
+   "part1": "eye_pupil_L",
+   "c0_offset": [
+    0,
+    0,
+    -0.201
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_brow_L",
+   "part0": "head_or_core",
+   "part1": "brow_L",
+   "c0_offset": [
+    -0.617,
+    1.682,
+    -1.371
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_eye_R",
+   "part0": "head_or_core",
+   "part1": "eye_R",
+   "c0_offset": [
+    0.617,
+    1.177,
+    -1.253
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_eye_pupil_R",
+   "part0": "eye_R",
+   "part1": "eye_pupil_R",
+   "c0_offset": [
+    0,
+    0,
+    -0.201
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_brow_R",
+   "part0": "head_or_core",
+   "part1": "brow_R",
+   "c0_offset": [
+    0.617,
+    1.682,
+    -1.371
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_helmet",
+   "part0": "head_or_core",
+   "part1": "helmet",
+   "c0_offset": [
+    0,
+    1.906,
+    0
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_helmet_band",
+   "part0": "helmet",
+   "part1": "helmet_band",
+   "c0_offset": [
+    0,
+    -0.056,
+    0
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_helmet_pipe",
+   "part0": "helmet",
+   "part1": "helmet_pipe",
+   "c0_offset": [
+    -0.556,
+    0.897,
+    0.768
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_furnace_box",
+   "part0": "body",
+   "part1": "furnace_box",
+   "c0_offset": [
+    -1.863,
+    3.934,
+    1.583
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_weak_core_3",
+   "part0": "furnace_box",
+   "part1": "weak_core_3",
+   "c0_offset": [
+    0,
+    -0.098,
+    1.108
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_furnace_door",
+   "part0": "furnace_box",
+   "part1": "furnace_door",
+   "c0_offset": [
+    -0.703,
+    -0.098,
+    1.288
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_chimney",
+   "part0": "furnace_box",
+   "part1": "chimney",
+   "c0_offset": [
+    0,
+    1.082,
+    0.475
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_chimney_rings",
+   "part0": "chimney",
+   "part1": "chimney_rings",
+   "c0_offset": [
+    0,
+    2.311,
+    0
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_chimney_fire",
+   "part0": "chimney",
+   "part1": "chimney_fire",
+   "c0_offset": [
+    0,
+    0.885,
+    -0.908
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_back_gear",
+   "part0": "body",
+   "part1": "back_gear",
+   "c0_offset": [
+    0.479,
+    2.95,
+    1.794
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_weak_core_2",
+   "part0": "back_gear",
+   "part1": "weak_core_2",
+   "c0_offset": [
+    0,
+    0,
+    0.106
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_back_gear_small",
+   "part0": "body",
+   "part1": "back_gear_small",
+   "c0_offset": [
+    1.863,
+    4.032,
+    1.636
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_shoulder_L",
+   "part0": "body",
+   "part1": "shoulder_L",
+   "c0_offset": [
+    -2.661,
+    3.825,
+    0
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_shoulder_rim_L",
+   "part0": "shoulder_L",
+   "part1": "shoulder_rim_L",
+   "c0_offset": [
+    -0.585,
+    -0.541,
+    0
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_shoulder_gear_L",
+   "part0": "shoulder_L",
+   "part1": "shoulder_gear_L",
+   "c0_offset": [
+    -2.049,
+    0.216,
+    0
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_shoulder_light_L",
+   "part0": "shoulder_gear_L",
+   "part1": "shoulder_light_L",
+   "c0_offset": [
+    -0.176,
+    0,
+    0
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_cracks_shoulder_L",
+   "part0": "shoulder_L",
+   "part1": "cracks_shoulder_L",
+   "c0_offset": [
+    -0.585,
+    0.108,
+    -1.596
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_arm_L",
+   "part0": "body",
+   "part1": "arm_L",
+   "c0_offset": [
+    -2.714,
+    3.835,
+    0
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_elbow_L",
+   "part0": "arm_L",
+   "part1": "elbow_L",
+   "c0_offset": [
+    -0.852,
+    -1.623,
+    0
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_forearm_L",
+   "part0": "arm_L",
+   "part1": "forearm_L",
+   "c0_offset": [
+    -0.852,
+    -1.623,
+    0
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_forearm_bands_L",
+   "part0": "forearm_L",
+   "part1": "forearm_bands_L",
+   "c0_offset": [
+    -0.319,
+    -1.328,
+    -0.317
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_cracks_forearm_L",
+   "part0": "forearm_L",
+   "part1": "cracks_forearm_L",
+   "c0_offset": [
+    -0.319,
+    -1.229,
+    -1.372
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_hose_L",
+   "part0": "arm_L",
+   "part1": "hose_L",
+   "c0_offset": [
+    -0.798,
+    -0.492,
+    0.95
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_shoulder_R",
+   "part0": "body",
+   "part1": "shoulder_R",
+   "c0_offset": [
+    2.661,
+    3.825,
+    0
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_shoulder_rim_R",
+   "part0": "shoulder_R",
+   "part1": "shoulder_rim_R",
+   "c0_offset": [
+    0.585,
+    -0.541,
+    0
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_shoulder_gear_R",
+   "part0": "shoulder_R",
+   "part1": "shoulder_gear_R",
+   "c0_offset": [
+    2.049,
+    0.216,
+    0
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_shoulder_light_R",
+   "part0": "shoulder_gear_R",
+   "part1": "shoulder_light_R",
+   "c0_offset": [
+    0.176,
+    0,
+    0
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_cracks_shoulder_R",
+   "part0": "shoulder_R",
+   "part1": "cracks_shoulder_R",
+   "c0_offset": [
+    0.585,
+    0.108,
+    -1.596
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_arm_R",
+   "part0": "body",
+   "part1": "arm_R",
+   "c0_offset": [
+    2.714,
+    3.835,
+    0
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_elbow_R",
+   "part0": "arm_R",
+   "part1": "elbow_R",
+   "c0_offset": [
+    0.852,
+    -1.623,
+    0
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_forearm_R",
+   "part0": "arm_R",
+   "part1": "forearm_R",
+   "c0_offset": [
+    0.852,
+    -1.623,
+    0
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_forearm_bands_R",
+   "part0": "forearm_R",
+   "part1": "forearm_bands_R",
+   "c0_offset": [
+    0.319,
+    -1.328,
+    -0.317
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_cracks_forearm_R",
+   "part0": "forearm_R",
+   "part1": "cracks_forearm_R",
+   "c0_offset": [
+    0.319,
+    -1.229,
+    -1.372
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_hose_R",
+   "part0": "arm_R",
+   "part1": "hose_R",
+   "c0_offset": [
+    0.798,
+    -0.492,
+    0.95
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_hand_L",
+   "part0": "forearm_L",
+   "part1": "hand_L",
+   "c0_offset": [
+    -0.426,
+    -2.114,
+    -0.369
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_hammer_neck",
+   "part0": "forearm_R",
+   "part1": "hammer_neck",
+   "c0_offset": [
+    0.402,
+    -2.036,
+    -0.357
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_hammer_head",
+   "part0": "forearm_R",
+   "part1": "hammer_head",
+   "c0_offset": [
+    0.585,
+    -2.311,
+    -0.416
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_hammer_bands",
+   "part0": "hammer_head",
+   "part1": "hammer_bands",
+   "c0_offset": [
+    0,
+    -0.22,
+    -0.118
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_cracks_hammer",
+   "part0": "hammer_head",
+   "part1": "cracks_hammer",
+   "c0_offset": [
+    0.551,
+    -1.432,
+    -0.177
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_leg_L",
+   "part0": "body",
+   "part1": "leg_L",
+   "c0_offset": [
+    -1.171,
+    -0.492,
+    0
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_knee_L",
+   "part0": "leg_L",
+   "part1": "knee_L",
+   "c0_offset": [
+    -0.426,
+    -1.77,
+    -0.053
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_leg_light_L",
+   "part0": "leg_L",
+   "part1": "leg_light_L",
+   "c0_offset": [
+    -1.277,
+    -1.77,
+    -0.053
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_shin_L",
+   "part0": "leg_L",
+   "part1": "shin_L",
+   "c0_offset": [
+    -0.426,
+    -1.77,
+    -0.053
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_cracks_shin_L",
+   "part0": "shin_L",
+   "part1": "cracks_shin_L",
+   "c0_offset": [
+    -0.192,
+    -1.278,
+    -1.214
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_foot_L",
+   "part0": "shin_L",
+   "part1": "foot_L",
+   "c0_offset": [
+    -0.213,
+    -2.016,
+    -0.053
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_foot_band_L",
+   "part0": "foot_L",
+   "part1": "foot_band_L",
+   "c0_offset": [
+    -0.053,
+    -0.148,
+    -0.106
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_leg_R",
+   "part0": "body",
+   "part1": "leg_R",
+   "c0_offset": [
+    1.171,
+    -0.492,
+    0
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_knee_R",
+   "part0": "leg_R",
+   "part1": "knee_R",
+   "c0_offset": [
+    0.426,
+    -1.77,
+    -0.053
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_leg_light_R",
+   "part0": "leg_R",
+   "part1": "leg_light_R",
+   "c0_offset": [
+    1.277,
+    -1.77,
+    -0.053
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_shin_R",
+   "part0": "leg_R",
+   "part1": "shin_R",
+   "c0_offset": [
+    0.426,
+    -1.77,
+    -0.053
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_cracks_shin_R",
+   "part0": "shin_R",
+   "part1": "cracks_shin_R",
+   "c0_offset": [
+    0.192,
+    -1.278,
+    -1.214
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_foot_R",
+   "part0": "shin_R",
+   "part1": "foot_R",
+   "c0_offset": [
+    0.213,
+    -2.016,
+    -0.053
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_foot_band_R",
+   "part0": "foot_R",
+   "part1": "foot_band_R",
+   "c0_offset": [
+    0.053,
+    -0.148,
+    -0.106
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  }
+ ],
+ "phases": [
+  {
+   "phase": 1,
+   "note": "as exported"
+  },
+  {
+   "phase": 2,
+   "note": "furnace_door open, lava drips"
+  },
+  {
+   "phase": 3,
+   "note": "game recolours hammer_head to Neon FF7A1A, furnace_door fully open, confetti"
+  }
+ ],
+ "clips": [
+  {
+   "name": "idle",
+   "duration_s": 4,
+   "loop": true
+  },
+  {
+   "name": "walk",
+   "duration_s": 2.6,
+   "loop": true
+  },
+  {
+   "name": "alert",
+   "duration_s": 1.4,
+   "loop": false
+  },
+  {
+   "name": "attack",
+   "duration_s": 2.8,
+   "loop": false
+  },
+  {
+   "name": "attack2",
+   "duration_s": 3,
+   "loop": false
+  },
+  {
+   "name": "hit",
+   "duration_s": 0.7,
+   "loop": false
+  },
+  {
+   "name": "stun",
+   "duration_s": 2,
+   "loop": true
+  },
+  {
+   "name": "stunned",
+   "duration_s": 3.2,
+   "loop": false
+  },
+  {
+   "name": "death",
+   "duration_s": 3.6,
+   "loop": false
+  },
+  {
+   "name": "respawn",
+   "duration_s": 2,
+   "loop": false
+  },
+  {
+   "name": "victory",
+   "duration_s": 3,
+   "loop": false
+  },
+  {
+   "name": "taunt",
+   "duration_s": 2.4,
+   "loop": false
+  },
+  {
+   "name": "entrance",
+   "duration_s": 4,
+   "loop": false
+  },
+  {
+   "name": "phase2",
+   "duration_s": 2.2,
+   "loop": false
+  },
+  {
+   "name": "phase3",
+   "duration_s": 2.6,
+   "loop": false
+  },
+  {
+   "name": "enrage",
+   "duration_s": 2.4,
+   "loop": false
+  },
+  {
+   "name": "attack1",
+   "duration_s": 2.8,
+   "loop": false
+  }
+ ],
+ "animations": [
+  {
+   "state": "idle",
+   "duration_s": 4,
+   "loop": true,
+   "windup_s": 0,
+   "action_s": 4,
+   "recovery_s": 0,
+   "moving_parts": [
+    "body",
+    "head_or_core",
+    "arm_L",
+    "forearm_L",
+    "hand_L",
+    "shoulder_L",
+    "arm_R",
+    "forearm_R",
+    "hammer_head",
+    "shoulder_R",
+    "weak_core_1",
+    "weak_core_2",
+    "weak_core_3",
+    "chest_gear",
+    "back_gear",
+    "furnace_door",
+    "back_gear_small",
+    "mouth_inner",
+    "eye_pupil_L",
+    "eye_pupil_R",
+    "eye_L",
+    "eye_R",
+    "brow_L",
+    "brow_R"
+   ]
+  },
+  {
+   "state": "walk",
+   "duration_s": 2.6,
+   "loop": true,
+   "windup_s": 0,
+   "action_s": 2.6,
+   "recovery_s": 0,
+   "moving_parts": [
+    "leg_L",
+    "shin_L",
+    "foot_L",
+    "forearm_L",
+    "hand_L",
+    "shoulder_L",
+    "leg_R",
+    "forearm_R",
+    "hammer_head",
+    "shoulder_R",
+    "body",
+    "head_or_core",
+    "furnace_door",
+    "brow_L",
+    "eye_L",
+    "brow_R",
+    "eye_R",
+    "arm_L",
+    "foot_R",
+    "arm_R",
+    "chest_gear",
+    "back_gear",
+    "back_gear_small",
+    "shin_R"
+   ]
+  },
+  {
+   "state": "alert",
+   "duration_s": 1.4,
+   "loop": false,
+   "windup_s": 0.3,
+   "action_s": 0.4,
+   "recovery_s": 0.7,
+   "moving_parts": [
+    "body",
+    "leg_L",
+    "shin_L",
+    "leg_R",
+    "shin_R",
+    "chest_gear",
+    "back_gear",
+    "back_gear_small",
+    "head_or_core",
+    "arm_L",
+    "hand_L",
+    "eye_L",
+    "arm_R",
+    "hammer_head",
+    "eye_R",
+    "furnace_door",
+    "jaw",
+    "mouth_inner",
+    "brow_L",
+    "brow_R",
+    "chimney"
+   ]
+  },
+  {
+   "state": "attack",
+   "duration_s": 2.8,
+   "loop": false,
+   "windup_s": 1.2,
+   "action_s": 0.35,
+   "recovery_s": 1.25,
+   "moving_parts": [
+    "arm_R",
+    "forearm_R",
+    "hammer_head",
+    "arm_L",
+    "forearm_L",
+    "body",
+    "leg_L",
+    "leg_R",
+    "weak_core_1",
+    "weak_core_2",
+    "weak_core_3",
+    "chest_gear",
+    "back_gear",
+    "furnace_door",
+    "back_gear_small",
+    "mouth_inner",
+    "eye_L",
+    "eye_R",
+    "head_or_core",
+    "shin_L",
+    "shin_R",
+    "jaw",
+    "brow_L",
+    "brow_R",
+    "chimney"
+   ]
+  },
+  {
+   "state": "attack2",
+   "duration_s": 3,
+   "loop": false,
+   "windup_s": 1.3,
+   "action_s": 0.5,
+   "recovery_s": 1.2,
+   "moving_parts": [
+    "body",
+    "head_or_core",
+    "arm_L",
+    "forearm_L",
+    "arm_R",
+    "forearm_R",
+    "leg_L",
+    "shin_L",
+    "leg_R",
+    "shin_R",
+    "weak_core_1",
+    "weak_core_2",
+    "weak_core_3",
+    "chimney",
+    "chest_gear",
+    "back_gear",
+    "back_gear_small",
+    "eye_L",
+    "eye_R",
+    "brow_L",
+    "brow_R",
+    "furnace_door",
+    "jaw",
+    "mouth_inner"
+   ]
+  },
+  {
+   "state": "hit",
+   "duration_s": 0.7,
+   "loop": false,
+   "windup_s": 0.08,
+   "action_s": 0.2,
+   "recovery_s": 0.42,
+   "moving_parts": [
+    "body",
+    "head_or_core",
+    "arm_L",
+    "arm_R",
+    "weak_core_1",
+    "weak_core_2",
+    "weak_core_3",
+    "chest_gear",
+    "back_gear",
+    "furnace_door",
+    "chimney",
+    "back_gear_small",
+    "jaw",
+    "mouth_inner",
+    "brow_L",
+    "eye_L",
+    "brow_R",
+    "eye_R",
+    "leg_L",
+    "leg_R"
+   ]
+  },
+  {
+   "state": "stun",
+   "duration_s": 2,
+   "loop": true,
+   "windup_s": 0,
+   "action_s": 2,
+   "recovery_s": 0,
+   "moving_parts": [
+    "head_or_core",
+    "body",
+    "arm_L",
+    "arm_R",
+    "jaw",
+    "mouth_inner",
+    "brow_L",
+    "eye_L",
+    "eye_pupil_L",
+    "brow_R",
+    "eye_R",
+    "eye_pupil_R",
+    "leg_L",
+    "leg_R",
+    "chest_gear",
+    "back_gear",
+    "back_gear_small"
+   ]
+  },
+  {
+   "state": "stunned",
+   "duration_s": 3.2,
+   "loop": false,
+   "windup_s": 0.6,
+   "action_s": 1.9,
+   "recovery_s": 0.7,
+   "moving_parts": [
+    "body",
+    "leg_L",
+    "shin_L",
+    "leg_R",
+    "shin_R",
+    "head_or_core",
+    "arm_L",
+    "forearm_L",
+    "arm_R",
+    "forearm_R",
+    "weak_core_1",
+    "weak_core_2",
+    "weak_core_3",
+    "chest_gear",
+    "back_gear",
+    "furnace_door",
+    "back_gear_small",
+    "jaw",
+    "mouth_inner",
+    "brow_L",
+    "eye_L",
+    "brow_R",
+    "eye_R",
+    "chimney"
+   ]
+  },
+  {
+   "state": "death",
+   "duration_s": 3.6,
+   "loop": false,
+   "windup_s": 1.2,
+   "action_s": 1.4,
+   "recovery_s": 1,
+   "moving_parts": [
+    "body",
+    "weak_core_1",
+    "weak_core_2",
+    "weak_core_3",
+    "chest_gear",
+    "back_gear",
+    "back_gear_small",
+    "mouth_inner",
+    "eye_L",
+    "eye_R",
+    "head_or_core",
+    "arm_L",
+    "shoulder_L",
+    "leg_L",
+    "shoulder_gear_L",
+    "arm_R",
+    "shoulder_R",
+    "leg_R",
+    "shoulder_gear_R",
+    "furnace_door",
+    "jaw",
+    "brow_L",
+    "brow_R",
+    "chimney"
+   ]
+  },
+  {
+   "state": "respawn",
+   "duration_s": 2,
+   "loop": false,
+   "windup_s": 0.2,
+   "action_s": 1.1,
+   "recovery_s": 0.7,
+   "moving_parts": [
+    "brow_L",
+    "eye_L",
+    "brow_R",
+    "eye_R",
+    "chest_gear",
+    "back_gear",
+    "back_gear_small",
+    "furnace_door",
+    "chimney"
+   ]
+  },
+  {
+   "state": "victory",
+   "duration_s": 3,
+   "loop": false,
+   "windup_s": 0.5,
+   "action_s": 1.9,
+   "recovery_s": 0.6,
+   "moving_parts": [
+    "body",
+    "leg_L",
+    "shin_L",
+    "leg_R",
+    "shin_R",
+    "arm_L",
+    "forearm_L",
+    "arm_R",
+    "forearm_R",
+    "head_or_core",
+    "chest_gear",
+    "back_gear",
+    "furnace_door",
+    "back_gear_small",
+    "jaw",
+    "mouth_inner",
+    "chimney",
+    "brow_L",
+    "brow_R"
+   ]
+  },
+  {
+   "state": "taunt",
+   "duration_s": 2.4,
+   "loop": false,
+   "windup_s": 0.5,
+   "action_s": 1.4,
+   "recovery_s": 0.5,
+   "moving_parts": [
+    "arm_L",
+    "forearm_L",
+    "arm_R",
+    "forearm_R",
+    "body",
+    "head_or_core",
+    "weak_core_1",
+    "weak_core_2",
+    "weak_core_3",
+    "chest_gear",
+    "back_gear",
+    "furnace_door",
+    "back_gear_small",
+    "mouth_inner",
+    "eye_L",
+    "eye_R",
+    "leg_L",
+    "leg_R",
+    "jaw",
+    "brow_L",
+    "brow_R"
+   ]
+  },
+  {
+   "state": "entrance",
+   "duration_s": 4,
+   "loop": false,
+   "windup_s": 1.4,
+   "action_s": 1.6,
+   "recovery_s": 1,
+   "moving_parts": [
+    "body",
+    "leg_L",
+    "shin_L",
+    "leg_R",
+    "shin_R",
+    "head_or_core",
+    "brow_L",
+    "eye_L",
+    "brow_R",
+    "eye_R",
+    "chest_gear",
+    "back_gear",
+    "back_gear_small",
+    "arm_L",
+    "forearm_L",
+    "arm_R",
+    "forearm_R",
+    "furnace_door",
+    "mouth_inner",
+    "hand_L",
+    "hose_L",
+    "hammer_head",
+    "hose_R",
+    "chimney",
+    "jaw"
+   ]
+  },
+  {
+   "state": "phase2",
+   "duration_s": 2.2,
+   "loop": false,
+   "windup_s": 0.6,
+   "action_s": 0.8,
+   "recovery_s": 0.8,
+   "moving_parts": [
+    "body",
+    "leg_L",
+    "shin_L",
+    "leg_R",
+    "shin_R",
+    "head_or_core",
+    "arm_L",
+    "forearm_L",
+    "hose_L",
+    "arm_R",
+    "forearm_R",
+    "hose_R",
+    "weak_core_1",
+    "weak_core_2",
+    "weak_core_3",
+    "chest_gear",
+    "back_gear",
+    "furnace_door",
+    "back_gear_small",
+    "mouth_inner",
+    "eye_L",
+    "eye_R",
+    "jaw",
+    "shoulder_L",
+    "shoulder_R",
+    "chimney",
+    "brow_L",
+    "brow_R"
+   ]
+  },
+  {
+   "state": "phase3",
+   "duration_s": 2.6,
+   "loop": false,
+   "windup_s": 0.7,
+   "action_s": 1,
+   "recovery_s": 0.9,
+   "moving_parts": [
+    "body",
+    "leg_L",
+    "shin_L",
+    "leg_R",
+    "shin_R",
+    "head_or_core",
+    "arm_L",
+    "forearm_L",
+    "hose_L",
+    "arm_R",
+    "forearm_R",
+    "hose_R",
+    "weak_core_1",
+    "weak_core_2",
+    "weak_core_3",
+    "chest_gear",
+    "back_gear",
+    "furnace_door",
+    "back_gear_small",
+    "mouth_inner",
+    "eye_L",
+    "eye_R",
+    "shoulder_L",
+    "shoulder_R",
+    "jaw",
+    "brow_L",
+    "brow_R",
+    "chimney",
+    "shoulder_gear_L",
+    "shoulder_gear_R"
+   ]
+  },
+  {
+   "state": "enrage",
+   "duration_s": 2.4,
+   "loop": false,
+   "windup_s": 0.6,
+   "action_s": 1.2,
+   "recovery_s": 0.6,
+   "moving_parts": [
+    "body",
+    "leg_L",
+    "shin_L",
+    "leg_R",
+    "shin_R",
+    "head_or_core",
+    "arm_L",
+    "forearm_L",
+    "hose_L",
+    "arm_R",
+    "forearm_R",
+    "hose_R",
+    "weak_core_1",
+    "weak_core_2",
+    "weak_core_3",
+    "chest_gear",
+    "back_gear",
+    "furnace_door",
+    "back_gear_small",
+    "mouth_inner",
+    "eye_L",
+    "eye_R",
+    "shoulder_L",
+    "shoulder_R",
+    "jaw",
+    "chimney",
+    "brow_L",
+    "brow_R"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,49 @@
+{
+ "id": "Boss_BogMother",
+ "version": 1,
+ "datum": "2026-12-24",
+ "prompt_version": "unbekannt",
+ "modell_in_claude_design": "unbekannt",
+ "limit_vorher_nachher": "nicht geliefert",
+ "hash_glb": "cfa10569712b68091f088aa129b215a7cd6db373478d8084bb9dcae88c0cc2e3",
+ "messung": {
+  "datei": "Boss_BogMother.glb",
+  "bytes": 893888,
+  "laenge_ok": true,
+  "dreiecke": 4984,
+  "budget": 5000,
+  "teile": 69,
+  "namen_eindeutig": true,
+  "generisch": [],
+  "extras_ok": 69,
+  "glow": 9,
+  "glow_falsch": [],
+  "color0": 69,
+  "clips": 15,
+  "clips_fehlen": [
+   "stun"
+  ],
+  "front": "-Z",
+  "root_id": "Boss_BogMother",
+  "root_unit": "1 = 1 stud",
+  "box": [
+   12.0,
+   11.2,
+   16.0
+  ],
+  "boden": -0.0,
+  "ziel": [
+   12.0,
+   14.0,
+   12.0
+  ],
+  "abw_prozent": [
+   0.0,
+   -20.0,
+   33.3
+  ],
+  "gruen": false
+ },
+ "urteil_skript": "rot",
+ "urteil_auge": "offen"
+}

@@ -1,0 +1,49 @@
+{
+ "id": "Boss_LeviathanBell",
+ "version": 1,
+ "datum": "2026-12-24",
+ "prompt_version": "unbekannt",
+ "modell_in_claude_design": "unbekannt",
+ "limit_vorher_nachher": "nicht geliefert",
+ "hash_glb": "fd472782c1da38d53fcb1fc9f7f4d8148ac74a083e9181552214328226953b68",
+ "messung": {
+  "datei": "Boss_LeviathanBell.glb",
+  "bytes": 1008872,
+  "laenge_ok": true,
+  "dreiecke": 5000,
+  "budget": 5000,
+  "teile": 77,
+  "namen_eindeutig": true,
+  "generisch": [
+   "head_or_core"
+  ],
+  "extras_ok": 77,
+  "glow": 8,
+  "glow_falsch": [],
+  "color0": 77,
+  "clips": 17,
+  "clips_fehlen": [],
+  "front": "-Z",
+  "root_id": "Boss_LeviathanBell",
+  "root_unit": "1 = 1 stud",
+  "box": [
+   8.0,
+   14.0,
+   11.0
+  ],
+  "boden": 0.0,
+  "ziel": [
+   12.0,
+   14.0,
+   12.0
+  ],
+  "abw_prozent": [
+   -33.3,
+   0.0,
+   -8.3
+  ],
+  "gruen": false
+ },
+ "urteil_skript": "rot",
+ "urteil_auge": "offen"
+}

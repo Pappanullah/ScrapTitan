@@ -1,0 +1,49 @@
+{
+ "id": "Boss_MagmaSmith",
+ "version": 1,
+ "datum": "2026-12-24",
+ "prompt_version": "unbekannt",
+ "modell_in_claude_design": "unbekannt",
+ "limit_vorher_nachher": "nicht geliefert",
+ "hash_glb": "19828c71abd17dbfaaef233414fe90c98e8f5e204ff9c61127e0284c55c62abc",
+ "messung": {
+  "datei": "Boss_MagmaSmith.glb",
+  "bytes": 954996,
+  "laenge_ok": true,
+  "dreiecke": 4994,
+  "budget": 5000,
+  "teile": 75,
+  "namen_eindeutig": true,
+  "generisch": [
+   "head_or_core"
+  ],
+  "extras_ok": 75,
+  "glow": 19,
+  "glow_falsch": [],
+  "color0": 75,
+  "clips": 17,
+  "clips_fehlen": [],
+  "front": "-Z",
+  "root_id": "Boss_MagmaSmith",
+  "root_unit": "1 = 1 stud",
+  "box": [
+   12.0,
+   14.0,
+   5.8
+  ],
+  "boden": -0.0,
+  "ziel": [
+   12.0,
+   14.0,
+   12.0
+  ],
+  "abw_prozent": [
+   0.0,
+   0.0,
+   -51.7
+  ],
+  "gruen": false
+ },
+ "urteil_skript": "rot",
+ "urteil_auge": "offen"
+}

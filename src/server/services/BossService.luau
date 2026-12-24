@@ -223,8 +223,15 @@ local function _dressMesh(model: Model, parts: { BasePart }, id: string, base: C
 		part.Parent = model
 		table.insert(parts, part)
 	end
+	-- MeshHitbox: nur das Modell selbst ist treffbar, die alten (breiteren) Koerper fallen weg
+	local meshHitbox = template:GetAttribute("MeshHitbox") == true
 	for _, old in oldParts do
-		old.Transparency = 1
+		if meshHitbox then
+			table.remove(parts, table.find(parts, old) :: number)
+			old:Destroy()
+		else
+			old.Transparency = 1
+		end
 	end
 end
 

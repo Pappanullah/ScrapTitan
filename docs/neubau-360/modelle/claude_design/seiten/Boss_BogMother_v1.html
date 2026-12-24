@@ -175,7 +175,7 @@ textarea{width:100%;height:320px;box-sizing:border-box;font:12px/1.4 ui-monospac
 <div class="cmp"><figure><div class="ref sheet" style="background-position:100% 67%" role="img" aria-label="Reference, back"></div><figcaption>Reference</figcaption></figure><figure><canvas data-shot="back" width="256" height="256" aria-label="Model, back"></canvas><figcaption>Model: back</figcaption></figure></div>
 <div class="cmp"><figure><div class="ref phases" style="background-position:99% 58%" role="img" aria-label="Reference, phase 3"></div><figcaption>Reference</figcaption></figure><figure><canvas data-shot="three" width="256" height="256" aria-label="Model, phase 3"></canvas><figcaption>Model: phase 3</figcaption></figure></div>
       <h2>Differences that remain, biggest first</h2>
-      <ol><li>Side view: the body sits more upright and shorter. The sheet shows a long turtle with a large flat-lying shell and a snout that reaches far forward.</li>
+      <ol><li>Side view: lower and longer now with the head carried forward, but the shell is still smaller and the snout shorter than on the sheet. The size is 12 x 11.2 x 16 studs, not the briefed 12 x 14 x 12.</li>
       <li>Surface detail: the sheet has dozens of rivets, panel seams, curved brass pipes and brass elbow and knee joints. The model has fewer, larger, faceted shapes because of the 5000 triangle budget.</li>
       <li>Froglets and face: the froglets are blocky with plain eyes and no mouths, and BogMother's mouth is a flatter crescent with a smaller tongue.</li>
       <li>Cap spots are hexagons; the sheet has round spots.</li>
@@ -212,9 +212,9 @@ textarea{width:100%;height:320px;box-sizing:border-box;font:12px/1.4 ui-monospac
       <h2>How each state feels</h2>
       <ul><li>Entrance: a crouch, a heavy leap, a landing that shakes the floor, then a roar.</li><li>Idle: proud and slow, sometimes looks at a froglet and croaks.</li><li>Walk: a waddle with a hat that arrives late.</li><li>Alert: a surprised hop, hat lifts.</li><li>Slam: she rears up for long enough to run away, then drops.</li><li>Spit: head back, a held breath, one big glob.</li><li>Hit: jelly wobble, froglets bounce.</li><li>Stun: hat askew, a slow sway.</li><li>Taunt: tips the hat and drums with her front feet.</li><li>Phase 2: calls four froglets out.</li><li>Phase 3: the hat opens like a lid on a third core, flowers appear.</li><li>Enrage: stamping and shouting.</li><li>Defeat: swells, turns pale, pops into pieces and coins.</li><li>Victory: two heavy hops and a wiggle.</li></ul>
       <h2>Still weak, worst first</h2>
-      <ol><li>Upright side view, see Compare.</li><li>Feet slide a little: the walk fits about 3 studs per second and there is no knee solver.</li><li>Phase changes are small on the model itself; most of the change is effects, blossoms and the open hat.</li><li>67 separate parts mean 67 MeshParts in Roblox, which is a lot for one character.</li><li>The third weak core is only reachable when the hat is open, so the game has to know that.</li><li>Faceted look up close, above all on the cap rim and the shell harness.</li></ol>
+      <ol><li>Shorter shell and snout than on the sheet, see Compare.</li><li>Feet slide a little: the walk fits about 3 studs per second and there is no knee solver.</li><li>Phase changes are small on the model itself; most of the change is effects, blossoms and the open hat.</li><li>67 separate parts mean 67 MeshParts in Roblox, which is a lot for one character.</li><li>The third weak core is only reachable when the hat is open, so the game has to know that.</li><li>Faceted look up close, above all on the cap rim and the shell harness.</li></ol>
       <h2>Ideas to try next</h2>
-      <ul><li>Lower the body and push the head forward for a turtle side view.</li><li>Merge same-colour parts into one for a lighter game version.</li><li>Round cap spots painted as vertex colour.</li><li>Lily flowers on the floor in phase 3.</li><li>Froglets with mouths.</li></ul>
+      <ul><li>A wider, flatter shell that overhangs the hind legs.</li><li>Merge same-colour parts into one for a lighter game version.</li><li>Round cap spots painted as vertex colour.</li><li>Lily flowers on the floor in phase 3.</li><li>Froglets with mouths.</li></ul>
       <h2>Next character</h2>
       <p>1. Set id, displayName and type in the spec. 2. Set targetSize and dims. 3. Set palette and glow. 4. Set personality and sound pitch. 5. A new body plan also needs new shapes in buildModel, its own states in the animator and a new pose function.</p>
 
@@ -358,8 +358,8 @@ function cone(s, base, tip, r, sides, col) {
    are a new spec. Only a different body plan needs new shapes in buildModel. */
 const SPEC0 = {
   id: 'Boss_BogMother', displayName: 'BogMother', type: 'BOSS', seed: 7,
-  targetSize: [12, 14, 12],
-  dims: { headSize: 1, capSize: 1, eyeSize: 0.92, shellSize: 1, bellySize: 1, stance: 3.55, froglet: 1 },
+  targetSize: [12, 11.2, 16],
+  dims: { headSize: 1, capSize: 1, eyeSize: 0.92, shellSize: 1, bellySize: 1, stance: 3.55, froglet: 1, flat: 0.72, shellLength: 1.35, headReach: 3.6, headDrop: 2.3 },
   palette: {
     body: '#6FA843', head: '#7FBD48', jaw: '#C6C876', belly_plate: '#C9C47C', shell: '#4C8034', shell_plate: '#76B348', tail: '#6FA843',
     arm: '#72AB45', forearm: '#6FA843', hand: '#77B048', leg: '#639A3C', foot: '#6FA843', claw: '#DCC88E', hind_claw: '#DCC88E',
@@ -680,6 +680,35 @@ function buildModel(spec) {
     for (let t = 0; t < r.p.length; t += 3) l.tri(flip(r.p[t]), flip(r.p[t + 2]), flip(r.p[t + 1]), r.c[t], r.c[t + 2], r.c[t + 1]);
     pivot[L] = flip(pivot[n]);
     if (tips[n]) tips[L] = flip(tips[n]);
+  }
+
+  /* turtle stance: low long shell, chest pulled into a neck, head carried forward.
+     x is never touched, so left and right stay exact mirrors */
+  {
+    const low = (y, k) => (y <= 2 ? y : 2 + (y - 2) * k), back = (z) => (z <= -0.5 ? z : -0.5 + (z + 0.5) * D.shellLength);
+    const HEADS = /^(head|jaw|mouth_inner|tongue|drool|nostril|mushroom_cap|cap_|weak_core_3|eye|ear)/, SHELL = /^(shell|lily_pad|blossom)/;
+    const CHEST = /^(body|belly_plate|chest_gear|weak_core_1|rivet_band|rust_patch|slime|arm_|forearm_|band_)/, RIGID = /^(back_gear|weak_core_2|side_gear|froglet|tail|orb|chest_gear|weak_core_1)/;
+    const HIND = /^(leg_|foot_|hind_claw)/;
+    const warp = (n, q) => {
+      if (HEADS.test(n)) return [q[0], q[1] - D.headDrop, q[2] - D.headReach];
+      if (SHELL.test(n) || /^(back_gear|weak_core_2|side_gear|froglet|tail)/.test(n)) return [q[0], low(q[1], D.flat), back(q[2])];
+      if (HIND.test(n)) return [q[0], q[1], q[2] + 0.9];
+      if (CHEST.test(n) || /^orb/.test(n)) {
+        const k = n === 'body' && q[2] < 0.5 ? Math.max(0, Math.min(1, (q[1] - 5) / 2.6)) : 0;
+        return [q[0], low(q[1], 0.86), q[2] - k * D.headReach * 0.85];
+      }
+      return q.slice();
+    };
+    const done = new Set();
+    const put = (q, w) => { done.add(q); q[0] = w[0]; q[1] = w[1]; q[2] = w[2]; };
+    for (const n of PART_NAMES) {
+      const at = pivot[n].slice(), to = warp(n, at), d = [to[0] - at[0], to[1] - at[1], to[2] - at[2]];
+      for (const q of soups[n].p) if (!done.has(q)) put(q, RIGID.test(n) ? [q[0] + d[0], q[1] + d[1], q[2] + d[2]] : warp(n, q));
+      if (!done.has(pivot[n])) put(pivot[n], to);
+    }
+    const loose = (q, n) => { if (q && !done.has(q)) put(q, warp(n, q)); };
+    for (const k in tips) loose(tips[k], { core: 'weak_core_1', back: 'weak_core_2', top: 'weak_core_3' }[k] || k);
+    bubblePts.forEach((q, i) => loose(q, i ? 'body' : 'head')); dripPts.forEach((q) => loose(q, 'jaw'));
   }
 
   /* finish: lowest point Y = 0, origin at footprint centre, then exactly the target size */

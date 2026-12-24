@@ -1,0 +1,47 @@
+{
+ "id": "CloudSniper",
+ "version": 1,
+ "datum": "2026-12-24",
+ "prompt_version": "unbekannt",
+ "modell_in_claude_design": "unbekannt",
+ "limit_vorher_nachher": "nicht geliefert",
+ "hash_glb": "84719f4518fec9f3fe3e75428478df88874b15b6442fc595ff09249ae6bc73a9",
+ "messung": {
+  "datei": "CloudSniper.glb",
+  "bytes": 347688,
+  "laenge_ok": true,
+  "dreiecke": 2489,
+  "budget": 2500,
+  "teile": 45,
+  "namen_eindeutig": true,
+  "generisch": [],
+  "extras_ok": 45,
+  "glow": 6,
+  "glow_falsch": [],
+  "color0": 45,
+  "clips": 11,
+  "clips_fehlen": [],
+  "front": "-Z",
+  "root_id": "CloudSniper",
+  "root_unit": "1 = 1 stud",
+  "box": [
+   5.0,
+   6.8,
+   7.5
+  ],
+  "boden": 0.0,
+  "ziel": [
+   5.0,
+   6.8,
+   7.5
+  ],
+  "abw_prozent": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "gruen": true
+ },
+ "urteil_skript": "gruen",
+ "urteil_auge": "offen"
+}

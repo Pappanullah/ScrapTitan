@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>CloudSniper showcase</title>
+<script src="./support.js"></script>
+<script src="__ENGINE__"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+a{color:#9a4708}a:hover{color:#6b3005}
+button{font:700 14px system-ui,sans-serif;color:#24161c;background:#fff;border:2px solid #24161c;border-radius:12px;min-height:44px;padding:6px 14px;cursor:pointer}
+button:hover{background:#fff1cc}button:disabled{opacity:.45;cursor:not-allowed}
+details summary{cursor:pointer;font-weight:800;min-height:32px}
+</style>
+</helmet>
+<div style="box-sizing: border-box; width: 100%; max-width: 1600px; margin: 0 auto; padding: 16px; display: flex; flex-direction: column; gap: 12px; font-family: system-ui, sans-serif; color: #24161c; background: #eaf6ff">
+  <div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: baseline; justify-content: space-between">
+    <h1 style="margin: 0; font-size: 28px; font-weight: 900">CloudSniper - Wolken-Schuetze</h1>
+    <div style="font-size: 14px; font-weight: 700">{{ headline }}</div>
+  </div>
+  <div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-start">
+    <div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 10px">
+      <div style="position: relative; height: 600px; border-radius: 20px; overflow: hidden; border: 3px solid #24161c; background: linear-gradient(#58b4f4, #b9e6ff 60%, #e8f8ff)">
+        <div aria-hidden="true" style="position: absolute; left: 6%; top: 12%; width: 150px; height: 42px; border-radius: 40px; background: #fff; opacity: .85; box-shadow: 40px -18px 0 4px #fff"></div>
+        <div aria-hidden="true" style="position: absolute; right: 9%; top: 28%; width: 120px; height: 36px; border-radius: 40px; background: #fff; opacity: .8; box-shadow: -34px -14px 0 2px #fff"></div>
+        <canvas ref="{{ setCanvas }}" aria-label="3D view of CloudSniper. Drag to orbit, click to hit, keys 1 to 9 play states." style="position: absolute; left: 0; top: 0; width: 100%; height: 100%"></canvas>
+        <canvas ref="{{ setOverlay }}" aria-hidden="true" style="position: absolute; left: 0; top: 0; width: 100%; height: 100%; pointer-events: none"></canvas>
+        <div style="position: absolute; left: 12px; top: 10px; font-size: 13px; font-weight: 800; background: rgba(255,255,255,.85); border-radius: 10px; padding: 6px 10px">{{ caption }}</div>
+        <div style="position: absolute; right: 12px; bottom: 10px; display: flex; gap: 8px; align-items: flex-end">
+          <canvas ref="{{ setThumbA }}" width="64" height="64" aria-label="Silhouette at 64 pixels" style="width: 64px; height: 64px; border: 2px solid #24161c; background: #fff"></canvas>
+          <canvas ref="{{ setThumbB }}" width="32" height="32" aria-label="Silhouette at 32 pixels" style="width: 32px; height: 32px; border: 2px solid #24161c; background: #fff"></canvas>
+        </div>
+        <canvas ref="{{ setGraph }}" width="150" height="40" aria-label="Frame time graph, the line marks 16.7 milliseconds" style="position: absolute; left: 12px; bottom: 10px; width: 150px; height: 40px; border-radius: 8px; background: rgba(255,255,255,.85)"></canvas>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; gap: 6px">
+        <button onClick="{{ demo }}" style="background: #ffd34d">{{ demoLabel }}</button>
+        <sc-for list="{{ states }}" as="s" hint-placeholder-count="12">
+          <button onClick="{{ s.go }}" style="{{ s.style }}">{{ s.label }}</button>
+        </sc-for>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; gap: 6px">
+        <sc-for list="{{ cameras }}" as="c" hint-placeholder-count="6"><button onClick="{{ c.go }}">{{ c.label }}</button></sc-for>
+        <button onClick="{{ reset }}">Reset</button>
+      </div>
+    </div>
+    <div style="flex: 1 1 380px; min-width: 0; background: #fff; border: 3px solid #24161c; border-radius: 20px; padding: 12px; display: flex; flex-direction: column; gap: 10px">
+      <div style="display: flex; flex-wrap: wrap; gap: 6px">
+        <sc-for list="{{ tabs }}" as="t" hint-placeholder-count="6"><button onClick="{{ t.go }}" style="{{ t.style }}">{{ t.label }}</button></sc-for>
+      </div>
+      <div style="font-size: 13px; font-weight: 700; min-height: 18px">{{ message }}</div>
+
+      <sc-if value="{{ isView }}" hint-placeholder-val="{{ true }}">
+        <div style="display: flex; flex-direction: column; gap: 8px; font-size: 14px">
+          <div style="display: flex; flex-wrap: wrap; gap: 6px">
+            <sc-for list="{{ toggles }}" as="g" hint-placeholder-count="10"><button onClick="{{ g.go }}" style="{{ g.style }}">{{ g.label }}</button></sc-for>
+          </div>
+          <sc-for list="{{ sliders }}" as="r" hint-placeholder-count="7">
+            <label style="display: grid; grid-template-columns: 110px minmax(0, 1fr) 44px; gap: 8px; align-items: center; min-height: 32px"><span>{{ r.label }}</span><input type="range" min="{{ r.min }}" max="{{ r.max }}" step="{{ r.step }}" value="{{ r.value }}" onChange="{{ r.set }}"><span>{{ r.value }}</span></label>
+          </sc-for>
+          <button onClick="{{ randomise }}">Randomise personality</button>
+          <div style="display: flex; flex-wrap: wrap; gap: 6px"><sc-for list="{{ palettes }}" as="p" hint-placeholder-count="4"><button onClick="{{ p.go }}" style="{{ p.style }}">{{ p.label }}</button></sc-for></div>
+          <div style="display: flex; flex-wrap: wrap; gap: 6px">
+            <button onClick="{{ glbGo }}" disabled="{{ glbOff }}" style="background: #b9f0a8">Download GLB</button>
+            <button onClick="{{ objGo }}">Download OBJ parts (zip)</button>
+            <button onClick="{{ copyGo }}">Copy manifest</button>
+            <button onClick="{{ shotGo }}">Screenshot</button>
+            <button onClick="{{ sheetGo }}">Contact sheet</button>
+          </div>
+          <textarea value="{{ manifestText }}" onChange="{{ noop }}" aria-label="Manifest text" style="display: {{ manifestShow }}; width: 100%; height: 120px; box-sizing: border-box; font-size: 11px"></textarea>
+          <div style="font-size: 13px; font-weight: 800">Reference: front, side, back, three quarter (same order as the camera buttons)</div>
+          <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px"><img src="__REF1__" alt="Reference front view" style="width: 100%; border-radius: 10px; border: 2px solid #24161c"><img src="__REF2__" alt="Reference side view" style="width: 100%; border-radius: 10px; border: 2px solid #24161c"><img src="__REF3__" alt="Reference back view" style="width: 100%; border-radius: 10px; border: 2px solid #24161c"><img src="__REF4__" alt="Reference three quarter view" style="width: 100%; border-radius: 10px; border: 2px solid #24161c"></div>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ isParts }}" hint-placeholder-val="{{ false }}">
+        <div style="display: flex; flex-direction: column; gap: 6px; font-size: 13px">
+          <div style="font-weight: 800">{{ budgetText }}</div>
+          <div style="height: 14px; border: 2px solid #24161c; border-radius: 8px; overflow: hidden"><div style="height: 100%; width: {{ budgetWidth }}; background: {{ budgetColor }}"></div></div>
+          <button onClick="{{ showAll }}">Show all parts</button>
+          <div style="max-height: 560px; overflow: auto; display: flex; flex-direction: column; gap: 2px">
+            <sc-for list="{{ partRows }}" as="p" hint-placeholder-count="12">
+              <button onClick="{{ p.go }}" style="{{ p.style }}">{{ p.label }}</button>
+            </sc-for>
+          </div>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ isCheck }}" hint-placeholder-val="{{ false }}">
+        <div style="display: flex; flex-direction: column; gap: 4px; font-size: 13px; max-height: 640px; overflow: auto">
+          <sc-for list="{{ checks }}" as="c" hint-placeholder-count="18">
+            <div style="display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: 8px; padding: 5px 0; border-bottom: 1px solid #d8d0d4"><b style="color: {{ c.color }}">{{ c.verdict }}</b><span><b>{{ c.name }}</b><br>{{ c.info }}</span></div>
+          </sc-for>
+          <button onClick="{{ perfGo }}">Run performance check (Death state)</button>
+          <div style="font-weight: 700">{{ perfText }}</div>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ isSound }}" hint-placeholder-val="{{ false }}">
+        <div style="display: flex; flex-direction: column; gap: 8px; font-size: 13px">
+          <div>Sound starts after the first click. Peak is held by a compressor at -12 dB threshold.</div>
+          <div style="display: flex; flex-wrap: wrap; gap: 6px"><sc-for list="{{ sounds }}" as="s" hint-placeholder-count="10"><button onClick="{{ s.go }}">{{ s.label }}</button></sc-for></div>
+          <div>{{ soundStats }}</div>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ isReview }}" hint-placeholder-val="{{ false }}">
+        <div style="display: flex; flex-direction: column; gap: 8px; font-size: 13px; line-height: 1.45; max-height: 660px; overflow: auto">
+          <sc-for list="{{ review }}" as="r" hint-placeholder-count="5">
+            <details><summary>{{ r.title }}</summary><div style="white-space: pre-line">{{ r.text }}</div></details>
+          </sc-for>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ isSpec }}" hint-placeholder-val="{{ false }}">
+        <div style="display: flex; flex-direction: column; gap: 8px; font-size: 13px">
+          <div>Character spec. Edit and press Apply. The seed changes the hand made irregularities.</div>
+          <textarea value="{{ specText }}" onChange="{{ specEdit }}" aria-label="Character spec JSON" spellcheck="false" style="width: 100%; height: 480px; box-sizing: border-box; font: 12px ui-monospace, monospace"></textarea>
+          <button onClick="{{ specApply }}" style="background: #b9f0a8">Apply</button>
+        </div>
+      </sc-if>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":900}}'>
+class Component extends DCLogic {
+  componentDidMount() {
+    this.alive = true;
+    const boot = () => {
+      if (!this.alive) return;
+      if (!window.MK || !this.canvas || !this.overlay) { this.wait = setTimeout(boot, 100); return; }
+      try { this.app = window.MK.createApp(this.canvas, this.overlay, {}); }
+      catch (e) { this.setState({ message: 'The viewer could not start: ' + e.message }); return; }
+      if (this.app.error) { this.setState({ message: this.app.error }); this.app = null; return; }
+      window.mkApp = this.app;
+      this.setState({ specText: JSON.stringify(this.app.spec, null, 1), message: 'Drag to turn, tap the robot to hit it.' });
+      this.thumbs();
+      this.timer = setInterval(() => this.setState({ beat: Date.now() }), 500);
+      this.graphTimer = setInterval(() => this.drawGraph(), 200);
+    };
+    this.wait = setTimeout(() => { if (!window.MK) this.setState({ message: 'The engine script did not load. Reload the page.' }); }, 6000);
+    boot();
+  }
+  componentWillUnmount() { this.alive = false; clearInterval(this.timer); clearInterval(this.graphTimer); clearTimeout(this.wait); if (this.app) this.app.dispose(); }
+  thumbs() {
+    if (!this.app || !this.thumbA || !this.thumbB) return;
+    this.thumbA.getContext('2d').drawImage(this.app.thumb(64, 'silhouette'), 0, 0);
+    this.thumbB.getContext('2d').drawImage(this.app.thumb(32, 'silhouette'), 0, 0);
+  }
+  drawGraph() {
+    if (!this.graph || !this.app) return;
+    const x = this.graph.getContext('2d'), f = this.app.fps.frames, i0 = this.app.fps.i;
+    x.clearRect(0, 0, 150, 40); x.fillStyle = '#c2271f'; x.fillRect(0, 40 - 16.7, 150, 1); x.fillStyle = '#24161c';
+    for (let i = 0; i < 75; i++) { const v = f[(i0 + 45 + i) % 120]; x.fillRect(i * 2, 40 - Math.min(40, v), 1.5, Math.min(40, v)); }
+  }
+  say(p) { Promise.resolve(p).then((m) => this.setState({ message: String(m) })); }
+  renderVals() {
+    const st = this.state || {};
+    const app = this.app;
+    const tab = st.tab || 'View';
+    this.refs_ = this.refs_ || {
+      c: (el) => { if (el) this.canvas = el; }, o: (el) => { if (el) this.overlay = el; },
+      a: (el) => { if (el) this.thumbA = el; }, g: (el) => { if (el) this.graph = el; }, b: (el) => { if (el) this.thumbB = el; }
+    };
+    const redraw = () => this.setState({ beat: Date.now() });
+    const btn = (on) => (on ? 'background: #ffd34d' : 'background: #fff');
+    const v = {
+      setCanvas: this.refs_.c, setOverlay: this.refs_.o, setThumbA: this.refs_.a, setThumbB: this.refs_.b, setGraph: this.refs_.g,
+      message: st.message || 'Loading the robot...', headline: '', caption: '', demoLabel: 'Auto-demo',
+      states: [], cameras: [], toggles: [], sliders: [], palettes: [], partRows: [], checks: [], sounds: [],
+      tabs: ['View', 'Parts', 'Check', 'Sound', 'Review', 'Spec'].map((n) => ({ label: n === 'Check' ? 'Spec check' : n, style: btn(tab === n), go: () => this.setState({ tab: n }) })),
+      isView: tab === 'View', isParts: tab === 'Parts', isCheck: tab === 'Check', isSound: tab === 'Sound', isReview: tab === 'Review', isSpec: tab === 'Spec',
+      glbOff: true, manifestText: st.manifest || '', manifestShow: st.manifest ? 'block' : 'none', noop: () => {},
+      perfText: st.perf || '', soundStats: '', specText: st.specText || '', budgetText: '', budgetWidth: '0%', budgetColor: '#2f8f3a',
+      review: window.MK_REVIEW || [],
+      demo: () => {}, reset: () => {}, randomise: () => {}, glbGo: () => {}, objGo: () => {}, copyGo: () => {}, shotGo: () => {}, sheetGo: () => {}, showAll: () => {}, perfGo: () => {},
+      specEdit: (e) => this.setState({ specText: e.target.value }), specApply: () => {}
+    };
+    if (!app) return v;
+    const ui = app.ui, m = app.model, t = app.test;
+    const tris = app.drawn, over = tris > m.spec.budget;
+    v.headline = tris + ' / ' + m.spec.budget + ' triangles | ' + m.parts.length + ' parts | seed ' + app.spec.seed + ' | ' + Math.round(app.fps.avg) + ' fps (worst ' + Math.round(app.fps.worst) + ' ms) | particles ' + app.parts.count + ' / 400 | ' + (t.ok ? 'all checks PASS' : 'a check FAILS');
+    v.caption = 'State: ' + app.state + (app.demo ? ' (auto-demo)' : '') + (ui.paused ? ' - paused' : '');
+    v.demoLabel = app.demo ? 'Stop demo' : 'Auto-demo';
+    v.demo = () => { app.autoDemo(); redraw(); };
+    v.states = app.STATES.map((s) => ({ label: s, style: btn(app.state === s), go: () => { app.setState(s); redraw(); } }));
+    v.cameras = app.PRESETS.map((n) => ({ label: n, go: () => app.preset(n) })).concat([{ label: 'Thumbnail 64 px', go: () => { this.thumbs(); this.say('Silhouette thumbnails refreshed, bottom right.'); } }]);
+    v.reset = () => { app.reset(); redraw(); };
+    const tg = (label, on, fn) => ({ label: label, style: btn(on), go: () => { fn(); redraw(); } });
+    v.toggles = [
+      tg('Turntable', ui.turntable, () => { ui.turntable = !ui.turntable; }), tg('Pause', ui.paused, () => { ui.paused = !ui.paused; }),
+      tg('Wireframe', ui.wire, () => { ui.wire = !ui.wire; }), tg('Flat colour', ui.mode === 'flat', () => { ui.mode = ui.mode === 'flat' ? 'toon' : 'flat'; }),
+      tg('Silhouette', ui.mode === 'silhouette', () => { ui.mode = ui.mode === 'silhouette' ? 'toon' : 'silhouette'; this.thumbs(); }),
+      tg('Normals', ui.mode === 'normals', () => { ui.mode = ui.mode === 'normals' ? 'toon' : 'normals'; }),
+      tg('Outline (preview only)', ui.outline, () => { ui.outline = !ui.outline; }), tg('High contrast outline', ui.contrast, () => { ui.contrast = !ui.contrast; if (ui.contrast) ui.outline = true; }),
+      tg('Reduce effects', ui.reduce, () => { ui.reduce = !ui.reduce; }), tg('Mute', app.audio.muted, () => app.audio.mute(!app.audio.muted)),
+      tg('No damage numbers', ui.noNumbers, () => { ui.noNumbers = !ui.noNumbers; }),
+      tg('Colour vision: ' + ui.cb, ui.cb !== 'none', () => { const l = ['none', 'protan', 'deutan', 'tritan', 'grey']; ui.cb = l[(l.indexOf(ui.cb) + 1) % 5]; })
+    ];
+    const sl = (label, value, min, max, step, set) => ({ label: label, value: value, min: min, max: max, step: step, set: (e) => { set(+e.target.value); redraw(); } });
+    const per = app.spec.personality;
+    v.sliders = [
+      sl('Explode parts', ui.explode, 0, 1, 0.05, (x) => { ui.explode = x; }), sl('Size', ui.size, 0.5, 1.5, 0.05, (x) => { ui.size = x; }), sl('Play speed', ui.speed, 0.1, 2, 0.1, (x) => { ui.speed = x; }),
+      sl('Pace', per.speed, 0.5, 1.6, 0.05, (x) => { per.speed = x; }), sl('Bounce', per.bounce, 0, 2, 0.05, (x) => { per.bounce = x; }),
+      sl('Anticipation', per.anticipation, 0.3, 1.6, 0.05, (x) => { per.anticipation = x; }), sl('Overshoot', per.overshoot, 0, 2, 0.05, (x) => { per.overshoot = x; })
+    ];
+    v.randomise = () => { app.randomPersonality(); redraw(); };
+    v.palettes = app.PALETTES.map((n) => ({ label: n, style: btn(ui.palette === n), go: () => { app.palette(n); this.thumbs(); redraw(); } }));
+    v.glbOff = !t.ok;
+    v.glbGo = () => this.say(app.downloadGLB());
+    v.objGo = () => this.say(app.downloadOBJ());
+    v.shotGo = () => this.say(app.screenshot());
+    v.sheetGo = () => this.say(app.sheet());
+    v.copyGo = () => {
+      const text = app.manifestText();
+      this.setState({ manifest: text });
+      if (navigator.clipboard) navigator.clipboard.writeText(text).then(() => this.say('Manifest copied.'), () => this.say('Copy was blocked. Select the text below.'));
+    };
+    v.budgetText = tris + ' of ' + m.spec.budget + ' triangles';
+    v.budgetWidth = Math.min(100, (100 * tris) / m.spec.budget) + '%';
+    v.budgetColor = over ? '#c2271f' : '#2f8f3a';
+    v.showAll = () => { ui.hidden = {}; redraw(); };
+    if (tab === 'Parts') v.partRows = m.parts.map((p) => ({ label: p.name + '  |  ' + p.triCount + ' tris  |  ' + p.hex + (p.glow ? ' glow' : '') + (ui.hidden[p.name] ? '  |  hidden' : ''), style: 'text-align: left; min-height: 32px; font-weight: 600; font-size: 12px; border-width: 1px; border-left: 12px solid #' + p.hex + (ui.hidden[p.name] ? '; opacity: .5' : ''), go: () => { ui.hidden[p.name] = !ui.hidden[p.name]; redraw(); } }));
+    v.checks = t.rows.map((r) => ({ verdict: r.ok ? 'PASS' : 'FAIL', color: r.ok ? '#1f7a2e' : '#b3201a', name: r.name, info: r.info }));
+    v.perfGo = () => { const r = app.perf(); this.setState({ perf: 'Death state, 180 frames: average ' + r.avgMs.toFixed(1) + ' ms per frame, worst ' + r.worstMs.toFixed(1) + ' ms, peak ' + r.peak + ' particles.' }); };
+    v.sounds = app.audio.names.map((n) => ({ label: n, go: () => { app.audio.unlock(); app.audio.play(n); redraw(); } }));
+    v.soundStats = 'Played ' + app.audio.played + ', held back by the 2 per second limit ' + app.audio.blocked + (app.audio.muted ? ', muted' : '');
+    v.specApply = () => { this.say(app.applySpec(this.state.specText)); this.thumbs(); };
+    return v;
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,1832 @@
+{
+ "id": "CloudSniper",
+ "type": "ENEMY",
+ "unit": "1 = 1 stud",
+ "front": "-Z",
+ "total_triangles": 2489,
+ "budget": 2500,
+ "bbox": [
+  5,
+  6.8,
+  7.5
+ ],
+ "ground_offset": 0,
+ "symmetry_error": 0.055,
+ "fit_scale_per_axis": [
+  0.962,
+  0.993,
+  0.97
+ ],
+ "parts": [
+  {
+   "name": "cloud",
+   "game_name": "CloudSniper__cloud__DFEAF2",
+   "triangles": 455,
+   "vertices": 278,
+   "size": [
+    4.669,
+    2.646,
+    4.595
+   ],
+   "pivot": [
+    0.12,
+    1.092,
+    1.508
+   ],
+   "parent": "CloudSniper",
+   "colour": "#DFEAF2",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "cloud_nozzle",
+   "game_name": "CloudSniper__cloud_nozzle__C99440",
+   "triangles": 92,
+   "vertices": 96,
+   "size": [
+    1.13,
+    0.995,
+    1.306
+   ],
+   "pivot": [
+    1.371,
+    0.774,
+    -0.093
+   ],
+   "parent": "cloud",
+   "colour": "#C99440",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "cloud_vent",
+   "game_name": "CloudSniper__cloud_vent__7FE8FF",
+   "triangles": 28,
+   "vertices": 32,
+   "size": [
+    0.497,
+    0.523,
+    0.391
+   ],
+   "pivot": [
+    1.776,
+    0.556,
+    -0.947
+   ],
+   "parent": "cloud_nozzle",
+   "colour": "#7FE8FF",
+   "glow": true,
+   "roblox_material": "Neon"
+  },
+  {
+   "name": "body",
+   "game_name": "CloudSniper__body__5D9DC6",
+   "triangles": 72,
+   "vertices": 56,
+   "size": [
+    1.634,
+    2.025,
+    1.382
+   ],
+   "pivot": [
+    0.12,
+    2.531,
+    1.557
+   ],
+   "parent": "cloud",
+   "colour": "#5D9DC6",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "body_trim",
+   "game_name": "CloudSniper__body_trim__C99440",
+   "triangles": 40,
+   "vertices": 56,
+   "size": [
+    1.79,
+    1.018,
+    1.805
+   ],
+   "pivot": [
+    0.12,
+    2.978,
+    1.557
+   ],
+   "parent": "body",
+   "colour": "#C99440",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "tank_back",
+   "game_name": "CloudSniper__tank_back__AD7C3A",
+   "triangles": 44,
+   "vertices": 96,
+   "size": [
+    1.492,
+    1.688,
+    0.873
+   ],
+   "pivot": [
+    0.12,
+    3.474,
+    2.139
+   ],
+   "parent": "body",
+   "colour": "#AD7C3A",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "tank_panel",
+   "game_name": "CloudSniper__tank_panel__3A3440",
+   "triangles": 24,
+   "vertices": 48,
+   "size": [
+    1.039,
+    0.893,
+    0.175
+   ],
+   "pivot": [
+    0.12,
+    3.574,
+    3.012
+   ],
+   "parent": "tank_back",
+   "colour": "#3A3440",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "tank_stripe",
+   "game_name": "CloudSniper__tank_stripe__9CCBB0",
+   "triangles": 12,
+   "vertices": 24,
+   "size": [
+    0.529,
+    0.199,
+    0.175
+   ],
+   "pivot": [
+    -0.169,
+    4.02,
+    3.012
+   ],
+   "parent": "tank_back",
+   "colour": "#9CCBB0",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "tank_lamp",
+   "game_name": "CloudSniper__tank_lamp__7FE8FF",
+   "triangles": 28,
+   "vertices": 32,
+   "size": [
+    0.366,
+    0.377,
+    0.194
+   ],
+   "pivot": [
+    -0.169,
+    3.693,
+    3.012
+   ],
+   "parent": "tank_back",
+   "colour": "#7FE8FF",
+   "glow": true,
+   "roblox_material": "Neon"
+  },
+  {
+   "name": "tank_pipe",
+   "game_name": "CloudSniper__tank_pipe__C99440",
+   "triangles": 36,
+   "vertices": 83,
+   "size": [
+    0.642,
+    1.061,
+    0.744
+   ],
+   "pivot": [
+    0.649,
+    4.368,
+    2.527
+   ],
+   "parent": "tank_back",
+   "colour": "#C99440",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "head",
+   "game_name": "CloudSniper__head__5D9DC6",
+   "triangles": 168,
+   "vertices": 86,
+   "size": [
+    2.156,
+    2.068,
+    2.022
+   ],
+   "pivot": [
+    0.12,
+    4.318,
+    1.411
+   ],
+   "parent": "body",
+   "colour": "#5D9DC6",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "head_trim",
+   "game_name": "CloudSniper__head_trim__C99440",
+   "triangles": 12,
+   "vertices": 24,
+   "size": [
+    0.77,
+    0.964,
+    0.391
+   ],
+   "pivot": [
+    0.12,
+    5.361,
+    2.187
+   ],
+   "parent": "head",
+   "colour": "#C99440",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "ear_caps",
+   "game_name": "CloudSniper__ear_caps__C99440",
+   "triangles": 56,
+   "vertices": 64,
+   "size": [
+    2.502,
+    0.794,
+    0.776
+   ],
+   "pivot": [
+    0.12,
+    5.063,
+    1.314
+   ],
+   "parent": "head",
+   "colour": "#C99440",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "face_plate",
+   "game_name": "CloudSniper__face_plate__C99440",
+   "triangles": 56,
+   "vertices": 120,
+   "size": [
+    1.251,
+    0.893,
+    0.485
+   ],
+   "pivot": [
+    0.12,
+    4.616,
+    0.441
+   ],
+   "parent": "head",
+   "colour": "#C99440",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "mouth_slot",
+   "game_name": "CloudSniper__mouth_slot__3A3440",
+   "triangles": 12,
+   "vertices": 24,
+   "size": [
+    0.481,
+    0.159,
+    0.155
+   ],
+   "pivot": [
+    0.12,
+    4.527,
+    0.198
+   ],
+   "parent": "face_plate",
+   "colour": "#3A3440",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "eye_ring_L",
+   "game_name": "CloudSniper__eye_ring_L__C99440",
+   "triangles": 64,
+   "vertices": 64,
+   "size": [
+    0.905,
+    0.933,
+    0.291
+   ],
+   "pivot": [
+    -0.342,
+    5.162,
+    0.401
+   ],
+   "parent": "head",
+   "colour": "#C99440",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "eye_L",
+   "game_name": "CloudSniper__eye_L__FFF0A0",
+   "triangles": 36,
+   "vertices": 40,
+   "size": [
+    0.635,
+    0.623,
+    0.272
+   ],
+   "pivot": [
+    -0.342,
+    5.162,
+    0.353
+   ],
+   "parent": "head",
+   "colour": "#FFF0A0",
+   "glow": true,
+   "roblox_material": "Neon"
+  },
+  {
+   "name": "eye_pupil_L",
+   "game_name": "CloudSniper__eye_pupil_L__3A3440",
+   "triangles": 28,
+   "vertices": 32,
+   "size": [
+    0.289,
+    0.298,
+    0.155
+   ],
+   "pivot": [
+    -0.342,
+    5.162,
+    0.091
+   ],
+   "parent": "eye_L",
+   "colour": "#3A3440",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "eye_ring_R",
+   "game_name": "CloudSniper__eye_ring_R__C99440",
+   "triangles": 64,
+   "vertices": 64,
+   "size": [
+    0.905,
+    0.933,
+    0.291
+   ],
+   "pivot": [
+    0.582,
+    5.162,
+    0.401
+   ],
+   "parent": "head",
+   "colour": "#C99440",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "eye_R",
+   "game_name": "CloudSniper__eye_R__FFF0A0",
+   "triangles": 36,
+   "vertices": 40,
+   "size": [
+    0.635,
+    0.623,
+    0.272
+   ],
+   "pivot": [
+    0.582,
+    5.162,
+    0.353
+   ],
+   "parent": "head",
+   "colour": "#FFF0A0",
+   "glow": true,
+   "roblox_material": "Neon"
+  },
+  {
+   "name": "eye_pupil_R",
+   "game_name": "CloudSniper__eye_pupil_R__3A3440",
+   "triangles": 28,
+   "vertices": 32,
+   "size": [
+    0.289,
+    0.298,
+    0.155
+   ],
+   "pivot": [
+    0.582,
+    5.162,
+    0.091
+   ],
+   "parent": "eye_R",
+   "colour": "#3A3440",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "goggles",
+   "game_name": "CloudSniper__goggles__AD7C3A",
+   "triangles": 140,
+   "vertices": 152,
+   "size": [
+    1.732,
+    0.857,
+    0.656
+   ],
+   "pivot": [
+    0.12,
+    5.807,
+    0.877
+   ],
+   "parent": "head",
+   "colour": "#AD7C3A",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "goggle_glass",
+   "game_name": "CloudSniper__goggle_glass__A9DEEA",
+   "triangles": 48,
+   "vertices": 56,
+   "size": [
+    1.418,
+    0.481,
+    0.38
+   ],
+   "pivot": [
+    0.12,
+    5.976,
+    0.538
+   ],
+   "parent": "goggles",
+   "colour": "#A9DEEA",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "antenna",
+   "game_name": "CloudSniper__antenna__AD7C3A",
+   "triangles": 26,
+   "vertices": 40,
+   "size": [
+    0.364,
+    1.228,
+    0.185
+   ],
+   "pivot": [
+    1.198,
+    5.41,
+    1.314
+   ],
+   "parent": "head",
+   "colour": "#AD7C3A",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "antenna_tip",
+   "game_name": "CloudSniper__antenna_tip__C99440",
+   "triangles": 36,
+   "vertices": 72,
+   "size": [
+    0.366,
+    0.377,
+    0.319
+   ],
+   "pivot": [
+    1.429,
+    6.502,
+    1.314
+   ],
+   "parent": "antenna",
+   "colour": "#C99440",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "cannon_base",
+   "game_name": "CloudSniper__cannon_base__AD7C3A",
+   "triangles": 68,
+   "vertices": 144,
+   "size": [
+    1.804,
+    1.317,
+    2.44
+   ],
+   "pivot": [
+    0.512,
+    3.625,
+    0.453
+   ],
+   "parent": "body",
+   "colour": "#AD7C3A",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "cannon_barrel",
+   "game_name": "CloudSniper__cannon_barrel__59636F",
+   "triangles": 36,
+   "vertices": 40,
+   "size": [
+    2.222,
+    0.974,
+    2.858
+   ],
+   "pivot": [
+    -0.089,
+    3.548,
+    -0.481
+   ],
+   "parent": "cannon_base",
+   "colour": "#59636F",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "cannon_rings",
+   "game_name": "CloudSniper__cannon_rings__C99440",
+   "triangles": 128,
+   "vertices": 128,
+   "size": [
+    2.776,
+    1.413,
+    3.451
+   ],
+   "pivot": [
+    -1.701,
+    3.339,
+    -2.987
+   ],
+   "parent": "cannon_barrel",
+   "colour": "#C99440",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "cannon_core",
+   "game_name": "CloudSniper__cannon_core__7FE8FF",
+   "triangles": 28,
+   "vertices": 32,
+   "size": [
+    0.7,
+    0.713,
+    0.608
+   ],
+   "pivot": [
+    -1.805,
+    3.326,
+    -3.15
+   ],
+   "parent": "cannon_barrel",
+   "colour": "#7FE8FF",
+   "glow": true,
+   "roblox_material": "Neon"
+  },
+  {
+   "name": "cannon_sight",
+   "game_name": "CloudSniper__cannon_sight__C99440",
+   "triangles": 72,
+   "vertices": 128,
+   "size": [
+    1.217,
+    0.666,
+    1.573
+   ],
+   "pivot": [
+    0.225,
+    3.985,
+    0.006
+   ],
+   "parent": "cannon_base",
+   "colour": "#C99440",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "sight_lens",
+   "game_name": "CloudSniper__sight_lens__7FE8FF",
+   "triangles": 28,
+   "vertices": 32,
+   "size": [
+    0.377,
+    0.396,
+    0.331
+   ],
+   "pivot": [
+    -0.219,
+    4.186,
+    -0.684
+   ],
+   "parent": "cannon_sight",
+   "colour": "#7FE8FF",
+   "glow": true,
+   "roblox_material": "Neon"
+  },
+  {
+   "name": "arm_L",
+   "game_name": "CloudSniper__arm_L__5D9DC6",
+   "triangles": 56,
+   "vertices": 106,
+   "size": [
+    1.04,
+    1.372,
+    0.994
+   ],
+   "pivot": [
+    -0.843,
+    3.921,
+    1.508
+   ],
+   "parent": "body",
+   "colour": "#5D9DC6",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "arm_joint_L",
+   "game_name": "CloudSniper__arm_joint_L__C99440",
+   "triangles": 30,
+   "vertices": 60,
+   "size": [
+    0.522,
+    0.596,
+    0.554
+   ],
+   "pivot": [
+    -1.247,
+    3.097,
+    1.071
+   ],
+   "parent": "arm_L",
+   "colour": "#C99440",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "forearm_L",
+   "game_name": "CloudSniper__forearm_L__3F729B",
+   "triangles": 20,
+   "vertices": 36,
+   "size": [
+    1.299,
+    0.475,
+    1.781
+   ],
+   "pivot": [
+    -1.247,
+    3.097,
+    1.071
+   ],
+   "parent": "arm_L",
+   "colour": "#3F729B",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "hand_L",
+   "game_name": "CloudSniper__hand_L__3A3440",
+   "triangles": 24,
+   "vertices": 48,
+   "size": [
+    0.689,
+    0.692,
+    0.665
+   ],
+   "pivot": [
+    -0.193,
+    3.117,
+    -0.643
+   ],
+   "parent": "cannon_base",
+   "colour": "#3A3440",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "arm_R",
+   "game_name": "CloudSniper__arm_R__5D9DC6",
+   "triangles": 56,
+   "vertices": 106,
+   "size": [
+    1.04,
+    1.372,
+    0.994
+   ],
+   "pivot": [
+    1.082,
+    3.921,
+    1.508
+   ],
+   "parent": "body",
+   "colour": "#5D9DC6",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "arm_joint_R",
+   "game_name": "CloudSniper__arm_joint_R__C99440",
+   "triangles": 30,
+   "vertices": 60,
+   "size": [
+    0.522,
+    0.596,
+    0.554
+   ],
+   "pivot": [
+    1.487,
+    3.097,
+    1.071
+   ],
+   "parent": "arm_R",
+   "colour": "#C99440",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "forearm_R",
+   "game_name": "CloudSniper__forearm_R__3F729B",
+   "triangles": 20,
+   "vertices": 36,
+   "size": [
+    1.074,
+    0.47,
+    0.862
+   ],
+   "pivot": [
+    1.487,
+    3.097,
+    1.071
+   ],
+   "parent": "arm_R",
+   "colour": "#3F729B",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "hand_R",
+   "game_name": "CloudSniper__hand_R__3A3440",
+   "triangles": 24,
+   "vertices": 48,
+   "size": [
+    0.689,
+    0.692,
+    0.665
+   ],
+   "pivot": [
+    0.538,
+    3.083,
+    0.494
+   ],
+   "parent": "cannon_base",
+   "colour": "#3A3440",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "leg_L",
+   "game_name": "CloudSniper__leg_L__5D9DC6",
+   "triangles": 20,
+   "vertices": 36,
+   "size": [
+    0.861,
+    0.811,
+    1.295
+   ],
+   "pivot": [
+    -0.409,
+    2.73,
+    1.266
+   ],
+   "parent": "body",
+   "colour": "#5D9DC6",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "leg_joint_L",
+   "game_name": "CloudSniper__leg_joint_L__C99440",
+   "triangles": 30,
+   "vertices": 60,
+   "size": [
+    0.731,
+    0.834,
+    0.775
+   ],
+   "pivot": [
+    -0.8,
+    2.958,
+    0.198
+   ],
+   "parent": "leg_L",
+   "colour": "#C99440",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "shin_L",
+   "game_name": "CloudSniper__shin_L__5D9DC6",
+   "triangles": 64,
+   "vertices": 132,
+   "size": [
+    0.731,
+    1.362,
+    1.517
+   ],
+   "pivot": [
+    -0.8,
+    2.958,
+    0.198
+   ],
+   "parent": "leg_L",
+   "colour": "#5D9DC6",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "leg_R",
+   "game_name": "CloudSniper__leg_R__5D9DC6",
+   "triangles": 20,
+   "vertices": 36,
+   "size": [
+    0.86,
+    0.811,
+    1.294
+   ],
+   "pivot": [
+    0.649,
+    2.73,
+    1.266
+   ],
+   "parent": "body",
+   "colour": "#5D9DC6",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "leg_joint_R",
+   "game_name": "CloudSniper__leg_joint_R__C99440",
+   "triangles": 30,
+   "vertices": 60,
+   "size": [
+    0.731,
+    0.834,
+    0.775
+   ],
+   "pivot": [
+    1.038,
+    2.958,
+    0.198
+   ],
+   "parent": "leg_R",
+   "colour": "#C99440",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  },
+  {
+   "name": "shin_R",
+   "game_name": "CloudSniper__shin_R__5D9DC6",
+   "triangles": 64,
+   "vertices": 132,
+   "size": [
+    0.731,
+    1.362,
+    1.517
+   ],
+   "pivot": [
+    1.038,
+    2.958,
+    0.198
+   ],
+   "parent": "leg_R",
+   "colour": "#5D9DC6",
+   "glow": false,
+   "roblox_material": "SmoothPlastic"
+  }
+ ],
+ "roblox_joints": [
+  {
+   "name": "j_cloud",
+   "part0": "CloudSniper",
+   "part1": "cloud",
+   "c0_offset": [
+    0.12,
+    1.092,
+    1.508
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_cloud_nozzle",
+   "part0": "cloud",
+   "part1": "cloud_nozzle",
+   "c0_offset": [
+    1.251,
+    -0.318,
+    -1.601
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_cloud_vent",
+   "part0": "cloud_nozzle",
+   "part1": "cloud_vent",
+   "c0_offset": [
+    0.404,
+    -0.218,
+    -0.854
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_body",
+   "part0": "cloud",
+   "part1": "body",
+   "c0_offset": [
+    0,
+    1.439,
+    0.049
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_body_trim",
+   "part0": "body",
+   "part1": "body_trim",
+   "c0_offset": [
+    0,
+    0.447,
+    0
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_tank_back",
+   "part0": "body",
+   "part1": "tank_back",
+   "c0_offset": [
+    0,
+    0.943,
+    0.582
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_tank_panel",
+   "part0": "tank_back",
+   "part1": "tank_panel",
+   "c0_offset": [
+    0,
+    0.099,
+    0.873
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_tank_stripe",
+   "part0": "tank_back",
+   "part1": "tank_stripe",
+   "c0_offset": [
+    -0.289,
+    0.546,
+    0.873
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_tank_lamp",
+   "part0": "tank_back",
+   "part1": "tank_lamp",
+   "c0_offset": [
+    -0.289,
+    0.218,
+    0.873
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_tank_pipe",
+   "part0": "tank_back",
+   "part1": "tank_pipe",
+   "c0_offset": [
+    0.529,
+    0.893,
+    0.388
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_head",
+   "part0": "body",
+   "part1": "head",
+   "c0_offset": [
+    0,
+    1.787,
+    -0.146
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_head_trim",
+   "part0": "head",
+   "part1": "head_trim",
+   "c0_offset": [
+    0,
+    1.042,
+    0.776
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_ear_caps",
+   "part0": "head",
+   "part1": "ear_caps",
+   "c0_offset": [
+    0,
+    0.745,
+    -0.097
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_face_plate",
+   "part0": "head",
+   "part1": "face_plate",
+   "c0_offset": [
+    0,
+    0.298,
+    -0.97
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_mouth_slot",
+   "part0": "face_plate",
+   "part1": "mouth_slot",
+   "c0_offset": [
+    0,
+    -0.089,
+    -0.243
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_eye_ring_L",
+   "part0": "head",
+   "part1": "eye_ring_L",
+   "c0_offset": [
+    -0.462,
+    0.844,
+    -1.01
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_eye_L",
+   "part0": "head",
+   "part1": "eye_L",
+   "c0_offset": [
+    -0.462,
+    0.844,
+    -1.059
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_eye_pupil_L",
+   "part0": "eye_L",
+   "part1": "eye_pupil_L",
+   "c0_offset": [
+    0,
+    0,
+    -0.262
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_eye_ring_R",
+   "part0": "head",
+   "part1": "eye_ring_R",
+   "c0_offset": [
+    0.462,
+    0.844,
+    -1.01
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_eye_R",
+   "part0": "head",
+   "part1": "eye_R",
+   "c0_offset": [
+    0.462,
+    0.844,
+    -1.059
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_eye_pupil_R",
+   "part0": "eye_R",
+   "part1": "eye_pupil_R",
+   "c0_offset": [
+    0,
+    0,
+    -0.262
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_goggles",
+   "part0": "head",
+   "part1": "goggles",
+   "c0_offset": [
+    0,
+    1.489,
+    -0.534
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_goggle_glass",
+   "part0": "goggles",
+   "part1": "goggle_glass",
+   "c0_offset": [
+    0,
+    0.169,
+    -0.34
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_antenna",
+   "part0": "head",
+   "part1": "antenna",
+   "c0_offset": [
+    1.078,
+    1.092,
+    -0.097
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_antenna_tip",
+   "part0": "antenna",
+   "part1": "antenna_tip",
+   "c0_offset": [
+    0.231,
+    1.092,
+    0
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_cannon_base",
+   "part0": "body",
+   "part1": "cannon_base",
+   "c0_offset": [
+    0.392,
+    1.094,
+    -1.103
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_cannon_barrel",
+   "part0": "cannon_base",
+   "part1": "cannon_barrel",
+   "c0_offset": [
+    -0.601,
+    -0.078,
+    -0.934
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_cannon_rings",
+   "part0": "cannon_barrel",
+   "part1": "cannon_rings",
+   "c0_offset": [
+    -1.612,
+    -0.208,
+    -2.506
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_cannon_core",
+   "part0": "cannon_barrel",
+   "part1": "cannon_core",
+   "c0_offset": [
+    -1.716,
+    -0.222,
+    -2.669
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_cannon_sight",
+   "part0": "cannon_base",
+   "part1": "cannon_sight",
+   "c0_offset": [
+    -0.287,
+    0.36,
+    -0.447
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_sight_lens",
+   "part0": "cannon_sight",
+   "part1": "sight_lens",
+   "c0_offset": [
+    -0.444,
+    0.201,
+    -0.69
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_arm_L",
+   "part0": "body",
+   "part1": "arm_L",
+   "c0_offset": [
+    -0.962,
+    1.39,
+    -0.049
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_arm_joint_L",
+   "part0": "arm_L",
+   "part1": "arm_joint_L",
+   "c0_offset": [
+    -0.404,
+    -0.824,
+    -0.437
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_forearm_L",
+   "part0": "arm_L",
+   "part1": "forearm_L",
+   "c0_offset": [
+    -0.404,
+    -0.824,
+    -0.437
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_hand_L",
+   "part0": "cannon_base",
+   "part1": "hand_L",
+   "c0_offset": [
+    -0.705,
+    -0.508,
+    -1.097
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_arm_R",
+   "part0": "body",
+   "part1": "arm_R",
+   "c0_offset": [
+    0.962,
+    1.39,
+    -0.049
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_arm_joint_R",
+   "part0": "arm_R",
+   "part1": "arm_joint_R",
+   "c0_offset": [
+    0.404,
+    -0.824,
+    -0.437
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_forearm_R",
+   "part0": "arm_R",
+   "part1": "forearm_R",
+   "c0_offset": [
+    0.404,
+    -0.824,
+    -0.437
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_hand_R",
+   "part0": "cannon_base",
+   "part1": "hand_R",
+   "c0_offset": [
+    0.026,
+    -0.543,
+    0.041
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_leg_L",
+   "part0": "body",
+   "part1": "leg_L",
+   "c0_offset": [
+    -0.529,
+    0.199,
+    -0.291
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_leg_joint_L",
+   "part0": "leg_L",
+   "part1": "leg_joint_L",
+   "c0_offset": [
+    -0.391,
+    0.228,
+    -1.067
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_shin_L",
+   "part0": "leg_L",
+   "part1": "shin_L",
+   "c0_offset": [
+    -0.391,
+    0.228,
+    -1.067
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_leg_R",
+   "part0": "body",
+   "part1": "leg_R",
+   "c0_offset": [
+    0.529,
+    0.199,
+    -0.291
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_leg_joint_R",
+   "part0": "leg_R",
+   "part1": "leg_joint_R",
+   "c0_offset": [
+    0.389,
+    0.228,
+    -1.067
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "j_shin_R",
+   "part0": "leg_R",
+   "part1": "shin_R",
+   "c0_offset": [
+    0.389,
+    0.228,
+    -1.067
+   ],
+   "c1_offset": [
+    0,
+    0,
+    0
+   ]
+  }
+ ],
+ "animations": [
+  {
+   "state": "idle",
+   "duration_s": 4,
+   "loop": true,
+   "windup_s": 0,
+   "action_s": 4,
+   "recovery_s": 0,
+   "moving_parts": [
+    "cloud",
+    "head",
+    "antenna",
+    "cannon_base",
+    "arm_L",
+    "arm_R",
+    "shin_R",
+    "body",
+    "shin_L",
+    "eye_pupil_L",
+    "eye_pupil_R",
+    "eye_L",
+    "eye_R"
+   ]
+  },
+  {
+   "state": "walk",
+   "duration_s": 1.6,
+   "loop": true,
+   "windup_s": 0,
+   "action_s": 1.6,
+   "recovery_s": 0,
+   "moving_parts": [
+    "cloud",
+    "body",
+    "head",
+    "antenna",
+    "tank_back",
+    "leg_L",
+    "shin_L",
+    "leg_R",
+    "shin_R",
+    "cannon_base",
+    "arm_L",
+    "arm_R"
+   ]
+  },
+  {
+   "state": "alert",
+   "duration_s": 1.2,
+   "loop": false,
+   "windup_s": 0.2,
+   "action_s": 0.35,
+   "recovery_s": 0.65,
+   "moving_parts": [
+    "cloud",
+    "antenna",
+    "head",
+    "body",
+    "goggles",
+    "eye_L",
+    "eye_R",
+    "eye_pupil_L",
+    "eye_pupil_R",
+    "cannon_base",
+    "arm_L",
+    "arm_R",
+    "shin_L",
+    "shin_R"
+   ]
+  },
+  {
+   "state": "attack",
+   "duration_s": 2.1,
+   "loop": false,
+   "windup_s": 1,
+   "action_s": 0.35,
+   "recovery_s": 0.75,
+   "moving_parts": [
+    "cannon_base",
+    "cannon_core",
+    "eye_L",
+    "eye_R",
+    "arm_L",
+    "arm_R",
+    "body",
+    "head",
+    "cloud",
+    "cannon_barrel",
+    "shin_L",
+    "shin_R",
+    "antenna"
+   ]
+  },
+  {
+   "state": "attack2",
+   "duration_s": 2,
+   "loop": false,
+   "windup_s": 0.7,
+   "action_s": 0.45,
+   "recovery_s": 0.85,
+   "moving_parts": [
+    "cloud",
+    "cannon_base",
+    "antenna",
+    "eye_L",
+    "eye_R",
+    "leg_L",
+    "leg_R",
+    "body",
+    "head",
+    "arm_L",
+    "arm_R",
+    "shin_L",
+    "shin_R"
+   ]
+  },
+  {
+   "state": "hit",
+   "duration_s": 0.7,
+   "loop": false,
+   "windup_s": 0.08,
+   "action_s": 0.2,
+   "recovery_s": 0.42,
+   "moving_parts": [
+    "cloud",
+    "body",
+    "head",
+    "antenna",
+    "cannon_base",
+    "arm_L",
+    "arm_R",
+    "eye_L",
+    "eye_R",
+    "goggles"
+   ]
+  },
+  {
+   "state": "stun",
+   "duration_s": 2,
+   "loop": true,
+   "windup_s": 0,
+   "action_s": 2,
+   "recovery_s": 0,
+   "moving_parts": [
+    "head",
+    "body",
+    "eye_pupil_L",
+    "eye_pupil_R",
+    "eye_L",
+    "eye_R",
+    "cannon_base",
+    "arm_L",
+    "arm_R",
+    "cloud",
+    "antenna"
+   ]
+  },
+  {
+   "state": "death",
+   "duration_s": 2.8,
+   "loop": false,
+   "windup_s": 0.7,
+   "action_s": 1.3,
+   "recovery_s": 0.8,
+   "moving_parts": [
+    "CloudSniper",
+    "cloud",
+    "head",
+    "cannon_base",
+    "tank_back",
+    "arm_L",
+    "leg_L",
+    "arm_R",
+    "leg_R",
+    "goggles",
+    "eye_L",
+    "eye_R"
+   ]
+  },
+  {
+   "state": "respawn",
+   "duration_s": 1.4,
+   "loop": false,
+   "windup_s": 0.2,
+   "action_s": 0.7,
+   "recovery_s": 0.5,
+   "moving_parts": [
+    "CloudSniper",
+    "eye_L",
+    "eye_R",
+    "antenna"
+   ]
+  },
+  {
+   "state": "victory",
+   "duration_s": 2.6,
+   "loop": false,
+   "windup_s": 0.4,
+   "action_s": 1.7,
+   "recovery_s": 0.5,
+   "moving_parts": [
+    "cloud",
+    "cannon_base",
+    "arm_L",
+    "arm_R",
+    "head",
+    "antenna",
+    "eye_L",
+    "eye_R",
+    "shin_L",
+    "shin_R"
+   ]
+  },
+  {
+   "state": "taunt",
+   "duration_s": 2.4,
+   "loop": false,
+   "windup_s": 0.5,
+   "action_s": 1.3,
+   "recovery_s": 0.6,
+   "moving_parts": [
+    "goggles",
+    "head",
+    "cannon_base",
+    "arm_L",
+    "arm_R",
+    "cloud",
+    "eye_L",
+    "eye_R",
+    "antenna"
+   ]
+  }
+ ]
+}
