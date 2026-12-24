@@ -24,6 +24,11 @@ TL;DR: Punktestand fuer die Roblox-Spielerliste (Reiter Here / Friends / Global)
 ## Genutzt von
 - [[Server_Init]]
 
+## Wichtige Werte (Stufe D, Datei gelesen, von Hand ergaenzt nach Blindfrage 6)
+- Speichername des OrderedDataStore: `ScrapTitan_TitanRank_v1` (`RankStatService.luau:12`), Schluessel ist die UserId als Text (`:97`).
+- Schreibabstand: hoechstens alle 60 Sekunden je Spieler (`WRITE_INTERVAL = 60`, Zeile 14); beim Verlassen wird einmal erzwungen. Im Studio wird nichts gespeichert.
+- Die Reiter Friends und Global brauchen im Creator Hub die Einstellung "Bestenliste aktivieren" (Anleitung `docs/ui-neubau/RANGLISTE.md`, Nutzer-Schritt). Hintergrund: [[Roblox_Friends_Global_Leaderboards]], Schwesterdienst [[LeaderboardService]].
+
 ## Sicherheit, Schalter, Tests (Datei-Ebene, Stufe D)
 - Sicherheits-Bausteine in dieser Datei: `PlayerRemoving`
 

@@ -29,7 +29,7 @@ Pro Spieler eine Ganzzahl in einen OrderedDataStore (Schluessel UserId) schreibe
 Doku: https://create.roblox.com/docs/players/leaderboards.md
 
 ## Stand in SCRAP TITAN
-- `LeaderboardService` und `RankStatService` benutzen `OrderedDataStore` und `leaderstats` (Stufe D). `RankStatService` schreibt die Titan-Anzahl; die Registrierung im Creator Hub ist Sache des Nutzers (Anleitung `docs/ui-neubau/RANGLISTE.md`). Ob sie erfolgt ist: unbekannt.
+- `LeaderboardService` und `RankStatService` benutzen `OrderedDataStore` und `leaderstats` (Stufe D). `RankStatService` schreibt die Titan-Anzahl in den Speicher `ScrapTitan_TitanRank_v1` (hoechstens alle 60 Sekunden je Spieler); die Registrierung im Creator Hub ist Sache des Nutzers (Anleitung `docs/ui-neubau/RANGLISTE.md`). Ob sie erfolgt ist: unbekannt.
 
 ## Bewertung fuer das Projekt
 Umgesetzt; offen ist nur die Registrierung im Creator Hub.
