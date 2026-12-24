@@ -57,6 +57,7 @@ function BoostPage.build(page: Frame): ()
 	scroll.ScrollBarThickness = 8
 	scroll.ZIndex = 33
 	scroll.Parent = page
+	WindowKit.scrollHint(scroll) -- zeigt, dass unten noch Karten folgen
 	local grid = Instance.new("UIGridLayout")
 	grid.CellSize = UDim2.new(0.25, -10, 0, 158)
 	grid.CellPadding = UDim2.fromOffset(8, 8)

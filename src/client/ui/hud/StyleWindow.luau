@@ -115,6 +115,7 @@ function StyleWindow.create(parent: Instance)
 	end
 
 	local titles = {}
+	local titleText: { [string]: string } = {}
 	local slot = 0
 	for _, def in ipairs(AchievementConfig.LIST) do
 		-- ein Titel fuer etwas, das abgeschaltet ist, waere nie erreichbar
@@ -137,9 +138,11 @@ function StyleWindow.create(parent: Instance)
 		button.Size = UDim2.new(1, -12, 0, 50)
 		button.TextSize = 17
 		button.Activated:Connect(function()
-			Remotes.get("EquipTitle"):FireServer(def.id)
+			-- der Server kennt den Titeltext (titleReward), nicht die Aufgaben-Nummer
+			Remotes.get("EquipTitle"):FireServer(def.titleReward)
 		end)
 		titles[def.id] = button
+		titleText[def.id] = def.titleReward
 	end
 
 	local latest: Remotes.PlayerStatePayload? = nil
@@ -172,7 +175,7 @@ function StyleWindow.create(parent: Instance)
 			then state.unlockedAchievements
 			else {}
 		for id, button in titles do
-			local active = state ~= nil and state.equippedTitle == id
+			local active = state ~= nil and state.equippedTitle == titleText[id]
 			local has = unlocked[id] == true
 			button.Text = if active then "Aktiv" elseif has then "Nehmen" else "noch nicht"
 			button.BackgroundColor3 = UiTheme.COLORS.ACCENT_CYAN
