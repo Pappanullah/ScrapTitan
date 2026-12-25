@@ -66,3 +66,9 @@ Auftrag: vom selbstgebauten Look zum echten Top-10-Look (freies Material als Fun
 - Neue Maengel M-0950 bis M-0959. Bericht: PRUEFSCHLEIFE_HUD_V5.md, Abschnitt Runde 2.
 - Nicht gemacht: Runden 3 bis 6, blinde Jury, Zustaende, Atlas, Bewegung, Einbau.
 
+## Phase C, Teil 6: Pruefschleife Runde 3 (Freigabe "Ja, behebe die Maengel und lass die dritte Pruefrunde laufen")
+- Behoben: M-0950 bis M-0957 und M-0959. Sieger S3 (figma_hud_v5_*_S3.png, figma_hud_v5_uebersicht_S3.png, Folgebesuch figma_hud_v5_hafen_S3_folgebesuch.png).
+- Messung: freie Mitte schlechter als in S2 (Hafen 4,9, Kampf 10,8, Erkunden 6,3 Prozent), weil jede Behebung Elemente zufuegte. Das steht offen als M-0960 und M-0961.
+- Neue Maengel M-0960 bis M-0970 (11).
+- Nicht gemacht: Runden 4 bis 6, blinde Jury, Zustaende gedrueckt/gesperrt, Atlas, Bewegung, Einbau.
+

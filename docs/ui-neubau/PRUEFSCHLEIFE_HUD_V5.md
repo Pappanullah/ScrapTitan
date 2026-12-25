@@ -62,3 +62,31 @@ Jeder Knopf im Einbau ruft nur bestehende Remotes auf (Bauen, Zerlegen, Schnitt,
 ## Ergebnis Runde 2
 Behoben: M-0938, M-0939, M-0940, M-0941, M-0944, M-0945, M-0946, M-0947, M-0948. Offen aus Runde 1: M-0942, M-0943. Neu: M-0950 bis M-0959 (10). Sieger bleibt S2. Runden 3 bis 6 stehen aus.
 
+# Runde 3 (Gegenstand: Sieger S3)
+Aenderungen gegenueber S2: Zettel AUFGABE 66 px mit Schrift 17 px (M-0950); Herzen 28 px unter die Muenzpille, KOMBO mit Plakette rechts vom Balken (M-0951, M-0952); Plaketten AKKU, REPARATUR, SCHILD unter den Skillmarken (M-0953); Erfahrungsbalken unter der Fahne im Hafen und beim Erkunden (M-0954); Plakette ZUM SELL-SCHILD unter dem Ziel-Zettel (M-0955); Saegeblatt statt Hammer am Knopf SCHNITT, Hammer nur noch BAUEN (M-0956); Schlagschatten 4 px auf jedem Aufkleber (M-0957); Zustand Folgebesuch als eigener Entwurf ohne Zettel (M-0959). Nicht angefasst: M-0958 (Bewegung), M-0942, M-0943.
+
+## Messwerte Runde 3 (C)
+| Bild | Gesamt | Mitte | Daumenzonen | Obere Kante |
+|---|---|---|---|---|
+| Hafen S2 / S3 | 28,0 / 31,5 | 0,0 / 4,9 | 33,9 / 37,6 | 46,8 / 52,8 |
+| Kampf S2 / S3 | 33,2 / 34,0 | 6,9 / 10,8 | 35,4 / 40,0 | 53,8 / 51,8 |
+| Erkunden S2 / S3 | 28,4 / 31,7 | 1,1 / 6,3 | 34,2 / 35,3 | 47,4 / 53,4 |
+Befund: Die Mitte wird in jedem Bild wieder voller (Hafen +4,9, Kampf +3,9, Erkunden +5,2 Punkte), Ursache Erfahrungsbalken, Skillmarken mit Plaketten und die weichen Schatten der Marken (die Messung zaehlt jede Abweichung ueber 40, Schatten inklusive). Immer noch weit unter A, B, C im Kampf (32 bis 41 Prozent), aber ueber dem Ziel hoechstens 8 im Kampf (M-0960). Elemente 17 / 27 / 18, Knoten 109 / 113 / 101, Silhouetten 8 / 7 / 8. Schrift unter 14 px: 0. Rand unter 10 px: 0. Tippflaechen unter 44 px: 0.
+Das war der Preis fuer die Behebung: Jede Behebung hat Elemente zugefuegt. Gegenmassnahmen in M-0960, M-0961, M-0966.
+
+## Beschwerden Runde 3 je Rolle
+**KIND:** (1) REPARATUR-Plakette deckt den Fahrer (M-0963). (2) Fadenkreuz bei AUFGABE sieht nach Kampf aus (M-0969). (3) SCHNITT mit Saegeblatt ist jetzt klar (behoben M-0956). (4) Herzen jetzt klein, 28 px, aber lesbar. (5) KOMBO jetzt lesbar. Wiederkommen: Ja.
+**NEULING:** (1) Folgebesuch: Aufgabe nicht wiederzufinden (M-0967). (2) AKKU, REPARATUR, SCHILD jetzt benannt (behoben). (3) ZUM SELL-SCHILD sagt, wohin (behoben). (4) Zettel im Hafen: unklar, ob antippbar. (5) Kein Erfahrungswert am Balken (M-0961). Wiederkommen: Ja.
+**PROFI:** (1) Kein Schildbalken (M-0965). (2) Erfahrungsbalken da, ohne Zahl (M-0961). (3) Fahigkeiten ohne Abklingzeit. (4) Gegnerbalken ok. (5) Kein Kombo-Zeitfenster (Balken ohne Zahl). Wiederkommen: Ja.
+**NOERGLER:** (1) ZUM SELL-SCHILD 4 px ueber dem Steuerring (M-0962). (2) Plaketten rechts im Hafen decken die Weltschilder am Rand nicht. (3) Mitte im Kampf 10,8 Prozent (M-0960). (4) Skillplaketten ragen in die Daumenzone. (5) Zettel AUFGABE im Hafen 66 px ueberdeckt den linken Tentakel nur am Rand. Wiederkommen: Ja.
+**KUENSTLER:** (1) Schatten weich statt hart (M-0964). (2) Schatten 4 px stellt Marken frei (behoben M-0957). (3) Plaketten uneinheitlich breit (M-0970). (4) Weisse Symbole bleiben, Gegenprobe offen (M-0942). (5) Hammer und Saegeblatt jetzt klar getrennt. Wiederkommen: Ja.
+**UI-GESTALTER:** (1) Plaketten ungleich breit (M-0970). (2) Erfahrungsbalken ohne Zahl (M-0961). (3) Abstaende 12 px eingehalten ausser ZUM SELL-SCHILD (M-0962). (4) Alle Schriften 14 px und mehr. (5) Mindestflaechen alle 44 px. Wiederkommen: Ja.
+**SPIELDESIGNER:** (1) Mitte im Kampf 10,8 (M-0960). (2) Hauptweg Hafen klar. (3) Folgebesuch ohne Weg zur Aufgabe (M-0967). (4) Kampf-Anzeigen vollstaendig (Herzen, Gegner, Kombo, drei Faehigkeiten, Sprint, Schnitt). (5) Erkunden: Weg zur Abgabe benannt (behoben). Wiederkommen: Ja.
+**LEISTUNGSMESSER:** (1) 27 oberste Elemente im Kampf (M-0966). (2) Schlagschatten je Aufkleber sind im Spiel kein Effekt, sondern im Bild einbacken. (3) Knoten 109/113/101. (4) Atlas offen (M-0943). (5) Bildrate im Spiel unbekannt, Ort Studio nach Einbau. Wiederkommen: nicht beurteilbar (D).
+**HACKER:** (1) Erstbesuch braucht Speicherort (M-0968). (2) Plakette ZUM SELL-SCHILD nur Text, kein Server-Wert. (3) Kein neuer Remote im Entwurf. (4) Zettelfortschritt nur Anzeige. (5) Folgebesuch-Zustand darf nicht vom Client bestimmt werden. Wiederkommen: nicht anwendbar (D).
+**ELTERNTEIL:** (1) SHOP klein und grau (behoben). (2) Zettel ohne Druckwoerter. (3) Kein Hinweis auf Kaeufe im Kampf. (4) Erstbesuch-Zettel verschwindet, kein Dauerdruck (behoben M-0959). (5) Kein Hinweis auf Alter oder Zeit. Wiederkommen: Ja.
+**TIKTOK-ZUSCHAUER:** (1) Standbild, Bewegung fehlt (M-0958). (2) Kampfbild lesbar, Schnitt-Saegeblatt gut wiedererkennbar. (3) Mehr Plaketten, weniger Ruhe im Bild. (4) Hafen ruhiger, Erfahrungsbalken gibt Fortschrittsgefuehl. (5) Teilen nur mit Bewegung. Wiederkommen und teilen: bedingt.
+
+## Ergebnis Runde 3
+Behoben: M-0950 bis M-0957, M-0959 (9). Offen aus frueher: M-0942, M-0943, M-0958. Neu: M-0960 bis M-0970 (11). Sieger S3. Die Mitte wird je Runde voller, weil jede Behebung ein Element zufuegt: Gegenmassnahme in Runde 4 (M-0960, M-0961, M-0966).
+

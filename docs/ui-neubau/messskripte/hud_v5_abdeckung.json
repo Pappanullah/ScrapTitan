@@ -88,5 +88,23 @@
   "mitte": 1.1,
   "daumen": 34.2,
   "oben": 47.4
+ },
+ "hafen_S3": {
+  "gesamt": 31.5,
+  "mitte": 4.9,
+  "daumen": 37.6,
+  "oben": 52.8
+ },
+ "kampf_S3": {
+  "gesamt": 34.0,
+  "mitte": 10.8,
+  "daumen": 40.0,
+  "oben": 51.8
+ },
+ "erkunden_S3": {
+  "gesamt": 31.7,
+  "mitte": 6.3,
+  "daumen": 35.3,
+  "oben": 53.4
  }
 }
