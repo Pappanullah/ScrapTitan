@@ -4,7 +4,9 @@
 - Vorher-Fotos vor der ersten Aenderung (Beweis B): docs/neubau-360/fotos/ui_welle1_vorher_pc.jpg und ui_welle1_vorher_handy.jpg (iPhone 17 Pro, Querformat). Gesehen: das heutige HUD ist hell und bunt (Kacheln MAP, GEAR, BOOK, SHOP, MORE, Beutel-Anzeige), kein Schrottwerk-Stil.
 - Tokens in src/client/ui/UiTheme.luau eingebaut (Beweis C: stylua, selene 0/0/0, Tests 38 von 38, Gate bestanden): COLORS DONE, LOCKED, STEEL, STEEL_BLUE, INK, WINDOW_INNER, RARITY_RARE, RARITY_EPIC, RARITY_LEGENDARY, RARITY_MYTHIC; Tabellen RARITY_SHAPES, EDGE, OUTLINE_PX, SHADOW, GLOSS, GRID, GAP_MIN, TAP_MIN, FONT_STEPS. Noch von keinem Fenster benutzt, also keine sichtbare Aenderung.
 
-## Blockiert bis zum Upload (Regel: Hochladen nur nach "Upload jetzt <Dateiname>")
+## Upload-Stand: 12 von 33 hochgeladen (HUD-Teile und Leisten, siehe ASSETS.md); offen sind Slots, Symbole, Skills, Joystick-Marker (21 Bilder)
+
+## Urspruengliche Liste (Regel: Hochladen nur nach "Upload jetzt <Dateiname>")
 Das neue HUD und der Kampf brauchen diese 33 Bilder aus docs/ui-neubau/studs/material/ in Roblox (Gesetz 2: die rbxassetid-Nummern gehoeren danach nur in AsphaltPbrAssets.luau):
 - HUD-Teile (6): studs_hud_knopf_eckig_v, studs_hud_knopf_rund_gruen_v, studs_hud_medaillon_v, studs_hud_pill_waehrung_v, studs_hud_pill_zeit_v, studs_hud_platte_breit_v
 - Leisten (6): studs_leiste_01 bis 04, 09, 10

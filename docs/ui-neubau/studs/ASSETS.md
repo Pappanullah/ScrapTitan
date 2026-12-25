@@ -96,3 +96,8 @@ Sieben Mockups in eingang/ (je 1344x756, Gemini, nur Stilziel und Vergleichsbild
 | material/studs_hud_pill_zeit_v.png | 1086x412 (RGBA) | abgeleitet | fertig, nicht hochgeladen (dunkle Einsatzplatte) |
 | material/studs_hud_platte_breit_v.png | 1402x438 (RGBA) | abgeleitet | fertig, nicht hochgeladen (helle Innenplatte, dunkler Text) |
 | material/_zerlegung_uebersicht.png | Uebersicht | abgeleitet | nur Ansicht |
+
+## Upload Welle 1 (25.12.2026, Nutzer: "Upload jetzt die 12 HUD-Teile und Leisten")
+Hochgeladen ueber den Studio-Werkzeugweg (lokaler Bilderserver, danach beendet), Beweis B/C: alle 12 laden in Studio (AssetFetchStatus Success). Moderationsstatus fuer andere Spieler: unbekannt. Die Kennungen stehen NICHT im Code: Test 10 verlangt, dass jede Kennung in AsphaltPbrAssets.luau aus assets/asphalt_generated/asphalt.luau stammt, und der Upload lief nicht ueber Asphalt. Sie stehen nur hier, bis eine Entscheidung gefallen ist (Asphalt-Abgleich oder neue Ausnahme).
+studs_hud_knopf_eckig_v, studs_hud_knopf_rund_gruen_v, studs_hud_medaillon_v, studs_hud_pill_waehrung_v, studs_hud_pill_zeit_v, studs_hud_platte_breit_v, studs_leiste_01_v, _02_v, _03_v, _04_v, _09_v, _10_v: Status **hochgeladen**. Alle anderen Dateien weiter nicht hochgeladen.
+Kennungen (Beweis B, in Studio geladen): hud_knopf_eckig 137944429189709, hud_knopf_rund_gruen 71421127207263, hud_medaillon 88916565418983, hud_pill_waehrung 79773029456043, hud_pill_zeit 89722634388866, hud_platte_breit 95323038862301, leiste_01 129346509472417, leiste_02 110028606681830, leiste_03 134548558011405, leiste_04 140443860320828, leiste_09 75522839336126, leiste_10 99551234579916.
