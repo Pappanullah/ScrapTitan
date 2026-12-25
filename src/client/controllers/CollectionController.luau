@@ -299,6 +299,10 @@ function CollectionController.init(): ()
 	UiKit.skinExisting(open, "PremiumViolett")
 	open.Size = UDim2.fromOffset(tileW, tileH)
 	UiKit.iconTile(open, "19_IndexBuch", UiKit.navTileIconSize())
+	require(script.Parent.Parent:WaitForChild("ui"):WaitForChild("StudsUi")).swapTileIcon(
+		open,
+		"sym_menue_06"
+	)
 	UiTheme.revealAfterFirstTitan(open)
 	open.Activated:Connect(function()
 		choose(1)

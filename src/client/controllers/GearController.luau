@@ -377,6 +377,10 @@ function GearController.init(): ()
 	UiKit.skinExisting(open, "Pille")
 	open.Size = UDim2.fromOffset(tileW, tileH)
 	UiKit.iconTile(open, "18_Ruestung", UiKit.navTileIconSize())
+	require(script.Parent.Parent:WaitForChild("ui"):WaitForChild("StudsUi")).swapTileIcon(
+		open,
+		"sym_menue_02"
+	)
 	UiTheme.revealAfterFirstTitan(open)
 	open.Activated:Connect(toggle)
 

@@ -77,6 +77,9 @@ local MENU_ITEMS: { { id: string, glyph: string, text: string, color: Color3, ki
 local STUDS_CARD = { width = 200, pill = 67, bar = 28, gap = 4 }
 local STUDS_CARD_TOUCH = { width = 138, pill = 46, bar = 20, gap = 4 }
 local STUDS_TOUCH_SHIFT = 12
+-- Menue-Kacheln mit passendem eigenem Symbol; die uebrigen behalten ihr gezeichnetes
+local STUDS_MENU: { [string]: string } =
+	{ Index = "sym_menue_06", Quests = "sym_menue_03", Daily = "sym_menue_07" }
 
 -- kommt mit jedem Spielstand vom Server
 local _unlocks: { [string]: boolean } = {}
@@ -162,7 +165,7 @@ local function _button(parent: Instance, name: string, text: string, color: Colo
 end
 
 -- Bild links im Knopf statt eines Schriftzeichens
-local function _badge(btn: TextButton, id: string): ()
+local function _badge(btn: TextButton, id: string, studsKey: string?): ()
 	local padding = Instance.new("UIPadding")
 	padding.PaddingLeft = UDim.new(0, 30)
 	padding.Parent = btn
@@ -176,7 +179,9 @@ local function _badge(btn: TextButton, id: string): ()
 	-- der UIScale schrumpft um den Ankerpunkt: links mittig bleibt stehen
 	Instance.new("UIScale", holder).Scale = 0.55
 	holder.Parent = btn
-	ShopIcons.draw(holder, id, 0)
+	if not (studsKey and StudsUi.icon(holder, studsKey)) then
+		ShopIcons.draw(holder, id, 0)
+	end
 end
 
 local function _buildMoneyCard(screenGui: ScreenGui): ()
@@ -360,6 +365,23 @@ local function _inviteFriends(): ()
 	end)
 end
 
+-- Eigenes Symbol mittig oben in eine Menue-Kachel; die Kachelhaut liegt auf ZIndex 35, das Symbol darueber
+local function _studsTileIcon(btn: GuiObject, key: string): boolean
+	local holder = Instance.new("Frame")
+	holder.Name = "StudsHolder"
+	holder.BackgroundTransparency = 1
+	holder.AnchorPoint = Vector2.new(0.5, 0)
+	holder.Position = UDim2.new(0.5, 0, 0, 8)
+	holder.Size = UDim2.fromOffset(60, 60)
+	holder.ZIndex = btn.ZIndex
+	holder.Parent = btn
+	if StudsUi.icon(holder, key) then
+		return true
+	end
+	holder:Destroy()
+	return false
+end
+
 -- Stationen auf der Insel oeffnen nur Fenster auf diesem Geraet, der Server tut dabei nichts
 local function _buildMenus(screenGui: ScreenGui, openWindow: (string) -> ()): ()
 	local touch = UserInputService.PreferredInput == Enum.PreferredInput.Touch
@@ -377,7 +399,7 @@ local function _buildMenus(screenGui: ScreenGui, openWindow: (string) -> ()): ()
 
 	local shopBtn = _button(row, "StartShopBtn", "SHOP", UiTheme.COLORS.ACCENT_AMBER)
 	local moreBtn = _button(row, "StartMoreBtn", "MEHR", UiTheme.COLORS.ACCENT_CYAN)
-	_badge(shopBtn, "Shop")
+	_badge(shopBtn, "Shop", "sym_menue_01")
 	_badge(moreBtn, "More")
 	-- Bild statt gezeichnetem Knopf (Rueckfall bleibt, wenn das Bild fehlt); Pille = schlicht orange
 	UiKit.skinExisting(shopBtn, "Pille")
@@ -440,7 +462,10 @@ local function _buildMenus(screenGui: ScreenGui, openWindow: (string) -> ()): ()
 				child.CornerRadius = UDim.new(1, 0)
 			end
 		end
-		if not ShopIcons.draw(btn, item.id, 8) then
+		local studsKey = STUDS_MENU[item.id]
+		if
+			not (studsKey and _studsTileIcon(btn, studsKey)) and not ShopIcons.draw(btn, item.id, 8)
+		then
 			WindowKit.label(btn, item.glyph, 48, 14, 52)
 		end
 		local caption = WindowKit.label(btn, item.text, 22, 68, 44)
@@ -576,7 +601,9 @@ local function _buildMenus(screenGui: ScreenGui, openWindow: (string) -> ()): ()
 		holder.ZIndex = 13
 		Instance.new("UIScale", holder).Scale = 0.7
 		holder.Parent = gear
-		ShopIcons.draw(holder, "Gear", 0)
+		if not StudsUi.icon(holder, "sym_menue_05") then
+			ShopIcons.draw(holder, "Gear", 0)
+		end
 	end
 	gear.Activated:Connect(function()
 		more.setVisible(false)

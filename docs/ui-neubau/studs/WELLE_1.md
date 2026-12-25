@@ -52,3 +52,11 @@ Wichtig: Das Rojo-Plugin ist in diesem Studio nicht verbunden; die drei geaender
 
 ## Upload-Stand (25.12.2026, nach "Ja, lade die 21 fehlenden Bilder hoch"): 33 von 33 hochgeladen
 Alle 21 restlichen Bilder (Slots 02 bis 05, Menuesymbole 01 bis 08, Waehrung und Waffen 01, 02, 03, 05, 08, Faehigkeiten 01, 03, 05, Joystick-Marker) sind hoch und stehen in AsphaltPbrAssets.StudsUi und ASSETS.md. Noch nicht in einem Fenster benutzt. Der Moderationsstatus fuer andere Spieler ist weiter unbekannt (M-1033).
+
+## Einbau Schritt 3 (25.12.2026): Menuesymbole
+- Gadget-Leiste (MainHud, GadgetHotbar) ist im Start-HUD ausgeblendet (StartHud HIDDEN_NAMES) und wird deshalb in dieser Welle nicht umgebaut; ihre Slots (slot_02 bis 05) bleiben fuer die Kampf-Welle.
+- Eingebaut (StudsUi.icon und StudsUi.swapTileIcon, eigene Bilder Fit im bestehenden Platz): Shop-Knopf sym_menue_01, Zahnrad sym_menue_05, Kacheln Karte sym_menue_04, Werkstatt sym_menue_02, Buch sym_menue_06, im Mehr-Fenster Sammlung 06, Aufgaben 03, Geschenk 07.
+- Ohne passendes Symbol (bleiben gezeichnet): Mehr-Knopf, Stil, Talente, Freunde, sym_menue_08 (Fahne, gehoert zum Pass).
+- Gemessen in Studio (Beweis B): PC 62 Bilder/s im Handy-Simulator, Symbole 32 px (Kacheln Handy), 55 px (Mehr-Fenster), Rauchtest 40 bestanden, 0 durchgefallen, Server- und Client-Fehler 0.
+- Fotos: docs/neubau-360/fotos/ui_welle1_menuesymbole_nachher_handy.jpg und ui_welle1_mehrfenster_nachher_pc.jpg.
+- Gefundener Fehler: Die Kachelhaut liegt auf ZIndex 35 und deckt die Halo (34) zu; das Symbol sitzt deshalb in einem eigenen Halter auf der Kachel.

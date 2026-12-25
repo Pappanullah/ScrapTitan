@@ -62,6 +62,10 @@ function ZoneMapController.init(): ()
 	UiKit.skinExisting(open, "SekundaerCyan")
 	open.Size = UDim2.fromOffset(tileW, tileH)
 	UiKit.iconTile(open, "16_Karte", UiKit.navTileIconSize())
+	require(script.Parent.Parent:WaitForChild("ui"):WaitForChild("StudsUi")).swapTileIcon(
+		open,
+		"sym_menue_04"
+	)
 	UiTheme.revealAfterFirstTitan(open)
 	open.Activated:Connect(function()
 		handle.toggle()

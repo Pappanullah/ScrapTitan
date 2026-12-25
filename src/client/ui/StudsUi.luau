@@ -26,6 +26,28 @@ local PARTS: { [string]: { w: number, h: number, l: number?, t: number? } } = {
 	leiste_04 = { w = 708, h = 89, l = 44, t = 30 },
 	leiste_09 = { w = 707, h = 121, l = 44, t = 40 },
 	leiste_10 = { w = 708, h = 122, l = 44, t = 40 },
+	-- Symbole (nur Fit, keine Ecken) und Slots: Masse der hochgeladenen Bilder
+	sym_menue_01 = { w = 532, h = 481 },
+	sym_menue_02 = { w = 580, h = 483 },
+	sym_menue_03 = { w = 416, h = 559 },
+	sym_menue_04 = { w = 540, h = 468 },
+	sym_menue_05 = { w = 517, h = 519 },
+	sym_menue_06 = { w = 594, h = 450 },
+	sym_menue_07 = { w = 492, h = 543 },
+	sym_menue_08 = { w = 495, h = 565 },
+	sym_wk_01 = { w = 458, h = 434 },
+	sym_wk_02 = { w = 436, h = 434 },
+	sym_wk_03 = { w = 308, h = 457 },
+	sym_wk_05 = { w = 448, h = 443 },
+	sym_wk_08 = { w = 382, h = 436 },
+	sym_skill_01 = { w = 247, h = 245 },
+	sym_skill_03 = { w = 246, h = 245 },
+	sym_skill_05 = { w = 246, h = 244 },
+	sym_selten_01 = { w = 330, h = 331 },
+	slot_02 = { w = 345, h = 336 },
+	slot_03 = { w = 347, h = 331 },
+	slot_04 = { w = 349, h = 339 },
+	slot_05 = { w = 348, h = 338 },
 }
 
 -- Abstand des Kanals vom Leistenrand (Bildpunkte von 708 Breite) und Kanalhoehe als Anteil
@@ -129,6 +151,46 @@ function StudsUi.skinBehind(target: GuiObject, key: string, height: number): Ima
 		end)
 	end
 	return skin
+end
+
+-- Symbol als eigenes Bild in einen Halter legen (Fit, Seitenverhaeltnis bleibt); false = Aufrufer zeichnet selbst
+function StudsUi.icon(holder: GuiObject, key: string): boolean
+	if not StudsUi.has(key) then
+		return false
+	end
+	local image = Instance.new("ImageLabel")
+	image.Name = "StudsIcon"
+	image.AnchorPoint = Vector2.new(0.5, 0.5)
+	image.Position = UDim2.fromScale(0.5, 0.5)
+	image.Size = UDim2.fromScale(1, 1)
+	image.BackgroundTransparency = 1
+	image.BorderSizePixel = 0
+	image.Image = _ids[key]
+	image.ScaleType = Enum.ScaleType.Fit
+	image.ZIndex = holder.ZIndex + 2
+	image.Parent = holder
+	return true
+end
+
+-- Gezeichnetes Kachel-Symbol (TileIcon aus UiKit.iconTile) gegen das eigene Bild tauschen; Platz bleibt gleich
+function StudsUi.swapTileIcon(button: GuiObject, key: string): boolean
+	local old = button:FindFirstChild("TileIcon")
+	if not old or not old:IsA("GuiObject") or not StudsUi.has(key) then
+		return false
+	end
+	local image = Instance.new("ImageLabel")
+	image.Name = "TileIcon"
+	image.AnchorPoint = old.AnchorPoint
+	image.Position = old.Position
+	image.Size = old.Size
+	image.ZIndex = old.ZIndex
+	image.BackgroundTransparency = 1
+	image.BorderSizePixel = 0
+	image.Image = _ids[key]
+	image.ScaleType = Enum.ScaleType.Fit
+	old:Destroy()
+	image.Parent = button
+	return true
 end
 
 -- Kanal der leeren Leisten in Bildpunkten: linker/rechter Rand x, Oberkante y0, Unterkante y1
