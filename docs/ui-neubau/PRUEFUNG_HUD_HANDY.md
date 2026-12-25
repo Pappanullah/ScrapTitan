@@ -1,0 +1,26 @@
+# Pruefung HUD Handy v3 (Welle 4, Runde 1)
+
+Stand 25.12.2026. Gegenstand: Figma "Bildschirme v3", HUD Handy (750x381) in drei Zustaenden: Hafen 51:3, Kampf 51:4, Erkunden 51:5 (Ebenen 52:65, 52:159, 52:210). Hintergrund: eigene Spielfotos (`ist_start_titan.jpg`, `ist_boss_steht.jpg`, `ist_hud_start.jpg` in `docs/neubau-360/fotos`), zugeschnitten auf die Mitte, damit keine alte Oberflaeche im Bild bleibt. Beweisstufe: B (im Figma-Bild gesehen und gemessen), Einschaetzungen der Rollen sind E (kein echter Nutzertest). Maengel stehen in `docs/qualitaet/maengelliste.md` als M-0847 bis M-0864 (18 Stueck, 1 behoben).
+
+## Die elf Rollen (je 5 Beschwerden, Verweis auf M-Nummer)
+**KIND (10 J., Handy, 30 s Geduld)**: 1. Wo ist das Geld? Da ist ein Auge (M-0850). 2. Ich tippe erst MEHR wegen dem roten Punkt, nicht KARTE (M-0863). 3. Was ist "Noch $1.200"? (M-0851). 4. Die Leiste unten im Kampf, was ist das? (M-0852). 5. Zu viele Leisten oben (M-0849). Wiederkommen: Ja, weil Titan und Welt gross zu sehen sind; Nein, wenn der Steuerkreis die Knoepfe verdeckt (M-0853).
+**NEULING**: 1. Geld nicht erkennbar (M-0850). 2. Ziel ohne Symbol (M-0851). 3. Boss-Teilstriche unklar (M-0852). 4. Kein Hinweis auf die naechste Handlung im Kampf (M-0857). 5. Roter Punkt ohne Inhalt (M-0859). Wiederkommen: Ja, wenn die ersten 60 s fuehren (Handzeichen, I-7).
+**PROFI**: 1. SHOP/MEHR im Steuerkreis-Bereich (M-0853). 2. Kein Tastenhinweis am PC (nur Handy gebaut). 3. Kein Schnellzugriff aufs Ziel (Antippen des Streifens ist nur in IDEEN I-4 beschrieben). 4. Beutel-Text 14 px (M-0854). 5. Kaufknopf immer da (M-0857/M-0858). Wiederkommen: Ja.
+**NOERGLER**: 1. Schrift 19,8 px nicht in der Skala (M-0847). 2. Kontur 2,46 und 2,7 statt 3 (M-0847). 3. Schatten 3/4 statt 4/6 (M-0848). 4. Beutel 14 px nach UIScale 0,52 etwa 7 px (M-0854). 5. Zwei gleich gebaute Tafeln (M-0849). Wiederkommen: Nein, bis M-0847 behoben.
+**KUENSTLER**: 1. Foto Kampf: gelbe Saeulen stoeren die Leisten (M-0855). 2. Foto Erkunden: Welttext "+$184" liegt auf der Beutel-Leiste (M-0856). 3. Konturdicke uneinheitlich (M-0847). 4. Drei Navy-Tafeln wirken gleichfoermig (M-0862). 5. Gold-Muenze im Ziel-Streifen und Gelb im Foto verschwimmen. Wiederkommen: Ja.
+**UI-GESTALTER**: 1. M-0847, 2. M-0848, 3. M-0849, 4. Daumenzone: Kaufknopf liegt richtig (x 526 bis 726, y 313 bis 375), SHOP/MEHR fraglich (M-0853). 5. MEHR-Farbe war uneinheitlich (M-0864, behoben). Wiederkommen: Ja.
+**SPIELDESIGNER**: 1. Dauer-Kaufknopf (M-0857). 2. Kein Hauptaktionsknopf im Kampf (M-0858). 3. Kampf-HUD zeigt kein Zonenziel. 4. Ziel-Streifen zeigt immer, auch ohne erreichbares Ziel (M-0849). 5. "Gleich genug"-Zustand fehlt (IDEEN I-10). Wiederkommen: Ja, wenn der Kampf-Knopf nach der echten Steuerung passt.
+**LEISTUNGSMESSER**: 1. 83/58/52 Knoten je Zustand (unter Budget 400, Figma-Zaehlung). 2. 11/8/8 Gradienten (unter 60). 3. Titan-Auge 3 Instanzen je Auge, zaehlt im Spiel doppelt (M-0860). 4. Foto 1500x761 als Hintergrund gilt nur in Figma, im Spiel ist die Welt der Hintergrund. 5. Kein Partikel in diesem HUD (Muenzregen separat, Pool 24). Wiederkommen: Ja.
+**HACKER**: 1. Kaufknopf: Preis darf nicht vom Client kommen (M-0861). 2. Rate-Limit fuer Kaufen im Dauerfeuer pruefen (M-0861). 3. Lebend-Pruefung (tot darf nicht kaufen) (M-0861). 4. Ziel-Streifen-Antippen oeffnet Shop: Clientseitig, keine Remote. 5. Beutel-Text kommt aus Attributen, nicht aus Remote-Argumenten (zu pruefen in Phase D). Wiederkommen: nicht anwendbar.
+**ELTERNTEIL**: 1. Dauer-Kaufknopf (M-0857). 2. Roter Punkt ohne Grund (M-0859). 3. Kein Countdown im HUD (gut, bewusst weggelassen, P-65). 4. Preis immer sichtbar (gut, P-66). 5. Keine Robux-Preise im HUD (Spielgeld). Wiederkommen: Ja.
+**TIKTOK-ZUSCHAUER**: 1. Oben dominieren drei dunkle Tafeln (M-0862). 2. Titan-Auge als Maskottchen ist ein Erkennungsmerkmal (gut). 3. Boss-Foto ist stark, HUD tritt zurueck (gut). 4. Kein Moment zum Teilen im HUD (erst im Fund). 5. Knopffarben Orange/Cyan/Gruen sind die buntesten Stellen (gut). Wiederkommen: Ja.
+
+## Bilanz Runde 1
+18 neue Maengel (M-0847 bis M-0864), davon 1 behoben, 17 offen (davon 1 schwer: M-0853 Steuerkreis, unbekannt am Geraet). Naechste Runde: Maengel M-0847 bis M-0852, M-0854, M-0857, M-0862 beheben, Bilder neu messen, dann PC-Fassung.
+
+## Runde 2 (25.12.2026, Beweis B: Bilder `docs/neubau-360/fotos/hud_nachher_handy_*_entwurf.jpg`)
+Behoben: M-0847 (Knoepfe in Zielgroesse, Kontur 3, Schrift 22/18), M-0848 (Schatten 4/6), M-0849 (7 Bausteine im Hafen), M-0850 (Muenze neben Zahl), M-0851 (Ziel mit Rucksack-Symbol), M-0852 (Titan-Symbol, "Phase 2 von 3"), M-0854 (Beutel-Text 16 px), M-0855 (Lesbarkeitsverlauf), M-0857 (kein Dauer-Kaufknopf im Hafen), M-0862 (Kopfstreifen), M-0863 (Hauptknopf 200x56 gegen MEHR 150x48), M-0864.
+Gebaut, am Geraet ungeprueft: M-0853 (unten links frei fuer den Steuerkreis).
+Offen: M-0856 (Foto-Artefakt "+$184"), M-0858 (Kampf-Hauptaktion erst nach Abgleich mit echter Steuerung), M-0859 (roter Punkt braucht echten Grund), M-0860 (Spielzaehlung der Knoten im Studio), M-0861 (Server-Pruefung des Kaufs beim Einbau).
+Vorher/Nachher: `hud_vorher_nachher_uebersicht.jpg` (Vorher ist ein PC-Foto, weil kein Handy-Foto der alten Oberflaeche existiert).
+Freigabe: noch nicht. Nach dem Gesetz kommt nichts in `src/`, bevor der Nutzer "schoen" sagt.
