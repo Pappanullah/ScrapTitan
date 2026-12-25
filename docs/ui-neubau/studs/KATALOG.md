@@ -1,0 +1,44 @@
+# KATALOG STUDS-NACHBAU (Phase 0, Stand 25.12.2026)
+
+Zwei Quellordner, 41 Dateien. Beweisstufe: B (jedes Bild von 001 einzeln angesehen; die 30 Fenster von 00 am Gesamtraster angesehen, Einzelzellen noch nicht einzeln, siehe Grenzen).
+
+## 001_studs-ui-pack-2 (6 Bilder, JPG, je 1536x674, Videobilder aus der Produktseite, mit schwarzen Seitenstreifen; Nutzflaeche ca. 1197x674)
+Quelle: BuiltByBit "Studs UI Pack 2 v1.4.3", $14.99 angezeigt. Nur die Werbebilder liegen vor, das Paket selbst wurde nie gekauft oder geladen. Lizenzstatus: **offen**, siehe [LIZENZEN.md](../LIZENZEN.md) und die Frage am Ende des Berichts.
+
+| Datei | Typ | Inhalt | Set | Abgeleitet noetig |
+|---|---|---|---|---|
+| slide_01.jpg | Fenster Shop + HUD | Rotes Band mit Korb-Symbol, rotes X, Kiste mit Wahrscheinlichkeits-Slots, Starter-Pack-Karte, gruene und lila Kaufknoepfe; links Menuekacheln (Daily, Shop, Pass, Rebirth, Index), oben Tabs (Shop rot, My Base blau, Upgrades gruen), unten XP-Leiste orange und drei gruene Level-Knoepfe, rechts Boost-Plaketten (X2 Money, X2 Luck), unten links Geld-Anzeige | Hauptset | nein |
+| slide_02.jpg | Fenster Daily Rewards | Blaues Band mit Kalender-Symbol, gelber CLAIM-ALL-Knopf, 7 Tageskarten, 4 Knopfzustaende (CLAIMED grau, CLAIM gruen, LOCKED rot), Tag 7 gross mit Regenbogen | Hauptset | nein |
+| slide_03.jpg | Fenster Index | Blaues Band mit Buch, Slot-Raster 4 Spalten mit Strahlen, rechts Seltenheitsliste (Common bis Secret) | Hauptset | nein |
+| slide_04.jpg | Fenster Season Pass | Gold-orangenes Band mit Ticket, Premium-Pass-Knopf, Stufenkopf, zwei Zeilen (FREE, PREMIUM) mit Haken und Schloss, XP-Leiste, SKIP lila und CLAIM gruen | Hauptset | nein |
+| slide_05.jpg | Fenster Rebirth | Violettes Band mit Symbol, Vorher/Nachher-Felder gruen, Pfeil, Anforderungsleiste orange, Rebirth gruen ODER Skip lila | Hauptset | nein |
+| slide_06.jpg | Fenster Stock Shop | Rotes Band, Restock-Knopf gold, Karten mit Seltenheitsnamen, Stock-Zaehler, Preis lila (Robux) und gruen (Geld) | Hauptset | nein |
+
+Dauerhaft sichtbare Teile in allen sechs Bildern: Tab-Leiste oben, Menuekacheln links, Boost-Plaketten rechts, Geld-Anzeige links unten, XP-Leiste unten mitte.
+
+## 00_eigene-vorlagen (fensterraster.png/.webp 2000x1200 = 5 Spalten x 6 Zeilen, 30 Zellen; zellen/ 30 PNG je 1200x600, aus 400x200 hochgerechnet und deshalb weich)
+Gemeinsame Teile in jeder Zelle: Himmel-Regenbogen-Hintergrund, Tab-Leiste oben (Shop, Home, Sell), Menuekacheln links, Boost-Kacheln rechts, Hotbar und Geld unten. Fenster: dunkelblaue Innenflaeche, hellblaues Titelband, kleines rotes X.
+
+| Zelle | Fenster | Zelle | Fenster |
+|---|---|---|---|
+| 01 | Watch for Rewards | 16 | Trading |
+| 02 | Daily Rewards (Reiter, 7 Tage) | 17 | Leaderboard |
+| 03 | Gluecksrad (Rad, ohne Rahmen) | 18 | Season Pass |
+| 04 | Upgrades (Liste) | 19 | Teleport |
+| 05 | Free Reward | 20 | Gift Request (Dialog) |
+| 06 bis 10 | Store: Geld, Gamepasses, Forever, Good Deal, Limited (je mit Gift-Seitenfenster) | 21 bis 23 | Swords, Gears, Seeds (Listen) |
+| 11 | Inventar (Raster, ohne Band) | 24 | Rebirth |
+| 12 | Index (Seltenheits-Reiter links) | 25 | Base Skins |
+| 13 | Fuse | 26 | Offline Earnings |
+| 14 | Sprung-Pet (Vollbild, dunkel) | 27 | Codes |
+| 15 | Playtime Rewards | 28 | Update Log |
+| | | 29 | Settings |
+| | | 30 | Admin Panel |
+
+Alle 30: Set, abgeleitet nein (alle sind Teil des Rasters). Die Admin-Zelle 30 ist fuer Spieler irrelevant (nur Entwickler-Konsole, siehe DevConsoleWindow).
+
+## Grenzen (ehrlich)
+1. Die 30 Zellen habe ich am Gesamtraster gesehen, nicht jede einzeln in voller Groesse. Die Einzelansicht folgt in Phase 1 per Gruppen von je 7.
+2. Die Zellen sind 400x200 hochgerechnet. Texte in Slots sind darin nicht lesbar. 1:1 mit "hoechstens 2 px" ist deshalb nur gegen dieses weiche Bild messbar, nicht gegen ein Original.
+3. Die Slides von 001 sind komprimierte Videobilder (1536x674). Ein 1:1-Nachbau ist moeglich, aber nur gegen diese Bilder messbar.
+4. Gemini wurde noch nicht benutzt. Gemini-Fehler: bisher keine, weil noch nichts gesendet wurde.
