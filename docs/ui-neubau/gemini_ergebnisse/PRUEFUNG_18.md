@@ -24,3 +24,5 @@ Alle 16 Texte stimmen: "SHOP", "$24B", "UPGRADES", "BOOSTS", "Power", "360 > 440
 
 ## Urteil
 Bisher das staerkste Bild: klar lesbare Karten, gute Farben, einheitlicher Stil, Texte fehlerfrei. Als Stilvorlage fuer Fenster, Reiter, Karten und Preisknoepfe brauchbar. Als Mass nicht (falsches Verhaeltnis, zu kleine Knoepfe). Empfehlung: freigeben als Stilvorlage, Mass und Knopfhoehen im Nachbau selbst festlegen.
+
+Freigabe: Paket 18 vom Nutzer am 25.12.2026 freigegeben (als Stilvorlage). Nachbau: Preisknopf, Reiter, Schliessen-Knopf je mind. 44 px, Titelplatten Navy, ein Symbol je Sache (gruener Rucksack = Bag, orange Tasche = SHOP), gezeichneter Pfeil statt Winkelzeichen.
