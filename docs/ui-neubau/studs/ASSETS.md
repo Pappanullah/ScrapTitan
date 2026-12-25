@@ -31,3 +31,11 @@ Fehlende Toene: noch nicht geprueft (kommt mit Welle 1).
 - studs_fenster_03_v (231x378): Rect(32, 28, 199, 350)
 - studs_fenster_04_v (255x207): Rect(32, 29, 223, 179)
 Noch nicht im Spiel getestet (Beweis D, Pruefung kommt in Welle 1).
+
+## Paket 03 (25.12.2026)
+| Datei | Groesse px | Herkunft | Status |
+|---|---|---|---|
+| eingang/studs_knopf_grid_a.png | 1344x756 | Gemini | Rohbild, angenommen mit Nachbesserung |
+| material/studs_knopf_01 bis 20_v.png | je ca. 250x147 (RGBA) | abgeleitet | fertig, nicht hochgeladen. Reihenfolge Zeile fuer Zeile: Zeilen Gruen, Violett, Gold, Rot, Stahl; Spalten normal, gedrueckt, gesperrt, erledigt (also 01 = Gruen normal, 02 = Gruen gedrueckt, 05 = Violett normal usw.) |
+| eingang/studs_plakette_grid_a.png | 1152x864 | Gemini | Rohbild, angenommen |
+| material/studs_plakette_01 bis 12_v.png | ca. 250x145, 250x135, 250x250 (RGBA) | abgeleitet | fertig, nicht hochgeladen (01-04 Zahlen-Pillen Gold/Gruen/Cyan/Violett, 05-08 Fahnen Kupfer/Messing/Rot/Stahl mit Loch transparent, 09-12 Zahnrad-Medaillons Kupfer/Messing/Stahl/Violett) |

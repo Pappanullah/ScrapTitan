@@ -5,14 +5,14 @@ Nur Bilder aus `00_eigene-vorlagen` duerfen als Referenz hochgeladen werden. Bil
 
 | Paket | Inhalt | Bilder | Status |
 |---|---|---|---|
-| 01 | Palette und Materialproben | 3 | bereit |
-| 02 | Rahmen und Baender je Fensterfarbe | 3 | bereit |
-| 03 | Knoepfe und Plaketten | 2 | bereit |
-| 04 | Symbolsatz (Menue, Waehrung, Kampf, Fertigkeiten, Seltenheit) | | wird nach Paket 1 bis 3 geschrieben |
-| 05 | Leisten und Pillen | | danach |
-| 06 | Slots, Karten, Seltenheitsformen | | danach |
-| 07 | Hintergruende und Muster | | danach |
-| 08 | Bildschirm-Mockups als Stilziel | | danach |
-| 09 | Zerlegung eines Mockups | | danach |
+| 01 | Palette und Materialproben | 3 | angenommen |
+| 02 | Rahmen und Baender je Fensterfarbe | 3 | angenommen |
+| 03 | Knoepfe und Plaketten | 2 | angenommen |
+| 04 | Symbolsatz (Menue, Waehrung, Kampf, Fertigkeiten, Seltenheit) | 4 | bereit |
+| 05 | Leisten und Pillen | 2 | bereit |
+| 06 | Slots, Karten, Seltenheitsformen | 3 | bereit |
+| 07 | Hintergruende und Muster | 2 | bereit |
+| 08 | Bildschirm-Mockups als Stilziel | 7 | bereit |
+| 09 | Zerlegung eines Mockups | je Mockup | bereit |
 
 Lizenzhinweis Gemini-Ausgaben: Nutzungsbedingungen noch nicht geprueft (unbekannt, Ort: Google Gemini-Apps-Bedingungen und "Generative AI Additional Terms of Service"). Vor dem Einbau trage ich das Ergebnis in LIZENZEN.md ein. Das lese ich nach, sobald Material da ist.

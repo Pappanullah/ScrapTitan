@@ -1,0 +1,146 @@
+{
+ "datei": "studs_plakette_grid_a.png",
+ "bildgroesse": [
+  1152,
+  864
+ ],
+ "hintergrund_anteil_magenta_pct": 58.5,
+ "felder_gefunden": 12,
+ "felder_erwartet": 12,
+ "felder": [
+  {
+   "nr": 1,
+   "box": [
+    40,
+    127,
+    244,
+    141
+   ],
+   "mittelfarbe": "#1F1F36",
+   "licht_oben_links_heller": false
+  },
+  {
+   "nr": 2,
+   "box": [
+    316,
+    127,
+    244,
+    141
+   ],
+   "mittelfarbe": "#1F1F36",
+   "licht_oben_links_heller": false
+  },
+  {
+   "nr": 3,
+   "box": [
+    592,
+    127,
+    244,
+    141
+   ],
+   "mittelfarbe": "#1F1F38",
+   "licht_oben_links_heller": false
+  },
+  {
+   "nr": 4,
+   "box": [
+    868,
+    127,
+    244,
+    141
+   ],
+   "mittelfarbe": "#1F1F38",
+   "licht_oben_links_heller": false
+  },
+  {
+   "nr": 5,
+   "box": [
+    40,
+    335,
+    244,
+    129
+   ],
+   "mittelfarbe": "#DA8641",
+   "licht_oben_links_heller": true
+  },
+  {
+   "nr": 6,
+   "box": [
+    316,
+    335,
+    243,
+    129
+   ],
+   "mittelfarbe": "#E0B050",
+   "licht_oben_links_heller": true
+  },
+  {
+   "nr": 7,
+   "box": [
+    592,
+    335,
+    244,
+    129
+   ],
+   "mittelfarbe": "#FB5145",
+   "licht_oben_links_heller": true
+  },
+  {
+   "nr": 8,
+   "box": [
+    868,
+    335,
+    244,
+    129
+   ],
+   "mittelfarbe": "#909CB0",
+   "licht_oben_links_heller": true
+  },
+  {
+   "nr": 9,
+   "box": [
+    40,
+    531,
+    245,
+    244
+   ],
+   "mittelfarbe": "#D0793A",
+   "licht_oben_links_heller": true
+  },
+  {
+   "nr": 10,
+   "box": [
+    316,
+    531,
+    244,
+    244
+   ],
+   "mittelfarbe": "#D7A247",
+   "licht_oben_links_heller": true
+  },
+  {
+   "nr": 11,
+   "box": [
+    592,
+    531,
+    244,
+    244
+   ],
+   "mittelfarbe": "#8690A3",
+   "licht_oben_links_heller": true
+  },
+  {
+   "nr": 12,
+   "box": [
+    868,
+    531,
+    243,
+    244
+   ],
+   "mittelfarbe": "#A457E2",
+   "licht_oben_links_heller": true
+  }
+ ],
+ "breite_abw_pct": 0.8,
+ "hoehe_abw_pct": 67.1
+}

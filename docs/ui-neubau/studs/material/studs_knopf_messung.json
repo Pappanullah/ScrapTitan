@@ -1,0 +1,234 @@
+{
+ "datei": "studs_knopf_grid_a.png",
+ "bildgroesse": [
+  1344,
+  756
+ ],
+ "hintergrund_anteil_magenta_pct": 42.5,
+ "felder_gefunden": 20,
+ "felder_erwartet": 20,
+ "felder": [
+  {
+   "nr": 1,
+   "box": [
+    52,
+    52,
+    288,
+    108
+   ],
+   "mittelfarbe": "#51D468",
+   "licht_oben_links_heller": true
+  },
+  {
+   "nr": 2,
+   "box": [
+    370,
+    56,
+    287,
+    100
+   ],
+   "mittelfarbe": "#2A8A3F",
+   "licht_oben_links_heller": false
+  },
+  {
+   "nr": 3,
+   "box": [
+    687,
+    52,
+    287,
+    107
+   ],
+   "mittelfarbe": "#57696D",
+   "licht_oben_links_heller": true
+  },
+  {
+   "nr": 4,
+   "box": [
+    1004,
+    52,
+    288,
+    107
+   ],
+   "mittelfarbe": "#879EA9",
+   "licht_oben_links_heller": false
+  },
+  {
+   "nr": 5,
+   "box": [
+    52,
+    189,
+    288,
+    107
+   ],
+   "mittelfarbe": "#BD6BFB",
+   "licht_oben_links_heller": true
+  },
+  {
+   "nr": 6,
+   "box": [
+    370,
+    192,
+    287,
+    100
+   ],
+   "mittelfarbe": "#7F3BB6",
+   "licht_oben_links_heller": false
+  },
+  {
+   "nr": 7,
+   "box": [
+    687,
+    189,
+    287,
+    107
+   ],
+   "mittelfarbe": "#635E81",
+   "licht_oben_links_heller": true
+  },
+  {
+   "nr": 8,
+   "box": [
+    1003,
+    188,
+    288,
+    108
+   ],
+   "mittelfarbe": "#9390B8",
+   "licht_oben_links_heller": true
+  },
+  {
+   "nr": 9,
+   "box": [
+    52,
+    324,
+    288,
+    108
+   ],
+   "mittelfarbe": "#FDD24F",
+   "licht_oben_links_heller": true
+  },
+  {
+   "nr": 10,
+   "box": [
+    369,
+    328,
+    288,
+    100
+   ],
+   "mittelfarbe": "#C38F1D",
+   "licht_oben_links_heller": false
+  },
+  {
+   "nr": 11,
+   "box": [
+    687,
+    324,
+    288,
+    108
+   ],
+   "mittelfarbe": "#696969",
+   "licht_oben_links_heller": true
+  },
+  {
+   "nr": 12,
+   "box": [
+    1004,
+    325,
+    287,
+    107
+   ],
+   "mittelfarbe": "#999DA2",
+   "licht_oben_links_heller": true
+  },
+  {
+   "nr": 13,
+   "box": [
+    53,
+    461,
+    287,
+    107
+   ],
+   "mittelfarbe": "#FE5651",
+   "licht_oben_links_heller": true
+  },
+  {
+   "nr": 14,
+   "box": [
+    370,
+    464,
+    287,
+    100
+   ],
+   "mittelfarbe": "#B52D2A",
+   "licht_oben_links_heller": false
+  },
+  {
+   "nr": 15,
+   "box": [
+    687,
+    461,
+    288,
+    106
+   ],
+   "mittelfarbe": "#685C6A",
+   "licht_oben_links_heller": true
+  },
+  {
+   "nr": 16,
+   "box": [
+    1004,
+    461,
+    288,
+    107
+   ],
+   "mittelfarbe": "#968FA4",
+   "licht_oben_links_heller": false
+  },
+  {
+   "nr": 17,
+   "box": [
+    52,
+    596,
+    288,
+    108
+   ],
+   "mittelfarbe": "#8D9AAF",
+   "licht_oben_links_heller": true
+  },
+  {
+   "nr": 18,
+   "box": [
+    370,
+    601,
+    287,
+    99
+   ],
+   "mittelfarbe": "#637089",
+   "licht_oben_links_heller": false
+  },
+  {
+   "nr": 19,
+   "box": [
+    687,
+    597,
+    287,
+    107
+   ],
+   "mittelfarbe": "#606679",
+   "licht_oben_links_heller": true
+  },
+  {
+   "nr": 20,
+   "box": [
+    1004,
+    597,
+    287,
+    107
+   ],
+   "mittelfarbe": "#8B95AD",
+   "licht_oben_links_heller": true
+  }
+ ],
+ "breite_abw_pct": 0.3,
+ "hoehe_abw_pct": 8.5
+}
