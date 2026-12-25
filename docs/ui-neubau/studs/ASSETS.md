@@ -73,3 +73,11 @@ Leisten-Einbau (gemessen, Beweis C): Kanal der Rinne liegt 39 px von links und r
 | material/studs_zeile_01 bis 03_v.png | je ca. 1630x171 (RGBA) | abgeleitet | fertig, nicht hochgeladen (01 normal, 02 gewaehlt Gold, 03 gesperrt) |
 
 9-Slice-Masse gemessen (Pixel ohne Kontur; Kontur-Rand 5 px dazurechnen): Slot Rahmen 39 px rundum (Marker liegt in der linken oberen Ecke und bleibt in der Ecke-Scheibe, Scheibe dort ca. 95 px); Karte Rand 43 px links/rechts, 42 oben, unten 130 px (Namensschild gehoert zur unteren Scheibe); Zeile Rand 57 px links/rechts, 29 oben/unten.
+
+## Paket 07 (25.12.2026)
+| Datei | Groesse px | Herkunft | Status |
+|---|---|---|---|
+| eingang/studs_muster_a.png | 1248x832 | Gemini | Rohbild, angenommen mit Nachbesserung |
+| material/studs_muster_01 bis 06_v.png | ca. 350x350 (RGB, ohne Rand) | abgeleitet | fertig, nicht hochgeladen (01 Rautenblech dunkel, 02 Lochblech, 03 Zahnradband-Muster, 04 Rostplatte (kein Kachelmuster, Platte), 05 Sechseck-Gitter, 06 Warnstreifen) |
+| material/studs_muster_01 bis 06_spiegel.png | ca. 700x700 (RGB) | abgeleitet | nahtlos durch Spiegelung (2x2), fertig, nicht hochgeladen |
+| eingang/studs_ladebild_a.png | 1344x756 | Gemini | Rohbild, angenommen (nur Ansicht, kein Nachbearbeiten noetig); nicht hochgeladen |
