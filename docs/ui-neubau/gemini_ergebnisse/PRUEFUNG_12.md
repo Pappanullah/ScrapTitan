@@ -20,3 +20,5 @@ Hinweis: Die Datei lag schon im Ordner, bevor Du "Paket 12 ist da" gesagt hast.
 
 ## Urteil
 Gleicher Aufbau und gleiche Groesse wie Paket 11, Rot und Lila sind brauchbare Farbvarianten. Stahl und Gesperrt muessen im Nachbau neu festgelegt werden. Empfehlung: freigeben als Vorlage, Nachbau nativ in Roblox. Festlegung fuer den Nachbau: Gesperrt = Look aus Paket 11 fuer alle Farben, Stahl normal mit Mittelton #8FA0B5 und Navy-Schrift, Gedrueckt immer nur ca. 15 Prozent dunkler.
+
+Freigabe: Paket 12 vom Nutzer am 25.12.2026 freigegeben (als Vorlage). Festlegung Nachbau: Gesperrt = Look aus Paket 11 fuer alle Farben, Stahl normal Mittelton #8FA0B5 mit Navy-Schrift, Gedrueckt immer nur ca. 15 Prozent dunkler, Rot als #E5383B.
