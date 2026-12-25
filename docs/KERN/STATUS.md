@@ -1,6 +1,6 @@
 # STATUS Kernauftrag (24.12.2026)
 
-Aktiver Bereich: 1 UI KOMPLETT. Paket 1: HUD und Fenster Shop, Karte, Werkstatt, Mehr (Vorher-Fotos gemacht, Bau laeuft).
+Aktiver Bereich: 1 UI KOMPLETT. NEUER KURS 25.12.2026: Gestaltung ab jetzt in Figma (dann Canva), in Roblox nativ; KI-Bilder nur als Ideen. UI gilt erst als fertig, wenn der Nutzer das Vorher/Nachher-Bild als schoen bestaetigt hat. Paket 1 ist NICHT abgenommen (bisher nur Messen und Texte). Bestand: docs/ui-neubau/bestand/2026-12-25/INDEX.md.
 Branch: andere-liga. Phase 0 erledigt (siehe unten).
 
 ## Abnahme Bereich 1 (Haken, wenn bewiesen)
