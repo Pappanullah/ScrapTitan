@@ -21,6 +21,9 @@ export type ModalHandle = {
 	backdrop: Frame,
 	root: Frame,
 	body: Frame,
+	header: Frame,
+	title: TextLabel,
+	closeBtn: TextButton,
 	setVisible: (visible: boolean) -> (),
 	isVisible: () -> boolean,
 }
@@ -1093,6 +1096,9 @@ function UiTheme.createModalShell(
 		backdrop = backdrop,
 		root = root,
 		body = body,
+		header = header,
+		title = titleLbl,
+		closeBtn = closeBtn,
 		setVisible = setVisible,
 		isVisible = function(): boolean
 			return backdrop.Visible

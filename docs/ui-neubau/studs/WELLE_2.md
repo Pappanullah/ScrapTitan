@@ -18,3 +18,18 @@ Regel: Hochladen nur nach "Upload jetzt <Dateiname>".
 
 ## Upload-Stand (25.12.2026, nach "Ja, lade die sechs Bilder fuer den Shop hoch"): 6 von 6 hochgeladen
 fenster_01, xknopf_01, tab_01, tab_04, karte_01, knopf_01 (gruen, am Bild geprueft). Kennungen in AsphaltPbrAssets.StudsUi und ASSETS.md; alle sechs laden in Studio (Status Success, Beweis B). Moderationsstatus fuer andere Spieler weiter unbekannt (M-1033). Noch in keinem Fenster benutzt.
+
+## Shop umgebaut (25.12.2026, nach "Ja, bau den Shop mit den sechs Bildern um")
+Umgesetzt (nur im Shop, alle anderen Fenster unveraendert):
+- StudsUi: neue Masse (PARTS) fuer die sechs Bilder, Slice-Raender jetzt auch rechts und unten (r, b); neue Helfer strip, skinWindow, skinTab, skinPrice.
+- UiTheme.createModalShell gibt zusaetzlich header, title, closeBtn zurueck (Handle-Typ erweitert).
+- ShopWindow: Rahmen mit Titelband (fenster_01), X-Knopf (xknopf_01, 52 px), Reiter (tab_01 aktiv, tab_04 ruhend), Karten (karte_01), Preis-Knopf (knopf_01, gruen; bei zu wenig Geld grau getoent). Fehlt ein Bild, bleibt der alte Look (studsWindow/studsCard-Pruefung).
+- Fenster waechst um den dickeren Rahmen (+42 x +11 px), Inhalt rueckt nach innen (Body ab 33/52).
+
+Messung (Beweis B, Studio Test-Kopie, nicht gespeichert):
+- PC 1809x632: Preis-Knopf 113x44, Reiter 322x54, X-Knopf 52x52, kleinste Schrift 14.
+- iPhone 17 Pro Querformat (750x381, Fenster-Skalierung 0,88): Preis-Knopf 99,9x44,2, Reiter 284,5x47,7, X-Knopf 46x46, keine Schrift unter 14 px; Bildrate 87 (Simulator, 3 s).
+- /smoketest: SMOKE_PASS 40, SMOKE_FAIL 0, Fehler 0.
+- Fotos: docs/neubau-360/fotos/ui_welle2_shop_nachher_pc.jpg und ui_welle2_shop_nachher_handy.jpg.
+
+Offen: Boosts- und Robux-Seite nicht angesehen (eigene Karten, noch alter Look); Preis-Knopf im Zustand "zu wenig Geld" ungesehen; Kontrast der grauen Stufen-Texte auf der dunklen Karte nicht gemessen; Robloxs Werkzeugleiste deckt am Handy weiter einen Teil der rechten Karte (M-1047, der X-Knopf ist jetzt frei).

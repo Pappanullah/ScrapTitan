@@ -14,6 +14,7 @@ local Remotes = require(Shared:WaitForChild("network"):WaitForChild("Remotes"))
 
 local UiTheme = require(script.Parent.Parent:WaitForChild("UiTheme"))
 local WindowKit = require(script.Parent:WaitForChild("WindowKit"))
+local StudsUi = require(script.Parent.Parent:WaitForChild("StudsUi"))
 local ShopIcons = require(script.Parent:WaitForChild("ShopIcons"))
 local BoostPage = require(script.Parent:WaitForChild("BoostPage"))
 local FeedbackController = require(
@@ -79,6 +80,16 @@ function ShopWindow.create(parent: Instance)
 		UiTheme.COLORS.ACCENT_AMBER,
 		UDim2.fromOffset(700, 350)
 	)
+	-- Studs-Stil (Welle 2): Rahmen, X-Knopf, Reiter, Karten und Preis-Knopf aus den eigenen Bildern; fehlt eins, bleibt der alte Look
+	local studsWindow = StudsUi.skinWindow(
+		shell.root,
+		shell.header,
+		shell.title,
+		shell.closeBtn,
+		shell.body,
+		UiTheme.COLORS.INK
+	)
+	local studsCard = studsWindow and StudsUi.has("karte_01") and StudsUi.has("knopf_01")
 	local body = shell.body
 
 	local passes = {}
@@ -104,19 +115,25 @@ function ShopWindow.create(parent: Instance)
 
 	for index, spec in ipairs(CARDS) do
 		local card = WindowKit.card(upgradePage, "Karte_ShopAngebotNormal")
+		if studsCard then
+			StudsUi.strip(card)
+			StudsUi.skin(card, "karte_01", 527)
+		end
 		card.Name = "Card_" .. spec.id
 		card.Position = UDim2.new((index - 1) * 0.25, 4, 0, 0)
 		card.Size = UDim2.new(0.25, -8, 1, -4)
 
 		local head = WindowKit.box(card, spec.color)
-		head.Position = UDim2.fromOffset(8, 6)
-		head.Size = UDim2.new(1, -16, 0, 72)
+		head.Position = if studsCard then UDim2.fromOffset(22, 20) else UDim2.fromOffset(8, 6)
+		head.Size = if studsCard then UDim2.new(1, -44, 0, 54) else UDim2.new(1, -16, 0, 72)
 		ShopIcons.draw(head, spec.id, 2)
 		local icon = head:FindFirstChild("Icon")
 		if icon then
-			Instance.new("UIScale", icon).Scale = 0.78
+			Instance.new("UIScale", icon).Scale = if studsCard then 0.55 else 0.78
 		end
-		local title = WindowKit.label(head, spec.name, 22, 45, 26)
+		local title = if studsCard
+			then WindowKit.label(head, spec.name, 20, 32, 22)
+			else WindowKit.label(head, spec.name, 22, 45, 26)
 		title.TextStrokeTransparency = 0.2
 
 		local level = WindowKit.label(card, "", 16, 80, 18)
@@ -124,13 +141,33 @@ function ShopWindow.create(parent: Instance)
 		local values = WindowKit.label(card, "", 28, 98, 28)
 		local unit = WindowKit.label(card, spec.unit, 16, 125, 16)
 		unit.TextColor3 = UiTheme.COLORS.TEXT_DIM
+		if studsCard then
+			-- Text bleibt in der dunklen Einsatzflaeche der Karte (Rahmen links und rechts je 22 px)
+			for _, row in { { level, 76, 16, 14 }, { values, 91, 26, 24 }, { unit, 118, 26, 14 } } do
+				local label = row[1] :: TextLabel
+				label.Position = UDim2.fromOffset(22, row[2] :: number)
+				label.Size = UDim2.new(1, -44, 0, row[3] :: number)
+				label.TextSize = row[4] :: number
+			end
+		end
 
 		local button, setPrice = WindowKit.priceButton(card)
 		button.Name = "Buy"
-		button.Position = UDim2.new(0, 8, 1, -58)
-		button.Size = UDim2.new(1, -16, 0, 54)
+		button.Position = if studsCard then UDim2.new(0, 24, 1, -72) else UDim2.new(0, 8, 1, -58)
+		button.Size = if studsCard then UDim2.new(1, -48, 0, 50) else UDim2.new(1, -16, 0, 54)
+		local priceSkin = if studsCard then StudsUi.skinPrice(button, UiTheme.COLORS.INK) else nil
+		if priceSkin then
+			local rawSetPrice = setPrice
+			setPrice = function(cash: number, cost: number): ()
+				rawSetPrice(cash, cost)
+				-- zu wenig Geld: dieselbe Platte, grau getoent
+				priceSkin.ImageColor3 = if cash >= cost
+					then Color3.new(1, 1, 1)
+					else Color3.fromRGB(150, 155, 170)
+			end
+		end
 		local maxed = WindowKit.label(card, "MAX", 26, 0, 0)
-		maxed.Position = button.Position - UDim2.fromOffset(0, 14)
+		maxed.Position = button.Position - UDim2.fromOffset(0, if studsCard then 0 else 14)
 		maxed.Size = button.Size
 		maxed.TextColor3 = UiTheme.COLORS.ACCENT_GOLD
 		-- zwei schnelle Druecke sollen nicht zwei Stufen kaufen
@@ -264,6 +301,7 @@ function ShopWindow.create(parent: Instance)
 		table.insert(tabs, { name = "ROBUX", page = robuxPage })
 	end
 
+	local studsTabs: { [number]: (active: boolean) -> () } = {}
 	local chooseTab: ((index: number) -> ())? = nil
 	if #tabs > 1 then
 		local names: { string } = {}
@@ -273,8 +311,23 @@ function ShopWindow.create(parent: Instance)
 		chooseTab = WindowKit.tabs(body, names, UiTheme.COLORS.ACCENT_AMBER, function(index: number)
 			for i, other in tabs do
 				other.page.Visible = i == index
+				local setTab = studsTabs[i]
+				if setTab then
+					setTab(i == index)
+				end
 			end
 		end)
+		if studsWindow then
+			for i = 1, #tabs do
+				local tabButton = body:FindFirstChild("Tab" .. tostring(i))
+				local setTab = if tabButton and tabButton:IsA("TextButton")
+					then StudsUi.skinTab(tabButton, UiTheme.COLORS.INK, UiTheme.COLORS.TEXT_MAIN)
+					else nil
+				if setTab then
+					studsTabs[i] = setTab
+				end
+			end
+		end
 	end
 
 	return {

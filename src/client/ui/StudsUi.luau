@@ -16,39 +16,47 @@ local StudsUi = {}
 local _ids: { [string]: string } = AsphaltPbrAssets.StudsUi
 
 -- Bildmasse in Bildpunkten; l = Eckbreite links/rechts, t = Eckhoehe oben/unten (ohne l: nur strecken)
-local PARTS: { [string]: { w: number, h: number, l: number?, t: number? } } = {
-	hud_pill_waehrung = { w = 1053, h = 353 },
-	hud_pill_zeit = { w = 1086, h = 412, l = 215, t = 130 },
-	hud_knopf_eckig = { w = 798, h = 788, l = 240, t = 250 },
-	leiste_01 = { w = 708, h = 88, l = 44, t = 30 },
-	leiste_02 = { w = 708, h = 90, l = 44, t = 30 },
-	leiste_03 = { w = 708, h = 88, l = 44, t = 30 },
-	leiste_04 = { w = 708, h = 89, l = 44, t = 30 },
-	leiste_09 = { w = 707, h = 121, l = 44, t = 40 },
-	leiste_10 = { w = 708, h = 122, l = 44, t = 40 },
-	-- Symbole (nur Fit, keine Ecken) und Slots: Masse der hochgeladenen Bilder
-	sym_menue_01 = { w = 532, h = 481 },
-	sym_menue_02 = { w = 580, h = 483 },
-	sym_menue_03 = { w = 416, h = 559 },
-	sym_menue_04 = { w = 540, h = 468 },
-	sym_menue_05 = { w = 517, h = 519 },
-	sym_menue_06 = { w = 594, h = 450 },
-	sym_menue_07 = { w = 492, h = 543 },
-	sym_menue_08 = { w = 495, h = 565 },
-	sym_wk_01 = { w = 458, h = 434 },
-	sym_wk_02 = { w = 436, h = 434 },
-	sym_wk_03 = { w = 308, h = 457 },
-	sym_wk_05 = { w = 448, h = 443 },
-	sym_wk_08 = { w = 382, h = 436 },
-	sym_skill_01 = { w = 247, h = 245 },
-	sym_skill_03 = { w = 246, h = 245 },
-	sym_skill_05 = { w = 246, h = 244 },
-	sym_selten_01 = { w = 330, h = 331 },
-	slot_02 = { w = 345, h = 336 },
-	slot_03 = { w = 347, h = 331 },
-	slot_04 = { w = 349, h = 339 },
-	slot_05 = { w = 348, h = 338 },
-}
+local PARTS: { [string]: { w: number, h: number, l: number?, t: number?, r: number?, b: number? } } =
+	{
+		hud_pill_waehrung = { w = 1053, h = 353 },
+		hud_pill_zeit = { w = 1086, h = 412, l = 215, t = 130 },
+		hud_knopf_eckig = { w = 798, h = 788, l = 240, t = 250 },
+		leiste_01 = { w = 708, h = 88, l = 44, t = 30 },
+		leiste_02 = { w = 708, h = 90, l = 44, t = 30 },
+		leiste_03 = { w = 708, h = 88, l = 44, t = 30 },
+		leiste_04 = { w = 708, h = 89, l = 44, t = 30 },
+		leiste_09 = { w = 707, h = 121, l = 44, t = 40 },
+		leiste_10 = { w = 708, h = 122, l = 44, t = 40 },
+		-- Symbole (nur Fit, keine Ecken) und Slots: Masse der hochgeladenen Bilder
+		sym_menue_01 = { w = 532, h = 481 },
+		sym_menue_02 = { w = 580, h = 483 },
+		sym_menue_03 = { w = 416, h = 559 },
+		sym_menue_04 = { w = 540, h = 468 },
+		sym_menue_05 = { w = 517, h = 519 },
+		sym_menue_06 = { w = 594, h = 450 },
+		sym_menue_07 = { w = 492, h = 543 },
+		sym_menue_08 = { w = 495, h = 565 },
+		sym_wk_01 = { w = 458, h = 434 },
+		sym_wk_02 = { w = 436, h = 434 },
+		sym_wk_03 = { w = 308, h = 457 },
+		sym_wk_05 = { w = 448, h = 443 },
+		sym_wk_08 = { w = 382, h = 436 },
+		sym_skill_01 = { w = 247, h = 245 },
+		sym_skill_03 = { w = 246, h = 245 },
+		sym_skill_05 = { w = 246, h = 244 },
+		sym_selten_01 = { w = 330, h = 331 },
+		slot_02 = { w = 345, h = 336 },
+		slot_03 = { w = 347, h = 331 },
+		slot_04 = { w = 349, h = 339 },
+		slot_05 = { w = 348, h = 338 },
+		-- Shop (Welle 2): Fenster mit Titelband oben (Einsatzflaeche x 36 bis 489, y 58 bis 344), Karte nur strecken
+		fenster_01 = { w = 524, h = 380, l = 36, t = 58, r = 34, b = 35 },
+		xknopf_01 = { w = 433, h = 432 },
+		tab_01 = { w = 505, h = 206, l = 60, t = 60 },
+		tab_04 = { w = 505, h = 207, l = 60, t = 60 },
+		karte_01 = { w = 372, h = 527 },
+		knopf_01 = { w = 298, h = 118, l = 40, t = 40 },
+	}
 
 -- Abstand des Kanals vom Leistenrand (Bildpunkte von 708 Breite) und Kanalhoehe als Anteil
 StudsUi.BAR_INSET = 39 / 708
@@ -70,7 +78,8 @@ local function _paint(label: ImageLabel, key: string, height: number): boolean
 	label.BorderSizePixel = 0
 	if part.l and part.t then
 		label.ScaleType = Enum.ScaleType.Slice
-		label.SliceCenter = Rect.new(part.l, part.t, part.w - part.l, part.h - part.t)
+		label.SliceCenter =
+			Rect.new(part.l, part.t, part.w - (part.r or part.l), part.h - (part.b or part.t))
 		label.SliceScale = math.max(0.05, height / part.h)
 	else
 		label.ScaleType = Enum.ScaleType.Stretch
@@ -191,6 +200,100 @@ function StudsUi.swapTileIcon(button: GuiObject, key: string): boolean
 	old:Destroy()
 	image.Parent = button
 	return true
+end
+
+-- Bilder und Zierteile von einer bestehenden Flaeche entfernen, bevor die eigene Haut aufgelegt wird
+function StudsUi.strip(frame: GuiObject): ()
+	for _, child in frame:GetChildren() do
+		if child:IsA("ImageLabel") or child.Name == "_Lip" then
+			child:Destroy()
+		end
+	end
+end
+
+-- Fenster-Huelle (UiTheme.createModalShell) im Studs-Stil: Rahmen mit Titelband, roter X-Knopf, dunkle Schrift
+-- im hellen Band. Das Fenster waechst um den dickeren Rahmen, der Inhalt rueckt nach innen.
+function StudsUi.skinWindow(
+	root: Frame,
+	header: Frame,
+	title: TextLabel,
+	closeBtn: TextButton,
+	body: Frame,
+	ink: Color3
+): boolean
+	if not (StudsUi.has("fenster_01") and StudsUi.has("xknopf_01")) then
+		return false
+	end
+	for _, child in root:GetChildren() do
+		if child ~= header and child ~= body and not child:IsA("UIScale") then
+			child:Destroy()
+		end
+	end
+	if not StudsUi.skin(root, "fenster_01", 304) then
+		return false
+	end
+	header.BackgroundTransparency = 1
+	header.Size = UDim2.new(1, 0, 0, 46)
+	for _, child in header:GetChildren() do
+		if child ~= title and child ~= closeBtn then
+			child:Destroy()
+		end
+	end
+	title.TextColor3 = ink
+	title.TextStrokeTransparency = 1
+	title.Position = UDim2.fromOffset(34, 0)
+	title.Size = UDim2.new(1, -112, 1, 0)
+	for _, child in title:GetChildren() do
+		if child:IsA("UIStroke") then
+			child:Destroy()
+		end
+	end
+	for _, child in closeBtn:GetChildren() do
+		if not child:IsA("UIScale") then
+			child:Destroy()
+		end
+	end
+	closeBtn.Size = UDim2.fromOffset(52, 52)
+	closeBtn.Position = UDim2.new(1, -62, 0, -3)
+	StudsUi.skin(closeBtn, "xknopf_01", 52)
+	body.Position = UDim2.fromOffset(33, 52)
+	body.Size = UDim2.new(1, -66, 1, -83)
+	root.Size = UDim2.fromOffset(root.Size.X.Offset + 42, root.Size.Y.Offset + 11)
+	return true
+end
+
+-- Reiter: aktiv = orange Platte mit dunkler Schrift, ruhend = braune Platte mit heller Schrift.
+-- Gibt eine Funktion zurueck, die den Zustand setzt; nil, wenn ein Bild fehlt.
+function StudsUi.skinTab(button: TextButton, ink: Color3, light: Color3): ((active: boolean) -> ())?
+	if not (StudsUi.has("tab_01") and StudsUi.has("tab_04")) then
+		return nil
+	end
+	StudsUi.strip(button)
+	local skin = StudsUi.skinBehind(button, "tab_04", 54)
+	if not skin then
+		return nil
+	end
+	button.TextStrokeTransparency = 1
+	return function(active: boolean): ()
+		skin.Image = _ids[if active then "tab_01" else "tab_04"]
+		button.TextColor3 = if active then ink else light
+	end
+end
+
+-- Preis-Knopf: gruene Platte als Haut; die Schrift bekommt die dunkle Farbe. Gibt die Haut zurueck (Faerbung je Zustand).
+function StudsUi.skinPrice(button: TextButton, ink: Color3): ImageLabel?
+	StudsUi.strip(button)
+	local skin = StudsUi.skin(button, "knopf_01", 44)
+	if not skin then
+		return nil
+	end
+	for _, child in button:GetChildren() do
+		if child:IsA("TextLabel") then
+			child.TextColor3 = ink
+			child.TextStrokeTransparency = 1
+		end
+	end
+	return skin
 end
 
 -- Kanal der leeren Leisten in Bildpunkten: linker/rechter Rand x, Oberkante y0, Unterkante y1
