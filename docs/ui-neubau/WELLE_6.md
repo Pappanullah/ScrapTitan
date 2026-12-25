@@ -44,3 +44,11 @@ Auftrag: vom selbstgebauten Look zum echten Top-10-Look (freies Material als Fun
 - Maengel M-0915 bis M-0925.
 - Nicht gemacht: Varianten B und C je Bildschirm, Pruefschleife mit 11 Rollen + Jury, Zustaende, Symbolkontrast (M-0904).
 
+## Phase C, Teil 3: Varianten B und C, Symbol-Kontrast (Freigabe "Ja, bau die Varianten B und C und behebe den Symbol-Kontrast")
+- Symbol-Kontrast: Regel im Bau-Skript: Knopffamilie Amber, Orange, Rot bekommt Symbole in weisser Fassung (steel), alle anderen behalten die bunte Fassung. 21 weisse Symbole und ein selbst gezeichnetes rotes Herz (kein game-icons-Bild) in [symbole_v5/alt](symbole_v5/alt), gebaut mit messskripte/symbole_alt_v5.py. In Variante A behoben: M-0904, M-0915, M-0916 (Totenkopf), M-0917; Herzen rot.
+- Neun Entwuerfe 750x381 in Figma (Seite "Material v5"): A (sauber), B (dicht, 17 bis 26 Elemente), C (Arcade, 11 bis 19 Elemente, Schraeglage -3 bis +3 Grad). Uebersicht: [figma_hud_v5_uebersicht_ABC.png](figma_hud_v5_uebersicht_ABC.png), Einzelbilder figma_hud_v5_<bildschirm>_<A|B|C>.png.
+- Messung in Figma (C): Schrift unter 14 px: 0 bei allen 9 (zwei Zettel mit 13 px wurden auf 14 bis 15 angehoben); Rand unter 10 px: 0; Tippflaechen unter 44 px (nur anklickbare Teile): 0; Silhouetten je Bildschirm 7 bis 9 (Soll 5).
+- Fehler beim Bau: erste Fassung B setzte rechte Teile ueber den Rand (x gleich Rand statt rechte Kante) und mehrere Symbole fehlten (Geschenk, Flamme, Magnet, Faust, Totenkopf waren nicht hochgeladen, es erschien stattdessen das Goldbarren-Symbol); beides vor der Abnahme behoben, jeweils neu gebaut.
+- Maengel M-0926 bis M-0937.
+- Nicht gemacht: Pruefschleife mit 11 Rollen und Jury, Zustaende, 9-Slice-Atlas, Einbau im Spiel.
+
