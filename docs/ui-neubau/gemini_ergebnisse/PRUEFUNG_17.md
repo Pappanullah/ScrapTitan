@@ -22,3 +22,5 @@ Vorgabe und Bild stimmen bei allen sieben Texten ueberein: "$24B", "Bag 0/230 kg
 
 ## Urteil
 Beste Aussage bisher, wie das HUD aussehen kann: klarer, bunter und mit mehr Gewicht auf den Knoepfen als der aktuelle Stand. Als Vorlage fuer Stil, Farbe, Knopfform und Symbole brauchbar, als Layout-Mass nicht (falsches Verhaeltnis). Beutel-Zeile und Eckwinkel muessen entschieden werden. Empfehlung: freigeben als Stilvorlage fuer das HUD, Layout baue ich selbst im richtigen Verhaeltnis in Figma nach.
+
+Freigabe: Paket 17 vom Nutzer am 25.12.2026 freigegeben (als Stilvorlage, Layout baut Claude im richtigen Verhaeltnis 750 zu 381). Eckwinkel um die Titan-Leiste: aus dem "Ja" des Nutzers als gewuenscht abgeleitet (Ja auf die Doppelfrage), im Nachbau drin, bis der Nutzer widerspricht. Nachbau: Beutel-Zahl neben die Leiste, Schrift mind. 14 px, drei Tabletts unterscheidbar machen.
