@@ -1,0 +1,144 @@
+{
+ "datei": "studs_leisten_a.png",
+ "bildgroesse": [
+  864,
+  1152
+ ],
+ "hintergrund_anteil_magenta_pct": 42.1,
+ "felder_gefunden": 10,
+ "felder_erwartet": 10,
+ "felder": [
+  {
+   "nr": 1,
+   "box": [
+    83,
+    80,
+    698,
+    78
+   ],
+   "mittelfarbe": "#1F2539",
+   "licht_oben_links_heller": false,
+   "soll": "#8A96AE",
+   "abw_max_kanal": 117
+  },
+  {
+   "nr": 2,
+   "box": [
+    83,
+    163,
+    698,
+    80
+   ],
+   "mittelfarbe": "#46C860",
+   "licht_oben_links_heller": true,
+   "soll": "#43D959",
+   "abw_max_kanal": 17
+  },
+  {
+   "nr": 3,
+   "box": [
+    83,
+    271,
+    698,
+    78
+   ],
+   "mittelfarbe": "#1F2539",
+   "licht_oben_links_heller": false,
+   "soll": "#8A96AE",
+   "abw_max_kanal": 117
+  },
+  {
+   "nr": 4,
+   "box": [
+    83,
+    356,
+    698,
+    79
+   ],
+   "mittelfarbe": "#2FBCF1",
+   "licht_oben_links_heller": true,
+   "soll": "#1EC8FF",
+   "abw_max_kanal": 17
+  },
+  {
+   "nr": 5,
+   "box": [
+    84,
+    462,
+    697,
+    78
+   ],
+   "mittelfarbe": "#1F2539",
+   "licht_oben_links_heller": false,
+   "soll": "#8A96AE",
+   "abw_max_kanal": 117
+  },
+  {
+   "nr": 6,
+   "box": [
+    83,
+    547,
+    698,
+    79
+   ],
+   "mittelfarbe": "#F7C842",
+   "licht_oben_links_heller": true,
+   "soll": "#FFD23F",
+   "abw_max_kanal": 10
+  },
+  {
+   "nr": 7,
+   "box": [
+    83,
+    654,
+    698,
+    78
+   ],
+   "mittelfarbe": "#1F2539",
+   "licht_oben_links_heller": false,
+   "soll": "#8A96AE",
+   "abw_max_kanal": 117
+  },
+  {
+   "nr": 8,
+   "box": [
+    83,
+    738,
+    698,
+    79
+   ],
+   "mittelfarbe": "#D7813F",
+   "licht_oben_links_heller": true,
+   "soll": "#D9833A",
+   "abw_max_kanal": 5
+  },
+  {
+   "nr": 9,
+   "box": [
+    83,
+    845,
+    697,
+    111
+   ],
+   "mittelfarbe": "#1E2539",
+   "licht_oben_links_heller": false,
+   "soll": "#8A96AE",
+   "abw_max_kanal": 117
+  },
+  {
+   "nr": 10,
+   "box": [
+    83,
+    962,
+    698,
+    112
+   ],
+   "mittelfarbe": "#F44C46",
+   "licht_oben_links_heller": true,
+   "soll": "#FF483E",
+   "abw_max_kanal": 11
+  }
+ ],
+ "breite_abw_pct": 0.1,
+ "hoehe_abw_pct": 39.9
+}

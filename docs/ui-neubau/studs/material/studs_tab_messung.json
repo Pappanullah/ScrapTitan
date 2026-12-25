@@ -1,0 +1,80 @@
+{
+ "datei": "studs_tabs_a.png",
+ "bildgroesse": [
+  1728,
+  576
+ ],
+ "hintergrund_anteil_magenta_pct": 43.2,
+ "felder_gefunden": 6,
+ "felder_erwartet": 6,
+ "felder": [
+  {
+   "nr": 1,
+   "box": [
+    70,
+    66,
+    495,
+    196
+   ],
+   "mittelfarbe": "#D88A46",
+   "licht_oben_links_heller": true
+  },
+  {
+   "nr": 2,
+   "box": [
+    616,
+    66,
+    496,
+    196
+   ],
+   "mittelfarbe": "#31C8F8",
+   "licht_oben_links_heller": true
+  },
+  {
+   "nr": 3,
+   "box": [
+    1163,
+    66,
+    494,
+    195
+   ],
+   "mittelfarbe": "#BA69F9",
+   "licht_oben_links_heller": true
+  },
+  {
+   "nr": 4,
+   "box": [
+    70,
+    314,
+    495,
+    197
+   ],
+   "mittelfarbe": "#95572F",
+   "licht_oben_links_heller": true
+  },
+  {
+   "nr": 5,
+   "box": [
+    616,
+    314,
+    496,
+    196
+   ],
+   "mittelfarbe": "#3B6470",
+   "licht_oben_links_heller": true
+  },
+  {
+   "nr": 6,
+   "box": [
+    1163,
+    314,
+    495,
+    196
+   ],
+   "mittelfarbe": "#63496E",
+   "licht_oben_links_heller": true
+  }
+ ],
+ "breite_abw_pct": 0.4,
+ "hoehe_abw_pct": 1.0
+}

@@ -51,3 +51,13 @@ Noch nicht im Spiel getestet (Beweis D, Pruefung kommt in Welle 1).
 | material/studs_sym_skill_01 bis 12_v.png | je ca. 242x241 (RGBA) | abgeleitet | fertig, nicht hochgeladen (01 Faust Angriff, 02 Schild Abwehr, 03 Stiefel Tempo, 04 Kleeblatt Glueck, 05 Magnet Sammeln, 06 Fadenkreuz Kritisch, 07 Pfeil Reichweite, 08 Herz Leben, 09 Doppelzahnrad Ausdauer, 10 Spirale Regeneration, 11 Muenzstapel Einkommen, 12 Zwei Zahnraeder Fusion) |
 | eingang/studs_symbole_seltenheit_a.png | 1248x832 | Gemini | Rohbild, angenommen |
 | material/studs_sym_selten_01 bis 06_v.png | ca. 290x330 bis 345x345 (RGBA) | abgeleitet | fertig, nicht hochgeladen (01 Kreis gewoehnlich, 02 Raute selten, 03 Sechskant episch, 04 Zahnrad legendaer, 05 Saegeblatt mythisch, 06 Schluesselloch-Schild geheim) |
+
+## Paket 05 (25.12.2026)
+| Datei | Groesse px | Herkunft | Status |
+|---|---|---|---|
+| eingang/studs_leisten_a.png | 864x1152 | Gemini | Rohbild, angenommen |
+| material/studs_leiste_01 bis 10_v.png | je ca. 708x88, Boss 707x121 (RGBA) | abgeleitet | fertig, nicht hochgeladen. Reihenfolge Paare Rinne / Fuellung: 01 02 Gesundheit gruen, 03 04 Schild cyan, 05 06 XP gold, 07 08 Kombo kupfer, 09 10 Boss rot (dicker) |
+| eingang/studs_tabs_a.png | 1728x576 | Gemini | Rohbild, angenommen |
+| material/studs_tab_01 bis 06_v.png | je ca. 501x202 (RGBA) | abgeleitet | fertig, nicht hochgeladen. 01 bis 03 aktiv (Kupfer, Cyan, Violett), 04 bis 06 inaktiv |
+
+Leisten-Einbau (gemessen, Beweis C): Kanal der Rinne liegt 39 px von links und rechts und 19 bis 22 px von oben und unten innen (in Pixeln der Datei ohne Kontur; mit Kontur-Rand 5 px sind es 44 und 24). Fuellung als ImageLabel in den Kanal setzen, 9-Slice links/rechts 24 px, oben/unten 24 px, Breite per Anteil (Size.X.Scale) und ClipsDescendants am Kanal; keine Textur strecken, nur die Kappen bleiben fest.
