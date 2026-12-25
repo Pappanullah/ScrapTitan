@@ -1,0 +1,89 @@
+[
+  {
+    "file": "studs_hud_portrait_medallion_normal.png",
+    "x": 20,
+    "y": 50,
+    "width": 175,
+    "height": 195,
+    "role": "medallion",
+    "state": "normal",
+    "nine_slice": null,
+    "uncertain": true,
+    "note": "Approximate pixel coordinates estimated visually without exact raster inspection; excludes attached health/mana bars."
+  },
+  {
+    "file": "studs_hud_button_square_normal.png",
+    "x": 28,
+    "y": 295,
+    "width": 103,
+    "height": 115,
+    "role": "button",
+    "state": "normal",
+    "nine_slice": {
+      "left": 24,
+      "top": 24,
+      "right": 24,
+      "bottom": 24
+    },
+    "uncertain": true,
+    "note": "Approximate coordinates and 9-slice margins estimated visually; deduplicated across 4 left-column and 3 right-column instances."
+  },
+  {
+    "file": "studs_hud_button_round_normal.png",
+    "x": 841,
+    "y": 720,
+    "width": 141,
+    "height": 236,
+    "role": "button",
+    "state": "normal",
+    "nine_slice": null,
+    "uncertain": true,
+    "note": "Approximate pixel coordinates estimated visually without exact raster inspection."
+  },
+  {
+    "file": "studs_hud_plate_wide_normal.png",
+    "x": 354,
+    "y": 798,
+    "width": 292,
+    "height": 156,
+    "role": "plate",
+    "state": "normal",
+    "nine_slice": {
+      "left": 56,
+      "top": 36,
+      "right": 56,
+      "bottom": 36
+    },
+    "uncertain": true,
+    "note": "Approximate coordinates and 9-slice margins estimated visually."
+  },
+  {
+    "file": "studs_hud_plate_badge_normal.png",
+    "x": 436,
+    "y": 62,
+    "width": 128,
+    "height": 84,
+    "role": "plate",
+    "state": "normal",
+    "nine_slice": {
+      "left": 32,
+      "top": 20,
+      "right": 32,
+      "bottom": 20
+    },
+    "uncertain": true,
+    "note": "Approximate coordinates and 9-slice margins estimated visually."
+  },
+  {
+    "file": "studs_hud_pill_socket_normal.png",
+    "x": 607,
+    "y": 62,
+    "width": 173,
+    "height": 84,
+    "role": "pill",
+    "state": "normal",
+    "nine_slice": null,
+    "uncertain": true,
+    "note": "Approximate pixel coordinates estimated visually; deduplicated across 3 identical top-right pill sockets."
+  }
+]

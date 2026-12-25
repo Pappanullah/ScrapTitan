@@ -84,3 +84,15 @@ Leisten-Einbau (gemessen, Beweis C): Kanal der Rinne liegt 39 px von links und r
 
 ## Paket 08 (25.12.2026)
 Sieben Mockups in eingang/ (je 1344x756, Gemini, nur Stilziel und Vergleichsbild, nicht fuer den Einbau, nicht hochgeladen): studs_mockup_hud_a, studs_mockup_kampf_a, studs_mockup_shop_a, studs_mockup_daily_a, studs_mockup_index_a, studs_mockup_pass_a, studs_mockup_einstellungen_a. Zerlegung (Paket 09) nicht noetig: alle Bausteine stammen aus Paket 01 bis 07.
+
+## Paket 09 (25.12.2026)
+| Datei | Groesse px | Herkunft | Status |
+|---|---|---|---|
+| eingang/studs_zerlegung_hud/ (6 UUID-Bilder, studs_zerlegung_hud.json) | je ca. 1000 | Gemini | Rohbilder, angenommen; Koordinaten und 9-Slice-Masse in der json nur geschaetzt (uncertain) |
+| material/studs_hud_knopf_eckig_v.png | 798x788 (RGBA) | abgeleitet | fertig, nicht hochgeladen (Menueknopf) |
+| material/studs_hud_knopf_rund_gruen_v.png | 933x933 (RGBA) | abgeleitet | fertig, nicht hochgeladen (Aktionsknopf rund gruen) |
+| material/studs_hud_medaillon_v.png | 936x937 (RGBA) | abgeleitet | fertig, nicht hochgeladen (Ring fuer Stufe und Joystick) |
+| material/studs_hud_pill_waehrung_v.png | 1053x353 (RGBA) | abgeleitet | fertig, nicht hochgeladen (Kupferkanal mit Sockel links) |
+| material/studs_hud_pill_zeit_v.png | 1086x412 (RGBA) | abgeleitet | fertig, nicht hochgeladen (dunkle Einsatzplatte) |
+| material/studs_hud_platte_breit_v.png | 1402x438 (RGBA) | abgeleitet | fertig, nicht hochgeladen (helle Innenplatte, dunkler Text) |
+| material/_zerlegung_uebersicht.png | Uebersicht | abgeleitet | nur Ansicht |
