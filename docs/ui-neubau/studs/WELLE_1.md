@@ -49,3 +49,6 @@ Wichtig: Das Rojo-Plugin ist in diesem Studio nicht verbunden; die drei geaender
 - Gemessen/gesehen in Studio (Test-Kopie, Beweis B): PC und iPhone 17 Pro quer, Fuellung 55 Prozent zeigt sauber, Schrift 357 px in 424 px Feld, Foto docs/neubau-360/fotos/ui_welle1_titanleiste_nachher_handy.jpg.
 - Grenze: MainHud.luau ist fuer Studio-Skripte zu gross (ueber 200000 Zeichen); die echte Zeile ist nicht in Studio gelaufen (M-1036).
 - Noch ohne Platz: hud_knopf_rund_gruen, hud_medaillon, hud_platte_breit (sie gehoeren in Fenster und Skill-Leiste, spaetere Wellen), leiste_04 nur als Kern-offen-Fuellung, leiste_09 als Titan-Rahmen.
+
+## Upload-Stand (25.12.2026, nach "Ja, lade die 21 fehlenden Bilder hoch"): 33 von 33 hochgeladen
+Alle 21 restlichen Bilder (Slots 02 bis 05, Menuesymbole 01 bis 08, Waehrung und Waffen 01, 02, 03, 05, 08, Faehigkeiten 01, 03, 05, Joystick-Marker) sind hoch und stehen in AsphaltPbrAssets.StudsUi und ASSETS.md. Noch nicht in einem Fenster benutzt. Der Moderationsstatus fuer andere Spieler ist weiter unbekannt (M-1033).

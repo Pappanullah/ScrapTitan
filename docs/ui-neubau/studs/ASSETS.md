@@ -101,3 +101,28 @@ Sieben Mockups in eingang/ (je 1344x756, Gemini, nur Stilziel und Vergleichsbild
 Hochgeladen ueber den Studio-Werkzeugweg (lokaler Bilderserver, danach beendet), Beweis B/C: alle 12 laden in Studio (AssetFetchStatus Success). Moderationsstatus fuer andere Spieler: unbekannt. Die Kennungen stehen in src/shared/config/AsphaltPbrAssets.luau unter StudsUi (Weg B, Nutzer-Ja 25.12.2026). Test 10 in tests/run_all.luau akzeptiert fuer diese Datei Kennungen, die nicht aus asphalt.luau stammen, nur wenn die Nummer in dieser Datei (ASSETS.md) steht; eine erfundene Nummer faellt weiter durch (negativ getestet, Beweis C). Wer spaeter ueber Asphalt hochlaedt, ersetzt diese Eintraege.
 studs_hud_knopf_eckig_v, studs_hud_knopf_rund_gruen_v, studs_hud_medaillon_v, studs_hud_pill_waehrung_v, studs_hud_pill_zeit_v, studs_hud_platte_breit_v, studs_leiste_01_v, _02_v, _03_v, _04_v, _09_v, _10_v: Status **hochgeladen**. Alle anderen Dateien weiter nicht hochgeladen.
 Kennungen (Beweis B, in Studio geladen): hud_knopf_eckig 137944429189709, hud_knopf_rund_gruen 71421127207263, hud_medaillon 88916565418983, hud_pill_waehrung 79773029456043, hud_pill_zeit 89722634388866, hud_platte_breit 95323038862301, leiste_01 129346509472417, leiste_02 110028606681830, leiste_03 134548558011405, leiste_04 140443860320828, leiste_09 75522839336126, leiste_10 99551234579916.
+
+## Upload Welle 1, Teil 2 (25.12.2026, Nutzer: "Ja, lade die 21 fehlenden Bilder hoch")
+Hochgeladen mit dem Studio-Werkzeug upload_image (nicht Asphalt), je Datei aus docs/ui-neubau/studs/material/studs_<Name>_v.png. Kennungen stehen auch in src/shared/config/AsphaltPbrAssets.luau unter StudsUi.
+
+- slot_02: rbxassetid://83320555842082
+- slot_03: rbxassetid://97983975695530
+- slot_04: rbxassetid://140464822939687
+- slot_05: rbxassetid://116106383578463
+- sym_menue_01: rbxassetid://137371495029106
+- sym_menue_02: rbxassetid://72129050748550
+- sym_menue_03: rbxassetid://86217111512843
+- sym_menue_04: rbxassetid://126505110539516
+- sym_menue_05: rbxassetid://94022829459761
+- sym_menue_06: rbxassetid://96288869726459
+- sym_menue_07: rbxassetid://111200651162531
+- sym_menue_08: rbxassetid://113913550590910
+- sym_wk_01: rbxassetid://104621766695181
+- sym_wk_02: rbxassetid://91248130994970
+- sym_wk_03: rbxassetid://81520549448501
+- sym_wk_05: rbxassetid://128713545921396
+- sym_wk_08: rbxassetid://124006736548965
+- sym_skill_01: rbxassetid://124091361806211
+- sym_skill_03: rbxassetid://104425857069041
+- sym_skill_05: rbxassetid://72517847619249
+- sym_selten_01: rbxassetid://99489580687190
