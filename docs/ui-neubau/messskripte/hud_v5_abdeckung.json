@@ -1,0 +1,74 @@
+{
+ "hafen_A": {
+  "gesamt": 31.0,
+  "mitte": 1.7,
+  "daumen": 37.9,
+  "oben": 46.6
+ },
+ "hafen_B": {
+  "gesamt": 40.9,
+  "mitte": 4.6,
+  "daumen": 54.8,
+  "oben": 49.0
+ },
+ "hafen_C": {
+  "gesamt": 39.6,
+  "mitte": 18.7,
+  "daumen": 40.4,
+  "oben": 58.8
+ },
+ "kampf_A": {
+  "gesamt": 28.3,
+  "mitte": 38.8,
+  "daumen": 18.7,
+  "oben": 55.3
+ },
+ "kampf_B": {
+  "gesamt": 42.4,
+  "mitte": 40.5,
+  "daumen": 31.3,
+  "oben": 54.7
+ },
+ "kampf_C": {
+  "gesamt": 34.6,
+  "mitte": 32.2,
+  "daumen": 28.9,
+  "oben": 54.2
+ },
+ "erkunden_A": {
+  "gesamt": 27.7,
+  "mitte": 0.9,
+  "daumen": 25.9,
+  "oben": 47.2
+ },
+ "erkunden_B": {
+  "gesamt": 37.0,
+  "mitte": 8.2,
+  "daumen": 41.9,
+  "oben": 50.5
+ },
+ "erkunden_C": {
+  "gesamt": 30.6,
+  "mitte": 4.7,
+  "daumen": 31.5,
+  "oben": 49.6
+ },
+ "hafen_S": {
+  "gesamt": 24.3,
+  "mitte": 0.0,
+  "daumen": 30.0,
+  "oben": 46.8
+ },
+ "kampf_S": {
+  "gesamt": 33.0,
+  "mitte": 4.7,
+  "daumen": 34.8,
+  "oben": 54.7
+ },
+ "erkunden_S": {
+  "gesamt": 28.8,
+  "mitte": 1.1,
+  "daumen": 34.7,
+  "oben": 47.4
+ }
+}

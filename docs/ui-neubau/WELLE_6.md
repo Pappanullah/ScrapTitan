@@ -52,3 +52,10 @@ Auftrag: vom selbstgebauten Look zum echten Top-10-Look (freies Material als Fun
 - Maengel M-0926 bis M-0937.
 - Nicht gemacht: Pruefschleife mit 11 Rollen und Jury, Zustaende, 9-Slice-Atlas, Einbau im Spiel.
 
+## Phase C, Teil 4: Pruefschleife 11 Rollen und Sieger S (Freigabe "Ja, lass die Pruefschleife mit allen 11 Rollen laufen")
+- Bericht: [PRUEFSCHLEIFE_HUD_V5.md](PRUEFSCHLEIFE_HUD_V5.md), Messung Abdeckung: messskripte/hud_v5_abdeckung.json.
+- Befund Symbole: Dunkle Tinte-Symbole (26) wurden gebaut und im Bild verworfen (Details verschwinden, M-0949). Gebaut mit messskripte/symbole_kontrast_v5.py, die PNGs liegen nur im Figma-Entwurf und im Arbeitsordner, das Skript ist im Repo.
+- Sieger S (Hafen, Kampf, Erkunden): weisse Symbole mit Tintenkontur auf allen Knoepfen, Mitte frei (Kampf 4,7 statt 32 bis 41 Prozent), 12 bis 19 Elemente.
+- Neue Maengel M-0938 bis M-0949; M-0926 bis M-0935 teils behoben.
+- Nicht gemacht: Runden 2 bis 6, blinde Jury, Zustaende, 9-Slice-Atlas, Einbau.
+
