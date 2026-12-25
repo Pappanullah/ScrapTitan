@@ -22,3 +22,5 @@ Hinweis: Die Datei lag schon im Ordner, bevor Du "Paket 16 ist da" gesagt hast.
 
 ## Urteil
 Funkelsterne, Muenzen, Konfetti und Wolke sind als Einzelteile brauchbar (zerlegen, in Roblox als ParticleEmitter-Bilder). Strahlenfaecher und Leuchtring muessen im Nachbau neu gebaut werden. Empfehlung: freigeben, Faecher und Ring selbst bauen; Einzelteile (Stern, Muenze, 5 Konfetti-Formen, Wolke) werden ausgeschnitten.
+
+Freigabe: Paket 16 vom Nutzer am 25.12.2026 freigegeben (Strahlenfaecher und Leuchtring baut Claude selbst, Einzelteile werden ausgeschnitten). Nachbau: Partikel als einzelne Teile (ParticleEmitter), Auswahlring als UIStroke mit Verlauf.
