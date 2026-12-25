@@ -81,3 +81,6 @@ Leisten-Einbau (gemessen, Beweis C): Kanal der Rinne liegt 39 px von links und r
 | material/studs_muster_01 bis 06_v.png | ca. 350x350 (RGB, ohne Rand) | abgeleitet | fertig, nicht hochgeladen (01 Rautenblech dunkel, 02 Lochblech, 03 Zahnradband-Muster, 04 Rostplatte (kein Kachelmuster, Platte), 05 Sechseck-Gitter, 06 Warnstreifen) |
 | material/studs_muster_01 bis 06_spiegel.png | ca. 700x700 (RGB) | abgeleitet | nahtlos durch Spiegelung (2x2), fertig, nicht hochgeladen |
 | eingang/studs_ladebild_a.png | 1344x756 | Gemini | Rohbild, angenommen (nur Ansicht, kein Nachbearbeiten noetig); nicht hochgeladen |
+
+## Paket 08 (25.12.2026)
+Sieben Mockups in eingang/ (je 1344x756, Gemini, nur Stilziel und Vergleichsbild, nicht fuer den Einbau, nicht hochgeladen): studs_mockup_hud_a, studs_mockup_kampf_a, studs_mockup_shop_a, studs_mockup_daily_a, studs_mockup_index_a, studs_mockup_pass_a, studs_mockup_einstellungen_a. Zerlegung (Paket 09) nicht noetig: alle Bausteine stammen aus Paket 01 bis 07.
