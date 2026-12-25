@@ -23,3 +23,5 @@ Hinweis: Die Datei lag schon im Ordner, bevor Du "Paket 20 ist da" gesagt hast.
 
 ## Urteil
 Das staerkste Gefuehl der Bildreihe: Es zeigt, wie ein seltener Fund aussehen soll (Strahlen, Karte, Muenzen, Funkeln, Banner), und das Symbol ist gelungen. Als Stilvorlage fuer den Fund-Bildschirm brauchbar. Offene Punkte fuer den Nachbau: richtiges Verhaeltnis, Knopfhoehe, Schriftgroesse, Seltenheitsmarke, staerkere Abdunklung, Banner. Empfehlung: freigeben als Stilvorlage.
+
+Freigabe: Paket 20 vom Nutzer am 25.12.2026 freigegeben (als Stilvorlage). Entscheidung des Nutzers: Legendaer ist golden gefuellt (wie Paket 10), nicht Navy mit goldenem Rahmen. Nachbau: Verhaeltnis 750 zu 381, Collect-Knopf mind. 56 px, Zeile "1 in 500" mind. 14 px, Sternmarke, Abdunklung 60 bis 70 Prozent, Banner aus drei Teilen.
