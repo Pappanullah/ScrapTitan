@@ -58,3 +58,6 @@ Quelle: docs/ui-neubau/gemini_ergebnisse/PRUEFUNG_01.md bis PRUEFUNG_20.md. Alle
 - Vorschau-Rahmen 16:10 mit Tablett, Reitern und Knoepfen.
 - Die alten Bausteine (Seite "Komponenten") sind unveraendert; sie werden erst ersetzt, wenn der Nutzer die Bilder bestaetigt hat.
 - Offen aus Abschnitt C: Schalter, Regler, Haekchen-Kasten, Schliessen-Knopf.
+- 25.12.2026 (2): Schliessen v2 (18:64, 48 px, Normal/Gedrueckt), Schalter v2 (18:73, 56x32, An/Aus), Regler v2 (18:74, 240x40), Haken-Kasten v2 (18:88, 36 px, An/Aus), Karte v2 (19:121, 6 Stufen, 180x250, Eckmarke je Stufe in Form PLUS Farbe auf dunkler Markenplatte, Legendaer golden gefuellt). 8 neue Variablen karte/*-oben/unten in "Farben". Vorschau-Rahmen 19:128.
+- Bekannte Grenze: Karten-Instanzen duerfen in Figma nicht gestreckt werden (Teile skalieren nicht mit); feste Groesse 180x250, im Spiel ueber UIScale.
+- Offen: Kartenzustaende (gekauft/gesperrt/max), Leisten, Abzeichen/Banner/NEU-Band, Fensterrahmen, Effekte, dann die vier Bildschirme.
