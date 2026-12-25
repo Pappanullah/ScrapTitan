@@ -66,3 +66,7 @@ Alle 21 restlichen Bilder (Slots 02 bis 05, Menuesymbole 01 bis 08, Waehrung und
 - Schneiden-Knopf: Saegeblatt-Symbol sym_wk_05 (eigenes Bild, Fit, 36 px) statt des gezeichneten Symbols; Haut und Faerbung je Zustand bleiben (CutterController).
 - Ohne Platz im sichtbaren HUD, bleiben fuer Fenster und Talente: sym_wk_01 (Muenze), 02 (Zahnrad), 03 (Kristall), 08 (Bombe), sym_skill_01, 03, 05, Slots 02 bis 05, sym_selten_01 (Joystick-Marker; der Stick kommt von Roblox).
 - Gemessen in Studio (Beweis B), Handy-Simulator: Bildrate in drei Messungen 74, 53, 40 (Ziel 30); PC-Foto und Handy-Foto in docs/neubau-360/fotos/ui_welle1_kampf_nachher_pc.jpg und _handy.jpg. Knopf von Hand sichtbar gemacht (kein Titan in Reichweite getestet).
+
+## Einbau Schritt 5 (25.12.2026): Schneiden-Knopf am Handy verschoben
+- StartHud: auf kleinen Handys (kuerzere Seite bis 500) sitzt der Knopf 318 px vom rechten Rand statt 174, damit Robloxs Werkzeugleiste (Kamera-Knoepfe) ihn nicht mehr verdeckt. Gemessen (Beweis B, Handy-Simulator 750x381): Knopf x 432 bis 592, Leiste beginnt ca. 604, Abstand ca. 12 px; Ziel-Pille y 269 bis 317, Knopf y 153 bis 221, kein Ueberlappen. Foto: docs/neubau-360/fotos/ui_welle1_kampf_knopf_verschoben_handy.jpg.
+- Grenze: Die Lage der Roblox-Leiste ist von Roblox bestimmt; auf echtem Geraet ungeprueft (M-1044).

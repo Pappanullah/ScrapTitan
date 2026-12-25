@@ -619,7 +619,12 @@ local function _buildMenus(screenGui: ScreenGui, openWindow: (string) -> ()): ()
 		local function place(): ()
 			local view = camera.ViewportSize
 			local up = if math.min(view.X, view.Y) > 500 then -290 else -170
-			cut.Position = if touch then UDim2.new(1, -174, 1, up) else UDim2.new(1, -174, 1, -82)
+			-- kleines Handy: Robloxs Werkzeugleiste (Kamera-Knoepfe) steht rechts mittig und deckte den Knopf zu,
+			-- deshalb links davon (Bildschirmbreite 750 im Simulator: Leiste beginnt ca. 146 vom Rand)
+			local rightGap = if math.min(view.X, view.Y) > 500 then -174 else -318
+			cut.Position = if touch
+				then UDim2.new(1, rightGap, 1, up)
+				else UDim2.new(1, -174, 1, -82)
 		end
 		camera:GetPropertyChangedSignal("ViewportSize"):Connect(place)
 		place()
