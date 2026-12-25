@@ -1,0 +1,650 @@
+[
+ {
+  "name": "waehrung_muenze",
+  "quelle": "coins",
+  "familie": "amber",
+  "autor": "delapouite",
+  "lizenz": "CC BY 3.0",
+  "herkunft": "game-icons.net"
+ },
+ {
+  "name": "waehrung_muenzstapel",
+  "quelle": "coins-pile",
+  "familie": "amber",
+  "autor": "delapouite",
+  "lizenz": "CC BY 3.0",
+  "herkunft": "game-icons.net"
+ },
+ {
+  "name": "waehrung_goldbarren",
+  "quelle": "gold-bar",
+  "familie": "amber",
+  "autor": "willdabeast",
+  "lizenz": "CC BY 3.0",
+  "herkunft": "game-icons.net"
+ },
+ {
+  "name": "waehrung_edelstein",
+  "quelle": "diamonds",
+  "familie": "cyan",
+  "autor": "skoll",
+  "lizenz": "CC BY 3.0",
+  "herkunft": "game-icons.net"
+ },
+ {
+  "name": "waehrung_erz",
+  "quelle": "ore",
+  "familie": "orange",
+  "autor": "faithtoken",
+  "lizenz": "CC BY 3.0",
+  "herkunft": "game-icons.net"
+ },
+ {
+  "name": "waehrung_metall",
+  "quelle": "metal-bar",
+  "familie": "steel",
+  "autor": "lorc",
+  "lizenz": "CC BY 3.0",
+  "herkunft": "game-icons.net"
+ },
+ {
+  "name": "waehrung_amulett",
+  "quelle": "gem-pendant",
+  "familie": "purple",
+  "autor": "lorc",
+  "lizenz": "CC BY 3.0",
+  "herkunft": "game-icons.net"
+ },
+ {
+  "name": "beute_rucksack",
+  "quelle": "backpack",
+  "familie": "orange",
+  "autor": "delapouite",
+  "lizenz": "CC BY 3.0",
+  "herkunft": "game-icons.net"
+ },
+ {
+  "name": "beute_truhe",
+  "quelle": "chest",
+  "familie": "amber",
+  "autor": "delapouite",
+  "lizenz": "CC BY 3.0",
+  "herkunft": "game-icons.net"
+ },
+ {
+  "name": "beute_werkzeugkiste",
+  "quelle": "toolbox",
+  "familie": "orange",
+  "autor": "delapouite",
+  "lizenz": "CC BY 3.0",
+  "herkunft": "game-icons.net"
+ },
+ {
+  "name": "beute_geschenk",
+  "quelle": "present",
+  "familie": "purple",
+  "autor": "delapouite",
+  "lizenz": "CC BY 3.0",
+  "herkunft": "game-icons.net"
+ },
+ {
+  "name": "beute_beutel",
+  "quelle": "knapsack",
+  "familie": "orange",
+  "autor": "lorc",
+  "lizenz": "CC BY 3.0",
+  "herkunft": "game-icons.net"
+ },
+ {
+  "name": "titan_roboterhelm",
+  "quelle": "robot-helmet",
+  "familie": "cyan",
+  "autor": "delapouite",
+  "lizenz": "CC BY 3.0",
+  "herkunft": "game-icons.net"
+ },
+ {
+  "name": "titan_golem",
+  "quelle": "robot-golem",
+  "familie": "cyan",
+  "autor": "lorc",
+  "lizenz": "CC BY 3.0",
+  "herkunft": "game-icons.net"
+ },
+ {
+  "name": "werkstatt_zahnraeder",
+  "quelle": "gears",
+  "familie": "orange",
+  "autor": "lorc",
+  "lizenz": "CC BY 3.0",
+  "herkunft": "game-icons.net"
+ },
+ {
+  "name": "menu_einstellungen",
+  "quelle": "cog",
+  "familie": "steel",
+  "autor": "lorc",
+  "lizenz": "CC BY 3.0",
+  "herkunft": "game-icons.net"
+ },
+ {
+  "name": "werkstatt_hammer",
+  "quelle": "hammer-nails",
+  "familie": "orange",
+  "autor": "lorc",
+  "lizenz": "CC BY 3.0",
+  "herkunft": "game-icons.net"
+ },
+ {
+  "name": "werkstatt_amboss",
+  "quelle": "anvil",
+  "familie": "steel",
+  "autor": "lorc",
+  "lizenz": "CC BY 3.0",
+  "herkunft": "game-icons.net"
+ },
+ {
+  "name": "werkzeug_saegeblatt",
+  "quelle": "circular-sawblade",
+  "familie": "steel",
+  "autor": "lorc",
+  "lizenz": "CC BY 3.0",
+  "herkunft": "game-icons.net"
+ },
+ {
+  "name": "werkzeug_schraubenschluessel",
+  "quelle": "spanner",
+  "familie": "steel",
+  "autor": "lorc",
+  "lizenz": "CC BY 3.0",
+  "herkunft": "game-icons.net"
+ },
+ {
+  "name": "werkzeug_schraubendreher",
+  "quelle": "screwdriver",
+  "familie": "orange",
+  "autor": "lorc",
+  "lizenz": "CC BY 3.0",
+  "herkunft": "game-icons.net"
+ },
+ {
+  "name": "werkzeug_brecheisen",
+  "quelle": "crowbar",
+  "familie": "steel",
+  "autor": "delapouite",
+  "lizenz": "CC BY 3.0",
+  "herkunft": "game-icons.net"
+ },
+ {
+  "name": "werkzeug_bolzenschneider",
+  "quelle": "bolt-cutter",
+  "familie": "red",
+  "autor": "delapouite",
+  "lizenz": "CC BY 3.0",
+  "herkunft": "game-icons.net"
+ },
+ {
+  "name": "werkzeug_reparatur",
+  "quelle": "auto-repair",
+  "familie": "green",
+  "autor": "lorc",
+  "lizenz": "CC BY 3.0",
+  "herkunft": "game-icons.net"
+ },
+ {
+  "name": "energie_batterie",
+  "quelle": "battery-100",
+  "familie": "green",
+  "autor": "priorblue",
+  "lizenz": "CC BY 3.0",
+  "herkunft": "game-icons.net"
+ },
+ {
+  "name": "energie_blitz",
+  "quelle": "power-lightning",
+  "familie": "amber",
+  "autor": "lorc",
+  "lizenz": "CC BY 3.0",
+  "herkunft": "game-icons.net"
+ },
+ {
+  "name": "werkstatt_tank",
+  "quelle": "fuel-tank",
+  "familie": "orange",
+  "autor": "delapouite",
+  "lizenz": "CC BY 3.0",
+  "herkunft": "game-icons.net"
+ },
+ {
+  "name": "werkstatt_oelkanne",
+  "quelle": "oil-can",
+  "familie": "steel",
+  "autor": "delapouite",
+  "lizenz": "CC BY 3.0",
+  "herkunft": "game-icons.net"
+ },
+ {
+  "name": "werkstatt_kran",
+  "quelle": "crane",
+  "familie": "orange",
+  "autor": "delapouite",
+  "lizenz": "CC BY 3.0",
+  "herkunft": "game-icons.net"
+ },
+ {
+  "name": "werkstatt_kette",
+  "quelle": "tank-tread",
+  "familie": "steel",
+  "autor": "skoll",
+  "lizenz": "CC BY 3.0",
+  "herkunft": "game-icons.net"
+ },
+ {
+  "name": "werkstatt_lok",
+  "quelle": "steam-locomotive",
+  "familie": "steel",
+  "autor": "delapouite",
+  "lizenz": "CC BY 3.0",
+  "herkunft": "game-icons.net"
+ },
+ {
+  "name": "kampf_schild",
+  "quelle": "shield",
+  "familie": "blue",
+  "autor": "sbed",
+  "lizenz": "CC BY 3.0",
+  "herkunft": "game-icons.net"
+ },
+ {
+  "name": "kampf_herz_plus",
+  "quelle": "heart-plus",
+  "familie": "green",
+  "autor": "zeromancer",
+  "lizenz": "CC BY 3.0",
+  "herkunft": "game-icons.net"
+ },
+ {
+  "name": "kampf_schwerter",
+  "quelle": "crossed-swords",
+  "familie": "red",
+  "autor": "lorc",
+  "lizenz": "CC BY 3.0",
+  "herkunft": "game-icons.net"
+ },
+ {
+  "name": "kampf_ziel",
+  "quelle": "crosshair",
+  "familie": "red",
+  "autor": "delapouite",
+  "lizenz": "CC BY 3.0",
+  "herkunft": "game-icons.net"
+ },
+ {
+  "name": "kampf_brandbombe",
+  "quelle": "fire-bomb",
+  "familie": "red",
+  "autor": "lorc",
+  "lizenz": "CC BY 3.0",
+  "herkunft": "game-icons.net"
+ },
+ {
+  "name": "kampf_totenkopf",
+  "quelle": "skull-crossed-bones",
+  "familie": "red",
+  "autor": "lorc",
+  "lizenz": "CC BY 3.0",
+  "herkunft": "game-icons.net"
+ },
+ {
+  "name": "kampf_flamme",
+  "quelle": "fire",
+  "familie": "red",
+  "autor": "sbed",
+  "lizenz": "CC BY 3.0",
+  "herkunft": "game-icons.net"
+ },
+ {
+  "name": "kampf_gift",
+  "quelle": "poison-bottle",
+  "familie": "green",
+  "autor": "lorc",
+  "lizenz": "CC BY 3.0",
+  "herkunft": "game-icons.net"
+ },
+ {
+  "name": "kampf_magnet",
+  "quelle": "magnet",
+  "familie": "red",
+  "autor": "lorc",
+  "lizenz": "CC BY 3.0",
+  "herkunft": "game-icons.net"
+ },
+ {
+  "name": "kampf_helm",
+  "quelle": "mining-helmet",
+  "familie": "orange",
+  "autor": "delapouite",
+  "lizenz": "CC BY 3.0",
+  "herkunft": "game-icons.net"
+ },
+ {
+  "name": "kampf_weste",
+  "quelle": "chest-armor",
+  "familie": "blue",
+  "autor": "delapouite",
+  "lizenz": "CC BY 3.0",
+  "herkunft": "game-icons.net"
+ },
+ {
+  "name": "kampf_faust",
+  "quelle": "fist",
+  "familie": "red",
+  "autor": "lorc",
+  "lizenz": "CC BY 3.0",
+  "herkunft": "game-icons.net"
+ },
+ {
+  "name": "kampf_sprint",
+  "quelle": "sprint",
+  "familie": "cyan",
+  "autor": "lorc",
+  "lizenz": "CC BY 3.0",
+  "herkunft": "game-icons.net"
+ },
+ {
+  "name": "rang_krone",
+  "quelle": "crown",
+  "familie": "amber",
+  "autor": "lorc",
+  "lizenz": "CC BY 3.0",
+  "herkunft": "game-icons.net"
+ },
+ {
+  "name": "rang_pokal",
+  "quelle": "trophy",
+  "familie": "amber",
+  "autor": "lorc",
+  "lizenz": "CC BY 3.0",
+  "herkunft": "game-icons.net"
+ },
+ {
+  "name": "rang_medaille",
+  "quelle": "medal",
+  "familie": "amber",
+  "autor": "lorc",
+  "lizenz": "CC BY 3.0",
+  "herkunft": "game-icons.net"
+ },
+ {
+  "name": "rang_stern",
+  "quelle": "round-star",
+  "familie": "amber",
+  "autor": "delapouite",
+  "lizenz": "CC BY 3.0",
+  "herkunft": "game-icons.net"
+ },
+ {
+  "name": "rang_platz1",
+  "quelle": "rank-1",
+  "familie": "amber",
+  "autor": "skoll",
+  "lizenz": "CC BY 3.0",
+  "herkunft": "game-icons.net"
+ },
+ {
+  "name": "menu_schluessel",
+  "quelle": "key",
+  "familie": "amber",
+  "autor": "lorc",
+  "lizenz": "CC BY 3.0",
+  "herkunft": "game-icons.net"
+ },
+ {
+  "name": "status_schloss",
+  "quelle": "padlock",
+  "familie": "steel",
+  "autor": "lorc",
+  "lizenz": "CC BY 3.0",
+  "herkunft": "game-icons.net"
+ },
+ {
+  "name": "status_schloss_offen",
+  "quelle": "padlock-open",
+  "familie": "steel",
+  "autor": "delapouite",
+  "lizenz": "CC BY 3.0",
+  "herkunft": "game-icons.net"
+ },
+ {
+  "name": "status_haken",
+  "quelle": "check-mark",
+  "familie": "green",
+  "autor": "delapouite",
+  "lizenz": "CC BY 3.0",
+  "herkunft": "game-icons.net"
+ },
+ {
+  "name": "status_kreuz",
+  "quelle": "cancel",
+  "familie": "red",
+  "autor": "sbed",
+  "lizenz": "CC BY 3.0",
+  "herkunft": "game-icons.net"
+ },
+ {
+  "name": "status_hilfe",
+  "quelle": "help",
+  "familie": "blue",
+  "autor": "sbed",
+  "lizenz": "CC BY 3.0",
+  "herkunft": "game-icons.net"
+ },
+ {
+  "name": "status_info",
+  "quelle": "info",
+  "familie": "blue",
+  "autor": "delapouite",
+  "lizenz": "CC BY 3.0",
+  "herkunft": "game-icons.net"
+ },
+ {
+  "name": "menu_buch",
+  "quelle": "book-cover",
+  "familie": "blue",
+  "autor": "delapouite",
+  "lizenz": "CC BY 3.0",
+  "herkunft": "game-icons.net"
+ },
+ {
+  "name": "menu_aufgaben",
+  "quelle": "notebook",
+  "familie": "blue",
+  "autor": "delapouite",
+  "lizenz": "CC BY 3.0",
+  "herkunft": "game-icons.net"
+ },
+ {
+  "name": "menu_talente",
+  "quelle": "skills",
+  "familie": "purple",
+  "autor": "delapouite",
+  "lizenz": "CC BY 3.0",
+  "herkunft": "game-icons.net"
+ },
+ {
+  "name": "menu_stil",
+  "quelle": "palette",
+  "familie": "purple",
+  "autor": "delapouite",
+  "lizenz": "CC BY 3.0",
+  "herkunft": "game-icons.net"
+ },
+ {
+  "name": "menu_pass",
+  "quelle": "ticket",
+  "familie": "purple",
+  "autor": "delapouite",
+  "lizenz": "CC BY 3.0",
+  "herkunft": "game-icons.net"
+ },
+ {
+  "name": "menu_taeglich",
+  "quelle": "calendar",
+  "familie": "blue",
+  "autor": "delapouite",
+  "lizenz": "CC BY 3.0",
+  "herkunft": "game-icons.net"
+ },
+ {
+  "name": "menu_glocke",
+  "quelle": "ringing-bell",
+  "familie": "amber",
+  "autor": "lorc",
+  "lizenz": "CC BY 3.0",
+  "herkunft": "game-icons.net"
+ },
+ {
+  "name": "menu_chat",
+  "quelle": "chat-bubble",
+  "familie": "cyan",
+  "autor": "delapouite",
+  "lizenz": "CC BY 3.0",
+  "herkunft": "game-icons.net"
+ },
+ {
+  "name": "menu_freunde",
+  "quelle": "three-friends",
+  "familie": "cyan",
+  "autor": "delapouite",
+  "lizenz": "CC BY 3.0",
+  "herkunft": "game-icons.net"
+ },
+ {
+  "name": "menu_karte",
+  "quelle": "treasure-map",
+  "familie": "orange",
+  "autor": "lorc",
+  "lizenz": "CC BY 3.0",
+  "herkunft": "game-icons.net"
+ },
+ {
+  "name": "menu_kompass",
+  "quelle": "compass",
+  "familie": "amber",
+  "autor": "lorc",
+  "lizenz": "CC BY 3.0",
+  "herkunft": "game-icons.net"
+ },
+ {
+  "name": "menu_fernglas",
+  "quelle": "binoculars",
+  "familie": "cyan",
+  "autor": "delapouite",
+  "lizenz": "CC BY 3.0",
+  "herkunft": "game-icons.net"
+ },
+ {
+  "name": "menu_rakete",
+  "quelle": "rocket",
+  "familie": "red",
+  "autor": "lorc",
+  "lizenz": "CC BY 3.0",
+  "herkunft": "game-icons.net"
+ },
+ {
+  "name": "menu_drohne",
+  "quelle": "delivery-drone",
+  "familie": "cyan",
+  "autor": "delapouite",
+  "lizenz": "CC BY 3.0",
+  "herkunft": "game-icons.net"
+ },
+ {
+  "name": "zeit_stoppuhr",
+  "quelle": "stopwatch",
+  "familie": "blue",
+  "autor": "lorc",
+  "lizenz": "CC BY 3.0",
+  "herkunft": "game-icons.net"
+ },
+ {
+  "name": "zeit_sanduhr",
+  "quelle": "hourglass",
+  "familie": "amber",
+  "autor": "lorc",
+  "lizenz": "CC BY 3.0",
+  "herkunft": "game-icons.net"
+ },
+ {
+  "name": "menu_handy",
+  "quelle": "smartphone",
+  "familie": "steel",
+  "autor": "delapouite",
+  "lizenz": "CC BY 3.0",
+  "herkunft": "game-icons.net"
+ },
+ {
+  "name": "menu_gamepad",
+  "quelle": "gamepad",
+  "familie": "steel",
+  "autor": "delapouite",
+  "lizenz": "CC BY 3.0",
+  "herkunft": "game-icons.net"
+ },
+ {
+  "name": "menu_shop",
+  "quelle": "shop",
+  "familie": "amber",
+  "autor": "delapouite",
+  "lizenz": "CC BY 3.0",
+  "herkunft": "game-icons.net"
+ },
+ {
+  "name": "menu_einkaufswagen",
+  "quelle": "shopping-cart",
+  "familie": "amber",
+  "autor": "delapouite",
+  "lizenz": "CC BY 3.0",
+  "herkunft": "game-icons.net"
+ },
+ {
+  "name": "status_recycling",
+  "quelle": "recycle",
+  "familie": "green",
+  "autor": "lorc",
+  "lizenz": "CC BY 3.0",
+  "herkunft": "game-icons.net"
+ },
+ {
+  "name": "status_muelleimer",
+  "quelle": "trash-can",
+  "familie": "steel",
+  "autor": "delapouite",
+  "lizenz": "CC BY 3.0",
+  "herkunft": "game-icons.net"
+ },
+ {
+  "name": "ton_an",
+  "quelle": "sound-on",
+  "familie": "blue",
+  "autor": "delapouite",
+  "lizenz": "CC BY 3.0",
+  "herkunft": "game-icons.net"
+ },
+ {
+  "name": "ton_aus",
+  "quelle": "sound-off",
+  "familie": "blue",
+  "autor": "delapouite",
+  "lizenz": "CC BY 3.0",
+  "herkunft": "game-icons.net"
+ },
+ {
+  "name": "status_aufwerten",
+  "quelle": "upgrade",
+  "familie": "green",
+  "autor": "delapouite",
+  "lizenz": "CC BY 3.0",
+  "herkunft": "game-icons.net"
+ }
+]
