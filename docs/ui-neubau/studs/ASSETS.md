@@ -61,3 +61,15 @@ Noch nicht im Spiel getestet (Beweis D, Pruefung kommt in Welle 1).
 | material/studs_tab_01 bis 06_v.png | je ca. 501x202 (RGBA) | abgeleitet | fertig, nicht hochgeladen. 01 bis 03 aktiv (Kupfer, Cyan, Violett), 04 bis 06 inaktiv |
 
 Leisten-Einbau (gemessen, Beweis C): Kanal der Rinne liegt 39 px von links und rechts und 19 bis 22 px von oben und unten innen (in Pixeln der Datei ohne Kontur; mit Kontur-Rand 5 px sind es 44 und 24). Fuellung als ImageLabel in den Kanal setzen, 9-Slice links/rechts 24 px, oben/unten 24 px, Breite per Anteil (Size.X.Scale) und ClipsDescendants am Kanal; keine Textur strecken, nur die Kappen bleiben fest.
+
+## Paket 06 (25.12.2026)
+| Datei | Groesse px | Herkunft | Status |
+|---|---|---|---|
+| eingang/studs_slots_a.png | 1248x832 | Gemini | Rohbild, angenommen |
+| material/studs_slot_01 bis 06_v.png | je ca. 340x330 (RGBA) | abgeleitet | fertig, nicht hochgeladen (01 gewoehnlich Kreis-Marker steel, 02 selten Raute blau, 03 episch Sechskant violett, 04 legendaer Zahnrad gold, 05 mythisch Saegeblatt rot-rosa, 06 geheim Schluesselloch-Schild rosa) |
+| eingang/studs_karten_a.png | 1248x832 | Gemini | Rohbild, angenommen |
+| material/studs_karte_01 bis 03_v.png | ca. 368x523 (RGBA) | abgeleitet | fertig, nicht hochgeladen (01 normal, 02 gesperrt mit Schloss, 03 neu mit Gold-Rahmen und rotem Punkt) |
+| eingang/studs_listenzeilen_a.png | 1728x576 | Gemini | Rohbild, angenommen |
+| material/studs_zeile_01 bis 03_v.png | je ca. 1630x171 (RGBA) | abgeleitet | fertig, nicht hochgeladen (01 normal, 02 gewaehlt Gold, 03 gesperrt) |
+
+9-Slice-Masse gemessen (Pixel ohne Kontur; Kontur-Rand 5 px dazurechnen): Slot Rahmen 39 px rundum (Marker liegt in der linken oberen Ecke und bleibt in der Ecke-Scheibe, Scheibe dort ca. 95 px); Karte Rand 43 px links/rechts, 42 oben, unten 130 px (Namensschild gehoert zur unteren Scheibe); Zeile Rand 57 px links/rechts, 29 oben/unten.

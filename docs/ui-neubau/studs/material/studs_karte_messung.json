@@ -1,0 +1,47 @@
+{
+ "datei": "studs_karten_a.png",
+ "bildgroesse": [
+  1248,
+  832
+ ],
+ "hintergrund_anteil_magenta_pct": 47.4,
+ "felder_gefunden": 3,
+ "felder_erwartet": 3,
+ "felder": [
+  {
+   "nr": 1,
+   "box": [
+    47,
+    159,
+    362,
+    517
+   ],
+   "mittelfarbe": "#1D213B",
+   "licht_oben_links_heller": false
+  },
+  {
+   "nr": 2,
+   "box": [
+    442,
+    159,
+    364,
+    517
+   ],
+   "mittelfarbe": "#1D213B",
+   "licht_oben_links_heller": true
+  },
+  {
+   "nr": 3,
+   "box": [
+    839,
+    145,
+    375,
+    531
+   ],
+   "mittelfarbe": "#1D213B",
+   "licht_oben_links_heller": false
+  }
+ ],
+ "breite_abw_pct": 3.5,
+ "hoehe_abw_pct": 2.7
+}

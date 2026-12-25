@@ -1,0 +1,47 @@
+{
+ "datei": "studs_listenzeilen_a.png",
+ "bildgroesse": [
+  1728,
+  576
+ ],
+ "hintergrund_anteil_magenta_pct": 23.8,
+ "felder_gefunden": 3,
+ "felder_erwartet": 3,
+ "felder": [
+  {
+   "nr": 1,
+   "box": [
+    52,
+    28,
+    1624,
+    165
+   ],
+   "mittelfarbe": "#1D2239",
+   "licht_oben_links_heller": false
+  },
+  {
+   "nr": 2,
+   "box": [
+    52,
+    206,
+    1624,
+    165
+   ],
+   "mittelfarbe": "#353C58",
+   "licht_oben_links_heller": true
+  },
+  {
+   "nr": 3,
+   "box": [
+    52,
+    383,
+    1625,
+    166
+   ],
+   "mittelfarbe": "#1E2338",
+   "licht_oben_links_heller": false
+  }
+ ],
+ "breite_abw_pct": 0.1,
+ "hoehe_abw_pct": 0.6
+}

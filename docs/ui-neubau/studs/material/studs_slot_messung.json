@@ -1,0 +1,80 @@
+{
+ "datei": "studs_slots_a.png",
+ "bildgroesse": [
+  1248,
+  832
+ ],
+ "hintergrund_anteil_magenta_pct": 43.2,
+ "felder_gefunden": 6,
+ "felder_erwartet": 6,
+ "felder": [
+  {
+   "nr": 1,
+   "box": [
+    67,
+    67,
+    331,
+    323
+   ],
+   "mittelfarbe": "#1D213B",
+   "licht_oben_links_heller": true
+  },
+  {
+   "nr": 2,
+   "box": [
+    448,
+    63,
+    335,
+    326
+   ],
+   "mittelfarbe": "#1D213B",
+   "licht_oben_links_heller": true
+  },
+  {
+   "nr": 3,
+   "box": [
+    831,
+    68,
+    337,
+    321
+   ],
+   "mittelfarbe": "#1D213B",
+   "licht_oben_links_heller": true
+  },
+  {
+   "nr": 4,
+   "box": [
+    60,
+    433,
+    339,
+    329
+   ],
+   "mittelfarbe": "#1D213B",
+   "licht_oben_links_heller": true
+  },
+  {
+   "nr": 5,
+   "box": [
+    445,
+    434,
+    338,
+    328
+   ],
+   "mittelfarbe": "#1D213B",
+   "licht_oben_links_heller": true
+  },
+  {
+   "nr": 6,
+   "box": [
+    835,
+    432,
+    332,
+    330
+   ],
+   "mittelfarbe": "#1D213B",
+   "licht_oben_links_heller": true
+  }
+ ],
+ "breite_abw_pct": 2.4,
+ "hoehe_abw_pct": 2.8
+}
