@@ -150,3 +150,37 @@ Mitte im Kampf mit Plaketten jetzt 5,2 (S4 8,7). Schrift unter 14 px: 0. Rand un
 ## Ergebnis Runde 5
 Behoben: M-0971 bis M-0980 (10), abgelehnt mit Grund: M-0981. Offen aus frueher: M-0942, M-0943, M-0958. Neu: M-0982 bis M-0993 (12). Mitte im Kampf 2,2 Prozent, mit Plaketten 5,2.
 
+# Runde 6 (Gegenstand: Sieger S6, letzte Runde des Solls)
+Aenderungen gegenueber S5: Kombobalken Cyan, Schildbalken Lila (M-0984, M-0985); Wort EP im Erfahrungsbalken (M-0992); Phasenstriche bei 33 und 66 Prozent im Gegnerbalken (M-0991); Zettel Hafen 8 px tiefer (M-0993); Faehigkeiten-Marken Mittenabstand 80 px, in der Erstnutzung 52 px (M-0983); Pillen 1 Grad geneigt, Balken gerade (M-0987); linke Kampfspalte hochgeschoben, Steuerkreis bleibt 100 px mit Unterkante 357 (M-0986); Herzen als ein Bild gezaehlt (M-0982).
+Als Regel (Beweis D): M-0986 sicherer Bereich unten 24 px; M-0987 Pillen +-1 Grad, Balken 0 Grad, Marken und Zettel +-3 Grad; M-0989 Text der Abgabe-Plakette aus bestehender Konfiguration; M-0990 roter Punkt nie an SHOP.
+Nachbesserung im Lauf: Zacke x12 war auf 44 px zu klein geraten, auf 48 px erhoeht, Phasenstriche von 3 auf 5 px verbreitert (Ablesen im Bild).
+
+## Messwerte Runde 6 (C)
+| Bild | Gesamt | Mitte | Daumenzonen | Obere Kante | Spiel-Elemente | Unterkante |
+|---|---|---|---|---|---|---|
+| Hafen Erstbesuch | 31,7 | 0,7 | 42,1 | 48,9 | 29 | 360 |
+| Hafen Folgebesuch | 27,5 | 0,7 | 32,9 | 48,9 | 27 | 360 |
+| Kampf | 33,2 | 2,2 | 40,3 | 51,7 | 30 | 357 |
+| Kampf Erstnutzung | 33,6 | 4,9 | 40,3 | 51,7 | 36 | 357 |
+| Erkunden | 31,2 | 1,7 | 34,8 | 49,3 | 29 | 359 |
+Kampf im Soll 20 bis 30 (30); mit Plaketten 36 (M-1004). Schrift unter 14 px: 0. Rand unter 10 px: 0. Tippflaechen unter 44 px: 0. Oberste Elemente 14 / 14 / 10 / 10 / 14.
+Verlauf der freien Mitte im Kampf: A 38,8, B 40,5, C 32,2, S 4,7, S2 6,9, S3 10,8, S4 2,4, S5 2,2, S6 2,2 Prozent.
+
+## Beschwerden Runde 6 je Rolle
+**KIND:** (1) Zacke x12 klein (M-0994). (2) Kombobalken Cyan, klar anders als die Zacke (behoben). (3) Schildbalken Lila passt zur Marke (behoben). (4) Alles lesbar. (5) Verlorenes Herz schlecht sichtbar (M-0997). Wiederkommen: Ja.
+**NEULING:** (1) Keine Richtung zum Sell-Schild (M-1000). (2) EP sagt, was die Zahl ist (behoben). (3) Ich weiss nicht, dass ich selbst nie getestet habe: Rollen sind gespielt (M-0999). (4) Zettel Aufgabe klar. (5) Marken ohne Namen im Normalzustand, Erstnutzung erklaert. Wiederkommen: Ja.
+**PROFI:** (1) Herz verloren kaum sichtbar (M-0997). (2) Phasen im Gegnerbalken gut. (3) Keine Abklingzeit der Faehigkeiten. (4) Werte links gebuendelt. (5) Kein Schadensanzeiger. Wiederkommen: Ja.
+**NOERGLER:** (1) Plakette ohne Pfeil (M-1000). (2) Mitte frei, Boss voll sichtbar. (3) Steuerkreis 100 px, Unterkante 357. (4) Marken Abstand 80 px, kein Tippfehler mehr. (5) Daumenzone Hafen 42,1 (M-0998). Wiederkommen: Ja.
+**KUENSTLER:** (1) Flaechen ohne Material (M-1003). (2) Neigungsregel einheitlich (behoben). (3) Farbfamilien Cyan, Lila, Orange sauber verteilt. (4) Gegenprobe Randfarbe offen (M-0942). (5) Phasenstriche passen zu den Aufklebern. Wiederkommen: Ja.
+**UI-GESTALTER:** (1) Hafen Unterkante 360 (M-0995). (2) Striche am Text (M-0996). (3) Mindestmasse ueberall erfuellt. (4) Gruppen sauber benannt. (5) Abstand Zacke zu Kombobalken 4 px, bewusst gruppiert. Wiederkommen: Ja.
+**SPIELDESIGNER:** (1) Hafen Daumenzone (M-0998). (2) Kampf 30 Elemente, im Soll. (3) Erstnutzung 36 (M-1004). (4) Zustaende Erstbesuch, Folgebesuch, Erstnutzung vollstaendig. (5) Keine Anzeige fuer Beute/Aufleveln, kommt in eigenem Entwurf. Wiederkommen: Ja.
+**LEISTUNGSMESSER:** (1) Spiel-Elemente nur gerechnet, im Spiel unbekannt, Ort Studio (M-0988). (2) Erstnutzung 36 (M-1004). (3) Atlas offen (M-0943). (4) Texturen werden zusaetzliche Bilder (M-1003). (5) Figma-Knoten 104 bis 129 irrelevant. Wiederkommen: nicht beurteilbar (E).
+**HACKER:** (1) Phasen nur vom Server (M-1002). (2) Zaehler Erstnutzung braucht onboardingStep (M-1001). (3) Kein neuer Remote. (4) Punkt nur Anzeige. (5) Plakettentext aus Konfiguration. Wiederkommen: nicht anwendbar (D).
+**ELTERNTEIL:** (1) Zaehler fuer Plaketten (M-1001). (2) Punkt nur an Aufgaben. (3) SHOP klein, grau, ohne Punkt. (4) Keine Aufforderungswoerter. (5) Keine Preise im HUD. Wiederkommen: Ja.
+**TIKTOK-ZUSCHAUER:** (1) Striche am Text (M-0996). (2) Kampfbild frei, Boss voll. (3) Bewegung fehlt weiter (M-0958). (4) Saegeblatt-Knopf gross. (5) Cyan-Kombobalken setzt einen Farbakzent. Wiederkommen und teilen: bedingt.
+
+## Ergebnis nach sechs Runden
+Behoben in Runde 6: M-0982 bis M-0987, M-0989 bis M-0993 (11). Offen: M-0942, M-0943, M-0958, M-0988; neu M-0994 bis M-1004 (11). Sieger S6 ist der Endstand der HUD-Entwuerfe fuer Hafen, Kampf und Erkunden in Figma.
+Freie Mitte im Kampf von 38,8 Prozent (A) auf 2,2 Prozent. Spiel-Elemente im Kampf von 34 auf 30. Kontrast Rot und Violett auf 4,6 zu 1. Schrift, Rand und Tippflaechen in allen Entwuerfen ohne Verstoss.
+Grenzen: Alle Pruefer sind von mir gespielt (Beweis B, nicht A). Keine blinde Jury, keine Zustaende gedrueckt und gesperrt, keine Bewegung, kein Atlas, nichts im Spiel (M-0999).
+

@@ -166,5 +166,35 @@
   "mitte": 5.2,
   "daumen": 41.4,
   "oben": 51.7
+ },
+ "hafen_S6": {
+  "gesamt": 31.7,
+  "mitte": 0.7,
+  "daumen": 42.1,
+  "oben": 48.9
+ },
+ "kampf_S6": {
+  "gesamt": 33.2,
+  "mitte": 2.2,
+  "daumen": 40.3,
+  "oben": 51.7
+ },
+ "erkunden_S6": {
+  "gesamt": 31.2,
+  "mitte": 1.7,
+  "daumen": 34.8,
+  "oben": 49.3
+ },
+ "hafen_S6_folgebesuch": {
+  "gesamt": 27.5,
+  "mitte": 0.7,
+  "daumen": 32.9,
+  "oben": 48.9
+ },
+ "kampf_S6_erstnutzung": {
+  "gesamt": 33.6,
+  "mitte": 4.9,
+  "daumen": 40.3,
+  "oben": 51.7
  }
 }

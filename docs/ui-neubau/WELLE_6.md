@@ -85,3 +85,9 @@ Auftrag: vom selbstgebauten Look zum echten Top-10-Look (freies Material als Fun
 - Neue Maengel M-0982 bis M-0993 (12).
 - Nicht gemacht: Runde 6, blinde Jury, Zustaende gedrueckt/gesperrt, Atlas, Bewegung, Einbau.
 
+## Phase C, Teil 9: Pruefschleife Runde 6 (Freigabe "Ja, behebe die Maengel und lass die sechste Pruefrunde laufen")
+- Behoben: M-0982 bis M-0987 und M-0989 bis M-0993. Endstand S6: fuenf Entwuerfe (figma_hud_v5_*_S6*.png, Uebersicht figma_hud_v5_uebersicht_S6.png).
+- Messung: Mitte im Kampf 2,2 Prozent, Spiel-Elemente Kampf 30 (Soll 20 bis 30), alle Mindestmasse eingehalten.
+- Neue Maengel M-0994 bis M-1004 (11). Wichtigster: M-0999, die Pruefer waren von mir gespielt, ein echter Test mit Menschen fehlt (Beweisstufe A).
+- Damit sind die sechs Pruefrunden des Solls gelaufen. Nicht gemacht: blinde Jury, Zustaende gedrueckt/gesperrt, Atlas, 9-Slice, Bewegung, Texturen, Phase D Abnahme, Einbau.
+
