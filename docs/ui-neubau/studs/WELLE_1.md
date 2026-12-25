@@ -22,3 +22,22 @@ Gemini-Nutzungsbedingungen sind noch nicht geprueft (M-1026): vor dem Upload kla
 - Alles ueber UiTheme-Tokens, keine Zahlen in MainHud (Gesetz 5: keine neuen aeusseren locals in MainHud.init(), nur Modul-Helfer darueber).
 - Tippflaechen mindestens 44 px, Abstand 12 px, Schrift mindestens 14 px, Kontrast 4,5:1; LowVfxMode = statisch, keine Dauerschleifen in RenderStepped.
 - Nachher-Foto vom selben Standpunkt, /smoketest, Bildrate (PC 60, Handy-Simulation 30), Knoten- und Speicherzahl.
+
+## Einbau Schritt 1 (25.12.2026): 5 der 12 Bilder sitzen im HUD
+Neues Modul src/client/ui/StudsUi.luau (Haut auf bestehende Flaechen; fehlt ein Bild oder ist UI_BILDER aus, bleibt der alte Look). Kennungen aus AsphaltPbrAssets.StudsUi.
+- Geld-Karte (StartHud): hud_pill_waehrung (Muenze im Sockel, Betrag im Kanal). PC 200x67, Handy 138x46.
+- Taschen-Leiste unter der Karte: leiste_01 leer, leiste_02 gruen, leiste_10 rot ab 85 Prozent voll. PC 200x28, Handy 138x20.
+- Zahnrad-Knopf oben rechts: hud_knopf_eckig (52x52).
+- Bonus-Anzeige oben rechts (PlaytimeGiftHud): hud_pill_zeit (180x44, Schrift 16).
+- Handy: Menuereihe SHOP/MEHR rueckt 12 px nach unten (STUDS_TOUCH_SHIFT), sonst Abstand unter 12 px.
+- Noch ohne Platz im HUD: hud_knopf_rund_gruen, hud_medaillon, hud_platte_breit, leiste_03, 04, 09 (siehe M-1031, M-1032).
+
+Messung in Studio (Test-Kopie der Skripte, Play, iPhone 17 Pro quer, Beweis B/C):
+- Abstand Tasche-Leiste zu Menuereihe 18,5 px, Menuereihe zu MAP-Kachel 12,5 px (Soll 12). PC: Karte bei y=8, nichts ueberlappt (Bild).
+- Schrift: Betrag 24 px, Tasche-Text 14 px (TextBounds 13). Zahnrad 52 px Tippflaeche.
+- Bildrate Handy-Simulation 90 bis 92 pro Sekunde (Soll 30); PC-Messung steht aus.
+- /smoketest: SMOKE_PASS 40, SMOKE_FAIL 0, Server-Fehler 0, Client-Fehler 0. GUI-Knoten 5288 (Vergleichswert vorher nicht erhoben).
+- Fotos: docs/neubau-360/fotos/ui_welle1_nachher_pc.jpg und ui_welle1_nachher_handy.jpg (PC-Foto: Ansicht ohne Handy-Anpassung).
+- Fuellung der Tasche-Leiste mit 60 Prozent von Hand gesetzt und gesehen (Bild); echter Spielstand mit Beute nicht getestet.
+
+Wichtig: Das Rojo-Plugin ist in diesem Studio nicht verbunden; die drei geaenderten Skripte und StudsUi wurden nur als Test-Kopie in die offene Place geschrieben (nicht gespeichert). Die Quelle ist das Repo.

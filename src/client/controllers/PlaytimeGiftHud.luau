@@ -13,6 +13,8 @@ local SafeLoop = require(
 		:WaitForChild("SafeLoop")
 )
 
+local StudsUi = require(script.Parent.Parent:WaitForChild("ui"):WaitForChild("StudsUi"))
+
 local PlaytimeGiftHud = {}
 
 local function _build(): (ScreenGui, TextLabel)
@@ -24,7 +26,8 @@ local function _build(): (ScreenGui, TextLabel)
 	local label = Instance.new("TextLabel")
 	label.AnchorPoint = Vector2.new(1, 0)
 	label.Position = UDim2.new(1, -12, 0, 6)
-	label.Size = UDim2.fromOffset(164, 30)
+	local studs = StudsUi.has("hud_pill_zeit")
+	label.Size = if studs then UDim2.fromOffset(180, 44) else UDim2.fromOffset(164, 30)
 	label.BackgroundColor3 = Color3.fromRGB(24, 31, 61)
 	label.Font = Enum.Font.FredokaOne
 	label.TextSize = 15
@@ -40,9 +43,13 @@ local function _build(): (ScreenGui, TextLabel)
 	outline.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
 	outline.Parent = label
 
+	if studs then
+		label.TextSize = 16
+	end
+
 	-- gezeichnetes Geschenk statt eines Schriftzeichens
 	local padding = Instance.new("UIPadding")
-	padding.PaddingLeft = UDim.new(0, 26)
+	padding.PaddingLeft = UDim.new(0, if studs then 34 else 26)
 	padding.Parent = label
 	local holder = Instance.new("Frame")
 	holder.AnchorPoint = Vector2.new(0, 0.5)
@@ -56,6 +63,9 @@ local function _build(): (ScreenGui, TextLabel)
 	-- waechst wie das uebrige HUD und bleibt unter dem Zahnrad
 	local scale = Instance.new("UIScale")
 	scale.Parent = label
+	if studs then
+		StudsUi.skinBehind(label, "hud_pill_zeit", 44)
+	end
 	local function resize(): ()
 		local camera = workspace.CurrentCamera
 		local grow = math.clamp((if camera then camera.ViewportSize.Y else 720) / 720, 1, 1.5)

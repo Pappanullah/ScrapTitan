@@ -20,6 +20,7 @@ local FeedbackController = require(
 )
 local WindowKit = require(script.Parent:WaitForChild("WindowKit"))
 local UiKit = require(script.Parent.Parent:WaitForChild("UiKit"))
+local StudsUi = require(script.Parent.Parent:WaitForChild("StudsUi"))
 local ShopIcons = require(script.Parent:WaitForChild("ShopIcons"))
 local NextGoalPill = require(script.Parent:WaitForChild("NextGoalPill"))
 local StarterPackWindow = require(script.Parent:WaitForChild("StarterPackWindow"))
@@ -71,6 +72,11 @@ local MENU_ITEMS: { { id: string, glyph: string, text: string, color: Color3, ki
 	{ id = "Skills", glyph = "", text = "Talente", color = UiTheme.COLORS.ACCENT_CYAN },
 	{ id = "Invite", glyph = "", text = "Freunde", color = UiTheme.COLORS.ACCENT_DANGER },
 }
+
+-- Studs-Stil: Geld-Karte plus Taschen-Leiste sind hoeher; Handy-Menue und Hinweisblase ruecken nach unten
+local STUDS_CARD = { width = 200, pill = 67, bar = 28, gap = 4 }
+local STUDS_CARD_TOUCH = { width = 138, pill = 46, bar = 20, gap = 4 }
+local STUDS_TOUCH_SHIFT = 12
 
 -- kommt mit jedem Spielstand vom Server
 local _unlocks: { [string]: boolean } = {}
@@ -176,7 +182,11 @@ end
 local function _buildMoneyCard(screenGui: ScreenGui): ()
 	local card = Instance.new("Frame")
 	card.Name = "StartMoneyCard"
-	card.Size = UDim2.fromOffset(210, 68)
+	local studs = StudsUi.has("hud_pill_waehrung") and StudsUi.has("leiste_01")
+	local dim = if UserInputService.PreferredInput == Enum.PreferredInput.Touch
+		then STUDS_CARD_TOUCH
+		else STUDS_CARD
+	card.Size = if studs then UDim2.fromOffset(dim.width, dim.pill) else UDim2.fromOffset(210, 68)
 	-- unter Robloxs eigener Leiste oben links
 	card.Position = UDim2.fromOffset(10, 66)
 	card.BackgroundColor3 = UiTheme.COLORS.BG_PANEL
@@ -187,6 +197,9 @@ local function _buildMoneyCard(screenGui: ScreenGui): ()
 	local rim = card:FindFirstChildOfClass("UIStroke")
 	if rim then
 		rim.Thickness = 1.5
+	end
+	if studs then
+		StudsUi.skin(card, "hud_pill_waehrung", dim.pill)
 	end
 
 	local money = Instance.new("TextLabel")
@@ -201,7 +214,25 @@ local function _buildMoneyCard(screenGui: ScreenGui): ()
 	money.Text = "$0"
 	money.Parent = card
 	-- gemaltes Muenzsymbol vor der Zahl (Referenzbild); ohne Bild bleibt die Zahl links
-	if UiKit.image("Icon_14_Muenze") then
+	if studs then
+		-- Sockel links im Bild: Muenze mittig darauf, Betrag im Kanal rechts
+		local coin = UiKit.icon(card, "14_Muenze", "Gear", 30)
+		coin.Name = "CoinIcon"
+		coin.AnchorPoint = Vector2.new(0.5, 0.5)
+		coin.Position = UDim2.fromScale(0.167, 0.5)
+		coin.ZIndex = 5
+		money.Position = UDim2.fromScale(0.31, 0.5)
+		money.AnchorPoint = Vector2.new(0, 0.5)
+		money.Size = UDim2.new(0.62, 0, 0, 34)
+		money.TextXAlignment = Enum.TextXAlignment.Center
+		money.TextSize = 24
+		money.ZIndex = 5
+		local fit = Instance.new("UITextSizeConstraint")
+		fit.MinTextSize = 14
+		fit.MaxTextSize = 24
+		fit.Parent = money
+		money.TextScaled = true
+	elseif UiKit.image("Icon_14_Muenze") then
 		local coin = UiKit.icon(card, "14_Muenze", "Gear", 30)
 		coin.Name = "CoinIcon"
 		coin.Position = UDim2.fromOffset(10, 6)
@@ -219,11 +250,14 @@ local function _buildMoneyCard(screenGui: ScreenGui): ()
 	bagIcon.Parent = card
 	Instance.new("UIScale", bagIcon).Scale = 0.62
 	ShopIcons.draw(bagIcon, "CarryCapacity", 0)
+	bagIcon.Visible = not studs -- mit Bild steht die Tasche in der Leiste unter dem Betrag
 
 	local bar = Instance.new("Frame")
 	bar.Name = "Bag"
-	bar.Position = UDim2.fromOffset(12, 42)
-	bar.Size = UDim2.new(1, -24, 0, 18)
+	bar.Position = if studs
+		then UDim2.fromOffset(0, dim.pill + dim.gap)
+		else UDim2.fromOffset(12, 42)
+	bar.Size = if studs then UDim2.fromOffset(dim.width, dim.bar) else UDim2.new(1, -24, 0, 18)
 	bar.BackgroundColor3 = UiTheme.COLORS.BG_VOID
 	bar.BorderSizePixel = 0
 	bar.Parent = card
@@ -236,6 +270,18 @@ local function _buildMoneyCard(screenGui: ScreenGui): ()
 	fill.BorderSizePixel = 0
 	fill.Parent = bar
 	Instance.new("UICorner", fill).CornerRadius = UDim.new(1, 0)
+	if studs then
+		StudsUi.bar(
+			bar,
+			fill,
+			"leiste_01",
+			{ "leiste_02", "leiste_10" },
+			function(color: Color3): string
+				return if color == UiTheme.COLORS.ACCENT_DANGER then "leiste_10" else "leiste_02"
+			end,
+			dim.bar
+		)
+	end
 
 	local bagText = Instance.new("TextLabel")
 	bagText.Name = "BagText"
@@ -247,6 +293,7 @@ local function _buildMoneyCard(screenGui: ScreenGui): ()
 	bagText.TextColor3 = UiTheme.COLORS.TEXT_MAIN
 	bagText.TextStrokeTransparency = 0.3
 	bagText.Text = "Tasche"
+	bagText.TextTruncate = if studs then Enum.TextTruncate.AtEnd else bagText.TextTruncate
 	bagText.Parent = bar
 
 	local shownCash = 0
@@ -322,7 +369,10 @@ local function _buildMenus(screenGui: ScreenGui, openWindow: (string) -> ()): ()
 	row.BackgroundTransparency = 1
 	row.Size = UDim2.fromOffset(228, 52)
 	-- Touch: unten links liegt der Bewegungs-Stick, deshalb dort unter der Geld-Karte.
-	row.Position = if touch then UDim2.fromOffset(10, 142) else UDim2.new(0, 10, 1, -64)
+	local shift = if StudsUi.has("hud_pill_waehrung") and StudsUi.has("leiste_01")
+		then STUDS_TOUCH_SHIFT
+		else 0
+	row.Position = if touch then UDim2.fromOffset(10, 142 + shift) else UDim2.new(0, 10, 1, -64)
 	row.Parent = screenGui
 
 	local shopBtn = _button(row, "StartShopBtn", "SHOP", UiTheme.COLORS.ACCENT_AMBER)
@@ -338,7 +388,7 @@ local function _buildMenus(screenGui: ScreenGui, openWindow: (string) -> ()): ()
 	local here = Instance.new("TextLabel")
 	here.Name = "HereBubble"
 	here.AnchorPoint = Vector2.new(0.5, 1)
-	here.Position = if touch then UDim2.fromOffset(65, 236) else UDim2.new(0, 65, 1, -70)
+	here.Position = if touch then UDim2.fromOffset(65, 236 + shift) else UDim2.new(0, 65, 1, -70)
 	here.Size = UDim2.fromOffset(96, 34)
 	here.BackgroundColor3 = UiTheme.COLORS.ACCENT_GOLD
 	here.Font = Enum.Font.FredokaOne
@@ -515,6 +565,7 @@ local function _buildMenus(screenGui: ScreenGui, openWindow: (string) -> ()): ()
 	gear.Size = UDim2.fromOffset(52, 52)
 	gear.Position = UDim2.new(1, -62, 0, 10)
 	gear.TextSize = 26
+	StudsUi.skin(gear, "hud_knopf_eckig", 52)
 	do
 		local holder = Instance.new("Frame")
 		holder.Name = "GearIcon"
