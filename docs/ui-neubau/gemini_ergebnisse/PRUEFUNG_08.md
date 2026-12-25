@@ -7,7 +7,7 @@ Hinweis: Die Datei lag schon im Ordner, bevor Du "Paket 08 ist da" gesagt hast. 
 - Kontur: Navy, Median (17,18,34) = Stil-Lock (17,17,32). Dicke 2,7 bis 3,7 Prozent, Reglerplatte nur 1,8 (zu duenn).
 - Glanz: Pfeile, Abzeichen und Zackenstern mit Glanzpunkt, Lautsprecher mit Glanzstreifen und Linsenglanz, Reglerplatte mit diagonalem Streifen. Vollstaendig.
 - Groesse: 457x489 bis 554x489, einheitlich (Tauschpfeile 497 breit).
-- 32 px: alle erkennbar. Haken: Lautsprecher und Lautsprecher stumm unterscheiden sich bei 32 px nur durch den roten Balken (reicht aus). Die Wellen am Lautsprecher werden bei 32 px sehr duenn.
+- 32 px: alle erkennbar. Lautsprecher und Lautsprecher stumm unterscheiden sich bei 32 px nur durch den roten Balken (reicht aus). Die Wellen am Lautsprecher werden bei 32 px sehr duenn.
 
 ## Maengel
 1. Reglerplatte: duenne Kontur (1,8 Prozent) und wenig Farbe (grau); passt als Platte, aber leiser als die anderen.
