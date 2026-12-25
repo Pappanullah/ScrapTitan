@@ -25,3 +25,15 @@ Auftrag: vom selbstgebauten Look zum echten Top-10-Look (freies Material als Fun
 - Maengel M-0894 bis M-0903.
 - Nicht gemacht: Blender-Symbolstudio (CC0-Modelle fehlen ohne Kenney), blinde Jury, Texturbibliothek (nur 2 von 24), Atlanten, LEITMOTIV_V5.md.
 
+## Phase C, Teil 1 (Figma Seite "Material v5", Datei Scrap Titan UI Kit, Freigabe "Ja, bau in Figma Rahmen, Knoepfe und Plaketten mit den Symbolen")
+- Neue Seite "Material v5". Variablen "Farben v5" (29: Tinte, Aufkleber-Weiss, 3 Gruende, 8 Familien x 3) und "Masse v5" (11). Beweis B/C, im Figma gelesen.
+- 18 Komponentensaetze x 8 Farbfamilien = 144 Varianten, 18 verschiedene Silhouetten (Beweis B, Bild gesehen):
+  - Knoepfe (7): Pfeil, Ticket mit Kerben, Schraegplatte, Abgeschraegt, Zacken (Explosion), Sechseck, Zahnrad.
+  - Plaketten (6): Schild, Fahne mit Schwalbenschwanz, Zahnradmarke, Waehrungspille mit Spitzen, zerrissener Zettel, Reiter.
+  - Rahmen (5): Tafel (Fase, Nieten, Titelfahne, Schliessen), Eselsohr, Ausgestanzt (Hohlecken), Zettel, Karte.
+  - Je Aufkleber 6 Ebenen: Schatten, weisser Rand, Tintenkontur, Flaeche mit Verlauf, Glanz, Innenkante. Text weiss mit Tintenkontur und hartem Schatten, Schrift Fredoka Bold.
+  - Eigenschaften: Farbe (8 Werte), Beschriftung bzw. Titel (Text).
+- 28 Symbole (aus symbole_v5) als Bildfuellung auf der Seite. Schaukasten "Schaukasten Werkstatt" (Frame 73:2) aus Instanzen: [figma_material_v5_schaukasten_werkstatt.png](figma_material_v5_schaukasten_werkstatt.png).
+- Maengel M-0904 bis M-0914.
+- Nicht gemacht: Zustaende (gedrueckt, gesperrt, aktiv), Bindung der Verlaeufe an Variablen, weitere 10 Silhouetten bis 30, HUD-Entwuerfe Hafen/Kampf/Erkunden mit dem neuen Material, Pruefschleife mit 11 Rollen + Jury.
+
