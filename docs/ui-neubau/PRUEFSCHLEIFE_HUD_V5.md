@@ -29,3 +29,36 @@ Silhouetten je Bild: S 6, 7, 7 (Soll 5). Schrift unter 14 px: 0. Rand unter 10 p
 ## Ergebnis
 S gewinnt bei Mitte frei (0,0 / 4,7 / 1,1 Prozent), Silhouetten 6 bis 7 und Elementen 12 bis 19. Aus C uebernommen: Zackenform KAMPF/x12 und Schraeglage. Aus A: Rangfolge und Ruhe. Aus B: Beschriftete Marken.
 Gemacht: eine Runde, 11 Rollen. Nicht gemacht: weitere Runden (Soll bis 6), blinde Jury Blender gegen Vektor, Zustaende, Einbau im Spiel.
+
+# Runde 2 (Gegenstand: Sieger S2)
+Aenderungen gegenueber S: Beschriftungsplaketten (Tinte 78 Prozent) hinter KARTE, ZIELE, SHOP (M-0938); Wort KOMBO unter dem Kombobalken (M-0939); Herzen neben die Muenzpille (M-0940); Ziel-Zettel Erkunden kleiner und 54 px tiefer (M-0941); SHOP-Marken in Stahl statt Cyan (M-0945); Rot und Violett aufgehellt (M-0947): rot #f14545 gegen Tinte 4,63 zu 1, violett #a762f1 4,61 zu 1 (gerechnet, in allen 18 Komponentensaetzen, 36 Verlaufspunkte, damit auch A, B, C); Zettel AUFGABE im Hafen als "nur Erstbesuch" (M-0948). Einbauregel fuer M-0944 siehe unten.
+Nicht behoben: M-0942 (Gegenprobe Randfarbe braucht neue Symbolfassung, folgt mit der blinden Jury) und M-0943 (Atlas, erst beim Einbau).
+
+## Messwerte Runde 2 (C)
+| Bild | Gesamt | Mitte | Daumenzonen | Obere Kante |
+|---|---|---|---|---|
+| Hafen S / S2 | 24,3 / 28,0 | 0,0 / 0,0 | 30,0 / 33,9 | 46,8 / 46,8 |
+| Kampf S / S2 | 33,0 / 33,2 | 4,7 / 6,9 | 34,8 / 35,4 | 54,7 / 53,8 |
+| Erkunden S / S2 | 28,8 / 28,4 | 1,1 / 1,1 | 34,7 / 34,2 | 47,4 / 47,4 |
+Knoten 103 / 106 / 93, oberste Elemente 16 / 20 / 15, Silhouetten 7 / 7 / 7. Schrift unter 14 px: 0 (AUFGABE 15 px knapp, M-0950). Rand unter 10 px: 0. Tippflaechen unter 44 px: 0.
+Kampf Mitte stieg um 2,2 Punkte, weil die Herzen jetzt in der Mitte liegen (M-0951): bewusster Tausch gegen die getrennte Lebensanzeige.
+
+## Beschwerden Runde 2 je Rolle
+**KIND:** (1) KOMBO auf Orange schlecht lesbar (M-0952). (2) Hammer fuer Bauen und Schnitt (M-0956). (3) Gift, Flamme, Magnet aus B fehlen, ich sehe keine Gegnerschwaeche mehr. (4) Zettel AUFGABE im Hafen klein, aber lesbar. (5) Herzen schoen gross. Wiederkommen: Ja.
+**NEULING:** (1) Skillmarken ohne Namen (M-0953). (2) AUFGABE ohne Pfeil, wohin. (3) Zettel ZIEL 0/30 sagt nicht, was 30 Teile sind. (4) x12 jetzt mit KOMBO verstaendlich (behoben). (5) Kein Hinweis auf Abgabestelle (M-0955). Wiederkommen: Ja.
+**PROFI:** (1) Kein Erfahrungsbalken (M-0954). (2) Lebensanzeige jetzt klar (Herzen = Spieler, Balken = Gegner). (3) Keine Schildanzeige im S. (4) Pille 24B ohne Symbol im Kampf, im Hafen mit. (5) Kein Zeitbalken fuer Faehigkeiten. Wiederkommen: Ja.
+**NOERGLER:** (1) Herzen ueber der Klaue (M-0951). (2) Aufgabe-Zettel Hafen ueberdeckt linken Tentakel. (3) SCHNITT-Beschriftung 18 px ohne Plakette, KOMBO 14 px ohne. (4) Skillmarken liegen unter dem Daumen. (5) Abstand Sprint und SCHNITT 16 px, ok. Wiederkommen: Ja.
+**KUENSTLER:** (1) Weisser Rand vor hellem Himmel (M-0957). (2) Plaketten hinter Beschriftungen verstaerken Rechtecke, Formensprache bleibt aber rund. (3) Weisse Symbole Gegenprobe offen (M-0942). (4) Schraeglage +-3 Grad wirkt gut. (5) Rot und Violett nun etwas heller, kaum sichtbar. Wiederkommen: Ja.
+**UI-GESTALTER:** (1) AUFGABE 15 px (M-0950). (2) Kontrast Rot/Violett jetzt 4,6 (behoben). (3) Elementzahl 16/20/15 bleibt im Soll 20 bis 30 knapp darunter, Dichte ok. (4) Randabstaende 10 px erreicht, aber Marken rechts nur 24 px Platz bis Zahnrad. (5) Beschriftungsplaketten nur an den Marken rechts, nicht ueberall einheitlich (M-0953). Wiederkommen: Ja.
+**SPIELDESIGNER:** (1) Herzen in Mitte (M-0951). (2) Hauptweg Hafen klar: BAUEN gruen, KAMPF rot. (3) Zettel AUFGABE dauerhaft (M-0959). (4) Kampf: keine Anzeige fuer Gegnerphase. (5) Erkunden: ZERLEGEN gross, Sprint daneben, ok. Wiederkommen: Ja.
+**LEISTUNGSMESSER:** (1) Knoten 103/106/93, Plaketten je 2 Knoten. (2) Atlas offen (M-0943). (3) Texte mit Schatten und Kontur: 40 bis 60 Textobjekte je Bild, im Spiel auf UiKit-Plakette begrenzen. (4) Keine Messung der Bildrate moeglich: unbekannt, Ort Studio nach Einbau. (5) Alle Verlaufsfuellungen werden Bilder, kein Laufzeit-Gradient noetig. Wiederkommen: nicht beurteilbar (D).
+**HACKER:** (1) Entwurf legt weiterhin keine neuen Remotes an. (2) Zettelfortschritt nur Serverwert. (3) SHOP oeffnet nur ein Fenster. (4) Erstbesuch-Zettel braucht Spielstandfeld, DataService-Schema bleibt 6: Zustand nur client-seitig oder bestehendes Feld, nicht neu (M-0959). (5) Einbauregel: nur bestehende Remotes, Rate-Limit vorhanden. Wiederkommen: nicht anwendbar (D).
+**ELTERNTEIL:** (1) SHOP jetzt grau und klein. (2) Zettel AUFGABE ohne Schliessen (M-0959). (3) Keine Preise, keine Zeitdruckwoerter. (4) KAMPF-Knopf rot gross, Gewalt nur Schwerter, ok. (5) Wort SCHROTT-KRABBE ohne Gewaltbezug. Wiederkommen: Ja.
+**TIKTOK-ZUSCHAUER:** (1) Standbild, keine Bewegung (M-0958). (2) Kampf-Bild lesbar, Boss frei. (3) Zackenknopf KAMPF wiedererkennbar. (4) Weisse Symbole lesen sich auch klein. (5) Hafen-Bild ruhig, wenig Reiz zum Teilen. Wiederkommen und teilen: bedingt, erst mit Bewegung.
+
+## Einbauregel fuer M-0944 (Ersatz fuer neue Remotes)
+Jeder Knopf im Einbau ruft nur bestehende Remotes auf (Bauen, Zerlegen, Schnitt, Sprint, Kampf-Start). Neue Remotes nur mit Rate-Limiter, SecurityAudit.isAlive, Entfernungspruefung und PlayerRemoving-Cleanup. Zettel-Zustand (Erstbesuch) darf kein neues Feld in DataService schreiben (SCHEMA_VERSION bleibt 6).
+
+## Ergebnis Runde 2
+Behoben: M-0938, M-0939, M-0940, M-0941, M-0944, M-0945, M-0946, M-0947, M-0948. Offen aus Runde 1: M-0942, M-0943. Neu: M-0950 bis M-0959 (10). Sieger bleibt S2. Runden 3 bis 6 stehen aus.
+

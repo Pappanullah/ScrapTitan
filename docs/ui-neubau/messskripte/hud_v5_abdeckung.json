@@ -70,5 +70,23 @@
   "mitte": 1.1,
   "daumen": 34.7,
   "oben": 47.4
+ },
+ "hafen_S2": {
+  "gesamt": 28.0,
+  "mitte": 0.0,
+  "daumen": 33.9,
+  "oben": 46.8
+ },
+ "kampf_S2": {
+  "gesamt": 33.2,
+  "mitte": 6.9,
+  "daumen": 35.4,
+  "oben": 53.8
+ },
+ "erkunden_S2": {
+  "gesamt": 28.4,
+  "mitte": 1.1,
+  "daumen": 34.2,
+  "oben": 47.4
  }
 }

@@ -59,3 +59,10 @@ Auftrag: vom selbstgebauten Look zum echten Top-10-Look (freies Material als Fun
 - Neue Maengel M-0938 bis M-0949; M-0926 bis M-0935 teils behoben.
 - Nicht gemacht: Runden 2 bis 6, blinde Jury, Zustaende, 9-Slice-Atlas, Einbau.
 
+## Phase C, Teil 5: Pruefschleife Runde 2 (Freigabe "Ja, behebe die Maengel und lass die zweite Pruefrunde laufen")
+- 9 von 11 Maengeln aus Runde 1 behoben (M-0938 bis M-0941, M-0944 bis M-0948), offen M-0942 (Gegenprobe Randfarbe) und M-0943 (Atlas).
+- Rot und Violett in allen 18 Komponentensaetzen aufgehellt: Kontrast Tinte gegen Flaeche 4,63 und 4,61 zu 1 (vorher 4,45 und 4,33).
+- Sieger S2 (Bilder figma_hud_v5_*_S2.png, Uebersicht figma_hud_v5_uebersicht_S2.png). Mitte frei: Hafen 0,0, Kampf 6,9, Erkunden 1,1 Prozent.
+- Neue Maengel M-0950 bis M-0959. Bericht: PRUEFSCHLEIFE_HUD_V5.md, Abschnitt Runde 2.
+- Nicht gemacht: Runden 3 bis 6, blinde Jury, Zustaende, Atlas, Bewegung, Einbau.
+
