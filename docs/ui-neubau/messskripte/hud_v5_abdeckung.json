@@ -136,5 +136,35 @@
   "mitte": 8.7,
   "daumen": 41.2,
   "oben": 51.7
+ },
+ "hafen_S5": {
+  "gesamt": 31.5,
+  "mitte": 0.7,
+  "daumen": 40.8,
+  "oben": 48.9
+ },
+ "kampf_S5": {
+  "gesamt": 33.5,
+  "mitte": 2.2,
+  "daumen": 41.4,
+  "oben": 51.7
+ },
+ "erkunden_S5": {
+  "gesamt": 30.9,
+  "mitte": 1.7,
+  "daumen": 33.4,
+  "oben": 49.2
+ },
+ "hafen_S5_folgebesuch": {
+  "gesamt": 27.5,
+  "mitte": 0.7,
+  "daumen": 32.9,
+  "oben": 48.9
+ },
+ "kampf_S5_erstnutzung": {
+  "gesamt": 34.3,
+  "mitte": 5.2,
+  "daumen": 41.4,
+  "oben": 51.7
  }
 }

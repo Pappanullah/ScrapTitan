@@ -118,3 +118,35 @@ Ziel erreicht: Mitte im Kampf 2,4 Prozent (Soll hoechstens 8). Mit den Plaketten
 ## Ergebnis Runde 4
 Behoben: M-0960 bis M-0965, M-0967 bis M-0970 (10), teilweise M-0966. Offen aus frueher: M-0942, M-0943, M-0958. Neu: M-0971 bis M-0981 (11). Hauptziel Mitte im Kampf erreicht (10,8 auf 2,4 Prozent).
 
+# Runde 5 (Gegenstand: Sieger S5)
+Aenderungen gegenueber S4: Steuerkreis 100 px (M-0972); Balken 22 px hoch (M-0974); Kombobalken Orange, Laengen 150 / 130 / 120 fuer Erfahrung, Kombo, Schild (M-0973); Plaketten als Pille mit Radius halbe Hoehe, 66 px breit (M-0971, M-0978); Faehigkeiten-Marken enger (Mittenabstand 72 px) und in der Erstnutzung 12 px tiefer (M-0971); Sprint-Symbol auch beim Erkunden (M-0980).
+Als Regel (Beweis D, keine Zeichnung noetig): M-0975 Herzen mit Zahl nur ab mehr als 5; M-0977 der rote Punkt wird aus dem bestehenden Feld onboardingStep abgeleitet und ist nur Anzeige; M-0979 der Punkt erscheint einmal je Aufgabe und verschwindet nach dem Ansehen.
+M-0976: Das Zaehlen von Figma-Knoten ist irrefuehrend. Neue Zaehlung "Spiel-Elemente" (gerechnet): jeder Aufkleber 2 (Bild und Text), jeder Balken 3 (Spur, Fuellung, Text), jede Plakette 2, Herzen je 1, Steuerkreuz 2, freie Texte 1.
+M-0981 abgelehnt: Der Hafen-Erstbesuch ist absichtlich voller (Zettel), der Folgebesuch zeigt die ruhige Fassung (Spiel-Elemente 27).
+
+## Messwerte Runde 5 (C)
+| Bild | Gesamt | Mitte | Daumenzonen | Obere Kante | Spiel-Elemente | Knoten Figma |
+|---|---|---|---|---|---|---|
+| Hafen Erstbesuch | 31,5 | 0,7 | 40,8 | 48,9 | 29 | 113 |
+| Hafen Folgebesuch | 27,5 | 0,7 | 32,9 | 48,9 | 27 | 104 |
+| Kampf | 33,5 | 2,2 | 41,4 | 51,7 | 34 | 118 |
+| Kampf Erstnutzung | 34,3 | 5,2 | 41,4 | 51,7 | 40 | 127 |
+| Erkunden | 30,9 | 1,7 | 33,4 | 49,2 | 29 | 106 |
+Mitte im Kampf mit Plaketten jetzt 5,2 (S4 8,7). Schrift unter 14 px: 0. Rand unter 10 px: 0. Tippflaechen unter 44 px: 0. Oberste Elemente 14 / 14 / 10 / 10 / 14. Silhouetten 8 / 7 / 7 / 7 / 8. Der Soll-Bereich 20 bis 30 Elemente wird nur im Kampf ueberschritten (34, mit Plaketten 40, M-0982).
+
+## Beschwerden Runde 5 je Rolle
+**KIND:** (1) x12-Zacke und Kombobalken fast gleiche Farbe (M-0984). (2) Marken unten kleben (M-0983). (3) Steuerkreis jetzt gross, gut. (4) Balken sind hoeher, Zahlen lesbarer (behoben). (5) Punkt an ZIELE klar. Wiederkommen: Ja.
+**NEULING:** (1) Zahl ohne Wort EP (M-0992). (2) Sprint jetzt ueberall gleiches Symbol (behoben). (3) Zettel AUFGABE im Hafen klar. (4) Ohne Plaketten drei Marken unten ratlos, Erstnutzung loest das. (5) Hinweis ZUM SELL-SCHILD klar. Wiederkommen: Ja.
+**PROFI:** (1) Schildbalken gruen, Schildmarke lila (M-0985). (2) Gegnerbalken ohne Phasen (M-0991). (3) Alle Werte links gebuendelt, gut. (4) Keine Abklingzeit. (5) Kombo orange verwirrt mit Zacke (M-0984). Wiederkommen: Ja.
+**NOERGLER:** (1) Steuerkreis nah am unteren Rand (M-0986). (2) Mitte frei. (3) Daumenzonen 41,4 Prozent, aber es sind Bedienelemente. (4) Plakette ZUM SELL-SCHILD frei. (5) Marken 16 px auseinander (M-0983). Wiederkommen: Ja.
+**KUENSTLER:** (1) Pillen und Balken gerade, Rest geneigt (M-0987). (2) Pillen-Plaketten passen jetzt zur Formensprache (behoben M-0978). (3) Farbwahl Orange und Amber zu nah (M-0984). (4) Gegenprobe Randfarbe offen (M-0942). (5) Schatten hart, stimmig. Wiederkommen: Ja.
+**UI-GESTALTER:** (1) Zettel zu nah am Balken (M-0993). (2) Marken zu eng (M-0983). (3) Balken 22 px, Schrift atmet (behoben). (4) Alle Mindestmasse erfuellt. (5) Sicherer Bereich unten ungeklaert (M-0986). Wiederkommen: Ja.
+**SPIELDESIGNER:** (1) Kampf 34 Elemente (M-0982). (2) Mitte 2,2 Prozent, Ziel klar erreicht. (3) Erstnutzung 5,2 Prozent, im Soll (behoben M-0971). (4) Drei Hafen-Zustaende sauber getrennt. (5) Keine Ereignisanzeigen. Wiederkommen: Ja.
+**LEISTUNGSMESSER:** (1) Nur gerechnet, nicht gemessen (M-0988). (2) Kampf 34, Erstnutzung 40 Spiel-Elemente. (3) Atlas offen (M-0943). (4) Figma-Knoten 104 bis 127 spielen im Spiel keine Rolle mehr. (5) Bildrate unbekannt, Ort Studio. Wiederkommen: nicht beurteilbar (E).
+**HACKER:** (1) Text der Abgabe-Plakette aus Konfiguration (M-0989). (2) Punkt nur Anzeige (Regel). (3) Kein neuer Remote. (4) onboardingStep vom Server. (5) Sprint und Schnitt rufen bestehende Remotes. Wiederkommen: nicht anwendbar (D).
+**ELTERNTEIL:** (1) Punkt nie am SHOP (M-0990). (2) SHOP klein und grau. (3) Keine Preise. (4) Aufgabe verschwindet nach dem Erstbesuch. (5) Keine Aufforderungswoerter. Wiederkommen: Ja.
+**TIKTOK-ZUSCHAUER:** (1) Gegnerbalken ohne Phasen (M-0991). (2) Kampfbild weiter frei und filmbar. (3) Bewegung fehlt (M-0958). (4) Saegeblatt-Knopf erkennbar. (5) Hafen ruhig. Wiederkommen und teilen: bedingt.
+
+## Ergebnis Runde 5
+Behoben: M-0971 bis M-0980 (10), abgelehnt mit Grund: M-0981. Offen aus frueher: M-0942, M-0943, M-0958. Neu: M-0982 bis M-0993 (12). Mitte im Kampf 2,2 Prozent, mit Plaketten 5,2.
+

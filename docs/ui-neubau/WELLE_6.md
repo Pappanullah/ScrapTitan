@@ -79,3 +79,9 @@ Auftrag: vom selbstgebauten Look zum echten Top-10-Look (freies Material als Fun
 - Neue Maengel M-0971 bis M-0981 (11).
 - Nicht gemacht: Runden 5 und 6, blinde Jury, Zustaende gedrueckt/gesperrt, Atlas, Bewegung, Einbau.
 
+## Phase C, Teil 8: Pruefschleife Runde 5 (Freigabe "Ja, behebe die Maengel und lass die fuenfte Pruefrunde laufen")
+- Behoben: M-0971 bis M-0980, abgelehnt mit Begruendung M-0981. Sieger S5: fuenf Entwuerfe (figma_hud_v5_*_S5*.png, Uebersicht figma_hud_v5_uebersicht_S5.png).
+- Messung: Mitte im Kampf 2,2 Prozent (mit Plaketten 5,2). Neue Zaehlung Spiel-Elemente: 27 bis 34, Erstnutzung 40 (Soll 20 bis 30, M-0982).
+- Neue Maengel M-0982 bis M-0993 (12).
+- Nicht gemacht: Runde 6, blinde Jury, Zustaende gedrueckt/gesperrt, Atlas, Bewegung, Einbau.
+
