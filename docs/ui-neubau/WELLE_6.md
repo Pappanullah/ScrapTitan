@@ -37,3 +37,10 @@ Auftrag: vom selbstgebauten Look zum echten Top-10-Look (freies Material als Fun
 - Maengel M-0904 bis M-0914.
 - Nicht gemacht: Zustaende (gedrueckt, gesperrt, aktiv), Bindung der Verlaeufe an Variablen, weitere 10 Silhouetten bis 30, HUD-Entwuerfe Hafen/Kampf/Erkunden mit dem neuen Material, Pruefschleife mit 11 Rollen + Jury.
 
+## Phase C, Teil 2: HUD Handy v5, Variante A (Freigabe "Ja, bau die drei HUD-Entwuerfe fuers Handy")
+- Figma Seite "Material v5": drei Frames 750x381 aus Instanzen der Saetze (Pille, Fahne, Marke, Knopf Schraeg, Pfeil, Ticket, Zahnrad) auf den sauberen Szenenfotos: HUD Handy Hafen A v5 (77:173), Kampf (77:271), Erkunden (77:361). Uebersicht: [figma_hud_v5_uebersicht_A.png](figma_hud_v5_uebersicht_A.png), Einzelbilder figma_hud_v5_<name>_A.png.
+- Messung (C): Schrift unter 14 px 0 von 16/15/16 Texten; kein Element naeher als 10 px am Rand; 7/7/6 verschiedene Silhouetten je Bildschirm (Soll 5); Knoten 97/88/89 (Soll im Spiel unter 400).
+- Erste Fassung hatte Ueberlappungen (Kampf-Knopf ueber dem Rand, Gegnerfahne auf Muenzpille) und einen unlesbaren Zettel (Schrift 13); vor der Abnahme behoben.
+- Maengel M-0915 bis M-0925.
+- Nicht gemacht: Varianten B und C je Bildschirm, Pruefschleife mit 11 Rollen + Jury, Zustaende, Symbolkontrast (M-0904).
+
