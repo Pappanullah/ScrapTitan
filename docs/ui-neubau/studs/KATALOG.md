@@ -73,3 +73,13 @@ Gemeinsam in allen Zellen: Titelband Hellblau ca. #5CC8F0 mit rotem X (ca. #D83A
 | 29 | Settings | 4 Zeilen, Schalter rot/gruen, Regler | an/aus | n/a |
 | 30 | Admin Panel | Menue links, Gefahrenaktion rot | keine | n/a (nur Entwickler) |
 Gemini-Fehler bisher: keine, weil noch nichts von Gemini vorliegt.
+
+## Gemini-Ergebnisse
+### Paket 01, Bild 1: studs_material_proben_a.png (25.12.2026, Beweis C, Messung [werkzeuge/paket_pruefen.py](werkzeuge/paket_pruefen.py))
+Bestanden: 9 von 9 Feldern gefunden, Groesse gleich (Abweichung 0,7 Prozent), Hintergrund rein #FF00FF (100 Prozent der Luecken- und Randpixel), Lichteinfall oben links in 9 von 9, kein Text (Sichtpruefung B).
+**Gemini-Fehler:**
+1. Mittelfarbe weicht bei 3 Feldern um mehr als 28 je Kanal ab: Feld 5 Lochblech (35), Feld 6 Zahnradband (34), Feld 9 gebuerstetes Stahl (32, wirklich zu dunkel: #B6BFCB statt #D5DCEB). Bei 5 und 6 verzerren Loecher und Zahnraeder den Median, das ist Muster, kein Farbfehler. Feld 4 (28) liegt an der Grenze (Rauten heller als Grund).
+2. Kontur nur etwa 1,5 Prozent der Hoehe statt 3 Prozent (Vorgabe). Korrektur per Python: Tintenkontur #14100C, 4 px aussen.
+3. Magenta-Saum an der Kontur (Antialiasing). Korrektur per Python (Kante auf Tinte gesetzt).
+4. Aufloesung nur 1024x1024, Feldgroesse 305 px, also unter der geplanten doppelten Zielgroesse; fuer 9-Slice und Fuellungen reicht es, fuer grosse Karten nicht (dann Gemini-Folge-Prompt mit "2048 px" oder per Kachel wiederholen).
+Fehlt noch: Bild 2 (Nieten) und Bild 3 (Palette) von Paket 01.

@@ -1,0 +1,131 @@
+{
+ "datei": "studs_material_proben_a.png",
+ "bildgroesse": [
+  1024,
+  1024
+ ],
+ "hintergrund_anteil_magenta_pct": 21.9,
+ "felder_gefunden": 9,
+ "felder_erwartet": 9,
+ "felder": [
+  {
+   "nr": 1,
+   "box": [
+    23,
+    23,
+    305,
+    305
+   ],
+   "mittelfarbe": "#818DA0",
+   "licht_oben_links_heller": true,
+   "soll": "#8A96AE",
+   "abw_max_kanal": 14
+  },
+  {
+   "nr": 2,
+   "box": [
+    360,
+    23,
+    304,
+    305
+   ],
+   "mittelfarbe": "#D38346",
+   "licht_oben_links_heller": true,
+   "soll": "#D9833A",
+   "abw_max_kanal": 12
+  },
+  {
+   "nr": 3,
+   "box": [
+    696,
+    23,
+    305,
+    305
+   ],
+   "mittelfarbe": "#D3A652",
+   "licht_oben_links_heller": true,
+   "soll": "#E3B04B",
+   "abw_max_kanal": 16
+  },
+  {
+   "nr": 4,
+   "box": [
+    23,
+    359,
+    305,
+    306
+   ],
+   "mittelfarbe": "#333B54",
+   "licht_oben_links_heller": true,
+   "soll": "#1B2038",
+   "abw_max_kanal": 28
+  },
+  {
+   "nr": 5,
+   "box": [
+    359,
+    360,
+    305,
+    305
+   ],
+   "mittelfarbe": "#6F7B8B",
+   "licht_oben_links_heller": true,
+   "soll": "#8A96AE",
+   "abw_max_kanal": 35
+  },
+  {
+   "nr": 6,
+   "box": [
+    696,
+    360,
+    305,
+    305
+   ],
+   "mittelfarbe": "#3C4251",
+   "licht_oben_links_heller": true,
+   "soll": "#1B2038",
+   "abw_max_kanal": 34
+  },
+  {
+   "nr": 7,
+   "box": [
+    23,
+    695,
+    305,
+    307
+   ],
+   "mittelfarbe": "#8F5021",
+   "licht_oben_links_heller": true,
+   "soll": "#8F4A12",
+   "abw_max_kanal": 15
+  },
+  {
+   "nr": 8,
+   "box": [
+    359,
+    696,
+    305,
+    305
+   ],
+   "mittelfarbe": "#788595",
+   "licht_oben_links_heller": true,
+   "soll": "#8A96AE",
+   "abw_max_kanal": 25
+  },
+  {
+   "nr": 9,
+   "box": [
+    695,
+    696,
+    306,
+    305
+   ],
+   "mittelfarbe": "#B6BFCB",
+   "licht_oben_links_heller": true,
+   "soll": "#D5DCEB",
+   "abw_max_kanal": 32
+  }
+ ],
+ "breite_abw_pct": 0.7,
+ "hoehe_abw_pct": 0.7
+}
