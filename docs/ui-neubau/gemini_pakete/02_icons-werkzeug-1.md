@@ -58,9 +58,10 @@ QUALITY CHECK (do this silently before answering, fix any failure)
 NEGATIVE PROMPT (never produce)
 text, letters, numbers, watermark, signature, logo, emoji, glyph symbols, photorealism, 3D render, blur, bokeh, soft airbrush gradients, grain, noise, texture overload, rust or dirt realism, neon glow, glassmorphism, thin outlines, inconsistent outline weight, multiple light directions, perspective distortion, tilt, mockup scenes, hands, phones, scenery, blurred drop shadows, cropped assets, overlapping assets, extra unrequested objects, asymmetrical frames, melted or warped shapes, muddy colors, desaturated palettes.
 
-TASK: SHEET 02, ICON SET. Draw exactly 6 icons in a 3 columns x 2 rows grid, equal cells, on pure magenta. Use the attached STYLE LOCK image as the law: same outline weight, same 3-tone shading, same gloss, same hard shadow, same facet logic.
+TASK: SHEET 02, ICON SET. Draw exactly 6 icons in a 3 columns x 2 rows grid, equal cells, on pure magenta. Use the attached STYLE LOCK image as the law: same outline weight, same 3-tone shading, same gloss, same facet logic, and NO shadow.
 The 6 icons: wrench (big steel, copper grip), hammer, welding torch (with small blue flame), bolt and nut, battery (green cell with two terminals), coil spring.
-Each icon fills about 70 percent of its cell and must still read at 32 px.
+Each icon fills about 70 percent of its cell (all six the same visual size, nothing larger than its cell) and must still read at 32 px.
+Lessons from the approved sheets, apply them: (1) the outline is ALWAYS the same very dark navy #0E111E on every part of every icon, including flames, glow, sparks and highlights, never blue, brown or grey; (2) every object ends with a closed, outlined end, no part is cut off or fades out; (3) do not add symbols, bolts, stars or emblems that are not on the list; (4) give each icon a clearly different dominant color, so that no two icons in the sheet are both mostly steel grey.
 ```
 
 ## 3. Kurzer Negativ-Prompt (Deutsch, nur zur Erinnerung)
