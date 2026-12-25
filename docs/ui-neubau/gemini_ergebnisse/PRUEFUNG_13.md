@@ -19,3 +19,5 @@ Hinweis: Die Datei lag schon im Ordner, bevor Du "Paket 13 ist da" gesagt hast.
 
 ## Urteil
 Fuenf von sechs Teilen sind sehr gut und liegen auf dem Niveau der Knoepfe. Die Reiter muessen neu gemacht werden. Nachbau: Schliessen-Knopf, Schalter, Regler und Kaesten uebernehmen (nativ in Roblox). Reiter baue ich selbst in Figma: aktiv groesser, orange, glaenzend, Leuchten als UIStroke mit hellem Orange; inaktiv kleiner und navy. Ein zweiter Gemini-Durchlauf nur fuer die Reiter ist moeglich, aber nicht noetig, weil Reiter nur aus Frame, Rundung, Rahmenlinie und Verlauf bestehen. Empfehlung: freigeben, Reiter selbst bauen.
+
+Freigabe: Paket 13 vom Nutzer am 25.12.2026 freigegeben (Reiter baut Claude selbst in Figma). Nachbau: Schliessen-Knopf 44 bis 48 px, Schalter 44x28 px, Reglerknopf mit Navy-Kontur, Reiter aktiv groesser orange mit Leuchten, inaktiv klein navy.
