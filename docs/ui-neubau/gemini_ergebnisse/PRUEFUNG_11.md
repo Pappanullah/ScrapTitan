@@ -19,3 +19,5 @@ Hinweis: Die Datei lag schon im Ordner, bevor Du "Paket 11 ist da" gesagt hast.
 
 ## Urteil
 Sauberste Lieferung der Rahmen-Pakete: gleiche Groesse, gleiche Kontur, klare Zustaende. Nachbau: nativ in Roblox (Frame, UICorner, UIStroke Navy, UIGradient hell zu dunkel, Boden als zweiter Frame, Glanz als UIGradient), nicht als Bild. Gedrueckt etwas heller, Schrift mit Navy-Kontur. Empfehlung: freigeben als Vorlage.
+
+Freigabe: Paket 11 vom Nutzer am 25.12.2026 freigegeben (als Vorlage). Nachbau-Auftraege: nativ in Roblox bauen (Frame, UICorner, UIStroke Navy, UIGradient, Boden als zweiter Frame), Gedrueckt nur ca. 15 Prozent dunkler, Schrift mit Navy-Kontur, Beschriftungsflaeche in allen Zustaenden gleich.
