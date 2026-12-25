@@ -22,3 +22,5 @@ Hinweis: Die Datei lag schon im Ordner, bevor Du "Paket 09 ist da" gesagt hast.
 
 ## Urteil
 Der Aufbau ist richtig und deutlich hochwertiger als unser jetziges Kit: Rahmen, Band, Kupferlinie, Nieten, Tablett. Als Referenz fuer den Nachbau in Figma und danach in Roblox brauchbar. Nachbau-Auftraege: Aussenkontur auf ca. 3 Prozent (bei einem 648-px-Fenster ca. 12 px, in Roblox UIStroke 3 bis 4), Kopfband 13 Prozent der Hoehe mit runden Ecken, Muster symmetrisch, Rahmenblau #35559F, Titelplakette ueber dem Fensterrand ergaenzen, Tablettrand mit Innenschatten als UIGradient. Empfehlung: freigeben als Referenz, kein zweiter Gemini-Durchlauf.
+
+Freigabe: Paket 09 vom Nutzer am 25.12.2026 freigegeben (als Vorlage). Nachbau-Auftraege: Kontur ca. 3 Prozent, Kopfband 13 Prozent Hoehe mit runden Ecken, Muster symmetrisch, Rahmenblau #35559F, Titelplakette ueber dem Fensterrand, Tablettrand mit Innenschatten.
