@@ -119,7 +119,7 @@ Stand 25.12.2026. Grundlage: `docs/ui-neubau/ANALYSE_REFERENZEN.md` und die Einz
 
 | Nr | Aussage | Messwert | Quelle | Anwendung auf SCRAP TITAN | Beweis |
 |---|---|---|---|---|---|
-| P-56 | Handy-Vibration: ob Roblox sie fuer Spielentwickler erlaubt, ist unbekannt | unbekannt, Quelle fehlt; zu pruefen in der Roblox-Dokumentation (HapticService ist laut meinem Wissen fuer Gamepad-Motoren, Stand ungeprueft) | - | Kein Haptik-Versprechen im Entwurf; zuerst in der Doku pruefen (Welle 2, rbx-docs-search) | E |
+| P-56 | Handy-Vibration bei Rueckmeldung (leicht Tippen, mittel Kauf, stark seltener Fund) | Roblox-Doku (25.12.2026): `HapticEffect` (Typen UIHover, UIClick, UINotification, GameplayExplosion, GameplayCollision, Custom) nennt Controller und Handys; `HapticService` ist veraltet. Ob ein konkretes Handy vibriert: unbekannt, nur am Geraet pruefbar | - | Haptikplan in SYSTEM_V3 Abschnitt 7; Einstellung "Vibration"; kein Versprechen, bis Geraetetest (Stufe A) vorliegt | E |
 | P-57 | Ersatz: sichtbare Rueckmeldung sofort | unbekannt; Ziel unter 100 ms bis zur ersten sichtbaren Aenderung | - | Jeder Tipp zeigt in unter 100 ms eine Reaktion (Boden sinkt); im Studio messen, nicht schaetzen | E |
 
 ## 11. UX
