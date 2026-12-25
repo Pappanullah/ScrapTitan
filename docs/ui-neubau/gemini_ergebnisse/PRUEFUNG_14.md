@@ -23,3 +23,5 @@ Hinweis: Die Datei lag schon im Ordner, bevor Du "Paket 14 ist da" gesagt hast.
 
 ## Urteil
 Vollstaendig und einheitlich, passt zum Fenster-Paket (gleiche Pillen-Sprache). Gute Vorlage fuer Geld-Anzeige, Fortschrittsleisten und Titan-Leiste. Nachbau nativ in Roblox (Frame, UICorner, UIStroke, UIGradient): Leisten hoeher, Zahl neben der Leiste, Level-Leiste dicker (10 bis 12 Prozent), Teilstriche in die Leiste, Lock-Muenze. Empfehlung: freigeben als Vorlage.
+
+Freigabe: Paket 14 vom Nutzer am 25.12.2026 freigegeben (als Vorlage). Nachbau: Leisten hoeher, Zahl neben der Leiste, Level-Leiste 10 bis 12 Prozent, Teilstriche in der Leiste, Lock-Muenze, einheitliche runde Fuellkappen.
