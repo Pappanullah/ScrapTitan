@@ -637,7 +637,9 @@ local function _buildMenus(screenGui: ScreenGui, openWindow: (string) -> ()): ()
 			local scale = Instance.new("UIScale")
 			scale.Scale = 0.6
 			scale.Parent = holder
-			ShopIcons.draw(holder, "CutterPower", 0)
+			if not StudsUi.icon(holder, "sym_wk_05") then
+				ShopIcons.draw(holder, "CutterPower", 0)
+			end
 			local padding = Instance.new("UIPadding")
 			padding.PaddingLeft = UDim.new(0, 34)
 			padding.Parent = cut

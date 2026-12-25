@@ -60,3 +60,9 @@ Alle 21 restlichen Bilder (Slots 02 bis 05, Menuesymbole 01 bis 08, Waehrung und
 - Gemessen in Studio (Beweis B): PC 62 Bilder/s im Handy-Simulator, Symbole 32 px (Kacheln Handy), 55 px (Mehr-Fenster), Rauchtest 40 bestanden, 0 durchgefallen, Server- und Client-Fehler 0.
 - Fotos: docs/neubau-360/fotos/ui_welle1_menuesymbole_nachher_handy.jpg und ui_welle1_mehrfenster_nachher_pc.jpg.
 - Gefundener Fehler: Die Kachelhaut liegt auf ZIndex 35 und deckt die Halo (34) zu; das Symbol sitzt deshalb in einem eigenen Halter auf der Kachel.
+
+## Einbau Schritt 4 (25.12.2026): Kampf-Knopf
+- Das Kampf-HUD des Start-HUDs besteht nur aus dem Schneiden-Knopf (CutButton, erscheint nahe am Titan) und der Titan-Leiste (Schritt 2). Magnet, Boost und Gadget-Leiste sind ausgeblendet.
+- Schneiden-Knopf: Saegeblatt-Symbol sym_wk_05 (eigenes Bild, Fit, 36 px) statt des gezeichneten Symbols; Haut und Faerbung je Zustand bleiben (CutterController).
+- Ohne Platz im sichtbaren HUD, bleiben fuer Fenster und Talente: sym_wk_01 (Muenze), 02 (Zahnrad), 03 (Kristall), 08 (Bombe), sym_skill_01, 03, 05, Slots 02 bis 05, sym_selten_01 (Joystick-Marker; der Stick kommt von Roblox).
+- Gemessen in Studio (Beweis B), Handy-Simulator: Bildrate in drei Messungen 74, 53, 40 (Ziel 30); PC-Foto und Handy-Foto in docs/neubau-360/fotos/ui_welle1_kampf_nachher_pc.jpg und _handy.jpg. Knopf von Hand sichtbar gemacht (kein Titan in Reichweite getestet).
