@@ -26,5 +26,23 @@ Stand 25.12.2026. Nur Figma (Datei "Scrap Titan UI Kit", Seite "Bausteine v3", S
 - Knopfzustaende Hover, Fehler, Erfolg, Laden fehlen noch (Hover nur PC).
 - Kontraste sind aus Hex gerechnet (C), noch nicht am gerenderten Bild gemessen.
 
-## Offen in Welle 3
-Reiter, Schalter, Regler, Haken-Kasten, Schliessen, Fensterrahmen, Banner, Hinweisleiste, Geld-Pille mit Auge, Karte 7 Stufen x 4 Zustaende in v3, Text-Stile, Effekt-Stile (Materialien), Variablen Masse v3 und Bewegungstabelle, Oeffnungsrituale je Seltenheit (Storyboard), Handy/PC-Groessen.
+## Nachtrag (25.12.2026, zweite Runde, Beweis B: im Figma-Bild gesehen)
+| Baustein | Figma-ID | Inhalt |
+|---|---|---|
+| Reiter v3 | 47:38 | 3 Farben x aktiv, inaktiv, gesperrt; Leuchten in Familienfarbe (Fehler "alle orange" korrigiert) |
+| Schalter v3 | 47:54 | an, aus, gesperrt; Tippflaeche 56x44 unsichtbar |
+| Regler v3 | 47:69 | 0, 50, 100; Tippflaeche 220x44 |
+| Haken-Kasten v3 | 47:81 | an, aus, gesperrt; Haken gezeichnet; Tippflaeche 44 |
+| Schliessen v3 | 47:92 | normal, gedrueckt; Tippflaeche 56 |
+| Fensterrahmen v3 | 49:86 | 3 Kopffarben (Orange, Cyan, Lila), Metallstreifen, Titelplakette, 4 Nieten, harter Schatten, Schliessen als Instanz, Tablett mit 3 Platzhaltern |
+| Banner v3 | 49:115 | Fund, Neu, Warnung ("Dir fehlen $1.200"), Info; Ikonen gezeichnet |
+| Storyboard Oeffnungsrituale | 50:66 | 7 Stufen mit Strahlen, Partikeln, Dauer, Ton, Haptik |
+| Text-Stile | - | 7 Stile "Text v3/14" bis "Text v3/48" (Fredoka One) |
+| Effekt-Stile | - | 5: Schatten hart 4 und 6, Halo Leuchtmasse, Halo Secret, Kantenlicht innen |
+| Masse v3 | VariableCollectionId:50:14 | 18 Variablen (Abstaende, Tippflaechen, Radien, Striche) |
+| Bewegung v3 | VariableCollectionId:50:33 | 20 Variablen (Zeiten in ms, Prozentwerte) |
+
+Weitere eigene Fehler: Ritual-Storyboard zeigte den Stufennamen doppelt (Marke hatte eigene Beschriftung): ausgeblendet. Leuchten-Farbe der Reiter war bei allen orange: korrigiert.
+
+## Noch offen (Welle 3)
+Hinweisleiste, Geld-Pille mit Titan-Auge als Baustein, Karte v3 mit 7 Stufen x 4 Zustaende, Knopfzustaende Hover/Fehler/Erfolg/Laden, Handy- und PC-Groessen der Bausteine, Schlaf-Auge nachbessern. Die Bausteine werden in Welle 4 an den Bildschirmen geprueft und dabei nachgezogen.
