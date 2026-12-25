@@ -1,0 +1,85 @@
+{
+ "06_store-geld.png": {
+  "tab_shop_orange": {
+   "oben": "#F2E28D",
+   "mitte": "#EBCC6D",
+   "unten": "#F1C460"
+  },
+  "tab_home_tuerkis": {
+   "oben": "#44C2C4",
+   "mitte": "#63AECB",
+   "unten": "#3F8EC5"
+  },
+  "tab_sell_lila": {
+   "oben": "#A061C3",
+   "mitte": "#B766C5",
+   "unten": "#B36BCA"
+  },
+  "band_store_blau": {
+   "oben": "#5DD1F1",
+   "mitte": "#4EB9F1",
+   "unten": "#3CAAE6"
+  },
+  "x_rot": {
+   "oben": "#AD5056",
+   "mitte": "#B6546A",
+   "unten": "#9B4D58"
+  },
+  "karte_gruen": {
+   "oben": "#B1E15D",
+   "mitte": "#90C452",
+   "unten": "#98E040"
+  },
+  "knopf_gruen": {
+   "oben": "#B6ED65",
+   "mitte": "#A2DF4E",
+   "unten": "#88C344"
+  },
+  "panel_orange": {
+   "oben": "#F3C85C",
+   "mitte": "#F7BF4B",
+   "unten": "#C8AD5E"
+  },
+  "innen_dunkelblau": {
+   "oben": "#0C1B80",
+   "mitte": "#0C1A85",
+   "unten": "#203E82"
+  }
+ },
+ "02_daily-rewards.png": {
+  "band_blau": {
+   "oben": "#66CEEC",
+   "mitte": "#59BCE5",
+   "unten": "#3CA6E0"
+  },
+  "knopf_skip_orange": {
+   "oben": "#E6B752",
+   "mitte": "#D9AB65",
+   "unten": "#BB8740"
+  },
+  "x_rot": {
+   "oben": "#B75A5D",
+   "mitte": "#B35D60",
+   "unten": "#A34557"
+  },
+  "karte_tag6_lila": {
+   "oben": "#6A9AD5",
+   "mitte": "#ABDB87",
+   "unten": "#E9B648"
+  },
+  "karte_tag5_orange": {
+   "oben": "#D48357",
+   "mitte": "#D05636",
+   "unten": "#A67346"
+  },
+  "claim_gruen": {
+   "oben": "#9FE374",
+   "mitte": "#7CC655",
+   "unten": "#61AF42"
+  }
+ },
+ "konturbreite_band_oben_px_in_1200er_zelle": [
+  2
+ ],
+ "hinweis": "Zellen sind 400x200 auf 1200x600 hochgerechnet (Faktor 3): Konturbreite durch 3 teilen fuer Originalpixel."
+}

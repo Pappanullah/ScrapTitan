@@ -42,3 +42,34 @@ Alle 30: Set, abgeleitet nein (alle sind Teil des Rasters). Die Admin-Zelle 30 i
 2. Die Zellen sind 400x200 hochgerechnet. Texte in Slots sind darin nicht lesbar. 1:1 mit "hoechstens 2 px" ist deshalb nur gegen dieses weiche Bild messbar, nicht gegen ein Original.
 3. Die Slides von 001 sind komprimierte Videobilder (1536x674). Ein 1:1-Nachbau ist moeglich, aber nur gegen diese Bilder messbar.
 4. Gemini wurde noch nicht benutzt. Gemini-Fehler: bisher keine, weil noch nichts gesendet wurde.
+
+## Nachtrag 25.12.2026: Einzelsicht der 30 Zellen (je Zelle einzeln geoeffnet, in 4 Gruppen; Beweis B, Hex-Werte nur Schaetzungen aus weichem Bild)
+Neue Entscheidung des Nutzers: beide Ordner sind nur noch Inspiration (siehe EIGENER_STIL.md). Pack-001-Bilder gehen nie an Gemini.
+Gemeinsam in allen Zellen: Titelband Hellblau ca. #5CC8F0 mit rotem X (ca. #D83A3A), Innen Dunkelblau (#1E2440 bis #1B2A6B), Hauptknopf Gruen (#6CD65A), Premium Lila/Pink, Rest-Seltenheit ueber Farbe.
+| Zelle | Fenster | Aufbau | Zustaende sichtbar | Gemini-Fehler |
+|---|---|---|---|---|
+| 01 | Watch For Rewards | 6 Karten mit Prozent oben, Garantie-Zeile, gruener Knopf | keine | n/a |
+| 02 | Daily Rewards | Reihe Tageskarten je eigene Farbe, Claim-Knopf je Karte, Skip All orange | nur Claim | n/a |
+| 03 | Gluecksrad | Rad 6 Segmente, 3 Kaufstufen mit Multiplikator | keine | n/a |
+| 04 | Upgrades | 3 gleiche Zeilen, alt > neu, zwei Preisknoepfe | keine | n/a |
+| 05 | Free Reward | grosse Vorschau links, 2 Aufgaben mit Status, Claim | gruen/grau | n/a |
+| 06 bis 10 | Store (Geld, Gamepasses, Forever, Good Deal, Limited) | Kategorien mit eigener Kartenfarbe, Zwischenueberschriften, Gift-Seitenpanel | besessen nicht erkennbar | n/a |
+| 11 | Inventar | Raster ca. 10 Spalten, Suche, Kategorie-Icons, Panel halbtransparent | keine | n/a |
+| 12 | Index | Reiter links nach Seltenheit, 4x2 Karten, Silhouette = unentdeckt, Fortschrittsbalken | unentdeckt | n/a |
+| 13 | Fuse | 5 Eingabeslots, 3 Ergebnisse, grosser Hauptknopf | keine | n/a |
+| 14 | Sprung-Pet | Vollbild abgedunkelt, Zaehler 1/4, runde Knoepfe | hell/ausgegraut | n/a |
+| 15 | Playtime Rewards | 4x2 Karten, Statusknopf rot/gruen/grau, letzte Karte Regenbogen | 3 Zustaende | n/a |
+| 16 | Trading | zwei Seiten mit Slot-Raster, READY-Stempel, Gegenseite abgedunkelt | bereit/abgedunkelt | n/a |
+| 17 | Leaderboard | Reiter, Zeilen Platz 1 gold, 2 blau, 3 rotorange | aktiver Reiter | n/a |
+| 18 | Season Pass | Fortschritt, zwei Reihen Gratis/Premium, gesperrt = Grau | gesperrt/frei | n/a |
+| 19 | Teleport | 5 gleiche Zeilen, Icon, Zweizeiler, Knopf | keine | n/a |
+| 20 | Gift Request | kleines Popup, Regenbogen-Band, Accept gruen / Decline rot | keine | n/a |
+| 21 bis 23 | Swords, Gears, Seeds | Kartenliste, Seltenheit als Namensfarbe, roter Sperrgrund, Besitz gruen/Preis pink | besessen/gesperrt/ausverkauft | n/a |
+| 24 | Rebirth | Rewards-Slots, Anforderungsleiste, Rebirth gruen ODER Skip pink | keine | n/a |
+| 25 | Base Skins | 3 Karten, Stufenfarbe an Titel und Icon, Equip grau / Equipped gruen / Locked rot | 3 Zustaende | n/a |
+| 26 | Offline Earnings | grosse Zahl zentral, Glanzstrahlen, Claim gruen, Zusatz Regenbogen | keine | n/a |
+| 27 | Codes | kleines Fenster, Eingabefeld, Redeem | keine | n/a |
+| 28 | Update Log | Liste links, Details rechts, Kategorie-Pillen | keine | n/a |
+| 29 | Settings | 4 Zeilen, Schalter rot/gruen, Regler | an/aus | n/a |
+| 30 | Admin Panel | Menue links, Gefahrenaktion rot | keine | n/a (nur Entwickler) |
+Gemini-Fehler bisher: keine, weil noch nichts von Gemini vorliegt.

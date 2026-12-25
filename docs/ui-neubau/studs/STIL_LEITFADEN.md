@@ -1,3 +1,5 @@
+**ERSETZT am 25.12.2026 durch [EIGENER_STIL.md](EIGENER_STIL.md). Nur noch Archiv. Pack-001-Zahlen sind Orientierung, nie Zielwert.**
+
 # STIL_LEITFADEN (Stand 25.12.2026, Entwurf aus Sichtung, Beweis B/D)
 
 Wichtig: Die Zahlen unten sind aus Sichtung und Einzel-Pipetten gewonnen (Stufe B). Die massgebliche automatische Vermessung (Phase 1 B) ist noch nicht gelaufen. Dieser Leitfaden wird danach ersetzt.
