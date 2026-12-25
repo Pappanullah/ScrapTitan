@@ -18,3 +18,5 @@ Hinweis: Die Datei lag schon im Ordner, bevor Du "Paket 08 ist da" gesagt hast. 
 
 ## Urteil
 Stimmig, vollstaendig, gute Unterscheidbarkeit. Letzte Symbolserie fertig: 42 von 42 Symbolen geliefert (Paket 02 bis 08, dazu die 6 Hauptsymbole aus Paket 01). Nachbau in Figma: Reglerplatte mit Lock-Dicke, Schallwellen dicker, Zackenstern in Gold/Orange statt Rosarot (Verwechslung mit Gefahr vermeiden). Empfehlung: freigeben.
+
+Freigabe: Paket 08 vom Nutzer am 25.12.2026 freigegeben. Nachbau-Auftraege fuer Figma: Reglerplatte in Lock-Dicke, Schallwellen dicker, NEU-Zackenstern in Gold oder Orange, Tauschpfeile ohne Luecke.
