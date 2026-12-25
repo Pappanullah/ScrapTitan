@@ -613,6 +613,14 @@ do
 			["rbxassetid://9117243937"] = true, -- Pro Sound Effects: Pay Phone Dimes 7
 		}
 
+		-- Studs-Stil (25.12.2026, Nutzer-Ja "Weg B"): Bilder, die per Studio-Werkzeug statt per
+		-- Asphalt hochgeladen wurden. Nur fuer AsphaltPbrAssets; jede Nummer muss in
+		-- docs/ui-neubau/studs/ASSETS.md (Abschnitt Upload) mit Datei genannt sein.
+		local studsDoc = ""
+		if fs.isFile("docs/ui-neubau/studs/ASSETS.md") then
+			studsDoc = fs.readFile("docs/ui-neubau/studs/ASSETS.md")
+		end
+
 		for _, cfgPath in configPaths do
 			if not fs.isFile(cfgPath) then
 				recordFail(checkName, "Missing " .. cfgPath)
@@ -624,7 +632,9 @@ do
 				checkedCount += 1
 				local fromStore = creatorStoreAudio[id]
 					and basename(cfgPath) == "AsphaltAudioAssets.luau"
-				if not validIds[id] and not fromStore then
+				local fromStuds = basename(cfgPath) == "AsphaltPbrAssets.luau"
+					and string.find(studsDoc, string.sub(id, 14), 1, true) ~= nil
+				if not validIds[id] and not fromStore and not fromStuds then
 					table.insert(staleHits, string.format("%s (%s)", id, basename(cfgPath)))
 				end
 			end
@@ -2212,7 +2222,15 @@ do
 				if spec.strict then
 					local manifestPath = dir
 						.. "/"
-						.. string.gsub(string.gsub(string.gsub(entry, "_spielnamen%.glb$", ".glb"), "_roblox%.glb$", ".glb"), "%.glb$", "_manifest.json")
+						.. string.gsub(
+							string.gsub(
+								string.gsub(entry, "_spielnamen%.glb$", ".glb"),
+								"_roblox%.glb$",
+								".glb"
+							),
+							"%.glb$",
+							"_manifest.json"
+						)
 					if fs.isFile(manifestPath) then
 						local manifest = serde.decode("json", fs.readFile(manifestPath))
 						budget = budgets[string.upper(tostring(manifest.type))] or 2500

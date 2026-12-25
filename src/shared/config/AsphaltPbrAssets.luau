@@ -527,6 +527,23 @@ local AsphaltPbrAssets = {
 		["UI_Rahmen_Ueberschrift-Schild_01_512x160"] = "rbxassetid://84994139828475",
 		["UI_Rahmen_Warnstreifen-Rand_01_256x32"] = "rbxassetid://80451414774246",
 	}) :: { [string]: string },
+
+	-- Studs-Stil Welle 1 (25.12.2026): vom Nutzer freigegeben, per Studio-Werkzeug hochgeladen (nicht Asphalt).
+	-- Quelle docs/ui-neubau/studs/material/*_v.png; jede Nummer steht in docs/ui-neubau/studs/ASSETS.md (Test 10).
+	StudsUi = table.freeze({
+		hud_knopf_eckig = "rbxassetid://137944429189709",
+		hud_knopf_rund_gruen = "rbxassetid://71421127207263",
+		hud_medaillon = "rbxassetid://88916565418983",
+		hud_pill_waehrung = "rbxassetid://79773029456043",
+		hud_pill_zeit = "rbxassetid://89722634388866",
+		hud_platte_breit = "rbxassetid://95323038862301",
+		leiste_01 = "rbxassetid://129346509472417",
+		leiste_02 = "rbxassetid://110028606681830",
+		leiste_03 = "rbxassetid://134548558011405",
+		leiste_04 = "rbxassetid://140443860320828",
+		leiste_09 = "rbxassetid://75522839336126",
+		leiste_10 = "rbxassetid://99551234579916",
+	}) :: { [string]: string },
 }
 
 return table.freeze(AsphaltPbrAssets)
