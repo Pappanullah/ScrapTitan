@@ -1,0 +1,146 @@
+{
+ "datei": "studs_symbole_fertigkeiten_a.png",
+ "bildgroesse": [
+  1152,
+  864
+ ],
+ "hintergrund_anteil_magenta_pct": 39.3,
+ "felder_gefunden": 12,
+ "felder_erwartet": 12,
+ "felder": [
+  {
+   "nr": 1,
+   "box": [
+    25,
+    27,
+    237,
+    235
+   ],
+   "mittelfarbe": "#935950",
+   "licht_oben_links_heller": true
+  },
+  {
+   "nr": 2,
+   "box": [
+    313,
+    27,
+    237,
+    235
+   ],
+   "mittelfarbe": "#738893",
+   "licht_oben_links_heller": true
+  },
+  {
+   "nr": 3,
+   "box": [
+    602,
+    27,
+    236,
+    235
+   ],
+   "mittelfarbe": "#65965D",
+   "licht_oben_links_heller": true
+  },
+  {
+   "nr": 4,
+   "box": [
+    890,
+    27,
+    236,
+    235
+   ],
+   "mittelfarbe": "#C59056",
+   "licht_oben_links_heller": true
+  },
+  {
+   "nr": 5,
+   "box": [
+    26,
+    315,
+    236,
+    234
+   ],
+   "mittelfarbe": "#C85446",
+   "licht_oben_links_heller": true
+  },
+  {
+   "nr": 6,
+   "box": [
+    315,
+    315,
+    234,
+    234
+   ],
+   "mittelfarbe": "#A85A8E",
+   "licht_oben_links_heller": true
+  },
+  {
+   "nr": 7,
+   "box": [
+    602,
+    315,
+    235,
+    234
+   ],
+   "mittelfarbe": "#8497A2",
+   "licht_oben_links_heller": true
+  },
+  {
+   "nr": 8,
+   "box": [
+    889,
+    315,
+    236,
+    235
+   ],
+   "mittelfarbe": "#B74E45",
+   "licht_oben_links_heller": true
+  },
+  {
+   "nr": 9,
+   "box": [
+    26,
+    603,
+    235,
+    235
+   ],
+   "mittelfarbe": "#629193",
+   "licht_oben_links_heller": true
+  },
+  {
+   "nr": 10,
+   "box": [
+    314,
+    603,
+    236,
+    234
+   ],
+   "mittelfarbe": "#6E9C64",
+   "licht_oben_links_heller": true
+  },
+  {
+   "nr": 11,
+   "box": [
+    602,
+    602,
+    236,
+    235
+   ],
+   "mittelfarbe": "#C98E4B",
+   "licht_oben_links_heller": true
+  },
+  {
+   "nr": 12,
+   "box": [
+    891,
+    602,
+    234,
+    235
+   ],
+   "mittelfarbe": "#936FA6",
+   "licht_oben_links_heller": true
+  }
+ ],
+ "breite_abw_pct": 1.3,
+ "hoehe_abw_pct": 0.4
+}

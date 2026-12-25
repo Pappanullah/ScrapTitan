@@ -1,0 +1,80 @@
+{
+ "datei": "studs_symbole_seltenheit_a.png",
+ "bildgroesse": [
+  1248,
+  832
+ ],
+ "hintergrund_anteil_magenta_pct": 59.7,
+ "felder_gefunden": 6,
+ "felder_erwartet": 6,
+ "felder": [
+  {
+   "nr": 1,
+   "box": [
+    48,
+    48,
+    320,
+    321
+   ],
+   "mittelfarbe": "#A8B5C7",
+   "licht_oben_links_heller": true
+  },
+  {
+   "nr": 2,
+   "box": [
+    458,
+    42,
+    332,
+    332
+   ],
+   "mittelfarbe": "#4E9CEB",
+   "licht_oben_links_heller": true
+  },
+  {
+   "nr": 3,
+   "box": [
+    896,
+    49,
+    287,
+    319
+   ],
+   "mittelfarbe": "#D223F9",
+   "licht_oben_links_heller": false
+  },
+  {
+   "nr": 4,
+   "box": [
+    48,
+    465,
+    320,
+    319
+   ],
+   "mittelfarbe": "#F2C044",
+   "licht_oben_links_heller": true
+  },
+  {
+   "nr": 5,
+   "box": [
+    455,
+    455,
+    338,
+    338
+   ],
+   "mittelfarbe": "#F14B68",
+   "licht_oben_links_heller": true
+  },
+  {
+   "nr": 6,
+   "box": [
+    896,
+    463,
+    288,
+    324
+   ],
+   "mittelfarbe": "#EF5BB3",
+   "licht_oben_links_heller": true
+  }
+ ],
+ "breite_abw_pct": 16.2,
+ "hoehe_abw_pct": 5.8
+}

@@ -39,3 +39,15 @@ Noch nicht im Spiel getestet (Beweis D, Pruefung kommt in Welle 1).
 | material/studs_knopf_01 bis 20_v.png | je ca. 250x147 (RGBA) | abgeleitet | fertig, nicht hochgeladen. Reihenfolge Zeile fuer Zeile: Zeilen Gruen, Violett, Gold, Rot, Stahl; Spalten normal, gedrueckt, gesperrt, erledigt (also 01 = Gruen normal, 02 = Gruen gedrueckt, 05 = Violett normal usw.) |
 | eingang/studs_plakette_grid_a.png | 1152x864 | Gemini | Rohbild, angenommen |
 | material/studs_plakette_01 bis 12_v.png | ca. 250x145, 250x135, 250x250 (RGBA) | abgeleitet | fertig, nicht hochgeladen (01-04 Zahlen-Pillen Gold/Gruen/Cyan/Violett, 05-08 Fahnen Kupfer/Messing/Rot/Stahl mit Loch transparent, 09-12 Zahnrad-Medaillons Kupfer/Messing/Stahl/Violett) |
+
+## Paket 04 (25.12.2026)
+| Datei | Groesse px | Herkunft | Status |
+|---|---|---|---|
+| eingang/studs_symbole_menue_a.png | 2816x1408 | Gemini | Rohbild, angenommen |
+| material/studs_sym_menue_01 bis 08_v.png | ca. 470x470 bis 590x560 (RGBA) | abgeleitet | fertig, nicht hochgeladen (01 Shop-Korb, 02 Rucksack-Werkzeugkasten, 03 Klemmbrett-Platte, 04 Metall-Karte mit Pin, 05 Zahnrad mit Schluessel, 06 Buch, 07 Geschenk, 08 Fahne) |
+| eingang/studs_symbole_waehrung_kampf_a.png | 2304x1728 | Gemini | Rohbild, angenommen |
+| material/studs_sym_wk_01 bis 12_v.png | ca. 270x430 bis 470x450 (RGBA) | abgeleitet | fertig, nicht hochgeladen (01 Schrottmuenze, 02 Messing-Zahnrad, 03 Kristall, 04 Premium-Ticket, 05 Saegeblatt, 06 Schild, 07 Herz, 08 Bombe, 09 Federspule mit Blitz, 10 Flamme, 11 Magnet, 12 Fadenkreuz) |
+| eingang/studs_symbole_fertigkeiten_a.png | 1152x864 | Gemini | Rohbild, angenommen |
+| material/studs_sym_skill_01 bis 12_v.png | je ca. 242x241 (RGBA) | abgeleitet | fertig, nicht hochgeladen (01 Faust Angriff, 02 Schild Abwehr, 03 Stiefel Tempo, 04 Kleeblatt Glueck, 05 Magnet Sammeln, 06 Fadenkreuz Kritisch, 07 Pfeil Reichweite, 08 Herz Leben, 09 Doppelzahnrad Ausdauer, 10 Spirale Regeneration, 11 Muenzstapel Einkommen, 12 Zwei Zahnraeder Fusion) |
+| eingang/studs_symbole_seltenheit_a.png | 1248x832 | Gemini | Rohbild, angenommen |
+| material/studs_sym_selten_01 bis 06_v.png | ca. 290x330 bis 345x345 (RGBA) | abgeleitet | fertig, nicht hochgeladen (01 Kreis gewoehnlich, 02 Raute selten, 03 Sechskant episch, 04 Zahnrad legendaer, 05 Saegeblatt mythisch, 06 Schluesselloch-Schild geheim) |

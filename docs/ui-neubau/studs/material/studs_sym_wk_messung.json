@@ -1,0 +1,146 @@
+{
+ "datei": "studs_symbole_waehrung_kampf_a.png",
+ "bildgroesse": [
+  2304,
+  1728
+ ],
+ "hintergrund_anteil_magenta_pct": 65.8,
+ "felder_gefunden": 12,
+ "felder_erwartet": 12,
+ "felder": [
+  {
+   "nr": 1,
+   "box": [
+    62,
+    77,
+    448,
+    424
+   ],
+   "mittelfarbe": "#D08141",
+   "licht_oben_links_heller": true
+  },
+  {
+   "nr": 2,
+   "box": [
+    651,
+    77,
+    426,
+    424
+   ],
+   "mittelfarbe": "#DCA558",
+   "licht_oben_links_heller": true
+  },
+  {
+   "nr": 3,
+   "box": [
+    1291,
+    60,
+    298,
+    447
+   ],
+   "mittelfarbe": "#4DDBF6",
+   "licht_oben_links_heller": true
+  },
+  {
+   "nr": 4,
+   "box": [
+    1783,
+    154,
+    465,
+    282
+   ],
+   "mittelfarbe": "#BD6BF3",
+   "licht_oben_links_heller": true
+  },
+  {
+   "nr": 5,
+   "box": [
+    69,
+    648,
+    438,
+    433
+   ],
+   "mittelfarbe": "#8C949A",
+   "licht_oben_links_heller": true
+  },
+  {
+   "nr": 6,
+   "box": [
+    673,
+    639,
+    382,
+    448
+   ],
+   "mittelfarbe": "#8393A1",
+   "licht_oben_links_heller": true
+  },
+  {
+   "nr": 7,
+   "box": [
+    1216,
+    672,
+    443,
+    383
+   ],
+   "mittelfarbe": "#D44C3E",
+   "licht_oben_links_heller": true
+  },
+  {
+   "nr": 8,
+   "box": [
+    1835,
+    653,
+    372,
+    426
+   ],
+   "mittelfarbe": "#868B97",
+   "licht_oben_links_heller": true
+  },
+  {
+   "nr": 9,
+   "box": [
+    155,
+    1224,
+    266,
+    433
+   ],
+   "mittelfarbe": "#3A92E6",
+   "licht_oben_links_heller": true
+  },
+  {
+   "nr": 10,
+   "box": [
+    673,
+    1224,
+    370,
+    433
+   ],
+   "mittelfarbe": "#E78938",
+   "licht_oben_links_heller": true
+  },
+  {
+   "nr": 11,
+   "box": [
+    1245,
+    1237,
+    390,
+    408
+   ],
+   "mittelfarbe": "#E21F6D",
+   "licht_oben_links_heller": true
+  },
+  {
+   "nr": 12,
+   "box": [
+    1798,
+    1210,
+    435,
+    447
+   ],
+   "mittelfarbe": "#DE1F57",
+   "licht_oben_links_heller": true
+  }
+ ],
+ "breite_abw_pct": 50.5,
+ "hoehe_abw_pct": 39.9
+}
