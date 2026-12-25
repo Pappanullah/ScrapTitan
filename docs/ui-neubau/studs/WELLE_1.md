@@ -41,3 +41,11 @@ Messung in Studio (Test-Kopie der Skripte, Play, iPhone 17 Pro quer, Beweis B/C)
 - Fuellung der Tasche-Leiste mit 60 Prozent von Hand gesetzt und gesehen (Bild); echter Spielstand mit Beute nicht getestet.
 
 Wichtig: Das Rojo-Plugin ist in diesem Studio nicht verbunden; die drei geaenderten Skripte und StudsUi wurden nur als Test-Kopie in die offene Place geschrieben (nicht gespeichert). Die Quelle ist das Repo.
+
+## Einbau Schritt 2 (25.12.2026): Titan-Leiste und Ziel-Pille
+- Titan-Leiste (MainHud, eine Zeile ueber StudsUi.titanBar, 0 neue Locals): Rahmen leiste_09, Fuellung leiste_10 rot, bei Kern offen leiste_04 cyan; die Fuellbilder sind auf die ganze Leiste gedehnt und im Kanal zugeschnitten (StudsUi.fitBar). Hoehe bleibt 38 px, darunter verschiebt sich nichts. Schrift im Kanal, Tier-Plakette im Kanal rechts.
+- Ziel-Pille unten (NextGoalPill, 330x48): leiste_03 als leere Leiste, leiste_02 grün als Fortschritt.
+- StudsUi laedt alle Bilder beim Start vor (ContentProvider:PreloadAsync); ohne das fehlte die Fuellung auf dem ersten Bild.
+- Gemessen/gesehen in Studio (Test-Kopie, Beweis B): PC und iPhone 17 Pro quer, Fuellung 55 Prozent zeigt sauber, Schrift 357 px in 424 px Feld, Foto docs/neubau-360/fotos/ui_welle1_titanleiste_nachher_handy.jpg.
+- Grenze: MainHud.luau ist fuer Studio-Skripte zu gross (ueber 200000 Zeichen); die echte Zeile ist nicht in Studio gelaufen (M-1036).
+- Noch ohne Platz: hud_knopf_rund_gruen, hud_medaillon, hud_platte_breit (sie gehoeren in Fenster und Skill-Leiste, spaetere Wellen), leiste_04 nur als Kern-offen-Fuellung, leiste_09 als Titan-Rahmen.

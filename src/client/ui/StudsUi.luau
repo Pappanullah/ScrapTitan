@@ -4,6 +4,7 @@
 -- Fehlt ein Bild oder ist FeatureFlags.UI_BILDER aus, geben alle Funktionen nil/false zurueck und der
 -- Aufrufer behaelt seine gezeichnete Version. Keine Tweens, keine Schleifen: Low-VFX-sicher.
 
+local ContentProvider = game:GetService("ContentProvider")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local Config = ReplicatedStorage:WaitForChild("Shared"):WaitForChild("config")
@@ -130,6 +131,117 @@ function StudsUi.skinBehind(target: GuiObject, key: string, height: number): Ima
 	return skin
 end
 
+-- Kanal der leeren Leisten in Bildpunkten: linker/rechter Rand x, Oberkante y0, Unterkante y1
+local CHANNEL: { [string]: { x: number, y0: number, y1: number } } = {
+	leiste_01 = { x = 47, y0 = 24, y1 = 61 },
+	leiste_03 = { x = 47, y0 = 24, y1 = 61 },
+	leiste_09 = { x = 47, y0 = 27, y1 = 92 },
+}
+
+-- Leiste mit zugeschnittener Fuellung: host (Frame oder Knopf ohne eigenen Text, feste Hoehe height) zeigt die
+-- leere Leiste; clip (bestehende Fuellung, Groesse = Anteil) sitzt in einem Kanal-Rahmen, und die Fuellbilder
+-- sind auf die ganze Leiste gedehnt, sodass nur das Innere des Kanals zu sehen ist. Gibt den Kanal zurueck.
+function StudsUi.fitBar(
+	host: GuiObject,
+	clip: GuiObject,
+	emptyKey: string,
+	fillKeys: { string },
+	pick: (Color3) -> string,
+	height: number
+): Frame?
+	local ch = CHANNEL[emptyKey]
+	local part = PARTS[emptyKey]
+	if not ch or not part or not StudsUi.has(emptyKey) then
+		return nil
+	end
+	for _, key in fillKeys do
+		if not StudsUi.has(key) then
+			return nil
+		end
+	end
+	if not StudsUi.skin(host, emptyKey, height) then
+		return nil
+	end
+	local s = height / part.h
+	local channel = Instance.new("Frame")
+	channel.Name = "StudsChannel"
+	channel.BackgroundTransparency = 1
+	channel.BorderSizePixel = 0
+	channel.Position = UDim2.fromOffset(ch.x * s, ch.y0 * s)
+	channel.Size = UDim2.new(1, -2 * ch.x * s, 0, (ch.y1 - ch.y0) * s)
+	channel.ZIndex = 1
+	channel.Parent = host
+	_clean(clip)
+	clip.ClipsDescendants = true
+	clip.Parent = channel
+	local images: { [string]: ImageLabel } = {}
+	for _, key in fillKeys do
+		local image = Instance.new("ImageLabel")
+		image.Name = "Fill_" .. key
+		image.ZIndex = 1
+		image.Visible = false
+		_paint(image, key, height)
+		image.Position = UDim2.fromOffset(-ch.x * s, -ch.y0 * s)
+		image.Parent = clip
+		images[key] = image
+	end
+	local function size(): ()
+		-- AbsoluteSize ist mit dem UIScale des Bildschirms vergroessert: Einheit aus der festen Hoehe zurueckrechnen
+		local unit = host.AbsoluteSize.Y / height
+		if unit <= 0 then
+			return
+		end
+		for _, image in images do
+			image.Size = UDim2.fromOffset(host.AbsoluteSize.X / unit, height)
+		end
+	end
+	local function show(): ()
+		local wanted = pick(clip.BackgroundColor3)
+		for key, image in images do
+			image.Visible = key == wanted
+		end
+	end
+	host:GetPropertyChangedSignal("AbsoluteSize"):Connect(size)
+	clip:GetPropertyChangedSignal("BackgroundColor3"):Connect(show)
+	size()
+	show()
+	return channel
+end
+
+-- Titan-Leiste oben Mitte: Bild leiste_09 als Rahmen, Fuellung rot (Kern offen: cyan), Schrift im Kanal.
+-- barBg (alter Kanal) wird versteckt, titanBarFill zieht in den neuen Kanal um. Gibt false zurueck, wenn ein Bild fehlt.
+function StudsUi.titanBar(
+	host: GuiObject,
+	label: TextLabel,
+	barBg: GuiObject,
+	clip: GuiObject,
+	badge: GuiObject?,
+	cyan: Color3
+): boolean
+	local height = host.Size.Y.Offset
+	local channel = StudsUi.fitBar(
+		host,
+		clip,
+		"leiste_09",
+		{ "leiste_10", "leiste_04" },
+		function(color: Color3): string
+			return if color == cyan then "leiste_04" else "leiste_10"
+		end,
+		height
+	)
+	if not channel then
+		return false
+	end
+	barBg.Visible = false
+	local middle = 0.5 * (CHANNEL.leiste_09.y0 + CHANNEL.leiste_09.y1) * height / PARTS.leiste_09.h
+	label.ZIndex = 5
+	label.Position = UDim2.fromOffset(8, math.floor(middle - label.Size.Y.Offset / 2))
+	if badge then
+		badge.Position = UDim2.new(1, -100, 0, math.floor(middle - badge.Size.Y.Offset / 2))
+	end
+	return true
+end
+
 export type Bar = { track: ImageLabel, images: { [string]: ImageLabel } }
 
 -- Leiste: frame = Kanal (leere Leiste), clip = bestehende Fuellung (Groesse = Anteil, schneidet das Bild ab).
@@ -182,6 +294,19 @@ function StudsUi.bar(
 	size()
 	show()
 	return { track = track, images = images }
+end
+
+-- Bilder vorladen, damit eine Fuellung nicht erst nach dem ersten Bild erscheint
+if FeatureFlags.UI_BILDER then
+	task.spawn(function()
+		local list: { string } = {}
+		for _, id in _ids do
+			table.insert(list, id)
+		end
+		pcall(function()
+			ContentProvider:PreloadAsync(list)
+		end)
+	end)
 end
 
 return StudsUi

@@ -11,6 +11,7 @@ local Remotes = require(Shared:WaitForChild("network"):WaitForChild("Remotes"))
 local UiTheme = require(script.Parent.Parent:WaitForChild("UiTheme"))
 
 local ShopIcons = require(script.Parent:WaitForChild("ShopIcons"))
+local StudsUi = require(script.Parent.Parent:WaitForChild("StudsUi"))
 local WindowKit = require(script.Parent:WaitForChild("WindowKit"))
 
 local NextGoalPill = {}
@@ -55,6 +56,10 @@ function NextGoalPill.init(screenGui: ScreenGui, openShop: () -> ()): ()
 	bar.ZIndex = 12
 	bar.Parent = pill
 	Instance.new("UICorner", bar).CornerRadius = UDim.new(0, 12)
+	-- Studs-Stil: Leiste mit Kanal statt Pille; ohne Bild bleibt die gezeichnete Pille
+	StudsUi.fitBar(pill, bar, "leiste_03", { "leiste_02" }, function(): string
+		return "leiste_02"
+	end, 48)
 
 	local label = Instance.new("TextLabel")
 	label.BackgroundTransparency = 1

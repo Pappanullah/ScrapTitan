@@ -2945,6 +2945,14 @@ function MainHud.init(
 	titanBarFill.BackgroundColor3 = UiTheme.COLORS.OCHRE
 	titanBarFill.Parent = barBg
 	Instance.new("UICorner", titanBarFill).CornerRadius = UDim.new(0, 4)
+	require(script.Parent:WaitForChild("StudsUi")).titanBar(
+		titanFrame,
+		titanLabel,
+		barBg,
+		titanBarFill,
+		tierBadge,
+		UiTheme.COLORS.CYAN
+	) -- Studs-Stil: 0 neue Locals
 
 	-- 1b. Twin Destructible Shoulder Cannon Sub-Bars (Y = 48..68)
 	local cannonSubBarRow = Instance.new("Frame")
