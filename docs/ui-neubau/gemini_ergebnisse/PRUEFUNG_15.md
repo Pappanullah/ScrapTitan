@@ -19,7 +19,7 @@ Hinweis: Die Datei lag schon im Ordner, bevor Du "Paket 15 ist da" gesagt hast.
 4. Banner als Bild ist gebogen und mit Schwalbenschwanz-Enden: nicht dehnbar (9-Slice nicht moeglich). Fuer Titel mit unterschiedlicher Textlaenge im Nachbau aus Mittelstueck plus zwei festen Enden bauen.
 5. Hinweisleiste: farbiger Keil und Ring sind die einzigen Farbtraeger, die Leiste selbst ist fast gleich dunkel (#1B2650). Auf dem dunklen HUD (#161C3E) kaum Abstand; Info-Blau und Erfolg-Gruen unterscheiden sich im Ring gut, im Keil nur gering.
 6. Sprechblase: Navy auf Navy, die Kontur ist kaum von der Flaeche zu trennen. Auf dem dunklen Fensterkoerper (#1B274F) kein Abstand. Im Nachbau heller (#2A3868) oder mit hellem Innenrand.
-7. Kein Platz fuer Schriftgroesse: Textzone der Hinweisleiste misst 142 px hoch bei 551 px Breite, also ca. 26 px Hoehe bei 100 px Breite im Spiel nicht moeglich; Hinweisleiste muss in Roblox mindestens 56 px hoch sein.
+7. Hinweisleiste ist zu niedrig fuer Schrift: Die Textzone hat ca. 55 Prozent der Leistenhoehe. Bei 36 px Leistenhoehe im Spiel bleiben ca. 20 px, fuer 14-px-Schrift knapp. Im Nachbau Leiste mindestens 48 px hoch (Schrift 14 bis 16 px).
 
 ## Urteil
 Punkte, Hinweisleisten und Sprechblase sind brauchbare Vorlagen. NEU-Band und Banner muessen im Nachbau neu gebaut werden, die Eckmarken uebernehme ich nur als Formen. Empfehlung: freigeben, NEU-Band und Banner selbst bauen.
