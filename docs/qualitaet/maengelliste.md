@@ -1029,3 +1029,4 @@ Beweisstufen A–E siehe Skill. Nummern werden nie neu vergeben.
 | M-1026 | Pruefer ELTERNTEIL | LIZENZEN.md | Gemini-Nutzungsbedingungen nicht geprueft -> **Zeile in docs/ui-neubau/LIZENZEN.md mit Datum und Quelle** | S | offen | D |
 | M-1027 | Pruefer KIND | Taeglich Handy | Wort Fertig (14 px) ist breiter als der Slot (56 px) und ragt in die Luecke -> **Wort kuerzen oder Slot 60 px** | K | offen | B, Bild Runde 3 |
 | M-1028 | Pruefer KUENSTLER | Haupt-HUD Handy | Karten- und Optionen-Platte hingen mitten im Bild vor dem Titan -> **in die linke Menuespalte (5 Platten, Abstand 12)** | M | behoben | B, Bild Runde 3 |
+| M-1029 | Pruefer SPIELDESIGNER | Blinde Jury | Juror trennt uns von allen Referenzen ueber Farbwelt (dunkel gegen hell), Formfamilie nicht genannt -> **Nachtest nur mit Bausteinen (Rahmen, Knoepfe, Plaketten) in gleicher Helligkeit; erst dann Urteil verwandt ja/nein** | M | offen | B, ein Juror, siehe PRUEFUNG_RUNDE1.md |

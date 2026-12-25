@@ -56,7 +56,38 @@ UiTheme.COLORS = table.freeze({
 	RARITY_SECRET = Color3.fromRGB(255, 92, 200),
 	METAL_COPPER = Color3.fromRGB(217, 131, 58),
 	METAL_BRASS = Color3.fromRGB(227, 176, 75),
+	-- Studs-Stil (docs/ui-neubau/studs/TOKENS_ENTWURF.md, EIGENER_STIL.md Abschnitt 5), Welle 1 am 25.12.2026
+	DONE = Color3.fromRGB(140, 151, 176),
+	LOCKED = Color3.fromRGB(90, 95, 112),
+	STEEL = Color3.fromRGB(138, 150, 174),
+	STEEL_BLUE = Color3.fromRGB(75, 123, 200),
+	INK = Color3.fromRGB(20, 16, 12),
+	WINDOW_INNER = Color3.fromRGB(31, 37, 59),
+	RARITY_RARE = Color3.fromRGB(77, 163, 255),
+	RARITY_EPIC = Color3.fromRGB(188, 104, 255),
+	RARITY_LEGENDARY = Color3.fromRGB(255, 210, 63),
+	RARITY_MYTHIC = Color3.fromRGB(255, 77, 109),
 })
+
+-- Seltenheit = Farbe + Form + Wort (nie nur Farbe): Formnamen fuer die gezeichneten Marker
+UiTheme.RARITY_SHAPES = table.freeze({
+	COMMON = "circle",
+	RARE = "diamond",
+	EPIC = "hexagon",
+	LEGENDARY = "gear8",
+	MYTHIC = "sawblade12",
+	SECRET = "keyhole_shield",
+})
+
+-- Studs-Stil: Fasen, Konturen, Schatten, Glanz, Raster (alle Werte in px bzw. Anteil)
+UiTheme.EDGE = table.freeze({ WINDOW = 8, BUTTON = 6, BADGE = 4 })
+UiTheme.OUTLINE_PX = table.freeze({ NORMAL = 3, BIG = 4 })
+UiTheme.SHADOW = table.freeze({ OFFSET = 4, PRESSED = 1, TRANSPARENCY = 0.45 })
+UiTheme.GLOSS = table.freeze({ HEIGHT = 0.22, TRANSPARENCY = 0.62 })
+UiTheme.GRID = 8
+UiTheme.GAP_MIN = 12
+UiTheme.TAP_MIN = 44
+UiTheme.FONT_STEPS = table.freeze({ 14, 16, 18, 22, 28, 36 })
 
 UiTheme.RADII = table.freeze({
 	SM = UDim.new(0, 8),

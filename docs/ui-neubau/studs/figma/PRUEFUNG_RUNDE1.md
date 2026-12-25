@@ -107,3 +107,10 @@ Neu gefunden: M-1027 (K), M-1028 (M, behoben). Das sind 2 neue Maengel, nicht 10
 Offen Stufe M oder hoeher: M-1021 (Ausdauer-Symbol), M-1023 bis M-1026 (Einbauregeln und Lizenz, gehoeren in Studio-Welle 1 und LIZENZEN.md).
 Abbruchkriterium (keine neue Runde mit Stufe M oder hoeher): Runde 2 fand 1 Mangel Stufe M, daher noch eine Runde, sobald Ersatzsymbol Ausdauer da ist.
 Blinde Jury, Familienaehnlichkeit und Abstand zu den Referenzen: noch nicht gelaufen (offen).
+
+## Blinde Jury (25.12.2026)
+Aufbau: 10 Bilder mit zufaelligen Buchstaben ohne Herkunft: 4 eigene Figma-Bildschirme (Shop, Pass, Haupt-HUD, Kampf Handy), 3 Bilder aus Referenzpaket 001 und 007, 3 fremde Referenzbilder (Pakete 002, 005, 009). Zwei Juroren (Subagenten) bekamen nur die Bilder. Schluessel lag ausserhalb des Ordners.
+- **Juror 1 (Zuordnung passt zum Schluessel):** bildet zwei Gruppen: eigene vier Bilder (dunkel, Schrottplatz, Metallrahmen, Nieten, gezeichnete Symbole) gegen alle sechs Referenzbilder (hell, bunt, Kacheln). Gleiche-Spielszene-Paare nur innerhalb der eigenen Bilder (Kampf/HUD, HUD/Shop), kein Paar zwischen eigenem und Referenzbild. **Nicht verwechselbar: bestanden.**
+- **Juror 2:** seine Buchstabenbeschreibungen passen nicht zum Schluessel (er nennt einen Season Pass und ein Rostkoloss-Bild unter falschen Buchstaben). Ergebnis nicht verwertbar, nicht gezaehlt.
+- **Erkennbar verwandt: nicht bestaetigt.** Juror 1 trennt uns von den Referenzen vor allem ueber Farbwelt und Thema (dunkel gegen hell); eine gemeinsame Formfamilie (Fasen, Nieten, Kontur) nannte er nicht. Das ist ein Mangel am Test und moeglicherweise am Stil: siehe M-1029.
+Beweisstufe: B/C (ein verwertbares Urteil, kleine Stichprobe).
