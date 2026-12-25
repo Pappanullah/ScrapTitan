@@ -18,3 +18,5 @@ Hinweis: Die Datei lag schon im Ordner, bevor Du "Paket 10 ist da" gesagt hast.
 
 ## Urteil
 Beste Struktur bisher: sechs klar getrennte Stufen mit Formmarken. Als Vorlage fuer die Seltenheitskarten brauchbar. Nachbau-Auftraege: Schacht und Titelplatte immer Navy #101830 bis #1B2650, Kontur Navy in Lock-Dicke, Marke klein und ganz auf der Karte, Mythisch eher Magenta-Rosa (#FF5C7A) statt Rot, Legendaer mit Navy-Kontur und Kupferlinie innen. Empfehlung: freigeben als Vorlage.
+
+Freigabe: Paket 10 vom Nutzer am 25.12.2026 freigegeben (als Vorlage). Nachbau-Auftraege: Schacht und Titelplatte immer Navy, Kontur Navy in Lock-Dicke, Eckmarke klein (ca. 18 Prozent) und ganz auf der Karte, Mythisch in #FF5C7A, Legendaer mit Navy-Kontur.
