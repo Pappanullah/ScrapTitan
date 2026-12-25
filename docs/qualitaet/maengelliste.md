@@ -1054,3 +1054,9 @@ Beweisstufen A–E siehe Skill. Nummern werden nie neu vergeben.
 | M-1051 | Pruefer NEULING | Shop Karte | Graue Stufen- und Einheit-Texte auf dunkler Karte, Kontrast nicht gemessen -> **Kontrast messen, >= 4,5:1** | M | offen | E |
 | M-1052 | Pruefer LEISTUNGSMESSER | Shop PC | PC-Bildrate fuer das Shop-Fenster nicht gemessen (nur Handy-Simulator 87) -> **PC messen** | L | offen | B, Handy |
 | M-1053 | Pruefer HACKER | Studio-Test | Shop-Code lief nur als nicht gespeicherte Test-Kopie in Studio (Rojo nicht verbunden, M-1030) -> **nach Rojo-Verbindung mit Repo-Stand gegenpruefen** | M | offen | B |
+| M-1054 | Pruefer KIND | Werkstatt Slots | slot_01 (gewoehnlich/leer) ist nicht hochgeladen, deshalb zeigen Stufe 0 und 1 (Stand jedes neuen Spielers) weiter den alten Slot -> **slot_01 nach Freigabe hochladen** | H | offen | B, Bild PC |
+| M-1055 | Pruefer UI-GESTALTER | Werkstatt Symbole | Helm und Weste haben kein Studs-Symbol und bleiben im alten Stil neben den eigenen Bildern -> **Gemini-Paket fuer Helm und Weste, Materialsymbole Sand, Moor, Boss** | M | offen | B, Bild PC |
+| M-1056 | Pruefer UI-GESTALTER | Werkstatt Zeilen | Zeilen sind weiter dunkle Kaesten; zeile_01 bis 03 liegen fertig, aber nicht hochgeladen -> **nach Freigabe hochladen und einbauen** | M | offen | B |
+| M-1057 | Pruefer NOERGLER | StudsUi.skin | Haut-ZIndex haengt vom ZIndexBehavior ab; weitere Fenster mit Global-Modus koennten andere Reihenfolge haben -> **jedes neue Fenster einmal im Spiel pruefen** | M | offen | C |
+| M-1058 | Pruefer NEULING | Werkstatt Preis-Knopf | Rote Zahl auf dunkler Platte (Zustand nicht bezahlbar), Kontrast nicht gemessen -> **messen, >= 4,5:1** | M | offen | E |
+| M-1059 | Pruefer HACKER | Studio-Test | Werkstatt-Code lief nur als nicht gespeicherte Test-Kopie, in der Studio-Kopie ist slot_01 mit der Kennung von slot_02 belegt (nur Test) -> **vor Rojo-Verbindung Studio-Kopie nicht speichern** | M | offen | B |

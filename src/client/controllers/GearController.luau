@@ -12,6 +12,7 @@ local ui = script.Parent.Parent:WaitForChild("ui")
 local UiTheme = require(ui:WaitForChild("UiTheme"))
 local UiKit = require(ui:WaitForChild("UiKit"))
 local WindowKit = require(ui:WaitForChild("hud"):WaitForChild("WindowKit"))
+local StudsUi = require(ui:WaitForChild("StudsUi"))
 
 local GearController = {}
 
@@ -25,6 +26,14 @@ local PIECE_ICON: { [string]: string } = {
 	helmet = "Helm",
 	armor = "Weste",
 	charm = "Magnet",
+}
+
+-- Studs-Stil (Welle 3): eigene Symbole, wo es eines gibt; Helm und Weste bleiben beim alten Bild
+local STUDS_PIECE: { [string]: string } = {
+	blade = "sym_wk_05",
+	pack = "sym_menue_02",
+	boots = "sym_skill_03",
+	charm = "sym_skill_05",
 }
 
 -- Bild je Material: dieselben Symbole in der Vorratsleiste und in den Kosten
@@ -122,6 +131,19 @@ local function _setSlot(row: Frame, pieceId: string, level: number, size: number
 	if old then
 		old:Destroy()
 	end
+	local studsHolder, studsInner = StudsUi.slot(row, level, size)
+	if studsHolder and studsInner then
+		studsHolder.Name = "SlotHolder"
+		studsHolder.Position = UDim2.new(0, 6, 0.5, -size / 2)
+		local studsKey = STUDS_PIECE[pieceId]
+		if not (studsKey and StudsUi.icon(studsInner, studsKey)) then
+			local fallback =
+				UiKit.icon(studsInner, PIECE_ICON[pieceId] or "Hammer", "CutterPower", size * 0.66)
+			fallback.AnchorPoint = Vector2.new(0.5, 0.5)
+			fallback.Position = UDim2.fromScale(0.5, 0.5)
+		end
+		return
+	end
 	local slot = UiKit.slot(row, if level > 0 then GearConfig.RARITY[level] else "Leer")
 	slot.Name = "SlotHolder"
 	slot.Size = UDim2.fromOffset(size, size)
@@ -144,6 +166,15 @@ function GearController.init(): ()
 		"WERKSTATT",
 		COLORS.ACCENT_AMBER,
 		UDim2.fromOffset(UiTheme.phoneSize(860, 580), UiTheme.phoneSize(540, 340))
+	)
+	-- Studs-Stil (Welle 3): Rahmen, X-Knopf, Slots und gruene Knoepfe aus den eigenen Bildern; fehlt eins, bleibt der alte Look
+	local studsWindow = StudsUi.skinWindow(
+		shell.root,
+		shell.header,
+		shell.title,
+		shell.closeBtn,
+		shell.body,
+		COLORS.INK
 	)
 	local body = shell.body
 	local stockH = UiTheme.phoneSize(46, 40)
@@ -226,7 +257,14 @@ function GearController.init(): ()
 
 	local rowH = UiTheme.phoneSize(70, 62)
 	local rows: {
-		[string]: { title: TextLabel, detail: TextLabel, button: TextButton, cost: CostParts },
+		[string]: {
+			title: TextLabel,
+			detail: TextLabel,
+			button: TextButton,
+			cost: CostParts,
+			priceSkin: ImageLabel?,
+			maxLabel: TextLabel?,
+		},
 	} =
 		{}
 	for index, piece in GearConfig.PIECES do
@@ -260,7 +298,39 @@ function GearController.init(): ()
 			Remotes.get("GearAction"):FireServer("upgrade", piece.id)
 		end)
 		local cost = _buildCost(button, piece.material)
-		rows[piece.id] = { title = title, detail = detail, button = button, cost = cost }
+		local priceSkin: ImageLabel? = nil
+		local maxLabel: TextLabel? = nil
+		if studsWindow then
+			priceSkin = StudsUi.skinPrice(button, COLORS.INK, rowH - 8)
+			if priceSkin then
+				for _, label in cost.holder:GetDescendants() do
+					if label:IsA("TextLabel") then
+						label.TextStrokeTransparency = 1
+					end
+				end
+				-- der Knopf-Text laege unter dem Bild: "Voll ausgebaut" steht als eigenes Textfeld darueber
+				local done = Instance.new("TextLabel")
+				done.Name = "Done"
+				done.BackgroundTransparency = 1
+				done.Size = UDim2.fromScale(1, 1)
+				done.Font = Enum.Font.FredokaOne
+				done.Text = "Voll ausgebaut"
+				done.TextSize = UiTheme.phoneSize(18, 15)
+				done.TextColor3 = COLORS.TEXT_MAIN
+				done.Visible = false
+				done.ZIndex = 41
+				done.Parent = button
+				maxLabel = done
+			end
+		end
+		rows[piece.id] = {
+			priceSkin = priceSkin,
+			maxLabel = maxLabel,
+			title = title,
+			detail = detail,
+			button = button,
+			cost = cost,
+		}
 	end
 
 	Remotes.get("GearState").OnClientEvent:Connect(function(payload: any)
@@ -316,16 +386,23 @@ function GearController.init(): ()
 				row.button.Text = ""
 				cost.holder.Visible = true
 				cost.price.Text = "$" .. WindowKit.money(entry.cash)
-				cost.price.TextColor3 = if cashOk then COLORS.TEXT_MAIN else COLORS.ACCENT_DANGER
-				cost.gearCount.Text = tostring(entry.gear)
-				cost.gearCount.TextColor3 = if gearOk
-					then COLORS.TEXT_MAIN
-					else COLORS.ACCENT_DANGER
-				cost.materialCount.Text = tostring(entry.amount)
-				cost.materialCount.TextColor3 = if materialOk
-					then COLORS.TEXT_MAIN
-					else COLORS.ACCENT_DANGER
 				local enough = cashOk and gearOk and materialOk
+				-- auf der gruenen Studs-Platte dunkle Schrift, sonst helle
+				local okColor = COLORS.TEXT_MAIN
+				if row.priceSkin then
+					row.priceSkin.ImageColor3 = if enough
+						then Color3.new(1, 1, 1)
+						else Color3.fromRGB(58, 62, 80)
+					okColor = if enough then COLORS.INK else COLORS.TEXT_MAIN
+				end
+				if row.maxLabel then
+					row.maxLabel.Visible = false
+				end
+				cost.price.TextColor3 = if cashOk then okColor else COLORS.ACCENT_DANGER
+				cost.gearCount.Text = tostring(entry.gear)
+				cost.gearCount.TextColor3 = if gearOk then okColor else COLORS.ACCENT_DANGER
+				cost.materialCount.Text = tostring(entry.amount)
+				cost.materialCount.TextColor3 = if materialOk then okColor else COLORS.ACCENT_DANGER
 				-- nicht bezahlbar: grauer, flacher Knopf; die rote Zahl zeigt, was fehlt
 				row.button.BackgroundColor3 = if enough
 					then COLORS.ACCENT_SUCCESS
@@ -334,7 +411,12 @@ function GearController.init(): ()
 			else
 				row.detail.Text = effect(level)
 				cost.holder.Visible = false
-				row.button.Text = "Voll ausgebaut"
+				if row.priceSkin and row.maxLabel then
+					row.priceSkin.ImageColor3 = Color3.fromRGB(58, 62, 80)
+					row.maxLabel.Visible = true
+				else
+					row.button.Text = "Voll ausgebaut"
+				end
 				row.button.BackgroundColor3 = COLORS.BG_ELEVATED
 				row.button.TextColor3 = COLORS.TEXT_MAIN
 			end

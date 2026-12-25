@@ -49,6 +49,9 @@ local PARTS: { [string]: { w: number, h: number, l: number?, t: number?, r: numb
 		slot_03 = { w = 347, h = 331 },
 		slot_04 = { w = 349, h = 339 },
 		slot_05 = { w = 348, h = 338 },
+		-- noch nicht hochgeladen (Kennung fehlt, deshalb has() = false): gewoehnlich und Geheim
+		slot_01 = { w = 341, h = 333 },
+		slot_06 = { w = 342, h = 340 },
 		-- Shop (Welle 2): Fenster mit Titelband oben (Einsatzflaeche x 36 bis 489, y 58 bis 344), Karte nur strecken
 		fenster_01 = { w = 524, h = 380, l = 36, t = 58, r = 34, b = 35 },
 		xknopf_01 = { w = 433, h = 432 },
@@ -102,6 +105,16 @@ local function _clean(frame: GuiObject): ()
 	end
 end
 
+-- ZIndex der Haut: im Sibling-Modus 0 (Kinder ab 1 liegen darueber); im Global-Modus (z. B. GearGui) gilt die
+-- Zahl bildschirmweit, dort bekommt die Haut den ZIndex der Flaeche selbst (Kind liegt ueber dem Elternteil)
+local function _skinZ(frame: GuiObject): number
+	local gui = frame:FindFirstAncestorOfClass("ScreenGui")
+	if gui and gui.ZIndexBehavior == Enum.ZIndexBehavior.Global then
+		return frame.ZIndex
+	end
+	return 0
+end
+
 -- Haut hinter den Inhalt einer bestehenden Flaeche; height = Zielhoehe in Pixeln
 function StudsUi.skin(frame: GuiObject, key: string, height: number): ImageLabel?
 	if not StudsUi.has(key) then
@@ -110,7 +123,7 @@ function StudsUi.skin(frame: GuiObject, key: string, height: number): ImageLabel
 	local skin = Instance.new("ImageLabel")
 	skin.Name = "StudsSkin"
 	skin.Size = UDim2.fromScale(1, 1)
-	skin.ZIndex = 0 -- Kinder (ZIndex ab 1) liegen darueber
+	skin.ZIndex = _skinZ(frame) -- Kinder liegen darueber
 	if not _paint(skin, key, height) then
 		skin:Destroy()
 		return nil
@@ -262,6 +275,39 @@ function StudsUi.skinWindow(
 	return true
 end
 
+-- Seltenheits-Slot (Stufe 1 gewoehnlich bis 5 mythisch, Stufe 0 = leer: der graue Rahmen, abgedunkelt): quadratischer Halter mit Rahmenbild und einem Innenfeld
+-- fuer das Symbol (Rahmen ca. 13 Prozent). Gibt Halter und Innenfeld zurueck; nil, wenn fuer die Stufe kein Bild da ist.
+function StudsUi.slot(parent: GuiObject, level: number, size: number): (Frame?, Frame?)
+	local key = string.format("slot_%02d", math.max(level, 1))
+	if not StudsUi.has(key) then
+		return nil, nil
+	end
+	local holder = Instance.new("Frame")
+	holder.Name = "StudsSlot"
+	holder.BackgroundTransparency = 1
+	holder.BorderSizePixel = 0
+	holder.Size = UDim2.fromOffset(size, size)
+	holder.ZIndex = 35
+	holder.Parent = parent
+	local skin = StudsUi.skin(holder, key, size)
+	if not skin then
+		holder:Destroy()
+		return nil, nil
+	end
+	if level <= 0 then
+		skin.ImageColor3 = Color3.fromRGB(95, 100, 118)
+	end
+	local inner = Instance.new("Frame")
+	inner.Name = "Inner"
+	inner.BackgroundTransparency = 1
+	inner.BorderSizePixel = 0
+	inner.Position = UDim2.fromScale(0.17, 0.17)
+	inner.Size = UDim2.fromScale(0.66, 0.66)
+	inner.ZIndex = 36
+	inner.Parent = holder
+	return holder, inner
+end
+
 -- Reiter: aktiv = orange Platte mit dunkler Schrift, ruhend = braune Platte mit heller Schrift.
 -- Gibt eine Funktion zurueck, die den Zustand setzt; nil, wenn ein Bild fehlt.
 function StudsUi.skinTab(button: TextButton, ink: Color3, light: Color3): ((active: boolean) -> ())?
@@ -281,9 +327,9 @@ function StudsUi.skinTab(button: TextButton, ink: Color3, light: Color3): ((acti
 end
 
 -- Preis-Knopf: gruene Platte als Haut; die Schrift bekommt die dunkle Farbe. Gibt die Haut zurueck (Faerbung je Zustand).
-function StudsUi.skinPrice(button: TextButton, ink: Color3): ImageLabel?
+function StudsUi.skinPrice(button: TextButton, ink: Color3, height: number?): ImageLabel?
 	StudsUi.strip(button)
-	local skin = StudsUi.skin(button, "knopf_01", 44)
+	local skin = StudsUi.skin(button, "knopf_01", height or 44)
 	if not skin then
 		return nil
 	end
