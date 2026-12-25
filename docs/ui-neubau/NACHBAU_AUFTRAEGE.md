@@ -51,3 +51,10 @@ Quelle: docs/ui-neubau/gemini_ergebnisse/PRUEFUNG_01.md bis PRUEFUNG_20.md. Alle
 3. Figma: Handy-HUD, Shop Handy, Shop PC, Fund im richtigen Verhaeltnis.
 4. Bilder an den Nutzer (Vorher/Nachher); erst nach seinem "schoen" Tokens nach src/client/ui/UiTheme.luau und Umsetzung Fenster fuer Fenster (HUD, Shop, Mehr, Aufgaben, Karte, Werkstatt, Talente, Sammlung, Stil, Geschenk, Einstellungen, Drohnen, Pass, Popups/Banner, Rest).
 5. Pruefer-Rollen und Maengelliste (mindestens 10 neue Maengel je Paket), Daumen-Test, DE+EN-Texte.
+
+## Stand Nachbau in Figma (Datei "Scrap Titan UI Kit", Seite "Bausteine v2")
+- 25.12.2026: Knopf v2 (Komponentensatz 15:99): 6 Farben (Gruen, Orange, Cyan, Rot, Lila, Stahl) x 3 Zustaende (Normal, Gedrueckt, Gesperrt) = 18 Varianten, Hoehe 56 px, Breite dehnbar, Beschriftung als Textfeld-Eigenschaft, Kontur Navy 3 px, Farben und Kontur an Variablen gebunden (17 neue Variablen in "Farben": knopf/rot-oben usw., boden/*).
+- Reiter v2 (16:9): Aktiv (orange, 56 px, Leuchten, mit Tablett verbunden) und Inaktiv (Navy, 48 px).
+- Vorschau-Rahmen 16:10 mit Tablett, Reitern und Knoepfen.
+- Die alten Bausteine (Seite "Komponenten") sind unveraendert; sie werden erst ersetzt, wenn der Nutzer die Bilder bestaetigt hat.
+- Offen aus Abschnitt C: Schalter, Regler, Haekchen-Kasten, Schliessen-Knopf.
