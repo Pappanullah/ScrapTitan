@@ -1,0 +1,66 @@
+{
+ "datei": "studs_rahmen_fenster_a.png",
+ "bildgroesse": [
+  1152,
+  864
+ ],
+ "hintergrund_anteil_magenta_pct": 62.9,
+ "felder_gefunden": 4,
+ "felder_erwartet": 4,
+ "felder": [
+  {
+   "nr": 1,
+   "box": [
+    32,
+    32,
+    512,
+    368
+   ],
+   "mittelfarbe": "#1F253B",
+   "licht_oben_links_heller": false,
+   "soll": "#8A96AE",
+   "abw_max_kanal": 115
+  },
+  {
+   "nr": 2,
+   "box": [
+    742,
+    95,
+    244,
+    243
+   ],
+   "mittelfarbe": "#1F243B",
+   "licht_oben_links_heller": false,
+   "soll": "#8A96AE",
+   "abw_max_kanal": 115
+  },
+  {
+   "nr": 3,
+   "box": [
+    178,
+    465,
+    219,
+    366
+   ],
+   "mittelfarbe": "#1F253B",
+   "licht_oben_links_heller": true,
+   "soll": "#8A96AE",
+   "abw_max_kanal": 115
+  },
+  {
+   "nr": 4,
+   "box": [
+    742,
+    550,
+    243,
+    195
+   ],
+   "mittelfarbe": "#1F253B",
+   "licht_oben_links_heller": true,
+   "soll": "#8A96AE",
+   "abw_max_kanal": 115
+  }
+ ],
+ "breite_abw_pct": 96.2,
+ "hoehe_abw_pct": 59.0
+}

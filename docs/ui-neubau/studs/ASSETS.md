@@ -14,3 +14,20 @@ Upload-Status fuer alle: **nicht hochgeladen** (Bild-IDs bleiben Platzhalter bis
 
 Feld-Zuordnung: 01 Stahl, 02 Kupfer, 03 Messing, 04 Rautenblech dunkel, 05 Lochblech, 06 Zahnradband, 07 Rost, 08 Nietnaht, 09 Stahl gebuerstet.
 Fehlende Toene: noch nicht geprueft (kommt mit Welle 1).
+
+## Paket 02 (25.12.2026)
+| Datei | Groesse px | Herkunft | Status |
+|---|---|---|---|
+| eingang/studs_rahmen_baender_a.png | 864x1152 | Gemini | Rohbild, angenommen |
+| material/studs_band_01 bis 08_v.png | je ca. 796x131 (RGBA, Kerbe links transparent) | abgeleitet | fertig, nicht hochgeladen (01 Kupfer, 02 Cyan, 03 Stahlblau, 04 Messing, 05 Rot, 06 Violett, 07 Gruen, 08 Stahl) |
+| eingang/studs_rahmen_fenster_a.png | 1152x864 | Gemini | Rohbild, angenommen mit Nachbesserung |
+| material/studs_fenster_01 bis 04_v.png | 524x380, 256x255, 231x378, 255x207 | abgeleitet | fertig, nicht hochgeladen (01 Hauptfenster mit Band, 02 Pop-up mit Band, 03 Seitenpanel, 04 Kartenrahmen) |
+| eingang/studs_rahmen_x_knopf_a.png | 1728x576 | Gemini | Rohbild, angenommen |
+| material/studs_xknopf_01 bis 03_v.png | je ca. 433x430 | abgeleitet | fertig, nicht hochgeladen (01 normal, 02 gedrueckt, 03 gesperrt) |
+
+9-Slice (SliceCenter in Pixeln der _v-Datei, Kontur-Rand 6 px eingerechnet; Rahmendicke gemessen 26 px absolut, unabhaengig von der Fenstergroesse):
+- studs_fenster_01_v (524x380, Band oben 45 px): Rect(32, 51, 492, 348)
+- studs_fenster_02_v (256x255, Band oben 45 px): Rect(32, 51, 224, 228)
+- studs_fenster_03_v (231x378): Rect(32, 28, 199, 350)
+- studs_fenster_04_v (255x207): Rect(32, 29, 223, 179)
+Noch nicht im Spiel getestet (Beweis D, Pruefung kommt in Welle 1).

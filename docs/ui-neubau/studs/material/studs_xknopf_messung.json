@@ -1,0 +1,53 @@
+{
+ "datei": "studs_rahmen_x_knopf_a.png",
+ "bildgroesse": [
+  1728,
+  576
+ ],
+ "hintergrund_anteil_magenta_pct": 48.4,
+ "felder_gefunden": 3,
+ "felder_erwartet": 3,
+ "felder": [
+  {
+   "nr": 1,
+   "box": [
+    79,
+    78,
+    421,
+    420
+   ],
+   "mittelfarbe": "#FF5D56",
+   "licht_oben_links_heller": true,
+   "soll": "#FF483E",
+   "abw_max_kanal": 24
+  },
+  {
+   "nr": 2,
+   "box": [
+    654,
+    84,
+    421,
+    412
+   ],
+   "mittelfarbe": "#D4332D",
+   "licht_oben_links_heller": false,
+   "soll": "#D8352C",
+   "abw_max_kanal": 4
+  },
+  {
+   "nr": 3,
+   "box": [
+    1228,
+    77,
+    421,
+    421
+   ],
+   "mittelfarbe": "#8D7272",
+   "licht_oben_links_heller": true,
+   "soll": "#6B5A5A",
+   "abw_max_kanal": 34
+  }
+ ],
+ "breite_abw_pct": 0.0,
+ "hoehe_abw_pct": 2.2
+}

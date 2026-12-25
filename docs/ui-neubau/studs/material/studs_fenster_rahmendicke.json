@@ -1,0 +1,46 @@
+{
+ "1": {
+  "groesse": [
+   512,
+   368
+  ],
+  "links": 1,
+  "rechts": 1,
+  "oben": 1,
+  "unten": 1,
+  "seitenverh": 1.39
+ },
+ "2": {
+  "groesse": [
+   244,
+   243
+  ],
+  "links": 1,
+  "rechts": 1,
+  "oben": 13,
+  "unten": 2,
+  "seitenverh": 1.0
+ },
+ "3": {
+  "groesse": [
+   219,
+   366
+  ],
+  "links": 26,
+  "rechts": 25,
+  "oben": 26,
+  "unten": 26,
+  "seitenverh": 0.6
+ },
+ "4": {
+  "groesse": [
+   243,
+   195
+  ],
+  "links": 26,
+  "rechts": 26,
+  "oben": 27,
+  "unten": 26,
+  "seitenverh": 1.25
+ }
+}

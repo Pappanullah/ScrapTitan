@@ -1,0 +1,118 @@
+{
+ "datei": "studs_rahmen_baender_a.png",
+ "bildgroesse": [
+  864,
+  1152
+ ],
+ "hintergrund_anteil_magenta_pct": 27.2,
+ "felder_gefunden": 8,
+ "felder_erwartet": 8,
+ "felder": [
+  {
+   "nr": 1,
+   "box": [
+    40,
+    40,
+    784,
+    119
+   ],
+   "mittelfarbe": "#DB843A",
+   "licht_oben_links_heller": true,
+   "soll": "#D9833A",
+   "abw_max_kanal": 2
+  },
+  {
+   "nr": 2,
+   "box": [
+    40,
+    176,
+    784,
+    119
+   ],
+   "mittelfarbe": "#25C8FD",
+   "licht_oben_links_heller": true,
+   "soll": "#1EC8FF",
+   "abw_max_kanal": 7
+  },
+  {
+   "nr": 3,
+   "box": [
+    40,
+    312,
+    784,
+    120
+   ],
+   "mittelfarbe": "#4E7ECA",
+   "licht_oben_links_heller": true,
+   "soll": "#4B7BC8",
+   "abw_max_kanal": 3
+  },
+  {
+   "nr": 4,
+   "box": [
+    40,
+    448,
+    784,
+    120
+   ],
+   "mittelfarbe": "#E4AF4C",
+   "licht_oben_links_heller": true,
+   "soll": "#E3B04B",
+   "abw_max_kanal": 1
+  },
+  {
+   "nr": 5,
+   "box": [
+    40,
+    584,
+    784,
+    120
+   ],
+   "mittelfarbe": "#FE4B42",
+   "licht_oben_links_heller": true,
+   "soll": "#FF483E",
+   "abw_max_kanal": 4
+  },
+  {
+   "nr": 6,
+   "box": [
+    40,
+    721,
+    784,
+    122
+   ],
+   "mittelfarbe": "#BC6AFD",
+   "licht_oben_links_heller": true,
+   "soll": "#BC68FF",
+   "abw_max_kanal": 2
+  },
+  {
+   "nr": 7,
+   "box": [
+    40,
+    852,
+    784,
+    124
+   ],
+   "mittelfarbe": "#47D65F",
+   "licht_oben_links_heller": true,
+   "soll": "#43D959",
+   "abw_max_kanal": 6
+  },
+  {
+   "nr": 8,
+   "box": [
+    40,
+    993,
+    784,
+    119
+   ],
+   "mittelfarbe": "#8D99B0",
+   "licht_oben_links_heller": true,
+   "soll": "#8A96AE",
+   "abw_max_kanal": 3
+  }
+ ],
+ "breite_abw_pct": 0.0,
+ "hoehe_abw_pct": 4.2
+}
