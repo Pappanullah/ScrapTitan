@@ -23,3 +23,5 @@ Hinweis: Die Datei lag schon im Ordner, bevor Du "Paket 15 ist da" gesagt hast.
 
 ## Urteil
 Punkte, Hinweisleisten und Sprechblase sind brauchbare Vorlagen. NEU-Band und Banner muessen im Nachbau neu gebaut werden, die Eckmarken uebernehme ich nur als Formen. Empfehlung: freigeben, NEU-Band und Banner selbst bauen.
+
+Freigabe: Paket 15 vom Nutzer am 25.12.2026 freigegeben (NEU-Band und Banner baut Claude selbst, Eckmarken nur als Formen). Nachbau: Konturen Navy, Hinweisleiste mind. 48 px hoch, Sprechblase heller oder mit hellem Innenrand, Banner aus Mittelstueck plus zwei Enden.
