@@ -82,3 +82,9 @@ Quelle: docs/ui-neubau/gemini_ergebnisse/PRUEFUNG_01.md bis PRUEFUNG_20.md. Alle
 - UI-GIPFEL Welle 3 fertig und Welle 4 begonnen (25.12.2026): Bausteine v3 komplett (Reiter, Schalter, Regler, Haken, Schliessen, Fensterrahmen, Banner, Rituale, Stile, Masse- und Bewegungsvariablen), HUD Handy in drei Zustaenden (Figma "Bildschirme v3"), Pruefung in `PRUEFUNG_HUD_HANDY.md` (18 Maengel M-0847 bis M-0864, 13 behoben). Stand `WELLE_4.md`. Nichts im Spiel, Freigabe steht aus.
 
 - UI-GIPFEL Runde 2, Welle 5 (25.12.2026): Handy-HUD v4 (Schrottplatz-Arcade: Gummi-Knoepfe, Messingtafeln mit Nieten, Stahlrinne mit Riffel, Zahnrad-Ring am Hauptknopf). Bilder: docs/neubau-360/fotos/hud_nachher_handy_{hafen,kampf,erkunden}_v4_entwurf.jpg, Uebersicht docs/ui-neubau/hud_v4_runde2_uebersicht.jpg. Nachbau erst nach Abnahme (ABNAHME_V4.md, folgt in Phase 5). Material und Schichtenrezept: MATERIAL_V4.md. Pruefung: PRUEFUNG_HUD_V4.md. Eigene Texturen brauchen Upload (nur nach Satz 'Upload jetzt <Dateiname>').
+
+## UI-GIPFEL Runde 3, Welle 6 (25.12.2026)
+- Phase A fertig: INVENTUR_V5.md, ABSTAND_V5.md, SUCHLISTE_V5.md, LIZENZEN.md (leer), Vergleichsbild vergleich_v5_ref_vs_ist.jpg.
+- Neue Erlaubnis fuer freies Material gilt nur je Paket nach "Ja, <Name>" oder "Ja, alle"; Anfrage D01 bis D35 liegt vor.
+- Naechste Schritte nach Freigabe: Laden in docs/ui-neubau/fremd/<paket>/, Kontaktblaetter, Veredelungs-Pipeline, Blender-Symbolstudio, LEITMOTIV_V5.md.
+

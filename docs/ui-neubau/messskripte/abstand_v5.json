@@ -1,0 +1,575 @@
+{
+ "R01": {
+  "datei": "docs/ui-referenzen/001_studs-ui-pack-2/slide_01.jpg",
+  "w": 1213,
+  "h": 674,
+  "dunkel": 0.122,
+  "satt": 0.473,
+  "saettigung_mittel": 0.515,
+  "spreizung_p95_p5": 0.903,
+  "kantendichte": 0.342,
+  "farbfamilien_ab3pct": [
+   "gruen",
+   "orange",
+   "rot",
+   "rosa",
+   "lila"
+  ],
+  "fam": {
+   "rot": 0.067,
+   "orange": 0.069,
+   "gelb": 0.023,
+   "gruen": 0.187,
+   "cyan": 0.029,
+   "blau": 0.015,
+   "lila": 0.035,
+   "rosa": 0.047
+  }
+ },
+ "R02": {
+  "datei": "docs/ui-referenzen/001_studs-ui-pack-2/slide_03.jpg",
+  "w": 1213,
+  "h": 674,
+  "dunkel": 0.142,
+  "satt": 0.379,
+  "saettigung_mittel": 0.463,
+  "spreizung_p95_p5": 0.905,
+  "kantendichte": 0.364,
+  "farbfamilien_ab3pct": [
+   "gruen",
+   "orange",
+   "blau",
+   "rot",
+   "gelb"
+  ],
+  "fam": {
+   "rot": 0.042,
+   "orange": 0.052,
+   "gelb": 0.04,
+   "gruen": 0.148,
+   "cyan": 0.026,
+   "blau": 0.044,
+   "lila": 0.012,
+   "rosa": 0.016
+  }
+ },
+ "R03": {
+  "datei": "docs/ui-referenzen/002_steal-an-egg-full-pack/slide_01.jpg",
+  "w": 1024,
+  "h": 537,
+  "dunkel": 0.201,
+  "satt": 0.214,
+  "saettigung_mittel": 0.362,
+  "spreizung_p95_p5": 0.811,
+  "kantendichte": 0.319,
+  "farbfamilien_ab3pct": [
+   "gruen"
+  ],
+  "fam": {
+   "rot": 0.006,
+   "orange": 0.02,
+   "gelb": 0.018,
+   "gruen": 0.126,
+   "cyan": 0.018,
+   "blau": 0.012,
+   "lila": 0.011,
+   "rosa": 0.003
+  }
+ },
+ "R04": {
+  "datei": "docs/ui-referenzen/003_anime-ui-pack-24-screens/slide_01.jpg",
+  "w": 1369,
+  "h": 674,
+  "dunkel": 0.297,
+  "satt": 0.223,
+  "saettigung_mittel": 0.434,
+  "spreizung_p95_p5": 0.79,
+  "kantendichte": 0.191,
+  "farbfamilien_ab3pct": [
+   "rot",
+   "rosa",
+   "orange"
+  ],
+  "fam": {
+   "rot": 0.065,
+   "orange": 0.061,
+   "gelb": 0.009,
+   "gruen": 0.004,
+   "cyan": 0.001,
+   "blau": 0.003,
+   "lila": 0.015,
+   "rosa": 0.064
+  }
+ },
+ "R05": {
+  "datei": "docs/ui-referenzen/003_anime-ui-pack-24-screens/slide_02.jpg",
+  "w": 1369,
+  "h": 674,
+  "dunkel": 0.449,
+  "satt": 0.182,
+  "saettigung_mittel": 0.476,
+  "spreizung_p95_p5": 0.812,
+  "kantendichte": 0.191,
+  "farbfamilien_ab3pct": [
+   "orange",
+   "blau",
+   "rot"
+  ],
+  "fam": {
+   "rot": 0.032,
+   "orange": 0.045,
+   "gelb": 0.01,
+   "gruen": 0.006,
+   "cyan": 0.002,
+   "blau": 0.035,
+   "lila": 0.022,
+   "rosa": 0.029
+  }
+ },
+ "R06": {
+  "datei": "docs/ui-referenzen/004_simulator-ui-frame-set/slide_01.jpg",
+  "w": 1442,
+  "h": 674,
+  "dunkel": 0.063,
+  "satt": 0.358,
+  "saettigung_mittel": 0.444,
+  "spreizung_p95_p5": 0.749,
+  "kantendichte": 0.181,
+  "farbfamilien_ab3pct": [
+   "blau",
+   "cyan"
+  ],
+  "fam": {
+   "rot": 0.008,
+   "orange": 0.006,
+   "gelb": 0.022,
+   "gruen": 0.014,
+   "cyan": 0.12,
+   "blau": 0.172,
+   "lila": 0.011,
+   "rosa": 0.004
+  }
+ },
+ "R07": {
+  "datei": "docs/ui-referenzen/004_simulator-ui-frame-set/slide_02.jpg",
+  "w": 1442,
+  "h": 674,
+  "dunkel": 0.109,
+  "satt": 0.346,
+  "saettigung_mittel": 0.464,
+  "spreizung_p95_p5": 0.795,
+  "kantendichte": 0.176,
+  "farbfamilien_ab3pct": [
+   "blau",
+   "lila",
+   "gelb",
+   "cyan"
+  ],
+  "fam": {
+   "rot": 0.005,
+   "orange": 0.026,
+   "gelb": 0.045,
+   "gruen": 0.008,
+   "cyan": 0.038,
+   "blau": 0.167,
+   "lila": 0.055,
+   "rosa": 0.0
+  }
+ },
+ "R08": {
+  "datei": "docs/ui-referenzen/005_pet-simulator-ui-pack-28-menus/slide_01.jpg",
+  "w": 1053,
+  "h": 544,
+  "dunkel": 0.429,
+  "satt": 0.285,
+  "saettigung_mittel": 0.469,
+  "spreizung_p95_p5": 0.757,
+  "kantendichte": 0.298,
+  "farbfamilien_ab3pct": [
+   "gelb",
+   "lila",
+   "blau",
+   "gruen",
+   "rosa"
+  ],
+  "fam": {
+   "rot": 0.019,
+   "orange": 0.016,
+   "gelb": 0.073,
+   "gruen": 0.034,
+   "cyan": 0.024,
+   "blau": 0.038,
+   "lila": 0.051,
+   "rosa": 0.03
+  }
+ },
+ "R09": {
+  "datei": "docs/ui-referenzen/005_pet-simulator-ui-pack-28-menus/slide_02.jpg",
+  "w": 1375,
+  "h": 674,
+  "dunkel": 0.268,
+  "satt": 0.247,
+  "saettigung_mittel": 0.406,
+  "spreizung_p95_p5": 0.769,
+  "kantendichte": 0.217,
+  "farbfamilien_ab3pct": [
+   "gelb",
+   "gruen",
+   "orange"
+  ],
+  "fam": {
+   "rot": 0.018,
+   "orange": 0.034,
+   "gelb": 0.082,
+   "gruen": 0.036,
+   "cyan": 0.026,
+   "blau": 0.024,
+   "lila": 0.019,
+   "rosa": 0.009
+  }
+ },
+ "R10": {
+  "datei": "docs/ui-referenzen/006_anime-rng-td-ultra-ui/slide_01.jpg",
+  "w": 1054,
+  "h": 542,
+  "dunkel": 0.463,
+  "satt": 0.183,
+  "saettigung_mittel": 0.451,
+  "spreizung_p95_p5": 0.698,
+  "kantendichte": 0.282,
+  "farbfamilien_ab3pct": [
+   "blau"
+  ],
+  "fam": {
+   "rot": 0.009,
+   "orange": 0.001,
+   "gelb": 0.009,
+   "gruen": 0.02,
+   "cyan": 0.012,
+   "blau": 0.116,
+   "lila": 0.011,
+   "rosa": 0.005
+  }
+ },
+ "R11": {
+  "datei": "docs/ui-referenzen/007_studs-simulator-ui-kit-44/slide_01.jpg",
+  "w": 1369,
+  "h": 674,
+  "dunkel": 0.097,
+  "satt": 0.1,
+  "saettigung_mittel": 0.381,
+  "spreizung_p95_p5": 0.628,
+  "kantendichte": 0.097,
+  "farbfamilien_ab3pct": [
+   "gruen"
+  ],
+  "fam": {
+   "rot": 0.025,
+   "orange": 0.01,
+   "gelb": 0.002,
+   "gruen": 0.046,
+   "cyan": 0.001,
+   "blau": 0.0,
+   "lila": 0.0,
+   "rosa": 0.016
+  }
+ },
+ "R12": {
+  "datei": "docs/ui-referenzen/008_stud-retention-rewards-suite/slide_01.jpg",
+  "w": 1218,
+  "h": 674,
+  "dunkel": 0.403,
+  "satt": 0.581,
+  "saettigung_mittel": 0.661,
+  "spreizung_p95_p5": 0.728,
+  "kantendichte": 0.208,
+  "farbfamilien_ab3pct": [
+   "blau"
+  ],
+  "fam": {
+   "rot": 0.003,
+   "orange": 0.006,
+   "gelb": 0.013,
+   "gruen": 0.005,
+   "cyan": 0.007,
+   "blau": 0.538,
+   "lila": 0.007,
+   "rosa": 0.002
+  }
+ },
+ "R13": {
+  "datei": "docs/ui-referenzen/009_bright-simulator-ui-kit/slide_01.jpg",
+  "w": 1218,
+  "h": 674,
+  "dunkel": 0.268,
+  "satt": 0.451,
+  "saettigung_mittel": 0.523,
+  "spreizung_p95_p5": 0.75,
+  "kantendichte": 0.351,
+  "farbfamilien_ab3pct": [
+   "gruen",
+   "lila",
+   "blau",
+   "orange",
+   "gelb",
+   "cyan"
+  ],
+  "fam": {
+   "rot": 0.008,
+   "orange": 0.05,
+   "gelb": 0.046,
+   "gruen": 0.119,
+   "cyan": 0.042,
+   "blau": 0.08,
+   "lila": 0.085,
+   "rosa": 0.02
+  }
+ },
+ "R14": {
+  "datei": "docs/ui-referenzen/010_essential-ui-pack/slide_01.jpg",
+  "w": 1116,
+  "h": 674,
+  "dunkel": 0.042,
+  "satt": 0.275,
+  "saettigung_mittel": 0.452,
+  "spreizung_p95_p5": 0.519,
+  "kantendichte": 0.085,
+  "farbfamilien_ab3pct": [
+   "cyan"
+  ],
+  "fam": {
+   "rot": 0.001,
+   "orange": 0.002,
+   "gelb": 0.002,
+   "gruen": 0.004,
+   "cyan": 0.248,
+   "blau": 0.011,
+   "lila": 0.001,
+   "rosa": 0.005
+  }
+ },
+ "R15": {
+  "datei": "docs/ui-referenzen/011_roblox-loading-screen-gui/slide_01.jpg",
+  "w": 1341,
+  "h": 597,
+  "dunkel": 0.635,
+  "satt": 0.072,
+  "saettigung_mittel": 0.374,
+  "spreizung_p95_p5": 0.413,
+  "kantendichte": 0.063,
+  "farbfamilien_ab3pct": [
+   "blau"
+  ],
+  "fam": {
+   "rot": 0.0,
+   "orange": 0.0,
+   "gelb": 0.0,
+   "gruen": 0.0,
+   "cyan": 0.001,
+   "blau": 0.07,
+   "lila": 0.0,
+   "rosa": 0.0
+  }
+ },
+ "R16": {
+  "datei": "docs/ui-referenzen/012_guesster-icon-pack/slide_01.jpg",
+  "w": 1377,
+  "h": 674,
+  "dunkel": 0.377,
+  "satt": 0.421,
+  "saettigung_mittel": 0.575,
+  "spreizung_p95_p5": 0.784,
+  "kantendichte": 0.202,
+  "farbfamilien_ab3pct": [
+   "rosa",
+   "rot",
+   "blau"
+  ],
+  "fam": {
+   "rot": 0.06,
+   "orange": 0.015,
+   "gelb": 0.027,
+   "gruen": 0.025,
+   "cyan": 0.003,
+   "blau": 0.046,
+   "lila": 0.006,
+   "rosa": 0.239
+  }
+ },
+ "R17": {
+  "datei": "docs/ui-referenzen/013_ultra-ui-pack/slide_01.jpg",
+  "w": 1279,
+  "h": 674,
+  "dunkel": 0.133,
+  "satt": 0.443,
+  "saettigung_mittel": 0.491,
+  "spreizung_p95_p5": 0.803,
+  "kantendichte": 0.212,
+  "farbfamilien_ab3pct": [
+   "blau",
+   "orange",
+   "lila",
+   "cyan"
+  ],
+  "fam": {
+   "rot": 0.016,
+   "orange": 0.065,
+   "gelb": 0.011,
+   "gruen": 0.01,
+   "cyan": 0.042,
+   "blau": 0.225,
+   "lila": 0.049,
+   "rosa": 0.025
+  }
+ },
+ "R18": {
+  "datei": "docs/ui-referenzen/014_roblox-simulator-gui-pack/slide_01.jpg",
+  "w": 1217,
+  "h": 674,
+  "dunkel": 0.326,
+  "satt": 0.245,
+  "saettigung_mittel": 0.44,
+  "spreizung_p95_p5": 0.647,
+  "kantendichte": 0.225,
+  "farbfamilien_ab3pct": [
+   "lila",
+   "blau",
+   "gruen"
+  ],
+  "fam": {
+   "rot": 0.017,
+   "orange": 0.016,
+   "gelb": 0.01,
+   "gruen": 0.03,
+   "cyan": 0.007,
+   "blau": 0.039,
+   "lila": 0.118,
+   "rosa": 0.006
+  }
+ },
+ "R19": {
+  "datei": "docs/ui-referenzen/015_roblox-stud-gui-packs/slide_01.jpg",
+  "w": 1087,
+  "h": 674,
+  "dunkel": 0.374,
+  "satt": 0.889,
+  "saettigung_mittel": 0.877,
+  "spreizung_p95_p5": 0.56,
+  "kantendichte": 0.09,
+  "farbfamilien_ab3pct": [
+   "blau"
+  ],
+  "fam": {
+   "rot": 0.002,
+   "orange": 0.001,
+   "gelb": 0.007,
+   "gruen": 0.014,
+   "cyan": 0.004,
+   "blau": 0.853,
+   "lila": 0.007,
+   "rosa": 0.001
+  }
+ },
+ "R20": {
+  "datei": "docs/ui-referenzen/016_timer-overlays/slide_01.jpg",
+  "w": 1137,
+  "h": 674,
+  "dunkel": 0.778,
+  "satt": 0.024,
+  "saettigung_mittel": 0.43,
+  "spreizung_p95_p5": 0.95,
+  "kantendichte": 0.189,
+  "farbfamilien_ab3pct": [],
+  "fam": {
+   "rot": 0.0,
+   "orange": 0.0,
+   "gelb": 0.0,
+   "gruen": 0.002,
+   "cyan": 0.022,
+   "blau": 0.0,
+   "lila": 0.0,
+   "rosa": 0.0
+  }
+ },
+ "E01": {
+  "datei": "docs/neubau-360/fotos/ist_hud_start.jpg",
+  "w": 1508,
+  "h": 636,
+  "dunkel": 0.105,
+  "satt": 0.531,
+  "saettigung_mittel": 0.55,
+  "spreizung_p95_p5": 0.768,
+  "kantendichte": 0.185,
+  "farbfamilien_ab3pct": [
+   "gruen",
+   "cyan",
+   "orange",
+   "blau",
+   "gelb"
+  ],
+  "fam": {
+   "rot": 0.012,
+   "orange": 0.041,
+   "gelb": 0.032,
+   "gruen": 0.298,
+   "cyan": 0.106,
+   "blau": 0.036,
+   "lila": 0.005,
+   "rosa": 0.001
+  }
+ },
+ "E02": {
+  "datei": "docs/neubau-360/fotos/hud_nachher_handy_hafen_v4_entwurf.jpg",
+  "w": 1500,
+  "h": 762,
+  "dunkel": 0.207,
+  "satt": 0.42,
+  "saettigung_mittel": 0.575,
+  "spreizung_p95_p5": 0.803,
+  "kantendichte": 0.325,
+  "farbfamilien_ab3pct": [
+   "cyan",
+   "gruen",
+   "gelb",
+   "orange",
+   "blau"
+  ],
+  "fam": {
+   "rot": 0.021,
+   "orange": 0.076,
+   "gelb": 0.077,
+   "gruen": 0.085,
+   "cyan": 0.089,
+   "blau": 0.065,
+   "lila": 0.006,
+   "rosa": 0.001
+  }
+ },
+ "E03": {
+  "datei": "docs/neubau-360/fotos/hud_nachher_handy_kampf_v4_entwurf.jpg",
+  "w": 1500,
+  "h": 762,
+  "dunkel": 0.144,
+  "satt": 0.554,
+  "saettigung_mittel": 0.616,
+  "spreizung_p95_p5": 0.758,
+  "kantendichte": 0.241,
+  "farbfamilien_ab3pct": [
+   "orange",
+   "gelb",
+   "blau",
+   "cyan",
+   "rot"
+  ],
+  "fam": {
+   "rot": 0.05,
+   "orange": 0.311,
+   "gelb": 0.069,
+   "gruen": 0.006,
+   "cyan": 0.056,
+   "blau": 0.057,
+   "lila": 0.004,
+   "rosa": 0.002
+  }
+ }
+}
