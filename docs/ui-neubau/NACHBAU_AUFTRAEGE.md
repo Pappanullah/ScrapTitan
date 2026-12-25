@@ -1,0 +1,53 @@
+# Nachbau-Auftraege aus den 20 Gemini-Paketen (Stand 25.12.2026)
+Quelle: docs/ui-neubau/gemini_ergebnisse/PRUEFUNG_01.md bis PRUEFUNG_20.md. Alle 20 Pakete sind vom Nutzer als Stilvorlage freigegeben. Gemini-Bilder gehen nie ungeprueft ins Spiel: alles wird in Figma als Vektor nachgebaut und in Roblox nativ (Frame, UICorner, UIStroke, UIGradient, gezeichnete Symbole) gebaut. Nutzer-Entscheide: Legendaer ist golden gefuellt; Eckwinkel um die Titan-Leiste und Eckbeschlaege an Fenstern sind im Nachbau drin, bis der Nutzer widerspricht; "schoen" gilt erst nach Vorher/Nachher-Bildern.
+
+## A. Stil-Gesetz (aus Paket 01 bis 09, gemessen)
+- Kontur auf JEDEM Objekt dasselbe Navy #0E111E, nie getoent (gruen, rot, braun, kupfern, violett). Dicke ca. 3 Prozent der Symbolbreite (Fenster 648 px: 12 px, Roblox UIStroke 3 bis 4).
+- 3-Ton-Cel-Shading, Licht oben links, genau ein Glanz je Objekt plus ein Glanzpunkt, KEIN weicher Schatten (harter Versatzschatten wird im Spiel gezeichnet).
+- Fenster: Rahmenblau #35559F, Tablett #1D2549 (oben #283862), Kopfband 13 Prozent der Hoehe mit runden Ecken, Titelplakette ueber dem Fensterrand, Muster symmetrisch bei 6 bis 10 Prozent Kontrast, Tablettrand mit Innenschatten.
+- Seltenheit immer Farbe PLUS Form der Eckmarke: Gewoehnlich grau Kreis #9AA4B8, Ungewoehnlich gruen Quadrat #4CC85A, Selten blau Raute #35C6FF, Episch lila Sechseck #BA68F0, Legendaer gold Stern #FFD54F (golden gefuellt), Mythisch rosa Funke #FF5C7A (nicht Gefahr-Rot #E5383B), Secret Navy mit Regenbogenrand.
+- Keine Glyphen, keine Emojis in UI-Texten; Symbole gezeichnet. Das Zeichen ">" in "360 > 440" besser als gezeichneter Pfeil.
+
+## B. Symbole (Pakete 02 bis 08, 48 Stueck)
+- Kontur Navy #0E111E in Lock-Dicke bei ALLEN, besonders Beutel, Kiste, Geschenk, Pokalsockel (waren gruen, braun, dunkelrot), Fackel-Flamme.
+- Fackel: Schlauchende schliessen. Schluessel: helleres Messing, Schloss und Schluessel nicht dieselbe Orange, Griffloch vereinfachen. Krone und Pfeil: Glanzpunkte.
+- Wecker heller (Blautoene), Drohne groesser und kompakter, Zeilen in Buch und Kalender grober (3 bis 4).
+- Bombe in hellerem Anthrazit #3A4468 mit hellem Rand, Faust vereinfachen, Rakete etwas groesser, Titan-Auge als Bullauge behalten.
+- Baum in der Kugel heller #D9A8FF, Muetze mit Glanzpunkt, Wuerfelpunkte Navy.
+- Reglerplatte in Lock-Dicke, Schallwellen dicker, NEU-Stern gold oder orange (nicht rosarot), Tauschpfeile ohne Luecke.
+- Fehlen noch: Icons fuer Talente, Stil, Pass, Sammlung, Handel.
+- Ein Bild je Sache durch alle Fenster: gruener Rucksack = Bag, orange Tasche = SHOP, Zahnrad-Muenze = Geld.
+
+## C. Knoepfe (Pakete 11 bis 13), nativ in Roblox
+- Aufbau: Frame, UICorner (Pille), UIStroke Navy, UIGradient hell zu dunkel, Boden als zweiter dunklerer Frame, Glanz als Verlauf (nicht Bild, damit dehnbar).
+- Farben: Gruen (Haupt), Orange, Cyan, Rot #E5383B, Lila, Stahl (Mittelton #8FA0B5 mit Navy-Schrift). Gedrueckt nur ca. 15 Prozent dunkler. Gesperrt = einheitlich der Look aus Paket 11 (dunkle Innenschale, #5C6B81 bis #8FA0B5) fuer ALLE Farben.
+- Schrift auf Knoepfen weiss mit Navy-UIStroke. Beschriftungsflaeche in allen Zustaenden gleich.
+- Mindesthoehe 44 px (Handy), Hauptknopf (Kaufen, Collect) mindestens 56 px.
+- Schliessen-Knopf 44 bis 48 px, rot, weisses X mit roter Randlinie. Schalter 44x28 px (AN gruen, AUS grau), Reglerknopf Navy-Kontur, Schiene und Knopf getrennt, Haekchen-Kasten gruen/Navy.
+- Reiter selbst bauen: aktiv groesser, orange, glaenzend, Leuchten als UIStroke hellorange, mit dem Tablett verbunden; inaktiv kleiner, Navy; beide mindestens 44 px hoch.
+
+## D. Karten, Leisten, Abzeichen (Pakete 10, 14, 15)
+- Karte: Seitenverhaeltnis 0,72; Symbolschacht und Titelplatte IMMER Navy (nicht getoent); Kontur Navy; Eckmarke klein (ca. 18 Prozent der Kartenbreite, mindestens 14 px) und ganz auf der Karte; Muster symmetrisch.
+- Leisten: hoeher (mindestens 36 px), Zahl NEBEN der Leiste nicht darin (Mindestschrift 14 px), Level-Leiste 10 bis 12 Prozent der Hoehe, Teilstriche IN der Leiste, runde Fuellkappen, Muenze = Lock-Muenze mit Zahnrad (separate Ebene, ragt aus der Pille).
+- Pillen heller als der HUD-Grund (#161C3E), damit sie nicht verschmelzen (Geld, Titan, Hinweis unterscheidbar).
+- NEU-Band: Dreieck-Eckband selbst bauen (Paket 15 Streifen unbrauchbar). Banner: Mittelstueck plus zwei feste Enden (9-Slice), Navy-Kontur.
+- Hinweisleiste mindestens 48 px hoch (Schrift 14 bis 16 px), Farbring plus Keil (Info blau, Erfolg gruen, Fehler rot, Belohnung gold). Sprechblase heller (#2A3868) oder mit hellem Innenrand. Benachrichtigungspunkt rot, klein und gross.
+
+## E. Effekte (Paket 16), als Partikel
+- Funkelstern, Muenze, Konfetti (5 Formen), Wolke einzeln ausschneiden und als ParticleEmitter-Bilder benutzen (nicht als Blatt).
+- Strahlenfaecher (12 Strahlen) und Auswahlring selbst bauen: goldener Verlauf mit Transparenz, Ring als UIStroke mit Verlauf (kein schwerer Rahmen).
+- Dampf: drei getrennte Wolken.
+
+## F. Bildschirme (Pakete 17 bis 20)
+- Layouts im richtigen Verhaeltnis bauen: Handy 750 zu 381, PC 16 zu 9. Gemini-Bilder 17, 18, 20 waren 2,33 zu 1.
+- Kein Knopf unter 44 px (Preisknopf, Reiter, Schliessen waren 25, 31, 39 px).
+- HUD: Beutel-Zahl neben die Leiste, Schrift mindestens 14 px, drei Tabletts unterscheidbar, Titan-Leiste mit Eckwinkeln (Nutzer-Ja).
+- Shop: Titelplatten Navy, Stufenpunkte zeichnen (Paket 19 hatte keine), Untertitel mit Kontrast mindestens 4,5 zu 1 (waren 2,2 bis 4,0), Symbole 40 bis 45 Prozent der Kartenhoehe auf dem PC, Sicherheitsrand mindestens 3 Prozent, Roblox-Leiste oben links (Menue, Chat) im Spiel pruefen (Stufe E).
+- Fund-Bildschirm: Abdunklung 60 bis 70 Prozent, "1 in 500" mindestens 14 px, Collect mindestens 56 px, Sternmarke auf der Karte, Banner aus drei Teilen, Legendaer-Karte golden gefuellt (Nutzer-Entscheid), Muenzen als weniger und kleinere Partikel.
+
+## G. Reihenfolge (Vorschlag)
+1. Figma: Tokens und Stile aktualisieren (Farben, Kontur, Masse), dann Komponenten: Knoepfe (6 Farben x 3 Zustaende), Reiter, Schalter/Regler/Haken, Karte (6 Stufen), Leisten, Abzeichen, Hinweisleiste.
+2. Figma: Fensterrahmen als Komponente (Orange, Cyan, Lila), Kartenzustaende (gekauft, gesperrt, max).
+3. Figma: Handy-HUD, Shop Handy, Shop PC, Fund im richtigen Verhaeltnis.
+4. Bilder an den Nutzer (Vorher/Nachher); erst nach seinem "schoen" Tokens nach src/client/ui/UiTheme.luau und Umsetzung Fenster fuer Fenster (HUD, Shop, Mehr, Aufgaben, Karte, Werkstatt, Talente, Sammlung, Stil, Geschenk, Einstellungen, Drohnen, Pass, Popups/Banner, Rest).
+5. Pruefer-Rollen und Maengelliste (mindestens 10 neue Maengel je Paket), Daumen-Test, DE+EN-Texte.
