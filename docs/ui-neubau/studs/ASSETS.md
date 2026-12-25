@@ -126,3 +126,13 @@ Hochgeladen mit dem Studio-Werkzeug upload_image (nicht Asphalt), je Datei aus d
 - sym_skill_03: rbxassetid://104425857069041
 - sym_skill_05: rbxassetid://72517847619249
 - sym_selten_01: rbxassetid://99489580687190
+
+## Upload Welle 2, Shop (25.12.2026, Nutzer: "Ja, lade die sechs Bilder fuer den Shop hoch")
+Hochgeladen mit dem Studio-Werkzeug upload_image (nicht Asphalt) aus docs/ui-neubau/studs/material/studs_<Name>_v.png. Kennungen auch in AsphaltPbrAssets.StudsUi.
+
+- fenster_01: rbxassetid://121444511942784
+- xknopf_01: rbxassetid://94211652218368
+- tab_01: rbxassetid://139615434591452
+- tab_04: rbxassetid://75318676169454
+- karte_01: rbxassetid://98271805210118
+- knopf_01: rbxassetid://117272629656158

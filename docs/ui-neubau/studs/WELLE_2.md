@@ -15,3 +15,6 @@ Regel: Hochladen nur nach "Upload jetzt <Dateiname>".
 - StudsUi bekommt die Masse (PARTS) und Ecken je Bild, gemessen aus den messung.json-Dateien.
 - ShopWindow/ShopModal: Rahmen und Titelband mit fenster_01 (SliceCenter), X-Knopf mit xknopf_01, Reiter mit tab_01 und tab_04, Karten mit karte_01, Preis-Knopf mit knopf_01; Rueckfall auf den heutigen Look, wenn ein Bild fehlt (wie Welle 1).
 - Mindestmasse: Tippflaechen 44 px, Abstand 12 px, Schrift 14 px; 1920x477, 1080p, Handy.
+
+## Upload-Stand (25.12.2026, nach "Ja, lade die sechs Bilder fuer den Shop hoch"): 6 von 6 hochgeladen
+fenster_01, xknopf_01, tab_01, tab_04, karte_01, knopf_01 (gruen, am Bild geprueft). Kennungen in AsphaltPbrAssets.StudsUi und ASSETS.md; alle sechs laden in Studio (Status Success, Beweis B). Moderationsstatus fuer andere Spieler weiter unbekannt (M-1033). Noch in keinem Fenster benutzt.
