@@ -72,3 +72,10 @@ Auftrag: vom selbstgebauten Look zum echten Top-10-Look (freies Material als Fun
 - Neue Maengel M-0960 bis M-0970 (11).
 - Nicht gemacht: Runden 4 bis 6, blinde Jury, Zustaende gedrueckt/gesperrt, Atlas, Bewegung, Einbau.
 
+## Phase C, Teil 7: Pruefschleife Runde 4 (Freigabe "Ja, behebe die Maengel und lass die vierte Pruefrunde laufen")
+- Behoben: M-0960 bis M-0965, M-0967 bis M-0970, teilweise M-0966. Sieger S4 mit fuenf Entwuerfen (Hafen Erstbesuch und Folgebesuch, Kampf und Kampf Erstnutzung, Erkunden): figma_hud_v5_*_S4*.png, Uebersicht figma_hud_v5_uebersicht_S4.png.
+- Hauptziel erreicht: freie Mitte im Kampf 2,4 Prozent (S3 10,8). Mit Plaketten 8,7 (M-0971).
+- Speicherort Erstbesuch: bestehendes Feld onboardingStep (DataService.luau Zeile 34), Beweis D.
+- Neue Maengel M-0971 bis M-0981 (11).
+- Nicht gemacht: Runden 5 und 6, blinde Jury, Zustaende gedrueckt/gesperrt, Atlas, Bewegung, Einbau.
+

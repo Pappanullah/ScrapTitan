@@ -106,5 +106,35 @@
   "mitte": 6.3,
   "daumen": 35.3,
   "oben": 53.4
+ },
+ "hafen_S4": {
+  "gesamt": 31.6,
+  "mitte": 0.7,
+  "daumen": 40.8,
+  "oben": 48.9
+ },
+ "kampf_S4": {
+  "gesamt": 33.8,
+  "mitte": 2.4,
+  "daumen": 41.2,
+  "oben": 51.7
+ },
+ "erkunden_S4": {
+  "gesamt": 30.7,
+  "mitte": 1.7,
+  "daumen": 32.6,
+  "oben": 49.2
+ },
+ "hafen_S4_folgebesuch": {
+  "gesamt": 27.7,
+  "mitte": 0.7,
+  "daumen": 33.3,
+  "oben": 48.9
+ },
+ "kampf_S4_erstnutzung": {
+  "gesamt": 34.7,
+  "mitte": 8.7,
+  "daumen": 41.2,
+  "oben": 51.7
  }
 }

@@ -90,3 +90,31 @@ Das war der Preis fuer die Behebung: Jede Behebung hat Elemente zugefuegt. Gegen
 ## Ergebnis Runde 3
 Behoben: M-0950 bis M-0957, M-0959 (9). Offen aus frueher: M-0942, M-0943, M-0958. Neu: M-0960 bis M-0970 (11). Sieger S3. Die Mitte wird je Runde voller, weil jede Behebung ein Element zufuegt: Gegenmassnahme in Runde 4 (M-0960, M-0961, M-0966).
 
+# Runde 4 (Gegenstand: Sieger S4, Hauptziel: Mitte im Kampf frei)
+Aenderungen gegenueber S3: Faehigkeiten-Marken ohne Plakette 24 px nach unten in die Daumenzone (M-0960); Plaketten AKKU, FLICKEN, SCHILD nur im Zustand "Erstnutzung" als eigener Entwurf (M-0963, M-0970, Plaketten gleich breit 72 px); KOMBO als Text im Balken (M-0960); Erfahrungsbalken mit Zahl 450/1000 unter die Rucksackpille links (M-0961); Plakette ZUM SELL-SCHILD 30 px ueber dem Steuerkreis (M-0962); Schlagschatten hart, Radius 0, Versatz 4 px (M-0964); Schildbalken SCHILD 42/60 unter den Herzen (M-0965); Gruppen Herzen, Kombo, Faehigkeiten, Aktionen, Steuerkreuz (M-0966); roter Punkt an ZIELE im Folgebesuch (M-0967); Symbol Kalender statt Fadenkreuz im Zettel AUFGABE (M-0969).
+M-0968 (Speicherort Erstbesuch): im Code gefunden, DataService.luau Zeile 34 hat onboardingStep (Zahl), Zeile 47 tutorialRewardClaimed. Beweis D (Datei gelesen). Beim Einbau dieses Feld lesen, kein neues Feld, SCHEMA_VERSION bleibt 6.
+
+## Messwerte Runde 4 (C)
+| Bild | Gesamt | Mitte | Daumenzonen | Obere Kante |
+|---|---|---|---|---|
+| Hafen S3 / S4 Erstbesuch / S4 Folgebesuch | 31,5 / 31,6 / 27,7 | 4,9 / 0,7 / 0,7 | 37,6 / 40,8 / 33,3 | 52,8 / 48,9 / 48,9 |
+| Kampf S3 / S4 / S4 Erstnutzung | 34,0 / 33,8 / 34,7 | 10,8 / 2,4 / 8,7 | 40,0 / 41,2 / 41,2 | 51,8 / 51,7 / 51,7 |
+| Erkunden S3 / S4 | 31,7 / 30,7 | 6,3 / 1,7 | 35,3 / 32,6 | 53,4 / 49,2 |
+Ziel erreicht: Mitte im Kampf 2,4 Prozent (Soll hoechstens 8). Mit den Plaketten (Erstnutzung) 8,7, knapp ueber Soll (M-0971). Oberste Elemente 14 / 10 / 14 (vorher 17 / 27 / 18), Knoten 113 / 118 / 106, Silhouetten 8 / 7 / 8. Schrift unter 14 px: 0. Rand unter 10 px: 0. Tippflaechen unter 44 px: 0. Die Daumenzonen blieben bei 41,2 Prozent, weil dort jetzt mehr liegt (Faehigkeiten, Sprint, Schnitt): richtig so, aber M-0972.
+
+## Beschwerden Runde 4 je Rolle
+**KIND:** (1) Alle drei Balken sehen gleich aus (M-0973). (2) FLICKEN statt REPARATUR kenne ich, ok. (3) Ohne Plaketten weiss ich nicht, was die drei Marken tun, erst beim zweiten Blick am Symbol. (4) Roter Punkt gefaellt, ich tippe sofort. (5) SCHNITT mit Saegeblatt klar. Wiederkommen: Ja.
+**NEULING:** (1) Sprint hat zwei Symbole (M-0980). (2) Ohne Plaketten im Normalzustand unklar (Erstnutzung behebt). (3) Punkt an ZIELE sagt, wo die Aufgabe ist (behoben M-0967). (4) Zahl im Erfahrungsbalken (behoben M-0961). (5) Zettel AUFGABE mit Kalender passt. Wiederkommen: Ja.
+**PROFI:** (1) Herzen ohne Zahl (M-0975). (2) Schildbalken da (behoben M-0965). (3) Gegnerbalken und eigene Werte klar getrennt, links gebuendelt. (4) Keine Abklingzeit an Faehigkeiten. (5) Kombo mit Wort im Balken gut. Wiederkommen: Ja.
+**NOERGLER:** (1) Steuerkreis nur 90 px (M-0972). (2) Daumenzonen 41,2 Prozent. (3) Marken unten nah an der Kante, 24 px Rand ok. (4) Mitte frei, Boss voll sichtbar (behoben). (5) Plakette ZUM SELL-SCHILD jetzt 30 px frei (behoben M-0962). Wiederkommen: Ja.
+**KUENSTLER:** (1) Plakette kantig (M-0978). (2) Harte Schatten stehen (behoben M-0964). (3) Gruppen im Bild nicht sichtbar, Anordnung ruhig. (4) Gegenprobe Randfarbe offen (M-0942). (5) Zwei Amber-Balken (M-0973). Wiederkommen: Ja.
+**UI-GESTALTER:** (1) Balken zu niedrig fuer 14 px (M-0974). (2) Gruppen sauber. (3) Mindestmasse alle erfuellt (14 px, 44 px, 10 px Rand). (4) Abstand 12 px zwischen allen Elementen links geprueft im Bild, einmal knapp: Schildbalken zu Zacke. (5) Erfahrungsbalken links unter Pille, vorher unter Fahne: ruhiger. Wiederkommen: Ja.
+**SPIELDESIGNER:** (1) Mitte im Kampf 2,4 Prozent: Ziel erreicht. (2) Erstnutzung 8,7 (M-0971). (3) Hafen Erstbesuch 0,7 Prozent. (4) Zustandsentwuerfe Erstbesuch, Folgebesuch, Erstnutzung vorhanden. (5) Keine Ereignisanzeige (Aufleveln, Beute). Wiederkommen: Ja.
+**LEISTUNGSMESSER:** (1) Knoten 118 im Kampf, 127 mit Plaketten (M-0976). (2) Oberste Elemente jetzt 10 bis 14. (3) Harte Schatten sind billiger als weiche (Radius 0). (4) Atlas offen (M-0943). (5) Bildrate unbekannt, Ort Studio. Wiederkommen: nicht beurteilbar (D).
+**HACKER:** (1) Roter Punkt muss serverseitig (M-0977). (2) onboardingStep vorhanden, kein neues Feld (D). (3) Kein neuer Remote. (4) Erstnutzung darf nicht client-seitig freigeschaltet werden. (5) SHOP oeffnet nur Fenster. Wiederkommen: nicht anwendbar (D).
+**ELTERNTEIL:** (1) Dauerhafter Punkt (M-0979). (2) Keine Preise. (3) SHOP klein und grau. (4) AUFGABE-Zettel verschwindet. (5) Kein Zeitdruck, kein Aufforderungswort. Wiederkommen: Ja.
+**TIKTOK-ZUSCHAUER:** (1) Hafen voller (M-0981). (2) Kampfbild: Boss frei, sehr filmbar. (3) Bewegung weiter fehlt (M-0958). (4) Saegeblatt-Knopf wiedererkennbar. (5) Harte Schatten wirken wie Aufkleber, gut. Wiederkommen und teilen: bedingt.
+
+## Ergebnis Runde 4
+Behoben: M-0960 bis M-0965, M-0967 bis M-0970 (10), teilweise M-0966. Offen aus frueher: M-0942, M-0943, M-0958. Neu: M-0971 bis M-0981 (11). Hauptziel Mitte im Kampf erreicht (10,8 auf 2,4 Prozent).
+
