@@ -1,0 +1,102 @@
+{
+ "datei": "studs_material_nieten_a.png",
+ "bildgroesse": [
+  1152,
+  864
+ ],
+ "hintergrund_anteil_magenta_pct": 71.6,
+ "felder_gefunden": 8,
+ "felder_erwartet": 8,
+ "felder": [
+  {
+   "nr": 1,
+   "box": [
+    41,
+    152,
+    224,
+    224
+   ],
+   "mittelfarbe": "#8B9AAC",
+   "licht_oben_links_heller": true
+  },
+  {
+   "nr": 2,
+   "box": [
+    323,
+    152,
+    224,
+    224
+   ],
+   "mittelfarbe": "#E0B15B",
+   "licht_oben_links_heller": true
+  },
+  {
+   "nr": 3,
+   "box": [
+    599,
+    157,
+    236,
+    215
+   ],
+   "mittelfarbe": "#8B5DAA",
+   "licht_oben_links_heller": false
+  },
+  {
+   "nr": 4,
+   "box": [
+    881,
+    157,
+    235,
+    215
+   ],
+   "mittelfarbe": "#D48146",
+   "licht_oben_links_heller": true
+  },
+  {
+   "nr": 5,
+   "box": [
+    41,
+    489,
+    224,
+    223
+   ],
+   "mittelfarbe": "#8293A3",
+   "licht_oben_links_heller": true
+  },
+  {
+   "nr": 6,
+   "box": [
+    323,
+    489,
+    223,
+    223
+   ],
+   "mittelfarbe": "#9592B4",
+   "licht_oben_links_heller": false
+  },
+  {
+   "nr": 7,
+   "box": [
+    605,
+    489,
+    223,
+    223
+   ],
+   "mittelfarbe": "#E09E5C",
+   "licht_oben_links_heller": true
+  },
+  {
+   "nr": 8,
+   "box": [
+    887,
+    492,
+    224,
+    218
+   ],
+   "mittelfarbe": "#C67242",
+   "licht_oben_links_heller": true
+  }
+ ],
+ "breite_abw_pct": 5.7,
+ "hoehe_abw_pct": 4.1
+}

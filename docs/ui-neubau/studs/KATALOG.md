@@ -82,4 +82,8 @@ Bestanden: 9 von 9 Feldern gefunden, Groesse gleich (Abweichung 0,7 Prozent), Hi
 2. Kontur nur etwa 1,5 Prozent der Hoehe statt 3 Prozent (Vorgabe). Korrektur per Python: Tintenkontur #14100C, 4 px aussen.
 3. Magenta-Saum an der Kontur (Antialiasing). Korrektur per Python (Kante auf Tinte gesetzt).
 4. Aufloesung nur 1024x1024, Feldgroesse 305 px, also unter der geplanten doppelten Zielgroesse; fuer 9-Slice und Fuellungen reicht es, fuer grosse Karten nicht (dann Gemini-Folge-Prompt mit "2048 px" oder per Kachel wiederholen).
-Fehlt noch: Bild 2 (Nieten) und Bild 3 (Palette) von Paket 01.
+
+### Paket 01, Bild 2: studs_material_nieten_a.png (1152x864, Beweis C/B)
+8 von 8 Objekten, Hintergrund rein (Rand max. Abweichung 4), Licht oben links, kein Text. Loecher (Mutter, Scheibe) sind magenta und damit nach dem Freistellen transparent, gewollt. **Gemini-Fehler:** Objektgroessen verschieden (Breite plus/minus 5,7 Prozent, bei Sechskant/Stern erwartbar), Kontur duenn (Korrektur wie Bild 1, 3 px Tinte). Alle Motive passen zum Schrott-Thema (Zahnrad, Mutter, Kreuzschraube).
+### Paket 01, Bild 3: studs_palette_chips_a.png (2304x1728, Beweis C)
+12 von 12 Feldern, Hintergrund rein (max. Abweichung 5), Licht oben links. **Farbtreue: Abweichung zur Soll-Farbe hoechstens 3 je Kanal in allen 12 Feldern** (Messung Medianfarbe der Mitte). Erkenntnis: Gemini trifft Hex-Werte bei glatten Flaechen praktisch exakt; Abweichungen in Bild 1 kamen vom Muster, nicht von Gemini. **Gemini-Fehler:** Feldgroesse schwankt um 6 Prozent in der Breite (Checkliste: 3); Form ist abgeschraegtes Quadrat statt "Rounded-Bevel-Plate" (ist aber der gewuenschte Fasen-Look); Nieten in den Ecken ohne Auftrag. Als Fusion mit dem Stil: passt.
