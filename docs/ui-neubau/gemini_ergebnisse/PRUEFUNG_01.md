@@ -32,3 +32,6 @@ Behoben: Konturfarbe und Konturdicke einheitlich (Beutel und Muenze jetzt dunkel
 Weiter offen: Schatten immer noch violett und nach links unten versetzt; Beutel hat nur schwachen Glanz, Zahnrad nur eine leichte Diagonale; Groessen noch leicht verschieden (Magnet kleiner).
 Entscheid fuer das Gesetz: Die gemessene Kontur von etwa 3 Prozent wird Gesetz (der Prompt hatte 6 bis 8 Prozent verlangt, das hat Gemini nie getroffen, 3 Prozent wirkt aber ebenfalls kraeftig). Der Gemini-Schatten entfaellt ganz: ab Paket 02 steht im Prompt "kein Schatten", ich zeichne den harten Schatten selbst im Spiel. Alle 20 Paket-Dateien wurden danach neu erzeugt (Kontur 3 Prozent, kein Schatten, Stil-Lock-Pfad = 01_stil_lock_v2.png).
 Status: Empfehlung "freigeben", wartet auf Dein Ja.
+
+---
+Freigabe: Paket 01 v2 ist vom Nutzer am 25.12.2026 als Stil-Lock freigegeben (Satz "Ja, v2 ist freigegeben").
