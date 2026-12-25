@@ -1,7 +1,7 @@
 # Paket 14: Leisten und Anzeigen
 
 ## 1. Diese Bilder anhaengen (in dieser Reihenfolge)
-- Dein freigegebenes Stil-Lock-Bild (Ergebnis von Paket 01) - ab Paket 02 IMMER mitschicken
+- docs/ui-neubau/gemini_ergebnisse/01_stil_lock_v2.png (freigegebenes Stil-Lock, ab Paket 02 IMMER mitschicken)
 - docs/ui-neubau/kit/2026-12-25/handy_hud_750x381.png
 - docs/ui-referenzen/004_simulator-ui-frame-set/slide_01.jpg (nur Inspiration Leisten)
 - docs/ui-referenzen/003_anime-ui-pack-24-screens/slide_01.jpg (nur Inspiration Leisten)
@@ -20,7 +20,7 @@ The attached screenshots show my CURRENT UI and my current style kit (Figma). Th
 
 THE ONE STYLE: "Candy Scrap Cartoon" (lock it in, never drift)
 A chunky, glossy, hand-painted look with a vector-clean finish, like top-tier mobile game UI.
-1. OUTLINE: every object has ONE thick, rounded, dark outline, never pure black. Very dark navy #0E111E on neutral objects, and a very dark version of the object's own hue on colored objects. About 6 to 8 percent of the icon size, round joins and caps, constant within one object.
+1. OUTLINE: every object has ONE thick, rounded, dark outline, never pure black. Very dark navy #0E111E on neutral objects, and a very dark version of the object's own hue on colored objects. About 3 percent of the icon width (measured on the approved style lock: 14 to 16 px on a 520 px icon), round joins and caps, IDENTICAL thickness on every object of every image.
 2. SHADING: exactly 3 tones per material (base, lighter highlight, darker shadow), soft-stepped cel shading with smooth gradients inside each step. No noise, no grain, no airbrush mush. Light comes from the TOP-LEFT, always.
 3. GLOSS: one clean white specular streak (soft diagonal) or rounded shine in the upper-left per object, plus one small white glint dot on shiny parts. Buttons, bands and cards get a lighter top half (glossy pillow look) and a darker, slightly thicker bottom edge for a chunky 3D feel.
 4. FACETS: icons are chunky toy-like objects with 3 to 4 clearly readable facets or planes (like a slightly beveled toy), seen very slightly from above, with big simple shapes and minimal tiny detail. Everything must still be recognizable at 32 px.
@@ -28,7 +28,7 @@ A chunky, glossy, hand-painted look with a vector-clean finish, like top-tier mo
 6. SHAPE LANGUAGE: soft, round, friendly, slightly oversized toy silhouettes. Corner radius about 20 percent of the shorter side on cards and windows; fully rounded pills on small buttons and tags.
 7. SURFACE PATTERNS (our twist): subtle tone-on-tone patterns of tiny gears, hex bolts, diamond plate and diagonal hazard stripes at 6 to 10 percent contrast on large surfaces only (header bands, card backs). Small domed rivets with a highlight on frame corners. A few tiny paint chips or scratches as personality, never dirt or rust texture.
 8. METAL ACCENTS: copper/brass trim lines on frames (gradient #FFD08A to #E0903A to #8A4A1A). Steel parts cool light blue-grey (#E3EAF7 to #A9B8D6 to #5C6B8F). Never muddy.
-9. DEPTH: a hard, offset, flat drop shadow directly beneath every element (about 5 percent of its height, #0E111E at 55 percent, NO blur), so everything looks like thick plastic or sheet metal.
+9. DEPTH: draw NO drop shadow and NO cast shadow in the image (the shadow is added later in the game engine, and a shadow on the magenta ruins the cut-out). Create the chunky feel only through the darker, slightly thicker bottom edge and the shading.
 10. COLOR: highly saturated, candy-bright but controlled. Each window or category owns ONE accent color (header band, its buttons, tags and icon backgrounds), so "color means area".
 11. NO photorealism, no 3D render look, no lens flares, no bloom, no glassmorphism blur, no neon-cyber glow, no emoji style, no flat Material look, no thin wireframe icons.
 
@@ -43,7 +43,7 @@ Contrast rule: every zone that will hold text must keep at least 4.5:1 between i
 ABSOLUTE RULES
 - NO TEXT, NO LETTERS, NO NUMBERS anywhere in the image (unless the task below explicitly lists exact words). Leave clean empty plates and pills for labels, because the real text is added in the game. No fake words, no logos, no watermarks.
 - No emoji, no glyph characters, no mockup scenes, no phones or hands, no perspective or tilt, no background scenery.
-- Every asset sits flat, orthographic, front-facing on a SOLID PURE MAGENTA background #FF00FF, with a generous clear margin between assets so I can key it out. Magenta must never appear inside any asset. No cast shadows on the background (only the hard offset shadow that belongs to the asset).
+- Every asset sits flat, orthographic, front-facing on a SOLID PURE MAGENTA background #FF00FF, with a generous clear margin between assets so I can key it out. Magenta must never appear inside any asset. No shadows of any kind outside or under the asset.
 - Frames, buttons and bars are perfectly symmetric left to right, with clean identical corners and tile-safe edges, so they can be cut into 9-slice pieces. No decoration crossing the center cut lines.
 - Same line weight, same light direction, same gloss style, same corner logic across ALL assets of ALL images. The approved STYLE LOCK image (attached) is the law.
 - Do not copy any existing game's UI, characters or icons. Silhouettes are original.
@@ -61,7 +61,7 @@ text, letters, numbers, watermark, signature, logo, emoji, glyph symbols, photor
 
 TASK: SHEET 14, BARS AND PILLS. On pure magenta, draw 6 EMPTY HUD elements in a 2 columns x 3 rows grid:
 (1) currency pill: dark navy pill with a round gold coin slot recessed on the left and an empty text zone, plus a small green square plus-button slot on the right, (2) health or XP bar in three variants stacked: empty track, half-filled orange fill, full green fill, each with a glossy fill and a dark recessed track, (3) segmented progress bar with 10 segments, 6 filled in cyan, (4) bag-capacity bar with a tick-mark scale underneath and a small bag icon slot, (5) timer pill with a round clock slot on the left and an empty text zone, (6) a Titan name bar: wide dark pill with a thin orange level bar inside and an empty name zone on top.
-Everything symmetric, hard offset shadows, no text.
+Everything symmetric, no text, no shadows.
 ```
 
 ## 3. Kurzer Negativ-Prompt (Deutsch, nur zur Erinnerung)

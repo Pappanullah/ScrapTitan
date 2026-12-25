@@ -24,3 +24,11 @@ Keep the same 6 icons, same shapes, same colors, same grid, same pure magenta ba
 5. Still no text, no letters, no numbers. Keep the background pure magenta #FF00FF.
 After the image, write the outline thickness in pixels you used.
 ```
+
+---
+# Version 2 (01_stil_lock_v2.png), geprueft 25.12.2026, Beweisstufe B
+Gemessen: alle sechs Konturen jetzt dunkelnavy und gleich dick: 14 bis 16 px bei 460 bis 580 px Icon-Groesse = 2,6 bis 3,0 Prozent. Hintergrund (255,1,251) bis (254,2,253), kein Text, nichts abgeschnitten, bei 32 px alle erkennbar.
+Behoben: Konturfarbe und Konturdicke einheitlich (Beutel und Muenze jetzt dunkelnavy), Muenze nicht mehr zu gross.
+Weiter offen: Schatten immer noch violett und nach links unten versetzt; Beutel hat nur schwachen Glanz, Zahnrad nur eine leichte Diagonale; Groessen noch leicht verschieden (Magnet kleiner).
+Entscheid fuer das Gesetz: Die gemessene Kontur von etwa 3 Prozent wird Gesetz (der Prompt hatte 6 bis 8 Prozent verlangt, das hat Gemini nie getroffen, 3 Prozent wirkt aber ebenfalls kraeftig). Der Gemini-Schatten entfaellt ganz: ab Paket 02 steht im Prompt "kein Schatten", ich zeichne den harten Schatten selbst im Spiel. Alle 20 Paket-Dateien wurden danach neu erzeugt (Kontur 3 Prozent, kein Schatten, Stil-Lock-Pfad = 01_stil_lock_v2.png).
+Status: Empfehlung "freigeben", wartet auf Dein Ja.
