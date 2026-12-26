@@ -142,9 +142,9 @@ function ToyHud.hereBubble(here: TextLabel): ()
 	ToyUi.mirror(here, word)
 end
 
-local TILES: { [string]: { tone: string, icon: string, order: number } } = {
-	map = { tone = "cyan", icon = "karte", order = 0 },
-	gear = { tone = "orange", icon = "werkzeugkiste", order = 1 },
+local TILES: { [string]: { tone: string, icon: string, order: number, key: string? } } = {
+	map = { tone = "cyan", icon = "karte", order = 0, key = "M" },
+	gear = { tone = "orange", icon = "werkzeugkiste", order = 1, key = "H" },
 	book = { tone = "violet", icon = "buch", order = 2 },
 }
 
@@ -172,6 +172,10 @@ function ToyHud.tile(button: TextButton, kind: string): ()
 	ToyUi.fit(word, if touch then 15 else 20)
 	ToyUi.mirror(button, word)
 	UiTheme.addButtonJuice(button)
+	-- am PC steht die Taste dabei
+	if spec.key and not touch then
+		ToyUi.chip(button)(spec.key)
+	end
 end
 
 -- Zahnrad oben rechts
@@ -301,6 +305,29 @@ function ToyHud.titanBar(
 	badge.Position = UDim2.new(1, -90, 1, -4)
 end
 
+-- gruener Punkt am SHOP, solange etwas bezahlbar ist
+local function _shopDot(pill: GuiObject, show: boolean): ()
+	local screen = pill:FindFirstAncestorOfClass("ScreenGui")
+	local row = screen and screen:FindFirstChild("StartMenuRow")
+	local shop = row and row:FindFirstChild("StartShopBtn")
+	if not shop or not shop:IsA("GuiObject") then
+		return
+	end
+	local dot = shop:FindFirstChild("ToyDot") :: Frame?
+	if not dot then
+		local made = Instance.new("Frame")
+		made.Name = "ToyDot"
+		made.AnchorPoint = Vector2.new(0.5, 0.5)
+		made.Position = UDim2.new(1, -7, 0, 4)
+		made.Size = UDim2.fromOffset(18, 18)
+		made.ZIndex = shop.ZIndex + 9
+		made.Parent = shop
+		ToyUi.plate(made, "green", { round = true, height = 18, gloss = false })
+		dot = made
+	end
+	(dot :: Frame).Visible = show
+end
+
 -- "Naechstes Ziel" unten mittig; gibt die Bild-Halter je Ziel zurueck
 function ToyHud.goal(pill: TextButton, bar: Frame, label: TextLabel, icons: { [string]: Frame }): ()
 	local touch = UiTheme.isSmallScreen()
@@ -362,7 +389,7 @@ function ToyHud.goal(pill: TextButton, bar: Frame, label: TextLabel, icons: { [s
 		table.insert(pulses, { scale = scale, tween = tween })
 	end
 	local function pulse(): ()
-		local ready = bar.Size.X.Scale >= 1 and ToyUi.motion()
+		local ready = pill.Visible and bar.Size.X.Scale >= 1 and ToyUi.motion()
 		for _, entry in pulses do
 			if ready then
 				entry.tween:Play()
@@ -373,7 +400,14 @@ function ToyHud.goal(pill: TextButton, bar: Frame, label: TextLabel, icons: { [s
 		end
 	end
 	bar:GetPropertyChangedSignal("Size"):Connect(pulse)
+	pill:GetPropertyChangedSignal("Visible"):Connect(pulse)
 	pulse()
+
+	local function dot(): ()
+		_shopDot(pill, pill:GetAttribute("Affordable") == true)
+	end
+	pill:GetAttributeChangedSignal("Affordable"):Connect(dot)
+	dot()
 end
 
 -- Bonus-Uhr oben rechts

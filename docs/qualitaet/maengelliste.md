@@ -1224,11 +1224,11 @@ Beweisstufen A–E siehe Skill. Nummern werden nie neu vergeben.
 | M-1220 | Spielzeug-Pruefer NOERGLER | Shop, Karte und alle Fenster | HUD neuer Stil, Fenster alter Studs-Stil -> **Fenster nacheinander auf ToyUi umbauen (Shop zuerst)** | S | offen | B |
 | M-1221 | Spielzeug-Pruefer KIND | HUD Geld-Pille | Muenze zeigt Schraubenschluessel statt Geld -> **neue Muenze aus dem Atlas (haengt am Hochladen)** | M | offen | B |
 | M-1222 | Spielzeug-Pruefer UI-GESTALTER | HUD PC | Kacheln 90x90 neben Menueknoepfen 204x84 und Zahnrad 52x52 wirken ungleich -> **Kacheln und Zahnrad mit dem HUD-Faktor vergroessern** | M | offen | B |
-| M-1223 | Spielzeug-Pruefer PROFI | HUD PC, Kacheln | M und H funktionieren ohne Tastenplakette -> **Plakette auch an Karte und Gear** | L | offen | B |
-| M-1224 | Spielzeug-Pruefer NEULING | Ziel-Leiste | Buy now klingt nach echtem Geld -> **Jetzt holen bzw. Upgrade verwenden, Uebersetzung mitziehen** | M | offen | B |
+| M-1223 | Spielzeug-Pruefer PROFI | HUD PC, Kacheln | M und H funktionieren ohne Tastenplakette -> **Plakette auch an Karte und Gear** | L | behoben | B, Foto PC: M und H an Karte und Gear |
+| M-1224 | Spielzeug-Pruefer NEULING | Ziel-Leiste | Buy now klingt nach echtem Geld -> **Jetzt holen bzw. Upgrade verwenden, Uebersetzung mitziehen** | M | behoben | B, Ziel heisst Upgrade, Uebersetzung mitgezogen |
 | M-1225 | Spielzeug-Pruefer KIND | Bonus-Pille | Tippen bewirkt nichts und Inhalt unklar -> **beim Antippen kurz zeigen, was es nach Ablauf gibt** | M | offen | D |
-| M-1226 | Spielzeug-Pruefer SPIELDESIGNER | SHOP-Knopf | nur die Ziel-Leiste pulsiert, SHOP nicht -> **kleiner Punkt am SHOP, wenn etwas bezahlbar ist** | L | offen | B |
-| M-1227 | Spielzeug-Pruefer LEISTUNGSMESSER | Ziel-Leiste | Puls-Tween laeuft auch bei unsichtbarer Leiste -> **nur bei sichtbarer Leiste spielen** | L | offen | D |
+| M-1226 | Spielzeug-Pruefer SPIELDESIGNER | SHOP-Knopf | nur die Ziel-Leiste pulsiert, SHOP nicht -> **kleiner Punkt am SHOP, wenn etwas bezahlbar ist** | L | behoben | B, gruener Punkt am SHOP, Foto PC und Handy |
+| M-1227 | Spielzeug-Pruefer LEISTUNGSMESSER | Ziel-Leiste | Puls-Tween laeuft auch bei unsichtbarer Leiste -> **nur bei sichtbarer Leiste spielen** | L | behoben | D, Puls nur bei sichtbarer Leiste |
 | M-1228 | Spielzeug-Pruefer UI-GESTALTER | HUD Start | HUD erscheint ohne Einblenden -> **kurzes gestaffeltes Aufploppen (ToyUi.pop), in Ruhige Bilder aus** | M | offen | D |
 | M-1229 | Spielzeug-Pruefer KUENSTLER | Titan-Leiste | Lebensbalken orange, Plakette und Schneiden rot -> **Balkenfarbe und Bedeutung festlegen (Leben = rot oder gruen nach rot)** | L | offen | B |
 | M-1230 | Spielzeug-Pruefer TIKTOK-ZUSCHAUER | Geld-Pille | Muenzen kommen an, der Betrag wippt nur schwach -> **Betrag kurz gross und hell aufblitzen lassen** | L | offen | E |

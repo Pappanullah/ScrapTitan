@@ -129,6 +129,7 @@ function NextGoalPill.init(screenGui: ScreenGui, openShop: () -> ()): ()
 		for name, holder in icons do
 			holder.Visible = name == bestName
 		end
+		pill:SetAttribute("Affordable", state.cash >= bestCost)
 		-- volle Tasche geht vor: erst verkaufen, dann kaufen
 		if state.currentWeight >= 0.85 * math.max(1, state.maxWeight) then
 			bar.Size = UDim2.fromScale(1, 1)
@@ -147,7 +148,7 @@ function NextGoalPill.init(screenGui: ScreenGui, openShop: () -> ()): ()
 			return
 		end
 		label.Text = if state.cash >= bestCost
-			then string.format("Kaufe jetzt: %s — $%s", bestName, WindowKit.money(bestCost))
+			then string.format("Upgrade: %s — $%s", bestName, WindowKit.money(bestCost))
 			else string.format(
 				"Ziel: %s — noch $%s",
 				bestName,
