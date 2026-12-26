@@ -1300,3 +1300,15 @@ Beweisstufen A–E siehe Skill. Nummern werden nie neu vergeben.
 | M-1296 | Spielzeug-Pruefer Optionen | Optionen Effekte Bild | Stern steht nicht erkennbar fuer Geraeusche -> **eigenes Bild fuer Effekte** | M | offen | B, Foto optionen_toy_nachher_pc |
 | M-1297 | Spielzeug-Pruefer Optionen | Optionen Ton Seite | etwa 30 Punkte leer unter den Kacheln -> **Kacheln hoeher** | L | offen | B, Studio-Bild |
 | M-1298 | Spielzeug-Pruefer Optionen | Optionen Regler Handy | feine Schritte sind mit dem Daumen schwer -> **Minus und Plus neben dem Regler** | L | offen | E |
+| M-1299 | Spielzeug-Pruefer Geschenk | Geschenk Fenster | Karten im alten Stil -> **bunte Tageskarten mit Bild, Haken und Gold-Schein** | H | behoben | B, Foto geschenk_toy_nachher_pc/handy |
+| M-1300 | Spielzeug-Pruefer Geschenk | Geschenk Betraege | Karte zeigte den Grundbetrag, gezahlt wird mit Serien-Bonus (Tag 3: 450 gezeigt, 518 gezahlt) -> **Betrag wie der Server zahlt** | H | behoben | B, Tag 2 abgeholt: Meldung und Karte 300; D fuer Tag 3 |
+| M-1301 | Spielzeug-Pruefer Geschenk | Geschenk Handy Knopf | Abholen-Knopf nur 42 Punkte hoch -> **Fenster am Handy niedriger, Knopf 45** | M | behoben | B, gemessen |
+| M-1302 | Spielzeug-Pruefer Geschenk | Geschenk Serien-Bonus | niemand sieht, warum Tag 3 mehr gibt -> **kurze Zeile Serie +15 Prozent** | M | offen | B, Foto geschenk_toy_nachher_pc |
+| M-1303 | Spielzeug-Pruefer Geschenk | Geschenk Tag 7 | "+$18/s" sagt nicht, was man bekommt -> **Wort Titan-Kern dazu** | M | offen | B, Foto geschenk_toy_nachher_pc |
+| M-1304 | Spielzeug-Pruefer Geschenk | Geschenk Tag 7 Bild | lila Stein sieht nicht nach Kern aus -> **eigenes Kern-Bild** | L | offen | B, Studio-Bild |
+| M-1305 | Spielzeug-Pruefer Geschenk | Geschenk Muenzbilder | Tag 3 bis 6 haben dasselbe Bild trotz steigender Betraege -> **Haufen, Sack, Truhe** | M | offen | B, Foto geschenk_toy_nachher_pc |
+| M-1306 | Spielzeug-Pruefer Geschenk | Geschenk und Bonus-Uhr | oben rechts und im Menue dasselbe Paket fuer zwei Dinge -> **anderes Bild fuer die Bonus-Uhr** | M | offen | B, Studio-Bild HUD |
+| M-1307 | Spielzeug-Pruefer Geschenk | Geschenk Wartezeit | nur volle Stunden -> **Stunden und Minuten** | L | offen | B, Studio-Bild |
+| M-1308 | Spielzeug-Pruefer Geschenk | Geschenk Serie | nirgends steht, was bei einem verpassten Tag passiert -> **ein Satz unter den Karten** | M | offen | D |
+| M-1309 | Spielzeug-Pruefer Geschenk | Geschenk Handy Bilder | Bilder in den Karten klein -> **groesser, Betrag darunter** | L | offen | B, Foto geschenk_toy_nachher_handy |
+| M-1310 | Spielzeug-Pruefer Geschenk | Geschenk Karte antippen | Tipp auf die heutige Karte tut nichts -> **auch dort abholen** | L | offen | D |

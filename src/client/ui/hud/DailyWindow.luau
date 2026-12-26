@@ -14,6 +14,8 @@ local WindowKit = require(script.Parent:WaitForChild("WindowKit"))
 local ShopIcons = require(script.Parent:WaitForChild("ShopIcons"))
 local UiKit = require(script.Parent.Parent:WaitForChild("UiKit"))
 local StudsUi = require(ui:WaitForChild("StudsUi"))
+local ToyWindow = require(ui:WaitForChild("ToyWindow"))
+local DailyToyView = require(script.Parent:WaitForChild("DailyToyView"))
 
 local DailyWindow = {}
 
@@ -36,13 +38,8 @@ local function _untilNext(): string
 	return string.format("Neues Geschenk in %d Min", math.max(1, math.ceil(left / 60)))
 end
 
-function DailyWindow.create(parent: Instance)
-	local shell = UiTheme.createModalShell(
-		parent,
-		"GESCHENK",
-		UiTheme.COLORS.ACCENT_GOLD,
-		UDim2.fromOffset(640, 350)
-	)
+-- alter Aufbau (Studs-Stil), falls der Spielzeug-Stil aus ist
+local function _classic(shell: any)
 	-- Studs-Stil (Welle 7): Rahmen, X-Knopf und gruene Platte im Abholen-Knopf; fehlt ein Bild, bleibt der alte Look
 	local studsWindow = StudsUi.skinWindow(
 		shell.root,
@@ -178,6 +175,19 @@ function DailyWindow.create(parent: Instance)
 			shell.setVisible(true)
 		end,
 	}
+end
+
+function DailyWindow.create(parent: Instance)
+	local shell = UiTheme.createModalShell(
+		parent,
+		"GESCHENK",
+		UiTheme.COLORS.ACCENT_GOLD,
+		UDim2.fromOffset(640, 350)
+	)
+	if ToyWindow.skin(shell, "red", "geschenk", UiTheme.phoneSize(60, 0)) then
+		return DailyToyView.build(shell)
+	end
+	return _classic(shell)
 end
 
 return DailyWindow
