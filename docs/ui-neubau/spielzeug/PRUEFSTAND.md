@@ -12,4 +12,17 @@ Schrift: Montserrat Black und Fredoka SemiBold als Ersatz, weil Figma kein Gotha
 | `figma/shop_pc_b.png` | 1:137 | B: heller Rahmen, blaue Karten (wie Mockup) |
 | `figma/shop_handy_b.png` | 1:272 | B auf 874x402, Knoepfe und Reiter 44 Punkte, Schrift ab 14 |
 
-Stand 26.12.2026: wartet auf das Bild-Ja des Nutzers (A, B oder keins). Danach dieselben Bausteine fuer HUD und die uebrigen Fenster.
+**Entscheidung 26.12.2026: Variante B** (heller Rahmen #4E59A6 nach #3A4286, blaue Karten). Damit ist M-1184/M-1189 festgelegt: zwei Fenstertoene.
+
+## HUD (Stil B)
+
+| Bild | Node | Groesse | belegte Flaeche |
+|---|---|---|---|
+| `figma/hud_pc.jpg` | 3:2 | 1920x1080 | 13 % |
+| `figma/hud_pc_breit.jpg` | 3:136 | 1920x477 | 18 % |
+| `figma/hud_handy.jpg` | 3:270 | 874x402 (2x) | 19 % |
+
+In Figma durchsichtig gebaut, lokal ueber `docs/neubau-360/fotos/hud_szene_erkunden_sauber.jpg` gelegt (`hud_auf_foto.py`, nichts hochgeladen).
+Gemessen in Figma: keine Ueberlappung, nichts ueber dem Rand, kleinste Schrift 14.
+Nicht nachgebaut: Roblox-Leiste oben links, Stick, Sprungknopf, Lebensanzeige (Handy-Bild zeigt nur deren Platz).
+Stand: wartet auf das Bild-Ja fuer das HUD; danach Pruefer-Runde und die uebrigen Fenster.
