@@ -1077,3 +1077,9 @@ Beweisstufen A–E siehe Skill. Nummern werden nie neu vergeben.
 | M-1074 | Pruefer KIND | Geschenk Tageskarten | Tageskarten behalten den blauen Material-v5-Rahmen, nur der Fensterrahmen ist neu -> **Tageskarten mit karte_01 oder eigenem Bild** | M | offen | B |
 | M-1075 | Pruefer NOERGLER | Geschenk Zustand | Zustand "heute abgeholt" (gruene Karte, Wartezeit statt Knopf) nicht fotografiert -> **Zustand stellen und fotografieren** | M | offen | E |
 | M-1076 | Pruefer NEULING | Sammlung Reiter | Reiter CORES und COLORS im Studs-Rahmen nicht fotografiert; Wechsel per Klick nicht getestet -> **am Geraet pruefen** | L | offen | E |
+| M-1077 | Pruefer LEISTUNGSMESSER | Welle 8 Handy-Vorher | Handy-Vorher-Fotos der sieben Fenster fehlen (nur PC-Vorher) -> **bei der naechsten Welle Vorher-Foto PC und Handy vor der ersten Aenderung** | M | offen | B |
+| M-1078 | Pruefer UI-GESTALTER | Stil-Fenster | Untere Kartenreihe ragt aus dem Fenster, Karten ueberlappen sich (vorbestehend, im neuen Rahmen sichtbar) -> **Raster mit festen Zeilenhoehen und Scrollbereich** | H | offen | B, Bild PC und Handy |
+| M-1079 | Pruefer ELTERNTEIL | Starterpaket | Echter Kaufzustand (Robux-Preis, gruener Studs-Knopf) in Studio nicht pruefbar, nur "Bald da" gesehen -> **am Geraet mit echter Artikelnummer pruefen** | M | offen | E |
+| M-1080 | Pruefer KUENSTLER | Pass und Handel | Eigene Reiter (hell/dunkel Blau) passen nicht zum Studs-Rahmen -> **auf skinTab umbauen** | M | offen | B |
+| M-1081 | Pruefer NEULING | Buch Begleiter | Zeilen zeigen leere gruene Knoepfe ohne Beschriftung und ohne Namen (Testprofil oder Fehler?) -> **Ursache klaeren, Text pruefen** | H | offen | B, Bild PC und Handy |
+| M-1082 | Pruefer TIKTOK-ZUSCHAUER | Talente, Drohnen, Pass | Karten und Zeilen im alten bunten Look neben neuem Rahmen -> **karte_01 und zeile_01 einbauen (naechste Welle)** | M | offen | B |

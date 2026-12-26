@@ -13,6 +13,7 @@ local Remotes = require(Shared:WaitForChild("network"):WaitForChild("Remotes"))
 local ui = script.Parent.Parent
 local UiTheme = require(ui:WaitForChild("UiTheme"))
 local WindowKit = require(script.Parent:WaitForChild("WindowKit"))
+local StudsUi = require(ui:WaitForChild("StudsUi"))
 
 local StyleWindow = {}
 
@@ -84,6 +85,16 @@ function StyleWindow.create(parent: Instance)
 		"STIL",
 		UiTheme.COLORS.ACCENT_MAGENTA,
 		UDim2.fromOffset(700, 350)
+	)
+	-- Studs-Stil (Welle 8): Rahmen, X-Knopf und Reiter aus den eigenen Bildern; fehlt ein Bild, bleibt der alte Look
+	local studsWindow = StudsUi.skinWindow(
+		shell.root,
+		shell.header,
+		shell.title,
+		shell.closeBtn,
+		shell.body,
+		UiTheme.COLORS.INK,
+		UiTheme.phoneSize(30, 10)
 	)
 	local body = shell.body
 
@@ -187,6 +198,7 @@ function StyleWindow.create(parent: Instance)
 		end
 	end
 
+	local studsTabs: { [number]: (active: boolean) -> () } = {}
 	local choose = WindowKit.tabs(
 		body,
 		{ "DOCK", "TITEL" },
@@ -194,8 +206,14 @@ function StyleWindow.create(parent: Instance)
 		function(index: number)
 			skinPage.Visible = index == 1
 			titlePage.Visible = index == 2
+			for i, setTab in studsTabs do
+				setTab(i == index)
+			end
 		end
 	)
+	if studsWindow then
+		studsTabs = StudsUi.skinTabs(body, 2, UiTheme.COLORS.INK, UiTheme.COLORS.TEXT_MAIN)
+	end
 
 	return {
 		shell = shell,

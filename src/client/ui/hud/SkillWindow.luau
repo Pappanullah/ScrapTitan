@@ -12,6 +12,7 @@ local ui = script.Parent.Parent
 local UiTheme = require(ui:WaitForChild("UiTheme"))
 local WindowKit = require(script.Parent:WaitForChild("WindowKit"))
 local ShopIcons = require(script.Parent:WaitForChild("ShopIcons"))
+local StudsUi = require(ui:WaitForChild("StudsUi"))
 
 local SkillWindow = {}
 
@@ -37,6 +38,16 @@ function SkillWindow.create(parent: Instance)
 		"TALENTE",
 		UiTheme.COLORS.ACCENT_CYAN,
 		UDim2.fromOffset(700, 350)
+	)
+	-- Studs-Stil (Welle 8): Rahmen, X-Knopf und Reiter aus den eigenen Bildern; fehlt ein Bild, bleibt der alte Look
+	local studsWindow = StudsUi.skinWindow(
+		shell.root,
+		shell.header,
+		shell.title,
+		shell.closeBtn,
+		shell.body,
+		UiTheme.COLORS.INK,
+		UiTheme.phoneSize(30, 10)
 	)
 	local body = shell.body
 
@@ -159,6 +170,7 @@ function SkillWindow.create(parent: Instance)
 		end
 	end
 
+	local studsTabs: { [number]: (active: boolean) -> () } = {}
 	local choose = WindowKit.tabs(
 		body,
 		PATH_TABS,
@@ -168,8 +180,14 @@ function SkillWindow.create(parent: Instance)
 				page.Visible = i == index
 			end
 			points.Visible = index < 4
+			for i, setTab in studsTabs do
+				setTab(i == index)
+			end
 		end
 	)
+	if studsWindow then
+		studsTabs = StudsUi.skinTabs(body, #PATH_TABS, UiTheme.COLORS.INK, UiTheme.COLORS.TEXT_MAIN)
+	end
 	choose(1)
 
 	return {

@@ -365,6 +365,26 @@ function StudsUi.skinTab(button: TextButton, ink: Color3, light: Color3): ((acti
 	end
 end
 
+-- Alle Reiter einer WindowKit.tabs-Reihe (Tab1..TabN im Body) auf einmal; Index -> Umschalter
+function StudsUi.skinTabs(
+	body: GuiObject,
+	count: number,
+	ink: Color3,
+	light: Color3
+): { [number]: (active: boolean) -> () }
+	local result: { [number]: (active: boolean) -> () } = {}
+	for i = 1, count do
+		local tabButton = body:FindFirstChild("Tab" .. tostring(i))
+		local setTab = if tabButton and tabButton:IsA("TextButton")
+			then StudsUi.skinTab(tabButton, ink, light)
+			else nil
+		if setTab then
+			result[i] = setTab
+		end
+	end
+	return result
+end
+
 -- Preis-Knopf: gruene Platte als Haut; die Schrift bekommt die dunkle Farbe. Gibt die Haut zurueck (Faerbung je Zustand).
 function StudsUi.skinPrice(button: TextButton, ink: Color3, height: number?): ImageLabel?
 	StudsUi.strip(button)

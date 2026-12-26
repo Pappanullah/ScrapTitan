@@ -12,6 +12,7 @@ local ui = script.Parent.Parent
 local UiTheme = require(ui:WaitForChild("UiTheme"))
 local WindowKit = require(script.Parent:WaitForChild("WindowKit"))
 local ShopIcons = require(script.Parent:WaitForChild("ShopIcons"))
+local StudsUi = require(ui:WaitForChild("StudsUi"))
 
 local DroneWindow = {}
 
@@ -52,6 +53,16 @@ function DroneWindow.create(parent: Instance)
 		"DROHNEN",
 		UiTheme.COLORS.ACCENT_CYAN,
 		UDim2.fromOffset(700, 320)
+	)
+	-- Studs-Stil (Welle 8): Rahmen und X-Knopf; fehlt ein Bild, bleibt der alte Look
+	StudsUi.skinWindow(
+		shell.root,
+		shell.header,
+		shell.title,
+		shell.closeBtn,
+		shell.body,
+		UiTheme.COLORS.INK,
+		UiTheme.phoneSize(40, 12)
 	)
 	local player = Players.LocalPlayer
 	local cash = 0

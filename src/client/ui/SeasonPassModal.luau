@@ -8,6 +8,7 @@ local SeasonPassConfig = require(Shared:WaitForChild("config"):WaitForChild("Sea
 local Remotes = require(Shared:WaitForChild("network"):WaitForChild("Remotes"))
 
 local UiTheme = require(script.Parent:WaitForChild("UiTheme"))
+local StudsUi = require(script.Parent:WaitForChild("StudsUi"))
 
 local SeasonPassModal = {}
 
@@ -19,6 +20,16 @@ function SeasonPassModal.create(parent: Instance)
 		"PASS & SCHMIEDE",
 		UiTheme.COLORS.ACCENT_CYAN,
 		UDim2.fromOffset(740, UiTheme.phoneSize(500, 360))
+	)
+	-- Studs-Stil (Welle 8): Rahmen und X-Knopf aus den eigenen Bildern; fehlt ein Bild, bleibt der alte Look
+	StudsUi.skinWindow(
+		shell.root,
+		shell.header,
+		shell.title,
+		shell.closeBtn,
+		shell.body,
+		UiTheme.COLORS.INK,
+		UiTheme.phoneSize(30, 10)
 	)
 	local body = shell.body
 

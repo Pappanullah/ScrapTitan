@@ -16,6 +16,7 @@ local ui = script.Parent.Parent
 local UiTheme = require(ui:WaitForChild("UiTheme"))
 local ShopIcons = require(script.Parent:WaitForChild("ShopIcons"))
 local WindowKit = require(script.Parent:WaitForChild("WindowKit"))
+local StudsUi = require(ui:WaitForChild("StudsUi"))
 
 local StarterPackWindow = {}
 
@@ -33,6 +34,16 @@ function StarterPackWindow.init(
 		"STARTERPAKET",
 		UiTheme.COLORS.ACCENT_GOLD,
 		UDim2.fromOffset(440, 340)
+	)
+	-- Studs-Stil (Welle 8): Rahmen, X-Knopf und Reiter aus den eigenen Bildern; fehlt ein Bild, bleibt der alte Look
+	local studsWindow = StudsUi.skinWindow(
+		shell.root,
+		shell.header,
+		shell.title,
+		shell.closeBtn,
+		shell.body,
+		UiTheme.COLORS.INK,
+		UiTheme.phoneSize(30, 10)
 	)
 	local body = shell.body
 
@@ -52,6 +63,9 @@ function StarterPackWindow.init(
 	buy.Position = UDim2.new(0, 20, 1, -66)
 	buy.Size = UDim2.new(1, -40, 0, 60)
 	buy.TextSize = 28
+	if studsWindow and product.id > 0 then
+		StudsUi.skinTextButton(buy, UiTheme.COLORS.INK, 60)
+	end
 	if product.id > 0 then
 		buy.Text = tostring(product.priceRobux) .. " Robux"
 		-- der echte Preis kann je nach Land anders sein als der in der Konfiguration

@@ -16,6 +16,8 @@ local UiKit = require(script.Parent.Parent:WaitForChild("ui"):WaitForChild("UiKi
 local WindowKit =
 	require(script.Parent.Parent:WaitForChild("ui"):WaitForChild("hud"):WaitForChild("WindowKit"))
 
+local StudsUi = require(script.Parent.Parent:WaitForChild("ui"):WaitForChild("StudsUi"))
+
 local CollectionController = {}
 
 local COLORS = UiTheme.COLORS
@@ -104,6 +106,16 @@ function CollectionController.init(): ()
 		"BUCH",
 		COLORS.ACCENT_MAGENTA,
 		UDim2.fromOffset(UiTheme.phoneSize(860, 580), UiTheme.phoneSize(540, 340))
+	)
+	-- Studs-Stil (Welle 8): Rahmen, X-Knopf und Reiter aus den eigenen Bildern; fehlt ein Bild, bleibt der alte Look
+	local studsWindow = StudsUi.skinWindow(
+		shell.root,
+		shell.header,
+		shell.title,
+		shell.closeBtn,
+		shell.body,
+		COLORS.INK,
+		UiTheme.phoneSize(30, 10)
 	)
 	local body = shell.body
 
@@ -259,6 +271,7 @@ function CollectionController.init(): ()
 		end
 	end
 
+	local studsTabs: { [number]: (active: boolean) -> () } = {}
 	local choose = WindowKit.tabs(
 		body,
 		{ "BEGLEITER", "GEGNER", "ERFOLGE" },
@@ -267,8 +280,14 @@ function CollectionController.init(): ()
 			for i, page in pages do
 				page.Visible = i == index
 			end
+			for i, setTab in studsTabs do
+				setTab(i == index)
+			end
 		end
 	)
+	if studsWindow then
+		studsTabs = StudsUi.skinTabs(body, 3, COLORS.INK, COLORS.TEXT_MAIN)
+	end
 
 	Remotes.get("PetState").OnClientEvent:Connect(function(payload: State)
 		state = payload
