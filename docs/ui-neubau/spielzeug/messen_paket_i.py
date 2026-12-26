@@ -31,6 +31,16 @@ KAESTEN = {
         "Karte": [(x, y, x + 184, y + 193) for y in (265, 481) for x in (268, 476, 684, 892)],
         "Knopf": [(927, 625, 1041, 662)],
     }),
+    "i3_inventar": ((1344, 756), {
+        "Fenster": [(182, 115, 1160, 697)],
+        "Titelband": [(387, 60, 957, 163)],
+        "Schliessen": [(1112, 95, 1178, 162)],
+        "Slot": [(x, y, x + 96, y + 96) for y in (206, 322, 438, 554) for x in (226, 342, 458, 574, 691)],
+        "Detail": [(827, 190, 1133, 663)],
+        "Vorschau": [(846, 210, 1113, 377)],
+        "Wertzeile": [(846, y, 1113, y + 38) for y in (435, 481, 528)],
+        "Knopf": [(848, 588, 995, 642), (1011, 588, 1113, 642)],
+    }),
     "i4_karte": ((1344, 756), {
         "Titelband": [(375, 35, 975, 162)],
         "Schliessen": [(1226, 38, 1307, 117)],
@@ -79,6 +89,7 @@ KAESTEN = {
 # Farbproben: Bild -> [(Name, x, y, Sollfarbe)]
 PROBEN = {
     "i2_shop": [("Koerper links", 248, 500, "2A3170"), ("Koerper Mitte", 464, 560, "2A3170")],
+    "i3_inventar": [("Rahmen", 195, 500, "2A3170"), ("Rasterflaeche", 334, 250, "2A3170"), ("Detailkasten", 836, 480, "2A3170")],
     "i5_ziele": [("Koerper links", 280, 560, "2A3170"), ("Koerper oben", 320, 140, "2A3170")],
     "i6_einstellungen_a": [("Innenflaeche", 590, 270, "2A3170"), ("Rahmen", 291, 500, "2A3170")],
     "i7_belohnung": [("Popup links", 395, 400, "FFF3D6"), ("Popup rechts", 950, 400, "FFF3D6")],
@@ -87,6 +98,7 @@ PROBEN = {
 # Konturproben: waagerechter Schnitt ueber die linke Aussenkante (Bild, x0, x1, y)
 KANTEN = {
     "i2_shop": (222, 240, 500),
+    "i3_inventar": (174, 190, 400),
     "i5_ziele": (260, 278, 560),
     "i6_einstellungen_a": (274, 292, 500),
     "i7_belohnung": (360, 378, 400),

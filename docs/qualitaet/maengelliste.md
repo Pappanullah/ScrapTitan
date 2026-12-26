@@ -1187,3 +1187,8 @@ Beweisstufen A–E siehe Skill. Nummern werden nie neu vergeben.
 | M-1184 | Pruefer KUENSTLER | Fensterkoerper | Heller Rahmen #444D94 (Abstand 52) um Innenflaeche, Gesetzbuch sagt flach #2A3170 -> **im Figma-Pruefstand beide Varianten zeigen und eine festlegen** | M | offen | C |
 | M-1185 | Pruefer TIKTOK-ZUSCHAUER | Alle Mockups | Hintergrund ist eine Comic-Welt, die nicht wie das 3D-Spiel aussieht -> **Figma-Pruefstand mit echten Spielfotos als Hintergrund** | M | offen | B |
 | M-1186 | Pruefer KIND | Handy-Mockup | Kein Lebensbalken (fehlte im Prompt), Zahnrad nur 9,4 % Hoehe -> **Leben oben links, Zahnrad ab 12 %** | M | offen | C |
+
+| M-1187 | Pruefer SPIELDESIGNER | Inventar-Mockup | Wertzeilen mit Schwert, Schild, Zahnrad; ein Kern hat Wert, Geld je Sekunde, Gewicht -> **diese drei Werte zeigen, Knoepfe nach echten Aktionen** | M | offen | D |
+| M-1188 | Pruefer PROFI | Inventar auf Handy | Knoepfe 7,1 % Hoehe = 29 Punkte bei 402, Soll 44 -> **Handy-Layout mit Knoepfen ab 44 Punkten** | H | offen | C |
+| M-1189 | Pruefer KUENSTLER | Inventar-Detailkasten | dritter Blauton #5767AC (Abstand 92) zusaetzlich zu Rahmen und Flaeche -> **zusammen mit M-1184 auf zwei Toene festlegen** | L | offen | C |
+| M-1190 | Pruefer KIND | Inventar-Plaetze | Seltenheit nur als Farbe, bei Farbschwaeche nicht lesbar -> **Seltenheitsname im Detail und zweites Zeichen am Platz** | M | offen | E |

@@ -1,7 +1,7 @@
 # Ergebnis Paket I (Mockups je Bildschirm), 26.12.2026
 
-Eingang: 8 Bilder, davon 7 Bildschirme. Einstellungen kam zweimal (a, b), Inventar (Bild 3) fehlt.
-Urteil: 7 Mockups als STIL- und Aufbau-Vorlage angenommen. Keines ist eine Vorlage fuer Inhalt, Anzahl oder Masse.
+Eingang: 8 Bilder, davon 7 Bildschirme (Einstellungen zweimal); Inventar (Bild 3) kam als Nachlieferung.
+Urteil: 8 Mockups als STIL- und Aufbau-Vorlage angenommen. Keines ist eine Vorlage fuer Inhalt, Anzahl oder Masse.
 Messskript: `messen_paket_i.py` (Kaesten von Hand abgelesen, im Kontaktblatt am Bild geprueft).
 
 ## Messwerte
@@ -10,6 +10,7 @@ Messskript: `messen_paket_i.py` (Kaesten von Hand abgelesen, im Kontaktblatt am 
 |---|---|---|---|---|
 | i1 HUD | 1344x756 | nicht gemessen | nicht gemessen | keiner |
 | i2 Shop | 1344x756 | Koerper 5 und 7 | 13 | "BUY" (Fehler) |
+| i3 Inventar | 1344x756 | Rahmen 15, Raster 13, Detailkasten 92 | 19 | keiner |
 | i4 Karte | 1344x756 | nicht gemessen | nicht gemessen | Ziffern 5 bis 9 (Fehler) |
 | i5 Ziele | 1344x756 | Innen 7, Rahmen oben 45 | 10 | keiner |
 | i6 Einstellungen a | 1344x756 | Innen 5, Rahmen 52 | 6 | keiner |
@@ -34,6 +35,14 @@ Messskript: `messen_paket_i.py` (Kaesten von Hand abgelesen, im Kontaktblatt am 
 | Shop | Reiter | 5 | 21,1 / 24,1 | 10,7 | 7,7 |
 | Shop | Karten | 8 | 19,9 / 35,1 | 13,7 | 25,5 |
 | Shop | Kaufknopf | 1 | 69,0 / 82,7 | 8,5 | 4,9 |
+| Inventar | Fenster | 1 | 13,5 / 15,2 | 72,8 | 77,0 |
+| Inventar | Titelband | 1 | 28,8 / 7,9 | 42,4 | 13,6 |
+| Inventar | Schliessen | 1 | 82,7 / 12,6 | 4,9 | 8,9 |
+| Inventar | Plaetze (5 mal 4) | 20 | 16,8 / 27,2 | 7,1 | 12,7 |
+| Inventar | Detailkasten | 1 | 61,5 / 25,1 | 22,8 | 62,6 |
+| Inventar | Vorschaubild | 1 | 62,9 / 27,8 | 19,9 | 22,1 |
+| Inventar | Wertzeilen | 3 | 62,9 / 57,5 | 19,9 | 5,0 |
+| Inventar | Knoepfe | 2 | 63,1 / 77,8 | 9,3 | 7,1 |
 | Karte | Titelband | 1 | 27,9 / 4,6 | 44,6 | 16,8 |
 | Karte | Schliessen | 1 | 91,2 / 5,0 | 6,0 | 10,4 |
 | Karte | Legende | 1 | 1,6 / 87,3 | 28,7 | 9,9 |
@@ -76,6 +85,12 @@ Auf einem Handy mit 402 Punkten Hoehe (quer) waeren aus dem Shop-Mockup: Kaufkno
 | 3 Einstellungs-Reiter | TON, BILD | SettingsWindow.luau |
 | 9 Kartenknoten | mindestens 11 Gebiete | WorldConfig.luau, ZoneMapWindow.luau |
 | eigener Lebensbalken | Roblox-Lebensanzeige (nur Spielerliste abgeschaltet) | MainHud.luau |
+
+## Nachtrag Inventar
+
+- Plaetze 12,7 % Hoehe = 51 Punkte auf 402: bestanden. Knoepfe 7,1 % = 29 Punkte: durchgefallen.
+- 5 gesperrte Plaetze statt 4 bestellter; Auswahl mit Goldring vorhanden; kein Text.
+- Spiel (Beweis D, `src/shared/network/Remotes.luau`): ein Kern hat Name, Wert, Geld je Sekunde, Gewicht, Mutation. Angriff und Verteidigung gibt es nicht.
 
 ## Eigene Fehler im Prompt
 
@@ -165,4 +180,4 @@ Auf einem Handy mit 402 Punkten Hoehe (quer) waeren aus dem Shop-Mockup: Kaufkno
 
 ## Maengel
 
-M-1171 bis M-1186 in `docs/qualitaet/maengelliste.md`.
+M-1171 bis M-1190 in `docs/qualitaet/maengelliste.md`.
