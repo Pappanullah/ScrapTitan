@@ -2290,6 +2290,12 @@ local function _initRaidMvpBanner(screenGui: ScreenGui): ()
 		showToken += 1
 		local myToken = showToken
 
+		-- Spielzeug-Stil: eigene Sieg-Karte; die Tafel unten bleibt nur fuer den alten Stil
+		local toy = require(script.Parent:WaitForChild("hud"):WaitForChild("VictoryToyView"))
+		if toy.show(screenGui, titleText, subText) then
+			return
+		end
+
 		titleLbl.Text = titleText
 		subLbl.Text = subText
 

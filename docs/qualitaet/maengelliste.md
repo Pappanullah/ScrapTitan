@@ -1312,3 +1312,15 @@ Beweisstufen A–E siehe Skill. Nummern werden nie neu vergeben.
 | M-1308 | Spielzeug-Pruefer Geschenk | Geschenk Serie | nirgends steht, was bei einem verpassten Tag passiert -> **ein Satz unter den Karten** | M | offen | D |
 | M-1309 | Spielzeug-Pruefer Geschenk | Geschenk Handy Bilder | Bilder in den Karten klein -> **groesser, Betrag darunter** | L | offen | B, Foto geschenk_toy_nachher_handy |
 | M-1310 | Spielzeug-Pruefer Geschenk | Geschenk Karte antippen | Tipp auf die heutige Karte tut nichts -> **auch dort abholen** | L | offen | D |
+| M-1311 | Spielzeug-Pruefer Sieg | Sieg Einblendung | kleine dunkle Tafel unten, kein Sieg-Gefuehl -> **goldene Karte mit Pokal, Strahlen, Konfetti und hochzaehlendem Betrag** | H | behoben | B, Foto sieg_toy_nachher_pc/handy |
+| M-1312 | Spielzeug-Pruefer Sieg | Sieg Handy | Karte verdeckte die Knoepfe Gear und Book -> **unter die Knopfreihe gesetzt, kleiner** | M | behoben | B, Studio-Bild vorher und nachher |
+| M-1313 | Spielzeug-Pruefer Sieg | Sieg entkommen | untere Haelfte der Karte leer -> **ohne Belohnung flacher** | L | behoben | B, Foto sieg_toy_entkommen_pc |
+| M-1314 | Spielzeug-Pruefer Sieg | Sieg Zeitpunkt und Ort | Karte lag ueber dem Titan, dessen Fall man sehen will -> **am PC unter die Figur gesetzt, Titan bleibt frei** | M | behoben | B, Foto sieg_toy_vorher_pc / nachher_pc |
+| M-1315 | Spielzeug-Pruefer Sieg | Sieg wegtippen | Karte laesst sich nicht wegtippen -> **Tipp schliesst** | L | offen | D |
+| M-1316 | Spielzeug-Pruefer Sieg | Sieg Bester | niemand sieht, wer den meisten Schaden gemacht hat -> **Zeile Bester mit Name** | M | offen | D, Server schickt mvpName |
+| M-1317 | Spielzeug-Pruefer Sieg | Sieg Betrag gerundet | 12500 wird als 12.5K gezeigt -> **volle Zahl bei kleinen Betraegen** | L | offen | B, Foto sieg_toy_nachher_pc |
+| M-1318 | Spielzeug-Pruefer Sieg | Sieg entkommen Hinweis | nichts sagt, was als Naechstes kommt -> **Zeile naechster Titan** | M | offen | B, Foto sieg_toy_entkommen_pc |
+| M-1319 | Spielzeug-Pruefer Sieg | Sieg Ton | es spielt der Beute-Ton, kein eigener Sieg-Ton -> **eigener kurzer Jingle** | M | offen | D |
+| M-1320 | Spielzeug-Pruefer Sieg | Sieg Handy Figur | Karte liegt ueber der eigenen Figur -> **schmaler oder kuerzer** | L | offen | B, Foto sieg_toy_nachher_handy |
+| M-1321 | Spielzeug-Pruefer Sieg | Sieg entkommen Farbe | blau wie die Knoepfe, sieht antippbar aus -> **dunkles Grau-Blau** | L | offen | B, Foto sieg_toy_entkommen_pc |
+| M-1322 | Spielzeug-Pruefer Sieg | Sieg Einnahmen-Zahlen | kleine "+$193" und Muenzen fliegen ueber die Karte -> **waehrend der Karte ausblenden oder Karte nach oben legen** | L | offen | B, Foto sieg_toy_nachher_pc |
