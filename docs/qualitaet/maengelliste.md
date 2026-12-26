@@ -1060,10 +1060,10 @@ Beweisstufen A–E siehe Skill. Nummern werden nie neu vergeben.
 | M-1057 | Pruefer NOERGLER | StudsUi.skin | Haut-ZIndex haengt vom ZIndexBehavior ab; weitere Fenster mit Global-Modus koennten andere Reihenfolge haben -> **jedes neue Fenster einmal im Spiel pruefen** | M | offen | C |
 | M-1058 | Pruefer NEULING | Werkstatt Preis-Knopf | Rote Zahl auf dunkler Platte (Zustand nicht bezahlbar), Kontrast nicht gemessen -> **messen, >= 4,5:1** | M | behoben | B, kein roter Preis mehr, noch $X in Weiss |
 | M-1059 | Pruefer HACKER | Studio-Test | Werkstatt-Code lief nur als nicht gespeicherte Test-Kopie, in der Studio-Kopie ist slot_01 mit der Kennung von slot_02 belegt (nur Test) -> **vor Rojo-Verbindung Studio-Kopie nicht speichern** | M | offen | B |
-| M-1060 | Pruefer KIND | Karte Kacheln | Inselkacheln sind bunte Kaesten ohne Studs-Rahmen; Stilbruch zum neuen Fenster -> **Kachelrahmen im Studs-Stil (Gemini-Paket) oder Kachel mit Slot-Rand pruefen** | M | offen | B, Bild PC |
-| M-1061 | Pruefer NOERGLER | Karte Reise-Knopf | Beschriftung mit Preis ("Travel there $630") passt am Handy moeglicherweise nicht in den Knopf (134 px breit, Schrift 20); Textbreite im Spiel nicht belegt -> **am Handy mit echtem Preis messen, sonst Schrift verkleinern** | M | offen | E |
-| M-1062 | Pruefer NEULING | Karte Auswahl | Insel-Auswahl per Simulator-Klick nicht ausgeloest, Zustand "Insel gewaehlt" nicht fotografiert -> **am echten Geraet oder mit anderem Klickweg pruefen** | M | offen | B |
-| M-1063 | Pruefer LEISTUNGSMESSER | Karte PC | PC-Bildrate 66 in der Tagesszene, knapp ueber 60; Anteil des Fensters unbekannt -> **ohne Fenster gegenmessen** | L | offen | B |
+| M-1060 | Pruefer KIND | Karte Kacheln | Inselkacheln sind bunte Kaesten ohne Studs-Rahmen; Stilbruch zum neuen Fenster -> **Kachelrahmen im Studs-Stil (Gemini-Paket) oder Kachel mit Slot-Rand pruefen** | M | behoben | B, Foto karte_toy_nachher_pc (Spielzeug-Kacheln) |
+| M-1061 | Pruefer NOERGLER | Karte Reise-Knopf | Beschriftung mit Preis ("Travel there $630") passt am Handy moeglicherweise nicht in den Knopf (134 px breit, Schrift 20); Textbreite im Spiel nicht belegt -> **am Handy mit echtem Preis messen, sonst Schrift verkleinern** | M | behoben | B, Foto karte_toy_nachher_handy (Preis zweizeilig im Knopf) |
+| M-1062 | Pruefer NEULING | Karte Auswahl | Insel-Auswahl per Simulator-Klick nicht ausgeloest, Zustand "Insel gewaehlt" nicht fotografiert -> **am echten Geraet oder mit anderem Klickweg pruefen** | M | behoben | B, Foto karte_toy_nachher_pc (Auswahl und Reise gelaufen) |
+| M-1063 | Pruefer LEISTUNGSMESSER | Karte PC | PC-Bildrate 66 in der Tagesszene, knapp ueber 60; Anteil des Fensters unbekannt -> **ohne Fenster gegenmessen** | L | behoben | B, 70 Bilder/s mit offener Karte |
 | M-1064 | Pruefer UI-GESTALTER | Werkstatt Zeilen | Zeilenhaut am Handy nur 56 px hoch, Seitenbereiche des Bildes (Ring, Kapsel) gestaucht; zeile_02 (ausgebaut, Gold) im Spiel nicht gesehen -> **ein Teil voll ausbauen oder Zustand stellen und fotografieren** | M | behoben | B, Spielzeug-Stil ersetzt die Zeilen |
 | M-1065 | Pruefer KIND | Werkstatt Zeilen | zeile_03 (gesperrt) ist hochgeladen, aber kein Zustand nutzt sie -> **Zustand "nicht freigeschaltet" festlegen oder Bild streichen** | L | behoben | D, Zeilenbilder im Spielzeug-Stil nicht genutzt |
 | M-1066 | Pruefer UI-GESTALTER | Aufgaben Karten | Karten zeigen unter den Zahlen einen leeren Balkenkasten und viel Rahmen; Inhalt wirkt eng -> **Kartenhoehe oder Balken fuer Studs-Karte neu abstimmen** | M | offen | B, Bild PC |
@@ -1260,3 +1260,16 @@ Beweisstufen A–E siehe Skill. Nummern werden nie neu vergeben.
 | M-1256 | Spielzeug-Pruefer Werkstatt | Werkstatt Knopf zu wenig Geld | rote Preiszahl auf blauem Knopf schwer lesbar -> **noch $X in Weiss wie im Shop** | M | behoben | B, Foto werkstatt_max_toy_nachher_pc |
 | M-1257 | Spielzeug-Pruefer Werkstatt | Werkstatt Vorschau | Ausruestung ist im Fenster nicht an der Figur zu sehen -> **kleine Figur mit Teilen** | M | offen | E |
 | M-1258 | Spielzeug-Pruefer Werkstatt | Werkstatt Antippen | keine Bremse im Fenster gegen viele Kaufanfragen -> **kurze Sperre nach dem Tipp** | L | offen | D |
+| M-1259 | Spielzeug-Pruefer Karte | Karte Lage | Inseln stehen in einem Raster, die echte Lage und die Wege fehlen -> **Bruecken und Seilbahn andeuten** | M | offen | B |
+| M-1260 | Spielzeug-Pruefer Karte | Karte Handy Bilder | Inselbilder nur etwa 30 Punkte gross -> **groesser oder drei Spalten mit Wischen** | M | offen | B |
+| M-1261 | Spielzeug-Pruefer Karte | Karte Reise ohne Geld | Reise-Knopf bleibt gruen, wenn Geld fehlt -> **noch $X in Weiss wie in der Werkstatt** | M | offen | D |
+| M-1262 | Spielzeug-Pruefer Karte | Karte Inhalt | man sieht nicht, was es auf einer Insel gibt -> **eine Zeile mit Material und Gegnern** | M | offen | D |
+| M-1263 | Spielzeug-Pruefer Karte | Karte Titanen-Marke | 8/14 mit Krake erklaert sich erst nach dem Antippen -> **Wort Titanen in die Marke** | M | offen | B |
+| M-1264 | Spielzeug-Pruefer Karte | Karte Doppeltipp | zweiter Tipp auf die gewaehlte Insel tut nichts -> **zweiter Tipp reist** | L | offen | D |
+| M-1265 | Spielzeug-Pruefer Karte | Karte Handy Spalte | rechte Spalte vor der Auswahl fast leer -> **Bild und Name der Insel gross zeigen** | L | offen | B |
+| M-1266 | Spielzeug-Pruefer Karte | Karte Meer | flache blaue Flaeche -> **Wellenmuster** | L | offen | B |
+| M-1267 | Spielzeug-Pruefer Karte | Karte Auswahl PC | gewaehlte Kachel steht leicht schief -> **Drehung der Druck-Bewegung fuer Kacheln abschalten** | L | offen | B |
+| M-1268 | Spielzeug-Pruefer Karte | Karte naechstes Ziel | kein Zug zur naechsten gesperrten Insel -> **naechste Insel mit Balken markieren** | M | offen | E |
+| M-1269 | Spielzeug-Pruefer Karte | Karte Besucht | besuchte Inseln haben kein Zeichen, kein Zaehler -> **Haken-Bild und 8 von 11 Inseln** | L | offen | E |
+| M-1270 | Spielzeug-Pruefer Karte | Karte gesperrt Kind | nach dem Tipp auf eine gesperrte Insel stand bisher nur Text da -> **Ton und Wackeln** | M | behoben | C, Skript; Ton nicht angehoert |
+| M-1271 | Spielzeug-Pruefer Karte | Karte Text nie besucht | erreichbare, nie besuchte Inseln standen als gesperrt da -> **farbig mit Marke Seilbahn** | M | behoben | B, Foto karte_toy_nachher_pc |

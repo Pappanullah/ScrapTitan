@@ -6,6 +6,8 @@ local UiTheme = require(script.Parent.Parent:WaitForChild("UiTheme"))
 local WindowKit = require(script.Parent:WaitForChild("WindowKit"))
 local UiKit = require(script.Parent.Parent:WaitForChild("UiKit"))
 local StudsUi = require(script.Parent.Parent:WaitForChild("StudsUi"))
+local ToyWindow = require(script.Parent.Parent:WaitForChild("ToyWindow"))
+local MapToyView = require(script.Parent:WaitForChild("MapToyView"))
 
 -- Gebiet -> Bild (Icon_16_Zone...)
 local ZONE_ICON: { [string]: string } = {
@@ -107,14 +109,16 @@ function ZoneMapWindow.create(parent: Instance, api: Api): Handle
 		UDim2.fromOffset(UiTheme.phoneSize(820, 560), UiTheme.phoneSize(500, 330))
 	)
 	-- Studs-Stil (Welle 4): Rahmen, X-Knopf und Reise-Knopf aus den eigenen Bildern; fehlt eins, bleibt der alte Look
-	local studsWindow = StudsUi.skinWindow(
-		shell.root,
-		shell.header,
-		shell.title,
-		shell.closeBtn,
-		shell.body,
-		COLORS.INK
-	)
+	local toy = ToyWindow.skin(shell, "cyan", "karte", UiTheme.phoneSize(40, 0))
+	local studsWindow = not toy
+		and StudsUi.skinWindow(
+			shell.root,
+			shell.header,
+			shell.title,
+			shell.closeBtn,
+			shell.body,
+			COLORS.INK
+		)
 	local body = shell.body
 	-- unten steht nur eine Zeile und der Reise-Knopf: den Rest bekommen die Inseln
 	local bottomH = UiTheme.phoneSize(48, 52)
@@ -123,6 +127,9 @@ function ZoneMapWindow.create(parent: Instance, api: Api): Handle
 	mapFrame.Name = "Map"
 	mapFrame.Size = UDim2.new(1, 0, 1, -(bottomH + 8))
 	mapFrame.ClipsDescendants = true
+	if toy then
+		MapToyView.sea(mapFrame)
+	end
 
 	-- schmale Hinweiszeile statt grossem leeren Fussbereich
 	local info =
@@ -136,6 +143,9 @@ function ZoneMapWindow.create(parent: Instance, api: Api): Handle
 	limit.MaxTextSize = UiTheme.phoneSize(20, 17)
 	limit.MinTextSize = UiTheme.phoneSize(10, 14)
 	limit.Parent = info
+	if toy then
+		MapToyView.info(info, limit)
+	end
 
 	local go = WindowKit.button(body, "Hinreisen", COLORS.ACCENT_SUCCESS)
 	go.AnchorPoint = Vector2.new(1, 1)
@@ -145,9 +155,13 @@ function ZoneMapWindow.create(parent: Instance, api: Api): Handle
 		StudsUi.skinTextButton(go, COLORS.INK, bottomH - 2)
 	end
 	go.Visible = false
+	if toy then
+		MapToyView.phoneLayout(shell.root, mapFrame, info, go)
+	end
 
 	local zones: { { [string]: any } } = {}
 	local selected: string? = nil
+	local travelTo: string? = nil
 	local nodes: { [string]: TextButton } = {}
 
 	local function selectedEntry(): { [string]: any }?
@@ -164,6 +178,10 @@ function ZoneMapWindow.create(parent: Instance, api: Api): Handle
 		go.Visible = false
 		-- gewaehlte Insel: goldener Rand
 		for id, node in nodes do
+			if toy then
+				MapToyView.select(node, id == selected)
+				continue
+			end
 			local rim = node:FindFirstChildOfClass("UIStroke")
 			if rim then
 				rim.Color = if id == selected then COLORS.ACCENT_GOLD else COLORS.OUTLINE
@@ -224,6 +242,23 @@ function ZoneMapWindow.create(parent: Instance, api: Api): Handle
 			end)
 			for column, z in line do
 				local locked = z.done < z.need or (z.travel and not z.seen)
+				if toy then
+					local tile = MapToyView.tile(mapFrame, z, z.done < z.need)
+					local gap = UiTheme.phoneSize(6, 3)
+					tile.Position = UDim2.new(
+						(column - 1 + (COLUMNS - #line) / 2) / COLUMNS,
+						gap,
+						(row - 1) / rows,
+						gap
+					)
+					tile.Size = UDim2.new(1 / COLUMNS, -2 * gap, 1 / rows, -2 * gap)
+					tile.Activated:Connect(function()
+						selected = z.id
+						refreshInfo()
+					end)
+					nodes[z.id] = tile
+					continue
+				end
 				-- eine Vorlage fuer alle Inseln: Symbol links, Name oben, Status unten.
 				-- Gesperrte Kacheln sind alle gleich entsaettigt.
 				local node = Instance.new("TextButton")
@@ -364,6 +399,7 @@ function ZoneMapWindow.create(parent: Instance, api: Api): Handle
 
 	go.Activated:Connect(function()
 		if selected then
+			travelTo = selected
 			api.fire("travel", selected)
 		end
 	end)
@@ -375,9 +411,17 @@ function ZoneMapWindow.create(parent: Instance, api: Api): Handle
 		zones = payload.zones
 		draw()
 		refreshInfo()
+		-- angekommen: Karte zu, sonst bliebe ein Tipp zu viel
+		for _, z in zones do
+			if z.id == travelTo and z.here then
+				travelTo = nil
+				shell.setVisible(false)
+			end
+		end
 	end
 
 	local function open(): ()
+		travelTo = nil
 		shell.setVisible(true)
 		api.fire("state", nil)
 	end
