@@ -25,4 +25,28 @@ Schrift: Montserrat Black und Fredoka SemiBold als Ersatz, weil Figma kein Gotha
 In Figma durchsichtig gebaut, lokal ueber `docs/neubau-360/fotos/hud_szene_erkunden_sauber.jpg` gelegt (`hud_auf_foto.py`, nichts hochgeladen).
 Gemessen in Figma: keine Ueberlappung, nichts ueber dem Rand, kleinste Schrift 14.
 Nicht nachgebaut: Roblox-Leiste oben links, Stick, Sprungknopf, Lebensanzeige (Handy-Bild zeigt nur deren Platz).
-Stand: wartet auf das Bild-Ja fuer das HUD; danach Pruefer-Runde und die uebrigen Fenster.
+Stand 26.12.2026: HUD abgenommen ("Passt so").
+
+## Symbole (Mittelweg, Nutzerwunsch 26.12.)
+
+Die selbst gezeichneten Symbole waren dem Nutzer zu eckig. Die Referenzpacks werden nicht nachgezeichnet (fremde Arbeit).
+`symbole_veredeln.py` macht aus den eigenen Gemini-Symbolen `symbole_fein/` (41 Stueck): Aufkleber weg, Ecken rund, gleiche Navy-Kontur, gleiche Groesse.
+`symbole_auflegen.py` legt sie lokal in die Figma-Bilder (Plaetze in `figma/plaetze.json`); nichts davon geht an Figma oder einen anderen Dienst.
+Die Ergebnisse liegen in `figma/lokal/` und werden nicht committet, bis M-1026 (Gemini-Bedingungen) geklaert ist.
+
+## Fenster (Stil B)
+
+| Fenster | Node |
+|---|---|
+| Werkstatt (Knopf GEAR) | 6:2 |
+| Karte | 6:81 |
+| Aufgaben | 6:130 |
+| Optionen Ton | 6:201 |
+| Optionen Bild | 6:253 |
+| Geschenk | 6:310 |
+| Sammlung | 6:362 |
+| Sieg | 6:414 |
+
+Ein Inventar-Fenster hat das Spiel nicht; GEAR oeffnet die Werkstatt. Texte aus dem Code, Aufgaben und Zahlen sind Beispiele.
+Gemessen in Figma: kleinster Knopf 44 hoch, kleinste Schrift 14, nichts ragt ueber den Rand.
+Stand: wartet auf das Bild-Ja fuer Fenster und Symbole. Offene Punkte: M-1191 bis M-1196.

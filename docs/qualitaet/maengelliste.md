@@ -1192,3 +1192,9 @@ Beweisstufen A–E siehe Skill. Nummern werden nie neu vergeben.
 | M-1188 | Pruefer PROFI | Inventar auf Handy | Knoepfe 7,1 % Hoehe = 29 Punkte bei 402, Soll 44 -> **Handy-Layout mit Knoepfen ab 44 Punkten** | H | offen | C |
 | M-1189 | Pruefer KUENSTLER | Inventar-Detailkasten | dritter Blauton #5767AC (Abstand 92) zusaetzlich zu Rahmen und Flaeche -> **zusammen mit M-1184 auf zwei Toene festlegen** | L | offen | C |
 | M-1190 | Pruefer KIND | Inventar-Plaetze | Seltenheit nur als Farbe, bei Farbschwaeche nicht lesbar -> **Seltenheitsname im Detail und zweites Zeichen am Platz** | M | offen | E |
+| M-1191 | Spielzeug-Fenster | WorldConfig.luau, GearConfig.luau | sichtbare Namen ohne Umlaute (Zahnrad-Wueste, Saeure-Suempfe, Ruestung, Gluecksbringer) -> **im Fenster mit Umlauten anzeigen, Uebersetzungstabelle mitziehen** | M | offen | D |
+| M-1192 | Spielzeug-Fenster | Handy, alle Fenster | Fenster 350 Punkte hoch bei 402 Bildschirm, Roblox-Leiste koennte den Titel beruehren -> **in Studio auf iPhone-Simulation messen** | M | offen | E |
+| M-1193 | Spielzeug-Symbole | Schneiden, Titanleiste, Helm, Mehr | kein Saege-, Krake-, Helm- und Menue-Symbol vorhanden, ersetzt durch Schwert, Roboter, Schild, Plus -> **vier Symbole nachbestellen** | M | offen | B |
+| M-1194 | Spielzeug-Symbole | wagen, magnet, ticket | kleine Flickstellen, wo der Aufkleber sass -> **beim Nachbestellen ohne Zahnrad-Aufkleber ersetzen** | L | offen | B |
+| M-1195 | Spielzeug-HUD | Handy, linke Spalte | fuenf Knoepfe verdecken das Schild FORGE im Spielfoto -> **in Studio pruefen, ggf. Spalte schmaler** | L | offen | B |
+| M-1196 | Spielzeug-Fenster | Figma-Pruefstand | Entwurf fehlt fuer Buch/Begleiter, Drohne, Talente, Stil, Starterpaket, Season, Tausch, Fusion -> **naechste Runde nach dem Bild-Ja** | M | offen | D |
