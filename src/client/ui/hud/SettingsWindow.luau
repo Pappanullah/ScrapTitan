@@ -11,6 +11,8 @@ local LanguageController = require(controllers:WaitForChild("LanguageController"
 local UiTheme = require(ui:WaitForChild("UiTheme"))
 local WindowKit = require(script.Parent:WaitForChild("WindowKit"))
 local StudsUi = require(ui:WaitForChild("StudsUi"))
+local ToyWindow = require(ui:WaitForChild("ToyWindow"))
+local SettingsToyView = require(script.Parent:WaitForChild("SettingsToyView"))
 
 local SettingsWindow = {}
 
@@ -45,13 +47,8 @@ local function _place(row: Frame, index: number): ()
 	row.Size = UDim2.new(0.5, -8, 0, 56)
 end
 
-function SettingsWindow.create(parent: Instance)
-	local shell = UiTheme.createModalShell(
-		parent,
-		"OPTIONEN",
-		UiTheme.COLORS.ACCENT_CYAN,
-		UDim2.fromOffset(660, 340)
-	)
+-- alter Aufbau (Studs-Stil), falls der Spielzeug-Stil aus ist
+local function _classic(shell: any)
 	-- Studs-Stil (Welle 6): Rahmen, X-Knopf, Reiter und Sprach-Knopf aus den eigenen Bildern; fehlt eins, bleibt der alte Look
 	local studsWindow = StudsUi.skinWindow(
 		shell.root,
@@ -172,6 +169,19 @@ function SettingsWindow.create(parent: Instance)
 			shell.setVisible(true)
 		end,
 	}
+end
+
+function SettingsWindow.create(parent: Instance)
+	local shell = UiTheme.createModalShell(
+		parent,
+		"OPTIONEN",
+		UiTheme.COLORS.ACCENT_CYAN,
+		UDim2.fromOffset(660, 340)
+	)
+	if ToyWindow.skin(shell, "blue", "zahnrad", UiTheme.phoneSize(36, 8)) then
+		return SettingsToyView.build(shell)
+	end
+	return _classic(shell)
 end
 
 return SettingsWindow

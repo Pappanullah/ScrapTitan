@@ -1288,3 +1288,15 @@ Beweisstufen A–E siehe Skill. Nummern werden nie neu vergeben.
 | M-1284 | Spielzeug-Pruefer Aufgaben | Aufgaben Suche | leere Schraubenfelder geben keinen Hinweis -> **Ort als Tipp je Feld** | M | offen | B, Studio-Bild Suche |
 | M-1285 | Spielzeug-Pruefer Aufgaben | Aufgaben Code | nirgends steht, wo es Codes gibt -> **ein Satz dazu** | L | offen | B, Studio-Bild Code |
 | M-1286 | Spielzeug-Pruefer Aufgaben | Handy Fenster unten | Fensterrand endet 3 Punkte ueber dem Bildschirmrand, im Bereich des Home-Balkens -> **unten mehr Abstand** | M | offen | B, gemessen |
+| M-1287 | Spielzeug-Pruefer Optionen | Optionen Fenster | dunkle Zeilen im alten Stil ohne Bilder -> **Kacheln mit Bild, grosser Schalter und Regler** | H | behoben | B, Foto optionen_toy_nachher_pc/handy |
+| M-1288 | Spielzeug-Pruefer Optionen | Optionen Regler | Regler-Knopf lag ueber der Prozentzahl -> **Zahl in die Titelzeile** | M | behoben | B, Studio-Bild |
+| M-1289 | Spielzeug-Pruefer Optionen | Optionen Handy Sprache | Wort "Language" beruehrte den Knopf -> **Titel hoeher gesetzt** | M | behoben | B, Studio-Bild Handy |
+| M-1290 | Spielzeug-Pruefer Optionen | Optionen Ton aus | Lautsprecher sieht an und aus gleich aus -> **bei Aus blass zeigen** | L | offen | B, Foto optionen_toy_vorher_pc / nachher |
+| M-1291 | Spielzeug-Pruefer Optionen | Optionen Zuruecksetzen | kein Weg zurueck zu den Standardwerten -> **Knopf Standard** | L | offen | D |
+| M-1292 | Spielzeug-Pruefer Optionen | Optionen Effekte Regler | Lautstaerke hoert man erst beim Loslassen -> **kurzer Ton beim Ziehen** | L | offen | D |
+| M-1293 | Spielzeug-Pruefer Optionen | Optionen Sparmodus | nirgends steht, was weniger wird -> **ein Satz darunter** | M | offen | B, Foto optionen_toy_bild_pc |
+| M-1294 | Spielzeug-Pruefer Optionen | Optionen Ruhige Bilder | Unterschied zu Wackeln unklar -> **ein Satz darunter** | M | offen | B, Foto optionen_toy_bild_pc |
+| M-1295 | Spielzeug-Pruefer Optionen | Optionen Bild Seite | Platz unten rechts bleibt leer -> **sechste Kachel oder mittig** | L | offen | B, Foto optionen_toy_bild_pc |
+| M-1296 | Spielzeug-Pruefer Optionen | Optionen Effekte Bild | Stern steht nicht erkennbar fuer Geraeusche -> **eigenes Bild fuer Effekte** | M | offen | B, Foto optionen_toy_nachher_pc |
+| M-1297 | Spielzeug-Pruefer Optionen | Optionen Ton Seite | etwa 30 Punkte leer unter den Kacheln -> **Kacheln hoeher** | L | offen | B, Studio-Bild |
+| M-1298 | Spielzeug-Pruefer Optionen | Optionen Regler Handy | feine Schritte sind mit dem Daumen schwer -> **Minus und Plus neben dem Regler** | L | offen | E |
