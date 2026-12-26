@@ -86,7 +86,7 @@ function QuestService.init(): ()
 		DataService.savePlayer(player)
 		PlayerDataService.sendToast(
 			player,
-			string.format("Aufgabe: +$%d und +%d Talent-Punkt!", def.rewardCash, points),
+			string.format("Aufgabe: +$%d und +%d Talent-Punkte!", def.rewardCash, points),
 			Color3.fromRGB(100, 255, 145)
 		)
 	end)

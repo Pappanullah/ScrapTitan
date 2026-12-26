@@ -16,6 +16,8 @@ local WindowKit = require(script.Parent:WaitForChild("WindowKit"))
 local ShopIcons = require(script.Parent:WaitForChild("ShopIcons"))
 local UiKit = require(ui:WaitForChild("UiKit"))
 local StudsUi = require(ui:WaitForChild("StudsUi"))
+local ToyWindow = require(ui:WaitForChild("ToyWindow"))
+local QuestToyView = require(script.Parent:WaitForChild("QuestToyView"))
 
 -- Balken mit Bild: Rahmenbild aussen, Fuellung innen (ohne Bild bleibt der gezeichnete Balken)
 local function _skinTrack(track: Frame, fill: Frame): ()
@@ -61,13 +63,8 @@ local ICONS: { [string]: string } = {
 local COLORS =
 	{ UiTheme.COLORS.ACCENT_CYAN, UiTheme.COLORS.ACCENT_MAGENTA, UiTheme.COLORS.ACCENT_AMBER }
 
-function QuestWindow.create(parent: Instance)
-	local shell = UiTheme.createModalShell(
-		parent,
-		"AUFGABEN",
-		UiTheme.COLORS.ACCENT_SUCCESS,
-		UDim2.fromOffset(640, 350)
-	)
+-- alter Aufbau (Studs-Stil), falls der Spielzeug-Stil aus ist
+local function _classic(shell: any)
 	-- Studs-Stil (Welle 5): Rahmen, X-Knopf, Reiter, Karten und Knoepfe aus den eigenen Bildern; fehlt eins, bleibt der alte Look
 	local studsWindow = StudsUi.skinWindow(
 		shell.root,
@@ -342,6 +339,19 @@ function QuestWindow.create(parent: Instance)
 			shell.setVisible(true)
 		end,
 	}
+end
+
+function QuestWindow.create(parent: Instance)
+	local shell = UiTheme.createModalShell(
+		parent,
+		"AUFGABEN",
+		UiTheme.COLORS.ACCENT_SUCCESS,
+		UDim2.fromOffset(640, 350)
+	)
+	if ToyWindow.skin(shell, "green", "ziel", UiTheme.phoneSize(60, 0)) then
+		return QuestToyView.build(shell)
+	end
+	return _classic(shell)
 end
 
 return QuestWindow

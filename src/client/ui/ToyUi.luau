@@ -478,4 +478,40 @@ function ToyUi.pop(obj: GuiObject, from: number?): ()
 	TweenService:Create(active, TweenInfo.new(0.28, Enum.EasingStyle.Back), { Scale = 1 }):Play()
 end
 
+-- Muenzen fliegen von einem Element zum Geld-Schild (Belohnung im offenen Fenster)
+function ToyUi.coinsTo(from: GuiObject, goal: GuiObject): ()
+	local source = from:FindFirstAncestorWhichIsA("ScreenGui")
+	if not ToyUi.motion() or not source then
+		return
+	end
+	-- eigene Ebene ohne UIScale: so stimmen die Bildschirm-Orte auf jedem Geraet
+	local layer = Instance.new("ScreenGui")
+	layer.Name = "ToyCoins"
+	layer.IgnoreGuiInset = source.IgnoreGuiInset
+	layer.DisplayOrder = source.DisplayOrder + 1
+	layer.ResetOnSpawn = false
+	layer.Parent = source.Parent
+	local start = from.AbsolutePosition + from.AbsoluteSize / 2
+	local stop = goal.AbsolutePosition + goal.AbsoluteSize / 2
+	for i = 1, 8 do
+		local coin = Instance.new("Frame")
+		coin.BackgroundTransparency = 1
+		coin.AnchorPoint = Vector2.new(0.5, 0.5)
+		coin.Position =
+			UDim2.fromOffset(start.X + math.random(-40, 40), start.Y + math.random(-18, 18))
+		coin.Size = UDim2.fromOffset(34, 34)
+		coin.Parent = layer
+		ToyUi.icon(coin, "muenze", 34)
+		TweenService:Create(
+			coin,
+			TweenInfo.new(0.4, Enum.EasingStyle.Quad, Enum.EasingDirection.In, 0, false, i * 0.035),
+			{ Position = UDim2.fromOffset(stop.X, stop.Y), Size = UDim2.fromOffset(22, 22) }
+		):Play()
+	end
+	task.delay(0.75, function()
+		layer:Destroy()
+		ToyUi.pop(goal, 1.25)
+	end)
+end
+
 return ToyUi

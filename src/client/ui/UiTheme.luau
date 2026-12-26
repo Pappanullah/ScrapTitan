@@ -236,7 +236,8 @@ function UiTheme.addHoverLean(button: GuiButton): ()
 	end
 	local leanDeg = if sum % 2 == 0 then 2 else -2
 	button.MouseEnter:Connect(function()
-		if not _microFxAllowed() then
+		-- breite Knoepfe sehen gekippt schief aus, nur kleine neigen sich
+		if not _microFxAllowed() or button.AbsoluteSize.X > 220 then
 			return
 		end
 		TweenService:Create(
@@ -337,6 +338,10 @@ function UiTheme.addButtonJuice(button: TextButton): ()
 	local baseStrokeThickness = if existingStroke then existingStroke.Thickness else 1.5
 	local isHovering = false
 	local isPressed = false
+	-- breite Knoepfe wachsen weniger, sonst ragen sie aus ihrer Karte
+	local function hoverScale(): number
+		return if button.AbsoluteSize.X > 220 then 1.02 else 1.05
+	end
 
 	button.MouseEnter:Connect(function()
 		isHovering = true
@@ -347,7 +352,7 @@ function UiTheme.addButtonJuice(button: TextButton): ()
 		TweenService:Create(
 			scaleObj,
 			TweenInfo.new(0.12, Enum.EasingStyle.Back, Enum.EasingDirection.Out),
-			{ Scale = 1.05 }
+			{ Scale = hoverScale() }
 		):Play()
 		if existingStroke then
 			TweenService:Create(
@@ -389,7 +394,7 @@ function UiTheme.addButtonJuice(button: TextButton): ()
 	end)
 	button.MouseButton1Up:Connect(function()
 		isPressed = false
-		local targetScale = if isHovering then 1.05 else 1.0
+		local targetScale = if isHovering then hoverScale() else 1.0
 		TweenService:Create(
 			scaleObj,
 			TweenInfo.new(0.14, Enum.EasingStyle.Back, Enum.EasingDirection.Out),

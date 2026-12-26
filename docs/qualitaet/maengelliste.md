@@ -1273,3 +1273,18 @@ Beweisstufen A–E siehe Skill. Nummern werden nie neu vergeben.
 | M-1269 | Spielzeug-Pruefer Karte | Karte Besucht | besuchte Inseln haben kein Zeichen, kein Zaehler -> **Haken-Bild und 8 von 11 Inseln** | L | offen | E |
 | M-1270 | Spielzeug-Pruefer Karte | Karte gesperrt Kind | nach dem Tipp auf eine gesperrte Insel stand bisher nur Text da -> **Ton und Wackeln** | M | behoben | C, Skript; Ton nicht angehoert |
 | M-1271 | Spielzeug-Pruefer Karte | Karte Text nie besucht | erreichbare, nie besuchte Inseln standen als gesperrt da -> **farbig mit Marke Seilbahn** | M | behoben | B, Foto karte_toy_nachher_pc |
+| M-1272 | Spielzeug-Pruefer Aufgaben | Aufgaben Fenster | braune Reiter und dunkle Kaesten im alten Stil -> **Spielzeug-Karten, blaue Reiter, gruene Kopfzeile** | H | behoben | B, Foto aufgaben_toy_nachher_pc/handy |
+| M-1273 | Spielzeug-Pruefer Aufgaben | Aufgaben Geld-Schreibweise | auf Englisch stand $2.500 statt $2,500 -> **Betrag erst beim Zeigen schreiben** | M | behoben | B, Studio-Bild |
+| M-1274 | Spielzeug-Pruefer Aufgaben | Alle Fenster Hover | breite Knoepfe kippten um 2 Grad und ragten aus der Karte -> **ab 220 Punkten Breite nicht kippen, nur 2 Prozent wachsen** | M | behoben | B, gemessen Drehung 0,0 |
+| M-1275 | Spielzeug-Pruefer Aufgaben | Aufgaben Meldung | nach dem Abholen stand "+3 talent point" -> **Mehrzahl** | L | behoben | C, Text im Code |
+| M-1276 | Spielzeug-Pruefer Aufgaben | Aufgaben nicht fertig | Tipp auf "Offen" gab nur die Meldung vom Server -> **Knopf wackelt sofort und Nein-Ton** | M | behoben | B, Drehung -4 gemessen; Ton nicht angehoert |
+| M-1277 | Spielzeug-Pruefer Aufgaben | HUD Meldungen | Meldung liegt ueber dem Titan-Balken -> **Meldung unter den Balken** | M | offen | B, Studio-Bild Handy |
+| M-1278 | Spielzeug-Pruefer Aufgaben | Aufgaben Offen-Knopf | sieht antippbar aus, fuehrt aber nirgends hin -> **Los-Knopf zeigt den Weg zum Ziel** | M | offen | B, Foto aufgaben_toy_nachher_pc |
+| M-1279 | Spielzeug-Pruefer Aufgaben | Aufgaben Heute Zeit | nirgends steht, wann neue Tagesaufgaben kommen -> **Restzeit anzeigen** | M | offen | B, Foto aufgaben_toy_nachher_pc |
+| M-1280 | Spielzeug-Pruefer Aufgaben | Aufgaben Fertig | "Fertig" sieht wie ein Knopf aus -> **als Stempel zeigen** | L | offen | B, Studio-Bild Woche |
+| M-1281 | Spielzeug-Pruefer Aufgaben | Aufgaben Woche | grosse leere Flaeche zwischen Belohnung und Knopf -> **Balken groesser oder Titan-Zeile** | L | offen | B, Studio-Bild Woche |
+| M-1282 | Spielzeug-Pruefer Aufgaben | Aufgaben Belohnung | nur Muenzen fliegen, Talent-Punkte nicht -> **Sterne fliegen mit** | L | offen | D |
+| M-1283 | Spielzeug-Pruefer Aufgaben | Aufgaben Abholen | mehrere fertige Aufgaben brauchen einzelne Tipps -> **Alle abholen** | L | offen | D |
+| M-1284 | Spielzeug-Pruefer Aufgaben | Aufgaben Suche | leere Schraubenfelder geben keinen Hinweis -> **Ort als Tipp je Feld** | M | offen | B, Studio-Bild Suche |
+| M-1285 | Spielzeug-Pruefer Aufgaben | Aufgaben Code | nirgends steht, wo es Codes gibt -> **ein Satz dazu** | L | offen | B, Studio-Bild Code |
+| M-1286 | Spielzeug-Pruefer Aufgaben | Handy Fenster unten | Fensterrand endet 3 Punkte ueber dem Bildschirmrand, im Bereich des Home-Balkens -> **unten mehr Abstand** | M | offen | B, gemessen |

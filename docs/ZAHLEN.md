@@ -5,8 +5,8 @@ wenn diese Datei nicht mehr zum Code passt.
 
 | Was | Wert |
 |---|---|
-| Luau-Dateien in `src/` | 257 |
-| Zeilen in `src/` | 113606 |
+| Luau-Dateien in `src/` | 258 |
+| Zeilen in `src/` | 114147 |
 | Lune-Checks in `tests/run_all.luau` | 38 |
 | Remote-Namen | 95 |
 | 3D-Modelle (`FbxAssetIds`) | 188 |
@@ -17,11 +17,11 @@ wenn diese Datei nicht mehr zum Code passt.
 |---|---|---|
 | `src/client/controllers` | 54 | 30247 |
 | `src/client/init` | 1 | 164 |
-| `src/client/ui` | 45 | 20945 |
+| `src/client/ui` | 46 | 21482 |
 | `src/server/init` | 1 | 221 |
 | `src/server/services` | 86 | 44145 |
 | `src/server/world` | 23 | 6877 |
-| `src/shared/config` | 42 | 10096 |
+| `src/shared/config` | 42 | 10100 |
 | `src/shared/network` | 1 | 633 |
 | `src/shared/utils` | 4 | 278 |
 
@@ -35,7 +35,7 @@ AirshipController, AnimationController, AnnounceBanner, AudioEngineController, B
 ActionFeedHud, ChipStack, ComboBannerHud, ContextOfferHud, CustomizationModal, DailyRewardModal, DroneFusionModal, IndexModal, LoadingCover, MainHud, MinimapHud, Overhaul72Hud, QuestAndCodesModal, SeasonPassModal, SettingsModal, ShopModal, SkillTreeModal, StudsUi, ToastView, ToyUi, ToyWindow, TradeModal, UiKit, UiKitDaten, UiTheme, VictoryPanel
 
 ## Fenster-Bausteine (`ui/hud`)
-BoostPage, DailyWindow, DevConsoleWindow, DroneWindow, GearToyView, IndexWindow, MapToyView, NextGoalPill, QuestWindow, SettingsWindow, ShopIcons, ShopWindow, SkillWindow, StartHud, StarterPackWindow, StyleWindow, ToyHud, WindowKit, ZoneMapWindow
+BoostPage, DailyWindow, DevConsoleWindow, DroneWindow, GearToyView, IndexWindow, MapToyView, NextGoalPill, QuestToyView, QuestWindow, SettingsWindow, ShopIcons, ShopWindow, SkillWindow, StartHud, StarterPackWindow, StyleWindow, ToyHud, WindowKit, ZoneMapWindow
 
 ## Schalter (`FeatureFlags`)
 SERVER_BOUNTY=false, TITAN_MUTATORS=false, ACID_RISE=false, GADGETS=false, WORLD_EVENTS=false, TRADE=false, SEASON_PASS=false, DOCK_DEFENSE=false, NEW_HUD=true, NEW_ISLAND=true, NEW_TITAN=true, NEW_CUT=true, CUT_V2=true, SCRAP_OUTFIT=true, NEW_UI_KIT=true, LOCK_LANDSCAPE=true, UI_BILDER=true, TOY_UI=true, ENEMY_MODELS=true, ENEMY_ANIMATIONS=false
