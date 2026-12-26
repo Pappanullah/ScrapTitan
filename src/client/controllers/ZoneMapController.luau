@@ -39,7 +39,6 @@ function ZoneMapController.init(): ()
 	local tileW, tileH = UiKit.navTileSize()
 	open.AnchorPoint = Vector2.new(0, 0.5)
 	open.Position = UDim2.new(0, 6, 0.5, 64)
-	UiTheme.placeByOrientation(open, UDim2.fromOffset(6, 312))
 	open.Size = UDim2.fromOffset(tileW, tileH)
 	open.BackgroundColor3 = UiTheme.COLORS.ACCENT_CYAN
 	open.Font = Enum.Font.FredokaOne
@@ -59,13 +58,19 @@ function ZoneMapController.init(): ()
 	pad.PaddingLeft = UDim.new(0, 4)
 	pad.PaddingRight = UDim.new(0, 4)
 	pad.Parent = open
-	UiKit.skinExisting(open, "SekundaerCyan")
-	open.Size = UDim2.fromOffset(tileW, tileH)
-	UiKit.iconTile(open, "16_Karte", UiKit.navTileIconSize())
-	require(script.Parent.Parent:WaitForChild("ui"):WaitForChild("StudsUi")).swapTileIcon(
-		open,
-		"sym_menue_04"
-	)
+	local ui = script.Parent.Parent:WaitForChild("ui")
+	if require(ui:WaitForChild("ToyUi")).on() then
+		require(ui:WaitForChild("hud"):WaitForChild("ToyHud")).tile(open, "map")
+	else
+		UiKit.skinExisting(open, "SekundaerCyan")
+		open.Size = UDim2.fromOffset(tileW, tileH)
+		UiKit.iconTile(open, "16_Karte", UiKit.navTileIconSize())
+		UiTheme.placeByOrientation(open, UDim2.fromOffset(6, 312))
+		require(script.Parent.Parent:WaitForChild("ui"):WaitForChild("StudsUi")).swapTileIcon(
+			open,
+			"sym_menue_04"
+		)
+	end
 	UiTheme.revealAfterFirstTitan(open)
 	open.Activated:Connect(function()
 		handle.toggle()

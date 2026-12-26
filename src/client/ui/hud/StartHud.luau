@@ -21,6 +21,8 @@ local FeedbackController = require(
 local WindowKit = require(script.Parent:WaitForChild("WindowKit"))
 local UiKit = require(script.Parent.Parent:WaitForChild("UiKit"))
 local StudsUi = require(script.Parent.Parent:WaitForChild("StudsUi"))
+local ToyUi = require(script.Parent.Parent:WaitForChild("ToyUi"))
+local ToyHud = require(script.Parent:WaitForChild("ToyHud"))
 local ShopIcons = require(script.Parent:WaitForChild("ShopIcons"))
 local NextGoalPill = require(script.Parent:WaitForChild("NextGoalPill"))
 local StarterPackWindow = require(script.Parent:WaitForChild("StarterPackWindow"))
@@ -187,7 +189,7 @@ end
 local function _buildMoneyCard(screenGui: ScreenGui): ()
 	local card = Instance.new("Frame")
 	card.Name = "StartMoneyCard"
-	local studs = StudsUi.has("hud_pill_waehrung") and StudsUi.has("leiste_01")
+	local studs = not ToyUi.on() and StudsUi.has("hud_pill_waehrung") and StudsUi.has("leiste_01")
 	local dim = if UserInputService.PreferredInput == Enum.PreferredInput.Touch
 		then STUDS_CARD_TOUCH
 		else STUDS_CARD
@@ -300,6 +302,9 @@ local function _buildMoneyCard(screenGui: ScreenGui): ()
 	bagText.Text = "Tasche"
 	bagText.TextTruncate = if studs then Enum.TextTruncate.AtEnd else bagText.TextTruncate
 	bagText.Parent = bar
+	if ToyUi.on() then
+		ToyHud.moneyCard(card, money, bar, fill, bagText)
+	end
 
 	local shownCash = 0
 	Remotes.get("StateSync").OnClientEvent:Connect(function(payload: Remotes.PlayerStatePayload)
@@ -325,16 +330,19 @@ local function _buildMoneyCard(screenGui: ScreenGui): ()
 			end
 		end
 		-- bei 32 von 33 kg passt nichts mehr hinein: auch das ist voll
+		local prefix = if ToyUi.on() then ToyHud.bagPrefix() else "Tasche "
 		bagText.Text = if ratio >= 0.85
 			then "VOLL! · $" .. _shortNumber(worth)
 			elseif worth > 0 then string.format(
-				"Tasche %d/%d kg · $%s",
+				"%s%d/%d kg · $%s",
+				prefix,
 				math.floor(payload.currentWeight),
 				math.floor(payload.maxWeight),
 				_shortNumber(worth)
 			)
 			else string.format(
-				"Tasche %d/%d kg",
+				"%s%d/%d kg",
+				prefix,
 				math.floor(payload.currentWeight),
 				math.floor(payload.maxWeight)
 			)
@@ -399,12 +407,18 @@ local function _buildMenus(screenGui: ScreenGui, openWindow: (string) -> ()): ()
 
 	local shopBtn = _button(row, "StartShopBtn", "SHOP", UiTheme.COLORS.ACCENT_AMBER)
 	local moreBtn = _button(row, "StartMoreBtn", "MEHR", UiTheme.COLORS.ACCENT_CYAN)
-	_badge(shopBtn, "Shop", "sym_menue_01")
-	_badge(moreBtn, "More")
-	-- Bild statt gezeichnetem Knopf (Rueckfall bleibt, wenn das Bild fehlt); Pille = schlicht orange
-	UiKit.skinExisting(shopBtn, "Pille")
-	UiKit.skinExisting(moreBtn, "SekundaerCyan")
-	moreBtn.Position = UDim2.fromOffset(118, 0)
+	if ToyUi.on() then
+		ToyHud.menuRow(row)
+		ToyHud.menuButton(shopBtn, "gold", "wagen", 0)
+		ToyHud.menuButton(moreBtn, "blue", "plus", 1)
+	else
+		_badge(shopBtn, "Shop", "sym_menue_01")
+		_badge(moreBtn, "More")
+		-- Bild statt gezeichnetem Knopf (Rueckfall bleibt, wenn das Bild fehlt); Pille = schlicht orange
+		UiKit.skinExisting(shopBtn, "Pille")
+		UiKit.skinExisting(moreBtn, "SekundaerCyan")
+		moreBtn.Position = UDim2.fromOffset(118, 0)
+	end
 	moreBtn.Visible = false -- geht nach dem ersten Verkauf auf
 
 	local here = Instance.new("TextLabel")
@@ -420,6 +434,9 @@ local function _buildMenus(screenGui: ScreenGui, openWindow: (string) -> ()): ()
 	here.Visible = false
 	here.Parent = screenGui
 	Instance.new("UICorner", here).CornerRadius = UDim.new(0, 12)
+	if ToyUi.on() then
+		ToyHud.hereBubble(here)
+	end
 	local bounce = Instance.new("UIScale")
 	bounce.Parent = here
 	TweenService:Create(
@@ -600,8 +617,10 @@ local function _buildMenus(screenGui: ScreenGui, openWindow: (string) -> ()): ()
 	gear.Size = UDim2.fromOffset(52, 52)
 	gear.Position = UDim2.new(1, -62, 0, 10)
 	gear.TextSize = 26
-	StudsUi.skin(gear, "hud_knopf_eckig", 52)
-	do
+	if ToyUi.on() then
+		ToyHud.gear(gear)
+	else
+		StudsUi.skin(gear, "hud_knopf_eckig", 52)
 		local holder = Instance.new("Frame")
 		holder.Name = "GearIcon"
 		holder.AnchorPoint = Vector2.new(0.5, 0.5)
@@ -622,7 +641,9 @@ local function _buildMenus(screenGui: ScreenGui, openWindow: (string) -> ()): ()
 
 	local cut = screenGui:FindFirstChild("CutButton")
 	if cut and cut:IsA("TextButton") then
-		cut.Size = UDim2.fromOffset(160, 68)
+		cut.Size = if ToyUi.on()
+			then UDim2.fromOffset(ToyHud.cutSize(), ToyHud.cutSize())
+			else UDim2.fromOffset(160, 68)
 		-- Touch: rechts unten sitzt Robloxs Sprungknopf, deshalb darueber.
 		-- auf grossen Geraeten ist der Sprungknopf doppelt so gross und sitzt hoeher
 		local camera = workspace.CurrentCamera
@@ -631,17 +652,23 @@ local function _buildMenus(screenGui: ScreenGui, openWindow: (string) -> ()): ()
 			local up = if math.min(view.X, view.Y) > 500 then -290 else -170
 			-- kleines Handy: Robloxs Werkzeugleiste (Kamera-Knoepfe) steht rechts mittig und deckte den Knopf zu,
 			-- deshalb links davon (Bildschirmbreite 750 im Simulator: Leiste beginnt ca. 146 vom Rand)
-			local rightGap = if math.min(view.X, view.Y) > 500 then -174 else -318
+			local rightGap = if math.min(view.X, view.Y) > 500
+				then -174
+				elseif ToyUi.on() then -256
+				else -318
 			cut.Position = if touch
 				then UDim2.new(1, rightGap, 1, up)
+				elseif ToyUi.on() then UDim2.new(1, -174, 1, -170)
 				else UDim2.new(1, -174, 1, -82)
 		end
 		camera:GetPropertyChangedSignal("ViewportSize"):Connect(place)
 		place()
 		cut.Text = if touch then "SCHNEIDEN" else "SCHNEIDEN [E]"
 		cut.TextSize = 19
-		-- Bild links, Wort rechts: auch ohne Lesen klar
-		if not cut:FindFirstChild("SawIcon") then
+		if ToyUi.on() then
+			ToyHud.cut(cut)
+		elseif not cut:FindFirstChild("SawIcon") then
+			-- Bild links, Wort rechts: auch ohne Lesen klar
 			local holder = Instance.new("Frame")
 			holder.Name = "SawIcon"
 			holder.BackgroundTransparency = 1
@@ -660,7 +687,7 @@ local function _buildMenus(screenGui: ScreenGui, openWindow: (string) -> ()): ()
 			padding.Parent = cut
 		end
 		-- Knopfbild; die Farbe je Zustand setzt der CutterController als Toenung des Bildes
-		if UiKit.skinExisting(cut, "Pille") then
+		if not ToyUi.on() and UiKit.skinExisting(cut, "Pille") then
 			-- Symbol sitzt jetzt im Knopf (Polster links 34) und ueber dem Bild
 			local saw = cut:FindFirstChild("SawIcon")
 			if saw and saw:IsA("GuiObject") then

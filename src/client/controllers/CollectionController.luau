@@ -304,7 +304,6 @@ function CollectionController.init(): ()
 	local tileW, tileH = UiKit.navTileSize()
 	open.AnchorPoint = Vector2.new(0, 0.5)
 	open.Position = UDim2.new(0, 18 + 2 * tileW, 0.5, 64)
-	UiTheme.placeByOrientation(open, UDim2.fromOffset(18 + 2 * tileW, 312))
 	open.Size = UDim2.fromOffset(tileW, tileH)
 	open.BackgroundColor3 = COLORS.ACCENT_MAGENTA
 	open.Font = Enum.Font.FredokaOne
@@ -318,13 +317,19 @@ function CollectionController.init(): ()
 	local limit = Instance.new("UITextSizeConstraint")
 	limit.MaxTextSize = 20
 	limit.Parent = open
-	UiKit.skinExisting(open, "PremiumViolett")
-	open.Size = UDim2.fromOffset(tileW, tileH)
-	UiKit.iconTile(open, "19_IndexBuch", UiKit.navTileIconSize())
-	require(script.Parent.Parent:WaitForChild("ui"):WaitForChild("StudsUi")).swapTileIcon(
-		open,
-		"sym_menue_06"
-	)
+	local ui = script.Parent.Parent:WaitForChild("ui")
+	if require(ui:WaitForChild("ToyUi")).on() then
+		require(ui:WaitForChild("hud"):WaitForChild("ToyHud")).tile(open, "book")
+	else
+		UiKit.skinExisting(open, "PremiumViolett")
+		open.Size = UDim2.fromOffset(tileW, tileH)
+		UiKit.iconTile(open, "19_IndexBuch", UiKit.navTileIconSize())
+		UiTheme.placeByOrientation(open, UDim2.fromOffset(18 + 2 * tileW, 312))
+		require(script.Parent.Parent:WaitForChild("ui"):WaitForChild("StudsUi")).swapTileIcon(
+			open,
+			"sym_menue_06"
+		)
+	end
 	UiTheme.revealAfterFirstTitan(open)
 	open.Activated:Connect(function()
 		choose(1)

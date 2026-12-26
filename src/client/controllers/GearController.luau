@@ -444,7 +444,6 @@ function GearController.init(): ()
 	local tileW, tileH = UiKit.navTileSize()
 	open.AnchorPoint = Vector2.new(0, 0.5)
 	open.Position = UDim2.new(0, 12 + tileW, 0.5, 64)
-	UiTheme.placeByOrientation(open, UDim2.fromOffset(12 + tileW, 312))
 	open.Size = UDim2.fromOffset(tileW, tileH)
 	open.BackgroundColor3 = COLORS.ACCENT_AMBER
 	open.Font = Enum.Font.FredokaOne
@@ -463,13 +462,18 @@ function GearController.init(): ()
 	pad.PaddingLeft = UDim.new(0, 4)
 	pad.PaddingRight = UDim.new(0, 4)
 	pad.Parent = open
-	UiKit.skinExisting(open, "Pille")
-	open.Size = UDim2.fromOffset(tileW, tileH)
-	UiKit.iconTile(open, "18_Ruestung", UiKit.navTileIconSize())
-	require(script.Parent.Parent:WaitForChild("ui"):WaitForChild("StudsUi")).swapTileIcon(
-		open,
-		"sym_menue_02"
-	)
+	if require(ui:WaitForChild("ToyUi")).on() then
+		require(ui:WaitForChild("hud"):WaitForChild("ToyHud")).tile(open, "gear")
+	else
+		UiKit.skinExisting(open, "Pille")
+		open.Size = UDim2.fromOffset(tileW, tileH)
+		UiKit.iconTile(open, "18_Ruestung", UiKit.navTileIconSize())
+		UiTheme.placeByOrientation(open, UDim2.fromOffset(12 + tileW, 312))
+		require(script.Parent.Parent:WaitForChild("ui"):WaitForChild("StudsUi")).swapTileIcon(
+			open,
+			"sym_menue_02"
+		)
+	end
 	UiTheme.revealAfterFirstTitan(open)
 	open.Activated:Connect(toggle)
 

@@ -1026,7 +1026,7 @@ Beweisstufen A–E siehe Skill. Nummern werden nie neu vergeben.
 | M-1023 | Pruefer ELTERNTEIL | Pass Premium-Knopf | Knopf nennt 800 R$ ohne Hinweis auf die Kaufbestaetigung -> **Kauf nur ueber die Roblox-Kaufbestaetigung, nie vorausgewaehlt** | M | offen | D, Entwurf |
 | M-1024 | Pruefer LEISTUNGSMESSER | Fenster in Studio | Figma nutzt 9 Rechtecke je Fenster -> **ImageLabel mit SliceCenter, 1 Knoten je Fenster und je Leiste (3-Slice als ein Bild)** | M | offen | C, Einbauregel |
 | M-1025 | Pruefer HACKER | Shop, Taeglich, Pass in Studio | Kaufen, Abholen, Fortschritt sind im Entwurf nur Anzeige -> **Server entscheidet jeden Wert, Rate-Limit, Distanz, Lebend-Pruefung; Client zeichnet nur** | M | offen | D, Einbauregel |
-| M-1026 | Pruefer ELTERNTEIL | LIZENZEN.md | Gemini-Nutzungsbedingungen nicht geprueft -> **Zeile in docs/ui-neubau/LIZENZEN.md mit Datum und Quelle** | S | offen | D |
+| M-1026 | Pruefer ELTERNTEIL | LIZENZEN.md | Gemini-Nutzungsbedingungen nicht geprueft -> **Zeile in docs/ui-neubau/LIZENZEN.md mit Datum und Quelle** | S | behoben | D, Zeile in LIZENZEN.md, Restrisiko ohne ausdrueckliche Lizenz |
 | M-1027 | Pruefer KIND | Taeglich Handy | Wort Fertig (14 px) ist breiter als der Slot (56 px) und ragt in die Luecke -> **Wort kuerzen oder Slot 60 px** | K | offen | B, Bild Runde 3 |
 | M-1028 | Pruefer KUENSTLER | Haupt-HUD Handy | Karten- und Optionen-Platte hingen mitten im Bild vor dem Titan -> **in die linke Menuespalte (5 Platten, Abstand 12)** | M | behoben | B, Bild Runde 3 |
 | M-1029 | Pruefer SPIELDESIGNER | Blinde Jury | Juror trennt uns von allen Referenzen ueber Farbwelt (dunkel gegen hell), Formfamilie nicht genannt -> **Nachtest nur mit Bausteinen (Rahmen, Knoepfe, Plaketten) in gleicher Helligkeit; erst dann Urteil verwandt ja/nein** | M | offen | B, ein Juror, siehe PRUEFUNG_RUNDE1.md |
@@ -1196,7 +1196,7 @@ Beweisstufen A–E siehe Skill. Nummern werden nie neu vergeben.
 | M-1192 | Spielzeug-Fenster | Handy, alle Fenster | Fenster 350 Punkte hoch bei 402 Bildschirm, Roblox-Leiste koennte den Titel beruehren -> **in Studio auf iPhone-Simulation messen** | M | offen | E |
 | M-1193 | Spielzeug-Symbole | Schneiden, Titanleiste, Helm, Mehr | kein Saege-, Krake-, Helm- und Menue-Symbol vorhanden, ersetzt durch Schwert, Roboter, Schild, Plus -> **vier Symbole nachbestellen** | M | behoben | B |
 | M-1194 | Spielzeug-Symbole | wagen, magnet, ticket | kleine Flickstellen, wo der Aufkleber sass -> **beim Nachbestellen ohne Zahnrad-Aufkleber ersetzen** | L | behoben | B |
-| M-1195 | Spielzeug-HUD | Handy, linke Spalte | fuenf Knoepfe verdecken das Schild FORGE im Spielfoto -> **in Studio pruefen, ggf. Spalte schmaler** | L | offen | B |
+| M-1195 | Spielzeug-HUD | Handy, linke Spalte | fuenf Knoepfe verdecken das Schild FORGE im Spielfoto -> **in Studio pruefen, ggf. Spalte schmaler** | L | behoben | B, Nachher-Foto Handy: eine Reihe oben statt Spalte |
 | M-1196 | Spielzeug-Fenster | Figma-Pruefstand | Entwurf fehlt fuer Buch/Begleiter, Drohne, Talente, Stil, Starterpaket, Season, Tausch, Fusion -> **naechste Runde nach dem Bild-Ja** | M | offen | D |
 | M-1197 | Spielzeug-Symbole | GEMINI_PAKETE/PAKET_G.md | mein Auftrag verlangte an jedem Symbol Zahnrad oder Schraube, Entfernen erzeugte Flickstellen; 256 Punkte je Symbol -> **PAKET_J: ohne Aufkleber, 9 statt 16 je Bild** | H | behoben | B |
 | M-1198 | Spielzeug-Fenster | Titelsymbol oben links | heller Schein ragte ueber den Fensterrand -> **Schein verkleinert** | L | behoben | B |
@@ -1214,9 +1214,23 @@ Beweisstufen A–E siehe Skill. Nummern werden nie neu vergeben.
 | M-1210 | Spielzeug-Pruefer SPIELDESIGNER | Aufgaben HEUTE | keine Anzeige, wann neue Aufgaben kommen -> **Zeit bis Mitternacht UTC zeigen** | L | offen | D |
 | M-1211 | Spielzeug-Pruefer NEULING | Optionen TON | Saegeblatt fuer Effekte und zwei Figuren fuer Sprache sind nicht selbsterklaerend -> **Lautsprecher-Funken und Weltkugel nachbestellen** | L | offen | B |
 | M-1212 | Spielzeug-Pruefer NOERGLER | Optionen BILD | Amboss steht fuer Wackeln -> **Symbol fuer Kamerawackeln nachbestellen** | L | offen | B |
-| M-1213 | Spielzeug-Pruefer KIND | HUD Handy | Wagen und Plus stossen an die Woerter SHOP und MEHR -> **Symbol kleiner oder Wort nach rechts** | M | offen | B |
-| M-1214 | Spielzeug-Pruefer PROFI | HUD PC, Taschenbalken | Rucksack verdeckt den Anfang der Fuellung, kleine Fuellstaende unsichtbar -> **Fuellung erst rechts vom Symbol beginnen** | M | offen | B |
+| M-1213 | Spielzeug-Pruefer KIND | HUD Handy | Wagen und Plus stossen an die Woerter SHOP und MEHR -> **Symbol kleiner oder Wort nach rechts** | M | behoben | B, Nachher-Foto Handy: Symbol ueber dem Wort |
+| M-1214 | Spielzeug-Pruefer PROFI | HUD PC, Taschenbalken | Rucksack verdeckt den Anfang der Fuellung, kleine Fuellstaende unsichtbar -> **Fuellung erst rechts vom Symbol beginnen** | M | behoben | C, Balken beginnt rechts vom Rucksack (gerechnet), Foto |
 | M-1215 | Spielzeug-Pruefer LEISTUNGSMESSER | alle Fenster | Streifen, Punkte, Strahlen sind in Figma Vektoren; Knotenzahl in Roblox unbekannt -> **als gekachelte Bilder bauen, Knoten messen** | M | offen | E |
 | M-1216 | Spielzeug-Pruefer LEISTUNGSMESSER | 45 Symbole | einzelne Bilder wuerden 45 Uploads und Ladevorgaenge -> **drei Atlanten 1024x1024** | L | offen | D |
 | M-1217 | Spielzeug-Pruefer TIKTOK-ZUSCHAUER | Sieg | Fenster steht still, nichts zum Zeigen -> **Konfetti, Muenzflug, hochzaehlender Betrag im Spiel** | M | offen | E |
 | M-1218 | Spielzeug-Pruefer ELTERNTEIL | Karte | Hinreisen kostet Spielgeld mit einem Tipp, Betrag nur im Knopf -> **pruefen ob versehentliches Tippen bei Kindern vorkommt, sonst zweiter Tipp** | L | offen | E |
+| M-1219 | Spielzeug-Pruefer KUENSTLER | HUD, alle Symbole | zwei Bildstile gemischt: runde Sticker (Rucksack, Saege) und kantige Studs-Bilder (Korb, Karte, Kiste, Buch) -> **Atlanten toy_atlas_1 bis 3 hochladen und IDs eintragen** | S | offen | B |
+| M-1220 | Spielzeug-Pruefer NOERGLER | Shop, Karte und alle Fenster | HUD neuer Stil, Fenster alter Studs-Stil -> **Fenster nacheinander auf ToyUi umbauen (Shop zuerst)** | S | offen | B |
+| M-1221 | Spielzeug-Pruefer KIND | HUD Geld-Pille | Muenze zeigt Schraubenschluessel statt Geld -> **neue Muenze aus dem Atlas (haengt am Hochladen)** | M | offen | B |
+| M-1222 | Spielzeug-Pruefer UI-GESTALTER | HUD PC | Kacheln 90x90 neben Menueknoepfen 204x84 und Zahnrad 52x52 wirken ungleich -> **Kacheln und Zahnrad mit dem HUD-Faktor vergroessern** | M | offen | B |
+| M-1223 | Spielzeug-Pruefer PROFI | HUD PC, Kacheln | M und H funktionieren ohne Tastenplakette -> **Plakette auch an Karte und Gear** | L | offen | B |
+| M-1224 | Spielzeug-Pruefer NEULING | Ziel-Leiste | Buy now klingt nach echtem Geld -> **Jetzt holen bzw. Upgrade verwenden, Uebersetzung mitziehen** | M | offen | B |
+| M-1225 | Spielzeug-Pruefer KIND | Bonus-Pille | Tippen bewirkt nichts und Inhalt unklar -> **beim Antippen kurz zeigen, was es nach Ablauf gibt** | M | offen | D |
+| M-1226 | Spielzeug-Pruefer SPIELDESIGNER | SHOP-Knopf | nur die Ziel-Leiste pulsiert, SHOP nicht -> **kleiner Punkt am SHOP, wenn etwas bezahlbar ist** | L | offen | B |
+| M-1227 | Spielzeug-Pruefer LEISTUNGSMESSER | Ziel-Leiste | Puls-Tween laeuft auch bei unsichtbarer Leiste -> **nur bei sichtbarer Leiste spielen** | L | offen | D |
+| M-1228 | Spielzeug-Pruefer UI-GESTALTER | HUD Start | HUD erscheint ohne Einblenden -> **kurzes gestaffeltes Aufploppen (ToyUi.pop), in Ruhige Bilder aus** | M | offen | D |
+| M-1229 | Spielzeug-Pruefer KUENSTLER | Titan-Leiste | Lebensbalken orange, Plakette und Schneiden rot -> **Balkenfarbe und Bedeutung festlegen (Leben = rot oder gruen nach rot)** | L | offen | B |
+| M-1230 | Spielzeug-Pruefer TIKTOK-ZUSCHAUER | Geld-Pille | Muenzen kommen an, der Betrag wippt nur schwach -> **Betrag kurz gross und hell aufblitzen lassen** | L | offen | E |
+| M-1231 | Spielzeug-Pruefer ELTERNTEIL | Titan-Leiste Handy | Schrift am Handy wirkt klein -> **Mindestgroesse am echten Geraet pruefen** | L | offen | E |
+| M-1232 | Spielzeug-Pruefer PROFI | Ton, Ablehnung | kein eigener Fehlerton, zu weit oder zu wenig Geld klingt wie ein normaler Klick -> **Fehlerton ergaenzen (beim Shop-Umbau)** | M | offen | D |

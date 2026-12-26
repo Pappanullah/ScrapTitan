@@ -5,8 +5,8 @@ wenn diese Datei nicht mehr zum Code passt.
 
 | Was | Wert |
 |---|---|
-| Luau-Dateien in `src/` | 251 |
-| Zeilen in `src/` | 111428 |
+| Luau-Dateien in `src/` | 254 |
+| Zeilen in `src/` | 112381 |
 | Lune-Checks in `tests/run_all.luau` | 38 |
 | Remote-Namen | 95 |
 | 3D-Modelle (`FbxAssetIds`) | 188 |
@@ -15,13 +15,13 @@ wenn diese Datei nicht mehr zum Code passt.
 ## Dateien je Bereich
 | Bereich | Dateien | Zeilen |
 |---|---|---|
-| `src/client/controllers` | 54 | 30177 |
+| `src/client/controllers` | 54 | 30234 |
 | `src/client/init` | 1 | 164 |
-| `src/client/ui` | 40 | 18919 |
+| `src/client/ui` | 42 | 19756 |
 | `src/server/init` | 1 | 221 |
 | `src/server/services` | 86 | 44145 |
 | `src/server/world` | 23 | 6877 |
-| `src/shared/config` | 41 | 10014 |
+| `src/shared/config` | 42 | 10073 |
 | `src/shared/network` | 1 | 633 |
 | `src/shared/utils` | 4 | 278 |
 
@@ -32,10 +32,10 @@ AchievementService, AdminTestService, AirshipDropService, AnalyticsService, ArtD
 AirshipController, AnimationController, AnnounceBanner, AudioEngineController, BazaarHubAnimator, BossAnimController, BossBarController, BossCinematicController, CollectionController, CombatVfxController, CompanionController, CutFeelController, CutFeelV2, CutterController, CutterVfxController, DetachBurst, DevConsoleController, DockMarkerController, DoubleJumpController, DroneFollow, EmoteController, EnemyAnimController, EnemyFxController, FeedbackController, FerrisRide, FtueGuideController, GadgetController, GearController, GoalArrows, GoldScrewController, HarbourLifeController, HoverboardController, LanguageController, LevelUpController, LightingController, MagnetFlight, ParkourController, PetBotController, PlayFun, PlaytimeGiftHud, PopupQueue, SceneryController, SeeThroughController, SettingsController, SignController, SpawnGuardController, SprintController, TitanDamageController, TitanRigAnimator, TutorialController, WeakpointController, WildlifeController, WorldAnimatorController, ZoneMapController
 
 ## Fenster und Anzeigen (UI)
-ActionFeedHud, ChipStack, ComboBannerHud, ContextOfferHud, CustomizationModal, DailyRewardModal, DroneFusionModal, IndexModal, LoadingCover, MainHud, MinimapHud, Overhaul72Hud, QuestAndCodesModal, SeasonPassModal, SettingsModal, ShopModal, SkillTreeModal, StudsUi, ToastView, TradeModal, UiKit, UiKitDaten, UiTheme, VictoryPanel
+ActionFeedHud, ChipStack, ComboBannerHud, ContextOfferHud, CustomizationModal, DailyRewardModal, DroneFusionModal, IndexModal, LoadingCover, MainHud, MinimapHud, Overhaul72Hud, QuestAndCodesModal, SeasonPassModal, SettingsModal, ShopModal, SkillTreeModal, StudsUi, ToastView, ToyUi, TradeModal, UiKit, UiKitDaten, UiTheme, VictoryPanel
 
 ## Fenster-Bausteine (`ui/hud`)
-BoostPage, DailyWindow, DevConsoleWindow, DroneWindow, IndexWindow, NextGoalPill, QuestWindow, SettingsWindow, ShopIcons, ShopWindow, SkillWindow, StartHud, StarterPackWindow, StyleWindow, WindowKit, ZoneMapWindow
+BoostPage, DailyWindow, DevConsoleWindow, DroneWindow, IndexWindow, NextGoalPill, QuestWindow, SettingsWindow, ShopIcons, ShopWindow, SkillWindow, StartHud, StarterPackWindow, StyleWindow, ToyHud, WindowKit, ZoneMapWindow
 
 ## Schalter (`FeatureFlags`)
-SERVER_BOUNTY=false, TITAN_MUTATORS=false, ACID_RISE=false, GADGETS=false, WORLD_EVENTS=false, TRADE=false, SEASON_PASS=false, DOCK_DEFENSE=false, NEW_HUD=true, NEW_ISLAND=true, NEW_TITAN=true, NEW_CUT=true, CUT_V2=true, SCRAP_OUTFIT=true, NEW_UI_KIT=true, LOCK_LANDSCAPE=true, UI_BILDER=true, ENEMY_MODELS=true, ENEMY_ANIMATIONS=false
+SERVER_BOUNTY=false, TITAN_MUTATORS=false, ACID_RISE=false, GADGETS=false, WORLD_EVENTS=false, TRADE=false, SEASON_PASS=false, DOCK_DEFENSE=false, NEW_HUD=true, NEW_ISLAND=true, NEW_TITAN=true, NEW_CUT=true, CUT_V2=true, SCRAP_OUTFIT=true, NEW_UI_KIT=true, LOCK_LANDSCAPE=true, UI_BILDER=true, TOY_UI=true, ENEMY_MODELS=true, ENEMY_ANIMATIONS=false

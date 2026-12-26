@@ -312,6 +312,23 @@ local function _farText(): string
 	return "NÄHER RAN!"
 end
 
+-- Farbe des Schneide-Knopfs je Zustand: Spielzeug-Stil rot (bereit), matt (nichts da), orange (zu weit)
+local function _cutColor(state: string): Color3
+	local ToyUi = require(script.Parent.Parent:WaitForChild("ui"):WaitForChild("ToyUi"))
+	if ToyUi.on() then
+		if state == "far" then
+			return ToyUi.TONES.orange.mid
+		end
+		local red = ToyUi.TONES.red.mid
+		return if state == "idle" then red:Lerp(ToyUi.TONES.gray.mid, 0.5) else red
+	end
+	if state == "far" then
+		return UiTheme.COLORS.ACCENT_DANGER
+	end
+	local amber = UiTheme.COLORS.ACCENT_AMBER
+	return if state == "idle" then amber:Lerp(UiTheme.COLORS.BG_PANEL, 0.55) else amber
+end
+
 local function _updateCutButton(hasTarget: boolean, now: number): ()
 	local button = _findCutButton()
 	if not button or now < _denyUntil then
@@ -330,15 +347,13 @@ local function _updateCutButton(hasTarget: boolean, now: number): ()
 	_tintCut(button, state)
 	if state == "far" then
 		button.Text = _farText()
-		button.BackgroundColor3 = UiTheme.COLORS.ACCENT_DANGER
+		button.BackgroundColor3 = _cutColor(state)
 		return
 	end
 	button.Text = if UserInputService.PreferredInput == Enum.PreferredInput.Touch
 		then "SCHNEIDEN"
 		else "SCHNEIDEN [E]"
-	button.BackgroundColor3 = if state == "idle"
-		then UiTheme.COLORS.ACCENT_AMBER:Lerp(UiTheme.COLORS.BG_PANEL, 0.55)
-		else UiTheme.COLORS.ACCENT_AMBER
+	button.BackgroundColor3 = _cutColor(state)
 end
 
 -- Druecken ohne Teil in Reichweite darf nie stumm bleiben
@@ -351,7 +366,7 @@ local function _denyNoTarget(): ()
 	_denyUntil = now + 1.2
 	_cutState = nil
 	button.Text = _farText()
-	button.BackgroundColor3 = UiTheme.COLORS.ACCENT_DANGER
+	button.BackgroundColor3 = _cutColor("far")
 	_tintCut(button, "far")
 	FeedbackController.playSfx("UI_CLICK")
 	local home = button.Position

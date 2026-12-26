@@ -528,6 +528,10 @@ local AsphaltPbrAssets = {
 		["UI_Rahmen_Warnstreifen-Rand_01_256x32"] = "rbxassetid://80451414774246",
 	}) :: { [string]: string },
 
+	-- Spielzeug-Symbole: drei Atlanten (Lage je Symbol in ToySymbols). Leer = noch nicht hochgeladen,
+	-- dann zeichnet ToyUi die bisherigen Symbole. Quelle docs/ui-neubau/spielzeug/atlas/toy_atlas_N.png
+	ToyAtlas = table.freeze({}) :: { string },
+
 	-- Studs-Stil Welle 1 (25.12.2026): vom Nutzer freigegeben, per Studio-Werkzeug hochgeladen (nicht Asphalt).
 	-- Quelle docs/ui-neubau/studs/material/*_v.png; jede Nummer steht in docs/ui-neubau/studs/ASSETS.md (Test 10).
 	StudsUi = table.freeze({

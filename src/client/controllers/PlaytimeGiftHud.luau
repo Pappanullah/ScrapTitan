@@ -15,6 +15,10 @@ local SafeLoop = require(
 
 local StudsUi = require(script.Parent.Parent:WaitForChild("ui"):WaitForChild("StudsUi"))
 
+local ToyUi = require(script.Parent.Parent:WaitForChild("ui"):WaitForChild("ToyUi"))
+local ToyHud =
+	require(script.Parent.Parent:WaitForChild("ui"):WaitForChild("hud"):WaitForChild("ToyHud"))
+
 local PlaytimeGiftHud = {}
 
 local function _build(): (ScreenGui, TextLabel)
@@ -26,7 +30,7 @@ local function _build(): (ScreenGui, TextLabel)
 	local label = Instance.new("TextLabel")
 	label.AnchorPoint = Vector2.new(1, 0)
 	label.Position = UDim2.new(1, -12, 0, 6)
-	local studs = StudsUi.has("hud_pill_zeit")
+	local studs = not ToyUi.on() and StudsUi.has("hud_pill_zeit")
 	label.Size = if studs then UDim2.fromOffset(180, 44) else UDim2.fromOffset(164, 30)
 	label.BackgroundColor3 = Color3.fromRGB(24, 31, 61)
 	label.Font = Enum.Font.FredokaOne
@@ -59,6 +63,10 @@ local function _build(): (ScreenGui, TextLabel)
 	Instance.new("UIScale", holder).Scale = 0.45
 	holder.Parent = label
 	ShopIcons.draw(holder, "Daily", 0)
+	if ToyUi.on() then
+		holder:Destroy()
+		ToyHud.bonus(label)
+	end
 
 	-- waechst wie das uebrige HUD und bleibt unter dem Zahnrad
 	local scale = Instance.new("UIScale")

@@ -12,6 +12,8 @@ local UiTheme = require(script.Parent.Parent:WaitForChild("UiTheme"))
 
 local ShopIcons = require(script.Parent:WaitForChild("ShopIcons"))
 local StudsUi = require(script.Parent.Parent:WaitForChild("StudsUi"))
+local ToyUi = require(script.Parent.Parent:WaitForChild("ToyUi"))
+local ToyHud = require(script.Parent:WaitForChild("ToyHud"))
 local WindowKit = require(script.Parent:WaitForChild("WindowKit"))
 
 local NextGoalPill = {}
@@ -57,9 +59,11 @@ function NextGoalPill.init(screenGui: ScreenGui, openShop: () -> ()): ()
 	bar.Parent = pill
 	Instance.new("UICorner", bar).CornerRadius = UDim.new(0, 12)
 	-- Studs-Stil: Leiste mit Kanal statt Pille; ohne Bild bleibt die gezeichnete Pille
-	StudsUi.fitBar(pill, bar, "leiste_03", { "leiste_02" }, function(): string
-		return "leiste_02"
-	end, 48)
+	if not ToyUi.on() then
+		StudsUi.fitBar(pill, bar, "leiste_03", { "leiste_02" }, function(): string
+			return "leiste_02"
+		end, 48)
+	end
 
 	local label = Instance.new("TextLabel")
 	label.BackgroundTransparency = 1
@@ -103,6 +107,9 @@ function NextGoalPill.init(screenGui: ScreenGui, openShop: () -> ()): ()
 	end
 	label.Position = UDim2.fromOffset(44, 0)
 	label.Size = UDim2.new(1, -54, 1, 0)
+	if ToyUi.on() then
+		ToyHud.goal(pill, bar, label, icons)
+	end
 
 	pill.Activated:Connect(openShop)
 

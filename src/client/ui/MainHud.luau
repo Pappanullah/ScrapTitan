@@ -2945,14 +2945,14 @@ function MainHud.init(
 	titanBarFill.BackgroundColor3 = UiTheme.COLORS.OCHRE
 	titanBarFill.Parent = barBg
 	Instance.new("UICorner", titanBarFill).CornerRadius = UDim.new(0, 4)
-	require(script.Parent:WaitForChild("StudsUi")).titanBar(
+	require(script.Parent:WaitForChild("hud"):WaitForChild("ToyHud")).titanBar(
 		titanFrame,
 		titanLabel,
 		barBg,
 		titanBarFill,
 		tierBadge,
 		UiTheme.COLORS.CYAN
-	) -- Studs-Stil: 0 neue Locals
+	) -- Spielzeug- oder Studs-Stil: 0 neue Locals
 
 	-- 1b. Twin Destructible Shoulder Cannon Sub-Bars (Y = 48..68)
 	local cannonSubBarRow = Instance.new("Frame")
@@ -3443,13 +3443,14 @@ function MainHud.init(
 				440
 			)
 			else 440
-		titanFrame.Size = UDim2.fromOffset(titanW, 38)
+		local titanH = titanFrame:GetAttribute("BarHeight") or 38
+		titanFrame.Size = UDim2.fromOffset(titanW, titanH)
 		titanFrame.Position = UDim2.new(0.5, -math.floor(titanW * 0.5), 0, 6)
 
 		-- die Kanonen-Leiste liegt im neuen Aussehen im versteckten Speicher: dann keinen Platz reservieren
 		local nextY = if cannonSubBarRow.Visible and cannonSubBarRow.Parent == screenGui
-			then 72
-			else 48
+			then titanH + 34
+			else titanH + 10
 		if mutatorBadgePill.Visible then
 			mutatorBadgePill.Position = UDim2.new(0.5, 0, 0, nextY)
 			nextY += 20

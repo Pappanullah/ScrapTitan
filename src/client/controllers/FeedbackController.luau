@@ -395,9 +395,21 @@ local function _flyCoins(gui: ScreenGui, _delta: number): ()
 	local target = card.AbsolutePosition
 		+ Vector2.new(card.AbsoluteSize.X - 26, card.AbsoluteSize.Y * 0.3)
 		- gui.AbsolutePosition
+	-- Spielzeug-Stil: die Muenzen fliegen in die grosse Muenze am Zaehler; "Ruhige Bilder" laesst sie weg
+	local ToyUi = require(script.Parent.Parent:WaitForChild("ui"):WaitForChild("ToyUi"))
+	local toy = ToyUi.on()
+	if toy then
+		if not ToyUi.motion() then
+			return
+		end
+		local goal = card:FindFirstChild("ToyCoin")
+		if goal and goal:IsA("GuiObject") then
+			target = goal.AbsolutePosition + goal.AbsoluteSize * 0.5 - gui.AbsolutePosition
+		end
+	end
 	-- unter der Figur starten, damit die Muenzen sie nicht verdecken
 	local start = gui.AbsoluteSize * Vector2.new(0.5, 0.76)
-	local count = 3
+	local count = if toy then 6 else 3
 	if _localPlayer:GetAttribute("UiWindowOpen") == true then
 		return
 	end
@@ -421,12 +433,20 @@ local function _flyCoins(gui: ScreenGui, _delta: number): ()
 		stroke.Thickness = 3
 		stroke.Color = Color3.fromRGB(20, 24, 36)
 		stroke.Parent = coin
+		local landed = UDim2.fromOffset(16, 16)
+		if toy then
+			stroke:Destroy()
+			coin.BackgroundTransparency = 1
+			coin.Size = UDim2.fromOffset(32, 32)
+			ToyUi.icon(coin, "muenze", 32)
+			landed = coin.Size
+		end
 		coin.Parent = gui
 
 		local tween = TweenService:Create(
 			coin,
 			TweenInfo.new(0.55, Enum.EasingStyle.Quad, Enum.EasingDirection.In, 0, false, i * 0.05),
-			{ Position = UDim2.fromOffset(target.X, target.Y), Size = UDim2.fromOffset(16, 16) }
+			{ Position = UDim2.fromOffset(target.X, target.Y), Size = landed }
 		)
 		tween.Completed:Once(function()
 			_flyingCoins -= 1

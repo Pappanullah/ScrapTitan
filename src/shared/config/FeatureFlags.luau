@@ -28,6 +28,8 @@ local FeatureFlags = {
 	-- Phase E: Knoepfe, Rahmen, Karten, Balken und Symbole aus Bildern (UiKit). false = die gezeichneten wie bisher.
 	-- Fehlt ein Bild, laeuft die gezeichnete Version weiter und die Konsole warnt einmal.
 	UI_BILDER = true,
+	-- Spielzeug-Stil (dicke Navy-Kontur, Verlauf, Glanz, nativ gezeichnet); false = Studs-Bild-Stil wie vorher
+	TOY_UI = true,
 	-- Etappe C: Gegner aus Blender-Modellen (ReplicatedStorage.Assets.BB_<Id>); false = alte Klotz-Form
 	ENEMY_MODELS = true,
 	-- Gegner-Animationen aus den Modell-Clips (config/EnemyClips): Motor6D-Kette am Server, Abspielen am Client. Aus bei Auslieferung, bis die Handy-Kosten gemessen sind.
