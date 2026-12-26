@@ -17,6 +17,10 @@ local WindowKit =
 	require(script.Parent.Parent:WaitForChild("ui"):WaitForChild("hud"):WaitForChild("WindowKit"))
 
 local StudsUi = require(script.Parent.Parent:WaitForChild("ui"):WaitForChild("StudsUi"))
+local ToyUi = require(script.Parent.Parent:WaitForChild("ui"):WaitForChild("ToyUi"))
+local ToyWindow = require(script.Parent.Parent:WaitForChild("ui"):WaitForChild("ToyWindow"))
+local BookToyView =
+	require(script.Parent.Parent:WaitForChild("ui"):WaitForChild("hud"):WaitForChild("BookToyView"))
 
 local CollectionController = {}
 
@@ -96,20 +100,8 @@ local function _row(
 	return row, text(0, COLORS.TEXT_MAIN), text(0.5, COLORS.TEXT_DIM)
 end
 
-function CollectionController.init(): ()
-	local gui = Instance.new("ScreenGui")
-	gui.Name = "CollectionGui"
-	gui.ResetOnSpawn = false
-	gui.DisplayOrder = 42
-	gui.IgnoreGuiInset = true
-	gui.Parent = Players.LocalPlayer:WaitForChild("PlayerGui")
-
-	local shell = UiTheme.createModalShell(
-		gui,
-		"BUCH",
-		COLORS.ACCENT_MAGENTA,
-		UDim2.fromOffset(UiTheme.phoneSize(860, 580), UiTheme.phoneSize(540, 340))
-	)
+-- alter Aufbau (Spielzeug-Stil aus): gleiche Schnittstelle wie BookToyView
+local function _classic(shell: any)
 	-- Studs-Stil (Welle 8): Rahmen, X-Knopf und Reiter aus den eigenen Bildern; fehlt ein Bild, bleibt der alte Look
 	local studsWindow = StudsUi.skinWindow(
 		shell.root,
@@ -292,11 +284,43 @@ function CollectionController.init(): ()
 		studsTabs = StudsUi.skinTabs(body, 3, COLORS.INK, COLORS.TEXT_MAIN)
 	end
 
-	Remotes.get("PetState").OnClientEvent:Connect(function(payload: State)
-		state = payload
-		if shell.isVisible() then
+	return {
+		paint = function(payload: State): ()
+			state = payload
+			if shell.isVisible() then
+				paint()
+			end
+		end,
+		open = function(): ()
+			choose(1)
+			shell.setVisible(true)
 			paint()
-		end
+		end,
+	}
+end
+
+function CollectionController.init(): ()
+	local gui = Instance.new("ScreenGui")
+	gui.Name = "CollectionGui"
+	gui.ResetOnSpawn = false
+	gui.DisplayOrder = 42
+	gui.IgnoreGuiInset = true
+	gui.Parent = Players.LocalPlayer:WaitForChild("PlayerGui")
+
+	local toy = ToyUi.on()
+	local shell = UiTheme.createModalShell(
+		gui,
+		"BUCH",
+		COLORS.ACCENT_MAGENTA,
+		if toy
+			then UDim2.fromOffset(UiTheme.phoneSize(760, 640), UiTheme.phoneSize(500, 350))
+			else UDim2.fromOffset(UiTheme.phoneSize(860, 580), UiTheme.phoneSize(540, 340))
+	)
+	local view = if ToyWindow.skin(shell, "violet", "buch")
+		then BookToyView.build(shell)
+		else _classic(shell)
+	Remotes.get("PetState").OnClientEvent:Connect(function(payload: State)
+		view.paint(payload)
 	end)
 
 	local open = Instance.new("TextButton")
@@ -332,9 +356,7 @@ function CollectionController.init(): ()
 	end
 	UiTheme.revealAfterFirstTitan(open)
 	open.Activated:Connect(function()
-		choose(1)
-		shell.setVisible(true)
-		paint()
+		view.open()
 		Remotes.get("PetAction"):FireServer("state")
 	end)
 end

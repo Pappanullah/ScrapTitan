@@ -1337,3 +1337,14 @@ Beweisstufen A–E siehe Skill. Nummern werden nie neu vergeben.
 | M-1333 | Spielzeug-Pruefer Sammlung | Sammlung Farbe Rost | Rost wird als Goldbarren gezeigt -> **eigenes Rost-Bild** | L | offen | B, Foto sammlung_toy_farben_pc |
 | M-1334 | Spielzeug-Pruefer Sammlung | Sammlung Farbe Strom | Strom wird als Magnet gezeigt -> **Blitz-Bild** | L | offen | B, Foto sammlung_toy_farben_pc |
 | M-1335 | Spielzeug-Pruefer Sammlung | Sammlung Kerne | Kern-Bilder von MK-II und MK-V sind duenne Ringe -> **groessere Kernform** | L | offen | B, Foto sammlung_toy_kerne_pc |
+| M-1336 | Spielzeug-Pruefer Buch | Buch Bilder | Begleiter nur als flaches Zeichen, Gegner nur als Text -> **je ein Bild aus dem 3D-Modell, unbekannt als Schattenriss** | H | behoben | B, Foto buch_toy_vorher_pc / gegner_pc |
+| M-1337 | Spielzeug-Pruefer Buch | Buch Gegner Reihenfolge | Besiegte lagen verstreut zwischen Fragezeichen -> **besiegte zuerst** | M | behoben | B, Foto buch_toy_gegner_pc |
+| M-1338 | Spielzeug-Pruefer Buch | Buch Erfolge Namen | Werkstatt-Erfolge deutsch (Klinge 5) -> **uebersetzt** | M | behoben | C, Muster-Regeln; D fuer die Anzeige |
+| M-1339 | Spielzeug-Pruefer Buch | Buch Handy Schrift | Stufe und Bonus-Zeile unter 14 Punkte -> **am Handy groesser** | M | behoben | B, Foto buch_toy_nachher_handy |
+| M-1340 | Spielzeug-Pruefer Buch | Buch Material | Zeile nennt nur den Bedarf, nicht den eigenen Vorrat -> **6/17 Zahnrad mit Materialbild** | M | offen | B, Foto buch_toy_nachher_pc |
+| M-1341 | Spielzeug-Pruefer Buch | Buch Klotz-Gegner | viele Gegner sind im Spiel noch Kloetze, das Buch zeigt es gross -> **Modelle aus der Modell-Werkstatt einbauen** | H | offen | B, Foto buch_toy_gegner_pc |
+| M-1342 | Spielzeug-Pruefer Buch | Buch Gegner Antippen | Karte antippen zeigt nichts -> **wo er lebt, was er laesst, Schwaeche** | M | offen | D |
+| M-1343 | Spielzeug-Pruefer Buch | Buch Erfolge Liste | nur 30 naechste Ziele, erledigte sind nicht anzusehen -> **Filter erledigt** | L | offen | D |
+| M-1344 | Spielzeug-Pruefer Buch | Buch Erfolge Bild | jede Zeile hat denselben Pokal -> **Pokal in Bronze, Silber, Gold je Stufe** | L | offen | B, Foto buch_toy_ziele_pc |
+| M-1345 | Spielzeug-Pruefer Buch | Buch Gegner Last | 3480 Knoten bei 52 Bildern -> **nur sichtbare Karten bauen** | L | offen | B, gemessen Handy-Sim 73 Bilder je Sekunde |
+| M-1346 | Spielzeug-Pruefer Buch | Handy Klickziele | ein Fenster laesst sich oeffnen, obwohl der Knopf daneben gemeint war: Werkstatt und Buch liegen 62 Punkte auseinander und sind 58 gross -> **mehr Abstand** | L | offen | B, Testlauf |

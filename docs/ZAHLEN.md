@@ -5,8 +5,8 @@ wenn diese Datei nicht mehr zum Code passt.
 
 | Was | Wert |
 |---|---|
-| Luau-Dateien in `src/` | 264 |
-| Zeilen in `src/` | 115378 |
+| Luau-Dateien in `src/` | 265 |
+| Zeilen in `src/` | 115910 |
 | Lune-Checks in `tests/run_all.luau` | 38 |
 | Remote-Namen | 95 |
 | 3D-Modelle (`FbxAssetIds`) | 188 |
@@ -15,13 +15,13 @@ wenn diese Datei nicht mehr zum Code passt.
 ## Dateien je Bereich
 | Bereich | Dateien | Zeilen |
 |---|---|---|
-| `src/client/controllers` | 54 | 30247 |
+| `src/client/controllers` | 54 | 30272 |
 | `src/client/init` | 1 | 164 |
-| `src/client/ui` | 51 | 22677 |
+| `src/client/ui` | 52 | 23178 |
 | `src/server/init` | 1 | 221 |
 | `src/server/services` | 86 | 44124 |
 | `src/server/world` | 23 | 6877 |
-| `src/shared/config` | 43 | 10157 |
+| `src/shared/config` | 43 | 10163 |
 | `src/shared/network` | 1 | 633 |
 | `src/shared/utils` | 4 | 278 |
 
@@ -35,7 +35,7 @@ AirshipController, AnimationController, AnnounceBanner, AudioEngineController, B
 ActionFeedHud, ChipStack, ComboBannerHud, ContextOfferHud, CustomizationModal, DailyRewardModal, DroneFusionModal, IndexModal, LoadingCover, MainHud, MinimapHud, Overhaul72Hud, QuestAndCodesModal, SeasonPassModal, SettingsModal, ShopModal, SkillTreeModal, StudsUi, ToastView, ToyUi, ToyWindow, TradeModal, UiKit, UiKitDaten, UiTheme, VictoryPanel
 
 ## Fenster-Bausteine (`ui/hud`)
-BoostPage, DailyToyView, DailyWindow, DevConsoleWindow, DroneWindow, GearToyView, IndexToyView, IndexWindow, MapToyView, NextGoalPill, PartPictures, QuestToyView, QuestWindow, SettingsToyView, SettingsWindow, ShopIcons, ShopWindow, SkillWindow, StartHud, StarterPackWindow, StyleWindow, ToyHud, VictoryToyView, WindowKit, ZoneMapWindow
+BookToyView, BoostPage, DailyToyView, DailyWindow, DevConsoleWindow, DroneWindow, GearToyView, IndexToyView, IndexWindow, MapToyView, NextGoalPill, PartPictures, QuestToyView, QuestWindow, SettingsToyView, SettingsWindow, ShopIcons, ShopWindow, SkillWindow, StartHud, StarterPackWindow, StyleWindow, ToyHud, VictoryToyView, WindowKit, ZoneMapWindow
 
 ## Schalter (`FeatureFlags`)
 SERVER_BOUNTY=false, TITAN_MUTATORS=false, ACID_RISE=false, GADGETS=false, WORLD_EVENTS=false, TRADE=false, SEASON_PASS=false, DOCK_DEFENSE=false, NEW_HUD=true, NEW_ISLAND=true, NEW_TITAN=true, NEW_CUT=true, CUT_V2=true, SCRAP_OUTFIT=true, NEW_UI_KIT=true, LOCK_LANDSCAPE=true, UI_BILDER=true, TOY_UI=true, ENEMY_MODELS=true, ENEMY_ANIMATIONS=false

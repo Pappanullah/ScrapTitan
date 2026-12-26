@@ -60,6 +60,9 @@ local function _build(def: PetConfig.PetDef): Model
 	return model
 end
 
+-- dasselbe Modell zeigt das Buch als Bild
+CompanionController.buildModel = _build
+
 function CompanionController.init(): ()
 	local friends: { [Player]: Friend } = {}
 
