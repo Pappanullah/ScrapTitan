@@ -388,6 +388,54 @@ function ToyUi.bar(
 	ToyUi.shine(fill, height)
 end
 
+-- Konfetti aus der Mitte eines Elements (Kauf, Belohnung)
+function ToyUi.burst(parent: GuiObject): ()
+	if not ToyUi.motion() then
+		return
+	end
+	local tones = { "gold", "green", "cyan", "red", "violet" }
+	for i = 1, 14 do
+		local bit = Instance.new("Frame")
+		bit.Name = "ToyConfetti"
+		bit.AnchorPoint = Vector2.new(0.5, 0.5)
+		bit.Position = UDim2.fromScale(0.5, 0.45)
+		bit.Size = UDim2.fromOffset(13, 9)
+		bit.BackgroundColor3 = (ToyUi.TONES :: any)[tones[1 + i % #tones]].mid
+		bit.BorderSizePixel = 0
+		bit.ZIndex = parent.ZIndex + 20
+		bit.Parent = parent
+		local angle = i / 14 * math.pi * 2
+		local reach = 66 + (i % 3) * 26
+		local goal = UDim2.new(0.5, math.cos(angle) * reach, 0.45, math.sin(angle) * reach + 34)
+		local tween = TweenService:Create(
+			bit,
+			TweenInfo.new(0.4, Enum.EasingStyle.Quad, Enum.EasingDirection.Out),
+			{
+				Position = goal,
+				Rotation = if i % 2 == 0 then 220 else -220,
+				BackgroundTransparency = 1,
+			}
+		)
+		tween.Completed:Once(function()
+			bit:Destroy()
+		end)
+		tween:Play()
+	end
+end
+
+-- "nein": kurz wackeln (zu wenig Geld, gesperrt)
+function ToyUi.shake(obj: GuiObject): ()
+	if not ToyUi.motion() then
+		return
+	end
+	obj.Rotation = -4
+	TweenService:Create(
+		obj,
+		TweenInfo.new(0.35, Enum.EasingStyle.Elastic, Enum.EasingDirection.Out),
+		{ Rotation = 0 }
+	):Play()
+end
+
 -- kurzes Aufploppen
 function ToyUi.pop(obj: GuiObject, from: number?): ()
 	if not ToyUi.motion() then

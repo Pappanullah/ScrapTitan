@@ -17,6 +17,8 @@ local WindowKit = require(script.Parent:WaitForChild("WindowKit"))
 local StudsUi = require(script.Parent.Parent:WaitForChild("StudsUi"))
 local ShopIcons = require(script.Parent:WaitForChild("ShopIcons"))
 local BoostPage = require(script.Parent:WaitForChild("BoostPage"))
+local ToyUi = require(script.Parent.Parent:WaitForChild("ToyUi"))
+local ToyWindow = require(script.Parent.Parent:WaitForChild("ToyWindow"))
 local FeedbackController = require(
 	script.Parent.Parent.Parent:WaitForChild("controllers"):WaitForChild("FeedbackController")
 )
@@ -28,6 +30,8 @@ type CardSpec = {
 	name: string,
 	unit: string,
 	color: Color3,
+	tone: string,
+	icon: string,
 }
 
 type Card = {
@@ -37,6 +41,7 @@ type Card = {
 	button: TextButton,
 	maxed: TextLabel,
 	setPrice: (cash: number, cost: number) -> (),
+	step: (now: number, after: number, pattern: string?) -> (),
 }
 
 local CARDS: { CardSpec } = {
@@ -45,24 +50,32 @@ local CARDS: { CardSpec } = {
 		name = "Stärke",
 		unit = "Schnitt-Kraft",
 		color = UiTheme.COLORS.ACCENT_DANGER,
+		tone = "red",
+		icon = "saege",
 	},
 	{
 		id = "CarryCapacity",
 		name = "Tasche",
 		unit = "Kilo tragen",
 		color = UiTheme.COLORS.ACCENT_AMBER,
+		tone = "orange",
+		icon = "rucksack",
 	},
 	{
 		id = "WalkSpeed",
 		name = "Tempo",
 		unit = "schneller laufen",
 		color = UiTheme.COLORS.ACCENT_CYAN,
+		tone = "cyan",
+		icon = "stiefel",
 	},
 	{
 		id = "MagnetRadius",
 		name = "Magnet",
 		unit = "Meter Zieh-Weite",
 		color = UiTheme.COLORS.ACCENT_MAGENTA,
+		tone = "violet",
+		icon = "magnet",
 	},
 }
 
@@ -73,6 +86,155 @@ local PASSES: { { id: string, name: string } } = {
 	{ id = "DoubleLuck", name = "2× Glück" },
 }
 
+-- Geld oben im Fensterkopf: man sieht beim Kaufen, was man hat
+local function _moneyPill(header: Frame): TextLabel
+	local pill = Instance.new("Frame")
+	pill.Name = "ToyMoney"
+	pill.AnchorPoint = Vector2.new(1, 0)
+	pill.Position = UDim2.new(1, -66, 0, 13)
+	pill.Size = UDim2.fromOffset(160, 36)
+	pill.ZIndex = 36
+	pill.Parent = header
+	ToyUi.plate(pill, "night", { height = 36, radius = 18, gloss = false })
+	ToyUi.icon(pill, "muenze", 46).Position = UDim2.new(0, 14, 0.5, -1)
+	local word = ToyUi.label(pill, 22, ToyUi.GOLD_TEXT)
+	word.Name = "Cash"
+	word.Position = UDim2.fromOffset(38, -1)
+	word.Size = UDim2.new(1, -46, 1, -2)
+	ToyUi.fit(word, 24)
+	return word
+end
+
+-- Karte im Spielzeug-Stil: grosses Bild oben, darunter Name, Stufe, Werte, Zweck und der Kaufknopf
+local function _dressCard(
+	card: Frame,
+	head: Frame,
+	spec: CardSpec,
+	title: TextLabel,
+	level: TextLabel,
+	values: TextLabel,
+	unit: TextLabel,
+	button: TextButton,
+	maxed: TextLabel
+): ()
+	head.Position = UDim2.fromOffset(8, 8)
+	head.Size = UDim2.new(1, -16, 0, 90)
+	ToyUi.plate(head, spec.tone, { radius = 12, height = 90, outline = 2.5 })
+	ToyUi.icon(head, spec.icon, 82).Position = UDim2.new(0.5, 0, 0.5, -3)
+
+	title.Parent = card
+	for _, row in
+		{
+			{ title, 101, 26, 24 },
+			{ level, 126, 16, 15 },
+			{ values, 143, 30, 30 },
+			{ unit, 173, 18, 15 },
+		}
+	do
+		local label = row[1] :: TextLabel
+		label.Position = UDim2.fromOffset(6, row[2] :: number)
+		label.Size = UDim2.new(1, -12, 0, row[3] :: number)
+		label.TextSize = row[4] :: number
+		label.TextStrokeTransparency = 1
+		ToyUi.ink(label, if (row[4] :: number) >= 20 then 3 else 2)
+	end
+	level.TextColor3 = Color3.fromRGB(196, 204, 255)
+	unit.TextColor3 = Color3.fromRGB(196, 204, 255)
+	values.TextColor3 = ToyUi.GOLD_TEXT
+
+	button.Position = UDim2.new(0, 8, 1, -66)
+	button.Size = UDim2.new(1, -16, 0, 58)
+	maxed.Position = button.Position
+	maxed.Size = button.Size
+	maxed.TextSize = 28
+	maxed.TextColor3 = ToyUi.WHITE
+	maxed.TextStrokeTransparency = 1
+	maxed.ZIndex = 38
+	ToyUi.ink(maxed, 3)
+	local gold = Instance.new("Frame")
+	gold.Name = "ToyMax"
+	gold.Position = button.Position
+	gold.Size = button.Size
+	gold.ZIndex = 36
+	gold.Visible = maxed.Visible
+	gold.Parent = card
+	ToyUi.plate(gold, "gold", { radius = 16, height = 58 })
+	maxed:GetPropertyChangedSignal("Visible"):Connect(function()
+		gold.Visible = maxed.Visible
+	end)
+end
+
+-- zwei Werte mit gezeichnetem Pfeil dazwischen (keine Pfeil-Zeichen im Text). Ohne Spielzeug-Stil
+-- steht der Zuwachs in Klammern.
+local function _stepValues(
+	values: TextLabel,
+	toy: boolean
+): (now: number, after: number, pattern: string?) -> ()
+	if not toy then
+		return function(now: number, after: number): ()
+			values.Text = string.format("%d (+%d)", now, after - now)
+		end
+	end
+	local row = Instance.new("Frame")
+	row.Name = "ToyStep"
+	row.BackgroundTransparency = 1
+	row.Size = UDim2.fromScale(1, 1)
+	row.ZIndex = values.ZIndex
+	row.Parent = values
+	local layout = Instance.new("UIListLayout")
+	layout.FillDirection = Enum.FillDirection.Horizontal
+	layout.HorizontalAlignment = Enum.HorizontalAlignment.Center
+	layout.VerticalAlignment = Enum.VerticalAlignment.Center
+	layout.SortOrder = Enum.SortOrder.LayoutOrder
+	layout.Padding = UDim.new(0, 8)
+	layout.Parent = row
+	local function number(order: number): TextLabel
+		local word = ToyUi.label(row, 28, ToyUi.GOLD_TEXT)
+		word.Size = UDim2.fromScale(0, 1)
+		word.AutomaticSize = Enum.AutomaticSize.X
+		word.LayoutOrder = order
+		return word
+	end
+	local from = number(1)
+	local arrow = Instance.new("Frame")
+	arrow.Name = "Arrow"
+	arrow.BackgroundTransparency = 1
+	arrow.Size = UDim2.fromOffset(20, 18)
+	arrow.LayoutOrder = 2
+	arrow.Parent = row
+	-- erst der dunkle Rand, dann die weisse Fuellung: Schaft und zwei schraege Striche als Spitze
+	for _, layer in { { color = ToyUi.INK, grow = 5 }, { color = ToyUi.WHITE, grow = 0 } } do
+		for _, part in { { 8, 9, 14, 0 }, { 13, 5.5, 11, 40 }, { 13, 12.5, 11, -40 } } do
+			local bar = Instance.new("Frame")
+			bar.AnchorPoint = Vector2.new(0.5, 0.5)
+			bar.Position = UDim2.fromOffset(part[1], part[2])
+			bar.Size = UDim2.fromOffset(part[3] + layer.grow, 4 + layer.grow)
+			bar.Rotation = part[4]
+			bar.BackgroundColor3 = layer.color
+			bar.BorderSizePixel = 0
+			bar.ZIndex = values.ZIndex + (if layer.grow > 0 then 5 else 6)
+			bar.Parent = arrow
+			Instance.new("UICorner", bar).CornerRadius = UDim.new(1, 0)
+		end
+	end
+	local to = number(3)
+	-- ein einzelner Wert (Tempo in Prozent, MAX) verdraengt die Zeile
+	values:GetPropertyChangedSignal("Text"):Connect(function()
+		row.Visible = values.Text == ""
+	end)
+	row.Visible = false
+	-- pattern: z. B. "%d%%" fuer Prozent-Werte, sonst die nackte Zahl
+	return function(now: number, after: number, pattern: string?): ()
+		from.Text = if pattern then string.format(pattern, now) else tostring(now)
+		to.Text = if pattern then string.format(pattern, after) else tostring(after)
+		-- Prozentzahlen sind breiter: kleiner, damit sie in der Karte bleiben
+		from.TextSize = if pattern then 23 else 28
+		to.TextSize = from.TextSize
+		values.Text = ""
+		row.Visible = true
+	end
+end
+
 function ShopWindow.create(parent: Instance)
 	local shell = UiTheme.createModalShell(
 		parent,
@@ -81,14 +243,17 @@ function ShopWindow.create(parent: Instance)
 		UDim2.fromOffset(700, 350)
 	)
 	-- Studs-Stil (Welle 2): Rahmen, X-Knopf, Reiter, Karten und Preis-Knopf aus den eigenen Bildern; fehlt eins, bleibt der alte Look
-	local studsWindow = StudsUi.skinWindow(
-		shell.root,
-		shell.header,
-		shell.title,
-		shell.closeBtn,
-		shell.body,
-		UiTheme.COLORS.INK
-	)
+	local toy = ToyWindow.skin(shell, "gold", "wagen", 40)
+	local cashWord = if toy then _moneyPill(shell.header) else nil
+	local studsWindow = not toy
+		and StudsUi.skinWindow(
+			shell.root,
+			shell.header,
+			shell.title,
+			shell.closeBtn,
+			shell.body,
+			UiTheme.COLORS.INK
+		)
 	local studsCard = studsWindow and StudsUi.has("karte_01") and StudsUi.has("knopf_01")
 	local body = shell.body
 
@@ -112,6 +277,7 @@ function ShopWindow.create(parent: Instance)
 
 	local latest: Remotes.PlayerStatePayload? = nil
 	local cards: { [string]: Card } = {}
+	local shownLevels: { [string]: number } = {}
 
 	for index, spec in ipairs(CARDS) do
 		local card = WindowKit.card(upgradePage, "Karte_ShopAngebotNormal")
@@ -126,7 +292,9 @@ function ShopWindow.create(parent: Instance)
 		local head = WindowKit.box(card, spec.color)
 		head.Position = if studsCard then UDim2.fromOffset(22, 20) else UDim2.fromOffset(8, 6)
 		head.Size = if studsCard then UDim2.new(1, -44, 0, 54) else UDim2.new(1, -16, 0, 72)
-		ShopIcons.draw(head, spec.id, 2)
+		if not toy then
+			ShopIcons.draw(head, spec.id, 2)
+		end
 		local icon = head:FindFirstChild("Icon")
 		if icon then
 			Instance.new("UIScale", icon).Scale = if studsCard then 0.55 else 0.78
@@ -170,11 +338,21 @@ function ShopWindow.create(parent: Instance)
 		maxed.Position = button.Position - UDim2.fromOffset(0, if studsCard then 0 else 14)
 		maxed.Size = button.Size
 		maxed.TextColor3 = UiTheme.COLORS.ACCENT_GOLD
+		if toy then
+			_dressCard(card, head, spec, title, level, values, unit, button, maxed)
+		end
 		-- zwei schnelle Druecke sollen nicht zwei Stufen kaufen
 		local waiting = false
 		button.Activated:Connect(function()
 			if waiting then
 				return
+			end
+			-- zu wenig Geld: wackeln und Nein-Ton; der Server entscheidet trotzdem selbst
+			local state = latest
+			local cost = Upgrades.getNextCost(spec.id, shownLevels[spec.id] or 1)
+			if toy and state and cost and state.cash < cost then
+				FeedbackController.playSfx("UI_DENY")
+				ToyUi.shake(button)
 			end
 			waiting = true
 			Remotes.get("BuyUpgrade"):FireServer(spec.id)
@@ -187,13 +365,12 @@ function ShopWindow.create(parent: Instance)
 			root = card,
 			level = level,
 			values = values,
+			step = _stepValues(values, toy),
 			button = button,
 			maxed = maxed,
 			setPrice = setPrice,
 		}
 	end
-
-	local shownLevels: { [string]: number } = {}
 
 	-- gekauft: Karte huepft und es klingt, ohne Text ueber den Knoepfen
 	local function celebrate(card: Frame): ()
@@ -207,10 +384,16 @@ function ShopWindow.create(parent: Instance)
 		local active = scale :: UIScale
 		active.Scale = 1.08
 		TweenService:Create(active, TweenInfo.new(0.3, Enum.EasingStyle.Back), { Scale = 1 }):Play()
+		if toy then
+			ToyUi.burst(card)
+		end
 	end
 
 	local function render(): ()
 		local state = latest
+		if cashWord then
+			cashWord.Text = "$" .. WindowKit.money(if state then state.cash else 0)
+		end
 		for _, spec in ipairs(CARDS) do
 			local card = cards[spec.id]
 			local lvl = if state then (state.upgrades[spec.id] or 1) else 1
@@ -230,26 +413,25 @@ function ShopWindow.create(parent: Instance)
 				card.values.Text = if spec.id == "CarryCapacity" and state
 					then tostring(math.floor(state.maxWeight))
 					else tostring(now)
-				-- beim Tempo auch hier der Gewinn statt einer rohen Zahl
+				-- beim Tempo auch hier Prozent vom Start-Tempo statt einer rohen Zahl
 				if spec.id == "WalkSpeed" then
 					local base = Upgrades.getValue(spec.id, 1)
-					card.values.Text = string.format("+%d%%", math.round((now / base - 1) * 100))
+					card.values.Text = string.format("%d%%", math.round(now / base * 100))
 				end
 				continue
 			end
 			local nextValue = Upgrades.getValue(spec.id, lvl + 1)
-			-- beim Tempo sagen rohe Zahlen nichts, deshalb der Gewinn in Prozent
-			card.values.Text = if spec.id == "WalkSpeed"
-				then string.format("+%d%%", math.round((nextValue / now - 1) * 100))
-				else string.format("%d » %d", now, nextValue)
+			-- beim Tempo sagen rohe Zahlen nichts, deshalb Prozent vom Start-Tempo (vorher und nachher)
+			if spec.id == "WalkSpeed" then
+				local base = Upgrades.getValue(spec.id, 1)
+				card.step(math.round(now / base * 100), math.round(nextValue / base * 100), "%d%%")
+			else
+				card.step(now, nextValue)
+			end
 			-- Tasche: dieselben Kilo wie in der Geldkarte zeigen (mit Boni)
 			if spec.id == "CarryCapacity" and state then
 				local bonus = state.maxWeight / now
-				card.values.Text = string.format(
-					"%d » %d",
-					math.floor(state.maxWeight),
-					math.floor(nextValue * bonus + 0.001)
-				)
+				card.step(math.floor(state.maxWeight), math.floor(nextValue * bonus + 0.001))
 			end
 			card.setPrice(cash, cost)
 		end
@@ -310,6 +492,16 @@ function ShopWindow.create(parent: Instance)
 		end
 		chooseTab = WindowKit.tabs(body, names, UiTheme.COLORS.ACCENT_AMBER, function(index: number)
 			for i, other in tabs do
+				-- die gewaehlte Seite gleitet herein
+				if toy and i == index and not other.page.Visible and ToyUi.motion() then
+					local home = UDim2.fromOffset(0, top)
+					other.page.Position = home + UDim2.fromOffset(36, 0)
+					TweenService:Create(
+						other.page,
+						TweenInfo.new(0.2, Enum.EasingStyle.Back),
+						{ Position = home }
+					):Play()
+				end
 				other.page.Visible = i == index
 				local setTab = studsTabs[i]
 				if setTab then

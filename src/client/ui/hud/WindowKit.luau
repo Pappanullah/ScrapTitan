@@ -7,11 +7,82 @@ local UserInputService = game:GetService("UserInputService")
 
 local UiTheme = require(script.Parent.Parent:WaitForChild("UiTheme"))
 local UiKit = require(script.Parent.Parent:WaitForChild("UiKit"))
+local ToyUi = require(script.Parent.Parent:WaitForChild("ToyUi"))
 local LanguageController = require(
 	script.Parent.Parent.Parent:WaitForChild("controllers"):WaitForChild("LanguageController")
 )
 
 local WindowKit = {}
+
+-- Farbe der Spiellogik -> Spielzeug-Ton (gruen = kaufen, rot = schliessen, gold = Belohnung)
+local TONE_FOR: { { color: Color3, tone: string } } = {
+	{ color = UiTheme.COLORS.ACCENT_SUCCESS, tone = "green" },
+	{ color = UiTheme.COLORS.ACCENT_DANGER, tone = "red" },
+	{ color = UiTheme.COLORS.ACCENT_GOLD, tone = "gold" },
+	{ color = UiTheme.COLORS.ACCENT_AMBER, tone = "orange" },
+	{ color = UiTheme.COLORS.ACCENT_CYAN, tone = "cyan" },
+	{ color = UiTheme.COLORS.ACCENT_MAGENTA, tone = "violet" },
+	{ color = UiTheme.COLORS.BG_ELEVATED, tone = "gray" },
+}
+
+local function _toneFor(color: Color3): string
+	for _, pair in TONE_FOR do
+		if pair.color == color then
+			return pair.tone
+		end
+	end
+	return "blue"
+end
+
+-- Knopf im Spielzeug-Stil. Die Spiellogik setzt weiter Text und Farbe am Knopf; die Schrift steht in
+-- einem eigenen Schild, damit der Verlauf sie nicht einfaerbt.
+local function _toyButton(parent: Instance, text: string, color: Color3): TextButton
+	local button = Instance.new("TextButton")
+	button.AutoButtonColor = false
+	button.Font = Enum.Font.FredokaOne
+	button.Text = text
+	button.TextSize = 20
+	button.TextColor3 = ToyUi.WHITE
+	button.ZIndex = 35
+	button.Parent = parent
+	local function paint(): ()
+		local wanted = button.BackgroundColor3
+		if wanted == ToyUi.WHITE then
+			return
+		end
+		local tone = _toneFor(wanted)
+		if button:GetAttribute("ToyTone") == tone then
+			button.BackgroundColor3 = ToyUi.WHITE
+			return
+		end
+		button:SetAttribute("ToyTone", tone)
+		ToyUi.plate(button, tone, { radius = 16, height = 54 })
+	end
+	button.BackgroundColor3 = color
+	paint()
+	button:GetPropertyChangedSignal("BackgroundColor3"):Connect(paint)
+
+	local word = ToyUi.label(button, 22)
+	word.Position = UDim2.fromOffset(6, 0)
+	word.Size = UDim2.new(1, -12, 1, -6)
+	word.TextWrapped = true
+	ToyUi.fit(word, 22)
+	ToyUi.mirror(button, word)
+	button:GetPropertyChangedSignal("TextColor3"):Connect(function()
+		word.TextColor3 = button.TextColor3
+	end)
+	UiTheme.addButtonJuice(button)
+	return button
+end
+
+-- farbiges Kopffeld einer Karte
+function WindowKit.head(parent: Instance, color: Color3): Frame
+	local head = WindowKit.box(parent, color)
+	if ToyUi.on() then
+		ToyUi.plate(head, _toneFor(color), { radius = 12, height = 60, outline = 2.5 })
+	end
+	return head
+end
 
 function WindowKit.label(
 	parent: Instance,
@@ -36,6 +107,12 @@ end
 
 -- Karte: Box mit Rand, mit Bild wenn es eines gibt (name: Kurzname aus 12_KARTEN_SLOTS)
 function WindowKit.card(parent: Instance, imageName: string): Frame
+	if ToyUi.on() then
+		local toy = WindowKit.box(parent, ToyUi.TONES.night.mid)
+		ToyUi.plate(toy, "night", { radius = 16, height = 140, gloss = false, shade = true })
+		toy.BackgroundColor3 = ToyUi.TONES.night.mid
+		return toy
+	end
 	local card = WindowKit.box(parent, UiTheme.COLORS.BG_CARD)
 	WindowKit.outline(card)
 	UiKit.skinFrame(card, imageName)
@@ -86,7 +163,7 @@ end
 function WindowKit.outline(target: GuiObject): ()
 	local stroke = Instance.new("UIStroke")
 	stroke.Thickness = 3
-	stroke.Color = UiTheme.COLORS.OUTLINE
+	stroke.Color = if ToyUi.on() then ToyUi.INK else UiTheme.COLORS.OUTLINE
 	stroke.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
 	stroke.Parent = target
 end
@@ -108,6 +185,9 @@ function WindowKit.button(
 	color: Color3,
 	kindOverride: string?
 ): TextButton
+	if ToyUi.on() then
+		return _toyButton(parent, text, color)
+	end
 	-- Phase E: mit Bildern, wenn UI_BILDER an ist und es fuer diese Farbe ein Bild gibt
 	local muted = color == UiTheme.COLORS.BG_ELEVATED
 	local kind = if not UiKit.enabled()
@@ -205,7 +285,12 @@ end
 function WindowKit.row(parent: Instance, title: string): Frame
 	local row = WindowKit.box(parent, Color3.fromRGB(24, 62, 120))
 	row.Name = "Row"
-	WindowKit.outline(row)
+	if ToyUi.on() then
+		ToyUi.plate(row, "night", { radius = 14, height = 44, gloss = false, shade = true })
+		row.BackgroundColor3 = ToyUi.TONES.night.mid
+	else
+		WindowKit.outline(row)
+	end
 	local label = WindowKit.label(row, title, 20, 0, 0)
 	label.Position = UDim2.fromOffset(12, 0)
 	label.Size = UDim2.new(1, -150, 1, 0)
@@ -413,6 +498,22 @@ function WindowKit.priceButton(parent: Instance): (TextButton, (cash: number, co
 	price.Size = UDim2.new(1, -8, 1, 0)
 	price.TextStrokeTransparency = 0.2
 	price.ZIndex = 37
+	local coin: GuiObject? = nil
+	if ToyUi.on() then
+		ToyUi.ink(price, 2.5)
+		price.TextStrokeTransparency = 1
+		price.TextWrapped = false
+		ToyUi.fit(price, 24)
+		coin = ToyUi.icon(button, "muenze", 34);
+		(coin :: GuiObject).Position = UDim2.new(0, 22, 0.5, -3)
+		-- dunkle Schiene, damit der goldene Stand auch bei wenigen Prozent als Balken zu lesen ist
+		track.BackgroundTransparency = 0
+		track.BackgroundColor3 = ToyUi.INK
+		track.Position = UDim2.new(0, 12, 1, -17)
+		track.Size = UDim2.new(1, -24, 0, 8)
+		Instance.new("UICorner", track).CornerRadius = UDim.new(1, 0)
+		fill.BackgroundColor3 = ToyUi.GOLD_TEXT
+	end
 
 	return button,
 		function(cash: number, cost: number): ()
@@ -421,6 +522,15 @@ function WindowKit.priceButton(parent: Instance): (TextButton, (cash: number, co
 				then UiTheme.COLORS.ACCENT_SUCCESS
 				else UiTheme.COLORS.BG_ELEVATED
 			fill.Visible = not enough
+			if coin then
+				-- zu wenig: "noch $..." braucht die ganze Breite, darunter der Balken
+				coin.Visible = enough
+				track.Visible = not enough
+				price.Position = if enough
+					then UDim2.fromOffset(36, -3)
+					else UDim2.fromOffset(6, -8)
+				price.Size = if enough then UDim2.new(1, -42, 1, 0) else UDim2.new(1, -12, 1, 0)
+			end
 			fill.Size = UDim2.fromScale(math.clamp(cash / math.max(1, cost), 0, 1), 1)
 			price.Text = if enough
 				then "$" .. WindowKit.money(cost)
@@ -436,20 +546,30 @@ function WindowKit.tabs(
 	onSelect: (index: number) -> ()
 ): (index: number) -> ()
 	local buttons: { TextButton } = {}
+	local toy = ToyUi.on()
+	local resting = if toy then ToyUi.TONES.blue.mid else UiTheme.COLORS.BG_ELEVATED
+	if toy then
+		accent = UiTheme.COLORS.ACCENT_GOLD
+	end
 	local function choose(index: number): ()
 		for i, button in ipairs(buttons) do
-			button.BackgroundColor3 = if i == index then accent else UiTheme.COLORS.BG_ELEVATED
+			button.BackgroundColor3 = if i == index then accent else resting
 			UiKit.setActive(button, "TabAktiv", "TabInaktiv", i == index)
 		end
 		onSelect(index)
 	end
 	for i, name in ipairs(names) do
-		local button = UiKit.skinButton(body, name, "TabInaktiv")
-			or WindowKit.button(body, name, UiTheme.COLORS.BG_ELEVATED)
+		local button = if toy
+			then WindowKit.button(body, name, resting)
+			else UiKit.skinButton(body, name, "TabInaktiv") or WindowKit.button(
+				body,
+				name,
+				UiTheme.COLORS.BG_ELEVATED
+			)
 		button.Name = "Tab" .. tostring(i)
 		-- am Handy wird verkleinert: 16 hier sind dort noch gut 8 Pixel Abstand
 		button.Position = UDim2.new((i - 1) / #names, 8, 0, 0)
-		button.Size = UDim2.new(1 / #names, -16, 0, 54)
+		button.Size = UDim2.new(1 / #names, -16, 0, if toy then 58 else 54)
 		button.Activated:Connect(function()
 			choose(i)
 		end)

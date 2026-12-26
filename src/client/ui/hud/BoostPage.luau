@@ -15,6 +15,7 @@ local Remotes = require(Shared:WaitForChild("network"):WaitForChild("Remotes"))
 local UiTheme = require(script.Parent.Parent:WaitForChild("UiTheme"))
 local WindowKit = require(script.Parent:WaitForChild("WindowKit"))
 local UiKit = require(script.Parent.Parent:WaitForChild("UiKit"))
+local ToyUi = require(script.Parent.Parent:WaitForChild("ToyUi"))
 
 local BoostPage = {}
 
@@ -59,7 +60,7 @@ function BoostPage.build(page: Frame): ()
 	scroll.Parent = page
 	WindowKit.scrollHint(scroll) -- zeigt, dass unten noch Karten folgen
 	local grid = Instance.new("UIGridLayout")
-	grid.CellSize = UDim2.new(0.25, -10, 0, 158)
+	grid.CellSize = UDim2.new(0.25, -10, 0, 192)
 	grid.CellPadding = UDim2.fromOffset(8, 8)
 	grid.SortOrder = Enum.SortOrder.LayoutOrder
 	grid.Parent = scroll
@@ -77,24 +78,30 @@ function BoostPage.build(page: Frame): ()
 		box.Name = "Offer_" .. key
 		box.LayoutOrder = order
 		-- farbiger Kopf mit Symbol, wie bei den Upgrade-Karten
-		local head = WindowKit.box(box, color)
+		local head = WindowKit.head(box, color)
 		head.Position = UDim2.fromOffset(8, 8)
-		head.Size = UDim2.new(1, -16, 0, 40)
-		local icon = UiKit.icon(head, iconName, "CutterPower", 30)
-		icon.Position = UDim2.fromOffset(4, 5)
-		local title = WindowKit.label(head, name, 16, 0, 40)
+		head.Size = UDim2.new(1, -16, 0, 54)
+		if ToyUi.on() then
+			local names = { Muenze = "muenze", Saege = "saege", Goldbarren = "barren" }
+			local picture = ToyUi.icon(head, (names :: any)[iconName] or "stern", 44)
+			picture.Position = UDim2.new(0, 20, 0.5, -2)
+		else
+			local icon = UiKit.icon(head, iconName, "CutterPower", 30)
+			icon.Position = UDim2.fromOffset(4, 5)
+		end
+		local title = WindowKit.label(head, name, 17, 0, 50)
 		title.Name = "Title"
-		title.Position = UDim2.fromOffset(38, 0)
-		title.Size = UDim2.new(1, -42, 1, 0)
+		title.Position = UDim2.fromOffset(44, 0)
+		title.Size = UDim2.new(1, -48, 1, -4)
 		title.TextStrokeTransparency = 0.2
 		local info = WindowKit.label(box, "", 14, 54, 30)
-		info.Position = UDim2.fromOffset(9, 52)
-		info.Size = UDim2.new(1, -18, 0, 44)
-		info.TextColor3 = UiTheme.COLORS.TEXT_DIM
+		info.Position = UDim2.fromOffset(9, 64)
+		info.Size = UDim2.new(1, -18, 0, 60)
+		info.TextColor3 = if ToyUi.on() then ToyUi.WHITE else UiTheme.COLORS.TEXT_DIM
 		local button = WindowKit.button(box, "", UiTheme.COLORS.ACCENT_SUCCESS)
 		button.Name = "Buy"
-		button.Position = UDim2.new(0, 8, 1, -58)
-		button.Size = UDim2.new(1, -16, 0, 50)
+		button.Position = UDim2.new(0, 8, 1, -66)
+		button.Size = UDim2.new(1, -16, 0, 58)
 		local waiting = false
 		button.Activated:Connect(function()
 			local product = Monetization.DEV_PRODUCTS[key]
@@ -154,17 +161,17 @@ function BoostPage.build(page: Frame): ()
 	for index, def in BoostConfig.GROWTH do
 		if _offerable(def.key) then
 			local info, price, enable =
-				card(def.key, def.name, 10 + index, UiTheme.COLORS.ACCENT_SUCCESS, "Goldbarren")
+				card(def.key, def.name, 10 + index, UiTheme.COLORS.ACCENT_MAGENTA, "Goldbarren")
 			table.insert(painters, function()
 				local perMinute = if state then state.perMinute else nil
 				-- ehrlich nur aus den eigenen Einnahmen dieser Sitzung gerechnet
 				info.Text = if perMinute and perMinute > 0
 					then string.format(
-						"$%d + Material (ca. %s Sammeln)",
-						def.cash,
+						"$%s + Material (ca. %s Sammeln)",
+						WindowKit.money(def.cash),
 						_duration(math.floor(def.cash / perMinute * 60))
 					)
-					else string.format("$%d + Material, einmalig", def.cash)
+					else string.format("$%s + Material, einmalig", WindowKit.money(def.cash))
 				if state and state.owned[def.key] then
 					enable(false, "GEKAUFT")
 				elseif not state or state.titans < def.needTitans then

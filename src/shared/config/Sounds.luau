@@ -20,6 +20,7 @@ export type SoundKey =
 	| "REACTOR_PULSE"
 	| "CRAWLER_DESTROY"
 	| "UI_CLICK"
+	| "UI_DENY"
 
 export type SoundSpec = {
 	id: string,
@@ -155,6 +156,14 @@ Sounds.SLOTS = table.freeze({
 		volume = 0.25,
 		pitch = 1.9,
 		jitter = 0.04,
+	}),
+	-- "geht nicht": tief und kurz (zu wenig Geld, gesperrt)
+	UI_DENY = table.freeze({
+		id = "rbxasset://sounds/electronicpingshort.wav",
+		volume = 0.35,
+		pitch = 0.6,
+		jitter = 0.02,
+		maxSeconds = 0.3,
 	}),
 }) :: { [SoundKey]: SoundSpec }
 

@@ -1221,7 +1221,7 @@ Beweisstufen A–E siehe Skill. Nummern werden nie neu vergeben.
 | M-1217 | Spielzeug-Pruefer TIKTOK-ZUSCHAUER | Sieg | Fenster steht still, nichts zum Zeigen -> **Konfetti, Muenzflug, hochzaehlender Betrag im Spiel** | M | offen | E |
 | M-1218 | Spielzeug-Pruefer ELTERNTEIL | Karte | Hinreisen kostet Spielgeld mit einem Tipp, Betrag nur im Knopf -> **pruefen ob versehentliches Tippen bei Kindern vorkommt, sonst zweiter Tipp** | L | offen | E |
 | M-1219 | Spielzeug-Pruefer KUENSTLER | HUD, alle Symbole | zwei Bildstile gemischt: runde Sticker (Rucksack, Saege) und kantige Studs-Bilder (Korb, Karte, Kiste, Buch) -> **Atlanten toy_atlas_1 bis 3 hochladen und IDs eintragen** | S | behoben | B, Atlanten hochgeladen, Foto aus dem Spiel 26.12. |
-| M-1220 | Spielzeug-Pruefer NOERGLER | Shop, Karte und alle Fenster | HUD neuer Stil, Fenster alter Studs-Stil -> **Fenster nacheinander auf ToyUi umbauen (Shop zuerst)** | S | offen | B |
+| M-1220 | Spielzeug-Pruefer NOERGLER | Shop, Karte und alle Fenster | HUD neuer Stil, Fenster alter Studs-Stil -> **Fenster nacheinander auf ToyUi umbauen (Shop zuerst)** | S | offen | B, Shop umgebaut 26.12.; Werkstatt, Karte, Aufgaben, Optionen, Geschenk, Rest noch alt |
 | M-1221 | Spielzeug-Pruefer KIND | HUD Geld-Pille | Muenze zeigt Schraubenschluessel statt Geld -> **neue Muenze aus dem Atlas (haengt am Hochladen)** | M | behoben | B, Atlanten hochgeladen, Foto aus dem Spiel 26.12. |
 | M-1222 | Spielzeug-Pruefer UI-GESTALTER | HUD PC | Kacheln 90x90 neben Menueknoepfen 204x84 und Zahnrad 52x52 wirken ungleich -> **Kacheln und Zahnrad mit dem HUD-Faktor vergroessern** | M | offen | B |
 | M-1223 | Spielzeug-Pruefer PROFI | HUD PC, Kacheln | M und H funktionieren ohne Tastenplakette -> **Plakette auch an Karte und Gear** | L | behoben | B, Foto PC: M und H an Karte und Gear |
@@ -1233,4 +1233,18 @@ Beweisstufen A–E siehe Skill. Nummern werden nie neu vergeben.
 | M-1229 | Spielzeug-Pruefer KUENSTLER | Titan-Leiste | Lebensbalken orange, Plakette und Schneiden rot -> **Balkenfarbe und Bedeutung festlegen (Leben = rot oder gruen nach rot)** | L | offen | B |
 | M-1230 | Spielzeug-Pruefer TIKTOK-ZUSCHAUER | Geld-Pille | Muenzen kommen an, der Betrag wippt nur schwach -> **Betrag kurz gross und hell aufblitzen lassen** | L | offen | E |
 | M-1231 | Spielzeug-Pruefer ELTERNTEIL | Titan-Leiste Handy | Schrift am Handy wirkt klein -> **Mindestgroesse am echten Geraet pruefen** | L | offen | E |
-| M-1232 | Spielzeug-Pruefer PROFI | Ton, Ablehnung | kein eigener Fehlerton, zu weit oder zu wenig Geld klingt wie ein normaler Klick -> **Fehlerton ergaenzen (beim Shop-Umbau)** | M | offen | D |
+| M-1232 | Spielzeug-Pruefer PROFI | Ton, Ablehnung | kein eigener Fehlerton, zu weit oder zu wenig Geld klingt wie ein normaler Klick -> **Fehlerton ergaenzen (beim Shop-Umbau)** | M | behoben | D, Ton UI_DENY und Wackeln im Code; Klang nicht angehoert |
+| M-1233 | Spielzeug-Pruefer Shop | Shop | Werte-Zeile nutzte das Pfeil-Textzeichen -> **Pfeil zeichnen** | M | behoben | B, Foto PC und Handy |
+| M-1234 | Spielzeug-Pruefer Shop | Shop Handy | Reiter 41 und Boost-Knoepfe 38 Punkte hoch -> **mindestens 44** | S | behoben | B, gemessen: kein Knopf unter 44x44 |
+| M-1235 | Spielzeug-Pruefer Shop | Shop, zu wenig Geld | need-Text brach zweizeilig und lief ueber die Muenze, Fortschritt sah wie ein Punkt aus -> **eine Zeile, Balken mit dunkler Schiene** | M | behoben | B, Foto shop_arm_toy_nachher_pc |
+| M-1236 | Spielzeug-Pruefer Shop | Shop Speed | vorher +3% als Zuwachs, bei MAX +144% als Summe -> **immer Tempo in Prozent vom Start, vorher und nachher** | M | behoben | B, Foto PC und Handy |
+| M-1237 | Spielzeug-Pruefer Shop | Boosts Handy | Text der Wachstumspakete unten abgeschnitten -> **Karte und Textfeld hoeher** | M | behoben | B, Foto boosts_toy_nachher_handy |
+| M-1238 | Spielzeug-Pruefer Shop | Boosts | grosse Betraege ungekuerzt ($600000) -> **kurz schreiben ($600K)** | L | behoben | B |
+| M-1239 | Spielzeug-Pruefer Shop | Boosts | Kopf der Wachstumspakete gruen wie ein Kaufknopf -> **violett** | L | behoben | B |
+| M-1240 | Spielzeug-Pruefer Shop | Shop-Kopf gegen HUD | Geld $24.1B im Fenster, $24B links oben -> **eine Schreibweise** | L | offen | B |
+| M-1241 | Spielzeug-Pruefer Shop | Shop Handy und PC | HUD hinter dem Fenster scheint durch und lenkt ab -> **Hintergrund dunkler oder HUD ausblenden** | L | offen | B |
+| M-1242 | Spielzeug-Pruefer Shop | Shop Upgrades | Ziel aus der Ziel-Leiste ist im Shop nicht markiert -> **Zeichen an der Ziel-Karte** | M | offen | B |
+| M-1243 | Spielzeug-Pruefer Shop | Shop Upgrades | Hoechststufe nicht sichtbar -> **Stufe 8 von 16 oder kleiner Balken** | L | offen | B |
+| M-1244 | Spielzeug-Pruefer Shop | Boosts, erster Aufbau | Englisch zeigt kurz Tsd. statt K, bis der Stand neu kommt -> **beim Sprachwechsel neu malen** | L | offen | B, gemessen am Label-Text |
+| M-1245 | Spielzeug-Pruefer Shop | Shop Kauf-Gefuehl | Konfetti klein und kurz, keine hochzaehlende Zahl -> **groesserer Effekt an der gekauften Karte** | M | offen | E |
+| M-1246 | Spielzeug-Pruefer Shop | Boosts gegen Upgrades | Karten verschieden aufgebaut, kleinere Symbole -> **gleicher Aufbau mit grossem Kopffeld** | M | offen | B |
