@@ -1066,3 +1066,7 @@ Beweisstufen A–E siehe Skill. Nummern werden nie neu vergeben.
 | M-1063 | Pruefer LEISTUNGSMESSER | Karte PC | PC-Bildrate 66 in der Tagesszene, knapp ueber 60; Anteil des Fensters unbekannt -> **ohne Fenster gegenmessen** | L | offen | B |
 | M-1064 | Pruefer UI-GESTALTER | Werkstatt Zeilen | Zeilenhaut am Handy nur 56 px hoch, Seitenbereiche des Bildes (Ring, Kapsel) gestaucht; zeile_02 (ausgebaut, Gold) im Spiel nicht gesehen -> **ein Teil voll ausbauen oder Zustand stellen und fotografieren** | M | offen | B |
 | M-1065 | Pruefer KIND | Werkstatt Zeilen | zeile_03 (gesperrt) ist hochgeladen, aber kein Zustand nutzt sie -> **Zustand "nicht freigeschaltet" festlegen oder Bild streichen** | L | offen | D |
+| M-1066 | Pruefer UI-GESTALTER | Aufgaben Karten | Karten zeigen unter den Zahlen einen leeren Balkenkasten und viel Rahmen; Inhalt wirkt eng -> **Kartenhoehe oder Balken fuer Studs-Karte neu abstimmen** | M | offen | B, Bild PC |
+| M-1067 | Pruefer NEULING | Aufgaben Seiten SUCHE und CODE | Seiten SUCHE und CODE im Studs-Rahmen nie fotografiert (nur HEUTE und WOCHE) -> **beide Seiten fotografieren** | M | offen | E |
+| M-1068 | Pruefer KIND | Aufgaben Wochenkarte | Wochen- und Suche-Karte bleiben flach dunkel, Heute-Karten haben Rahmenbild; Stilmix -> **eigenes breites Kartenbild bei Gemini bestellen** | M | offen | B |
+| M-1069 | Pruefer LEISTUNGSMESSER | Aufgaben Handy | Skalierung 0,85 statt 0,88 durch hoehere Huelle, Schrift kleiner; Bildrate Handy-Sim 52 bis 73 schwankt -> **am echten Geraet messen** | L | offen | B |

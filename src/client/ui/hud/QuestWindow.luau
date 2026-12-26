@@ -15,6 +15,7 @@ local UiTheme = require(ui:WaitForChild("UiTheme"))
 local WindowKit = require(script.Parent:WaitForChild("WindowKit"))
 local ShopIcons = require(script.Parent:WaitForChild("ShopIcons"))
 local UiKit = require(ui:WaitForChild("UiKit"))
+local StudsUi = require(ui:WaitForChild("StudsUi"))
 
 -- Balken mit Bild: Rahmenbild aussen, Fuellung innen (ohne Bild bleibt der gezeichnete Balken)
 local function _skinTrack(track: Frame, fill: Frame): ()
@@ -23,6 +24,25 @@ local function _skinTrack(track: Frame, fill: Frame): ()
 		local corner = Instance.new("UICorner")
 		corner.CornerRadius = UDim.new(1, 0)
 		corner.Parent = fill
+	end
+end
+
+-- Studs-Stil: Zustand eines Knopfs mit gruener Platte. Bereit = volle Platte mit dunkler Schrift,
+-- sonst abgedunkelte Platte mit heller (bzw. goldener, wenn abgeholt) Schrift.
+local function _studsState(button: TextButton, plate: ImageLabel, on: boolean, claimed: boolean): ()
+	button.Interactable = on
+	button.BackgroundTransparency = 1
+	plate.ImageColor3 = if on then Color3.new(1, 1, 1) else Color3.fromRGB(58, 62, 80)
+	local color = if on
+		then UiTheme.COLORS.INK
+		elseif claimed then UiTheme.COLORS.ACCENT_GOLD
+		else UiTheme.COLORS.TEXT_MAIN
+	button.TextColor3 = color
+	for _, part in button:GetDescendants() do
+		if part:IsA("TextLabel") then
+			part.TextColor3 = color
+			part.TextStrokeTransparency = 1
+		end
 	end
 end
 
@@ -48,6 +68,26 @@ function QuestWindow.create(parent: Instance)
 		UiTheme.COLORS.ACCENT_SUCCESS,
 		UDim2.fromOffset(640, 350)
 	)
+	-- Studs-Stil (Welle 5): Rahmen, X-Knopf, Reiter, Karten und Knoepfe aus den eigenen Bildern; fehlt eins, bleibt der alte Look
+	local studsWindow = StudsUi.skinWindow(
+		shell.root,
+		shell.header,
+		shell.title,
+		shell.closeBtn,
+		shell.body,
+		UiTheme.COLORS.INK
+	)
+	local studsCard = studsWindow and StudsUi.has("karte_01") and StudsUi.has("knopf_01")
+	if studsWindow then
+		-- der dickere Rahmen frisst Platz: etwas hoeher, damit Zeilen und Knopf nicht ueberlappen
+		local size = shell.root.Size
+		shell.root.Size = UDim2.new(
+			size.X.Scale,
+			size.X.Offset,
+			size.Y.Scale,
+			size.Y.Offset + UiTheme.phoneSize(36, 14)
+		)
+	end
 	local body = shell.body
 
 	local questPage = Instance.new("Frame")
@@ -67,19 +107,23 @@ function QuestWindow.create(parent: Instance)
 		local def = GadgetConfig.QUESTS[questId]
 		local text = TEXTS[questId] or def.displayName
 		local card = WindowKit.card(questPage, "Karte_ShopAngebotNormal")
+		if studsCard then
+			StudsUi.strip(card)
+			StudsUi.skin(card, "karte_01", 230)
+		end
 		card.Position = UDim2.new((index - 1) / 3, 4, 0, 0)
 		card.Size = UDim2.new(1 / 3, -8, 1, -4)
 		local head = WindowKit.box(card, COLORS[index] or UiTheme.COLORS.ACCENT_SUCCESS)
-		head.Position = UDim2.fromOffset(8, 8)
-		head.Size = UDim2.new(1, -16, 0, 52)
+		head.Position = if studsCard then UDim2.fromOffset(20, 16) else UDim2.fromOffset(8, 8)
+		head.Size = if studsCard then UDim2.new(1, -40, 0, 46) else UDim2.new(1, -16, 0, 52)
 		ShopIcons.draw(head, ICONS[questId] or "", -2)
 		WindowKit.label(card, text, 19, 66, 26)
 		local progress = WindowKit.label(card, "", 24, UiTheme.phoneSize(94, 90), 28)
 		WindowKit.label(card, "$" .. tostring(def.rewardCash), 22, UiTheme.phoneSize(124, 116), 24).TextColor3 =
 			UiTheme.COLORS.ACCENT_SUCCESS
 		local track = WindowKit.box(card, UiTheme.COLORS.BG_VOID)
-		track.Position = UDim2.fromOffset(12, UiTheme.phoneSize(152, 144))
-		track.Size = UDim2.new(1, -24, 0, 12)
+		track.Position = UDim2.fromOffset(if studsCard then 22 else 12, UiTheme.phoneSize(152, 144))
+		track.Size = UDim2.new(1, if studsCard then -44 else -24, 0, 12)
 		local fill = WindowKit.box(track, UiTheme.COLORS.ACCENT_SUCCESS)
 		fill.Size = UDim2.fromScale(0, 1)
 		fill.ZIndex = track.ZIndex + 2
@@ -87,12 +131,15 @@ function QuestWindow.create(parent: Instance)
 		local button = WindowKit.button(card, "", UiTheme.COLORS.BG_ELEVATED)
 		-- 56: am flachen Handy bleiben davon noch 48 fuer den Daumen
 		-- der Kartenrand des Bildes frisst unten ca. 10 px: Knopf sitzt darueber
-		button.Position = UDim2.new(0, 8, 1, UiTheme.phoneSize(-68, -68))
-		button.Size = UDim2.new(1, -16, 0, UiTheme.phoneSize(52, 54))
+		button.Position = UDim2.new(0, if studsCard then 18 else 8, 1, UiTheme.phoneSize(-68, -68))
+		button.Size = UDim2.new(1, if studsCard then -36 else -16, 0, UiTheme.phoneSize(52, 54))
 		button.Activated:Connect(function()
 			Remotes.get("ClaimQuest"):FireServer(questId)
 		end)
-		cards[questId] = { progress = progress, button = button, fill = fill }
+		local plate = if studsCard
+			then StudsUi.skinTextButton(button, UiTheme.COLORS.INK, UiTheme.phoneSize(52, 54))
+			else nil
+		cards[questId] = { progress = progress, button = button, fill = fill, plate = plate }
 	end
 
 	local weekDef = GadgetConfig.QUESTS.WeeklyTitan
@@ -136,7 +183,11 @@ function QuestWindow.create(parent: Instance)
 	weekButton.Activated:Connect(function()
 		Remotes.get("ClaimQuest"):FireServer("WeeklyTitan")
 	end)
-	cards.WeeklyTitan = { progress = weekProgress, button = weekButton, fill = weekFill }
+	local weekPlate = if studsCard
+		then StudsUi.skinTextButton(weekButton, UiTheme.COLORS.INK, UiTheme.phoneSize(56, 52))
+		else nil
+	cards.WeeklyTitan =
+		{ progress = weekProgress, button = weekButton, fill = weekFill, plate = weekPlate }
 
 	local huntCard = WindowKit.box(huntPage, UiTheme.COLORS.BG_CARD)
 	huntCard.Position = UDim2.fromOffset(4, 0)
@@ -178,6 +229,9 @@ function QuestWindow.create(parent: Instance)
 	redeem.TextSize = UiTheme.phoneSize(20, 28)
 	redeem.Position = UDim2.new(0.25, 0, 0, 100)
 	redeem.Size = UDim2.new(0.5, 0, 0, 60)
+	if studsCard then
+		StudsUi.skinTextButton(redeem, UiTheme.COLORS.INK, 60)
+	end
 	redeem.Activated:Connect(function()
 		if box.Text ~= "" then
 			Remotes.get("RedeemCode"):FireServer(box.Text)
@@ -232,17 +286,22 @@ function QuestWindow.create(parent: Instance)
 				elseif ready then "Abholen!"
 				elseif done > 0 then "Läuft"
 				else "Offen"
-			WindowKit.setClickable(
-				card.button,
-				ready,
-				if claimed then UiTheme.COLORS.ACCENT_GOLD else nil
-			)
-			card.button.BackgroundColor3 = if ready
-				then UiTheme.COLORS.ACCENT_SUCCESS
-				else UiTheme.COLORS.BG_ELEVATED
+			if card.plate then
+				_studsState(card.button, card.plate, ready, claimed)
+			else
+				WindowKit.setClickable(
+					card.button,
+					ready,
+					if claimed then UiTheme.COLORS.ACCENT_GOLD else nil
+				)
+				card.button.BackgroundColor3 = if ready
+					then UiTheme.COLORS.ACCENT_SUCCESS
+					else UiTheme.COLORS.BG_ELEVATED
+			end
 		end
 	end
 
+	local studsTabs: { [number]: (active: boolean) -> () } = {}
 	local choose = WindowKit.tabs(
 		body,
 		{ "HEUTE", "WOCHE", "SUCHE", "CODE" },
@@ -252,8 +311,22 @@ function QuestWindow.create(parent: Instance)
 			weekPage.Visible = index == 2
 			huntPage.Visible = index == 3
 			codePage.Visible = index == 4
+			for i, setTab in studsTabs do
+				setTab(i == index)
+			end
 		end
 	)
+	if studsWindow then
+		for i = 1, 4 do
+			local tabButton = body:FindFirstChild("Tab" .. tostring(i))
+			local setTab = if tabButton and tabButton:IsA("TextButton")
+				then StudsUi.skinTab(tabButton, UiTheme.COLORS.INK, UiTheme.COLORS.TEXT_MAIN)
+				else nil
+			if setTab then
+				studsTabs[i] = setTab
+			end
+		end
+	end
 
 	return {
 		shell = shell,
