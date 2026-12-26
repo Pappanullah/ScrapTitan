@@ -66,3 +66,11 @@ Create ONE image, 16:9 landscape. A mockup of the PHONE LANDSCAPE HUD (very wide
 
 ## Wenn es misslingt (Folge-Prompt, in denselben Chat)
 > Fix: <Fehler>. Keep the same layout. Remove any text and use gray bars instead, use a navy outline #141330 on every panel and button, keep the flat indigo window body, no glow.
+
+## Bild 3 nachholen: `spielzeug_mock_i3_inventar.png`
+
+Im selben Gemini-Chat absenden (sonst zuerst wieder den STYLE-Block).
+
+```
+Create ONE image, 16:9 landscape. A mockup of the INVENTORY WINDOW of the game: a large centered window with a ribbon title bar; left side a grid of 5 by 4 square item slots with rarity colored frames (gray, green, blue, violet, gold), each slot holding a glowing robot core crystal or a machine part, one selected slot with a gold ring, four locked slots with a padlock; right side a detail panel with a big item picture, one long gray name bar, three stat rows with small icons, and below them one big green button and one smaller red button, each with only a gray placeholder bar on it; a round close button top right. Do not write any word, letter or number anywhere. Follow the STYLE given at the start of this chat exactly.
+```

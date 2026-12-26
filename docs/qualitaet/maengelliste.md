@@ -1171,3 +1171,19 @@ Beweisstufen A–E siehe Skill. Nummern werden nie neu vergeben.
 | M-1168 | Pruefer UI-GESTALTER | Ladebild | 1344x756 auf 1920x1080 = 1,43 mal hochskaliert, weich -> **nur als Hintergrund hinter Unschaerfe nutzen oder nach Upscale-Test (lokal, ohne Dienst)** | M | offen | C |
 | M-1169 | Pruefer KUENSTLER | Ladebild | Huegel und Wolken haben duenne gruene und blaue Konturen statt dicker Navy-Kontur wie die UI -> **Ladebild bekommt Navy-Rahmen und Rand, im Spiel Stilbruch dokumentieren** | L | offen | B |
 | M-1170 | Pruefer ELTERNTEIL | Ladebild | Orange Noppenstein unten rechts sieht wie ein bekannter Baustein aus (Markennaehe), und es fehlen Titan und Schrott (Spielthema) -> **Stein ohne Noppen, Titan-Umriss und Schrotthaufen ergaenzen, vor Upload pruefen** | M | offen | B |
+| M-1171 | Pruefer NOERGLER | Paket I | Inventar-Mockup (Bild 3) fehlt, Einstellungen kam doppelt -> **Bild 3 mit Prompt ohne Knopf-Woerter neu erzeugen** | H | offen | B |
+| M-1172 | Pruefer SPIELDESIGNER | HUD, Belohnung, Handy | Diamanten als Waehrung gezeigt, das Spiel hat keine -> **nur Geld (cash) als Waehrung, weitere Pillen nur fuer vorhandene Werte** | H | offen | D |
+| M-1173 | Pruefer SPIELDESIGNER | Shop-Mockup | 5 Reiter (Muenze, Zahnrad, Schwert, Schild, Rucksack), Spiel hat UPGRADES, BOOSTS, ROBUX -> **3 Reiter, Kartenzahl aus Daten** | M | offen | D |
+| M-1174 | Pruefer SPIELDESIGNER | Karten-Mockup | 9 Knoten auf festem Pfad, Spiel hat mindestens 11 Gebiete mit freier Reise -> **Inseln und Knoten als Einzelteile, Positionen und Anzahl aus Daten** | H | offen | D |
+| M-1175 | Pruefer UI-GESTALTER | Ziele, Einstellungen | Reiterzahl falsch (3 statt 4, 3 statt 2), Auswahlfeld und Radiokreise ohne passende Einstellung -> **Reiter aus Code, neue Bedienelemente nur bei Bedarf** | M | offen | D |
+| M-1176 | Pruefer NOERGLER | Shop-Mockup | Wort BUY ins Bild gemalt (stand in meinem Prompt) -> **Knopftext nur aus Code, Prompts ohne Knopf-Woerter** | M | offen | B |
+| M-1177 | Pruefer NEULING | Karten-Mockup | Ziffern 5 bis 9 im Bild, Knoten 1 bis 4 ohne Zahl -> **Knoten ohne Ziffer, Zahl aus Code** | M | offen | B |
+| M-1178 | Pruefer KIND | Shop auf Handy | Kaufknopf 4,9 % Hoehe = 20 Punkte bei 402 Punkten, Soll 44 -> **eigenes Handy-Fensterlayout mit Knoepfen ab 44 Punkten** | H | offen | C |
+| M-1179 | Pruefer PROFI | Alle Fenster auf Handy | Schliessen 37 und Reiter 31 Punkte -> **Trefferflaeche mindestens 44 Punkte** | H | offen | C |
+| M-1180 | Pruefer LEISTUNGSMESSER | HUD-Mockup | Daumenstick gezeichnet, Roblox liefert einen eigenen -> **Stick nicht nachbauen, nur Platz freihalten** | M | offen | E |
+| M-1181 | Pruefer NEULING | HUD-Mockup | Herz-Balken mit Zahnrad ohne Funktion, Spiel nutzt die Roblox-Lebensanzeige -> **Zahnrad weg; eigenen Lebensbalken erst nach Entscheidung bauen** | M | offen | D |
+| M-1182 | Pruefer UI-GESTALTER | Handy-Mockup | 4,0:1 bestellt, Handy quer hat etwa 2,2:1 (mein Fehler) -> **Handy-Pruefstand 874x402, Bild nur als Stil** | M | offen | C |
+| M-1183 | Pruefer ELTERNTEIL | Belohnungs-Mockup | Truhe mit Strahlen wirkt wie Zufallskauf -> **Pop-up nur fuer verdiente Belohnungen; bei bezahltem Zufall Chancen zeigen** | M | offen | E |
+| M-1184 | Pruefer KUENSTLER | Fensterkoerper | Heller Rahmen #444D94 (Abstand 52) um Innenflaeche, Gesetzbuch sagt flach #2A3170 -> **im Figma-Pruefstand beide Varianten zeigen und eine festlegen** | M | offen | C |
+| M-1185 | Pruefer TIKTOK-ZUSCHAUER | Alle Mockups | Hintergrund ist eine Comic-Welt, die nicht wie das 3D-Spiel aussieht -> **Figma-Pruefstand mit echten Spielfotos als Hintergrund** | M | offen | B |
+| M-1186 | Pruefer KIND | Handy-Mockup | Kein Lebensbalken (fehlte im Prompt), Zahnrad nur 9,4 % Hoehe -> **Leben oben links, Zahnrad ab 12 %** | M | offen | C |
