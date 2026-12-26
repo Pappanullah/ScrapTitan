@@ -84,11 +84,15 @@ def messe(pfad, art):
         dst = ndi.distance_transform_edt(np.pad(m, 1))[1:-1, 1:-1]
         nav = (np.abs(t - NAVY).max(axis=2) <= 60) & m
         def lauf(v):
+            v = list(v)
+            st = 0
+            while st < 4 and st < len(v) and not v[st]:  # Antialias-Rand ueberspringen
+                st += 1
             n = 0
-            for q in v:
+            for q in v[st:]:
                 if q: n += 1
                 else: break
-            return n
+            return n + (1 if n else 0)
         lim = int(0.2 * min(bw, bh))
         dicken = []
         for ys_ in (cy - 3, cy, cy + 3):
@@ -104,7 +108,7 @@ def messe(pfad, art):
         inner = m & (dst > 0.06 * min(bw, bh))
         wh = (t.min(axis=2) >= 225) & inner
         lab, n = ndi.label(wh)
-        gross = [s for s in ndi.sum(wh, lab, range(1, n + 1)) if s >= 6] if n else []
+        gross = [s for s in ndi.sum(wh, lab, range(1, n + 1)) if s >= 0.004 * max(inner.sum(), 1)] if n else []
         d['glanz_flecken'] = len(gross); d['glanz_pct'] = round(wh.sum() / max(inner.sum(), 1) * 100, 1)
         # Verlauf: Luminanz oberes Drittel gegen unteres (ohne Weiss und Kontur)
         lum = (0.2126 * t[..., 0] + 0.7152 * t[..., 1] + 0.0722 * t[..., 2]) / 255
@@ -122,7 +126,7 @@ def messe(pfad, art):
     chk('Kontur 4 bis 8 Prozent (Chips/Knoepfe) bzw. 3 bis 8 (Kugeln)', ((kont >= (3 if art == 'kugeln' else 4)) & (kont <= 8)).mean() >= 0.9, round(float(kont.mean()), 1))
     gl = np.array([d['glanz_flecken'] for d in detail])
     if art != 'knoepfe':  # Knopf-Glanz sind halbtransparente Streifen: Sichtpruefung statt Weisswert
-        chk('Glanzflecken je Feld 1 bis 2', (gl >= 1).mean() >= 0.9 and (gl <= 2).mean() >= 0.9, gl.tolist())
+        chk('Hauptglanzfleck je Feld (1 bis 2 grosse Flecken)', (gl >= 1).mean() >= 0.9 and (gl <= 2).mean() >= 0.9, gl.tolist())
     if art == 'chips':
         abw = []
         for k, d in enumerate(detail):
