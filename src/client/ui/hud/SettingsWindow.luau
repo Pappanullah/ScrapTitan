@@ -10,6 +10,7 @@ local SettingsController = require(controllers:WaitForChild("SettingsController"
 local LanguageController = require(controllers:WaitForChild("LanguageController"))
 local UiTheme = require(ui:WaitForChild("UiTheme"))
 local WindowKit = require(script.Parent:WaitForChild("WindowKit"))
+local StudsUi = require(ui:WaitForChild("StudsUi"))
 
 local SettingsWindow = {}
 
@@ -51,6 +52,15 @@ function SettingsWindow.create(parent: Instance)
 		UiTheme.COLORS.ACCENT_CYAN,
 		UDim2.fromOffset(660, 340)
 	)
+	-- Studs-Stil (Welle 6): Rahmen, X-Knopf, Reiter und Sprach-Knopf aus den eigenen Bildern; fehlt eins, bleibt der alte Look
+	local studsWindow = StudsUi.skinWindow(
+		shell.root,
+		shell.header,
+		shell.title,
+		shell.closeBtn,
+		shell.body,
+		UiTheme.COLORS.INK
+	)
 	local player = Players.LocalPlayer
 	local repaint: { () -> () } = {}
 
@@ -65,6 +75,7 @@ function SettingsWindow.create(parent: Instance)
 		page.Parent = shell.body
 		pages[i] = page
 	end
+	local studsTabs: { [number]: (active: boolean) -> () } = {}
 	local chooseTab = WindowKit.tabs(
 		shell.body,
 		{ "TON", "BILD" },
@@ -73,8 +84,22 @@ function SettingsWindow.create(parent: Instance)
 			for i, page in ipairs(pages) do
 				page.Visible = i == index
 			end
+			for i, setTab in studsTabs do
+				setTab(i == index)
+			end
 		end
 	)
+	if studsWindow then
+		for i = 1, 2 do
+			local tabButton = shell.body:FindFirstChild("Tab" .. tostring(i))
+			local setTab = if tabButton and tabButton:IsA("TextButton")
+				then StudsUi.skinTab(tabButton, UiTheme.COLORS.INK, UiTheme.COLORS.TEXT_MAIN)
+				else nil
+			if setTab then
+				studsTabs[i] = setTab
+			end
+		end
+	end
 
 	-- Sprache: ein grosser Knopf, der zwischen Deutsch und English wechselt
 	local languageRow = WindowKit.row(pages[1], "Sprache")
@@ -84,6 +109,9 @@ function SettingsWindow.create(parent: Instance)
 	choose.Position = UDim2.new(1, -10, 0.5, 0)
 	choose.Size = UDim2.fromOffset(140, 56)
 	choose.ZIndex = 39
+	if studsWindow then
+		StudsUi.skinTextButton(choose, UiTheme.COLORS.INK, 56)
+	end
 	local function paintLanguage(): ()
 		choose.Text = if LanguageController.current() == "de" then "Deutsch" else "English"
 	end
