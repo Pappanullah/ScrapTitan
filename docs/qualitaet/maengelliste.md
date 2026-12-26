@@ -1194,11 +1194,29 @@ Beweisstufen A–E siehe Skill. Nummern werden nie neu vergeben.
 | M-1190 | Pruefer KIND | Inventar-Plaetze | Seltenheit nur als Farbe, bei Farbschwaeche nicht lesbar -> **Seltenheitsname im Detail und zweites Zeichen am Platz** | M | offen | E |
 | M-1191 | Spielzeug-Fenster | WorldConfig.luau, GearConfig.luau | sichtbare Namen ohne Umlaute (Zahnrad-Wueste, Saeure-Suempfe, Ruestung, Gluecksbringer) -> **im Fenster mit Umlauten anzeigen, Uebersetzungstabelle mitziehen** | M | offen | D |
 | M-1192 | Spielzeug-Fenster | Handy, alle Fenster | Fenster 350 Punkte hoch bei 402 Bildschirm, Roblox-Leiste koennte den Titel beruehren -> **in Studio auf iPhone-Simulation messen** | M | offen | E |
-| M-1193 | Spielzeug-Symbole | Schneiden, Titanleiste, Helm, Mehr | kein Saege-, Krake-, Helm- und Menue-Symbol vorhanden, ersetzt durch Schwert, Roboter, Schild, Plus -> **vier Symbole nachbestellen** | M | offen | B |
-| M-1194 | Spielzeug-Symbole | wagen, magnet, ticket | kleine Flickstellen, wo der Aufkleber sass -> **beim Nachbestellen ohne Zahnrad-Aufkleber ersetzen** | L | offen | B |
+| M-1193 | Spielzeug-Symbole | Schneiden, Titanleiste, Helm, Mehr | kein Saege-, Krake-, Helm- und Menue-Symbol vorhanden, ersetzt durch Schwert, Roboter, Schild, Plus -> **vier Symbole nachbestellen** | M | behoben | B |
+| M-1194 | Spielzeug-Symbole | wagen, magnet, ticket | kleine Flickstellen, wo der Aufkleber sass -> **beim Nachbestellen ohne Zahnrad-Aufkleber ersetzen** | L | behoben | B |
 | M-1195 | Spielzeug-HUD | Handy, linke Spalte | fuenf Knoepfe verdecken das Schild FORGE im Spielfoto -> **in Studio pruefen, ggf. Spalte schmaler** | L | offen | B |
 | M-1196 | Spielzeug-Fenster | Figma-Pruefstand | Entwurf fehlt fuer Buch/Begleiter, Drohne, Talente, Stil, Starterpaket, Season, Tausch, Fusion -> **naechste Runde nach dem Bild-Ja** | M | offen | D |
-| M-1197 | Spielzeug-Symbole | GEMINI_PAKETE/PAKET_G.md | mein Auftrag verlangte an jedem Symbol Zahnrad oder Schraube, Entfernen erzeugte Flickstellen; 256 Punkte je Symbol -> **PAKET_J: ohne Aufkleber, 9 statt 16 je Bild** | H | offen | B |
+| M-1197 | Spielzeug-Symbole | GEMINI_PAKETE/PAKET_G.md | mein Auftrag verlangte an jedem Symbol Zahnrad oder Schraube, Entfernen erzeugte Flickstellen; 256 Punkte je Symbol -> **PAKET_J: ohne Aufkleber, 9 statt 16 je Bild** | H | behoben | B |
 | M-1198 | Spielzeug-Fenster | Titelsymbol oben links | heller Schein ragte ueber den Fensterrand -> **Schein verkleinert** | L | behoben | B |
 | M-1199 | Spielzeug-HUD | Knopf SCHNEIDEN | Glanz stand eckig ueber den runden Rand -> **Glanz in den Kreis gelegt** | M | behoben | B |
 | M-1200 | Spielzeug-Fenster | Optionen BILD | leeres Feld unten rechts -> **letzte Zeile ueber volle Breite** | L | behoben | B |
+| M-1201 | Spielzeug-Fenster | Aufgaben, Karte, Werkstatt, Sammlung | Entwuerfe zeigten erfundene Aufgaben und Betraege, falsche Reisegebuehr (250 statt 450), falschen Namen und falsche Teile -> **Texte und Zahlen aus dem Code** | H | behoben | B |
+| M-1202 | Spielzeug-Pruefer KIND | Sammlung | alle gefundenen Fangarme tragen dasselbe Krakenbild -> **eigene Bilder je Teil (Arm, Zange, Haken, Bein, Tank, Fluegel, Trommel)** | M | offen | B |
+| M-1203 | Spielzeug-Pruefer NEULING | Werkstatt | Kosten stehen als zwei kleine Zahlen ohne Wort, Bild nur 23 Punkte -> **auf dem Handy messen, ggf. groesser mit Wort Kosten** | M | offen | B |
+| M-1204 | Spielzeug-Pruefer NOERGLER | Werkstatt, Karte Helm | graue Karte (Stufe 1) wirkt gesperrt, obwohl kaufbar -> **Stufe 1 in eigener Farbe, Grau nur fuer gesperrt** | M | offen | B |
+| M-1205 | Spielzeug-Pruefer PROFI | Werkstatt | Knopf 40.000 gruen, waehrend das HUD-Beispiel 12.400 zeigt -> **Knopffarbe im Spiel aus echtem Geldstand** | L | offen | C |
+| M-1206 | Spielzeug-Pruefer KUENSTLER | Karte | gesperrte Inseln zweimal verschieden gezeigt (kleines Schloss, grosses Schloss), nicht abgedunkelt -> **eine Sperr-Darstellung** | M | offen | B |
+| M-1207 | Spielzeug-Pruefer UI-GESTALTER | Werkstatt | gelbe Werte 14 Punkte auf hellblauer und hellgrauer Karte schwach lesbar -> **dunkles Feld hinter die Werte** | M | offen | B |
+| M-1208 | Spielzeug-Pruefer UI-GESTALTER | Karte | Kran-Symbol 56 statt 70 wegen Schild Du bist hier -> **Schild ueber die Karte setzen, alle Symbole gleich gross** | L | offen | B |
+| M-1209 | Spielzeug-Pruefer UI-GESTALTER | Sammlung | Fortschrittstext laeuft ueber die Fuellkante -> **Text ueber den Balken** | L | offen | B |
+| M-1210 | Spielzeug-Pruefer SPIELDESIGNER | Aufgaben HEUTE | keine Anzeige, wann neue Aufgaben kommen -> **Zeit bis Mitternacht UTC zeigen** | L | offen | D |
+| M-1211 | Spielzeug-Pruefer NEULING | Optionen TON | Saegeblatt fuer Effekte und zwei Figuren fuer Sprache sind nicht selbsterklaerend -> **Lautsprecher-Funken und Weltkugel nachbestellen** | L | offen | B |
+| M-1212 | Spielzeug-Pruefer NOERGLER | Optionen BILD | Amboss steht fuer Wackeln -> **Symbol fuer Kamerawackeln nachbestellen** | L | offen | B |
+| M-1213 | Spielzeug-Pruefer KIND | HUD Handy | Wagen und Plus stossen an die Woerter SHOP und MEHR -> **Symbol kleiner oder Wort nach rechts** | M | offen | B |
+| M-1214 | Spielzeug-Pruefer PROFI | HUD PC, Taschenbalken | Rucksack verdeckt den Anfang der Fuellung, kleine Fuellstaende unsichtbar -> **Fuellung erst rechts vom Symbol beginnen** | M | offen | B |
+| M-1215 | Spielzeug-Pruefer LEISTUNGSMESSER | alle Fenster | Streifen, Punkte, Strahlen sind in Figma Vektoren; Knotenzahl in Roblox unbekannt -> **als gekachelte Bilder bauen, Knoten messen** | M | offen | E |
+| M-1216 | Spielzeug-Pruefer LEISTUNGSMESSER | 45 Symbole | einzelne Bilder wuerden 45 Uploads und Ladevorgaenge -> **drei Atlanten 1024x1024** | L | offen | D |
+| M-1217 | Spielzeug-Pruefer TIKTOK-ZUSCHAUER | Sieg | Fenster steht still, nichts zum Zeigen -> **Konfetti, Muenzflug, hochzaehlender Betrag im Spiel** | M | offen | E |
+| M-1218 | Spielzeug-Pruefer ELTERNTEIL | Karte | Hinreisen kostet Spielgeld mit einem Tipp, Betrag nur im Knopf -> **pruefen ob versehentliches Tippen bei Kindern vorkommt, sonst zweiter Tipp** | L | offen | E |

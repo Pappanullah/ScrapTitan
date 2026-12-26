@@ -55,3 +55,26 @@ Ein Inventar-Fenster hat das Spiel nicht; GEAR oeffnet die Werkstatt. Texte aus 
 Gemessen in Figma: kleinster Knopf 46 hoch, kleinste Schrift 14, nichts ragt ueber den Rand, keine Ueberlappung von Texten und Symbolplaetzen.
 Flickstellen in den Symbolen: Ursache M-1197, Ersatz ueber `GEMINI_PAKETE/PAKET_J.md`.
 Stand: wartet auf die fuenf Bilder aus Paket J und das Bild-Ja. Offene Punkte: M-1191 bis M-1197. Die Pruefer-Runde fuer diese Fassung fehlt noch.
+
+## Fenster, Fassung 3 (26.12., nach dem Bild-Ja zu Farben und Aufbau und "noch schoener")
+
+Grosse gekippte Titelsymbole, Schliessknopf ueber der Ecke, Karten in Themen- und Seltenheitsfarben, Strahlen und Konfetti.
+Symbole: 45 Stueck aus Paket J, geschnitten mit `symbole_schneiden_j.py` nach `symbole_j/` (lokal), aufgelegt mit `symbole_auflegen.py`.
+Sie ersetzen `symbole_fein/`. HUD-Symbole groesser und leicht gedreht, Krake in der Titanleiste, Saegeblatt auf SCHNEIDEN.
+
+| Fenster | Node |
+|---|---|
+| Werkstatt | 12:2 |
+| Karte | 8:156 |
+| Aufgaben | 8:314 |
+| Optionen Ton | 8:476 |
+| Optionen Bild | 8:607 |
+| Geschenk | 8:755 |
+| Sammlung | 12:210 |
+| Sieg | 8:1044 |
+
+Aus dem Code uebernommen: Ausruestung und Kosten (`GearConfig.luau`), Reisegebuehr (150 mal Inselwert), Tagesaufgaben
+(`GadgetConfig.QUEST_ORDER`), Geschenkbetraege (`DailyRewardConfig.luau`), Sammlung 34 Eintraege (`IndexModal.luau`),
+Siegmeldung (`RaidRewardService.luau`). Spielstaende (Geld, Stufen, Material) sind Beispiele.
+Die Teilebilder der Sammlung sind Platzhalter (Krake); das Spiel zeichnet eigene Formen.
+Stand: nicht im Spiel, nicht auf einem Geraet. Kurze Pruefer-Runde M-1202 bis M-1218 (nicht fuenf Beschwerden je Rolle).

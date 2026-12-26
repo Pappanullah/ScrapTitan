@@ -1,4 +1,4 @@
-"""Legt die eigenen Symbole (symbole_fein/) in die durchsichtigen Figma-Bilder
+"""Legt die eigenen Symbole (symbole_j/, aus symbole_schneiden_j.py) in die durchsichtigen Figma-Bilder
 und setzt HUD und Fenster auf ein echtes Spielfoto. Alles lokal, nichts wird
 hochgeladen. Die Bilder liegen in figma/lokal/roh/ (aus Figma gerendert),
 die Symbolplaetze in figma/plaetze.json.
@@ -12,7 +12,7 @@ from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 
 HIER = Path(__file__).parent
-FEIN = HIER / "symbole_fein"
+FEIN = HIER / "symbole_j"
 LOKAL = HIER / "figma" / "lokal"
 ROH = LOKAL / "roh"
 FOTO = HIER.parent.parent / "neubau-360" / "fotos" / "hud_szene_erkunden_sauber.jpg"
@@ -25,11 +25,22 @@ FENSTER = [
 ]
 
 
+# Rahmenbreite und -hoehe der Fenster in Figma-Punkten
+MASS = {name: (808, 394) for name in FENSTER}
+MASS["sieg"] = (468, 432)
+
+
 def bild_mit_symbolen(name, plaetze, faktor):
     bild = Image.open(ROH / f"{name}.png").convert("RGBA")
-    for rolle, x, y, breite in plaetze:
+    if name in MASS:  # manche Renderings sind kleiner als 2x (Groessengrenze)
+        ziel = (MASS[name][0] * faktor, MASS[name][1] * faktor)
+        if bild.size != ziel:
+            bild = bild.resize(ziel, Image.LANCZOS)
+    for rolle, x, y, breite, *winkel in plaetze:
         seite = round(breite * faktor * 1.07)  # 256er Feld hat rundum Luft
         symbol = Image.open(FEIN / f"{rolle}.png").convert("RGBA").resize((seite, seite), Image.LANCZOS)
+        if winkel and winkel[0]:
+            symbol = symbol.rotate(winkel[0], resample=Image.BICUBIC)
         mitte_x, mitte_y = (x + breite / 2) * faktor, (y + breite / 2) * faktor
         ebene = Image.new("RGBA", bild.size, (0, 0, 0, 0))
         ebene.paste(symbol, (round(mitte_x - seite / 2), round(mitte_y - seite / 2)))
