@@ -1073,3 +1073,7 @@ Beweisstufen A–E siehe Skill. Nummern werden nie neu vergeben.
 | M-1070 | Pruefer UI-GESTALTER | Optionen Schalter | Schalter und Regler im alten Kit-Look (rosa/gruen, weisser Knopf) im neuen Rahmen; Stilbruch -> **Schalter- und Regler-Bilder bei Gemini bestellen** | M | offen | B, Bild PC |
 | M-1071 | Pruefer NEULING | Optionen Reiter | Aktiver Reiter nur durch Helligkeit erkennbar, Seite BILD im Studs-Rahmen nur per Skript-Umschaltung fotografiert -> **Reiterwechsel am echten Geraet pruefen** | L | offen | B |
 | M-1072 | Pruefer KIND | Optionen unten | Unter den Zeilen bleibt eine leere Metallflaeche (Seite TON) -> **Fenster niedriger oder Hinweistext** | L | offen | B |
+| M-1073 | Pruefer UI-GESTALTER | Mehr-Menue Kacheln | Bunte Kacheln (gelb, gruen, lila, orange, blau, rot) im Studs-Rahmen: Stilbruch -> **Kachelbild im Studs-Stil bestellen oder Kacheln auf Metallton mit farbigem Symbol** | M | offen | B, Bild PC |
+| M-1074 | Pruefer KIND | Geschenk Tageskarten | Tageskarten behalten den blauen Material-v5-Rahmen, nur der Fensterrahmen ist neu -> **Tageskarten mit karte_01 oder eigenem Bild** | M | offen | B |
+| M-1075 | Pruefer NOERGLER | Geschenk Zustand | Zustand "heute abgeholt" (gruene Karte, Wartezeit statt Knopf) nicht fotografiert -> **Zustand stellen und fotografieren** | M | offen | E |
+| M-1076 | Pruefer NEULING | Sammlung Reiter | Reiter CORES und COLORS im Studs-Rahmen nicht fotografiert; Wechsel per Klick nicht getestet -> **am Geraet pruefen** | L | offen | E |

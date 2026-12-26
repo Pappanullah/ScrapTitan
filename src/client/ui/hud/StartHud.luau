@@ -446,6 +446,16 @@ local function _buildMenus(screenGui: ScreenGui, openWindow: (string) -> ()): ()
 		UDim2.fromOffset(520, 340)
 	)
 	more.body.Parent.Parent.Name = "StartMoreMenu"
+	-- Studs-Stil (Welle 7): Rahmen und X-Knopf; die bunten Kacheln bleiben
+	StudsUi.skinWindow(
+		more.root,
+		more.header,
+		more.title,
+		more.closeBtn,
+		more.body,
+		UiTheme.COLORS.INK,
+		UiTheme.phoneSize(20, 8)
+	)
 	for index, item in ipairs(MENU_ITEMS) do
 		local btn = WindowKit.button(more.body, "", item.color, item.kind)
 		btn.Name = "Menu_" .. item.id

@@ -236,7 +236,8 @@ function StudsUi.skinWindow(
 	title: TextLabel,
 	closeBtn: TextButton,
 	body: Frame,
-	ink: Color3
+	ink: Color3,
+	extraHeight: number?
 ): boolean
 	if not (StudsUi.has("fenster_01") and StudsUi.has("xknopf_01")) then
 		return false
@@ -275,7 +276,8 @@ function StudsUi.skinWindow(
 	StudsUi.skin(closeBtn, "xknopf_01", 52)
 	body.Position = UDim2.fromOffset(33, 52)
 	body.Size = UDim2.new(1, -66, 1, -83)
-	root.Size = UDim2.fromOffset(root.Size.X.Offset + 42, root.Size.Y.Offset + 11)
+	root.Size =
+		UDim2.fromOffset(root.Size.X.Offset + 42, root.Size.Y.Offset + 11 + (extraHeight or 0))
 	return true
 end
 

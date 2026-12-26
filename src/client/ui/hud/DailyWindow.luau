@@ -13,6 +13,7 @@ local UiTheme = require(ui:WaitForChild("UiTheme"))
 local WindowKit = require(script.Parent:WaitForChild("WindowKit"))
 local ShopIcons = require(script.Parent:WaitForChild("ShopIcons"))
 local UiKit = require(script.Parent.Parent:WaitForChild("UiKit"))
+local StudsUi = require(ui:WaitForChild("StudsUi"))
 
 local DailyWindow = {}
 
@@ -41,6 +42,15 @@ function DailyWindow.create(parent: Instance)
 		"GESCHENK",
 		UiTheme.COLORS.ACCENT_GOLD,
 		UDim2.fromOffset(640, 350)
+	)
+	-- Studs-Stil (Welle 7): Rahmen, X-Knopf und gruene Platte im Abholen-Knopf; fehlt ein Bild, bleibt der alte Look
+	local studsWindow = StudsUi.skinWindow(
+		shell.root,
+		shell.header,
+		shell.title,
+		shell.closeBtn,
+		shell.body,
+		UiTheme.COLORS.INK
 	)
 	local body = shell.body
 
@@ -95,6 +105,9 @@ function DailyWindow.create(parent: Instance)
 	claim.Activated:Connect(function()
 		Remotes.get("ClaimDailyReward"):FireServer()
 	end)
+	if studsWindow then
+		StudsUi.skinTextButton(claim, UiTheme.COLORS.INK, 58)
+	end
 
 	-- Wartezeit ist Text, kein Knopf: ein Satz im Knopf sieht drueckbar aus
 	local waiting = WindowKit.label(body, "", 20, 0, 58)

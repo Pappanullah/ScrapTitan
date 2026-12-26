@@ -5,6 +5,7 @@
 local ui = script.Parent.Parent
 local UiTheme = require(ui:WaitForChild("UiTheme"))
 local WindowKit = require(script.Parent:WaitForChild("WindowKit"))
+local StudsUi = require(script.Parent.Parent:WaitForChild("StudsUi"))
 
 local IndexWindow = {}
 
@@ -156,6 +157,16 @@ function IndexWindow.create(parent: Instance, entries: { Entry })
 		UiTheme.COLORS.ACCENT_GOLD,
 		UDim2.fromOffset(640, 350)
 	)
+	-- Studs-Stil (Welle 7): Rahmen, X-Knopf und Reiter; fehlt ein Bild, bleibt der alte Look
+	local studsWindow = StudsUi.skinWindow(
+		shell.root,
+		shell.header,
+		shell.title,
+		shell.closeBtn,
+		shell.body,
+		UiTheme.COLORS.INK,
+		UiTheme.phoneSize(40, 10)
+	)
 	local body = shell.body
 
 	local progress = WindowKit.label(body, "", 18, 54, 24)
@@ -231,6 +242,7 @@ function IndexWindow.create(parent: Instance, entries: { Entry })
 			else string.format("Gefunden: %d von %d%s", found, #entries, goal)
 	end
 
+	local studsTabs: { [number]: (active: boolean) -> () } = {}
 	local chooseTab = WindowKit.tabs(
 		body,
 		TAB_NAMES,
@@ -239,8 +251,22 @@ function IndexWindow.create(parent: Instance, entries: { Entry })
 			tab = index
 			scroll.CanvasPosition = Vector2.zero
 			render()
+			for i, setTab in studsTabs do
+				setTab(i == index)
+			end
 		end
 	)
+	if studsWindow then
+		for i = 1, #TAB_NAMES do
+			local tabButton = body:FindFirstChild("Tab" .. tostring(i))
+			local setTab = if tabButton and tabButton:IsA("TextButton")
+				then StudsUi.skinTab(tabButton, UiTheme.COLORS.INK, UiTheme.COLORS.TEXT_MAIN)
+				else nil
+			if setTab then
+				studsTabs[i] = setTab
+			end
+		end
+	end
 
 	return {
 		shell = shell,
