@@ -11,7 +11,7 @@ Ablauf: Du kopierst ein Paket in Gemini, speicherst die Bilder in `docs\ui-neuba
 | E | Leisten und Balken | 3 | angenommen (26.12.) |
 | F | Slots, Karten, Listenzeilen | 3 | angenommen (26.12.) |
 | G | Symbolsatz, 120 bis 150 Symbole | 6 bis 8 | angenommen (26.12.) |
-| H | Hintergruende, Muster, Banner, Ladebild, Pop-up-Dekor | 4 | bereit |
-| I | Mockups je Bildschirm und Zerlegung | folgt | geplant |
+| H | Hintergruende, Muster, Banner, Ladebild, Pop-up-Dekor | 4 | angenommen (26.12.) |
+| I | Mockups je Bildschirm und Zerlegung | 8 | bereit |
 
 Lizenzhinweis Gemini-Ausgaben: Nutzungsbedingungen noch nicht geprueft (M-1026).
