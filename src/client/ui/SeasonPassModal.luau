@@ -205,16 +205,25 @@ function SeasonPassModal.create(parent: Instance)
 				rowStroke.Transparency = if canClaim then 0.05 elseif claimed then 0.25 else 0.55
 			end
 
+			-- Studs-Zeile: Ring links bleibt frei, Plakette und Text rutschen dahinter (ringX); der gelbe Streifen entfaellt
+			local ringX = 0
 			if studsWindow then
 				local skin = StudsUi.skin(row, "zeile_01", UiTheme.phoneSize(58, 68))
-				if skin and not unlocked then
-					skin.ImageTransparency = 0.45
+				if skin then
+					ringX = math.floor(UiTheme.phoneSize(58, 68) * 0.9)
+					local strip = row:FindFirstChild("RarityStrip")
+					if strip then
+						strip:Destroy()
+					end
+					if not unlocked then
+						skin.ImageTransparency = 0.45
+					end
 				end
 			end
 
 			local tierBadge = Instance.new("Frame")
 			tierBadge.Size = UDim2.fromOffset(78, 36)
-			tierBadge.Position = UDim2.new(0, 12, 0.5, -18)
+			tierBadge.Position = UDim2.new(0, 12 + ringX, 0.5, -18)
 			tierBadge.BackgroundColor3 = UiTheme.COLORS.BG_GLASS
 			tierBadge.ZIndex = 35
 			tierBadge.Parent = row
@@ -237,8 +246,8 @@ function SeasonPassModal.create(parent: Instance)
 			tierNumLbl.Parent = tierBadge
 
 			local rewardLbl = Instance.new("TextLabel")
-			rewardLbl.Size = UDim2.new(1, -252, 1, 0)
-			rewardLbl.Position = UDim2.fromOffset(102, 0)
+			rewardLbl.Size = UDim2.new(1, -252 - ringX, 1, 0)
+			rewardLbl.Position = UDim2.fromOffset(102 + ringX, 0)
 			rewardLbl.BackgroundTransparency = 1
 			rewardLbl.Font = Enum.Font.GothamBold
 			rewardLbl.TextSize = 15

@@ -66,7 +66,7 @@ function TradeModal.create(parent: Instance)
 		UDim2.fromOffset(740, UiTheme.phoneSize(480, 360))
 	)
 	-- Studs-Stil (Welle 8): Rahmen und X-Knopf aus den eigenen Bildern; fehlt ein Bild, bleibt der alte Look
-	StudsUi.skinWindow(
+	local studsWindow = StudsUi.skinWindow(
 		shell.root,
 		shell.header,
 		shell.title,
@@ -76,6 +76,38 @@ function TradeModal.create(parent: Instance)
 		UiTheme.phoneSize(30, 10)
 	)
 	local body = shell.body
+
+	-- Studs-Zeile (Welle 9): Ring links bleibt frei, Texte rutschen dahinter, der bunte Streifen entfaellt
+	local function _skinRow(row: Frame, height: number): ()
+		if not studsWindow then
+			return
+		end
+		local skin = StudsUi.skin(row, "zeile_01", height)
+		if not skin then
+			return
+		end
+		local ringX = math.floor(height * 0.9)
+		local strip = row:FindFirstChild("RarityStrip")
+		if strip then
+			strip:Destroy()
+		end
+		row.ChildAdded:Connect(function(child: Instance)
+			if child:IsA("TextLabel") and child.Position.X.Offset == 14 then
+				child.Position = UDim2.new(
+					child.Position.X.Scale,
+					14 + ringX,
+					child.Position.Y.Scale,
+					child.Position.Y.Offset
+				)
+				child.Size = UDim2.new(
+					child.Size.X.Scale,
+					child.Size.X.Offset - ringX,
+					child.Size.Y.Scale,
+					child.Size.Y.Offset
+				)
+			end
+		end)
+	end
 
 	local tabBar = Instance.new("Frame")
 	tabBar.Name = "TabBar"
@@ -168,6 +200,7 @@ function TradeModal.create(parent: Instance)
 				)
 				reqCard.BackgroundColor3 = UiTheme.COLORS.BG_ELEVATED
 				reqCard.LayoutOrder = 1
+				_skinRow(reqCard, UiTheme.phoneSize(58, 68))
 
 				local lbl = Instance.new("TextLabel")
 				lbl.Size = UDim2.new(1, -244, 1, 0)
@@ -400,6 +433,7 @@ function TradeModal.create(parent: Instance)
 						)
 						row.BackgroundColor3 = UiTheme.COLORS.BG_ELEVATED
 						row.LayoutOrder = orderIdx
+						_skinRow(row, UiTheme.phoneSize(54, 68))
 
 						local lbl = Instance.new("TextLabel")
 						lbl.Size = UDim2.new(1, -186, 1, 0)
@@ -455,6 +489,7 @@ function TradeModal.create(parent: Instance)
 			)
 			topRow.BackgroundColor3 = UiTheme.COLORS.BG_ELEVATED
 			topRow.LayoutOrder = 1
+			_skinRow(topRow, UiTheme.phoneSize(68, 72))
 
 			local statusLbl = Instance.new("TextLabel")
 			statusLbl.Size = UDim2.new(1, -196, 1, -12)
@@ -517,6 +552,7 @@ function TradeModal.create(parent: Instance)
 					)
 					row.BackgroundColor3 = UiTheme.COLORS.BG_ELEVATED
 					row.LayoutOrder = idx + 1
+					_skinRow(row, UiTheme.phoneSize(54, 68))
 
 					local lbl = Instance.new("TextLabel")
 					lbl.Size = UDim2.new(1, -178, 1, 0)

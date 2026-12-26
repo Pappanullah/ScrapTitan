@@ -14,5 +14,6 @@ Nur Bilder aus `00_eigene-vorlagen` duerfen als Referenz hochgeladen werden. Bil
 | 07 | Hintergruende und Muster | 2 | bereit |
 | 08 | Bildschirm-Mockups als Stilziel | 7 | bereit |
 | 09 | Zerlegung eines Mockups | je Mockup | bereit |
+| 10 | Querformat-Karten (Titel) und Schild-Zustaende | 2 | bereit |
 
 Lizenzhinweis Gemini-Ausgaben: Nutzungsbedingungen noch nicht geprueft (unbekannt, Ort: Google Gemini-Apps-Bedingungen und "Generative AI Additional Terms of Service"). Vor dem Einbau trage ich das Ergebnis in LIZENZEN.md ein. Das lese ich nach, sobald Material da ist.

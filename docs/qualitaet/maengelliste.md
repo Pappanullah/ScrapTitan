@@ -1085,4 +1085,5 @@ Beweisstufen A–E siehe Skill. Nummern werden nie neu vergeben.
 | M-1082 | Pruefer TIKTOK-ZUSCHAUER | Talente, Drohnen, Pass | Karten und Zeilen im alten bunten Look neben neuem Rahmen -> **karte_01 und zeile_01 einbauen (naechste Welle)** | M | behoben (Welle 9) | B |
 | M-1083 | Pruefer UI-GESTALTER | Stil Titel-Karten | Die acht Titel-Karten bleiben im alten Look, weil karte_01 hochkant ist und die Karten breit -> **Titel-Kartenbild (quer) bei Gemini bestellen oder Zeilenform** | M | offen | B |
 | M-1084 | Pruefer NEULING | Talente Zustand | Auf dem Schild unterscheidet nur der Text "1 Punkt" und "Hast du", keine Farbe (bereit nicht gruen) -> **Schild-Tint je Zustand (gruen bereit, grau gesperrt)** | M | offen | B |
-| M-1085 | Pruefer KUENSTLER | Pass Zeilen | Tier-Plakette und gelber Streifen sitzen auf dem Ring links der Zeile -> **Plakette in den Ring (Symbolplatz) setzen** | L | offen | B |
+| M-1085 | Pruefer KUENSTLER | Pass Zeilen | Tier-Plakette und gelber Streifen sitzen auf dem Ring links der Zeile -> **Plakette in den Ring (Symbolplatz) setzen** | L | behoben (Welle 10) | B |
+| M-1086 | Pruefer KUENSTLER | Pass Zeilen | Der Glanz-Streifen (playGleamSweep) liegt als schraege helle Flaeche mitten auf der Zeile und wirkt wie ein Fehler -> **Glanz auf zeile_01 abschalten oder auf die Zeilenbreite begrenzen** | L | offen | B |
