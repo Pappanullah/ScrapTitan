@@ -34,19 +34,24 @@ Die selbst gezeichneten Symbole waren dem Nutzer zu eckig. Die Referenzpacks wer
 `symbole_auflegen.py` legt sie lokal in die Figma-Bilder (Plaetze in `figma/plaetze.json`); nichts davon geht an Figma oder einen anderen Dienst.
 Die Ergebnisse liegen in `figma/lokal/` und werden nicht committet, bis M-1026 (Gemini-Bedingungen) geklaert ist.
 
-## Fenster (Stil B)
+## Fenster, Fassung 2 (Stil B, nach "es geht noch schoener")
 
-| Fenster | Node |
-|---|---|
-| Werkstatt (Knopf GEAR) | 6:2 |
-| Karte | 6:81 |
-| Aufgaben | 6:130 |
-| Optionen Ton | 6:201 |
-| Optionen Bild | 6:253 |
-| Geschenk | 6:310 |
-| Sammlung | 6:362 |
-| Sieg | 6:414 |
+Farbiger Kopf je Fenster, Streifen und Punkte als Muster, weicher Glanz statt weisser Glanzpillen, tiefere Knopflippe,
+Textschatten, Strahlen hinter Belohnungen. Das HUD hat dieselbe Behandlung (Glanz, Innenrand, Textschatten, Balkenstreifen).
 
+| Fenster | Node | Kopf |
+|---|---|---|
+| Werkstatt (Knopf GEAR) | 7:2 | Orange |
+| Karte | 7:137 | Cyan |
+| Aufgaben | 7:243 | Gruen |
+| Optionen Ton | 7:385 | Blau |
+| Optionen Bild | 7:487 | Blau |
+| Geschenk | 7:594 | Rot |
+| Sammlung | 7:707 | Violett |
+| Sieg | 7:826 | Gold |
+
+Fassung 1 (Nodes 6:2 bis 6:414) bleibt in der Datei zum Vergleich.
 Ein Inventar-Fenster hat das Spiel nicht; GEAR oeffnet die Werkstatt. Texte aus dem Code, Aufgaben und Zahlen sind Beispiele.
-Gemessen in Figma: kleinster Knopf 44 hoch, kleinste Schrift 14, nichts ragt ueber den Rand.
-Stand: wartet auf das Bild-Ja fuer Fenster und Symbole. Offene Punkte: M-1191 bis M-1196.
+Gemessen in Figma: kleinster Knopf 46 hoch, kleinste Schrift 14, nichts ragt ueber den Rand, keine Ueberlappung von Texten und Symbolplaetzen.
+Flickstellen in den Symbolen: Ursache M-1197, Ersatz ueber `GEMINI_PAKETE/PAKET_J.md`.
+Stand: wartet auf die fuenf Bilder aus Paket J und das Bild-Ja. Offene Punkte: M-1191 bis M-1197. Die Pruefer-Runde fuer diese Fassung fehlt noch.

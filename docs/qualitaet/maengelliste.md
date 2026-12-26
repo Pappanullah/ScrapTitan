@@ -1198,3 +1198,7 @@ Beweisstufen A–E siehe Skill. Nummern werden nie neu vergeben.
 | M-1194 | Spielzeug-Symbole | wagen, magnet, ticket | kleine Flickstellen, wo der Aufkleber sass -> **beim Nachbestellen ohne Zahnrad-Aufkleber ersetzen** | L | offen | B |
 | M-1195 | Spielzeug-HUD | Handy, linke Spalte | fuenf Knoepfe verdecken das Schild FORGE im Spielfoto -> **in Studio pruefen, ggf. Spalte schmaler** | L | offen | B |
 | M-1196 | Spielzeug-Fenster | Figma-Pruefstand | Entwurf fehlt fuer Buch/Begleiter, Drohne, Talente, Stil, Starterpaket, Season, Tausch, Fusion -> **naechste Runde nach dem Bild-Ja** | M | offen | D |
+| M-1197 | Spielzeug-Symbole | GEMINI_PAKETE/PAKET_G.md | mein Auftrag verlangte an jedem Symbol Zahnrad oder Schraube, Entfernen erzeugte Flickstellen; 256 Punkte je Symbol -> **PAKET_J: ohne Aufkleber, 9 statt 16 je Bild** | H | offen | B |
+| M-1198 | Spielzeug-Fenster | Titelsymbol oben links | heller Schein ragte ueber den Fensterrand -> **Schein verkleinert** | L | behoben | B |
+| M-1199 | Spielzeug-HUD | Knopf SCHNEIDEN | Glanz stand eckig ueber den runden Rand -> **Glanz in den Kreis gelegt** | M | behoben | B |
+| M-1200 | Spielzeug-Fenster | Optionen BILD | leeres Feld unten rechts -> **letzte Zeile ueber volle Breite** | L | behoben | B |
