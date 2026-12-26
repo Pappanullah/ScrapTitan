@@ -1,0 +1,45 @@
+# PAKET F: Slots, Karten, Listenzeilen (Spielzeug-Stil)
+
+**Zweck:** Inventar-Slots in fuenf Seltenheitsfarben plus Zustaende, Sammelkarten (besessen und nicht besessen), Listenzeilen in fuenf Arten mit und ohne Symbolplatz.
+**Erwartete Bilder:** 3
+**Dateinamen:** `spielzeug_slots_f1.png`, `spielzeug_karten_f2.png`, `spielzeug_zeilen_f3.png`
+**Speicherort:** `C:\Dev\Roblox\ScrapTitan\docs\ui-neubau\spielzeug\eingang\`
+**Referenzbilder:** keine, nur Text. Nichts hochladen.
+**Lehre aus Paket A bis E:** Gemini trifft Farben gut, Masse ungenau (Seitenverhaeltnisse oft nur halb so lang wie bestellt), Konturfarbe und Loecher muessen ausdruecklich verlangt werden. Toleranz 30 Prozent, Masse setze ich im Code.
+
+## So gehst Du vor
+1. Neuer Chat in gemini.google.com.
+2. Prompt 1, danach 2 und 3 im selben Chat absenden.
+3. Alle drei Bilder herunterladen.
+4. Mir die drei Bilder in einer Nachricht schicken, Reihenfolge 1, 2, 3.
+
+## Bild 1: `spielzeug_slots_f1.png`
+```
+Create ONE image, 16:9 landscape. A grid of 10 EMPTY inventory slots on pure magenta #FF00FF: 5 columns by 2 rows, each slot centered in its own equal cell with the same margin, all exactly the same size, generous gaps. Every slot is built the same way: an outer frame ring about 12 percent of the side thick with a vertical gradient and a thin navy outline #141330 (about 5 percent of the side), and inside it a very dark navy well #1B2250 with a thin lighter inner rim along the bottom and right, completely flat and empty inside. Row 1 (square, 1:1, strongly rounded corners about 15 percent of the side): the frame ring in the five rarity colors (light, mid, lip): common gray-blue #B7BDD3 #9AA3C0 #4F5470, uncommon green #6CDB55 #50C738 #297B19, rare blue #41B5FF #1D9DEF #065D94, epic violet #C551FD #AC2FE9 #671290, legendary gold #FFD240 #F0BE1D #957306. Row 2: column 1 plain EMPTY slot (square, frame in dark indigo #2A3170 with lighter top #3A4390 and lip #1B2250), column 2 SELECTED slot (square, gold frame like legendary plus a thin white ring just inside the navy outline), column 3 LOCKED slot (square, frame and well both gray-blue #9AA3C0 and #7C82A0, no gloss), column 4 ROUND slot (a perfectly round version of the indigo slot), column 5 ROUND SELECTED slot (perfectly round, gold frame, thin white ring inside the navy outline).
+
+STYLE (apply to every image): glossy toy-like cartoon game-UI asset for a bright, colorful mobile Roblox game. Material: smooth inflated glossy plastic and soft rubber, never metal, never rust, never scratches, never rivets. Flat orthographic front view, slightly puffy volume, no perspective. Thick dark navy outline color #141330 around every object, ALWAYS navy and never a darker shade of the fill color, the same thickness everywhere (about 5 percent of the object height). Corners are softly rounded, never chamfered. Fill is a saturated color with a soft vertical gradient: lighter at the top, deeper at the bottom, a darker lip along the bottom. Light always comes from the upper left. No drop shadow, no glow, no reflection, no ground, no scene. BACKGROUND: one flat solid color exactly #FF00FF (pure magenta), nothing else in the background, no gradient, no vignette. Every shape is completely filled, no holes showing the background. ABSOLUTELY NO text, NO letters, NO numbers, NO emoji, NO symbols, NO icons, NO lock, NO check marks, NO pictures, NO logos, NO brand names, NO watermark, NO characters. Everything is completely EMPTY. Original design: do not imitate any existing game, brand or icon pack.
+```
+
+## Bild 2: `spielzeug_karten_f2.png`
+```
+Create ONE image, 16:9 landscape. A grid of 10 EMPTY collectible cards on pure magenta #FF00FF: 5 columns by 2 rows, each card centered in its own equal cell, all exactly the same size, each card 3 wide by 4 high, generous gaps. Every card is built the same way: a thick colored frame ring (about 8 percent of the width) with a vertical gradient and a navy outline #141330 (about 3 percent of the width), strongly rounded corners, inside it a near-white #F3F6FF card body; in the upper 55 percent of the body a perfectly flat very dark navy #1B2250 rounded-square picture window, empty; below it a flat horizontal name band in the frame color (about 14 percent of the card height), empty, and a thin light-gray strip under the band. Row 1 frame colors (light, mid, lip): common gray-blue #B7BDD3 #9AA3C0 #4F5470, uncommon green #6CDB55 #50C738 #297B19, rare blue #41B5FF #1D9DEF #065D94, epic violet #C551FD #AC2FE9 #671290, legendary gold #FFD240 #F0BE1D #957306. Row 2: the same five cards as UNOWNED: frame, band and body desaturated gray-blue (#B7BDD3 #9AA3C0 #4F5470), window flat #1B2250, no gloss.
+
+STYLE (apply to every image): glossy toy-like cartoon game-UI asset for a bright, colorful mobile Roblox game. Material: smooth inflated glossy plastic and soft rubber, never metal, never rust, never scratches, never rivets. Flat orthographic front view, slightly puffy volume, no perspective. Thick dark navy outline color #141330 around every object, ALWAYS navy and never a darker shade of the fill color, the same thickness everywhere (about 5 percent of the object height). Corners are softly rounded, never chamfered. Fill is a saturated color with a soft vertical gradient: lighter at the top, deeper at the bottom, a darker lip along the bottom. Light always comes from the upper left. No drop shadow, no glow, no reflection, no ground, no scene. BACKGROUND: one flat solid color exactly #FF00FF (pure magenta), nothing else in the background, no gradient, no vignette. Every shape is completely filled, no holes showing the background. ABSOLUTELY NO text, NO letters, NO numbers, NO emoji, NO symbols, NO icons, NO lock, NO check marks, NO pictures, NO logos, NO brand names, NO watermark, NO characters. Everything is completely EMPTY. Original design: do not imitate any existing game, brand or icon pack.
+```
+
+## Bild 3: `spielzeug_zeilen_f3.png`
+```
+Create ONE image, 16:9 landscape. A grid of 10 EMPTY list rows on pure magenta #FF00FF: 2 columns by 5 rows, all exactly the same size, each row 6 times wider than high, generous gaps. Each row is a rounded rectangle plate with a thick navy outline #141330 (about 5 percent of the row height), a flat face with only a thin lighter top edge, no glossy streaks. Left column: rows with an EMPTY round socket: a dark navy #1B2250 filled circle with a thin lighter rim, centered vertically at the left end, diameter about 75 percent of the row height. Right column: the same plates without any socket (completely plain). Row types top to bottom: 1 NORMAL near-white #F3F6FF face, 2 ALTERNATE light blue #DCE8FF face, 3 SELECTED near-white face with a thick gold #F0BE1D frame ring (gradient #FFD240 at the top to #957306 at the bottom) around it, 4 LOCKED gray-blue #B7BDD3 face, 5 REWARD green #50C738 face with a lighter top #6CDB55 and a darker bottom lip #297B19.
+
+STYLE (apply to every image): glossy toy-like cartoon game-UI asset for a bright, colorful mobile Roblox game. Material: smooth inflated glossy plastic and soft rubber, never metal, never rust, never scratches, never rivets. Flat orthographic front view, slightly puffy volume, no perspective. Thick dark navy outline color #141330 around every object, ALWAYS navy and never a darker shade of the fill color, the same thickness everywhere (about 5 percent of the object height). Corners are softly rounded, never chamfered. Fill is a saturated color with a soft vertical gradient: lighter at the top, deeper at the bottom, a darker lip along the bottom. Light always comes from the upper left. No drop shadow, no glow, no reflection, no ground, no scene. BACKGROUND: one flat solid color exactly #FF00FF (pure magenta), nothing else in the background, no gradient, no vignette. Every shape is completely filled, no holes showing the background. ABSOLUTELY NO text, NO letters, NO numbers, NO emoji, NO symbols, NO icons, NO lock, NO check marks, NO pictures, NO logos, NO brand names, NO watermark, NO characters. Everything is completely EMPTY. Original design: do not imitate any existing game, brand or icon pack.
+```
+
+## Annahme-Checkliste (ich messe, Beweis C, danach Sichtpruefung)
+- Hintergrund #FF00FF, Feldzahl 10, 10, 10; gleich gross je Zeile (hoechstens 5 Prozent); keine Loecher (Mitte nicht Magenta).
+- Slots 1,0 plus/minus 6 Prozent, Brunnen dunkel (Helligkeit hoechstens 0,25), Rahmenfarbe Abstand hoechstens 30, Kontur navy (hoechstens 60).
+- Karten 0,75 plus/minus 20 Prozent, Fenster dunkel, Koerper hell (mindestens 0,90), Band in Rahmenfarbe.
+- Zeilen mindestens 4:1 (Soll 6:1), Buchse links dunkel, Gold-Rahmen Abstand hoechstens 50.
+- Kein Text, kein Schloss, kein Symbol, keine Bilder.
+
+## Wenn es misslingt (Folge-Prompt, in denselben Chat)
+> Fix: <Fehler>. Keep the same grid and colors. Every piece must be completely empty (no text, no lock, no symbol, no picture), completely filled with no holes, with a thick navy outline #141330 (never a dark shade of the fill color) and a smooth gradient. Keep the exact hex colors and the flat #FF00FF background.

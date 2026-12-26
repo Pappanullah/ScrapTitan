@@ -1123,3 +1123,15 @@ Beweisstufen A–E siehe Skill. Nummern werden nie neu vergeben.
 | M-1120 | Pruefer TIKTOK-ZUSCHAUER | Abzeichen | Medaillons und Badges wirken wie Muenzen und Gummibaelle, teilenswert wenn Symbole drauf sind -> **Symbolsatz Paket G** | L | offen | B |
 | M-1121 | Pruefer HACKER | Hochladen | Magenta-Rand und zackige Kanten nach Umfaerben -> **vor Upload Kanten glaetten, Alpha pruefen, erst nach 'Upload jetzt'** | M | offen | D |
 | M-1122 | Pruefer PROFI | Plaketten Mitte | Magenta-Maske erzeugt am Rand rosa Saum von 1 bis 2 px -> **Maske 1 px nach innen und Farbe auf Navy setzen (Entfransen)** | M | offen | C, Messung |
+| M-1123 | Pruefer NOERGLER | HUD-Platten | Platten 2,37:1 statt 4:1 (alle vier), Schiebespur 3,6:1 statt 6:1, Balken 5,5:1 statt 8:1 -> **als 3-Teile-Bild nutzen, Laenge im Code frei** | L | angenommen | C |
+| M-1124 | Pruefer KUENSTLER | Reiter aktiv | Kontur der aktiven Reiter ist farbig statt Navy (Rot 51, Gold 82, Blau 60, Violett 67, Gruen 17 Abstand zu #141330) -> **Kontur auf Navy umfaerben wie Paket D** | M | Weg bekannt | C |
+| M-1125 | Pruefer UI-GESTALTER | Reiter | Reiter haben unten einen Lippen-Streifen, die Unterkante ist nicht offen, wie bestellt -> **Unterkante im Code abschneiden (Reiter stoesst an Fenster)** | L | offen | B |
+| M-1126 | Pruefer NEULING | Radio-Ring | Der Radio-Ring ist innen Magenta, also ein Loch -> **Scheibe im Code unterlegen oder Fix-Prompt** | M | offen | C, Messung |
+| M-1127 | Pruefer KIND | Regler | Schieber-Fuellung sitzt als dicker Streifen in schmaler Spur, Knauf ist gross und weiss -> **gut, Knauf aber mit Schatten unten (Lippe) ergaenzen** | L | offen | B |
+| M-1128 | Pruefer PROFI | Haken-Kaesten | Kaesten sind leer, Haken fehlt (bestellt) -> **Haken selbst zeichnen: weiss, dick, Kontur 9 %** | L | offen | B |
+| M-1129 | Pruefer LEISTUNGSMESSER | Balken | Zehn Balken je Bild, aber Fuellung 100 Prozent: Teilfuellung braucht Clip im Code (ImageLabel mit Beschneidung) -> **ClipsDescendants plus Fuellbild, kein Neuladen je Wert** | M | offen | D |
+| M-1130 | Pruefer SPIELDESIGNER | Balken | Fuenf Farben, aber keine Regel: Gruen = Leben, Rot = Schaden, Gold = Geld, Blau = Energie, Violett = Spezial -> **Regel im Stilgesetzbuch festhalten** | L | offen | D |
+| M-1131 | Pruefer ELTERNTEIL | Schalter | Schalter aus ist grau, Schalter an gruen; farbenblind wuerde nur die Knauf-Seite helfen -> **Knauf-Seite links/rechts bleibt Pflicht, nicht nur Farbe** | L | offen | B |
+| M-1132 | Pruefer TIKTOK-ZUSCHAUER | Regler | Regler sehen wie Standard-App-Regler aus (Schalter weiss-gruen) -> **Spielzeug-Merkmal: Knauf als Schrottling-Zahnrad (Paket G)** | L | offen | B |
+| M-1133 | Pruefer HACKER | Hochladen | Fuenf Bilder dieser Art nicht roh hochladen -> **nach Magenta-Entfernung und Kantenglaettung, nur nach Freigabe** | L | offen | D |
+| M-1134 | Pruefer PROFI | Reiter inaktiv | Inaktive Reiter mit lila-blauem Indigo gut, aber aktiv/inaktiv unterscheiden sich nur durch Farbe, Hoehe gleich -> **aktiver Reiter im Code 4 px hoeher** | L | offen | B |
