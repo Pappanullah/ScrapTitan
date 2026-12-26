@@ -1324,3 +1324,16 @@ Beweisstufen A–E siehe Skill. Nummern werden nie neu vergeben.
 | M-1320 | Spielzeug-Pruefer Sieg | Sieg Handy Figur | Karte liegt ueber der eigenen Figur -> **schmaler oder kuerzer** | L | offen | B, Foto sieg_toy_nachher_handy |
 | M-1321 | Spielzeug-Pruefer Sieg | Sieg entkommen Farbe | blau wie die Knoepfe, sieht antippbar aus -> **dunkles Grau-Blau** | L | offen | B, Foto sieg_toy_entkommen_pc |
 | M-1322 | Spielzeug-Pruefer Sieg | Sieg Einnahmen-Zahlen | kleine "+$193" und Muenzen fliegen ueber die Karte -> **waehrend der Karte ausblenden oder Karte nach oben legen** | L | offen | B, Foto sieg_toy_nachher_pc |
+| M-1323 | Spielzeug-Pruefer Sammlung | Sammlung Bilder | flache Kaestchen-Formen, acht Fangarme sahen gleich aus -> **je Teil ein Bild aus dem echten 3D-Teil** | H | behoben | B, Foto sammlung_toy_vorher_pc / nachher_pc |
+| M-1324 | Spielzeug-Pruefer Sammlung | Sammlung Namen | deutsche Teilenamen im englischen Spiel -> **uebersetzt** | M | behoben | B, Studio-Bild vorher und nachher |
+| M-1325 | Spielzeug-Pruefer Sammlung | Sammlung Fortschritt | nur eine Textzeile -> **Balken mit Zaehler und naechstem Ziel** | M | behoben | B, Foto sammlung_toy_nachher_pc |
+| M-1326 | Spielzeug-Pruefer Sammlung | Sammlung Scroll-Pfeil | Pfeil-Knopf lag auf einem Namen -> **Pfeil weg, naechste Reihe schaut hervor** | L | behoben | B, Foto sammlung_toy_nachher_pc |
+| M-1327 | Spielzeug-Pruefer Sammlung | Sammlung Antippen | Karte antippen zeigt nichts -> **kleine Infokarte: welcher Titan, was wert** | M | offen | D |
+| M-1328 | Spielzeug-Pruefer Sammlung | Sammlung Fangarme | die acht Arme sind nur an Lage und Nummer zu unterscheiden -> **je Arm eigene Farbe** | M | offen | B, Foto sammlung_toy_nachher_pc |
+| M-1329 | Spielzeug-Pruefer Sammlung | Sammlung Ziele | Balken zeigt die Bonus-Stufen 4, 8 und 16 nicht -> **Marken mit Bonus am Balken** | M | offen | B, Foto sammlung_toy_nachher_pc |
+| M-1330 | Spielzeug-Pruefer Sammlung | Sammlung Handy Reihen | am Handy ist nur eine Reihe ganz zu sehen -> **Reiter und Balken flacher** | L | offen | B, Foto sammlung_toy_nachher_handy |
+| M-1331 | Spielzeug-Pruefer Sammlung | Sammlung Handy Schrift | Fenster ist auf 84 Prozent verkleinert, lange Namen unter 14 Punkte -> **Handy-Mass eigenes Fenster** | M | offen | B, gemessen Skala 0,84 |
+| M-1332 | Spielzeug-Pruefer Sammlung | Sammlung Neu | ein neu gefundenes Teil ist nicht markiert -> **Zustand neu mit Plakette** | L | offen | D |
+| M-1333 | Spielzeug-Pruefer Sammlung | Sammlung Farbe Rost | Rost wird als Goldbarren gezeigt -> **eigenes Rost-Bild** | L | offen | B, Foto sammlung_toy_farben_pc |
+| M-1334 | Spielzeug-Pruefer Sammlung | Sammlung Farbe Strom | Strom wird als Magnet gezeigt -> **Blitz-Bild** | L | offen | B, Foto sammlung_toy_farben_pc |
+| M-1335 | Spielzeug-Pruefer Sammlung | Sammlung Kerne | Kern-Bilder von MK-II und MK-V sind duenne Ringe -> **groessere Kernform** | L | offen | B, Foto sammlung_toy_kerne_pc |

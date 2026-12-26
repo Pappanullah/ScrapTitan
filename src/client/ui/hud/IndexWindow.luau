@@ -6,6 +6,9 @@ local ui = script.Parent.Parent
 local UiTheme = require(ui:WaitForChild("UiTheme"))
 local WindowKit = require(script.Parent:WaitForChild("WindowKit"))
 local StudsUi = require(script.Parent.Parent:WaitForChild("StudsUi"))
+local ToyUi = require(ui:WaitForChild("ToyUi"))
+local ToyWindow = require(ui:WaitForChild("ToyWindow"))
+local IndexToyView = require(script.Parent:WaitForChild("IndexToyView"))
 
 local IndexWindow = {}
 
@@ -150,13 +153,7 @@ local function _tabOf(entry: Entry): number
 	return if entry.kind == "Core" then 2 else 1
 end
 
-function IndexWindow.create(parent: Instance, entries: { Entry })
-	local shell = UiTheme.createModalShell(
-		parent,
-		"SAMMLUNG",
-		UiTheme.COLORS.ACCENT_GOLD,
-		UDim2.fromOffset(640, 350)
-	)
+local function _classic(shell: any, entries: { Entry }): any
 	-- Studs-Stil (Welle 7): Rahmen, X-Knopf und Reiter; fehlt ein Bild, bleibt der alte Look
 	local studsWindow = StudsUi.skinWindow(
 		shell.root,
@@ -281,6 +278,22 @@ function IndexWindow.create(parent: Instance, entries: { Entry })
 			chooseTab(1)
 		end,
 	}
+end
+
+function IndexWindow.create(parent: Instance, entries: { Entry })
+	local toy = ToyUi.on()
+	local shell = UiTheme.createModalShell(
+		parent,
+		"SAMMLUNG",
+		UiTheme.COLORS.ACCENT_GOLD,
+		if toy
+			then UDim2.fromOffset(UiTheme.phoneSize(760, 640), UiTheme.phoneSize(500, 350))
+			else UDim2.fromOffset(640, 350)
+	)
+	if ToyWindow.skin(shell, "violet", "buch") then
+		return IndexToyView.build(shell, entries)
+	end
+	return _classic(shell, entries)
 end
 
 return IndexWindow

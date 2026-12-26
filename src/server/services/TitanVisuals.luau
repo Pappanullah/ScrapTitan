@@ -8,6 +8,9 @@ local Workspace = game:GetService("Workspace")
 local TitanConfig = require(
 	ReplicatedStorage:WaitForChild("Shared"):WaitForChild("config"):WaitForChild("TitanConfig")
 )
+local TitanPalette = require(
+	ReplicatedStorage:WaitForChild("Shared"):WaitForChild("config"):WaitForChild("TitanPalette")
+)
 
 local TitanVisuals = {}
 
@@ -102,37 +105,9 @@ local HIDDEN_FRAME = {
 	RightLegCore = true,
 }
 
--- etwas dunkler als im Entwurf, weil Licht und Bloom im Spiel aufhellen
-local CREAM = Color3.fromRGB(216, 205, 180)
-local NAVY = Color3.fromRGB(74, 82, 102)
-local DARK = Color3.fromRGB(44, 48, 58)
-local ORANGE = Color3.fromRGB(255, 138, 31)
-local GOLD = Color3.fromRGB(224, 168, 60)
-local GLOW = Color3.fromRGB(255, 200, 61)
+-- Grundfarben der Details; die Palette je Titan steht in Shared/config/TitanPalette
+local CREAM = TitanPalette.CREAM
 local RAGE = Color3.fromRGB(255, 30, 45)
-
-local function _palette(classDef: TitanConfig.TitanClassDef): { [string]: Color3 }
-	if classDef.rig == "Krake" then
-		return {
-			rost = Color3.fromRGB(226, 104, 30),
-			rostdunkel = Color3.fromRGB(176, 70, 30),
-			gelb = Color3.fromRGB(240, 190, 30),
-			dark = Color3.fromRGB(38, 48, 78),
-			stahl = Color3.fromRGB(135, 146, 166),
-			weiss = Color3.fromRGB(228, 224, 210),
-			glow = GLOW,
-		}
-	end
-	local colors =
-		{ cream = CREAM, navy = NAVY, dark = DARK, orange = ORANGE, gold = GOLD, glow = GLOW }
-	if classDef.tier >= 2 then
-		colors.cream = CREAM:Lerp(classDef.accentColor, 0.28)
-		colors.navy = classDef.frameColor:Lerp(NAVY, 0.3)
-		colors.orange = classDef.accentColor
-		colors.glow = classDef.accentColor
-	end
-	return colors
-end
 
 local function _template(slotName: string): Model?
 	local assets = ReplicatedStorage:FindFirstChild("Assets")
@@ -610,7 +585,7 @@ function TitanVisuals.dressFrame(
 	origin: Vector3,
 	classDef: TitanConfig.TitanClassDef
 ): ()
-	local colors = _palette(classDef)
+	local colors = TitanPalette.get(classDef)
 	for _, desc in model:GetChildren() do
 		if desc:IsA("BasePart") and HIDDEN_FRAME[desc.Name] then
 			desc.Transparency = 1
@@ -629,7 +604,7 @@ function TitanVisuals.dressBreakGroup(
 	origin: Vector3,
 	classDef: TitanConfig.TitanClassDef
 ): boolean
-	local visual = _place(groupId, part, origin, _palette(classDef))
+	local visual = _place(groupId, part, origin, TitanPalette.get(classDef))
 	if not visual then
 		return false
 	end
@@ -644,8 +619,12 @@ function TitanVisuals.dressCore(core: BasePart, classDef: TitanConfig.TitanClass
 	if classDef.rig ~= "Krake" then
 		return false
 	end
-	local visual =
-		_place("KrakeCore", core, core.Position - KRAKE_SLOTS.KrakeCore.center, _palette(classDef))
+	local visual = _place(
+		"KrakeCore",
+		core,
+		core.Position - KRAKE_SLOTS.KrakeCore.center,
+		TitanPalette.get(classDef)
+	)
 	if not visual then
 		return false
 	end
