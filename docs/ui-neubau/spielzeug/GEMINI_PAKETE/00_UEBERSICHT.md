@@ -9,8 +9,8 @@ Ablauf: Du kopierst ein Paket in Gemini, speicherst die Bilder in `docs\ui-neuba
 | C | Knoepfe 5 Farben mal 4 Zustaende, Rundknoepfe, Schliessen-Knopf | 3 | angenommen (26.12.) |
 | D | Plaketten, Zahlen-Pillen, Etiketten, Medaillons, Seltenheit | 3 | angenommen (26.12.) |
 | E | Leisten und Balken | 3 | angenommen (26.12.) |
-| F | Slots, Karten, Listenzeilen | 3 | bereit |
-| G | Symbolsatz, 120 bis 150 Symbole | 6 bis 8 | geplant |
+| F | Slots, Karten, Listenzeilen | 3 | angenommen (26.12.) |
+| G | Symbolsatz, 120 bis 150 Symbole | 6 bis 8 | bereit |
 | H | Hintergruende, Muster, Banner, Ladebild, Pop-up-Dekor | folgt | geplant |
 | I | Mockups je Bildschirm und Zerlegung | folgt | geplant |
 

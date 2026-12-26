@@ -1135,3 +1135,15 @@ Beweisstufen A–E siehe Skill. Nummern werden nie neu vergeben.
 | M-1132 | Pruefer TIKTOK-ZUSCHAUER | Regler | Regler sehen wie Standard-App-Regler aus (Schalter weiss-gruen) -> **Spielzeug-Merkmal: Knauf als Schrottling-Zahnrad (Paket G)** | L | offen | B |
 | M-1133 | Pruefer HACKER | Hochladen | Fuenf Bilder dieser Art nicht roh hochladen -> **nach Magenta-Entfernung und Kantenglaettung, nur nach Freigabe** | L | offen | D |
 | M-1134 | Pruefer PROFI | Reiter inaktiv | Inaktive Reiter mit lila-blauem Indigo gut, aber aktiv/inaktiv unterscheiden sich nur durch Farbe, Hoehe gleich -> **aktiver Reiter im Code 4 px hoeher** | L | offen | B |
+| M-1135 | Pruefer KUENSTLER | Listenzeilen | Kontur der Zeilen Gewaehlt, Gesperrt und Belohnung ist farbig statt Navy (Abstand 83, 45, 30 zu #141330) -> **auf Navy umfaerben wie Paket D** | M | Weg bekannt | C |
+| M-1136 | Pruefer PROFI | Slots | Gesperrter Slot hat graublaue Kontur statt Navy (Abstand 75) -> **Kontur auf Navy** | L | offen | C |
+| M-1137 | Pruefer NOERGLER | Listenzeilen | Zeilen 4,3 bis 4,7:1 statt 6:1 -> **als 3-Teile-Bild, Laenge im Code** | L | angenommen | C |
+| M-1138 | Pruefer KUENSTLER | Listenzeilen | Unter jeder Zeile liegt ein 5 px breiter dunkelmagenta Schatten (#9A2D9A), gegen die Regel 'kein Schatten' -> **Maske 1 bis 2 px nach innen, Schatten abschneiden** | M | offen | B, Pixelreihe |
+| M-1139 | Pruefer UI-GESTALTER | Karten | Bildfenster ist quadratisch (ca. 60 % der Breite) auf 3:4-Karte, wenig Platz fuer Bild -> **Fenster im Code als eigenes Fenster bauen, Karte als Rahmen** | M | offen | B |
+| M-1140 | Pruefer SPIELDESIGNER | Karten | Nicht-besessene Karten sind fuer alle fuenf identisch grau, die Seltenheit ist nicht erkennbar -> **Silhouette: Namensband in Seltenheitsfarbe, Rest grau (im Code)** | M | offen | B |
+| M-1141 | Pruefer NEULING | Slots | Gewoehnlich (grau-blau) und Gesperrt (grau-blau) sehen fast gleich aus -> **Gesperrt bekommt immer ein Schloss, Gewoehnlich nicht** | M | offen | B |
+| M-1142 | Pruefer ELTERNTEIL | Karten | Namensband nur 14 % der Kartenhoehe: auf Handy (Karte 120 px hoch) nur 17 px -> **Kartenmindesthoehe 160 px, Text mind. 14 px** | H | offen | D, gerechnet |
+| M-1143 | Pruefer KIND | Slots | Der weisse Ring im gewaehlten Slot ist oben links dicker als rechts unten -> **Ring im Code als gleichmaessiger Rand zeichnen** | L | offen | B |
+| M-1144 | Pruefer PROFI | Listenzeilen | Buchse links ist nur ca. 47 % der Zeilenhoehe, nicht 75 % wie bestellt -> **Buchse im Code als eigene Flaeche 70 % der Hoehe** | L | offen | B, Messung |
+| M-1145 | Pruefer TIKTOK-ZUSCHAUER | Listenzeilen | Weisse und hellblaue Zeilen wirken wie Papier, nicht wie Spielzeug -> **Zeilen im Code leicht in Fensterfarbe toenen** | L | offen | B |
+| M-1146 | Pruefer HACKER | Hochladen | Fuenf Zeilen-Bilder mit Schatten-Saum -> **erst Saum entfernen, dann hochladen, nur nach Freigabe** | L | offen | D |
