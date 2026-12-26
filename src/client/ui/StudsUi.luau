@@ -275,6 +275,31 @@ function StudsUi.skinWindow(
 	return true
 end
 
+-- Knopf mit eigenem Text (z. B. "Hinreisen"): gruene Platte als Geschwister dahinter, dunkle Schrift darueber.
+-- Gibt die Platte zurueck (Faerbung je Zustand); nil, wenn das Bild fehlt.
+function StudsUi.skinTextButton(button: TextButton, ink: Color3, height: number): ImageLabel?
+	if not StudsUi.has("knopf_01") then
+		return nil
+	end
+	StudsUi.strip(button)
+	local skin = StudsUi.skinBehind(button, "knopf_01", height)
+	if not skin then
+		return nil
+	end
+	button.TextColor3 = ink
+	button.TextStrokeTransparency = 1
+	-- der Kit-Knopf bringt ein eigenes Textfeld samt Kontur mit: dunkle Schrift ohne helle Kontur
+	for _, child in button:GetDescendants() do
+		if child:IsA("UIStroke") then
+			child:Destroy()
+		elseif child:IsA("TextLabel") then
+			child.TextColor3 = ink
+			child.TextStrokeTransparency = 1
+		end
+	end
+	return skin
+end
+
 -- Seltenheits-Slot (Stufe 1 gewoehnlich bis 5 mythisch, Stufe 0 = leer: der graue Rahmen, abgedunkelt): quadratischer Halter mit Rahmenbild und einem Innenfeld
 -- fuer das Symbol (Rahmen ca. 13 Prozent). Gibt Halter und Innenfeld zurueck; nil, wenn fuer die Stufe kein Bild da ist.
 function StudsUi.slot(parent: GuiObject, level: number, size: number): (Frame?, Frame?)

@@ -5,6 +5,7 @@
 local UiTheme = require(script.Parent.Parent:WaitForChild("UiTheme"))
 local WindowKit = require(script.Parent:WaitForChild("WindowKit"))
 local UiKit = require(script.Parent.Parent:WaitForChild("UiKit"))
+local StudsUi = require(script.Parent.Parent:WaitForChild("StudsUi"))
 
 -- Gebiet -> Bild (Icon_16_Zone...)
 local ZONE_ICON: { [string]: string } = {
@@ -105,9 +106,18 @@ function ZoneMapWindow.create(parent: Instance, api: Api): Handle
 		COLORS.ACCENT_CYAN,
 		UDim2.fromOffset(UiTheme.phoneSize(820, 560), UiTheme.phoneSize(500, 330))
 	)
+	-- Studs-Stil (Welle 4): Rahmen, X-Knopf und Reise-Knopf aus den eigenen Bildern; fehlt eins, bleibt der alte Look
+	local studsWindow = StudsUi.skinWindow(
+		shell.root,
+		shell.header,
+		shell.title,
+		shell.closeBtn,
+		shell.body,
+		COLORS.INK
+	)
 	local body = shell.body
 	-- unten steht nur eine Zeile und der Reise-Knopf: den Rest bekommen die Inseln
-	local bottomH = 48
+	local bottomH = UiTheme.phoneSize(48, 52)
 
 	local mapFrame = WindowKit.box(body, Color3.fromRGB(22, 70, 120))
 	mapFrame.Name = "Map"
@@ -131,6 +141,9 @@ function ZoneMapWindow.create(parent: Instance, api: Api): Handle
 	go.AnchorPoint = Vector2.new(1, 1)
 	go.Position = UDim2.fromScale(1, 1)
 	go.Size = UDim2.fromOffset(UiTheme.phoneSize(200, 144), bottomH - 2)
+	if studsWindow then
+		StudsUi.skinTextButton(go, COLORS.INK, bottomH - 2)
+	end
 	go.Visible = false
 
 	local zones: { { [string]: any } } = {}
