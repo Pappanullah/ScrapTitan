@@ -348,6 +348,31 @@ function ToyUi.icon(parent: GuiObject, name: string, size: number): Frame
 	return holder
 end
 
+-- gezeichneter Pfeil "vorher / nachher" (Pfeil-Zeichen sind im Text verboten): erst der dunkle Rand,
+-- dann die weisse Fuellung, Schaft und zwei schraege Striche als Spitze
+function ToyUi.arrow(parent: GuiObject, zIndex: number): Frame
+	local arrow = Instance.new("Frame")
+	arrow.Name = "Arrow"
+	arrow.BackgroundTransparency = 1
+	arrow.Size = UDim2.fromOffset(20, 18)
+	arrow.Parent = parent
+	for _, layer in { { color = ToyUi.INK, grow = 5 }, { color = ToyUi.WHITE, grow = 0 } } do
+		for _, part in { { 8, 9, 14, 0 }, { 13, 5.5, 11, 40 }, { 13, 12.5, 11, -40 } } do
+			local bar = Instance.new("Frame")
+			bar.AnchorPoint = Vector2.new(0.5, 0.5)
+			bar.Position = UDim2.fromOffset(part[1], part[2])
+			bar.Size = UDim2.fromOffset(part[3] + layer.grow, 4 + layer.grow)
+			bar.Rotation = part[4]
+			bar.BackgroundColor3 = layer.color
+			bar.BorderSizePixel = 0
+			bar.ZIndex = zIndex + (if layer.grow > 0 then 5 else 6)
+			bar.Parent = arrow
+			Instance.new("UICorner", bar).CornerRadius = UDim.new(1, 0)
+		end
+	end
+	return arrow
+end
+
 -- heller Glanzstreifen oben auf einer Fuellung
 function ToyUi.shine(fill: GuiObject, height: number): ()
 	local shine = Instance.new("Frame")

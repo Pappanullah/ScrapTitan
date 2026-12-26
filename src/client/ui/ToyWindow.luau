@@ -151,4 +151,23 @@ function ToyWindow.skin(shell: any, tone: string, icon: string, extraHeight: num
 	return true
 end
 
+-- Geld oben im Fensterkopf: man sieht beim Kaufen, was man hat
+function ToyWindow.moneyPill(header: Frame): TextLabel
+	local pill = Instance.new("Frame")
+	pill.Name = "ToyMoney"
+	pill.AnchorPoint = Vector2.new(1, 0)
+	pill.Position = UDim2.new(1, -66, 0, 13)
+	pill.Size = UDim2.fromOffset(160, 36)
+	pill.ZIndex = 36
+	pill.Parent = header
+	ToyUi.plate(pill, "night", { height = 36, radius = 18, gloss = false })
+	ToyUi.icon(pill, "muenze", 46).Position = UDim2.new(0, 14, 0.5, -1)
+	local word = ToyUi.label(pill, 22, ToyUi.GOLD_TEXT)
+	word.Name = "Cash"
+	word.Position = UDim2.fromOffset(38, -1)
+	word.Size = UDim2.new(1, -46, 1, -2)
+	ToyUi.fit(word, 24)
+	return word
+end
+
 return ToyWindow

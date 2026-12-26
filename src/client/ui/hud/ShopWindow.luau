@@ -86,25 +86,6 @@ local PASSES: { { id: string, name: string } } = {
 	{ id = "DoubleLuck", name = "2× Glück" },
 }
 
--- Geld oben im Fensterkopf: man sieht beim Kaufen, was man hat
-local function _moneyPill(header: Frame): TextLabel
-	local pill = Instance.new("Frame")
-	pill.Name = "ToyMoney"
-	pill.AnchorPoint = Vector2.new(1, 0)
-	pill.Position = UDim2.new(1, -66, 0, 13)
-	pill.Size = UDim2.fromOffset(160, 36)
-	pill.ZIndex = 36
-	pill.Parent = header
-	ToyUi.plate(pill, "night", { height = 36, radius = 18, gloss = false })
-	ToyUi.icon(pill, "muenze", 46).Position = UDim2.new(0, 14, 0.5, -1)
-	local word = ToyUi.label(pill, 22, ToyUi.GOLD_TEXT)
-	word.Name = "Cash"
-	word.Position = UDim2.fromOffset(38, -1)
-	word.Size = UDim2.new(1, -46, 1, -2)
-	ToyUi.fit(word, 24)
-	return word
-end
-
 -- Karte im Spielzeug-Stil: grosses Bild oben, darunter Name, Stufe, Werte, Zweck und der Kaufknopf
 local function _dressCard(
 	card: Frame,
@@ -196,27 +177,8 @@ local function _stepValues(
 		return word
 	end
 	local from = number(1)
-	local arrow = Instance.new("Frame")
-	arrow.Name = "Arrow"
-	arrow.BackgroundTransparency = 1
-	arrow.Size = UDim2.fromOffset(20, 18)
+	local arrow = ToyUi.arrow(row, values.ZIndex)
 	arrow.LayoutOrder = 2
-	arrow.Parent = row
-	-- erst der dunkle Rand, dann die weisse Fuellung: Schaft und zwei schraege Striche als Spitze
-	for _, layer in { { color = ToyUi.INK, grow = 5 }, { color = ToyUi.WHITE, grow = 0 } } do
-		for _, part in { { 8, 9, 14, 0 }, { 13, 5.5, 11, 40 }, { 13, 12.5, 11, -40 } } do
-			local bar = Instance.new("Frame")
-			bar.AnchorPoint = Vector2.new(0.5, 0.5)
-			bar.Position = UDim2.fromOffset(part[1], part[2])
-			bar.Size = UDim2.fromOffset(part[3] + layer.grow, 4 + layer.grow)
-			bar.Rotation = part[4]
-			bar.BackgroundColor3 = layer.color
-			bar.BorderSizePixel = 0
-			bar.ZIndex = values.ZIndex + (if layer.grow > 0 then 5 else 6)
-			bar.Parent = arrow
-			Instance.new("UICorner", bar).CornerRadius = UDim.new(1, 0)
-		end
-	end
 	local to = number(3)
 	-- ein einzelner Wert (Tempo in Prozent, MAX) verdraengt die Zeile
 	values:GetPropertyChangedSignal("Text"):Connect(function()
@@ -244,7 +206,7 @@ function ShopWindow.create(parent: Instance)
 	)
 	-- Studs-Stil (Welle 2): Rahmen, X-Knopf, Reiter, Karten und Preis-Knopf aus den eigenen Bildern; fehlt eins, bleibt der alte Look
 	local toy = ToyWindow.skin(shell, "gold", "wagen", 40)
-	local cashWord = if toy then _moneyPill(shell.header) else nil
+	local cashWord = if toy then ToyWindow.moneyPill(shell.header) else nil
 	local studsWindow = not toy
 		and StudsUi.skinWindow(
 			shell.root,
@@ -392,7 +354,7 @@ function ShopWindow.create(parent: Instance)
 	local function render(): ()
 		local state = latest
 		if cashWord then
-			cashWord.Text = "$" .. WindowKit.money(if state then state.cash else 0)
+			cashWord.Text = "$" .. WindowKit.money(if state then state.cash else 0, true)
 		end
 		for _, spec in ipairs(CARDS) do
 			local card = cards[spec.id]

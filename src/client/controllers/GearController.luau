@@ -13,6 +13,8 @@ local UiTheme = require(ui:WaitForChild("UiTheme"))
 local UiKit = require(ui:WaitForChild("UiKit"))
 local WindowKit = require(ui:WaitForChild("hud"):WaitForChild("WindowKit"))
 local StudsUi = require(ui:WaitForChild("StudsUi"))
+local ToyWindow = require(ui:WaitForChild("ToyWindow"))
+local GearToyView = require(ui:WaitForChild("hud"):WaitForChild("GearToyView"))
 
 local GearController = {}
 
@@ -153,20 +155,8 @@ local function _setSlot(row: Frame, pieceId: string, level: number, size: number
 	icon.Position = UDim2.fromScale(0.5, 0.5)
 end
 
-function GearController.init(): ()
-	local gui = Instance.new("ScreenGui")
-	gui.Name = "GearGui"
-	gui.ResetOnSpawn = false
-	gui.DisplayOrder = 41
-	gui.IgnoreGuiInset = true
-	gui.Parent = Players.LocalPlayer:WaitForChild("PlayerGui")
-
-	local shell = UiTheme.createModalShell(
-		gui,
-		"WERKSTATT",
-		COLORS.ACCENT_AMBER,
-		UDim2.fromOffset(UiTheme.phoneSize(860, 580), UiTheme.phoneSize(540, 340))
-	)
+-- bisheriger Look (ohne Spielzeug-Stil): Vorrat oben, eine Zeile je Teil
+local function _classicRows(shell: any): ()
 	-- Studs-Stil (Welle 3): Rahmen, X-Knopf, Slots und gruene Knoepfe aus den eigenen Bildern; fehlt eins, bleibt der alte Look
 	local studsWindow = StudsUi.skinWindow(
 		shell.root,
@@ -429,6 +419,29 @@ function GearController.init(): ()
 			end
 		end
 	end)
+end
+
+function GearController.init(): ()
+	local gui = Instance.new("ScreenGui")
+	gui.Name = "GearGui"
+	gui.ResetOnSpawn = false
+	gui.DisplayOrder = 41
+	gui.IgnoreGuiInset = true
+	gui.Parent = Players.LocalPlayer:WaitForChild("PlayerGui")
+
+	local shell = UiTheme.createModalShell(
+		gui,
+		"WERKSTATT",
+		COLORS.ACCENT_AMBER,
+		UDim2.fromOffset(UiTheme.phoneSize(860, 580), UiTheme.phoneSize(540, 340))
+	)
+	if ToyWindow.skin(shell, "orange", "werkzeugkiste", UiTheme.phoneSize(56, 0)) then
+		Remotes.get("GearState").OnClientEvent:Connect(GearToyView.build(shell, function(pieceId)
+			Remotes.get("GearAction"):FireServer("upgrade", pieceId)
+		end))
+	else
+		_classicRows(shell)
+	end
 
 	local function toggle(): ()
 		if shell.isVisible() then
