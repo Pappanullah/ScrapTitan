@@ -144,3 +144,11 @@ Hochgeladen mit dem Studio-Werkzeug upload_image (nicht Asphalt) aus docs/ui-neu
 - zeile_01: rbxassetid://70441474285905
 - zeile_02: rbxassetid://88774637269173
 - zeile_03: rbxassetid://118189816321899
+
+## Upload Spielzeug-Atlanten (26.12.2026, Nutzer: "Ja, lade die drei Symbolblaetter hoch")
+
+Quelle: Gemini-Bilder des Nutzers, freigestellt und umrandet (docs/ui-neubau/spielzeug/atlas_bauen.py). Die Dateien liegen nur lokal.
+
+- docs/ui-neubau/spielzeug/atlas/toy_atlas_1.png: rbxassetid://95531165844203
+- docs/ui-neubau/spielzeug/atlas/toy_atlas_2.png: rbxassetid://88126894232403
+- docs/ui-neubau/spielzeug/atlas/toy_atlas_3.png: rbxassetid://103787543501583

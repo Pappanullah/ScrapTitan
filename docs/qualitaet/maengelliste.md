@@ -1220,9 +1220,9 @@ Beweisstufen A–E siehe Skill. Nummern werden nie neu vergeben.
 | M-1216 | Spielzeug-Pruefer LEISTUNGSMESSER | 45 Symbole | einzelne Bilder wuerden 45 Uploads und Ladevorgaenge -> **drei Atlanten 1024x1024** | L | offen | D |
 | M-1217 | Spielzeug-Pruefer TIKTOK-ZUSCHAUER | Sieg | Fenster steht still, nichts zum Zeigen -> **Konfetti, Muenzflug, hochzaehlender Betrag im Spiel** | M | offen | E |
 | M-1218 | Spielzeug-Pruefer ELTERNTEIL | Karte | Hinreisen kostet Spielgeld mit einem Tipp, Betrag nur im Knopf -> **pruefen ob versehentliches Tippen bei Kindern vorkommt, sonst zweiter Tipp** | L | offen | E |
-| M-1219 | Spielzeug-Pruefer KUENSTLER | HUD, alle Symbole | zwei Bildstile gemischt: runde Sticker (Rucksack, Saege) und kantige Studs-Bilder (Korb, Karte, Kiste, Buch) -> **Atlanten toy_atlas_1 bis 3 hochladen und IDs eintragen** | S | offen | B |
+| M-1219 | Spielzeug-Pruefer KUENSTLER | HUD, alle Symbole | zwei Bildstile gemischt: runde Sticker (Rucksack, Saege) und kantige Studs-Bilder (Korb, Karte, Kiste, Buch) -> **Atlanten toy_atlas_1 bis 3 hochladen und IDs eintragen** | S | behoben | B, Atlanten hochgeladen, Foto aus dem Spiel 26.12. |
 | M-1220 | Spielzeug-Pruefer NOERGLER | Shop, Karte und alle Fenster | HUD neuer Stil, Fenster alter Studs-Stil -> **Fenster nacheinander auf ToyUi umbauen (Shop zuerst)** | S | offen | B |
-| M-1221 | Spielzeug-Pruefer KIND | HUD Geld-Pille | Muenze zeigt Schraubenschluessel statt Geld -> **neue Muenze aus dem Atlas (haengt am Hochladen)** | M | offen | B |
+| M-1221 | Spielzeug-Pruefer KIND | HUD Geld-Pille | Muenze zeigt Schraubenschluessel statt Geld -> **neue Muenze aus dem Atlas (haengt am Hochladen)** | M | behoben | B, Atlanten hochgeladen, Foto aus dem Spiel 26.12. |
 | M-1222 | Spielzeug-Pruefer UI-GESTALTER | HUD PC | Kacheln 90x90 neben Menueknoepfen 204x84 und Zahnrad 52x52 wirken ungleich -> **Kacheln und Zahnrad mit dem HUD-Faktor vergroessern** | M | offen | B |
 | M-1223 | Spielzeug-Pruefer PROFI | HUD PC, Kacheln | M und H funktionieren ohne Tastenplakette -> **Plakette auch an Karte und Gear** | L | behoben | B, Foto PC: M und H an Karte und Gear |
 | M-1224 | Spielzeug-Pruefer NEULING | Ziel-Leiste | Buy now klingt nach echtem Geld -> **Jetzt holen bzw. Upgrade verwenden, Uebersetzung mitziehen** | M | behoben | B, Ziel heisst Upgrade, Uebersetzung mitgezogen |
