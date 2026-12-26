@@ -54,8 +54,8 @@ function DroneWindow.create(parent: Instance)
 		UiTheme.COLORS.ACCENT_CYAN,
 		UDim2.fromOffset(700, 320)
 	)
-	-- Studs-Stil (Welle 8): Rahmen und X-Knopf; fehlt ein Bild, bleibt der alte Look
-	StudsUi.skinWindow(
+	-- Studs-Stil (Welle 8/9): Rahmen, X-Knopf und Karten; fehlt ein Bild, bleibt der alte Look
+	local studsWindow = StudsUi.skinWindow(
 		shell.root,
 		shell.header,
 		shell.title,
@@ -74,6 +74,7 @@ function DroneWindow.create(parent: Instance)
 		card.Position = UDim2.new((index - 1) * 0.25, 4, 0, 4)
 		card.Size = UDim2.new(0.25, -8, 1, -8)
 		WindowKit.outline(card)
+		local cardSkin = if studsWindow then StudsUi.skin(card, "karte_01", 230) else nil
 
 		local head = WindowKit.box(card, drone.color)
 		head.Position = UDim2.fromOffset(8, 8)
@@ -104,6 +105,9 @@ function DroneWindow.create(parent: Instance)
 				Remotes.get("RequestDroneFusion"):FireServer()
 			end
 		end)
+		if cardSkin then
+			StudsUi.inset(card, 12)
+		end
 		cards[index] = {
 			button = button,
 			state = state,

@@ -75,6 +75,7 @@ function SkillWindow.create(parent: Instance)
 			card.Position = UDim2.new((node.tier - 1) * 0.25, 4, 0, 0)
 			card.Size = UDim2.new(0.25, -8, 1, UiTheme.phoneSize(-4, -16))
 			WindowKit.outline(card)
+			local cardSkin = if studsWindow then StudsUi.skin(card, "karte_01", 230) else nil
 			if not ShopIcons.draw(card, node.id, 6) then
 				WindowKit.label(card, tostring(node.tier), 34, 8, 36).TextColor3 =
 					UiTheme.COLORS.ACCENT_CYAN
@@ -88,6 +89,10 @@ function SkillWindow.create(parent: Instance)
 			button.Activated:Connect(function()
 				Remotes.get("UnlockSkill"):FireServer(node.id)
 			end)
+			if cardSkin then
+				StudsUi.inset(card, 12)
+				StudsUi.cardButton(button, UiTheme.COLORS.INK, 54)
+			end
 			nodes[node.id] = { button = button, node = node }
 		end
 	end

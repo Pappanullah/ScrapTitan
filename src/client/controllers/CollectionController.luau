@@ -78,10 +78,13 @@ local function _row(
 	row.LayoutOrder = order
 	row.Size = UDim2.new(1, -12, 0, height)
 	WindowKit.outline(row)
+	-- Studs-Stil (Welle 9): Listenzeile mit Ring links; Text rueckt hinter den Ring
+	local skinned = StudsUi.skin(row, "zeile_01", height) ~= nil
+	local textX = if skinned then math.floor(height * 0.9) else 10
 	local function text(y: number, color: Color3): TextLabel
 		local label = WindowKit.label(row, "", 16, 0, 0)
-		label.Position = UDim2.new(0, 10, y, 2)
-		label.Size = UDim2.new(1, -(buttonWidth + 24), 0.5, -4)
+		label.Position = UDim2.new(0, textX, y, 2)
+		label.Size = UDim2.new(1, -(buttonWidth + 14 + textX), 0.5, -4)
 		label.TextXAlignment = Enum.TextXAlignment.Left
 		label.TextColor3 = color
 		label.TextScaled = true

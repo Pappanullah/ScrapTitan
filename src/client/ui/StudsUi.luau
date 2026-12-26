@@ -365,6 +365,63 @@ function StudsUi.skinTab(button: TextButton, ink: Color3, light: Color3): ((acti
 	end
 end
 
+-- Inhalt einer Studs-Karte nach innen ruecken: volle Breiten (Beschriftungen, Knoepfe, Kopfflaechen) verlieren je Seite px,
+-- damit nichts auf dem Metallrahmen liegt. Die Haut selbst und schmale Elemente bleiben unberuehrt.
+function StudsUi.inset(card: GuiObject, px: number): ()
+	for _, child in card:GetChildren() do
+		if child:IsA("GuiObject") and child.Name ~= "StudsSkin" and child.Size.X.Scale >= 0.9 then
+			child.Position = UDim2.new(
+				child.Position.X.Scale,
+				child.Position.X.Offset + px,
+				child.Position.Y.Scale,
+				child.Position.Y.Offset
+			)
+			child.Size = UDim2.new(
+				child.Size.X.Scale,
+				child.Size.X.Offset - 2 * px,
+				child.Size.Y.Scale,
+				child.Size.Y.Offset
+			)
+		end
+	end
+end
+
+-- Knopf auf dem goldenen Schild unten in karte_01: durchsichtige Tippflaeche (hit px hoch) mit dunkler Schrift.
+-- Zustandsfarben des Fensters (hell, gold, Hintergrund) werden bei jeder Aenderung zurueckgesetzt.
+function StudsUi.cardButton(button: TextButton, ink: Color3, hit: number): ()
+	button.AnchorPoint = Vector2.new(0.5, 0.5)
+	button.Position = UDim2.fromScale(0.5, 0.815)
+	button.Size = UDim2.new(0.74, 0, 0, hit)
+	for _, child in button:GetChildren() do
+		if child:IsA("ImageLabel") then
+			child:Destroy()
+		end
+	end
+	local busy = false
+	local function apply(): ()
+		if busy then
+			return
+		end
+		busy = true
+		button.BackgroundTransparency = 1
+		button.TextColor3 = ink
+		button.TextStrokeTransparency = 1
+		for _, part in button:GetDescendants() do
+			if part:IsA("UIStroke") then
+				part.Enabled = false
+			elseif part:IsA("TextLabel") then
+				part.TextColor3 = ink
+				part.TextStrokeTransparency = 1
+			end
+		end
+		busy = false
+	end
+	apply()
+	for _, prop in { "TextColor3", "BackgroundTransparency", "TextStrokeTransparency" } do
+		button:GetPropertyChangedSignal(prop):Connect(apply)
+	end
+end
+
 -- Alle Reiter einer WindowKit.tabs-Reihe (Tab1..TabN im Body) auf einmal; Index -> Umschalter
 function StudsUi.skinTabs(
 	body: GuiObject,

@@ -22,7 +22,7 @@ function SeasonPassModal.create(parent: Instance)
 		UDim2.fromOffset(740, UiTheme.phoneSize(500, 360))
 	)
 	-- Studs-Stil (Welle 8): Rahmen und X-Knopf aus den eigenen Bildern; fehlt ein Bild, bleibt der alte Look
-	StudsUi.skinWindow(
+	local studsWindow = StudsUi.skinWindow(
 		shell.root,
 		shell.header,
 		shell.title,
@@ -203,6 +203,13 @@ function SeasonPassModal.create(parent: Instance)
 					then UiTheme.STROKES.PANEL
 					else UiTheme.STROKES.HAIRLINE
 				rowStroke.Transparency = if canClaim then 0.05 elseif claimed then 0.25 else 0.55
+			end
+
+			if studsWindow then
+				local skin = StudsUi.skin(row, "zeile_01", UiTheme.phoneSize(58, 68))
+				if skin and not unlocked then
+					skin.ImageTransparency = 0.45
+				end
 			end
 
 			local tierBadge = Instance.new("Frame")

@@ -99,8 +99,13 @@ function StyleWindow.create(parent: Instance)
 	local body = shell.body
 
 	local skinPage = Instance.new("Frame")
-	local titlePage = Instance.new("Frame")
-	for _, page in { skinPage, titlePage } do
+	-- Titel stehen in einem Scrollbereich mit festen Kartenhoehen: acht Karten passen nicht in eine feste Seite
+	local titlePage = Instance.new("ScrollingFrame")
+	titlePage.BorderSizePixel = 0
+	titlePage.ScrollBarThickness = 6
+	titlePage.ScrollingDirection = Enum.ScrollingDirection.Y
+	local pageList: { GuiObject } = { skinPage, titlePage }
+	for _, page in pageList do
 		page.BackgroundTransparency = 1
 		page.Position = UDim2.fromOffset(0, 56)
 		page.Size = UDim2.new(1, 0, 1, -56)
@@ -114,6 +119,7 @@ function StyleWindow.create(parent: Instance)
 		card.Position = UDim2.new((index - 1) * 0.2, 3, 0, 0)
 		card.Size = UDim2.new(0.2, -6, 1, -4)
 		WindowKit.outline(card)
+		local cardSkin = if studsWindow then StudsUi.skin(card, "karte_01", 230) else nil
 		_dockPreview(card, def.craneColor, def.platformColor)
 		WindowKit.label(card, SKIN_NAMES[def.id] or def.name, 20, 116, 40)
 		local button = WindowKit.button(card, "", UiTheme.COLORS.ACCENT_SUCCESS)
@@ -122,7 +128,10 @@ function StyleWindow.create(parent: Instance)
 		button.Activated:Connect(function()
 			Remotes.get("BuyOrEquipDockSkin"):FireServer(def.id)
 		end)
-		skins[def.id] = { button = button, cost = def.cost }
+		if cardSkin then
+			StudsUi.inset(card, 12)
+		end
+		skins[def.id] = { button = button, cost = def.cost, studs = cardSkin ~= nil }
 	end
 
 	local titles = {}
@@ -139,14 +148,14 @@ function StyleWindow.create(parent: Instance)
 		end
 		slot += 1
 		local card = WindowKit.box(titlePage, UiTheme.COLORS.BG_CARD)
-		card.Position = UDim2.new(((slot - 1) % 4) * 0.25, 4, ((slot - 1) // 4) * 0.5, 0)
-		card.Size = UDim2.new(0.25, -8, 0.5, -6)
+		card.Position = UDim2.new(((slot - 1) % 4) * 0.25, 4, 0, ((slot - 1) // 4) * 132)
+		card.Size = UDim2.new(0.25, -12, 0, 126)
 		WindowKit.outline(card)
 		WindowKit.label(card, def.name, 17, 4, 20).TextColor3 = def.color
 		WindowKit.label(card, def.desc, 17, 24, 32) -- 14 war am Handy unter 13 Pixel
 		local button = WindowKit.button(card, "", UiTheme.COLORS.BG_ELEVATED)
-		button.Position = UDim2.new(0, 6, 1, -54)
-		button.Size = UDim2.new(1, -12, 0, 50)
+		button.Position = UDim2.new(0, 6, 1, -58)
+		button.Size = UDim2.new(1, -12, 0, 54)
 		button.TextSize = 17
 		button.Activated:Connect(function()
 			-- der Server kennt den Titeltext (titleReward), nicht die Aufgaben-Nummer
@@ -155,6 +164,8 @@ function StyleWindow.create(parent: Instance)
 		titles[def.id] = button
 		titleText[def.id] = def.titleReward
 	end
+
+	titlePage.CanvasSize = UDim2.fromOffset(0, math.ceil(slot / 4) * 132)
 
 	local latest: Remotes.PlayerStatePayload? = nil
 	local function render(): ()
@@ -181,6 +192,15 @@ function StyleWindow.create(parent: Instance)
 				equipped ~= id and (has or cash >= skin.cost),
 				if equipped == id then UiTheme.COLORS.ACCENT_GOLD else nil
 			)
+			-- auf dem goldenen Schild der Karte waere goldene Schrift unlesbar
+			if skin.studs and equipped == id then
+				skin.button.TextColor3 = UiTheme.COLORS.INK
+				for _, part in skin.button:GetDescendants() do
+					if part:IsA("TextLabel") then
+						part.TextColor3 = UiTheme.COLORS.INK
+					end
+				end
+			end
 		end
 		local unlocked = if state and state.unlockedAchievements
 			then state.unlockedAchievements
