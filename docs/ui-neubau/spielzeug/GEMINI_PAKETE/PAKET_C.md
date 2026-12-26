@@ -1,0 +1,46 @@
+# PAKET C: Knoepfe, Rundknoepfe, Schliessen-Knopf (Spielzeug-Stil)
+
+**Zweck:** Alle Knopfformen in fuenf Farben und vier Zustaenden. Das X auf dem Schliessen-Knopf und alle Symbole zeichne ich selbst, darum bestellt Gemini nur leere Knoepfe.
+**Erwartete Bilder:** 3
+**Dateinamen:** `spielzeug_knoepfe_c1.png`, `spielzeug_knoepfe_c2.png`, `spielzeug_rundknoepfe_c.png`
+**Speicherort:** `C:\Dev\Roblox\ScrapTitan\docs\ui-neubau\spielzeug\eingang\`
+**Referenzbilder:** keine, nur Text. Nichts hochladen.
+**Lehre aus Paket A und B:** Gemini traf Farben gut, Masse ungenau (Kontur dicker oder duenner, Seitenverhaeltnis 2,55 statt 3,0). Darum Seitenverhaeltnis 2,5:1 mit Toleranz 20 Prozent, Kontur 4 bis 8 Prozent.
+
+## So gehst Du vor
+1. Neuer Chat in gemini.google.com.
+2. Prompt 1 absenden, danach Prompt 2 und Prompt 3 im selben Chat.
+3. Alle drei Bilder herunterladen.
+4. Mir die drei Bilder in einer Nachricht schicken, Reihenfolge 1, 2, 3.
+
+## Bild 1: `spielzeug_knoepfe_c1.png` (NORMAL und PRESSED, 16:9)
+```
+Create ONE image, 16:9 landscape. A grid of 10 EMPTY wide buttons on pure magenta #FF00FF: 5 columns by 2 rows, all exactly the same size, generous magenta gaps. Each wide button is exactly 2.5 times wider than high, built the same way: thick navy outline #141330 (about 5 percent of the button height), a face with a vertical gradient from the light tone at the top to the mid tone at 55 percent height to a blend halfway between mid and deep tone at the bottom, a darker lip along the bottom edge in the deep tone (about 10 percent of the button height), a thin white edge highlight along the top, one small white glossy spot in the upper left, and two soft diagonal white glossy streaks (white at 28 percent opacity) across the left half of the face. Row 1 is NORMAL, row 2 is PRESSED. NORMAL = as described. PRESSED = same hue but about 15 percent darker, the whole face moved down so the bottom lip is almost gone (about 3 percent of the height), the streaks only half as visible. HIGHLIGHTED = same hue but lighter, plus a thin white inner ring just inside the navy outline (about 2 percent of the height), no glow. DISABLED = washed-out gray-blue instead of color: top #B7BDD3, mid #9AA3C0, lip #4F5470, no streaks, a weak highlight spot. Columns (light tone, mid tone, lip tone): green #6CDB55 #50C738 #297B19, red #F86250 #E4422E #8D1F11, gold #FFD240 #F0BE1D #957306, blue #41B5FF #1D9DEF #065D94, violet #C551FD #AC2FE9 #671290.
+
+STYLE (apply to every image): glossy toy-like cartoon game-UI asset for a bright, colorful mobile Roblox game. Material: smooth inflated glossy plastic and soft rubber, never metal, never rust, never scratches, never rivets. Flat orthographic front view, slightly puffy volume, no perspective. Thick dark navy outline color #141330 around every object, the same thickness everywhere. Corners are softly rounded, never chamfered. Light always comes from the upper left. No drop shadow, no glow, no reflection, no ground, no scene. BACKGROUND: one flat solid color exactly #FF00FF (pure magenta), nothing else in the background, no gradient, no vignette. ABSOLUTELY NO text, NO letters, NO numbers, NO emoji, NO symbols, NO icons, NO logos, NO brand names, NO watermark, NO characters. All buttons are completely EMPTY. Original design: do not imitate any existing game, brand or icon pack.
+```
+
+## Bild 2: `spielzeug_knoepfe_c2.png` (HIGHLIGHTED und DISABLED, 16:9)
+```
+Create ONE image, 16:9 landscape. A grid of 10 EMPTY wide buttons on pure magenta #FF00FF: 5 columns by 2 rows, all exactly the same size, generous magenta gaps. Each wide button is exactly 2.5 times wider than high, built the same way: thick navy outline #141330 (about 5 percent of the button height), a face with a vertical gradient from the light tone at the top to the mid tone at 55 percent height to a blend halfway between mid and deep tone at the bottom, a darker lip along the bottom edge in the deep tone (about 10 percent of the button height), a thin white edge highlight along the top, one small white glossy spot in the upper left, and two soft diagonal white glossy streaks (white at 28 percent opacity) across the left half of the face. Row 1 is HIGHLIGHTED, row 2 is DISABLED. NORMAL = as described. PRESSED = same hue but about 15 percent darker, the whole face moved down so the bottom lip is almost gone (about 3 percent of the height), the streaks only half as visible. HIGHLIGHTED = same hue but lighter, plus a thin white inner ring just inside the navy outline (about 2 percent of the height), no glow. DISABLED = washed-out gray-blue instead of color: top #B7BDD3, mid #9AA3C0, lip #4F5470, no streaks, a weak highlight spot. Columns (light tone, mid tone, lip tone) for row 1: green #6CDB55 #50C738 #297B19, red #F86250 #E4422E #8D1F11, gold #FFD240 #F0BE1D #957306, blue #41B5FF #1D9DEF #065D94, violet #C551FD #AC2FE9 #671290. Row 2 uses the gray-blue DISABLED colors in all five columns.
+
+STYLE (apply to every image): glossy toy-like cartoon game-UI asset for a bright, colorful mobile Roblox game. Material: smooth inflated glossy plastic and soft rubber, never metal, never rust, never scratches, never rivets. Flat orthographic front view, slightly puffy volume, no perspective. Thick dark navy outline color #141330 around every object, the same thickness everywhere. Corners are softly rounded, never chamfered. Light always comes from the upper left. No drop shadow, no glow, no reflection, no ground, no scene. BACKGROUND: one flat solid color exactly #FF00FF (pure magenta), nothing else in the background, no gradient, no vignette. ABSOLUTELY NO text, NO letters, NO numbers, NO emoji, NO symbols, NO icons, NO logos, NO brand names, NO watermark, NO characters. All buttons are completely EMPTY. Original design: do not imitate any existing game, brand or icon pack.
+```
+
+## Bild 3: `spielzeug_rundknoepfe_c.png` (Rund und Schliessen-Knopf, 16:9)
+```
+Create ONE image, 16:9 landscape. A grid of 15 EMPTY buttons on pure magenta #FF00FF: 5 columns by 3 rows, each button centered in its own equal cell with the same margin. Rows 1 and 2 are perfectly round buttons, exactly the same size, built like a puffy domed plastic button: thick navy outline #141330 (about 5 percent of the diameter), a face with a vertical gradient (light top tone, mid tone in the middle, blend toward the deep tone at the bottom), a darker lip along the bottom (about 10 percent of the diameter), one small white glossy spot in the upper left and a thin white edge highlight along the top. Row 1 is NORMAL, row 2 is PRESSED (about 15 percent darker, the lip almost gone). Columns (light, mid, lip): green #6CDB55 #50C738 #297B19, red #F86250 #E4422E #8D1F11, gold #FFD240 #F0BE1D #957306, blue #41B5FF #1D9DEF #065D94, violet #C551FD #AC2FE9 #671290. Row 3 is five EMPTY square close-button blanks with strongly rounded corners (radius about 20 percent of the side), the same size as the round buttons, built the same way: column 1 red NORMAL, column 2 red PRESSED, column 3 red HIGHLIGHTED (lighter with a thin white inner ring), column 4 gray-blue DISABLED (#B7BDD3 #9AA3C0 #4F5470), column 5 orange NORMAL (#FFA341 #F08A1E #955007). No X, no symbol on any button.
+
+STYLE (apply to every image): glossy toy-like cartoon game-UI asset for a bright, colorful mobile Roblox game. Material: smooth inflated glossy plastic and soft rubber, never metal, never rust, never scratches, never rivets. Flat orthographic front view, slightly puffy volume, no perspective. Thick dark navy outline color #141330 around every object, the same thickness everywhere. Corners are softly rounded, never chamfered. Light always comes from the upper left. No drop shadow, no glow, no reflection, no ground, no scene. BACKGROUND: one flat solid color exactly #FF00FF (pure magenta), nothing else in the background, no gradient, no vignette. ABSOLUTELY NO text, NO letters, NO numbers, NO emoji, NO symbols, NO icons, NO logos, NO brand names, NO watermark, NO characters. All buttons are completely EMPTY. Original design: do not imitate any existing game, brand or icon pack.
+```
+
+## Annahme-Checkliste (ich messe, Beweis C, danach Sichtpruefung)
+- Hintergrund #FF00FF, Feldzahl 10, 10, 15; gleich gross (hoechstens 3 Prozent).
+- Breite Knoepfe: Seitenverhaeltnis 2,5 plus/minus 20 Prozent, Kontur 4 bis 8 Prozent, Verlauf oben mindestens 0,12 heller als unten (NORMAL, HIGHLIGHTED), Farbabstand zum Soll hoechstens 25 (Mitte), Lippe vorhanden (unterste Zone dunkler).
+- PRESSED: Mitte hoechstens 25 Prozent dunkler als NORMAL, Lippe kleiner als NORMAL.
+- DISABLED: Saettigung hoechstens 0,25 und Mitte nahe #9AA3C0 (Abstand hoechstens 35).
+- Rund: Seitenverhaeltnis 1,0 plus/minus 5 Prozent, Kontur 3 bis 8 Prozent; Schliessen-Knopf: quadratisch 1,0 plus/minus 8 Prozent, Radius gross.
+- Kein Text, kein X, kein Symbol, kein Metall, keine Nieten.
+
+## Wenn es misslingt (Folge-Prompt, in denselben Chat)
+> Fix: <Fehler>. Keep the same grid and colors. Every button must be completely empty (no text, no symbol), exactly 2.5 times wider than high (round ones perfectly circular), with a thick navy outline, a smooth gradient, a darker bottom lip and one white glossy spot. Keep the exact hex colors from the first prompt and the flat #FF00FF background.

@@ -5,8 +5,8 @@ Ablauf: Du kopierst ein Paket in Gemini, speicherst die Bilder in `docs\ui-neuba
 | Paket | Inhalt | Bilder | Status |
 |---|---|---|---|
 | A | Palette, Materialproben, Knopf-Probe | 3 | angenommen (26.12.) |
-| B | Rahmen und Titelleisten je Fensterfarbe (9-Slice) | 3 | bereit |
-| C | Knoepfe 5 Farben mal 4 Zustaende, Rundknoepfe, Schliessen-Knopf | folgt | geplant |
+| B | Rahmen und Titelleisten je Fensterfarbe (9-Slice) | 3 | angenommen (26.12.) |
+| C | Knoepfe 5 Farben mal 4 Zustaende, Rundknoepfe, Schliessen-Knopf | 3 | bereit |
 | D | Plaketten, Zahlen-Pillen, Etiketten, Medaillons, Seltenheit | folgt | geplant |
 | E | Leisten und Balken | folgt | geplant |
 | F | Slots, Karten, Listenzeilen | folgt | geplant |
