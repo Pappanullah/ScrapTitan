@@ -264,6 +264,7 @@ function GearController.init(): ()
 			cost: CostParts,
 			priceSkin: ImageLabel?,
 			maxLabel: TextLabel?,
+			rowSkin: ImageLabel?,
 		},
 	} =
 		{}
@@ -273,6 +274,8 @@ function GearController.init(): ()
 		row.LayoutOrder = index
 		row.Size = UDim2.new(1, -12, 0, rowH)
 		WindowKit.outline(row)
+		-- Studs-Zeile: Ring links unter dem Slot, Kapsel rechts unter dem Knopf; ausgebaut = goldene Zeile
+		local rowSkin = if studsWindow then StudsUi.skin(row, "zeile_01", rowH) else nil
 		local function text(y: number, color: Color3): TextLabel
 			local label = WindowKit.label(row, "", 16, 0, 0)
 			label.Position = UDim2.new(0, rowH + 4, y, 2)
@@ -324,6 +327,7 @@ function GearController.init(): ()
 			end
 		end
 		rows[piece.id] = {
+			rowSkin = rowSkin,
 			priceSkin = priceSkin,
 			maxLabel = maxLabel,
 			title = title,
@@ -363,6 +367,9 @@ function GearController.init(): ()
 				continue
 			end
 			local level = entry.level
+			if row.rowSkin then
+				StudsUi.swapImage(row.rowSkin, if entry.cash then "zeile_01" else "zeile_02")
+			end
 			_setSlot(row.title.Parent :: Frame, entry.id, level, rowH - 10)
 			local factor = if piece.perLevel < 1 then 100 else 1
 			local function effect(at: number): string

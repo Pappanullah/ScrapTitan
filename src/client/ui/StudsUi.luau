@@ -59,6 +59,10 @@ local PARTS: { [string]: { w: number, h: number, l: number?, t: number?, r: numb
 		tab_04 = { w = 505, h = 207, l = 60, t = 60 },
 		karte_01 = { w = 372, h = 527 },
 		knopf_01 = { w = 298, h = 118, l = 40, t = 40 },
+		-- Listenzeilen: links Ring fuer das Symbol (bis x 150), rechts Kapsel fuer den Knopf (letzte 240 px), dazwischen Kanal
+		zeile_01 = { w = 1634, h = 175, l = 150, t = 30, r = 240, b = 30 },
+		zeile_02 = { w = 1634, h = 175, l = 150, t = 30, r = 240, b = 30 },
+		zeile_03 = { w = 1635, h = 176, l = 150, t = 30, r = 240, b = 30 },
 	}
 
 -- Abstand des Kanals vom Leistenrand (Bildpunkte von 708 Breite) und Kanalhoehe als Anteil
@@ -273,6 +277,14 @@ function StudsUi.skinWindow(
 	body.Size = UDim2.new(1, -66, 1, -83)
 	root.Size = UDim2.fromOffset(root.Size.X.Offset + 42, root.Size.Y.Offset + 11)
 	return true
+end
+
+-- Bild einer bestehenden Haut tauschen (gleiche Masse, z. B. Zeile normal gegen Zeile gewaehlt)
+function StudsUi.swapImage(skin: ImageLabel, key: string): ()
+	local id = _ids[key]
+	if id and StudsUi.has(key) then
+		skin.Image = id
+	end
 end
 
 -- Knopf mit eigenem Text (z. B. "Hinreisen"): gruene Platte als Geschwister dahinter, dunkle Schrift darueber.

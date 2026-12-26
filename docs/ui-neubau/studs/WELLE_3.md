@@ -22,3 +22,11 @@ Fuer die Layoutpruefung wurde in der Studio-Kopie slot_01 mit der Kennung von sl
 
 ## Offen
 Siehe M-1054 bis M-1059 in docs/qualitaet/maengelliste.md.
+
+## Nachtrag 26.12.2026: slot_01 und Listenzeilen eingebaut (Nutzer: "Ja, lade slot_01 und die drei Zeilen hoch")
+- Hochgeladen: slot_01, zeile_01, zeile_02, zeile_03 (Kennungen in AsphaltPbrAssets.StudsUi und ASSETS.md).
+- GearController: jede Zeile bekommt ueber StudsUi.skin die Haut zeile_01 (normal); bei ausgebautem Teil wird per neuer StudsUi.swapImage auf zeile_02 (Gold) getauscht. zeile_03 (gesperrt) ist noch nirgends gebraucht.
+- Stufe 0 und 1 nutzen jetzt das echte slot_01 statt des alten Slots.
+- Messung (Beweis B, Studio Test-Kopie): PC 1809x632 Bildrate 62, Smoketest PASS 40 / FAIL 0 / Fehler 0; iPhone 17 Pro quer Zeilenhaut 494x56 (6 Zeilen), Bildrate 67.
+- Fotos: docs/neubau-360/fotos/ui_welle3_werkstatt_final_pc.jpg und ui_welle3_werkstatt_final_handy.jpg.
+- Mangel M-1064: Zeilenhaut am Handy nur 56 px hoch, Ringe/Kapseln des Bildes wirken gestaucht; Zeile "ausgebaut" (zeile_02) im Foto nicht gesehen.

@@ -136,3 +136,11 @@ Hochgeladen mit dem Studio-Werkzeug upload_image (nicht Asphalt) aus docs/ui-neu
 - tab_04: rbxassetid://75318676169454
 - karte_01: rbxassetid://98271805210118
 - knopf_01: rbxassetid://117272629656158
+
+## Upload Welle 3, Werkstatt (26.12.2026, Nutzer: "Ja, lade slot_01 und die drei Zeilen hoch")
+Hochgeladen mit dem Studio-Werkzeug upload_image (nicht Asphalt) aus docs/ui-neubau/studs/material/studs_<Name>_v.png. Kennungen auch in AsphaltPbrAssets.StudsUi.
+
+- slot_01: rbxassetid://105165155231469
+- zeile_01: rbxassetid://70441474285905
+- zeile_02: rbxassetid://88774637269173
+- zeile_03: rbxassetid://118189816321899
