@@ -1,0 +1,17 @@
+# SPIELZEUG-PAKETE: Uebersicht (Stand 26.12.2026)
+
+Ablauf: Du kopierst ein Paket in Gemini, speicherst die Bilder in `docs\ui-neubau\spielzeug\eingang\` und sagst "Paket <Buchstabe> ist da". Ich schicke selbst nie etwas an Gemini. Es werden nie Bilder aus `001_studs-ui-pack-2` oder dem Icon Pack hochgeladen.
+
+| Paket | Inhalt | Bilder | Status |
+|---|---|---|---|
+| A | Palette, Materialproben, Knopf-Probe | 3 | bereit |
+| B | Rahmen und Titelleisten je Fensterfarbe (9-Slice) | folgt | geplant |
+| C | Knoepfe 5 Farben mal 4 Zustaende, Rundknoepfe, Schliessen-Knopf | folgt | geplant |
+| D | Plaketten, Zahlen-Pillen, Etiketten, Medaillons, Seltenheit | folgt | geplant |
+| E | Leisten und Balken | folgt | geplant |
+| F | Slots, Karten, Listenzeilen | folgt | geplant |
+| G | Symbolsatz, 120 bis 150 Symbole | 6 bis 8 | geplant |
+| H | Hintergruende, Muster, Banner, Ladebild, Pop-up-Dekor | folgt | geplant |
+| I | Mockups je Bildschirm und Zerlegung | folgt | geplant |
+
+Lizenzhinweis Gemini-Ausgaben: Nutzungsbedingungen noch nicht geprueft (M-1026).
